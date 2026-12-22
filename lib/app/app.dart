@@ -9,8 +9,10 @@ import '../abend/abend_halter.dart';
 import '../abend/online/online_halter.dart';
 import '../meta/meta_store.dart';
 import '../stil/thema.dart';
+import 'anzeige_skala.dart';
 import 'app_state.dart';
 import 'router.dart';
+import 'tastatur.dart';
 
 class MordakteApp extends StatefulWidget {
   const MordakteApp({super.key, required this.app, this.initialLocation = Routes.start});
@@ -45,21 +47,28 @@ class _MordakteAppState extends State<MordakteApp> {
         ChangeNotifierProvider<AbendHalter>.value(value: _abend),
         ChangeNotifierProvider<OnlineHalter>.value(value: _online),
       ],
-      child: MaterialApp.router(
-        onGenerateTitle: (c) => L.of(c).appTitle,
-        debugShowCheckedModeBanner: false,
-        theme: _theme,
-        darkTheme: _theme,
-        themeMode: ThemeMode.dark,
-        locale: Locale(sprache.value),
-        supportedLocales: L.supportedLocales,
-        localizationsDelegates: const [
-          L.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        routerConfig: _router,
+      // Eine andere Sprache baut die ganze Oberfläche neu; Seiten und Wege bleiben, wo sie sind.
+      child: ValueListenableBuilder<String>(
+        valueListenable: sprache,
+        builder: (context, kuerzel, _) => MaterialApp.router(
+          onGenerateTitle: (c) => L.of(c).appTitle,
+          debugShowCheckedModeBanner: false,
+          theme: _theme,
+          darkTheme: _theme,
+          themeMode: ThemeMode.dark,
+          locale: Locale(kuerzel),
+          supportedLocales: L.supportedLocales,
+          localizationsDelegates: const [
+            L.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          routerConfig: _router,
+          builder: (context, child) => AnzeigeSkala(
+            child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+          ),
+        ),
       ),
     );
   }

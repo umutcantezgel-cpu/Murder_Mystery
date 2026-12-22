@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:provider/provider.dart';
 
 import '../../abend/einrichtung/klasse_zeile.dart' show klassenNachRang;
+import '../../app/rechner.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart' show coatColor;
 import '../../detektei/akte_bausteine.dart' show mappenBlaetter;
@@ -21,6 +22,7 @@ import '../../meta/progression.dart';
 import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
 import '../../stil/stil.dart';
 import '../icons.dart';
+import 'sprachkarte.dart';
 
 /// Profil (Route `/profile`): die Personalakte des Detektivs.
 ///
@@ -40,6 +42,7 @@ class ProfileScreen extends StatelessWidget {
     final meta = context.watch<MetaStore>();
     final lo = meta.loadout;
     final klassen = klassenNachRang();
+    final breit = Rechner.skaliert && MRahmen.doppelseite(context);
     return Scaffold(
       backgroundColor: MFarben.von(context).grund,
       body: MRahmen(
@@ -47,23 +50,32 @@ class ProfileScreen extends StatelessWidget {
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.start)),
         ],
+        // Ein Ausweis bleibt eine Karte, auch auf breiten Bildschirmen.
+        linkeSpalte: Align(
+          alignment: Alignment.centerLeft,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 500),
+            child: Transform.rotate(
+              angle: -0.006,
+              child: Dienstausweis(meta: meta, gross: !breit, onName: () => showNameDialog(context)),
+            ),
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Ein Ausweis bleibt eine Karte, auch auf breiten Bildschirmen.
-            Align(
-              alignment: Alignment.centerLeft,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 500),
-                child: Transform.rotate(
-                  angle: -0.006,
-                  child: Dienstausweis(meta: meta, gross: true, onName: () => showNameDialog(context)),
-                ),
-              ),
-            ),
-            const SizedBox(height: MMass.s32),
             _Dienstakte(meta: meta),
             const SizedBox(height: MMass.s32),
+            // Auf dem PC stehen Ton und Bildschirm weit oben: Einstellungen sucht man, bevor man spielt.
+            if (breit) ...[
+              const Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [Expanded(child: _Tonregler()), SizedBox(width: MMass.s24), Expanded(child: _Bildschirm())],
+              ),
+              const SizedBox(height: MMass.s24),
+              const Sprachkarte(),
+              const SizedBox(height: MMass.s32),
+            ],
             LayoutBuilder(
               builder: (context, aussen) => MAktenmappe(
                 reiter: l.profile_classes,
@@ -93,8 +105,7 @@ class ProfileScreen extends StatelessWidget {
             _Garderobe(meta: meta),
             const SizedBox(height: MMass.s32),
             _Erfolge(meta: meta),
-            const SizedBox(height: MMass.s32),
-            const _Tonregler(),
+            if (!breit) ...[const SizedBox(height: MMass.s32), const Sprachkarte(), const SizedBox(height: MMass.s24), const _Tonregler()],
             const SizedBox(height: MMass.s16),
           ],
         ),
@@ -167,6 +178,91 @@ class _Tonregler extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Der Rechner auf einer Karteikarte: Vollbild, Größe der Oberfläche und die Tasten.
+class _Bildschirm extends StatelessWidget {
+  const _Bildschirm();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final r = Rechner.instanz;
+    final tasten = [
+      (l.rechner_taste_pfeile, l.rechner_taste_kreuz, l.rechner_taste_waehlen),
+      (l.rechner_taste_eingabe, 'A', l.rechner_taste_druecken),
+      ('Esc', 'B', l.rechner_taste_zurueck),
+      ('W A S D', l.rechner_taste_stick, l.rechner_taste_laufen),
+      ('E', 'A', l.rechner_taste_ansprechen),
+      ('L', 'X', l.rechner_taste_liste),
+      ('N', 'Y', l.rechner_taste_notizbuch),
+      if (Rechner.aktiv) ('F11', null, l.rechner_vollbild),
+    ];
+    return MBlatt(
+      art: PapierArt.karteikarte,
+      kopfLinie: 7,
+      linien: false,
+      neigung: 0.003,
+      samen: 97,
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+      child: ListenableBuilder(
+        listenable: Listenable.merge([r.vollbild, r.groesse]),
+        builder: (context, _) {
+          final stufe = Rechner.groessen.indexOf(r.groesse.value);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.rechner_titel, style: MPapierSchrift.ueberschrift),
+              if (Rechner.aktiv) ...[
+                const SizedBox(height: MMass.s8),
+                Row(
+                  children: [
+                    Expanded(child: Text(l.rechner_vollbild, style: MPapierSchrift.text)),
+                    MSchalter(
+                      wert: r.vollbild.value,
+                      onChanged: (w) => unawaited(r.setzeVollbild(w)),
+                      semantik: r.vollbild.value ? l.rechner_vollbild_an : l.rechner_vollbild_aus,
+                      symbolAn: Icons.fullscreen_rounded,
+                      symbolAus: Icons.fullscreen_exit_rounded,
+                    ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: MMass.s8),
+              Text(l.rechner_groesse, style: MPapierSchrift.text),
+              Semantics(
+                label: l.rechner_groesse,
+                child: MPapierRegler(
+                  child: Slider(
+                    value: (stufe < 0 ? 1 : stufe).toDouble(),
+                    max: Rechner.groessen.length - 1,
+                    divisions: Rechner.groessen.length - 1,
+                    onChanged: (v) => unawaited(r.setzeGroesse(Rechner.groessen[v.round()])),
+                    semanticFormatterCallback: (v) => '${(Rechner.groessen[v.round()] * 100).round()} %',
+                  ),
+                ),
+              ),
+              if (Eingabe.tastatur) ...[
+                const SizedBox(height: MMass.s12),
+                Text(l.rechner_tasten, style: MPapierSchrift.zwischentitel),
+                const SizedBox(height: MMass.s8),
+                for (final (taste, pad, wirkung) in tasten)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste, pad: pad))),
+                        Expanded(child: Text(wirkung, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise))),
+                      ],
+                    ),
+                  ),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
 }

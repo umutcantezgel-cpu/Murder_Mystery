@@ -1,0 +1,118 @@
+# Mordakte auf Steam
+
+Der Weg vom Konto bis zur Veröffentlichung. Alles, was ohne Konto geht, liegt fertig in diesem Ordner.
+
+| Was | Wo |
+|---|---|
+| Bilder für Shop und Bibliothek | `steam/bilder/` (neu zeichnen: `tool/steam/bilder.mjs`) |
+| Screenshots, 1920 × 1080 | `node tool/steam/screenshots.mjs` nach einem Web-Build |
+| Trailer, 1920 × 1080, 59 Sekunden | `node tool/steam/trailer/bauen.mjs`, Ergebnis in `build/trailer/` |
+| Texte für die Shopseite, Deutsch und Englisch | `steam/texte/` |
+| Antworten für Inhaltsumfrage, KI-Angabe und Alter | `steam/inhaltsumfrage.md` |
+| Builds für Windows, Linux/Steam Deck und macOS | Lauf „PC-Builds (Steam)“ in GitHub Actions |
+
+## Zeitplan
+
+Steam gibt drei Fristen vor. Sie laufen teils nebeneinander, darum zuerst das Konto.
+
+1. **Konto:** [partner.steamgames.com](https://partner.steamgames.com) → Verträge unterschreiben, Bank- und Steuerdaten
+   angeben. Die Prüfung der Steuerdaten kann bis zu 30 Tage dauern.
+2. **Gebühr:** 100 $ je Spiel. Danach vergehen mindestens **21 Tage**, bis das Spiel erscheinen darf.
+3. **Shopseite:** Prüfung 1 bis 5 Tage, danach mindestens **2 Wochen** öffentlich als „Demnächst“.
+4. **Build:** noch einmal 1 bis 5 Tage Prüfung vor der Veröffentlichung.
+
+Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, „Onboarding“ (Stand 22. Dezember 2026).
+
+## Shopseite einrichten
+
+- **Name:** Mordakte · **Entwickler und Publisher:** wie im Vertrag · **Preis:** kostenlos (keine Käufe, keine Werbung)
+- **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
+  In der Beschreibung stehen vier Schleifen aus dem Spiel. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
+  hochladen, dann den Text einfügen. Neu aufnehmen: `node tool/steam/trailer/schleifen.mjs`.
+- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Nur
+  der Erzähler spricht, die Figuren nicht.
+- **Genres:** Adventure, Gelegenheitsspiel
+- **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
+  Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,
+  Atmosphärisch, Rätsel, Gelegenheitsspiel, Würfel
+- **Funktionen:** Einzelspieler, Online-Koop, Steam Cloud. „Geteilter Bildschirm“ nicht ankreuzen: Bei Remote Play
+  Together sähen alle die geheimen Rollen.
+- **Controller:** volle Unterstützung (Xbox). Vor dem Ankreuzen einmal mit einem echten Controller durchspielen.
+
+| Bild in Steamworks | Datei in `bilder/` |
+|---|---|
+| Header Capsule | `header_920x430.png` |
+| Small Capsule | `small_capsule_462x174.png` |
+| Main Capsule | `main_capsule_1232x706.png` |
+| Vertical Capsule | `vertical_capsule_748x896.png` |
+| Page Background | `seitenhintergrund_1438x810.jpg` |
+| Library Capsule | `library_capsule_600x900.png` |
+| Library Header | `library_header_920x430.png` |
+| Library Hero | `library_hero_3840x1240.png` |
+| Library Logo | `library_logo_1280x720.png` |
+| Community Icon | `community_icon_184.jpg` |
+
+**Trailer:** Ohne mindestens einen Trailer lässt Steam die Veröffentlichung nicht zu. Verlangt sind 1920 × 1080, 30 oder
+60 Bilder je Sekunde, H.264 mit AAC und mindestens 5.000 Kbit/s. `bauen.mjs` spielt elf Szenen im echten Spiel nach, Bild
+für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten stehen in `tool/steam/trailer/szenen.dart`;
+`node tool/steam/trailer/bauen.mjs anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Der Täter darf nie zu
+sehen sein.
+
+**Systemanforderungen**
+
+| | Windows | Linux / SteamOS | macOS |
+|---|---|---|---|
+| System | Windows 10, 64 Bit | Ubuntu 22.04 oder SteamOS 3 | macOS 12 |
+| Arbeitsspeicher | 4 GB | 4 GB | 4 GB |
+| Grafik | DirectX 11 | OpenGL 3.3 | Metal |
+| Speicherplatz | 200 MB | 200 MB | 200 MB |
+
+## Builds hochladen
+
+Einmalig in Steamworks:
+
+1. **Depots** anlegen: App-ID + 1 (Windows), + 2 (Linux), + 3 (macOS).
+2. **Startoptionen:** `mordakte.exe` (Windows), `mordakte` (Linux), `Mordakte.app` (macOS).
+3. **Zweig `intern`** mit Passwort anlegen. Dorthin lädt der Lauf hoch; öffentlich wird ein Build nur von Hand.
+4. **Eigenes Steam-Konto nur für Builds** anlegen, Rechte „Edit App Metadata“ und „Publish App Changes To Steam“.
+
+Einmalig in GitHub (Settings → Environments → `steam`):
+
+| Art | Name | Inhalt |
+|---|---|---|
+| Variable | `STEAM_APP_ID` | die App-ID |
+| Secret | `STEAM_BENUTZER` | Name des Build-Kontos |
+| Secret | `STEAM_CONFIG_VDF` | `base64 -w0 config.vdf` nach einer Anmeldung mit SteamCMD und Steam Guard |
+
+Danach: Actions → „PC-Builds (Steam)“ → Run workflow → „Fertige Builds zu Steam hochladen“ ankreuzen.
+
+**macOS** braucht für Steam eine Signatur und Notarisierung von Apple (Apple Developer Program, 99 $ im Jahr). Bis
+dahin nur Windows und Linux veröffentlichen und das macOS-Depot weglassen.
+
+## Steam Cloud
+
+Application → Steam Cloud, 1 MB und 10 Dateien je Person, dann Auto-Cloud:
+
+| Root | Unterordner | Muster | System |
+|---|---|---|---|
+| WinAppDataRoaming | `codayweb/Mordakte` | `shared_preferences.json` | alle (Cross-Platform) |
+
+Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgDataHome`, Pfad ersetzen durch
+`de.codayweb.mordakte`. macOS bleibt draußen: Dort liegt der Spielstand in einem anderen Format.
+
+## Steam Deck
+
+- Das Spiel erkennt den Controller selbst und zeigt A, B, X und Y statt der Tasten. In Steam Input die Vorlage
+  „Gamepad“ lassen, keine eigene Belegung nötig.
+- In einem Textfeld öffnet sich die Bildschirmtastatur von Steam.
+- 1280 × 800 ist das Entwurfsmaß des breiten Layouts.
+- Nach dem ersten Upload auf einem Deck prüfen und in Steamworks die Prüfung für „Deck Verified“ anfordern.
+
+## Vor der Veröffentlichung
+
+- [ ] Build auf dem Zweig `intern` installiert und auf Windows einen Abend zu Ende gespielt
+- [ ] Mit einem echten Controller gespielt, wenn möglich auch auf dem Steam Deck
+- [ ] Online-Abend zwischen zwei Rechnern. Der kostenlose Supabase-Dienst pausiert nach etwa einer Woche ohne Nutzung;
+      für den Start auf einen Bezahltarif wechseln
+- [ ] `texte/` und `inhaltsumfrage.md` gelesen und bestätigt
+- [ ] Bilder, Screenshots und Trailer hochgeladen, Shopseite seit zwei Wochen öffentlich

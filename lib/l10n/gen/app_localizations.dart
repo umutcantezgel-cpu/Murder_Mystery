@@ -3556,7 +3556,7 @@ abstract class L {
   /// No description provided for @abend_spielweise_eigene_text.
   ///
   /// In de, this message translates to:
-  /// **'Jede Person spielt mit ihrem eigenen Handy. Ihr verbindet euch über einen Raumcode.'**
+  /// **'Jede Person spielt an ihrem eigenen Gerät. Ihr verbindet euch über einen Raumcode.'**
   String get abend_spielweise_eigene_text;
 
   /// No description provided for @abend_spielweise_eigene_bald.
@@ -8424,6 +8424,186 @@ abstract class L {
   /// In de, this message translates to:
   /// **'„{text}“'**
   String common_zitat(String text);
+
+  /// Profil am Rechner: Abschnitt mit Vollbild und Größe
+  ///
+  /// In de, this message translates to:
+  /// **'Bildschirm'**
+  String get rechner_titel;
+
+  /// Schalter für das Vollbild (F11)
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbild'**
+  String get rechner_vollbild;
+
+  /// Schalter Vollbild, Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbild ist an'**
+  String get rechner_vollbild_an;
+
+  /// Schalter Vollbild, Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbild ist aus'**
+  String get rechner_vollbild_aus;
+
+  /// Regler für die Größe der Oberfläche
+  ///
+  /// In de, this message translates to:
+  /// **'Größe der Schrift und Karten'**
+  String get rechner_groesse;
+
+  /// Knopf am Rechner: das Programm schließen
+  ///
+  /// In de, this message translates to:
+  /// **'Spiel beenden'**
+  String get rechner_beenden;
+
+  /// Rückfrage vor dem Beenden, Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Feierabend?'**
+  String get rechner_beenden_titel;
+
+  /// Rückfrage vor dem Beenden, Text
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Fortschritt ist gespeichert.'**
+  String get rechner_beenden_text;
+
+  /// Rückfrage vor dem Beenden, bleiben
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get rechner_beenden_nein;
+
+  /// Profil am Rechner: Überschrift der Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'Tasten'**
+  String get rechner_tasten;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'auswählen'**
+  String get rechner_taste_waehlen;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'drücken'**
+  String get rechner_taste_druecken;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'zurück'**
+  String get rechner_taste_zurueck;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'laufen'**
+  String get rechner_taste_laufen;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'ansprechen, durchsuchen'**
+  String get rechner_taste_ansprechen;
+
+  /// Tastenliste: Beschriftung der Taste
+  ///
+  /// In de, this message translates to:
+  /// **'Pfeile'**
+  String get rechner_taste_pfeile;
+
+  /// Tastenliste: Beschriftung der Taste
+  ///
+  /// In de, this message translates to:
+  /// **'Eingabe'**
+  String get rechner_taste_eingabe;
+
+  /// Tastenliste mit Controller: Steuerkreuz
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuz'**
+  String get rechner_taste_kreuz;
+
+  /// Tastenliste mit Controller: linker Stick
+  ///
+  /// In de, this message translates to:
+  /// **'Stick'**
+  String get rechner_taste_stick;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'Möglichkeiten auf der Karte'**
+  String get rechner_taste_liste;
+
+  /// Tastenliste
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch auf der Karte'**
+  String get rechner_taste_notizbuch;
+
+  /// Karte am Rechner: Hinweis zur Steuerung, ersetzt den Hinweis zum Tippen
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf ein leuchtendes Ziel oder lauf mit W A S D hin und drück E. Das Mausrad holt die Szene näher.'**
+  String get rechner_karte_hinweis;
+
+  /// Linke Spalte am breiten Bildschirm: Verlauf des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abend'**
+  String get verlauf_titel;
+
+  /// Verlauf des Abends, Station
+  ///
+  /// In de, this message translates to:
+  /// **'Rollen'**
+  String get verlauf_rollen;
+
+  /// Verlauf des Abends, Station
+  ///
+  /// In de, this message translates to:
+  /// **'Auftakt'**
+  String get verlauf_auftakt;
+
+  /// Verlauf des Abends, Station
+  ///
+  /// In de, this message translates to:
+  /// **'Anklage'**
+  String get verlauf_anklage;
+
+  /// Verlauf des Abends, Station
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösung'**
+  String get verlauf_aufloesung;
+
+  /// Verlauf des Abends, Station
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {nr}'**
+  String verlauf_runde(int nr);
+
+  /// Profil: Abschnitt mit der Sprache des Spiels
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache'**
+  String get sprache_titel;
+
+  /// Profil: Akten, die es in der gewählten Sprache noch nicht gibt
+  ///
+  /// In de, this message translates to:
+  /// **'Noch auf Deutsch: {akten}'**
+  String sprache_fehlt(String akten);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

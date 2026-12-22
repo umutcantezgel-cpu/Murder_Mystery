@@ -87,25 +87,39 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
     return AkteThema(
       akte: a?.ergebnis.akte ?? '',
       child: Builder(
-        builder: (context) => Scaffold(
-          backgroundColor: MFarben.von(context).grund,
-          body: MRahmen(
-            aktionen: [MKnopf(text: l.abend_belohnung_detektei, icon: Icons.home_rounded, onPressed: _zurDetektei)],
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Extrablatt(ende: a?.endeName ?? ''),
-                const SizedBox(height: MMass.s32),
-                _inhalt(context),
-              ],
+        builder: (context) {
+          // Auf der Doppelseite liegen Extrablatt und Telegramm links, rechts die Karten.
+          final breit = MRahmen.doppelseite(context);
+          final blatt = _Extrablatt(ende: a?.endeName ?? '');
+          final b = _belohnung;
+          return Scaffold(
+            backgroundColor: MFarben.von(context).grund,
+            body: MRahmen(
+              linkeSpalte: breit
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        blatt,
+                        if (b != null && !_fehler) ...[const SizedBox(height: MMass.s24), _Erfahrung(belohnung: b)],
+                      ],
+                    )
+                  : null,
+              aktionen: [MKnopf(text: l.abend_belohnung_detektei, icon: Icons.home_rounded, onPressed: _zurDetektei)],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!breit) ...[blatt, const SizedBox(height: MMass.s32)],
+                  _inhalt(context, erfahrung: !breit),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 
-  Widget _inhalt(BuildContext context) {
+  Widget _inhalt(BuildContext context, {required bool erfahrung}) {
     final l = L.of(context);
     final t = MSchrift.von(context);
     final b = _belohnung;
@@ -158,8 +172,7 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
             onUmgedreht: (i, vorn) => setState(() => vorn ? _aufgedeckt.add(i) : _aufgedeckt.remove(i)),
             onAlle: () => setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i])),
           ),
-        const SizedBox(height: MMass.s32),
-        _Erfahrung(belohnung: b),
+        if (erfahrung) ...[const SizedBox(height: MMass.s32), _Erfahrung(belohnung: b)],
       ],
     );
   }
@@ -343,8 +356,10 @@ class _KartenStapelState extends State<_KartenStapel> with SingleTickerProviderS
         LayoutBuilder(
           builder: (context, box) {
             const abstand = MMass.s12;
-            final proReihe = math.min(n, box.maxWidth >= 560 ? 4 : 3);
-            final breite = math.min(170.0, (box.maxWidth - abstand * (proReihe - 1)) / proReihe);
+            // Auf der Doppelseite ist Platz für große Karten: Der Text darauf wird lesbar.
+            final gross = MRahmen.doppelseite(context);
+            final proReihe = math.min(n, !gross && box.maxWidth >= 560 ? 4 : 3);
+            final breite = math.min(gross ? 236.0 : 170.0, (box.maxWidth - abstand * (proReihe - 1)) / proReihe);
             return Wrap(
               alignment: WrapAlignment.center,
               spacing: abstand,

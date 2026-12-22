@@ -503,9 +503,8 @@ class PersonenAbschnitt extends _Abschnitt {
       label: l.abend_tausch_portraet(s.figurName(rolle)),
       excludeSemantics: true,
       onTap: () => werte.tippePortraet(rolle),
-      child: GestureDetector(
+      child: MTipp(
         key: ValueKey('portraet-$rolle'),
-        behavior: HitTestBehavior.opaque,
         onTap: () => werte.tippePortraet(rolle),
         child: Container(
           constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),

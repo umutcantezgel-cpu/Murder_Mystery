@@ -140,8 +140,7 @@ class _KlasseKapsel extends StatelessWidget {
       label: gesperrt ? l.abend_klasse_gesperrt(name, rang) : name,
       excludeSemantics: true,
       onTap: gesperrt ? null : onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: MTipp(
         onTap: gesperrt ? null : onTap,
         child: CustomPaint(
           foregroundPainter: gewaehlt ? _Umkringelt(samen: klasse.id.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0xffff)) : null,

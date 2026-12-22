@@ -4,6 +4,7 @@ import '../../klang/klang.dart';
 import '../mappe/material.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
+import 'm_rahmen.dart' show RahmenKnopf;
 
 /// Art eines Knopfs:
 /// - [haupt]: Messingschild mit eingravierter Schrift.
@@ -15,7 +16,7 @@ enum MKnopfArt { haupt, zweit, leise, gefahr }
 /// Knopf des Spiels, mindestens 48 × 48 Pixel. Ohne [onPressed] ist er gesperrt.
 /// Das Material meldet ihn dem Bildschirmleser als Knopf mit seinem Text; mit
 /// [semantik] ersetzt eine eigene Beschriftung den Text.
-class MKnopf extends StatelessWidget {
+class MKnopf extends StatelessWidget implements RahmenKnopf {
   const MKnopf({
     super.key,
     required this.text,
@@ -47,6 +48,12 @@ class MKnopf extends StatelessWidget {
   /// Wörtern („Nachtminuten“) auf dem Handy. Passt ein Wort selbst in der
   /// kleinsten Schrift nicht neben das Symbol, entfällt das Symbol.
   final bool ganzeWorte;
+
+  @override
+  bool get hauptaktion => art == MKnopfArt.haupt || art == MKnopfArt.gefahr;
+
+  @override
+  bool get gesperrt => onPressed == null;
 
   /// Kleinste Schrift der Beschriftung mit [ganzeWorte] (vor der Skalierung des Geräts).
   static const _minimum = 11.0;

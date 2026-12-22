@@ -197,7 +197,7 @@ class _SpielKarteState extends State<SpielKarte> with SingleTickerProviderStateM
             excludeSemantics: true,
             child: MouseRegion(
               cursor: widget.umdrehbar ? SystemMouseCursors.click : MouseCursor.defer,
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: widget.umdrehbar ? _umdrehen : null, child: karte),
+              child: MTipp(onTap: widget.umdrehbar ? _umdrehen : null, child: karte),
             ),
           ),
         );

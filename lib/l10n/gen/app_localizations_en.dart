@@ -4879,4 +4879,99 @@ class LEn extends L {
   String common_zitat(String text) {
     return '“$text”';
   }
+
+  @override
+  String get rechner_titel => 'Display';
+
+  @override
+  String get rechner_vollbild => 'Full screen';
+
+  @override
+  String get rechner_vollbild_an => 'Full screen is on';
+
+  @override
+  String get rechner_vollbild_aus => 'Full screen is off';
+
+  @override
+  String get rechner_groesse => 'Size of text and cards';
+
+  @override
+  String get rechner_beenden => 'Quit game';
+
+  @override
+  String get rechner_beenden_titel => 'Calling it a night?';
+
+  @override
+  String get rechner_beenden_text => 'Your progress is saved.';
+
+  @override
+  String get rechner_beenden_nein => 'Keep playing';
+
+  @override
+  String get rechner_tasten => 'Keys';
+
+  @override
+  String get rechner_taste_waehlen => 'select';
+
+  @override
+  String get rechner_taste_druecken => 'press';
+
+  @override
+  String get rechner_taste_zurueck => 'back';
+
+  @override
+  String get rechner_taste_laufen => 'walk';
+
+  @override
+  String get rechner_taste_ansprechen => 'talk, search';
+
+  @override
+  String get rechner_taste_pfeile => 'Arrows';
+
+  @override
+  String get rechner_taste_eingabe => 'Enter';
+
+  @override
+  String get rechner_taste_kreuz => 'D-pad';
+
+  @override
+  String get rechner_taste_stick => 'Stick';
+
+  @override
+  String get rechner_taste_liste => 'options on the map';
+
+  @override
+  String get rechner_taste_notizbuch => 'notebook on the map';
+
+  @override
+  String get rechner_karte_hinweis =>
+      'Click a glowing target, or walk there with W A S D and press E. The mouse wheel brings the scene closer.';
+
+  @override
+  String get verlauf_titel => 'The evening';
+
+  @override
+  String get verlauf_rollen => 'Roles';
+
+  @override
+  String get verlauf_auftakt => 'Opening';
+
+  @override
+  String get verlauf_anklage => 'Accusation';
+
+  @override
+  String get verlauf_aufloesung => 'Solution';
+
+  @override
+  String verlauf_runde(int nr) {
+    return 'Round $nr';
+  }
+
+  @override
+  String get sprache_titel => 'Language';
+
+  @override
+  String sprache_fehlt(String akten) {
+    return 'Still in German: $akten';
+  }
 }

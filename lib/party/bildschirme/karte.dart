@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderProxyBox;
+import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../../app/rechner.dart';
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
 import '../../karten/widgets/karten_ansicht.dart';
@@ -54,6 +56,12 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   /// Ausschnitt in den freien Rest dazwischen.
   double _kopfHoehe = 170;
   double _leisteHoehe = 150;
+  /// Fokus der Szene. Fenster über der Karte nehmen ihn und geben ihn zurück.
+  final _szene = FocusNode(debugLabel: 'MordakteScene');
+
+  /// Breite der Papiere am linken Rand auf dem PC, samt Rand.
+  static const _dock = 372.0;
+
   /// Gemessene Höhe des Gesprächsprotokolls (Randgespräch), für die Kamera.
   double _gespraechHoehe = 0;
 
@@ -94,6 +102,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   void dispose() {
     s.detektivSetzen.removeListener(_setzeDetektiv);
     s.detektivAn.removeListener(_detektivAn);
+    _szene.dispose();
     _session.dispose();
     super.dispose();
   }
@@ -134,31 +143,36 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           final f = MFarben.von(context);
           final rand = MediaQuery.paddingOf(context);
           final aktion = zug?.phase == RundenZugPhase.aktion;
-          return LayoutBuilder(builder: (context, box) => Stack(
+          // Auf dem PC liegen Auftrag, Weg und Gespräch links; die Szene bekommt die ganze Höhe.
+          final breit = MRahmen.doppelseite(context);
+          return _tasten(aktiveFrage, LayoutBuilder(builder: (context, box) => Stack(
             children: [
               Positioned.fill(child: GameView(
                 session: _session,
+                fokus: _szene,
                 steuerung: !_session.eingabeGesperrt,
                 kameraPassend: true,
                 // Kopf oben, in der Aktion die Leiste unten; sonst Platz für Joystick und Knopf.
                 // Im Randgespräch ruht der Auftrag: die Szene bekommt den Platz oben.
-                sichtRand: SzenenRand(
+                sichtRand: breit ? SzenenRand(links: _dock + rand.left, oben: rand.top + 24, unten: rand.bottom + 40) : SzenenRand(
                   oben: rand.top + (s.gespraech != null ? 12 : _kopfHoehe),
                   unten: rand.bottom + (s.gespraech != null ? _gespraechHoehe + 12 : aktion ? _leisteHoehe + 12 : 56),
                 ),
                 umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
               )),
+              if (breit) Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 120, child: const _DockSchatten()),
               if (s.gespraech == null) Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
+                left: breit ? 12 : 0,
+                right: breit ? null : 0,
+                width: breit ? _dock : null,
+                top: breit ? 12 : 0,
                 child: SafeArea(
                   child: Center(
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: MMass.breite),
                       // Auch bei 200-%-Schrift bleibt eine sichtbare Kartenbühne.
                       child: ConstrainedBox(
-                        constraints: BoxConstraints(maxHeight: box.maxHeight * 0.44),
+                        constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.7 : 0.44)),
                         child: _Misst(
                           onSize: (g) {
                             if (mounted && (g.height - _kopfHoehe).abs() > 0.5) setState(() => _kopfHoehe = g.height);
@@ -176,21 +190,22 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               ),
               // Randgespräch mit einem Zeugen: Protokoll unten, darüber die Szene.
               if (s.gespraech != null) Positioned(
-                left: 12, right: 12, bottom: 12,
+                left: breit ? 24 : 12, right: breit ? null : 12, bottom: breit ? 24 : 12, top: breit ? 24 : null,
+                width: breit ? _dock - 12 : null,
                 child: SafeArea(top: false, child: Center(child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: 560, maxHeight: box.maxHeight * 0.55),
+                  constraints: BoxConstraints(maxWidth: 560, maxHeight: box.maxHeight * (breit ? 1 : 0.55)),
                   child: _Misst(
                     onSize: (g) {
                       if (mounted && (g.height - _gespraechHoehe).abs() > 0.5) setState(() => _gespraechHoehe = g.height);
                     },
                     child: SingleChildScrollView(child: Padding(
                       padding: const EdgeInsets.only(top: 16),
-                      child: GespraechsSzene(sitzung: s),
+                      child: MFokusFang(child: GespraechsSzene(sitzung: s)),
                     )),
                   ),
                 ))),
               ),
-              if (vorschlag != null) _abgedeckt(_bestaetigung(vorschlag)),
+              if (vorschlag != null) _abgedeckt(_bestaetigung(vorschlag), onZurueck: _verwerfen),
               if (_abstecher != null && zug == null && vorschlag == null && fund == null) _abgedeckt(AbstecherBestaetigung(
                 key: ValueKey('abstecher-${_abstecher!.id}'),
                 sitzung: s,
@@ -201,16 +216,17 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   setState(() => _abstecher = null);
                   s.starteAbstecher(ort.id, karte: karte);
                 },
-              )),
+              ), onZurueck: () => setState(() => _abstecher = null)),
               if (zug?.phase == RundenZugPhase.aktion) Positioned(
-                left: 12, right: 12, bottom: 12,
+                left: breit ? 24 : 12, right: breit ? null : 12, bottom: breit ? 24 : 12,
+                width: breit ? _dock - 12 : null,
                 child: SafeArea(top: false, child: _Misst(
                   onSize: (g) {
                     if (mounted && (g.height - _leisteHoehe).abs() > 0.5) setState(() => _leisteHoehe = g.height);
                   },
                   child: ValueListenableBuilder<double>(
                     valueListenable: _session.aktionsFortschritt,
-                    builder: (context, fortschritt, _) => _aktionsLeiste(fortschritt),
+                    builder: (context, fortschritt, _) => MFokusFang(child: _aktionsLeiste(fortschritt)),
                   ),
                 )),
               ),
@@ -244,9 +260,27 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               // „Dein Moment“ (Finale §3.1): Zu Beginn der Ermittlung liest der Vorleser die Folgen.
               if (s.folgenOffen) _abgedeckt(FolgenTafel(sitzung: s)),
             ],
-          ));
+          )));
         },
       );
+
+  /// Tasten über der Szene: L öffnet die Liste, N das Notizbuch, Escape gibt von
+  /// den Knöpfen zurück an die Szene.
+  Widget _tasten(Entscheidung? e, Widget kind) {
+    final frei = e != null && s.zug == null && s.gespraech == null && s.vorschlag == null && s.letzterFund == null && _abstecher == null && s.phase == PartyPhase.entscheidungen;
+    return Actions(
+      actions: {
+        MZurueckIntent: _SzeneZurueck(_szene, frei, context),
+      },
+      child: CallbackShortcuts(
+        bindings: {
+          if (frei) const SingleActivator(LogicalKeyboardKey.keyL, includeRepeats: false): () => _liste(e),
+          if (frei) const SingleActivator(LogicalKeyboardKey.keyN, includeRepeats: false): _notizbuch,
+        },
+        child: kind,
+      ),
+    );
+  }
 
   /// Der Weg zum Ziel als Notizzettel: Ziel, was gerade geschieht, ein Strich
   /// für den Fortschritt und „Kurz“.
@@ -337,7 +371,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 ),
                 if (_hinweisOffen && entscheidung) ...[
                   const SizedBox(height: 8),
-                  Text(s.ui('ui.karte.hinweis'), style: MPapierSchrift.leise),
+                  Text(Rechner.aktiv ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: MPapierSchrift.leise),
                 ],
                 if (entscheidung) ...[
                   const SizedBox(height: 10),
@@ -345,8 +379,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      _Kopfknopf(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),
-                      _Kopfknopf(text: s.ui('ui.karte.notizbuch'), icon: Icons.menu_book_rounded, onPressed: _notizbuch),
+                      _Kopfknopf(text: s.ui('ui.karte.liste'), taste: 'L', pad: 'X', icon: Icons.list_rounded, onPressed: () => _liste(e)),
+                      _Kopfknopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', pad: 'Y', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
                     ],
                   ),
                 ],
@@ -478,15 +512,15 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ],
       ];
 
-  Widget _abgedeckt(Widget kind) => Positioned.fill(
+  Widget _abgedeckt(Widget kind, {VoidCallback? onZurueck}) => Positioned.fill(
         child: ColoredBox(
           color: const Color(0x99000000),
-          child: SafeArea(child: Center(
+          child: SafeArea(child: MFokusFang(onZurueck: onZurueck, child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
               child: Padding(padding: const EdgeInsets.all(16), child: SingleChildScrollView(child: kind)),
             ),
-          )),
+          ))),
         ),
       );
 
@@ -557,7 +591,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
             spacing: 10,
             runSpacing: 8,
             children: [
-              MKnopf(text: s.ui('ui.karte.nein'), art: MKnopfArt.zweit, onPressed: () { _gruendlich = false; _gruendlichKarte = null; s.verwerfen(); }),
+              MKnopf(text: s.ui('ui.karte.nein'), art: MKnopfArt.zweit, onPressed: _verwerfen),
               MKnopf(text: s.ui('ui.karte.ja'), onPressed: () {
                 final gruendlich = _gruendlich && istSuche(s.spiel.ermittlung.entscheidung(z.entscheidung));
                 final karte = gruendlich ? _gruendlichKarte : null;
@@ -570,6 +604,12 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ],
       ),
     );
+  }
+
+  void _verwerfen() {
+    _gruendlich = false;
+    _gruendlichKarte = null;
+    s.verwerfen();
   }
 
   /// Runde abgeschlossen: ein geklammertes Aktenblatt mit den offenen
@@ -740,13 +780,50 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
       );
 }
 
+/// Escape auf der Karte: Steht die Wahl auf einem Knopf, geht sie zurück an die
+/// Szene; sonst gilt das Zurück der Seite.
+class _SzeneZurueck extends Action<MZurueckIntent> {
+  _SzeneZurueck(this.szene, this.frei, this.seite);
+
+  final FocusNode szene;
+  final bool frei;
+  final BuildContext seite;
+
+  @override
+  void invoke(MZurueckIntent intent) {
+    if (frei && !szene.hasFocus && szene.context != null) {
+      szene.requestFocus();
+    } else {
+      Actions.maybeInvoke(seite, intent);
+    }
+  }
+}
+
+/// Weicher Schatten unter den Papieren am linken Rand (PC).
+class _DockSchatten extends StatelessWidget {
+  const _DockSchatten();
+
+  @override
+  Widget build(BuildContext context) => const IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0xCC0B0A0E), Color(0x990B0A0E), Color(0x000B0A0E)], stops: [0, 0.6, 1])),
+        ),
+      );
+}
+
 /// Kleiner Knopf im Ermittlungsauftrag: ein getipptes Etikett mit Tintenrahmen,
 /// schmaler als ein [MKnopf], damit über der Szene Platz bleibt. Die Tippfläche
 /// bleibt mindestens 48 Pixel hoch.
 class _Kopfknopf extends StatelessWidget {
-  const _Kopfknopf({required this.text, required this.icon, required this.onPressed});
+  const _Kopfknopf({required this.text, required this.taste, required this.pad, required this.icon, required this.onPressed});
 
   final String text;
+
+  /// Taste mit derselben Wirkung; steht auf dem PC im Knopf.
+  final String taste;
+
+  /// Dasselbe am Controller.
+  final String pad;
   final IconData icon;
   final VoidCallback onPressed;
 
@@ -764,7 +841,9 @@ class _Kopfknopf extends StatelessWidget {
           textStyle: MRohSchrift.schreibmaschine.copyWith(fontSize: 13, letterSpacing: 0.1),
         ),
         icon: Icon(icon, size: 17),
-        label: Text(text),
+        label: Rechner.aktiv
+            ? Row(mainAxisSize: MainAxisSize.min, children: [Text(text), const SizedBox(width: 8), MTaste(taste, pad: pad)])
+            : Text(text),
       );
 }
 

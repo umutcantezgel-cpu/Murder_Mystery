@@ -92,7 +92,9 @@ class _AkteSeiteState extends State<AkteSeite> {
                   );
                 }
                 final akte = liste[index];
+                final breit = MRahmen.doppelseite(context);
                 return MRahmen(
+                  linkeSpalte: breit ? _Deckblatt(akte: akte, index: index) : null,
                   aktionen: [
                     zurueck,
                     if (akte.hat('steckbriefe'))
@@ -119,8 +121,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: MMass.s8),
-                      _Deckblatt(akte: akte, index: index),
+                      if (!breit) ...[const SizedBox(height: MMass.s8), _Deckblatt(akte: akte, index: index)],
                       FutureBuilder<AkteAuszug>(
                         future: _auszug,
                         builder: (context, snap) {
@@ -130,7 +131,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              if (lage != null) ...[const SizedBox(height: MMass.s32), _LageBlatt(akte: akte, lage: lage)],
+                              if (lage != null) ...[SizedBox(height: breit ? MMass.s16 : MMass.s32), _LageBlatt(akte: akte, lage: lage)],
                               if (a.personen.isNotEmpty || a.opfer != null) ...[
                                 const SizedBox(height: MMass.s32),
                                 _PersonenBlatt(akte: akte, auszug: a),

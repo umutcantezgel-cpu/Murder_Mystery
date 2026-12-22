@@ -89,6 +89,9 @@ class _SammlungSeiteState extends State<SammlungSeite> {
             builder: (context) => Scaffold(
               backgroundColor: MFarben.von(context).grund,
               body: MRahmen(
+                // Breit steht der Titel in der linken Spalte.
+                titel: MRahmen.doppelseite(context) ? l.karten_sammlung_titel : null,
+                untertitel: MRahmen.doppelseite(context) ? l.karten_sammlung_text : null,
                 aktionen: [
                   MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.start)),
                   MKnopf(text: l.karten_deck_bearbeiten, icon: Icons.style_rounded, onPressed: () => context.push(Routes.sammlungDeck)),
@@ -97,10 +100,12 @@ class _SammlungSeiteState extends State<SammlungSeite> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    GanzeWorte(l.karten_sammlung_titel, style: MSchrift.von(context).titel),
-                    const SizedBox(height: 6),
-                    Text(l.karten_sammlung_text, style: MSchrift.von(context).leise),
-                    const SizedBox(height: MMass.s20),
+                    if (!MRahmen.doppelseite(context)) ...[
+                      GanzeWorte(l.karten_sammlung_titel, style: MSchrift.von(context).titel),
+                      const SizedBox(height: 6),
+                      Text(l.karten_sammlung_text, style: MSchrift.von(context).leise),
+                      const SizedBox(height: MMass.s20),
+                    ],
                     _inhalt(context, snap, daten, aktiv),
                   ],
                 ),
@@ -184,8 +189,7 @@ class _Reiter extends StatelessWidget {
       label: text,
       onTap: onTap,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: MTipp(
         onTap: onTap,
         child: AnimatedContainer(
           duration: MBewegung.schnell(context),
@@ -257,8 +261,11 @@ class _Akte extends StatelessWidget {
         LayoutBuilder(
           builder: (context, box) {
             const abstand = MMass.s12;
-            final spalten = box.maxWidth >= 640 ? 4 : (box.maxWidth >= 420 ? 3 : 2);
-            final breite = (box.maxWidth - abstand * (spalten - 1)) / spalten;
+            // Breit steht die Figur links neben ihren drei Karten.
+            final quer = box.maxWidth >= 760;
+            final spalten = quer ? 3 : (box.maxWidth >= 640 ? 4 : (box.maxWidth >= 420 ? 3 : 2));
+            final platz = quer ? box.maxWidth - _Figur.kopfBreite - MMass.s20 : box.maxWidth;
+            final breite = (platz - abstand * (spalten - 1)) / spalten;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -271,6 +278,7 @@ class _Akte extends StatelessWidget {
                     kartenBreite: breite,
                     abstand: abstand,
                     nr: i,
+                    quer: quer,
                   ),
               ],
             );
@@ -292,7 +300,14 @@ class _Figur extends StatelessWidget {
     required this.kartenBreite,
     required this.abstand,
     required this.nr,
+    this.quer = false,
   });
+
+  /// Breite der Kopfkarte, wenn sie neben den Karten steht.
+  static const kopfBreite = 250.0;
+
+  /// Kopfkarte links, Karten rechts daneben (breiter Bildschirm).
+  final bool quer;
 
   final String figurId;
   final KartenFigur? figur;
@@ -317,61 +332,64 @@ class _Figur extends StatelessWidget {
     final klasse = figurId.startsWith('klasse:') ? figurId.substring('klasse:'.length) : null;
     final gross = MediaQuery.textScalerOf(context).scale(1) > 1.3;
     final zaehler = Text(l.karten_figur_fortschritt(besessen, karten.length), style: MPapierSchrift.hand.copyWith(fontSize: 22));
-    return Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: MBlatt(
-              art: PapierArt.karteikarte,
-              kopfLinie: 6,
-              linien: false,
-              randFarbe: figur?.farbe,
-              neigung: nr.isEven ? -0.003 : 0.004,
-              samen: akteSamen(figurId),
-              padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-              child: Row(
+    final kopf = Semantics(
+      header: true,
+      child: MBlatt(
+        art: PapierArt.karteikarte,
+        kopfLinie: 6,
+        linien: false,
+        randFarbe: figur?.farbe,
+        neigung: nr.isEven ? -0.003 : 0.004,
+        samen: akteSamen(figurId),
+        padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+        child: Row(
+          children: [
+            if (look != null) ...[
+              ExcludeSemantics(child: MFotoabzug(look: look, groesse: 40, neigung: nr.isEven ? -0.05 : 0.04, akzent: figur?.farbe)),
+              const SizedBox(width: MMass.s12),
+            ] else if (klasse != null) ...[
+              _Abzeichen(icon: GameIcons.cls(klasse)),
+              const SizedBox(width: MMass.s12),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (look != null) ...[
-                    ExcludeSemantics(child: MFotoabzug(look: look, groesse: 40, neigung: nr.isEven ? -0.05 : 0.04, akzent: figur?.farbe)),
-                    const SizedBox(width: MMass.s12),
-                  ] else if (klasse != null) ...[
-                    _Abzeichen(icon: GameIcons.cls(klasse)),
-                    const SizedBox(width: MMass.s12),
-                  ],
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        GanzeWorte(name, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
-                        if ((figur?.titel ?? '').isNotEmpty)
-                          GanzeWorte(figur!.titel, style: MPapierSchrift.maschine.copyWith(fontSize: 12, height: 1.3, color: MRoh.tinteLeise)),
-                        // Bei großer Schrift steht der Fortschritt unter dem Namen.
-                        if (gross) zaehler,
-                      ],
-                    ),
-                  ),
-                  if (!gross) ...[const SizedBox(width: MMass.s8), zaehler],
+                  GanzeWorte(name, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
+                  if ((figur?.titel ?? '').isNotEmpty)
+                    GanzeWorte(figur!.titel, style: MPapierSchrift.maschine.copyWith(fontSize: 12, height: 1.3, color: MRoh.tinteLeise)),
+                  // Bei großer Schrift steht der Fortschritt unter dem Namen.
+                  if (gross) zaehler,
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: MMass.s16),
-          Wrap(
-            spacing: abstand,
-            runSpacing: abstand,
-            children: [
-              for (final k in karten)
-                SizedBox(
-                  width: kartenBreite,
-                  child: _Kachel(def: k, figur: figur, figurName: name, besitz: meta.besitz[k.id], meta: meta),
-                ),
-            ],
-          ),
-        ],
+            if (!gross) ...[const SizedBox(width: MMass.s8), zaehler],
+          ],
+        ),
       ),
+    );
+    final auslage = Wrap(
+      spacing: abstand,
+      runSpacing: abstand,
+      children: [
+        for (final k in karten)
+          SizedBox(
+            width: kartenBreite,
+            child: _Kachel(def: k, figur: figur, figurName: name, besitz: meta.besitz[k.id], meta: meta),
+          ),
+      ],
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s32),
+      child: quer
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [SizedBox(width: kopfBreite, child: kopf), const SizedBox(width: MMass.s20), Expanded(child: auslage)],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [kopf, const SizedBox(height: MMass.s16), auslage],
+            ),
     );
   }
 }
@@ -428,9 +446,8 @@ class _Kachel extends StatelessWidget {
       label: semantik,
       onTap: () => _oeffnen(context),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: MTipp(
         key: ValueKey('karte-${def.id}'),
-        behavior: HitTestBehavior.opaque,
         onTap: () => _oeffnen(context),
         child: Stack(
           clipBehavior: Clip.none,

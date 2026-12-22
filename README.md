@@ -228,6 +228,23 @@ verlangt eine Deinstallation. Details: `tool/ci/signing/README.md`. Die IPA ist 
 Gesetzte Werte gehen über `tool/ci/dart_defines.sh` als `--dart-define` in APK, IPA und `build.sh`.
 `tool/ci/check_server_url.py` weist falsche Formate und geheime Schlüssel ab.
 
+### PC und Steam
+
+`.github/workflows/desktop.yml` baut die App für Windows, Linux (auch Steam Deck) und macOS und lädt sie auf Wunsch zu
+Steam hoch. Konto, Fristen, Bilder, Texte und Upload stehen in **[steam/README.md](steam/README.md)**.
+
+Am Rechner startet das Spiel im Vollbild (F11 schaltet um). Ab 1100 Pixeln Breite wird aus jeder Seite eine
+Doppelseite. Gespielt wird mit Maus, Tastatur oder Controller:
+
+| Taste | Controller | Wirkung |
+| --- | --- | --- |
+| Pfeile | Kreuz, linker Stick | Knopf wählen |
+| W A S D | linker Stick | auf der Karte laufen |
+| Eingabe, E | A | drücken, ansprechen, durchsuchen |
+| Esc | B | zurück |
+| L, N | X, Y | Liste und Notizbuch auf der Karte |
+| Bild auf und ab | rechter Stick, LB, RB | lesen |
+
 ## Online-Relais
 
 Online-Abende laufen **ohne eigenen Server** über ein **Supabase-Realtime-Projekt** (Free-Plan, Grenzen gelten).

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../tokens.dart';
 import 'material.dart';
 import 'zeichen.dart';
+import '../widgets/m_tipp.dart';
 
 /// Aktenmappe aus Manilakarton mit Reiter: das Muster der Mordakte.
 ///
@@ -226,8 +227,7 @@ class MReiterleiste extends StatelessWidget {
               child: Semantics(
                 selected: i == gewaehlt,
                 button: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
+                child: MTipp(
                   onTap: () => onWahl(i),
                   child: AnimatedContainer(
                     duration: MBewegung.schnell(context),

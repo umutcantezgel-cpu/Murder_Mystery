@@ -38,7 +38,7 @@ bool erzaehltextOffen(PartySitzung s) => s.istVorleser && (!s.erzaehlerAmPult ||
 /// die Stimme liest ab ihm weiter und meldet jeden Baustein über
 /// [onBaustein], damit Bild und Text zusammen weiterschalten.
 class ErzaehlerFeld extends StatefulWidget {
-  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein});
+  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher});
 
   final PartySitzung sitzung;
 
@@ -59,6 +59,10 @@ class ErzaehlerFeld extends StatefulWidget {
 
   /// Die Stimme beginnt den Baustein mit diesem Index in [kennungen].
   final ValueChanged<int>? onBaustein;
+
+  /// Steht über der Tafel eines Bausteins, etwa wen er betrifft. Bleibt sichtbar,
+  /// auch wenn der Text zugedeckt ist oder jemand anderes vorliest.
+  final Widget? Function(String kennung)? vorher;
 
   @override
   State<ErzaehlerFeld> createState() => _ErzaehlerFeldState();
@@ -193,6 +197,19 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   @override
   Widget build(BuildContext context) {
     final kennungen = _bekannte;
+    final vorher = [
+      for (final k in kennungen)
+        ?widget.vorher?.call(k),
+    ];
+    if (vorher.isEmpty || (s.istVorleser && !(s.erzaehlerAmPult && !s.pultOffen))) return _feld(context, kennungen);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [_feld(context, kennungen), const SizedBox(height: 12), ...vorher],
+    );
+  }
+
+  Widget _feld(BuildContext context, List<String> kennungen) {
     // Vorleser-Sitz (M3): Wer nicht vorliest, sieht nur, dass vorgelesen wird.
     if (!s.istVorleser) {
       if (kennungen.isEmpty) return const SizedBox.shrink();
@@ -245,6 +262,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
         const SizedBox(height: 16),
         for (var i = 0; i < kennungen.length; i++)
           if (!widget.verborgen.contains(kennungen[i]) && (nur == null || kennungen[i] == einzeln)) ...[
+            ?widget.vorher?.call(kennungen[i]),
             _tafel(nur == null ? i : 0, kennungen[i]),
             const SizedBox(height: 12),
           ],
