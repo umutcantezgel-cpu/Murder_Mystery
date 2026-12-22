@@ -103,7 +103,9 @@ jobs:
 
   appstore:
     name: App-Store-Archiv (iOS)
-    runs-on: macos-15
+    # Auf macos-15 (ARM) war oft kein Rechner frei, der Lauf brach dann nach 15 Minuten ab. Intel startet sofort,
+    # hat dieselben Xcode-Versionen und steht bei GitHub bis August 2027 bereit.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
