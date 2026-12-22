@@ -161,6 +161,30 @@ Probe schlaggitarre(double f0, double dauer, double v, KlangZufall z) {
   return q;
 }
 
+/// Oud: bundlose Laute mit doppelten Darmsaiten, dunkel und trocken; das Paar
+/// ist nie ganz gleich gestimmt, das Plektrum schlägt hörbar auf.
+Probe oud(double f0, double dauer, double v, KlangZufall z) {
+  final t = klemme(1.7 * math.pow(2, -(midiVon(f0) - 45) / 20), 0.45, 2.2);
+  final p = Float64List(((t + 0.3) * musikRate).ceil());
+  final cent = 3.0 + 2.5 * z.naechste();
+  for (final (g, um) in [(1.0, -cent / 2), (0.8, cent / 2)]) {
+    final s = _saite(f0 * math.pow(2, um / 1200), t + 0.15, z, zupf: 0.11 + 0.03 * z.naechste(), hell: 1.12 - 0.28 * v, t60: t, daempf: 1500, gleiten: 0.0035, a: 0.24 * (0.4 + 0.6 * v), fMax: 7500);
+    final ab = um > 0 ? (0.004 * musikRate).round() : 0;
+    for (var i = 0; i < s.length && i + ab < p.length; i++) {
+      p[i + ab] += s[i] * g;
+    }
+  }
+  _geraeusch(p, z, 0.11 * v, 0.005, () => Filter.band(2300, q: 0.7));
+  _geraeusch(p, z, 0.07 * v, 0.018, () => Filter.band(330, q: 1.3));
+  for (final k in [Filter.glocke(135, 3.5, q: 1.7), Filter.glocke(310, 3, q: 1.6), Filter.glocke(780, 2, q: 1.4), Filter.glocke(3600, -3, q: 0.8)]) {
+    k.lauf(p);
+  }
+  final q = Probe.mono(p);
+  daempfe(q, dauer + 0.25, 0.12);
+  kanten(q, ein: 0.0012, aus: 0.03);
+  return q;
+}
+
 /// E-Gitarre mit weichem Hals-Tonabnehmer; Tremolo und Federhall kommen im Bus.
 Probe twanggitarre(double f0, double dauer, double v, KlangZufall z) {
   final p = _saite(f0, dauer + 0.9, z, zupf: 0.17, hell: 0.8 - 0.15 * v, t60: 5.5, daempf: 2100, dehnung: 1.2e-4, gleiten: 0.0045, a: 0.3 * (0.45 + 0.55 * v), fMax: 7500);
@@ -825,6 +849,48 @@ Probe grossetrommel(double f0, double dauer, double v, KlangZufall z) {
   final q = Probe.mono(p);
   kanten(q, ein: 0.002, aus: 0.05);
   return q;
+}
+
+/// Rahmentrommel, Mitte: tiefes, rundes „Dum“ mit Fellklang.
+Probe trommelDum(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List((1.0 * musikRate).round());
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final t = i / musikRate;
+    ph += (86 + 22 * math.exp(-t / 0.03)) / musikRate;
+    p[i] = math.sin(zweiPi * ph) * math.exp(-t / 0.15) * 0.6 * v;
+  }
+  mode(p, 141, 0.2 * v, 0.28);
+  mode(p, 188, 0.12 * v, 0.2);
+  _geraeusch(p, z, 0.2 * v, 0.012, () => Filter.band(620, q: 0.7));
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0015, aus: 0.05);
+  return q;
+}
+
+/// Rahmentrommel, Rand: trockenes „Tek“.
+Probe trommelTek(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List((0.25 * musikRate).round());
+  mode(p, 465 * (1 + 0.02 * z.rauschen()), 0.26 * v, 0.09);
+  mode(p, 790, 0.2 * v, 0.06);
+  mode(p, 1310, 0.12 * v, 0.04);
+  _geraeusch(p, z, 0.3 * v, 0.006, () => Filter.band(2600, q: 0.6));
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0005, aus: 0.02);
+  return q;
+}
+
+/// Schellenpaar einer Rahmentrommel: kurzes, silbriges Rascheln.
+Probe schellen(double f0, double dauer, double v, KlangZufall z) {
+  final p = Probe.neu(0.35);
+  for (final x in [p.l, p.r]) {
+    for (var k = 0; k < 7; k++) {
+      mode(x, 4200 + 5200 * z.naechste(), 0.05 * v, 0.05 + 0.12 * z.naechste(), phase: 6 * z.naechste());
+    }
+    _geraeusch(x, z, 0.12 * v, 0.02, () => Filter.band(7200, q: 0.8));
+  }
+  kanten(p, ein: 0.002, aus: 0.05);
+  return p;
 }
 
 /// Herzschlag: zwei dumpfe Schläge, der zweite leiser.

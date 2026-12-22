@@ -18,6 +18,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_neon': atmoNeonStereo,
   'atmo_studio': atmoStudio,
   'atmo_garten': atmoGarten,
+  'atmo_wueste': atmoWueste,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
@@ -289,6 +290,72 @@ Bus atmoGarten() {
   b.mische(donnerGrollen(z, 7, fern: 1.5), _n(9), g: 0.14, lage: -0.3);
   b.mische(donnerGrollen(z, 8, fern: 2), _n(26), g: 0.12, lage: 0.35);
   b.addiere(Raum.saal().hall(rinne..addiere(glas, 0.2)), 0.35);
+  return _fertig(b, -28);
+}
+
+/// Nacht im Ausgrabungslager nach dem Sturm: Wind über den Dünen, Sand rieselt
+/// gegen die Zeltbahn, das Tuch schlägt, und weit weg ruft ein Schakal.
+Bus atmoWueste() {
+  final n = _n(40), z = KlangZufall(1327);
+  final boe = RingKurve(z, n, 9), feiner = RingKurve(z, n, 31);
+  double zug(int i) => math.pow(boe.bei(i), 1.6).toDouble();
+  final b = _bett(n, z, [() => Filter.tief(620), () => Filter.hoch(110), () => Filter.glocke(330, 4, q: 0.9)], gleich: 0.25, huelle: (i) => 0.34 * (0.2 + 1.1 * zug(i)));
+  // Sand: feines Zischen, das jeder Böe ein wenig nachläuft.
+  final spaet = _n(0.7);
+  b.addiere(_bett(n, z, [() => Filter.hoch(2600), () => Filter.tief(6500)], gleich: 0.1, rosa: false, huelle: (i) => 0.26 * zug((i - spaet + n) % n) * (0.35 + 0.65 * feiner.bei(i))));
+  final koerner = Bus(n);
+  _tropfen(koerner, z, jeSekunde: 90, fMin: 1900, fMax: 5200, staerke: 0.2, t60: 0.012, haerte: 3.2);
+  for (var i = 0; i < n; i++) {
+    final h = 0.15 + 1.1 * zug((i - spaet + n) % n);
+    koerner.l[i] *= h;
+    koerner.r[i] *= h;
+  }
+  b.addiere(koerner);
+  // Zeltbahn: In starken Böen flattert das Tuch in Schüben.
+  for (var t = 0.6; t < 39; t += 0.7 + 1.1 * z.naechste()) {
+    final ab = _n(t), g = zug(ab);
+    if (g < 0.22) continue;
+    final schlaege = 2 + (5 * z.naechste()).floor(), hz = 9 + 5 * z.naechste();
+    final p = Float64List(_n(schlaege / hz + 0.2));
+    final f = Filter.band(240 + 160 * z.naechste(), q: 0.8), hell = Filter.band(1500, q: 0.6);
+    for (var i = 0; i < p.length; i++) {
+      final s = i / musikRate, k = (s * hz).floor(), im = s * hz - k;
+      if (k >= schlaege) break;
+      final x = z.rauschen();
+      p[i] = (f.schritt(x) + 0.25 * hell.schritt(x)) * math.exp(-im * 5) * math.min(1, im * 14) * math.exp(-k * 0.22);
+    }
+    b.mische(Probe.mono(p), ab, g: 1.7 * g, lage: 0.6 * z.rauschen());
+  }
+  // Ein Halteseil knarrt an seinem Pflock.
+  for (final t in const [5.2, 17.8, 31.4]) {
+    final p = Float64List(_n(0.7));
+    var ph = 0.0;
+    final r1 = Filter.band(520, q: 6), r2 = Filter.band(1180, q: 7);
+    for (var i = 0; i < p.length; i++) {
+      final s = i / p.length;
+      ph += (26 + 34 * math.sin(math.pi * s)) / musikRate;
+      if (ph >= 1) ph -= 1;
+      final x = (ph < 0.04 ? 1.0 : 0.0) * math.sin(math.pi * s);
+      p[i] = r1.schritt(x) + 0.7 * r2.schritt(x);
+    }
+    b.mische(Probe.mono(p), _n(t), g: 0.42, lage: 0.35);
+  }
+  // Schakal: ein Ruf, der hochzieht, kippt und in kurzen Lauten endet.
+  final ruf = Bus(n);
+  for (final (t, um, lage) in const [(11.5, 1.0, -0.6), (13.6, 1.12, -0.35), (27.0, 0.94, 0.7)]) {
+    final p = Float64List(_n(2.0));
+    var ph = 0.0;
+    for (var i = 0; i < p.length; i++) {
+      final s = i / musikRate;
+      final f = um * (s < 1.25 ? 520 + 430 * weich(s / 0.45) + 25 * math.sin(zweiPi * 5.5 * s) - 120 * weich((s - 0.8) / 0.45) : 700 + 160 * math.sin(math.pi * klemme(((s - 1.25) % 0.24) / 0.16, 0, 1)));
+      final h = s < 1.25 ? weich(s / 0.12) * weich((1.25 - s) / 0.2) : 0.7 * math.sin(math.pi * klemme(((s - 1.25) % 0.24) / 0.16, 0, 1)) * weich((2.0 - s) / 0.3);
+      ph += zweiPi * f / musikRate;
+      p[i] = (math.sin(ph) + 0.35 * math.sin(2 * ph) + 0.12 * math.sin(3 * ph)) * h * 0.3;
+    }
+    ruf.mische(Probe.mono(p), _n(t), g: 0.12, lage: lage);
+  }
+  b.addiere(ruf, 0.12);
+  b.addiere(Raum.gewoelbe().hall(ruf), 0.45);
   return _fertig(b, -28);
 }
 

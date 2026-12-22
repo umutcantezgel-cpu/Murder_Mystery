@@ -8,6 +8,7 @@ import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
+import 'stuecke/siegel.dart';
 import 'stuecke/stiche.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
@@ -21,6 +22,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'blue_palm': bluePalm,
   'sendeschluss': sendeschluss,
   'abendfrieden': abendfrieden,
+  'siegel': siegel,
   'anklage': anklage,
   'finale': finale,
   'aufloesung': aufloesungHell,

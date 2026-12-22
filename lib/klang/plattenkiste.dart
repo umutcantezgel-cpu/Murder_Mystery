@@ -40,6 +40,7 @@ const platten = [
   Platte('blue_palm', 'Zimmer 7', Color(0xFF3FD1C9), akte: 'blue_palm'),
   Platte('sendeschluss', 'Bitte warten', Color(0xFFE0574A), akte: 'sendeschluss'),
   Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden'),
+  Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel'),
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
 ];
