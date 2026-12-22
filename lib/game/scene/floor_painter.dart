@@ -108,11 +108,63 @@ class FloorPainter {
 
   // --- Stile ---------------------------------------------------------------
 
+  /// Fase: helle Kante zum Licht (oben links), dunkle Kante gegenüber.
+  void _fase(Canvas c, Rect r, double hell, double dunkel, [double w = 0.014]) {
+    final l = Paint()
+      ..color = withAlpha(_white, hell)
+      ..strokeWidth = w
+      ..style = PaintingStyle.stroke;
+    c.drawPath(
+      Path()
+        ..moveTo(r.left, r.bottom)
+        ..lineTo(r.left, r.top)
+        ..lineTo(r.right, r.top),
+      l,
+    );
+    c.drawPath(
+      Path()
+        ..moveTo(r.right, r.top)
+        ..lineTo(r.right, r.bottom)
+        ..lineTo(r.left, r.bottom),
+      l..color = withAlpha(_black, dunkel),
+    );
+  }
+
+  /// Holzmaserung in einem Brett: zwei, drei feine Linien, selten ein Ast.
+  void _maserung(Canvas c, Rect r, Color dunkel, Rng rng, {required bool quer}) {
+    final p = Paint()
+      ..color = withAlpha(dunkel, 0.3)
+      ..strokeWidth = 0.007
+      ..style = PaintingStyle.stroke;
+    final n = 2 + rng.nextInt(2);
+    for (var i = 0; i < n; i++) {
+      final t = (i + 0.3 + rng.nextDouble() * 0.5) / n;
+      final bauch = (rng.nextDouble() - 0.5) * 0.05;
+      final path = Path();
+      if (quer) {
+        final y = r.top + r.height * t;
+        path
+          ..moveTo(r.left, y)
+          ..quadraticBezierTo(r.center.dx, y + bauch, r.right, y + bauch * 0.3);
+      } else {
+        final x = r.left + r.width * t;
+        path
+          ..moveTo(x, r.top)
+          ..quadraticBezierTo(x + bauch, r.center.dy, x + bauch * 0.3, r.bottom);
+      }
+      c.drawPath(path, p);
+    }
+    if (rng.chance(0.05)) {
+      c.drawOval(
+        Rect.fromCenter(center: Offset(r.left + r.width * (0.3 + rng.nextDouble() * 0.4), r.top + r.height * (0.3 + rng.nextDouble() * 0.4)), width: quer ? 0.06 : 0.035, height: quer ? 0.035 : 0.06),
+        Paint()..color = withAlpha(dunkel, 0.45),
+      );
+    }
+  }
+
+  /// Fischgrät-Würfel: je drei Stäbe quer und längs, jeder mit eigener Maserung.
   void _parquet(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    final line = Paint()
-      ..color = withAlpha(shade(alt, -0.35), 0.55)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.012;
+    final tief = shade(alt, -0.55);
     final fill = Paint();
     for (final t in g.tiles) {
       for (var j = 0; j < 2; j++) {
@@ -120,123 +172,145 @@ class FloorPainter {
           final bx = t.x + i * 0.5, by = t.y + j * 0.5;
           final horiz = (t.x * 2 + i + t.y * 2 + j).isEven;
           for (var k = 0; k < 3; k++) {
-            fill.color = mix(base, alt, 0.08 + rng.nextDouble() * 0.55);
-            final r = horiz
-                ? Rect.fromLTWH(bx, by + k / 6, 0.5, 1 / 6)
-                : Rect.fromLTWH(bx + k / 6, by, 1 / 6, 0.5);
+            final ton = mix(base, alt, 0.05 + rng.nextDouble() * 0.6);
+            final r = horiz ? Rect.fromLTWH(bx, by + k / 6, 0.5, 1 / 6) : Rect.fromLTWH(bx + k / 6, by, 1 / 6, 0.5);
+            fill.shader = Gradient.linear(horiz ? r.centerLeft : r.topCenter, horiz ? r.centerRight : r.bottomCenter, [shade(ton, horiz ? 0.07 : 0.0), shade(ton, horiz ? -0.05 : -0.12)]);
             c.drawRect(r, fill);
-            c.drawRect(r, line);
+            _maserung(c, r.deflate(0.01), tief, rng, quer: horiz);
+            _fase(c, r.deflate(0.006), 0.07, 0.42, 0.011);
           }
         }
       }
     }
-    _sheen(c, g, 0.05);
+    _sheen(c, g, 0.07);
   }
 
   void _planks(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
     final b = _bounds(g);
-    final joint = Paint()
-      ..color = withAlpha(shade(alt, -0.45), 0.7)
-      ..strokeWidth = 0.014
-      ..style = PaintingStyle.stroke;
-    final grain = Paint()
-      ..color = withAlpha(shade(alt, -0.3), 0.18)
-      ..strokeWidth = 0.008
-      ..style = PaintingStyle.stroke;
+    final tief = shade(alt, -0.55);
     final fill = Paint();
+    final nagel = Paint()..color = withAlpha(_black, 0.5);
     const pw = 0.25;
     for (var ry = b.top; ry < b.bottom - 1e-6; ry += pw) {
       var xs = b.left - rng.nextDouble() * 1.6;
       while (xs < b.right) {
         final len = 1.1 + rng.nextDouble() * 1.6;
-        fill.color = mix(base, alt, rng.nextDouble() * 0.6);
+        final ton = mix(base, alt, rng.nextDouble() * 0.7);
         final r = Rect.fromLTWH(xs, ry, len, pw);
+        fill.shader = Gradient.linear(r.topCenter, r.bottomCenter, [shade(ton, 0.06), shade(ton, -0.08)]);
         c.drawRect(r, fill);
-        c.drawLine(Offset(xs, ry), Offset(xs, ry + pw), joint);
-        final gy = ry + pw * (0.3 + rng.nextDouble() * 0.4);
-        c.drawLine(Offset(xs + 0.1, gy), Offset(xs + len * (0.4 + rng.nextDouble() * 0.5), gy), grain);
+        _maserung(c, r.deflate(0.012), tief, rng, quer: true);
+        _fase(c, r.deflate(0.006), 0.08, 0.5, 0.013);
+        for (final nx in [xs + 0.05, xs + len - 0.05]) {
+          c.drawCircle(Offset(nx, ry + 0.06), 0.012, nagel);
+          c.drawCircle(Offset(nx, ry + pw - 0.06), 0.012, nagel);
+        }
         xs += len;
       }
-      c.drawLine(Offset(b.left, ry), Offset(b.right, ry), joint);
     }
-    _sheen(c, g, 0.04);
+    _sheen(c, g, 0.05);
   }
 
   void _carpet(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    final motif = Paint()..color = withAlpha(alt, 0.16);
-    final dot = Paint()..color = withAlpha(alt, 0.22);
+    // Großzügiges Muster: Rauten mit Blüte im Wechsel mit kleinen Sternen.
+    final motiv = Paint()..color = withAlpha(alt, 0.15);
+    final linie = Paint()
+      ..color = withAlpha(alt, 0.24)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.02;
+    final tief = Paint()..color = withAlpha(shade(base, -0.45), 0.5);
     for (final t in g.tiles) {
       final cx = t.x + 0.5, cy = t.y + 0.5;
-      final path = Path()
-        ..moveTo(cx, cy - 0.2)
-        ..lineTo(cx + 0.2, cy)
-        ..lineTo(cx, cy + 0.2)
-        ..lineTo(cx - 0.2, cy)
+      Path raute(double r) => Path()
+        ..moveTo(cx, cy - r)
+        ..lineTo(cx + r, cy)
+        ..lineTo(cx, cy + r)
+        ..lineTo(cx - r, cy)
         ..close();
-      c.drawPath(path, motif);
-      c.drawCircle(Offset(t.x.toDouble(), t.y.toDouble()), 0.035, dot);
+      if ((t.x + t.y).isEven) {
+        c.drawPath(raute(0.42), tief);
+        c.drawPath(raute(0.42), linie);
+        c.drawPath(raute(0.32), motiv);
+        for (var i = 0; i < 4; i++) {
+          final w = i * math.pi / 2;
+          c.drawOval(Rect.fromCenter(center: Offset(cx + math.cos(w) * 0.12, cy + math.sin(w) * 0.12), width: i.isEven ? 0.16 : 0.09, height: i.isEven ? 0.09 : 0.16), motiv..color = withAlpha(alt, 0.3));
+        }
+        motiv.color = withAlpha(alt, 0.15);
+        c.drawCircle(Offset(cx, cy), 0.045, Paint()..color = withAlpha(alt, 0.5));
+      } else {
+        c.drawPath(raute(0.14), motiv);
+        c.drawPath(raute(0.2), linie);
+      }
+      c.drawCircle(Offset(t.x.toDouble(), t.y.toDouble()), 0.03, Paint()..color = withAlpha(alt, 0.32));
     }
     final room = g.room;
     if (room != null && room.w >= 2 && room.h >= 2) {
       final r = Rect.fromLTWH(room.x.toDouble(), room.y.toDouble(), room.w.toDouble(), room.h.toDouble());
-      c.drawRect(
-        r,
-        Paint()
-          ..color = withAlpha(shade(base, -0.4), 0.55)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.36,
-      );
-      c.drawRect(
-        r.deflate(0.24),
-        Paint()
-          ..color = withAlpha(alt, 0.5)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.07,
-      );
-      c.drawRect(
-        r.deflate(0.36),
-        Paint()
-          ..color = withAlpha(alt, 0.3)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.02,
-      );
+      Paint rand(Color f, double a, double w) => Paint()
+        ..color = withAlpha(f, a)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w;
+      c.drawRect(r.deflate(0.12), rand(shade(base, -0.5), 0.8, 0.44));
+      c.drawRect(r.deflate(0.32), rand(alt, 0.55, 0.035));
+      c.drawRect(r.deflate(0.06), rand(alt, 0.35, 0.025));
+      // Perlen in der Bordüre.
+      final perle = Paint()..color = withAlpha(alt, 0.42);
+      for (var x = r.left + 0.5; x < r.right; x += 0.5) {
+        c.drawCircle(Offset(x, r.top + 0.19), 0.035, perle);
+        c.drawCircle(Offset(x, r.bottom - 0.19), 0.035, perle);
+      }
+      for (var y = r.top + 0.5; y < r.bottom; y += 0.5) {
+        c.drawCircle(Offset(r.left + 0.19, y), 0.035, perle);
+        c.drawCircle(Offset(r.right - 0.19, y), 0.035, perle);
+      }
     }
-    // Flor-Struktur
-    final fib = Paint()..color = withAlpha(_white, 0.025);
+    // Flor: feine Striche in Laufrichtung.
+    final flor = Paint()
+      ..strokeWidth = 0.012
+      ..style = PaintingStyle.stroke;
     for (final t in g.tiles) {
-      for (var i = 0; i < 10; i++) {
-        c.drawCircle(Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble()), 0.04 + rng.nextDouble() * 0.06, fib);
+      for (var i = 0; i < 26; i++) {
+        final x = t.x + rng.nextDouble(), y = t.y + rng.nextDouble();
+        flor.color = withAlpha(rng.chance(0.5) ? _white : _black, 0.045);
+        c.drawLine(Offset(x, y), Offset(x + 0.06, y + 0.02), flor);
       }
     }
   }
 
   void _checker(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    final dark = Paint()..color = alt;
-    final vein = Paint()
-      ..color = withAlpha(shade(base, -0.4), 0.13)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.01;
-    final grout = Paint()
-      ..color = withAlpha(_black, 0.18)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.01;
+    final fill = Paint();
     for (final t in g.tiles) {
       final r = Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1);
-      if ((t.x + t.y).isOdd) {
-        c.drawRect(r, dark);
-      } else {
-        final p = Path()
-          ..moveTo(t.x + rng.nextDouble() * 0.3, t.y.toDouble())
-          ..quadraticBezierTo(t.x + 0.3 + rng.nextDouble() * 0.4, t.y + 0.5, t.x + 0.6 + rng.nextDouble() * 0.4, t.y + 1.0);
-        c.drawPath(p, vein);
+      final dunkel = (t.x + t.y).isOdd;
+      final f = dunkel ? alt : base;
+      fill.shader = Gradient.linear(r.topLeft, r.bottomRight, [shade(f, dunkel ? 0.12 : 0.06), f, shade(f, -0.14)], const [0, 0.5, 1]);
+      c.drawRect(r, fill);
+      // Marmoradern, je Platte anders.
+      final ader = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round;
+      for (var i = 0; i < 3; i++) {
+        ader
+          ..color = withAlpha(dunkel ? _white : shade(base, -0.55), dunkel ? 0.1 : 0.2)
+          ..strokeWidth = 0.008 + rng.nextDouble() * 0.014;
+        final x = t.x + rng.nextDouble(), y = t.y + rng.nextDouble() * 0.6;
+        c.save();
+        c.clipRect(r);
+        c.drawPath(
+          Path()
+            ..moveTo(x, y)
+            ..cubicTo(x + 0.2, y + 0.1, x - 0.15 + rng.nextDouble() * 0.3, y + 0.3, x + 0.3 * (rng.nextDouble() - 0.3), y + 0.6),
+          ader,
+        );
+        c.restore();
       }
-      c.drawRect(r, grout);
+      _fase(c, r.deflate(0.014), dunkel ? 0.12 : 0.3, 0.35, 0.018);
     }
-    _sheen(c, g, 0.07);
+    _sheen(c, g, 0.12);
   }
 
   void _tiles(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    final groutCol = mix(base, alt, 0.7);
+    final groutCol = mix(base, alt, 0.75);
     c.drawPath(_area(g.tiles), Paint()..color = groutCol);
     final fill = Paint();
     const n = 3;
@@ -244,53 +318,78 @@ class FloorPainter {
     for (final t in g.tiles) {
       for (var j = 0; j < n; j++) {
         for (var i = 0; i < n; i++) {
-          fill.color = mix(base, _white, rng.nextDouble() * 0.08);
-          c.drawRRect(
-            RRect.fromRectAndRadius(Rect.fromLTWH(t.x + i * s + 0.018, t.y + j * s + 0.018, s - 0.036, s - 0.036), const Radius.circular(0.02)),
-            fill,
-          );
+          final eck = (t.x * n + i + t.y * n + j).isEven;
+          final f = mix(mix(base, _white, rng.nextDouble() * 0.09), alt, eck ? 0.0 : 0.1 + rng.nextDouble() * 0.06);
+          final r = Rect.fromLTWH(t.x + i * s + 0.016, t.y + j * s + 0.016, s - 0.032, s - 0.032);
+          fill.shader = Gradient.linear(r.topLeft, r.bottomRight, [shade(f, 0.08), shade(f, -0.06)]);
+          c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.025)), fill);
+          _fase(c, r.deflate(0.008), 0.28, 0.16, 0.012);
         }
       }
     }
-    _sheen(c, g, 0.06);
+    _sheen(c, g, 0.1);
   }
 
   void _stone(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    c.drawPath(_area(g.tiles), Paint()..color = shade(alt, -0.1));
+    c.drawPath(_area(g.tiles), Paint()..color = shade(alt, -0.45));
     final fill = Paint();
+    final korn = Paint();
     for (final t in g.tiles) {
       final rects = <Rect>[];
       final r = Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1);
-      final k = rng.nextInt(3);
+      final k = rng.nextInt(4);
+      final s = 0.36 + rng.nextDouble() * 0.28;
       if (k == 0) {
         rects.add(r);
       } else if (k == 1) {
-        final s = 0.35 + rng.nextDouble() * 0.3;
         rects
           ..add(Rect.fromLTWH(r.left, r.top, 1, s))
           ..add(Rect.fromLTWH(r.left, r.top + s, 1, 1 - s));
-      } else {
-        final s = 0.35 + rng.nextDouble() * 0.3;
+      } else if (k == 2) {
         rects
           ..add(Rect.fromLTWH(r.left, r.top, s, 1))
           ..add(Rect.fromLTWH(r.left + s, r.top, 1 - s, 1));
+      } else {
+        rects
+          ..add(Rect.fromLTWH(r.left, r.top, 1, s))
+          ..add(Rect.fromLTWH(r.left, r.top + s, s, 1 - s))
+          ..add(Rect.fromLTWH(r.left + s, r.top + s, 1 - s, 1 - s));
       }
       for (final q in rects) {
-        fill.color = mix(base, alt, rng.nextDouble() * 0.45);
-        c.drawRRect(RRect.fromRectAndRadius(q.deflate(0.03), const Radius.circular(0.06)), fill);
-        if (rng.chance(0.25)) {
-          final crack = Paint()
-            ..color = withAlpha(_black, 0.2)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 0.01;
-          final p = Path()
-            ..moveTo(q.left + q.width * rng.nextDouble(), q.top + 0.05)
-            ..lineTo(q.left + q.width * rng.nextDouble(), q.center.dy)
-            ..lineTo(q.left + q.width * rng.nextDouble(), q.bottom - 0.08);
-          c.drawPath(p, crack);
+        final f = mix(shade(base, 0.04), alt, rng.nextDouble() * 0.5);
+        final p = q.deflate(0.026);
+        final form = RRect.fromRectAndRadius(p, Radius.circular(0.05 + rng.nextDouble() * 0.05));
+        fill.shader = Gradient.linear(p.topLeft, p.bottomRight, [shade(f, 0.1), f, shade(f, -0.16)], const [0, 0.45, 1]);
+        c.drawRRect(form, fill);
+        c.save();
+        c.clipRRect(form);
+        // Flecken und Körnung, ausgetretene Mitte.
+        for (var i = 0; i < 3; i++) {
+          korn.color = withAlpha(rng.chance(0.5) ? _white : _black, 0.045);
+          c.drawOval(Rect.fromCenter(center: Offset(p.left + p.width * rng.nextDouble(), p.top + p.height * rng.nextDouble()), width: 0.2 + rng.nextDouble() * 0.3, height: 0.12 + rng.nextDouble() * 0.2), korn);
         }
+        for (var i = 0; i < 9; i++) {
+          korn.color = withAlpha(rng.chance(0.4) ? _white : _black, 0.16);
+          c.drawCircle(Offset(p.left + p.width * rng.nextDouble(), p.top + p.height * rng.nextDouble()), 0.007 + rng.nextDouble() * 0.01, korn);
+        }
+        if (rng.chance(0.18)) {
+          final x = p.left + p.width * rng.nextDouble(), y = p.top;
+          final riss = Path()
+            ..moveTo(x, y)
+            ..lineTo(x + (rng.nextDouble() - 0.5) * 0.2, y + p.height * 0.4)
+            ..lineTo(x + (rng.nextDouble() - 0.5) * 0.35, y + p.height * 0.75);
+          final rp = Paint()
+            ..color = withAlpha(_black, 0.4)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.012;
+          c.drawPath(riss, rp);
+          c.drawPath(riss.shift(const Offset(0.012, 0.012)), rp..color = withAlpha(_white, 0.1));
+        }
+        c.restore();
+        _fase(c, p.deflate(0.012), 0.13, 0.3, 0.022);
       }
     }
+    _sheen(c, g, 0.03);
   }
 
   void _metal(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
@@ -502,14 +601,15 @@ class FloorPainter {
       }
       final prop = props[t];
       if (prop != null && prop.spec.blocks) {
-        final tall = prop.spec.height >= 1.2;
-        final ctr = Offset(x + 0.55, y + 0.55);
-        final rad = tall ? 0.85 : 0.68;
-        c.drawCircle(
-          ctr,
-          rad,
+        // Weicher Schlagschatten, vom Licht weg nach vorn rechts versetzt.
+        final h = prop.spec.height;
+        final weit = (0.05 + h * 0.09).clamp(0.05, 0.22);
+        final form = RRect.fromRectAndRadius(Rect.fromLTRB(x + 0.06, y + 0.06, x + 0.94 + weit, y + 0.94 + weit), const Radius.circular(0.12));
+        c.drawRRect(
+          form,
           Paint()
-            ..shader = Gradient.radial(ctr, rad, [withAlpha(_black, tall ? 0.5 : 0.4), withAlpha(_black, 0)]),
+            ..color = withAlpha(_black, h >= 1.2 ? 0.46 : 0.38)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.09),
         );
       }
     }

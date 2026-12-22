@@ -79,8 +79,14 @@ class PropPainter {
     }
   }
 
+  /// Möbel aus Holz: Ihre Flächen zeigen Maserung.
+  static const _holz = {
+    'table', 'chair', 'desk', 'bookshelf', 'cabinet', 'wardrobe', 'clock', 'crate', 'counter', 'bed', //
+    'party_tafel', 'party_buffet', 'party_theke', 'party_anrichte',
+  };
+
   void paint(Canvas c, PropDef p, {bool east = false}) {
-    final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east);
+    final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east)..maserung = _holz.contains(p.type);
     final custom = parseHex(p.color);
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
     if (p.type.startsWith('party_') && _party.paint(pen, p)) return;

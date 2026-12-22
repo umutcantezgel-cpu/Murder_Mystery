@@ -10,13 +10,16 @@ import 'lighting.dart';
 import 'palette.dart';
 import 'prop_painter.dart';
 
-/// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten.
+/// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten. Das Bild ist
+/// rundum etwas größer als [dst] ([quelle] ist der Ausschnitt darin): So
+/// mischt die Glättung an den Stößen Nachbarpixel statt Leere hinein.
 class KulissenStueck {
   final Rect dst;
+  final Rect quelle;
   final Image? bild;
   final Picture? ersatz;
 
-  KulissenStueck(this.dst, this.bild, this.ersatz);
+  KulissenStueck(this.dst, this.quelle, this.bild, this.ersatz);
 }
 
 /// Kulisse rund um die Karte (M4, nur Darstellung): Gelände, Bäume, Gleise
@@ -44,12 +47,13 @@ class Kulisse {
 
   /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten).
   void zeichne(Canvas c, Rect cull, [Paint? paint]) {
-    final p = paint ?? (Paint()..filterQuality = FilterQuality.medium);
+    // Ohne Kantenglättung schließen die Stücke lückenlos aneinander.
+    final p = (paint ?? (Paint()..filterQuality = FilterQuality.medium))..isAntiAlias = false;
     for (final s in stuecke) {
       if (!s.dst.overlaps(cull)) continue;
       final b = s.bild;
       if (b != null) {
-        c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), s.dst, p);
+        c.drawImageRect(b, s.quelle, s.dst, p);
       } else if (s.ersatz != null) {
         c.save();
         c.clipRect(s.dst);
@@ -406,12 +410,12 @@ class _Plan {
       final d = (a.x + a.y).compareTo(b.x + b.y);
       return d != 0 ? d : a.x.compareTo(b.x);
     });
-    const zelle = 512.0;
+    const zelle = 512.0, rand = 4.0;
     final kacheln = <(int, int), List<Pt>>{};
     final dingeJe = <(int, int), List<_Ding>>{};
     void eintragen<T>(Map<(int, int), List<T>> ziel, Rect r, T wert) {
-      for (var j = (r.top / zelle).floor(); j <= (r.bottom / zelle).floor(); j++) {
-        for (var i = (r.left / zelle).floor(); i <= (r.right / zelle).floor(); i++) {
+      for (var j = ((r.top - rand) / zelle).floor(); j <= ((r.bottom + rand) / zelle).floor(); j++) {
+        for (var i = ((r.left - rand) / zelle).floor(); i <= ((r.right + rand) / zelle).floor(); i++) {
           (ziel[(i, j)] ??= []).add(wert);
         }
       }
@@ -434,8 +438,9 @@ class _Plan {
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
       final rec = PictureRecorder();
       final c = Canvas(rec);
-      c.clipRect(rect);
-      c.saveLayer(rect, Paint());
+      final gross = rect.inflate(rand);
+      c.clipRect(gross);
+      c.saveLayer(gross, Paint());
       _zeichneZelle(c, tiles, ds, maske);
       c.restore();
       final welt = rec.endRecording();
@@ -444,19 +449,20 @@ class _Plan {
         final rec2 = PictureRecorder();
         final c2 = Canvas(rec2);
         c2.scale(res);
-        c2.translate(-rect.left, -rect.top);
+        c2.translate(-gross.left, -gross.top);
         c2.drawPicture(welt);
         final pic = rec2.endRecording();
-        bild = pic.toImageSync((zelle * res).ceil(), (zelle * res).ceil());
+        bild = pic.toImageSync((gross.width * res).ceil(), (gross.height * res).ceil());
         pic.dispose();
       } catch (_) {
         bild = null;
       }
+      final quelle = Rect.fromLTWH(rand * res, rand * res, zelle * res, zelle * res);
       if (bild != null) {
         welt.dispose();
-        stuecke.add(KulissenStueck(rect, bild, null));
+        stuecke.add(KulissenStueck(rect, quelle, bild, null));
       } else {
-        stuecke.add(KulissenStueck(rect, null, welt));
+        stuecke.add(KulissenStueck(rect, quelle, null, welt));
       }
     }
     maske?.dispose();
