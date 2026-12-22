@@ -260,9 +260,8 @@ class LobbyPlatz extends StatelessWidget {
     return Semantics(
       button: true,
       hint: l.online_lobby_wahl_hinweis,
-      child: GestureDetector(
+      child: MTipp(
         key: ValueKey('lobby-platz-${s.id}'),
-        behavior: HitTestBehavior.opaque,
         onTap: () => zeigeLobbyWahl(context, stand: stand, spieler: s, befehl: befehl),
         child: karte,
       ),
@@ -405,8 +404,7 @@ class _FigurKachel extends StatelessWidget {
       label: vermerk.isEmpty ? name : '$name, $vermerk',
       excludeSemantics: true,
       onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: MTipp(
         onTap: onTap,
         child: Container(
           width: 104,

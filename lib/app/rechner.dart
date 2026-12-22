@@ -45,9 +45,25 @@ class Rechner {
       final p = await SharedPreferences.getInstance();
       final g = p.getDouble(_schluesselGroesse);
       if (g != null && groessen.contains(g)) groesse.value = g;
-      if (aktiv && (p.getBool(_schluesselVollbild) ?? true)) await setzeVollbild(true, merken: false);
+      if (aktiv && (p.getBool(_schluesselVollbild) ?? true)) {
+        await _fensterBereit();
+        await setzeVollbild(true, merken: false);
+      }
     } catch (e) {
       debugPrint('RECHNER start fehler $e');
+    }
+  }
+
+  /// Dart läuft schon, bevor das Fenster seinen Kanal angemeldet hat. Gewartet
+  /// wird kurz, damit das Fenster gleich im Vollbild erscheint.
+  Future<void> _fensterBereit() async {
+    for (var i = 0; i < 40; i++) {
+      try {
+        await _kanal.invokeMethod<bool>('istVollbild');
+        return;
+      } on MissingPluginException {
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+      }
     }
   }
 

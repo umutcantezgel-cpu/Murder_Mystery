@@ -53,6 +53,8 @@ class PartyRahmen extends StatelessWidget {
     this.untertitel,
     this.aktionen = const [],
     this.scroll = true,
+    this.linkeSpalte,
+    this.buehne = false,
   });
 
   final Widget child;
@@ -61,6 +63,10 @@ class PartyRahmen extends StatelessWidget {
   final String? untertitel;
   final List<Widget> aktionen;
   final bool scroll;
+
+  /// Wie bei [MRahmen]: feste linke Spalte und Szene über die ganze rechte Seite.
+  final Widget? linkeSpalte;
+  final bool buehne;
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +87,8 @@ class PartyRahmen extends StatelessWidget {
         ...aktionen,
       ],
       scroll: scroll,
+      linkeSpalte: linkeSpalte,
+      buehne: buehne,
       child: child,
     );
   }
@@ -104,7 +112,7 @@ class PartyFussHinweis extends InheritedWidget {
 
 /// Knopf im Kellerstil. [haupt] ist der warme Hauptknopf, sonst ein ruhiger
 /// Rahmenknopf. Dünner Mantel um [MKnopf] ([ganzeWorte] und [semantik] wie dort).
-class PartyKnopf extends StatelessWidget {
+class PartyKnopf extends StatelessWidget implements RahmenKnopf {
   const PartyKnopf({super.key, required this.text, required this.onPressed, this.haupt = true, this.icon, this.ganzeWorte = false, this.semantik});
 
   final String text;
@@ -113,6 +121,9 @@ class PartyKnopf extends StatelessWidget {
   final IconData? icon;
   final bool ganzeWorte;
   final String? semantik;
+
+  @override
+  bool get hauptaktion => haupt;
 
   @override
   Widget build(BuildContext context) => MKnopf(

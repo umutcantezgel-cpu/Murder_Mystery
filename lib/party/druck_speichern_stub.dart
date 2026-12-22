@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import '../l10n/gen/app_localizations_de.dart';
 import 'datei_speichern.dart';
 import 'datei_teilen.dart';
+import 'rechner_datei.dart';
 
 final _de = LDe();
 
@@ -19,11 +20,14 @@ final _de = LDe();
 bool aufAndroid = Platform.isAndroid;
 
 /// In der App: Mit [teilen] geht die Datei an das Teilen des Systems. Ohne
-/// [teilen] öffnet Android den Speichern-Dialog („Herunterladen“); iOS und der
-/// Rechner haben keinen Download und teilen auch dann (auf iOS bietet das
-/// Teilen-Fenster „In Dateien sichern“ und „Drucken“).
-Future<bool> dateiAnbieten(String name, Uint8List bytes, {String typ = 'application/pdf', Rect? ursprung, bool teilen = true}) =>
-    !teilen && aufAndroid
+/// [teilen] öffnet Android den Speichern-Dialog („Herunterladen“); iOS hat keinen
+/// Download und teilt auch dann (dort bietet das Teilen-Fenster „In Dateien
+/// sichern“ und „Drucken“). Am Rechner liegt die Datei gleich in „Downloads“ und
+/// öffnet sich zum Drucken.
+Future<bool> dateiAnbieten(String name, Uint8List bytes, {String typ = 'application/pdf', Rect? ursprung, bool teilen = true}) async =>
+    amRechner
+        ? await dateiAblegen(name, bytes) != null
+        : !teilen && aufAndroid
         ? dateiSpeichern(name, bytes, typ: typ, gespeichert: _de.druck_datei_gespeichert(name))
         : dateiTeilen(name, bytes, typ: typ, ursprung: ursprung);
 

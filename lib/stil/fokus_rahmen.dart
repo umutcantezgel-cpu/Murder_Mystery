@@ -21,6 +21,9 @@ class FokusRahmen extends StatefulWidget {
 
   static void verbergen() => _an.value = false;
 
+  /// Bedient gerade jemand mit Tastatur oder Controller?
+  static bool get sichtbar => _an.value;
+
   @override
   State<FokusRahmen> createState() => _FokusRahmenState();
 }

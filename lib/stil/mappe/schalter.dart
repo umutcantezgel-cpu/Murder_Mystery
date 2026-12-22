@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../tokens.dart';
 import 'material.dart';
+import '../widgets/m_tipp.dart';
 
 /// Kippschalter aus Messing (statt eines Material-Schalters): eine kleine Platte
 /// mit Hebel. Für den Bildschirmleser ein Schalter mit Zustand.
@@ -24,8 +25,7 @@ class MSchalter extends StatelessWidget {
       label: semantik,
       onTap: onChanged == null ? null : () => onChanged!(!wert),
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: MTipp(
         onTap: onChanged == null ? null : () => onChanged!(!wert),
         child: SizedBox(
           width: 64,

@@ -29,6 +29,7 @@ class GameView extends StatefulWidget {
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
+    this.fokus,
   });
 
   final GameSession session;
@@ -47,13 +48,16 @@ class GameView extends StatefulWidget {
   /// (Rückblende im Partymodus).
   final bool steuerung;
 
+  /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
+  final FocusNode? fokus;
+
   @override
   State<GameView> createState() => _GameViewState();
 }
 
 class _GameViewState extends State<GameView> {
   late MordakteGame _game;
-  final FocusNode _focus = FocusNode(debugLabel: 'MordakteScene');
+  late final FocusNode _focus = widget.fokus ?? FocusNode(debugLabel: 'MordakteScene');
   final JoystickState _joy = JoystickState();
 
   // Nicht-Joystick-Finger: Ping (langes Drücken) und Pinch-Zoom.
@@ -96,6 +100,13 @@ class _GameViewState extends State<GameView> {
       _game = _createGame(widget.session);
       WidgetsBinding.instance.addPostFrameCallback((_) => prev.dispose());
     }
+    // Ist die Szene wieder frei und nichts anderes gewählt, gehören ihr die Tasten.
+    if (widget.steuerung && !old.steuerung) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final jetzt = FocusManager.instance.primaryFocus;
+        if (mounted && widget.steuerung && (jetzt == null || jetzt is FocusScopeNode) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
+      });
+    }
   }
 
   @override
@@ -104,7 +115,7 @@ class _GameViewState extends State<GameView> {
     _joy.removeListener(_onJoy);
     _joy.dispose();
     _game.dispose();
-    _focus.dispose();
+    if (widget.fokus == null) _focus.dispose();
     super.dispose();
   }
 

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
+import '../app/rechner.dart';
 import '../app/router.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
@@ -52,6 +53,19 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       if (!mounted) return;
       if (!context.read<MetaStore>().hasName) showNameDialog(context, first: true);
     });
+  }
+
+  /// Am Rechner: das Programm schließen, nach einer Rückfrage.
+  Future<void> _beenden(BuildContext context) async {
+    final l = L.of(context);
+    final ja = await frageKarteikarte(
+      context,
+      titel: l.rechner_beenden_titel,
+      text: l.rechner_beenden_text,
+      ja: l.rechner_beenden,
+      nein: l.rechner_beenden_nein,
+    );
+    if (ja) await Rechner.instanz.beenden();
   }
 
   @override
@@ -234,6 +248,10 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
               knoepfe,
               const SizedBox(height: MMass.s20),
               karten,
+              if (Rechner.aktiv) ...[
+                const SizedBox(height: MMass.s20),
+                MKnopf(text: l.rechner_beenden, art: MKnopfArt.leise, icon: Icons.power_settings_new_rounded, onPressed: () => _beenden(context)),
+              ],
             ],
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kampagne),

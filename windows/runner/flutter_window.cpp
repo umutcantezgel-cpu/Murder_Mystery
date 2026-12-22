@@ -80,6 +80,10 @@ void FlutterWindow::SetFullscreen(bool on) {
                         &monitor)) {
       return;
     }
+    // Vor dem ersten Zeigen ist das Fenster noch verborgen; so soll es nicht zurückkommen.
+    if (windowed_placement_.showCmd != SW_SHOWMAXIMIZED) {
+      windowed_placement_.showCmd = SW_SHOWNORMAL;
+    }
     SetWindowLongPtr(window, GWL_STYLE, windowed_style_ & ~WS_OVERLAPPEDWINDOW);
     SetWindowPos(window, HWND_TOP, monitor.rcMonitor.left,
                  monitor.rcMonitor.top,

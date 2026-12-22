@@ -4242,5 +4242,114 @@
   "streifzug_zuschauer_titel": "Streifzug des Detektivs",
   "@streifzug_zuschauer_titel": {
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
+  },
+  "rechner_titel": "Bildschirm",
+  "@rechner_titel": {
+    "description": "Profil am Rechner: Abschnitt mit Vollbild und Größe"
+  },
+  "rechner_vollbild": "Vollbild",
+  "@rechner_vollbild": {
+    "description": "Schalter für das Vollbild (F11)"
+  },
+  "rechner_vollbild_an": "Vollbild ist an",
+  "@rechner_vollbild_an": {
+    "description": "Schalter Vollbild, Bildschirmleser"
+  },
+  "rechner_vollbild_aus": "Vollbild ist aus",
+  "@rechner_vollbild_aus": {
+    "description": "Schalter Vollbild, Bildschirmleser"
+  },
+  "rechner_groesse": "Größe der Schrift und Karten",
+  "@rechner_groesse": {
+    "description": "Regler für die Größe der Oberfläche"
+  },
+  "rechner_beenden": "Spiel beenden",
+  "@rechner_beenden": {
+    "description": "Knopf am Rechner: das Programm schließen"
+  },
+  "rechner_beenden_titel": "Feierabend?",
+  "@rechner_beenden_titel": {
+    "description": "Rückfrage vor dem Beenden, Titel"
+  },
+  "rechner_beenden_text": "Dein Fortschritt ist gespeichert.",
+  "@rechner_beenden_text": {
+    "description": "Rückfrage vor dem Beenden, Text"
+  },
+  "rechner_beenden_nein": "Weiterspielen",
+  "@rechner_beenden_nein": {
+    "description": "Rückfrage vor dem Beenden, bleiben"
+  },
+  "rechner_tasten": "Tasten",
+  "@rechner_tasten": {
+    "description": "Profil am Rechner: Überschrift der Tastenliste"
+  },
+  "rechner_taste_waehlen": "auswählen",
+  "@rechner_taste_waehlen": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_druecken": "drücken",
+  "@rechner_taste_druecken": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_zurueck": "zurück",
+  "@rechner_taste_zurueck": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_laufen": "laufen",
+  "@rechner_taste_laufen": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_ansprechen": "ansprechen, durchsuchen",
+  "@rechner_taste_ansprechen": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_pfeile": "Pfeile",
+  "@rechner_taste_pfeile": {
+    "description": "Tastenliste: Beschriftung der Taste"
+  },
+  "rechner_taste_eingabe": "Eingabe",
+  "@rechner_taste_eingabe": {
+    "description": "Tastenliste: Beschriftung der Taste"
+  },
+  "rechner_taste_liste": "Möglichkeiten auf der Karte",
+  "@rechner_taste_liste": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_notizbuch": "Notizbuch auf der Karte",
+  "@rechner_taste_notizbuch": {
+    "description": "Tastenliste"
+  },
+  "rechner_karte_hinweis": "Klick auf ein leuchtendes Ziel oder lauf mit W A S D hin und drück E. Das Mausrad holt die Szene näher.",
+  "@rechner_karte_hinweis": {
+    "description": "Karte am Rechner: Hinweis zur Steuerung, ersetzt den Hinweis zum Tippen"
+  },
+  "verlauf_titel": "Der Abend",
+  "@verlauf_titel": {
+    "description": "Linke Spalte am breiten Bildschirm: Verlauf des Abends"
+  },
+  "verlauf_rollen": "Rollen",
+  "@verlauf_rollen": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_auftakt": "Auftakt",
+  "@verlauf_auftakt": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_anklage": "Anklage",
+  "@verlauf_anklage": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_aufloesung": "Auflösung",
+  "@verlauf_aufloesung": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_runde": "Runde {nr}",
+  "@verlauf_runde": {
+    "description": "Verlauf des Abends, Station",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
   }
 }

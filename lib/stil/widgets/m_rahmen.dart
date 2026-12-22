@@ -5,6 +5,25 @@ import 'm_ganze_worte.dart';
 import 'm_hintergrund.dart';
 import 'roll_flaeche.dart';
 
+/// Ein Knopf im Fuß eines [MRahmen], der sagt, ob er die Hauptaktion ist. Auf
+/// der Doppelseite stehen Hauptaktionen über den übrigen Knöpfen.
+abstract interface class RahmenKnopf {
+  bool get hauptaktion;
+}
+
+/// Beilage für die linke Spalte aller Doppelseiten darunter, solange ein
+/// Bildschirm dort nichts Eigenes zeigt (am Abend: Akte und Verlauf der Nacht).
+class MRahmenBeilage extends InheritedWidget {
+  const MRahmenBeilage({super.key, required this.beilage, required super.child});
+
+  final Widget beilage;
+
+  static Widget? von(BuildContext context) => context.dependOnInheritedWidgetOfExactType<MRahmenBeilage>()?.beilage;
+
+  @override
+  bool updateShouldNotify(MRahmenBeilage alt) => alt.beilage != beilage;
+}
+
 /// Seitenrahmen des Spiels: Hintergrund ([MHintergrund]), Kopf (Marke, Titel,
 /// Untertitel), Inhalt und ein Fuß mit Aktionen. Der Inhalt ist auf
 /// [MMass.breite] begrenzt und rollt, solange [scroll] gilt.
@@ -23,6 +42,7 @@ class MRahmen extends StatelessWidget {
     this.kopf,
     this.linkeSpalte,
     this.einspaltig = false,
+    this.buehne = false,
   });
 
   /// Schlüssel eines Satzes unter den [aktionen], der die Knöpfe erklärt.
@@ -46,6 +66,10 @@ class MRahmen extends StatelessWidget {
 
   /// Auch auf breiten Bildschirmen eine einzelne Spalte.
   final bool einspaltig;
+
+  /// Auf der Doppelseite füllt der Inhalt die ganze rechte Seite bis an den Rand:
+  /// für Szenen, die Platz brauchen.
+  final bool buehne;
 
   /// Ab dieser Breite wird aus der Seite eine Doppelseite (PC, Steam Deck, großes Tablet quer).
   static const doppelseiteAb = 1100.0;
@@ -125,7 +149,10 @@ class MRahmen extends StatelessWidget {
     final s = MSchrift.von(context);
     // Die Hauptaktion steht zuoberst; ein Satz, der die Knöpfe erklärt, bleibt über ihnen.
     final saetze = [for (final a in aktionen) if (a.key != null && a.key == hinweisSchluessel) a];
-    final knoepfe = [for (final a in aktionen.reversed) if (!saetze.contains(a)) a];
+    bool haupt(Widget a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion;
+    final uebrige = [for (final a in aktionen) if (!saetze.contains(a)) a];
+    final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
+    final beilage = linkeSpalte ?? MRahmenBeilage.von(context);
     final links = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         padding: const EdgeInsets.only(top: MMass.s32, bottom: MMass.s32),
@@ -139,7 +166,7 @@ class MRahmen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   ..._kopfzeilen(s, titelGroesse: 38),
-                  if (linkeSpalte != null) ...[if (titel != null) const SizedBox(height: MMass.s24), linkeSpalte!],
+                  if (beilage != null) ...[if (titel != null) const SizedBox(height: MMass.s24), beilage],
                 ],
               ),
               if (aktionen.isNotEmpty)
@@ -165,6 +192,17 @@ class MRahmen extends StatelessWidget {
             mainAxisSize: scroll ? MainAxisSize.min : MainAxisSize.max,
             children: [kopf!, const SizedBox(height: MMass.s16), if (scroll) child else Expanded(child: child)],
           );
+    if (buehne) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(width: MMass.s32),
+          SizedBox(width: _spalte, child: FocusTraversalGroup(child: links)),
+          const SizedBox(width: MMass.s32),
+          Expanded(child: inhalt),
+        ],
+      );
+    }
     const polster = EdgeInsets.fromLTRB(MMass.s32, MMass.s32, MMass.s24, MMass.s32);
     return Center(
       child: ConstrainedBox(

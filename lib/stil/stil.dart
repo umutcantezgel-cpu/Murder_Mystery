@@ -24,5 +24,8 @@ export 'widgets/m_papier.dart';
 export 'widgets/m_portrait.dart';
 export 'widgets/m_rahmen.dart';
 export 'widgets/m_tafel.dart';
+export 'widgets/m_fokus_fang.dart';
+export 'widgets/m_taste.dart';
+export 'widgets/m_tipp.dart';
 export 'widgets/roll_flaeche.dart';
 export 'widgets/m_ton_schalter.dart';

@@ -4883,4 +4883,85 @@ class LDe extends L {
 
   @override
   String get streifzug_zuschauer_titel => 'Streifzug des Detektivs';
+
+  @override
+  String get rechner_titel => 'Bildschirm';
+
+  @override
+  String get rechner_vollbild => 'Vollbild';
+
+  @override
+  String get rechner_vollbild_an => 'Vollbild ist an';
+
+  @override
+  String get rechner_vollbild_aus => 'Vollbild ist aus';
+
+  @override
+  String get rechner_groesse => 'Größe der Schrift und Karten';
+
+  @override
+  String get rechner_beenden => 'Spiel beenden';
+
+  @override
+  String get rechner_beenden_titel => 'Feierabend?';
+
+  @override
+  String get rechner_beenden_text => 'Dein Fortschritt ist gespeichert.';
+
+  @override
+  String get rechner_beenden_nein => 'Weiterspielen';
+
+  @override
+  String get rechner_tasten => 'Tasten';
+
+  @override
+  String get rechner_taste_waehlen => 'auswählen';
+
+  @override
+  String get rechner_taste_druecken => 'drücken';
+
+  @override
+  String get rechner_taste_zurueck => 'zurück';
+
+  @override
+  String get rechner_taste_laufen => 'laufen';
+
+  @override
+  String get rechner_taste_ansprechen => 'ansprechen, durchsuchen';
+
+  @override
+  String get rechner_taste_pfeile => 'Pfeile';
+
+  @override
+  String get rechner_taste_eingabe => 'Eingabe';
+
+  @override
+  String get rechner_taste_liste => 'Möglichkeiten auf der Karte';
+
+  @override
+  String get rechner_taste_notizbuch => 'Notizbuch auf der Karte';
+
+  @override
+  String get rechner_karte_hinweis =>
+      'Klick auf ein leuchtendes Ziel oder lauf mit W A S D hin und drück E. Das Mausrad holt die Szene näher.';
+
+  @override
+  String get verlauf_titel => 'Der Abend';
+
+  @override
+  String get verlauf_rollen => 'Rollen';
+
+  @override
+  String get verlauf_auftakt => 'Auftakt';
+
+  @override
+  String get verlauf_anklage => 'Anklage';
+
+  @override
+  String get verlauf_aufloesung => 'Auflösung';
+
+  @override
+  String verlauf_runde(int nr) {
+    return 'Runde $nr';
+  }
 }

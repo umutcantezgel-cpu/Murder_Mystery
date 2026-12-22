@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../stil/fokus_rahmen.dart';
+import '../stil/widgets/m_fokus_fang.dart';
 import '../stil/widgets/roll_flaeche.dart';
 import 'rechner.dart';
 
@@ -12,7 +13,7 @@ import 'rechner.dart';
 ///
 /// - Pfeile wandern zum nächsten Knopf in dieser Richtung. Liegt dazwischen noch
 ///   ungelesener Text, rollt die Seite zuerst weiter.
-/// - Eingabe und Leertaste drücken, Escape geht zurück (wie die Zurück-Taste von Android).
+/// - Eingabe und Leertaste drücken; ist noch nichts gewählt, wählt Eingabe den Hauptknopf. Escape geht zurück (wie die Zurück-Taste von Android).
 /// - Bild auf und Bild ab rollen, F11 und Alt+Eingabe schalten das Vollbild.
 ///
 /// Der Controller kommt über Steam Input: Die mitgelieferte Belegung
@@ -29,8 +30,8 @@ class Tastatur extends StatefulWidget {
   State<Tastatur> createState() => _TastaturState();
 }
 
-class _ZurueckIntent extends Intent {
-  const _ZurueckIntent();
+class _DrueckenIntent extends Intent {
+  const _DrueckenIntent();
 }
 
 class _SeiteIntent extends Intent {
@@ -46,9 +47,9 @@ class _TastaturState extends State<Tastatur> {
     SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(TraversalDirection.down),
     SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(TraversalDirection.left),
     SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(TraversalDirection.right),
-    SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-    SingleActivator(LogicalKeyboardKey.numpadEnter): ActivateIntent(),
-    SingleActivator(LogicalKeyboardKey.escape): _ZurueckIntent(),
+    SingleActivator(LogicalKeyboardKey.enter, includeRepeats: false): _DrueckenIntent(),
+    SingleActivator(LogicalKeyboardKey.numpadEnter, includeRepeats: false): _DrueckenIntent(),
+    SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false): MZurueckIntent(),
     SingleActivator(LogicalKeyboardKey.pageUp): _SeiteIntent(-0.8),
     SingleActivator(LogicalKeyboardKey.pageDown): _SeiteIntent(0.8),
   };
@@ -124,13 +125,28 @@ class _TastaturState extends State<Tastatur> {
     }
   }
 
+  /// Eingabe: drückt den gewählten Knopf. Ohne Wahl rückt erst der Hauptknopf in
+  /// den Rahmen, damit ein zweiter Druck keine Seite ungelesen überspringt.
+  void _druecke() {
+    final jetzt = primaryFocus;
+    final ort = jetzt?.context;
+    if (jetzt == null || ort == null) return;
+    if (jetzt is! FocusScopeNode) {
+      Actions.maybeInvoke(ort, const ActivateIntent());
+      return;
+    }
+    FokusRahmen.zeigen();
+    MFokus.hauptknopf(jetzt)?.requestFocus();
+  }
+
   @override
   Widget build(BuildContext context) => Shortcuts(
         shortcuts: _tasten,
         child: Actions(
           actions: {
             DirectionalFocusIntent: _Pfeil(_gehe),
-            _ZurueckIntent: CallbackAction<_ZurueckIntent>(
+            _DrueckenIntent: _Druecken(_druecke),
+            MZurueckIntent: CallbackAction<MZurueckIntent>(
               onInvoke: (_) {
                 if (_imTextfeld) {
                   primaryFocus?.unfocus();
@@ -163,4 +179,16 @@ class _Pfeil extends Action<DirectionalFocusIntent> {
 
   @override
   void invoke(DirectionalFocusIntent intent) => gehe(intent.direction);
+}
+
+class _Druecken extends Action<_DrueckenIntent> {
+  _Druecken(this.druecke);
+
+  final VoidCallback druecke;
+
+  @override
+  bool isEnabled(_DrueckenIntent intent) => !_TastaturState._imTextfeld;
+
+  @override
+  void invoke(_DrueckenIntent intent) => druecke();
 }

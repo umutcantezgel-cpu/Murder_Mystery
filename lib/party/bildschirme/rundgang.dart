@@ -131,6 +131,19 @@ class _RundgangBildschirmState extends State<RundgangBildschirm> {
     final steuerbar = s.rundgangSteuerbar;
     final teilName = teil == RundgangTeil.vorspiel ? _de.rundgang_vorspiel : _de.rundgang_morgen;
     final wer = s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim();
+    final breit = MRahmen.doppelseite(context);
+    final papier = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        RundgangKarteBlatt(
+          key: ValueKey('rundgang-karte-${teil.name}-$nr'),
+          text: text,
+          zaehler: _de.rundgang_station('${nr + 1}', '$n'),
+        ),
+        const SizedBox(height: MMass.s12),
+        RundgangVorlesen(key: ValueKey('rundgang-vorlesen-${teil.name}-$nr'), sitzung: s, text: text.vorlesen),
+      ],
+    );
     return PartyFussHinweis(
       text: steuerbar ? null : _de.rundgang_fuehrt(wer),
       child: PartyRahmen(
@@ -152,44 +165,34 @@ class _RundgangBildschirmState extends State<RundgangBildschirm> {
             onPressed: steuerbar ? s.rundgangWeiter : null,
           ),
         ],
-        child: LayoutBuilder(
-          builder: (context, box) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(height: (box.maxHeight * 0.48).clamp(160.0, 420.0), child: _kartenBild(context)),
-              const SizedBox(height: MMass.s12),
-              Expanded(
-                child: RollFlaeche(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      RundgangKarteBlatt(
-                        key: ValueKey('rundgang-karte-${teil.name}-$nr'),
-                        text: text,
-                        zaehler: _de.rundgang_station('${nr + 1}', '$n'),
-                      ),
-                      const SizedBox(height: MMass.s12),
-                      RundgangVorlesen(key: ValueKey('rundgang-vorlesen-${teil.name}-$nr'), sitzung: s, text: text.vorlesen),
-                    ],
-                  ),
+        // Auf dem PC liegt das Papier links, und die Szene füllt den Rest.
+        buehne: true,
+        linkeSpalte: breit ? papier : null,
+        child: breit
+            ? _kartenBild(context, gerahmt: false)
+            : LayoutBuilder(
+                builder: (context, box) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(height: (box.maxHeight * 0.48).clamp(160.0, 420.0), child: _kartenBild(context)),
+                    const SizedBox(height: MMass.s12),
+                    Expanded(child: RollFlaeche(child: papier)),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
       ),
     );
   }
 
   /// Die Szene als Fotoabzug; solange sie lädt (oder ohne Ebenen) eine ruhige Fläche.
-  Widget _kartenBild(BuildContext context) {
+  Widget _kartenBild(BuildContext context, {bool gerahmt = true}) {
     final f = MFarben.von(context);
     final k = _karte;
     return Semantics(
       label: _de.rundgang_karte_semantik,
       container: true,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(MMass.r10),
+        borderRadius: BorderRadius.circular(gerahmt ? MMass.r10 : 0),
         child: ColoredBox(
           color: f.nachtOben,
           child: k == null

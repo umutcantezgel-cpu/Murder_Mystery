@@ -1,13 +1,14 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../l10n/gen/app_localizations_de.dart';
 import '../stil/stil.dart';
+import 'rechner_datei_web.dart' if (dart.library.io) 'rechner_datei.dart';
 import 'sitzung.dart';
 
 final _de = LDe();
@@ -207,6 +208,12 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
       } catch (e) {
         debugPrint('TEILEN bild fehler $e');
       }
+    }
+    if (amRechner) {
+      // Am Rechner gibt es kein Teilen-Menü: Das Bild öffnet sich, der Text liegt in der Zwischenablage.
+      await Clipboard.setData(ClipboardData(text: text));
+      if (png != null) await dateiAblegen(name, png);
+      return;
     }
     await teilenUeber(
       ShareParams(
