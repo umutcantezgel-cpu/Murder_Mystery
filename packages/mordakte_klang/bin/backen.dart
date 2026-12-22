@@ -35,7 +35,8 @@ Future<void> main(List<String> args) async {
     }
   }
 
-  for (final e in {...musikKatalog, ...stichKatalog}.entries) {
+  final filme = wav == null ? const <String>{} : filmKatalog.keys.where(namen.contains).toSet();
+  for (final e in {...musikKatalog, ...stichKatalog, for (final f in filme) f: filmKatalog[f]!}.entries) {
     if (namen.isNotEmpty && !namen.contains(e.key)) continue;
     final uhr = Stopwatch()..start();
     stdout.writeln(e.key);

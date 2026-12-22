@@ -82,3 +82,7 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 Jede Akte hat eine zweite, gleich lange Spur `…_spannung`. Sie läuft stumm mit
 und wird von der Musikregie (`lib/klang/regie.dart`) umso lauter eingeblendet,
 je später der Abend und je wichtiger die Entscheidung ist.
+
+Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
+d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
+`werkstatt/film.py`; Stimme und Lizenz sind dieselben wie beim Erzähler.

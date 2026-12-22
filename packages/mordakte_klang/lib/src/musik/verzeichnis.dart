@@ -10,6 +10,7 @@ import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
 import 'stuecke/stiche.dart';
+import 'stuecke/trailer.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
 /// weitere Stämme `musik_<name>_<stamm>.ogg`.
@@ -42,3 +43,7 @@ final Map<String, Partitur Function()> stichKatalog = {
   'ende_justizirrtum': endeJustizirrtum,
   'ende_eskalation': endeEskalation,
 };
+
+/// Musik für Filme über das Spiel. Sie liegt nicht in der App:
+/// `backen.dart trailer --wav=<Ordner>`.
+final Map<String, Partitur Function()> filmKatalog = {'trailer': trailer};
