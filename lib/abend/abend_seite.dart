@@ -250,10 +250,29 @@ class _AbbrechenLeiste extends StatelessWidget {
               constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
             );
             final abbrechen = MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed);
-            // Schmal und mit großer Schrift bräche ein langes Wort mitten durch:
-            // Dann steht die Detektivkarte allein in der ersten Zeile.
+            double platz(String text) => _laengstesWort(context, text) + _knopfRand;
             final halb = (box.maxWidth - MMass.tippflaeche) / 2;
-            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => _laengstesWort(context, t) + _knopfRand <= halb);
+            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => platz(t) <= halb);
+            // Am Handy passen nicht beide Beschriftungen nebeneinander. Damit die Leiste einzeilig bleibt und der
+            // Abend den Platz bekommt, steht der Ausgang dann nur als Kreuz da; der Tipp darauf fragt ohnehin nach.
+            if (!passt && platz(l.detektiv_karte_oeffnen) <= box.maxWidth - 2 * MMass.tippflaeche) {
+              return Row(
+                children: [
+                  Expanded(child: Align(alignment: Alignment.centerLeft, child: karte)),
+                  uebersicht,
+                  IconButton(
+                    key: const ValueKey('abend-abbrechen'),
+                    tooltip: l.abend_abbrechen,
+                    onPressed: onPressed,
+                    icon: const Icon(Icons.close_rounded),
+                    color: MRoh.messingHell,
+                    constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+                  ),
+                ],
+              );
+            }
+            // Sehr schmal und mit großer Schrift bräche ein langes Wort mitten durch:
+            // Dann steht die Detektivkarte allein in der ersten Zeile.
             if (!passt) {
               return Column(
                 mainAxisSize: MainAxisSize.min,
