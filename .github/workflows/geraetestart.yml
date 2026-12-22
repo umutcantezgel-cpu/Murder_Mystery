@@ -1,0 +1,131 @@
+name: Start auf Handy und Tablet
+
+# Startet die App im Android-Emulator und im iOS-Simulator und sichert Bilder davon. So fällt auf, wenn sie
+# zwar baut, aber auf einem Gerät nicht hochkommt. Ersetzt keine Probe auf einem echten Handy.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/project-thread-rb3tgt']
+    paths:
+      - 'android/**'
+      - 'ios/**'
+      - 'pubspec.lock'
+      - 'tool/ci/android_start.sh'
+      - 'tool/ci/ios_start.sh'
+      - '.github/workflows/geraetestart.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geraetestart-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MORDAKTE_SERVER: ${{ vars.MORDAKTE_SERVER }}
+  MORDAKTE_RELAY_URL: ${{ vars.MORDAKTE_RELAY_URL }}
+  MORDAKTE_RELAY_KEY: ${{ vars.MORDAKTE_RELAY_KEY }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  android:
+    name: Android-Emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-android-${{ runner.os }}-${{ runner.arch }}
+      - name: Release-Fassung für den Emulator bauen
+        run: |
+          source tool/flutter_env.sh
+          flutter pub get
+          args=(--release --target-platform android-x64)
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          flutter build apk "${args[@]}"
+      - name: Emulator starten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          abbild='system-images;android-35;google_apis;x86_64'
+          sdkmanager --install emulator platform-tools "$abbild" </dev/null
+          avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
+          mkdir -p build/geraetestart
+          nohup emulator -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 \
+            >build/geraetestart/emulator.txt 2>&1 &
+          echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
+      - name: App starten und Bilder machen
+        timeout-minutes: 12
+        run: bash tool/ci/android_start.sh build/app/outputs/flutter-apk/app-release.apk build/geraetestart
+      - name: Bilder sichern
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-start
+          path: build/geraetestart
+          retention-days: 14
+
+  ios:
+    name: iOS-Simulator
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-ios-${{ runner.os }}-${{ runner.arch }}
+      - name: Fassung für den Simulator bauen
+        run: |
+          source tool/flutter_env.sh
+          flutter config --enable-swift-package-manager || true
+          flutter pub get
+          args=(--simulator --debug)
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          flutter build ios "${args[@]}"
+      - name: App starten und Bilder machen
+        timeout-minutes: 20
+        run: bash tool/ci/ios_start.sh build/ios/iphonesimulator/Runner.app build/geraetestart
+      - name: Bilder sichern
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-start
+          path: build/geraetestart
+          retention-days: 14
