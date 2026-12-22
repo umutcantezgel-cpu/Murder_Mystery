@@ -95,6 +95,7 @@ const propCatalog = <String, PropSpec>{
   'bloodstain': PropSpec(false, 0.0),
   'papers': PropSpec(false, 0.0),
   'puddle': PropSpec(false, 0.0),
+  'becken': PropSpec(false, 0.0, light: true),
 };
 
 /// Hotspot-Arten.

@@ -651,7 +651,7 @@ class FloorPainter {
       final prop = props[t];
       if (prop != null && prop.spec.blocks) {
         // Weicher Kontaktschatten; mit Lampen kommt ihr Schlagschatten dazu.
-        final h = prop.spec.height;
+        final h = prop.hoehe;
         final weit = gerichtet ? 0.03 : (0.05 + h * 0.09).clamp(0.05, 0.22);
         if (!prop.spec.light) kaesten.add((flaeche: Rect.fromLTRB(x + 0.12, y + 0.12, x + 0.88, y + 0.88), hoehe: h));
         final form = RRect.fromRectAndRadius(Rect.fromLTRB(x + 0.06, y + 0.06, x + 0.94 + weit, y + 0.94 + weit), const Radius.circular(0.12));
@@ -672,41 +672,66 @@ class FloorPainter {
 
   // --- Dekor (begehbar) -----------------------------------------------------
 
+  /// Teppich über [feld] (ganze Kacheln): einzeln eine Brücke, in Reihe ein
+  /// durchgehender Läufer mit Medaillons.
+  void teppich(Canvas c, Rect feld) {
+    final col = mix(pal.danger, const Color(0xFF3A1420), 0.35);
+    final laengs = feld.width >= feld.height;
+    final schmal = math.min(feld.width, feld.height) <= 1;
+    final lang = math.max(feld.width, feld.height) > 1;
+    final r = lang
+        ? Rect.fromLTRB(feld.left - (laengs ? 0.1 : (schmal ? 0.02 : 0.1)), feld.top - (laengs ? (schmal ? 0.02 : 0.1) : 0.1), feld.right + (laengs ? 0.1 : (schmal ? 0.02 : 0.1)),
+            feld.bottom + (laengs ? (schmal ? 0.02 : 0.1) : 0.1))
+        : Rect.fromLTRB(feld.left - 0.35, feld.top - 0.15, feld.right + 0.35, feld.bottom + 0.15);
+    c.drawRRect(RRect.fromRectAndRadius(r.shift(const Offset(0.04, 0.04)), const Radius.circular(0.04)), Paint()..color = withAlpha(_black, 0.35));
+    c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.04)), Paint()..color = shade(col, -0.25));
+    c.drawRect(r.deflate(0.1), Paint()..color = col);
+    final gold = Paint()
+      ..color = withAlpha(pal.trim, 0.75)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.035;
+    c.drawRect(r.deflate(0.14), gold);
+    c.drawRect(r.deflate(0.24), gold..strokeWidth = 0.015);
+    // Medaillons längs der Mitte, dazwischen kleine Blüten
+    final strecke = (laengs ? r.width : r.height) - 0.6, quer = (laengs ? r.height : r.width) / 2 - 0.3;
+    final n = math.max(1, (strecke / 1.25).floor());
+    final hl = math.min(0.42, strecke / n / 2 - 0.04), hq = math.min(math.min(0.32, quer), hl * 0.8);
+    for (var i = 0; i < n; i++) {
+      final s = (laengs ? r.left : r.top) + 0.3 + strecke * (i + 0.5) / n;
+      final m = laengs ? Offset(s, r.center.dy) : Offset(r.center.dx, s);
+      final (dx, dy) = laengs ? (hl, hq) : (hq, hl);
+      final med = Path()..addPolygon([m.translate(0, -dy), m.translate(dx, 0), m.translate(0, dy), m.translate(-dx, 0)], true);
+      c.drawPath(med, Paint()..color = withAlpha(pal.trim, 0.35));
+      c.drawPath(med, gold..strokeWidth = 0.02);
+      c.drawPath(Path()..addPolygon([m.translate(0, -dy * 0.55), m.translate(dx * 0.55, 0), m.translate(0, dy * 0.55), m.translate(-dx * 0.55, 0)], true), Paint()..color = shade(col, -0.3));
+      c.drawCircle(m, 0.08, Paint()..color = withAlpha(pal.trim, 0.6));
+      if (i > 0) {
+        final z = laengs ? m.translate(-strecke / n / 2, 0) : m.translate(0, -strecke / n / 2);
+        c.drawCircle(z, 0.05, Paint()..color = withAlpha(pal.trim, 0.45));
+      }
+    }
+    // Fransen an den Enden
+    final fr = Paint()
+      ..color = withAlpha(const Color(0xFFE8DCC0), 0.7)
+      ..strokeWidth = 0.012;
+    final anzahl = ((laengs ? r.height : r.width) / 0.11).round();
+    for (var i = 0; i <= anzahl; i++) {
+      if (laengs) {
+        final y = r.top + r.height * i / anzahl;
+        c.drawLine(Offset(r.left, y), Offset(r.left - 0.07, y), fr);
+        c.drawLine(Offset(r.right, y), Offset(r.right + 0.07, y), fr);
+      } else {
+        final x = r.left + r.width * i / anzahl;
+        c.drawLine(Offset(x, r.top), Offset(x, r.top - 0.07), fr);
+        c.drawLine(Offset(x, r.bottom), Offset(x, r.bottom + 0.07), fr);
+      }
+    }
+  }
+
   void paintDecor(Canvas c, PropDef p, Rng rng) {
     final x = p.x.toDouble(), y = p.y.toDouble();
     final custom = parseHex(p.color);
     switch (p.type) {
-      case 'rug':
-        final col = custom ?? mix(pal.danger, const Color(0xFF3A1420), 0.35);
-        final r = Rect.fromLTWH(x - 0.35, y - 0.15, 1.7, 1.3);
-        c.drawRRect(RRect.fromRectAndRadius(r.shift(const Offset(0.04, 0.04)), const Radius.circular(0.04)), Paint()..color = withAlpha(_black, 0.35));
-        c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.04)), Paint()..color = shade(col, -0.25));
-        c.drawRect(r.deflate(0.1), Paint()..color = col);
-        final gold = Paint()
-          ..color = withAlpha(pal.trim, 0.75)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.035;
-        c.drawRect(r.deflate(0.14), gold);
-        c.drawRect(r.deflate(0.24), gold..strokeWidth = 0.015);
-        final ctr = r.center;
-        final med = Path()
-          ..moveTo(ctr.dx, ctr.dy - 0.32)
-          ..lineTo(ctr.dx + 0.42, ctr.dy)
-          ..lineTo(ctr.dx, ctr.dy + 0.32)
-          ..lineTo(ctr.dx - 0.42, ctr.dy)
-          ..close();
-        c.drawPath(med, Paint()..color = withAlpha(pal.trim, 0.35));
-        c.drawPath(med, gold..strokeWidth = 0.02);
-        c.drawCircle(ctr, 0.08, Paint()..color = withAlpha(pal.trim, 0.6));
-        // Fransen
-        final fr = Paint()
-          ..color = withAlpha(const Color(0xFFE8DCC0), 0.7)
-          ..strokeWidth = 0.012;
-        for (var i = 0; i <= 12; i++) {
-          final fy = r.top + r.height * i / 12;
-          c.drawLine(Offset(r.left, fy), Offset(r.left - 0.07, fy), fr);
-          c.drawLine(Offset(r.right, fy), Offset(r.right + 0.07, fy), fr);
-        }
       case 'bloodstain':
         final col = custom ?? shade(pal.danger, -0.45);
         final paint = Paint()..color = withAlpha(col, 0.88);

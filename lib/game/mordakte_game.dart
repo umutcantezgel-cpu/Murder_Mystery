@@ -12,6 +12,7 @@ import '../klang/klang.dart';
 import '../session/game_session.dart';
 import 'iso_math.dart';
 import 'scene/belebung.dart';
+import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
@@ -934,7 +935,8 @@ class MordakteGame extends Game with KeyboardEvents {
     if (t == null) return null;
     return switch (t.backdrop) {
       'keller' => 'atmo_keller',
-      'burg' || 'schloss' || 'wueste' => 'atmo_wind',
+      'burg' || 'schloss' => 'atmo_wind',
+      'wueste' => 'atmo_wueste',
       'garten' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
@@ -975,13 +977,13 @@ class MordakteGame extends Game with KeyboardEvents {
       'snow' => ('schritt_schnee', 0.35),
       _ when aussen && wetter == 'snow' => ('schritt_schnee', 0.35),
       'grass' => ('schritt_schnee', 0.22),
-      'gravel' when wetter == 'dust' => ('schritt_schnee', 0.18),
+      'gravel' when wetter == 'dust' => ('schritt_sand', 0.35),
       'gravel' || 'asphalt' => ('schritt_kies', 0.3),
       'parquet' || 'planks' => ('schritt_holz', 0.32),
       'carpet' => ('schritt_holz', 0.14),
       _ => ('schritt_stein', 0.3),
     };
-    Klang.instanz.spiele(name, varianten: 2, laut: laut, streuung: 0.07);
+    Klang.instanz.spiele(name, varianten: name == 'schritt_sand' ? 5 : 2, laut: laut, streuung: 0.07);
   }
 
   WorldSnapshot? get _world => session.world.value;
@@ -1968,9 +1970,13 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     for (final p in scene.lightProps) {
-      if (p.type != 'fireplace' || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
+      if (p.type != 'fireplace' || p.gestalt != null || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
       final ost = scene.propAt[Pt(p.x, p.y)]?.east ?? false;
       b.funken(c, cull, p.x + (ost ? 0.6 : 0.5), p.y + (ost ? 0.5 : 0.6), t);
+    }
+    for (final p in scene.becken) {
+      final sicht = _nebelSicht(p.feld.center.dx, p.feld.center.dy);
+      if (sicht > 0.1) p.glanz(c, cull, t, regen: faellt, kraft: sicht * (nacht ? 1.0 : 0.6));
     }
     for (final f in _fensterLicht(scene, cull)) {
       b.fensterStaub(c, cull, f, t, nacht ? 0.55 : 0.4);
@@ -2684,7 +2690,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _schatten.clear();
     _atmende.clear();
     // Figur samt Schatten, Ring und ausgestreckten Armen
-    Rect figur(Offset o) => Rect.fromLTRB(o.dx - 32, o.dy - 92, o.dx + 32, o.dy + 14);
+    Rect figur(Offset o) => Rect.fromLTRB(o.dx - 32, o.dy - 92, o.dx + 32, o.dy + 20);
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
@@ -2761,8 +2767,8 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: tr.x + tr.y,
         rang: 2,
         feld: figur(o),
-        malen: () => _fig.standing(c, o, look,
-            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz),
+        malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _fig.standing(c, o, look,
+            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz)),
       ));
     }
     // Detektive
@@ -2787,7 +2793,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: x + y,
         rang: 2,
         feld: ghost ? figur(o).inflate(8) : figur(o),
-        malen: () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe),
+        malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe)),
       ));
     }
     // Schatten
@@ -2853,7 +2859,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final wechselt = hier != null && hier.id != z.raum;
     final grad = (z.grad + (wechselt ? -6 : 6) * _lastDt).clamp(0.0, 1.0);
     z = _schattenRaum[id] = wechselt && grad <= 0 ? (raum: hier.id, grad: 0.0) : (raum: z.raum, grad: grad);
-    if (z.grad <= 0) return;
+    if (z.grad <= 0 || scene.wassertiefe(x, y) > 0.1) return;
     final (breit, hoch) = FigurePainter.buildScale(look.build);
     final hoehe = 1.3 * hoch;
     final draussen = hier?.outdoor ?? false;
@@ -2904,7 +2910,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _statischesBild(c, d);
     }
     final p = d.prop;
-    if (p != null && PropPainter.dynamicTypes.contains(p.type) && !(ruhig && PropPainter.bewegtesFeld(p) != null)) {
+    if (p != null && PropPainter.regung(p) != null && !(ruhig && PropPainter.bewegtesFeld(p) != null)) {
       scene.propPainter.paintDynamic(c, p, _time, east: d.east, night: _phase == Phase.night ? 1 : 0);
     }
     final tuer = d.door;

@@ -1,6 +1,7 @@
 import '../util/geom.dart';
 import '../util/ltext.dart';
 import 'catalog.dart';
+import 'gestalt.dart';
 
 /// Ein komplettes, vorgefertigtes Szenario (aus `content/scenarios/*.json`).
 ///
@@ -239,15 +240,23 @@ class PropDef {
   /// Optionale Farbüberschreibung `#rrggbb`.
   final String? color;
 
-  PropDef({required this.type, required this.x, required this.y, this.color});
+  /// Wie das Ding aussieht, wenn seine Art zu grob ist (siehe `gestalt.dart`).
+  /// Ändert nie, ob es blockiert, leuchtet oder die Sicht verdeckt.
+  final String? gestalt;
+
+  PropDef({required this.type, required this.x, required this.y, this.color, this.gestalt});
 
   PropSpec get spec => propCatalog[type] ?? const PropSpec(true, 0.5);
+
+  /// Oberkante der Zeichnung.
+  double get hoehe => gestaltHoehen[gestalt] ?? propCatalog[gestalt]?.height ?? spec.height;
 
   factory PropDef.fromJson(Map<String, dynamic> j) => PropDef(
         type: j['type'] as String,
         x: _int(j['x']),
         y: _int(j['y']),
         color: j['color'] as String?,
+        gestalt: j['gestalt'] as String?,
       );
 }
 

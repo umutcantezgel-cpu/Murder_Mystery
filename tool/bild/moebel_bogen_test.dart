@@ -2,7 +2,8 @@
 // (ohne Licht, auf ruhigem Boden). Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/moebel_bogen_test.dart  →  build/bild/moebel.png
 // Mit AKTE=<id> für die Farben einer Akte, SKALA=<f> für den Maßstab (Vorgabe 2,4),
-// NUR=<a,b,…> für einzelne Requisiten, OST=1 für die Blickrichtung nach Osten.
+// NUR=<a,b,…> für einzelne Requisiten, OST=1 für die Blickrichtung nach Osten,
+// GESTALT=1 für die Dinge aus `gestaltHoehen` (Telefonzelle, Jukebox, …).
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -22,9 +23,11 @@ void main() {
     final d = await PartyDaten.laden(rootBundle, fall: env['AKTE'] ?? 'ravensmoor');
     final scene = StaticScene.build(d.szenario);
     final nur = env['NUR']?.split(',');
+    final gestalten = env['GESTALT'] == '1';
+    final hoehen = gestalten ? gestaltHoehen : {for (final e in propCatalog.entries) e.key: e.value.height};
     final arten = [
-      for (final e in propCatalog.entries)
-        if (e.value.height > 0.2 && (nur == null || nur.contains(e.key))) e.key,
+      for (final e in hoehen.entries)
+        if (e.value > 0.2 && (nur == null || nur.contains(e.key))) e.key,
     ];
     final skala = double.tryParse(env['SKALA'] ?? '') ?? 2.4;
     const jeReihe = 9, b = 86.0, h = 128.0;
@@ -42,7 +45,7 @@ void main() {
       c.restore();
       final m = Iso.toScreen(3.5, 3.5);
       c.translate(-m.dx, -m.dy);
-      final p = PropDef(type: arten[i], x: 3, y: 3);
+      final p = gestalten ? PropDef(type: 'cabinet', x: 3, y: 3, gestalt: arten[i]) : PropDef(type: arten[i], x: 3, y: 3);
       scene.propPainter.paint(c, p, east: env['OST'] == '1');
       scene.propPainter.paintDynamic(c, p, 1.3, east: env['OST'] == '1', night: 1);
       c.restore();

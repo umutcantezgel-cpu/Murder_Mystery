@@ -4,10 +4,12 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
+import 'becken.dart';
 import 'floor_painter.dart';
 import 'kulisse.dart';
 import 'lighting.dart' show FensterLicht;
 import 'palette.dart';
+import 'party_props.dart';
 import 'prop_painter.dart';
 import 'schatten.dart';
 import 'wall_painter.dart';
@@ -119,6 +121,18 @@ class StaticScene {
   Set<Pt> _openDoors = {};
   late final Rect worldBounds;
 
+  /// Schwimmbecken der Karte.
+  late final List<Becken> becken = Becken.aus(map.props);
+
+  /// Wassertiefe bei ([x], [y]); 0 auf trockenem Boden.
+  double wassertiefe(double x, double y) {
+    for (final b in becken) {
+      final t = b.tiefe(x, y);
+      if (t > 0) return t;
+    }
+    return 0;
+  }
+
   /// Umgebung jenseits der Karte (nur Darstellung); `null` ohne Kulisse.
   Kulisse? kulisse;
 
@@ -126,7 +140,7 @@ class StaticScene {
 
   /// Begehbares Dekor, flach im Boden gezeichnet. Der Ascheneimer gehört dazu:
   /// Er ist ein Suchort, aber kein Hindernis, und soll auch nicht so aussehen.
-  static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'party_ascheneimer'};
+  static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'becken', 'party_ascheneimer'};
 
   /// [resolution] gilt für die Böden, [bogenAufloesung] für Wände und Möbel
   /// (0 lässt sie als Pictures, etwa für den Druck).
@@ -244,14 +258,23 @@ class StaticScene {
     }
     // Props
     for (final p in map.props) {
-      if (decorTypes.contains(p.type)) continue;
+      if (decorTypes.contains(p.type)) {
+        if (p.type == 'becken' && propPainter.light(p) != null) lightProps.add(p);
+        continue;
+      }
       final spec = p.spec;
       if (!spec.blocks && spec.height <= 0) continue;
       final blick = _sitzBlick(p);
-      final east = blick != null ? blick.dx != 0 : _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
+      final reihe = p.type == 'party_tafel' || p.type == 'party_buffet' ? _anschluss(p) : Anschluss.allein;
+      final east = reihe.breite + reihe.tiefe > 2
+          ? false
+          : blick != null ? blick.dx != 0 : _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
       final rueck = blick != null && (blick.dx < 0 || blick.dy < 0);
-      final hgt = math.max(0.3, spec.height);
+      final hgt = math.max(0.3, p.hoehe);
       final extra = switch (p.type) {
+        _ when p.gestalt == 'ofen' || p.gestalt == 'palme' => 0.65,
+        _ when p.gestalt == 'uebertragungswagen' || p.gestalt == 'funkgeraet' => 0.5,
+        _ when p.gestalt == 'sicherungskasten' => 0.35,
         'tree' => 0.4,
         'car' => 0.2,
         'clock' => 0.2,
@@ -262,20 +285,48 @@ class StaticScene {
         x: p.x,
         y: p.y,
         depth: p.x + p.y + 1.0,
-        bounds: Iso.tileBounds(p.x, p.y, hgt + extra, p.type == 'car' || p.type == 'tree' ? 18 : 8),
+        bounds: Iso.tileBounds(p.x, p.y, hgt + extra, p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 18 : 8)),
         height: hgt,
         tall: spec.tall,
         prop: p,
         east: east,
       );
       // Polstersitze im Freien werden zur Gartenbank.
-      final garten = (p.type == 'seat' || p.type == 'armchair') && (map.roomAt(p.x, p.y)?.outdoor ?? false);
+      final garten = (p.gestalt == null || p.gestalt == 'schemel') && (p.type == 'seat' || p.type == 'armchair') && (map.roomAt(p.x, p.y)?.outdoor ?? false);
       final bild = garten ? PropDef(type: 'party_bank', x: p.x, y: p.y) : p;
-      d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten));
+      d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten, reihe: reihe));
       drawables.add(d);
       propAt[Pt(p.x, p.y)] = d;
       if (spec.light) lightProps.add(p);
     }
+    for (final b in becken) {
+      final x = b.feld.right.round(), y = b.feld.center.dy.floor();
+      final d = StaticDrawable(
+        kind: StaticKind.prop,
+        x: x,
+        y: y,
+        depth: x + y + 0.4,
+        bounds: Iso.tileBounds(x - 1, y, 0.5, 8).expandToInclude(Iso.tileBounds(x, y, 0.5, 8)),
+        height: 0.36,
+        tall: false,
+      );
+      d.picture = _record(d.bounds, b.leiter);
+      drawables.add(d);
+    }
+  }
+
+  /// Reihe gleicher Tische, in der [p] steht.
+  Anschluss _anschluss(PropDef p) {
+    int lauf(int dx, int dy) {
+      var n = 0;
+      while (_dinge[Pt(p.x + dx * (n + 1), p.y + dy * (n + 1))]?.type == p.type) {
+        n++;
+      }
+      return n;
+    }
+
+    final n = lauf(0, -1), o = lauf(1, 0), s = lauf(0, 1), w = lauf(-1, 0);
+    return Anschluss(nord: n > 0, ost: o > 0, sued: s > 0, west: w > 0, breite: o + w + 1, tiefe: n + s + 1);
   }
 
   static const _tische = {'table', 'desk', 'counter', 'pool_table', 'piano', 'party_tafel', 'party_buffet', 'party_theke'};
@@ -343,7 +394,7 @@ class StaticScene {
     final raum = map.roomAt(davor.x, davor.y);
     if (raum == null || raum.outdoor || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
     final ding = _dinge[davor];
-    if (ding != null && ding.spec.height > 0.62) return WandDekor.keins;
+    if (ding != null && ding.hoehe > 0.62) return WandDekor.keins;
     // Jede dritte Kachel der Wand kommt in Frage, Lampen und Bilder im Wechsel.
     final l = sued ? x : y;
     final quer = sued ? y : x;
@@ -489,6 +540,7 @@ class StaticScene {
     }
     final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
+    final teppiche = Becken.felder(map.props, 'rug');
     for (final p in map.props) {
       final licht = propPainter.light(p);
       final g = groups[map.roomAt(p.x, p.y)?.id];
@@ -513,8 +565,14 @@ class StaticScene {
       c.translate(-bounds.left, -bounds.top);
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
+      for (final f in teppiche) {
+        if (tileSet.contains(Pt(f.left.floor(), f.top.floor()))) painter.teppich(c, f);
+      }
+      for (final b in becken) {
+        if (tileSet.contains(Pt(b.feld.left.floor(), b.feld.top.floor()))) b.boden(c, pal);
+      }
       for (final p in map.props) {
-        if (decorTypes.contains(p.type) && tileSet.contains(Pt(p.x, p.y))) {
+        if (p.type != 'rug' && decorTypes.contains(p.type) && tileSet.contains(Pt(p.x, p.y))) {
           painter.paintDecor(c, p, Rng(p.x * 31 + p.y * 977 + 5));
         }
       }

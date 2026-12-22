@@ -6,6 +6,17 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
 
+/// An welchen Seiten ein Tisch an seinesgleichen stößt, und wie lang die Reihe
+/// nach Osten ([breite]) und Süden ([tiefe]) ist.
+class Anschluss {
+  const Anschluss({this.nord = false, this.ost = false, this.sued = false, this.west = false, this.breite = 1, this.tiefe = 1});
+
+  static const allein = Anschluss();
+
+  final bool nord, ost, sued, west;
+  final int breite, tiefe;
+}
+
 /// Möbel und Dinge des Partymodus (F4-ORCH-06, E-016, Master 7.15): Tafeln
 /// und Buffets ohne Flaschen (Teekanne, Tassen, Wasserkaraffe, Brot,
 /// Warmhaltebehälter), Theke mit Teekocher und Kaffeemaschine, kalter Kamin,
@@ -45,13 +56,13 @@ class PartyProps {
       };
 
   /// Zeichnet [p], wenn es ein Party-Prop ist; sonst `false`.
-  bool paint(IsoPen pen, PropDef p) {
+  bool paint(IsoPen pen, PropDef p, {Anschluss reihe = Anschluss.allein}) {
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
     switch (p.type) {
       case 'party_tafel':
-        _tafel(pen, rng, teelicht: p.y.isOdd);
+        _tafel(pen, rng, reihe, teelicht: p.y.isOdd);
       case 'party_buffet':
-        _buffet(pen, rng, teelicht: p.y.isOdd);
+        _buffet(pen, rng, reihe, teelicht: p.y.isOdd);
       case 'party_theke':
         _thekeKorpus(pen);
         _thekeOben(pen, rng, teelicht: p.x % 3 == 0);
@@ -103,18 +114,33 @@ class PartyProps {
     return true;
   }
 
-  void _beine(IsoPen pen, double z) {
-    for (final (u, v) in [(0.13, 0.17), (0.82, 0.17), (0.13, 0.78), (0.82, 0.78)]) {
-      pen.box(u, v, u + 0.05, v + 0.05, 0, z, pal.darkWood);
+  /// Tisch mit Leinenläufer. Steht er in einer Reihe, läuft die Platte ohne
+  /// Fuge in die Nachbarn über, Beine gibt es nur an den freien Enden.
+  void _tischplatte(IsoPen pen, Anschluss a) {
+    // Die Reihe liegt in Weltkoordinaten; Tafeln werden immer nach Süden gezeichnet.
+    final l = a.west ? 0.0 : 0.07, r = a.ost ? 1.0 : 0.93, h = a.nord ? 0.0 : 0.11, v = a.sued ? 1.0 : 0.89;
+    for (final (u, w, frei) in [
+      (0.13, 0.17, !a.west && !a.nord),
+      (0.82, 0.17, !a.ost && !a.nord),
+      (0.13, 0.78, !a.west && !a.sued),
+      (0.82, 0.78, !a.ost && !a.sued),
+    ]) {
+      if (frei) pen.box(u, w, u + 0.05, w + 0.05, 0, 0.39, pal.darkWood);
     }
-  }
-
-  void _tischplatte(IsoPen pen) {
-    _beine(pen, 0.39);
     final holz = pal.wood;
-    pen.box(0.07, 0.11, 0.93, 0.89, 0.38, 0.45, holz, edge: withAlpha(shade(holz, 0.35), 0.6));
-    // Tischläufer aus hellem Leinen
-    pen.topRect(0.3, 0.11, 0.7, 0.89, 0.451, pen.fill(const Color(0xFFD9D2C3)));
+    pen.box(l, h, r, v, 0.38, 0.45, holz, edge: a == Anschluss.allein ? withAlpha(shade(holz, 0.35), 0.6) : null);
+    // Tischläufer aus hellem Leinen, längs der Tafel
+    const leinen = Color(0xFFD9D2C3);
+    final laengsX = a.breite > a.tiefe;
+    if (laengsX) {
+      pen.topRect(l, 0.3, r, 0.7, 0.451, pen.fill(leinen));
+    } else {
+      pen.topRect(0.3, h, 0.7, v, 0.451, pen.fill(leinen));
+    }
+    final saum = pen.stroke(withAlpha(pal.trim, 0.6), 0.8);
+    for (final k in const [0.33, 0.67]) {
+      laengsX ? pen.c.drawLine(pen.p(l, k, 0.452), pen.p(r, k, 0.452), saum) : pen.c.drawLine(pen.p(k, h, 0.452), pen.p(k, v, 0.452), saum);
+    }
   }
 
   void _teelichtAuf(IsoPen pen, double u, double v, double z) {
@@ -146,8 +172,8 @@ class PartyProps {
     pen.sphere(u + 0.04, v + 0.01, z + 0.06, 0.04, const Color(0xFFC99449), squash: 0.6);
   }
 
-  void _tafel(IsoPen pen, Rng rng, {required bool teelicht}) {
-    _tischplatte(pen);
+  void _tafel(IsoPen pen, Rng rng, Anschluss reihe, {required bool teelicht}) {
+    _tischplatte(pen, reihe);
     const z = 0.451;
     switch (rng.nextInt(3)) {
       case 0:
@@ -165,8 +191,8 @@ class PartyProps {
     if (teelicht) _teelichtAuf(pen, 0.38, 0.22, z);
   }
 
-  void _buffet(IsoPen pen, Rng rng, {required bool teelicht}) {
-    _tischplatte(pen);
+  void _buffet(IsoPen pen, Rng rng, Anschluss reihe, {required bool teelicht}) {
+    _tischplatte(pen, reihe);
     const z = 0.451;
     // Warmhaltebehälter mit gewölbtem Deckel
     pen.box(0.3, 0.3, 0.7, 0.62, z, z + 0.06, _stahl, edge: withAlpha(_white, 0.3));

@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
+import 'ding_painter.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
 import 'party_props.dart';
@@ -30,9 +31,10 @@ class PropPainter {
   /// sonst ein Sessel.
   final String kulisse;
 
-  PropPainter(this.pal, {this.weather = 'none', this.kulisse = 'gleis'}) : _party = PartyProps(pal);
+  PropPainter(this.pal, {this.weather = 'none', this.kulisse = 'gleis'}) : _party = PartyProps(pal), _dinge = DingPainter(pal);
 
   final PartyProps _party;
+  final DingPainter _dinge;
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -42,10 +44,20 @@ class PropPainter {
   /// Haben animierte Teile.
   static const dynamicTypes = {'fireplace', 'candles', 'tv', 'vending', 'neon_sign', 'clock', 'lamp', 'party_brunnen'};
 
+  /// Was sich an [p] bewegt: die Art, wenn seine Gestalt dieselben Teile hat,
+  /// die Gestalt, wenn sie eigene mitbringt, sonst nichts.
+  static String? regung(PropDef p) => switch (p.gestalt) {
+        null => dynamicTypes.contains(p.type) ? p.type : null,
+        'ofen' || 'jukebox' => p.gestalt,
+        _ => null,
+      };
+
   /// Bildfeld, in dem sich [p] von selbst regt (Flamme, Flimmern, Pendel);
   /// `null`, wenn das Ding stillsteht.
   static Rect? bewegtesFeld(PropDef? p) {
-    final hoehen = switch (p?.type) {
+    final hoehen = switch (p == null ? null : regung(p)) {
+      'ofen' => (0.3, 0.7),
+      'jukebox' => (0.0, 1.3),
       'fireplace' => (0.0, 0.5),
       'candles' => (0.4, 0.8),
       'tv' => (0.26, 0.62),
@@ -63,6 +75,7 @@ class PropPainter {
 
   /// Höhe des oberen Rands (für Hotspot-Marker auf Props).
   static double topZ(PropDef p) {
+    if (p.gestalt != null) return p.hoehe;
     final party = PartyProps.topZ(p.type);
     if (party != null) return party;
     switch (p.type) {
@@ -83,7 +96,22 @@ class PropPainter {
 
   PropLight? light(PropDef p) {
     final custom = parseHex(p.color);
+    switch (p.gestalt) {
+      case 'kamera' || 'party_kamin':
+        return null;
+      case 'ofen':
+        return const PropLight(0.5, Color(0xFFFF8A3A), 2.6, flicker: 0.4);
+      case 'jukebox':
+        return const PropLight(0.9, Color(0xFFFF9CCB), 2.4, flicker: 0.12);
+      case 'scheinwerfer':
+        return const PropLight(1.27, Color(0xFFFFF0CC), 3.2, flicker: 0.02);
+      case 'brunnen_geleucht':
+        return PropLight(1.05, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 3.0, flicker: 0.04);
+    }
     switch (p.type) {
+      case 'becken':
+        // Unterwasserlampen: jede dritte Kachel in jeder zweiten Reihe.
+        return p.x % 3 == 1 && p.y.isEven ? const PropLight(0, Color(0xFF6FE6E0), 2.5, flicker: 0.12) : null;
       case 'fireplace':
         return const PropLight(0.3, Color(0xFFFF8A3A), 3.2, flicker: 0.5);
       case 'lamp':
@@ -111,11 +139,12 @@ class PropPainter {
 
   /// [rueck]: Sitzmöbel von hinten, die Lehne zum Betrachter (Blick nach
   /// Norden, mit [east] nach Westen).
-  void paint(Canvas c, PropDef p, {bool east = false, bool rueck = false}) {
+  void paint(Canvas c, PropDef p, {bool east = false, bool rueck = false, Anschluss reihe = Anschluss.allein}) {
     final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east)..maserung = _holz.contains(p.type);
     final custom = parseHex(p.color);
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
-    if (p.type.startsWith('party_') && _party.paint(pen, p)) return;
+    if (p.type.startsWith('party_') && _party.paint(pen, p, reihe: reihe)) return;
+    if (p.gestalt != null && _gestalt(pen, p, custom, rng)) return;
     switch (p.type) {
       case 'table':
         _table(pen, custom, rng);
@@ -151,6 +180,8 @@ class PropPainter {
         _clock(pen, custom);
       case 'crate':
         _crate(pen, custom, p.spec.height);
+      case 'barrel' when kulisse == 'motel':
+        _dinge.blechtonne(pen, custom ?? const [Color(0xFF3F6B7C), Color(0xFF8A4A3A), Color(0xFF6B7274)][(p.x * 5 + p.y) % 3]);
       case 'barrel':
         _barrel(pen, custom);
       case 'bathtub':
@@ -190,13 +221,39 @@ class PropPainter {
       case 'tree':
         _tree(pen, custom, rng);
       case 'car':
-        _car(pen, custom);
+        _car(pen, custom ?? _lacke[(p.x ~/ 3 + p.y) % _lacke.length]);
       case 'candles':
         _candlesStatic(pen);
       default:
         _crate(pen, custom ?? pal.wood, math.max(0.2, p.spec.height));
     }
   }
+
+  /// Zeichnet [p] so, wie es heißt; `false`, wenn die Art genügt.
+  bool _gestalt(IsoPen pen, PropDef p, Color? custom, Rng rng) {
+    final g = p.gestalt!;
+    if (g.startsWith('party_')) return _party.paint(pen, PropDef(type: g, x: p.x, y: p.y));
+    switch (g) {
+      case 'rosen':
+        _bush(pen, custom, rng, rosen: true);
+      case 'buchs':
+        _party.paint(pen, PropDef(type: 'party_hecke', x: p.x, y: p.y));
+      case 'klavier_rekorder':
+        _piano(pen, custom);
+        _dinge.rekorder(pen);
+      default:
+        pen.maserung = !_blech.contains(g);
+        return _dinge.paint(pen, p, custom);
+    }
+    return true;
+  }
+
+  /// Gestalten aus Blech, Kunststoff oder Stein: ohne Maserung.
+  static const _blech = {
+    'telefonzelle', 'sonnenliege', 'muellcontainer', 'aktenschrank', 'tresor', 'waschmaschine', 'trockner', 'buegeltisch', //
+    'dinertheke', 'ofen', 'schrankkoffer', 'ueberseekoffer', 'tiefkuehltruhe', 'sicherungskasten', 'getraenkekisten', 'kamera', //
+    'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'generator', 'wasserkanister', 'feldbett',
+  };
 
   // --- Möbel ---------------------------------------------------------------
 
@@ -1355,13 +1412,26 @@ class PropPainter {
     pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -rad * 0.45), width: rad * 1.5, height: rad * 0.7), pen.fill(withAlpha(const Color(0xFFF2F6FA), 0.9)));
   }
 
-  void _bush(IsoPen pen, Color? custom, Rng rng) {
+  void _bush(IsoPen pen, Color? custom, Rng rng, {bool rosen = false}) {
     final leaf = custom ?? mix(const Color(0xFF2F5A2C), pal.fog, 0.1);
     final blobs = [(0.35, 0.4, 0.35, 0.25), (0.66, 0.42, 0.37, 0.24), (0.5, 0.66, 0.3, 0.26), (0.3, 0.66, 0.27, 0.2), (0.72, 0.68, 0.28, 0.2), (0.5, 0.45, 0.55, 0.23)];
     blobs.sort((a, b) => (a.$1 + a.$2 + a.$3 * 0.5).compareTo(b.$1 + b.$2 + b.$3 * 0.5));
     for (final (u, v, z, r) in blobs) {
       pen.laub(u, v, z, r * 0.95, shade(leaf, (rng.nextDouble() - 0.5) * 0.15), rng);
       _snowCap(pen, u, v, z, r);
+    }
+    if (rosen) {
+      const farben = [Color(0xFFC23A52), Color(0xFFE79AAE), Color(0xFFF1E3DA)];
+      final sorte = farben[rng.nextInt(farben.length)];
+      for (var i = 0; i < 13; i++) {
+        final a = i * 2.4, r = 0.09 + 0.24 * math.sqrt(i / 13);
+        final o = pen.p(0.5 + math.cos(a) * r, 0.55 + math.sin(a) * r, 0.5 + 0.24 * (1 - r * 2.4) + rng.nextDouble() * 0.08);
+        pen.c.drawCircle(o.translate(0.5, 0.7), 2.7, pen.fill(withAlpha(_black, 0.3)));
+        pen.c.drawCircle(o, 2.6, pen.fill(shade(sorte, -0.18)));
+        pen.c.drawCircle(o.translate(-0.4, -0.5), 1.9, pen.fill(sorte));
+        pen.c.drawArc(Rect.fromCircle(center: o.translate(-0.2, -0.3), radius: 1.1), 0.6, 4.2, false, pen.stroke(withAlpha(shade(sorte, -0.45), 0.8), 0.6));
+      }
+      return;
     }
     if (rng.chance(0.5)) {
       final berry = pen.fill(mix(pal.danger, _white, 0.15));
@@ -1402,37 +1472,89 @@ class PropPainter {
     }
   }
 
-  void _car(IsoPen pen, Color? custom) {
-    final body = custom ?? const Color(0xFF3E5468);
-    final tire = pen.fill(const Color(0xFF111113));
-    // hintere Räder (unter der Karosserie sichtbar)
-    pen.box(-0.1, 0.18, 1.1, 0.82, 0.12, 0.42, body, edge: withAlpha(_white, 0.3));
-    pen.box(0.16, 0.24, 0.8, 0.76, 0.42, 0.72, shade(body, 0.04), top: shade(body, 0.18));
-    pen.onFront(0.76, () {
-      pen.c.drawRect(const Rect.fromLTRB(0.2, 0.46, 0.46, 0.69), Paint()..color = pal.glass);
-      pen.c.drawRect(const Rect.fromLTRB(0.5, 0.46, 0.76, 0.69), Paint()..color = pal.glass);
-      pen.c.drawRect(const Rect.fromLTRB(0.22, 0.6, 0.3, 0.68), Paint()..color = withAlpha(_white, 0.15));
-    });
-    pen.onSide(pen.sideU(0.16, 0.8), () {
-      pen.c.drawRect(const Rect.fromLTRB(0.28, 0.46, 0.72, 0.69), Paint()..color = shade(pal.glass, 0.1));
-    });
-    pen.onFront(0.82, () {
-      final c = pen.c;
-      c.drawRect(const Rect.fromLTRB(-0.1, 0.13, 1.1, 0.17), Paint()..color = pal.metal);
-      for (final u in [0.12, 0.88]) {
-        c.drawCircle(Offset(u, 0.12), 0.13, tire);
-        c.drawCircle(Offset(u, 0.12), 0.06, Paint()..color = pal.metal);
+  static const _lacke = [Color(0xFF9C3B34), Color(0xFF3E5468), Color(0xFFCDBB92), Color(0xFF4F7F7C), Color(0xFF7B7F86), Color(0xFF6A4256)];
+
+  /// Limousine: Haube, schräge Scheiben, Dach, Kofferraum. Nach Süden sieht
+  /// man die Schnauze, nach Osten das Heck.
+  void _car(IsoPen pen, Color body) {
+    // Seitenriss (u, z) vom Heck zur Schnauze
+    const riss = [(-0.1, 0.15), (-0.11, 0.33), (-0.08, 0.41), (0.13, 0.43), (0.25, 0.68), (0.6, 0.7), (0.77, 0.43), (1.07, 0.39), (1.11, 0.3), (1.1, 0.15)];
+    const v0 = 0.17, v1 = 0.83;
+    final glas = mix(pal.glass, const Color(0xFF9FC4D4), 0.25);
+    // hintere Räder
+    for (final u in const [0.13, 0.87]) {
+      pen.c.drawOval(Rect.fromCenter(center: pen.p(u, v0, 0.1), width: 9, height: 11), pen.fill(const Color(0xFF0C0C0E)));
+    }
+    final folge = [for (var i = 0; i < riss.length - 1; i++) i];
+    for (final i in pen.east ? folge.reversed : folge) {
+      final (u0, z0) = riss[i];
+      final (u1, z1) = riss[i + 1];
+      final steil = (z1 - z0) / (u1 - u0).abs().clamp(0.02, 1.0);
+      // Flächen zum Himmel hell, zur Seite dunkler; Glas vorn und hinten.
+      final scheibe = i == 3 || i == 5;
+      final hell = steil.abs() > 3 ? -0.28 : (steil.abs() > 0.8 ? -0.08 : 0.2);
+      List<Offset> feld(double a, double b, double va, double vb) => [
+            pen.p(u0 + (u1 - u0) * a, va, z0 + (z1 - z0) * a),
+            pen.p(u0 + (u1 - u0) * b, va, z0 + (z1 - z0) * b),
+            pen.p(u0 + (u1 - u0) * b, vb, z0 + (z1 - z0) * b),
+            pen.p(u0 + (u1 - u0) * a, vb, z0 + (z1 - z0) * a),
+          ];
+      pen.poly(feld(0, 1, v0, v1), pen.fill(shade(body, hell)));
+      if (scheibe) {
+        pen.poly(feld(0.1, 0.9, v0 + 0.07, v1 - 0.07), pen.fill(shade(glas, 0.08)));
+        pen.poly(feld(0.1, 0.9, v0 + 0.12, v0 + 0.24), pen.fill(withAlpha(_white, 0.2)));
       }
-      c.drawLine(const Offset(0.48, 0.2), const Offset(0.48, 0.4), Paint()
-        ..color = shade(body, -0.35)
-        ..strokeWidth = 0.01);
-    });
-    final su = pen.sideU(-0.1, 1.1);
-    pen.onSide(su, () {
+      if (i == 6) {
+        // Mittelgrat und Chromlinie der Haube
+        pen.c.drawLine(pen.p(u0, 0.5, z0 + 0.004), pen.p(u1, 0.5, z1 + 0.004), pen.stroke(withAlpha(_white, 0.35), 0.8));
+      }
+    }
+    // Flanke
+    pen.onFront(v1, () {
       final c = pen.c;
-      c.drawCircle(const Offset(0.28, 0.3), 0.06, Paint()..color = const Color(0xFFF0E2A0));
-      c.drawCircle(const Offset(0.72, 0.3), 0.06, Paint()..color = const Color(0xFFF0E2A0));
-      c.drawRect(const Rect.fromLTRB(0.2, 0.13, 0.8, 0.17), Paint()..color = pal.metal);
+      final flanke = Path()..addPolygon([for (final (u, z) in riss) Offset(u, z)], true);
+      c.drawPath(flanke, Paint()..shader = Gradient.linear(const Offset(0, 0.7), const Offset(0, 0.14), [shade(body, 0.12), body, shade(body, -0.35)], const [0, 0.5, 1]));
+      c.drawPath(Path()..addPolygon(const [Offset(0.185, 0.45), Offset(0.275, 0.65), Offset(0.42, 0.66), Offset(0.42, 0.45)], true), Paint()..color = glas);
+      c.drawPath(Path()..addPolygon(const [Offset(0.45, 0.45), Offset(0.45, 0.66), Offset(0.585, 0.665), Offset(0.715, 0.45)], true), Paint()..color = glas);
+      c.drawPath(Path()..addPolygon(const [Offset(0.48, 0.64), Offset(0.54, 0.64), Offset(0.52, 0.47), Offset(0.47, 0.47)], true), Paint()..color = withAlpha(_white, 0.22));
+      final linie = Paint()
+        ..color = shade(body, -0.5)
+        ..strokeWidth = 0.011;
+      c.drawLine(const Offset(0.435, 0.18), const Offset(0.435, 0.45), linie);
+      c.drawLine(const Offset(0.73, 0.2), const Offset(0.73, 0.43), linie);
+      final chrom = Paint()
+        ..color = pal.metal
+        ..strokeWidth = 0.018;
+      c.drawLine(const Offset(-0.1, 0.33), const Offset(1.1, 0.31), chrom);
+      for (final u in const [0.38, 0.67]) {
+        c.drawLine(Offset(u, 0.385), Offset(u + 0.05, 0.385), chrom);
+      }
+      for (final u in const [0.13, 0.87]) {
+        c.drawCircle(Offset(u, 0.14), 0.155, Paint()..color = shade(body, -0.6));
+        c.drawCircle(Offset(u, 0.12), 0.13, Paint()..color = const Color(0xFF111113));
+        c.drawCircle(Offset(u, 0.12), 0.072, Paint()..color = pal.metal);
+        c.drawCircle(Offset(u, 0.12), 0.03, Paint()..color = shade(pal.metal, -0.4));
+      }
+    });
+    // Stoßstange und Leuchten der sichtbaren Stirnseite
+    pen.onSide(pen.sideU(-0.11, 1.11), () {
+      final c = pen.c;
+      c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(0.15, 0.13, 0.85, 0.19), const Radius.circular(0.02)), Paint()..color = pal.metal);
+      if (pen.east) {
+        for (final v in const [0.25, 0.75]) {
+          c.drawRect(Rect.fromLTRB(v - 0.06, 0.24, v + 0.06, 0.31), Paint()..color = const Color(0xFFB02A28));
+        }
+      } else {
+        c.drawRect(const Rect.fromLTRB(0.36, 0.22, 0.64, 0.31), Paint()..color = shade(pal.metal, -0.45));
+        for (var i = 0; i < 4; i++) {
+          c.drawRect(Rect.fromLTRB(0.37, 0.23 + i * 0.02, 0.63, 0.238 + i * 0.02), Paint()..color = pal.metal);
+        }
+        for (final v in const [0.26, 0.74]) {
+          c.drawCircle(Offset(v, 0.265), 0.058, Paint()..color = pal.metal);
+          c.drawCircle(Offset(v, 0.265), 0.045, Paint()..color = const Color(0xFFF5E8B4));
+        }
+      }
+      c.drawRect(const Rect.fromLTRB(0.42, 0.135, 0.58, 0.185), Paint()..color = const Color(0xFFE9E2CF));
     });
   }
 
@@ -1450,7 +1572,11 @@ class PropPainter {
   void paintDynamic(Canvas c, PropDef p, double t, {bool east = false, double night = 0}) {
     final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east);
     final seed = (p.x * 13 + p.y * 7) % 11;
-    switch (p.type) {
+    switch (regung(p)) {
+      case 'ofen':
+        _dinge.ofenGlut(pen, t, seed);
+      case 'jukebox':
+        _dinge.jukeboxLicht(pen, t);
       case 'fireplace':
         pen.onFront(0.56, () {
           final cc = pen.c;
@@ -1525,16 +1651,19 @@ class PropPainter {
             ..moveTo(0.58, 0.97)
             ..lineTo(0.72, 0.85)
             ..lineTo(0.58, 0.73);
-        case 1: // Cocktailglas
+        case 1: // Kaffeetasse mit Dampf
           glyph
-            ..moveTo(0.32, 1.04)
-            ..lineTo(0.68, 1.04)
-            ..lineTo(0.5, 0.82)
+            ..moveTo(0.32, 0.9)
+            ..lineTo(0.62, 0.9)
+            ..lineTo(0.58, 0.68)
+            ..lineTo(0.36, 0.68)
             ..close()
-            ..moveTo(0.5, 0.82)
-            ..lineTo(0.5, 0.66)
-            ..moveTo(0.4, 0.66)
-            ..lineTo(0.6, 0.66);
+            ..moveTo(0.61, 0.86)
+            ..cubicTo(0.74, 0.88, 0.72, 0.74, 0.595, 0.75)
+            ..moveTo(0.41, 0.97)
+            ..quadraticBezierTo(0.37, 1.01, 0.41, 1.06)
+            ..moveTo(0.53, 0.97)
+            ..quadraticBezierTo(0.49, 1.01, 0.53, 1.06);
         default: // Stern
           for (var i = 0; i <= 5; i++) {
             final a = -math.pi / 2 + i * math.pi * 4 / 5;
