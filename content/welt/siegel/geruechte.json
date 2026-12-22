@@ -1,0 +1,180 @@
+{
+  "format": "geruechte/1",
+  "akte": "siegel",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde ein bis zwei Zeilen, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "clara",
+      "runde": 1,
+      "zeilen": [
+        "Bei Vollmond sehen alle Hügel freundlich aus."
+      ]
+    },
+    {
+      "figur": "clara",
+      "runde": 2,
+      "zeilen": [
+        "Daheim male ich zuerst einen Apfelbaum.",
+        "Aus Zwei wird bei mir schnell ein Vogel."
+      ]
+    },
+    {
+      "figur": "clara",
+      "runde": 3,
+      "zeilen": [
+        "Morgen zeichne ich endlich den Sonnenaufgang."
+      ]
+    },
+    {
+      "figur": "konrad",
+      "runde": 1,
+      "zeilen": [
+        "Eine gute Schraube erkennt man am Klang."
+      ]
+    },
+    {
+      "figur": "konrad",
+      "runde": 2,
+      "zeilen": [
+        "Der Mond läuft wenigstens pünktlich.",
+        "An der Ruhr regnet es jetzt bestimmt herrlich."
+      ]
+    },
+    {
+      "figur": "konrad",
+      "runde": 3,
+      "zeilen": [
+        "Morgen öle ich zuerst die Türangeln."
+      ]
+    },
+    {
+      "figur": "idris",
+      "runde": 1,
+      "zeilen": [
+        "Nach starkem Wind schmeckt Minze am besten."
+      ]
+    },
+    {
+      "figur": "idris",
+      "runde": 2,
+      "zeilen": [
+        "Wer langsam geht, sieht mehr Sterne."
+      ]
+    },
+    {
+      "figur": "idris",
+      "runde": 3,
+      "zeilen": [
+        "Der Wind räumt gern nachts um.",
+        "Morgen wird ein klarer Tag."
+      ]
+    },
+    {
+      "figur": "adelheid",
+      "runde": 1,
+      "zeilen": [
+        "Hitze ist nur eine Frage der Haltung."
+      ]
+    },
+    {
+      "figur": "adelheid",
+      "runde": 2,
+      "zeilen": [
+        "Zu Hause blühen jetzt die Kastanien."
+      ]
+    },
+    {
+      "figur": "adelheid",
+      "runde": 3,
+      "zeilen": [
+        "Morgen frühstücke ich im Schatten und schweige."
+      ]
+    },
+    {
+      "figur": "nadia",
+      "runde": 1,
+      "zeilen": [
+        "Bei uns daheim sind die Katzen gekämmt."
+      ]
+    },
+    {
+      "figur": "nadia",
+      "runde": 2,
+      "zeilen": [
+        "Ordnung beginnt immer am linken Rand."
+      ]
+    },
+    {
+      "figur": "nadia",
+      "runde": 3,
+      "zeilen": [
+        "Morgen schlafe ich genau bis sechs."
+      ]
+    },
+    {
+      "figur": "pip",
+      "runde": 1,
+      "zeilen": [
+        "Die Sterne sind hier viel näher als daheim."
+      ]
+    },
+    {
+      "figur": "pip",
+      "runde": 2,
+      "zeilen": [
+        "Meine Mutter glaubt mir das alles nie.",
+        "Skorpione sind eigentlich sehr höfliche Tiere."
+      ]
+    },
+    {
+      "figur": "pip",
+      "runde": 3,
+      "zeilen": [
+        "Ich bin heute nur viermal hingefallen."
+      ]
+    },
+    {
+      "figur": "yusuf",
+      "runde": 1,
+      "zeilen": [
+        "Am Meer riecht der Wind nach Salz."
+      ]
+    },
+    {
+      "figur": "yusuf",
+      "runde": 2,
+      "zeilen": [
+        "Mein Großvater konnte mit Möwen reden."
+      ]
+    },
+    {
+      "figur": "yusuf",
+      "runde": 3,
+      "zeilen": [
+        "Kurz gesagt, die Nacht ist lang."
+      ]
+    },
+    {
+      "figur": "harriet",
+      "runde": 1,
+      "zeilen": [
+        "Meine Tante trägt jetzt wieder Gelb."
+      ]
+    },
+    {
+      "figur": "harriet",
+      "runde": 2,
+      "zeilen": [
+        "Gute Sätze kommen immer beim Zähneputzen.",
+        "Kamele geben leider nie Interviews."
+      ]
+    },
+    {
+      "figur": "harriet",
+      "runde": 3,
+      "zeilen": [
+        "Diese Stille müsste man drucken können."
+      ]
+    }
+  ]
+}

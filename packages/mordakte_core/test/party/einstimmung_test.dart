@@ -9,14 +9,14 @@ import 'package:test/test.dart';
 import 'einstimmung_hilfe.dart';
 import 'kanon_hilfe.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
 
 /// Akten neben dem Schlosskeller mit eigener Vorgeschichte und Vorstellung.
-const _mitEinstimmung = {'sendeschluss', 'abendfrieden'};
+const _mitEinstimmung = {'sendeschluss', 'abendfrieden', 'siegel'};
 
 void main() {
   group('Kanon und Einstimmung.aus', () {
-    test('Schlosskeller, Sendeschluss und Abendfrieden haben eine Einstimmung; die anderen Akten bleiben ohne vorgeschichte.* und vorstellung.*', () {
+    test('Schlosskeller, Sendeschluss, Abendfrieden und Siegel haben eine Einstimmung; die anderen Akten bleiben ohne vorgeschichte.* und vorstellung.*', () {
       for (final a in _akten) {
         final k = ladeKanon(a);
         final katalog = Erzaehler(k).katalog().where((x) => x.startsWith('vorgeschichte.') || x.startsWith('vorstellung.'));

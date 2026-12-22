@@ -1,0 +1,123 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Runden: runde.N.start, bonus.rahmen, resuemee.gruppe.N, resuemee.rest.*, resuemee.lage.N.*, anklage.start.",
+  "eintraege": [
+    {
+      "id": "runde.1.start",
+      "text": "Es ist zwanzig vor elf. Feiner Sand rieselt von den Zeltdächern, und der Mond ist wieder da. Die erste Runde heißt: Zwanzig Minuten Sand. Im Sturm sah man die eigene Hand nicht. Aber Zeltwände sind dünn. Jemand hat gemerkt, dass ein anderer nicht dort war, wo er sein sollte."
+    },
+    {
+      "id": "runde.2.start",
+      "text": "Es ist fünf nach elf. Auf der langen Tafel liegt jetzt mehr Sand als Brot. Die zweite Runde heißt: Was unter dem Staub liegt. Wer hier gräbt, findet zuerst lauter Kleinigkeiten. Fast jeder in diesem Lager hat etwas vergraben. Mit dem Mord hat das meiste nichts zu tun. Siebt gründlich."
+    },
+    {
+      "id": "runde.3.start",
+      "text": "Es ist halb zwölf. Das Benzin für die Lampen reicht noch bis Mitternacht. Danach ist es hier so dunkel wie im Grab. Die letzte Runde heißt: Die rote Teedose. Jetzt zählt nur noch, wer beim Professor war und wo seine Dose steckt."
+    },
+    {
+      "id": "bonus.rahmen",
+      "text": "Jemand schiebt dir einen Zettel unter der Zeltwand hindurch …"
+    },
+    {
+      "id": "resuemee.gruppe.1",
+      "text": "Unter der Zeltwand lag ein Zettel. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.gruppe.2",
+      "text": "Wieder lag ein Zettel unter der Zeltwand. Prüfe selbst, ob er stimmt."
+    },
+    {
+      "id": "resuemee.gruppe.3",
+      "text": "Ein letzter Zettel lag unter der Zeltwand. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.rest.alle",
+      "text": "Alle vier sind noch verdächtig. In diesem Sand steckt noch alles."
+    },
+    {
+      "id": "resuemee.rest.eins",
+      "text": "Das Sieb ist fast leer. Jetzt liegt es an dir."
+    },
+    {
+      "id": "resuemee.rest.clara_konrad_idris",
+      "text": "Clara, Konrad und Idris sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.clara_konrad_adelheid",
+      "text": "Clara, Konrad und Adelheid sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.clara_idris_adelheid",
+      "text": "Clara, Idris und Adelheid sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.konrad_idris_adelheid",
+      "text": "Konrad, Idris und Adelheid sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.clara_konrad",
+      "text": "Clara und Konrad sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.clara_idris",
+      "text": "Clara und Idris sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.clara_adelheid",
+      "text": "Clara und Adelheid sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.konrad_idris",
+      "text": "Konrad und Idris sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.konrad_adelheid",
+      "text": "Konrad und Adelheid sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.idris_adelheid",
+      "text": "Idris und Adelheid sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.lage.1.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Grab weiter."
+    },
+    {
+      "id": "resuemee.lage.1.spur",
+      "text": "Es gibt erste Spuren. Nimm den kleinen Pinsel und schau genau hin."
+    },
+    {
+      "id": "resuemee.lage.1.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Behalte ihn gut im Kopf."
+    },
+    {
+      "id": "resuemee.lage.2.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Bleib dran."
+    },
+    {
+      "id": "resuemee.lage.2.spur",
+      "text": "Es gibt erste Spuren. Schau genau hin."
+    },
+    {
+      "id": "resuemee.lage.2.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt wird es spannend."
+    },
+    {
+      "id": "resuemee.lage.3.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Und das Benzin geht zu Ende."
+    },
+    {
+      "id": "resuemee.lage.3.spur",
+      "text": "Es gibt erste Spuren. Die Zeit wird knapp."
+    },
+    {
+      "id": "resuemee.lage.3.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt zählt jede Antwort."
+    },
+    {
+      "id": "anklage.start",
+      "text": "Es ist fünf vor zwölf. Alle sitzen unter dem Sonnensegel an der langen Tafel, und die Lampen werden schon schwächer. Vor dir sitzen die vier Verdächtigen. Klag eine Person an und sag laut, warum. Einen zweiten Versuch gibt es nicht. Sogar die Kamele sind still."
+    }
+  ]
+}

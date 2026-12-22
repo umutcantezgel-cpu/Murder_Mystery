@@ -1,0 +1,55 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "In der Wüste stellt man sich vor, bevor man sich hinsetzt. So haben wir es am ersten Tag auch gemacht. Wer genannt wird, lüftet den Hut und lässt den Sand herausrieseln."
+    },
+    {
+      "id": "vorstellung.clara",
+      "text": "Wenn jemand euch lange ansieht und dabei ein Auge zukneift, ist es Clara. Sie ist vierunddreißig, zeichnet für die Ausgrabung und liest eine Schrift aus lauter Vögeln, Augen und Schilfrohr. Zwischen ihren Zähnen steckt meistens ein Stift. Auf ihren Bildern sehen alle ein wenig freundlicher aus, als sie sind. Manche geben sich danach mehr Mühe, damit es stimmt."
+    },
+    {
+      "id": "vorstellung.konrad",
+      "text": "Konrad erkennt man am Klopfen. Er ist fünfundvierzig, Ingenieur, und bevor er sich irgendwo hinsetzt, klopft er zweimal dagegen. Hinter jedem Ohr trägt er einen Bleistift, denn einer könnte ja ausfallen. Repariert wird alles, was nicht rechtzeitig wegläuft. Fragt ihn nach einer Pumpe, und der Abend ist gerettet. Fragt ihn nach seinen Gefühlen, und er holt die Wasserwaage."
+    },
+    {
+      "id": "vorstellung.idris",
+      "text": "Setzt euch, der Tee ist gleich fertig. Das sagt Idris zu jedem, auch zu Leuten, die nur vorbeigehen. Er ist fünfzig und leitet die Arbeiter, und wenn er leise spricht, werden alle anderen noch leiser. Um den Hals trägt er einen Schal, blau wie der Abend. Ratschläge gibt er selten. Meistens stellt er nur eine Frage, und man geht klüger nach Hause."
+    },
+    {
+      "id": "vorstellung.adelheid",
+      "text": "Bitte einmal Haltung annehmen, denn Adelheid betritt das Zelt. Sie ist achtundfünfzig, sie bezahlt den ganzen Ausflug, und sie reist nie ohne Spitzenhandschuhe. Ihr Fächer kennt drei Geschwindigkeiten: gnädig, ungeduldig und Mittag. Jedem hier hat sie schon einmal heimlich etwas Gutes getan. Wer sich dafür bedankt, wird streng angeschaut. Eine Dame, sagt sie, war das nicht. Das war sicher der Wind."
+    },
+    {
+      "id": "vorstellung.nadia",
+      "text": "Guten Abend, Ihren Ausweis bitte. Nadia meint das nicht böse, sie meint es amtlich. Sie ist sechsunddreißig, kommt von der Verwaltung in Kairo und trägt mitten in der Wüste gebügelte Blusen. An einer Kette hängt ihr Stempel. Man fühlt sich gleich ein bisschen echter, wenn sie ihn benutzt hat. Gelächelt wird bei ihr nur nach Dienstschluss. Wann der ist, hat noch keiner erlebt."
+    },
+    {
+      "id": "vorstellung.pip",
+      "text": "Vorsicht, Zeltschnur! Zu spät, das war Pip. Er ist neunzehn, will einmal Forscher werden, und auf seiner Nase klebt ein Pflaster, seit er hier ist. Nicht immer dasselbe. Alles findet er großartig, sogar die Skorpione, von Weitem. Seiner Mutter schreibt er täglich eine Karte. Wer ihn um etwas bittet, bekommt es sofort. Man sollte nur vorher alles Zerbrechliche wegstellen."
+    },
+    {
+      "id": "vorstellung.yusuf",
+      "text": "Hört ihr das leise Tippen? Das ist Yusufs Fuß. Er ist achtundzwanzig, kommt aus Alexandria und verbindet uns mit dem Rest der Welt. Um seinen Hals hängt ein Kopfhörer, und seine Schuhe glänzen so, dass man sich darin rasieren kann. Er grüßt Schiffe, die er nie gesehen hat. In zehn Wörtern kann er alles sagen. In elf wird er allerdings erst richtig charmant."
+    },
+    {
+      "id": "vorstellung.harriet",
+      "text": "Diese Dame hat euch schon drei Fragen gestellt, bevor ihr „Guten Abend“ sagen konntet. Harriet ist einundvierzig, schreibt für eine Zeitung in London und tippt mit zwei Fingern schneller als andere mit zehn. Im Hutband steckt ein Bleistift, an den Ellenbogen klebt Tinte. Sie hat schon Könige befragt und einen Papagei. Der Papagei, sagt sie, war deutlich offener."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Ein paar Leute aus dem Lager sitzen heute nicht mit an der Tafel. Ihre Zelte stehen gleich nebenan. Ruft ruhig hinüber, dort drüben hört man alles."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dann ist da noch unsere neue Hilfe am Sieb. Von Beruf ist er Kommissar, aber er hat frei, nach fast einem Jahrzehnt Arbeit. Er wollte Ruhe im Kopf und Sand zwischen den Zehen. Den Sand hat er schon. Er trägt einen Tropenhut und Stiefel, die noch quietschen. Gefunden hat er bisher sich selbst, wie er sagt, und außerdem sehr viel Kies. Seid nett zu ihm. Er meint es ernst."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dann ist da noch unsere neue Hilfe am Sieb. Von Beruf ist sie Kommissarin, aber sie hat frei, nach fast einem Jahrzehnt Arbeit. Sie wollte Ruhe im Kopf und Sand zwischen den Zehen. Den Sand hat sie schon. Sie trägt einen Tropenhut und Stiefel, die noch quietschen. Gefunden hat sie bisher sich selbst, wie sie sagt, und außerdem sehr viel Kies. Seid nett zu ihr. Sie meint es ernst."
+    }
+  ]
+}

@@ -158,7 +158,7 @@ void main() {
 
   test('Bündel enthält die gelesenen Dateien', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    for (final id in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
+    for (final id in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
       final a = await AkteAuszug.laden(id, rootBundle);
       expect(a.lage, isNotNull, reason: id);
       expect(a.personen, isNotEmpty, reason: id);

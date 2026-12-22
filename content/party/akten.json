@@ -85,6 +85,21 @@
         "einstimmung"
       ],
       "inhalt": "dc650f11774c9d35"
+    },
+    {
+      "id": "siegel",
+      "titel": "Das rote Siegel",
+      "untertitel": "Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor.",
+      "ton": "Abenteuer",
+      "freiAb": 0,
+      "vorlage": "content/scenarios/ravensmoor.json",
+      "faehigkeiten": [
+        "steckbriefe",
+        "klassen",
+        "diashow",
+        "einstimmung"
+      ],
+      "inhalt": "36794e6ae8fc8a56"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad konrad: finale.konrad.<ende> (4) und rueckblende.konrad.",
+  "eintraege": [
+    {
+      "id": "finale.konrad.ende_meister",
+      "text": "Du klagst Konrad an, und es stimmt. Im roten Siegel steckt sein Daumen, schwarz von Öl. Unter den Zahnrädern liegt die Teedose, in einen Putzlappen gewickelt. Konrad setzt die Schutzbrille auf, damit niemand seine Augen sieht. Er hat mir die Schuld gegeben, sagt er, schwarz auf weiß. In der roten Teedose liegen drei Zettel. Auf dem ersten steht: „Der Dieb bin ich.“ Der Professor hatte dreiundzwanzig Funde verkauft, um seinen sechzig Arbeitern den Lohn zu zahlen. Morgen wollte er es allen vorlesen. Der zweite ist ein abgerissenes Stück vom Bericht. Du hältst es an die Zeile mit seinem Namen: „Schuld: Eisenmann … trifft keine. Er hat mich dreimal gewarnt. Ich habe nicht zugehört.“ Die Kanten passen genau. Konrad prüft es zweimal, wie jede Schraube. Der dritte Zettel ist für dich: „An unsere neue Grabungshilfe. Ihr Knopf vom Dienstag ist zweitausend Jahre alt. Ich wollte nur, dass Sie weitersieben.“"
+    },
+    {
+      "id": "finale.konrad.ende_teilerfolg",
+      "text": "Du klagst Konrad an, und es stimmt. Deine Beweise wackeln aber wie ein schlechter Tisch. Konrad gesteht trotzdem, weil er nichts Wackeliges stehen lassen kann. Er hat mir den Schacht angehängt, sagt er. Die Teedose taucht erst im Sommer auf, als jemand ein Zahnrad sucht. Darin liegt ein abgerissenes Stück Papier mit zwei Wörtern. Yusuf liest sie laut in das Funkgerät, für alle, die es hören wollen: „Trifft keine.“"
+    },
+    {
+      "id": "finale.konrad.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still wie in der Kammer. Jemand hebt die Hände und findet keine Worte. Am Morgen steigt eine Unschuldige oder ein Unschuldiger auf das Kamel nach Kairo. Konrad repariert vorher noch den Sattel. Danach baut er den Südschacht neu, dreimal so stark, wie es nötig wäre. Er stürzt nie wieder ein. Konrad geht trotzdem nicht hinein."
+    },
+    {
+      "id": "finale.konrad.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war der Fluch!“ Ein anderer ruft: „Es war bestimmt der Koch!“ Dabei gibt es hier gar keinen. Um Mitternacht gehen die Lampen aus. Die Akte bleibt offen. Nur im Generatorzelt brummt noch etwas. Konrad verteilt im Dunkeln Vanilleeis, und alle finden das sehr nett von ihm. Yusuf bekommt die größte Schale. Er bedankt sich und isst nichts davon."
+    },
+    {
+      "id": "rueckblende.konrad",
+      "text": "Am Montag findet Konrad den Bericht über den Südschacht. Ganz unten steht „Schuld“ und dahinter sein Name. Dass dort ein Stück fehlt, sieht er nicht. Nach dem Essen steckt der Silberhammer zwischen seinen anderen Hämmern. Um halb zehn kommt der Sturm. Konrad dreht zwei Minuten lang die Kurbel und lässt sie dann los. Die Tür zur Kammer steht offen. Der Professor hat sie vorgestern heimlich aufgemacht, und dahinter war nichts, kein Gold und keine Königin. Seitdem macht er sie jeden Abend auf und wieder zu und weiß nicht, wie er es sagen soll. Um sechs nach halb zehn klingelt im Funkzelt das Feldtelefon, ein einziges Mal. Danach stemmt Konrad die Tür zu und verschließt sie mit roter Masse. Sauber arbeiten kann er, aber nicht mit sauberen Händen. Kurz vor dem Ende geht nebenan die Lampe wieder an."
+    }
+  ]
+}

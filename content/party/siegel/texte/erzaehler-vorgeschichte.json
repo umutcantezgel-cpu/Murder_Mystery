@@ -1,0 +1,35 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.tal",
+      "text": "Zieht die Schuhe aus und kippt sie einmal um, denn in dieser Geschichte ist überall Sand. Wir reisen nach Ägypten, in das Jahr neunzehnhundertsiebenundzwanzig. Von Kairo fährt man zwei Tage mit der Bahn, einen Tag mit dem Lastwagen und einen halben auf einem Kamel, das andere Pläne hat. Dann kommt eine Felswand, und dahinter liegt das Tal des Mondes. Am Tag ist es dort so heiß, dass die Eidechsen auf Zehenspitzen gehen. In der Nacht ist es so klar, dass man flüstert, ohne zu wissen, warum. Mehr Sterne gibt es nirgends. Mehr Fliegen leider auch nicht."
+    },
+    {
+      "id": "vorgeschichte.suche",
+      "text": "Seit hundert Jahren kommen Leute hierher und graben. Sie kommen mit Hut und Hoffnung und gehen mit Sonnenbrand. Gefunden wurde bisher manches: Töpfe, Perlen, ein sehr alter Schuh. Alles wurde eingepackt und fortgebracht, und das Tal blieb zurück mit seinen Löchern. Idris, der Vorarbeiter, hat das schon als Junge gesehen. Er kennt hier jeden Stein, und die meisten kennen ihn. Wenn ein neuer Gelehrter ankommt und mit dem Stock auf den Boden zeigt, kocht Idris erst einmal Tee. Nach dem dritten Glas graben sie dann woanders. Meistens ist das die bessere Stelle."
+    },
+    {
+      "id": "vorgeschichte.morgenroth",
+      "text": "Der hartnäckigste von allen heißt Albrecht Morgenroth. Er ist dreiundsechzig, Professor und immer ein wenig nach vorn gebeugt, als läse er im Boden. Auf seiner Stirn sitzen zwei Brillen, und gesucht wird immer eine dritte. Dreißig Jahre lang hat er behauptet, in diesem Tal gebe es noch etwas Großes. Dreißig Jahre lang haben die Kollegen gelächelt. Er sagt zu jeder Scherbe „Guten Morgen“, und wenn ihm eine herunterfällt, bittet er sie um Verzeihung. Bei Menschen vergisst er das manchmal. Vor zwei Wochen stand er plötzlich vor einer Stufe. Dann kam noch eine. Unten war eine Wand."
+    },
+    {
+      "id": "vorgeschichte.lager",
+      "text": "Wo ein Professor gräbt, wächst ein kleines Dorf aus Tuch. Clara, die Zeichnerin, malt jede Wand ab, bis man die Kopie für echt hält. Konrad, der Ingenieur, sorgt für Licht und erklärt jedem, der nicht schnell genug weggeht, wie. Adelheid bezahlt alles und hat dafür vierzehn Gepäckstücke und ein Sofa mitgebracht. Das Sofa kam auf zwei Kamelen. Beide sprechen seitdem nicht mehr mit ihr. Abends sitzen alle an einer langen Tafel unter einem Sonnensegel. Man reicht sich Linsen, Datteln und gute Ratschläge. Und wenn der Wind dreht, reicht man sich auch die Zelte."
+    },
+    {
+      "id": "vorgeschichte.tag",
+      "text": "Ein Tag im Tal beginnt vor der Sonne, denn später will keiner mehr. Zuerst wird gesiebt. Man wirft den Boden durch ein Netz und schaut, was übrig bleibt. Meistens sind es Steine. Manchmal sind es Steine, die wie etwas aussehen. Mittags liegt alles im Schatten, sogar der Ehrgeiz. Clara zeichnet dann die Schlafenden, und niemand weiß davon, bis die Bilder am Wäscheseil hängen. Am Nachmittag schraubt Konrad etwas auseinander, das bis dahin gut lief. Idris fegt die Wüste vor seinem Zelt weg. Morgen ist sie wieder da. Er sagt, das halte beide in Form."
+    },
+    {
+      "id": "vorgeschichte.welt",
+      "text": "Lange hat das alles niemanden interessiert. Doch dann stand in einer Zeitung aus London etwas über das Tal, und auf einmal kam Post. Eine Dame aus Bremen möchte wissen, ob man die Königin besuchen kann. Eine Schulklasse schickt einen Schal, falls ihr kalt ist. Ein Herr aus Wien verkauft Sonnencreme und hätte gern ein Foto mit Pyramide. Es gibt hier keine Pyramide. Adelheid beantwortet die feinen Briefe, Clara die netten und niemand die übrigen. Der Professor liest alle. Danach geht er eine Weile allein spazieren. Berühmt sein, sagt er, ist wie Wüste: viel Wind um sehr wenig."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist der letzte Abend, an dem noch alles möglich ist. Morgen früh soll die Wand aufgehen, und dahinter wartet, was eben dahinter wartet. Konrad tippt auf Gold, Adelheid auf Schmuck und Idris auf Staub. Zum Nachtisch gibt es ausnahmsweise Pfirsiche. Die Lampen brennen, die Hemden sind fast sauber, und auf der Tafel liegt sogar ein Tischtuch. Weit hinten über den Felsen ist der Himmel ein wenig gelb. Das hat bestimmt nichts zu bedeuten. Nehmt einen Schluck Minztee, rückt zusammen und haltet eure Hüte fest. Seid ihr so weit? Dann folgt den Laternen."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Intro: intro.start, intro.lacher.<id>.<besetzt|npc>, intro.auftrag.<m|w>.",
+  "eintraege": [
+    {
+      "id": "intro.start",
+      "text": "Frühling neunzehnhundertsiebenundzwanzig, im Tal des Mondes, mitten in der ägyptischen Wüste. Morgen früh soll eine Tür geöffnet werden. Auf ihr klebt ein rotes Siegel, und dahinter war seit dreitausend Jahren niemand. Da kommt der Sandsturm. Zwanzig Minuten lang bleibt jeder in seinem Zelt, so will es die Sturmregel. Dann ist es still, und einer fehlt."
+    },
+    {
+      "id": "intro.tuer",
+      "text": "Professor Albrecht Morgenroth leitet die Ausgrabung. Sein Klappstuhl ist leer, doch aus der versiegelten Kammer kommt Licht. Das Siegel ist heil. Gemeinsam stemmen alle die Steintür auf. Dahinter sitzt der Professor neben seiner Lampe. Er ist tot, und seine rote Teedose ist weg. An der Wand steht ein alter Fluch. Aber Flüche nehmen keine Teedosen mit."
+    },
+    {
+      "id": "intro.lacher.lacher_schluessel.besetzt",
+      "text": "Vor dem Essen suchte Konrad im ganzen Lager seinen Schraubenschlüssel. Alle suchten mit. Er selbst rührte gerade seinen Tee damit um."
+    },
+    {
+      "id": "intro.lacher.lacher_schluessel.npc",
+      "text": "Vor dem Essen suchte der Ingenieur im ganzen Lager seinen Schraubenschlüssel. Alle suchten mit. Er selbst rührte gerade seinen Tee damit um."
+    },
+    {
+      "id": "intro.lacher.lacher_zepter.besetzt",
+      "text": "Am Abend grub Pip das Zepter eines Königs aus und weinte vor Glück. Es war der Kochlöffel, den das ganze Lager seit Montag suchte."
+    },
+    {
+      "id": "intro.lacher.lacher_zepter.npc",
+      "text": "Am Abend grub der jüngste Student das Zepter eines Königs aus und weinte vor Glück. Es war der Kochlöffel, den das ganze Lager seit Montag suchte."
+    },
+    {
+      "id": "intro.lacher.lacher_hut.besetzt",
+      "text": "Kurz vor dem Essen fraß das Kamel Herr Doktor Adelheids Sonnenhut, mitsamt der Schleife. Danach schaute es sehr gebildet in die Ferne."
+    },
+    {
+      "id": "intro.lacher.lacher_hut.npc",
+      "text": "Kurz vor dem Essen fraß das Kamel Herr Doktor den Sonnenhut der Geldgeberin, mit Schleife. Danach schaute es sehr gebildet."
+    },
+    {
+      "id": "intro.auftrag.m",
+      "text": "Du bist Kommissar und hast Urlaub, den ersten seit neun Jahren. „Buddeln unter Sternen“ stand im Prospekt. Bisher hast du sechs Tonnen Sand gesiebt und einen Knopf gefunden. Um zwanzig vor elf knistert das Funkgerät. Die Polizei in Kairo sagt: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“"
+    },
+    {
+      "id": "intro.auftrag.w",
+      "text": "Du bist Kommissarin und hast Urlaub, den ersten seit neun Jahren. „Buddeln unter Sternen“ stand im Prospekt. Bisher hast du sechs Tonnen Sand gesiebt und einen Knopf gefunden. Um zwanzig vor elf knistert das Funkgerät. Die Polizei in Kairo sagt: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“"
+    }
+  ]
+}

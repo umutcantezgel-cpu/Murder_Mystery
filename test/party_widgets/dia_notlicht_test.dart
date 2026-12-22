@@ -122,11 +122,11 @@ void main() {
   });
 
   test('Trockene Diashow: dieselbe Welt ohne Regen; sonst das Wetter der Akte', () async {
-    for (final (akte, wetter) in [('sendeschluss', 'rain'), ('abendfrieden', 'none')]) {
+    for (final (akte, draussen, wetter) in [('sendeschluss', 'rain', 'rain'), ('abendfrieden', 'rain', 'none'), ('siegel', 'dust', 'dust')]) {
       final d = await PartyDaten.laden(rootBundle, fall: akte);
       final s = DiaSession(d, d.diashow!);
       addTearDown(s.dispose);
-      expect(d.szenario.theme.weather, 'rain', reason: akte);
+      expect(d.szenario.theme.weather, draussen, reason: akte);
       expect(s.scenario!.theme.weather, wetter, reason: akte);
       expect(s.scenario!.map, same(d.szenario.map), reason: akte);
       expect(s.scenarios.keys, [d.szenario.id], reason: akte);

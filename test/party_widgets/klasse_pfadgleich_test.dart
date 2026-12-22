@@ -201,11 +201,11 @@ void main() {
     }
   }
 
-  // Sendeschluss und Abendfrieden haben den Zusatz klassen auch. Die übrigen
+  // Sendeschluss, Abendfrieden und Siegel haben den Zusatz klassen auch. Die übrigen
   // Akten haben ihn nicht (Besitzer: nachweislich unverändert); ihr Lauf zeigt
   // nur, dass die Mechanik dort ebenso pfadgleich und reine Darstellung wäre.
   group('Andere Akten', () {
-    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
+    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
       test('$fall: jede Klasse in allen Pfaden gleich, Sache wie ohne Klasse', () {
         final pfade = klassenDaten(fall).kanon.pfade;
         final wahl = _festeWahl(letzte: false, fall: fall);
@@ -237,7 +237,7 @@ void main() {
         expect(KlasseWirkung.fuer(andere, 'forensic'), isNull, reason: akte);
         expect(andere.daten.geruechte, isNull, reason: '$akte: keine Gerüchte ohne Klassen');
       }
-      for (final akte in ['sendeschluss', 'abendfrieden']) {
+      for (final akte in ['sendeschluss', 'abendfrieden', 'siegel']) {
         final mit = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first);
         expect(KlasseWirkung.fuer(mit, 'forensic'), isNotNull, reason: akte);
         expect(mit.daten.geruechte?.akte, akte);

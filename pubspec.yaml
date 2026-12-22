@@ -53,6 +53,7 @@ flutter:
     - content/party/zusatz/blue_palm/
     - content/party/zusatz/sendeschluss/
     - content/party/zusatz/abendfrieden/
+    - content/party/zusatz/siegel/
     - content/party/schlosskeller/
     - content/party/schlosskeller/tatmatrix/
     - content/party/schlosskeller/texte/
@@ -68,6 +69,8 @@ flutter:
     - content/party/sendeschluss/texte/
     - content/party/abendfrieden/
     - content/party/abendfrieden/texte/
+    - content/party/siegel/
+    - content/party/siegel/texte/
     - content/welt/schlosskeller/
     - content/welt/gewoelbe/
     - content/welt/ravensmoor/
@@ -75,6 +78,7 @@ flutter:
     - content/welt/blue_palm/
     - content/welt/sendeschluss/
     - content/welt/abendfrieden/
+    - content/welt/siegel/
     - content/erzaehlung/
     - content/erzaehlung/ravensmoor/
     - content/erzaehlung/blue_palm/
@@ -83,6 +87,7 @@ flutter:
     - content/erzaehlung/schlosskeller/
     - content/erzaehlung/sendeschluss/
     - content/erzaehlung/abendfrieden/
+    - content/erzaehlung/siegel/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/
     - content/kammerspiel/schlosskeller/rollen/

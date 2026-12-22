@@ -1,0 +1,79 @@
+{
+  "settingId": "siegel",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der vier Kernrollen, mit Sabotage.",
+  "eintraege": [
+    {
+      "id": "gw_adelheid_1",
+      "a": "Ich gestehe dem Kommissar, dass in meinen Koffern keine vierzehn Kleider sind. Was sonst darin ist, sage ich noch nicht.",
+      "b": "Ich schweige. Über Gepäck spricht man nicht, schon gar nicht über meines.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber, wie man eine Suppe mit drei Löffeln isst."
+    },
+    {
+      "id": "gw_adelheid_2",
+      "a": "Ich sage dem Kommissar, dass Clara heute sehr blass aus dem Grab kam. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Clara hat mich gezeichnet, wie ich wirklich bin. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von unserem Schloss. Es bekommt dabei jedes Mal einen Turm dazu."
+    },
+    {
+      "id": "gw_adelheid_3",
+      "a": "Ich sage offen: Ich heiße Adele Kuntze und verkaufe Knöpfe. Gute Knöpfe übrigens.",
+      "b": "Ich halte dicht. Eine Baronin bleibt eine Baronin, bis jemand den Koffer öffnet.",
+      "sabotage": "Ich halte mich zurück und fächle dem Kommissar lieber Luft zu. Sehr lange."
+    },
+    {
+      "id": "gw_konrad_1",
+      "a": "Ich deute dem Kommissar an, dass Ersatzteile sonst nicht gekühlt werden. Mehr bringe ich nicht heraus.",
+      "b": "Ich schweige. Der Kasten brummt genug für uns beide.",
+      "sabotage": "Ich halte mich zurück und erkläre dem Kommissar lieber den Vergaser. Mit Zeichnung."
+    },
+    {
+      "id": "gw_konrad_2",
+      "a": "Ich sage dem Kommissar, dass Yusuf im Sturm genau sehen konnte, ob ich kurble. Damit bringe ich ihn in eine schwierige Lage.",
+      "b": "Yusuf hat eine ganze Nacht neben mir gesessen und nichts gefragt. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich ziehe lieber noch einmal alle Schrauben am Tisch nach. Auch die, die fest sind."
+    },
+    {
+      "id": "gw_konrad_3",
+      "a": "Ich gebe zu: Es ist eine Eismaschine. Heute gibt es Dattel, morgen vielleicht wieder Vanille.",
+      "b": "Ich halte dicht. Der Kasten übrigens auch, sonst würde er tropfen.",
+      "sabotage": "Ich halte mich zurück und messe dem Kommissar lieber den Klappstuhl aus. Er ist schief."
+    },
+    {
+      "id": "gw_idris_1",
+      "a": "Ich sage dem Kommissar, dass mir das Grab nicht ganz neu war. Den Rest muss er selbst finden.",
+      "b": "Ich gieße Tee nach und sage nichts. Bei mir fällt das niemandem auf.",
+      "sabotage": "Ich halte mich zurück und erkläre dem Kommissar lieber die Sterne. Es sind viele."
+    },
+    {
+      "id": "gw_idris_2",
+      "a": "Ich sage dem Kommissar, dass Pip im Sturm meinen Schatten sehen konnte. Damit bringe ich meinen Freund in eine schwierige Lage.",
+      "b": "Pip hat Arabisch gelernt, nur um mit mir zu streiten. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich zeige dem Kommissar lieber eine Eröffnung mit dem Springer. Sie dauert ihre Zeit."
+    },
+    {
+      "id": "gw_idris_3",
+      "a": "Ich gebe zu: Ich kenne das Grab seit einem Jahr. Es ist der kühlste Ort im ganzen Tal.",
+      "b": "Ich schweige. Das Tal hat dreitausend Jahre geschwiegen, da schaffe ich einen Abend.",
+      "sabotage": "Ich halte mich zurück und biete dem Kommissar lieber eine Partie an. Blitzschach dauert bei mir zwei Stunden."
+    },
+    {
+      "id": "gw_clara_1",
+      "a": "Ich deute dem Kommissar an, dass der Fluch nicht ganz wörtlich übersetzt ist. Mehr sage ich nicht.",
+      "b": "Meine Hefte bleiben zu. Ich lächle und spitze einen Bleistift.",
+      "sabotage": "Ich halte mich zurück und erkläre dem Kommissar lieber vierzig Zeichen für „Sand“."
+    },
+    {
+      "id": "gw_clara_2",
+      "a": "Ich sage dem Kommissar, dass Harriet mehr über mich weiß, als in der Zeitung steht. Damit bringe ich sie in eine blöde Lage.",
+      "b": "Harriet hat für mich den Stift weggelegt. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich zeichne dem Kommissar lieber einen Plan vom Lager. Mit allen Zeltschnüren."
+    },
+    {
+      "id": "gw_clara_3",
+      "a": "Ich sage es laut, damit es alle hören: An der Wand steht ein Rezept. Für Brot, mit Zwiebeln.",
+      "b": "Ich schweige. Ein Fluch ist viel besser für den Verkauf.",
+      "sabotage": "Ich halte mich zurück und lese dem Kommissar lieber den Fluch noch einmal vor. Mit Betonung."
+    }
+  ]
+}

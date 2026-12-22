@@ -68,7 +68,7 @@ void _bisZurFrage(SchlosskellerRaum raum) {
 }
 
 void main() {
-  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
+  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
     testWidgets('$akte: Wort für den Ermittler am Tisch und Statustexte der Gäste', (tester) async {
       final daten = akteDaten(akte);
       final neu = daten.mitErzaehlerSitz;

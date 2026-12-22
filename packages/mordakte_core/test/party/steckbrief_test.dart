@@ -286,7 +286,7 @@ void main() {
 
   // Akten neben dem Schlosskeller mit eigenen Steckbriefen: Wortlaut mit Kommissar aus der Akte,
   // der Rest aus der gemeinsamen Basis. Den Inhalt prüft akte_pruefen.
-  for (final akte in ['sendeschluss', 'abendfrieden']) {
+  for (final akte in ['sendeschluss', 'abendfrieden', 'siegel']) {
     test('$akte: Übersicht und je Figur eine Seite A4, der Kommissar statt des Detektivs', () async {
       final kn = ladeKanon(akte);
       final sammlung = Textsammlung.lade((p) => leseJson('$repoWurzel/content/party/$akte/$p'))

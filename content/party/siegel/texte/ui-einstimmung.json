@@ -1,0 +1,39 @@
+{
+  "settingId": "siegel",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.tal",
+      "text": "Das Tal des Mondes"
+    },
+    {
+      "id": "ui.einstimmung.titel.suche",
+      "text": "Dreißig Jahre Sand"
+    },
+    {
+      "id": "ui.einstimmung.titel.morgenroth",
+      "text": "Ein Mann, viele Brillen"
+    },
+    {
+      "id": "ui.einstimmung.titel.lager",
+      "text": "Das Dorf aus Tuch"
+    },
+    {
+      "id": "ui.einstimmung.titel.tag",
+      "text": "Ein ganz normaler Tag"
+    },
+    {
+      "id": "ui.einstimmung.titel.welt",
+      "text": "Die Welt schaut zu"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Die Nacht davor"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad clara: finale.clara.<ende> (4) und rueckblende.clara.",
+  "eintraege": [
+    {
+      "id": "finale.clara.ende_meister",
+      "text": "Du klagst Clara an, und es stimmt. In ihren Ärmeln klebt das rote Siegel. In der Kartenröhre steckt die Teedose, eingewickelt in den Nordflügel. Clara legt ihren Stift auf den Tisch, ganz gerade. Drei Jahre, sagt sie, und er streicht meinen Namen. In der roten Teedose liegen drei Zettel. Auf dem ersten steht: „Der Dieb bin ich.“ Der Professor hatte dreiundzwanzig Funde verkauft, um seinen sechzig Arbeitern den Lohn zu zahlen. Morgen wollte er es allen vorlesen. Der zweite ist der Brief an den Verlag, diesmal vollständig: „Titelblatt: Name streichen, und zwar meinen. Winterfeld sagt nichts dazu, sie ist zu höflich. Aber das Buch ist von ihr.“ Clara liest den Satz und danach noch einmal nur das Wort „meinen“. Der dritte Zettel ist für dich: „An unsere neue Grabungshilfe. Ihr Knopf vom Dienstag ist zweitausend Jahre alt. Ich wollte nur, dass Sie weitersieben.“"
+    },
+    {
+      "id": "finale.clara.ende_teilerfolg",
+      "text": "Du klagst Clara an, und es stimmt. Dein Bild davon hat aber noch weiße Stellen. Clara gesteht trotzdem, denn schlampige Zeichnungen hält sie nicht aus. Er hat meinen Namen gestrichen, sagt sie. Die Teedose taucht erst in Berlin auf, als ein Museum die Karten ausrollt. Darin liegt ein Brief an den Verlag. Das Buch erscheint im Herbst. Auf dem Titelblatt steht nur ein Name, und es ist ihrer."
+    },
+    {
+      "id": "finale.clara.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still wie in der Kammer. Jemand hebt die Hände und findet keine Worte. Am Morgen steigt eine Unschuldige oder ein Unschuldiger auf das Kamel nach Kairo. Clara zeichnet den Abschied, sehr genau und sehr schön. Nur ein Gesicht auf dem Bild lässt sie leer. Es ist ihr eigenes. Der helle Kittel hängt am Brunnen zum Trocknen. Sie hat ihn dreimal gewaschen."
+    },
+    {
+      "id": "finale.clara.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war der Fluch!“ Ein anderer ruft: „Es war bestimmt der Koch!“ Dabei gibt es hier gar keinen. Um Mitternacht gehen die Lampen aus. Die Akte bleibt offen. Im Dunkeln beginnt irgendwo ein Grammophon zu spielen. Es ist wieder das Lied vom Mond, und dieses Mal läuft es ohne Fehler durch. Nur Harriet zählt mit, alle drei Minuten. Sie schreibt keine Zeile darüber."
+    },
+    {
+      "id": "rueckblende.clara",
+      "text": "Am Morgen findet Clara zwischen ihren Heften einen Zettel. Auf dem Titelblatt soll ein Name gestrichen werden, und sie glaubt sofort, es sei ihrer. Nach dem Essen liegt der Silberhammer unter ihrem Zeichenbrett. Um halb zehn kommt der Sturm. Clara stellt die Musik an und geht los, eine Hand am Seil der Laternen. Die Tür zur Kammer steht offen. Der Professor hat sie vorgestern heimlich aufgemacht, und dahinter war nichts, kein Gold und keine Königin. Seitdem macht er sie jeden Abend auf und wieder zu und weiß nicht, wie er es sagen soll. Um sechs nach halb zehn klingelt im Funkzelt das Feldtelefon, ein einziges Mal. Danach schiebt Clara die Tür zu und streicht rote Masse über den Spalt, so sauber wie eine Zeichnung. Kurz vor dem Ende stößt sie das Grammophon an. Der Mond darf weiterziehen."
+    }
+  ]
+}

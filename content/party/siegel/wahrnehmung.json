@@ -1,0 +1,95 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Das rote Siegel hat keine physische Tatnacht-Simulation (fall.simulation: false). Diese Datei gibt nur die Zeitfenster und die Hörweiten vor, die Karte und Erzähler brauchen. Weder Tatmatrix noch Plausibilitätsprüfer lesen sie.",
+  "tempo": {
+    "dunkel": 1.0,
+    "hell": 1.5,
+    "rennen": 2.5,
+    "regel": "Gehen im Dunkeln höchstens 1 m/s, bei Licht höchstens 1,5 m/s. Rennen höchstens 2,5 m/s und nie lautlos."
+  },
+  "licht": {
+    "voll": [
+      "elektrisch"
+    ],
+    "schwach": [
+      "kerze",
+      "lampe",
+      "feuer"
+    ],
+    "rest": [
+      "notlicht",
+      "nachleuchten"
+    ],
+    "erkennenSchwachBis": 3.0,
+    "regel": "Sehen braucht Licht am Ziel und eine freie Sichtlinie. Bei Kerzenlicht erkennt man Gesichter bis 3 m."
+  },
+  "hoeren": {
+    "klassen": {
+      "sehr_laut": "im selben Zelt und in jedem Zelt nebenan",
+      "laut": "im selben Zelt und hinter der nächsten Zeltwand",
+      "leise": "im selben Zelt bis 3 m und direkt hinter der Zeltwand"
+    },
+    "tumult": {
+      "von": "21:30:00",
+      "bis": "21:50:00",
+      "raeume": [
+        "vorkammer"
+      ],
+      "lautBis": 6.0,
+      "leiseBis": 2.0,
+      "regel": "Im Sandsturm hört man nur, was ganz nah ist: Lautes bis 6 m, Leises bis 2 m und durch eine Zeltwand hindurch."
+    },
+    "zweiTueren": "Zwei Zelte weiter hört man nur noch den Wind.",
+    "schritte": {
+      "gehen": "leise",
+      "rennen": "laut"
+    },
+    "liegend": "Wer schläft, hört nichts.",
+    "bund": "Nicht benutzt.",
+    "tueren": "Eine offene Tür quietscht nicht, wenn man hindurchgeht.",
+    "hindernisse": "Es zählen nur Zeltwände, Fels und Abstand."
+  },
+  "fuehlen": {
+    "bis": 1.0,
+    "regel": "Berührung bis 1 m. Man spürt, dass jemand da ist, aber nicht, wer."
+  },
+  "riechen": {
+    "nachwirkenSekunden": 90,
+    "regel": "Im selben Zelt oder im Zelt nebenan."
+  },
+  "haltungen": {
+    "steht": {
+      "sieht": true,
+      "hoert": "alles"
+    },
+    "sitzt": {
+      "sieht": true,
+      "hoert": "alles"
+    },
+    "kauert": {
+      "sieht": false,
+      "hoert": "alles"
+    },
+    "augenbinde": {
+      "sieht": false,
+      "hoert": "nur_sehr_laut"
+    },
+    "liegt": {
+      "sieht": false,
+      "hoert": "nichts"
+    }
+  },
+  "abtastung": {
+    "sekunden": 1,
+    "matrixSchritt": 15,
+    "fenster": [
+      "21:20:00",
+      "22:00:00"
+    ],
+    "planFenster": [
+      "21:00:00",
+      "22:20:00"
+    ]
+  },
+  "zeitgefuehl": "Im Dunkeln schätzt niemand Zeitabstände verlässlich. Als Wissen zählt nur die Reihenfolge von Ereignissen, die eine Person selbst wahrgenommen hat."
+}

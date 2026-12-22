@@ -53,7 +53,7 @@ void main() {
     }
   });
 
-  for (final (akte, trocken) in [('sendeschluss', false), ('abendfrieden', true)]) {
+  for (final (akte, trocken) in [('sendeschluss', false), ('abendfrieden', true), ('siegel', false)]) {
     test('$akte: Schema und Prüfer ohne Befund, jeder Abschnitt des Intros hat sein Bild', () {
       final k = ladeKanon(akte);
       final roh = leseJson('$repoWurzel/content/welt/$akte/diashow.json');

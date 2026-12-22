@@ -1,0 +1,60 @@
+{
+  "hinweis": "Abstecher der Akte „Das rote Siegel“: freiwillige Erkundungsorte. Reine Stimmung und Nebenfunde, auf allen Pfaden gleich; kein Satz berührt Beweise, Alibis, Geheimnisse oder Verdächtige. Ein Erfolg oder Teilerfolg bringt die Sammelkarte dieses Fundorts (content/karten/siegel.json), Pech nur ein Missgeschick mit Glück im Unglück.",
+  "akte": "siegel",
+  "abstecher": [
+    {
+      "id": "wegweiser_lagerweg",
+      "ort": "am_wegweiser",
+      "name": "Der Wegweiser nach Kairo",
+      "erfolg": "Auf dem Wegweiser steht: „Kairo, sehr weit“. Darunter hat jemand geschrieben: „London, noch weiter, aber mit Regen.“",
+      "teilerfolg": "Du findest eine Fahrkarte für die Straßenbahn in Kairo. Sie ist gültig, sobald hier eine Straßenbahn fährt.",
+      "pech": "Du lehnst dich an den Wegweiser, und er dreht sich. Kairo liegt jetzt genau in der falschen Richtung.",
+      "abRunde": 1
+    },
+    {
+      "id": "tafel_lagerplatz",
+      "ort": "an_der_langen_tafel",
+      "name": "Das Ende der langen Tafel",
+      "erfolg": "Am Ende der Tafel steht ein Teller mit Datteln und einem Schild: „Siebzehn, abgezählt“. Du nimmst eine, und als du dich umdrehst, steht dort sechzehn.",
+      "teilerfolg": "Du findest einen Teelöffel mit der Gravur „Hotel Nil“. Das Hotel vermisst ihn bestimmt schon.",
+      "pech": "Du beißt in ein Fladenbrot, und es knirscht. Das war zur Hälfte Wüste.",
+      "abRunde": 1
+    },
+    {
+      "id": "waescheleine_zeltgasse",
+      "ort": "auf_der_zeltgasse",
+      "name": "Die Wäscheleine",
+      "erfolg": "Zwischen den Zelten hängen elf Socken und ein grünes Tuch. An dem Tuch steckt ein Zettel: „Amtlich trocken.“",
+      "teilerfolg": "Du findest eine Wäscheklammer mit einem aufgemalten Gesicht. Sie schaut sehr streng.",
+      "pech": "Du bleibst an der Leine hängen und trägst danach eine fremde Socke auf der Schulter. Es fällt erst sehr spät auf.",
+      "abRunde": 2
+    },
+    {
+      "id": "schuttwagen_lagerweg",
+      "ort": "vor_dem_grab",
+      "name": "Der alte Schuttwagen",
+      "erfolg": "Unter dem Schutt glitzert eine Glasmurmel, höchstens zehn Jahre alt und wahrscheinlich aus Hannover. Schön ist sie trotzdem.",
+      "teilerfolg": "Du findest einen Kieselstein, der aussieht wie ein Brötchen. Du überlegst kurz, ob du ihn anmelden musst.",
+      "pech": "Du ziehst den falschen Hebel, und der Wagen kippt um. Jetzt hast du wieder etwas zu sieben.",
+      "abRunde": 2
+    },
+    {
+      "id": "zeichentisch_zeichenzelt",
+      "ort": "am_zeichentisch",
+      "name": "Bilder vom Lager",
+      "erfolg": "Auf dem Zeichentisch liegt ein Bild vom ganzen Lager, und jeder hält darauf sein liebstes Werkzeug in der Hand. Du hältst ein Sieb.",
+      "teilerfolg": "Du findest ein halb fertiges Bild vom Brunnen. Auf dem Rand sitzt eine Eidechse, und sie ist sehr gut getroffen.",
+      "pech": "Du stützt dich auf den Tisch und hast danach Tinte am Ellenbogen. Jetzt fehlt nur noch die Schreibmaschine.",
+      "abRunde": 3
+    },
+    {
+      "id": "brunnen_brunnenhof",
+      "ort": "am_brunnen",
+      "name": "Der alte Brunnen",
+      "erfolg": "Am Brunnenrand steht ein Paar geputzter Schuhe, in dem sich der Mond spiegelt. Daneben liegt ein Tuch, ordentlich gefaltet, für den Nächsten.",
+      "teilerfolg": "Du rufst in den Brunnen, und das Echo antwortet höflicher, als du gefragt hast.",
+      "pech": "Du ziehst den Eimer hoch, und er ist voller Sand. Er war es wohl schon vorher.",
+      "abRunde": 3
+    }
+  ]
+}

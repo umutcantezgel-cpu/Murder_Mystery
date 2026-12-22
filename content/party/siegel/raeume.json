@@ -1,0 +1,1716 @@
+{
+  "settingId": "siegel",
+  "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden; Rechtecke als Bodenkacheln (x, y, b, l).",
+  "raster": {
+    "breite": 31,
+    "hoehe": 29
+  },
+  "rooms": [
+    {
+      "id": "grabkammer",
+      "name": "Versiegelte Kammer",
+      "anzeigename": "Versiegelte Kammer",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 2,
+        "y": 2,
+        "b": 5,
+        "l": 5
+      },
+      "boden": "stone",
+      "features": [
+        "Ein leerer Steinkasten",
+        "Die Lampe des Professors",
+        "Kratzer an der Decke"
+      ],
+      "beschreibung": "Dreitausend Jahre lang war hier niemand, dachten alle. Die Kammer ist klein, kühl und bis auf den Steinkasten leer."
+    },
+    {
+      "id": "vorkammer",
+      "name": "Vorkammer",
+      "anzeigename": "Vorkammer",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 8,
+        "y": 2,
+        "b": 5,
+        "l": 5
+      },
+      "boden": "stone",
+      "features": [
+        "Zwei steinerne Wächter",
+        "Die Wand mit dem Fluch",
+        "Feldtelefon und Eimer mit Siegelmasse"
+      ],
+      "beschreibung": "Zwei steinerne Wächter schauen streng geradeaus. An der Wand steht der Fluch, über den alle Zeitungen schreiben. Daneben steht der Klappstuhl des Professors."
+    },
+    {
+      "id": "magazin",
+      "name": "Magazin",
+      "anzeigename": "Magazin",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 14,
+        "y": 2,
+        "b": 5,
+        "l": 5
+      },
+      "boden": "planks",
+      "features": [
+        "Regal mit Krügen",
+        "Kiste mit der Aufschrift „Ersatzteile“",
+        "Waage und Packstroh"
+      ],
+      "beschreibung": "Hier lagern die Funde, jeder mit einer Nummer. Seit Wochen fehlt immer wieder einer."
+    },
+    {
+      "id": "amtszelt",
+      "name": "Amtszelt",
+      "anzeigename": "Amtszelt",
+      "widthMeters": 3,
+      "rechteck": {
+        "x": 20,
+        "y": 2,
+        "b": 3,
+        "l": 5
+      },
+      "boden": "carpet",
+      "features": [
+        "Schreibtisch mit Stempeln",
+        "Fundlisten",
+        "Das Ende eines langen Seils"
+      ],
+      "beschreibung": "Das kleinste Zelt im Lager und das wichtigste. Ohne Nadias Stempel verlässt keine Scherbe das Tal."
+    },
+    {
+      "id": "brunnenhof",
+      "name": "Brunnenhof",
+      "anzeigename": "Brunnenhof",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 24,
+        "y": 2,
+        "b": 5,
+        "l": 5
+      },
+      "boden": "gravel",
+      "features": [
+        "Alter Brunnen",
+        "Futtertrog der Kamele",
+        "Lagertor mit Blechdosendraht"
+      ],
+      "beschreibung": "Zwei Akazien, ein Brunnen und das Lagertor. Hier wohnen die Kamele Herr Doktor und Fräulein Schulze, seit Montag mit Nachwuchs."
+    },
+    {
+      "id": "lagerweg",
+      "name": "Lagerweg",
+      "anzeigename": "Lagerweg",
+      "widthMeters": 27,
+      "rechteck": {
+        "x": 2,
+        "y": 8,
+        "b": 27,
+        "l": 2
+      },
+      "boden": "gravel",
+      "features": [
+        "Laternen",
+        "Wegweiser nach Kairo",
+        "Schienen für die Schuttwagen"
+      ],
+      "beschreibung": "Der breite Weg vom Grab bis zum Brunnen. Auf dem Wegweiser steht: „Kairo, sehr weit“."
+    },
+    {
+      "id": "zeichenzelt",
+      "name": "Zeichenzelt",
+      "anzeigename": "Zeichenzelt",
+      "widthMeters": 7,
+      "rechteck": {
+        "x": 2,
+        "y": 11,
+        "b": 7,
+        "l": 6
+      },
+      "boden": "carpet",
+      "features": [
+        "Zeichentisch",
+        "Grammophon",
+        "Ständer mit Kartenröhren"
+      ],
+      "beschreibung": "Claras Zelt ist voller Papier. Jede Wand des Grabes gibt es hier noch einmal, Strich für Strich."
+    },
+    {
+      "id": "lagerplatz",
+      "name": "Lagerplatz",
+      "anzeigename": "Lagerplatz",
+      "widthMeters": 11,
+      "rechteck": {
+        "x": 10,
+        "y": 11,
+        "b": 11,
+        "l": 6
+      },
+      "boden": "gravel",
+      "features": [
+        "Lange Tafel mit Samtkissen",
+        "Sandsieb",
+        "Sonnensegel an vier Masten"
+      ],
+      "beschreibung": "Die Mitte des Lagers. Auf der langen Tafel liegt ein Samtkissen, und auf dem Kissen liegt nichts mehr."
+    },
+    {
+      "id": "salonzelt",
+      "name": "Salonzelt",
+      "anzeigename": "Salonzelt",
+      "widthMeters": 7,
+      "rechteck": {
+        "x": 22,
+        "y": 11,
+        "b": 7,
+        "l": 6
+      },
+      "boden": "carpet",
+      "features": [
+        "Vierzehn Koffer",
+        "Hutschachtel",
+        "Ein Sofa mitten in der Wüste"
+      ],
+      "beschreibung": "Adelheids Zelt hat einen Teppich, ein Sofa und einen Spiegel. Sechs Kamele haben alles hergetragen, und vier davon haben gekündigt."
+    },
+    {
+      "id": "zeltgasse",
+      "name": "Zeltgasse",
+      "anzeigename": "Zeltgasse",
+      "widthMeters": 27,
+      "rechteck": {
+        "x": 2,
+        "y": 18,
+        "b": 27,
+        "l": 2
+      },
+      "boden": "gravel",
+      "features": [
+        "Laternen",
+        "Zeltschnüre in Kniehöhe",
+        "Wäscheleine mit Socken"
+      ],
+      "beschreibung": "Die schmale Gasse zwischen den Zelten. Wer hier nachts geht, stolpert mindestens einmal."
+    },
+    {
+      "id": "pressezelt",
+      "name": "Pressezelt",
+      "anzeigename": "Pressezelt",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 2,
+        "y": 21,
+        "b": 4,
+        "l": 6
+      },
+      "boden": "carpet",
+      "features": [
+        "Schreibmaschine",
+        "Zeitungen aus London",
+        "Ein sehr volles Feldbett"
+      ],
+      "beschreibung": "Hier klappert Harriets Schreibmaschine. Ihr Zelt steht genau gegenüber vom Zeichenzelt."
+    },
+    {
+      "id": "funkzelt",
+      "name": "Funkzelt",
+      "anzeigename": "Funkzelt",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 7,
+        "y": 21,
+        "b": 4,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Funkgerät",
+        "Feldtelefon",
+        "Funklampe"
+      ],
+      "beschreibung": "Kabel, Kopfhörer und eine einzige Lampe. Wenn nebenan der Generator läuft, brennt sie. Sonst nicht."
+    },
+    {
+      "id": "generatorzelt",
+      "name": "Generatorzelt",
+      "anzeigename": "Generatorzelt",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 12,
+        "y": 21,
+        "b": 5,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Generator mit Handkurbel",
+        "Ein grauer Kasten unter einem Tuch",
+        "Benzinfässer"
+      ],
+      "beschreibung": "Es riecht nach Öl und seltsamerweise nach Vanille. Konrads Werkzeug liegt überall, nur nicht am Haken."
+    },
+    {
+      "id": "vorratszelt",
+      "name": "Vorratszelt",
+      "anzeigename": "Vorratszelt",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 18,
+        "y": 21,
+        "b": 4,
+        "l": 6
+      },
+      "boden": "planks",
+      "features": [
+        "Konservendosen",
+        "Tisch mit Scherben",
+        "Pips Feldbett"
+      ],
+      "beschreibung": "Zwischen den Konserven klebt Pip Scherben zusammen. Er schläft auch hier, denn für ein eigenes Zelt war er zu jung."
+    },
+    {
+      "id": "teezelt",
+      "name": "Teezelt",
+      "anzeigename": "Teezelt",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 23,
+        "y": 21,
+        "b": 6,
+        "l": 6
+      },
+      "boden": "carpet",
+      "features": [
+        "Schachbrett auf einem Messingtisch",
+        "Kochstelle mit Teekanne",
+        "Große Teekiste"
+      ],
+      "beschreibung": "Idris’ Zelt ist immer aufgeräumt, und der Tee ist immer heiß. Wer Rat braucht, kommt hierher."
+    }
+  ],
+  "tueren": [
+    {
+      "id": "siegeltuer",
+      "name": "Die versiegelte Tür",
+      "von": "grabkammer",
+      "nach": "vorkammer",
+      "kacheln": [
+        [
+          7,
+          4
+        ]
+      ],
+      "art": "schwere Steinplatte, jetzt offen",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "grab_eingang",
+      "name": "Eingang zum Grab",
+      "von": "vorkammer",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          10,
+          7
+        ]
+      ],
+      "art": "Stufen und ein Loch im Fels",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "magazin_tuer",
+      "name": "Tür zum Magazin",
+      "von": "magazin",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          16,
+          7
+        ]
+      ],
+      "art": "Brettertür mit Haken",
+      "zustand": "offen",
+      "quietscht": true
+    },
+    {
+      "id": "amt_tuer",
+      "name": "Eingang zum Amtszelt",
+      "von": "amtszelt",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          21,
+          7
+        ]
+      ],
+      "art": "Zeltbahn mit Amtsschild",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "hof_zugang",
+      "name": "Zugang zum Brunnenhof",
+      "von": "brunnenhof",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          26,
+          7
+        ],
+        [
+          27,
+          7
+        ]
+      ],
+      "art": "offener Durchgang zwischen zwei Akazien",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "zeichen_tuer",
+      "name": "Eingang zum Zeichenzelt",
+      "von": "zeichenzelt",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          5,
+          10
+        ]
+      ],
+      "art": "helle Zeltbahn",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "zeichen_seite",
+      "name": "Seitenklappe des Zeichenzelts",
+      "von": "zeichenzelt",
+      "nach": "lagerplatz",
+      "kacheln": [
+        [
+          9,
+          13
+        ]
+      ],
+      "art": "schmale Klappe zum Lagerplatz",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "lager_nord",
+      "name": "Vom Lagerweg zum Lagerplatz",
+      "von": "lagerplatz",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ]
+      ],
+      "art": "offener Durchgang mit Laternen",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "salon_nord",
+      "name": "Vorderer Eingang zum Salonzelt",
+      "von": "salonzelt",
+      "nach": "lagerweg",
+      "kacheln": [
+        [
+          25,
+          10
+        ]
+      ],
+      "art": "Zeltbahn mit Goldrand",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "salon_sued",
+      "name": "Hinterer Eingang zum Salonzelt",
+      "von": "salonzelt",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          25,
+          17
+        ]
+      ],
+      "art": "Zeltbahn mit Goldrand",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "lager_sued",
+      "name": "Vom Lagerplatz zur Zeltgasse",
+      "von": "lagerplatz",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          15,
+          17
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "art": "offener Durchgang",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "presse_tuer",
+      "name": "Eingang zum Pressezelt",
+      "von": "pressezelt",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          3,
+          20
+        ]
+      ],
+      "art": "Zeltbahn mit Schild „Nicht stören“",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "funk_tuer",
+      "name": "Eingang zum Funkzelt",
+      "von": "funkzelt",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          8,
+          20
+        ]
+      ],
+      "art": "Zeltbahn mit Kabeln",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "generator_tuer",
+      "name": "Eingang zum Generatorzelt",
+      "von": "generatorzelt",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          14,
+          20
+        ]
+      ],
+      "art": "Zeltbahn mit Ölflecken",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "vorrat_tuer",
+      "name": "Eingang zum Vorratszelt",
+      "von": "vorratszelt",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          19,
+          20
+        ]
+      ],
+      "art": "Zeltbahn aus Säcken",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "tee_tuer",
+      "name": "Eingang zum Teezelt",
+      "von": "teezelt",
+      "nach": "zeltgasse",
+      "kacheln": [
+        [
+          26,
+          20
+        ]
+      ],
+      "art": "blaue Zeltbahn mit Quasten",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "tee_seite",
+      "name": "Seitenklappe zum Teezelt",
+      "von": "vorratszelt",
+      "nach": "teezelt",
+      "kacheln": [
+        [
+          22,
+          23
+        ]
+      ],
+      "art": "schmale Klappe zwischen zwei Zelten",
+      "zustand": "angelehnt",
+      "quietscht": false
+    }
+  ],
+  "einrichtung": [
+    {
+      "id": "steinkasten",
+      "name": "Leerer Steinkasten",
+      "typ": "party_truhe",
+      "x": 3,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "steinbank",
+      "name": "Steinbank",
+      "typ": "party_bank",
+      "x": 5,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "professorlampe",
+      "name": "Lampe des Professors",
+      "typ": "party_laterne",
+      "x": 2,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "steintuer",
+      "name": "Steintür mit dem roten Siegel",
+      "typ": "party_zinne",
+      "x": 8,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "waechter_1",
+      "name": "Steinerner Wächter",
+      "typ": "statue",
+      "x": 9,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "waechter_2",
+      "name": "Steinerner Wächter",
+      "typ": "statue",
+      "x": 11,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "fluchwand",
+      "name": "Wand mit dem Fluch",
+      "typ": "party_zinne",
+      "x": 10,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "feldtelefon_grab",
+      "name": "Feldtelefon im Grab",
+      "typ": "desk",
+      "x": 12,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "klappstuhl_professor",
+      "name": "Klappstuhl des Professors",
+      "typ": "chair",
+      "x": 12,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "werkzeugkorb",
+      "name": "Korb mit Bürsten und Pinseln",
+      "typ": "crate",
+      "x": 8,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "siegeleimer",
+      "name": "Eimer mit roter Siegelmasse",
+      "typ": "barrel",
+      "x": 8,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "grablampe",
+      "name": "Lampe in der Vorkammer",
+      "typ": "party_laterne",
+      "x": 12,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "krugregal",
+      "name": "Regal mit Krügen",
+      "typ": "bookshelf",
+      "x": 14,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "krugregal_2",
+      "name": "Regal mit Scherben",
+      "typ": "bookshelf",
+      "x": 15,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "fundschrank",
+      "name": "Schrank mit kleinen Funden",
+      "typ": "cabinet",
+      "x": 16,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "ersatzteilkiste",
+      "name": "Kiste mit der Aufschrift „Ersatzteile“",
+      "typ": "crate",
+      "x": 18,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "magazinlampe",
+      "name": "Lampe im Magazin",
+      "typ": "lamp",
+      "x": 18,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "packkiste",
+      "name": "Kiste mit Packstroh",
+      "typ": "crate",
+      "x": 14,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "waage",
+      "name": "Tisch mit Waage",
+      "typ": "desk",
+      "x": 14,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "amtstisch",
+      "name": "Schreibtisch mit Stempeln",
+      "typ": "desk",
+      "x": 21,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "listenschrank",
+      "name": "Schrank mit Fundlisten",
+      "typ": "cabinet",
+      "x": 20,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "amtslampe",
+      "name": "Lampe im Amtszelt",
+      "typ": "lamp",
+      "x": 22,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "amtsbett",
+      "name": "Feldbett",
+      "typ": "bed",
+      "x": 20,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "lagertor",
+      "name": "Lagertor mit Blechdosendraht",
+      "typ": "party_tor",
+      "x": 26,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "brunnen",
+      "name": "Alter Brunnen",
+      "typ": "party_brunnen",
+      "x": 24,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "akazie_1",
+      "name": "Akazie",
+      "typ": "tree",
+      "x": 24,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "akazie_2",
+      "name": "Akazie",
+      "typ": "tree",
+      "x": 28,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "futtertrog",
+      "name": "Futtertrog der Kamele",
+      "typ": "crate",
+      "x": 28,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "futtertrog_2",
+      "name": "Sack mit Futter",
+      "typ": "crate",
+      "x": 28,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "laterne_weg_1",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 2,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "wegweiser",
+      "name": "Wegweiser nach Kairo",
+      "typ": "party_laterne",
+      "x": 12,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "laterne_weg_2",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 19,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "schuttwagen",
+      "name": "Schuttwagen",
+      "typ": "crate",
+      "x": 7,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "schuttwagen_2",
+      "name": "Schuttwagen",
+      "typ": "crate",
+      "x": 6,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "laterne_weg_3",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 28,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "zeichentisch",
+      "name": "Zeichentisch",
+      "typ": "desk",
+      "x": 4,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "zeichenstuhl",
+      "name": "Hocker am Zeichentisch",
+      "typ": "bar_stool",
+      "x": 4,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "grammophon",
+      "name": "Grammophon",
+      "typ": "piano",
+      "x": 7,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "hefttisch",
+      "name": "Tisch mit Claras Heften",
+      "typ": "desk",
+      "x": 2,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "kartenroehren",
+      "name": "Ständer mit Kartenröhren",
+      "typ": "barrel",
+      "x": 8,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "zeichenregal",
+      "name": "Regal mit Zeichnungen",
+      "typ": "bookshelf",
+      "x": 3,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "zeichenbett",
+      "name": "Feldbett",
+      "typ": "bed",
+      "x": 2,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "zeichenlampe",
+      "name": "Lampe im Zeichenzelt",
+      "typ": "lamp",
+      "x": 8,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "mast_1",
+      "name": "Mast mit Laterne",
+      "typ": "party_laterne",
+      "x": 10,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "mast_2",
+      "name": "Mast mit Laterne",
+      "typ": "party_laterne",
+      "x": 20,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "mast_3",
+      "name": "Mast mit Laterne",
+      "typ": "party_laterne",
+      "x": 10,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "mast_4",
+      "name": "Mast mit Laterne",
+      "typ": "party_laterne",
+      "x": 20,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_1",
+      "name": "Lange Tafel",
+      "typ": "table",
+      "x": 15,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_2",
+      "name": "Lange Tafel",
+      "typ": "table",
+      "x": 16,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "tafel_3",
+      "name": "Lange Tafel",
+      "typ": "table",
+      "x": 17,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "samtkissen",
+      "name": "Samtkissen für den Silberhammer",
+      "typ": "party_kerzenstaender",
+      "x": 18,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "tafelbank",
+      "name": "Bank an der Tafel",
+      "typ": "party_bank",
+      "x": 16,
+      "y": 15,
+      "blockiert": true
+    },
+    {
+      "id": "sandsieb",
+      "name": "Großes Sandsieb",
+      "typ": "crate",
+      "x": 12,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "klappstuhl_neu",
+      "name": "Klappstuhl neben dem Sieb",
+      "typ": "chair",
+      "x": 11,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "wasserfass",
+      "name": "Wasserfass",
+      "typ": "barrel",
+      "x": 12,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "schubkarre",
+      "name": "Schubkarre voller Sand",
+      "typ": "crate",
+      "x": 19,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "koffer_1",
+      "name": "Koffer",
+      "typ": "luggage",
+      "x": 22,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "koffer_2",
+      "name": "Koffer",
+      "typ": "luggage",
+      "x": 23,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "koffer_3",
+      "name": "Koffer",
+      "typ": "luggage",
+      "x": 22,
+      "y": 12,
+      "blockiert": true
+    },
+    {
+      "id": "koffer_4",
+      "name": "Koffer",
+      "typ": "luggage",
+      "x": 22,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "salonsofa",
+      "name": "Sofa",
+      "typ": "sofa",
+      "x": 27,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "teetisch",
+      "name": "Teetisch",
+      "typ": "table",
+      "x": 26,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "salonsessel",
+      "name": "Sessel am Teetisch",
+      "typ": "armchair",
+      "x": 27,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "hutschachtel",
+      "name": "Hutschachtel",
+      "typ": "crate",
+      "x": 28,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "spiegel",
+      "name": "Ankleidespiegel",
+      "typ": "wardrobe",
+      "x": 22,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "salonbett",
+      "name": "Reisebett",
+      "typ": "bed",
+      "x": 28,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "salonlampe",
+      "name": "Lampe mit Fransen",
+      "typ": "lamp",
+      "x": 28,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "laterne_gasse_1",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 2,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "waeschemast",
+      "name": "Mast der Wäscheleine",
+      "typ": "party_laterne",
+      "x": 11,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "laterne_gasse_2",
+      "name": "Laterne",
+      "typ": "party_laterne",
+      "x": 22,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "gassenbusch",
+      "name": "Trockener Busch",
+      "typ": "bush",
+      "x": 28,
+      "y": 18,
+      "blockiert": true
+    },
+    {
+      "id": "schreibmaschine",
+      "name": "Tisch mit Schreibmaschine",
+      "typ": "desk",
+      "x": 3,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "pressestuhl",
+      "name": "Stuhl an der Schreibmaschine",
+      "typ": "chair",
+      "x": 3,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "pressebett",
+      "name": "Feldbett",
+      "typ": "bed",
+      "x": 2,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "zeitungsstapel",
+      "name": "Stapel Zeitungen",
+      "typ": "crate",
+      "x": 5,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "presselampe",
+      "name": "Lampe im Pressezelt",
+      "typ": "lamp",
+      "x": 2,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "funkgeraet",
+      "name": "Funkgerät",
+      "typ": "desk",
+      "x": 8,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "funkstuhl",
+      "name": "Stuhl am Funkgerät",
+      "typ": "chair",
+      "x": 8,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "funkschrank",
+      "name": "Schrank mit Batterien",
+      "typ": "cabinet",
+      "x": 7,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "funklampe",
+      "name": "Funklampe",
+      "typ": "lamp",
+      "x": 10,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "funkbett",
+      "name": "Feldbett",
+      "typ": "bed",
+      "x": 7,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "generator",
+      "name": "Generator mit Handkurbel",
+      "typ": "stove",
+      "x": 13,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "kurbelhocker",
+      "name": "Hocker an der Kurbel",
+      "typ": "bar_stool",
+      "x": 14,
+      "y": 23,
+      "blockiert": true
+    },
+    {
+      "id": "grauer_kasten",
+      "name": "Grauer Kasten unter einem Tuch",
+      "typ": "crate",
+      "x": 16,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "benzinfass_1",
+      "name": "Benzinfass",
+      "typ": "barrel",
+      "x": 12,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "benzinfass_2",
+      "name": "Benzinfass",
+      "typ": "barrel",
+      "x": 12,
+      "y": 22,
+      "blockiert": true
+    },
+    {
+      "id": "werkbank",
+      "name": "Werkbank",
+      "typ": "counter",
+      "x": 16,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "generatorbett",
+      "name": "Feldbett",
+      "typ": "bed",
+      "x": 12,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "generatorlampe",
+      "name": "Lampe im Generatorzelt",
+      "typ": "lamp",
+      "x": 16,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "konserven",
+      "name": "Regal mit Konserven",
+      "typ": "bookshelf",
+      "x": 18,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "scherbentisch",
+      "name": "Tisch mit Scherben",
+      "typ": "desk",
+      "x": 19,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "pipsbett",
+      "name": "Pips Feldbett",
+      "typ": "bed",
+      "x": 18,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "vorratssack",
+      "name": "Säcke mit Linsen",
+      "typ": "crate",
+      "x": 21,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "vorratslampe",
+      "name": "Lampe im Vorratszelt",
+      "typ": "lamp",
+      "x": 21,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "schachtisch",
+      "name": "Messingtisch mit Schachbrett",
+      "typ": "table",
+      "x": 25,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "schachsitz",
+      "name": "Sitzkissen am Schachbrett",
+      "typ": "armchair",
+      "x": 26,
+      "y": 24,
+      "blockiert": true
+    },
+    {
+      "id": "teekiste",
+      "name": "Große Teekiste",
+      "typ": "party_truhe",
+      "x": 28,
+      "y": 22,
+      "blockiert": true
+    },
+    {
+      "id": "teestelle",
+      "name": "Kochstelle mit Teekanne",
+      "typ": "party_teekocher",
+      "x": 23,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "teebett",
+      "name": "Schlaflager",
+      "typ": "bed",
+      "x": 28,
+      "y": 25,
+      "blockiert": true
+    },
+    {
+      "id": "teelampe",
+      "name": "Messinglampe",
+      "typ": "party_laterne",
+      "x": 23,
+      "y": 26,
+      "blockiert": true
+    },
+    {
+      "id": "teeteppich",
+      "name": "Gerollter Teppich",
+      "typ": "luggage",
+      "x": 24,
+      "y": 21,
+      "blockiert": true
+    }
+  ],
+  "orte": [
+    {
+      "id": "bei_morgenroth",
+      "raum": "grabkammer",
+      "x": 5.5,
+      "y": 3.5,
+      "name": "beim Professor"
+    },
+    {
+      "id": "am_steinkasten",
+      "raum": "grabkammer",
+      "x": 4.5,
+      "y": 4.5,
+      "name": "am leeren Steinkasten"
+    },
+    {
+      "id": "am_siegel",
+      "raum": "vorkammer",
+      "x": 9.5,
+      "y": 3.5,
+      "name": "an der Steintür mit dem roten Siegel"
+    },
+    {
+      "id": "am_werkzeugkorb",
+      "raum": "vorkammer",
+      "x": 9.5,
+      "y": 5.5,
+      "name": "am Korb mit den Pinseln"
+    },
+    {
+      "id": "am_grabtelefon",
+      "raum": "vorkammer",
+      "x": 11.5,
+      "y": 3.5,
+      "name": "am Feldtelefon im Grab"
+    },
+    {
+      "id": "im_magazin_mitte",
+      "raum": "magazin",
+      "x": 16.5,
+      "y": 4.5,
+      "name": "in der Mitte des Magazins"
+    },
+    {
+      "id": "am_krugregal",
+      "raum": "magazin",
+      "x": 15.5,
+      "y": 3.5,
+      "name": "am Regal mit den Krügen"
+    },
+    {
+      "id": "an_der_ersatzteilkiste",
+      "raum": "magazin",
+      "x": 17.5,
+      "y": 3.5,
+      "name": "an der Kiste mit den Ersatzteilen"
+    },
+    {
+      "id": "am_amtstisch",
+      "raum": "amtszelt",
+      "x": 21.5,
+      "y": 4.5,
+      "name": "am Schreibtisch mit den Stempeln"
+    },
+    {
+      "id": "am_drahttor",
+      "raum": "brunnenhof",
+      "x": 26.5,
+      "y": 3.5,
+      "name": "am Lagertor"
+    },
+    {
+      "id": "bei_den_kamelen",
+      "raum": "brunnenhof",
+      "x": 27.5,
+      "y": 4.5,
+      "name": "bei den Kamelen"
+    },
+    {
+      "id": "am_brunnen",
+      "raum": "brunnenhof",
+      "x": 25.5,
+      "y": 5.5,
+      "name": "am Brunnen"
+    },
+    {
+      "id": "vor_dem_grab",
+      "raum": "lagerweg",
+      "x": 10.5,
+      "y": 8.5,
+      "name": "vor dem Grab"
+    },
+    {
+      "id": "am_wegweiser",
+      "raum": "lagerweg",
+      "x": 12.5,
+      "y": 9.5,
+      "name": "am Wegweiser"
+    },
+    {
+      "id": "am_zeichentisch",
+      "raum": "zeichenzelt",
+      "x": 5.5,
+      "y": 13.5,
+      "name": "am Zeichentisch"
+    },
+    {
+      "id": "am_grammophon",
+      "raum": "zeichenzelt",
+      "x": 6.5,
+      "y": 12.5,
+      "name": "am Grammophon"
+    },
+    {
+      "id": "an_claras_heften",
+      "raum": "zeichenzelt",
+      "x": 2.5,
+      "y": 12.5,
+      "name": "an Claras Heften"
+    },
+    {
+      "id": "an_den_kartenroehren",
+      "raum": "zeichenzelt",
+      "x": 7.5,
+      "y": 15.5,
+      "name": "an den Kartenröhren"
+    },
+    {
+      "id": "auf_dem_lagerplatz",
+      "raum": "lagerplatz",
+      "x": 14.5,
+      "y": 15.5,
+      "name": "auf dem Lagerplatz"
+    },
+    {
+      "id": "am_sieb",
+      "raum": "lagerplatz",
+      "x": 12.5,
+      "y": 14.5,
+      "name": "am Sandsieb"
+    },
+    {
+      "id": "an_der_langen_tafel",
+      "raum": "lagerplatz",
+      "x": 16.5,
+      "y": 14.5,
+      "name": "an der langen Tafel"
+    },
+    {
+      "id": "am_samtkissen",
+      "raum": "lagerplatz",
+      "x": 18.5,
+      "y": 14.5,
+      "name": "am Samtkissen"
+    },
+    {
+      "id": "am_teetisch",
+      "raum": "salonzelt",
+      "x": 26.5,
+      "y": 14.5,
+      "name": "am Teetisch"
+    },
+    {
+      "id": "an_den_koffern",
+      "raum": "salonzelt",
+      "x": 23.5,
+      "y": 12.5,
+      "name": "an Adelheids Koffern"
+    },
+    {
+      "id": "an_der_hutschachtel",
+      "raum": "salonzelt",
+      "x": 27.5,
+      "y": 15.5,
+      "name": "an der Hutschachtel"
+    },
+    {
+      "id": "auf_der_zeltgasse",
+      "raum": "zeltgasse",
+      "x": 14.5,
+      "y": 19.5,
+      "name": "auf der Zeltgasse"
+    },
+    {
+      "id": "an_der_schreibmaschine",
+      "raum": "pressezelt",
+      "x": 4.5,
+      "y": 24.5,
+      "name": "an der Schreibmaschine"
+    },
+    {
+      "id": "am_funkgeraet",
+      "raum": "funkzelt",
+      "x": 9.5,
+      "y": 24.5,
+      "name": "am Funkgerät"
+    },
+    {
+      "id": "an_der_kurbel",
+      "raum": "generatorzelt",
+      "x": 14.5,
+      "y": 24.5,
+      "name": "an der Handkurbel"
+    },
+    {
+      "id": "am_grauen_kasten",
+      "raum": "generatorzelt",
+      "x": 15.5,
+      "y": 22.5,
+      "name": "am grauen Kasten"
+    },
+    {
+      "id": "an_den_scherben",
+      "raum": "vorratszelt",
+      "x": 20.5,
+      "y": 24.5,
+      "name": "am Tisch mit den Scherben"
+    },
+    {
+      "id": "am_schachbrett",
+      "raum": "teezelt",
+      "x": 25.5,
+      "y": 25.5,
+      "name": "am Schachbrett"
+    },
+    {
+      "id": "an_der_teekiste",
+      "raum": "teezelt",
+      "x": 27.5,
+      "y": 22.5,
+      "name": "an der großen Teekiste"
+    }
+  ],
+  "lichtquellen": [
+    {
+      "id": "licht_lager",
+      "art": "elektrisch",
+      "name": "Laternen und Lampen im ganzen Lager und im Grab",
+      "raeume": [
+        "grabkammer",
+        "vorkammer",
+        "magazin",
+        "amtszelt",
+        "brunnenhof",
+        "lagerweg",
+        "zeichenzelt",
+        "lagerplatz",
+        "salonzelt",
+        "zeltgasse",
+        "pressezelt",
+        "funkzelt",
+        "generatorzelt",
+        "vorratszelt",
+        "teezelt"
+      ],
+      "an": [
+        [
+          "16:00",
+          "23:59:59"
+        ],
+        [
+          "00:00",
+          "10:00"
+        ]
+      ]
+    }
+  ],
+  "luftzug": [],
+  "geraeusch": {
+    "regel": "Nachbarschaft der Zelte und Kammern für das Hören: Wer durch einen Eingang verbunden ist, hört einander. Die Hörregeln stehen in wahrnehmung.json.",
+    "nachbarn": [
+      [
+        "amtszelt",
+        "lagerweg"
+      ],
+      [
+        "brunnenhof",
+        "lagerweg"
+      ],
+      [
+        "funkzelt",
+        "zeltgasse"
+      ],
+      [
+        "generatorzelt",
+        "zeltgasse"
+      ],
+      [
+        "grabkammer",
+        "vorkammer"
+      ],
+      [
+        "lagerplatz",
+        "lagerweg"
+      ],
+      [
+        "lagerplatz",
+        "zeichenzelt"
+      ],
+      [
+        "lagerplatz",
+        "zeltgasse"
+      ],
+      [
+        "lagerweg",
+        "magazin"
+      ],
+      [
+        "lagerweg",
+        "salonzelt"
+      ],
+      [
+        "lagerweg",
+        "vorkammer"
+      ],
+      [
+        "lagerweg",
+        "zeichenzelt"
+      ],
+      [
+        "pressezelt",
+        "zeltgasse"
+      ],
+      [
+        "salonzelt",
+        "zeltgasse"
+      ],
+      [
+        "teezelt",
+        "vorratszelt"
+      ],
+      [
+        "teezelt",
+        "zeltgasse"
+      ],
+      [
+        "vorratszelt",
+        "zeltgasse"
+      ]
+    ],
+    "geschlossen": []
+  }
+}

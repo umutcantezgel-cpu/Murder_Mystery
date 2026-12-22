@@ -270,7 +270,7 @@ void main() {
     expect(e.npcWissen(1, besetzt: (x) => b.istBesetzt(x, 17)), isEmpty);
     expect(e.npcWissen(3, besetzt: (x) => b.istBesetzt(x, 12)), ['npc.aylin.3', 'npc.kaan.3', 'npc.selin.3']);
     // Die Akten im Modell legacy behalten ihren Erzähler: Ziel-Figuren sprechen dort selbst.
-    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
+    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
       final k = ladeKanon(akte);
       expect(Besetzung(k).modell, GespraechsModell.legacy, reason: akte);
       expect(Erzaehler(k).npcPlan, isEmpty, reason: akte);

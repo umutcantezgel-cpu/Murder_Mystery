@@ -1,0 +1,161 @@
+{
+  "settingId": "siegel",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 5 bis 8.",
+  "eintraege": [
+    {
+      "rolle": "nadia",
+      "wer": "Du bist Nadia Fahmy, Inspektorin der Altertümerverwaltung. Du trägst ein smaragdgrünes Kostüm, eine gebügelte Bluse und einen großen Stempel an einer Kette. Ohne dich verlässt keine Scherbe das Tal. Du bist streng, und das ist auch gut so, denn sonst wäre das Tal längst leer.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_nadia_seil"
+        },
+        {
+          "ref": "beobachtung:b_nadia_koffer"
+        },
+        {
+          "ref": "beobachtung:b_nadia_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_nadia_sturm_ruhig"
+        },
+        {
+          "ref": "beobachtung:b_nadia_sturm_allein"
+        },
+        {
+          "ref": "beobachtung:b_nadia_funk"
+        },
+        {
+          "ref": "beobachtung:b_nadia_pass"
+        },
+        {
+          "ref": "nebendelikt:nd_roman"
+        },
+        {
+          "ref": "luege:luege_nadia_listen"
+        },
+        {
+          "text": "Du schweigst, weil Adelheid dir einen Knopf angenäht hat und dabei keine einzige Frage stellte."
+        }
+      ],
+      "ziel": "Niemand soll die Rückseiten deiner Listen lesen.",
+      "besetzung": "Jede Person kann Nadia spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "pip",
+      "wer": "Du bist Philipp Sommer, aber alle sagen Pip. Du bist neunzehn, hast Sonnenbrand in Streifen und ein Pflaster auf der Nase. Du klebst Scherben zusammen und willst einmal im Leben etwas Großes finden. Bisher war es ein Kochlöffel.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_pip_schach_vorher"
+        },
+        {
+          "ref": "beobachtung:b_pip_staub"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_pip_sturm_frueh"
+        },
+        {
+          "ref": "beobachtung:b_pip_sturm_spaet"
+        },
+        {
+          "ref": "beobachtung:b_pip_sturm_kamel"
+        },
+        {
+          "ref": "beobachtung:b_pip_schach"
+        },
+        {
+          "ref": "nebendelikt:nd_krug"
+        },
+        {
+          "ref": "luege:luege_pip_krug"
+        },
+        {
+          "text": "Du schweigst, weil Idris dein Freund ist. Und weil er deinen Krug nie erwähnt."
+        }
+      ],
+      "ziel": "Niemand soll an den Krug mit der Nummer vier klopfen.",
+      "besetzung": "Jede Person kann Pip spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "yusuf",
+      "wer": "Du bist Yusuf Nasser, Funker aus Alexandria. Du trägst eine violette Weste, Hosenträger und die blanksten Schuhe der Wüste. Um deinen Hals hängt ein Kopfhörer. Jede Nachricht geht durch deine Hände, und die meisten sind langweiliger, als die Leute glauben.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_yusuf_kurbel"
+        },
+        {
+          "ref": "beobachtung:b_yusuf_klingel"
+        },
+        {
+          "ref": "beobachtung:b_yusuf_kasten"
+        },
+        {
+          "ref": "beobachtung:b_yusuf_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_yusuf_sturm_frueh"
+        },
+        {
+          "ref": "beobachtung:b_yusuf_sturm_spaet"
+        },
+        {
+          "ref": "beobachtung:b_yusuf_eis"
+        },
+        {
+          "ref": "nebendelikt:nd_musik"
+        },
+        {
+          "ref": "luege:luege_yusuf_musik"
+        },
+        {
+          "text": "Du schweigst, weil Konrad dir einen Lautsprecher gebaut hat. Und weil sonst jemand fragt, wozu."
+        }
+      ],
+      "ziel": "Niemand soll das Funkbuch der Nächte lesen.",
+      "besetzung": "Jede Person kann Yusuf spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "harriet",
+      "wer": "Du bist Harriet Pennington, Reporterin aus London. Du trägst eine himmelblaue Bluse, eine Reithose und Tinte bis zum Ellenbogen. Du hast versprochen, bis zur Öffnung nichts zu schreiben. Dieses Versprechen hat genau vier Tage gehalten.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_harriet_platte"
+        },
+        {
+          "ref": "beobachtung:b_harriet_hefte"
+        },
+        {
+          "ref": "beobachtung:b_harriet_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_harriet_sturm_frueh"
+        },
+        {
+          "ref": "beobachtung:b_harriet_sturm_spaet"
+        },
+        {
+          "ref": "beobachtung:b_harriet_fluch"
+        },
+        {
+          "ref": "nebendelikt:nd_artikel"
+        },
+        {
+          "ref": "luege:luege_harriet_artikel"
+        },
+        {
+          "text": "Du schweigst, weil Clara deine Freundin ist. Zum ersten Mal in deinem Leben hast du eine Geschichte und willst sie nicht."
+        }
+      ],
+      "ziel": "Niemand soll die Zeitung von heute lesen.",
+      "besetzung": "Jede Person kann Harriet spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

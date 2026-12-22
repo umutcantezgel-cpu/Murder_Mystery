@@ -1,0 +1,906 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Die neun Entscheidungen des Kommissars (E-024). Eine Option deckt Fakten auf; ein Fakt erscheint in einem Pfad nur, wenn seine Quelle dort entsteht (Beobachtung mit pfade, Spur mit entstehtWenn). Sonst zeigt die Option die harmlose Fassung der Spur. Die Restverdächtigen folgen allein aus den Regeln und den aufgedeckten Fakten; Bonus-Hinweise zählen nicht (W-1).",
+  "regeln": [
+    {
+      "id": "R-ENTLASTET",
+      "wenn": [
+        "alibi",
+        "nebendelikt"
+      ],
+      "folge": "entlastet",
+      "text": "Wer im Sturm nachweislich in seinem Zelt war und zusätzlich eine bewiesene Heimlichtuerei hat, scheidet aus. Beides muss zusammenkommen. Der Sturm sind die zwanzig Minuten ab halb zehn, in denen niemand sein Zelt verlassen durfte."
+    },
+    {
+      "id": "R-UEBERFUEHRT",
+      "wenn": [
+        "schluesselbeweis",
+        "fundort"
+      ],
+      "folge": "ueberfuehrt",
+      "text": "Ein Schlüsselbeweis überführt eine Person, wenn man auch die rote Teedose an ihrem Versteck findet. Alle anderen scheiden aus."
+    }
+  ],
+  "fakten": [
+    {
+      "id": "f_alibi_idris",
+      "typ": "alibi",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "beobachtung": "b_pip_sturm_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_idris",
+      "typ": "spaetankunft",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "beobachtung": "b_pip_sturm_spaet"
+      }
+    },
+    {
+      "id": "f_kamel_idris",
+      "typ": "spaetankunft",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "beobachtung": "b_pip_sturm_kamel"
+      }
+    },
+    {
+      "id": "f_alibi_clara",
+      "typ": "alibi",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "beobachtung": "b_harriet_sturm_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_clara",
+      "typ": "spaetankunft",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "beobachtung": "b_harriet_sturm_spaet"
+      }
+    },
+    {
+      "id": "f_alibi_konrad",
+      "typ": "alibi",
+      "personen": [
+        "konrad"
+      ],
+      "quelle": {
+        "beobachtung": "b_yusuf_sturm_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_konrad",
+      "typ": "spaetankunft",
+      "personen": [
+        "konrad"
+      ],
+      "quelle": {
+        "beobachtung": "b_yusuf_sturm_spaet"
+      }
+    },
+    {
+      "id": "f_funk",
+      "typ": "ausgangslage",
+      "personen": [],
+      "quelle": {
+        "beobachtung": "b_nadia_funk"
+      }
+    },
+    {
+      "id": "f_scheckheft",
+      "typ": "motiv",
+      "personen": [
+        "adelheid"
+      ],
+      "quelle": {
+        "spur": "spur_scheckheft"
+      }
+    },
+    {
+      "id": "f_skizzenbuch",
+      "typ": "motiv",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "spur": "spur_skizzenbuch"
+      }
+    },
+    {
+      "id": "f_nd_idris",
+      "typ": "nebendelikt",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "spur": "spur_teekiste_schach"
+      }
+    },
+    {
+      "id": "f_z_idris",
+      "typ": "zusatzindiz",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "spur": "spur_teekiste_vertrag"
+      }
+    },
+    {
+      "id": "f_nd_adelheid",
+      "typ": "nebendelikt",
+      "personen": [
+        "adelheid"
+      ],
+      "quelle": {
+        "spur": "spur_koffer_knoepfe"
+      }
+    },
+    {
+      "id": "f_z_adelheid",
+      "typ": "zusatzindiz",
+      "personen": [
+        "adelheid"
+      ],
+      "quelle": {
+        "spur": "spur_koffer_telegramm"
+      }
+    },
+    {
+      "id": "f_nd_clara",
+      "typ": "nebendelikt",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "spur": "spur_hefte_rezept"
+      }
+    },
+    {
+      "id": "f_z_clara",
+      "typ": "zusatzindiz",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "spur": "spur_hefte_zettel"
+      }
+    },
+    {
+      "id": "f_nd_konrad",
+      "typ": "nebendelikt",
+      "personen": [
+        "konrad"
+      ],
+      "quelle": {
+        "spur": "spur_kasten_eis"
+      }
+    },
+    {
+      "id": "f_z_konrad",
+      "typ": "zusatzindiz",
+      "personen": [
+        "konrad"
+      ],
+      "quelle": {
+        "spur": "spur_kasten_bericht"
+      }
+    },
+    {
+      "id": "f_draht",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_draht_knoten"
+      }
+    },
+    {
+      "id": "f_hammer",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_hammer_griff"
+      }
+    },
+    {
+      "id": "f_fundort_clara",
+      "typ": "fundort",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "spur": "spur_roehre_dose"
+      }
+    },
+    {
+      "id": "f_fundort_konrad",
+      "typ": "fundort",
+      "personen": [
+        "konrad"
+      ],
+      "quelle": {
+        "spur": "spur_ersatzteile_dose"
+      }
+    },
+    {
+      "id": "f_fundort_idris",
+      "typ": "fundort",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "spur": "spur_krug_dose"
+      }
+    },
+    {
+      "id": "f_fundort_adelheid",
+      "typ": "fundort",
+      "personen": [
+        "adelheid"
+      ],
+      "quelle": {
+        "spur": "spur_schachtel_dose"
+      }
+    },
+    {
+      "id": "f_siegel",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_tuer_frisch"
+      }
+    },
+    {
+      "id": "f_k_konrad",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "konrad"
+      ],
+      "quelle": {
+        "spur": "spur_tuer_konrad"
+      }
+    },
+    {
+      "id": "f_k_adelheid",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "adelheid"
+      ],
+      "quelle": {
+        "spur": "spur_tuer_adelheid"
+      }
+    },
+    {
+      "id": "f_k_idris",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "spur": "spur_tuer_idris"
+      }
+    },
+    {
+      "id": "f_k_clara",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "clara"
+      ],
+      "quelle": {
+        "spur": "spur_kittel_rot"
+      }
+    },
+    {
+      "id": "f_nd_idris_pip",
+      "typ": "nebendelikt",
+      "personen": [
+        "idris"
+      ],
+      "quelle": {
+        "beobachtung": "b_pip_schach"
+      }
+    },
+    {
+      "id": "f_nd_adelheid_nadia",
+      "typ": "nebendelikt",
+      "personen": [
+        "adelheid"
+      ],
+      "quelle": {
+        "beobachtung": "b_nadia_pass"
+      }
+    }
+  ],
+  "entscheidungen": [
+    {
+      "id": "e1_1",
+      "runde": 1,
+      "nr": 1,
+      "art": "person",
+      "frage": "Wer weiß, wo Idris im Sturm war?",
+      "optionen": [
+        {
+          "id": "e1_1_nadia",
+          "ziel": {
+            "person": "nadia"
+          },
+          "text": "Nadia zum Funkgespräch des Professors befragen",
+          "fakten": [
+            "f_funk"
+          ]
+        },
+        {
+          "id": "e1_1_pip",
+          "ziel": {
+            "person": "pip"
+          },
+          "text": "Pip befragen",
+          "fakten": [
+            "f_alibi_idris",
+            "f_spaet_idris",
+            "f_kamel_idris"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e1_1_pip",
+        "konrad": "e1_1_pip",
+        "idris": "e1_1_pip",
+        "adelheid": "e1_1_pip"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_pip_schach_vorher",
+            "beobachtung:b_detektiv_sturm"
+          ],
+          "text": "Pip saß im Zelt neben Idris, nur eine Zeltwand weiter. Er weiß, ob dort jemand Schach gespielt hat."
+        }
+      }
+    },
+    {
+      "id": "e1_2",
+      "runde": 1,
+      "nr": 2,
+      "art": "person",
+      "frage": "Wer weiß, was Clara im Sturm tat?",
+      "optionen": [
+        {
+          "id": "e1_2_harriet",
+          "ziel": {
+            "person": "harriet"
+          },
+          "text": "Harriet befragen",
+          "fakten": [
+            "f_alibi_clara",
+            "f_spaet_clara"
+          ]
+        },
+        {
+          "id": "e1_2_adelheid",
+          "ziel": {
+            "person": "adelheid"
+          },
+          "text": "Adelheid nach ihrem Scheckheft fragen",
+          "fakten": [
+            "f_scheckheft"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e1_2_harriet",
+        "konrad": "e1_2_harriet",
+        "idris": "e1_2_harriet",
+        "adelheid": "e1_2_harriet"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_harriet_platte",
+            "beobachtung:b_detektiv_sturm"
+          ],
+          "text": "Harriet saß Claras Zelt genau gegenüber. Eine Schallplatte muss man alle drei Minuten umdrehen, und das hört man."
+        }
+      }
+    },
+    {
+      "id": "e1_3",
+      "runde": 1,
+      "nr": 3,
+      "art": "person",
+      "frage": "Wer weiß, was Konrad im Sturm tat?",
+      "optionen": [
+        {
+          "id": "e1_3_clara",
+          "ziel": {
+            "person": "clara"
+          },
+          "text": "Clara nach ihrem Skizzenbuch fragen",
+          "fakten": [
+            "f_skizzenbuch"
+          ]
+        },
+        {
+          "id": "e1_3_yusuf",
+          "ziel": {
+            "person": "yusuf"
+          },
+          "text": "Yusuf befragen",
+          "fakten": [
+            "f_alibi_konrad",
+            "f_spaet_konrad"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e1_3_yusuf",
+        "konrad": "e1_3_yusuf",
+        "idris": "e1_3_yusuf",
+        "adelheid": "e1_3_yusuf"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_yusuf_kurbel",
+            "beobachtung:b_detektiv_sturm"
+          ],
+          "text": "Ohne Konrads Kurbel hat Yusuf keinen Strom. Also hat Yusuf gesehen, wie lange nebenan jemand gedreht hat."
+        }
+      }
+    },
+    {
+      "id": "e2_1",
+      "runde": 2,
+      "nr": 1,
+      "art": "gegenstand",
+      "frage": "Wessen Heimlichtuerei klärst du jetzt?",
+      "optionen": [
+        {
+          "id": "e2_1_teekiste",
+          "ziel": {
+            "gegenstand": "teekiste_idris"
+          },
+          "text": "Die große Teekiste in Idris’ Zelt untersuchen",
+          "fakten": [
+            "f_nd_idris",
+            "f_z_idris"
+          ]
+        },
+        {
+          "id": "e2_1_koffer",
+          "ziel": {
+            "gegenstand": "koffer_adelheid"
+          },
+          "text": "Adelheids Koffer untersuchen",
+          "fakten": [
+            "f_nd_adelheid",
+            "f_z_adelheid"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e2_1_teekiste",
+        "konrad": "e2_1_teekiste",
+        "idris": "e2_1_teekiste",
+        "adelheid": "e2_1_koffer"
+      },
+      "begruendung": {
+        "clara": {
+          "kette": [
+            "fakt:f_alibi_idris",
+            "beobachtung:b_pip_staub",
+            "luege:luege_idris_grab"
+          ],
+          "text": "Idris saß im Sturm am Schachbrett. Klärst du auch noch sein Geheimnis, scheidet er aus. An seinen Figuren klebt Staub aus dem Grab, und angeblich kannte er es gar nicht."
+        },
+        "konrad": {
+          "kette": [
+            "fakt:f_alibi_idris",
+            "beobachtung:b_pip_staub",
+            "luege:luege_idris_grab"
+          ],
+          "text": "Idris saß im Sturm am Schachbrett. Klärst du auch noch sein Geheimnis, scheidet er aus. An seinen Figuren klebt Staub aus dem Grab, und angeblich kannte er es gar nicht."
+        },
+        "idris": {
+          "kette": [
+            "fakt:f_spaet_idris",
+            "beobachtung:b_pip_staub",
+            "luege:luege_idris_grab"
+          ],
+          "text": "Idris’ Zelt war im Sturm leer. An seinen Schachfiguren klebt Staub aus dem Grab, und angeblich kannte er es gar nicht."
+        },
+        "adelheid": {
+          "kette": [
+            "fakt:f_kamel_idris",
+            "fakt:f_alibi_clara",
+            "fakt:f_alibi_konrad",
+            "beobachtung:b_nadia_koffer",
+            "karte:koffer_adelheid"
+          ],
+          "text": "Clara und Konrad waren in ihren Zelten. Idris’ Kamelhaare kommen vom Brunnenhof, nicht aus dem Grab. Bleibt Adelheid, und ihre Koffer rascheln wie Papierkörbe."
+        }
+      }
+    },
+    {
+      "id": "e2_2",
+      "runde": 2,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du als Nächstes?",
+      "optionen": [
+        {
+          "id": "e2_2_hefte",
+          "ziel": {
+            "gegenstand": "hefte_clara"
+          },
+          "text": "Claras Übersetzungshefte untersuchen",
+          "fakten": [
+            "f_nd_clara",
+            "f_z_clara"
+          ]
+        },
+        {
+          "id": "e2_2_draht",
+          "ziel": {
+            "gegenstand": "blechdosendraht"
+          },
+          "text": "Den Draht mit den Blechdosen untersuchen",
+          "fakten": [
+            "f_draht"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e2_2_hefte",
+        "konrad": "e2_2_hefte",
+        "idris": "e2_2_hefte",
+        "adelheid": "e2_2_hefte"
+      },
+      "begruendung": {
+        "clara": {
+          "kette": [
+            "fakt:f_spaet_clara",
+            "beobachtung:b_harriet_hefte"
+          ],
+          "text": "Claras Schallplatte hing eine Viertelstunde lang fest, und niemand stieß sie an. Und in ihre Hefte lässt sie niemanden schauen."
+        },
+        "konrad": {
+          "kette": [
+            "fakt:f_alibi_clara",
+            "beobachtung:b_harriet_hefte",
+            "luege:luege_clara_fluch"
+          ],
+          "text": "Claras Musik lief ohne Pause. Doch in ihre Hefte lässt sie niemanden schauen. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "idris": {
+          "kette": [
+            "fakt:f_alibi_clara",
+            "beobachtung:b_harriet_hefte",
+            "luege:luege_clara_fluch"
+          ],
+          "text": "Claras Musik lief ohne Pause. Doch in ihre Hefte lässt sie niemanden schauen. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "adelheid": {
+          "kette": [
+            "fakt:f_alibi_clara",
+            "beobachtung:b_harriet_hefte",
+            "luege:luege_clara_fluch"
+          ],
+          "text": "Claras Musik lief ohne Pause. Doch in ihre Hefte lässt sie niemanden schauen. Klärst du ihr Geheimnis, scheidet sie aus."
+        }
+      }
+    },
+    {
+      "id": "e2_3",
+      "runde": 2,
+      "nr": 3,
+      "art": "gegenstand",
+      "frage": "Was nimmst du dir als Nächstes vor?",
+      "optionen": [
+        {
+          "id": "e2_3_hammer",
+          "ziel": {
+            "gegenstand": "silberhammer"
+          },
+          "text": "Den Silberhammer untersuchen",
+          "fakten": [
+            "f_hammer"
+          ]
+        },
+        {
+          "id": "e2_3_kasten",
+          "ziel": {
+            "gegenstand": "grauer_kasten"
+          },
+          "text": "Den grauen Kasten im Generatorzelt untersuchen",
+          "fakten": [
+            "f_nd_konrad",
+            "f_z_konrad"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e2_3_kasten",
+        "konrad": "e2_3_kasten",
+        "idris": "e2_3_kasten",
+        "adelheid": "e2_3_kasten"
+      },
+      "begruendung": {
+        "konrad": {
+          "kette": [
+            "fakt:f_spaet_konrad",
+            "beobachtung:b_yusuf_kasten"
+          ],
+          "text": "Yusufs Lampe war fast den ganzen Sturm lang aus. Und in Konrads Kasten brummen angeblich Ersatzteile. Den Silberhammer dagegen hatte jemand lange genug, um ihn abzuwischen."
+        },
+        "clara": {
+          "kette": [
+            "fakt:f_alibi_konrad",
+            "beobachtung:b_yusuf_kasten",
+            "luege:luege_konrad_kasten"
+          ],
+          "text": "Konrad hat zwanzig Minuten lang gekurbelt. Doch in seinem Kasten brummen angeblich Ersatzteile. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "idris": {
+          "kette": [
+            "fakt:f_alibi_konrad",
+            "beobachtung:b_yusuf_kasten",
+            "luege:luege_konrad_kasten"
+          ],
+          "text": "Konrad hat zwanzig Minuten lang gekurbelt. Doch in seinem Kasten brummen angeblich Ersatzteile. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "adelheid": {
+          "kette": [
+            "fakt:f_alibi_konrad",
+            "beobachtung:b_yusuf_kasten",
+            "luege:luege_konrad_kasten"
+          ],
+          "text": "Konrad hat zwanzig Minuten lang gekurbelt. Doch in seinem Kasten brummen angeblich Ersatzteile. Klärst du sein Geheimnis, scheidet er aus."
+        }
+      }
+    },
+    {
+      "id": "e3_1",
+      "runde": 3,
+      "nr": 1,
+      "art": "ort",
+      "frage": "Wo suchst du nach der roten Teedose?",
+      "optionen": [
+        {
+          "id": "e3_1_zeichenzelt",
+          "ziel": {
+            "raum": "zeichenzelt",
+            "ort": "an_den_kartenroehren"
+          },
+          "text": "Im Zeichenzelt an den Kartenröhren suchen",
+          "fakten": [
+            "f_fundort_clara"
+          ]
+        },
+        {
+          "id": "e3_1_magazin",
+          "ziel": {
+            "raum": "magazin",
+            "ort": "im_magazin_mitte"
+          },
+          "text": "Im Magazin suchen",
+          "fakten": [
+            "f_fundort_konrad",
+            "f_fundort_idris"
+          ]
+        },
+        {
+          "id": "e3_1_salonzelt",
+          "ziel": {
+            "raum": "salonzelt",
+            "ort": "an_der_hutschachtel"
+          },
+          "text": "Im Salonzelt an der Hutschachtel suchen",
+          "fakten": [
+            "f_fundort_adelheid"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e3_1_zeichenzelt",
+        "konrad": "e3_1_magazin",
+        "idris": "e3_1_magazin",
+        "adelheid": "e3_1_salonzelt"
+      },
+      "begruendung": {
+        "clara": {
+          "kette": [
+            "fakt:f_spaet_clara",
+            "fakt:f_z_clara",
+            "beobachtung:b_harriet_danach",
+            "karte:kartenroehren"
+          ],
+          "text": "Auf dem Titelblatt sollte ein Name gestrichen werden. Nach dem Sturm blieb Clara in ihrem Zelt und räumte nur die Kartenröhren um. Also ist die Dose noch dort, und eine Röhre steht falsch herum."
+        },
+        "konrad": {
+          "kette": [
+            "fakt:f_spaet_konrad",
+            "fakt:f_z_konrad",
+            "beobachtung:b_yusuf_danach",
+            "karte:ersatzteilkiste"
+          ],
+          "text": "Im Bericht steht Konrads Name hinter dem Wort „Schuld“. Nach dem Sturm war er im Magazin, länger als nötig. Dort steht eine Kiste mit Ersatzteilen, und in die schaut außer ihm niemand hinein."
+        },
+        "idris": {
+          "kette": [
+            "fakt:f_spaet_idris",
+            "fakt:f_z_idris",
+            "beobachtung:b_yusuf_danach",
+            "karte:krugregal"
+          ],
+          "text": "Nach dem Vertrag bekommt Idris’ Dorf gar nichts. Nach dem Sturm war er im Magazin, länger als nötig. Wer die Krüge kennt wie er, weiß auch, welcher leer ist."
+        },
+        "adelheid": {
+          "kette": [
+            "fakt:f_z_adelheid",
+            "beobachtung:b_nadia_danach",
+            "karte:hutschachtel"
+          ],
+          "text": "Das Telegramm klingt nach Betrug. Nach dem Sturm band Adelheid ihre Hutschachtel zu, mit drei Knoten. Der Hut ist aber längst gefressen, und für eine leere Schachtel sind das drei zu viel."
+        }
+      }
+    },
+    {
+      "id": "e3_2",
+      "runde": 3,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du jetzt?",
+      "optionen": [
+        {
+          "id": "e3_2_tuer",
+          "ziel": {
+            "gegenstand": "steintuer"
+          },
+          "text": "Die Steintür mit dem roten Siegel untersuchen",
+          "fakten": [
+            "f_siegel",
+            "f_k_konrad",
+            "f_k_adelheid",
+            "f_k_idris"
+          ]
+        },
+        {
+          "id": "e3_2_kittel",
+          "ziel": {
+            "gegenstand": "kittel_clara"
+          },
+          "text": "Claras Zeichenkittel untersuchen",
+          "fakten": [
+            "f_k_clara"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e3_2_kittel",
+        "konrad": "e3_2_tuer",
+        "idris": "e3_2_tuer",
+        "adelheid": "e3_2_tuer"
+      },
+      "begruendung": {
+        "clara": {
+          "kette": [
+            "fakt:f_spaet_clara",
+            "fakt:f_z_clara",
+            "beobachtung:b_idris_rot",
+            "merkmal:clara"
+          ],
+          "text": "Clara war fast den ganzen Sturm lang nicht bei ihrem Grammophon. Am Abend stand in der Vorkammer ein Eimer mit weicher roter Siegelmasse. Auf einem hellen Kittel sieht man alles."
+        },
+        "konrad": {
+          "kette": [
+            "fakt:f_z_konrad",
+            "merkmal:konrad",
+            "karte:steintuer"
+          ],
+          "text": "Der Bericht ist ein starkes Motiv. Konrads ölige Daumen hinterlassen auf allem einen Abdruck. Und wer eine Tür zumacht, muss sie anfassen."
+        },
+        "idris": {
+          "kette": [
+            "fakt:f_spaet_idris",
+            "fakt:f_z_idris",
+            "merkmal:idris",
+            "karte:steintuer"
+          ],
+          "text": "An Idris’ Schal fehlt eine Quaste. Die Tür zur Kammer ist schwer, man muss sich dagegenlehnen. Dabei bleibt leicht etwas hängen."
+        },
+        "adelheid": {
+          "kette": [
+            "fakt:f_z_adelheid",
+            "merkmal:adelheid",
+            "karte:steintuer"
+          ],
+          "text": "Das Telegramm ist ein starkes Motiv. Adelheids Brosche ist voller kleiner Steine, und sie rückt sie ständig gerade. Wer sich gegen eine schwere Tür stemmt, verliert leicht einen davon."
+        }
+      }
+    },
+    {
+      "id": "e3_3",
+      "runde": 3,
+      "nr": 3,
+      "art": "person",
+      "frage": "Mit wem sprichst du zuletzt?",
+      "optionen": [
+        {
+          "id": "e3_3_pip",
+          "ziel": {
+            "person": "pip"
+          },
+          "text": "Pip zu Idris’ Schachfiguren fragen",
+          "fakten": [
+            "f_nd_idris_pip"
+          ]
+        },
+        {
+          "id": "e3_3_nadia",
+          "ziel": {
+            "person": "nadia"
+          },
+          "text": "Nadia zu Adelheids Reisepass fragen",
+          "fakten": [
+            "f_nd_adelheid_nadia"
+          ]
+        }
+      ],
+      "richtig": {
+        "clara": "e3_3_nadia",
+        "konrad": "e3_3_nadia",
+        "idris": "e3_3_nadia",
+        "adelheid": "e3_3_pip"
+      },
+      "begruendung": {
+        "clara": {
+          "kette": [
+            "fakt:f_nd_idris",
+            "beobachtung:b_nadia_koffer",
+            "luege:luege_adelheid_koffer"
+          ],
+          "text": "Idris’ Teekiste ist geklärt, Adelheids raschelnde Koffer sind es nicht. Nadia stempelt jeden Reisepass, und sie liest vorher."
+        },
+        "konrad": {
+          "kette": [
+            "fakt:f_nd_idris",
+            "beobachtung:b_nadia_koffer",
+            "luege:luege_adelheid_koffer"
+          ],
+          "text": "Idris’ Teekiste ist geklärt, Adelheids raschelnde Koffer sind es nicht. Nadia stempelt jeden Reisepass, und sie liest vorher."
+        },
+        "idris": {
+          "kette": [
+            "fakt:f_nd_idris",
+            "beobachtung:b_nadia_koffer",
+            "luege:luege_adelheid_koffer"
+          ],
+          "text": "Idris’ Teekiste ist geklärt, Adelheids raschelnde Koffer sind es nicht. Nadia stempelt jeden Reisepass, und sie liest vorher."
+        },
+        "adelheid": {
+          "kette": [
+            "fakt:f_nd_adelheid",
+            "fakt:f_kamel_idris",
+            "beobachtung:b_pip_staub"
+          ],
+          "text": "Adelheids Koffer sind geklärt, Idris’ rote Schachfiguren sind es nicht. Pip spielt jeden Tag mit ihm und weiß, wo."
+        }
+      }
+    }
+  ]
+}

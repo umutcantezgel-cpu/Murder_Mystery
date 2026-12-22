@@ -15,14 +15,14 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 6. [Der Ablauf eines Abends](#6-der-ablauf-eines-abends)
 7. [Enden und Belohnung](#7-enden-und-belohnung)
 8. [Karten, Deck und Erkunden](#8-karten-deck-und-erkunden)
-9. [Die sieben Akten](#9-die-sieben-akten)
+9. [Die acht Akten](#9-die-acht-akten)
 10. [Wenn etwas hakt](#10-wenn-etwas-hakt)
 
 ---
 
 ## 1. Was Mordakte ist
 
-Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus sieben Akten**.
+Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus acht Akten**.
 Jede Akte ist ein eigener Fall mit eigenen Figuren. Alle Akten laufen nach **denselben Regeln**.
 
 - Eine Person ermittelt als Detektiv. Alle anderen spielen Gäste mit Rollen und Geheimnissen.
@@ -83,7 +83,7 @@ nicht und rätselt mit. Fehlt eine der Dateien im neuesten Release, liegt sie im
 Das Druckspiel, das **Kammerspiel** für 6 bis 20 Personen, erstellt die App: Detektei → **PDFs zum Ausdrucken**,
 ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPhone und im Browser speicherst oder
 teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
-gibt sie im Schlosskeller, in Sendeschluss 1961 und in Mord im Abendfrieden.
+gibt sie im Schlosskeller, in Sendeschluss 1961, in Mord im Abendfrieden und in Das rote Siegel.
 
 **Prüfen (optional):** Lade `SHA256SUMS.txt` in denselben Ordner und führe `sha256sum -c SHA256SUMS.txt` aus.
 
@@ -95,7 +95,7 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
 
 - **Neuer Abend**: Der Assistent führt dich zu einem Abend (Abschnitt 4).
 - **Beitreten**: Du trittst mit einem Raumcode dem Abend eines anderen Geräts bei (Abschnitt 5.3).
-- **Kampagne**: Die sieben Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
+- **Kampagne**: Die acht Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
 - **PDFs zum Ausdrucken**: Der Knopf steht ganz oben, gleich unter dem Schriftzug **MORDAKTE** und vor deinem
   Dienstausweis, also ohne Rollen im ersten Bildschirm. Er öffnet die **Druckmappe** des Schlosskellers mit dem
   Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe jeder Akte mit
@@ -150,8 +150,8 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      Ausdrucken** ganz oben in der Detektei.
    - *Länge des Abends* (Schlosskeller): **Kurzer Abend** oder **Langer Abend**. Der lange Abend ist ein
      Streifzug durch Schloss, Hof und Garten, mit Vorspiel am Anfang und Morgen am Ende.
-   - *Einstimmung* (Schlosskeller, Sendeschluss 1961, Mord im Abendfrieden): der Schalter **Vorgeschichte und
-     Vorstellung**. Er ist anfangs an. Dann liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt
+   - *Einstimmung* (Schlosskeller, Sendeschluss 1961, Mord im Abendfrieden, Das rote Siegel): der Schalter
+     **Vorgeschichte und Vorstellung**. Er ist anfangs an. Dann liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt
      jede Figur vor (Abschnitt 6). Darunter steht, wie lange das dauert: etwa 7 Minuten bis 8 Rollen, 9 Minuten bis
      14 Rollen, 11 Minuten bei mehr.
    - *Dein Moment* (Schlosskeller): der Schalter **Heimliche Züge in jeder Runde**. Er ist anfangs an. Dann zieht
@@ -330,8 +330,8 @@ eigene Rolle und keine Stimme. Sie verfolgen den öffentlichen Verlauf mit.
 
 ### 5.4 Einstimmung und Erzählerakte
 
-Die Einstimmung gibt es im Schlosskeller, in Sendeschluss 1961 und in Mord im Abendfrieden, die Erzählerakte nur
-im Schlosskeller.
+Die Einstimmung gibt es im Schlosskeller, in Sendeschluss 1961, in Mord im Abendfrieden und in Das rote Siegel,
+die Erzählerakte nur im Schlosskeller.
 
 **Wer die Einstimmung liest.** Vorgeschichte und Vorstellung liest, wer auch sonst vorliest.
 
@@ -382,8 +382,8 @@ auch die Geheimnisse nicht vorab kennen. Mehr dazu in [Druckspiel Schlosskeller]
 
 Die Abschnitte kommen in dieser Reihenfolge: **Rollen → Einstimmung → Vorspiel → Intro → drei Runden →
 Anklage → Finale → Auflösung → Ende → Belohnung.** Die Einstimmung gibt es im Schlosskeller, in
-Sendeschluss 1961 und in Mord im Abendfrieden, mit dem Schalter „Vorgeschichte und Vorstellung“, das Vorspiel nur
-im langen Abend.
+Sendeschluss 1961, in Mord im Abendfrieden und in Das rote Siegel, mit dem Schalter „Vorgeschichte und
+Vorstellung“, das Vorspiel nur im langen Abend.
 
 **Einstimmung.** Sie kommt nach dem Rollenlesen, vor allem anderen.
 
@@ -654,7 +654,7 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 
 ---
 
-## 9. Die sieben Akten
+## 9. Die acht Akten
 
 | Akte | Ton | Rollen | Täter |
 | --- | --- | --- | --- |
@@ -665,13 +665,14 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 | **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | vier Pfade |
 | **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | vier Pfade |
 | **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | vier Pfade |
+| **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | vier Pfade |
 
 - Im Schlosskeller ermittelt der **Detektiv** oder die **Detektivin**; den Namen trägst du in der Einrichtung ein.
   Im Gewölbe heißt die ermittelnde Person weiter **Geburtstagskind**. In den Noir-Akten ermittelt der
-  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961 und im Abendfrieden der **Kommissar** oder die
+  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961, im Abendfrieden und im roten Siegel der **Kommissar** oder die
   **Kommissarin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
 - Bei der Rollenzahl zählen die Rollen ohne den Detektiv. Alle weiteren Figuren der Akte spielt das Spiel als Gäste ohne Spieler.
-- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die fünf anderen je 6).
+- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sechs anderen je 6).
 - Den Schlosskeller gibt es auch als **Druckspiel** auf Papier, das **Kammerspiel** für 6 bis 20 Personen mit festem
   Fall: **PDFs zum Ausdrucken** ganz oben in der Detektei, unter seiner Mappe oder auf der Seite der Akte öffnet die
   **Druckmappe** (Abschnitt 3, dort auch Herunterladen und Teilen je Gerät; siehe

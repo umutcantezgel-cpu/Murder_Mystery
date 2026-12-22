@@ -1,0 +1,75 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Auflösung: aufloesung.gruppe.N und aufloesung.<rolle> bzw. aufloesung.<kernrolle>.<taeter|unschuldig>; bei eigenem Pfadverhalten aufloesung.<kernrolle>.unschuldig.<pfad>.",
+  "eintraege": [
+    {
+      "id": "aufloesung.gruppe.0",
+      "text": "Ihr habt in keiner der drei Runden zusammengehalten. Jeder hat für sich gegraben, und am Ende gab es viele kleine Löcher."
+    },
+    {
+      "id": "aufloesung.gruppe.1",
+      "text": "Einmal habt ihr in den drei Runden zusammengehalten. Das ist ein Anfang. Auch dieses Grab begann mit einer einzigen Stufe."
+    },
+    {
+      "id": "aufloesung.gruppe.2",
+      "text": "Zweimal habt ihr in den drei Runden zusammengehalten. Mit euch könnte man durch die Wüste reisen, wenn jemand anderes die Karte liest."
+    },
+    {
+      "id": "aufloesung.gruppe.3",
+      "text": "Dreimal habt ihr in den drei Runden zusammengehalten. So eine Mannschaft findet jedes Grab, und sogar den Weg zurück."
+    },
+    {
+      "id": "aufloesung.clara.taeter",
+      "text": "Clara hat den Professor getötet. Sie glaubte, er wolle ihren Namen vom Titelblatt streichen. Im Sturm ließ sie das Grammophon spielen und ging zum Grab. Eine Viertelstunde lang sang die Platte nur „Mond“."
+    },
+    {
+      "id": "aufloesung.clara.unschuldig",
+      "text": "Clara hat den Professor nicht getötet. Den Fluch hat sie erfunden, weil sich niemand für Zwiebeln interessiert. Im Sturm drehte sie alle drei Minuten die Platte um. Inzwischen hasst sie das Lied."
+    },
+    {
+      "id": "aufloesung.konrad.taeter",
+      "text": "Konrad hat den Professor getötet. Er glaubte, der gebe ihm die Schuld am eingestürzten Schacht. Im Sturm drehte er zwei Minuten lang die Kurbel. Dann wurde es im Funkzelt dunkel."
+    },
+    {
+      "id": "aufloesung.konrad.unschuldig",
+      "text": "Konrad hat den Professor nicht getötet. In seinem grauen Kasten ist eine Eismaschine, und das Benzin dafür hat er vom Lager abgezweigt. Im Sturm drehte er zwanzig Minuten lang die Kurbel. Das Vanilleeis ist übrigens fertig."
+    },
+    {
+      "id": "aufloesung.idris.taeter",
+      "text": "Idris hat den Professor getötet. Er glaubte, morgen werde sein Dorf um alles gebracht, was hier unter der Erde liegt. Im Sturm ging er zum Grab, denn den Weg kennt er blind. Eine blaue Quaste blieb im Siegel kleben."
+    },
+    {
+      "id": "aufloesung.idris.unschuldig",
+      "text": "Idris hat den Professor nicht getötet. Er kennt das Grab seit einem Jahr und hat dort Schach gespielt. Im Sturm saß er an seinem Brett und verlor gegen sich selbst. Er verlangt Revanche."
+    },
+    {
+      "id": "aufloesung.idris.unschuldig.adelheid",
+      "text": "Idris hat den Professor nicht getötet. Sein Zelt war leer, weil er draußen im Sturm das neugeborene Kamel festhielt. Er hat dafür seine eigene Sturmregel gebrochen. Das Kamel hat ihn angespuckt, und genau das hat ihn gerettet."
+    },
+    {
+      "id": "aufloesung.adelheid.taeter",
+      "text": "Adelheid hat den Professor getötet. Sie glaubte, er habe sie um ihr ganzes Geld betrogen und lache auch noch darüber. Im Sturm zog sie dreimal am Seil. Dann band sie es an das Sofa und ging zum Grab."
+    },
+    {
+      "id": "aufloesung.adelheid.unschuldig",
+      "text": "Adelheid hat den Professor nicht getötet. Sie ist keine Baronin, sondern verkauft Knöpfe in Wuppertal. Im Sturm saß sie auf ihrem Sofa und zog zwanzigmal am Seil. Wer genau hinsieht: Alle Knöpfe im Lager sitzen fest."
+    },
+    {
+      "id": "aufloesung.nadia",
+      "text": "Nadia schreibt Liebesromane auf die Rückseiten ihrer Fundlisten. In Kairo wundert man sich seit Monaten, warum das Archiv so gern gelesen wird. Über Adelheid schwieg sie, weil sie ihr einen Knopf angenäht hat."
+    },
+    {
+      "id": "aufloesung.pip",
+      "text": "Pip hat den Krug Nummer vier zerbrochen und mit Haferbrei geklebt. Er hält besser als vorher. Pip wusste, ob Idris im Sturm am Schachbrett saß, und wollte seinen Freund nicht verraten."
+    },
+    {
+      "id": "aufloesung.yusuf",
+      "text": "Yusuf hört nachts am Dienstfunk Tanzmusik aus Kairo. Darum kam im März eine Meldung zu spät, und zwar die mit den Pfirsichen. Über Konrad schwieg er, weil Freunde einander nicht verpfeifen, schon gar nicht am Funkgerät."
+    },
+    {
+      "id": "aufloesung.harriet",
+      "text": "Harriet hat die Öffnung schon vor drei Tagen gemeldet. In London steht heute, die Königin trage eine goldene Krone. In Wahrheit war die Kammer leer, seit Jahrtausenden. Der wahre Artikel wird ihr bester. London streicht nur ein einziges Wort: „Zwiebel“."
+    }
+  ]
+}

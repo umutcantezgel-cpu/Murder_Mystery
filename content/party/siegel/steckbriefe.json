@@ -1,0 +1,96 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Kommissar ein Kostümtipp, drei Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "clara",
+      "kostuem": "Gelbes Kleid, heller Kittel, Stift hinter dem Ohr",
+      "auftritt": [
+        "Kneif beim Zuhören ein Auge zu",
+        "Miss andere mit dem Stift aus",
+        "Sag jedem, was an ihm schön ist"
+      ],
+      "satz": "Nicht bewegen, das Licht ist gerade gut."
+    },
+    {
+      "figur": "konrad",
+      "kostuem": "Grauer Overall, Schutzbrille, zwei Bleistifte",
+      "auftritt": [
+        "Klopf auf Tische und Stühle",
+        "Erklär alles ein bisschen zu genau",
+        "Zieh überall Schrauben nach"
+      ],
+      "satz": "Das hält, das habe ich selbst gebaut."
+    },
+    {
+      "figur": "idris",
+      "kostuem": "Langes helles Hemd, Weste, blauer Schal",
+      "auftritt": [
+        "Biete jedem Tee an",
+        "Antworte gern mit einer Frage",
+        "Beweg dich ohne jede Eile"
+      ],
+      "satz": "Trink erst, dann reden wir."
+    },
+    {
+      "figur": "adelheid",
+      "kostuem": "Dunkelrotes Kleid, Schleier oder Tuch, große Brosche",
+      "auftritt": [
+        "Reich allen nur die Fingerspitzen",
+        "Fächle dir ständig Luft zu",
+        "Erzähl gern von früher"
+      ],
+      "satz": "So etwas hätte es bei uns nicht gegeben."
+    },
+    {
+      "figur": "nadia",
+      "kostuem": "Grünes Kostüm, weiße Bluse, Stempel an einer Kette",
+      "auftritt": [
+        "Prüf alles, was man dir reicht",
+        "Sprich in kurzen, klaren Sätzen",
+        "Notiere, wer zu spät kommt"
+      ],
+      "satz": "Das muss ich erst genehmigen."
+    },
+    {
+      "figur": "pip",
+      "kostuem": "Oranges Hemd, kurze Hose, Pflaster auf der Nase",
+      "auftritt": [
+        "Freu dich über jede Kleinigkeit",
+        "Stolpere vorsichtig und oft",
+        "Frag lieber zweimal nach"
+      ],
+      "satz": "Darf ich das anfassen?"
+    },
+    {
+      "figur": "yusuf",
+      "kostuem": "Lila Weste, weißes Hemd, Hosenträger, blanke Schuhe",
+      "auftritt": [
+        "Tipp beim Zuhören mit der Schuhspitze",
+        "Wisch dir Staub vom Schuh",
+        "Sag alles in höchstens zehn Wörtern"
+      ],
+      "satz": "Kurze Meldung, alles bestens."
+    },
+    {
+      "figur": "harriet",
+      "kostuem": "Hellblaue Bluse, Reithose, Hut mit Bleistift",
+      "auftritt": [
+        "Stell drei Fragen auf einmal",
+        "Schreib auch das Unwichtige mit",
+        "Lies ab und zu eine Überschrift vor"
+      ],
+      "satz": "Wie buchstabiert man das?"
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Tropenhut, Leinenhemd, kleiner Pinsel, Notizbuch",
+      "auftritt": [
+        "Betone, dass du Urlaub hast",
+        "Kipp öfter deine Schuhe aus",
+        "Frag freundlich noch einmal nach"
+      ],
+      "satz": "Ich wollte eigentlich nur ein bisschen graben."
+    }
+  ]
+}
