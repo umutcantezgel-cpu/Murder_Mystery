@@ -2644,7 +2644,7 @@ class LDe extends L {
 
   @override
   String get online_start_hinweis =>
-      'Beim Öffnen verbindet sich dein Gerät mit dem Relais. Danach treten die anderen mit dem Raumcode bei.';
+      'Beim Öffnen verbindet sich dein Gerät mit dem Spielserver. Danach treten die anderen mit dem Raumcode bei.';
 
   @override
   String get online_oeffnen_fehler => 'Der Raum konnte nicht angelegt werden.';
@@ -2664,7 +2664,7 @@ class LDe extends L {
 
   @override
   String get online_lobby_fehler =>
-      'Das Relais ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.';
+      'Der Spielserver ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.';
 
   @override
   String get online_abend_starten => 'Abend starten';
@@ -2876,11 +2876,11 @@ class LDe extends L {
 
   @override
   String get online_fehler_code =>
-      'Der Raumcode ist nicht gültig. Er hat sechs Zeichen.';
+      'Diesen Raumcode gibt es nicht. Er hat sechs Zeichen, nie ein B, G, I, O, Q, S oder Z und nur die Ziffern 3, 4, 7 und 9.';
 
   @override
   String get online_fehler_relay =>
-      'Das Relais ist nicht erreichbar. Prüfe deine Internetverbindung.';
+      'Der Spielserver ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.';
 
   @override
   String get online_fehler_kein_raum =>
@@ -2977,11 +2977,11 @@ class LDe extends L {
 
   @override
   String get online_lobby_getrennt =>
-      'Die Verbindung zum Relais ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.';
+      'Die Verbindung zum Spielserver ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.';
 
   @override
   String get online_leiste_getrennt =>
-      'Relais getrennt – Gäste erfahren gerade nichts';
+      'Verbindung weg: Gäste erfahren gerade nichts';
 
   @override
   String get online_zur_detektei => 'Zur Detektei';
@@ -4086,7 +4086,7 @@ class LDe extends L {
 
   @override
   String get begleiter_fehler =>
-      'Dieses Gerät erreicht das Relais nicht. Lest am Pult weiter oder versucht es noch einmal.';
+      'Dieses Gerät erreicht den Spielserver nicht. Lest am Pult weiter oder versucht es noch einmal.';
 
   @override
   String get begleiter_nochmal => 'Noch einmal versuchen';

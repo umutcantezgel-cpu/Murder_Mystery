@@ -1631,13 +1631,13 @@
   "abend_belohnung_ansehen": "Belohnung ansehen",
   "online_einstellungen_hinweis": "Wie viele Rollen es gibt, legst du gleich in der Lobby fest. Freie Rollen übernehmen Bots.",
   "online_raum_oeffnen": "Raum öffnen",
-  "online_start_hinweis": "Beim Öffnen verbindet sich dein Gerät mit dem Relais. Danach treten die anderen mit dem Raumcode bei.",
+  "online_start_hinweis": "Beim Öffnen verbindet sich dein Gerät mit dem Spielserver. Danach treten die anderen mit dem Raumcode bei.",
   "online_oeffnen_fehler": "Der Raum konnte nicht angelegt werden.",
   "online_lobby_marke": "Jeder am eigenen Gerät",
   "online_lobby_titel": "Lobby",
   "online_lobby_untertitel": "Die anderen treten mit dem Raumcode bei. Sind alle bereit, startest du den Abend.",
   "online_lobby_verbinde": "Raum wird geöffnet …",
-  "online_lobby_fehler": "Das Relais ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
+  "online_lobby_fehler": "Der Spielserver ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
   "online_abend_starten": "Abend starten",
   "online_code_titel": "Raumcode",
   "online_code_semantik": "Raumcode {code}",
@@ -1770,8 +1770,8 @@
   "online_fehler_schon_gewaehlt": "Du hast schon gewählt.",
   "online_fehler_keine_antwort": "Keine Antwort vom Gastgeber. Versuche es noch einmal.",
   "online_fehler_allgemein": "Das hat nicht geklappt. Versuche es noch einmal.",
-  "online_fehler_code": "Der Raumcode ist nicht gültig. Er hat sechs Zeichen.",
-  "online_fehler_relay": "Das Relais ist nicht erreichbar. Prüfe deine Internetverbindung.",
+  "online_fehler_code": "Diesen Raumcode gibt es nicht. Er hat sechs Zeichen, nie ein B, G, I, O, Q, S oder Z und nur die Ziffern 3, 4, 7 und 9.",
+  "online_fehler_relay": "Der Spielserver ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.",
   "online_fehler_kein_raum": "Es gibt keinen Raum mit diesem Code, oder der Gastgeber ist nicht online.",
   "online_fehler_zeit": "Keine Antwort in der Zeit. Versuche es noch einmal.",
   "online_fehler_voll": "Der Raum ist voll.",
@@ -1813,8 +1813,8 @@
   "online_status_pausiert": "Gastgeber getrennt – Abend pausiert",
   "online_status_geschlossen": "Der Abend wurde beendet.",
   "online_status_getrennt": "Keine Verbindung – prüfe dein Internet. Dein Platz bleibt reserviert.",
-  "online_lobby_getrennt": "Die Verbindung zum Relais ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.",
-  "online_leiste_getrennt": "Relais getrennt – Gäste erfahren gerade nichts",
+  "online_lobby_getrennt": "Die Verbindung zum Spielserver ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.",
+  "online_leiste_getrennt": "Verbindung weg: Gäste erfahren gerade nichts",
   "online_zur_detektei": "Zur Detektei",
   "online_gast_marke": "Raum {code}",
   "@online_gast_marke": {
@@ -3069,7 +3069,7 @@
       }
     }
   },
-  "begleiter_fehler": "Dieses Gerät erreicht das Relais nicht. Lest am Pult weiter oder versucht es noch einmal.",
+  "begleiter_fehler": "Dieses Gerät erreicht den Spielserver nicht. Lest am Pult weiter oder versucht es noch einmal.",
   "@begleiter_fehler": {
     "description": "Erzähler-Begleiter: Raum ließ sich nicht öffnen"
   },
