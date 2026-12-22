@@ -1,7 +1,8 @@
-name: Start auf Handy und Tablet
+name: Abend auf Handy und Tablet
 
-# Startet die App im Android-Emulator und im iOS-Simulator und sichert Bilder davon. So fällt auf, wenn sie
-# zwar baut, aber auf einem Gerät nicht hochkommt. Ersetzt keine Probe auf einem echten Handy.
+# Spielt im Android-Emulator und im iOS-Simulator einen ganzen Abend und sichert Bilder davon. So fällt auf, wenn
+# die App zwar baut, aber auf einem Gerät nicht hochkommt oder unterwegs hängen bleibt. Ersetzt keine Probe auf
+# einem echten Handy.
 on:
   workflow_dispatch:
   push:
@@ -10,6 +11,8 @@ on:
       - 'android/**'
       - 'ios/**'
       - 'pubspec.lock'
+      - 'tool/geraet/**'
+      - 'tool/ci/geraet_bilder.sh'
       - 'tool/ci/android_start.sh'
       - 'tool/ci/ios_start.sh'
       - '.github/workflows/geraetestart.yml'
@@ -34,11 +37,14 @@ jobs:
   android:
     name: Android-Emulator
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Offene Pull Requests dazunehmen
+        run: bash tool/ci/dazunehmen.sh 47 48 49
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -60,7 +66,7 @@ jobs:
         run: |
           source tool/flutter_env.sh
           flutter pub get
-          args=(--release --target-platform android-x64)
+          args=(--release --target-platform android-x64 -t tool/geraet/abend_spielen.dart)
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
@@ -81,8 +87,8 @@ jobs:
           nohup emulator -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 \
             >build/geraetestart/emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
-      - name: App starten und Bilder machen
-        timeout-minutes: 12
+      - name: Abend spielen und Bilder machen
+        timeout-minutes: 25
         run: bash tool/ci/android_start.sh build/app/outputs/flutter-apk/app-release.apk build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}
@@ -95,11 +101,14 @@ jobs:
   ios:
     name: iOS-Simulator
     runs-on: macos-15-intel
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Offene Pull Requests dazunehmen
+        run: bash tool/ci/dazunehmen.sh 47 48 49
       - name: Pub-Cache wiederherstellen
         uses: actions/cache@v4
         with:
@@ -117,13 +126,13 @@ jobs:
           source tool/flutter_env.sh
           flutter config --enable-swift-package-manager || true
           flutter pub get
-          args=(--simulator --debug)
+          args=(--simulator --debug -t tool/geraet/abend_spielen.dart)
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
           flutter build ios "${args[@]}"
-      - name: App starten und Bilder machen
-        timeout-minutes: 35
+      - name: Abend spielen und Bilder machen
+        timeout-minutes: 50
         run: bash tool/ci/ios_start.sh build/ios/iphonesimulator/Runner.app build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}

@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Startet die App im Simulator auf einem iPhone und einem iPad und legt von beiden Bilder ab.
+# Spielt im Simulator einen Abend (tool/geraet/abend_spielen.dart), auf dem iPhone ganz, auf dem iPad bis zur Karte,
+# und legt nach jedem Schritt ein Bild ab.
 #   tool/ci/ios_start.sh <Runner.app> <zielordner>
 set -euo pipefail
 app="$1"
 ziel="$2"
+hier="$(cd "$(dirname "$0")" && pwd)"
 paket=de.codayweb.mordakte
 mkdir -p "$ziel"
 
@@ -20,6 +22,7 @@ for laufzeit in sorted((k for k in listen if "iOS" in k), key=lambda k: [int(t) 
 sys.exit("Kein Simulator für " + wunsch)' "$1"
 }
 
+gut=1
 for art in "iPhone" "iPad"; do
   gefunden="$(geraet "$art")"
   echo "$gefunden"
@@ -29,19 +32,15 @@ for art in "iPhone" "iPad"; do
   xcrun simctl install "$id" "$app"
   protokoll="$PWD/$ziel/$art-protokoll.txt"
   xcrun simctl launch --stdout="$protokoll" --stderr="$protokoll" "$id" "$paket"
-  sleep 6
-  xcrun simctl io "$id" screenshot "$ziel/$art-1-start.png"
-  sleep 45
-  xcrun simctl io "$id" screenshot "$ziel/$art-2-name.png"
-  # Erst ganz lesen, dann suchen: Bricht grep die Leitung früh ab, gälte die App fälschlich als beendet.
-  laufend="$(xcrun simctl spawn "$id" launchctl list)"
-  if [[ "$laufend" != *"$paket"* ]]; then
-    echo "Die App läuft auf $art nicht mehr." >&2
-    tail -n 60 "$protokoll" >&2
-    cat ~/Library/Logs/DiagnosticReports/Runner*.ips 2>/dev/null | head -c 8000 >&2 || true
-    exit 1
-  fi
+  # Auf dem iPad reicht der Weg bis zur Karte, auf dem iPhone wird bis zum Ende gespielt.
+  bis=""
+  if [ "$art" = iPad ]; then bis=karte; fi
+  BIS="$bis" PAUSE_BEI=zur-ermittlung \
+  PAUSE_BEFEHL="xcrun simctl launch $id com.apple.Preferences; sleep 8; xcrun simctl launch $id $paket; sleep 5" \
+    bash "$hier/geraet_bilder.sh" "$ziel/$art" "xcrun simctl io $id screenshot \"\$BILD\"" || gut=0
   xcrun simctl terminate "$id" "$paket" || true
   xcrun simctl shutdown "$id"
 done
+cat ~/Library/Logs/DiagnosticReports/Runner*.ips 2>/dev/null | head -c 20000 >"$ziel/abstuerze.txt" || true
 if grep -E "Unhandled Exception|Terminating app due to" "$ziel"/*-protokoll.txt; then exit 1; fi
+[ "$gut" = 1 ]
