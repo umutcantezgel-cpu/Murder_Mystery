@@ -203,6 +203,7 @@ class StaticScene {
             eastStil: _stil(x + 1, y),
             southDekor: tall ? _dekor(x, y, sued: true) : WandDekor.keins,
             eastDekor: tall ? _dekor(x, y, sued: false) : WandDekor.keins,
+            schnee: tall && _amHof(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
@@ -232,7 +233,7 @@ class StaticScene {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _stil(x, y + 1) : _stil(x + 1, y));
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _stil(x, y + 1) : _stil(x + 1, y), schnee: _amHof(x, y));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -377,6 +378,29 @@ class StaticScene {
 
   WandStil _stil(int x, int y) => wandStil(map.roomAt(x, y), scenario.theme.backdrop);
 
+  /// Leere Wohnräume mit Holzboden bekommen einen Teppich in die Mitte. Er ist
+  /// nur gezeichnet: Gehen kann man dort wie zuvor.
+  Iterable<Rect> _stubenteppiche(Iterable<FloorGroup> raeume) sync* {
+    for (final g in raeume) {
+      if (g.outdoor || g.room == null || (g.style != 'planks' && g.style != 'parquet')) continue;
+      final felder = g.tiles.where((t) => map.charAt(t.x, t.y) == TileChar.floor).toSet();
+      if (felder.length < 15 || felder.any(_dinge.containsKey)) continue;
+      final l = felder.map((t) => t.x).reduce(math.min), r = felder.map((t) => t.x).reduce(math.max);
+      final o = felder.map((t) => t.y).reduce(math.min), u = felder.map((t) => t.y).reduce(math.max);
+      if (r - l < 3 || u - o < 2) continue;
+      yield Rect.fromLTRB(l + 1.0, o + 1.0, r.toDouble(), u.toDouble());
+    }
+  }
+
+  /// Mauer an einer verschneiten Außenfläche: Auf ihr liegt Schnee.
+  bool _amHof(int x, int y) {
+    if (scenario.theme.weather != 'snow') return false;
+    for (final (dx, dy) in const [(0, 1), (1, 0), (1, 1)]) {
+      if (map.roomAt(x + dx, y + dy)?.outdoor ?? false) return true;
+    }
+    return false;
+  }
+
   late final Map<Pt, PropDef> _dinge = {for (final p in map.props) Pt(p.x, p.y): p};
 
   /// Schmuck für die Süd- ([sued]) oder Ostseite einer hohen Wand: nur auf
@@ -402,7 +426,9 @@ class StaticScene {
     final wahl = ((l + quer * 2) ~/ 3 + quer) % 4;
     return switch (_stil(davor.x, davor.y)) {
       WandStil.tapete => const [WandDekor.bild, WandDekor.wandlampe, WandDekor.bild, WandDekor.wandlampe][wahl],
-      WandStil.stein => const [WandDekor.wandteppich, WandDekor.nische, WandDekor.keins, WandDekor.wandteppich][wahl],
+      // Wohnräume der Burg (Dielen, Parkett, Teppich) und die steinernen Säle.
+      WandStil.stein when raum.floor != 'stone' => const [WandDekor.bild, WandDekor.geweih, WandDekor.leuchter, WandDekor.regal][wahl],
+      WandStil.stein => const [WandDekor.wandteppich, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.schlitz, WandDekor.wandteppich, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
@@ -538,9 +564,9 @@ class StaticScene {
         g.tiles.add(Pt(x, y));
       }
     }
-    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop);
+    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
-    final teppiche = Becken.felder(map.props, 'rug');
+    final teppiche = [...Becken.felder(map.props, 'rug'), ..._stubenteppiche(groups.values)];
     for (final p in map.props) {
       final licht = propPainter.light(p);
       final g = groups[map.roomAt(p.x, p.y)?.id];

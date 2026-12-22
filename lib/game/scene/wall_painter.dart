@@ -16,7 +16,7 @@ const double kDoorTop = 1.22;
 enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen }
 
 /// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
-enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr }
+enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz }
 
 /// Bauweise der Wand zum Raum [r] unter der Kulisse [kulisse].
 WandStil wandStil(RoomDef? r, String kulisse) {
@@ -50,6 +50,9 @@ class WallInfo {
   final WandStil southStil, eastStil;
   final WandDekor southDekor, eastDekor;
 
+  /// Schnee auf der Mauerkrone und Raureif an den Außenseiten.
+  final bool schnee;
+
   const WallInfo({
     required this.x,
     required this.y,
@@ -65,6 +68,7 @@ class WallInfo {
     this.eastStil = WandStil.tapete,
     this.southDekor = WandDekor.keins,
     this.eastDekor = WandDekor.keins,
+    this.schnee = false,
   });
 
   WallInfo niedrig() => WallInfo(
@@ -89,6 +93,7 @@ class WallInfo {
   /// Gleicher Schlüssel, gleiches Bild (für den gemeinsamen Bildbogen).
   String get bildSchluessel => [
         tall ? 'h' : 'n',
+        if (schnee) 'w${(x * 3 + y * 5) % 4}',
         if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
         if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
         if (east) 'o$eastLauf${eastStil.name}${eastDekor.name}${eastKante ? 'k' : ''}',
@@ -110,7 +115,10 @@ class DoorInfo {
   /// Bauweise der Seite zum Raum hin (Sturz).
   final WandStil stil;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete});
+  /// Schnee auf dem Sturz (Tür in einer verschneiten Hofmauer).
+  final bool schnee;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -138,6 +146,7 @@ class WallPainter {
           fenster: w.window && w.eastFloor, hoch: w.tall);
     }
     _krone(c, w, x, y, h);
+    if (w.schnee && w.tall) _schneehaube(c, w, x, y, h);
     // Lichtkante an der Ecke zwischen beiden Seiten.
     if (w.south && w.east) {
       c.drawLine(
@@ -174,6 +183,61 @@ class WallPainter {
       final g = [Iso.toScreen(x + 0.2, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.58, h), Iso.toScreen(x + 0.2, y + 0.58, h)];
       c.drawPath(Path()..addPolygon(g, true), Paint()..color = withAlpha(mix(pal.glass, _white, 0.3), 0.8));
     }
+  }
+
+  /// Schnee auf der Mauerkrone: eine weiche Decke, die über die Kante zum Hof
+  /// hängt. An den Kachelgrenzen gleich dick, damit die Decke durchläuft.
+  void _schneehaube(Canvas c, WallInfo w, double x, double y, double h) {
+    const weiss = Color(0xFFDDE6F2), schatten = Color(0xFF8FA3C2);
+    final nr = (w.x * 3 + w.y * 5) % 4;
+    final sued = w.south && w.southKante && w.southStil == WandStil.mauer;
+    final ost = w.east && w.eastKante && w.eastStil == WandStil.mauer;
+    const e = 0.01, hinten = 0.34;
+    Offset p(double u, double v) => Iso.toScreen(x + u, y + v, h + 0.02);
+    // Decke auf der Krone: vorn hell, nach hinten verweht. Die Farbe hängt nur
+    // vom Abstand zur Kante ab, darum sieht man keine Kachelfugen.
+    void decke(List<Offset> f, Offset von, Offset bis) => c.drawPath(
+          Path()..addPolygon(f, true),
+          Paint()..shader = Gradient.linear(von, bis, [withAlpha(schatten, 0), withAlpha(mix(weiss, schatten, 0.35), 0.8), withAlpha(weiss, 0.95)], const [0, 0.3, 1]),
+        );
+    // Quer zur Kante zeigt der Verlauf im Bild senkrecht zu ihr.
+    Offset lot(Offset a, Offset b, Offset q) {
+      final d = b - a;
+      return a + d * (((q - a).dx * d.dx + (q - a).dy * d.dy) / d.distanceSquared);
+    }
+
+    if (sued || !ost) {
+      final v0 = sued ? hinten - 0.2 : 0.55;
+      final von = p(0.5, v0);
+      decke([p(-e, v0), p(1 + e, v0), p(1 + e, 1 + e), p(-e, 1 + e)], von, von + (von - lot(p(0, 1), p(1, 1), von)) * -1);
+    }
+    if (ost) {
+      const u0 = hinten - 0.2;
+      final von = p(u0, 0.5);
+      decke([p(u0, -e), p(1 + e, -e), p(1 + e, 1 + e), p(u0, 1 + e)], von, von + (von - lot(p(1, 0), p(1, 1), von)) * -1);
+    }
+    for (var i = 0; i < 4; i++) {
+      final quer = 0.5 + 0.4 * _streu(i + 5, nr), laengs = 0.1 + 0.8 * _streu(i, nr);
+      final m = ost && !sued ? p(quer, laengs) : p(laengs, quer);
+      c.drawOval(Rect.fromCenter(center: m, width: 6 + 7 * _streu(i + 9, nr), height: 2.6), Paint()..color = withAlpha(_white, 0.28));
+    }
+    // Überhang: Wellen, am Rand der Kachel immer gleich tief.
+    void hang(Offset fuss, Offset laengs, double dunkel) => _ebene(c, fuss, laengs, () {
+          final rand = Path()..moveTo(-_ueber, h + 0.03);
+          rand.lineTo(-_ueber, h - 0.05);
+          const n = 3;
+          for (var i = 0; i < n; i++) {
+            final tief = 0.05 + 0.13 * _streu(i + 2, nr * 3 + 1);
+            rand.quadraticBezierTo((i + 0.5) / n, h - 0.05 - tief, i == n - 1 ? 1 + _ueber : (i + 1) / n, h - 0.05);
+          }
+          rand
+            ..lineTo(1 + _ueber, h + 0.03)
+            ..close();
+          c.drawPath(rand.shift(const Offset(0.01, -0.025)), Paint()..color = withAlpha(_black, 0.25));
+          c.drawPath(rand, Paint()..shader = Gradient.linear(Offset(0, h + 0.03), Offset(0, h - 0.12), [shade(weiss, 0.3 - dunkel), shade(schatten, 0.1 - dunkel)]));
+        });
+    if (sued) hang(Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), 0);
+    if (ost) hang(Iso.toScreen(x + 1, y + 1), const Offset(Iso.halfW, -Iso.halfH), 0.18);
   }
 
   /// Zeichnet in der Ebene einer Wandseite: (u, z), z nach oben.
@@ -631,7 +695,182 @@ class WallPainter {
         _gepaecknetz(c, d);
       case WandDekor.uhr:
         _wanduhr(c, d);
+      case WandDekor.schild:
+        _wappenschild(c, d, lauf);
+      case WandDekor.geweih:
+        _geweih(c, d);
+      case WandDekor.leuchter:
+        _eisenleuchter(c, d);
+      case WandDekor.schlitz:
+        _lichtschlitz(c, d);
+      case WandDekor.kranz:
+        _tannenkranz(c, d);
     }
+  }
+
+  /// Bemalter Holzschild mit Eisenrand, geviert in den Farben des Hauses.
+  void _wappenschild(Canvas c, Color Function(Color) d, int lauf) {
+    final a = d(lauf.isEven ? const Color(0xFF7C2A33) : const Color(0xFF2C4A66)), b = d(const Color(0xFFD9CDB0));
+    final eisen = d(const Color(0xFF8E949C));
+    final form = Path()
+      ..moveTo(0.29, 1.3)
+      ..quadraticBezierTo(0.4, 1.26, 0.5, 1.33)
+      ..quadraticBezierTo(0.6, 1.26, 0.71, 1.3)
+      ..lineTo(0.71, 1.04)
+      ..quadraticBezierTo(0.69, 0.8, 0.5, 0.68)
+      ..quadraticBezierTo(0.31, 0.8, 0.29, 1.04)
+      ..close();
+    c.drawPath(form.shift(const Offset(0.035, -0.04)), Paint()..color = withAlpha(_black, 0.42));
+    c.save();
+    c.clipPath(form);
+    c.drawRect(_r(0.2, 0.5, 1.02, 1.4), Paint()..color = a);
+    c.drawRect(_r(0.5, 0.8, 1.02, 1.4), Paint()..color = b);
+    c.drawRect(_r(0.2, 0.5, 0.6, 1.02), Paint()..color = b);
+    c.drawRect(_r(0.5, 0.8, 0.6, 1.02), Paint()..color = a);
+    // Tanne und Stern, je einmal auf Hell und Dunkel.
+    void tanne(double u, double z, Color f) => c.drawPath(
+          Path()..addPolygon([Offset(u, z + 0.13), Offset(u + 0.055, z + 0.03), Offset(u + 0.03, z + 0.03), Offset(u + 0.07, z - 0.06), Offset(u - 0.07, z - 0.06), Offset(u - 0.03, z + 0.03), Offset(u - 0.055, z + 0.03)], true),
+          Paint()..color = f,
+        );
+    tanne(0.6, 1.13, a);
+    tanne(0.41, 0.9, a);
+    for (final (u, z) in const [(0.4, 1.15), (0.58, 0.9)]) {
+      final stern = Path();
+      for (var i = 0; i < 10; i++) {
+        final w = i * math.pi / 5 + math.pi / 2, r = i.isEven ? 0.058 : 0.024;
+        final p = Offset(u + math.cos(w) * r, z + math.sin(w) * r);
+        i == 0 ? stern.moveTo(p.dx, p.dy) : stern.lineTo(p.dx, p.dy);
+      }
+      c.drawPath(stern..close(), Paint()..color = d(const Color(0xFFD9B45A)));
+    }
+    c.drawPath(Path()..addPolygon(const [Offset(0.2, 1.4), Offset(0.52, 1.4), Offset(0.36, 0.6), Offset(0.2, 0.6)], true), Paint()..color = withAlpha(_white, 0.1));
+    c.restore();
+    c.drawPath(form, Paint()
+      ..color = eisen
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.028);
+    for (final o in const [Offset(0.33, 1.25), Offset(0.67, 1.25), Offset(0.5, 0.74)]) {
+      c.drawCircle(o, 0.015, Paint()..color = shade(eisen, 0.35));
+    }
+  }
+
+  /// Hirschgeweih auf einem Holzbrett.
+  void _geweih(Canvas c, Color Function(Color) d) {
+    final horn = d(const Color(0xFFD2BE97));
+    final brett = d(shade(pal.wood, 0.02));
+    final form = Path()
+      ..moveTo(0.42, 1.06)
+      ..lineTo(0.58, 1.06)
+      ..quadraticBezierTo(0.61, 0.88, 0.5, 0.79)
+      ..quadraticBezierTo(0.39, 0.88, 0.42, 1.06)
+      ..close();
+    final stange = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    void geweih(Offset v, Color f, double dicke) {
+      for (final s in const [-1.0, 1.0]) {
+        Offset o(double u, double z) => Offset(0.5 + s * u, z) + v;
+        final ast = Path()
+          ..moveTo(o(0.025, 0.97).dx, o(0.025, 0.97).dy)
+          ..quadraticBezierTo(o(0.2, 0.99).dx, o(0.2, 0.99).dy, o(0.23, 1.17).dx, o(0.23, 1.17).dy)
+          ..quadraticBezierTo(o(0.235, 1.28).dx, o(0.235, 1.28).dy, o(0.16, 1.38).dx, o(0.16, 1.38).dy);
+        c.drawPath(ast, stange
+          ..color = f
+          ..strokeWidth = dicke);
+        stange.strokeWidth = dicke * 0.75;
+        for (final (u0, z0, u1, z1) in const [(0.12, 0.99, 0.09, 1.13), (0.205, 1.07, 0.32, 1.17), (0.23, 1.2, 0.33, 1.33), (0.225, 1.26, 0.12, 1.29)]) {
+          c.drawLine(o(u0, z0), o(u1, z1), stange);
+        }
+      }
+    }
+
+    geweih(const Offset(0.03, -0.035), withAlpha(_black, 0.35), 0.034);
+    c.drawPath(form.shift(const Offset(0.02, -0.03)), Paint()..color = withAlpha(_black, 0.4));
+    c.drawPath(form, Paint()..shader = Gradient.linear(const Offset(0.4, 0), const Offset(0.6, 0), [shade(brett, 0.22), shade(brett, -0.15)]));
+    c.drawPath(form, Paint()
+      ..color = shade(brett, -0.45)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.014);
+    geweih(Offset.zero, horn, 0.034);
+    geweih(const Offset(-0.004, 0.006), withAlpha(shade(horn, 0.5), 0.6), 0.012);
+    c.drawOval(Rect.fromCenter(center: const Offset(0.5, 0.96), width: 0.085, height: 0.06), Paint()..color = shade(horn, -0.1));
+  }
+
+  /// Schmiedeeiserner Wandleuchter mit zwei elektrischen Kerzen (aus; das Licht
+  /// setzt allein die Szene).
+  void _eisenleuchter(Canvas c, Color Function(Color) d) {
+    final eisen = d(const Color(0xFF2B2C31));
+    final glanz = d(const Color(0xFF7D838C));
+    final s = Paint()
+      ..color = eisen
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 0.028;
+    c.drawPath(Path()..addPolygon(const [Offset(0.5, 1.16), Offset(0.55, 1.0), Offset(0.5, 0.78), Offset(0.45, 1.0)], true), Paint()..color = eisen);
+    for (final v in const [-1.0, 1.0]) {
+      final arm = Path()
+        ..moveTo(0.5, 0.9)
+        ..cubicTo(0.5 + v * 0.05, 0.76, 0.5 + v * 0.2, 0.8, 0.5 + v * 0.18, 0.98);
+      c.drawPath(arm.shift(const Offset(0.02, -0.03)), s..color = withAlpha(_black, 0.3));
+      c.drawPath(arm, s..color = eisen);
+      final u = 0.5 + v * 0.18;
+      c.drawRect(_r(u - 0.055, u + 0.055, 0.975, 1.0), Paint()..color = glanz);
+      c.drawRect(_r(u - 0.026, u + 0.026, 1.0, 1.15), Paint()..shader = Gradient.linear(Offset(u - 0.026, 0), Offset(u + 0.026, 0), [d(const Color(0xFFF4EBD2)), d(const Color(0xFFB9AC8C))]));
+      c.drawOval(Rect.fromCenter(center: Offset(u, 1.18), width: 0.036, height: 0.07), Paint()..color = d(const Color(0xFFFFE3A6)));
+    }
+    c.drawCircle(const Offset(0.5, 1.04), 0.018, Paint()..color = glanz);
+  }
+
+  /// Schmaler Lichtschlitz in der dicken Mauer, vergittert, dahinter die Nacht.
+  void _lichtschlitz(Canvas c, Color Function(Color) d) {
+    final s = d(_naturstein);
+    Path form(double r, double u) => Path()
+      ..moveTo(0.5 - r, u)
+      ..lineTo(0.5 - r, 1.24)
+      ..arcToPoint(Offset(0.5 + r, 1.24), radius: Radius.circular(r), clockwise: false)
+      ..lineTo(0.5 + r, u)
+      ..close();
+    c.drawPath(form(0.17, 0.72), Paint()..color = shade(s, 0.16));
+    c.drawPath(form(0.125, 0.77), Paint()..shader = Gradient.linear(const Offset(0.375, 0), const Offset(0.625, 0), [shade(s, -0.6), shade(s, -0.2)]));
+    c.drawPath(form(0.065, 0.83), Paint()..shader = Gradient.linear(const Offset(0, 1.3), const Offset(0, 0.83), [d(const Color(0xFF7088B4)), d(const Color(0xFF2B3A5C))]));
+    final gitter = Paint()
+      ..color = d(const Color(0xFF1C1D22))
+      ..strokeWidth = 0.018;
+    c.drawLine(const Offset(0.5, 0.83), const Offset(0.5, 1.3), gitter);
+    for (final z in const [0.94, 1.07, 1.2]) {
+      c.drawLine(Offset(0.435, z), Offset(0.565, z), gitter);
+    }
+    c.drawRect(_r(0.3, 0.7, 0.69, 0.735), Paint()..color = shade(s, 0.28));
+  }
+
+  /// Tannenkranz mit roter Schleife.
+  void _tannenkranz(Canvas c, Color Function(Color) d) {
+    const m = Offset(0.5, 1.06);
+    final gruen = d(const Color(0xFF35583A));
+    c.drawCircle(m.translate(0.03, -0.035), 0.17, Paint()
+      ..color = withAlpha(_black, 0.35)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.11);
+    final zweig = Paint()
+      ..strokeWidth = 0.02
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 54; i++) {
+      final w = i * math.pi * 2 / 54, r = 0.13 + 0.08 * _streu(i, 3);
+      final p = m + Offset(math.cos(w), math.sin(w)) * r;
+      final w2 = w + 0.9 + 0.7 * _streu(i, 8);
+      c.drawLine(p, p + Offset(math.cos(w2), math.sin(w2)) * 0.075, zweig..color = shade(gruen, (_streu(i, 5) - 0.4) * 0.6));
+    }
+    for (var i = 0; i < 7; i++) {
+      final w = i * math.pi * 2 / 7 + 0.3;
+      c.drawCircle(m + Offset(math.cos(w), math.sin(w)) * 0.17, 0.017, Paint()..color = d(const Color(0xFFB5322F)));
+    }
+    final band = Paint()..color = d(const Color(0xFFA5282C));
+    c.drawPath(Path()..addPolygon(const [Offset(0.5, 0.9), Offset(0.42, 0.95), Offset(0.42, 0.85)], true), band);
+    c.drawPath(Path()..addPolygon(const [Offset(0.5, 0.9), Offset(0.58, 0.95), Offset(0.58, 0.85)], true), band);
+    c.drawPath(Path()..addPolygon(const [Offset(0.49, 0.9), Offset(0.44, 0.75), Offset(0.48, 0.77)], true), band);
+    c.drawPath(Path()..addPolygon(const [Offset(0.51, 0.9), Offset(0.56, 0.75), Offset(0.52, 0.77)], true), band);
+    c.drawCircle(const Offset(0.5, 0.9), 0.022, Paint()..color = d(const Color(0xFFC94443)));
   }
 
   /// Landschaft oder Ahnenbild im Goldrahmen.
@@ -919,7 +1158,9 @@ class WallPainter {
       final fx = d.x.toDouble(), fy = d.y.toDouble();
       _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop);
       _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop);
-      _krone(c, WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false), fx, fy, kWallTall);
+      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil);
+      _krone(c, sturz, fx, fy, kWallTall);
+      if (d.schnee) _schneehaube(c, sturz, fx, fy, kWallTall);
       final trim = mix(pal.trim, pal.darkWood, 0.5);
       if (d.alongX) {
         pen.worldBox(0, 0.9, 0.08, 1.0, 0, kDoorTop, trim, top: shade(trim, 0.1));

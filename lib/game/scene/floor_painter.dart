@@ -30,7 +30,10 @@ class FloorPainter {
   /// der Wüste Kies draußen Sand.
   final String kulisse;
 
-  FloorPainter(this.pal, {this.kulisse = ''});
+  /// Wetter der Akte (`theme.weather`): Bei Schnee liegt draußen Raureif.
+  final String wetter;
+
+  FloorPainter(this.pal, {this.kulisse = '', this.wetter = ''});
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -121,8 +124,35 @@ class FloorPainter {
       default:
         _planks(c, g, base, alt, rng);
     }
+    if (wetter == 'snow' && g.outdoor && g.style != 'snow') _raureif(c, g, isWall, rng);
     _ambientOcclusion(c, g, isWall, props);
     c.restore();
+  }
+
+  /// Raureif auf Pflaster und Dielen: weiße Schleier, Schnee an den Mauern und
+  /// in den Ecken, in der Mitte freigetreten.
+  void _raureif(Canvas c, FloorGroup g, bool Function(int, int) isWall, Rng rng) {
+    const reif = Color(0xFFDCE7F5);
+    final korn = Paint();
+    for (final t in g.tiles) {
+      final x = t.x.toDouble(), y = t.y.toDouble();
+      Offset ort() => Offset(x + rng.nextDouble(), y + rng.nextDouble());
+      if (rng.chance(0.85)) weicherFleck(c, ort(), 0.45 + rng.nextDouble() * 0.75, 0.2 + rng.nextDouble() * 0.3, -0.6 + rng.nextDouble() * 0.5, reif, 0.16 + rng.nextDouble() * 0.26);
+      for (var i = 0; i < 10; i++) {
+        korn.color = withAlpha(_white, 0.2 + rng.nextDouble() * 0.4);
+        c.drawCircle(ort(), 0.006 + rng.nextDouble() * 0.009, korn);
+      }
+      // Angewehter Schnee entlang der Mauern, hinten dicker als vorn.
+      for (final (dx, dy, dick) in const [(0, -1, 1.0), (-1, 0, 1.0), (0, 1, 0.7), (1, 0, 0.7)]) {
+        if (!isWall(t.x + dx, t.y + dy)) continue;
+        for (var i = 0; i < 3; i++) {
+          final s = (i + rng.nextDouble()) / 3, tief = (0.14 + rng.nextDouble() * 0.2) * dick;
+          final m = dx == 0 ? Offset(x + s, dy < 0 ? y : y + 1) : Offset(dx < 0 ? x : x + 1, y + s);
+          final l = 0.3 + rng.nextDouble() * 0.25;
+          weicherFleck(c, m, dx == 0 ? l : tief, dx == 0 ? tief : l, 0, const Color(0xFFE9F0FA), 0.85);
+        }
+      }
+    }
   }
 
   // --- Stile ---------------------------------------------------------------
@@ -675,7 +705,7 @@ class FloorPainter {
   /// Teppich über [feld] (ganze Kacheln): einzeln eine Brücke, in Reihe ein
   /// durchgehender Läufer mit Medaillons.
   void teppich(Canvas c, Rect feld) {
-    final col = mix(pal.danger, const Color(0xFF3A1420), 0.35);
+    final col = mix(pal.danger, const Color(0xFF5A1E26), 0.55);
     final laengs = feld.width >= feld.height;
     final schmal = math.min(feld.width, feld.height) <= 1;
     final lang = math.max(feld.width, feld.height) > 1;

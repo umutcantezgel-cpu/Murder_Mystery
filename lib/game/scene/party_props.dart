@@ -256,36 +256,128 @@ class PartyProps {
   }
 
   void _kaminKalt(IsoPen pen) {
-    final stein = mix(pal.wall, const Color(0xFF6B5E55), 0.55);
-    pen.box(0.0, 0.04, 1.0, 0.55, 0, 1.0, stein);
+    final stein = mix(mix(pal.wall, const Color(0xFF8B8073), 0.6), _white, 0.06);
+    final rng = Rng(pen.ox.toInt() * 37 + pen.oy.toInt() * 11 + 3);
+    // Zwei Wangen, dazwischen die Feuerstelle.
+    pen.box(0.0, 0.04, 1.0, 0.55, 0, 0.8, stein);
+    pen.quader(0, 0.04, 1, 0.55, 0, 0.78, stein, rng, lage: 0.155, stein: 0.3);
+    pen.box(-0.06, 0.5, 1.06, 0.84, 0, 0.045, shade(stein, -0.1), edge: withAlpha(_white, 0.12));
     pen.onFront(0.55, () {
       final c = pen.c;
+      Path bogen(double r, double z) => Path()
+        ..moveTo(0.5 - r, 0.045)
+        ..lineTo(0.5 - r, z)
+        ..quadraticBezierTo(0.5 - r * 0.72, z + 0.15, 0.5, z + 0.17)
+        ..quadraticBezierTo(0.5 + r * 0.72, z + 0.15, 0.5 + r, z)
+        ..lineTo(0.5 + r, 0.045)
+        ..close();
+      c.drawPath(bogen(0.37, 0.43), Paint()..color = shade(stein, 0.12));
+      // Fugen der Bogensteine
       final fuge = Paint()
-        ..color = withAlpha(shade(stein, -0.4), 0.5)
-        ..strokeWidth = 0.008;
-      for (var z = 0.12; z < 0.95; z += 0.12) {
-        c.drawLine(Offset(0, z), Offset(1, z), fuge);
+        ..color = withAlpha(shade(stein, -0.6), 0.6)
+        ..strokeWidth = 0.012;
+      for (final z in const [0.15, 0.26, 0.37]) {
+        c.drawLine(Offset(0.13, z), Offset(0.21, z), fuge);
+        c.drawLine(Offset(0.79, z), Offset(0.87, z), fuge);
       }
-      final bogen = Path()
-        ..moveTo(0.2, 0)
-        ..lineTo(0.2, 0.44)
-        ..quadraticBezierTo(0.5, 0.66, 0.8, 0.44)
-        ..lineTo(0.8, 0)
-        ..close();
-      c.drawPath(bogen, Paint()..color = shade(stein, -0.3));
-      final innen = Path()
-        ..moveTo(0.25, 0)
-        ..lineTo(0.25, 0.42)
-        ..quadraticBezierTo(0.5, 0.6, 0.75, 0.42)
-        ..lineTo(0.75, 0)
-        ..close();
-      c.drawPath(innen, Paint()..color = const Color(0xFF141210));
-      // Kalte Asche und angekohlte Scheite: seit dem Qualm um 23:30 aus.
-      c.drawRect(const Rect.fromLTRB(0.27, 0.0, 0.73, 0.05), Paint()..color = const Color(0xFF5E5A55));
-      final scheit = Paint()..color = const Color(0xFF231A14);
-      c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(0.32, 0.04, 0.68, 0.09), const Radius.circular(0.03)), scheit);
+      for (final (a0, b0, a1, b1) in const [(0.21, 0.53, 0.25, 0.47), (0.34, 0.6, 0.36, 0.53), (0.66, 0.6, 0.64, 0.53), (0.79, 0.53, 0.75, 0.47)]) {
+        c.drawLine(Offset(a0, b0), Offset(a1, b1), fuge);
+      }
+      c.drawPath(Path()..addPolygon(const [Offset(0.44, 0.64), Offset(0.56, 0.64), Offset(0.54, 0.52), Offset(0.46, 0.52)], true), Paint()..color = shade(stein, 0.26));
+      final loch = bogen(0.29, 0.4);
+      c.save();
+      c.clipPath(loch);
+      c.drawRect(const Rect.fromLTRB(0, 0, 1, 1), Paint()..color = const Color(0xFF0F0C0B));
+      // Verrußte Rückwand, auf der noch Steine zu ahnen sind.
+      final hinten = Paint()
+        ..color = const Color(0xFF231D1A)
+        ..strokeWidth = 0.012;
+      for (var i = 0; i < 4; i++) {
+        c.drawLine(Offset(0.2, 0.2 + i * 0.09), Offset(0.8, 0.2 + i * 0.09), hinten);
+        for (var u = 0.26 + (i.isOdd ? 0.08 : 0.0); u < 0.8; u += 0.16) {
+          c.drawLine(Offset(u, 0.2 + i * 0.09), Offset(u, 0.29 + i * 0.09), hinten);
+        }
+      }
+      // Kalte Asche und angekohlte Scheite: seit dem Qualm aus.
+      c.drawOval(const Rect.fromLTRB(0.2, -0.04, 0.8, 0.13), Paint()..color = const Color(0xFF55504B));
+      c.drawOval(const Rect.fromLTRB(0.3, 0.0, 0.66, 0.11), Paint()..color = const Color(0xFF77716A));
+      void scheit(Offset a, Offset b) {
+        for (final (f, w) in const [(Color(0xFF0B0807), 0.066), (Color(0xFF2E211A), 0.046)]) {
+          c.drawLine(a, b, Paint()
+            ..color = f
+            ..strokeWidth = w
+            ..strokeCap = StrokeCap.round);
+        }
+        c.drawCircle(b, 0.02, Paint()..color = const Color(0xFF6B5442));
+      }
+
+      scheit(const Offset(0.68, 0.1), const Offset(0.31, 0.1));
+      scheit(const Offset(0.35, 0.15), const Offset(0.67, 0.17));
+      c.restore();
+      final bock = Paint()
+        ..color = const Color(0xFF17181B)
+        ..strokeWidth = 0.024;
+      for (final u in const [0.27, 0.73]) {
+        c.drawLine(Offset(u, 0.045), Offset(u, 0.25), bock);
+        c.drawCircle(Offset(u, 0.26), 0.022, Paint()..color = const Color(0xFFB08D45));
+      }
+      // Ruß über der Öffnung
+      weicherFleck(c, const Offset(0.5, 0.64), 0.3, 0.12, 0, const Color(0xFF000000), 0.4);
     });
-    pen.box(-0.03, 0.0, 1.03, 0.62, 0.98, 1.08, shade(stein, 0.18), edge: withAlpha(_white, 0.15));
+    // Eichenbalken als Sims auf zwei Kragsteinen, darüber der schräge Rauchfang.
+    for (final u in const [0.04, 0.84]) {
+      pen.box(u, 0.5, u + 0.12, 0.64, 0.66, 0.8, shade(stein, 0.1));
+    }
+    final eiche = shade(pal.wood, -0.06);
+    pen.box(-0.05, 0.02, 1.05, 0.68, 0.8, 0.9, eiche, edge: withAlpha(_white, 0.14));
+    pen.onFront(0.68, () {
+      final m = Paint()
+        ..color = withAlpha(shade(eiche, -0.5), 0.5)
+        ..strokeWidth = 0.008;
+      pen.c.drawLine(const Offset(-0.03, 0.83), const Offset(0.6, 0.835), m);
+      pen.c.drawLine(const Offset(0.3, 0.865), const Offset(1.03, 0.86), m);
+    });
+    _rauchfang(pen, stein);
+    // Auf dem Sims: Zinnkrug und elektrische Kerze.
+    pen.cylinder(0.1, 0.6, 0.045, 0.9, 1.02, const Color(0xFF8E949C), rTop: 0.036);
+    pen.cylinder(0.9, 0.6, 0.026, 0.9, 1.05, const Color(0xFFEDE3C8));
+    pen.sphere(0.9, 0.6, 1.075, 0.018, const Color(0xFFFFE3A6));
+  }
+
+  /// Verputzter Rauchfang, der sich zur Decke hin verjüngt, mit Wappenstein.
+  void _rauchfang(IsoPen pen, Color stein) {
+    const z0 = 0.9, z1 = 1.48;
+    final putz = shade(stein, 0.1);
+    // Vorderseite und rechte Seite als schräge Flächen.
+    final v0 = 0.54, v1 = 0.36, a0 = 0.05, a1 = 0.2;
+    final vorn = [pen.p(a0, v0, z0), pen.p(1 - a0, v0, z0), pen.p(1 - a1, v1, z1), pen.p(a1, v1, z1)];
+    final seite = pen.east
+        ? [pen.p(a0, v0, z0), pen.p(a0, 0.04, z0), pen.p(a1, 0.04, z1), pen.p(a1, v1, z1)]
+        : [pen.p(1 - a0, v0, z0), pen.p(1 - a0, 0.04, z0), pen.p(1 - a1, 0.04, z1), pen.p(1 - a1, v1, z1)];
+    final c = pen.c;
+    void flaeche(List<Offset> f, double hell) => c.drawPath(
+          Path()..addPolygon(f, true),
+          Paint()..shader = Gradient.linear(f[3], f[0], [shade(putz, hell + 0.08), shade(putz, hell - 0.12)]),
+        );
+    flaeche(seite, pen.east ? 0.06 : -0.24);
+    flaeche(vorn, pen.east ? -0.22 : 0.06);
+    final oben = Path()..addPolygon([pen.p(a1, 0.04, z1), pen.p(1 - a1, 0.04, z1), pen.p(1 - a1, v1, z1), pen.p(a1, v1, z1)], true);
+    c.drawPath(oben, Paint()..color = shade(putz, 0.24));
+    c.drawLine(vorn[0], vorn[3], pen.stroke(withAlpha(_white, 0.16), 0.9));
+    c.drawLine(vorn[1], vorn[2], pen.stroke(withAlpha(_white, 0.12), 0.9));
+    // Wappenstein in der Mitte der Schräge.
+    Offset q(double u, double t) => Offset.lerp(Offset.lerp(vorn[0], vorn[1], u), Offset.lerp(vorn[3], vorn[2], u), t)!;
+    Path schild(double g) => Path()
+      ..moveTo(q(0.5 - 0.13 * g, 0.5 + 0.24 * g).dx, q(0.5 - 0.13 * g, 0.5 + 0.24 * g).dy)
+      ..lineTo(q(0.5 + 0.13 * g, 0.5 + 0.24 * g).dx, q(0.5 + 0.13 * g, 0.5 + 0.24 * g).dy)
+      ..lineTo(q(0.5 + 0.13 * g, 0.5 - 0.04 * g).dx, q(0.5 + 0.13 * g, 0.5 - 0.04 * g).dy)
+      ..lineTo(q(0.5, 0.5 - 0.27 * g).dx, q(0.5, 0.5 - 0.27 * g).dy)
+      ..lineTo(q(0.5 - 0.13 * g, 0.5 - 0.04 * g).dx, q(0.5 - 0.13 * g, 0.5 - 0.04 * g).dy)
+      ..close();
+    c.drawPath(schild(1.25), Paint()..color = shade(putz, -0.3));
+    c.drawPath(schild(1.05), Paint()..color = shade(putz, 0.2));
+    c.drawLine(q(0.4, 0.42), q(0.5, 0.6), pen.stroke(shade(putz, -0.35), 1.4));
+    c.drawLine(q(0.5, 0.6), q(0.6, 0.42), pen.stroke(shade(putz, -0.35), 1.4));
   }
 
   /// Steinerne Wendeltreppe: Keilstufen um eine Spindel, außen ein Geländer.

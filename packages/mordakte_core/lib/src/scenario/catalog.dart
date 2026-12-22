@@ -73,7 +73,7 @@ const propCatalog = <String, PropSpec>{
   'party_anrichte': PropSpec(true, 0.6),
   'party_teekocher': PropSpec(true, 1.05),
   'party_kaffee': PropSpec(true, 0.97),
-  'party_kamin': PropSpec(true, 1.2),
+  'party_kamin': PropSpec(true, 1.5),
   'party_wendeltreppe': PropSpec(true, 1.8),
   'party_ruestung': PropSpec(true, 1.7),
   'party_jackenstaender': PropSpec(true, 1.6),
