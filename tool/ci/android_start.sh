@@ -14,6 +14,10 @@ for _ in $(seq 90); do
   sleep 2
 done
 adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+# Der Emulator zeichnet ohne Grafikkarte. In voller Auflösung ist er so ausgelastet, dass adb die Verbindung verliert.
+adb shell wm size 720x1600
+adb shell wm density 280
 adb shell settings put secure show_ime_with_hard_keyboard 0
 adb install -r "$apk"
 adb logcat -c
@@ -30,8 +34,18 @@ pruefen() {
   fi
 }
 bild() {
-  adb exec-out screencap -p >"$ziel/$1.png"
-  pruefen "$1"
+  for versuch in 1 2 3 4; do
+    timeout 60 adb wait-for-device || true
+    if timeout 60 adb exec-out screencap -p >"$ziel/$1.png" && [ -s "$ziel/$1.png" ]; then
+      pruefen "$1"
+      return
+    fi
+    echo "Bild $1: Versuch $versuch ohne Ergebnis."
+    sleep 5
+  done
+  echo "Kein Bild zu „$1“." >&2
+  adb devices >&2
+  exit 1
 }
 # Lage in Promille der Bildschirmgröße, damit es auf jedem Gerät passt.
 tippen() { adb shell input tap $((breite * $1 / 1000)) $((hoehe * $2 / 1000)); }
@@ -49,7 +63,7 @@ bild 3-eingabe
 adb shell input keyevent 66
 sleep 4
 bild 4-detektei
-tippen 500 661
+tippen 500 688
 sleep 12
 bild 5-abend
 adb shell input keyevent 4
