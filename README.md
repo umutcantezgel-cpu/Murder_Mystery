@@ -118,8 +118,8 @@ Tisch) und bei Funden beim Erkunden.
 | **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | – |
 | **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | – |
 | **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | – |
-| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | Einstimmung, Steckbriefe |
-| **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | Einstimmung, Steckbriefe |
+| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
+| **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 
 Die Einstimmung gibt es im Schlosskeller, in Sendeschluss 1961 und in Mord im Abendfrieden, Erzählerakte und
 „Dein Moment“ nur im Schlosskeller (Fähigkeiten `einstimmung`, `erzaehlerakte`, `einfluss` in

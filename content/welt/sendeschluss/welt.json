@@ -6,5 +6,6 @@
     "innenhof"
   ],
   "wetter": "rain",
-  "kulisse": "garten"
+  "kulisse": "garten",
+  "geruechte": "geruechte.json"
 }

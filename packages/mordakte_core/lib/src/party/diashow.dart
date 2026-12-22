@@ -92,16 +92,20 @@ class Dia {
 
 /// Die Diashow einer Akte, unveränderlich.
 class Diashow {
-  Diashow._(this.akte, this.dias);
+  Diashow._(this.akte, this.dias, {this.trocken = false});
 
   final String akte;
+
+  /// Alle Bilder ohne das Wetter der Akte: Der Abend beginnt trocken, Regen und
+  /// Gewitter kommen erst danach.
+  final bool trocken;
   final List<Dia> dias;
 
-  /// Liest `{"format": "diashow/1", "akte": …, "dias": […]}`. Unbekannte
+  /// Liest `{"format": "diashow/1", "akte": …, "trocken": …, "dias": […]}`. Unbekannte
   /// Felder sind ein Fehler: Ein Dia trägt nie einen Text.
   factory Diashow.ausJson(Map<String, Object?> j) {
     if (j['format'] != diashowFormat) throw FormatException('Diashow: Format ${j['format']} statt $diashowFormat');
-    _nur(j, const {'format', 'akte', 'hinweis', 'dias'}, 'Diashow');
+    _nur(j, const {'format', 'akte', 'hinweis', 'trocken', 'dias'}, 'Diashow');
     final dias = <Dia>[];
     for (final (i, e) in (j['dias'] as List).indexed) {
       final m = (e as Map).cast<String, Object?>();
@@ -121,7 +125,7 @@ class Diashow {
         stimmung: _enum(DiaStimmung.values, m['stimmung'] ?? 'feier', 'stimmung'),
       ));
     }
-    return Diashow._(j['akte'] as String, List.unmodifiable(dias));
+    return Diashow._(j['akte'] as String, List.unmodifiable(dias), trocken: j['trocken'] as bool? ?? false);
   }
 
   /// Nummer des Bildes (ab 0) zum Erzähler-Baustein [kennung], sonst `null`.

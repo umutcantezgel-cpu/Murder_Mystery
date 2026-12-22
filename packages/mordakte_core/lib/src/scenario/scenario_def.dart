@@ -50,6 +50,37 @@ class ScenarioDef {
     required this.endings,
   });
 
+  /// Dieselbe Welt ohne Niederschlag und Blitz (Bilder von vor dem Unwetter).
+  ScenarioDef ohneWetter() => ScenarioDef(
+        id: id,
+        title: title,
+        tagline: tagline,
+        synopsis: synopsis,
+        difficulty: difficulty,
+        minutes: minutes,
+        theme: ThemeDef(
+          palette: theme.palette,
+          weather: 'none',
+          lightning: false,
+          backdrop: theme.backdrop,
+          dayAmbient: theme.dayAmbient,
+          nightAmbient: theme.nightAmbient,
+        ),
+        map: map,
+        hotspots: hotspots,
+        items: items,
+        victim: victim,
+        traits: traits,
+        suspects: suspects,
+        motives: motives,
+        weapons: weapons,
+        story: story,
+        clues: clues,
+        combos: combos,
+        chapters: chapters,
+        endings: endings,
+      );
+
   late final Map<String, HotspotDef> hotspotById = {for (final h in hotspots) h.id: h};
   late final Map<String, SuspectDef> suspectById = {for (final s in suspects) s.id: s};
   late final Map<String, ClueDef> clueById = {for (final c in clues) c.id: c};

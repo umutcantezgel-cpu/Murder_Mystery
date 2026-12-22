@@ -275,11 +275,17 @@ void main() {
       }
     });
 
-    test('nur der Schlosskeller hat Gerüchte, und welt.json nennt sie', () {
+    test('nur Akten mit Klassen haben Gerüchte, und welt.json nennt sie', () {
+      final akten = leseJson('$repoWurzel/content/party/akten.json')['akten'] as List;
+      final mitKlassen = {
+        for (final a in akten.cast<Map>())
+          if ((a['faehigkeiten'] as List? ?? const []).contains('klassen')) a['id'] as String,
+      };
+      expect(mitKlassen, {'schlosskeller', 'sendeschluss', 'abendfrieden'});
       for (final d in Directory('$repoWurzel/content/welt').listSync().whereType<Directory>()) {
         final akte = d.uri.pathSegments.where((s) => s.isNotEmpty).last;
-        expect(File('${d.path}/geruechte.json').existsSync(), akte == 'schlosskeller', reason: akte);
-        expect(leseJson('${d.path}/welt.json')['geruechte'], akte == 'schlosskeller' ? 'geruechte.json' : isNull, reason: akte);
+        expect(File('${d.path}/geruechte.json').existsSync(), mitKlassen.contains(akte), reason: akte);
+        expect(leseJson('${d.path}/welt.json')['geruechte'], mitKlassen.contains(akte) ? 'geruechte.json' : isNull, reason: akte);
       }
     });
 

@@ -101,6 +101,9 @@
     "akte": {
       "$ref": "#/$defs/id"
     },
+    "trocken": {
+      "type": "boolean"
+    },
     "dias": {
       "type": "array",
       "minItems": 3,

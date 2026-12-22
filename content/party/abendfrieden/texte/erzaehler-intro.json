@@ -5,15 +5,19 @@
   "eintraege": [
     {
       "id": "intro.start",
-      "text": "Die heißeste Nacht des Jahres. In der Kleingartenanlage Abendfrieden hängen bunte Lampions, und auf der Festwiese stehen neun Zucchinikuchen. Punkt zehn beginnt die Ruheprobe. So steht es in der Gartenordnung, Paragraf sieben. Zehn Minuten lang bleibt jeder auf seinem Platz, und niemand macht einen Laut. Ein Messgerät schreibt mit. Danach läutet der Vorsitzende Siegfried Halm die Glocke, und das Fest geht weiter. Nur läutet heute keine Glocke. Vier Minuten lang traut sich niemand, etwas zu sagen. Dann klopft jemand am Gewächshaus. Halm sitzt in seinem Korbsessel, zwischen lauter Tomaten mit Namensschildern. Er ist tot. Und noch jemand fehlt: Kasimir, sein liebster Gartenzwerg. Dann bricht das Gewitter los und flutet die Unterführung. Vor dem Morgen kommt niemand herein und niemand hinaus. Jemand hat in der stillsten Viertelstunde des Jahres einen Mord begangen. Und fast niemand hat etwas gehört."
+      "text": "Die heißeste Nacht des Jahres. In der Kleingartenanlage Abendfrieden hängen bunte Lampions, und auf der Festwiese stehen neun Zucchinikuchen. Punkt zehn beginnt die Ruheprobe. So steht es in der Gartenordnung, Paragraf sieben. Zehn Minuten lang bleibt jeder auf seinem Platz, und niemand macht einen Laut. Danach läutet der Vorsitzende die Glocke, und das Fest geht weiter."
+    },
+    {
+      "id": "intro.glocke",
+      "text": "Nur läutet heute keine Glocke. Dann klopft jemand am Gewächshaus. Siegfried Halm sitzt im Korbsessel, zwischen lauter Tomaten mit Namensschildern. Er ist tot. Und Kasimir fehlt, sein liebster Gartenzwerg. Dann flutet ein Gewitter die Unterführung. Bis zum Morgen kommt niemand herein und niemand hinaus. In den stillsten zehn Minuten des Jahres geschah ein Mord, und fast niemand hat etwas gehört."
     },
     {
       "id": "intro.lacher.lacher_fingerhut.besetzt",
-      "text": "Vor dem Fest suchte Jutta überall ihren roten Gummifingerhut zum Geldzählen. Er steckte auf ihrem Daumen."
+      "text": "Vor dem Fest suchte Jutta überall ihren roten Gummifingerhut zum Geldzählen. Zwei Gäste krochen schon unter die Tische. Er steckte auf ihrem Daumen."
     },
     {
       "id": "intro.lacher.lacher_fingerhut.npc",
-      "text": "Vor dem Fest suchte die Kassenwartin überall ihren roten Gummifingerhut zum Geldzählen. Er steckte auf ihrem Daumen."
+      "text": "Vor dem Fest suchte die Kassenwartin überall ihren roten Gummifingerhut zum Geldzählen. Zwei Gäste krochen schon unter die Tische. Er steckte auf ihrem Daumen."
     },
     {
       "id": "intro.lacher.lacher_hecke.besetzt",
@@ -25,11 +29,11 @@
     },
     {
       "id": "intro.lacher.lacher_minka.besetzt",
-      "text": "Kurz vor acht holte sich ein Waschbär einen Maiskolben vom Buffet. Hilde rief: „Minka, aus!“ Niemand hat ihr widersprochen."
+      "text": "Kurz vor acht holte sich ein Waschbär einen Maiskolben vom Buffet. Hilde rief: „Minka, aus!“ Niemand hat ihr widersprochen, nicht einmal der Waschbär."
     },
     {
       "id": "intro.lacher.lacher_minka.npc",
-      "text": "Kurz vor acht holte sich ein Waschbär einen Maiskolben vom Buffet. Das älteste Mitglied des Vereins rief: „Minka, aus!“ Niemand hat widersprochen."
+      "text": "Kurz vor acht holte sich ein Waschbär einen Maiskolben vom Buffet. Das älteste Mitglied des Vereins rief: „Minka, aus!“ Niemand hat widersprochen, nicht einmal der Waschbär."
     },
     {
       "id": "intro.auftrag.m",

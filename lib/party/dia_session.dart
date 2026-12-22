@@ -35,6 +35,16 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
 
   final Diashow diashow;
 
+  /// Die Welt der Bilder: ohne Regen, wenn die Diashow vor dem Unwetter spielt
+  /// ([Diashow.trocken]).
+  late final ScenarioDef _welt = diashow.trocken ? daten.szenario.ohneWetter() : daten.szenario;
+
+  @override
+  Map<String, ScenarioDef> get scenarios => {_welt.id: _welt};
+
+  @override
+  ScenarioDef? get scenario => _welt;
+
   /// Ersatz für die Wanduhr der Fahrt (Sekunden seit Beginn des Bildes), für Tests
   /// und den Kontaktbogen.
   final double Function()? testUhr;

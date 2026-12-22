@@ -9,8 +9,10 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flame/game.dart' show Vector2;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/dia_session.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
@@ -117,6 +119,18 @@ void main() {
     final kanon = rundgangDaten.kanon;
     final ort = graph.orte[kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!['ermittlungsOrt'] as String]!;
     expect(_detektiv(s), Offset(ort.x, ort.y));
+  });
+
+  test('Trockene Diashow: dieselbe Welt ohne Regen; sonst das Wetter der Akte', () async {
+    for (final (akte, wetter) in [('sendeschluss', 'rain'), ('abendfrieden', 'none')]) {
+      final d = await PartyDaten.laden(rootBundle, fall: akte);
+      final s = DiaSession(d, d.diashow!);
+      addTearDown(s.dispose);
+      expect(d.szenario.theme.weather, 'rain', reason: akte);
+      expect(s.scenario!.theme.weather, wetter, reason: akte);
+      expect(s.scenario!.map, same(d.szenario.map), reason: akte);
+      expect(s.scenarios.keys, [d.szenario.id], reason: akte);
+    }
   });
 
   test('Licht: Notlicht ist heller als der Stromausfall; der Stromausfall (Bild 6) bleibt wie vor M7b', () {

@@ -65,9 +65,11 @@
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
         "steckbriefe",
+        "klassen",
+        "diashow",
         "einstimmung"
       ],
-      "inhalt": "15a8a96163352724"
+      "inhalt": "4b2b367ae54088a9"
     },
     {
       "id": "abendfrieden",
@@ -78,9 +80,11 @@
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
         "steckbriefe",
+        "klassen",
+        "diashow",
         "einstimmung"
       ],
-      "inhalt": "d21a78dfd4a42fa0"
+      "inhalt": "dc650f11774c9d35"
     }
   ]
 }

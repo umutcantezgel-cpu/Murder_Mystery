@@ -201,10 +201,10 @@ void main() {
     }
   }
 
-  // Die anderen Akten haben den Zusatz klassen nicht (Besitzer: nachweislich
-  // unverändert). Ihr Lauf zeigt nur, dass die Mechanik dort ebenso pfadgleich
-  // und reine Darstellung wäre.
-  group('Andere Akten (nicht freigeschaltet)', () {
+  // Sendeschluss und Abendfrieden haben den Zusatz klassen auch. Die übrigen
+  // Akten haben ihn nicht (Besitzer: nachweislich unverändert); ihr Lauf zeigt
+  // nur, dass die Mechanik dort ebenso pfadgleich und reine Darstellung wäre.
+  group('Andere Akten', () {
     for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
       test('$fall: jede Klasse in allen Pfaden gleich, Sache wie ohne Klasse', () {
         final pfade = klassenDaten(fall).kanon.pfade;
@@ -231,11 +231,16 @@ void main() {
       expect(KlasseWirkung.fuer(s, 'forensic'), isNotNull, reason: 'der Schlosskeller hat Klassen');
       expect(KlasseWirkung.fuer(s, 'unbekannt'), isNull);
       expect(KlasseWirkung.fuer(s, null), isNull);
-      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
+      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
         final andere = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first);
         expect(andere.daten.hat('klassen'), isFalse, reason: akte);
         expect(KlasseWirkung.fuer(andere, 'forensic'), isNull, reason: akte);
-        expect(andere.daten.geruechte, isNull, reason: '$akte: Gerüchte nur im Schlosskeller');
+        expect(andere.daten.geruechte, isNull, reason: '$akte: keine Gerüchte ohne Klassen');
+      }
+      for (final akte in ['sendeschluss', 'abendfrieden']) {
+        final mit = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first);
+        expect(KlasseWirkung.fuer(mit, 'forensic'), isNotNull, reason: akte);
+        expect(mit.daten.geruechte?.akte, akte);
       }
     });
 

@@ -75,5 +75,8 @@
     "zucchini",
     "heute"
   ],
-  "vorstellung": true
+  "vorstellung": true,
+  "introTeile": [
+    "glocke"
+  ]
 }

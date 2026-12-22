@@ -1,0 +1,86 @@
+{
+  "format": "diashow/1",
+  "akte": "abendfrieden",
+  "hinweis": "Diashow zur Einleitung: je Abschnitt des Intros ein Bild aus der Spielgrafik, in der Reihenfolge von Erzaehler.intro. Reine Regie, kein Text. Im Bild stehen nur Figuren, die der Baustein nennt, der Lacher des Bildes, im Auftrag der Detektiv und sonst Gäste ohne Verdacht (R15).",
+  "trocken": true,
+  "dias": [
+    {
+      "baustein": "intro.start",
+      "kamera": {
+        "ort": "auf_der_festwiese",
+        "zoom": 1,
+        "fahrt": "schwenk"
+      },
+      "figuren": [
+        "swantje",
+        "tarek",
+        "hilde",
+        "walter"
+      ],
+      "stimmung": "feier"
+    },
+    {
+      "baustein": "intro.glocke",
+      "kamera": {
+        "ort": "bei_halm",
+        "zoom": 1.4,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "halm"
+      ],
+      "liegt": [
+        "halm"
+      ],
+      "stimmung": "notlicht"
+    },
+    {
+      "baustein": "intro.lacher.lacher_fingerhut",
+      "kamera": {
+        "ort": "am_zaehltisch",
+        "zoom": 1.4,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "jutta"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.lacher.lacher_hecke",
+      "kamera": {
+        "ort": "im_heckengarten",
+        "zoom": 1.3,
+        "fahrt": "zurueck"
+      },
+      "figuren": [
+        "walter"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.lacher.lacher_minka",
+      "kamera": {
+        "ort": "am_buffettisch",
+        "zoom": 1.4,
+        "fahrt": "schwenk"
+      },
+      "figuren": [
+        "hilde"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.auftrag",
+      "kamera": {
+        "ort": "am_schaukasten",
+        "zoom": 1.5,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "detective"
+      ],
+      "stimmung": "stromausfall"
+    }
+  ]
+}
