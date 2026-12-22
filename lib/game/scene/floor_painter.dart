@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'schatten.dart';
 
 /// Eine zusammenhängende Bodenfläche (ein Raum plus zugeordnete Türkacheln).
 class FloorGroup {
@@ -13,6 +14,9 @@ class FloorGroup {
   final RoomDef? room;
   final List<Pt> tiles;
   final bool outdoor;
+
+  /// Brennende Lampen im Raum: Von ihnen weg fallen die Möbelschatten.
+  final List<Lampe> lampen = [];
 
   FloorGroup({required this.key, required this.style, required this.room, required this.tiles, required this.outdoor});
 }
@@ -616,6 +620,8 @@ class FloorPainter {
     final tileSet = g.tiles.toSet();
     final aoCol = g.style == 'snow' ? const Color(0xFF2A3B5A) : _black;
     final strong = g.outdoor ? 0.22 : 0.42;
+    final gerichtet = g.outdoor || g.lampen.isNotEmpty;
+    final kaesten = <Kasten>[];
     for (final t in g.tiles) {
       final x = t.x.toDouble(), y = t.y.toDouble();
       if (isWall(t.x, t.y - 1) && !tileSet.contains(Pt(t.x, t.y - 1))) {
@@ -644,9 +650,10 @@ class FloorPainter {
       }
       final prop = props[t];
       if (prop != null && prop.spec.blocks) {
-        // Weicher Schlagschatten, vom Licht weg nach vorn rechts versetzt.
+        // Weicher Kontaktschatten; mit Lampen kommt ihr Schlagschatten dazu.
         final h = prop.spec.height;
-        final weit = (0.05 + h * 0.09).clamp(0.05, 0.22);
+        final weit = gerichtet ? 0.03 : (0.05 + h * 0.09).clamp(0.05, 0.22);
+        if (!prop.spec.light) kaesten.add((flaeche: Rect.fromLTRB(x + 0.12, y + 0.12, x + 0.88, y + 0.88), hoehe: h));
         final form = RRect.fromRectAndRadius(Rect.fromLTRB(x + 0.06, y + 0.06, x + 0.94 + weit, y + 0.94 + weit), const Radius.circular(0.12));
         c.drawRRect(
           form,
@@ -655,6 +662,11 @@ class FloorPainter {
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.09),
         );
       }
+    }
+    if (kaesten.isEmpty) return;
+    if (g.outdoor) moebelMondSchatten(c, kaesten, 0.34);
+    for (final l in g.lampen) {
+      moebelSchatten(c, kaesten, l, 0.74 / (0.7 + 0.3 * g.lampen.length));
     }
   }
 

@@ -19,6 +19,7 @@ import 'scene/markers.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
 import 'scene/prop_painter.dart';
+import 'scene/schatten.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
 import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
@@ -2442,6 +2443,17 @@ class MordakteGame extends Game with KeyboardEvents {
         glow: withAlpha(_pal.danger, 0.35 + 0.35 * pulse),
       );
     }
+    // Schatten der stehenden Figuren, von den Lampen weg
+    if (_schatten.isNotEmpty) {
+      c.save();
+      Iso.applyGround(c);
+      for (final f in _schatten) {
+        for (final w in f.wuerfe) {
+          figurSchatten(c, f.x, f.y, w, f.breite);
+        }
+      }
+      c.restore();
+    }
     // Spuren des Schattens
     for (final it in cv?.items ?? const <ItemView>[]) {
       if (it.type != 'trace') continue;
@@ -2574,6 +2586,12 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final tp = _targetPos;
     if (tp != null) yield _bodenFeld(tp.dx, tp.dy, 0.75);
+    for (final f in _schatten) {
+      for (final w in f.wuerfe) {
+        final l = w.laenge / 2;
+        yield _bodenFeld(f.x + w.dx * l, f.y + w.dy * l, l * 1.1 + f.breite);
+      }
+    }
   }
 
   /// Absenken und Verblassen der Wände, bevor gezeichnet wird.
@@ -2608,6 +2626,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final s = scene.scenario;
     final w = _world;
     final items = <_Ding>[];
+    _schatten.clear();
     // Figur samt Schatten, Ring und ausgestreckten Armen
     Rect figur(Offset o) => Rect.fromLTRB(o.dx - 32, o.dy - 92, o.dx + 32, o.dy + 14);
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
@@ -2680,6 +2699,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
       final ruhe = _ext?.ruheAnimation == true && tr.move < 0.3 ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
+      _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       items.add((
         tiefe: tr.x + tr.y,
@@ -2706,6 +2726,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final walk = isMe ? _walk : tr!.walk;
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
+      if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look);
       items.add((
         tiefe: x + y,
         rang: 2,
@@ -2732,6 +2753,64 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     return items;
+  }
+
+  /// Schatten der Figuren im letzten Bild: Ort, halbe Breite und Würfe.
+  final List<({double x, double y, double breite, List<Wurf> wuerfe})> _schatten = [];
+
+  /// Raum, dessen Lampen eine Figur gerade beleuchten, und wie weit ihr
+  /// Schatten eingeblendet ist: An der Tür wechselt er weich.
+  final Map<String, ({String? raum, double grad})> _schattenRaum = {};
+
+  /// Lampen je Raum (feste Requisiten), einmal je Szene gesammelt.
+  Map<String?, List<Lampe>>? _lampenJeRaum;
+  StaticScene? _lampenSzene;
+
+  List<Lampe> _lampenIn(StaticScene scene, String? raum) {
+    if (!identical(_lampenSzene, scene)) {
+      _lampenSzene = scene;
+      final je = _lampenJeRaum = {};
+      for (final p in scene.lightProps) {
+        final l = scene.propPainter.light(p);
+        if (l != null) (je[scene.map.roomAt(p.x, p.y)?.id] ??= []).add(Lampe(p.x + 0.5, p.y + 0.5, l.radius));
+      }
+    }
+    final fest = _lampenJeRaum![raum] ?? const <Lampe>[];
+    final sz = _ext?.licht;
+    if (sz == null || sz.tag || sz.punkte.isEmpty) return fest;
+    return [
+      ...fest,
+      for (final p in sz.punkte)
+        if (scene.map.roomAt(p.x.floor(), p.y.floor())?.id == raum) Lampe(p.x, p.y, p.radius * 0.7),
+    ];
+  }
+
+  /// Merkt den Schatten einer Figur bei ([x], [y]) vor; gezeichnet wird er mit
+  /// dem Boden, also unter allen Möbeln.
+  void _merkeSchatten(StaticScene scene, String id, double x, double y, FigureLook look) {
+    final hier = scene.map.roomAt(x.floor(), y.floor());
+    var z = _schattenRaum[id] ?? (raum: hier?.id, grad: 1.0);
+    // Türen gehören keinem Raum: Dort gilt der letzte Raum weiter.
+    final wechselt = hier != null && hier.id != z.raum;
+    final grad = (z.grad + (wechselt ? -6 : 6) * _lastDt).clamp(0.0, 1.0);
+    z = _schattenRaum[id] = wechselt && grad <= 0 ? (raum: hier.id, grad: 0.0) : (raum: z.raum, grad: grad);
+    if (z.grad <= 0) return;
+    final (breit, hoch) = FigurePainter.buildScale(look.build);
+    final hoehe = 1.3 * hoch;
+    final draussen = hier?.outdoor ?? false;
+    final tag = _ext?.licht?.tag ?? _phase != Phase.night;
+    final wurf = [
+      if (draussen) mondWurf(hoehe),
+      ...wuerfe(x, y, hoehe, _lampenIn(scene, z.raum)),
+    ];
+    if (wurf.isEmpty) return;
+    final k = z.grad * (tag ? 0.65 : 1.0);
+    _schatten.add((
+      x: x,
+      y: y,
+      breite: 0.2 * breit,
+      wuerfe: [for (final w in wurf) (dx: w.dx, dy: w.dy, laenge: w.laenge, kraft: w.kraft * k)],
+    ));
   }
 
   static final Paint _bogenPaint = Paint()..filterQuality = FilterQuality.medium;

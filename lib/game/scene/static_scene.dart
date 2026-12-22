@@ -9,6 +9,7 @@ import 'kulisse.dart';
 import 'lighting.dart' show FensterLicht;
 import 'palette.dart';
 import 'prop_painter.dart';
+import 'schatten.dart';
 import 'wall_painter.dart';
 
 enum StaticKind { wall, door, prop }
@@ -439,6 +440,11 @@ class StaticScene {
     }
     final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
+    for (final p in map.props) {
+      final licht = propPainter.light(p);
+      final g = groups[map.roomAt(p.x, p.y)?.id];
+      if (licht != null && g != null) g.lampen.add(Lampe(p.x + 0.5, p.y + 0.5, licht.radius));
+    }
     for (final g in groups.values) {
       var l = double.infinity, t = double.infinity, r = -double.infinity, b = -double.infinity;
       final tileSet = g.tiles.toSet();
