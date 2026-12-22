@@ -8,6 +8,7 @@
 | `recht/` | Datenschutz und Impressum (deutsch, englisch) und `betreiber.json` mit den Angaben dazu |
 | `datenangaben.md` | Antworten für „Datensicherheit“ (Play) und „App-Datenschutz“ (Apple) |
 | `altersfreigabe.md` | Antworten für die Fragebögen zur Altersfreigabe |
+| `testgruppe.md` | 14-tägiger Test für Google: Einladung, Aufgaben, Fragen, Antrag auf Veröffentlichung |
 | `fastlane/` | Hochladen: Entwurf im internen Test (Play), TestFlight, Texte und Bilder |
 | `schluessel_erzeugen.sh` | Erzeugt den Upload-Schlüssel für Play und legt ihn als Secrets ab |
 
@@ -33,6 +34,7 @@ Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts
    - Fragebögen ausfüllen: `datenangaben.md`, `altersfreigabe.md`.
    - Private Konten, die nach dem 13. November 2023 entstanden sind, brauchen vor der Freigabe einen geschlossenen
      Test mit mindestens 12 Personen über 14 Tage am Stück. Damit früh anfangen, das ist der längste Schritt.
+     Einladung und Ablauf stehen in `testgruppe.md`.
    - Für spätere Uploads aus dem Ablauf: Dienstkonto mit Zugriff auf die Play Console, sein JSON als Secret
      `PLAY_SERVICE_ACCOUNT_JSON`.
 4. **App Store.**

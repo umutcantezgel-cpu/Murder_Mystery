@@ -20,6 +20,7 @@ on:
       - 'android/**'
       - 'ios/**'
       - 'store/**'
+      - '!store/*.md'
       - 'tool/store/**'
       - 'tool/ci/build_aab.sh'
       - 'tool/ci/build_ios_store.sh'
