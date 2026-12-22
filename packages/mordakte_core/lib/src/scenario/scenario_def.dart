@@ -383,6 +383,10 @@ class LookDef {
   /// (etwa kein Bart). Ohne Angabe entscheidet der Renderer nach der Kleidung.
   final String? gender;
 
+  /// Optional die Kleidung in Worten (Kanon `visualSpecs.outfit`): Der Zeichner
+  /// leitet Schnitt, Hose und Schuhe daraus ab. Nur für die Darstellung.
+  final String? clothing;
+
   const LookDef({
     this.coat = '#3a3a44',
     this.skin = '#e0b89a',
@@ -392,6 +396,7 @@ class LookDef {
     this.outfit = 'suit',
     this.headColor,
     this.gender,
+    this.clothing,
   });
 
   static const hats = {'none', 'bowler', 'fedora', 'cap', 'bun', 'top', 'beret', 'cloche', 'kopftuch'};
@@ -409,6 +414,7 @@ class LookDef {
         outfit: j['outfit'] as String? ?? 'suit',
         headColor: j['headColor'] as String?,
         gender: j['gender'] as String?,
+        clothing: j['clothing'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
@@ -420,6 +426,7 @@ class LookDef {
         'outfit': outfit,
         if (headColor != null) 'headColor': headColor,
         if (gender != null) 'gender': gender,
+        if (clothing != null) 'clothing': clothing,
       };
 }
 
