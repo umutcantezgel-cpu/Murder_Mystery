@@ -21,7 +21,6 @@ const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${ext
 const aufnahmen = [
   ...akten.map((a) => ({ id: `akte-${a.id}`, route: abend(a.id, 'entscheidungen', '&zoom=1.2'), breite: 834, hoehe: 1112, ausschnitt: [57, 170, 720, 480], ziel: 720 })),
   { id: 'handy-rollen', route: abend('schlosskeller', 'rollen'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
-  { id: 'handy-spiel', route: abend('ravensmoor', 'entscheidungen', '&gespraech=1'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
   { id: 'handy-gespraech', route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
   { id: 'handy-anklage', route: abend('nachtexpress', 'anklage'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
 ];
@@ -128,7 +127,12 @@ function seite(sprache) {
     <a class="knopf" href="./">${t.spielen}</a>
     <p class="bald">${t.bald}</p>
   </div>
-  <img class="held-bild" src="bilder/handy-spiel.webp" width="540" height="1105" alt="${t.heldBild}">
+  <div class="held-bild">
+    <video width="540" height="1170" poster="bilder/spiel.webp" autoplay muted loop playsinline aria-label="${t.heldBild}">
+      <source src="bilder/spiel.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    </video>
+    <button type="button" aria-label="${t.anhalten}" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
+  </div>
 </header>
 <main>
   <section class="akten">

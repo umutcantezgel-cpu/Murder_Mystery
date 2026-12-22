@@ -28,7 +28,14 @@ h1 { font-size: clamp(2.9rem, 6.3vw, 5.1rem); font-weight: 800; background: line
 .held-text > .bald { font-size: 1rem; margin: 1.4rem 0 0; color: #B9AEA0; }
 .knopf { display: inline-block; padding: .95rem 1.7rem; border-radius: 5px; background: linear-gradient(180deg, #F0CE7F, var(--messing-mitte)); color: #221507; font-weight: 700; font-size: 1.1rem; text-decoration: none; box-shadow: 0 2px 0 #7A5414, 0 12px 26px rgba(0, 0, 0, .5); }
 .knopf:hover { background: linear-gradient(180deg, #F8DC99, #D8AA4E); }
-.held-bild { align-self: end; justify-self: center; width: min(100%, 21rem); margin: 2.5rem 0 -9rem; border: 9px solid #1B171F; border-radius: 34px; box-shadow: 0 0 0 1.5px #7A5414, 0 30px 80px rgba(0, 0, 0, .7); }
+.held-bild { position: relative; align-self: end; justify-self: center; width: min(100%, 21rem); margin: 2.5rem 0 -9rem; border: 9px solid #1B171F; border-radius: 34px; box-shadow: 0 0 0 1.5px #7A5414, 0 30px 80px rgba(0, 0, 0, .7); }
+
+.held-bild video { display: block; width: 100%; height: auto; border-radius: 25px; }
+.held-bild button { position: absolute; right: .8rem; bottom: 10rem; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #7A5414; border-radius: 50%; background: rgba(13, 12, 17, .8); cursor: pointer; display: grid; place-items: center; }
+.held-bild button::before { content: ''; width: .8rem; height: .95rem; border: solid var(--messing); border-width: 0 .27rem; }
+.held-bild button[aria-pressed=true]::before { box-sizing: content-box; width: 0; height: 0; margin-left: .2rem; border-width: .5rem 0 .5rem .85rem; border-color: transparent transparent transparent var(--messing); }
+.held-bild button:focus-visible { outline: 3px solid var(--messing); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .held-bild button { display: none; } }
 
 .akten { background: linear-gradient(180deg, #1A120F, #22160F); position: relative; }
 .vorspann { max-width: 72rem; margin-top: .8rem; }
@@ -72,6 +79,7 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
   .held { grid-template-columns: minmax(0, 1fr); background: conic-gradient(from 160deg at 50% -6%, transparent 0 3deg, rgba(243, 213, 140, .17) 9deg 31deg, transparent 37deg), radial-gradient(ellipse 130% 60% at 50% 30%, var(--wein), var(--nacht) 80%); }
   .held-text { padding: 2.6rem 0 0; }
   .held-bild { width: min(78%, 19rem); margin-bottom: -7rem; }
+  .held-bild button { bottom: 8rem; }
   .ablauf { background: linear-gradient(180deg, #4A1B24, #14162F 40%, #1A2444 65%, #7B5A55 100%); }
   .ablauf ol { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
   .ablauf li { flex-direction: row; align-items: center; }

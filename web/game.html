@@ -34,7 +34,12 @@
     <a class="knopf" href="./">Play in the browser</a>
     <p class="bald">Coming to Android, iPhone, iPad and Steam.</p>
   </div>
-  <img class="held-bild" src="bilder/handy-spiel.webp" width="540" height="1105" alt="The detective in the red drawing room of Ravensmoor, with the open question of the case above">
+  <div class="held-bild">
+    <video width="540" height="1170" poster="bilder/spiel.webp" autoplay muted loop playsinline aria-label="Footage from the game: investigating four cases, questioning a witness, rolling dice and accusing a suspect">
+      <source src="bilder/spiel.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    </video>
+    <button type="button" aria-label="Pause the film" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
+  </div>
 </header>
 <main>
   <section class="akten">
