@@ -110,7 +110,7 @@ def teile(akte, kennung, text):
         folge = [(t.strip(' ,“') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'„([^“]*)“', text))]
     else:
         folge = [(text, erzaehler)]
-    return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
+    return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
 
 
 def kennzahl(s, stimme=None):

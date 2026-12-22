@@ -207,13 +207,16 @@ class Klang {
     // Zu spüren ist der Augenblick auch bei ausgeschaltetem Ton.
     fuehle(name);
     if (!_bereit || !an.value) return;
+    // Wo jemand spricht, tippt niemand mit, und der Rest tritt zurück.
+    final spricht = _unterStimme < 1;
+    if (spricht && name == 'tippen') return;
     final fassungen = _geraeusche[name];
     if (fassungen == null || fassungen.isEmpty) return;
     var n = _zufall.nextInt(fassungen.length);
     if (n == _zuletzt[name]) n = (n + 1) % fassungen.length;
     _zuletzt[name] = n;
     _versuche((s) {
-      final h = s.play(fassungen[n], volume: (laut * effekte).clamp(0.0, 1.0));
+      final h = s.play(fassungen[n], volume: (laut * effekte * (spricht ? 0.6 : 1)).clamp(0.0, 1.0));
       final hoehe = _musikalisch.contains(name) ? tonhoehe * math.pow(2, tonart / 12) : tonhoehe * (1 + (_zufall.nextDouble() * 2 - 1) * streuung);
       if ((hoehe - 1).abs() > 0.001) s.setRelativePlaySpeed(h, hoehe.toDouble());
     });

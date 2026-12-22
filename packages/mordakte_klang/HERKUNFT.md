@@ -13,7 +13,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Atmosphären | `musik/atmo_*.ogg` | `…/musik/atmosphaeren.dart` |
 | Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
-| Erzählerstimme | `stimme/<akte>/*.ogg` | Erzähltexte der Akten, gesprochen mit `werkstatt/stimme.py` |
+| Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 
 ## Wie sie entstehen
 
@@ -43,6 +43,8 @@ auf Englisch deren Übersetzung aus `content/sprachen/en/<akte>.json`.
 | Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
 
 Im Solo-Spiel sprechen die Figuren ihre Aussagen (`gespraeche-*.json`) selbst.
+In den Gesprächen auf der Karte (`content/erzaehlung/<akte>/gespraeche.json`)
+liest der Erzähler, und die Figur spricht, was in Anführungszeichen steht.
 Wer wen spricht, steht in `werkstatt/besetzung.json`:
 
 | Stimmen | Herkunft | Lizenz | Was daraus folgt |
