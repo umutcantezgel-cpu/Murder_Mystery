@@ -27,15 +27,15 @@ class MNebensache extends StatelessWidget implements RahmenNebensache {
   Widget build(BuildContext context) => child;
 }
 
-/// Die Karte, auf der jemand selbst läuft: Ist sie frei, gehören ihr die Tasten.
-abstract interface class RahmenSzene {}
-
 /// Beilage für die linke Spalte aller Doppelseiten darunter, solange ein
 /// Bildschirm dort nichts Eigenes zeigt (am Abend: Akte und Verlauf der Nacht).
 class MRahmenBeilage extends InheritedWidget {
   const MRahmenBeilage({super.key, required this.beilage, required super.child});
 
   final Widget beilage;
+
+  /// So viel Höhe bekommt die Beilage immer; reicht der Platz nicht, rollt die Spalte.
+  static const mindestens = 200.0;
 
   static Widget? von(BuildContext context) => context.dependOnInheritedWidgetOfExactType<MRahmenBeilage>()?.beilage;
 
@@ -173,35 +173,54 @@ class MRahmen extends StatelessWidget {
     final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
     final beilage = linkeSpalte ?? MRahmenBeilage.von(context);
     final links = LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
-        padding: const EdgeInsets.only(top: MMass.s32, bottom: MMass.s32),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: (box.maxHeight - 2 * MMass.s32).clamp(0, double.infinity)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ..._kopfzeilen(s, titelGroesse: 38),
-                  if (beilage != null) ...[if (titel != null) const SizedBox(height: MMass.s24), beilage],
-                ],
-              ),
-              if (aktionen.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: MMass.s32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ...saetze,
-                      for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
-                    ],
-                  ),
+      builder: (context, box) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _SpaltenRolle(
+              slivers: [
+                const SliverToBoxAdapter(child: SizedBox(height: MMass.s32)),
+                SliverList.list(
+                  children: [
+                    ..._kopfzeilen(s, titelGroesse: 38),
+                    if (beilage != null && titel != null) const SizedBox(height: MMass.s24),
+                    ?linkeSpalte,
+                  ],
                 ),
-            ],
+                if (linkeSpalte == null && beilage != null)
+                  // Die Beilage nimmt, was unter dem Titel übrig ist, und macht sich dafür kleiner.
+                  SliverLayoutBuilder(
+                    builder: (_, c) => SliverToBoxAdapter(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: (c.viewportMainAxisExtent - c.precedingScrollExtent - MMass.s16).clamp(MRahmenBeilage.mindestens, double.infinity),
+                        ),
+                        child: beilage,
+                      ),
+                    ),
+                  ),
+                const SliverToBoxAdapter(child: SizedBox(height: MMass.s16)),
+              ],
+            ),
           ),
-        ),
+          // Die Knöpfe stehen immer ganz im Bild, auch bei wenig Höhe (Steam Deck).
+          if (aktionen.isEmpty)
+            const SizedBox(height: MMass.s16)
+          else
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: box.maxHeight * 0.6),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(top: MMass.s12, bottom: MMass.s32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ...saetze,
+                    for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
+                  ],
+                ),
+              ),
+            ),
+        ],
       ),
     );
     final inhalt = kopf == null
@@ -254,4 +273,47 @@ class MRahmen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Der obere Teil der linken Spalte. Passt er nicht ganz, läuft er unten weich aus,
+/// solange noch etwas folgt.
+class _SpaltenRolle extends StatefulWidget {
+  const _SpaltenRolle({required this.slivers});
+
+  final List<Widget> slivers;
+
+  @override
+  State<_SpaltenRolle> createState() => _SpaltenRolleState();
+}
+
+class _SpaltenRolleState extends State<_SpaltenRolle> {
+  bool _mehr = false;
+
+  bool _pruefe(ScrollMetrics m) {
+    final mehr = m.extentAfter > 8;
+    if (mehr != _mehr) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _mehr = mehr);
+      });
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => n.depth == 0 && _pruefe(n.metrics),
+        child: NotificationListener<ScrollUpdateNotification>(
+          onNotification: (n) => n.depth == 0 && _pruefe(n.metrics),
+          child: ShaderMask(
+            blendMode: BlendMode.dstIn,
+            shaderCallback: (r) => LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0, (1 - 28 / r.height).clamp(0, 1), 1],
+              colors: [Colors.white, Colors.white, Colors.white.withValues(alpha: _mehr ? 0 : 1)],
+            ).createShader(r),
+            child: CustomScrollView(slivers: widget.slivers),
+          ),
+        ),
+      );
 }

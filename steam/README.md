@@ -58,6 +58,11 @@ für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten s
 `node tool/steam/trailer/bauen.mjs anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Der Täter darf nie zu
 sehen sein.
 
+**Soundtrack (freiwillig):** Ein Album mit 14 Stücken (38 Minuten) liegt fertig bereit. Steam führt es als eigene
+[Soundtrack-App](https://partner.steamgames.com/doc/store/application/soundtrackapp), angelegt über das Spiel in Steamworks.
+MP3 ist Pflicht, FLAC eine freiwillige zweite Ablage, dazu das Titelbild. Zu entscheiden: kostenlos beilegen oder verkaufen.
+Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album besser.
+
 **Systemanforderungen**
 
 | | Windows | Linux / SteamOS | macOS |
@@ -115,4 +120,5 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 - [ ] Online-Abend zwischen zwei Rechnern. Der kostenlose Supabase-Dienst pausiert nach etwa einer Woche ohne Nutzung;
       für den Start auf einen Bezahltarif wechseln
 - [ ] `texte/` und `inhaltsumfrage.md` gelesen und bestätigt
+- [ ] Soundtrack: kostenlos beilegen, verkaufen oder weglassen entschieden
 - [ ] Bilder, Screenshots und Trailer hochgeladen, Shopseite seit zwei Wochen öffentlich

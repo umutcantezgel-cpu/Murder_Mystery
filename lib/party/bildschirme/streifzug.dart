@@ -777,6 +777,11 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final h in hinweise) _hinweis(h),
+        if (widget.vollbild && MRahmen.doppelseite(context) && Eingabe.tastatur && karten.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(children: [Expanded(child: Text(l.rechner_taste_liste, style: context.schrift.leise)), const MTaste('L', pad: 'X', hell: true)]),
+          ),
         if (widget.vollbild && MRahmen.doppelseite(context))
           for (final k in karten) Padding(padding: const EdgeInsets.only(bottom: 10), child: k)
         else SingleChildScrollView(

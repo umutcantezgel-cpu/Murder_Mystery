@@ -18,10 +18,13 @@ class SzenenTasten extends StatelessWidget {
   final VoidCallback? notizbuch;
   final Widget child;
 
-  /// Wählt den ersten Knopf unter [bereich] (für Listen, die offen neben der Szene liegen).
-  static void waehleIn(FocusNode bereich) {
+  /// L bei einer Liste, die offen neben der Szene liegt: erst ihr erster Eintrag, noch einmal (oder
+  /// wenn sie leer ist) der Hauptknopf der Seite.
+  static void waehleIn(FocusNode liste) {
     FokusRahmen.zeigen();
-    MFokus.hauptknopf(bereich)?.requestFocus();
+    final eintrag = liste.hasFocus ? null : MFokus.hauptknopf(liste, szene: false);
+    final seite = liste.enclosingScope;
+    (eintrag ?? (seite == null ? null : MFokus.hauptknopf(seite, szene: false)))?.requestFocus();
   }
 
   @override

@@ -135,4 +135,28 @@ void main() {
     await _taste(t, LogicalKeyboardKey.arrowDown);
     expect(_gewaehlt(), 'unten');
   });
+
+  testWidgets('Aus der Leiste zurück in die Spalte verpufft kein Pfeil', (t) async {
+    Widget knopf(String text) => MKnopf(text: text, art: MKnopfArt.zweit, onPressed: () {});
+    await _zeigen(
+      t,
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          knopf('Leiste'),
+          FocusTraversalGroup(child: Column(children: [knopf('Oben'), knopf('Unten')])),
+        ],
+      ),
+    );
+    final weg = <String?>[];
+    for (final k in [
+      ...List.filled(3, LogicalKeyboardKey.arrowDown),
+      ...List.filled(3, LogicalKeyboardKey.arrowUp),
+      ...List.filled(2, LogicalKeyboardKey.arrowDown),
+    ]) {
+      await _taste(t, k);
+      weg.add(_gewaehlt());
+    }
+    expect(weg, ['Leiste', 'Oben', 'Unten', 'Oben', 'Leiste', 'Leiste', 'Oben', 'Unten']);
+  });
 }

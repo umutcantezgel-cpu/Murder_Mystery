@@ -65,6 +65,7 @@ class _TastaturState extends State<Tastatur> {
 
   late final _regel = ReadingOrderTraversalPolicy(requestFocusCallback: _waehle);
   TraversalDirection? _richtung;
+  bool _gerollt = false;
 
   @override
   void initState() {
@@ -110,6 +111,7 @@ class _TastaturState extends State<Tastatur> {
         final fern = !rolle.enthaelt(ziel) ? !imFuss : (runter ? feld.top > sicht.bottom + sicht.height * 0.15 : feld.bottom < sicht.top - sicht.height * 0.15);
         if (fern) {
           rolle.rolle(runter ? 0.55 : -0.55);
+          _gerollt = true;
           return;
         }
       }
@@ -126,9 +128,20 @@ class _TastaturState extends State<Tastatur> {
     final jetzt = primaryFocus;
     if (jetzt == null) return;
     _richtung = r;
+    _gerollt = false;
     try {
-      if (!jetzt.focusInDirection(r)) {
-        final ort = jetzt.context;
+      var weiter = jetzt.focusInDirection(r);
+      final bereich = jetzt.enclosingScope;
+      final ort = jetzt.context;
+      // Flutter merkt sich den Rückweg je Spalte. War der Fokus dazwischen woanders, führt er
+      // auf denselben Knopf zurück und der Druck verpufft: dann ohne Gedächtnis noch einmal.
+      if (weiter && !_gerollt && ort != null && jetzt is! FocusScopeNode && bereich?.focusedChild == jetzt) {
+        if (FocusTraversalGroup.maybeOf(ort) case final DirectionalFocusTraversalPolicyMixin regel) {
+          regel.invalidateScopeData(bereich!);
+          weiter = jetzt.focusInDirection(r);
+        }
+      }
+      if (!weiter) {
         if (ort != null && (r == TraversalDirection.up || r == TraversalDirection.down)) {
           RollFlaeche.aktive(ort)?.rolle(r == TraversalDirection.down ? 0.55 : -0.55);
         }

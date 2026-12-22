@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../fokus_rahmen.dart';
-import 'm_rahmen.dart' show RahmenKnopf, RahmenNebensache, RahmenSzene;
+import 'm_rahmen.dart' show RahmenKnopf, RahmenNebensache;
 
 /// Zurück mit Escape oder der B-Taste des Controllers. Wer in seinem Bereich
 /// selbst etwas zu schließen hat, fängt ihn mit `Actions` ab.
@@ -13,17 +13,26 @@ class MZurueckIntent extends Intent {
 
 /// Sucht in einem Bereich den Knopf, der ohne Wahl am nächsten liegt.
 abstract final class MFokus {
-  /// Der erste freie Hauptknopf unter [bereich] oder die spielbare Szene. Ist keiner frei, fehlt noch eine
+  static final _szenen = Expando<bool>('Szene');
+
+  /// Meldet [k] als Szene, in der jemand selbst läuft: Ist sie frei, gehören ihr die Tasten.
+  static void alsSzene(FocusNode k) => _szenen[k] = true;
+
+  /// Der erste freie Hauptknopf unter [bereich] oder, wenn [szene] gilt, die spielbare Szene. Ist keiner frei, fehlt noch eine
   /// Wahl: dann die erste Karte im Inhalt, sonst der erste freie Knopf.
-  static FocusNode? hauptknopf(FocusNode bereich) {
+  static FocusNode? hauptknopf(FocusNode bereich, {bool szene = true}) {
     FocusNode? karte;
     FocusNode? knopf;
     for (final k in bereich.traversalDescendants) {
       if (k.context == null || k is FocusScopeNode) continue;
+      if (inSzene(k)) {
+        if (szene) return k;
+        continue;
+      }
       switch (_art(k)) {
         case RahmenKnopf(gesperrt: true) || RahmenNebensache():
           continue;
-        case RahmenKnopf(hauptaktion: true) || RahmenSzene():
+        case RahmenKnopf(hauptaktion: true):
           return k;
         case RahmenKnopf():
           knopf ??= k;
@@ -39,9 +48,9 @@ abstract final class MFokus {
     FocusNode? bester;
     var weite = double.infinity;
     for (final k in bereich.traversalDescendants) {
-      if (k is FocusScopeNode || !(k.context?.mounted ?? false)) continue;
+      if (k is FocusScopeNode || inSzene(k) || !(k.context?.mounted ?? false)) continue;
       final art = _art(k);
-      if (art is RahmenSzene || (art is RahmenKnopf && art.gesperrt)) continue;
+      if (art is RahmenKnopf && art.gesperrt) continue;
       final d = k.rect.center - mitte;
       // Untereinander liegt meist, was zusammengehört: quer zählt nur halb.
       final w = d.dy.abs() + d.dx.abs() / 2;
@@ -51,7 +60,7 @@ abstract final class MFokus {
   }
 
   /// Gehören die Tasten gerade der Szene?
-  static bool inSzene(FocusNode k) => _art(k) is RahmenSzene;
+  static bool inSzene(FocusNode k) => _szenen[k] ?? false;
 
   /// Liegt der Fokus auf einem Knopf, der gerade nichts tut?
   static bool gesperrt(FocusNode k) => switch (_art(k)) {
@@ -59,12 +68,12 @@ abstract final class MFokus {
         _ => false,
       };
 
-  /// Der Knopf, die Nebensache oder die Szene, zu der dieser Fokus gehört.
+  /// Der Knopf oder die Nebensache, zu der dieser Fokus gehört.
   static Object? _art(FocusNode k) {
     Object? art;
     // Knöpfe sind innen viele Ebenen tief; am eigenen Bereich ist Schluss.
     k.context?.visitAncestorElements((e) {
-      if (e.widget is RahmenKnopf || e.widget is RahmenNebensache || e.widget is RahmenSzene) art = e.widget;
+      if (e.widget is RahmenKnopf || e.widget is RahmenNebensache) art = e.widget;
       return art == null && e.widget is! FocusScope;
     });
     return art;

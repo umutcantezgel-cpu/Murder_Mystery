@@ -8,7 +8,8 @@ import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
 import '../stil/eingabe.dart';
-import '../stil/widgets/m_rahmen.dart' show MRahmen, RahmenSzene;
+import '../stil/widgets/m_fokus_fang.dart' show MFokus;
+import '../stil/widgets/m_rahmen.dart' show MRahmen;
 import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
 import 'input/joystick.dart';
@@ -24,7 +25,7 @@ import 'szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 /// Reservierte Zonen: Joystick = linke 45 % der unteren 60 % (Ursprung dort,
 /// wo der Daumen aufsetzt), Aktionsknopf = unten rechts (88 px, 24 px Rand).
 /// Langes Drücken auf die Karte außerhalb des Joysticks setzt einen Ping.
-class GameView extends StatefulWidget implements RahmenSzene {
+class GameView extends StatefulWidget {
   const GameView({
     super.key,
     required this.session,
@@ -83,6 +84,7 @@ class _GameViewState extends State<GameView> {
     super.initState();
     _game = _createGame(widget.session);
     _joy.addListener(_onJoy);
+    MFokus.alsSzene(_focus);
   }
 
   MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
