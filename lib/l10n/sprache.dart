@@ -73,10 +73,7 @@ class SprachBuendel extends AssetBundle {
   }
 
   Future<Sprachtafel?> _lies(String akte) async {
-    try {
-      return Sprachtafel.ausJson(jsonDecode(await _basis.loadString('$ordner/$kennung/$akte.json')) as Map<String, Object?>);
-    } on FlutterError {
-      return null;
-    }
+    if (!((await _felder).tafeln[kennung]?.contains(akte) ?? false)) return null;
+    return Sprachtafel.ausJson(jsonDecode(await _basis.loadString('$ordner/$kennung/$akte.json')) as Map<String, Object?>);
   }
 }

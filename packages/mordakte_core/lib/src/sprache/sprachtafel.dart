@@ -14,15 +14,22 @@ class Sprachfelder {
   /// Je Ordner die Felder, die dort Kennungen sind.
   final Map<String, Set<String>> ausnahmen;
 
-  const Sprachfelder(this.felder, this.ausnahmen);
+  /// Je Sprache die vorhandenen Tafeln: die übersetzten Akten und [Sprachtafel.gemeinsam].
+  final Map<String, Set<String>> tafeln;
+
+  const Sprachfelder(this.felder, this.ausnahmen, this.tafeln);
 
   factory Sprachfelder.ausJson(Map<String, Object?> j) {
     if (j['format'] != format) throw FormatException('Sprachfelder: Format ${j['format']} statt $format');
     return Sprachfelder(
       {...(j['felder'] as List).cast<String>()},
-      {for (final e in (j['ausnahmen'] as Map).entries) e.key as String: {...(e.value as List).cast<String>()}},
+      _mengen(j['ausnahmen']),
+      _mengen(j['tafeln']),
     );
   }
+
+  static Map<String, Set<String>> _mengen(Object? j) =>
+      {for (final e in (j as Map).entries) e.key as String: {...(e.value as List).cast<String>()}};
 
   /// Die Textfelder der Datei [pfad].
   Set<String> fuer(String pfad) {

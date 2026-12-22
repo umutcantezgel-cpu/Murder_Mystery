@@ -1,0 +1,42 @@
+// Der Druck passt auch in der übersetzten Fassung auf seine Seiten: Der Satz wirft, wenn ein Text nicht passt.
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/l10n/sprache.dart';
+import 'package:mordakte/party/daten.dart';
+import 'package:mordakte_core/mordakte_core.dart' show FallCode;
+import 'package:mordakte_core/party_druck.dart';
+
+import 'sprache_test.dart' show fertig;
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  tearDown(() => sprache.value = 'de');
+
+  for (final MapEntry(key: kuerzel, value: akten) in fertig.entries) {
+    for (final akte in akten) {
+      test('$akte: Druckfassung auf $kuerzel', () async {
+        sprache.value = kuerzel;
+        final d = await PartyDaten.laden(rootBundle, fall: akte);
+        if (!(d.akte?.hat('druckspiel') ?? false)) return markTestSkipped('$akte hat keine Druckfassung');
+        Future<Uint8List> schrift(String name) async => (await rootBundle.load('assets/fonts/$name')).buffer.asUint8List();
+        final stil = DruckStil(
+          regular: await schrift('Inter-Regular.ttf'),
+          fett: await schrift('Inter-Bold.ttf'),
+          schreibmaschine: await schrift('SpecialElite-Regular.ttf'),
+        );
+        final b = d.kanon.besetzungJson;
+        for (final rollen in {b['minRollen'] as int, b['maxRollen'] as int}) {
+          for (final pfad in d.kanon.pfade) {
+            final satz = DruckSatz.aus(d.kanon, d.texte, FallCode.fuerPfad(pfad, d.kanon.pfade), rollen: rollen, detektiv: 'w', rundendauerMinuten: 30);
+            final datei = await druckAlles(DruckKontext(d.kanon, d.texte, satz, stil, diashow: d.diashow));
+            expect(datei.bytes, isNotEmpty);
+            final ziel = Platform.environment['DRUCK_ZIEL'];
+            if (ziel != null) File('$ziel/${akte}_${pfad}_$rollen.pdf').writeAsBytesSync(datei.bytes);
+          }
+        }
+      }, timeout: const Timeout(Duration(minutes: 5)));
+    }
+  }
+}

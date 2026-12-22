@@ -100,6 +100,9 @@ def pruefe():
         for m in meldungen[:40]:
             print('  ' + m)
         befunde += len(meldungen)
+        if akte not in FELDER['tafeln'].get(sprache, []):
+            print(f'  felder.json nennt die Tafel nicht unter tafeln.{sprache}')
+            befunde += 1
     return befunde
 
 
