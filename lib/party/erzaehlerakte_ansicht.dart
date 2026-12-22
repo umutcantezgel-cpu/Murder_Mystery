@@ -547,8 +547,7 @@ class _Knoten extends StatelessWidget {
         label: semantik,
         excludeSemantics: true,
         onTap: onTap,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        child: MTipp(
           onTap: onTap,
           child: DecoratedBox(
             decoration: BoxDecoration(

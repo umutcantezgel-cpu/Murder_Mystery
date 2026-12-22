@@ -1,0 +1,59 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import 'rechner.dart';
+
+/// Vergrößert die ganze Oberfläche auf großen Fenstern, wie es ein PC-Spiel tut:
+/// Gestaltet ist für 1280 × 800 (Steam Deck). Ein Bildschirm mit 1920 × 1080 zeigt
+/// dasselbe Bild 1,35-fach statt einer schmalen Spalte in winziger Schrift.
+///
+/// Kleinere Fenster bleiben, wie sie sind; dort greifen die schmalen Layouts.
+/// Der Faktor aus den Einstellungen ([Rechner.groesse]) kommt dazu.
+class AnzeigeSkala extends StatelessWidget {
+  const AnzeigeSkala({super.key, required this.child});
+
+  final Widget child;
+
+  /// Gestaltungsgröße eines großen Fensters.
+  static const entwurf = Size(1280, 800);
+
+  /// Faktor für ein Fenster von [groesse] mit dem Wunsch [wunsch] der Person.
+  static double faktor(Size groesse, double wunsch) {
+    if (groesse.width < entwurf.width || groesse.height < 600) return 1;
+    final passend = math.min(groesse.width / entwurf.width, groesse.height / entwurf.height);
+    return (math.max(1.0, passend) * wunsch).clamp(0.85, 4.0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Rechner.skaliert) return child;
+    return ValueListenableBuilder<double>(
+      valueListenable: Rechner.instanz.groesse,
+      builder: (context, wunsch, _) {
+        final mq = MediaQuery.of(context);
+        final f = faktor(mq.size, wunsch);
+        final innen = mq.size / f;
+        // Immer derselbe Baum, auch beim Faktor 1: Beim Ziehen am Fenster darf kein
+        // Zustand verloren gehen.
+        return FittedBox(
+          fit: BoxFit.fill,
+          child: SizedBox.fromSize(
+            size: innen,
+            child: MediaQuery(
+              data: mq.copyWith(
+                size: innen,
+                devicePixelRatio: mq.devicePixelRatio * f,
+                padding: mq.padding / f,
+                viewPadding: mq.viewPadding / f,
+                viewInsets: mq.viewInsets / f,
+                navigationMode: Rechner.aktiv ? NavigationMode.directional : null,
+              ),
+              child: child,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

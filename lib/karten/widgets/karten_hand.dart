@@ -172,8 +172,7 @@ class _Handkarte extends StatelessWidget {
       label: '${KartenTexte.handKarte(def.titel, rest, def.ladungen)}, $zustand',
       onTap: onTipp == null ? null : () => onTipp!(def),
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: MTipp(
         onTap: onTipp == null ? null : () => onTipp!(def),
         child: Column(
           mainAxisSize: MainAxisSize.min,

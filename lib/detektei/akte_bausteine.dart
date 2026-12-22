@@ -483,6 +483,8 @@ class _TatortMaler extends CustomPainter {
         _zug(canvas, w, h, z);
       case 'blue_palm':
         _motel(canvas, w, h, z);
+      case 'sendeschluss':
+        _fernsehstudio(canvas, w, h);
       default:
         _praegung(canvas, w, h);
     }
@@ -773,6 +775,125 @@ class _TatortMaler extends CustomPainter {
       final x = z.naechste() * w * 1.2, y = z.naechste() * h;
       canvas.drawLine(Offset(x, y), Offset(x - h * 0.06, y + h * 0.13), regen);
     }
+  }
+
+  /// Sendeschluss: der Fernseher mit dem Testbild im dunklen Studio, davor ein
+  /// Regenschirm, oben das Rotlicht.
+  void _fernsehstudio(Canvas canvas, double w, double h) {
+    final rot = stil.akzent2 ?? stil.akzentHell;
+    final dunkel = Paint()..color = _schatten;
+    final m = math.min(w, h);
+    // Truhe und Bildröhre; das Bild ist auch im Quadrat und im Querformat ganz zu sehen.
+    final mitte = Offset(w * 0.5 - m * 0.05, h * 0.49);
+    final truhe = Rect.fromCenter(center: mitte, width: m * 0.84, height: m * 0.6);
+    final roehre = Rect.fromLTWH(truhe.left + m * 0.05, truhe.top + m * 0.05, m * 0.57, m * 0.46);
+    // Der Boden fängt das Licht der Röhre.
+    canvas.drawRect(Rect.fromLTRB(0, h * 0.82, w, h), Paint()..color = Color.lerp(_schatten, stil.akzent, 0.1)!);
+    _schein(canvas, roehre.center, m * 0.85, stil.akzent, 0.42);
+    _schein(canvas, Offset(roehre.center.dx, h * 0.92), m * 0.42, stil.akzent, 0.28);
+    // Schräge Beine und Gehäuse.
+    final bein = Paint()
+      ..strokeWidth = math.max(1.5, m * 0.028)
+      ..strokeCap = StrokeCap.round
+      ..color = _schatten;
+    for (final s in const [-1.0, 1.0]) {
+      canvas.drawLine(Offset(mitte.dx + s * m * 0.28, truhe.bottom - m * 0.02), Offset(mitte.dx + s * m * 0.34, h * 0.9), bein);
+    }
+    final gehaeuse = RRect.fromRectAndRadius(truhe, Radius.circular(m * 0.05));
+    canvas.drawRRect(gehaeuse, Paint()..color = Color.lerp(_schatten, const Color(0xFF6B4A33), 0.34)!);
+    canvas.drawRRect(
+      gehaeuse,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(0.8, m * 0.008)
+        ..color = stil.akzentHell.withValues(alpha: 0.22),
+    );
+    // Lautsprecherschlitze und zwei Drehknöpfe rechts neben der Röhre.
+    final rechts = roehre.right + (truhe.right - roehre.right) / 2;
+    final schlitz = Paint()
+      ..strokeWidth = math.max(0.8, m * 0.009)
+      ..color = Colors.black.withValues(alpha: 0.6);
+    for (var i = 0; i < 6; i++) {
+      final y = roehre.top + m * (0.03 + i * 0.032);
+      canvas.drawLine(Offset(rechts - m * 0.06, y), Offset(rechts + m * 0.06, y), schlitz);
+    }
+    for (final y in const [0.3, 0.4]) {
+      canvas.drawCircle(Offset(rechts, roehre.top + m * y), m * 0.035, Paint()..color = Color.lerp(stil.akzentHell, _schatten, 0.45)!);
+    }
+    // Das Testbild: Raster, Graustufen und der große Kreis.
+    final schirm = RRect.fromRectAndRadius(roehre, Radius.circular(m * 0.09));
+    canvas.save();
+    canvas.clipRRect(schirm);
+    canvas.drawRect(
+      roehre,
+      Paint()..shader = ui.Gradient.radial(roehre.center, m * 0.42, [Color.lerp(stil.akzentHell, Colors.white, 0.35)!, stil.akzent, Color.lerp(stil.akzent, _schatten, 0.55)!], const [0, 0.6, 1]),
+    );
+    final raster = Paint()
+      ..strokeWidth = math.max(0.5, m * 0.004)
+      ..color = Colors.white.withValues(alpha: 0.35);
+    final feld = roehre.height / 8;
+    for (var x = roehre.center.dx % feld; x < roehre.right; x += feld) {
+      canvas.drawLine(Offset(x, roehre.top), Offset(x, roehre.bottom), raster);
+    }
+    for (var y = roehre.top; y < roehre.bottom; y += feld) {
+      canvas.drawLine(Offset(roehre.left, y), Offset(roehre.right, y), raster);
+    }
+    final kreis = roehre.height * 0.42;
+    canvas.save();
+    canvas.clipPath(Path()..addOval(Rect.fromCircle(center: roehre.center, radius: kreis)));
+    canvas.drawRect(roehre, Paint()..color = Color.lerp(stil.akzentHell, Colors.white, 0.5)!);
+    for (var i = 0; i < 6; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(roehre.center.dx - kreis + i * kreis / 3, roehre.center.dy - kreis * 0.42, kreis / 3 + 0.5, kreis * 0.5),
+        Paint()..color = Color.lerp(const Color(0xFF0E141B), const Color(0xFFE8F1F5), i / 5)!,
+      );
+    }
+    canvas.drawRect(Rect.fromLTWH(roehre.center.dx - kreis, roehre.center.dy + kreis * 0.2, kreis * 2, kreis * 0.2), Paint()..color = const Color(0xFF16202A));
+    canvas.restore();
+    canvas.drawCircle(
+      roehre.center,
+      kreis,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1, m * 0.012)
+        ..color = const Color(0xFF16202A).withValues(alpha: 0.8),
+    );
+    // Gewölbtes Glas: ein Lichtbogen oben links.
+    canvas.drawOval(
+      Rect.fromLTWH(roehre.left - roehre.width * 0.1, roehre.top - roehre.height * 0.55, roehre.width * 0.9, roehre.height * 0.85),
+      Paint()..color = Colors.white.withValues(alpha: 0.12),
+    );
+    canvas.restore();
+    // Geschlossener Schirm, an die Truhe gelehnt.
+    canvas.save();
+    canvas.translate(truhe.right + m * 0.13, h * 0.9);
+    canvas.rotate(-0.16);
+    final laenge = m * 0.66;
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..lineTo(-m * 0.05, -laenge * 0.66)
+        ..quadraticBezierTo(0, -laenge * 0.74, m * 0.05, -laenge * 0.66)
+        ..close(),
+      dunkel,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, -laenge * 0.66)
+        ..lineTo(0, -laenge * 0.94)
+        ..arcToPoint(Offset(m * 0.085, -laenge * 0.94), radius: Radius.circular(m * 0.0425))
+        ..lineTo(m * 0.085, -laenge * 0.88),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = math.max(1.4, m * 0.02)
+        ..color = _schatten,
+    );
+    canvas.restore();
+    // Rotlicht über der Studiotür.
+    final lampe = Offset(math.min(w * 0.13, truhe.left * 0.7 + m * 0.07), h * 0.1);
+    _schein(canvas, lampe, m * 0.34, rot, 0.6);
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: lampe, width: m * 0.17, height: m * 0.075), Radius.circular(m * 0.02)), Paint()..color = Color.lerp(rot, Colors.white, 0.3)!);
   }
 
   /// Unbekannte Akte: das Siegel als Prägung in zwei Ringen.

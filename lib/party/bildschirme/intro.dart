@@ -101,7 +101,11 @@ class IntroBildschirm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          bild,
+          // Auf dem PC bleibt das Bild so klein, dass der Text darunter ohne Rollen beginnt.
+          if (MRahmen.doppelseite(context))
+            Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).height * 0.76), child: bild))
+          else
+            bild,
           zaehler,
           if (s.istVorleser) _mappe(context, feld) else feld,
         ],

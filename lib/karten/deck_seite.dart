@@ -377,9 +377,8 @@ class _Platz extends StatelessWidget {
       label: '$platz: ${l.karten_deck_entfernen(k.titel)}',
       onTap: () => onTipp(k),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: MTipp(
         key: ValueKey('deck-platz-${k.id}'),
-        behavior: HitTestBehavior.opaque,
         onTap: () => onTipp(k),
         child: KartenKarte(def: k, figur: kartenFigurVon(figuren, k)),
       ),
@@ -408,9 +407,8 @@ class _Auswahl extends StatelessWidget {
       label: '$text, ${KartenTexte.art(def.art)}, ${KartenTexte.ladungen(def.ladungen)}',
       onTap: () => onTipp(def),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: MTipp(
         key: ValueKey('deck-karte-${def.id}'),
-        behavior: HitTestBehavior.opaque,
         onTap: () => onTipp(def),
         child: Stack(
           children: [

@@ -548,6 +548,21 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
         ],
       );
     }
+    // Auf dem PC steht das Papier links und die Szene füllt den Rest.
+    if (MRahmen.doppelseite(context)) {
+      final start = _offen == streifzugStart;
+      return PartyRahmen(
+        marke: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}),
+        titel: l.streifzug_titel,
+        scroll: start,
+        buehne: !start,
+        aktionen: aktionen,
+        linkeSpalte: start
+            ? _kopfzeile(l)
+            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_kopfzeile(l), const SizedBox(height: 12), panel]),
+        child: start ? panel : karte,
+      );
+    }
     return PartyRahmen(
       marke: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}),
       titel: l.streifzug_titel,
@@ -737,7 +752,9 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final h in hinweise) _hinweis(h),
-        SingleChildScrollView(
+        if (widget.vollbild && MRahmen.doppelseite(context))
+          for (final k in karten) Padding(padding: const EdgeInsets.only(bottom: 10), child: k)
+        else SingleChildScrollView(
           key: const ValueKey('streifzug-leiste'),
           scrollDirection: Axis.horizontal,
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final k in karten) Padding(padding: const EdgeInsets.only(right: 10), child: k)]),

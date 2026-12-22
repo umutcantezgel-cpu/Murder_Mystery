@@ -24,6 +24,7 @@ import 'bildschirme/solo_gespraeche.dart';
 import 'bildschirme/streifzug.dart';
 import 'bildschirme/titel.dart';
 import 'daten.dart';
+import 'fall_beilage.dart';
 import 'party_stil.dart';
 import 'sitzung.dart';
 import 'skript.dart';
@@ -129,7 +130,11 @@ class PartyAblauf extends StatelessWidget {
           child: KeyedSubtree(
             // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
             key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
-            child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+            // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
+            child: MRahmenBeilage(
+              beilage: FallBeilage(sitzung: s),
+              child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+            ),
           ),
         ),
       ),

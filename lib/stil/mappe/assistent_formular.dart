@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../tokens.dart';
+import '../widgets/m_rahmen.dart' show RahmenNebensache;
 import 'material.dart';
 
 /// Bausteine für Formulare auf Papier: Ankreuzfelder, Formularzeilen, ein
@@ -327,7 +328,7 @@ class MMessingKnauf extends SliderComponentShape {
 /// kommende zeigen nur ihre Nummer. Darunter liegt die Oberkante der Mappe.
 ///
 /// Für den Bildschirmleser ist die ganze Leiste eine Zeile [semantik].
-class MRegisterSchritte extends StatelessWidget {
+class MRegisterSchritte extends StatelessWidget implements RahmenNebensache {
   const MRegisterSchritte({super.key, required this.namen, required this.aktuell, this.semantik, this.farbe});
 
   final List<String> namen;

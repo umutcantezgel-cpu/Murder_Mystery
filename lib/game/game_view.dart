@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
+import '../stil/eingabe.dart';
+import '../stil/widgets/m_rahmen.dart' show MRahmen;
+import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
 import 'input/joystick.dart';
 import 'mordakte_game.dart';
@@ -29,6 +32,7 @@ class GameView extends StatefulWidget {
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
+    this.fokus,
   });
 
   final GameSession session;
@@ -47,13 +51,16 @@ class GameView extends StatefulWidget {
   /// (Rückblende im Partymodus).
   final bool steuerung;
 
+  /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
+  final FocusNode? fokus;
+
   @override
   State<GameView> createState() => _GameViewState();
 }
 
 class _GameViewState extends State<GameView> {
   late MordakteGame _game;
-  final FocusNode _focus = FocusNode(debugLabel: 'MordakteScene');
+  late final FocusNode _focus = widget.fokus ?? FocusNode(debugLabel: 'MordakteScene');
   final JoystickState _joy = JoystickState();
 
   // Nicht-Joystick-Finger: Ping (langes Drücken) und Pinch-Zoom.
@@ -96,6 +103,13 @@ class _GameViewState extends State<GameView> {
       _game = _createGame(widget.session);
       WidgetsBinding.instance.addPostFrameCallback((_) => prev.dispose());
     }
+    // Ist die Szene wieder frei und nichts anderes gewählt, gehören ihr die Tasten.
+    if (widget.steuerung && !old.steuerung) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final jetzt = FocusManager.instance.primaryFocus;
+        if (mounted && widget.steuerung && (jetzt == null || jetzt is FocusScopeNode) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
+      });
+    }
   }
 
   @override
@@ -104,7 +118,7 @@ class _GameViewState extends State<GameView> {
     _joy.removeListener(_onJoy);
     _joy.dispose();
     _game.dispose();
-    _focus.dispose();
+    if (widget.fokus == null) _focus.dispose();
     super.dispose();
   }
 
@@ -199,6 +213,9 @@ class _GameViewState extends State<GameView> {
   @override
   Widget build(BuildContext context) {
     final pad = MediaQuery.paddingOf(context);
+    // Am PC führen Maus und Tasten: Der Joystick ruht unsichtbar, der Knopf nennt seine Taste.
+    // Ein Tablet quer ist ebenso breit, braucht aber den Joystick.
+    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
@@ -227,7 +244,7 @@ class _GameViewState extends State<GameView> {
               },
               onPointerSignal: _onSignal,
               child: CustomPaint(
-                painter: JoystickPainter(_joy, rest, _game.palette.accent),
+                painter: JoystickPainter(_joy, rest, _game.palette.accent, ruhend: !amPc),
                 size: size,
               ),
             ),
@@ -238,6 +255,12 @@ class _GameViewState extends State<GameView> {
                 width: _buttonSize,
                 height: _buttonSize,
                 child: ActionButton(game: _game, size: _buttonSize),
+              ),
+            if (widget.steuerung && amPc)
+              Positioned(
+                right: _buttonMargin + pad.right + _buttonSize + 6,
+                bottom: _buttonMargin + pad.bottom + _buttonSize / 2 - 12,
+                child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
               ),
           ],
         );

@@ -5,9 +5,37 @@ import 'm_ganze_worte.dart';
 import 'm_hintergrund.dart';
 import 'roll_flaeche.dart';
 
+/// Ein Knopf im Fuß eines [MRahmen], der sagt, ob er die Hauptaktion ist. Auf
+/// der Doppelseite stehen Hauptaktionen über den übrigen Knöpfen.
+abstract interface class RahmenKnopf {
+  bool get hauptaktion;
+
+  /// Gerade ohne Wirkung.
+  bool get gesperrt;
+}
+
+/// Bedienelement, zu dem die Eingabetaste nie von selbst springt (Schalter, Schrittanzeige).
+abstract interface class RahmenNebensache {}
+
+/// Beilage für die linke Spalte aller Doppelseiten darunter, solange ein
+/// Bildschirm dort nichts Eigenes zeigt (am Abend: Akte und Verlauf der Nacht).
+class MRahmenBeilage extends InheritedWidget {
+  const MRahmenBeilage({super.key, required this.beilage, required super.child});
+
+  final Widget beilage;
+
+  static Widget? von(BuildContext context) => context.dependOnInheritedWidgetOfExactType<MRahmenBeilage>()?.beilage;
+
+  @override
+  bool updateShouldNotify(MRahmenBeilage alt) => alt.beilage != beilage;
+}
+
 /// Seitenrahmen des Spiels: Hintergrund ([MHintergrund]), Kopf (Marke, Titel,
 /// Untertitel), Inhalt und ein Fuß mit Aktionen. Der Inhalt ist auf
 /// [MMass.breite] begrenzt und rollt, solange [scroll] gilt.
+///
+/// Auf breiten Bildschirmen wird daraus eine Doppelseite: links Titel und
+/// Knöpfe, rechts der Inhalt.
 class MRahmen extends StatelessWidget {
   const MRahmen({
     super.key,
@@ -18,7 +46,13 @@ class MRahmen extends StatelessWidget {
     this.aktionen = const [],
     this.scroll = true,
     this.kopf,
+    this.linkeSpalte,
+    this.einspaltig = false,
+    this.buehne = false,
   });
+
+  /// Schlüssel eines Satzes unter den [aktionen], der die Knöpfe erklärt.
+  static const hinweisSchluessel = ValueKey('fuss-hinweis');
 
   final Widget child;
   final String? marke;
@@ -32,54 +66,177 @@ class MRahmen extends StatelessWidget {
   /// Eigener Kopf über dem Inhalt (z. B. Schrittanzeige), unter Marke und Titel.
   final Widget? kopf;
 
+  /// Steht auf breiten Bildschirmen fest in der linken Spalte unter dem Titel,
+  /// sonst vor dem Inhalt.
+  final Widget? linkeSpalte;
+
+  /// Auch auf breiten Bildschirmen eine einzelne Spalte.
+  final bool einspaltig;
+
+  /// Auf der Doppelseite füllt der Inhalt die ganze rechte Seite bis an den Rand:
+  /// für Szenen, die Platz brauchen.
+  final bool buehne;
+
+  /// Ab dieser Breite wird aus der Seite eine Doppelseite (PC, Steam Deck, großes Tablet quer).
+  static const doppelseiteAb = 1100.0;
+
+  /// Breite der linken Spalte der Doppelseite.
+  static const _spalte = 340.0;
+
+  /// Größte Breite des Inhalts auf der Doppelseite.
+  static const _inhaltBreit = 820.0;
+
+  /// Liegt die Seite als Doppelseite? Bildschirme mit eigenem breitem Aufbau fragen hier nach.
+  static bool doppelseite(BuildContext context) => MediaQuery.sizeOf(context).width >= doppelseiteAb;
+
   @override
   Widget build(BuildContext context) {
+    final breit = !einspaltig && doppelseite(context) && (titel != null || linkeSpalte != null);
+    return MHintergrund(child: SafeArea(child: breit ? _doppelseite(context) : _einspaltig(context)));
+  }
+
+  /// Marke, Titel und Untertitel.
+  List<Widget> _kopfzeilen(MSchrift s, {double titelGroesse = 30}) => [
+        if (marke != null) Text(marke!.toUpperCase(), style: s.marke),
+        if (marke != null) const SizedBox(height: 6),
+        if (titel != null) MGanzeWorte(titel!, stil: s.titel.copyWith(fontSize: titelGroesse), minimum: 20),
+        if (untertitel != null) ...[const SizedBox(height: 6), Text(untertitel!, style: s.leise)],
+      ];
+
+  Widget _einspaltig(BuildContext context) {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final inhalt = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: scroll ? MainAxisSize.min : MainAxisSize.max,
       children: [
-        if (marke != null) Text(marke!.toUpperCase(), style: s.marke),
-        if (marke != null) const SizedBox(height: 6),
-        if (titel != null) MGanzeWorte(titel!, stil: s.titel, minimum: 20),
-        if (untertitel != null) ...[const SizedBox(height: 6), Text(untertitel!, style: s.leise)],
+        ..._kopfzeilen(s),
         if (titel != null || untertitel != null) const SizedBox(height: MMass.s20),
         if (kopf != null) ...[kopf!, const SizedBox(height: MMass.s16)],
+        if (linkeSpalte != null) ...[linkeSpalte!, const SizedBox(height: MMass.s24)],
         if (scroll) child else Expanded(child: child),
       ],
     );
-    return MHintergrund(
-      child: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: MMass.breite),
-                  child: scroll
-                      ? RollFlaeche(padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s24, MMass.s20, MMass.s24), child: inhalt)
-                      : Padding(padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s24, MMass.s20, MMass.s12), child: inhalt),
+    return Column(
+      children: [
+        Expanded(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: MMass.breite),
+              child: scroll
+                  ? RollFlaeche(padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s24, MMass.s20, MMass.s24), child: inhalt)
+                  : Padding(padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s24, MMass.s20, MMass.s12), child: inhalt),
+            ),
+          ),
+        ),
+        if (aktionen.isNotEmpty)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: f.grund.withValues(alpha: 0.94),
+              border: Border(top: BorderSide(color: f.linie)),
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: MMass.breite),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s12, MMass.s20, MMass.s12),
+                  child: Wrap(alignment: WrapAlignment.end, spacing: MMass.s12, runSpacing: MMass.s8, children: aktionen),
                 ),
               ),
             ),
-            if (aktionen.isNotEmpty)
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: f.grund.withValues(alpha: 0.94),
-                  border: Border(top: BorderSide(color: f.linie)),
+          ),
+      ],
+    );
+  }
+
+  /// Links stehen Titel, eigene Spalte und Knöpfe fest, rechts rollt der Inhalt.
+  Widget _doppelseite(BuildContext context) {
+    final f = MFarben.von(context);
+    final s = MSchrift.von(context);
+    // Die Hauptaktion steht zuoberst; ein Satz, der die Knöpfe erklärt, bleibt über ihnen.
+    final saetze = [for (final a in aktionen) if (a.key != null && a.key == hinweisSchluessel) a];
+    bool haupt(Widget a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion;
+    final uebrige = [for (final a in aktionen) if (!saetze.contains(a)) a];
+    final knoepfe = [...uebrige.where(haupt), ...uebrige.where((a) => !haupt(a))];
+    final beilage = linkeSpalte ?? MRahmenBeilage.von(context);
+    final links = LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        padding: const EdgeInsets.only(top: MMass.s32, bottom: MMass.s32),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: (box.maxHeight - 2 * MMass.s32).clamp(0, double.infinity)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ..._kopfzeilen(s, titelGroesse: 38),
+                  if (beilage != null) ...[if (titel != null) const SizedBox(height: MMass.s24), beilage],
+                ],
+              ),
+              if (aktionen.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: MMass.s32),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ...saetze,
+                      for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), k],
+                    ],
+                  ),
                 ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: MMass.breite),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s12, MMass.s20, MMass.s12),
-                      child: Wrap(alignment: WrapAlignment.end, spacing: MMass.s12, runSpacing: MMass.s8, children: aktionen),
+            ],
+          ),
+        ),
+      ),
+    );
+    final inhalt = kopf == null
+        ? child
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: scroll ? MainAxisSize.min : MainAxisSize.max,
+            children: [kopf!, const SizedBox(height: MMass.s16), if (scroll) child else Expanded(child: child)],
+          );
+    if (buehne) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(width: MMass.s32),
+          SizedBox(width: _spalte, child: FocusTraversalGroup(child: links)),
+          const SizedBox(width: MMass.s32),
+          Expanded(child: inhalt),
+        ],
+      );
+    }
+    const polster = EdgeInsets.fromLTRB(MMass.s32, MMass.s32, MMass.s24, MMass.s32);
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _spalte + _inhaltBreit + 3 * MMass.s32),
+        child: Padding(
+          padding: const EdgeInsets.only(left: MMass.s32),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(width: _spalte, child: FocusTraversalGroup(child: links)),
+              const SizedBox(width: MMass.s32),
+              // Falz zwischen den Seiten.
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: MMass.s32),
+                child: Container(
+                  width: 1,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [f.akzent.withValues(alpha: 0), f.akzent.withValues(alpha: 0.4), f.akzent.withValues(alpha: 0)],
                     ),
                   ),
                 ),
               ),
-          ],
+              Expanded(child: scroll ? RollFlaeche(padding: polster, child: inhalt) : Padding(padding: polster, child: inhalt)),
+            ],
+          ),
         ),
       ),
     );

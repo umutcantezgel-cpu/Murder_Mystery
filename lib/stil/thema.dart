@@ -193,6 +193,16 @@ class AkteStil {
     sigel: 'BP',
   );
 
+  /// Sendeschluss: Blaugrau der Bildröhre und das Rotlicht im Studio.
+  static const sendeschluss = AkteStil(
+    id: 'sendeschluss',
+    akzent: Color(0xFF8FB3C7),
+    akzentHell: Color(0xFFC3DAE6),
+    hintergrund: Color(0xFF10161F),
+    akzent2: Color(0xFFC8483C),
+    sigel: 'SE',
+  );
+
   /// Stil einer Akte nach Kennung; unbekannte Akten bekommen Kerzenmessing.
   static AkteStil fuer(String akteId) => switch (akteId) {
         'schlosskeller' => schlosskeller,
@@ -200,6 +210,7 @@ class AkteStil {
         'ravensmoor' => ravensmoor,
         'nachtexpress' => nachtexpress,
         'blue_palm' => blauePalme,
+        'sendeschluss' => sendeschluss,
         _ => kerzenmessing,
       };
 

@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../klang/klang.dart';
 import '../tokens.dart';
+import 'm_rahmen.dart' show RahmenNebensache;
 
 /// Kleiner Messingknopf mit Lautsprecher: schaltet den Ton an oder aus und
 /// merkt sich die Wahl. [an] und [aus] beschriften ihn für den Bildschirmleser
 /// (der jeweils aktuelle Zustand).
-class MTonSchalter extends StatelessWidget {
+class MTonSchalter extends StatelessWidget implements RahmenNebensache {
   const MTonSchalter({super.key, required this.an, required this.aus});
 
   final String an;

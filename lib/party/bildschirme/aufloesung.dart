@@ -42,10 +42,15 @@ class AufloesungBildschirm extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final k in s.erzaehler) ...[
-              if (_rolle(k) case final r?) _Rolle(sitzung: s, rolle: r),
-              ErzaehlerFeld(sitzung: s, kennungen: [k]),
-            ],
+            // Ein Feld für alle: eine Stimme, die der Reihe nach liest, und ein Schalter.
+            ErzaehlerFeld(
+              sitzung: s,
+              kennungen: s.erzaehler,
+              vorher: (k) => switch (_rolle(k)) {
+                final r? => _Rolle(sitzung: s, rolle: r),
+                null => null,
+              },
+            ),
             if (s.nachspiel case final n when n.isNotEmpty) ...[
               const SizedBox(height: 12),
               _Nachspiel(sitzung: s, saetze: n),
@@ -61,86 +66,92 @@ class AufloesungBildschirm extends StatelessWidget {
 
   Widget _ende(BuildContext context) {
     final ende = s.ende;
-    final taeter = s.pfad;
+    final breit = MRahmen.doppelseite(context);
+    final farbe = ende.richtig ? const Color(0xFF2F6B37) : MRoh.stempelRot;
+    final stempel = RepaintBoundary(
+      child: MStempel(
+        text: ende.richtig ? _de.verdict_stamp_solid : _de.verdict_stamp_wrong,
+        farbe: farbe,
+        groesse: breit ? 30 : 20,
+        winkel: -0.14,
+        aufschlagen: true,
+      ),
+    );
+    final punkte = _Wert(titel: s.ui('ui.aufloesung.punkte_titel'), wert: s.ui('ui.aufloesung.punkte', {'punkte': '${s.spiel.punkte}'}));
+    // Eine Akte mit fester Lösung kennt keinen Fall-Code; der Code ließe sich nirgends eingeben.
+    final code = [
+      if (!s.daten.kanon.festeLoesung) ...[
+        _Feldname(s.ui('ui.aufloesung.code_titel')),
+        const SizedBox(height: 4),
+        Text(s.fallCode.code, style: MPapierSchrift.maschine.copyWith(fontSize: 22, letterSpacing: 2.4)),
+        const SizedBox(height: 4),
+        Text(s.ui('ui.aufloesung.code_hinweis'), style: MPapierSchrift.leise),
+        const SizedBox(height: 12),
+      ],
+      // Teilen: eine Karte ohne Täter, mit Fall-Code zum Nachspielen.
+      Align(alignment: Alignment.centerLeft, child: _teilen(context)),
+    ];
+    final dank = [
+      const SizedBox(height: 20),
+      const _Trennlinie(),
+      const SizedBox(height: 12),
+      Text(s.ui('ui.aufloesung.dank'), style: MPapierSchrift.hand.copyWith(fontSize: 22)),
+    ];
     final mappe = MAktenmappe(
       reiter: s.kanon.fall['titel'] as String,
-      farbe: ende.richtig ? const Color(0xFF2F6B37) : MRoh.stempelRot,
+      farbe: farbe,
       siegel: AkteStil.fuer(s.daten.fall).sigel,
       blaetter: 3,
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+      padding: breit ? const EdgeInsets.fromLTRB(30, 28, 30, 28) : const EdgeInsets.fromLTRB(18, 18, 18, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
-        children: [
-          // Punkte und Urteilsstempel nebeneinander; wird es zu eng, rutscht der Stempel darunter.
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            children: [
-              _Wert(titel: s.ui('ui.aufloesung.punkte_titel'), wert: s.ui('ui.aufloesung.punkte', {'punkte': '${s.spiel.punkte}'})),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
-                child: RepaintBoundary(
-                  child: MStempel(
-                    text: ende.richtig ? _de.verdict_stamp_solid : _de.verdict_stamp_wrong,
-                    farbe: ende.richtig ? const Color(0xFF2F6B37) : MRoh.stempelRot,
-                    groesse: 20,
-                    winkel: -0.14,
-                    aufschlagen: true,
-                  ),
+        children: breit
+            ? [
+                // Aufgeschlagen: links das große Foto, rechts Urteil, Punkte und Fall-Code.
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(width: 250, child: _grossesFoto()),
+                    const SizedBox(width: 40),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Align(alignment: Alignment.centerRight, child: Padding(padding: const EdgeInsets.fromLTRB(0, 6, 6, 18), child: stempel)),
+                          punkte,
+                          ...code,
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
-          _Feldname(s.ui('ui.aufloesung.taeter_titel')),
-          const SizedBox(height: 8),
-          MBildZeile(
-            bild: ExcludeSemantics(
-              child: MFotoabzug(
-                look: s.figurAussehen(taeter),
-                groesse: 76,
-                neigung: -0.04,
-                klammer: true,
-                akzent: s.figurFarbe(taeter),
-              ),
-            ),
-            text: MGanzwortText(s.figurName(taeter), style: MPapierSchrift.ueberschrift),
-          ),
-          const SizedBox(height: 20),
-          // Eine Akte mit fester Lösung kennt keinen Fall-Code; der Code ließe sich nirgends eingeben.
-          if (!s.daten.kanon.festeLoesung) ...[
-            _Feldname(s.ui('ui.aufloesung.code_titel')),
-            const SizedBox(height: 4),
-            Text(s.fallCode.code, style: MPapierSchrift.maschine.copyWith(fontSize: 22, letterSpacing: 2.4)),
-            const SizedBox(height: 4),
-            Text(s.ui('ui.aufloesung.code_hinweis'), style: MPapierSchrift.leise),
-            const SizedBox(height: 12),
-          ],
-          // Teilen: eine Karte ohne Täter, mit Fall-Code zum Nachspielen.
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Builder(
-              builder: (knopf) => MKnopf(
-                text: _de.teilen_knopf,
-                art: MKnopfArt.zweit,
-                icon: Icons.ios_share_rounded,
-                onPressed: () {
-                  final box = knopf.findRenderObject() as RenderBox?;
-                  abendTeilen(context, s, ursprung: box == null ? null : box.localToGlobal(Offset.zero) & box.size);
-                },
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          const _Trennlinie(),
-          const SizedBox(height: 12),
-          Text(s.ui('ui.aufloesung.dank'), style: MPapierSchrift.hand.copyWith(fontSize: 22)),
-        ],
+                ...dank,
+              ]
+            : [
+                // Punkte und Urteilsstempel nebeneinander; wird es zu eng, rutscht der Stempel darunter.
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  children: [
+                    punkte,
+                    Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 14), child: stempel),
+                  ],
+                ),
+                _Feldname(s.ui('ui.aufloesung.taeter_titel')),
+                const SizedBox(height: 8),
+                MBildZeile(bild: _foto(76), text: MGanzwortText(s.figurName(s.pfad), style: MPapierSchrift.ueberschrift)),
+                const SizedBox(height: 20),
+                ...code,
+                ...dank,
+              ],
       ),
     );
     return PartyRahmen(
       marke: s.ui('ui.aufloesung.ende_marke'),
+      titel: breit ? ende.name : null,
       // Der Abend ist zu Ende: in der Detektei beginnt ein neuer Abend; im Abend
       // der Weg über die Belohnung (Karten, Erfahrung, Rang).
       aktionen: [
@@ -154,13 +165,50 @@ class AufloesungBildschirm extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Der Name des Endes als Seitentitel (wie im Rahmen), aber ohne Bruch im Wort.
-          MGanzwortText(ende.name, style: context.schrift.titel),
-          const SizedBox(height: MMass.s20),
+          if (!breit) ...[
+            MGanzwortText(ende.name, style: context.schrift.titel),
+            const SizedBox(height: MMass.s20),
+          ],
           Padding(padding: const EdgeInsets.only(top: 6, bottom: 14), child: mappe),
         ],
       ),
     );
   }
+
+  Widget _foto(double groesse) => ExcludeSemantics(
+        child: MFotoabzug(
+          look: s.figurAussehen(s.pfad),
+          groesse: groesse,
+          neigung: -0.04,
+          klammer: true,
+          akzent: s.figurFarbe(s.pfad),
+        ),
+      );
+
+  /// Wer es war, als großer Abzug mit dem Namen darunter.
+  Widget _grossesFoto() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _Feldname(s.ui('ui.aufloesung.taeter_titel')),
+          const SizedBox(height: 14),
+          Center(child: _foto(210)),
+          const SizedBox(height: 14),
+          MGanzwortText(s.figurName(s.pfad), style: MPapierSchrift.titel),
+        ],
+      );
+
+  Widget _teilen(BuildContext context) => Builder(
+        builder: (knopf) => MKnopf(
+          text: _de.teilen_knopf,
+          art: MKnopfArt.zweit,
+          icon: Icons.ios_share_rounded,
+          onPressed: () {
+            final box = knopf.findRenderObject() as RenderBox?;
+            abendTeilen(context, s, ursprung: box == null ? null : box.localToGlobal(Offset.zero) & box.size);
+          },
+        ),
+      );
 }
 
 /// Rolle einer Kennung `aufloesung.<rolle>` oder `aufloesung.<rolle>.<taeter|unschuldig>`.
