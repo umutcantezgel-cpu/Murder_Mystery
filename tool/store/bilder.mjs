@@ -1,6 +1,7 @@
 // Store-Bilder: nimmt das Spiel aus dem aktuellen Web-Build auf und setzt daraus die Screenshots
 // und die Funktionsgrafik für Google Play und den App Store, deutsch und englisch.
-// Aufruf: node tool/store/bilder.mjs [--build <ordner>] [--ausgabe <ordner>] [--warten <ms>] [--nur-setzen]
+// Aufruf: node tool/store/bilder.mjs [--build <ordner>] [--ausgabe <ordner>] [--warten <ms>] [--parallel <n>] [--nur <motiv,…>] [--nur-setzen]
+//   --nur         nimmt nur diese Motive neu auf (die übrigen Aufnahmen müssen vorliegen)
 //   --nur-setzen  nimmt die vorhandenen Aufnahmen unter <ausgabe>/roh und setzt nur die Bilder neu
 // Ergebnis (Vorgabe build/store-bilder):
 //   play/<sprache>/…       Texte aus store/metadata/android und images/ im Aufbau von fastlane supply
@@ -33,9 +34,10 @@ const zahl = {
 
 // Kein Ende und keine Auflösung: Sie zeigen den Täter.
 const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${extra}#/party`;
+// `laenger`: zusätzliche Wartezeit in ms, bis alle Mappen auf dem Schreibtisch liegen.
 const motive = [
   { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen'), licht: '#7A2230', de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night, in German'] },
-  { id: 'detektei', route: '', licht: '#8A5A1E', de: [`${zahl.de}.|Jede lösbar.`, 'Such dir einen Fall aus'], en: [`${zahl.en}.|All solvable.`, 'Pick a file from the desk'] },
+  { id: 'detektei', route: '', laenger: 14000, licht: '#8A5A1E', de: [`${zahl.de}.|Jede lösbar.`, 'Such dir einen Fall aus'], en: [`${zahl.en}.|All solvable.`, 'Pick a file from the desk'] },
   { id: 'gespraech', route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), licht: '#7A2230', de: ['Frag nach.|Oder bluff.', 'Zeugen merken sich, wie du fragst'], en: ['Ask nicely.|Or bluff.', 'Witnesses remember how you ask'] },
   { id: 'bluepalm', route: abend('blue_palm', 'entscheidungen', '&zoom=0.9'), licht: '#6A2A8C', de: ['Geh durch|den Tatort.', 'Räume durchsuchen, Spuren sichern'], en: ['Walk through|the scene.', 'Search rooms, secure the evidence'] },
   { id: 'rollen', route: abend('schlosskeller', 'rollen'), licht: '#8A5A1E', de: ['Jede Rolle hat|ein Geheimnis.', 'Reihum am Handy, verdeckt gelesen'], en: ['Every role|hides a secret.', 'Pass the phone, read in private'] },
@@ -63,17 +65,20 @@ const fehler = [];
 async function aufnehmen() {
   const server = await starteServer(build);
   const base = `http://127.0.0.1:${server.address().port}/`;
-  const offen = Object.entries(geraete).flatMap(([geraet, g]) => motive.map((m) => ({ geraet, g, m })));
+  const nur = opt('nur', '').split(',').filter(Boolean);
+  const offen = Object.entries(geraete).flatMap(([geraet, g]) => motive.filter((m) => !nur.length || nur.includes(m.id)).map((m) => ({ geraet, g, m })));
   const arbeiter = async () => {
     for (let auftrag = offen.shift(); auftrag; auftrag = offen.shift()) {
       const { geraet, g, m } = auftrag;
       const context = await browser.newContext({ locale: 'de-DE', viewport: { width: g.width, height: g.height }, deviceScaleFactor: g.faktor });
       await context.addInitScript(() => localStorage.setItem('flutter.mordakte.name', JSON.stringify('Ermittlerin')));
+      // Ohne Grafikkarte braucht ein einziges Bild der Szene bis zu einer Minute.
+      context.setDefaultTimeout(180000);
       const seite = await context.newPage();
       seite.on('pageerror', (e) => fehler.push(`${m.id}@${geraet}: ${e.message}`));
       await seite.goto(base + m.route, { waitUntil: 'load' });
-      await seite.locator('flt-glass-pane, flutter-view').first().waitFor({ state: 'attached', timeout: 30000 });
-      await seite.waitForTimeout(warte);
+      await seite.locator('flt-glass-pane, flutter-view').first().waitFor({ state: 'attached' });
+      await seite.waitForTimeout(warte + (m.laenger ?? 0));
       // Auf langsamen Rechnern ist die Szene dann manchmal noch schwarz; ein leeres Bild ist als JPEG winzig.
       const mindestens = g.width * g.height * g.faktor ** 2 * 0.06;
       let bild = await seite.screenshot({ type: 'jpeg', quality: 95 });
@@ -87,7 +92,7 @@ async function aufnehmen() {
       await context.close();
     }
   };
-  await Promise.all([arbeiter(), arbeiter(), arbeiter()]);
+  await Promise.all(Array.from({ length: Number(opt('parallel', '3')) }, arbeiter));
   server.close();
 }
 

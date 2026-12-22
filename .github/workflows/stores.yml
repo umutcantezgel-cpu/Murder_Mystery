@@ -195,7 +195,8 @@ jobs:
           flutter pub get
           flutter build web --release --no-web-resources-cdn
       - name: Screenshots und Grafiken zeichnen
-        run: node tool/store/bilder.mjs
+        # Der Runner hat keine Grafikkarte: nacheinander und mit mehr Geduld.
+        run: node tool/store/bilder.mjs --parallel 1 --warten 25000
       - name: Bilder sichern
         uses: actions/upload-artifact@v4
         with:
