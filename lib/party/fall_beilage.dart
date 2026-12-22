@@ -68,7 +68,9 @@ class _Verlauf extends StatelessWidget {
         PartyPhase.intro => 1,
         PartyPhase.gespraeche || PartyPhase.entscheidungen || PartyPhase.gruppenwahl || PartyPhase.bonus || PartyPhase.resuemee => 1 + runde.clamp(1, 3),
         PartyPhase.anklage || PartyPhase.finale => 5,
-        PartyPhase.aufloesung || PartyPhase.ende => 6,
+        PartyPhase.aufloesung => 6,
+        // Alles durchgestrichen.
+        PartyPhase.ende => 7,
       };
 
   @override

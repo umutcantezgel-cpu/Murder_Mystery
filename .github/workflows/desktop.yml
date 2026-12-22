@@ -6,7 +6,7 @@ name: PC-Builds (Steam)
 on:
   push:
     branches: [main, 'claude/project-thread-a0rkj0']
-    paths-ignore: ['planung/**', 'docs/**', 'store/**', 'android/**', 'ios/**', '**.md']
+    paths-ignore: ['planung/**', 'docs/**', 'store/**', 'android/**', 'ios/**', 'steam/bilder/**', 'steam/texte/**', 'tool/steam/**', '**.md']
   workflow_dispatch:
     inputs:
       steam_hochladen:
@@ -141,7 +141,8 @@ jobs:
 
   macos:
     name: macOS (ohne Apple-Signatur)
-    runs-on: macos-15
+    # Intel-Mac: eigene Warteschlange, meist schneller frei. Das Programm läuft auf Intel und Apple Silicon.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
