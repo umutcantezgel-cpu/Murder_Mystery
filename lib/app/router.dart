@@ -16,6 +16,7 @@ import '../detektei/sammlung_seite.dart';
 import '../detektei/steckbrief_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
+import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
 import '../party/skript.dart';
@@ -157,7 +158,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.detektei, pageBuilder: (c, s) => _fade(c, s, const DetekteiSeite())),
     GoRoute(
       path: Routes.akte,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, AkteSeite(akteId: s.pathParameters['id'] ?? ''))),
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.start, AkteSeite(akteId: id))));
+      },
     ),
     GoRoute(
       path: Routes.druckmappe,
@@ -172,7 +176,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.steckbriefe,
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
-        return _fade(c, s, _zurueckNach(Routes.akteVon(id), SteckbriefSeite(akteId: id)));
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), SteckbriefSeite(akteId: id))));
       },
     ),
     GoRoute(

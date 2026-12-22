@@ -165,12 +165,30 @@ class Musikregie {
     if (_besitzer == null) _stelle(_zuhause);
   }
 
+  Timer? _blick;
+
+  /// Jemand blättert in der Akte [akte]: Nach einem Augenblick wechselt die
+  /// Titelmusik zu ihrer Musik, noch ohne Spannung. Eine aufgelegte Platte
+  /// bleibt liegen, ein Gastgerät still. [verlassen] gibt die Musik zurück.
+  void blick(Object besitzer, String akte) {
+    final eigen = akteKlang[akte];
+    if (_lage != null || identical(_bild, klangGast) || platte.value != null) return;
+    _besitzer = besitzer;
+    _blick?.cancel();
+    // Wer nur durchblättert, wechselt nicht bei jeder Akte die Musik.
+    _blick = Timer(const Duration(milliseconds: 500), () {
+      if (!identical(_besitzer, besitzer) || _lage != null) return;
+      _stelle(eigen == null ? klangDetektei : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, atmosphaere: eigen.atmosphaere));
+    });
+  }
+
   /// Beim App-Start: Die Detektei beginnt (Klang wartet damit, bis er bereit ist).
   void beginnen() => _stelle(_zuhause);
 
   /// Ein Bildschirm übernimmt die Musik; [verlassen] gibt sie zurück.
   void lage(Object besitzer, AbendLage neu) {
     final vorher = identical(_besitzer, besitzer) ? _lage : null;
+    _blick?.cancel();
     _besitzer = besitzer;
     if (neu == vorher) return;
     _lage = neu;
@@ -225,6 +243,7 @@ class Musikregie {
   /// der Belohnungsseite, bis es selbst einen Abend führt oder neu startet:
   /// Sechs Telefone mit Titelmusik am selben Tisch wären ein Durcheinander.
   void gast(Object besitzer) {
+    _blick?.cancel();
     _besitzer = besitzer;
     _lage = null;
     _stelle(klangGast);
@@ -233,10 +252,11 @@ class Musikregie {
   /// [besitzer] gibt die Musik zurück: nach dem eigenen Abend an die Detektei.
   void verlassen(Object besitzer) {
     if (!identical(_besitzer, besitzer)) return;
-    final eigen = _lage != null;
+    _blick?.cancel();
     _besitzer = null;
     _lage = null;
-    if (eigen) _stelle(_zuhause);
+    // Ein Gastgerät schweigt weiter.
+    if (!identical(_bild, klangGast) && _bild != _zuhause) _stelle(_zuhause);
   }
 
   void _stelle(Klangbild b) {
@@ -259,6 +279,47 @@ class Musikregie {
       _pausenplan(!spielt);
     });
   }
+}
+
+/// Lässt die Musik der Akte [akte] laufen, solange [child] zu sehen ist:
+/// Aktenseite, Steckbriefe, Einrichtung eines Abends.
+class AktenMusik extends StatefulWidget {
+  const AktenMusik({super.key, required this.akte, required this.child});
+
+  /// `null`, solange noch keine Akte gewählt ist.
+  final String? akte;
+  final Widget child;
+
+  @override
+  State<AktenMusik> createState() => _AktenMusikState();
+}
+
+class _AktenMusikState extends State<AktenMusik> {
+  @override
+  void initState() {
+    super.initState();
+    _folge();
+  }
+
+  @override
+  void didUpdateWidget(AktenMusik alt) {
+    super.didUpdateWidget(alt);
+    if (alt.akte != widget.akte) _folge();
+  }
+
+  void _folge() {
+    final a = widget.akte;
+    if (a != null) Musikregie.instanz.blick(this, a);
+  }
+
+  @override
+  void dispose() {
+    Musikregie.instanz.verlassen(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Hängt die Musik an den laufenden Abend: folgt Abschnitt, Runde und Funden

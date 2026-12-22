@@ -5916,7 +5916,7 @@ abstract class L {
   /// Regler im Profil: Lautstärke der Erzählerstimme
   ///
   /// In de, this message translates to:
-  /// **'Erzählerstimme'**
+  /// **'Erzähler'**
   String get ton_stimme;
 
   /// Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten

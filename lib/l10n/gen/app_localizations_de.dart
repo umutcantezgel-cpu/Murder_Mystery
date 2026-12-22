@@ -3425,7 +3425,7 @@ class LDe extends L {
   String get ton_musik => 'Musik';
 
   @override
-  String get ton_stimme => 'Erzählerstimme';
+  String get ton_stimme => 'Erzähler';
 
   @override
   String get platten_titel => 'Plattenkiste';

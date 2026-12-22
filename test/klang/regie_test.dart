@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/regie.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
@@ -41,5 +42,35 @@ void main() {
     expect(klangbildFuer(bei(PartyPhase.aufloesung, 'ende_justizirrtum')).musik, 'aufloesung_dunkel');
     expect(stichFuer(bei(PartyPhase.finale), bei(PartyPhase.aufloesung, 'ende_eskalation')), 'ende_eskalation');
     expect(stichFuer(bei(PartyPhase.anklage), bei(PartyPhase.finale)), 'stich_enthuellung');
+  });
+
+  testWidgets('Wer eine Akte aufschlägt, hört ihre Musik; danach wieder die Titelmusik', (tester) async {
+    final r = Musikregie.instanz;
+    await tester.pumpWidget(const AktenMusik(akte: 'ravensmoor', child: SizedBox()));
+    expect(r.bild.musik, isNot('ravensmoor'), reason: 'erst nach einem Augenblick');
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, 'ravensmoor');
+    expect(r.bild.spannung, 0);
+    await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, 'siegel');
+    await tester.pumpWidget(const SizedBox());
+    expect(r.bild.musik, 'detektei');
+
+    // Eine aufgelegte Platte bleibt liegen.
+    r.auflegen('nachtexpress');
+    await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, 'nachtexpress');
+    await tester.pumpWidget(const SizedBox());
+    r.auflegen(null);
+
+    // Ein Gastgerät schweigt auch danach.
+    final gast = Object();
+    r.gast(gast);
+    r.verlassen(gast);
+    await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, isNull);
   });
 }

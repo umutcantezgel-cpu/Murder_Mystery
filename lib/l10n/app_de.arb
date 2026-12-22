@@ -2187,7 +2187,7 @@
   "@ton_musik": {
     "description": "Profil: Regler für die Musik"
   },
-  "ton_stimme": "Erzählerstimme",
+  "ton_stimme": "Erzähler",
   "@ton_stimme": {
     "description": "Regler im Profil: Lautstärke der Erzählerstimme"
   },

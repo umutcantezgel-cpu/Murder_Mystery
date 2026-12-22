@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart' show AkteStand;
 import '../stil/stil.dart';
@@ -166,7 +167,7 @@ class _HuelleState extends State<_Huelle> with SingleTickerProviderStateMixin {
                 ),
               ),
               const SizedBox(height: 6),
-              Text(titel, style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.25, color: p == null ? MRoh.tinteLeise : MRoh.tinte)),
+              GanzeWorte(titel, style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.25, color: p == null ? MRoh.tinteLeise : MRoh.tinte)),
             ],
           ),
         ),
