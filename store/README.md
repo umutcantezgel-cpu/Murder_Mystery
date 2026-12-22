@@ -63,8 +63,9 @@ Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts
 - Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`
 - Vorschauvideo (24 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite): derselbe
   Web-Build, dann `node tool/store/film.mjs`. Szenen, Texte und Musik stehen oben in der Datei; `--probe` zeigt vorab, was
-  zu sehen ist. Der App Store nimmt die Datei direkt, Play verlangt ein YouTube-Video: hochladen, öffentlich oder nicht
-  gelistet, ohne Werbung und ohne Altersbeschränkung, dann den Link in den Eintrag setzen.
+  zu sehen ist. Hochkant-Filme in App Store Connect von Hand bei den Screenshots (iPhone 6,9 Zoll) hochladen, fastlane
+  kann das nicht. Play verlangt ein YouTube-Video: Quer-Film hochladen, öffentlich oder nicht gelistet, ohne Werbung und
+  ohne Altersbeschränkung, dann den Link als einzige Zeile in `metadata/android/<sprache>/video.txt` ablegen.
 - Webseite zum Spiel: Texte in `tool/store/webseite_texte.mjs`, dann `node tool/store/webseite.mjs`; mit `--bilder` nimmt es
   auch die Bilder neu auf
 - Play-Paket: `bash tool/ci/build_aab.sh`, iOS-Archiv (nur auf dem Mac): `bash tool/ci/build_ios_store.sh`
