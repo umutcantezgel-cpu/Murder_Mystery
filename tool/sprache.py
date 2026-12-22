@@ -20,13 +20,17 @@ WURZEL = Path(__file__).resolve().parent.parent
 FELDER = json.loads((WURZEL / 'content/sprachen/felder.json').read_text(encoding='utf-8'))
 
 
+# Bildaufträge und Quellenverzeichnis: kein Text für Spielende.
+OHNE_TEXT = {'bild.json', 'bildprompts.json', 'quellabgleich.json'}
+
+
 def dateien(akte):
     """Inhaltsdateien, deren Texte in der Tafel von [akte] stehen."""
     if akte == 'gemeinsam':
         return [WURZEL / 'content/party/akten.json', WURZEL / 'content/karten/mordakte.json',
                 *sorted((WURZEL / 'content/party/basis-ui').rglob('*.json'))]
     ordner = [f'content/party/{akte}', f'content/party/zusatz/{akte}', f'content/welt/{akte}', f'content/erzaehlung/{akte}']
-    liste = [d for o in ordner for d in sorted((WURZEL / o).rglob('*.json')) if '_autor' not in d.parts]
+    liste = [d for o in ordner for d in sorted((WURZEL / o).rglob('*.json')) if '_autor' not in d.parts and d.name not in OHNE_TEXT]
     return liste + [WURZEL / f'content/karten/{akte}.json']
 
 
@@ -40,8 +44,8 @@ def texte(akte):
 
         def gehe(knoten, feld, stelle):
             if isinstance(knoten, str):
-                # Rein aus Kleinbuchstaben: Kennung (figur, ort); mit Raute: Farbe. Beides kein Text.
-                if feld in erlaubt and re.search(r'[^\W\d_]', knoten) and not re.fullmatch(r'[a-z0-9_]+|#[0-9a-fA-F]+', knoten):
+                # Kein Text: Kennungen aus Kleinbuchstaben (figur, ort), Farben und Verweise wie „raeume.json#…“.
+                if feld in erlaubt and re.search(r'[^\W\d_]', knoten) and not re.fullmatch(r'[a-z0-9_]+|#[0-9a-fA-F]+|\S+\.json#\S+', knoten):
                     gefunden.setdefault(knoten, f'{pfad}#{stelle}')
             elif isinstance(knoten, dict):
                 kennung = knoten.get('id') or knoten.get('rolle') or stelle

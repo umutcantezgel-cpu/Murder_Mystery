@@ -2012,7 +2012,7 @@ class LEn extends L {
 
   @override
   String get abend_spielweise_eigene_text =>
-      'Each person plays on their own phone. You connect with a room code.';
+      'Each person plays on their own device. You connect with a room code.';
 
   @override
   String get abend_spielweise_eigene_bald =>
@@ -4616,7 +4616,7 @@ class LEn extends L {
 
   @override
   String moment_zug_auf(String zug, String name) {
-    return '$zug on $name';
+    return '$zug: $name';
   }
 
   @override
@@ -4678,7 +4678,7 @@ class LEn extends L {
 
   @override
   String einfluss_ausgepackt(String name) {
-    return 'Spilled the beans: $name';
+    return 'Came clean: $name';
   }
 
   @override
