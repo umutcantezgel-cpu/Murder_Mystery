@@ -20,6 +20,11 @@ if [ -n "$fremd" ]; then
   echo "Unerwartete Rechte, store/datenangaben.md anpassen: $fremd" >&2
   exit 1
 fi
+# Näherung aus den gepackten Größen im Paket: Play liefert je Gerät nur eine Bibliotheksvariante aus.
+unzip -v "$aab" | awk '
+  $8 ~ /^base\/lib\// { split($8, teile, "/"); je[teile[3]] += $3; next }
+  $8 ~ /^base\// { gemeinsam += $3 }
+  END { for (abi in je) printf "Download auf %s: etwa %.0f MB\n", abi, (je[abi] + gemeinsam) / 1e6 }'
 arbeit="$(mktemp -d)"
 unzip -q "$aab" 'base/lib/*' -d "$arbeit"
 readelf="$(ls "${ANDROID_HOME:-/nirgends}"/ndk/*/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf 2>/dev/null | tail -n 1 || command -v readelf)"
