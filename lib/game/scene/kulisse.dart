@@ -86,7 +86,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = (art == 'palme' ? 52.0 : art == 'auto' ? 50.0 : 40.0) * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' => 50.0, 'duene' => 96.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -142,6 +142,7 @@ class _Plan {
         'burg' => 'schnee',
         'gleis' => 'schnee',
         'motel' => 'sand',
+        'wueste' => 'wuestensand',
         _ => 'rasen',
       };
     }
@@ -158,6 +159,8 @@ class _Plan {
         _motel(Rng(0x6d6f74));
       case 'schloss':
         _schloss(Rng(0x736368));
+      case 'wueste':
+        _wueste(Rng(0x777565));
     }
   }
 
@@ -225,7 +228,7 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -398,6 +401,27 @@ class _Plan {
         if (setze('palme', t.x, t.y, rng, groesse: 0.85 + rng.nextDouble() * 0.4, rand: 1)) continue;
       }
       if (d >= 3 && rng.chance(0.05)) setze('busch', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.3);
+    }
+  }
+
+  /// Wüste: Sand mit Windrippen, Felsbrocken, trockene Büsche, wenige Palmen;
+  /// hinter dem Lager ein paar Dünen. Keine Straße, keine Hecke.
+  void _wueste(Rng rng) {
+    // Eine kleine Palmengruppe hinten, sonst stehen Palmen einzeln.
+    final oase = Offset(w * 0.3, -5);
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!;
+      final nah = (Offset(t.x.toDouble(), t.y.toDouble()) - oase).distance < 4.5;
+      if (d >= 5 && rng.chance(0.05)) {
+        if (setze('duene', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.7, rand: 2)) continue;
+      }
+      if (d >= 2 && rng.chance(nah ? 0.34 : 0.025)) {
+        if (setze('palme', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.45, rand: nah ? 0 : 1)) continue;
+      }
+      if (d >= 2 && rng.chance(0.08)) {
+        if (setze('fels', t.x, t.y, rng, groesse: 0.6 + rng.nextDouble() * rng.nextDouble() * 1.3, rand: 1)) continue;
+      }
+      if (d >= 2 && rng.chance(0.07)) setze('dornbusch', t.x, t.y, rng, groesse: 0.75 + rng.nextDouble() * 0.5, rand: 1);
     }
   }
 
@@ -574,6 +598,7 @@ class _Plan {
       'fels' => (mix(const Color(0xFF4B4641), f, 0.3), mix(const Color(0xFF2B2825), f, 0.3)),
       'beton' => (mix(const Color(0xFF85827A), f, 0.15), mix(const Color(0xFF65625C), f, 0.15)),
       'sand' => (mix(const Color(0xFFB59C70), f, 0.22), mix(const Color(0xFF8C7752), f, 0.22)),
+      'wuestensand' => (mix(const Color(0xFFC9A46A), f, 0.16), mix(const Color(0xFF9C7644), f, 0.16)),
       _ => (pal.floor, pal.floorAlt),
     };
   }
@@ -709,6 +734,8 @@ class _Plan {
           c.drawCircle(Offset(rx(), ry()), 0.012, p);
         }
         if (schnee && rng.chance(0.5)) weicherFleck(c, Offset(rx(), ry()), 0.6 + rng.nextDouble() * 0.4, 0.3, -0.4, const Color(0xFFE6EDF6), 0.5);
+      case 'wuestensand':
+        wuestenSand(c, t, rng, a, b, rippen: _rauschen(t.x * 1.7 + 40, t.y * 1.7) > 0.45);
       case 'sand':
         for (var i = 0; i < 14; i++) {
           p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.2), 0.22);
@@ -842,6 +869,10 @@ class _Plan {
         _palme(pen, rng);
       case 'fels':
         _fels(pen, rng);
+      case 'dornbusch':
+        _dornbusch(pen, rng);
+      case 'duene':
+        _duene(pen, rng);
       case 'laterne':
         _laterne(pen);
       case 'mauer':
@@ -1005,7 +1036,7 @@ class _Plan {
   void _fels(IsoPen pen, Rng rng) {
     final c = pen.c;
     _schattenOval(pen, 0.52, 0.58, 0.42);
-    final grau = mix(const Color(0xFF6B6862), pal.fog, 0.26);
+    final grau = art == 'wueste' ? mix(const Color(0xFFA07A50), pal.fog, 0.2) : mix(const Color(0xFF6B6862), pal.fog, 0.26);
     void stein(Offset o, double r) {
       double z() => 0.86 + rng.nextDouble() * 0.28;
       final l = o + Offset(-r * z(), -r * 0.18), lo = o + Offset(-r * 0.62 * z(), -r * 0.78 * z()), ro = o + Offset(r * 0.42 * z(), -r * 0.92 * z());
@@ -1041,6 +1072,68 @@ class _Plan {
     stein(m.translate(9 + rng.nextDouble() * 2, -3.5), 5.6 + rng.nextDouble() * 2);
     stein(m, 11.5);
     stein(m.translate(-9.5, 3.4), 4.6 + rng.nextDouble() * 2);
+  }
+
+  /// Trockener Strauch: kahle, krumme Zweige mit wenigen grauen Blättern.
+  void _dornbusch(IsoPen pen, Rng rng) {
+    final c = pen.c;
+    _schattenOval(pen, 0.5, 0.55, 0.32);
+    final holz = mix(const Color(0xFF6E5638), pal.fog, 0.18), laub = mix(const Color(0xFF8C8A54), pal.fog, 0.18);
+    final fuss = pen.p(0.5, 0.5, 0);
+    void zweig(Offset von, double winkel, double laenge, double dicke, int tiefe) {
+      final bis = von + Offset(math.cos(winkel) * laenge, math.sin(winkel) * laenge * 0.86);
+      final knick = Offset.lerp(von, bis, 0.5)! + Offset((rng.nextDouble() - 0.5) * laenge * 0.3, 0);
+      final weg = Path()
+        ..moveTo(von.dx, von.dy)
+        ..quadraticBezierTo(knick.dx, knick.dy, bis.dx, bis.dy);
+      c.drawPath(weg, pen.stroke(shade(holz, -0.45), dicke + 0.8));
+      c.drawPath(weg, pen.stroke(shade(holz, winkel < -math.pi / 2 ? 0.22 : -0.05), dicke));
+      if (tiefe == 0) {
+        for (var i = 0; i < 3; i++) {
+          final o = bis + Offset((rng.nextDouble() - 0.5) * 6, (rng.nextDouble() - 0.5) * 5);
+          c.drawOval(Rect.fromCenter(center: o, width: 2.8, height: 1.5), Paint()..color = withAlpha(shade(laub, (rng.nextDouble() - 0.4) * 0.6), 0.9));
+        }
+        return;
+      }
+      final n = 2 + rng.nextInt(2);
+      for (var i = 0; i < n; i++) {
+        zweig(Offset.lerp(von, bis, 0.6 + 0.4 * i / n)!, winkel + (rng.nextDouble() - 0.5) * 1.5, laenge * (0.55 + rng.nextDouble() * 0.2), dicke * 0.62, tiefe - 1);
+      }
+    }
+
+    for (var i = 0; i < 6; i++) {
+      zweig(fuss, -math.pi / 2 + (i - 2.5) * 0.42 + (rng.nextDouble() - 0.5) * 0.25, 9 + rng.nextDouble() * 4, 1.7, 2);
+    }
+  }
+
+  /// Flache Düne: weicher Rücken im Licht, dahinter die Schattenseite. Der
+  /// Fuß läuft ohne Kante in den Sand aus.
+  void _duene(IsoPen pen, Rng rng) {
+    final c = pen.c;
+    final (a, b) = _farben('wuestensand');
+    final sand = mix(a, b, 0.4);
+    final m = pen.p(0.5, 0.5, 0);
+    for (final (dx, dy, k) in [(rng.nextDouble() * 40 - 20, -9.0, 0.7), (0.0, 0.0, 1.0)]) {
+      final o = m + Offset(dx, dy);
+      final hoch = (15 + rng.nextDouble() * 7) * k, breit = (84 + rng.nextDouble() * 12) * k;
+      final gipfel = o + Offset((rng.nextDouble() - 0.5) * 34, -hoch);
+      final links = o + Offset(-breit, 4), rechts = o + Offset(breit, 1), fuss = o + Offset(gipfel.dx - o.dx + 26, 11);
+      final ruecken = Path()
+        ..moveTo(links.dx, links.dy)
+        ..cubicTo(o.dx - breit * 0.55, o.dy + 1, gipfel.dx - breit * 0.3, gipfel.dy, gipfel.dx, gipfel.dy)
+        ..cubicTo(gipfel.dx + 4, gipfel.dy + hoch * 0.5, fuss.dx - 22, fuss.dy - 9, fuss.dx, fuss.dy)
+        ..quadraticBezierTo(o.dx - breit * 0.3, o.dy + 14, links.dx, links.dy)
+        ..close();
+      final schatten = Path()
+        ..moveTo(gipfel.dx, gipfel.dy)
+        ..cubicTo(gipfel.dx + breit * 0.22, gipfel.dy + 1, o.dx + breit * 0.6, o.dy - 1, rechts.dx, rechts.dy)
+        ..quadraticBezierTo(o.dx + breit * 0.6, o.dy + 9, fuss.dx, fuss.dy)
+        ..cubicTo(fuss.dx - 22, fuss.dy - 9, gipfel.dx + 4, gipfel.dy + hoch * 0.5, gipfel.dx, gipfel.dy)
+        ..close();
+      Shader verlauf(Color f) => Gradient.linear(gipfel, o + const Offset(0, 11), [f, withAlpha(f, 0.75), withAlpha(f, 0)], const [0, 0.5, 1]);
+      c.drawPath(ruecken, Paint()..shader = verlauf(shade(sand, 0.12)));
+      c.drawPath(schatten, Paint()..shader = verlauf(shade(sand, -0.3)));
+    }
   }
 
   void _laterne(IsoPen pen) {

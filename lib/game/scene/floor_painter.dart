@@ -22,7 +22,8 @@ class FloorGroup {
 class FloorPainter {
   final ScenePalette pal;
 
-  /// Kulisse der Akte (`theme.backdrop`): Im Motel ist Steinboden Terrazzo.
+  /// Kulisse der Akte (`theme.backdrop`): Im Motel ist Steinboden Terrazzo, in
+  /// der Wüste Kies draußen Sand.
   final String kulisse;
 
   FloorPainter(this.pal, {this.kulisse = ''});
@@ -53,6 +54,8 @@ class FloorPainter {
         return (mix(const Color(0xFF6E7A66), p.floor, 0.3), mix(const Color(0xFF545D4D), p.floorAlt, 0.3));
       case 'grass':
         return (mix(const Color(0xFF34502A), p.floor, 0.12), mix(const Color(0xFF233A1C), p.floorAlt, 0.12));
+      case 'gravel' when kulisse == 'wueste':
+        return (mix(const Color(0xFFBD9861), p.floor, 0.14), mix(const Color(0xFF9A7544), p.floorAlt, 0.14));
       case 'gravel':
         return (mix(const Color(0xFF79736A), p.floor, 0.2), mix(const Color(0xFF55504A), p.floorAlt, 0.2));
       case 'asphalt':
@@ -101,6 +104,10 @@ class FloorPainter {
         _linoleum(c, g, base, alt, rng);
       case 'grass':
         _grass(c, g, base, alt, rng);
+      case 'gravel' when kulisse == 'wueste':
+        for (final t in g.tiles) {
+          wuestenSand(c, t, rng, base, alt, rippen: false);
+        }
       case 'gravel':
         _gravel(c, g, base, alt, rng);
       case 'asphalt':

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:mordakte_core/mordakte_core.dart' show Pt, Rng;
+
 import '../iso_math.dart';
 import 'palette.dart';
 
@@ -17,6 +19,41 @@ void weicherFleck(Canvas c, Offset m, double rx, double ry, double winkel, Color
     Paint()..shader = Gradient.radial(Offset.zero, rx, [withAlpha(f, alpha), withAlpha(f, alpha * 0.6), withAlpha(f, 0)], const [0, 0.5, 1]),
   );
   c.restore();
+}
+
+/// Wüstensand auf der Kachel [t]: weiche Mulden, Körner, wenige Steinchen und
+/// auf Wunsch Windrippen, die überall in dieselbe Richtung laufen.
+void wuestenSand(Canvas c, Pt t, Rng rng, Color a, Color b, {required bool rippen}) {
+  double rx() => t.x + rng.nextDouble();
+  double ry() => t.y + rng.nextDouble();
+  final p = Paint();
+  if (rng.chance(0.55)) {
+    weicherFleck(c, Offset(rx(), ry()), 0.7 + rng.nextDouble() * 0.9, 0.22 + rng.nextDouble() * 0.2, -0.6 + rng.nextDouble() * 0.3,
+        rng.chance(0.5) ? shade(a, 0.24) : shade(b, -0.22), 0.4);
+  }
+  if (rippen) {
+    final rippe = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 0.02;
+    for (var i = 0; i < 5; i++) {
+      final m = Offset(rx(), t.y + (i + rng.nextDouble()) / 5), l = 0.2 + rng.nextDouble() * 0.3;
+      final weg = Path()
+        ..moveTo(m.dx - l, m.dy + l * 0.55)
+        ..quadraticBezierTo(m.dx - l * 0.1, m.dy - 0.03, m.dx + l, m.dy - l * 0.6);
+      c.drawPath(weg, rippe..color = withAlpha(shade(b, -0.3), 0.26));
+      c.drawPath(weg.shift(const Offset(-0.018, -0.018)), rippe..color = withAlpha(shade(a, 0.35), 0.24));
+    }
+  }
+  for (var i = 0; i < 10; i++) {
+    p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.3);
+    c.drawCircle(Offset(rx(), ry()), 0.01 + rng.nextDouble() * 0.014, p);
+  }
+  if (rng.chance(0.16)) {
+    final m = Offset(rx(), ry());
+    c.drawCircle(m.translate(0.015, 0.015), 0.035, p..color = const Color(0x4D000000));
+    c.drawCircle(m, 0.032, p..color = withAlpha(shade(b, 0.05), 0.95));
+  }
 }
 
 /// Zeichenhilfe für Objekte auf einer Kachel.

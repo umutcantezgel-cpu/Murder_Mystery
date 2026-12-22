@@ -929,7 +929,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (t == null) return null;
     return switch (t.backdrop) {
       'keller' => 'atmo_keller',
-      'burg' || 'schloss' => 'atmo_wind',
+      'burg' || 'schloss' || 'wueste' => 'atmo_wind',
       'garten' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
@@ -970,6 +970,7 @@ class MordakteGame extends Game with KeyboardEvents {
       'snow' => ('schritt_schnee', 0.35),
       _ when aussen && wetter == 'snow' => ('schritt_schnee', 0.35),
       'grass' => ('schritt_schnee', 0.22),
+      'gravel' when wetter == 'dust' => ('schritt_schnee', 0.18),
       'gravel' || 'asphalt' => ('schritt_kies', 0.3),
       'parquet' || 'planks' => ('schritt_holz', 0.32),
       'carpet' => ('schritt_holz', 0.14),

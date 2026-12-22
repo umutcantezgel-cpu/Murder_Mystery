@@ -13,7 +13,7 @@ const double kWallLow = 0.25;
 const double kDoorTop = 1.22;
 
 /// Bauweise einer Wandseite, abgeleitet aus Akte und Raum ([wandStil]).
-enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer }
+enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen }
 
 /// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
 enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr }
@@ -21,11 +21,12 @@ enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, net
 /// Bauweise der Wand zum Raum [r] unter der Kulisse [kulisse].
 WandStil wandStil(RoomDef? r, String kulisse) {
   if (r == null) return kulisse == 'keller' ? WandStil.stein : WandStil.tapete;
-  if (r.outdoor) return WandStil.mauer;
+  if (r.outdoor) return kulisse == 'wueste' ? WandStil.zeltAussen : WandStil.mauer;
   if (r.floor == 'metal') return WandStil.metall;
   if (kulisse == 'gleis') return WandStil.wagen;
   if (r.floor == 'tiles' || r.floor == 'linoleum') return WandStil.kacheln;
   if (kulisse == 'motel') return WandStil.neon;
+  if (kulisse == 'wueste' && r.floor != 'stone') return WandStil.zelt;
   if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || r.floor == 'stone') return WandStil.stein;
   return WandStil.tapete;
 }
@@ -210,12 +211,14 @@ class WallPainter {
           _neon(c, d, lauf);
         case WandStil.mauer:
           _mauer(c, d, lauf);
+        case WandStil.zelt || WandStil.zeltAussen:
+          _zelt(c, d, lauf);
       }
       // Umgebungsschatten am Boden und unter der Decke.
       _flaeche(c, 0, 0.3, withAlpha(_black, 0), withAlpha(_black, 0.38));
       _flaeche(c, 1.28, h, withAlpha(_black, stil == WandStil.mauer ? 0.12 : 0.26), withAlpha(_black, 0));
       if (fenster) {
-        _fenster(c, d, draussen: stil == WandStil.mauer, vorhang: stil == WandStil.tapete || stil == WandStil.wagen || stil == WandStil.neon);
+        _fenster(c, d, draussen: stil == WandStil.mauer || stil == WandStil.zeltAussen, vorhang: stil == WandStil.tapete || stil == WandStil.wagen || stil == WandStil.neon);
       } else {
         _dekor(c, d, dekor, lauf);
       }
@@ -473,6 +476,71 @@ class WallPainter {
     _lagen(c, shade(_kuehl(z), -0.05), shade(z, -0.55), lauf, von: 0, bis: 0.2, hoehe: 0.2, jeKachel: 1, streuung: 0.1);
     _leiste(c, 0.19, 0.225, shade(z, 0.1));
     _leiste(c, 1.49, kWallTall, shade(z, 0.05));
+  }
+
+  /// Zelt im Wüstenlager: Leinwandbahnen an Holzstangen, unten im Sand.
+  void _zelt(Canvas c, Color Function(Color) d, int lauf) {
+    final tuch = d(mix(const Color(0xFFCDB68C), pal.wand, 0.34));
+    _flaeche(c, 0, kWallTall, shade(tuch, 0.1), shade(tuch, -0.16));
+    // Bahnen: weiche Falten, je Bahn etwas anders gespannt.
+    for (var i = 0; i < 4; i++) {
+      final u = i / 4, k = 0.05 + 0.1 * _streu(lauf * 4 + i, 5);
+      c.drawRect(
+        _r(u, u + 0.25, 0.06, 1.44),
+        Paint()
+          ..shader = Gradient.linear(
+            Offset(u, 0),
+            Offset(u + 0.25, 0),
+            [withAlpha(_black, k), withAlpha(_white, k * 0.9), withAlpha(_black, k * 0.3), withAlpha(_black, k * 1.3)],
+            const [0, 0.35, 0.75, 1],
+          ),
+      );
+    }
+    final naht = Paint()
+      ..color = withAlpha(shade(tuch, -0.5), 0.55)
+      ..strokeWidth = 0.01;
+    c.drawLine(const Offset(0.5, 0.06), const Offset(0.5, 1.44), naht);
+    for (var z = 0.12; z < 1.42; z += 0.075) {
+      c.drawLine(Offset(0.485, z), Offset(0.515, z + 0.02), naht);
+    }
+    // Durchhängende Kante unter der Dachstange, dazu Schnüre.
+    final kante = Path()..moveTo(-_ueber, 1.52);
+    for (var i = 0; i < 2; i++) {
+      kante.quadraticBezierTo(i * 0.5 + 0.25, 1.28, (i + 1) * 0.5, 1.46);
+    }
+    kante
+      ..lineTo(1 + _ueber, 1.6)
+      ..lineTo(-_ueber, 1.6)
+      ..close();
+    c.drawPath(kante.shift(const Offset(0, -0.03)), Paint()..color = withAlpha(_black, 0.25));
+    c.drawPath(kante, Paint()..color = shade(tuch, 0.14));
+    c.drawPath(
+      kante,
+      Paint()
+        ..color = withAlpha(d(mix(pal.trim, const Color(0xFF8A3B24), 0.4)), 0.8)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.022,
+    );
+    // Stange an jeder Kachelgrenze, oben quer.
+    final holz = d(pal.wood);
+    for (final u in const [0.0, 1.0]) {
+      c.drawRect(_r(u - 0.05, u + 0.05, 0, kWallTall), Paint()..color = withAlpha(_black, 0.2));
+      final r = _r(u - 0.03, u + 0.03, 0, kWallTall);
+      c.drawRect(r, Paint()..shader = Gradient.linear(r.centerLeft, r.centerRight, [shade(holz, 0.05), shade(holz, 0.34), shade(holz, -0.3)], const [0, 0.35, 1]));
+      for (final z in const [0.4, 1.3]) {
+        c.drawRect(_r(u - 0.036, u + 0.036, z, z + 0.05), Paint()..color = shade(tuch, 0.25));
+      }
+    }
+    _leiste(c, 1.5, kWallTall, holz);
+    // Unten liegt Sand auf dem Saum.
+    final sand = Path()..moveTo(-_ueber, 0);
+    for (var i = 0; i <= 6; i++) {
+      sand.lineTo(i / 6, 0.05 + 0.05 * _streu((lauf * 6 + i) % 24, 9));
+    }
+    sand
+      ..lineTo(1 + _ueber, 0)
+      ..close();
+    c.drawPath(sand, Paint()..color = d(mix(const Color(0xFFB9935E), pal.wand, 0.25)));
   }
 
   Color _kuehl(Color c) => mix(c, const Color(0xFF7C7F86), 0.4);

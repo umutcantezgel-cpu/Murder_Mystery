@@ -305,7 +305,8 @@ class StaticScene {
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
-      WandStil.metall || WandStil.mauer => WandDekor.keins,
+      WandStil.zelt => const [WandDekor.wandlampe, WandDekor.keins, WandDekor.keins, WandDekor.netz][wahl],
+      WandStil.metall || WandStil.mauer || WandStil.zeltAussen => WandDekor.keins,
     };
   }
 
