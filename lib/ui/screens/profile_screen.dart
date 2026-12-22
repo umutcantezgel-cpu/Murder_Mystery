@@ -30,9 +30,9 @@ import '../icons.dart';
 /// - Die Klassen als Karteikarten in einer Mappe; die gewählte trägt den Stempel „Gewählt“.
 ///   Darüber steht, in welchen Akten ihre Fähigkeiten wirken.
 /// - Die Garderobe: Hüte als Fotoabzüge, Mäntel als Stoffmuster.
+/// - Die Plattenkiste: die Musik der gespielten Akten zum Auflegen.
 /// - Die Erfolge als Urkundenblatt mit Messingmedaillen.
 /// - Der Ton: Kippschalter und Messingregler für Musik, Stimme, Geräusche und Atmosphäre.
-/// - Die Plattenkiste: die Musik der gespielten Akten zum Auflegen.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -94,11 +94,11 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: MMass.s32),
             _Garderobe(meta: meta),
             const SizedBox(height: MMass.s32),
+            Plattenkiste(akten: meta.akten),
+            const SizedBox(height: MMass.s32),
             _Erfolge(meta: meta),
             const SizedBox(height: MMass.s32),
             const _Tonregler(),
-            const SizedBox(height: MMass.s32),
-            Plattenkiste(akten: meta.akten),
             const SizedBox(height: MMass.s16),
           ],
         ),
