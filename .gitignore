@@ -65,3 +65,6 @@ quellen/
 # SteamPipe: Inhalte und erzeugte Bauskripte
 /steam/inhalt/
 /steam/ausgabe/
+
+# Steam-Screenshots (tool/steam/screenshots.mjs), immer frisch aus dem Spiel
+/steam/bilder/screenshots/

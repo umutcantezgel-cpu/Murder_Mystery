@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../fokus_rahmen.dart';
-import 'm_rahmen.dart' show RahmenKnopf;
+import 'm_rahmen.dart' show RahmenKnopf, RahmenNebensache;
 
 /// Zurück mit Escape oder der B-Taste des Controllers. Wer in seinem Bereich
 /// selbst etwas zu schließen hat, fängt ihn mit `Actions` ab.
@@ -11,23 +11,42 @@ class MZurueckIntent extends Intent {
 
 /// Sucht in einem Bereich den Knopf, der ohne Wahl am nächsten liegt.
 abstract final class MFokus {
-  /// Der erste freie Hauptknopf unter [bereich], sonst der erste Knopf.
+  /// Der erste freie Hauptknopf unter [bereich]. Ist keiner frei, fehlt noch eine
+  /// Wahl: dann die erste Karte im Inhalt, sonst der erste freie Knopf.
   static FocusNode? hauptknopf(FocusNode bereich) {
-    final knoten = [for (final k in bereich.traversalDescendants) if (k.context != null) k];
-    return knoten.where(_istHaupt).firstOrNull ?? knoten.firstOrNull;
+    FocusNode? karte;
+    FocusNode? knopf;
+    for (final k in bereich.traversalDescendants) {
+      if (k.context == null) continue;
+      switch (_art(k)) {
+        case RahmenKnopf(gesperrt: true) || RahmenNebensache():
+          continue;
+        case RahmenKnopf(hauptaktion: true):
+          return k;
+        case RahmenKnopf():
+          knopf ??= k;
+        default:
+          karte ??= k;
+      }
+    }
+    return karte ?? knopf;
   }
 
-  static bool _istHaupt(FocusNode k) {
-    var haupt = false;
-    var schritte = 0;
-    k.context!.visitAncestorElements((e) {
-      if (e.widget case final RahmenKnopf knopf) {
-        haupt = knopf.hauptaktion;
-        return false;
-      }
-      return ++schritte < 60;
+  /// Liegt der Fokus auf einem Knopf, der gerade nichts tut?
+  static bool gesperrt(FocusNode k) => switch (_art(k)) {
+        RahmenKnopf(:final gesperrt) => gesperrt,
+        _ => false,
+      };
+
+  /// Der Knopf oder die Nebensache, zu der dieser Fokus gehört.
+  static Object? _art(FocusNode k) {
+    Object? art;
+    // Knöpfe sind innen viele Ebenen tief; am eigenen Bereich ist Schluss.
+    k.context?.visitAncestorElements((e) {
+      if (e.widget is RahmenKnopf || e.widget is RahmenNebensache) art = e.widget;
+      return art == null && e.widget is! FocusScope;
     });
-    return haupt;
+    return art;
   }
 }
 

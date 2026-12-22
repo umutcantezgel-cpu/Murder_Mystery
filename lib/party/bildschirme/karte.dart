@@ -378,8 +378,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      _Kopfknopf(text: s.ui('ui.karte.liste'), taste: 'L', icon: Icons.list_rounded, onPressed: () => _liste(e)),
-                      _Kopfknopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
+                      _Kopfknopf(text: s.ui('ui.karte.liste'), taste: 'L', pad: 'X', icon: Icons.list_rounded, onPressed: () => _liste(e)),
+                      _Kopfknopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', pad: 'Y', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
                     ],
                   ),
                 ],
@@ -814,12 +814,15 @@ class _DockSchatten extends StatelessWidget {
 /// schmaler als ein [MKnopf], damit über der Szene Platz bleibt. Die Tippfläche
 /// bleibt mindestens 48 Pixel hoch.
 class _Kopfknopf extends StatelessWidget {
-  const _Kopfknopf({required this.text, required this.taste, required this.icon, required this.onPressed});
+  const _Kopfknopf({required this.text, required this.taste, required this.pad, required this.icon, required this.onPressed});
 
   final String text;
 
   /// Taste mit derselben Wirkung; steht auf dem PC im Knopf.
   final String taste;
+
+  /// Dasselbe am Controller.
+  final String pad;
   final IconData icon;
   final VoidCallback onPressed;
 
@@ -838,7 +841,7 @@ class _Kopfknopf extends StatelessWidget {
         ),
         icon: Icon(icon, size: 17),
         label: Rechner.aktiv
-            ? Row(mainAxisSize: MainAxisSize.min, children: [Text(text), const SizedBox(width: 8), MTaste(taste)])
+            ? Row(mainAxisSize: MainAxisSize.min, children: [Text(text), const SizedBox(width: 8), MTaste(taste, pad: pad)])
             : Text(text),
       );
 }

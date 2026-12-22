@@ -8511,6 +8511,18 @@ abstract class L {
   /// **'Eingabe'**
   String get rechner_taste_eingabe;
 
+  /// Tastenliste mit Controller: Steuerkreuz
+  ///
+  /// In de, this message translates to:
+  /// **'Kreuz'**
+  String get rechner_taste_kreuz;
+
+  /// Tastenliste mit Controller: linker Stick
+  ///
+  /// In de, this message translates to:
+  /// **'Stick'**
+  String get rechner_taste_stick;
+
   /// Tastenliste
   ///
   /// In de, this message translates to:

@@ -126,6 +126,9 @@ class PartyKnopf extends StatelessWidget implements RahmenKnopf {
   bool get hauptaktion => haupt;
 
   @override
+  bool get gesperrt => onPressed == null;
+
+  @override
   Widget build(BuildContext context) => MKnopf(
         text: text,
         onPressed: onPressed,

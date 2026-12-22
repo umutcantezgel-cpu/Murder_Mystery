@@ -58,11 +58,15 @@ class JoystickPainter extends CustomPainter {
   final Offset restPosition;
   final Color accent;
 
-  JoystickPainter(this.joy, this.restPosition, this.accent) : super(repaint: joy);
+  /// Zeigt den ruhenden Joystick; am PC entfällt er.
+  final bool ruhend;
+
+  JoystickPainter(this.joy, this.restPosition, this.accent, {this.ruhend = true}) : super(repaint: joy);
 
   @override
   void paint(Canvas canvas, Size size) {
     if (!joy.active) {
+      if (!ruhend) return;
       final o = restPosition;
       canvas.drawCircle(o, JoystickState.radius * 0.8, Paint()
         ..color = const Color(0x22FFFFFF)

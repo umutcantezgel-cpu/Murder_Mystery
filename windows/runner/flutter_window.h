@@ -7,6 +7,9 @@
 #include <flutter/encodable_value.h>
 #include <flutter/method_channel.h>
 
+#include <windows.h>
+#include <xinput.h>
+
 #include <memory>
 
 #include "win32_window.h"
@@ -34,6 +37,15 @@ class FlutterWindow : public Win32Window {
   bool fullscreen_ = false;
   LONG_PTR windowed_style_ = 0;
   WINDOWPLACEMENT windowed_placement_ = {sizeof(WINDOWPLACEMENT)};
+
+  // Controller über XInput: Jede Änderung geht als „pad“ an lib/app/steuergeraet.dart.
+  using XInputGetStateFn = DWORD(WINAPI*)(DWORD, XINPUT_STATE*);
+  void PollGamepad();
+  void SendGamepad(bool connected, const XINPUT_GAMEPAD& pad);
+  XInputGetStateFn xinput_get_state_ = nullptr;
+  int pad_index_ = -1;
+  int pad_wait_ = 0;
+  DWORD pad_packet_ = 0;
 
   // The project to run.
   flutter::DartProject project_;

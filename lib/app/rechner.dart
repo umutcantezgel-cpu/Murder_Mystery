@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'steuergeraet.dart';
+
 /// Die App als Programm am Rechner (Windows, Linux, macOS, Steam Deck):
 /// Vollbild, Größe der Oberfläche, Beenden.
 ///
@@ -41,6 +43,11 @@ class Rechner {
   /// Beim ersten Start am Rechner beginnt das Spiel im Vollbild.
   Future<void> starten() async {
     if (!skaliert) return;
+    if (aktiv) {
+      _kanal.setMethodCallHandler((aufruf) async {
+        if (aufruf.method == 'pad') Steuergeraet.instanz.empfange((aufruf.arguments as List).cast<int>());
+      });
+    }
     try {
       final p = await SharedPreferences.getInstance();
       final g = p.getDouble(_schluesselGroesse);

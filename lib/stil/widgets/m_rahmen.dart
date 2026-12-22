@@ -9,7 +9,13 @@ import 'roll_flaeche.dart';
 /// der Doppelseite stehen Hauptaktionen über den übrigen Knöpfen.
 abstract interface class RahmenKnopf {
   bool get hauptaktion;
+
+  /// Gerade ohne Wirkung.
+  bool get gesperrt;
 }
+
+/// Bedienelement, zu dem die Eingabetaste nie von selbst springt (Schalter, Schrittanzeige).
+abstract interface class RahmenNebensache {}
 
 /// Beilage für die linke Spalte aller Doppelseiten darunter, solange ein
 /// Bildschirm dort nichts Eigenes zeigt (am Abend: Akte und Verlauf der Nacht).

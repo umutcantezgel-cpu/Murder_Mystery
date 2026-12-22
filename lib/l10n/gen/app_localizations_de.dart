@@ -4936,6 +4936,12 @@ class LDe extends L {
   String get rechner_taste_eingabe => 'Eingabe';
 
   @override
+  String get rechner_taste_kreuz => 'Kreuz';
+
+  @override
+  String get rechner_taste_stick => 'Stick';
+
+  @override
   String get rechner_taste_liste => 'Möglichkeiten auf der Karte';
 
   @override

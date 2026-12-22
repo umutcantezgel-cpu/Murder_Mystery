@@ -3,9 +3,17 @@
 #include <flutter/standard_method_codec.h>
 
 #include <algorithm>
+#include <iterator>
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
+
+namespace {
+constexpr UINT_PTR kGamepadTimer = 1;
+// Etwa 60-mal je Sekunde; ohne Controller sucht der Zeitgeber alle zwei Sekunden.
+constexpr UINT kGamepadInterval = 16;
+constexpr int kGamepadSearch = 120;
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -52,6 +60,17 @@ bool FlutterWindow::OnCreate() {
           result->NotImplemented();
         }
       });
+
+  HMODULE xinput = LoadLibraryW(L"xinput1_4.dll");
+  if (!xinput) {
+    xinput = LoadLibraryW(L"xinput9_1_0.dll");
+  }
+  if (xinput) {
+    xinput_get_state_ = reinterpret_cast<XInputGetStateFn>(
+        GetProcAddress(xinput, "XInputGetState"));
+    pad_wait_ = kGamepadSearch;
+    SetTimer(GetHandle(), kGamepadTimer, kGamepadInterval, nullptr);
+  }
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();
@@ -100,6 +119,64 @@ void FlutterWindow::SetFullscreen(bool on) {
   fullscreen_ = on;
 }
 
+void FlutterWindow::PollGamepad() {
+  if (!xinput_get_state_ || !window_channel_) {
+    return;
+  }
+  XINPUT_STATE state = {};
+  if (pad_index_ < 0) {
+    if (++pad_wait_ < kGamepadSearch) {
+      return;
+    }
+    pad_wait_ = 0;
+    for (DWORD i = 0; i < XUSER_MAX_COUNT; i++) {
+      if (xinput_get_state_(i, &state) == ERROR_SUCCESS) {
+        pad_index_ = static_cast<int>(i);
+        break;
+      }
+    }
+    if (pad_index_ < 0) {
+      return;
+    }
+  } else if (xinput_get_state_(pad_index_, &state) != ERROR_SUCCESS) {
+    pad_index_ = -1;
+    pad_packet_ = 0;
+    SendGamepad(false, XINPUT_GAMEPAD{});
+    return;
+  } else if (state.dwPacketNumber == pad_packet_) {
+    return;
+  }
+  pad_packet_ = state.dwPacketNumber;
+  SendGamepad(true, state.Gamepad);
+}
+
+// Reihenfolge wie in lib/app/steuergeraet.dart: verbunden, Tasten, linker und
+// rechter Stick (nach unten positiv).
+void FlutterWindow::SendGamepad(bool connected, const XINPUT_GAMEPAD& pad) {
+  static constexpr WORD kButtons[] = {
+      XINPUT_GAMEPAD_DPAD_UP,       XINPUT_GAMEPAD_DPAD_DOWN,
+      XINPUT_GAMEPAD_DPAD_LEFT,     XINPUT_GAMEPAD_DPAD_RIGHT,
+      XINPUT_GAMEPAD_A,             XINPUT_GAMEPAD_B,
+      XINPUT_GAMEPAD_X,             XINPUT_GAMEPAD_Y,
+      XINPUT_GAMEPAD_LEFT_SHOULDER, XINPUT_GAMEPAD_RIGHT_SHOULDER,
+      XINPUT_GAMEPAD_START,         XINPUT_GAMEPAD_BACK};
+  int buttons = 0;
+  for (int i = 0; i < static_cast<int>(std::size(kButtons)); i++) {
+    if (pad.wButtons & kButtons[i]) {
+      buttons |= 1 << i;
+    }
+  }
+  flutter::EncodableList values = {
+      flutter::EncodableValue(connected ? 1 : 0),
+      flutter::EncodableValue(buttons),
+      flutter::EncodableValue(static_cast<int>(pad.sThumbLX)),
+      flutter::EncodableValue(-static_cast<int>(pad.sThumbLY)),
+      flutter::EncodableValue(static_cast<int>(pad.sThumbRX)),
+      flutter::EncodableValue(-static_cast<int>(pad.sThumbRY))};
+  window_channel_->InvokeMethod(
+      "pad", std::make_unique<flutter::EncodableValue>(std::move(values)));
+}
+
 // Mittig auf den Bildschirm, höchstens so groß wie der freie Platz.
 void FlutterWindow::CenterOnMonitor() {
   HWND window = GetHandle();
@@ -121,6 +198,9 @@ void FlutterWindow::CenterOnMonitor() {
 }
 
 void FlutterWindow::OnDestroy() {
+  if (GetHandle()) {
+    KillTimer(GetHandle(), kGamepadTimer);
+  }
   window_channel_ = nullptr;
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
@@ -144,6 +224,12 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   }
 
   switch (message) {
+    case WM_TIMER:
+      if (wparam == kGamepadTimer) {
+        PollGamepad();
+        return 0;
+      }
+      break;
     case WM_GETMINMAXINFO: {
       // Darunter bricht das Layout; ein Handyformat bleibt möglich.
       auto* info = reinterpret_cast<MINMAXINFO*>(lparam);

@@ -1,9 +1,11 @@
 import Cocoa
 import FlutterMacOS
+import GameController
 
 /// Das Fenster der App: Vollbild und Beenden über den Kanal „mordakte/fenster“.
 class MainFlutterWindow: NSWindow {
   private var fensterKanal: FlutterMethodChannel?
+  private var padMelder: [NSObjectProtocol] = []
 
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
@@ -38,7 +40,42 @@ class MainFlutterWindow: NSWindow {
       }
     }
     fensterKanal = kanal
+    horcheAufController()
 
     super.awakeFromNib()
+  }
+
+  /// Controller: Jede Änderung geht als „pad“ an lib/app/steuergeraet.dart.
+  private func horcheAufController() {
+    let zentrale = NotificationCenter.default
+    padMelder.append(
+      zentrale.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { [weak self] meldung in
+        self?.verbinde(meldung.object as? GCController)
+      })
+    padMelder.append(
+      zentrale.addObserver(forName: .GCControllerDidDisconnect, object: nil, queue: .main) { [weak self] _ in
+        self?.fensterKanal?.invokeMethod("pad", arguments: [0, 0, 0, 0, 0, 0])
+      })
+    GCController.controllers().forEach(verbinde)
+  }
+
+  private func verbinde(_ geraet: GCController?) {
+    guard let pad = geraet?.extendedGamepad else { return }
+    pad.valueChangedHandler = { [weak self] pad, _ in
+      let tasten: [Bool] = [
+        pad.dpad.up.isPressed, pad.dpad.down.isPressed, pad.dpad.left.isPressed, pad.dpad.right.isPressed,
+        pad.buttonA.isPressed, pad.buttonB.isPressed, pad.buttonX.isPressed, pad.buttonY.isPressed,
+        pad.leftShoulder.isPressed, pad.rightShoulder.isPressed,
+        pad.buttonMenu.isPressed, pad.buttonOptions?.isPressed ?? false,
+      ]
+      let maske = tasten.enumerated().reduce(0) { $1.element ? $0 | (1 << $1.offset) : $0 }
+      let stick = { (wert: Float) in Int(wert * 32767) }
+      self?.fensterKanal?.invokeMethod(
+        "pad",
+        arguments: [
+          1, maske, stick(pad.leftThumbstick.xAxis.value), -stick(pad.leftThumbstick.yAxis.value),
+          stick(pad.rightThumbstick.xAxis.value), -stick(pad.rightThumbstick.yAxis.value),
+        ])
+    }
   }
 }

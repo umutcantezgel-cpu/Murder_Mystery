@@ -5,6 +5,13 @@
 #include <gdk/gdkx.h>
 #endif
 
+#include <fcntl.h>
+#include <glib-unix.h>
+#include <linux/joystick.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
+#include <cerrno>
 #include <cstring>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -14,6 +21,12 @@ struct _MyApplication {
   char** dart_entrypoint_arguments;
   FlMethodChannel* window_channel;
   gboolean fullscreen;
+  // Controller (js-Schnittstelle des Kernels)
+  int pad_fd;
+  guint pad_source;
+  guint pad_search;
+  int pad_buttons;
+  int pad_axes[8];
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
@@ -62,6 +75,125 @@ static void window_method_cb(FlMethodChannel* channel, FlMethodCall* call,
   if (window != nullptr && strcmp(method, "beenden") == 0) {
     gtk_window_close(window);
   }
+}
+
+// Controller: Jede Änderung geht als „pad“ an lib/app/steuergeraet.dart.
+// Reihenfolge: verbunden, Tasten, linker und rechter Stick (nach unten positiv).
+static void send_pad(MyApplication* self, gboolean connected) {
+  if (self->window_channel == nullptr) {
+    return;
+  }
+  // Kreuz auf den Achsen 6 und 7, Tasten wie beim Xbox-Pad (so meldet auch Steam jedes Gerät).
+  int buttons = (self->pad_axes[7] < -16000 ? 1 : 0) |
+                (self->pad_axes[7] > 16000 ? 2 : 0) |
+                (self->pad_axes[6] < -16000 ? 4 : 0) |
+                (self->pad_axes[6] > 16000 ? 8 : 0);
+  static const int order[] = {0, 1, 2, 3, 4, 5, 7, 6};
+  for (int i = 0; i < 8; i++) {
+    if (self->pad_buttons & (1 << order[i])) {
+      buttons |= 1 << (4 + i);
+    }
+  }
+  g_autoptr(FlValue) values = fl_value_new_list();
+  fl_value_append_take(values, fl_value_new_int(connected ? 1 : 0));
+  fl_value_append_take(values, fl_value_new_int(connected ? buttons : 0));
+  static const int sticks[] = {0, 1, 3, 4};
+  for (int axis : sticks) {
+    fl_value_append_take(values,
+                         fl_value_new_int(connected ? self->pad_axes[axis] : 0));
+  }
+  fl_method_channel_invoke_method(self->window_channel, "pad", values, nullptr,
+                                  nullptr, nullptr);
+}
+
+static void close_pad(MyApplication* self) {
+  if (self->pad_fd >= 0) {
+    close(self->pad_fd);
+    self->pad_fd = -1;
+  }
+}
+
+static gboolean pad_read_cb(gint fd, GIOCondition condition,
+                            gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  struct js_event event;
+  gboolean changed = FALSE;
+  ssize_t length;
+  while ((length = read(fd, &event, sizeof(event))) == sizeof(event)) {
+    int type = event.type & ~JS_EVENT_INIT;
+    if (type == JS_EVENT_BUTTON && event.number < 31) {
+      if (event.value) {
+        self->pad_buttons |= 1 << event.number;
+      } else {
+        self->pad_buttons &= ~(1 << event.number);
+      }
+      changed = TRUE;
+    } else if (type == JS_EVENT_AXIS && event.number < 8) {
+      self->pad_axes[event.number] = event.value;
+      changed = TRUE;
+    } else {
+      continue;
+    }
+    // Drücken und Loslassen einzeln melden, auch wenn beides in einem Bild ankommt.
+    if (type == JS_EVENT_BUTTON || event.number >= 6) {
+      send_pad(self, TRUE);
+      changed = FALSE;
+    }
+  }
+  gboolean gone = length == 0 || (length < 0 && errno != EAGAIN);
+  if (gone) {
+    close_pad(self);
+    self->pad_source = 0;
+    send_pad(self, FALSE);
+    return G_SOURCE_REMOVE;
+  }
+  if (changed) {
+    send_pad(self, TRUE);
+  }
+  return G_SOURCE_CONTINUE;
+}
+
+// Sucht ein Gamepad; das virtuelle Xbox-Pad von Steam hat Vorrang.
+static gboolean pad_search_cb(gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  if (self->pad_fd >= 0) {
+    return G_SOURCE_CONTINUE;
+  }
+  int found = -1;
+  for (int i = 0; i < 8; i++) {
+    g_autofree gchar* path = g_strdup_printf("/dev/input/js%d", i);
+    int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) {
+      continue;
+    }
+    guint8 axes = 0, buttons = 0;
+    char name[128] = "";
+    ioctl(fd, JSIOCGAXES, &axes);
+    ioctl(fd, JSIOCGBUTTONS, &buttons);
+    ioctl(fd, JSIOCGNAME(sizeof(name) - 1), name);
+    gboolean gamepad = axes >= 6 && buttons >= 8;
+    gboolean preferred = gamepad && strstr(name, "X-Box 360 pad") != nullptr;
+    if (gamepad && (found < 0 || preferred)) {
+      if (found >= 0) {
+        close(found);
+      }
+      found = fd;
+    } else {
+      close(fd);
+    }
+    if (preferred) {
+      break;
+    }
+  }
+  if (found >= 0) {
+    self->pad_fd = found;
+    self->pad_buttons = 0;
+    memset(self->pad_axes, 0, sizeof(self->pad_axes));
+    self->pad_source = g_unix_fd_add(
+        found, static_cast<GIOCondition>(G_IO_IN | G_IO_ERR | G_IO_HUP),
+        pad_read_cb, self);
+  }
+  return G_SOURCE_CONTINUE;
 }
 
 // Implements GApplication::activate.
@@ -138,6 +270,9 @@ static void my_application_activate(GApplication* application) {
   fl_method_channel_set_method_call_handler(self->window_channel,
                                             window_method_cb, self, nullptr);
 
+  pad_search_cb(self);
+  self->pad_search = g_timeout_add_seconds(2, pad_search_cb, self);
+
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
 
@@ -183,6 +318,9 @@ static void my_application_shutdown(GApplication* application) {
 // Implements GObject::dispose.
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
+  g_clear_handle_id(&self->pad_search, g_source_remove);
+  g_clear_handle_id(&self->pad_source, g_source_remove);
+  close_pad(self);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
   g_clear_object(&self->window_channel);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
@@ -197,7 +335,7 @@ static void my_application_class_init(MyApplicationClass* klass) {
   G_OBJECT_CLASS(klass)->dispose = my_application_dispose;
 }
 
-static void my_application_init(MyApplication* self) {}
+static void my_application_init(MyApplication* self) { self->pad_fd = -1; }
 
 MyApplication* my_application_new() {
   // Set the program name to the application ID, which helps various systems

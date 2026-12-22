@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
 import '../stil/widgets/m_fokus_fang.dart';
 import '../stil/widgets/roll_flaeche.dart';
 import 'rechner.dart';
+import 'steuergeraet.dart';
 
 /// Bedienung mit Tastatur und Controller für alle Bildschirme.
 ///
@@ -16,8 +18,7 @@ import 'rechner.dart';
 /// - Eingabe und Leertaste drücken; ist noch nichts gewählt, wählt Eingabe den Hauptknopf. Escape geht zurück (wie die Zurück-Taste von Android).
 /// - Bild auf und Bild ab rollen, F11 und Alt+Eingabe schalten das Vollbild.
 ///
-/// Der Controller kommt über Steam Input: Die mitgelieferte Belegung
-/// (`steam/controller/`) legt Kreuz, Stick und Tasten auf genau diese Tasten.
+/// Der Controller drückt dieselben Tasten ([Steuergeraet]).
 class Tastatur extends StatefulWidget {
   const Tastatur({super.key, required this.child, required this.zurueck});
 
@@ -28,6 +29,13 @@ class Tastatur extends StatefulWidget {
 
   @override
   State<Tastatur> createState() => _TastaturState();
+}
+
+/// Eigene Absicht statt [DirectionalFocusIntent]: Die nimmt sonst jedes Textfeld an sich.
+class _PfeilIntent extends Intent {
+  const _PfeilIntent(this.richtung);
+
+  final TraversalDirection richtung;
 }
 
 class _DrueckenIntent extends Intent {
@@ -43,10 +51,10 @@ class _SeiteIntent extends Intent {
 
 class _TastaturState extends State<Tastatur> {
   static const _tasten = <ShortcutActivator, Intent>{
-    SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(TraversalDirection.up),
-    SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(TraversalDirection.down),
-    SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(TraversalDirection.left),
-    SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(TraversalDirection.right),
+    SingleActivator(LogicalKeyboardKey.arrowUp): _PfeilIntent(TraversalDirection.up),
+    SingleActivator(LogicalKeyboardKey.arrowDown): _PfeilIntent(TraversalDirection.down),
+    SingleActivator(LogicalKeyboardKey.arrowLeft): _PfeilIntent(TraversalDirection.left),
+    SingleActivator(LogicalKeyboardKey.arrowRight): _PfeilIntent(TraversalDirection.right),
     SingleActivator(LogicalKeyboardKey.enter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.numpadEnter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false): MZurueckIntent(),
@@ -80,7 +88,8 @@ class _TastaturState extends State<Tastatur> {
   }
 
   /// Schreibt die Person gerade? Dann gehören Pfeile und Eingabe dem Textfeld.
-  static bool get _imTextfeld => primaryFocus?.context?.findAncestorWidgetOfExactType<EditableText>() != null;
+  static EditableText? get _textfeld => primaryFocus?.context?.findAncestorWidgetOfExactType<EditableText>();
+  static bool get _imTextfeld => _textfeld != null;
 
   /// Bekommt den gefundenen Knopf, bevor er den Fokus erhält. Liegt er weit
   /// außerhalb des Sichtbaren oder in der Fußleiste, obwohl der Text noch
@@ -131,12 +140,19 @@ class _TastaturState extends State<Tastatur> {
     final jetzt = primaryFocus;
     final ort = jetzt?.context;
     if (jetzt == null || ort == null) return;
-    if (jetzt is! FocusScopeNode) {
+    // Aus dem Textfeld führt A am Controller zum Hauptknopf des Fensters.
+    if (_imTextfeld) {
+      final bereich = jetzt.enclosingScope;
+      if (bereich != null) MFokus.hauptknopf(bereich)?.requestFocus();
+      return;
+    }
+    // Ein gesperrter Knopf („Weiter“ vor der Wahl) führt zum ersten, der etwas tut.
+    if (jetzt is! FocusScopeNode && !MFokus.gesperrt(jetzt)) {
       Actions.maybeInvoke(ort, const ActivateIntent());
       return;
     }
     FokusRahmen.zeigen();
-    MFokus.hauptknopf(jetzt)?.requestFocus();
+    MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt)?.requestFocus();
   }
 
   @override
@@ -144,7 +160,7 @@ class _TastaturState extends State<Tastatur> {
         shortcuts: _tasten,
         child: Actions(
           actions: {
-            DirectionalFocusIntent: _Pfeil(_gehe),
+            _PfeilIntent: _Pfeil(_gehe),
             _DrueckenIntent: _Druecken(_druecke),
             MZurueckIntent: CallbackAction<MZurueckIntent>(
               onInvoke: (_) {
@@ -169,16 +185,24 @@ class _TastaturState extends State<Tastatur> {
       );
 }
 
-class _Pfeil extends Action<DirectionalFocusIntent> {
+class _Pfeil extends Action<_PfeilIntent> {
   _Pfeil(this.gehe);
 
   final void Function(TraversalDirection) gehe;
 
+  /// Im Textfeld bewegen links und rechts die Schreibmarke, hoch und runter
+  /// verlassen ein einzeiliges Feld.
   @override
-  bool isEnabled(DirectionalFocusIntent intent) => !_TastaturState._imTextfeld && SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle;
+  bool isEnabled(_PfeilIntent intent) {
+    if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) return false;
+    final feld = _TastaturState._textfeld;
+    if (feld == null) return true;
+    final senkrecht = intent.richtung == TraversalDirection.up || intent.richtung == TraversalDirection.down;
+    return senkrecht && (feld.maxLines == 1 || Eingabe.pad.value);
+  }
 
   @override
-  void invoke(DirectionalFocusIntent intent) => gehe(intent.direction);
+  void invoke(_PfeilIntent intent) => gehe(intent.richtung);
 }
 
 class _Druecken extends Action<_DrueckenIntent> {
@@ -187,7 +211,7 @@ class _Druecken extends Action<_DrueckenIntent> {
   final VoidCallback druecke;
 
   @override
-  bool isEnabled(_DrueckenIntent intent) => !_TastaturState._imTextfeld;
+  bool isEnabled(_DrueckenIntent intent) => Eingabe.pad.value || !_TastaturState._imTextfeld;
 
   @override
   void invoke(_DrueckenIntent intent) => druecke();

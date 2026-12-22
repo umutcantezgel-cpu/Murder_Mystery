@@ -52,6 +52,9 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
   @override
   bool get hauptaktion => art == MKnopfArt.haupt || art == MKnopfArt.gefahr;
 
+  @override
+  bool get gesperrt => onPressed == null;
+
   /// Kleinste Schrift der Beschriftung mit [ganzeWorte] (vor der Skalierung des Geräts).
   static const _minimum = 11.0;
 

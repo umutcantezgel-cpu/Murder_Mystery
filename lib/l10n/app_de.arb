@@ -4311,6 +4311,14 @@
   "@rechner_taste_eingabe": {
     "description": "Tastenliste: Beschriftung der Taste"
   },
+  "rechner_taste_kreuz": "Kreuz",
+  "@rechner_taste_kreuz": {
+    "description": "Tastenliste mit Controller: Steuerkreuz"
+  },
+  "rechner_taste_stick": "Stick",
+  "@rechner_taste_stick": {
+    "description": "Tastenliste mit Controller: linker Stick"
+  },
   "rechner_taste_liste": "Möglichkeiten auf der Karte",
   "@rechner_taste_liste": {
     "description": "Tastenliste"

@@ -52,7 +52,7 @@ void main() {
   });
 
   test('Jede Akte hat einen eigenen Akzent', () {
-    const ids = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'];
+    const ids = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss'];
     final stile = [for (final id in ids) AkteStil.fuer(id)];
     expect([for (final s in stile) s.id], ids);
     expect({for (final s in stile) s.akzent}, hasLength(ids.length));

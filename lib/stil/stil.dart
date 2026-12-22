@@ -5,6 +5,7 @@
 /// importieren nur diese Datei.
 library;
 
+export 'eingabe.dart';
 export 'mappe/aktenmappe.dart';
 export 'mappe/blatt.dart';
 export 'mappe/foto.dart';

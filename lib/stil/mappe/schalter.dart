@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../tokens.dart';
 import 'material.dart';
+import '../widgets/m_rahmen.dart' show RahmenNebensache;
 import '../widgets/m_tipp.dart';
 
 /// Kippschalter aus Messing (statt eines Material-Schalters): eine kleine Platte
 /// mit Hebel. Für den Bildschirmleser ein Schalter mit Zustand.
-class MSchalter extends StatelessWidget {
+class MSchalter extends StatelessWidget implements RahmenNebensache {
   const MSchalter({super.key, required this.wert, required this.onChanged, this.semantik, this.symbolAn, this.symbolAus});
 
   final bool wert;

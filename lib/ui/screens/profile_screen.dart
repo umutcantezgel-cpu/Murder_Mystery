@@ -188,14 +188,14 @@ class _Bildschirm extends StatelessWidget {
     final l = L.of(context);
     final r = Rechner.instanz;
     final tasten = [
-      (l.rechner_taste_pfeile, l.rechner_taste_waehlen),
-      (l.rechner_taste_eingabe, l.rechner_taste_druecken),
-      ('Esc', l.rechner_taste_zurueck),
-      ('W A S D', l.rechner_taste_laufen),
-      ('E', l.rechner_taste_ansprechen),
-      ('L', l.rechner_taste_liste),
-      ('N', l.rechner_taste_notizbuch),
-      if (Rechner.aktiv) ('F11', l.rechner_vollbild),
+      (l.rechner_taste_pfeile, l.rechner_taste_kreuz, l.rechner_taste_waehlen),
+      (l.rechner_taste_eingabe, 'A', l.rechner_taste_druecken),
+      ('Esc', 'B', l.rechner_taste_zurueck),
+      ('W A S D', l.rechner_taste_stick, l.rechner_taste_laufen),
+      ('E', 'A', l.rechner_taste_ansprechen),
+      ('L', 'X', l.rechner_taste_liste),
+      ('N', 'Y', l.rechner_taste_notizbuch),
+      if (Rechner.aktiv) ('F11', null, l.rechner_vollbild),
     ];
     return MBlatt(
       art: PapierArt.karteikarte,
@@ -244,12 +244,12 @@ class _Bildschirm extends StatelessWidget {
               const SizedBox(height: MMass.s12),
               Text(l.rechner_tasten, style: MPapierSchrift.zwischentitel),
               const SizedBox(height: MMass.s8),
-              for (final (taste, wirkung) in tasten)
+              for (final (taste, pad, wirkung) in tasten)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Row(
                     children: [
-                      SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste))),
+                      SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste, pad: pad))),
                       Expanded(child: Text(wirkung, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise))),
                     ],
                   ),
