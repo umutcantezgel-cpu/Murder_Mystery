@@ -173,14 +173,19 @@ async function setzen() {
     await fs.cp(path.join(repo, 'store/metadata/android', ordner), path.join(ausgabe, 'play', ordner), { recursive: true });
   }
 
-  // Übersicht zum Durchsehen.
-  await seite.setViewportSize({ width: 2000, height: 860 });
+  // Übersicht zum Durchsehen. Je Sprache eine neue Seite, damit der Speicher der großen Bilder vorher frei wird.
+  await seite.close();
   for (const [ordner] of Object.entries(sprachen)) {
+    const seite = await browser.newPage({ viewport: { width: 2000, height: 860 } });
     const reihe = async (f, hoehe) => (await Promise.all(motive.map(async (m, i) => `<img src="${await datei(path.join(ausgabe, f.ziel(ordner, i + 1, m.id)), 'image/jpeg')}" style="height: ${hoehe}px">`))).join('');
     await seite.setContent(`<style>body { margin: 10px; background: #555; } div { display: flex; gap: 10px; margin-bottom: 10px; }</style><div>${await reihe(formate[2], 425)}</div><div>${await reihe(formate[3], 380)}</div>`);
     // Nacheinander und mit den kleineren Größen: Alle großen Bilder auf einmal sprengen kleine Rechner.
-    await seite.evaluate(async () => { for (const i of document.images) await i.decode(); });
+    // Reicht der Speicher trotzdem kurz nicht, klappt es beim zweiten Mal.
+    await seite.evaluate(async () => {
+      for (const i of document.images) await i.decode().catch(() => new Promise((r) => setTimeout(r, 1000)).then(() => i.decode()));
+    });
     await seite.screenshot({ path: path.join(ausgabe, `uebersicht-${ordner}.jpg`), type: 'jpeg', quality: 88 });
+    await seite.close();
   }
 }
 
