@@ -199,8 +199,8 @@ class StaticScene {
             eastFloor: _floorLike(x + 1, y),
             southKante: !_isWall(x, y + 1),
             eastKante: !_isWall(x + 1, y),
-            southStil: _stil(x, y + 1),
-            eastStil: _stil(x + 1, y),
+            southStil: _wandStil(x, y, 0, 1),
+            eastStil: _wandStil(x, y, 1, 0),
             southDekor: tall ? _dekor(x, y, sued: true) : WandDekor.keins,
             eastDekor: tall ? _dekor(x, y, sued: false) : WandDekor.keins,
             schnee: tall && _amHof(x, y),
@@ -233,7 +233,7 @@ class StaticScene {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _stil(x, y + 1) : _stil(x + 1, y), schnee: _amHof(x, y));
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -401,6 +401,30 @@ class StaticScene {
     return false;
   }
 
+  /// Bauweise der Seite, mit der die Wandkachel ([x], [y]) nach ([dx], [dy])
+  /// schaut. Zwischen zwei Gartenflächen steht eine Hecke, und das Gewächshaus
+  /// ist auch von außen aus Glas.
+  WandStil _wandStil(int x, int y, int dx, int dy) {
+    if (_istHecke(x, y)) return WandStil.hecke;
+    final s = _stil(x + dx, y + dy);
+    final frei = s == WandStil.mauer || map.roomAt(x + dx, y + dy) == null;
+    return frei && _stil(x - dx, y - dy) == WandStil.glas ? WandStil.glas : s;
+  }
+
+  bool _istHecke(int x, int y) {
+    if (scenario.theme.backdrop != 'garten') return false;
+    var garten = false;
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        final r = map.roomAt(x + dx, y + dy);
+        if (r == null) continue;
+        if (!r.outdoor || (r.floor != 'grass' && r.floor != 'gravel')) return false;
+        garten = true;
+      }
+    }
+    return garten;
+  }
+
   late final Map<Pt, PropDef> _dinge = {for (final p in map.props) Pt(p.x, p.y): p};
 
   /// Schmuck für die Süd- ([sued]) oder Ostseite einer hohen Wand: nur auf
@@ -428,12 +452,14 @@ class StaticScene {
       WandStil.tapete => const [WandDekor.bild, WandDekor.wandlampe, WandDekor.bild, WandDekor.wandlampe][wahl],
       // Wohnräume der Burg (Dielen, Parkett, Teppich) und die steinernen Säle.
       WandStil.stein when raum.floor != 'stone' => const [WandDekor.bild, WandDekor.geweih, WandDekor.leuchter, WandDekor.regal][wahl],
+      WandStil.stein when scenario.theme.backdrop == 'wueste' => const [WandDekor.relief, WandDekor.relief, WandDekor.nische, WandDekor.relief][wahl],
+      WandStil.stein when scenario.theme.backdrop == 'garten' => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
       WandStil.stein => const [WandDekor.wandteppich, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.schlitz, WandDekor.wandteppich, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
       WandStil.zelt => const [WandDekor.wandlampe, WandDekor.keins, WandDekor.keins, WandDekor.netz][wahl],
-      WandStil.metall || WandStil.mauer || WandStil.zeltAussen => WandDekor.keins,
+      WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas => WandDekor.keins,
     };
   }
 

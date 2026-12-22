@@ -21,7 +21,12 @@ double _zahl(String n, double v) => double.tryParse(_env(n) ?? '') ?? v;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  for (final fall in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+  // Alle Akten mit Raumplan, auch neue.
+  final faelle = [
+    for (final d in Directory('content/party').listSync().whereType<Directory>())
+      if (File('${d.path}/raeume.json').existsSync()) d.uri.pathSegments[d.uri.pathSegments.length - 2],
+  ]..sort();
+  for (final fall in faelle) {
     if (_env('AKTE') != null && _env('AKTE') != fall) continue;
     test('Szenenbogen $fall', () async {
       await (FontLoader('Inter')..addFont(rootBundle.load('assets/fonts/Inter-SemiBold.ttf'))).load();
