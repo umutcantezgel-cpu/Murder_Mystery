@@ -26,7 +26,11 @@ class PropPainter {
   final ScenePalette pal;
   final String weather;
 
-  PropPainter(this.pal, {this.weather = 'none'}) : _party = PartyProps(pal);
+  /// Kulisse der Akte (`theme.backdrop`): Nur im Zug ist `seat` ein Zugsitz,
+  /// sonst ein Sessel.
+  final String kulisse;
+
+  PropPainter(this.pal, {this.weather = 'none', this.kulisse = 'gleis'}) : _party = PartyProps(pal);
 
   final PartyProps _party;
 
@@ -154,6 +158,8 @@ class PropPainter {
         _stove(pen, custom);
       case 'fridge':
         _fridge(pen, custom);
+      case 'seat' when kulisse != 'gleis':
+        _armchair(pen, custom);
       case 'seat':
         _seat(pen, custom);
       case 'luggage':
@@ -195,28 +201,90 @@ class PropPainter {
   void _table(IsoPen pen, Color? custom, Rng rng) {
     final wood = custom ?? pal.wood;
     _legs(pen, 0.13, 0.17, 0.82, 0.78, 0.39, pal.darkWood);
+    // Zarge unter der Platte
+    pen.box(0.14, 0.18, 0.86, 0.82, 0.31, 0.38, shade(pal.darkWood, 0.12), drawTop: false);
     pen.box(0.07, 0.11, 0.93, 0.89, 0.38, 0.45, wood, edge: withAlpha(shade(wood, 0.35), 0.6));
-    pen.topRect(0.32, 0.11, 0.68, 0.89, 0.451, pen.fill(withAlpha(pal.text, 0.55)));
+    const z = 0.451;
+    final stoff = mix(pal.text, wood, 0.42);
+    pen.topRect(0.32, 0.11, 0.68, 0.89, z, pen.fill(stoff));
+    for (final u in const [0.345, 0.655]) {
+      pen.c.drawLine(pen.p(u, 0.11, z), pen.p(u, 0.89, z), pen.stroke(withAlpha(pal.trim, 0.7), 0.8));
+    }
+    // Der Läufer hängt vorn über die Kante, mit Fransen.
+    pen.frontRect(0.32, 0.68, 0.33, z, 0.895, pen.fill(shade(stoff, -0.16)));
+    for (var i = 0; i <= 8; i++) {
+      final o = pen.p(0.325 + i * 0.0435, 0.895, 0.33);
+      pen.c.drawLine(o, o.translate(0, 1.8), pen.stroke(withAlpha(stoff, 0.9), 0.6));
+    }
     switch (rng.nextInt(3)) {
       case 0:
-        pen.cylinder(0.5, 0.5, 0.06, 0.45, 0.6, pal.porcelain, rTop: 0.045);
-        pen.sphere(0.5, 0.5, 0.66, 0.07, mix(pal.danger, _white, 0.1));
+        // Vase mit kleinem Strauß
+        pen.cylinder(0.5, 0.5, 0.045, z, 0.56, pal.porcelain, rTop: 0.06);
+        pen.cylinder(0.5, 0.5, 0.06, 0.56, 0.61, pal.porcelain, rTop: 0.035);
+        final o = pen.p(0.5, 0.5, 0.61);
+        for (var i = 0; i < 7; i++) {
+          final a = -math.pi * (0.08 + i * 0.14);
+          final k = o + Offset(math.cos(a) * 5.4, math.sin(a) * (6.2 + (i.isOdd ? 2 : 0)));
+          pen.c.drawLine(o, k, pen.stroke(const Color(0xFF41603A), 1));
+          pen.c.drawCircle(k, 1.9, pen.fill(mix(pal.danger, _white, i.isOdd ? 0.45 : 0.12)));
+          pen.c.drawCircle(k.translate(-0.4, -0.5), 0.7, pen.fill(withAlpha(_white, 0.45)));
+        }
       case 1:
-        pen.cylinder(0.42, 0.45, 0.08, 0.45, 0.47, pal.porcelain);
-        pen.cylinder(0.42, 0.45, 0.04, 0.47, 0.53, pal.porcelain);
-        pen.cylinder(0.62, 0.62, 0.035, 0.45, 0.6, const Color(0xFF2F4A35));
+        // Teller mit Tasse, daneben zwei Bücher
+        pen.oval(0.44, 0.4, z, 0.1, pen.fill(shade(pal.porcelain, -0.12)));
+        pen.oval(0.44, 0.4, z + 0.008, 0.075, pen.fill(pal.porcelain));
+        pen.cylinder(0.44, 0.4, 0.034, z + 0.01, z + 0.075, pal.porcelain, rTop: 0.045, top: const Color(0xFF5A3A22));
+        pen.box(0.46, 0.6, 0.66, 0.76, z, z + 0.04, shade(pal.danger, -0.2), south: const Color(0xFFD8CDB4), top: shade(pal.danger, -0.1));
+        pen.box(0.48, 0.61, 0.65, 0.74, z + 0.04, z + 0.075, const Color(0xFF2F4A5A), south: const Color(0xFFD8CDB4), top: const Color(0xFF3B5C70));
       default:
-        pen.cylinder(0.5, 0.5, 0.03, 0.45, 0.62, _brass);
+        // Kerzenleuchter
+        pen.cylinder(0.5, 0.5, 0.075, z, z + 0.02, _brass);
+        pen.cylinder(0.5, 0.5, 0.022, z + 0.02, z + 0.13, _brass);
+        pen.cylinder(0.5, 0.5, 0.045, z + 0.12, z + 0.145, _brass);
+        pen.cylinder(0.5, 0.5, 0.024, z + 0.145, z + 0.27, const Color(0xFFEDE3C8));
+        pen.c.drawLine(pen.p(0.5, 0.5, z + 0.27), pen.p(0.5, 0.5, z + 0.3), pen.stroke(const Color(0xFF2A211A), 0.8));
     }
   }
 
   void _chair(IsoPen pen, Color? custom) {
     final wood = pal.wood;
     final fab = custom ?? pal.fabric;
-    _legs(pen, 0.2, 0.22, 0.75, 0.75, 0.27, pal.darkWood, 0.05);
-    pen.box(0.2, 0.18, 0.8, 0.26, 0.3, 0.8, wood);
-    pen.frontRect(0.28, 0.72, 0.42, 0.72, 0.26, pen.fill(shade(fab, -0.1)));
-    pen.box(0.18, 0.24, 0.82, 0.82, 0.26, 0.33, fab, edge: withAlpha(shade(fab, 0.3), 0.5));
+    // Hintere Beine laufen als Pfosten in die Lehne, vorne kurze Beine mit Steg.
+    for (final (u, v) in const [(0.2, 0.2), (0.74, 0.2), (0.22, 0.74), (0.73, 0.74)]) {
+      pen.part(u, v, () => pen.box(u, v, u + 0.055, v + 0.055, 0, 0.27, pal.darkWood));
+    }
+    pen.flush();
+    pen.box(0.26, 0.755, 0.74, 0.785, 0.1, 0.125, pal.darkWood);
+    pen.box(0.19, 0.19, 0.25, 0.26, 0.3, 0.84, wood);
+    pen.box(0.75, 0.19, 0.81, 0.26, 0.3, 0.84, wood);
+    pen.box(0.25, 0.2, 0.75, 0.25, 0.42, 0.78, shade(wood, -0.12));
+    pen.onFront(0.255, () {
+      final c = pen.c;
+      final feld = RRect.fromRectAndRadius(const Rect.fromLTRB(0.29, 0.44, 0.71, 0.73), const Radius.circular(0.05));
+      c.drawRRect(feld, Paint()..shader = Gradient.linear(const Offset(0.29, 0.73), const Offset(0.71, 0.44), [shade(fab, 0.14), shade(fab, -0.16), shade(fab, -0.3)], const [0, 0.6, 1]));
+      c.drawRRect(feld.deflate(0.02), Paint()
+        ..color = withAlpha(pal.trim, 0.55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.012);
+      for (final (u, z) in const [(0.4, 0.64), (0.6, 0.64), (0.5, 0.54)]) {
+        c.drawCircle(Offset(u, z), 0.013, Paint()..color = withAlpha(shade(fab, -0.6), 0.8));
+      }
+      // Geschwungener Abschluss der Lehne.
+      final holm = Path()
+        ..moveTo(0.17, 0.78)
+        ..quadraticBezierTo(0.2, 0.86, 0.32, 0.85)
+        ..quadraticBezierTo(0.5, 0.95, 0.68, 0.85)
+        ..quadraticBezierTo(0.8, 0.86, 0.83, 0.78)
+        ..close();
+      c.drawPath(holm, Paint()..color = shade(wood, 0.1));
+      c.drawPath(holm, Paint()
+        ..color = withAlpha(shade(wood, 0.5), 0.45)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.014);
+    });
+    pen.box(0.17, 0.24, 0.83, 0.82, 0.25, 0.29, wood);
+    pen.box(0.19, 0.26, 0.81, 0.8, 0.29, 0.35, fab, edge: withAlpha(shade(fab, 0.35), 0.55));
+    pen.oval(0.48, 0.5, 0.351, 0.2, Paint()..color = withAlpha(shade(fab, 0.5), 0.12));
   }
 
   void _armchair(IsoPen pen, Color? custom) {
@@ -453,38 +521,111 @@ class PropPainter {
     pen.onFront(0.36, () => pen.c.drawCircle(const Offset(0.5, 1.17), 0.05, Paint()..color = const Color(0xFFEDE3C8)));
   }
 
+  /// Zimmerpflanze im Tontopf, je Standort eine von drei Arten.
   void _plant(IsoPen pen, Color? custom, Rng rng) {
     final leaf = custom ?? const Color(0xFF3C6B3A);
-    pen.cylinder(0.5, 0.5, 0.15, 0, 0.3, const Color(0xFF9A5434), rTop: 0.19);
-    pen.oval(0.5, 0.5, 0.3, 0.16, pen.fill(const Color(0xFF2A1A10)));
+    const ton = Color(0xFF9A5434);
+    pen.cylinder(0.5, 0.5, 0.2, 0, 0.03, shade(ton, -0.15));
+    pen.cylinder(0.5, 0.5, 0.14, 0.03, 0.27, ton, rTop: 0.185);
+    pen.cylinder(0.5, 0.5, 0.2, 0.25, 0.32, shade(ton, 0.06), top: shade(ton, -0.1));
+    pen.oval(0.5, 0.5, 0.321, 0.165, pen.fill(const Color(0xFF2A1A10)));
     final base = pen.p(0.5, 0.5, 0.32);
-    final leaves = <(double, double)>[];
-    for (var i = 0; i < 9; i++) {
-      leaves.add((i * math.pi * 2 / 9 + rng.nextDouble() * 0.4, 0.8 + rng.nextDouble() * 0.4));
-    }
-    leaves.sort((a, b) => math.sin(a.$1).compareTo(math.sin(b.$1)));
-    for (final (a, len) in leaves) {
-      final front = math.sin(a);
-      final tip = base + Offset(math.cos(a) * 20 * len, math.sin(a) * 7 * len - 26 * len + front * 4);
-      final mid = Offset.lerp(base, tip, 0.5)!;
-      final n = Offset(-(tip.dy - base.dy), tip.dx - base.dx);
-      final nn = n / math.max(1, n.distance) * 4.5;
-      final path = Path()
-        ..moveTo(base.dx, base.dy)
-        ..quadraticBezierTo(mid.dx + nn.dx, mid.dy + nn.dy - 6, tip.dx, tip.dy)
-        ..quadraticBezierTo(mid.dx - nn.dx, mid.dy - nn.dy - 4, base.dx, base.dy)
+    final c = pen.c;
+    void blatt(Offset von, Offset bis, double breit, double bogen, Color f) {
+      final d = bis - von;
+      final n = Offset(-d.dy, d.dx) / math.max(1, d.distance);
+      final mid = Offset.lerp(von, bis, 0.55)! + Offset(0, -bogen);
+      final form = Path()
+        ..moveTo(von.dx, von.dy)
+        ..quadraticBezierTo(mid.dx + n.dx * breit, mid.dy + n.dy * breit, bis.dx, bis.dy)
+        ..quadraticBezierTo(mid.dx - n.dx * breit, mid.dy - n.dy * breit, von.dx, von.dy)
         ..close();
-      pen.c.drawPath(path, pen.fill(shade(leaf, front * 0.18)));
-      pen.c.drawLine(base, tip, pen.stroke(withAlpha(shade(leaf, 0.35), 0.5), 0.6));
+      c.drawPath(form, pen.stroke(withAlpha(shade(f, -0.65), 0.6), 0.8));
+      c.drawPath(form, Paint()..shader = Gradient.linear(von, bis, [shade(f, -0.35), f, shade(f, 0.22)], const [0, 0.55, 1]));
+      final ader = Path()
+        ..moveTo(von.dx, von.dy)
+        ..quadraticBezierTo(mid.dx, mid.dy, bis.dx, bis.dy);
+      c.drawPath(ader, pen.stroke(withAlpha(shade(f, 0.45), 0.45), 0.5));
+    }
+
+    switch (rng.nextInt(3)) {
+      case 0:
+        // Farn: überhängende Wedel mit Fiedern.
+        final wedel = [for (var i = 0; i < 11; i++) (i * math.pi * 2 / 11 + rng.nextDouble() * 0.4, 0.8 + rng.nextDouble() * 0.35)]
+          ..sort((a, b) => math.sin(a.$1).compareTo(math.sin(b.$1)));
+        for (final (a, l) in wedel) {
+          final ende = base + Offset(math.cos(a) * 23 * l, math.sin(a) * 9 * l - 9 * l);
+          final hoch = base + Offset(math.cos(a) * 11 * l, math.sin(a) * 4 * l - 27 * l);
+          final f = shade(leaf, math.sin(a) * 0.16);
+          Offset auf(double t) => Offset.lerp(Offset.lerp(base, hoch, t), Offset.lerp(hoch, ende, t), t)!;
+          for (var i = 2; i <= 13; i++) {
+            final t = i / 13, o = auf(t), r = auf(math.min(1, t + 0.05)) - auf(t - 0.05);
+            final n = Offset(-r.dy, r.dx) / math.max(0.1, r.distance) * (5.2 * (1 - t * 0.75));
+            final v = r / math.max(0.1, r.distance) * 2.2;
+            c.drawLine(o, o + n + v, pen.stroke(shade(f, -0.12), 1.5));
+            c.drawLine(o, o - n + v, pen.stroke(shade(f, 0.14), 1.5));
+          }
+          final stiel = Path()
+            ..moveTo(base.dx, base.dy)
+            ..quadraticBezierTo(hoch.dx, hoch.dy, ende.dx, ende.dy);
+          c.drawPath(stiel, pen.stroke(shade(f, -0.35), 0.8));
+        }
+      case 1:
+        // Gummibaum: Stamm mit großen, glänzenden Blättern.
+        final spitze = base.translate(1.5, -30);
+        c.drawLine(base, spitze, pen.stroke(const Color(0xFF4A3524), 2));
+        final blaetter = [for (var i = 0; i < 13; i++) (i * 2.4 + rng.nextDouble() * 0.5, i / 12)]
+          ..sort((a, b) => (math.sin(a.$1) + a.$2 * 0.4).compareTo(math.sin(b.$1) + b.$2 * 0.4));
+        for (final (a, h) in blaetter) {
+          final von = Offset.lerp(base.translate(0, -5), spitze, h)!;
+          final l = 15.0 - h * 5;
+          blatt(von, von + Offset(math.cos(a) * l, math.sin(a) * l * 0.4 - 5 - h * 5), 4.6, 2.5, shade(leaf, math.sin(a) * 0.14 - 0.08));
+        }
+      default:
+        // Schwertförmige Blätter, leicht nach außen gebogen.
+        final leaves = [for (var i = 0; i < 12; i++) (i * math.pi * 2 / 12 + rng.nextDouble() * 0.4, 0.75 + rng.nextDouble() * 0.45)]
+          ..sort((a, b) => math.sin(a.$1).compareTo(math.sin(b.$1)));
+        for (final (a, len) in leaves) {
+          final front = math.sin(a);
+          blatt(base, base + Offset(math.cos(a) * 20 * len, front * 8 * len - 27 * len + front * 4), 4.6, 5, shade(leaf, front * 0.18));
+        }
     }
   }
 
   void _lamp(IsoPen pen, Color? custom) {
-    pen.oval(0.5, 0.5, 0, 0.15, pen.fill(withAlpha(_black, 0.35)));
-    pen.cylinder(0.5, 0.5, 0.12, 0, 0.04, _brass);
-    pen.c.drawLine(pen.p(0.5, 0.5, 0.04), pen.p(0.5, 0.5, 1.05), pen.stroke(_brass, 2.2));
+    final c = pen.c;
+    pen.oval(0.5, 0.5, 0, 0.17, pen.fill(withAlpha(_black, 0.35)));
+    pen.cylinder(0.5, 0.5, 0.14, 0, 0.03, shade(_brass, -0.15));
+    pen.cylinder(0.5, 0.5, 0.1, 0.03, 0.07, _brass, rTop: 0.035);
+    pen.cylinder(0.5, 0.5, 0.024, 0.07, 1.05, _brass);
+    for (final z in const [0.14, 0.52, 0.92]) {
+      pen.sphere(0.5, 0.5, z, 0.042, _brass, squash: 0.75);
+    }
     final shadeCol = custom ?? mix(pal.light, const Color(0xFFF2E2C0), 0.4);
-    pen.cylinder(0.5, 0.5, 0.2, 1.02, 1.36, shadeCol, rTop: 0.11, top: shade(shadeCol, -0.2));
+    const unten = 0.215, oben = 0.105, z0 = 1.0, z1 = 1.36;
+    pen.cylinder(0.5, 0.5, unten, z0, z1, shadeCol, rTop: oben, top: shade(shadeCol, -0.2));
+    final u = pen.p(0.5, 0.5, z0), o = pen.p(0.5, 0.5, z1);
+    // Falten des Schirms, Lichtkern und Borte mit Fransen.
+    const rx = IsoPen.rx, ry = IsoPen.ry;
+    for (var i = 1; i < 10; i++) {
+      final a = math.pi * i / 10;
+      c.drawLine(
+        o + Offset(math.cos(a) * oben * rx, math.sin(a) * oben * ry),
+        u + Offset(math.cos(a) * unten * rx, math.sin(a) * unten * ry),
+        pen.stroke(withAlpha(shade(shadeCol, i.isEven ? -0.35 : 0.5), 0.28), 0.7),
+      );
+    }
+    c.drawOval(
+      Rect.fromCenter(center: u.translate(-1, -5), width: 13, height: 9),
+      Paint()..shader = Gradient.radial(u.translate(-1, -5), 6.5, [withAlpha(_white, 0.55), withAlpha(_white, 0)]),
+    );
+    c.drawArc(pen.groundOval(0.5, 0.5, z0, unten), 0, math.pi, false, pen.stroke(pal.trim, 1.3));
+    c.drawArc(pen.groundOval(0.5, 0.5, z1, oben), 0, math.pi * 2, false, pen.stroke(shade(pal.trim, -0.1), 0.9));
+    for (var i = 0; i <= 14; i++) {
+      final a = math.pi * i / 14;
+      final f = u + Offset(math.cos(a) * unten * rx, math.sin(a) * unten * ry);
+      c.drawLine(f, f.translate(0, 2.2), pen.stroke(withAlpha(shade(pal.trim, 0.2), 0.8), 0.6));
+    }
   }
 
   void _clock(IsoPen pen, Color? custom) {
@@ -533,14 +674,49 @@ class PropPainter {
     pen.frontRect(0.83, 0.9, 0, z1, 0.9, pen.fill(shade(wood, -0.15)));
   }
 
+  /// Fass mit Bauch: Dauben, Eisenreifen und eingelassener Deckel.
   void _barrel(IsoPen pen, Color? custom) {
     final wood = custom ?? const Color(0xFF6E4A2C);
-    pen.cylinder(0.5, 0.5, 0.3, 0, 0.7, wood);
-    final hoop = pen.stroke(const Color(0xFF2A2A2E), 2.0);
-    for (final z in [0.1, 0.35, 0.6]) {
-      pen.c.drawArc(pen.groundOval(0.5, 0.5, z, 0.305), 0, math.pi, false, hoop);
+    final c = pen.c;
+    const rand = 0.25, bauch = 0.315, hoch = 0.7;
+    double r(double z) => rand + (bauch - rand) * math.sin(math.pi * (z / hoch).clamp(0.0, 1.0));
+    final u = pen.p(0.5, 0.5, 0), o = pen.p(0.5, 0.5, hoch);
+    const rx = IsoPen.rx, ry = IsoPen.ry;
+    final m = (bauch * 2 - rand) * rx;
+    final form = Path()
+      ..moveTo(o.dx - rand * rx, o.dy)
+      ..quadraticBezierTo(o.dx - m, (o.dy + u.dy) / 2, u.dx - rand * rx, u.dy)
+      ..arcToPoint(Offset(u.dx + rand * rx, u.dy), radius: const Radius.elliptical(rand * rx, rand * ry), clockwise: false)
+      ..quadraticBezierTo(o.dx + m, (o.dy + u.dy) / 2, o.dx + rand * rx, o.dy)
+      ..close();
+    c.drawPath(
+      form,
+      Paint()
+        ..shader = Gradient.linear(Offset(u.dx - bauch * rx, 0), Offset(u.dx + bauch * rx, 0), [shade(wood, -0.1), shade(wood, 0.26), wood, shade(wood, -0.46), shade(wood, -0.32)], const [0, 0.26, 0.52, 0.9, 1]),
+    );
+    final fuge = pen.stroke(withAlpha(shade(wood, -0.65), 0.55), 0.7);
+    for (var i = 1; i < 9; i++) {
+      final a = math.pi * i / 9, k = math.cos(a), s = math.sin(a);
+      c.drawPath(
+        Path()
+          ..moveTo(o.dx + k * rand * rx, o.dy + s * rand * ry)
+          ..quadraticBezierTo(o.dx + k * m, (o.dy + u.dy) / 2 + s * bauch * ry, u.dx + k * rand * rx, u.dy + s * rand * ry),
+        fuge,
+      );
     }
-    pen.oval(0.5, 0.5, 0.7, 0.26, pen.stroke(shade(wood, -0.3), 0.8));
+    for (final z in const [0.07, 0.22, 0.48, 0.63]) {
+      final feld = pen.groundOval(0.5, 0.5, z, r(z) + 0.003);
+      c.drawArc(feld, 0, math.pi, false, pen.stroke(const Color(0xFF2A2A2E), 2.4)..strokeCap = StrokeCap.butt);
+      c.drawArc(feld.translate(0, -0.7), math.pi * 0.55, math.pi * 0.3, false, pen.stroke(const Color(0x66C8CCD4), 0.7));
+    }
+    pen.oval(0.5, 0.5, hoch, rand, pen.fill(shade(wood, 0.12)));
+    pen.oval(0.5, 0.5, hoch - 0.012, rand - 0.035, pen.fill(shade(wood, -0.18)));
+    c.save();
+    c.clipPath(Path()..addOval(pen.groundOval(0.5, 0.5, hoch - 0.012, rand - 0.035)));
+    for (var i = -2; i <= 2; i++) {
+      c.drawLine(pen.p(0.5 + i * 0.085, 0.2, hoch - 0.012), pen.p(0.5 + i * 0.085, 0.8, hoch - 0.012), fuge);
+    }
+    c.restore();
   }
 
   void _bathtub(IsoPen pen, Color? custom) {
@@ -574,11 +750,18 @@ class PropPainter {
 
   void _toilet(IsoPen pen, Color? custom) {
     final por = custom ?? pal.porcelain;
-    pen.box(0.3, 0.1, 0.7, 0.28, 0.22, 0.62, por, edge: withAlpha(_white, 0.4));
-    pen.cylinder(0.5, 0.56, 0.16, 0, 0.32, por, rTop: 0.19);
-    pen.oval(0.5, 0.56, 0.33, 0.19, pen.fill(shade(por, -0.05)));
-    pen.oval(0.5, 0.57, 0.331, 0.11, pen.fill(shade(por, -0.35)));
-    pen.cylinder(0.62, 0.2, 0.02, 0.6, 0.64, pal.metal);
+    pen.box(0.28, 0.08, 0.72, 0.27, 0.34, 0.7, por, edge: withAlpha(_white, 0.4));
+    pen.box(0.26, 0.06, 0.74, 0.29, 0.7, 0.75, shade(por, 0.06), edge: withAlpha(_white, 0.5));
+    pen.cylinder(0.5, 0.18, 0.025, 0.75, 0.775, pal.metal);
+    pen.box(0.4, 0.2, 0.6, 0.45, 0.05, 0.34, shade(por, -0.08));
+    pen.cylinder(0.5, 0.55, 0.13, 0, 0.06, shade(por, -0.06), rTop: 0.12);
+    pen.cylinder(0.5, 0.55, 0.11, 0.06, 0.33, por, rTop: 0.2);
+    pen.oval(0.5, 0.55, 0.335, 0.215, pen.fill(shade(por, -0.12)));
+    final holz = shade(pal.wood, 0.1);
+    pen.oval(0.5, 0.55, 0.36, 0.21, pen.fill(holz));
+    pen.oval(0.5, 0.55, 0.361, 0.205, pen.stroke(withAlpha(shade(holz, 0.5), 0.5), 0.7));
+    pen.oval(0.5, 0.56, 0.361, 0.12, pen.fill(shade(por, -0.42)));
+    pen.oval(0.5, 0.575, 0.361, 0.085, pen.fill(const Color(0xFF7F9FAE)));
   }
 
   void _counter(IsoPen pen, Color? custom, Rng rng) {
@@ -634,7 +817,7 @@ class PropPainter {
     pen.box(0.12, 0.12, 0.88, 0.68, 1.42, 1.48, shade(col, 0.05));
     pen.onFront(0.7, () {
       final c = pen.c;
-      c.drawRect(const Rect.fromLTRB(0.0, 0.98, 1.0, 1.0), Paint()..color = shade(col, -0.35));
+      c.drawRect(const Rect.fromLTRB(0.1, 0.98, 0.9, 1.0), Paint()..color = shade(col, -0.35));
       c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(0.76, 1.06, 0.8, 1.32), const Radius.circular(0.02)), Paint()..color = pal.metal);
       c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(0.76, 0.58, 0.8, 0.9), const Radius.circular(0.02)), Paint()..color = pal.metal);
       c.drawRect(const Rect.fromLTRB(0.4, 1.32, 0.6, 1.36), Paint()..color = _brass);
@@ -672,20 +855,94 @@ class PropPainter {
     );
   }
 
+  /// Marmorfigur im Faltengewand auf profiliertem Sockel.
   void _statue(IsoPen pen, Color? custom) {
     final marble = custom ?? const Color(0xFFCFCBC2);
-    pen.box(0.16, 0.16, 0.84, 0.84, 0, 0.1, shade(marble, -0.2));
-    pen.box(0.22, 0.22, 0.78, 0.78, 0.1, 0.46, shade(marble, -0.1));
-    pen.box(0.18, 0.18, 0.82, 0.82, 0.46, 0.52, shade(marble, -0.15));
-    pen.cylinder(0.5, 0.5, 0.15, 0.52, 1.18, marble, rTop: 0.11);
-    final fold = pen.stroke(withAlpha(shade(marble, -0.35), 0.6), 0.8);
-    final b = pen.p(0.5, 0.5, 0.52), t = pen.p(0.5, 0.5, 1.15);
-    for (final dx in [-3.0, 0.5, 4.0]) {
-      pen.c.drawLine(b.translate(dx, 0), t.translate(dx * 0.4 + 1, 0), fold);
+    pen.box(0.14, 0.14, 0.86, 0.86, 0, 0.08, shade(marble, -0.22));
+    pen.box(0.18, 0.18, 0.82, 0.82, 0.08, 0.13, shade(marble, -0.12));
+    pen.box(0.23, 0.23, 0.77, 0.77, 0.13, 0.46, shade(marble, -0.1));
+    pen.onFront(0.77, () {
+      final rahmen = Paint()
+        ..color = withAlpha(shade(marble, -0.5), 0.5)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.012;
+      pen.c.drawRect(const Rect.fromLTRB(0.3, 0.19, 0.7, 0.41), rahmen);
+      pen.c.drawRect(const Rect.fromLTRB(0.31, 0.18, 0.71, 0.4), rahmen..color = withAlpha(_white, 0.25));
+    });
+    pen.box(0.19, 0.19, 0.81, 0.81, 0.46, 0.52, shade(marble, -0.04));
+    final c = pen.c;
+    final f = pen.p(0.5, 0.5, 0.53);
+    Paint koerper(double l, double r) => Paint()
+      ..shader = Gradient.linear(f.translate(l, 0), f.translate(r, 0), [shade(marble, 0.1), shade(marble, 0.22), shade(marble, -0.08), shade(marble, -0.42)], const [0, 0.3, 0.6, 1]);
+    final rand = pen.stroke(withAlpha(shade(marble, -0.6), 0.55), 0.8);
+    void form(Path p, Paint paint) {
+      c.drawPath(p, rand);
+      c.drawPath(p, paint);
     }
-    pen.sphere(0.5, 0.5, 1.2, 0.13, marble, squash: 0.45);
-    pen.c.drawLine(pen.p(0.62, 0.5, 1.18), pen.p(0.72, 0.5, 1.45), pen.stroke(shade(marble, -0.05), 3.2));
-    pen.sphere(0.5, 0.5, 1.36, 0.09, marble);
+
+    // Gewand: Standbein, Hüfte, Oberkörper.
+    form(
+      Path()
+        ..moveTo(f.dx - 8.5, f.dy + 1)
+        ..cubicTo(f.dx - 8, f.dy - 12, f.dx - 6.5, f.dy - 17, f.dx - 5, f.dy - 23)
+        ..cubicTo(f.dx - 7, f.dy - 29, f.dx - 7, f.dy - 32, f.dx - 5.5, f.dy - 34)
+        ..quadraticBezierTo(f.dx, f.dy - 37, f.dx + 5.5, f.dy - 34)
+        ..cubicTo(f.dx + 7, f.dy - 31, f.dx + 6, f.dy - 27, f.dx + 5.5, f.dy - 23)
+        ..cubicTo(f.dx + 8, f.dy - 16, f.dx + 8, f.dy - 8, f.dx + 9, f.dy + 1)
+        ..quadraticBezierTo(f.dx, f.dy + 5, f.dx - 8.5, f.dy + 1)
+        ..close(),
+      koerper(-8, 9),
+    );
+    for (final (x0, x1, y1, t) in const [(-6.0, -3.5, -21.0, 0.5), (-3.2, -1.2, -23.0, 0.4), (0.0, 1.0, -20.0, 0.55), (3.0, 2.6, -23.0, 0.45), (6.2, 4.2, -21.0, 0.5)]) {
+      final p = Path()
+        ..moveTo(f.dx + x0, f.dy + 2)
+        ..quadraticBezierTo(f.dx + x0 + 0.8, f.dy - 10, f.dx + x1, f.dy + y1);
+      c.drawPath(p, pen.stroke(withAlpha(shade(marble, -0.5), t), 0.9));
+      c.drawPath(p.shift(const Offset(-0.9, 0)), pen.stroke(withAlpha(_white, 0.3), 0.6));
+    }
+    // Überwurf quer über Brust und Hüfte.
+    form(
+      Path()
+        ..moveTo(f.dx - 6, f.dy - 33)
+        ..quadraticBezierTo(f.dx + 1, f.dy - 27, f.dx + 6.5, f.dy - 20)
+        ..quadraticBezierTo(f.dx + 6, f.dy - 14, f.dx + 7.5, f.dy - 9)
+        ..quadraticBezierTo(f.dx, f.dy - 14, f.dx - 6.5, f.dy - 21)
+        ..quadraticBezierTo(f.dx - 4, f.dy - 27, f.dx - 6, f.dy - 33)
+        ..close(),
+      koerper(-9, 8),
+    );
+    for (final k in const [0.3, 0.62]) {
+      c.drawPath(
+        Path()
+          ..moveTo(f.dx - 5.2, f.dy - 31 + k * 9)
+          ..quadraticBezierTo(f.dx + 1, f.dy - 26 + k * 10, f.dx + 6.6, f.dy - 19 + k * 9),
+        pen.stroke(withAlpha(shade(marble, -0.45), 0.5), 0.7),
+      );
+    }
+    // Ein Arm hängt, der andere hält den Überwurf.
+    c.drawPath(
+      Path()
+        ..moveTo(f.dx + 5.6, f.dy - 33)
+        ..quadraticBezierTo(f.dx + 10, f.dy - 27, f.dx + 7.5, f.dy - 19),
+      pen.stroke(shade(marble, -0.2), 3),
+    );
+    c.drawPath(
+      Path()
+        ..moveTo(f.dx - 5.8, f.dy - 32.5)
+        ..quadraticBezierTo(f.dx - 10, f.dy - 25, f.dx - 3, f.dy - 24.5),
+      pen.stroke(shade(marble, 0.1), 2.9),
+    );
+    // Hals, Kopf mit gelocktem Haar.
+    c.drawLine(f.translate(0, -34), f.translate(0, -39), pen.stroke(shade(marble, -0.12), 3.2));
+    final kopf = f.translate(-0.3, -42.2);
+    c.drawOval(Rect.fromCenter(center: kopf, width: 7.6, height: 8.8), rand);
+    c.drawOval(Rect.fromCenter(center: kopf, width: 7.6, height: 8.8), Paint()..shader = Gradient.radial(kopf.translate(-1.6, -1.8), 6.5, [shade(marble, 0.3), marble, shade(marble, -0.36)], const [0, 0.5, 1]));
+    for (var i = 0; i < 7; i++) {
+      final a = math.pi * (1.02 + i * 0.16);
+      c.drawCircle(kopf + Offset(math.cos(a) * 3.6, math.sin(a) * 4), 1.5, pen.fill(shade(marble, -0.06 - i * 0.045)));
+    }
+    c.drawLine(kopf.translate(-1.7, 0.6), kopf.translate(-0.7, 0.6), pen.stroke(withAlpha(shade(marble, -0.55), 0.7), 0.6));
+    c.drawLine(kopf.translate(1, 0.6), kopf.translate(2, 0.6), pen.stroke(withAlpha(shade(marble, -0.55), 0.7), 0.6));
   }
 
   void _vending(IsoPen pen, Color? custom, Rng rng) {
@@ -766,59 +1023,12 @@ class PropPainter {
     pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -rad * 0.45), width: rad * 1.5, height: rad * 0.7), pen.fill(withAlpha(const Color(0xFFF2F6FA), 0.9)));
   }
 
-  /// Laubballen: unregelmäßiger Umriss aus Blattbüscheln, Licht von links
-  /// oben, darauf einzelne helle und dunkle Blätter.
-  void _laub(IsoPen pen, double u, double v, double z, double r, Color col, Rng rng) {
-    final c = pen.c;
-    final m = pen.p(u, v, z);
-    final rw = r * IsoPen.rx, rh = r * Iso.unitZ * 0.94;
-    final form = Path();
-    const n = 11;
-    final dreh = rng.nextDouble() * math.pi;
-    final ecken = <Offset>[
-      for (var i = 0; i < n; i++)
-        () {
-          final a = dreh + i / n * 2 * math.pi;
-          final k = 0.9 + rng.nextDouble() * 0.16;
-          return m + Offset(math.cos(a) * rw * k, math.sin(a) * rh * k);
-        }(),
-    ];
-    form.moveTo(ecken[0].dx, ecken[0].dy);
-    for (var i = 1; i <= n; i++) {
-      final a = ecken[i - 1], b = ecken[i % n];
-      final aus = Offset.lerp(a, b, 0.5)! - m;
-      final q = m + aus * 1.26;
-      form.quadraticBezierTo(q.dx, q.dy, b.dx, b.dy);
-    }
-    form.close();
-    c.drawPath(form, pen.stroke(withAlpha(shade(col, -0.62), 0.7), 1.1));
-    c.drawPath(
-      form,
-      Paint()
-        ..shader = Gradient.radial(m + Offset(-rw * 0.4, -rh * 0.5), rw * 1.75, [shade(col, 0.26), shade(col, 0.04), shade(col, -0.26), shade(col, -0.5)], const [0, 0.36, 0.68, 1]),
-    );
-    c.save();
-    c.clipPath(form);
-    for (var i = 0; i < 22; i++) {
-      final a = rng.nextDouble() * 2 * math.pi, k = math.sqrt(rng.nextDouble()) * 0.98;
-      final o = m + Offset(math.cos(a) * rw * k, math.sin(a) * rh * k);
-      final licht = (-(o.dx - m.dx) / rw - (o.dy - m.dy) / rh) * 0.5;
-      final hell = licht + (rng.nextDouble() - 0.5) * 0.5 > 0.1;
-      c.save();
-      c.translate(o.dx, o.dy);
-      c.rotate(-0.7 + rng.nextDouble() * 1.4);
-      c.drawOval(Rect.fromCenter(center: Offset.zero, width: 3.4, height: 1.7), Paint()..color = withAlpha(shade(col, hell ? 0.42 : -0.46), hell ? 0.5 : 0.42));
-      c.restore();
-    }
-    c.restore();
-  }
-
   void _bush(IsoPen pen, Color? custom, Rng rng) {
     final leaf = custom ?? mix(const Color(0xFF2F5A2C), pal.fog, 0.1);
     final blobs = [(0.35, 0.4, 0.35, 0.25), (0.66, 0.42, 0.37, 0.24), (0.5, 0.66, 0.3, 0.26), (0.3, 0.66, 0.27, 0.2), (0.72, 0.68, 0.28, 0.2), (0.5, 0.45, 0.55, 0.23)];
     blobs.sort((a, b) => (a.$1 + a.$2 + a.$3 * 0.5).compareTo(b.$1 + b.$2 + b.$3 * 0.5));
     for (final (u, v, z, r) in blobs) {
-      _laub(pen, u, v, z, r * 0.95, shade(leaf, (rng.nextDouble() - 0.5) * 0.15), rng);
+      pen.laub(u, v, z, r * 0.95, shade(leaf, (rng.nextDouble() - 0.5) * 0.15), rng);
       _snowCap(pen, u, v, z, r);
     }
     if (rng.chance(0.5)) {
@@ -855,7 +1065,7 @@ class PropPainter {
     final blobs = [(0.5, 0.5, 1.12, 0.42), (0.28, 0.46, 1.34, 0.33), (0.72, 0.44, 1.38, 0.33), (0.46, 0.68, 1.3, 0.34), (0.6, 0.58, 1.62, 0.32), (0.42, 0.4, 1.74, 0.28), (0.52, 0.5, 1.95, 0.22)];
     blobs.sort((a, b) => (a.$1 + a.$2 + a.$3 * 0.6).compareTo(b.$1 + b.$2 + b.$3 * 0.6));
     for (final (u, v, z, r) in blobs) {
-      _laub(pen, u + (rng.nextDouble() - 0.5) * 0.08, v, z + (rng.nextDouble() - 0.5) * 0.08, r * 0.94, shade(leaf, (rng.nextDouble() - 0.5) * 0.16 + (z - 1.4) * 0.1), rng);
+      pen.laub(u + (rng.nextDouble() - 0.5) * 0.08, v, z + (rng.nextDouble() - 0.5) * 0.08, r * 0.94, shade(leaf, (rng.nextDouble() - 0.5) * 0.16 + (z - 1.4) * 0.1), rng);
       _snowCap(pen, u, v, z, r);
     }
   }

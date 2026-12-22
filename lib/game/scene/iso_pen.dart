@@ -256,6 +256,86 @@ class IsoPen {
 
   void oval(double u, double v, double z, double r, Paint paint) => c.drawOval(groundOval(u, v, z, r), paint);
 
+  /// Laubballen: unregelmäßiger Umriss aus Blattbüscheln, Licht von links
+  /// oben, darauf einzelne helle und dunkle Blätter.
+  void laub(double u, double v, double z, double r, Color col, Rng rng) {
+    final m = p(u, v, z);
+    final rw = r * rx, rh = r * Iso.unitZ * 0.94;
+    final form = Path();
+    const n = 11;
+    final dreh = rng.nextDouble() * math.pi;
+    final ecken = <Offset>[
+      for (var i = 0; i < n; i++)
+        () {
+          final a = dreh + i / n * 2 * math.pi;
+          final k = 0.9 + rng.nextDouble() * 0.16;
+          return m + Offset(math.cos(a) * rw * k, math.sin(a) * rh * k);
+        }(),
+    ];
+    form.moveTo(ecken[0].dx, ecken[0].dy);
+    for (var i = 1; i <= n; i++) {
+      final a = ecken[i - 1], b = ecken[i % n];
+      final aus = Offset.lerp(a, b, 0.5)! - m;
+      final q = m + aus * 1.26;
+      form.quadraticBezierTo(q.dx, q.dy, b.dx, b.dy);
+    }
+    form.close();
+    c.drawPath(form, stroke(withAlpha(shade(col, -0.62), 0.7), 1.1));
+    c.drawPath(
+      form,
+      Paint()
+        ..shader = Gradient.radial(m + Offset(-rw * 0.4, -rh * 0.5), rw * 1.75, [shade(col, 0.26), shade(col, 0.04), shade(col, -0.26), shade(col, -0.5)], const [0, 0.36, 0.68, 1]),
+    );
+    c.save();
+    c.clipPath(form);
+    for (var i = 0; i < 22; i++) {
+      final a = rng.nextDouble() * 2 * math.pi, k = math.sqrt(rng.nextDouble()) * 0.98;
+      final o = m + Offset(math.cos(a) * rw * k, math.sin(a) * rh * k);
+      final licht = (-(o.dx - m.dx) / rw - (o.dy - m.dy) / rh) * 0.5;
+      final hell = licht + (rng.nextDouble() - 0.5) * 0.5 > 0.1;
+      c.save();
+      c.translate(o.dx, o.dy);
+      c.rotate(-0.7 + rng.nextDouble() * 1.4);
+      c.drawOval(Rect.fromCenter(center: Offset.zero, width: 3.4, height: 1.7), Paint()..color = withAlpha(shade(col, hell ? 0.42 : -0.46), hell ? 0.5 : 0.42));
+      c.restore();
+    }
+    c.restore();
+  }
+
+  /// Fugen von Quadermauerwerk auf Vorder- und Seitenfläche eines Quaders,
+  /// dazu einzelne hellere und dunklere Steine.
+  void quader(double u0, double v0, double u1, double v1, double z0, double z1, Color col, Rng rng, {double lage = 0.15, double stein = 0.3}) {
+    void flaeche(double a, double b) {
+      final n = ((z1 - z0) / lage).round().clamp(1, 20);
+      final h = (z1 - z0) / n;
+      final fuge = Paint()
+        ..color = withAlpha(shade(col, -0.55), 0.55)
+        ..strokeWidth = 0.012;
+      final licht = Paint()
+        ..color = withAlpha(shade(col, 0.5), 0.2)
+        ..strokeWidth = 0.01;
+      for (var i = 0; i < n; i++) {
+        final z = z0 + i * h;
+        var x = a - (i.isOdd ? stein * 0.5 : 0);
+        while (x < b) {
+          final w = stein * (0.8 + rng.nextDouble() * 0.4);
+          final l = math.max(a, x), r = math.min(b, x + w);
+          if (r > l) {
+            final k = (rng.nextDouble() - 0.5) * 0.34;
+            c.drawRect(Rect.fromLTRB(l, z, r, z + h), Paint()..color = k > 0 ? withAlpha(shade(col, 0.6), k * 0.7) : withAlpha(shade(col, -0.8), -k));
+            if (r < b) c.drawLine(Offset(r, z), Offset(r, z + h), fuge);
+            c.drawLine(Offset(l, z + h - 0.014), Offset(r, z + h - 0.014), licht);
+          }
+          x += w;
+        }
+        if (i > 0) c.drawLine(Offset(a, z), Offset(b, z), fuge);
+      }
+    }
+
+    onFront(v1, () => flaeche(u0, u1));
+    onSide(sideU(u0, u1), () => flaeche(v0, v1));
+  }
+
   /// Stehender Zylinder.
   void cylinder(double u, double v, double r, double z0, double z1, Color col, {Color? top, double rTop = -1}) {
     final rt = rTop < 0 ? r : rTop;

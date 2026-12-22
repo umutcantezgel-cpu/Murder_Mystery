@@ -132,7 +132,7 @@ class StaticScene {
   /// (0 lässt sie als Pictures, etwa für den Druck).
   factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
-    final scene = StaticScene._(s, pal, WallPainter(pal), PropPainter(pal, weather: s.theme.weather));
+    final scene = StaticScene._(s, pal, WallPainter(pal), PropPainter(pal, weather: s.theme.weather, kulisse: s.theme.backdrop));
     scene._build(resolution);
     if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
     return scene;
