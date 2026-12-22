@@ -5919,6 +5919,30 @@ abstract class L {
   /// **'Erzählerstimme'**
   String get ton_stimme;
 
+  /// Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten
+  ///
+  /// In de, this message translates to:
+  /// **'Plattenkiste'**
+  String get platten_titel;
+
+  /// Profil: Hinweis unter der Überschrift Plattenkiste
+  ///
+  /// In de, this message translates to:
+  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.'**
+  String get platten_hinweis;
+
+  /// Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Noch verschlossen'**
+  String get platten_leer;
+
+  /// Profil: Zusatz für Vorleseprogramme bei der laufenden Platte
+  ///
+  /// In de, this message translates to:
+  /// **'liegt auf'**
+  String get platten_laeuft;
+
   /// Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)
   ///
   /// In de, this message translates to:

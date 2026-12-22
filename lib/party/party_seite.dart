@@ -56,6 +56,7 @@ class _PartySeiteState extends State<PartySeite> {
         debugPrint('PARTY geladen fall=${d.fall}');
         if (dev.zoom != null) MordakteGame.debugInitialZoom = dev.zoom!;
         if (dev.at != null) s.detektivAn.value = dev.at;
+        if (dev.stimme) s.stimmeAn = true;
         if (dev.skript != null) {
           PartySkript(s, dev).starten();
         } else if (dev.bis != null) {

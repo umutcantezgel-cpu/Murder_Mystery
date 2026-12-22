@@ -15,6 +15,7 @@ import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
 import '../../klang/klang.dart';
+import '../../klang/plattenkiste.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../meta/progression.dart';
@@ -30,7 +31,8 @@ import '../icons.dart';
 ///   Darüber steht, in welchen Akten ihre Fähigkeiten wirken.
 /// - Die Garderobe: Hüte als Fotoabzüge, Mäntel als Stoffmuster.
 /// - Die Erfolge als Urkundenblatt mit Messingmedaillen.
-/// - Der Ton: Kippschalter und Messingregler für Geräusche und Atmosphäre.
+/// - Der Ton: Kippschalter und Messingregler für Musik, Stimme, Geräusche und Atmosphäre.
+/// - Die Plattenkiste: die Musik der gespielten Akten zum Auflegen.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -95,6 +97,8 @@ class ProfileScreen extends StatelessWidget {
             _Erfolge(meta: meta),
             const SizedBox(height: MMass.s32),
             const _Tonregler(),
+            const SizedBox(height: MMass.s32),
+            Plattenkiste(akten: meta.akten),
             const SizedBox(height: MMass.s16),
           ],
         ),

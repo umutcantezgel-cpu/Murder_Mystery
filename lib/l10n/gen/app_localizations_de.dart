@@ -3428,6 +3428,19 @@ class LDe extends L {
   String get ton_stimme => 'Erzählerstimme';
 
   @override
+  String get platten_titel => 'Plattenkiste';
+
+  @override
+  String get platten_hinweis =>
+      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.';
+
+  @override
+  String get platten_leer => 'Noch verschlossen';
+
+  @override
+  String get platten_laeuft => 'liegt auf';
+
+  @override
   String get ton_effekte => 'Geräusche';
 
   @override

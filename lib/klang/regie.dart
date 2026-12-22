@@ -146,8 +146,26 @@ class Musikregie {
 
   Klangbild get bild => _bild;
 
+  /// Platte, die in der Detektei aufliegt (Profil, Plattenkiste); `null` heißt
+  /// Titelmusik.
+  final ValueNotifier<String?> platte = ValueNotifier(null);
+
+  Klangbild get _zuhause {
+    final p = platte.value;
+    if (p == null) return klangDetektei;
+    return Klangbild(musik: p, zweispurig: akteKlang.containsKey(p), spannung: 0.5, atmosphaere: klangDetektei.atmosphaere);
+  }
+
+  /// Legt in der Detektei eine Platte auf oder nimmt sie wieder herunter.
+  /// Beginnt ein Abend, übernimmt seine Musik; danach läuft sie weiter.
+  void auflegen(String? name) {
+    platte.value = name;
+    Klang.instanz.spiele('karte', laut: 0.6);
+    if (_besitzer == null) _stelle(_zuhause);
+  }
+
   /// Beim App-Start: Die Detektei beginnt (Klang wartet damit, bis er bereit ist).
-  void beginnen() => _stelle(klangDetektei);
+  void beginnen() => _stelle(_zuhause);
 
   /// Ein Bildschirm übernimmt die Musik; [verlassen] gibt sie zurück.
   void lage(Object besitzer, AbendLage neu) {
@@ -200,7 +218,7 @@ class Musikregie {
     final eigen = _lage != null;
     _besitzer = null;
     _lage = null;
-    if (eigen) _stelle(klangDetektei);
+    if (eigen) _stelle(_zuhause);
   }
 
   void _stelle(Klangbild b) {

@@ -36,6 +36,7 @@ import 'streifzug_steuerung.dart';
 ///   Einstimmung. Mit Skript geht es sie Schritt für Schritt durch
 ///   (Fotostellen `vorgeschichte` und `vorstellung` am ersten Schritt jedes
 ///   Teils); `bis=` überspringt sie
+/// - `stimme=1`: die Erzählerstimme liest vor
 /// - `einfluss=1`: „Dein Moment“ (Finale §3), wie der Assistent ihn einschaltet,
 ///   nur in Akten mit dem Zusatz `einfluss`. Mit Skript zieht in den Gesprächen
 ///   jede Rolle verdeckt den Zug, den ein Bot an ihrer Stelle zöge
@@ -77,6 +78,9 @@ class PartyDev {
   /// Kurzer oder langer Abend (`fassung=lang`).
   final Abendfassung fassung;
 
+  /// Erzählerstimme an (`stimme=1`).
+  final bool stimme;
+
   /// Vorgeschichte und Vorstellung (`einstimmung=1`, A-063).
   final bool einstimmung;
 
@@ -103,6 +107,7 @@ class PartyDev {
     this.gespraech,
     this.gespraechSchritte = 0,
     this.fassung = Abendfassung.kurz,
+    this.stimme = false,
     this.einstimmung = false,
     this.einfluss = false,
   });
@@ -134,6 +139,7 @@ class PartyDev {
       gespraech: q['gespraech']?.split(',').first,
       gespraechSchritte: int.tryParse(q['gespraech']?.split(',').elementAtOrNull(1) ?? '') ?? 0,
       fassung: Abendfassung.lesen(q['fassung']),
+      stimme: q['stimme'] == '1',
       einstimmung: q['einstimmung'] == '1',
       einfluss: q['einfluss'] == '1',
     );

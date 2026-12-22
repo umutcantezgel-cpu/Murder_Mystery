@@ -2191,6 +2191,22 @@
   "@ton_stimme": {
     "description": "Regler im Profil: Lautstärke der Erzählerstimme"
   },
+  "platten_titel": "Plattenkiste",
+  "@platten_titel": {
+    "description": "Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten"
+  },
+  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.",
+  "@platten_hinweis": {
+    "description": "Profil: Hinweis unter der Überschrift Plattenkiste"
+  },
+  "platten_leer": "Noch verschlossen",
+  "@platten_leer": {
+    "description": "Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat"
+  },
+  "platten_laeuft": "liegt auf",
+  "@platten_laeuft": {
+    "description": "Profil: Zusatz für Vorleseprogramme bei der laufenden Platte"
+  },
   "ton_effekte": "Geräusche",
   "@ton_effekte": {
     "description": "Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)"

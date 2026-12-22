@@ -3,7 +3,7 @@
     pip install pocket-tts==4.0.1 "tokenizers<0.22" faster-whisper==1.2.1 soundfile
     python stimme.py texte    <repo> <arbeit>      Texte sammeln, in Abschnitte teilen
     python stimme.py sprechen <arbeit> [i/n]       Abschnitte sprechen (n Prozesse teilen sich die Arbeit)
-    python stimme.py pruefen  <arbeit>             zurückschreiben lassen und mit dem Text vergleichen
+    python stimme.py pruefen  <arbeit> [i/n]       zurückschreiben lassen und mit dem Text vergleichen
     python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme
 
 `sprechen` und `pruefen` wechseln sich ab, bis `pruefen` nichts mehr verwirft:
@@ -71,8 +71,12 @@ def liste(arbeit):
 
 
 def stand(arbeit):
-    f = arbeit / 'stand.json'
-    return json.loads(f.read_text()) if f.exists() else {}
+    alle = {}
+    for f in sorted(arbeit.glob('stand*.json')):
+        for k, e in json.loads(f.read_text()).items():
+            if e['versuche'] >= alle.get(k, {'versuche': -1})['versuche']:
+                alle[k] = e
+    return alle
 
 
 def texte(repo, arbeit):
@@ -124,22 +128,32 @@ def _glatt(t):
     return re.sub(r'[^a-zäöü]', '', t.lower().replace('ß', 'ss'))
 
 
-def pruefen(arbeit, grenze=0.94):
+def pruefen(arbeit, teil='0/1', grenze=0.94):
     import librosa
     import soundfile as sf
     from faster_whisper import WhisperModel
 
-    m = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=3)
-    fertig, neu = stand(arbeit), 0
-    for k, s in liste(arbeit).items():
-        e = fertig.setdefault(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
+    i, n = map(int, teil.split('/'))
+    # Das kleine Modell hört schnell vor, das große nur, wo jenes zweifelt.
+    ohren = [WhisperModel(m, device='cpu', compute_type='int8', cpu_threads=1) for m in ('small', 'large-v3-turbo')]
+    bisher, fertig, neu = stand(arbeit), {}, 0
+    ziel = arbeit / f'stand{i}.json'
+    for k, s in list(liste(arbeit).items())[i::n]:
+        e = fertig[k] = bisher.get(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
         f = arbeit / 'roh' / f'{k}_{e["versuche"]}.wav'
         if e['gut'] or not f.exists():
             continue
         ton, _ = sf.read(f, dtype='float32')
-        teile, _ = m.transcribe(librosa.resample(ton, orig_sr=RATE, target_sr=16000), language='de', beam_size=1, condition_on_previous_text=False)
-        hoert = ''.join(t.text for t in teile).strip()
-        wert = difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(hoert), autojunk=False).ratio()
+        probe = librosa.resample(ton, orig_sr=RATE, target_sr=16000)
+        wert, hoert = -1.0, ''
+        for ohr in ohren:
+            teile, _ = ohr.transcribe(probe, language='de', beam_size=1, condition_on_previous_text=False, without_timestamps=True)
+            text = ''.join(t.text for t in teile).strip()
+            neuer = difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(text), autojunk=False).ratio()
+            if neuer > wert:
+                wert, hoert = neuer, text
+            if wert >= 0.97:
+                break
         # Zu lang heißt: Die Stimme hat gestockt oder etwas dazuerfunden.
         tempo = len(s) / (len(ton) / RATE)
         if not 8.5 < tempo < 22:
@@ -150,11 +164,10 @@ def pruefen(arbeit, grenze=0.94):
         e['versuche'] += 1
         neu += 1
         if neu % 25 == 0:
-            (arbeit / 'stand.json').write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
-            print(neu, flush=True)
-    (arbeit / 'stand.json').write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
-    alle = liste(arbeit)
-    print('gut', sum(fertig.get(k, {}).get('gut', False) for k in alle), 'von', len(alle))
+            ziel.write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
+            print(teil, neu, flush=True)
+    ziel.write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
+    print(teil, 'gut', sum(e['gut'] for e in fertig.values()), 'von', len(fertig))
 
 
 def packen(repo, arbeit):
