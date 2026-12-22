@@ -16,6 +16,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_salon': atmoSalon,
   'atmo_zug': atmoZugStereo,
   'atmo_neon': atmoNeonStereo,
+  'atmo_studio': atmoStudio,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
@@ -182,6 +183,61 @@ Bus atmoRegenStereo() {
   final h = Raum.saal().hall(traufe..addiere(fern, 0.5));
   b.addiere(h, 0.35);
   return _fertig(b, -27);
+}
+
+/// Fernsehstudio nach dem Abbruch: Die Scheinwerfer knacken beim Abkühlen, ein
+/// Bildschirm brummt vor sich hin, und Eisregen prasselt in Böen ans Fenster.
+Bus atmoStudio() {
+  final n = _n(37), z = KlangZufall(1281);
+  final boe = RingKurve(z, n, 8), wind = RingKurve(z, n, 5);
+  // Lüftung und leere Halle.
+  final b = _bett(n, z, [() => Filter.tief(420), () => Filter.hoch(55), () => Filter.glocke(190, 3, q: 1.4)], gleich: 0.35, huelle: (i) => 0.26 * (0.8 + 0.3 * wind.bei(i)));
+  // Netzbrummen: ganze Schwingungen je Schleife, damit der Ring schließt.
+  for (final (f, a, lage) in const [(50.0, 0.020, 0.0), (100.0, 0.018, 0.4), (200.0, 0.008, 0.45), (300.0, 0.006, 0.5), (500.0, 0.003, 0.5)]) {
+    final w = zweiPi * (f * n / musikRate).round() / n;
+    for (var i = 0; i < n; i++) {
+      final x = a * math.sin(w * i);
+      b.l[i] += x * (1 - lage);
+      b.r[i] += x * (1 + lage);
+    }
+  }
+  // Eiskörner an der Scheibe, dichter in den Böen.
+  final eis = Bus(n);
+  for (var t = 0.0; t < 37; t += 0.0016 + 0.02 * math.pow(z.naechste(), 1.6)) {
+    final d = boe.bei(_n(t));
+    if (z.naechste() > 0.12 + d * d) continue;
+    final p = Float64List(_n(0.02));
+    final a = math.pow(z.naechste(), 3.5) * (0.35 + 0.65 * d);
+    mode(p, 2200 + 5200 * z.naechste(), 0.5 * a, 0.007, phase: 6.28 * z.naechste());
+    mode(p, 640 + 300 * z.naechste(), 0.12 * a, 0.012);
+    for (var i = 0; i < 20; i++) {
+      p[i] *= i / 20;
+    }
+    eis.mische(Probe.mono(p), _n(t), g: 0.85, lage: -0.55 + 0.5 * z.rauschen());
+  }
+  b.addiere(eis);
+  // Scheinwerfer: Blech zieht sich zusammen, erst rasch, dann seltener.
+  final blech = Bus(n);
+  for (final (ab, f0, lage) in const [(1.5, 1180.0, 0.5), (9.0, 1540.0, -0.1), (16.5, 1010.0, 0.7), (23.0, 1370.0, 0.2), (30.5, 1690.0, -0.45)]) {
+    var t = ab, d = 0.22;
+    for (var k = 0; k < 9; k++) {
+      final p = Float64List(_n(0.25));
+      final a = 0.4 + 0.6 * z.naechste();
+      for (final (r, st, t60) in const [(1.0, 0.5, 0.09), (1.83, 0.4, 0.07), (2.94, 0.3, 0.05), (4.4, 0.16, 0.03)]) {
+        mode(p, f0 * r * (1 + 0.02 * z.rauschen()), st * a, t60);
+      }
+      for (var i = 0; i < 60; i++) {
+        p[i] += z.rauschen() * 0.5 * a * math.exp(-i / 14);
+      }
+      kanten(Probe.mono(p), ein: 0.0002, aus: 0.02);
+      blech.mische(Probe.mono(p), _n(t), g: 0.055, lage: lage);
+      t += d * (0.6 + 0.9 * z.naechste());
+      d *= 1.32;
+    }
+  }
+  b.addiere(blech);
+  b.addiere(Raum.saal().hall(blech..addiere(eis, 0.25)), 0.5);
+  return _fertig(b, -28.5);
 }
 
 /// Salon in Ravensmoor: Kaminfeuer, der Regen bleibt hinter dem Fenster.

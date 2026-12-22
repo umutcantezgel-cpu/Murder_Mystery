@@ -467,6 +467,50 @@ Probe orgel(double f0, double dauer, double v, KlangZufall z) {
   return p;
 }
 
+/// Blechsatz eines Studioorchesters (Posaunen und Trompeten): Der Ton rutscht
+/// kurz von unten an, und je härter er angeblasen wird, desto heller strahlt er.
+Probe blech(double f0, double dauer, double v, KlangZufall z) {
+  final n = ((dauer + 0.25) * musikRate).ceil();
+  final p = Probe(Float64List(n), Float64List(n));
+  const stimmen = 3;
+  for (var s = 0; s < stimmen; s++) {
+    final o = Schwinger(z.naechste());
+    final lp = Leiter();
+    final hp = Filter.hoch(math.max(60, f0 * 0.6)), dose = Filter.glocke(1350, 4, q: 0.9);
+    final cent = (s - 1) * 6 + 3 * z.rauschen(), anlauf = -70 - 40 * z.naechste();
+    final lippe = Wanderer(z, 5);
+    final versatz = 0.012 * z.naechste();
+    final l = 0.5 + (s - 1) * 0.28;
+    final gl = math.cos(l * math.pi / 2), gr = math.sin(l * math.pi / 2);
+    for (var i = 0; i < n; i++) {
+      final t = i / musikRate - versatz;
+      if (t < 0) continue;
+      final vib = t > 0.35 ? 9 * math.sin(zweiPi * 5.3 * t + s) * weich((t - 0.35) / 0.5) : 0.0;
+      final f = f0 * math.pow(2, (cent + anlauf * math.exp(-t / 0.028) + vib + 3 * lippe.schritt()) / 1200);
+      var h = weich(t / 0.03) * (0.72 + 0.28 * math.exp(-t / 0.14));
+      if (t > dauer) h *= math.exp(-(t - dauer) / 0.035);
+      // Der Klang öffnet sich mit dem Druck.
+      final offen = f0 * 1.6 + (700 + 5200 * v * v) * h * (0.75 + 0.25 * math.exp(-t / 0.1));
+      final x = dose.schritt(hp.schritt(lp.tief(o.saege(f.toDouble()), offen, 0.75))) * h * 0.2 * (0.3 + 0.7 * v);
+      p.l[i] += x * gl;
+      p.r[i] += x * gr;
+    }
+  }
+  kanten(p, ein: 0.003, aus: 0.03);
+  return p;
+}
+
+/// Testton eines Senders: ein reiner Sinus, der weich ein- und ausgeblendet wird.
+Probe testton(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List(((dauer + 0.05) * musikRate).ceil());
+  final o = Schwinger();
+  for (var i = 0; i < p.length; i++) {
+    final t = i / musikRate;
+    p[i] = (o.sinus(f0) + 0.03 * math.sin(zweiPi * 50 * t)) * 0.25 * v * weich(t / 0.4) * weich((dauer - t) / 0.4);
+  }
+  return Probe.mono(p);
+}
+
 /// Musette-Akkordeon: drei Zungen, zwei davon verstimmt.
 Probe akkordeon(double f0, double dauer, double v, KlangZufall z) {
   final n = ((dauer + 0.22) * musikRate).ceil();

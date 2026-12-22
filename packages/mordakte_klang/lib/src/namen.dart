@@ -38,4 +38,4 @@ List<String> geraeuschDateien(String name) {
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg` und dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang.
-const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'};
+const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss'};

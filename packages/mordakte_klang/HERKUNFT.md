@@ -46,6 +46,7 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 | `musik_ravensmoor` | Die Standuhr | h-Moll | Akte Ravensmoor |
 | `musik_nachtexpress` | Schlafwagen-Swing | e-Moll | Akte Nachtexpress |
 | `musik_blue_palm` | Zimmer 7 | fis-Moll | Akte Blue Palm |
+| `musik_sendeschluss` | Bitte warten | f-Moll | Akte Sendeschluss 1961 |
 | `musik_anklage` | Anklage | d-Moll | Anklage |
 | `musik_finale` | Finale | d-Moll | Finale |
 | `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |
