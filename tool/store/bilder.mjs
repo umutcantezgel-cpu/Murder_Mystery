@@ -36,8 +36,9 @@ const zahl = {
 // Kein Ende und keine Auflösung: Sie zeigen den Täter.
 const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${extra}#/party`;
 // `laenger`: zusätzliche Wartezeit in ms, bis alle Mappen auf dem Schreibtisch liegen.
+// `tippen`: Stelle je Gerät, die vor der Aufnahme angetippt wird.
 const motive = [
-  { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen'), licht: '#7A2230', de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night, in German'] },
+  { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen', '&gespraech=1&zoom=1.2'), licht: '#7A2230', de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night, in German'] },
   { id: 'detektei', route: '', laenger: 14000, licht: '#8A5A1E', de: [`${zahl.de}.|Jede lösbar.`, 'Such dir einen Fall aus'], en: [`${zahl.en}.|All solvable.`, 'Pick a file from the desk'] },
   { id: 'gespraech', route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), licht: '#7A2230', de: ['Frag nach.|Oder bluff.', 'Zeugen merken sich, wie du fragst'], en: ['Ask nicely.|Or bluff.', 'Witnesses remember how you ask'] },
   { id: 'bluepalm', route: abend('blue_palm', 'entscheidungen', '&zoom=0.9'), licht: '#6A2A8C', de: ['Geh durch|den Tatort.', 'Räume durchsuchen, Spuren sichern'], en: ['Walk through|the scene.', 'Search rooms, secure the evidence'] },
@@ -46,7 +47,7 @@ const motive = [
   katalog.includes('sendeschluss')
     ? { id: 'sendeschluss', route: abend('sendeschluss', 'entscheidungen', '&zoom=1.3'), licht: '#1F6470', de: ['Live auf Sendung.|Der Tote ist echt.', 'Sendeschluss 1961'], en: ['Live on air.|The body is real.', 'Sendeschluss 1961'] }
     : { id: 'nachtexpress', route: abend('nachtexpress', 'entscheidungen', '&zoom=1.1'), licht: '#24407A', de: ['Ein Zug, den|niemand verlässt.', 'Nachtexpress 1931'], en: ['A train nobody|can leave.', 'Nachtexpress 1931'] },
-  { id: 'anklage', route: abend('nachtexpress', 'anklage'), licht: '#24407A', de: ['Am Morgen|klagst du an.', 'Liegst du richtig?'], en: ['At dawn|you accuse.', 'Are you sure?'] },
+  { id: 'anklage', route: abend('nachtexpress', 'anklage'), tippen: { handy: [314, 624], tablet: [290, 734] }, licht: '#24407A', de: ['Am Morgen|klagst du an.', 'Liegst du richtig?'], en: ['At dawn|you accuse.', 'Are you sure?'] },
 ];
 const geraete = {
   handy: { width: 440, height: 956, faktor: 2.5 },
@@ -82,6 +83,10 @@ async function aufnehmen() {
       await seite.goto(base + m.route, { waitUntil: 'load' });
       await seite.locator('flt-glass-pane, flutter-view').first().waitFor({ state: 'attached' });
       await seite.waitForTimeout(warte + (m.laenger ?? 0));
+      if (m.tippen) {
+        await seite.mouse.click(...m.tippen[geraet]);
+        await seite.waitForTimeout(5000);
+      }
       // Auf langsamen Rechnern ist die Szene dann manchmal noch schwarz; ein leeres Bild ist als JPEG winzig.
       const mindestens = g.width * g.height * g.faktor ** 2 * 0.06;
       let bild = await seite.screenshot({ type: 'jpeg', quality: 95 });
@@ -152,14 +157,14 @@ async function setzen() {
     console.log(`Gesetzt ${f.name}`);
   }
 
-  // Funktionsgrafik für Play (1024 × 500): links das Zeichen, dahinter der Salon von Ravensmoor.
+  // Funktionsgrafik für Play (1024 × 500): links das Zeichen, rechts der Salon von Ravensmoor ohne den Auftrag am oberen Rand.
   const szene = await datei(path.join(roh, 'tablet-ravensmoor.jpg'), 'image/jpeg');
   const zeilen = { de: 'Der Krimi-Abend für 4 bis 20', en: 'A murder mystery night' };
   await seite.setViewportSize({ width: 1024, height: 500 });
   for (const [ordner, sprache] of Object.entries(sprachen)) {
     await seite.setContent(`${kopf}<div style="position: relative; width: 1024px; height: 500px; overflow: hidden; background: ${zeichen.farben.grund}">
-      <img src="${szene}" style="position: absolute; right: -60px; top: -130px; width: 900px; filter: brightness(1.25) saturate(1.1)">
-      <div style="position: absolute; inset: 0; background: linear-gradient(90deg, ${zeichen.farben.grund} 22%, rgba(13,12,17,.82) 46%, rgba(13,12,17,.05) 82%)"></div>
+      <img src="${szene}" style="position: absolute; left: 535px; top: -276px; width: 920px; filter: brightness(1.25) saturate(1.1)">
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, ${zeichen.farben.grund} 8%, rgba(13,12,17,0) 34%), linear-gradient(90deg, ${zeichen.farben.grund} 52%, rgba(13,12,17,.5) 59%, rgba(13,12,17,0) 68%)"></div>
       <img src="${alsBild(zeichen.motiv())}" style="position: absolute; left: 26px; top: 18px; width: 290px">
       <div style="position: absolute; left: 62px; top: 300px"><h1 style="font: 800 78px Playfair; letter-spacing: 11px; line-height: 1.1; white-space: nowrap">MORDAKTE</h1>
       <p style="font: 27px Maschine; margin-top: 8px">${zeilen[sprache]}</p></div></div>`);
