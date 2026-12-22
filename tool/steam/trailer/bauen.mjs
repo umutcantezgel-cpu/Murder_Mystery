@@ -51,7 +51,9 @@ const spuren = [
   ['musik/atmo_studio', beginn.sendeschluss, 0.7, 0, 4.2, 0.2, 0.4],
   ['donner1', 0.2, 0.8],
   ['donner2', ende - 0.1, 0.7],
-  ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_holz${i}`, 0.8 + n * 0.38, 0.35]),
+  // Schritte, solange der Detektiv in der ersten Szene läuft: Teppich und Stein.
+  ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_holz${i}`, 0.7 + n * 0.38, 0.35]),
+  ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_stein${i}`, 4.9 + n * 0.38, 0.35]),
   ['knopf1', beginn.gespraech + 2, 0.6],
   ...[1, 2, 3, 4, 5, 6, 2, 4, 1, 3, 5, 6].map((i, n) => [`tippen${i}`, beginn.gespraech + 2.3 + n * 0.16, 0.3]),
   ['wuerfel1', beginn.wuerfel + 0.8, 0.9],

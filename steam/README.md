@@ -27,8 +27,8 @@ Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, �
 
 - **Name:** Mordakte · **Entwickler und Publisher:** wie im Vertrag · **Preis:** kostenlos (keine Käufe, keine Werbung)
 - **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
-- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Die Erzählerstimme
-  kommt aus dem Betriebssystem.
+- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Nur
+  der Erzähler spricht, die Figuren nicht.
 - **Genres:** Adventure, Gelegenheitsspiel
 - **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
   Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,

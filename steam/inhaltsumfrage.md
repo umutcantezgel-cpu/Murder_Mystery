@@ -27,12 +27,14 @@ Steam verlangt sie für alles, was Spieler zu sehen, zu lesen oder zu hören bek
 
 Text für das Feld, Deutsch:
 
-> Code, Texte, Zeichnungen, Musik und Geräusche von Mordakte sind mit Hilfe von KI-Werkzeugen entstanden. Während des
-> Spiels erzeugt das Spiel keine Inhalte mit KI.
+> Code, Texte, Zeichnungen, Musik und Geräusche von Mordakte sind mit Hilfe von KI-Werkzeugen entstanden. Die
+> Erzählerstimme hat ein KI-Sprachmodell gesprochen. Während des Spiels erzeugt das Spiel keine Inhalte mit KI.
 
 Englisch:
 
-> The code, texts, artwork, music and sound effects in Mordakte were created with the help of AI tools. The game does not
-> generate any content with AI while you play.
+> The code, texts, artwork, music and sound effects in Mordakte were created with the help of AI tools. The narrator's
+> voice was recorded with an AI speech model. The game does not generate any content with AI while you play.
+
+Sprachmodell und Stimme samt Lizenzen: `packages/mordakte_klang/HERKUNFT.md`.
 
 Vor dem Absenden prüfen, ob das auf jeden Bereich zutrifft, und den Satz sonst anpassen.

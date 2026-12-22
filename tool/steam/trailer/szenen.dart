@@ -124,7 +124,7 @@ final szenen = {
         zeilen: const [Zeile('Und wer war es?', von: 1.5)],
         fahrt: const [Blick(0, 960, 540, 1), Blick(2.4, 1185, 900, 1.18), Blick(6.4, 1185, 900, 1.24)]),
     Szene('10_detektei', ort: Routes.start, vorlauf: 4, dauer: 5,
-        zeilen: const [Zeile('Sechs Akten warten.', von: 0.4, bis: 3.4)],
+        zeilen: const [Zeile('Jede Akte ein neuer Fall.', von: 0.4, bis: 3.4)],
         fahrt: const [Blick(0, 1100, 200, 1.12), Blick(1, 1100, 200, 1.12), Blick(4, 1160, 900, 1.14), Blick(5.4, 1160, 900, 1.16)],
         ablauf: [(0.7, (r) => r.rolle(620, 3))]),
     Szene('11_schluss', dauer: 8, vorlauf: 1, schluss: true),
