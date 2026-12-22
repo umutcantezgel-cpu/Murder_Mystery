@@ -145,15 +145,17 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
                   onPressed: _vorbereiten,
                 ),
             ],
+            // Am PC liegt die Mappe links, die Blätter daneben.
+            linkeSpalte: Padding(
+              padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s32),
+              child: FutureBuilder<List<AkteInfo>>(
+                future: _akten,
+                builder: (context, snap) => _Deckel(akteId: widget.akteId, akten: snap.data ?? const []),
+              ),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: MMass.s8),
-                FutureBuilder<List<AkteInfo>>(
-                  future: _akten,
-                  builder: (context, snap) => _Deckel(akteId: widget.akteId, akten: snap.data ?? const []),
-                ),
-                const SizedBox(height: MMass.s32),
                 if (!_mitKammerspiel)
                   MBlatt(
                     art: PapierArt.notiz,

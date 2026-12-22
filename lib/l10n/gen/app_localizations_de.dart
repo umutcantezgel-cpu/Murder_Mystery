@@ -2024,7 +2024,7 @@ class LDe extends L {
 
   @override
   String get abend_spielweise_eigene_text =>
-      'Jede Person spielt mit ihrem eigenen Handy. Ihr verbindet euch über einen Raumcode.';
+      'Jede Person spielt an ihrem eigenen Gerät. Ihr verbindet euch über einen Raumcode.';
 
   @override
   String get abend_spielweise_eigene_bald =>
