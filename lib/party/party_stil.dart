@@ -73,7 +73,7 @@ class PartyRahmen extends StatelessWidget {
         // Eine eigene Zeile vor den Knöpfen: Sie erklärt, warum „Weiter“ hier ruht.
         if (hinweis != null)
           Container(
-            key: const ValueKey('fuss-hinweis'),
+            key: MRahmen.hinweisSchluessel,
             constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
             alignment: Alignment.centerLeft,
             child: Text(hinweis, style: context.schrift.leise),

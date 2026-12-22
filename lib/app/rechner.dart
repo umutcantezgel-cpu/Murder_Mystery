@@ -1,0 +1,89 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Die App als Programm am Rechner (Windows, Linux, macOS, Steam Deck):
+/// Vollbild, Größe der Oberfläche, Beenden.
+///
+/// Das Fenster steuert ein eigener, kleiner Kanal in den drei Startprogrammen
+/// (`windows/runner/flutter_window.cpp`, `linux/runner/my_application.cc`,
+/// `macos/Runner/MainFlutterWindow.swift`); ein Zusatzpaket braucht es nicht (A-042).
+class Rechner {
+  Rechner._();
+
+  static final Rechner instanz = Rechner._();
+
+  static const _kanal = MethodChannel('mordakte/fenster');
+  static const _schluesselVollbild = 'mordakte.rechner.vollbild';
+  static const _schluesselGroesse = 'mordakte.rechner.groesse';
+
+  /// Stufen für „Größe der Oberfläche“.
+  static const groessen = [0.85, 1.0, 1.15, 1.3];
+
+  /// Läuft die App als Programm am Rechner? In Widget-Tests nie (dort gilt Android).
+  static bool get aktiv =>
+      !kIsWeb &&
+      switch (defaultTargetPlatform) {
+        TargetPlatform.windows || TargetPlatform.linux || TargetPlatform.macOS => true,
+        _ => false,
+      };
+
+  /// Große Fenster vergrößern die Oberfläche: am Rechner und im Browser. Handy und
+  /// Tablet behalten die Größe des Systems.
+  static bool get skaliert => aktiv || kIsWeb;
+
+  final ValueNotifier<bool> vollbild = ValueNotifier(false);
+  final ValueNotifier<double> groesse = ValueNotifier(1);
+
+  /// Einmal beim Start: stellt Vollbild und Größe der letzten Sitzung wieder her.
+  /// Beim ersten Start am Rechner beginnt das Spiel im Vollbild.
+  Future<void> starten() async {
+    if (!skaliert) return;
+    try {
+      final p = await SharedPreferences.getInstance();
+      final g = p.getDouble(_schluesselGroesse);
+      if (g != null && groessen.contains(g)) groesse.value = g;
+      if (aktiv && (p.getBool(_schluesselVollbild) ?? true)) await setzeVollbild(true, merken: false);
+    } catch (e) {
+      debugPrint('RECHNER start fehler $e');
+    }
+  }
+
+  Future<void> setzeVollbild(bool wert, {bool merken = true}) async {
+    if (!aktiv) return;
+    try {
+      vollbild.value = await _kanal.invokeMethod<bool>('vollbild', wert) ?? wert;
+      if (merken) await (await SharedPreferences.getInstance()).setBool(_schluesselVollbild, vollbild.value);
+    } catch (e) {
+      debugPrint('RECHNER vollbild fehler $e');
+    }
+  }
+
+  /// Wechselt nach dem wirklichen Zustand: Vollbild lässt sich auch über das System verlassen.
+  Future<void> vollbildUmschalten() async {
+    if (!aktiv) return;
+    var ist = vollbild.value;
+    try {
+      ist = await _kanal.invokeMethod<bool>('istVollbild') ?? ist;
+    } catch (_) {}
+    await setzeVollbild(!ist);
+  }
+
+  Future<void> setzeGroesse(double wert) async {
+    groesse.value = wert;
+    try {
+      await (await SharedPreferences.getInstance()).setDouble(_schluesselGroesse, wert);
+    } catch (_) {}
+  }
+
+  Future<void> beenden() async {
+    if (!aktiv) return;
+    try {
+      await _kanal.invokeMethod<void>('beenden');
+    } catch (e) {
+      debugPrint('RECHNER beenden fehler $e');
+    }
+  }
+}

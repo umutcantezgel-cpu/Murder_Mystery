@@ -84,45 +84,169 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         Text(l.detektei_beitreten_hinweis, style: t.leise.copyWith(fontSize: 13)),
       ],
     );
+    final kopf = <Widget>[
+      // Rechts der Tonschalter, links ein gleich breiter Platz: Die Marke bleibt mittig.
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(width: MMass.tippflaeche),
+          const Expanded(child: MordakteWortmarke()),
+          MTonSchalter(an: l.ton_an, aus: l.ton_aus),
+        ],
+      ),
+      // Der kurze Weg zu den PDFs, vor dem Ausweis und ohne Rollen zu finden: aus
+      // demselben Future wie die Mappen; ohne Akte mit Druckfassung bleibt er weg.
+      // Solange der Katalog lädt, hält ein unsichtbarer Knopf seinen Platz: Ausweis
+      // und „Neuer Abend“ springen nicht, wenn er erscheint.
+      FutureBuilder<List<AkteInfo>>(
+        future: _akten,
+        builder: (context, snap) {
+          final laedt = snap.connectionState != ConnectionState.done;
+          final druck = snap.data?.where((a) => a.druckbar).firstOrNull;
+          if (!laedt && druck == null) return const SizedBox.shrink();
+          final knopf = MKnopf(
+            text: l.detektei_druck_pdfs,
+            art: MKnopfArt.zweit,
+            icon: Icons.print_rounded,
+            ganzeWorte: true,
+            onPressed: druck == null ? null : () => context.go(Routes.druckmappeVon(druck.id, ausDetektei: true)),
+          );
+          return Padding(
+            padding: const EdgeInsets.only(top: MMass.s16),
+            // Unsichtbar nur mit seiner Größe: kein Tipp, nichts für den Bildschirmleser.
+            child: Center(child: laedt ? Visibility(visible: false, maintainSize: true, maintainAnimation: true, maintainState: true, child: knopf) : knopf),
+          );
+        },
+      ),
+    ];
+    final kampagne = <Widget>[
+      SchreibtischKopf(marke: l.detektei_kampagne.toUpperCase(), hinweis: l.detektei_kampagne_hinweis),
+      const SizedBox(height: MMass.s20),
+      FutureBuilder<List<AkteInfo>>(
+        future: _akten,
+        builder: (context, snap) {
+          if (snap.hasError) {
+            return MBlatt(
+              art: PapierArt.notiz,
+              neigung: -0.006,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l.detektei_akten_fehler, style: MPapierSchrift.text),
+                  const SizedBox(height: MMass.s12),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: MKnopf(
+                      text: l.detektei_nochmal,
+                      art: MKnopfArt.zweit,
+                      onPressed: () => setState(() => _akten = AktenKatalog.laden()),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+          final akten = snap.data;
+          if (akten == null) return Text(l.appLoading, style: t.leise);
+          final mappen = [
+            for (var i = 0; i < akten.length; i++)
+              AkteKarte(
+                akte: akten[i],
+                nummer: i,
+                onTap: () => context.go(Routes.akteVon(akten[i].id)),
+                // Der Weg zur Druckmappe bei ihrer Mappe, ohne den Umweg über die Akte.
+                unten: akten[i].druckbar
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: MKnopf(
+                          text: l.detektei_druck_pdfs,
+                          art: MKnopfArt.zweit,
+                          icon: Icons.print_rounded,
+                          ganzeWorte: true,
+                          onPressed: () => context.go(Routes.druckmappeVon(akten[i].id, ausDetektei: true)),
+                        ),
+                      )
+                    : null,
+              ),
+          ];
+          return LayoutBuilder(
+            builder: (context, box) {
+              // Auf breiten Bildschirmen liegen die Mappen zu zweit nebeneinander.
+              if (box.maxWidth < 640) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: mappen);
+              const abstand = MMass.s20;
+              final breite = (box.maxWidth - abstand) / 2;
+              return Wrap(spacing: abstand, children: [for (final m in mappen) SizedBox(width: breite, child: m)]);
+            },
+          );
+        },
+      ),
+    ];
+    final karten = LayoutBuilder(
+      builder: (context, box) {
+        // Nebeneinander teilen sich die Karten die Breite (Abstand 16).
+        final breite = box.maxWidth < 440 ? box.maxWidth : (box.maxWidth - MMass.s16) / 2;
+        final sammlung = _Eintrag(
+          icon: Icons.style_outlined,
+          titel: l.detektei_sammlung,
+          hinweis: l.detektei_sammlung_hinweis,
+          breite: breite,
+          neigung: -0.006,
+          samen: 31,
+          zusatz: [
+            if (katalog != null) l.karten_sammlung_fortschritt(katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
+            if (neueste != null) l.karten_detektei_neueste(neueste.titel),
+          ],
+          onTap: () => context.go(Routes.sammlung),
+        );
+        final profil = _Eintrag(
+          icon: Icons.badge_outlined,
+          titel: l.detektei_profil,
+          hinweis: l.detektei_profil_hinweis,
+          breite: breite,
+          neigung: 0.007,
+          samen: 47,
+          onTap: () => context.go(Routes.profile),
+        );
+        if (box.maxWidth < 440) {
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [sammlung, const SizedBox(height: MMass.s16), profil]);
+        }
+        // Gleich hohe Karten ohne unbegrenzte Höhe in der Spalte.
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [Expanded(child: sammlung), const SizedBox(width: MMass.s16), Expanded(child: profil)],
+          ),
+        );
+      },
+    );
+    if (MRahmen.doppelseite(context)) {
+      // PC, Steam Deck, großes Tablet: links der eigene Platz, rechts die Akten.
+      return Scaffold(
+        backgroundColor: f.grund,
+        body: MRahmen(
+          linkeSpalte: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ...kopf,
+              const SizedBox(height: MMass.s20),
+              const _Ausweis(),
+              const SizedBox(height: MMass.s20),
+              knoepfe,
+              const SizedBox(height: MMass.s20),
+              karten,
+            ],
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kampagne),
+        ),
+      );
+    }
     return Scaffold(
       backgroundColor: f.grund,
       body: MRahmen(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Rechts der Tonschalter, links ein gleich breiter Platz: Die Marke bleibt mittig.
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(width: MMass.tippflaeche),
-                const Expanded(child: MordakteWortmarke()),
-                MTonSchalter(an: l.ton_an, aus: l.ton_aus),
-              ],
-            ),
-            // Der kurze Weg zu den PDFs, vor dem Ausweis und ohne Rollen zu finden: aus
-            // demselben Future wie die Mappen; ohne Akte mit Druckfassung bleibt er weg.
-            // Solange der Katalog lädt, hält ein unsichtbarer Knopf seinen Platz: Ausweis
-            // und „Neuer Abend“ springen nicht, wenn er erscheint.
-            FutureBuilder<List<AkteInfo>>(
-              future: _akten,
-              builder: (context, snap) {
-                final laedt = snap.connectionState != ConnectionState.done;
-                final druck = snap.data?.where((a) => a.druckbar).firstOrNull;
-                if (!laedt && druck == null) return const SizedBox.shrink();
-                final knopf = MKnopf(
-                  text: l.detektei_druck_pdfs,
-                  art: MKnopfArt.zweit,
-                  icon: Icons.print_rounded,
-                  ganzeWorte: true,
-                  onPressed: druck == null ? null : () => context.go(Routes.druckmappeVon(druck.id, ausDetektei: true)),
-                );
-                return Padding(
-                  padding: const EdgeInsets.only(top: MMass.s16),
-                  // Unsichtbar nur mit seiner Größe: kein Tipp, nichts für den Bildschirmleser.
-                  child: Center(child: laedt ? Visibility(visible: false, maintainSize: true, maintainAnimation: true, maintainState: true, child: knopf) : knopf),
-                );
-              },
-            ),
+            ...kopf,
             const SizedBox(height: MMass.s24),
             LayoutBuilder(
               builder: (context, box) {
@@ -144,105 +268,9 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
               },
             ),
             const SizedBox(height: MMass.s32),
-            SchreibtischKopf(marke: l.detektei_kampagne.toUpperCase(), hinweis: l.detektei_kampagne_hinweis),
-            const SizedBox(height: MMass.s20),
-            FutureBuilder<List<AkteInfo>>(
-              future: _akten,
-              builder: (context, snap) {
-                if (snap.hasError) {
-                  return MBlatt(
-                    art: PapierArt.notiz,
-                    neigung: -0.006,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(l.detektei_akten_fehler, style: MPapierSchrift.text),
-                        const SizedBox(height: MMass.s12),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: MKnopf(
-                            text: l.detektei_nochmal,
-                            art: MKnopfArt.zweit,
-                            onPressed: () => setState(() => _akten = AktenKatalog.laden()),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                final akten = snap.data;
-                if (akten == null) return Text(l.appLoading, style: t.leise);
-                final mappen = [
-                  for (var i = 0; i < akten.length; i++)
-                    AkteKarte(
-                      akte: akten[i],
-                      nummer: i,
-                      onTap: () => context.go(Routes.akteVon(akten[i].id)),
-                      // Der Weg zur Druckmappe bei ihrer Mappe, ohne den Umweg über die Akte.
-                      unten: akten[i].druckbar
-                          ? Align(
-                              alignment: Alignment.centerLeft,
-                              child: MKnopf(
-                                text: l.detektei_druck_pdfs,
-                                art: MKnopfArt.zweit,
-                                icon: Icons.print_rounded,
-                                ganzeWorte: true,
-                                onPressed: () => context.go(Routes.druckmappeVon(akten[i].id, ausDetektei: true)),
-                              ),
-                            )
-                          : null,
-                    ),
-                ];
-                return LayoutBuilder(
-                  builder: (context, box) {
-                    // Auf breiten Bildschirmen liegen die Mappen zu zweit nebeneinander.
-                    if (box.maxWidth < 640) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: mappen);
-                    const abstand = MMass.s20;
-                    final breite = (box.maxWidth - abstand) / 2;
-                    return Wrap(spacing: abstand, children: [for (final m in mappen) SizedBox(width: breite, child: m)]);
-                  },
-                );
-              },
-            ),
+            ...kampagne,
             const SizedBox(height: MMass.s12),
-            LayoutBuilder(
-              builder: (context, box) {
-                // Nebeneinander teilen sich die Karten die Breite (Abstand 16).
-                final breite = box.maxWidth < 440 ? box.maxWidth : (box.maxWidth - MMass.s16) / 2;
-                final sammlung = _Eintrag(
-                  icon: Icons.style_outlined,
-                  titel: l.detektei_sammlung,
-                  hinweis: l.detektei_sammlung_hinweis,
-                  breite: breite,
-                  neigung: -0.006,
-                  samen: 31,
-                  zusatz: [
-                    if (katalog != null) l.karten_sammlung_fortschritt(katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
-                    if (neueste != null) l.karten_detektei_neueste(neueste.titel),
-                  ],
-                  onTap: () => context.go(Routes.sammlung),
-                );
-                final profil = _Eintrag(
-                  icon: Icons.badge_outlined,
-                  titel: l.detektei_profil,
-                  hinweis: l.detektei_profil_hinweis,
-                  breite: breite,
-                  neigung: 0.007,
-                  samen: 47,
-                  onTap: () => context.go(Routes.profile),
-                );
-                if (box.maxWidth < 440) {
-                  return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [sammlung, const SizedBox(height: MMass.s16), profil]);
-                }
-                // Gleich hohe Karten ohne unbegrenzte Höhe in der Spalte.
-                return IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [Expanded(child: sammlung), const SizedBox(width: MMass.s16), Expanded(child: profil)],
-                  ),
-                );
-              },
-            ),
+            karten,
             const SizedBox(height: MMass.s12),
           ],
         ),

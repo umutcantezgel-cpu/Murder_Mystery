@@ -8,8 +8,10 @@ import '../abend/abend_halter.dart';
 import '../abend/online/online_halter.dart';
 import '../meta/meta_store.dart';
 import '../stil/thema.dart';
+import 'anzeige_skala.dart';
 import 'app_state.dart';
 import 'router.dart';
+import 'tastatur.dart';
 
 class MordakteApp extends StatefulWidget {
   const MordakteApp({super.key, required this.app, this.initialLocation = Routes.start});
@@ -59,6 +61,9 @@ class _MordakteAppState extends State<MordakteApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         routerConfig: _router,
+        builder: (context, child) => AnzeigeSkala(
+          child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }

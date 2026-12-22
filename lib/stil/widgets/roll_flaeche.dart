@@ -2,6 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../tokens.dart';
 
+/// Griff auf eine [RollFlaeche] für Tastatur und Controller.
+abstract interface class RollGriff {
+  /// Was in dieser Richtung noch folgt, in Pixeln.
+  double rest({required bool unten});
+
+  /// Sichtbarer Ausschnitt in Bildschirmkoordinaten.
+  Rect get sichtbar;
+
+  /// Liegt [ort] in dieser Fläche?
+  bool enthaelt(BuildContext ort);
+
+  /// Rollt um [anteil] der sichtbaren Höhe (negativ nach oben).
+  void rolle(double anteil);
+}
+
 /// Rollbarer Inhalt mit sichtbarer Leiste und einem Hinweis am unteren Rand,
 /// solange unten noch etwas folgt: Nichts wirkt abgeschnitten (B7).
 class RollFlaeche extends StatefulWidget {
@@ -10,13 +25,47 @@ class RollFlaeche extends StatefulWidget {
   final Widget child;
   final EdgeInsets padding;
 
+  static final List<_RollFlaecheState> _offene = [];
+
+  /// Die Fläche, die gerade gelesen wird: die zuletzt geöffnete auf der obersten
+  /// Seite; auf einer breiten Doppelseite die, in der [ort] liegt.
+  static RollGriff? aktive(BuildContext ort) {
+    final offen = _offene.where((r) => r._bereit).toList();
+    return offen.where((r) => r.enthaelt(ort)).lastOrNull ?? offen.lastOrNull;
+  }
+
   @override
   State<RollFlaeche> createState() => _RollFlaecheState();
 }
 
-class _RollFlaecheState extends State<RollFlaeche> {
+class _RollFlaecheState extends State<RollFlaeche> implements RollGriff {
   final _rolle = ScrollController();
   bool _mehr = false;
+
+  bool get _bereit => mounted && _rolle.hasClients && (ModalRoute.of(context)?.isCurrent ?? true);
+
+  @override
+  double rest({required bool unten}) => unten ? _rolle.position.extentAfter : _rolle.position.extentBefore;
+
+  @override
+  Rect get sichtbar {
+    final feld = context.findRenderObject()! as RenderBox;
+    return MatrixUtils.transformRect(feld.getTransformTo(null), Offset.zero & feld.size);
+  }
+
+  @override
+  bool enthaelt(BuildContext ort) => Scrollable.maybeOf(ort)?.position == _rolle.position;
+
+  @override
+  void rolle(double anteil) {
+    final p = _rolle.position;
+    final ziel = (p.pixels + p.viewportDimension * anteil).clamp(p.minScrollExtent, p.maxScrollExtent);
+    if (MediaQuery.disableAnimationsOf(context)) {
+      p.jumpTo(ziel);
+    } else {
+      p.animateTo(ziel, duration: const Duration(milliseconds: 240), curve: Curves.easeOutCubic);
+    }
+  }
 
   void _pruefe() {
     if (!mounted || !_rolle.hasClients) return;
@@ -28,10 +77,12 @@ class _RollFlaecheState extends State<RollFlaeche> {
   void initState() {
     super.initState();
     _rolle.addListener(_pruefe);
+    RollFlaeche._offene.add(this);
   }
 
   @override
   void dispose() {
+    RollFlaeche._offene.remove(this);
     _rolle.dispose();
     super.dispose();
   }

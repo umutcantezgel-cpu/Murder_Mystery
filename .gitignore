@@ -61,3 +61,7 @@ quellen/
 
 # Vercel baut im eingestellten Root Directory (z. B. tool/e2e) und kopiert die Web-App dorthin
 /tool/e2e/build/
+
+# SteamPipe: Inhalte und erzeugte Bauskripte
+/steam/inhalt/
+/steam/ausgabe/
