@@ -506,13 +506,36 @@ class _Plan {
       _muster(c, t);
     }
     _kontaktschatten(c, tiles);
+    // Gleise und Straßen enden innerhalb der Ausblendmaske.
+    c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
       z(c);
     }
     c.restore();
+    _ausblenden(c, tiles, maske);
+    // Dinge blenden als Ganzes aus, nach dem Abstand ihres Fußes: So bleibt
+    // keine Baumspitze über dem Dunkel hängen. Ferne Dinge werden Schattenriss.
     for (final d in ds) {
+      final a = deckkraft(abstand[Pt(d.x, d.y)]!);
+      if (a >= 0.995) {
+        _ding(c, d);
+        continue;
+      }
+      final g = d.grenzen;
+      c.saveLayer(g, Paint()..color = Color.fromRGBO(0, 0, 0, a));
       _ding(c, d);
+      c.drawRect(
+        g,
+        Paint()
+          ..blendMode = BlendMode.srcATop
+          ..color = withAlpha(mix(pal.background, _schwarz, 0.25), (1 - a) * 0.75),
+      );
+      c.restore();
     }
+  }
+
+  /// Nimmt dem Boden zum Rand hin die Deckkraft.
+  void _ausblenden(Canvas c, List<Pt> tiles, Image? maske) {
     final r = reichweite.toDouble();
     c.save();
     Iso.applyGround(c);
@@ -609,8 +632,7 @@ class _Plan {
     switch (stil) {
       case 'rasen':
         if (rng.chance(0.5)) {
-          p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.14) : b, 0.32);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.6 + rng.nextDouble(), height: 0.5 + rng.nextDouble() * 0.7), p);
+          weicherFleck(c, Offset(rx(), ry()), 0.5 + rng.nextDouble() * 0.7, 0.4 + rng.nextDouble() * 0.4, rng.nextDouble(), rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.1), 0.42);
         }
         final halm = Paint()
           ..style = PaintingStyle.stroke
@@ -632,18 +654,31 @@ class _Plan {
           p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.75);
           c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: r * 2, height: r * 1.5), p);
         }
-        if (schnee && rng.chance(0.5)) {
-          p.color = withAlpha(_weiss, 0.35);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.5 + rng.nextDouble() * 0.5, height: 0.3 + rng.nextDouble() * 0.3), p);
-        }
+        if (schnee && rng.chance(0.55)) weicherFleck(c, Offset(rx(), ry()), 0.5 + rng.nextDouble() * 0.6, 0.25 + rng.nextDouble() * 0.25, -0.5 + rng.nextDouble(), const Color(0xFFE6EDF6), 0.5);
       case 'schnee':
-        if (rng.chance(0.55)) {
-          p.color = withAlpha(rng.chance(0.6) ? _weiss : b, 0.28);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.8 + rng.nextDouble(), height: 0.5 + rng.nextDouble() * 0.6), p);
+        // Verwehungen quer zum Wind: helle Rücken, dahinter ein blauer Schatten.
+        if (rng.chance(0.42)) {
+          final m = Offset(rx(), ry());
+          final l = 0.7 + rng.nextDouble() * 1.1, b = 0.16 + rng.nextDouble() * 0.2;
+          final wind = -0.62 + rng.nextDouble() * 0.3;
+          weicherFleck(c, m + const Offset(0.13, 0.15), l, b, wind, const Color(0xFF7088AE), 0.34);
+          weicherFleck(c, m, l * 0.94, b * 0.85, wind, _weiss, 0.6);
         }
-        p.color = const Color(0xCCFFFFFF);
-        for (var i = 0; i < 3; i++) {
-          c.drawCircle(Offset(rx(), ry()), 0.013, p);
+        if (rng.chance(0.2)) weicherFleck(c, Offset(rx(), ry()), 0.9, 0.7, 0, const Color(0xFF8094B6), 0.2);
+        p.color = const Color(0xE6FFFFFF);
+        for (var i = 0; i < 4; i++) {
+          c.drawCircle(Offset(rx(), ry()), 0.008 + rng.nextDouble() * 0.008, p);
+        }
+        // Halme und Stoppeln, die herausschauen.
+        if (rng.chance(0.08)) {
+          final o = Offset(rx(), ry());
+          final halm = Paint()
+            ..color = const Color(0xB04A4436)
+            ..strokeWidth = 0.014
+            ..strokeCap = StrokeCap.round;
+          for (var i = 0; i < 4; i++) {
+            c.drawLine(o + Offset(i * 0.03, i * 0.02), o + Offset(i * 0.03 - 0.12 + i * 0.02, i * 0.02 - 0.13), halm);
+          }
         }
       case 'asphalt':
         for (var i = 0; i < 10; i++) {
@@ -673,10 +708,7 @@ class _Plan {
           p.color = withAlpha(rng.chance(0.5) ? _weiss : _schwarz, 0.1);
           c.drawCircle(Offset(rx(), ry()), 0.012, p);
         }
-        if (schnee && rng.chance(0.4)) {
-          p.color = withAlpha(_weiss, 0.3);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.6, height: 0.35), p);
-        }
+        if (schnee && rng.chance(0.5)) weicherFleck(c, Offset(rx(), ry()), 0.6 + rng.nextDouble() * 0.4, 0.3, -0.4, const Color(0xFFE6EDF6), 0.5);
       case 'sand':
         for (var i = 0; i < 14; i++) {
           p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.2), 0.22);
@@ -732,13 +764,13 @@ class _Plan {
   void _schienen(Canvas c, double yc, double x0, double x1) {
     final schwelle = Paint()..color = mix(const Color(0xFF3D3026), pal.fog, 0.2);
     final kante = Paint()..color = withAlpha(_schwarz, 0.35);
-    final reif = Paint()..color = withAlpha(_weiss, 0.55);
     final rng = Rng((yc * 1000).round() & 0x7fffffff);
     for (var x = x0; x < x1; x += 0.72) {
       c.drawRect(Rect.fromLTWH(x + 0.03, yc - 1.32, 0.26, 2.64), kante);
       c.drawRect(Rect.fromLTWH(x, yc - 1.35, 0.26, 2.64), schwelle);
       if (schnee && rng.chance(0.6)) {
-        c.drawOval(Rect.fromLTWH(x + 0.02, yc - 1.2 + rng.nextDouble() * 1.6, 0.22, 0.5 + rng.nextDouble() * 0.5), reif);
+        final y = yc - 1.0 + rng.nextDouble() * 1.7;
+        weicherFleck(c, Offset(x + 0.13, y), 0.42, 0.13, math.pi / 2, const Color(0xFFE6EDF6), 0.7);
       }
     }
     final stahl = Paint()
@@ -825,59 +857,73 @@ class _Plan {
     pen.box(0.15, 0.15, 0.85, 0.85, 0.55, 0.9, shade(stein, 0.1), edge: withAlpha(_weiss, 0.08));
   }
 
-  void _schattenOval(IsoPen pen, double u, double v, double r) => pen.oval(u, v, 0, r, pen.fill(withAlpha(_schwarz, 0.3)));
+  void _schattenOval(IsoPen pen, double u, double v, double r) =>
+      weicherFleck(pen.c, pen.p(u, v, 0), r * IsoPen.rx * 1.25, r * IsoPen.ry * 1.25, 0, schnee ? const Color(0xFF16233C) : _schwarz, 0.5);
 
   void _tanne(IsoPen pen, Rng rng) {
-    _schattenOval(pen, 0.5, 0.55, 0.48);
-    pen.cylinder(0.5, 0.5, 0.07, 0, 0.5, const Color(0xFF3E2A1C), rTop: 0.05);
-    final gruen = mix(const Color(0xFF1E3A2B), pal.fog, 0.2);
-    const lagen = 4;
-    for (var i = 0; i < lagen; i++) {
-      final z0 = 0.38 + i * 0.44;
-      final z1 = z0 + 0.95 - i * 0.08;
-      final r = 0.52 - i * 0.1;
-      _kegel(pen, z0, z1, r, shade(gruen, i * 0.035 + (rng.nextDouble() - 0.5) * 0.06), rng);
-    }
-  }
-
-  void _kegel(IsoPen pen, double z0, double z1, double r, Color col, Rng rng) {
     final c = pen.c;
-    final b = pen.p(0.5, 0.5, z0), t = pen.p(0.5, 0.5, z1);
-    final bw = r * IsoPen.rx, bh = r * IsoPen.ry;
-    // Unterkante leicht gezackt (Zweige).
-    final path = Path()..moveTo(b.dx - bw, b.dy);
-    const zacken = 7;
-    for (var i = 1; i <= zacken; i++) {
-      final a = math.pi - i / zacken * math.pi;
-      final aMitte = math.pi - (i - 0.5) / zacken * math.pi;
-      final tief = Offset(b.dx + math.cos(aMitte) * bw * 0.96, b.dy + math.sin(aMitte) * bh + 2.2);
-      final ende = Offset(b.dx + math.cos(a) * bw, b.dy + math.sin(a) * bh);
-      path.quadraticBezierTo(tief.dx, tief.dy, ende.dx, ende.dy);
-    }
-    path
-      ..lineTo(t.dx, t.dy)
-      ..close();
-    c.drawPath(
-      path,
-      Paint()
-        ..shader = Gradient.linear(Offset(b.dx - bw, 0), Offset(b.dx + bw, 0), [shade(col, 0.16), col, shade(col, -0.45)], const [0.0, 0.38, 1.0]),
-    );
-    if (schnee) {
-      const k = 0.45;
-      final m = Offset.lerp(t, b, k)!;
-      final mw = bw * k, mh = bh * k;
-      final kappe = Path()
-        ..moveTo(t.dx, t.dy)
-        ..lineTo(m.dx - mw, m.dy)
-        ..quadraticBezierTo(m.dx - mw * 0.4, m.dy + mh * 1.4, m.dx, m.dy + mh * 0.6)
-        ..quadraticBezierTo(m.dx + mw * 0.5, m.dy + mh * 1.5, m.dx + mw, m.dy)
-        ..close();
-      c.drawPath(kappe, Paint()..color = const Color(0xF0EEF3F8));
-      final flocke = Paint()..color = const Color(0xD8F2F6FA);
-      for (var i = 0; i < 3; i++) {
-        final a = 0.4 + rng.nextDouble() * (math.pi - 0.8);
-        c.drawCircle(Offset(b.dx + math.cos(a) * bw * 0.8, b.dy + math.sin(a) * bh * 0.5 - 1), 1.6, flocke);
+    _schattenOval(pen, 0.54, 0.58, 0.5);
+    pen.cylinder(0.5, 0.5, 0.07, 0, 0.5, const Color(0xFF3E2A1C), rTop: 0.05);
+    final gruen = mix(const Color(0xFF21402F), pal.fog, 0.14);
+    final fuss = pen.p(0.5, 0.5, 0.28), spitze = pen.p(0.5, 0.5, 2.42) + Offset((rng.nextDouble() - 0.5) * 3, 0);
+    final breit = 15.0 + rng.nextDouble() * 4.5;
+    const lagen = 7;
+    final h = fuss.dy - spitze.dy;
+    for (var i = 0; i < lagen; i++) {
+      // Jede Lage: ein hängender Kranz aus Zweigen, unten breit, oben schmal.
+      final t = i / (lagen - 1);
+      final b = breit * (1 - t * 0.8) * (0.93 + rng.nextDouble() * 0.14);
+      final m = Offset.lerp(fuss, spitze, i / (lagen + 0.4))!;
+      final oben = Offset(m.dx, math.max(spitze.dy, m.dy - h * (0.36 - t * 0.12)));
+      final n = 9 - (t * 4).round();
+      final zweige = <Offset>[];
+      final form = Path()..moveTo(oben.dx, oben.dy);
+      for (var k = 0; k <= n; k++) {
+        final q = k / n * 2 - 1;
+        final e = Offset(m.dx + q * b * (0.95 + rng.nextDouble() * 0.1), m.dy + (1 - q * q) * b * 0.3 + rng.nextDouble() * 1.4);
+        zweige.add(e);
+        if (k == 0) {
+          form.quadraticBezierTo(oben.dx - b * 0.34, m.dy - h * 0.09, e.dx, e.dy);
+        } else {
+          final v = zweige[k - 1];
+          final kerbe = Offset((v.dx + e.dx) / 2, math.min(v.dy, e.dy) - 2.6 - (1 - q.abs()) * 1.4);
+          form
+            ..lineTo(kerbe.dx, kerbe.dy)
+            ..lineTo(e.dx, e.dy);
+        }
       }
+      form
+        ..quadraticBezierTo(oben.dx + b * 0.34, m.dy - h * 0.09, oben.dx, oben.dy)
+        ..close();
+      final f = shade(gruen, t * 0.12 + (rng.nextDouble() - 0.5) * 0.05);
+      c.drawPath(form.shift(const Offset(0, 1.6)), Paint()..color = withAlpha(shade(gruen, -0.7), 0.6));
+      c.drawPath(form, Paint()..shader = Gradient.linear(Offset(m.dx - b, 0), Offset(m.dx + b, 0), [shade(f, 0.24), shade(f, 0.02), shade(f, -0.5)], const [0.0, 0.42, 1.0]));
+      // Nadelstriche entlang der Zweige, darauf Schnee.
+      for (var k = 0; k < zweige.length; k++) {
+        final e = zweige[k];
+        final q = (e.dx - m.dx) / b;
+        final innen = Offset.lerp(e, oben, 0.62)!;
+        c.drawLine(innen, e, pen.stroke(withAlpha(shade(f, q < 0.1 ? 0.35 : -0.35), 0.4), 0.6));
+        if (!schnee || rng.chance(0.34)) continue;
+        final a = Offset.lerp(e, oben, 0.06)!, z = Offset.lerp(e, oben, 0.34 + rng.nextDouble() * 0.16)!;
+        final w = 1.5 + (1 - t) * 1.1;
+        final polster = Path()
+          ..moveTo(a.dx - w * 0.5, a.dy)
+          ..quadraticBezierTo((a.dx + z.dx) / 2 - w, (a.dy + z.dy) / 2 - w * 0.9, z.dx, z.dy)
+          ..quadraticBezierTo((a.dx + z.dx) / 2 + w, (a.dy + z.dy) / 2 + w * 0.6, a.dx + w * 0.6, a.dy + 0.7)
+          ..close();
+        c.drawPath(polster, Paint()..color = q > 0.25 ? const Color(0xE0A9BBD4) : const Color(0xF2EEF4FA));
+      }
+    }
+    if (schnee) {
+      c.drawPath(
+        Path()
+          ..moveTo(spitze.dx, spitze.dy - 1)
+          ..lineTo(spitze.dx - 2.4, spitze.dy + 6)
+          ..quadraticBezierTo(spitze.dx, spitze.dy + 7.4, spitze.dx + 2.0, spitze.dy + 5.4)
+          ..close(),
+        Paint()..color = const Color(0xF2EEF4FA),
+      );
     }
   }
 
@@ -893,45 +939,51 @@ class _Plan {
       return basis * (u * u) + mitte * (2 * u * t) + kopf * (t * t);
     }
 
+    // Stamm mit Ringen, links im Licht.
     final stamm = mix(const Color(0xFF7A6040), pal.fog, 0.15);
-    for (var i = 0; i < 14; i++) {
-      final t0 = i / 14, t1 = (i + 1) / 14;
-      c.drawLine(
-        bez(t0),
-        bez(t1),
-        Paint()
-          ..color = shade(stamm, i.isEven ? 0.06 : -0.1)
-          ..strokeWidth = 5.6 - 2.2 * t0
-          ..strokeCap = StrokeCap.round,
-      );
+    const ringe = 18;
+    for (var i = 0; i < ringe; i++) {
+      final a = bez(i / ringe), b = bez((i + 1) / ringe);
+      final br = 6.4 - 3.0 * i / ringe + (i == 0 ? 1.6 : 0);
+      c.drawLine(a, b, pen.stroke(shade(stamm, -0.42), br));
+      c.drawLine(a.translate(-0.7, 0), b.translate(-0.7, 0), pen.stroke(shade(stamm, i.isEven ? 0.12 : -0.04), br - 1.8));
+      c.drawLine(b.translate(-br * 0.4, 0.4), b.translate(br * 0.4, 0.4), pen.stroke(withAlpha(shade(stamm, -0.55), 0.7), 0.6));
     }
-    final blatt = mix(const Color(0xFF2F6A3A), pal.fog, 0.22);
+    final blatt = mix(const Color(0xFF2F6A3A), pal.fog, 0.18);
     final wedel = <(double, void Function())>[];
-    final n = 8 + rng.nextInt(2);
+    final n = 10 + rng.nextInt(3);
     for (var i = 0; i < n; i++) {
       final a = i / n * 2 * math.pi + rng.nextDouble() * 0.5;
-      final len = 30 + rng.nextDouble() * 10;
+      final len = 30 + rng.nextDouble() * 11;
+      final haengt = 12 + rng.nextDouble() * 9;
       wedel.add((
         math.sin(a),
         () {
           final dir = Offset(math.cos(a), math.sin(a) * 0.5);
-          final spitze = kopf + dir * len + Offset(0, 13 + 7 * dir.dy.abs());
-          final m = kopf + dir * (len * 0.5) + const Offset(0, -7);
-          final nrm = Offset(-dir.dy, dir.dx) * 5.5;
-          final path = Path()
-            ..moveTo(kopf.dx, kopf.dy)
-            ..quadraticBezierTo(m.dx + nrm.dx, m.dy + nrm.dy, spitze.dx, spitze.dy)
-            ..quadraticBezierTo(m.dx - nrm.dx, m.dy - nrm.dy, kopf.dx, kopf.dy)
-            ..close();
-          c.drawPath(path, Paint()..color = shade(blatt, math.sin(a) * 0.12 - 0.04));
+          final spitze = kopf + dir * len + Offset(0, haengt);
+          final m = kopf + dir * (len * 0.52) + const Offset(0, -10);
+          Offset rippe(double t) => kopf * ((1 - t) * (1 - t)) + m * (2 * t * (1 - t)) + spitze * (t * t);
+          final f = shade(blatt, math.sin(a) * 0.14 - math.cos(a) * 0.1);
+          // Fiedern hängen beidseits der Rippe, zur Spitze hin kürzer.
+          for (var k = 2; k <= 15; k++) {
+            final t = k / 15;
+            final o = rippe(t), v = rippe(math.max(0, t - 0.08));
+            final r = o - v;
+            final l = r.distance;
+            if (l < 0.01) continue;
+            final laenge = 10.5 * math.sin(math.pi * (0.16 + t * 0.74));
+            final vor = r / l;
+            final quer = Offset(-vor.dy, vor.dx);
+            for (final s in const [-1.0, 1.0]) {
+              final e = o + quer * (s * laenge * 0.62) + vor * (laenge * 0.62) + Offset(0, laenge * 0.34);
+              c.drawLine(o, e, pen.stroke(shade(f, s * quer.dy < 0 ? 0.16 : -0.24), 1.25));
+            }
+          }
           c.drawPath(
             Path()
               ..moveTo(kopf.dx, kopf.dy)
               ..quadraticBezierTo(m.dx, m.dy, spitze.dx, spitze.dy),
-            Paint()
-              ..color = withAlpha(shade(blatt, 0.3), 0.6)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 0.8,
+            pen.stroke(shade(f, 0.3), 0.9),
           );
         },
       ));
@@ -940,30 +992,55 @@ class _Plan {
     for (final (tiefe, malen) in wedel) {
       if (tiefe < 0) malen();
     }
-    final nuss = Paint()..color = const Color(0xFF4A3A22);
-    for (var k = 0; k < 3; k++) {
-      c.drawCircle(kopf + Offset(-3.0 + k * 3, 3), 2.3, nuss);
+    for (var k = 0; k < 4; k++) {
+      final o = kopf + Offset(-3.6 + k * 2.4, 2.6 + (k.isEven ? 0.8 : 0));
+      c.drawCircle(o, 2.3, Paint()..shader = Gradient.radial(o.translate(-0.8, -0.8), 3, const [Color(0xFF8A6A40), Color(0xFF3A2C1A)]));
     }
     for (final (tiefe, malen) in wedel) {
       if (tiefe >= 0) malen();
     }
   }
 
+  /// Kantiger Findling: Oberseite hell, linke Flanke im Licht, rechte dunkel.
   void _fels(IsoPen pen, Rng rng) {
-    _schattenOval(pen, 0.5, 0.58, 0.4);
-    final grau = mix(const Color(0xFF6B6862), pal.fog, 0.3);
-    final teile = <(double, double, double, double)>[
-      (0.5, 0.5, 0.16, 0.3),
-      (0.3 + rng.nextDouble() * 0.1, 0.6, 0.1, 0.2),
-      (0.68, 0.45 + rng.nextDouble() * 0.15, 0.12, 0.22),
-    ]..sort((a, b) => (a.$1 + a.$2).compareTo(b.$1 + b.$2));
-    for (final (u, v, z, r) in teile) {
-      pen.sphere(u, v, z, r, shade(grau, (rng.nextDouble() - 0.5) * 0.2), squash: 0.72);
+    final c = pen.c;
+    _schattenOval(pen, 0.52, 0.58, 0.42);
+    final grau = mix(const Color(0xFF6B6862), pal.fog, 0.26);
+    void stein(Offset o, double r) {
+      double z() => 0.86 + rng.nextDouble() * 0.28;
+      final l = o + Offset(-r * z(), -r * 0.18), lo = o + Offset(-r * 0.62 * z(), -r * 0.78 * z()), ro = o + Offset(r * 0.42 * z(), -r * 0.92 * z());
+      final re = o + Offset(r * 0.98 * z(), -r * 0.3), ru = o + Offset(r * 0.66 * z(), r * 0.34), lu = o + Offset(-r * 0.6 * z(), r * 0.38);
+      final kern = o + Offset(r * 0.1, -r * 0.34 * z());
+      final f = shade(grau, (rng.nextDouble() - 0.5) * 0.12);
+      pen.poly([l, lo, ro, re, ru, lu], pen.stroke(withAlpha(shade(f, -0.65), 0.8), 1.2));
+      pen.poly([l, lo, kern, lu], pen.fill(shade(f, 0.08)));
+      pen.poly([lo, ro, re, kern], pen.fill(shade(f, 0.3)));
+      pen.poly([kern, re, ru], pen.fill(shade(f, -0.42)));
+      pen.poly([lu, kern, ru], pen.fill(shade(f, -0.2)));
+      c.drawLine(lo, kern, pen.stroke(withAlpha(shade(f, 0.6), 0.4), 0.6));
+      c.drawLine(kern, ru, pen.stroke(withAlpha(shade(f, 0.4), 0.3), 0.5));
+      if (schnee) {
+        final kappe = Path()
+          ..moveTo(l.dx + r * 0.1, l.dy - r * 0.2)
+          ..lineTo(lo.dx, lo.dy - 1.2)
+          ..quadraticBezierTo((lo.dx + ro.dx) / 2, lo.dy - r * 0.34, ro.dx, ro.dy - 1.0)
+          ..lineTo(re.dx - r * 0.06, re.dy - r * 0.1)
+          ..quadraticBezierTo(kern.dx + r * 0.3, kern.dy - r * 0.1, kern.dx, kern.dy - r * 0.02)
+          ..quadraticBezierTo(kern.dx - r * 0.4, kern.dy + r * 0.1, l.dx + r * 0.1, l.dy - r * 0.2)
+          ..close();
+        c.drawPath(kappe, Paint()..shader = Gradient.linear(l, re, const [Color(0xFFF2F6FB), Color(0xFFB4C4DA)]));
+      } else {
+        // Moos und Flechten.
+        for (var i = 0; i < 4; i++) {
+          c.drawCircle(Offset.lerp(lo, ro, rng.nextDouble())!.translate(0, r * (0.14 + rng.nextDouble() * 0.2)), 0.8 + rng.nextDouble(), Paint()..color = withAlpha(shade(grau, i.isEven ? 0.45 : -0.35), 0.35));
+        }
+      }
     }
-    if (schnee) {
-      final o = pen.p(0.5, 0.5, 0.3);
-      pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -2), width: 0.36 * IsoPen.rx, height: 0.14 * IsoPen.rx), Paint()..color = const Color(0xE8F2F6FA));
-    }
+
+    final m = pen.p(0.5, 0.5, 0.05);
+    stein(m.translate(9 + rng.nextDouble() * 2, -3.5), 5.6 + rng.nextDouble() * 2);
+    stein(m, 11.5);
+    stein(m.translate(-9.5, 3.4), 4.6 + rng.nextDouble() * 2);
   }
 
   void _laterne(IsoPen pen) {

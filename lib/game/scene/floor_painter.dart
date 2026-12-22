@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import 'iso_pen.dart';
 import 'palette.dart';
 
 /// Eine zusammenhängende Bodenfläche (ein Raum plus zugeordnete Türkacheln).
@@ -446,19 +447,17 @@ class FloorPainter {
   }
 
   void _grass(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    final patch = Paint();
     for (final t in g.tiles) {
-      if (rng.chance(0.55)) {
-        patch.color = withAlpha(rng.chance(0.5) ? shade(base, 0.15) : alt, 0.35);
-        c.drawOval(
-          Rect.fromCenter(
-            center: Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble()),
-            width: 0.6 + rng.nextDouble() * 1.0,
-            height: 0.5 + rng.nextDouble() * 0.8,
-          ),
-          patch,
-        );
-      }
+      if (!rng.chance(0.55)) continue;
+      weicherFleck(
+        c,
+        Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble()),
+        0.5 + rng.nextDouble() * 0.7,
+        0.4 + rng.nextDouble() * 0.4,
+        rng.nextDouble(),
+        rng.chance(0.5) ? shade(base, 0.2) : shade(alt, -0.1),
+        0.42,
+      );
     }
     final blade = Paint()
       ..style = PaintingStyle.stroke
@@ -526,18 +525,19 @@ class FloorPainter {
   }
 
   void _snow(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
-    final p = Paint();
+    final p = Paint()..color = const Color(0xE6FFFFFF);
     for (final t in g.tiles) {
-      if (rng.chance(0.5)) {
-        p.color = withAlpha(rng.chance(0.5) ? _white : alt, 0.3);
-        c.drawOval(
-          Rect.fromCenter(center: Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble()), width: 0.8 + rng.nextDouble(), height: 0.5 + rng.nextDouble() * 0.6),
-          p,
-        );
+      Offset ort() => Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble());
+      // Verwehungen wie in der Kulisse: heller Rücken, blauer Schatten dahinter.
+      if (rng.chance(0.45)) {
+        final m = ort();
+        final l = 0.6 + rng.nextDouble() * 0.9, b = 0.15 + rng.nextDouble() * 0.18;
+        final wind = -0.62 + rng.nextDouble() * 0.3;
+        weicherFleck(c, m + const Offset(0.12, 0.14), l, b, wind, const Color(0xFF7088AE), 0.32);
+        weicherFleck(c, m, l * 0.94, b * 0.85, wind, _white, 0.6);
       }
-      p.color = const Color(0xDDFFFFFF);
       for (var i = 0; i < 4; i++) {
-        c.drawCircle(Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble()), 0.012, p);
+        c.drawCircle(ort(), 0.008 + rng.nextDouble() * 0.008, p);
       }
     }
   }

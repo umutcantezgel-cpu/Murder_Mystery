@@ -18,7 +18,10 @@ class SceneLight {
   final double strength;
   final Color farbe;
 
-  const SceneLight(this.x, this.y, this.radius, {this.cone, this.strength = 1, this.farbe = const Color(0xFFFFF0D2)});
+  /// Steht fest im Raum: Sein Schein wird einmal gerastert (siehe [LightingRenderer]).
+  final bool fest;
+
+  const SceneLight(this.x, this.y, this.radius, {this.cone, this.strength = 1, this.farbe = const Color(0xFFFFF0D2), this.fest = false});
 }
 
 /// Ein Licht-Prop mit warmem Schein.
@@ -28,7 +31,10 @@ class GlowLight {
   final Color color;
   final double strength;
 
-  const GlowLight(this.x, this.y, this.z, this.radius, this.color, this.strength);
+  /// Radius ohne Flackern: Die Lichtkarte flackert nur in der Stärke.
+  final double grundRadius;
+
+  const GlowLight(this.x, this.y, this.z, this.radius, this.color, this.strength, {double? grundRadius}) : grundRadius = grundRadius ?? radius;
 }
 
 /// Fenster an der Innenseite einer Wand: Mitte der Unterkante bei ([x], [y]),
@@ -45,10 +51,60 @@ class FensterLicht {
 /// multipliziert. Schatten sind dadurch kühl, Lampenlicht ist warm, und die
 /// Farben der Räume bleiben satt statt grau. Lampen leuchten vor allem ihren
 /// eigenen Raum aus, durch Türen fällt nur wenig.
+///
+/// Feste Lampen und Fenster ändern nur ihre Stärke, nie ihre Form. Ihr Schein
+/// (mehrere große Verläufe, am Raum beschnitten) wird deshalb einmal klein
+/// gerastert und danach je Bild als ein einziges Rechteck gezeichnet.
 class LightingRenderer {
   final ScenePalette pal;
 
   LightingRenderer(this.pal);
+
+  final Map<Object, _Schein?> _scheine = {};
+
+  /// Bildpunkte je Welt-Bildpunkt: Licht ist weich, wenig reicht.
+  static const _scheinRes = 0.5;
+
+  void dispose() {
+    for (final s in _scheine.values) {
+      s?.bild.dispose();
+    }
+    _scheine.clear();
+  }
+
+  /// Der gerasterte Schein zu [schluessel]; `null`, wenn Rastern nicht geht.
+  _Schein? _gerastert(Object schluessel, Rect ziel, void Function(Canvas c) malen) {
+    if (_scheine.containsKey(schluessel)) return _scheine[schluessel];
+    if (_scheine.length > 240) dispose();
+    final rec = PictureRecorder();
+    final c = Canvas(rec)
+      ..scale(_scheinRes)
+      ..translate(-ziel.left, -ziel.top);
+    malen(c);
+    final pic = rec.endRecording();
+    _Schein? s;
+    try {
+      s = _Schein(pic.toImageSync((ziel.width * _scheinRes).ceil(), (ziel.height * _scheinRes).ceil()), ziel);
+    } catch (_) {
+      s = null;
+    } finally {
+      pic.dispose();
+    }
+    return _scheine[schluessel] = s;
+  }
+
+  static void _legen(Canvas c, _Schein s, double staerke, [Offset versatz = Offset.zero]) {
+    final b = s.bild;
+    c.drawImageRect(
+      b,
+      Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
+      Rect.fromLTWH(s.ziel.left + versatz.dx, s.ziel.top + versatz.dy, b.width / _scheinRes, b.height / _scheinRes),
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..filterQuality = FilterQuality.low
+        ..color = Color.fromRGBO(0, 0, 0, staerke.clamp(0.0, 1.0)),
+    );
+  }
 
   static const _black = Color(0xFF000000);
 
@@ -97,11 +153,15 @@ class LightingRenderer {
       if (l.cone != null) {
         _kegel(c, l, p);
       }
-      _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, raum, p);
+      if (l.fest) {
+        _festerSchein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92, l.strength, raum, p);
+      } else {
+        _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, raum, p);
+      }
     }
     for (final g in glows) {
-      final r = g.radius * (mode == LightMode.council ? 1.9 : 1.6);
-      _schein(c, g.x, g.y, g.z, r, mix(g.color, const Color(0xFFFFDFC0), 0.45), 0.84 * g.strength, _raumVon(raeume, g.x, g.y), p);
+      final r = g.grundRadius * (mode == LightMode.council ? 1.9 : 1.6);
+      _festerSchein(c, g.x, g.y, g.z, r, mix(g.color, const Color(0xFFFFDFC0), 0.45), 0.84, g.strength, _raumVon(raeume, g.x, g.y), p);
     }
     c.restore();
     _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
@@ -112,6 +172,35 @@ class LightingRenderer {
       if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) return r;
     }
     return null;
+  }
+
+  /// [_schein] einer festen Lampe aus dem Speicher, [staerke] mit Flackern.
+  void _festerSchein(
+    Canvas c,
+    double x,
+    double y,
+    double z,
+    double radius,
+    Color farbe,
+    double k,
+    double staerke,
+    RoomDef? raum,
+    Paint p,
+  ) {
+    final o = Iso.toScreen(x, y), h = Iso.toScreen(x, y, z + 0.25);
+    final ziel = Rect.fromCenter(center: o, width: radius * Iso.groundScale * 2, height: radius * Iso.groundScale)
+        .expandToInclude(Rect.fromCircle(center: h, radius: radius * 30))
+        .inflate(2);
+    final s = _gerastert(
+      (x, y, z, radius, farbe.toARGB32(), raum?.id),
+      ziel,
+      (b) => _schein(b, x, y, z, radius, farbe, k, raum, Paint()..blendMode = BlendMode.plus),
+    );
+    if (s == null) {
+      _schein(c, x, y, z, radius, farbe, k * staerke, raum, p);
+    } else {
+      _legen(c, s, staerke);
+    }
   }
 
   /// Lichtschein einer Lampe: ein Kreis auf dem Boden und ein Schein in Höhe
@@ -175,23 +264,52 @@ class LightingRenderer {
     c.restore();
   }
 
+  /// Platz eines Fensters bei (0, 0) samt Bahn auf dem Boden, für beide Richtungen.
+  static final _fensterZiel = Rect.fromCircle(center: Iso.toScreen(0, 0, 0.98), radius: 56)
+      .expandToInclude(Rect.fromPoints(Iso.toScreen(-0.4, 2.6), Iso.toScreen(2.6, -0.4)))
+      .expandToInclude(Rect.fromPoints(Iso.toScreen(0, 0), Iso.toScreen(2.6, 2.6)));
+
   /// Licht von draußen: schräge Bahnen mit dem Schatten des Fensterkreuzes.
   void _fensterBahnen(Canvas c, List<FensterLicht> fenster, Color farbe, double k) {
-    if (fenster.isEmpty) return;
-    final p = Paint()..blendMode = BlendMode.plus;
     for (final f in fenster) {
-      Offset s(double laengs, double tief) => f.sued ? Iso.toScreen(f.x + laengs + tief * 0.42, f.y + tief) : Iso.toScreen(f.x + tief, f.y + laengs + tief * 0.42);
-      p.shader = Gradient.linear(s(0, 0.2), s(0, 2.5), [withAlpha(farbe, k), withAlpha(farbe, k * 0.55), withAlpha(farbe, 0)], const [0, 0.5, 1]);
-      for (final (a, b) in const [(-0.3, -0.03), (0.03, 0.3)]) {
-        for (final (t0, t1) in const [(0.35, 0.95), (1.02, 1.62), (1.69, 2.4)]) {
-          c.drawPath(Path()..addPolygon([s(a, t0), s(b, t0), s(b, t1), s(a, t1)], true), p);
-        }
+      // Alle Fenster einer Richtung werfen dasselbe Muster.
+      final s = _gerastert(
+        (f.sued, farbe.toARGB32(), k),
+        _fensterZiel,
+        (b) => _fensterBahn(b, FensterLicht(0, 0, sued: f.sued), farbe, k),
+      );
+      if (s == null) {
+        _fensterBahn(c, f, farbe, k);
+      } else {
+        _legen(c, s, 1, Iso.toScreen(f.x, f.y));
       }
-      // Das Fenster selbst leuchtet leicht in den Raum.
-      final m = f.sued ? Iso.toScreen(f.x, f.y, 0.98) : Iso.toScreen(f.x, f.y, 0.98);
-      p.shader = Gradient.radial(m, 54, [withAlpha(farbe, k * 0.8), withAlpha(farbe, k * 0.22), withAlpha(farbe, 0)], const [0, 0.5, 1]);
-      c.drawCircle(m, 54, p);
     }
+  }
+
+  void _fensterBahn(Canvas c, FensterLicht f, Color farbe, double k) {
+    final p = Paint()..blendMode = BlendMode.plus;
+    Offset s(double laengs, double tief) =>
+        f.sued ? Iso.toScreen(f.x + laengs + tief * 0.42, f.y + tief) : Iso.toScreen(f.x + tief, f.y + laengs + tief * 0.42);
+    p.shader = Gradient.linear(
+      s(0, 0.2),
+      s(0, 2.5),
+      [withAlpha(farbe, k), withAlpha(farbe, k * 0.55), withAlpha(farbe, 0)],
+      const [0, 0.5, 1],
+    );
+    for (final (a, b) in const [(-0.3, -0.03), (0.03, 0.3)]) {
+      for (final (t0, t1) in const [(0.35, 0.95), (1.02, 1.62), (1.69, 2.4)]) {
+        c.drawPath(Path()..addPolygon([s(a, t0), s(b, t0), s(b, t1), s(a, t1)], true), p);
+      }
+    }
+    // Das Fenster selbst leuchtet leicht in den Raum.
+    final m = Iso.toScreen(f.x, f.y, 0.98);
+    p.shader = Gradient.radial(
+      m,
+      54,
+      [withAlpha(farbe, k * 0.8), withAlpha(farbe, k * 0.22), withAlpha(farbe, 0)],
+      const [0, 0.5, 1],
+    );
+    c.drawCircle(m, 54, p);
   }
 
   Path _roomPath(RoomDef r, double grow) {
@@ -236,4 +354,13 @@ class LightingRenderer {
       c.drawCircle(o, r, p);
     }
   }
+}
+
+class _Schein {
+  final Image bild;
+
+  /// Lage in Welt-Bildkoordinaten.
+  final Rect ziel;
+
+  _Schein(this.bild, this.ziel);
 }

@@ -5,6 +5,20 @@ import 'dart:ui';
 import '../iso_math.dart';
 import 'palette.dart';
 
+/// Weich auslaufende, gedrehte Ellipse um [m] (Schnee, Flecken, Schatten).
+void weicherFleck(Canvas c, Offset m, double rx, double ry, double winkel, Color f, double alpha) {
+  c.save();
+  c.translate(m.dx, m.dy);
+  c.rotate(winkel);
+  c.scale(1, ry / rx);
+  c.drawCircle(
+    Offset.zero,
+    rx,
+    Paint()..shader = Gradient.radial(Offset.zero, rx, [withAlpha(f, alpha), withAlpha(f, alpha * 0.6), withAlpha(f, 0)], const [0, 0.5, 1]),
+  );
+  c.restore();
+}
+
 /// Zeichenhilfe für Objekte auf einer Kachel.
 ///
 /// Lokale Koordinaten (u, v, z): `u` läuft quer über die Vorderseite (links →

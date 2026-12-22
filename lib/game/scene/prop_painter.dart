@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
 import 'party_props.dart';
@@ -747,29 +748,96 @@ class PropPainter {
     pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -rad * 0.45), width: rad * 1.5, height: rad * 0.7), pen.fill(withAlpha(const Color(0xFFF2F6FA), 0.9)));
   }
 
+  /// Laubballen: unregelmäßiger Umriss aus Blattbüscheln, Licht von links
+  /// oben, darauf einzelne helle und dunkle Blätter.
+  void _laub(IsoPen pen, double u, double v, double z, double r, Color col, Rng rng) {
+    final c = pen.c;
+    final m = pen.p(u, v, z);
+    final rw = r * IsoPen.rx, rh = r * Iso.unitZ * 0.94;
+    final form = Path();
+    const n = 11;
+    final dreh = rng.nextDouble() * math.pi;
+    final ecken = <Offset>[
+      for (var i = 0; i < n; i++)
+        () {
+          final a = dreh + i / n * 2 * math.pi;
+          final k = 0.9 + rng.nextDouble() * 0.16;
+          return m + Offset(math.cos(a) * rw * k, math.sin(a) * rh * k);
+        }(),
+    ];
+    form.moveTo(ecken[0].dx, ecken[0].dy);
+    for (var i = 1; i <= n; i++) {
+      final a = ecken[i - 1], b = ecken[i % n];
+      final aus = Offset.lerp(a, b, 0.5)! - m;
+      final q = m + aus * 1.26;
+      form.quadraticBezierTo(q.dx, q.dy, b.dx, b.dy);
+    }
+    form.close();
+    c.drawPath(form, pen.stroke(withAlpha(shade(col, -0.62), 0.7), 1.1));
+    c.drawPath(
+      form,
+      Paint()
+        ..shader = Gradient.radial(m + Offset(-rw * 0.4, -rh * 0.5), rw * 1.75, [shade(col, 0.26), shade(col, 0.04), shade(col, -0.26), shade(col, -0.5)], const [0, 0.36, 0.68, 1]),
+    );
+    c.save();
+    c.clipPath(form);
+    for (var i = 0; i < 22; i++) {
+      final a = rng.nextDouble() * 2 * math.pi, k = math.sqrt(rng.nextDouble()) * 0.98;
+      final o = m + Offset(math.cos(a) * rw * k, math.sin(a) * rh * k);
+      final licht = (-(o.dx - m.dx) / rw - (o.dy - m.dy) / rh) * 0.5;
+      final hell = licht + (rng.nextDouble() - 0.5) * 0.5 > 0.1;
+      c.save();
+      c.translate(o.dx, o.dy);
+      c.rotate(-0.7 + rng.nextDouble() * 1.4);
+      c.drawOval(Rect.fromCenter(center: Offset.zero, width: 3.4, height: 1.7), Paint()..color = withAlpha(shade(col, hell ? 0.42 : -0.46), hell ? 0.5 : 0.42));
+      c.restore();
+    }
+    c.restore();
+  }
+
   void _bush(IsoPen pen, Color? custom, Rng rng) {
     final leaf = custom ?? mix(const Color(0xFF2F5A2C), pal.fog, 0.1);
     final blobs = [(0.35, 0.4, 0.35, 0.25), (0.66, 0.42, 0.37, 0.24), (0.5, 0.66, 0.3, 0.26), (0.3, 0.66, 0.27, 0.2), (0.72, 0.68, 0.28, 0.2), (0.5, 0.45, 0.55, 0.23)];
     blobs.sort((a, b) => (a.$1 + a.$2 + a.$3 * 0.5).compareTo(b.$1 + b.$2 + b.$3 * 0.5));
     for (final (u, v, z, r) in blobs) {
-      pen.sphere(u, v, z, r, shade(leaf, (rng.nextDouble() - 0.5) * 0.15), squash: 0.85);
+      _laub(pen, u, v, z, r * 0.95, shade(leaf, (rng.nextDouble() - 0.5) * 0.15), rng);
       _snowCap(pen, u, v, z, r);
     }
     if (rng.chance(0.5)) {
       final berry = pen.fill(mix(pal.danger, _white, 0.15));
       for (var i = 0; i < 5; i++) {
-        pen.c.drawCircle(pen.p(0.25 + rng.nextDouble() * 0.5, 0.45 + rng.nextDouble() * 0.35, 0.3 + rng.nextDouble() * 0.3), 1.3, berry);
+        final o = pen.p(0.25 + rng.nextDouble() * 0.5, 0.45 + rng.nextDouble() * 0.35, 0.3 + rng.nextDouble() * 0.3);
+        pen.c.drawCircle(o, 1.3, berry);
+        pen.c.drawCircle(o.translate(-0.4, -0.4), 0.4, pen.fill(withAlpha(_white, 0.6)));
       }
     }
   }
 
   void _tree(IsoPen pen, Color? custom, Rng rng) {
     final leaf = custom ?? mix(const Color(0xFF2A4A26), pal.fog, 0.15);
-    pen.cylinder(0.5, 0.5, 0.09, 0, 1.05, const Color(0xFF4A3424), rTop: 0.06);
+    const rinde = Color(0xFF4A3424);
+    final c = pen.c;
+    // Stamm mit Wurzelanlauf, Borke und zwei Ästen in die Krone.
+    final fuss = pen.p(0.5, 0.5, 0), kopf = pen.p(0.5, 0.5, 1.2);
+    final stamm = Path()
+      ..moveTo(fuss.dx - 6.4, fuss.dy + 1.6)
+      ..quadraticBezierTo(fuss.dx - 2.9, fuss.dy - 5, fuss.dx - 2.6, kopf.dy)
+      ..lineTo(fuss.dx + 2.4, kopf.dy)
+      ..quadraticBezierTo(fuss.dx + 2.9, fuss.dy - 5, fuss.dx + 6.0, fuss.dy + 1.4)
+      ..quadraticBezierTo(fuss.dx, fuss.dy + 3.6, fuss.dx - 6.4, fuss.dy + 1.6)
+      ..close();
+    c.drawPath(stamm, Paint()..shader = Gradient.linear(fuss.translate(-4, 0), fuss.translate(4, 0), [shade(rinde, 0.24), rinde, shade(rinde, -0.5)], const [0, 0.42, 1]));
+    for (var i = 0; i < 4; i++) {
+      final x = fuss.dx - 2 + i * 1.4;
+      c.drawLine(Offset(x, fuss.dy - 1), Offset(x + 0.4, kopf.dy + 6 + i * 3), pen.stroke(withAlpha(shade(rinde, i.isEven ? -0.5 : 0.35), 0.5), 0.5));
+    }
+    for (final s in const [-1.0, 1.0]) {
+      c.drawLine(kopf.translate(0, 9), kopf.translate(s * 9, -7), pen.stroke(shade(rinde, s < 0 ? 0.05 : -0.3), 2.2));
+    }
     final blobs = [(0.5, 0.5, 1.12, 0.42), (0.28, 0.46, 1.34, 0.33), (0.72, 0.44, 1.38, 0.33), (0.46, 0.68, 1.3, 0.34), (0.6, 0.58, 1.62, 0.32), (0.42, 0.4, 1.74, 0.28), (0.52, 0.5, 1.95, 0.22)];
     blobs.sort((a, b) => (a.$1 + a.$2 + a.$3 * 0.6).compareTo(b.$1 + b.$2 + b.$3 * 0.6));
     for (final (u, v, z, r) in blobs) {
-      pen.sphere(u, v, z, r, shade(leaf, (rng.nextDouble() - 0.5) * 0.18), squash: 0.88);
+      _laub(pen, u + (rng.nextDouble() - 0.5) * 0.08, v, z + (rng.nextDouble() - 0.5) * 0.08, r * 0.94, shade(leaf, (rng.nextDouble() - 0.5) * 0.16 + (z - 1.4) * 0.1), rng);
       _snowCap(pen, u, v, z, r);
     }
   }

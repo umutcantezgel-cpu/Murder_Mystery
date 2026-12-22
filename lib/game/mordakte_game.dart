@@ -652,6 +652,7 @@ class MordakteGame extends Game with KeyboardEvents {
       sz.dispose();
     }
     _szenen.clear();
+    _lighting?.dispose();
     _text.dispose();
     target.dispose();
     channelProgress.dispose();
@@ -815,6 +816,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _caseVersion = -1;
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
+    _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _weather = WeatherSystem(ThemeDef.weathers.contains(s.theme.weather) ? s.theme.weather : 'none', _pal);
     _tracks.clear();
@@ -1825,7 +1827,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (umg != null) _renderUmgebung(canvas, scene, umg, cull);
 
     // 6) Wetter (Bildschirm)
-    _weather?.render(canvas, viewSize, t);
+    _weather?.render(canvas, viewSize, t, draussen: _wetterFlaeche(scene));
 
     // 7) Bildschirm-Overlays: Namen, Blasen, Ringe, Ziel
     _renderOverlays(canvas, scene, w, markers);
@@ -1869,6 +1871,30 @@ class MordakteGame extends Game with KeyboardEvents {
     }
   }
 
+  Path? _freiluft;
+  String? _freiluftFuer;
+
+  /// Alles außerhalb der geschlossenen Räume, in Bildschirmkoordinaten: Hier
+  /// fällt Regen oder Schnee auch, solange der Detektiv drinnen steht. `null`,
+  /// wenn das Wetter der Akte nicht vom Himmel fällt.
+  Path? _wetterFlaeche(StaticScene scene) {
+    final wetter = _weather;
+    if (wetter == null || !wetter.faellt || wetter.intensity >= 0.98) return null;
+    final id = scene.scenario.id;
+    if (_freiluft == null || _freiluftFuer != id) {
+      final m = scene.scenario.map;
+      final innen = _umrissAus(m, (x, y) => m.charAt(x, y) != TileChar.void_ && !(m.roomAt(x, y)?.outdoor ?? false));
+      _freiluft = Path.combine(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
+      _freiluftFuer = id;
+    }
+    return _freiluft!.transform(Float64List.fromList([
+      _zoom, 0, 0, 0, //
+      0, _zoom, 0, 0, //
+      0, 0, 1, 0, //
+      size.x / 2 - _cam.dx * _zoom, size.y * _camY - _cam.dy * _zoom, 0, 1,
+    ]));
+  }
+
   /// Silhouette der Karte (Kacheln samt Wandhöhe) in Welt-Bildkoordinaten, zeilenweise.
   Path? _umriss;
   String? _umrissFuer;
@@ -1877,17 +1903,23 @@ class MordakteGame extends Game with KeyboardEvents {
     final id = scene.scenario.id;
     if (_umriss != null && _umrissFuer == id) return _umriss!;
     final m = scene.scenario.map;
+    _umrissFuer = id;
+    return _umriss = _umrissAus(m, (x, y) => m.charAt(x, y) != TileChar.void_);
+  }
+
+  /// Umriss aller Kacheln, für die [gehoert] gilt, samt Wandhöhe.
+  static Path _umrissAus(MapDef m, bool Function(int x, int y) gehoert) {
     final p = Path();
     const hoehe = 1.6;
     for (var y = 0; y < m.height; y++) {
       var x = 0;
       while (x < m.width) {
-        if (m.charAt(x, y) == TileChar.void_) {
+        if (!gehoert(x, y)) {
           x++;
           continue;
         }
         final a = x;
-        while (x < m.width && m.charAt(x, y) != TileChar.void_) {
+        while (x < m.width && gehoert(x, y)) {
           x++;
         }
         // Lauf [a, x) in Zeile y: Boden samt hochgezogenem Rand als Sechseck.
@@ -1899,8 +1931,7 @@ class MordakteGame extends Game with KeyboardEvents {
         p.addPolygon([p1 + hub, p2 + hub, p2, p3, p4, p4 + hub], true);
       }
     }
-    _umrissFuer = id;
-    return _umriss = p;
+    return p;
   }
 
   /// Verlauf außerhalb der Karte: Die Silhouette wird aus einer Ebene mit dem
@@ -2046,8 +2077,8 @@ class MordakteGame extends Game with KeyboardEvents {
     for (final p in l.punkte) {
       final seed = (p.x * 3 + p.y * 7).round();
       final fl = 1 - p.flackern * 0.3 * (0.5 + 0.5 * math.sin(t * 7 + seed) * math.sin(t * 4.1 + seed * 2));
-      lights.add(SceneLight(p.x, p.y, p.radius * fl, strength: 0.85, farbe: p.farbe));
-      glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl));
+      lights.add(SceneLight(p.x, p.y, p.radius, strength: 0.85 * fl, farbe: p.farbe, fest: true));
+      glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl, grundRadius: p.radius * 0.55));
     }
     _lighting!.render(
       canvas,
@@ -2634,7 +2665,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (l == null) continue;
       final seed = p.x * 3 + p.y * 7;
       final fl = 1 - l.flicker * 0.25 * (0.5 + 0.5 * math.sin(t * 9 + seed) * math.sin(t * 5.3 + seed * 2));
-      out.add(GlowLight(p.x + 0.5, p.y + 0.5, l.z, l.radius * fl, l.color, fl));
+      out.add(GlowLight(p.x + 0.5, p.y + 0.5, l.z, l.radius * fl, l.color, fl, grundRadius: l.radius));
     }
     for (final g in scene.kulisse?.lichter ?? const <GlowLight>[]) {
       if (cull.inflate(200).contains(Iso.toScreen(g.x, g.y))) out.add(g);
