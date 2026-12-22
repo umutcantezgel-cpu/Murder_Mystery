@@ -1,6 +1,6 @@
 """Erzählerstimme backen: aus den Erzähltexten der Akten werden Aufnahmen.
 
-    pip install pocket-tts==4.0.1 "tokenizers<0.22" faster-whisper==1.2.1 soundfile
+    pip install pocket-tts==4.0.1 "tokenizers<0.22" faster-whisper==1.2.1 num2words librosa soundfile
     python stimme.py texte    <repo> <arbeit>      Texte sammeln, in Abschnitte teilen
     python stimme.py sprechen <arbeit> [i/n]       Abschnitte sprechen (n Prozesse teilen sich die Arbeit)
     python stimme.py pruefen  <arbeit> [i/n]       zurückschreiben lassen und mit dem Text vergleichen
@@ -26,6 +26,14 @@ STIMME, SPRACHE, RATE = 'javert', 'german', 24000
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
     'Wojtek': 'Woitek', 'Wojteks': 'Woiteks', 'Kaan': 'Kahn', 'Kaans': 'Kahns', 'Tugba': 'Tuhba', 'Tugbas': 'Tuhbas', 'Diyar': 'Dijar', 'Diyars': 'Dijars',
+    'Lejla': 'Leila', 'Tomasz': 'Tomasch', 'Zofia': 'Sofia', 'Clique': 'Klicke', 'Track': 'Träck', 'Trenchcoat': 'Trentschkoht', 'Tattoo': 'Tattu',
+    # Blue Palm, Florida: Die Namen sind amerikanisch.
+    'Viv': 'Wiff', 'Vivs': 'Wiffs', 'Lucky': 'Lacki', 'Luckys': 'Lackis', 'Dale': 'Dejl', 'Dales': 'Dejls', 'Gus': 'Gass', 'Marcy': 'Marsi', 'Dottie': 'Dotti',
+    'Lucero': 'Lussero', 'Blue': 'Bluh', 'Palm': 'Pahm', 'Houston': 'Juhsten', 'Police': 'Polihs', 'Nashville': 'Näschwill', 'Miami': 'Maiämi',
+    'Lounge': 'Laundsch', 'Hotellounge': 'Hotellaundsch', 'Jukebox': 'Dschuhkbox',
+    # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
+    'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
+    'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
 
 
@@ -123,9 +131,14 @@ def sprechen(arbeit, teil='0/1'):
 
 def _glatt(t):
     from num2words import num2words
+    t = re.sub(r'\bDr\.', 'Doktor', t)
     t = re.sub(r'\b1[1-9]\d\d\b', lambda m: num2words(int(m[0]), lang='de', to='year'), t)
     t = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='de'), t.replace('%', ' prozent').replace(' Uhr', ' uhr'))
     return re.sub(r'[^a-zäöü]', '', t.lower().replace('ß', 'ss'))
+
+
+def _verschluckt(s, hoert):
+    return max(difflib.SequenceMatcher(None, _glatt(x)[:4], _glatt(hoert)[:4], autojunk=False).ratio() for x in (s, gesprochen(s))) < 0.6
 
 
 def pruefen(arbeit, teil='0/1', grenze=0.94):
@@ -158,6 +171,9 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
         tempo = len(s) / (len(ton) / RATE)
         if not 8.5 < tempo < 22:
             wert -= 0.1
+        # Ein verschluckter Anfang („Beklagst“ statt „Du klagst“) fällt sofort auf.
+        if _verschluckt(s, hoert):
+            wert -= 0.06
         if wert > e['wert']:
             e.update(bester=e['versuche'], wert=round(wert, 3), hoert=hoert, tempo=round(tempo, 1))
         e['gut'] = e['wert'] >= grenze
