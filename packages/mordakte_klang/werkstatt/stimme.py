@@ -107,7 +107,7 @@ def teile(akte, kennung, text):
     elif m := re.match(r'gespraech\.([^.]+)\.', kennung):
         figur = tuple(BESETZUNG[akte][m[1]])
         # „In meinem Häuschen“, sagt er knapp: Figur, Erzähler, je ohne die Satzzeichen des anderen.
-        folge = [(t.strip(' ,“') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'„([^“]*)“', text))]
+        folge = [(t.strip(' ,“”') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', text))]
     else:
         folge = [(text, erzaehler)]
     return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if len(folge) == 1 or t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
