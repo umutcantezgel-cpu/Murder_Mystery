@@ -31,6 +31,29 @@ class AbendLage {
   int get hashCode => Object.hash(akte, phase, runde, ende, allein);
 }
 
+/// Was sich zwischen zwei Meldungen des Abends ändern kann und dabei klingt.
+@immutable
+class Augenblick {
+  const Augenblick({required this.phase, required this.runde, this.befragung = false, this.dia, this.figur, this.notizen = 0, this.angeklagt = false, this.fund});
+
+  final PartyPhase phase;
+  final int runde;
+
+  /// Der Abend führt Befragungen (Modell befragung).
+  final bool befragung;
+
+  /// Bild der laufenden Diashow, sonst `null`.
+  final int? dia;
+
+  /// Figur, die sich gerade vorstellt.
+  final String? figur;
+
+  /// Zahl der Aussagen im Notizbuch.
+  final int notizen;
+  final bool angeklagt;
+  final Object? fund;
+}
+
 /// Musik, Spannung und Atmosphäre zu einer Lage.
 @immutable
 class Klangbild {
@@ -100,7 +123,6 @@ String? stichFuer(AbendLage? von, AbendLage nach) {
   return switch (nach.phase) {
     PartyPhase.intro => 'stich_auftakt',
     PartyPhase.gespraeche when nach.runde != von.runde => 'stich_runde',
-    PartyPhase.anklage => 'stich_anklage',
     PartyPhase.finale => 'stich_enthuellung',
     PartyPhase.aufloesung when _enden.contains(nach.ende) => nach.ende,
     _ => null,
@@ -133,11 +155,33 @@ class Musikregie {
     _lage = neu;
     final s = stichFuer(vorher, neu);
     _stelle(klangbildFuer(neu));
-    if (s != null) Klang.instanz.stich(s);
+    // Zuerst brennt ein Streichholz, dann beginnt die Geschichte.
+    if (s != null) Klang.instanz.stich(s, nach: s == 'stich_auftakt' ? const Duration(milliseconds: 900) : Duration.zero);
   }
 
-  /// Ein Fund liegt auf dem Tisch.
-  void fund() => Klang.instanz.stich('stich_fund', laut: 0.7, weichen: 0.55);
+  /// Geräusche zu dem, was sich im Abend von [von] nach [nach] getan hat.
+  void augenblick(Augenblick? von, Augenblick nach) {
+    final k = Klang.instanz;
+    if (von == null) {
+      // Ein neuer Abend: Im Büro klingelt das Telefon.
+      if (nach.phase == PartyPhase.rollen) k.spiele('telefon', laut: 0.6, streuung: 0);
+      return;
+    }
+    final neuePhase = von.phase != nach.phase || von.runde != nach.runde;
+    if (neuePhase && nach.phase == PartyPhase.intro) k.spiele('streichholz', laut: 0.8);
+    if (neuePhase && nach.phase == PartyPhase.gespraeche && nach.befragung) k.spiele('klopfen', laut: 0.8, nach: const Duration(milliseconds: 2600));
+    // Die Diashow läuft über einen alten Projektor.
+    if (nach.dia != null && von.dia != nach.dia) k.spiele('dia', laut: 0.6);
+    if (nach.figur != null && von.figur != nach.figur) k.spiele('karte', laut: 0.7);
+    if (nach.notizen > von.notizen) k.spiele('feder', laut: 0.8);
+    if (nach.angeklagt && !von.angeklagt) k.stich('stich_anklage');
+    if (nach.fund != null && !identical(nach.fund, von.fund)) {
+      // Der Fund wird fotografiert, dann leuchtet das Motiv auf.
+      k.spiele('foto', laut: 0.7);
+      k.stich('stich_fund', laut: 0.7, weichen: 0.55, nach: const Duration(milliseconds: 350));
+    }
+    if (nach.fund == null && von.fund != null) k.spiele('feder', laut: 0.7);
+  }
 
   /// Dieses Gerät ist Gast eines Online-Abends. Es schweigt, auch danach auf
   /// der Belohnungsseite, bis es selbst einen Abend führt oder neu startet:
@@ -192,12 +236,11 @@ class AbendMusik extends StatefulWidget {
 }
 
 class _AbendMusikState extends State<AbendMusik> {
-  Object? _fund;
+  Augenblick? _vorher;
 
   @override
   void initState() {
     super.initState();
-    _fund = widget.sitzung.letzterFund;
     widget.sitzung.addListener(_folge);
     _folge();
   }
@@ -207,7 +250,7 @@ class _AbendMusikState extends State<AbendMusik> {
     super.didUpdateWidget(alt);
     if (identical(alt.sitzung, widget.sitzung)) return;
     alt.sitzung.removeListener(_folge);
-    _fund = widget.sitzung.letzterFund;
+    _vorher = null;
     widget.sitzung.addListener(_folge);
     _folge();
   }
@@ -223,9 +266,18 @@ class _AbendMusikState extends State<AbendMusik> {
     final s = widget.sitzung;
     final offen = s.phase.index >= PartyPhase.aufloesung.index;
     Musikregie.instanz.lage(this, AbendLage(akte: s.daten.fall, phase: s.phase, runde: s.runde, ende: offen ? s.spiel.ende.id : null, allein: s.solo));
-    final f = s.letzterFund;
-    if (f != null && !identical(f, _fund)) Musikregie.instanz.fund();
-    _fund = f;
+    final jetzt = Augenblick(
+      phase: s.phase,
+      runde: s.runde,
+      befragung: s.befragungsmodell,
+      dia: s.phase == PartyPhase.intro && s.einstimmung == null && s.rundgang == null && s.diashow != null ? s.dia : null,
+      figur: s.einstimmung?.figur,
+      notizen: s.befragungsNotizen.length,
+      angeklagt: s.angeklagt != null,
+      fund: s.letzterFund,
+    );
+    Musikregie.instanz.augenblick(_vorher, jetzt);
+    _vorher = jetzt;
   }
 
   @override

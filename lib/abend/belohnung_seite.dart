@@ -157,8 +157,16 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
             neu: b.neu.toSet(),
             figuren: _figuren,
             aufgedeckt: _aufgedeckt,
-            onUmgedreht: (i, vorn) => setState(() => vorn ? _aufgedeckt.add(i) : _aufgedeckt.remove(i)),
-            onAlle: () => setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i])),
+            onUmgedreht: (i, vorn) {
+              Klang.instanz.spiele('karte');
+              setState(() => vorn ? _aufgedeckt.add(i) : _aufgedeckt.remove(i));
+            },
+            onAlle: () {
+              for (var i = _aufgedeckt.length; i < defs.length; i++) {
+                Klang.instanz.spiele('karte', laut: 0.8, nach: Duration(milliseconds: 90 * (i - _aufgedeckt.length)));
+              }
+              setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i]));
+            },
           ),
         const SizedBox(height: MMass.s32),
         _Erfahrung(belohnung: b),

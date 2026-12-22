@@ -36,13 +36,13 @@ class Klang {
   final ValueNotifier<bool> an = ValueNotifier(true);
   double effekte = 0.8;
   double atmosphaere = 0.5;
-  double musik = 0.55;
+  double musik = 0.7;
 
   /// Klänge und Atmosphäre als Paar, für Regler in der Oberfläche.
   final ValueNotifier<(double, double)> lautstaerke = ValueNotifier((0.8, 0.5));
 
   /// Lautstärke der Musik, für den Regler in der Oberfläche.
-  final ValueNotifier<double> musikLautstaerke = ValueNotifier(0.55);
+  final ValueNotifier<double> musikLautstaerke = ValueNotifier(0.7);
 
   bool _gestartet = false;
   bool _bereit = false;
@@ -177,9 +177,13 @@ class Klang {
 
   /// Spielt einen kurzen Klang. Gibt es mehrere Fassungen, wechselt er
   /// zwischen ihnen und nimmt nie zweimal dieselbe; [streuung] verändert die
-  /// Tonhöhe leicht, damit Wiederholungen lebendig klingen.
-  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1}) {
+  /// Tonhöhe leicht, damit Wiederholungen lebendig klingen. [nach] wartet.
+  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, Duration nach = Duration.zero}) {
     if (!_bereit || !an.value || _verborgen) return;
+    if (nach > Duration.zero) {
+      Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe));
+      return;
+    }
     final fassungen = _geraeusche[name];
     if (fassungen == null || fassungen.isEmpty) return;
     var n = _zufall.nextInt(fassungen.length);
@@ -343,9 +347,13 @@ class Klang {
   Timer? _stichEnde;
 
   /// Kurzer musikalischer Einsatz (`stich_fund`, `ende_meister` …) in der
-  /// [tonart] der Musik, die zurückweicht und danach wiederkommt.
-  void stich(String name, {double laut = 1, double weichen = 0.25}) {
+  /// [tonart] der Musik, die zurückweicht und danach wiederkommt. [nach] wartet.
+  void stich(String name, {double laut = 1, double weichen = 0.25, Duration nach = Duration.zero}) {
     if (!_bereit || !an.value || _verborgen || musik <= 0) return;
+    if (nach > Duration.zero) {
+      Timer(nach, () => stich(name, laut: laut, weichen: weichen));
+      return;
+    }
     if (protokoll) debugPrint('KLANG stich=$name');
     unawaited(_hole(name).then((q) {
       if (q == null || !an.value) return;

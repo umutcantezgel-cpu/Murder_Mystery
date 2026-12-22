@@ -42,7 +42,6 @@ void main() {
       for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys]) 'musik/$n.ogg',
       for (final n in musikKatalog.keys) 'musik/musik_$n.ogg',
       for (final n in musikMitSpannung) 'musik/musik_${n}_spannung.ogg',
-      'HERKUNFT.md',
     };
     expect(da, soll);
   });

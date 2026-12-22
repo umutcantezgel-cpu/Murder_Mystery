@@ -38,6 +38,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'streichholz': (_streichholz, -20),
   'telefon': (_telefon, -17),
   'foto': (_foto, -20),
+  'dia': (_dia, -21),
   'erfolg': (_erfolg, -14.5),
   'pech': (_pech, -14.5),
 };
@@ -73,6 +74,8 @@ void _korn(Float64List p, KlangZufall z, double ab, double a, double fMin, doubl
 
 /// Mono-Puffer in den Raum stellen: [hall] Anteil, Spitze [ziel].
 Bus _raum(Float64List p, {Raum Function()? raum, double hall = 0.12, double nach = 0.25, double ziel = 0.8, double lage = 0}) {
+  // Einseitige Stöße heben den Mittelwert an: Gleichanteil entfernen.
+  Filter.hoch(35).lauf(p);
   final q = Probe.mono(p);
   kanten(q, ein: 0.0006, aus: 0.012);
   final b = Bus(p.length + (raum == null ? 0 : _n(nach)), ring: false)..mische(q, 0, lage: lage);
@@ -385,9 +388,17 @@ Bus _donnerschlag(int v) {
         t += 0.015 + 0.09 * z.naechste();
       }
     }
-    b.mische(p, 0, g: v == 1 ? 0.7 : 0.55);
+    b.mische(p, 0, g: v == 1 ? 1.3 : 0.8);
   }
-  b.mische(donnerGrollen(z, dauer - 0.1, fern: [0.7, 1.0, 1.9][v - 1]), _n(v == 1 ? 0.08 : 0), g: v == 3 ? 1.3 : 1);
+  if (v == 1) {
+    // Unter dem Reißen gleich der tiefe Druck.
+    final druck = Probe.neu(3);
+    for (final x in [druck.l, druck.r]) {
+      _stoss(x, z, 0.03, 5, 0.34, [Filter.tief(210), Filter.tief(420), Filter.hoch(32)], an: 0.05, rosa: true);
+    }
+    b.mische(druck, 0);
+  }
+  b.mische(donnerGrollen(z, dauer - 0.1, fern: [0.7, 1.0, 1.9][v - 1]), 0, g: [0.5, 0.9, 1.3][v - 1]);
   b.addiere(Raum.neu(2.6, vor: 0.05, dumpf: 0.8, samen: 913).hall(b), 0.25);
   return _fertig(b, 0.85, aus: 1.6);
 }
@@ -478,6 +489,35 @@ Bus _foto(int v) {
   _koerper(p, z, 0.085, 0.35, blech, streu: 0.05);
   _koerper(p, z, 0.085, 0.3, const [(170, 1, 0.05), (340, 0.6, 0.04)]);
   return _raum(p, raum: Raum.zimmer, hall: 0.14, nach: 0.3, ziel: 0.7);
+}
+
+/// Diaprojektor: Der Schieber zieht das Bild aus dem Magazin, das nächste
+/// fällt in den Schacht; dazu das Gebläse.
+Bus _dia(int v) {
+  final z = KlangZufall(3800 + v);
+  final p = Float64List(_n(1.0));
+  const blech = [(540.0, 0.6, 0.05), (1130.0, 0.5, 0.045), (1870.0, 0.4, 0.035), (3050.0, 0.25, 0.025)];
+  const gehaeuse = [(128.0, 1.0, 0.08), (246.0, 0.7, 0.06), (390.0, 0.4, 0.045)];
+  void klack(double t, double a) {
+    _stoss(p, z, t, a * 0.7, 0.002, [Filter.hoch(500), Filter.tief(7000)]);
+    _koerper(p, z, t, a * 0.35, blech, streu: 0.06);
+    _koerper(p, z, t, a * 0.5, gehaeuse, streu: 0.03);
+  }
+
+  klack(0.004, 0.6);
+  // Der Schieber gleitet hinaus und zurück.
+  _angel(p, z, 0.03, 0.13, 0.05, 90, 210, const [(820, 1, 0.012), (1740, 0.7, 0.01)]);
+  _stoss(p, z, 0.03, 0.12, 0.05, [Filter.band(2300, q: 0.8)], an: 0.04);
+  klack(0.2 + 0.015 * z.naechste(), 0.55);
+  _stoss(p, z, 0.23, 0.1, 0.05, [Filter.band(1900, q: 0.8)], an: 0.04);
+  klack(0.375 + 0.02 * z.naechste(), 1);
+  klack(0.395 + 0.02 * z.naechste(), 0.35);
+  final wind = Filter.band(420, q: 0.6), rosa = RosaRauschen(z);
+  for (var i = 0; i < p.length; i++) {
+    final x = i / p.length;
+    p[i] += wind.schritt(rosa.schritt()) * 0.09 * weich(x / 0.15) * weich((1 - x) / 0.5);
+  }
+  return _raum(p, raum: Raum.zimmer, hall: 0.12, nach: 0.25, ziel: 0.7);
 }
 
 // --- Würfelproben -------------------------------------------------------------------------

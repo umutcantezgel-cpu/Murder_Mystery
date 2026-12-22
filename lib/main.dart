@@ -100,6 +100,8 @@ String _devEntry(AppState app) {
   final xp = int.tryParse(q['xp'] ?? '');
   if (xp != null) app.meta.debugSetXp(xp);
 
+  // `&klang=1` meldet Musik, Atmosphäre und Einsätze auf der Konsole.
+  if (q['klang'] == '1') Klang.protokoll = true;
   // Partymodus: `?party=schlosskeller` (Parameter siehe lib/party/skript.dart),
   // `&semantik=1` schaltet die Bedienhilfen ein (Klicks in E2E-Läufen).
   if (q['semantik'] == '1') WidgetsBinding.instance.ensureSemantics();
