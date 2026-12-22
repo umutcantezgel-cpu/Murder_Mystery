@@ -8,13 +8,13 @@ import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
-import '../../geraet/wach_bleiben.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
 import '../../party/einfluss_sicht.dart' show AufloesungSicht;
 import '../../stil/mappe/online_bausteine.dart' show mOnlineStempelGruen;
 import '../../stil/stil.dart';
+import '../../geraet/wach_bleiben.dart';
 import '../abend_halter.dart';
 import '../rollen_uebersicht.dart';
 import 'ansicht.dart';

@@ -3291,6 +3291,18 @@ abstract class L {
   /// **'Beitreten'**
   String get detektei_beitreten;
 
+  /// Titel der Seite mit Datenschutz, Impressum und Lizenzen; auch der Knopf dorthin im Profil
+  ///
+  /// In de, this message translates to:
+  /// **'Datenschutz und Impressum'**
+  String get recht_titel;
+
+  /// Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen
+  ///
+  /// In de, this message translates to:
+  /// **'Lizenzen'**
+  String get recht_lizenzen;
+
   /// No description provided for @detektei_beitreten_hinweis.
   ///
   /// In de, this message translates to:
@@ -8408,18 +8420,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Streifzug des Detektivs'**
   String get streifzug_zuschauer_titel;
-
-  /// Titel der Seite mit Datenschutz, Impressum und Lizenzen; auch der Knopf dorthin im Profil
-  ///
-  /// In de, this message translates to:
-  /// **'Datenschutz und Impressum'**
-  String get recht_titel;
-
-  /// Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen
-  ///
-  /// In de, this message translates to:
-  /// **'Lizenzen'**
-  String get recht_lizenzen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

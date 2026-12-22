@@ -172,8 +172,9 @@ async function setzen() {
   await seite.setViewportSize({ width: 2000, height: 860 });
   for (const [ordner] of Object.entries(sprachen)) {
     const reihe = async (f, hoehe) => (await Promise.all(motive.map(async (m, i) => `<img src="${await datei(path.join(ausgabe, f.ziel(ordner, i + 1, m.id)), 'image/jpeg')}" style="height: ${hoehe}px">`))).join('');
-    await seite.setContent(`<style>body { margin: 10px; background: #555; } div { display: flex; gap: 10px; margin-bottom: 10px; }</style><div>${await reihe(formate[0], 520)}</div><div>${await reihe(formate[1], 310)}</div>`);
-    await seite.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
+    await seite.setContent(`<style>body { margin: 10px; background: #555; } div { display: flex; gap: 10px; margin-bottom: 10px; }</style><div>${await reihe(formate[2], 425)}</div><div>${await reihe(formate[3], 380)}</div>`);
+    // Nacheinander und mit den kleineren Größen: Alle großen Bilder auf einmal sprengen kleine Rechner.
+    await seite.evaluate(async () => { for (const i of document.images) await i.decode(); });
     await seite.screenshot({ path: path.join(ausgabe, `uebersicht-${ordner}.jpg`), type: 'jpeg', quality: 88 });
   }
 }

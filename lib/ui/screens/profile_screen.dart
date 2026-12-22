@@ -96,7 +96,7 @@ class ProfileScreen extends StatelessWidget {
             _Erfolge(meta: meta),
             const SizedBox(height: MMass.s32),
             const _Tonregler(),
-            const SizedBox(height: MMass.s20),
+            const SizedBox(height: MMass.s16),
             MKnopf(text: l.recht_titel, art: MKnopfArt.zweit, icon: Icons.gavel_rounded, breit: true, onPressed: () => RechtSeite.oeffnen(context)),
             const SizedBox(height: MMass.s16),
           ],

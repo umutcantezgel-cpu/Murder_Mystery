@@ -1880,6 +1880,12 @@ class LDe extends L {
   String get detektei_beitreten => 'Beitreten';
 
   @override
+  String get recht_titel => 'Datenschutz und Impressum';
+
+  @override
+  String get recht_lizenzen => 'Lizenzen';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Mit Raumcode oder QR-Code einem Abend beitreten.';
 
@@ -4883,10 +4889,4 @@ class LDe extends L {
 
   @override
   String get streifzug_zuschauer_titel => 'Streifzug des Detektivs';
-
-  @override
-  String get recht_titel => 'Datenschutz und Impressum';
-
-  @override
-  String get recht_lizenzen => 'Lizenzen';
 }

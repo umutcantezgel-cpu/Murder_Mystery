@@ -41,12 +41,12 @@ flutter:
   assets:
     - assets/fonts/lizenzen/
     - assets/klang/
-    - assets/recht/
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json
     - content/party/basis-ui/texte/
     - content/karten/
+    - assets/recht/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/
