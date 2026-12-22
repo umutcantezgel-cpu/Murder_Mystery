@@ -78,7 +78,10 @@ class _FokusRahmenState extends State<FokusRahmen> {
   Rect? _messen() {
     if (!FokusRahmen._an.value) return null;
     final knoten = FocusManager.instance.primaryFocus;
-    final feld = knoten?.context?.findRenderObject();
+    // Der Knopf kann schon weg sein, während sein Fokus noch gilt (Fenster zu, Karte gewechselt).
+    final ort = knoten?.context;
+    if (ort == null || !ort.mounted) return null;
+    final feld = ort.findRenderObject();
     final eigen = _flaeche.currentContext?.findRenderObject();
     if (knoten == null || knoten is FocusScopeNode || feld is! RenderBox || eigen is! RenderBox || !feld.attached || !feld.hasSize) return null;
     final r = MatrixUtils.transformRect(feld.getTransformTo(eigen), Offset.zero & feld.size);

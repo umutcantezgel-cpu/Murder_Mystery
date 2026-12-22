@@ -241,19 +241,21 @@ class _Bildschirm extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: MMass.s12),
-              Text(l.rechner_tasten, style: MPapierSchrift.zwischentitel),
-              const SizedBox(height: MMass.s8),
-              for (final (taste, pad, wirkung) in tasten)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste, pad: pad))),
-                      Expanded(child: Text(wirkung, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise))),
-                    ],
+              if (Eingabe.tastatur) ...[
+                const SizedBox(height: MMass.s12),
+                Text(l.rechner_tasten, style: MPapierSchrift.zwischentitel),
+                const SizedBox(height: MMass.s8),
+                for (final (taste, pad, wirkung) in tasten)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste, pad: pad))),
+                        Expanded(child: Text(wirkung, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise))),
+                      ],
+                    ),
                   ),
-                ),
+              ],
             ],
           );
         },

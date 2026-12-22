@@ -6,6 +6,7 @@ Der Weg vom Konto bis zur Veröffentlichung. Alles, was ohne Konto geht, liegt f
 |---|---|
 | Bilder für Shop und Bibliothek | `steam/bilder/` (neu zeichnen: `tool/steam/bilder.mjs`) |
 | Screenshots, 1920 × 1080 | `node tool/steam/screenshots.mjs` nach einem Web-Build |
+| Trailer, 1920 × 1080, 59 Sekunden | `node tool/steam/trailer/bauen.mjs`, Ergebnis in `build/trailer/` |
 | Texte für die Shopseite, Deutsch und Englisch | `steam/texte/` |
 | Antworten für Inhaltsumfrage, KI-Angabe und Alter | `steam/inhaltsumfrage.md` |
 | Builds für Windows, Linux/Steam Deck und macOS | Lauf „PC-Builds (Steam)“ in GitHub Actions |
@@ -48,6 +49,12 @@ Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, �
 | Library Hero | `library_hero_3840x1240.png` |
 | Library Logo | `library_logo_1280x720.png` |
 | Community Icon | `community_icon_184.jpg` |
+
+**Trailer:** Ohne mindestens einen Trailer lässt Steam die Veröffentlichung nicht zu. Verlangt sind 1920 × 1080, 30 oder
+60 Bilder je Sekunde, H.264 mit AAC und mindestens 5.000 Kbit/s. `bauen.mjs` spielt elf Szenen im echten Spiel nach, Bild
+für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten stehen in `tool/steam/trailer/szenen.dart`;
+`node tool/steam/trailer/bauen.mjs anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Der Täter darf nie zu
+sehen sein.
 
 **Systemanforderungen**
 
@@ -106,4 +113,4 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 - [ ] Online-Abend zwischen zwei Rechnern. Der kostenlose Supabase-Dienst pausiert nach etwa einer Woche ohne Nutzung;
       für den Start auf einen Bezahltarif wechseln
 - [ ] `texte/` und `inhaltsumfrage.md` gelesen und bestätigt
-- [ ] Bilder und Screenshots hochgeladen, Shopseite seit zwei Wochen öffentlich
+- [ ] Bilder, Screenshots und Trailer hochgeladen, Shopseite seit zwei Wochen öffentlich

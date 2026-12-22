@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../stil/eingabe.dart';
 import 'steuergeraet.dart';
 
 /// Die App als Programm am Rechner (Windows, Linux, macOS, Steam Deck):
@@ -25,12 +26,7 @@ class Rechner {
   static const groessen = [0.85, 1.0, 1.15, 1.3];
 
   /// Läuft die App als Programm am Rechner? In Widget-Tests nie (dort gilt Android).
-  static bool get aktiv =>
-      !kIsWeb &&
-      switch (defaultTargetPlatform) {
-        TargetPlatform.windows || TargetPlatform.linux || TargetPlatform.macOS => true,
-        _ => false,
-      };
+  static bool get aktiv => !kIsWeb && Eingabe.tastatur;
 
   /// Große Fenster vergrößern die Oberfläche: am Rechner und im Browser. Handy und
   /// Tablet behalten die Größe des Systems.

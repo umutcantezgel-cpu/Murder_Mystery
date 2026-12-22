@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
+import '../stil/eingabe.dart';
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
 import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
@@ -213,7 +214,8 @@ class _GameViewState extends State<GameView> {
   Widget build(BuildContext context) {
     final pad = MediaQuery.paddingOf(context);
     // Am PC führen Maus und Tasten: Der Joystick ruht unsichtbar, der Knopf nennt seine Taste.
-    final breit = MRahmen.doppelseite(context);
+    // Ein Tablet quer ist ebenso breit, braucht aber den Joystick.
+    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
@@ -242,7 +244,7 @@ class _GameViewState extends State<GameView> {
               },
               onPointerSignal: _onSignal,
               child: CustomPaint(
-                painter: JoystickPainter(_joy, rest, _game.palette.accent, ruhend: !breit),
+                painter: JoystickPainter(_joy, rest, _game.palette.accent, ruhend: !amPc),
                 size: size,
               ),
             ),
@@ -254,7 +256,7 @@ class _GameViewState extends State<GameView> {
                 height: _buttonSize,
                 child: ActionButton(game: _game, size: _buttonSize),
               ),
-            if (widget.steuerung && breit)
+            if (widget.steuerung && amPc)
               Positioned(
                 right: _buttonMargin + pad.right + _buttonSize + 6,
                 bottom: _buttonMargin + pad.bottom + _buttonSize / 2 - 12,
