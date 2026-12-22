@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/bildschirme/gespraech_szene.dart';
 import 'package:mordakte/party/bildschirme/solo_gespraeche.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/stimme.dart';
@@ -79,6 +81,38 @@ void main() {
     expect(drei.id, isNot(zwei.id));
     expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
     expect(ablauf, hasLength(6));
+    await t.pumpWidget(const SizedBox());
+    s.dispose();
+  });
+
+  testWidgets('Gespräch auf der Karte: Jede Antwort bringt die nächste Szene zu Gehör', (t) async {
+    final ablauf = <String>[];
+    Stimme.testStimme = () => _Stimme(ablauf);
+    addTearDown(() => Stimme.testStimme = null);
+    addTearDown(() => Aufnahmen.instanz.verzeichnis = const {});
+    final s = PartySitzung(akteDaten('ravensmoor'), wuerfel: const FesterWuerfel.neutral());
+    s.einrichten(rollen: 4, detektiv: 'w', code: FallCode.fuerPfad('butler', s.kanon.pfade).code);
+    spieleBis(s, PartyPhase.entscheidungen, runde: 1);
+    s
+      ..stimmeAn = true
+      ..randgespraechBeginnen('gaertner');
+    final g = s.gespraech!.gespraech;
+    Aufnahmen.instanz.verzeichnis = {
+      'ravensmoor': {for (final k in g.knoten.entries) 'gespraech.gaertner.${g.id}.${k.key}': Aufnahmen.pruefsumme(k.value.text)},
+    };
+    await t.pumpWidget(MaterialApp(
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
+      locale: const Locale('de'),
+      home: Scaffold(body: SingleChildScrollView(child: ListenableBuilder(listenable: s, builder: (_, _) => GespraechsSzene(sitzung: s)))),
+    ));
+    await t.pump();
+    final erste = s.gespraech!.kennung;
+    expect(erste, 'gespraech.gaertner.${g.id}.${g.start}');
+    s.randgespraechWaehlen(s.gespraech!.wahlen.first);
+    await t.pump();
+    await t.pump();
+    expect(ablauf, ['ravensmoor/$erste', 'still', 'ravensmoor/${s.gespraech!.kennung}']);
     await t.pumpWidget(const SizedBox());
     s.dispose();
   });

@@ -15,7 +15,9 @@ content/sprachen/en/ und packt nach assets/klang/stimme/en/. Jede Sprache
 braucht ein eigenes Arbeitsverzeichnis.
 
 Die Aussagen der Figuren im Solo-Spiel (texte/gespraeche-*.json) sprechen die
-Stimmen aus besetzung.json: je Rolle eine Stimme und Halbtöne dazu.
+Stimmen aus besetzung.json: je Rolle eine Stimme und Halbtöne dazu. In den
+Gesprächen auf der Karte (content/erzaehlung) liest der Erzähler, was zwischen
+den Anführungszeichen steht, und die Figur spricht, was darin steht.
 
 Stimmen und Lizenzen stehen in ../HERKUNFT.md.
 """
@@ -97,10 +99,18 @@ def pruefsumme(text):
     return h
 
 
-def rolle(akte, kennung):
-    """Wer spricht: (Stimme, Halbtöne) der Figur, sonst der Erzähler."""
-    m = re.fullmatch(r'g_(.+)_\d+_\d+', kennung)
-    return tuple(BESETZUNG[akte][m[1]]) if m else (STIMME, 0)
+def teile(akte, kennung, text):
+    """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
+    erzaehler = (STIMME, 0)
+    if m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
+        folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
+    elif m := re.match(r'gespraech\.([^.]+)\.', kennung):
+        figur = tuple(BESETZUNG[akte][m[1]])
+        # „In meinem Häuschen“, sagt er knapp: Figur, Erzähler, je ohne die Satzzeichen des anderen.
+        folge = [(t.strip(' ,“') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'„([^“]*)“', text))]
+    else:
+        folge = [(text, erzaehler)]
+    return [(s, *wer) for t, wer in folge if re.search(r'\w', t) for s in abschnitte(t if t[-1] in '.!?…' else t.rstrip(',;:') + '.')]
 
 
 def kennzahl(s, stimme=None):
@@ -117,7 +127,7 @@ def liste(arbeit):
 
 
 def _liste(arbeit):
-    return {kennzahl(s, v): (s, v) for akte, texte in lade(arbeit).items() for k, t in texte.items() for v in [rolle(akte, k)[0]] for s in abschnitte(t)}
+    return {kennzahl(s, v): (s, v) for akte, texte in lade(arbeit).items() for k, t in texte.items() for s, v, _ in teile(akte, k, t)}
 
 
 def stand(arbeit):
@@ -138,7 +148,12 @@ def texte(repo, arbeit):
                 t[e['id']] = e['text']
         for f in sorted(index.glob('gespraeche-*.json')) if index.parent.name in BESETZUNG else ():
             for e in json.loads(f.read_text())['eintraege']:
-                t[e['id']] = e['text']
+                if e.get('text'):
+                    t[e['id']] = e['text']
+        welt = repo / f'content/erzaehlung/{index.parent.name}/gespraeche.json'
+        for g in json.loads(welt.read_text())['gespraeche'] if welt.exists() else ():
+            for knoten, k in g['knoten'].items():
+                t[f"gespraech.{g['figur']}.{g['id']}.{knoten}"] = k['text']
         if KURZ != 'de':
             tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
             neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
@@ -220,7 +235,7 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
             neuer = difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(text), autojunk=False).ratio()
             if neuer > wert:
                 wert, hoert = neuer, text
-            if wert >= 0.97:
+            if wert >= 0.955:
                 break
         # Zu lang heißt: Die Stimme hat gestockt oder etwas dazuerfunden.
         tempo = len(s) / (len(ton) / RATE)
@@ -255,34 +270,44 @@ def packen(repo, arbeit):
         (ziel / akte).mkdir(parents=True, exist_ok=True)
         index, dauer = {}, 0.0
         for kennung, text in t.items():
-            stimme, halbtoene = rolle(fall, kennung)
-            ton = [np.zeros(int(0.12 * RATE))]
-            for s in abschnitte(text):
-                e = fertig.get(kennzahl(s, stimme), {})
+            ton, zuvor = [np.zeros(int(0.12 * RATE))], None
+            for s, stimme, halbtoene in teile(fall, kennung, text):
+                k = kennzahl(s, stimme)
+                e = fertig.get(k, {})
                 if e.get('bester') is None or e['wert'] < 0.85:
                     ton = None
                     break
-                x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s, stimme)}_{e["bester"]}.wav')
+                x, _ = sf.read(arbeit / 'roh' / f'{k}_{e["bester"]}.wav')
                 laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
                 x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
                 x[:240] *= np.linspace(0, 1, 240)
                 x[-1200:] *= np.linspace(1, 0, 1200)
-                ton += [x, np.zeros(int(0.42 * RATE))]
+                # Alle Stimmen gleich laut, gemessen nur dort, wo gesprochen wird.
+                huelle = np.sqrt(np.mean(x[:len(x) // 600 * 600].reshape(-1, 600) ** 2, 1))
+                x *= 0.1 / np.sqrt(np.mean(huelle[huelle > 0.1 * huelle.max()] ** 2))
+                if stimme == STIMME:
+                    # Trittschall weg, etwas Wärme und Klarheit.
+                    kette = 'highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5'
+                else:
+                    # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
+                    kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
+                    if halbtoene:
+                        kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted,' + kette
+                x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', kette, '-f', 'f32le', '-ar', str(RATE), '-'],
+                                                 input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4')
+                if zuvor:
+                    ton.append(np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
+                ton.append(x)
+                zuvor = stimme
             if ton is None:
                 print('ohne Aufnahme:', akte, kennung)
                 continue
+            ton.append(np.zeros(int(0.42 * RATE)))
             datei = kennung.replace('.', '-')
-            wav = arbeit / 'packen.wav'
+            wav = arbeit / f'packen_{fall}.wav'
             sf.write(wav, np.concatenate(ton), RATE)
-            # Trittschall weg, etwas Wärme und Klarheit, sanft verdichtet, gleiche Lautheit. Opus braucht
-            # für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
-            kette = ('highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5,'
-                     'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9')
-            if stimme != STIMME:
-                # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
-                hoehe = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted,' if halbtoene else ''
-                kette = hoehe + ('highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05,'
-                                 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9')
+            # Sanft verdichtet, gleiche Lautheit. Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
+            kette = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9'
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', kette, '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1',
                             '-c:a', 'libopus', '-b:a', '20k', '-application', 'voip', ziel / akte / f'{datei}.ogg'], check=True)
             index[kennung] = pruefsumme(text)

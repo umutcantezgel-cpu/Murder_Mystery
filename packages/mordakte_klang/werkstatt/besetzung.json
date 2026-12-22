@@ -1,4 +1,7 @@
 {
+ "schlosskeller": {
+  "enes": ["george", 1], "meryem": ["fantine", 0], "murat": ["paul", 1], "serkan": ["michael", 1]
+ },
  "gewoelbe": {
   "adnan": ["george", 0], "rojda": ["eve", 0], "merle": ["anna", 0], "jonas": ["paul", 0],
   "paulina": ["mary", 0], "diyar": ["michael", 0], "emre": ["george", 2], "lejla": ["fantine", 0],
