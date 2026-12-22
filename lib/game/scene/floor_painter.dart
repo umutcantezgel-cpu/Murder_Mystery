@@ -22,7 +22,10 @@ class FloorGroup {
 class FloorPainter {
   final ScenePalette pal;
 
-  FloorPainter(this.pal);
+  /// Kulisse der Akte (`theme.backdrop`): Im Motel ist Steinboden Terrazzo.
+  final String kulisse;
+
+  FloorPainter(this.pal, {this.kulisse = ''});
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -40,6 +43,8 @@ class FloorPainter {
         return (mix(p.text, p.floor, 0.38), mix(p.floorAlt, _black, 0.45));
       case 'tiles':
         return (mix(const Color(0xFFB9B4A8), p.floor, 0.22), mix(const Color(0xFF6F6A61), p.floorAlt, 0.2));
+      case 'stone' when kulisse == 'motel':
+        return (mix(const Color(0xFFB8ACA2), p.floor, 0.14), mix(const Color(0xFF7D6F70), p.floorAlt, 0.2));
       case 'stone':
         return (mix(const Color(0xFF6A665F), p.floor, 0.2), mix(const Color(0xFF3E3A36), p.floorAlt, 0.2));
       case 'metal':
@@ -86,6 +91,8 @@ class FloorPainter {
         _checker(c, g, base, alt, rng);
       case 'tiles':
         _tiles(c, g, base, alt, rng);
+      case 'stone' when kulisse == 'motel':
+        _terrazzo(c, g, base, alt, rng);
       case 'stone':
         _stone(c, g, base, alt, rng);
       case 'metal':
@@ -391,6 +398,35 @@ class FloorPainter {
       }
     }
     _sheen(c, g, 0.03);
+  }
+
+  /// Geschliffener Terrazzo mit bunten Splittern und Messingfugen.
+  void _terrazzo(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
+    final splitter = [shade(base, 0.32), shade(alt, -0.25), mix(base, pal.accent, 0.4), mix(base, pal.trim, 0.34), shade(alt, 0.1)];
+    final fill = Paint();
+    final fuge = Paint()
+      ..color = withAlpha(mix(const Color(0xFFC9A25A), alt, 0.25), 0.75)
+      ..strokeWidth = 0.022;
+    for (final t in g.tiles) {
+      final o = Offset(t.x.toDouble(), t.y.toDouble());
+      // Platten aus zwei mal zwei Kacheln, leicht verschieden getönt.
+      final hell = (t.x ~/ 2 + t.y ~/ 2).isEven;
+      c.drawRect(o & const Size(1, 1), fill..color = hell ? shade(base, 0.05) : shade(base, -0.05));
+      for (var i = 0; i < 46; i++) {
+        final m = o + Offset(rng.nextDouble(), rng.nextDouble());
+        final r = 0.008 + rng.nextDouble() * rng.nextDouble() * 0.034;
+        final w = rng.nextDouble() * math.pi;
+        final stein = Path();
+        for (var e = 0; e < 4; e++) {
+          final q = m + Offset(math.cos(w + e * 1.57), math.sin(w + e * 1.57)) * (r * (0.7 + rng.nextDouble() * 0.6));
+          e == 0 ? stein.moveTo(q.dx, q.dy) : stein.lineTo(q.dx, q.dy);
+        }
+        c.drawPath(stein..close(), fill..color = withAlpha(splitter[rng.nextInt(splitter.length)], 0.72));
+      }
+      if (t.x.isEven) c.drawLine(o, o + const Offset(0, 1), fuge);
+      if (t.y.isEven) c.drawLine(o, o + const Offset(1, 0), fuge);
+    }
+    _sheen(c, g, 0.09);
   }
 
   void _metal(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {

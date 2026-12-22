@@ -436,7 +436,7 @@ class StaticScene {
         g.tiles.add(Pt(x, y));
       }
     }
-    final painter = FloorPainter(pal);
+    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
     for (final g in groups.values) {
       var l = double.infinity, t = double.infinity, r = -double.infinity, b = -double.infinity;

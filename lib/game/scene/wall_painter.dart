@@ -25,8 +25,8 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (r.floor == 'metal') return WandStil.metall;
   if (kulisse == 'gleis') return WandStil.wagen;
   if (r.floor == 'tiles' || r.floor == 'linoleum') return WandStil.kacheln;
-  if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || r.floor == 'stone') return WandStil.stein;
   if (kulisse == 'motel') return WandStil.neon;
+  if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || r.floor == 'stone') return WandStil.stein;
   return WandStil.tapete;
 }
 
