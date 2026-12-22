@@ -9,21 +9,22 @@ import { starteServer } from '../e2e/server.mjs';
 const repo = path.resolve(import.meta.dirname, '../..');
 const ziel = path.join(repo, 'steam/bilder/screenshots');
 const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${extra}#/party`;
-const karte = ['Enter', 'Enter', 2500, 'Enter', 'Enter', 2500];
+// Intro, Probewurf und Auftrag wegdrücken, bis die Karte frei liegt.
+const karte = ['Enter', 'Enter', 2500, 'Enter', 'Enter', 2500, 'Enter', 'Enter', 3000];
 
 /// [name, Adresse, Wartezeit, Tasten und Pausen]
 const ansichten = [
   ['01-karte-ravensmoor', abend('ravensmoor', 'entscheidungen'), 22000, karte],
-  ['02-gespraech', abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), 22000, karte],
+  ['02-gespraech', abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), 24000, []],
   ['03-anklage-nachtexpress', abend('nachtexpress', 'anklage'), 11000, []],
-  ['04-karte-blue-palm', abend('blue_palm', 'entscheidungen'), 22000, karte],
+  ['04-karte-blue-palm', abend('blue_palm', 'entscheidungen'), 26000, karte],
   ['05-detektei', '', 11000, []],
-  ['06-akte-blue-palm', '?screen=akte&akte=blue_palm', 9000, []],
+  ['06-akte-sendeschluss', '?screen=akte&akte=sendeschluss', 9000, []],
   ['07-karte-nachtexpress', abend('nachtexpress', 'entscheidungen'), 22000, karte],
   ['08-streifzug-schlosskeller', '?party=schlosskeller&pfad=ahmet&n=6&bis=gespraeche&fassung=lang#/party', 16000, []],
   ['09-wuerfel', abend('ravensmoor', 'entscheidungen'), 21000, []],
   ['10-diashow', '?party=schlosskeller&pfad=ahmet&n=6&bis=intro#/party', 14000, []],
-  ['11-runde', abend('nachtexpress', 'gespraeche'), 12000, []],
+  ['11-karte-sendeschluss', abend('sendeschluss', 'entscheidungen'), 22000, karte],
   ['12-rollen', abend('blue_palm', 'rollen'), 10000, []],
 ];
 
