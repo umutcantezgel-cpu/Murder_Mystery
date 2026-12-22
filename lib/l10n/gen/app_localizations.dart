@@ -5913,6 +5913,12 @@ abstract class L {
   /// **'Musik'**
   String get ton_musik;
 
+  /// Regler im Profil: Lautstärke der Erzählerstimme
+  ///
+  /// In de, this message translates to:
+  /// **'Erzählerstimme'**
+  String get ton_stimme;
+
   /// Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)
   ///
   /// In de, this message translates to:

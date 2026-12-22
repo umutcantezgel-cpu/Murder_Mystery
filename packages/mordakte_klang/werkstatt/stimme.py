@@ -1,0 +1,208 @@
+"""Erzählerstimme backen: aus den Erzähltexten der Akten werden Aufnahmen.
+
+    pip install pocket-tts==4.0.1 "tokenizers<0.22" faster-whisper==1.2.1 soundfile
+    python stimme.py texte    <repo> <arbeit>      Texte sammeln, in Abschnitte teilen
+    python stimme.py sprechen <arbeit> [i/n]       Abschnitte sprechen (n Prozesse teilen sich die Arbeit)
+    python stimme.py pruefen  <arbeit>             zurückschreiben lassen und mit dem Text vergleichen
+    python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme
+
+`sprechen` und `pruefen` wechseln sich ab, bis `pruefen` nichts mehr verwirft:
+Verworfene Abschnitte spricht der nächste Lauf mit neuer Saat. Fertige
+Abschnitte bleiben liegen, solange ihr Text gleich ist.
+
+Stimme und Lizenz stehen in ../HERKUNFT.md.
+"""
+import difflib
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+STIMME, SPRACHE, RATE = 'javert', 'german', 24000
+
+# Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
+AUSSPRACHE = {
+    'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
+    'Wojtek': 'Woitek', 'Wojteks': 'Woiteks', 'Kaan': 'Kahn', 'Kaans': 'Kahns', 'Tugba': 'Tuhba', 'Tugbas': 'Tuhbas', 'Diyar': 'Dijar', 'Diyars': 'Dijars',
+}
+
+
+def gesprochen(text):
+    """Der Text, wie ihn die Stimme bekommt."""
+    t = re.sub(r'[„“‚‘"]', '', text).replace(' – ', ', ').replace('–', ', ').replace('…', '.')
+    return re.sub(r'\w+', lambda m: AUSSPRACHE.get(m[0], m[0]), t)
+
+
+def abschnitte(text, laenge=190):
+    """Ganze Sätze, zusammengefasst zu höchstens [laenge] Zeichen."""
+    saetze = re.findall(r'.+?(?:[.!?…]+[“‘"]?(?=\s|$)|$)', text.strip(), re.S)
+    teile = []
+    for s in (s.strip() for s in saetze):
+        if not s:
+            continue
+        if teile and len(teile[-1]) + len(s) < laenge:
+            teile[-1] += ' ' + s
+        else:
+            teile.append(s)
+    return teile
+
+
+def pruefsumme(text):
+    """Dieselbe Prüfsumme wie `Aufnahmen.pruefsumme` in lib/klang/aufnahmen.dart."""
+    h = 7
+    for i in range(0, len(b := text.encode('utf-16-le')), 2):
+        h = (h * 31 + b[i] + 256 * b[i + 1]) % 4294967291
+    return h
+
+
+def kennzahl(s):
+    return hashlib.sha1(f'{STIMME}|{SPRACHE}|{gesprochen(s)}'.encode()).hexdigest()[:16]
+
+
+def lade(arbeit):
+    return json.loads((arbeit / 'texte.json').read_text())
+
+
+def liste(arbeit):
+    """Alle Abschnitte ohne Dopplung, in fester Reihenfolge."""
+    return {kennzahl(s): s for akte in lade(arbeit).values() for t in akte.values() for s in abschnitte(t)}
+
+
+def stand(arbeit):
+    f = arbeit / 'stand.json'
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def texte(repo, arbeit):
+    alle = {}
+    for index in sorted((repo / 'content/party').glob('*/texte')):
+        t = {}
+        for f in sorted(index.glob('erzaehler-*.json')):
+            for e in json.loads(f.read_text())['eintraege']:
+                t[e['id']] = e['text']
+        if t:
+            alle[index.parent.name] = t
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({a: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
+def sprechen(arbeit, teil='0/1'):
+    import soundfile as sf
+    import torch
+    from pocket_tts import TTSModel
+
+    i, n = map(int, teil.split('/'))
+    # Vier Prozesse mit je einem Faden schaffen mehr als zwei mit je zweien.
+    torch.set_num_threads(1)
+    modell = TTSModel.load_model(language=SPRACHE)
+    stimme = modell.get_state_for_audio_prompt(STIMME)
+    fertig = stand(arbeit)
+    (arbeit / 'roh').mkdir(exist_ok=True)
+    offen = []
+    for k, s in list(liste(arbeit).items())[i::n]:
+        versuch = fertig.get(k, {}).get('versuche', 0)
+        ziel = arbeit / 'roh' / f'{k}_{versuch}.wav'
+        if not fertig.get(k, {}).get('gut') and versuch < 6 and not ziel.exists():
+            offen.append((s, versuch, ziel))
+    print(teil, len(offen), 'offen', flush=True)
+    for j, (s, versuch, ziel) in enumerate(offen):
+        torch.manual_seed(1961 + 97 * versuch)
+        ton = modell.generate_audio(stimme, gesprochen(s))
+        sf.write(ziel.with_suffix('.tmp'), ton.numpy(), RATE, format='WAV')
+        ziel.with_suffix('.tmp').rename(ziel)
+        if j % 20 == 0:
+            print(teil, j, len(offen), flush=True)
+
+
+def _glatt(t):
+    from num2words import num2words
+    t = re.sub(r'\b1[1-9]\d\d\b', lambda m: num2words(int(m[0]), lang='de', to='year'), t)
+    t = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='de'), t.replace('%', ' prozent').replace(' Uhr', ' uhr'))
+    return re.sub(r'[^a-zäöü]', '', t.lower().replace('ß', 'ss'))
+
+
+def pruefen(arbeit, grenze=0.94):
+    import librosa
+    import soundfile as sf
+    from faster_whisper import WhisperModel
+
+    m = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=3)
+    fertig, neu = stand(arbeit), 0
+    for k, s in liste(arbeit).items():
+        e = fertig.setdefault(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
+        f = arbeit / 'roh' / f'{k}_{e["versuche"]}.wav'
+        if e['gut'] or not f.exists():
+            continue
+        ton, _ = sf.read(f, dtype='float32')
+        teile, _ = m.transcribe(librosa.resample(ton, orig_sr=RATE, target_sr=16000), language='de', beam_size=1, condition_on_previous_text=False)
+        hoert = ''.join(t.text for t in teile).strip()
+        wert = difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(hoert), autojunk=False).ratio()
+        # Zu lang heißt: Die Stimme hat gestockt oder etwas dazuerfunden.
+        tempo = len(s) / (len(ton) / RATE)
+        if not 8.5 < tempo < 22:
+            wert -= 0.1
+        if wert > e['wert']:
+            e.update(bester=e['versuche'], wert=round(wert, 3), hoert=hoert, tempo=round(tempo, 1))
+        e['gut'] = e['wert'] >= grenze
+        e['versuche'] += 1
+        neu += 1
+        if neu % 25 == 0:
+            (arbeit / 'stand.json').write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
+            print(neu, flush=True)
+    (arbeit / 'stand.json').write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
+    alle = liste(arbeit)
+    print('gut', sum(fertig.get(k, {}).get('gut', False) for k in alle), 'von', len(alle))
+
+
+def packen(repo, arbeit):
+    import numpy as np
+    import soundfile as sf
+
+    fertig = stand(arbeit)
+    ziel = repo / 'assets/klang/stimme'
+    ziel.mkdir(parents=True, exist_ok=True)
+    verzeichnis = ziel / 'index.json'
+    alle = json.loads(verzeichnis.read_text()) if verzeichnis.exists() else {}
+    for akte, t in lade(arbeit).items():
+        (ziel / akte).mkdir(exist_ok=True)
+        index, dauer = {}, 0.0
+        for kennung, text in t.items():
+            ton = [np.zeros(int(0.12 * RATE))]
+            for s in abschnitte(text):
+                e = fertig.get(kennzahl(s), {})
+                if e.get('bester') is None or e['wert'] < 0.85:
+                    ton = None
+                    break
+                x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s)}_{e["bester"]}.wav')
+                laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
+                x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
+                x[:240] *= np.linspace(0, 1, 240)
+                x[-1200:] *= np.linspace(1, 0, 1200)
+                ton += [x, np.zeros(int(0.42 * RATE))]
+            if ton is None:
+                print('ohne Aufnahme:', akte, kennung)
+                continue
+            datei = kennung.replace('.', '-')
+            wav = arbeit / 'packen.wav'
+            sf.write(wav, np.concatenate(ton), RATE)
+            # Trittschall weg, etwas Wärme und Klarheit, sanft verdichtet, gleiche Lautheit.
+            kette = ('highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5,'
+                     'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', kette, '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1',
+                            '-c:a', 'libvorbis', '-q:a', '1', ziel / akte / f'{datei}.ogg'], check=True)
+            index[kennung] = pruefsumme(text)
+            dauer += sum(map(len, ton)) / RATE
+        alle[akte] = index
+        for f in (ziel / akte).glob('*.ogg'):
+            if f.stem not in {k.replace('.', '-') for k in index}:
+                f.unlink()
+        print(akte, len(index), 'von', len(t), 'Aufnahmen,', round(dauer / 60, 1), 'Minuten')
+    verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+
+
+if __name__ == '__main__':
+    befehl, *rest = sys.argv[1:]
+    {'texte': texte, 'sprechen': sprechen, 'pruefen': pruefen, 'packen': packen}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

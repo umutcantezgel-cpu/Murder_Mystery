@@ -77,6 +77,7 @@ const Map<String, ({String atmosphaere, int halbtoene})> akteKlang = {
   'nachtexpress': (atmosphaere: 'atmo_zug', halbtoene: 2),
   'blue_palm': (atmosphaere: 'atmo_neon', halbtoene: 4),
   'sendeschluss': (atmosphaere: 'atmo_studio', halbtoene: 3),
+  'abendfrieden': (atmosphaere: 'atmo_garten', halbtoene: -5),
 };
 
 /// Detektei, Akten, Sammlung, Profil: die Titelmusik im Büro bei Nacht.

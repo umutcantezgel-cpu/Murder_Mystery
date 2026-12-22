@@ -545,7 +545,7 @@ class LinienTon {
 }
 
 /// Spielweise einer einstimmigen, gebundenen Stimme.
-enum LinienArt { trompete, klarinette, cello, theremin, altflote }
+enum LinienArt { trompete, klarinette, cello, geige, theremin, altflote }
 
 /// Rendert eine ganze Linie am Stück: Töne, die sich berühren, werden gebunden
 /// und die Tonhöhe gleitet; nach Pausen setzt der Ton neu an.
@@ -557,6 +557,7 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
     LinienArt.trompete => (0.028, 0.045, 0.09, 5.3, 16.0, 0.42),
     LinienArt.klarinette => (0.016, 0.04, 0.07, 4.8, 7.0, 0.5),
     LinienArt.cello => (0.045, 0.13, 0.22, 5.4, 19.0, 0.28),
+    LinienArt.geige => (0.03, 0.09, 0.17, 5.9, 16.0, 0.22),
     LinienArt.theremin => (0.085, 0.16, 0.3, 5.8, 32.0, 0.2),
     LinienArt.altflote => (0.02, 0.07, 0.1, 4.6, 10.0, 0.35),
   };
@@ -577,20 +578,24 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
         LinienArt.klarinette => (k.isOdd ? 1.0 : 0.10 + 0.25 * weich((fk - 1500) / 2000)) * math.pow(k, -1.15) * math.pow(hell, (k - 1) * 0.16) * 0.62,
         LinienArt.altflote => (k == 1 ? 1.0 : k == 2 ? 0.34 : k == 3 ? 0.10 : 0.05 / k) * math.pow(hell, (k - 1) * 0.5) * 0.7,
         LinienArt.theremin => (k == 1 ? 1.0 : k == 2 ? 0.17 : k == 3 ? 0.05 : 0) * 0.6,
-        LinienArt.cello => 0,
+        LinienArt.cello || LinienArt.geige => 0,
       };
     }
   }
 
   final saege = Schwinger(z.naechste());
-  final koerper = [Filter.glocke(230, 4, q: 2.2), Filter.glocke(430, 3.5, q: 2.4), Filter.glocke(700, 2, q: 2), Filter.glocke(1250, -4, q: 1.2), Filter.glocke(2300, 4, q: 1.6), Filter.tief(4200), Filter.hoch(75)];
+  final streicht = art == LinienArt.cello || art == LinienArt.geige;
+  // Geige: Luftresonanz bei 280 Hz, Holz um 460 und 550 Hz, Glanz des Stegs bei 2,6 kHz.
+  final koerper = art == LinienArt.geige
+      ? [Filter.glocke(280, 4, q: 2.4), Filter.glocke(460, 3, q: 2.6), Filter.glocke(550, 2.5, q: 2.6), Filter.glocke(1400, -5, q: 1.1), Filter.glocke(2600, 4.5, q: 1.2), Filter.tief(6200), Filter.hoch(170)]
+      : [Filter.glocke(230, 4, q: 2.2), Filter.glocke(430, 3.5, q: 2.4), Filter.glocke(700, 2, q: 2), Filter.glocke(1250, -4, q: 1.2), Filter.glocke(2300, 4, q: 1.6), Filter.tief(4200), Filter.hoch(75)];
   final cTief = Filter.tief(1900, q: 0.6);
   final atem = switch (art) {
     LinienArt.trompete => Filter.band(2600, q: 0.8),
     LinienArt.altflote => Filter.band(1700, q: 0.7),
     _ => Filter.band(2100, q: 0.7),
   };
-  final atemA = switch (art) { LinienArt.trompete => 0.02, LinienArt.klarinette => 0.008, LinienArt.altflote => 0.055, LinienArt.cello => 0.03, LinienArt.theremin => 0.0 };
+  final atemA = switch (art) { LinienArt.trompete => 0.02, LinienArt.klarinette => 0.008, LinienArt.altflote => 0.055, LinienArt.cello => 0.03, LinienArt.geige => 0.022, LinienArt.theremin => 0.0 };
   final drift = Wanderer(z, 2.2), druck = Wanderer(z, 3.1);
   var phase = 0.0, h = 0.0, fJetzt = toene.first.f, seit = 0.0, vJetzt = toene.first.v;
   var idx = -1;
@@ -603,7 +608,7 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
       final neu = toene[idx];
       final gebunden = idx > 0 && toene[idx - 1].ab + toene[idx - 1].dauer >= neu.ab - 0.03 && h > 0.05;
       // Trompete und Theremin schleifen von unten an.
-      if (!gebunden) fJetzt = neu.f * (art == LinienArt.trompete ? 0.975 : art == LinienArt.theremin ? 0.93 : art == LinienArt.cello ? 0.985 : 1);
+      if (!gebunden) fJetzt = neu.f * (art == LinienArt.trompete ? 0.975 : art == LinienArt.theremin ? 0.93 : streicht ? 0.985 : 1);
       seit = gebunden ? 0.12 : 0;
     }
     if (idx < 0) continue;
@@ -626,8 +631,8 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
     final bogen = 0.82 + 0.18 * math.sin(math.pi * klemme(x * 1.1, 0, 1)) + 0.05 * druck.schritt();
     final laut = h * (0.35 + 0.65 * vJetzt) * bogen;
     double y;
-    if (art == LinienArt.cello) {
-      if (i & 63 == 0) cTief.stimme(Filter.tief(900 + 2300 * laut + f, q: 0.6));
+    if (streicht) {
+      if (i & 63 == 0) cTief.stimme(Filter.tief((art == LinienArt.geige ? 1300 : 900) + 2300 * laut + f, q: 0.6));
       y = cTief.schritt(saege.saege(f)) * 0.5 + atem.schritt(z.rauschen()) * atemA;
       for (final k in koerper) {
         y = k.schritt(y);

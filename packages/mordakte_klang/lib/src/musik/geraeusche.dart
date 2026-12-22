@@ -13,7 +13,9 @@ import 'pult.dart';
 /// Körper aus gedämpften Schwingungen (Moden), dazu ein wenig Raum.
 Bus geraeusch(String name, int v) {
   final (klang, pegel) = _katalog[name]!;
-  return klang(v)..pegele(pegel);
+  return klang(v)
+    ..obertoene()
+    ..pegele(pegel);
 }
 
 /// Erzeuger und Lautheit (LUFS über 400 ms). Gleiche Zahl heißt gleich laut,

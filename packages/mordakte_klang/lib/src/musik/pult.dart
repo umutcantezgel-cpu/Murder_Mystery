@@ -209,6 +209,33 @@ class Bus {
     return db(mittel(laut.where((v) => db(v) > tor)));
   }
 
+  /// Lautsprecher von Handys geben unter 450 Hz kaum etwas wieder. Liegt dort
+  /// zu viel, kommen Obertöne der tiefen Anteile dazu, bis der Rest höchstens
+  /// [abstand] dB leiser ist als das Ganze; das Ohr ergänzt den Grundton.
+  void obertoene({double abstand = 7}) {
+    Bus hoch(Bus b) => b..filtere([() => Filter.hoch(450), () => Filter.hoch(450)]);
+    final oben = hoch(Bus(n, ring: ring)..addiere(this));
+    final soll = lautheit() - abstand, ist = oben.lautheit();
+    if (ist >= soll) return;
+    final neu = Bus(n, ring: ring);
+    final an = 1 - math.exp(-1 / (0.002 * musikRate)), ab = 1 - math.exp(-1 / (0.05 * musikRate));
+    for (final (von, nach) in [(l, neu.l), (r, neu.r)]) {
+      final tief = Filter.tief(420);
+      var h = 0.0;
+      for (var i = 0; i < n; i++) {
+        final x = tief.schritt(von[i]), a = x.abs();
+        h += (a - h) * (a > h ? an : ab);
+        if (h < 1e-6) continue;
+        final u = klemme(x / h, -3, 3), s = 3 * u;
+        nach[i] = h * (s / math.sqrt(1 + s * s) + 0.35 * u * u);
+      }
+    }
+    neu.filtere([() => Filter.tief(2600)]);
+    hoch(neu);
+    double kraft(double db) => math.pow(10, db / 10).toDouble();
+    addiere(neu, math.sqrt((kraft(soll) - kraft(ist)) / kraft(neu.lautheit())));
+  }
+
   /// Bringt den Bus auf [ziel] LUFS; Spitzen über [decke] fängt ein
   /// vorausschauender Begrenzer ab.
   void pegele(double ziel, {double decke = 0.89}) {

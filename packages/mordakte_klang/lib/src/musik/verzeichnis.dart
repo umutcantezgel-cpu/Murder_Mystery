@@ -1,4 +1,5 @@
 import 'partitur.dart';
+import 'stuecke/abendfrieden.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
@@ -19,6 +20,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'nachtexpress': nachtexpress,
   'blue_palm': bluePalm,
   'sendeschluss': sendeschluss,
+  'abendfrieden': abendfrieden,
   'anklage': anklage,
   'finale': finale,
   'aufloesung': aufloesungHell,

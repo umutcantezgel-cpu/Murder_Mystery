@@ -1,9 +1,11 @@
 # Herkunft und Rechte: Musik und Klang
 
-Alles in `assets/klang` ist eigens für „Mordakte“ entstanden. Es gibt keine
-fremden Aufnahmen, Samples, Loops, Soundfonts, MIDI-Dateien oder Presets und
-damit keine fremden Lizenzen, Gebühren oder Pflichten zur Namensnennung. Die
-Dateien dürfen mit dem Spiel verkauft, gestreamt und in Trailern benutzt werden.
+Alles in `assets/klang` ist eigens für „Mordakte“ entstanden. Musik,
+Atmosphären und Geräusche kommen ohne fremde Aufnahmen, Samples, Loops,
+Soundfonts, MIDI-Dateien oder Presets aus und damit ohne fremde Lizenzen,
+Gebühren oder Pflichten zur Namensnennung. Die Erzählerstimme spricht ein freies
+Sprachmodell, das genannt werden muss (siehe unten). Alle Dateien dürfen mit dem
+Spiel verkauft, gestreamt und in Trailern benutzt werden.
 
 | Was | Dateien | Quelle |
 | --- | --- | --- |
@@ -11,6 +13,7 @@ Dateien dürfen mit dem Spiel verkauft, gestreamt und in Trailern benutzt werden
 | Atmosphären | `musik/atmo_*.ogg` | `…/musik/atmosphaeren.dart` |
 | Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
+| Erzählerstimme | `stimme/<akte>/*.ogg` | Erzähltexte der Akten, gesprochen mit `werkstatt/stimme.py` |
 
 ## Wie sie entstehen
 
@@ -27,6 +30,28 @@ Dateien dürfen mit dem Spiel verkauft, gestreamt und in Trailern benutzt werden
 - **KI:** Partituren und Klangformeln wurden mit KI-Unterstützung (Claude)
   geschrieben. Stores, die danach fragen (Steam: Abschnitt „KI-Inhalte“ der
   Inhaltsumfrage), bekommen das so angegeben.
+
+## Die Erzählerstimme
+
+Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaehler-*.json`.
+
+| Baustein | Lizenz | Was daraus folgt |
+| --- | --- | --- |
+| Programm [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) 4.0.1 von Kyutai | MIT | nur Werkzeug, liegt dem Spiel nicht bei |
+| Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassung `german` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
+| Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
+
+- Die Nutzungsregeln des Modells verbieten Täuschung und das Nachahmen echter
+  Menschen. Die Stimme erzählt hier eine erfundene Geschichte und gibt sich als
+  niemand aus.
+- Andere deutsche Stimmen fielen weg: „juergen“ hat keine erkennbare Herkunft,
+  Piper „thorsten“ baut auf einem Modell mit Forschungslizenz auf.
+- Eine Spracherkennung (Whisper large-v3-turbo, MIT) schreibt jede Aufnahme
+  zurück; was vom Text abweicht, wird neu gesprochen.
+- Die Aufnahmen sind KI-erzeugt. Stores, die danach fragen, bekommen das so
+  angegeben.
+- Ändert sich ein Text, schweigt seine Aufnahme (Prüfsumme in
+  `stimme/index.json`), und die Stimme des Geräts springt ein, wo es eine gibt.
 
 ## Neu backen
 
@@ -47,6 +72,7 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 | `musik_nachtexpress` | Schlafwagen-Swing | e-Moll | Akte Nachtexpress |
 | `musik_blue_palm` | Zimmer 7 | fis-Moll | Akte Blue Palm |
 | `musik_sendeschluss` | Bitte warten | f-Moll | Akte Sendeschluss 1961 |
+| `musik_abendfrieden` | Ruheprobe | a-Moll | Akte Mord im Abendfrieden |
 | `musik_anklage` | Anklage | d-Moll | Anklage |
 | `musik_finale` | Finale | d-Moll | Finale |
 | `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |

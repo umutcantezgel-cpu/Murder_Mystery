@@ -8,6 +8,7 @@ import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'aufnahmen.dart';
 import 'klang_umgebung.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
@@ -28,6 +29,7 @@ class Klang {
   static const _schluesselEffekte = 'mordakte.ton.effekte';
   static const _schluesselAtmo = 'mordakte.ton.atmosphaere';
   static const _schluesselMusik = 'mordakte.ton.musik';
+  static const _schluesselStimme = 'mordakte.ton.stimme';
 
   /// Meldet Wechsel der Musik und Atmosphäre auf der Konsole (Browserproben).
   static bool protokoll = false;
@@ -37,12 +39,16 @@ class Klang {
   double effekte = 0.8;
   double atmosphaere = 0.5;
   double musik = 0.7;
+  double stimme = 0.9;
 
   /// Klänge und Atmosphäre als Paar, für Regler in der Oberfläche.
   final ValueNotifier<(double, double)> lautstaerke = ValueNotifier((0.8, 0.5));
 
   /// Lautstärke der Musik, für den Regler in der Oberfläche.
   final ValueNotifier<double> musikLautstaerke = ValueNotifier(0.7);
+
+  /// Lautstärke der Erzählerstimme, für den Regler in der Oberfläche.
+  final ValueNotifier<double> stimmeLautstaerke = ValueNotifier(0.9);
 
   bool _gestartet = false;
   bool _bereit = false;
@@ -64,9 +70,12 @@ class Klang {
       effekte = p.getDouble(_schluesselEffekte) ?? effekte;
       atmosphaere = p.getDouble(_schluesselAtmo) ?? atmosphaere;
       musik = p.getDouble(_schluesselMusik) ?? musik;
+      stimme = p.getDouble(_schluesselStimme) ?? stimme;
       lautstaerke.value = (effekte, atmosphaere);
       musikLautstaerke.value = musik;
+      stimmeLautstaerke.value = stimme;
     } catch (_) {}
+    unawaited(Aufnahmen.instanz.laden());
     // Liegt die App im Hintergrund, schweigt sie; danach geht es weiter, wo sie war.
     AppLifecycleListener(onHide: () => _ruhen(true), onShow: () => _ruhen(false));
     if (kIsWeb) {
@@ -117,16 +126,19 @@ class Klang {
     an.value = wert;
     _atmoStellen();
     _musikStellen();
-    if (!wert) _stichStoppen();
+    if (!wert) {
+      _stichStoppen();
+      aufnahmeStopp();
+    }
     try {
       (await SharedPreferences.getInstance()).setBool(_schluesselAn, wert);
     } catch (_) {}
   }
 
-  /// Lautstärke der Klänge, der Atmosphäre und der Musik (je 0..1). Was gerade
+  /// Lautstärke der Klänge, der Atmosphäre, der Musik und der Stimme (je 0..1). Was gerade
   /// läuft, folgt sofort; [speichern] merkt sich die Werte (am Ende des
   /// Ziehens, nicht bei jedem Schritt).
-  void setzeLautstaerke({double? effekte, double? atmosphaere, double? musik, bool speichern = false}) {
+  void setzeLautstaerke({double? effekte, double? atmosphaere, double? musik, double? stimme, bool speichern = false}) {
     if (effekte != null) this.effekte = effekte.clamp(0.0, 1.0);
     if (atmosphaere != null) {
       this.atmosphaere = atmosphaere.clamp(0.0, 1.0);
@@ -138,6 +150,12 @@ class Klang {
       musikLautstaerke.value = this.musik;
       _musikPegeln(const Duration(milliseconds: 60));
     }
+    if (stimme != null) {
+      this.stimme = stimme.clamp(0.0, 1.0);
+      stimmeLautstaerke.value = this.stimme;
+      final h = _aufnahmeGriff;
+      if (h != null && _bereit) _versuche((s) => s.setVolume(h, this.stimme));
+    }
     lautstaerke.value = (this.effekte, this.atmosphaere);
     if (speichern) unawaited(_lautstaerkeSpeichern());
   }
@@ -148,6 +166,7 @@ class Klang {
       await p.setDouble(_schluesselEffekte, effekte);
       await p.setDouble(_schluesselAtmo, atmosphaere);
       await p.setDouble(_schluesselMusik, musik);
+      await p.setDouble(_schluesselStimme, stimme);
     } catch (_) {}
   }
 
@@ -161,7 +180,7 @@ class Klang {
     if (_verborgen == ja) return;
     _verborgen = ja;
     if (!_bereit) return;
-    for (final h in [_atmoGriff, _lauf?.basis, _lauf?.spannung, _stichGriff]) {
+    for (final h in [_atmoGriff, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
       if (h != null) _versuche((s) => s.setPause(h, ja));
     }
   }
@@ -279,8 +298,21 @@ class Klang {
 
   double get _laut => musik * _musikPegel * _musikWeicht * _unterStimme;
 
+  Timer? _stimmePause;
+
   /// Die Vorlesestimme beginnt oder endet: Musik und Atmosphäre machen Platz.
+  /// Zwischen zwei Texten bleiben sie leise, damit sie nicht aufwogen.
   void stimmeSpricht(bool ja) {
+    _stimmePause?.cancel();
+    _stimmePause = null;
+    if (ja) {
+      _unterStimmePegeln(true);
+    } else if (_unterStimme < 1) {
+      _stimmePause = Timer(const Duration(milliseconds: 700), () => _unterStimmePegeln(false));
+    }
+  }
+
+  void _unterStimmePegeln(bool ja) {
     final neu = ja ? 0.35 : 1.0;
     if (neu == _unterStimme) return;
     _unterStimme = neu;
@@ -339,6 +371,47 @@ class Klang {
       });
       _musikPegeln(blende);
     }());
+  }
+
+  // --- Erzählerstimme -------------------------------------------------------------------
+
+  SoundHandle? _aufnahmeGriff;
+  int _aufnahmeNummer = 0;
+
+  /// Spielt die Aufnahme [datei] der Erzählerstimme. `true`, wenn sie bis zum
+  /// Ende lief; `false` nach [aufnahmeStopp], ohne Ton und bei Fehlern.
+  Future<bool> sprichAufnahme(String datei) async {
+    if (!_bereit || !an.value) return false;
+    aufnahmeStopp();
+    final nummer = _aufnahmeNummer;
+    if (protokoll) debugPrint('KLANG stimme=$datei');
+    AudioSource? quelle;
+    try {
+      final s = SoLoud.instance;
+      quelle = await s.loadAsset(datei, mode: LoadMode.disk);
+      if (nummer != _aufnahmeNummer) return false;
+      final ende = quelle.allInstancesFinished.first;
+      final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
+      s.setProtectVoice(h, true);
+      await ende;
+      if (nummer != _aufnahmeNummer) return false;
+      _aufnahmeGriff = null;
+      return true;
+    } catch (e) {
+      debugPrint('Aufnahme $datei fehlt: $e');
+      return false;
+    } finally {
+      final q = quelle;
+      if (q != null) unawaited(SoLoud.instance.disposeSource(q).catchError((_) {}));
+    }
+  }
+
+  /// Bricht die laufende Aufnahme ab, weich in einem Atemzug.
+  void aufnahmeStopp() {
+    _aufnahmeNummer++;
+    final h = _aufnahmeGriff;
+    _aufnahmeGriff = null;
+    if (h != null) _ausblenden(h, const Duration(milliseconds: 160));
   }
 
   // --- Einsätze --------------------------------------------------------------------------------

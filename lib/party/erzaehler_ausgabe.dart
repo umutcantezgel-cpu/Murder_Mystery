@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../klang/klang.dart';
 import '../l10n/gen/app_localizations_de.dart';
 import '../stil/stil.dart';
 import 'bildschirme/erzaehlerpult.dart';
@@ -72,15 +71,8 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   /// Nummer des laufenden Vorlesens; ein älterer Lauf bricht ab.
   int _lauf = 0;
 
-  /// Läuft gerade eine Äußerung dieses Feldes? Solange sie läuft, treten Musik
-  /// und Atmosphäre zurück.
-  bool get _spricht => _sprichtJetzt;
-  bool _sprichtJetzt = false;
-  set _spricht(bool ja) {
-    if (ja == _sprichtJetzt) return;
-    _sprichtJetzt = ja;
-    Klang.instanz.stimmeSpricht(ja);
-  }
+  /// Läuft gerade eine Äußerung dieses Feldes?
+  bool _spricht = false;
 
   /// Baustein (Index in den Kennungen), den die Stimme gerade liest.
   int? _liest;
@@ -175,7 +167,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     final lauf = ++_lauf;
     _stimme.stopp();
     _liest = null;
-    if (!_stimme.verfuegbar) return;
+    if (!_stimme.verfuegbarFuer(s.daten.fall)) return;
     final kennungen = widget.kennungen;
     for (var i = widget.nur ?? 0; i < kennungen.length; i++) {
       final k = kennungen[i];
@@ -188,7 +180,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
       // Der erste Baustein eines Laufs steht schon da; gemeldet wird erst der nächste
       // (nach dem Vorlesen, nie mitten im Aufbau).
       if (i != (widget.nur ?? 0)) widget.onBaustein?.call(i);
-      final ok = await _stimme.sprich(text);
+      final ok = await _stimme.sprichBaustein(s.daten.fall, k, text);
       if (lauf == _lauf) _spricht = false;
       if (!ok) return;
     }
@@ -268,7 +260,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   /// Kopfzeile: der Messingschalter für die Stimme, dazu je nach Gerät Knopf oder Hinweis.
   Widget _kopf() {
     final an = s.stimmeAn;
-    final da = _stimme.verfuegbar;
+    final da = _stimme.verfuegbarFuer(s.daten.fall);
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 12,

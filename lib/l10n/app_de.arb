@@ -2187,6 +2187,10 @@
   "@ton_musik": {
     "description": "Profil: Regler für die Musik"
   },
+  "ton_stimme": "Erzählerstimme",
+  "@ton_stimme": {
+    "description": "Regler im Profil: Lautstärke der Erzählerstimme"
+  },
   "ton_effekte": "Geräusche",
   "@ton_effekte": {
     "description": "Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)"
