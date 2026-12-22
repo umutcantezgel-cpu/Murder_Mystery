@@ -118,12 +118,12 @@ void main() {
           ]) {
             expect(find.text(text), findsOneWidget, reason: text);
           }
-          // Fünf Akten der Kampagne: zwei Spuk (Schlosskeller, Gewölbe, je 4 bis 20 Personen),
-          // drei Noir (Ravensmoor, Nachtexpress, Blue Palm, je 4 bis 8 Personen).
+          // Sechs Akten der Kampagne: zwei Spuk (Schlosskeller, Gewölbe, je 4 bis 20 Personen),
+          // vier Noir (Ravensmoor, Nachtexpress, Blue Palm, Sendeschluss, je 4 bis 8 Personen).
           expect(find.text('Spuk'), findsNWidgets(2), reason: 'Spuk-Tonschild je Spuk-Akte');
-          expect(find.text('Noir'), findsNWidgets(3), reason: 'Noir-Tonschild je Noir-Akte');
+          expect(find.text('Noir'), findsNWidgets(4), reason: 'Noir-Tonschild je Noir-Akte');
           expect(find.text('4 bis 20 Personen'), findsNWidgets(2));
-          expect(find.text('4 bis 8 Personen'), findsNWidgets(3));
+          expect(find.text('4 bis 8 Personen'), findsNWidgets(4));
           final beitreten = tester.widget<MKnopf>(find.ancestor(of: find.text('Beitreten'), matching: find.byType(MKnopf)));
           expect(beitreten.onPressed, isNotNull, reason: 'Beitreten ist offen');
           expect(find.bySemanticsLabel(RegExp(r'^Profil von Test, .+, \d+ Erfahrungspunkte$')), findsOneWidget);
