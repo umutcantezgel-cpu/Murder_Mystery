@@ -4883,4 +4883,10 @@ class LDe extends L {
 
   @override
   String get streifzug_zuschauer_titel => 'Streifzug des Detektivs';
+
+  @override
+  String get recht_titel => 'Datenschutz und Impressum';
+
+  @override
+  String get recht_lizenzen => 'Lizenzen';
 }

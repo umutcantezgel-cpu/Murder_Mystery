@@ -1,7 +1,7 @@
 name: mordakte
 description: "Mordakte – kooperatives 2.5D-Murder-Mystery."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.5
@@ -41,6 +41,7 @@ flutter:
   assets:
     - assets/fonts/lizenzen/
     - assets/klang/
+    - assets/recht/
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json

@@ -4242,5 +4242,13 @@
   "streifzug_zuschauer_titel": "Streifzug des Detektivs",
   "@streifzug_zuschauer_titel": {
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
+  },
+  "recht_titel": "Datenschutz und Impressum",
+  "@recht_titel": {
+    "description": "Titel der Seite mit Datenschutz, Impressum und Lizenzen; auch der Knopf dorthin im Profil"
+  },
+  "recht_lizenzen": "Lizenzen",
+  "@recht_lizenzen": {
+    "description": "Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen"
   }
 }

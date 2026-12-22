@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Startbildschirm des Systems (Android 12 und neuer): Zeichen in der Mitte, Schriftzug unten. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/grund</item>
+        <item name="android:windowSplashScreenBackground">@color/grund</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/start_motiv</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/start_schriftzug</item>
+    </style>
+</resources>

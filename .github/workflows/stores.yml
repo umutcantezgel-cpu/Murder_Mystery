@@ -1,0 +1,200 @@
+name: Store-Pakete
+
+# Pakete für Google Play und den App Store, getrennt von der langen Gesamtprüfung (release.yml):
+#   play      Android App Bundle; mit Upload-Schlüssel für die Play Console, sonst testsigniert
+#   appstore  iOS-Archiv; mit den Apple-Secrets als signierte IPA, sonst unsigniert
+#   bilder    Screenshots und Grafiken beider Stores aus dem aktuellen Stand des Spiels
+# In die Stores lädt der Ablauf nur von Hand: „Run workflow“ mit dem Haken bei „hochladen“. Er legt
+# dann einen Entwurf im internen Test (Play) und einen TestFlight-Build an, veröffentlicht aber nichts.
+# Welche Secrets es braucht, steht in store/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      hochladen:
+        description: 'In den internen Test (Play) und zu TestFlight hochladen'
+        type: boolean
+        default: false
+  push:
+    branches: [main, 'claude/project-thread-rb3tgt']
+    paths:
+      - 'android/**'
+      - 'ios/**'
+      - 'store/**'
+      - 'tool/store/**'
+      - 'tool/ci/build_aab.sh'
+      - 'tool/ci/build_ios_store.sh'
+      - '.github/workflows/stores.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stores-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MORDAKTE_SERVER: ${{ vars.MORDAKTE_SERVER }}
+  MORDAKTE_RELAY_URL: ${{ vars.MORDAKTE_RELAY_URL }}
+  MORDAKTE_RELAY_KEY: ${{ vars.MORDAKTE_RELAY_KEY }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  play:
+    name: Play-Paket (AAB)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-android-${{ runner.os }}-${{ runner.arch }}
+      - name: Betreiberangaben prüfen
+        if: ${{ inputs.hochladen }}
+        run: python3 tool/store/rechtstexte.py --vollstaendig
+      - name: AAB bauen
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/mordakte-release.jks
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: bash tool/ci/build_aab.sh
+      - name: Paket prüfen (Zielversion, Rechte, Größe je Gerät)
+        run: bash tool/store/aab_pruefen.sh
+      - name: AAB sichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-paket
+          path: build/store/*
+          if-no-files-found: error
+          retention-days: 30
+      - uses: ruby/setup-ruby@v1
+        if: ${{ inputs.hochladen }}
+        with:
+          ruby-version: '3.3'
+          working-directory: store
+          bundler-cache: true
+      - name: Entwurf im internen Test anlegen
+        if: ${{ inputs.hochladen }}
+        working-directory: store
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: bundle exec fastlane android intern
+
+  appstore:
+    name: App-Store-Archiv (iOS)
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-ios-${{ runner.os }}-${{ runner.arch }}
+      - name: Betreiberangaben prüfen
+        if: ${{ inputs.hochladen }}
+        run: python3 tool/store/rechtstexte.py --vollstaendig
+      - name: Archiv bauen
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          xcodebuild -version
+          bash tool/ci/build_ios_store.sh
+      - name: Archiv prüfen (Privacy Manifest, Icon, SDK)
+        run: bash tool/store/ios_archiv_pruefen.sh
+      - name: Archiv sichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: appstore-paket
+          path: build/store/*
+          if-no-files-found: error
+          retention-days: 30
+      - uses: ruby/setup-ruby@v1
+        if: ${{ inputs.hochladen }}
+        with:
+          ruby-version: '3.3'
+          working-directory: store
+          bundler-cache: true
+      - name: Zu TestFlight hochladen
+        if: ${{ inputs.hochladen }}
+        working-directory: store
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: bundle exec fastlane ios testflight_build
+
+  bilder:
+    name: Store-Bilder
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-${{ runner.os }}-${{ runner.arch }}
+      - name: Browser bereitstellen
+        run: |
+          npm ci --prefix tool/e2e
+          cd tool/e2e
+          npx playwright install --with-deps chromium
+      - name: Web-Fassung bauen
+        run: |
+          source tool/flutter_env.sh
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn
+      - name: Screenshots und Grafiken zeichnen
+        run: node tool/store/bilder.mjs
+      - name: Bilder sichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-bilder
+          path: build/store-bilder
+          if-no-files-found: error
+          retention-days: 30

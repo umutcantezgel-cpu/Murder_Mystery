@@ -18,6 +18,7 @@ import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../meta/progression.dart';
+import '../../recht/recht_seite.dart';
 import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
 import '../../stil/stil.dart';
 import '../icons.dart';
@@ -95,6 +96,8 @@ class ProfileScreen extends StatelessWidget {
             _Erfolge(meta: meta),
             const SizedBox(height: MMass.s32),
             const _Tonregler(),
+            const SizedBox(height: MMass.s20),
+            MKnopf(text: l.recht_titel, art: MKnopfArt.zweit, icon: Icons.gavel_rounded, breit: true, onPressed: () => RechtSeite.oeffnen(context)),
             const SizedBox(height: MMass.s16),
           ],
         ),
