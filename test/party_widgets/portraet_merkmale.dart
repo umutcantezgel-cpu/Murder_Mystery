@@ -3,12 +3,13 @@
 // dem passen, was Kostümtipp, Alltag und Aussehen der Figur sagen. Spiel und Druck nutzen
 // denselben Zeichner ([aussehenAus]); ein Widerspruch fiele also in beiden auf.
 import 'package:mordakte/game/scene/figur_rig.dart';
+import 'package:mordakte/ui/widgets/portrait.dart' show traegtKrawatte;
 
 // Der Detektiv im Druck (w und m) kommt aus der App, die die Porträts der Erzählerakte zeichnet.
 export 'package:mordakte/party/druck_portraets.dart' show detektivLook, detektivinHaar;
 
-/// Trägt die Büste eine Krawatte? (Wie [PortraitPainter]: Männer im Anzugschnitt, außer jede vierte Variante.)
-bool krawatte(FigurAussehen a) => !a.kleid && !a.weiblich && a.variante % 4 != 1;
+/// Trägt die Büste eine Krawatte? Dieselbe Regel, nach der [PortraitPainter] zeichnet.
+bool krawatte(FigurAussehen a) => traegtKrawatte(a);
 
 /// Merkmale einer Büste als lesbare Wörter, für Befunde.
 Map<String, Object> merkmale(FigurAussehen a) => {

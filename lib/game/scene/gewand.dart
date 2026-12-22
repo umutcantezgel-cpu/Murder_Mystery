@@ -291,7 +291,7 @@ class Gewand {
       engeHose: hat(r'leggings'),
       gesteppt: hat(r'stepp|daunen'),
       leder: hat(r'lederjacke|wachsjacke'),
-      strick: hat(r'strick|cardigan'),
+      strick: hat(r'strick(?!mütze)|cardigan'),
       kariert: hat(r'kariertes (flanell)?hemd'),
       glitzer: hat(r'pailletten'),
       guertel: hat(r'trenchcoat|regenmantel|reisemantel') || (schnitt == Schnitt.kleid && !hat(r'abendkleid|kittel')),
