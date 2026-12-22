@@ -5,7 +5,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-/// Hält den Bildschirm von Handy und Tablet an, solange ein Abend offen ist.
+import 'wach_stub.dart' if (dart.library.js_interop) 'wach_web.dart';
+
+/// Hält den Bildschirm von Handy und Tablet an, in der App und im Browser, solange ein Abend offen ist.
 /// Am Tisch wird vorgelesen und geredet; geht das Gerät dabei schlafen, muss
 /// jemand es entsperren, und beim Gastgeber reißt die Verbindung ab.
 ///
@@ -23,7 +25,7 @@ class Wachhalter {
   bool _wach = false;
   Timer? _schlaf;
 
-  static bool get _geraet => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+  static bool get _geraet => kIsWeb || (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
   void an() {
     if (!_geraet) return;
@@ -50,6 +52,7 @@ class Wachhalter {
   }
 
   void _setzen(bool wach) {
+    if (kIsWeb) return wachImBrowser(wach);
     if (_wach == wach) return;
     _wach = wach;
     unawaited(kanal.invokeMethod<void>('wach', wach).catchError((Object e) => debugPrint('GERAET wach fehler $e')));

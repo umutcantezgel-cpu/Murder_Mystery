@@ -5,6 +5,7 @@ Quelle:  store/recht/{datenschutz,impressum}.{de,en}.md und store/recht/betreibe
 Ergebnis: web/datenschutz.html, web/privacy.html, web/impressum.html, web/legal.html
           assets/recht/*.md (Seite „Datenschutz und Impressum“ in der App)
           store/metadata/ios/*/{privacy,support,marketing}_url.txt, sobald `webadresse` in betreiber.json steht
+          lib/netz/web_adresse.dart (dieselbe Adresse für Einladungen aus der App)
 
   python3 tool/store/rechtstexte.py                 schreibt alle Dateien neu
   python3 tool/store/rechtstexte.py --pruefen       Fehler, wenn sie nicht zum Quelltext passen
@@ -106,6 +107,11 @@ def ergebnisse():
         if sprache == "de":
             dateien[WURZEL / "assets" / "recht" / f"{art}.md"] = text
     adresse = str(betreiber.get("webadresse", "")).strip().rstrip("/")
+    dateien[WURZEL / "lib" / "netz" / "web_adresse.dart"] = f"""/// Adresse der Web-Fassung ohne Schrägstrich am Ende, leer ohne Webseite. Gäste
+/// öffnen sie über den QR-Code und brauchen dafür keine installierte App.
+/// Erzeugt von tool/store/rechtstexte.py aus store/recht/betreiber.json.
+const webAdresse = '{adresse}';
+"""
     if adresse:
         for ordner, spiel, datenschutz in (("de-DE", "spiel.html", "datenschutz.html"), ("en-US", "game.html", "privacy.html")):
             ziel = WURZEL / "store" / "metadata" / "ios" / ordner

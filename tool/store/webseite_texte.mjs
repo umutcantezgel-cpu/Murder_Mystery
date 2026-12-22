@@ -32,13 +32,13 @@ export const texte = {
     weisen: [
       ['Allein', 'Du ermittelst, Bots übernehmen die Gäste. Geht ohne Internet.'],
       ['Mit einem Handy für alle', 'Das Gerät geht am Tisch von Hand zu Hand. Geht ohne Internet.'],
-      ['Jeder am eigenen Gerät', 'Ihr verbindet euch über einen Raumcode oder QR-Code.'],
+      ['Jeder am eigenen Gerät', 'Eine Person lädt ein, die anderen scannen den QR-Code und spielen im Browser mit. Installieren muss niemand etwas.'],
       ['Auf Papier', 'Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.'],
     ],
     hilfeTitel: 'Hilfe',
     hilfe: [
       ['Wie viele Personen brauchen wir?', 'Je nach Akte 4 bis 20. Allein geht es immer, dann spielen Bots die Gäste.'],
-      ['Wie trete ich einem Online-Abend bei?', 'Der Gastgeber startet einen neuen Abend und wählt „Jeder am eigenen Gerät“. Auf den anderen Geräten tippst du auf der Startseite auf „Beitreten“ und gibst den Raumcode ein oder scannst den QR-Code.'],
+      ['Wie trete ich einem Online-Abend bei?', 'Der Gastgeber startet einen neuen Abend und wählt „Jeder am eigenen Gerät“. Du scannst seinen QR-Code mit der Kamera deines Handys und bist im Browser dabei. In der App tippst du auf der Startseite auf „Beitreten“ und gibst den Raumcode ein.'],
       ['Wir wurden unterbrochen. Ist der Abend weg?', 'Nein. Öffne die App wieder, dann kannst du den laufenden Abend fortsetzen.'],
       ['Können Freunde denselben Fall spielen?', 'Ja. Teile nach dem Abend dein Ergebnis mit dem Fall-Code. Der Täter wird dabei nicht verraten.'],
       ['Wo liegen meine Fortschritte?', 'Nur auf deinem Gerät. Es gibt kein Konto. Löschst du die App oder die Websitedaten, sind auch die Fortschritte weg.'],
@@ -70,13 +70,13 @@ export const texte = {
     weisen: [
       ['Alone', 'You investigate and bots play the guests. Works offline.'],
       ['One phone for everyone', 'The phone goes from hand to hand around the table. Works offline.'],
-      ['Everyone on their own device', 'Connect with a room code or QR code.'],
+      ['Everyone on their own device', 'One person invites, the others scan the QR code and join in the browser. Nobody has to install anything.'],
       ['On paper', 'For Schlosskeller you can print a complete mystery game with role booklets for 6 to 20 people.'],
     ],
     hilfeTitel: 'Help',
     hilfe: [
       ['How many people do we need?', '4 to 20, depending on the case. You can always play alone, then bots play the guests.'],
-      ['How do I join an online evening?', 'The host starts a new evening and picks “Jeder am eigenen Gerät”. On the other devices, tap “Beitreten” on the start page and enter the room code or scan the QR code.'],
+      ['How do I join an online evening?', 'The host starts a new evening and picks “Jeder am eigenen Gerät”. Scan the QR code with your phone camera to join in the browser. In the app, tap “Beitreten” on the start page and enter the room code.'],
       ['We were interrupted. Is the evening lost?', 'No. Open the app again and you can continue the evening.'],
       ['Can friends play the same case?', 'Yes. Share your result with the case code after the evening. It does not give away the culprit.'],
       ['Where is my progress stored?', 'Only on your device. There is no account. If you delete the app or the website data, your progress is gone too.'],

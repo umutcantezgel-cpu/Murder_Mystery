@@ -4641,6 +4641,24 @@ abstract class L {
   /// **'Link kopieren'**
   String get online_link_kopieren;
 
+  /// Knopf neben dem Raumcode am Handy: öffnet das Teilen des Systems
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung teilen'**
+  String get online_einladung_teilen;
+
+  /// No description provided for @online_einladung_betreff.
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung zum Krimi-Abend'**
+  String get online_einladung_betreff;
+
+  /// Nachricht, die der Gastgeber verschickt
+  ///
+  /// In de, this message translates to:
+  /// **'Komm zu unserem Krimi-Abend! Öffne den Link, dann bist du dabei. Du musst nichts installieren.\n{link}\nRaumcode: {code}'**
+  String online_einladung_text(String link, String code);
+
   /// No description provided for @online_kopiert.
   ///
   /// In de, this message translates to:

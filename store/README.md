@@ -25,11 +25,12 @@ Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts
 2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Die Seiten gehören zum
    Web-Build: `spiel.html` und `game.html` stellen das Spiel vor und enthalten die Hilfe, dazu kommen
    `datenschutz.html` und `impressum.html`. Eine Netlify-Seite ist schon mit dem Repository verbunden, nach dem Zusammenführen liegen sie
-   dort. Den Namen der Netlify-Seite kann man in ihren Einstellungen ändern (Domain management), eine eigene Domain
-   geht auch. GitHub Pages ist die zweite Möglichkeit: Repository → Settings → Pages → Source: **GitHub Actions**.
-   Die Adresse ohne Schrägstrich am Ende als `webadresse` in `store/recht/betreiber.json` eintragen, den Anbieter als
-   `webseite_hoster`, dann `python3 tool/store/rechtstexte.py` und `node tool/store/webseite.mjs` ausführen. Damit
-   entstehen auch die Adressen für den App Store.
+   dort. Eingetragen ist deshalb `https://jovial-paprenjak-25ca2e.netlify.app` als `webadresse` in
+   `store/recht/betreiber.json`. **Vor der ersten Veröffentlichung endgültig festlegen:** Die Adresse steckt in der App,
+   denn QR-Code und Einladung führen Gäste auf diese Seite. Ändert sie sich später, laufen Einladungen aus alten
+   App-Fassungen ins Leere. Der Name lässt sich bei Netlify unter Domain management ändern, eine eigene Domain geht auch.
+   Danach `webadresse` und den Anbieter als `webseite_hoster` eintragen (ohne Schrägstrich am Ende) und
+   `python3 tool/store/rechtstexte.py` und `node tool/store/webseite.mjs` ausführen.
 3. **Google Play.**
    - Entwicklerkonto anlegen (einmalig 25 US-Dollar) und die Identität bestätigen.
    - App anlegen: Name „Mordakte“, Standardsprache Deutsch, Spiel, kostenlos.

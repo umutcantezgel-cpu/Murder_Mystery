@@ -2684,6 +2684,17 @@ class LDe extends L {
   String get online_link_kopieren => 'Link kopieren';
 
   @override
+  String get online_einladung_teilen => 'Einladung teilen';
+
+  @override
+  String get online_einladung_betreff => 'Einladung zum Krimi-Abend';
+
+  @override
+  String online_einladung_text(String link, String code) {
+    return 'Komm zu unserem Krimi-Abend! Öffne den Link, dann bist du dabei. Du musst nichts installieren.\n$link\nRaumcode: $code';
+  }
+
+  @override
   String get online_kopiert => 'Kopiert';
 
   @override

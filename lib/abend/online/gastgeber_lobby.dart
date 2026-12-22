@@ -19,6 +19,7 @@ import '../abend_halter.dart';
 import '../einrichtung/abschnitte.dart' show FesteLoesungHinweis;
 import '../rollen_uebersicht.dart';
 import 'ansicht.dart';
+import 'einladung.dart';
 import 'gastgeber_dienst.dart';
 import 'gastgeber_sitzung.dart';
 import 'lobby_besetzung.dart';
@@ -387,7 +388,7 @@ class OnlineCodeTafel extends StatelessWidget {
 
   final String code;
 
-  /// Beitrittsadresse (Web) oder `null` (dann enthält der QR-Code nur den Code).
+  /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
   final String? link;
 
   /// Kürzel der Akte für das Siegel der Platzkarte.
@@ -438,7 +439,10 @@ class OnlineCodeTafel extends StatelessWidget {
               runSpacing: MMass.s8,
               children: [
                 MKnopf(text: l.online_code_kopieren, art: MKnopfArt.zweit, icon: Icons.copy_rounded, onPressed: () => _kopieren(context, anzeige)),
-                if (adresse != null)
+                // Am Handy geht die Einladung gleich in den Familien-Chat; kopieren kann das Teilen-Fenster auch.
+                if (adresse != null && einladungTeilbar)
+                  Builder(builder: (c) => MKnopf(text: l.online_einladung_teilen, art: MKnopfArt.zweit, icon: Icons.ios_share_rounded, onPressed: () => unawaited(einladungTeilen(c, adresse, anzeige))))
+                else if (adresse != null)
                   MKnopf(text: l.online_link_kopieren, art: MKnopfArt.zweit, icon: Icons.link_rounded, onPressed: () => _kopieren(context, adresse)),
               ],
             ),
