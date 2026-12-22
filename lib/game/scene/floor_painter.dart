@@ -702,6 +702,61 @@ class FloorPainter {
 
   // --- Dekor (begehbar) -----------------------------------------------------
 
+  /// Flache Natursteine im Rasen entlang der [wege], an den Ecken abgerundet.
+  /// Wo Wege zusammenlaufen, liegt nur ein Stein.
+  void trittsteine(Canvas c, Iterable<List<Offset>> wege) {
+    final linien = Path();
+    for (final weg in wege) {
+      linien.moveTo(weg.first.dx, weg.first.dy);
+      for (var i = 1; i < weg.length - 1; i++) {
+        final a = weg[i], b = (a + weg[i + 1]) / 2;
+        linien.quadraticBezierTo(a.dx, a.dy, b.dx, b.dy);
+      }
+      linien.lineTo(weg.last.dx, weg.last.dy);
+    }
+    final rng = Rng(7919);
+    final liegt = <Offset>[];
+    final halm = Paint()
+      ..strokeWidth = 0.018
+      ..strokeCap = StrokeCap.round;
+    for (final m in linien.computeMetrics()) {
+      for (var s = 0.05; s < m.length; s += 0.52 + rng.nextDouble() * 0.12) {
+        final t = m.getTangentForOffset(s)!;
+        final quer = Offset(-t.vector.dy, t.vector.dx) * ((rng.nextDouble() - 0.5) * 0.18);
+        final o = t.position + quer;
+        if (liegt.any((l) => (l - o).distance < 0.4)) continue;
+        liegt.add(o);
+        final breit = 0.19 + rng.nextDouble() * 0.07, dreh = rng.nextDouble() * 6.28;
+        final ecken = [
+          for (var k = 0; k < 8; k++)
+            Offset.fromDirection(dreh + k * 0.785, breit * (0.84 + rng.nextDouble() * 0.26)),
+        ];
+        Path stein(double f, Offset v) {
+          final p = Path();
+          for (var k = 0; k < 8; k++) {
+            final a = o + v + ecken[k] * f, b = o + v + ecken[(k + 1) % 8] * f;
+            final mitte = (a + b) / 2;
+            k == 0 ? p.moveTo(mitte.dx, mitte.dy) : null;
+            final d = o + v + ecken[(k + 2) % 8] * f;
+            p.quadraticBezierTo(b.dx, b.dy, (b.dx + d.dx) / 2, (b.dy + d.dy) / 2);
+          }
+          return p..close();
+        }
+
+        final grau = mix(mix(const Color(0xFF8C877C), pal.fog, 0.12), rng.chance(0.5) ? const Color(0xFF6F6B66) : const Color(0xFF9A9178), rng.nextDouble() * 0.5);
+        c.drawPath(stein(1.14, const Offset(0.035, 0.035)), Paint()..color = withAlpha(_black, 0.34));
+        c.drawPath(stein(1, Offset.zero), Paint()..color = shade(grau, -0.3));
+        c.drawPath(stein(0.93, const Offset(-0.018, -0.018)), Paint()..color = grau);
+        c.drawPath(stein(0.6, const Offset(-0.04, -0.04)), Paint()..color = withAlpha(shade(grau, 0.22), 0.5));
+        for (var k = 0; k < 4; k++) {
+          final h = o + Offset.fromDirection(rng.nextDouble() * 6.28, breit * 1.02);
+          halm.color = withAlpha(rng.chance(0.5) ? const Color(0xFF4E7A3C) : const Color(0xFF2C4A22), 0.85);
+          c.drawLine(h, h + Offset(-0.05 - rng.nextDouble() * 0.04, -0.07 - rng.nextDouble() * 0.03), halm);
+        }
+      }
+    }
+  }
+
   /// Teppich über [feld] (ganze Kacheln): einzeln eine Brücke, in Reihe ein
   /// durchgehender Läufer mit Medaillons.
   void teppich(Canvas c, Rect feld) {

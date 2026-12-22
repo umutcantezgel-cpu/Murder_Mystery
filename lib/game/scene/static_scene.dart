@@ -394,6 +394,69 @@ class StaticScene {
     }
   }
 
+  /// Trittsteine über den Rasen: von Tür zu Tür und zu Bänken und Statuen, auf
+  /// dem kürzesten freien Weg und möglichst mit Abstand zur Mauer. Sie sind nur
+  /// gezeichnet und liegen allein dort, wo man ohnehin gehen kann.
+  Iterable<List<Offset>> _gartenwege(FloorGroup g) sync* {
+    if (!g.outdoor || g.style != 'grass') return;
+    const richtungen = [(0, -1), (1, 0), (0, 1), (-1, 0)];
+    final frei = g.tiles.where((t) => map.charAt(t.x, t.y) == TileChar.floor && (_dinge[t] == null || _dinge[t]!.type == 'rug')).toSet();
+    final alle = g.tiles.toSet();
+    final tueren = <Pt>[], ziele = <Pt>[];
+    for (final t in g.tiles) {
+      final ding = _dinge[t];
+      if (ding != null && (ding.type == 'statue' || ding.type == 'seat' || ding.type == 'fountain')) {
+        for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1)]) {
+          final n = Pt(t.x + dx, t.y + dy);
+          if (!frei.contains(n)) continue;
+          ziele.add(n);
+          break;
+        }
+      }
+      if (frei.contains(t) && richtungen.any((r) => _isDoor(t.x + r.$1, t.y + r.$2))) tueren.add(t);
+    }
+    if (tueren.isEmpty) return;
+    double kosten(Pt p) => richtungen.any((r) => !alle.contains(Pt(p.x + r.$1, p.y + r.$2))) ? 2.2 : 1;
+    Offset mitte(Pt p) => Offset(p.x + 0.5, p.y + 0.5);
+    final belegt = <Pt>{tueren.first};
+    for (final ziel in [...tueren.skip(1), ...ziele]) {
+      if (belegt.contains(ziel)) continue;
+      final weit = <Pt, double>{ziel: 0}, von = <Pt, Pt>{};
+      final offen = <Pt>[ziel];
+      Pt? treffer;
+      while (offen.isNotEmpty) {
+        offen.sort((a, b) => weit[b]!.compareTo(weit[a]!));
+        final p = offen.removeLast();
+        if (belegt.contains(p)) {
+          treffer = p;
+          break;
+        }
+        for (final (dx, dy) in richtungen) {
+          final n = Pt(p.x + dx, p.y + dy);
+          if (!frei.contains(n)) continue;
+          final k = weit[p]! + kosten(n);
+          if (k >= (weit[n] ?? double.infinity)) continue;
+          weit[n] = k;
+          von[n] = p;
+          if (!offen.contains(n)) offen.add(n);
+        }
+      }
+      if (treffer == null) continue;
+      final weg = <Pt>[treffer];
+      while (von[weg.last] != null && weg.last != ziel) {
+        weg.add(von[weg.last]!);
+      }
+      belegt.addAll(weg);
+      yield [for (final p in weg) mitte(p)];
+    }
+    // Das letzte Stück bis auf die Schwelle.
+    for (final t in tueren) {
+      for (final (dx, dy) in richtungen) {
+        if (_isDoor(t.x + dx, t.y + dy)) yield [mitte(t), mitte(t) + Offset(dx * 0.4, dy * 0.4)];
+      }
+    }
+  }
+
   /// Mauer an einer verschneiten Außenfläche: Auf ihr liegt Schnee.
   bool _amHof(int x, int y) {
     if (scenario.theme.weather != 'snow') return false;
@@ -620,6 +683,7 @@ class StaticScene {
       c.translate(-bounds.left, -bounds.top);
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
+      painter.trittsteine(c, _gartenwege(g));
       for (final f in teppiche) {
         if (tileSet.contains(Pt(f.left.floor(), f.top.floor()))) painter.teppich(c, f);
       }
