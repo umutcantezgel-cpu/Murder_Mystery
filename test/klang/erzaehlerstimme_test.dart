@@ -41,6 +41,13 @@ void main() {
     expect(a.datei('ravensmoor', 'intro.start', 'Regen.'), 'assets/klang/stimme/ravensmoor/intro-start.ogg');
     expect(a.datei('ravensmoor', 'intro.start', 'Schnee.'), isNull);
     expect(a.datei('ravensmoor', 'intro.auftrag.m', 'Regen.'), isNull);
+    // Auf Englisch gelten nur englische Aufnahmen.
+    a
+      ..sprache = 'en'
+      ..verzeichnis = {'gewoelbe': {'intro.start': 1}, 'en/ravensmoor': {'intro.start': Aufnahmen.pruefsumme('Rain.')}};
+    addTearDown(() => a.sprache = 'de');
+    expect(a.gibtEs('gewoelbe'), isFalse);
+    expect(a.datei('ravensmoor', 'intro.start', 'Rain.'), 'assets/klang/stimme/en/ravensmoor/intro-start.ogg');
   });
 
   test('Mehrere Felder sprechen nacheinander, keines fällt dem anderen ins Wort', () async {

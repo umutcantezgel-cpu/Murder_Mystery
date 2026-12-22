@@ -10,6 +10,10 @@
 Verworfene Abschnitte spricht der nächste Lauf mit neuer Saat. Fertige
 Abschnitte bleiben liegen, solange ihr Text gleich ist.
 
+Mit `--sprache=en` am Ende liest die Werkstatt die Übersetzungen aus
+content/sprachen/en/ und packt nach assets/klang/stimme/en/. Jede Sprache
+braucht ein eigenes Arbeitsverzeichnis.
+
 Stimme und Lizenz stehen in ../HERKUNFT.md.
 """
 import difflib
@@ -20,7 +24,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-STIMME, SPRACHE, RATE = 'javert', 'german', 24000
+RATE = 24000
+
+# Je Sprache: Stimme und Sprachmodell. Überall erzählt dieselbe gespendete Stimme.
+SPRACHEN = {'de': ('javert', 'german'), 'en': ('javert', 'english')}
+KURZ = 'de'
+STIMME, SPRACHE = SPRACHEN[KURZ]
 
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
@@ -40,7 +49,7 @@ AUSSPRACHE = {
 def gesprochen(text):
     """Der Text, wie ihn die Stimme bekommt."""
     t = re.sub(r'[„“‚‘"]', '', text).replace(' – ', ', ').replace('–', ', ').replace('…', '.')
-    return re.sub(r'\w+', lambda m: AUSSPRACHE.get(m[0], m[0]), t)
+    return re.sub(r'\w+', lambda m: AUSSPRACHE.get(m[0], m[0]), t) if KURZ == 'de' else t
 
 
 def abschnitte(text, laenge=190):
@@ -94,6 +103,10 @@ def texte(repo, arbeit):
         for f in sorted(index.glob('erzaehler-*.json')):
             for e in json.loads(f.read_text())['eintraege']:
                 t[e['id']] = e['text']
+        if KURZ != 'de':
+            tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
+            neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
+            t = {k: neu[x] for k, x in t.items() if x in neu}
         if t:
             alle[index.parent.name] = t
     arbeit.mkdir(parents=True, exist_ok=True)
@@ -129,11 +142,15 @@ def sprechen(arbeit, teil='0/1'):
             print(teil, j, len(offen), flush=True)
 
 
+KUERZEL = {'de': {'Dr': 'Doktor'}, 'en': {'Dr': 'Doctor', 'Mr': 'Mister', 'Mrs': 'Missus', 'St': 'Saint'}}
+
+
 def _glatt(t):
     from num2words import num2words
-    t = re.sub(r'\bDr\.', 'Doktor', t)
-    t = re.sub(r'\b1[1-9]\d\d\b', lambda m: num2words(int(m[0]), lang='de', to='year'), t)
-    t = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='de'), t.replace('%', ' prozent').replace(' Uhr', ' uhr'))
+    for kurz, lang in KUERZEL[KURZ].items():
+        t = re.sub(rf'\b{kurz}(\.|\b)', lang, t)
+    t = re.sub(r'\b1[1-9]\d\d\b', lambda m: num2words(int(m[0]), lang=KURZ, to='year'), t)
+    t = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang=KURZ), t.replace('%', ' prozent' if KURZ == 'de' else ' percent'))
     return re.sub(r'[^a-zäöü]', '', t.lower().replace('ß', 'ss'))
 
 
@@ -160,7 +177,7 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
         probe = librosa.resample(ton, orig_sr=RATE, target_sr=16000)
         wert, hoert = -1.0, ''
         for ohr in ohren:
-            teile, _ = ohr.transcribe(probe, language='de', beam_size=1, condition_on_previous_text=False, without_timestamps=True)
+            teile, _ = ohr.transcribe(probe, language=KURZ, beam_size=1, condition_on_previous_text=False, without_timestamps=True)
             text = ''.join(t.text for t in teile).strip()
             neuer = difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(text), autojunk=False).ratio()
             if neuer > wert:
@@ -196,7 +213,8 @@ def packen(repo, arbeit):
     verzeichnis = ziel / 'index.json'
     alle = json.loads(verzeichnis.read_text()) if verzeichnis.exists() else {}
     for akte, t in lade(arbeit).items():
-        (ziel / akte).mkdir(exist_ok=True)
+        akte = akte if KURZ == 'de' else f'{KURZ}/{akte}'
+        (ziel / akte).mkdir(parents=True, exist_ok=True)
         index, dauer = {}, 0.0
         for kennung, text in t.items():
             ton = [np.zeros(int(0.12 * RATE))]
@@ -234,4 +252,7 @@ def packen(repo, arbeit):
 
 if __name__ == '__main__':
     befehl, *rest = sys.argv[1:]
+    if rest and rest[-1].startswith('--sprache='):
+        KURZ = rest.pop().split('=')[1]
+        STIMME, SPRACHE = SPRACHEN[KURZ]
     {'texte': texte, 'sprechen': sprechen, 'pruefen': pruefen, 'packen': packen}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

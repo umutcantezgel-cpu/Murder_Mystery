@@ -19,6 +19,12 @@ class Aufnahmen {
 
   Map<String, Map<String, int>> _verzeichnis = const {};
 
+  /// Sprache der Erzähltexte (`de`, `en`). Andere Sprachen liegen unter
+  /// `assets/klang/stimme/<sprache>/<akte>/`.
+  String sprache = 'de';
+
+  String _platz(String akte) => sprache == 'de' ? akte : '$sprache/$akte';
+
   /// Liest das Verzeichnis. Fehlt es, gibt es keine Aufnahmen.
   Future<void> laden() async {
     try {
@@ -33,11 +39,11 @@ class Aufnahmen {
   set verzeichnis(Map<String, Map<String, int>> wert) => _verzeichnis = wert;
 
   /// Ist diese Akte eingesprochen?
-  bool gibtEs(String akte) => _verzeichnis[akte]?.isNotEmpty ?? false;
+  bool gibtEs(String akte) => _verzeichnis[_platz(akte)]?.isNotEmpty ?? false;
 
   /// Datei zum Baustein [kennung], wenn die Aufnahme zum [text] passt.
   String? datei(String akte, String kennung, String text) =>
-      _verzeichnis[akte]?[kennung] == pruefsumme(text) ? '$_ordner/$akte/${kennung.replaceAll('.', '-')}.ogg' : null;
+      _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? '$_ordner/${_platz(akte)}/${kennung.replaceAll('.', '-')}.ogg' : null;
 
   /// Prüfsumme eines Textes. Bleibt unter 2^53 und rechnet damit auch im
   /// Browser genau; dieselbe Rechnung steht in der Werkstatt.

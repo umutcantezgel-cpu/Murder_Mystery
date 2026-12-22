@@ -33,12 +33,13 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 
 ## Die Erzählerstimme
 
-Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaehler-*.json`.
+Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaehler-*.json`,
+auf Englisch deren Übersetzung aus `content/sprachen/en/<akte>.json`.
 
 | Baustein | Lizenz | Was daraus folgt |
 | --- | --- | --- |
 | Programm [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) 4.0.1 von Kyutai | MIT | nur Werkzeug, liegt dem Spiel nicht bei |
-| Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassung `german` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
+| Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassungen `german` und `english` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
 | Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
 
 - Die Nutzungsregeln des Modells verbieten Täuschung und das Nachahmen echter
@@ -46,6 +47,9 @@ Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaeh
   niemand aus.
 - Andere deutsche Stimmen fielen weg: „juergen“ hat keine erkennbare Herkunft,
   Piper „thorsten“ baut auf einem Modell mit Forschungslizenz auf.
+- Auf Englisch erzählt dieselbe Stimme. Die freien LibriVox-Stimmen des Modells
+  („peter_yearsley“ und andere) sind zwar CC0, gehören aber namentlich bekannten
+  Menschen, die ihre Stimme nicht für Sprachmodelle gespendet haben.
 - Eine Spracherkennung (Whisper large-v3-turbo, MIT) schreibt jede Aufnahme
   zurück; was vom Text abweicht, wird neu gesprochen.
 - Die Aufnahmen sind KI-erzeugt. Stores, die danach fragen, bekommen das so
@@ -86,3 +90,6 @@ je später der Abend und je wichtiger die Entscheidung ist.
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
 `werkstatt/film.py`; Stimme und Lizenz sind dieselben wie beim Erzähler.
+
+Das Soundtrack-Album (14 Stücke zum Durchhören als MP3 und FLAC) baut
+`werkstatt/album.py` aus denselben Dateien; es liegt nicht im Spiel.
