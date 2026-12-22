@@ -1,0 +1,96 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Kommissar ein Kostümtipp, drei Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "thea",
+      "kostuem": "Heller Arbeitskittel, dunkles Kleid, Pinsel in der Brusttasche",
+      "auftritt": [
+        "Richte anderen ungefragt den Kragen",
+        "Lob schöne Augenbrauen",
+        "Sag jedem, dass er müde aussieht"
+      ],
+      "satz": "Halt still, das haben wir gleich."
+    },
+    {
+      "figur": "bruno",
+      "kostuem": "Braune Strickjacke, Schiebermütze, Klebeband am Ärmel",
+      "auftritt": [
+        "Schau andere durch einen Fingerrahmen an",
+        "Antworte möglichst mit einem Wort",
+        "Nick lange, bevor du sprichst"
+      ],
+      "satz": "Bleib genau so stehen."
+    },
+    {
+      "figur": "vera",
+      "kostuem": "Langes rotes Kleid, helles Tuch, viel Schmuck",
+      "auftritt": [
+        "Such dir immer das beste Licht",
+        "Gib ungefragt Autogramme",
+        "Sprich so, dass alle dich hören"
+      ],
+      "satz": "Bitte von links, das ist meine gute Seite."
+    },
+    {
+      "figur": "voss",
+      "kostuem": "Dunkler Anzug, schmale Krawatte, Uhr zum Umhängen",
+      "auftritt": [
+        "Zähl leise Sekunden mit",
+        "Lass andere noch einmal hereinkommen",
+        "Schau oft auf die Uhr"
+      ],
+      "satz": "Noch einmal von vorn, und bitte."
+    },
+    {
+      "figur": "marlies",
+      "kostuem": "Hellblaues Kostüm oder Kleid, Perlen, ordentliche Frisur",
+      "auftritt": [
+        "Kündige alles an, auch Kleinigkeiten",
+        "Falte beim Sprechen die Hände",
+        "Lächle vor jedem Satz"
+      ],
+      "satz": "Und nun folgt eine kurze Pause."
+    },
+    {
+      "figur": "enzo",
+      "kostuem": "Blauer Overall, Halstuch, Arbeitsschuhe",
+      "auftritt": [
+        "Summ bei jeder Gelegenheit",
+        "Sprich mit beiden Händen",
+        "Prüf überall die Lampen"
+      ],
+      "satz": "Ein bisschen mehr Licht, und alles wird schön."
+    },
+    {
+      "figur": "poldi",
+      "kostuem": "Grüne Weste, Fliege, zwei ungleiche Schuhe",
+      "auftritt": [
+        "Mach zu allem ein passendes Geräusch",
+        "Klopf an, auch ohne Tür",
+        "Erzähl von deinem liebsten Klang"
+      ],
+      "satz": "Hört ihr das? Genau so klingt Regen."
+    },
+    {
+      "figur": "hedda",
+      "kostuem": "Gelber Rollkragenpullover, weite Hose, große Kopfhörer",
+      "auftritt": [
+        "Leg beim Zuhören den Kopf schräg",
+        "Lass lange Pausen",
+        "Bitte andere um Ruhe"
+      ],
+      "satz": "Pst, da war etwas."
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Beiger Trenchcoat, Hut, Notizbuch und Bleistift",
+      "auftritt": [
+        "Schreib auf, was andere sagen",
+        "Erklär, wie es wirklich geht",
+        "Frag freundlich noch einmal nach"
+      ],
+      "satz": "In Wirklichkeit läuft das ganz anders."
+    }
+  ]
+}

@@ -65,5 +65,15 @@
     "nachtLicht": 0.07,
     "ratsraum": "studio",
     "vorlage": "content/scenarios/ravensmoor.json"
-  }
+  },
+  "vorgeschichte": [
+    "haus",
+    "serie",
+    "quast",
+    "truppe",
+    "mittwoch",
+    "land",
+    "heute"
+  ],
+  "vorstellung": true
 }

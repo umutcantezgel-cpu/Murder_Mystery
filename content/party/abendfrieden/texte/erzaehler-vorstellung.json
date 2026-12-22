@@ -1,0 +1,55 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "In diesem Verein kennt jeder jeden, meistens sogar sehr genau. Damit ihr mithalten könnt, stellen wir uns kurz vor. Wer genannt wird, hebt die Hand oder wahlweise eine Zucchini."
+    },
+    {
+      "id": "vorstellung.gisela",
+      "text": "Gisela sieht man zuerst am Strohhut, denn der ragt über jede Hecke. Sie ist achtundsechzig und trägt Rosenrot, passend zu ihrem ganzen Stolz. Über den Zaun hinweg lächelt sie so freundlich, dass man sofort nach Unkraut in den eigenen Beeten schaut. Im Herbst kocht sie Birnenkompott für alle. Wer es nicht aufisst, wird beim nächsten Mal sehr aufrecht gegrüßt."
+    },
+    {
+      "id": "vorstellung.jutta",
+      "text": "Fragt Jutta nie, ob sie sich verrechnet hat. Sie ist fünfundfünfzig, klein und energisch, und seit vierzehn Jahren führt sie die Kasse. In ihrem Haar steckt eine Sonnenbrille, auf ihrer Bluse schwimmen Muscheln. Einmal suchte sie drei Nächte lang zwei Cent. Als sie wieder auftauchten, gab es Eis für alle. Die Rechnung für das Eis hat sie natürlich aufgehoben."
+    },
+    {
+      "id": "vorstellung.ruediger",
+      "text": "Bei Rüdiger geht alles etwas langsamer, sogar das Hallo. Er ist einundsechzig, trägt eine Weste mit unzählbar vielen Taschen und bindet Köder, die viel zu schön für Fische sind. Gefangen hat er seit Jahren nichts, und das stört ihn überhaupt nicht. Wer neben ihm sitzt, wird nach einer Weile ganz ruhig. Wer ihn etwas fragt, sollte Zeit und einen Klappstuhl mitbringen."
+    },
+    {
+      "id": "vorstellung.hannes",
+      "text": "Habt ihr schon gegessen? Falls nicht, regelt Hannes das. Er ist einundvierzig, kommt aus Hamburg und kocht aus Prinzip zu viel. Sein Geschirrtuch liegt immer über der Schulter, und an der Schürze sieht man, was es gestern gab. Beim Reden rührt er mit einem unsichtbaren Löffel in der Luft. Ein Nein lässt er gelten. Er stellt den Teller dann nur etwas näher."
+    },
+    {
+      "id": "vorstellung.hilde",
+      "text": "Hilde ist einundachtzig und länger hier als die meisten Bäume. In jedem Stuhl versinkt sie ein wenig, doch aus der Kitteltasche zaubert sie Bonbons, bis man die Finger voll hat. Ihre Brille sucht sie jeden Tag und findet sie jeden Tag auf der Nase. Mittags schläft sie genau eine Stunde. Wer sie weckt, bekommt trotzdem ein Bonbon, aber eines mit Lakritz."
+    },
+    {
+      "id": "vorstellung.tarek",
+      "text": "Bewegt euch jetzt bitte ganz langsam, denn hier kommt Tarek. Er ist dreiundzwanzig, studiert Musik und kümmert sich um die Bienen. Laut wird er nie, nicht einmal, wenn ihm jemand auf den Fuß tritt. Abends spielt er seinen Völkern auf der Geige vor. Bei Mozart sind sie fleißiger, sagt er. Bei Schlagern ziehen sie um."
+    },
+    {
+      "id": "vorstellung.walter",
+      "text": "Die Zeitung liegt schon am Tor, also war Walter bereits unterwegs. Er ist vierundsiebzig, war sein Leben lang Briefträger und hat vergessen, damit aufzuhören. Die alte Posttasche trägt er quer über der Brust. Zu jeder Adresse im Viertel kennt er den passenden Hund. Wer ihm eine Neuigkeit anvertraut, kann sicher sein: Sie kommt pünktlich an, und zwar nur dort."
+    },
+    {
+      "id": "vorstellung.swantje",
+      "text": "Passt auf, was ihr sagt, denn Swantje schreibt mit. Sie ist achtunddreißig, die Schriftführerin, und in ihrem Haar stecken so viele Kugelschreiber, dass Vögel es für ein Nest halten. Sie sammelt Sätze, die Leute nur einmal sagen. Ihre Protokolle sind berühmt, weil sie so kurz sind. Über die Sitzung im März steht dort nur: „Es wurde spät.“"
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Ein paar Mitglieder sind heute nicht mit am Tisch, aber sie sind da. Man findet sie hinter der nächsten Hecke. Grüßt sie freundlich, sie grüßen meistens zurück."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dann ist da noch der Neue von Parzelle dreizehn. Elf Jahre stand er auf der Warteliste, heute früh hat er endlich seinen Garten bekommen. Darin gedeihen bisher nur Brennnesseln. Er trägt Strohhut, nagelneue Gummistiefel und ein sehr entspanntes Gesicht. Von Beruf ist er Kommissar, aber davon will er heute nichts hören. Heute hat er nämlich frei."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dann ist da noch die Neue von Parzelle dreizehn. Elf Jahre stand sie auf der Warteliste, heute früh hat sie endlich ihren Garten bekommen. Darin gedeihen bisher nur Brennnesseln. Sie trägt Strohhut, nagelneue Gummistiefel und ein sehr entspanntes Gesicht. Von Beruf ist sie Kommissarin, aber davon will sie heute nichts hören. Heute hat sie nämlich frei."
+    }
+  ]
+}

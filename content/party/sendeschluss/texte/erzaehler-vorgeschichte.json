@@ -1,0 +1,35 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.haus",
+      "text": "Rückt ein wenig näher zusammen, denn diese Geschichte beginnt mit einem Flimmern. Es ist Januar, das Jahr heißt neunzehnhunderteinundsechzig, und im ganzen Land gibt es genau ein Fernsehprogramm. Wer keinen Apparat hat, klingelt beim Nachbarn und bringt Salzstangen mit. Gemacht wird das Programm auf einem Hügel vor der Stadt, im Fernsehhaus Tannenhöhe. Es ist ein nüchterner Neubau mit sehr langen Fluren. Drinnen ist es immer zu heiß, auch im Winter, denn Scheinwerfer kennen keine Jahreszeit. Fast alles wird live gesendet. Wer sich verspricht, verspricht sich vor Millionen. Und wer niest, der niest im ganzen Land."
+    },
+    {
+      "id": "vorgeschichte.serie",
+      "text": "Vor ein paar Wochen fing es an. Seitdem läuft jeden Mittwoch „Nebel über Dover“, und seitdem ist mittwochs nichts mehr wie früher. Die Kinos sind leer, die Straßenbahnen auch, und die Feuerwehr hofft auf einen ruhigen Abend. Die Geschichte spielt in England, in einem alten Herrenhaus. Der Nebel kommt aus einer Kanne, das Herrenhaus ist aus Sperrholz, und England liegt gleich neben der Kantine. Vera Sandow spielt die Lady des Hauses und trägt ein Kleid, das im Fernsehen grau aussieht. Es ist rubinrot. Das weiß nur, wer dabei ist. Alle anderen müssen es Vera glauben, und sie erwähnt es oft."
+    },
+    {
+      "id": "vorgeschichte.quast",
+      "text": "Geschrieben hat das alles ein Herr namens Leopold Quast. Er ist siebenundfünfzig, rund und zerzaust, und an seinem Mittelfinger sitzt ein Tintenfleck, der nie verschwindet. Früher schrieb er Hörspiele, heute hält er ein ganzes Land wach. Sagt man ihm, wie spannend es war, nickt er nur und fragt nach Kuchen. Über das Ende spricht er mit niemandem. Fragt ihn Voss, der Regisseur, dann sucht Quast plötzlich sehr gründlich seine Brille. Fragt ihn der Pförtner, sucht er sie auch. Einmal hat er im Schlaf geredet, erzählt man sich. Leider nur über Pflaumenkuchen."
+    },
+    {
+      "id": "vorgeschichte.truppe",
+      "text": "So eine Serie macht niemand allein. Da ist Thea in der Maske, die jedes Gesicht zuerst sieht und jedes ohne Puder kennt. Da ist Bruno hinter der Kamera, der am Tag ungefähr zwölf Wörter sagt, und drei davon sind sein eigener Name am Telefon. Da ist Voss mit seiner Stoppuhr. Er sagt „Und bitte“, sogar beim Bäcker. Und da sind die Leute für Licht, Ton und Geräusche, ohne die das Herrenhaus stumm und dunkel wäre. Sie streiten sich über alles, meistens über die Heizung. Doch sobald das rote Lämpchen brennt, halten alle gleichzeitig den Atem an."
+    },
+    {
+      "id": "vorgeschichte.mittwoch",
+      "text": "Ein Mittwoch auf der Tannenhöhe beginnt mit Kaffee und endet mit sehr viel mehr Kaffee. Mittags wird geprobt. Bruno klebt kleine Streifen auf den Fußboden, damit jeder weiß, wo er stehen muss. Thea klebt Augenbrauen an, damit jeder weiß, wer er ist. Am Nachmittag gehen immer drei Dinge kaputt, und zwei davon hatten gestern noch niemandem gehört. Vera spricht ihren Text dem Kühlschrank vor, denn der unterbricht sie nicht. Voss läuft dazwischen herum und zählt rückwärts. Ob am Abend alles klappt, weiß keiner. Genau darum schauen alle zu."
+    },
+    {
+      "id": "vorgeschichte.land",
+      "text": "Und wie das Land zuschaut! In Bremen verschiebt ein Tanzverein den Tango. In Kassel legt eine Hebamme das Telefon neben den Apparat. In jeder Bäckerei gibt es donnerstags nur ein Thema: Wer war es? Der Gärtner, sagen die einen. Der Butler, sagen die anderen, dabei kommt in der Serie gar kein Butler vor. Waschkörbe voller Briefe treffen auf der Tannenhöhe ein, die meisten für Vera. Ein paar sind für Thea, wegen der Frisuren. Einer war für Bruno, darin stand: „Bitte nicht so wackeln.“ Er hängt gerahmt über seinem Bett."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist wieder Mittwoch, und heute geht die Geschichte zu Ende. In der Kantine stehen schon Schnittchen für danach, unter einem Tuch und unter strenger Bewachung. Draußen fällt Eisregen, und der Hügel glänzt wie frisch gebohnert. Voss hat zwei saubere Hemden dabei, eines für die Sendung und eines für den Applaus. Thea hat extra Taschentücher besorgt, für alle anderen, wie sie sagt. Im ganzen Land rücken jetzt Leute Stühle zurecht. Irgendwo knistert die erste Salzstange. Die Scheinwerfer werden warm. Seid ihr so weit? Dann Ruhe bitte, alle auf ihre Plätze."
+    }
+  ]
+}

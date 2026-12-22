@@ -82,7 +82,8 @@ nicht und rätselt mit. Fehlt eine der Dateien im neuesten Release, liegt sie im
 
 Das Druckspiel, das **Kammerspiel** für 6 bis 20 Personen, erstellt die App: Detektei → **PDFs zum Ausdrucken**,
 ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPhone und im Browser speicherst oder
-teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**.
+teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
+gibt sie im Schlosskeller, in Sendeschluss 1961 und in Mord im Abendfrieden.
 
 **Prüfen (optional):** Lade `SHA256SUMS.txt` in denselben Ordner und führe `sha256sum -c SHA256SUMS.txt` aus.
 
@@ -149,9 +150,10 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      Ausdrucken** ganz oben in der Detektei.
    - *Länge des Abends* (Schlosskeller): **Kurzer Abend** oder **Langer Abend**. Der lange Abend ist ein
      Streifzug durch Schloss, Hof und Garten, mit Vorspiel am Anfang und Morgen am Ende.
-   - *Einstimmung* (Schlosskeller): der Schalter **Vorgeschichte und Vorstellung**. Er ist anfangs an. Dann
-     liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt jede Figur vor (Abschnitt 6). Darunter
-     steht, wie lange das dauert: etwa 7 Minuten bis 8 Rollen, 9 Minuten bis 14 Rollen, 11 Minuten bei mehr.
+   - *Einstimmung* (Schlosskeller, Sendeschluss 1961, Mord im Abendfrieden): der Schalter **Vorgeschichte und
+     Vorstellung**. Er ist anfangs an. Dann liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt
+     jede Figur vor (Abschnitt 6). Darunter steht, wie lange das dauert: etwa 7 Minuten bis 8 Rollen, 9 Minuten bis
+     14 Rollen, 11 Minuten bei mehr.
    - *Dein Moment* (Schlosskeller): der Schalter **Heimliche Züge in jeder Runde**. Er ist anfangs an. Dann zieht
      jede Rolle in jeder Runde geheim einen Zug (Abschnitt 6). Ist er aus, spielt ihr die Gruppenwahl wie bisher.
    - *Rundendauer*: 20, 30, 45 oder 60 Minuten. Im Schlosskeller sind es beim kurzen Abend 10, 15 oder 20 Minuten,
@@ -326,7 +328,10 @@ eigene Rolle und keine Stimme. Sie verfolgen den öffentlichen Verlauf mit.
 - **Alle Geräte brauchen dieselbe App-Version.** Seit „Dein Moment“ gilt eine neue Fassung des Online-Protokolls.
   Ältere Apps kommen nicht in den Raum („Diese App-Version passt nicht zum Raum“).
 
-### 5.4 Einstimmung und Erzählerakte (Schlosskeller)
+### 5.4 Einstimmung und Erzählerakte
+
+Die Einstimmung gibt es im Schlosskeller, in Sendeschluss 1961 und in Mord im Abendfrieden, die Erzählerakte nur
+im Schlosskeller.
 
 **Wer die Einstimmung liest.** Vorgeschichte und Vorstellung liest, wer auch sonst vorliest.
 
@@ -376,13 +381,14 @@ auch die Geheimnisse nicht vorab kennen. Mehr dazu in [Druckspiel Schlosskeller]
 ## 6. Der Ablauf eines Abends
 
 Die Abschnitte kommen in dieser Reihenfolge: **Rollen → Einstimmung → Vorspiel → Intro → drei Runden →
-Anklage → Finale → Auflösung → Ende → Belohnung.** Die Einstimmung gibt es nur im Schlosskeller mit dem Schalter
-„Vorgeschichte und Vorstellung“, das Vorspiel nur im langen Abend.
+Anklage → Finale → Auflösung → Ende → Belohnung.** Die Einstimmung gibt es im Schlosskeller, in
+Sendeschluss 1961 und in Mord im Abendfrieden, mit dem Schalter „Vorgeschichte und Vorstellung“, das Vorspiel nur
+im langen Abend.
 
 **Einstimmung.** Sie kommt nach dem Rollenlesen, vor allem anderen.
 
-- **Vorgeschichte:** sieben kurze Teile, zusammen etwa fünf Minuten. Sie erzählen vom Schloss, von Herrn Schneider,
-  wie die Clique entstand und wie es zu diesem Abend kam. Alles spielt *vor* dem Abend und verrät nichts über den
+- **Vorgeschichte:** sieben kurze Teile, zusammen etwa fünf Minuten. Im Schlosskeller erzählen sie vom Schloss, von
+  Herrn Schneider, wie die Clique entstand und wie es zu diesem Abend kam. Alles spielt *vor* dem Abend und verrät nichts über den
   Fall. Oben steht der Kapitelzähler, etwa „Vorgeschichte · 3 von 7“, mit einem Titel. Der Titel wird nicht
   vorgelesen.
 - **Vorstellung:** Danach stellt der Erzähler jede Figur am Tisch vor, in der Reihenfolge der Rollen. Wer genannt

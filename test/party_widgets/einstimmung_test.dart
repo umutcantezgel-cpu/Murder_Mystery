@@ -8,12 +8,14 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
 import 'package:mordakte/party/bildschirme/einstimmung.dart';
 import 'package:mordakte/party/bildschirme/erzaehlerpult.dart';
 import 'package:mordakte/party/bildschirme/intro.dart';
 import 'package:mordakte/party/bildschirme/rundgang.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/erzaehler_ausgabe.dart';
 import 'package:mordakte/party/party_seite.dart';
 import 'package:mordakte/party/sitzung.dart';
@@ -235,4 +237,24 @@ void main() {
       expect(t.takeException(), isNull, reason: '$figur');
     }
   });
+
+  for (final akte in ['sendeschluss', 'abendfrieden']) {
+    testWidgets('$akte: Die Einstimmung aus dem Bündel läuft mit Vorstellungskarte und Satz bis zur Einleitung', (t) async {
+      final daten = (await t.runAsync(() => PartyDaten.laden(rootBundle, fall: akte)))!;
+      final e = daten.einstimmung!;
+      final s = PartySitzung(daten, salz: 'einstimmung-$akte')..einrichten(rollen: 4, detektiv: 'w', einstimmung: true);
+      bisZurEinleitung(s);
+      expect(s.einstimmungSchritte, e.schritte(rollen: 4, detektiv: 'w'));
+      final figur = daten.kanon.figuren.first['id'] as String;
+      _bisFigur(s, figur);
+      await _zeige(t, EinstimmungBildschirm(sitzung: s));
+      expect(_inKarte(find.textContaining(daten.steckbriefe!.von(figur).satz)), findsOneWidget);
+      expect(t.takeException(), isNull);
+      while (s.einstimmung != null) {
+        s.einstimmungWeiter();
+      }
+      expect(s.kannWeiter, isTrue);
+      await t.pumpWidget(const SizedBox.shrink());
+    });
+  }
 }

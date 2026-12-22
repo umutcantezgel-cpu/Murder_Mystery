@@ -1,0 +1,96 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Kommissar ein Kostümtipp, drei Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "gisela",
+      "kostuem": "Rosa oder rotes Sommerkleid, Hut mit Band",
+      "auftritt": [
+        "Lob fremde Blumen, aber mit Zögern",
+        "Halte das Kinn immer oben",
+        "Zupf welke Blätter ab"
+      ],
+      "satz": "Ach, das ist doch nur Unkraut."
+    },
+    {
+      "figur": "jutta",
+      "kostuem": "Türkise Bluse, helle Hose, Sonnenbrille, Taschenrechner",
+      "auftritt": [
+        "Rechne alles laut nach",
+        "Frag bei jedem Teller nach dem Preis",
+        "Schreib auf, wer was genommen hat"
+      ],
+      "satz": "Das macht zusammen genau nichts, bitte."
+    },
+    {
+      "figur": "ruediger",
+      "kostuem": "Grüne Weste mit vielen Taschen, bequemer Hut",
+      "auftritt": [
+        "Lass dir mit jeder Antwort Zeit",
+        "Setz dich hin, sobald es geht",
+        "Erzähl von einem riesigen Fisch"
+      ],
+      "satz": "Immer mit der Ruhe."
+    },
+    {
+      "figur": "hannes",
+      "kostuem": "Gelbe Schürze, gestreiftes Hemd, Geschirrtuch über der Schulter",
+      "auftritt": [
+        "Frag jeden, ob er satt ist",
+        "Rühr beim Reden in der Luft",
+        "Probier alles und nick zufrieden"
+      ],
+      "satz": "Ein Löffel geht immer noch."
+    },
+    {
+      "figur": "hilde",
+      "kostuem": "Bunte Kittelschürze, dicke Socken, große Brille",
+      "auftritt": [
+        "Verteil Bonbons an alle",
+        "Such deine Brille auf der Nase",
+        "Nenn jeden „mein Kind“"
+      ],
+      "satz": "Nimm ein Bonbon, dann reden wir."
+    },
+    {
+      "figur": "tarek",
+      "kostuem": "Helles Leinenhemd, weiße Hose, Hut mit Tüll",
+      "auftritt": [
+        "Beweg dich wie in Zeitlupe",
+        "Sprich leiser als alle anderen",
+        "Summ ab und zu einen Ton"
+      ],
+      "satz": "Ganz ruhig, sie tut dir nichts."
+    },
+    {
+      "figur": "walter",
+      "kostuem": "Grünes Polohemd, Umhängetasche, Zeitung unter dem Arm",
+      "auftritt": [
+        "Halte den Rücken immer gerade",
+        "Überreich alles wie einen Brief",
+        "Frag nach der richtigen Hausnummer"
+      ],
+      "satz": "Bitte hier unterschreiben."
+    },
+    {
+      "figur": "swantje",
+      "kostuem": "Blaues Kleid, Turnschuhe, mehrere Stifte im Haar",
+      "auftritt": [
+        "Schreib mit, wenn jemand redet",
+        "Lies Sätze noch einmal vor",
+        "Streich gern ein Wort durch"
+      ],
+      "satz": "Darf ich das so aufschreiben?"
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Strohhut, kurzes Hemd, saubere Gummistiefel",
+      "auftritt": [
+        "Betone, dass du heute frei hast",
+        "Schau neugierig über jeden Zaun",
+        "Frag freundlich noch einmal nach"
+      ],
+      "satz": "Eigentlich habe ich heute frei."
+    }
+  ]
+}

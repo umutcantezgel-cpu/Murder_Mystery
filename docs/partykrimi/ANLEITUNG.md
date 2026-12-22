@@ -188,7 +188,7 @@ und rätselt mit. Deshalb gehört die Erzählerakte **nicht** zum Kammerspiel, u
 So bekommt ihr sie:
 
 - **Am Abend:** In der offenen Erzählerakte am Erzähler-Platz steht **Als PDF** (siehe
-  [Anleitung, Abschnitt 5.4](../ANLEITUNG.md#54-einstimmung-und-erzählerakte-schlosskeller)). Die Datei hat die
+  [Anleitung, Abschnitt 5.4](../ANLEITUNG.md#54-einstimmung-und-erzählerakte)). Die Datei hat die
   Fassung, die der Erzähler gerade sieht, mit „Dein Moment“ also die Sterne, und die Personenzahl des Abends.
 - **Am Release:** `erzaehlerakte.pdf` (ohne „Dein Moment“) und `erzaehlerakte-dein-moment.pdf` (je Figur die zwei
   Ziele aus „Dein Moment“) hängen an jedem Release (siehe

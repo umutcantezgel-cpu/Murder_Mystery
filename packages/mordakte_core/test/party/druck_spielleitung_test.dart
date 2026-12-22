@@ -426,9 +426,9 @@ void main() {
       }
     });
 
-    test('andere Akten: keine Einstimmung, also keine Abschnitte; die neuen Bausteine gibt es nur im Schlosskeller', () {
+    test('Akten ohne Einstimmung: keine Abschnitte; die neuen Bausteine gibt es nur im Schlosskeller', () {
       final basis = Textsammlung.lade((p) => leseJson('$repoWurzel/content/party/basis-ui/$p'));
-      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
+      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
         expect(Einstimmung.aus(ladeKanon(akte)), isNull, reason: akte);
       }
       for (final kennung in ['ui.druck.spielleitung.vorgeschichte', 'ui.druck.spielleitung.gespielt', 'ui.druck.spielleitung.ohne_moment']) {

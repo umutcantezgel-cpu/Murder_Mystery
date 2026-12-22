@@ -63,7 +63,11 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
-      "inhalt": "5d0fc6658cd09bae"
+      "faehigkeiten": [
+        "steckbriefe",
+        "einstimmung"
+      ],
+      "inhalt": "15a8a96163352724"
     },
     {
       "id": "abendfrieden",
@@ -72,7 +76,11 @@
       "ton": "Humor",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
-      "inhalt": "546391f79ecfe50c"
+      "faehigkeiten": [
+        "steckbriefe",
+        "einstimmung"
+      ],
+      "inhalt": "d21a78dfd4a42fa0"
     }
   ]
 }

@@ -11,14 +11,20 @@ import 'kanon_hilfe.dart';
 
 const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden'];
 
+/// Akten neben dem Schlosskeller mit eigener Vorgeschichte und Vorstellung.
+const _mitEinstimmung = {'sendeschluss', 'abendfrieden'};
+
 void main() {
   group('Kanon und Einstimmung.aus', () {
-    test('Nur der Schlosskeller hat eine Einstimmung; die anderen Akten bleiben ohne vorgeschichte.* und vorstellung.*', () {
+    test('Schlosskeller, Sendeschluss und Abendfrieden haben eine Einstimmung; die anderen Akten bleiben ohne vorgeschichte.* und vorstellung.*', () {
       for (final a in _akten) {
         final k = ladeKanon(a);
         final katalog = Erzaehler(k).katalog().where((x) => x.startsWith('vorgeschichte.') || x.startsWith('vorstellung.'));
         if (a == 'schlosskeller') {
           expect([k.vorgeschichte, k.vorstellung], [fixtureTeile, true], reason: a);
+          expect(katalog, Einstimmung.aus(k)!.katalog(), reason: a);
+        } else if (_mitEinstimmung.contains(a)) {
+          expect([k.vorgeschichte?.length, k.vorstellung], [7, true], reason: a);
           expect(katalog, Einstimmung.aus(k)!.katalog(), reason: a);
         } else {
           expect([k.vorgeschichte, k.vorstellung, Einstimmung.aus(k)], [null, false, null], reason: a);

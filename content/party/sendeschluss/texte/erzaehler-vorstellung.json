@@ -1,0 +1,55 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "Eine Sendung ist nur so gut wie die Leute dahinter. Zeit, dass ihr sie seht. Wer genannt wird, tritt kurz ins Licht. Applaus ist erlaubt, denn wir sind noch nicht auf Sendung."
+    },
+    {
+      "id": "vorstellung.thea",
+      "text": "In den Stuhl von Thea setzt sich jeder einmal, und danach sieht jeder besser aus. Sie ist vierundvierzig und Maskenbildnerin, mit aufgekrempelten Ärmeln und immer mit Puder an der Nase, meistens an fremden. Beim Reden wirbelt ein Pinsel durch ihre Hand. Wer schlecht geschlafen hat, braucht es ihr nicht zu erzählen. Sie hat es schon gesehen und zugedeckt."
+    },
+    {
+      "id": "vorstellung.bruno",
+      "text": "Bruno spricht nur, wenn ein Bild es nicht besser kann. Er ist sechsunddreißig, groß und hager, und seine kamelbraune Strickjacke hat Flicken aus Leder. Kommt ihm jemand entgegen, kneift er ein Auge zu und hebt den Daumen. Das ist keine Unhöflichkeit. Er stellt nur scharf. Ein Lächeln von ihm gilt im Haus als kleine Sensation."
+    },
+    {
+      "id": "vorstellung.vera",
+      "text": "Kinn hoch, Schultern gerade, ein Schritt ins Licht: So betritt Vera sogar die Kantine. Sie ist neununddreißig, und auf der Straße rufen ihr Leute den Namen ihrer Rolle nach. Sie dreht sich jedes Mal um. Körbeweise bekommt sie Post, und jeden Brief beantwortet sie selbst. Nur vor dem Frühstück sollte man sie nicht ansprechen. Da ist sie noch Privatperson."
+    },
+    {
+      "id": "vorstellung.voss",
+      "text": "Voss ist achtundvierzig, gerade wie ein Lineal und ungefähr so gesprächig. Er ist der Regisseur, und seine Stoppuhr trägt er wie andere Leute einen Orden. Hinter dem Ohr steckt ein angekauter Rotstift. Sein Frühstücksei kocht auf die Sekunde genau. Wer sich verspätet, bekommt keinen Ärger, sondern eine Zahl. Meistens sagt er sie so, dass Ärger netter gewesen wäre."
+    },
+    {
+      "id": "vorstellung.marlies",
+      "text": "Einen guten Abend wünscht Marlies, und wenn sie das sagt, wird er es auch. Sie ist siebenundzwanzig und die Ansagerin des Hauses, im himmelblauen Kostüm mit Perlenkette. Ihr Lächeln dauert genau drei Sekunden. Zu Hause sagt sie ihrer Mutter das Mittagessen an. Es gibt dort nie einfach Kartoffeln. Es gibt immer: im Anschluss Kartoffeln."
+    },
+    {
+      "id": "vorstellung.enzo",
+      "text": "Wo es hell ist, war Enzo schon da. Er ist vierundzwanzig, kommt aus Verona und trägt einen blauen Overall mit Halstuch. Sein Deutsch hat er aus dem Kino, darum klingt sogar seine Einkaufsliste ein wenig dramatisch. Bei der Arbeit summt er vor sich hin. Wer genau hinhört, erkennt am Lied, ob gleich die Sonne aufgeht oder ein Gewitter kommt."
+    },
+    {
+      "id": "vorstellung.poldi",
+      "text": "Nicht erschrecken, das war nur Poldi. Er ist einundsechzig, kommt aus Wien und macht Geräusche, seit es Mikrofone gibt. An den Füßen trägt er zwei verschiedene Schuhe, einen für den Herrn und einen für die Dame. Türklinken sammelt er wie andere Leute Briefmarken. Man kann sich herrlich mit ihm unterhalten. Man weiß nur nie, ob es gerade wirklich geklopft hat."
+    },
+    {
+      "id": "vorstellung.hedda",
+      "text": "Hedda hört euch schon, bevor ihr um die Ecke kommt. Sie ist vierunddreißig und Tonmeisterin, und die Kopfhörer hängen immer um ihren Hals. Beim Zuhören legt sie den Kopf schräg wie ein kluger Vogel. Auf ihrem Dach nimmt sie Regen auf und sortiert ihn nach Wochentagen. Reden müsst ihr mit ihr nicht viel. Atmen genügt, den Rest hört sie heraus."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Einige aus dem Haus bleiben heute Abend hinter der Kamera. Ihr begegnet ihnen trotzdem. Seid nett zu ihnen, denn sie bestimmen über Licht, Ton und Schnittchen."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dann ist da noch der Fachberater dieser Serie, im Hauptberuf Kommissar. Seit der ersten Folge sitzt er im beigen Trenchcoat auf einem Klappstuhl und erklärt, wie so etwas in Wirklichkeit geht. Alle nicken freundlich. Dann machen sie es anders. Sein Notizbuch ist trotzdem fast voll, und wer hineinschauen möchte, darf ihm vorher einen Kaffee bringen."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dann ist da noch die Fachberaterin dieser Serie, im Hauptberuf Kommissarin. Seit der ersten Folge sitzt sie im beigen Trenchcoat auf einem Klappstuhl und erklärt, wie so etwas in Wirklichkeit geht. Alle nicken freundlich. Dann machen sie es anders. Ihr Notizbuch ist trotzdem fast voll, und wer hineinschauen möchte, darf ihr vorher einen Kaffee bringen."
+    }
+  ]
+}

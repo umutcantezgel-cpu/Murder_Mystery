@@ -59,7 +59,8 @@ danach je Gerät:
 - **Browser** (auch Safari am iPhone): zweiter Tipp. **Herunterladen** legt die Datei in den Download-Ordner; kann
   der Browser teilen, steht daneben **Teilen**.
 
-Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht**.
+Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht** (Schlosskeller,
+Sendeschluss 1961 und Mord im Abendfrieden).
 
 ### 2. Starten
 
@@ -117,11 +118,12 @@ Tisch) und bei Funden beim Erkunden.
 | **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | – |
 | **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | – |
 | **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | – |
-| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | – |
-| **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | – |
+| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | Einstimmung, Steckbriefe |
+| **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | Einstimmung, Steckbriefe |
 
-Einstimmung, Erzählerakte und „Dein Moment“ gibt es nur im Schlosskeller (Fähigkeiten `einstimmung`,
-`erzaehlerakte`, `einfluss` in `content/party/akten.json`). Gewölbe, Ravensmoor, Nachtexpress und Blue Palm laufen
+Die Einstimmung gibt es im Schlosskeller, in Sendeschluss 1961 und in Mord im Abendfrieden, Erzählerakte und
+„Dein Moment“ nur im Schlosskeller (Fähigkeiten `einstimmung`, `erzaehlerakte`, `einfluss` in
+`content/party/akten.json`). Gewölbe, Ravensmoor, Nachtexpress und Blue Palm laufen
 bitgleich wie vorher; das prüft `einfluss_gating_test` gegen einen Schnappschuss von vor dem Finale. Die Reihenfolge steht in
 `content/party/akten.json`. Die Druckfassung des Schlosskellers, das Kammerspiel (Fähigkeit `druckspiel`), beschreibt
 [docs/partykrimi/ANLEITUNG.md](docs/partykrimi/ANLEITUNG.md). Ihr Inhalt liegt mit eigenem Schema unter

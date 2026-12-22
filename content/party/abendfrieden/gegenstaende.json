@@ -230,7 +230,7 @@
     },
     {
       "id": "blaue_plane",
-      "name": "Große blaue Plane in Juttas Garten",
+      "name": "Große blaue Plane",
       "beschreibung": "Eine blaue Plane, größer als ein Auto. Sie bewegt sich, obwohl kein Wind geht.",
       "lage": {
         "einrichtung": "blaue_plane",

@@ -1,0 +1,35 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.anlage",
+      "text": "Lehnt euch zurück und stellt euch einen sehr langen Sommer vor. Hinter dem Bahndamm, wo die Stadt schon müde wird, führt eine Unterführung ins Grüne. Dahinter liegt der Kleingartenverein Abendfrieden. Er besteht aus vielen kleinen Gärten mit vielen hohen Hecken, und jede davon ist gerade wie ein Lineal. Es gibt ein Vereinsheim, eine Festwiese und eine Warteliste. Die Warteliste ist das Älteste im ganzen Verein. Manche Leute melden ihre Kinder an, bevor sie einen Namen haben. Alle paar Minuten fährt oben ein Zug vorbei. Dann winken alle, und manchmal winkt sogar jemand zurück."
+    },
+    {
+      "id": "vorgeschichte.ordnung",
+      "text": "Ein Verein braucht Regeln, und dieser hier hat besonders viele. Sie stehen in einem grünen Heftchen mit neunundvierzig Paragrafen. Darin steht, wie hoch eine Hecke sein darf, wie breit ein Weg und wie laut ein Rasenmäher. Es gibt einen Paragrafen über Planschbecken und einen über Wäscheleinen. Es gibt sogar einen über das Pfeifen vor dem Frühstück. Jutta, die Kassenwartin, kennt alle auswendig und kann sie auf Wunsch rückwärts. Rüdiger, der Angler, benutzt das Heftchen als Untersetzer. Gelesen haben es beide. Verstanden hat Paragraf dreiundzwanzig bis heute niemand, und trotzdem wird er streng befolgt."
+    },
+    {
+      "id": "vorgeschichte.halm",
+      "text": "Über das alles wacht Siegfried Halm. Er ist siebzig, lang und dünn wie ein Bohnenstock und seit zweiundzwanzig Jahren Vorsitzender. In seiner Brusttasche steckt ein Zollstock, und den zieht er schneller als andere Leute ihren Regenschirm. Gemessen wird immer zweimal. Hannes, der Koch, behauptet, Halm habe einmal eine Pfütze ausgemessen. Gisela behauptet, sie sei zu breit gewesen. Beliebt ist er nicht gerade. Doch wer im Winter am Zaun vorbeigeht, sieht Licht in seinem Glashaus. Dann sitzt er zwischen den Tomaten und wünscht jeder einzelnen eine gute Nacht, mit Namen."
+    },
+    {
+      "id": "vorgeschichte.nachbarn",
+      "text": "Wer hier einen Garten hat, bekommt Nachbarn dazu, ob er will oder nicht. Gisela zieht Rosen, und wer daran vorbeigeht, wird unwillkürlich langsamer. Hannes kocht für zwölf Leute und wundert sich jeden Tag, dass nur drei kommen. Jutta leiht jedem eine Leiter und schreibt es auf. Rüdiger leiht niemandem etwas, aber er sitzt gern dabei, wenn man etwas sucht. Man streitet sich über Laub, Schatten und Schnecken. Man grüßt sich trotzdem, notfalls mit der Gießkanne. Und wenn jemand krank ist, stehen am nächsten Morgen fünf Töpfe Suppe vor dem Tor."
+    },
+    {
+      "id": "vorgeschichte.stille",
+      "text": "Einmal im Jahr geschieht hier etwas Seltsames. Mitten im Sommerfest, wenn die Lampions leuchten und alle durcheinanderreden, wird es plötzlich ganz still. Zehn Minuten lang darf niemand einen Laut machen. Kein Lachen, kein Husten, kein Löffel im Glas. So will es das grüne Heftchen, damit der Verein seinen Namen verdient. Im Ernst nimmt das kaum jemand, aber mitmachen tun alle. Jutta zählt dabei bis sechshundert. Gisela sagt, man höre in dieser Zeit die Rosen denken. Rüdiger ist schon zweimal dabei eingeschlafen. Und Hannes hat jedes Mal genau dann Schluckauf."
+    },
+    {
+      "id": "vorgeschichte.zucchini",
+      "text": "Dieser Sommer war heiß, und er war lang. Seit Wochen hat es nicht geregnet, und gegossen werden darf nur noch mit der Kanne. Die Wiese knistert beim Gehen. Den Tomaten ist zu warm, den Schnecken auch. Nur die Zucchini haben nichts davon mitbekommen. Sie werden jeden Tag länger, dicker und mehr. Rüdiger bekam neulich drei Stück geschenkt und brachte sie nachts heimlich zurück. Gisela legt ihre in fremde Fahrradkörbe. Hannes kocht sie, brät sie und spricht ihnen gut zu. Und Jutta hat vorgeschlagen, den Mitgliedsbeitrag künftig in Zucchini zu bezahlen."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist Samstag, und heute ist Sommerfest. Seit dem Morgen hängen die Lampions, und jemand hat die Festbänke abgewischt. Auf dem Buffet stehen neun Kuchen. Alle sind aus Zucchini, und jeder tut überrascht. Hannes hat Linsen aufgesetzt. Gisela trägt ihr bestes Kleid, Rüdiger seine beste Weste, und das ist dieselbe wie immer. Jutta sitzt schon an der Kasse. Weit hinten über der Stadt steht eine dunkle Wolke, aber die schaut bestimmt nur zu. Kommt durch die Unterführung und dann immer den Hecken nach. Das Tor steht noch offen."
+    }
+  ]
+}

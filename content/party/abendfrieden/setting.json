@@ -65,5 +65,15 @@
     "nachtLicht": 0.09,
     "ratsraum": "festwiese",
     "vorlage": "content/scenarios/ravensmoor.json"
-  }
+  },
+  "vorgeschichte": [
+    "anlage",
+    "ordnung",
+    "halm",
+    "nachbarn",
+    "stille",
+    "zucchini",
+    "heute"
+  ],
+  "vorstellung": true
 }
