@@ -27,6 +27,8 @@ Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, �
 
 - **Name:** Mordakte · **Entwickler und Publisher:** wie im Vertrag · **Preis:** kostenlos (keine Käufe, keine Werbung)
 - **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
+  In der Beschreibung stehen vier Schleifen aus dem Spiel. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
+  hochladen, dann den Text einfügen. Neu aufnehmen: `node tool/steam/trailer/schleifen.mjs`.
 - **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Nur
   der Erzähler spricht, die Figuren nicht.
 - **Genres:** Adventure, Gelegenheitsspiel

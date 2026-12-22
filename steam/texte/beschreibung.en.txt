@@ -2,7 +2,10 @@
 
 Mordakte turns your evening into a murder mystery. You play the guests, one of you did it, and the detective has until morning to find out who.
 
+[img]{STEAM_APP_IMAGE}/extras/tatort.gif[/img]
+
 [h2]Six cases[/h2]
+[img]{STEAM_APP_IMAGE}/extras/akten.gif[/img]
 [list]
 [*][b]Spuk im Schlosskeller[/b]: a party behind thick castle walls, a bang, then darkness
 [*][b]Spuk im Gewölbe[/b]: a birthday at Schartenfels Castle
@@ -13,6 +16,7 @@ Mordakte turns your evening into a murder mystery. You play the guests, one of y
 [/list]
 
 [h2]Investigate like in a film[/h2]
+[img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
 Every case lies on your desk as a file, with dossiers, reports, evidence, stamps and seals. Walk through the scene, question suspects, search rooms and roll the dice to see whether your search succeeds. Talk to witnesses in a friendly way, press them or bluff. What you say decides what becomes of them in the end.
 
 [h2]How you play[/h2]
@@ -24,6 +28,7 @@ Every case lies on your desk as a file, with dossiers, reports, evidence, stamps
 [/list]
 
 [h2]Fair to the end[/h2]
+[img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
 Every case can be solved. In most cases the culprit changes with the case code, and the clues stay fair. At the end you make your accusation, and the solution shows who it was and why. Share the case code and friends play the same case without spoilers.
 
 [h2]For every evening[/h2]

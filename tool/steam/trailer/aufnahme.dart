@@ -85,6 +85,8 @@ void main() {
   final namen = (Platform.environment['SZENE'] ?? '').split(',');
   final probe = Platform.environment['PROBE'] == '1';
   final probeTakt = int.parse(Platform.environment['PROBETAKT'] ?? '45');
+  // Für die Schleifen der Shopseite: Steam empfiehlt Bilder ohne Text.
+  final ohneText = Platform.environment['OHNE_TEXT'] == '1';
   final ziel = Platform.environment['ZIEL'] ?? 'build/trailer';
 
   for (final name in namen) {
@@ -107,7 +109,7 @@ void main() {
         await ladeKartenKatalog();
         await t.pumpWidget(RepaintBoundary(
           key: _flaeche,
-          child: Einblendung(zeit: zeit, zeilen: szene.zeilen, fahrt: szene.fahrt, child: _spiel(szene, app, zeit)),
+          child: Einblendung(zeit: zeit, zeilen: ohneText ? const [] : szene.zeilen, fahrt: szene.fahrt, child: _spiel(szene, app, zeit)),
         ));
         if (szene.schluss) {
           await precacheImage(_held, _flaeche.currentContext!);
