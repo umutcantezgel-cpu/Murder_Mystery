@@ -74,13 +74,17 @@ function seite(sprache) {
   const t = texte[sprache];
   const andere = sprache === 'de' ? 'en' : 'de';
   // Vorschaubilder in Messengern brauchen eine volle Adresse; ohne `webadresse` bleiben sie weg.
+  // bilder/vorschau-*.jpg ist die Funktionsgrafik aus bilder.mjs (play/<sprache>/images/featureGraphic.png).
   const teilen = adresse
     ? `
 <link rel="canonical" href="${adresse}/${seiten[sprache]}">
 <link rel="alternate" hreflang="de" href="${adresse}/${seiten.de}">
 <link rel="alternate" hreflang="en" href="${adresse}/${seiten.en}">
 <meta property="og:url" content="${adresse}/${seiten[sprache]}">
-<meta property="og:image" content="${adresse}/icons/Icon-512.png">`
+<meta property="og:image" content="${adresse}/bilder/vorschau-${sprache}.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">`
     : '';
   const mappen = akten.map((a, i) => `
     <li class="mappe" style="--reiter: ${[4, 34, 62][i % 3]}%">
