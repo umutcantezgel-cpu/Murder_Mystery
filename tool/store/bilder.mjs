@@ -74,7 +74,15 @@ async function aufnehmen() {
       await seite.goto(base + m.route, { waitUntil: 'load' });
       await seite.locator('flt-glass-pane, flutter-view').first().waitFor({ state: 'attached', timeout: 30000 });
       await seite.waitForTimeout(warte);
-      await seite.screenshot({ path: path.join(roh, `${geraet}-${m.id}.jpg`), type: 'jpeg', quality: 95 });
+      // Auf langsamen Rechnern ist die Szene dann manchmal noch schwarz; ein leeres Bild ist als JPEG winzig.
+      const mindestens = g.width * g.height * g.faktor ** 2 * 0.06;
+      let bild = await seite.screenshot({ type: 'jpeg', quality: 95 });
+      for (let versuch = 0; bild.length < mindestens && versuch < 10; versuch++) {
+        await seite.waitForTimeout(3000);
+        bild = await seite.screenshot({ type: 'jpeg', quality: 95 });
+      }
+      if (bild.length < mindestens) fehler.push(`${m.id}@${geraet}: Bild bleibt leer`);
+      await fs.writeFile(path.join(roh, `${geraet}-${m.id}.jpg`), bild);
       console.log(`Aufnahme ${geraet} ${m.id}`);
       await context.close();
     }

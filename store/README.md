@@ -61,6 +61,6 @@ genannt wird und dass die Rechtstexte zum Quelltext passen.
 
 ## Anforderungen der Stores (Stand Dezember 2026)
 - Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
-- Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das voreingestellte Xcode
+- Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das neueste stabile Xcode
   auf dem Runner und prüft das SDK.
 - Apple: Screenshots für iPhone 6,9 Zoll und iPad 13 Zoll genügen, kleinere Größen leitet der Store ab.
