@@ -48,8 +48,8 @@ dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
 | `musik_blue_palm` | Zimmer 7 | fis-Moll | Akte Blue Palm |
 | `musik_anklage` | Anklage | d-Moll | Anklage |
 | `musik_finale` | Finale | d-Moll | Finale |
-| `musik_aufloesung` | Auflösung, hell | D-Dur | richtig angeklagt |
-| `musik_aufloesung_dunkel` | Auflösung, dunkel | d-Moll | falsch angeklagt oder Eskalation |
+| `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |
+| `musik_aufloesung_dunkel` | Zu spät | d-Moll | falsch angeklagt oder Eskalation |
 
 Jede Akte hat eine zweite, gleich lange Spur `…_spannung`. Sie läuft stumm mit
 und wird von der Musikregie (`lib/klang/regie.dart`) umso lauter eingeblendet,
