@@ -1384,5 +1384,7 @@
   "streifzug_trifft": "Meets {name} {ort}.",
   "streifzug_ist": "Now: {ort}",
   "streifzug_im_keller": "In the cellar",
-  "streifzug_zuschauer_titel": "The detective's exploration"
+  "streifzug_zuschauer_titel": "The detective's exploration",
+  "common_nummer": "No. {nr}",
+  "common_zitat": "“{text}”"
 }

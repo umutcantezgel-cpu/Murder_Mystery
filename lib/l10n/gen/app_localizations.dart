@@ -8412,6 +8412,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Streifzug des Detektivs'**
   String get streifzug_zuschauer_titel;
+
+  /// Laufende Nummer auf Karten und Ausweisen
+  ///
+  /// In de, this message translates to:
+  /// **'Nr. {nr}'**
+  String common_nummer(String nr);
+
+  /// Wörtliche Rede in den Anführungszeichen der Sprache
+  ///
+  /// In de, this message translates to:
+  /// **'„{text}“'**
+  String common_zitat(String text);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

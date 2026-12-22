@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../klang/klang.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../druck_tafel.dart';
 import '../erzaehlerakte_ansicht.dart';
@@ -181,7 +182,7 @@ class _RollenBildschirmState extends State<RollenBildschirm> {
       untertitel: titel.isEmpty ? null : titel,
       aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), onPressed: () => _schliessen(rolle))],
       child: MAktenmappe(
-        reiter: 'Nr. $nr',
+        reiter: oberflaeche.common_nummer(nr),
         farbe: s.figurFarbe(rolle),
         blaetter: 3,
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 22),

@@ -190,7 +190,7 @@ class _Karte extends StatelessWidget {
                         ),
                         Positioned(
                           bottom: 6,
-                          child: _Nummerntafel(text: 'Nr. ${(nr + 1).toString().padLeft(2, '0')}'),
+                          child: _Nummerntafel(text: oberflaeche.common_nummer((nr + 1).toString().padLeft(2, '0'))),
                         ),
                         if (markiert) const Positioned.fill(child: MKringel()),
                         // Erst nach „Ja, ich klage an“: der Stempel schlägt quer über das Foto.

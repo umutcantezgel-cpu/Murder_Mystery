@@ -5,6 +5,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 
 import '../../karten/widgets/karten_ansicht.dart' show KartenTexte;
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
 import '../../party/daten.dart';
@@ -478,7 +479,7 @@ class _MeineRolleState extends State<_MeineRolle> {
           splashFactory: NoSplash.splashFactory,
           highlightColor: Colors.transparent,
           child: MOnlineAktendeckel(
-            reiter: 'Nr. ${c.platzNr}',
+            reiter: oberflaeche.common_nummer(c.platzNr),
             farbe: c.figurFarbe(rolle),
             neigung: _offen ? 0 : -0.004,
             child: Row(
@@ -641,7 +642,7 @@ class DossierAnsicht extends StatelessWidget {
     final besetzung = jText(d['besetzung']);
     return MAktenmappe(
       key: const ValueKey('dossier'),
-      reiter: 'Nr. ${c.platzNr}',
+      reiter: oberflaeche.common_nummer(c.platzNr),
       farbe: c.figurFarbe(rolle),
       stempel: l.online_dossier_stempel,
       blaetter: 3,

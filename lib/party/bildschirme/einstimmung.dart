@@ -161,7 +161,7 @@ class VorstellungsKarte extends StatelessWidget {
                 if (rolle != null && rolle.isNotEmpty) Text(rolle, style: MPapierSchrift.leise),
                 if (satz != null && satz.isNotEmpty) ...[
                   const SizedBox(height: MMass.s8),
-                  Text('„$satz“', key: const ValueKey('vorstellung-satz'), style: MPapierSchrift.kursiv),
+                  Text(oberflaeche.common_zitat(satz), key: const ValueKey('vorstellung-satz'), style: MPapierSchrift.kursiv),
                 ],
                 if (spieler != null) ...[
                   const SizedBox(height: MMass.s8),

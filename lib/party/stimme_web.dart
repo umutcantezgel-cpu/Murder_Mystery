@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:js_interop';
 
+import '../l10n/sprache.dart';
 import 'stimme.dart';
 
 /// Stimme des Browsers über die Web Speech API (nur `dart:js_interop`, ohne Paket).
@@ -34,13 +35,13 @@ extension type _Stimme._(JSObject _) implements JSObject {
   external JSBoolean get localService;
 }
 
-/// Browser-Stimme: die erste lokale deutsche Stimme, sonst keine.
+/// Browser-Stimme: die erste lokale Stimme in der Sprache der App, sonst keine.
 class StimmeWeb extends Stimme {
-  /// Die erste lokale Stimme, deren Sprache mit „de“ beginnt.
-  _Stimme? get _deutsch {
+  /// Die erste lokale Stimme, die die Sprache der App spricht.
+  _Stimme? get _stimme {
     try {
       for (final v in _synthese.getVoices().toDart) {
-        if (v.localService.toDart && v.lang.toDart.startsWith('de')) return v;
+        if (v.localService.toDart && v.lang.toDart.startsWith(sprache.value)) return v;
       }
       return null;
     } catch (_) {
@@ -50,11 +51,11 @@ class StimmeWeb extends Stimme {
   }
 
   @override
-  bool get verfuegbar => _deutsch != null;
+  bool get verfuegbar => _stimme != null;
 
   @override
   Future<bool> sprich(String text) {
-    final stimme = _deutsch;
+    final stimme = _stimme;
     if (stimme == null) return Future.value(false);
     final fertig = Completer<bool>();
     void ende(bool ok) {
@@ -64,7 +65,7 @@ class StimmeWeb extends Stimme {
     try {
       final aeusserung = _Aeusserung(text.toJS)
         ..voice = stimme
-        ..lang = 'de-DE'.toJS
+        ..lang = (sprache.value == 'de' ? 'de-DE' : 'en-GB').toJS
         ..rate = 0.95.toJS
         ..onend = (() => ende(true)).toJS
         ..onerror = (() => ende(false)).toJS;

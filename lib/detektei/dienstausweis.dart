@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, detectiveCoats;
 
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart';
 import '../stil/mappe/material.dart' show PapierMaler;
@@ -123,7 +124,7 @@ class Dienstausweis extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                _Band(titel: l.detektei_dienstausweis, nummer: 'Nr. $nr'),
+                _Band(titel: l.detektei_dienstausweis, nummer: oberflaeche.common_nummer(nr)),
                 Padding(
                   padding: EdgeInsets.fromLTRB(gross ? 18 : 14, 16, gross ? 18 : 14, gross ? 20 : 18),
                   child: LayoutBuilder(

@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import '../../app/router.dart';
 import '../../karten/widgets/deck_zeile.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../stil/mappe/online_bausteine.dart';
@@ -452,7 +453,7 @@ class OnlineCodeTafel extends StatelessWidget {
         children: [
           MSiegel(kuerzel: sigel, groesse: 34),
           const SizedBox(width: MMass.s12),
-          Expanded(child: Text('Nr. $anzeige', style: MPapierSchrift.maschine.copyWith(letterSpacing: 1.5))),
+          Expanded(child: Text(oberflaeche.common_nummer(anzeige), style: MPapierSchrift.maschine.copyWith(letterSpacing: 1.5))),
         ],
       ),
       child: Column(

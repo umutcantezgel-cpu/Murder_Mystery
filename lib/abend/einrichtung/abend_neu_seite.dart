@@ -12,6 +12,7 @@ import '../../detektei/akten.dart';
 import '../../karten/katalog_laden.dart';
 import '../../karten/widgets/deck_zeile.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/ablage_prefs.dart';
 import '../../party/daten.dart';
@@ -585,7 +586,7 @@ class _AkteWahl extends StatelessWidget {
         final skala = MediaQuery.textScalerOf(context).scale(1);
         final schmal = box.maxWidth < 260 * (skala < 1 ? 1 : skala);
         return MAktenmappe(
-          reiter: 'Nr. ${nr.toString().padLeft(2, '0')}',
+          reiter: oberflaeche.common_nummer(nr.toString().padLeft(2, '0')),
           farbe: stil.akzent,
           blaetter: gewaehlt ? 3 : 1,
           neigung: nr.isEven ? 0.004 : -0.003,
@@ -655,7 +656,7 @@ class _WeiseKarte extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final zeichen = Text('Nr. $nr', style: MPapierSchrift.maschine.copyWith(fontSize: 12, color: MRoh.tinteLeise));
+    final zeichen = Text(oberflaeche.common_nummer('$nr'), style: MPapierSchrift.maschine.copyWith(fontSize: 12, color: MRoh.tinteLeise));
     final karte = MBlatt(
       art: PapierArt.karteikarte,
       kopfLinie: 7,
@@ -809,7 +810,7 @@ class _Bereit extends StatelessWidget {
   }
 
   Widget _mappe(L l, AkteStil stil, bool schmal) => MAktenmappe(
-      reiter: 'Nr. ${nr.toString().padLeft(2, '0')}',
+      reiter: oberflaeche.common_nummer(nr.toString().padLeft(2, '0')),
       farbe: stil.akzent,
       siegel: akteSigel(akte),
       blaetter: 3,

@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../app/theme.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../clue_text.dart';
 import '../haptics.dart';
 import '../icons.dart';
@@ -595,7 +596,7 @@ class _EntryView extends StatelessWidget {
               margin: EdgeInsets.only(right: 40, bottom: entry.lie ? 22 : 6),
               child: PaperCard(
                 padding: EdgeInsets.fromLTRB(14, 12, 14, entry.lie ? 22 : 12),
-                child: latest ? TypewriterText('„$answer“', style: style, charMs: 18) : Text('„$answer“', style: style),
+                child: latest ? TypewriterText(oberflaeche.common_zitat(answer), style: style, charMs: 18) : Text(oberflaeche.common_zitat(answer), style: style),
               ),
             ),
             if (entry.lie)

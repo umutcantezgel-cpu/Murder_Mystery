@@ -4869,4 +4869,14 @@ class LEn extends L {
 
   @override
   String get streifzug_zuschauer_titel => 'The detective\'s exploration';
+
+  @override
+  String common_nummer(String nr) {
+    return 'No. $nr';
+  }
+
+  @override
+  String common_zitat(String text) {
+    return '“$text”';
+  }
 }

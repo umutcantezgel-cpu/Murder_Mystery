@@ -4242,5 +4242,9 @@
   "streifzug_zuschauer_titel": "Streifzug des Detektivs",
   "@streifzug_zuschauer_titel": {
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
-  }
+  },
+  "common_nummer": "Nr. {nr}",
+  "@common_nummer": {"description": "Laufende Nummer auf Karten und Ausweisen", "placeholders": {"nr": {"type": "String"}}},
+  "common_zitat": "„{text}“",
+  "@common_zitat": {"description": "Wörtliche Rede in den Anführungszeichen der Sprache", "placeholders": {"text": {"type": "String"}}}
 }
