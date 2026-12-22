@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Übersetzungstafeln der Inhalte unter content/sprachen/<sprache>/.
+
+Eine Tafel ordnet jedem deutschen Text einer Akte seine Übersetzung zu. Ändert sich der deutsche Text,
+passt die Zeile nicht mehr, und das Spiel zeigt dort wieder Deutsch, bis die Tafel nachzieht.
+
+  python3 tool/sprache.py offen en ravensmoor      Texte ohne Übersetzung, nummeriert
+  python3 tool/sprache.py eintragen en ravensmoor liste.txt zeilen.txt
+      liste.txt: Ausgabe von offen; zeilen.txt: „Nummer|Übersetzung“ je Zeile
+  python3 tool/sprache.py pruefen                  alle Tafeln prüfen (Lücken, veraltete Zeilen, Platzhalter)
+
+Der Name „gemeinsam“ steht für die Texte aller Akten: Oberfläche, Verzeichnis der Akten, Klassenkarten.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+FELDER = json.loads((WURZEL / 'content/sprachen/felder.json').read_text(encoding='utf-8'))
+
+
+def dateien(akte):
+    """Inhaltsdateien, deren Texte in der Tafel von [akte] stehen."""
+    if akte == 'gemeinsam':
+        return [WURZEL / 'content/party/akten.json', WURZEL / 'content/karten/mordakte.json',
+                *sorted((WURZEL / 'content/party/basis-ui').rglob('*.json'))]
+    ordner = [f'content/party/{akte}', f'content/party/zusatz/{akte}', f'content/welt/{akte}', f'content/erzaehlung/{akte}']
+    liste = [d for o in ordner for d in sorted((WURZEL / o).rglob('*.json')) if '_autor' not in d.parts]
+    return liste + [WURZEL / f'content/karten/{akte}.json']
+
+
+def texte(akte):
+    """Alle übersetzbaren Texte in der Reihenfolge ihres Auftretens: Text → erste Fundstelle."""
+    gefunden = {}
+    for datei in dateien(akte):
+        pfad = datei.relative_to(WURZEL).as_posix()
+        gesperrt = {f for o, fs in FELDER['ausnahmen'].items() if pfad.startswith(o) for f in fs}
+        erlaubt = set(FELDER['felder']) - gesperrt
+
+        def gehe(knoten, feld, stelle):
+            if isinstance(knoten, str):
+                # Rein aus Kleinbuchstaben: Kennung (figur, ort); mit Raute: Farbe. Beides kein Text.
+                if feld in erlaubt and re.search(r'[^\W\d_]', knoten) and not re.fullmatch(r'[a-z0-9_]+|#[0-9a-fA-F]+', knoten):
+                    gefunden.setdefault(knoten, f'{pfad}#{stelle}')
+            elif isinstance(knoten, dict):
+                kennung = knoten.get('id') or knoten.get('rolle') or stelle
+                for k, v in knoten.items():
+                    gehe(v, k, f'{kennung}.{k}')
+            elif isinstance(knoten, list):
+                for v in knoten:
+                    gehe(v, feld, stelle)
+
+        gehe(json.loads(datei.read_text(encoding='utf-8')), '', '')
+    return gefunden
+
+
+def tafel_pfad(sprache, akte):
+    return WURZEL / f'content/sprachen/{sprache}/{akte}.json'
+
+
+def tafel(sprache, akte):
+    p = tafel_pfad(sprache, akte)
+    return json.loads(p.read_text(encoding='utf-8'))['texte'] if p.exists() else {}
+
+
+def bekannt(sprache, akte):
+    return {**(tafel(sprache, 'gemeinsam') if akte != 'gemeinsam' else {}), **tafel(sprache, akte)}
+
+
+def offen(sprache, akte):
+    da = bekannt(sprache, akte)
+    return [(t, s) for t, s in texte(akte).items() if t not in da]
+
+
+def schreibe(sprache, akte, zeilen):
+    p = tafel_pfad(sprache, akte)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    ordnung = [t for t in texte(akte) if t in zeilen]
+    p.write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': sprache, 'akte': akte, 'texte': {t: zeilen[t] for t in ordnung}},
+                            ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
+PLATZHALTER = re.compile(r'\{[^{}]*\}|@\w+')
+
+
+def pruefe():
+    befunde = 0
+    for p in sorted((WURZEL / 'content/sprachen').glob('*/*.json')):
+        sprache, akte = p.parent.name, p.stem
+        quelle, da = texte(akte), tafel(sprache, akte)
+        luecken = offen(sprache, akte)
+        meldungen = [f'fehlt: {s}: {t[:60]}' for t, s in luecken] + [f'veraltet: {t[:60]}' for t in da if t not in quelle]
+        for t, u in da.items():
+            if sorted(PLATZHALTER.findall(t)) != sorted(PLATZHALTER.findall(u)):
+                meldungen.append(f'Platzhalter: {quelle.get(t)}: {t[:50]} → {u[:50]}')
+            if re.search('[äöüßÄÖÜ„]', u) or not u.strip():
+                meldungen.append(f'Zeichen: {quelle.get(t)}: {u[:60]}')
+        print(f'{sprache}/{akte}: {len(da)} von {len(quelle)} Texten, {len(meldungen)} Befunde')
+        for m in meldungen[:40]:
+            print('  ' + m)
+        befunde += len(meldungen)
+    return befunde
+
+
+def main():
+    befehl = sys.argv[1] if len(sys.argv) > 1 else ''
+    if befehl == 'offen':
+        for i, (t, s) in enumerate(offen(sys.argv[2], sys.argv[3])):
+            print(f'{i}|{t}'.replace('\n', '\\n') + (f'   ‹{s.split("/", 2)[-1]}›' if '--stellen' in sys.argv else ''))
+    elif befehl == 'eintragen':
+        sprache, akte, liste_datei, datei = sys.argv[2:6]
+        liste = dict(z.split('|', 1) for z in Path(liste_datei).read_text(encoding='utf-8').splitlines() if '|' in z)
+        zeilen = dict(tafel(sprache, akte))
+        for z in Path(datei).read_text(encoding='utf-8').splitlines():
+            if not z.strip():
+                continue
+            nr, _, text = z.partition('|')
+            zeilen[liste[nr.strip()].replace('\\n', '\n')] = text.replace('\\n', '\n')
+        schreibe(sprache, akte, zeilen)
+        print(f'{sprache}/{akte}: {len(zeilen)} Texte, offen {len(offen(sprache, akte))}')
+    elif befehl == 'pruefen':
+        sys.exit(1 if pruefe() else 0)
+    else:
+        print(__doc__)
+
+
+if __name__ == '__main__':
+    main()
