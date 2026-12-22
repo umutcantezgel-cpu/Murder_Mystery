@@ -770,6 +770,12 @@ class WallPainter {
     c.drawLine(m, m.translate(0.06, -0.03), strich);
   }
 
+  /// Bildfeld der Scheiben, auf denen [paintWindowWeather] zeichnet.
+  static Rect fensterFeld(WallInfo w) {
+    final t = Iso.tileBounds(w.x, w.y, 1.4, 3);
+    return Rect.fromLTRB(t.left, t.top, t.right, t.bottom - 0.5 * Iso.unitZ);
+  }
+
   /// Animierter Fenster-Effekt (Regen/Schnee/Blitz), pro Frame.
   void paintWindowWeather(Canvas c, WallInfo w, String weather, double t, double flash) {
     if (!w.hasWindowFace) return;

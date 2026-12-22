@@ -1,6 +1,7 @@
 // Bildwerkstatt: misst, wie lange ein Spielbild braucht (Aufnahme auf dem
-// UI-Faden und Rastern in Software). Die Zahlen taugen zum Vergleich zweier
-// Stände auf demselben Rechner, nicht als Bildrate eines Handys.
+// UI-Faden und Rastern in Software) und wie lang seine Zeichenliste ist. Die
+// Zahlen taugen zum Vergleich zweier Stände auf demselben Rechner, nicht als
+// Bildrate eines Handys.
 // Aufruf: flutter test tool/bild/bildzeit_test.dart   (AKTE=<id> nur eine Akte)
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -38,12 +39,13 @@ void main() {
         game.update(1 / 30);
         if (k > 60) aufnehmen().dispose();
       }
-      final aufnahme = <int>[], rastern = <int>[];
-      for (var k = 0; k < 40; k++) {
+      final aufnahme = <int>[], rastern = <int>[], umfang = <int>[];
+      for (var k = 0; k < 24; k++) {
         game.update(1 / 60);
         final uhr = Stopwatch()..start();
         final bild = aufnehmen();
         aufnahme.add(uhr.elapsedMicroseconds);
+        umfang.add(bild.approximateBytesUsed);
         uhr
           ..reset()
           ..start();
@@ -54,7 +56,7 @@ void main() {
         bild.dispose();
       }
       String mitte(List<int> l) => ((l..sort())[l.length ~/ 2] / 1000).toStringAsFixed(1);
-      debugPrint('$fall: Aufnahme ${mitte(aufnahme)} ms, Rastern ${mitte(rastern)} ms (Median aus ${aufnahme.length})');
+      debugPrint('$fall: Aufnahme ${mitte(aufnahme)} ms, Rastern ${mitte(rastern)} ms, Zeichenliste ${mitte(umfang)} kB (Median aus ${aufnahme.length})');
     });
   }
 }

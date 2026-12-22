@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
@@ -65,6 +67,11 @@ class LightingRenderer {
   /// Bildpunkte je Welt-Bildpunkt: Licht ist weich, wenig reicht.
   static const _scheinRes = 0.5;
 
+  /// Die ganze Lichtkarte entsteht je Bild klein und wird weich vergrößert. Im
+  /// Browser kostet ein Bild je Bild mehr als die Ebene, dort bleibt sie groß.
+  static bool kleineKarte = !kIsWeb;
+  static const _karteRes = 0.5;
+
   void dispose() {
     for (final s in _scheine.values) {
       s?.bild.dispose();
@@ -76,21 +83,8 @@ class LightingRenderer {
   _Schein? _gerastert(Object schluessel, Rect ziel, void Function(Canvas c) malen) {
     if (_scheine.containsKey(schluessel)) return _scheine[schluessel];
     if (_scheine.length > 240) dispose();
-    final rec = PictureRecorder();
-    final c = Canvas(rec)
-      ..scale(_scheinRes)
-      ..translate(-ziel.left, -ziel.top);
-    malen(c);
-    final pic = rec.endRecording();
-    _Schein? s;
-    try {
-      s = _Schein(pic.toImageSync((ziel.width * _scheinRes).ceil(), (ziel.height * _scheinRes).ceil()), ziel);
-    } catch (_) {
-      s = null;
-    } finally {
-      pic.dispose();
-    }
-    return _scheine[schluessel] = s;
+    final bild = _rastern(ziel, _scheinRes, malen);
+    return _scheine[schluessel] = bild == null ? null : _Schein(bild, ziel);
   }
 
   static void _legen(Canvas c, _Schein s, double staerke, [Offset versatz = Offset.zero]) {
@@ -131,6 +125,7 @@ class LightingRenderer {
     List<FensterLicht> fenster = const [],
     Color fensterFarbe = const Color(0xFF9DB8F2),
     double zeit = 0,
+    void Function(Canvas c)? aussen,
   }) {
     if (mode == LightMode.day) {
       if (dayTint > 0.005) {
@@ -140,9 +135,54 @@ class LightingRenderer {
       _glows(c, glows, 0.35);
       return;
     }
-    final grund = umgebungslicht(mode, darkness);
-    c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
-    c.drawRect(view, Paint()..color = mix(grund, const Color(0xFFE6EEFF), flash * 0.75));
+    void licht(Canvas c) => _lichtkarte(
+      c,
+      view,
+      mode: mode,
+      grund: mix(umgebungslicht(mode, darkness), const Color(0xFFE6EEFF), flash * 0.75),
+      lights: lights,
+      litRooms: litRooms,
+      glows: glows,
+      raeume: raeume,
+      fenster: fenster,
+      fensterFarbe: fensterFarbe,
+      aussen: aussen,
+    );
+    final karte = kleineKarte ? _rastern(view, _karteRes, licht) : null;
+    if (karte != null) {
+      c.drawImageRect(
+        karte,
+        Rect.fromLTWH(0, 0, karte.width.toDouble(), karte.height.toDouble()),
+        Rect.fromLTWH(view.left, view.top, karte.width / _karteRes, karte.height / _karteRes),
+        Paint()
+          ..blendMode = BlendMode.multiply
+          ..filterQuality = FilterQuality.low,
+      );
+      karte.dispose();
+    } else {
+      c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
+      licht(c);
+      c.restore();
+    }
+    _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+  }
+
+  /// Alles Licht des Ausschnitts [view]; das Spielbild wird damit multipliziert.
+  /// [aussen] malt zuletzt, etwa Weiß, wo kein Licht rechnen soll.
+  void _lichtkarte(
+    Canvas c,
+    Rect view, {
+    required LightMode mode,
+    required Color grund,
+    required List<SceneLight> lights,
+    required List<RoomDef> litRooms,
+    required List<GlowLight> glows,
+    required List<RoomDef> raeume,
+    required List<FensterLicht> fenster,
+    required Color fensterFarbe,
+    void Function(Canvas c)? aussen,
+  }) {
+    c.drawRect(view, Paint()..color = grund);
     final p = Paint()..blendMode = BlendMode.plus;
     for (final r in litRooms) {
       _raumHell(c, r, p);
@@ -163,8 +203,26 @@ class LightingRenderer {
       final r = g.grundRadius * (mode == LightMode.council ? 1.9 : 1.6);
       _festerSchein(c, g.x, g.y, g.z, r, mix(g.color, const Color(0xFFFFDFC0), 0.45), 0.84, g.strength, _raumVon(raeume, g.x, g.y), p);
     }
-    c.restore();
-    _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+    aussen?.call(c);
+  }
+
+  /// [malen] im Ausschnitt [ziel] als Bild mit [res] Bildpunkten je
+  /// Welt-Bildpunkt; `null`, wenn Rastern nicht geht.
+  static Image? _rastern(Rect ziel, double res, void Function(Canvas c) malen) {
+    final rec = PictureRecorder();
+    malen(
+      Canvas(rec)
+        ..scale(res)
+        ..translate(-ziel.left, -ziel.top),
+    );
+    final pic = rec.endRecording();
+    try {
+      return pic.toImageSync((ziel.width * res).ceil(), (ziel.height * res).ceil());
+    } catch (_) {
+      return null;
+    } finally {
+      pic.dispose();
+    }
   }
 
   RoomDef? _raumVon(List<RoomDef> raeume, double x, double y) {

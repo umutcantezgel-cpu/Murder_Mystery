@@ -38,6 +38,24 @@ class PropPainter {
   /// Haben animierte Teile.
   static const dynamicTypes = {'fireplace', 'candles', 'tv', 'vending', 'neon_sign', 'clock', 'lamp'};
 
+  /// Bildfeld, in dem sich [p] von selbst regt (Flamme, Flimmern, Pendel);
+  /// `null`, wenn das Ding stillsteht.
+  static Rect? bewegtesFeld(PropDef? p) {
+    final hoehen = switch (p?.type) {
+      'fireplace' => (0.0, 0.5),
+      'candles' => (0.4, 0.8),
+      'tv' => (0.26, 0.62),
+      'vending' => (0.38, 1.52),
+      'neon_sign' => (0.44, 1.26),
+      'clock' => (0.54, 1.24),
+      _ => null,
+    };
+    if (p == null || hoehen == null) return null;
+    final (unten, oben) = hoehen;
+    final t = Iso.tileBounds(p.x, p.y, oben, 3);
+    return Rect.fromLTRB(t.left, t.top, t.right, t.bottom - unten * Iso.unitZ);
+  }
+
   /// Höhe des oberen Rands (für Hotspot-Marker auf Props).
   static double topZ(PropDef p) {
     final party = PartyProps.topZ(p.type);

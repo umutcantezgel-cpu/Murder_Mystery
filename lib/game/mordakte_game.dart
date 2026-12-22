@@ -19,8 +19,9 @@ import 'scene/markers.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
 import 'scene/prop_painter.dart';
+import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
-import 'scene/wall_painter.dart' show kDoorTop;
+import 'scene/wall_painter.dart' show WallPainter, kDoorTop;
 import 'scene/weather.dart';
 
 /// Ziel des Aktionsknopfs.
@@ -149,6 +150,9 @@ class _Teilchen {
 }
 
 /// Türblatt mit Feder: Winkel und Winkelgeschwindigkeit.
+/// Etwas Gezeichnetes mit seiner Tiefe; [feld] umschließt alles Gemalte.
+typedef _Ding = ({double tiefe, int rang, Rect feld, void Function() malen});
+
 class _Tuer {
   double winkel = 0.32, tempo = 0;
   bool offen = false, neu = true;
@@ -249,6 +253,16 @@ class MordakteGame extends Game with KeyboardEvents {
   final TextCache _text = TextCache();
   MarkerPainter? _markers;
   LightingRenderer? _lighting;
+  Standbild? _standbild;
+
+  /// Ruhige Stellen aus dem [Standbild] statt jedes Mal neu (Tests und
+  /// Messungen vergleichen beides).
+  @visibleForTesting
+  static bool mitStandbild = true;
+
+  /// Neu gemalte Bildstücke der laufenden Szene (Tests).
+  @visibleForTesting
+  int get standbilderGemalt => _standbild?.gemalt ?? 0;
   WeatherSystem? _weather;
 
   double _time = 0;
@@ -652,6 +666,10 @@ class MordakteGame extends Game with KeyboardEvents {
       sz.dispose();
     }
     _szenen.clear();
+    _standbild?.dispose();
+    _standbild = null;
+    _nebelBild?.dispose();
+    _nebelBild = null;
     _lighting?.dispose();
     _text.dispose();
     target.dispose();
@@ -767,6 +785,10 @@ class MordakteGame extends Game with KeyboardEvents {
       }
       t.tempo += (40 * (ziel - t.winkel) - 6.5 * t.tempo) * dt;
       t.winkel += t.tempo * dt;
+      if ((ziel - t.winkel).abs() < 0.004 && t.tempo.abs() < 0.03) {
+        t.winkel = ziel;
+        t.tempo = 0;
+      }
     }
   }
 
@@ -816,6 +838,8 @@ class MordakteGame extends Game with KeyboardEvents {
     _caseVersion = -1;
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
+    _standbild?.dispose();
+    _standbild = Standbild(_scene!, _bogenAufloesung);
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
     _weather = WeatherSystem(ThemeDef.weathers.contains(s.theme.weather) ? s.theme.weather : 'none', _pal);
@@ -1779,33 +1803,38 @@ class MordakteGame extends Game with KeyboardEvents {
     );
     final cull = view.inflate(48);
 
-    // 0) Kulisse jenseits der Karte (Gelände, Bäume, Gleise …)
-    final floorPaint = Paint()..filterQuality = FilterQuality.medium;
-    scene.kulisse?.zeichne(canvas, cull, floorPaint);
+    // Umgebung der Akte: nachts zuunterst, die Lichtkarte lässt sie aus.
+    // Am Tag deckt sie wie bisher erst nach dem Licht alles außerhalb ab.
+    final umg = umgebung;
+    final szLicht = _ext?.licht;
+    final umgUnten = umg != null && (szLicht != null ? !szLicht.tag : (phase == Phase.night || phase == Phase.council || phase == Phase.accusation));
+    if (umgUnten) canvas.drawRect(view, _umgebungsFarbe(umg));
 
-    // 1) Böden
-    for (final f in scene.floors) {
-      if (!f.dst.overlaps(cull)) continue;
-      final img = f.image;
-      if (img != null) {
-        canvas.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, floorPaint);
-      } else if (f.picture != null) {
-        canvas.drawPicture(f.picture!);
+    // 0) bis 3) Kulisse, Böden, Bodendekor und tiefensortierte Objekte
+    _blendeObjekte(scene, cull);
+    final dinge = _bewegteDinge(canvas, scene, cv, cull);
+    final sb = _standbild;
+    if (mitStandbild && sb != null) {
+      _gleicheStandbildAb(sb, scene, cv, view.inflate(2), dinge);
+      if (sb.lohnt) {
+        sb.zeichne(canvas);
+        canvas.save();
+        canvas.clipPath(sb.lebendig, doAntiAlias: false);
+        _renderWelt(canvas, scene, cv, cull, dinge, sb.beruehrt);
+        canvas.restore();
+      } else {
+        _renderWelt(canvas, scene, cv, cull, dinge, null);
       }
+    } else {
+      _renderWelt(canvas, scene, cv, cull, dinge, null);
     }
 
-    // 2) Bodendekor: Leichen, Niedergeschlagene, Spuren, Zielring
-    _renderGround(canvas, scene, cv, cull);
-
-    // 3) Tiefensortierte Objekte
-    _renderSorted(canvas, scene, cv, cull);
-
     // 4) Licht
-    final szLicht = _ext?.licht;
+    void aussen(Canvas c) => _lichtAussen(c, scene, view.inflate(8), cull);
     if (szLicht != null) {
-      _renderSzenenLicht(canvas, view, scene, szLicht, cull, t);
+      _renderSzenenLicht(canvas, view, scene, szLicht, cull, t, umgUnten ? aussen : null);
     } else {
-      _renderPhasenLicht(canvas, view, scene, phase, s, cull, t);
+      _renderPhasenLicht(canvas, view, scene, phase, s, cull, t, umgUnten ? aussen : null);
     }
 
     // 4b) Nebel des Krieges (Partymodus), nur im Sichtbereich
@@ -1823,8 +1852,7 @@ class MordakteGame extends Game with KeyboardEvents {
     canvas.restore();
 
     // 5b) Außerhalb der Karte: Palette der Akte statt Schwarz
-    final umg = umgebung;
-    if (umg != null) _renderUmgebung(canvas, scene, umg, cull);
+    if (umg != null && !umgUnten) _renderUmgebung(canvas, scene, umg, view, cull);
 
     // 6) Wetter (Bildschirm)
     _weather?.render(canvas, viewSize, t, draussen: _wetterFlaeche(scene));
@@ -1934,38 +1962,49 @@ class MordakteGame extends Game with KeyboardEvents {
     return p;
   }
 
+  /// Verlauf außerhalb der Karte in Weltkoordinaten, fest am Bildschirm.
+  Paint _umgebungsFarbe(SzenenUmgebung u) => Paint()
+    ..shader = Gradient.radial(
+      (_freierBereich().center - Offset(size.x / 2, size.y * _camY)) / _zoom + _cam,
+      math.max(size.x, size.y) * 0.75 / _zoom,
+      [u.mitte, u.rand],
+      const [0.0, 1.0],
+    );
+
   /// Verlauf außerhalb der Karte: Die Silhouette wird aus einer Ebene mit dem
   /// Verlauf ausgestanzt, innen bleibt die Szene unverändert.
-  void _renderUmgebung(Canvas canvas, StaticScene scene, SzenenUmgebung u, Rect cull) {
-    final vr = Rect.fromLTWH(0, 0, size.x, size.y);
-    canvas.saveLayer(vr, Paint());
-    canvas.drawRect(
-      vr,
-      Paint()
-        ..shader = Gradient.radial(
-          _freierBereich().center,
-          vr.longestSide * 0.75,
-          [u.mitte, u.rand],
-          const [0.0, 1.0],
-        ),
-    );
+  void _renderUmgebung(Canvas canvas, StaticScene scene, SzenenUmgebung u, Rect view, Rect cull) {
     canvas.save();
     canvas.translate(size.x / 2, size.y * _camY);
     canvas.scale(_zoom);
     canvas.translate(-_cam.dx, -_cam.dy);
-    canvas.drawPath(
+    _ausserhalb(canvas, scene, view, cull, _umgebungsFarbe(u));
+    canvas.restore();
+  }
+
+  /// Außerhalb der Karte rechnet die Lichtkarte nicht: Dort bleibt sie weiß.
+  /// Am weichen Rand der Kulisse gilt noch das Licht, sonst schiene er zu hell.
+  void _lichtAussen(Canvas c, StaticScene scene, Rect view, Rect cull) =>
+      _ausserhalb(c, scene, view, cull, Paint()..color = const Color(0xFFFFFFFF), schaerfe: 3);
+
+  /// Füllt alles außerhalb der Karte mit [farbe]. Die Kulisse bleibt frei und
+  /// läuft weich in die Füllung aus.
+  void _ausserhalb(Canvas c, StaticScene scene, Rect view, Rect cull, Paint farbe, {int schaerfe = 1}) {
+    c.saveLayer(view, Paint());
+    c.drawRect(view, farbe);
+    c.drawPath(
       _kartenUmriss(scene),
       Paint()
         ..blendMode = BlendMode.dstOut
         ..color = const Color(0xFF000000),
     );
-    // Die Kulisse bleibt sichtbar und läuft weich in den Verlauf aus.
-    scene.kulisse?.zeichne(canvas, cull, Paint()..blendMode = BlendMode.dstOut);
-    canvas.restore();
-    canvas.restore();
+    for (var i = 0; i < schaerfe; i++) {
+      scene.kulisse?.zeichne(c, cull, Paint()..blendMode = BlendMode.dstOut);
+    }
+    c.restore();
   }
 
-  void _renderPhasenLicht(Canvas canvas, Rect view, StaticScene scene, Phase? phase, ScenarioDef s, Rect cull, double t) {
+  void _renderPhasenLicht(Canvas canvas, Rect view, StaticScene scene, Phase? phase, ScenarioDef s, Rect cull, double t, void Function(Canvas)? aussen) {
     final lightMode = phase == Phase.night
         ? LightMode.night
         : (phase == Phase.council || phase == Phase.accusation)
@@ -1990,6 +2029,7 @@ class MordakteGame extends Game with KeyboardEvents {
       fenster: _fensterLicht(scene, cull),
       fensterFarbe: _fensterFarbe(scene, tag: lightMode == LightMode.day),
       zeit: t,
+      aussen: aussen,
     );
   }
 
@@ -2064,7 +2104,7 @@ class MordakteGame extends Game with KeyboardEvents {
         _ => draussen ? 1.0 : 0.0,
       };
 
-  void _renderSzenenLicht(Canvas canvas, Rect view, StaticScene scene, SzenenLicht l, Rect cull, double t) {
+  void _renderSzenenLicht(Canvas canvas, Rect view, StaticScene scene, SzenenLicht l, Rect cull, double t, void Function(Canvas)? aussen) {
     final modus = szenenLichtModus(l);
     final lights = <SceneLight>[];
     if (modus.taschenlampe && _hasPos) {
@@ -2097,6 +2137,7 @@ class MordakteGame extends Game with KeyboardEvents {
       fenster: _fensterLicht(scene, cull),
       fensterFarbe: _fensterFarbe(scene, tag: l.tag),
       zeit: t,
+      aussen: aussen,
     );
     // Umrisse und Hervorhebungen über der Dunkelheit (Rückblende)
     final ext = _ext!;
@@ -2234,39 +2275,91 @@ class MordakteGame extends Game with KeyboardEvents {
   ///
   /// Nur Räume, deren Umriss den Sichtbereich [cull] berührt (große Ebenen
   /// des langen Abends, M7a): Der weiche Rand kostet je Raum einen Weichzeichner.
+  /// Schleier aller Räume, klein gerastert: Der weiche Rand kostet sonst je
+  /// Raum und Bild einen Weichzeichner. Neu entsteht er nur, wenn sich die
+  /// Sicht ändert.
+  Image? _nebelBild;
+  String _nebelStand = '';
+  static const _nebelRes = 0.25;
+
   void _renderNebel(Canvas c, StaticScene scene, Rect cull) {
     if (_sichtbar == null) return;
+    final welt = scene.worldBounds;
+    final stand = StringBuffer(scene.scenario.id);
+    var sichtbar = false;
+    for (final r in scene.scenario.map.rooms) {
+      final n = _nebel[r.id];
+      if (n == null || n.sicht >= 0.999 || nebelDeckkraft(n.sicht, erinnert: n.erinnert) < 0.01) continue;
+      if (_nebelForm(r).$1.overlaps(cull)) {
+        sichtbar = true;
+      } else {
+        nebelVerworfen++;
+      }
+      stand.write('|${r.id}:${(n.sicht * 200).round()}${n.offen}${n.erinnert}${n.ursprung}');
+    }
+    if (!sichtbar) return;
+    final neu = '$stand';
+    if (_nebelStand != neu) {
+      final rec = PictureRecorder();
+      _maleNebel(
+        Canvas(rec)
+          ..scale(_nebelRes)
+          ..translate(-welt.left, -welt.top),
+        scene,
+        welt,
+      );
+      final pic = rec.endRecording();
+      _nebelBild?.dispose();
+      try {
+        _nebelBild = pic.toImageSync((welt.width * _nebelRes).ceil(), (welt.height * _nebelRes).ceil());
+      } catch (_) {
+        _nebelBild = null;
+      } finally {
+        pic.dispose();
+      }
+      _nebelStand = neu;
+    }
+    final bild = _nebelBild;
+    if (bild == null) {
+      _maleNebel(c, scene, cull);
+      return;
+    }
+    c.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+      Rect.fromLTWH(welt.left, welt.top, bild.width / _nebelRes, bild.height / _nebelRes),
+      Paint()..filterQuality = FilterQuality.low,
+    );
+  }
+
+  /// Umriss eines Raums samt eigenen Rückwänden: Boden randgenau, nur die
+  /// hinteren Kanten angehoben.
+  static (Rect, Path) _nebelForm(RoomDef r) {
     const wand = 1.6;
+    final x0 = r.x.toDouble(), y0 = r.y.toDouble(), x1 = (r.x + r.w).toDouble(), y1 = (r.y + r.h).toDouble();
+    final ah = Iso.toScreen(x0, y0, wand), bh = Iso.toScreen(x1, y0, wand), eh = Iso.toScreen(x0, y1, wand);
+    final path = Path()..addPolygon([ah, bh, Iso.toScreen(x1, y0), Iso.toScreen(x1, y1), Iso.toScreen(x0, y1), eh], true);
+    return (path.getBounds(), path);
+  }
+
+  void _maleNebel(Canvas c, StaticScene scene, Rect cull) {
     final schleier = nebelSchleier(_pal);
     for (final r in scene.scenario.map.rooms) {
       final n = _nebel[r.id];
       if (n == null || n.sicht >= 0.999) continue;
       final deckkraft = nebelDeckkraft(n.sicht, erinnert: n.erinnert);
       if (deckkraft < 0.01) continue;
-      // Boden randgenau, nur die hinteren Kanten (eigene Rückwände) angehoben.
-      final x0 = r.x.toDouble(), y0 = r.y.toDouble(), x1 = (r.x + r.w).toDouble(), y1 = (r.y + r.h).toDouble();
-      final a = Iso.toScreen(x0, y0), b = Iso.toScreen(x1, y0), d = Iso.toScreen(x1, y1), e = Iso.toScreen(x0, y1);
-      final ah = Iso.toScreen(x0, y0, wand), bh = Iso.toScreen(x1, y0, wand), eh = Iso.toScreen(x0, y1, wand);
-      final umriss = Rect.fromLTRB(e.dx, math.min(ah.dy, bh.dy), b.dx, d.dy);
-      if (!umriss.overlaps(cull)) {
-        nebelVerworfen++;
-        continue;
-      }
-      final path = Path()
-        ..moveTo(ah.dx, ah.dy)
-        ..lineTo(bh.dx, bh.dy)
-        ..lineTo(b.dx, b.dy)
-        ..lineTo(d.dx, d.dy)
-        ..lineTo(e.dx, e.dy)
-        ..lineTo(eh.dx, eh.dy)
-        ..close();
+      final (umriss, path) = _nebelForm(r);
+      if (!umriss.overlaps(cull)) continue;
       // Weicher Rand statt harter Kante zwischen Schleier und sichtbarem Raum.
       final paint = Paint()..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
       final u = n.ursprung;
       if (n.offen && u != null) {
         // Radialer Übergang von der Stelle, an der der Raum ins Sichtfeld kam.
         final o = Iso.toScreen(u.dx, u.dy);
-        final weit = (a - d).distance + (b - e).distance;
+        // Beide Diagonalen des Bodens: So weit reicht der offene Kreis am Ende.
+        final w = r.w.toDouble(), h = r.h.toDouble();
+        final weit = Iso.toScreen(w, h).distance + (Iso.toScreen(w, 0) - Iso.toScreen(0, h)).distance;
         final rad = math.max(1.0, weit * n.sicht);
         final klar = schleier.withValues(alpha: 0);
         final voll = schleier.withValues(alpha: nebelDeckkraft(0, erinnert: n.erinnert));
@@ -2362,10 +2455,128 @@ class MordakteGame extends Game with KeyboardEvents {
     }
   }
 
-  void _renderSorted(Canvas c, StaticScene scene, CaseView? cv, Rect cull) {
+  /// Böden, Bodendekor und alles Stehende nach Tiefe; mit [beruehrt] nur, was
+  /// eine bewegte Stelle des Standbilds berührt.
+  void _renderWelt(Canvas c, StaticScene scene, CaseView? cv, Rect cull, List<_Ding> dinge, bool Function(Rect)? beruehrt) {
+    _maleGrund(c, scene, cull, beruehrt);
+    _renderGround(c, scene, cv, cull);
+    final items = [
+      ...dinge,
+      for (final d in scene.drawables)
+        if (d.bounds.overlaps(cull) && (beruehrt == null || beruehrt(d.bounds)))
+          (tiefe: d.depth, rang: 0, feld: d.bounds, malen: () => _drawStatic(c, d, scene)),
+    ];
+    items.sort((a, b) {
+      final r = a.tiefe.compareTo(b.tiefe);
+      return r != 0 ? r : a.rang.compareTo(b.rang);
+    });
+    for (final it in items) {
+      it.malen();
+    }
+  }
+
+  static final Paint _grundPaint = Paint()..filterQuality = FilterQuality.medium;
+
+  /// Kulisse jenseits der Karte (Gelände, Bäume, Gleise …) und Böden.
+  void _maleGrund(Canvas c, StaticScene scene, Rect feld, [bool Function(Rect)? beruehrt]) {
+    scene.kulisse?.zeichne(c, feld, _grundPaint);
+    for (final f in scene.floors) {
+      if (!f.dst.overlaps(feld) || (beruehrt != null && !beruehrt(f.dst))) continue;
+      final img = f.image;
+      if (img != null) {
+        c.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), f.dst, _grundPaint);
+      } else if (f.picture != null) {
+        c.drawPicture(f.picture!);
+      }
+    }
+  }
+
+  /// Meldet dem Standbild alles Bewegte und lässt veraltete Stücke neu malen.
+  void _gleicheStandbildAb(Standbild sb, StaticScene scene, CaseView? cv, Rect sicht, List<_Ding> dinge) {
+    sb.beginne(sicht);
+    for (final d in dinge) {
+      sb.bewegt(d.feld);
+    }
+    _bodenFelder(scene, cv).forEach(sb.bewegt);
+    final wetter = scene.scenario.theme.weather;
+    final nass = wetter == 'rain' || wetter == 'neon' || wetter == 'snow' || _flash > 0.01;
+    for (final d in scene.drawables) {
+      if (!d.bounds.overlaps(sicht)) continue;
+      final feld = PropPainter.bewegtesFeld(d.prop);
+      if (feld != null) sb.bewegt(feld);
+      if (nass && d.cut < 0.5 && (d.wall?.hasWindowFace ?? false)) sb.bewegt(WallPainter.fensterFeld(d.wall!));
+    }
+    sb.abgleichen(
+      stand: _standVon,
+      malen: (c, feld, teile) {
+        _maleGrund(c, scene, feld);
+        for (final d in teile) {
+          _drawStatic(c, d, scene, ruhig: true);
+        }
+      },
+      hoechstens: kIsWeb ? 1 : 3,
+    );
+  }
+
+  /// Zustand eines Objekts im Standbild; `null`, solange er sich ändert.
+  int? _standVon(StaticDrawable d) {
+    var stand = 0;
+    if (d.lowPicture != null) {
+      if (d.cut > 0 && d.cut < 1) return null;
+      if (d.cut >= 1) stand |= 1;
+    }
+    final tuer = d.door;
+    if (tuer != null) {
+      if (tuer.locked) {
+        if (_openDoors.contains(Pt(d.x, d.y))) stand |= 2;
+      } else {
+        final t = _tueren[Pt(d.x, d.y)];
+        if (t != null && t.tempo != 0) return null;
+        stand |= ((t?.winkel ?? 0.32) * 100).round() << 2;
+      }
+    }
+    return stand;
+  }
+
+  /// Rechteck eines Kreises auf dem Boden mit Radius [r] in Kacheln.
+  static Rect _bodenFeld(double x, double y, double r) =>
+      Rect.fromCenter(center: Iso.toScreen(x, y), width: r * Iso.groundScale * 2, height: r * Iso.groundScale).inflate(4);
+
+  /// Stellen, an denen [_renderGround] zeichnet.
+  Iterable<Rect> _bodenFelder(StaticScene scene, CaseView? cv) sync* {
     final s = scene.scenario;
-    final w = _world;
-    final items = <(double, int, void Function())>[];
+    final marke = _tippMarke;
+    if (marke != null) yield _bodenFeld(marke.dx, marke.dy, 0.5);
+    final vh = s.hotspotById[s.victim.hotspot];
+    if (vh != null) yield _bodenFeld(vh.x + 0.5, vh.y + 0.5, 1);
+    final deadIds = <String>{...?cv?.deadNpcs};
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
+      if (!n.alive || deadIds.contains(n.id)) {
+        final tr = _tracks['n:${n.id}'];
+        yield _bodenFeld(tr?.x ?? n.x, tr?.y ?? n.y, 1);
+        deadIds.remove(n.id);
+      }
+    }
+    for (final id in deadIds) {
+      final sus = s.suspectById[id];
+      final tr = _tracks['n:$id'];
+      if (sus != null) yield _bodenFeld(tr?.x ?? sus.x + 0.5, tr?.y ?? sus.y + 0.5, 1);
+    }
+    for (final d in _world?.detectives ?? const <DetectiveView>[]) {
+      if (d.life != LifeState.downed) continue;
+      final isMe = d.id == session.playerId;
+      final tr = _tracks['d:${d.id}'];
+      yield _bodenFeld(isMe ? _px : (tr?.x ?? d.x), isMe ? _py : (tr?.y ?? d.y), 1);
+    }
+    for (final it in cv?.items ?? const <ItemView>[]) {
+      if (it.type == 'trace') yield _bodenFeld(it.x, it.y, 0.6);
+    }
+    final tp = _targetPos;
+    if (tp != null) yield _bodenFeld(tp.dx, tp.dy, 0.75);
+  }
+
+  /// Absenken und Verblassen der Wände, bevor gezeichnet wird.
+  void _blendeObjekte(StaticScene scene, Rect cull) {
     // Verdeckungsrechteck des eigenen Spielers
     Rect? meRect;
     double meDepth = 0;
@@ -2388,8 +2599,17 @@ class MordakteGame extends Game with KeyboardEvents {
       if (d.tall && d.cut < 0.5 && meRect != null && d.depth > meDepth + 0.05 && d.occludes(meRect)) targetAlpha = 0.32;
       d.alpha += (targetAlpha - d.alpha) * fade;
       if ((d.alpha - targetAlpha).abs() < 0.01) d.alpha = targetAlpha;
-      items.add((d.depth, 0, () => _drawStatic(c, d, scene)));
     }
+  }
+
+  /// Alles, was sich zwischen den stehenden Objekten bewegt, mit Tiefe und Feld.
+  List<_Ding> _bewegteDinge(Canvas c, StaticScene scene, CaseView? cv, Rect cull) {
+    final s = scene.scenario;
+    final w = _world;
+    final items = <_Ding>[];
+    // Figur samt Schatten, Ring und ausgestreckten Armen
+    Rect figur(Offset o) => Rect.fromLTRB(o.dx - 32, o.dy - 92, o.dx + 32, o.dy + 14);
+    Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
       final h = s.hotspotById[e.key];
@@ -2401,9 +2621,10 @@ class MordakteGame extends Game with KeyboardEvents {
       if (!cull.contains(o)) continue;
       final seed = h.id.hashCode % 13;
       items.add((
-        h.x + h.y + 1.0 + (prop != null ? 0.01 : 0),
-        1,
-        () => _markers!.hotspot(c, o, e.value, h.kind, _time, seed),
+        tiefe: h.x + h.y + 1.0 + (prop != null ? 0.01 : 0),
+        rang: 1,
+        feld: zeichen(o),
+        malen: () => _markers!.hotspot(c, o, e.value, h.kind, _time, seed),
       ));
     }
     // Freiwillige Funkelstellen der Szene (offene Abstecher): kühles Funkeln,
@@ -2414,20 +2635,36 @@ class MordakteGame extends Game with KeyboardEvents {
       final o = Iso.toScreen(g.x, g.y, 0.42);
       if (!cull.contains(o)) continue;
       final seed = g.id.hashCode % 13;
-      items.add((g.x + g.y + 1.0, 1, () => _markers!.hotspot(c, o, 'fresh', 'lab', _time, seed)));
+      items.add((
+        tiefe: g.x + g.y + 1.0,
+        rang: 1,
+        feld: zeichen(o),
+        malen: () => _markers!.hotspot(c, o, 'fresh', 'lab', _time, seed),
+      ));
     }
     // Items (Spuren: nur der Rauchfaden steht im Raum)
     for (final it in cv?.items ?? const <ItemView>[]) {
       if (it.type == 'trace') {
-        if (cull.contains(Iso.toScreen(it.x, it.y))) {
-          items.add((it.x + it.y, 1, () => _markers!.traceSmoke(c, it.x, it.y, _time, it.id.hashCode % 7)));
+        final o = Iso.toScreen(it.x, it.y);
+        if (cull.contains(o)) {
+          items.add((
+            tiefe: it.x + it.y,
+            rang: 1,
+            feld: Rect.fromLTRB(o.dx - 12, o.dy - 36, o.dx + 12, o.dy + 2),
+            malen: () => _markers!.traceSmoke(c, it.x, it.y, _time, it.id.hashCode % 7),
+          ));
         }
         continue;
       }
       final o = Iso.toScreen(it.x, it.y);
       if (!cull.contains(o)) continue;
       final seed = it.id.hashCode % 11;
-      items.add((it.x + it.y, 1, () => _markers!.item(c, o, it.type, _time, seed)));
+      items.add((
+        tiefe: it.x + it.y,
+        rang: 1,
+        feld: zeichen(o.translate(0, -12)),
+        malen: () => _markers!.item(c, o, it.type, _time, seed),
+      ));
     }
     // NPCs
     final deadIds = <String>{...?cv?.deadNpcs};
@@ -2444,9 +2681,10 @@ class MordakteGame extends Game with KeyboardEvents {
       final (tat, grad, tz) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       items.add((
-        tr.x + tr.y,
-        2,
-        () => _fig.standing(c, o, look,
+        tiefe: tr.x + tr.y,
+        rang: 2,
+        feld: figur(o),
+        malen: () => _fig.standing(c, o, look,
             facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz),
       ));
     }
@@ -2468,9 +2706,10 @@ class MordakteGame extends Game with KeyboardEvents {
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
       items.add((
-        x + y,
-        2,
-        () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe),
+        tiefe: x + y,
+        rang: 2,
+        feld: ghost ? figur(o).inflate(8) : figur(o),
+        malen: () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe),
       ));
     }
     // Schatten
@@ -2481,22 +2720,17 @@ class MordakteGame extends Game with KeyboardEvents {
       if (cull.contains(o)) {
         final alpha = sh.mode == 'flee' ? 0.3 + 0.15 * math.sin(_time * 9) : 1.0;
         items.add((
-          st.x + st.y,
-          2,
-          () {
+          tiefe: st.x + st.y,
+          rang: 2,
+          feld: _smoke.fold(figur(o), (r, q) => r.expandToInclude(Rect.fromCircle(center: Offset(q.x, q.y), radius: q.r))),
+          malen: () {
             _drawSmoke(c, alpha);
             _fig.shadowFigure(c, o, _time, facing: st.facing, mode: sh.mode, alpha: alpha);
           },
         ));
       }
     }
-    items.sort((a, b) {
-      final r = a.$1.compareTo(b.$1);
-      return r != 0 ? r : a.$2.compareTo(b.$2);
-    });
-    for (final it in items) {
-      it.$3();
-    }
+    return items;
   }
 
   static final Paint _bogenPaint = Paint()..filterQuality = FilterQuality.medium;
@@ -2512,9 +2746,10 @@ class MordakteGame extends Game with KeyboardEvents {
     if (p != null) c.drawPicture(p);
   }
 
-  void _drawStatic(Canvas c, StaticDrawable d, StaticScene scene) {
+  /// [ruhig]: fürs Standbild, ohne Verblassen und ohne alles, was sich regt.
+  void _drawStatic(Canvas c, StaticDrawable d, StaticScene scene, {bool ruhig = false}) {
     if (d.picture == null) return;
-    final faded = d.alpha < 0.99;
+    final faded = !ruhig && d.alpha < 0.99;
     if (faded) {
       c.saveLayer(d.bounds, Paint()..color = Color.fromRGBO(0, 0, 0, d.alpha));
     }
@@ -2530,7 +2765,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _statischesBild(c, d);
     }
     final p = d.prop;
-    if (p != null && PropPainter.dynamicTypes.contains(p.type)) {
+    if (p != null && PropPainter.dynamicTypes.contains(p.type) && !(ruhig && PropPainter.bewegtesFeld(p) != null)) {
       scene.propPainter.paintDynamic(c, p, _time, east: d.east, night: _phase == Phase.night ? 1 : 0);
     }
     final tuer = d.door;
@@ -2540,7 +2775,7 @@ class MordakteGame extends Game with KeyboardEvents {
       scene.wallPainter.paintDoorLeaf(c, tuer, _tueren[Pt(d.x, d.y)]?.winkel ?? 0.32, hoehe);
     }
     final wall = d.wall;
-    if (wall != null && wall.hasWindowFace && d.cut < 0.5) {
+    if (!ruhig && wall != null && wall.hasWindowFace && d.cut < 0.5) {
       scene.wallPainter.paintWindowWeather(c, wall, scene.scenario.theme.weather, _time, _flash);
     }
     if (faded) c.restore();
