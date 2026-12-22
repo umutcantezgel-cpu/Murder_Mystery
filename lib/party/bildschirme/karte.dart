@@ -165,7 +165,11 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                           child: SingleChildScrollView(child: Padding(
                             // Oben Platz für die Büroklammer, die über die Karte ragt.
                             padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
-                            child: _kopf(fund != null ? s.spiel.ermittlung.entscheidung(fund.entscheidung) : aktiveFrage),
+                            // Ab 150 % wächst die Schrift hier nicht weiter, sonst rutschen Liste und Notizbuch aus dem Bild.
+                            child: MediaQuery.withClampedTextScaling(
+                              maxScaleFactor: 1.5,
+                              child: _kopf(fund != null ? s.spiel.ermittlung.entscheidung(fund.entscheidung) : aktiveFrage),
+                            ),
                           )),
                         ),
                       ),
@@ -289,7 +293,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     // Kleines oder quer gehaltenes Handy: Liste und Notizbuch schrumpfen zu Symbolen,
     // sonst schneidet die Höchsthöhe des Auftrags sie ab.
     final platz = MediaQuery.sizeOf(context);
-    final eng = platz.height < 580;
+    final eng = platz.height < 580 * MediaQuery.textScalerOf(context).scale(1);
     final symbole = [
       if (eng && entscheidung) ...[
         _Kopfsymbol(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),

@@ -146,7 +146,10 @@ class DetektivKarteEintrag extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.detektiv_karte_titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
+                  LayoutBuilder(builder: (context, box) {
+                    final stil = MPapierSchrift.ueberschrift.copyWith(fontSize: 18);
+                    return Text(l.detektiv_karte_titel, style: stil.copyWith(fontSize: ganzeWorteGroesse(context, l.detektiv_karte_titel, stil, box.maxWidth)));
+                  }),
                   Text(l.detektiv_karte_hinweis, style: MPapierSchrift.leise),
                 ],
               ),
