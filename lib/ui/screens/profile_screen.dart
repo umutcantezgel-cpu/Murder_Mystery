@@ -104,7 +104,7 @@ class ProfileScreen extends StatelessWidget {
 }
 
 /// Ton auf einer Karteikarte: Kippschalter, darunter je ein Messingregler für
-/// Geräusche und Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein
+/// Musik, Geräusche und Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein
 /// Knopf in der neuen Lautstärke; gespeichert wird erst dann.
 class _Tonregler extends StatelessWidget {
   const _Tonregler();
@@ -114,7 +114,7 @@ class _Tonregler extends StatelessWidget {
     final l = L.of(context);
     final k = Klang.instanz;
     return ListenableBuilder(
-      listenable: Listenable.merge([k.an, k.lautstaerke]),
+      listenable: Listenable.merge([k.an, k.lautstaerke, k.musikLautstaerke]),
       builder: (context, _) {
         final an = k.an.value;
         final (effekte, atmosphaere) = k.lautstaerke.value;
@@ -158,6 +158,7 @@ class _Tonregler extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: MMass.s8),
+              regler(l.ton_musik, k.musikLautstaerke.value, (v) => k.setzeLautstaerke(musik: v), () => k.setzeLautstaerke(speichern: true)),
               regler(l.ton_effekte, effekte, (v) => k.setzeLautstaerke(effekte: v), () {
                 k.setzeLautstaerke(speichern: true);
                 k.spiele('knopf');

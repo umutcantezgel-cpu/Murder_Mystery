@@ -3422,6 +3422,9 @@ class LDe extends L {
   String get ton_titel => 'Ton';
 
   @override
+  String get ton_musik => 'Musik';
+
+  @override
   String get ton_effekte => 'Geräusche';
 
   @override

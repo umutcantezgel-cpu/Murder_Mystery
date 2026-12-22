@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../karten/katalog_laden.dart';
 import '../karten/widgets/karten_ansicht.dart';
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart';
@@ -69,6 +70,7 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
         _figuren = figuren;
         _belohnung = b;
       });
+      Klang.instanz.stich('stich_karte', laut: 0.8);
     } catch (e, st) {
       debugPrint('ABEND belohnung fehler $e\n$st');
       if (mounted) setState(() => _fehler = true);

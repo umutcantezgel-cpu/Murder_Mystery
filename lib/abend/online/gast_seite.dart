@@ -8,6 +8,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
@@ -61,6 +62,8 @@ class _GastSeiteState extends State<GastSeite> {
     } else {
       d.addListener(_sitzPruefen);
       _sitzPruefen();
+      // Die Musik des Abends spielt das Gerät des Gastgebers.
+      Musikregie.instanz.gast(this);
     }
   }
 
@@ -96,6 +99,7 @@ class _GastSeiteState extends State<GastSeite> {
 
   @override
   void dispose() {
+    Musikregie.instanz.verlassen(this);
     final d = _dienst;
     if (d != null) {
       d.removeListener(_sitzPruefen);

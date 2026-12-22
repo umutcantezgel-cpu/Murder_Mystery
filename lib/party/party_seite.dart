@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../app/router.dart';
 import '../game/mordakte_game.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'bildschirme/anklage.dart';
@@ -122,14 +123,17 @@ class PartyAblauf extends StatelessWidget {
     final s = sitzung;
     return AkteThema(
       akte: s.daten.fall,
-      child: ListenableBuilder(
-        listenable: s,
-        builder: (context, _) => AnimatedSwitcher(
-          duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 350),
-          child: KeyedSubtree(
-            // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
-            key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
-            child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+      child: AbendMusik(
+        sitzung: s,
+        child: ListenableBuilder(
+          listenable: s,
+          builder: (context, _) => AnimatedSwitcher(
+            duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 350),
+            child: KeyedSubtree(
+              // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
+              key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
+              child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+            ),
           ),
         ),
       ),

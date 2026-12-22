@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../klang/klang.dart';
 import '../l10n/gen/app_localizations_de.dart';
 import '../stil/stil.dart';
 import 'bildschirme/erzaehlerpult.dart';
@@ -71,8 +72,15 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   /// Nummer des laufenden Vorlesens; ein älterer Lauf bricht ab.
   int _lauf = 0;
 
-  /// Läuft gerade eine Äußerung dieses Feldes?
-  bool _spricht = false;
+  /// Läuft gerade eine Äußerung dieses Feldes? Solange sie läuft, treten Musik
+  /// und Atmosphäre zurück.
+  bool get _spricht => _sprichtJetzt;
+  bool _sprichtJetzt = false;
+  set _spricht(bool ja) {
+    if (ja == _sprichtJetzt) return;
+    _sprichtJetzt = ja;
+    Klang.instanz.stimmeSpricht(ja);
+  }
 
   /// Baustein (Index in den Kennungen), den die Stimme gerade liest.
   int? _liest;
@@ -141,6 +149,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     s.removeListener(_offenGeaendert);
     _lauf++;
     if (_spricht) _stimme.stopp();
+    _spricht = false;
     _einblenden.dispose();
     super.dispose();
   }

@@ -5907,6 +5907,12 @@ abstract class L {
   /// **'Ton'**
   String get ton_titel;
 
+  /// Profil: Regler für die Musik
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get ton_musik;
+
   /// Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)
   ///
   /// In de, this message translates to:

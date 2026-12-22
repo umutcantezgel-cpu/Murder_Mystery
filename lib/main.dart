@@ -10,6 +10,7 @@ import 'app/app.dart';
 import 'app/app_state.dart';
 import 'app/router.dart';
 import 'klang/klang.dart';
+import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
@@ -21,6 +22,7 @@ Future<void> main() async {
   _schriftLizenzen();
   // Ton: nativ sofort, im Web nach der ersten Berührung; nie in Tests.
   unawaited(Klang.instanz.starten());
+  Musikregie.instanz.beginnen();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
   // Telefone hochkant (alle Bildschirme sind dafür gestaltet), Tablets frei.
   if (!kIsWeb) {

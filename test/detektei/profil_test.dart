@@ -43,7 +43,7 @@ void main() {
     for (final schrift in [1.0, 2.0]) {
       testWidgets('Profil: $breite px, Schrift $schrift, ohne Überlauf', (tester) async {
         final (state, _) = await oeffnen(tester, breite: breite, schrift: schrift);
-        for (final text in ['Profil', 'Dienstausweis', 'Test', 'Dienstakte', 'Klassen', 'Hüte', 'Mäntel', 'Erfolge', 'Ton', 'Geräusche', 'Atmosphäre']) {
+        for (final text in ['Profil', 'Dienstausweis', 'Test', 'Dienstakte', 'Klassen', 'Hüte', 'Mäntel', 'Erfolge', 'Ton', 'Musik', 'Geräusche', 'Atmosphäre']) {
           expect(find.text(text, skipOffstage: false), findsOneWidget, reason: text);
         }
         expect(find.text('Zurück'), findsOneWidget);
@@ -54,17 +54,22 @@ void main() {
     }
   }
 
-  testWidgets('Ton: die Regler stellen Geräusche und Atmosphäre, aus sperrt sie', (tester) async {
+  testWidgets('Ton: die Regler stellen Musik, Geräusche und Atmosphäre, aus sperrt sie', (tester) async {
     final (state, _) = await oeffnen(tester);
     final k = Klang.instanz;
     final vorher = k.lautstaerke.value;
-    addTearDown(() => k.setzeLautstaerke(effekte: vorher.$1, atmosphaere: vorher.$2));
+    final musik = k.musikLautstaerke.value;
+    addTearDown(() => k.setzeLautstaerke(effekte: vorher.$1, atmosphaere: vorher.$2, musik: musik));
     final regler = find.byType(Slider, skipOffstage: false);
-    expect(regler, findsNWidgets(2));
+    expect(regler, findsNWidgets(3));
     await tester.ensureVisible(regler.first);
     await tester.pump(const Duration(milliseconds: 300));
-    // Ganz nach links: die Geräusche verstummen, die Atmosphäre bleibt.
+    // Ganz nach links: die Musik verstummt, der Rest bleibt; dann die Geräusche.
     await tester.drag(regler.first, const Offset(-600, 0));
+    await tester.pump();
+    expect(k.musikLautstaerke.value, 0);
+    expect(k.lautstaerke.value, vorher);
+    await tester.drag(regler.at(1), const Offset(-600, 0));
     await tester.pump();
     expect(k.lautstaerke.value.$1, 0);
     expect(k.lautstaerke.value.$2, vorher.$2);

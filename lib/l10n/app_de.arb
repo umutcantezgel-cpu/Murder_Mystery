@@ -2183,6 +2183,10 @@
   "@ton_titel": {
     "description": "Profil: Abschnitt mit Tonschalter und Lautstärkereglern"
   },
+  "ton_musik": "Musik",
+  "@ton_musik": {
+    "description": "Profil: Regler für die Musik"
+  },
   "ton_effekte": "Geräusche",
   "@ton_effekte": {
     "description": "Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)"

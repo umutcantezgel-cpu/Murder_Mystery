@@ -1,0 +1,416 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import '../zufall.dart';
+import 'grund.dart';
+import 'instrumente.dart';
+import 'pult.dart';
+
+/// Atmosphären der Akten: nahtlose Stereo-Schleifen, lang genug, dass sich
+/// kein Muster einprägt (Dateiname ohne Endung → Erzeuger).
+final Map<String, Bus Function()> stereoAtmosphaeren = {
+  'atmo_buero': atmoBuero,
+  'atmo_keller': atmoKellerStereo,
+  'atmo_wind': atmoWindStereo,
+  'atmo_regen': atmoRegenStereo,
+  'atmo_salon': atmoSalon,
+  'atmo_zug': atmoZugStereo,
+  'atmo_neon': atmoNeonStereo,
+};
+
+/// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
+class RingKurve {
+  RingKurve(KlangZufall z, this.n, int punkte) : _p = Float64List(punkte) {
+    for (var i = 0; i < punkte; i++) {
+      _p[i] = z.naechste();
+    }
+  }
+  final int n;
+  final Float64List _p;
+  double bei(int i) {
+    final x = (i % n) / n * _p.length;
+    final k = x.floor(), t = x - k;
+    final a = _p[k % _p.length], b = _p[(k + 1) % _p.length];
+    return a + (b - a) * (t * t * (3 - 2 * t));
+  }
+}
+
+int _n(double s) => (s * musikRate).round();
+
+/// Rauschbett mit eigenem Rauschen je Kanal; [gleich] mischt Gemeinsames zu.
+Bus _bett(int n, KlangZufall z, List<Filter Function()> kette, {double gleich = 0.3, bool rosa = true, double Function(int i)? huelle}) {
+  final b = Bus(n);
+  final a = RosaRauschen(z), c = RosaRauschen(z), m = RosaRauschen(z);
+  double q(RosaRauschen r) => rosa ? r.schritt() : z.rauschen() * 0.5;
+  for (var i = 0; i < n; i++) {
+    final g = q(m) * gleich;
+    b.l[i] = q(a) * (1 - gleich) + g;
+    b.r[i] = q(c) * (1 - gleich) + g;
+  }
+  b.filtere(kette);
+  if (huelle != null) {
+    for (var i = 0; i < n; i++) {
+      final h = huelle(i);
+      b.l[i] *= h;
+      b.r[i] *= h;
+    }
+  }
+  return b;
+}
+
+/// Regentropfen: viele winzige, gedämpfte Schwingungen, wenige laute.
+void _tropfen(Bus b, KlangZufall z, {required double jeSekunde, required double fMin, required double fMax, required double staerke, double t60 = 0.03, double haerte = 3}) {
+  final zahl = (b.n / musikRate * jeSekunde).round();
+  final puffer = Float64List(_n(t60 * 1.6));
+  for (var k = 0; k < zahl; k++) {
+    puffer.fillRange(0, puffer.length, 0);
+    final a = staerke * math.pow(z.naechste(), haerte);
+    if (a < staerke * 0.004) continue;
+    final f = fMin * math.pow(fMax / fMin, z.naechste());
+    mode(puffer, f, a.toDouble(), t60 * (0.4 + 0.8 * z.naechste()), phase: 6.28 * z.naechste());
+    for (var i = 0; i < 12; i++) {
+      puffer[i] *= i / 12;
+    }
+    b.mische(Probe.mono(puffer), (z.naechste() * b.n).floor(), lage: z.rauschen());
+  }
+}
+
+/// Ferner Donner: Grollen in mehreren Schüben, je Kanal etwas anders.
+Probe donnerGrollen(KlangZufall z, double dauer, {double fern = 1}) {
+  final p = Probe.neu(dauer);
+  final schuebe = [for (var i = 0; i < 6; i++) (z.naechste() * dauer * 0.5, 0.4 + 0.6 * z.naechste(), 0.35 + 0.7 * z.naechste())];
+  for (final x in [p.l, p.r]) {
+    final f1 = Filter.tief(170 + 90 / fern, q: 0.5), f2 = Filter.tief(520 / fern + 120, q: 0.5), hp = Filter.hoch(42);
+    final rosa = RosaRauschen(z);
+    final knurr = Wanderer(z, 14);
+    for (var i = 0; i < x.length; i++) {
+      final t = i / musikRate;
+      var h = 0.0;
+      for (final (ab, a, tau) in schuebe) {
+        if (t > ab) h += a * weich((t - ab) / 0.12) * math.exp(-(t - ab) / tau);
+      }
+      x[i] = hp.schritt(f2.schritt(f1.schritt(rosa.schritt()))) * h * (0.75 + 0.25 * knurr.schritt()) * 5;
+    }
+  }
+  kanten(p, ein: 0.05, aus: 0.8);
+  return p;
+}
+
+/// Wassertropfen in eine Pfütze: kurzer Knack, dann die steigende Luftblase.
+Probe _pfuetze(KlangZufall z) {
+  final p = Float64List(_n(0.16));
+  final f0 = 620 + 900 * z.naechste(), st = 1.5 + 2.2 * z.naechste();
+  var ph = 0.0;
+  final ab = _n(0.012);
+  for (var i = 0; i < p.length; i++) {
+    final t = i / musikRate;
+    if (i < 60) p[i] += z.rauschen() * 0.18 * (1 - i / 60);
+    if (i > ab) {
+      final u = t - 0.012;
+      ph += f0 * (1 + st * u * 6) / musikRate;
+      p[i] += math.sin(zweiPi * ph) * math.exp(-u / 0.022) * 0.7;
+    }
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0005, aus: 0.02);
+  return q;
+}
+
+/// Knarrendes Holz: Haftgleiten, das eine Resonanz anstößt.
+Probe _knarren(KlangZufall z, double dauer, double f) {
+  final p = Float64List(_n(dauer + 0.2));
+  var naechster = 0.0;
+  while (naechster < dauer) {
+    final x = naechster / dauer;
+    final a = math.sin(math.pi * x) * (0.5 + 0.5 * z.naechste());
+    final ab = _n(naechster);
+    mode(p, f * (1 + 0.1 * x), 0.35 * a, 0.05, ab: ab);
+    mode(p, f * 2.7, 0.18 * a, 0.03, ab: ab);
+    mode(p, f * 5.1, 0.07 * a, 0.015, ab: ab);
+    naechster += 0.012 + 0.03 * z.naechste() * (1.4 - x);
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.004, aus: 0.05);
+  return q;
+}
+
+/// Vorbeifahrendes Auto auf nasser Straße, mit wandernder Seite und Doppler.
+void _auto(Bus b, KlangZufall z, double mitte, {double tempo = 1, double laut = 1}) {
+  final n = _n(9);
+  final p = Probe.neu(9);
+  final reifen = [Filter.band(900, q: 0.5), Filter.band(940, q: 0.5)];
+  final motor = Schwinger(z.naechste()), tp = Filter.tief(240);
+  final von = z.naechste() < 0.5 ? -1.0 : 1.0;
+  for (var i = 0; i < n; i++) {
+    final u = (i / musikRate - 4.5) * tempo;
+    final d = math.sqrt(0.35 + u * u);
+    final g = 0.6 / (d * d + 0.25);
+    final v = -u / d;
+    if (i & 63 == 0) {
+      for (final f in reifen) {
+        f.stimme(Filter.band(820 * (1 + 0.16 * v), q: 0.5));
+      }
+    }
+    final lage = klemme(0.5 + 0.45 * von * u / 1.6, 0.03, 0.97);
+    final m = tp.schritt(motor.saege(58 * (1 + 0.07 * v))) * 0.25;
+    p.l[i] = (reifen[0].schritt(z.rauschen()) + m) * g * math.cos(lage * math.pi / 2);
+    p.r[i] = (reifen[1].schritt(z.rauschen()) + m) * g * math.sin(lage * math.pi / 2);
+  }
+  kanten(p, ein: 0.6, aus: 0.8);
+  b.mische(p, _n(mitte - 4.5), g: laut);
+}
+
+Bus _fertig(Bus b, double lufs) => b..pegele(lufs, decke: 0.8);
+
+/// Regen am Herrenhaus: dichter Schauer, Traufe, zwei ferne Donner.
+Bus atmoRegenStereo() {
+  final n = _n(36), z = KlangZufall(1221);
+  final dichte = RingKurve(z, n, 9);
+  final b = _bett(n, z, [() => Filter.hoch(420), () => Filter.tief(9000), () => Filter.glocke(2600, 2, q: 0.6)], gleich: 0.15, huelle: (i) => 0.24 * (0.75 + 0.35 * dichte.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.tief(300), () => Filter.hoch(50)], gleich: 0.4, huelle: (i) => 0.16));
+  _tropfen(b, z, jeSekunde: 420, fMin: 1500, fMax: 8200, staerke: 0.17, t60: 0.012, haerte: 5);
+  _tropfen(b, z, jeSekunde: 26, fMin: 700, fMax: 2600, staerke: 0.14, t60: 0.03, haerte: 3);
+  final traufe = Bus(n);
+  for (var t = 0.0; t < 35.8; t += 0.42 + 0.5 * z.naechste()) {
+    traufe.mische(_pfuetze(z), _n(t), g: 0.10 + 0.12 * z.naechste(), lage: 0.55 + 0.1 * z.rauschen());
+  }
+  b.addiere(traufe);
+  final fern = Bus(n)
+    ..mische(donnerGrollen(z, 7), _n(5.5), g: 0.17, lage: -0.35)
+    ..mische(donnerGrollen(z, 8, fern: 1.6), _n(22), g: 0.2, lage: 0.4);
+  b.addiere(fern);
+  final h = Raum.saal().hall(traufe..addiere(fern, 0.5));
+  b.addiere(h, 0.35);
+  return _fertig(b, -27);
+}
+
+/// Salon in Ravensmoor: Kaminfeuer, der Regen bleibt hinter dem Fenster.
+Bus atmoSalon() {
+  final n = _n(34), z = KlangZufall(1231);
+  final boe = RingKurve(z, n, 7), flamme = RingKurve(z, n, 90);
+  final b = _bett(n, z, [() => Filter.hoch(160), () => Filter.tief(1500), () => Filter.tief(2200)], gleich: 0.3, huelle: (i) => 0.2 * (0.6 + 0.5 * boe.bei(i)));
+  // Feuer: dumpfes Lodern, darüber Knistern in Schüben.
+  b.addiere(_bett(n, z, [() => Filter.tief(210), () => Filter.hoch(45)], gleich: 0.6, huelle: (i) => 0.42 * (0.35 + 0.65 * flamme.bei(i))));
+  final feuer = Bus(n);
+  var t = 0.0;
+  while (t < 34) {
+    final p = Float64List(_n(0.05));
+    final a = math.pow(z.naechste(), 3.2) * 0.9;
+    final f = 900 + 3800 * z.naechste();
+    mode(p, f, 0.4 * a, 0.006 + 0.012 * z.naechste());
+    for (var i = 0; i < 90; i++) {
+      p[i] += z.rauschen() * a * 0.7 * math.exp(-i / 16);
+    }
+    kanten(Probe.mono(p), ein: 0.0002, aus: 0.01);
+    feuer.mische(Probe.mono(p), _n(t), g: 0.5, lage: -0.25 + 0.3 * z.rauschen());
+    // Mal dicht, mal fast still.
+    t += 0.006 + math.pow(z.naechste(), 2.2) * 0.24 * (1.7 - flamme.bei(_n(t)));
+  }
+  for (final x in [3.7, 14.2, 26.9]) {
+    // Ein Scheit bricht.
+    for (var k = 0; k < 9; k++) {
+      final p = Float64List(_n(0.09));
+      mode(p, 420 + 700 * z.naechste(), 0.3, 0.03);
+      for (var i = 0; i < 200; i++) {
+        p[i] += z.rauschen() * 0.5 * math.exp(-i / 40);
+      }
+      feuer.mische(Probe.mono(p), _n(x + 0.22 * z.naechste()), g: 0.35 * z.naechste(), lage: -0.3 + 0.2 * z.rauschen());
+    }
+  }
+  b.addiere(feuer);
+  final fern = Bus(n)..mische(donnerGrollen(z, 8, fern: 2), _n(18), g: 0.16, lage: 0.3);
+  b.addiere(fern);
+  b.addiere(Raum.zimmer().hall(feuer), 0.25);
+  return _fertig(b, -28);
+}
+
+/// Wind über dem Burgfels: zwei wandernde Ströme, Böen, Pfeifen im Gemäuer.
+Bus atmoWindStereo() {
+  final n = _n(38), z = KlangZufall(1211);
+  final b = Bus(n);
+  for (var k = 0; k < 2; k++) {
+    final ziel = k == 0 ? b.l : b.r;
+    final anders = k == 0 ? b.r : b.l;
+    for (var s = 0; s < 2; s++) {
+      final weg = RingKurve(z, n, 11 + 3 * s), boe = RingKurve(z, n, 15 + 2 * s);
+      final rauschen = Float64List(n);
+      final rosa = RosaRauschen(z);
+      for (var i = 0; i < n; i++) {
+        rauschen[i] = rosa.schritt();
+      }
+      final f = Filter.band(400, q: 1.1);
+      for (var i = -2 * musikRate; i < n; i++) {
+        final j = i < 0 ? i + n : i;
+        if (i & 63 == 0) f.stimme(Filter.band((s == 0 ? 220 : 480) * (1 + 1.5 * weg.bei(j)), q: 1.2 + s * 0.5));
+        final y = f.schritt(rauschen[j]);
+        if (i < 0) continue;
+        final g = math.pow(boe.bei(j), 1.7) * (s == 0 ? 1.0 : 0.8) + 0.12;
+        ziel[i] += y * g * 0.8;
+        anders[i] += y * g * 0.25;
+      }
+    }
+  }
+  // Pfeifen: ein schmaler Ton in der Mauer, nur in starken Böen.
+  final pf = Bus(n);
+  final staerke = RingKurve(z, n, 13), hoehe = RingKurve(z, n, 21);
+  final f1 = Filter.band(900, q: 26), f2 = Filter.band(1350, q: 30);
+  for (var i = -musikRate; i < n; i++) {
+    final j = i < 0 ? i + n : i;
+    if (i & 63 == 0) {
+      f1.stimme(Filter.band(720 + 420 * hoehe.bei(j), q: 26));
+      f2.stimme(Filter.band((720 + 420 * hoehe.bei(j)) * 1.52, q: 30));
+    }
+    final x = z.rauschen();
+    final y = f1.schritt(x), w = f2.schritt(x);
+    if (i < 0) continue;
+    final g = math.pow(math.max(0, staerke.bei(j) - 0.45) / 0.55, 1.5).toDouble();
+    pf.l[i] = (y + 0.3 * w) * g * 0.4;
+    pf.r[i] = (0.6 * y + 0.5 * w) * g * 0.4;
+  }
+  b.addiere(pf);
+  b.addiere(Raum.gewoelbe().hall(pf), 0.6);
+  b.addiere(_bett(n, z, [() => Filter.tief(120), () => Filter.hoch(32)], gleich: 0.5, huelle: (i) => 0.22));
+  return _fertig(b, -28);
+}
+
+/// Kellergewölbe: tiefer Raumton, Tropfen mit langem Echo, fernes Knarren
+/// und ein Luftzug, der fast wie ein Atem klingt.
+Bus atmoKellerStereo() {
+  final n = _n(40), z = KlangZufall(1201);
+  final zug = RingKurve(z, n, 8);
+  final b = _bett(n, z, [() => Filter.tief(210), () => Filter.hoch(58)], gleich: 0.45, huelle: (i) => 0.34);
+  b.addiere(_bett(n, z, [() => Filter.band(430, q: 2.2)], gleich: 0.2, huelle: (i) => 0.34 * math.pow(zug.bei(i), 2.2)));
+  final nass = Bus(n);
+  // Drei Stellen tropfen im eigenen, leicht schwankenden Takt.
+  for (final (abstand, lage, g) in [(2.9, -0.5, 0.30), (4.7, 0.45, 0.22), (7.9, 0.1, 0.36)]) {
+    var t = abstand * z.naechste();
+    while (t < 39.8) {
+      nass.mische(_pfuetze(z), _n(t), g: g * (0.6 + 0.5 * z.naechste()), lage: lage);
+      t += abstand * (0.82 + 0.36 * z.naechste());
+    }
+  }
+  nass.mische(_knarren(z, 1.3, 210), _n(11.4), g: 0.10, lage: 0.6);
+  nass.mische(_knarren(z, 0.9, 260), _n(29.7), g: 0.08, lage: -0.6);
+  // Fernes Türschlagen, zweimal je Schleife kaum hörbar.
+  nass.mische(grossetrommel(0, 0.5, 0.6, z), _n(19.3), g: 0.22, lage: -0.3);
+  b.addiere(nass, 0.4);
+  final h = Raum.gewoelbe().hall(nass)..filtere([() => Filter.tief(4200)]);
+  b.addiere(h, 0.9);
+  return _fertig(b, -29);
+}
+
+/// Schlafwagen in Fahrt: Rollen, gedämpfte Schienenstöße, Knarzen, Lüftung.
+Bus atmoZugStereo() {
+  final n = _n(33), z = KlangZufall(1241);
+  final schwanken = RingKurve(z, n, 24);
+  final b = _bett(n, z, [() => Filter.tief(140), () => Filter.hoch(34), () => Filter.glocke(72, 5, q: 2)], gleich: 0.55, huelle: (i) => 0.9 * (0.75 + 0.35 * schwanken.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.band(520, q: 0.7), () => Filter.tief(1800)], gleich: 0.3, huelle: (i) => 0.20 * (0.7 + 0.5 * schwanken.bei(i + n ~/ 3))));
+  b.addiere(_bett(n, z, [() => Filter.hoch(3200), () => Filter.tief(8000)], gleich: 0.2, huelle: (i) => 0.022));
+  final stoesse = Bus(n);
+  var t = 0.6;
+  while (t < 32.6) {
+    stoesse.mische(gleisstoss(0, 0.5, 0.7, z), _n(t), g: 0.42 + 0.14 * z.naechste(), lage: 0.1 * z.rauschen());
+    // Der Nachbarwagen rollt etwas später über denselben Stoß.
+    stoesse.mische(gleisstoss(0, 0.5, 0.5, z), _n(t + 0.62), g: 0.14, lage: 0.4);
+    t += 2.12 + 0.05 * z.rauschen();
+  }
+  stoesse.filtere([() => Filter.tief(900)]);
+  b.addiere(stoesse);
+  final innen = Bus(n);
+  for (final (ab, d, f, l) in [(4.1, 0.6, 340.0, -0.5), (9.8, 0.4, 420.0, 0.6), (17.2, 0.8, 300.0, 0.3), (24.4, 0.5, 380.0, -0.4), (29.6, 0.4, 450.0, 0.5)]) {
+    innen.mische(_knarren(z, d, f), _n(ab), g: 0.055, lage: l);
+  }
+  // Gläser im Speisewagen klirren leise.
+  for (var k = 0; k < 16; k++) {
+    final p = Float64List(_n(0.3));
+    final f = 2900 + 1700 * z.naechste();
+    mode(p, f, 0.05, 0.22);
+    mode(p, f * 2.32, 0.025, 0.1);
+    kanten(Probe.mono(p), ein: 0.0006, aus: 0.05);
+    innen.mische(Probe.mono(p), _n((k < 8 ? 7.0 : 21.0) + 0.9 * z.naechste()), g: 0.16 + 0.2 * z.naechste(), lage: -0.6 + 0.2 * z.rauschen());
+  }
+  b.addiere(innen);
+  b.addiere(Raum.zimmer().hall(innen..addiere(stoesse, 0.4)), 0.4);
+  return _fertig(b, -28);
+}
+
+/// Motel am Highway: summendes Neon mit Aussetzern, Grillen, Palmen im
+/// auffrischenden Wind, Autos auf nasser Straße.
+Bus atmoNeonStereo() {
+  final n = _n(38), z = KlangZufall(1251);
+  final wind = RingKurve(z, n, 12);
+  final b = _bett(n, z, [() => Filter.hoch(700), () => Filter.tief(7000)], gleich: 0.2, huelle: (i) => 0.075);
+  // Palmwedel: trockenes Rascheln in Böen.
+  b.addiere(_bett(n, z, [() => Filter.band(3400, q: 0.6)], gleich: 0.1, huelle: (i) => 0.20 * math.pow(wind.bei(i), 2.4)));
+  b.addiere(_bett(n, z, [() => Filter.band(330, q: 0.8)], gleich: 0.3, huelle: (i) => 0.26 * math.pow(wind.bei(i), 1.6)));
+  // Neonröhre: 120 Hz mit Obertönen, zweimal flackert sie. Ganze Schwingungen je Schleife.
+  final flacker = <(double, double)>[(9.1, 0.07), (9.3, 0.05), (9.46, 0.12), (26.0, 0.05), (26.15, 0.09)];
+  final sum = Float64List(n);
+  for (var k = 1; k <= 9; k++) {
+    final a = (k.isOdd ? 1.0 : 0.7) / math.pow(k, 1.25) * 0.05;
+    for (var i = 0; i < n; i++) {
+      sum[i] += math.sin(zweiPi * 120 * k * i / musikRate + k * 0.7) * a;
+    }
+  }
+  var g = 1.0;
+  for (var i = 0; i < n; i++) {
+    final t = i / musikRate;
+    final aus = flacker.any((f) => t >= f.$1 && t < f.$1 + f.$2);
+    g += ((aus ? 0.08 : 1) - g) * 0.02;
+    sum[i] *= g;
+  }
+  b.mische(Probe.mono(sum), 0, g: 0.6, lage: -0.45);
+  // Grillen: zwei Sänger mit eigenem Takt.
+  for (final (f, pause, lage, laut) in [(4350.0, 0.74, 0.6, 0.030), (4780.0, 0.93, -0.2, 0.018)]) {
+    var t = pause * z.naechste();
+    while (t < 37.4) {
+      final p = Float64List(_n(0.30));
+      for (var s = 0; s < 4; s++) {
+        final ab = _n(0.062 * s);
+        for (var i = 0; i < _n(0.04); i++) {
+          p[ab + i] += math.sin(zweiPi * f * i / musikRate) * math.sin(math.pi * i / _n(0.04)) * (0.7 + 0.1 * s);
+        }
+      }
+      b.mische(Probe.mono(p), _n(t), g: laut, lage: lage);
+      t += pause * (0.94 + 0.12 * z.naechste());
+    }
+  }
+  _auto(b, z, 6.0, laut: 0.16);
+  _auto(b, z, 18.5, tempo: 1.3, laut: 0.11);
+  _auto(b, z, 31.0, tempo: 0.8, laut: 0.18);
+  b.mische(donnerGrollen(z, 8, fern: 2.4), _n(20), g: 0.1, lage: 0.5);
+  return _fertig(b, -29);
+}
+
+/// Detektei bei Nacht: Regen am Fenster, Wanduhr, die Stadt weit unten und
+/// einmal je Schleife ein Nebelhorn vom Fluss.
+Bus atmoBuero() {
+  final n = _n(40), z = KlangZufall(1261);
+  final dichte = RingKurve(z, n, 9);
+  final b = _bett(n, z, [() => Filter.hoch(260), () => Filter.tief(4600, q: 0.5), () => Filter.tief(7000, q: 0.5)], gleich: 0.25, huelle: (i) => 0.17 * (0.65 + 0.5 * dichte.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.tief(170), () => Filter.hoch(55)], gleich: 0.5, huelle: (i) => 0.2));
+  // Tropfen an der Scheibe.
+  final scheibe = Bus(n);
+  _tropfen(scheibe, z, jeSekunde: 34, fMin: 900, fMax: 3600, staerke: 0.2, t60: 0.02, haerte: 2.8);
+  b.addiere(scheibe);
+  final innen = Bus(n);
+  for (var s = 0; s < 40; s++) {
+    innen.mische(uhrtick(s.isEven ? 440 : 350, 0.3, 0.55, z), _n(s.toDouble()), g: 0.2, lage: 0.5);
+  }
+  b.addiere(innen);
+  // Nebelhorn, weit weg.
+  final horn = Bus(n);
+  final p = Float64List(_n(3.4));
+  final o = Schwinger(0), tp = Filter.tief(320);
+  for (var i = 0; i < p.length; i++) {
+    final t = i / musikRate;
+    p[i] = tp.schritt(o.saege(87.3)) * weich(t / 0.5) * weich((3.4 - t) / 0.9) * 0.3;
+  }
+  horn.mische(Probe.mono(p), _n(27), g: 0.14, lage: -0.5);
+  b.addiere(horn, 0.4);
+  _auto(b, z, 11.5, tempo: 0.7, laut: 0.05);
+  final h = Raum.gewoelbe().hall(horn)..filtere([() => Filter.tief(500)]);
+  b.addiere(h, 1.2);
+  b.addiere(Raum.zimmer().hall(innen), 0.5);
+  return _fertig(b, -29);
+}
