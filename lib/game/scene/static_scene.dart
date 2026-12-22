@@ -247,7 +247,9 @@ class StaticScene {
       if (decorTypes.contains(p.type)) continue;
       final spec = p.spec;
       if (!spec.blocks && spec.height <= 0) continue;
-      final east = _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
+      final blick = _sitzBlick(p);
+      final east = blick != null ? blick.dx != 0 : _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
+      final rueck = blick != null && (blick.dx < 0 || blick.dy < 0);
       final hgt = math.max(0.3, spec.height);
       final extra = switch (p.type) {
         'tree' => 0.4,
@@ -266,11 +268,58 @@ class StaticScene {
         prop: p,
         east: east,
       );
-      d.picture = _record(d.bounds, (c) => propPainter.paint(c, p, east: east));
+      // Polstersitze im Freien werden zur Gartenbank.
+      final garten = (p.type == 'seat' || p.type == 'armchair') && (map.roomAt(p.x, p.y)?.outdoor ?? false);
+      final bild = garten ? PropDef(type: 'party_bank', x: p.x, y: p.y) : p;
+      d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten));
       drawables.add(d);
       propAt[Pt(p.x, p.y)] = d;
       if (spec.light) lightProps.add(p);
     }
+  }
+
+  static const _tische = {'table', 'desk', 'counter', 'pool_table', 'piano', 'party_tafel', 'party_buffet', 'party_theke'};
+  static const _sitze = {'chair', 'armchair', 'sofa', 'seat'};
+
+  /// Wohin ein Sitzmöbel zeigt: zum Tisch daneben, sonst zu Kamin, Fernseher,
+  /// Tisch oder Teppich in der Nähe. `null` = wie die Wand es vorgibt.
+  Offset? _sitzBlick(PropDef p) {
+    if (!_sitze.contains(p.type)) return null;
+    const richtungen = [Offset(0, 1), Offset(1, 0), Offset(0, -1), Offset(-1, 0)];
+    String? art(Offset r, int n) => _dinge[Pt(p.x + r.dx.toInt() * n, p.y + r.dy.toInt() * n)]?.type;
+    // Sofas in einer Reihe zeigen alle zur selben Seite, quer zur Reihe.
+    final reihe = p.type == 'sofa' && (art(const Offset(1, 0), 1) == 'sofa' || art(const Offset(-1, 0), 1) == 'sofa');
+    final spalte = p.type == 'sofa' && (art(const Offset(0, 1), 1) == 'sofa' || art(const Offset(0, -1), 1) == 'sofa');
+    final frei = [
+      for (final r in richtungen)
+        if (!(reihe && r.dx != 0) && !(spalte && r.dy != 0)) r,
+    ];
+    if (!reihe && !spalte) {
+      for (final r in frei) {
+        if (_tische.contains(art(r, 1))) return r;
+      }
+    }
+    // Reihen entscheiden gemeinsam: das nächste Ziel vor irgendeinem Teil.
+    final teile = <Pt>[Pt(p.x, p.y)];
+    if (reihe || spalte) {
+      final l = reihe ? const Pt(1, 0) : const Pt(0, 1);
+      for (final s in const [1, -1]) {
+        for (var n = 1; _dinge[Pt(p.x + l.x * n * s, p.y + l.y * n * s)]?.type == 'sofa'; n++) {
+          teile.add(Pt(p.x + l.x * n * s, p.y + l.y * n * s));
+        }
+      }
+    }
+    for (var n = 1; n <= 3; n++) {
+      for (final r in frei) {
+        for (final t in teile) {
+          final x = t.x + r.dx.toInt() * n, y = t.y + r.dy.toInt() * n;
+          if ([for (var k = 1; k <= n; k++) k].any((k) => _isWall(t.x + r.dx.toInt() * k, t.y + r.dy.toInt() * k))) continue;
+          final d = _dinge[Pt(x, y)]?.type;
+          if (d == 'fireplace' || d == 'tv' || d == 'rug' || d == 'party_kamin' || _tische.contains(d)) return r;
+        }
+      }
+    }
+    return null;
   }
 
   DoorInfo _lowDoor(DoorInfo d) => DoorInfo(x: d.x, y: d.y, alongX: d.alongX, tall: false, locked: d.locked, stil: d.stil);

@@ -109,7 +109,9 @@ class PropPainter {
     'party_tafel', 'party_buffet', 'party_theke', 'party_anrichte',
   };
 
-  void paint(Canvas c, PropDef p, {bool east = false}) {
+  /// [rueck]: Sitzmöbel von hinten, die Lehne zum Betrachter (Blick nach
+  /// Norden, mit [east] nach Westen).
+  void paint(Canvas c, PropDef p, {bool east = false, bool rueck = false}) {
     final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east)..maserung = _holz.contains(p.type);
     final custom = parseHex(p.color);
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
@@ -118,9 +120,13 @@ class PropPainter {
       case 'table':
         _table(pen, custom, rng);
       case 'chair':
-        _chair(pen, custom);
+        rueck ? _chairRueck(pen, custom) : _chair(pen, custom);
+      case 'armchair' when rueck:
+        _polsterRueck(pen, custom ?? pal.fabric, 0.12, 0.88, 0.8, 0.52, 0.17);
       case 'armchair':
         _armchair(pen, custom);
+      case 'sofa' when rueck:
+        _polsterRueck(pen, custom ?? mix(const Color(0xFF2F5A45), pal.fabric, 0.15), 0.03, 0.97, 0.7, 0.46, 0.14);
       case 'sofa':
         _sofa(pen, custom);
       case 'bed':
@@ -160,7 +166,9 @@ class PropPainter {
       case 'fridge':
         _fridge(pen, custom);
       case 'seat' when kulisse != 'gleis':
-        _armchair(pen, custom);
+        rueck ? _polsterRueck(pen, custom ?? pal.fabric, 0.12, 0.88, 0.8, 0.52, 0.17) : _armchair(pen, custom);
+      case 'seat' when rueck:
+        _seatRueck(pen, custom);
       case 'seat':
         _seat(pen, custom);
       case 'luggage':
@@ -286,6 +294,71 @@ class PropPainter {
     pen.box(0.17, 0.24, 0.83, 0.82, 0.25, 0.29, wood);
     pen.box(0.19, 0.26, 0.81, 0.8, 0.29, 0.35, fab, edge: withAlpha(shade(fab, 0.35), 0.55));
     pen.oval(0.48, 0.5, 0.351, 0.2, Paint()..color = withAlpha(shade(fab, 0.5), 0.12));
+  }
+
+  /// Stuhl von hinten: Die Lehne steht vorn und zeigt ihre Rückseite.
+  void _chairRueck(IsoPen pen, Color? custom) {
+    final wood = pal.wood;
+    final fab = custom ?? pal.fabric;
+    for (final (u, v) in const [(0.22, 0.2), (0.73, 0.2), (0.2, 0.75), (0.745, 0.75)]) {
+      pen.part(u, v, () => pen.box(u, v, u + 0.055, v + 0.055, 0, 0.27, pal.darkWood));
+    }
+    pen.flush();
+    pen.box(0.17, 0.2, 0.83, 0.8, 0.25, 0.29, wood);
+    pen.box(0.19, 0.22, 0.81, 0.77, 0.29, 0.35, fab, edge: withAlpha(shade(fab, 0.35), 0.55));
+    pen.box(0.19, 0.75, 0.25, 0.82, 0.27, 0.84, wood);
+    pen.box(0.25, 0.76, 0.75, 0.81, 0.42, 0.78, shade(wood, -0.08));
+    pen.box(0.75, 0.75, 0.81, 0.82, 0.27, 0.84, wood);
+    pen.onFront(0.82, () {
+      final c = pen.c;
+      final feld = RRect.fromRectAndRadius(const Rect.fromLTRB(0.29, 0.45, 0.71, 0.73), const Radius.circular(0.05));
+      c.drawRRect(feld, Paint()..shader = Gradient.linear(const Offset(0.29, 0.73), const Offset(0.71, 0.45), [shade(wood, -0.18), shade(wood, -0.42)]));
+      c.drawRRect(feld, Paint()
+        ..color = withAlpha(shade(wood, 0.45), 0.4)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.012);
+      // Drei Zierstäbe
+      for (final u in const [0.4, 0.5, 0.6]) {
+        c.drawLine(Offset(u, 0.47), Offset(u, 0.71), Paint()
+          ..color = shade(wood, 0.06)
+          ..strokeWidth = 0.028);
+      }
+      final holm = Path()
+        ..moveTo(0.17, 0.78)
+        ..quadraticBezierTo(0.2, 0.86, 0.32, 0.85)
+        ..quadraticBezierTo(0.5, 0.95, 0.68, 0.85)
+        ..quadraticBezierTo(0.8, 0.86, 0.83, 0.78)
+        ..close();
+      c.drawPath(holm, Paint()..color = shade(wood, 0.04));
+      c.drawPath(holm, Paint()
+        ..color = withAlpha(shade(wood, 0.5), 0.5)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.014);
+    });
+  }
+
+  /// Sessel oder Sofa von hinten, zwischen [u0] und [u1].
+  void _polsterRueck(IsoPen pen, Color fab, double u0, double u1, double lehne, double arm, double armBreit) {
+    pen.box(u0, 0.1, u1, 0.84, 0.04, 0.3, shade(fab, -0.1));
+    final a0 = math.max(0.02, u0 - 0.04), a1 = math.min(0.98, u1 + 0.04);
+    pen.box(a0, 0.08, a0 + armBreit, 0.74, 0.28, arm, fab);
+    pen.box(a0 + armBreit, 0.1, a1 - armBreit, 0.7, 0.28, 0.37, shade(fab, 0.08));
+    pen.box(a1 - armBreit, 0.08, a1, 0.74, 0.28, arm, fab);
+    pen.box(u0, 0.7, u1, 0.9, 0.05, lehne, shade(fab, -0.04), edge: withAlpha(shade(fab, 0.3), 0.4));
+    pen.onFront(0.9, () {
+      final c = pen.c;
+      final keder = Paint()
+        ..color = withAlpha(shade(fab, -0.5), 0.55)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.012;
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(u0 + 0.04, 0.12, u1 - 0.04, lehne - 0.05), const Radius.circular(0.04)), keder);
+      c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTRB(u0 + 0.05, 0.11, u1 - 0.03, lehne - 0.06), const Radius.circular(0.04)), keder..color = withAlpha(shade(fab, 0.4), 0.22));
+      // Leiste mit Ziernägeln am Boden
+      c.drawRect(Rect.fromLTRB(u0, 0.05, u1, 0.085), Paint()..color = pal.darkWood);
+      for (var u = u0 + 0.04; u < u1 - 0.02; u += 0.07) {
+        c.drawCircle(Offset(u, 0.1), 0.009, Paint()..color = _brass);
+      }
+    });
   }
 
   void _armchair(IsoPen pen, Color? custom) {
@@ -1058,6 +1131,30 @@ class PropPainter {
       c.drawRect(const Rect.fromLTRB(0.4, 1.32, 0.6, 1.36), Paint()..color = _brass);
       c.drawRect(const Rect.fromLTRB(0.08, 0.1, 0.14, 1.38), Paint()..color = withAlpha(_white, 0.12));
     });
+  }
+
+  /// Zugsitz von hinten: hohe Lehne mit Holzrahmen.
+  void _seatRueck(IsoPen pen, Color? custom) {
+    final fab = custom ?? mix(const Color(0xFF2E3F66), pal.fabric, 0.3);
+    pen.box(0.12, 0.16, 0.88, 0.74, 0, 0.08, _darkMetal);
+    pen.box(0.02, 0.1, 0.1, 0.72, 0.08, 0.5, pal.wood);
+    pen.box(0.1, 0.12, 0.9, 0.76, 0.08, 0.38, fab, edge: withAlpha(shade(fab, 0.35), 0.4));
+    pen.box(0.9, 0.1, 0.98, 0.72, 0.08, 0.5, pal.wood);
+    pen.box(0.06, 0.7, 0.94, 0.88, 0.04, 0.95, shade(fab, -0.06), edge: withAlpha(shade(fab, 0.3), 0.4));
+    pen.onFront(0.88, () {
+      final c = pen.c;
+      _fuellung(c, const Rect.fromLTRB(0.06, 0.04, 0.94, 0.42), pal.wood);
+      c.drawRRect(
+        RRect.fromRectAndRadius(const Rect.fromLTRB(0.12, 0.48, 0.88, 0.89), const Radius.circular(0.04)),
+        Paint()
+          ..color = withAlpha(shade(fab, -0.5), 0.55)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.012,
+      );
+    });
+    // Das helle Schontuch hängt über die Kante.
+    pen.box(0.22, 0.69, 0.78, 0.885, 0.952, 0.955, const Color(0xFFE6DFCF));
+    pen.frontRect(0.22, 0.78, 0.84, 0.955, 0.885, pen.fill(const Color(0xFFD3CBB9)));
   }
 
   void _seat(IsoPen pen, Color? custom) {
