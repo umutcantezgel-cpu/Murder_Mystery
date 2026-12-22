@@ -78,6 +78,8 @@ Bis dahin ist Deutsch die einzige Sprache des Spiels, und jeder englische Text s
 - `ios/Runner/Info.plist`: `en` unter `CFBundleLocalizations`, sonst nennt der App Store weiter nur Deutsch
 - `metadata/android/en-US/`, `metadata/ios/en-US/` und `metadata/ios/review_information/notes.txt`: Hinweise auf „in German“ streichen
 - `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`: ebenso, danach mit englischer Oberfläche neu aufnehmen
+- Die Akten heißen auf Englisch: Spooks in the Castle Cellar, Spooks in the Vault, Ravensmoor, Night Express 1931,
+  Blue Palm Motel, Sign-Off 1961. Bis dahin stehen auch in den englischen Texten die deutschen Titel, so wie im Spiel
 
 ## Anforderungen der Stores (Stand Dezember 2026)
 - Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
