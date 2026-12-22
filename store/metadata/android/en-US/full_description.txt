@@ -3,12 +3,13 @@ Mordakte turns your evening into a murder mystery. You play the guests, one of y
 PLEASE NOTE: THE GAME IS IN GERMAN
 All text and dialogue is in German. Mordakte is a good fit for German speakers and for groups who enjoy practising the language together.
 
-FIVE CASES
+SIX CASES
 • Spuk im Schlosskeller – a party behind thick castle walls, a bang, then darkness
 • Spuk im Gewölbe – a birthday at Schartenfels Castle
 • Ravensmoor – a thunderstorm, a manor house, a dead man with too many secrets
 • Nachtexpress 1931 – a body in the sleeping car of a train nobody can leave
 • Blue Palm Motel – neon light, a hurricane warning and a dead man in room 7
+• Sendeschluss 1961 – the whole country saw the dead man on live television, and nobody noticed he was real
 
 HOW YOU PLAY
 • Solo: you investigate alone and bots play the guests.

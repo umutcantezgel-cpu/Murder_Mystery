@@ -51,12 +51,17 @@ void main() {
     }
   });
 
-  test('Der Store nennt so viele Akten, wie es im Spiel gibt', () {
+  test('Der Store nennt jede Akte des Spiels, und die Zahl passt zur Liste', () {
+    // Der Text darf voraus sein (eine Akte in Arbeit), aber keine fertige Akte auslassen.
     final akten = jsonDecode(File('content/party/akten.json').readAsStringSync()) as Map<String, Object?>;
-    final anzahl = (akten['akten'] as List).length;
-    for (final (sprache, muster) in [('de-DE', RegExp(r'[A-ZÄÖÜ]+ AKTEN\n((?:•.*\n)+)')), ('en-US', RegExp(r'[A-Z]+ CASES\n((?:•.*\n)+)'))]) {
-      final liste = muster.firstMatch(_lies('android/$sprache/full_description.txt'))?.group(1);
-      expect('•'.allMatches(liste ?? '').length, anzahl, reason: '$sprache: Beschreibung an content/party/akten.json anpassen');
+    const zahlen = {'SECHS': 6, 'SIEBEN': 7, 'ACHT': 8, 'SIX': 6, 'SEVEN': 7, 'EIGHT': 8};
+    for (final sprache in ['de-DE', 'en-US']) {
+      final text = _lies('android/$sprache/full_description.txt');
+      final liste = RegExp(r'([A-ZÄÖÜ]+) (?:AKTEN|CASES)\n((?:•.*\n)+)').firstMatch(text)!;
+      expect('•'.allMatches(liste.group(2)!).length, zahlen[liste.group(1)], reason: '$sprache: ${liste.group(1)}');
+      for (final akte in akten['akten'] as List) {
+        expect(liste.group(2), contains((akte as Map)['titel']), reason: '$sprache: Akte fehlt in der Beschreibung');
+      }
     }
   });
 

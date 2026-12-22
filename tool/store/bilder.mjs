@@ -26,7 +26,8 @@ const warte = Number(opt('warten', '11000'));
 const roh = path.join(ausgabe, 'roh');
 await fs.mkdir(roh, { recursive: true });
 
-const akten = JSON.parse(await fs.readFile(path.join(repo, 'content/party/akten.json'), 'utf8')).akten.length;
+const katalog = JSON.parse(await fs.readFile(path.join(repo, 'content/party/akten.json'), 'utf8')).akten.map((a) => a.id);
+const akten = katalog.length;
 const zahl = {
   de: ['', 'Eine Akte', 'Zwei Akten', 'Drei Akten', 'Vier Akten', 'Fünf Akten', 'Sechs Akten', 'Sieben Akten', 'Acht Akten'][akten] ?? `${akten} Akten`,
   en: ['', 'One case', 'Two cases', 'Three cases', 'Four cases', 'Five cases', 'Six cases', 'Seven cases', 'Eight cases'][akten] ?? `${akten} cases`,
@@ -42,7 +43,9 @@ const motive = [
   { id: 'bluepalm', route: abend('blue_palm', 'entscheidungen', '&zoom=0.9'), licht: '#6A2A8C', de: ['Geh durch|den Tatort.', 'Räume durchsuchen, Spuren sichern'], en: ['Walk through|the scene.', 'Search rooms, secure the evidence'] },
   { id: 'rollen', route: abend('schlosskeller', 'rollen'), licht: '#8A5A1E', de: ['Jede Rolle hat|ein Geheimnis.', 'Reihum am Handy, verdeckt gelesen'], en: ['Every role|hides a secret.', 'Pass the phone, read in private'] },
   { id: 'spielweise', route: '?screen=neu&akte=schlosskeller', licht: '#8A5A1E', de: ['Allein, reihum|oder online.', 'Bots, ein Gerät oder jeder am eigenen'], en: ['Solo, shared|or online.', 'Bots, one device or one each'] },
-  { id: 'nachtexpress', route: abend('nachtexpress', 'entscheidungen', '&zoom=1.1'), licht: '#24407A', de: ['Ein Zug, den|niemand verlässt.', 'Nachtexpress 1931'], en: ['A train nobody|can leave.', 'Nachtexpress 1931'] },
+  katalog.includes('sendeschluss')
+    ? { id: 'sendeschluss', route: abend('sendeschluss', 'entscheidungen'), licht: '#1F6470', de: ['Live auf Sendung.|Der Tote ist echt.', 'Sendeschluss 1961'], en: ['Live on air.|The body is real.', 'Sendeschluss 1961'] }
+    : { id: 'nachtexpress', route: abend('nachtexpress', 'entscheidungen', '&zoom=1.1'), licht: '#24407A', de: ['Ein Zug, den|niemand verlässt.', 'Nachtexpress 1931'], en: ['A train nobody|can leave.', 'Nachtexpress 1931'] },
   { id: 'anklage', route: abend('nachtexpress', 'anklage'), licht: '#24407A', de: ['Am Morgen|klagst du an.', 'Liegst du richtig?'], en: ['At dawn|you accuse.', 'Are you sure?'] },
 ];
 const geraete = {

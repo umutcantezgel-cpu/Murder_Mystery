@@ -1,11 +1,12 @@
 Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und die Detektivin oder der Detektiv muss es bis zum Morgen herausfinden.
 
-FÜNF AKTEN
+SECHS AKTEN
 • Spuk im Schlosskeller – ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel
 • Spuk im Gewölbe – ein Geburtstag auf Burg Schartenfels
 • Ravensmoor – ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen
 • Nachtexpress 1931 – ein Toter im Schlafwagen, ein Zug, den niemand verlassen kann
 • Blue Palm Motel – Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7
+• Sendeschluss 1961 – das ganze Land sah den Toten im Fernsehen, und keiner merkte, dass er echt war
 
 SO SPIELT IHR
 • Solo: Du ermittelst allein, Bots übernehmen die Gäste.
