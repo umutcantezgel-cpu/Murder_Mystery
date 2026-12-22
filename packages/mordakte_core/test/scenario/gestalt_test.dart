@@ -13,6 +13,15 @@ void main() {
     expect(g('tv', 'Fernseher'), isNull);
     expect(g('wardrobe', 'Schrank mit Mänteln'), 'kleiderschrank_offen');
     expect(g('fireplace', 'Kamin'), isNull);
+    expect(g('crate', 'Bienenkasten'), 'bienenkasten');
+    expect(g('party_brunnen', 'Alter Brunnen'), 'ziehbrunnen');
+    expect(g('party_brunnen', 'Brunnen'), isNull);
+  });
+
+  test('Jede Gestalt aus den Akten hat eine Höhe', () {
+    for (final e in gestaltHoehen.entries) {
+      expect(e.value, inInclusiveRange(0, 3), reason: e.key);
+    }
   });
 
   test('Die Gestalt ändert nie, ob ein Ding blockiert', () {
