@@ -42,6 +42,19 @@ auf Englisch deren Übersetzung aus `content/sprachen/en/<akte>.json`.
 | Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassungen `german` und `english` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
 | Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
 
+Im Solo-Spiel sprechen die Figuren ihre Aussagen (`gespraeche-*.json`) selbst.
+Wer wen spricht, steht in `werkstatt/besetzung.json`:
+
+| Stimmen | Herkunft | Lizenz | Was daraus folgt |
+| --- | --- | --- | --- |
+| anna, azelma, charles, eponine, eve, fantine, george, jane, mary, michael, paul, vera | [CSTR VCTK Corpus](https://datashare.ed.ac.uk/handle/10283/3443), Universität Edinburgh, für Sprachsynthese aufgenommen | CC BY 4.0 | wird in der Lizenzliste der App genannt |
+| estelle | eigene Aufnahme von Kyutai (`unmute-prod-website/developpeuse-3.wav`) | CC0 | frei verwendbar |
+
+Gewählt sind nur Stimmen, die für Sprachsynthese aufgenommen oder gespendet
+wurden. Nicht verwendet: „cosette“ und „jean“ (Expresso und EARS, nur nicht
+kommerziell), „daan“ (LibriVox), „giovanni“, „lola“, „rafael“ und „juergen“
+(Herkunft unklar).
+
 - Die Nutzungsregeln des Modells verbieten Täuschung und das Nachahmen echter
   Menschen. Die Stimme erzählt hier eine erfundene Geschichte und gibt sich als
   niemand aus.

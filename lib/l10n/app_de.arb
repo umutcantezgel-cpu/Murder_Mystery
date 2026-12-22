@@ -2506,6 +2506,14 @@
   "@erzaehlerpult_zudecken": {
     "description": "Reihum: Pult schließen"
   },
+  "aussage_hoeren": "Aussage anhören",
+  "@aussage_hoeren": {
+    "description": "Knopf am Vernehmungsprotokoll (Solo): Die Figur spricht ihre Aussage"
+  },
+  "aussage_halt": "Anhalten",
+  "@aussage_halt": {
+    "description": "Knopf am Vernehmungsprotokoll, während die Figur spricht"
+  },
   "vorleser_titel": "Vorlesen",
   "@vorleser_titel": {
     "description": "Karte: ein anderes Gerät liest vor"

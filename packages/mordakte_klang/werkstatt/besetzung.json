@@ -1,0 +1,33 @@
+{
+ "gewoelbe": {
+  "adnan": ["george", 0], "rojda": ["eve", 0], "merle": ["anna", 0], "jonas": ["paul", 0],
+  "paulina": ["mary", 0], "diyar": ["michael", 0], "emre": ["george", 2], "lejla": ["fantine", 0],
+  "tomasz": ["charles", 0], "annika": ["vera", 0], "berfin": ["estelle", 0], "dino": ["george", -2],
+  "selin": ["jane", 0], "kamil": ["paul", -2], "derya": ["azelma", 0], "amar": ["michael", 2],
+  "henrik": ["charles", 2], "elif": ["mary", 2], "azad": ["paul", 2], "zofia": ["eponine", 1]
+ },
+ "ravensmoor": {
+  "witwe": ["eve", 0], "neffe": ["george", 0], "butler": ["charles", 0], "aerztin": ["mary", 0],
+  "gaertner": ["paul", -2], "koechin": ["eponine", -1], "zofe": ["estelle", 0], "anwalt": ["michael", 0]
+ },
+ "nachtexpress": {
+  "countess": ["vera", -1.5], "watchmaker": ["paul", 0], "singer": ["azelma", 0], "secretary": ["mary", 0],
+  "conductor": ["charles", 0], "student": ["george", 1.5], "doctor": ["anna", -1], "waiter": ["michael", -1.5]
+ },
+ "blue_palm": {
+  "viv": ["eponine", -1], "dale": ["michael", 0], "sol": ["jane", 0], "frank": ["charles", 0],
+  "toby": ["george", 2], "marcy": ["fantine", 0], "gus": ["paul", -1], "dottie": ["vera", -2]
+ },
+ "sendeschluss": {
+  "thea": ["eve", -1], "bruno": ["paul", 0], "vera": ["mary", 0], "voss": ["charles", 0],
+  "marlies": ["fantine", 0], "enzo": ["george", 1.5], "poldi": ["michael", -2], "hedda": ["anna", 0]
+ },
+ "abendfrieden": {
+  "hannes": ["michael", 0], "jutta": ["eponine", -1], "ruediger": ["charles", 0], "gisela": ["vera", -2],
+  "hilde": ["azelma", -2.5], "tarek": ["george", 1.5], "walter": ["paul", -2.5], "swantje": ["jane", 0]
+ },
+ "siegel": {
+  "idris": ["charles", 0], "clara": ["anna", 0], "konrad": ["michael", 0], "adelheid": ["vera", -2],
+  "nadia": ["eve", 0], "pip": ["george", 2], "yusuf": ["paul", 1], "harriet": ["mary", 0]
+ }
+}

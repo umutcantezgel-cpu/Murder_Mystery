@@ -14,9 +14,13 @@ Mit `--sprache=en` am Ende liest die Werkstatt die Übersetzungen aus
 content/sprachen/en/ und packt nach assets/klang/stimme/en/. Jede Sprache
 braucht ein eigenes Arbeitsverzeichnis.
 
-Stimme und Lizenz stehen in ../HERKUNFT.md.
+Die Aussagen der Figuren im Solo-Spiel (texte/gespraeche-*.json) sprechen die
+Stimmen aus besetzung.json: je Rolle eine Stimme und Halbtöne dazu.
+
+Stimmen und Lizenzen stehen in ../HERKUNFT.md.
 """
 import difflib
+import functools
 import hashlib
 import json
 import re
@@ -30,6 +34,7 @@ RATE = 24000
 SPRACHEN = {'de': ('javert', 'german'), 'en': ('javert', 'english')}
 KURZ = 'de'
 STIMME, SPRACHE = SPRACHEN[KURZ]
+BESETZUNG = json.loads((Path(__file__).parent / 'besetzung.json').read_text())
 
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
@@ -37,7 +42,7 @@ AUSSPRACHE = {
     'Wojtek': 'Woitek', 'Wojteks': 'Woiteks', 'Kaan': 'Kahn', 'Kaans': 'Kahns', 'Tugba': 'Tuhba', 'Tugbas': 'Tuhbas', 'Diyar': 'Dijar', 'Diyars': 'Dijars',
     'Lejla': 'Leila', 'Tomasz': 'Tomasch', 'Zofia': 'Sofia', 'Clique': 'Klicke', 'Track': 'Träck', 'Trenchcoat': 'Trentschkoht', 'Tattoo': 'Tattu',
     # Blue Palm, Florida: Die Namen sind amerikanisch.
-    'Viv': 'Wiff', 'Vivs': 'Wiffs', 'Lucky': 'Lacki', 'Luckys': 'Lackis', 'Dale': 'Dejl', 'Dales': 'Dejls', 'Gus': 'Gass', 'Marcy': 'Marsi', 'Dottie': 'Dotti',
+    'Viv': 'Wiff', 'Vivs': 'Wiffs', 'Lucky': 'Lacki', 'Luckys': 'Lackis', 'Dale': 'Dejl', 'Key': 'Kie', 'Honey': 'Hanni', 'Cop': 'Kopp', 'Evelyn': 'Ewelin', 'Dales': 'Dejls', 'Gus': 'Gass', 'Marcy': 'Marsi', 'Dottie': 'Dotti',
     'Lucero': 'Lussero', 'Blue': 'Bluh', 'Palm': 'Pahm', 'Houston': 'Juhsten', 'Police': 'Polihs', 'Nashville': 'Näschwill', 'Miami': 'Maiämi',
     'Lounge': 'Laundsch', 'Hotellounge': 'Hotellaundsch', 'Jukebox': 'Dschuhkbox',
     # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
@@ -46,9 +51,27 @@ AUSSPRACHE = {
 }
 
 
+EINER = 'null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split()
+ZEHNER = 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split()
+
+
+def zahl(n):
+    """Zahlwort bis 1999, Jahre als neunzehnhundert…; Ziffern allein liest die Stimme unsicher."""
+    if n >= 100:
+        return zahl(n // 100) + 'hundert' + (zahl(n % 100) if n % 100 else '')
+    if n == 1:
+        return 'eins'
+    if n < 20:
+        return EINER[n]
+    return (EINER[n % 10] + 'und' if n % 10 else '') + ZEHNER[n // 10 - 2]
+
+
 def gesprochen(text):
     """Der Text, wie ihn die Stimme bekommt."""
     t = re.sub(r'[„“‚‘"]', '', text).replace(' – ', ', ').replace('–', ', ').replace('…', '.')
+    if KURZ == 'de':
+        t = re.sub(r'\b(\d\d?):(\d\d)\b', lambda m: zahl(int(m[1])) + ' Uhr' + (' ' + zahl(int(m[2])) if int(m[2]) else ''), t)
+        t = re.sub(r'\b\d{1,4}\b', lambda m: zahl(int(m[0])), t)
     return re.sub(r'\w+', lambda m: AUSSPRACHE.get(m[0], m[0]), t) if KURZ == 'de' else t
 
 
@@ -74,8 +97,14 @@ def pruefsumme(text):
     return h
 
 
-def kennzahl(s):
-    return hashlib.sha1(f'{STIMME}|{SPRACHE}|{gesprochen(s)}'.encode()).hexdigest()[:16]
+def rolle(akte, kennung):
+    """Wer spricht: (Stimme, Halbtöne) der Figur, sonst der Erzähler."""
+    m = re.fullmatch(r'g_(.+)_\d+_\d+', kennung)
+    return tuple(BESETZUNG[akte][m[1]]) if m else (STIMME, 0)
+
+
+def kennzahl(s, stimme=None):
+    return hashlib.sha1(f'{stimme or STIMME}|{SPRACHE}|{gesprochen(s)}'.encode()).hexdigest()[:16]
 
 
 def lade(arbeit):
@@ -84,7 +113,11 @@ def lade(arbeit):
 
 def liste(arbeit):
     """Alle Abschnitte ohne Dopplung, in fester Reihenfolge."""
-    return {kennzahl(s): s for akte in lade(arbeit).values() for t in akte.values() for s in abschnitte(t)}
+    return {k: s for k, (s, _) in _liste(arbeit).items()}
+
+
+def _liste(arbeit):
+    return {kennzahl(s, v): (s, v) for akte, texte in lade(arbeit).items() for k, t in texte.items() for v in [rolle(akte, k)[0]] for s in abschnitte(t)}
 
 
 def stand(arbeit):
@@ -101,6 +134,9 @@ def texte(repo, arbeit):
     for index in sorted((repo / 'content/party').glob('*/texte')):
         t = {}
         for f in sorted(index.glob('erzaehler-*.json')):
+            for e in json.loads(f.read_text())['eintraege']:
+                t[e['id']] = e['text']
+        for f in sorted(index.glob('gespraeche-*.json')) if index.parent.name in BESETZUNG else ():
             for e in json.loads(f.read_text())['eintraege']:
                 t[e['id']] = e['text']
         if KURZ != 'de':
@@ -123,19 +159,19 @@ def sprechen(arbeit, teil='0/1'):
     # Vier Prozesse mit je einem Faden schaffen mehr als zwei mit je zweien.
     torch.set_num_threads(1)
     modell = TTSModel.load_model(language=SPRACHE)
-    stimme = modell.get_state_for_audio_prompt(STIMME)
+    stimmen = functools.cache(modell.get_state_for_audio_prompt)
     fertig = stand(arbeit)
     (arbeit / 'roh').mkdir(exist_ok=True)
     offen = []
-    for k, s in list(liste(arbeit).items())[i::n]:
+    for k, (s, stimme) in list(_liste(arbeit).items())[i::n]:
         versuch = fertig.get(k, {}).get('versuche', 0)
         ziel = arbeit / 'roh' / f'{k}_{versuch}.wav'
         if not fertig.get(k, {}).get('gut') and versuch < 6 and not ziel.exists():
-            offen.append((s, versuch, ziel))
+            offen.append((s, stimme, versuch, ziel))
     print(teil, len(offen), 'offen', flush=True)
-    for j, (s, versuch, ziel) in enumerate(offen):
+    for j, (s, stimme, versuch, ziel) in enumerate(offen):
         torch.manual_seed(1961 + 97 * versuch)
-        ton = modell.generate_audio(stimme, gesprochen(s))
+        ton = modell.generate_audio(stimmen(stimme), gesprochen(s))
         sf.write(ziel.with_suffix('.tmp'), ton.numpy(), RATE, format='WAV')
         ziel.with_suffix('.tmp').rename(ziel)
         if j % 20 == 0:
@@ -166,10 +202,12 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
     i, n = map(int, teil.split('/'))
     # Das kleine Modell hört schnell vor, das große nur, wo jenes zweifelt.
     ohren = [WhisperModel(m, device='cpu', compute_type='int8', cpu_threads=1) for m in ('small', 'large-v3-turbo')]
-    bisher, fertig, neu = stand(arbeit), {}, 0
+    # Jede Standdatei enthält alles bisher Geprüfte: So geht nichts verloren, wenn ein Prozess stirbt.
+    alle = liste(arbeit)
+    fertig, neu = {k: e for k, e in stand(arbeit).items() if k in alle}, 0
     ziel = arbeit / f'stand{i}.json'
-    for k, s in list(liste(arbeit).items())[i::n]:
-        e = fertig[k] = bisher.get(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
+    for k, s in list(alle.items())[i::n]:
+        e = fertig[k] = fertig.get(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
         f = arbeit / 'roh' / f'{k}_{e["versuche"]}.wav'
         if e['gut'] or not f.exists():
             continue
@@ -196,11 +234,11 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
         e['gut'] = e['wert'] >= grenze
         e['versuche'] += 1
         neu += 1
-        if neu % 25 == 0:
+        if neu % 10 == 0:
             ziel.write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
             print(teil, neu, flush=True)
     ziel.write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
-    print(teil, 'gut', sum(e['gut'] for e in fertig.values()), 'von', len(fertig))
+    print(teil, 'gut', sum(e['gut'] for e in fertig.values()), 'von', len(alle))
 
 
 def packen(repo, arbeit):
@@ -213,17 +251,18 @@ def packen(repo, arbeit):
     verzeichnis = ziel / 'index.json'
     alle = json.loads(verzeichnis.read_text()) if verzeichnis.exists() else {}
     for akte, t in lade(arbeit).items():
-        akte = akte if KURZ == 'de' else f'{KURZ}/{akte}'
+        fall, akte = akte, akte if KURZ == 'de' else f'{KURZ}/{akte}'
         (ziel / akte).mkdir(parents=True, exist_ok=True)
         index, dauer = {}, 0.0
         for kennung, text in t.items():
+            stimme, halbtoene = rolle(fall, kennung)
             ton = [np.zeros(int(0.12 * RATE))]
             for s in abschnitte(text):
-                e = fertig.get(kennzahl(s), {})
+                e = fertig.get(kennzahl(s, stimme), {})
                 if e.get('bester') is None or e['wert'] < 0.85:
                     ton = None
                     break
-                x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s)}_{e["bester"]}.wav')
+                x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s, stimme)}_{e["bester"]}.wav')
                 laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
                 x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
                 x[:240] *= np.linspace(0, 1, 240)
@@ -235,11 +274,17 @@ def packen(repo, arbeit):
             datei = kennung.replace('.', '-')
             wav = arbeit / 'packen.wav'
             sf.write(wav, np.concatenate(ton), RATE)
-            # Trittschall weg, etwas Wärme und Klarheit, sanft verdichtet, gleiche Lautheit.
+            # Trittschall weg, etwas Wärme und Klarheit, sanft verdichtet, gleiche Lautheit. Opus braucht
+            # für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
             kette = ('highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5,'
                      'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9')
+            if stimme != STIMME:
+                # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
+                hoehe = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted,' if halbtoene else ''
+                kette = hoehe + ('highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05,'
+                                 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', kette, '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1',
-                            '-c:a', 'libvorbis', '-q:a', '1', ziel / akte / f'{datei}.ogg'], check=True)
+                            '-c:a', 'libopus', '-b:a', '20k', '-application', 'voip', ziel / akte / f'{datei}.ogg'], check=True)
             index[kennung] = pruefsumme(text)
             dauer += sum(map(len, ton)) / RATE
         alle[akte] = index

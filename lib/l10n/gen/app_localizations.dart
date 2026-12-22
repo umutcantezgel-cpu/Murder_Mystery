@@ -6339,6 +6339,18 @@ abstract class L {
   /// **'Gelesen, zudecken'**
   String get erzaehlerpult_zudecken;
 
+  /// Knopf am Vernehmungsprotokoll (Solo): Die Figur spricht ihre Aussage
+  ///
+  /// In de, this message translates to:
+  /// **'Aussage anhören'**
+  String get aussage_hoeren;
+
+  /// Knopf am Vernehmungsprotokoll, während die Figur spricht
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get aussage_halt;
+
   /// Karte: ein anderes Gerät liest vor
   ///
   /// In de, this message translates to:

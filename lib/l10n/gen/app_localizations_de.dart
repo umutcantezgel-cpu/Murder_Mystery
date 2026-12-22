@@ -3673,6 +3673,12 @@ class LDe extends L {
   String get erzaehlerpult_zudecken => 'Gelesen, zudecken';
 
   @override
+  String get aussage_hoeren => 'Aussage anhören';
+
+  @override
+  String get aussage_halt => 'Anhalten';
+
+  @override
   String get vorleser_titel => 'Vorlesen';
 
   @override

@@ -22,6 +22,9 @@ abstract class Stimme {
   /// Liest den Baustein [kennung] der [akte] mit dem Wortlaut [text] vor.
   Future<bool> sprichBaustein(String akte, String kennung, String text) => sprich(text);
 
+  /// Spricht die Aussage [kennung] einer Figur, sobald der Erzähler fertig ist.
+  Future<bool> sprichAussage(String akte, String kennung, String text) => sprichBaustein(akte, kennung, text);
+
   /// Bricht das laufende Vorlesen ab.
   void stopp();
 
@@ -66,10 +69,19 @@ class Erzaehlerstimme extends Stimme {
     return _nacheinander(() => Klang.instanz.sprichAufnahme(datei));
   }
 
-  Future<bool> _nacheinander(Future<bool> Function() vortrag) async {
+  @override
+  Future<bool> sprichAussage(String akte, String kennung, String text) async {
+    final datei = Aufnahmen.instanz.datei(akte, kennung, text);
+    return datei != null && await _nacheinander(() => Klang.instanz.sprichAufnahme(datei), pause: const Duration(milliseconds: 350));
+  }
+
+  /// Wartet, bis niemand mehr spricht. Mit [pause] lässt sie danach noch so
+  /// lange dem Erzähler den Vortritt, der mehrere Bausteine am Stück liest.
+  Future<bool> _nacheinander(Future<bool> Function() vortrag, {Duration? pause}) async {
     final auftrag = ++_auftrag;
     while (_fertig != null) {
       await _fertig!.future;
+      if (pause != null) await Future<void>.delayed(pause);
       if (auftrag != _auftrag) return false;
     }
     final fertig = _fertig = Completer<void>();

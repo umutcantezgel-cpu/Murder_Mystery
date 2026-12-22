@@ -36,7 +36,7 @@ import 'streifzug_steuerung.dart';
 ///   Einstimmung. Mit Skript geht es sie Schritt für Schritt durch
 ///   (Fotostellen `vorgeschichte` und `vorstellung` am ersten Schritt jedes
 ///   Teils); `bis=` überspringt sie
-/// - `stimme=1`: die Erzählerstimme liest vor
+/// - `stimme=1`: die Erzählerstimme liest vor, `solo=1`: allein mit Bots (mit `bis=gespraeche` bis zu ihren Aussagen)
 /// - `einfluss=1`: „Dein Moment“ (Finale §3), wie der Assistent ihn einschaltet,
 ///   nur in Akten mit dem Zusatz `einfluss`. Mit Skript zieht in den Gesprächen
 ///   jede Rolle verdeckt den Zug, den ein Bot an ihrer Stelle zöge
@@ -81,6 +81,9 @@ class PartyDev {
   /// Erzählerstimme an (`stimme=1`).
   final bool stimme;
 
+  /// Allein mit Bots (`solo=1`).
+  final bool solo;
+
   /// Vorgeschichte und Vorstellung (`einstimmung=1`, A-063).
   final bool einstimmung;
 
@@ -108,6 +111,7 @@ class PartyDev {
     this.gespraechSchritte = 0,
     this.fassung = Abendfassung.kurz,
     this.stimme = false,
+    this.solo = false,
     this.einstimmung = false,
     this.einfluss = false,
   });
@@ -140,6 +144,7 @@ class PartyDev {
       gespraechSchritte: int.tryParse(q['gespraech']?.split(',').elementAtOrNull(1) ?? '') ?? 0,
       fassung: Abendfassung.lesen(q['fassung']),
       stimme: q['stimme'] == '1',
+      solo: q['solo'] == '1',
       einstimmung: q['einstimmung'] == '1',
       einfluss: q['einfluss'] == '1',
     );
@@ -234,7 +239,7 @@ class PartySkript {
         s.zurEinrichtung();
       case PartyPhase.einrichtung:
         await _foto('einrichtung');
-        s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
+        s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, solo: dev.solo, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
         if (dev.dauerSekunden != null) s.rundendauer = Duration(seconds: dev.dauerSekunden!);
         if (dev.zeitraffer != null) s.zeitraffer = dev.zeitraffer!;
       case PartyPhase.intro when s.einstimmung != null:
@@ -471,7 +476,7 @@ class PartySkript {
         case PartyPhase.titel:
           s.zurEinrichtung();
         case PartyPhase.einrichtung:
-          s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
+          s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, solo: dev.solo, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
         case PartyPhase.entscheidungen:
           // Nur der explizite Standbild-Einstieg überspringt das Rendering.
           // Der vollständige E2E-Lauf unten wartet auf echte Kartenaktionen.

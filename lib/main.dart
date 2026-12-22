@@ -78,6 +78,13 @@ void _schriftLizenzen() {
       'Die Aufnahmen wurden geschnitten, im Klang bearbeitet und in der Lautstärke angeglichen.\n\n'
       'Stimme: gespendet im Unmute Voice Donation Project, CC0 1.0.',
     );
+    yield const LicenseEntryWithLineBreaks(
+      ['Stimmen der Figuren (Pocket TTS)'],
+      'Die Aussagen der Figuren wurden mit „Pocket TTS“ von Kyutai erzeugt. Vorlage der Stimmen (dazu eine Aufnahme von Kyutai, CC0):\n\n'
+      'CSTR VCTK Corpus, Junichi Yamagishi, Christophe Veaux, Kirsten MacDonald, University of Edinburgh, '
+      'https://datashare.ed.ac.uk/handle/10283/3443, Creative Commons Namensnennung 4.0 International.\n\n'
+      'Die Stimmen wurden in Tonhöhe und Klang verändert.',
+    );
   });
 }
 
