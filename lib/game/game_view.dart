@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
 import '../stil/eingabe.dart';
-import '../stil/widgets/m_rahmen.dart' show MRahmen;
+import '../stil/widgets/m_rahmen.dart' show MRahmen, RahmenSzene;
 import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
 import 'input/joystick.dart';
@@ -24,7 +24,7 @@ import 'szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 /// Reservierte Zonen: Joystick = linke 45 % der unteren 60 % (Ursprung dort,
 /// wo der Daumen aufsetzt), Aktionsknopf = unten rechts (88 px, 24 px Rand).
 /// Langes Drücken auf die Karte außerhalb des Joysticks setzt einen Ping.
-class GameView extends StatefulWidget {
+class GameView extends StatefulWidget implements RahmenSzene {
   const GameView({
     super.key,
     required this.session,
@@ -107,7 +107,8 @@ class _GameViewState extends State<GameView> {
     if (widget.steuerung && !old.steuerung) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final jetzt = FocusManager.instance.primaryFocus;
-        if (mounted && widget.steuerung && (jetzt == null || jetzt is FocusScopeNode) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
+        // Liegt ein Fenster darüber, hat es seinen eigenen Bereich und behält die Tasten.
+        if (mounted && widget.steuerung && (jetzt == null || jetzt == FocusScope.of(context)) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
       });
     }
   }
@@ -226,11 +227,18 @@ class _GameViewState extends State<GameView> {
         return Stack(
           fit: StackFit.expand,
           children: [
-            GameWidget(
-              key: ObjectKey(_game),
-              game: _game,
-              focusNode: _focus,
-              autofocus: widget.steuerung,
+            // Eine reine Ansicht liegt den Pfeilen nicht im Weg: Aus ihr fände sonst niemand zurück zu den Knöpfen.
+            ExcludeFocusTraversal(
+              excluding: !widget.steuerung,
+              // Die Welt reicht über das Bild hinaus: Ohne Rand malte sie über Leiste und Papier daneben.
+              child: ClipRect(
+                child: GameWidget(
+                  key: ObjectKey(_game),
+                  game: _game,
+                  focusNode: _focus,
+                  autofocus: widget.steuerung,
+                ),
+              ),
             ),
             if (widget.steuerung) Listener(
               behavior: HitTestBehavior.opaque,

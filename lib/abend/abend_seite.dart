@@ -240,13 +240,15 @@ class _AbbrechenLeiste extends StatelessWidget {
           child: LayoutBuilder(builder: (context, box) {
             final l = L.of(context);
             final karte = MKnopf(text: l.detektiv_karte_oeffnen, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: onDetektivKarte);
-            final uebersicht = IconButton(
-              key: const ValueKey('wer-macht-was'),
-              tooltip: l.rollen_uebersicht_oeffnen,
-              onPressed: onUebersicht,
-              icon: const Icon(Icons.groups_outlined),
-              color: MRoh.messingHell,
-              constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+            final uebersicht = MNebensache(
+              child: IconButton(
+                key: const ValueKey('wer-macht-was'),
+                tooltip: l.rollen_uebersicht_oeffnen,
+                onPressed: onUebersicht,
+                icon: const Icon(Icons.groups_outlined),
+                color: MRoh.messingHell,
+                constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+              ),
             );
             final abbrechen = MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed);
             // Schmal und mit großer Schrift bräche ein langes Wort mitten durch:

@@ -17,6 +17,19 @@ abstract interface class RahmenKnopf {
 /// Bedienelement, zu dem die Eingabetaste nie von selbst springt (Schalter, Schrittanzeige).
 abstract interface class RahmenNebensache {}
 
+/// Macht [child] zur Nebensache, z. B. die Knöpfe der Leiste über dem Abend.
+class MNebensache extends StatelessWidget implements RahmenNebensache {
+  const MNebensache({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}
+
+/// Die Karte, auf der jemand selbst läuft: Ist sie frei, gehören ihr die Tasten.
+abstract interface class RahmenSzene {}
+
 /// Beilage für die linke Spalte aller Doppelseiten darunter, solange ein
 /// Bildschirm dort nichts Eigenes zeigt (am Abend: Akte und Verlauf der Nacht).
 class MRahmenBeilage extends InheritedWidget {

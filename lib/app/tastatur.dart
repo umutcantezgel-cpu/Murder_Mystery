@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
+import '../stil/widgets/m_abschnitt.dart';
 import '../stil/widgets/m_fokus_fang.dart';
 import '../stil/widgets/roll_flaeche.dart';
 import 'rechner.dart';
@@ -103,7 +104,10 @@ class _TastaturState extends State<Tastatur> {
       if (rolle != null && rolle.rest(unten: runter) > 8) {
         final sicht = rolle.sichtbar;
         final feld = knoten.rect;
-        final fern = !rolle.enthaelt(ziel) || (runter ? feld.top > sicht.bottom + sicht.height * 0.15 : feld.bottom < sicht.top - sicht.height * 0.15);
+        final jetzt = primaryFocus;
+        // Von einem Knopf der Fußleiste zum nächsten geht es ohne Umweg über den Text.
+        final imFuss = jetzt is! FocusScopeNode && jetzt?.context != null && !rolle.enthaelt(jetzt!.context!);
+        final fern = !rolle.enthaelt(ziel) ? !imFuss : (runter ? feld.top > sicht.bottom + sicht.height * 0.15 : feld.bottom < sicht.top - sicht.height * 0.15);
         if (fern) {
           rolle.rolle(runter ? 0.55 : -0.55);
           return;
@@ -139,7 +143,7 @@ class _TastaturState extends State<Tastatur> {
   void _druecke() {
     final jetzt = primaryFocus;
     final ort = jetzt?.context;
-    if (jetzt == null || ort == null) return;
+    if (jetzt == null || ort == null || MAbschnittswechsel.ruht(ort)) return;
     // Aus dem Textfeld führt A am Controller zum Hauptknopf des Fensters.
     if (_imTextfeld) {
       final bereich = jetzt.enclosingScope;

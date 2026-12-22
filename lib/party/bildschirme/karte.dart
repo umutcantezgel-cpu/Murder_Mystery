@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderProxyBox;
-import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
@@ -16,6 +15,7 @@ import '../karte_session.dart';
 import '../karten_figur.dart';
 import '../klasse_wirkung.dart';
 import '../sitzung.dart';
+import '../szenen_tasten.dart';
 import 'abstecher.dart';
 import 'befragung.dart';
 import 'einfluss_teile.dart';
@@ -204,8 +204,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 ))),
               ),
-              if (vorschlag != null) _abgedeckt(_bestaetigung(vorschlag), onZurueck: _verwerfen),
-              if (_abstecher != null && zug == null && vorschlag == null && fund == null) _abgedeckt(AbstecherBestaetigung(
+              if (vorschlag != null) _abgedeckt('vorschlag', _bestaetigung(vorschlag), onZurueck: _verwerfen),
+              if (_abstecher != null && zug == null && vorschlag == null && fund == null) _abgedeckt('abstecher', AbstecherBestaetigung(
                 key: ValueKey('abstecher-${_abstecher!.id}'),
                 sitzung: s,
                 ort: _abstecher!,
@@ -229,16 +229,16 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 )),
               ),
-              if (zug?.phase == RundenZugPhase.wurf) _abgedeckt(WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s)),
-              if (zug?.phase == RundenZugPhase.tischruf) _abgedeckt(TischrufTafel(sitzung: s)),
-              if (fund != null) _abgedeckt(Column(mainAxisSize: MainAxisSize.min, children: [
+              if (zug?.phase == RundenZugPhase.wurf) _abgedeckt('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s)),
+              if (zug?.phase == RundenZugPhase.tischruf) _abgedeckt('tischruf', TischrufTafel(sitzung: s)),
+              if (fund != null) _abgedeckt('fund', Column(mainAxisSize: MainAxisSize.min, children: [
                 if (zug?.wurf case final wurf?) ...[
                   WurfErgebnis(sitzung: s, wurf: wurf),
                   const SizedBox(height: 12),
                 ],
                 FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen),
               ])),
-              if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund) _abgedeckt(Column(
+              if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund) _abgedeckt('abstecher-fund', Column(
                 mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   WurfErgebnis(sitzung: s, wurf: zug!.wurf!),
@@ -246,7 +246,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   AbstecherFundKarte(sitzung: s, ort: s.abstecherLaufend!, text: zug.nebenfund ?? '', onGelesen: s.fundGelesen),
                 ],
               )),
-              if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _abgedeckt(Column(
+              if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _abgedeckt('auftakt-fund', Column(
                 mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   WurfErgebnis(sitzung: s, wurf: zug!.wurf!),
@@ -255,9 +255,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 ],
               )),
               // Online führt vielleicht ein anderes Gerät weiter: Fertig ist die Runde trotzdem.
-              if (s.abschnittFertig && e == null && fund == null && vorschlag == null && _abstecher == null) _abgedeckt(_fertig()),
+              if (s.abschnittFertig && e == null && fund == null && vorschlag == null && _abstecher == null) _abgedeckt('fertig', _fertig()),
               // „Dein Moment“ (Finale §3.1): Zu Beginn der Ermittlung liest der Vorleser die Folgen.
-              if (s.folgenOffen) _abgedeckt(FolgenTafel(sitzung: s)),
+              if (s.folgenOffen) _abgedeckt('folgen', FolgenTafel(sitzung: s)),
             ],
           )));
         },
@@ -265,21 +265,13 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
 
   /// Tasten über der Szene: L öffnet die Liste, N das Notizbuch, Escape gibt von
   /// den Knöpfen zurück an die Szene.
-  Widget _tasten(Entscheidung? e, Widget kind) {
-    final frei = e != null && s.zug == null && s.gespraech == null && s.vorschlag == null && s.letzterFund == null && _abstecher == null && s.phase == PartyPhase.entscheidungen;
-    return Actions(
-      actions: {
-        MZurueckIntent: _SzeneZurueck(_szene, frei, context),
-      },
-      child: CallbackShortcuts(
-        bindings: {
-          if (frei) const SingleActivator(LogicalKeyboardKey.keyL, includeRepeats: false): () => _liste(e),
-          if (frei) const SingleActivator(LogicalKeyboardKey.keyN, includeRepeats: false): _notizbuch,
-        },
+  Widget _tasten(Entscheidung? e, Widget kind) => SzenenTasten(
+        szene: _szene,
+        frei: e != null && s.zug == null && s.gespraech == null && s.vorschlag == null && s.letzterFund == null && _abstecher == null && s.phase == PartyPhase.entscheidungen,
+        liste: e == null ? null : () => _liste(e),
+        notizbuch: _notizbuch,
         child: kind,
-      ),
-    );
-  }
+      );
 
   /// Der Weg zum Ziel als Notizzettel: Ziel, was gerade geschieht, ein Strich
   /// für den Fortschritt und „Kurz“.
@@ -511,7 +503,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ],
       ];
 
-  Widget _abgedeckt(Widget kind, {VoidCallback? onZurueck}) => Positioned.fill(
+  Widget _abgedeckt(String name, Widget kind, {VoidCallback? onZurueck}) => Positioned.fill(
+        // Jedes Fenster nimmt den Fokus für sich, auch wenn es das vorige ohne Pause ablöst.
+        key: ValueKey('fenster-$name'),
         child: ColoredBox(
           color: const Color(0x99000000),
           child: SafeArea(child: MFokusFang(onZurueck: onZurueck, child: Center(
@@ -777,25 +771,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           aktionen: [MKnopf(text: s.ui('ui.allgemein.zurueck'), art: MKnopfArt.zweit, onPressed: () => Navigator.of(c).pop())],
         ),
       );
-}
-
-/// Escape auf der Karte: Steht die Wahl auf einem Knopf, geht sie zurück an die
-/// Szene; sonst gilt das Zurück der Seite.
-class _SzeneZurueck extends Action<MZurueckIntent> {
-  _SzeneZurueck(this.szene, this.frei, this.seite);
-
-  final FocusNode szene;
-  final bool frei;
-  final BuildContext seite;
-
-  @override
-  void invoke(MZurueckIntent intent) {
-    if (frei && !szene.hasFocus && szene.context != null) {
-      szene.requestFocus();
-    } else {
-      Actions.maybeInvoke(seite, intent);
-    }
-  }
 }
 
 /// Weicher Schatten unter den Papieren am linken Rand (PC).
