@@ -1,0 +1,52 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung gisela.",
+  "eintraege": [
+    {
+      "rolle": "gisela",
+      "tarnung": "Du sagst: Du hast auf deiner Rosenbank gesessen und gestrickt, zehn Minuten lang. Zeig ruhig den halben Schal her. Bleib dabei freundlich und ein kleines bisschen von oben herab, denn so kennt man dich.",
+      "tatwissen": [
+        {
+          "text": "Am Vormittag findest du zwischen den Rosentöpfen einen Zettel von Halm."
+        },
+        {
+          "ref": "spur:spur_toepfe_zettel"
+        },
+        {
+          "text": "Am Abend holst du den Goldenen Spaten aus dem Pokalschrank. Niemand wundert sich."
+        },
+        {
+          "text": "In der Ruheprobe legst du nach zwei Minuten das Strickzeug weg und gehst zu Halm ins Gewächshaus. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst Kasimir mit, weil Kasimir alles weiß. Seine Mütze ist noch feucht."
+        },
+        {
+          "ref": "spur:spur_handschuh_farbe"
+        },
+        {
+          "text": "Den Zwerg vergräbst du in deinem großen Rosenkübel."
+        },
+        {
+          "ref": "spur:spur_kuebel_zwerg"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_gisela_rosen"
+        },
+        {
+          "ref": "luege:luege_gisela_baum"
+        },
+        {
+          "ref": "nebendelikt:nd_rosen"
+        },
+        {
+          "text": "Kommt es heraus, gießt niemand mehr Alfreds Birnbaum."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

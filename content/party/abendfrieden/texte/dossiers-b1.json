@@ -1,0 +1,146 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 1 bis 4.",
+  "eintraege": [
+    {
+      "rolle": "hannes",
+      "wer": "Du bist Hannes Löffler, Koch aus Hamburg und seit einem Jahr ohne Imbiss. Du trägst eine kurkumagelbe Schürze und Holzschuhe. Deine Fingerspitzen sind gelb, und das geht nie ganz ab. Du glaubst, dass man jedes Problem mit einem Teller Suppe wenigstens kleiner machen kann.",
+      "weiss": [
+        {
+          "text": "Dein Kräutergarten liegt am Nebenweg. Zum Gewächshaus sind es kaum dreißig Schritte."
+        },
+        {
+          "ref": "beobachtung:b_hannes_spaten"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Dein Imbiss wurde vor einem Jahr geschlossen. Kurz vorher hatte Halm dem Ordnungsamt einen Brief geschrieben. Du hast ihn nie darauf angesprochen."
+        },
+        {
+          "ref": "beobachtung:b_hannes_ruehren"
+        },
+        {
+          "ref": "nebendelikt:nd_glaeser"
+        },
+        {
+          "ref": "luege:luege_hannes_glaeser"
+        },
+        {
+          "ref": "luege:luege_hannes_imbiss"
+        },
+        {
+          "text": "Du schweigst, weil du sonst nach dem Imbiss auch noch den Garten verlierst."
+        }
+      ],
+      "ziel": "Niemand soll erfahren, dass du deine Gläser verkaufst.",
+      "besetzung": "Jede Person kann Hannes spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "jutta",
+      "wer": "Du bist Jutta Pfennig, Kassenwartin seit vierzehn Jahren. Du trägst eine türkise Bluse mit Muscheln und auf dem Daumen einen roten Gummifingerhut zum Geldzählen. In deiner Kasse fehlte noch nie ein Cent. Trotzdem fragt dich nie jemand, wie es dir geht. Man fragt nur, wie es der Kasse geht.",
+      "weiss": [
+        {
+          "text": "Du hast das Geld vom Fest gezählt. Es war ein guter Abend, bis zehn Uhr."
+        },
+        {
+          "ref": "beobachtung:b_jutta_rede"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Halm hat dir zwölfmal versprochen, dass du seinen Platz bekommst. Morgen ist wieder Wahl, und er hat wieder kein Wort gesagt."
+        },
+        {
+          "ref": "beobachtung:b_jutta_rollen"
+        },
+        {
+          "ref": "nebendelikt:nd_becken"
+        },
+        {
+          "ref": "luege:luege_jutta_plane"
+        },
+        {
+          "ref": "luege:luege_jutta_vorsitz"
+        },
+        {
+          "text": "Du schweigst, weil eine Kassenwartin mit gestohlenem Wasser keine Kassenwartin bleibt."
+        }
+      ],
+      "ziel": "Niemand soll unter die blaue Plane schauen.",
+      "besetzung": "Jede Person kann Jutta spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "ruediger",
+      "wer": "Du bist Rüdiger Hecht, Angler ohne Teich. Du trägst eine olivgrüne Weste mit vielen Taschen und einen Hut voller bunter Angelfliegen, alle selbst gebunden. Du redest langsam und bewegst dich noch langsamer. Wer es eilig hat, soll in die Stadt ziehen.",
+      "weiss": [
+        {
+          "text": "Du hast Halm am Nachmittag Dünger gebracht. Geredet habt ihr nicht, das macht ihr seit dem Frühling nicht mehr."
+        },
+        {
+          "ref": "beobachtung:b_ruediger_farbe"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "In deinem Teich lebte Heinz, ein Karpfen, elf Jahre alt. Halm ließ den Teich zuschütten, als du beim Zahnarzt warst."
+        },
+        {
+          "ref": "beobachtung:b_ruediger_schlaf"
+        },
+        {
+          "ref": "beobachtung:b_ruediger_dusche"
+        },
+        {
+          "ref": "nebendelikt:nd_wohnen"
+        },
+        {
+          "ref": "luege:luege_ruediger_laube"
+        },
+        {
+          "ref": "luege:luege_ruediger_teich"
+        },
+        {
+          "text": "Du schweigst, weil du sonst keine Adresse mehr hast, nicht einmal eine heimliche."
+        }
+      ],
+      "ziel": "Niemand soll in die Laube schauen.",
+      "besetzung": "Jede Person kann Rüdiger spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "gisela",
+      "wer": "Du bist Gisela Dorn, und neunmal hast du den Goldenen Spaten gewonnen. Du trägst ein rosenrotes Sommerkleid und weiße Gartenhandschuhe, die niemals schmutzig werden. Du sagst „Ach, das wächst von allein“, und dabei hebst du das Kinn. Deine Rosen kennt die halbe Stadt.",
+      "weiss": [
+        {
+          "text": "Du bist als Erste zum Gewächshaus gegangen, weil sich sonst niemand traute."
+        },
+        {
+          "ref": "beobachtung:b_gisela_tuer"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Der Birnbaum in deinem Garten ist von deinem Mann Alfred. Er hat ihn eine Woche vor seinem Tod gepflanzt. Am Freitag hat Halm ihn gemessen, zweimal."
+        },
+        {
+          "ref": "beobachtung:b_gisela_nadeln"
+        },
+        {
+          "ref": "nebendelikt:nd_rosen"
+        },
+        {
+          "ref": "luege:luege_gisela_rosen"
+        },
+        {
+          "ref": "luege:luege_gisela_baum"
+        },
+        {
+          "text": "Du schweigst, weil eine Rosenkönigin ohne eigene Rosen nur eine Frau mit einem sehr teuren Hobby ist."
+        }
+      ],
+      "ziel": "Niemand soll die hinterste Rosenreihe aus der Nähe sehen.",
+      "besetzung": "Jede Person kann Gisela spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

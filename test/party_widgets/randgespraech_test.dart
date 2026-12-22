@@ -105,7 +105,7 @@ void main() {
     }
   });
 
-  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
+  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
     test('$akte: Zeugen, Gespräche und Flags sind in allen Pfaden gleich (R1)', () {
       final pfade = akteDaten(akte).kanon.pfade;
       final erster = _gespraechsVerlauf(akte, pfade.first);

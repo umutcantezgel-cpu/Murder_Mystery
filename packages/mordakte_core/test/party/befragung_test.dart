@@ -33,7 +33,7 @@ void main() {
     final b = _texte.besetzung;
     expect(b.modell, GespraechsModell.befragung);
     expect([b.tischJeRolle, b.hoechstlast, b.befragungenMin, b.befragungenMax], [1, 3, 3, 5]);
-    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
+    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
       final x = Besetzung(ladeKanon(akte));
       expect(x.modell, GespraechsModell.legacy, reason: akte);
       expect([x.tischJeRolle, x.hoechstlast], [3, Besetzung.lastRolle], reason: akte);

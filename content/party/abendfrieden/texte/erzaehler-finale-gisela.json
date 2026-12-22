@@ -1,0 +1,27 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad gisela: finale.gisela.<ende> (4) und rueckblende.gisela.",
+  "eintraege": [
+    {
+      "id": "finale.gisela.ende_meister",
+      "text": "Du klagst Gisela an, und es stimmt. In ihren weißen Handschuhen klebt rote Farbe. Im großen Rosenkübel steckt Kasimir, bis zur Mütze in der Erde. Gisela zieht die Handschuhe aus, einen Finger nach dem anderen. Am Montag sollte die Säge kommen, sagt sie, für Alfreds Baum. Kasimirs Mütze lässt sich abschrauben. Darin steckt Halms grünes Heft, zweiundzwanzig Jahre voller Verstöße. Hinter jedem einzelnen steht: „Erledigt. Selbst bezahlt.“ Er hat nie jemanden gemeldet. Dann liest du die Seite von gestern vor: „Birnbaum Dorn. Gemessen: viel zu hoch. Eingetragen: genau richtig. Säge vom Amt abbestellt, Strafe übernehme ich.“ Alfred hatte es gewusst. Darum stand auf seinem Zollstock: „Halm lügt!“ Gisela setzt sich unter den Birnbaum und sagt nichts mehr. Die letzte Zeile im Heft ist für dich: „Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“"
+    },
+    {
+      "id": "finale.gisela.ende_teilerfolg",
+      "text": "Du klagst Gisela an, und es stimmt. Beweisen kannst du es nur zur Hälfte. Gisela gesteht trotzdem, mit erhobenem Kinn. Am Montag sollte die Säge kommen, sagt sie, für Alfreds Baum. Kasimir taucht erst im Herbst auf, als jemand den Rosenkübel umtopft. In seiner Mütze steckt ein grünes Heft. Walter liest es ganz allein, auf Giselas Bank. Die Säge kam übrigens nie."
+    },
+    {
+      "id": "finale.gisela.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Unter dem Vordach ist es so still wie bei der Ruheprobe. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen durch das Tor. Gisela steht hinter ihrer Hecke und zupft ein Blatt ab. Im nächsten Sommer gewinnt sie zum zehnten Mal. Der Goldene Spaten glänzt wie neu. Sie hat ihn selbst poliert."
+    },
+    {
+      "id": "finale.gisela.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Zehn Minuten Stille waren offenbar genug. Jemand ruft nach der Gartenordnung, ein anderer wirft sie in den Regen. Um Mitternacht beginnt der Sonntag. Die Akte bleibt offen. Gisela geht nach Hause und gießt ihren Rosenkübel, mitten im Gewitter. Das fällt niemandem auf. Nur Walter fragt sich, warum."
+    },
+    {
+      "id": "rueckblende.gisela",
+      "text": "Am Vormittag findet Gisela zwischen den Töpfen einen Zettel. Alfreds Birnbaum ist zu hoch, und am Montag kommt die Säge. Am Abend holt sie den Goldenen Spaten aus dem Pokalschrank. Niemand wundert sich, denn sie hat ihn neunmal gewonnen. Um zehn beginnt die Ruheprobe. Gisela strickt zwei Minuten lang. Dann legt sie die Nadeln weg und geht über das weiche Gras. Vier Minuten nach zehn zeichnet das Messgerät einen Zacken. Danach ist es wieder still. Sie nimmt Kasimir unter den Arm, und seine Mütze färbt ab. Kurz vor dem Ende klicken die Nadeln wieder. Später ist sie es, die am Gewächshaus klopft."
+    }
+  ]
+}

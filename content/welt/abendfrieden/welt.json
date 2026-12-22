@@ -1,0 +1,18 @@
+{
+  "format": "welt/1",
+  "akte": "abendfrieden",
+  "hinweis": "Die ganze Anlage liegt im Sommergewitter; nur Häuser und Gewächshaus sind trocken.",
+  "aussen": [
+    "torplatz",
+    "hauptweg",
+    "rosengarten",
+    "festwiese",
+    "nebenweg",
+    "heckengarten",
+    "kraeutergarten",
+    "liegewiese",
+    "teichgarten"
+  ],
+  "wetter": "rain",
+  "kulisse": "garten"
+}

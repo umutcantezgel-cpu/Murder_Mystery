@@ -1,0 +1,293 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 2, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_hannes_2_1",
+      "rolle": "hannes",
+      "runde": 2,
+      "nr": 1,
+      "partner": "walter",
+      "thema": "Ein sehr guter Esser",
+      "ziel": "Ich will wissen, ob jemand über mein Regal redet.",
+      "preisgabe": [
+        "luege:luege_hannes_glaeser"
+      ],
+      "text": "Die Gläser im Regal esse ich alle selbst. Gurken halten jung. Hat dich jemand danach gefragt?"
+    },
+    {
+      "id": "g_hannes_2_2",
+      "rolle": "hannes",
+      "runde": 2,
+      "nr": 2,
+      "partner": "swantje",
+      "thema": "Klatsch und Kräuter",
+      "ziel": "Ich will wissen, was in der „Blattlaus“ stehen wird.",
+      "preisgabe": [],
+      "text": "Morgen steht bestimmt alles in der „Blattlaus“. Hast du eine Ahnung, wer das Blatt schreibt? Und was wird darin über mich stehen?"
+    },
+    {
+      "id": "g_hannes_2_3",
+      "rolle": "hannes",
+      "runde": 2,
+      "nr": 3,
+      "partner": "ruediger",
+      "thema": "Heiße Suppe, kalter Ofen",
+      "ziel": "Ich will wissen, ob die andere Person Hunger hat.",
+      "preisgabe": [],
+      "text": "Du isst seit dem Frühling nur noch die Hälfte. Das macht mir Sorgen. Was hat Halm dir eigentlich getan?"
+    },
+    {
+      "id": "g_jutta_2_1",
+      "rolle": "jutta",
+      "runde": 2,
+      "nr": 1,
+      "partner": "hilde",
+      "thema": "Rindenmulch",
+      "ziel": "Ich will prüfen, ob jemand unter meine Plane geschaut hat.",
+      "preisgabe": [
+        "luege:luege_jutta_plane"
+      ],
+      "text": "Unter meiner Plane liegt nur Rindenmulch. Sehr viel Rindenmulch. Warum fragen heute alle danach?"
+    },
+    {
+      "id": "g_jutta_2_2",
+      "rolle": "jutta",
+      "runde": 2,
+      "nr": 2,
+      "partner": "hannes",
+      "thema": "Eine offene Rechnung",
+      "ziel": "Ich will wissen, ob die andere Person Streit mit Halm hatte.",
+      "preisgabe": [],
+      "text": "Du hattest einmal einen Imbiss, und ich habe nie eine Zahl davon gesehen. Hast du mit Halm noch eine Rechnung offen?"
+    },
+    {
+      "id": "g_jutta_2_3",
+      "rolle": "jutta",
+      "runde": 2,
+      "nr": 3,
+      "partner": "gisela",
+      "thema": "Neunmal gewonnen",
+      "ziel": "Ich will wissen, wie viel die andere Person für ihre Rosen ausgibt.",
+      "preisgabe": [],
+      "text": "Neunmal Gold, und nie eine Quittung für Dünger. Ich frage nur als Kassenwartin. Wie machst du das?"
+    },
+    {
+      "id": "g_ruediger_2_1",
+      "rolle": "ruediger",
+      "runde": 2,
+      "nr": 1,
+      "partner": "jutta",
+      "thema": "Nur Werkzeug",
+      "ziel": "Ich will wissen, ob jemand in meine Laube schauen will.",
+      "preisgabe": [
+        "luege:luege_ruediger_laube"
+      ],
+      "text": "In der Laube habe ich nur Werkzeug. Die Vorhänge sind gegen die Sonne. Hat jemand etwas anderes gesagt?"
+    },
+    {
+      "id": "g_ruediger_2_2",
+      "rolle": "ruediger",
+      "runde": 2,
+      "nr": 2,
+      "partner": "gisela",
+      "thema": "Ein Baum und ein Teich",
+      "ziel": "Ich will wissen, ob die andere Person auch Ärger mit Halm hatte.",
+      "preisgabe": [],
+      "text": "Mir hat er den Teich genommen. Bei dir stand er am Freitag vor dem Birnbaum, mit dem Zollstock. Was hat er gesagt?"
+    },
+    {
+      "id": "g_ruediger_2_3",
+      "rolle": "ruediger",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Wer angelt, wartet",
+      "ziel": "Ich will wissen, wie weit der Kommissar ist.",
+      "preisgabe": [],
+      "text": "Beim Angeln wartet man, bis sich etwas bewegt. Sie laufen den ganzen Abend herum. Hat bei Ihnen schon etwas gebissen?"
+    },
+    {
+      "id": "g_gisela_2_1",
+      "rolle": "gisela",
+      "runde": 2,
+      "nr": 1,
+      "partner": "swantje",
+      "thema": "Selbst gezogen",
+      "ziel": "Ich will wissen, was die andere Person über meine Rosen schreibt.",
+      "preisgabe": [
+        "luege:luege_gisela_rosen"
+      ],
+      "text": "Jede dieser Rosen habe ich selbst gezogen. Das kannst du gern so ins Protokoll schreiben. Oder zweifelt jemand daran?"
+    },
+    {
+      "id": "g_gisela_2_2",
+      "rolle": "gisela",
+      "runde": 2,
+      "nr": 2,
+      "partner": "jutta",
+      "thema": "Wer den Schlüssel hat",
+      "ziel": "Ich will wissen, wer sich im Vereinsheim auskennt.",
+      "preisgabe": [],
+      "text": "Der Goldene Spaten gehört in den Pokalschrank, und dort sitzt du. Mir hat er neunmal gehört. Wer nimmt ihn einfach mit?"
+    },
+    {
+      "id": "g_gisela_2_3",
+      "rolle": "gisela",
+      "runde": 2,
+      "nr": 3,
+      "partner": "tarek",
+      "thema": "Musik am Abend",
+      "ziel": "Ich will wissen, ob die andere Person etwas gesehen hat.",
+      "preisgabe": [],
+      "text": "Abends höre ich dich Geige spielen, wenn das Fenster offen ist. Den Bienen gefällt es, und mir auch. Was sehen deine Bienen eigentlich von dort hinten?"
+    },
+    {
+      "id": "g_hilde_2_1",
+      "rolle": "hilde",
+      "runde": 2,
+      "nr": 1,
+      "partner": "jutta",
+      "thema": "Ein leeres Regal",
+      "ziel": "Ich will wissen, ob die andere Person das auch seltsam findet.",
+      "preisgabe": [
+        "beobachtung:b_hilde_regal"
+      ],
+      "text": "Hannes’ Regal ist jeden Montag leer. Als ich ihn gefragt habe, hat er nur gelacht und mir einen Nachschlag gegeben. Kein Mensch isst so viele Gurken, oder?"
+    },
+    {
+      "id": "g_hilde_2_2",
+      "rolle": "hilde",
+      "runde": 2,
+      "nr": 2,
+      "partner": "swantje",
+      "thema": "Meine Katze Minka",
+      "ziel": "Ich will prüfen, ob jemand etwas gegen Minka hat.",
+      "preisgabe": [
+        "luege:luege_hilde_minka"
+      ],
+      "text": "Minka ist eine ganz normale Katze. Sie wäscht sich nur sehr gern die Hände. Hast du etwas gegen Katzen?"
+    },
+    {
+      "id": "g_hilde_2_3",
+      "rolle": "hilde",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Alte Augen",
+      "ziel": "Ich will wissen, ob der Kommissar gut schläft.",
+      "preisgabe": [],
+      "text": "Sie sehen müde aus. In meinem Alter schläft man wenig, da sieht man viel. Wollen Sie ein Bonbon oder eine Auskunft?"
+    },
+    {
+      "id": "g_tarek_2_1",
+      "rolle": "tarek",
+      "runde": 2,
+      "nr": 1,
+      "partner": "walter",
+      "thema": "Vorhänge im Sommer",
+      "ziel": "Ich will wissen, ob die andere Person auch etwas bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_tarek_vorhang"
+      ],
+      "text": "An Rüdigers Laube hängen seit zwei Jahren dicke Vorhänge. Früher stand immer die Tür offen. Weißt du, warum er sie zumacht?"
+    },
+    {
+      "id": "g_tarek_2_2",
+      "rolle": "tarek",
+      "runde": 2,
+      "nr": 2,
+      "partner": "hannes",
+      "thema": "Genau drei Völker",
+      "ziel": "Ich will wissen, ob jemand die Bienenkästen gezählt hat.",
+      "preisgabe": [
+        "luege:luege_tarek_volk"
+      ],
+      "text": "Ich habe genau drei Bienenvölker, wie es erlaubt ist. Der bunte Blumenkasten summt nur, weil er sich freut. Hat jemand gezählt?"
+    },
+    {
+      "id": "g_tarek_2_3",
+      "rolle": "tarek",
+      "runde": 2,
+      "nr": 3,
+      "partner": "jutta",
+      "thema": "Eintritt für Bienen",
+      "ziel": "Ich will die andere Person zum Lachen bringen.",
+      "preisgabe": [],
+      "text": "Meine Bienen waren heute auch auf dem Fest. Alle zwanzigtausend, und keine hat Eintritt bezahlt. Bekomme ich Ärger mit der Kasse?"
+    },
+    {
+      "id": "g_walter_2_1",
+      "rolle": "walter",
+      "runde": 2,
+      "nr": 1,
+      "partner": "tarek",
+      "thema": "Die hinterste Reihe",
+      "ziel": "Ich will wissen, ob die andere Person das auch komisch findet.",
+      "preisgabe": [
+        "beobachtung:b_walter_rosen"
+      ],
+      "text": "Vor jedem Sommerfest lässt Gisela mich nicht an ihre hinterste Rosenreihe. Nicht einmal zum Gießen. Hat sie dir gesagt, warum?"
+    },
+    {
+      "id": "g_walter_2_2",
+      "rolle": "walter",
+      "runde": 2,
+      "nr": 2,
+      "partner": "ruediger",
+      "thema": "Post ohne Adresse",
+      "ziel": "Ich will wissen, wo die andere Person ihre Briefe bekommt.",
+      "preisgabe": [],
+      "text": "Seit zwei Jahren kommt alles für dich an den Briefkasten hier am Tor. Als Briefträger wundert man sich. Wo wohnst du eigentlich jetzt?"
+    },
+    {
+      "id": "g_walter_2_3",
+      "rolle": "walter",
+      "runde": 2,
+      "nr": 3,
+      "partner": "hilde",
+      "thema": "Zweimal klingeln",
+      "ziel": "Ich will wissen, wen die andere Person am Nachmittag gesehen hat.",
+      "preisgabe": [],
+      "text": "Du sitzt den ganzen Tag im Korbstuhl und siehst, wer kommt. War heute Besuch da, der nicht zum Fest wollte?"
+    },
+    {
+      "id": "g_swantje_2_1",
+      "rolle": "swantje",
+      "runde": 2,
+      "nr": 1,
+      "partner": "hilde",
+      "thema": "Wellen im Mulch",
+      "ziel": "Ich will wissen, ob die andere Person das auch gesehen hat.",
+      "preisgabe": [
+        "beobachtung:b_swantje_plane"
+      ],
+      "text": "In Juttas Garten liegt seit drei Wochen eine große blaue Plane. Sie sagt, darunter sei Rindenmulch. Aber Rindenmulch macht keine Wellen. Oder?"
+    },
+    {
+      "id": "g_swantje_2_2",
+      "rolle": "swantje",
+      "runde": 2,
+      "nr": 2,
+      "partner": "gisela",
+      "thema": "Wer schreibt so etwas",
+      "ziel": "Ich will wissen, ob mich jemand verdächtigt.",
+      "preisgabe": [
+        "luege:luege_swantje_blattlaus"
+      ],
+      "text": "Die „Blattlaus“ lese ich nie. Dieses Blatt ist mir viel zu gut informiert. Zu schlecht, meine ich. Liest du es?"
+    },
+    {
+      "id": "g_swantje_2_3",
+      "rolle": "swantje",
+      "runde": 2,
+      "nr": 3,
+      "partner": "ruediger",
+      "thema": "Ein Satz genügt",
+      "ziel": "Ich will wissen, warum die andere Person nicht mit Halm redete.",
+      "preisgabe": [],
+      "text": "Seit dem Frühling stehst du in keinem Protokoll mehr. Du sagst ja nichts. Sag mir einen Satz über Halm, und ich schreibe ihn auf."
+    }
+  ]
+}

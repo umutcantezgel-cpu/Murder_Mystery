@@ -1,0 +1,52 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung hannes.",
+  "eintraege": [
+    {
+      "rolle": "hannes",
+      "tarnung": "Du sagst: Du hast gerührt. Linsen setzen an, wenn man nicht rührt, das weiß jedes Kind. Bleib dabei herzlich und biete allen einen Teller an. Wer isst, der fragt nicht.",
+      "tatwissen": [
+        {
+          "text": "Am Nachmittag findest du die Abschrift eines Briefes, den Halm über deinen Imbiss geschrieben hat."
+        },
+        {
+          "ref": "spur:spur_regal_brief"
+        },
+        {
+          "text": "Am Abend nimmst du den Goldenen Spaten aus dem Pokalschrank, versteckt unter deinem Geschirrtuch."
+        },
+        {
+          "text": "In der Ruheprobe flüsterst du, du holst nur schnell Thymian. Du gehst durch die hintere Glastür zu Halm. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst Kasimir mit, weil Kasimir alles weiß. Vorher rückst du noch die Gießkanne gerade."
+        },
+        {
+          "ref": "spur:spur_tisch_hannes"
+        },
+        {
+          "text": "Beim Gewitter deckst du deinen Lehmofen ab. Darin sitzt jetzt der Zwerg."
+        },
+        {
+          "ref": "spur:spur_ofen_zwerg"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_hannes_glaeser"
+        },
+        {
+          "ref": "luege:luege_hannes_imbiss"
+        },
+        {
+          "ref": "nebendelikt:nd_glaeser"
+        },
+        {
+          "text": "Kommt es heraus, kochst du sehr lange nur noch für dich allein."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

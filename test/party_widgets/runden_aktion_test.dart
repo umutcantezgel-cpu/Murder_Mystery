@@ -18,7 +18,7 @@ PartyKartenSession karte(PartySitzung s) {
   return k;
 }
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden'];
 
 /// Eingerichteter Abend einer Akte mit höchstens [rollen] Rollen.
 PartySitzung _sitzung(String akte, {int rollen = 7, String? pfad, WuerfelQuelle wuerfel = const FesterWuerfel.neutral()}) {

@@ -42,7 +42,7 @@ void main() {
 
   test('Kein Täter und keine Lösung in den Store-Texten', () {
     final texte = [for (final d in grenzen.keys) _lies(d)].join('\n');
-    for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
+    for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden']) {
       final fall = jsonDecode(File('content/party/$akte/fall.json').readAsStringSync()) as Map<String, Object?>;
       final figuren = jsonDecode(File('content/party/$akte/figuren.json').readAsStringSync()) as Map<String, Object?>;
       final kern = {for (final k in fall['kernverdaechtige'] as List) k as String};

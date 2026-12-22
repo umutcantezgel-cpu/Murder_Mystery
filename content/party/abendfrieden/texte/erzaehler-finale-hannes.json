@@ -1,0 +1,27 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad hannes: finale.hannes.<ende> (4) und rueckblende.hannes.",
+  "eintraege": [
+    {
+      "id": "finale.hannes.ende_meister",
+      "text": "Du klagst Hannes an, und es stimmt. Am Griff der Gießkanne sind gelbe Finger zu sehen. Im kalten Lehmofen sitzt Kasimir, mit Mehl im Bart. Hannes wischt sich die Hände an der Schürze ab, und sie bleiben gelb. Er hat mir den Imbiss genommen, sagt er, mit einem einzigen Brief. Kasimirs Mütze lässt sich abschrauben. Darin steckt Halms grünes Heft, zweiundzwanzig Jahre voller Verstöße. Hinter jedem einzelnen steht: „Erledigt. Selbst bezahlt.“ Er hat nie jemanden gemeldet. Ganz hinten klebt der Brief, drei Seiten lang. Du liest den Anfang vor: „Betrifft: Imbiss Löffler. Bitte schließen Sie ihn nicht. Es ist die beste Suppe der Stadt.“ Darunter steht: „Zu spät angekommen. Mein Fehler. Miete für den nächsten Imbiss angezahlt.“ Hannes liest den Brief dreimal. Die letzte Zeile im Heft ist für dich: „Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“"
+    },
+    {
+      "id": "finale.hannes.ende_teilerfolg",
+      "text": "Du klagst Hannes an, und es stimmt. Deine Beweise sind so dünn wie eine Suppe ohne Linsen. Hannes gesteht trotzdem und bietet dabei allen einen Teller an. Halm hat mir den Imbiss genommen, sagt er. Kasimir taucht erst auf, als das Feuerverbot endet und jemand den Ofen anheizen will. In seiner Mütze steckt ein grünes Heft, und darin klebt ein Brief. Hilde lässt ihn sich zweimal vorlesen. Beim zweiten Mal weint sie."
+    },
+    {
+      "id": "finale.hannes.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Unter dem Vordach ist es so still wie bei der Ruheprobe. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen durch das Tor. Hannes packt der beschuldigten Person noch eine Suppe ein, für unterwegs. Im Frühling macht er einen neuen Imbiss auf. Die Miete für das erste halbe Jahr hatte schon jemand bezahlt. Wer es war, erfährt er nie."
+    },
+    {
+      "id": "finale.hannes.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Zehn Minuten Stille waren offenbar genug. Jemand ruft nach der Gartenordnung, ein anderer wirft sie in den Regen. Um Mitternacht beginnt der Sonntag. Die Akte bleibt offen. Hannes stellt den Topf vom Herd und kratzt etwas Schwarzes vom Boden. So etwas ist ihm noch nie passiert. Alle sagen, das liege an der Aufregung."
+    },
+    {
+      "id": "rueckblende.hannes",
+      "text": "Am Nachmittag fällt Hannes ein alter Brief in die Hände. „Betrifft: Imbiss Löffler“, steht darauf, und darunter der Name Halm. Den Rest hat der Regen verwischt. Am Abend holt er Salatbesteck aus dem Vereinsheim und kommt später noch einmal zurück. Um zehn beginnt die Ruheprobe. Er flüstert, er hole nur schnell Thymian. Vier Minuten nach zehn zeichnet das Messgerät einen Zacken. Danach ist es wieder still. Er stellt die Gießkanne gerade hin, aus alter Ordnung, und nimmt Kasimir mit. Kurz vor dem Ende rührt er wieder. Es riecht ein wenig angebrannt. Beim Gewitter bindet er die Klappe vom Lehmofen zu, mit drei Knoten."
+    }
+  ]
+}

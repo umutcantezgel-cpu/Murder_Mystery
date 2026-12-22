@@ -1,0 +1,69 @@
+{
+  "settingId": "abendfrieden",
+  "schauplatz": "Die Kleingartenanlage Abendfrieden hinter dem Bahndamm, mit Vereinsheim, Festwiese, Gewächshaus und sehr geraden Hecken. Gespielt wird auf den Wegen, in den Gärten und unter dem Vordach.",
+  "anlass": "Ein Todesfall beim Sommerfest. Der Vorsitzende Siegfried Halm sollte nach zehn Minuten Stille die Glocke läuten. Die Glocke blieb stumm.",
+  "datum": "Samstag, 2. August; die heißeste Nacht des Jahres, dann ein Gewitter",
+  "essen": "Auf der Festwiese stehen Maiskolben, Kartoffelsalat, Gurkensalat und neun verschiedene Zucchinikuchen. In Hannes’ Kräutergarten kocht Linsensuppe.",
+  "getraenke": [
+    "Zitronenlimonade",
+    "Pfefferminztee mit Eis",
+    "Johannisbeersaft",
+    "Filterkaffee",
+    "Leitungswasser"
+  ],
+  "empfang": "Das Telefon geht, aber es hilft nicht. Das Gewitter hat die Unterführung geflutet, und einen anderen Weg gibt es nicht. Die Polizei kommt erst am Morgen.",
+  "atmosphaere": [
+    "Regen trommelt auf das Glasdach, und die Lampions schaukeln.",
+    "Irgendwo zirpt eine Grille gegen das Gewitter an.",
+    "Es riecht nach nasser Erde, Pfefferminze und Sonnencreme."
+  ],
+  "brandschutz": "Alle Lampions haben kleine elektrische Lämpchen. Offenes Feuer ist seit drei Wochen verboten, denn die Wiese war trocken wie Papier. Hannes kocht mit Strom.",
+  "lacher": [
+    {
+      "id": "lacher_fingerhut",
+      "zeit": "17:40",
+      "wer": "jutta",
+      "ort": "am_zaehltisch",
+      "was": "Jutta sucht ihren roten Gummifingerhut zum Geldzählen. Er steckt auf ihrem Daumen.",
+      "traegt": "Falsche Fährte: Jutta hat eine ganze Schachtel davon."
+    },
+    {
+      "id": "lacher_hecke",
+      "zeit": "18:40",
+      "wer": "walter",
+      "ort": "im_heckengarten",
+      "was": "Ein Fußball fliegt in Walters berühmte Hecke. Die Hecke quietscht und kippt im Ganzen um. Walter stellt sie wieder hin und sagt nichts.",
+      "traegt": "Stimmung: Walters Hecke ist ein wenig zu perfekt."
+    },
+    {
+      "id": "lacher_minka",
+      "zeit": "19:40",
+      "wer": "hilde",
+      "ort": "am_buffettisch",
+      "was": "Ein Waschbär holt sich einen Maiskolben vom Buffet. Hilde ruft: „Minka, aus!“",
+      "traegt": "Stimmung: Hilde nennt den Waschbären eine Katze, und niemand widerspricht ihr."
+    }
+  ],
+  "ton": "Sommerkrimi mit Gartenschlauch: warmes Licht, strenge Vorschriften, trockener Witz. Spannung statt Gewalt. Halm ist tot, aber die Tat bleibt im Dunkeln.",
+  "darstellung": {
+    "palette": {
+      "background": "#0a1110",
+      "floor": "#4f5a3c",
+      "floorAlt": "#424c33",
+      "wall": "#2c4a2b",
+      "wallTop": "#3f6b38",
+      "trim": "#a9b87a",
+      "accent": "#f0a63a",
+      "light": "#ffdf9c",
+      "danger": "#c9432f",
+      "text": "#f3f1e4",
+      "fog": "#16211b"
+    },
+    "wetter": "rain",
+    "blitze": true,
+    "tagLicht": 0.8,
+    "nachtLicht": 0.09,
+    "ratsraum": "festwiese",
+    "vorlage": "content/scenarios/ravensmoor.json"
+  }
+}

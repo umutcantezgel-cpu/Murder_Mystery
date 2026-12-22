@@ -1,0 +1,60 @@
+{
+  "hinweis": "Abstecher der Akte „Mord im Abendfrieden“: freiwillige Erkundungsorte. Reine Stimmung und Nebenfunde, auf allen Pfaden gleich; kein Satz berührt Beweise, Alibis, Geheimnisse oder Verdächtige. Ein Erfolg oder Teilerfolg bringt die Sammelkarte dieses Fundorts (content/karten/abendfrieden.json), Pech nur ein Missgeschick mit Glück im Unglück.",
+  "akte": "abendfrieden",
+  "abstecher": [
+    {
+      "id": "schaukasten_hauptweg",
+      "ort": "am_schaukasten",
+      "name": "Der Schaukasten",
+      "erfolg": "Im Schaukasten hängt ein Zettel: „Suche Schubkarre, biete Ehrlichkeit.“ Darunter steht in anderer Schrift: „Dann gib meine zurück.“",
+      "teilerfolg": "Du findest eine einzelne Stecknadel mit einem Marienkäfer darauf. Der Zettel dazu ist längst verblasst.",
+      "pech": "Die Klappe fällt dir auf den Zeigefinger. Im Schaukasten steht: „Vorsicht, Klappe.“",
+      "abRunde": 1
+    },
+    {
+      "id": "kuchen_festwiese",
+      "ort": "am_buffettisch",
+      "name": "Neun Zucchinikuchen",
+      "erfolg": "Auf dem Buffet stehen neun Kuchen, und alle sind aus Zucchini. Einer trägt eine kleine Fahne: „Der hier ist der gute.“",
+      "teilerfolg": "Du findest einen Löffel mit der Gravur „Zweiter Platz im Eierlauf“. Der Eierlauf war im Jahr davor.",
+      "pech": "Du beißt in ein Stück Kuchen und kaust sehr lange. Es war die Tischdekoration.",
+      "abRunde": 1
+    },
+    {
+      "id": "bank_hauptweg",
+      "ort": "auf_der_wegbank",
+      "name": "Die Bank am Hauptweg",
+      "erfolg": "Unter der Bank liegt ein Knäuel Wolle, und daran hängen zwei fertige Socken. Auf einem Zettel steht: „Für jemanden mit kalten Füßen, auch im August.“",
+      "teilerfolg": "Du findest einen Knopf in Form einer Erdbeere. An der Bank hängt ein Schild: „Frisch gestrichen, vor Jahren.“",
+      "pech": "Die Bank ist nass, und du setzt dich trotzdem. Jetzt weißt du es ganz genau.",
+      "abRunde": 2
+    },
+    {
+      "id": "briefkaesten_torplatz",
+      "ort": "an_den_briefkaesten",
+      "name": "Die Briefkästen am Torplatz",
+      "erfolg": "In einem Briefkasten wohnt eine Schnecke. Jemand hat ihr ein Namensschild gemalt und eine Marke dazugeklebt.",
+      "teilerfolg": "Du findest eine Postkarte aus Helgoland ohne Unterschrift. Darauf steht nur: „Viel Wind, wenig Hecken.“",
+      "pech": "Du steckst die Hand hinein und bekommst sie nicht gleich wieder heraus. Von innen sieht das bestimmt lustig aus.",
+      "abRunde": 2
+    },
+    {
+      "id": "schirm_heckengarten",
+      "ort": "am_briefkasten",
+      "name": "Der Schirm am Briefkasten",
+      "erfolg": "Am Briefkasten hängt ein alter Regenschirm mit gemalten Blättern. Auf dem Griff steht: „Bitte nehmen, bitte wiederbringen.“",
+      "teilerfolg": "Du findest eine Trillerpfeife aus Messing. Sie pfeift nicht mehr, aber sie glänzt.",
+      "pech": "Du spannst den Schirm auf, und ein halber Liter Regen läuft dir in den Ärmel. Der Rest läuft in den Stiefel.",
+      "abRunde": 3
+    },
+    {
+      "id": "gurken_gewaechshaus",
+      "ort": "bei_den_gurken",
+      "name": "Musik für Gurken",
+      "erfolg": "Zwischen den Blättern klemmt ein Notenblatt. Darüber steht: „Für Gurken, langsam und mit Gefühl.“",
+      "teilerfolg": "Du findest eine sehr krumme Gurke mit einem Schildchen: „Helmut“. Sie sieht zufrieden aus.",
+      "pech": "Eine Ranke wickelt sich um deinen Knopf und lässt nicht los. Ihr einigt euch nach einer Weile.",
+      "abRunde": 3
+    }
+  ]
+}

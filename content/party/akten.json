@@ -64,6 +64,15 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "inhalt": "5d0fc6658cd09bae"
+    },
+    {
+      "id": "abendfrieden",
+      "titel": "Mord im Abendfrieden",
+      "untertitel": "Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran.",
+      "ton": "Humor",
+      "freiAb": 0,
+      "vorlage": "content/scenarios/ravensmoor.json",
+      "inhalt": "546391f79ecfe50c"
     }
   ]
 }

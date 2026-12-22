@@ -1,0 +1,27 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad jutta: finale.jutta.<ende> (4) und rueckblende.jutta.",
+  "eintraege": [
+    {
+      "id": "finale.jutta.ende_meister",
+      "text": "Du klagst Jutta an, und es stimmt. In der Blumenerde steckt ihr Gummifingerhut. In der Kiste mit den Belegen liegt Kasimir, eingewickelt in eine Steuererklärung. Jutta zählt leise bis zwölf. So oft hat er es ihr versprochen, sagt sie. Kasimirs Mütze lässt sich abschrauben. Darin steckt Halms grünes Heft, zweiundzwanzig Jahre voller Verstöße. Hinter jedem einzelnen steht: „Erledigt. Selbst bezahlt.“ Er hat nie jemanden gemeldet. Dann liest du die Seite von gestern vor: „Wahlzettel neu drucken. Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser. Morgen sage ich es allen.“ Auf dem Zettel hatte sie nur zwei Wörter gelesen. Jutta greift nach ihrem Daumen, aber da ist kein Fingerhut mehr. Die letzte Zeile im Heft ist für dich: „Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“"
+    },
+    {
+      "id": "finale.jutta.ende_teilerfolg",
+      "text": "Du klagst Jutta an, und es stimmt. Deine Rechnung geht aber nicht ganz auf. Jutta gesteht, weil sie halbe Rechnungen nicht erträgt. Zwölfmal hat er ihr den Vorsitz versprochen, sagt sie. Kasimir taucht erst bei der nächsten Steuerprüfung auf, unter den Belegen der letzten zehn Jahre. In seiner Mütze steckt ein grünes Heft. Swantje druckt daraus eine einzige Seite ab. Es ist die mit dem Wahlzettel."
+    },
+    {
+      "id": "finale.jutta.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Unter dem Vordach ist es so still wie bei der Ruheprobe. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen durch das Tor. Jutta gibt noch schnell das Eintrittsgeld zurück, auf den Cent genau. Bei der Wahl steht nur ein Name auf dem Zettel. Es ist ihrer. Die blaue Plane kommt weg, und das Schwimmbecken heißt jetzt Löschteich."
+    },
+    {
+      "id": "finale.jutta.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Zehn Minuten Stille waren offenbar genug. Jemand ruft nach der Gartenordnung, ein anderer wirft sie in den Regen. Um Mitternacht beginnt der Sonntag. Die Akte bleibt offen. Jutta räumt in aller Ruhe die Festkasse weg. Dann trägt sie eine Kiste mit Belegen nach Hause. Niemand bietet ihr Hilfe an, denn niemand will wissen, was darin ist."
+    },
+    {
+      "id": "rueckblende.jutta",
+      "text": "Am Mittag findet Jutta den Wahlzettel für morgen. Sie liest nur zwei Wörter: „Jutta: nein.“ Am Abend steht der Goldene Spaten drei Schritte neben ihrem Zähltisch. Um zehn beginnt die Ruheprobe. Jutta rollt eine Münzrolle und dann noch eine. Swantje sitzt mit dem Rücken zu ihr und schreibt. Vier Minuten nach zehn zeichnet das Messgerät einen Zacken. Danach ist es wieder still. Der Fingerhut rutscht vom Daumen, und Jutta merkt es nicht. Kasimir kommt in die große Geldtasche. Als das Gewitter losbricht, trägt sie Stühle in den Geräteschuppen. Dort steht eine Kiste, die niemand freiwillig aufmacht."
+    }
+  ]
+}

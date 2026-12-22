@@ -1,0 +1,906 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Die neun Entscheidungen des Kommissars (E-024). Eine Option deckt Fakten auf; ein Fakt erscheint in einem Pfad nur, wenn seine Quelle dort entsteht (Beobachtung mit pfade, Spur mit entstehtWenn). Sonst zeigt die Option die harmlose Fassung der Spur. Die Restverdächtigen folgen allein aus den Regeln und den aufgedeckten Fakten; Bonus-Hinweise zählen nicht (W-1).",
+  "regeln": [
+    {
+      "id": "R-ENTLASTET",
+      "wenn": [
+        "alibi",
+        "nebendelikt"
+      ],
+      "folge": "entlastet",
+      "text": "Wer in der Ruheprobe nachweislich auf seinem Platz war und zusätzlich eine bewiesene Heimlichtuerei hat, scheidet aus. Beides muss zusammenkommen. Die Ruheprobe sind die zehn Minuten ab zehn Uhr abends, in denen niemand einen Laut machen durfte."
+    },
+    {
+      "id": "R-UEBERFUEHRT",
+      "wenn": [
+        "schluesselbeweis",
+        "fundort"
+      ],
+      "folge": "ueberfuehrt",
+      "text": "Ein Schlüsselbeweis überführt eine Person, wenn man auch den Gartenzwerg Kasimir an ihrem Versteck findet. Alle anderen scheiden aus."
+    }
+  ],
+  "fakten": [
+    {
+      "id": "f_alibi_ruediger",
+      "typ": "alibi",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "beobachtung": "b_tarek_ruhe_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_ruediger",
+      "typ": "spaetankunft",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "beobachtung": "b_tarek_ruhe_spaet"
+      }
+    },
+    {
+      "id": "f_seife_ruediger",
+      "typ": "spaetankunft",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "beobachtung": "b_tarek_ruhe_seife"
+      }
+    },
+    {
+      "id": "f_alibi_gisela",
+      "typ": "alibi",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "beobachtung": "b_walter_ruhe_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_gisela",
+      "typ": "spaetankunft",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "beobachtung": "b_walter_ruhe_spaet"
+      }
+    },
+    {
+      "id": "f_alibi_jutta",
+      "typ": "alibi",
+      "personen": [
+        "jutta"
+      ],
+      "quelle": {
+        "beobachtung": "b_swantje_ruhe_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_jutta",
+      "typ": "spaetankunft",
+      "personen": [
+        "jutta"
+      ],
+      "quelle": {
+        "beobachtung": "b_swantje_ruhe_spaet"
+      }
+    },
+    {
+      "id": "f_telefon",
+      "typ": "ausgangslage",
+      "personen": [],
+      "quelle": {
+        "beobachtung": "b_hilde_telefon"
+      }
+    },
+    {
+      "id": "f_rezeptheft",
+      "typ": "motiv",
+      "personen": [
+        "hannes"
+      ],
+      "quelle": {
+        "spur": "spur_rezeptheft"
+      }
+    },
+    {
+      "id": "f_strickbeutel",
+      "typ": "motiv",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "spur": "spur_strickbeutel"
+      }
+    },
+    {
+      "id": "f_nd_ruediger",
+      "typ": "nebendelikt",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "spur": "spur_schrank_winter"
+      }
+    },
+    {
+      "id": "f_z_ruediger",
+      "typ": "zusatzindiz",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "spur": "spur_schrank_rechnung"
+      }
+    },
+    {
+      "id": "f_nd_hannes",
+      "typ": "nebendelikt",
+      "personen": [
+        "hannes"
+      ],
+      "quelle": {
+        "spur": "spur_regal_preise"
+      }
+    },
+    {
+      "id": "f_z_hannes",
+      "typ": "zusatzindiz",
+      "personen": [
+        "hannes"
+      ],
+      "quelle": {
+        "spur": "spur_regal_brief"
+      }
+    },
+    {
+      "id": "f_nd_gisela",
+      "typ": "nebendelikt",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "spur": "spur_toepfe_preis"
+      }
+    },
+    {
+      "id": "f_z_gisela",
+      "typ": "zusatzindiz",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "spur": "spur_toepfe_zettel"
+      }
+    },
+    {
+      "id": "f_nd_jutta",
+      "typ": "nebendelikt",
+      "personen": [
+        "jutta"
+      ],
+      "quelle": {
+        "spur": "spur_plane_becken"
+      }
+    },
+    {
+      "id": "f_z_jutta",
+      "typ": "zusatzindiz",
+      "personen": [
+        "jutta"
+      ],
+      "quelle": {
+        "spur": "spur_plane_wahlzettel"
+      }
+    },
+    {
+      "id": "f_tor",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_tor_netz"
+      }
+    },
+    {
+      "id": "f_spaten",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_spaten_griff"
+      }
+    },
+    {
+      "id": "f_fundort_gisela",
+      "typ": "fundort",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "spur": "spur_kuebel_zwerg"
+      }
+    },
+    {
+      "id": "f_fundort_jutta",
+      "typ": "fundort",
+      "personen": [
+        "jutta"
+      ],
+      "quelle": {
+        "spur": "spur_belege_zwerg"
+      }
+    },
+    {
+      "id": "f_fundort_ruediger",
+      "typ": "fundort",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "spur": "spur_regal_dreizehn"
+      }
+    },
+    {
+      "id": "f_fundort_hannes",
+      "typ": "fundort",
+      "personen": [
+        "hannes"
+      ],
+      "quelle": {
+        "spur": "spur_ofen_zwerg"
+      }
+    },
+    {
+      "id": "f_glocke",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_tisch_glocke"
+      }
+    },
+    {
+      "id": "f_k_jutta",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "jutta"
+      ],
+      "quelle": {
+        "spur": "spur_tisch_jutta"
+      }
+    },
+    {
+      "id": "f_k_hannes",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "hannes"
+      ],
+      "quelle": {
+        "spur": "spur_tisch_hannes"
+      }
+    },
+    {
+      "id": "f_k_ruediger",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "spur": "spur_tisch_ruediger"
+      }
+    },
+    {
+      "id": "f_k_gisela",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "gisela"
+      ],
+      "quelle": {
+        "spur": "spur_handschuh_farbe"
+      }
+    },
+    {
+      "id": "f_nd_ruediger_tarek",
+      "typ": "nebendelikt",
+      "personen": [
+        "ruediger"
+      ],
+      "quelle": {
+        "beobachtung": "b_tarek_wohnen"
+      }
+    },
+    {
+      "id": "f_nd_hannes_hilde",
+      "typ": "nebendelikt",
+      "personen": [
+        "hannes"
+      ],
+      "quelle": {
+        "beobachtung": "b_hilde_kuehltasche"
+      }
+    }
+  ],
+  "entscheidungen": [
+    {
+      "id": "e1_1",
+      "runde": 1,
+      "nr": 1,
+      "art": "person",
+      "frage": "Wer weiß, wo Rüdiger in der Ruheprobe war?",
+      "optionen": [
+        {
+          "id": "e1_1_hilde",
+          "ziel": {
+            "person": "hilde"
+          },
+          "text": "Hilde zu Halms Telefonat befragen",
+          "fakten": [
+            "f_telefon"
+          ]
+        },
+        {
+          "id": "e1_1_tarek",
+          "ziel": {
+            "person": "tarek"
+          },
+          "text": "Tarek befragen",
+          "fakten": [
+            "f_alibi_ruediger",
+            "f_spaet_ruediger",
+            "f_seife_ruediger"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e1_1_tarek",
+        "jutta": "e1_1_tarek",
+        "ruediger": "e1_1_tarek",
+        "hannes": "e1_1_tarek"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_tarek_matte",
+            "beobachtung:b_detektiv_ruhe"
+          ],
+          "text": "Tarek saß gleich neben der Hängematte. Er weiß, ob Rüdiger darin lag."
+        }
+      }
+    },
+    {
+      "id": "e1_2",
+      "runde": 1,
+      "nr": 2,
+      "art": "person",
+      "frage": "Wer weiß, was Gisela in der Ruheprobe tat?",
+      "optionen": [
+        {
+          "id": "e1_2_walter",
+          "ziel": {
+            "person": "walter"
+          },
+          "text": "Walter befragen",
+          "fakten": [
+            "f_alibi_gisela",
+            "f_spaet_gisela"
+          ]
+        },
+        {
+          "id": "e1_2_hannes",
+          "ziel": {
+            "person": "hannes"
+          },
+          "text": "Hannes nach seinem Rezeptheft fragen",
+          "fakten": [
+            "f_rezeptheft"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e1_2_walter",
+        "jutta": "e1_2_walter",
+        "ruediger": "e1_2_walter",
+        "hannes": "e1_2_walter"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_walter_bank",
+            "beobachtung:b_detektiv_ruhe"
+          ],
+          "text": "Walter saß direkt hinter Giselas Hecke. In zehn Minuten Stille hört man dort jede Stricknadel."
+        }
+      }
+    },
+    {
+      "id": "e1_3",
+      "runde": 1,
+      "nr": 3,
+      "art": "person",
+      "frage": "Wer weiß, was Jutta in der Ruheprobe tat?",
+      "optionen": [
+        {
+          "id": "e1_3_gisela",
+          "ziel": {
+            "person": "gisela"
+          },
+          "text": "Gisela nach ihrem Strickbeutel fragen",
+          "fakten": [
+            "f_strickbeutel"
+          ]
+        },
+        {
+          "id": "e1_3_swantje",
+          "ziel": {
+            "person": "swantje"
+          },
+          "text": "Swantje befragen",
+          "fakten": [
+            "f_alibi_jutta",
+            "f_spaet_jutta"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e1_3_swantje",
+        "jutta": "e1_3_swantje",
+        "ruediger": "e1_3_swantje",
+        "hannes": "e1_3_swantje"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_swantje_kasse",
+            "beobachtung:b_detektiv_ruhe"
+          ],
+          "text": "Jutta wollte hinter Swantjes Rücken Münzen rollen. Swantje hat das gehört, oder sie hat gehört, wann es aufhörte."
+        }
+      }
+    },
+    {
+      "id": "e2_1",
+      "runde": 2,
+      "nr": 1,
+      "art": "gegenstand",
+      "frage": "Wessen Heimlichtuerei klärst du jetzt?",
+      "optionen": [
+        {
+          "id": "e2_1_schrank",
+          "ziel": {
+            "gegenstand": "kleiderschrank_ruediger"
+          },
+          "text": "Den Kleiderschrank in Rüdigers Laube untersuchen",
+          "fakten": [
+            "f_nd_ruediger",
+            "f_z_ruediger"
+          ]
+        },
+        {
+          "id": "e2_1_regal",
+          "ziel": {
+            "gegenstand": "vorratsregal"
+          },
+          "text": "Das Regal mit Hannes’ Einmachgläsern untersuchen",
+          "fakten": [
+            "f_nd_hannes",
+            "f_z_hannes"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e2_1_schrank",
+        "jutta": "e2_1_schrank",
+        "ruediger": "e2_1_schrank",
+        "hannes": "e2_1_regal"
+      },
+      "begruendung": {
+        "gisela": {
+          "kette": [
+            "fakt:f_alibi_ruediger",
+            "beobachtung:b_tarek_vorhang",
+            "luege:luege_ruediger_laube"
+          ],
+          "text": "Rüdiger schlief in seiner Hängematte. Klärst du auch noch sein Geheimnis, scheidet er aus. An der Laube hängen dicke Vorhänge, und angeblich ist darin nur Werkzeug."
+        },
+        "jutta": {
+          "kette": [
+            "fakt:f_alibi_ruediger",
+            "beobachtung:b_tarek_vorhang",
+            "luege:luege_ruediger_laube"
+          ],
+          "text": "Rüdiger schlief in seiner Hängematte. Klärst du auch noch sein Geheimnis, scheidet er aus. An der Laube hängen dicke Vorhänge, und angeblich ist darin nur Werkzeug."
+        },
+        "ruediger": {
+          "kette": [
+            "fakt:f_spaet_ruediger",
+            "beobachtung:b_tarek_vorhang",
+            "luege:luege_ruediger_laube"
+          ],
+          "text": "Rüdigers Hängematte war leer. An seiner Laube hängen dicke Vorhänge, und angeblich ist darin nur Werkzeug."
+        },
+        "hannes": {
+          "kette": [
+            "fakt:f_seife_ruediger",
+            "fakt:f_alibi_gisela",
+            "fakt:f_alibi_jutta",
+            "beobachtung:b_hilde_regal",
+            "karte:vorratsregal"
+          ],
+          "text": "Gisela und Jutta waren auf ihren Plätzen. Rüdigers nasse Haare und die Kernseife kommen aus dem Waschhaus, nicht aus dem Gewächshaus. Bleibt Hannes, und über sein leeres Regal lacht er nur."
+        }
+      }
+    },
+    {
+      "id": "e2_2",
+      "runde": 2,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du als Nächstes?",
+      "optionen": [
+        {
+          "id": "e2_2_rosen",
+          "ziel": {
+            "gegenstand": "rosentoepfe"
+          },
+          "text": "Die hinterste Rosenreihe untersuchen",
+          "fakten": [
+            "f_nd_gisela",
+            "f_z_gisela"
+          ]
+        },
+        {
+          "id": "e2_2_tor",
+          "ziel": {
+            "gegenstand": "vereinstor"
+          },
+          "text": "Das Vereinstor untersuchen",
+          "fakten": [
+            "f_tor"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e2_2_rosen",
+        "jutta": "e2_2_rosen",
+        "ruediger": "e2_2_rosen",
+        "hannes": "e2_2_rosen"
+      },
+      "begruendung": {
+        "gisela": {
+          "kette": [
+            "fakt:f_spaet_gisela",
+            "beobachtung:b_walter_rosen"
+          ],
+          "text": "Giselas Stricknadeln schwiegen acht Minuten lang. Und an die hinterste Rosenreihe lässt sie seit Tagen niemanden heran."
+        },
+        "jutta": {
+          "kette": [
+            "fakt:f_alibi_gisela",
+            "beobachtung:b_walter_rosen",
+            "luege:luege_gisela_rosen"
+          ],
+          "text": "Giselas Stricknadeln klickten ohne Pause. Doch an die hinterste Rosenreihe lässt sie niemanden heran. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "ruediger": {
+          "kette": [
+            "fakt:f_alibi_gisela",
+            "beobachtung:b_walter_rosen",
+            "luege:luege_gisela_rosen"
+          ],
+          "text": "Giselas Stricknadeln klickten ohne Pause. Doch an die hinterste Rosenreihe lässt sie niemanden heran. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "hannes": {
+          "kette": [
+            "fakt:f_alibi_gisela",
+            "beobachtung:b_walter_rosen",
+            "luege:luege_gisela_rosen"
+          ],
+          "text": "Giselas Stricknadeln klickten ohne Pause. Doch an die hinterste Rosenreihe lässt sie niemanden heran. Klärst du ihr Geheimnis, scheidet sie aus."
+        }
+      }
+    },
+    {
+      "id": "e2_3",
+      "runde": 2,
+      "nr": 3,
+      "art": "gegenstand",
+      "frage": "Was nimmst du dir als Nächstes vor?",
+      "optionen": [
+        {
+          "id": "e2_3_spaten",
+          "ziel": {
+            "gegenstand": "goldener_spaten"
+          },
+          "text": "Den Goldenen Spaten untersuchen",
+          "fakten": [
+            "f_spaten"
+          ]
+        },
+        {
+          "id": "e2_3_plane",
+          "ziel": {
+            "gegenstand": "blaue_plane"
+          },
+          "text": "Die blaue Plane in Juttas Garten untersuchen",
+          "fakten": [
+            "f_nd_jutta",
+            "f_z_jutta"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e2_3_plane",
+        "jutta": "e2_3_plane",
+        "ruediger": "e2_3_plane",
+        "hannes": "e2_3_plane"
+      },
+      "begruendung": {
+        "jutta": {
+          "kette": [
+            "fakt:f_spaet_jutta",
+            "beobachtung:b_swantje_plane"
+          ],
+          "text": "Nach der zweiten Münzrolle war es bei Jutta still. Und unter ihrer Plane macht der Rindenmulch Wellen. Den Spaten dagegen hatte jemand lange genug, um ihn abzuwischen."
+        },
+        "gisela": {
+          "kette": [
+            "fakt:f_alibi_jutta",
+            "beobachtung:b_swantje_plane",
+            "luege:luege_jutta_plane"
+          ],
+          "text": "Jutta rollte zwölf Rollen lang Münzen. Doch unter ihrer Plane macht der Rindenmulch Wellen. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "ruediger": {
+          "kette": [
+            "fakt:f_alibi_jutta",
+            "beobachtung:b_swantje_plane",
+            "luege:luege_jutta_plane"
+          ],
+          "text": "Jutta rollte zwölf Rollen lang Münzen. Doch unter ihrer Plane macht der Rindenmulch Wellen. Klärst du ihr Geheimnis, scheidet sie aus."
+        },
+        "hannes": {
+          "kette": [
+            "fakt:f_alibi_jutta",
+            "beobachtung:b_swantje_plane",
+            "luege:luege_jutta_plane"
+          ],
+          "text": "Jutta rollte zwölf Rollen lang Münzen. Doch unter ihrer Plane macht der Rindenmulch Wellen. Klärst du ihr Geheimnis, scheidet sie aus."
+        }
+      }
+    },
+    {
+      "id": "e3_1",
+      "runde": 3,
+      "nr": 1,
+      "art": "ort",
+      "frage": "Wo suchst du nach dem Gartenzwerg Kasimir?",
+      "optionen": [
+        {
+          "id": "e3_1_rosen",
+          "ziel": {
+            "raum": "rosengarten",
+            "ort": "am_rosenkuebel"
+          },
+          "text": "Im Rosengarten am großen Kübel suchen",
+          "fakten": [
+            "f_fundort_gisela"
+          ]
+        },
+        {
+          "id": "e3_1_schuppen",
+          "ziel": {
+            "raum": "schuppen",
+            "ort": "im_schuppen_mitte"
+          },
+          "text": "Im Geräteschuppen suchen",
+          "fakten": [
+            "f_fundort_jutta",
+            "f_fundort_ruediger"
+          ]
+        },
+        {
+          "id": "e3_1_ofen",
+          "ziel": {
+            "raum": "kraeutergarten",
+            "ort": "am_lehmofen"
+          },
+          "text": "Im Kräutergarten am Lehmofen suchen",
+          "fakten": [
+            "f_fundort_hannes"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e3_1_rosen",
+        "jutta": "e3_1_schuppen",
+        "ruediger": "e3_1_schuppen",
+        "hannes": "e3_1_ofen"
+      },
+      "begruendung": {
+        "gisela": {
+          "kette": [
+            "fakt:f_spaet_gisela",
+            "fakt:f_z_gisela",
+            "beobachtung:b_walter_danach",
+            "karte:rosenkuebel"
+          ],
+          "text": "Halm wollte Giselas Birnbaum fällen lassen. Nach dem Gewitter ging sie nicht mehr aus ihrem Garten hinaus. Also ist Kasimir noch dort, und die Erde im Kübel ist frisch geharkt."
+        },
+        "jutta": {
+          "kette": [
+            "fakt:f_spaet_jutta",
+            "fakt:f_z_jutta",
+            "beobachtung:b_swantje_danach",
+            "karte:belegkiste"
+          ],
+          "text": "Halm wollte Jutta auch diesmal nicht im Vorsitz sehen. Beim Gewitter war sie im Geräteschuppen, länger als nötig. Dort steht eine Kiste mit Belegen, und die macht außer der Kassenwartin niemand auf."
+        },
+        "ruediger": {
+          "kette": [
+            "fakt:f_spaet_ruediger",
+            "fakt:f_z_ruediger",
+            "beobachtung:b_swantje_danach",
+            "karte:zwergenregal"
+          ],
+          "text": "Halm hat Rüdigers Teich zugeschüttet, und Heinz ist weg. Beim Gewitter war Rüdiger im Geräteschuppen, länger als nötig. Einen Zwerg versteckt man am besten zwischen Zwergen."
+        },
+        "hannes": {
+          "kette": [
+            "fakt:f_z_hannes",
+            "beobachtung:b_hilde_danach",
+            "karte:lehmofen"
+          ],
+          "text": "Halm hat dem Ordnungsamt über Hannes’ Imbiss geschrieben. Beim Gewitter band Hannes die Klappe von einem kalten Ofen zu, mit drei Knoten. Für einen leeren Ofen sind das drei zu viel."
+        }
+      }
+    },
+    {
+      "id": "e3_2",
+      "runde": 3,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du jetzt?",
+      "optionen": [
+        {
+          "id": "e3_2_tisch",
+          "ziel": {
+            "gegenstand": "pflanztisch"
+          },
+          "text": "Den Pflanztisch im Gewächshaus untersuchen",
+          "fakten": [
+            "f_glocke",
+            "f_k_jutta",
+            "f_k_hannes",
+            "f_k_ruediger"
+          ]
+        },
+        {
+          "id": "e3_2_handschuhe",
+          "ziel": {
+            "gegenstand": "handschuhe_gisela"
+          },
+          "text": "Giselas weiße Handschuhe untersuchen",
+          "fakten": [
+            "f_k_gisela"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e3_2_handschuhe",
+        "jutta": "e3_2_tisch",
+        "ruediger": "e3_2_tisch",
+        "hannes": "e3_2_tisch"
+      },
+      "begruendung": {
+        "gisela": {
+          "kette": [
+            "fakt:f_spaet_gisela",
+            "fakt:f_z_gisela",
+            "beobachtung:b_ruediger_farbe",
+            "merkmal:gisela"
+          ],
+          "text": "Gisela war acht Minuten lang nicht auf ihrer Bank. Kasimirs Mütze war frisch gestrichen und noch feucht. Auf weißen Handschuhen sieht man alles."
+        },
+        "jutta": {
+          "kette": [
+            "fakt:f_z_jutta",
+            "merkmal:jutta",
+            "karte:pflanztisch"
+          ],
+          "text": "Der Wahlzettel ist ein starkes Motiv. Jutta trägt immer ihren Gummifingerhut. So etwas rutscht leicht ab, wenn die Hände nass sind."
+        },
+        "ruediger": {
+          "kette": [
+            "fakt:f_spaet_ruediger",
+            "fakt:f_z_ruediger",
+            "merkmal:ruediger",
+            "karte:pflanztisch"
+          ],
+          "text": "An Rüdigers Hut fehlt eine Angelfliege. Über dem Pflanztisch hängen lauter Schnüre. Dort bleibt ein Haken schnell hängen."
+        },
+        "hannes": {
+          "kette": [
+            "fakt:f_z_hannes",
+            "merkmal:hannes",
+            "karte:pflanztisch"
+          ],
+          "text": "Der Brief an das Ordnungsamt ist ein starkes Motiv. Hannes hat gelbe Finger, die sich nie ganz abwaschen lassen. Was er anfasst, verrät ihn."
+        }
+      }
+    },
+    {
+      "id": "e3_3",
+      "runde": 3,
+      "nr": 3,
+      "art": "person",
+      "frage": "Mit wem sprichst du zuletzt?",
+      "optionen": [
+        {
+          "id": "e3_3_tarek",
+          "ziel": {
+            "person": "tarek"
+          },
+          "text": "Tarek zu Rüdigers Laube fragen",
+          "fakten": [
+            "f_nd_ruediger_tarek"
+          ]
+        },
+        {
+          "id": "e3_3_hilde",
+          "ziel": {
+            "person": "hilde"
+          },
+          "text": "Hilde zu Hannes’ Gläsern fragen",
+          "fakten": [
+            "f_nd_hannes_hilde"
+          ]
+        }
+      ],
+      "richtig": {
+        "gisela": "e3_3_hilde",
+        "jutta": "e3_3_hilde",
+        "ruediger": "e3_3_hilde",
+        "hannes": "e3_3_tarek"
+      },
+      "begruendung": {
+        "gisela": {
+          "kette": [
+            "fakt:f_nd_ruediger",
+            "beobachtung:b_hilde_regal",
+            "luege:luege_hannes_glaeser"
+          ],
+          "text": "Rüdigers Laube ist geklärt, Hannes’ leeres Regal ist es nicht. Hilde sitzt jeden Tag daneben und sieht, wer kommt."
+        },
+        "jutta": {
+          "kette": [
+            "fakt:f_nd_ruediger",
+            "beobachtung:b_hilde_regal",
+            "luege:luege_hannes_glaeser"
+          ],
+          "text": "Rüdigers Laube ist geklärt, Hannes’ leeres Regal ist es nicht. Hilde sitzt jeden Tag daneben und sieht, wer kommt."
+        },
+        "ruediger": {
+          "kette": [
+            "fakt:f_nd_ruediger",
+            "beobachtung:b_hilde_regal",
+            "luege:luege_hannes_glaeser"
+          ],
+          "text": "Rüdigers Laube ist geklärt, Hannes’ leeres Regal ist es nicht. Hilde sitzt jeden Tag daneben und sieht, wer kommt."
+        },
+        "hannes": {
+          "kette": [
+            "fakt:f_nd_hannes",
+            "fakt:f_seife_ruediger",
+            "beobachtung:b_tarek_vorhang"
+          ],
+          "text": "Hannes’ Gläser sind geklärt, Rüdigers Laube ist es nicht. Tarek weiß, warum Rüdiger heimlich im Waschhaus duscht."
+        }
+      }
+    }
+  ]
+}

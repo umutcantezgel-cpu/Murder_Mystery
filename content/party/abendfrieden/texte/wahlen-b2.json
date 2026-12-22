@@ -1,0 +1,67 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der Zeugen.",
+  "eintraege": [
+    {
+      "id": "gw_hilde_1",
+      "a": "Ich gestehe dem Kommissar, dass Minka keine Katze ist. Danach glaubt er mir hoffentlich auch den Rest.",
+      "b": "Ich schweige. Minka ist eine Katze, und damit Schluss."
+    },
+    {
+      "id": "gw_hilde_2",
+      "a": "Ich sage dem Kommissar, was ich am Nachmittag vor Hannes’ Garten gesehen habe. Damit bringe ich ihn in eine schwierige Lage.",
+      "b": "Hannes kocht mir jeden Tag etwas Warmes. Ich halte zu ihm und höre plötzlich sehr schlecht."
+    },
+    {
+      "id": "gw_hilde_3",
+      "a": "Ich gebe zu: Minka ist ein Waschbär. Er weiß es aber selbst nicht.",
+      "b": "Ich stricke weiter und sage nichts. Mit einundachtzig darf man das."
+    },
+    {
+      "id": "gw_tarek_1",
+      "a": "Ich gestehe dem Kommissar, dass der Blumenkasten summt. Er summt übrigens in Dur.",
+      "b": "Ich sage nichts. Bienen reden auch nicht, sie tanzen nur."
+    },
+    {
+      "id": "gw_tarek_2",
+      "a": "Ich sage dem Kommissar, was ich neben der Hängematte gesehen habe. Damit bringe ich Rüdiger in eine schwierige Lage.",
+      "b": "Rüdiger hat mir die ersten Kästen gebaut. Ich halte zu ihm und schaue zu den Bienen."
+    },
+    {
+      "id": "gw_tarek_3",
+      "a": "Ich gebe zu: Es sind vier Völker. Das vierte konnte ich einfach nicht wegschicken.",
+      "b": "Ich schweige und setze den Imkerhut auf. Dahinter sieht man mein Gesicht nicht."
+    },
+    {
+      "id": "gw_walter_1",
+      "a": "Ich gestehe dem Kommissar die Sache mit meiner Hecke. Sie ist sehr pflegeleicht.",
+      "b": "Ich schweige. Die Hecke schweigt auch, und sie kann es besser."
+    },
+    {
+      "id": "gw_walter_2",
+      "a": "Ich sage dem Kommissar, was ich nachts mit dem Fahrradanhänger hole. Damit breche ich mein Wort an Gisela.",
+      "b": "Ich habe Gisela mein Wort gegeben. Ein Briefträger verliert nichts, auch kein Wort."
+    },
+    {
+      "id": "gw_walter_3",
+      "a": "Ich gebe zu: Meine Hecke ist aus Plastik. Den Preis gebe ich zurück, den Staubwedel nicht.",
+      "b": "Ich wechsle das Thema. Das Wetter ist ja auch wirklich schlimm."
+    },
+    {
+      "id": "gw_swantje_1",
+      "a": "Ich gestehe dem Kommissar, dass ich mehr schreibe als Protokolle. Dann muss er mir zuhören.",
+      "b": "Ich schweige. Wer alles aufschreibt, sagt besser nichts."
+    },
+    {
+      "id": "gw_swantje_2",
+      "a": "Ich sage dem Kommissar, was ich in der Ruheprobe hinter mir gehört habe. Damit bringe ich Jutta in eine schwierige Lage.",
+      "b": "Jutta hat mir den Garten besorgt. Ich halte zu ihr und lasse eine Zeile im Protokoll frei."
+    },
+    {
+      "id": "gw_swantje_3",
+      "a": "Ich gebe zu: Die „Blattlaus“ bin ich. Die nächste Ausgabe wird sehr lang.",
+      "b": "Ich stecke den Kugelschreiber ins Haar und schweige. Das versteht jeder."
+    }
+  ]
+}

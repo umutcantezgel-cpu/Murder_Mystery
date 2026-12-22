@@ -1,0 +1,75 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Auflösung: aufloesung.gruppe.N und aufloesung.<rolle> bzw. aufloesung.<kernrolle>.<taeter|unschuldig>; bei eigenem Pfadverhalten aufloesung.<kernrolle>.unschuldig.<pfad>.",
+  "eintraege": [
+    {
+      "id": "aufloesung.gruppe.0",
+      "text": "Ihr habt in keiner der drei Runden zusammengehalten. Zwischen euren Gärten stehen sehr hohe Hecken. Aber jede Hecke hat irgendwo eine Lücke."
+    },
+    {
+      "id": "aufloesung.gruppe.1",
+      "text": "Einmal habt ihr in den drei Runden zusammengehalten. Das ist ein Anfang. Auch ein Birnbaum fängt klein an."
+    },
+    {
+      "id": "aufloesung.gruppe.2",
+      "text": "Zweimal habt ihr in den drei Runden zusammengehalten. Bei euch würde man sich trauen, eine Tasse Zucker zu leihen."
+    },
+    {
+      "id": "aufloesung.gruppe.3",
+      "text": "Dreimal habt ihr in den drei Runden zusammengehalten. So eine Nachbarschaft wünscht sich jeder Verein, sogar ohne Gartenordnung."
+    },
+    {
+      "id": "aufloesung.gisela.taeter",
+      "text": "Gisela hat Halm getötet. Sie glaubte, am Montag werde Alfreds Birnbaum gefällt. In der Ruheprobe legte sie das Strickzeug weg und ging über die leere Festwiese. Acht Minuten lang schwiegen die Nadeln."
+    },
+    {
+      "id": "aufloesung.gisela.unschuldig",
+      "text": "Gisela hat Halm nicht getötet. Ihre Siegerrosen kommen aus dem Gartencenter, und davor hatte sie mehr Angst als vor jedem Verdacht. In der Ruheprobe saß sie auf ihrer Bank und strickte einen halben Schal."
+    },
+    {
+      "id": "aufloesung.jutta.taeter",
+      "text": "Jutta hat Halm getötet. Zwölfmal hat er ihr den Vorsitz versprochen, und heute fand sie den Wahlzettel für morgen. In der Ruheprobe rollte sie zwei Münzrollen. Den Rest der Zeit war sie nicht am Tisch."
+    },
+    {
+      "id": "aufloesung.jutta.unschuldig",
+      "text": "Jutta hat Halm nicht getötet. Unter ihrer Plane ist ein Schwimmbecken, und das mitten im Gießverbot. In der Ruheprobe saß sie am Zähltisch und rollte zwölf Münzrollen. Die Kasse stimmt übrigens auf den Cent."
+    },
+    {
+      "id": "aufloesung.ruediger.taeter",
+      "text": "Rüdiger hat Halm getötet. Er glaubte, Halm habe mit dem Teich auch Heinz begraben, den Karpfen. In der Ruheprobe stand er aus der Hängematte auf. An einer Tomatenschnur blieb eine Angelfliege hängen."
+    },
+    {
+      "id": "aufloesung.ruediger.unschuldig",
+      "text": "Rüdiger hat Halm nicht getötet. Er wohnt seit zwei Jahren in seiner Laube, weil er sonst nirgends wohnt. In der Ruheprobe schlief er in der Hängematte und träumte von einem Karpfen."
+    },
+    {
+      "id": "aufloesung.ruediger.unschuldig.hannes",
+      "text": "Rüdiger hat Halm nicht getötet. Seine Hängematte war leer, weil er heimlich im Waschhaus geduscht hat. Zu Hause hat er keine Dusche, denn sein Zuhause ist eine Laube. Die Kernseife hat ihn verraten, und sie hat ihn auch gerettet."
+    },
+    {
+      "id": "aufloesung.hannes.taeter",
+      "text": "Hannes hat Halm getötet. Er glaubte, Halm habe seinen Imbiss beim Ordnungsamt angeschwärzt. In der Ruheprobe wollte er angeblich nur Thymian holen. Zum ersten Mal in seinem Leben ist ihm eine Suppe angebrannt."
+    },
+    {
+      "id": "aufloesung.hannes.unschuldig",
+      "text": "Hannes hat Halm nicht getötet. Er verkauft seine Einmachgläser an Leute aus der Stadt, und das ist im Verein verboten. In der Ruheprobe stand er am Topf und rührte. Die Suppe war hervorragend."
+    },
+    {
+      "id": "aufloesung.hilde",
+      "text": "Hilde füttert jeden Abend einen Waschbären und nennt ihn Minka. Der Waschbär hält Hilde vermutlich auch für einen Waschbären. Über Hannes schwieg sie, weil er ihr jeden Tag etwas Warmes kocht."
+    },
+    {
+      "id": "aufloesung.tarek",
+      "text": "Tarek hat vier Bienenvölker, und erlaubt sind nur drei. Das vierte wohnt in einem Blumenkasten und ist das fleißigste. Er wusste, ob Rüdiger in der Hängematte lag, und wollte seinen Freund nicht verraten."
+    },
+    {
+      "id": "aufloesung.walter",
+      "text": "Walters preisgekrönte Hecke ist aus Plastik. Er staubt sie jeden Samstag ab. Über Giselas Rosen schwieg er, weil er ihr sein Wort gegeben hatte. Ein Briefträger liefert, was er verspricht."
+    },
+    {
+      "id": "aufloesung.swantje",
+      "text": "Swantje schreibt die „Blattlaus“, jede Ausgabe, jede Zeile. Der halbe Verein schimpft darüber, und alle lesen sie. Die nächste Ausgabe hat nur eine Seite. Darauf steht, was Halm wirklich in sein Heft geschrieben hat."
+    }
+  ]
+}
