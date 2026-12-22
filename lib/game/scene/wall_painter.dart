@@ -20,7 +20,14 @@ enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, net
 
 /// Bauweise der Wand zum Raum [r] unter der Kulisse [kulisse].
 WandStil wandStil(RoomDef? r, String kulisse) {
-  if (r == null) return kulisse == 'keller' ? WandStil.stein : WandStil.tapete;
+  if (r == null) {
+    return switch (kulisse) {
+      'keller' => WandStil.stein,
+      'gleis' => WandStil.metall,
+      'wueste' => WandStil.zeltAussen,
+      _ => WandStil.mauer,
+    };
+  }
   if (r.outdoor) return kulisse == 'wueste' ? WandStil.zeltAussen : WandStil.mauer;
   if (r.floor == 'metal') return WandStil.metall;
   if (_glashaus.hasMatch(r.id)) return WandStil.glas;

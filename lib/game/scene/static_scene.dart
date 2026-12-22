@@ -193,8 +193,10 @@ class StaticScene {
             tall: tall,
             window: map.charAt(x, y) == TileChar.window,
             // Seiten zu absenkbaren Nachbarn mitzeichnen (sonst Loch im Cutaway).
-            south: !_isWall(x, y + 1) || (tall && cuttable(x, y + 1)),
-            east: !_isWall(x + 1, y) || (tall && cuttable(x + 1, y)),
+            // Am Ende des Hauses steht die hohe Wand neben einer niedrigen:
+            // auch dort sieht man ihre Seite.
+            south: !_isWall(x, y + 1) || (tall && (cuttable(x, y + 1) || !tallAt(x, y + 1))),
+            east: !_isWall(x + 1, y) || (tall && (cuttable(x + 1, y) || !tallAt(x + 1, y))),
             southFloor: _floorLike(x, y + 1),
             eastFloor: _floorLike(x + 1, y),
             southKante: !_isWall(x, y + 1),
@@ -408,7 +410,8 @@ class StaticScene {
     if (_istHecke(x, y)) return WandStil.hecke;
     final s = _stil(x + dx, y + dy);
     final frei = s == WandStil.mauer || map.roomAt(x + dx, y + dy) == null;
-    return frei && _stil(x - dx, y - dy) == WandStil.glas ? WandStil.glas : s;
+    bool haus(int ax, int ay) => map.roomAt(ax, ay) != null && _stil(ax, ay) == WandStil.glas;
+    return frei && (haus(x - 1, y) || haus(x + 1, y) || haus(x, y - 1) || haus(x, y + 1)) ? WandStil.glas : s;
   }
 
   bool _istHecke(int x, int y) {

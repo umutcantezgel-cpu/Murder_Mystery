@@ -59,6 +59,7 @@ const gestaltHoehen = <String, double>{
   'vitrine': 1.36,
   'waeschekorb': 0.5,
   'brunnen_geleucht': 1.5,
+  'ziehbrunnen': 1.5,
   'getraenkekisten': 0.72,
   // Fernsehstudio
   'kamera': 1.2,
@@ -204,6 +205,7 @@ const _regeln = <_Regel>[
   (muster: 'wäschekorb', gestalt: 'waeschekorb', arten: null),
   (muster: 'truhe', gestalt: 'party_truhe', arten: {'crate'}),
   (muster: 'brunnen', gestalt: 'brunnen_geleucht', arten: {'lamp'}),
+  (muster: 'alter brunnen|ziehbrunnen|schöpfbrunnen', gestalt: 'ziehbrunnen', arten: {'party_brunnen'}),
   (muster: 'getränkekiste', gestalt: 'getraenkekisten', arten: null),
   (muster: 'regal rechts', gestalt: 'vorratsregal', arten: {'bookshelf'}),
   // Fernsehstudio

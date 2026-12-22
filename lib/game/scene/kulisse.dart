@@ -530,6 +530,9 @@ class _Plan {
     for (final t in tiles) {
       _muster(c, t);
     }
+    for (final t in tiles) {
+      _uebergang(c, t);
+    }
     _kontaktschatten(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
@@ -752,6 +755,39 @@ class _Plan {
             ..moveTo(t.x.toDouble(), y)
             ..quadraticBezierTo(t.x + 0.5, y - 0.12, t.x + 1.0, y), welle);
         }
+    }
+  }
+
+  static const _weich = {'schnee', 'rasen', 'sand', 'wuestensand'};
+
+  /// Wo Schnee, Gras oder Sand an Fels und Wege stößt, greift das Weiche in
+  /// unregelmäßigen Zungen über: keine Kante wie mit dem Lineal.
+  void _uebergang(Canvas c, Pt t) {
+    final hier = boden[t]!;
+    if (_weich.contains(hier)) return;
+    for (final (dx, dy) in const [(0, -1), (1, 0), (0, 1), (-1, 0)]) {
+      final stil = boden[Pt(t.x + dx, t.y + dy)];
+      if (stil == null || !_weich.contains(stil)) continue;
+      final rng = Rng((t.x * 92821) ^ (t.y * 68917) ^ (dx * 3 + dy + 7) * 5179);
+      final (a, b) = _farben(stil);
+      for (var i = 0; i < 7; i++) {
+        final s = (i + rng.nextDouble()) / 7, tief = 0.05 + rng.nextDouble() * rng.nextDouble() * 0.34;
+        final quer = 0.1 + rng.nextDouble() * 0.14;
+        final m = dx == 0 ? Offset(t.x + s, dy < 0 ? t.y.toDouble() : t.y + 1.0) : Offset(dx < 0 ? t.x.toDouble() : t.x + 1.0, t.y + s);
+        final f = mix(a, b, 0.1 + 0.6 * _rauschen(m.dx, m.dy));
+        final zunge = Rect.fromCenter(center: m, width: (dx == 0 ? quer : tief) * 2, height: (dx == 0 ? tief : quer) * 2);
+        c.drawOval(zunge, Paint()..color = f);
+        if (stil == 'rasen') {
+          final halm = Paint()
+            ..color = shade(f, 0.12)
+            ..strokeWidth = 0.022
+            ..strokeCap = StrokeCap.round;
+          final o = m + Offset(-dx * tief * 0.8, -dy * tief * 0.8);
+          for (var k = 0; k < 3; k++) {
+            c.drawLine(o, o + Offset(-0.05 + k * 0.03 - 0.03, -0.09), halm);
+          }
+        }
+      }
     }
   }
 

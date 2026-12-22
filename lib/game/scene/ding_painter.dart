@@ -84,6 +84,8 @@ class DingPainter {
         blechtonne(pen, farbe ?? const [Color(0xFF3F6B7C), Color(0xFF8A4A3A), Color(0xFF6B7274)][rng.nextInt(3)]);
       case 'brunnen_geleucht':
         _ziehbrunnen(pen);
+      case 'ziehbrunnen':
+        _ziehbrunnen(pen, laterne: false);
       case 'sortierpult':
         _sortierpult(pen, rng);
       case 'schrankkoffer':
@@ -829,7 +831,7 @@ class DingPainter {
   }
 
   /// Ziehbrunnen im Burghof: Steinring, Winde, Dach, daran die Laterne.
-  void _ziehbrunnen(IsoPen pen) {
+  void _ziehbrunnen(IsoPen pen, {bool laterne = true}) {
     const stein = Color(0xFF8A857C), holz = Color(0xFF6A4A2E);
     pen.oval(0.5, 0.5, 0, 0.5, pen.fill(withAlpha(_black, 0.3)));
     pen.cylinder(0.5, 0.5, 0.42, 0, 0.42, stein);
@@ -857,10 +859,12 @@ class DingPainter {
     pen.box(0.83, 0.47, 0.9, 0.54, 0.4, 1.24, holz);
     pen.c.drawLine(pen.p(0.92, 0.5, 0.86), pen.p(0.92, 0.5, 0.72), pen.stroke(_dunkel, 1.8));
     // Laterne am vorderen Pfosten
-    final l = pen.p(0.5, 0.62, 1.06);
-    pen.c.drawCircle(l, 11, Paint()..shader = Gradient.radial(l, 11, const [Color(0x88FFE2A8), Color(0x00FFE2A8)]));
-    pen.cylinder(0.5, 0.62, 0.05, 0.98, 1.12, const Color(0xFFFFEBC0), top: _dunkel);
-    pen.cylinder(0.5, 0.62, 0.065, 1.12, 1.17, _dunkel, rTop: 0.02);
+    if (laterne) {
+      final l = pen.p(0.5, 0.62, 1.06);
+      pen.c.drawCircle(l, 11, Paint()..shader = Gradient.radial(l, 11, const [Color(0x88FFE2A8), Color(0x00FFE2A8)]));
+      pen.cylinder(0.5, 0.62, 0.05, 0.98, 1.12, const Color(0xFFFFEBC0), top: _dunkel);
+      pen.cylinder(0.5, 0.62, 0.065, 1.12, 1.17, _dunkel, rTop: 0.02);
+    }
     // Satteldach mit Schindeln
     final hinten = [pen.p(0.02, 0.5, 1.5), pen.p(0.98, 0.5, 1.5), pen.p(0.98, 0.14, 1.2), pen.p(0.02, 0.14, 1.2)];
     final vorn = [pen.p(0.02, 0.5, 1.5), pen.p(0.98, 0.5, 1.5), pen.p(0.98, 0.86, 1.2), pen.p(0.02, 0.86, 1.2)];
