@@ -1,0 +1,161 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 5 bis 8.",
+  "eintraege": [
+    {
+      "rolle": "marlies",
+      "wer": "Du bist Marlies Engel, die Ansagerin. Du trägst ein himmelblaues Kostüm mit weißem Kragen und eine Perlenkette. Deine Stimme klingt wie ein frisch gebügeltes Tischtuch. Du lächelst genau drei Sekunden, dann kommt der nächste Satz.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_marlies_maske"
+        },
+        {
+          "ref": "beobachtung:b_marlies_buegel"
+        },
+        {
+          "ref": "beobachtung:b_marlies_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_marlies_dunkel_ruhig"
+        },
+        {
+          "ref": "beobachtung:b_marlies_dunkel_allein"
+        },
+        {
+          "ref": "beobachtung:b_marlies_telefon"
+        },
+        {
+          "ref": "beobachtung:b_marlies_kisten"
+        },
+        {
+          "ref": "nebendelikt:nd_zettel"
+        },
+        {
+          "ref": "luege:luege_marlies_auswendig"
+        },
+        {
+          "text": "Du schweigst, weil Thea dir die Hand gehalten hat, als du es am nötigsten brauchtest."
+        }
+      ],
+      "ziel": "Das Land soll weiter glauben, dass du jede Ansage auswendig kannst.",
+      "besetzung": "Jede Person kann Marlies spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "enzo",
+      "wer": "Du bist Enzo Rinaldi, Beleuchter aus Verona. Du trägst einen arbeitsblauen Overall, ein Halstuch und dicke Lederhandschuhe am Gürtel. Du summst bei der Arbeit und lässt mit drei Schaltern die Sonne aufgehen. Deutsch hast du aus Filmtiteln gelernt.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_enzo_kamera"
+        },
+        {
+          "ref": "beobachtung:b_enzo_koffer"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_enzo_dunkel_frueh"
+        },
+        {
+          "ref": "beobachtung:b_enzo_dunkel_spaet"
+        },
+        {
+          "ref": "beobachtung:b_enzo_dunkel_staub"
+        },
+        {
+          "ref": "beobachtung:b_enzo_hochzeit"
+        },
+        {
+          "ref": "nebendelikt:nd_sonntag"
+        },
+        {
+          "ref": "luege:luege_enzo_sonntag"
+        },
+        {
+          "text": "Du schweigst, weil Bruno dein Freund ist. Und weil ihr am Sonntag schon wieder eine Hochzeit habt."
+        }
+      ],
+      "ziel": "Niemand soll merken, dass am Sonntag Scheinwerfer fehlen.",
+      "besetzung": "Jede Person kann Enzo spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "poldi",
+      "wer": "Du bist Poldi Navratil, Geräuschemacher aus Wien. Du trägst eine tannengrüne Strickweste, eine Fliege und zwei verschiedene Schuhe, einen für den Herrn und einen für die Dame. Wind, Regen, Pferde: Du hast alles in deinen Kisten. Nur die Stille musst du noch üben.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_poldi_platz"
+        },
+        {
+          "ref": "beobachtung:b_poldi_schachtel"
+        },
+        {
+          "ref": "beobachtung:b_poldi_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_poldi_dunkel_frueh"
+        },
+        {
+          "ref": "beobachtung:b_poldi_dunkel_spaet"
+        },
+        {
+          "ref": "beobachtung:b_poldi_band"
+        },
+        {
+          "ref": "nebendelikt:nd_teller"
+        },
+        {
+          "ref": "luege:luege_poldi_teller"
+        },
+        {
+          "text": "Du schweigst, weil du Vera dein Wort gegeben hast."
+        }
+      ],
+      "ziel": "Veras Geheimnis soll ein Geheimnis bleiben.",
+      "besetzung": "Jede Person kann Poldi spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "hedda",
+      "wer": "Du bist Hedda Seidel, Tonmeisterin und die erste Frau am Mischpult dieses Hauses. Du trägst einen senfgelben Rollkragenpullover, und die Kopfhörer hängen immer um deinen Hals. Du hörst, wer lügt. Meistens sagst du es nicht.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_hedda_zaehlen"
+        },
+        {
+          "ref": "beobachtung:b_hedda_schritte"
+        },
+        {
+          "ref": "beobachtung:b_hedda_regiebuch"
+        },
+        {
+          "ref": "beobachtung:b_hedda_ersatz"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_hedda_dunkel_frueh"
+        },
+        {
+          "ref": "beobachtung:b_hedda_dunkel_spaet"
+        },
+        {
+          "ref": "beobachtung:b_hedda_anruf"
+        },
+        {
+          "ref": "nebendelikt:nd_mikrofon"
+        },
+        {
+          "ref": "luege:luege_hedda_mikrofon"
+        },
+        {
+          "text": "Du schweigst, weil du sonst erklären müsstest, warum du das alles gehört hast."
+        }
+      ],
+      "ziel": "Niemand soll erfahren, dass du in den Pausen mithörst.",
+      "besetzung": "Jede Person kann Hedda spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

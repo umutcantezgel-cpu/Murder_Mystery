@@ -205,7 +205,7 @@ void main() {
   // unverändert). Ihr Lauf zeigt nur, dass die Mechanik dort ebenso pfadgleich
   // und reine Darstellung wäre.
   group('Andere Akten (nicht freigeschaltet)', () {
-    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
       test('$fall: jede Klasse in allen Pfaden gleich, Sache wie ohne Klasse', () {
         final pfade = klassenDaten(fall).kanon.pfade;
         final wahl = _festeWahl(letzte: false, fall: fall);
@@ -231,7 +231,7 @@ void main() {
       expect(KlasseWirkung.fuer(s, 'forensic'), isNotNull, reason: 'der Schlosskeller hat Klassen');
       expect(KlasseWirkung.fuer(s, 'unbekannt'), isNull);
       expect(KlasseWirkung.fuer(s, null), isNull);
-      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
         final andere = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first);
         expect(andere.daten.hat('klassen'), isFalse, reason: akte);
         expect(KlasseWirkung.fuer(andere, 'forensic'), isNull, reason: akte);

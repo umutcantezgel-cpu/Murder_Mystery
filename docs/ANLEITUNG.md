@@ -15,14 +15,14 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 6. [Der Ablauf eines Abends](#6-der-ablauf-eines-abends)
 7. [Enden und Belohnung](#7-enden-und-belohnung)
 8. [Karten, Deck und Erkunden](#8-karten-deck-und-erkunden)
-9. [Die fünf Akten](#9-die-fünf-akten)
+9. [Die sechs Akten](#9-die-sechs-akten)
 10. [Wenn etwas hakt](#10-wenn-etwas-hakt)
 
 ---
 
 ## 1. Was Mordakte ist
 
-Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus fünf Akten**.
+Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus sechs Akten**.
 Jede Akte ist ein eigener Fall mit eigenen Figuren. Alle Akten laufen nach **denselben Regeln**.
 
 - Eine Person ermittelt als Detektiv. Alle anderen spielen Gäste mit Rollen und Geheimnissen.
@@ -94,7 +94,7 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
 
 - **Neuer Abend**: Der Assistent führt dich zu einem Abend (Abschnitt 4).
 - **Beitreten**: Du trittst mit einem Raumcode dem Abend eines anderen Geräts bei (Abschnitt 5.3).
-- **Kampagne**: Die fünf Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
+- **Kampagne**: Die sechs Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
 - **PDFs zum Ausdrucken**: Der Knopf steht ganz oben, gleich unter dem Schriftzug **MORDAKTE** und vor deinem
   Dienstausweis, also ohne Rollen im ersten Bildschirm. Er öffnet die **Druckmappe** des Schlosskellers mit dem
   Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe jeder Akte mit
@@ -648,7 +648,7 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 
 ---
 
-## 9. Die fünf Akten
+## 9. Die sechs Akten
 
 | Akte | Ton | Rollen | Täter |
 | --- | --- | --- | --- |
@@ -657,12 +657,14 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 | **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | vier Pfade |
 | **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | vier Pfade |
 | **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | vier Pfade |
+| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | vier Pfade |
 
 - Im Schlosskeller ermittelt der **Detektiv** oder die **Detektivin**; den Namen trägst du in der Einrichtung ein.
   Im Gewölbe heißt die ermittelnde Person weiter **Geburtstagskind**. In den Noir-Akten ermittelt der
-  **Inspektor** oder die **Inspektorin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
+  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961 der **Kommissar** oder die **Kommissarin**. So heißt auch
+  der Platz in Lobby, Tisch und „Wer macht was?“.
 - Bei der Rollenzahl zählen die Rollen ohne den Detektiv. Alle weiteren Figuren der Akte spielt das Spiel als Gäste ohne Spieler.
-- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die drei anderen je 6).
+- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die vier anderen je 6).
 - Den Schlosskeller gibt es auch als **Druckspiel** auf Papier, das **Kammerspiel** für 6 bis 20 Personen mit festem
   Fall: **PDFs zum Ausdrucken** ganz oben in der Detektei, unter seiner Mappe oder auf der Seite der Akte öffnet die
   **Druckmappe** (Abschnitt 3, dort auch Herunterladen und Teilen je Gerät; siehe

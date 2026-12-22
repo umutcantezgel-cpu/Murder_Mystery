@@ -1,0 +1,69 @@
+{
+  "settingId": "sendeschluss",
+  "schauplatz": "Das Fernsehhaus Tannenhöhe im Januar 1961, ein nüchterner Neubau auf einem Hügel vor der Stadt. Gespielt wird im Studio, in den Zimmern dahinter und im vereisten Innenhof.",
+  "anlass": "Ein Todesfall vor laufender Kamera. Der Autor Leopold Quast sollte die Leiche nur spielen. Nach der Dunkelminute ist er wirklich tot.",
+  "datum": "Mittwoch, 25. Januar 1961; draußen Eisregen und spiegelglatte Straßen",
+  "essen": "In der Kantine gibt es Schnittchen für die Feier nach der letzten Folge: Käse, Ei und Gurke, dazu eine Schüssel Kartoffelsalat.",
+  "getraenke": [
+    "Filterkaffee",
+    "Hagebuttentee",
+    "Orangenlimonade",
+    "Traubensaft",
+    "Wasser"
+  ],
+  "empfang": "Das Telefon geht, aber es hilft nicht. Die Polizei kommt auf der glatten Straße erst am Morgen herauf. Auf allen Bildschirmen im Land steht: „Bitte warten“.",
+  "atmosphaere": [
+    "Die Scheinwerfer knacken, während sie abkühlen.",
+    "Auf dem Bildschirm steht seit Stunden dieselbe Tafel: „Bitte warten“.",
+    "Eisregen prasselt an die Fenster wie Beifall, der nicht aufhören will."
+  ],
+  "brandschutz": "Im Kulissenkamin leuchtet nur eine Glühbirne hinter rotem Papier. Offenes Feuer ist im Studio verboten, und Enzo zählt jeden Abend die Scheinwerfer.",
+  "lacher": [
+    {
+      "id": "lacher_kies",
+      "zeit": "19:05",
+      "wer": "poldi",
+      "ort": "am_geraeuschetisch",
+      "was": "Poldi probt Schritte in seiner Kieskiste. Eine Maus springt heraus, und Poldi macht vor Schreck das Geräusch einer Tür.",
+      "traegt": "Stimmung: Poldi antwortet auf alles mit einem Geräusch."
+    },
+    {
+      "id": "lacher_rotstift",
+      "zeit": "19:30",
+      "wer": "voss",
+      "ort": "am_regiepult",
+      "was": "Voss sucht seinen Rotstift. Er steckt hinter seinem Ohr, und ein zweiter klemmt schon zwischen seinen Zähnen.",
+      "traegt": "Falsche Fährte: Rotstifte liegen im ganzen Haus herum."
+    },
+    {
+      "id": "lacher_ansage",
+      "zeit": "20:10",
+      "wer": "marlies",
+      "ort": "studio_mitte",
+      "was": "Marlies probt die Ansage und begrüßt aus Versehen den Besen neben der Kamera. Der Besen bekommt den wärmsten Applaus des Abends.",
+      "traegt": "Stimmung: Marlies ist vor jeder Ansage nervös und gibt es nie zu."
+    }
+  ],
+  "ton": "Fernsehkrimi im Fernsehkrimi: Schwarz-Weiß-Bilder, kalter Kaffee, trockener Witz. Spannung statt Gewalt. Quast ist tot, aber die Tat bleibt im Dunkeln.",
+  "darstellung": {
+    "palette": {
+      "background": "#0a0c10",
+      "floor": "#4a4d52",
+      "floorAlt": "#3d4045",
+      "wall": "#262a33",
+      "wallTop": "#3d4452",
+      "trim": "#8f9aa8",
+      "accent": "#e0574a",
+      "light": "#fff0cf",
+      "danger": "#c0322b",
+      "text": "#eef0f2",
+      "fog": "#161a21"
+    },
+    "wetter": "rain",
+    "blitze": false,
+    "tagLicht": 0.8,
+    "nachtLicht": 0.07,
+    "ratsraum": "studio",
+    "vorlage": "content/scenarios/ravensmoor.json"
+  }
+}

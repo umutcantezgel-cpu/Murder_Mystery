@@ -1,6 +1,6 @@
 # Mordakte
 
-Ein kooperativer Krimi-Abend im gemalten, isometrischen Look (Flutter und Flame). **Ein Spiel, fünf Akten,
+Ein kooperativer Krimi-Abend im gemalten, isometrischen Look (Flutter und Flame). **Ein Spiel, sechs Akten,
 ein Regelwerk.** Eine Person ermittelt, alle anderen spielen Gäste mit Geheimnissen. Du spielst solo mit Bots,
 reihum an einem Gerät oder online, jeder am eigenen Handy. Jeder Fall ist lösbar. Der Würfel ändert nie einen
 Fakt oder die Punkte.
@@ -63,7 +63,7 @@ Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbrief
 
 ### 2. Starten
 
-Die App startet in der **Detektei**: **Neuer Abend**, **Beitreten**, die Kampagne aus fünf Akten, die
+Die App startet in der **Detektei**: **Neuer Abend**, **Beitreten**, die Kampagne aus sechs Akten, die
 **Sammlung** und dein **Profil**. Der Assistent für einen neuen Abend hat vier Schritte: Akte, Spielweise,
 Einstellungen, Start.
 
@@ -108,7 +108,7 @@ Aussehen). Sie ändern nie Fakten, Punkte oder Ende. Du bekommst sie am Abendend
 Täterkarte bei richtiger Anklage, legendäre Karte beim Meister-Ende, solo und reihum eine Karte einer Figur vom
 Tisch) und bei Funden beim Erkunden.
 
-## Die fünf Akten
+## Die sechs Akten
 
 | Akte | Ton | Rollen | Besonderes |
 | --- | --- | --- | --- |
@@ -117,10 +117,11 @@ Tisch) und bei Funden beim Erkunden.
 | **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | – |
 | **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | – |
 | **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | – |
+| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | – |
 
 Einstimmung, Erzählerakte und „Dein Moment“ gibt es nur im Schlosskeller (Fähigkeiten `einstimmung`,
-`erzaehlerakte`, `einfluss` in `content/party/akten.json`). Die anderen vier Akten laufen bitgleich wie vorher; das
-prüft `einfluss_gating_test` gegen einen Schnappschuss von vor dem Finale. Die Reihenfolge steht in
+`erzaehlerakte`, `einfluss` in `content/party/akten.json`). Gewölbe, Ravensmoor, Nachtexpress und Blue Palm laufen
+bitgleich wie vorher; das prüft `einfluss_gating_test` gegen einen Schnappschuss von vor dem Finale. Die Reihenfolge steht in
 `content/party/akten.json`. Die Druckfassung des Schlosskellers, das Kammerspiel (Fähigkeit `druckspiel`), beschreibt
 [docs/partykrimi/ANLEITUNG.md](docs/partykrimi/ANLEITUNG.md). Ihr Inhalt liegt mit eigenem Schema unter
 `content/kammerspiel/schlosskeller/` (`SCHEMA.md`); nur der Druck liest ihn. Per Befehl im Ordner

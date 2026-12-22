@@ -1,0 +1,906 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Die neun Entscheidungen des Kommissars (E-024). Eine Option deckt Fakten auf; ein Fakt erscheint in einem Pfad nur, wenn seine Quelle dort entsteht (Beobachtung mit pfade, Spur mit entstehtWenn). Sonst zeigt die Option die harmlose Fassung der Spur. Die Restverdächtigen folgen allein aus den Regeln und den aufgedeckten Fakten; Bonus-Hinweise zählen nicht (W-1).",
+  "regeln": [
+    {
+      "id": "R-ENTLASTET",
+      "wenn": [
+        "alibi",
+        "nebendelikt"
+      ],
+      "folge": "entlastet",
+      "text": "Wer in der Dunkelminute nachweislich auf seinem Platz war und zusätzlich eine bewiesene Heimlichtuerei hat, scheidet aus. Beides muss zusammenkommen. Die Dunkelminute ist die Minute ab neun Uhr abends, in der im Studio alle Scheinwerfer aus waren."
+    },
+    {
+      "id": "R-UEBERFUEHRT",
+      "wenn": [
+        "schluesselbeweis",
+        "fundort"
+      ],
+      "folge": "ueberfuehrt",
+      "text": "Ein Schlüsselbeweis überführt eine Person, wenn man auch das letzte Blatt an ihrem Versteck findet. Alle anderen scheiden aus."
+    }
+  ],
+  "fakten": [
+    {
+      "id": "f_alibi_bruno",
+      "typ": "alibi",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "beobachtung": "b_enzo_dunkel_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_bruno",
+      "typ": "spaetankunft",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "beobachtung": "b_enzo_dunkel_spaet"
+      }
+    },
+    {
+      "id": "f_staub_bruno",
+      "typ": "spaetankunft",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "beobachtung": "b_enzo_dunkel_staub"
+      }
+    },
+    {
+      "id": "f_alibi_vera",
+      "typ": "alibi",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "beobachtung": "b_poldi_dunkel_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_vera",
+      "typ": "spaetankunft",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "beobachtung": "b_poldi_dunkel_spaet"
+      }
+    },
+    {
+      "id": "f_alibi_voss",
+      "typ": "alibi",
+      "personen": [
+        "voss"
+      ],
+      "quelle": {
+        "beobachtung": "b_hedda_dunkel_frueh"
+      }
+    },
+    {
+      "id": "f_spaet_voss",
+      "typ": "spaetankunft",
+      "personen": [
+        "voss"
+      ],
+      "quelle": {
+        "beobachtung": "b_hedda_dunkel_spaet"
+      }
+    },
+    {
+      "id": "f_telefon",
+      "typ": "ausgangslage",
+      "personen": [],
+      "quelle": {
+        "beobachtung": "b_marlies_telefon"
+      }
+    },
+    {
+      "id": "f_puderdose",
+      "typ": "motiv",
+      "personen": [
+        "thea"
+      ],
+      "quelle": {
+        "spur": "spur_puderdose"
+      }
+    },
+    {
+      "id": "f_textheft",
+      "typ": "motiv",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "spur": "spur_textheft"
+      }
+    },
+    {
+      "id": "f_nd_bruno",
+      "typ": "nebendelikt",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "spur": "spur_koffer_hochzeit"
+      }
+    },
+    {
+      "id": "f_z_bruno",
+      "typ": "zusatzindiz",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "spur": "spur_koffer_foto"
+      }
+    },
+    {
+      "id": "f_nd_thea",
+      "typ": "nebendelikt",
+      "personen": [
+        "thea"
+      ],
+      "quelle": {
+        "spur": "spur_stange_verein"
+      }
+    },
+    {
+      "id": "f_z_thea",
+      "typ": "zusatzindiz",
+      "personen": [
+        "thea"
+      ],
+      "quelle": {
+        "spur": "spur_stange_brief"
+      }
+    },
+    {
+      "id": "f_nd_vera",
+      "typ": "nebendelikt",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "spur": "spur_band_schrei"
+      }
+    },
+    {
+      "id": "f_z_vera",
+      "typ": "zusatzindiz",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "spur": "spur_band_zettel"
+      }
+    },
+    {
+      "id": "f_nd_voss",
+      "typ": "nebendelikt",
+      "personen": [
+        "voss"
+      ],
+      "quelle": {
+        "spur": "spur_buch_quittung"
+      }
+    },
+    {
+      "id": "f_z_voss",
+      "typ": "zusatzindiz",
+      "personen": [
+        "voss"
+      ],
+      "quelle": {
+        "spur": "spur_buch_abspann"
+      }
+    },
+    {
+      "id": "f_wagen",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_wagen_eis"
+      }
+    },
+    {
+      "id": "f_oeffner",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_oeffner_griff"
+      }
+    },
+    {
+      "id": "f_fundort_vera",
+      "typ": "fundort",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "spur": "spur_tresor_blatt"
+      }
+    },
+    {
+      "id": "f_fundort_voss",
+      "typ": "fundort",
+      "personen": [
+        "voss"
+      ],
+      "quelle": {
+        "spur": "spur_ordner_blatt"
+      }
+    },
+    {
+      "id": "f_fundort_bruno",
+      "typ": "fundort",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "spur": "spur_dose_blatt"
+      }
+    },
+    {
+      "id": "f_fundort_thea",
+      "typ": "fundort",
+      "personen": [
+        "thea"
+      ],
+      "quelle": {
+        "spur": "spur_perueckenkopf_blatt"
+      }
+    },
+    {
+      "id": "f_dolch",
+      "typ": "umgebung",
+      "personen": [],
+      "quelle": {
+        "spur": "spur_sessel_dolch"
+      }
+    },
+    {
+      "id": "f_k_voss",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "voss"
+      ],
+      "quelle": {
+        "spur": "spur_sessel_voss"
+      }
+    },
+    {
+      "id": "f_k_thea",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "thea"
+      ],
+      "quelle": {
+        "spur": "spur_sessel_thea"
+      }
+    },
+    {
+      "id": "f_k_bruno",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "spur": "spur_sessel_bruno"
+      }
+    },
+    {
+      "id": "f_k_vera",
+      "typ": "schluesselbeweis",
+      "personen": [
+        "vera"
+      ],
+      "quelle": {
+        "spur": "spur_stola_siegel"
+      }
+    },
+    {
+      "id": "f_nd_bruno_enzo",
+      "typ": "nebendelikt",
+      "personen": [
+        "bruno"
+      ],
+      "quelle": {
+        "beobachtung": "b_enzo_hochzeit"
+      }
+    },
+    {
+      "id": "f_nd_thea_marlies",
+      "typ": "nebendelikt",
+      "personen": [
+        "thea"
+      ],
+      "quelle": {
+        "beobachtung": "b_marlies_kisten"
+      }
+    }
+  ],
+  "entscheidungen": [
+    {
+      "id": "e1_1",
+      "runde": 1,
+      "nr": 1,
+      "art": "person",
+      "frage": "Wer weiß, wo Bruno in der Dunkelminute war?",
+      "optionen": [
+        {
+          "id": "e1_1_marlies",
+          "ziel": {
+            "person": "marlies"
+          },
+          "text": "Marlies zu Quasts Telefonat befragen",
+          "fakten": [
+            "f_telefon"
+          ]
+        },
+        {
+          "id": "e1_1_enzo",
+          "ziel": {
+            "person": "enzo"
+          },
+          "text": "Enzo befragen",
+          "fakten": [
+            "f_alibi_bruno",
+            "f_spaet_bruno",
+            "f_staub_bruno"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e1_1_enzo",
+        "voss": "e1_1_enzo",
+        "bruno": "e1_1_enzo",
+        "thea": "e1_1_enzo"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_enzo_kamera",
+            "beobachtung:b_detektiv_dunkel"
+          ],
+          "text": "Enzo stand am Lichtpult, zwei Schritte neben Kamera 2. Er weiß, ob Bruno auf seinem Hocker saß."
+        }
+      }
+    },
+    {
+      "id": "e1_2",
+      "runde": 1,
+      "nr": 2,
+      "art": "person",
+      "frage": "Wer weiß, wo Vera in der Dunkelminute stand?",
+      "optionen": [
+        {
+          "id": "e1_2_poldi",
+          "ziel": {
+            "person": "poldi"
+          },
+          "text": "Poldi befragen",
+          "fakten": [
+            "f_alibi_vera",
+            "f_spaet_vera"
+          ]
+        },
+        {
+          "id": "e1_2_thea",
+          "ziel": {
+            "person": "thea"
+          },
+          "text": "Thea nach ihrer Puderdose fragen",
+          "fakten": [
+            "f_puderdose"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e1_2_poldi",
+        "voss": "e1_2_poldi",
+        "bruno": "e1_2_poldi",
+        "thea": "e1_2_poldi"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_poldi_platz",
+            "beobachtung:b_detektiv_dunkel"
+          ],
+          "text": "Vera hat im Dunkeln ihren festen Platz neben dem Geräuschetisch. Dort arbeitet Poldi, und er merkt, ob jemand neben ihm steht."
+        }
+      }
+    },
+    {
+      "id": "e1_3",
+      "runde": 1,
+      "nr": 3,
+      "art": "person",
+      "frage": "Wer weiß, was Voss in der Dunkelminute tat?",
+      "optionen": [
+        {
+          "id": "e1_3_vera",
+          "ziel": {
+            "person": "vera"
+          },
+          "text": "Vera nach ihrem Textheft fragen",
+          "fakten": [
+            "f_textheft"
+          ]
+        },
+        {
+          "id": "e1_3_hedda",
+          "ziel": {
+            "person": "hedda"
+          },
+          "text": "Hedda befragen",
+          "fakten": [
+            "f_alibi_voss",
+            "f_spaet_voss"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e1_3_hedda",
+        "voss": "e1_3_hedda",
+        "bruno": "e1_3_hedda",
+        "thea": "e1_3_hedda"
+      },
+      "begruendung": {
+        "alle": {
+          "kette": [
+            "beobachtung:b_hedda_zaehlen",
+            "beobachtung:b_detektiv_dunkel"
+          ],
+          "text": "Voss zählt im Dunkeln die Sekunden über die Kopfhörer. Hedda hört jede Leitung mit und weiß, ob er durchgezählt hat."
+        }
+      }
+    },
+    {
+      "id": "e2_1",
+      "runde": 2,
+      "nr": 1,
+      "art": "gegenstand",
+      "frage": "Wessen Heimlichtuerei klärst du jetzt?",
+      "optionen": [
+        {
+          "id": "e2_1_koffer",
+          "ziel": {
+            "gegenstand": "kamerakoffer"
+          },
+          "text": "Brunos Kamerakoffer untersuchen",
+          "fakten": [
+            "f_nd_bruno",
+            "f_z_bruno"
+          ]
+        },
+        {
+          "id": "e2_1_fundus",
+          "ziel": {
+            "gegenstand": "kostuemstange"
+          },
+          "text": "Die Kleiderstange im Fundus untersuchen",
+          "fakten": [
+            "f_nd_thea",
+            "f_z_thea"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e2_1_koffer",
+        "voss": "e2_1_koffer",
+        "bruno": "e2_1_koffer",
+        "thea": "e2_1_fundus"
+      },
+      "begruendung": {
+        "vera": {
+          "kette": [
+            "fakt:f_alibi_bruno",
+            "beobachtung:b_enzo_koffer",
+            "luege:luege_bruno_koffer"
+          ],
+          "text": "Bruno saß im Dunkeln an seiner Kamera. Klärst du auch noch sein Geheimnis, scheidet er aus. Sein Koffer ist seit Wochen abgeschlossen, und angeblich sind darin nur Objektive."
+        },
+        "voss": {
+          "kette": [
+            "fakt:f_alibi_bruno",
+            "beobachtung:b_enzo_koffer",
+            "luege:luege_bruno_koffer"
+          ],
+          "text": "Bruno saß im Dunkeln an seiner Kamera. Klärst du auch noch sein Geheimnis, scheidet er aus. Sein Koffer ist seit Wochen abgeschlossen, und angeblich sind darin nur Objektive."
+        },
+        "bruno": {
+          "kette": [
+            "fakt:f_spaet_bruno",
+            "beobachtung:b_enzo_koffer",
+            "luege:luege_bruno_koffer"
+          ],
+          "text": "Bruno war im Dunkeln nicht an seiner Kamera. Sein Koffer ist seit Wochen abgeschlossen, und angeblich sind darin nur Objektive."
+        },
+        "thea": {
+          "kette": [
+            "fakt:f_staub_bruno",
+            "fakt:f_alibi_vera",
+            "fakt:f_alibi_voss",
+            "beobachtung:b_marlies_buegel",
+            "karte:kostuemstange"
+          ],
+          "text": "Vera und Voss waren auf ihren Plätzen. Der Staub an Brunos Ärmel kommt aus dem Filmarchiv, nicht aus der Kulisse. Bleibt Thea, und im Fundus hängen sieben leere Bügel, über die sie nur lacht."
+        }
+      }
+    },
+    {
+      "id": "e2_2",
+      "runde": 2,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du als Nächstes?",
+      "optionen": [
+        {
+          "id": "e2_2_tonband",
+          "ziel": {
+            "gegenstand": "tonband_schrei"
+          },
+          "text": "Die Tonbandschachtel auf dem Geräuschetisch untersuchen",
+          "fakten": [
+            "f_nd_vera",
+            "f_z_vera"
+          ]
+        },
+        {
+          "id": "e2_2_wagen",
+          "ziel": {
+            "gegenstand": "uebertragungswagen"
+          },
+          "text": "Den Übertragungswagen im Innenhof untersuchen",
+          "fakten": [
+            "f_wagen"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e2_2_tonband",
+        "voss": "e2_2_tonband",
+        "bruno": "e2_2_tonband",
+        "thea": "e2_2_tonband"
+      },
+      "begruendung": {
+        "vera": {
+          "kette": [
+            "fakt:f_spaet_vera",
+            "beobachtung:b_poldi_schachtel"
+          ],
+          "text": "Vera stand im Dunkeln nicht am Geräuschetisch. Trotzdem haben alle ihren Schrei gehört. Und jeden Mittwoch fragt sie nach dieser einen Schachtel."
+        },
+        "voss": {
+          "kette": [
+            "fakt:f_alibi_vera",
+            "beobachtung:b_poldi_schachtel",
+            "luege:luege_vera_schrei"
+          ],
+          "text": "Vera stand im Dunkeln am Geräuschetisch. Doch sie redet auffällig oft über ihren Schrei und fragt jeden Mittwoch nach dieser einen Schachtel."
+        },
+        "bruno": {
+          "kette": [
+            "fakt:f_alibi_vera",
+            "beobachtung:b_poldi_schachtel",
+            "luege:luege_vera_schrei"
+          ],
+          "text": "Vera stand im Dunkeln am Geräuschetisch. Doch sie redet auffällig oft über ihren Schrei und fragt jeden Mittwoch nach dieser einen Schachtel."
+        },
+        "thea": {
+          "kette": [
+            "fakt:f_alibi_vera",
+            "beobachtung:b_poldi_schachtel",
+            "luege:luege_vera_schrei"
+          ],
+          "text": "Vera stand im Dunkeln am Geräuschetisch. Doch sie redet auffällig oft über ihren Schrei und fragt jeden Mittwoch nach dieser einen Schachtel."
+        }
+      }
+    },
+    {
+      "id": "e2_3",
+      "runde": 2,
+      "nr": 3,
+      "art": "gegenstand",
+      "frage": "Was nimmst du dir als Nächstes vor?",
+      "optionen": [
+        {
+          "id": "e2_3_oeffner",
+          "ziel": {
+            "gegenstand": "brieffoeffner"
+          },
+          "text": "Den Brieföffner untersuchen",
+          "fakten": [
+            "f_oeffner"
+          ]
+        },
+        {
+          "id": "e2_3_regiebuch",
+          "ziel": {
+            "gegenstand": "regiebuch"
+          },
+          "text": "Das Regiebuch von Voss untersuchen",
+          "fakten": [
+            "f_nd_voss",
+            "f_z_voss"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e2_3_regiebuch",
+        "voss": "e2_3_regiebuch",
+        "bruno": "e2_3_regiebuch",
+        "thea": "e2_3_regiebuch"
+      },
+      "begruendung": {
+        "voss": {
+          "kette": [
+            "fakt:f_spaet_voss",
+            "beobachtung:b_hedda_regiebuch"
+          ],
+          "text": "Voss zählte im Dunkeln nur bis zehn. Und seit heute gibt er sein Regiebuch nicht mehr aus der Hand. Den Brieföffner dagegen hatte jemand lange genug, um ihn abzuwischen."
+        },
+        "vera": {
+          "kette": [
+            "fakt:f_alibi_voss",
+            "beobachtung:b_hedda_regiebuch",
+            "luege:luege_voss_presse"
+          ],
+          "text": "Voss zählte im Dunkeln bis sechzig. Doch seit heute gibt er sein Regiebuch nicht mehr aus der Hand. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "bruno": {
+          "kette": [
+            "fakt:f_alibi_voss",
+            "beobachtung:b_hedda_regiebuch",
+            "luege:luege_voss_presse"
+          ],
+          "text": "Voss zählte im Dunkeln bis sechzig. Doch seit heute gibt er sein Regiebuch nicht mehr aus der Hand. Klärst du sein Geheimnis, scheidet er aus."
+        },
+        "thea": {
+          "kette": [
+            "fakt:f_alibi_voss",
+            "beobachtung:b_hedda_regiebuch",
+            "luege:luege_voss_presse"
+          ],
+          "text": "Voss zählte im Dunkeln bis sechzig. Doch seit heute gibt er sein Regiebuch nicht mehr aus der Hand. Klärst du sein Geheimnis, scheidet er aus."
+        }
+      }
+    },
+    {
+      "id": "e3_1",
+      "runde": 3,
+      "nr": 1,
+      "art": "ort",
+      "frage": "Wo suchst du nach dem letzten Blatt?",
+      "optionen": [
+        {
+          "id": "e3_1_kulisse",
+          "ziel": {
+            "raum": "kulisse",
+            "ort": "am_oelbild"
+          },
+          "text": "In der Kulisse am Ölbild suchen",
+          "fakten": [
+            "f_fundort_vera"
+          ]
+        },
+        {
+          "id": "e3_1_archiv",
+          "ziel": {
+            "raum": "filmarchiv",
+            "ort": "im_archiv_mitte"
+          },
+          "text": "Im Filmarchiv suchen",
+          "fakten": [
+            "f_fundort_voss",
+            "f_fundort_bruno"
+          ]
+        },
+        {
+          "id": "e3_1_maske",
+          "ziel": {
+            "raum": "maske",
+            "ort": "am_perueckenregal"
+          },
+          "text": "In der Maske bei den Perücken suchen",
+          "fakten": [
+            "f_fundort_thea"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e3_1_kulisse",
+        "voss": "e3_1_archiv",
+        "bruno": "e3_1_archiv",
+        "thea": "e3_1_maske"
+      },
+      "begruendung": {
+        "vera": {
+          "kette": [
+            "fakt:f_spaet_vera",
+            "fakt:f_z_vera",
+            "beobachtung:b_poldi_danach",
+            "karte:oelbild_tresor"
+          ],
+          "text": "Quast wollte Veras Schrei heute ohne Band. Nach dem Abbruch blieb sie in der Kulisse und ging keinen Schritt hinaus. Also ist das Blatt noch dort, wo sie saß."
+        },
+        "voss": {
+          "kette": [
+            "fakt:f_spaet_voss",
+            "fakt:f_z_voss",
+            "beobachtung:b_hedda_ersatz",
+            "karte:drehbuchordner"
+          ],
+          "text": "Quast hat den Namen Voss aus dem Abspann gestrichen. Nach dem Abbruch war Voss im Filmarchiv, angeblich für einen Ersatzfilm. Ein Blatt Papier versteckt man am besten zwischen Papier."
+        },
+        "bruno": {
+          "kette": [
+            "fakt:f_spaet_bruno",
+            "fakt:f_z_bruno",
+            "beobachtung:b_hedda_ersatz",
+            "karte:testbilddose"
+          ],
+          "text": "Quast hat dem Mörder der Serie das Gesicht von Brunos Bruder gegeben. Nach dem Abbruch war Bruno im Filmarchiv, angeblich für einen Ersatzfilm. Dort stehen hundert Dosen, die niemand öffnet."
+        },
+        "thea": {
+          "kette": [
+            "fakt:f_z_thea",
+            "beobachtung:b_marlies_danach",
+            "karte:perueckenkopf"
+          ],
+          "text": "Quast machte aus Theas Brief eine Szene. Nach dem Abbruch rückte sie in der Maske jede Perücke gerade, eine nach der anderen. Unter einer Perücke ist viel Platz."
+        }
+      }
+    },
+    {
+      "id": "e3_2",
+      "runde": 3,
+      "nr": 2,
+      "art": "gegenstand",
+      "frage": "Was untersuchst du jetzt?",
+      "optionen": [
+        {
+          "id": "e3_2_sessel",
+          "ziel": {
+            "gegenstand": "ohrensessel"
+          },
+          "text": "Den Ohrensessel untersuchen",
+          "fakten": [
+            "f_dolch",
+            "f_k_voss",
+            "f_k_thea",
+            "f_k_bruno"
+          ]
+        },
+        {
+          "id": "e3_2_stola",
+          "ziel": {
+            "gegenstand": "stola_vera"
+          },
+          "text": "Veras weiße Stola untersuchen",
+          "fakten": [
+            "f_k_vera"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e3_2_stola",
+        "voss": "e3_2_sessel",
+        "bruno": "e3_2_sessel",
+        "thea": "e3_2_sessel"
+      },
+      "begruendung": {
+        "vera": {
+          "kette": [
+            "fakt:f_spaet_vera",
+            "fakt:f_z_vera",
+            "beobachtung:b_bruno_umschlag",
+            "merkmal:vera"
+          ],
+          "text": "Vera kam mit dem Licht zurück und zog die Stola fest um sich. Der Umschlag war mit rotem Lack versiegelt, und Lack bröckelt. Lange Fransen halten alles fest."
+        },
+        "voss": {
+          "kette": [
+            "fakt:f_z_voss",
+            "merkmal:voss",
+            "karte:ohrensessel"
+          ],
+          "text": "Der gestrichene Name im Abspann ist ein starkes Motiv. Voss steckt der Rotstift immer hinter dem Ohr. Wer sich im Dunkeln über einen Sessel beugt, verliert leicht etwas."
+        },
+        "bruno": {
+          "kette": [
+            "fakt:f_spaet_bruno",
+            "fakt:f_z_bruno",
+            "merkmal:bruno",
+            "karte:ohrensessel"
+          ],
+          "text": "Bruno kam mit einem losen Ende Klebeband am Ärmel zurück. Ein Streifen fehlt also. Vielleicht klebt er dort, wo Bruno im Dunkeln war."
+        },
+        "thea": {
+          "kette": [
+            "fakt:f_z_thea",
+            "merkmal:thea",
+            "karte:ohrensessel"
+          ],
+          "text": "Der angestrichene Brief ist ein starkes Motiv. Thea trägt ihre Nadeln offen am Kragen. Wer sich im Dunkeln über einen Sessel beugt, verliert leicht eine."
+        }
+      }
+    },
+    {
+      "id": "e3_3",
+      "runde": 3,
+      "nr": 3,
+      "art": "person",
+      "frage": "Mit wem sprichst du zuletzt?",
+      "optionen": [
+        {
+          "id": "e3_3_enzo",
+          "ziel": {
+            "person": "enzo"
+          },
+          "text": "Enzo zu Brunos Koffer fragen",
+          "fakten": [
+            "f_nd_bruno_enzo"
+          ]
+        },
+        {
+          "id": "e3_3_marlies",
+          "ziel": {
+            "person": "marlies"
+          },
+          "text": "Marlies zum Fundus fragen",
+          "fakten": [
+            "f_nd_thea_marlies"
+          ]
+        }
+      ],
+      "richtig": {
+        "vera": "e3_3_marlies",
+        "voss": "e3_3_marlies",
+        "bruno": "e3_3_marlies",
+        "thea": "e3_3_enzo"
+      },
+      "begruendung": {
+        "vera": {
+          "kette": [
+            "fakt:f_nd_bruno",
+            "beobachtung:b_marlies_buegel",
+            "luege:luege_thea_fundus"
+          ],
+          "text": "Brunos Koffer ist geklärt, Theas leere Bügel sind es nicht. Marlies hat danach gefragt und weiß vielleicht, wer die Kostüme geholt hat."
+        },
+        "voss": {
+          "kette": [
+            "fakt:f_nd_bruno",
+            "beobachtung:b_marlies_buegel",
+            "luege:luege_thea_fundus"
+          ],
+          "text": "Brunos Koffer ist geklärt, Theas leere Bügel sind es nicht. Marlies hat danach gefragt und weiß vielleicht, wer die Kostüme geholt hat."
+        },
+        "bruno": {
+          "kette": [
+            "fakt:f_nd_bruno",
+            "beobachtung:b_marlies_buegel",
+            "luege:luege_thea_fundus"
+          ],
+          "text": "Brunos Koffer ist geklärt, Theas leere Bügel sind es nicht. Marlies hat danach gefragt und weiß vielleicht, wer die Kostüme geholt hat."
+        },
+        "thea": {
+          "kette": [
+            "fakt:f_nd_thea",
+            "fakt:f_staub_bruno",
+            "beobachtung:b_enzo_koffer"
+          ],
+          "text": "Theas leere Bügel sind geklärt, Brunos Koffer ist es nicht. Enzo weiß, warum Bruno im Dunkeln ins Filmarchiv schlich."
+        }
+      }
+    }
+  ]
+}

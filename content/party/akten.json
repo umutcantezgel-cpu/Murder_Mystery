@@ -55,6 +55,15 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/blue_palm.json",
       "inhalt": "ac959d31f7ebb964"
+    },
+    {
+      "id": "sendeschluss",
+      "titel": "Sendeschluss 1961",
+      "untertitel": "Das ganze Land sah den Toten. Keiner merkte, dass er echt war.",
+      "ton": "noir",
+      "freiAb": 0,
+      "vorlage": "content/scenarios/ravensmoor.json",
+      "inhalt": "5d0fc6658cd09bae"
     }
   ]
 }

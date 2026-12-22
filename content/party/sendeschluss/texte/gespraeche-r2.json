@@ -1,0 +1,291 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 2, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_thea_2_1",
+      "rolle": "thea",
+      "runde": 2,
+      "nr": 1,
+      "partner": "bruno",
+      "thema": "Kein einziger Knopf",
+      "ziel": "Ich will prüfen, ob jemand über meinen Fundus redet.",
+      "preisgabe": [
+        "luege:luege_thea_fundus"
+      ],
+      "text": "Im Fundus fehlt kein einziger Knopf. Falls jemand etwas anderes erzählt, will ich das wissen. Hat Sie jemand gefragt?"
+    },
+    {
+      "id": "g_thea_2_2",
+      "rolle": "thea",
+      "runde": 2,
+      "nr": 2,
+      "partner": "poldi",
+      "thema": "Wer weint, wer schweigt",
+      "ziel": "Ich will wissen, wer sich heute seltsam verhält.",
+      "preisgabe": [],
+      "text": "Ich sehe, wer geweint hat und wer nur so tut. Wer benimmt sich heute anders als sonst?"
+    },
+    {
+      "id": "g_thea_2_3",
+      "rolle": "thea",
+      "runde": 2,
+      "nr": 3,
+      "partner": "marlies",
+      "thema": "Die letzte Ansage",
+      "ziel": "Ich will wissen, was die andere Person über den Abend erzählt.",
+      "preisgabe": [],
+      "text": "Halten Sie still, Ihr Kragen sitzt schief. Was erzählen Sie eigentlich, wenn man Sie nach heute Abend fragt?"
+    },
+    {
+      "id": "g_bruno_2_1",
+      "rolle": "bruno",
+      "runde": 2,
+      "nr": 1,
+      "partner": "vera",
+      "thema": "Großaufnahme",
+      "ziel": "Ich will prüfen, ob die andere Person etwas verbirgt.",
+      "preisgabe": [],
+      "text": "Durch meinen Sucher sieht man jedes Zucken. Sie haben heute dreimal zur Seite geschaut. Wohin?"
+    },
+    {
+      "id": "g_bruno_2_2",
+      "rolle": "bruno",
+      "runde": 2,
+      "nr": 2,
+      "partner": "hedda",
+      "thema": "Was das Band weiß",
+      "ziel": "Ich will wissen, was auf dem Tonband zu hören ist.",
+      "preisgabe": [],
+      "text": "Ihr Tonband lief durch, mein Bild war schwarz. Was hören Sie, was ich nicht sehen konnte?"
+    },
+    {
+      "id": "g_bruno_2_3",
+      "rolle": "bruno",
+      "runde": 2,
+      "nr": 3,
+      "partner": "voss",
+      "thema": "Mein Koffer",
+      "ziel": "Ich will wissen, ob sich jemand für meinen Koffer interessiert.",
+      "preisgabe": [
+        "luege:luege_bruno_koffer"
+      ],
+      "text": "In meinem Koffer sind nur Objektive. Das Schloss ist gegen den Staub. Warum fragen heute alle danach?"
+    },
+    {
+      "id": "g_vera_2_1",
+      "rolle": "vera",
+      "runde": 2,
+      "nr": 1,
+      "partner": "voss",
+      "thema": "Keine Presse, bitte",
+      "ziel": "Ich will wissen, wer mit der Zeitung redet.",
+      "preisgabe": [],
+      "text": "Im „Stadtbote“ steht seit Wochen, was bei uns hinter der Kulisse geschieht. Wer von uns redet mit diesen Leuten?"
+    },
+    {
+      "id": "g_vera_2_2",
+      "rolle": "vera",
+      "runde": 2,
+      "nr": 2,
+      "partner": "enzo",
+      "thema": "Licht von links",
+      "ziel": "Ich will wissen, was die andere Person über mich denkt.",
+      "preisgabe": [],
+      "text": "Sie wissen, dass ich nur Licht von links vertrage. Was sehen Sie eigentlich, wenn Sie da oben an den Schaltern stehen?"
+    },
+    {
+      "id": "g_vera_2_3",
+      "rolle": "vera",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Quast und ich",
+      "ziel": "Ich will wissen, ob der Kommissar mich verdächtigt.",
+      "preisgabe": [
+        "luege:luege_vera_streit"
+      ],
+      "text": "Quast und ich haben uns nie gestritten. Er war ein Kavalier und ein Tyrann, wie alle guten Autoren. Verdächtigen Sie mich?"
+    },
+    {
+      "id": "g_voss_2_1",
+      "rolle": "voss",
+      "runde": 2,
+      "nr": 1,
+      "partner": "bruno",
+      "thema": "Kamera und Kulisse",
+      "ziel": "Ich will wissen, ob die andere Person die ganze Zeit am Platz war.",
+      "preisgabe": [],
+      "text": "Ihr Bild war nach der Dunkelminute sofort scharf. Das schafft man nur, wenn man sitzen bleibt. Sind Sie sitzen geblieben?"
+    },
+    {
+      "id": "g_voss_2_2",
+      "rolle": "voss",
+      "runde": 2,
+      "nr": 2,
+      "partner": "poldi",
+      "thema": "Der Ton zur Tat",
+      "ziel": "Ich will wissen, was die andere Person im Dunkeln getan hat.",
+      "preisgabe": [],
+      "text": "Wind, Schritte, Tür, Schrei. In dieser Reihenfolge. Haben Sie heute etwas anders gemacht als sonst?"
+    },
+    {
+      "id": "g_voss_2_3",
+      "rolle": "voss",
+      "runde": 2,
+      "nr": 3,
+      "partner": "hedda",
+      "thema": "Ich und die Presse",
+      "ziel": "Ich will wissen, ob jemand etwas über ein Telefonat weiß.",
+      "preisgabe": [
+        "luege:luege_voss_presse"
+      ],
+      "text": "Mit der Presse rede ich nicht. Das weiß jeder im Haus. Hat jemand etwas anderes behauptet?"
+    },
+    {
+      "id": "g_marlies_2_1",
+      "rolle": "marlies",
+      "runde": 2,
+      "nr": 1,
+      "partner": "thea",
+      "thema": "Sieben leere Bügel",
+      "ziel": "Ich will wissen, warum die andere Person beim Fundus lacht.",
+      "preisgabe": [
+        "beobachtung:b_marlies_buegel"
+      ],
+      "text": "Im Fundus hängen seit heute sieben leere Bügel. Als ich vorhin fragte, haben Sie nur gelacht. Darf ich noch einmal fragen?"
+    },
+    {
+      "id": "g_marlies_2_2",
+      "rolle": "marlies",
+      "runde": 2,
+      "nr": 2,
+      "partner": "enzo",
+      "thema": "Ganz ohne Zettel",
+      "ziel": "Ich will wissen, ob jemand mein Geheimnis kennt.",
+      "preisgabe": [
+        "luege:luege_marlies_auswendig"
+      ],
+      "text": "Ich spreche jede Ansage frei, ohne Zettel. Das ist reine Übung. Haben Sie unter meinem Tisch etwas gesucht?"
+    },
+    {
+      "id": "g_marlies_2_3",
+      "rolle": "marlies",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Meine Damen und Herren",
+      "ziel": "Ich will wissen, was ich dem Land sagen darf.",
+      "preisgabe": [],
+      "text": "Meine Damen und Herren, es gibt eine kleine Störung. Soll ich es so sagen? Oder ist das zu wenig für einen Mord?"
+    },
+    {
+      "id": "g_enzo_2_1",
+      "rolle": "enzo",
+      "runde": 2,
+      "nr": 1,
+      "partner": "bruno",
+      "thema": "Ein Schloss am Koffer",
+      "ziel": "Ich will prüfen, was die andere Person über den Koffer sagt.",
+      "preisgabe": [
+        "beobachtung:b_enzo_koffer"
+      ],
+      "text": "Dein Kamerakoffer stand früher immer offen. Seit Wochen ist er abgeschlossen. Ich frage nicht, was darin ist. Aber andere werden fragen."
+    },
+    {
+      "id": "g_enzo_2_2",
+      "rolle": "enzo",
+      "runde": 2,
+      "nr": 2,
+      "partner": "hedda",
+      "thema": "Hören und sehen",
+      "ziel": "Ich will wissen, ob die andere Person etwas über mich gehört hat.",
+      "preisgabe": [],
+      "text": "Sie hören alles, sagt man. Haben Sie auch gehört, was ich beim Lampenputzen singe?"
+    },
+    {
+      "id": "g_enzo_2_3",
+      "rolle": "enzo",
+      "runde": 2,
+      "nr": 3,
+      "partner": "vera",
+      "thema": "Lady Evelyn und das Licht",
+      "ziel": "Ich will wissen, ob die andere Person zufrieden mit dem Licht war.",
+      "preisgabe": [],
+      "text": "Beim letzten Bild war das Licht auf Ihrem Gesicht perfekt. Quast hat trotzdem nichts gesagt. Hat er mit Ihnen gesprochen?"
+    },
+    {
+      "id": "g_poldi_2_1",
+      "rolle": "poldi",
+      "runde": 2,
+      "nr": 1,
+      "partner": "voss",
+      "thema": "Die Reihenfolge der Dinge",
+      "ziel": "Ich will wissen, ob die andere Person mir etwas vorwirft.",
+      "preisgabe": [],
+      "text": "Ich habe alles nach Plan gemacht: Wind, Schritte, Tür. Wenn heute etwas aus dem Takt war, dann war ich es nicht. Oder?"
+    },
+    {
+      "id": "g_poldi_2_2",
+      "rolle": "poldi",
+      "runde": 2,
+      "nr": 2,
+      "partner": "marlies",
+      "thema": "Eine graue Schachtel",
+      "ziel": "Ich will wissen, ob jemand an meinem Tisch war.",
+      "preisgabe": [
+        "beobachtung:b_poldi_schachtel"
+      ],
+      "text": "Vera fragt jeden Mittwoch nach einer bestimmten Tonbandschachtel. Sie will immer wissen, ob sie noch auf meinem Tisch liegt. War heute sonst noch jemand dort?"
+    },
+    {
+      "id": "g_poldi_2_3",
+      "rolle": "poldi",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein Ohr für den Kommissar",
+      "ziel": "Ich will wissen, ob ich dem Kommissar helfen kann.",
+      "preisgabe": [],
+      "text": "Wenn Sie wollen, mache ich Ihnen den ganzen Mord noch einmal vor, nur mit Schuhen. Hilft Ihnen das?"
+    },
+    {
+      "id": "g_hedda_2_1",
+      "rolle": "hedda",
+      "runde": 2,
+      "nr": 1,
+      "partner": "thea",
+      "thema": "Das schwarze Buch",
+      "ziel": "Ich will wissen, ob die andere Person das auch bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_hedda_regiebuch"
+      ],
+      "text": "Voss gibt sein Regiebuch seit heute nicht mehr aus der Hand. Sonst liegt es für alle offen auf dem Pult. Ist Ihnen das auch aufgefallen?"
+    },
+    {
+      "id": "g_hedda_2_2",
+      "rolle": "hedda",
+      "runde": 2,
+      "nr": 2,
+      "partner": "vera",
+      "thema": "Ein sehr sauberer Schrei",
+      "ziel": "Ich will prüfen, wie die andere Person über ihren Schrei spricht.",
+      "preisgabe": [],
+      "text": "Ihr Schrei klingt jede Woche gleich. Auf den Ton genau. Wie machen Sie das?"
+    },
+    {
+      "id": "g_hedda_2_3",
+      "rolle": "hedda",
+      "runde": 2,
+      "nr": 3,
+      "partner": "enzo",
+      "thema": "Offene Leitungen",
+      "ziel": "Ich will wissen, ob jemand etwas über meine Mikrofone sagt.",
+      "preisgabe": [
+        "luege:luege_hedda_mikrofon"
+      ],
+      "text": "In den Pausen sind bei mir alle Mikrofone zu. Falls Sie sich wundern, warum ich manchmal lache: Ich denke an etwas Lustiges."
+    }
+  ]
+}

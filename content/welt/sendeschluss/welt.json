@@ -1,0 +1,10 @@
+{
+  "format": "welt/1",
+  "akte": "sendeschluss",
+  "hinweis": "Der Innenhof im Eisregen.",
+  "aussen": [
+    "innenhof"
+  ],
+  "wetter": "rain",
+  "kulisse": "garten"
+}

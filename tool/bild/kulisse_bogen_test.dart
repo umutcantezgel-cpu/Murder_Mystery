@@ -17,7 +17,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('Kulissenbogen', () async {
     final nur = Platform.environment['AKTE'];
-    for (final fall in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+    for (final fall in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
       if (nur != null && nur != fall) continue;
       final d = await PartyDaten.laden(rootBundle, fall: fall);
       final uhr = Stopwatch()..start();

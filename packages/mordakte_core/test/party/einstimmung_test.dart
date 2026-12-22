@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 import 'einstimmung_hilfe.dart';
 import 'kanon_hilfe.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss'];
 
 void main() {
   group('Kanon und Einstimmung.aus', () {

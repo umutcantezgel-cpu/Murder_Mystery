@@ -1,0 +1,27 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad vera: finale.vera.<ende> (4) und rueckblende.vera.",
+  "eintraege": [
+    {
+      "id": "finale.vera.ende_meister",
+      "text": "Du klagst Vera an, und es stimmt. In den Fransen ihrer Stola hängt roter Siegellack. Hinter dem Ölbild, im falschen Tresor, liegt der Umschlag. Vera gesteht leise, denn laut kann sie es nicht mehr. Das ganze Land sollte hören, dass ihr Schrei vom Band kommt. Das hätte sie nicht ertragen. Um eine Minute vor zwölf gehst du auf Sendung und brichst das Siegel. Der Mörder der Serie ist Lord Ashcombe selbst, denn sein Tod war nur gespielt. „Der Tote steht auf“, liest du vor. Im Studio schauen alle zum Sofa. Darunter steht noch eine Zeile: „Evelyn schreit nicht. Sie schweigt, und das ist lauter.“ Vera liest sie zweimal. Er wollte ihr den Schrei nicht nehmen. Er wollte ihn ihr ersparen. Dann ist Sendeschluss."
+    },
+    {
+      "id": "finale.vera.ende_teilerfolg",
+      "text": "Du klagst Vera an, und es stimmt. Beweisen kannst du es nur zur Hälfte. Vera gesteht trotzdem, mit dem Gesicht zur Kamera, wie sie es gelernt hat. Das ganze Land sollte hören, dass ihr Schrei vom Band kommt. Das hätte sie nicht ertragen. Der Umschlag taucht erst im Frühling auf, beim Abbau der Kulisse. Bis dahin streitet das Land, wer der Mörder der Serie war. Auf Vera kommt niemand."
+    },
+    {
+      "id": "finale.vera.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Studio wird es so still, dass man die Scheinwerfer hört. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen über das Eis zum Wagen. Vera steht am Fenster und winkt nicht. Im Herbst bekommt sie einen Preis für die beste Darstellung einer Zeugin. Ihre Dankesrede ist sehr kurz und sehr leise."
+    },
+    {
+      "id": "finale.vera.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Voss ruft nach Ruhe, und niemand hört auf ihn. Kamera eins läuft die ganze Zeit mit. Um Mitternacht wird der Bildschirm schwarz, mitten in einem Satz. Die Akte bleibt offen. Vera packt ihre Stola ein und nimmt den ersten Bus. Auf dem Bildschirm im Flur steht noch lange: Bitte warten."
+    },
+    {
+      "id": "rueckblende.vera",
+      "text": "Am Nachmittag fleht Vera den Autor an, am Schrei nichts zu ändern. Er lächelt nur. Vor der Sendung holt sie den Brieföffner aus dem Autorenzimmer und legt ihn statt des Theaterdolchs bereit. Um neun gehen die Scheinwerfer aus. Vera geht nicht zum Geräuschetisch. Sie geht zurück zum Ohrensessel. Dann läuft ihr Schrei vom Band, und das ganze Land hält den Atem an. Als er verklingt, ist es im Sessel still. Vera nimmt den Umschlag, und das Siegel bröckelt in ihre Stola. Mit dem ersten Licht steht sie neben dem Geräuschetisch. Sechs Minuten später nimmt sie seine Hand und sagt ihren Text."
+    }
+  ]
+}

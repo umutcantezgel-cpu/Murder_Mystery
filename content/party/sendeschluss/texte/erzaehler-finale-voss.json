@@ -1,0 +1,27 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad voss: finale.voss.<ende> (4) und rueckblende.voss.",
+  "eintraege": [
+    {
+      "id": "finale.voss.ende_meister",
+      "text": "Du klagst Voss an, und es stimmt. Im Ohrensessel steckt sein abgekauter Rotstift. Zwischen den alten Drehbüchern, bei Folge fünf, liegt der Umschlag. Voss nimmt die Stoppuhr ab und legt sie auf das Tischchen. Drei Folgen hat er geschrieben, sagt er, und nie stand sein Name dabei. Um eine Minute vor zwölf gehst du auf Sendung und brichst das Siegel. Der Mörder der Serie ist Lord Ashcombe selbst, denn sein Tod war nur gespielt. „Der Tote steht auf“, liest du vor. Im Studio schauen alle zum Sofa. Ganz unten steht der Abspann: „Buch: Leopold Quast und Henning Voss.“ Den durchgestrichenen Entwurf hatte Quast verworfen, weil dort der Name Voss zu klein war. Voss bittet, es noch einmal zu lesen. Dafür reicht die Zeit nicht. Dann ist Sendeschluss."
+    },
+    {
+      "id": "finale.voss.ende_teilerfolg",
+      "text": "Du klagst Voss an, und es stimmt. Deine Beweise sind so dünn wie ein erstes Drehbuch. Voss gesteht, weil er unsaubere Schlüsse nicht erträgt. Drei Folgen hat er geschrieben, und nie stand sein Name dabei. Der Umschlag taucht erst Jahre später auf, beim Aufräumen im Filmarchiv. Bis dahin streitet das Land, wer der Mörder der Serie war. Voss schickt aus der Haft einen Vorschlag, sauber getippt."
+    },
+    {
+      "id": "finale.voss.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Studio wird es so still, dass man die Scheinwerfer hört. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen über das Eis zum Wagen. Voss schaut auf die Stoppuhr und nickt. Im Herbst dreht er eine neue Serie, und diesmal steht sein Name groß im Vorspann. Die Kritik lobt, wie echt der Mord wirkt."
+    },
+    {
+      "id": "finale.voss.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Voss ruft „Aus!“, und zum ersten Mal hört niemand auf ihn. Um Mitternacht wird der Bildschirm schwarz, mitten in einem Satz. Die Akte bleibt offen. Voss räumt in aller Ruhe sein Pult auf und spitzt einen neuen Rotstift. Auf dem Bildschirm im Flur steht noch lange: Bitte warten."
+    },
+    {
+      "id": "rueckblende.voss",
+      "text": "Am Nachmittag findet Voss seinen Namen im Abspann, dick durchgestrichen. Vor der Sendung holt er den Brieföffner aus dem Autorenzimmer und legt ihn statt des Theaterdolchs bereit. Um neun gehen die Scheinwerfer aus. Voss zählt laut bis zehn. Dann legt er den Kopfhörer ab und zählt leise weiter, auf dem Weg durch das dunkle Studio. Bei dreißig ist er am Ohrensessel. Bei vierzig ist es dort still. Der Rotstift bricht, und Voss merkt es nicht. Bei sechzig sitzt er wieder am Pult und sagt: „Licht.“ Den Umschlag trägt er im Regiebuch, bis er ins Filmarchiv muss."
+    }
+  ]
+}

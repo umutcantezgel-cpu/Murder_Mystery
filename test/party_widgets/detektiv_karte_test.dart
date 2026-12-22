@@ -74,7 +74,7 @@ void main() {
 
   // R17: Was Spieler auf dem Handy lesen, ist eine Karte mit höchstens drei
   // Stichpunkten zu je höchstens acht Wörtern; die Prosa des Kanons bleibt dem Druck.
-  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
     testWidgets('$akte: Kartenformat R17, keine Prosa aus dem Druck', (t) async {
       final s = _sitzung(akte);
       final kanonProsa = [

@@ -1,0 +1,43 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Intro: intro.start, intro.lacher.<id>.<besetzt|npc>, intro.auftrag.<m|w>.",
+  "eintraege": [
+    {
+      "id": "intro.start",
+      "text": "Ein Mittwochabend im Januar. Die Straßen sind leer, denn das ganze Land sitzt vor dem Fernseher. Im Fernsehhaus auf der Tannenhöhe läuft die letzte Folge von „Nebel über Dover“, live aus dem Studio. Um neun Uhr gehen nach Drehbuch alle Scheinwerfer aus, genau eine Minute lang. Schritte. Ein Schrei. Stille. Dann wird es hell, und im Ohrensessel sitzt die Leiche. Sie wird gespielt von Leopold Quast, dem Autor selbst. Er spielt großartig. Er spielt so großartig, dass er auch nach sechs Minuten nicht blinzelt. Quast ist wirklich tot, und Millionen haben zugesehen. Verschwunden ist der Umschlag mit dem letzten Blatt, auf dem der Mörder der Serie steht. Draußen liegt Eis auf allen Straßen. Vor dem Morgen kommt niemand herauf. Und auf jedem Bildschirm im Land steht nur: Bitte warten."
+    },
+    {
+      "id": "intro.lacher.lacher_kies.besetzt",
+      "text": "Vor der Sendung probte Poldi Schritte in seiner Kieskiste. Eine Maus sprang heraus, und Poldi quietschte vor Schreck wie eine alte Tür."
+    },
+    {
+      "id": "intro.lacher.lacher_kies.npc",
+      "text": "Vor der Sendung probte der Geräuschemacher Schritte in seiner Kieskiste. Eine Maus sprang heraus, und er quietschte vor Schreck wie eine alte Tür."
+    },
+    {
+      "id": "intro.lacher.lacher_rotstift.besetzt",
+      "text": "Um halb acht suchte Voss überall seinen Rotstift. Einer steckte hinter seinem Ohr. Auf einem zweiten kaute er gerade."
+    },
+    {
+      "id": "intro.lacher.lacher_rotstift.npc",
+      "text": "Um halb acht suchte der Regisseur überall seinen Rotstift. Einer steckte hinter seinem Ohr. Auf einem zweiten kaute er gerade."
+    },
+    {
+      "id": "intro.lacher.lacher_ansage.besetzt",
+      "text": "Kurz vor der Sendung probte Marlies die Ansage und begrüßte dabei einen Besen. Der Besen bekam den wärmsten Applaus des Abends."
+    },
+    {
+      "id": "intro.lacher.lacher_ansage.npc",
+      "text": "Kurz vor der Sendung probte die Ansagerin ihren Text und begrüßte dabei einen Besen. Der Besen bekam den wärmsten Applaus des Abends."
+    },
+    {
+      "id": "intro.auftrag.m",
+      "text": "Du bist der Kommissar, den der Sender als Berater bezahlt. Bisher hat niemand auf dich gehört. Jetzt klingelt das Telefon, und dein Chef sagt: „Du bist doch schon da. Finde heraus, wer das war. Und zwar vor Sendeschluss.“"
+    },
+    {
+      "id": "intro.auftrag.w",
+      "text": "Du bist die Kommissarin, die der Sender als Beraterin bezahlt. Bisher hat niemand auf dich gehört. Jetzt klingelt das Telefon, und dein Chef sagt: „Du bist doch schon da. Finde heraus, wer das war. Und zwar vor Sendeschluss.“"
+    }
+  ]
+}

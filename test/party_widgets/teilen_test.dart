@@ -27,7 +27,7 @@ PartySitzung _beendet(String akte, String pfad, {bool richtig = true}) {
 void main() {
   setUpAll(echteSchriften);
 
-  for (final akte in ['schlosskeller', 'ravensmoor', 'gewoelbe', 'nachtexpress', 'blue_palm']) {
+  for (final akte in ['schlosskeller', 'ravensmoor', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
     test('$akte: Text und Karte nennen Akte, Ende und Punkte, nie den Täter', () {
       final pfade = akteDaten(akte).kanon.pfade;
       for (final pfad in pfade) {

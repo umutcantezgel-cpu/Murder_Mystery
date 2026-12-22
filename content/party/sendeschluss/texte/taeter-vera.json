@@ -1,0 +1,52 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung vera.",
+  "eintraege": [
+    {
+      "rolle": "vera",
+      "tarnung": "Du sagst: Alle haben deinen Schrei gehört, also warst du auf deinem Platz am Geräuschetisch. Mehr musst du nicht erklären. Bleib dabei eine Lady und wirke ein bisschen gekränkt, dass man dich überhaupt fragt.",
+      "tatwissen": [
+        {
+          "text": "Am Nachmittag bittest du Quast, am Schrei nichts zu ändern. Er lächelt nur. Dann findest du seinen Zettel in der Tonbandschachtel."
+        },
+        {
+          "ref": "spur:spur_band_zettel"
+        },
+        {
+          "text": "Vor der Sendung holst du den Brieföffner aus dem Autorenzimmer und legst ihn statt des Theaterdolchs auf das Tischchen."
+        },
+        {
+          "text": "In der Dunkelminute gehst du nicht zum Geräuschetisch, sondern zurück zum Ohrensessel. Dein Schrei läuft vom Band. Danach ist es im Sessel still."
+        },
+        {
+          "text": "Du nimmst den Umschlag aus seiner Innentasche. Dabei bröckelt das Siegel."
+        },
+        {
+          "ref": "spur:spur_stola_siegel"
+        },
+        {
+          "text": "Den Umschlag versteckst du hinter dem Ölbild, noch bevor das Licht kommt."
+        },
+        {
+          "ref": "spur:spur_tresor_blatt"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_vera_schrei"
+        },
+        {
+          "ref": "luege:luege_vera_streit"
+        },
+        {
+          "ref": "nebendelikt:nd_schrei"
+        },
+        {
+          "text": "Kommt es heraus, war das dein letzter Auftritt."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

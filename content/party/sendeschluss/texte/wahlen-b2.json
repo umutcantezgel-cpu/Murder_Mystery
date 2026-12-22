@@ -1,0 +1,67 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der Zeugen.",
+  "eintraege": [
+    {
+      "id": "gw_marlies_1",
+      "a": "Ich erzähle dem Kommissar von meinem Zettel unter dem Tisch. Danach glaubt er mir hoffentlich auch den Rest.",
+      "b": "Ich schweige. Das Land soll glauben, dass ich alles auswendig kann."
+    },
+    {
+      "id": "gw_marlies_2",
+      "a": "Ich sage dem Kommissar, was ich am Nachmittag im Hof gesehen habe. Damit bringe ich Thea in eine schwierige Lage.",
+      "b": "Thea hat mir die Hand gehalten, als ich sie brauchte. Ich halte zu ihr und sage nichts."
+    },
+    {
+      "id": "gw_marlies_3",
+      "a": "Ich gebe zu: Ich lese jede Ansage ab. Jedes Wort, sogar „Guten Abend“.",
+      "b": "Ich lächle drei Sekunden und sage nichts. Das kann ich besonders gut."
+    },
+    {
+      "id": "gw_enzo_1",
+      "a": "Ich erzähle dem Kommissar, dass sonntags manchmal Scheinwerfer fehlen. Sie kommen immer zurück, und immer geputzt.",
+      "b": "Ich sage nichts. Lampen reden nicht, und ich auch nicht."
+    },
+    {
+      "id": "gw_enzo_2",
+      "a": "Ich sage dem Kommissar, was ich im Schein des Suchers gesehen habe. Damit bringe ich Bruno in eine schwierige Lage.",
+      "b": "Bruno hat mir Deutsch beigebracht. Ich halte zu ihm und verstehe plötzlich kein Wort mehr."
+    },
+    {
+      "id": "gw_enzo_3",
+      "a": "Ich gebe zu: Sonntags leuchte ich mit den Lampen des Hauses. Ich bekomme dafür Kuchen.",
+      "b": "Ich schweige und summe. Wer summt, muss nicht antworten."
+    },
+    {
+      "id": "gw_poldi_1",
+      "a": "Ich gestehe dem Kommissar die Sache mit den Tellern. Die Katze war es nicht.",
+      "b": "Ich schweige. Die Katze kann den Verdacht besser tragen als ich."
+    },
+    {
+      "id": "gw_poldi_2",
+      "a": "Ich sage dem Kommissar, was in der grauen Schachtel ist. Damit breche ich mein Wort an Vera.",
+      "b": "Ich habe Vera mein Wort gegeben. Ein Wort aus Wien gilt, auch auf der Tannenhöhe."
+    },
+    {
+      "id": "gw_poldi_3",
+      "a": "Ich gebe zu: zwölf Teller, ein Geräusch. Es war aber ein sehr schönes Geräusch.",
+      "b": "Ich mache das Geräusch einer Tür, die zugeht. Mehr sage ich nicht."
+    },
+    {
+      "id": "gw_hedda_1",
+      "a": "Ich gestehe dem Kommissar, dass meine Mikrofone in den Pausen offen sind. Dann muss er mir zuhören.",
+      "b": "Ich schweige. Wer alles hört, sagt besser nichts."
+    },
+    {
+      "id": "gw_hedda_2",
+      "a": "Ich sage dem Kommissar, was ich im Dunkeln über die Kopfhörer hörte. Damit bringe ich Voss in eine schwierige Lage.",
+      "b": "Voss hat mich ans Mischpult geholt, als alle lachten. Ich halte zu ihm und sage nichts."
+    },
+    {
+      "id": "gw_hedda_3",
+      "a": "Ich gebe zu: Ich höre in den Pausen mit. Ihr redet übrigens alle viel zu leise.",
+      "b": "Ich setze die Kopfhörer auf und schweige. Das versteht jeder."
+    }
+  ]
+}

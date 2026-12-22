@@ -1,0 +1,83 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "ui",
+  "hinweis": "Oberflächentexte dieser Akte: Wortlaut mit Kommissar statt Geburtstagskind; alle anderen ui.*-Texte kommen aus dem Schlosskeller.",
+  "eintraege": [
+    {
+      "id": "ui.allgemein.detektiv",
+      "text": "Kommissar"
+    },
+    {
+      "id": "ui.karte.hinweis",
+      "text": "Geh mit dem Kommissar zu einer der leuchtenden Stellen oder zu einer der Personen, die du ansprechen kannst. Steuern: Joystick, Pfeiltasten oder WASD. Handeln: Knopf unten rechts oder Leertaste."
+    },
+    {
+      "id": "ui.druck.rollen.detektiv",
+      "text": "der Kommissar"
+    },
+    {
+      "id": "ui.gruppenwahl.erklaerung",
+      "text": "Reihum wählt ihr geheim zwischen zwei Handlungen. Der Kommissar wählt nicht mit. Danach flüstert die Runde dem Kommissar etwas zu, und wie viel das taugt, verrät niemand."
+    },
+    {
+      "id": "ui.druck.spielleitung.personen",
+      "text": "{anzahl} Rollen und der Kommissar"
+    },
+    {
+      "id": "ui.druck.spielleitung.datei.01",
+      "text": "Detektivbogen mit Ermittlungsbogen. Gehört dem Kommissar."
+    },
+    {
+      "id": "ui.druck.spielleitung.entscheidung",
+      "text": "Drei Entscheidungen. Der Kommissar wählt auf dem Detektivbogen. Du gibst die Indizkarte mit dem gewählten Code aus."
+    },
+    {
+      "id": "ui.druck.spielleitung.anklage.klagt",
+      "text": "Nach Runde 3 liest du die Anklage vor. Der Kommissar klagt eine der vier verdächtigen Personen an."
+    },
+    {
+      "id": "ui.einrichtung.hinweis",
+      "text": "Jemand außer dem Kommissar richtet ein. Der Kommissar schaut bitte weg."
+    },
+    {
+      "id": "ui.einrichtung.geburtstag",
+      "text": "Der Kommissar"
+    },
+    {
+      "id": "ui.einrichtung.detektiv_m",
+      "text": "Kommissar"
+    },
+    {
+      "id": "ui.einrichtung.detektiv_w",
+      "text": "Kommissarin"
+    },
+    {
+      "id": "ui.titel.hinweis",
+      "text": "Der Kommissar schaut beim Einrichten weg."
+    },
+    {
+      "id": "ui.intro.marke",
+      "text": "Sendeschluss 1961"
+    },
+    {
+      "id": "ui.resuemee.bonus_titel",
+      "text": "Was die Runde dem Kommissar zuflüstert"
+    },
+    {
+      "id": "ui.druck.karte.aussen",
+      "text": "Indizkarte. Erst umdrehen, wenn der Kommissar diesen Code gewählt hat."
+    },
+    {
+      "id": "ui.gruppenwahl.alle",
+      "text": "Alle haben gewählt. Es wird still im Studio."
+    },
+    {
+      "id": "ui.allgemein.laden",
+      "text": "Das Studio wird eingerichtet …"
+    },
+    {
+      "id": "ui.allgemein.uhrzeit",
+      "text": "Im Studio ist es {uhrzeit} Uhr."
+    }
+  ]
+}

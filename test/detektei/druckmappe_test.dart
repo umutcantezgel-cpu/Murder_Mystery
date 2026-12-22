@@ -73,7 +73,7 @@ void main() {
 
   test('Ein Kammerspiel hat nur der Schlosskeller', () {
     expect(hatKammerspiel('schlosskeller'), isTrue);
-    for (final id in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', '']) {
+    for (final id in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', '']) {
       expect(hatKammerspiel(id), isFalse, reason: id);
     }
   });

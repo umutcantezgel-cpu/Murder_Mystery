@@ -1,0 +1,709 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Beobachtungen der Zeugen. Jede gehört zur Zeitleiste des Abends (beleg). Kanal: pflichtgespraech = darf am Tisch erzählt werden (nur pfadneutral, Regel P-1); verborgen = steht im Dossier unter „Was ich verberge“ und erreicht den Kommissar nur über eine Entscheidung oder den Bonus-Hinweis; erzaehler = kommt über den Erzähler. Ein Trenner unterscheidet den Pfad einer Kernperson; jede hat genau einen Zeugen. Im Pfad thea fehlt Bruno in der Dunkelminute aus einem harmlosen Grund: Der Staub an seinem Ärmel verrät, wo er wirklich war.",
+  "beobachtungen": [
+    {
+      "id": "b_detektiv_dunkel",
+      "wer": "detective",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "erzaehler",
+      "text": "Du weißt: Um neun Uhr abends gingen im Studio alle Scheinwerfer aus, genau eine Minute lang. Als das Licht wiederkam, war Quast tot.",
+      "beleg": {
+        "zeitleiste": [
+          "z_dunkel",
+          "z_licht"
+        ]
+      }
+    },
+    {
+      "id": "b_enzo_kamera",
+      "wer": "enzo",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Bis zur Dunkelminute saß Bruno auf dem Hocker hinter Kamera 2. Enzo stand am Lichtpult, zwei Schritte daneben.",
+      "duText": "Bis zur Dunkelminute saß Bruno auf dem Hocker hinter Kamera 2. Du standest am Lichtpult, zwei Schritte daneben.",
+      "beleg": {
+        "zeitleiste": [
+          "z_kamera"
+        ]
+      }
+    },
+    {
+      "id": "b_enzo_koffer",
+      "wer": "enzo",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Brunos Kamerakoffer ist seit Wochen abgeschlossen. Früher stand er immer offen.",
+      "duText": "Brunos Kamerakoffer ist seit Wochen abgeschlossen, das hast du bemerkt. Früher stand er immer offen.",
+      "beleg": {
+        "gegenstand": [
+          "kamerakoffer"
+        ]
+      }
+    },
+    {
+      "id": "b_enzo_dunkel_frueh",
+      "wer": "enzo",
+      "pfade": [
+        "vera",
+        "voss"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln leuchtete der kleine Sucher von Kamera 2 auf Brunos Gesicht. Er saß still wie ein Mond.",
+      "duText": "Im Dunkeln hast du Brunos Gesicht im Schein des kleinen Suchers von Kamera 2 gesehen. Er saß still wie ein Mond.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "bruno",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:00:00",
+            "bis": "21:01:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "bruno"
+      ],
+      "trenner": "bruno",
+      "grundVerborgen": "Bruno hat ihm Deutsch beigebracht. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_enzo_dunkel_spaet",
+      "wer": "enzo",
+      "pfade": [
+        "bruno"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln leuchtete der Sucher von Kamera 2 auf einen leeren Hocker. Bruno kam mit dem ersten Licht zurück. An seinem Ärmel hing ein loses Ende Klebeband.",
+      "duText": "Im Dunkeln hast du den Sucher von Kamera 2 auf einen leeren Hocker leuchten sehen. Bruno kam mit dem ersten Licht zurück. An seinem Ärmel hing ein loses Ende Klebeband.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "bruno",
+            "von": "21:00:10",
+            "bis": "21:00:50"
+          }
+        ]
+      },
+      "belastet": [
+        "bruno"
+      ],
+      "trenner": "bruno",
+      "grundVerborgen": "Bruno hat ihm Deutsch beigebracht. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_enzo_dunkel_staub",
+      "wer": "enzo",
+      "pfade": [
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln leuchtete der Sucher von Kamera 2 auf einen leeren Hocker. Bruno kam mit dem ersten Licht zurück. An seinem Ärmel hing dicker grauer Staub, wie es ihn nur im Filmarchiv gibt.",
+      "duText": "Im Dunkeln hast du den Sucher von Kamera 2 auf einen leeren Hocker leuchten sehen. Bruno kam mit dem ersten Licht zurück. An seinem Ärmel hing dicker grauer Staub, wie es ihn nur im Filmarchiv gibt.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "bruno",
+            "von": "21:00:10",
+            "bis": "21:00:50"
+          }
+        ]
+      },
+      "belastet": [
+        "bruno"
+      ],
+      "trenner": "bruno",
+      "grundVerborgen": "Bruno hat ihm Deutsch beigebracht. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_enzo_hochzeit",
+      "wer": "enzo",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Bruno filmt sonntags Hochzeiten mit der kleinen Kamera des Hauses. Enzo leuchtet sie aus und bekommt dafür Kuchen.",
+      "duText": "Bruno filmt sonntags Hochzeiten mit der kleinen Kamera des Hauses. Du leuchtest sie aus und bekommst dafür Kuchen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_film"
+        ]
+      },
+      "belastet": [
+        "bruno"
+      ],
+      "widerlegt": [
+        "luege_bruno_koffer",
+        "luege_enzo_sonntag"
+      ],
+      "grundVerborgen": "Sonst fragt jemand nach den Scheinwerfern, die sonntags fehlen."
+    },
+    {
+      "id": "b_poldi_platz",
+      "wer": "poldi",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor neun ging Vera aus dem Bild. Für die Dunkelminute hat sie ihren festen Platz neben seinem Geräuschetisch.",
+      "duText": "Kurz vor neun ging Vera aus dem Bild. Für die Dunkelminute hat sie ihren festen Platz neben deinem Geräuschetisch.",
+      "beleg": {
+        "zeitleiste": [
+          "z_platz"
+        ]
+      }
+    },
+    {
+      "id": "b_poldi_schachtel",
+      "wer": "poldi",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Vera fragt jeden Mittwoch nach einer bestimmten Tonbandschachtel. Vor der Sendung will sie immer wissen, ob sie noch auf seinem Tisch liegt.",
+      "duText": "Vera fragt jeden Mittwoch nach einer bestimmten Tonbandschachtel. Vor der Sendung will sie immer wissen, ob sie noch auf deinem Tisch liegt.",
+      "beleg": {
+        "gegenstand": [
+          "tonband_schrei"
+        ]
+      }
+    },
+    {
+      "id": "b_poldi_danach",
+      "wer": "poldi",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Abbruch blieb Vera in der Kulisse sitzen, bis das Telefon klingelte. Sie ging keinen Schritt hinaus.",
+      "duText": "Nach dem Abbruch blieb Vera in der Kulisse sitzen, bis das Telefon klingelte. Du hast ihr Wasser gebracht.",
+      "beleg": {
+        "zeitleiste": [
+          "z_ersatz"
+        ]
+      }
+    },
+    {
+      "id": "b_poldi_dunkel_frueh",
+      "wer": "poldi",
+      "pfade": [
+        "voss",
+        "bruno",
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln stand Vera neben seinem Tisch. Sie hielt sich an seinem Ärmel fest, bis das Licht kam.",
+      "duText": "Im Dunkeln stand Vera neben deinem Tisch. Sie hielt sich an deinem Ärmel fest, bis das Licht kam.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "fuehlen",
+            "quelle": "vera",
+            "detail": [
+              "anonym"
+            ],
+            "von": "21:00:00",
+            "bis": "21:01:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "vera"
+      ],
+      "trenner": "vera",
+      "grundVerborgen": "Er hat Vera sein Wort gegeben. Über die Dunkelminute sagt er nur, dass sie dunkel war."
+    },
+    {
+      "id": "b_poldi_dunkel_spaet",
+      "wer": "poldi",
+      "pfade": [
+        "vera"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln war der Platz neben seinem Tisch leer. Vera kam erst mit dem Licht und zog die Stola fest um sich.",
+      "duText": "Im Dunkeln war der Platz neben deinem Tisch leer. Vera kam erst mit dem Licht und zog die Stola fest um sich.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "fuehlen",
+            "quelle": "vera",
+            "von": "21:00:10",
+            "bis": "21:00:50"
+          }
+        ]
+      },
+      "belastet": [
+        "vera"
+      ],
+      "trenner": "vera",
+      "grundVerborgen": "Er hat Vera sein Wort gegeben. Über die Dunkelminute sagt er nur, dass sie dunkel war."
+    },
+    {
+      "id": "b_poldi_band",
+      "wer": "poldi",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Veras Schrei kommt vom Tonband. Er spielt ihn seit Jahren für sie ein.",
+      "duText": "Veras Schrei kommt vom Tonband. Du spielst ihn seit Jahren für sie ein.",
+      "beleg": {
+        "gegenstand": [
+          "tonband_schrei"
+        ]
+      },
+      "belastet": [
+        "vera"
+      ],
+      "widerlegt": [
+        "luege_vera_schrei"
+      ],
+      "grundVerborgen": "Er hat Vera sein Wort gegeben."
+    },
+    {
+      "id": "b_hedda_zaehlen",
+      "wer": "hedda",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "In der Dunkelminute zählt Voss die Sekunden über die Kopfhörer. So weiß jeder, wann das Licht kommt. Vor der Minute klang seine Leitung klar.",
+      "duText": "In der Dunkelminute zählt Voss die Sekunden über die Kopfhörer. So weiß jeder, wann das Licht kommt. Vor der Minute klang seine Leitung klar.",
+      "beleg": {
+        "zeitleiste": [
+          "z_regie"
+        ]
+      }
+    },
+    {
+      "id": "b_hedda_schritte",
+      "wer": "hedda",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Im Drehbuch stehen für die Dunkelminute acht Schritte. Auf dem Tonband sind mehr zu hören, leise und auf Parkett.",
+      "duText": "Im Drehbuch stehen für die Dunkelminute acht Schritte. Auf dem Tonband hörst du mehr, leise und auf Parkett.",
+      "beleg": {
+        "zeitleiste": [
+          "z_dunkel"
+        ]
+      }
+    },
+    {
+      "id": "b_hedda_regiebuch",
+      "wer": "hedda",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Voss gibt sein Regiebuch seit heute nicht mehr aus der Hand. Sonst liegt es für alle offen auf dem Pult.",
+      "duText": "Voss gibt sein Regiebuch seit heute nicht mehr aus der Hand, das ist dir aufgefallen. Sonst liegt es für alle offen auf dem Pult.",
+      "beleg": {
+        "gegenstand": [
+          "regiebuch"
+        ]
+      }
+    },
+    {
+      "id": "b_hedda_ersatz",
+      "wer": "hedda",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Abbruch suchten Voss und Bruno im Filmarchiv nach einem Ersatzfilm. Beide kamen mit leeren Händen zurück.",
+      "duText": "Nach dem Abbruch hast du Voss und Bruno im Filmarchiv nach einem Ersatzfilm suchen hören. Beide kamen mit leeren Händen zurück.",
+      "beleg": {
+        "zeitleiste": [
+          "z_ersatz"
+        ]
+      }
+    },
+    {
+      "id": "b_hedda_dunkel_frueh",
+      "wer": "hedda",
+      "pfade": [
+        "vera",
+        "bruno",
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln zählte Voss über die Kopfhörer von eins bis sechzig. Bei vierzig musste er husten.",
+      "duText": "Im Dunkeln hast du Voss über die Kopfhörer von eins bis sechzig zählen hören. Bei vierzig musste er husten.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "voss",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:00:00",
+            "bis": "21:01:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "voss"
+      ],
+      "trenner": "voss",
+      "grundVerborgen": "Voss hat sie ans Mischpult geholt. Sie will erst sicher sein."
+    },
+    {
+      "id": "b_hedda_dunkel_spaet",
+      "wer": "hedda",
+      "pfade": [
+        "voss"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln zählte Voss nur bis zehn. Dann blieb die Leitung stumm, bis das Licht kam. Danach klang er außer Atem.",
+      "duText": "Im Dunkeln hast du Voss nur bis zehn zählen hören. Dann blieb die Leitung stumm, bis das Licht kam. Danach klang er außer Atem.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "voss",
+            "von": "21:00:10",
+            "bis": "21:00:50"
+          }
+        ]
+      },
+      "belastet": [
+        "voss"
+      ],
+      "trenner": "voss",
+      "grundVerborgen": "Voss hat sie ans Mischpult geholt. Sie will erst sicher sein."
+    },
+    {
+      "id": "b_hedda_anruf",
+      "wer": "hedda",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Vor der Sendung hörte sie über ein offenes Mikrofon, wie Voss mit einer Zeitung telefonierte. Es ging um Geld und um den Namen des Mörders.",
+      "duText": "Vor der Sendung hast du über ein offenes Mikrofon gehört, wie Voss mit einer Zeitung telefonierte. Es ging um Geld und um den Namen des Mörders.",
+      "beleg": {
+        "zeitleiste": [
+          "z_anruf"
+        ]
+      },
+      "belastet": [
+        "voss"
+      ],
+      "widerlegt": [
+        "luege_voss_presse",
+        "luege_hedda_mikrofon"
+      ],
+      "grundVerborgen": "Dann müsste sie zugeben, dass sie in den Pausen mithört."
+    },
+    {
+      "id": "b_marlies_maske",
+      "wer": "marlies",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Zehn Minuten vor der Dunkelminute setzte sie sich in den Frisierstuhl. Thea begann, sie für die letzte Ansage zu pudern.",
+      "duText": "Zehn Minuten vor der Dunkelminute hast du dich in den Frisierstuhl gesetzt. Thea begann, dich für die letzte Ansage zu pudern.",
+      "beleg": {
+        "zeitleiste": [
+          "z_maske"
+        ]
+      }
+    },
+    {
+      "id": "b_marlies_buegel",
+      "wer": "marlies",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Im Fundus hängen seit heute sieben leere Bügel. Auf ihre Frage lachte Thea nur und wechselte das Thema.",
+      "duText": "Im Fundus hast du heute sieben leere Bügel gesehen. Auf deine Frage lachte Thea nur und wechselte das Thema.",
+      "beleg": {
+        "gegenstand": [
+          "kostuemstange"
+        ]
+      }
+    },
+    {
+      "id": "b_marlies_danach",
+      "wer": "marlies",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Abbruch räumte Thea in der Maske auf. Sie rückte jede Perücke gerade, eine nach der anderen.",
+      "duText": "Nach dem Abbruch hast du Thea in der Maske aufräumen sehen. Sie rückte jede Perücke gerade, eine nach der anderen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_ersatz"
+        ]
+      }
+    },
+    {
+      "id": "b_marlies_dunkel_ruhig",
+      "wer": "marlies",
+      "pfade": [
+        "vera",
+        "voss",
+        "bruno"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Als der Bildschirm in der Maske schwarz wurde, puderte Thea ihr gerade die Stirn. Der Pinsel blieb keine Sekunde stehen.",
+      "duText": "Als der Bildschirm in der Maske schwarz wurde, puderte Thea dir gerade die Stirn. Der Pinsel blieb keine Sekunde stehen.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "thea",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:00:00",
+            "bis": "21:01:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "thea"
+      ],
+      "trenner": "thea",
+      "grundVerborgen": "Thea hat ihr vor der ersten Sendung die Hand gehalten. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_marlies_dunkel_allein",
+      "wer": "marlies",
+      "pfade": [
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Als der Bildschirm in der Maske schwarz wurde, saß sie allein vor dem Spiegel. Thea wollte nur schnell eine Nadel holen.",
+      "duText": "Als der Bildschirm in der Maske schwarz wurde, hast du allein vor dem Spiegel gesessen. Thea wollte nur schnell eine Nadel holen.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "thea",
+            "von": "21:00:10",
+            "bis": "21:00:50"
+          }
+        ]
+      },
+      "belastet": [
+        "thea"
+      ],
+      "trenner": "thea",
+      "grundVerborgen": "Thea hat ihr vor der ersten Sendung die Hand gehalten. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_marlies_telefon",
+      "wer": "marlies",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Vor der Sendung hörte sie Quast im Autorenzimmer telefonieren. Er sagte: „Das Ende bleibt, wie es ist.“",
+      "duText": "Vor der Sendung hast du Quast im Autorenzimmer telefonieren gehört. Er sagte: „Das Ende bleibt, wie es ist.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_telefon"
+        ]
+      },
+      "grundVerborgen": "Eine Ansagerin lauscht nicht an Türen, und schon gar nicht im Flur."
+    },
+    {
+      "id": "b_marlies_kisten",
+      "wer": "marlies",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Am Nachmittag trug ein Mann vom Faschingsverein drei Kisten mit Kostümen durch den Hof. Thea steckte einen Umschlag ein.",
+      "duText": "Am Nachmittag hast du gesehen, wie ein Mann vom Faschingsverein drei Kisten mit Kostümen durch den Hof trug. Thea steckte einen Umschlag ein.",
+      "beleg": {
+        "zeitleiste": [
+          "z_kisten"
+        ]
+      },
+      "belastet": [
+        "thea"
+      ],
+      "widerlegt": [
+        "luege_thea_fundus"
+      ],
+      "grundVerborgen": "Thea hat ihr vor der ersten Sendung die Hand gehalten. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_thea_dolch",
+      "wer": "thea",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Vor der Sendung legte sie den Theaterdolch auf das Tischchen neben dem Ohrensessel. Seine Klinge verschwindet im Griff.",
+      "duText": "Vor der Sendung hast du den Theaterdolch auf das Tischchen neben dem Ohrensessel gelegt. Seine Klinge verschwindet im Griff.",
+      "beleg": {
+        "zeitleiste": [
+          "z_dolch"
+        ]
+      }
+    },
+    {
+      "id": "b_bruno_umschlag",
+      "wer": "bruno",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Der Umschlag mit dem letzten Blatt war mit rotem Lack versiegelt. Quast steckte ihn in die Innentasche, dicht am Herzen.",
+      "duText": "Der Umschlag mit dem letzten Blatt war mit rotem Lack versiegelt. Du hast gesehen, wie Quast ihn in die Innentasche steckte.",
+      "beleg": {
+        "zeitleiste": [
+          "z_umschlag"
+        ]
+      }
+    },
+    {
+      "id": "b_vera_hand",
+      "wer": "vera",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Sechs Minuten nach neun rutschte Quasts Hand von der Lehne. Vera sagte ihren Satz: „Er ist tot.“ Beim zweiten Mal war es kein Text mehr.",
+      "duText": "Sechs Minuten nach neun rutschte Quasts Hand von der Lehne. Du sagtest deinen Satz: „Er ist tot.“ Beim zweiten Mal war es kein Text mehr.",
+      "beleg": {
+        "zeitleiste": [
+          "z_hand"
+        ]
+      }
+    },
+    {
+      "id": "b_voss_satz",
+      "wer": "voss",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Quast hielt am frühen Abend allen den Umschlag unter die Nase. Er sagte: „Heute bekommt jeder, was ihm zusteht.“",
+      "duText": "Quast hielt am frühen Abend allen den Umschlag unter die Nase, auch dir. Er sagte: „Heute bekommt jeder, was ihm zusteht.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_umschlag"
+        ]
+      }
+    },
+    {
+      "id": "b_vera_lippen",
+      "wer": "vera",
+      "pfade": [
+        "voss",
+        "bruno",
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln stand sie neben dem Geräuschetisch und bewegte nur die Lippen. Der Schrei kam vom Band.",
+      "duText": "Im Dunkeln hast du neben dem Geräuschetisch gestanden und nur die Lippen bewegt. Der Schrei kam vom Band.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "vera",
+          "ort": "am_geraeuschetisch",
+          "von": "21:00:00",
+          "bis": "21:01:00"
+        }
+      },
+      "grundVerborgen": "Wer das hört, weiß alles über ihre Stimme."
+    },
+    {
+      "id": "b_voss_zaehlt",
+      "wer": "voss",
+      "pfade": [
+        "vera",
+        "bruno",
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln saß er am Regiepult und zählte bis sechzig. Bei vierzig musste er husten, zum ersten Mal in sechs Folgen.",
+      "duText": "Im Dunkeln hast du am Regiepult gesessen und bis sechzig gezählt. Bei vierzig musstest du husten, zum ersten Mal in sechs Folgen.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "voss",
+          "ort": "am_regiepult",
+          "von": "21:00:00",
+          "bis": "21:01:00"
+        }
+      },
+      "grundVerborgen": "Er gibt keinen Fehler zu, auch kein Husten."
+    },
+    {
+      "id": "b_thea_pinsel",
+      "wer": "thea",
+      "pfade": [
+        "vera",
+        "voss",
+        "bruno"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln blieb sie in der Maske und puderte weiter. Der schwarze Bildschirm machte ihr Angst.",
+      "duText": "Im Dunkeln bist du in der Maske geblieben und hast weitergepudert. Der schwarze Bildschirm machte dir Angst.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "thea",
+          "ort": "am_schminktisch",
+          "von": "21:00:00",
+          "bis": "21:01:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, was am Nachmittag war."
+    },
+    {
+      "id": "b_bruno_hocker",
+      "wer": "bruno",
+      "pfade": [
+        "vera",
+        "voss"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln blieb er auf dem Hocker sitzen und schaute in den Sucher. Er sah nur Schwarz.",
+      "duText": "Im Dunkeln bist du auf dem Hocker sitzen geblieben und hast in den Sucher geschaut. Du hast nur Schwarz gesehen.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "bruno",
+          "ort": "an_kamera_2",
+          "von": "21:00:00",
+          "bis": "21:01:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand nach dem Koffer."
+    },
+    {
+      "id": "b_bruno_archiv",
+      "wer": "bruno",
+      "pfade": [
+        "thea"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Dunkeln schlich er ins Filmarchiv und holte eine leere Filmrolle für die nächste Hochzeit. Mit dem ersten Licht saß er wieder auf seinem Hocker.",
+      "duText": "Im Dunkeln bist du ins Filmarchiv geschlichen und hast eine leere Filmrolle für die nächste Hochzeit geholt. Mit dem ersten Licht hast du wieder auf deinem Hocker gesessen.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "bruno",
+          "ort": "am_filmregal",
+          "von": "21:00:00",
+          "bis": "21:01:00"
+        }
+      },
+      "eigenwissen": true,
+      "entlastet": [
+        "bruno"
+      ],
+      "grundVerborgen": "Die Filmrolle gehört dem Haus. Lieber sieht er verdächtig aus."
+    }
+  ]
+}
