@@ -86,6 +86,7 @@ def schreibe(sprache, akte, zeilen):
 
 
 PLATZHALTER = re.compile(r'\{[^{}]*\}|@\w+')
+EIGENNAMEN = re.compile('|'.join(map(re.escape, FELDER['eigennamen'])))
 
 
 def pruefe():
@@ -98,7 +99,7 @@ def pruefe():
         for t, u in da.items():
             if sorted(PLATZHALTER.findall(t)) != sorted(PLATZHALTER.findall(u)):
                 meldungen.append(f'Platzhalter: {quelle.get(t)}: {t[:50]} → {u[:50]}')
-            if re.search('[äöüßÄÖÜ„]', u) or not u.strip():
+            if re.search('[äöüßÄÖÜ„]', EIGENNAMEN.sub('', u)) or not u.strip():
                 meldungen.append(f'Zeichen: {quelle.get(t)}: {u[:60]}')
         print(f'{sprache}/{akte}: {len(da)} von {len(quelle)} Texten, {len(meldungen)} Befunde')
         for m in meldungen[:40]:

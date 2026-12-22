@@ -1,5 +1,7 @@
 // Die zweite Sprache der Inhalte (`content/sprachen/`): Die Tafeln greifen beim Laden, die Kennungen
 // bleiben, und in einer fertig übersetzten Akte steht kein deutscher Text mehr.
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
@@ -9,7 +11,7 @@ import 'package:mordakte_core/sprache.dart';
 
 /// Vollständig übersetzte Akten je Sprache.
 const fertig = {
-  'en': ['ravensmoor', 'schlosskeller'],
+  'en': ['ravensmoor', 'schlosskeller', 'gewoelbe'],
 };
 
 void main() {
@@ -35,9 +37,11 @@ void main() {
         expect([for (final f in andere.kanon.figuren) f['id']], [for (final f in de.kanon.figuren) f['id']]);
         expect(andere.kanon.fall['untertitel'], isNot(de.kanon.fall['untertitel']));
         expect(andere.texte.sammlung.bausteine.keys, de.texte.sammlung.bausteine.keys);
+        final felder = jsonDecode(await rootBundle.loadString('content/sprachen/felder.json')) as Map;
+        final eigennamen = RegExp((felder['eigennamen'] as List).cast<String>().map(RegExp.escape).join('|'));
         final deutsch = [
           for (final b in andere.texte.sammlung.bausteine.entries)
-            if (RegExp('[äöüßÄÖÜ„]').hasMatch(b.value)) '${b.key}: ${b.value}',
+            if (RegExp('[äöüßÄÖÜ„]').hasMatch(b.value.replaceAll(eigennamen, ''))) '${b.key}: ${b.value}',
         ];
         expect(deutsch, isEmpty);
         final karten = await ladeKartenKatalog();
