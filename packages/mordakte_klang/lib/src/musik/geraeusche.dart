@@ -33,6 +33,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'schritt_kies': (_kies, -20.5),
   'schritt_schnee': (_schnee, -21.5),
   'schritt_holz': (_holz, -21.5),
+  'schritt_sand': (_sand, -23.5),
   'tuer': (_tuer, -19),
   'klopfen': (_klopfen, -20),
   'donner': (_donnerschlag, -15.5),
@@ -41,6 +42,8 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'telefon': (_telefon, -17),
   'foto': (_foto, -20),
   'dia': (_dia, -21),
+  'ticken': (_ticken, -25),
+  'wecker': (_wecker, -18.5),
   'erfolg': (_erfolg, -14.5),
   'pech': (_pech, -14.5),
 };
@@ -311,6 +314,22 @@ Bus _schnee(int v) {
   return _raum(p, ziel: 0.55);
 }
 
+/// Wüstensand: Der Fuß sinkt weich ein, dann rieselt es nach.
+Bus _sand(int v) {
+  final z = KlangZufall(2500 + v);
+  final p = Float64List(_n(0.5));
+  _stoss(p, z, 0.006, 0.3, 0.03, [Filter.tief(190)], an: 0.014);
+  // Einsinken: ein dichtes, dunkles Zischen; der Ballen folgt leiser.
+  for (final (ab, a, dauer) in [(0.0, 0.5, 0.1), (0.13 + 0.03 * z.naechste(), 0.32, 0.12)]) {
+    _stoss(p, z, ab, a, dauer * 0.42, [Filter.band(1300 + 500 * z.naechste(), q: 0.5), Filter.tief(4200)], an: dauer * 0.35);
+  }
+  for (var k = 0; k < 150; k++) {
+    final x = math.pow(z.naechste(), 1.5).toDouble();
+    _korn(p, z, 0.03 + 0.38 * x, 0.05 * math.pow(z.naechste(), 2) * (1 - 0.8 * x), 2400, 7000, 0.004);
+  }
+  return _raum(p, ziel: 0.5);
+}
+
 /// Dielen: hohl, mit ein wenig Spiel; manche knarren.
 Bus _holz(int v) {
   final z = KlangZufall(2400 + v);
@@ -459,6 +478,36 @@ Bus _streichholz(int v) {
     _korn(p, z, 0.17 + 0.8 * math.pow(z.naechste(), 1.8), 0.22 * math.pow(z.naechste(), 2), 1500, 6000, 0.006);
   }
   return _raum(p, raum: _kammer, hall: 0.08, nach: 0.1, ziel: 0.55);
+}
+
+/// Taschenuhr: Fassung 1 tickt, Fassung 2 tackt.
+Bus _ticken(int v) {
+  final z = KlangZufall(3900 + v);
+  final p = Float64List(_n(0.16));
+  final um = v == 1 ? 1.0 : 0.84;
+  _Moden werk(double a) => [(2350 * um, 0.5 * a, 0.022), (3900 * um, 0.4 * a, 0.014), (6100 * um, 0.18 * a, 0.008), (820 * um, 0.3 * a, 0.03)];
+  // Anker und Hemmrad treffen kurz hintereinander.
+  _stoss(p, z, 0.001, 0.5, 0.0008, [Filter.hoch(1800)]);
+  _koerper(p, z, 0.001, 0.5, werk(1), streu: 0.01);
+  _koerper(p, z, 0.012, 0.3, werk(0.7), streu: 0.01);
+  return _raum(p, raum: Raum.zimmer, hall: 0.12, nach: 0.2, ziel: 0.5);
+}
+
+/// Die Zeit ist um: Der Klöppel schnarrt zwischen zwei kleinen Glocken und
+/// läuft aus, während die Feder nachlässt.
+Bus _wecker(int v) {
+  final z = KlangZufall(3950 + v);
+  final p = Float64List(_n(2.3));
+  _Moden schale(double f) => [(f, 0.5, 0.6), (f * 1.008, 0.3, 0.5), (f * 2.42, 0.35, 0.32), (f * 4.1, 0.2, 0.18), (f * 6.2, 0.1, 0.1)];
+  final a = schale(1780), c = schale(2110);
+  var t = 0.01;
+  for (var k = 0; t < 1.5; k++) {
+    final kraft = 0.24 * (1 - 0.6 * weich((t - 0.7) / 0.8));
+    _koerper(p, z, t, kraft, k.isEven ? a : c, streu: 0.0006);
+    _stoss(p, z, t, 0.35 * kraft, 0.001, [Filter.hoch(2500)]);
+    t += 1 / (27 - 13 * weich((t - 0.6) / 0.9));
+  }
+  return _raum(p, raum: Raum.zimmer, hall: 0.2, nach: 0.5, ziel: 0.55);
 }
 
 /// Altes Tischtelefon: Der Klöppel springt zwischen zwei Schalen.

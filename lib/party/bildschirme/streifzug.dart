@@ -7,6 +7,7 @@ import 'package:mordakte_core/runden.dart' show RundenUhr;
 
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
+import '../../klang/regie.dart';
 import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
@@ -1090,6 +1091,7 @@ class _UhrKurzState extends State<_UhrKurz> {
       _takt = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
         setState(() {});
+        Musikregie.instanz.uhr(widget.uhr.rest(widget.jetzt()));
         if (widget.uhr.abgelaufen(widget.jetzt())) {
           _takt?.cancel();
           _takt = null;

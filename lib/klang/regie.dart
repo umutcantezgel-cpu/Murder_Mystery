@@ -204,6 +204,23 @@ class Musikregie {
     if (nach.fund == null && von.fund != null) k.spiele('feder', laut: 0.7);
   }
 
+  int _uhrSekunde = -1;
+
+  /// Rundenuhr mit [restMs] Restzeit: Die letzten zehn Sekunden ticken, dann
+  /// schnarrt der Wecker. Zeigen zwei Anzeigen dieselbe Uhr, klingt sie einmal.
+  void uhr(int restMs) {
+    final sekunde = (restMs / 1000).ceil();
+    if (sekunde == _uhrSekunde) return;
+    final vorher = _uhrSekunde;
+    _uhrSekunde = sekunde;
+    if (sekunde > 10) return;
+    if (sekunde > 0) {
+      Klang.instanz.spiele('ticken', laut: 0.9, streuung: 0);
+    } else if (vorher > 0) {
+      Klang.instanz.spiele('wecker', laut: 0.8, streuung: 0);
+    }
+  }
+
   /// Dieses Gerät ist Gast eines Online-Abends. Es schweigt, auch danach auf
   /// der Belohnungsseite, bis es selbst einen Abend führt oder neu startet:
   /// Sechs Telefone mit Titelmusik am selben Tisch wären ein Durcheinander.

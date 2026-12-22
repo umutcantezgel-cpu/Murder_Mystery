@@ -17,6 +17,7 @@ const Map<String, int> geraeuschNamen = {
   'schritt_kies': 5,
   'schritt_schnee': 5,
   'schritt_holz': 5,
+  'schritt_sand': 5,
   'tuer': 3,
   'klopfen': 2,
   'donner': 3,
@@ -25,6 +26,8 @@ const Map<String, int> geraeuschNamen = {
   'telefon': 1,
   'foto': 1,
   'dia': 3,
+  'ticken': 2,
+  'wecker': 1,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,
