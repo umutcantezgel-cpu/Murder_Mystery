@@ -8,7 +8,7 @@ ziel="$2"
 paket=de.codayweb.mordakte
 mkdir -p "$ziel"
 
-adb wait-for-device
+timeout 180 adb wait-for-device
 for _ in $(seq 90); do
   if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then break; fi
   sleep 2

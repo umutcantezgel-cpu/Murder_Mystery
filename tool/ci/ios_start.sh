@@ -33,7 +33,9 @@ for art in "iPhone" "iPad"; do
   xcrun simctl io "$id" screenshot "$ziel/$art-1-start.png"
   sleep 45
   xcrun simctl io "$id" screenshot "$ziel/$art-2-name.png"
-  if ! xcrun simctl spawn "$id" launchctl list | grep -q "$paket"; then
+  # Erst ganz lesen, dann suchen: Bricht grep die Leitung früh ab, gälte die App fälschlich als beendet.
+  laufend="$(xcrun simctl spawn "$id" launchctl list)"
+  if [[ "$laufend" != *"$paket"* ]]; then
     echo "Die App läuft auf $art nicht mehr." >&2
     tail -n 60 "$protokoll" >&2
     cat ~/Library/Logs/DiagnosticReports/Runner*.ips 2>/dev/null | head -c 8000 >&2 || true

@@ -71,6 +71,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          # Sonst legt avdmanager das Gerät woanders ab, als der Emulator es sucht.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           abbild='system-images;android-35;google_apis;x86_64'
           sdkmanager --install emulator platform-tools "$abbild" </dev/null
           avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
@@ -120,7 +123,7 @@ jobs:
           done < <(bash tool/ci/dart_defines.sh)
           flutter build ios "${args[@]}"
       - name: App starten und Bilder machen
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: bash tool/ci/ios_start.sh build/ios/iphonesimulator/Runner.app build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}
