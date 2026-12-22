@@ -73,6 +73,12 @@ Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts
 `test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter
 genannt wird und dass die Rechtstexte zum Quelltext passen.
 
+## Wenn das Spiel auf Englisch erscheint
+Bis dahin ist Deutsch die einzige Sprache des Spiels, und jeder englische Text sagt das. Danach an diesen Stellen ändern:
+- `ios/Runner/Info.plist`: `en` unter `CFBundleLocalizations`, sonst nennt der App Store weiter nur Deutsch
+- `metadata/android/en-US/`, `metadata/ios/en-US/` und `metadata/ios/review_information/notes.txt`: Hinweise auf „in German“ streichen
+- `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`: ebenso, danach mit englischer Oberfläche neu aufnehmen
+
 ## Anforderungen der Stores (Stand Dezember 2026)
 - Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
 - Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das neueste stabile Xcode
