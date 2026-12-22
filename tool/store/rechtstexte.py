@@ -4,6 +4,7 @@
 Quelle:  store/recht/{datenschutz,impressum}.{de,en}.md und store/recht/betreiber.json
 Ergebnis: web/datenschutz.html, web/privacy.html, web/impressum.html, web/legal.html
           assets/recht/*.md (Seite „Datenschutz und Impressum“ in der App)
+          store/metadata/ios/*/{privacy,support,marketing}_url.txt, sobald `webadresse` in betreiber.json steht
 
   python3 tool/store/rechtstexte.py                 schreibt alle Dateien neu
   python3 tool/store/rechtstexte.py --pruefen       Fehler, wenn sie nicht zum Quelltext passen
@@ -74,6 +75,7 @@ def als_html(text, sprache, titel, gegenstueck):
 body {{ margin: 0; background: #0D0C11; color: #2A211B; font: 17px/1.6 Georgia, "Times New Roman", serif; }}
 main {{ max-width: 44rem; margin: 2rem auto; padding: 1.5rem clamp(1.1rem, 5vw, 3rem) 2.5rem; background: #F2EBDD; }}
 header, footer {{ max-width: 44rem; margin: 1.5rem auto; padding: 0 1.1rem; color: #B9AEA0; font-size: 15px; }}
+header a {{ text-decoration: none; }}
 header strong {{ color: #F3D58C; letter-spacing: .16em; font-size: 20px; }}
 header a, footer a {{ color: #F6C77E; margin-right: 1.2em; }}
 h1 {{ font-size: 1.9rem; line-height: 1.2; }}
@@ -83,7 +85,7 @@ li {{ margin: .35rem 0; }}
 </style>
 </head>
 <body>
-<header><strong>MORDAKTE</strong></header>
+<header><a href="{'spiel.html' if sprache == 'de' else 'game.html'}"><strong>MORDAKTE</strong></a></header>
 <main>
 {chr(10).join(teile)}
 </main>
@@ -103,6 +105,13 @@ def ergebnisse():
         dateien[WURZEL / "web" / seite] = als_html(text, sprache, titel, gegenstueck)
         if sprache == "de":
             dateien[WURZEL / "assets" / "recht" / f"{art}.md"] = text
+    adresse = str(betreiber.get("webadresse", "")).strip().rstrip("/")
+    if adresse:
+        for ordner, spiel, datenschutz in (("de-DE", "spiel.html", "datenschutz.html"), ("en-US", "game.html", "privacy.html")):
+            ziel = WURZEL / "store" / "metadata" / "ios" / ordner
+            dateien[ziel / "marketing_url.txt"] = f"{adresse}/{spiel}\n"
+            dateien[ziel / "support_url.txt"] = f"{adresse}/{spiel}#hilfe\n"
+            dateien[ziel / "privacy_url.txt"] = f"{adresse}/{datenschutz}\n"
     return betreiber, dateien
 
 

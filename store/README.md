@@ -22,10 +22,14 @@ Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts
    dann `python3 tool/store/rechtstexte.py` ausführen und alles einchecken. Damit stehen die Angaben auf den
    Seiten `datenschutz.html`, `privacy.html`, `impressum.html`, `legal.html` und in der App (Profil →
    Datenschutz und Impressum). Ohne sie lädt der Ablauf nichts hoch.
-2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Am schnellsten geht GitHub
-   Pages: Repository → Settings → Pages → Source: **GitHub Actions**. Nach dem nächsten Lauf auf `main` liegt die
-   Seite unter `https://umutcantezgel-cpu.github.io/Murder_Mystery/datenschutz.html`. Eine eigene Domain geht auch.
-   Die Adressen dann in `metadata/ios/<sprache>/privacy_url.txt` und `support_url.txt` (Impressum) eintragen.
+2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Die Seiten gehören zum
+   Web-Build: `spiel.html` und `game.html` stellen das Spiel vor und enthalten die Hilfe, dazu kommen
+   `datenschutz.html` und `impressum.html`. Eine Netlify-Seite ist schon mit dem Repository verbunden, nach dem Zusammenführen liegen sie
+   dort. Den Namen der Netlify-Seite kann man in ihren Einstellungen ändern (Domain management), eine eigene Domain
+   geht auch. GitHub Pages ist die zweite Möglichkeit: Repository → Settings → Pages → Source: **GitHub Actions**.
+   Die Adresse ohne Schrägstrich am Ende als `webadresse` in `store/recht/betreiber.json` eintragen, den Anbieter als
+   `webseite_hoster`, dann `python3 tool/store/rechtstexte.py` und `node tool/store/webseite.mjs` ausführen. Damit
+   entstehen auch die Adressen für den App Store.
 3. **Google Play.**
    - Entwicklerkonto anlegen (einmalig 25 US-Dollar) und die Identität bestätigen.
    - App anlegen: Name „Mordakte“, Standardsprache Deutsch, Spiel, kostenlos.
@@ -56,6 +60,8 @@ Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts
 ## Selbst bauen
 - Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)
 - Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`
+- Webseite zum Spiel: Texte in `tool/store/webseite_texte.mjs`, dann `node tool/store/webseite.mjs`; mit `--bilder` nimmt es
+  auch die Bilder neu auf
 - Play-Paket: `bash tool/ci/build_aab.sh`, iOS-Archiv (nur auf dem Mac): `bash tool/ci/build_ios_store.sh`
 
 `test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter

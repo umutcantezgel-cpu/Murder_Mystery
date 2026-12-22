@@ -70,6 +70,16 @@ void main() {
     expect(lauf.exitCode, 0, reason: '${lauf.stderr}');
   });
 
+  test('Die Webseite zum Spiel nennt jede Akte', () {
+    final akten = jsonDecode(File('content/party/akten.json').readAsStringSync()) as Map<String, Object?>;
+    for (final seite in ['spiel.html', 'game.html']) {
+      final text = File('web/$seite').readAsStringSync();
+      for (final akte in akten['akten'] as List) {
+        expect(text, contains('>${(akte as Map)['titel']}</h3>'), reason: '$seite (tool/store/webseite_texte.mjs)');
+      }
+    }
+  });
+
   test('Android und iOS beschreiben dasselbe', () {
     for (final sprache in ['de-DE', 'en-US']) {
       expect(_lies('ios/$sprache/description.txt'), _lies('android/$sprache/full_description.txt'));
