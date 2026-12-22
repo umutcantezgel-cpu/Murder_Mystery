@@ -40,7 +40,7 @@ class PropPainter {
   static const _darkMetal = Color(0xFF2B2C31);
 
   /// Haben animierte Teile.
-  static const dynamicTypes = {'fireplace', 'candles', 'tv', 'vending', 'neon_sign', 'clock', 'lamp'};
+  static const dynamicTypes = {'fireplace', 'candles', 'tv', 'vending', 'neon_sign', 'clock', 'lamp', 'party_brunnen'};
 
   /// Bildfeld, in dem sich [p] von selbst regt (Flamme, Flimmern, Pendel);
   /// `null`, wenn das Ding stillsteht.
@@ -52,6 +52,7 @@ class PropPainter {
       'vending' => (0.38, 1.52),
       'neon_sign' => (0.44, 1.26),
       'clock' => (0.54, 1.24),
+      'party_brunnen' => (0.1, 0.9),
       _ => null,
     };
     if (p == null || hoehen == null) return null;
@@ -1160,6 +1161,8 @@ class PropPainter {
           pen.c.drawRect(const Rect.fromLTRB(0.11, 0.42, 0.65, 1.37), Paint()..color = withAlpha(const Color(0xFFDDEEFF), a));
           pen.c.drawRect(const Rect.fromLTRB(0.08, 1.38, 0.92, 1.47), Paint()..color = withAlpha(mix(parseHex(p.color) ?? const Color(0xFFFF4A5A), _white, 0.4), 0.9));
         });
+      case 'party_brunnen':
+        _party.brunnenWasser(pen, t);
       case 'neon_sign':
         _neon(pen, p, t, seed);
       case 'clock':

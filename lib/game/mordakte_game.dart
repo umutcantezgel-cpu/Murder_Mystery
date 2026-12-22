@@ -11,6 +11,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../klang/klang.dart';
 import '../session/game_session.dart';
 import 'iso_math.dart';
+import 'scene/belebung.dart';
 import 'scene/figure_painter.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
@@ -661,6 +662,7 @@ class MordakteGame extends Game with KeyboardEvents {
   }
 
   void dispose() {
+    _belebung?.dispose();
     _scene?.dispose();
     _scene = null;
     for (final sz in _szenen.values) {
@@ -843,6 +845,8 @@ class MordakteGame extends Game with KeyboardEvents {
     _standbild = Standbild(_scene!, _bogenAufloesung);
     _lighting?.dispose();
     _lighting = LightingRenderer(_pal);
+    _belebung?.dispose();
+    _belebung = Belebung(_pal);
     _weather = WeatherSystem(ThemeDef.weathers.contains(s.theme.weather) ? s.theme.weather : 'none', _pal);
     _tracks.clear();
     _hasPos = false;
@@ -1839,6 +1843,9 @@ class MordakteGame extends Game with KeyboardEvents {
       _renderPhasenLicht(canvas, view, scene, phase, s, cull, t, umgUnten ? aussen : null);
     }
 
+    // 4a) Staub im Licht, Funken, Atem, Bodennebel
+    if (_fuehrung?.bewegungReduziert != true) _renderBelebung(canvas, scene, cull, t, nacht: umgUnten);
+
     // 4b) Nebel des Krieges (Partymodus), nur im Sichtbereich
     _renderNebel(canvas, scene, cull);
 
@@ -1910,6 +1917,16 @@ class MordakteGame extends Game with KeyboardEvents {
   Path? _wetterFlaeche(StaticScene scene) {
     final wetter = _weather;
     if (wetter == null || !wetter.faellt || wetter.intensity >= 0.98) return null;
+    return _freiluftWelt(scene).transform(Float64List.fromList([
+      _zoom, 0, 0, 0, //
+      0, _zoom, 0, 0, //
+      0, 0, 1, 0, //
+      size.x / 2 - _cam.dx * _zoom, size.y * _camY - _cam.dy * _zoom, 0, 1,
+    ]));
+  }
+
+  /// Fläche im Freien in Weltkoordinaten: alles außer den Innenräumen.
+  Path _freiluftWelt(StaticScene scene) {
     final id = scene.scenario.id;
     if (_freiluft == null || _freiluftFuer != id) {
       final m = scene.scenario.map;
@@ -1917,12 +1934,50 @@ class MordakteGame extends Game with KeyboardEvents {
       _freiluft = Path.combine(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
       _freiluftFuer = id;
     }
-    return _freiluft!.transform(Float64List.fromList([
-      _zoom, 0, 0, 0, //
-      0, _zoom, 0, 0, //
-      0, 0, 1, 0, //
-      size.x / 2 - _cam.dx * _zoom, size.y * _camY - _cam.dy * _zoom, 0, 1,
-    ]));
+    return _freiluft!;
+  }
+
+  Belebung? _belebung;
+
+  /// Figuren im Schnee, deren Atem man sieht (aus [_merkeSchatten]).
+  final List<Atmender> _atmende = [];
+
+  /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
+  static const _nebelKulissen = {'garten', 'burg', 'schloss', 'gleis'};
+
+  /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
+  void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
+    final b = _belebung;
+    if (b == null) return;
+    final map = scene.map;
+    final faellt = _weather?.faellt ?? false;
+    if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
+      c.save();
+      c.clipPath(_freiluftWelt(scene));
+      b.bodennebel(c, cull, scene.worldBounds, t, 0.42);
+      c.restore();
+    }
+    if (nacht) {
+      for (final l in _glows(scene, cull, t)) {
+        final raum = map.roomAt(l.x.floor(), l.y.floor());
+        if (raum == null || raum.outdoor) {
+          if (!faellt) b.falter(c, cull, l, t);
+        } else if (_nebelSicht(l.x, l.y) > 0.5) {
+          b.lampenStaub(c, cull, l, t);
+        }
+      }
+    }
+    for (final p in scene.lightProps) {
+      if (p.type != 'fireplace' || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
+      final ost = scene.propAt[Pt(p.x, p.y)]?.east ?? false;
+      b.funken(c, cull, p.x + (ost ? 0.6 : 0.5), p.y + (ost ? 0.5 : 0.6), t);
+    }
+    for (final f in _fensterLicht(scene, cull)) {
+      b.fensterStaub(c, cull, f, t, nacht ? 0.55 : 0.4);
+    }
+    for (final a in _atmende) {
+      b.atem(c, cull, a, t);
+    }
   }
 
   /// Silhouette der Karte (Kacheln samt Wandhöhe) in Welt-Bildkoordinaten, zeilenweise.
@@ -2627,6 +2682,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final w = _world;
     final items = <_Ding>[];
     _schatten.clear();
+    _atmende.clear();
     // Figur samt Schatten, Ring und ausgestreckten Armen
     Rect figur(Offset o) => Rect.fromLTRB(o.dx - 32, o.dy - 92, o.dx + 32, o.dy + 14);
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
@@ -2699,8 +2755,8 @@ class MordakteGame extends Game with KeyboardEvents {
       final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
       final ruhe = _ext?.ruheAnimation == true && tr.move < 0.3 ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
-      _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
+      _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
       items.add((
         tiefe: tr.x + tr.y,
         rang: 2,
@@ -2726,7 +2782,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final walk = isMe ? _walk : tr!.walk;
       final move = isMe ? _moveAmt : tr!.move;
       final ghost = d.life == LifeState.ghost;
-      if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look);
+      if (!ghost && !d.hidden) _merkeSchatten(scene, 'd:${d.id}', x, y, look, facing);
       items.add((
         tiefe: x + y,
         rang: 2,
@@ -2787,8 +2843,11 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Merkt den Schatten einer Figur bei ([x], [y]) vor; gezeichnet wird er mit
   /// dem Boden, also unter allen Möbeln.
-  void _merkeSchatten(StaticScene scene, String id, double x, double y, FigureLook look) {
+  void _merkeSchatten(StaticScene scene, String id, double x, double y, FigureLook look, double blick) {
     final hier = scene.map.roomAt(x.floor(), y.floor());
+    if (scene.scenario.theme.weather == 'snow' && (hier?.outdoor ?? false)) {
+      _atmende.add((x: x, y: y, blick: blick, takt: fnv32(id)));
+    }
     var z = _schattenRaum[id] ?? (raum: hier?.id, grad: 1.0);
     // Türen gehören keinem Raum: Dort gilt der letzte Raum weiter.
     final wechselt = hier != null && hier.id != z.raum;

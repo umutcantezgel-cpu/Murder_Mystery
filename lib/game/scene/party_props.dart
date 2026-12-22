@@ -536,19 +536,34 @@ class PartyProps {
     pen.cylinder(0.5, 0.5, 0.08, 0.68, 0.8, stein, rTop: 0.21, top: shade(stein, 0.2));
     pen.oval(0.5, 0.5, 0.801, 0.18, pen.fill(const Color(0xFF3B687C)));
     pen.sphere(0.5, 0.5, 0.86, 0.05, shade(stein, 0.1));
-    // Wasser läuft über den Schalenrand.
-    final strahl = pen.stroke(const Color(0x8CC4E4F0), 1.1);
+  }
+
+  /// Bewegtes Wasser: Strahlen über den Schalenrand, Tropfen und Ringe.
+  void brunnenWasser(IsoPen pen, double t) {
+    final c = pen.c;
+    for (var i = 0; i < 3; i++) {
+      final k = (t * 0.45 + i / 3) % 1.0;
+      c.drawOval(pen.groundOval(0.5, 0.5, 0.325, 0.28 + k * 0.09), pen.stroke(withAlpha(_white, 0.24 * (1 - k)), 0.7));
+    }
+    final strahl = pen.stroke(const Color(0x7AC4E4F0), 1.1);
     for (var i = 0; i < 7; i++) {
       final a = math.pi * (0.04 + i * 0.153);
       final von = pen.p(0.5, 0.5, 0.79) + Offset(math.cos(a) * 0.21 * IsoPen.rx, math.sin(a) * 0.21 * IsoPen.ry);
       final bis = pen.p(0.5, 0.5, 0.33) + Offset(math.cos(a) * 0.28 * IsoPen.rx, math.sin(a) * 0.28 * IsoPen.ry);
+      final knick = Offset(bis.dx, von.dy + 3);
       c.drawPath(
         Path()
           ..moveTo(von.dx, von.dy)
-          ..quadraticBezierTo(bis.dx, von.dy + 3, bis.dx, bis.dy),
+          ..quadraticBezierTo(knick.dx, knick.dy, bis.dx, bis.dy),
         strahl,
       );
-      c.drawOval(Rect.fromCenter(center: bis, width: 4.6, height: 2), pen.stroke(const Color(0x80DDF1F8), 0.7));
+      for (var n = 0; n < 2; n++) {
+        final k = (t * 1.5 + i * 0.37 + n * 0.5) % 1.0;
+        final o = Offset.lerp(Offset.lerp(von, knick, k), Offset.lerp(knick, bis, k), k)!;
+        c.drawCircle(o, 0.85, pen.fill(const Color(0xD9EAF7FC)));
+      }
+      final r = (t * 1.5 + i * 0.37) % 1.0;
+      c.drawOval(Rect.fromCenter(center: bis, width: 2 + r * 5, height: 0.9 + r * 2.2), pen.stroke(withAlpha(const Color(0xFFDDF1F8), 0.6 * (1 - r)), 0.7));
     }
   }
 
