@@ -1,0 +1,43 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../ui/haptics.dart';
+
+/// Wie fest das Telefon in der Hand tippt.
+enum Druck { leicht, mittel, schwer }
+
+/// Geräusche und Einsätze, die man auch spürt: Millisekunden nach dem Beginn und
+/// Stärke. Die Zeiten folgen den Schlägen in den Aufnahmen. Nur die großen
+/// Augenblicke des Abends; Knöpfe, Blätter und Schritte bleiben ruhig.
+const Map<String, List<(int, Druck)>> fuehlbar = {
+  'stempel': [(0, Druck.mittel)],
+  'siegel': [(0, Druck.schwer), (110, Druck.leicht)],
+  'klopfen': [(0, Druck.mittel), (210, Druck.mittel), (530, Druck.mittel)],
+  'wuerfel': [(0, Druck.leicht), (170, Druck.leicht), (320, Druck.leicht), (420, Druck.mittel)],
+  'karte': [(0, Druck.leicht)],
+  'foto': [(0, Druck.mittel)],
+  'erfolg': [(0, Druck.leicht), (120, Druck.mittel)],
+  'pech': [(10, Druck.schwer), (870, Druck.mittel)],
+  'ticken': [(0, Druck.leicht)],
+  'wecker': [(0, Druck.schwer), (300, Druck.schwer), (600, Druck.schwer)],
+  'stich_auftakt': [(0, Druck.mittel)],
+  'stich_runde': [(0, Druck.mittel)],
+  'stich_anklage': [(0, Druck.schwer)],
+  'stich_enthuellung': [(0, Druck.schwer)],
+};
+
+/// Lässt das Telefon zum Klang [name] tippen. Ob es das darf, regelt das Gerät
+/// (Systemeinstellung für Haptik); Browser und Rechner bleiben still.
+void fuehle(String name) {
+  if (kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
+  for (final (ms, druck) in fuehlbar[name] ?? const <(int, Druck)>[]) {
+    ms == 0 ? _tippe(druck) : Timer(Duration(milliseconds: ms), () => _tippe(druck));
+  }
+}
+
+void _tippe(Druck d) => switch (d) {
+      Druck.leicht => Haptics.light(),
+      Druck.mittel => Haptics.medium(),
+      Druck.schwer => Haptics.heavy(),
+    };

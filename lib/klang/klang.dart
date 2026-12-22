@@ -9,6 +9,7 @@ import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, gerae
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
+import 'fuehlbar.dart';
 import 'klang_umgebung.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
@@ -198,11 +199,14 @@ class Klang {
   /// zwischen ihnen und nimmt nie zweimal dieselbe; [streuung] verändert die
   /// Tonhöhe leicht, damit Wiederholungen lebendig klingen. [nach] wartet.
   void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, Duration nach = Duration.zero}) {
-    if (!_bereit || !an.value || _verborgen) return;
+    if (!_gestartet || _verborgen) return;
     if (nach > Duration.zero) {
       Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe));
       return;
     }
+    // Zu spüren ist der Augenblick auch bei ausgeschaltetem Ton.
+    fuehle(name);
+    if (!_bereit || !an.value) return;
     final fassungen = _geraeusche[name];
     if (fassungen == null || fassungen.isEmpty) return;
     var n = _zufall.nextInt(fassungen.length);
@@ -422,11 +426,13 @@ class Klang {
   /// Kurzer musikalischer Einsatz (`stich_fund`, `ende_meister` …) in der
   /// [tonart] der Musik, die zurückweicht und danach wiederkommt. [nach] wartet.
   void stich(String name, {double laut = 1, double weichen = 0.25, Duration nach = Duration.zero}) {
-    if (!_bereit || !an.value || _verborgen || musik <= 0) return;
+    if (!_gestartet || _verborgen) return;
     if (nach > Duration.zero) {
       Timer(nach, () => stich(name, laut: laut, weichen: weichen));
       return;
     }
+    fuehle(name);
+    if (!_bereit || !an.value || musik <= 0) return;
     if (protokoll) debugPrint('KLANG stich=$name');
     unawaited(_hole(name).then((q) {
       if (q == null || !an.value) return;
