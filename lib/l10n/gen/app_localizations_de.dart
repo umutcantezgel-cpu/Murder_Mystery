@@ -148,7 +148,7 @@ class LDe extends L {
 
   @override
   String get party_solo_gruppenwahl =>
-      'Die Bots haben verdeckt gewählt. Sie kooperieren mit 70 % Wahrscheinlichkeit. Nur die Täterrolle kann mit ihrer Wahl sabotieren; Stimmen und Hinweisqualität bleiben geheim.';
+      'Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.';
 
   @override
   String get party_solo_gast => 'Diese Figur wird vom Spiel übernommen.';

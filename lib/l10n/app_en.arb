@@ -39,7 +39,7 @@
   "party_solo_gehoert": "Heard it, next conversation",
   "party_solo_vorheriges": "Previous conversation",
   "party_solo_fertig": "You have heard every statement. Now you decide on the map.",
-  "party_solo_gruppenwahl": "The bots have chosen in secret. There is a 70% chance that they co-operate. Only the culprit can sabotage with their choice; votes and the quality of hints stay secret.",
+  "party_solo_gruppenwahl": "The guests have secretly decided whether to help you. Only the culprit can use this to harm you. You won't find out who chose what.",
   "party_solo_gast": "The game plays this character.",
   "party_solo_npc": "Guest without a voting role",
   "party_solo_notizen": "Conversations you heard",

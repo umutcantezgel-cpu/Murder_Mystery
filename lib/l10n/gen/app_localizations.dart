@@ -334,7 +334,7 @@ abstract class L {
   /// No description provided for @party_solo_gruppenwahl.
   ///
   /// In de, this message translates to:
-  /// **'Die Bots haben verdeckt gewählt. Sie kooperieren mit 70 % Wahrscheinlichkeit. Nur die Täterrolle kann mit ihrer Wahl sabotieren; Stimmen und Hinweisqualität bleiben geheim.'**
+  /// **'Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.'**
   String get party_solo_gruppenwahl;
 
   /// No description provided for @party_solo_gast.

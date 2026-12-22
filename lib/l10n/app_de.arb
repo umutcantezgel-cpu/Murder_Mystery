@@ -74,7 +74,7 @@
   "party_solo_gehoert": "Gehört – nächstes Gespräch",
   "party_solo_vorheriges": "Vorheriges Gespräch",
   "party_solo_fertig": "Alle Aussagen gehört. Jetzt entscheidest du auf der Karte.",
-  "party_solo_gruppenwahl": "Die Bots haben verdeckt gewählt. Sie kooperieren mit 70 % Wahrscheinlichkeit. Nur die Täterrolle kann mit ihrer Wahl sabotieren; Stimmen und Hinweisqualität bleiben geheim.",
+  "party_solo_gruppenwahl": "Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.",
   "party_solo_gast": "Diese Figur wird vom Spiel übernommen.",
   "party_solo_npc": "Gast ohne Stimmrolle",
   "party_solo_notizen": "Gehörte Gespräche",

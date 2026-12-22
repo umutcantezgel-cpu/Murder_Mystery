@@ -148,7 +148,7 @@ class LEn extends L {
 
   @override
   String get party_solo_gruppenwahl =>
-      'The bots have chosen in secret. There is a 70% chance that they co-operate. Only the culprit can sabotage with their choice; votes and the quality of hints stay secret.';
+      'The guests have secretly decided whether to help you. Only the culprit can use this to harm you. You won\'t find out who chose what.';
 
   @override
   String get party_solo_gast => 'The game plays this character.';
