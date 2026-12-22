@@ -90,7 +90,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         if: ${{ inputs.hochladen }}
         with:
-          ruby-version: '3.3'
+          ruby-version: '3.4'
           working-directory: store
           bundler-cache: true
       - name: Entwurf im internen Test anlegen
@@ -144,7 +144,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         if: ${{ inputs.hochladen }}
         with:
-          ruby-version: '3.3'
+          ruby-version: '3.4'
           working-directory: store
           bundler-cache: true
       - name: Zu TestFlight hochladen

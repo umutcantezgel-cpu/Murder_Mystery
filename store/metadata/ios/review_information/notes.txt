@@ -1,0 +1,7 @@
+No account or login is needed. The game is in German.
+
+Quickest way to see the game: enter any name on first launch, then tap "Sofort ermitteln" (investigate now). This starts a solo case with bots.
+
+Online play ("Jeder am eigenen Gerät", everyone on their own device) needs a second device: on the first, tap "Neuer Abend", choose a case, then "Jeder am eigenen Gerät" and "Raum öffnen". On the second, tap "Beitreten" and enter the room code. There is no matchmaking, no chat and no user-generated content visible to strangers; the only free text is a player name shown to people who were given the room code.
+
+The privacy policy is also in the app: Profil, then "Datenschutz und Impressum".

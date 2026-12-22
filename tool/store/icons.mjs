@@ -1,6 +1,6 @@
-// Zeichnet alle App-Icons, Startbilder und die Store-Grafiken aus `zeichen.mjs` neu.
+// Zeichnet alle App-Icons, Startbilder und das Store-Icon aus `zeichen.mjs` neu.
 // Aufruf: node tool/store/icons.mjs
-// Ergebnis: android/app/src/main/res, ios/Runner/Assets.xcassets, store/metadata/…/images.
+// Ergebnis: android/app/src/main/res, ios/Runner/Assets.xcassets, web/, store/metadata/…/images.
 // Voraussetzung: Playwright wie in tool/e2e/README.md.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +11,6 @@ const repo = path.resolve(import.meta.dirname, '../..');
 const res = path.join(repo, 'android/app/src/main/res');
 const assets = path.join(repo, 'ios/Runner/Assets.xcassets');
 const schrift = (await fs.readFile(path.join(repo, 'assets/fonts/PlayfairDisplay-Variabel.ttf'))).toString('base64');
-const maschine = (await fs.readFile(path.join(repo, 'assets/fonts/SpecialElite-Regular.ttf'))).toString('base64');
 
 const browser = await starteBrowser();
 const seite = await browser.newPage();
@@ -21,7 +20,6 @@ async function foto(html, breite, hoehe, datei, { durchsichtig = false } = {}) {
   await seite.setViewportSize({ width: breite, height: hoehe });
   await seite.setContent(`<style>
     @font-face { font-family: Playfair; src: url(data:font/ttf;base64,${schrift}); font-weight: 400 900; }
-    @font-face { font-family: Maschine; src: url(data:font/ttf;base64,${maschine}); }
     html, body { margin: 0; width: ${breite}px; height: ${hoehe}px; overflow: hidden; }
     img { display: block; }
     </style>${html}`);
@@ -63,15 +61,18 @@ for (const [endung, faktor] of [['', 1], ['@2x', 2], ['@3x', 3]]) {
   await foto(start(faktor), 240 * faktor, 250 * faktor, path.join(assets, `LaunchImage.imageset/LaunchImage${endung}.png`), { durchsichtig: true });
 }
 
-// Google Play: Icon 512 × 512 und Funktionsgrafik 1024 × 500.
-const unterzeilen = { 'de-DE': 'Ein Krimi-Abend für alle am Tisch', 'en-US': 'A murder mystery night, in German' };
-for (const [sprache, zeile] of Object.entries(unterzeilen)) {
-  const ziel = path.join(repo, 'store/metadata/android', sprache, 'images');
-  await quadrat(zeichen.voll(), 512, path.join(ziel, 'icon.png'));
-  await foto(`<div style="position: relative; width: 1024px; height: 500px; overflow: hidden; background: radial-gradient(circle at 26% 46%, #3B2C45, ${zeichen.farben.nachtOben} 42%, ${zeichen.farben.grund})">
-    <div style="position: absolute; left: 150px; top: -60px; width: 240px; height: 640px; background: linear-gradient(180deg, rgba(246,199,126,.36), rgba(246,199,126,.03)); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); filter: blur(12px)"></div>
-    <img src="${alsBild(zeichen.motiv())}" width="430" height="430" style="position: absolute; left: 42px; top: 36px">
-    <div style="position: absolute; left: 450px; top: 178px; width: 540px">${schriftzug(70)}
-      <div style="font: 25px Maschine; color: ${zeichen.farben.blatt}; margin-top: 16px">${zeile}</div></div></div>`, 1024, 500, path.join(ziel, 'featureGraphic.png'));
+// Google Play: Icon 512 × 512. Die Funktionsgrafik setzt tool/store/bilder.mjs.
+for (const sprache of ['de-DE', 'en-US']) {
+  await quadrat(zeichen.voll(), 512, path.join(repo, 'store/metadata/android', sprache, 'images/icon.png'));
 }
+
+// Web: dieselben Icons; das maskierbare lässt Rand für den Zuschnitt.
+const web = path.join(repo, 'web');
+for (const px of [192, 512]) {
+  await quadrat(zeichen.voll(), px, path.join(web, `icons/Icon-${px}.png`));
+  await foto(`<div style="position: relative">${[zeichen.ebeneHinten(), zeichen.ebeneVorn()]
+    .map((svg) => `<img src="${alsBild(svg)}" width="${px * 1.25}" height="${px * 1.25}" style="position: absolute; left: ${-px * 0.125}px; top: ${-px * 0.125}px">`)
+    .join('')}</div>`, px, px, path.join(web, `icons/Icon-maskable-${px}.png`));
+}
+await foto(ecke(zeichen.voll(), 32), 32, 32, path.join(web, 'favicon.png'), { durchsichtig: true });
 await browser.close();
