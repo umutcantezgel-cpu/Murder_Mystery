@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
@@ -23,6 +24,25 @@ class ScenePalette {
   late final Color metal = const Color(0xFF8C8F96);
   late final Color porcelain = const Color(0xFFE9E6DD);
   late final Color glass = mix(const Color(0xFF2B3E55), fog, 0.35);
+
+  /// Sichtfläche der Wände: heller und satter als [wall], weil das Licht der
+  /// Szene die Farben multipliziert (sonst versinken die Räume im Schwarz).
+  late final Color wand = _heben(mix(wall, wallTop, 0.45), 0.36);
+
+  /// Schnittfläche der Mauern (Oberseite): fast schwarz und ruhig, damit die
+  /// Räume wie Kammern eines Puppenhauses leuchten.
+  late final Color schnitt = mix(mix(background, wall, 0.5), wallTop, 0.16);
+
+  /// Kante der Schnittfläche zum Raum hin.
+  late final Color schnittKante = mix(shade(wallTop, 0.22), trim, 0.45);
+
+  /// Hebt eine Farbe auf mindestens die Helligkeit [ziel] (HSV-Wert), der Farbton bleibt.
+  static Color _heben(Color c, double ziel) {
+    final v = math.max(c.r, math.max(c.g, c.b));
+    if (v >= ziel || v <= 0) return c;
+    final k = ziel / v;
+    return Color.from(alpha: c.a, red: (c.r * k).clamp(0.0, 1.0), green: (c.g * k).clamp(0.0, 1.0), blue: (c.b * k).clamp(0.0, 1.0));
+  }
 
   ScenePalette({
     required this.background,

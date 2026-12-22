@@ -1,5 +1,8 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui';
+
+import 'package:mordakte_core/mordakte_core.dart' show RoomDef;
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
@@ -8,6 +11,24 @@ import 'palette.dart';
 const double kWallTall = 1.6;
 const double kWallLow = 0.25;
 const double kDoorTop = 1.22;
+
+/// Bauweise einer Wandseite, abgeleitet aus Akte und Raum ([wandStil]).
+enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer }
+
+/// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
+enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr }
+
+/// Bauweise der Wand zum Raum [r] unter der Kulisse [kulisse].
+WandStil wandStil(RoomDef? r, String kulisse) {
+  if (r == null) return kulisse == 'keller' ? WandStil.stein : WandStil.tapete;
+  if (r.outdoor) return WandStil.mauer;
+  if (r.floor == 'metal') return WandStil.metall;
+  if (kulisse == 'gleis') return WandStil.wagen;
+  if (r.floor == 'tiles' || r.floor == 'linoleum') return WandStil.kacheln;
+  if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || r.floor == 'stone') return WandStil.stein;
+  if (kulisse == 'motel') return WandStil.neon;
+  return WandStil.tapete;
+}
 
 /// Eine Wandkachel (`#` oder `W`).
 class WallInfo {
@@ -21,8 +42,12 @@ class WallInfo {
   /// Seite schaut auf eine Bodenfläche (Fenster dort).
   final bool southFloor, eastFloor;
 
-  /// Seite schaut in einen Außenbereich (Fassade).
-  final bool southOutdoor, eastOutdoor;
+  /// Kein Wandnachbar: Hier endet die Mauerkrone mit einer hellen Kante.
+  final bool southKante, eastKante;
+
+  /// Bauweise und Schmuck der beiden Seiten.
+  final WandStil southStil, eastStil;
+  final WandDekor southDekor, eastDekor;
 
   const WallInfo({
     required this.x,
@@ -33,9 +58,40 @@ class WallInfo {
     required this.east,
     required this.southFloor,
     required this.eastFloor,
-    required this.southOutdoor,
-    required this.eastOutdoor,
+    this.southKante = true,
+    this.eastKante = true,
+    this.southStil = WandStil.tapete,
+    this.eastStil = WandStil.tapete,
+    this.southDekor = WandDekor.keins,
+    this.eastDekor = WandDekor.keins,
   });
+
+  WallInfo niedrig() => WallInfo(
+        x: x,
+        y: y,
+        tall: false,
+        window: window,
+        south: south,
+        east: east,
+        southFloor: southFloor,
+        eastFloor: eastFloor,
+        southKante: southKante,
+        eastKante: eastKante,
+        southStil: southStil,
+        eastStil: eastStil,
+      );
+
+  /// Versatz des Musters entlang der Wand (0 bis 3): Nachbarn passen aneinander.
+  int get southLauf => x % 4;
+  int get eastLauf => (3 - y % 4) % 4;
+
+  /// Gleicher Schlüssel, gleiches Bild (für den gemeinsamen Bildbogen).
+  String get bildSchluessel => [
+        tall ? 'h' : 'n',
+        if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
+        if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
+        if (east) 'o$eastLauf${eastStil.name}${eastDekor.name}${eastKante ? 'k' : ''}',
+      ].join('|');
 
   double get height => tall ? kWallTall : kWallLow;
   bool get hasWindowFace => window && tall && (southFloor || eastFloor);
@@ -50,7 +106,10 @@ class DoorInfo {
   final bool tall;
   final bool locked;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked});
+  /// Bauweise der Seite zum Raum hin (Sturz).
+  final WandStil stil;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -63,128 +122,652 @@ class WallPainter {
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
 
+  /// Überstand der Seiten: verdeckt die Haarlinie zwischen zwei Kacheln.
+  static const _ueber = 0.012;
+
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
     if (w.south) {
-      _face(c, (u, z) => Iso.toScreen(x + u, y + 1, z), h, 0.0, w.window && w.southFloor, w.southOutdoor, w.tall);
+      _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
+          fenster: w.window && w.southFloor, hoch: w.tall);
     }
     if (w.east) {
-      _face(c, (u, z) => Iso.toScreen(x + 1, y + 1 - u, z), h, 0.24, w.window && w.eastFloor, w.eastOutdoor, w.tall);
+      _seite(c, Iso.toScreen(x + 1, y + 1), const Offset(Iso.halfW, -Iso.halfH), h, 0.24, w.eastStil, w.eastDekor, w.eastLauf,
+          fenster: w.window && w.eastFloor, hoch: w.tall);
     }
-    // Oberseite
-    final top = [
-      Iso.toScreen(x, y, h),
-      Iso.toScreen(x + 1, y, h),
-      Iso.toScreen(x + 1, y + 1, h),
-      Iso.toScreen(x, y + 1, h),
-    ];
-    final topCol = w.tall ? pal.wallTop : shade(pal.wallTop, -0.12);
-    c.drawPath(Path()..addPolygon(top, true), Paint()..color = topCol);
-    if (w.tall) {
-      final edge = Paint()
-        ..color = withAlpha(shade(pal.wallTop, 0.25), 0.7)
-        ..strokeWidth = 1;
-      if (w.south) c.drawLine(top[3], top[2], edge);
-      if (w.east) c.drawLine(top[2], top[1], edge);
-    } else {
-      // Schnittkante: dezente Schraffur zeigt die abgeschnittene Wand.
-      final hatch = Paint()
-        ..color = withAlpha(_black, 0.18)
-        ..strokeWidth = 1;
-      for (var i = 1; i < 4; i++) {
-        final t = i / 4;
-        c.drawLine(Iso.toScreen(x + t, y, h), Iso.toScreen(x, y + t, h), hatch);
-        c.drawLine(Iso.toScreen(x + 1, y + t, h), Iso.toScreen(x + t, y + 1, h), hatch);
-      }
-      if (w.window) {
-        final g = [Iso.toScreen(x + 0.2, y + 0.42, h + 0.01), Iso.toScreen(x + 0.8, y + 0.42, h + 0.01), Iso.toScreen(x + 0.8, y + 0.58, h + 0.01), Iso.toScreen(x + 0.2, y + 0.58, h + 0.01)];
-        c.drawPath(Path()..addPolygon(g, true), Paint()..color = withAlpha(mix(pal.glass, _white, 0.3), 0.8));
-      }
-    }
-    // Kante zwischen den Seiten
+    _krone(c, w, x, y, h);
+    // Lichtkante an der Ecke zwischen beiden Seiten.
     if (w.south && w.east) {
       c.drawLine(
-        Iso.toScreen(x + 1, y + 1, 0),
+        Iso.toScreen(x + 1, y + 1, 0.02),
         Iso.toScreen(x + 1, y + 1, h),
         Paint()
-          ..color = withAlpha(_white, 0.07)
-          ..strokeWidth = 1,
+          ..color = withAlpha(shade(pal.wand, 0.5), 0.35)
+          ..strokeWidth = 1.1,
       );
     }
   }
 
-  void _face(Canvas c, _FaceAt at, double h, double dim, bool window, bool outdoor, bool tall) {
-    Color d(Color col) => shade(col, -dim);
-    List<Offset> q(double u0, double u1, double z0, double z1) => [at(u0, z0), at(u1, z0), at(u1, z1), at(u0, z1)];
-    void fillQ(List<Offset> pts, Paint p) => c.drawPath(Path()..addPolygon(pts, true), p);
-
-    final base = q(0, 1, 0, h);
-    final bTop = at(0.5, h), bBot = at(0.5, 0);
-    fillQ(
-      base,
-      Paint()
-        ..shader = Gradient.linear(bTop, bBot, [d(shade(pal.wall, 0.1)), d(shade(pal.wall, -0.18))]),
-    );
-    if (!tall) {
-      fillQ(q(0, 1, h - 0.04, h), Paint()..color = d(shade(pal.wallTop, -0.2)));
-      return;
+  /// Schnittfläche der Mauer: ruhig und dunkel, mit heller Kante zum Raum.
+  void _krone(Canvas c, WallInfo w, double x, double y, double h) {
+    const e = 0.006;
+    final o = Iso.toScreen(x - e, y - e, h), r = Iso.toScreen(x + 1 + e, y - e, h);
+    final u = Iso.toScreen(x + 1 + e, y + 1 + e, h), l = Iso.toScreen(x - e, y + 1 + e, h);
+    c.drawPath(Path()..addPolygon([o, r, u, l], true), Paint()..color = w.tall ? pal.schnitt : shade(pal.schnitt, 0.05));
+    final kante = Paint()
+      ..color = withAlpha(pal.schnittKante, w.tall ? 0.95 : 0.7)
+      ..strokeWidth = w.tall ? 1.5 : 1.1;
+    final innen = Paint()
+      ..color = withAlpha(pal.schnittKante, 0.2)
+      ..strokeWidth = 0.8;
+    if (w.south && w.southKante) {
+      c.drawLine(l.translate(0, -0.4), u.translate(0, -0.4), kante);
+      c.drawLine(Iso.toScreen(x - e, y + 0.88, h), Iso.toScreen(x + 1 + e, y + 0.88, h), innen);
     }
-    final line = Paint()..strokeWidth = 1;
-    if (outdoor) {
-      // Fassade: Mauerwerk.
-      fillQ(q(0, 1, 0, 0.16), Paint()..color = d(shade(pal.wall, -0.3)));
-      line.color = withAlpha(d(shade(pal.wall, -0.45)), 0.55);
-      var row = 0;
-      for (var z = 0.16; z < h - 0.05; z += 0.18) {
-        c.drawLine(at(0, z), at(1, z), line);
-        final off = row.isEven ? 0.0 : 0.25;
-        for (var u = off; u < 1; u += 0.5) {
-          if (u > 0.01) c.drawLine(at(u, z), at(u, math.min(h, z + 0.18)), line);
-        }
-        row++;
-      }
-      fillQ(q(0, 1, h - 0.07, h), Paint()..color = d(shade(pal.wallTop, -0.05)));
-    } else {
-      // Innenwand: Täfelung, Tapete, Stuck.
-      fillQ(q(0, 1, 0, 0.5), Paint()..color = d(mix(shade(pal.wall, -0.16), pal.trim, 0.06)));
-      line.color = withAlpha(d(shade(pal.wall, 0.12)), 0.45);
-      for (var u = 0.125; u < 1; u += 0.25) {
-        c.drawLine(at(u, 0.56), at(u, 1.46), line);
-      }
-      // Paneele
-      final panel = Paint()
-        ..color = withAlpha(d(shade(pal.wall, -0.35)), 0.6)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8;
-      fillQ(q(0.1, 0.45, 0.1, 0.4), panel);
-      fillQ(q(0.55, 0.9, 0.1, 0.4), panel);
-      fillQ(q(0, 1, 0.48, 0.53), Paint()..color = d(withAlpha(pal.trim, 0.85)));
-      fillQ(q(0, 1, 0, 0.06), Paint()..color = d(shade(pal.wall, -0.5)));
-      fillQ(q(0, 1, h - 0.1, h - 0.05), Paint()..color = d(withAlpha(pal.trim, 0.55)));
+    if (w.east && w.eastKante) {
+      c.drawLine(u.translate(0, -0.4), r.translate(0, -0.4), kante);
+      c.drawLine(Iso.toScreen(x + 0.88, y - e, h), Iso.toScreen(x + 0.88, y + 1 + e, h), innen);
     }
-    if (window) _window(c, at, d, outdoor);
+    if (!w.tall && w.window) {
+      final g = [Iso.toScreen(x + 0.2, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.58, h), Iso.toScreen(x + 0.2, y + 0.58, h)];
+      c.drawPath(Path()..addPolygon(g, true), Paint()..color = withAlpha(mix(pal.glass, _white, 0.3), 0.8));
+    }
   }
 
-  void _window(Canvas c, _FaceAt at, Color Function(Color) d, bool outdoor) {
-    List<Offset> q(double u0, double u1, double z0, double z1) => [at(u0, z0), at(u1, z0), at(u1, z1), at(u0, z1)];
-    void fillQ(List<Offset> pts, Paint p) => c.drawPath(Path()..addPolygon(pts, true), p);
+  /// Zeichnet in der Ebene einer Wandseite: (u, z), z nach oben.
+  void _ebene(Canvas c, Offset fuss, Offset laengs, void Function() draw) {
+    c.save();
+    c.transform(Float64List.fromList([laengs.dx, laengs.dy, 0, 0, 0, -Iso.unitZ, 0, 0, 0, 0, 1, 0, fuss.dx, fuss.dy, 0, 1]));
+    draw();
+    c.restore();
+  }
+
+  void _seite(Canvas c, Offset fuss, Offset laengs, double h, double dunkel, WandStil stil, WandDekor dekor, int lauf,
+      {required bool fenster, required bool hoch, double ab = 0}) {
+    Color d(Color col) => shade(col, -dunkel);
+    _ebene(c, fuss, laengs, () {
+      c.save();
+      c.clipRect(Rect.fromLTRB(-_ueber, ab, 1 + _ueber, h));
+      if (!hoch) {
+        _flaeche(c, 0, h, d(shade(pal.wand, -0.12)), d(shade(pal.wand, -0.5)));
+        _band(c, h - 0.05, h, d(shade(pal.wand, 0.08)));
+        c.restore();
+        return;
+      }
+      switch (stil) {
+        case WandStil.tapete:
+          _tapete(c, d, lauf);
+        case WandStil.stein:
+          _stein(c, d, lauf);
+        case WandStil.kacheln:
+          _kacheln(c, d, lauf);
+        case WandStil.metall:
+          _metall(c, d, lauf);
+        case WandStil.wagen:
+          _wagen(c, d, lauf);
+        case WandStil.neon:
+          _neon(c, d, lauf);
+        case WandStil.mauer:
+          _mauer(c, d, lauf);
+      }
+      // Umgebungsschatten am Boden und unter der Decke.
+      _flaeche(c, 0, 0.3, withAlpha(_black, 0), withAlpha(_black, 0.38));
+      _flaeche(c, 1.28, h, withAlpha(_black, stil == WandStil.mauer ? 0.12 : 0.26), withAlpha(_black, 0));
+      if (fenster) {
+        _fenster(c, d, draussen: stil == WandStil.mauer, vorhang: stil == WandStil.tapete || stil == WandStil.wagen || stil == WandStil.neon);
+      } else {
+        _dekor(c, d, dekor, lauf);
+      }
+      c.restore();
+    });
+  }
+
+  // --- Flächenhelfer in der Wandebene ----------------------------------------
+
+  Rect _r(double u0, double u1, double z0, double z1) => Rect.fromLTRB(u0, z0, u1, z1);
+
+  /// Waagerechtes Band über die ganze Kachel, Verlauf von oben nach unten.
+  void _flaeche(Canvas c, double z0, double z1, Color oben, Color unten) => c.drawRect(
+        _r(-_ueber, 1 + _ueber, z0, z1),
+        Paint()..shader = Gradient.linear(Offset(0, z1), Offset(0, z0), [oben, unten]),
+      );
+
+  void _band(Canvas c, double z0, double z1, Color col) => c.drawRect(_r(-_ueber, 1 + _ueber, z0, z1), Paint()..color = col);
+
+  /// Profilleiste: Licht oben, Schatten unten.
+  void _leiste(Canvas c, double z0, double z1, Color col) {
+    _band(c, z0 - 0.045, z0, withAlpha(_black, 0.28));
+    _flaeche(c, z0, z1, shade(col, 0.16), shade(col, -0.22));
+    _band(c, z1 - 0.014, z1, shade(col, 0.42));
+  }
+
+  /// Aufgesetztes Feld mit Licht- und Schattenkante.
+  void _feld(Canvas c, Rect r, Color col, {double tiefe = 0.02, bool vertieft = false}) {
+    final hell = Paint()
+      ..color = withAlpha(shade(col, 0.42), 0.65)
+      ..strokeWidth = tiefe;
+    final dunkel = Paint()
+      ..color = withAlpha(shade(col, -0.6), 0.7)
+      ..strokeWidth = tiefe;
+    c.drawRect(r, Paint()..shader = Gradient.linear(r.bottomLeft, r.topRight, [shade(col, vertieft ? -0.12 : 0.08), shade(col, vertieft ? 0.02 : -0.1)]));
+    // In der Wandebene ist „unten“ im Rect oben im Bild (z nach oben).
+    c.drawLine(r.bottomLeft, r.bottomRight, vertieft ? dunkel : hell);
+    c.drawLine(r.topLeft, r.bottomLeft, vertieft ? dunkel : hell);
+    c.drawLine(r.topLeft, r.topRight, vertieft ? hell : dunkel);
+    c.drawLine(r.topRight, r.bottomRight, vertieft ? hell : dunkel);
+  }
+
+  // --- Bauweisen -------------------------------------------------------------
+
+  Color get _taefel => mix(pal.wood, pal.wand, 0.3);
+
+  /// Herrenhaus: Holztäfelung unten, gemusterte Tapete, Stuckleiste mit Gold.
+  void _tapete(Canvas c, Color Function(Color) d, int lauf) {
+    final w = d(pal.wand);
+    _flaeche(c, 0.5, kWallTall, shade(w, 0.1), shade(w, -0.08));
+    final streifen = Paint()..color = withAlpha(shade(w, 0.5), 0.07);
+    c.drawRect(_r(0, 0.25, 0.5, 1.5), streifen);
+    c.drawRect(_r(0.5, 0.75, 0.5, 1.5), streifen);
+    // Damastmuster, halb versetzt.
+    final muster = Paint()..color = withAlpha(mix(shade(w, 0.35), d(pal.trim), 0.45), 0.34);
+    for (final (u, z0) in const [(0.125, 0.74), (0.375, 0.9), (0.625, 0.74), (0.875, 0.9)]) {
+      for (var z = z0; z < 1.44; z += 0.32) {
+        _ornament(c, u, z, muster);
+      }
+    }
+    final holz = d(_taefel);
+    _flaeche(c, 0, 0.54, shade(holz, 0.04), shade(holz, -0.2));
+    _feld(c, _r(0.07, 0.43, 0.15, 0.44), holz);
+    _feld(c, _r(0.57, 0.93, 0.15, 0.44), holz);
+    _feld(c, _r(0.13, 0.37, 0.2, 0.39), shade(holz, 0.05), tiefe: 0.012, vertieft: true);
+    _feld(c, _r(0.63, 0.87, 0.2, 0.39), shade(holz, 0.05), tiefe: 0.012, vertieft: true);
+    _leiste(c, 0.52, 0.58, shade(holz, 0.1));
+    _leiste(c, 0, 0.09, shade(holz, -0.12));
+    _leiste(c, 1.47, kWallTall, shade(holz, 0.02));
+    _band(c, 1.45, 1.47, withAlpha(d(shade(pal.trim, 0.2)), 0.9));
+  }
+
+  void _ornament(Canvas c, double u, double z, Paint p) {
+    final pfad = Path()
+      ..moveTo(u, z + 0.1)
+      ..quadraticBezierTo(u + 0.075, z + 0.03, u + 0.02, z - 0.015)
+      ..quadraticBezierTo(u + 0.05, z - 0.06, u, z - 0.09)
+      ..quadraticBezierTo(u - 0.05, z - 0.06, u - 0.02, z - 0.015)
+      ..quadraticBezierTo(u - 0.075, z + 0.03, u, z + 0.1)
+      ..close();
+    c.drawPath(pfad, p);
+    c.drawCircle(Offset(u, z + 0.135), 0.014, p);
+  }
+
+  static double _streu(int a, int b) {
+    var n = (a * 374761393 + b * 668265263 + 974634777) & 0x7fffffff;
+    n = ((n ^ (n >> 13)) * 1274126) & 0x7fffffff;
+    return ((n ^ (n >> 9)) & 0xffff) / 0xffff;
+  }
+
+  /// Mauerwerk in Lagen; Steine laufen über Kachelgrenzen, das Muster wiederholt
+  /// sich alle vier Kacheln.
+  void _lagen(Canvas c, Color stein, Color fuge, int lauf, {required double von, required double bis, required double hoehe, required int jeKachel, double fugenBreite = 0.018, double streuung = 0.2}) {
+    _band(c, von, bis, fuge);
+    final breite = 1 / jeKachel;
+    final gesamt = 4 * jeKachel;
+    var lage = 0;
+    for (var z = von; z < bis - 0.02; z += hoehe) {
+      final versatz = lage.isEven ? 0.0 : 0.5;
+      final oben = math.min(z + hoehe, bis);
+      for (var i = -1; i <= jeKachel; i++) {
+        final nr = (lauf * jeKachel + i + gesamt) % gesamt;
+        // Fugen leicht verschoben, damit die Mauer nicht wie ein Raster wirkt.
+        final j0 = (_streu(nr, lage) - 0.5) * breite * 0.34;
+        final j1 = (_streu((nr + 1) % gesamt, lage) - 0.5) * breite * 0.34;
+        final u0 = (i + versatz) * breite + j0, u1 = (i + 1 + versatz) * breite + j1;
+        if (u1 < -_ueber || u0 > 1 + _ueber) continue;
+        final r = Rect.fromLTRB(u0 + fugenBreite, z + fugenBreite, u1 - fugenBreite, oben - fugenBreite);
+        final ton = _streu(nr * 7 + 3, lage * 5 + 1);
+        final farbe = shade(stein, (ton - 0.5) * streuung * 2);
+        final rr = RRect.fromRectAndRadius(r, Radius.circular(math.min(0.035, hoehe * 0.2)));
+        c.drawRRect(rr, Paint()..shader = Gradient.linear(Offset(0, r.bottom), Offset(0, r.top), [shade(farbe, 0.1), shade(farbe, -0.12)]));
+        final licht = Paint()
+          ..color = withAlpha(shade(farbe, 0.45), 0.45)
+          ..strokeWidth = 0.014;
+        c.drawLine(Offset(r.left + 0.02, r.bottom - 0.008), Offset(r.right - 0.02, r.bottom - 0.008), licht);
+        c.drawLine(Offset(r.left + 0.008, r.top + 0.02), Offset(r.left + 0.008, r.bottom - 0.02), licht);
+        // Narben und Flecken.
+        if (ton > 0.72) {
+          c.drawCircle(Offset(r.left + r.width * 0.3, r.top + r.height * 0.45), 0.014, Paint()..color = withAlpha(_black, 0.2));
+          c.drawCircle(Offset(r.left + r.width * 0.62, r.top + r.height * 0.6), 0.009, Paint()..color = withAlpha(_black, 0.2));
+        } else if (ton < 0.12) {
+          c.drawLine(Offset(r.left + r.width * 0.4, r.bottom), Offset(r.left + r.width * 0.52, r.top + r.height * 0.35), Paint()
+            ..color = withAlpha(_black, 0.3)
+            ..strokeWidth = 0.01);
+        }
+      }
+      lage++;
+    }
+  }
+
+  Color get _naturstein => mix(pal.wand, const Color(0xFF8B8073), 0.55);
+
+  /// Gewölbe und Burg: Quadermauer mit Sockel und Gesims.
+  void _stein(Canvas c, Color Function(Color) d, int lauf) {
+    final s = d(_naturstein);
+    _lagen(c, s, shade(s, -0.52), lauf, von: 0.24, bis: 1.48, hoehe: 0.2067, jeKachel: 2);
+    _lagen(c, shade(s, -0.1), shade(s, -0.58), lauf + 1, von: 0, bis: 0.24, hoehe: 0.24, jeKachel: 1, streuung: 0.12);
+    _leiste(c, 0.235, 0.265, shade(s, 0.04));
+    _leiste(c, 1.47, kWallTall, shade(s, 0.06));
+  }
+
+  /// Küche und Bad: glänzende Kacheln bis Brusthöhe, darüber Putz.
+  void _kacheln(Canvas c, Color Function(Color) d, int lauf) {
+    final putz = d(mix(pal.wand, const Color(0xFFB9AE9A), 0.42));
+    _flaeche(c, 0.9, kWallTall, shade(putz, 0.08), shade(putz, -0.05));
+    final kachel = d(mix(const Color(0xFFD8D4C6), pal.wand, 0.2));
+    _band(c, 0, 0.98, shade(kachel, -0.42));
+    const n = 4;
+    for (var j = 0; j < 4; j++) {
+      for (var i = 0; i < n; i++) {
+        final ton = _streu(lauf * n + i, j + 40);
+        final r = _r(i / n + 0.012, (i + 1) / n - 0.012, 0.1 + j * 0.21 + 0.01, 0.1 + (j + 1) * 0.21 - 0.01);
+        final f = shade(kachel, (ton - 0.5) * 0.14);
+        c.drawRect(r, Paint()..shader = Gradient.linear(r.bottomLeft, r.topRight, [shade(f, 0.2), shade(f, -0.1)]));
+        c.drawLine(Offset(r.left + 0.03, r.bottom - 0.035), Offset(r.left + 0.11, r.bottom - 0.035), Paint()
+          ..color = withAlpha(_white, 0.35)
+          ..strokeWidth = 0.014);
+      }
+    }
+    _leiste(c, 0.94, 1.0, d(mix(pal.trim, pal.wand, 0.3)));
+    _leiste(c, 0, 0.1, shade(kachel, -0.45));
+    _leiste(c, 1.49, kWallTall, shade(putz, -0.12));
+  }
+
+  /// Gepäckwagen und Technik: genietete Bleche mit Rippen.
+  void _metall(Canvas c, Color Function(Color) d, int lauf) {
+    final b = d(mix(const Color(0xFF6A737D), pal.wand, 0.35));
+    _flaeche(c, 0, kWallTall, shade(b, 0.12), shade(b, -0.2));
+    for (final (z0, z1) in const [(0.12, 0.72), (0.8, 1.44)]) {
+      _feld(c, _r(0.04, 0.96, z0, z1), b, tiefe: 0.018);
+      for (var i = 0; i < 3; i++) {
+        final u = 0.24 + i * 0.26;
+        c.drawRect(_r(u - 0.018, u, z0 + 0.06, z1 - 0.06), Paint()..color = withAlpha(shade(b, 0.4), 0.35));
+        c.drawRect(_r(u, u + 0.018, z0 + 0.06, z1 - 0.06), Paint()..color = withAlpha(_black, 0.25));
+      }
+      for (final u in const [0.09, 0.91]) {
+        for (final z in [z0 + 0.05, (z0 + z1) / 2, z1 - 0.05]) {
+          c.drawCircle(Offset(u, z), 0.017, Paint()..color = shade(b, -0.35));
+          c.drawCircle(Offset(u - 0.004, z + 0.005), 0.011, Paint()..color = shade(b, 0.4));
+        }
+      }
+    }
+    _leiste(c, 0, 0.09, shade(b, -0.3));
+    _leiste(c, 1.49, kWallTall, shade(b, -0.1));
+  }
+
+  /// Luxuszug: lackiertes Holz mit Einlagen, Stoffbespannung und Messingstange.
+  void _wagen(Canvas c, Color Function(Color) d, int lauf) {
+    final lack = d(mix(const Color(0xFF7A4526), pal.wood, 0.35));
+    final stoff = d(pal.wand);
+    _flaeche(c, 0.6, kWallTall, shade(stoff, 0.14), shade(stoff, -0.06));
+    final naht = Paint()..color = withAlpha(shade(stoff, 0.4), 0.13);
+    for (var i = 0; i < 8; i++) {
+      c.drawRect(_r(i / 8, i / 8 + 0.028, 0.6, 1.4), naht);
+    }
+    _flaeche(c, 0, 0.64, shade(lack, 0.1), shade(lack, -0.25));
+    final messing = d(const Color(0xFFD9B45A));
+    for (final u in const [0.05, 0.55]) {
+      final r = _r(u, u + 0.4, 0.15, 0.53);
+      _feld(c, r, shade(lack, 0.06), tiefe: 0.014);
+      c.drawRRect(
+        RRect.fromRectAndRadius(r.deflate(0.045), const Radius.circular(0.05)),
+        Paint()
+          ..color = withAlpha(messing, 0.75)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.012,
+      );
+      // Wurzelholz in der Mitte.
+      c.drawOval(Rect.fromCenter(center: r.center, width: 0.17, height: 0.12), Paint()..color = withAlpha(shade(lack, 0.3), 0.6));
+      c.drawOval(Rect.fromCenter(center: r.center, width: 0.09, height: 0.06), Paint()..color = withAlpha(shade(lack, -0.3), 0.5));
+    }
+    _leiste(c, 0.6, 0.66, lack);
+    _band(c, 0.655, 0.67, messing);
+    _leiste(c, 0, 0.09, shade(lack, -0.3));
+    _leiste(c, 1.4, kWallTall, shade(lack, 0.02));
+    // Messingstange unter der Decke.
+    _band(c, 1.33, 1.355, withAlpha(_black, 0.3));
+    _flaeche(c, 1.35, 1.38, shade(messing, 0.45), shade(messing, -0.3));
+  }
+
+  /// Motel: Putz mit zwei Leuchtstreifen und gepolstertem Sockel.
+  void _neon(Canvas c, Color Function(Color) d, int lauf) {
+    final w = d(pal.wand);
+    _flaeche(c, 0, kWallTall, shade(w, 0.12), shade(w, -0.12));
+    // Geometrische Tapete der Achtziger: Dreiecke und Bögen, sehr leise.
+    final p = Paint()..color = withAlpha(d(pal.accent), 0.13);
+    final q = Paint()..color = withAlpha(d(pal.trim), 0.12);
+    for (var i = 0; i < 2; i++) {
+      final u = 0.25 + i * 0.5, z = (lauf + i).isEven ? 1.12 : 0.98;
+      c.drawPath(Path()..addPolygon([Offset(u - 0.08, z - 0.05), Offset(u + 0.08, z - 0.05), Offset(u, z + 0.09)], true), (lauf + i).isEven ? p : q);
+    }
+    for (final (z, col) in [(0.66, pal.accent), (0.73, pal.trim)]) {
+      _band(c, z - 0.03, z + 0.045, withAlpha(d(col), 0.16));
+      _band(c, z, z + 0.022, withAlpha(d(shade(col, 0.2)), 0.92));
+    }
+    final polster = d(mix(pal.wall, pal.accent, 0.16));
+    _flaeche(c, 0, 0.56, shade(polster, 0.16), shade(polster, -0.2));
+    for (var i = 0; i < 4; i++) {
+      final r = _r(i / 4 + 0.008, (i + 1) / 4 - 0.008, 0.1, 0.54);
+      c.drawRRect(
+        RRect.fromRectAndRadius(r, const Radius.circular(0.05)),
+        Paint()..shader = Gradient.linear(r.centerLeft, r.centerRight, [shade(polster, -0.12), shade(polster, 0.2), shade(polster, -0.2)], const [0, 0.4, 1]),
+      );
+    }
+    _leiste(c, 0.54, 0.58, d(mix(pal.metal, pal.wand, 0.2)));
+    _leiste(c, 0, 0.08, shade(polster, -0.4));
+    _leiste(c, 1.5, kWallTall, shade(w, -0.1));
+  }
+
+  /// Fassade: Ziegel mit Sockel und Traufe.
+  void _mauer(Canvas c, Color Function(Color) d, int lauf) {
+    final z = d(mix(pal.wand, const Color(0xFF7D6A5C), 0.3));
+    _lagen(c, z, shade(z, -0.4), lauf, von: 0.2, bis: 1.5, hoehe: 0.13, jeKachel: 3, fugenBreite: 0.01, streuung: 0.16);
+    _lagen(c, shade(_kuehl(z), -0.05), shade(z, -0.55), lauf, von: 0, bis: 0.2, hoehe: 0.2, jeKachel: 1, streuung: 0.1);
+    _leiste(c, 0.19, 0.225, shade(z, 0.1));
+    _leiste(c, 1.49, kWallTall, shade(z, 0.05));
+  }
+
+  Color _kuehl(Color c) => mix(c, const Color(0xFF7C7F86), 0.4);
+
+  // --- Fenster ---------------------------------------------------------------
+
+  void _fenster(Canvas c, Color Function(Color) d, {required bool draussen, required bool vorhang}) {
     const u0 = 0.2, u1 = 0.8, z0 = 0.6, z1 = 1.36;
-    fillQ(q(u0 - 0.05, u1 + 0.05, z0 - 0.06, z1 + 0.05), Paint()..color = d(shade(pal.trim, -0.35)));
-    final glassTop = at(0.5, z1), glassBot = at(0.5, z0);
-    final colors = outdoor
-        ? [d(withAlpha(pal.light, 0.95)), d(mix(pal.light, const Color(0xFF8A4B1C), 0.55))]
-        : [d(mix(pal.glass, const Color(0xFF7FA0C8), 0.35)), d(shade(pal.glass, -0.35))];
-    fillQ(q(u0, u1, z0, z1), Paint()..shader = Gradient.linear(glassTop, glassBot, colors));
-    // Spiegelung
-    final refl = Paint()..color = withAlpha(_white, outdoor ? 0.18 : 0.12);
-    c.drawPath(Path()..addPolygon([at(u0 + 0.06, z1 - 0.05), at(u0 + 0.2, z1 - 0.05), at(u0 + 0.06, z0 + 0.3)], true), refl);
-    final frame = Paint()
-      ..color = d(pal.trim)
-      ..strokeWidth = 1.4;
-    c.drawLine(at(0.5, z0), at(0.5, z1), frame);
-    c.drawLine(at(u0, (z0 + z1) / 2 + 0.06), at(u1, (z0 + z1) / 2 + 0.06), frame);
-    fillQ(q(u0 - 0.07, u1 + 0.07, z0 - 0.08, z0 - 0.03), Paint()..color = d(shade(pal.trim, 0.1)));
+    final rahmen = d(mix(pal.wood, pal.trim, 0.3));
+    c.drawRect(_r(u0 - 0.075, u1 + 0.075, z0 - 0.07, z1 + 0.075), Paint()..color = withAlpha(_black, 0.35));
+    _feld(c, _r(u0 - 0.055, u1 + 0.055, z0 - 0.05, z1 + 0.055), rahmen, tiefe: 0.018);
+    final glas = _r(u0, u1, z0, z1);
+    final farben = draussen
+        ? [d(mix(pal.light, _white, 0.25)), d(mix(pal.light, const Color(0xFFB0641E), 0.45))]
+        : [mix(pal.glass, const Color(0xFF8FB0DC), 0.55), mix(pal.glass, const Color(0xFF1B2A44), 0.5)];
+    c.drawRect(glas, Paint()..shader = Gradient.linear(const Offset(0, z1), const Offset(0, z0), farben));
+    // Spiegelung quer über die Scheibe.
+    final spiegel = Paint()..color = withAlpha(_white, draussen ? 0.16 : 0.13);
+    c.drawPath(Path()..addPolygon(const [Offset(0.24, 1.33), Offset(0.38, 1.33), Offset(0.24, 0.92)], true), spiegel);
+    c.drawPath(Path()..addPolygon(const [Offset(0.43, 1.33), Offset(0.47, 1.33), Offset(0.24, 0.72), Offset(0.24, 0.82)], true), spiegel);
+    final sprosse = Paint()
+      ..color = shade(rahmen, 0.12)
+      ..strokeWidth = 0.032;
+    final schatten = Paint()
+      ..color = withAlpha(_black, 0.35)
+      ..strokeWidth = 0.014;
+    c.drawLine(const Offset(0.5, z0), const Offset(0.5, z1), sprosse);
+    c.drawLine(const Offset(0.52, z0), const Offset(0.52, z1), schatten);
+    for (final z in const [0.86, 1.12]) {
+      c.drawLine(Offset(u0, z), Offset(u1, z), sprosse);
+      c.drawLine(Offset(u0, z - 0.02), Offset(u1, z - 0.02), schatten);
+    }
+    if (draussen) {
+      _leiste(c, z0 - 0.1, z0 - 0.05, shade(rahmen, 0.05));
+      return;
+    }
+    // Fensterbank.
+    c.drawRect(_r(u0 - 0.1, u1 + 0.1, z0 - 0.115, z0 - 0.05), Paint()..shader = Gradient.linear(const Offset(0, z0 - 0.05), const Offset(0, z0 - 0.115), [shade(rahmen, 0.35), shade(rahmen, -0.2)]));
+    if (!vorhang) return;
+    final stoff = d(pal.fabric);
+    for (final links in [true, false]) {
+      final a = links ? 0.05 : 0.95, s = links ? 1.0 : -1.0;
+      final schal = Path()
+        ..moveTo(a, 1.45)
+        ..lineTo(a + s * 0.27, 1.45)
+        ..quadraticBezierTo(a + s * 0.26, 1.05, a + s * 0.1, 0.92)
+        ..quadraticBezierTo(a + s * 0.17, 0.74, a + s * 0.15, 0.5)
+        ..lineTo(a, 0.5)
+        ..close();
+      c.drawPath(schal, Paint()..shader = Gradient.linear(Offset(a, 0), Offset(a + s * 0.27, 0), [shade(stoff, 0.12), shade(stoff, -0.12), shade(stoff, 0.2)], const [0, 0.5, 1]));
+      final falte = Paint()
+        ..color = withAlpha(_black, 0.28)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.012;
+      for (final k in const [0.06, 0.12, 0.19]) {
+        c.drawPath(
+          Path()
+            ..moveTo(a + s * k, 1.45)
+            ..quadraticBezierTo(a + s * k * 0.98, 1.1, a + s * k * 0.45, 0.93)
+            ..quadraticBezierTo(a + s * k * 0.7, 0.75, a + s * k * 0.62, 0.5),
+          falte,
+        );
+      }
+      c.drawRect(Rect.fromLTRB(math.min(a, a + s * 0.12), 0.9, math.max(a, a + s * 0.12), 0.935), Paint()..color = d(shade(pal.trim, 0.15)));
+    }
+    c.drawRect(_r(0.0, 1.0, 1.43, 1.465), Paint()..shader = Gradient.linear(const Offset(0, 1.465), const Offset(0, 1.43), [d(shade(pal.trim, 0.4)), d(shade(pal.trim, -0.3))]));
+  }
+
+  // --- Wandschmuck -------------------------------------------------------------
+
+  void _dekor(Canvas c, Color Function(Color) d, WandDekor dekor, int lauf) {
+    switch (dekor) {
+      case WandDekor.keins:
+        return;
+      case WandDekor.bild:
+        _gemaelde(c, d, lauf);
+      case WandDekor.plakat:
+        _plakat(c, d, lauf);
+      case WandDekor.wandteppich:
+        _wandteppich(c, d, lauf);
+      case WandDekor.nische:
+        _nische(c, d);
+      case WandDekor.wandlampe:
+        _wandlampe(c, d);
+      case WandDekor.regal:
+        _regal(c, d, lauf);
+      case WandDekor.netz:
+        _gepaecknetz(c, d);
+      case WandDekor.uhr:
+        _wanduhr(c, d);
+    }
+  }
+
+  /// Landschaft oder Ahnenbild im Goldrahmen.
+  void _gemaelde(Canvas c, Color Function(Color) d, int lauf) {
+    final hoch = lauf.isOdd;
+    final r = hoch ? _r(0.3, 0.7, 0.74, 1.32) : _r(0.2, 0.8, 0.82, 1.26);
+    final gold = d(mix(const Color(0xFFC49A45), pal.trim, 0.3));
+    c.drawRect(r.shift(const Offset(0.03, -0.035)), Paint()..color = withAlpha(_black, 0.4));
+    _feld(c, r, gold, tiefe: 0.02);
+    final bild = r.deflate(0.05);
+    c.drawRect(bild.inflate(0.012), Paint()..color = shade(gold, -0.5));
+    c.save();
+    c.clipRect(bild);
+    if (hoch) {
+      // Porträt: dunkler Grund, Büste.
+      c.drawRect(bild, Paint()..shader = Gradient.radial(Offset(bild.center.dx - 0.05, bild.center.dy + 0.1), 0.35, [d(const Color(0xFF6A5236)), d(const Color(0xFF241A14))]));
+      final m = bild.center;
+      c.drawOval(Rect.fromCenter(center: m.translate(0, -0.2), width: 0.3, height: 0.3), Paint()..color = d(mix(const Color(0xFF2B2430), pal.fabric, 0.35)));
+      c.drawPath(Path()..addPolygon([m.translate(-0.035, -0.06), m.translate(0.035, -0.06), m.translate(0, -0.16)], true), Paint()..color = d(const Color(0xFFD9D0BC)));
+      c.drawOval(Rect.fromCenter(center: m.translate(0, 0.045), width: 0.115, height: 0.16), Paint()..color = d(const Color(0xFFCDA282)));
+      c.drawArc(Rect.fromCenter(center: m.translate(0, 0.07), width: 0.14, height: 0.16), 0, math.pi, true, Paint()..color = d(const Color(0xFF4A3524)));
+    } else {
+      // Abendlandschaft mit See.
+      c.drawRect(bild, Paint()..shader = Gradient.linear(Offset(0, bild.bottom), Offset(0, bild.top), [d(const Color(0xFF3F5872)), d(const Color(0xFFD59A5C)), d(const Color(0xFF4C4A3A))], const [0, 0.55, 0.56]));
+      final berg = Path()
+        ..moveTo(bild.left, bild.top + 0.16)
+        ..lineTo(bild.left + 0.16, bild.top + 0.28)
+        ..lineTo(bild.left + 0.28, bild.top + 0.19)
+        ..lineTo(bild.left + 0.38, bild.top + 0.25)
+        ..lineTo(bild.right, bild.top + 0.15)
+        ..close();
+      c.drawPath(berg, Paint()..color = d(const Color(0xFF3B4250)));
+      c.drawRect(Rect.fromLTRB(bild.left, bild.top + 0.05, bild.right, bild.top + 0.1), Paint()..color = d(const Color(0xFF8A7A5E)));
+      c.drawCircle(Offset(bild.right - 0.13, bild.top + 0.27), 0.028, Paint()..color = d(const Color(0xFFF6D9A0)));
+    }
+    c.restore();
+    c.drawPath(Path()..addPolygon([bild.bottomLeft, bild.bottomLeft.translate(0.12, 0), bild.topLeft.translate(0, 0.1)], true), Paint()..color = withAlpha(_white, 0.09));
+  }
+
+  /// Gerahmtes Reise- oder Barplakat ohne Schrift.
+  void _plakat(Canvas c, Color Function(Color) d, int lauf) {
+    final r = _r(0.27, 0.73, 0.78, 1.36);
+    c.drawRect(r.shift(const Offset(0.025, -0.03)), Paint()..color = withAlpha(_black, 0.38));
+    c.drawRect(r, Paint()..color = d(const Color(0xFF17151C)));
+    final b = r.deflate(0.028);
+    c.save();
+    c.clipRect(b);
+    final warm = lauf.isEven;
+    c.drawRect(b, Paint()..shader = Gradient.linear(Offset(0, b.bottom), Offset(0, b.top), warm
+        ? [d(const Color(0xFF2B2E6A)), d(const Color(0xFFE0557E)), d(const Color(0xFFF3B45A))]
+        : [d(const Color(0xFF12384A)), d(const Color(0xFF2F8C94)), d(const Color(0xFFE9D9A8))], const [0, 0.6, 1]));
+    c.drawCircle(Offset(b.center.dx, b.top + 0.24), 0.11, Paint()..color = d(warm ? const Color(0xFFFFE0A0) : const Color(0xFFF6EFD8)));
+    final sil = Paint()..color = d(const Color(0xFF17142A));
+    if (warm) {
+      c.drawRect(Rect.fromLTRB(b.left + 0.09, b.top, b.left + 0.115, b.top + 0.34), sil);
+      for (final (dx, dz) in const [(-0.1, 0.0), (-0.06, 0.07), (0.06, 0.07), (0.1, 0.0), (0.0, 0.09)]) {
+        c.drawLine(Offset(b.left + 0.102, b.top + 0.34), Offset(b.left + 0.102 + dx, b.top + 0.34 + dz), Paint()
+          ..color = sil.color
+          ..strokeWidth = 0.026
+          ..strokeCap = StrokeCap.round);
+      }
+    } else {
+      c.drawPath(Path()..addPolygon([Offset(b.left, b.top), Offset(b.left + 0.15, b.top + 0.26), Offset(b.left + 0.24, b.top + 0.14), Offset(b.left + 0.32, b.top + 0.22), Offset(b.right, b.top)], true), sil);
+    }
+    c.drawRect(Rect.fromLTRB(b.left, b.top, b.right, b.top + 0.07), sil);
+    c.restore();
+    c.drawPath(Path()..addPolygon([b.bottomLeft, b.bottomLeft.translate(0.16, 0), b.topLeft.translate(0, 0.16)], true), Paint()..color = withAlpha(_white, 0.1));
+  }
+
+  /// Wandteppich mit Wappen an einer Stange.
+  void _wandteppich(Canvas c, Color Function(Color) d, int lauf) {
+    final tuch = d(lauf.isEven ? mix(const Color(0xFF6E2230), pal.fabric, 0.3) : const Color(0xFF26405A));
+    final gold = d(const Color(0xFFC9A24C));
+    final form = Path()
+      ..moveTo(0.27, 1.38)
+      ..lineTo(0.73, 1.38)
+      ..lineTo(0.73, 0.62)
+      ..lineTo(0.5, 0.48)
+      ..lineTo(0.27, 0.62)
+      ..close();
+    c.drawPath(form.shift(const Offset(0.03, -0.03)), Paint()..color = withAlpha(_black, 0.4));
+    c.drawPath(form, Paint()..shader = Gradient.linear(const Offset(0.27, 0), const Offset(0.73, 0), [shade(tuch, 0.14), shade(tuch, -0.1), shade(tuch, 0.1), shade(tuch, -0.2)], const [0, 0.35, 0.6, 1]));
+    c.drawPath(
+      Path()
+        ..moveTo(0.31, 1.34)
+        ..lineTo(0.69, 1.34)
+        ..lineTo(0.69, 0.645)
+        ..lineTo(0.5, 0.53)
+        ..lineTo(0.31, 0.645)
+        ..close(),
+      Paint()
+        ..color = gold
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.016,
+    );
+    // Wappen: Schild mit Sparren.
+    final schild = Path()
+      ..moveTo(0.4, 1.16)
+      ..lineTo(0.6, 1.16)
+      ..lineTo(0.6, 0.98)
+      ..quadraticBezierTo(0.59, 0.86, 0.5, 0.8)
+      ..quadraticBezierTo(0.41, 0.86, 0.4, 0.98)
+      ..close();
+    c.drawPath(schild, Paint()..color = gold);
+    c.drawPath(
+      Path()
+        ..moveTo(0.42, 0.94)
+        ..lineTo(0.5, 1.05)
+        ..lineTo(0.58, 0.94),
+      Paint()
+        ..color = shade(tuch, -0.2)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.035,
+    );
+    c.drawRect(_r(0.22, 0.78, 1.37, 1.4), Paint()..color = d(shade(pal.wood, 0.15)));
+    for (final u in const [0.21, 0.79]) {
+      c.drawCircle(Offset(u, 1.385), 0.026, Paint()..color = gold);
+    }
+  }
+
+  /// Rundbogennische mit Krug.
+  void _nische(Canvas c, Color Function(Color) d) {
+    final s = d(_naturstein);
+    Path bogen(double r) => Path()
+      ..moveTo(0.5 - r, 0.66)
+      ..lineTo(0.5 - r, 1.06)
+      ..arcToPoint(Offset(0.5 + r, 1.06), radius: Radius.circular(r), clockwise: false)
+      ..lineTo(0.5 + r, 0.66)
+      ..close();
+    c.drawPath(bogen(0.27), Paint()..color = shade(s, 0.14));
+    c.drawPath(bogen(0.2), Paint()..shader = Gradient.linear(const Offset(0.3, 0), const Offset(0.7, 0), [shade(s, -0.72), shade(s, -0.45)]));
+    c.drawRect(_r(0.21, 0.79, 0.61, 0.67), Paint()..color = shade(s, 0.22));
+    final ton = d(const Color(0xFFA5683E));
+    c.drawOval(Rect.fromCenter(center: const Offset(0.5, 0.79), width: 0.19, height: 0.21), Paint()..shader = Gradient.linear(const Offset(0.41, 0), const Offset(0.6, 0), [shade(ton, 0.2), shade(ton, -0.4)]));
+    c.drawRect(_r(0.465, 0.535, 0.87, 0.96), Paint()..color = shade(ton, -0.05));
+    c.drawRect(_r(0.445, 0.555, 0.95, 0.975), Paint()..color = shade(ton, 0.15));
+  }
+
+  /// Zweiarmige Wandlampe (aus; das Licht setzt allein die Szene).
+  void _wandlampe(Canvas c, Color Function(Color) d) {
+    final messing = d(const Color(0xFFC49A45));
+    final arm = Paint()
+      ..color = messing
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.022;
+    c.drawOval(Rect.fromCenter(center: const Offset(0.5, 0.96), width: 0.09, height: 0.18), Paint()..color = shade(messing, -0.1));
+    for (final s in const [-1.0, 1.0]) {
+      c.drawPath(
+        Path()
+          ..moveTo(0.5, 0.94)
+          ..quadraticBezierTo(0.5 + s * 0.11, 0.84, 0.5 + s * 0.14, 1.0),
+        arm,
+      );
+      final schirm = Path()..addPolygon([Offset(0.5 + s * 0.14 - 0.075, 1.0), Offset(0.5 + s * 0.14 + 0.075, 1.0), Offset(0.5 + s * 0.14 + 0.04, 1.14), Offset(0.5 + s * 0.14 - 0.04, 1.14)], true);
+      c.drawPath(schirm, Paint()..shader = Gradient.linear(const Offset(0, 1.14), const Offset(0, 1.0), [d(mix(pal.light, _white, 0.2)), d(mix(pal.light, const Color(0xFF9A7A4A), 0.4))]));
+    }
+  }
+
+  /// Küchenbord mit Töpfen und Haken.
+  void _regal(Canvas c, Color Function(Color) d, int lauf) {
+    final holz = d(shade(pal.wood, 0.1));
+    c.drawRect(_r(0.08, 0.92, 1.12, 1.155), Paint()..color = withAlpha(_black, 0.35));
+    c.drawRect(_r(0.08, 0.92, 1.15, 1.2), Paint()..color = holz);
+    const toepfe = [Color(0xFFB8733F), Color(0xFFD9D2C3), Color(0xFF5F7F78), Color(0xFFC9A24C)];
+    for (var i = 0; i < 4; i++) {
+      final u = 0.2 + i * 0.2, b = 0.12 + 0.03 * _streu(i, lauf), h = 0.1 + 0.07 * _streu(i + 9, lauf);
+      final f = d(toepfe[(i + lauf) % toepfe.length]);
+      c.drawRRect(RRect.fromRectAndRadius(_r(u - b / 2, u + b / 2, 1.2, 1.2 + h), const Radius.circular(0.02)), Paint()..shader = Gradient.linear(Offset(u - b / 2, 0), Offset(u + b / 2, 0), [shade(f, 0.2), shade(f, -0.3)]));
+    }
+  }
+
+  /// Gepäcknetz mit Koffer.
+  void _gepaecknetz(Canvas c, Color Function(Color) d) {
+    final messing = d(const Color(0xFFD9B45A));
+    final koffer = d(const Color(0xFF7A4B2A));
+    c.drawRRect(RRect.fromRectAndRadius(_r(0.2, 0.62, 1.08, 1.28), const Radius.circular(0.03)), Paint()..shader = Gradient.linear(const Offset(0, 1.28), const Offset(0, 1.08), [shade(koffer, 0.2), shade(koffer, -0.25)]));
+    for (final u in const [0.29, 0.53]) {
+      c.drawRect(_r(u - 0.014, u + 0.014, 1.08, 1.28), Paint()..color = shade(koffer, -0.45));
+    }
+    c.drawRRect(RRect.fromRectAndRadius(_r(0.66, 0.86, 1.08, 1.2), const Radius.circular(0.04)), Paint()..color = d(const Color(0xFF3F5A4A)));
+    final draht = Paint()
+      ..color = withAlpha(messing, 0.75)
+      ..strokeWidth = 0.01;
+    for (var i = 0; i < 9; i++) {
+      c.drawLine(Offset(0.08 + i * 0.105, 1.02), Offset(0.08 + i * 0.105, 1.14), draht);
+    }
+    c.drawRect(_r(0.05, 0.95, 1.05, 1.08), Paint()..shader = Gradient.linear(const Offset(0, 1.08), const Offset(0, 1.05), [shade(messing, 0.4), shade(messing, -0.3)]));
+    c.drawRect(_r(0.05, 0.95, 1.13, 1.15), Paint()..color = messing);
+  }
+
+  void _wanduhr(Canvas c, Color Function(Color) d) {
+    const m = Offset(0.5, 1.12);
+    c.drawCircle(m.translate(0.02, -0.025), 0.17, Paint()..color = withAlpha(_black, 0.35));
+    c.drawCircle(m, 0.165, Paint()..color = d(pal.accent));
+    c.drawCircle(m, 0.14, Paint()..color = d(const Color(0xFFF1EBDD)));
+    final strich = Paint()
+      ..color = const Color(0xFF2A2430)
+      ..strokeWidth = 0.014;
+    for (var i = 0; i < 12; i++) {
+      final a = i * math.pi / 6;
+      c.drawLine(m + Offset(math.cos(a), math.sin(a)) * 0.11, m + Offset(math.cos(a), math.sin(a)) * 0.128, strich);
+    }
+    c.drawLine(m, m.translate(0.0, 0.09), strich..strokeWidth = 0.02);
+    c.drawLine(m, m.translate(0.06, -0.03), strich);
   }
 
   /// Animierter Fenster-Effekt (Regen/Schnee/Blitz), pro Frame.
@@ -259,7 +842,10 @@ class WallPainter {
     }
     if (d.tall) {
       // Sturz über der Tür.
-      pen.worldBox(0, 0, 1, 1, kDoorTop, kWallTall, pal.wall, top: pal.wallTop, eastC: shade(pal.wall, -0.24));
+      final fx = d.x.toDouble(), fy = d.y.toDouble();
+      _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop);
+      _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop);
+      _krone(c, WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false), fx, fy, kWallTall);
       final trim = mix(pal.trim, pal.darkWood, 0.5);
       if (d.alongX) {
         pen.worldBox(0, 0.9, 0.08, 1.0, 0, kDoorTop, trim, top: shade(trim, 0.1));
@@ -272,7 +858,7 @@ class WallPainter {
       }
     } else {
       // Niedrige Pfosten in der Stumpfwand.
-      final col = shade(pal.wall, 0.05);
+      final col = shade(pal.wand, -0.1);
       final top = mix(pal.trim, pal.darkWood, 0.55);
       if (d.alongX) {
         pen.worldBox(0, 0.25, 0.1, 0.75, 0, kWallLow + 0.04, col, top: top);

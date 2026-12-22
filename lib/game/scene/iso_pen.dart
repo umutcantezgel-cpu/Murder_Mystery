@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -19,6 +20,9 @@ class IsoPen {
 
   static const double rx = Iso.groundScale; // Pixel pro Kachel in der Ellipsen-Breite
   static const double ry = Iso.groundScale / 2;
+
+  /// Holzmaserung auf den Flächen der Quader ([box]).
+  bool maserung = false;
 
   double lx(double u, double v) => east ? v : u;
   double ly(double u, double v) => east ? 1 - u : v;
@@ -114,18 +118,68 @@ class IsoPen {
     bool drawTop = true,
     Color? edge,
   }) {
+    final sued = south ?? col, ost = eastC ?? shade(col, -0.28), oben = top ?? shade(col, 0.12);
+    // Am Boden dunkler (Umgebungslicht), oben heller: Körper statt Farbflächen.
+    final steht = z0 < 0.03 && z1 - z0 > 0.1;
     if (z1 > z0) {
-      poly([w(x0, y1, z0), w(x1, y1, z0), w(x1, y1, z1), w(x0, y1, z1)], fill(south ?? col));
-      poly([w(x1, y0, z0), w(x1, y1, z0), w(x1, y1, z1), w(x1, y0, z1)], fill(eastC ?? shade(col, -0.28)));
+      _seite(w(x0, y1, z1), w(x1, y1, z1), w(x1, y1, z0), w(x0, y1, z0), sued, steht);
+      _seite(w(x1, y1, z1), w(x1, y0, z1), w(x1, y0, z0), w(x1, y1, z0), ost, steht);
     }
     if (drawTop) {
-      poly([w(x0, y0, z1), w(x1, y0, z1), w(x1, y1, z1), w(x0, y1, z1)], fill(top ?? shade(col, 0.12)));
+      final a = w(x0, y0, z1), b = w(x1, y0, z1), d = w(x1, y1, z1), e = w(x0, y1, z1);
+      final halb = oben.a < 1;
+      poly([a, b, d, e], halb ? fill(oben) : (Paint()..shader = Gradient.linear(a, d, [shade(oben, 0.1), shade(oben, -0.05)])));
+      if (maserung) _masern(e, d, a - e, oben);
     }
-    if (edge != null) {
-      final e = stroke(edge, 0.8);
+    final kante = edge ?? (col.a < 1 ? null : withAlpha(shade(col, 0.5), 0.3));
+    if (kante != null) {
+      final e = stroke(kante, 0.8);
       c.drawLine(w(x0, y1, z1), w(x1, y1, z1), e);
       c.drawLine(w(x1, y1, z1), w(x1, y0, z1), e);
       if (z1 > z0) c.drawLine(w(x1, y1, z1), w(x1, y1, z0), e);
+    }
+  }
+
+  /// Seitenfläche a–b (oben), c–d (unten) mit Verlauf quer zur Oberkante.
+  void _seite(Offset ol, Offset or, Offset ur, Offset ul, Color col, bool steht) {
+    if (col.a < 1) {
+      poly([ol, or, ur, ul], fill(col));
+      return;
+    }
+    // Verlauf parallel zur Kante, sonst entsteht je Kachel ein Sägezahn.
+    final u = or - ol, z = ul - ol;
+    final k = (z.dx * u.dx + z.dy * u.dy) / math.max(1e-6, u.distanceSquared);
+    final n = z - u * k;
+    poly(
+      [ol, or, ur, ul],
+      Paint()
+        ..shader = Gradient.linear(
+          ol,
+          ol + n,
+          [shade(col, 0.08), shade(col, -0.05), shade(col, steht ? -0.34 : -0.14)],
+          const [0, 0.6, 1],
+        ),
+    );
+    if (maserung) _masern(ol, or, z, col);
+  }
+
+  /// Feine Maserung entlang der langen Kante a–b, verteilt über [tief].
+  void _masern(Offset a, Offset b, Offset tief, Color col) {
+    final hoch = tief.distance, breit = (b - a).distance;
+    if (hoch < 3 || breit < 3) return;
+    final laengs = breit >= hoch;
+    final p = stroke(withAlpha(shade(col, -0.5), 0.2), 0.5);
+    final n = ((laengs ? hoch : breit) / 3.2).floor().clamp(1, 9);
+    for (var i = 0; i < n; i++) {
+      final t = (i + 0.5 + 0.28 * math.sin(i * 2.7 + a.dx)) / n;
+      final s0 = 0.04 + 0.2 * (0.5 + 0.5 * math.sin(i * 5.1 + a.dy)), s1 = 0.96 - 0.25 * (0.5 + 0.5 * math.sin(i * 3.3 + b.dx));
+      if (laengs) {
+        final o = a + tief * t, r = b - a;
+        c.drawLine(o + r * s0, o + r * s1, p);
+      } else {
+        final o = a + (b - a) * t;
+        c.drawLine(o + tief * s0, o + tief * s1, p);
+      }
     }
   }
 
@@ -166,8 +220,8 @@ class IsoPen {
       ..shader = Gradient.linear(
         Offset(b.dx - bw, 0),
         Offset(b.dx + bw, 0),
-        [shade(col, 0.18), col, shade(col, -0.38)],
-        const [0.0, 0.45, 1.0],
+        [shade(col, -0.04), shade(col, 0.24), col, shade(col, -0.42), shade(col, -0.3)],
+        const [0.0, 0.24, 0.5, 0.88, 1.0],
       );
     c.drawPath(path, paint);
     c.drawOval(Rect.fromCenter(center: t, width: tw * 2, height: th * 2), fill(top ?? shade(col, 0.15)));

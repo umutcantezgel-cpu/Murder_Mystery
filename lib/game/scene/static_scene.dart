@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../iso_math.dart';
 import 'floor_painter.dart';
 import 'kulisse.dart';
+import 'lighting.dart' show FensterLicht;
 import 'palette.dart';
 import 'prop_painter.dart';
 import 'wall_painter.dart';
@@ -29,6 +30,10 @@ class StaticDrawable {
   final WallInfo? wall;
   final DoorInfo? door;
   Picture? picture;
+
+  /// Gerastertes Bild von [picture] und [lowPicture] auf einem Bildbogen der
+  /// Szene ([StaticScene.boegen]); `null` zeichnet das Picture selbst.
+  BogenBild? bild, lowBild;
 
   /// Niedrige Variante (Cutaway), wenn die Wand den Raum des Spielers nach
   /// Süden/Osten begrenzt.
@@ -74,6 +79,14 @@ class StaticDrawable {
   }
 }
 
+/// Ausschnitt [quelle] eines Bildbogens; im Bild liegt er auf den [StaticDrawable.bounds].
+class BogenBild {
+  final Image bogen;
+  final Rect quelle;
+
+  const BogenBild(this.bogen, this.quelle);
+}
+
 /// Bodenbild eines Raums.
 class FloorTile {
   final Rect dst;
@@ -95,6 +108,13 @@ class StaticScene {
   final List<StaticDrawable> doors = [];
   final List<PropDef> lightProps = [];
   final Map<Pt, StaticDrawable> propAt = {};
+
+  /// Fenster, die in einen Innenraum schauen (Licht von draußen).
+  final List<FensterLicht> fensterLichter = [];
+
+  /// Bildbögen: Wände, Türen und Möbel einmal gerastert. Gleiche Wandkacheln
+  /// teilen sich ein Bild. So kostet reiche Zeichnung im Spiel nichts.
+  final List<Image> boegen = [];
   Set<Pt> _openDoors = {};
   late final Rect worldBounds;
 
@@ -107,10 +127,13 @@ class StaticScene {
   /// Er ist ein Suchort, aber kein Hindernis, und soll auch nicht so aussehen.
   static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'party_ascheneimer'};
 
-  factory StaticScene.build(ScenarioDef s, {double resolution = 1.6}) {
+  /// [resolution] gilt für die Böden, [bogenAufloesung] für Wände und Möbel
+  /// (0 lässt sie als Pictures, etwa für den Druck).
+  factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
     final scene = StaticScene._(s, pal, WallPainter(pal), PropPainter(pal, weather: s.theme.weather));
     scene._build(resolution);
+    if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
     return scene;
   }
 
@@ -159,8 +182,12 @@ class StaticScene {
             east: !_isWall(x + 1, y) || (tall && cuttable(x + 1, y)),
             southFloor: _floorLike(x, y + 1),
             eastFloor: _floorLike(x + 1, y),
-            southOutdoor: map.roomAt(x, y + 1)?.outdoor ?? false,
-            eastOutdoor: map.roomAt(x + 1, y)?.outdoor ?? false,
+            southKante: !_isWall(x, y + 1),
+            eastKante: !_isWall(x + 1, y),
+            southStil: _stil(x, y + 1),
+            eastStil: _stil(x + 1, y),
+            southDekor: tall ? _dekor(x, y, sued: true) : WandDekor.keins,
+            eastDekor: tall ? _dekor(x, y, sued: false) : WandDekor.keins,
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
@@ -176,28 +203,21 @@ class StaticScene {
           if (tall) {
             final back = _backRooms(x, y);
             if (back.isNotEmpty) {
-              final low = WallInfo(
-                x: x,
-                y: y,
-                tall: false,
-                window: info.window,
-                south: info.south,
-                east: info.east,
-                southFloor: info.southFloor,
-                eastFloor: info.eastFloor,
-                southOutdoor: info.southOutdoor,
-                eastOutdoor: info.eastOutdoor,
-              );
+              final low = info.niedrig();
               d.backRooms = back;
               d.lowPicture = _record(d.bounds, (c) => wallPainter.paintWall(c, low));
             }
           }
           drawables.add(d);
+          if (info.hasWindowFace) {
+            if (info.southFloor && !(map.roomAt(x, y + 1)?.outdoor ?? true)) fensterLichter.add(FensterLicht(x + 0.5, y + 1.0, sued: true));
+            if (info.eastFloor && !(map.roomAt(x + 1, y)?.outdoor ?? true)) fensterLichter.add(FensterLicht(x + 1.0, y + 0.5, sued: false));
+          }
         } else if (_isDoor(x, y)) {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor);
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _stil(x, y + 1) : _stil(x + 1, y));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -252,7 +272,115 @@ class StaticScene {
     }
   }
 
-  DoorInfo _lowDoor(DoorInfo d) => DoorInfo(x: d.x, y: d.y, alongX: d.alongX, tall: false, locked: d.locked);
+  DoorInfo _lowDoor(DoorInfo d) => DoorInfo(x: d.x, y: d.y, alongX: d.alongX, tall: false, locked: d.locked, stil: d.stil);
+
+  WandStil _stil(int x, int y) => wandStil(map.roomAt(x, y), scenario.theme.backdrop);
+
+  late final Map<Pt, PropDef> _dinge = {for (final p in map.props) Pt(p.x, p.y): p};
+
+  /// Schmuck für die Süd- ([sued]) oder Ostseite einer hohen Wand: nur auf
+  /// freien Wandstücken im Innenraum, mit Abstand zueinander. Hängt allein von
+  /// der Karte ab, nie vom Spielstand oder Täterpfad.
+  WandDekor _dekor(int x, int y, {required bool sued}) {
+    // Entlang der Wand (l) und davor (v).
+    Pt lage(int l, int v) => sued ? Pt(x + l, y + v) : Pt(x + v, y + l);
+    bool freieWand(int l) {
+      final w = lage(l, 0), f = lage(l, 1);
+      return map.charAt(w.x, w.y) == TileChar.wall && map.charAt(f.x, f.y) == TileChar.floor;
+    }
+
+    final davor = lage(0, 1);
+    final raum = map.roomAt(davor.x, davor.y);
+    if (raum == null || raum.outdoor || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
+    final ding = _dinge[davor];
+    if (ding != null && ding.spec.height > 0.62) return WandDekor.keins;
+    // Jede dritte Kachel der Wand kommt in Frage, Lampen und Bilder im Wechsel.
+    final l = sued ? x : y;
+    final quer = sued ? y : x;
+    if ((l + quer * 2) % 3 != 0) return WandDekor.keins;
+    final wahl = ((l + quer * 2) ~/ 3 + quer) % 4;
+    return switch (_stil(davor.x, davor.y)) {
+      WandStil.tapete => const [WandDekor.bild, WandDekor.wandlampe, WandDekor.bild, WandDekor.wandlampe][wahl],
+      WandStil.stein => const [WandDekor.wandteppich, WandDekor.nische, WandDekor.keins, WandDekor.wandteppich][wahl],
+      WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
+      WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
+      WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
+      WandStil.metall || WandStil.mauer => WandDekor.keins,
+    };
+  }
+
+  /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung).
+  void _backeBoegen(double res) {
+    const seite = 2048;
+    const luft = 2;
+    final auftraege = <({Picture bild, Rect rahmen, int w, int h, List<void Function(BogenBild)> ziele})>[];
+    final jeSchluessel = <String, List<void Function(BogenBild)>>{};
+    void vormerken(Picture? p, Rect rahmen, void Function(BogenBild) ziel, [String? schluessel]) {
+      if (p == null) return;
+      final da = schluessel == null ? null : jeSchluessel[schluessel];
+      if (da != null) {
+        da.add(ziel);
+        return;
+      }
+      final ziele = [ziel];
+      if (schluessel != null) jeSchluessel[schluessel] = ziele;
+      auftraege.add((bild: p, rahmen: rahmen, w: (rahmen.width * res).ceil(), h: (rahmen.height * res).ceil(), ziele: ziele));
+    }
+
+    for (final d in drawables) {
+      // Verschlossene Türen zeichnen sich beim Öffnen neu und bleiben Pictures.
+      if (d.door?.locked ?? false) continue;
+      final wand = d.wall;
+      vormerken(d.picture, d.bounds, (b) => d.bild = b, wand?.bildSchluessel);
+      // Niedrige Fassung im selben (hohen) Rahmen: eigener Schlüssel.
+      if (d.lowPicture != null) vormerken(d.lowPicture, d.bounds, (b) => d.lowBild = b, wand == null ? null : 'tief:${wand.niedrig().bildSchluessel}');
+    }
+    auftraege.sort((a, b) => b.h.compareTo(a.h));
+
+    var i = 0;
+    while (i < auftraege.length) {
+      final rec = PictureRecorder();
+      final c = Canvas(rec);
+      final fertig = <(List<void Function(BogenBild)>, Rect)>[];
+      var x = luft, y = luft, zeile = 0, hoehe = 0;
+      for (; i < auftraege.length; i++) {
+        final a = auftraege[i];
+        if (x + a.w + luft > seite) {
+          x = luft;
+          y += zeile + luft;
+          zeile = 0;
+        }
+        if (y + a.h + luft > seite && fertig.isNotEmpty) break;
+        final ziel = Rect.fromLTWH(x.toDouble(), y.toDouble(), a.rahmen.width * res, a.rahmen.height * res);
+        c.save();
+        c.clipRect(ziel);
+        c.translate(ziel.left, ziel.top);
+        c.scale(res);
+        c.translate(-a.rahmen.left, -a.rahmen.top);
+        c.drawPicture(a.bild);
+        c.restore();
+        fertig.add((a.ziele, ziel));
+        x += a.w + luft;
+        zeile = math.max(zeile, a.h);
+        hoehe = math.max(hoehe, y + a.h + luft);
+      }
+      final pic = rec.endRecording();
+      try {
+        final bogen = pic.toImageSync(seite, math.max(1, hoehe));
+        boegen.add(bogen);
+        for (final (ziele, quelle) in fertig) {
+          final b = BogenBild(bogen, quelle);
+          for (final z in ziele) {
+            z(b);
+          }
+        }
+      } catch (_) {
+        // Ohne Bildbogen zeichnet die Szene die Pictures direkt.
+      } finally {
+        pic.dispose();
+      }
+    }
+  }
 
   /// Räume nördlich/westlich (bzw. bei Türen: auf der Rückseite) dieser Kachel.
   Set<String> _backRooms(int x, int y, {bool door = false}) {
@@ -379,6 +507,9 @@ class StaticScene {
     for (final f in floors) {
       f.image?.dispose();
       f.picture?.dispose();
+    }
+    for (final b in boegen) {
+      b.dispose();
     }
     for (final d in drawables) {
       d.picture?.dispose();

@@ -769,6 +769,15 @@ class MordakteGame extends Game with KeyboardEvents {
     }
   }
 
+  /// Auflösung der Bildbögen: passend zu Grundzoom und Pixeldichte des Geräts,
+  /// damit Wände und Möbel auf Handy wie PC scharf bleiben.
+  double get _bogenAufloesung {
+    final dichte = PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1.0;
+    final kurz = hasLayout ? math.min(size.x, size.y) : 400.0;
+    final zoom = (kurz / (7.2 * Iso.tileW)).clamp(0.42, 2.6);
+    return (zoom * dichte * 1.25).clamp(1.5, 3.0);
+  }
+
   void _syncScenario() {
     final s = session.scenario;
     if (s == null) return;
@@ -791,7 +800,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final gespeichert = _szenen.remove(s.id);
       if (gespeichert == null) szenenGebacken++;
       // Türen wie frisch gebacken: Den Stand der Ebene setzt gleich _syncCase.
-      _scene = (gespeichert?..setOpenDoors(const {})) ?? StaticScene.build(s);
+      _scene = (gespeichert?..setOpenDoors(const {})) ?? StaticScene.build(s, bogenAufloesung: _bogenAufloesung);
     } catch (e, st) {
       debugPrint('Mordakte: Szene konnte nicht gebaut werden: $e\n$st');
       _scene = null;
@@ -1946,7 +1955,25 @@ class MordakteGame extends Game with KeyboardEvents {
       glows: _glows(scene, cull, t),
       flash: _flash,
       dayTint: ((1 - s.theme.dayAmbient) * 0.55).clamp(0.0, 0.5),
+      raeume: s.map.rooms,
+      fenster: _fensterLicht(scene, cull),
+      fensterFarbe: _fensterFarbe(scene, tag: lightMode == LightMode.day),
+      zeit: t,
     );
+  }
+
+  /// Fenster zum Innenraum im Sichtbereich: Licht von draußen fällt als
+  /// Bahn auf den Boden.
+  List<FensterLicht> _fensterLicht(StaticScene scene, Rect cull) => [
+        for (final f in scene.fensterLichter)
+          if (cull.inflate(60).contains(Iso.toScreen(f.x, f.y)) && _nebelSicht(f.x, f.y) > 0.5) f,
+      ];
+
+  /// Farbe des Lichts von draußen: Mond, Neonreklame oder Tag.
+  Color _fensterFarbe(StaticScene scene, {required bool tag}) {
+    if (tag) return const Color(0xFFFFE9C4);
+    if (scene.scenario.theme.weather == 'neon') return Color.lerp(_pal.accent, const Color(0xFF8FA6FF), 0.35)!;
+    return const Color(0xFF9DB8F2);
   }
 
   // ---------------------------------------------------------------------------
@@ -2019,7 +2046,7 @@ class MordakteGame extends Game with KeyboardEvents {
     for (final p in l.punkte) {
       final seed = (p.x * 3 + p.y * 7).round();
       final fl = 1 - p.flackern * 0.3 * (0.5 + 0.5 * math.sin(t * 7 + seed) * math.sin(t * 4.1 + seed * 2));
-      lights.add(SceneLight(p.x, p.y, p.radius * fl, strength: 0.85));
+      lights.add(SceneLight(p.x, p.y, p.radius * fl, strength: 0.85, farbe: p.farbe));
       glows.add(GlowLight(p.x, p.y, p.z, p.radius * 0.55 * fl, p.farbe, fl));
     }
     _lighting!.render(
@@ -2035,6 +2062,10 @@ class MordakteGame extends Game with KeyboardEvents {
       glows: glows,
       flash: 0,
       dayTint: modus.dayTint,
+      raeume: scene.scenario.map.rooms,
+      fenster: _fensterLicht(scene, cull),
+      fensterFarbe: _fensterFarbe(scene, tag: l.tag),
+      zeit: t,
     );
     // Umrisse und Hervorhebungen über der Dunkelheit (Rückblende)
     final ext = _ext!;
@@ -2437,23 +2468,35 @@ class MordakteGame extends Game with KeyboardEvents {
     }
   }
 
+  static final Paint _bogenPaint = Paint()..filterQuality = FilterQuality.medium;
+
+  /// Bild eines statischen Objekts: vom Bildbogen, sonst als Picture.
+  void _statischesBild(Canvas c, StaticDrawable d, {bool tief = false}) {
+    final b = tief ? d.lowBild : d.bild;
+    if (b != null) {
+      c.drawImageRect(b.bogen, b.quelle, d.bounds, _bogenPaint);
+      return;
+    }
+    final p = tief ? d.lowPicture : d.picture;
+    if (p != null) c.drawPicture(p);
+  }
+
   void _drawStatic(Canvas c, StaticDrawable d, StaticScene scene) {
-    final pic = d.picture;
-    if (pic == null) return;
+    if (d.picture == null) return;
     final faded = d.alpha < 0.99;
     if (faded) {
       c.saveLayer(d.bounds, Paint()..color = Color.fromRGBO(0, 0, 0, d.alpha));
     }
     final low = d.lowPicture;
     if (low != null && d.cut > 0.01) {
-      c.drawPicture(low);
+      _statischesBild(c, d, tief: true);
       if (d.cut < 0.99) {
         c.saveLayer(d.bounds, Paint()..color = Color.fromRGBO(0, 0, 0, 1 - d.cut));
-        c.drawPicture(pic);
+        _statischesBild(c, d);
         c.restore();
       }
     } else {
-      c.drawPicture(pic);
+      _statischesBild(c, d);
     }
     final p = d.prop;
     if (p != null && PropPainter.dynamicTypes.contains(p.type)) {
