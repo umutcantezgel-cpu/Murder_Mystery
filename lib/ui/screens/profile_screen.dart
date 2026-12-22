@@ -17,6 +17,7 @@ import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../meta/progression.dart';
 import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
@@ -87,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     Text(l.profil_klasse_hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15, height: 1.45, color: MRoh.tinteLeise)),
                     const SizedBox(height: MMass.s8),
-                    const _KlassenAkten(),
+                    _KlassenAkten(key: ValueKey(sprache.value)),
                     const SizedBox(height: MMass.s16),
                     for (var i = 0; i < klassen.length; i++)
                       _ClassRow(
@@ -342,7 +343,7 @@ class _Dienstakte extends StatelessWidget {
 /// `klassen` (`AkteInfo.hat('klassen')`, A-055), mit ihren Titeln aus der
 /// Kampagne. Solange sie lädt oder wenn sie fehlt, steht der Satz ohne Titel.
 class _KlassenAkten extends StatefulWidget {
-  const _KlassenAkten();
+  const _KlassenAkten({super.key});
 
   @override
   State<_KlassenAkten> createState() => _KlassenAktenState();
