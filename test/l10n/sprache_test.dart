@@ -11,7 +11,7 @@ import 'package:mordakte_core/sprache.dart';
 
 /// Vollständig übersetzte Akten je Sprache.
 const fertig = {
-  'en': ['ravensmoor', 'schlosskeller', 'gewoelbe', 'nachtexpress', 'blue_palm'],
+  'en': ['ravensmoor', 'schlosskeller', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss'],
 };
 
 void main() {

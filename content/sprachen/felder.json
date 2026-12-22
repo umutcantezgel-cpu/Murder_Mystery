@@ -4,5 +4,5 @@
   "felder": ["text", "duText", "frage", "titel", "untertitel", "name", "anzeigename", "title", "roleTitle", "vollerName", "aussprache", "beschreibung", "features", "stelle", "zeigt", "harmlos", "behauptung", "wahrheit", "duWahrheit", "wer", "ziel", "besetzung", "thema", "tarnung", "a", "b", "sabotage", "erfolg", "teilerfolg", "pech", "zeilen", "stichpunkte", "fragen", "antwort", "du", "alltag", "motiveAndConflict", "persoenlichesZiel", "kern", "schauplatz", "anlass", "datum", "atmosphaere", "kostuem", "auftritt", "satz", "motiv"],
   "ausnahmen": {"content/erzaehlung/": ["ziel"]},
   "eigennamen": ["Glück auf", "Göttingen", "Lüddecke", "Öztürk", "Brändli"],
-  "tafeln": {"en": ["gemeinsam", "ravensmoor", "schlosskeller", "gewoelbe", "nachtexpress", "blue_palm"]}
+  "tafeln": {"en": ["gemeinsam", "ravensmoor", "schlosskeller", "gewoelbe", "nachtexpress", "blue_palm", "sendeschluss"]}
 }
