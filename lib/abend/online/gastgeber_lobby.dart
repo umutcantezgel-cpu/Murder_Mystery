@@ -8,6 +8,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../geraet/wach_bleiben.dart';
 import '../../karten/widgets/deck_zeile.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
@@ -41,7 +42,7 @@ class GastgeberLobbySeite extends StatefulWidget {
   State<GastgeberLobbySeite> createState() => _GastgeberLobbySeiteState();
 }
 
-class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> {
+class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> with WachBleiben {
   late final OnlineHalter _halter = context.read<OnlineHalter>();
   late final AbendHalter _abendHalter = context.read<AbendHalter>();
   late final GastgeberDienst? _dienst = _halter.dienst;

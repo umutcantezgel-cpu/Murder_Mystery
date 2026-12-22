@@ -8,6 +8,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../geraet/wach_bleiben.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
@@ -37,7 +38,7 @@ class GastSeite extends StatefulWidget {
   State<GastSeite> createState() => _GastSeiteState();
 }
 
-class _GastSeiteState extends State<GastSeite> {
+class _GastSeiteState extends State<GastSeite> with WachBleiben {
   late final OnlineHalter _halter = context.read<OnlineHalter>();
   late final AbendHalter _abendHalter = context.read<AbendHalter>();
   late final GastDienst? _dienst = _halter.gast;

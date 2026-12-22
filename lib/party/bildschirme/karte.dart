@@ -286,6 +286,17 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     if (e == null) return const SizedBox.shrink();
     final nr = (e.runde - 1) * 3 + e.nr;
     final entscheidung = s.zug == null;
+    // Kleines oder quer gehaltenes Handy: Liste und Notizbuch schrumpfen zu Symbolen,
+    // sonst schneidet die Höchsthöhe des Auftrags sie ab.
+    final platz = MediaQuery.sizeOf(context);
+    final eng = platz.height < 580;
+    final symbole = [
+      if (eng && entscheidung) ...[
+        _Kopfsymbol(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),
+        _Kopfsymbol(text: s.ui('ui.karte.notizbuch'), icon: Icons.menu_book_rounded, onPressed: _notizbuch),
+      ],
+    ];
+    final symboleOben = platz.width >= 480;
     final stand = MPapierSchrift.maschine.copyWith(fontSize: 13, height: 1.35);
     final blatt = MBlatt(
       art: PapierArt.karteikarte,
@@ -304,6 +315,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               Expanded(
                 child: Text(s.ui('ui.karte.entscheidung', {'nr': '$nr'}), style: MPapierSchrift.zwischentitel.copyWith(fontSize: 14, color: MRoh.stempelRot)),
               ),
+              if (symboleOben) ...symbole,
               if (entscheidung) IconButton(
                 tooltip: s.ui('ui.allgemein.weiter'),
                 onPressed: () => setState(() => _hinweisOffen = !_hinweisOffen),
@@ -323,22 +335,29 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 const SizedBox(height: 2),
                 Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
                 const SizedBox(height: 8),
-                MGanzwortText(e.frage, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20, height: 1.25)),
+                MGanzwortText(e.frage, style: MPapierSchrift.ueberschrift.copyWith(fontSize: eng ? 18 : 20, height: 1.25)),
                 // Eine Zeile Stand: Uhrzeit, bei den Würfeln auch Nachtminuten und Marken.
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 2,
+                SizedBox(height: eng ? 2 : 6),
+                Row(
                   children: [
-                    Text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit}), style: stand),
-                    if (s.mitWuerfel) Text('${s.ui('ui.zug.nachtzeit', {'min': '${s.restMinuten}'})} · ${s.ui('ui.zug.marken', {'zahl': '${s.marken}'})}', style: stand.copyWith(color: MRoh.tinteLeise)),
+                    Expanded(
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 2,
+                        children: [
+                          Text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit}), style: stand),
+                          if (s.mitWuerfel) Text('${s.ui('ui.zug.nachtzeit', {'min': '${s.restMinuten}'})} · ${s.ui('ui.zug.marken', {'zahl': '${s.marken}'})}', style: stand.copyWith(color: MRoh.tinteLeise)),
+                        ],
+                      ),
+                    ),
+                    if (!symboleOben) ...symbole,
                   ],
                 ),
                 if (_hinweisOffen && entscheidung) ...[
                   const SizedBox(height: 8),
                   Text(s.ui('ui.karte.hinweis'), style: MPapierSchrift.leise),
                 ],
-                if (entscheidung) ...[
+                if (entscheidung && !eng) ...[
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
@@ -764,6 +783,24 @@ class _Kopfknopf extends StatelessWidget {
         ),
         icon: Icon(icon, size: 17),
         label: Text(text),
+      );
+}
+
+/// [_Kopfknopf] ohne Text für kleine Bildschirme; der Text bleibt als Hinweis und für Bildschirmleser.
+class _Kopfsymbol extends StatelessWidget {
+  const _Kopfsymbol({required this.text, required this.icon, required this.onPressed});
+
+  final String text;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: text,
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+        icon: Icon(icon, size: 24, color: MRoh.tinte),
       );
 }
 

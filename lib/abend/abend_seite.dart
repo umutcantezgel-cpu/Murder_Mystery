@@ -6,6 +6,7 @@ import 'package:mordakte_core/runden.dart' show Sitz;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../geraet/wach_bleiben.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/bildschirme/detektiv_karte.dart';
@@ -37,7 +38,7 @@ class AbendSeite extends StatefulWidget {
   State<AbendSeite> createState() => _AbendSeiteState();
 }
 
-class _AbendSeiteState extends State<AbendSeite> {
+class _AbendSeiteState extends State<AbendSeite> with WachBleiben {
   late final AbendHalter _halter = context.read<AbendHalter>();
   late final PartySitzung? _sitzung = _halter.sitzung;
 
