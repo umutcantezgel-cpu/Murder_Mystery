@@ -14,6 +14,7 @@ export const texte = {
     titel: 'Mordakte: Einer von euch war es',
     beschreibung: 'Mordakte macht aus eurem Abend einen Krimi. Sechs lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.',
     andere: 'English',
+    einladung: { titel: 'Mordakte: Einer von euch war es', text: 'Ein Krimi-Abend für 4 bis 20 Personen. Öffnen, Namen eintragen, mitspielen. Ohne Installation.' },
     spielen: 'Im Browser spielen',
     heldBild: 'Aufnahme aus dem Spiel: Ermitteln in vier Akten, eine Zeugin befragen, würfeln und anklagen',
     anhalten: 'Film anhalten',

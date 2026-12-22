@@ -7,6 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { akten, texte } from './webseite_texte.mjs';
+import * as zeichen from './zeichen.mjs';
 
 const repo = path.resolve(import.meta.dirname, '../..');
 const args = process.argv.slice(2);
@@ -167,7 +168,26 @@ function seite(sprache) {
 `;
 }
 
-const soll = Object.keys(seiten).map((s) => [path.join(web, seiten[s]), seite(s)]);
+/// Kopf der Spielseite selbst: Wer eine Einladung verschickt, zeigt damit dieses Bild und diese Worte.
+async function spielseite() {
+  const t = texte.de.einladung;
+  const kopf = [
+    `<meta name="description" content="${t.text}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Mordakte">',
+    `<meta property="og:title" content="${t.titel}">`,
+    `<meta property="og:description" content="${t.text}">`,
+    ...(adresse ? [`<meta property="og:image" content="${adresse}/bilder/vorschau-de.jpg">`, '<meta property="og:image:width" content="1024">', '<meta property="og:image:height" content="500">', '<meta name="twitter:card" content="summary_large_image">'] : []),
+  ];
+  const html = await fs.readFile(path.join(web, 'index.html'), 'utf8');
+  return html.replace(/(<!-- teilen: .* -->\n)[^]*?(  <!-- \/teilen -->)/, (_, von, bis) => `${von}${kopf.map((z) => `  ${z}\n`).join('')}${bis}`);
+}
+
+const soll = [
+  ...Object.keys(seiten).map((s) => [path.join(web, seiten[s]), seite(s)]),
+  [path.join(web, 'index.html'), await spielseite()],
+  [path.join(web, 'icons/lupe.svg'), zeichen.motiv()],
+];
 if (args.includes('--pruefen')) {
   const alt = [];
   for (const [datei, text] of soll) if ((await fs.readFile(datei, 'utf8').catch(() => '')) !== text) alt.push(datei);
