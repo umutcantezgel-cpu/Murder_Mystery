@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../app/router.dart';
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
@@ -13,7 +14,7 @@ import '../teilen.dart';
 import 'einfluss_teile.dart' show EinflussAufloesungAnsicht;
 import 'moment.dart' show EinflussDarstellung;
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Auflösung (Master 7.6, Schritt 8, Phase aufloesung) und das Ende (Phase ende).
 /// In der Auflösung steht je Baustein der Erzählertext, bei den Rollen mit Name

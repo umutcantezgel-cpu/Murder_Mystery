@@ -8,7 +8,8 @@ import 'package:mordakte_core/runden.dart';
 
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import 'karten_aktion.dart';
 import 'karten_quelle.dart';
 import 'sitzung.dart';
@@ -23,7 +24,7 @@ import 'sitzung.dart';
 /// Karte zeigt (Figuren, Hotspots, Licht, Sicht, Glanz, Kamera), kommt aus
 /// [WeltSzene]; hier bleiben der geführte Weg, Vorschlag, Gespräch und
 /// Rückblende.
-final _de = LDe();
+L get _de => oberflaeche;
 
 class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGespraech {
   PartyKartenSession(this.sitzung, {this.rueckblendeModus = false, this.zeitraffer = 25, this.zuschauer = false, super.klasse})

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
@@ -9,7 +10,7 @@ import '../sitzung.dart';
 import 'einfluss_teile.dart' show NachfrageTafel;
 import 'moment.dart' show EinflussDarstellung;
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Anklage gegen eine der vier Kernpersonen (Master 7.6, Schritt 6).
 /// Antippen markiert eine Karte, „Anklagen“ fragt nach, ob es endgültig ist.

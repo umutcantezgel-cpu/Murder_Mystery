@@ -4,8 +4,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/mordakte_core.dart' as kern show abendMinutenCa;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
-import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../meta/gaesteliste.dart';
 import '../../party/sitzung.dart';
 import '../../stil/mappe/assistent_formular.dart';
@@ -14,7 +14,7 @@ import '../../stil/stil.dart';
 /// Texte der neuen Abschnitte: aus der Lokalisierung, sonst deutsch (der alte
 /// Einrichtungsbildschirm `/party` läuft auch ohne Lokalisierung im Baum).
 L _texte(BuildContext context) => Localizations.of<L>(context, L) ?? _de;
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Fall-Code: Zufall (Vorgabe) oder eigene Eingabe.
 enum CodeWahl { zufall, eingabe }

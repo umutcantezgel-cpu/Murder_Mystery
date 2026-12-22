@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:mordakte_core/runden.dart';
 
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../../ui/widgets/portrait.dart' show PortraitPainter;
 import '../katalog_laden.dart';
 import 'spielkarte.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Texte der Karten ohne Kontext (die Oberfläche ist deutsch; die Quelle ist
 /// `app_de.arb`). Hand und Spielkarten im Abend brauchen so keine Lokalisierung

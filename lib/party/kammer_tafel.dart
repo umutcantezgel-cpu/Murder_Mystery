@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/party_druck.dart';
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'datei_knopf.dart';
 import 'party_stil.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Das Kammerspiel in der Druckmappe (B1, B3, ARCHITEKTUR A2/A3): fester Fall,
 /// ein Satz PDFs für die Personenzahl und den Detektiv des [kontext]. Es ersetzt

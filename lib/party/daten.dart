@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show EinflussRegeln, EinflussZielQuelle;
 
 import '../detektei/akten.dart';
+import '../l10n/sprache.dart';
 
 /// Alles, was ein Partyabend aus dem Kanon braucht: Kanon, Textsammlung,
 /// Karte und das Renderer-Szenario. Wird einmal geladen und nie verändert.
@@ -139,8 +140,9 @@ class PartyDaten {
     return Erzaehlerakte.ausJson(json, kanon, ziele: EinflussZielQuelle(regeln, texte));
   }
 
-  /// Lädt alle Dateien einer Akte aus den Assets (`content/party/<fall>/`).
-  static Future<PartyDaten> laden(AssetBundle bundle, {String fall = 'schlosskeller'}) async {
+  /// Lädt alle Dateien einer Akte aus den Assets (`content/party/<fall>/`), in der Sprache der App.
+  static Future<PartyDaten> laden(AssetBundle buendel, {String fall = 'schlosskeller'}) async {
+    final bundle = inhalte(buendel);
     final eigen = await _ordner(bundle, 'content/party/$fall');
     // Andere Akten ergänzen ui-Texte aus der eingefrorenen Basis (A-061), nie aus dem Schlosskeller.
     final basis = fall == 'schlosskeller' ? null : await _ordner(bundle, 'content/party/basis-ui', nurTexte: true);

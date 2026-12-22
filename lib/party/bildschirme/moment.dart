@@ -3,14 +3,14 @@ import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, Texte;
 import 'package:mordakte_core/runden.dart' show ZielStand, ZugArt, tippKeiner;
 
 import '../../l10n/gen/app_localizations.dart';
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../einfluss_sicht.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Texte der Oberfläche: aus der Lokalisierung, sonst deutsch (Tests ohne Delegates).
 L momentTexte(BuildContext context) => Localizations.of<L>(context, L) ?? _de;

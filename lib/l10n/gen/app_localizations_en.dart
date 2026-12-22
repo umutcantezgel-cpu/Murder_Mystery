@@ -1,0 +1,4872 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class LEn extends L {
+  LEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Mordakte';
+
+  @override
+  String get appSubtitle => 'A co-operative whodunnit';
+
+  @override
+  String get appLoading => 'Loading case files …';
+
+  @override
+  String get common_back => 'Back';
+
+  @override
+  String get common_cancel => 'Cancel';
+
+  @override
+  String get common_ok => 'OK';
+
+  @override
+  String get common_save => 'Save';
+
+  @override
+  String get common_close => 'Close';
+
+  @override
+  String get common_locked => 'Locked';
+
+  @override
+  String get common_you => 'You';
+
+  @override
+  String common_unlock_at(String rank) {
+    return 'from $rank';
+  }
+
+  @override
+  String common_minutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String common_xp(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String common_xp_gain(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String hub_welcome(String name) {
+    return 'Welcome back, $name.';
+  }
+
+  @override
+  String get hub_cases => 'Case files';
+
+  @override
+  String get hub_cases_sub => 'Solo with AI partners';
+
+  @override
+  String get hub_online => 'Play online';
+
+  @override
+  String get hub_online_sub => 'With up to five friends';
+
+  @override
+  String get hub_party => 'Party evening: Spooks in the Castle Cellar';
+
+  @override
+  String get hub_party_sub =>
+      'A mystery for 4 to 20 guests, one detective and, if you like, a narrator';
+
+  @override
+  String get hub_section_party => 'Party evenings';
+
+  @override
+  String get party_menu => 'Other evenings & cases';
+
+  @override
+  String get party_solo_spielweise => 'How would you like to play?';
+
+  @override
+  String get party_solo_party => 'Party on one device';
+
+  @override
+  String get party_solo_solo => 'Solo with bots';
+
+  @override
+  String get party_solo_einrichtung =>
+      'You investigate alone. The guests speak and choose as bots; their secret role cards stay closed.';
+
+  @override
+  String get party_solo_rollen => 'Guests with a vote';
+
+  @override
+  String party_solo_rollen_anzahl(Object anzahl) {
+    return '$anzahl bot roles';
+  }
+
+  @override
+  String get party_solo_rollen_hinweis =>
+      'These guests take the roles and choose in secret. Other guests come forward with what they know in public whenever it is needed.';
+
+  @override
+  String get party_solo_name => 'Your name as the detective';
+
+  @override
+  String get party_solo_name_feld => 'Name (optional)';
+
+  @override
+  String get party_solo_rollen_start =>
+      'You are the detective. The game plays the roles below. You can\'t open their dossiers; you will hear everything you need during the rounds.';
+
+  @override
+  String get party_solo_gespraeche => 'Conversations with the guests';
+
+  @override
+  String get party_solo_gespraeche_hinweis =>
+      'Listen to what is said in public before you investigate. Claims may be false. The speech bubbles stay in your notebook afterwards.';
+
+  @override
+  String party_solo_fortschritt(Object gesamt, Object nr) {
+    return 'Conversation $nr of $gesamt';
+  }
+
+  @override
+  String get party_solo_gehoert => 'Heard it, next conversation';
+
+  @override
+  String get party_solo_vorheriges => 'Previous conversation';
+
+  @override
+  String get party_solo_fertig =>
+      'You have heard every statement. Now you decide on the map.';
+
+  @override
+  String get party_solo_gruppenwahl =>
+      'The bots have chosen in secret. There is a 70% chance that they co-operate. Only the culprit can sabotage with their choice; votes and the quality of hints stay secret.';
+
+  @override
+  String get party_solo_gast => 'The game plays this character.';
+
+  @override
+  String get party_solo_npc => 'Guest without a voting role';
+
+  @override
+  String get party_solo_notizen => 'Conversations you heard';
+
+  @override
+  String get hub_section_classic => 'Classic cases';
+
+  @override
+  String get hub_section_meta => 'Collection and profile';
+
+  @override
+  String get hub_party_keller => 'Spooks in the Castle Cellar';
+
+  @override
+  String get hub_party_keller_sub => 'Party on one device or solo with bots';
+
+  @override
+  String get hub_party_gewoelbe => 'Spooks in the Vault';
+
+  @override
+  String get hub_party_gewoelbe_sub =>
+      'A murder mystery dinner at Schartenfels Castle · cast, character profiles, folders';
+
+  @override
+  String hub_online_rejoin(String code) {
+    return 'Back to room $code';
+  }
+
+  @override
+  String hud_room(String code) {
+    return 'ROOM $code';
+  }
+
+  @override
+  String toast_combo_known(String combo) {
+    return 'You have already combined “$combo”.';
+  }
+
+  @override
+  String get hub_collection => 'Collection';
+
+  @override
+  String get hub_profile => 'Profile';
+
+  @override
+  String hub_streak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days in a row',
+      one: '1 day in a row',
+      zero: 'No streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hub_daily_title => 'Case of the day';
+
+  @override
+  String get hub_daily_play => 'Investigate';
+
+  @override
+  String get hub_daily_done => 'Solved today';
+
+  @override
+  String hub_daily_bonus(int xp) {
+    return '+$xp XP bonus';
+  }
+
+  @override
+  String hub_rank_progress(int xp, int next) {
+    return '$xp / $next XP';
+  }
+
+  @override
+  String get hub_rank_max => 'Highest rank reached';
+
+  @override
+  String get hub_motto => 'Nobody leaves the house until the case is solved.';
+
+  @override
+  String get name_prompt_title => 'What is your name, detective?';
+
+  @override
+  String get name_prompt_text => 'From now on it will be on your badge.';
+
+  @override
+  String get name_prompt_hint => 'Name';
+
+  @override
+  String get name_prompt_title_du => 'What\'s your name, detective?';
+
+  @override
+  String get name_prompt_text_du => 'From now on your name is on your badge.';
+
+  @override
+  String get name_prompt_confirm => 'Issue badge';
+
+  @override
+  String get name_edit => 'Change name';
+
+  @override
+  String get name_default => 'Detective';
+
+  @override
+  String get cases_title => 'Case files';
+
+  @override
+  String get cases_subtitle =>
+      'Choose a case file. Your AI partners are waiting.';
+
+  @override
+  String case_file_no(String n) {
+    return 'Case file no. $n';
+  }
+
+  @override
+  String get case_difficulty => 'Difficulty';
+
+  @override
+  String case_endings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count endings discovered',
+      one: '1 ending discovered',
+      zero: 'No ending discovered yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get case_story_solved => 'Story solved';
+
+  @override
+  String get case_daily_badge => 'Today';
+
+  @override
+  String get case_start => 'Open case file';
+
+  @override
+  String get case_starting => 'Opening case file …';
+
+  @override
+  String get mode_story => 'Story';
+
+  @override
+  String get mode_story_desc => 'The original case, ideal for your first time.';
+
+  @override
+  String get mode_random => 'Random case';
+
+  @override
+  String get mode_random_desc => 'New culprit, new motive, new weapon.';
+
+  @override
+  String get mode_daily => 'Case of the day';
+
+  @override
+  String get mode_daily_desc => 'The same for everyone. Bonus XP today.';
+
+  @override
+  String get mode_daily_other => 'Today it\'s a different case file\'s turn.';
+
+  @override
+  String get online_title => 'Play online';
+
+  @override
+  String get online_create => 'Create a room';
+
+  @override
+  String get online_create_sub => 'You are the host and choose the case.';
+
+  @override
+  String get online_join => 'Join a room';
+
+  @override
+  String get online_join_sub => 'Enter the four-character code from your host.';
+
+  @override
+  String get online_join_button => 'Join';
+
+  @override
+  String get online_advanced => 'Advanced';
+
+  @override
+  String get online_server => 'Server address';
+
+  @override
+  String get online_server_reset => 'Default';
+
+  @override
+  String get online_connecting => 'Connecting …';
+
+  @override
+  String online_playing_as(String name) {
+    return 'You are playing as $name';
+  }
+
+  @override
+  String get error_room_not_found => 'There is no such room. Check the code.';
+
+  @override
+  String get error_room_full => 'The room is full.';
+
+  @override
+  String get error_game_running => 'A case is already under way in this room.';
+
+  @override
+  String get error_not_host => 'Only the host can do that.';
+
+  @override
+  String get error_too_far => 'Too far away.';
+
+  @override
+  String get error_inventory_full => 'Your pockets are full.';
+
+  @override
+  String get error_cooldown => 'Not ready again yet.';
+
+  @override
+  String get error_not_in_phase => 'You can\'t do that right now.';
+
+  @override
+  String get error_no_charges => 'No charges left tonight.';
+
+  @override
+  String get error_invalid => 'Invalid input.';
+
+  @override
+  String get error_connection => 'No connection to the server.';
+
+  @override
+  String get error_server_missing =>
+      'The public game server hasn\'t been set up yet. Enter an approved server address under Advanced. You can play offline right away.';
+
+  @override
+  String get error_server_invalid =>
+      'Please enter a public wss address with the path /ws. Local addresses and login details in the URL are not allowed.';
+
+  @override
+  String get error_unavailable => 'Online mode isn\'t available yet.';
+
+  @override
+  String get error_unknown => 'Something went wrong.';
+
+  @override
+  String get lobby_title => 'Briefing';
+
+  @override
+  String get lobby_room_code => 'Room code';
+
+  @override
+  String get lobby_copied => 'Code copied';
+
+  @override
+  String lobby_players(int count) {
+    return 'Investigators ($count/6)';
+  }
+
+  @override
+  String get lobby_bot => 'AI';
+
+  @override
+  String get lobby_host => 'Host';
+
+  @override
+  String get lobby_ready => 'Ready';
+
+  @override
+  String get lobby_waiting => 'Waiting';
+
+  @override
+  String get lobby_offline => 'Disconnected';
+
+  @override
+  String get lobby_loadout => 'Your equipment';
+
+  @override
+  String get lobby_class => 'Class';
+
+  @override
+  String get lobby_coat => 'Coat';
+
+  @override
+  String get lobby_hat => 'Hat';
+
+  @override
+  String get lobby_ability => 'Ability';
+
+  @override
+  String get lobby_passive => 'Passive';
+
+  @override
+  String get lobby_case => 'The case';
+
+  @override
+  String get lobby_scenario => 'Case file';
+
+  @override
+  String get lobby_mode => 'Mode';
+
+  @override
+  String get lobby_bots => 'AI partners';
+
+  @override
+  String get lobby_start => 'Begin investigation';
+
+  @override
+  String get lobby_set_ready => 'I\'m ready';
+
+  @override
+  String get lobby_unready => 'Not ready after all';
+
+  @override
+  String get lobby_wait_host => 'Waiting for the host …';
+
+  @override
+  String get lobby_pick_case => 'Choose a case file …';
+
+  @override
+  String get lobby_need_case =>
+      'Choose a case file first, then the investigation can begin.';
+
+  @override
+  String get lobby_leave => 'Leave lobby';
+
+  @override
+  String get lobby_empty_slot => 'Free seat';
+
+  @override
+  String get class_forensic_name => 'Forensic scientist';
+
+  @override
+  String get class_forensic_ability =>
+      'Eagle Eye: see hidden traces for 15 s and search faster.';
+
+  @override
+  String get class_forensic_passive => 'Lab analyses take half the time.';
+
+  @override
+  String get class_profiler_name => 'Profiler';
+
+  @override
+  String get class_profiler_ability =>
+      'Keep Calm: focus for everyone nearby, cures panic.';
+
+  @override
+  String get class_profiler_passive => 'Spots lies during questioning.';
+
+  @override
+  String get class_excop_name => 'Ex-cop';
+
+  @override
+  String get class_excop_ability =>
+      'Scare Off: the Shadow near you flees. Once per night.';
+
+  @override
+  String get class_excop_passive => 'Four hearts instead of three.';
+
+  @override
+  String get class_journalist_name => 'Journalist';
+
+  @override
+  String get class_journalist_ability =>
+      'Sources: marks the location of an undiscovered clue.';
+
+  @override
+  String get class_journalist_passive => 'Can ask suspects about rumours.';
+
+  @override
+  String get class_medic_name => 'Medic';
+
+  @override
+  String get class_medic_ability =>
+      'First Aid: +1 heart, cures injury and poison for the nearest detective.';
+
+  @override
+  String get class_medic_passive => 'Revives twice as fast.';
+
+  @override
+  String get ability_scan => 'Eagle Eye';
+
+  @override
+  String get ability_calm => 'Keep Calm';
+
+  @override
+  String get ability_scare => 'Scare Off';
+
+  @override
+  String get ability_sources => 'Sources';
+
+  @override
+  String get ability_firstaid => 'First Aid';
+
+  @override
+  String get hat_fedora => 'Fedora';
+
+  @override
+  String get hat_bowler => 'Bowler hat';
+
+  @override
+  String get hat_cap => 'Flat cap';
+
+  @override
+  String get hat_beret => 'Beret';
+
+  @override
+  String get hat_cloche => 'Cloche';
+
+  @override
+  String get hat_top => 'Top hat';
+
+  @override
+  String get hat_none => 'No hat';
+
+  @override
+  String coat_name(int n) {
+    return 'Coat $n';
+  }
+
+  @override
+  String get effect_caffeine => 'Caffeine';
+
+  @override
+  String get effect_caffeine_desc => 'You walk and search faster.';
+
+  @override
+  String get effect_teamgeist => 'Team spirit';
+
+  @override
+  String get effect_teamgeist_desc =>
+      'In a group: faster searching, steady nerves, protection from the Shadow.';
+
+  @override
+  String get effect_adrenaline => 'Adrenaline';
+
+  @override
+  String get effect_adrenaline_desc => 'A short sprint. Get out of there!';
+
+  @override
+  String get effect_eagle_eye => 'Eagle Eye';
+
+  @override
+  String get effect_eagle_eye_desc =>
+      'You see hidden traces and search faster.';
+
+  @override
+  String get effect_focused => 'Focused';
+
+  @override
+  String get effect_focused_desc =>
+      'Your nerves recover quickly and you search faster.';
+
+  @override
+  String get effect_bright => 'Bright lamp';
+
+  @override
+  String get effect_bright_desc => 'Your lamp shines further.';
+
+  @override
+  String get effect_hidden => 'Hidden';
+
+  @override
+  String get effect_hidden_desc =>
+      'Invisible to the Shadow, but you can\'t move.';
+
+  @override
+  String get effect_injured => 'Injured';
+
+  @override
+  String get effect_injured_desc => 'You are slower.';
+
+  @override
+  String get effect_panic => 'Panic';
+
+  @override
+  String get effect_panic_desc =>
+      'Less light, slower searching. Stay with the others!';
+
+  @override
+  String get effect_poisoned => 'Poisoned';
+
+  @override
+  String get effect_poisoned_desc =>
+      'You lose a heart every minute. An antidote helps.';
+
+  @override
+  String get effect_blinded => 'Blinded';
+
+  @override
+  String get effect_blinded_desc => 'You can hardly see a thing.';
+
+  @override
+  String get effect_suspicious => 'Suspicious';
+
+  @override
+  String get effect_suspicious_desc => 'Suspects refuse to talk to you.';
+
+  @override
+  String get effect_buff => 'Benefit';
+
+  @override
+  String get effect_debuff => 'Drawback';
+
+  @override
+  String get item_coffee => 'Coffee';
+
+  @override
+  String get item_coffee_desc => 'Caffeine: walk and search faster.';
+
+  @override
+  String get item_battery => 'Battery';
+
+  @override
+  String get item_battery_desc => 'Your lamp shines further.';
+
+  @override
+  String get item_salts => 'Smelling salts';
+
+  @override
+  String get item_salts_desc =>
+      'Focus: steadies the nerves, drives away panic.';
+
+  @override
+  String get item_antidote => 'Antidote';
+
+  @override
+  String get item_antidote_desc => 'Cures poisoning.';
+
+  @override
+  String get item_medkit => 'First-aid kit';
+
+  @override
+  String get item_medkit_desc => '+1 heart, heals injuries.';
+
+  @override
+  String get item_flare => 'Flare';
+
+  @override
+  String get item_flare_desc => 'Drives away the Shadow near you.';
+
+  @override
+  String get quick_come_here => 'Come here!';
+
+  @override
+  String get quick_found_clue => 'I\'ve found something!';
+
+  @override
+  String get quick_help => 'Help!';
+
+  @override
+  String get quick_stay_together => 'Stay together!';
+
+  @override
+  String get quick_split_up => 'Let\'s split up.';
+
+  @override
+  String get quick_suspect => 'I have a suspicion.';
+
+  @override
+  String get quick_danger => 'Careful, danger!';
+
+  @override
+  String get quick_thanks => 'Thank you!';
+
+  @override
+  String get emote_wave => 'Wave';
+
+  @override
+  String get emote_shock => 'Shock';
+
+  @override
+  String get emote_think => 'Ponder';
+
+  @override
+  String get emote_laugh => 'Laugh';
+
+  @override
+  String get emote_scared => 'Fear';
+
+  @override
+  String get emote_thumbs => 'Thumbs up';
+
+  @override
+  String get award_spurensucher => 'Bloodhound';
+
+  @override
+  String get award_spurensucher_desc => 'Found the most clues.';
+
+  @override
+  String get award_lebensretter => 'Lifesaver';
+
+  @override
+  String get award_lebensretter_desc => 'Revived the most colleagues.';
+
+  @override
+  String get award_kombinierer => 'Connector';
+
+  @override
+  String get award_kombinierer_desc => 'Made the most deductions.';
+
+  @override
+  String get award_ueberlebender => 'Survivor';
+
+  @override
+  String get award_ueberlebender_desc => 'Never went down.';
+
+  @override
+  String get award_geist => 'Restless ghost';
+
+  @override
+  String get award_geist_desc => 'Kept investigating even as a ghost.';
+
+  @override
+  String get award_teamplayer => 'Team player';
+
+  @override
+  String get award_teamplayer_desc => 'Shared the most clues.';
+
+  @override
+  String get rank_0 => 'Trainee';
+
+  @override
+  String get rank_1 => 'Investigator';
+
+  @override
+  String get rank_2 => 'Sergeant';
+
+  @override
+  String get rank_3 => 'Inspector';
+
+  @override
+  String get rank_4 => 'Chief Inspector';
+
+  @override
+  String get rank_5 => 'Legend';
+
+  @override
+  String get phase_lobby => 'Lobby';
+
+  @override
+  String get phase_intro => 'Introduction';
+
+  @override
+  String get phase_investigation => 'Investigation';
+
+  @override
+  String get phase_council => 'Council';
+
+  @override
+  String get phase_night => 'Night';
+
+  @override
+  String get phase_accusation => 'Accusation';
+
+  @override
+  String get phase_ending => 'Conclusion';
+
+  @override
+  String hud_chapter(int n) {
+    return 'Chapter $n/3';
+  }
+
+  @override
+  String get hud_notebook => 'Notebook';
+
+  @override
+  String get hud_signals => 'Signals';
+
+  @override
+  String get hud_map => 'Map';
+
+  @override
+  String hud_map_ping(int left) {
+    return 'Tap the map to mark a place ($left left).';
+  }
+
+  @override
+  String get hud_map_no_ping => 'No more markers in this chapter.';
+
+  @override
+  String get hud_emotes => 'Gestures';
+
+  @override
+  String get hud_quick_chat => 'Quick chat';
+
+  @override
+  String get hud_nerves => 'Nerves';
+
+  @override
+  String get hud_ability_ready => 'Ready';
+
+  @override
+  String get hud_menu => 'Menu';
+
+  @override
+  String get hud_leave_title => 'Leave the case?';
+
+  @override
+  String get hud_leave_text => 'Your progress in this case will be lost.';
+
+  @override
+  String get hud_leave_confirm => 'Leave';
+
+  @override
+  String get hud_disconnected => 'Connection lost, reconnecting …';
+
+  @override
+  String get hud_inventory_empty => 'Empty slot';
+
+  @override
+  String toast_clue_found(String clue) {
+    return 'Clue found: $clue';
+  }
+
+  @override
+  String toast_hotspot_empty(String player) {
+    return '$player got here first. There is nothing left.';
+  }
+
+  @override
+  String toast_nothing_found(String place) {
+    return 'Nothing found: $place';
+  }
+
+  @override
+  String toast_clue_shared_me(String clue) {
+    return 'Pinned to the evidence board: $clue';
+  }
+
+  @override
+  String toast_clue_shared(String player, String clue) {
+    return '$player shared a clue: $clue';
+  }
+
+  @override
+  String toast_clue_evolved(String clue) {
+    return 'New insight: $clue';
+  }
+
+  @override
+  String toast_clue_lost(String clue) {
+    return 'The Shadow has destroyed notes: $clue';
+  }
+
+  @override
+  String toast_clue_lost_damaged(String clue) {
+    return 'The Shadow has damaged $clue. Take it to the lab again.';
+  }
+
+  @override
+  String toast_clue_lost_stolen(String clue) {
+    return 'The Shadow has stolen $clue. The trail is still where you found it.';
+  }
+
+  @override
+  String toast_clues_faded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count traces have faded.',
+      one: 'One trace has faded.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toast_combo(String combo) {
+    return 'Deduction: $combo';
+  }
+
+  @override
+  String get toast_combo_fail => 'Those don\'t fit together.';
+
+  @override
+  String toast_refused_silenced(String npc) {
+    return '$npc doesn\'t want to talk to you.';
+  }
+
+  @override
+  String toast_refused_dead(String npc) {
+    return '$npc will never speak again.';
+  }
+
+  @override
+  String toast_refused_busy(String npc) {
+    return '$npc is talking to someone else.';
+  }
+
+  @override
+  String get accuse_contradicted => 'Contradiction exposed';
+
+  @override
+  String toast_contradiction(String npc) {
+    return 'Contradiction! $npc lied. Strength of evidence +1';
+  }
+
+  @override
+  String toast_effect_on(String effect, String desc) {
+    return '$effect: $desc';
+  }
+
+  @override
+  String toast_effect_off(String effect) {
+    return '$effect is wearing off.';
+  }
+
+  @override
+  String get toast_attacked_me => 'You have been attacked!';
+
+  @override
+  String toast_attacked(String player) {
+    return '$player has been attacked!';
+  }
+
+  @override
+  String get toast_downed_me => 'You have been knocked down!';
+
+  @override
+  String toast_downed(String player) {
+    return '$player is down. Help!';
+  }
+
+  @override
+  String toast_revived(String by, String player) {
+    return '$by has revived $player.';
+  }
+
+  @override
+  String toast_revived_me(String by) {
+    return '$by has saved you!';
+  }
+
+  @override
+  String toast_died(String player) {
+    return 'The Shadow has killed $player.';
+  }
+
+  @override
+  String get toast_died_me => 'You have died … but you are not gone yet.';
+
+  @override
+  String toast_npc_killed(String npc) {
+    return 'The Shadow has killed $npc.';
+  }
+
+  @override
+  String get toast_repelled_group => 'Together you have driven off the Shadow!';
+
+  @override
+  String toast_repelled_scare(String player) {
+    return '$player has scared off the Shadow!';
+  }
+
+  @override
+  String get toast_repelled_flare => 'A flare! The Shadow flees.';
+
+  @override
+  String get toast_shadow_near => 'Something is very close …';
+
+  @override
+  String toast_lead_chosen(String lead) {
+    return 'Lead chosen: $lead';
+  }
+
+  @override
+  String toast_ping(String player) {
+    return '$player has marked a place.';
+  }
+
+  @override
+  String toast_signal(String player, String text) {
+    return '$player: $text';
+  }
+
+  @override
+  String toast_item_picked(String item) {
+    return 'Picked up: $item';
+  }
+
+  @override
+  String toast_item_used_me(String item) {
+    return '$item used.';
+  }
+
+  @override
+  String toast_item_used(String player, String item) {
+    return '$player uses: $item';
+  }
+
+  @override
+  String toast_ability_me(String ability) {
+    return '$ability activated.';
+  }
+
+  @override
+  String toast_ability(String player, String ability) {
+    return '$player uses $ability.';
+  }
+
+  @override
+  String toast_sources(String place) {
+    return 'Source marked: $place';
+  }
+
+  @override
+  String toast_lab_done(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lab: $count clues analysed.',
+      one: 'Lab: one clue analysed.',
+      zero: 'Lab: nothing to analyse.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toast_hidden => 'You are hiding.';
+
+  @override
+  String get toast_unhidden => 'You leave your hiding place.';
+
+  @override
+  String toast_phase(String phase, int chapter) {
+    return '$phase · Chapter $chapter';
+  }
+
+  @override
+  String get intro_ready => 'Ready';
+
+  @override
+  String get intro_waiting => 'Waiting for the others …';
+
+  @override
+  String get intro_victim => 'The victim';
+
+  @override
+  String get intro_tap_to_skip => 'Tap to show the whole text at once';
+
+  @override
+  String get notebook_title => 'Notebook';
+
+  @override
+  String get notebook_mine => 'My clues';
+
+  @override
+  String get notebook_board => 'Evidence board';
+
+  @override
+  String get notebook_empty_mine =>
+      'No clues yet. Search places and question suspects.';
+
+  @override
+  String get notebook_empty_board =>
+      'The board is empty. Share clues so the whole team can see them.';
+
+  @override
+  String get notebook_share => 'Share';
+
+  @override
+  String get notebook_share_hint =>
+      'Notes you haven\'t shared are at risk at night.';
+
+  @override
+  String get notebook_combine => 'Combine';
+
+  @override
+  String get notebook_combine_hint => 'Choose two clues that fit together.';
+
+  @override
+  String get notebook_combine_hint_second => 'And now the second clue.';
+
+  @override
+  String get notebook_deductions => 'Deductions';
+
+  @override
+  String get notebook_strength => 'Strength of evidence';
+
+  @override
+  String notebook_strength_hint(int solid, int perfect) {
+    return 'Convicted from $solid, airtight from $perfect.';
+  }
+
+  @override
+  String notebook_contradictions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count contradictions',
+      one: '1 contradiction',
+      zero: 'No contradictions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clue_kind_trait => 'Trait';
+
+  @override
+  String get clue_kind_motive => 'Motive';
+
+  @override
+  String get clue_kind_weapon => 'Murder weapon';
+
+  @override
+  String get clue_kind_alibi => 'Alibi';
+
+  @override
+  String get clue_kind_story => 'Note';
+
+  @override
+  String get clue_kind_sighting => 'Sighting';
+
+  @override
+  String get clue_kind_other => 'Clue';
+
+  @override
+  String get clue_pending_lab => 'Analyse in the lab';
+
+  @override
+  String clue_pending_time(int chapter) {
+    return 'Result in chapter $chapter';
+  }
+
+  @override
+  String get clue_sighting_title => 'Sighting';
+
+  @override
+  String clue_sighting(String trait, String value) {
+    return 'Sighting: $trait: $value';
+  }
+
+  @override
+  String clue_found_by(String player) {
+    return 'found by $player';
+  }
+
+  @override
+  String clue_shared_by(String player) {
+    return 'shared by $player';
+  }
+
+  @override
+  String get clue_unknown => 'An illegible note.';
+
+  @override
+  String get dialogue_topics => 'Question';
+
+  @override
+  String get topic_alibi => 'Where were you at the time of the crime?';
+
+  @override
+  String get topic_victim => 'What do you know about the victim?';
+
+  @override
+  String get topic_observation => 'Did you notice anything?';
+
+  @override
+  String get topic_rumor => 'What are people saying?';
+
+  @override
+  String get topic_alibi_short => 'Alibi';
+
+  @override
+  String get topic_victim_short => 'Victim';
+
+  @override
+  String get topic_observation_short => 'Observation';
+
+  @override
+  String get topic_rumor_short => 'Rumours';
+
+  @override
+  String get dialogue_lie => 'Lie detected';
+
+  @override
+  String get dialogue_present => 'Present evidence';
+
+  @override
+  String get dialogue_present_title =>
+      'Which piece of evidence do you present?';
+
+  @override
+  String get dialogue_present_empty => 'You have nothing to show yet.';
+
+  @override
+  String get dialogue_reaction_nervous => 'seems nervous';
+
+  @override
+  String get dialogue_reaction_annoyed => 'reacts irritably';
+
+  @override
+  String get dialogue_reaction_neutral => 'shows no reaction.';
+
+  @override
+  String get dialogue_heard => 'already heard';
+
+  @override
+  String get dialogue_heard_team => 'asked by the team';
+
+  @override
+  String dialogue_team_note(String name, String topics) {
+    return 'Your team has already questioned $name ($topics). Ask for yourself to hear the answers.';
+  }
+
+  @override
+  String dialogue_new_clue(String clue) {
+    return 'New clue: $clue';
+  }
+
+  @override
+  String get dialogue_profile => 'Profile';
+
+  @override
+  String dialogue_presented(String clue) {
+    return 'You present: $clue';
+  }
+
+  @override
+  String get council_title => 'Council';
+
+  @override
+  String get council_subtitle => 'Which lead will you follow next?';
+
+  @override
+  String get council_vote => 'Vote for this';
+
+  @override
+  String get council_your_vote => 'Your vote';
+
+  @override
+  String get council_no_leads => 'No open leads. Night will fall all the same.';
+
+  @override
+  String get council_chosen => 'Followed so far';
+
+  @override
+  String get council_from_combo => 'From a deduction';
+
+  @override
+  String get night_title => 'Night is falling';
+
+  @override
+  String get night_hint => 'Stay together. Light protects you.';
+
+  @override
+  String get downed_title => 'Knocked down';
+
+  @override
+  String get downed_text =>
+      'A team member has to revive you before time runs out.';
+
+  @override
+  String get downed_help => 'Call for help';
+
+  @override
+  String downed_seconds(int s) {
+    return '$s s';
+  }
+
+  @override
+  String get ghost_title => 'You are a ghost';
+
+  @override
+  String get ghost_text =>
+      'Find echo traces. Only you can see them. You have one ghostly ping.';
+
+  @override
+  String get accuse_title => 'The accusation';
+
+  @override
+  String get accuse_subtitle => 'Who did it, why and with what?';
+
+  @override
+  String get accuse_who => 'Culprit';
+
+  @override
+  String get accuse_why => 'Motive';
+
+  @override
+  String get accuse_how => 'Murder weapon';
+
+  @override
+  String get accuse_optional => 'optional, strengthens the verdict';
+
+  @override
+  String get accuse_submit => 'Make the accusation';
+
+  @override
+  String get accuse_update => 'Change the accusation';
+
+  @override
+  String get accuse_submitted =>
+      'Your accusation is in. You can change it until the end.';
+
+  @override
+  String get accuse_pick_culprit => 'Choose a culprit first.';
+
+  @override
+  String get accuse_open_notebook => 'View the evidence';
+
+  @override
+  String get accuse_dead => 'dead';
+
+  @override
+  String get ending_case_closed => 'Case closed';
+
+  @override
+  String get ending_truth => 'The truth';
+
+  @override
+  String get ending_accusation => 'Your accusation';
+
+  @override
+  String get ending_resolution => 'The solution';
+
+  @override
+  String get ending_culprit => 'Culprit';
+
+  @override
+  String get ending_motive => 'Motive';
+
+  @override
+  String get ending_weapon => 'Weapon';
+
+  @override
+  String get ending_none => '–';
+
+  @override
+  String get ending_strength => 'Strength of evidence';
+
+  @override
+  String get ending_team => 'The team';
+
+  @override
+  String get ending_epilogue => 'Epilogue';
+
+  @override
+  String get ending_secret => 'Secret ending';
+
+  @override
+  String get ending_awards => 'Awards';
+
+  @override
+  String get ending_no_awards => 'No awards this time.';
+
+  @override
+  String get ending_xp => 'Experience';
+
+  @override
+  String ending_rank_up(String rank) {
+    return 'Promotion: $rank!';
+  }
+
+  @override
+  String get ending_unlocked => 'Unlocked';
+
+  @override
+  String get ending_achievement => 'Achievement earned';
+
+  @override
+  String get ending_new_ending => 'New ending discovered!';
+
+  @override
+  String get ending_known_ending => 'You already know this ending.';
+
+  @override
+  String ending_collection_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count endings in your collection',
+      one: '1 ending in your collection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ending_new_case => 'New case';
+
+  @override
+  String get ending_hub => 'To the hub';
+
+  @override
+  String get ending_rematch => 'New case in this room';
+
+  @override
+  String get ending_rematch_title => 'Which case comes next?';
+
+  @override
+  String get ending_rematch_text =>
+      'Everyone in the room carries on investigating together.';
+
+  @override
+  String get ending_wait_host => 'The host can start a new case in this room.';
+
+  @override
+  String ending_survivors(String names) {
+    return 'Survivors: $names';
+  }
+
+  @override
+  String get ending_daily_bonus => 'Case of the day';
+
+  @override
+  String get ending_streak => 'Streak';
+
+  @override
+  String get verdict_stamp_perfect => 'Airtight';
+
+  @override
+  String get verdict_stamp_solid => 'Solved';
+
+  @override
+  String get verdict_stamp_partial => 'Narrow';
+
+  @override
+  String get verdict_stamp_wrong => 'Miscarriage of justice';
+
+  @override
+  String get verdict_stamp_unsolved => 'Unsolved';
+
+  @override
+  String get team_all => 'Everyone survived';
+
+  @override
+  String get team_some => 'With losses';
+
+  @override
+  String get team_lone => 'One remained';
+
+  @override
+  String get team_none => 'Nobody survived';
+
+  @override
+  String get collection_title => 'Collection';
+
+  @override
+  String get collection_endings => 'Endings';
+
+  @override
+  String get collection_achievements => 'Achievements';
+
+  @override
+  String collection_discovered(int count) {
+    return '$count discovered';
+  }
+
+  @override
+  String get collection_no_endings =>
+      'No ending discovered yet. Solve this case!';
+
+  @override
+  String get collection_grid => 'Verdict × team';
+
+  @override
+  String get collection_secret => 'Secret';
+
+  @override
+  String collection_achievements_count(int done, int total) {
+    return '$done of $total earned';
+  }
+
+  @override
+  String get profile_title => 'Profile';
+
+  @override
+  String get profile_record => 'Service record';
+
+  @override
+  String get profile_classes => 'Classes';
+
+  @override
+  String get profile_hats => 'Hats';
+
+  @override
+  String get profile_coats => 'Coats';
+
+  @override
+  String profile_next_rank(String rank) {
+    return 'Next rank: $rank';
+  }
+
+  @override
+  String get stat_cases => 'Cases';
+
+  @override
+  String get stat_solved => 'Solved';
+
+  @override
+  String get stat_perfect => 'Airtight';
+
+  @override
+  String get stat_revives => 'Rescues';
+
+  @override
+  String get stat_combos => 'Combinations';
+
+  @override
+  String get stat_best_streak => 'Best streak';
+
+  @override
+  String get ach_first_case => 'First file';
+
+  @override
+  String get ach_first_case_desc => 'Finish your first case.';
+
+  @override
+  String get ach_perfect => 'Airtight';
+
+  @override
+  String get ach_perfect_desc => 'Reach a perfect verdict.';
+
+  @override
+  String get ach_all_survived => 'Nobody left behind';
+
+  @override
+  String get ach_all_survived_desc => 'All investigators survive a case.';
+
+  @override
+  String get ach_revive3 => 'Guardian angel';
+
+  @override
+  String get ach_revive3_desc => 'Revive three colleagues in total.';
+
+  @override
+  String get ach_secret => 'The secret';
+
+  @override
+  String get ach_secret_desc => 'Discover a secret ending.';
+
+  @override
+  String get ach_all_scenarios => 'All files closed';
+
+  @override
+  String get ach_all_scenarios_desc => 'Solve every scenario at least once.';
+
+  @override
+  String get ach_streak5 => 'A regular at headquarters';
+
+  @override
+  String get ach_streak5_desc => 'Investigate five days in a row.';
+
+  @override
+  String get ach_ghost_helper => 'A voice from beyond';
+
+  @override
+  String get ach_ghost_helper_desc => 'Help your team as a ghost.';
+
+  @override
+  String get ach_online => 'Part of the team';
+
+  @override
+  String get ach_online_desc => 'Play a case online.';
+
+  @override
+  String get ach_combos10 => 'Master of deduction';
+
+  @override
+  String get ach_combos10_desc => 'Make ten deductions in total.';
+
+  @override
+  String get error_unknown_scenario => 'This case file is unknown.';
+
+  @override
+  String get error_nothing_to_analyze =>
+      'Nothing to analyse. Bring clues that are still unclear.';
+
+  @override
+  String get error_nothing_to_scare => 'There is nothing here to scare off.';
+
+  @override
+  String get error_nothing_left => 'There is nothing left to find here.';
+
+  @override
+  String get error_nothing_to_heal => 'Nobody nearby needs help.';
+
+  @override
+  String get error_not_needed => 'You don\'t need that right now.';
+
+  @override
+  String get error_no_pings => 'No more markers in this chapter.';
+
+  @override
+  String get error_not_on_board => 'This clue isn\'t on the evidence board.';
+
+  @override
+  String get item_trace => 'Trace of the Shadow';
+
+  @override
+  String get item_trace_desc =>
+      'The Shadow was here. Perhaps it lost something.';
+
+  @override
+  String get toast_trace_search => 'You examine the trace of the Shadow …';
+
+  @override
+  String get toast_trace_nothing => 'Only mud and ash.';
+
+  @override
+  String get toast_revived_dawn_me => 'At dawn, someone finds you.';
+
+  @override
+  String toast_revived_dawn(String player) {
+    return 'At dawn, $player is found.';
+  }
+
+  @override
+  String get dialogue_not_questioned => 'Not questioned yet';
+
+  @override
+  String get dialogue_traits_hint => 'Traits: compare them with your clues.';
+
+  @override
+  String get error_server_error =>
+      'The server has a problem. Try again in a moment.';
+
+  @override
+  String get error_server_full =>
+      'The server is full right now. Try again later.';
+
+  @override
+  String get error_timeout => 'The server isn\'t responding.';
+
+  @override
+  String get error_unreachable =>
+      'The server can\'t be reached. Check your connection.';
+
+  @override
+  String get error_replaced => 'You have entered this room on another device.';
+
+  @override
+  String get error_bad_message => 'Connection error (invalid message).';
+
+  @override
+  String get error_not_in_room => 'You are no longer in this room.';
+
+  @override
+  String get error_protocol =>
+      'This version of the app doesn\'t match the server.';
+
+  @override
+  String get error_room_lost => 'The room has been lost.';
+
+  @override
+  String get party_zug_auftakt => 'Get the magnifying glass ready';
+
+  @override
+  String get party_zug_auftakt_hinweis =>
+      'A little practice before the investigation begins. No clue, no score, no night minutes.';
+
+  @override
+  String get party_zug_auftakt_fertig => 'Ready to investigate';
+
+  @override
+  String get party_zug_auftakt_weiter => 'To the first decision';
+
+  @override
+  String get party_zug_weg => 'On the way to the chosen place';
+
+  @override
+  String get party_zug_suchen => 'Searching the chosen spot';
+
+  @override
+  String get party_zug_befragen => 'Having the conversation';
+
+  @override
+  String get party_zug_umweg => 'Another way to the same source';
+
+  @override
+  String get party_zug_kurz => 'Shorten the scene';
+
+  @override
+  String get party_zug_blockiert =>
+      'The way is blocked. The search stays open.';
+
+  @override
+  String party_zug_nachtzeit(String min) {
+    return '$min night minutes left';
+  }
+
+  @override
+  String party_zug_marken(String zahl) {
+    return 'Tokens: $zahl';
+  }
+
+  @override
+  String get party_zug_gruendlich =>
+      'Search thoroughly · +2 to the roll · 2 more night minutes';
+
+  @override
+  String get party_zug_wuerfel => 'The dice';
+
+  @override
+  String party_zug_pate(String name) {
+    return 'Pass the device to $name. Time to roll!';
+  }
+
+  @override
+  String get party_zug_werfen => 'Roll the dice';
+
+  @override
+  String get party_zug_marke_einsetzen => 'Use a token · +1';
+
+  @override
+  String get party_zug_marke_deckel =>
+      'The bonus is already at +2. No token is used.';
+
+  @override
+  String party_zug_chancen(String mod) {
+    return 'Before the roll · Bonus +$mod';
+  }
+
+  @override
+  String get party_zug_garantie =>
+      'Bad-luck guarantee: this attempt succeeds at least partly.';
+
+  @override
+  String get party_zug_garantie_kurz => 'Guarantee';
+
+  @override
+  String get party_zug_erfolg => 'Success';
+
+  @override
+  String get party_zug_teilerfolg => 'Partial success';
+
+  @override
+  String get party_zug_pech => 'Bad luck';
+
+  @override
+  String get party_zug_erfolg_folge =>
+      'The find is yours. You gain 7 night minutes.';
+
+  @override
+  String get party_zug_teilerfolg_folge =>
+      'The find is yours. Your choice stays the same.';
+
+  @override
+  String get party_zug_pech_folge =>
+      'No find yet. You get a token; then choose second try or detour.';
+
+  @override
+  String get party_zug_auftakt_folge =>
+      'A practice roll with no find and no time cost. Bad luck earns you a token.';
+
+  @override
+  String party_zug_rechnung(
+    String a,
+    String b,
+    String mod,
+    String summe,
+    String anlauf,
+  ) {
+    return '2d6: $a + $b + $mod = $summe · Attempt $anlauf';
+  }
+
+  @override
+  String get party_zug_tischruf => 'Table call: what happens next?';
+
+  @override
+  String get party_zug_pech_szene =>
+      'The trail goes cold for a moment. The source stays the same. Luck in bad luck: a token!';
+
+  @override
+  String get party_zug_nochmal => 'Second try · 3 night minutes';
+
+  @override
+  String get party_zug_umweg_knopf => 'Detour · 3 night minutes';
+
+  @override
+  String get party_zug_fund_zeigen => 'View the find';
+
+  @override
+  String get party_zug_protokoll => 'Dice log';
+
+  @override
+  String get party_zug_kein_wurf =>
+      'No roll yet. Questioning never needs dice.';
+
+  @override
+  String get party_zug_wahl_bindung =>
+      'Your choice is final. A second try or a detour repeats only the search, not the decision.';
+
+  @override
+  String get logo_stamp => 'Unsolved';
+
+  @override
+  String lobby_bot_slot(int n) {
+    return 'AI partner $n';
+  }
+
+  @override
+  String hub_streak_label(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+      zero: 'No streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get detektei_neuer_abend => 'New evening';
+
+  @override
+  String get detektei_beitreten => 'Join';
+
+  @override
+  String get detektei_beitreten_hinweis =>
+      'Join an evening with a room code or QR code.';
+
+  @override
+  String get detektei_bald => 'soon';
+
+  @override
+  String get detektei_kampagne => 'Campaign';
+
+  @override
+  String get detektei_kampagne_hinweis => 'The case files in order';
+
+  @override
+  String detektei_personen(int min, int max) {
+    return '$min to $max people';
+  }
+
+  @override
+  String get detektei_ton_spuk => 'Spooky';
+
+  @override
+  String get detektei_ton_noir => 'Noir';
+
+  @override
+  String get detektei_sammlung => 'Collection';
+
+  @override
+  String get detektei_sammlung_hinweis => 'The character cards';
+
+  @override
+  String get detektei_profil => 'Profile';
+
+  @override
+  String get detektei_profil_hinweis => 'Rank, name and equipment';
+
+  @override
+  String get detektei_akten_fehler => 'The case files couldn\'t be loaded.';
+
+  @override
+  String get detektei_nochmal => 'Try again';
+
+  @override
+  String get detektei_akte_spielen => 'Play this case';
+
+  @override
+  String get detektei_akte_druckmappe => 'Print folder';
+
+  @override
+  String get detektei_akte_unbekannt => 'This case file doesn\'t exist.';
+
+  @override
+  String get detektei_druck_titel => 'Print folder';
+
+  @override
+  String get detektei_druck_hinweis =>
+      'How it works:\n1. Set the number of people and the detective.\n2. Tap “Prepare print folder” at the bottom.\n3. Tap a file, wait a moment, then save or share it.';
+
+  @override
+  String get detektei_druck_vorbereiten => 'Prepare print folder';
+
+  @override
+  String get detektei_druck_pdfs => 'PDFs to print';
+
+  @override
+  String get detektei_druck_personen => 'People at the table';
+
+  @override
+  String detektei_druck_personen_anzahl(String anzahl) {
+    return '$anzahl people';
+  }
+
+  @override
+  String detektei_druck_personen_rollen(String rollen) {
+    return '$rollen roles, detective and narrator';
+  }
+
+  @override
+  String get detektei_druck_personen_weniger => 'One person fewer';
+
+  @override
+  String get detektei_druck_personen_mehr => 'One person more';
+
+  @override
+  String get detektei_druck_detektiv => 'Who investigates?';
+
+  @override
+  String get detektei_druck_detektiv_m => 'Detective (he)';
+
+  @override
+  String get detektei_druck_detektiv_w => 'Detective (she)';
+
+  @override
+  String get detektei_druck_keine => 'There is no print folder for this case.';
+
+  @override
+  String abend_schritt(int n, int gesamt) {
+    return 'Step $n of $gesamt';
+  }
+
+  @override
+  String get abend_schritt_akte => 'Case file';
+
+  @override
+  String get abend_schritt_spielweise => 'Way of playing';
+
+  @override
+  String get abend_schritt_einstellungen => 'Settings';
+
+  @override
+  String get abend_schritt_start => 'Start';
+
+  @override
+  String get abend_akte_titel => 'Which case will you play?';
+
+  @override
+  String get abend_akte_hinweis =>
+      'Every file is a case of its own with its own characters.';
+
+  @override
+  String get abend_spielweise_titel => 'How will you play?';
+
+  @override
+  String get abend_spielweise_hinweis =>
+      'Choose the way of playing first. It decides how the evening runs.';
+
+  @override
+  String get abend_spielweise_solo => 'Solo with bots';
+
+  @override
+  String get abend_spielweise_solo_text =>
+      'You investigate alone. Bots play the guests.';
+
+  @override
+  String get abend_spielweise_reihum => 'One device, passed around';
+
+  @override
+  String get abend_spielweise_reihum_text =>
+      'One device goes from hand to hand at the table. Each person reads their role in secret.';
+
+  @override
+  String get abend_spielweise_eigene => 'Everyone on their own device';
+
+  @override
+  String get abend_spielweise_eigene_text =>
+      'Each person plays on their own phone. You connect with a room code.';
+
+  @override
+  String get abend_spielweise_eigene_bald =>
+      'Coming soon: online evenings with a room code.';
+
+  @override
+  String get abend_einstellungen_titel => 'Settings for the evening';
+
+  @override
+  String get abend_laedt => 'Preparing the case file …';
+
+  @override
+  String get abend_fehler => 'The case file couldn\'t be loaded.';
+
+  @override
+  String get abend_nochmal => 'Try again';
+
+  @override
+  String get abend_weiter => 'Next';
+
+  @override
+  String get abend_start_titel => 'Ready?';
+
+  @override
+  String get abend_start_hinweis =>
+      'The roles are handed out as soon as you start.';
+
+  @override
+  String get abend_start_akte => 'Case file';
+
+  @override
+  String get abend_start_spielweise => 'Way of playing';
+
+  @override
+  String get abend_start_personen => 'People';
+
+  @override
+  String get abend_start_dauer => 'Length of a round';
+
+  @override
+  String get abend_start => 'Begin the evening';
+
+  @override
+  String get abend_abbrechen => 'Cancel the evening';
+
+  @override
+  String get abend_abbrechen_titel => 'Cancel the evening?';
+
+  @override
+  String get abend_abbrechen_text =>
+      'The evening ends here and there is no reward. You can\'t continue it afterwards.';
+
+  @override
+  String get abend_abbrechen_ja => 'Cancel the evening';
+
+  @override
+  String get abend_abbrechen_nein => 'Keep playing';
+
+  @override
+  String get abend_klasse_titel => 'Your investigator class';
+
+  @override
+  String get abend_klasse_hinweis =>
+      'Every evening earns you a collectible card for your class.';
+
+  @override
+  String abend_klasse_gesperrt(String klasse, String rang) {
+    return '$klasse, locked, $rang';
+  }
+
+  @override
+  String get abend_klasse_forensic_faehigkeit_name => 'Eye for traces';
+
+  @override
+  String get abend_klasse_forensic_faehigkeit =>
+      'Search spots and places to explore glow from far away.';
+
+  @override
+  String get abend_klasse_profiler_faehigkeit_name => 'People reader';
+
+  @override
+  String get abend_klasse_profiler_faehigkeit =>
+      'You see who you can talk to, and their mood, at once.';
+
+  @override
+  String get abend_klasse_excop_faehigkeit_name => 'Knows the way';
+
+  @override
+  String get abend_klasse_excop_faehigkeit =>
+      'Doors, locked doors and stairs are outlined.';
+
+  @override
+  String get abend_klasse_journalist_faehigkeit_name => 'Rumours';
+
+  @override
+  String get abend_klasse_journalist_faehigkeit =>
+      'You pick up rumours as you walk by.';
+
+  @override
+  String get abend_klasse_medic_faehigkeit_name => 'Brisk pace';
+
+  @override
+  String get abend_klasse_medic_faehigkeit => 'You walk faster on the map.';
+
+  @override
+  String get abend_klasse_fair =>
+      'This ability never changes facts, points or dice.';
+
+  @override
+  String get abend_klasse_karte_titel => 'On the map';
+
+  @override
+  String get abend_klasse_karten_titel => 'Collectible cards for this class';
+
+  @override
+  String get abend_klasse_karte_besessen => 'in your collection';
+
+  @override
+  String get detektiv_karte_titel => 'Your detective card';
+
+  @override
+  String get detektiv_karte_oeffnen => 'Detective card';
+
+  @override
+  String get detektiv_karte_hinweis =>
+      'Whoever investigates reads the assignment and the rules here.';
+
+  @override
+  String get detektiv_karte_auftrag => 'Your assignment';
+
+  @override
+  String get detektiv_karte_auftrag_1 => 'Find out who did it.';
+
+  @override
+  String detektiv_karte_auftrag_2(int runden, int entscheidungen) {
+    return '$runden rounds, $entscheidungen decisions, then the accusation.';
+  }
+
+  @override
+  String get detektiv_karte_auftrag_3 =>
+      'The accusation and your points decide the ending together.';
+
+  @override
+  String get detektiv_karte_regeln => 'Your rules';
+
+  @override
+  String get detektiv_karte_regel_1 =>
+      'For each decision you choose exactly one option.';
+
+  @override
+  String get detektiv_karte_regel_2 =>
+      'Good decisions earn points, which you only see at the end.';
+
+  @override
+  String get detektiv_karte_regel_3 =>
+      'Whatever is whispered to you, you check for yourself.';
+
+  @override
+  String get detektiv_karte_klasse => 'Your class';
+
+  @override
+  String get detektiv_karte_belohnung =>
+      'Every evening earns a collectible card for your class.';
+
+  @override
+  String get detektiv_karte_befragungen => 'How questioning works';
+
+  @override
+  String get detektiv_karte_befragung_1 =>
+      'Ask precisely: who was where, and when?';
+
+  @override
+  String get detektiv_karte_befragung_2 => 'You follow up and listen closely.';
+
+  @override
+  String get detektiv_karte_befragung_3 => 'Write down what doesn\'t add up.';
+
+  @override
+  String get abend_feste_loesung_titel => 'Fixed solution';
+
+  @override
+  String get abend_feste_loesung_hinweis =>
+      'This case has a fixed solution. If you already know it, it\'s best to play a role instead of investigating.';
+
+  @override
+  String get abend_feste_loesung_solo =>
+      'This case has a fixed solution. If you already know it, choose another case.';
+
+  @override
+  String get abend_feste_loesung_online =>
+      'This case has a fixed solution. If you already know it, it\'s best to play a role instead of investigating. In that case, let someone else open the room.';
+
+  @override
+  String get abend_druck_nur_pdfs =>
+      'Only the PDFs, without an evening? You\'ll find them on the case page under “PDFs to print”.';
+
+  @override
+  String get abend_druck_mappe_hinweis =>
+      'You play the parlour game entirely on paper; the app doesn\'t accompany the evening. Set the number of people and the detective in the print folder, where the PDFs are made.';
+
+  @override
+  String get abend_einstellungen_druck_hinweis =>
+      'There is nothing else to set here for printing.';
+
+  @override
+  String get abend_start_druck_hinweis =>
+      'Carry on in the print folder of this case.';
+
+  @override
+  String get abend_zur_druckmappe => 'To the print folder';
+
+  @override
+  String get profil_klasse_hinweis =>
+      'Tap a class to choose it. Your evening earns you a collectible card for this class.';
+
+  @override
+  String profil_klasse_akten(String akten) {
+    return 'Only works in these cases: $akten.';
+  }
+
+  @override
+  String get profil_klasse_akten_allgemein =>
+      'The abilities don\'t work in every case.';
+
+  @override
+  String get profil_klasse_gewaehlt => 'Chosen';
+
+  @override
+  String get karten_sammlung_titel => 'Collection';
+
+  @override
+  String get karten_sammlung_text =>
+      'The cards of the characters and detective classes. Tap a card to see it large.';
+
+  @override
+  String get karten_seltenheit_zinn => 'Tin';
+
+  @override
+  String get karten_seltenheit_messing => 'Brass';
+
+  @override
+  String get karten_seltenheit_blutgold => 'Blood gold';
+
+  @override
+  String get karten_rueckseite => 'Card back';
+
+  @override
+  String profil_chip_semantik(String name, String rang, int xp) {
+    return 'Profile of $name, $rang, $xp experience points';
+  }
+
+  @override
+  String karten_sammlung_fortschritt(int x, int y) {
+    return '$x of $y cards';
+  }
+
+  @override
+  String karten_figur_fortschritt(int x, int y) {
+    return '$x of $y';
+  }
+
+  @override
+  String get karten_tab_klassen => 'Detective classes';
+
+  @override
+  String get karten_sammlung_leer => 'There are no cards for this case yet.';
+
+  @override
+  String get karten_laedt => 'Loading the cards …';
+
+  @override
+  String get karten_fehler => 'The cards couldn\'t be loaded.';
+
+  @override
+  String get karten_unbekannt => 'Unknown card';
+
+  @override
+  String karten_unbekannt_semantik(String figur) {
+    return '$figur: not found yet';
+  }
+
+  @override
+  String get karten_noch_nicht => 'Not found yet';
+
+  @override
+  String get karten_neu => 'NEW';
+
+  @override
+  String karten_anzahl(int n) {
+    return '$n×';
+  }
+
+  @override
+  String karten_besitz(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You own $n copies.',
+      one: 'You own 1 copy.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String karten_ladungen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n charges',
+      one: '1 charge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get karten_seltenheit_gewoehnlich => 'Common';
+
+  @override
+  String get karten_seltenheit_selten => 'Rare';
+
+  @override
+  String get karten_seltenheit_legendaer => 'Legendary';
+
+  @override
+  String get karten_art_werkzeug => 'Tool';
+
+  @override
+  String get karten_art_marke => 'Token';
+
+  @override
+  String get karten_art_zeit => 'Time';
+
+  @override
+  String get karten_art_gruendlich => 'Thorough';
+
+  @override
+  String get karten_art_nochmal => 'Second try';
+
+  @override
+  String get karten_art_umweg => 'Detour';
+
+  @override
+  String get karten_art_abstecher => 'Side trip';
+
+  @override
+  String get karten_art_erinnerung => 'Memory';
+
+  @override
+  String get karten_art_kosmetik => 'Appearance';
+
+  @override
+  String get karten_quelle_titel => 'How to get it';
+
+  @override
+  String get karten_quelle_rolle =>
+      'Finish an evening as this role or class, or have the character at your table.';
+
+  @override
+  String get karten_quelle_taeter =>
+      'Convict this character with a correct accusation.';
+
+  @override
+  String get karten_quelle_meister => 'Reach the master ending of the case.';
+
+  @override
+  String get karten_quelle_abstecher =>
+      'Successfully explore a place in this case.';
+
+  @override
+  String get karten_quelle_start => 'Part of the starter set.';
+
+  @override
+  String get karten_deck_bearbeiten => 'Edit deck';
+
+  @override
+  String get karten_deck_titel => 'Your deck';
+
+  @override
+  String get karten_deck_text =>
+      'Three cards at most, one of each kind. During the evening they lie on the table as shared help. A card of the same kind replaces the previous one.';
+
+  @override
+  String karten_deck_platz(int n) {
+    return 'Slot $n';
+  }
+
+  @override
+  String get karten_deck_leer => 'Empty';
+
+  @override
+  String karten_deck_ladungen(int x, int y) {
+    return 'Charges $x of $y';
+  }
+
+  @override
+  String get karten_deck_voll => 'The deck is full. Take a card out first.';
+
+  @override
+  String get karten_deck_zuviel => 'Too many charges for the deck.';
+
+  @override
+  String get karten_deck_deine => 'Your playable cards';
+
+  @override
+  String get karten_deck_keine =>
+      'You have no playable card yet. Play evenings to find cards.';
+
+  @override
+  String karten_deck_einsetzen(String titel) {
+    return 'Put $titel in the deck';
+  }
+
+  @override
+  String karten_deck_entfernen(String titel) {
+    return 'Take $titel out of the deck';
+  }
+
+  @override
+  String get karten_deck_drin => 'In the deck';
+
+  @override
+  String get karten_deck_fertig => 'Done';
+
+  @override
+  String get karten_deck_abend_titel => 'Deck for this evening';
+
+  @override
+  String get karten_deck_abend_leer =>
+      'No deck chosen. The evening works without cards too.';
+
+  @override
+  String get karten_deck_aendern => 'Change deck';
+
+  @override
+  String karten_detektei_neueste(String titel) {
+    return 'Latest card: $titel';
+  }
+
+  @override
+  String get karten_hand_titel => 'Your cards';
+
+  @override
+  String karten_hand_karte(String titel, int rest, int max) {
+    return '$titel, $rest of $max charges left';
+  }
+
+  @override
+  String get karten_hand_spielbar => 'Can be played now';
+
+  @override
+  String get karten_hand_gesperrt => 'Can\'t be played now';
+
+  @override
+  String get karten_hand_gewaehlt => 'In play';
+
+  @override
+  String get karten_hand_leer => 'Used up';
+
+  @override
+  String get karten_hand_spielen => 'Play';
+
+  @override
+  String get karten_hand_schliessen => 'Close';
+
+  @override
+  String get karten_hand_wuerfel => 'Tap the tool card: +1 to this roll.';
+
+  @override
+  String get karten_hand_tischruf =>
+      'Tap the matching card: second try or detour with no night minutes.';
+
+  @override
+  String get karten_hand_gruendlich =>
+      'Tap the Thorough card: thorough with no night minutes.';
+
+  @override
+  String get karten_hand_karte_hinweis =>
+      'You play time, token and memory cards between turns.';
+
+  @override
+  String get karten_hand_im_zug =>
+      'This card works at the right moment of a turn: when rolling, after bad luck or when choosing.';
+
+  @override
+  String karten_erkunden(String name) {
+    return 'Explore: $name';
+  }
+
+  @override
+  String get karten_erkunden_marke => 'Side trip';
+
+  @override
+  String get karten_erkunden_text =>
+      'Optional: a quick look into a corner. It adds atmosphere and perhaps a card, but never a clue to the case.';
+
+  @override
+  String karten_erkunden_kosten(int min, int pech) {
+    return 'Costs $min night minutes. Bad luck adds $pech more.';
+  }
+
+  @override
+  String get karten_erkunden_los => 'Explore';
+
+  @override
+  String get karten_erkunden_nein => 'Not now';
+
+  @override
+  String karten_erkunden_karte(String titel) {
+    return 'Use a side trip card: $titel (no night minutes)';
+  }
+
+  @override
+  String get karten_erkunden_wuerfel =>
+      'Bad luck only shows a mishap here. There is no table call.';
+
+  @override
+  String get karten_erkunden_fund => 'Side find';
+
+  @override
+  String get karten_erkunden_liste => 'Explore if you like';
+
+  @override
+  String karten_gruendlich_karte(String titel) {
+    return 'Use a Thorough card: $titel (no night minutes)';
+  }
+
+  @override
+  String get abend_belohnung_marke => 'Reward';
+
+  @override
+  String get abend_belohnung_titel => 'Evening complete';
+
+  @override
+  String get abend_belohnung_karten => 'New cards';
+
+  @override
+  String get abend_belohnung_tipp => 'Tap a card to turn it over.';
+
+  @override
+  String get abend_belohnung_alle => 'Turn them all over';
+
+  @override
+  String get abend_belohnung_keine => 'No card this time.';
+
+  @override
+  String get abend_belohnung_doppelt => 'Duplicate';
+
+  @override
+  String abend_belohnung_verdeckt(int nr, int gesamt) {
+    return 'Card $nr of $gesamt, face down. Tap to turn it over.';
+  }
+
+  @override
+  String abend_belohnung_xp(int xp) {
+    return '+$xp experience points';
+  }
+
+  @override
+  String get abend_belohnung_xp_titel => 'Experience';
+
+  @override
+  String abend_belohnung_rang_stempel(String rang) {
+    return 'PROMOTED: $rang';
+  }
+
+  @override
+  String abend_belohnung_rang_semantik(String rang) {
+    return 'New rank: $rang';
+  }
+
+  @override
+  String get abend_belohnung_bereits =>
+      'This evening has already been counted.';
+
+  @override
+  String get abend_belohnung_laedt => 'Counting your reward …';
+
+  @override
+  String get abend_belohnung_fehler => 'The reward couldn\'t be recorded.';
+
+  @override
+  String get abend_belohnung_detektei => 'To the agency';
+
+  @override
+  String karten_erkunden_erfolg_folge(int min) {
+    return 'A find for the collection. You gain $min night minutes.';
+  }
+
+  @override
+  String get karten_erkunden_teilerfolg_folge =>
+      'A small find for the collection. The night time stays as it is.';
+
+  @override
+  String karten_erkunden_pech_folge(int min) {
+    return 'Just a mishap. It costs $min night minutes, but you get a token for it.';
+  }
+
+  @override
+  String get abend_belohnung_ansehen => 'View reward';
+
+  @override
+  String get online_einstellungen_hinweis =>
+      'You set the number of roles in the lobby in a moment. Bots take any free roles.';
+
+  @override
+  String get online_raum_oeffnen => 'Open room';
+
+  @override
+  String get online_start_hinweis =>
+      'When you open the room, your device connects to the game server. The others then join with the room code.';
+
+  @override
+  String get online_oeffnen_fehler => 'The room couldn\'t be created.';
+
+  @override
+  String get online_lobby_marke => 'Everyone on their own device';
+
+  @override
+  String get online_lobby_titel => 'Lobby';
+
+  @override
+  String get online_lobby_untertitel =>
+      'The others join with the room code. Once everyone is ready, you start the evening.';
+
+  @override
+  String get online_lobby_verbinde => 'Opening the room …';
+
+  @override
+  String get online_lobby_fehler =>
+      'The game server can\'t be reached right now. Check your internet connection and try again.';
+
+  @override
+  String get online_abend_starten => 'Start the evening';
+
+  @override
+  String get online_code_titel => 'Room code';
+
+  @override
+  String online_code_semantik(String code) {
+    return 'Room code $code';
+  }
+
+  @override
+  String get online_code_kopieren => 'Copy code';
+
+  @override
+  String get online_link_kopieren => 'Copy link';
+
+  @override
+  String get online_kopiert => 'Copied';
+
+  @override
+  String get online_qr_semantik => 'QR code for joining';
+
+  @override
+  String get online_qr_hinweis =>
+      'Scan it, or tap “Join” in the agency and enter the code.';
+
+  @override
+  String get online_tisch_titel => 'At the table';
+
+  @override
+  String get online_tisch_leer => 'Nobody has joined yet.';
+
+  @override
+  String get online_spielleitung => 'Host';
+
+  @override
+  String get online_bereit => 'Ready';
+
+  @override
+  String get online_nicht_bereit => 'Not ready';
+
+  @override
+  String get online_getrennt => 'Disconnected';
+
+  @override
+  String get online_verbunden => 'Connected';
+
+  @override
+  String get online_assistenz => 'Assistant';
+
+  @override
+  String get online_alle_bereit => 'Everyone is ready.';
+
+  @override
+  String get online_warten_bereit => 'Wait until everyone is ready.';
+
+  @override
+  String get online_rollen_titel => 'Roles';
+
+  @override
+  String online_rollen_anzahl(int n) {
+    return '$n roles';
+  }
+
+  @override
+  String get online_rollen_weniger => 'Fewer roles';
+
+  @override
+  String get online_rollen_mehr => 'More roles';
+
+  @override
+  String online_rollen_bots(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bots take the free roles.',
+      one: 'A bot takes the free role.',
+      zero: 'Every role is played by a guest.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get online_rollen_hinweis =>
+      'At least as many roles as guests, and no more than the case has.';
+
+  @override
+  String get online_schliessen_titel => 'Close the room?';
+
+  @override
+  String get online_schliessen_text =>
+      'Everyone who has already joined will be disconnected.';
+
+  @override
+  String get online_schliessen_ja => 'Close room';
+
+  @override
+  String get online_schliessen_nein => 'Keep waiting';
+
+  @override
+  String online_leiste_raum(String code) {
+    return 'Room $code';
+  }
+
+  @override
+  String online_leiste_online(int n, int gesamt) {
+    return '$n of $gesamt guests online';
+  }
+
+  @override
+  String get online_menue => 'Room and guests';
+
+  @override
+  String get online_beenden => 'End the evening';
+
+  @override
+  String get online_beenden_titel => 'End the evening for everyone?';
+
+  @override
+  String get online_beenden_text =>
+      'All guests will be disconnected. The evening can\'t be continued afterwards.';
+
+  @override
+  String get online_beenden_ja => 'End the evening';
+
+  @override
+  String get online_beenden_nein => 'Keep playing';
+
+  @override
+  String get online_rollen_erklaerung =>
+      'Each person reads their role on their own device. You have no role to read.';
+
+  @override
+  String online_rollen_warten(int x, int y) {
+    return 'Waiting for the guests: $x of $y have read their role';
+  }
+
+  @override
+  String get online_rollen_alle => 'All guests have read their role.';
+
+  @override
+  String get online_rollen_ohne_gaeste =>
+      'Bots play every role. You can carry on.';
+
+  @override
+  String get online_rollen_gelesen => 'Read';
+
+  @override
+  String get online_rollen_liest => 'Still reading';
+
+  @override
+  String get online_wahl_hinweis =>
+      'The guests choose on their devices. The bots vote by themselves.';
+
+  @override
+  String online_wahl_fortschritt(int x, int y) {
+    return '$x of $y guests have voted';
+  }
+
+  @override
+  String get online_wahl_nur_bots =>
+      'Bots play every role and have voted by themselves.';
+
+  @override
+  String get online_wahl_abgegeben_kurz => 'Voted';
+
+  @override
+  String get online_wahl_waehlt => 'Still choosing';
+
+  @override
+  String online_wuerfelt(String name) {
+    return '$name is rolling …';
+  }
+
+  @override
+  String get online_fehler_nicht_bereit => 'Not everyone is ready yet.';
+
+  @override
+  String get online_fehler_nicht_dran => 'It isn\'t your turn to roll.';
+
+  @override
+  String get online_fehler_phase =>
+      'You can\'t do that in this part right now.';
+
+  @override
+  String get online_fehler_schon_gewaehlt => 'You have already chosen.';
+
+  @override
+  String get online_fehler_keine_antwort =>
+      'No answer from the host. Try again.';
+
+  @override
+  String get online_fehler_allgemein => 'That didn\'t work. Try again.';
+
+  @override
+  String get online_fehler_code =>
+      'There is no such room code. It has six characters, never a B, G, I, O, Q, S or Z, and only the digits 3, 4, 7 and 9.';
+
+  @override
+  String get online_fehler_relay =>
+      'The game server can\'t be reached right now. Check your internet connection and try again.';
+
+  @override
+  String get online_fehler_kein_raum =>
+      'There is no room with this code, or the host isn\'t online.';
+
+  @override
+  String get online_fehler_zeit => 'No answer in time. Try again.';
+
+  @override
+  String get online_fehler_voll => 'The room is full.';
+
+  @override
+  String get online_fehler_gestartet => 'The evening has already begun.';
+
+  @override
+  String get online_fehler_proto =>
+      'This version of the app doesn\'t match the room. Update the app.';
+
+  @override
+  String get online_fehler_inhalt =>
+      'The versions of the case files don\'t match. Update the app on both devices.';
+
+  @override
+  String get online_fehler_name => 'Please enter a name.';
+
+  @override
+  String get online_beitreten_marke => 'Online evening';
+
+  @override
+  String get online_beitreten_titel => 'Join an evening';
+
+  @override
+  String get online_beitreten_untertitel =>
+      'Enter the room code the host shows you.';
+
+  @override
+  String get online_code_feld => 'Room code';
+
+  @override
+  String get online_code_platzhalter => 'ABC-DEF';
+
+  @override
+  String get online_name_feld => 'Your name';
+
+  @override
+  String get online_name_platzhalter => 'What you\'re called at the table';
+
+  @override
+  String get online_beitreten_los => 'Join';
+
+  @override
+  String get online_beitreten_laeuft => 'Connecting …';
+
+  @override
+  String online_zurueck_in_raum(String code) {
+    return 'Back to room $code';
+  }
+
+  @override
+  String get online_zurueck_hinweis => 'You still have a seat in this evening.';
+
+  @override
+  String get online_vergessen => 'Forget';
+
+  @override
+  String online_zurueck_zum_abend(String code) {
+    return 'Back to evening $code';
+  }
+
+  @override
+  String get online_zurueck_gastgeber_hinweis =>
+      'You are running this evening. It is saved on this device.';
+
+  @override
+  String get online_verwerfen => 'Discard';
+
+  @override
+  String get online_rueckkehr_fehler => 'Going back didn\'t work.';
+
+  @override
+  String get online_status_verbinde => 'Connecting …';
+
+  @override
+  String get online_status_pausiert => 'Host disconnected, evening paused';
+
+  @override
+  String get online_status_geschlossen => 'The evening has been ended.';
+
+  @override
+  String get online_status_getrennt =>
+      'No connection. Check your internet. Your seat stays reserved.';
+
+  @override
+  String get online_lobby_getrennt =>
+      'The connection to the game server is gone. Guests can\'t join right now and the evening can\'t be started. Your device reconnects by itself.';
+
+  @override
+  String get online_leiste_getrennt =>
+      'Connection lost: guests hear nothing right now';
+
+  @override
+  String get online_zur_detektei => 'To the agency';
+
+  @override
+  String online_gast_marke(String code) {
+    return 'Room $code';
+  }
+
+  @override
+  String get online_gast_lobby_titel => 'Waiting for the start';
+
+  @override
+  String get online_gast_lobby_hinweis =>
+      'Tap “Ready”. Once everyone is ready, the host starts the evening.';
+
+  @override
+  String get online_bereit_knopf => 'Ready';
+
+  @override
+  String get online_bereit_zurueck => 'Not ready after all';
+
+  @override
+  String get online_rolle_marke => 'Your role';
+
+  @override
+  String get online_dossier_wer => 'Who I am';
+
+  @override
+  String get online_dossier_ziel => 'My goal';
+
+  @override
+  String get online_dossier_weiss => 'What I know';
+
+  @override
+  String get online_dossier_verbirgt => 'What I\'m hiding';
+
+  @override
+  String get online_dossier_tarnung => 'My cover story';
+
+  @override
+  String get online_dossier_tatwissen => 'What really happened';
+
+  @override
+  String get online_dossier_besetzung => 'Cast';
+
+  @override
+  String get online_dossier_stempel => 'Secret';
+
+  @override
+  String get online_gelesen_knopf => 'I\'ve read it';
+
+  @override
+  String get online_gelesen_warten =>
+      'You have read your role. It continues as soon as everyone has finished reading.';
+
+  @override
+  String get online_assistenz_text =>
+      'You have no role of your own and follow the public course of the evening.';
+
+  @override
+  String online_meine_rolle(String name) {
+    return 'My role: $name';
+  }
+
+  @override
+  String get online_warten_spielleitung => 'It continues in a moment …';
+
+  @override
+  String online_runde(int n) {
+    return 'Round $n';
+  }
+
+  @override
+  String get online_erzaehler_titel => 'Narrator';
+
+  @override
+  String get online_phase_rollen => 'Everyone is reading their role';
+
+  @override
+  String get online_phase_intro => 'The night begins';
+
+  @override
+  String get online_phase_gespraeche => 'Conversations';
+
+  @override
+  String get online_phase_entscheidungen => 'Investigation';
+
+  @override
+  String get online_phase_gruppenwahl => 'Group choice';
+
+  @override
+  String get online_phase_bonus => 'A clue';
+
+  @override
+  String get online_phase_resuemee => 'Interim summary';
+
+  @override
+  String get online_phase_anklage => 'Accusation';
+
+  @override
+  String get online_phase_finale => 'Finale';
+
+  @override
+  String get online_phase_aufloesung => 'Resolution';
+
+  @override
+  String get online_phase_ende => 'End of the evening';
+
+  @override
+  String get online_phase_unbekannt => 'The evening is under way';
+
+  @override
+  String get online_gespraeche_titel => 'Your conversations in this round';
+
+  @override
+  String get online_gespraeche_keine =>
+      'You have no required conversation in this round.';
+
+  @override
+  String online_gespraech_mit(String name) {
+    return 'Conversation with $name';
+  }
+
+  @override
+  String get online_gespraech_thema => 'Topic';
+
+  @override
+  String get online_gespraech_ziel => 'Your goal';
+
+  @override
+  String get online_gespraech_eroeffnung => 'Opening line';
+
+  @override
+  String get online_bots_titel => 'What can be heard at the table';
+
+  @override
+  String online_bot_spricht(String sprecher, String partner) {
+    return '$sprecher talks to $partner';
+  }
+
+  @override
+  String get online_preisgabe => 'Reveals';
+
+  @override
+  String get online_frage_titel => 'The question';
+
+  @override
+  String get online_gewaehlt_titel => 'Chosen';
+
+  @override
+  String get online_optionen_titel => 'The options are';
+
+  @override
+  String get online_ermittlung_wartet => 'The detective is choosing …';
+
+  @override
+  String get online_ermittlung_fertig =>
+      'The investigation for this round is finished. The group choice is next.';
+
+  @override
+  String get online_ermittlung_fertig_moment =>
+      'The investigation for this round is finished. You are about to see whether the round whispers something to the detective.';
+
+  @override
+  String online_nachtzeit(int min) {
+    return 'Night time: $min min';
+  }
+
+  @override
+  String online_marken(int n) {
+    return 'Tokens: $n';
+  }
+
+  @override
+  String get online_auftakt =>
+      'The first roll: the group is looking for traces.';
+
+  @override
+  String get online_abstecher => 'The detective is exploring a place.';
+
+  @override
+  String get online_zug_aktion => 'The detective is on the way …';
+
+  @override
+  String get online_wuerfel_titel => 'Dice';
+
+  @override
+  String get online_wuerfel_du => 'You are rolling for the group.';
+
+  @override
+  String online_chancen(int mod) {
+    return 'Chances (modifier $mod)';
+  }
+
+  @override
+  String get online_stufe_erfolg => 'Success';
+
+  @override
+  String get online_stufe_teilerfolg => 'Partial success';
+
+  @override
+  String get online_stufe_pech => 'Bad luck';
+
+  @override
+  String get online_marke_einsetzen => 'Use a token';
+
+  @override
+  String online_werkzeug_einsetzen(String titel) {
+    return 'Use a tool card: $titel (+1)';
+  }
+
+  @override
+  String get online_wuerfeln_knopf => 'Roll the dice';
+
+  @override
+  String get online_wurf_titel => 'Roll';
+
+  @override
+  String online_wurf_rechnung(int a, int b, int mod, int summe) {
+    return '$a + $b + $mod = $summe';
+  }
+
+  @override
+  String get online_wurf_garantie =>
+      'Bad-luck guarantee: bad luck counts as a partial success.';
+
+  @override
+  String online_wurf_zeile(String stufe, int a, int b, int mod, int summe) {
+    return '$stufe: $a + $b + $mod = $summe';
+  }
+
+  @override
+  String get online_wuerfe_titel => 'Dice log';
+
+  @override
+  String get online_tischruf_wartet =>
+      'Bad luck. The detective decides what happens next.';
+
+  @override
+  String get online_fund_titel => 'Find';
+
+  @override
+  String get online_fund_wartet => 'The detective is reading the find.';
+
+  @override
+  String get online_notizbuch_titel => 'Notebook';
+
+  @override
+  String get online_wahl_titel => 'Your choice in this round';
+
+  @override
+  String get online_wahl_geheim =>
+      'Nobody sees what you choose. Tap a card and hand in your choice.';
+
+  @override
+  String get online_wahl_abgeben => 'Hand in choice';
+
+  @override
+  String get online_wahl_abgegeben =>
+      'Your vote is in. Waiting for the others …';
+
+  @override
+  String get online_wahl_assistenz =>
+      'The group choice is under way. You have no vote because you have no role.';
+
+  @override
+  String get online_verdaechtige_titel => 'Suspects';
+
+  @override
+  String get online_anklage_wartet =>
+      'The detective is about to accuse one of these people.';
+
+  @override
+  String get online_aufloesung_titel => 'The resolution';
+
+  @override
+  String get online_aufloesung_taeter => 'Culprit';
+
+  @override
+  String get online_aufloesung_punkte => 'Correct decisions';
+
+  @override
+  String get online_aufloesung_ende => 'Ending';
+
+  @override
+  String get online_aufloesung_code => 'Case code';
+
+  @override
+  String get online_verlassen => 'Leave the evening';
+
+  @override
+  String get online_verlassen_titel => 'Leave the evening?';
+
+  @override
+  String get online_verlassen_text =>
+      'You lose your seat and your role in this evening.';
+
+  @override
+  String get online_verlassen_ja => 'Leave';
+
+  @override
+  String get online_verlassen_nein => 'Stay';
+
+  @override
+  String get abend2_auftrag => 'Assignment';
+
+  @override
+  String abend2_beweisstueck(String nr) {
+    return 'Exhibit no. $nr';
+  }
+
+  @override
+  String get abend2_angeklagt => 'Accused';
+
+  @override
+  String get online_bot_stempel => 'Bot';
+
+  @override
+  String get detektei_dienstausweis => 'Warrant card';
+
+  @override
+  String get detektei_dienstgrad => 'Rank';
+
+  @override
+  String get detektei_akte_lage => 'The situation';
+
+  @override
+  String get detektei_akte_schauplatz => 'Location';
+
+  @override
+  String get detektei_akte_anlass => 'Occasion';
+
+  @override
+  String get detektei_akte_zeitpunkt => 'Date';
+
+  @override
+  String get ton_an => 'Sound on';
+
+  @override
+  String get ton_aus => 'Sound off';
+
+  @override
+  String get gespraech_ansprechen => 'Talk';
+
+  @override
+  String get gespraech_marke => 'A quiet word';
+
+  @override
+  String get gespraech_beenden => 'End conversation';
+
+  @override
+  String get gespraech_ich => 'Me';
+
+  @override
+  String get gespraech_haltung_freundlich => 'Friendly';
+
+  @override
+  String get gespraech_haltung_draengen => 'Press';
+
+  @override
+  String get gespraech_haltung_bluffen => 'Bluff';
+
+  @override
+  String get gespraech_haltung_vorlegen => 'Show evidence';
+
+  @override
+  String get nachspiel_titel => 'Aftermath';
+
+  @override
+  String get nachspiel_hinweis => 'What became of the witnesses';
+
+  @override
+  String get erster_fall_marke => 'Your first case';
+
+  @override
+  String get erster_fall_text =>
+      'A party in the castle cellar, a bang, then darkness. You investigate alone; bots play the guests.';
+
+  @override
+  String get erster_fall_los => 'Investigate now';
+
+  @override
+  String get erster_fall_hinweis =>
+      'The evening shows you everything else along the way.';
+
+  @override
+  String get abend_fortsetzen => 'Continue evening';
+
+  @override
+  String abend_fortsetzen_hinweis(String akte) {
+    return '$akte. You pick up exactly where the evening left off.';
+  }
+
+  @override
+  String abend_fortsetzen_runde(String akte, int runde) {
+    return '$akte, round $runde. You pick up exactly where the evening left off.';
+  }
+
+  @override
+  String get abend_fortsetzen_verwerfen => 'Discard evening';
+
+  @override
+  String get abend_fortsetzen_fehler =>
+      'The evening can\'t be opened right now. Try again in a moment.';
+
+  @override
+  String get abend_ersetzen_titel => 'Replace the evening?';
+
+  @override
+  String get abend_ersetzen_text =>
+      'An interrupted evening is still waiting in the agency. A new evening replaces it.';
+
+  @override
+  String get abend_ersetzen_ja => 'Begin a new evening';
+
+  @override
+  String get abend_ersetzen_nein => 'Back';
+
+  @override
+  String get teilen_knopf => 'Share';
+
+  @override
+  String get teilen_marke => 'Final report';
+
+  @override
+  String get teilen_aufruf => 'Can you do it too?';
+
+  @override
+  String get teilen_code_aufruf => 'Play the same case:';
+
+  @override
+  String get teilen_fuss => 'Free, no ads, no sign-up';
+
+  @override
+  String teilen_betreff(String akte) {
+    return 'Mordakte: $akte';
+  }
+
+  @override
+  String teilen_text(String akte, String ende, String punkte) {
+    return 'Case closed: “$akte”. $ende, $punkte points. Can you do it too? Mordakte, free and without ads.';
+  }
+
+  @override
+  String teilen_text_code(
+    String akte,
+    String ende,
+    String punkte,
+    String code,
+  ) {
+    return 'Case closed: “$akte”. $ende, $punkte points. Play the same case with the code $code. Can you do it too? Mordakte, free and without ads.';
+  }
+
+  @override
+  String get ton_titel => 'Sound';
+
+  @override
+  String get ton_effekte => 'Sound effects';
+
+  @override
+  String get ton_atmosphaere => 'Atmosphere';
+
+  @override
+  String get erzaehltiefe_titel => 'Conversations with witnesses';
+
+  @override
+  String get erzaehltiefe_aus => 'None';
+
+  @override
+  String get erzaehltiefe_kurz => 'Short';
+
+  @override
+  String get erzaehltiefe_voll => 'In depth';
+
+  @override
+  String get erzaehltiefe_hinweis =>
+      'Talk to witnesses on the map. It costs no time and doesn\'t count towards the score.';
+
+  @override
+  String get party_befragung_titel => 'Your interviews';
+
+  @override
+  String get party_befragung_hinweis =>
+      'Tap a question to hear the answer. Claims may be false.';
+
+  @override
+  String get party_befragung_hinweis_tisch =>
+      'Tap the question you ask at the table. Only the person you question knows the answer.';
+
+  @override
+  String get party_befragung_hinweis_druck =>
+      'Your interviews are also on your sheet. Ask one of the questions at the table.';
+
+  @override
+  String get party_befragung_pflicht => 'Required';
+
+  @override
+  String get party_befragung_frei_titel => 'Free choice';
+
+  @override
+  String get party_befragung_frei_eine => 'Choose one more interview freely.';
+
+  @override
+  String get party_befragung_frei_zwei => 'Choose two more interviews freely.';
+
+  @override
+  String get party_befragung_frei_fertig => 'You have made your free choices.';
+
+  @override
+  String get party_befragung_vergeben => 'No free choice left';
+
+  @override
+  String get party_befragung_thema => 'Topic';
+
+  @override
+  String get party_befragung_fragen => 'Your questions';
+
+  @override
+  String get party_befragung_antwort => 'Answer';
+
+  @override
+  String get party_befragung_nichts =>
+      'Nothing new. This person knows nothing more.';
+
+  @override
+  String get party_befragung_erledigt => 'Done';
+
+  @override
+  String get party_befragung_beantwortet => 'Answered';
+
+  @override
+  String get party_befragung_antwort_zeigen => 'Show answer';
+
+  @override
+  String party_befragung_geraet(String name) {
+    return 'Hand the device to $name for a moment.';
+  }
+
+  @override
+  String get party_befragung_aufgeschnappt => 'Overheard at the table';
+
+  @override
+  String get party_befragung_tisch_titel => 'At the table in this round';
+
+  @override
+  String get party_befragung_tisch_hinweis =>
+      'Everyone has one conversation. What they say is on their cue sheet.';
+
+  @override
+  String get party_befragung_fertig =>
+      'All interviews are done. Now you investigate on the map.';
+
+  @override
+  String get party_befragung_offen => 'Interviews first, then you can go on.';
+
+  @override
+  String get party_befragung_notizen => 'Answers from your interviews';
+
+  @override
+  String get party_befragung_erzaehler_notizen => 'Heard from the narrator';
+
+  @override
+  String get party_befragung_spickzettel => 'My cue sheet';
+
+  @override
+  String get party_befragung_spickzettel_hinweis =>
+      'Tap your name. Only you see your sheet for this round.';
+
+  @override
+  String get party_befragung_tisch_eigen => 'Your table conversation';
+
+  @override
+  String get party_befragung_stichpunkte => 'Key points';
+
+  @override
+  String get party_befragung_anspricht => 'Who talks to you';
+
+  @override
+  String get party_befragung_niemand => 'Nobody talks to you in this round.';
+
+  @override
+  String get party_befragung_dich => 'If the detective questions you';
+
+  @override
+  String get party_befragung_sagen => 'What you say';
+
+  @override
+  String party_befragung_behaupte(String text) {
+    return 'Claim: $text';
+  }
+
+  @override
+  String get party_befragung_sicher =>
+      'The detective questions you in this round.';
+
+  @override
+  String get party_befragung_vielleicht =>
+      'The detective may choose to question you in this round.';
+
+  @override
+  String get party_befragung_entfaellt =>
+      'The detective doesn\'t question you in this round.';
+
+  @override
+  String party_befragung_fragt(String frage) {
+    return 'The detective asks you: $frage';
+  }
+
+  @override
+  String get party_befragung_runde_eins =>
+      'This is your sheet for the first round. You\'ll see the next ones during the rounds themselves.';
+
+  @override
+  String get party_befragung_oeffentlich => 'Who the detective questions';
+
+  @override
+  String get abend_fortsetzen_veraltet =>
+      'This evening comes from an older version of the case file. It can\'t be continued.';
+
+  @override
+  String get abend_rollen_titel => 'Roles at the table';
+
+  @override
+  String get abend_erzaehler_feld => 'Narrator\'s name (optional)';
+
+  @override
+  String get abend_erzaehler_hinweis =>
+      'The narrator reads aloud and moves things along. They don\'t investigate.';
+
+  @override
+  String get abend_erzaehler_leer =>
+      'Without a name, whoever holds the device reads.';
+
+  @override
+  String get abend_platz_titel => 'Your seat';
+
+  @override
+  String get abend_platz_detektiv => 'Detective';
+
+  @override
+  String get abend_platz_erzaehler => 'Narrator';
+
+  @override
+  String get abend_platz_hinweis_detektiv =>
+      'You investigate. A guest can read aloud.';
+
+  @override
+  String get abend_platz_hinweis_erzaehler =>
+      'You read aloud and move things along. A guest investigates.';
+
+  @override
+  String get abend_start_erzaehler => 'Narrator';
+
+  @override
+  String get abend_start_platz => 'Your seat';
+
+  @override
+  String get abend_start_ohne => 'nobody';
+
+  @override
+  String get erzaehlerpult_titel => 'Narrator\'s desk';
+
+  @override
+  String erzaehlerpult_geben(String name) {
+    return 'Pass the device to $name.';
+  }
+
+  @override
+  String erzaehlerpult_nur(String name) {
+    return 'Only $name looks at it and reads aloud.';
+  }
+
+  @override
+  String erzaehlerpult_texte(int anzahl) {
+    return 'Texts in this part: $anzahl';
+  }
+
+  @override
+  String erzaehlerpult_zeigen(String name) {
+    return 'I am $name, show me';
+  }
+
+  @override
+  String get erzaehlerpult_zudecken => 'Read, cover it up';
+
+  @override
+  String get vorleser_titel => 'Read aloud';
+
+  @override
+  String vorleser_liest(String name) {
+    return '$name is reading aloud.';
+  }
+
+  @override
+  String get vorleser_zuhoeren => 'Listen. The text is only shown there.';
+
+  @override
+  String get vorleser_erzaehler => 'The narrator';
+
+  @override
+  String vorleser_frist(String name) {
+    return '$name is disconnected. You\'ll be reading in a moment.';
+  }
+
+  @override
+  String vorleser_fuehrt(String name) {
+    return '$name moves things along.';
+  }
+
+  @override
+  String get abend_tausch_hinweis => 'Tap two portraits to swap the names.';
+
+  @override
+  String abend_tausch_portraet(String figur) {
+    return 'Portrait of $figur: swap names';
+  }
+
+  @override
+  String get abend_platz_hinweis_allein =>
+      'You run the evening as the detective.';
+
+  @override
+  String get online_lobby_platz => 'Seat';
+
+  @override
+  String get online_lobby_figur => 'Character';
+
+  @override
+  String get online_lobby_figur_spielen => 'Play a character';
+
+  @override
+  String get online_lobby_zufall => 'Random';
+
+  @override
+  String online_lobby_wunsch(String name) {
+    return 'Wish: $name';
+  }
+
+  @override
+  String online_lobby_vergeben(String name) {
+    return 'taken by $name';
+  }
+
+  @override
+  String get online_lobby_gastgeber => 'Host';
+
+  @override
+  String online_lobby_wahl_titel(String name) {
+    return 'Seat and character: $name';
+  }
+
+  @override
+  String get online_lobby_wahl_hinweis => 'Choose seat and character';
+
+  @override
+  String get online_lobby_detektiv_fehlt =>
+      'Choose who investigates first. Tap a seat to do so.';
+
+  @override
+  String get online_lobby_gaesteliste => 'Characters from the guest list';
+
+  @override
+  String get online_gast_platz_titel => 'Your seat';
+
+  @override
+  String get online_gast_figur_titel => 'Your character';
+
+  @override
+  String get online_gast_detektiv_text =>
+      'You are investigating tonight and don\'t play a character.';
+
+  @override
+  String get online_gast_erzaehler_text =>
+      'You read aloud and guide everyone through the evening.';
+
+  @override
+  String get online_gast_zufall_text => 'Your character is drawn at the start.';
+
+  @override
+  String get online_gast_wunsch_titel => 'Your wish';
+
+  @override
+  String get online_gast_wunsch_hinweis =>
+      'Whoever hands out the characters sees your wish.';
+
+  @override
+  String get online_gast_kein_wunsch => 'I don\'t mind';
+
+  @override
+  String get online_gast_verteilen_titel => 'Hand out characters';
+
+  @override
+  String get online_fehler_sitze => 'The detective is still missing.';
+
+  @override
+  String get online_fehler_nur_detektiv => 'Only the detective can do that.';
+
+  @override
+  String get online_fehler_nicht_leitung =>
+      'Only the person running the evening can do that.';
+
+  @override
+  String get online_weiter => 'Next';
+
+  @override
+  String get online_erzaehler_hinweis => 'You read aloud and press “Next”.';
+
+  @override
+  String get online_sitz_rollen =>
+      'Everyone is reading their role. Then it continues.';
+
+  @override
+  String get online_wahl_sitz =>
+      'The guests are choosing in secret. You don\'t take part in the choice.';
+
+  @override
+  String get erzaehler_paket_titel => 'Your narrator pack';
+
+  @override
+  String get erzaehler_paket_tisch => 'At the table';
+
+  @override
+  String get erzaehler_paket_befragungen => 'Interviews';
+
+  @override
+  String get erzaehler_paket_npc => 'Guests nobody plays';
+
+  @override
+  String erzaehler_paket_mit(String sprecher, String partner) {
+    return '$sprecher with $partner';
+  }
+
+  @override
+  String get erzaehler_paket_pflicht => 'fixed';
+
+  @override
+  String erzaehler_paket_frei(int n) {
+    return 'Free choices in this round: $n';
+  }
+
+  @override
+  String get erzaehler_paket_fragen => 'Questions';
+
+  @override
+  String get erzaehler_paket_antwort => 'Answer';
+
+  @override
+  String get erzaehler_pult_marke => 'Narrator\'s desk';
+
+  @override
+  String get erzaehler_zuschauer_titel => 'What the detective is doing';
+
+  @override
+  String get erzaehler_detektiv_waehlt => 'The detective is choosing.';
+
+  @override
+  String get erzaehler_detektiv_fertig =>
+      'This round\'s investigation is done. You move things along.';
+
+  @override
+  String get erzaehler_befragt => 'The detective is questioning the table.';
+
+  @override
+  String get erzaehler_anklage_wartet =>
+      'The detective is about to make the accusation.';
+
+  @override
+  String erzaehler_angeklagt(String name) {
+    return 'Accused: $name';
+  }
+
+  @override
+  String get detektiv_gast_optionen =>
+      'Choose a lead. The map shows where it takes you.';
+
+  @override
+  String detektiv_gast_karte_spielen(String titel) {
+    return 'Play: $titel';
+  }
+
+  @override
+  String detektiv_gast_karte_gruendlich(String titel) {
+    return 'Thorough with a card: $titel';
+  }
+
+  @override
+  String detektiv_gast_karte_ruf(String titel) {
+    return 'With a card: $titel';
+  }
+
+  @override
+  String get detektiv_gast_unterwegs => 'You are on your way.';
+
+  @override
+  String get detektiv_gast_anklage => 'Who do you accuse?';
+
+  @override
+  String get detektiv_gast_notizen => 'Your notebook';
+
+  @override
+  String get rollen_uebersicht_titel => 'Who does what';
+
+  @override
+  String get rollen_uebersicht_oeffnen => 'Who does what?';
+
+  @override
+  String get rollen_uebersicht_hinweis => 'One task per part for every seat.';
+
+  @override
+  String get uebersicht_weise_solo => 'Alone';
+
+  @override
+  String get uebersicht_weise_reihum => 'One device';
+
+  @override
+  String get uebersicht_weise_online => 'Own devices';
+
+  @override
+  String get uebersicht_sitz_detektiv => 'Detective';
+
+  @override
+  String get uebersicht_sitz_erzaehler => 'Narrator';
+
+  @override
+  String get uebersicht_sitz_rolle => 'Role';
+
+  @override
+  String get uebersicht_sitz_assistenz => 'Assistant';
+
+  @override
+  String get uebersicht_sitz_detektiv_kurz =>
+      'Investigates and makes the accusation.';
+
+  @override
+  String get uebersicht_sitz_erzaehler_kurz =>
+      'Reads aloud and moves things along.';
+
+  @override
+  String get uebersicht_sitz_rolle_kurz => 'Plays a character with a secret.';
+
+  @override
+  String get uebersicht_sitz_assistenz_kurz =>
+      'Follows the evening and helps with the dice.';
+
+  @override
+  String get uebersicht_phase_rollen => 'Roles';
+
+  @override
+  String get uebersicht_phase_intro => 'Opening';
+
+  @override
+  String get uebersicht_phase_gespraeche => 'Conversations';
+
+  @override
+  String get uebersicht_phase_entscheidungen => 'Investigation';
+
+  @override
+  String get uebersicht_phase_gruppenwahl => 'Group choice';
+
+  @override
+  String get uebersicht_phase_resuemee => 'Clue and summary';
+
+  @override
+  String get uebersicht_phase_anklage => 'Accusation';
+
+  @override
+  String get uebersicht_phase_finale => 'Finale and resolution';
+
+  @override
+  String get aufgabe_detektiv_rollen => 'Read the detective card';
+
+  @override
+  String get aufgabe_detektiv_intro => 'Listen and take first notes';
+
+  @override
+  String get aufgabe_detektiv_gespraeche => 'Question three to five people';
+
+  @override
+  String get aufgabe_detektiv_entscheidungen => 'Choose leads on the map';
+
+  @override
+  String get aufgabe_detektiv_gruppenwahl =>
+      'Sort your notes while the group chooses';
+
+  @override
+  String get aufgabe_detektiv_resuemee =>
+      'Check the clue, sharpen your suspicion';
+
+  @override
+  String get aufgabe_detektiv_anklage => 'Accuse one person';
+
+  @override
+  String get aufgabe_detektiv_finale =>
+      'Read the resolution, collect your reward';
+
+  @override
+  String get aufgabe_detektiv_solo_intro => 'Read the opening';
+
+  @override
+  String get aufgabe_detektiv_solo_gespraeche =>
+      'Question the bots, note the answers';
+
+  @override
+  String get aufgabe_detektiv_solo_resuemee => 'Read the clue and the summary';
+
+  @override
+  String get aufgabe_erzaehler_rollen =>
+      'Wait until everyone has finished reading';
+
+  @override
+  String get aufgabe_erzaehler_intro => 'Read the opening aloud';
+
+  @override
+  String get aufgabe_erzaehler_gespraeche =>
+      'Read the start of the round aloud, guide the conversations';
+
+  @override
+  String get aufgabe_erzaehler_entscheidungen => 'Follow the detective\'s path';
+
+  @override
+  String get aufgabe_erzaehler_gruppenwahl => 'Call for the secret choice';
+
+  @override
+  String get aufgabe_erzaehler_resuemee =>
+      'Read the clue and the summary aloud';
+
+  @override
+  String get aufgabe_erzaehler_anklage => 'Call for the accusation';
+
+  @override
+  String get aufgabe_erzaehler_finale =>
+      'Read the finale and the resolution aloud';
+
+  @override
+  String get aufgabe_erzaehler_reihum =>
+      'Open the desk, read aloud, cover it up';
+
+  @override
+  String get aufgabe_rolle_rollen => 'Read your own role in secret';
+
+  @override
+  String get aufgabe_rolle_intro => 'Listen and get into character';
+
+  @override
+  String get aufgabe_rolle_gespraeche =>
+      'Hold your table conversation, answer questions';
+
+  @override
+  String get aufgabe_rolle_entscheidungen =>
+      'Guess along, roll when it\'s your turn';
+
+  @override
+  String get aufgabe_rolle_gruppenwahl => 'Choose A or B in secret';
+
+  @override
+  String get aufgabe_rolle_resuemee => 'Listen and protect your own secret';
+
+  @override
+  String get aufgabe_rolle_anklage => 'Defend yourself or cast suspicion';
+
+  @override
+  String get aufgabe_rolle_finale => 'Hear the resolution, collect your reward';
+
+  @override
+  String get aufgabe_assistenz_rollen => 'Get to know the table';
+
+  @override
+  String get aufgabe_assistenz_intro => 'Listen and feel the suspense';
+
+  @override
+  String get aufgabe_assistenz_gespraeche => 'Follow who is talking to whom';
+
+  @override
+  String get aufgabe_assistenz_entscheidungen => 'Roll when it\'s your turn';
+
+  @override
+  String get aufgabe_assistenz_gruppenwahl => 'Follow how the choice is going';
+
+  @override
+  String get aufgabe_assistenz_resuemee => 'Listen and guess along';
+
+  @override
+  String get aufgabe_assistenz_anklage => 'Guess who did it';
+
+  @override
+  String get aufgabe_assistenz_finale =>
+      'Read the resolution, collect your reward';
+
+  @override
+  String get erzaehlerpult_handy => 'Read on my own phone';
+
+  @override
+  String get begleiter_titel => 'Narrator on their own phone';
+
+  @override
+  String begleiter_anleitung(String name) {
+    return '$name opens Mordakte, taps “Join” in the agency and enters this code.';
+  }
+
+  @override
+  String get begleiter_hinweis =>
+      'After that, the texts appear only on the phone. This device shows who is reading.';
+
+  @override
+  String begleiter_liest(String name) {
+    return '$name is now reading on their own phone.';
+  }
+
+  @override
+  String get begleiter_fehler =>
+      'This device can\'t reach the game server. Keep reading at the desk or try again.';
+
+  @override
+  String get begleiter_nochmal => 'Try again';
+
+  @override
+  String get begleiter_zurueck => 'Back to the evening';
+
+  @override
+  String get begleiter_beenden => 'Read at the desk again';
+
+  @override
+  String begleiter_handy_hinweis(String name) {
+    return 'The text is on $name\'s phone.';
+  }
+
+  @override
+  String get online_lobby_gastgeber_platz =>
+      'You need a seat too. Tap your card to choose one.';
+
+  @override
+  String get druck_datei_laedt => 'Creating the file …';
+
+  @override
+  String druck_datei_teilen(String datei) {
+    return 'Share: $datei';
+  }
+
+  @override
+  String druck_datei_laden(String datei) {
+    return 'Download: $datei';
+  }
+
+  @override
+  String get druck_datei_teilen_kurz => 'Share';
+
+  @override
+  String get druck_datei_laden_kurz => 'Download';
+
+  @override
+  String druck_datei_gespeichert(String datei) {
+    return 'Saved: $datei';
+  }
+
+  @override
+  String get druck_datei_fehler => 'That didn\'t work. Please try again.';
+
+  @override
+  String get druck_je_person => 'Send role booklets one by one';
+
+  @override
+  String get druck_je_person_hinweis =>
+      'Each person gets only their own booklet. The booklets only work with this case code.';
+
+  @override
+  String druck_senden_an(String name) {
+    return 'Send to $name';
+  }
+
+  @override
+  String druck_rollenheft_von(String name) {
+    return 'Role booklet $name';
+  }
+
+  @override
+  String get druck_erzaehlerheft_hinweis =>
+      'For the narrator: everything to read aloud, the table and the answers for the interviews. The detective doesn\'t read it.';
+
+  @override
+  String get druck_erzaehlerakte_hinweis =>
+      'For the person who narrates: background and connections of every character. The file never names the culprit. Give it only to this person.';
+
+  @override
+  String druck_kammer_hinweis(String personen, String rollen) {
+    return 'For $personen people: $rollen roles, detective and narrator. Print everything single-sided, without reading it. The front of the narrator\'s booklet tells you who gets what and what to cut, fold and seal.';
+  }
+
+  @override
+  String get druck_kammer_je_person_hinweis =>
+      'Each role gets only its own booklet and action card in advance. The detective gets the detective\'s sheet, the narrator gets the narrator\'s booklet. The solution booklet stays sealed.';
+
+  @override
+  String druck_zusatzheft_von(String name) {
+    return 'Extra booklet $name';
+  }
+
+  @override
+  String get detektei_akte_steckbriefe => 'Character profiles & overview';
+
+  @override
+  String get steckbrief_titel => 'Character profiles & overview';
+
+  @override
+  String get steckbrief_hinweis =>
+      'For the weeks before the evening: no secrets and no case code. You can send all of it to everyone.';
+
+  @override
+  String get steckbrief_personen => 'How many of you are there?';
+
+  @override
+  String get steckbrief_personen_offen => 'We don\'t know yet';
+
+  @override
+  String get steckbrief_personen_fest => 'It\'s settled';
+
+  @override
+  String steckbrief_personen_wert(String anzahl) {
+    return '$anzahl people at the table, plus the detective';
+  }
+
+  @override
+  String get steckbrief_dateien => 'To send out';
+
+  @override
+  String get steckbrief_gaeste => 'Guest list';
+
+  @override
+  String get steckbrief_gaeste_hinweis =>
+      'Enter who plays which character. On the evening, the names are already filled in.';
+
+  @override
+  String get steckbrief_gast_neu => 'Add a guest';
+
+  @override
+  String get steckbrief_gast_name => 'Name';
+
+  @override
+  String get steckbrief_gast_ohne => 'No character yet';
+
+  @override
+  String steckbrief_gast_nicht_dabei(String anzahl) {
+    return 'Not included with $anzahl people';
+  }
+
+  @override
+  String get steckbrief_gast_entfernen => 'Remove guest';
+
+  @override
+  String get steckbrief_senden => 'Send profile';
+
+  @override
+  String steckbrief_von(String figur) {
+    return 'Profile of $figur';
+  }
+
+  @override
+  String online_lobby_gaesteliste_weg(int anzahl, String figuren) {
+    return 'Not included with $anzahl roles: $figuren.';
+  }
+
+  @override
+  String get online_ermittlung_wartet_leitung => 'The host is choosing …';
+
+  @override
+  String get online_abstecher_leitung => 'The host is exploring a place.';
+
+  @override
+  String get online_zug_aktion_leitung => 'The host is on the way …';
+
+  @override
+  String get online_tischruf_wartet_leitung =>
+      'Bad luck. The host decides what happens next.';
+
+  @override
+  String get online_fund_wartet_leitung => 'The host is reading the find.';
+
+  @override
+  String get online_anklage_wartet_leitung =>
+      'The host is about to accuse one of these people.';
+
+  @override
+  String get online_platz_neu_detektiv => 'You are the detective now.';
+
+  @override
+  String get online_platz_neu_erzaehler => 'You are the one reading aloud now.';
+
+  @override
+  String online_platz_neu_rolle(String figur) {
+    return 'You are playing $figur now.';
+  }
+
+  @override
+  String get online_platz_neu_assistenz => 'You are watching now.';
+
+  @override
+  String online_detektiv_weg(String name) {
+    return '$name is the detective and is disconnected. If $name doesn\'t come back, pass on the detective\'s seat.';
+  }
+
+  @override
+  String get online_detektiv_weitergeben => 'Pass on the detective\'s seat';
+
+  @override
+  String get online_detektiv_wer => 'Who takes over the investigation?';
+
+  @override
+  String online_detektiv_wer_hinweis(String name) {
+    return 'Whoever takes over swaps seats with $name.';
+  }
+
+  @override
+  String get online_detektiv_ich => 'I\'ll investigate myself';
+
+  @override
+  String online_detektiv_neu(String name) {
+    return '$name is the detective now.';
+  }
+
+  @override
+  String get party_runde_plus => 'Add five minutes';
+
+  @override
+  String get party_runde_weiterlaufen => 'Let the clock run on';
+
+  @override
+  String get party_runde_angehalten => 'Paused';
+
+  @override
+  String party_runde_stellt(String name) {
+    return '$name sets the clock.';
+  }
+
+  @override
+  String get party_intro_naechstes => 'Next picture';
+
+  @override
+  String party_intro_bild(String nr, String anzahl) {
+    return 'Picture $nr of $anzahl';
+  }
+
+  @override
+  String get rundgang_vorspiel => 'Prelude';
+
+  @override
+  String get rundgang_morgen => 'The morning';
+
+  @override
+  String rundgang_marke(String teil, String uhrzeit) {
+    return '$teil · $uhrzeit';
+  }
+
+  @override
+  String rundgang_station(String nr, String anzahl) {
+    return 'Stop $nr of $anzahl';
+  }
+
+  @override
+  String get rundgang_weiter => 'Next stop';
+
+  @override
+  String get rundgang_zur_einleitung => 'On to the introduction';
+
+  @override
+  String get rundgang_zum_schluss => 'On to the ending';
+
+  @override
+  String get rundgang_ueberspringen => 'Skip the tour';
+
+  @override
+  String rundgang_fuehrt(String name) {
+    return '$name leads the tour.';
+  }
+
+  @override
+  String get rundgang_laeuft_vorspiel => 'The prelude is under way.';
+
+  @override
+  String get rundgang_laeuft_morgen => 'The morning is under way.';
+
+  @override
+  String get rundgang_karte_semantik =>
+      'Map of the tour. The detective walks to the next stop.';
+
+  @override
+  String get einstimmung_vorgeschichte => 'The story so far';
+
+  @override
+  String get einstimmung_vorstellung => 'Meet the guests';
+
+  @override
+  String einstimmung_zaehler(String teil, String nr, String von) {
+    return '$teil · $nr of $von';
+  }
+
+  @override
+  String get einstimmung_weiter => 'Next';
+
+  @override
+  String get einstimmung_zum_vorspiel => 'On to the prelude';
+
+  @override
+  String get einstimmung_ueberspringen_vorgeschichte => 'Skip the story so far';
+
+  @override
+  String get einstimmung_ueberspringen_vorstellung => 'Skip meeting the guests';
+
+  @override
+  String einstimmung_gespielt_von(String name) {
+    return 'played by $name';
+  }
+
+  @override
+  String einstimmung_app_spielt(String name) {
+    return 'The app plays $name';
+  }
+
+  @override
+  String get einstimmung_du_bist_dran => 'It\'s your turn';
+
+  @override
+  String einstimmung_fuehrt(String name) {
+    return '$name leads the warm-up.';
+  }
+
+  @override
+  String get einstimmung_laeuft => 'The warm-up is under way.';
+
+  @override
+  String get abend_einstimmung_titel => 'Warm-up';
+
+  @override
+  String get abend_einstimmung_schalter =>
+      'The story so far and meeting the guests';
+
+  @override
+  String get abend_einstimmung_hinweis =>
+      'Before the opening: first the story so far, then every character is introduced.';
+
+  @override
+  String abend_einstimmung_dauer(int minuten) {
+    return 'Takes about $minuten minutes.';
+  }
+
+  @override
+  String get abend_start_einstimmung => 'Warm-up';
+
+  @override
+  String get abend_einstimmung_an => 'The story so far and meeting the guests';
+
+  @override
+  String get abend_einstimmung_aus => 'Straight to the opening';
+
+  @override
+  String get uebersicht_phase_einstimmung => 'Warm-up';
+
+  @override
+  String get aufgabe_detektiv_einstimmung =>
+      'Listen and get to know the guests';
+
+  @override
+  String get aufgabe_erzaehler_einstimmung =>
+      'Read the story so far, introduce the characters';
+
+  @override
+  String get aufgabe_rolle_einstimmung =>
+      'Listen and get to know the other characters';
+
+  @override
+  String get aufgabe_assistenz_einstimmung => 'Listen and get to know everyone';
+
+  @override
+  String get erzaehlerakte_titel => 'Narrator\'s file';
+
+  @override
+  String get erzaehlerakte_eintrag =>
+      'Background and connections of every character';
+
+  @override
+  String erzaehlerakte_fuer(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String get erzaehlerakte_reiter_figuren => 'Characters';
+
+  @override
+  String get erzaehlerakte_reiter_netz => 'Connections';
+
+  @override
+  String get erzaehlerakte_netz_tipp => 'Tap a character to see their ties.';
+
+  @override
+  String get erzaehlerakte_netz_alle => 'All ties';
+
+  @override
+  String get erzaehlerakte_pdf => 'As PDF';
+
+  @override
+  String erzaehlerakte_figur_semantik(String name, int anzahl) {
+    return '$name, $anzahl ties';
+  }
+
+  @override
+  String get online_uhr_titel => 'Time for this round';
+
+  @override
+  String get online_uhr_start => 'Start clock';
+
+  @override
+  String get online_uhr_pause => 'Stop clock';
+
+  @override
+  String get online_uhr_um => 'Time is up.';
+
+  @override
+  String get online_detektiv_wer_figuren =>
+      'Anyone playing a character keeps it. You can take over yourself, or someone without a character can.';
+
+  @override
+  String get abend_fassung_titel => 'Length of the evening';
+
+  @override
+  String get abend_fassung_kurz => 'Short evening';
+
+  @override
+  String get abend_fassung_lang => 'Long evening';
+
+  @override
+  String abend_fassung_mit_dauer(String fassung, int minuten) {
+    return '$fassung · approx. $minuten min';
+  }
+
+  @override
+  String get abend_fassung_hinweis_kurz => 'The usual evening at the table.';
+
+  @override
+  String get abend_fassung_hinweis_lang =>
+      'Explore the castle, courtyard and garden.';
+
+  @override
+  String abend_dauer_ca(int minuten) {
+    return 'Whole evening: approx. $minuten min';
+  }
+
+  @override
+  String get abend_dauer_lang_hinweis =>
+      'The clock runs for the whole exploration.';
+
+  @override
+  String abend_ca_minuten(int minuten) {
+    return 'approx. $minuten min';
+  }
+
+  @override
+  String get abend_start_fassung => 'Evening';
+
+  @override
+  String get abend_moment_titel => 'Your Moment';
+
+  @override
+  String get abend_moment_schalter => 'Secret moves in every round';
+
+  @override
+  String get abend_moment_hinweis =>
+      'Each role makes a secret move that shapes dice, time and rumours. Off: group choice as usual.';
+
+  @override
+  String get abend_start_moment => 'Your Moment';
+
+  @override
+  String get abend_moment_an => 'on';
+
+  @override
+  String get abend_moment_aus => 'off';
+
+  @override
+  String get aufgabe_rolle_moment =>
+      'Hold your conversation, make your secret move';
+
+  @override
+  String get aufgabe_detektiv_tischwerte =>
+      'Read the table values, decide the call together after bad luck';
+
+  @override
+  String get aufgabe_erzaehler_folgen =>
+      'Read the consequences aloud when the investigation begins';
+
+  @override
+  String get moment_titel => 'Your Moment';
+
+  @override
+  String get moment_hinweis =>
+      'One after another, each person makes a secret move. Only then does it continue.';
+
+  @override
+  String moment_zeile(String zustand) {
+    return 'Your Moment: $zustand';
+  }
+
+  @override
+  String get moment_offen => 'open';
+
+  @override
+  String get moment_fertig => 'done';
+
+  @override
+  String get moment_alle => 'Everyone has had their Moment.';
+
+  @override
+  String get moment_solo => 'The app\'s roles make their own moves.';
+
+  @override
+  String moment_weitergeben(String name) {
+    return 'Pass the device to $name.';
+  }
+
+  @override
+  String moment_zeig_her(String name) {
+    return 'I am $name, show me';
+  }
+
+  @override
+  String get moment_zurueck => 'Back';
+
+  @override
+  String get moment_erfahren => 'What you have learned';
+
+  @override
+  String get moment_nichts => 'You learned nothing this time.';
+
+  @override
+  String get moment_ziele => 'Your goals';
+
+  @override
+  String moment_stern(int nr) {
+    return 'Star $nr';
+  }
+
+  @override
+  String get moment_stand_offen => 'open';
+
+  @override
+  String get moment_stand_erreicht => 'achieved';
+
+  @override
+  String get moment_stand_verloren => 'lost';
+
+  @override
+  String get moment_zug_waehlen => 'Your move';
+
+  @override
+  String get moment_einmal => 'Already played';
+
+  @override
+  String get moment_gesperrt => 'Not possible right now';
+
+  @override
+  String get moment_ich_selbst => 'Myself';
+
+  @override
+  String get moment_keine_ahnung => 'No idea';
+
+  @override
+  String get moment_bestaetigen => 'That\'s my move';
+
+  @override
+  String get moment_wie_letzte => 'Same as last round';
+
+  @override
+  String moment_zug_auf(String zug, String name) {
+    return '$zug on $name';
+  }
+
+  @override
+  String moment_dein_zug(String zug) {
+    return 'Your move: $zug';
+  }
+
+  @override
+  String get moment_abgewartet => 'waited';
+
+  @override
+  String get moment_erklaerung_1 => 'Each round you make one secret move';
+
+  @override
+  String get moment_erklaerung_2 => 'It shapes dice, time and rumours';
+
+  @override
+  String get moment_erklaerung_3 => 'Two stars are your secret goals';
+
+  @override
+  String get moment_gezogen_online =>
+      'Your move is set. You can change it until the consequences are read.';
+
+  @override
+  String get moment_aufruf_knopf => 'Last call';
+
+  @override
+  String get moment_aufruf_hinweis => 'Not everyone has had their Moment yet.';
+
+  @override
+  String moment_aufruf_laeuft(int sekunden) {
+    return 'Last call: $sekunden seconds left';
+  }
+
+  @override
+  String get moment_aufruf_vorbei =>
+      'Anyone who hasn\'t moved by now sits this round out.';
+
+  @override
+  String get moment_warten => 'Everyone is having their Moment.';
+
+  @override
+  String get einfluss_folgen_titel => 'The consequences of your Moment';
+
+  @override
+  String get einfluss_folgen_weiter => 'To the investigation';
+
+  @override
+  String get einfluss_blasen_titel => 'Whispered at the table';
+
+  @override
+  String get einfluss_tisch => 'Table';
+
+  @override
+  String get einfluss_umweg => 'Detour';
+
+  @override
+  String get einfluss_randnotiz => 'Note in the margin';
+
+  @override
+  String einfluss_ausgepackt(String name) {
+    return 'Spilled the beans: $name';
+  }
+
+  @override
+  String get einfluss_leisten_titel => 'Mood at the table';
+
+  @override
+  String get einfluss_zusammenhalt => 'Unity';
+
+  @override
+  String get einfluss_spuk => 'Spooks';
+
+  @override
+  String einfluss_leiste_stand(int wert, int max) {
+    return '$wert of $max';
+  }
+
+  @override
+  String get einfluss_ereignisse_titel => 'What happened in this round';
+
+  @override
+  String get einfluss_nachgereicht_titel => 'Now visible';
+
+  @override
+  String einfluss_nachfrage_offen(int n) {
+    return 'Follow-up questions left: $n';
+  }
+
+  @override
+  String get einfluss_nachfrage_waehlen =>
+      'Which choice do you want to ask about?';
+
+  @override
+  String get einfluss_nachfrage_knopf => 'Follow up';
+
+  @override
+  String get einfluss_protokoll_titel => 'Record of the night';
+
+  @override
+  String einfluss_runde(int nr) {
+    return 'Round $nr';
+  }
+
+  @override
+  String get einfluss_bot => 'App';
+
+  @override
+  String get einfluss_sterne_titel => 'Stars of the night';
+
+  @override
+  String get einfluss_tipps_titel => 'Secret tips';
+
+  @override
+  String get einfluss_punkte => 'Points';
+
+  @override
+  String get einfluss_tischbonus => 'Table bonus';
+
+  @override
+  String get einfluss_endwert => 'Final score';
+
+  @override
+  String get einfluss_tafel_titel => 'Moves in this round';
+
+  @override
+  String get einfluss_tafel_hinweis =>
+      'For your eyes only. Never read this aloud.';
+
+  @override
+  String get einfluss_tafel_leer => 'Nobody has moved yet.';
+
+  @override
+  String get einfluss_verzoegert => 'The facts come in the interim summary.';
+
+  @override
+  String get abend_start_laenge => 'Length';
+
+  @override
+  String get streifzug_titel => 'Exploration';
+
+  @override
+  String get streifzug_ansprechen => 'Talk';
+
+  @override
+  String streifzug_uhr_rest(String zeit) {
+    return '$zeit left';
+  }
+
+  @override
+  String get streifzug_abkuerzen => 'Shorten';
+
+  @override
+  String get streifzug_zur_entscheidung => 'To the decision';
+
+  @override
+  String get streifzug_los => 'Let\'s go';
+
+  @override
+  String get streifzug_zur_karte => 'Back to the map';
+
+  @override
+  String get streifzug_weiter_erkunden => 'Keep exploring';
+
+  @override
+  String get streifzug_rueckweg => 'Back to the cellar …';
+
+  @override
+  String get streifzug_unterwegs => 'On the way …';
+
+  @override
+  String get streifzug_befragungen_fertig =>
+      'All interviews for this round are done.';
+
+  @override
+  String streifzug_triff(String name, String ort) {
+    return 'Meet $name $ort';
+  }
+
+  @override
+  String get streifzug_antwort_offen => 'Answer still to come';
+
+  @override
+  String get streifzug_frei => 'Free choice';
+
+  @override
+  String get streifzug_entscheidung_wartet =>
+      'The next decision is waiting in the cellar.';
+
+  @override
+  String get streifzug_deckel_titel => 'Time for the table';
+
+  @override
+  String get streifzug_deckel_1 => 'You\'ve explored enough in this round.';
+
+  @override
+  String get streifzug_deckel_2 =>
+      'Now it\'s all about the group and the table.';
+
+  @override
+  String get streifzug_deckel_3 => 'Interviews continue.';
+
+  @override
+  String streifzug_erkunde(String ort) {
+    return 'Explore: $ort';
+  }
+
+  @override
+  String get streifzug_tisch => 'At the table';
+
+  @override
+  String get streifzug_tisch_unter => 'Conversations and cue sheets';
+
+  @override
+  String get streifzug_rundenstart => 'Start of the round';
+
+  @override
+  String get streifzug_rundenstart_unter => 'Narrator and clock';
+
+  @override
+  String get streifzug_impuls_titel => 'At the table now';
+
+  @override
+  String get streifzug_impuls_leer =>
+      'Nobody is talking to them at the table right now.';
+
+  @override
+  String get streifzug_laeuft_titel => 'Exploration under way';
+
+  @override
+  String get streifzug_laeuft_text => 'The detective is roaming the castle.';
+
+  @override
+  String streifzug_trifft_dich(String ort) {
+    return 'The detective meets you $ort.';
+  }
+
+  @override
+  String streifzug_trifft(String name, String ort) {
+    return 'Meets $name $ort.';
+  }
+
+  @override
+  String streifzug_ist(String ort) {
+    return 'Now: $ort';
+  }
+
+  @override
+  String get streifzug_im_keller => 'In the cellar';
+
+  @override
+  String get streifzug_zuschauer_titel => 'The detective\'s exploration';
+}

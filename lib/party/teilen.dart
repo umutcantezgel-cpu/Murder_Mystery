@@ -6,11 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'sitzung.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Teilkarte eines geschlossenen Falls (M8): ohne Täter und ohne Lösung, damit
 /// sie niemandem den Fall verdirbt. Akte, Urteil, Punkte und Ende; gibt es einen

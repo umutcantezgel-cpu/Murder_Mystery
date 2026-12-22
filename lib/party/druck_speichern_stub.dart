@@ -4,11 +4,12 @@ import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import 'datei_speichern.dart';
 import 'datei_teilen.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Läuft die App auf Android? Nur dort gibt es neben dem Teilen einen Download,
 /// den Speichern-Dialog des Systems (`datei_speichern.dart`). Bewusst über

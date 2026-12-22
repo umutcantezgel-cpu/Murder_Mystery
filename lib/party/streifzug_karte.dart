@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/szenen_erweiterung.dart';
+import '../l10n/sprache.dart';
 import 'abend_karte.dart';
 import 'daten.dart';
 
@@ -42,7 +43,8 @@ class StreifzugWelt {
 
   /// Die Erkundung der Akte [fall] (`content/welt/<fall>/welt.json`, Feld
   /// `erkundung`), `null` ohne sie.
-  static Future<Erkundung?> ladeErkundung(AssetBundle bundle, String fall) async {
+  static Future<Erkundung?> ladeErkundung(AssetBundle buendel, String fall) async {
+    final bundle = inhalte(buendel);
     final welt = jsonDecode(await bundle.loadString('content/welt/$fall/welt.json')) as Map<String, Object?>;
     final datei = welt['erkundung'];
     if (datei is! String) return null;

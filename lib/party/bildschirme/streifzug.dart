@@ -7,8 +7,8 @@ import 'package:mordakte_core/runden.dart' show RundenUhr;
 
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
-import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
 import '../karten_quelle.dart';
@@ -25,7 +25,7 @@ import 'karte.dart';
 import 'moment.dart';
 import 'spickzettel.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Texte des Streifzugs: die ARB der App, ohne Lokalisierung im Baum (Tests,
 /// Werkzeuge) die deutsche Fassung.

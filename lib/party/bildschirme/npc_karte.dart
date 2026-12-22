@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show EinflussFundZusatz;
 import 'moment.dart' show EinflussDarstellung;
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Fundkarte nach einer Entscheidung (F4-BAUMEISTER-09, Master 7.7 und 7.10).
 /// Was die Handlung zeigt, steht wortgleich im Kanon. Bei einer Person zeigt

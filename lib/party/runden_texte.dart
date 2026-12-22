@@ -1,9 +1,13 @@
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 
 /// Brücke für die vorhandene ui()-API. Neue Texte liegen in app_de.arb,
 /// außerhalb des eingefrorenen Kanons, nicht als Sätze in den Bildschirmen.
-final _de = LDe();
-final rundenTexte = <String, String>{
+L get _de => oberflaeche;
+Map<String, String> get rundenTexte => _rundenTexte[sprache.value] ??= _baueRundenTexte();
+final Map<String, Map<String, String>> _rundenTexte = {};
+
+Map<String, String> _baueRundenTexte() => {
   'ui.solo.spielweise': _de.party_solo_spielweise,
   'ui.solo.party': _de.party_solo_party,
   'ui.solo.solo': _de.party_solo_solo,

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../klang/klang.dart';
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../erzaehlerakte_ansicht.dart';
 import '../sitzung.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Erzählerpult beim Spiel an einem Gerät (Langer Abend M3): Sitzt ein
 /// Erzähler am Tisch ([PartySitzung.erzaehlerAmPult]), liegen die Erzähltexte

@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'bildschirme/erzaehlerpult.dart';
 import 'party_stil.dart';
@@ -11,7 +12,7 @@ import 'sitzung.dart';
 import 'stimme.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Wortgleich-Prüfung (Master 7.12): Ein Vorlesetext gilt nur, wenn er dem
 /// Baustein [kennung] entspricht. Unbekannte Kennungen sind nie wortgleich.

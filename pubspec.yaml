@@ -88,6 +88,8 @@ flutter:
     - content/erzaehlung/sendeschluss/
     - content/erzaehlung/abendfrieden/
     - content/erzaehlung/siegel/
+    - content/sprachen/
+    - content/sprachen/en/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/
     - content/kammerspiel/schlosskeller/rollen/

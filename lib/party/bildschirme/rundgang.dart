@@ -6,7 +6,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart' show SzenenUmgebung;
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../abend_karte.dart';
 import '../daten.dart';
@@ -17,7 +18,7 @@ import '../sitzung.dart';
 import 'erzaehlerpult.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Vorspiel (18:00, vor der Diashow der Einleitung) und Morgen (07:00, nach
 /// der Auflösung) im langen Abend (M7b, [PartySitzung.rundgang]): ein Rundgang

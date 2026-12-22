@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/online_bausteine.dart' show MOnlineSilhouette;
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
@@ -9,7 +10,7 @@ import '../party_stil.dart';
 import '../sitzung.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Einstimmung (Finale Schlosskeller, A-063, [PartySitzung.einstimmung]):
 /// Vorgeschichte und Vorstellung zu Beginn der Einleitung, vor Vorspiel und

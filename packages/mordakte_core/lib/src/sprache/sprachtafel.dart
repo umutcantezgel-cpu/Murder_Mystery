@@ -1,0 +1,72 @@
+/// Übersetzungen der Inhalte (`content/sprachen/`). Reines Dart, ohne Dateizugriff.
+///
+/// Der Inhalt einer Akte bleibt deutsch und ist die einzige Quelle für Kennungen, Zahlen und Regeln.
+/// Eine Tafel ordnet jedem deutschen Text seine Übersetzung zu; beim Laden werden nur die Textfelder
+/// ersetzt. Fehlt eine Zeile, etwa weil sich der deutsche Text geändert hat, bleibt dort Deutsch stehen.
+library;
+
+/// Felder, die Text für Menschen tragen (`content/sprachen/felder.json`).
+class Sprachfelder {
+  static const format = 'sprachfelder/1';
+
+  final Set<String> felder;
+
+  /// Je Ordner die Felder, die dort Kennungen sind.
+  final Map<String, Set<String>> ausnahmen;
+
+  const Sprachfelder(this.felder, this.ausnahmen);
+
+  factory Sprachfelder.ausJson(Map<String, Object?> j) {
+    if (j['format'] != format) throw FormatException('Sprachfelder: Format ${j['format']} statt $format');
+    return Sprachfelder(
+      {...(j['felder'] as List).cast<String>()},
+      {for (final e in (j['ausnahmen'] as Map).entries) e.key as String: {...(e.value as List).cast<String>()}},
+    );
+  }
+
+  /// Die Textfelder der Datei [pfad].
+  Set<String> fuer(String pfad) {
+    final gesperrt = {for (final e in ausnahmen.entries) if (pfad.startsWith(e.key)) ...e.value};
+    return gesperrt.isEmpty ? felder : felder.difference(gesperrt);
+  }
+}
+
+/// Die Übersetzungen einer Akte in eine Sprache (`content/sprachen/<sprache>/<akte>.json`).
+class Sprachtafel {
+  static const format = 'sprachtafel/1';
+
+  /// Name der Tafel mit den Texten aller Akten.
+  static const gemeinsam = 'gemeinsam';
+
+  final Map<String, String> texte;
+  const Sprachtafel(this.texte);
+
+  factory Sprachtafel.ausJson(Map<String, Object?> j) {
+    if (j['format'] != format) throw FormatException('Sprachtafel: Format ${j['format']} statt $format');
+    return Sprachtafel((j['texte'] as Map).cast<String, String>());
+  }
+
+  /// Diese Tafel, ergänzt um die Zeilen von [rest], die ihr fehlen.
+  Sprachtafel mit(Sprachtafel rest) => Sprachtafel({...rest.texte, ...texte});
+
+  /// Kopie von [json], in der die Texte der Felder [felder] übersetzt sind.
+  Object? uebersetze(Object? json, Set<String> felder) => _wert(json, '', felder);
+
+  Object? _wert(Object? wert, String feld, Set<String> felder) => switch (wert) {
+        final String s => felder.contains(feld) ? texte[s] ?? s : s,
+        final Map<Object?, Object?> m => <String, Object?>{for (final e in m.entries) e.key as String: _wert(e.value, e.key as String, felder)},
+        final List<Object?> l => <Object?>[for (final w in l) _wert(w, feld, felder)],
+        _ => wert,
+      };
+
+  static final RegExp _akte = RegExp(r'^content/(?:party/zusatz|party|welt|erzaehlung)/([a-z0-9_]+)/|^content/karten/([a-z0-9_]+)\.json$');
+
+  /// Die Akte, zu der die Inhaltsdatei [pfad] gehört; [gemeinsam] für Texte aller Akten,
+  /// `null` für Dateien ohne übersetzbaren Text.
+  static String? akteVon(String pfad) {
+    if (pfad == 'content/party/akten.json' || pfad.startsWith('content/party/basis-ui/')) return gemeinsam;
+    final m = _akte.firstMatch(pfad);
+    final id = m?.group(1) ?? m?.group(2);
+    return id == 'mordakte' ? gemeinsam : id;
+  }
+}

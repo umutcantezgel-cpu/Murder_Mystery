@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/party_druck.dart';
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'datei_knopf.dart';
 import 'erzaehlerakte_druck.dart';
 import 'party_stil.dart';
 import 'sitzung.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Druckfassung in der App (F5-BAUMEISTER-04, Master 7.6/7.14, M5): Jede Datei
 /// entsteht erst beim Tipp auf ihren Knopf und geht dann an das Teilen des

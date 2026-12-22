@@ -9,6 +9,7 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
+import '../l10n/sprache.dart';
 import 'daten.dart';
 import 'karten_quelle.dart';
 
@@ -87,7 +88,8 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   }
 
   /// Welt-Ebenen und Szenarien je Ebene der Akte aus den Assets.
-  static Future<(WeltEbenen, Map<String, ScenarioDef>)> ladeWelt(AssetBundle bundle, PartyDaten daten) async {
+  static Future<(WeltEbenen, Map<String, ScenarioDef>)> ladeWelt(AssetBundle buendel, PartyDaten daten) async {
+    final bundle = inhalte(buendel);
     final fall = daten.fall;
     final weltJson = jsonDecode(await bundle.loadString('content/welt/$fall/welt.json')) as Map<String, Object?>;
     final datei = weltJson['langfassung'];

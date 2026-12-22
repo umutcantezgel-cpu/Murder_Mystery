@@ -2,12 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'druck_speichern.dart';
 import 'party_stil.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Eine fertige Datei zum Anbieten.
 typedef FertigeDatei = ({String name, Uint8List bytes});

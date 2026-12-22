@@ -6,8 +6,8 @@ import 'package:mordakte_core/mordakte_core.dart' show Befragungsplan, PartyPhas
 import 'package:mordakte_core/runden.dart' show AbendRaum, PartyRaumFehler, RundenZugPhase, Sitz, UhrAktion, istSuche;
 import 'package:mordakte_netz/mordakte_netz.dart' show RelayHost, RelayParameter;
 
-import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/erzaehler_begleitung.dart';
 import '../../party/sitzung.dart';
@@ -17,7 +17,7 @@ import 'gastgeber_lobby.dart' show OnlineCodeTafel;
 import 'online_teile.dart' show OnlineWarteNotiz;
 
 /// Namen im Raum stehen deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Der Raum des Erzähler-Begleiters (Langer Abend M3b): zwei Plätze, das
 /// Reihum-Gerät ([tisch], es hält den Abend) und der Erzähler am eigenen Handy.

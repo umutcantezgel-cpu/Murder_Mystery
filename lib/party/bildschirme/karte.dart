@@ -7,7 +7,8 @@ import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
 import '../../karten/widgets/karten_ansicht.dart';
 import '../../karten/widgets/karten_hand.dart';
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../karte_session.dart';
@@ -23,7 +24,7 @@ import 'npc_karte.dart';
 import 'solo_gespraeche.dart';
 import 'zug_tafel.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Die Entscheidungen des Detektivs auf der Karte (F4-ORCH-01, Master 7.7):
 /// Frage oben, die Ziele der laufenden Entscheidung leuchten auf der Karte.

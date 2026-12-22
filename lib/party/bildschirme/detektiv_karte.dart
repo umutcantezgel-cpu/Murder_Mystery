@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../klang/klang.dart';
-import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../stil/stil.dart';
 import '../sitzung.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Die Karte des Detektivs (M6): dein Auftrag, deine Regeln, was deine Klasse
 /// auf der Karte tut und wie Befragungen laufen. Jeder Abschnitt ist eine

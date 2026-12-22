@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../party/datei_knopf.dart';
@@ -81,7 +82,7 @@ class _SteckbriefSeiteState extends State<SteckbriefSeite> {
     try {
       Future<Uint8List> schrift(String name) async => (await rootBundle.load('assets/fonts/$name')).buffer.asUint8List();
       final daten = await PartyDaten.laden(rootBundle, fall: widget.akteId);
-      final roh = jsonDecode(await rootBundle.loadString('content/party/${widget.akteId}/steckbriefe.json')) as Map<String, Object?>;
+      final roh = jsonDecode(await inhalte(rootBundle).loadString('content/party/${widget.akteId}/steckbriefe.json')) as Map<String, Object?>;
       final stil = DruckStil(
         regular: await schrift('Inter-Regular.ttf'),
         fett: await schrift('Inter-Bold.ttf'),

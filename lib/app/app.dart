@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../abend/abend_halter.dart';
 import '../abend/online/online_halter.dart';
 import '../meta/meta_store.dart';
@@ -50,7 +51,7 @@ class _MordakteAppState extends State<MordakteApp> {
         theme: _theme,
         darkTheme: _theme,
         themeMode: ThemeMode.dark,
-        locale: const Locale('de'),
+        locale: Locale(sprache.value),
         supportedLocales: L.supportedLocales,
         localizationsDelegates: const [
           L.delegate,

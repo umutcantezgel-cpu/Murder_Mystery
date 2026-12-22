@@ -2,7 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
@@ -10,7 +11,7 @@ import '../party_stil.dart';
 import '../rueckblende_ansicht.dart';
 import '../sitzung.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Finale mit Rückblende (Master 7.6, Schritt 7): oben der Zeitraffer der Tat,
 /// darunter Finaltext und Rückblende aus dem Erzähler. Die Schlagzeile ist das

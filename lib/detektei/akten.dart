@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../karten/katalog_laden.dart' show KartenFigur, kartenFigurenAus;
+import '../l10n/sprache.dart';
 
 export '../karten/katalog_laden.dart' show KartenFigur;
 
@@ -67,7 +68,7 @@ abstract final class AktenKatalog {
 
   /// Alle Akten in Spielreihenfolge. Das Standardbündel (`rootBundle`) hält
   /// gelesene Dateien selbst im Zwischenspeicher.
-  static Future<List<AkteInfo>> laden([AssetBundle? bundle]) => _lesen(bundle ?? rootBundle);
+  static Future<List<AkteInfo>> laden([AssetBundle? bundle]) => _lesen(inhalte(bundle ?? rootBundle));
 
   static Future<List<AkteInfo>> _lesen(AssetBundle bundle) async {
     final json = jsonDecode(await bundle.loadString(pfad)) as Map<String, dynamic>;
@@ -141,7 +142,7 @@ class AkteAuszug {
   /// Liest `content/party/<id>/setting.json` und `figuren.json`. Fehlt eine
   /// Datei oder ist sie nicht lesbar, bleibt ihr Teil leer.
   static Future<AkteAuszug> laden(String id, [AssetBundle? bundle]) async {
-    final b = bundle ?? rootBundle;
+    final b = inhalte(bundle ?? rootBundle);
     AkteLage? lage;
     try {
       final s = jsonDecode(await b.loadString('content/party/$id/setting.json')) as Map<String, dynamic>;
