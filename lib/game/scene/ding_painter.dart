@@ -8,6 +8,9 @@ import 'iso_pen.dart';
 import 'palette.dart';
 import 'palme.dart';
 
+part 'ding_garten.dart';
+part 'ding_grabung.dart';
+
 /// Dinge, die so aussehen, wie sie heißen: Telefonzelle, Jukebox,
 /// Schrankkoffer, Studiokamera. Welche Gestalt ein Möbel hat, liest
 /// `gestaltNach` aus seinem Namen; hier wird sie gezeichnet.
@@ -29,7 +32,8 @@ class DingPainter {
   static const _weissBlech = Color(0xFFDADCD8);
 
   /// Zeichnet [p], wenn seine Gestalt hier bekannt ist; sonst `false`.
-  bool paint(IsoPen pen, PropDef p, Color? farbe) {
+  /// [rueck]: Sitzmöbel von hinten.
+  bool paint(IsoPen pen, PropDef p, Color? farbe, {bool rueck = false}) {
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.gestalt.hashCode) & 0x7fffffff);
     switch (p.gestalt) {
       case 'telefonzelle':
@@ -173,7 +177,7 @@ class DingPainter {
       case 'wasserkanister':
         _kanister(pen);
       default:
-        return false;
+        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng);
     }
     return true;
   }

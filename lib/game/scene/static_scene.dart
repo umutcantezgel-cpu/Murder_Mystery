@@ -286,7 +286,7 @@ class StaticScene {
         x: p.x,
         y: p.y,
         depth: p.x + p.y + 1.0,
-        bounds: Iso.tileBounds(p.x, p.y, hgt + extra, p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 18 : 8)),
+        bounds: Iso.tileBounds(p.x, p.y, hgt + extra, p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
         height: hgt,
         tall: spec.tall,
         prop: p,

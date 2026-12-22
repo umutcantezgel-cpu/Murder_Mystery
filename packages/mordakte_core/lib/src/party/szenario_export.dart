@@ -145,7 +145,7 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
 
   Map<String, Object?> ding(PropDef p) {
     final art = typ(p);
-    return {'type': art, 'x': p.x, 'y': p.y, 'gestalt': ?(art.startsWith('party_') ? null : gestalt(art, p.x, p.y))};
+    return {'type': art, 'x': p.x, 'y': p.y, 'gestalt': ?gestalt(art, p.x, p.y)};
   }
 
   // Flaches Dekor, das der Raumplan begehbar lässt: Läufer und Pfützen. Viele

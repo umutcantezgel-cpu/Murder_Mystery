@@ -143,8 +143,8 @@ class PropPainter {
     final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east)..maserung = _holz.contains(p.type);
     final custom = parseHex(p.color);
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
+    if (p.gestalt != null && _gestalt(pen, p, custom, rng, rueck: rueck)) return;
     if (p.type.startsWith('party_') && _party.paint(pen, p, reihe: reihe)) return;
-    if (p.gestalt != null && _gestalt(pen, p, custom, rng)) return;
     switch (p.type) {
       case 'table':
         _table(pen, custom, rng);
@@ -230,7 +230,7 @@ class PropPainter {
   }
 
   /// Zeichnet [p] so, wie es heißt; `false`, wenn die Art genügt.
-  bool _gestalt(IsoPen pen, PropDef p, Color? custom, Rng rng) {
+  bool _gestalt(IsoPen pen, PropDef p, Color? custom, Rng rng, {bool rueck = false}) {
     final g = p.gestalt!;
     if (g.startsWith('party_')) return _party.paint(pen, PropDef(type: g, x: p.x, y: p.y));
     switch (g) {
@@ -243,7 +243,7 @@ class PropPainter {
         _dinge.rekorder(pen);
       default:
         pen.maserung = !_blech.contains(g);
-        return _dinge.paint(pen, p, custom);
+        return _dinge.paint(pen, p, custom, rueck: rueck);
     }
     return true;
   }
@@ -252,7 +252,10 @@ class PropPainter {
   static const _blech = {
     'telefonzelle', 'sonnenliege', 'muellcontainer', 'aktenschrank', 'tresor', 'waschmaschine', 'trockner', 'buegeltisch', //
     'dinertheke', 'ofen', 'schrankkoffer', 'ueberseekoffer', 'tiefkuehltruhe', 'sicherungskasten', 'getraenkekisten', 'kamera', //
-    'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'generator', 'wasserkanister', 'feldbett',
+    'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'generator', 'wasserkanister', 'feldbett', //
+    'bienenkasten', 'stuhlstapel', 'plane', 'briefkaesten', 'briefkasten_gelb', 'regentonne', 'dusche', 'lehmofen', 'kuchentisch', //
+    'steinkasten', 'steinwaechter', 'steintuer', 'bildwand', 'schubkarre', 'schuttwagen', 'schlaflager', 'zeitungen', 'tuchkasten', //
+    'frisierstuhl', 'rasenmaeher',
   };
 
   // --- Möbel ---------------------------------------------------------------
