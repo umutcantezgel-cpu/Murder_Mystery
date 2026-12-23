@@ -50,6 +50,21 @@ void main() {
     expect(a.datei('ravensmoor', 'intro.start', 'Rain.'), 'assets/klang/stimme/en/ravensmoor/intro-start.ogg');
   });
 
+  test('Was noch nicht geladen ist, gilt nicht als Aufnahme', () {
+    final da = <String>{};
+    final a = Aufnahmen.instanz
+      ..verzeichnis = {'kapitel': {'intro.start': Aufnahmen.pruefsumme('Regen.')}}
+      ..da = da.contains;
+    addTearDown(() => a
+      ..verzeichnis = const {}
+      ..da = null);
+    expect(a.datei('kapitel', 'intro.start', 'Regen.'), isNull);
+    expect(a.vorhanden('kapitel', 'intro.start'), isNull);
+    da.add('assets/klang/stimme/kapitel/intro-start.ogg');
+    expect(a.datei('kapitel', 'intro.start', 'Regen.'), da.single);
+    expect(a.vorhanden('kapitel', 'intro.start'), da.single);
+  });
+
   test('Mehrere Felder sprechen nacheinander, keines fällt dem anderen ins Wort', () async {
     final geraet = _Geraet();
     final eins = Erzaehlerstimme(geraet), zwei = Erzaehlerstimme(geraet), drei = Erzaehlerstimme(geraet);
