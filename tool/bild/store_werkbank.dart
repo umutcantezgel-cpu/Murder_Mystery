@@ -166,12 +166,12 @@ class Werkbank {
   Future<Duration> verhoer(String id) async {
     final k = await kapitel(id);
     final v = k.kapitel.verhoere.first;
-    await fenster(k, (_) => VerhoerFenster(stand: k.stand(), verhoer: v, sprecher: k.sprecher(v.person), onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {}));
+    await fenster(k, (_) => VerhoerFenster(stand: k.stand(), leute: k.sprecher, onBeleg: (_, _) {}, verhoer: v, sprecher: k.sprecher(v.person), onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {}));
     final b = v.runden.first.behauptungen;
     return Kapitelstimme.lesezeit(b.firstWhere((x) => x.bricht.isNotEmpty).text);
   }
 
-  Finder get gelogen => find.byType(WahlZeile).at(1);
+  Finder get gelogen => find.byKey(const ValueKey('satz-1'));
 
   /// Der Augenblick, in dem ein Beweisstück den Satz widerlegt; beginnt, wenn das Ergebnis auf `true` steht.
   Future<ValueNotifier<bool>> widerlegt(String id) async {

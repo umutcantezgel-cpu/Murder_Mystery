@@ -195,9 +195,23 @@ void main() {
       for (final id in kapitel.keys) {
         final v = kapitel[id]!.kapitel.verhoere.firstOrNull;
         if (v == null) continue;
-        await bild('verhoer_$id', vor(id, (_) => VerhoerFenster(stand: stand(id, ganz: false), verhoer: v, sprecher: sprecher(id, v.person)!, onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {})), vorher: () async {
+        await bild('verhoer_$id', vor(id, (_) => VerhoerFenster(stand: stand(id), leute: (w) => sprecher(id, w), onBeleg: (_, _) {}, verhoer: v, sprecher: sprecher(id, v.person)!, onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {})), vorher: () async {
           final b = v.runden.first.behauptungen, i = b.indexWhere((x) => x.bricht.isNotEmpty);
-          await t.tap(find.byType(WahlZeile).at(i), warnIfMissed: false);
+          final erste = find.byKey(ValueKey('karte-${stand(id).notizbuch.reversed.elementAt(1).id}'));
+          final zug = await t.startGesture(t.getTopLeft(erste) + const Offset(40, 30));
+          final ziel = t.getCenter(find.byKey(ValueKey('satz-$i')));
+          for (var n = 0; n < 12; n++) {
+            await zug.moveTo(Offset.lerp(t.getTopLeft(erste) + const Offset(40, 30), ziel, n / 11)!);
+            await t.pump(const Duration(milliseconds: 30));
+          }
+          await t.pump(const Duration(milliseconds: 200));
+          await bildJetzt('verhoer_zug_$id');
+          await zug.moveTo(const Offset(10, 300));
+          await zug.up();
+          for (var n = 0; n < 12; n++) {
+            await t.pump(const Duration(milliseconds: 30));
+          }
+          await t.tap(find.byKey(ValueKey('satz-$i')), warnIfMissed: false);
           final dauer = Kapitelstimme.lesezeit(b[i].text) * 0.55;
           for (var ms = 0; ms < dauer.inMilliseconds; ms += 40) {
             await t.pump(const Duration(milliseconds: 40));

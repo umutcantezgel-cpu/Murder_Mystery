@@ -12727,6 +12727,12 @@ abstract class L {
   /// **'Überspringen'**
   String get ermittlung_rueck_ueberspringen;
 
+  /// No description provided for @ermittlung_verhoer_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.'**
+  String get ermittlung_verhoer_hand;
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:

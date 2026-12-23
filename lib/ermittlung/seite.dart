@@ -864,7 +864,36 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       return (0.15 + 0.5 * st.runde / v.runden.length + 0.4 * (1 - st.geduld / v.geduld)).clamp(0, 1);
     }
 
-    void fenster() => _oeffne(
+    late final VoidCallback fenster;
+    String satz(int i) => v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text;
+    void belege(int i, String f) {
+      final gesagt = satz(i);
+      final e = _stand.widersprich(v, i, f);
+      void dann() {
+        if (!e.fertig) setState(() => _druck = druck());
+        if (e.fertig) _person(v.person);
+        _zeige(
+          e.ertrag,
+          danach: () {
+            if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
+          },
+        );
+      }
+
+      if (!e.gebrochen) {
+        e.abbruch ? Kapitelton.abbruch() : Kapitelton.daneben();
+        return dann();
+      }
+      Kapitelton.treffer();
+      _oeffne(
+        klang: Kapitelszene.verhoer,
+        druck: _druck,
+        tut: 'verhoer:${v.id}',
+        () => WiderlegtMoment(key: ValueKey('widerlegt-$i'), satz: gesagt, beleg: _stand.fakt(f)!, sprecher: _sprecher(v.person)!, onFertig: dann),
+      );
+    }
+
+    fenster = () => _oeffne(
       klang: Kapitelszene.verhoer,
       druck: druck(),
       tut: 'verhoer:${v.id}',
@@ -873,37 +902,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         stand: _stand,
         verhoer: v,
         sprecher: _sprecher(v.person)!,
+        leute: _sprecher,
         stimme: _stimme,
         onZu: () => _person(v.person),
         onNachhaken: (i) => _zeige(_stand.nachhaken(v, i)),
-        onWidersprechen: (i) {
-          final satz = v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text;
-          _waehleFakt(satz, (f) {
-            final e = _stand.widersprich(v, i, f);
-            void dann() {
-              if (!e.fertig) setState(() => _druck = druck());
-              if (e.fertig) _person(v.person);
-              _zeige(
-                e.ertrag,
-                danach: () {
-                  if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
-                },
-              );
-            }
-
-            if (!e.gebrochen) {
-              e.abbruch ? Kapitelton.abbruch() : Kapitelton.daneben();
-              return dann();
-            }
-            Kapitelton.treffer();
-            _oeffne(
-              klang: Kapitelszene.verhoer,
-              druck: _druck,
-              tut: 'verhoer:${v.id}',
-              () => WiderlegtMoment(key: ValueKey('widerlegt-$i'), satz: satz, beleg: _stand.fakt(f)!, sprecher: _sprecher(v.person)!, onFertig: dann),
-            );
-          }, wer: v.person, stimmung: verhoerStimmung(_stand, v));
-        },
+        onWidersprechen: (i) => _waehleFakt(satz(i), (f) => belege(i, f), wer: v.person, stimmung: verhoerStimmung(_stand, v)),
+        onBeleg: belege,
       ),
     );
     _auftakt(v, fenster);
