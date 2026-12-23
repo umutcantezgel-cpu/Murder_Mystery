@@ -7970,6 +7970,121 @@ class LDe extends L {
   String get bewertung_weg => 'Mordakte im Play Store bewerten';
 
   @override
+  String get gericht_titel => 'Vor Gericht';
+
+  @override
+  String gericht_punkt(int n, int von) {
+    return '$n. Satz von $von';
+  }
+
+  @override
+  String get gericht_schnitt => 'Hier wurde abgeschnitten.';
+
+  @override
+  String get gericht_aufgabe =>
+      'Welcher Beweis bringt die andere Hälfte zurück?';
+
+  @override
+  String get gericht_vorlegen => 'Vorlegen';
+
+  @override
+  String get gericht_weitergeht => 'Das Gericht geht zum nächsten Punkt über.';
+
+  @override
+  String get gericht_traut_ding => 'Glaubt, was man anfassen kann.';
+
+  @override
+  String get gericht_traut_aussage => 'Glaubt, was Menschen sagen.';
+
+  @override
+  String get gericht_traut_schrift => 'Glaubt, was geschrieben steht.';
+
+  @override
+  String get gericht_traut_gedanke => 'Glaubt, was zusammenpasst.';
+
+  @override
+  String gericht_gewonnen(String name) {
+    return '$name sieht dich an.';
+  }
+
+  @override
+  String gericht_verloren(String name) {
+    return '$name sieht wieder weg.';
+  }
+
+  @override
+  String gericht_zeugen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Du darfst noch $n Zeugen aufrufen.',
+      one: 'Einen Zeugen darfst du noch aufrufen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gericht_frage => 'Du hast eine Frage.';
+
+  @override
+  String gericht_saetze(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Noch $n Sätze.',
+      one: 'Noch ein Satz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gericht_stuehle(int n) {
+    return '$n von 12 Stühlen';
+  }
+
+  @override
+  String gericht_beste(int n) {
+    return 'Bisher am weitesten: $n von 12.';
+  }
+
+  @override
+  String gericht_stuhl(String name, String stand) {
+    String _temp0 = intl.Intl.selectLogic(stand, {
+      'ja': 'überzeugt',
+      'other': 'noch nicht überzeugt',
+    });
+    return '$name, $_temp0';
+  }
+
+  @override
+  String get gericht_nochmal => 'Noch einmal verhandeln';
+
+  @override
+  String get gericht_zurueck => 'Zurück zur Geschichte';
+
+  @override
+  String get gericht_vorladung => 'Vorladung';
+
+  @override
+  String get gericht_vorladung_text =>
+      'Der Fall ist gelöst. Jetzt müssen zwölf Leute den ganzen Satz hören.';
+
+  @override
+  String get gericht_betreten => 'Den Saal betreten';
+
+  @override
+  String get gericht_weiter => 'Weiter verhandeln';
+
+  @override
+  String get gericht_zu => 'Hier ist noch nichts zu verhandeln.';
+
+  @override
+  String get abzeichen_gericht => 'Zwölf Stühle';
+
+  @override
+  String get abzeichen_gericht_text => 'Überzeuge vor Gericht alle zwölf.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }

@@ -1,0 +1,412 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../ermittlung/bausteine.dart' show faktZeichen;
+import '../l10n/lookup.dart';
+import '../stil/stil.dart';
+import '../ui/widgets/portrait.dart';
+import 'schattenriss.dart';
+import 'verhandlung.dart';
+
+/// Der Umriss einer Person, wie ihn eine Schere sieht: aus Hut, Haar und Statur, mit einer eigenen Nase.
+Profil umriss(LookDef look, int samen) {
+  final w = math.Random(samen);
+  double um(double weite) => (w.nextDouble() * 2 - 1) * weite;
+  final frau = look.gender == 'w' || look.outfit == 'dress';
+  final haar = switch (w.nextInt(3)) {
+    0 => const Papierstueck([Offset(24, 24), Offset(44, 12), Offset(65, 18), Offset(67, 29), Offset(50, 26), Offset(36, 36), Offset(28, 58), Offset(19, 46)]),
+    1 => const Papierstueck([Offset(22, 44), Offset(20, 28), Offset(38, 14), Offset(60, 16), Offset(68, 27), Offset(54, 23), Offset(38, 30), Offset(30, 56)]),
+    _ => const Papierstueck([Offset(26, 30), Offset(17, 36), Offset(15, 50), Offset(21, 63), Offset(31, 66), Offset(34, 48)]),
+  };
+  final hut = switch (look.hat) {
+    'top' => const [Papierstueck([Offset(27, 32), Offset(26, -6), Offset(66, -8), Offset(67, 29), Offset(82, 32), Offset(82, 36), Offset(12, 40), Offset(12, 35)], eckig: true)],
+    'bowler' => const [Papierstueck([Offset(26, 34), Offset(27, 14), Offset(45, 5), Offset(64, 12), Offset(68, 30), Offset(84, 34), Offset(83, 38), Offset(46, 37), Offset(12, 42), Offset(12, 37)])],
+    'cap' => const [Papierstueck([Offset(20, 34), Offset(22, 19), Offset(44, 11), Offset(66, 17), Offset(71, 29), Offset(86, 33), Offset(87, 36.5), Offset(68, 36), Offset(46, 36), Offset(22, 41)])],
+    'fedora' => const [Papierstueck([Offset(24, 33), Offset(27, 13), Offset(42, 8), Offset(60, 11), Offset(68, 29), Offset(90, 34), Offset(90, 38), Offset(66, 37), Offset(26, 39), Offset(7, 42), Offset(6, 38)])],
+    'bun' => const [Papierstueck([Offset(24, 24), Offset(44, 12), Offset(66, 20), Offset(66, 30), Offset(48, 28), Offset(34, 44), Offset(22, 48)]), Papierstueck([Offset(8, 34), Offset(16, 24), Offset(26, 32), Offset(24, 46), Offset(12, 48)])],
+    'cloche' => const [Papierstueck([Offset(20, 58), Offset(17, 34), Offset(34, 12), Offset(58, 13), Offset(72, 30), Offset(75, 41), Offset(56, 42), Offset(36, 52)])],
+    'beret' => const [Papierstueck([Offset(22, 32), Offset(14, 20), Offset(36, 8), Offset(62, 12), Offset(70, 27), Offset(48, 28)])],
+    'kopftuch' => const [Papierstueck([Offset(66, 25), Offset(46, 11), Offset(24, 18), Offset(16, 42), Offset(20, 74), Offset(34, 92), Offset(56, 88), Offset(46, 74), Offset(42, 48), Offset(54, 32)])],
+    _ => [haar],
+  };
+  final bart = !frau && w.nextInt(5) < 2;
+  return Profil(
+    nase: 7.5 + um(3),
+    naseTief: um(2.4),
+    stirn: um(2),
+    kinn: um(2) + (frau ? -1 : 1),
+    fuelle: switch (look.build) { 'broad' => 6, 'small' => 1, 'slim' => -1, _ => 2 } + um(1.5),
+    schmal: switch (look.build) { 'tall' => 3, 'slim' => 4, _ => 0 } + um(1),
+    zusatz: [
+      ...hut,
+      if (bart) const Papierstueck([Offset(48, 60), Offset(68, 61), Offset(76, 64), Offset(78, 74), Offset(72, 86), Offset(60, 88), Offset(48, 76)]),
+      if (!bart && !frau) const Papierstueck([Offset(34, 82), Offset(63, 83), Offset(66, 92), Offset(34, 95)], eckig: true),
+    ],
+  );
+}
+
+String traut(L l, Stuhl s) => switch (s.traut.name) { 'ding' => l.gericht_traut_ding, 'aussage' => l.gericht_traut_aussage, 'schrift' => l.gericht_traut_schrift, _ => l.gericht_traut_gedanke };
+
+/// Die zwölf Geschworenen: erst schwarze Umrisse, und wer überzeugt ist, bekommt ein Gesicht.
+class Geschworenenbank extends StatelessWidget {
+  const Geschworenenbank({super.key, required this.stuehle, required this.gewonnen, this.gewaehlt, required this.breite, required this.spalten, this.onTap});
+  final List<Stuhl> stuehle;
+  final List<String> gewonnen;
+  final String? gewaehlt;
+  final double breite;
+  final int spalten;
+  final ValueChanged<Stuhl>? onTap;
+
+  static const luecke = 6.0;
+  static double karte(double breite, int spalten) => (breite - (spalten - 1) * luecke) / spalten;
+  static double hoehe(double breite, int spalten) => (12 / spalten).ceil() * (karte(breite, spalten) * 1.32 + luecke + 6);
+
+  @override
+  Widget build(BuildContext context) {
+    final b = karte(breite, spalten);
+    // Abwechselnd sitzen, damit nicht alle derselben Art nebeneinander stehen.
+    final reihe = [for (var i = 0; i < 12; i++) stuehle[(i % 4) * 3 + i ~/ 4]];
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var z = 0; z < 12 ~/ spalten; z++)
+          DecoratedBox(
+            // Die Brüstung, hinter der sie sitzen.
+            decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0x00000000), Color(0xFF3A2417), Color(0xFF23150D)], stops: [0, 0.8, 0.8, 1])),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: luecke + 6),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 0; i < spalten; i++) ...[
+                    if (i > 0) const SizedBox(width: luecke),
+                    _Karte(reihe[z * spalten + i], samen: z * spalten + i, breite: b, an: gewonnen.contains(reihe[z * spalten + i].id), gewaehlt: gewaehlt == reihe[z * spalten + i].id, onTap: onTap),
+                  ],
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _Karte extends StatelessWidget {
+  const _Karte(this.s, {required this.samen, required this.breite, required this.an, required this.gewaehlt, this.onTap});
+  final Stuhl s;
+  final int samen;
+  final double breite;
+  final bool an, gewaehlt;
+  final ValueChanged<Stuhl>? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final f = MFarben.von(context);
+    final hoch = breite * 1.32;
+    return Semantics(
+      button: true,
+      label: '${l.gericht_stuhl(s.name, an ? 'ja' : 'nein')}. ${s.text} ${traut(l, s)}',
+      excludeSemantics: true,
+      onTap: onTap == null ? null : () => onTap!(s),
+      child: GestureDetector(
+        key: ValueKey('stuhl-${s.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap == null ? null : () => onTap!(s),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: an ? 1 : 0),
+          duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 720),
+          curve: Curves.easeInOutCubic,
+          builder: (context, t, _) {
+            final vorn = t >= 0.5;
+            return Transform(
+              alignment: Alignment.center,
+              transform: Matrix4.identity()
+                ..setEntry(3, 2, 0.004)
+                ..rotateY(math.pi * (vorn ? t - 1 : t)),
+              child: SizedBox(
+                width: breite,
+                height: hoch,
+                child: DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(breite * 0.03),
+                    border: gewaehlt ? Border.all(color: f.signal, width: 2.5) : (vorn ? Border.all(color: const Color(0xFFFFD98A), width: 1.5) : null),
+                  ),
+                  child: vorn ? _gesicht(hoch) : _riss(),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _gesicht(double hoch) => ClipRRect(
+        borderRadius: BorderRadius.circular(breite * 0.03),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(gradient: RadialGradient(center: Alignment(0, -0.3), radius: 1, colors: [Color(0xFFFFE7B0), Color(0xFFB4793A)])),
+          child: OverflowBox(
+            minWidth: 0,
+            minHeight: 0,
+            maxWidth: breite * 1.24,
+            maxHeight: breite * 1.24,
+            alignment: Alignment.bottomCenter,
+            child: RepaintBoundary(child: Portrait(look: s.look, size: breite * 1.24, background: false)),
+          ),
+        ),
+      );
+
+  Widget _riss() => Stack(
+        fit: StackFit.expand,
+        children: [
+          RepaintBoundary(child: CustomPaint(painter: SchattenrissMaler(umriss(s.look, samen * 37 + 11), samen: samen + 3))),
+          // Woran man ihn packt.
+          Positioned(
+            right: 2,
+            bottom: 2,
+            child: DecoratedBox(
+              decoration: const BoxDecoration(color: Color(0xFF16131A), shape: BoxShape.circle),
+              child: Padding(padding: EdgeInsets.all(breite * 0.05), child: Icon(faktZeichen(s.traut), size: breite * 0.2, color: const Color(0xFFF6EFDF))),
+            ),
+          ),
+        ],
+      );
+}
+
+/// Der halbe Satz der Anklage auf einem sauber beschnittenen Blatt. Ist er ergänzt, liegt die andere Hälfte
+/// genau an der Schnittkante, mit der kleinen Scharte der Schere.
+class Schnittblatt extends StatelessWidget {
+  const Schnittblatt({super.key, required this.satz, this.rest, this.wartet = false, this.getroffen = false, required this.breit});
+  final String satz;
+  final String? rest;
+
+  /// Eine Karte ist in der Hand, [getroffen]: Sie schwebt darüber.
+  final bool wartet, getroffen;
+  final bool breit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final f = MFarben.von(context);
+    final gross = breit ? 25.0 : (satz.length > 80 ? 18.5 : 20.0);
+    final maschine = TextStyle(fontFamily: MSchriftFamilie.maschine, fontWeight: FontWeight.w600, fontSize: gross, height: 1.26, color: const Color(0xFF211B17));
+    final rand = EdgeInsets.fromLTRB(breit ? 30 : 20, breit ? 22 : 16, breit ? 30 : 20, 18);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CustomPaint(
+          painter: _Blatthaelfte(oben: true, rand: getroffen ? f.signal : null),
+          child: Padding(padding: rand, child: Text(satz, style: maschine)),
+        ),
+        AnimatedSwitcher(
+          duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 620),
+          switchInCurve: Curves.easeOutCubic,
+          transitionBuilder: (kind, an) => FadeTransition(opacity: an, child: SlideTransition(position: Tween(begin: const Offset(0.05, 0.6), end: Offset.zero).animate(an), child: kind)),
+          layoutBuilder: (jetzt, _) => jetzt ?? const SizedBox.shrink(),
+          child: rest == null
+              ? SizedBox(
+                  key: const ValueKey('leer'),
+                  height: breit ? 62 : 50,
+                  width: double.infinity,
+                  child: CustomPaint(
+                    painter: _Fehlt(hell: wartet, an: getroffen ? f.signal : null),
+                    child: Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.content_cut_rounded, size: 18, color: wartet ? f.papier : f.papierLeise),
+                          const SizedBox(width: 10),
+                          Flexible(child: Text(l.gericht_schnitt, style: MSchrift.von(context).leise.copyWith(fontSize: breit ? 18 : 16, color: wartet ? f.papier : null))),
+                        ],
+                      ),
+                    ),
+                  ),
+                )
+              : CustomPaint(
+                  key: ValueKey(rest),
+                  painter: const _Blatthaelfte(oben: false),
+                  child: Padding(padding: rand.copyWith(top: 6, bottom: breit ? 20 : 14), child: Semantics(liveRegion: true, child: Text(rest!, style: maschine.copyWith(color: const Color(0xFF9B1C28))))),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Fast gerade geschnitten, mit einem kleinen Hopser an immer derselben Stelle.
+List<Offset> _kante(double w) => [const Offset(0, -2), Offset(w * 0.62, -5), Offset(w * 0.627, -9), Offset(w * 0.636, -5.2), Offset(w, -7)];
+
+class _Blatthaelfte extends CustomPainter {
+  const _Blatthaelfte({required this.oben, this.rand});
+  final bool oben;
+  final Color? rand;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final kante = [for (final p in _kante(w)) oben ? p.translate(0, h) : p];
+    final blatt = Path()..addPolygon(oben ? [Offset.zero, Offset(w, 0), ...kante.reversed] : [...kante, Offset(w, h), Offset(0, h)], true);
+    canvas.drawShadow(blatt, Colors.black, oben ? 9 : 5, false);
+    if (rand case final r?) canvas.drawPath(blatt, Paint()..color = r..style = PaintingStyle.stroke..strokeWidth = 6);
+    canvas.drawPath(blatt, Paint()..color = oben ? const Color(0xFFF3ECDD) : const Color(0xFFFBF6E9));
+    if (!oben) {
+      canvas.drawPath(Path()..addPolygon(kante, false), Paint()..color = const Color(0xFFD9A63A)..style = PaintingStyle.stroke..strokeWidth = 2);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Blatthaelfte alt) => alt.oben != oben || alt.rand != rand;
+}
+
+class _Fehlt extends CustomPainter {
+  const _Fehlt({required this.hell, this.an});
+  final bool hell;
+  final Color? an;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (an case final a?) canvas.drawRect((Offset.zero & size).deflate(2), Paint()..color = a.withValues(alpha: 0.25));
+    final strich = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..color = an ?? const Color(0xFFF1E9D6).withValues(alpha: hell ? 0.9 : 0.45);
+    for (final m in (Path()..moveTo(1, 4)..lineTo(1, size.height - 1)..lineTo(size.width - 1, size.height - 1)..lineTo(size.width - 1, 0)).computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 12) {
+        canvas.drawPath(m.extractPath(d, d + 7), strich);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Fehlt alt) => alt.hell != hell || alt.an != an;
+}
+
+/// Der Saal: dunkle Täfelung, kaltes Licht aus hohen Fenstern.
+class Gerichtssaal extends CustomPainter {
+  const Gerichtssaal();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height, r = Offset.zero & size;
+    canvas.drawRect(r, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF2B1E17), Color(0xFF1A110D), Color(0xFF0E0908)]).createShader(r));
+    final feld = math.max(74.0, w / 11);
+    final fuge = Paint()..color = const Color(0x66000000)..strokeWidth = 2;
+    final licht = Paint()..color = const Color(0x14FFDFAE)..strokeWidth = 1;
+    for (var x = feld / 2; x < w; x += feld) {
+      canvas
+        ..drawLine(Offset(x, 0), Offset(x, h), fuge)
+        ..drawLine(Offset(x + 2, 0), Offset(x + 2, h), licht);
+    }
+    for (final y in [h * 0.36, h * 0.72]) {
+      canvas
+        ..drawRect(Rect.fromLTWH(0, y, w, 7), Paint()..color = const Color(0x4D000000))
+        ..drawLine(Offset(0, y + 8), Offset(w, y + 8), licht);
+    }
+    // Drei schräge Bahnen aus dem hohen Fenster links oben.
+    for (var i = 0; i < 3; i++) {
+      final x = w * (0.02 + i * 0.19);
+      final bahn = Path()..addPolygon([Offset(x, 0), Offset(x + w * 0.1, 0), Offset(x + w * 0.46, h), Offset(x + w * 0.24, h)], true);
+      canvas.drawPath(bahn, Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x24BFD6EC), Color(0x00BFD6EC)]).createShader(r));
+    }
+  }
+
+  @override
+  bool shouldRepaint(Gerichtssaal alt) => false;
+}
+
+/// Die Vorladung auf dem Tisch der gelösten Akte: amtliches Papier, unten die zwölf Stühle.
+class Vorladungsblatt extends StatefulWidget {
+  const Vorladungsblatt(this.g, {super.key, this.beste, required this.laeuft, required this.onTap});
+  final Vorladung g;
+  final int? beste;
+  final bool laeuft;
+  final VoidCallback onTap;
+
+  @override
+  State<Vorladungsblatt> createState() => _VorladungsblattState();
+}
+
+class _VorladungsblattState extends State<Vorladungsblatt> {
+  bool _an = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final g = widget.g, n = widget.beste ?? 0;
+    const tinte = Color(0xFF211B17), blass = Color(0xFF6A5D50);
+    final knopf = widget.laeuft ? l.gericht_weiter : (widget.beste == null ? l.gericht_betreten : l.gericht_nochmal);
+    return Semantics(
+      button: true,
+      label: '${l.gericht_vorladung}. ${g.titel}. ${g.untertitel} ${widget.beste == null ? '' : l.gericht_beste(n)} $knopf',
+      excludeSemantics: true,
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _an ? 1.015 : 1,
+        duration: MBewegung.schnell(context),
+        child: Transform.rotate(
+          angle: -0.008,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF7F0DF), Color(0xFFE6DAC0)]),
+              border: _an ? Border.all(color: MFarben.von(context).signal, width: 3) : Border.all(color: Colors.transparent, width: 3),
+              boxShadow: const [BoxShadow(color: Color(0x8C000000), blurRadius: 18, offset: Offset(0, 8))],
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                key: ValueKey('gericht-${g.akte}'),
+                onTap: widget.onTap,
+                onHover: (x) => setState(() => _an = x),
+                onFocusChange: (x) => setState(() => _an = x),
+                hoverColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.balance_rounded, size: 22, color: Color(0xFF9B1C28)),
+                          const SizedBox(width: 10),
+                          Expanded(child: Text('${l.gericht_vorladung} · ${g.wann}', style: MPapierSchrift.maschine.copyWith(fontSize: 15, color: blass))),
+                        ],
+                      ),
+                      const Padding(padding: EdgeInsets.symmetric(vertical: 10), child: Divider(height: 1, thickness: 1, color: Color(0x55211B17))),
+                      Text(g.titel, style: MPapierSchrift.ueberschrift.copyWith(color: tinte, height: 1.08)),
+                      const SizedBox(height: 6),
+                      Text(widget.beste == null ? l.gericht_vorladung_text : g.untertitel, style: MPapierSchrift.text.copyWith(fontSize: 17, height: 1.3, color: tinte)),
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 3,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          for (var i = 0; i < 12; i++) Icon(Icons.person_rounded, size: 20, color: i < n ? const Color(0xFFB07A1C) : const Color(0xFF2A2320)),
+                          if (widget.beste != null) Padding(padding: const EdgeInsets.only(left: 8), child: Text(l.gericht_stuehle(n), style: MPapierSchrift.leise.copyWith(fontSize: 15, color: blass))),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(child: Text(knopf, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20, color: const Color(0xFF9B1C28)))),
+                          const Icon(Icons.chevron_right_rounded, color: Color(0xFF9B1C28)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

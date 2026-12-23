@@ -586,6 +586,16 @@ class MetaStore extends ChangeNotifier {
     if (streifen > phantomBeste) _put('phantom', '$streifen');
   }
 
+  /// Verhandlungen (`lib/geschichte/verhandlung.dart`): die meisten überzeugten Stühle und, solange eine läuft, ihr Stand.
+  Map<String, Object?> _gericht(String akte) => switch (_get('gericht.$akte')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  int? stuehle(String akte) => _gericht(akte)['beste'] as int?;
+  Map<String, Object?>? prozess(String akte) => (_gericht(akte)['stand'] as Map?)?.cast();
+  void merkeProzess(String akte, Map<String, Object?>? stand, {int? stuehle}) {
+    final beste = [?stuehle, ?this.stuehle(akte)].fold<int?>(null, (a, b) => a == null || b > a ? b : a);
+    _put('gericht.$akte', jsonEncode({'beste': ?beste, 'stand': ?stand}));
+    if (stuehle != null) notifyListeners();
+  }
+
   void setzeGeschichte(String was) {
     if (!_geschichte.add(was)) return;
     _put('geschichte', jsonEncode(_geschichte.toList()));

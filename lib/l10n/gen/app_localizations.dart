@@ -13429,6 +13429,168 @@ abstract class L {
   /// **'Mordakte im Play Store bewerten'**
   String get bewertung_weg;
 
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vor Gericht'**
+  String get gericht_titel;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Satz von {von}'**
+  String gericht_punkt(int n, int von);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier wurde abgeschnitten.'**
+  String get gericht_schnitt;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Beweis bringt die andere Hälfte zurück?'**
+  String get gericht_aufgabe;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlegen'**
+  String get gericht_vorlegen;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gericht geht zum nächsten Punkt über.'**
+  String get gericht_weitergeht;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was man anfassen kann.'**
+  String get gericht_traut_ding;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was Menschen sagen.'**
+  String get gericht_traut_aussage;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was geschrieben steht.'**
+  String get gericht_traut_schrift;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was zusammenpasst.'**
+  String get gericht_traut_gedanke;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht dich an.'**
+  String gericht_gewonnen(String name);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht wieder weg.'**
+  String gericht_verloren(String name);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einen Zeugen darfst du noch aufrufen.} other{Du darfst noch {n} Zeugen aufrufen.}}'**
+  String gericht_zeugen(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Frage.'**
+  String get gericht_frage;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Noch ein Satz.} other{Noch {n} Sätze.}}'**
+  String gericht_saetze(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 12 Stühlen'**
+  String gericht_stuehle(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Bisher am weitesten: {n} von 12.'**
+  String gericht_beste(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {stand, select, ja{überzeugt} other{noch nicht überzeugt}}'**
+  String gericht_stuhl(String name, String stand);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal verhandeln'**
+  String get gericht_nochmal;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Geschichte'**
+  String get gericht_zurueck;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorladung'**
+  String get gericht_vorladung;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall ist gelöst. Jetzt müssen zwölf Leute den ganzen Satz hören.'**
+  String get gericht_vorladung_text;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Den Saal betreten'**
+  String get gericht_betreten;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter verhandeln'**
+  String get gericht_weiter;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist noch nichts zu verhandeln.'**
+  String get gericht_zu;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Stühle'**
+  String get abzeichen_gericht;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Überzeuge vor Gericht alle zwölf.'**
+  String get abzeichen_gericht_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:
