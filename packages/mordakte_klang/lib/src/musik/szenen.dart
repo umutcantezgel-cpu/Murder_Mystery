@@ -25,6 +25,11 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_steintuer': (_steintuer, -20),
   'szene_funk': (_funk, -23),
   'szene_sandsturm': (_sandsturm, -20),
+  'szene_beifall': (_beifall, -20),
+  'szene_wind': (_wind, -23),
+  'szene_klimpern': (_klimpern, -24),
+  'szene_nadeln': (_nadeln, -28),
+  'szene_kuckuck': (_kuckuck, -22),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -199,4 +204,114 @@ Bus _sandsturm(KlangZufall z) {
     _stoss(p, z, t + 0.004, 0.16 * a, 0.007, Filter.band(1100, q: 0.7));
   }
   return _raum(p, raum: Raum.neu(0.5, vor: 0.006, dumpf: 0.8, samen: 935), hall: 0.15, nach: 0.5);
+}
+
+/// Beifall im Raum: vierzehn Paar Hände, jedes mit eigenem Takt und eigener
+/// Höhe. Erst zögert einer, dann klatschen alle, am Ende hören sie nacheinander auf.
+Bus _beifall(KlangZufall z) {
+  const dauer = 4.4;
+  final b = Bus(_n(dauer + 0.2), ring: false);
+  for (var wer = 0; wer < 14; wer++) {
+    final p = Float64List(_n(dauer + 0.1));
+    final takt = 0.19 + 0.10 * z.naechste(), hoehe = 850 + 1300 * z.naechste(), nah = 0.35 + 0.65 * z.naechste();
+    final ende = dauer - 1.7 * z.naechste();
+    for (var t = wer == 0 ? 0.01 : 0.10 + 0.55 * z.naechste(); t < ende; t += takt * (0.9 + 0.2 * z.naechste())) {
+      final a = nah * (0.7 + 0.3 * z.naechste()) * weich((ende - t) / 0.9);
+      _stoss(p, z, t, 1.5 * a, 0.0045, Filter.band(hoehe * (0.93 + 0.14 * z.naechste()), q: 1.3));
+      _stoss(p, z, t + 0.0012, 0.5 * a, 0.0016, Filter.band(3600, q: 0.6));
+    }
+    b.mische(Probe.mono(p), 0, lage: -0.8 + 1.6 * wer / 13);
+  }
+  final r = Raum.neu(0.9, vor: 0.010, dumpf: 0.55, samen: 936);
+  b.addiere(r.hall(b), 0.4);
+  b.blende(ein: 0.001, aus: 0.5);
+  return b;
+}
+
+/// „Bei Westwind singt das Schloss“: Wind in Schächten, zwei hohle Töne, die
+/// steigen und fallen.
+Bus _wind(KlangZufall z) {
+  const dauer = 4.6;
+  final p = Float64List(_n(dauer));
+  final r = RosaRauschen(z), tief = Filter.tief(300);
+  final boe = Wanderer(z, 0.8), zittern = Wanderer(z, 5);
+  // Schwingende Säulen: schmale Bänder, deren Mitte mit der Böe wandert.
+  final y = [0.0, 0.0, 0.0, 0.0];
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, u = s / dauer;
+    final kraft = weich(u / 0.35) * weich((1 - u) / 0.45) * (0.8 + 0.3 * boe.schritt());
+    final w = r.schritt();
+    var x = 0.55 * tief.schritt(w) * kraft;
+    for (var k = 0; k < 2; k++) {
+      final f = (k == 0 ? 392 : 587) * (0.80 + 0.26 * kraft + 0.012 * zittern.schritt());
+      final c = 2 * 0.9986 * math.cos(zweiPi * f / musikRate);
+      final neu = c * y[2 * k] - 0.9986 * 0.9986 * y[2 * k + 1] + w * 0.020;
+      y[2 * k + 1] = y[2 * k];
+      y[2 * k] = neu;
+      x += (k == 0 ? 0.5 : 0.28) * neu * kraft * kraft;
+    }
+    p[i] = x;
+  }
+  return _raum(p, raum: Raum.gewoelbe(), hall: 0.5, nach: 1.6);
+}
+
+/// Ein Taler fällt in die Blechdose, springt und kreiselt aus.
+Bus _klimpern(KlangZufall z) {
+  final p = Float64List(_n(1.6));
+  void klang(double t, double a) {
+    _moden(p, z, t, 0.30 * a, const [(3120, 1, 0.22), (5040, 0.8, 0.16), (7230, 0.5, 0.10)]);
+    _moden(p, z, t, 0.34 * a, const [(640, 0.7, 0.10), (1130, 1, 0.14), (1870, 0.6, 0.09)]);
+    _stoss(p, z, t, 0.35 * a, 0.0012, Filter.hoch(2500));
+  }
+
+  var t = 0.01, a = 1.0;
+  for (final weiter in const [0.17, 0.12, 0.085, 0.06]) {
+    klang(t, a);
+    t += weiter;
+    a *= 0.66;
+  }
+  // Der Rand läuft immer schneller um.
+  for (var schritt = 0.055; schritt > 0.014; schritt *= 0.93) {
+    klang(t, 0.16 + 0.05 * z.naechste());
+    t += schritt;
+  }
+  return _raum(p, raum: Raum.neu(0.45, vor: 0.004, dumpf: 0.5, samen: 937), hall: 0.22, nach: 0.5);
+}
+
+/// Stricknadeln: zwei Maschen, dünnes Metall, ruhige Hand.
+Bus _nadeln(KlangZufall z) {
+  final p = Float64List(_n(1.7));
+  for (final (t, a) in const [(0.01, 0.8), (0.12, 0.5), (0.36, 1.0), (0.45, 0.5), (0.74, 0.8), (0.86, 0.5), (1.12, 1.0), (1.21, 0.5)]) {
+    final ab = t + 0.015 * z.naechste();
+    _moden(p, z, ab, 0.24 * a, const [(2380, 1, 0.035), (3910, 0.9, 0.028), (6120, 0.5, 0.02)]);
+    _stoss(p, z, ab, 0.5 * a, 0.0011, Filter.band(3400, q: 0.7));
+  }
+  return _raum(p, raum: Raum.neu(0.25, vor: 0.003, dumpf: 0.6, samen: 938), hall: 0.12, nach: 0.2);
+}
+
+/// Die Kuckucksuhr im Flur: Das Türchen klappt auf, zwei gedackte Holzpfeifen
+/// rufen eine kleine Terz, dahinter schnauft der Balg.
+Bus _kuckuck(KlangZufall z) {
+  final p = Float64List(_n(1.7));
+  _stoss(p, z, 0.0, 0.5, 0.004, Filter.band(1300, q: 0.8));
+  _moden(p, z, 0.0, 0.2, const [(640, 1, 0.05), (1210, 0.6, 0.03)]);
+  void pfeife(double ab, double dauer, double f) {
+    final hauch = Filter.band(f * 2.1, q: 1.2), anblasen = Filter.band(f * 3, q: 2);
+    var ph = 0.0;
+    for (var i = 0; i < _n(dauer) && _n(ab) + i < p.length; i++) {
+      final s = i / musikRate, h = weich(s / 0.022) * weich((dauer - s) / 0.05);
+      // Der Ton steigt beim Anblasen und sackt mit dem Balg ab.
+      ph += zweiPi * f * (1 - 0.018 * math.exp(-s / 0.018) - 0.007 * s / dauer) / musikRate;
+      // Gedackt: fast nur ungerade Teiltöne.
+      final ton = math.sin(ph) + 0.10 * math.sin(3 * ph) + 0.03 * math.sin(2 * ph) + 0.03 * math.sin(5 * ph);
+      final w = z.rauschen();
+      p[_n(ab) + i] += h * (0.5 * ton + 0.10 * hauch.schritt(w) + 0.5 * math.exp(-s / 0.014) * anblasen.schritt(w));
+    }
+  }
+
+  pfeife(0.16, 0.24, 659);
+  pfeife(0.52, 0.42, 554);
+  _stoss(p, z, 1.22, 0.4, 0.004, Filter.band(1000, q: 0.8));
+  _moden(p, z, 1.22, 0.18, const [(520, 1, 0.05), (980, 0.6, 0.03)]);
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.007, dumpf: 0.6, samen: 939), hall: 0.3, nach: 0.7);
 }

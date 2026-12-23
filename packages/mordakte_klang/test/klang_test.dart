@@ -44,13 +44,13 @@ void main() {
       for (final n in szenenNamen) 'musik/$n.ogg',
       for (final e in fernNamen.entries) ...[for (var v = 1; v <= e.value; v++) 'musik/fern_${e.key}$v.ogg'],
       for (final n in musikKatalog.keys) 'musik/musik_$n.ogg',
-      for (final n in musikMitSpannung) 'musik/musik_${n}_spannung.ogg',
+      for (final n in musikZweispurig) 'musik/musik_${n}_spannung.ogg',
     };
     expect(da, soll);
   });
 
   test('Beide Spuren einer Akte sind auf die Probe gleich lang', () {
-    for (final n in musikMitSpannung) {
+    for (final n in musikZweispurig) {
       expect(_dauer(File('$_ordner/musik/musik_${n}_spannung.ogg')), _dauer(File('$_ordner/musik/musik_$n.ogg')), reason: n);
     }
   });

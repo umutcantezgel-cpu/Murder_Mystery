@@ -4,21 +4,82 @@
       {"de": "gewaltiger Donnerschlag das Haus", "en": "clap of thunder shook the house", "klang": "donner", "laut": 0.9, "halt": 1500},
       {"de": "Alle Gaslampen erloschen", "en": "Every gaslight went out", "klang": "dunkel"}
     ],
-    "runde.2.start": [{"de": "knarrt es leise", "en": "beams creak softly", "klang": "fern_knarz", "laut": 1, "halt": 1100}]
+    "runde.2.start": [
+      {"de": "knarrt es leise", "en": "beams creak softly", "klang": "fern_knarz", "laut": 1, "halt": 1100}
+    ],
+    "rueckblende.aerztin": [
+      {"de": "Beim Donnerschlag um zehn nach elf", "en": "When the thunder strikes at 10 past 11", "klang": "donner", "laut": 0.9, "halt": 1500}
+    ],
+    "rueckblende.butler": [
+      {"de": "Beim Donnerschlag um zehn nach elf", "en": "When the thunder strikes at 10 past 11", "klang": "donner", "laut": 0.9, "halt": 1500}
+    ],
+    "rueckblende.neffe": [
+      {"de": "zündet eine Kerze an", "en": "lights a candle", "klang": "streichholz", "laut": 0.8, "halt": 900},
+      {"de": "die Lampen löscht", "en": "the lamps at ten past eleven", "klang": "donner", "laut": 0.9, "halt": 1500},
+      {"de": "die Lampen löscht", "en": "the lamps at ten past eleven", "klang": "dunkel"},
+      {"de": "Als es erneut donnert", "en": "When the thunder strikes again", "klang": "donner", "laut": 0.9, "halt": 1500}
+    ],
+    "rueckblende.witwe": [
+      {"de": "Beim Donnerschlag um zehn nach elf", "en": "When the thunder strikes at ten past eleven", "klang": "donner", "laut": 0.9, "halt": 1500},
+      {"de": "hinter das Pendel der Standuhr", "en": "the pendulum of the grandfather clock", "klang": "ticken", "laut": 0.8, "halt": 1200, "mal": 3},
+      {"de": "den Brief aus London", "en": "the letter from London", "klang": "streichholz", "laut": 0.8, "halt": 900}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "weit entfernt grummelt etwas", "en": "something rumbles far away", "klang": "donner", "laut": 0.35, "halt": 1600},
+      {"de": "dreimal an die große Tür", "en": "three times on the big door", "klang": "klopfen", "laut": 0.9, "halt": 0}
+    ]
   },
   "schlosskeller": {
-    "intro.start": [{"de": "quietschen im Luftzug", "en": "creak in the draught", "klang": "fern_knarz", "laut": 1, "halt": 1000}],
+    "intro.start": [
+      {"de": "quietschen im Luftzug", "en": "creak in the draught", "klang": "fern_knarz", "laut": 1, "halt": 1000}
+    ],
     "intro.ausfall": [
       {"de": "Kurz vor Mitternacht knallt es", "en": "Shortly before midnight there is a bang", "klang": "knall", "laut": 0.9, "halt": 1100},
       {"de": "dann ist es dunkel", "en": "then it is dark", "klang": "dunkel"},
       {"de": "das Außentor ist zu", "en": "the outer gate is shut", "klang": "fern_tuer", "laut": 1, "halt": 1000}
     ],
-    "intro.lacher.lacher_ruestung.besetzt": [{"de": "rückwärts gegen die Schauvitrine", "en": "backwards against the display case", "klang": "scheppern", "laut": 0.5, "halt": 900}],
-    "intro.lacher.lacher_ruestung.npc": [{"de": "rückwärts gegen die Schauvitrine", "en": "backwards against the display case", "klang": "scheppern", "laut": 0.5, "halt": 900}],
-    "runde.1.start": [{"de": "das Licht flackert", "en": "the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}],
-    "runde.2.start": [{"de": "Im Gewölbe knarrt es leise", "en": "The vault creaks softly", "klang": "fern_knarz", "laut": 1, "halt": 1100}],
-    "kammer.runde.1.start": [{"de": "das Licht flackert", "en": "the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}],
-    "kammer.runde.2.start": [{"de": "Im Gewölbe knarrt es leise", "en": "The vault creaks softly", "klang": "fern_knarz", "laut": 1, "halt": 1100}]
+    "intro.lacher.lacher_ruestung.besetzt": [
+      {"de": "rückwärts gegen die Schauvitrine", "en": "backwards against the display case", "klang": "scheppern", "laut": 0.5, "halt": 900}
+    ],
+    "intro.lacher.lacher_ruestung.npc": [
+      {"de": "rückwärts gegen die Schauvitrine", "en": "backwards against the display case", "klang": "scheppern", "laut": 0.5, "halt": 900}
+    ],
+    "runde.1.start": [
+      {"de": "das Licht flackert", "en": "the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
+    ],
+    "runde.2.start": [
+      {"de": "Im Gewölbe knarrt es leise", "en": "The vault creaks softly", "klang": "fern_knarz", "laut": 1, "halt": 1100}
+    ],
+    "kammer.runde.1.start": [
+      {"de": "das Licht flackert", "en": "the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
+    ],
+    "kammer.runde.2.start": [
+      {"de": "Im Gewölbe knarrt es leise", "en": "The vault creaks softly", "klang": "fern_knarz", "laut": 1, "halt": 1100}
+    ],
+    "vorgeschichte.keller": [
+      {"de": "eine Melodie die keiner kennt", "en": "a tune that nobody knows", "klang": "szene_wind", "laut": 0.9, "halt": 1800},
+      {"de": "als wollten sie mitreden", "en": "as if they wanted to join in", "klang": "szene_quietschen", "laut": 0.7, "halt": 1500}
+    ],
+    "kammer.vorgeschichte": [
+      {"de": "als wollten sie mitreden", "en": "to join in the conversation", "klang": "szene_quietschen", "laut": 0.7, "halt": 1500},
+      {"de": "hört ihr es schon singen", "en": "hear it singing yet", "klang": "szene_wind", "laut": 1, "halt": 0}
+    ],
+    "vorstellung.meryem": [
+      {"de": "eine Tür quietschen", "en": "makes a door creak", "klang": "szene_quietschen", "laut": 0.9, "halt": 0}
+    ],
+    "rundgang.v_park": [
+      {"de": "pfeift über die Wege", "en": "whistles along the paths", "klang": "szene_wind", "laut": 0.9, "halt": 0}
+    ],
+    "rundgang.v_garten": [
+      {"de": "heute pfeift der Wind", "en": "tonight the wind is whistling", "klang": "szene_wind", "laut": 0.8, "halt": 1200}
+    ],
+    "rundgang.m_kollegin": [
+      {"de": "Draußen sind Schritte zu hören", "en": "There are footsteps outside", "klang": "fern_schritte", "laut": 1, "halt": 1300},
+      {"de": "der Torschlüssel im Außentor", "en": "key turns in the outer gate", "klang": "fern_tuer", "laut": 1, "halt": 900}
+    ],
+    "einfluss.preis.stern@*": [
+      {"de": "klatscht laut Beifall", "en": "group applauds loudly", "klang": "szene_beifall", "laut": 0.9, "halt": 0}
+    ]
   },
   "gewoelbe": {
     "intro.start": [
@@ -27,9 +88,25 @@
       {"de": "die ganze Burg ist dunkel", "en": "the whole castle is dark", "klang": "dunkel"},
       {"de": "das Burgtor ist zu", "en": "the castle gate is shut", "klang": "fern_tuer", "laut": 1, "halt": 1000}
     ],
-    "intro.lacher.lacher_ruestung.besetzt": [{"de": "schrie auf und krachte dagegen", "en": "screamed and crashed into it", "klang": "scheppern", "laut": 0.6, "halt": 1200}],
-    "intro.lacher.lacher_ruestung.npc": [{"de": "schrie auf und krachte dagegen", "en": "screamed and crashed into it", "klang": "scheppern", "laut": 0.6, "halt": 1200}],
-    "runde.2.start": [{"de": "zieht seinen Schlüsselbund heraus", "en": "pulls out his bunch of keys", "klang": "fern_kette", "laut": 0.9, "halt": 900}]
+    "intro.lacher.lacher_ruestung.besetzt": [
+      {"de": "schrie auf und krachte dagegen", "en": "screamed and crashed into it", "klang": "scheppern", "laut": 0.6, "halt": 1200}
+    ],
+    "intro.lacher.lacher_ruestung.npc": [
+      {"de": "schrie auf und krachte dagegen", "en": "screamed and crashed into it", "klang": "scheppern", "laut": 0.6, "halt": 1200}
+    ],
+    "runde.2.start": [
+      {"de": "zieht seinen Schlüsselbund heraus", "en": "pulls out his bunch of keys", "klang": "fern_kette", "laut": 0.9, "halt": 900}
+    ],
+    "rueckblende.merle": [
+      {"de": "den Hauptschalter um und es knallt", "en": "main switch and there is a bang", "klang": "knall", "laut": 0.9, "halt": 1100},
+      {"de": "Es klimpert", "en": "It clinks", "klang": "szene_klimpern", "laut": 0.9, "halt": 1000},
+      {"de": "einen dumpfen Schlag", "en": "There is a dull thud", "klang": "szene_poltern", "laut": 0.9, "halt": 700},
+      {"de": "Dosen rollen über den Boden", "en": "tins roll across the floor", "klang": "scheppern", "laut": 0.8, "halt": 1000},
+      {"de": "ruft laut Adnans Namen", "en": "loudly calls Adnans name", "klang": "turmglocke", "laut": 0.7, "halt": 1500}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "schwer und sie quietscht", "en": "heavy and it squeaks", "klang": "szene_quietschen", "laut": 0.9, "halt": 1500}
+    ]
   },
   "nachtexpress": {
     "intro.start": [
@@ -37,39 +114,219 @@
       {"de": "gibt es einen Ruck", "en": "there is a jolt", "klang": "szene_ruck", "laut": 0.9, "halt": 1200},
       {"de": "alle Lichter gehen aus", "en": "all the lights go out", "klang": "dunkel"}
     ],
-    "anklage.start": [{"de": "die Schneefräse ist schon zu hören", "en": "the snow plough can already be heard", "klang": "fern_pfiff", "laut": 1, "halt": 2200}]
+    "anklage.start": [
+      {"de": "die Schneefräse ist schon zu hören", "en": "the snow plough can already be heard", "klang": "fern_pfiff", "laut": 1, "halt": 2200}
+    ],
+    "rueckblende.countess": [
+      {"de": "klopft Ruby an", "en": "Ruby knocks", "klang": "klopfen", "laut": 0.8, "halt": 900},
+      {"de": "kommt der Ruck", "en": "comes the jolt", "klang": "szene_ruck", "laut": 0.9, "halt": 1200},
+      {"de": "alle Lichter erlöschen", "en": "all the lights go out", "klang": "dunkel"}
+    ],
+    "rueckblende.secretary": [
+      {"de": "tippt bis halb eins Briefe", "en": "types letters until half past twelve", "klang": "tippen", "laut": 0.8, "halt": 800, "mal": 4},
+      {"de": "kommt der Ruck", "en": "comes the jolt", "klang": "szene_ruck", "laut": 0.9, "halt": 1200},
+      {"de": "alle Lichter erlöschen", "en": "all the lights go out", "klang": "dunkel"}
+    ],
+    "rueckblende.singer": [
+      {"de": "kommt der Ruck", "en": "comes the jolt", "klang": "szene_ruck", "laut": 0.9, "halt": 1200},
+      {"de": "alle Lichter erlöschen", "en": "all the lights go out", "klang": "dunkel"},
+      {"de": "ein dumpfer Schlag zu hören", "en": "heard there is a dull thud", "klang": "szene_poltern", "laut": 0.9, "halt": 1100}
+    ],
+    "rueckblende.watchmaker": [
+      {"de": "poliert Uhrwerke", "en": "polishing movements", "klang": "ticken", "laut": 0.8, "halt": 1200, "mal": 3},
+      {"de": "kommt der Ruck", "en": "comes the jolt", "klang": "szene_ruck", "laut": 0.9, "halt": 1200},
+      {"de": "alle Lichter erlöschen", "en": "all the lights go out", "klang": "dunkel"}
+    ],
+    "vorgeschichte.gleis": [
+      {"de": "Dann wird gepfiffen", "en": "Then the whistle blows", "klang": "fern_pfiff", "laut": 1, "halt": 1600},
+      {"de": "Es ruckt", "en": "There is a jolt", "klang": "szene_ruck", "laut": 0.6, "halt": 900}
+    ]
   },
   "blue_palm": {
     "intro.start": [
       {"de": "flackern alle Lampen", "en": "all the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1300},
       {"de": "kommt ein dumpfes Poltern", "en": "a dull thud comes from Room Seven", "klang": "szene_poltern", "laut": 0.9, "halt": 1200}
     ],
-    "runde.2.start": [{"de": "Wetterleuchten färbt das Becken violett", "en": "sheet lightning turns the pool purple", "klang": "donner", "laut": 0.4, "halt": 1400}]
+    "runde.2.start": [
+      {"de": "Wetterleuchten färbt das Becken violett", "en": "sheet lightning turns the pool purple", "klang": "donner", "laut": 0.4, "halt": 1400}
+    ],
+    "rueckblende.dale": [
+      {"de": "Das Licht flackert", "en": "The lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
+    ],
+    "rueckblende.frank": [
+      {"de": "Dumpfes Poltern", "en": "A dull thud", "klang": "szene_poltern", "laut": 0.9, "halt": 900},
+      {"de": "das Licht flackert", "en": "the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
+    ],
+    "rueckblende.sol": [
+      {"de": "flackert das Licht", "en": "the lights flicker", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
+    ],
+    "rueckblende.viv": [
+      {"de": "das Neonlicht flackert", "en": "the neon light flickers", "klang": "szene_flackern", "laut": 0.8, "halt": 1200}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "summt lauter als sonst", "en": "humming louder than usual", "klang": "szene_flackern", "laut": 0.5, "halt": 1000}
+    ],
+    "nachspiel_viv": [
+      {"de": "200 Leute klatschen", "en": "200 people clapping", "klang": "szene_beifall", "laut": 0.9, "halt": 0}
+    ]
   },
   "sendeschluss": {
     "intro.start": [
       {"de": "genau eine Minute lang", "en": "for exactly one minute", "klang": "dunkel", "halt": 500},
       {"de": "Schritte", "en": "Footsteps", "klang": "schritt_holz", "laut": 0.9, "mal": 4, "halt": 1900}
     ],
-    "intro.leiche": [{"de": "Dann wird es hell", "en": "Then the lights come on", "klang": "licht", "laut": 0.8, "halt": 700}],
-    "intro.auftrag.m": [{"de": "Da klingelt das Telefon", "en": "Then the telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}],
-    "intro.auftrag.w": [{"de": "Da klingelt das Telefon", "en": "Then the telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}],
-    "runde.1.start": [{"de": "während sie abkühlen", "en": "crackling as they cool down", "klang": "fern_heizung", "laut": 0.8, "halt": 1500}]
+    "intro.leiche": [
+      {"de": "Dann wird es hell", "en": "Then the lights come on", "klang": "licht", "laut": 0.8, "halt": 700}
+    ],
+    "intro.auftrag.m": [
+      {"de": "Da klingelt das Telefon", "en": "Then the telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}
+    ],
+    "intro.auftrag.w": [
+      {"de": "Da klingelt das Telefon", "en": "Then the telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}
+    ],
+    "runde.1.start": [
+      {"de": "während sie abkühlen", "en": "crackling as they cool down", "klang": "fern_heizung", "laut": 0.8, "halt": 1500}
+    ],
+    "rueckblende.bruno": [
+      {"de": "gehen die Scheinwerfer aus", "en": "At nine the studio lights go out", "klang": "licht", "laut": 0.8, "halt": 600},
+      {"de": "gehen die Scheinwerfer aus", "en": "At nine the studio lights go out", "klang": "dunkel"}
+    ],
+    "rueckblende.vera": [
+      {"de": "gehen die Scheinwerfer aus", "en": "At nine the studio lights go out", "klang": "licht", "laut": 0.8, "halt": 600},
+      {"de": "gehen die Scheinwerfer aus", "en": "At nine the studio lights go out", "klang": "dunkel"}
+    ],
+    "rueckblende.voss": [
+      {"de": "gehen die Scheinwerfer aus", "en": "At nine the studio lights go out", "klang": "licht", "laut": 0.8, "halt": 600},
+      {"de": "gehen die Scheinwerfer aus", "en": "At nine the studio lights go out", "klang": "dunkel"},
+      {"de": "am Pult und sagt Licht", "en": "his desk and says Lights", "klang": "licht", "laut": 0.8, "halt": 700}
+    ],
+    "rueckblende.thea": [
+      {"de": "Bildschirm in der Maske schwarz", "en": "make-up room goes black", "klang": "licht", "laut": 0.8, "halt": 600},
+      {"de": "Bildschirm in der Maske schwarz", "en": "make-up room goes black", "klang": "dunkel"}
+    ],
+    "vorgeschichte.heute": [
+      {"de": "Die Scheinwerfer werden warm", "en": "The studio lights are warming up", "klang": "licht", "laut": 0.8, "halt": 700}
+    ]
   },
   "abendfrieden": {
     "intro.glocke": [
       {"de": "klopft jemand am Gewächshaus", "en": "someone knocks at the greenhouse", "klang": "klopfen", "laut": 0.8, "halt": 1200},
       {"de": "flutet ein Gewitter die Unterführung", "en": "a thunderstorm floods the underpass", "klang": "donner", "laut": 0.7, "halt": 1500}
     ],
-    "intro.auftrag.m": [{"de": "klingelt dein Telefon", "en": "your telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}],
-    "intro.auftrag.w": [{"de": "klingelt dein Telefon", "en": "your telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}],
-    "intro.lacher.lacher_hecke.besetzt": [{"de": "kippte im Ganzen um", "en": "fell over in one piece", "klang": "szene_poltern", "laut": 0.4, "halt": 800}],
-    "intro.lacher.lacher_hecke.npc": [{"de": "kippte im Ganzen um", "en": "fell over in one piece", "klang": "szene_poltern", "laut": 0.4, "halt": 800}]
+    "intro.auftrag.m": [
+      {"de": "klingelt dein Telefon", "en": "your telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}
+    ],
+    "intro.auftrag.w": [
+      {"de": "klingelt dein Telefon", "en": "your telephone rings", "klang": "telefon", "laut": 0.7, "halt": 1900}
+    ],
+    "intro.lacher.lacher_hecke.besetzt": [
+      {"de": "kippte im Ganzen um", "en": "fell over in one piece", "klang": "szene_poltern", "laut": 0.4, "halt": 800}
+    ],
+    "intro.lacher.lacher_hecke.npc": [
+      {"de": "kippte im Ganzen um", "en": "fell over in one piece", "klang": "szene_poltern", "laut": 0.4, "halt": 800}
+    ],
+    "rueckblende.gisela": [
+      {"de": "das Messgerät einen Zacken", "en": "sound meter draws a spike", "klang": "szene_poltern", "laut": 0.6, "halt": 1000},
+      {"de": "klicken die Nadeln wieder", "en": "the needles are clicking again", "klang": "szene_nadeln", "laut": 0.9, "halt": 1300},
+      {"de": "am Gewächshaus klopft", "en": "knocks at the greenhouse", "klang": "klopfen", "laut": 0.8, "halt": 900}
+    ],
+    "rueckblende.hannes": [
+      {"de": "das Messgerät einen Zacken", "en": "sound meter draws a spike", "klang": "szene_poltern", "laut": 0.6, "halt": 1000},
+      {"de": "riecht ein wenig angebrannt", "en": "a slight smell of burning", "klang": "donner", "laut": 0.6, "halt": 1400}
+    ],
+    "rueckblende.jutta": [
+      {"de": "das Messgerät einen Zacken", "en": "sound meter draws a spike", "klang": "szene_poltern", "laut": 0.6, "halt": 1000},
+      {"de": "Als das Gewitter losbricht", "en": "When the thunderstorm breaks", "klang": "donner", "laut": 0.8, "halt": 1300}
+    ],
+    "rueckblende.ruediger": [
+      {"de": "das Messgerät einen Zacken", "en": "sound meter draws a spike", "klang": "szene_poltern", "laut": 0.6, "halt": 1000},
+      {"de": "unter die Decke der Hängematte", "en": "under the blanket in the hammock", "klang": "donner", "laut": 0.6, "halt": 1400}
+    ]
   },
   "siegel": {
-    "intro.start": [{"de": "Da kommt der Sandsturm", "en": "Then the sandstorm comes", "klang": "szene_sandsturm", "laut": 0.9, "halt": 2600}],
-    "intro.tuer": [{"de": "stemmen alle die Steintür auf", "en": "they all force the stone door open", "klang": "szene_steintuer", "laut": 0.9, "halt": 2800}],
-    "intro.auftrag.m": [{"de": "knistert das Funkgerät", "en": "the radio crackles", "klang": "szene_funk", "laut": 0.8, "halt": 2100}],
-    "intro.auftrag.w": [{"de": "knistert das Funkgerät", "en": "the radio crackles", "klang": "szene_funk", "laut": 0.8, "halt": 2100}]
+    "intro.start": [
+      {"de": "Da kommt der Sandsturm", "en": "Then the sandstorm comes", "klang": "szene_sandsturm", "laut": 0.9, "halt": 2600}
+    ],
+    "intro.tuer": [
+      {"de": "stemmen alle die Steintür auf", "en": "they all force the stone door open", "klang": "szene_steintuer", "laut": 0.9, "halt": 2800}
+    ],
+    "intro.auftrag.m": [
+      {"de": "knistert das Funkgerät", "en": "the radio crackles", "klang": "szene_funk", "laut": 0.8, "halt": 2100}
+    ],
+    "intro.auftrag.w": [
+      {"de": "knistert das Funkgerät", "en": "the radio crackles", "klang": "szene_funk", "laut": 0.8, "halt": 2100}
+    ],
+    "rueckblende.adelheid": [
+      {"de": "Um halb zehn kommt der Sturm", "en": "At half past nine the storm comes", "klang": "szene_sandsturm", "laut": 0.8, "halt": 1500},
+      {"de": "das Feldtelefon ein einziges Mal", "en": "in the radio tent just once", "klang": "telefon", "laut": 0.6, "halt": 1800},
+      {"de": "stemmt sich Adelheid gegen die Tür", "en": "Adelheid pushes against the door", "klang": "szene_steintuer", "laut": 0.8, "halt": 1600},
+      {"de": "ruckt das Seil wieder", "en": "a tug on the rope again", "klang": "fern_seil", "laut": 1, "halt": 700}
+    ],
+    "rueckblende.clara": [
+      {"de": "Um halb zehn kommt der Sturm", "en": "At half past nine the storm comes", "klang": "szene_sandsturm", "laut": 0.8, "halt": 1500},
+      {"de": "das Feldtelefon ein einziges Mal", "en": "in the radio tent just once", "klang": "telefon", "laut": 0.6, "halt": 1800},
+      {"de": "schiebt Clara die Tür zu", "en": "Clara pushes the door shut", "klang": "szene_steintuer", "laut": 0.8, "halt": 1600},
+      {"de": "stößt sie das Grammophon an", "en": "gives the gramophone a nudge", "klang": "nadel", "laut": 0.9, "halt": 800}
+    ],
+    "rueckblende.idris": [
+      {"de": "Um halb zehn kommt der Sturm", "en": "At half past nine the storm comes", "klang": "szene_sandsturm", "laut": 0.8, "halt": 1500},
+      {"de": "das Feldtelefon ein einziges Mal", "en": "in the radio tent just once", "klang": "telefon", "laut": 0.6, "halt": 1800},
+      {"de": "gegen die Tür bis sie zufällt", "en": "the door until it falls shut", "klang": "szene_steintuer", "laut": 0.8, "halt": 1600}
+    ],
+    "rueckblende.konrad": [
+      {"de": "Um halb zehn kommt der Sturm", "en": "At half past nine the storm comes", "klang": "szene_sandsturm", "laut": 0.8, "halt": 1500},
+      {"de": "das Feldtelefon ein einziges Mal", "en": "in the radio tent just once", "klang": "telefon", "laut": 0.6, "halt": 1800},
+      {"de": "stemmt Konrad die Tür zu", "en": "Konrad heaves the door shut", "klang": "szene_steintuer", "laut": 0.8, "halt": 1600}
+    ],
+    "vorstellung.konrad": [
+      {"de": "klopft er zweimal dagegen", "en": "he knocks on it twice", "klang": "klopfen", "laut": 0.8, "halt": 900}
+    ]
+  },
+  "tagesfall": {
+    "kuckuck": [
+      {"de": "ruft er genau ein Mal", "en": "it calls exactly once", "klang": "szene_kuckuck", "laut": 0.9, "halt": 1900}
+    ],
+    "teekanne": [
+      {"de": "ruft drei Bekannte an", "en": "phones three people who know her", "klang": "telefon", "laut": 0.6, "halt": 1900}
+    ],
+    "eis-im-glas": [
+      {"de": "klirren große Eiswürfel", "en": "big ice cubes clinking in it", "klang": "szene_klimpern", "laut": 0.6, "halt": 900}
+    ],
+    "grosses-kino": [
+      {"de": "ging der Projektor kaputt", "en": "the projector broke down", "klang": "szene_flackern", "laut": 0.7, "halt": 1100}
+    ],
+    "roemische-muenze": [
+      {"de": "gibt jemand Fälschungen als echt aus", "en": "passing off fakes as the real thing", "klang": "szene_klimpern", "laut": 0.9, "halt": 1100}
+    ],
+    "licht-aus": [
+      {"de": "im ganzen Haus der Strom aus", "en": "the power was off in the whole building", "klang": "knall", "laut": 0.6, "halt": 900}
+    ],
+    "stiller-hund": [
+      {"de": "dass das ganze Dorf aufwacht", "en": "the whole village wakes up", "klang": "fern_hund", "laut": 1, "halt": 1500}
+    ],
+    "ebbe": [
+      {"de": "im Hafenbüro die alte Schiffsglocke gestohlen", "en": "stolen from the harbour office", "klang": "turmglocke", "laut": 0.5, "halt": 1300}
+    ],
+    "weisse-schuhe": [
+      {"de": "doch jemand hat den Bus genommen", "en": "one of them took the bus", "klang": "fern_auto", "laut": 1, "halt": 1300}
+    ],
+    "klavier": [
+      {"de": "rumpelt die Waschmaschine", "en": "the washing machine is rumbling", "klang": "szene_poltern", "laut": 0.6, "halt": 1000}
+    ],
+    "lange-schatten": [
+      {"de": "Drei Leute mit Kamera sollen in der Nähe gewesen sein", "en": "are said to have been nearby", "klang": "foto", "laut": 0.8, "halt": 700}
+    ],
+    "stilles-tal": [
+      {"de": "die einzige Telefonleitung im Tal ab", "en": "the only telephone line in the valley", "klang": "szene_wind", "laut": 0.9, "halt": 1700}
+    ],
+    "tiefe-spuren": [
+      {"de": "zum Steg und wieder zurück", "en": "to the jetty and back again", "klang": "schritt_sand", "laut": 0.8, "halt": 1700, "mal": 4}
+    ],
+    "kerze": [
+      {"de": "Kerze die bis zum Morgen reicht", "en": "a new candle that lasts until morning", "klang": "streichholz", "laut": 0.8, "halt": 1000}
+    ],
+    "neumond": [
+      {"de": "Straßenlampen gibt es dort nicht", "en": "There are no street lamps there", "klang": "fern_kauz", "laut": 1, "halt": 1600}
+    ]
   }
 }

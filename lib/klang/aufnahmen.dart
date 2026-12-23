@@ -30,6 +30,16 @@ class Aufnahmen {
 
   String _platz(String akte) => sprache == 'de' ? akte : '$sprache/$akte';
 
+  /// Liegt die Aufnahme auf diesem Gerät? Ohne Auskunft stecken alle in der
+  /// App. Wer Aufnahmen nachlädt, trägt sich hier und in [ort] ein; was noch
+  /// fehlt, liest die Gerätestimme.
+  bool Function(String pfad)? da;
+
+  /// Datei einer nachgeladenen Aufnahme, `null`, wenn sie in der App steckt.
+  String? Function(String pfad)? ort;
+
+  String? _wennDa(String pfad) => da?.call(pfad) ?? true ? pfad : null;
+
   /// Liest das Verzeichnis. Fehlt es, gibt es keine Aufnahmen.
   Future<void> laden() async {
     try {
@@ -74,12 +84,12 @@ class Aufnahmen {
 
   /// Datei zum Baustein [kennung], wenn die Aufnahme zum [text] passt.
   String? datei(String akte, String kennung, String text) =>
-      _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? _pfad(akte, kennung) : null;
+      _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? _wennDa(_pfad(akte, kennung)) : null;
 
   /// Aufnahme des Bausteins [kennung], gleich zu welchem Wortlaut. Nur für
   /// Stellen, die keinen Text dazu zeigen (Kostprobe).
   String? vorhanden(String akte, String kennung) =>
-      _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? _pfad(akte, kennung) : null;
+      _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? _wennDa(_pfad(akte, kennung)) : null;
 
   /// Sprachen der [ansage]n.
   static const ansageSprachen = {'de', 'en'};

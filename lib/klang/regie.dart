@@ -62,7 +62,7 @@ class Augenblick {
 /// Musik, Spannung und Atmosphäre zu einer Lage.
 @immutable
 class Klangbild {
-  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false});
+  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel});
 
   final String? musik;
   final bool zweispurig;
@@ -71,6 +71,10 @@ class Klangbild {
 
   /// Lange Abschnitte: Die Musik setzt zwischendurch aus.
   final bool pausen;
+
+  /// Nach jeder Pause wechselt die Musik zwischen [musik] und diesem Stück
+  /// (einspurig), damit eine Stunde nicht nach zwei Minuten klingt.
+  final String? wechsel;
 }
 
 /// Akten mit eigener Musik: Atmosphäre des Abends und Halbtöne von D bis zum
@@ -84,6 +88,38 @@ const Map<String, ({String atmosphaere, int halbtoene})> akteKlang = {
   'sendeschluss': (atmosphaere: 'atmo_studio', halbtoene: 3),
   'abendfrieden': (atmosphaere: 'atmo_garten', halbtoene: -5),
   'siegel': (atmosphaere: 'atmo_wueste', halbtoene: -4),
+};
+
+/// Wo die Kurzfälle des Tages spielen. Ein neuer Fall ohne Eintrag klingt nach
+/// der Detektei.
+const Map<String, String> kurzfallOrt = {
+  'trockener-mantel': 'atmo_regen',
+  'kuckuck': 'atmo_morgen',
+  'alter-atlas': 'atmo_salon',
+  'eis-im-glas': 'atmo_garten',
+  'regenbogen': 'atmo_garten',
+  'frischer-schnee': 'atmo_wind',
+  'papagei': 'atmo_salon',
+  'neumond': 'atmo_garten',
+  'frisch-gestrichen': 'atmo_morgen',
+  'schach': 'atmo_salon',
+  'licht-aus': 'atmo_keller',
+  'eisbaeren': 'atmo_salon',
+  'stiller-hund': 'atmo_garten',
+  'ebbe': 'atmo_wind',
+  'weisse-schuhe': 'atmo_morgen',
+  'vollbart': 'atmo_wind',
+  'klavier': 'atmo_salon',
+  'kirschen': 'atmo_morgen',
+  'lange-schatten': 'atmo_morgen',
+  'zeitung': 'atmo_wind',
+  'pauke': 'atmo_studio',
+  'brille': 'atmo_wind',
+  'sonnenuhr': 'atmo_garten',
+  'tiefe-spuren': 'atmo_morgen',
+  'stilles-tal': 'atmo_wind',
+  'polarstern': 'atmo_wind',
+  'kerze': 'atmo_keller',
 };
 
 /// Detektei, Akten, Sammlung, Profil: die Titelmusik im Büro bei Nacht.
@@ -215,6 +251,16 @@ class Musikregie {
     });
   }
 
+  /// Der „Fall des Tages“ [fall] liegt auf: Die Titelmusik läuft leiser
+  /// weiter, dahinter klingt der Ort des Falls. [verlassen] gibt sie zurück.
+  void kurzfall(Object besitzer, String fall) {
+    if (_lage != null || identical(_bild, klangGast)) return;
+    _blick?.cancel();
+    _besitzer = besitzer;
+    final z = _zuhause;
+    _stelle(Klangbild(musik: z.musik, zweispurig: z.zweispurig, spannung: z.spannung, pegel: 0.6, atmosphaere: kurzfallOrt[fall] ?? z.atmosphaere));
+  }
+
   /// Beim App-Start: Die Detektei beginnt (Klang wartet damit, bis er bereit ist).
   void beginnen() => _stelle(_zuhause);
 
@@ -322,6 +368,20 @@ class Musikregie {
     _stelle(klangGast);
   }
 
+  /// Ein Kapitel der großen Geschichte stellt sein Klangbild (geschichte.dart).
+  /// Ändert sich nur der Druck, läuft das Stück weiter und auch der Plan der
+  /// Pausen bleibt, wie er ist. [verlassen] gibt die Musik zurück.
+  void kapitel(Object besitzer, Klangbild b) {
+    if (identical(_bild, klangGast)) return;
+    _blick?.cancel();
+    final weiter = identical(_besitzer, besitzer) && _pause != null && b.pausen && b.musik == _bild.musik && b.atmosphaere == _bild.atmosphaere;
+    _besitzer = besitzer;
+    _lage = null;
+    if (!weiter) return _stelle(b);
+    _bild = b;
+    _spiele(b, b.pegel, const Duration(milliseconds: 2500));
+  }
+
   /// [besitzer] gibt die Musik zurück: nach dem eigenen Abend an die Detektei.
   void verlassen(Object besitzer) {
     if (!identical(_besitzer, besitzer)) return;
@@ -337,6 +397,7 @@ class Musikregie {
     _bild = b;
     _pause?.cancel();
     _pause = null;
+    _still = _gewechselt = false;
     final k = Klang.instanz;
     // Titelmusik, Anklage, Finale und Auflösung stehen in D.
     k.tonart = akteKlang[b.musik?.replaceFirst('_ruhig', '')]?.halbtoene ?? 0;
@@ -345,11 +406,20 @@ class Musikregie {
     if (b.pausen && k.bereit) _pausenplan(true);
   }
 
+  /// In der Pause des Plans, und ob gerade das zweite Stück dran ist.
+  bool _still = false, _gewechselt = false;
+
+  void _spiele(Klangbild b, double pegel, Duration blende) {
+    final zweites = _gewechselt ? b.wechsel : null;
+    Klang.instanz.musikSpielen(zweites ?? b.musik, zweispurig: zweites == null && b.zweispurig, pegel: _still ? 0 : pegel, spannung: b.spannung, blende: blende);
+  }
+
   /// Zwei bis drei Minuten Musik, dann gut eine Minute nur Atmosphäre.
   void _pausenplan(bool spielt) {
     _pause = Timer(spielt ? const Duration(seconds: 165) : const Duration(seconds: 70), () {
-      final b = _bild;
-      Klang.instanz.musikSpielen(b.musik, zweispurig: b.zweispurig, pegel: spielt ? 0 : b.pegel, spannung: b.spannung, blende: const Duration(seconds: 8));
+      _still = spielt;
+      if (!spielt && _bild.wechsel != null) _gewechselt = !_gewechselt;
+      _spiele(_bild, _bild.pegel, const Duration(seconds: 8));
       _pausenplan(!spielt);
     });
   }
