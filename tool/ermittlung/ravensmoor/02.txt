@@ -1013,8 +1013,8 @@ koechin: Dann war es eben ein lauter Pudding.
 +thema edmund wenn=thema:koechin_donner gibt=f_eier
 # Seit wann kannten Sie Lord Edmund?
 = How long had you known Lord Edmund?
-koechin: Siebenundzwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf.
-= Twenty-seven years. On the first day he said: “The soup is cold.” On the second: “The soup is hot.” On the third he said nothing. So I knew I could stay.
+koechin: Zwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf.
+= Twenty years. On the first day he said: “The soup is cold.” On the second: “The soup is hot.” On the third he said nothing. So I knew I could stay.
 koechin: Letzte Woche kam er herunter und fragte, wie man Eier kocht. Für zwei. Er wollte jemandem ein Frühstück machen. Er selbst! Ich hab gelacht. Hätte ich nur nicht gelacht.
 = Last week he came down and asked how to boil eggs. For two. He wanted to make someone breakfast. Him! I laughed. If only I hadn't laughed.
 +zeige f_taschentuch
@@ -1065,8 +1065,8 @@ Von seinem Bart fällt ein Tropfen.
 +thema edmund wenn=gruss:gaertner
 # Sie kannten ihn am längsten.
 = You knew him longest.
-gaertner: Als er sechs war, hat er mir geholfen, Zwiebeln zu setzen. Verkehrt herum. Sie sind trotzdem gekommen.
-= When he was six he helped me plant bulbs. Upside down. They came up all the same.
+gaertner: In meinem ersten Jahr wollte er mir helfen, Zwiebeln zu setzen. Hat sie alle verkehrt herum gesteckt. Sie sind trotzdem gekommen.
+= In my first year he wanted to help me plant bulbs. Put every one of them in upside down. They came up all the same.
 gaertner: Ich hätte ihm das einmal sagen sollen. Dass sie gekommen sind.
 = I should have told him once. That they came up.
 +zeige f_ring_fehlt
@@ -1327,8 +1327,8 @@ Am Schreibtisch fasste diese Person in {spur}.
 = by boat
 
 @ereignis e_ende wenn=bericht
-Der Regen wird leiser. Irgendwo oben geht eine Tür, sehr vorsichtig, und auf der siebten Stufe knarrt es.
-= The rain is growing quieter. Somewhere upstairs a door opens, very carefully, and there is a creak on the seventh step.
+Der Regen wird leiser. Irgendwo geht eine Tür, sehr vorsichtig, und eine Diele knarrt.
+= The rain is growing quieter. Somewhere a door opens, very carefully, and a floorboard creaks.
 Du bläst die Lampe aus und wartest.
 = You blow out the lamp and wait.
 

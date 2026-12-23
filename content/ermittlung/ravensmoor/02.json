@@ -1787,7 +1787,7 @@
      "zeilen": [
       {
        "wer": "koechin",
-       "text": "Siebenundzwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf."
+       "text": "Zwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf."
       },
       {
        "wer": "koechin",
@@ -1876,7 +1876,7 @@
      "zeilen": [
       {
        "wer": "gaertner",
-       "text": "Als er sechs war, hat er mir geholfen, Zwiebeln zu setzen. Verkehrt herum. Sie sind trotzdem gekommen."
+       "text": "In meinem ersten Jahr wollte er mir helfen, Zwiebeln zu setzen. Hat sie alle verkehrt herum gesteckt. Sie sind trotzdem gekommen."
       },
       {
        "wer": "gaertner",
@@ -2446,7 +2446,7 @@
   {
    "id": "e_ende",
    "zeilen": [
-    "Der Regen wird leiser. Irgendwo oben geht eine Tür, sehr vorsichtig, und auf der siebten Stufe knarrt es.",
+    "Der Regen wird leiser. Irgendwo geht eine Tür, sehr vorsichtig, und eine Diele knarrt.",
     "Du bläst die Lampe aus und wartest."
    ],
    "wenn": [
