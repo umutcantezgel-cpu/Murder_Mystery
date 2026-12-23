@@ -8034,4 +8034,66 @@ class LEn extends L {
   String gemeinsam_weiter_kapitel(String titel) {
     return 'Continue: $titel';
   }
+
+  @override
+  String get befragen_knopf => 'Ask yourself';
+
+  @override
+  String get befragen_folge =>
+      'Strike the right note for a success, otherwise it is a partial success.';
+
+  @override
+  String get befragen_folge_gruendlich =>
+      'You ask thoroughly: one wrong note is free.';
+
+  @override
+  String get befragen_vertrauen => 'Trust';
+
+  @override
+  String get befragen_gesicht =>
+      'Listen and watch the face. With one sentence it does not match.';
+
+  @override
+  String get befragen_gesicht_wahl =>
+      'At which sentence did the face say something else?';
+
+  @override
+  String get befragen_nochmal => 'Once more';
+
+  @override
+  String get befragen_daneben =>
+      'Nothing there. A suspicion like that costs trust.';
+
+  @override
+  String get befragen_schweigen =>
+      'Say nothing now. Hold the button and bear the silence.';
+
+  @override
+  String get befragen_halten => 'Hold and stay silent';
+
+  @override
+  String get befragen_haelt => 'Do not let go …';
+
+  @override
+  String get befragen_weiter => 'Continue';
+
+  @override
+  String get befragen_zuhoeren => 'Listen';
+
+  @override
+  String get befragen_gut => 'Asked in person, every note struck';
+
+  @override
+  String get befragen_halb => 'Asked in person, with a stumble';
+
+  @override
+  String get befragen_protokoll => 'asked in person';
+
+  @override
+  String get befragen_ueberspringen => 'Skip';
+
+  @override
+  String befragen_gewinn(int min) {
+    return 'You found the right tone every time. That saves $min night minutes.';
+  }
 }

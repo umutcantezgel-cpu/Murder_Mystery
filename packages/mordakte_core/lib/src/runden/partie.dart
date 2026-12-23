@@ -367,6 +367,14 @@ class RundenPartie {
     }
   }
 
+  /// Der Tisch hat die Person selbst befragt und jeden Ton getroffen. Das spart Nachtminuten; was sie
+  /// aussagt, steht schon fest. Nur für Befragungen, vor [fundGelesen].
+  void gutGefragt() {
+    final z = _erwarte(RundenZugPhase.fund);
+    if (z.suche || z.istAuftakt || z.istAbstecher) throw StateError('${z.id} ist keine Befragung');
+    _zuege.gutGefragt(z.id);
+  }
+
   void fundGelesen() {
     _erwarte(RundenZugPhase.fund);
     _zug = null;

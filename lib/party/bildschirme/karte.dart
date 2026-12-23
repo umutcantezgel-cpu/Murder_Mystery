@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../../handgriffe/befragen.dart';
 import '../../app/rechner.dart';
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
@@ -236,7 +237,17 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               if (!s.folgenOffen) ...[
                 if (zug?.phase == RundenZugPhase.wurf) _szeneDarueber('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s), dunkel: 0.6),
                 if (zug?.phase == RundenZugPhase.tischruf) _szeneDarueber('tischruf', TischrufTafel(sitzung: s), dunkel: 0.6),
-                if (fund != null) _szeneDarueber('fund', FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen, wurf: zug?.wurf), dunkel: fund.ziel.person == null ? 0.12 : 0.45),
+                // Bei einer Person fragt man erst selbst, dann kommt ihre Aussage.
+                if (s.gespraechsszene case final szene?)
+                  _szeneDarueber('selbst-fragen-${zug!.aktion}', Befragen(
+                    szene: szene,
+                    daten: s.daten,
+                    ueberKarte: true,
+                    gewinn: s.gespraechGewinn,
+                    onFertig: (e) => s.gespraechGefuehrt(gut: e.guete == 3),
+                    onZurueck: () => s.gespraechGefuehrt(gut: false),
+                  ), dunkel: 0.45)
+                else if (fund != null) _szeneDarueber('fund', FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen, wurf: zug?.wurf), dunkel: fund.ziel.person == null ? 0.12 : 0.45),
                 if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund)
                   _szeneDarueber('abstecher-fund', AbstecherFundKarte(sitzung: s, ort: s.abstecherLaufend!, text: zug!.nebenfund ?? '', onGelesen: s.fundGelesen, wurf: zug.wurf)),
                 if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _szeneDarueber('auftakt-fund', ProbewurfSzene(sitzung: s, wurf: zug!.wurf!, onWeiter: s.fundGelesen), dunkel: 0.6),

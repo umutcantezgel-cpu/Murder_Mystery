@@ -218,6 +218,136 @@
           {"was": "kerze", "x": 82, "y": 20, "farbe": "A3242F"}
         ]
       }
+    ],
+    "e1_1_joanna": [
+      {
+        "handgriff": "befragen",
+        "person": "johanna",
+        "titel": "Bitte lächeln",
+        "auftrag": "Joanna hält alles fest. Bis auf eine Sache.",
+        "satz": "„Ich habe jemandem versprochen, nichts zu sagen“, sagt sie und dreht das Handy langsam zu dir. „Von Zeigen war keine Rede.“",
+        "schritte": [
+          {"art": "ton", "text": "Joanna hält dir das Handy vors Gesicht. „Kinn runter, Schultern locker. Du guckst wie ein Passbild.“", "miene": "freundlich", "antworten": [{"text": "Zeig mir lieber die Bilder von heute.", "gut": 1, "antwort": "„Welche Bilder?“, fragt sie, mit einem Handy voller Bilder in der Hand.", "miene": "misstrauisch"}, {"text": "Und wer fotografiert eigentlich dich?", "gut": 2, "antwort": "Das Handy sinkt. „Keiner“, sagt sie. „Ich bin auf keinem einzigen Bild von heute. Ist mir gerade erst aufgefallen.“", "miene": "traurig"}, {"text": "Dein Handy ist ab jetzt ein Beweisstück.", "gut": 0, "antwort": "Sie drückt es an die Brust. „Das ist kein Beweisstück. Das ist praktisch mein Arm.“", "miene": "erschrocken"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich habe heute Abend vierhundert Bilder gemacht.“", "miene": "freundlich"}, {"text": "„Und auf allen wird gelacht. Wirklich auf allen.“", "miene": "freundlich", "verrat": "traurig"}, {"text": "„Die Hälfte ist unscharf, weil ihr nie stillhaltet.“", "miene": "freundlich"}], "antwort": "Sie wischt ein Bild weiter, dann noch eins, dann hält der Daumen an. „Auf fast allen“, sagt sie leise. „Eins passt nicht ins Album.“"}
+        ]
+      }
+    ],
+    "e1_1_damir": [
+      {
+        "handgriff": "befragen",
+        "person": "enes",
+        "titel": "Noch ein Glas",
+        "auftrag": "Bei Damir beginnt jedes Gespräch mit Tee.",
+        "satz": "Er schiebt beide Gläser beiseite. „Ich saß am Ostende der Theke, als es schepperte“, sagt er. „Ich erzähle es dir so, wie es war.“",
+        "schritte": [
+          {"art": "ton", "text": "Damir stellt ein Teeglas vor dich hin und dreht die Untertasse, bis sie gerade steht. „Zucker? Sag nichts. Du siehst nach zwei Stück aus.“", "miene": "freundlich", "antworten": [{"text": "Zwei Stück. Und setz dich dazu, du stehst seit Stunden.", "gut": 2, "antwort": "Er sieht sich um, als müsste er jemanden um Erlaubnis fragen. Dann sitzt er. „Das ist heute mein erstes eigenes Glas“, sagt er.", "miene": "freundlich"}, {"text": "Danke, für mich keinen Tee.", "gut": 1, "antwort": "„Keinen Tee“, wiederholt er, als hättest du etwas sehr Trauriges gesagt, und schenkt ein.", "miene": "traurig"}, {"text": "Für Tee ist jetzt keine Zeit.", "gut": 0, "antwort": "„Für Tee ist immer Zeit“, sagt er und poliert weiter. „Nur für Fragen nicht.“", "miene": "aergerlich"}]},
+          {"art": "schweigen", "text": "„Im Dunkeln habe ich nichts gesehen. Ist ja klar. War ja dunkel.“ Er poliert ein Glas, das längst glänzt.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Sehr dunkel sogar.“", "„Noch Tee?“"], "antwort": "„Siehst du, du hast auch nichts gesehen“, sagt er erleichtert und greift nach dem nächsten Glas.", "satz": "Er stellt das Glas ab, ganz leise. „Gesehen nicht“, sagt er. „Aber man hört ja, wer da ist. Und wer nicht.“"}
+        ]
+      }
+    ],
+    "e1_2_emine": [
+      {
+        "handgriff": "befragen",
+        "person": "emine",
+        "titel": "Bitte melden",
+        "auftrag": "Emine fragt sonst ihre Klasse aus. Heute ist sie dran.",
+        "satz": "Sie schraubt den Deckel zu und stellt die Kanne weg. „Also gut. Ich saß hinter dem linken Buffettisch. Und ich habe gut aufgepasst.“",
+        "schritte": [
+          {"art": "ton", "text": "„Wer etwas sagen möchte, meldet sich“, sagt Emine ruhig und dreht am Deckel ihrer Thermoskanne.", "miene": "ruhig", "antworten": [{"text": "Antworte einfach auf meine Fragen.", "gut": 0, "antwort": "Sie sieht dich an, bis du von allein gerade stehst. „Noch einmal“, sagt sie. „Und diesmal mit Bitte.“", "miene": "aergerlich"}, {"text": "Ich bin keine sieben mehr.", "gut": 1, "antwort": "„Das sagen sie mit acht alle“, sagt sie.", "miene": "ruhig"}, {"text": "Frau Lehrerin, ich verstehe eine Aufgabe nicht.", "gut": 2, "antwort": "Ihre Mundwinkel zucken. „Ja, bitte? Und die Ellbogen vom Tisch.“ Dann lacht sie, zum ersten Mal seit Mitternacht.", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich habe einundzwanzig Kinder und kenne jede Ausrede.“", "miene": "freundlich"}, {"text": "„Wenn es dunkel wird, zähle ich leise bis hundert.“", "miene": "ruhig"}, {"text": "„Ich sage dir alles, was ich weiß.“", "miene": "ruhig", "verrat": "misstrauisch"}], "antwort": "„Alles, wonach du fragst“, verbessert sie sich. „Das ist ein Unterschied. Sogar in der zweiten Klasse.“"}
+        ]
+      }
+    ],
+    "e1_2_tugba": [
+      {
+        "handgriff": "befragen",
+        "person": "tugba",
+        "titel": "Laut Plan",
+        "auftrag": "Tugba hat für alles einen Plan. Nur nicht für heute.",
+        "satz": "Sie streicht die Seite glatt und dreht das goldene Buch zu dir. „Aber nicht knicken. Und nichts dazuschreiben.“",
+        "schritte": [
+          {"art": "ton", "text": "„Halb eins: Torte“, liest Tugba vor. „Danach: mein Spiel. Ein Verhör steht hier nicht. Ich könnte dich um zehn nach drei einschieben.“", "miene": "ruhig", "antworten": [{"text": "Zehn nach drei ist mir zu spät.", "gut": 1, "antwort": "„Dann hättest du dich anmelden müssen“, sagt sie und hakt etwas ab.", "miene": "misstrauisch"}, {"text": "Vergiss den Plan. Der Abend ist vorbei.", "gut": 0, "antwort": "Sie klappt das Buch zu, direkt vor deiner Nase. „Vorbei ist er, wenn ich einen Haken mache.“", "miene": "aergerlich"}, {"text": "Welcher Punkt auf dem Plan war dir der wichtigste?", "gut": 2, "antwort": "Der Stift bleibt stehen. „Dass alle zusammen am Tisch sitzen“, sagt sie. „Das stand ganz oben. Noch vor der Torte.“", "miene": "traurig"}]},
+          {"art": "schweigen", "text": "„In dem Buch stehen nur Uhrzeiten und Namen“, sagt sie. „Nichts Spannendes.“ Ihr Daumen liegt fest auf einer Seite.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Eine Einkaufsliste ist auch dabei.“", "„Und die Torte. Mit Skizze.“"], "antwort": "„Gut, dass wir das geklärt haben“, sagt sie und macht einen Haken hinter deinen Namen.", "satz": "Der Daumen rutscht zur Seite. „Ich schreibe eben alles auf“, sagt sie. „Auch wenn ich da noch nicht wusste, wofür.“"}
+        ]
+      }
+    ],
+    "e1_3_tim": [
+      {
+        "handgriff": "befragen",
+        "person": "tim",
+        "titel": "Lass mal, ich schau",
+        "auftrag": "Tim erklärt gern alles. Außer einer Sache.",
+        "satz": "Er nimmt die Stirnlampe ab und dreht sie in den Händen. „Wenn ich dir das jetzt sage, lachst du bitte nicht. Es ist kein Witz.“",
+        "schritte": [
+          {"art": "gesicht", "saetze": [{"text": "„So ein alter Keller hat seine eigenen Launen.“", "miene": "ruhig"}, {"text": "„Die Leitungen hier sind älter als meine Oma.“", "miene": "freundlich"}, {"text": "„Also an mir liegt so etwas grundsätzlich nie.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Im Dunkeln suche ich immer zuerst meine Stirnlampe.“", "miene": "ruhig"}], "antwort": "Der Schraubenzieher rutscht ihm vom Ohr. „Habe ich das gerade gesagt?“, fragt er. „Komisch. Hat ja gar keiner gefragt.“"},
+          {"art": "ton", "text": "„Was hasst ein Elektriker am meisten?“, fragt Tim und lacht schon einmal vor. „Wenn es knistert!“ Außer ihm lacht keiner.", "miene": "freundlich", "antworten": [{"text": "Den kannte ich schon.", "gut": 1, "antwort": "„Den kennt jeder“, sagt er. „Das ist ja das Gute daran.“", "miene": "ruhig"}, {"text": "Bei mir war mal das ganze Haus dunkel. Toaster und Föhn, gleichzeitig.", "gut": 2, "antwort": "„Echt jetzt?“ Er sieht aus, als hättest du ihm einen schweren Koffer abgenommen. „Das passiert den Besten. Sagt man.“", "miene": "freundlich"}, {"text": "Lenk nicht ab.", "gut": 0, "antwort": "„Ich lenke nicht ab, ich leite um“, sagt er schnell und klopft sehr lange gegen einen Kabelkanal.", "miene": "erschrocken"}]}
+        ]
+      }
+    ],
+    "e1_3_azra": [
+      {
+        "handgriff": "befragen",
+        "person": "dilara",
+        "titel": "Was zahlst du?",
+        "auftrag": "Azra verschenkt nichts. Auch keine Antworten.",
+        "satz": "„Zuschlag“, sagt sie und lässt die Lupe los. „Ich saß hinter dem rechten Buffettisch. Und ich habe gute Ohren.“",
+        "schritte": [
+          {"art": "ton", "text": "Azra betrachtet dich durch ihre Lupe. „Guter Zustand. Leichte Gebrauchsspuren. Was zahlst du für eine Antwort?“", "miene": "freundlich", "antworten": [{"text": "Eine Frage gegen eine Frage. Du fängst an.", "gut": 2, "antwort": "Die Lupe sinkt. „Hast du Angst, dass es einer von uns war?“, fragt sie. Du nickst. „Ich auch“, sagt sie. „Fairer Handel. Jetzt du.“", "miene": "traurig"}, {"text": "Mit dir handle ich nicht.", "gut": 0, "antwort": "„Das sagen immer die, die am Ende zu viel bezahlen“, sagt sie und steckt die Lupe weg.", "miene": "aergerlich"}, {"text": "Nichts. Das ist eine Ermittlung.", "gut": 1, "antwort": "„Dann gibt es nur die einfache Ausführung“, sagt sie. „Ohne Garantie.“", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Für diesen Ring wollte er fünf Euro. Ich gab ihm drei.“", "miene": "freundlich"}, {"text": "„Am Buffet roch es nach Zimt und heißem Kabel.“", "miene": "ruhig"}, {"text": "„Im Dunkeln hatte ich keine Sekunde Angst.“", "miene": "freundlich", "verrat": "erschrocken"}], "antwort": "Sie dreht an allen Ringen gleichzeitig. „Na gut“, sagt sie. „Eine Sekunde. Vielleicht auch sechzig.“"}
+        ]
+      }
+    ],
+    "e2_3_olli": [
+      {
+        "handgriff": "befragen",
+        "person": "olli",
+        "titel": "Pack mal mit an",
+        "auftrag": "Olli soll dir seine Weste zeigen. Freiwillig.",
+        "satz": "Er zieht die Weste aus und legt sie so vorsichtig vor dich hin wie einen Karton mit Gläsern. „Schau selbst. Ich verstehe nichts von Flecken.“",
+        "schritte": [
+          {"art": "ton", "text": "Olli sieht auf seine Hände, als hätte sie jemand dort vergessen. „Soll ich was tragen?“, fragt er. „Ich rede besser, wenn ich was trage.“", "miene": "traurig", "antworten": [{"text": "Die Weste her, sofort.", "gut": 0, "antwort": "„Sofort“, wiederholt er langsam. Wenn Olli langsam wird, merkt man erst, wie groß er ist.", "miene": "aergerlich"}, {"text": "Hilf mir mit dem Tisch hier, dann reden wir dabei.", "gut": 2, "antwort": "Er hebt den Tisch allein hoch, und du hältst höflich eine Ecke. „Siehst du“, sagt er und lächelt schief. „Geht doch gleich besser.“", "miene": "freundlich"}, {"text": "Bleib einfach sitzen.", "gut": 1, "antwort": "Er setzt sich. Der Stuhl ächzt. Olli auch.", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "„An der Weste ist nichts“, sagt er und reibt sich den Nacken. „Nur Dreck. Vom Arbeiten.“", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Ziemlich viel Dreck.“", "„Ehrlicher Dreck.“"], "antwort": "„Genau, Dreck“, sagt er schnell und knöpft die Weste zu.", "satz": "Er atmet aus wie ein Umzugswagen an der Ampel. „Meine Oma hat auch immer so geguckt“, sagt er. „Bei der habe ich nie lange durchgehalten.“"}
+        ]
+      }
+    ],
+    "e3_2_fatma": [
+      {
+        "handgriff": "befragen",
+        "person": "fatma",
+        "titel": "Ein schönes Licht",
+        "auftrag": "Fatma versteckt ihre Hände. Frag nicht warum.",
+        "satz": "Sie legt beide Hände auf den Tisch, mit den Handflächen nach oben. „Sieh sie dir an“, sagt sie. „Den Ring auch. Ich halte still.“",
+        "schritte": [
+          {"art": "ton", "text": "Fatma lächelt an dir vorbei. „Das Licht hier ist schön“, sagt sie leise. „Fast wie Honig.“ Ihre Hände stecken tief in den Ärmeln.", "miene": "misstrauisch", "antworten": [{"text": "Ist dir kalt?", "gut": 1, "antwort": "„Ein bisschen“, sagt sie und zieht die Ärmel noch weiter vor.", "miene": "ruhig"}, {"text": "Welche Farbe hätte dieser Abend, wenn du ihn malst?", "gut": 2, "antwort": "Sie denkt lange nach. „Bis Mitternacht Safran“, sagt sie. „Danach habe ich keine Farbe mehr.“ Eine Hand kommt zum Vorschein.", "miene": "traurig"}, {"text": "Was versteckst du da?", "gut": 0, "antwort": "„Nichts“, sagt sie. Es ist das leiseste Nichts, das du je gehört hast.", "miene": "erschrocken"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich zeichne lieber mit Kreide als mit Tusche.“", "miene": "ruhig"}, {"text": "„Mir geht es gut. Wirklich.“", "miene": "freundlich", "verrat": "traurig"}, {"text": "„Emine kocht den besten Tee von allen.“", "miene": "freundlich"}], "antwort": "Das Lächeln geht aus wie eine Kerze im Luftzug. „Nein“, sagt sie. „Aber danke, dass du hinsiehst.“"}
+        ]
+      }
+    ],
+    "e3_3_zeynep": [
+      {
+        "handgriff": "befragen",
+        "person": "zeynep",
+        "titel": "Eins gegen eins",
+        "auftrag": "Zeynep spielt auf Zeit. Nimm ihr den Ball ab.",
+        "satz": "„Ich verpfeife keinen“, sagt sie. „Ich sage nur, wo wer gestanden hat. Den Rest pfeifst du.“",
+        "schritte": [
+          {"art": "ton", "text": "„Eins gegen eins“, sagt Zeynep und wippt auf den Absätzen. „Du greifst an, ich verteidige. Anpfiff!“", "miene": "freundlich", "antworten": [{"text": "Und wen verteidigst du?", "gut": 2, "antwort": "Der Kaugummi hört auf zu knacken. „Guter Pass“, sagt sie nach einer Weile. „Direkt in die Gasse.“", "miene": "traurig"}, {"text": "Ich spiele nicht mit.", "gut": 1, "antwort": "„Dann steht es eins zu null“, sagt sie.", "miene": "ruhig"}, {"text": "Schluss mit den Spielchen.", "gut": 0, "antwort": "„Gelbe Karte für den Ton“, sagt sie, und es klingt nicht mehr nach Spaß.", "miene": "aergerlich"}]},
+          {"art": "schweigen", "text": "„Von mir hörst du nichts“, sagt sie. „Meine Mannschaft hält dicht.“", "miene": "misstrauisch", "sekunden": 7, "zeilen": ["„Ganz dicht.“", "„Hinten wie vorn.“", "„Auch wenn sich einer angestellt hat wie ein Anfänger.“"], "antwort": "„Abseits!“, ruft sie. „Du hast zuerst geredet.“", "satz": "Sie nimmt den Kaugummi aus dem Mund und wickelt ihn in Papier. Es ist also ernst. „Wenn ich weiter mauere, hilft das keinem“, sagt sie."}
+        ]
+      }
+    ],
+    "e3_3_aylin": [
+      {
+        "handgriff": "befragen",
+        "person": "aylin",
+        "titel": "Beleg Nummer eins",
+        "auftrag": "Aylin gibt nichts heraus ohne Grund. Nenn ihr einen.",
+        "satz": "Sie öffnet die Mappe einen Spalt breit und zieht einen Zettel heraus, mit zwei Fingern, an der äußersten Ecke. „Ansehen ja. Mitnehmen nein.“",
+        "schritte": [
+          {"art": "ton", "text": "Aylin sitzt kerzengerade, die Mappe vor der Brust. „Einsicht in Belege nur bei berechtigtem Interesse“, sagt sie. Klick macht der Kugelschreiber.", "miene": "ruhig", "antworten": [{"text": "Gib die Mappe her.", "gut": 0, "antwort": "Sie klappt sie zu und setzt sich darauf. „Abgelehnt.“", "miene": "aergerlich"}, {"text": "Ich bin sehr berechtigt interessiert.", "gut": 1, "antwort": "„Das ist Grammatik“, sagt sie. „Kein Grund.“ Klick.", "miene": "ruhig"}, {"text": "Geht die Rechnung von heute Abend denn auf?", "gut": 2, "antwort": "Das Klicken hört auf. „Nein“, sagt sie, und man merkt, dass ihr das seit Stunden wehtut. „Hinten und vorne nicht.“", "miene": "traurig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Belege sortiere ich nach Datum und dann nach Größe.“", "miene": "ruhig"}, {"text": "„Ein Fehler in der Kasse ist wie ein Krümel im Bett.“", "miene": "freundlich"}, {"text": "„Ums Geld geht es mir dabei überhaupt nicht.“", "miene": "ruhig", "verrat": "aergerlich"}], "antwort": "Klick, klick, klick. „Es geht mir ums Prinzip“, sagt sie. „Das Prinzip hat allerdings einen Betrag.“"}
+        ]
+      }
     ]
   }
 }

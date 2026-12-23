@@ -13572,6 +13572,114 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Weiterspielen: {titel}'**
   String gemeinsam_weiter_kapitel(String titel);
+
+  /// Knopf statt Würfeln: Man führt das Gespräch mit einer Person selbst.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst fragen'**
+  String get befragen_knopf;
+
+  /// Was Selbst fragen bringt.
+  ///
+  /// In de, this message translates to:
+  /// **'Triffst du den Ton, wird es ein Erfolg, sonst ein Teilerfolg.'**
+  String get befragen_folge;
+
+  /// Was Selbst fragen bei gründlicher Suche bringt.
+  ///
+  /// In de, this message translates to:
+  /// **'Du fragst gründlich: Ein falscher Ton ist frei.'**
+  String get befragen_folge_gruendlich;
+
+  /// Balken: wie offen die Person ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Vertrauen'**
+  String get befragen_vertrauen;
+
+  /// Auftrag, während die Person mehrere Sätze sagt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hör zu und sieh ins Gesicht. Bei einem Satz passt es nicht.'**
+  String get befragen_gesicht;
+
+  /// Danach wählt man den Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei welchem Satz hat das Gesicht etwas anderes gesagt?'**
+  String get befragen_gesicht_wahl;
+
+  /// Die Sätze noch einmal abspielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get befragen_nochmal;
+
+  /// Falscher Satz angetippt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da war nichts. So ein Verdacht kostet Vertrauen.'**
+  String get befragen_daneben;
+
+  /// Auftrag beim Schweigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt nichts sagen. Halte den Knopf gedrückt und das Schweigen aus.'**
+  String get befragen_schweigen;
+
+  /// Der runde Knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Gedrückt halten und schweigen'**
+  String get befragen_halten;
+
+  /// Während man hält.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht loslassen …'**
+  String get befragen_haelt;
+
+  /// Nächster Schritt im Gespräch.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get befragen_weiter;
+
+  /// Ende des Gesprächs, die Person erzählt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get befragen_zuhoeren;
+
+  /// Ergebnis ohne Fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefragt, jeden Ton getroffen'**
+  String get befragen_gut;
+
+  /// Ergebnis mit Fehlern.
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefragt, mit einem Stolperer'**
+  String get befragen_halb;
+
+  /// Im Notizbuch statt der Würfel.
+  ///
+  /// In de, this message translates to:
+  /// **'selbst gefragt'**
+  String get befragen_protokoll;
+
+  /// Das Gespräch auslassen und gleich die Aussage hören.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get befragen_ueberspringen;
+
+  /// Belohnung am Ende eines Gesprächs ohne Fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Jeden Ton getroffen. Das spart {min} Nachtminuten.'**
+  String befragen_gewinn(int min);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

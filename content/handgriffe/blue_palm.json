@@ -231,6 +231,136 @@
           {"was": "pulver", "x": 46, "y": 22, "gross": 1, "farbe": "F4DCD6"}
         ]
       }
+    ],
+    "e1_1_marcy": [
+      {
+        "handgriff": "befragen",
+        "person": "marcy",
+        "titel": "Exklusiv",
+        "auftrag": "Marcy stellt hier sonst die Fragen. Dreh das Mikro um.",
+        "satz": "„Gut, ohne Schlagzeile“, sagt sie und steckt den Kuli hinters Ohr. „Ich sage Ihnen, was ich gesehen habe. Nur das.“",
+        "schritte": [
+          {"art": "ton", "text": "Marcy hält dir den Rekorder unter die Nase. „Ermittlungen im Dunkeln! Und wie fühlt sich das an?“", "miene": "freundlich", "antworten": [{"text": "Kein Kommentar.", "gut": 1, "antwort": "„Kein Kommentar“, murmelt sie ins Mikrofon. „In Klammern: verschwitzt.“", "miene": "misstrauisch"}, {"text": "Reporterin sagt aus, exklusiv! Und wie fühlt sich das an?", "gut": 2, "antwort": "Sie macht den Mund auf und wieder zu. „Ungewohnt“, sagt sie dann und grinst. „Der ist gut. Den nehme ich.“", "miene": "freundlich"}, {"text": "Machen Sie das Ding aus.", "gut": 0, "antwort": "„Pressefreiheit im Blue Palm bedroht“, sagt sie laut und deutlich ins Mikrofon.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich hatte den besten Platz, direkt vor der Bühne.“", "miene": "ruhig"}, {"text": "„Der Wind klang wie ein schlechtes Saxofon.“", "miene": "freundlich"}, {"text": "„Ich schreibe nur auf, was ich ganz sicher weiß.“", "miene": "freundlich", "verrat": "misstrauisch"}], "antwort": "„Fast nur“, sagt sie und hustet. „Überschriften ausgenommen. Überschriften sind Kunst.“"}
+        ]
+      }
+    ],
+    "e1_1_frank": [
+      {
+        "handgriff": "befragen",
+        "person": "frank",
+        "titel": "Er sitzt hier nur",
+        "auftrag": "Frank antwortet kurz. Bring ihn auf ganze Sätze.",
+        "satz": "Er kurbelt das Fenster ganz herunter. Das ist bei ihm wohl so etwas wie ein Eid. „Kurz“, sagt er. „Wie immer.“",
+        "schritte": [
+          {"art": "ton", "text": "Frank kaut. „Ich sitze hier nur“, sagt er. Damit hält er das Gespräch für beendet.", "miene": "ruhig", "antworten": [{"text": "Sie sind Polizist. Also reden Sie.", "gut": 0, "antwort": "„Außer Dienst“, sagt er. Zwei Wörter. Mehr gibt es dafür nicht.", "miene": "aergerlich"}, {"text": "Das sehe ich.", "gut": 1, "antwort": "„Gutes Auge“, sagt er.", "miene": "ruhig"}, {"text": "Dann sitze ich auch.", "gut": 2, "antwort": "Eine ganze Minute lang sitzt ihr beide nur. „Nicht schlecht“, sagt Frank anerkennend.", "miene": "freundlich"}]},
+          {"art": "schweigen", "text": "Aus seinem Wagen knackt es leise. „Das ist der Motor“, sagt Frank. Der Motor ist aus.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Der kühlt ab.“", "„Seit drei Stunden.“"], "antwort": "„Eben“, sagt er und kurbelt das Fenster hoch.", "satz": "Es knackt noch einmal, und diesmal sagt der Motor klar und deutlich: „Zentrale, bitte kommen.“ Frank seufzt."}
+        ]
+      }
+    ],
+    "e1_2_toby": [
+      {
+        "handgriff": "befragen",
+        "person": "toby",
+        "titel": "Gleich kommt das Solo",
+        "auftrag": "Toby hört Musik. Hol ihn aus seinem Kopfhörer.",
+        "satz": "Er hängt sich den Kopfhörer um den Hals. „Die Telefonanlage habe ich die ganze Nacht vor der Nase“, sagt er. „Fragen Sie.“",
+        "schritte": [
+          {"art": "ton", "text": "Toby wippt mit dem Fuß und sieht durch dich hindurch. Dann hebt er einen Finger. „Moment!“, ruft er viel zu laut. „Gleich kommt das Solo.“", "miene": "freundlich", "antworten": [{"text": "Gut, ich warte.", "gut": 1, "antwort": "Es ist ein sehr langes Solo.", "miene": "ruhig"}, {"text": "Schluss jetzt mit der Musik.", "gut": 0, "antwort": "Er drückt auf Stopp und sieht aus, als hättest du einem Vogel das Singen verboten.", "miene": "traurig"}, {"text": "Dann spiele ich mit.", "gut": 2, "antwort": "Ihr spielt acht Takte Luftgitarre. Danach nimmt er den Kopfhörer ab. „Sie waren in der falschen Tonart“, sagt er. „Aber mit Gefühl.“", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Nachts rufen hier nur drei Sorten Leute an.“", "miene": "freundlich"}, {"text": "„Die Traurigen, die Verirrten und meine Mutter.“", "miene": "freundlich"}, {"text": "„Ich höre nur ganz harte Musik.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Jedes Zimmer hat ein Lämpchen an der Anlage.“", "miene": "ruhig"}], "antwort": "Er versteckt die Kassettenhülle hinter dem Rücken. „Es sind Liebeslieder“, gibt er zu. „Bitte sagen Sie es keinem.“"}
+        ]
+      }
+    ],
+    "e1_2_sol": [
+      {
+        "handgriff": "befragen",
+        "person": "sol",
+        "titel": "Kaffee ist frei",
+        "auftrag": "Sol hört an der Theke alles. Verdien dir eine Antwort.",
+        "satz": "Sie beugt sich über die Theke. „Das hier geht aufs Haus“, sagt sie. „Aber nur einmal.“",
+        "schritte": [
+          {"art": "ton", "text": "„Setzen Sie sich, Kolumbus“, sagt Sol und poliert eine Tasse. „Sie sehen aus wie jemand, der Amerika sucht und den Parkplatz findet.“", "miene": "freundlich", "antworten": [{"text": "Und wie heißen die anderen bei Ihnen?", "gut": 2, "antwort": "„Der Schweiger. Der Träumer. Die mit dem Rekorder.“ Sie stellt dir einen Kaffee hin. „Sie bekommen den guten. Den trinke sonst nur ich.“", "miene": "freundlich"}, {"text": "Ihre Witze helfen mir nicht.", "gut": 0, "antwort": "„Mir schon“, sagt sie, und das Handtuch knallt auf die Theke.", "miene": "aergerlich"}, {"text": "Bitte keine Spitznamen.", "gut": 1, "antwort": "„Ganz wie Sie wollen, Kolumbus“, sagt sie.", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "„Wenn Gäste reden, höre ich nicht zu“, sagt sie. „Das wäre unhöflich.“ Ihre Augenbraue ist anderer Meinung.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Meistens ist es auch langweilig.“", "„Meistens.“"], "antwort": "„Noch einen Schluck?“, fragt sie und ist schon am anderen Ende der Theke.", "satz": "„Wissen Sie, was man hinter einer Theke lernt?“, fragt sie. „Auf die kleinen Fragen kommt es an.“"}
+        ]
+      }
+    ],
+    "e1_3_gus": [
+      {
+        "handgriff": "befragen",
+        "person": "gus",
+        "titel": "Das ist Betty",
+        "auftrag": "Gus klopft auf alles. Klopf einmal bei ihm an.",
+        "satz": "Er knipst die große Taschenlampe an und wieder aus. „Damit habe ich draußen geleuchtet“, sagt er. „Und ich weiß noch genau, wie es war.“",
+        "schritte": [
+          {"art": "ton", "text": "Gus klopft an den Türrahmen und zeigt auf eine Schraube. „Das ist Betty“, sagt er. „Hält seit zwanzig Jahren. Beschwert sich nie.“", "miene": "freundlich", "antworten": [{"text": "Das ist eine Schraube.", "gut": 0, "antwort": "„Pst“, macht er und hält die Hand davor. „Doch nicht so laut.“", "miene": "aergerlich"}, {"text": "Guten Abend, Betty.", "gut": 2, "antwort": "Gus strahlt, als hättest du seine Tochter gelobt. „Sie freut sich“, sagt er. „Sie zeigt es nur nicht so.“", "miene": "freundlich"}, {"text": "Und wie heißt die daneben?", "gut": 1, "antwort": "„Die wackelt“, sagt er streng. „Namen gibt es erst, wenn sie hält.“", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Bei Sturm müssen alle Läden zu sein.“", "miene": "ruhig"}, {"text": "„So ein bisschen Wind macht mir keine Angst.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Meine Lampe leuchtet bis zum Strand.“", "miene": "freundlich"}], "antwort": "Er lacht als Erster und hört als Erster wieder auf. „Der Wind nicht“, sagt er. „Aber ich kenne das Dach.“"}
+        ]
+      }
+    ],
+    "e1_3_dottie": [
+      {
+        "handgriff": "befragen",
+        "person": "dottie",
+        "titel": "Ich sage ja nichts",
+        "auftrag": "Dottie sagt ja nichts. Hör ihr trotzdem zu.",
+        "satz": "Sie legt das Handtuch auf den Stapel und klopft zweimal darauf. „Ich sage ja nichts“, sagt sie. „Aber das hier sollten Sie wissen.“",
+        "schritte": [
+          {"art": "schweigen", "text": "„Ach“, sagt Dottie und faltet ein Handtuch. Dann faltet sie es noch einmal.", "miene": "ruhig", "sekunden": 7, "zeilen": ["„Ach ja.“", "„Ich sage ja nichts.“", "„Ich putze ja nur.“"], "antwort": "„Da haben Sie recht“, sagt sie, ganz gleich, was es war, und wischt unter deinem Ellenbogen.", "satz": "„Mich sieht hier keiner“, sagt sie auf einmal. „Ich bin wie die Klimaanlage. Man merkt mich erst, wenn ich ausfalle.“"},
+          {"art": "ton", "text": "Sie streicht das Handtuch glatt. „Man hört so manches, wenn man vor Türen wischt.“", "miene": "misstrauisch", "antworten": [{"text": "Haben Sie gelauscht?", "gut": 1, "antwort": "„Ich habe gewischt“, sagt sie. „Langsam.“", "miene": "misstrauisch"}, {"text": "Lauschen gehört sich nicht.", "gut": 0, "antwort": "„Fragen auch nicht, sagte meine Mutter“, sagt sie und faltet dein Notizblatt zu einem Schwan.", "miene": "aergerlich"}, {"text": "Ein Flur muss ja auch mal sauber werden.", "gut": 2, "antwort": "„Eben“, sagt sie erleichtert. „Gerade vor Büros. Da fällt immer so viel herunter.“", "miene": "freundlich"}]}
+        ]
+      }
+    ],
+    "e2_3_sol": [
+      {
+        "handgriff": "befragen",
+        "person": "sol",
+        "titel": "Was in der Schürze ist",
+        "auftrag": "Sol soll dir ihre Schürze zeigen. Frag mit Respekt.",
+        "satz": "Sie bindet die Schürze ab und legt sie zwischen Zucker und Servietten auf die Theke. „Bitte“, sagt sie. „Aber falten Sie sie danach.“",
+        "schritte": [
+          {"art": "ton", "text": "Sol legt beide Hände auf die Schürzentasche. „Sie wollen mir in die Tasche greifen, Kolumbus? Da müssen Sie sich hinten anstellen.“", "miene": "aergerlich", "antworten": [{"text": "Es geht ganz schnell.", "gut": 1, "antwort": "„Das sagen die, die nicht zahlen, auch immer“, sagt sie.", "miene": "misstrauisch"}, {"text": "Nein. Ich möchte, dass Sie sie selbst ausleeren.", "gut": 2, "antwort": "Sie sieht dich lange an. „Hier wird sonst genommen und nicht gefragt“, sagt sie. „Das ist mal etwas Neues.“", "miene": "freundlich"}, {"text": "Was ist da drin, Sol?", "gut": 0, "antwort": "„Trinkgeld, Träume und ein Kuli“, sagt sie. „Nichts davon geht Sie etwas an.“", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Die Schürze wasche ich jeden Sonntag.“", "miene": "ruhig"}, {"text": "„Kaffee geht nie ganz raus. Glauben Sie mir.“", "miene": "freundlich"}, {"text": "„Mir geht dieses Motel nicht mehr nah.“", "miene": "ruhig", "verrat": "traurig"}], "antwort": "Sie poliert eine Tasse, in der noch Kaffee ist. „Gut“, sagt sie. „Ein bisschen. Man gießt ja auch eine Palme nicht jahrelang und schaut dann weg.“"}
+        ]
+      }
+    ],
+    "e3_2_ring": [
+      {
+        "handgriff": "befragen",
+        "person": "viv",
+        "titel": "Bestes Licht",
+        "auftrag": "Viv zeigt ihre Hände nur, wenn die Bühne stimmt.",
+        "satz": "Sie streckt dir die rechte Hand hin wie zum Handkuss. „Sie dürfen ganz nah heran“, sagt sie. „Aber treten Sie mir nicht ins Licht.“",
+        "schritte": [
+          {"art": "ton", "text": "Viv stellt sich unter die einzige Lampe, die noch brennt, und hebt das Kinn. „So“, sagt sie. „Jetzt dürfen Sie fragen, Schätzchen.“", "miene": "freundlich", "antworten": [{"text": "Die Hände auf den Tisch.", "gut": 0, "antwort": "„Ohne Musik?“, fragt sie eisig. „So eine Bühne ist das also.“", "miene": "aergerlich"}, {"text": "Bleiben Sie bitte genau so stehen.", "gut": 1, "antwort": "„Ich stehe seit Jahren genau so“, sagt sie.", "miene": "ruhig"}, {"text": "Großer Auftritt. Gibt es auch eine Zugabe mit Händen?", "gut": 2, "antwort": "Sie verbeugt sich, und dabei gehen die Hände wie von selbst auf. „Für ein Publikum mit Geschmack“, sagt sie, „immer.“", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ohne Ring gehe ich nie auf die Bühne.“", "miene": "ruhig"}, {"text": "„Mein Geheimnis ist Handcreme. Jeden Abend.“", "miene": "freundlich"}, {"text": "„Dieser Ring hat mir immer Glück gebracht.“", "miene": "freundlich", "verrat": "traurig"}], "antwort": "Sie dreht an dem Ring, und für einen Moment summt sie nicht. „Er glänzt“, sagt sie. „Glück ist vielleicht das falsche Wort.“"}
+        ]
+      }
+    ],
+    "e3_3_marcy": [
+      {
+        "handgriff": "befragen",
+        "person": "marcy",
+        "titel": "Quellenschutz",
+        "auftrag": "Marcy hat ein Band. Und ein schlechtes Gewissen.",
+        "satz": "Ihr Daumen liegt auf der Taste. „Vier Sekunden Rauschen“, sagt sie. „Und dann hören Sie bitte genau hin.“",
+        "schritte": [
+          {"art": "ton", "text": "„Quellen werden geschützt!“, sagt Marcy und hält beide Hände um den Rekorder. „Das lernt man als Erstes.“", "miene": "erschrocken", "antworten": [{"text": "Und was lernt man als Zweites?", "gut": 2, "antwort": "Sie denkt nach. „Dass die Wahrheit nicht ins Handschuhfach gehört“, sagt sie leise. „Und nicht in die Jackentasche.“", "miene": "traurig"}, {"text": "Heimlich aufnehmen ist verboten.", "gut": 0, "antwort": "Klick macht der Rekorder. „Das habe ich jetzt auch“, sagt sie.", "miene": "aergerlich"}, {"text": "Mir geht es nur um das Band.", "gut": 1, "antwort": "„Das Band ist die Quelle“, sagt sie.", "miene": "misstrauisch"}]},
+          {"art": "schweigen", "text": "„Es ist auch gar nichts drauf“, sagt sie. „Wind. Viel Wind.“", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Und eine Eismaschine.“", "„Wind mit Stimmen, höchstens.“"], "antwort": "„Keine weiteren Fragen? Danke für das Gespräch!“, ruft sie und ist schon halb zur Tür hinaus.", "satz": "Sie spult zurück. Das Band wimmert leise. „Sie wären gut in meinem Beruf“, sagt sie. „Die meisten reden sich um die Antwort.“"}
+        ]
+      }
+    ],
+    "e3_3_dottie": [
+      {
+        "handgriff": "befragen",
+        "person": "dottie",
+        "titel": "Nur kurz gelüftet",
+        "auftrag": "Dottie war in Zimmer 3. Sie nennt es Lüften.",
+        "satz": "Sie faltet den Lappen in vier gleiche Teile. „Um zehn war ich drin“, sagt sie. „Nur zum Lüften. Aber Augen habe ich ja auch.“",
+        "schritte": [
+          {"art": "gesicht", "saetze": [{"text": "„Ich klopfe jedes Mal an. Dreimal.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Handtücher wechselt man am Abend.“", "miene": "ruhig"}, {"text": "„Und Seife fehlt immer. In jedem Zimmer.“", "miene": "freundlich"}], "antwort": "„Ach“, sagt Dottie und dann, wie immer, erst einmal nichts. „Manchmal klopfe ich auch erst beim Hinausgehen.“"},
+          {"art": "ton", "text": "Sie wischt über einen Tisch, der längst sauber ist. „Unordentlich war es da“, sagt sie. „Sehr unordentlich. Ich sage ja nichts.“", "miene": "misstrauisch", "antworten": [{"text": "Unordnung ist nicht verboten.", "gut": 1, "antwort": "„Leider“, sagt sie.", "miene": "ruhig"}, {"text": "Was hätten Sie denn als Erstes weggeräumt?", "gut": 2, "antwort": "Der Lappen bleibt liegen. „Also, auf dem Bett“, sagt sie, ohne zu zögern. „So etwas lässt man doch nicht liegen.“", "miene": "freundlich"}, {"text": "Sie hatten dort nichts zu suchen.", "gut": 0, "antwort": "„Ich suche nie“, sagt sie gekränkt. „Ich finde nur.“", "miene": "aergerlich"}]}
+        ]
+      }
     ]
   }
 }

@@ -274,6 +274,110 @@
           {"was": "ohrring", "x": 24, "y": 22}
         ]
       }
+    ],
+    "e1_1_marlies": [
+      {
+        "handgriff": "befragen",
+        "person": "marlies",
+        "titel": "Es folgt ein Gespräch",
+        "auftrag": "Marlies sagt alles auf. Bring sie vom Text ab.",
+        "satz": "„Ich gebe es wörtlich wieder“, sagt sie, diesmal ganz ohne Lächeln. „Das ist schließlich mein Beruf.“",
+        "schritte": [
+          {"art": "ton", "text": "Marlies faltet die Hände und lächelt genau drei Sekunden lang. „Und nun“, sagt sie, „folgt ein Gespräch.“", "miene": "freundlich", "antworten": [{"text": "Lassen Sie bitte die Ansage weg.", "gut": 0, "antwort": "„Wir bitten, diese Störung zu entschuldigen“, sagt sie und sieht an dir vorbei in eine Kamera, die gar nicht da ist.", "miene": "aergerlich"}, {"text": "Und nun schalten wir um zu Marlies, ganz privat.", "gut": 2, "antwort": "Das Lächeln geht aus, und ein anderes geht an, kleiner und etwas schief. „Ach“, sagt sie. „Da bin ich ja gar nicht geschminkt.“", "miene": "freundlich"}, {"text": "Das klingt schön einstudiert.", "gut": 1, "antwort": "„Vielen Dank“, sagt sie und wird ein wenig rot.", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "„Vor der Sendung gab es keine besonderen Vorkommnisse“, sagt sie.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Wir melden uns gleich wieder.“", "„Bitte bleiben Sie am Apparat.“"], "antwort": "„Und damit zurück ins Studio“, sagt sie erleichtert.", "satz": "Die gefalteten Hände gehen auseinander. „Eine Tür stand offen“, sagt sie. „Und wenn jemand so deutlich spricht, hört man eben nicht weg.“"}
+        ]
+      }
+    ],
+    "e1_1_enzo": [
+      {
+        "handgriff": "befragen",
+        "person": "enzo",
+        "titel": "Weiches Licht",
+        "auftrag": "Enzo summt gern. Heute klingt es nicht fröhlich.",
+        "satz": "Er hört auf zu summen, und es ist, als ginge im Raum etwas aus. „Kamera 2“, sagt er. „Da habe ich hingesehen.“",
+        "schritte": [
+          {"art": "ton", "text": "Enzo summt, tippt an einen Schalter und sieht nach oben. „Sehen Sie? Zu hart. Das arme Licht steht da wie ein Soldat.“", "miene": "traurig", "antworten": [{"text": "Mir ist das Licht gleich.", "gut": 1, "antwort": "„Dem Licht sind Sie nicht gleich“, sagt er. „Sie haben ein schönes Kinn.“", "miene": "ruhig"}, {"text": "Können wir bei der Sache bleiben?", "gut": 0, "antwort": "Er schaltet den Scheinwerfer aus. Jetzt steht ihr beide im Dunkeln.", "miene": "aergerlich"}, {"text": "Wie hätten Sie es denn gern?", "gut": 2, "antwort": "„Weich!“, ruft er, mit beiden Händen. „Wie am Sonntag nach dem Essen.“ Er dreht die Lampe um eine Handbreit, und du siehst aus wie ein Filmstar.", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Im Studio ist es nie ganz dunkel.“", "miene": "ruhig"}, {"text": "„Irgendwo glimmt immer noch ein Lämpchen.“", "miene": "freundlich"}, {"text": "„In der Dunkelminute sah ich nur auf meine Schalter.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Und gesummt habe ich auch. Aber leise.“", "miene": "freundlich"}], "antwort": "Er lacht und fasst sich an die Handschuhe. „Ich bin Beleuchter“, sagt er. „Ich sehe immer dorthin, wo noch Licht ist.“"}
+        ]
+      }
+    ],
+    "e1_2_poldi": [
+      {
+        "handgriff": "befragen",
+        "person": "poldi",
+        "titel": "Tür auf, Tür zu",
+        "auftrag": "Poldi spricht am liebsten in Geräuschen. Sprich mit.",
+        "satz": "Er zieht beide Schuhe aus und stellt sie ordentlich nebeneinander. „Neben meinem Tisch ist ein Platz“, sagt er. „Ich sage Ihnen, wie es dort im Dunkeln war.“",
+        "schritte": [
+          {"art": "ton", "text": "Poldi öffnet eine kleine Tür, hinter der kein Zimmer ist, und schließt sie wieder. „Jetzt sind Sie hereingekommen“, sagt er.", "miene": "freundlich", "antworten": [{"text": "Und draußen regnet es in Strömen.", "gut": 2, "antwort": "Er greift nach einer Dose Erbsen und lässt es regnen. Ihr hört beide eine Weile zu. „Endlich jemand mit Sinn für das Wesentliche“, sagt er.", "miene": "freundlich"}, {"text": "Ich war aber schon vorher da.", "gut": 1, "antwort": "„Das hat man nicht gehört“, sagt er.", "miene": "ruhig"}, {"text": "Für Spielereien habe ich keine Zeit.", "gut": 0, "antwort": "Er macht mit dem Mund eine Tür nach, die ins Schloss fällt. Du stehst draußen.", "miene": "aergerlich"}]},
+          {"art": "schweigen", "text": "„Vom Geräuschetisch aus hört man alles und sieht nichts“, sagt er. Tapp, tapp, machen seine Schuhe.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Das war der Herrenschuh.“", "„Und das ist der Damenschuh.“"], "antwort": "Er lässt ein Glöckchen klingeln. „Telefon“, sagt er. „Da muss ich ran.“ Es gibt gar kein Telefon.", "satz": "Kein Schuh, keine Tür, kein Regen. „Stille kann ich nicht nachmachen“, sagt er nach einer Weile. „Die ist mir immer zu ehrlich.“"}
+        ]
+      }
+    ],
+    "e1_2_thea": [
+      {
+        "handgriff": "befragen",
+        "person": "thea",
+        "titel": "Halten Sie still",
+        "auftrag": "Thea mustert jedes Gesicht. Halt ihr deines hin.",
+        "satz": "Sie legt dir die Dose in die Hand. Sie ist ganz warm. „Sehen Sie in den Deckel“, sagt sie. „Und nicht niesen.“",
+        "schritte": [
+          {"art": "ton", "text": "Thea nimmt dein Kinn und dreht es ins Licht. „Sie haben zwei Nächte nicht geschlafen“, sagt sie. „Links sieht man es mehr als rechts.“", "miene": "ruhig", "antworten": [{"text": "Das macht der Fall.", "gut": 1, "antwort": "„Das machen die Augenringe“, sagt sie.", "miene": "ruhig"}, {"text": "Können Sie da noch etwas retten?", "gut": 2, "antwort": "Sie pudert, tupft und tritt zurück. „Schlaf wäre billiger“, sagt sie, aber sie lächelt dabei. „Jetzt sehen Sie aus, als wüssten Sie etwas.“", "miene": "freundlich"}, {"text": "Finger weg, bitte.", "gut": 0, "antwort": "Die Hand zieht sich zurück, der Pinsel auch. „Dann bleiben Sie eben so“, sagt sie.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ein gutes Gesicht braucht zwölf Minuten.“", "miene": "ruhig"}, {"text": "„Perücken muss man lüften wie Betten.“", "miene": "freundlich"}, {"text": "„Was andere über mich sagen, pudere ich weg.“", "miene": "freundlich", "verrat": "traurig"}], "antwort": "Sie klappt ihre Puderdose auf, zu und wieder auf. „Alles deckt der Puder auch nicht“, sagt sie."}
+        ]
+      }
+    ],
+    "e1_3_vera": [
+      {
+        "handgriff": "befragen",
+        "person": "vera",
+        "titel": "Von links, bitte",
+        "auftrag": "Vera braucht Publikum. Sei ein gutes.",
+        "satz": "Sie hält dir ihr Textheft hin wie einen Blumenstrauß. „Meine Anmerkungen“, sagt sie. „Bitte mit Betonung lesen.“",
+        "schritte": [
+          {"art": "ton", "text": "Vera dreht sich, bis die Lampe sie von links trifft. „Ein Autogramm?“, fragt sie und hat den Stift schon in der Hand.", "miene": "freundlich", "antworten": [{"text": "Ich bin nicht zum Vergnügen hier.", "gut": 0, "antwort": "Das Lächeln geht aus, auf Zuruf, genau wie es angegangen ist.", "miene": "aergerlich"}, {"text": "Später vielleicht.", "gut": 1, "antwort": "„Später stehen sie immer Schlange“, sagt sie.", "miene": "ruhig"}, {"text": "Gern. Und eins für meine Mutter.", "gut": 2, "antwort": "Sie schreibt so schwungvoll, dass der Name kaum auf das Blatt passt. „Fragen Sie nur“, sagt sie und strahlt. „Jetzt kennen wir uns ja.“", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Der Nebel kommt aus der Maschine, die Stola ist echt.“", "miene": "freundlich"}, {"text": "„Einen Text lerne ich an einem Abend.“", "miene": "ruhig"}, {"text": "„Mit dem Autor war ich immer einer Meinung.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "„Fast immer“, sagt sie und zieht die Stola straff. „Bis zur letzten Seite jedenfalls.“"}
+        ]
+      }
+    ],
+    "e1_3_hedda": [
+      {
+        "handgriff": "befragen",
+        "person": "hedda",
+        "titel": "Bitte Ruhe",
+        "auftrag": "Hedda hört alles. Auch, wie du fragst.",
+        "satz": "Sie schiebt einen Regler nach oben, obwohl nichts angeschlossen ist. „Ich hatte den Kopfhörer auf“, sagt sie. „Von Anfang bis Ende.“",
+        "schritte": [
+          {"art": "ton", "text": "Hedda legt den Kopf schräg. „Ihr linker Schuh quietscht“, sagt sie. „Bei jedem dritten Schritt.“", "miene": "ruhig", "antworten": [{"text": "Und was hören Sie noch?", "gut": 2, "antwort": "Sie schließt die Augen. „Die Heizung. Ihren Magen. Und jemanden, der zuhören kann.“ Sie schiebt dir einen zweiten Kopfhörer hin.", "miene": "freundlich"}, {"text": "Können wir endlich anfangen?", "gut": 0, "antwort": "Sie zieht den Kopfhörer weit vom Ohr weg, mit zwei Fingern. „Übersteuert“, sagt sie.", "miene": "aergerlich"}, {"text": "Das ist mir nie aufgefallen.", "gut": 1, "antwort": "„Deshalb sage ich es Ihnen“, sagt sie.", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "„In der Dunkelminute“, sagt Hedda. Dann sagt sie nichts mehr und sieht dich an.", "miene": "misstrauisch", "sekunden": 8, "zeilen": ["„Hm.“", "„Sie atmen durch den Mund.“", "„Das stört nicht.“"], "antwort": "„Schade“, sagt sie. „Fast wäre es schön geworden.“", "satz": "Endlich nickt sie. „Das kann in diesem Haus sonst keiner“, sagt sie."}
+        ]
+      }
+    ],
+    "e3_3_enzo": [
+      {
+        "handgriff": "befragen",
+        "person": "enzo",
+        "titel": "Ein Koffer mit Griff",
+        "auftrag": "Enzo hält zu einem Freund. Lass ihn trotzdem reden.",
+        "satz": "„Es ist ja für die Liebe“, sagt er und legt die Hand aufs Herz. „Nur die Buchhaltung muss es nicht wissen.“",
+        "schritte": [
+          {"art": "ton", "text": "„Brunos Koffer?“ Enzo sieht zur Decke, als stünde dort die Antwort zwischen den Lampen. „Ein Koffer. Mit Griff.“", "miene": "misstrauisch", "antworten": [{"text": "Und was ist darin?", "gut": 1, "antwort": "„Luft“, sagt er. „Und etwas Ausrüstung. Hauptsächlich Luft.“", "miene": "erschrocken"}, {"text": "Hat der Koffer etwas mit dem Toten zu tun?", "gut": 2, "antwort": "„Nein!“, ruft er sofort, mit beiden Händen. Dann merkt er, was er gesagt hat, und muss lachen. „Also gut. Jetzt muss ich es wohl erklären.“", "miene": "freundlich"}, {"text": "Dann frage ich eben Bruno.", "gut": 0, "antwort": "„Fragen Sie ihn“, sagt er, und es wird kühl. Er hat das Licht gedimmt.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Meine Mutter sagt, ich summe sogar im Schlaf.“", "miene": "freundlich"}, {"text": "„Sonntags schlafe ich immer bis Mittag.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Kuchen esse ich am liebsten mit Sahne.“", "miene": "freundlich"}], "antwort": "Er summt drei Takte von einem Hochzeitsmarsch und schlägt sich die Hand vor den Mund. „Das ist mir so herausgerutscht“, sagt er."}
+        ]
+      }
+    ],
+    "e3_3_marlies": [
+      {
+        "handgriff": "befragen",
+        "person": "marlies",
+        "titel": "Eine Berichtigung",
+        "auftrag": "Marlies hat etwas gesehen. Es steht auf keinem Plan.",
+        "satz": "„Es folgt“, sagt sie leise, „eine Beobachtung aus dem Hof. Vom heutigen Nachmittag.“",
+        "schritte": [
+          {"art": "gesicht", "saetze": [{"text": "„Am Nachmittag übe ich immer am Fenster.“", "miene": "ruhig"}, {"text": "„Im Hof war gar nichts los.“", "miene": "freundlich", "verrat": "misstrauisch"}, {"text": "„Es zog. Ich trug einen Schal.“", "miene": "freundlich"}], "antwort": "Drei Sekunden Lächeln. Dann vier. Dann fünf. „Das war eine Falschmeldung“, sagt sie. „Wir berichtigen.“"},
+          {"art": "ton", "text": "„Eine Ansagerin sagt an“, sagt sie und streicht den Rock glatt. „Sie sagt nicht aus.“", "miene": "ruhig", "antworten": [{"text": "Dann machen Sie sich mitschuldig.", "gut": 0, "antwort": "„Woran?“, fragt sie erschrocken. Danach kommt nur noch das Lächeln, und zwar das vom Sender.", "miene": "erschrocken"}, {"text": "Es ist aber wichtig.", "gut": 1, "antwort": "„Das sagt der Wetterbericht auch immer“, sagt sie.", "miene": "ruhig"}, {"text": "Dann kündigen Sie es mir einfach an.", "gut": 2, "antwort": "Sie überlegt, faltet die Hände und holt Luft. „Meine Damen und Herren“, sagt sie, und auf einmal geht es.", "miene": "freundlich"}]}
+        ]
+      }
     ]
   }
 }
