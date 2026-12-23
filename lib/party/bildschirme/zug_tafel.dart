@@ -286,7 +286,7 @@ class WurfErgebnis extends StatelessWidget {
                   }
                 },
                 builder: (context, t, _) => wurf.vonHand
-                    ? Opacity(opacity: ruhig ? 1 : t, child: SizedBox(height: 130, child: FundBild(s.handfund, 7)))
+                    ? Opacity(opacity: ruhig ? 1 : t, child: SizedBox(height: 130, child: FundBild(s.handfund.was, 7, farbe: s.handfund.farbe)))
                     : _Wurfbild(a: wurf.a, b: wurf.b, t: ruhig ? 1 : t),
               ),
             ),

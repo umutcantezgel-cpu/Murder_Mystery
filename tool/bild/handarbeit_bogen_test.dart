@@ -20,7 +20,7 @@ final _rahmen = GlobalKey();
 final _pc = Platform.environment['GERAET'] == 'pc';
 
 Future<void> _bild(WidgetTester t, String name) => t.runAsync(() async {
-  final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: 1);
+  final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: double.parse(Platform.environment['FEIN'] ?? '1'));
   final png = await b.toByteData(format: ui.ImageByteFormat.png);
   File('build/bild/hand_$name${_pc ? '_pc' : ''}.png')
     ..createSync(recursive: true)
@@ -38,7 +38,10 @@ Map<String, Object?> _offen(Map<String, Object?> s) => {
 };
 
 void main() {
-  setUpAll(echteSchriften);
+  setUpAll(() async {
+    await echteSchriften();
+    await echteSymbole();
+  });
   final akte = Platform.environment['AKTE'] ?? 'ravensmoor', nur = Platform.environment['NUR'] ?? '';
   testWidgets('Stellen', (t) async {
     t.view.physicalSize = _pc ? const Size(1280, 720) : const Size(390, 844);

@@ -1,0 +1,276 @@
+{
+  "stellen": {
+    "e2_1_teekiste": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Idris’ Teekiste",
+        "auftrag": "Schieb den Tee beiseite, bis zum Boden.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "funde": [
+          {"id": "heft", "was": "notizbuch", "x": 34, "y": 36, "gross": 1.3, "dreh": -8, "farbe": "7A3A2E", "name": "Ein Heft voller Schachpartien", "text": "„Partie eins, Vorkammer, angenehm kühl“."},
+          {"id": "vertrag", "was": "halbblatt", "x": 68, "y": 68, "fakt": "f_z_idris", "gross": 1.1, "dreh": 7, "name": "Ein Vertrag", "text": "Der Professor hat etwas daruntergeschrieben."},
+          {"id": "tochter", "was": "brief", "x": 68, "y": 68, "ohne": "f_z_idris", "gross": 0.8, "dreh": 7, "name": "Ein Brief seiner Tochter", "text": "Sie fragt, wer beim Schach gewinnt."}
+        ],
+        "dinge": [
+          {"was": "teeblaetter", "lose": true, "x": 30, "y": 34, "gross": 1.5},
+          {"was": "teeblaetter", "lose": true, "x": 42, "y": 40, "gross": 1.4, "dreh": 60},
+          {"was": "teeblaetter", "lose": true, "x": 66, "y": 66, "gross": 1.7, "dreh": 20},
+          {"was": "teeblaetter", "lose": true, "x": 74, "y": 72, "gross": 1.4, "dreh": 100},
+          {"was": "teeblaetter", "lose": true, "x": 30, "y": 78, "gross": 1.4},
+          {"was": "schachfigur", "x": 82, "y": 24},
+          {"was": "schachfigur", "x": 70, "y": 20, "farbe": "4A2D1B", "dreh": 80}
+        ]
+      }
+    ],
+    "e2_1_koffer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Adelheids Koffer",
+        "auftrag": "Er ist schwer und klappert. Räum ihn aus.",
+        "grund": "samt",
+        "rahmen": "koffer",
+        "grundfarbe": "5A2E44",
+        "streu": ["knopf"],
+        "menge": 22,
+        "funde": [
+          {"id": "schild", "was": "ladenschild", "x": 36, "y": 42, "gross": 1, "dreh": -6, "name": "Ein Ladenschild", "text": "„Kuntze, Knöpfe aller Art, Wuppertal“."},
+          {"id": "telegramm", "was": "telegramm", "x": 70, "y": 70, "fakt": "f_z_adelheid", "gross": 0.9, "dreh": 5, "name": "Die Kopie eines Telegramms", "text": "Vom Professor an seine Bank. Die Schrift ist verwischt."},
+          {"id": "laden", "was": "foto", "x": 70, "y": 70, "ohne": "f_z_adelheid", "gross": 0.8, "dreh": 5, "name": "Ein Bild", "text": "Adelheid winkt vor einem kleinen Laden."}
+        ],
+        "dinge": [
+          {"was": "zeitung", "lose": true, "ueber": "schild", "gross": 1.2, "dreh": 10},
+          {"was": "zeitung", "lose": true, "x": 70, "y": 68, "gross": 1.1, "dreh": -12},
+          {"was": "zeitung", "lose": true, "x": 70, "y": 26, "gross": 0.9, "dreh": 24}
+        ]
+      }
+    ],
+    "e2_2_hefte": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Claras Übersetzungshefte",
+        "auftrag": "Blätter um und sieh auch zwischen die Hefte.",
+        "grund": "schreibtisch",
+        "funde": [
+          {"id": "seite", "was": "notizbuch", "x": 34, "y": 40, "gross": 1.4, "dreh": -7, "farbe": "2F5D7E", "name": "Die letzte Seite", "text": "„Nimm drei Zwiebeln.“"},
+          {"id": "verlag", "was": "zettel", "x": 70, "y": 66, "fakt": "f_z_clara", "gross": 1.1, "dreh": 9, "name": "Ein Zettel an den Verlag", "text": "„Titelblatt: Name streichen.“"},
+          {"id": "blume", "was": "bluete", "x": 70, "y": 66, "ohne": "f_z_clara", "gross": 1.3, "name": "Eine gepresste Blume", "text": "Die erste und einzige aus diesem Tal."}
+        ],
+        "dinge": [
+          {"was": "papyrus", "lose": true, "ueber": "seite", "gross": 1.2},
+          {"was": "buch", "lose": true, "x": 70, "y": 64, "gross": 1.05, "farbe": "7A4A2E", "dreh": 6},
+          {"was": "papiere", "lose": true, "x": 40, "y": 80, "gross": 0.8, "dreh": -12},
+          {"was": "pinsel", "x": 82, "y": 26, "dreh": 30},
+          {"was": "tintenfass", "x": 20, "y": 74}
+        ]
+      }
+    ],
+    "e2_2_draht": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Draht mit den Blechdosen",
+        "auftrag": "Leuchte den Haken ab. Nicht klappern!",
+        "grund": "sand",
+        "licht": "dunkel",
+        "funde": [
+          {"id": "band", "was": "klebeband", "x": 56, "y": 42, "sicht": "lampe", "gross": 1.6, "dreh": -8, "name": "Das Papierband des Professors", "text": "Nicht gerissen. Hier kam niemand herein."}
+        ],
+        "dinge": [
+          {"was": "draht", "x": 30, "y": 36, "gross": 2.4},
+          {"was": "blechdose", "x": 22, "y": 60, "gross": 1.4, "text": "Sie klappert schon beim Hinsehen."},
+          {"was": "blechdose", "x": 44, "y": 72, "gross": 1.4, "dreh": 14},
+          {"was": "blechdose", "x": 80, "y": 66, "gross": 1.4, "dreh": -10},
+          {"was": "kiesel", "x": 84, "y": 18}
+        ]
+      }
+    ],
+    "e2_3_hammer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Zwischen den Pinseln",
+        "auftrag": "Einer davon ist kein Pinsel.",
+        "grund": "leinen",
+        "rahmen": "kiste",
+        "grundfarbe": "B59A6E",
+        "funde": [
+          {"id": "hammer", "was": "silberhammer", "x": 52, "y": 54, "gross": 1.4, "dreh": -60, "name": "Der Silberhammer", "text": "Sauber abgewischt."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "hammer", "gross": 1.7, "farbe": "8A7A5C"},
+          {"was": "pinsel", "x": 24, "y": 40, "dreh": 80},
+          {"was": "pinsel", "x": 34, "y": 60, "dreh": 95},
+          {"was": "pinsel", "x": 78, "y": 44, "dreh": 84},
+          {"was": "pinsel", "x": 86, "y": 62, "dreh": 100},
+          {"was": "spachtel", "x": 24, "y": 84}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das leere Samtkissen",
+        "auftrag": "Leuchte flach über den Samt.",
+        "grund": "samt",
+        "licht": "dunkel",
+        "grundfarbe": "3A2A5C",
+        "funde": [
+          {"id": "delle", "was": "staubrand", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.6, "dreh": -10, "name": "Eine Delle im Samt", "text": "Hier gehört der Hammer hin."}
+        ],
+        "dinge": [
+          {"was": "quaste", "x": 12, "y": 14, "farbe": "C79A3F", "dreh": -45},
+          {"was": "quaste", "x": 88, "y": 14, "farbe": "C79A3F", "dreh": 45},
+          {"was": "quaste", "x": 12, "y": 88, "farbe": "C79A3F", "dreh": -135},
+          {"was": "quaste", "x": 88, "y": 88, "farbe": "C79A3F", "dreh": 135}
+        ]
+      }
+    ],
+    "e2_3_kasten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der graue Kasten",
+        "auftrag": "Er ist kalt und er brummt. Sieh hinein.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "grundfarbe": "8A9298",
+        "funde": [
+          {"id": "eis", "was": "eisbecher", "x": 34, "y": 38, "gross": 1.8, "name": "Dattel-Eis", "text": "Der Kasten ist noch halb voll davon."},
+          {"id": "bericht", "was": "halbblatt", "x": 70, "y": 68, "fakt": "f_z_konrad", "gross": 1, "dreh": -8, "name": "Ein Bericht", "text": "Über den eingestürzten Südschacht. Unten ist er abgerissen."},
+          {"id": "sorten", "was": "zettel", "x": 70, "y": 68, "ohne": "f_z_konrad", "gross": 1.1, "dreh": -8, "name": "Eine Liste mit Eissorten", "text": "„Linse“ ist durchgestrichen."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "eis", "gross": 1.6, "farbe": "9A9484"},
+          {"was": "tuch", "lose": true, "x": 70, "y": 66, "gross": 1.5, "farbe": "9A9484"},
+          {"was": "dattel", "x": 60, "y": 24, "gross": 1.3},
+          {"was": "dattel", "x": 74, "y": 30, "gross": 1.2, "dreh": 60},
+          {"was": "dattel", "x": 26, "y": 78, "gross": 1.3, "dreh": -30},
+          {"was": "eis", "x": 46, "y": 82, "gross": 1.2}
+        ]
+      }
+    ],
+    "e3_1_zeichenzelt": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Kartenröhren",
+        "auftrag": "Eine steht falsch herum. Zieh sie heraus.",
+        "grund": "leinen",
+        "rahmen": "kiste",
+        "grundfarbe": "A88E62",
+        "funde": [
+          {"id": "dose", "was": "teedose", "x": 52, "y": 56, "fakt": "f_fundort_clara", "gross": 1.2, "dreh": -5, "name": "Die rote Teedose", "text": "In den Nordflügel gewickelt."},
+          {"id": "kamel", "was": "kamelbild", "x": 52, "y": 56, "ohne": "f_fundort_clara", "gross": 1.1, "dreh": -5, "name": "Eine Zeichnung", "text": "Herr Doktor, das Kamel. Er trägt eine Brille."}
+        ],
+        "dinge": [
+          {"was": "kartenrolle", "lose": true, "x": 52, "y": 50, "gross": 1.35, "dreh": 3},
+          {"was": "kartenrolle", "lose": true, "x": 50, "y": 61, "gross": 1.35, "dreh": -4},
+          {"was": "kartenrolle", "lose": true, "x": 54, "y": 55, "gross": 1.45, "dreh": -1},
+          {"was": "kartenrolle", "lose": true, "x": 48, "y": 24, "gross": 1.3, "dreh": 2},
+          {"was": "kartenrolle", "lose": true, "x": 54, "y": 84, "gross": 1.3, "dreh": 180},
+          {"was": "bleistift", "x": 86, "y": 38, "dreh": 70}
+        ]
+      }
+    ],
+    "e3_1_magazin": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Zahnräder",
+        "auftrag": "Konrads Ersatzteile. Heb die großen an.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "funde": [
+          {"id": "dose", "was": "teedose", "x": 52, "y": 56, "fakt": "f_fundort_konrad", "gross": 1.1, "dreh": 8, "name": "Die rote Teedose", "text": "In einen Putzlappen gewickelt."},
+          {"id": "stulle", "was": "stulle", "x": 52, "y": 56, "ohne": "f_fundort_konrad", "gross": 1, "dreh": 8, "name": "Ein Butterbrot", "text": "Aus dem Januar."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "x": 52, "y": 55, "gross": 1.35, "farbe": "6E7A80"},
+          {"was": "zahnrad", "lose": true, "x": 46, "y": 50, "gross": 2.6},
+          {"was": "zahnrad", "lose": true, "x": 62, "y": 62, "gross": 2.4, "farbe": "C79A3F"},
+          {"was": "zahnrad", "lose": true, "x": 28, "y": 28, "gross": 2.2, "farbe": "B06A3C"},
+          {"was": "zahnrad", "x": 80, "y": 26, "gross": 1.8},
+          {"was": "zahnrad", "x": 24, "y": 78, "gross": 1.6, "farbe": "C79A3F"},
+          {"was": "schraube", "x": 84, "y": 82}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Krüge",
+        "auftrag": "Greif in den Krug Nummer sieben.",
+        "grund": "sand",
+        "funde": [
+          {"id": "dose", "was": "teedose", "x": 56, "y": 60, "fakt": "f_fundort_idris", "gross": 1.05, "dreh": -10, "name": "Die rote Teedose", "text": "Sicher verpackt in Stroh."},
+          {"id": "luft", "was": "tonkrug", "x": 56, "y": 58, "ohne": "f_fundort_idris", "gross": 1.5, "name": "Krug Nummer sieben", "text": "Nichts als sehr alte Luft."}
+        ],
+        "dinge": [
+          {"was": "stroh", "lose": true, "x": 54, "y": 58, "gross": 1.5},
+          {"was": "stroh", "lose": true, "x": 62, "y": 64, "gross": 1.4, "dreh": 50},
+          {"was": "tonkrug", "x": 22, "y": 28, "gross": 1.3},
+          {"was": "tonkrug", "x": 50, "y": 22, "gross": 1.2, "farbe": "A86A48"},
+          {"was": "tonkrug", "x": 80, "y": 28, "gross": 1.3, "farbe": "CFA070"},
+          {"was": "tonscherbe", "x": 22, "y": 80},
+          {"was": "stroh", "x": 82, "y": 86, "gross": 0.8}
+        ]
+      }
+    ],
+    "e3_1_salonzelt": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Adelheids Hutschachtel",
+        "auftrag": "Lauter Seidenpapier. Wo ist der Hut?",
+        "grund": "samt",
+        "rahmen": "kiste",
+        "grundfarbe": "A86A7C",
+        "funde": [
+          {"id": "dose", "was": "teedose", "x": 50, "y": 54, "fakt": "f_fundort_adelheid", "gross": 1.3, "dreh": 6, "name": "Die rote Teedose", "text": "Den Hut hat ein Kamel gefressen."},
+          {"id": "schleife", "was": "hutschleife", "x": 50, "y": 54, "ohne": "f_fundort_adelheid", "gross": 1.5, "dreh": 6, "name": "Eine halbe Schleife", "text": "Mit Bissspuren."}
+        ],
+        "dinge": [
+          {"was": "seidenpapier", "lose": true, "x": 46, "y": 50, "gross": 1.4},
+          {"was": "seidenpapier", "lose": true, "x": 58, "y": 60, "gross": 1.35, "dreh": 70},
+          {"was": "seidenpapier", "lose": true, "x": 28, "y": 30, "gross": 1.15, "dreh": 30},
+          {"was": "seidenpapier", "lose": true, "x": 76, "y": 30, "gross": 1.1, "dreh": 110},
+          {"was": "seidenpapier", "lose": true, "x": 28, "y": 80, "gross": 1.1, "dreh": 160}
+        ]
+      }
+    ],
+    "e3_2_tuer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Steintür",
+        "auftrag": "Mitte, Rand und Ecken. Sieh dir alles an.",
+        "grund": "stein",
+        "grundfarbe": "B8976A",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "siegel", "was": "siegel", "x": 26, "y": 42, "gross": 1.8, "name": "Das rote Siegel", "text": "Am Rand ist es noch weich."},
+          {"id": "daumen", "was": "fingerabdruck", "x": 56, "y": 54, "fakt": "f_k_konrad", "gross": 1.3, "farbe": "1E1C1E", "name": "Ein Daumenabdruck", "text": "Schwarz von Maschinenöl."},
+          {"id": "mond", "was": "mondsiegel", "x": 56, "y": 54, "ohne": "f_k_konrad", "gross": 1.2, "name": "Der Stempel des Professors", "text": "Ein kleiner Mond."},
+          {"id": "stein", "was": "glasstein", "x": 80, "y": 18, "fakt": "f_k_adelheid", "sicht": "lupe", "gross": 0.9, "name": "Ein roter Glasstein", "text": "Fein geschliffen."},
+          {"id": "korn", "was": "kiesel", "x": 80, "y": 18, "ohne": "f_k_adelheid", "sicht": "lupe", "gross": 0.5, "name": "Ein Sandkorn", "text": "Allerdings ein großes."},
+          {"id": "quaste", "was": "quaste", "x": 76, "y": 82, "fakt": "f_k_idris", "sicht": "lupe", "gross": 0.8, "farbe": "2B3478", "name": "Eine blaue Quaste", "text": "Indigo, ganz frisch abgerissen."},
+          {"id": "kaefer", "was": "skarabaeus", "x": 76, "y": 82, "ohne": "f_k_idris", "sicht": "lupe", "gross": 0.8, "name": "Ein Käfer", "text": "Er sieht beleidigt aus."}
+        ],
+        "dinge": [
+          {"was": "kratzer", "x": 40, "y": 20},
+          {"was": "kratzer", "x": 24, "y": 80, "dreh": 60}
+        ]
+      }
+    ],
+    "e3_2_kittel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Claras Zeichenkittel",
+        "auftrag": "Voller Farbe. Sieh in die Falten der Ärmel.",
+        "grund": "leinen",
+        "grundfarbe": "C9C2B0",
+        "funde": [
+          {"id": "masse", "was": "siegelmasse", "x": 60, "y": 62, "fakt": "f_k_clara", "gross": 0.9, "name": "Rote Siegelmasse", "text": "Sie ist noch weich."},
+          {"id": "gummi", "was": "radiergummi", "x": 60, "y": 62, "ohne": "f_k_clara", "gross": 1.2, "dreh": -20, "name": "Ein Radiergummi", "text": "Clara hat ihn seit Ostern gesucht."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "x": 59, "y": 61, "gross": 1.6, "farbe": "BDB5A2"},
+          {"was": "tuch", "lose": true, "x": 30, "y": 34, "gross": 1.5, "farbe": "BDB5A2"},
+          {"was": "fleck", "x": 78, "y": 24, "farbe": "3F6FA0", "gross": 0.8},
+          {"was": "fleck", "x": 24, "y": 74, "farbe": "C79A3F", "gross": 0.7},
+          {"was": "bleistift", "x": 84, "y": 84, "dreh": 40}
+        ]
+      }
+    ]
+  }
+}
