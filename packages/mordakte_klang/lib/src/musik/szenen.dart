@@ -29,6 +29,7 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_wind': (_wind, -23),
   'szene_klimpern': (_klimpern, -24),
   'szene_nadeln': (_nadeln, -28),
+  'szene_kuckuck': (_kuckuck, -22),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -286,4 +287,31 @@ Bus _nadeln(KlangZufall z) {
     _stoss(p, z, ab, 0.5 * a, 0.0011, Filter.band(3400, q: 0.7));
   }
   return _raum(p, raum: Raum.neu(0.25, vor: 0.003, dumpf: 0.6, samen: 938), hall: 0.12, nach: 0.2);
+}
+
+/// Die Kuckucksuhr im Flur: Das Türchen klappt auf, zwei gedackte Holzpfeifen
+/// rufen eine kleine Terz, dahinter schnauft der Balg.
+Bus _kuckuck(KlangZufall z) {
+  final p = Float64List(_n(1.7));
+  _stoss(p, z, 0.0, 0.5, 0.004, Filter.band(1300, q: 0.8));
+  _moden(p, z, 0.0, 0.2, const [(640, 1, 0.05), (1210, 0.6, 0.03)]);
+  void pfeife(double ab, double dauer, double f) {
+    final hauch = Filter.band(f * 2.1, q: 1.2), anblasen = Filter.band(f * 3, q: 2);
+    var ph = 0.0;
+    for (var i = 0; i < _n(dauer) && _n(ab) + i < p.length; i++) {
+      final s = i / musikRate, h = weich(s / 0.022) * weich((dauer - s) / 0.05);
+      // Der Ton steigt beim Anblasen und sackt mit dem Balg ab.
+      ph += zweiPi * f * (1 - 0.018 * math.exp(-s / 0.018) - 0.007 * s / dauer) / musikRate;
+      // Gedackt: fast nur ungerade Teiltöne.
+      final ton = math.sin(ph) + 0.10 * math.sin(3 * ph) + 0.03 * math.sin(2 * ph) + 0.03 * math.sin(5 * ph);
+      final w = z.rauschen();
+      p[_n(ab) + i] += h * (0.5 * ton + 0.10 * hauch.schritt(w) + 0.5 * math.exp(-s / 0.014) * anblasen.schritt(w));
+    }
+  }
+
+  pfeife(0.16, 0.24, 659);
+  pfeife(0.52, 0.42, 554);
+  _stoss(p, z, 1.22, 0.4, 0.004, Filter.band(1000, q: 0.8));
+  _moden(p, z, 1.22, 0.18, const [(520, 1, 0.05), (980, 0.6, 0.03)]);
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.007, dumpf: 0.6, samen: 939), hall: 0.3, nach: 0.7);
 }

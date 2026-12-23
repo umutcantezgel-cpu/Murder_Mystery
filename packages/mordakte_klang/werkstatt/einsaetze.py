@@ -94,7 +94,9 @@ def main(repo, *nur, neu=False):
             platz = akte if sprache == 'de' else f'{sprache}/{akte}'
             for muster, stellen in texte.items():
                 # `…@*` steht für denselben Text mit jeder Figur.
-                for kennung in [k for k in index[platz] if k.startswith(muster[:-1])] if muster.endswith('@*') else [muster]:
+                for kennung in [k for k in index.get(platz, {}) if k.startswith(muster[:-1])] if muster.endswith('@*') else [muster]:
+                    if kennung not in index.get(platz, {}):
+                        continue
                     alt = alle.get(platz, {}).get(kennung)
                     # Schon gemessen, und Aufnahme und Geräusche sind noch dieselben.
                     if not neu and alt and alt['p'] == index[platz][kennung] and sorted(e[1] for e in alt['e']) == sorted(e['klang'] for e in stellen):

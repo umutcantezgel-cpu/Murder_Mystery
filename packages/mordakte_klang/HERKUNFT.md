@@ -17,6 +17,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
+| Fall des Tages | `stimme/tagesfall/*.ogg`, `stimme/en/tagesfall/*.ogg` | Kurzfälle aus `content/tagesfall/faelle.json`, gesprochen mit `werkstatt/stimme.py`; wer wen spricht, steht unter `tagesfall` in `werkstatt/besetzung.json` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
 | Tonprobe und Zeitansagen | `stimme/*_de.ogg`, `stimme/*_en.ogg` | Texte in `werkstatt/ansagen.json`, gesprochen vom Erzähler, zusammengestellt mit `werkstatt/ansagen.py` |
 

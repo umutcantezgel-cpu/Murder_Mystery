@@ -86,6 +86,38 @@ const Map<String, ({String atmosphaere, int halbtoene})> akteKlang = {
   'siegel': (atmosphaere: 'atmo_wueste', halbtoene: -4),
 };
 
+/// Wo die Kurzfälle des Tages spielen. Ein neuer Fall ohne Eintrag klingt nach
+/// der Detektei.
+const Map<String, String> kurzfallOrt = {
+  'trockener-mantel': 'atmo_regen',
+  'kuckuck': 'atmo_morgen',
+  'alter-atlas': 'atmo_salon',
+  'eis-im-glas': 'atmo_garten',
+  'regenbogen': 'atmo_garten',
+  'frischer-schnee': 'atmo_wind',
+  'papagei': 'atmo_salon',
+  'neumond': 'atmo_garten',
+  'frisch-gestrichen': 'atmo_morgen',
+  'schach': 'atmo_salon',
+  'licht-aus': 'atmo_keller',
+  'eisbaeren': 'atmo_salon',
+  'stiller-hund': 'atmo_garten',
+  'ebbe': 'atmo_wind',
+  'weisse-schuhe': 'atmo_morgen',
+  'vollbart': 'atmo_wind',
+  'klavier': 'atmo_salon',
+  'kirschen': 'atmo_morgen',
+  'lange-schatten': 'atmo_morgen',
+  'zeitung': 'atmo_wind',
+  'pauke': 'atmo_studio',
+  'brille': 'atmo_wind',
+  'sonnenuhr': 'atmo_garten',
+  'tiefe-spuren': 'atmo_morgen',
+  'stilles-tal': 'atmo_wind',
+  'polarstern': 'atmo_wind',
+  'kerze': 'atmo_keller',
+};
+
 /// Detektei, Akten, Sammlung, Profil: die Titelmusik im Büro bei Nacht.
 const klangDetektei = Klangbild(musik: 'detektei', atmosphaere: 'atmo_buero');
 
@@ -213,6 +245,16 @@ class Musikregie {
       if (!identical(_besitzer, besitzer) || _lage != null) return;
       _stelle(eigen == null ? klangDetektei : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, atmosphaere: eigen.atmosphaere));
     });
+  }
+
+  /// Der „Fall des Tages“ [fall] liegt auf: Die Titelmusik läuft leiser
+  /// weiter, dahinter klingt der Ort des Falls. [verlassen] gibt sie zurück.
+  void kurzfall(Object besitzer, String fall) {
+    if (_lage != null || identical(_bild, klangGast)) return;
+    _blick?.cancel();
+    _besitzer = besitzer;
+    final z = _zuhause;
+    _stelle(Klangbild(musik: z.musik, zweispurig: z.zweispurig, spannung: z.spannung, pegel: 0.6, atmosphaere: kurzfallOrt[fall] ?? z.atmosphaere));
   }
 
   /// Beim App-Start: Die Detektei beginnt (Klang wartet damit, bis er bereit ist).

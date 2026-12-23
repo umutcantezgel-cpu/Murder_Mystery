@@ -281,5 +281,52 @@
     "vorstellung.konrad": [
       {"de": "klopft er zweimal dagegen", "en": "he knocks on it twice", "klang": "klopfen", "laut": 0.8, "halt": 900}
     ]
+  },
+  "tagesfall": {
+    "kuckuck": [
+      {"de": "ruft er genau ein Mal", "en": "it calls exactly once", "klang": "szene_kuckuck", "laut": 0.9, "halt": 1900}
+    ],
+    "teekanne": [
+      {"de": "ruft drei Bekannte an", "en": "phones three people who know her", "klang": "telefon", "laut": 0.6, "halt": 1900}
+    ],
+    "eis-im-glas": [
+      {"de": "klirren große Eiswürfel", "en": "big ice cubes clinking in it", "klang": "szene_klimpern", "laut": 0.6, "halt": 900}
+    ],
+    "grosses-kino": [
+      {"de": "ging der Projektor kaputt", "en": "the projector broke down", "klang": "szene_flackern", "laut": 0.7, "halt": 1100}
+    ],
+    "roemische-muenze": [
+      {"de": "gibt jemand Fälschungen als echt aus", "en": "passing off fakes as the real thing", "klang": "szene_klimpern", "laut": 0.9, "halt": 1100}
+    ],
+    "licht-aus": [
+      {"de": "im ganzen Haus der Strom aus", "en": "the power was off in the whole building", "klang": "knall", "laut": 0.6, "halt": 900}
+    ],
+    "stiller-hund": [
+      {"de": "dass das ganze Dorf aufwacht", "en": "the whole village wakes up", "klang": "fern_hund", "laut": 1, "halt": 1500}
+    ],
+    "ebbe": [
+      {"de": "im Hafenbüro die alte Schiffsglocke gestohlen", "en": "stolen from the harbour office", "klang": "turmglocke", "laut": 0.5, "halt": 1300}
+    ],
+    "weisse-schuhe": [
+      {"de": "doch jemand hat den Bus genommen", "en": "one of them took the bus", "klang": "fern_auto", "laut": 1, "halt": 1300}
+    ],
+    "klavier": [
+      {"de": "rumpelt die Waschmaschine", "en": "the washing machine is rumbling", "klang": "szene_poltern", "laut": 0.6, "halt": 1000}
+    ],
+    "lange-schatten": [
+      {"de": "Drei Leute mit Kamera sollen in der Nähe gewesen sein", "en": "are said to have been nearby", "klang": "foto", "laut": 0.8, "halt": 700}
+    ],
+    "stilles-tal": [
+      {"de": "die einzige Telefonleitung im Tal ab", "en": "the only telephone line in the valley", "klang": "szene_wind", "laut": 0.9, "halt": 1700}
+    ],
+    "tiefe-spuren": [
+      {"de": "zum Steg und wieder zurück", "en": "to the jetty and back again", "klang": "schritt_sand", "laut": 0.8, "halt": 1700, "mal": 4}
+    ],
+    "kerze": [
+      {"de": "Kerze die bis zum Morgen reicht", "en": "a new candle that lasts until morning", "klang": "streichholz", "laut": 0.8, "halt": 1000}
+    ],
+    "neumond": [
+      {"de": "Straßenlampen gibt es dort nicht", "en": "There are no street lamps there", "klang": "fern_kauz", "laut": 1, "halt": 1600}
+    ]
   }
 }
