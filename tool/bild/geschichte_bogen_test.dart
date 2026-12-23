@@ -254,6 +254,11 @@ void main() {
         });
       }
       await bild('bericht', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})));
+      await bild('bericht_stempel', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})), vorher: () async {
+        await t.tap(find.byIcon(Icons.task_alt_rounded), warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 60));
+        await t.pump(const Duration(milliseconds: 460));
+      });
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
       await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
