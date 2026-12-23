@@ -9,8 +9,8 @@ import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
 import '../../karten/widgets/deck_zeile.dart';
+import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
-import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../stil/mappe/online_bausteine.dart';
@@ -87,9 +87,15 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> {
     super.dispose();
   }
 
+  /// Zahl der Gäste beim letzten Blick: Kommt einer dazu, klopft es.
+  int _gaesteVorher = 0;
+
   void _geaendert() {
     if (!mounted) return;
     setState(() {});
+    final gaeste = _dienst?.gaeste.length ?? 0;
+    if (gaeste > _gaesteVorher && _inLobby) Klang.instanz.spiele('klopfen');
+    _gaesteVorher = gaeste;
     _rollenNachziehen();
     _vorbelegen();
   }
@@ -257,12 +263,18 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> {
                 onPressed: d.offen && d.verbunden && !_startet && _alleBereit && _stand(d).sitzeKlar && !_stand(d).rollenNachziehen ? _starten : null,
               ),
             ],
+            // Am PC und Fernseher bleibt der QR-Code links stehen, während sich rechts der Tisch füllt.
+            linkeSpalte: MRahmen.doppelseite(context) && _raumOffen(d)
+                ? OnlineQrKarte(code: d.raumCode, link: beitrittsLink(d.raumCode), sigel: AkteStil.fuer(d.akteId).sigel, groesse: 232)
+                : null,
             child: _inhalt(context, d),
           ),
         ),
       ),
     );
   }
+
+  bool _raumOffen(GastgeberDienst d) => !_verbindungsFehler && !_verbindet && d.offen;
 
   Widget _inhalt(BuildContext context, GastgeberDienst d) {
     final l = L.of(context);
@@ -295,7 +307,7 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> {
           const _GetrenntHinweis(),
           const SizedBox(height: MMass.s16),
         ],
-        OnlineCodeTafel(code: code, link: link, sigel: AkteStil.fuer(d.akteId).sigel),
+        OnlineCodeTafel(code: code, link: link, sigel: AkteStil.fuer(d.akteId).sigel, mitQr: !MRahmen.doppelseite(context)),
         const SizedBox(height: MMass.s32),
         LobbyTisch(
           stand: stand,
@@ -383,15 +395,18 @@ class _GetrenntHinweis extends StatelessWidget {
 /// Der Raumcode als getipptes Telegramm, daneben (oder darunter) die
 /// Platzkarte mit dem gedruckten QR-Code und dem Siegel der Akte.
 class OnlineCodeTafel extends StatelessWidget {
-  const OnlineCodeTafel({super.key, required this.code, required this.link, required this.sigel});
+  const OnlineCodeTafel({super.key, required this.code, required this.link, required this.sigel, this.mitQr = true});
 
   final String code;
 
-  /// Beitrittsadresse (Web) oder `null` (dann enthält der QR-Code nur den Code).
+  /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
   final String? link;
 
   /// Kürzel der Akte für das Siegel der Platzkarte.
   final String sigel;
+
+  /// `false`, wenn die [OnlineQrKarte] schon woanders auf der Seite steht.
+  final bool mitQr;
 
   void _kopieren(BuildContext context, String text) {
     final l = L.of(context);
@@ -428,7 +443,7 @@ class OnlineCodeTafel extends StatelessWidget {
                 child: Text(
                   anzeige,
                   key: const ValueKey('raumcode'),
-                  style: MPapierSchrift.maschine.copyWith(fontSize: 40, height: 1.15, letterSpacing: 6),
+                  style: MPapierSchrift.maschine.copyWith(fontSize: mitQr ? 40 : 64, height: 1.15, letterSpacing: 6),
                 ),
               ),
             ),
@@ -446,25 +461,8 @@ class OnlineCodeTafel extends StatelessWidget {
         ),
       ),
     );
-    final karte = MOnlineTicket(
-      neigung: 0.01,
-      samen: 9,
-      abschnitt: Row(
-        children: [
-          MSiegel(kuerzel: sigel, groesse: 34),
-          const SizedBox(width: MMass.s12),
-          Expanded(child: Text(oberflaeche.common_nummer(anzeige), style: MPapierSchrift.maschine.copyWith(letterSpacing: 1.5))),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          QrBild(daten: adresse ?? code, semantik: l.online_qr_semantik, groesse: 200),
-          const SizedBox(height: MMass.s12),
-          Text(l.online_qr_hinweis, textAlign: TextAlign.center, style: MPapierSchrift.leise),
-        ],
-      ),
-    );
+    if (!mitQr) return telegramm;
+    final karte = OnlineQrKarte(code: code, link: adresse, sigel: sigel);
     return LayoutBuilder(
       builder: (context, b) {
         if (b.maxWidth >= 600) {
@@ -486,6 +484,43 @@ class OnlineCodeTafel extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Die Platzkarte mit dem gedruckten QR-Code und dem Siegel der Akte.
+class OnlineQrKarte extends StatelessWidget {
+  const OnlineQrKarte({super.key, required this.code, required this.link, required this.sigel, this.groesse = 200});
+
+  final String code;
+
+  /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
+  final String? link;
+  final String sigel;
+  final double groesse;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final adresse = link;
+    return MOnlineTicket(
+      neigung: 0.01,
+      samen: 9,
+      abschnitt: Row(
+        children: [
+          MSiegel(kuerzel: sigel, groesse: 34),
+          const SizedBox(width: MMass.s12),
+          Expanded(child: Text('Nr. ${raumCodeAnzeige(code)}', style: MPapierSchrift.maschine.copyWith(letterSpacing: 1.5))),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          QrBild(daten: adresse ?? code, semantik: l.online_qr_semantik, groesse: groesse),
+          const SizedBox(height: MMass.s12),
+          Text(adresse == null ? l.online_qr_hinweis : l.online_qr_hinweis_web, textAlign: TextAlign.center, style: MPapierSchrift.leise),
+        ],
+      ),
     );
   }
 }

@@ -159,4 +159,28 @@ void main() {
     }
     expect(weg, ['Leiste', 'Oben', 'Unten', 'Oben', 'Leiste', 'Leiste', 'Oben', 'Unten']);
   });
+
+  testWidgets('Blättert der Hauptknopf weiter, landet die Wahl nicht auf „Zurück“ an seiner alten Stelle', (t) async {
+    final nr = ValueNotifier(0);
+    await _zeigen(
+      t,
+      ValueListenableBuilder(
+        valueListenable: nr,
+        builder: (_, n, _) => Column(
+          key: ValueKey(n),
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            MKnopf(text: 'Weiter $n', onPressed: () => nr.value++),
+            if (n > 0) MKnopf(text: 'Zurück $n', art: MKnopfArt.zweit, onPressed: () => nr.value--),
+          ],
+        ),
+      ),
+    );
+    await _taste(t, LogicalKeyboardKey.enter);
+    for (var i = 1; i < 4; i++) {
+      await _taste(t, LogicalKeyboardKey.enter);
+      await t.pump();
+      expect(_gewaehlt(), 'Weiter $i');
+    }
+  });
 }

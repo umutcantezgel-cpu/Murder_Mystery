@@ -21,7 +21,7 @@ Jeder Fall liegt als Akte auf deinem Schreibtisch, mit Dossiers, Protokollen, Fu
 [list]
 [*][b]Solo:[/b] Du ermittelst allein, Bots übernehmen die Gäste.
 [*][b]Ein Gerät reihum:[/b] Jede Person liest ihre Rolle verdeckt und gibt weiter.
-[*][b]Jeder am eigenen Gerät:[/b] Ihr verbindet euch online über einen Raumcode.
+[*][b]Jeder am eigenen Gerät:[/b] Der PC steht am Fernseher, die anderen scannen den QR-Code und spielen am Handy im Browser mit. Nur eine Person braucht das Spiel. Wer weiter weg wohnt, tritt mit dem Raumcode bei.
 [*][b]Auf Papier:[/b] Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.
 [/list]
 
@@ -33,6 +33,7 @@ Jeder Fall ist lösbar. In den meisten Akten wechselt der Täter mit dem Fall-Co
 [list]
 [*]Ein unterbrochener Abend geht später genau dort weiter
 [*]Sammelkarten, Detektivklassen und Ränge als Belohnung
+[*]Ein Erzähler führt durch den Abend, im Solo-Spiel sprechen auch die Verdächtigen, und jede Akte hat ihre eigene Musik
 [*]Spannung ohne blutige Szenen
 [*]Spielbar mit Maus, Tastatur oder Controller
 [*]Keine Werbung, keine Käufe, kein Konto. Solo und reihum auch ohne Internet

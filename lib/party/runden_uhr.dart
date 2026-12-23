@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/runden.dart' show RundenUhr, UhrAktion;
 
+import '../klang/regie.dart';
 import '../stil/mappe/abend1_bausteine.dart';
 import '../stil/mappe/material.dart' show BuerstungMaler, messingVerlauf;
 import '../stil/stil.dart';
@@ -115,6 +116,8 @@ class _RundenUhrAnzeigeState extends State<RundenUhrAnzeige> {
       _takt = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
         setState(() {});
+        // Nur das Gerät, das die Uhr stellt, klingt: Zwanzig Wecker am Tisch wären zu viel.
+        if (widget.steuern != null) Musikregie.instanz.uhr(_uhr.rest(widget.jetzt()));
         if (_uhr.abgelaufen(widget.jetzt())) {
           _takt?.cancel();
           _takt = null;

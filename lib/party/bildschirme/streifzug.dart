@@ -7,6 +7,7 @@ import 'package:mordakte_core/runden.dart' show RundenUhr;
 
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
+import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/fokus_rahmen.dart';
@@ -269,7 +270,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
 
   /// Fokus der Szene und der Bereich der Karten daneben (Tastatur und Controller).
   final _szene = FocusNode(debugLabel: 'MordakteScene');
-  final _papier = FocusNode(debugLabel: 'Streifzugliste', canRequestFocus: false, skipTraversal: true);
+  final _papier = FocusNode(canRequestFocus: false, skipTraversal: true);
 
   /// Treffen, die schon gemeldet sind (je Befragung einmal).
   final Set<String> _gemeldet = {};
@@ -1137,6 +1138,7 @@ class _UhrKurzState extends State<_UhrKurz> {
       _takt = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
         setState(() {});
+        Musikregie.instanz.uhr(widget.uhr.rest(widget.jetzt()));
         if (widget.uhr.abgelaufen(widget.jetzt())) {
           _takt?.cancel();
           _takt = null;

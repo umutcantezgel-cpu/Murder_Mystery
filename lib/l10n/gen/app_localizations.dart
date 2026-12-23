@@ -2902,7 +2902,7 @@ abstract class L {
   /// No description provided for @ach_all_scenarios_desc.
   ///
   /// In de, this message translates to:
-  /// **'Löse jedes Szenario mindestens einmal.'**
+  /// **'Löse jede Akte mindestens einmal.'**
   String get ach_all_scenarios_desc;
 
   /// No description provided for @ach_streak5.
@@ -8772,6 +8772,252 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Bleibt zu, bis die Anklage stimmt'**
   String get nachspiel_zu;
+
+  /// No description provided for @stat_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Abende'**
+  String get stat_abende;
+
+  /// No description provided for @stat_akten.
+  ///
+  /// In de, this message translates to:
+  /// **'Akten'**
+  String get stat_akten;
+
+  /// No description provided for @stat_enden.
+  ///
+  /// In de, this message translates to:
+  /// **'Enden'**
+  String get stat_enden;
+
+  /// No description provided for @stat_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten'**
+  String get stat_karten;
+
+  /// No description provided for @ach_geloest3.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Treffer'**
+  String get ach_geloest3;
+
+  /// No description provided for @ach_geloest3_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Überführe an drei Abenden die richtige Person.'**
+  String get ach_geloest3_desc;
+
+  /// No description provided for @ach_justizirrtum.
+  ///
+  /// In de, this message translates to:
+  /// **'Auch Kommissare irren'**
+  String get ach_justizirrtum;
+
+  /// No description provided for @ach_justizirrtum_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Klage die falsche Person an.'**
+  String get ach_justizirrtum_desc;
+
+  /// No description provided for @ach_abstecher.
+  ///
+  /// In de, this message translates to:
+  /// **'Umwege lohnen sich'**
+  String get ach_abstecher;
+
+  /// No description provided for @ach_abstecher_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring von einem Abstecher etwas mit.'**
+  String get ach_abstecher_desc;
+
+  /// No description provided for @ach_solo.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzelgänger'**
+  String get ach_solo;
+
+  /// No description provided for @ach_solo_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe einen Abend ganz allein ab.'**
+  String get ach_solo_desc;
+
+  /// No description provided for @ach_lang.
+  ///
+  /// In de, this message translates to:
+  /// **'Lange Nacht'**
+  String get ach_lang;
+
+  /// No description provided for @ach_lang_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiele einen langen Abend bis zum Schluss.'**
+  String get ach_lang_desc;
+
+  /// No description provided for @ach_alle_enden.
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Ende einmal'**
+  String get ach_alle_enden;
+
+  /// No description provided for @ach_alle_enden_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erreiche in einer Akte alle vier Enden.'**
+  String get ach_alle_enden_desc;
+
+  /// No description provided for @ach_karten25.
+  ///
+  /// In de, this message translates to:
+  /// **'Dickes Sammelalbum'**
+  String get ach_karten25;
+
+  /// No description provided for @ach_karten25_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Sammle 25 verschiedene Karten.'**
+  String get ach_karten25_desc;
+
+  /// No description provided for @ach_abende10.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammkundschaft'**
+  String get ach_abende10;
+
+  /// No description provided for @ach_abende10_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe zehn Abende ab.'**
+  String get ach_abende10_desc;
+
+  /// Knopf in der Leiste über dem Abend und Titel der Pausenkarte
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get abend_pause;
+
+  /// Pausenkarte, reihum an einem Gerät
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.'**
+  String get abend_pause_text;
+
+  /// Pausenkarte, Solo-Abend
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.'**
+  String get abend_pause_text_solo;
+
+  /// Knopf der Pausenkarte: zurück zur Detektei, der Abend bleibt gespeichert
+  ///
+  /// In de, this message translates to:
+  /// **'Später weiterspielen'**
+  String get abend_pause_verlassen;
+
+  /// No description provided for @abend_belohnung_erfolge.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Erfolge'**
+  String get abend_belohnung_erfolge;
+
+  /// No description provided for @abend_belohnung_garderobe.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Profil: {sachen}'**
+  String abend_belohnung_garderobe(String sachen);
+
+  /// No description provided for @online_qr_hinweis_web.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.'**
+  String get online_qr_hinweis_web;
+
+  /// Profil: Regler für die Musik
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get ton_musik;
+
+  /// Regler im Profil: Lautstärke der Erzählerstimme
+  ///
+  /// In de, this message translates to:
+  /// **'Erzähler'**
+  String get ton_stimme;
+
+  /// Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten
+  ///
+  /// In de, this message translates to:
+  /// **'Plattenkiste'**
+  String get platten_titel;
+
+  /// Profil: Hinweis unter der Überschrift Plattenkiste
+  ///
+  /// In de, this message translates to:
+  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.'**
+  String get platten_hinweis;
+
+  /// Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Noch verschlossen'**
+  String get platten_leer;
+
+  /// Profil: Zusatz für Vorleseprogramme bei der laufenden Platte
+  ///
+  /// In de, this message translates to:
+  /// **'liegt auf'**
+  String get platten_laeuft;
+
+  /// Knopf am Vernehmungsprotokoll (Solo): Die Figur spricht ihre Aussage
+  ///
+  /// In de, this message translates to:
+  /// **'Aussage anhören'**
+  String get aussage_hoeren;
+
+  /// Knopf am Vernehmungsprotokoll, während die Figur spricht
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get aussage_halt;
+
+  /// Wirkung der Pause-Taste und von Start am Controller
+  ///
+  /// In de, this message translates to:
+  /// **'Pause im Abend'**
+  String get rechner_taste_pause;
+
+  /// No description provided for @schreibmaschine_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen'**
+  String get schreibmaschine_tippen;
+
+  /// No description provided for @schreibmaschine_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Leerzeichen'**
+  String get schreibmaschine_leer;
+
+  /// No description provided for @schreibmaschine_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get schreibmaschine_loeschen;
+
+  /// No description provided for @schreibmaschine_umschalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschalten'**
+  String get schreibmaschine_umschalten;
+
+  /// No description provided for @schreibmaschine_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get schreibmaschine_fertig;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

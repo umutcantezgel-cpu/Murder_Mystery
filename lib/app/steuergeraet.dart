@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../stil/eingabe.dart';
 import '../stil/fokus_rahmen.dart';
-import 'steam_tastatur_web.dart' if (dart.library.io) 'steam_tastatur.dart';
+import 'schreibmaschine.dart';
 
 /// Der Controller am Rechner. Das Fenster (`windows/`, `linux/`, `macos/`) meldet
 /// jede Änderung als `pad` über den Kanal `mordakte/fenster`; hier werden daraus
@@ -16,9 +16,12 @@ import 'steam_tastatur_web.dart' if (dart.library.io) 'steam_tastatur.dart';
 /// |---|---|---|
 /// | Kreuz, linker Stick | Pfeile | auswählen, laufen |
 /// | A | Eingabe | drücken, ansprechen, durchsuchen |
-/// | B, Start | Escape | zurück |
+/// | B | Escape | zurück |
+/// | Start | Pause | Pause des Abends, sonst zurück |
 /// | X, Y | L, N | Liste und Notizbuch auf der Karte |
 /// | rechter Stick, LB, RB | Bild auf und ab | lesen |
+///
+/// In einem Textfeld öffnet A die [Schreibmaschine]. Solange sie steht, bekommt sie alle Knöpfe.
 ///
 /// Auch das Steam Deck und jedes Gerät, das Steam als Xbox-Pad weitergibt,
 /// läuft damit ohne eigene Belegung.
@@ -38,11 +41,12 @@ class Steuergeraet {
     (LogicalKeyboardKey.keyN, PhysicalKeyboardKey.keyN, null),
     (LogicalKeyboardKey.pageUp, PhysicalKeyboardKey.pageUp, null),
     (LogicalKeyboardKey.pageDown, PhysicalKeyboardKey.pageDown, null),
+    (LogicalKeyboardKey.pause, PhysicalKeyboardKey.pause, null),
   ];
-  static const _hoch = 0, _runter = 1, _links = 2, _rechts = 3, _eingabe = 4, _zurueck = 5, _liste = 6, _notizbuch = 7, _seiteHoch = 8, _seiteRunter = 9;
+  static const _hoch = 0, _runter = 1, _links = 2, _rechts = 3, _eingabe = 4, _zurueck = 5, _liste = 6, _notizbuch = 7, _seiteHoch = 8, _seiteRunter = 9, _start = 10;
 
   /// Tasten, die sich beim Halten wiederholen: Pfeile und Blättern.
-  static bool _wiederholt(int taste) => taste <= _rechts || taste >= _seiteHoch;
+  static bool _wiederholt(int taste) => taste <= _rechts || taste == _seiteHoch || taste == _seiteRunter;
 
   /// Ab hier gilt der Stick als gedrückt; losgelassen erst deutlich darunter,
   /// damit er an der Grenze nicht flattert.
@@ -70,7 +74,8 @@ class Steuergeraet {
       if (knopf(2) || (quer && stick(-lx, _links))) soll.add(_links);
       if (knopf(3) || (quer && stick(lx, _rechts))) soll.add(_rechts);
       if (knopf(4)) soll.add(_eingabe);
-      if (knopf(5) || knopf(10)) soll.add(_zurueck);
+      if (knopf(5)) soll.add(_zurueck);
+      if (knopf(10)) soll.add(_start);
       if (knopf(6)) soll.add(_liste);
       if (knopf(7)) soll.add(_notizbuch);
       if (knopf(8) || stick(-ry, _seiteHoch)) soll.add(_seiteHoch);
@@ -88,9 +93,7 @@ class Steuergeraet {
     for (final t in soll.difference(_gedrueckt)) {
       _gedrueckt.add(t);
       neu = true;
-      // Im Textfeld holt A die Bildschirmtastatur zurück.
-      if (t == _eingabe && _imTextfeld && oeffneSteamTastatur()) continue;
-      _sende(ui.KeyEventType.down, t);
+      _druecke(ui.KeyEventType.down, t);
     }
     if (neu || !_gedrueckt.any(_wiederholt)) _plane(const Duration(milliseconds: 420));
   }
@@ -101,10 +104,43 @@ class Steuergeraet {
     if (!_gedrueckt.any(_wiederholt)) return;
     _wiederholung = Timer(dauer, () {
       for (final t in _gedrueckt.where(_wiederholt).toList()) {
-        _sende(ui.KeyEventType.repeat, t);
+        _druecke(ui.KeyEventType.repeat, t);
       }
       _plane(const Duration(milliseconds: 130));
     });
+  }
+
+  void _druecke(ui.KeyEventType art, int taste) {
+    final m = Schreibmaschine.instanz;
+    if (!m.offen) {
+      // Im Textfeld holt A die Schreibmaschine.
+      if (taste == _eingabe && art == ui.KeyEventType.down && m.oeffne()) return;
+      return _sende(art, taste);
+    }
+    switch (taste) {
+      case _hoch:
+        m.gehe(TraversalDirection.up);
+      case _runter:
+        m.gehe(TraversalDirection.down);
+      case _links:
+        m.gehe(TraversalDirection.left);
+      case _rechts:
+        m.gehe(TraversalDirection.right);
+      case _eingabe:
+        m.druecke();
+      case _zurueck:
+        m.schliesse();
+      case _liste:
+        m.loesche();
+      case _notizbuch:
+        m.schreibe(' ');
+      case _seiteHoch:
+        m.ruecke(-1);
+      case _seiteRunter:
+        m.ruecke(1);
+      case _start:
+        m.fertig();
+    }
   }
 
   void _sende(ui.KeyEventType art, int taste) {
@@ -122,10 +158,9 @@ class Steuergeraet {
     ));
   }
 
-  static bool get _imTextfeld => FocusManager.instance.primaryFocus?.context?.findAncestorWidgetOfExactType<EditableText>() != null;
-
-  /// Maus und echte Tasten nehmen die Hinweise wieder an sich. Kommt der Fokus mit
-  /// dem Controller in ein Textfeld, holt Steam die Bildschirmtastatur.
+  /// Maus und echte Tasten nehmen die Hinweise wieder an sich. Bekommt ein Textfeld von selbst den
+  /// Fokus (ein Fenster fragt nach dem Namen), steht die Schreibmaschine schon bereit. Wer nur mit
+  /// dem Kreuz daran vorbeikommt, öffnet sie mit A.
   void _horche() {
     if (_horcht) return;
     _horcht = true;
@@ -141,7 +176,7 @@ class Steuergeraet {
       final jetzt = FocusManager.instance.primaryFocus;
       if (identical(jetzt, zuletzt)) return;
       zuletzt = jetzt;
-      if (Eingabe.pad.value && _imTextfeld) oeffneSteamTastatur();
+      if (Eingabe.pad.value && !_gedrueckt.any((t) => t <= _rechts)) scheduleMicrotask(Schreibmaschine.instanz.oeffne);
     });
   }
 }

@@ -3,6 +3,7 @@ import 'package:mordakte_core/runden.dart';
 
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
+import '../aussage_stimme.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -95,14 +96,14 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                   ),
                   const SizedBox(height: 14),
                   if (offen.length == 1)
-                    _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: offen.single))
+                    _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: offen.single, vonSelbst: 0))
                   else
                     _Tisch(
                       blaetter: [
                         for (final (i, g) in offen.indexed)
                           i < offen.length - 1
-                              ? BotSprechblase(sitzung: s, gespraech: g)
-                              : _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g)),
+                              ? BotSprechblase(sitzung: s, gespraech: g, vonSelbst: i)
+                              : _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g, vonSelbst: i)),
                       ],
                     ),
                 ],
@@ -177,9 +178,13 @@ class _Stapel extends StatelessWidget {
 /// mit wem sie spricht, das Thema als getipptes Formularfeld und die Aussage
 /// in Kursive auf dem Blatt.
 class BotSprechblase extends StatelessWidget {
-  const BotSprechblase({super.key, required this.sitzung, required this.gespraech});
+  const BotSprechblase({super.key, required this.sitzung, required this.gespraech, this.vonSelbst});
   final PartySitzung sitzung;
   final BotGespraech gespraech;
+
+  /// Die Figur spricht, sobald ihr Protokoll obenauf liegt (nicht im Notizbuch). Liegen mehrere
+  /// nebeneinander, sprechen sie in dieser Reihenfolge.
+  final int? vonSelbst;
 
   @override
   Widget build(BuildContext context) {
@@ -207,6 +212,7 @@ class BotSprechblase extends StatelessWidget {
         ],
       ],
     );
+    final hoeren = AussageStimme(sitzung: s, kennung: g.id, text: g.text, vonSelbst: vonSelbst);
     return MBlatt(
       key: ValueKey(g.id),
       randFarbe: farbe,
@@ -223,7 +229,11 @@ class BotSprechblase extends StatelessWidget {
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
-                    children: [Align(alignment: Alignment.centerLeft, child: foto), const SizedBox(height: 10), namen],
+                    children: [
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [foto, hoeren]),
+                      const SizedBox(height: 10),
+                      namen,
+                    ],
                   )
                 : Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,6 +241,7 @@ class BotSprechblase extends StatelessWidget {
                       foto,
                       const SizedBox(width: 14),
                       Expanded(child: Padding(padding: const EdgeInsets.only(top: 2), child: namen)),
+                      hoeren,
                     ],
                   ),
           ),

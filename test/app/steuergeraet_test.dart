@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/app/schreibmaschine.dart';
 import 'package:mordakte/app/steuergeraet.dart';
 import 'package:mordakte/app/tastatur.dart';
+import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/stil/stil.dart';
 
 void main() {
@@ -60,7 +62,7 @@ void main() {
     expect(HardwareKeyboard.instance.physicalKeysPressed, isEmpty);
   });
 
-  testWidgets('Aus dem Textfeld führen Kreuz und A heraus', (tester) async {
+  testWidgets('Aus dem Textfeld führt das Kreuz heraus', (tester) async {
     var gedrueckt = 0;
     final feld = FocusNode();
     addTearDown(feld.dispose);
@@ -81,14 +83,114 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
     }
 
-    for (final weg in [runter, a]) {
-      feld.requestFocus();
+    feld.requestFocus();
+    await tester.pump();
+    await druecke(runter);
+    expect(feld.hasFocus, isFalse);
+    await druecke(a);
+    expect(gedrueckt, 1);
+  });
+
+  testWidgets('Die Schreibmaschine füllt zwei Felder und schickt sie ab', (tester) async {
+    final code = TextEditingController(), name = TextEditingController();
+    addTearDown(code.dispose);
+    addTearDown(name.dispose);
+    final gesendet = <String>[], geaendert = <String>[];
+    await tester.pumpWidget(MaterialApp(
+      theme: buildMordakteTheme(),
+      locale: const Locale('de'),
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
+      builder: (context, kind) => Tastatur(zurueck: () async => true, child: kind!),
+      home: Scaffold(
+        body: Column(children: [
+          MKnopf(text: 'Oben', art: MKnopfArt.zweit, onPressed: () {}),
+          TextField(controller: code, textCapitalization: TextCapitalization.characters, textInputAction: TextInputAction.next),
+          TextField(
+            controller: name,
+            maxLength: 6,
+            textCapitalization: TextCapitalization.words,
+            onChanged: geaendert.add,
+            onSubmitted: gesendet.add,
+          ),
+        ]),
+      ),
+    ));
+    await tester.pump();
+    Future<void> druecke(int taste) async {
+      pad(taste);
       await tester.pump();
-      await druecke(weg);
-      expect(feld.hasFocus, isFalse);
+      pad(0);
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    const links = 1 << 2, rechts = 1 << 3, x = 1 << 6, y = 1 << 7, start = 1 << 10;
+    final maschine = Schreibmaschine.instanz;
+    // Vorbeigehen öffnet sie nicht, erst A im Feld.
+    Focus.of(tester.element(find.text('Oben'))).requestFocus();
+    await tester.pump();
+    await druecke(runter);
+    expect(Schreibmaschine.textfeld, isNotNull);
+    expect(maschine.offen, isFalse);
+    await druecke(a);
+    expect(maschine.offen, isTrue);
+
+    // Q, darunter A, zurück hoch zu Q, daneben W; der Raumcode bleibt groß und ohne Leerzeichen.
+    await druecke(a);
+    await druecke(runter);
+    await druecke(a);
+    await druecke(1 << 0);
+    await druecke(rechts);
+    await druecke(a);
+    await druecke(y);
+    expect(code.text, 'QAW');
+    await druecke(x);
+    expect(code.text, 'QA');
+
+    // Start geht zum nächsten Feld, und die Maschine bleibt stehen.
+    await druecke(start);
+    expect(maschine.offen, isTrue);
+    await druecke(a);
+    await druecke(rechts);
+    await druecke(a);
+    await druecke(y);
+    await druecke(links);
+    await druecke(a);
+    expect(name.text, 'Qw Q', reason: 'Jedes Wort beginnt groß.');
+    for (var i = 0; i < 4; i++) {
       await druecke(a);
     }
-    expect(gedrueckt, 2);
+    expect(name.text, 'Qw Qqq', reason: 'Die Höchstlänge des Feldes gilt.');
+    expect(geaendert.last, 'Qw Qqq');
+    await druecke(start);
+    expect(maschine.offen, isFalse);
+    expect(gesendet, ['Qw Qqq']);
+
+    // Ein Finger auf der Taste schreibt auch, eine echte Taste räumt die Maschine weg.
+    await tester.tap(find.byType(TextField).last);
+    await druecke(a);
+    await druecke(x);
+    await tester.tap(find.bySemanticsLabel('e'));
+    await tester.pump();
+    expect(name.text, 'Qw Qqe');
+    expect(maschine.offen, isTrue);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+    await tester.pump();
+    expect(maschine.offen, isFalse);
+
+    // Verschwindet die Seite samt Feld, geht die Maschine mit.
+    await druecke(a);
+    expect(find.text('Fertig'), findsWidgets);
+    await tester.pumpWidget(MaterialApp(
+      theme: buildMordakteTheme(),
+      locale: const Locale('de'),
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
+      builder: (context, kind) => Tastatur(zurueck: () async => true, child: kind!),
+      home: Scaffold(body: MKnopf(text: 'Neu', onPressed: () {})),
+    ));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Fertig'), findsNothing);
   });
 
   testWidgets('Vor der Wahl führt A zur ersten Karte, nicht zu „Zurück“ oder einem Schalter', (tester) async {

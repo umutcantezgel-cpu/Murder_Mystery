@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../klang/aufnahmen.dart';
 import '../l10n/sprache.dart';
 
 /// Merkt sich die gewählte Sprache und kennt, was es in ihr schon gibt.
@@ -19,6 +20,8 @@ abstract final class Sprachwahl {
   /// Vor `runApp`: die gewählte Sprache der letzten Sitzung; ohne Wahl die des Geräts
   /// ([fuerGeraet]). `--dart-define=SPRACHE=…` geht vor.
   static Future<void> starten() async {
+    sprache.addListener(_stimmeFolgt);
+    _stimmeFolgt();
     if (const bool.hasEnvironment('SPRACHE')) return;
     String? gemerkt;
     try {
@@ -28,6 +31,9 @@ abstract final class Sprachwahl {
     }
     sprache.value = _bekannt(gemerkt) ? gemerkt! : fuerGeraet(WidgetsBinding.instance.platformDispatcher.locales);
   }
+
+  /// Aufnahmen gibt es je Sprache. Fehlen sie, bleibt der Erzähler still, statt deutsch zu sprechen.
+  static void _stimmeFolgt() => Aufnahmen.instanz.sprache = sprache.value;
 
   /// Die erste Sprache aus der Rangliste des Geräts, die das Spiel spricht, sonst Englisch.
   static String fuerGeraet(List<Locale> liste) =>

@@ -10,6 +10,7 @@ import '../stil/widgets/m_abschnitt.dart';
 import '../stil/widgets/m_fokus_fang.dart';
 import '../stil/widgets/roll_flaeche.dart';
 import 'rechner.dart';
+import 'schreibmaschine.dart';
 import 'steuergeraet.dart';
 
 /// Bedienung mit Tastatur und Controller für alle Bildschirme.
@@ -59,6 +60,7 @@ class _TastaturState extends State<Tastatur> {
     SingleActivator(LogicalKeyboardKey.enter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.numpadEnter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false): MZurueckIntent(),
+    SingleActivator(LogicalKeyboardKey.pause, includeRepeats: false): MPauseIntent(),
     SingleActivator(LogicalKeyboardKey.pageUp): _SeiteIntent(-0.8),
     SingleActivator(LogicalKeyboardKey.pageDown): _SeiteIntent(0.8),
   };
@@ -157,7 +159,7 @@ class _TastaturState extends State<Tastatur> {
     final jetzt = primaryFocus;
     final ort = jetzt?.context;
     if (jetzt == null || ort == null || MAbschnittswechsel.ruht(ort)) return;
-    // Aus dem Textfeld führt A am Controller zum Hauptknopf des Fensters.
+    // Aus einem Textfeld, in das die Schreibmaschine nicht schreiben kann, führt A am Controller zum Hauptknopf.
     if (_imTextfeld) {
       final bereich = jetzt.enclosingScope;
       if (bereich != null) MFokus.hauptknopf(bereich)?.requestFocus();
@@ -172,6 +174,14 @@ class _TastaturState extends State<Tastatur> {
     MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt)?.requestFocus();
   }
 
+  void _zurueck() {
+    if (_imTextfeld && !Eingabe.pad.value) {
+      primaryFocus?.unfocus();
+    } else {
+      unawaited(widget.zurueck());
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Shortcuts(
         shortcuts: _tasten,
@@ -179,16 +189,8 @@ class _TastaturState extends State<Tastatur> {
           actions: {
             _PfeilIntent: _Pfeil(_gehe),
             _DrueckenIntent: _Druecken(_druecke),
-            MZurueckIntent: CallbackAction<MZurueckIntent>(
-              onInvoke: (_) {
-                if (_imTextfeld) {
-                  primaryFocus?.unfocus();
-                } else {
-                  unawaited(widget.zurueck());
-                }
-                return null;
-              },
-            ),
+            MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => _zurueck()),
+            MPauseIntent: CallbackAction<MPauseIntent>(onInvoke: (_) => _zurueck()),
             _SeiteIntent: CallbackAction<_SeiteIntent>(
               onInvoke: (i) {
                 final ort = primaryFocus?.context;
@@ -197,7 +199,7 @@ class _TastaturState extends State<Tastatur> {
               },
             ),
           },
-          child: FocusTraversalGroup(policy: _regel, child: FokusRahmen(child: widget.child)),
+          child: FocusTraversalGroup(policy: _regel, child: SchreibmaschinenTisch(child: FokusRahmen(child: widget.child))),
         ),
       );
 }
@@ -208,14 +210,14 @@ class _Pfeil extends Action<_PfeilIntent> {
   final void Function(TraversalDirection) gehe;
 
   /// Im Textfeld bewegen links und rechts die Schreibmarke, hoch und runter
-  /// verlassen ein einzeiliges Feld.
+  /// verlassen ein einzeiliges Feld. Der Controller verlässt es in jede Richtung.
   @override
   bool isEnabled(_PfeilIntent intent) {
     if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) return false;
     final feld = _TastaturState._textfeld;
-    if (feld == null) return true;
+    if (feld == null || Eingabe.pad.value) return true;
     final senkrecht = intent.richtung == TraversalDirection.up || intent.richtung == TraversalDirection.down;
-    return senkrecht && (feld.maxLines == 1 || Eingabe.pad.value);
+    return senkrecht && feld.maxLines == 1;
   }
 
   @override

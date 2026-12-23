@@ -4,6 +4,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/mordakte_core.dart' as kern show abendMinutenCa;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
+import '../../klang/aufnahmen.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/gaesteliste.dart';
@@ -68,7 +69,11 @@ class EinrichtungsWerte extends ChangeNotifier {
 
   /// Rundendauer in Minuten (eine der [minutenOptionen]).
   int minuten;
-  bool stimme = false;
+
+  /// Erzählerstimme. Ohne eigene Wahl liest sie im Solo vor, wenn die Akte
+  /// eingesprochen ist; am Tisch lesen die Leute gern selbst.
+  bool get stimme => _stimme ?? (_solo && Aufnahmen.instanz.gibtEs(sitzung.daten.fall));
+  bool? _stimme;
 
   /// Kurzer oder langer Abend; lang nur bei [langfassung] und nie im Druckspiel.
   Abendfassung fassung = Abendfassung.kurz;
@@ -240,7 +245,7 @@ class EinrichtungsWerte extends ChangeNotifier {
   }
 
   void setzeStimme(bool wert) {
-    stimme = wert;
+    _stimme = wert;
     notifyListeners();
   }
 
@@ -485,10 +490,21 @@ class PersonenAbschnitt extends _Abschnitt {
         // Reihum: Wer welche Figur spielt, tauscht man über die Porträts.
         if (!solo) Text(_texte(context).abend_tausch_hinweis, key: const ValueKey('tausch-hinweis'), style: MPapierSchrift.leise),
         const SizedBox(height: MMass.s16),
-        for (var i = 0; i < rollen.length; i++) _rollenZeile(rollen[i], i),
+        if (solo) _bots(rollen) else for (var i = 0; i < rollen.length; i++) _rollenZeile(rollen[i], i),
       ],
     );
   }
+
+  /// Die Bot-Rollen haben kein Namensfeld: Auf breitem Papier stehen sie zu zweit oder dritt nebeneinander.
+  Widget _bots(List<String> rollen) => LayoutBuilder(
+        builder: (context, box) {
+          final skala = MediaQuery.textScalerOf(context).scale(1);
+          final spalten = (box.maxWidth / (240 * (skala < 1 ? 1 : skala))).floor().clamp(1, 3);
+          return Wrap(
+            children: [for (var i = 0; i < rollen.length; i++) SizedBox(width: box.maxWidth / spalten, child: _rollenZeile(rollen[i], i))],
+          );
+        },
+      );
 
   /// Fotoabzug einer Rolle. Reihum ist er eine Tippfläche: Zwei Porträts
   /// nacheinander antippen tauscht die Namen beider Rollen

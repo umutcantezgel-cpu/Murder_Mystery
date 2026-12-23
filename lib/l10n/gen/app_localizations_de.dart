@@ -1637,7 +1637,7 @@ class LDe extends L {
   String get ach_all_scenarios => 'Alle Akten geschlossen';
 
   @override
-  String get ach_all_scenarios_desc => 'Löse jedes Szenario mindestens einmal.';
+  String get ach_all_scenarios_desc => 'Löse jede Akte mindestens einmal.';
 
   @override
   String get ach_streak5 => 'Stammgast im Präsidium';
@@ -5094,4 +5094,134 @@ class LDe extends L {
 
   @override
   String get nachspiel_zu => 'Bleibt zu, bis die Anklage stimmt';
+
+  @override
+  String get stat_abende => 'Abende';
+
+  @override
+  String get stat_akten => 'Akten';
+
+  @override
+  String get stat_enden => 'Enden';
+
+  @override
+  String get stat_karten => 'Karten';
+
+  @override
+  String get ach_geloest3 => 'Drei Treffer';
+
+  @override
+  String get ach_geloest3_desc =>
+      'Überführe an drei Abenden die richtige Person.';
+
+  @override
+  String get ach_justizirrtum => 'Auch Kommissare irren';
+
+  @override
+  String get ach_justizirrtum_desc => 'Klage die falsche Person an.';
+
+  @override
+  String get ach_abstecher => 'Umwege lohnen sich';
+
+  @override
+  String get ach_abstecher_desc => 'Bring von einem Abstecher etwas mit.';
+
+  @override
+  String get ach_solo => 'Einzelgänger';
+
+  @override
+  String get ach_solo_desc => 'Schließe einen Abend ganz allein ab.';
+
+  @override
+  String get ach_lang => 'Lange Nacht';
+
+  @override
+  String get ach_lang_desc => 'Spiele einen langen Abend bis zum Schluss.';
+
+  @override
+  String get ach_alle_enden => 'Jedes Ende einmal';
+
+  @override
+  String get ach_alle_enden_desc => 'Erreiche in einer Akte alle vier Enden.';
+
+  @override
+  String get ach_karten25 => 'Dickes Sammelalbum';
+
+  @override
+  String get ach_karten25_desc => 'Sammle 25 verschiedene Karten.';
+
+  @override
+  String get ach_abende10 => 'Stammkundschaft';
+
+  @override
+  String get ach_abende10_desc => 'Schließe zehn Abende ab.';
+
+  @override
+  String get abend_pause => 'Pause';
+
+  @override
+  String get abend_pause_text =>
+      'Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.';
+
+  @override
+  String get abend_pause_text_solo =>
+      'Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.';
+
+  @override
+  String get abend_pause_verlassen => 'Später weiterspielen';
+
+  @override
+  String get abend_belohnung_erfolge => 'Neue Erfolge';
+
+  @override
+  String abend_belohnung_garderobe(String sachen) {
+    return 'Neu im Profil: $sachen';
+  }
+
+  @override
+  String get online_qr_hinweis_web =>
+      'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.';
+
+  @override
+  String get ton_musik => 'Musik';
+
+  @override
+  String get ton_stimme => 'Erzähler';
+
+  @override
+  String get platten_titel => 'Plattenkiste';
+
+  @override
+  String get platten_hinweis =>
+      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.';
+
+  @override
+  String get platten_leer => 'Noch verschlossen';
+
+  @override
+  String get platten_laeuft => 'liegt auf';
+
+  @override
+  String get aussage_hoeren => 'Aussage anhören';
+
+  @override
+  String get aussage_halt => 'Anhalten';
+
+  @override
+  String get rechner_taste_pause => 'Pause im Abend';
+
+  @override
+  String get schreibmaschine_tippen => 'Tippen';
+
+  @override
+  String get schreibmaschine_leer => 'Leerzeichen';
+
+  @override
+  String get schreibmaschine_loeschen => 'Löschen';
+
+  @override
+  String get schreibmaschine_umschalten => 'Umschalten';
+
+  @override
+  String get schreibmaschine_fertig => 'Fertig';
 }

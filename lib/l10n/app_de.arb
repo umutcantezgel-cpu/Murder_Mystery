@@ -986,7 +986,7 @@
   "ach_secret": "Das Geheimnis",
   "ach_secret_desc": "Entdecke ein geheimes Ende.",
   "ach_all_scenarios": "Alle Akten geschlossen",
-  "ach_all_scenarios_desc": "Löse jedes Szenario mindestens einmal.",
+  "ach_all_scenarios_desc": "Löse jede Akte mindestens einmal.",
   "ach_streak5": "Stammgast im Präsidium",
   "ach_streak5_desc": "Ermittle fünf Tage in Folge.",
   "ach_ghost_helper": "Stimme aus dem Jenseits",
@@ -4257,9 +4257,23 @@
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
   },
   "common_nummer": "Nr. {nr}",
-  "@common_nummer": {"description": "Laufende Nummer auf Karten und Ausweisen", "placeholders": {"nr": {"type": "String"}}},
+  "@common_nummer": {
+    "description": "Laufende Nummer auf Karten und Ausweisen",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      }
+    }
+  },
   "common_zitat": "„{text}“",
-  "@common_zitat": {"description": "Wörtliche Rede in den Anführungszeichen der Sprache", "placeholders": {"text": {"type": "String"}}},
+  "@common_zitat": {
+    "description": "Wörtliche Rede in den Anführungszeichen der Sprache",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "rechner_titel": "Bildschirm",
   "@rechner_titel": {
     "description": "Profil am Rechner: Abschnitt mit Vollbild und Größe"
@@ -4378,9 +4392,18 @@
     }
   },
   "sprache_titel": "Sprache",
-  "@sprache_titel": {"description": "Profil: Abschnitt mit der Sprache des Spiels"},
+  "@sprache_titel": {
+    "description": "Profil: Abschnitt mit der Sprache des Spiels"
+  },
   "sprache_fehlt": "Noch auf Deutsch: {akten}",
-  "@sprache_fehlt": {"description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt", "placeholders": {"akten": {"type": "String"}}},
+  "@sprache_fehlt": {
+    "description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt",
+    "placeholders": {
+      "akten": {
+        "type": "String"
+      }
+    }
+  },
   "wahrheit_titel": "{n, select, 4{Vier Wahrheiten} other{{n} Wahrheiten}}",
   "@wahrheit_titel": {
     "description": "Seite einer Akte: Kopf über den Umschlägen, einer je möglichem Täter",
@@ -4463,5 +4486,92 @@
   "nachspiel_zu": "Bleibt zu, bis die Anklage stimmt",
   "@nachspiel_zu": {
     "description": "Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag"
-  }
+  },
+  "stat_abende": "Abende",
+  "stat_akten": "Akten",
+  "stat_enden": "Enden",
+  "stat_karten": "Karten",
+  "ach_geloest3": "Drei Treffer",
+  "ach_geloest3_desc": "Überführe an drei Abenden die richtige Person.",
+  "ach_justizirrtum": "Auch Kommissare irren",
+  "ach_justizirrtum_desc": "Klage die falsche Person an.",
+  "ach_abstecher": "Umwege lohnen sich",
+  "ach_abstecher_desc": "Bring von einem Abstecher etwas mit.",
+  "ach_solo": "Einzelgänger",
+  "ach_solo_desc": "Schließe einen Abend ganz allein ab.",
+  "ach_lang": "Lange Nacht",
+  "ach_lang_desc": "Spiele einen langen Abend bis zum Schluss.",
+  "ach_alle_enden": "Jedes Ende einmal",
+  "ach_alle_enden_desc": "Erreiche in einer Akte alle vier Enden.",
+  "ach_karten25": "Dickes Sammelalbum",
+  "ach_karten25_desc": "Sammle 25 verschiedene Karten.",
+  "ach_abende10": "Stammkundschaft",
+  "ach_abende10_desc": "Schließe zehn Abende ab.",
+  "abend_pause": "Pause",
+  "@abend_pause": {
+    "description": "Knopf in der Leiste über dem Abend und Titel der Pausenkarte"
+  },
+  "abend_pause_text": "Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.",
+  "@abend_pause_text": {
+    "description": "Pausenkarte, reihum an einem Gerät"
+  },
+  "abend_pause_text_solo": "Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.",
+  "@abend_pause_text_solo": {
+    "description": "Pausenkarte, Solo-Abend"
+  },
+  "abend_pause_verlassen": "Später weiterspielen",
+  "@abend_pause_verlassen": {
+    "description": "Knopf der Pausenkarte: zurück zur Detektei, der Abend bleibt gespeichert"
+  },
+  "abend_belohnung_erfolge": "Neue Erfolge",
+  "abend_belohnung_garderobe": "Neu im Profil: {sachen}",
+  "@abend_belohnung_garderobe": {
+    "placeholders": {
+      "sachen": {
+        "type": "String"
+      }
+    }
+  },
+  "online_qr_hinweis_web": "Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.",
+  "ton_musik": "Musik",
+  "@ton_musik": {
+    "description": "Profil: Regler für die Musik"
+  },
+  "ton_stimme": "Erzähler",
+  "@ton_stimme": {
+    "description": "Regler im Profil: Lautstärke der Erzählerstimme"
+  },
+  "platten_titel": "Plattenkiste",
+  "@platten_titel": {
+    "description": "Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten"
+  },
+  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.",
+  "@platten_hinweis": {
+    "description": "Profil: Hinweis unter der Überschrift Plattenkiste"
+  },
+  "platten_leer": "Noch verschlossen",
+  "@platten_leer": {
+    "description": "Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat"
+  },
+  "platten_laeuft": "liegt auf",
+  "@platten_laeuft": {
+    "description": "Profil: Zusatz für Vorleseprogramme bei der laufenden Platte"
+  },
+  "aussage_hoeren": "Aussage anhören",
+  "@aussage_hoeren": {
+    "description": "Knopf am Vernehmungsprotokoll (Solo): Die Figur spricht ihre Aussage"
+  },
+  "aussage_halt": "Anhalten",
+  "@aussage_halt": {
+    "description": "Knopf am Vernehmungsprotokoll, während die Figur spricht"
+  },
+  "rechner_taste_pause": "Pause im Abend",
+  "@rechner_taste_pause": {
+    "description": "Wirkung der Pause-Taste und von Start am Controller"
+  },
+  "schreibmaschine_tippen": "Tippen",
+  "schreibmaschine_leer": "Leerzeichen",
+  "schreibmaschine_loeschen": "Löschen",
+  "schreibmaschine_umschalten": "Umschalten",
+  "schreibmaschine_fertig": "Fertig"
 }

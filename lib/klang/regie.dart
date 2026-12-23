@@ -1,0 +1,386 @@
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
+
+import '../party/sitzung.dart';
+import 'klang.dart';
+
+/// Was der Abend gerade hergibt, soweit es alle am Tisch wissen dürfen. Die
+/// Musik verrät nie mehr als der Bildschirm: keine Rolle, keinen Verdacht, das
+/// Ende erst mit der Auflösung.
+@immutable
+class AbendLage {
+  const AbendLage({required this.akte, required this.phase, this.runde = 0, this.ende, this.allein = false});
+
+  final String akte;
+  final PartyPhase phase;
+  final int runde;
+
+  /// Kennung des Endes (`ende_meister` …), erst ab der Auflösung.
+  final String? ende;
+
+  /// Solo: Niemand am Tisch redet dazwischen, die Musik darf lauter sein.
+  final bool allein;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AbendLage && other.akte == akte && other.phase == phase && other.runde == runde && other.ende == ende && other.allein == allein;
+
+  @override
+  int get hashCode => Object.hash(akte, phase, runde, ende, allein);
+}
+
+/// Was sich zwischen zwei Meldungen des Abends ändern kann und dabei klingt.
+@immutable
+class Augenblick {
+  const Augenblick({required this.phase, required this.runde, this.befragung = false, this.dia, this.figur, this.notizen = 0, this.angeklagt = false, this.fund});
+
+  final PartyPhase phase;
+  final int runde;
+
+  /// Der Abend führt Befragungen (Modell befragung).
+  final bool befragung;
+
+  /// Bild der laufenden Diashow, sonst `null`.
+  final int? dia;
+
+  /// Figur, die sich gerade vorstellt.
+  final String? figur;
+
+  /// Zahl der Aussagen im Notizbuch.
+  final int notizen;
+  final bool angeklagt;
+  final Object? fund;
+}
+
+/// Musik, Spannung und Atmosphäre zu einer Lage.
+@immutable
+class Klangbild {
+  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false});
+
+  final String? musik;
+  final bool zweispurig;
+  final double pegel, spannung;
+  final String? atmosphaere;
+
+  /// Lange Abschnitte: Die Musik setzt zwischendurch aus.
+  final bool pausen;
+}
+
+/// Akten mit eigener Musik: Atmosphäre des Abends und Halbtöne von D bis zum
+/// Grundton des Stücks (danach richten sich die Einsätze).
+const Map<String, ({String atmosphaere, int halbtoene})> akteKlang = {
+  'schlosskeller': (atmosphaere: 'atmo_keller', halbtoene: -2),
+  'gewoelbe': (atmosphaere: 'atmo_wind', halbtoene: 0),
+  'ravensmoor': (atmosphaere: 'atmo_salon', halbtoene: -3),
+  'nachtexpress': (atmosphaere: 'atmo_zug', halbtoene: 2),
+  'blue_palm': (atmosphaere: 'atmo_neon', halbtoene: 4),
+  'sendeschluss': (atmosphaere: 'atmo_studio', halbtoene: 3),
+  'abendfrieden': (atmosphaere: 'atmo_garten', halbtoene: -5),
+  'siegel': (atmosphaere: 'atmo_wueste', halbtoene: -4),
+};
+
+/// Detektei, Akten, Sammlung, Profil: die Titelmusik im Büro bei Nacht.
+const klangDetektei = Klangbild(musik: 'detektei', atmosphaere: 'atmo_buero');
+
+/// Gastgeräte schweigen: In einem Raum spielt nur das Gerät des Gastgebers.
+const klangGast = Klangbild(musik: null, atmosphaere: null);
+
+/// Das Klangbild einer Lage. Je später der Abend, desto mehr Spannung.
+Klangbild klangbildFuer(AbendLage l) {
+  final eigen = akteKlang[l.akte];
+  final atmo = eigen?.atmosphaere ?? 'atmo_buero';
+  final r = l.runde.clamp(0, 3);
+  Klangbild akte(double pegel, double spannung, {bool pausen = false}) => Klangbild(
+        // Eine Akte ohne eigene Musik ermittelt zur Titelmusik.
+        musik: eigen == null ? 'detektei' : l.akte,
+        zweispurig: eigen != null,
+        pegel: pegel,
+        spannung: spannung,
+        atmosphaere: atmo,
+        pausen: pausen,
+      );
+  // Am Tisch wird geredet: die ruhige Fassung des Stücks, leise, mit Pausen.
+  Klangbild ruhig(double pegel, {bool pausen = false}) =>
+      eigen == null ? akte(pegel, 0, pausen: pausen) : Klangbild(musik: '${l.akte}_ruhig', pegel: pegel, atmosphaere: atmo, pausen: pausen);
+  Klangbild fest(String musik, double pegel) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmo);
+  return switch (l.phase) {
+    PartyPhase.titel || PartyPhase.einrichtung => klangDetektei,
+    PartyPhase.rollen => ruhig(0.6, pausen: true),
+    PartyPhase.intro => akte(0.8, 0.15),
+    PartyPhase.gespraeche => ruhig(l.allein ? 0.75 : 0.55, pausen: true),
+    PartyPhase.entscheidungen => akte(0.85, 0.15 + 0.2 * r),
+    PartyPhase.gruppenwahl => akte(0.8, 0.35 + 0.2 * r),
+    PartyPhase.bonus || PartyPhase.resuemee => ruhig(0.65),
+    PartyPhase.anklage => fest('anklage', 0.9),
+    PartyPhase.finale => fest('finale', 0.8),
+    PartyPhase.aufloesung || PartyPhase.ende => fest(_gutesEnde(l.ende) ? 'aufloesung' : 'aufloesung_dunkel', 0.75),
+  };
+}
+
+bool _gutesEnde(String? ende) => ende == null || ende == 'ende_meister' || ende == 'ende_teilerfolg';
+
+/// Der Einsatz beim Wechsel von [von] nach [nach], falls es einen gibt.
+String? stichFuer(AbendLage? von, AbendLage nach) {
+  if (von == null || von.akte != nach.akte) return nach.phase == PartyPhase.intro ? 'stich_auftakt' : null;
+  if (von.phase == nach.phase && von.runde == nach.runde) return null;
+  return switch (nach.phase) {
+    PartyPhase.intro => 'stich_auftakt',
+    PartyPhase.gespraeche when nach.runde != von.runde => 'stich_runde',
+    PartyPhase.finale => 'stich_enthuellung',
+    PartyPhase.aufloesung when _enden.contains(nach.ende) => nach.ende,
+    _ => null,
+  };
+}
+
+const _enden = {'ende_meister', 'ende_teilerfolg', 'ende_justizirrtum', 'ende_eskalation'};
+
+/// Führt Musik und Atmosphäre durch die App: ohne Abend die Detektei, im Abend
+/// das Klangbild seiner Lage, auf Gastgeräten Stille.
+class Musikregie {
+  Musikregie._();
+  static final Musikregie instanz = Musikregie._();
+
+  Object? _besitzer;
+  AbendLage? _lage;
+  Klangbild _bild = klangDetektei;
+  Timer? _pause;
+
+  Klangbild get bild => _bild;
+
+  /// Platte, die in der Detektei aufliegt (Profil, Plattenkiste); `null` heißt
+  /// Titelmusik.
+  final ValueNotifier<String?> platte = ValueNotifier(null);
+
+  Klangbild get _zuhause {
+    final p = platte.value;
+    if (p == null) return klangDetektei;
+    return Klangbild(musik: p, zweispurig: akteKlang.containsKey(p), spannung: 0.5, atmosphaere: klangDetektei.atmosphaere);
+  }
+
+  /// Legt in der Detektei eine Platte auf oder nimmt sie wieder herunter.
+  /// Beginnt ein Abend, übernimmt seine Musik; danach läuft sie weiter.
+  void auflegen(String? name) {
+    platte.value = name;
+    Klang.instanz.spiele('karte', laut: 0.6);
+    if (_besitzer == null) _stelle(_zuhause);
+  }
+
+  Timer? _blick;
+
+  /// Jemand blättert in der Akte [akte]: Nach einem Augenblick wechselt die
+  /// Titelmusik zu ihrer Musik, noch ohne Spannung. Eine aufgelegte Platte
+  /// bleibt liegen, ein Gastgerät still. [verlassen] gibt die Musik zurück.
+  void blick(Object besitzer, String akte) {
+    final eigen = akteKlang[akte];
+    if (_lage != null || identical(_bild, klangGast) || platte.value != null) return;
+    _besitzer = besitzer;
+    _blick?.cancel();
+    // Wer nur durchblättert, wechselt nicht bei jeder Akte die Musik.
+    _blick = Timer(const Duration(milliseconds: 500), () {
+      if (!identical(_besitzer, besitzer) || _lage != null) return;
+      _stelle(eigen == null ? klangDetektei : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, atmosphaere: eigen.atmosphaere));
+    });
+  }
+
+  /// Beim App-Start: Die Detektei beginnt (Klang wartet damit, bis er bereit ist).
+  void beginnen() => _stelle(_zuhause);
+
+  /// Ein Bildschirm übernimmt die Musik; [verlassen] gibt sie zurück.
+  void lage(Object besitzer, AbendLage neu) {
+    final vorher = identical(_besitzer, besitzer) ? _lage : null;
+    _blick?.cancel();
+    _besitzer = besitzer;
+    if (neu == vorher) return;
+    _lage = neu;
+    final s = stichFuer(vorher, neu);
+    _stelle(klangbildFuer(neu));
+    // Zuerst brennt ein Streichholz, dann beginnt die Geschichte.
+    if (s != null) Klang.instanz.stich(s, nach: s == 'stich_auftakt' ? const Duration(milliseconds: 900) : Duration.zero);
+  }
+
+  /// Geräusche zu dem, was sich im Abend von [von] nach [nach] getan hat.
+  void augenblick(Augenblick? von, Augenblick nach) {
+    final k = Klang.instanz;
+    if (von == null) {
+      // Ein neuer Abend: Im Büro klingelt das Telefon.
+      if (nach.phase == PartyPhase.rollen) k.spiele('telefon', laut: 0.6, streuung: 0);
+      return;
+    }
+    final neuePhase = von.phase != nach.phase || von.runde != nach.runde;
+    if (neuePhase && nach.phase == PartyPhase.intro) k.spiele('streichholz', laut: 0.8);
+    if (neuePhase && nach.phase == PartyPhase.gespraeche && nach.befragung) k.spiele('klopfen', laut: 0.8, nach: const Duration(milliseconds: 2600));
+    // Die Diashow läuft über einen alten Projektor.
+    if (nach.dia != null && von.dia != nach.dia) k.spiele('dia', laut: 0.6);
+    if (nach.figur != null && von.figur != nach.figur) k.spiele('karte', laut: 0.7);
+    if (nach.notizen > von.notizen) k.spiele('feder', laut: 0.8);
+    if (nach.angeklagt && !von.angeklagt) k.stich('stich_anklage');
+    if (nach.fund != null && !identical(nach.fund, von.fund)) {
+      // Der Fund wird fotografiert, dann leuchtet das Motiv auf.
+      k.spiele('foto', laut: 0.7);
+      k.stich('stich_fund', laut: 0.7, weichen: 0.55, nach: const Duration(milliseconds: 350));
+    }
+    if (nach.fund == null && von.fund != null) k.spiele('feder', laut: 0.7);
+  }
+
+  int _uhrSekunde = -1;
+
+  /// Rundenuhr mit [restMs] Restzeit: Die letzten zehn Sekunden ticken, dann
+  /// schnarrt der Wecker. Zeigen zwei Anzeigen dieselbe Uhr, klingt sie einmal.
+  void uhr(int restMs) {
+    final sekunde = (restMs / 1000).ceil();
+    if (sekunde == _uhrSekunde) return;
+    final vorher = _uhrSekunde;
+    _uhrSekunde = sekunde;
+    if (sekunde > 10) return;
+    if (sekunde > 0) {
+      Klang.instanz.spiele('ticken', laut: 0.9, streuung: 0);
+    } else if (vorher > 0) {
+      Klang.instanz.spiele('wecker', laut: 0.8, streuung: 0);
+    }
+  }
+
+  /// Dieses Gerät ist Gast eines Online-Abends. Es schweigt, auch danach auf
+  /// der Belohnungsseite, bis es selbst einen Abend führt oder neu startet:
+  /// Sechs Telefone mit Titelmusik am selben Tisch wären ein Durcheinander.
+  void gast(Object besitzer) {
+    _blick?.cancel();
+    _besitzer = besitzer;
+    _lage = null;
+    _stelle(klangGast);
+  }
+
+  /// [besitzer] gibt die Musik zurück: nach dem eigenen Abend an die Detektei.
+  void verlassen(Object besitzer) {
+    if (!identical(_besitzer, besitzer)) return;
+    _blick?.cancel();
+    _besitzer = null;
+    _lage = null;
+    // Ein Gastgerät schweigt weiter.
+    if (!identical(_bild, klangGast) && _bild != _zuhause) _stelle(_zuhause);
+  }
+
+  void _stelle(Klangbild b) {
+    _bild = b;
+    _pause?.cancel();
+    _pause = null;
+    final k = Klang.instanz;
+    // Titelmusik, Anklage, Finale und Auflösung stehen in D.
+    k.tonart = akteKlang[b.musik?.replaceFirst('_ruhig', '')]?.halbtoene ?? 0;
+    k.grundAtmosphaere(b.atmosphaere);
+    k.musikSpielen(b.musik, zweispurig: b.zweispurig, pegel: b.pegel, spannung: b.spannung);
+    if (b.pausen && k.bereit) _pausenplan(true);
+  }
+
+  /// Zwei bis drei Minuten Musik, dann gut eine Minute nur Atmosphäre.
+  void _pausenplan(bool spielt) {
+    _pause = Timer(spielt ? const Duration(seconds: 165) : const Duration(seconds: 70), () {
+      final b = _bild;
+      Klang.instanz.musikSpielen(b.musik, zweispurig: b.zweispurig, pegel: spielt ? 0 : b.pegel, spannung: b.spannung, blende: const Duration(seconds: 8));
+      _pausenplan(!spielt);
+    });
+  }
+}
+
+/// Lässt die Musik der Akte [akte] laufen, solange [child] zu sehen ist:
+/// Aktenseite, Steckbriefe, Einrichtung eines Abends.
+class AktenMusik extends StatefulWidget {
+  const AktenMusik({super.key, required this.akte, required this.child});
+
+  /// `null`, solange noch keine Akte gewählt ist.
+  final String? akte;
+  final Widget child;
+
+  @override
+  State<AktenMusik> createState() => _AktenMusikState();
+}
+
+class _AktenMusikState extends State<AktenMusik> {
+  @override
+  void initState() {
+    super.initState();
+    _folge();
+  }
+
+  @override
+  void didUpdateWidget(AktenMusik alt) {
+    super.didUpdateWidget(alt);
+    if (alt.akte != widget.akte) _folge();
+  }
+
+  void _folge() {
+    final a = widget.akte;
+    if (a != null) Musikregie.instanz.blick(this, a);
+  }
+
+  @override
+  void dispose() {
+    Musikregie.instanz.verlassen(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Hängt die Musik an den laufenden Abend: folgt Abschnitt, Runde und Funden
+/// der [sitzung] und gibt die Musik beim Verlassen an die Detektei zurück.
+class AbendMusik extends StatefulWidget {
+  const AbendMusik({super.key, required this.sitzung, required this.child});
+
+  final PartySitzung sitzung;
+  final Widget child;
+
+  @override
+  State<AbendMusik> createState() => _AbendMusikState();
+}
+
+class _AbendMusikState extends State<AbendMusik> {
+  Augenblick? _vorher;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.sitzung.addListener(_folge);
+    _folge();
+  }
+
+  @override
+  void didUpdateWidget(AbendMusik alt) {
+    super.didUpdateWidget(alt);
+    if (identical(alt.sitzung, widget.sitzung)) return;
+    alt.sitzung.removeListener(_folge);
+    _vorher = null;
+    widget.sitzung.addListener(_folge);
+    _folge();
+  }
+
+  @override
+  void dispose() {
+    widget.sitzung.removeListener(_folge);
+    Musikregie.instanz.verlassen(this);
+    super.dispose();
+  }
+
+  void _folge() {
+    final s = widget.sitzung;
+    final offen = s.phase.index >= PartyPhase.aufloesung.index;
+    Musikregie.instanz.lage(this, AbendLage(akte: s.daten.fall, phase: s.phase, runde: s.runde, ende: offen ? s.spiel.ende.id : null, allein: s.solo));
+    final jetzt = Augenblick(
+      phase: s.phase,
+      runde: s.runde,
+      befragung: s.befragungsmodell,
+      dia: s.phase == PartyPhase.intro && s.einstimmung == null && s.rundgang == null && s.diashow != null ? s.dia : null,
+      figur: s.einstimmung?.figur,
+      notizen: s.befragungsNotizen.length,
+      angeklagt: s.angeklagt != null,
+      fund: s.letzterFund,
+    );
+    Musikregie.instanz.augenblick(_vorher, jetzt);
+    _vorher = jetzt;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

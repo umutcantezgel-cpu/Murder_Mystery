@@ -1,0 +1,77 @@
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/klang/regie.dart';
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
+import 'package:mordakte_klang/mordakte_klang.dart' show musikMitSpannung;
+
+void main() {
+  test('Zu jeder Lage gibt es die Dateien: Musik, Spannungsspur, Atmosphäre, Einsatz', () {
+    bool da(String name) => File('assets/klang/musik/$name.ogg').existsSync();
+    expect(akteKlang.keys.toSet(), musikMitSpannung);
+    for (final akte in [...akteKlang.keys, 'noch_ohne_musik']) {
+      AbendLage? vorher;
+      for (final ende in ['ende_meister', 'ende_teilerfolg', 'ende_justizirrtum', 'ende_eskalation']) {
+        for (final phase in PartyPhase.values) {
+          final lage = AbendLage(akte: akte, phase: phase, runde: 2, ende: phase.index >= PartyPhase.aufloesung.index ? ende : null);
+          final b = klangbildFuer(lage);
+          expect(da('musik_${b.musik}'), isTrue, reason: '$akte $phase');
+          if (b.zweispurig) expect(da('musik_${b.musik}_spannung'), isTrue, reason: akte);
+          expect(da(b.atmosphaere!), isTrue, reason: '$akte $phase');
+          final s = stichFuer(vorher, lage);
+          if (s != null) expect(da(s), isTrue, reason: s);
+          vorher = lage;
+        }
+      }
+    }
+  });
+
+  test('Die Spannung steigt mit den Runden, unter Gesprächen bleibt es leise', () {
+    double spannung(int runde) => klangbildFuer(AbendLage(akte: 'ravensmoor', phase: PartyPhase.entscheidungen, runde: runde)).spannung;
+    expect(spannung(1), lessThan(spannung(2)));
+    expect(spannung(2), lessThan(spannung(3)));
+    final reden = klangbildFuer(const AbendLage(akte: 'ravensmoor', phase: PartyPhase.gespraeche, runde: 3));
+    final waehlen = klangbildFuer(const AbendLage(akte: 'ravensmoor', phase: PartyPhase.entscheidungen, runde: 3));
+    expect(reden.pegel, lessThan(waehlen.pegel));
+    expect(reden.musik, 'ravensmoor_ruhig');
+  });
+
+  test('Der Schlussakkord folgt dem Ende, vorher verrät die Musik nichts', () {
+    AbendLage bei(PartyPhase p, [String? ende]) => AbendLage(akte: 'gewoelbe', phase: p, runde: 3, ende: ende);
+    expect(klangbildFuer(bei(PartyPhase.aufloesung, 'ende_meister')).musik, 'aufloesung');
+    expect(klangbildFuer(bei(PartyPhase.aufloesung, 'ende_justizirrtum')).musik, 'aufloesung_dunkel');
+    expect(stichFuer(bei(PartyPhase.finale), bei(PartyPhase.aufloesung, 'ende_eskalation')), 'ende_eskalation');
+    expect(stichFuer(bei(PartyPhase.anklage), bei(PartyPhase.finale)), 'stich_enthuellung');
+  });
+
+  testWidgets('Wer eine Akte aufschlägt, hört ihre Musik; danach wieder die Titelmusik', (tester) async {
+    final r = Musikregie.instanz;
+    await tester.pumpWidget(const AktenMusik(akte: 'ravensmoor', child: SizedBox()));
+    expect(r.bild.musik, isNot('ravensmoor'), reason: 'erst nach einem Augenblick');
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, 'ravensmoor');
+    expect(r.bild.spannung, 0);
+    await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, 'siegel');
+    await tester.pumpWidget(const SizedBox());
+    expect(r.bild.musik, 'detektei');
+
+    // Eine aufgelegte Platte bleibt liegen.
+    r.auflegen('nachtexpress');
+    await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, 'nachtexpress');
+    await tester.pumpWidget(const SizedBox());
+    r.auflegen(null);
+
+    // Ein Gastgerät schweigt auch danach.
+    final gast = Object();
+    r.gast(gast);
+    r.verlassen(gast);
+    await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(r.bild.musik, isNull);
+  });
+}

@@ -1628,7 +1628,7 @@ class LEn extends L {
   String get ach_all_scenarios => 'All files closed';
 
   @override
-  String get ach_all_scenarios_desc => 'Solve every scenario at least once.';
+  String get ach_all_scenarios_desc => 'Solve every case at least once.';
 
   @override
   String get ach_streak5 => 'A regular at headquarters';
@@ -5080,4 +5080,133 @@ class LEn extends L {
 
   @override
   String get nachspiel_zu => 'Stays shut until you accuse the right person';
+
+  @override
+  String get stat_abende => 'Evenings';
+
+  @override
+  String get stat_akten => 'Cases';
+
+  @override
+  String get stat_enden => 'Endings';
+
+  @override
+  String get stat_karten => 'Cards';
+
+  @override
+  String get ach_geloest3 => 'Three for three';
+
+  @override
+  String get ach_geloest3_desc => 'Accuse the right person on three evenings.';
+
+  @override
+  String get ach_justizirrtum => 'Even inspectors make mistakes';
+
+  @override
+  String get ach_justizirrtum_desc => 'Accuse the wrong person.';
+
+  @override
+  String get ach_abstecher => 'Worth the detour';
+
+  @override
+  String get ach_abstecher_desc => 'Bring something back from a side trip.';
+
+  @override
+  String get ach_solo => 'Lone wolf';
+
+  @override
+  String get ach_solo_desc => 'Finish an evening all on your own.';
+
+  @override
+  String get ach_lang => 'Long night';
+
+  @override
+  String get ach_lang_desc => 'Play a long evening to the very end.';
+
+  @override
+  String get ach_alle_enden => 'Every ending once';
+
+  @override
+  String get ach_alle_enden_desc => 'Reach all four endings in one case.';
+
+  @override
+  String get ach_karten25 => 'Bulging album';
+
+  @override
+  String get ach_karten25_desc => 'Collect 25 different cards.';
+
+  @override
+  String get ach_abende10 => 'Regular customer';
+
+  @override
+  String get ach_abende10_desc => 'Finish ten evenings.';
+
+  @override
+  String get abend_pause => 'Pause';
+
+  @override
+  String get abend_pause_text =>
+      'The evening is saved. You can stop at any time and pick up right here later.';
+
+  @override
+  String get abend_pause_text_solo =>
+      'The evening is saved. You can stop at any time and pick up right here later.';
+
+  @override
+  String get abend_pause_verlassen => 'Continue later';
+
+  @override
+  String get abend_belohnung_erfolge => 'New achievements';
+
+  @override
+  String abend_belohnung_garderobe(String sachen) {
+    return 'New in your profile: $sachen';
+  }
+
+  @override
+  String get online_qr_hinweis_web =>
+      'Scan with a phone camera. You can join right in the browser, nothing to install.';
+
+  @override
+  String get ton_musik => 'Music';
+
+  @override
+  String get ton_stimme => 'Narrator';
+
+  @override
+  String get platten_titel => 'Record box';
+
+  @override
+  String get platten_hinweis =>
+      'Every case you have played brings its music along. Tap a record and it plays at the agency.';
+
+  @override
+  String get platten_leer => 'Still sealed';
+
+  @override
+  String get platten_laeuft => 'now playing';
+
+  @override
+  String get aussage_hoeren => 'Listen to the statement';
+
+  @override
+  String get aussage_halt => 'Stop';
+
+  @override
+  String get rechner_taste_pause => 'Pause during the evening';
+
+  @override
+  String get schreibmaschine_tippen => 'Type';
+
+  @override
+  String get schreibmaschine_leer => 'Space';
+
+  @override
+  String get schreibmaschine_loeschen => 'Delete';
+
+  @override
+  String get schreibmaschine_umschalten => 'Shift';
+
+  @override
+  String get schreibmaschine_fertig => 'Done';
 }

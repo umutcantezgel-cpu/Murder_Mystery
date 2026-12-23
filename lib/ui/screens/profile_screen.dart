@@ -15,14 +15,15 @@ import '../../detektei/akten.dart';
 import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
-import '../../klang/klang.dart';
+import '../../detektei/urkunde.dart';
+import '../../klang/plattenkiste.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../meta/progression.dart';
-import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
 import '../../stil/stil.dart';
 import '../icons.dart';
+import '../widgets/einstellungen.dart';
 import 'sprachkarte.dart';
 
 /// Profil (Route `/profile`): die Personalakte des Detektivs.
@@ -32,8 +33,9 @@ import 'sprachkarte.dart';
 /// - Die Klassen als Karteikarten in einer Mappe; die gewählte trägt den Stempel „Gewählt“.
 ///   Darüber steht, in welchen Akten ihre Fähigkeiten wirken.
 /// - Die Garderobe: Hüte als Fotoabzüge, Mäntel als Stoffmuster.
+/// - Die Plattenkiste: die Musik der gespielten Akten zum Auflegen.
 /// - Die Erfolge als Urkundenblatt mit Messingmedaillen.
-/// - Der Ton: Kippschalter und Messingregler für Geräusche und Atmosphäre.
+/// - Der Ton: Kippschalter und Messingregler für Musik, Stimme, Geräusche und Atmosphäre.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -52,21 +54,26 @@ class ProfileScreen extends StatelessWidget {
           MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.start)),
         ],
         // Ein Ausweis bleibt eine Karte, auch auf breiten Bildschirmen.
-        linkeSpalte: Align(
-          alignment: Alignment.centerLeft,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: Transform.rotate(
-              angle: -0.006,
-              child: Dienstausweis(meta: meta, gross: !breit, onName: () => showNameDialog(context)),
+        linkeSpalte: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 500),
+                child: Transform.rotate(
+                  angle: -0.006,
+                  child: Dienstausweis(meta: meta, gross: !breit, onName: () => showNameDialog(context)),
+                ),
+              ),
             ),
-          ),
+            if (breit) ...[const SizedBox(height: MMass.s24), _Dienstakte(meta: meta)],
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Dienstakte(meta: meta),
-            const SizedBox(height: MMass.s32),
+            if (!breit) ...[_Dienstakte(meta: meta), const SizedBox(height: MMass.s32)],
             // Auf dem PC stehen Ton und Bildschirm weit oben: Einstellungen sucht man, bevor man spielt.
             if (breit) ...[
               const Row(
@@ -105,6 +112,8 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: MMass.s32),
             _Garderobe(meta: meta),
             const SizedBox(height: MMass.s32),
+            Plattenkiste(akten: meta.akten),
+            const SizedBox(height: MMass.s32),
             _Erfolge(meta: meta),
             if (!breit) ...[const SizedBox(height: MMass.s32), const Sprachkarte(), const SizedBox(height: MMass.s24), const _Tonregler()],
             const SizedBox(height: MMass.s16),
@@ -115,72 +124,20 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-/// Ton auf einer Karteikarte: Kippschalter, darunter je ein Messingregler für
-/// Geräusche und Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein
-/// Knopf in der neuen Lautstärke; gespeichert wird erst dann.
+/// Ton auf einer Karteikarte ([TonEinstellungen]).
 class _Tonregler extends StatelessWidget {
   const _Tonregler();
 
   @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final k = Klang.instanz;
-    return ListenableBuilder(
-      listenable: Listenable.merge([k.an, k.lautstaerke]),
-      builder: (context, _) {
-        final an = k.an.value;
-        final (effekte, atmosphaere) = k.lautstaerke.value;
-        Widget regler(String titel, double wert, ValueChanged<double> setze, VoidCallback fertig) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(titel, style: MPapierSchrift.text.copyWith(color: an ? MRoh.tinte : MRoh.tinteLeise)),
-                Semantics(
-                  label: titel,
-                  child: MPapierRegler(
-                    child: Slider(
-                      value: wert,
-                      onChanged: an ? setze : null,
-                      onChangeEnd: an ? (_) => fertig() : null,
-                      semanticFormatterCallback: (v) => '${(v * 100).round()} %',
-                    ),
-                  ),
-                ),
-              ],
-            );
-        return MBlatt(
-          art: PapierArt.karteikarte,
-          kopfLinie: 7,
-          linien: false,
-          neigung: -0.003,
-          samen: 83,
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: Text(l.ton_titel, style: MPapierSchrift.ueberschrift)),
-                  MSchalter(
-                    wert: an,
-                    onChanged: (w) => unawaited(k.schalten(w)),
-                    semantik: an ? l.ton_an : l.ton_aus,
-                    symbolAn: Icons.volume_up_rounded,
-                    symbolAus: Icons.volume_off_rounded,
-                  ),
-                ],
-              ),
-              const SizedBox(height: MMass.s8),
-              regler(l.ton_effekte, effekte, (v) => k.setzeLautstaerke(effekte: v), () {
-                k.setzeLautstaerke(speichern: true);
-                k.spiele('knopf');
-              }),
-              regler(l.ton_atmosphaere, atmosphaere, (v) => k.setzeLautstaerke(atmosphaere: v), () => k.setzeLautstaerke(speichern: true)),
-            ],
-          ),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => const MBlatt(
+        art: PapierArt.karteikarte,
+        kopfLinie: 7,
+        linien: false,
+        neigung: -0.003,
+        samen: 83,
+        padding: EdgeInsets.fromLTRB(18, 16, 18, 8),
+        child: TonEinstellungen(),
+      );
 }
 
 /// Der Rechner auf einer Karteikarte: Vollbild, Größe der Oberfläche und die Tasten.
@@ -188,87 +145,18 @@ class _Bildschirm extends StatelessWidget {
   const _Bildschirm();
 
   @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final r = Rechner.instanz;
-    final tasten = [
-      (l.rechner_taste_pfeile, l.rechner_taste_kreuz, l.rechner_taste_waehlen),
-      (l.rechner_taste_eingabe, 'A', l.rechner_taste_druecken),
-      ('Esc', 'B', l.rechner_taste_zurueck),
-      ('W A S D', l.rechner_taste_stick, l.rechner_taste_laufen),
-      ('E', 'A', l.rechner_taste_ansprechen),
-      ('L', 'X', l.rechner_taste_liste),
-      ('N', 'Y', l.rechner_taste_notizbuch),
-      if (Rechner.aktiv) ('F11', null, l.rechner_vollbild),
-    ];
-    return MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      neigung: 0.003,
-      samen: 97,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-      child: ListenableBuilder(
-        listenable: Listenable.merge([r.vollbild, r.groesse]),
-        builder: (context, _) {
-          final stufe = Rechner.groessen.indexOf(r.groesse.value);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l.rechner_titel, style: MPapierSchrift.ueberschrift),
-              if (Rechner.aktiv) ...[
-                const SizedBox(height: MMass.s8),
-                Row(
-                  children: [
-                    Expanded(child: Text(l.rechner_vollbild, style: MPapierSchrift.text)),
-                    MSchalter(
-                      wert: r.vollbild.value,
-                      onChanged: (w) => unawaited(r.setzeVollbild(w)),
-                      semantik: r.vollbild.value ? l.rechner_vollbild_an : l.rechner_vollbild_aus,
-                      symbolAn: Icons.fullscreen_rounded,
-                      symbolAus: Icons.fullscreen_exit_rounded,
-                    ),
-                  ],
-                ),
-              ],
-              const SizedBox(height: MMass.s8),
-              Text(l.rechner_groesse, style: MPapierSchrift.text),
-              Semantics(
-                label: l.rechner_groesse,
-                child: MPapierRegler(
-                  child: Slider(
-                    value: (stufe < 0 ? 1 : stufe).toDouble(),
-                    max: Rechner.groessen.length - 1,
-                    divisions: Rechner.groessen.length - 1,
-                    onChanged: (v) => unawaited(r.setzeGroesse(Rechner.groessen[v.round()])),
-                    semanticFormatterCallback: (v) => '${(Rechner.groessen[v.round()] * 100).round()} %',
-                  ),
-                ),
-              ),
-              if (Eingabe.tastatur) ...[
-                const SizedBox(height: MMass.s12),
-                Text(l.rechner_tasten, style: MPapierSchrift.zwischentitel),
-                const SizedBox(height: MMass.s8),
-                for (final (taste, pad, wirkung) in tasten)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Row(
-                      children: [
-                        SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste, pad: pad))),
-                        Expanded(child: Text(wirkung, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise))),
-                      ],
-                    ),
-                  ),
-              ],
-            ],
-          );
-        },
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const MBlatt(
+        art: PapierArt.karteikarte,
+        kopfLinie: 7,
+        linien: false,
+        neigung: 0.003,
+        samen: 97,
+        padding: EdgeInsets.fromLTRB(18, 16, 18, 18),
+        child: BildschirmEinstellungen(),
+      );
 }
 
-/// Die Dienstakte: Fälle, Lösungen, Serien als Formular mit großen Ziffern.
+/// Die Dienstakte: Abende, Lösungen, Akten, Enden und Karten als Formular mit großen Ziffern.
 class _Dienstakte extends StatelessWidget {
   const _Dienstakte({required this.meta});
 
@@ -278,12 +166,12 @@ class _Dienstakte extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final items = [
-      (l.stat_cases, meta.stat('cases'), Icons.folder_rounded),
+      (l.stat_abende, meta.stat('cases'), Icons.nightlight_round),
       (l.stat_solved, meta.stat('solved'), Icons.task_alt_rounded),
       (l.stat_perfect, meta.stat('perfect'), Icons.verified_rounded),
-      (l.stat_revives, meta.stat('revives'), Icons.favorite_rounded),
-      (l.stat_combos, meta.stat('combos'), Icons.hub_rounded),
-      (l.stat_best_streak, meta.bestStreak, Icons.local_fire_department_rounded),
+      (l.stat_akten, meta.gespielteAkten, Icons.folder_rounded),
+      (l.stat_enden, meta.erreichteEnden, Icons.alt_route_rounded),
+      (l.stat_karten, meta.besitz.length, Icons.style_rounded),
     ];
     return MBlatt(
       klammer: true,
@@ -411,7 +299,7 @@ class _ClassRow extends StatelessWidget {
                 opacity: locked ? 0.55 : 1,
                 child: LayoutBuilder(
                   builder: (context, box) {
-                    final medaille = _Medaille(icon: locked ? Icons.lock_rounded : GameIcons.cls(cls.id), matt: locked);
+                    final medaille = Medaille(icon: locked ? Icons.lock_rounded : GameIcons.cls(cls.id), matt: locked);
                     final kopf = Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -428,7 +316,7 @@ class _ClassRow extends StatelessWidget {
                     // Bei großer Schrift auf schmalem Handy wird die Spalte neben der
                     // Medaille zu eng: Dann steht die Medaille oben und Name und Text
                     // darunter in voller Breite.
-                    if (_Medaille.schmal(context, box.maxWidth)) {
+                    if (Medaille.schmal(context, box.maxWidth)) {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -471,33 +359,6 @@ class _ClassRow extends StatelessWidget {
 }
 
 /// Runde Messingmedaille mit Symbol; [matt] für Gesperrtes und noch nicht Errungenes.
-class _Medaille extends StatelessWidget {
-  const _Medaille({required this.icon, this.matt = false});
-
-  final IconData icon;
-  final bool matt;
-  static const groesse = 40.0;
-
-  /// Ist neben der Medaille in [breite] zu wenig Platz für den Text (große Schrift,
-  /// schmales Handy)? Dann steht sie über dem Text.
-  static bool schmal(BuildContext context, double breite) => breite - groesse - MMass.s12 < 120 * MediaQuery.textScalerOf(context).scale(1);
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: groesse,
-        height: groesse,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: matt
-              ? null
-              : const RadialGradient(center: Alignment(-0.35, -0.4), colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel], stops: [0, 0.55, 1]),
-          border: matt ? Border.all(color: MRoh.tinte.withValues(alpha: 0.45), width: 1.4) : null,
-          boxShadow: matt ? null : const [BoxShadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 2))],
-        ),
-        child: Icon(icon, size: groesse * 0.5, color: matt ? MRoh.tinteLeise : const Color(0xFF3A2808)),
-      );
-}
-
 /// Die Garderobe: Hüte als Fotoabzüge des eigenen Detektivs, Mäntel als
 /// angeheftete Stoffmuster. Gesperrtes ist verblasst und nennt den Rang.
 class _Garderobe extends StatelessWidget {
@@ -668,33 +529,40 @@ class _Erfolge extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MBlattKopf(zeile: l.collection_achievements, unter: l.collection_achievements_count(done.length, achievementIds.length)),
-          for (var i = 0; i < achievementIds.length; i++) ...[
-            if (i > 0) Container(height: 1, margin: const EdgeInsets.symmetric(vertical: MMass.s8), color: MRoh.tinte.withValues(alpha: 0.12)),
-            LayoutBuilder(
-              builder: (context, box) {
-                final errungen = done.contains(achievementIds[i]);
-                final medaille = _Medaille(icon: errungen ? GameIcons.achievement(achievementIds[i]) : Icons.lock_rounded, matt: !errungen);
-                final text = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    GanzeWorte(
-                      l.achievementName(achievementIds[i]),
-                      style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17, height: 1.3, color: errungen ? MRoh.tinte : MRoh.tinteLeise),
-                    ),
-                    GanzeWorte(l.achievementDesc(achievementIds[i]), style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.4, color: MRoh.tinteLeise)),
-                  ],
-                );
-                if (_Medaille.schmal(context, box.maxWidth)) {
-                  return Column(
+          MBlattKopf(
+            zeile: l.collection_achievements,
+            unter: l.collection_achievements_count(abendErfolge.where(done.contains).length, abendErfolge.length),
+          ),
+          LayoutBuilder(
+            builder: (context, box) {
+              // Auf breitem Papier zwei Spalten, sonst eine lange Liste.
+              final spalten = box.maxWidth >= 620 * MediaQuery.textScalerOf(context).scale(1) ? 2 : 1;
+              final jeSpalte = (abendErfolge.length / spalten).ceil();
+              Widget spalte(List<String> ids) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [Align(alignment: Alignment.centerLeft, child: medaille), const SizedBox(height: MMass.s8), text],
+                    children: [
+                      for (final (i, id) in ids.indexed) ...[
+                        if (i > 0) const Urkundenlinie(),
+                        Urkundenzeile(
+                          icon: GameIcons.achievement(id),
+                          titel: l.achievementName(id),
+                          text: l.achievementDesc(id),
+                          verliehen: done.contains(id),
+                        ),
+                      ],
+                    ],
                   );
-                }
-                return Row(children: [medaille, const SizedBox(width: MMass.s12), Expanded(child: text)]);
-              },
-            ),
-          ],
+              if (spalten == 1) return spalte(abendErfolge);
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: spalte(abendErfolge.sublist(0, jeSpalte))),
+                  const SizedBox(width: MMass.s32),
+                  Expanded(child: spalte(abendErfolge.sublist(jeSpalte))),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );

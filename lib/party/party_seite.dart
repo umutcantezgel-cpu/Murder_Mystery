@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../app/router.dart';
 import '../game/mordakte_game.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'bildschirme/anklage.dart';
@@ -56,6 +57,7 @@ class _PartySeiteState extends State<PartySeite> {
         debugPrint('PARTY geladen fall=${d.fall}');
         if (dev.zoom != null) MordakteGame.debugInitialZoom = dev.zoom!;
         if (dev.at != null) s.detektivAn.value = dev.at;
+        if (dev.stimme) s.stimmeAn = true;
         if (dev.skript != null) {
           PartySkript(s, dev).starten();
         } else if (dev.bis != null) {
@@ -119,7 +121,9 @@ class PartyAblauf extends StatelessWidget {
   final VoidCallback? onEnde;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => AbendMusik(sitzung: sitzung, child: _abschnitte(context));
+
+  Widget _abschnitte(BuildContext context) {
     final s = sitzung;
     return AkteThema(
       akte: s.daten.fall,

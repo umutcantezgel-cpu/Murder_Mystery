@@ -12,7 +12,7 @@ import 'material.dart';
 /// Titel in Playfair über der roten Kopflinie, Text in Lora, Knöpfe unten rechts.
 /// Der Bildschirmleser liest Titel und Text als Dialog.
 class MKarteikartenDialog extends StatelessWidget {
-  const MKarteikartenDialog({super.key, required this.titel, this.text, this.inhalt, this.aktionen = const [], this.stempel});
+  const MKarteikartenDialog({super.key, required this.titel, this.text, this.inhalt, this.aktionen = const [], this.stempel, this.hoechstBreite = 520, this.linien = true});
 
   final String titel;
   final String? text;
@@ -23,6 +23,12 @@ class MKarteikartenDialog extends StatelessWidget {
 
   /// Stempel oben rechts (z. B. „Vertraulich“).
   final String? stempel;
+
+  /// Breiter wird die Karte nicht, auch wenn Platz ist.
+  final double hoechstBreite;
+
+  /// Linien der Karteikarte; ohne sie bleiben Regler und Schalter ruhig stehen.
+  final bool linien;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +46,7 @@ class MKarteikartenDialog extends StatelessWidget {
         elevation: 0,
         insetPadding: EdgeInsets.symmetric(horizontal: breite < 400 ? 14 : 40, vertical: 24),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: BoxConstraints(maxWidth: hoechstBreite),
           child: LayoutBuilder(
             builder: (context, box) {
               // Der Titel wächst mit der Schrift; die rote Kopflinie der
@@ -58,6 +64,7 @@ class MKarteikartenDialog extends StatelessWidget {
               return MBlatt(
                 art: PapierArt.karteikarte,
                 stempel: stempel,
+                linien: linien,
                 neigung: -0.006,
                 kopfLinie: 10 + titelHoehe + 6,
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),

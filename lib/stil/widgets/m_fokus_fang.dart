@@ -11,6 +11,12 @@ class MZurueckIntent extends Intent {
   const MZurueckIntent();
 }
 
+/// Pause mit Start am Controller oder der Pause-Taste. Der Abend fängt sie ab und zeigt seine
+/// Pausenkarte; überall sonst gilt sie als [MZurueckIntent].
+class MPauseIntent extends Intent {
+  const MPauseIntent();
+}
+
 /// Sucht in einem Bereich den Knopf, der ohne Wahl am nächsten liegt.
 abstract final class MFokus {
   static final _szenen = Expando<bool>('Szene');
@@ -61,6 +67,12 @@ abstract final class MFokus {
 
   /// Gehören die Tasten gerade der Szene?
   static bool inSzene(FocusNode k) => _szenen[k] ?? false;
+
+  /// Ist das ein freier Hauptknopf?
+  static bool istHaupt(FocusNode k) => switch (_art(k)) {
+        RahmenKnopf(hauptaktion: true, :final gesperrt) => !gesperrt,
+        _ => false,
+      };
 
   /// Liegt der Fokus auf einem Knopf, der gerade nichts tut?
   static bool gesperrt(FocusNode k) => switch (_art(k)) {

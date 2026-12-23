@@ -34,6 +34,8 @@ const _erlaubt = {
   'SpecialElite': 'Schriftname',
   'Mordakte Partymodus': 'PDF-Metadatum Autor, nicht sichtbar',
   'AbortError': 'Name des Browser-Fehlers, wenn das Teilen-Fenster abgebrochen wird (druck_speichern_web.dart)',
+  'MordakteScene': 'debugLabel des Fokusknotens der Karte',
+  'Downloads': 'Ordnername des Betriebssystems (rechner_datei.dart)',
 };
 
 Iterable<File> _dartDateien(String ordner) => Directory(ordner)

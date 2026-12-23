@@ -54,6 +54,37 @@ const achievementIds = <String>[
   'combos10',
 ];
 
+/// Erfolge der Krimiabende, in der Reihenfolge des Urkundenblatts im Profil
+/// (Texte ebenfalls `ach_<id>`). Vergeben werden sie beim Verbuchen eines Abends.
+const abendErfolge = <String>[
+  'first_case',
+  'perfect',
+  'geloest3',
+  'justizirrtum',
+  'abstecher',
+  'solo',
+  'online',
+  'lang',
+  'alle_enden',
+  'karten25',
+  'abende10',
+  'all_scenarios',
+];
+
+/// So viele verschiedene Enden hat jede Akte.
+const endenJeAkte = 4;
+
+/// Wie ein Abend gespielt wurde: nur für die Erfolge von Belang.
+class AbendUmstand {
+  const AbendUmstand({this.solo = false, this.online = false, this.lang = false});
+
+  final bool solo;
+  final bool online;
+
+  /// Der lange Abend mit Vorspiel und Streifzug.
+  final bool lang;
+}
+
 /// Datum als `yyyy-mm-dd` (lokal).
 String dayKey(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

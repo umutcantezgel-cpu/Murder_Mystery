@@ -14,6 +14,7 @@ import '../../party/party_seite.dart';
 import '../../party/party_stil.dart' show PartyFussHinweis;
 import '../../party/sitzung.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/einstellungen.dart';
 import '../rollen_uebersicht.dart';
 import 'ansicht.dart';
 import 'erzaehler_ablauf.dart';
@@ -162,7 +163,7 @@ class _Leiste extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: l.online_menue,
-                    onPressed: () => _menue(context),
+                    onPressed: () => unawaited(zeigeGastgeberMenue(context, sitzung)),
                     icon: const Icon(Icons.more_vert_rounded),
                     color: MRoh.messingHell,
                     constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
@@ -175,22 +176,24 @@ class _Leiste extends StatelessWidget {
       ),
     );
   }
+}
 
-  Future<void> _menue(BuildContext context) async {
-    final beenden = await showDialog<bool>(
-      context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
-      builder: (c) => _Menue(sitzung: sitzung),
-    );
-    if (beenden != true || !context.mounted) return;
-    final online = context.read<OnlineHalter>();
-    final dienst = sitzung.dienst;
-    // Endgültig beenden: Die Gäste erfahren es, der abgelegte Stand wird gelöscht.
-    // Die Abendseite räumt die Sitzung danach selbst ab.
-    await dienst.schliessen();
-    online.vergissDienst(dienst);
-    if (context.mounted) context.go(Routes.start);
-  }
+/// Das Menü des Gastgebers: Raum, Gäste, Ton und „Abend beenden“. Öffnet sich über die Leiste,
+/// die Zurück-Taste, Escape und Start am Controller.
+Future<void> zeigeGastgeberMenue(BuildContext context, GastgeberSitzung sitzung) async {
+  final beenden = await showDialog<bool>(
+    context: context,
+    barrierColor: Colors.black.withValues(alpha: 0.6),
+    builder: (c) => _Menue(sitzung: sitzung),
+  );
+  if (beenden != true || !context.mounted) return;
+  final online = context.read<OnlineHalter>();
+  final dienst = sitzung.dienst;
+  // Endgültig beenden: Die Gäste erfahren es, der abgelegte Stand wird gelöscht.
+  // Die Abendseite räumt die Sitzung danach selbst ab.
+  await dienst.schliessen();
+  online.vergissDienst(dienst);
+  if (context.mounted) context.go(Routes.start);
 }
 
 /// Raum, Gäste und „Abend beenden“ als Karteikarte.
@@ -252,6 +255,8 @@ class _Menue extends StatelessWidget {
             Text(l.online_tisch_titel.toUpperCase(), style: MPapierSchrift.marke),
             const SizedBox(height: MMass.s8),
             for (final p in sitzung.dienst.spieler) PlatzZeile(spieler: p, detektivWort: detektivBezeichnung(l, sitzung.daten)),
+            const SizedBox(height: MMass.s16),
+            const TonEinstellungen(),
           ],
         ),
       ),

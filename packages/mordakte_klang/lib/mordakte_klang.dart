@@ -1,8 +1,6 @@
-/// Code-erzeugte Klänge für Mordakte: Bedienung (Messing, Papier, Stempel,
-/// Schreibmaschine), Welt (Schritte, Türen, Donner, Würfel) und eine nahtlose
-/// Atmosphäre je Akte. Alles deterministisch aus Formeln, ohne Aufnahmen.
+/// Klänge für Mordakte. Die App braucht hiervon nur die Namen; die Klänge
+/// selbst entstehen aus Formeln und Partituren in `musik.dart` und liegen
+/// gebacken in `assets/klang/`.
 library;
 
-export 'src/klaenge.dart';
-export 'src/synth.dart';
-export 'src/wav.dart';
+export 'src/namen.dart';

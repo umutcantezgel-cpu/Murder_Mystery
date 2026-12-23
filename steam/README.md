@@ -23,20 +23,34 @@ Steam gibt drei Fristen vor. Sie laufen teils nebeneinander, darum zuerst das Ko
 
 Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, „Onboarding“ (Stand 22. Dezember 2026).
 
+## Termine 2027, die passen
+
+Stand 23. Dezember 2026, Quelle: Steamworks, „Upcoming Steam Events“. Vor der Anmeldung dort noch einmal nachsehen.
+
+| Aktion | Zeit | Was dafür nötig ist |
+|---|---|---|
+| [Couch Co-Op Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/themed_sales/couch_coop_2027) | 8. bis 15. Februar | In Steamworks „Co-Op → Local“ gesetzt und angemeldet. Auch Spiele, die erst „Demnächst“ sind, dürfen mitmachen. |
+| [Next Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) | 14. bis 21. Juni | Nur für Spiele, die noch nicht erschienen sind, mit spielbarer Demo. Jedes Spiel darf ein einziges Mal. Die Ausgabe im Februar fällt aus. |
+
+**Empfehlung:** auf das Couch Co-Op Fest zielen. „Ein Gerät reihum“ ist gemeinsames Spiel an einem Rechner. Steam verlangt, dass
+die Leute dabei zusammenarbeiten, und sagt nichts über Spiele, bei denen man das Gerät weitergibt. Darum vorher über „Need
+Help?“ in Steamworks fragen, ob Mordakte zählt. Wegen der Fristen oben müsste das Konto spätestens Anfang Januar stehen. Wer
+„Co-Op → Local“ setzt, bekommt Remote Play Together automatisch dazu: danach von Hand ausschalten (Grund siehe „Funktionen“).
+
 ## Shopseite einrichten
 
 - **Name:** Mordakte · **Entwickler und Publisher:** wie im Vertrag · **Preis:** kostenlos (keine Käufe, keine Werbung)
 - **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
   In der Beschreibung stehen vier Schleifen aus dem Spiel. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
   hochladen, dann den Text einfügen. Neu aufnehmen: `node tool/steam/trailer/schleifen.mjs`.
-- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Nur
-  der Erzähler spricht, die Figuren nicht.
+- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Der Erzähler spricht,
+  die Figuren aber nur im Solo-Spiel und in den Gesprächen auf der Karte. Steam meint damit vollständig vertonte Spiele.
 - **Genres:** Adventure, Gelegenheitsspiel
 - **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
   Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,
   Atmosphärisch, Rätsel, Gelegenheitsspiel, Würfel
-- **Funktionen:** Einzelspieler, Online-Koop, Steam Cloud. „Geteilter Bildschirm“ nicht ankreuzen: Bei Remote Play
-  Together sähen alle die geheimen Rollen.
+- **Funktionen:** Einzelspieler, Online-Koop, Koop an einem Gerät („Local“), Steam Cloud. Remote Play Together danach
+  ausschalten: Dort sähen alle die geheimen Rollen.
 - **Controller:** volle Unterstützung (Xbox). Vor dem Ankreuzen einmal mit einem echten Controller durchspielen.
 
 | Bild in Steamworks | Datei in `bilder/` |
@@ -70,7 +84,7 @@ Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album
 | System | Windows 10, 64 Bit | Ubuntu 22.04 oder SteamOS 3 | macOS 12 |
 | Arbeitsspeicher | 4 GB | 4 GB | 4 GB |
 | Grafik | DirectX 11 | OpenGL 3.3 | Metal |
-| Speicherplatz | 200 MB | 200 MB | 200 MB |
+| Speicherplatz | 300 MB | 300 MB | 300 MB |
 
 ## Builds hochladen
 
@@ -88,6 +102,10 @@ Einmalig in GitHub (Settings → Environments → `steam`):
 | Variable | `STEAM_APP_ID` | die App-ID |
 | Secret | `STEAM_BENUTZER` | Name des Build-Kontos |
 | Secret | `STEAM_CONFIG_VDF` | `base64 -w0 config.vdf` nach einer Anmeldung mit SteamCMD und Steam Guard |
+
+**Webfassung gehört dazu:** Der QR-Code der Lobby führt Gäste am Handy zur Webfassung (Adresse in
+`store/recht/betreiber.json`), sie spielen ohne Installation mit. Web und Steam-Build müssen vom selben Stand sein, sonst
+lehnt das Spiel den Beitritt ab.
 
 Danach: Actions → „PC-Builds (Steam)“ → Run workflow → „Fertige Builds zu Steam hochladen“ ankreuzen.
 
@@ -109,7 +127,8 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 
 - Das Spiel erkennt den Controller selbst und zeigt A, B, X und Y statt der Tasten. In Steam Input die Vorlage
   „Gamepad“ lassen, keine eigene Belegung nötig.
-- In einem Textfeld öffnet sich die Bildschirmtastatur von Steam.
+- Namen und Raumcode tippt man mit A in einem Textfeld auf der Schreibmaschine des Spiels (`lib/app/schreibmaschine.dart`).
+  Sie braucht weder Steam noch dessen Bildschirmtastatur. X löscht, Y macht ein Leerzeichen, Start schickt ab.
 - 1280 × 800 ist das Entwurfsmaß des breiten Layouts.
 - Nach dem ersten Upload auf einem Deck prüfen und in Steamworks die Prüfung für „Deck Verified“ anfordern.
 
@@ -119,6 +138,7 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 - [ ] Mit einem echten Controller gespielt, wenn möglich auch auf dem Steam Deck
 - [ ] Online-Abend zwischen zwei Rechnern. Der kostenlose Supabase-Dienst pausiert nach etwa einer Woche ohne Nutzung;
       für den Start auf einen Bezahltarif wechseln
+- [ ] Webfassung vom selben Stand veröffentlicht, QR-Code der Lobby mit einem Handy probiert
 - [ ] `texte/` und `inhaltsumfrage.md` gelesen und bestätigt
 - [ ] Soundtrack: kostenlos beilegen, verkaufen oder weglassen entschieden
 - [ ] Bilder, Screenshots und Trailer hochgeladen, Shopseite seit zwei Wochen öffentlich
