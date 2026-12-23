@@ -97,7 +97,7 @@ class FundSzene extends StatelessWidget {
     final laenge = saetze.fold(0, (n, t) => n + t.length);
     // Ein kurzer Fund steht groß da, ein langer bleibt lesbar.
     final gross = laenge < 180 ? (breit ? 27.0 : 20.0) : laenge < 420 ? (breit ? 23.0 : 18.0) : (breit ? 20.0 : 17.0);
-    final wuerfel = wurf == null ? null : Wuerfelbuehne(wurf: wurf, klein: figur != null);
+    final wuerfel = wurf == null ? null : Wuerfelbuehne(wurf: wurf, fund: sitzung.handfund, klein: figur != null);
     return MFilmszene(
       durchsichtig: true,
       marke: marke,

@@ -6742,4 +6742,129 @@ class LEn extends L {
 
   @override
   String get karten_blatt_naechste => 'Next card';
+
+  @override
+  String get handgriff_dietrich_hilfe => 'Hold a pin and push it up slowly.';
+
+  @override
+  String get handgriff_dietrich_locker =>
+      'That one is still loose. Another pin is binding.';
+
+  @override
+  String get handgriff_dietrich_klick => 'Click. Let go now.';
+
+  @override
+  String get handgriff_dietrich_zuweit => 'Too far. A pin has dropped again.';
+
+  @override
+  String get handgriff_tipp_stift =>
+      'This pin is binding. Push it up to the line.';
+
+  @override
+  String get handgriff_tresor_hilfe =>
+      'Turn slowly and listen for the loud click.';
+
+  @override
+  String get handgriff_tresor_code => 'Dial the numbers one after the other.';
+
+  @override
+  String get handgriff_tresor_rechts => 'Turn right';
+
+  @override
+  String get handgriff_tresor_links => 'Turn left';
+
+  @override
+  String get handgriff_tresor_nehmen => 'Here';
+
+  @override
+  String get handgriff_tresor_sitzt =>
+      'That number is set. Now the other way round.';
+
+  @override
+  String get handgriff_tresor_nichts => 'Nothing clicks here. Keep looking.';
+
+  @override
+  String get handgriff_tresor_falsch =>
+      'The handle won\'t move. Start again from the beginning.';
+
+  @override
+  String get handgriff_tresor_schnell =>
+      'Too fast. You can\'t hear anything like that.';
+
+  @override
+  String get handgriff_notizen => 'Notes';
+
+  @override
+  String handgriff_tipp_zahl(String von, String bis) {
+    return 'Listen between $von and $bis.';
+  }
+
+  @override
+  String handgriff_tipp_code(String nr, String zahl) {
+    return 'Number $nr is $zahl.';
+  }
+
+  @override
+  String get schleichen_lauschen_naeher =>
+      'Get closer, but stay out of the yellow fields of view.';
+
+  @override
+  String get schleichen_lauschen_weiter =>
+      'You can hear every word. Stay where you are.';
+
+  @override
+  String get schleichen_gleich => 'Someone is about to turn round!';
+
+  @override
+  String get schleichen_gesehen => 'Get out of sight, quick!';
+
+  @override
+  String get schleichen_folgen_weiter =>
+      'Stay on their trail, but not too close.';
+
+  @override
+  String schleichen_folgen_naeher(String name) {
+    return 'Hurry, or $name will be gone.';
+  }
+
+  @override
+  String schleichen_folgen_kalt(String name) {
+    return 'You are losing $name. Follow the footprints!';
+  }
+
+  @override
+  String get schleichen_belauscht => 'You heard it all.';
+
+  @override
+  String schleichen_gefolgt(String name) {
+    return 'Now you know where $name was going.';
+  }
+
+  @override
+  String get schleichen_entdeckt => 'You have been spotted.';
+
+  @override
+  String schleichen_verloren(String name) {
+    return '$name has vanished.';
+  }
+
+  @override
+  String get selbst_knopf => 'Look for yourself';
+
+  @override
+  String get selbst_folge =>
+      'Without a hint it counts as a success, with a hint as a partial success.';
+
+  @override
+  String get selbst_folge_gruendlich =>
+      'You are searching thoroughly: one hint is free.';
+
+  @override
+  String get selbst_gefunden => 'Found it yourself, without any help';
+
+  @override
+  String get selbst_mit_hilfe => 'Found it yourself, with a little help';
+
+  @override
+  String get selbst_protokoll => 'looked for yourself';
 }

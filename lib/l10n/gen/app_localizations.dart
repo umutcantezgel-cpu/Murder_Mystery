@@ -11454,6 +11454,210 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nächste Karte'**
   String get karten_blatt_naechste;
+
+  /// Hilfe beim Schlossknacken, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Halte einen Stift gedrückt und schieb ihn langsam hoch.'**
+  String get handgriff_dietrich_hilfe;
+
+  /// Schlossknacken: dieser Stift ist noch nicht dran
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
+  String get handgriff_dietrich_locker;
+
+  /// Schlossknacken: der Stift ist hoch genug
+  ///
+  /// In de, this message translates to:
+  /// **'Klick. Jetzt loslassen.'**
+  String get handgriff_dietrich_klick;
+
+  /// Schlossknacken: der Stift wurde zu hoch gedrückt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit. Ein Stift ist wieder gefallen.'**
+  String get handgriff_dietrich_zuweit;
+
+  /// Tipp beim Schlossknacken
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stift klemmt. Schieb ihn bis zur Linie.'**
+  String get handgriff_tipp_stift;
+
+  /// Hilfe am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh langsam und achte auf den lauten Klick.'**
+  String get handgriff_tresor_hilfe;
+
+  /// Hilfe am Tresor, wenn man die Zahlen kennt
+  ///
+  /// In de, this message translates to:
+  /// **'Stell die Zahlen nacheinander ein.'**
+  String get handgriff_tresor_code;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach rechts drehen'**
+  String get handgriff_tresor_rechts;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach links drehen'**
+  String get handgriff_tresor_links;
+
+  /// Knopf am Tresor: diese Zahl gilt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier'**
+  String get handgriff_tresor_nehmen;
+
+  /// Tresor: eine Zahl ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zahl sitzt. Jetzt andersherum.'**
+  String get handgriff_tresor_sitzt;
+
+  /// Tresor: das war nicht die richtige Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier klickt nichts. Such weiter.'**
+  String get handgriff_tresor_nichts;
+
+  /// Tresor: die Zahlenfolge stimmt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Der Griff sitzt fest. Noch einmal von vorn.'**
+  String get handgriff_tresor_falsch;
+
+  /// Tresor: das Rad wird zu schnell gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schnell. So hörst du nichts.'**
+  String get handgriff_tresor_schnell;
+
+  /// Knopf und Überschrift: was man schon weiß
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen'**
+  String get handgriff_notizen;
+
+  /// Tipp am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Lausch zwischen {von} und {bis}.'**
+  String handgriff_tipp_zahl(String von, String bis);
+
+  /// Tipp am Tresor, wenn man die Zahlen kennen kann
+  ///
+  /// In de, this message translates to:
+  /// **'Die {nr}. Zahl ist {zahl}.'**
+  String handgriff_tipp_code(String nr, String zahl);
+
+  /// Belauschen: noch zu weit weg, man versteht nichts
+  ///
+  /// In de, this message translates to:
+  /// **'Geh näher heran, aber bleib aus den gelben Blickfeldern.'**
+  String get schleichen_lauschen_naeher;
+
+  /// Belauschen: nah genug, bevor das erste Wort fällt
+  ///
+  /// In de, this message translates to:
+  /// **'Du verstehst jedes Wort. Bleib, wo du bist.'**
+  String get schleichen_lauschen_weiter;
+
+  /// Belauschen und Folgen: Warnung kurz vor einem Blick
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich dreht sich jemand um!'**
+  String get schleichen_gleich;
+
+  /// Belauschen und Folgen: Der Detektiv wird gerade gesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Weg aus dem Blickfeld, schnell!'**
+  String get schleichen_gesehen;
+
+  /// Folgen: alles in Ordnung
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib dran, aber nicht zu dicht.'**
+  String get schleichen_folgen_weiter;
+
+  /// Folgen: Die Person ist weit voraus
+  ///
+  /// In de, this message translates to:
+  /// **'Beeil dich, sonst ist {name} weg.'**
+  String schleichen_folgen_naeher(String name);
+
+  /// Folgen: Die Person ist fast außer Reichweite
+  ///
+  /// In de, this message translates to:
+  /// **'Du verlierst {name}. Folge den Fußspuren!'**
+  String schleichen_folgen_kalt(String name);
+
+  /// Belauschen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast alles gehört.'**
+  String get schleichen_belauscht;
+
+  /// Folgen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du weißt jetzt, wohin {name} wollte.'**
+  String schleichen_gefolgt(String name);
+
+  /// Belauschen und Folgen: Ende, entdeckt
+  ///
+  /// In de, this message translates to:
+  /// **'Man hat dich bemerkt.'**
+  String get schleichen_entdeckt;
+
+  /// Folgen: Ende, Spur verloren
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist verschwunden.'**
+  String schleichen_verloren(String name);
+
+  /// Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst nachsehen'**
+  String get selbst_knopf;
+
+  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'**
+  String get selbst_folge;
+
+  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird
+  ///
+  /// In de, this message translates to:
+  /// **'Du suchst gründlich: Ein Tipp ist frei.'**
+  String get selbst_folge_gruendlich;
+
+  /// Ergebnis nach dem Selbstsuchen: Erfolg
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefunden, ganz ohne Hilfe'**
+  String get selbst_gefunden;
+
+  /// Ergebnis nach dem Selbstsuchen: Teilerfolg
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefunden, mit etwas Hilfe'**
+  String get selbst_mit_hilfe;
+
+  /// Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)
+  ///
+  /// In de, this message translates to:
+  /// **'selbst nachgesehen'**
+  String get selbst_protokoll;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

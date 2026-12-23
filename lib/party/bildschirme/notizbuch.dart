@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../sitzung.dart';
@@ -77,7 +78,9 @@ Future<void> zeigeNotizbuch(BuildContext context, PartySitzung s) => showDialog<
           if (s.wuerfe.isEmpty) Text(s.ui('ui.zug.kein_wurf'), style: MPapierSchrift.leise),
           for (final w in s.wuerfe)
             Text(
-              '${w.id} · ${w.stufe.wort} · ${w.a} + ${w.b} + ${w.mod}${w.garantie ? ' · ${s.ui('ui.zug.garantie_kurz')}' : ''}',
+              w.vonHand
+                  ? '${w.id} · ${w.stufe.wort} · ${oberflaeche.selbst_protokoll}'
+                  : '${w.id} · ${w.stufe.wort} · ${w.a} + ${w.b} + ${w.mod}${w.garantie ? ' · ${s.ui('ui.zug.garantie_kurz')}' : ''}',
               style: MPapierSchrift.maschine.copyWith(fontSize: 13),
             ),
         ],

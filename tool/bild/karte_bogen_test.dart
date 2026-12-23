@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/party/bildschirme/karte.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/stil/thema.dart';
@@ -57,6 +58,8 @@ void main() {
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: const Locale('de'),
+          localizationsDelegates: L.localizationsDelegates,
+          supportedLocales: L.supportedLocales,
           theme: buildMordakteTheme(akte: AkteStil.fuer(fall)),
           home: Scaffold(body: KartenBildschirm(sitzung: s)),
         ),
@@ -97,6 +100,14 @@ void main() {
       await bild('2weg');
       await lauf(1.2);
       await bild('2aktion');
+      s.aktionFertig(s.zug!.aktion);
+      await lauf(1.5);
+      await bild('3wurf');
+      if (s.handszenen.isNotEmpty) {
+        s.vonHand(Stufe.erfolg);
+        await lauf(1.5);
+        await bild('4selbst');
+      }
       await t.pumpWidget(const SizedBox());
       s.dispose();
     });

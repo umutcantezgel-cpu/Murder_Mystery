@@ -146,3 +146,29 @@ const hallenSzene = <String, Object?>{
     {'zeit': '20:50', 'text': 'Der Gong schlägt.', 'loesung': {'witwe': 'kamin', 'zofe': 'uhr', 'butler': '-'}},
   ],
 };
+
+/// Die Tür zum Weinkeller, vier Stifte.
+const schlossSzene = <String, Object?>{
+  'handgriff': 'dietrich',
+  'id': 'kammer_offen',
+  'titel': 'Die Kammer unter der Treppe',
+  'auftrag': 'Öffne das Schloss mit Haken und Spanner.',
+  'ende': 'Das Schloss gibt nach. Dahinter riecht es nach Bohnerwachs und altem Papier.',
+  'stifte': 5,
+};
+
+/// Ein Wandtresor, den man nach Gehör öffnet.
+const tresorSzene = <String, Object?>{
+  'handgriff': 'tresor',
+  'id': 'tresor_offen',
+  'titel': 'Der Tresor hinter dem Bild',
+  'auftrag': 'Lausch am Rad und öffne die Tür.',
+  'ende': 'Im Tresor liegen ein Bündel Briefe und ein Schlüssel, den niemand vermisst hat.',
+  'folge': [72, 18, 45],
+  'notizen': ['Der Vormieter hat das Rad immer zuerst nach rechts gedreht.'],
+  'inhalt': [
+    {'was': 'brief', 'x': 38, 'y': 44, 'dreh': -12, 'gross': 1.2},
+    {'was': 'umschlag', 'x': 60, 'y': 56, 'dreh': 9},
+    {'was': 'schluessel', 'x': 48, 'y': 70, 'dreh': 30},
+  ],
+};

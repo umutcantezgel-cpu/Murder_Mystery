@@ -6242,5 +6242,177 @@
     }
   },
   "karten_blatt_vorige": "Vorige Karte",
-  "karten_blatt_naechste": "Nächste Karte"
+  "karten_blatt_naechste": "Nächste Karte",
+  "handgriff_dietrich_hilfe": "Halte einen Stift gedrückt und schieb ihn langsam hoch.",
+  "@handgriff_dietrich_hilfe": {
+    "description": "Hilfe beim Schlossknacken, am Anfang"
+  },
+  "handgriff_dietrich_locker": "Der ist noch locker. Ein anderer Stift klemmt.",
+  "@handgriff_dietrich_locker": {
+    "description": "Schlossknacken: dieser Stift ist noch nicht dran"
+  },
+  "handgriff_dietrich_klick": "Klick. Jetzt loslassen.",
+  "@handgriff_dietrich_klick": {
+    "description": "Schlossknacken: der Stift ist hoch genug"
+  },
+  "handgriff_dietrich_zuweit": "Zu weit. Ein Stift ist wieder gefallen.",
+  "@handgriff_dietrich_zuweit": {
+    "description": "Schlossknacken: der Stift wurde zu hoch gedrückt"
+  },
+  "handgriff_tipp_stift": "Dieser Stift klemmt. Schieb ihn bis zur Linie.",
+  "@handgriff_tipp_stift": {
+    "description": "Tipp beim Schlossknacken"
+  },
+  "handgriff_tresor_hilfe": "Dreh langsam und achte auf den lauten Klick.",
+  "@handgriff_tresor_hilfe": {
+    "description": "Hilfe am Tresor beim Lauschen"
+  },
+  "handgriff_tresor_code": "Stell die Zahlen nacheinander ein.",
+  "@handgriff_tresor_code": {
+    "description": "Hilfe am Tresor, wenn man die Zahlen kennt"
+  },
+  "handgriff_tresor_rechts": "Nach rechts drehen",
+  "@handgriff_tresor_rechts": {
+    "description": "Drehrichtung am Tresorrad"
+  },
+  "handgriff_tresor_links": "Nach links drehen",
+  "@handgriff_tresor_links": {
+    "description": "Drehrichtung am Tresorrad"
+  },
+  "handgriff_tresor_nehmen": "Hier",
+  "@handgriff_tresor_nehmen": {
+    "description": "Knopf am Tresor: diese Zahl gilt"
+  },
+  "handgriff_tresor_sitzt": "Die Zahl sitzt. Jetzt andersherum.",
+  "@handgriff_tresor_sitzt": {
+    "description": "Tresor: eine Zahl ist gefunden"
+  },
+  "handgriff_tresor_nichts": "Hier klickt nichts. Such weiter.",
+  "@handgriff_tresor_nichts": {
+    "description": "Tresor: das war nicht die richtige Stelle"
+  },
+  "handgriff_tresor_falsch": "Der Griff sitzt fest. Noch einmal von vorn.",
+  "@handgriff_tresor_falsch": {
+    "description": "Tresor: die Zahlenfolge stimmt nicht"
+  },
+  "handgriff_tresor_schnell": "Zu schnell. So hörst du nichts.",
+  "@handgriff_tresor_schnell": {
+    "description": "Tresor: das Rad wird zu schnell gedreht"
+  },
+  "handgriff_notizen": "Notizen",
+  "@handgriff_notizen": {
+    "description": "Knopf und Überschrift: was man schon weiß"
+  },
+  "handgriff_tipp_zahl": "Lausch zwischen {von} und {bis}.",
+  "@handgriff_tipp_zahl": {
+    "description": "Tipp am Tresor beim Lauschen",
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "bis": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_tipp_code": "Die {nr}. Zahl ist {zahl}.",
+  "@handgriff_tipp_code": {
+    "description": "Tipp am Tresor, wenn man die Zahlen kennen kann",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      },
+      "zahl": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_lauschen_naeher": "Geh näher heran, aber bleib aus den gelben Blickfeldern.",
+  "@schleichen_lauschen_naeher": {
+    "description": "Belauschen: noch zu weit weg, man versteht nichts"
+  },
+  "schleichen_lauschen_weiter": "Du verstehst jedes Wort. Bleib, wo du bist.",
+  "@schleichen_lauschen_weiter": {
+    "description": "Belauschen: nah genug, bevor das erste Wort fällt"
+  },
+  "schleichen_gleich": "Gleich dreht sich jemand um!",
+  "@schleichen_gleich": {
+    "description": "Belauschen und Folgen: Warnung kurz vor einem Blick"
+  },
+  "schleichen_gesehen": "Weg aus dem Blickfeld, schnell!",
+  "@schleichen_gesehen": {
+    "description": "Belauschen und Folgen: Der Detektiv wird gerade gesehen"
+  },
+  "schleichen_folgen_weiter": "Bleib dran, aber nicht zu dicht.",
+  "@schleichen_folgen_weiter": {
+    "description": "Folgen: alles in Ordnung"
+  },
+  "schleichen_folgen_naeher": "Beeil dich, sonst ist {name} weg.",
+  "@schleichen_folgen_naeher": {
+    "description": "Folgen: Die Person ist weit voraus",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_folgen_kalt": "Du verlierst {name}. Folge den Fußspuren!",
+  "@schleichen_folgen_kalt": {
+    "description": "Folgen: Die Person ist fast außer Reichweite",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_belauscht": "Du hast alles gehört.",
+  "@schleichen_belauscht": {
+    "description": "Belauschen: Ende, gelungen"
+  },
+  "schleichen_gefolgt": "Du weißt jetzt, wohin {name} wollte.",
+  "@schleichen_gefolgt": {
+    "description": "Folgen: Ende, gelungen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_entdeckt": "Man hat dich bemerkt.",
+  "@schleichen_entdeckt": {
+    "description": "Belauschen und Folgen: Ende, entdeckt"
+  },
+  "schleichen_verloren": "{name} ist verschwunden.",
+  "@schleichen_verloren": {
+    "description": "Folgen: Ende, Spur verloren",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "selbst_knopf": "Selbst nachsehen",
+  "@selbst_knopf": {
+    "description": "Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab"
+  },
+  "selbst_folge": "Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.",
+  "@selbst_folge": {
+    "description": "Würfeltafel: unter dem Knopf „Selbst nachsehen“"
+  },
+  "selbst_folge_gruendlich": "Du suchst gründlich: Ein Tipp ist frei.",
+  "@selbst_folge_gruendlich": {
+    "description": "Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird"
+  },
+  "selbst_gefunden": "Selbst gefunden, ganz ohne Hilfe",
+  "@selbst_gefunden": {
+    "description": "Ergebnis nach dem Selbstsuchen: Erfolg"
+  },
+  "selbst_mit_hilfe": "Selbst gefunden, mit etwas Hilfe",
+  "@selbst_mit_hilfe": {
+    "description": "Ergebnis nach dem Selbstsuchen: Teilerfolg"
+  },
+  "selbst_protokoll": "selbst nachgesehen",
+  "@selbst_protokoll": {
+    "description": "Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)"
+  }
 }

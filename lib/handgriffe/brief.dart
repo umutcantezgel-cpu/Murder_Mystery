@@ -110,7 +110,7 @@ class _ZerrissenerBriefState extends HandgriffZustand<ZerrissenerBrief> {
     lebe();
     if (gefangen) {
       Haptics.medium();
-      Klang.instanz.spiele('knopf', laut: 0.6, tonhoehe: 1.2);
+      Klang.instanz.spiele('rasten', laut: 0.7);
       zeigeEffekt(_spiel.zeiger, funkeln: true);
     }
     setState(() {});

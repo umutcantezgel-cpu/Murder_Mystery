@@ -22,7 +22,7 @@ Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
 Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
 (1 ist die übliche Größe), `dreh` sind Grad, Farben sechsstellig ohne `#`.
 Übersetzt werden: `titel`, `auftrag`, `frage`, `ende`, `name`, `text`, `kopf`, `gruss`, `worte`,
-`aussagen` und die Texte in `einwaende`.
+`aussagen`, `notizen` und die Texte in `einwaende`.
 
 Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
 `flutter test tool/bild/handgriff_bogen_test.dart` (Bilder in `build/bild/`,
@@ -48,7 +48,7 @@ Ein Fund: `id`, `was`, `x`, `y`, `gross`, `dreh`, `farbe`, `name`, `text`,
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -115,3 +115,64 @@ ein Platz, eine Liste erlaubter Plätze oder `-` für „nicht hier“. Wer dort
 darf überall stehen. `einwaende` je Figur: der Satz, der beim Widerspruch erscheint
 (sonst „20:40: Tilly war woanders.“), er soll begründen und nicht die Lösung
 nennen. `haltung` je Figur: `liegt` oder `geduckt`.
+
+## `dietrich`: ein Schloss knacken
+
+Man sieht ins aufgeschnittene Schloss. Immer nur ein Stift klemmt; den hebt man
+langsam, bis es klickt, und lässt los. Lockere Stifte federn zurück. Zu weit
+gedrückt, fällt der zuletzt gesetzte wieder.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben; aus der `id` folgt, welcher Stift wann klemmt |
+| `stifte` | 3 bis 7, sonst 4 |
+| `schwer` | `leicht`, `mittel` (sonst) oder `schwer`: wie genau man treffen muss |
+| `schloss` | `messing` (sonst), `eisen`, `silber`; oder eine eigene `farbe` |
+| `grund`, `grundfarbe` | die Tür, sonst `dielen` |
+
+## `tresor`: ein Drehrad öffnen
+
+Nach Gehör: langsam drehen, abwechselnd rechts und links herum, bis der
+Papierstreifen laut ausschlägt, dann „Hier“. Zwei dumpfe Stellen täuschen. Oder
+mit `gehoer: false`: Man kennt die Folge aus dem Fall und stellt sie ein, geprüft
+wird erst nach der letzten Zahl.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `folge` | die Zahlen (0 bis 99) oder Buchstaben, 2 bis 5 |
+| `buchstaben` | `true`: A bis Z auf dem Rad, etwa für ein Lösungswort. In der Übersetzung bleibt die Folge gleich, das Wort muss dort also auch aufgehen |
+| `marken` | Zahl der Striche, sonst 100 |
+| `gehoer` | `false`: kein Lauschen, die Folge steckt im Fall |
+| `notizen` | Sätze zum Nachlesen, etwa Hinweise auf die Folge |
+| `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
+| `farbe`, `innenfarbe` | Tür und Samt im Innern |
+
+## „Selbst nachsehen“: Suchen im Krimiabend
+
+Statt zu würfeln, kann der Tisch eine Suche selbst machen. Die Szenen dafür stehen
+je Akte in `content/handgriffe/<akte>.json`, die Akte steht in `index.json`. Fehlt
+eine Akte oder eine Stelle, bleibt es dort beim Würfeln.
+
+```json
+{"stellen": {"e2_1_ascheneimer": [ {"handgriff": "nahaufnahme", …}, … ]}}
+```
+
+Der Schlüssel ist die Kennung der Wahl (nur Suchen, keine Befragungen). Mehrere
+Szenen laufen nacheinander, zwei reichen. Ohne Tipp gilt es als Erfolg, mit Tipp
+als Teilerfolg; wer gründlich sucht, hat einen Tipp frei. Pech gibt es von Hand nicht.
+
+Was gefunden wird, hängt vom Täter ab. Darum kennen `funde`, `dinge` und ganze
+Szenen zwei Felder mehr:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `fakt` | nur da, wenn dieser Fakt an diesem Abend stimmt |
+| `ohne` | nur da, wenn dieser Fakt (oder keiner aus der Liste) stimmt |
+
+Beide dürfen nur Fakten nennen, die genau diese Wahl aufdeckt: Die Szene zeigt nie
+mehr als die Fundkarte danach. In jedem Pfad braucht jede Szene mindestens einen
+Fund. `test/party_widgets/selbst_suchen_test.dart` prüft das alles. Ansehen:
+`AKTE=<akte> flutter test tool/bild/handarbeit_bogen_test.dart` (mit `NUR=e2_1` nur
+einen Teil, `GERAET=pc` für quer), je Szene einmal mit und einmal ohne das, was
+obenauf liegt.

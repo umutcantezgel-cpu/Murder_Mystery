@@ -32,7 +32,9 @@ final Map<String, Fundstueck> _draussen = {
     s.hauch(Offset.zero, 10, const Color(0x66100804));
     for (var i = 0; i < 46; i++) {
       final w = s.z.zwischen(0, math.pi * 2), r = math.sqrt(s.z.naechste());
-      final f = farben[(s.z.naechste() * farben.length).floor().clamp(0, 5)], g = s.z.zwischen(0.75, 1.25);
+      var f = farben[(s.z.naechste() * farben.length).floor().clamp(0, 5)];
+      final g = s.z.zwischen(0.75, 1.25);
+      if (s.farbe case final eigen?) f = ton(eigen, (i * 7 % 11 - 5) * 0.05);
       s.c.save();
       s.c.translate(math.cos(w) * 7.8 * r, math.sin(w) * 6.4 * r);
       s.c.rotate(s.z.zwischen(0, math.pi * 2));

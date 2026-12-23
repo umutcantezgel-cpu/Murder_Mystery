@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../../handgriffe/rahmen.dart' show FundBild;
 import '../../karten/widgets/karten_ansicht.dart';
 import '../../karten/widgets/karten_hand.dart';
 import '../../klang/klang.dart';
@@ -16,6 +17,7 @@ import '../party_stil.dart';
 import '../runden_texte.dart';
 import '../sitzung.dart';
 import 'moment.dart' show momentTexte;
+import 'selbst_suchen.dart';
 
 /// Öffentliche Würfelbühne über der Karte: zwei große Würfel, die man anfasst, schüttelt und wirft
 /// (oder antippt), darunter die Chancen als Balken. Weder Bild noch Animation ermitteln das
@@ -61,6 +63,7 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
       s.wuerfeln(marke: _marke && markeMoeglich, karte: _karte);
     }
 
+    final handarbeit = darf && s.handszenen.isNotEmpty;
     return MFilmszene(
       durchsichtig: true,
       figurenTippbar: darf,
@@ -68,9 +71,11 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
       titel: s.ui('ui.zug.wuerfel'),
       figuren: Wuerfelbuehne(onWurf: darf ? wirf : null),
       aktionen: [
-        if (darf)
-          MKnopf(text: s.ui('ui.zug.werfen'), gross: true, onPressed: wirf)
-        else
+        if (darf) ...[
+          // Gibt es hier etwas zum Anfassen, geht es auch ganz ohne Würfel.
+          if (handarbeit) MKnopf(key: const Key('selbst-suchen'), text: oberflaeche.selbst_knopf, icon: Icons.search_rounded, gross: true, onPressed: () => selbstSuchen(context, s)),
+          MKnopf(text: s.ui('ui.zug.werfen'), gross: !handarbeit, art: handarbeit ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: wirf),
+        ] else
           Text(oberflaeche.online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
       ],
       text: Column(
@@ -117,6 +122,11 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
           ],
           const SizedBox(height: MMass.s8),
           Text(z.istAbstecher ? KartenTexte.erkundenWuerfel : s.ui(z.istAuftakt ? 'ui.zug.auftakt_folge' : 'ui.zug.pech_folge'), style: t.leise),
+          if (handarbeit)
+            Padding(
+              padding: const EdgeInsets.only(top: MMass.s4),
+              child: Text('${oberflaeche.selbst_knopf}: ${s.gruendlich ? oberflaeche.selbst_folge_gruendlich : oberflaeche.selbst_folge}', style: t.leise),
+            ),
         ],
       ),
     );
@@ -207,9 +217,12 @@ const _flug = Duration(milliseconds: 1150);
 /// Antippen wirft ([onWurf]). Mit [wurf] fallen sie, springen auf und zeigen, was der Zugkern
 /// gewürfelt hat. [klein] rückt sie nach rechts oben, neben eine Büste.
 class Wuerfelbuehne extends StatefulWidget {
-  const Wuerfelbuehne({super.key, this.wurf, this.onWurf, this.klein = false});
+  const Wuerfelbuehne({super.key, this.wurf, this.fund, this.onWurf, this.klein = false});
 
   final Wurf? wurf;
+
+  /// Was in der Hand liegt, wenn jemand selbst gesucht statt gewürfelt hat ([Wurf.vonHand]).
+  final String? fund;
   final VoidCallback? onWurf;
   final bool klein;
 
@@ -329,6 +342,12 @@ class _WuerfelbuehneState extends State<Wuerfelbuehne> {
                     lage: WuerfelLage.um(x: rest * (i == 0 ? 15 : 12), y: rest * (i == 0 ? -7 : 9), z: rest * 4) * WuerfelLage.liegt(augen, drall: drall),
                   ),
                 );
+            if (wurf.vonHand) {
+              return Opacity(
+                opacity: t,
+                child: Transform.scale(scale: 0.86 + 0.14 * t, child: SizedBox(width: kante * 3, height: kante * 1.9, child: FundBild(widget.fund ?? '', 7))),
+              );
+            }
             return Row(mainAxisSize: MainAxisSize.min, children: [fliegt(0, wurf.a, 0.6), fliegt(1, wurf.b, 0.28)]);
           },
         ),
@@ -385,7 +404,9 @@ class Wurfwort extends StatelessWidget {
           children: [
             Urteilsbalken(text: s.ui('ui.zug.${wurf.stufe.name}'), gut: wurf.stufe == Stufe.erfolg, farbe: farbe, auf: auf, groesse: gross ? (breit ? 58 : 40) : (breit ? 30 : 22)),
             Text(
-              s.ui('ui.zug.rechnung', {'a': '${wurf.a}', 'b': '${wurf.b}', 'mod': '${wurf.mod}', 'summe': '${wurf.summe}', 'anlauf': '${wurf.anlauf}'}),
+              wurf.vonHand
+                  ? (wurf.stufe == Stufe.erfolg ? oberflaeche.selbst_gefunden : oberflaeche.selbst_mit_hilfe)
+                  : s.ui('ui.zug.rechnung', {'a': '${wurf.a}', 'b': '${wurf.b}', 'mod': '${wurf.mod}', 'summe': '${wurf.summe}', 'anlauf': '${wurf.anlauf}'}),
               style: t.leise,
             ),
           ],
@@ -418,7 +439,7 @@ class ProbewurfSzene extends StatelessWidget {
         durchsichtig: true,
         marke: sitzung.ui('ui.zug.auftakt'),
         titel: sitzung.ui('ui.zug.wuerfel'),
-        figuren: Wuerfelbuehne(wurf: wurf),
+        figuren: Wuerfelbuehne(wurf: wurf, fund: sitzung.handfund),
         text: NachDemWurf(wurf: wurf, child: Wurfwort(sitzung: sitzung, wurf: wurf, gross: true)),
         aktionen: [MKnopf(text: sitzung.ui('ui.zug.auftakt_weiter'), onPressed: onWeiter)],
       );
@@ -440,7 +461,7 @@ class TischrufTafel extends StatelessWidget {
     final rufKarten = kartenDerArt(s.vorrat, const {KartenArt.nochmal, KartenArt.umweg});
     return MFilmszene(
       durchsichtig: true,
-      figuren: Wuerfelbuehne(wurf: wurf),
+      figuren: Wuerfelbuehne(wurf: wurf, fund: s.handfund),
       aktionen: [
         MKnopf(text: s.ui('ui.zug.nochmal'), onPressed: () => s.tischruf(Tischruf.nochmal)),
         MKnopf(text: s.ui('ui.zug.umweg_knopf'), art: MKnopfArt.zweit, onPressed: () => s.tischruf(Tischruf.umweg)),

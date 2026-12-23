@@ -8,6 +8,7 @@ import 'iso_pen.dart';
 import 'palette.dart';
 import 'palme.dart';
 
+part 'ding_detektei.dart';
 part 'ding_garten.dart';
 part 'ding_grabung.dart';
 
@@ -32,8 +33,8 @@ class DingPainter {
   static const _weissBlech = Color(0xFFDADCD8);
 
   /// Zeichnet [p], wenn seine Gestalt hier bekannt ist; sonst `false`.
-  /// [rueck]: Sitzmöbel von hinten.
-  bool paint(IsoPen pen, PropDef p, Color? farbe, {bool rueck = false}) {
+  /// [rueck]: Sitzmöbel von hinten. [offen]: Unterlage für das geöffnete Möbel.
+  bool paint(IsoPen pen, PropDef p, Color? farbe, {bool rueck = false, bool offen = false}) {
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.gestalt.hashCode) & 0x7fffffff);
     switch (p.gestalt) {
       case 'bahnlaterne':
@@ -119,7 +120,7 @@ class DingPainter {
       case 'tortenregal':
         _vorratsregal(pen, rng, torte: true);
       case 'geraetekiste':
-        _geraetekiste(pen);
+        _geraetekiste(pen, offen: offen);
       case 'eisschrank':
         _eisschrank(pen);
       case 'punschkessel':
@@ -165,7 +166,7 @@ class DingPainter {
       case 'puppe':
         _puppe(pen);
       case 'gemaelde':
-        _gemaelde(pen);
+        _gemaelde(pen, offen: offen);
       case 'imbiss':
         _tischchen(pen);
         _schnittchen(pen);
@@ -181,7 +182,7 @@ class DingPainter {
       case 'wasserkanister':
         _kanister(pen);
       default:
-        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng);
+        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen);
     }
     return true;
   }
@@ -1330,7 +1331,7 @@ class DingPainter {
     });
   }
 
-  void _geraetekiste(IsoPen pen) {
+  void _geraetekiste(IsoPen pen, {bool offen = false}) {
     const holz = Color(0xFF7D6242);
     pen.box(0.06, 0.2, 0.94, 0.8, 0, 0.4, holz);
     pen.onFront(0.8, () {
@@ -1347,6 +1348,7 @@ class DingPainter {
       c.drawRRect(_rund(0.45, 0.3, 0.55, 0.42, 0.012), Paint()..color = _stahl);
     });
     pen.box(0.03, 0.17, 0.97, 0.83, 0.4, 0.45, shade(holz, 0.12), edge: withAlpha(shade(holz, 0.5), 0.5));
+    if (offen) return;
     // Gießkanne obenauf
     const zink = Color(0xFF8FA0A2);
     pen.cylinder(0.42, 0.48, 0.12, 0.45, 0.64, zink, top: _dunkel);
@@ -2046,7 +2048,7 @@ class DingPainter {
   }
 
   /// Goldgerahmtes Landschaftsbild über einer niedrigen Kommode.
-  void _gemaelde(IsoPen pen) {
+  void _gemaelde(IsoPen pen, {bool offen = false}) {
     final holz = pal.wood;
     pen.box(0.1, 0.1, 0.9, 0.5, 0, 0.42, holz);
     pen.onFront(0.5, () {
@@ -2059,6 +2061,11 @@ class DingPainter {
       }
     });
     pen.box(0.07, 0.08, 0.93, 0.53, 0.42, 0.46, shade(holz, 0.14));
+    if (offen) {
+      // Wo das Bild hing, ist die Wand heller geblieben.
+      pen.frontRect(0.12, 0.88, 0.56, 1.2, 0.05, pen.fill(withAlpha(shade(pal.wand, 0.2), 0.9)));
+      return;
+    }
     pen.box(0.12, 0.05, 0.88, 0.1, 0.56, 1.2, _brass);
     pen.onFront(0.1, () {
       final c = pen.c;

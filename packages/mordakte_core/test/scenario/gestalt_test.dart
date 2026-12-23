@@ -18,6 +18,25 @@ void main() {
     expect(g('party_brunnen', 'Brunnen'), isNull);
   });
 
+  test('Einrichtung der Detektei', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('wardrobe', 'Der verschlossene Schrank'), 'siegelschrank');
+    expect(g('statue', 'Büste von Vale'), 'bueste');
+    expect(g('desk', 'Tisch mit dem Tonbandgerät'), 'tonbandtisch');
+    expect(g('cabinet', 'Kommode mit dem Radio'), 'radiokommode');
+    expect(g('party_truhe', 'Alte Seekiste'), 'seekiste');
+    expect(g('stove', 'Kachelofen'), 'kachelofen');
+    expect(g('stove', 'Heizkessel'), 'heizkessel');
+    expect(g('wardrobe', 'Fahrstuhl, außer Betrieb'), 'fahrstuhl');
+    expect(g('desk', 'Empfang mit dem Telefon'), 'telefontisch');
+    expect(g('crate', 'Umzugskisten'), 'umzugskisten');
+    expect(g('counter', 'Bord mit siebzehn Tassen'), 'tassenbord');
+    expect(g('fridge', 'Kühlschrank mit Zetteln'), 'zettelkuehlschrank');
+    // Die einfachen Namen behalten ihre bisherige Zeichnung.
+    expect(g('fridge', 'Kühlschrank'), isNull);
+    expect(g('statue', 'Statue'), isNull);
+  });
+
   test('Jede Gestalt aus den Akten hat eine Höhe', () {
     for (final e in gestaltHoehen.entries) {
       expect(e.value, inInclusiveRange(0, 3), reason: e.key);

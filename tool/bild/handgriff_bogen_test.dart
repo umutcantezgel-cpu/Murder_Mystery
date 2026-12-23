@@ -7,12 +7,16 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/dietrich.dart';
+import 'package:mordakte/handgriffe/dietrich_spiel.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/thema.dart';
 
+import '../../test/handgriffe/probe.dart';
 import '../../test/handgriffe/szenen.dart';
 import '../../test/party_widgets/hilfe.dart';
 import '../../test/party_widgets/klasse_hilfe.dart';
@@ -218,6 +222,65 @@ void main() {
     await bild(t, 'halle_3_spielt');
     await ruhe(t, 400);
     await bild(t, 'halle_4_ende');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('schloss', (t) async {
+    await zeige(t, schlossSzene);
+    await ruhe(t, 6);
+    await bild(t, 'schloss_1');
+    final spiel = DietrichSpiel(schlossSzene);
+    final (frei, u) = freieFlaeche(t);
+    final m = Schlossmasse(frei, spiel.stifte.length);
+    for (final (n, i) in spiel.folge.indexed) {
+      // Unter den Stift greifen und langsam schieben.
+      final unten = m.nachWelt(Offset(m.x(i), 36)) * u, g = await t.startGesture(unten);
+      final hoch = (spiel.stifte[i].soll + 0.3) / 0.55 * m.mass * u;
+      for (var k = 1; k <= 12; k++) {
+        await g.moveTo(unten - Offset(0, hoch * k / 12));
+        await ruhe(t, 1);
+      }
+      if (n == 2) await bild(t, 'schloss_2_klick');
+      await g.up();
+      await ruhe(t, 5);
+      if (n == 3) {
+        await t.tap(find.byKey(const Key('handgriff-tipp')));
+        await ruhe(t, 5);
+        await bild(t, 'schloss_3_tipp');
+      }
+    }
+    await ruhe(t, 24);
+    await bild(t, 'schloss_4_offen');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('tresor', (t) async {
+    await zeige(t, tresorSzene);
+    await ruhe(t, 6);
+    await bild(t, 'tresor_1');
+    Future<void> dreh(int um, {bool nehmen = true}) async {
+      final k = um > 0 ? LogicalKeyboardKey.pageDown : LogicalKeyboardKey.pageUp;
+      for (var i = 0; i < um.abs(); i++) {
+        await t.sendKeyEvent(k);
+        await ruhe(t, 1);
+      }
+      if (nehmen) await t.tap(find.byKey(const Key('tresor-nehmen')));
+      await ruhe(t, 4);
+    }
+
+    await dreh(28, nehmen: false);
+    await bild(t, 'tresor_2_klick');
+    await dreh(1, nehmen: false);
+    await dreh(-1);
+    await dreh(-46);
+    await t.tap(find.byKey(const Key('handgriff-tipp')));
+    await ruhe(t, 5);
+    await bild(t, 'tresor_3_tipp');
+    await dreh(73);
+    await ruhe(t, 28);
+    await bild(t, 'tresor_4_geht_auf');
+    await ruhe(t, 30);
+    await bild(t, 'tresor_5_ende');
     await t.pumpWidget(const SizedBox());
   });
 }

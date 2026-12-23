@@ -1133,6 +1133,41 @@ class PartySitzung extends ChangeNotifier {
     _zugGeaendert();
   }
 
+  /// Szenen, mit denen man die gewählte Stelle selbst absucht, statt zu würfeln;
+  /// leer, wenn es dort keine gibt. Online würfelt der Raum, nicht das Gerät.
+  List<Map<String, Object?>> get handszenen {
+    final z = zug, h = daten.handarbeit, stelle = z?.option ?? z?.abstecher;
+    if (online || h == null || z == null || stelle == null || z.phase != RundenZugPhase.wurf) return const [];
+    return h.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
+  }
+
+  /// Bild des wichtigsten Fundes der Stelle, an der man gerade war (Wort der
+  /// Handgriffe), für das Ergebnisblatt: das gesuchte Beweisstück selbst,
+  /// sonst der erste Fund der letzten Szene.
+  String get handfund {
+    final z = zug, stelle = z?.option ?? z?.abstecher;
+    final szenen = stelle == null ? null : daten.handarbeit?.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
+    String? bild;
+    for (final s in szenen ?? const <Map<String, Object?>>[]) {
+      final funde = [for (final f in s['funde'] as List? ?? const []) f as Map];
+      for (final f in funde) {
+        if (f['fakt'] case final String id when id.startsWith('f_fundort')) return f['was'] as String;
+      }
+      if (funde.isNotEmpty) bild = funde.first['was'] as String;
+    }
+    return bild ?? 'schluessel';
+  }
+
+  /// Sucht der Tisch an dieser Stelle gründlich (mehr Nachtminuten eingesetzt)?
+  bool get gruendlich => _partie.gruendlich;
+
+  /// Die Stelle ist selbst abgesucht: [stufe] gilt wie ein Wurf.
+  void vonHand(Stufe stufe) {
+    _partie.vonHand(stufe);
+    _merke('hand', {'stufe': stufe.name});
+    _zugGeaendert();
+  }
+
   /// Tischruf nach Pech; [karte] (Nochmal bzw. Umweg passend zum Ruf) macht ihn kostenfrei.
   void tischruf(Tischruf ruf, {String? karte}) {
     _partie.tischruf(ruf, karte: karte);
@@ -1625,6 +1660,8 @@ class PartySitzung extends ChangeNotifier {
         if (!aktionFertig(b['nummer'] as int)) throw StateError('Aktion ${b['nummer']} nicht möglich');
       case 'wurf':
         wuerfeln(marke: b['marke'] == true, karte: text('karte'));
+      case 'hand':
+        vonHand(Stufe.values.byName(text('stufe')!));
       case 'ruf':
         tischruf(Tischruf.values.byName(text('ruf')!), karte: text('karte'));
       case 'fund':

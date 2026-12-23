@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import 'schleichen.dart';
+
 /// Optionale Erweiterung einer `GameSession` für Szenen ohne Mordakte-Engine
 /// (Partymodus, E-030). [MordakteGame] prüft `session is SzenenErweiterung`;
 /// ohne sie bleibt alles wie bisher (Bestandsschutz).
@@ -171,6 +173,47 @@ abstract interface class SzenenWegzeichen {
 
   /// Restlicher geführter Weg auf der gezeigten Ebene, leer ohne einen.
   List<Offset> get laufWeg;
+}
+
+/// Zustand eines Möbels, einer Lampe oder einer Zimmertür, wenn er vom
+/// Üblichen abweicht.
+enum DingStand {
+  /// Möbel: Türen, Laden und Deckel stehen offen (`DingOeffnung`). Zimmertür:
+  /// Sie steht weit offen, auch wenn der Plan sie als verschlossen kennt.
+  offen,
+
+  /// Lampe, Kamin oder Gerät ist aus.
+  aus,
+
+  /// Zimmertür: abgeschlossen, niemand kommt durch oder sieht hindurch. Möbel:
+  /// zu wie sonst. Wer daran geht, rüttelt nur ([SzenenDinge.benutzeDing] wird
+  /// trotzdem gemeldet).
+  verschlossen,
+}
+
+/// Optional: Möbel und Zimmertüren, die sich in der Szene öffnen, und Lichter,
+/// die sich schalten lassen. Der Renderer zeichnet den Zustand und den
+/// Übergang; was er bedeutet und ob er bleibt, weiß allein die Szene.
+abstract interface class SzenenDinge {
+  /// Kachel des Möbels oder der Tür → Zustand. Was fehlt, ist wie immer: das
+  /// Möbel zu, die Lampe an, die Tür angelehnt.
+  Map<(int, int), DingStand> get dinge;
+
+  /// Name und Aktion (etwa „Öffnen“) am freien Möbel oder an der Tür auf
+  /// ([x], [y]), `null`: keine. Orte mit eigenem Hotspot und Personen gehen
+  /// immer vor.
+  ({String name, String aktion})? dingAktion(int x, int y);
+
+  /// Der Detektiv steht davor und benutzt das Ding auf ([x], [y]).
+  void benutzeDing(int x, int y);
+}
+
+/// Optional: Der Detektiv belauscht ein Gespräch oder folgt jemandem. Der
+/// Renderer führt den Gang ([Schleichen.schritt]), stellt die Beteiligten hin
+/// und zeigt Blickfelder und Verdacht. Wie es ausging, erfährt die Szene über
+/// `onEnde` des Gangs; danach nimmt sie ihn weg.
+abstract interface class SzenenSchleichen {
+  Schleichen? get schleichen;
 }
 
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum

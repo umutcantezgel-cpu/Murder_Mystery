@@ -178,7 +178,7 @@ class _TathergangState extends HandgriffZustand<Tathergang> {
   void _setze(String f, String? platz) {
     if (_spiel.moment.stellung[f] == platz) return;
     Haptics.light();
-    Klang.instanz.spiele('knopf', laut: 0.5, tonhoehe: platz == null ? 0.8 : 1.1);
+    Klang.instanz.spiele('figur', laut: 0.7, tonhoehe: platz == null ? 0.85 : 1);
     setState(() {
       _begonnen = true;
       _spiel.setze(f, platz);
