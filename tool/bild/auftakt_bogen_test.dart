@@ -1,7 +1,7 @@
 // Bildwerkstatt: das erste Bild einer Akte. So steht die Kamera zu Beginn, bevor sie zum
 // Detektiv fährt: ganzer Schauplatz samt Umgebung, je Akte ein PNG. Nur zum Ansehen.
 // Aufruf: flutter test tool/bild/auftakt_bogen_test.dart  →  build/bild/auftakt_<akte>.png
-// Mit AKTE=<id> nur eine Akte, BREITE/HOEHE für das Format (Vorgabe 844 × 390 quer),
+// Mit AKTE=<id> nur eine Akte, KULISSE=<name> für eine andere Umgebung, BREITE/HOEHE für das Format (Vorgabe 844 × 390 quer),
 // FOLGE=<n> für den Ablauf in n Bildern.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -16,6 +16,7 @@ import '../../test/party_widgets/klasse_hilfe.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  probeKulisse = Platform.environment['KULISSE'];
   final env = Platform.environment;
   final breite = double.parse(env['BREITE'] ?? '844'), hoehe = double.parse(env['HOEHE'] ?? '390');
   final faelle = [

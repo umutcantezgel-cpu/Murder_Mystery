@@ -51,7 +51,7 @@ class GespraechsFenster extends StatelessWidget {
         for (final t in themen.where(stand.gefragt)) WahlZeile(t.frage, erledigt: true, onTap: () => onThema(t)),
       ],
       knoepfe: [
-        if (stand.kapitel.gespraechMit.containsKey(person)) MKnopf(text: l.ermittlung_zeigen, art: MKnopfArt.zweit, icon: Icons.back_hand_outlined, onPressed: onZeigen),
+        if (stand.gespraechMit(person) != null) MKnopf(text: l.ermittlung_zeigen, art: MKnopfArt.zweit, icon: Icons.back_hand_outlined, onPressed: onZeigen),
         if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => onVerhoer(verhoer)),
       ],
     );

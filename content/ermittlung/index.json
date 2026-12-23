@@ -27,7 +27,8 @@
   "ravensmoor_04",
   "ravensmoor_05",
   "ravensmoor_06",
-  "ravensmoor_07"
+  "ravensmoor_07",
+  "ravensmoor_08"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -410,7 +411,25 @@
   "rm_wahrer_plan": "ravensmoor_07",
   "rm_quittungen": "ravensmoor_07",
   "rm_gestaendnis": "ravensmoor_07",
-  "blatt_ravensmoor_halb": "ravensmoor_07"
+  "blatt_ravensmoor_halb": "ravensmoor_07",
+  "rm_gerade_kanten": "ravensmoor_08",
+  "rm_durchdruck": "ravensmoor_08",
+  "rm_dasselbe": "ravensmoor_08",
+  "rm_zwei_briefe": "ravensmoor_08",
+  "rm_chronik": "ravensmoor_08",
+  "rm_scharte": "ravensmoor_08",
+  "rm_tinte_alt": "ravensmoor_08",
+  "rm_zweimal": "ravensmoor_08",
+  "rm_koffer": "ravensmoor_08",
+  "rm_tilly_papier": "ravensmoor_08",
+  "rm_crane_jahr": "ravensmoor_08",
+  "rm_nachgefragt": "ravensmoor_08",
+  "rm_unterschlagung": "ravensmoor_08",
+  "rm_umschlag": "ravensmoor_08",
+  "rm_wir": "ravensmoor_08",
+  "rm_testament": "ravensmoor_08",
+  "rm_karte": "ravensmoor_08",
+  "rm_brief_zu": "ravensmoor_08"
  },
  "orte": [
   "detektei"

@@ -1,12 +1,15 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../namen.dart' show tastenMitte;
 import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'partitur.dart';
 import 'pult.dart';
+
+part 'griffe.dart';
 
 /// Fassung [v] (ab 1) des Geräuschs [name], auf seinen Pegel gebracht. Alles
 /// sind kleine physikalische Modelle: ein Anstoß (Rauschen, Klick) trifft auf
@@ -53,6 +56,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'wecker': (_wecker, -18.5),
   'erfolg': (_erfolg, -14.5),
   'pech': (_pech, -14.5),
+  ..._griffe,
 };
 
 typedef _Moden = List<(double f, double a, double t60)>;

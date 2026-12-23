@@ -776,7 +776,7 @@ anwalt: Fragen Sie, oder zeigen Sie nur?
 = Are you asking, or merely showing?
 anwalt: Dazu gibt es zwei Seiten. Welche hätten Sie gern?
 = There are two sides to that. Which would you like?
-@fakt rm_quittungen aussage bleibt
+@fakt rm_quittungen aussage amRand bleibt
 # Pell hebt jede Quittung auf
 = Pell keeps every receipt
 Dreißig Jahre Quittungen, nach Monaten sortiert. Mr Crane findet das sehr anstrengend.

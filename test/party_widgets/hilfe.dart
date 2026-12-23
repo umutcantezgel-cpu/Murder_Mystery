@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart' show WidgetTester;
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/detektei/akten.dart' show AkteInfo;
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/ebenen_vorschau.dart';
@@ -174,6 +175,9 @@ void spieleZug(PartySitzung s, {bool lesen = true}) {
 Widget rahmen(Widget kind) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark(),
+      locale: const Locale('de'),
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
       home: Scaffold(body: kind),
     );
 

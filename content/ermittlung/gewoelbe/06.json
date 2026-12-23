@@ -68,7 +68,7 @@
   "elif": "an_der_festtafel",
   "derya": "platz_derya",
   "kamil": [
-   15.5,
+   14.5,
    18.5
   ],
   "adnan": "am_punschkessel",
@@ -694,6 +694,9 @@
      "wer": "rojda",
      "text": "Psst."
     }
+   ],
+   "wenn": [
+    "!raetsel:l_fluestern"
    ]
   },
   {
@@ -734,7 +737,11 @@
      "wer": "rojda",
      "text": "Nicht jetzt. Ich lösche gerade etwas."
     }
-   ]
+   ],
+   "wenn": [
+    "raetsel:l_fluestern"
+   ],
+   "id": "rojda#2"
   },
   {
    "person": "merle",
@@ -745,6 +752,9 @@
    "reaktionen": [],
    "nichts": [
     "Du steckst es wieder ein. Nicht so. Nicht im Schlaf."
+   ],
+   "wenn": [
+    "!ereignis:sie_geht"
    ]
   },
   {
@@ -772,7 +782,11 @@
      "wer": "merle",
      "text": "Bitte nicht heute Nacht."
     }
-   ]
+   ],
+   "wenn": [
+    "gw_nachts_kunibert"
+   ],
+   "id": "merle#2"
   },
   {
    "person": "zofia",

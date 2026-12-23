@@ -85,16 +85,43 @@ final Map<String, Fundstueck> _papier = {
     s.linie(Path()..addRect(bild), const Color(0x44FFFFFF), 0.1);
     s.strich(const Offset(-4.4, -3.4), const Offset(-1.6, -3.4), const Color(0x33FFFFFF), 0.6);
   }, deckt: true),
+  // Spielkarte: Farbe und Zahl der Zeichen wechseln von Karte zu Karte.
   'karte': Fundstueck(6, 8.6, (s) {
     s.papier(eckPfad(Offset.zero, 6, 8.6, 0.5), _weiss, h: 0.25, fasern: 12);
-    final f = s.wahl(_rot);
-    Path herz(Offset m, double g) => Path()
-      ..moveTo(m.dx, m.dy + g)
-      ..cubicTo(m.dx - g * 1.7, m.dy - g * 0.2, m.dx - g * 0.8, m.dy - g * 1.3, m.dx, m.dy - g * 0.4)
-      ..cubicTo(m.dx + g * 0.8, m.dy - g * 1.3, m.dx + g * 1.7, m.dy - g * 0.2, m.dx, m.dy + g);
-    s.c.drawPath(herz(Offset.zero, 1.5), Paint()..color = f);
-    for (final o in const [Offset(-2.2, -3.2), Offset(2.2, 3.2)]) {
-      s.c.drawPath(herz(o, 0.5), Paint()..color = f);
+    final art = (s.z.naechste() * 4).floor().clamp(0, 3), n = (s.z.naechste() * 5).floor().clamp(0, 4);
+    final f = s.wahl(art < 2 ? _rot : const Color(0xFF1E1B20));
+    void zeichen(Offset m, double g) {
+      final p = Path();
+      switch (art) {
+        case 0 || 2:
+          final k = art == 0 ? g : -g;
+          p
+            ..moveTo(m.dx, m.dy + k)
+            ..cubicTo(m.dx - g * 1.7, m.dy - k * 0.2, m.dx - g * 0.8, m.dy - k * 1.3, m.dx, m.dy - k * 0.4)
+            ..cubicTo(m.dx + g * 0.8, m.dy - k * 1.3, m.dx + g * 1.7, m.dy - k * 0.2, m.dx, m.dy + k);
+        case 1:
+          p.addPolygon([m + Offset(0, -g * 1.15), m + Offset(g * 0.85, 0), m + Offset(0, g * 1.15), m + Offset(-g * 0.85, 0)], true);
+        default:
+          for (final o in const [Offset(0, -0.55), Offset(-0.55, 0.2), Offset(0.55, 0.2)]) {
+            p.addOval(Rect.fromCircle(center: m + o * g, radius: g * 0.48));
+          }
+      }
+      s.c.drawPath(p, Paint()..color = f);
+      if (art > 1) s.strich(m, m + Offset(0, g * 1.05), f, g * 0.28);
+    }
+
+    const bilder = [
+      [Offset.zero],
+      [Offset(0, -2), Offset(0, 2)],
+      [Offset(0, -2.3), Offset.zero, Offset(0, 2.3)],
+      [Offset(-1, -2), Offset(1, -2), Offset(-1, 2), Offset(1, 2)],
+      [Offset(-1, -2.2), Offset(1, -2.2), Offset.zero, Offset(-1, 2.2), Offset(1, 2.2)],
+    ];
+    for (final o in bilder[n]) {
+      zeichen(o, n == 0 ? 1.5 : 0.75);
+    }
+    for (final o in const [Offset(-2.3, -3.4), Offset(2.3, 3.4)]) {
+      zeichen(o, 0.36);
     }
   }),
   'fahrkarte': Fundstueck(8, 4.4, (s) {

@@ -1,0 +1,236 @@
+{
+  "stellen": {
+    "e2_1_koffer": [
+      {
+        "handgriff": "dietrich",
+        "id": "blue_palm_aktenkoffer",
+        "titel": "Dales Aktenkoffer",
+        "auftrag": "Das Schloss klemmt. Hilf vorsichtig nach.",
+        "stifte": 3,
+        "schwer": "leicht",
+        "schloss": "messing",
+        "grund": "leinen",
+        "grundfarbe": "6A4428"
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Im Aktenkoffer",
+        "auftrag": "Ganz schön viel Papier für einen Vertreter.",
+        "grund": "leinen",
+        "rahmen": "koffer",
+        "grundfarbe": "8A7A62",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "police", "was": "brief", "x": 36, "y": 42, "gross": 1.2, "name": "Eine Police auf Lucky", "text": "Der Stempel der Gesellschaft fehlt."},
+          {"id": "praemie", "was": "kuvert", "x": 68, "y": 40, "gross": 1.2, "name": "Luckys Prämie", "text": "Ein Umschlag voller Scheine."},
+          {"id": "fasern", "was": "faden", "x": 80, "y": 80, "fakt": "f_z_dale", "sicht": "lupe", "gross": 0.7, "farbe": "8A4FC0", "name": "Violette Fasern", "text": "Vom Teppich. Sie kleben am Griff."},
+          {"id": "staub", "was": "pulver", "x": 80, "y": 80, "ohne": "f_z_dale", "sicht": "lupe", "gross": 0.6, "farbe": "C8BFAE", "name": "Etwas Staub", "text": "Er klebt am Griff."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "ueber": "police"},
+          {"was": "zeitung", "lose": true, "x": 66, "y": 44, "gross": 0.8, "dreh": 8},
+          {"was": "geldschein", "x": 70, "y": 26, "dreh": 10},
+          {"was": "fuellfeder", "x": 30, "y": 84, "dreh": -8},
+          {"was": "brille", "x": 56, "y": 88}
+        ]
+      }
+    ],
+    "e2_1_fach": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Franks Handschuhfach",
+        "auftrag": "Straßenkarten, Kaugummi, noch mehr Straßenkarten.",
+        "grund": "metall",
+        "rahmen": "schublade",
+        "grundfarbe": "3A2E30",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "umschlaege", "was": "kuvert", "x": 42, "y": 48, "gross": 1.4, "dreh": -5, "name": "Sieben Umschläge", "text": "Mit Luckys Handschrift. Sechs sind leer."},
+          {"id": "geld", "was": "geldschein", "x": 68, "y": 60, "gross": 1.2, "name": "Geld", "text": "Es steckte im siebten Umschlag."},
+          {"id": "fasern", "was": "faden", "x": 80, "y": 22, "fakt": "f_z_frank", "sicht": "lupe", "gross": 0.7, "farbe": "8A4FC0", "name": "Violette Fasern", "text": "Vom Teppich. Sie kleben am obersten Umschlag."},
+          {"id": "fett", "was": "fleck", "x": 80, "y": 22, "ohne": "f_z_frank", "sicht": "lupe", "gross": 0.5, "farbe": "8A7A40", "name": "Ein Fettfleck", "text": "Auf dem obersten Umschlag."}
+        ],
+        "dinge": [
+          {"was": "kuvert", "x": 46, "y": 54, "gross": 1.3, "dreh": 8},
+          {"was": "kuvert", "x": 38, "y": 42, "gross": 1.3, "dreh": -14},
+          {"was": "zeitung", "lose": true, "ueber": "umschlaege", "dreh": 16, "gross": 0.95},
+          {"was": "handschuh", "lose": true, "x": 68, "y": 60, "farbe": "4A3524", "gross": 1.2},
+          {"was": "schraube", "x": 20, "y": 84},
+          {"was": "brille", "x": 26, "y": 18, "farbe": "17171A"}
+        ]
+      }
+    ],
+    "e2_2_jukebox": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Hinter der Jukebox",
+        "auftrag": "Warum spielt sie von allein? Leuchte dahinter.",
+        "grund": "teppich",
+        "licht": "dunkel",
+        "grundfarbe": "6A3A66",
+        "funde": [
+          {"id": "stecker", "was": "stecker", "x": 60, "y": 52, "gross": 1.2, "name": "Ein lockerer Stecker", "text": "Er wackelt in der Wand. Schon fängt das Lied von vorn an."}
+        ],
+        "dinge": [
+          {"was": "zeitung", "lose": true, "ueber": "stecker", "gross": 0.9, "dreh": 20},
+          {"was": "muenze", "x": 22, "y": 26, "text": "Eine Münze. Noch ein Lied gefällig?"},
+          {"was": "muenze", "x": 80, "y": 80, "farbe": "B06A3C"},
+          {"was": "knopf", "x": 28, "y": 78},
+          {"was": "spinnwebe", "x": 84, "y": 18, "gross": 0.8}
+        ]
+      }
+    ],
+    "e2_2_tasche": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Vivs Kassettentasche",
+        "auftrag": "Lauter Kassetten. Und darunter?",
+        "grund": "leinen",
+        "rahmen": "koffer",
+        "grundfarbe": "8A3A5E",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "baender", "was": "tonband", "x": 46, "y": 48, "gross": 1.5, "name": "Zwei alte Masterbänder", "text": "„V. LaRue, 1979“, mit Luckys Archivnummer."},
+          {"id": "fasern", "was": "faden", "x": 84, "y": 82, "fakt": "f_z_viv", "sicht": "lupe", "gross": 0.7, "farbe": "8A4FC0", "name": "Violette Fasern", "text": "Vom Teppich. Sie kleben am Reißverschluss."},
+          {"id": "faden", "was": "faden", "x": 84, "y": 82, "ohne": "f_z_viv", "sicht": "lupe", "gross": 0.7, "farbe": "E0B8C8", "name": "Ein loser Faden", "text": "Er hängt am Reißverschluss."}
+        ],
+        "dinge": [
+          {"was": "tonband", "x": 54, "y": 54, "gross": 1.5},
+          {"was": "tonkassette", "lose": true, "ueber": "baender", "gross": 1.3},
+          {"was": "tonkassette", "lose": true, "x": 30, "y": 38, "gross": 1.3, "farbe": "5A2A4A"},
+          {"was": "tonkassette", "lose": true, "x": 62, "y": 36, "gross": 1.3, "farbe": "2A3F5A"},
+          {"was": "tonkassette", "lose": true, "x": 38, "y": 62, "gross": 1.3, "farbe": "3A3A3F"},
+          {"was": "tonkassette", "lose": true, "x": 64, "y": 64, "gross": 1.3, "farbe": "6A4A1E"},
+          {"was": "lippenstift", "x": 20, "y": 86, "dreh": 30}
+        ]
+      }
+    ],
+    "e2_3_nachttisch": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Luckys Nachttisch",
+        "auftrag": "Leuchte flach über den Staub.",
+        "grund": "dielen",
+        "grundfarbe": "7A5230",
+        "funde": [
+          {"id": "brille", "was": "brille", "x": 32, "y": 34, "gross": 1.5, "name": "Luckys Lesebrille", "text": "Daneben steht ein Glas Wasser."},
+          {"id": "fleck", "was": "staubrand", "x": 62, "y": 62, "sicht": "lampe", "gross": 1.8, "name": "Ein heller Fleck im Staub", "text": "Hier lag ein Buch."}
+        ],
+        "dinge": [
+          {"was": "tassenrand", "x": 76, "y": 24, "text": "Das Wasserglas hat einen Rand hinterlassen."},
+          {"was": "faden", "x": 20, "y": 80, "farbe": "8A4FC0", "text": "Eine violette Faser vom feuchten Teppich."}
+        ]
+      }
+    ],
+    "e3_1_parkplatz": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Müllcontainer",
+        "auftrag": "Nase zu und durch. Räum die Säcke weg.",
+        "grund": "asphalt",
+        "licht": "dunkel",
+        "rahmen": "kiste",
+        "funde": [
+          {"id": "buch", "was": "notizbuch", "x": 50, "y": 60, "fakt": "f_fundort_viv", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "In ein nasses Badetuch gewickelt."},
+          {"id": "kabel", "was": "draht", "x": 72, "y": 72, "fakt": "f_fundort_viv", "gross": 1.3, "farbe": "C0703A", "name": "Ein abisoliertes Kabel", "text": "Es steckte im selben Badetuch."},
+          {"id": "pappe", "was": "karton", "x": 50, "y": 60, "ohne": "f_fundort_viv", "gross": 1.1, "name": "Nasse Pappe", "text": "Sonst nur Müllsäcke."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "buch", "gross": 1.1, "farbe": "9FC4CC", "fakt": "f_fundort_viv"},
+          {"was": "muellsack", "lose": true, "ueber": "pappe", "gross": 1.15, "ohne": "f_fundort_viv"},
+          {"was": "muellsack", "lose": true, "x": 30, "y": 36},
+          {"was": "muellsack", "lose": true, "x": 72, "y": 38, "farbe": "2C3A34"},
+          {"was": "muellsack", "lose": true, "x": 36, "y": 76, "gross": 0.9}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Telefonzelle",
+        "auftrag": "Im Münzfach klemmt etwas.",
+        "grund": "metall",
+        "rahmen": "schublade",
+        "grundfarbe": "6E767E",
+        "funde": [
+          {"id": "buch", "was": "notizbuch", "x": 52, "y": 52, "fakt": "f_fundort_dale", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "In eine Zeitung gewickelt und festgeklemmt."},
+          {"id": "geld", "was": "muenze", "x": 52, "y": 52, "ohne": "f_fundort_dale", "gross": 1.6, "name": "Kleingeld", "text": "Mehr liegt hier nicht."}
+        ],
+        "dinge": [
+          {"was": "zeitung", "lose": true, "ueber": "buch", "gross": 0.8, "fakt": "f_fundort_dale"},
+          {"was": "zettel", "lose": true, "ueber": "geld", "gross": 1.6, "ohne": "f_fundort_dale"},
+          {"was": "muenze", "x": 22, "y": 78, "farbe": "B06A3C"},
+          {"was": "schraube", "x": 14, "y": 14},
+          {"was": "schraube", "x": 86, "y": 14},
+          {"was": "schraube", "x": 86, "y": 86}
+        ]
+      }
+    ],
+    "e3_1_waesche": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Wäscheschrank",
+        "auftrag": "Heb die Tücher an, Stapel für Stapel.",
+        "grund": "dielen",
+        "rahmen": "schublade",
+        "grundfarbe": "A88A62",
+        "funde": [
+          {"id": "buch", "was": "notizbuch", "x": 46, "y": 46, "fakt": "f_fundort_sol", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "Zwischen zwei Betttüchern."},
+          {"id": "tasse", "was": "tasse", "x": 80, "y": 78, "fakt": "f_fundort_sol", "gross": 1.4, "name": "Eine Teetasse", "text": "Am Boden ein weißlicher Rest."},
+          {"id": "handtuch", "was": "schnupftuch", "x": 46, "y": 46, "ohne": "f_fundort_sol", "gross": 1.4, "farbe": "BFD9DE", "name": "Frische Handtücher", "text": "Sauber gefaltet. Sonst nichts."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "buch", "gross": 1.35, "farbe": "F2EDE2", "fakt": "f_fundort_sol"},
+          {"was": "tuch", "lose": true, "ueber": "handtuch", "gross": 1.35, "farbe": "F2EDE2", "ohne": "f_fundort_sol"},
+          {"was": "tuch", "lose": true, "x": 64, "y": 40, "gross": 1.2, "farbe": "D9C3CC"},
+          {"was": "tuch", "lose": true, "x": 36, "y": 68, "gross": 1.2, "farbe": "C9D8C4"}
+        ]
+      }
+    ],
+    "e3_1_schrank6": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Schrank in Zimmer 6",
+        "auftrag": "Leere Bügel. Und unten eine Wolldecke.",
+        "grund": "dielen",
+        "licht": "dunkel",
+        "rahmen": "schublade",
+        "funde": [
+          {"id": "buch", "was": "notizbuch", "x": 48, "y": 52, "fakt": "f_fundort_frank", "gross": 1.4, "farbe": "17171B", "name": "Luckys schwarzes Notizbuch", "text": "Unter der Wolldecke versteckt."},
+          {"id": "lack", "was": "fleck", "x": 76, "y": 74, "fakt": "f_fundort_frank", "gross": 0.8, "farbe": "E88AA6", "name": "Rosa Lackflecken", "text": "Sie klebten auf der Decke."},
+          {"id": "nichts", "was": "staubrand", "x": 48, "y": 52, "ohne": "f_fundort_frank", "gross": 1.3, "name": "Nur Staub", "text": "Unter der Decke liegt nichts."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "buch", "gross": 1.6, "farbe": "6A5A3A", "fakt": "f_fundort_frank"},
+          {"was": "tuch", "lose": true, "ueber": "nichts", "gross": 1.6, "farbe": "6A5A3A", "ohne": "f_fundort_frank"},
+          {"was": "buegel", "x": 28, "y": 18},
+          {"was": "buegel", "x": 72, "y": 16, "dreh": 8},
+          {"was": "knopf", "x": 20, "y": 84}
+        ]
+      }
+    ],
+    "e3_2_fenster": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Fenster in Zimmer 7",
+        "auftrag": "Such Griff, Vorhang und Fensterbank ab.",
+        "grund": "dielen",
+        "grundfarbe": "BDB6A6",
+        "werkzeuge": ["lampe", "uv"],
+        "funde": [
+          {"id": "puder", "was": "pulver", "x": 34, "y": 30, "gross": 2, "farbe": "F4DCD6", "name": "Etwas Puder", "text": "Es liegt auf der Fensterbank."},
+          {"id": "absatz", "was": "absatzabdruck", "x": 34, "y": 68, "fakt": "f_k_dale", "sicht": "lampe", "gross": 1.6, "dreh": 20, "name": "Ein Absatz", "text": "Er stammt von einem Cowboystiefel."},
+          {"id": "hand", "was": "handabdruck", "x": 68, "y": 52, "fakt": "f_k_dale", "sicht": "uv", "gross": 1.3, "farbe": "BFE3FF", "name": "Ein Handabdruck", "text": "Mit einem Tattoo auf dem Handrücken."},
+          {"id": "absatz2", "was": "absatzabdruck", "x": 34, "y": 68, "fakt": "f_k_sol", "sicht": "lampe", "gross": 1.3, "dreh": -12, "name": "Ein dünner Absatz", "text": "Er drückt sich in den Teppich unter dem Griff."},
+          {"id": "hand2", "was": "handabdruck", "x": 68, "y": 52, "fakt": "f_k_sol", "sicht": "uv", "gross": 1.3, "farbe": "BFE3FF", "name": "Ein Handabdruck", "text": "Mit einem Tattoo am Handgelenk."},
+          {"id": "absatz3", "was": "absatzabdruck", "x": 34, "y": 68, "fakt": "f_k_frank", "sicht": "lampe", "gross": 1.6, "dreh": -24, "name": "Ein Absatz", "text": "Er stammt von einem Cowboystiefel."},
+          {"id": "hand3", "was": "handabdruck", "x": 68, "y": 52, "fakt": "f_k_frank", "sicht": "uv", "gross": 1.3, "farbe": "BFE3FF", "name": "Ein Handabdruck", "text": "Mit einem breiten Ehering."},
+          {"id": "nass", "was": "fleck", "x": 68, "y": 58, "ohne": ["f_k_dale", "f_k_sol", "f_k_frank"], "gross": 1.6, "farbe": "A9C4CC", "name": "Regenwasser", "text": "Griff und Vorhang sind nass."}
+        ],
+        "dinge": [
+          {"was": "fleck", "x": 82, "y": 20, "gross": 1.1, "farbe": "A9C4CC"},
+          {"was": "fleck", "x": 18, "y": 88, "gross": 0.8, "farbe": "A9C4CC"},
+          {"was": "pulver", "x": 46, "y": 22, "gross": 1, "farbe": "F4DCD6"}
+        ]
+      }
+    ]
+  }
+}

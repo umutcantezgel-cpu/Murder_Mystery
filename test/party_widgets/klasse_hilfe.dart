@@ -33,6 +33,9 @@ final _daten = <String, PartyDaten>{};
 /// Einmal geladene Daten einer Akte wie in der App: Gespräche mit Wahl,
 /// Gerüchte und Zusätze aus akten.json. Mit [ohneKlassen] fehlen der Zusatz
 /// `klassen` und die Gerüchte, wie bei einer Akte, die beides nicht mitbringt.
+/// Andere Umgebung zur Ansicht (Bildwerkstatt, `KULISSE=<name>`).
+String? probeKulisse;
+
 PartyDaten klassenDaten([String fall = 'schlosskeller', bool ohneKlassen = false]) => _daten['$fall $ohneKlassen'] ??= () {
       final erzaehlung = File('content/erzaehlung/$fall/gespraeche.json');
       final welt = File('content/welt/$fall/welt.json');
@@ -45,9 +48,10 @@ PartyDaten klassenDaten([String fall = 'schlosskeller', bool ohneKlassen = false
         _json(vorlage),
         fall: fall,
         basis: fall == 'schlosskeller' ? null : (p) => _json('content/party/basis-ui/$p'),
-        welt: weltJson,
+        welt: probeKulisse == null ? weltJson : {...?weltJson, 'kulisse': probeKulisse},
         erzaehlung: erzaehlung.existsSync() ? _json(erzaehlung.path) : null,
         akte: akteAusKatalog(fall, ohne: {if (ohneKlassen) 'klassen'}),
+        handarbeit: File('content/handgriffe/$fall.json').existsSync() ? _json('content/handgriffe/$fall.json') : null,
         geruechte: geruechte == null ? null : _json(geruechte.path),
       );
     }();

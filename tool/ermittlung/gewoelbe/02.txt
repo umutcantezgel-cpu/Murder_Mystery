@@ -731,7 +731,7 @@ Ein Handylicht geht an. Dahinter ist Adnan, schwarz wie der Kamin. Er sieht dein
 = A phone light comes on. Behind it is Adnan, as black as the fireplace. He sees your face and asks no questions.
 adnan: Der Turm. Außenrum. Komm!
 = The tower. Round the outside. Come on!
-+personen adnan=15.5/14.5 merle=14.5/16.5 rojda=am_sicherungskasten
++personen adnan=14.5/14.5 merle=14.5/16.5 rojda=am_sicherungskasten
 
 @ereignis fund wenn=gw_rojda_kasten zu=wachs_an_eisentuer
 # Zwischen Kartoffeln und Konserven
@@ -744,7 +744,7 @@ Hinter dir macht jemand ein Geräusch, für das es keinen Buchstaben gibt.
 = Behind you somebody makes a sound for which there is no letter.
 diyar: Lasst mich durch. Alle anderen bleiben draußen. Du nicht. Du sagst an.
 = Let me through. Everybody else stays outside. Not you. You call it out.
-+personen burgwart=20.5/19.5 diyar=19.5/20.5 adnan=18.5/16.5 merle=19.5/12.5 rojda=20.5/14.5 tomasz=an_der_torte jonas=am_brunnen annika=18.5/14.5
++personen burgwart=20.5/19.5 diyar=19.5/20.5 adnan=18.5/17.5 merle=19.5/12.5 rojda=20.5/14.5 tomasz=an_der_torte jonas=am_brunnen annika=18.5/14.5
 
 @stelle liegt2 ort=20.5/20.5 wenn=ereignis:fund,!m_versorgt
 # Der Burgwart

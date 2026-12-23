@@ -48,7 +48,7 @@ Ein Fund: `id`, `was`, `x`, `y`, `gross`, `dreh`, `farbe`, `name`, `text`,
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -147,3 +147,86 @@ wird erst nach der letzten Zahl.
 | `notizen` | Sätze zum Nachlesen, etwa Hinweise auf die Folge |
 | `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
 | `farbe`, `innenfarbe` | Tür und Samt im Innern |
+
+## „Selbst nachsehen“: Suchen im Krimiabend
+
+Statt zu würfeln, kann der Tisch eine Suche selbst machen. Die Szenen dafür stehen
+je Akte in `content/handgriffe/<akte>.json`, die Akte steht in `index.json`. Fehlt
+eine Akte oder eine Stelle, bleibt es dort beim Würfeln.
+
+```json
+{"stellen": {"e2_1_ascheneimer": [ {"handgriff": "nahaufnahme", …}, … ]}}
+```
+
+Der Schlüssel ist die Kennung der Wahl (nur Suchen, keine Befragungen). Mehrere
+Szenen laufen nacheinander, zwei reichen. Ohne Tipp gilt es als Erfolg, mit Tipp
+als Teilerfolg; wer gründlich sucht, hat einen Tipp frei. Pech gibt es von Hand nicht.
+
+Was gefunden wird, hängt vom Täter ab. Darum kennen `funde`, `dinge` und ganze
+Szenen zwei Felder mehr:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `fakt` | nur da, wenn dieser Fakt an diesem Abend stimmt |
+| `ohne` | nur da, wenn dieser Fakt (oder keiner aus der Liste) stimmt |
+
+Beide dürfen nur Fakten nennen, die genau diese Wahl aufdeckt: Die Szene zeigt nie
+mehr als die Fundkarte danach. In jedem Pfad braucht jede Szene mindestens einen
+Fund. `test/party_widgets/selbst_suchen_test.dart` prüft das alles. Ansehen:
+`AKTE=<akte> flutter test tool/bild/handarbeit_bogen_test.dart` (mit `NUR=e2_1` nur
+einen Teil, `GERAET=pc` für quer), je Szene einmal mit und einmal ohne das, was
+obenauf liegt.
+
+# Szenen zum Hören
+
+Alle drei gehen auch ohne Ton: Was man hört, ist zugleich zu sehen. Die Stimmen
+kommen aus dem Band des Kapitels (`kapitel`, etwa `sendeschluss_03`), `wer` ist
+die Kennung der Person dort. Ohne Aufnahme laufen die Sätze im Lesetempo mit.
+Beispiele: `test/handgriffe/hoer_szenen.dart`, Bilder: `tool/bild/hoer_bogen_test.dart`.
+
+## `tonband`: den Schnitt finden und das fehlende Stück einsetzen
+
+Im Hintergrund der Aufnahme tickt eine Uhr. Wo jemand Band herausgeschnitten
+hat, stolpert sie. Ist die Stelle gefunden, liegen Schnipsel aus dem Papierkorb
+bereit. Nur im richtigen tickt die Uhr sauber weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `kapitel` | Band mit den Stimmen |
+| `saetze` | der Reihe nach: `wer`, `name`, `text`; `schnitt: true`, wenn dahinter etwas fehlt; `knackt: true` für ein harmloses Knacken, das täuscht; `pause` in Sekunden danach |
+| `schnipsel` | `wer`, `name`, `text`; `nach` ist die Nummer des Satzes, hinter den er gehört (ab 0). Ohne `nach` ist er falsch, `warum` sagt dann den Grund. Ohne Schnipsel genügt es, die Schnitte zu finden |
+| `farbe`, `grund`, `grundfarbe` | Gerät und Tisch |
+
+## `klavier`: eine Melodie nachspielen
+
+Es spielt vor, man spielt nach, und jede Runde wird es ein Stück länger. Eine
+stumme Taste kann etwas verbergen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `melodie` | Töne von A3 bis C7 als `D5`, `C#6`, `Bb5`; mit `:2` doppelt so lang |
+| `tempo` | Schläge je Minute, sonst 96 |
+| `teile` | Töne je Runde, etwa `[3, 5, 8]`; sonst von selbst |
+| `schwer` | `leicht` (sonst): alle Tasten leuchten beim Vorspielen; `mittel`: nur die erste neue; `schwer`: keine |
+| `stumm` | Tasten ohne Ton |
+| `versteck` | was unter der stummen Taste liegt: `id`, `was`, `name`, `text`, `farbe` |
+| `instrument` | `klavier` (sonst) oder `spieluhr` |
+
+## `stimmprobe`: eine verstellte Stimme erkennen
+
+Ein mitgeschnittener Anruf, die Stimme zu tief oder zu hoch, dazu Rauschen und
+Brummen. Drei Regler holen sie zurück. Danach vergleicht man sie mit denen, die
+in Frage kommen: Bei derselben Person laufen die Linien über die Naht weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `frage`, `ende`, `id`, `notizen` | wie oben; `frage` steht beim Vergleichen, sonst „Wer ist das am Telefon?“ |
+| `kapitel` | Band mit den Stimmen |
+| `anruf` | `wer` (die echte Person, sie spricht), `name` (was auf dem Zettel steht, etwa „Unbekannt“), `text` |
+| `tempo` | so schnell lief das Band: 0.6 bis 0.8 zu tief, 1.25 bis 1.5 zu hoch, sonst 0.72 |
+| `stoerung` | welche Regler es außer dem Tempo gibt: `["rauschen", "brummen"]`, sonst beide |
+| `personen` | 2 bis 5: `id` (Person des Kapitels), `name`, `text` (ein Satz von ihr), `warum` (warum sie es nicht ist) |
+| `keine` | `true`: „Keine davon“ steht zur Wahl. Kommt von selbst, wenn die Stimme nicht in der Reihe ist |
+| `loesung` | sonst `anruf.wer`; `-` heißt, keine davon stimmt |

@@ -161,11 +161,17 @@ class Reaktion {
 class Gespraech {
   Gespraech(Json j)
       : person = j['person'] as String,
+        id = (j['id'] ?? j['person']) as String,
+        wenn = _worte(j['wenn']),
         gruss = Zeile.liste(j['gruss']),
         themen = _liste(j['themen'], Thema.new),
         reaktionen = _liste(j['reaktionen'], Reaktion.new),
         nichts = Zeile.liste(j['nichts']);
   final String person;
+
+  /// Wie [person]; jedes weitere Gespräch mit ihr hat eine eigene Kennung.
+  final String id;
+  final List<String> wenn;
   final List<Zeile> gruss;
   final List<Thema> themen;
   final List<Reaktion> reaktionen;
@@ -424,5 +430,7 @@ class Kapitel {
 
   late final Map<String, Fakt> faktVon = {for (final f in fakten) f.id: f};
   late final Map<String, Raetsel> raetselVon = {for (final r in raetsel) r.id: r};
-  late final Map<String, Gespraech> gespraechMit = {for (final g in gespraeche) g.person: g};
+  late final Map<String, List<Gespraech>> gespraecheMit = {
+    for (final g in gespraeche) g.person: [for (final x in gespraeche) if (x.person == g.person) x],
+  };
 }

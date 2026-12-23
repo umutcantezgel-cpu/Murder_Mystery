@@ -208,7 +208,7 @@ Er ist schwerer, als er aussieht, und ganz warm von all den Händen vor dir. „
 Fatmas Geschenk, zum ersten Mal benutzt. Dann gibst du den Taler weiter. Die nächste Hand gehört Merle.
 = Fatma’s present, used for the first time. Then you pass the thaler on. The next hand belongs to Merle.
 
-@stelle treppe1 ort=18.5/11.5 wenn=ereignis:fuehrung
+@stelle treppe1 ort=18.5/12.5 wenn=ereignis:fuehrung
 # Die Wendeltreppe
 = The spiral staircase
 Jede Stufe hat eine andere Höhe. Merle sagt, das sei Absicht. Der Burgwart sagt, das sei der Maurer gewesen.
@@ -727,7 +727,7 @@ Dann zieht er ein Tuch aus der Strickweste und wickelt es auf. Es wird ganz stil
 = Then he takes a cloth from his cardigan and unwraps it. It goes very quiet.
 burgwart: Und das hier ist der Taler. Den gibt es nur einmal. Der geht jetzt durch eure Hände, und dann kommt er zu mir zurück. Er ist noch jedes Mal zurückgekommen.
 = And this is the thaler. There’s only one. It’s going to go through your hands now, and then it comes back to me. It’s come back every single time.
-+personen burgwart=19.5/11.5 merle=18.5/10.5 lejla=20.5/11.5 jonas=18.5/12.5 rojda=21.5/10.5 diyar=20.5/13.5 azad=19.5/13.5 adnan=am_kamin tomasz=an_der_torte
++personen burgwart=19.5/12.5 merle=18.5/10.5 lejla=20.5/12.5 jonas=18.5/12.5 rojda=21.5/10.5 diyar=20.5/13.5 azad=19.5/13.5 adnan=am_kamin tomasz=an_der_torte
 
 @ereignis rumms wenn=gw_taler,raetsel:r_stufen zu=an_kunibert
 # Der Schrei

@@ -1,7 +1,7 @@
 // Bildwerkstatt: zeichnet echte Spielbilder (Karte, Figuren, Licht, Nebel) je Akte
 // als PNG, so wie der Renderer sie im Abend zeigt. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/szene_bogen_test.dart  →  build/bild/szene_<akte>_<nr>.png
-// Mit AKTE=<id> nur eine Akte, BREITE/HOEHE für das Format (Vorgabe 844 × 390 quer),
+// Mit AKTE=<id> nur eine Akte, KULISSE=<name> für eine andere Umgebung, BREITE/HOEHE für das Format (Vorgabe 844 × 390 quer),
 // SKALA für die Auflösung (Vorgabe 2), ZOOM für den Benutzer-Zoom, ORT=x,y (mehrere mit ;) für feste Stellen,
 // FOLGE=<n> und TAKT=<Sekunden> für eine Bildfolge.
 import 'dart:io';
@@ -21,6 +21,7 @@ double _zahl(String n, double v) => double.tryParse(_env(n) ?? '') ?? v;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  probeKulisse = Platform.environment['KULISSE'];
 
   // Alle Akten mit Raumplan, auch neue.
   final faelle = [

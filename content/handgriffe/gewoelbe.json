@@ -1,0 +1,266 @@
+{
+  "stellen": {
+    "e1_1_lampe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Unter dem Regal",
+        "auftrag": "Da blinkt etwas. Hol es hervor.",
+        "grund": "stein",
+        "licht": "dunkel",
+        "streu": ["kiesel"],
+        "menge": 8,
+        "funde": [
+          {"id": "lampe", "was": "lampe", "x": 60, "y": 58, "gross": 2, "dreh": -24, "name": "Eine Stablampe", "text": "Auf dem Klebeband steht „HODŽIĆ VT · 3“."}
+        ],
+        "dinge": [
+          {"was": "zeitung", "lose": true, "ueber": "lampe", "dreh": 12},
+          {"was": "spinnwebe", "x": 20, "y": 20},
+          {"was": "knopf", "x": 26, "y": 78}
+        ]
+      }
+    ],
+    "e1_1_wachs": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Neben der Eisentür",
+        "auftrag": "Leuchte flach über den Stein.",
+        "grund": "stein",
+        "funde": [
+          {"id": "spritzer", "was": "wachs", "x": 32, "y": 34, "gross": 1.4, "name": "Wachsspritzer", "text": "Auf dem kalten Stein sofort erstarrt."},
+          {"id": "absatz", "was": "absatzabdruck", "x": 62, "y": 62, "sicht": "lampe", "gross": 2, "dreh": 24, "name": "Ein Absatz im Wachs", "text": "Am Rand fehlt ein Stollen. Die Spitze zeigt zur Tür."}
+        ],
+        "dinge": [
+          {"was": "wachs", "x": 62, "y": 66, "gross": 2.4},
+          {"was": "wachs", "x": 46, "y": 48, "gross": 0.8},
+          {"was": "wachs", "x": 78, "y": 30, "gross": 0.7},
+          {"was": "wachs", "x": 22, "y": 60, "gross": 0.6},
+          {"was": "kiesel", "x": 84, "y": 84}
+        ]
+      }
+    ],
+    "e1_1_torte": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Geburtstagstorte",
+        "auftrag": "Nur gucken, nicht naschen.",
+        "grund": "dielen",
+        "funde": [
+          {"id": "torte", "was": "torte", "x": 50, "y": 50, "gross": 1.35, "dreh": 0, "name": "Die Torte", "text": "Unversehrt. Obendrauf sitzt ein Marzipan-Kunibert."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "torte", "gross": 1.75, "farbe": "E9E2D2"},
+          {"was": "loeffel", "x": 18, "y": 84, "dreh": -30},
+          {"was": "loeffel", "x": 84, "y": 14, "dreh": 40}
+        ]
+      }
+    ],
+    "e1_2_ruestung": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Kuniberts Handschuh",
+        "auftrag": "Der Panzerhandschuh ist verbogen. Leuchte ihn ab.",
+        "grund": "metall",
+        "licht": "dunkel",
+        "grundfarbe": "656C75",
+        "funde": [
+          {"id": "leinen", "was": "stofffetzen", "x": 64, "y": 42, "gross": 1.7, "farbe": "F1ECE0", "name": "Ein Streifen Leinen", "text": "Weiß, mit rotem Wäschezeichen: „Schartenfels 7“."}
+        ],
+        "dinge": [
+          {"was": "handschuh", "x": 46, "y": 56, "gross": 2.2, "farbe": "8E959E", "dreh": 12, "text": "Nach vorn verbogen. Jemand ist dagegen geprallt."},
+          {"was": "schraube", "x": 20, "y": 20},
+          {"was": "spinnwebe", "x": 82, "y": 82, "gross": 0.8}
+        ]
+      }
+    ],
+    "e1_2_kasten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Sicherungskasten",
+        "auftrag": "Es riecht verschmort. Bieg die Kabel weg.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "grundfarbe": "6A6F75",
+        "funde": [
+          {"id": "sicherung", "was": "sicherung_durch", "x": 36, "y": 40, "gross": 1.5, "name": "Die Hauptsicherung", "text": "Durchgeschmort. Der Hebel wurde unter Last gezogen."},
+          {"id": "zettel", "was": "zettel", "x": 66, "y": 66, "gross": 1.3, "name": "Ein Zettel", "text": "Der Code und eine Warnung, in Adnans Schrift."}
+        ],
+        "dinge": [
+          {"was": "draht", "lose": true, "ueber": "sicherung", "gross": 2, "farbe": "A33A30"},
+          {"was": "draht", "lose": true, "x": 40, "y": 48, "gross": 1.7, "farbe": "2F5AA0"},
+          {"was": "draht", "lose": true, "ueber": "zettel", "gross": 1.9, "farbe": "4F7A3A"},
+          {"was": "draht", "lose": true, "x": 60, "y": 58, "gross": 1.6, "farbe": "C79A3F"},
+          {"was": "sicherung", "x": 24, "y": 18, "gross": 0.9},
+          {"was": "sicherung", "x": 44, "y": 16, "gross": 0.9},
+          {"was": "sicherung", "x": 64, "y": 16, "gross": 0.9},
+          {"was": "sicherung", "x": 84, "y": 18, "gross": 0.9},
+          {"was": "schraube", "x": 14, "y": 88},
+          {"was": "schraube", "x": 86, "y": 88}
+        ]
+      }
+    ],
+    "e1_2_vitrine": [
+      {
+        "handgriff": "dietrich",
+        "id": "gewoelbe_vitrine",
+        "titel": "Die Schauvitrine",
+        "auftrag": "Abgeschlossen. Das kleine Schloss schaffst du.",
+        "stifte": 3,
+        "schwer": "leicht",
+        "schloss": "messing"
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "In der Vitrine",
+        "auftrag": "Leuchte flach über den Samt.",
+        "grund": "samt",
+        "rahmen": "schublade",
+        "grundfarbe": "1E2F52",
+        "funde": [
+          {"id": "rand", "was": "staubrand", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.5, "name": "Ein Staubrand", "text": "Er liegt um eine leere Mulde. Der Taler fehlt."}
+        ],
+        "dinge": [
+          {"was": "zettel", "x": 50, "y": 84, "dreh": 0, "text": "Silberhauer Ausbeutetaler. Bitte nicht berühren."}
+        ]
+      }
+    ],
+    "e1_3_kamin": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der große Kamin",
+        "auftrag": "Hier qualmt es noch. Pinsle den Ruß weg.",
+        "grund": "stein",
+        "belag": "asche",
+        "grundfarbe": "5A524C",
+        "funde": [
+          {"id": "holz", "was": "scheit", "x": 34, "y": 34, "sicht": "pinsel", "gross": 1.5, "name": "Nasses Holz", "text": "So wird das nie ein Feuer."},
+          {"id": "pistole", "was": "heissluftpistole", "x": 62, "y": 64, "sicht": "pinsel", "gross": 1.6, "name": "Eine Heißluftpistole", "text": "Damit hat Adnan es versucht."}
+        ],
+        "dinge": [
+          {"was": "kohle", "x": 18, "y": 74},
+          {"was": "kohle", "x": 84, "y": 28},
+          {"was": "scheit", "x": 26, "y": 88, "gross": 1.1}
+        ]
+      }
+    ],
+    "e1_3_kessel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Punschkessel",
+        "auftrag": "Heb den Deckel an.",
+        "grund": "metall",
+        "grundfarbe": "A9622F",
+        "funde": [
+          {"id": "zimt", "was": "zimtstange", "x": 52, "y": 50, "gross": 1.3, "name": "Eine Zimtstange", "text": "Der Punsch ist noch warm und duftet nach Apfel."}
+        ],
+        "dinge": [
+          {"was": "fleck", "x": 50, "y": 50, "gross": 5, "farbe": "C98A3E", "dreh": 0},
+          {"was": "topfdeckel", "lose": true, "ueber": "zimt", "gross": 1.2},
+          {"was": "loeffel", "x": 16, "y": 86, "dreh": -20}
+        ]
+      }
+    ],
+    "e1_3_box": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Nische neben der Eichentür",
+        "auftrag": "Da steht eine kleine Box. Was liegt dabei?",
+        "grund": "stein",
+        "funde": [
+          {"id": "karte", "was": "zettel", "x": 54, "y": 54, "gross": 1.5, "farbe": "EBC98A", "name": "Eine Karte: „Geisterstunde“", "text": "Wind, dann Ketten, dann ein langer, hoher Schrei."}
+        ],
+        "dinge": [
+          {"was": "taschentuch", "lose": true, "ueber": "karte", "gross": 1.7},
+          {"was": "draht", "x": 22, "y": 26, "gross": 1.4},
+          {"was": "mikrofon", "x": 82, "y": 28, "farbe": "2B2C31"}
+        ]
+      }
+    ],
+    "e3_1_hof": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Hof im Raureif",
+        "auftrag": "Leuchte flach über den Reif.",
+        "grund": "schnee",
+        "licht": "dunkel",
+        "funde": [
+          {"id": "spur1", "was": "schuhabdruck", "x": 34, "y": 68, "sicht": "lampe", "gross": 1.8, "dreh": 30, "name": "Eine Stiefelspur", "text": "Der Burgwart. Er ging zum Turm."},
+          {"id": "spur2", "was": "schuhabdruck", "x": 66, "y": 32, "sicht": "lampe", "gross": 1.8, "dreh": 34, "name": "Der nächste Schritt", "text": "Fest und gleichmäßig. Da war er noch munter."}
+        ],
+        "dinge": [
+          {"was": "pfotenabdruck", "x": 76, "y": 74, "text": "Eine Katze. Die hat nichts gesehen."},
+          {"was": "pfotenabdruck", "x": 86, "y": 62},
+          {"was": "zweig", "x": 18, "y": 22}
+        ]
+      }
+    ],
+    "e3_1_box": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Box und ihr Schrei",
+        "auftrag": "Wann genau schreit sie?",
+        "grund": "stein",
+        "funde": [
+          {"id": "liste", "was": "zettel", "x": 48, "y": 46, "gross": 1.7, "name": "Der Ablauf der Geräusche", "text": "Der Schrei kommt ganz am Schluss."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "ueber": "liste", "gross": 1.05},
+          {"was": "taschentuch", "lose": true, "x": 70, "y": 68},
+          {"was": "draht", "x": 20, "y": 80, "gross": 1.3},
+          {"was": "mikrofon", "x": 84, "y": 24, "farbe": "2B2C31"}
+        ]
+      }
+    ],
+    "e3_1_dose": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Blechdose",
+        "auftrag": "Sie klimpert, wenn man daran stößt.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "grundfarbe": "8A7A5A",
+        "funde": [
+          {"id": "taler", "was": "muenze", "x": 52, "y": 54, "gross": 2.6, "farbe": "C9CDD2", "name": "Der Ausbeutetaler", "text": "Blankes Silber. Genau dieses Klimpern war zu hören."}
+        ],
+        "dinge": [
+          {"was": "taschentuch", "lose": true, "ueber": "taler", "gross": 1.4},
+          {"was": "knopf", "x": 24, "y": 24},
+          {"was": "schraube", "x": 78, "y": 24},
+          {"was": "nadel", "x": 80, "y": 80},
+          {"was": "knopf", "x": 22, "y": 78, "farbe": "3A4A6A"}
+        ]
+      }
+    ],
+    "e3_3_spur": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Stiefelspur",
+        "auftrag": "Vergleiche das Profil. Leuchte flach.",
+        "grund": "schnee",
+        "licht": "dunkel",
+        "funde": [
+          {"id": "spur", "was": "schuhabdruck", "x": 52, "y": 52, "sicht": "lampe", "gross": 2.6, "dreh": 8, "name": "Die Spur des Burgwarts", "text": "Viel breiter und mit ganz anderem Profil."}
+        ],
+        "dinge": [
+          {"was": "zweig", "x": 18, "y": 80},
+          {"was": "pfotenabdruck", "x": 80, "y": 22}
+        ]
+      }
+    ],
+    "e3_3_karten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Vier Sohlenkarten",
+        "auftrag": "Bei einer fehlt am Absatz ein Stollen. Nimm die Lupe.",
+        "grund": "papier",
+        "funde": [
+          {"id": "merle", "was": "absatzabdruck", "x": 74, "y": 72, "sicht": "lupe", "gross": 2.9, "dreh": 0, "name": "Merles linker Absatz", "text": "Hier fehlt ein Stollen. Genau wie im Wachs."}
+        ],
+        "dinge": [
+          {"was": "schuhabdruck", "x": 26, "y": 24, "gross": 2, "dreh": 0, "text": "Adnan: Arbeitsschuhe mit Kreuzprofil."},
+          {"was": "schuhabdruck", "x": 74, "y": 24, "gross": 2, "dreh": 0, "text": "Rojda: Turnschuhe, ganz glatt."},
+          {"was": "absatzabdruck", "x": 26, "y": 72, "gross": 2.9, "dreh": 0, "text": "Jonas: dasselbe Modell, aber alle Stollen sind da."}
+        ]
+      }
+    ]
+  }
+}

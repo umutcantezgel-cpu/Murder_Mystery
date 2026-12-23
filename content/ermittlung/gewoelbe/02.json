@@ -517,6 +517,9 @@
      "wer": "adnan",
      "text": "Später. Jetzt erst Feuer."
     }
+   ],
+   "wenn": [
+    "!ereignis:knall"
    ]
   },
   {
@@ -562,7 +565,11 @@
      "wer": "adnan",
      "text": "Ich fasse hier nichts mehr an. Heute geht alles kaputt."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "adnan#2"
   },
   {
    "person": "diyar",
@@ -579,6 +586,9 @@
      "wer": "diyar",
      "text": "Erst mal hinsetzen und atmen. Dann zeigst du mir das noch einmal."
     }
+   ],
+   "wenn": [
+    "!ereignis:knall"
    ]
   },
   {
@@ -596,7 +606,11 @@
      "wer": "diyar",
      "text": "Nicht jetzt. Ich zähle gerade seinen Atem."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "diyar#2"
   },
   {
    "person": "merle",
@@ -630,6 +644,9 @@
      "wer": "merle",
      "text": "Schön. Entschuldige. Ich hab gerade nicht hingesehen."
     }
+   ],
+   "wenn": [
+    "!ereignis:qualm"
    ]
   },
   {
@@ -664,7 +681,11 @@
      "wer": "merle",
      "text": "Ich kann gerade nicht. Entschuldige."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "merle#2"
   },
   {
    "person": "jonas",
@@ -694,6 +715,9 @@
      "wer": "jonas",
      "text": "Nach Mitternacht. Alles nach Mitternacht."
     }
+   ],
+   "wenn": [
+    "!ereignis:qualm"
    ]
   },
   {
@@ -711,6 +735,9 @@
      "wer": "rojda",
      "text": "Pssst. Geburtstagskinder haben Pause."
     }
+   ],
+   "wenn": [
+    "!ereignis:qualm"
    ]
   },
   {
@@ -743,7 +770,11 @@
      "wer": "rojda",
      "text": "Ich kann gerade nicht zuhören. Und ich kann sonst immer zuhören."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:schrei"
+   ],
+   "id": "rojda#2"
   },
   {
    "person": "elif",
@@ -774,6 +805,9 @@
      "wer": "elif",
      "text": "Beweisstück abgelehnt. Vorerst."
     }
+   ],
+   "wenn": [
+    "!ereignis:knall"
    ]
   },
   {
@@ -810,6 +844,10 @@
      "wer": "tomasz",
      "text": "Nach der Torte. Nach. Der. Torte."
     }
+   ],
+   "wenn": [
+    "ereignis:qualm",
+    "!ereignis:knall"
    ]
   },
   {
@@ -827,7 +865,11 @@
      "wer": "tomasz",
      "text": "Ich zähle bis zehn. Dann frag noch mal."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "tomasz#2"
   },
   {
    "person": "burgwart",
@@ -928,6 +970,9 @@
      "wer": "burgwart",
      "text": "Halt’s mal näher. Nein. Doch weiter weg."
     }
+   ],
+   "wenn": [
+    "ereignis:wach"
    ]
   },
   {
@@ -945,6 +990,9 @@
      "wer": "annika",
      "text": "Ich habe gerade keine Farbe dafür."
     }
+   ],
+   "wenn": [
+    "ereignis:fund"
    ]
   },
   {
@@ -962,6 +1010,9 @@
      "wer": "emre",
      "text": "Pause. Zwanzig Minuten. Nein, dreißig."
     }
+   ],
+   "wenn": [
+    "ereignis:fund"
    ]
   },
   {
@@ -979,6 +1030,9 @@
      "wer": "zofia",
      "text": "Das läuft nicht weg. Sieh lieber nach dem Reif, bevor alle darin herumlaufen."
     }
+   ],
+   "wenn": [
+    "ereignis:wach"
    ]
   },
   {
@@ -996,6 +1050,9 @@
      "wer": "henrik",
      "text": "Im Wald wäre das längst geklärt."
     }
+   ],
+   "wenn": [
+    "ereignis:wach"
    ]
   }
  ],
@@ -1408,7 +1465,7 @@
    ],
    "personen": {
     "adnan": [
-     15.5,
+     14.5,
      14.5
     ],
     "merle": [
@@ -1445,7 +1502,7 @@
     ],
     "adnan": [
      18.5,
-     16.5
+     17.5
     ],
     "merle": [
      19.5,

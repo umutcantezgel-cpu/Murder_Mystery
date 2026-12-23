@@ -66,7 +66,27 @@ flutter:
     # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_02/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_09/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_01/
       platforms: [web, windows, linux, macos]
@@ -142,6 +162,7 @@ flutter:
     - content/erzaehlung/siegel/
     - content/sprachen/
     - content/sprachen/en/
+    - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/
     - content/kammerspiel/schlosskeller/rollen/

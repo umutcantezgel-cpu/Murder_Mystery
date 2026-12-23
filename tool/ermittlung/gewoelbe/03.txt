@@ -20,7 +20,7 @@ Jetzt lacht niemand. Zwanzig Köpfe drehen sich zu Jonas. Er steht auf, setzt si
 „Leute“, sagt er. Das zweite und das dritte „Leute“ kommen nicht.
 = “People,” he says. The second “people” doesn’t come. Nor does the third.
 
-@personen burgwart=3.5/16.5 diyar=4.5/15.5 adnan=am_punschkessel kamil=13.5/12.5 rojda=an_der_nische emre=12.5/18.5 merle=6.5/18.5 lejla=platz_lejla jonas=8.5/15.5 paulina=an_der_festtafel tomasz=13.5/16.5 annika=14.5/13.5 elif=9.5/17.5 zofia=5.5/14.5 henrik=6.5/13.5 berfin=10.5/12.5 dino=15.5/18.5 selin=platz_selin derya=platz_derya amar=platz_amar azad=an_der_fotowand
+@personen burgwart=3.5/16.5 diyar=4.5/15.5 adnan=am_punschkessel kamil=13.5/12.5 rojda=an_der_nische emre=12.5/18.5 merle=6.5/18.5 lejla=platz_lejla jonas=8.5/15.5 paulina=an_der_festtafel tomasz=13.5/16.5 annika=14.5/13.5 elif=9.5/17.5 zofia=5.5/14.5 henrik=6.5/13.5 berfin=10.5/12.5 dino=14.5/18.5 selin=platz_selin derya=platz_derya amar=platz_amar azad=an_der_fotowand
 
 // ------------------------------------------------------------- Fakten
 @fakt gw_alibiliste schrift bleibt
@@ -180,7 +180,7 @@ Die Lichterkette blinkt einmal, überlegt und bleibt an. Aus dem Gewölbe kommt 
 Der Deckel knarrt, sobald du ihn nur ansiehst. Auf dem Deckel liegt ein Tablett mit elf Punschbechern. Selin hat sie dort abgestellt. „Gestapelt“, sagt sie, „nicht abgestellt.“
 = The lid creaks if you so much as look at it. On the lid is a tray with eleven punch cups. Selin put them down there. “Stacked,” she says, “not put down.”
 
-@stelle foto3 ort=8.5/11.5
+@stelle foto3 ort=8.5/12.5
 # Neue Bilder an der Fotowand
 = New pictures on the photo wall
 Azad hängt trotzdem weiter Bilder auf. „Irgendwann wollt ihr sie sehen“, sagt er. „Nur nicht heute.“ Auf dem neuesten seid ihr alle von hinten zu sehen, am Kamin, unter Decken. Es ist das schönste.

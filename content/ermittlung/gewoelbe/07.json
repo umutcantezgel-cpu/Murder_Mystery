@@ -70,7 +70,7 @@
   "elif": "an_der_festtafel",
   "derya": "platz_derya",
   "kamil": [
-   15.5,
+   14.5,
    18.5
   ],
   "adnan": "am_punschkessel",
@@ -757,6 +757,9 @@
      "wer": "merle",
      "text": "Ich weiß nicht. Ich weiß gerade gar nichts."
     }
+   ],
+   "wenn": [
+    "ereignis:an_der_tuer"
    ]
   },
   {

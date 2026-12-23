@@ -109,7 +109,9 @@
    "kubin": ["charles", -0.5], "sommerfeld": ["mary", -1], "milo": ["azelma", 1.5], "ebert": ["mary", -2], "petersen": ["george", -1]
   },
   "geschichte_02": {"nachtradio": ["vera", -1, "nah"], "burgwart": ["michael", -2.5, "telefon"]},
-  "ravensmoor": {"edmund": ["paul", 1, "alt"]},
+  "ravensmoor": {"edmund": ["paul", 1, "alt"], "konstabler": ["paul", 3.5]},
+  "ravensmoor_07": {"butler@v_gestaendnis": ["charles", 0, "leise"], "butler@e_wahl": ["charles", 0, "leise"]},
+  "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "siegel": {"miss_wren": ["estelle", -2]},
   "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},
   "sendeschluss": {"greta": ["mary", -2.5]},

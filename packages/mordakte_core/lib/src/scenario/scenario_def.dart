@@ -145,8 +145,8 @@ class ThemeDef {
   /// Kulisse rund um die Karte (nur Darstellung): `none`, `keller`, `burg`,
   /// `garten`, `moor` (Garten am überfluteten Moor, vor der Zeit der Autos),
   /// `gleis`, `motel`, `schloss` (Ebenen des langen Abends), `wueste`,
-  /// `kleingarten` (Nachbargärten am Bahndamm) oder `tannenhoehe` (vereister
-  /// Hügel mit Sendemast über der Stadt).
+  /// `kleingarten` (Nachbargärten am Bahndamm), `tannenhoehe` (vereister Hügel
+  /// mit Sendemast über der Stadt) oder `altstadt` (Häuserzeilen am Markt).
   final String backdrop;
 
   /// Helligkeit bei Tag (0..1) und Restlicht in der Nacht (0..1).
@@ -159,13 +159,13 @@ class ThemeDef {
   ];
 
   static const weathers = {'rain', 'snow', 'neon', 'dust', 'none'};
-  static const backdrops = {'none', 'keller', 'burg', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe'};
+  static const backdrops = {'none', 'keller', 'burg', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt'};
 
   /// Liegt draußen Schnee oder Eis? Auf der Tannenhöhe auch bei Eisregen.
   bool get verschneit => weather == 'snow' || backdrop == 'tannenhoehe';
 
   /// Haus mit Garten, gleich in welcher Umgebung.
-  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe'}.contains(backdrop);
+  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt'}.contains(backdrop);
 
   ThemeDef({
     required this.palette,

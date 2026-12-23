@@ -488,6 +488,9 @@
      "wer": "burgwart",
      "text": "Später. Erst die Lehrerin."
     }
+   ],
+   "wenn": [
+    "!ereignis:vorlesen9"
    ]
   },
   {
@@ -590,7 +593,11 @@
      "wer": "burgwart",
      "text": "Da frag ich jetzt auch nicht."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:vorlesen9"
+   ],
+   "id": "burgwart#2"
   },
   {
    "person": "merle",
@@ -636,6 +643,9 @@
      "wer": "merle",
      "text": "Kannst du das bitte zehn Minuten für mich festhalten?"
     }
+   ],
+   "wenn": [
+    "!ereignis:vorlesen9"
    ]
   },
   {
@@ -703,7 +713,11 @@
      "wer": "merle",
      "text": "Das ist jünger als neunzehnhundert. Da bin ich nicht zuständig."
     }
-   ]
+   ],
+   "wenn": [
+    "ereignis:vorlesen9"
+   ],
+   "id": "merle#2"
   },
   {
    "person": "lejla",
@@ -826,6 +840,9 @@
      "wer": "moser",
      "text": "Das gehört zu einem anderen Vorgang."
     }
+   ],
+   "wenn": [
+    "ereignis:moser9"
    ]
   },
   {

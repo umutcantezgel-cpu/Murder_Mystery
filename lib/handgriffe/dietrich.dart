@@ -100,17 +100,17 @@ class _DietrichState extends HandgriffZustand<Dietrich> {
     switch (_spiel.hebe((_griff.dy - p.dy) / _bild!.mass)) {
       case Stiftereignis.klick:
         Haptics.medium();
-        Klang.instanz.spiele('knopf', laut: 0.7, tonhoehe: 1.5);
+        Klang.instanz.spiele('stiftsitz', laut: 0.8);
         setState(() => _begonnen = true);
         melde(L.of(context).handgriff_dietrich_klick);
       case Stiftereignis.zuWeit:
         Haptics.heavy();
-        Klang.instanz.spiele('tippen', varianten: 3, laut: 0.8, tonhoehe: 0.6);
+        Klang.instanz.spiele('stiftfall', laut: 0.8);
         setState(() => _begonnen = true);
         melde(L.of(context).handgriff_dietrich_zuweit);
       case Stiftereignis.locker:
         Haptics.selection();
-        Klang.instanz.spiele('tippen', varianten: 3, laut: 0.25, tonhoehe: 1.7);
+        Klang.instanz.spiele('stift', laut: 0.5);
         setState(() => _begonnen = true);
         melde(L.of(context).handgriff_dietrich_locker);
       case Stiftereignis.nichts:
@@ -129,7 +129,7 @@ class _DietrichState extends HandgriffZustand<Dietrich> {
       melde(null);
       if (_spiel.offen) {
         Haptics.heavy();
-        Klang.instanz.spiele('tuer', laut: 0.8);
+        Klang.instanz.spiele('schlossauf', laut: 0.9);
       }
     }
     setState(() {});

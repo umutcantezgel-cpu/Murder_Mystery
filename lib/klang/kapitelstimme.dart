@@ -81,8 +81,8 @@ class Kapitelstimme extends ChangeNotifier {
 
   /// Spricht die Zeile. Was vorher klang, hört auf. `true`, wenn sie zu Ende
   /// kam; `false` ohne Aufnahme, bei abgeschaltetem Ton oder wenn jemand
-  /// weiterblättert.
-  Future<bool> sprich(String? wer, String text) async {
+  /// weiterblättert. [ab] beginnt mitten in der Zeile, etwa auf einem Tonband.
+  Future<bool> sprich(String? wer, String text, {Duration ab = Duration.zero}) async {
     final summe = _summe(wer, text);
     final zeile = _zeilen[summe];
     final auftrag = ++_auftrag;
@@ -90,11 +90,11 @@ class Kapitelstimme extends ChangeNotifier {
       _still();
       return false;
     }
-    final (ab, laenge, _, klaenge) = zeile;
+    final (stelle, laenge, _, klaenge) = zeile;
     _spricht = summe;
     notifyListeners();
     Klang.instanz.stimmeSpricht(true);
-    final fertig = await Klang.instanz.sprichDaten('$kapitel/$summe', Uint8List.sublistView(_band, _ab + ab, _ab + ab + laenge), einsaetze: klaenge);
+    final fertig = await Klang.instanz.sprichDaten('$kapitel/$summe', Uint8List.sublistView(_band, _ab + stelle, _ab + stelle + laenge), einsaetze: [for (final e in klaenge) if (e.ms >= ab.inMilliseconds) e], ab: ab);
     if (auftrag != _auftrag) return false;
     _spricht = null;
     Klang.instanz.stimmeSpricht(false);
