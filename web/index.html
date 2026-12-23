@@ -65,6 +65,23 @@
     <noscript>Mordakte braucht JavaScript. Schalte es im Browser ein und lade die Seite neu.</noscript>
   </div>
   <script>
+    // Höchstens so viele Bildpunkte zeichnen: Auf 4K- und Retina-Bildschirmen kostet jedes Bild sonst ein Vielfaches,
+    // ohne dass man es sieht. Nie unter der einfachen Auflösung. Klicks rechnet Flutter mit demselben Verhältnis um.
+    // Zum Vergleichen: ?punkte=8 erlaubt acht Millionen.
+    (function () {
+      var wahl = /[?&]punkte=([\d.]+)/.exec(location.search), grenze = (wahl ? parseFloat(wahl[1]) : 2.6) * 1e6;
+      var eigen = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || Object.getOwnPropertyDescriptor(Window.prototype, 'devicePixelRatio');
+      if (!eigen || !eigen.get || !eigen.configurable) return;
+      Object.defineProperty(window, 'devicePixelRatio', {
+        configurable: true,
+        get: function () {
+          var echt = eigen.get.call(window) || 1, flaeche = Math.max(1, window.innerWidth * window.innerHeight);
+          return Math.min(echt, Math.max(1, Math.sqrt(grenze / flaeche)));
+        }
+      });
+    })();
+  </script>
+  <script>
     (function () {
       var laden = document.getElementById('laden'), text = document.getElementById('laden-text'), balken = laden.querySelector('i');
       var raum = /[?&]raum=([A-Za-z0-9]{3})-?([A-Za-z0-9]{3})(?![A-Za-z0-9])/.exec(location.href);
@@ -76,7 +93,7 @@
       if (window.PerformanceObserver) {
         new PerformanceObserver(function (liste) {
           liste.getEntries().forEach(function (e) {
-            if (/main\.dart\.(js|wasm)|canvaskit\.wasm|skwasm\.wasm|soloud_plugin\.wasm/.test(e.name)) stand += 0.24;
+            if (/main\.dart\.(js|wasm)|canvaskit\.wasm|skwasm(_heavy)?\.wasm|soloud_plugin(_mt)?\.wasm/.test(e.name)) stand += 0.24;
           });
           zeigen();
         }).observe({ type: 'resource', buffered: true });
