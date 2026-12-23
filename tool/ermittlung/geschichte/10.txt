@@ -1,6 +1,6 @@
 // Finale, erster Teil: Silvester auf der Tannenhöhe, drei Uhr nachmittags bis eine Minute vor elf.
 // Neun halbe Blätter im Kreis, ein Band, auf dem es schon Mitternacht ist, und hundert Zeugen in einer Gondel für zwei.
-@kapitel minuten=120 start=an_der_gondel zeit=tag akte=silvester ende=ereignis:rotlicht10 braucht=a6_frachtschein,a8_versprochen,a5_fuenf,a7_zeugen,af_zeile_frei,af_urkunde,af_gemeint
+@kapitel minuten=120 start=an_der_gondel zeit=tag akte=silvester ende=ereignis:rotlicht10 braucht=a9_hedda_kommt,a9_station_kommt,a9_muenzen,a6_frachtschein,a8_versprochen,a5_fuenf,a7_zeugen,af_zeile_frei,af_urkunde,af_gemeint
 # Zeugen, lebend
 = Witnesses, Live
 * Silvester auf der Tannenhöhe. Neun Stühle, neun Blätter und eine Gondel, in die nur zwei passen.
@@ -368,7 +368,7 @@ Ellison
 Es läutet bis ins Studio. Du läufst zurück zur Seilbahn und nimmst den Hörer ab.
 = You can hear it ringing all the way to the studio. You run back to the ropeway and pick up the receiver.
 enzo: Und?
-= Well?
+= And?
 ich: Es ist warm. Die Lampen gehen. Es gibt hundert Stück Kuchen und eine Stimme.
 = It’s warm. The lamps work. There are a hundred pieces of cake and one voice.
 enzo: Dann schick ich dir jetzt Leute. Die Gondel trägt hundertsechzig Kilo, also immer zwei. Ich hab hier die ersten zehn. Aber wer mit wem, das kann ich nicht entscheiden. Die reden ja alle nicht.
@@ -956,7 +956,7 @@ Dann kommen sie, zwei und zwei, und das Foyer füllt sich. Es kommen Leute aus d
 Um kurz nach fünf läutet es sehr lange. Aus der Gondel ragt ein Wäschewagen. Darin sitzen zwei alte Damen mit Hüten und spielen Karten. „Station drei“, sagt Herr Wachsmuth, der Nachtpförtner. „Vollzählig. Wo ist hier die Pforte?“
 = Shortly after five the bell rings for a very long time. A laundry trolley is sticking out of the gondola. In it sit two old ladies in hats, playing cards. “Ward three,” says Mr. Wachsmuth, the night porter. “All present. Where’s the porter’s lodge?”
 Unter den Damen liegen neunundneunzig Kontobücher, gut verpackt in Laken. Um sechs ist es draußen dunkel, und Station drei sitzt. Vorher hat jeder seinen Klappstuhl einmal umgestellt. Herr Petersen hat jedem einzelnen guten Abend gesagt. Er ist ganz heiser davon und sehr glücklich.
-= Underneath the ladies are ninety-nine ledgers, neatly packed in sheets. By six it is dark outside, and ward three is seated. Before that, every one of them moved their folding chair to a different spot. Mr. Petersen has said good evening to every single one of them. It has made him quite hoarse, and very happy.
+= Underneath the ladies are ninety-nine account books, neatly packed in sheets. By six it is dark outside, and ward three is seated. Before that, every one of them moved their folding chair to a different spot. Mr. Petersen has said good evening to every single one of them. It has made him quite hoarse, and very happy.
 +personen wachsmuth=am_empfang_foyer nothnagel=an_der_terrassentuer habicht=am_klavier_studio wenk=heizungsmitte petersen=in_reihe_zwei_foyer sommerfeld=ganz_hinten kubin=an_der_foyeruhr yilmaz=hinten_links walter=an_den_stapeln can=an_der_tonbandmaschine brenner=am_kuchen_foyer milo=an_den_leitungen schneider=im_gang enzo=am_pappkamin
 
 // ============================================================= Der Abend: das zweite Telefon und Station drei
@@ -1594,7 +1594,7 @@ marlies: Ich kann jetzt gar nicht denken. Ich muss erst jemanden füttern.
 // ----- Merle
 @gespraech merle wenn=ereignis:lesen10,!ereignis:kreis10
 Merle sitzt zwischen neunundneunzig Kontobüchern. Sie hat drei davon aufgeschlagen, eine Lupe in der Hand und den Bleistift quer im Mund. Wer sie nicht kennt, würde denken, sie arbeitet.
-= Merle is sitting among ninety-nine ledgers. She has three of them open, a magnifying glass in her hand and her pencil between her teeth. Anybody who didn’t know her would think she was working.
+= Merle is sitting among ninety-nine account books. She has three of them open, a magnifying glass in her hand and her pencil between her teeth. Anybody who didn’t know her would think she was working.
 +thema blatt_merle10 gibt=f_b_merle
 # Was steht auf deinem Blatt?
 = What does your sheet say?
@@ -1612,7 +1612,7 @@ merle: „Seit Merle hier war, ist auf der Burg nichts mehr, wie es war.“ Er h
 merle: Dass eine halbe Quelle keine Quelle ist, sondern ein Gerücht mit Datum.
 = That half a source isn’t a source. It’s a rumour with a date on it.
 Sie hört sich selbst zu. Dann legt sie den Kopf auf Buch einundsechzig.
-= She listens to what she has just said. Then she lays her head down on ledger sixty-one.
+= She listens to what she has just said. Then she lays her head down on book sixty-one.
 merle: Es ist echt schwer, wenn man selbst drinsteht.
 = It’s really hard when you’re the one in it.
 +thema oben_merle10 wenn=f_b_merle,f_b_burgwart
@@ -1626,13 +1626,13 @@ Du siehst, wie es in ihr zu arbeiten beginnt. Das ist schon viel besser als vorh
 merle: Bin beschäftigt. Merkst du doch.
 = I’m busy. You can tell, can’t you?
 merle: Steht bestimmt in Buch vierundsechzig. Lass mich.
-= I’m sure it’s in ledger sixty-four. Leave me alone.
+= I’m sure it’s in book sixty-four. Leave me alone.
 
 @stelle buecher10 ort=an_den_buendeln wenn=ereignis:abend10
 # Neunundneunzig Kontobücher
-= Ninety-nine ledgers
+= Ninety-nine account books
 Sie stehen in der Reihenfolge, in der Hedda sie geschrieben hat. Bei jedem fehlenden Stück steht, wem es fehlt und wo es liegt. Zum ersten Mal sind die Bücher und die Schnipsel im selben Raum. Man meint, sie begrüßen sich.
-= They are standing in the order in which Hedda wrote them. For every missing piece they say who it is missing from and where it is. For the first time the ledgers and the scraps are in the same room. You could almost believe they are saying hello.
+= They are standing in the order in which Hedda wrote them. For every missing piece they say who it is missing from and where it is. For the first time the books and the scraps are in the same room. You could almost believe they are saying hello.
 
 // ----- Der Burgwart
 @gespraech burgwart wenn=ereignis:lesen10,!ereignis:kreis10
@@ -2613,7 +2613,7 @@ Enzo sieht zu den Lampen hinauf. Seine Mütze sitzt immer noch verkehrt herum, u
 enzo: Hab ich schon. Eben, am Kamin.
 = I have. Just now, by the fireplace.
 ich: Und?
-= Well?
+= And?
 enzo: Sie hat gesagt: „Mach das Licht aus und komm her.“ Und dann hat sie gesagt: „Nein, lass es an.“
 = She said: “Turn off the light and come here.” And then she said: “No, leave it on.”
 +nichts
