@@ -254,16 +254,25 @@ class LEn extends L {
   String get name_prompt_text => 'From now on it will be on your badge.';
 
   @override
-  String get name_prompt_hint => 'Name';
+  String get name_prompt_hint => 'Your name';
 
   @override
-  String get name_prompt_title_du => 'What\'s your name, detective?';
+  String get name_prompt_title_du => 'Who’s on the case?';
 
   @override
-  String get name_prompt_text_du => 'From now on your name is on your badge.';
+  String get name_prompt_text_du =>
+      'Pick a face. Hat, coat and everything else can be changed later in your profile.';
 
   @override
-  String get name_prompt_confirm => 'Issue badge';
+  String get name_prompt_confirm => 'Let’s go';
+
+  @override
+  String get name_prompt_marke => 'Your first night';
+
+  @override
+  String name_prompt_gesicht(int nummer) {
+    return 'Face $nummer';
+  }
 
   @override
   String get name_edit => 'Change name';

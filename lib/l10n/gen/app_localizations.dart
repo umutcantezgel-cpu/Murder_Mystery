@@ -502,26 +502,38 @@ abstract class L {
   /// No description provided for @name_prompt_hint.
   ///
   /// In de, this message translates to:
-  /// **'Name'**
+  /// **'Dein Name'**
   String get name_prompt_hint;
 
   /// No description provided for @name_prompt_title_du.
   ///
   /// In de, this message translates to:
-  /// **'Wie heißt du, Detektiv?'**
+  /// **'Wer ermittelt?'**
   String get name_prompt_title_du;
 
   /// No description provided for @name_prompt_text_du.
   ///
   /// In de, this message translates to:
-  /// **'Dein Name steht ab sofort auf deiner Dienstmarke.'**
+  /// **'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.'**
   String get name_prompt_text_du;
 
   /// No description provided for @name_prompt_confirm.
   ///
   /// In de, this message translates to:
-  /// **'Dienstmarke ausstellen'**
+  /// **'Los geht’s'**
   String get name_prompt_confirm;
+
+  /// No description provided for @name_prompt_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine erste Nacht'**
+  String get name_prompt_marke;
+
+  /// No description provided for @name_prompt_gesicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht {nummer}'**
+  String name_prompt_gesicht(int nummer);
 
   /// No description provided for @name_edit.
   ///

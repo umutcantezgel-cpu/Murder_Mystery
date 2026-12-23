@@ -279,7 +279,14 @@ class _Handzettel extends StatelessWidget {
           const Expanded(
             child: Align(alignment: Alignment.centerLeft, child: MordakteWortmarke(groesse: 27)),
           ),
-          if (s.druck != null) IconButton(tooltip: l.detektei_druck_pdfs, color: f.papier, icon: const Icon(Icons.print_rounded), constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche), onPressed: s.druck),
+          if (s.druck != null)
+            IconButton(
+              tooltip: l.detektei_druck_pdfs,
+              color: f.papier,
+              icon: const Icon(Icons.print_rounded),
+              constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+              onPressed: s.druck,
+            ),
           MTonSchalter(an: l.ton_an, aus: l.ton_aus),
         ],
       ),
@@ -432,7 +439,7 @@ class _Auftritt extends StatelessWidget {
     layoutBuilder: (jetzt, frueher) => Stack(
       alignment: Alignment.bottomLeft,
       children: [
-        for (final k in frueher)
+        for (final k in mVorher(jetzt, frueher))
           Positioned.fill(
             child: OverflowBox(
               alignment: Alignment.bottomLeft,
