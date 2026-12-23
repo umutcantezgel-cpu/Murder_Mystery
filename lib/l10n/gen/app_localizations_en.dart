@@ -5974,4 +5974,27 @@ class LEn extends L {
     );
     return 'Solved $_temp0 in a row';
   }
+
+  @override
+  String get titel_taste => 'Press any key';
+
+  @override
+  String get titel_wer => 'Who?';
+
+  @override
+  String get titel_warum => 'Why?';
+
+  @override
+  String get titel_womit => 'How?';
+
+  @override
+  String detektei_akte_stand(int abende, int punkte) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: 'best $punkte out of 9',
+      one: '$punkte out of 9',
+    );
+    return '$_temp0';
+  }
 }

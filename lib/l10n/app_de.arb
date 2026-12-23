@@ -5426,5 +5426,24 @@
         "type": "int"
       }
     }
+  },
+  "titel_taste": "Drück eine Taste",
+  "@titel_taste": {
+    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  },
+  "titel_wer": "Wer?",
+  "titel_warum": "Warum?",
+  "titel_womit": "Womit?",
+  "detektei_akte_stand": "{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}",
+  "@detektei_akte_stand": {
+    "description": "Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte",
+    "placeholders": {
+      "abende": {
+        "type": "int"
+      },
+      "punkte": {
+        "type": "int"
+      }
+    }
   }
 }

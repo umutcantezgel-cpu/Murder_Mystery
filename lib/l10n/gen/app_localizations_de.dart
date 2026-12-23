@@ -5998,4 +5998,27 @@ class LDe extends L {
     );
     return '$_temp0 in Folge gelöst';
   }
+
+  @override
+  String get titel_taste => 'Drück eine Taste';
+
+  @override
+  String get titel_wer => 'Wer?';
+
+  @override
+  String get titel_warum => 'Warum?';
+
+  @override
+  String get titel_womit => 'Womit?';
+
+  @override
+  String detektei_akte_stand(int abende, int punkte) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: 'am besten $punkte von 9',
+      one: '$punkte von 9 Punkten',
+    );
+    return '$_temp0';
+  }
 }

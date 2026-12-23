@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart' show AkteStand;
 import '../stil/mappe/material.dart' show MaterialZufall, PapierMaler;
 import '../stil/stil.dart';
 import 'akten.dart';
@@ -22,6 +23,35 @@ String akteTonText(L l, String ton) => switch (ton) {
 String akteSigel(AkteInfo akte) {
   final stil = AkteStil.fuer(akte.id);
   return stil.id.isEmpty ? akte.kuerzel : stil.sigel;
+}
+
+/// Enden, nach denen eine Akte als gelöst gilt.
+const _geloesteEnden = {'ende_meister', 'ende_teilerfolg'};
+
+/// Trägt die Akte den Stempel „Gelöst“?
+bool akteGeloest(AkteStand? stand) => stand != null && stand.enden.any(_geloesteEnden.contains);
+
+/// „Gelöst“ in Grün oder „Ungelöst“ in Rot, schräg auf Foto oder Deckblatt gestempelt.
+class AkteStempel extends StatelessWidget {
+  const AkteStempel({super.key, required this.stand, this.groesse = 20, this.winkel = -0.16, this.aufschlagen = false, this.etikett = false});
+
+  final AkteStand? stand;
+  final double groesse, winkel;
+  final bool aufschlagen, etikett;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final geloest = akteGeloest(stand);
+    return MStempel(
+      text: geloest ? l.verdict_stamp_solid : l.verdict_stamp_unsolved,
+      farbe: geloest ? const Color(0xFF2F6B37) : MRoh.stempelRot,
+      groesse: groesse,
+      winkel: winkel,
+      aufschlagen: aufschlagen,
+      etikett: etikett,
+    );
+  }
 }
 
 /// Samen aus den Zeichen einer Kennung (nie `String.hashCode`, das wechselt je Lauf).
@@ -175,7 +205,7 @@ class AkteMarken extends StatelessWidget {
 /// Auswahl mit dem Titel als Beschriftung und dem Untertitel als Hinweis; die
 /// gewählte Mappe trägt einen Haken und den Stempel „Gewählt“.
 class AkteKarte extends StatelessWidget {
-  const AkteKarte({super.key, required this.akte, required this.onTap, this.gewaehlt, this.nummer, this.unten});
+  const AkteKarte({super.key, required this.akte, required this.onTap, this.gewaehlt, this.nummer, this.unten, this.stand});
 
   final AkteInfo akte;
   final VoidCallback onTap;
@@ -187,6 +217,10 @@ class AkteKarte extends StatelessWidget {
   /// Platz in der Kampagne (0 für die erste Akte); ohne Angabe trägt die Mappe keinen Reiter.
   final int? nummer;
 
+  /// Was auf diesem Gerät mit der Akte schon war: In der Kampagnenliste stehen dann unter den
+  /// Marken der Stempel und das beste Ergebnis.
+  final AkteStand? stand;
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -196,6 +230,7 @@ class AkteKarte extends StatelessWidget {
     final schief = (nr ?? akteSamen(akte.id)).isEven ? -0.004 : 0.005;
     final auswahl = gewaehlt;
     if (auswahl == null) {
+      final gespielt = (stand?.gespielt ?? 0) > 0 ? stand : null;
       final mappe = MAktenmappe(
         reiter: reiter,
         farbe: stil.akzent,
@@ -204,7 +239,7 @@ class AkteKarte extends StatelessWidget {
         neigung: schief,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
         onTap: onTap,
-        child: _MappenInhalt(akte: akte, schief: schief),
+        child: _MappenInhalt(akte: akte, schief: schief, stand: gespielt),
       );
       // Der Bildschirmleser hört denselben Namen wie vor der Mappe (Titel, Untertitel,
       // Ton, Personen), ohne den Reiter „Akte Nr. 0X“ davor.
@@ -214,6 +249,10 @@ class AkteKarte extends StatelessWidget {
         if (akte.untertitel.isNotEmpty) akte.untertitel,
         if (akte.ton.isNotEmpty) akteTonText(l, akte.ton),
         if (min != null && max != null) l.detektei_personen(min, max),
+        if (gespielt != null) ...[
+          akteGeloest(gespielt) ? l.verdict_stamp_solid : l.verdict_stamp_unsolved,
+          l.detektei_akte_stand(gespielt.gespielt, gespielt.bestPunkte),
+        ],
       ].join('\n');
       final karte = Semantics(button: true, label: name, onTap: onTap, excludeSemantics: true, child: mappe);
       final darunter = unten;
@@ -255,10 +294,13 @@ class AkteKarte extends StatelessWidget {
 /// Inhalt der Mappe in der Kampagnenliste: Text links, Tatortfoto rechts; am
 /// schmalen Handy oder bei großer Schrift steht das Foto unter dem Titel.
 class _MappenInhalt extends StatelessWidget {
-  const _MappenInhalt({required this.akte, required this.schief});
+  const _MappenInhalt({required this.akte, required this.schief, this.stand});
 
   final AkteInfo akte;
   final double schief;
+
+  /// Nur, wenn die Akte schon gespielt ist.
+  final AkteStand? stand;
 
   @override
   Widget build(BuildContext context) {
@@ -267,7 +309,28 @@ class _MappenInhalt extends StatelessWidget {
     final unter = akte.untertitel.isEmpty
         ? null
         : GanzeWorte(akte.untertitel, style: MPapierSchrift.kursiv.copyWith(fontSize: 15, height: 1.4, color: MRoh.tinteLeise));
-    final marken = AkteMarken(akte: akte);
+    final l = L.of(context);
+    final stand = this.stand;
+    final marken = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AkteMarken(akte: akte),
+        if (stand != null)
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s12),
+            child: Wrap(
+              spacing: MMass.s12,
+              runSpacing: MMass.s4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                AkteStempel(stand: stand, groesse: 13, winkel: -0.05),
+                Text(l.detektei_akte_stand(stand.gespielt, stand.bestPunkte), style: MPapierSchrift.hand.copyWith(fontSize: 19)),
+              ],
+            ),
+          ),
+      ],
+    );
     return LayoutBuilder(
       builder: (context, box) {
         // Neben dem Foto braucht der Titel Platz für „Schlosskeller“ in einem Stück.
@@ -329,7 +392,7 @@ class _AuswahlInhalt extends StatelessWidget {
           final l = L.of(context);
           final fotoBreite = schmal ? 52.0 : 66.0;
           final foto = AkteTatortfoto(akte: akte, breite: fotoBreite, neigung: -0.03);
-          final stempel = IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, groesse: 12, winkel: -0.16, aufschlagen: true));
+          final stempel = IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 12, winkel: -0.16, aufschlagen: true));
           final kreuz = Padding(padding: const EdgeInsets.only(top: 4), child: AnkreuzFeld(an: gewaehlt));
           final text = Column(
             crossAxisAlignment: CrossAxisAlignment.start,

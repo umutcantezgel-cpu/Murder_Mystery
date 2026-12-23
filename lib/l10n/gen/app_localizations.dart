@@ -10206,6 +10206,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst'**
   String tagesfall_serie(int tage);
+
+  /// Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter
+  ///
+  /// In de, this message translates to:
+  /// **'Drück eine Taste'**
+  String get titel_taste;
+
+  /// No description provided for @titel_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer?'**
+  String get titel_wer;
+
+  /// No description provided for @titel_warum.
+  ///
+  /// In de, this message translates to:
+  /// **'Warum?'**
+  String get titel_warum;
+
+  /// No description provided for @titel_womit.
+  ///
+  /// In de, this message translates to:
+  /// **'Womit?'**
+  String get titel_womit;
+
+  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
+  String detektei_akte_stand(int abende, int punkte);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
