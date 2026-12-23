@@ -1,0 +1,10 @@
+{
+ "format": "welt/1",
+ "akte": "bahnhof",
+ "hinweis": "Kleiner Bahnhof unter der Tannenhöhe.",
+ "aussen": [
+  "rampe",
+  "bahnsteig"
+ ],
+ "kulisse": "bergbahnhof"
+}

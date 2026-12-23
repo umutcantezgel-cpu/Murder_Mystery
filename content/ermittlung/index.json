@@ -50,6 +50,7 @@
   "nachtexpress_07",
   "nachtexpress_08",
   "nachtexpress_09",
+  "geschichte_06",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -610,6 +611,17 @@
     "en": "Three words were missing. Brandt delivers them, on foot, through the snow. And there is a light on in the Passage du Miroir."
    },
    "minuten": 70
+  },
+  "geschichte_06": {
+   "titel": {
+    "de": "Keine Spur im Schnee",
+    "en": "Not a Mark in the Snow"
+   },
+   "untertitel": {
+    "de": "Ein Bahnhof am Ende der Strecke, eine Kiste nach oben und niemand, der es gewesen ist.",
+    "en": "A station at the end of the line, a crate on its way up, and nobody who did it."
+   },
+   "minuten": 100
   },
   "abendfrieden_01": {
    "titel": {
@@ -1309,6 +1321,16 @@
   "ne_tilly_ganz": "nachtexpress_09",
   "ne_greta_tor": "nachtexpress_09",
   "buch_brandt_zwei": "nachtexpress_09",
+  "a6_licht_oben": "geschichte_06",
+  "a6_weg": "geschichte_06",
+  "a6_berta": "geschichte_06",
+  "a6_enzo": "geschichte_06",
+  "a6_seilbahn": "geschichte_06",
+  "a6_fracht_1961": "geschichte_06",
+  "a6_dame": "geschichte_06",
+  "a6_zeugen": "geschichte_06",
+  "a6_fahrkarte": "geschichte_06",
+  "a6_frachtschein": "geschichte_06",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
@@ -1427,6 +1449,7 @@
   "af_frage_plan": "abendfrieden_09"
  },
  "orte": [
+  "bahnhof",
   "detektei",
   "garten_winter",
   "gefaengnis",
