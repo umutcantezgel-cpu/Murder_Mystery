@@ -1969,6 +1969,76 @@ class LEn extends L {
   String get recht_lizenzen => 'Licences';
 
   @override
+  String get stimmen_titel => 'Voices of the story';
+
+  @override
+  String get stimmen_hinweis =>
+      'When you open a chapter, the app downloads its voices and those of the next one. If one is missing, your device\'s voice reads instead.';
+
+  @override
+  String get stimmen_von_selbst => 'Download voices automatically';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString of $gesamtString MB downloaded';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Downloading voices: $daString of $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen =>
+      'The voices of this chapter are not on your device yet.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'No network right now. The app will try again in a moment.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'There is no room left on your device for the voices.';
+
+  @override
+  String get stimmen_laden => 'Download';
+
+  @override
+  String get stimmen_alle_laden => 'Download all';
+
+  @override
+  String get stimmen_anhalten => 'Pause';
+
+  @override
+  String get stimmen_loeschen => 'Delete from device';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Join an evening with a room code or QR code.';
 

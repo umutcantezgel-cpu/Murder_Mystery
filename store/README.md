@@ -70,8 +70,18 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 - **Bildschirm bleibt an,** solange ein Abend offen ist, und geht in der Detektei wieder normal aus.
 - **Anruf oder andere App mitten im Vorlesen:** Danach geht der Abend an derselben Stelle weiter, der Ton auch.
 - **Druckfassung teilen (iPhone):** Oben im Teilen-Fenster steht der Name der Datei, nicht nur „PDF“ und die Größe.
+- **Stimmen eines Kapitels:** Beim ersten Öffnen laden sie, danach klingen sie auch im Flugmodus.
 - **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum.
 - **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
+
+## Stimmen, die Handys nachladen
+Ab 200 MB fragen beide Läden bei mobilen Daten nach. Die Stimmen der langen Geschichte bleiben deshalb aus der Handy-App
+heraus: Beim Öffnen eines Kapitels holt sie die App von der Web-Fassung (`lib/geraet/stimmlager.dart`).
+- **Neues Kapitel:** seine Ordner in `pubspec.yaml` mit `platforms: [web, windows, linux, macos]` eintragen, dann
+  `python3 tool/stimmen/liste.py`. Nach jeder neuen Aufnahme wieder, ein Test erinnert daran.
+- **Reihenfolge beim Veröffentlichen:** zuerst die Web-Fassung mit denselben Stimmen, dann die App. Fehlt eine Aufnahme im
+  Netz oder ist sie dort eine andere, liest die Stimme des Geräts.
+- **Verkehr:** Jedes Handy lädt jedes Kapitel einmal. Ob der Tarif des Web-Hosters dafür reicht, vor dem Launch nachrechnen.
 
 ## Selbst bauen
 - Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)

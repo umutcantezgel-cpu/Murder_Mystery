@@ -1158,6 +1158,62 @@
   "@recht_lizenzen": {
     "description": "Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen"
   },
+  "stimmen_titel": "Stimmen der Geschichte",
+  "@stimmen_titel": {
+    "description": "Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden"
+  },
+  "stimmen_hinweis": "Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.",
+  "stimmen_von_selbst": "Stimmen von selbst laden",
+  "@stimmen_von_selbst": {
+    "description": "Schalter in der Karte „Stimmen der Geschichte“"
+  },
+  "stimmen_stand": "{da} von {gesamt} MB geladen",
+  "@stimmen_stand": {
+    "description": "Wie viel von den Stimmen auf dem Gerät liegt",
+    "placeholders": {
+      "da": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "gesamt": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "stimmen_laeuft": "Stimmen werden geladen: {da} von {gesamt} MB",
+  "@stimmen_laeuft": {
+    "description": "Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden",
+    "placeholders": {
+      "da": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "gesamt": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "stimmen_fehlen": "Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.",
+  "stimmen_kein_netz": "Gerade kein Netz. Die App versucht es gleich wieder.",
+  "stimmen_kein_platz": "Auf dem Gerät ist kein Platz mehr für die Stimmen.",
+  "stimmen_laden": "Laden",
+  "stimmen_alle_laden": "Alle laden",
+  "stimmen_anhalten": "Anhalten",
+  "stimmen_loeschen": "Vom Gerät löschen",
   "detektei_beitreten_hinweis": "Mit Raumcode oder QR-Code einem Abend beitreten.",
   "detektei_bald": "bald",
   "detektei_kampagne": "Kampagne",

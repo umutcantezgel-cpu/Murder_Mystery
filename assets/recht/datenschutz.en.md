@@ -1,9 +1,9 @@
 # Privacy
 
-Last updated: 22. Dezember 2026
+Last updated: 23 December 2026
 
 ## In short
-Mordakte has no accounts, no ads, no purchases, no analytics and no crash reporting. What you enter in the app stays on your device. Messages only travel over the internet when you play an evening online, with everyone on their own device. They are end-to-end encrypted and we cannot read their content.
+Mordakte has no accounts, no ads, no purchases, no analytics and no crash reporting. What you enter in the app stays on your device. Messages only travel over the internet when you play an evening online, with everyone on their own device. They are end-to-end encrypted and we cannot read their content. On phones and tablets, the app also downloads voice recordings for long stories from our website.
 
 ## Who is responsible
 [to be added before release]
@@ -28,11 +28,18 @@ When everyone plays on their own device, the devices exchange messages through a
 
 The host stores an online evening in progress on their own device so that it can continue after a lost connection. Guests' devices remember which room they are in.
 
+## Voices downloaded later
+Long stories have more voice recordings than fit into the app for phones and tablets. When you open a chapter, the app downloads its recordings and those of the next chapter from our website and keeps them on your device.
+
+- **What is transferred:** the website's hosting provider ([to be added before release]) processes your device's IP address, the time and the name of the file in order to deliver it. Your name, your moves and your progress are not sent.
+- **Legal basis:** Art. 6(1)(b) GDPR, because the recordings are part of the game.
+- **Turning it off and deleting:** in your profile, under “Story voices”, you can turn downloads off and delete the recordings. Your device's own voice then reads aloud.
+
 ## Sharing and printing
 When you share a result or a file, the app opens your operating system's share menu. You decide what goes where; the app itself sends nothing. If you save an image to your photos, iOS asks for permission first. The app does not read your photo library.
 
 ## Web version
-When you open the web version, the website's hosting provider ([to be added before release]) processes your IP address and the usual browser details in order to deliver the files. The legal basis is Art. 6(1)(f) GDPR, our interest in a secure and available website. The page sets no cookies and loads no fonts, scripts or images from third parties. The narrator voice only uses voices installed on your device.
+When you open the web version, the website's hosting provider ([to be added before release]) processes your IP address and the usual browser details in order to deliver the files. The legal basis is Art. 6(1)(f) GDPR, our interest in a secure and available website. The page sets no cookies and loads no fonts, scripts or images from third parties. When reading aloud, the page plays its own recordings or uses a voice installed on your device.
 
 ## App stores
 If you download the app from a store, the store's operator processes data under its own terms, for example for your customer account. We have no influence on that. The stores only show us aggregated figures.

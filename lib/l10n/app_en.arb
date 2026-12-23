@@ -1742,5 +1742,17 @@
   "ermittlung_fehler": "This chapter can't be opened right now.",
   "ermittlung_vorlegen": "What do you show {name}?",
   "ermittlung_du": "You",
-  "ermittlung_bericht_schreiben": "Write the report"
+  "ermittlung_bericht_schreiben": "Write the report",
+  "stimmen_titel": "Voices of the story",
+  "stimmen_hinweis": "When you open a chapter, the app downloads its voices and those of the next one. If one is missing, your device's voice reads instead.",
+  "stimmen_von_selbst": "Download voices automatically",
+  "stimmen_stand": "{da} of {gesamt} MB downloaded",
+  "stimmen_laeuft": "Downloading voices: {da} of {gesamt} MB",
+  "stimmen_fehlen": "The voices of this chapter are not on your device yet.",
+  "stimmen_kein_netz": "No network right now. The app will try again in a moment.",
+  "stimmen_kein_platz": "There is no room left on your device for the voices.",
+  "stimmen_laden": "Download",
+  "stimmen_alle_laden": "Download all",
+  "stimmen_anhalten": "Pause",
+  "stimmen_loeschen": "Delete from device"
 }

@@ -3,7 +3,7 @@
 Stand: {{stand}}
 
 ## Kurz gesagt
-Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr einen Abend online spielt („Jeder am eigenen Gerät“), laufen Nachrichten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen.
+Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr einen Abend online spielt („Jeder am eigenen Gerät“), laufen Nachrichten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten von unserer Webseite.
 
 ## Wer verantwortlich ist
 {{anschrift}}
@@ -28,11 +28,18 @@ Spielt ihr jeder am eigenen Gerät, tauschen die Geräte ihre Nachrichten über 
 
 Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen.
 
+## Stimmen zum Nachladen
+Lange Geschichten haben mehr Sprachaufnahmen, als in die App für Handys und Tablets passen. Öffnest du ein Kapitel, lädt die App seine Aufnahmen und die des nächsten Kapitels von unserer Webseite und behält sie auf dem Gerät.
+
+- **Was übertragen wird:** Der Anbieter der Webseite ({{hoster}}) verarbeitet dabei die IP-Adresse deines Geräts, den Zeitpunkt und den Namen der Datei, um sie auszuliefern. Dein Name, deine Spielzüge und dein Spielstand werden nicht gesendet.
+- **Rechtsgrundlage:** Art. 6 Abs. 1 Buchst. b DSGVO, weil die Aufnahmen zum Spiel gehören.
+- **Abschalten und löschen:** Im Profil unter „Stimmen der Geschichte“ schaltest du das Laden ab und löschst die Aufnahmen. Dann liest die Stimme deines Geräts.
+
 ## Teilen und Drucken
 Teilst du ein Ergebnis oder eine Datei, öffnet die App das Teilen deines Betriebssystems. Was du wohin schickst, entscheidest du; die App selbst sendet dabei nichts. Sicherst du ein Bild in deinen Fotos, fragt iOS dich vorher um Erlaubnis. Die App liest deine Mediathek nicht.
 
 ## Web-Version
-Rufst du die Web-Version auf, verarbeitet der Anbieter der Webseite ({{hoster}}) deine IP-Adresse und die üblichen Angaben deines Browsers, um die Dateien auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO, unser Interesse an einer sicheren und erreichbaren Seite. Die Seite setzt keine Cookies und lädt keine Schriften, Skripte oder Bilder von fremden Diensten. Die Erzählerstimme nutzt nur Stimmen, die auf deinem Gerät installiert sind.
+Rufst du die Web-Version auf, verarbeitet der Anbieter der Webseite ({{hoster}}) deine IP-Adresse und die üblichen Angaben deines Browsers, um die Dateien auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO, unser Interesse an einer sicheren und erreichbaren Seite. Die Seite setzt keine Cookies und lädt keine Schriften, Skripte oder Bilder von fremden Diensten. Beim Vorlesen spielt die Seite eigene Aufnahmen oder nutzt eine Stimme, die auf deinem Gerät installiert ist.
 
 ## App-Stores
 Lädst du die App aus einem Store, verarbeitet dessen Betreiber Daten nach seinen eigenen Regeln, zum Beispiel für dein Kundenkonto. Darauf haben wir keinen Einfluss. Die Stores zeigen uns nur zusammengefasste Zahlen.

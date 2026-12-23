@@ -17,6 +17,7 @@ import 'app/spielstand_sicherung.dart' if (dart.library.js_interop) 'app/spielst
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
+import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'ui/haptics.dart';
@@ -43,6 +44,10 @@ Future<void> main() async {
   }
 
   await Sprachwahl.starten();
+
+  // Welche Stimmen auf dem Handy liegen, muss vor dem ersten Vorlesen feststehen.
+  await Stimmlager.instanz.laden();
+
   final meta = await MetaStore.load();
   try {
     // Das Kartenkonto (Startset) entsteht beim ersten Start, bevor die Oberfläche es braucht.

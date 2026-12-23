@@ -12,6 +12,7 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.OutputStream
@@ -36,15 +37,21 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL).setMethodCallHandler { call, result ->
             if (call.method == "speichern") speichern(call, result) else result.notImplemented()
         }
-        // Solange ein Abend offen ist, bleibt der Bildschirm an (`lib/geraet/wach_bleiben.dart`).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_GERAET).setMethodCallHandler { call, result ->
-            if (call.method != "wach") return@setMethodCallHandler result.notImplemented()
-            if (call.arguments == true) {
-                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-            } else {
-                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            when (call.method) {
+                // Solange ein Abend offen ist, bleibt der Bildschirm an (`lib/geraet/wach_bleiben.dart`).
+                "wach" -> {
+                    if (call.arguments == true) {
+                        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    } else {
+                        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                    result.success(null)
+                }
+                // Ordner für nachgeladene Stimmen, nicht in der Sicherung (`lib/geraet/lagerplatz_io.dart`).
+                "lagerplatz" -> result.success(File(noBackupFilesDir, "stimmen").path)
+                else -> result.notImplemented()
             }
-            result.success(null)
         }
     }
 
