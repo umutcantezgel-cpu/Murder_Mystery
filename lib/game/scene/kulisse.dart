@@ -46,12 +46,16 @@ class Kulisse {
     return plan.backen(aufloesung);
   }
 
-  /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten).
-  void zeichne(Canvas c, Rect cull, [Paint? paint]) {
+  /// Fläche, auf der die Kulisse liegt (Welt-Bildkoordinaten).
+  late final Rect grenzen = stuecke.map((s) => s.dst).fold(stuecke.isEmpty ? Rect.zero : stuecke.first.dst, (a, b) => a.expandToInclude(b));
+
+  /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten); mit
+  /// [nur] allein die, für die es zutrifft.
+  void zeichne(Canvas c, Rect cull, [Paint? paint, bool Function(Rect)? nur]) {
     // Ohne Kantenglättung schließen die Stücke lückenlos aneinander.
     final p = (paint ?? (Paint()..filterQuality = FilterQuality.medium))..isAntiAlias = false;
     for (final s in stuecke) {
-      if (!s.dst.overlaps(cull)) continue;
+      if (!s.dst.overlaps(cull) || (nur != null && !nur(s.dst))) continue;
       final b = s.bild;
       if (b != null) {
         c.drawImageRect(b, s.quelle, s.dst, p);

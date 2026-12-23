@@ -16,7 +16,7 @@ class Standbild {
   Standbild(this.scene, double aufloesung) : _pixel = math.max(64, (kante * aufloesung).round());
 
   /// Seite eines Bildstücks und einer Rasterzelle in Welt-Bildpunkten.
-  static const kante = 256.0, zelle = 32.0;
+  static const kante = 256.0, zelle = 16.0;
 
   /// Ab diesem Anteil bewegter Zellen lohnt das Standbild nicht mehr.
   static const _grenze = 0.8;
