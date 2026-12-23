@@ -42,6 +42,15 @@ flutter:
     - assets/fonts/lizenzen/
     - assets/klang/
     - assets/klang/musik/
+    - assets/klang/stimme/
+    - assets/klang/stimme/schlosskeller/
+    - assets/klang/stimme/gewoelbe/
+    - assets/klang/stimme/ravensmoor/
+    - assets/klang/stimme/nachtexpress/
+    - assets/klang/stimme/blue_palm/
+    - assets/klang/stimme/sendeschluss/
+    - assets/klang/stimme/abendfrieden/
+    - assets/klang/stimme/siegel/
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json
