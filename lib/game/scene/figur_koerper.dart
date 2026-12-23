@@ -159,6 +159,7 @@ extension _Koerper on FigurRig {
       ellbogen = p.suchen ? 0.55 : 0.85 + 0.15 * math.sin(p.handlungsZeit * 2.3);
       handOffen = p.befragen;
     }
+    if (p.taetigkeit == Taetigkeit.reden && p.grad > 0.5) handOffen = true;
     final lo = p.oberarm, lu = p.unterarm;
     var ell = schulter + _armRichtung(p, oben, seite) * lo;
     var hand = ell + _armRichtung(p, oben + ellbogen, seite, unten: true) * lu;
@@ -251,8 +252,21 @@ extension _Koerper on FigurRig {
     final vor = p.vorX * 5.0;
     final halte = -gestenSeite;
     switch (p.taetigkeit) {
-      case Taetigkeit.keine || Taetigkeit.umsehen:
+      case Taetigkeit.keine || Taetigkeit.umsehen || Taetigkeit.zuhoeren:
         return null;
+      case Taetigkeit.reden:
+        // Die Hand malt die Worte mit; lebhafte Leute nehmen beide Hände.
+        final lebhaft = p.a.variante % 3 == 0;
+        if (seite == halte && !lebhaft) return null;
+        final t = p.tz * (seite == halte ? 2.3 : 2.7) + (seite == halte ? 1.1 : 0);
+        final auf = 0.5 + 0.5 * math.sin(t);
+        final weit = 0.5 + 0.5 * math.sin(t * 0.63 + 0.8);
+        return p.profil
+            ? Offset(p.vorX * (6.5 + weit * 3.5) + (seite == halte ? 1.2 : 0), brust + 4.0 - auf * 5.5)
+            : Offset(seite * (3.2 + weit * 7.0) + vor * 1.2, brust + 4.0 - auf * 5.5);
+      case Taetigkeit.lachen:
+        // Eine Hand geht an den Bauch.
+        return seite == gestenSeite ? Offset(seite * 0.6 + vor * 0.8, brust + 5.0) : null;
       case Taetigkeit.uhr:
         // Handgelenk vor die Brust, der Blick geht hinunter.
         return seite == halte ? Offset(seite * 1.6 + vor, brust) : null;

@@ -2,7 +2,8 @@
 // als PNG, so wie der Renderer sie im Abend zeigt. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/szene_bogen_test.dart  →  build/bild/szene_<akte>_<nr>.png
 // Mit AKTE=<id> nur eine Akte, BREITE/HOEHE für das Format (Vorgabe 844 × 390 quer),
-// SKALA für die Auflösung (Vorgabe 2), ZOOM für den Benutzer-Zoom, ORT=x,y für eine Stelle.
+// SKALA für die Auflösung (Vorgabe 2), ZOOM für den Benutzer-Zoom, ORT=x,y für eine Stelle,
+// FOLGE=<n> und TAKT=<Sekunden> für eine Bildfolge.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -70,15 +71,24 @@ void main() {
           game.render(ui.Canvas(probe));
           probe.endRecording().dispose();
         }
-        final rec = ui.PictureRecorder();
-        final c = ui.Canvas(rec)..scale(skala);
-        c.drawRect(ui.Rect.fromLTWH(0, 0, breite, hoehe), ui.Paint()..color = const ui.Color(0xFF0B0910));
-        game.render(c);
-        final bild = await rec.endRecording().toImage((breite * skala).round(), (hoehe * skala).round());
-        final png = await bild.toByteData(format: ui.ImageByteFormat.png);
-        Directory('build/bild').createSync(recursive: true);
-        File('build/bild/szene_${fall}_$i.png').writeAsBytesSync(png!.buffer.asUint8List());
-        bild.dispose();
+        // FOLGE=<n>: n Bilder nacheinander, TAKT Sekunden auseinander.
+        final folge = _zahl('FOLGE', 1).round(), takt = _zahl('TAKT', 0.1);
+        for (var b = 0; b < folge; b++) {
+          if (b > 0) {
+            for (var t = 0.0; t < takt - 1e-6; t += 1 / 30) {
+              game.update(1 / 30);
+            }
+          }
+          final rec = ui.PictureRecorder();
+          final c = ui.Canvas(rec)..scale(skala);
+          c.drawRect(ui.Rect.fromLTWH(0, 0, breite, hoehe), ui.Paint()..color = const ui.Color(0xFF0B0910));
+          game.render(c);
+          final bild = await rec.endRecording().toImage((breite * skala).round(), (hoehe * skala).round());
+          final png = await bild.toByteData(format: ui.ImageByteFormat.png);
+          Directory('build/bild').createSync(recursive: true);
+          File('build/bild/szene_${fall}_$i${folge > 1 ? '_${'$b'.padLeft(3, '0')}' : ''}.png').writeAsBytesSync(png!.buffer.asUint8List());
+          bild.dispose();
+        }
         game.dispose();
         await karte.dispose();
       }

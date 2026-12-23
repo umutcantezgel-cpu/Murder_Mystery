@@ -206,7 +206,7 @@ void main() {
       expect(s.id, ebenenSzenarioId(e.id));
       expect(s.map.rows, e.graph.karte.rows);
       expect({for (final h in s.hotspots) h.id}, {for (final (p, _) in welt.portaleAuf(e.id)) p.id}, reason: e.id);
-      expect(s.theme.backdrop, 'schloss');
+      expect(s.theme.backdrop, e.stockwerk > 0 ? 'hoehe' : 'schloss');
       expect(validateScenario(s).errors.where((x) => x.contains('backdrop')), isEmpty);
       expect(TileGrid(s.map).walkable(s.map.spawn.first.x, s.map.spawn.first.y), isTrue, reason: '${e.id}: Start');
     }

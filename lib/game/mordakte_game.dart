@@ -16,12 +16,16 @@ import 'iso_math.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
+import 'scene/fussspuren.dart';
+import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
+import 'scene/morgensonne.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
+import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/standbild.dart';
@@ -259,6 +263,12 @@ class MordakteGame extends Game with KeyboardEvents {
   MarkerPainter? _markers;
   LightingRenderer? _lighting;
   Standbild? _standbild;
+
+  /// Sonne am Morgen draußen ([SzenenLicht.tag]), sonst `null`.
+  Morgensonne? _sonne;
+
+  /// Spuren der hervorgehobenen Personen (Rückblende).
+  Fussspuren? _spuren;
 
   /// Ruhige Stellen aus dem [Standbild] statt jedes Mal neu (Tests und
   /// Messungen vergleichen beides).
@@ -982,7 +992,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (t == null) return null;
     return switch (t.backdrop) {
       'keller' => 'atmo_keller',
-      'burg' || 'schloss' => 'atmo_wind',
+      'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
       'garten' => 'atmo_regen',
       'gleis' => 'atmo_zug',
@@ -1146,7 +1156,8 @@ class MordakteGame extends Game with KeyboardEvents {
       _walk += dist(_px, _py, me.x, me.y) * 7.5;
       _px = _sentX = me.x;
       _py = _sentY = me.y;
-      _pf = _sentF = me.facing;
+      _sentF = me.facing;
+      _pf = _lerpAngle(_pf, me.facing, math.min(1.0, dt * 14));
       _moveAmt = me.moving && _fuehrung?.bewegungReduziert != true ? 1 : 0;
       _following = false;
       _farTimer = _idleT = _followT = 0;
@@ -1291,7 +1302,30 @@ class MordakteGame extends Game with KeyboardEvents {
     return d.abs();
   }
 
+  /// Wer beieinander steht und plaudert; zweimal je Sekunde neu eingeteilt.
+  final _gruppen = Gruppen();
+  double _gruppenAlter = 1;
+
+  void _updateGruppen(double dt) {
+    if (_ext?.ruheAnimation != true) return;
+    _gruppenAlter += dt;
+    if (_gruppenAlter < 0.5) return;
+    _gruppenAlter = 0;
+    final map = _scene?.map;
+    if (map == null) return;
+    final tot = _world?.npcs.where((n) => !n.alive).map((n) => n.id).toSet() ?? const <String>{};
+    _gruppen.stelle(
+      [
+        for (final e in _tracks.entries)
+          if (e.key.startsWith('n:') && !tot.contains(e.key.substring(2))) (id: e.key.substring(2), x: e.value.x, y: e.value.y, steht: e.value.move < 0.1),
+      ],
+      (a, b) => map.roomAt(a.x.floor(), a.y.floor())?.id == map.roomAt(b.x.floor(), b.y.floor())?.id,
+    );
+  }
+
   void _updateTracks(double dt) {
+    _updateGruppen(dt);
+    final belebt = _ext?.ruheAnimation == true;
     final exakt = _ext?.exakteFiguren == true;
     final rt = _time - 0.12;
     for (final e in _tracks.entries) {
@@ -1299,10 +1333,13 @@ class MordakteGame extends Game with KeyboardEvents {
       final genau = exakt && isNpc;
       e.value.step(genau ? _time : rt, dt, useReportedFacing: !isNpc && e.key != 'shadow', teleport: !genau);
       if (isNpc && e.value.move < 0.3) {
-        // NPCs schauen Spieler in der Nähe an, sonst in die Kamera.
+        // NPCs schauen Spieler in der Nähe an, sonst zu denen, mit denen sie
+        // zusammenstehen, oder ungefähr in die Kamera.
         final t = e.value;
+        final id = e.key.substring(2);
         final d = dist(t.x, t.y, _px, _py);
-        final want = d < 4 && _hasPos ? math.atan2(_py - t.y, _px - t.x) : math.pi / 4;
+        final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
+        final want = d < nah && _hasPos ? math.atan2(_py - t.y, _px - t.x) : belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
       }
     }
@@ -1853,10 +1890,17 @@ class MordakteGame extends Game with KeyboardEvents {
     final szLicht = _ext?.licht;
     final umgUnten = umg != null && (szLicht != null ? !szLicht.tag : (phase == Phase.night || phase == Phase.council || phase == Phase.accusation));
     if (umgUnten) canvas.drawRect(view, _umgebungsFarbe(umg));
+    final sonnig = szLicht?.tag ?? false;
 
     // 0) bis 3) Kulisse, Böden, Bodendekor und tiefensortierte Objekte
     _blendeObjekte(scene, cull);
     final dinge = _bewegteDinge(canvas, scene, cv, cull);
+    if (!identical(_sonne?.scene, sonnig ? scene : null)) {
+      // Mit der Sonne wechseln die Schatten auf dem Boden.
+      _sonne = sonnig ? Morgensonne(scene) : null;
+      _standbild?.dispose();
+      _standbild = Standbild(scene, _bogenAufloesung);
+    }
     final sb = _standbild;
     if (mitStandbild && sb != null) {
       _gleicheStandbildAb(sb, scene, cv, view.inflate(2), dinge);
@@ -1881,6 +1925,11 @@ class MordakteGame extends Game with KeyboardEvents {
       _renderPhasenLicht(canvas, view, scene, phase, s, cull, t, umgUnten ? aussen : null);
     }
 
+    if (_sonne case final sonne?) {
+      sonne.belichten(canvas, view.inflate(4));
+      sonne.bahnen(canvas, view.inflate(4), _fuehrung?.bewegungReduziert == true ? 0 : t);
+    }
+
     // 4a) Staub im Licht, Funken, Atem, Bodennebel
     if (_fuehrung?.bewegungReduziert != true) _renderBelebung(canvas, scene, cull, t, nacht: umgUnten);
 
@@ -1899,7 +1948,9 @@ class MordakteGame extends Game with KeyboardEvents {
     canvas.restore();
 
     // 5b) Außerhalb der Karte: Palette der Akte statt Schwarz
-    if (umg != null && !umgUnten) _renderUmgebung(canvas, scene, umg, view, cull);
+    if (umg != null && !umgUnten) {
+      _renderUmgebung(canvas, scene, sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg, view, cull);
+    }
 
     // 6) Wetter (Bildschirm)
     _weather?.render(canvas, viewSize, t, draussen: _wetterFlaeche(scene));
@@ -1968,7 +2019,15 @@ class MordakteGame extends Game with KeyboardEvents {
     final id = scene.scenario.id;
     if (_freiluft == null || _freiluftFuer != id) {
       final m = scene.scenario.map;
-      final innen = _umrissAus(m, (x, y) => m.charAt(x, y) != TileChar.void_ && !(m.roomAt(x, y)?.outdoor ?? false));
+      // Auf dem Turm zieht der Nebel nur unten im Tal. Wände, die sich für den
+      // Blick in den Raum absenken, zählen niedrig: davor ist freie Luft.
+      final turm = scene.scenario.theme.backdrop == 'hoehe';
+      final flach = {for (final d in scene.drawables) if (d.kind != StaticKind.prop && (d.lowPicture != null || d.height < 1)) Pt(d.x, d.y)};
+      final innen = _umrissAus(
+        m,
+        (x, y) => m.charAt(x, y) != TileChar.void_ && (turm || !(m.roomAt(x, y)?.outdoor ?? false)),
+        flach: flach,
+      );
       _freiluft = Path.combine(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
       _freiluftFuer = id;
     }
@@ -1977,11 +2036,15 @@ class MordakteGame extends Game with KeyboardEvents {
 
   Belebung? _belebung;
 
+  /// Tische mit heißem Tee.
+  List<PropDef> _dampfend = const [];
+  StaticScene? _dampfSzene;
+
   /// Figuren im Schnee, deren Atem man sieht (aus [_merkeSchatten]).
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'burg', 'schloss', 'gleis'};
+  static const _nebelKulissen = {'garten', 'burg', 'schloss', 'gleis', 'hoehe'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
@@ -2010,6 +2073,13 @@ class MordakteGame extends Game with KeyboardEvents {
       final ost = scene.propAt[Pt(p.x, p.y)]?.east ?? false;
       b.funken(c, cull, p.x + (ost ? 0.6 : 0.5), p.y + (ost ? 0.5 : 0.6), t);
     }
+    if (!identical(_dampfSzene, scene)) {
+      _dampfSzene = scene;
+      _dampfend = [for (final p in map.props) if (PartyProps.dampft(p)) p];
+    }
+    for (final p in _dampfend) {
+      if (_nebelSicht(p.x + 0.5, p.y + 0.5) > 0.5) b.dampf(c, cull, p.x + 0.58, p.y + 0.5, 0.59, t);
+    }
     for (final p in scene.becken) {
       final sicht = _nebelSicht(p.feld.center.dx, p.feld.center.dy);
       if (sicht > 0.1) p.glanz(c, cull, t, regen: faellt, kraft: sicht * (nacht ? 1.0 : 0.6));
@@ -2034,10 +2104,10 @@ class MordakteGame extends Game with KeyboardEvents {
     return _umriss = _umrissAus(m, (x, y) => m.charAt(x, y) != TileChar.void_);
   }
 
-  /// Umriss aller Kacheln, für die [gehoert] gilt, samt Wandhöhe.
-  static Path _umrissAus(MapDef m, bool Function(int x, int y) gehoert) {
+  /// Umriss aller Kacheln, für die [gehoert] gilt, samt Wandhöhe. Kacheln aus
+  /// [flach] zählen nur bis zur Höhe einer abgesenkten Wand.
+  static Path _umrissAus(MapDef m, bool Function(int x, int y) gehoert, {Set<Pt> flach = const {}}) {
     final p = Path();
-    const hoehe = 1.6;
     for (var y = 0; y < m.height; y++) {
       var x = 0;
       while (x < m.width) {
@@ -2046,7 +2116,8 @@ class MordakteGame extends Game with KeyboardEvents {
           continue;
         }
         final a = x;
-        while (x < m.width && gehoert(x, y)) {
+        final tief = flach.contains(Pt(x, y));
+        while (x < m.width && gehoert(x, y) && flach.contains(Pt(x, y)) == tief) {
           x++;
         }
         // Lauf [a, x) in Zeile y: Boden samt hochgezogenem Rand als Sechseck.
@@ -2054,7 +2125,7 @@ class MordakteGame extends Game with KeyboardEvents {
         final p2 = Iso.toScreen(x.toDouble(), y.toDouble());
         final p3 = Iso.toScreen(x.toDouble(), y + 1.0);
         final p4 = Iso.toScreen(a.toDouble(), y + 1.0);
-        const hub = Offset(0, -hoehe * Iso.unitZ);
+        final hub = Offset(0, -(tief ? 0.55 : 1.6) * Iso.unitZ);
         p.addPolygon([p1 + hub, p2 + hub, p2, p3, p4, p4 + hub], true);
       }
     }
@@ -2089,10 +2160,10 @@ class MordakteGame extends Game with KeyboardEvents {
       _aussenSzene = scene;
       _aussenBild?.dispose();
       final feld = _aussenFeld = _kartenUmriss(scene).getBounds().expandToInclude(scene.kulisse?.grenzen ?? Rect.zero).inflate(8);
-      _aussenBild = LightingRenderer.rastern(feld, _aussenRes, (b) => _ausserhalb(b, scene, feld, feld, weiss, schaerfe: 3));
+      _aussenBild = LightingRenderer.rastern(feld, _aussenRes, (b) => _lichtUmland(b, scene, feld, feld, weiss));
     }
     final bild = _aussenBild, feld = _aussenFeld;
-    if (bild == null) return _ausserhalb(c, scene, view, cull, weiss, schaerfe: 3);
+    if (bild == null) return _lichtUmland(c, scene, view, cull, weiss);
     final (w, h) = (bild.width / _aussenRes, bild.height / _aussenRes);
     c.drawImageRect(
       bild,
@@ -2110,6 +2181,15 @@ class MordakteGame extends Game with KeyboardEvents {
     ]) {
       if (r.width > 0 && r.height > 0) c.drawRect(r, weiss);
     }
+  }
+
+  /// Weiß jenseits der Kulisse. Unter dem Turm liegt das Tal zu tief für die
+  /// Lampen der Karte: Dort scheint nur gleichmäßig der Mond.
+  void _lichtUmland(Canvas c, StaticScene scene, Rect view, Rect cull, Paint weiss) {
+    if (scene.scenario.theme.backdrop == 'hoehe') {
+      c.drawPath(_freiluftWelt(scene), Paint()..color = const Color(0xFF8C9AC0));
+    }
+    _ausserhalb(c, scene, view, cull, weiss, schaerfe: 3);
   }
 
   /// [_lichtAussen] für die ganze Szene, einmal gerastert.
@@ -2273,6 +2353,11 @@ class MordakteGame extends Game with KeyboardEvents {
     // Umrisse und Hervorhebungen über der Dunkelheit (Rückblende)
     final ext = _ext!;
     for (final n in _world?.npcs ?? const <NpcView>[]) {
+      if ((ext.hervorhebung(n.id) ?? 0) <= 0) continue;
+      if (_tracks['n:${n.id}'] case final tr?) (_spuren ??= Fussspuren()).merke(n.id, tr.x, tr.y, t);
+    }
+    _spuren?.male(canvas, t, _pal.accent);
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
       final h = ext.hervorhebung(n.id);
       if (h == null) continue;
       final tr = _tracks['n:${n.id}'];
@@ -2316,14 +2401,27 @@ class MordakteGame extends Game with KeyboardEvents {
     Taetigkeit.verschraenkt,
   ];
 
-  /// Tätigkeit, Einblendung (0..1) und Zeit seit Beginn. Wer gerade befragt
-  /// wird oder wem der Detektiv nahe kommt, hält inne und schaut auf.
-  (Taetigkeit, double, double) _npcTaetigkeit(String id, double x, double y, double move) {
-    if (move > 0.1) return (Taetigkeit.keine, 0, 0);
+  /// Tätigkeit, Einblendung (0..1), Zeit seit Beginn und wie sehr die Figur
+  /// gerade redet (0..1). Wer befragt wird, antwortet; wem der Detektiv nahe
+  /// kommt, der hält inne und schaut auf.
+  (Taetigkeit, double, double, double) _npcTaetigkeit(String id, double x, double y, double move) {
+    if (move > 0.1) return (Taetigkeit.keine, 0, 0, 0);
     final gespraech = session is SzenenGespraech ? (session as SzenenGespraech).gespraechsGeste : null;
     if (gespraech != null && gespraech.npc == id) return _gespraechsTaetigkeit(id, gespraech.geste);
     final ziel = _fuehrung?.handlungsZiel;
-    if (ziel != null && (ziel.dx - x).abs() + (ziel.dy - y).abs() < 1.2) return (Taetigkeit.keine, 0, 0);
+    if (ziel != null && (ziel.dx - x).abs() + (ziel.dy - y).abs() < 1.2) {
+      if (_fuehrung?.figurenPose != SzenenPose.befragen) return (Taetigkeit.keine, 0, 0, 0);
+      // Frage und Antwort wechseln sich ab.
+      final k = _time % 3.4;
+      final grad = k < 0.8 ? 0.0 : math.min(1.0, math.min(k - 0.8, 3.4 - k) / 0.35);
+      return (Taetigkeit.reden, grad, _time, grad);
+    }
+    var nah = 1.0;
+    if (_hasPos) {
+      final d = math.sqrt((x - _px) * (x - _px) + (y - _py) * (y - _py));
+      nah = ((d - 1.6) / 0.8).clamp(0.0, 1.0);
+    }
+    if (_gruppen.plausch(id, _time) case (final tat, final grad, final tz)) return (tat, grad * nah, tz, 0);
     final s = fnv32(id);
     final lang = 8.0 + s % 5;
     final t = _time + (s % 17);
@@ -2331,29 +2429,38 @@ class MordakteGame extends Game with KeyboardEvents {
     final tat = _taetigkeiten[fnv32('$id:$k') % _taetigkeiten.length];
     final tz = t - k * lang;
     final rein = math.min(1.0, math.min(tz, lang - tz) / 0.7);
-    var grad = rein * rein * (3 - 2 * rein);
-    if (_hasPos) {
-      final d = math.sqrt((x - _px) * (x - _px) + (y - _py) * (y - _py));
-      grad *= ((d - 1.6) / 0.8).clamp(0.0, 1.0);
-    }
-    return (tat, grad, tz);
+    return (tat, rein * rein * (3 - 2 * rein) * nah, tz, 0);
   }
 
   /// Seit wann (Spielzeit) eine Figur ihre aktuelle Gesprächsgeste zeigt.
   final Map<String, (SzenenGeste, double)> _gesteSeit = {};
 
+  /// Zeile, an der die befragte Figur gerade spricht, und seit wann.
+  (String, double) _zeileSeit = ('', 0);
+
   /// Geste der aktuellen Gesprächszeile, ab ihrem Wechsel sanft eingeblendet.
-  (Taetigkeit, double, double) _gespraechsTaetigkeit(String id, SzenenGeste geste) {
+  /// Solange sie spricht, bewegt sich der Mund, wer nichts verbirgt, redet mit
+  /// den Händen.
+  (Taetigkeit, double, double, double) _gespraechsTaetigkeit(String id, SzenenGeste geste) {
+    final rede = (session as SzenenGespraech).gespraechsRede;
+    var spricht = 0.0;
+    if (rede != null) {
+      final zeile = '$id:${rede.zeile}';
+      if (_zeileSeit.$1 != zeile) _zeileSeit = (zeile, _time);
+      final t = _time - _zeileSeit.$2;
+      spricht = math.min(t / 0.25, (rede.dauer - t) / 0.4).clamp(0.0, 1.0);
+      if (geste == SzenenGeste.zuhoeren && spricht > 0) return (Taetigkeit.reden, spricht, t, spricht);
+    }
     final alt = _gesteSeit[id];
     if (alt == null || alt.$1 != geste) _gesteSeit[id] = (geste, _time);
     final tz = _time - _gesteSeit[id]!.$2;
     final tat = switch (geste) {
       SzenenGeste.abwehr => Taetigkeit.verschraenkt,
       SzenenGeste.nachdenken => Taetigkeit.umsehen,
-      SzenenGeste.zuhoeren => Taetigkeit.keine,
+      SzenenGeste.zuhoeren => Taetigkeit.zuhoeren,
     };
     final rein = math.min(1.0, tz / 0.45);
-    return (tat, rein * rein * (3 - 2 * rein), tz);
+    return (tat, rein * rein * (3 - 2 * rein), tz, spricht);
   }
 
   /// Sichtbarkeit je Raum (0 schwarz … 1 sichtbar) mit radialem Aufblenden.
@@ -2631,6 +2738,7 @@ class MordakteGame extends Game with KeyboardEvents {
         c.drawPicture(f.picture!);
       }
     }
+    _sonne?.boden(c);
   }
 
   /// Meldet dem Standbild alles Bewegte und lässt veraltete Stücke neu malen.
@@ -2827,7 +2935,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (_nebelSicht(tr.x, tr.y) < 0.02) continue;
       final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
       final ruhe = _ext?.ruheAnimation == true && tr.move < 0.3 ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
-      final (tat, grad, tz) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
+      final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
       items.add((
@@ -2835,7 +2943,7 @@ class MordakteGame extends Game with KeyboardEvents {
         rang: 2,
         feld: figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0),
         malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _fig.standing(c, o, look,
-            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz)),
+            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede)),
       ));
     }
     // Detektive
@@ -2931,12 +3039,15 @@ class MordakteGame extends Game with KeyboardEvents {
     final hoehe = 1.3 * hoch;
     final draussen = hier?.outdoor ?? false;
     final tag = _ext?.licht?.tag ?? _phase != Phase.night;
+    final sonne = _ext?.licht?.tag ?? false;
     final wurf = [
-      if (draussen) mondWurf(hoehe),
-      ...wuerfe(x, y, hoehe, _lampenIn(scene, z.raum)),
+      if (draussen && sonne) sonnenWurf(hoehe) else ...[
+        if (draussen) mondWurf(hoehe),
+        ...wuerfe(x, y, hoehe, _lampenIn(scene, z.raum)),
+      ],
     ];
     if (wurf.isEmpty) return;
-    final k = z.grad * (tag ? 0.65 : 1.0);
+    final k = z.grad * (tag && !sonne ? 0.65 : 1.0);
     _schatten.add((
       x: x,
       y: y,

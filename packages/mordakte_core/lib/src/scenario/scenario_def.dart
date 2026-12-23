@@ -149,7 +149,7 @@ class ThemeDef {
   ];
 
   static const weathers = {'rain', 'snow', 'neon', 'dust', 'none'};
-  static const backdrops = {'none', 'keller', 'burg', 'garten', 'gleis', 'motel', 'schloss', 'wueste'};
+  static const backdrops = {'none', 'keller', 'burg', 'garten', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste'};
 
   ThemeDef({
     required this.palette,
