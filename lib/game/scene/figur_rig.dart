@@ -182,7 +182,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen }
 
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
 enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
@@ -230,9 +230,26 @@ class _Pose {
           _ => 0.0,
         } *
         this.grad;
-    nicken = befragen ? math.sin(handlungsZeit * 2.6) * 0.5 : 0.0;
+    nicken = befragen
+        ? math.sin(handlungsZeit * 2.6) * 0.5
+        : switch (taetigkeit) {
+              Taetigkeit.reden => math.sin(tz * 3.3) * 0.35 + math.sin(tz * 5.1) * 0.2,
+              // Zweimal kurz nicken, dann wieder ruhig zuhören.
+              Taetigkeit.zuhoeren => tz % 2.6 < 0.9 ? math.pow(math.sin(tz % 2.6 / 0.9 * 2 * math.pi), 2) * 1.0 : 0.0,
+              Taetigkeit.lachen => -0.6 + math.sin(tz * 15) * 0.25,
+              _ => 0.0,
+            } *
+            this.grad;
+    lachen = taetigkeit == Taetigkeit.lachen ? this.grad : 0.0;
+    // Silben: Der Mund geht unregelmäßig auf und zu, mit kurzen Pausen.
+    mundAuf = switch (taetigkeit) {
+          Taetigkeit.reden => (math.sin(tz * 11.3) * 0.6 + math.sin(tz * 6.7 + 1) * 0.5).clamp(0.0, 1.0) * (math.sin(tz * 1.9 + 0.6) > -0.75 ? 1.0 : 0.0),
+          Taetigkeit.lachen => 0.75 + 0.25 * math.sin(tz * 15),
+          _ => 0.0,
+        } *
+        this.grad;
     // Am höchsten, wenn die Beine aneinander vorbeigehen, am tiefsten im weiten Schritt.
-    wippen = math.cos(walk).abs() * 1.5 * move;
+    wippen = math.cos(walk).abs() * 1.5 * move + math.sin(tz * 15).abs() * 0.55 * lachen;
     wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
@@ -255,6 +272,9 @@ class _Pose {
   final double tz;
 
   late final double schluck, blickRunter;
+
+  /// Wie weit der Mund offen steht und wie sehr die Figur lacht (0..1).
+  late final double mundAuf, lachen;
 
   late final double seite, front, seiteAbs, frontAbs;
   late final bool profil;

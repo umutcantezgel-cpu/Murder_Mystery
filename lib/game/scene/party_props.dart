@@ -55,9 +55,14 @@ class PartyProps {
         _ => null,
       };
 
+  static Rng _wuerfel(PropDef p) => Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
+
+  /// Steht auf dem Tisch [p] eine Kanne Tee (siehe [_tafel])? Dann dampft sie.
+  static bool dampft(PropDef p) => p.type == 'party_tafel' && _wuerfel(p).nextInt(3) == 0;
+
   /// Zeichnet [p], wenn es ein Party-Prop ist; sonst `false`.
   bool paint(IsoPen pen, PropDef p, {Anschluss reihe = Anschluss.allein}) {
-    final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
+    final rng = _wuerfel(p);
     switch (p.type) {
       case 'party_tafel':
         _tafel(pen, rng, reihe, teelicht: p.y.isOdd);

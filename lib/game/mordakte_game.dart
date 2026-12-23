@@ -15,6 +15,7 @@ import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
 import 'scene/fussspuren.dart';
+import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
 import 'szenen_erweiterung.dart';
@@ -22,6 +23,7 @@ import 'scene/markers.dart';
 import 'scene/morgensonne.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
+import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/standbild.dart';
@@ -1297,7 +1299,30 @@ class MordakteGame extends Game with KeyboardEvents {
     return d.abs();
   }
 
+  /// Wer beieinander steht und plaudert; zweimal je Sekunde neu eingeteilt.
+  final _gruppen = Gruppen();
+  double _gruppenAlter = 1;
+
+  void _updateGruppen(double dt) {
+    if (_ext?.ruheAnimation != true) return;
+    _gruppenAlter += dt;
+    if (_gruppenAlter < 0.5) return;
+    _gruppenAlter = 0;
+    final map = _scene?.map;
+    if (map == null) return;
+    final tot = _world?.npcs.where((n) => !n.alive).map((n) => n.id).toSet() ?? const <String>{};
+    _gruppen.stelle(
+      [
+        for (final e in _tracks.entries)
+          if (e.key.startsWith('n:') && !tot.contains(e.key.substring(2))) (id: e.key.substring(2), x: e.value.x, y: e.value.y, steht: e.value.move < 0.1),
+      ],
+      (a, b) => map.roomAt(a.x.floor(), a.y.floor())?.id == map.roomAt(b.x.floor(), b.y.floor())?.id,
+    );
+  }
+
   void _updateTracks(double dt) {
+    _updateGruppen(dt);
+    final belebt = _ext?.ruheAnimation == true;
     final exakt = _ext?.exakteFiguren == true;
     final rt = _time - 0.12;
     for (final e in _tracks.entries) {
@@ -1305,10 +1330,13 @@ class MordakteGame extends Game with KeyboardEvents {
       final genau = exakt && isNpc;
       e.value.step(genau ? _time : rt, dt, useReportedFacing: !isNpc && e.key != 'shadow', teleport: !genau);
       if (isNpc && e.value.move < 0.3) {
-        // NPCs schauen Spieler in der Nähe an, sonst in die Kamera.
+        // NPCs schauen Spieler in der Nähe an, sonst zu denen, mit denen sie
+        // zusammenstehen, oder ungefähr in die Kamera.
         final t = e.value;
+        final id = e.key.substring(2);
         final d = dist(t.x, t.y, _px, _py);
-        final want = d < 4 && _hasPos ? math.atan2(_py - t.y, _px - t.x) : math.pi / 4;
+        final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
+        final want = d < nah && _hasPos ? math.atan2(_py - t.y, _px - t.x) : belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
       }
     }
@@ -2017,6 +2045,10 @@ class MordakteGame extends Game with KeyboardEvents {
 
   Belebung? _belebung;
 
+  /// Tische mit heißem Tee.
+  List<PropDef> _dampfend = const [];
+  StaticScene? _dampfSzene;
+
   /// Figuren im Schnee, deren Atem man sieht (aus [_merkeSchatten]).
   final List<Atmender> _atmende = [];
 
@@ -2049,6 +2081,13 @@ class MordakteGame extends Game with KeyboardEvents {
       if (p.type != 'fireplace' || p.gestalt != null || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
       final ost = scene.propAt[Pt(p.x, p.y)]?.east ?? false;
       b.funken(c, cull, p.x + (ost ? 0.6 : 0.5), p.y + (ost ? 0.5 : 0.6), t);
+    }
+    if (!identical(_dampfSzene, scene)) {
+      _dampfSzene = scene;
+      _dampfend = [for (final p in map.props) if (PartyProps.dampft(p)) p];
+    }
+    for (final p in _dampfend) {
+      if (_nebelSicht(p.x + 0.5, p.y + 0.5) > 0.5) b.dampf(c, cull, p.x + 0.58, p.y + 0.5, 0.59, t);
     }
     for (final p in scene.becken) {
       final sicht = _nebelSicht(p.feld.center.dx, p.feld.center.dy);
@@ -2379,6 +2418,12 @@ class MordakteGame extends Game with KeyboardEvents {
     if (gespraech != null && gespraech.npc == id) return _gespraechsTaetigkeit(id, gespraech.geste);
     final ziel = _fuehrung?.handlungsZiel;
     if (ziel != null && (ziel.dx - x).abs() + (ziel.dy - y).abs() < 1.2) return (Taetigkeit.keine, 0, 0);
+    var nah = 1.0;
+    if (_hasPos) {
+      final d = math.sqrt((x - _px) * (x - _px) + (y - _py) * (y - _py));
+      nah = ((d - 1.6) / 0.8).clamp(0.0, 1.0);
+    }
+    if (_gruppen.plausch(id, _time) case (final tat, final grad, final tz)) return (tat, grad * nah, tz);
     final s = fnv32(id);
     final lang = 8.0 + s % 5;
     final t = _time + (s % 17);
@@ -2386,12 +2431,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final tat = _taetigkeiten[fnv32('$id:$k') % _taetigkeiten.length];
     final tz = t - k * lang;
     final rein = math.min(1.0, math.min(tz, lang - tz) / 0.7);
-    var grad = rein * rein * (3 - 2 * rein);
-    if (_hasPos) {
-      final d = math.sqrt((x - _px) * (x - _px) + (y - _py) * (y - _py));
-      grad *= ((d - 1.6) / 0.8).clamp(0.0, 1.0);
-    }
-    return (tat, grad, tz);
+    return (tat, rein * rein * (3 - 2 * rein) * nah, tz);
   }
 
   /// Seit wann (Spielzeit) eine Figur ihre aktuelle Gesprächsgeste zeigt.
