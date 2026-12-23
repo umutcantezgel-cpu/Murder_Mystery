@@ -1,0 +1,26 @@
+{
+ "settingId": "paris",
+ "schauplatz": "Paris, Rue de la Lune",
+ "datum": "Mittwoch, 16. Dezember 1931",
+ "darstellung": {
+  "palette": {
+   "background": "#0b0d14",
+   "floor": "#6a5f63",
+   "floorAlt": "#5d5357",
+   "wall": "#3b3a4c",
+   "wallTop": "#5f5d75",
+   "trim": "#c9b27c",
+   "accent": "#d8a24a",
+   "light": "#ffe2b0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#161a24"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.72,
+  "nachtLicht": 0.1,
+  "ratsraum": "cafe",
+  "vorlage": "content/scenarios/nachtexpress.json"
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "settingId": "paris",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Inspektor / Die Inspektorin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "strasse_paris",
+  "ermittlungsOrt": "strassenmitte",
+  "coordinates": {
+   "x": 14.5,
+   "y": 18.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Notizbuch in der Hand",
+   "baseOutfit": "Grauer Reisemantel über dunklem Anzug, feste Lederschuhe",
+   "accessories": [
+    "Hut mit schmaler Krempe",
+    "Messinglupe an einer Kette",
+    "Notizbuch mit Bleistift"
+   ],
+   "interactiveTool": "Messinglupe",
+   "idleAnimation": "Notiert etwas ins Notizbuch und hebt die Lupe ans Auge"
+  },
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "wren",
+   "name": "Miss Wren",
+   "vollerName": "Tilly Wren",
+   "age": 59,
+   "geschlecht": "w",
+   "roleTitle": "Leitet ein Ausschnittbüro",
+   "isPotentialKiller": false,
+   "colorCode": "#6E6A78",
+   "farbname": "Taubengrau",
+   "ermittlungsOrt": "am_ladenfenster",
+   "motiveAndConflict": "Hört zu wie niemand sonst. Hat ein kleines Ohr, ein gerades Kinn und eine Narbe in der linken Braue.",
+   "look": {
+    "haut": "#efd6c4",
+    "haar": "#b9b4b0",
+    "kopf": "cloche",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "odile",
+   "name": "Schwester Odile",
+   "vollerName": "Schwester Odile",
+   "age": 66,
+   "geschlecht": "w",
+   "roleTitle": "Hat die Schlüssel",
+   "isPotentialKiller": false,
+   "colorCode": "#3A4660",
+   "farbname": "Nachtblau",
+   "ermittlungsOrt": "hinter_dem_pult",
+   "motiveAndConflict": "Leitet die Pforte, strickt im Gehen und singt jedes Lied auf Latein.",
+   "look": {
+    "haut": "#f0cdb6",
+    "haar": "#d8d2ca",
+    "kopf": "kopftuch",
+    "statur": "broad",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "aljoscha",
+   "name": "Aljoscha",
+   "vollerName": "Alexej Orlow",
+   "age": 23,
+   "geschlecht": "m",
+   "roleTitle": "Kommt aus Riga",
+   "isPotentialKiller": false,
+   "colorCode": "#7A2F4A",
+   "farbname": "Beerenrot",
+   "ermittlungsOrt": "am_zeitungsstand",
+   "motiveAndConflict": "Dreiundzwanzig, lang und dünn, mit einem Strauß Veilchen, der die Reise nicht gut überstanden hat.",
+   "look": {
+    "haut": "#f1d3bf",
+    "haar": "#6b4a33",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "singer",
+   "name": "Ruby",
+   "vollerName": "Ruby Lafleur",
+   "aussprache": "RUH-bi La-FLÖR",
+   "age": 29,
+   "geschlecht": "w",
+   "colorCode": "#1F6B52",
+   "farbname": "Smaragdgrün",
+   "look": {
+    "haut": "#9a6544",
+    "haar": "#1a1210",
+    "kopf": "cloche",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Zelle neun",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "in_zelle_neun"
+  },
+  {
+   "id": "secretary",
+   "name": "Greta",
+   "vollerName": "Greta Falk",
+   "aussprache": "GRE-ta FALK",
+   "age": 38,
+   "geschlecht": "w",
+   "colorCode": "#3D4B5C",
+   "farbname": "Schiefergrau",
+   "look": {
+    "haut": "#f0d2bd",
+    "haar": "#8a4b2a",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Tippt mit einem Finger",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "vor_dem_bureau"
+  },
+  {
+   "id": "countess",
+   "name": "Gräfin Orlowa",
+   "vollerName": "Gräfin Natalja Orlowa",
+   "aussprache": "Or-LO-wa",
+   "age": 52,
+   "geschlecht": "w",
+   "colorCode": "#5B1F3A",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#efd3c0",
+    "haar": "#d9d4c7",
+    "kopf": "bun",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Wartet auf einen Zug",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_runden_tisch"
+  },
+  {
+   "id": "watchmaker",
+   "name": "Brändli",
+   "vollerName": "Emil Brändli",
+   "aussprache": "BRÄND-li",
+   "age": 47,
+   "geschlecht": "m",
+   "colorCode": "#7A6A55",
+   "farbname": "Graubraun",
+   "look": {
+    "haut": "#e6c3a5",
+    "haar": "#b88a4a",
+    "kopf": "bowler",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Hat eine Uhr zu öffnen",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_fenstertisch"
+  },
+  {
+   "id": "waiter",
+   "name": "Morel",
+   "vollerName": "Jacques Morel",
+   "aussprache": "Mo-REL",
+   "age": 55,
+   "geschlecht": "m",
+   "colorCode": "#E5DFCF",
+   "farbname": "Elfenbein",
+   "look": {
+    "haut": "#e2b99a",
+    "haar": "#2b2118",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Zum ersten Mal selbst Gast",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_theke"
+  },
+  {
+   "id": "conductor",
+   "name": "Huber",
+   "vollerName": "Anton Huber",
+   "aussprache": "HU-ber",
+   "age": 58,
+   "geschlecht": "m",
+   "colorCode": "#1F2A4D",
+   "farbname": "Nachtblau",
+   "look": {
+    "haut": "#e3b896",
+    "haar": "#8a8a8a",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Hat Urlaub",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_schneebank"
+  },
+  {
+   "id": "student",
+   "name": "Lukas",
+   "vollerName": "Lukas Hartmann",
+   "aussprache": "LU-kas",
+   "age": 21,
+   "geschlecht": "m",
+   "colorCode": "#8B4A2F",
+   "farbname": "Rostbraun",
+   "look": {
+    "haut": "#efd3c0",
+    "haar": "#6b4a2a",
+    "kopf": "cap",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Kommt aus der ersten Reihe",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "vor_dem_cafe"
+  },
+  {
+   "id": "doctor",
+   "name": "Doktor Szabó",
+   "vollerName": "Dr. Margit Szabó",
+   "aussprache": "SA-bo",
+   "age": 44,
+   "geschlecht": "w",
+   "colorCode": "#B5892E",
+   "farbname": "Ockergelb",
+   "look": {
+    "haut": "#e6c3a5",
+    "haar": "#4a3222",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Liest wieder von vorn",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "cafemitte"
+  }
+ ]
+}
