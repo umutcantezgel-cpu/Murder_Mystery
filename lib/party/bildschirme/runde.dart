@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
+import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../runden_uhr.dart';
@@ -72,6 +73,7 @@ class _RundeBildschirmState extends State<RundeBildschirm> {
           // Die Uhr steht oben: Sie läuft die ganze Runde und bleibt sichtbar, auch wenn
           // der Erzähler zum Rundenstart länger spricht (Gästewissen, E-038).
           children: [
+            const ErstHinweis(Ersthinweis.gespraech, solo: false, rand: EdgeInsets.only(top: 8, bottom: 22)),
             SitzungsUhr(sitzung: s),
             const SizedBox(height: 24),
             ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),

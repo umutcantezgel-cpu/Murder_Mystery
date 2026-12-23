@@ -14,16 +14,16 @@ import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../karte_session.dart';
 import '../karten_figur.dart';
+import '../ersthinweis.dart';
 import '../klasse_wirkung.dart';
 import '../sitzung.dart';
 import '../szenen_tasten.dart';
 import 'abstecher.dart';
-import 'befragung.dart';
 import 'einfluss_teile.dart';
 import 'gespraech_szene.dart';
-import 'moment.dart' show EinflussDarstellung, MomentKopf, momentTexte;
+import 'moment.dart' show EinflussDarstellung;
+import 'notizbuch.dart';
 import 'npc_karte.dart';
-import 'solo_gespraeche.dart';
 import 'zug_tafel.dart';
 
 L get _de => oberflaeche;
@@ -172,7 +172,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                       constraints: const BoxConstraints(maxWidth: MMass.breite),
                       // Auch bei 200-%-Schrift bleibt eine sichtbare Kartenbühne.
                       child: ConstrainedBox(
-                        constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.7 : 0.44)),
+                        constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.7 : (_hinweisDa ? 0.68 : 0.44))),
                         child: _Misst(
                           onSize: (g) {
                             if (mounted && (g.height - _kopfHoehe).abs() > 0.5) setState(() => _kopfHoehe = g.height);
@@ -230,7 +230,10 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 )),
               ),
-              if (zug?.phase == RundenZugPhase.wurf) _abgedeckt('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s)),
+              if (zug?.phase == RundenZugPhase.wurf) _abgedeckt('wurf', Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                ErstHinweis(Ersthinweis.wuerfel, solo: s.solo, rand: const EdgeInsets.only(top: 10, bottom: 14)),
+                WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s),
+              ])),
               if (zug?.phase == RundenZugPhase.tischruf) _abgedeckt('tischruf', TischrufTafel(sitzung: s)),
               if (fund != null) _abgedeckt('fund', Column(mainAxisSize: MainAxisSize.min, children: [
                 if (zug?.wurf case final wurf?) ...[
@@ -305,6 +308,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
       ]),
     )));
   }
+
+  /// Liegt unter dem Auftrag noch der Zettel für den ersten Abend? Dann darf der Kopf höher werden.
+  bool get _hinweisDa => s.zug == null && (ErsthinweisBereich.von(context)?.hinweisOffen(Ersthinweis.karte.name) ?? false);
 
   /// Der Ermittlungsauftrag: eine Karteikarte mit Büroklammer über der Szene.
   /// Frage in Playfair, Uhrzeit und Stand getippt, der Hinweis auf Wunsch; die
@@ -413,6 +419,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
       mainAxisSize: MainAxisSize.min,
       children: [
         karte,
+        if (entscheidung) ErstHinweis(Ersthinweis.karte, solo: s.solo, rand: const EdgeInsets.only(top: 14), onVerstanden: () => setState(() {})),
         if (s.hatKarten && entscheidung) ...[
           const SizedBox(height: 6),
           // Die Ablage umschließt nur die Hand: Die Szene bleibt daneben sichtbar.
@@ -696,82 +703,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         },
       );
 
-  /// Stehen Einträge von „Dein Moment“ im Notizbuch (ausgepackte Fakten, Randnotizen)?
-  bool get _einflussNotizen {
-    final lage = s.einflussLage;
-    return lage != null && (lage.randnotizen.isNotEmpty || AusgepacktListe.eintraege(lage.folgen, s.spiel.ermittlung).isNotEmpty);
-  }
-
-  /// Das Notizbuch: ein Notizblock mit den gehörten Sprechblasen bzw. den
-  /// Antworten aus den Befragungen, den Funden je Entscheidung und dem Würfelprotokoll.
-  Future<void> _notizbuch() => showDialog<void>(
-        context: context,
-        barrierColor: Colors.black.withValues(alpha: 0.6),
-        builder: (c) => MKarteiFenster(
-          art: PapierArt.notiz,
-          titel: s.ui('ui.karte.notizbuch'),
-          neigung: 0.003,
-          inhalt: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (s.funde.isEmpty && s.soloNotizen.isEmpty && s.befragungsNotizen.isEmpty && s.erzaehlerNotizen.isEmpty && !_einflussNotizen)
-                Text(s.ui('ui.karte.notizbuch_leer'), style: MPapierSchrift.leise),
-              // Modell befragung (A-051): die Antworten, die die App auf die Fragen des Detektivs gab.
-              if (s.befragungsNotizen.isNotEmpty) ...[
-                MGanzwortText(s.ui('ui.befragung.notizen'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-                const SizedBox(height: 10),
-                for (final (i, k) in s.befragungsNotizen.indexed) Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: BefragungsKarte(sitzung: s, karte: k, nr: i),
-                ),
-              ],
-              // E-044: was der Erzähler zum Rundenstart für unbesetzte Gäste sprach, wortgleich.
-              if (s.erzaehlerNotizen.isNotEmpty) ...[
-                MGanzwortText(s.ui('ui.befragung.erzaehler_notizen'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-                const SizedBox(height: 10),
-                for (final k in s.erzaehlerNotizen) Padding(
-                  key: ValueKey('erzaehlt-$k'),
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(s.text(k), style: MPapierSchrift.kursiv),
-                ),
-              ],
-              if (s.soloNotizen.isNotEmpty) ...[
-                MGanzwortText(s.ui('ui.solo.notizen'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-                const SizedBox(height: 10),
-                for (final g in s.soloNotizen) Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: BotSprechblase(sitzung: s, gespraech: g),
-                ),
-              ],
-              for (final f in s.funde.entries) ...[
-                Text(s.spiel.ermittlung.entscheidung(f.key).frage, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-                for (final a in f.value) Padding(padding: const EdgeInsets.only(top: 4, bottom: 8), child: Text(a.text, style: MPapierSchrift.text)),
-                const SizedBox(height: 4),
-              ],
-              // „Dein Moment“: ausgepackte Fakten (§3.6), sie zählen wie ein Fund.
-              if (s.einflussLage case final lage?) AusgepacktListe(folgen: lage.folgen, ermittlung: s.spiel.ermittlung, darstellung: EinflussDarstellung.sitzung(s)),
-              // „Dein Moment“: gezeigte Randnotizen (Auspacken, Zusatzfunde, Nachfragen).
-              if (s.einflussLage case final lage? when lage.randnotizen.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                MomentKopf(momentTexte(c).einfluss_randnotiz),
-                for (final n in lage.randnotizen) RandnotizAnsicht(id: n, ermittlung: s.spiel.ermittlung, darstellung: EinflussDarstellung.sitzung(s)),
-              ],
-              if (s.mitWuerfel) ...[
-                const SizedBox(height: 12),
-                MGanzwortText(s.ui('ui.zug.protokoll'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-                const SizedBox(height: 4),
-                if (s.wuerfe.isEmpty) Text(s.ui('ui.zug.kein_wurf'), style: MPapierSchrift.leise),
-                for (final w in s.wuerfe) Text(
-                  '${w.id} · ${w.stufe.wort} · ${w.a} + ${w.b} + ${w.mod}${w.garantie ? ' · ${s.ui('ui.zug.garantie_kurz')}' : ''}',
-                  style: MPapierSchrift.maschine.copyWith(fontSize: 13),
-                ),
-              ],
-            ],
-          ),
-          aktionen: [MKnopf(text: s.ui('ui.allgemein.zurueck'), art: MKnopfArt.zweit, onPressed: () => Navigator.of(c).pop())],
-        ),
-      );
+  Future<void> _notizbuch() => zeigeNotizbuch(context, s);
 }
 
 /// Weicher Schatten unter den Papieren am linken Rand (PC).

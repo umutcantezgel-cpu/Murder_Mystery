@@ -3,11 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/mordakte_core.dart' as kern show abendMinutenCa;
 import 'package:mordakte_core/runden.dart' show Sitz;
+import 'package:provider/provider.dart';
 
 import '../../klang/aufnahmen.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/gaesteliste.dart';
+import '../../meta/meta_store.dart' show MetaStore;
 import '../../party/sitzung.dart';
 import '../../stil/mappe/assistent_formular.dart';
 import '../../stil/stil.dart';
@@ -433,6 +435,7 @@ class EinrichtungsAbschnitte extends StatelessWidget {
                   // Online richtet der Raum den Abend ein; dort gilt die Vorgabe.
                   if (werte.hatGespraeche && !online) ErzaehltiefeAbschnitt(werte: werte),
                   StimmeAbschnitt(werte: werte),
+                  if (!werte.druck) const HinweisAbschnitt(),
                 ],
               ],
             ),
@@ -922,45 +925,17 @@ class EinstimmungAbschnitt extends _Abschnitt {
   Widget baue(BuildContext context) {
     final l = _texte(context);
     final titel = l.abend_einstimmung_schalter;
-    void umschalten() => werte.setzeEinstimmung(!werte.einstimmung);
     return EinrichtungsTafel(
       ueberschrift: l.abend_einstimmung_titel,
       kinder: [
-        Semantics(
-          toggled: werte.einstimmung,
-          label: titel,
-          hint: l.abend_einstimmung_hinweis,
-          onTap: umschalten,
-          excludeSemantics: true,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              key: const ValueKey('einstimmung-schalter'),
-              onTap: umschalten,
-              splashFactory: NoSplash.splashFactory,
-              highlightColor: MRoh.tinte.withValues(alpha: 0.06),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: MMass.s4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(titel, style: MPapierSchrift.text),
-                          const SizedBox(height: 2),
-                          Text(l.abend_einstimmung_hinweis, style: MPapierSchrift.leise),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: MMass.s12),
-                    MSchalter(wert: werte.einstimmung, onChanged: werte.setzeEinstimmung, symbolAn: Icons.auto_stories_outlined, symbolAus: Icons.close_rounded),
-                  ],
-                ),
-              ),
-            ),
-          ),
+        _SchalterZeile(
+          key: const ValueKey('einstimmung-schalter'),
+          titel: titel,
+          hinweis: l.abend_einstimmung_hinweis,
+          wert: werte.einstimmung,
+          setze: werte.setzeEinstimmung,
+          symbolAn: Icons.auto_stories_outlined,
+          symbolAus: Icons.close_rounded,
         ),
         if (werte.einstimmung) ...[
           const SizedBox(height: MMass.s8),
@@ -1011,45 +986,16 @@ class StimmeAbschnitt extends _Abschnitt {
   Widget baue(BuildContext context) {
     final titel = s.ui('ui.einrichtung.stimme_schalter');
     final hinweis = s.ui('ui.einrichtung.stimme_hinweis');
-    void umschalten() => werte.setzeStimme(!werte.stimme);
     return EinrichtungsTafel(
       ueberschrift: s.ui('ui.einrichtung.stimme'),
       kinder: [
-        Semantics(
-          toggled: werte.stimme,
-          label: titel,
-          hint: hinweis,
-          onTap: umschalten,
-          excludeSemantics: true,
-          // Eigene durchsichtige Fläche: der Druckschatten liegt auf dem Papier, nicht unter ihm.
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: umschalten,
-              splashFactory: NoSplash.splashFactory,
-              highlightColor: MRoh.tinte.withValues(alpha: 0.06),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: MMass.s4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(titel, style: MPapierSchrift.text),
-                          const SizedBox(height: 2),
-                          Text(hinweis, style: MPapierSchrift.leise),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: MMass.s12),
-                    MSchalter(wert: werte.stimme, onChanged: werte.setzeStimme, symbolAn: Icons.volume_up, symbolAus: Icons.volume_off),
-                  ],
-                ),
-              ),
-            ),
-          ),
+        _SchalterZeile(
+          titel: titel,
+          hinweis: hinweis,
+          wert: werte.stimme,
+          setze: werte.setzeStimme,
+          symbolAn: Icons.volume_up,
+          symbolAus: Icons.volume_off,
         ),
       ],
     );
@@ -1064,47 +1010,99 @@ class MomentAbschnitt extends _Abschnitt {
   @override
   Widget baue(BuildContext context) {
     final l = _texte(context);
-    void umschalten() => werte.setzeEinfluss(!werte.einfluss);
     return EinrichtungsTafel(
       ueberschrift: l.abend_moment_titel,
       kinder: [
-        Semantics(
-          toggled: werte.einfluss,
-          label: l.abend_moment_schalter,
-          hint: l.abend_moment_hinweis,
+        _SchalterZeile(
+          key: const ValueKey('moment-schalter'),
+          titel: l.abend_moment_schalter,
+          hinweis: l.abend_moment_hinweis,
+          wert: werte.einfluss,
+          setze: werte.setzeEinfluss,
+          symbolAn: Icons.auto_awesome_rounded,
+          symbolAus: Icons.block_rounded,
+        ),
+      ],
+    );
+  }
+}
+
+/// Hinweise für Neulinge (`lib/party/ersthinweis.dart`): am Gerät gespeichert, beim ersten Abend an.
+/// Nach dem ersten Abend sind sie aus; wer neue Leute einlädt, schaltet sie hier wieder ein.
+class HinweisAbschnitt extends StatelessWidget {
+  const HinweisAbschnitt({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final stand = context.watch<MetaStore?>();
+    if (stand == null) return const SizedBox.shrink();
+    return EinrichtungsTafel(
+      ueberschrift: l.tipp_schalter_titel,
+      kinder: [
+        _SchalterZeile(
+          key: const ValueKey('hinweis-schalter'),
+          titel: l.tipp_schalter,
+          hinweis: l.tipp_schalter_hinweis,
+          wert: stand.hinweiseAn,
+          setze: stand.setzeHinweise,
+          symbolAn: Icons.sticky_note_2_outlined,
+          symbolAus: Icons.close_rounded,
+        ),
+      ],
+    );
+  }
+}
+
+/// Formularzeile mit Titel, leisem Hinweis und Messing-Kippschalter; die ganze Zeile schaltet.
+class _SchalterZeile extends StatelessWidget {
+  const _SchalterZeile({super.key, required this.titel, required this.hinweis, required this.wert, required this.setze, required this.symbolAn, required this.symbolAus});
+
+  final String titel;
+  final String hinweis;
+  final bool wert;
+  final ValueChanged<bool> setze;
+  final IconData symbolAn;
+  final IconData symbolAus;
+
+  @override
+  Widget build(BuildContext context) {
+    void umschalten() => setze(!wert);
+    return Semantics(
+      toggled: wert,
+      label: titel,
+      hint: hinweis,
+      onTap: umschalten,
+      excludeSemantics: true,
+      // Eigene durchsichtige Fläche: der Druckschatten liegt auf dem Papier, nicht unter ihm.
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
           onTap: umschalten,
-          excludeSemantics: true,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              key: const ValueKey('moment-schalter'),
-              onTap: umschalten,
-              splashFactory: NoSplash.splashFactory,
-              highlightColor: MRoh.tinte.withValues(alpha: 0.06),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: MMass.s4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(l.abend_moment_schalter, style: MPapierSchrift.text),
-                          const SizedBox(height: 2),
-                          Text(l.abend_moment_hinweis, style: MPapierSchrift.leise),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: MMass.s12),
-                    MSchalter(wert: werte.einfluss, onChanged: werte.setzeEinfluss, symbolAn: Icons.auto_awesome_rounded, symbolAus: Icons.block_rounded),
-                  ],
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: MRoh.tinte.withValues(alpha: 0.06),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: MMass.s4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(titel, style: MPapierSchrift.text),
+                      const SizedBox(height: 2),
+                      Text(hinweis, style: MPapierSchrift.leise),
+                    ],
+                  ),
                 ),
-              ),
+                const SizedBox(width: MMass.s12),
+                MSchalter(wert: wert, onChanged: setze, symbolAn: symbolAn, symbolAus: symbolAus),
+              ],
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

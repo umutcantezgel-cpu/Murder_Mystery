@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
+import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -72,6 +73,7 @@ class ResuemeeBildschirm extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            ErstHinweis(Ersthinweis.resuemee, solo: sitzung.solo, rand: const EdgeInsets.fromLTRB(6, 8, 6, 20)),
             // „Gelesen, zudecken“ gehört unter den Bericht, nicht über ihn.
             ErzaehlerFeld(sitzung: sitzung, kennungen: kennungen, verborgen: kennungen.toSet(), zudecken: false),
             // Der Bericht ist Erzähltext: Ihn sieht nur, wer vorliest (Vorleser-Sitz, M3).

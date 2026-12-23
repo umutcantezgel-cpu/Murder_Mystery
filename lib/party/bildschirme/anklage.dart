@@ -4,11 +4,13 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
+import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show NachfrageTafel;
 import 'moment.dart' show EinflussDarstellung;
+import 'notizbuch.dart';
 
 L get _de => oberflaeche;
 
@@ -56,6 +58,7 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                ErstHinweis(Ersthinweis.anklage, solo: s.solo, rand: const EdgeInsets.only(top: 8, bottom: 20)),
                 ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
                 // „Dein Moment“ (Finale §3.5): Nachfragen nach Runde drei, vor der Anklage.
                 if (s.einflussLage case final lage?)
@@ -72,6 +75,12 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                   ),
                 const SizedBox(height: 8),
                 Text(hinweis, style: context.schrift.leise),
+                // Vor dem Festlegen noch einmal nachlesen, was gefunden und gesagt wurde.
+                if (angeklagt == null && s.detektivAmGeraet)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: MKnopf(text: s.ui('ui.karte.notizbuch'), art: MKnopfArt.leise, icon: Icons.menu_book_rounded, onPressed: () => zeigeNotizbuch(context, s)),
+                  ),
                 const SizedBox(height: 10),
                 MKorkbrett(
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),

@@ -177,7 +177,9 @@ class MetaStore extends ChangeNotifier {
   }
 
   /// Nur für Tests/Vorschau ohne Speicher.
-  factory MetaStore.memory() => MetaStore._(null).._read();
+  factory MetaStore.memory() => MetaStore._(null)
+    .._read()
+    .._hinweiseAn = false;
 
   String? _name;
   int _xp = 0;
@@ -204,6 +206,10 @@ class MetaStore extends ChangeNotifier {
 
   // Gästelisten je Akte (M5): wer welche Figur spielt, Personenzahl.
   final Map<String, GaesteListe> _gaeste = {};
+
+  // Hinweise für den ersten Abend (lib/party/ersthinweis.dart): an oder aus, und welche schon gelesen sind.
+  bool _hinweiseAn = true;
+  final Set<String> _hinweise = {};
 
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
@@ -263,6 +269,12 @@ class MetaStore extends ChangeNotifier {
   /// Gästeliste der Akte [akte] (leer, wenn es keine gibt).
   GaesteListe gaesteliste(String akte) => _gaeste[akte] ?? const GaesteListe();
 
+  /// Zeigt der nächste Abend Hinweise für Neulinge? Am Anfang ja, nach dem ersten gebuchten Abend nicht mehr.
+  bool get hinweiseAn => _hinweiseAn;
+
+  /// Ist der Hinweis [id] noch ungelesen?
+  bool hinweisOffen(String id) => _hinweiseAn && !_hinweise.contains(id);
+
   bool classUnlocked(String cls) => rank >= classUnlockRank(cls);
   bool hatUnlocked(String hat) => rank >= hatRank(hat);
   bool coatUnlocked(int coat) => rank >= coatRank(coat);
@@ -302,6 +314,22 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+
+  /// Schaltet die Hinweise für Neulinge; beim Einschalten kommen alle wieder.
+  void setzeHinweise(bool an) {
+    if (an == _hinweiseAn) return;
+    _hinweiseAn = an;
+    _hinweise.clear();
+    _schreibeHinweise();
+    notifyListeners();
+  }
+
+  /// Merkt sich einen gelesenen Hinweis. Still, weil auch ein verschwindender Zettel das meldet.
+  void hinweisGelesen(String id) {
+    if (_hinweise.add(id)) _schreibeHinweise();
+  }
+
+  void _schreibeHinweise() => _put('hinweise', jsonEncode({'an': _hinweiseAn, 'gelesen': _hinweise.toList()}));
 
   /// Legt die Gästeliste der Akte [akte] ab; eine leere Liste löscht sie.
   void setzeGaesteliste(String akte, GaesteListe liste) {
@@ -446,6 +474,9 @@ class MetaStore extends ChangeNotifier {
       freigeschaltet: List.unmodifiable(_freischaltungen(rangVorher, rank)),
     );
     _belohnungen[abendId] = b;
+    // Ein ganzer Abend ist geschafft: Ab jetzt nur noch auf Wunsch.
+    _hinweiseAn = false;
+    _schreibeHinweise();
     _write();
     _schreibeKarten();
     _schreibeAkten();
@@ -597,6 +628,7 @@ class MetaStore extends ChangeNotifier {
   void _read() {
     _leseKarten();
     _leseGaeste();
+    _leseHinweise();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -715,6 +747,18 @@ class MetaStore extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Meta: Gästelisten nicht lesbar ($e)');
+    }
+  }
+
+  void _leseHinweise() {
+    try {
+      final raw = _get('hinweise');
+      if (raw == null || raw.isEmpty) return;
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      _hinweiseAn = j['an'] != false;
+      _hinweise.addAll((j['gelesen'] as List? ?? const []).cast<String>());
+    } catch (e) {
+      debugPrint('Meta: Hinweise nicht lesbar ($e)');
     }
   }
 

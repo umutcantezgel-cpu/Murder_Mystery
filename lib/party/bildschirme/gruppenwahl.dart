@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
+import '../ersthinweis.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 
@@ -82,6 +83,7 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
             ),
             const SizedBox(height: 18),
           ],
+          ErstHinweis(Ersthinweis.wahl, solo: s.solo, rand: const EdgeInsets.only(top: 8, bottom: 20)),
           offen.isEmpty ? _alleGewaehlt() : _naechste(offen.first),
           const SizedBox(height: 24),
           _verzeichnis(schon, offen),

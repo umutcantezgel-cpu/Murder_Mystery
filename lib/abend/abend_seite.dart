@@ -11,6 +11,7 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart' show AbendUmstand;
 import '../party/bildschirme/detektiv_karte.dart';
+import '../party/ersthinweis.dart';
 import '../party/party_seite.dart';
 import '../party/sitzung.dart';
 import '../stil/stil.dart';
@@ -154,7 +155,9 @@ class _AbendSeiteState extends State<AbendSeite> {
           actions: {MPauseIntent: CallbackAction<MPauseIntent>(onInvoke: (_) => _halt())},
           child: Scaffold(
             backgroundColor: MFarben.von(context).grund,
-            body: switch (s) {
+            body: ErsthinweisBereich(
+              stand: context.read<MetaStore>(),
+              child: switch (s) {
               null => const PartyMeldung(fehler: false),
               GastgeberSitzung() => GastgeberAblauf(sitzung: s, onEnde: _zurBelohnung),
               _ => Column(
@@ -182,7 +185,8 @@ class _AbendSeiteState extends State<AbendSeite> {
                     ),
                   ],
                 ),
-            },
+              },
+            ),
           ),
         ),
       ),

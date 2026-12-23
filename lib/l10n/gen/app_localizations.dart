@@ -9018,6 +9018,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fertig'**
   String get schreibmaschine_fertig;
+
+  /// No description provided for @tipp_verstanden.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstanden'**
+  String get tipp_verstanden;
+
+  /// No description provided for @tipp_zuhoeren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst einmal zuhören'**
+  String get tipp_zuhoeren_titel;
+
+  /// No description provided for @tipp_zuhoeren.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.'**
+  String get tipp_zuhoeren;
+
+  /// No description provided for @tipp_fragen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du stellst die Fragen'**
+  String get tipp_fragen_titel;
+
+  /// No description provided for @tipp_fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Frage an, dann steht die Antwort darunter. Nicht alles davon stimmt. Später liest du jede Antwort im Notizbuch nach.'**
+  String get tipp_fragen;
+
+  /// No description provided for @tipp_gespraech_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt redet ihr'**
+  String get tipp_gespraech_titel;
+
+  /// No description provided for @tipp_gespraech.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Gespräche führt ihr selbst, am Tisch oder im Videochat. Wer mit wem spricht, steht weiter unten. Die Uhr ist nur eine Hilfe: Weiter geht es, wenn ihr so weit seid.'**
+  String get tipp_gespraech;
+
+  /// No description provided for @tipp_karte_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehrere Spuren, eine Wahl'**
+  String get tipp_karte_titel;
+
+  /// No description provided for @tipp_karte.
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Zu jeder Frage leuchten auf der Karte mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.} other{Zu jeder Frage leuchten auf der Karte mehrere Spuren. Ihr könnt nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn ihr etwas tut.}}'**
+  String tipp_karte(String solo);
+
+  /// No description provided for @tipp_wuerfel_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Angst vor Pech'**
+  String get tipp_wuerfel_titel;
+
+  /// No description provided for @tipp_wuerfel.
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versuchst du es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.} other{Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versucht ihr es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.}}'**
+  String tipp_wuerfel(String solo);
+
+  /// No description provided for @tipp_wahl_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Helfen oder nicht?'**
+  String get tipp_wahl_titel;
+
+  /// No description provided for @tipp_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Jede Person am Tisch wählt geheim, ob sie dir hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er dich vielleicht in die Irre.} other{Jede Person wählt geheim, ob sie bei der Suche hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er euch vielleicht in die Irre.}}'**
+  String tipp_wahl(String solo);
+
+  /// No description provided for @tipp_resuemee_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Runde ist geschafft'**
+  String get tipp_resuemee_titel;
+
+  /// No description provided for @tipp_resuemee.
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Hier steht, wer nach deinen Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.} other{Hier steht, wer nach euren Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.}}'**
+  String tipp_resuemee(String solo);
+
+  /// No description provided for @tipp_anklage_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Grund zur Eile'**
+  String get tipp_anklage_titel;
+
+  /// No description provided for @tipp_anklage.
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Eine dieser vier Personen war es. Schlag im Notizbuch nach, was du gefunden hast. Liegst du daneben, erfährst du am Ende trotzdem die ganze Wahrheit.} other{Eine dieser vier Personen war es. Schlagt im Notizbuch nach, was ihr gefunden habt. Liegt ihr daneben, erfahrt ihr am Ende trotzdem die ganze Wahrheit.}}'**
+  String tipp_anklage(String solo);
+
+  /// No description provided for @tipp_schalter_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum ersten Mal dabei?'**
+  String get tipp_schalter_titel;
+
+  /// No description provided for @tipp_schalter.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinweise für Neulinge'**
+  String get tipp_schalter;
+
+  /// No description provided for @tipp_schalter_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleine Zettel erklären, was zum ersten Mal vorkommt.'**
+  String get tipp_schalter_hinweis;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
