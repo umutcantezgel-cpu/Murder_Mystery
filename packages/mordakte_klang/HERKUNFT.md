@@ -15,7 +15,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Laute aus der Ferne | `musik/fern_*.ogg` | `…/musik/ferne.dart` |
 | Geräusche in vorgelesenen Szenen | `musik/szene_*.ogg` | `…/musik/szenen.dart` |
 | Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
-| Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
+| Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart`, für die große Geschichte `geschichte.dart` |
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 | Fall des Tages | `stimme/tagesfall/*.ogg`, `stimme/en/tagesfall/*.ogg` | Kurzfälle aus `content/tagesfall/faelle.json`, gesprochen mit `werkstatt/stimme.py`; wer wen spricht, steht unter `tagesfall` in `werkstatt/besetzung.json` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |

@@ -1,0 +1,146 @@
+import 'package:flutter/widgets.dart';
+
+import 'klang.dart';
+import 'regie.dart';
+
+/// Was in einem Kapitel der großen Geschichte gerade geschieht. Danach richtet
+/// sich die Musik ([kapitelKlang]).
+enum Kapitelszene {
+  /// Übersicht der Geschichte, Kapitelbild, Zwischenszene.
+  titel,
+
+  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Die beiden
+  /// Fassungen der Akte wechseln sich mit Pausen ab, damit eine Stunde lang ist
+  /// und nicht dieselben zwei Minuten.
+  erkunden,
+
+  /// Vorlesen, Schriftstücke ansehen, in Ruhe mit jemandem reden.
+  gespraech,
+
+  /// Befragung mit Nachhaken und Beweisen. `druck` blendet die zweite Spur ein.
+  verhoer,
+
+  /// Rätsel, Zeitleiste, Fakten kombinieren.
+  raetsel,
+
+  /// Büro der Detektei, Dienstbücher, Archiv.
+  archiv,
+
+  /// Das Nachtradio sendet.
+  nachtradio,
+
+  /// Die Gegenseite: Kontor, Schattenrisse, wer das Blatt hingelegt hat.
+  kontor,
+
+  /// Gegenüberstellung: Der Name fällt.
+  anklage,
+
+  /// Rückblende zur Tat.
+  tat,
+
+  /// Das ganze Blatt wird vorgelesen.
+  gestaendnis,
+}
+
+/// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
+/// [druck] (0..1) zählt nur im Verhör und beim Erkunden, dort steht er für den
+/// Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
+Klangbild kapitelKlang(String? akte, Kapitelszene s, {double druck = 0}) {
+  final eigen = akteKlang[akte];
+  final ort = eigen?.atmosphaere ?? 'atmo_buero';
+  Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort);
+  return switch (s) {
+    Kapitelszene.titel => fest('geschichte', 0.85),
+    Kapitelszene.erkunden => eigen == null
+        ? const Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: 'atmo_buero', pausen: true)
+        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, pausen: true, wechsel: '${akte}_ruhig'),
+    Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
+    Kapitelszene.verhoer => Klangbild(musik: 'verhoer', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort),
+    Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, pausen: true),
+    Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
+    Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),
+    Kapitelszene.kontor => fest('kontor', 0.75),
+    Kapitelszene.anklage => fest('anklage', 0.9),
+    Kapitelszene.tat => fest('finale', 0.8),
+    Kapitelszene.gestaendnis => fest('gestaendnis', 0.75),
+  };
+}
+
+/// Kurze Einsätze der Geschichte. Die Musik weicht zurück und kommt wieder.
+abstract final class Kapitelton {
+  /// Ein Kapitel schlägt auf.
+  static void kapitel() => Klang.instanz.stich('stich_kapitel');
+
+  /// Eine Spur kommt ins Notizbuch.
+  static void fund() => Klang.instanz.stich('stich_fund', laut: 0.7, weichen: 0.55);
+
+  /// Im Verhör platzt eine Lüge.
+  static void treffer() => Klang.instanz.stich('stich_treffer', laut: 0.9);
+
+  /// Ein Schattenriss liegt da.
+  static void riss() => Klang.instanz.stich('stich_riss');
+
+  /// Die andere Hälfte eines Blatts ist gefunden.
+  static void haelfte() => Klang.instanz.stich('stich_haelfte');
+
+  /// Das Nachtradio meldet sich. Vor der Folge zur [akte] (1 bis 8, in der
+  /// Reihenfolge der Geschichte) fehlt der Ton Nummer [akte], so wie in der
+  /// Sendung jedes Mal eine Sache fehlt. Ohne [akte] sind alle acht da.
+  static void nachtradio([int? akte]) => Klang.instanz.stich('stich_radio${akte ?? ''}', weichen: 0);
+}
+
+/// Wann die acht Töne des Nachtradios einsetzen, für Lämpchen, die mitleuchten.
+const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
+
+/// Lässt die Musik zur [szene] laufen, solange [child] zu sehen ist. Ändern
+/// sich Szene oder [druck], wandert die Musik mit. Liegt ein zweites Kapitelton-
+/// Feld darüber (etwa ein Rätsel im Kapitel), gibt es sie danach zurück.
+class KapitelMusik extends StatefulWidget {
+  const KapitelMusik({super.key, required this.akte, required this.szene, this.druck = 0, required this.child});
+
+  final String? akte;
+  final Kapitelszene szene;
+
+  /// Wie eng es wird, 0 bis 1.
+  final double druck;
+  final Widget child;
+
+  @override
+  State<KapitelMusik> createState() => _KapitelMusikState();
+}
+
+class _KapitelMusikState extends State<KapitelMusik> {
+  /// Alle offenen Felder, das oberste zuletzt.
+  static final List<_KapitelMusikState> _offen = [];
+
+  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, druck: widget.druck.clamp(0.0, 1.0)));
+
+  @override
+  void initState() {
+    super.initState();
+    _offen.add(this);
+    _stellen();
+  }
+
+  @override
+  void didUpdateWidget(KapitelMusik alt) {
+    super.didUpdateWidget(alt);
+    if (alt.akte == widget.akte && alt.szene == widget.szene && alt.druck == widget.druck) return;
+    if (identical(_offen.last, this)) _stellen();
+  }
+
+  @override
+  void dispose() {
+    final oben = identical(_offen.last, this);
+    _offen.remove(this);
+    if (_offen.isEmpty) {
+      Musikregie.instanz.verlassen(_offen);
+    } else if (oben) {
+      _offen.last._stellen();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
