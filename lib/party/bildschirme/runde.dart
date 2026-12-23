@@ -74,7 +74,7 @@ class _RundeBildschirmState extends State<RundeBildschirm> {
           children: [
             SitzungsUhr(sitzung: s),
             const SizedBox(height: 24),
-            ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
+            ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler, nebeneinander: true),
             const SizedBox(height: 28),
             // „Dein Moment“: reihum die Liste, online wer leitet den letzten Aufruf; am offenen
             // Erzählerpult die Zug-Tafel der Runde.

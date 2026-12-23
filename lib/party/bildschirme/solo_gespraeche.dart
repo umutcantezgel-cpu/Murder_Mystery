@@ -77,7 +77,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (_nummer == 0) ...[
-                  ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
+                  ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler, nebeneinander: true),
                   const SizedBox(height: 20),
                 ],
                 if (offen.isEmpty)
