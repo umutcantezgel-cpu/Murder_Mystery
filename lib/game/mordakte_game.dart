@@ -2767,7 +2767,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _schatten.clear();
     _atmende.clear();
     // Figur samt Fußschatten; mit [weit] auch Ring, ausgestreckte Arme und Wellen
-    Rect figur(Offset o, {bool weit = true}) => weit ? Rect.fromLTRB(o.dx - 36, o.dy - 80, o.dx + 36, o.dy + 14) : Rect.fromLTRB(o.dx - 21, o.dy - 79, o.dx + 21, o.dy + 8);
+    Rect figur(Offset o, {bool weit = true}) => weit ? Rect.fromLTRB(o.dx - 36, o.dy - 80, o.dx + 36, o.dy + 14) : Rect.fromLTRB(o.dx - 24, o.dy - 80, o.dx + 24, o.dy + 10);
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
