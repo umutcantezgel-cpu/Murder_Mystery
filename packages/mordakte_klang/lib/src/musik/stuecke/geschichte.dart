@@ -424,3 +424,71 @@ Partitur stichKapitel() {
   p.stimme('schere', klang: schere, pegel: -33, hall: 0.3, lage: 0.2, locker: 0).spiele('r:4 | r:3 A4:1 |', v: 0.7);
   return p;
 }
+
+/// Eine Entscheidung steht an: Der Akkord bleibt in der Luft hängen, die Uhr geht weiter.
+Partitur stichWahl() {
+  final p = _einsatz(60, 1, 3.6, 476);
+  p.stimme('klavier', klang: pedalklavier, pegel: -23, hall: 0.35, lage: -0.15).spiele('D2+A2+E3+Bb3:4 |', v: 0.5);
+  p.stimme('vibraphon', klang: vibraphon, pegel: -25, hall: 0.45, lage: 0.3, nach: (b) => b.tremolo(4.2, 0.45)).spiele('r:.75 C#5:1.25 E5:2 |', v: 0.42);
+  p.stimme('zitter', klang: zitterstreicher, pegel: -30, hall: 0.4, lage: -0.2).spiele('r:.5 G4+Bb4:3.5 |', v: 0.4);
+  p.stimme('uhr', klang: uhrtick, pegel: -33, hall: 0.25, lage: 0.2, locker: 0).muster('7.5.6.5.');
+  return p;
+}
+
+/// Daneben: Der Beleg passt nicht. Ein Schritt nach unten, dann nichts.
+Partitur stichDaneben() {
+  final p = _einsatz(92, 1, 1.8, 477);
+  p.stimme('klavier', klang: filzklavier, pegel: -21, hall: 0.2).spiele('D3+Ab3:.5 C#3+G3:1.5 r:2 |', v: 0.6);
+  p.stimme('bass', klang: kontrabass, pegel: -23, hall: 0.06).spiele('D2:.5 C#2:1.5 r:2 |', v: 0.7);
+  p.stimme('rand', klang: randschlag, pegel: -33, hall: 0.3, lage: 0.2).spiele('r:.5 A4:1 r:2.5 |', v: 0.6);
+  return p;
+}
+
+/// Das Verhör ist zu Ende, bevor es gewonnen ist: Der Stuhl steht wieder leer.
+Partitur stichAbbruch() {
+  final p = _einsatz(70, 1, 3.4, 478, raum: Raum.gewoelbe);
+  p.stimme('klavier', klang: barklavier, pegel: -21, hall: 0.3).spiele('D3+A3+F4:.5 Db3+Ab3+E4:.5 C3+G3+Eb4:3 |', v: 0.6);
+  p.stimme('bass', klang: bassStreicher, pegel: -24, hall: 0.25).spiele('D2:.5 Db2:.5 C2:3 |', v: 0.6);
+  p.stimme('pauke', klang: pauke, pegel: -26, hall: 0.3).spiele('r:1 C2:3 |', v: 0.7);
+  p.stimme('riegel', klang: gleisstoss, pegel: -32, hall: 0.5, lage: 0.2).spiele('r:2 A4:2 |', v: 0.6);
+  return p;
+}
+
+/// Der Bericht stimmt, die Akte geht zu: das ganze Motiv, und es kommt zu Hause an.
+Partitur stichBericht() {
+  final p = _einsatz(88, 2, 3.8, 479);
+  p.stimme('klavier', klang: pedalklavier, pegel: -21.5, hall: 0.3, lage: -0.1).spiele('D3+A3+D4:.5 F4:.5 C#5:1 A4:2 | D2+A2+F#3+C#4:4 |', v: 0.62);
+  p.stimme('streicher', klang: streicher, pegel: -24, hall: 0.4, lage: -0.15).spiele('r:2 G3+Bb3+E4:2 | F#3+A3+D4+F#4:4 |', v: 0.6);
+  p.stimme('celesta', klang: celesta, pegel: -24, hall: 0.45, lage: 0.3).spiele('r:4 | r:.5 F#5:.5 A5:.5 C#6:.5 D6:2 |', v: 0.5);
+  p.stimme('bass', klang: kontrabass, pegel: -23, hall: 0.08).spiele('D2:2 A1:2 | D2:4 |', v: 0.7);
+  p.stimme('pauke', klang: pauke, pegel: -26, hall: 0.3).spiele('r:3 A2:.5 A2:.5 | D2:4 |', v: 0.7);
+  return p;
+}
+
+/// Die Sterne am Ende eines Kapitels, einer nach dem anderen: Für jeden ein Ton
+/// des Motivs. Erst mit dem dritten geht es auf. [zahl] ist 0 bis 3.
+Partitur stichSterne(int zahl) {
+  final p = _einsatz(120, 2, 3.4, 480 + zahl);
+  // Die Sterne erscheinen nach rund 0,3, 0,6 und 0,95 Sekunden.
+  const toene = ['F5', 'A5', 'C#6'];
+  final einzeln = [for (var i = 0; i < 3; i++) i < zahl ? '${toene[i]}:${i == zahl - 1 ? 7.4 - 0.65 * i : 0.65}' : null].nonNulls;
+  final folge = 'r:.6 ${einzeln.join(' ')}';
+  if (zahl > 0) {
+    p.stimme('celesta', klang: celesta, pegel: -21.5, hall: 0.45, lage: 0.2, locker: 0).spiele('$folge |', v: 0.62);
+    p.stimme('vibraphon', klang: vibraphon, pegel: -25, hall: 0.4, lage: -0.2, locker: 0, nach: (b) => b.tremolo(5.2, 0.3)).spiele('$folge |', v: 0.5);
+  }
+  p.stimme('bass', klang: kontrabass, pegel: -24, hall: 0.08).spiele('D2:4 | r:4 |', v: 0.6);
+  p.stimme('klavier', klang: pedalklavier, pegel: -24.5, hall: 0.35, lage: -0.1).spiele(zahl == 3 ? 'r:2 D3+A3+E4+F#4:2 | r:4 |' : 'r:2 D3+A3+E4+F4:2 | r:4 |', v: 0.45);
+  if (zahl == 3) p.stimme('harfe', klang: harfe, pegel: -25, hall: 0.45, lage: 0.1).spiele('r:2 D4:.2 F#4:.2 A4:.2 C#5:.2 D5:.2 F#5:.2 A5:.8 | r:4 |', v: 0.5);
+  return p;
+}
+
+/// Zeit vergeht: Es wird Tag, oder es wird Nacht.
+Partitur stichZeit() {
+  final p = _einsatz(72, 2, 3.4, 485, raum: Raum.gewoelbe);
+  p.stimme('uhr', klang: uhrtick, pegel: -29, hall: 0.35, lage: 0.15, locker: 0).muster('7.5.6.5.|4.3.2...', takteJeMuster: 1, anzahl: 1);
+  p.stimme('glocke', klang: glockeRohr, pegel: -26, hall: 0.45, lage: 0.1).spiele('r:2 A3:2 | r:4 |', v: 0.55);
+  p.stimme('klavier', klang: pedalklavier, pegel: -24, hall: 0.35, lage: -0.2).spiele('D3:1 F3:1 C#4:2 | D2+A2+E3+A3:4 |', v: 0.5);
+  p.stimme('streicher', klang: gedaempfteStreicher, pegel: -28, hall: 0.45).spiele('r:4 | A3+D4+E4:4 |', v: 0.45);
+  return p;
+}

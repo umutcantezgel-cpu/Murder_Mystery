@@ -13,6 +13,7 @@ import 'klavier.dart';
 import 'nahaufnahme.dart';
 import 'reihe.dart';
 import 'scheibe.dart';
+import 'schritte.dart';
 import 'stempel.dart';
 import 'stimmprobe.dart';
 import 'tathergang.dart';
@@ -66,6 +67,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.funk => Funk(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.wand => Wand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.geraeusche => Geraeusche(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.schritte => Schritte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

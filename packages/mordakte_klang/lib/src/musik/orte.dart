@@ -223,8 +223,9 @@ Bus atmoBahnsteig() {
 
 /// Der Nachtexpress steht in der Schneewehe. Kein Schienenstoß mehr, nur Wind
 /// an den Scheiben, die Heizung klopft, und zwei Abteile weiter schnarcht
-/// jemand, dem das alles recht ist.
-Bus atmoSchneezug() {
+/// jemand, dem das alles recht ist. [dunkel] ist derselbe Zug ohne Strom: Die
+/// Rohre sind kalt, und niemand schläft.
+Bus atmoSchneezug({bool dunkel = false}) {
   final n = _n(43), z = KlangZufall(1429);
   final boe = RingKurve(z, n, 8), fein = RingKurve(z, n, 26);
   double zug(int i) => math.pow(boe.bei(i), 1.7).toDouble();
@@ -244,6 +245,7 @@ Bus atmoSchneezug() {
   final innen = Bus(n);
   // Dampfheizung: Das Rohr klopft, wird schneller, seufzt.
   for (final (ab, zahl, lage) in const [(5.6, 6, -0.6), (18.9, 4, -0.5), (33.7, 8, -0.65)]) {
+    if (dunkel) break;
     var t = ab;
     for (var k = 0; k < zahl; k++) {
       innen.mische(_schlag(0.5, [(412, 0.5, 0.28), (1034, 0.35, 0.2), (1890, 0.18, 0.12), (3020, 0.08, 0.08)]), _n(t), g: 0.07 * (0.5 + 0.5 * z.naechste()), lage: lage);
@@ -255,7 +257,7 @@ Bus atmoSchneezug() {
     innen.mische(_knarren(z, d, f), _n(ab), g: 0.07, lage: l);
   }
   // Schnarchen: ein Zug ein, ein Seufzer aus.
-  for (var t = 1.4; t < 38; t += 4.6 + 0.3 * z.naechste()) {
+  for (var t = 1.4; t < 38 && !dunkel; t += 4.6 + 0.3 * z.naechste()) {
     if (t > 21 && t < 27) continue;
     final p = Float64List(_n(2.9)), f = Filter.band(330, q: 1.6), g = Filter.band(760, q: 2), aus = Filter.band(620, q: 0.8);
     var ph = 0.0;
@@ -270,7 +272,7 @@ Bus atmoSchneezug() {
   innen.filtere([() => Filter.tief(3200)]);
   b.addiere(innen);
   b.addiere(Raum.zimmer().hall(innen), 0.5);
-  return _fertig(b, -30);
+  return _fertig(b, dunkel ? -34 : -30);
 }
 
 /// Regie und Tonkabine: Röhren brummen, Lüfter drehen, eine Bandspule eiert.
@@ -484,5 +486,332 @@ Bus atmoSonntag() {
   dorf.filtere([() => Filter.tief(1300)]);
   b.addiere(dorf, 0.4);
   b.addiere(Raum.saal().hall(dorf..addiere(voegel, 0.25)), 0.5);
+  return _fertig(b, -29);
+}
+
+/// Mitten im Sandsturm: Der Wind hat keine Richtung mehr. Sand schleift am
+/// Zelt, die Bahnen schlagen, am Tor schreien die Dosen, und das Laternenseil
+/// brummt wie eine Saite.
+Bus atmoSandsturm() {
+  final n = _n(44), z = KlangZufall(1459);
+  final boe = RingKurve(z, n, 15), lang = RingKurve(z, n, 5);
+  double zug(int i) => klemme(0.45 + 0.45 * boe.bei(i) + 0.35 * lang.bei(i) - 0.15, 0, 1.2);
+  final b = _bett(n, z, [() => Filter.tief(360), () => Filter.hoch(34)], gleich: 0.4, huelle: (i) => 0.8 * zug(i));
+  b.addiere(_bett(n, z, [() => Filter.band(760, q: 0.5)], gleich: 0.25, huelle: (i) => 0.36 * math.pow(zug(i), 2)));
+  // Trockener Sturm: Statt Regen zischt Sand, in Schleiern, die am Ohr vorbeiziehen.
+  for (final (hz, spaet, laut) in const [(4200.0, 0, 0.20), (6300.0, 14000, 0.14)]) {
+    b.addiere(_bett(n, z, [() => Filter.band(hz, q: 0.55)], gleich: 0.05, rosa: false, huelle: (i) => laut * math.pow(zug((i - spaet + n) % n), 2.6)));
+  }
+  final koerner = Bus(n);
+  _tropfen(koerner, z, jeSekunde: 340, fMin: 2300, fMax: 6400, staerke: 0.17, t60: 0.007, haerte: 2.8);
+  for (var i = 0; i < n; i++) {
+    final h = math.pow(zug((i - 7000 + n) % n), 2.2);
+    koerner.l[i] *= h;
+    koerner.r[i] *= h;
+  }
+  b.addiere(koerner);
+  for (final (f0, lage, spaet) in const [(290.0, -0.55, 0), (415.0, 0.5, 6000), (618.0, 0.05, 13000)]) {
+    final p = Float64List(n), f = Filter.band(f0, q: 9), rosa = RosaRauschen(z);
+    for (var i = 0; i < n; i++) {
+      final g = zug((i - spaet + n) % n);
+      if (i & 127 == 0) f.stimme(Filter.band(f0 * (0.78 + 0.5 * g), q: 9));
+      p[i] = f.schritt(rosa.schritt()) * math.pow(g, 2.4);
+    }
+    final naht = _n(0.4);
+    for (var i = 0; i < naht; i++) {
+      p[i] *= weich(i / naht);
+      p[n - 1 - i] *= weich(i / naht);
+    }
+    b.mische(Probe.mono(p), 0, g: 0.95, lage: lage);
+  }
+  final lager = Bus(n);
+  // Zeltbahnen: Sie schlagen in Schüben, die nächste ganz nah.
+  for (final (abstand, lage, nah) in const [(1.7, -0.45, 1.0), (2.6, 0.6, 0.6)]) {
+    for (var t = 0.4 + abstand * z.naechste(); t < 42.5; t += abstand * (0.6 + 0.8 * z.naechste())) {
+      final g = zug(_n(t)), schlaege = 2 + z.naechste() * 5 * g, hz = 8 + 5 * z.naechste();
+      for (var k = 0; k < schlaege; k++) {
+        final ab = _n(t + k / hz + 0.012 * z.naechste());
+        lager.mische(_wisch(z, 0.12, Filter.band(170 + 130 * z.naechste(), q: 0.7), ein: 0.003, tau: 0.026), ab, g: 0.62 * nah * g * math.pow(0.86, k), lage: lage);
+        lager.mische(_wisch(z, 0.05, Filter.band(1300, q: 0.6), ein: 0.001, tau: 0.008), ab, g: 0.17 * nah * g * math.pow(0.86, k), lage: lage);
+      }
+    }
+  }
+  // Die Dosen am Tor: ein ganzer Draht voll, wenn die Böe ihn packt.
+  for (final (ab, dauer) in const [(4.2, 2.2), (13.7, 3.1), (21.5, 1.6), (29.8, 2.8), (38.4, 2.0)]) {
+    for (var k = 0; k < dauer * 22; k++) {
+      final x = z.naechste(), f = 560 + 520 * z.naechste();
+      lager.mische(_schlag(0.18, [(f, 0.5, 0.08), (f * 2.32, 0.45, 0.06), (f * 3.9, 0.3, 0.04)]), _n(ab + dauer * x), g: 0.05 * math.sin(math.pi * x) * (0.3 + 0.7 * z.naechste()), lage: 0.75 - 0.3 * z.naechste());
+    }
+  }
+  b.addiere(lager);
+  // Das Seil: ein tiefer Ton, den der Wind anstreicht. Daran klappern Laternen.
+  final saite = Float64List(n), koerper = Filter.tief(520, q: 0.8);
+  for (var i = 0; i < n; i++) {
+    final s = i / musikRate, g = zug((i - 3000 + n) % n);
+    // Ganze Schwingungen je Runde: 58 und 87 Hertz schließen nahtlos an.
+    final x = math.sin(zweiPi * 58 * s) + 0.7 * math.sin(zweiPi * 116 * s + 0.4) + 0.5 * math.sin(zweiPi * 174 * s) + 0.32 * math.sin(zweiPi * 232 * s + 1) + 0.2 * math.sin(zweiPi * 348 * s);
+    saite[i] = koerper.schritt(x) * math.pow(g, 1.8) * 0.045;
+  }
+  b.mische(Probe.mono(saite), 0, lage: 0.15);
+  for (final t in _zeiten(z, 0.8, 42.8, 2.4)) {
+    b.mische(_schlag(0.35, const [(1980, 0.4, 0.12), (3240, 0.3, 0.09), (820, 0.3, 0.07)]), _n(t), g: 0.035 * zug(_n(t)), lage: -0.2 + 0.7 * z.naechste());
+  }
+  return _fertig(b, -26);
+}
+
+/// Besuchszimmer in Kairo: Ein Deckenventilator hinkt, vor dem Gitterfenster
+/// ruft ein Händler, Hufe ziehen einen Karren vorbei, eine Straßenbahn läutet,
+/// und auf dem Sims sitzen Tauben. Innen ist es kühl und still.
+Bus atmoKairo() {
+  final n = _n(44), z = KlangZufall(1471);
+  final leben = RingKurve(z, n, 7);
+  final b = _bett(n, z, [() => Filter.tief(240), () => Filter.hoch(50)], gleich: 0.4, huelle: (i) => 0.2);
+  final gasse = _bett(n, z, [() => Filter.band(620, q: 0.5), () => Filter.tief(1500)], gleich: 0.25, huelle: (i) => 0.15 * (0.4 + 0.8 * leben.bei(i)));
+  // Leute in der Gasse, keiner davon meint uns.
+  for (final (ab, dauer, f0, lage, g) in const [(0.6, 7.5, 118.0, -0.5, 0.10), (6.8, 6.0, 205.0, 0.4, 0.06), (15.0, 9.0, 131.0, 0.2, 0.09), (22.0, 7.0, 226.0, -0.4, 0.05), (30.5, 8.0, 109.0, 0.5, 0.10), (36.0, 5.5, 190.0, -0.1, 0.06)]) {
+    gasse.mische(_murmeln(z, dauer, f0), _n(ab), g: g, lage: lage);
+  }
+  // Der Händler: zwei Töne, der zweite so lang, wie der Atem reicht.
+  for (final (ab, um, lage) in const [(4.0, 1.0, -0.3), (18.6, 1.03, 0.1), (33.4, 0.98, 0.45)]) {
+    var t = ab;
+    final s = Schwinger(z.naechste()), f1 = Filter.band(640, q: 4), f2 = Filter.band(1180, q: 5);
+    for (final (midi, dauer) in const [(58, 0.28), (62, 0.24), (63, 0.95), (62, 0.3), (58, 0.7)]) {
+      final p = Float64List(_n(dauer)), f = frequenz(midi) * um;
+      for (var i = 0; i < p.length; i++) {
+        final u = i / musikRate, x = s.saege(f * (1 - 0.05 * math.exp(-u / 0.04) + 0.01 * math.sin(zweiPi * 5.6 * u) * weich(u / 0.3)));
+        p[i] = (f1.schritt(x) + 0.7 * f2.schritt(x)) * weich(u / 0.03) * weich((dauer - u) / 0.09);
+      }
+      gasse.mische(Probe.mono(p), _n(t), g: 0.17, lage: lage);
+      t += dauer;
+    }
+  }
+  // Ein Esel vor einem Karren: vier Hufe, zwei Räder, ein loses Brett.
+  for (var k = 0; k < 34; k++) {
+    final x = k / 33, nah = math.pow(math.sin(math.pi * x), 1.3).toDouble(), t = 9.2 + 0.27 * k + (k.isOdd ? 0.05 : 0) + 0.015 * z.naechste(), lage = 0.85 - 1.7 * x;
+    gasse.mische(_schlag(0.12, [(k.isEven ? 720 : 860, 0.6, 0.03), (1650, 0.4, 0.02), (240, 0.4, 0.04)]), _n(t), g: 0.17 * nah, lage: lage);
+    if (k % 3 == 1) gasse.mische(_schlag(0.2, const [(180, 0.6, 0.07), (410, 0.4, 0.05), (980, 0.2, 0.03)]), _n(t + 0.1), g: 0.10 * nah, lage: lage);
+  }
+  // Die Straßenbahn, zwei Ecken weiter.
+  for (final ab in const [25.6, 26.15, 27.1]) {
+    gasse.mische(_schlag(1.4, const [(1180, 0.6, 1.0), (2790, 0.4, 0.6), (4900, 0.15, 0.3)]), _n(ab), g: 0.055, lage: 0.6);
+  }
+  // Was durchs Fenster kommt, kommt durch dicke Mauern.
+  gasse.filtere([() => Filter.tief(1900)]);
+  b.addiere(gasse, 0.75);
+  final innen = Bus(n);
+  // Der Ventilator: ein Flügel hängt tiefer als die anderen. 33 Runden je Schleife.
+  for (var k = 0; k < 132; k++) {
+    final t = k * 44 / 132, schwer = k % 4 == 0;
+    innen.mische(_wisch(z, 0.32, Filter.band(schwer ? 300 : 380, q: 0.7), ein: 0.13, tau: 0.06), _n(t), g: schwer ? 0.10 : 0.06, lage: 0.1);
+    if (schwer) innen.mische(_schlag(0.06, const [(1420, 0.4, 0.018), (520, 0.4, 0.025)]), _n(t + 0.16), g: 0.030, lage: 0.1);
+  }
+  // Tauben auf dem Sims.
+  for (final (ab, mal) in const [(2.3, 3), (13.2, 2), (21.0, 4), (39.6, 2)]) {
+    for (var k = 0; k < mal; k++) {
+      for (final (dt, dauer, f) in const [(0.0, 0.16, 470.0), (0.2, 0.42, 520.0), (0.66, 0.24, 455.0)]) {
+        innen.mische(_pfiff(dauer, f * 0.94, f, triller: 24, hub: 0.03), _n(ab + 1.05 * k + dt), g: 0.05, lage: -0.65);
+      }
+    }
+  }
+  // Der Wärter blättert um und räuspert sich mit dem Stuhl.
+  for (final ab in const [7.7, 19.9, 31.0, 41.2]) {
+    innen.mische(_wisch(z, 0.4, Filter.band(3600, q: 0.6), ein: 0.10, tau: 0.07), _n(ab), g: 0.05, lage: 0.7);
+  }
+  innen.mische(_knarren(z, 0.7, 340), _n(16.4), g: 0.10, lage: 0.7);
+  for (var k = 0; k < 6; k++) {
+    innen.mische(_schlag(0.3, [(3200 + 3000 * z.naechste(), 0.4, 0.12), (5100 + 2000 * z.naechste(), 0.2, 0.08)]), _n(35.6 + 0.07 * k + 0.05 * z.naechste()), g: 0.022, lage: 0.7);
+  }
+  b.addiere(innen, 0.7);
+  b.addiere(Raum.saal().hall(innen..addiere(gasse, 0.25))..filtere([() => Filter.tief(3400)]), 0.5);
+  return _fertig(b, -29);
+}
+
+/// Sommerfest in der Kleingartenanlage: Leute an langen Tischen, Grillen in
+/// der Hecke, ein Akkordeon zwei Parzellen weiter. Auf dem Rost zischt es,
+/// Flaschen stoßen an, und ein Kronkorken springt.
+Bus atmoGartenfest() {
+  final n = _n(44), z = KlangZufall(1483);
+  final laune = RingKurve(z, n, 9);
+  final b = _bett(n, z, [() => Filter.tief(1000), () => Filter.hoch(140)], gleich: 0.25, huelle: (i) => 0.06);
+  final leute = Bus(n);
+  // Zwölf Stimmen, mal hier, mal da; wer weiter weg sitzt, klingt dumpfer.
+  for (var k = 0; k < 17; k++) {
+    final ab = 40 * z.naechste(), dauer = 2.4 + 4.5 * z.naechste(), frau = k.isOdd;
+    if (ab + dauer > 43.5) continue;
+    leute.mische(_murmeln(z, dauer, (frau ? 195 : 112) * (0.92 + 0.2 * z.naechste())), _n(ab), g: (0.05 + 0.06 * z.naechste()) * (0.6 + 0.5 * laune.bei(_n(ab))), lage: -0.8 + 1.6 * z.naechste());
+  }
+  // Gelächter: drei, vier Stimmen, jede mit ihrem eigenen Hahaha.
+  for (final (ab, zahl, lage) in const [(10.4, 4, -0.45), (24.8, 3, 0.5), (36.2, 5, 0.1)]) {
+    for (var wer = 0; wer < zahl; wer++) {
+      final f0 = (wer.isOdd ? 270.0 : 160.0) * (0.9 + 0.25 * z.naechste()), silben = 4 + (z.naechste() * 5).floor(), schritt = 0.17 + 0.03 * z.naechste();
+      final s = Schwinger(z.naechste()), f1 = Filter.band(760, q: 4), f2 = Filter.band(1350, q: 5), t0 = ab + 0.7 * z.naechste();
+      for (var k = 0; k < silben; k++) {
+        final p = Float64List(_n(0.12)), f = f0 * (1.12 - 0.035 * k);
+        for (var i = 0; i < p.length; i++) {
+          final u = i / p.length, x = s.saege(f * (1 - 0.12 * u)) + 0.5 * z.rauschen();
+          p[i] = (f1.schritt(x) + 0.6 * f2.schritt(x)) * math.pow(math.sin(math.pi * math.pow(u, 0.7)), 1.5);
+        }
+        leute.mische(Probe.mono(p), _n(t0 + k * schritt), g: 0.13 * math.pow(0.9, k), lage: lage + 0.3 * z.rauschen());
+      }
+    }
+  }
+  leute.filtere([() => Filter.tief(2600)]);
+  b.addiere(leute, 0.8);
+  // Grillen in der Hecke.
+  for (final (f, takt, lage, g) in const [(4350.0, 0.66, -0.75, 0.016), (4680.0, 0.80, 0.7, 0.012), (4120.0, 0.59, 0.3, 0.007)]) {
+    final mal = (44 / takt).round(), mut = RingKurve(z, n, 10);
+    for (var k = 0; k < mal; k++) {
+      final ab = k * n ~/ mal, m = mut.bei(ab);
+      if (m < 0.25) continue;
+      final p = Float64List(_n(0.15));
+      for (var i = 0; i < p.length; i++) {
+        final s = i / musikRate, h = math.sin(math.pi * klemme((s % 0.05) / 0.034, 0, 1));
+        p[i] = h * h * math.sin(zweiPi * f * s);
+      }
+      b.mische(Probe.mono(p), ab, g: g * (m - 0.15), lage: lage);
+    }
+  }
+  final tisch = Bus(n);
+  // Der Rost: Fett tropft in die Glut.
+  for (final (ab, dauer) in const [(3.1, 1.6), (12.9, 2.2), (19.7, 1.2), (28.4, 2.6), (39.0, 1.5)]) {
+    tisch.mische(_wisch(z, dauer, Filter.band(4700, q: 0.5), ein: 0.04, tau: dauer * 0.3), _n(ab), g: 0.07, lage: 0.6);
+    for (var k = 0; k < 14; k++) {
+      tisch.mische(_schlag(0.03, [(2200 + 3000 * z.naechste(), 0.5, 0.006)]), _n(ab + dauer * 0.7 * z.naechste()), g: 0.05 * z.naechste(), lage: 0.6);
+    }
+  }
+  // Anstoßen, Geschirr, ein Kronkorken.
+  for (final (ab, zahl) in const [(6.6, 5), (17.2, 3), (33.5, 6)]) {
+    for (var k = 0; k < zahl; k++) {
+      final f = 1650 + 900 * z.naechste();
+      tisch.mische(_schlag(0.6, [(f, 0.5, 0.28), (f * 2.63, 0.3, 0.16), (f * 4.4, 0.12, 0.08)]), _n(ab + 0.55 * z.naechste()), g: 0.035 * (0.5 + 0.5 * z.naechste()), lage: -0.4 + 0.5 * z.naechste());
+    }
+  }
+  for (final t in _zeiten(z, 1, 43, 2.9)) {
+    final f = 2100 + 1500 * z.naechste();
+    tisch.mische(_schlag(0.2, [(f, 0.4, 0.05), (f * 1.7, 0.3, 0.03), (640, 0.2, 0.03)]), _n(t), g: 0.035 * (0.4 + 0.6 * z.naechste()), lage: -0.7 + 1.2 * z.naechste());
+  }
+  for (final ab in const [15.3, 30.9]) {
+    tisch.mische(_wisch(z, 0.18, Filter.band(2600, q: 0.7), ein: 0.002, tau: 0.03), _n(ab), g: 0.20, lage: 0.25);
+    for (final (dt, a) in const [(0.42, 1.0), (0.58, 0.5), (0.66, 0.3)]) {
+      tisch.mische(_schlag(0.12, const [(3900, 0.5, 0.04), (6100, 0.3, 0.03)]), _n(ab + dt), g: 0.03 * a, lage: 0.35);
+    }
+  }
+  b.addiere(tisch);
+  // Zwei Parzellen weiter spielt einer Akkordeon, immer denselben Walzer.
+  final fern = Bus(n);
+  const s = 0.42;
+  const weise = [(0, 2, 69), (2, 1, 71), (3, 2, 72), (5, 1, 71), (6, 2, 69), (8, 1, 65), (9, 3, 67), (12, 2, 65), (14, 1, 67), (15, 2, 69), (17, 1, 65), (18, 2, 64), (20, 1, 62), (21, 3, 60)];
+  for (final ab in const [2.0, 21.6]) {
+    for (final (schlag, dauer, midi) in weise) {
+      fern.mische(akkordeon(frequenz(midi), dauer * s * 0.94, 0.6, z), _n(ab + schlag * s), g: 0.10, lage: -0.6);
+    }
+    for (var takt = 0; takt < 8; takt++) {
+      final griff = const [[53, 57, 60], [53, 57, 60], [53, 57, 60], [48, 52, 58], [53, 57, 60], [53, 57, 60], [48, 52, 58], [53, 57, 60]][takt];
+      for (final schlag in const [1, 2]) {
+        for (final m in griff) {
+          fern.mische(akkordeon(frequenz(m), s * 0.4, 0.4, z), _n(ab + (3 * takt + schlag) * s), g: 0.04, lage: -0.6);
+        }
+      }
+    }
+  }
+  fern.filtere([() => Filter.tief(1300), () => Filter.hoch(180)]);
+  b.addiere(fern, 0.5);
+  b.addiere(Raum.saal().hall(fern..addiere(leute, 0.3)), 0.5);
+  return _fertig(b, -28);
+}
+
+/// Grillen im nassen Gras: jede in ihrer Tonhöhe, ihrem Takt und ihrer Laune.
+void _grillen(Bus b, KlangZufall z, double dauer, List<(double, double, double, double)> tiere) {
+  for (final (f, takt, lage, g) in tiere) {
+    final mal = (dauer / takt).round(), mut = RingKurve(z, b.n, 7);
+    for (var k = 0; k < mal; k++) {
+      final ab = k * b.n ~/ mal, m = mut.bei(ab);
+      if (m < 0.25) continue;
+      final p = Float64List(_n(0.15));
+      for (var i = 0; i < p.length; i++) {
+        final s = i / musikRate, h = math.sin(math.pi * klemme((s % 0.05) / 0.034, 0, 1));
+        p[i] = h * h * math.sin(zweiPi * f * s);
+      }
+      b.mische(Probe.mono(p), ab, g: g * m, lage: lage);
+    }
+  }
+}
+
+/// Tropfen, die nach dem Regen von den Blättern fallen, in Pfützen und auf Holz.
+void _nachtropfen(Bus b, KlangZufall z, double dauer, double abstand, double g) {
+  for (final t in _zeiten(z, 0.2, dauer - 0.4, abstand, streuung: 0.8)) {
+    b.mische(_pfuetze(z), _n(t), g: g * (0.35 + 0.65 * z.naechste()), lage: 0.8 * z.rauschen());
+  }
+}
+
+/// Kleingarten nach dem Gewitter: Es tropft aus den Bäumen, die Grillen fangen
+/// vorsichtig wieder an, und hinter der Hecke läuft eine Pumpe, von der
+/// niemand etwas weiß. Einmal fährt oben ein Zug vorbei.
+Bus atmoGartennacht() {
+  const dauer = 43.0;
+  final n = _n(dauer), z = KlangZufall(1481), hauch = RingKurve(z, n, 7);
+  final b = _bett(n, z, [() => Filter.tief(700), () => Filter.hoch(120)], gleich: 0.25, huelle: (i) => 0.10 * (0.35 + 0.8 * hauch.bei(i)));
+  final nass = Bus(n);
+  _nachtropfen(nass, z, dauer, 0.62, 0.10);
+  b.addiere(nass);
+  b.addiere(Raum.saal().hall(nass), 0.25);
+  _grillen(b, z, dauer, const [(4280.0, 0.66, -0.75, 0.022), (4650.0, 0.81, 0.6, 0.017), (4020.0, 0.94, 0.15, 0.010)]);
+  // Die Pumpe: Rindenmulch brummt nicht. Dieser schon.
+  final pumpe = Float64List(n), kasten = Filter.band(196, q: 2), an = RingKurve(z, n, 4);
+  final f = (49 * dauer).round() / dauer;
+  for (var i = 0; i < n; i++) {
+    final w = zweiPi * f * i / musikRate;
+    pumpe[i] = (0.6 + 0.4 * an.bei(i)) * (0.5 * math.sin(2 * w) + 0.3 * math.sin(4 * w) + 0.15 * math.sin(6 * w) + 0.5 * kasten.schritt(z.rauschen()));
+  }
+  b.mische(Probe.mono(pumpe), 0, g: 0.010, lage: 0.5);
+  // Ein Güterzug auf dem Damm, weit hinter der Unterführung.
+  final zug = Probe.neu(13.0), tief = Filter.tief(240), r = RosaRauschen(z);
+  for (var i = 0; i < zug.l.length; i++) {
+    final s = i / musikRate, u = s / 13.0, stoss = 0.6 + 0.4 * math.pow(math.sin(math.pi * ((s / 0.74) % 1)), 6);
+    final x = tief.schritt(r.schritt()) * math.pow(math.sin(math.pi * u), 1.6) * stoss, lage = -0.7 + 1.3 * u;
+    zug.l[i] = x * math.sqrt(0.5 - 0.48 * lage);
+    zug.r[i] = x * math.sqrt(0.5 + 0.48 * lage);
+  }
+  b.mische(zug, _n(24.5), g: 0.13);
+  // Etwas mit kleinen Händen untersucht einen Teller.
+  for (final (t, a) in const [(17.2, 1.0), (17.42, 0.5), (18.3, 0.7), (18.36, 0.4)]) {
+    b.mische(_schlag(0.2, const [(1420, 1, 0.09), (2830, 0.7, 0.07)]), _n(t), g: 0.020 * a, lage: -0.45);
+  }
+  return _fertig(b, -29);
+}
+
+/// Fünf Uhr früh nach dem Gewitter: eine Amsel auf dem Vereinsheim, eine zweite
+/// hinter dem Damm. Noch zirpt eine Grille, und es tropft kaum mehr.
+Bus atmoGartenfrueh() {
+  const dauer = 45.0;
+  final n = _n(dauer), z = KlangZufall(1487), hauch = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(900), () => Filter.hoch(150)], gleich: 0.25, huelle: (i) => 0.08 * (0.35 + 0.8 * hauch.bei(i)));
+  _nachtropfen(b, z, dauer, 1.7, 0.06);
+  _grillen(b, z, dauer, const [(4280.0, 0.78, -0.75, 0.010)]);
+  // Amseln flöten tief und rund, ziehen die Töne und kratzen am Ende.
+  final voegel = Bus(n);
+  void amsel(double ab, double g, double lage, double hoehe) {
+    var t = ab;
+    final toene = 3 + (3 * z.naechste()).floor();
+    for (var k = 0; k < toene; k++) {
+      final f = hoehe * const [1.0, 1.125, 1.25, 1.5, 0.84][(5 * z.naechste()).floor()], lang = 0.16 + 0.2 * z.naechste();
+      voegel.mische(_pfiff(lang, f * (0.94 + 0.1 * z.naechste()), f * (0.95 + 0.12 * z.naechste()), triller: 7, hub: 0.012, a: 0.7 + 0.3 * z.naechste()), _n(t), g: g, lage: lage);
+      t += lang + 0.02 + 0.05 * z.naechste();
+    }
+    for (var k = 0; k < 5; k++) {
+      final f = hoehe * (2.1 + 0.9 * z.naechste());
+      voegel.mische(_pfiff(0.03 + 0.02 * z.naechste(), f * 1.15, f * 0.85, a: 0.4), _n(t), g: g, lage: lage);
+      t += 0.045;
+    }
+  }
+
+  for (final ab in const [1.2, 6.9, 12.1, 18.8, 23.9, 30.2, 35.1, 40.8]) {
+    amsel(ab + 0.6 * z.naechste(), 0.060, -0.35, 1950);
+  }
+  for (final ab in const [4.0, 9.6, 15.6, 21.4, 27.3, 33.0, 38.3]) {
+    amsel(ab + 0.6 * z.naechste(), 0.022, 0.7, 2150);
+  }
+  b.addiere(voegel);
+  b.addiere(Raum.saal().hall(voegel), 0.30);
   return _fertig(b, -29);
 }

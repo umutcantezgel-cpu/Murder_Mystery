@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'klang.dart';
+import 'quellen.dart';
 import 'regie.dart';
 
 /// Was in einem Kapitel der großen Geschichte gerade geschieht. Danach richtet
@@ -49,7 +50,21 @@ enum Kapitelszene {
   /// Jemand spricht auf Sendung und darf nicht abbrechen. Der Walzer des
   /// Kontors, zum ersten Mal ohne Schnitte. `druck` wie im Verhör.
   ohneSchnitt,
+
+  /// Bei Nacht in einem fremden Haus. `druck` steht für die Wachen: 0 ahnungslos,
+  /// 0,4 misstrauisch, 1 hinter einem her.
+  schleichen,
 }
+
+/// Welche Schleichmusik zu welchem Haus: alte Mauern mit Cembalo, der Sand mit
+/// Oud, Neon und Sendehaus mit Synthbass. Auf dem Handy klingt überall die erste.
+String _schleichen(String? akte) => switch (akte) {
+  _ when _handy => 'schleichen',
+  'schlosskeller' || 'gewoelbe' || 'ravensmoor' => 'schleichen_haus',
+  'siegel' => 'schleichen_sand',
+  'blue_palm' || 'sendeschluss' => 'schleichen_neon',
+  _ => 'schleichen',
+};
 
 /// Welches Verhör zu welcher Akte klingt: alte Häuser, Bars und Züge, Freunde
 /// und Nachbarn, die Ausgrabung. Ohne Akte das Verhör der großen Geschichte.
@@ -62,10 +77,14 @@ String _verhoer(String? akte) => switch (akte) {
 };
 
 /// Verhöre mit eigener Musik, auf Handys mit der ihrer Akte: Marcy Ellison steht
-/// im Treppenhaus, und ihre Sendung steht mit da.
-const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe'};
+/// im Treppenhaus, und ihre Sendung steht mit da. Herr Nachtweih kann nicht
+/// lügen, und vierzig Uhren hören zu.
+const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe', 'geschichte_05': 'verhoer_museum'};
 
-/// Handys haben die vierten Stücke und [kapitelVerhoer] nicht dabei (`musikNurGross`).
+/// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
+const Map<String, String> ortMusik = {'museum': 'museum'};
+
+/// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 /// Kapitel, in denen es anders klingt als sonst in ihrer Akte: Zuerst wird
@@ -84,9 +103,90 @@ const Map<String, String> kapitelOrt = {
   'ravensmoor_07': 'atmo_moor',
   'ravensmoor_08': 'atmo_moor',
   'ravensmoor_09': 'atmo_gefaengnis',
+  // Der Brief wird im Besuchszimmer gelesen, draußen ruft ein Händler.
+  'siegel_09': 'atmo_kairo',
+  // Noch leben alle, und jemand spielt Akkordeon.
+  'abendfrieden_01': 'atmo_gartenfest',
+  // Das Gewitter ist vorbei, es tropft noch, und hinter der Hecke brummt der Rindenmulch.
+  'abendfrieden_04': 'atmo_gartennacht',
+  'abendfrieden_05': 'atmo_gartennacht',
+  'abendfrieden_06': 'atmo_gartennacht',
   // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
   'nachtexpress_01': 'atmo_zug',
 };
+
+/// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
+/// klingt der Ort so. Das letzte erreichte gilt, `null` heißt wieder wie sonst.
+const Map<String, List<(String, String?)>> kapitelWende = {
+  'siegel_06': [('ereignis:e_wind', 'atmo_sandsturm'), ('ereignis:e_ruhe', null)],
+  // Fünf Uhr, der Himmel ist rosa.
+  'abendfrieden_06': [('ereignis:e_bahnen', 'atmo_gartenfrueh')],
+  // Der Zug fährt in die Wehe.
+  'nachtexpress_01': [('ereignis:e_schnee', 'atmo_schneezug')],
+  // Zehn Minuten Dunkelheit, zum zweiten Mal.
+  'nachtexpress_06': [('ereignis:e_ruck', 'atmo_zugdunkel'), ('ereignis:e_licht', null)],
+};
+
+/// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
+/// redet. Im dunklen Zug ist wichtig, was man wirklich hört.
+const Set<String> ohneMusik = {'atmo_zugdunkel'};
+
+/// Der Ort nach der letzten Wende, die [weiss] kennt.
+String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
+  if (weiss == null) return null;
+  String? ort;
+  for (final (merkmal, klang) in kapitelWende[kapitel] ?? const <(String, String?)>[]) {
+    if (weiss(merkmal)) ort = klang;
+  }
+  return ort;
+}
+
+/// Geräte auf der Karte, die in einem Kapitel anders laufen als am Spieleabend:
+/// Merkmal (`null` gilt von Anfang an, `a+b` erst mit beiden) und was dann aus
+/// Gestalt oder Raum klingt, siehe [Klangquellen.geraete]. Spätere Einträge gehen vor.
+const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
+  'siegel_01': [
+    ('ereignis:e_sturm', {'grammophon': 'quelle_grammophon', 'generatorzelt': 'quelle_kurbel'}),
+  ],
+  // Sand in der Leitung: Bis Yusuf ihn repariert hat, steht der Motor.
+  'siegel_02': [(null, {'generatorzelt': null})],
+  // Wer nachts davor horcht, hört den Eisschrank statt des Motors.
+  'siegel_03': [(null, {'generatorzelt': 'quelle_kuehlung'})],
+  'siegel_04': [(null, {'generatorzelt': null})],
+  'siegel_05': [(null, {'generatorzelt': null})],
+  // Der Sturm wird nachgestellt, mit Kurbel und Platte.
+  'siegel_06': [
+    ('ereignis:e_sturm2', {'grammophon': 'quelle_grammophon'}),
+    ('ereignis:e_wind', {'generatorzelt': 'quelle_kurbel'}),
+    ('ereignis:e_ruhe', {'grammophon': null, 'generatorzelt': 'quelle_generator'}),
+    ('ereignis:e_guten_morgen', {'grammophon': 'quelle_grammophon'}),
+  ],
+  'siegel_07': [(null, {'generatorzelt': null})],
+  'siegel_08': [(null, {'generatorzelt': null})],
+  // Ruby spielt den ganzen Abend, bis Lindqvist sie sprechen will.
+  'nachtexpress_01': [
+    ('ereignis:e_hut', {'salon': 'quelle_klavier'}),
+    ('ne_einschreiben+ne_uhr+ne_schritte', {'salon': null}),
+  ],
+  // Seit der Nacht spielt sie nur noch tief und langsam. Am Abend sitzen alle beim Essen.
+  'nachtexpress_03': [
+    (null, {'salon': 'quelle_klaviertief'}),
+    ('ereignis:e_abend', {'salon': null}),
+  ],
+  // Es tickt aus einem Postsack, durch den ganzen Wagen.
+  'nachtexpress_04': [(null, {'post': 'quelle_taschenuhren'})],
+  // So laut war es in der Tatnacht nicht. Da war es still.
+  'nachtexpress_06': [
+    ('ereignis:e_ruck', {'salon': 'quelle_klavierdunkel'}),
+    ('ereignis:e_licht', {'salon': null}),
+  ],
+};
+
+/// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.
+Map<String, String?> geraeteStand(String? kapitel, bool Function(String merkmal)? weiss) => {
+      for (final (merkmal, geraete) in kapitelGeraete[kapitel] ?? const <(String?, Map<String, String?>)>[])
+        if (merkmal == null || weiss != null && merkmal.split('+').every(weiss)) ...geraete,
+    };
 
 /// Akten, deren Kapitel meistens anders klingen als ihr Abend.
 const Map<String, String> kapitelGrund = {'nachtexpress': 'atmo_schneezug'};
@@ -97,27 +197,35 @@ const Map<String, String> tagOrt = {'siegel': 'atmo_grabung', 'blue_palm': 'atmo
 
 /// Orte mit eigener Karte, die zu keiner Akte allein gehören
 /// (`content/ermittlung/orte`), und wie es dort klingt.
-const Map<String, String> schauplatz = {'gefaengnis': 'atmo_gefaengnis'};
+const Map<String, String> schauplatz = {
+  'gefaengnis': 'atmo_gefaengnis',
+  'gefaengnis_heute': 'atmo_gefaengnis',
+  'gefaengnis_kairo': 'atmo_kairo',
+  'garten_winter': 'atmo_schnee',
+  'museum': 'atmo_museum',
+};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
 /// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt], und
-/// [tag] die Tageszeit, siehe [tagOrt].
+/// [tag] die Tageszeit, siehe [tagOrt]. [wende] geht allem vor, siehe [kapitelWende].
 ///
 /// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
 /// Musik bei der Akte, zu der es gehört.
-Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false}) {
+Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende}) {
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
-  final genau = kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
+  final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
+  final hier = _handy ? null : ortMusik[akte];
   if (!akteKlang.containsKey(akte) && akteKlang.containsKey(reihe)) akte = reihe;
   final eigen = akteKlang[akte];
   final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
   Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort, ortGilt: gilt && atmosphaere == null);
   return switch (s) {
+    Kapitelszene.erkunden || Kapitelszene.gespraech when ohneMusik.contains(ort) => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
-        ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['detektei_abend', 'detektei_spur'])
+        ? Klangbild(musik: hier ?? 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['detektei_abend', hier ?? 'detektei_spur', if (hier != null) 'detektei_spur'])
         : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
@@ -129,6 +237,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
     Kapitelszene.tat => fest('finale', 0.8),
     Kapitelszene.gestaendnis => fest('gestaendnis', 0.75),
     Kapitelszene.live => Klangbild(musik: 'live', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
+    Kapitelszene.schleichen => Klangbild(musik: _schleichen(akte), zweispurig: true, pegel: 0.65, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.ohneSchnitt => Klangbild(musik: 'ohne_schnitt', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
   };
 }
@@ -136,13 +245,45 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
 /// Kurze Einsätze der Geschichte. Die Musik weicht zurück und kommt wieder.
 abstract final class Kapitelton {
   /// Ein Kapitel schlägt auf.
-  static void kapitel() => Klang.instanz.stich('stich_kapitel');
+  static void kapitel() {
+    _gefragt = null;
+    Klang.instanz.stich('stich_kapitel');
+  }
 
   /// Eine Spur kommt ins Notizbuch.
   static void fund() => Klang.instanz.stich('stich_fund', laut: 0.7, weichen: 0.55);
 
   /// Im Verhör platzt eine Lüge.
   static void treffer() => Klang.instanz.stich('stich_treffer', laut: 0.9);
+
+  /// Der Beleg passt nicht, oder der Bericht stimmt noch nicht.
+  static void daneben() => Klang.instanz.stich('stich_daneben', laut: 0.8, weichen: 0.35);
+
+  /// Die Geduld ist aufgebraucht, das Verhör bricht ab.
+  static void abbruch() => Klang.instanz.stich('stich_abbruch', laut: 0.9);
+
+  /// Eine Entscheidung steht an. Klingt je [frage] nur einmal, auch wenn das
+  /// Fenster noch einmal aufgeht.
+  static void wahl(String frage) {
+    if (_gefragt == frage) return;
+    _gefragt = frage;
+    Klang.instanz.stich('stich_wahl', laut: 0.85, weichen: 0.3);
+  }
+
+  static String? _gefragt;
+
+  /// Es wird Tag, oder es wird Nacht.
+  static void zeit() => Klang.instanz.stich('stich_zeit', laut: 0.85);
+
+  /// Der Bericht stimmt.
+  static void bericht() => Klang.instanz.stich('stich_bericht');
+
+  /// Die Sterne am Ende, 0 bis 3, im Takt des Bildes.
+  static void sterne(int zahl) => Klang.instanz.stich('stich_sterne${zahl.clamp(0, 3)}');
+
+  /// Womit sich [person] verrät, wenn ein Satz nicht stimmt. Jede Figur hat
+  /// ihr eigenes Geräusch und behält es: Wer hinhört, kennt es bald.
+  static void regung(String person) => Klang.instanz.spiele(regungVon(person), streuung: 0.02);
 
   /// Ein Schattenriss liegt da.
   static void riss() => Klang.instanz.stich('stich_riss');
@@ -156,6 +297,38 @@ abstract final class Kapitelton {
   static void nachtradio([int? akte]) => Klang.instanz.stich('stich_radio${akte ?? ''}', weichen: 0);
 }
 
+/// Regungen, die zur Figur passen. Wer hier fehlt, bekommt eine zugeteilt.
+const Map<String, String> regungen = {
+  // Geschichte
+  'sommerfeld': 'regung_glas', 'marlies': 'regung_ring', 'nachtweih': 'regung_stoff',
+  // Schlosskeller
+  'tim': 'regung_finger', 'can': 'regung_fuss', 'kaan': 'regung_stuhl', 'ahmet': 'regung_glas', 'dilara': 'regung_stoff', 'olli': 'regung_finger', 'emine': 'regung_glas', 'fatma': 'regung_ring', 'ebert': 'regung_stoff',
+  // Gewölbe
+  'adnan': 'regung_fuss', 'rojda': 'regung_ring', 'jonas': 'regung_stuhl', 'elif': 'regung_finger', 'merle': 'regung_stoff', 'moser': 'regung_finger',
+  // Ravensmoor
+  'neffe': 'regung_stuhl', 'gaertner': 'regung_fuss', 'witwe': 'regung_glas', 'koechin': 'regung_stoff', 'aerztin': 'regung_glas', 'anwalt': 'regung_finger', 'butler': 'regung_stoff', 'bodkin': 'regung_stuhl',
+  // Das rote Siegel
+  'morgenroth': 'regung_stuhl', 'yusuf': 'regung_fuss', 'konrad': 'regung_finger', 'nadia': 'regung_glas', 'adelheid': 'regung_ring', 'idris': 'regung_glas', 'clara': 'regung_stoff',
+  // Abendfrieden
+  'swantje': 'regung_finger', 'walter': 'regung_stuhl', 'hilde': 'regung_stoff', 'ruediger': 'regung_fuss', 'jutta': 'regung_glas',
+  // Nachtexpress
+  'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
+};
+
+// Uhr, Geschirr, Seide und Schreibmaschine gehören fest zu ihrer Figur.
+const _regungen = ['regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas'];
+
+/// Das Geräusch, mit dem sich [person] verrät, immer dasselbe.
+String regungVon(String person) => regungen[person] ?? _regungen[person.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0xffff) % _regungen.length];
+
+/// Wie laut und wie schnell das eigene Herz im Verhör und beim Schleichen schlägt; `null` heißt:
+/// Noch ist es nicht eng genug.
+({double laut, double tonhoehe})? pulsBei(double druck) {
+  if (druck < 0.45) return null;
+  final x = ((druck - 0.45) / 0.55).clamp(0.0, 1.0);
+  return (laut: 0.3 + 0.7 * x, tonhoehe: 0.94 + 0.4 * x);
+}
+
 /// Wann die acht Töne des Nachtradios einsetzen, für Lämpchen, die mitleuchten.
 const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
 
@@ -163,7 +336,7 @@ const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
 /// sich Szene oder [druck], wandert die Musik mit. Liegt ein zweites Kapitelton-
 /// Feld darüber (etwa ein Rätsel im Kapitel), gibt es sie danach zurück.
 class KapitelMusik extends StatefulWidget {
-  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, required this.child});
+  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, this.weiss, required this.child});
 
   final String? akte;
   final Kapitelszene szene;
@@ -176,6 +349,9 @@ class KapitelMusik extends StatefulWidget {
 
   /// Wie eng es wird, 0 bis 1.
   final double druck;
+
+  /// Was der Spieler schon erreicht hat, für Orte, die sich unterwegs ändern.
+  final bool Function(String merkmal)? weiss;
   final Widget child;
 
   @override
@@ -186,19 +362,37 @@ class _KapitelMusikState extends State<KapitelMusik> {
   /// Alle offenen Felder, das oberste zuletzt.
   static final List<_KapitelMusikState> _offen = [];
 
-  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, druck: widget.druck.clamp(0.0, 1.0)));
+  late String? _wende = wendeOrt(widget.kapitel, widget.weiss);
+
+  void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
+
+  void _stellen() {
+    Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
+    _puls(widget.szene == Kapitelszene.verhoer || widget.szene == Kapitelszene.schleichen ? pulsBei(widget.druck) : null);
+  }
+
+  static bool _schlaegt = false;
+  static void _puls(({double laut, double tonhoehe})? wie) {
+    if (wie == null && !_schlaegt) return;
+    _schlaegt = wie != null;
+    Klang.instanz.dauertoene({'quelle_puls': ?wie});
+  }
 
   @override
   void initState() {
     super.initState();
     _offen.add(this);
+    _geraeteStellen();
     _stellen();
   }
 
   @override
   void didUpdateWidget(KapitelMusik alt) {
     super.didUpdateWidget(alt);
-    if (alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
+    final vorher = _wende;
+    _wende = wendeOrt(widget.kapitel, widget.weiss);
+    if (identical(_offen.last, this)) _geraeteStellen();
+    if (vorher == _wende && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
     if (identical(_offen.last, this)) _stellen();
   }
 
@@ -208,7 +402,10 @@ class _KapitelMusikState extends State<KapitelMusik> {
     _offen.remove(this);
     if (_offen.isEmpty) {
       Musikregie.instanz.verlassen(_offen);
+      _puls(null);
+      Klangquellen.instanz.geraete = const {};
     } else if (oben) {
+      _offen.last._geraeteStellen();
       _offen.last._stellen();
     }
     super.dispose();

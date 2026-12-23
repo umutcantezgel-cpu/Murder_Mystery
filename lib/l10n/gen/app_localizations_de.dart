@@ -3876,6 +3876,16 @@ class LDe extends L {
       'fern_palme': 'Eine Bö fährt in die Palmen',
       'fern_seil': 'Die Seile am Sendemast singen',
       'fern_eis': 'Eis fällt vom Sendemast',
+      'regung_stuhl': 'Ein Stuhl knarrt',
+      'regung_stoff': 'Ein Ärmel wird glatt gestrichen',
+      'regung_finger': 'Finger trommeln auf den Tisch',
+      'regung_ring': 'Ein Ring schlägt an die Tischkante',
+      'regung_fuss': 'Ein Schuh scharrt unter dem Tisch',
+      'regung_uhr': 'Eine Taschenuhr tickt',
+      'regung_geschirr': 'Geschirr klappert',
+      'regung_seide': 'Seide raschelt',
+      'regung_taste': 'Eine Schreibmaschine klackt',
+      'regung_glas': 'Ein Glas wird verschoben',
       'other': '',
     });
     return '$_temp0';
@@ -8060,6 +8070,29 @@ class LDe extends L {
   String get ermittlung_leerer_platz => 'Notiz hierher';
 
   @override
+  String get ermittlung_liste => 'Liste';
+
+  @override
+  String get ermittlung_wand_gedanken => 'Was du daraus schließt';
+
+  @override
+  String get ermittlung_wand_funde => 'Gefunden';
+
+  @override
+  String get ermittlung_wand_frueher => 'Aus früheren Kapiteln';
+
+  @override
+  String get ermittlung_wand_hilfe =>
+      'Zieh einen Faden von Nadel zu Nadel, wenn zwei Dinge zusammen etwas Neues ergeben.';
+
+  @override
+  String get ermittlung_faden_spannen => 'Faden spannen';
+
+  @override
+  String get ermittlung_faden_wohin =>
+      'Wohin führt der Faden? Tipp die zweite Karte an.';
+
+  @override
   String get gemeinsam_tut_liest => 'hört gerade zu';
 
   @override
@@ -8130,5 +8163,88 @@ class LDe extends L {
   @override
   String befragen_gewinn(int min) {
     return 'Jeden Ton getroffen. Das spart $min Nachtminuten.';
+  }
+
+  @override
+  String handgriff_schritte_hilfe(String raum) {
+    return 'Er beginnt hier: $raum. Hör zu und tippe dann die Räume an, durch die er geht.';
+  }
+
+  @override
+  String get handgriff_schritte_hoeren => 'Zuhören';
+
+  @override
+  String get handgriff_schritte_halt => 'Anhalten';
+
+  @override
+  String get handgriff_schritte_spur => 'Meine Spur';
+
+  @override
+  String get handgriff_schritte_mitschrift => 'Mitschrift';
+
+  @override
+  String get handgriff_schritte_vergleich => 'Das war sein Weg';
+
+  @override
+  String get handgriff_schritte_kein_weg => 'Von hier führt keine Tür dorthin.';
+
+  @override
+  String handgriff_schritte_falsch(String raum) {
+    return 'Bis hierher stimmt es: $raum. Danach klang es anders.';
+  }
+
+  @override
+  String handgriff_schritte_tipp(String raum) {
+    return 'Der nächste Raum war: $raum.';
+  }
+
+  @override
+  String handgriff_schritte_boden(String boden) {
+    String _temp0 = intl.Intl.selectLogic(boden, {
+      'holz': 'Holz',
+      'stein': 'Stein',
+      'teppich': 'Teppich',
+      'kies': 'Kies',
+      'gras': 'Gras',
+      'schnee': 'Schnee',
+      'other': 'Sand',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String handgriff_schritte_zeile(
+    int n,
+    String boden,
+    String seite,
+    String nah,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Schritte',
+      one: '1 Schritt',
+    );
+    String _temp1 = intl.Intl.selectLogic(seite, {
+      'links': 'links',
+      'rechts': 'rechts',
+      'other': 'Mitte',
+    });
+    String _temp2 = intl.Intl.selectLogic(nah, {'nah': 'nah', 'other': 'fern'});
+    return '$_temp0 auf $boden, $_temp1, $_temp2';
+  }
+
+  @override
+  String handgriff_schritte_durch(String art, int stufen) {
+    String _temp0 = intl.Intl.selectLogic(art, {
+      'tuer': 'Tür',
+      'glas': 'Glastür',
+      'gitter': 'Gitter',
+      'vorhang': 'Vorhang',
+      'treppe': '$stufen Stufen',
+      'schwelle': 'Diele knarrt',
+      'other': 'kein Laut',
+    });
+    return '$_temp0';
   }
 }

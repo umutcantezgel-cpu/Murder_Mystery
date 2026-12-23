@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
+import 'package:flutter/foundation.dart' show mapEquals;
+import 'package:mordakte_core/mordakte_core.dart' show PropDef, TileGrid;
 
 import 'klang.dart';
 
@@ -18,8 +19,7 @@ class Klangquellen {
   Klangquellen._();
   static final Klangquellen instanz = Klangquellen._();
 
-  /// Gegenstand der Karte → Schleife (`assets/klang/musik/<name>.ogg`). Der
-  /// Kamin im Schloss (`party_kamin`) ist kalt und schweigt.
+  /// Art des Gegenstands → Schleife (`assets/klang/musik/<name>.ogg`).
   static const dinge = {
     'fireplace': 'quelle_kamin',
     'clock': 'quelle_standuhr',
@@ -34,9 +34,50 @@ class Klangquellen {
     'party_brunnen': 'quelle_brunnen',
   };
 
+  /// Gestalt des Gegenstands → Schleife. Sie geht der Art vor, denn eine Jukebox
+  /// ist auf der Karte ein Automat und eine Kamera ein Fernseher. `null` heißt:
+  /// Dieses Ding schweigt, auch wenn seine Art sonst klingt. Der Kamin im
+  /// Schloss (`party_kamin`) ist kalt, im Ziehbrunnen steht das Wasser still.
+  static const gestalten = <String, String?>{
+    'jukebox': 'quelle_jukebox',
+    'waschmaschine': 'quelle_waschmaschine',
+    'trockner': 'quelle_trockner',
+    'bienenkasten': 'quelle_bienen',
+    'regentonne': 'quelle_regentonne',
+    'brunnen_geleucht': 'quelle_brunnen',
+    'sicherungskasten': 'quelle_brummen',
+    'telefonzelle': 'quelle_neon',
+    'uebertragungswagen': 'quelle_brummen',
+    'ofen': 'quelle_kamin',
+    'kamera': null,
+    'party_kamin': null,
+    'ziehbrunnen': null,
+  };
+
+  /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
+  /// Filmmusik, siehe [Klang.ortsklaenge].
+  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel'};
+
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
-  static const raeume = {'generatorzelt': 'quelle_generator', 'funkzelt': 'quelle_funk'};
+  static const raeume = {
+    'generatorzelt': 'quelle_generator',
+    'funkzelt': 'quelle_funk',
+    // Das Museum am Markt: der Saal der vierzig Uhren, und beim Wächter läuft das Radio.
+    'uhren': 'quelle_uhren',
+    'wache': 'quelle_nachtradio',
+  };
+
+  /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
+  /// steht still. In den Kapiteln fällt der Motor aus, und jemand legt eine
+  /// Platte auf, siehe `kapitelGeraete` in geschichte.dart.
+  Map<String, String?> get geraete => _geraete;
+  Map<String, String?> _geraete = const {};
+  set geraete(Map<String, String?> neu) {
+    if (mapEquals(neu, _geraete)) return;
+    _geraete = neu;
+    if (_karte case final k?) _orte = orte(k, neu);
+  }
 
   /// Räume, die anders klingen als das Haus um sie herum: Unter der Erde
   /// verstummt das Lager, in der Regie brummen die Röhren. Raum der Karte →
@@ -52,16 +93,26 @@ class Klangquellen {
     'cellar': 'atmo_keller',
     'speisekammer': 'atmo_keller',
     'kamin_gewoelbe': 'atmo_keller',
+    'depot': 'atmo_depot',
+    'lieferhof': 'atmo_schnee',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
   static const reichweite = 7.5;
+
+  /// Schleifen, die man im ganzen Haus hört, und wie weit. Ruby spielt im
+  /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt.
+  static const weit = {'quelle_klavierdunkel': 40.0};
 
   /// Was hinter einer Wand noch ankommt.
   static const hinterWand = 0.28;
 
   /// Was vom Wetter im Haus noch ankommt.
   static const imHaus = 0.45;
+
+  /// Was sich bewegt oder kommt und geht, etwa wer auf seinem Posten
+  /// schnarcht: Schleife und Ort, gefragt bei jeder Rechnung.
+  Iterable<(String, double, double)> Function()? lebendes;
 
   static const _abstand = 0.2;
   double _seit = _abstand;
@@ -80,7 +131,7 @@ class Klangquellen {
     _seit = 0;
     if (!identical(karte, _karte)) {
       _karte = karte;
-      _orte = orte(karte);
+      _orte = orte(karte, _geraete);
       _raum = null;
       _treu = 0;
     }
@@ -90,28 +141,37 @@ class Klangquellen {
       _raum = raum.id;
       if (_treu == 2) Klang.instanz.raumAtmosphaere(raumklang[_raum]);
     }
-    Klang.instanz.ortsklaenge(anStelle(karte, _orte, x, y), draussen: raum?.outdoor ?? true);
+    Klang.instanz.ortsklaenge(anStelle(karte, [..._orte, ...?lebendes?.call()], x, y), draussen: raum?.outdoor ?? true);
   }
 
   /// Alle klingenden Dinge und Räume von [karte] mit ihrer Mitte.
-  static List<(String, double, double)> orte(TileGrid karte) => [
+  static List<(String, double, double)> orte(TileGrid karte, [Map<String, String?> geraete = const {}]) => [
         for (final p in karte.map.props)
-          if (dinge[p.type] case final name?) (name, p.x + 0.5, p.y + 0.5),
+          if (_schleife(p, geraete) case final name?) (name, p.x + 0.5, p.y + 0.5),
         for (final r in karte.map.rooms)
-          if (raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
+          if (geraete.containsKey(r.id) ? geraete[r.id] : raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
       ];
+
+  static String? _schleife(PropDef p, Map<String, String?> geraete) {
+    // Beim Kamin im Schloss steht die Gestalt schon in der Art.
+    for (final g in [p.gestalt, p.type]) {
+      if (geraete.containsKey(g)) return geraete[g];
+      if (gestalten.containsKey(g)) return gestalten[g];
+    }
+    return dinge[p.type];
+  }
 
   /// Je Schleife die lauteste Quelle an der Stelle ([x], [y]). Gleiche Dinge
   /// klingen nie doppelt, sonst löschten sie sich gegenseitig aus.
   static Map<String, Ortsklang> anStelle(TileGrid karte, List<(String, double, double)> orte, double x, double y) {
     final erg = <String, Ortsklang>{};
     for (final (name, qx, qy) in orte) {
-      final dx = qx - x, dy = qy - y, weg = math.sqrt(dx * dx + dy * dy);
+      final dx = qx - x, dy = qy - y, bis = weit[name], weg = math.sqrt(dx * dx + dy * dy) * (bis == null ? 1 : reichweite / bis);
       if (weg >= reichweite) continue;
       // Nah fast gleich laut, danach fällt es wie im Raum ab und endet weich.
       final rest = 1 - weg / reichweite;
       var laut = rest * math.min(1, 2.2 / (0.9 + weg));
-      if (!karte.lineOfSight(x, y, qx, qy)) laut *= hinterWand;
+      if (!karte.lineOfSight(x, y, qx, qy)) laut *= bis == null ? hinterWand : 0.6;
       if (laut < 0.02 || laut <= (erg[name]?.laut ?? 0)) continue;
       // Rechts auf dem Schirm liegt, was nach x wächst und nach y fällt.
       erg[name] = (laut: laut, lage: ((dx - dy) / 7).clamp(-0.7, 0.7));

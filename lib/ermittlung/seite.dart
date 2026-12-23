@@ -37,6 +37,7 @@ import 'karte.dart';
 import 'laden.dart';
 import 'stand.dart';
 import 'verhoer.dart';
+import 'wand.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
 class ErmittlungSeite extends StatefulWidget {
@@ -225,18 +226,22 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       ..vorbereiten(_k.id, danach: widget.geladen.danach)
       ..addListener(_holeStimme);
     unawaited(Radiofolge.laden().then((alle) => _radio = alle.where((f) => f.ab == _k.id).firstOrNull));
+    final neu = _titelbild;
+    if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _holeStimme();
-      if (!mounted) return;
-      if (_stand.weiss('m_vorspann')) return _weiter();
-      Kapitelton.kapitel();
-      setState(() => _titelbild = true);
+      await _ersteStimme;
+      if (!neu && mounted) _weiter();
     });
   }
 
   /// Das Kapitel beginnt mit seinem Titel, groß wie im Kino; danach der Vorspann.
-  bool _titelbild = false;
-  void _beginne() {
+  late bool _titelbild = !_stand.weiss('m_vorspann');
+
+  /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
+  late final Future<void> _ersteStimme = _holeStimme();
+  Future<void> _beginne() async {
+    await _ersteStimme;
+    if (!mounted || !_titelbild) return;
     setState(() => _titelbild = false);
     _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
   }
@@ -338,6 +343,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
       if (umzug) _schliesse();
+      if (e.zeit != null) Kapitelton.zeit();
       return _zeige(
         _stand.geschieht(e),
         titel: e.titel,
@@ -364,6 +370,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final look = _zuletzt == null ? null : _sprecher(_zuletzt!)?.look;
     final r = _runde;
     r?.frage(e);
+    Kapitelton.wahl(e.id);
     _oeffne(tut: 'wahl', () {
       if (r == null) {
         return WahlFenster(
@@ -431,6 +438,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       final danach = widget.geladen.danach;
       final radio = _radio;
       final r = _runde;
+      Kapitelton.sterne(_stand.sterne);
       _oeffne(() => EndeFenster(
             stand: _stand,
             onZurueck: _raus,
@@ -834,7 +842,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               );
             }
 
-            if (!e.gebrochen) return dann();
+            if (!e.gebrochen) {
+              e.abbruch ? Kapitelton.abbruch() : Kapitelton.daneben();
+              return dann();
+            }
             Kapitelton.treffer();
             _oeffne(
               klang: Kapitelszene.verhoer,
@@ -851,7 +862,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, danach: fenster);
 
-  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, onZu: _zu, onErtrag: _zeige));
+  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
+
+  final _wandMerk = WandMerk();
   void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
@@ -921,7 +934,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Bild --------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, child: _bild(context));
+  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, child: _bild(context));
 
   Widget _bild(BuildContext context) {
     final f = MFarben.von(context);
