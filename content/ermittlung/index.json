@@ -4,7 +4,8 @@
   "schlosskeller_01",
   "schlosskeller_02",
   "schlosskeller_03",
-  "schlosskeller_04"
+  "schlosskeller_04",
+  "schlosskeller_05"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -55,6 +56,7 @@
   "f_weich": "schlosskeller_03",
   "f_can_mehr": "schlosskeller_03",
   "f_handschuh": "schlosskeller_03",
+  "f_wachsdose": "schlosskeller_03",
   "f_rechenzettel": "schlosskeller_03",
   "f_wojtek_schuld": "schlosskeller_03",
   "f_wojtek_wahr": "schlosskeller_03",
@@ -72,6 +74,18 @@
   "f_ahmet_alibi": "schlosskeller_04",
   "f_ahmet_wahr": "schlosskeller_04",
   "f_ahmet_frei": "schlosskeller_04",
-  "f_zwei_nachrichten": "schlosskeller_04"
+  "f_zwei_nachrichten": "schlosskeller_04",
+  "f_handschuh_rechts": "schlosskeller_05",
+  "f_wachsprobe": "schlosskeller_05",
+  "f_pfuetze": "schlosskeller_05",
+  "f_marek_eis": "schlosskeller_05",
+  "f_kein_kaminsaal": "schlosskeller_05",
+  "f_azra": "schlosskeller_05",
+  "f_olli_wahr": "schlosskeller_05",
+  "f_olli_frei": "schlosskeller_05",
+  "f_gurt": "schlosskeller_05",
+  "f_gaestebuch": "schlosskeller_05",
+  "f_fatma_olli": "schlosskeller_05",
+  "f_brot": "schlosskeller_05"
  }
 }

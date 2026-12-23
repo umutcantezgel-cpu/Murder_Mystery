@@ -88,7 +88,7 @@ Can sagt: „Das mit dem Gespenst war meine Idee. Nur das mit dem Gespenst.“ D
 = The left work glove
 Er lag am Kamin. Größe elf, innen steht ein O. An den Fingern klebt nichts. Der rechte fehlt.
 = It was lying by the fireplace. Size eleven, with an O inside. There is nothing on the fingers. The right one is missing.
-@fakt f_wachsdose ding
+@fakt f_wachsdose ding bleibt
 # Eine Dose Möbelwachs, Eiche dunkel
 = A tin of furniture wax, dark oak
 Sie lag in Wojteks Werkzeugtasche. Der Farbton passt genau zu dem Wachs in der Bogentür. Halb leer ist sie auch.

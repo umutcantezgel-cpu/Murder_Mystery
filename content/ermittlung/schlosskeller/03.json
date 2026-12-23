@@ -165,7 +165,8 @@
    "id": "f_wachsdose",
    "titel": "Eine Dose Möbelwachs, Eiche dunkel",
    "text": "Sie lag in Wojteks Werkzeugtasche. Der Farbton passt genau zu dem Wachs in der Bogentür. Halb leer ist sie auch.",
-   "art": "ding"
+   "art": "ding",
+   "bleibt": true
   },
   {
    "id": "f_rechenzettel",
