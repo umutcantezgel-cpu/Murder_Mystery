@@ -1,5 +1,5 @@
 // Ravensmoor 1891, Kapitel 5: halb fünf bis Tagesanbruch. Alles zeigt auf Doktor Marsh.
-@kapitel minuten=55 start=an_den_leuchtern zeit=nacht tot=edmund braucht=rm_diplom,rm_drohung,rm_marsh_wahr,rm_bericht_luecke,rm_crane_tuer,rm_marsh_tuer,f_zeit nimmt=f_mappe,f_pell_zettel,rm_fingerhut,rm_herz,f_spitz,f_taschentuch,rm_crane_knapp,rm_schere,f_silas_draussen,rm_patienten,f_haushalt
+@kapitel minuten=55 start=an_den_leuchtern zeit=nacht trocken tot=edmund braucht=rm_diplom,rm_drohung,rm_marsh_wahr,rm_bericht_luecke,rm_crane_tuer,rm_marsh_tuer,f_zeit nimmt=f_mappe,f_pell_zettel,rm_fingerhut,rm_herz,f_spitz,f_taschentuch,rm_crane_knapp,rm_schere,f_silas_draussen,rm_patienten,f_haushalt
 # Halb leer
 = Half Empty
 * Mr Crane behauptet nichts. Er hält nur eine Flasche hoch. Mehr braucht es manchmal nicht.
@@ -1134,14 +1134,14 @@ Silas steht am Wasser. Man sieht vier Kerben. Er wartet, bis du neben ihm stehst
 = Silas is standing by the water. Four notches are showing. He waits until you are beside him.
 gaertner: Jetzt ist es hell.
 = Now it's light.
-Er dreht den Hut in den Händen, einmal ganz herum.
-= He turns his hat in his hands, once all the way round.
+Er dreht die Mütze in den Händen, einmal ganz herum.
+= He turns his cap in his hands, once all the way round.
 gaertner: Ich hab gestern Nacht durchs Küchenfenster gesehen. Beim Donner und danach. Ich wollte zu ihm. Zu Pell.
 = I looked through the kitchen window last night. At the thunder and after. I was coming to see him. Pell.
 ich: Und was haben Sie gesehen?
 = And what did you see?
-Er setzt den Hut wieder auf. Er zieht ihn tief ins Gesicht.
-= He puts his hat back on. He pulls it down low over his face.
+Er setzt die Mütze wieder auf. Er zieht sie tief ins Gesicht.
+= He puts his cap back on. He pulls it down low over his face.
 gaertner: Nichts. Es war keiner da.
 = Nothing. There was nobody there.
 

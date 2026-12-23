@@ -24,7 +24,9 @@
   "ravensmoor_02",
   "ravensmoor_03",
   "ravensmoor_04",
-  "ravensmoor_05"
+  "ravensmoor_05",
+  "ravensmoor_06",
+  "ravensmoor_07"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -361,7 +363,36 @@
   "rm_zwei_tassen": "ravensmoor_05",
   "rm_zettel_zwei": "ravensmoor_05",
   "rm_keller_zug": "ravensmoor_05",
-  "rm_crane_neun": "ravensmoor_05"
+  "rm_crane_neun": "ravensmoor_05",
+  "rm_silas_fenster": "ravensmoor_06",
+  "rm_silas_licht": "ravensmoor_06",
+  "rm_laterne": "ravensmoor_06",
+  "rm_ambrose": "ravensmoor_06",
+  "rm_lieber_a": "ravensmoor_06",
+  "rm_speisesaal": "ravensmoor_06",
+  "rm_putzbuch": "ravensmoor_06",
+  "rm_lampenweg": "ravensmoor_06",
+  "rm_sessel": "ravensmoor_06",
+  "rm_leise_tuer": "ravensmoor_06",
+  "rm_keine_passt": "ravensmoor_06",
+  "rm_umgebettet": "ravensmoor_06",
+  "rm_handschuhe": "ravensmoor_06",
+  "rm_zehn_minuten": "ravensmoor_06",
+  "rm_pell_kueche": "ravensmoor_06",
+  "rm_an_seinen_platz": "ravensmoor_06",
+  "rm_neues_paar": "ravensmoor_06",
+  "rm_alte_handschuhe": "ravensmoor_07",
+  "rm_honig": "ravensmoor_07",
+  "rm_tuch": "ravensmoor_07",
+  "rm_soldat_zurueck": "ravensmoor_07",
+  "rm_silberliste": "ravensmoor_07",
+  "rm_oeffner": "ravensmoor_07",
+  "rm_ring": "ravensmoor_07",
+  "rm_donnerstag": "ravensmoor_07",
+  "rm_wahrer_plan": "ravensmoor_07",
+  "rm_quittungen": "ravensmoor_07",
+  "rm_gestaendnis": "ravensmoor_07",
+  "blatt_ravensmoor_halb": "ravensmoor_07"
  },
  "orte": [
   "detektei"
