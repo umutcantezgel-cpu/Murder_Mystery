@@ -1,0 +1,26 @@
+{
+ "settingId": "theater",
+ "schauplatz": "Die Kammerspiele am Markt",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0b0709",
+   "floor": "#5f3a2c",
+   "floorAlt": "#523125",
+   "wall": "#4a1f2a",
+   "wallTop": "#6e3340",
+   "trim": "#c49a4e",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#170f13"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.74,
+  "nachtLicht": 0.12,
+  "ratsraum": "foyer",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

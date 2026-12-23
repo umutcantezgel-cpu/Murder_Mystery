@@ -1,0 +1,241 @@
+{
+ "settingId": "theater",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "foyer",
+  "ermittlungsOrt": "am_eingang",
+  "coordinates": {
+   "x": 22.5,
+   "y": 19.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "sacht",
+   "name": "Hannelore Sacht",
+   "vollerName": "Hannelore Sacht",
+   "age": 64,
+   "geschlecht": "w",
+   "roleTitle": "Die Souffleuse",
+   "isPotentialKiller": false,
+   "colorCode": "#6B7A8C",
+   "farbname": "Taubengrau",
+   "ermittlungsOrt": "am_kasten",
+   "motiveAndConflict": "Flüstert seit achtunddreißig Jahren anderen Leuten ihre Sätze zu. Sie hat noch nie einen vergessen.",
+   "look": {
+    "haut": "#efcfb6",
+    "haar": "#b9b4ab",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "pfannstiel",
+   "name": "Herr Pfannstiel",
+   "vollerName": "Gero Pfannstiel",
+   "age": 58,
+   "geschlecht": "m",
+   "roleTitle": "Der Intendant",
+   "isPotentialKiller": false,
+   "colorCode": "#7A2C54",
+   "farbname": "Pflaumenblau",
+   "ermittlungsOrt": "foyermitte",
+   "motiveAndConflict": "Leitet das Theater seit zwanzig Jahren und spricht auch die Regieanweisungen mit.",
+   "look": {
+    "haut": "#ecc7a8",
+    "haar": "#3a2f2a",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "krall",
+   "name": "Herr Krall",
+   "vollerName": "Uwe Krall",
+   "age": 52,
+   "geschlecht": "m",
+   "roleTitle": "Der Bühnentechniker",
+   "isPotentialKiller": false,
+   "colorCode": "#4E6B52",
+   "farbname": "Werkstattgrün",
+   "ermittlungsOrt": "an_der_schneemaschine",
+   "motiveAndConflict": "Macht den Schnee selbst. Er unterscheidet elf Sorten.",
+   "look": {
+    "haut": "#dfb591",
+    "haar": "#7a5a38",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "pia",
+   "name": "Pia",
+   "vollerName": "Pia Lorch",
+   "age": 24,
+   "geschlecht": "w",
+   "roleTitle": "Goldmarie und Pechmarie",
+   "isPotentialKiller": false,
+   "colorCode": "#C9992E",
+   "farbname": "Gold",
+   "ermittlungsOrt": "am_naehtisch",
+   "motiveAndConflict": "Spielt beide Schwestern gleichzeitig. Von links ist sie fleißig.",
+   "look": {
+    "haut": "#f0cdb0",
+    "haar": "#e0b84a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Heute Abend auf der Bühne",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_spiegel",
+   "motiveAndConflict": "War Ansagerin beim Fernsehen, dann sechzig Jahre lang hier. Liest noch immer alles vom Zettel ab.",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "age": 89,
+   "geschlecht": "m",
+   "roleTitle": "Macht das Licht",
+   "isPotentialKiller": false,
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "ermittlungsOrt": "am_lichtpult",
+   "motiveAndConflict": "Sitzt jeden Donnerstag hier und wartet. Worauf, hat ihn noch keiner gefragt.",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#ece8e1",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "aussprache": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_bilderwand"
+  },
+  {
+   "id": "can",
+   "name": "Can",
+   "aussprache": "Dschan",
+   "age": 25,
+   "geschlecht": "m",
+   "colorCode": "#F5C400",
+   "farbname": "Signalgelb",
+   "look": {
+    "haut": "#d9a983",
+    "haar": "#191412",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Nimmt alles auf",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_kuchen"
+  },
+  {
+   "id": "merle",
+   "name": "Merle",
+   "vollerName": "Merle Hartwig",
+   "aussprache": "MER-le HART-wich",
+   "age": 28,
+   "geschlecht": "w",
+   "colorCode": "#1F5A3A",
+   "farbname": "Tannengrün",
+   "look": {
+    "haut": "#efd0b4",
+    "haar": "#8a6a45",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Alte Akten",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_garderobe"
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Zusteller",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_foyersofa"
+  }
+ ]
+}
