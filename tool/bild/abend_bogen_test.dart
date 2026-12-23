@@ -3,7 +3,8 @@
 // Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/abend_bogen_test.dart
 //   →  build/bild/abend_<gerät>_<nr><schritt>.png
-// GERAET=<name> wählt eines der Geräte.
+// GERAET=<name> wählt eines der Geräte, FILM=<sekunden> die Stelle der
+// zweiten Aufnahme der Rückblende.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -11,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/party/karte_session.dart';
 import 'package:mordakte/party/party_seite.dart';
 import 'package:mordakte/stil/thema.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -49,8 +52,10 @@ void main() {
       ),
     ));
     var nr = 0;
+    var uhr = 0.0;
     Future<void> bild(String name, [double sekunden = 2]) async {
       for (var i = 0; i < sekunden * 20; i++) {
+        uhr += 0.05;
         await t.pump(const Duration(milliseconds: 50));
       }
       await t.runAsync(() async {
@@ -81,8 +86,15 @@ void main() {
     spieleBis(s, PartyPhase.anklage);
     await bild('anklage');
     spieleBis(s, PartyPhase.finale);
+    // Die Rückblende läuft nach der Uhr dieses Werkzeugs, nicht nach der Wanduhr.
+    await t.pump();
+    uhr = 0;
+    (t.widget<GameView>(find.byType(GameView)).session as PartyKartenSession)
+      // ignore: invalid_use_of_visible_for_testing_member
+      ..testUhr = (() => uhr)
+      ..neuStarten();
     await bild('finale', 3);
-    await bild('finale', 6);
+    await bild('finale', double.parse(Platform.environment['FILM'] ?? '6'));
     s.weiter();
     await bild('aufloesung', 3);
     while (s.phase != PartyPhase.ende) {

@@ -113,7 +113,7 @@ class _Titelseite extends StatelessWidget {
           ),
           if (s.hatRueckblende) ...[
             const SizedBox(height: 18),
-            // Pressefoto: fester Kasten, mindestens 240 px, sonst 38 % der Höhe; so
+            // Pressefoto: fester Kasten, mindestens 268 px, sonst 41 % der Höhe; so
             // beginnt der Finaltext noch über der Fußleiste (B7).
             DecoratedBox(
               decoration: BoxDecoration(
@@ -123,7 +123,7 @@ class _Titelseite extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(4),
                 child: SizedBox(
-                  height: math.max(240.0, MediaQuery.sizeOf(context).height * 0.38),
+                  height: math.max(268.0, MediaQuery.sizeOf(context).height * 0.41),
                   // Eigene Ebene: Der Zeitraffer malt in jedem Bild neu, das Papier nicht.
                   child: RepaintBoundary(child: RueckblendeAnsicht(sitzung: s)),
                 ),

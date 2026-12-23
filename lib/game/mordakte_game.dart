@@ -1382,7 +1382,7 @@ class MordakteGame extends Game with KeyboardEvents {
         final id = e.key.substring(2);
         final d = dist(t.x, t.y, _px, _py);
         final nah = belebt && _gruppen.inRunde(id) ? 2.0 : 4.0;
-        final want = d < nah && _hasPos ? math.atan2(_py - t.y, _px - t.x) : belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
+        final want = _foto != null ? Gruppen.kamera : d < nah && _hasPos ? math.atan2(_py - t.y, _px - t.x) : belebt ? _gruppen.blick(id, _time) : Gruppen.kamera;
         t.facing = _lerpAngle(t.facing, want, math.min(1.0, dt * 4));
       }
     }
@@ -1419,6 +1419,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _zoomBasis = !_camInit || ruhig ? nah : _regieZoom + (nah - _regieZoom) * (1 - math.exp(-dt * 3));
       _regieZoom = _zoomBasis;
     }
+    if (_foto case final f?) _zoomBasis = math.min(size.x / f.ausschnitt.width, size.y / f.ausschnitt.height).clamp(0.4, 4.0);
     _zoom = _zoomBasis * user;
     Offset targetCam;
     if (festeKamera != null) {
@@ -2383,6 +2384,21 @@ class MordakteGame extends Game with KeyboardEvents {
     return s is SzenenRegie ? s as SzenenRegie : null;
   }
 
+  SzenenFoto? get _foto {
+    final s = session;
+    return s is SzenenFoto ? s as SzenenFoto : null;
+  }
+
+  /// Jubel auf dem Gruppenfoto: Jede Figur setzt etwas versetzt ein, holt nach
+  /// ein paar Sprüngen Luft und strahlt in die Kamera.
+  (Taetigkeit, double, double) _fotoPose(String id, SzenenFoto f, Taetigkeit jubel) {
+    if (_ruhigeZeichen) return f.jubel ? (jubel, 1, fnv32(id) % 7 * 0.13) : (Taetigkeit.zuhoeren, 1, 1);
+    final s = fnv32('foto:$id'), lang = 5.4 + s % 5 * 0.4, t = (_time + s % 11 * 0.21) % lang, an = 3.4 + s % 3 * 0.5;
+    final grad = t > an ? 0.0 : math.min(1.0, math.min(t, an - t) / 0.22);
+    if (grad <= 0) return (Taetigkeit.zuhoeren, 1, 1);
+    return (f.jubel ? jubel : Taetigkeit.lachen, grad, t);
+  }
+
   /// Zoom der Vorführung aus dem letzten Bild.
   double _regieZoom = 1;
 
@@ -2708,6 +2724,10 @@ class MordakteGame extends Game with KeyboardEvents {
   /// gerade redet (0..1). Wer befragt wird, antwortet; wem der Detektiv nahe
   /// kommt, der hält inne und schaut auf.
   (Taetigkeit, double, double, double) _npcTaetigkeit(String id, double x, double y, double move) {
+    if (_foto case final f?) {
+      final (tat, grad, tz) = _fotoPose(id, f, Taetigkeit.hurra);
+      return (tat, grad, tz, 0);
+    }
     if (move > 0.1) return (Taetigkeit.keine, 0, 0, 0);
     final gespraech = session is SzenenGespraech ? (session as SzenenGespraech).gespraechsGeste : null;
     if (gespraech != null && gespraech.npc == id) return _gespraechsTaetigkeit(id, gespraech.geste);
@@ -3294,7 +3314,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (d.hidden && !isMe) continue;
       final tr = _tracks['d:${d.id}'];
       if (!isMe && tr == null) continue;
-      if (isMe && _ext?.kamera != null) continue;
+      if (isMe && _ext?.kamera != null && _foto == null) continue;
       final x = isMe ? _px : tr!.x, y = isMe ? _py : tr!.y;
       final o = Iso.toScreen(x, y);
       if (!cull.contains(o)) continue;
@@ -3452,7 +3472,7 @@ class MordakteGame extends Game with KeyboardEvents {
     required bool hidden,
     required bool isMe,
   }) {
-    if (isMe && !ghost && !hidden) {
+    if (isMe && !ghost && !hidden && _foto == null) {
       // dezenter Ring unter dem eigenen Detektiv
       c.save();
       c.translate(o.dx, o.dy);
@@ -3505,6 +3525,11 @@ class MordakteGame extends Game with KeyboardEvents {
     final jubel = isMe && pose == null && !_ruhigeZeichen && _ausgang?.gelungen == true
         ? math.min(_ausgangT / 0.2, (WahlZeichen.fundDauer - _ausgangT) / 0.35).clamp(0.0, 1.0) * (1 - move)
         : 0.0;
+    if (_foto case final f? when isMe) {
+      final (tat, grad, tz) = _fotoPose('detektiv', f, Taetigkeit.jubel);
+      _fig.standing(c, o, look, facing: Gruppen.kamera, ruhe: _ruhigeZeichen ? 0 : _time * 1.4, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz);
+      return;
+    }
     var blick = facing;
     if (jubel > 0) {
       final weg = (math.pi / 4 - facing + math.pi) % (2 * math.pi) - math.pi;

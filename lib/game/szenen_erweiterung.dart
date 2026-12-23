@@ -49,6 +49,16 @@ abstract interface class SzenenErweiterung {
   bool get exakteFiguren;
 }
 
+/// Optional: ein Gruppenfoto. Alle schauen in die Kamera, der Detektiv steht
+/// mit im Bild, und der Ausschnitt passt sich der Gruppe an.
+abstract interface class SzenenFoto {
+  /// So viel der Szene soll ins Bild passen (Pixel bei Zoom 1).
+  Size get ausschnitt;
+
+  /// Reißen gerade alle die Arme hoch? Sonst stehen sie da und lachen.
+  bool get jubel;
+}
+
 /// Optionale, vom Spielablauf geführte Figur. Klassische Sessions implementieren
 /// dies nicht und behalten ihre Vorhersage, Tastatur und Joystick-Steuerung.
 abstract interface class GefuehrteSzene {

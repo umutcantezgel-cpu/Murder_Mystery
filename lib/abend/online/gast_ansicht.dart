@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Enden, EndeRegel, LookDef;
+import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Besetzung, Enden, EndeRegel, LookDef;
 import 'package:mordakte_core/runden.dart' show KartenArt, Sitz, Stufe;
 import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 
@@ -8,6 +8,7 @@ import '../../l10n/lookup.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
 import '../../party/daten.dart';
+import '../../party/gruppenfoto.dart';
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
@@ -1334,6 +1335,24 @@ Widget _aufloesung(GastKontext c) {
   );
 }
 
+/// Dasselbe Gruppenfoto wie beim Gastgeber: alle besetzten Rollen, auch die
+/// ohne eigenes Gerät.
+Widget? _gruppenfoto(GastKontext c, {required bool jubel}) {
+  final d = c.daten;
+  if (d == null || c.v['rollen'] is! int) return null;
+  final besetzung = Besetzung(d.kanon);
+  final namen = {for (final s in c.spieler) ?s.rolle: s.name};
+  return Padding(
+    padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s20),
+    child: Gruppenfoto(
+      daten: d,
+      rollen: besetzung.besetzt(jZahl(c.v['rollen']).clamp(besetzung.minRollen, besetzung.maxRollen)),
+      name: (r) => namen[r] ?? c.figurName(r),
+      jubel: jubel,
+    ),
+  );
+}
+
 GastSeiteninhalt _ende(GastKontext c, String marke) {
   final l = c.l;
   final regel = c.endeRegel(jText(jMap(c.v['aufloesung'])['ende']));
@@ -1342,6 +1361,7 @@ GastSeiteninhalt _ende(GastKontext c, String marke) {
     titel: regel?.name ?? l.online_phase_ende,
     untertitel: l.online_phase_ende,
     kinder: [
+      ?_gruppenfoto(c, jubel: regel?.richtig ?? true),
       _erzaehler(c),
       _aufloesung(c),
       ?gastEinflussAufloesung(c),

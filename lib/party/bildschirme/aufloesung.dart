@@ -7,6 +7,7 @@ import '../../l10n/gen/app_localizations_de.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
+import '../gruppenfoto.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 import '../teilen.dart';
@@ -154,6 +155,8 @@ class AufloesungBildschirm extends StatelessWidget {
         children: [
           // Der Name des Endes als Seitentitel (wie im Rahmen), aber ohne Bruch im Wort.
           MGanzwortText(ende.name, style: context.schrift.titel),
+          const SizedBox(height: MMass.s20),
+          Gruppenfoto.sitzung(s),
           const SizedBox(height: MMass.s20),
           Padding(padding: const EdgeInsets.only(top: 6, bottom: 14), child: mappe),
         ],

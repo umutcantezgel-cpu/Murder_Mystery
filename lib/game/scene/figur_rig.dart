@@ -199,7 +199,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra }
 
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
 enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
@@ -258,15 +258,18 @@ class _Pose {
               _ => 0.0,
             } *
             this.grad;
-    lachen = taetigkeit == Taetigkeit.lachen ? this.grad : 0.0;
+    lachen = taetigkeit == Taetigkeit.lachen ? this.grad : taetigkeit == Taetigkeit.hurra ? this.grad * 0.45 : 0.0;
     // Silben: Der Mund geht unregelmäßig auf und zu, mit kurzen Pausen.
     mundAuf = taetigkeit == Taetigkeit.lachen
         ? (0.75 + 0.25 * math.sin(tz * 15)) * this.grad
+        : taetigkeit == Taetigkeit.hurra
+        ? 0.8 * this.grad
         : (math.sin(tz * 11.3) * 0.6 + math.sin(tz * 6.7 + 1) * 0.5).clamp(0.0, 1.0) * (math.sin(tz * 1.9 + 0.6) > -0.75 ? redet : 0.0);
     // Am höchsten, wenn die Beine aneinander vorbeigehen, am tiefsten im weiten Schritt.
     wippen = math.cos(walk).abs() * 1.5 * move +
         math.sin(tz * 15).abs() * 0.55 * lachen +
-        (taetigkeit == Taetigkeit.jubel ? math.sin(tz * 7).abs() * 1.5 * this.grad : 0);
+        (taetigkeit == Taetigkeit.jubel ? math.sin(tz * 7).abs() * 1.5 * this.grad : 0) +
+        (taetigkeit == Taetigkeit.hurra ? math.sin(tz * 6).abs() * 3.6 * this.grad : 0);
     wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
