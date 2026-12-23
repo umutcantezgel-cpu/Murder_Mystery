@@ -4598,5 +4598,60 @@
   "nachspiel_zu": "Bleibt zu, bis die Anklage stimmt",
   "@nachspiel_zu": {
     "description": "Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag"
-  }
+  },
+  "tipp_verstanden": "Verstanden",
+  "tipp_zuhoeren_titel": "Erst einmal zuhören",
+  "tipp_zuhoeren": "Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.",
+  "tipp_fragen_titel": "Du stellst die Fragen",
+  "tipp_fragen": "Tippe eine Frage an, dann steht die Antwort darunter. Nicht alles davon stimmt. Später liest du jede Antwort im Notizbuch nach.",
+  "tipp_gespraech_titel": "Jetzt redet ihr",
+  "tipp_gespraech": "Die Gespräche führt ihr selbst, am Tisch oder im Videochat. Wer mit wem spricht, steht weiter unten. Die Uhr ist nur eine Hilfe: Weiter geht es, wenn ihr so weit seid.",
+  "tipp_karte_titel": "Mehrere Spuren, eine Wahl",
+  "tipp_karte": "{solo, select, ja{Zu jeder Frage leuchten auf der Karte mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.} other{Zu jeder Frage leuchten auf der Karte mehrere Spuren. Ihr könnt nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn ihr etwas tut.}}",
+  "@tipp_karte": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_wuerfel_titel": "Keine Angst vor Pech",
+  "tipp_wuerfel": "{solo, select, ja{Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versuchst du es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.} other{Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versucht ihr es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.}}",
+  "@tipp_wuerfel": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_wahl_titel": "Helfen oder nicht?",
+  "tipp_wahl": "{solo, select, ja{Jede Person am Tisch wählt geheim, ob sie dir hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er dich vielleicht in die Irre.} other{Jede Person wählt geheim, ob sie bei der Suche hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er euch vielleicht in die Irre.}}",
+  "@tipp_wahl": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_resuemee_titel": "Eine Runde ist geschafft",
+  "tipp_resuemee": "{solo, select, ja{Hier steht, wer nach deinen Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.} other{Hier steht, wer nach euren Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.}}",
+  "@tipp_resuemee": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_anklage_titel": "Kein Grund zur Eile",
+  "tipp_anklage": "{solo, select, ja{Eine dieser vier Personen war es. Schlag im Notizbuch nach, was du gefunden hast. Liegst du daneben, erfährst du am Ende trotzdem die ganze Wahrheit.} other{Eine dieser vier Personen war es. Schlagt im Notizbuch nach, was ihr gefunden habt. Liegt ihr daneben, erfahrt ihr am Ende trotzdem die ganze Wahrheit.}}",
+  "@tipp_anklage": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_schalter_titel": "Zum ersten Mal dabei?",
+  "tipp_schalter": "Hinweise für Neulinge",
+  "tipp_schalter_hinweis": "Kleine Zettel erklären, was zum ersten Mal vorkommt."
 }

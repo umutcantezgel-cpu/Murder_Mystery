@@ -5241,4 +5241,98 @@ class LDe extends L {
 
   @override
   String get nachspiel_zu => 'Bleibt zu, bis die Anklage stimmt';
+
+  @override
+  String get tipp_verstanden => 'Verstanden';
+
+  @override
+  String get tipp_zuhoeren_titel => 'Erst einmal zuhören';
+
+  @override
+  String get tipp_zuhoeren =>
+      'Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.';
+
+  @override
+  String get tipp_fragen_titel => 'Du stellst die Fragen';
+
+  @override
+  String get tipp_fragen =>
+      'Tippe eine Frage an, dann steht die Antwort darunter. Nicht alles davon stimmt. Später liest du jede Antwort im Notizbuch nach.';
+
+  @override
+  String get tipp_gespraech_titel => 'Jetzt redet ihr';
+
+  @override
+  String get tipp_gespraech =>
+      'Die Gespräche führt ihr selbst, am Tisch oder im Videochat. Wer mit wem spricht, steht weiter unten. Die Uhr ist nur eine Hilfe: Weiter geht es, wenn ihr so weit seid.';
+
+  @override
+  String get tipp_karte_titel => 'Mehrere Spuren, eine Wahl';
+
+  @override
+  String tipp_karte(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Zu jeder Frage leuchten auf der Karte mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.',
+      'other': 'Zu jeder Frage leuchten auf der Karte mehrere Spuren. Ihr könnt nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn ihr etwas tut.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_wuerfel_titel => 'Keine Angst vor Pech';
+
+  @override
+  String tipp_wuerfel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versuchst du es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.',
+      'other': 'Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versucht ihr es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_wahl_titel => 'Helfen oder nicht?';
+
+  @override
+  String tipp_wahl(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Jede Person am Tisch wählt geheim, ob sie dir hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er dich vielleicht in die Irre.',
+      'other': 'Jede Person wählt geheim, ob sie bei der Suche hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er euch vielleicht in die Irre.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_resuemee_titel => 'Eine Runde ist geschafft';
+
+  @override
+  String tipp_resuemee(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Hier steht, wer nach deinen Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.',
+      'other': 'Hier steht, wer nach euren Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_anklage_titel => 'Kein Grund zur Eile';
+
+  @override
+  String tipp_anklage(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Eine dieser vier Personen war es. Schlag im Notizbuch nach, was du gefunden hast. Liegst du daneben, erfährst du am Ende trotzdem die ganze Wahrheit.',
+      'other': 'Eine dieser vier Personen war es. Schlagt im Notizbuch nach, was ihr gefunden habt. Liegt ihr daneben, erfahrt ihr am Ende trotzdem die ganze Wahrheit.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_schalter_titel => 'Zum ersten Mal dabei?';
+
+  @override
+  String get tipp_schalter => 'Hinweise für Neulinge';
+
+  @override
+  String get tipp_schalter_hinweis =>
+      'Kleine Zettel erklären, was zum ersten Mal vorkommt.';
 }

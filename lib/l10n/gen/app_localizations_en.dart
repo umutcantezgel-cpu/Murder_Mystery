@@ -1637,7 +1637,7 @@ class LEn extends L {
   String get ach_lang_desc => 'Play a long evening to the very end.';
 
   @override
-  String get ach_alle_enden => 'Every which way';
+  String get ach_alle_enden => 'Every ending once';
 
   @override
   String get ach_alle_enden_desc => 'Reach all four endings in one case.';
@@ -3558,7 +3558,7 @@ class LEn extends L {
 
   @override
   String get platten_hinweis =>
-      'Every case you have played brings its music along. Tap a record and it plays at the agency.';
+      'Every case you have played brings its music along. Tap a record and it plays at the agency. Another tap turns it over.';
 
   @override
   String get platten_leer => 'Still sealed';
@@ -5227,4 +5227,98 @@ class LEn extends L {
 
   @override
   String get nachspiel_zu => 'Stays shut until you accuse the right person';
+
+  @override
+  String get tipp_verstanden => 'Got it';
+
+  @override
+  String get tipp_zuhoeren_titel => 'Just listen for now';
+
+  @override
+  String get tipp_zuhoeren =>
+      'Everyone here tells their own version of the night. Not all of it is true. You can read every statement again later in your notebook.';
+
+  @override
+  String get tipp_fragen_titel => 'You ask the questions';
+
+  @override
+  String get tipp_fragen =>
+      'Tap a question and the answer appears below it. Not all of it is true. You can read every answer again later in your notebook.';
+
+  @override
+  String get tipp_gespraech_titel => 'Now it’s your turn to talk';
+
+  @override
+  String get tipp_gespraech =>
+      'You hold these conversations yourselves, around the table or on a video call. Who talks to whom is listed further down. The clock is only a guide. Move on whenever you are ready.';
+
+  @override
+  String get tipp_karte_titel => 'Several leads, one choice';
+
+  @override
+  String tipp_karte(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'For every question, several leads glow on the map. You can only follow one of them, and the case can still be solved. Night minutes are game time. They only pass when you do something.',
+      'other': 'For every question, several leads glow on the map. You can only follow one of them, and the case can still be solved. Night minutes are game time. They only pass when you do something.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_wuerfel_titel => 'No need to fear bad luck';
+
+  @override
+  String tipp_wuerfel(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'The die only decides how much time a find costs. After bad luck you try again, and the third attempt succeeds at the latest. You also get a token. It makes a later roll better.',
+      'other': 'The die only decides how much time a find costs. After bad luck you try again, and the third attempt succeeds at the latest. You also get a token. It makes a later roll better.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_wahl_titel => 'To help or not to help?';
+
+  @override
+  String tipp_wahl(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Everyone at the table secretly decides whether to help you. If enough of them do, the next clue is true. If not, it may lead you astray.',
+      'other': 'Everyone secretly decides whether to help with the search. If enough of you do, the next clue is true. If not, it may lead you astray.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_resuemee_titel => 'One round down';
+
+  @override
+  String tipp_resuemee(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'This is who is still a suspect after everything you have found. What people merely claimed does not count here.',
+      'other': 'This is who is still a suspect after everything you have found. What people merely claimed does not count here.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_anklage_titel => 'No need to rush';
+
+  @override
+  String tipp_anklage(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'One of these four people did it. Look up what you have found in your notebook. If you get it wrong, you will still learn the whole truth at the end.',
+      'other': 'One of these four people did it. Look up what you have found in your notebook. If you get it wrong, you will still learn the whole truth at the end.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tipp_schalter_titel => 'First time playing?';
+
+  @override
+  String get tipp_schalter => 'Hints for newcomers';
+
+  @override
+  String get tipp_schalter_hinweis =>
+      'Small notes explain whatever comes up for the first time.';
 }

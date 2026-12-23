@@ -4,6 +4,7 @@ import 'package:mordakte_core/mordakte_core.dart' show TischPaarung;
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
 import '../aussage_stimme.dart';
+import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -37,6 +38,7 @@ class BefragungBildschirm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const ErstHinweis(Ersthinweis.fragen, solo: true, rand: EdgeInsets.only(top: 8, bottom: 20)),
           ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
           const SizedBox(height: 20),
           BefragungsListe(sitzung: s, onFrage: s.befragen),

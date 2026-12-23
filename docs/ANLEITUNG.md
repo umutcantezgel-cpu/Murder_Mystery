@@ -388,6 +388,12 @@ Anklage → Finale → Auflösung → Ende → Belohnung.** Die Einstimmung gibt
 Sendeschluss 1961, in Mord im Abendfrieden und in Das rote Siegel, mit dem Schalter „Vorgeschichte und
 Vorstellung“, das Vorspiel nur im langen Abend.
 
+**Hinweise für Neulinge.** Beim ersten Abend liegt an den wichtigen Stellen ein kleiner Zettel. Er erklärt, was dort zum
+ersten Mal vorkommt: Gespräche, Fragen, Entscheidung auf der Karte, Würfel, Gruppenwahl, Resümee und Anklage. Er
+hält nichts auf. **Verstanden** räumt ihn weg, sonst verschwindet er mit dem Abschnitt. Nach dem ersten Abend
+kommen keine Zettel mehr. Spielen neue Leute mit, schaltest du sie beim Einrichten unter **Zum ersten Mal
+dabei?** wieder ein.
+
 **Einstimmung.** Sie kommt nach dem Rollenlesen, vor allem anderen.
 
 - **Vorgeschichte:** sieben kurze Teile, zusammen etwa fünf Minuten. Im Schlosskeller erzählen sie vom Schloss, von
@@ -552,7 +558,8 @@ Randnotiz, die noch fehlt, etwa nach einem Umweg.
 
 ### Anklage, Finale, Auflösung
 
-- **Anklage.** Der Detektiv klagt eine der vier Verdächtigen an. Das ist endgültig.
+- **Anklage.** Der Detektiv klagt eine der vier Verdächtigen an. Das ist endgültig. Vorher könnt ihr noch einmal im
+  **Notizbuch** nachschlagen.
 - **Finale.** Eine Rückblende spielt die Nacht nach. Danach liest der Erzähler den Schluss. Mit „Dein Moment“
   liest er vorher einen Satz zum Tischbonus, wenn es einen gibt (Abschnitt 7).
 - **Auflösung.** Zu jeder Rolle steht, was sie wirklich getan hat. Mit „Dein Moment“ kommt mehr dazu

@@ -4,6 +4,7 @@ import 'package:mordakte_core/runden.dart';
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
 import '../aussage_stimme.dart';
+import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -77,6 +78,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (_nummer == 0) ...[
+                  const ErstHinweis(Ersthinweis.zuhoeren, solo: true, rand: EdgeInsets.only(top: 8, bottom: 20)),
                   ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
                   const SizedBox(height: 20),
                 ],
