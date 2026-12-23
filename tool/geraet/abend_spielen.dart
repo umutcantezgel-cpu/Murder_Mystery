@@ -280,7 +280,7 @@ class _Spieler {
 
   /// Eine Datei bauen und dem System übergeben: Speichern-Dialog auf Android, Teilen-Fenster auf iOS.
   Future<void> _datei() async {
-    if (!await _tippen(_knopf(_l.detektei_druck_pdfs), 'PDFs')) throw StateError('Keine PDFs in der Detektei');
+    if (!await _tippen(find.byTooltip(_l.detektei_druck_pdfs), 'PDFs') && !await _tippen(_knopf(_l.detektei_druck_pdfs), 'PDFs')) throw StateError('Keine PDFs in der Detektei');
     await _warten(3000);
     await _bild('pdfs');
     if (!await _tippen(_knopf(_l.detektei_druck_vorbereiten), 'Druckmappe vorbereiten')) throw StateError('Druckmappe lässt sich nicht vorbereiten');
