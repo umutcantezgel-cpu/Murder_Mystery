@@ -103,6 +103,7 @@ class FloorPainter {
         _tiles(c, g, base, alt, rng);
       case 'stone' when kulisse == 'motel':
         _terrazzo(c, g, base, alt, rng);
+        if (!g.outdoor) _emblem(c, g, props, base, alt);
       case 'stone':
         _stone(c, g, base, alt, rng);
       case 'metal':
@@ -178,6 +179,7 @@ class FloorPainter {
       // Angewehter Schnee entlang der Mauern, hinten dicker als vorn.
       for (final (dx, dy, dick) in const [(0, -1, 1.0), (-1, 0, 1.0), (0, 1, 0.7), (1, 0, 0.7)]) {
         if (!isWall(t.x + dx, t.y + dy)) continue;
+        _schneewehe(c, x, y, dx, dy, dick);
         for (var i = 0; i < 3; i++) {
           final s = (i + rng.nextDouble()) / 3, tief = (0.14 + rng.nextDouble() * 0.2) * dick;
           final m = dx == 0 ? Offset(x + s, dy < 0 ? y : y + 1) : Offset(dx < 0 ? x : x + 1, y + s);
@@ -186,6 +188,33 @@ class FloorPainter {
         }
       }
     }
+  }
+
+  /// Geschlossene Wehe am Fuß der Mauer mit weicher Kante zum Hof und blauem
+  /// Schatten davor. Die Tiefe hängt am Ort, damit Nachbarkacheln anschließen.
+  void _schneewehe(Canvas c, double x, double y, int dx, int dy, double dick) {
+    final laengs = dx == 0;
+    double tief(double s) {
+      final o = laengs ? x + s : y + s, q = laengs ? y : x;
+      return dick * (0.24 + 0.09 * math.sin(o * 1.7 + q) + 0.06 * math.sin(o * 4.3 + q * 2.1));
+    }
+
+    Offset p(double s, double t) => laengs ? Offset(x + s, dy < 0 ? y + t : y + 1 - t) : Offset(dx < 0 ? x + t : x + 1 - t, y + s);
+    Path wehe(double mehr) {
+      final w = Path()..moveTo(p(-0.02, -0.02).dx, p(-0.02, -0.02).dy);
+      for (var i = 0; i <= 8; i++) {
+        final s = i / 8, q = p(s * 1.04 - 0.02, tief(s) + mehr);
+        w.lineTo(q.dx, q.dy);
+      }
+      final e = p(1.02, -0.02);
+      return w
+        ..lineTo(e.dx, e.dy)
+        ..close();
+    }
+
+    c.drawPath(wehe(0.07), Paint()..color = withAlpha(const Color(0xFF2A3B5A), 0.3));
+    c.drawPath(wehe(0.02), Paint()..color = const Color(0xFFB4C4DC));
+    c.drawPath(wehe(-0.05), Paint()..color = const Color(0xFFE6EEF9));
   }
 
   // --- Stile ---------------------------------------------------------------
@@ -503,6 +532,112 @@ class FloorPainter {
     _sheen(c, g, 0.09);
   }
 
+  /// Eingelegtes Sonnenbild mit Palme und Wellen, wo im Raum am meisten Platz
+  /// ist: das Zeichen des Hauses in Messing und buntem Stein.
+  void _emblem(Canvas c, FloorGroup g, Map<Pt, PropDef> props, Color base, Color alt) {
+    final kacheln = g.tiles.toSet();
+    var m = Offset.zero, r = 0.0;
+    for (final t in g.tiles) {
+      for (final mitte in [Offset(t.x + 0.5, t.y + 0.5), Offset(t.x + 1.0, t.y + 1.0)]) {
+        var frei = 2.2;
+        for (var y = t.y - 3; y <= t.y + 4; y++) {
+          for (var x = t.x - 3; x <= t.x + 4; x++) {
+            if (kacheln.contains(Pt(x, y)) && !props.containsKey(Pt(x, y))) continue;
+            final dx = math.max(0.0, math.max(x - mitte.dx, mitte.dx - x - 1)), dy = math.max(0.0, math.max(y - mitte.dy, mitte.dy - y - 1));
+            frei = math.min(frei, math.sqrt(dx * dx + dy * dy));
+          }
+        }
+        if (frei > r + 0.01) (m, r) = (mitte, frei);
+      }
+    }
+    r -= 0.12;
+    if (r < 1.2) return;
+    final messing = mix(const Color(0xFFD0A65A), alt, 0.12);
+    final p = Paint(), linie = Paint()
+      ..color = messing
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.05;
+    c.save();
+    c.translate(m.dx, m.dy);
+    // „Oben“ ist auf dem Bildschirm die Diagonale der Bodenebene.
+    c.rotate(-math.pi / 4);
+    c.drawCircle(Offset.zero, r, p..color = shade(mix(pal.accent, alt, 0.55), -0.2));
+    for (var i = 0; i < 24; i++) {
+      final a = i * math.pi / 12;
+      c.drawPath(
+        Path()
+          ..moveTo(math.cos(a) * r * 0.82, math.sin(a) * r * 0.82)
+          ..lineTo(math.cos(a + 0.09) * r * 0.97, math.sin(a + 0.09) * r * 0.97)
+          ..lineTo(math.cos(a + 0.18) * r * 0.82, math.sin(a + 0.18) * r * 0.82)
+          ..close(),
+        p..color = i.isEven ? messing : shade(base, 0.2),
+      );
+    }
+    final innen = r * 0.8;
+    c.save();
+    c.clipPath(Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: innen)));
+    c.drawCircle(Offset.zero, innen, p..color = mix(const Color(0xFF3A2A5C), alt, 0.2));
+    // Sonne in Streifen, wie auf dem Schild am Haus.
+    final sonne = Offset(innen * 0.1, innen * 0.12);
+    for (final (k, f) in const [(0.66, Color(0xFFE2708A)), (0.52, Color(0xFFEE9A6C)), (0.37, Color(0xFFF6C978))]) {
+      c.drawCircle(sonne, innen * k, p..color = mix(f, alt, 0.14));
+    }
+    c.drawRect(Rect.fromLTRB(-innen, innen * 0.34, innen, innen), p..color = mix(const Color(0xFF2C8E96), alt, 0.18));
+    for (var i = 0; i < 3; i++) {
+      final y = innen * (0.42 + i * 0.17);
+      final welle = Path()..moveTo(-innen, y);
+      for (var k = 0; k < 8; k++) {
+        final x = -innen + (k + 1) * innen / 4;
+        welle.quadraticBezierTo(x - innen / 8, y + (k.isEven ? -0.09 : 0.09), x, y);
+      }
+      c.drawPath(welle, linie..color = mix(const Color(0xFFBFE6DF), alt, 0.1));
+    }
+    linie.color = messing;
+    // Palme: gebogener Stamm und sechs Wedel.
+    final krone = Offset(-innen * 0.26, -innen * 0.42);
+    final dunkel = p..color = mix(const Color(0xFF17323A), alt, 0.08);
+    c.drawPath(
+      Path()
+        ..moveTo(-innen * 0.5, innen * 0.48)
+        ..quadraticBezierTo(-innen * 0.44, 0, krone.dx - 0.03, krone.dy)
+        ..lineTo(krone.dx + 0.05, krone.dy)
+        ..quadraticBezierTo(-innen * 0.34, 0, -innen * 0.36, innen * 0.48)
+        ..close(),
+      dunkel,
+    );
+    for (final (dx, dy) in const [(-0.52, 0.12), (-0.42, -0.24), (-0.06, -0.42), (0.36, -0.3), (0.52, 0.06), (0.26, 0.3)]) {
+      final e = krone + Offset(dx, dy) * innen, q = krone + Offset(dx * 0.5, dy * 0.5 - 0.22) * innen;
+      c.drawPath(
+        Path()
+          ..moveTo(krone.dx, krone.dy)
+          ..quadraticBezierTo(q.dx, q.dy, e.dx, e.dy)
+          ..quadraticBezierTo(q.dx, q.dy + innen * 0.2, krone.dx, krone.dy)
+          ..close(),
+        dunkel,
+      );
+    }
+    c.restore();
+    c.drawCircle(Offset.zero, innen, linie);
+    c.drawCircle(Offset.zero, r, linie..strokeWidth = 0.07);
+    c.restore();
+  }
+
+  /// Fußmatte hinter einer Haustür, quer vor der Schwelle bei ([dx], [dy]).
+  void fussmatte(Canvas c, Pt t, int dx, int dy) {
+    final m = Offset(t.x + 0.5 + dx * 0.14, t.y + 0.5 + dy * 0.14);
+    final r = Rect.fromCenter(center: m, width: dx == 0 ? 0.84 : 0.54, height: dx == 0 ? 0.54 : 0.84);
+    const kokos = Color(0xFF8A6A42);
+    c.drawRRect(RRect.fromRectAndRadius(r.shift(const Offset(0.03, 0.03)), const Radius.circular(0.03)), Paint()..color = withAlpha(_black, 0.4));
+    c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.03)), Paint()..color = const Color(0xFF3B2C22));
+    c.drawRect(r.deflate(0.05), Paint()..color = kokos);
+    final faser = Paint()..strokeWidth = 0.012;
+    final rng = Rng(t.x * 53 + t.y * 17 + 3);
+    for (var i = 0; i < 70; i++) {
+      final o = Offset(r.left + 0.06 + rng.nextDouble() * (r.width - 0.12), r.top + 0.06 + rng.nextDouble() * (r.height - 0.12));
+      c.drawLine(o, o.translate(0.03, 0.012), faser..color = withAlpha(shade(kokos, rng.chance(0.5) ? 0.3 : -0.35), 0.7));
+    }
+  }
+
   void _metal(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
     final tread = Paint()..color = shade(base, 0.12);
     final tread2 = Paint()..color = withAlpha(_black, 0.25);
@@ -790,10 +925,93 @@ class FloorPainter {
     }
   }
 
+  /// Konfetti und ein paar Luftschlangen auf dem Boden eines Festsaals.
+  void konfetti(Canvas c, List<Pt> kacheln, Rng rng) {
+    const farben = [Color(0xFFD9564C), Color(0xFFEBC05A), Color(0xFF58B0A6), Color(0xFF9A80CC), Color(0xFFF1E6CC)];
+    final p = Paint();
+    for (final t in kacheln) {
+      final dicht = rng.chance(0.3) ? 11 : 4;
+      for (var i = 0; i < dicht; i++) {
+        final m = Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble());
+        p.color = withAlpha(farben[rng.nextInt(farben.length)], 0.85);
+        c.save();
+        c.translate(m.dx, m.dy);
+        c.rotate(rng.nextDouble() * math.pi);
+        c.drawRect(Rect.fromCenter(center: Offset.zero, width: 0.05, height: 0.03), p);
+        c.restore();
+      }
+      if (!rng.chance(0.1)) continue;
+      // Luftschlange: eine lose Spirale aus Papier.
+      final m = Offset(t.x + 0.3 + rng.nextDouble() * 0.4, t.y + 0.3 + rng.nextDouble() * 0.4);
+      final w = rng.nextDouble() * math.pi, zug = Offset(math.cos(w), math.sin(w)) * 0.5;
+      final linie = Path();
+      for (var i = 0; i <= 40; i++) {
+        final a = i * 0.5, q = m + zug * (i / 40 - 0.5) + Offset(math.cos(a), math.sin(a)) * 0.09;
+        i == 0 ? linie.moveTo(q.dx, q.dy) : linie.lineTo(q.dx, q.dy);
+      }
+      c.drawPath(linie.shift(const Offset(0.02, 0.02)), Paint()
+        ..color = withAlpha(_black, 0.3)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.03);
+      c.drawPath(linie, Paint()
+        ..color = farben[rng.nextInt(farben.length)]
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.028);
+    }
+  }
+
+  /// Borte aus Rauten und ein Feld aus kleinen Blüten für die großen Teppiche
+  /// der Festsäle: Von ihnen sieht man vor allem den Rand.
+  void _teppichmuster(Canvas c, Rect r, Color col) {
+    const gold = Color(0xFFC9A24C), hell = Color(0xFFE6D5AE);
+    final innen = r.deflate(0.52);
+    c.drawPath(
+      Path.combine(PathOperation.difference, Path()..addRect(r.deflate(0.26)), Path()..addRect(innen)),
+      Paint()..color = shade(col, -0.34),
+    );
+    c.drawRect(innen, Paint()
+      ..color = withAlpha(gold, 0.8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.025);
+    final p = Paint();
+    void raute(Offset m, double g, Color f) => c.drawPath(Path()..addPolygon([m.translate(0, -g), m.translate(g, 0), m.translate(0, g), m.translate(-g, 0)], true), p..color = f);
+    final band = r.deflate(0.39);
+    void borte(Offset a, Offset b) {
+      final n = ((b - a).distance / 0.34).round();
+      for (var i = 0; i < n; i++) {
+        final m = Offset.lerp(a, b, i / n)!;
+        raute(m, 0.095, withAlpha(i.isEven ? gold : hell, 0.85));
+        raute(m, 0.045, shade(col, i.isEven ? -0.3 : 0.05));
+      }
+    }
+
+    borte(band.topLeft, band.topRight);
+    borte(band.topRight, band.bottomRight);
+    borte(band.bottomRight, band.bottomLeft);
+    borte(band.bottomLeft, band.topLeft);
+    // Feld: versetzte Blüten aus vier Blättern.
+    final feld = innen.deflate(0.2);
+    final nx = math.max(1, (feld.width / 0.5).round()), ny = math.max(1, (feld.height / 0.5).round());
+    for (var y = 0; y <= ny; y++) {
+      for (var x = 0; x <= nx; x++) {
+        final m = Offset(feld.left + feld.width * x / nx, feld.top + feld.height * y / ny);
+        if ((x + y).isEven) {
+          for (final o in const [Offset(0.055, 0), Offset(-0.055, 0), Offset(0, 0.055), Offset(0, -0.055)]) {
+            c.drawCircle(m + o, 0.04, p..color = withAlpha(hell, 0.5));
+          }
+          c.drawCircle(m, 0.026, p..color = gold);
+        } else {
+          raute(m, 0.05, withAlpha(gold, 0.45));
+        }
+      }
+    }
+  }
+
   /// Teppich über [feld] (ganze Kacheln): einzeln eine Brücke, in Reihe ein
   /// durchgehender Läufer mit Medaillons.
-  void teppich(Canvas c, Rect feld) {
-    final col = mix(pal.danger, const Color(0xFF5A1E26), 0.55);
+  void teppich(Canvas c, Rect feld, [Color? farbe]) {
+    final col = farbe ?? mix(pal.danger, const Color(0xFF5A1E26), 0.55);
+    final garn = farbe == null ? pal.trim : const Color(0xFFC9A24C);
     final laengs = feld.width >= feld.height;
     final schmal = math.min(feld.width, feld.height) <= 1;
     final lang = math.max(feld.width, feld.height) > 1;
@@ -805,11 +1023,12 @@ class FloorPainter {
     c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.04)), Paint()..color = shade(col, -0.25));
     c.drawRect(r.deflate(0.1), Paint()..color = col);
     final gold = Paint()
-      ..color = withAlpha(pal.trim, 0.75)
+      ..color = withAlpha(garn, 0.75)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.035;
     c.drawRect(r.deflate(0.14), gold);
     c.drawRect(r.deflate(0.24), gold..strokeWidth = 0.015);
+    if (farbe != null) _teppichmuster(c, r, col);
     // Medaillons längs der Mitte, dazwischen kleine Blüten
     final strecke = (laengs ? r.width : r.height) - 0.6, quer = (laengs ? r.height : r.width) / 2 - 0.3;
     final n = math.max(1, (strecke / 1.25).floor());
@@ -819,13 +1038,13 @@ class FloorPainter {
       final m = laengs ? Offset(s, r.center.dy) : Offset(r.center.dx, s);
       final (dx, dy) = laengs ? (hl, hq) : (hq, hl);
       final med = Path()..addPolygon([m.translate(0, -dy), m.translate(dx, 0), m.translate(0, dy), m.translate(-dx, 0)], true);
-      c.drawPath(med, Paint()..color = withAlpha(pal.trim, 0.35));
+      c.drawPath(med, Paint()..color = withAlpha(garn, 0.35));
       c.drawPath(med, gold..strokeWidth = 0.02);
       c.drawPath(Path()..addPolygon([m.translate(0, -dy * 0.55), m.translate(dx * 0.55, 0), m.translate(0, dy * 0.55), m.translate(-dx * 0.55, 0)], true), Paint()..color = shade(col, -0.3));
-      c.drawCircle(m, 0.08, Paint()..color = withAlpha(pal.trim, 0.6));
+      c.drawCircle(m, 0.08, Paint()..color = withAlpha(garn, 0.6));
       if (i > 0) {
         final z = laengs ? m.translate(-strecke / n / 2, 0) : m.translate(0, -strecke / n / 2);
-        c.drawCircle(z, 0.05, Paint()..color = withAlpha(pal.trim, 0.45));
+        c.drawCircle(z, 0.05, Paint()..color = withAlpha(garn, 0.45));
       }
     }
     // Fransen an den Enden

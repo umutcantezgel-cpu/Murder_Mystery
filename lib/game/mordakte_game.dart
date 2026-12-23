@@ -311,8 +311,9 @@ class MordakteGame extends Game with KeyboardEvents {
   bool _introOffen = false;
 
   /// Der Schwenk läuft nach Wanduhr: Auf langsamen Geräten (gekappte
-  /// Bildzeit) dauert er sonst ewig.
+  /// Bildzeit) dauert er sonst ewig. Ist die Spielzeit weiter, gilt sie.
   final Stopwatch _introUhr = Stopwatch();
+  double _introZeit = 0;
 
   /// Kinobalken während des Schwenks (1 = voll, blendet zum Ende aus).
   double _introBalken = 0;
@@ -1030,7 +1031,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_moveAmt < 0.4 || !_hasPos) return;
     final raum = _grid?.roomAtPos(_px, _py);
     final aussen = raum?.outdoor ?? false;
-    final boden = raum?.floor ?? 'stone';
+    final boden = _scene?.aufTeppich(_px, _py) ?? false ? 'carpet' : raum?.floor ?? 'stone';
     final wetter = _scene?.scenario.theme.weather;
     final (name, laut) = switch (boden) {
       'snow' => ('schritt_schnee', 0.35),
@@ -1409,6 +1410,7 @@ class MordakteGame extends Game with KeyboardEvents {
       _introOffen = false;
       if (_ext != null && festeKamera == null && !ruhig && _introGespielt.add(_scenarioId ?? '')) {
         _intro = 0;
+        _introZeit = 0;
         _introUhr
           ..reset()
           ..start();
@@ -1418,17 +1420,26 @@ class MordakteGame extends Game with KeyboardEvents {
       if (ruhig || festeKamera != null || stick.distance > 0.05 || _tippWeg != null || _keyboardDir().distance > 0.05) {
         _intro = -1;
       } else {
-        const dauer = 3.4;
-        _intro = _introUhr.elapsedMicroseconds / 1e6 / dauer;
+        const halt = 1.4, dauer = 4.6;
+        _introZeit = math.max(_introZeit + dt, _introUhr.elapsedMicroseconds / 1e6);
+        _intro = _introZeit / dauer;
         if (_intro < 1) {
           final m = _scene!.map;
-          final mitte = Iso.toScreen(m.width / 2, m.height / 2, 0.4);
-          final breite = (m.width + m.height) * Iso.halfW;
-          final weit = math.min(_zoom, (_freierBereich().width / breite * 1.35).clamp(0.3, 2.0));
-          final t = ((_intro * dauer - 0.8) / (dauer - 0.8)).clamp(0.0, 1.0);
-          final e = t * t * (3 - 2 * t);
-          _zoom = weit + (_zoom - weit) * e;
-          _cam = Offset.lerp(mitte, targetCam, e)!;
+          final frei = _freierBereich();
+          // Weit genug für das ganze Haus samt Kulisse dahinter; im Hochformat
+          // etwas näher, sonst bleibt es klein.
+          final weit = math.min(_zoom, math.min(frei.width / ((m.width + m.height) * Iso.halfW * (frei.width < frei.height ? 0.86 : 1.1)), frei.height * 0.8 / ((m.width + m.height) * Iso.halfH * 1.05 + 90)).clamp(0.2, 2.0));
+          final s = _intro * dauer, t = ((s - halt) / (dauer - halt)).clamp(0.0, 1.0);
+          final e = t * t * t * (t * (t * 6 - 15) + 10);
+          final ziel = _zoom;
+          // Schon beim Halten zieht die Kamera kaum merklich heran.
+          final start = weit * (1 + 0.05 * math.min(1, s / halt));
+          _zoom = start * math.pow(ziel / start, e);
+          final mitte = Iso.toScreen(m.width / 2, m.height / 2, 0.8) + (Offset(size.x / 2, size.y * _camY) - frei.center) / _zoom;
+          // So wandert die Kamera, dass sie auf den Detektiv zufliegt statt
+          // erst seitlich zu fahren.
+          final naeher = ziel - start < 1e-3 ? e : (1 / start - 1 / _zoom) / (1 / start - 1 / ziel);
+          _cam = Offset.lerp(mitte, targetCam, naeher)!;
           _introBalken = 1 - e;
           _camInit = true;
           return;
@@ -2594,7 +2605,10 @@ class MordakteGame extends Game with KeyboardEvents {
       bild,
       Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
       Rect.fromLTWH(welt.left, welt.top, bild.width / _nebelRes, bild.height / _nebelRes),
-      Paint()..filterQuality = FilterQuality.low,
+      // Beim Eröffnungsflug ist das ganze Haus zu ahnen, nur die Leute nicht.
+      Paint()
+        ..filterQuality = FilterQuality.low
+        ..color = withAlpha(const Color(0xFF000000), 1 - 0.6 * _introBalken),
     );
   }
 

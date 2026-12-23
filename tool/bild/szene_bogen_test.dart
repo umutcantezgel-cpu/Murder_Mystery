@@ -2,7 +2,7 @@
 // als PNG, so wie der Renderer sie im Abend zeigt. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/szene_bogen_test.dart  →  build/bild/szene_<akte>_<nr>.png
 // Mit AKTE=<id> nur eine Akte, BREITE/HOEHE für das Format (Vorgabe 844 × 390 quer),
-// SKALA für die Auflösung (Vorgabe 2), ZOOM für den Benutzer-Zoom, ORT=x,y für eine Stelle,
+// SKALA für die Auflösung (Vorgabe 2), ZOOM für den Benutzer-Zoom, ORT=x,y (mehrere mit ;) für feste Stellen,
 // FOLGE=<n> und TAKT=<Sekunden> für eine Bildfolge.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -35,10 +35,10 @@ void main() {
       final graph = daten.kanon.graph;
       final figuren = daten.karte.figuren;
       // Stellen: bei jeder dritten Figur, einen Schritt davor.
-      final fest = _env('ORT')?.split(',').map(double.parse).toList();
+      final fest = _env('ORT')?.split(';').map((o) => o.split(',').map(double.parse).toList());
       final raster = daten.szenario.map;
       final stellen = fest != null
-          ? [(fest[0], fest[1])]
+          ? [for (final o in fest) (o[0], o[1])]
           : [
               for (var i = 0; i < figuren.length && i < 16; i += figuren.length > 10 ? 5 : 2)
                 (figuren[i].x + 1.0, figuren[i].y + 1.0),
