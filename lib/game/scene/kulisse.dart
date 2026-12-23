@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'hafen_bauten.dart';
 import 'iso_pen.dart';
@@ -32,10 +33,33 @@ import 'zug.dart';
 class KulissenStueck {
   final Rect dst;
   final Rect quelle;
-  final Image? bild;
-  final Picture? ersatz;
+  Image? _bild;
+  Picture? ersatz;
 
-  KulissenStueck(this.dst, this.quelle, this.bild, this.ersatz);
+  /// Backt das Bild erst, wenn das Stück zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
+  Image? Function()? _spaeter;
+
+  Image? get bild {
+    if (_spaeter case final backe?) {
+      _spaeter = null;
+      _bild = backe();
+      if (_bild != null) {
+        ersatz?.dispose();
+        ersatz = null;
+      }
+    }
+    return _bild;
+  }
+
+  KulissenStueck(this.dst, this.quelle, this._bild, this.ersatz);
+
+  KulissenStueck.spaet(this.dst, this.quelle, this._spaeter, this.ersatz);
+
+  void dispose() {
+    _spaeter = null;
+    _bild?.dispose();
+    ersatz?.dispose();
+  }
 }
 
 /// Kulisse rund um die Karte (M4, nur Darstellung): Gelände, Bäume, Gleise
@@ -107,8 +131,7 @@ class Kulisse {
   void dispose() {
     schloss?.dispose();
     for (final s in stuecke) {
-      s.bild?.dispose();
-      s.ersatz?.dispose();
+      s.dispose();
     }
   }
 }
@@ -1056,21 +1079,29 @@ class _Plan {
       _zeichneZelle(c, tiles, ds, maske);
       c.restore();
       final welt = rec.endRecording();
-      Image? bild;
-      try {
-        final rec2 = PictureRecorder();
-        final c2 = Canvas(rec2);
-        c2.scale(res);
-        c2.translate(-gross.left, -gross.top);
-        c2.drawPicture(welt);
-        final pic = rec2.endRecording();
-        bild = pic.toImageSync((gross.width * res).ceil(), (gross.height * res).ceil());
-        pic.dispose();
-      } catch (_) {
-        bild = null;
+      Image? backe() {
+        try {
+          final rec2 = PictureRecorder();
+          final c2 = Canvas(rec2);
+          c2.scale(res);
+          c2.translate(-gross.left, -gross.top);
+          c2.drawPicture(welt);
+          final pic = rec2.endRecording();
+          final bild = pic.toImageSync((gross.width * res).ceil(), (gross.height * res).ceil());
+          pic.dispose();
+          return bild;
+        } catch (_) {
+          return null;
+        }
       }
+
       final quelle = Rect.fromLTWH(rand * res, rand * res, zelle * res, zelle * res);
       final ziel = rect.translate(0, tiefer * Iso.unitZ);
+      if (Schonung.an && tiefer == 0) {
+        stuecke.add(KulissenStueck.spaet(ziel, quelle, backe, welt));
+        continue;
+      }
+      final bild = backe();
       if (bild != null) {
         welt.dispose();
         stuecke.add(KulissenStueck(ziel, quelle, bild, null));
