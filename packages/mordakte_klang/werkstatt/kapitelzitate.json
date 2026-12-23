@@ -1,4 +1,8 @@
 {
+ "post": [
+  {"de": "Eine Karte!", "wer": "walter"},
+  {"de": "Zu spät für Weihnachten", "wer": "tamme"}
+ ],
  "geschichte_01": [
   {"de": "Es ist offen. Es war immer offen.", "wer": "marlies"}
  ],
