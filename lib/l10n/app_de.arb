@@ -6139,6 +6139,10 @@
   "@profil_reiter_einstellungen": {
     "description": "Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand."
   },
+  "profil_geschichte_abzeichen": "Abzeichen der langen Geschichte",
+  "@profil_geschichte_abzeichen": {
+    "description": "Zeile unter den Medaillen im Profil, führt zu den Abzeichen von „Die andere Hälfte“."
+  },
   "profil_medaillen": "Medaillen",
   "@profil_medaillen": {
     "description": "Überschrift über den Erfolgen im Profil."

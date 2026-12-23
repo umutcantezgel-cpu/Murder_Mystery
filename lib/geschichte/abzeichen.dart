@@ -201,7 +201,10 @@ class _Marke extends CustomPainter {
 
 /// Alle Abzeichen auf einen Blick (Route `/geschichte/abzeichen`).
 class AbzeichenSeite extends StatefulWidget {
-  const AbzeichenSeite({super.key});
+  const AbzeichenSeite({super.key, this.zurueck = Routes.geschichte});
+
+  /// Wohin „Zurück“ führt: in die Geschichte oder ins Profil.
+  final String zurueck;
 
   @override
   State<AbzeichenSeite> createState() => _AbzeichenSeiteState();
@@ -238,7 +241,7 @@ class _AbzeichenSeiteState extends State<AbzeichenSeite> {
                 marke: snap.data?.titel,
                 titel: l.abzeichen_seite,
                 untertitel: stand == null ? null : l.abzeichen_zahl(da, stand.length),
-                aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.geschichte))],
+                aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(widget.zurueck))],
                 child: stand == null
                     ? Text(snap.hasError ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise)
                     : LayoutBuilder(

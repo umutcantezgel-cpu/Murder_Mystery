@@ -11305,6 +11305,12 @@ abstract class L {
   /// **'Einstellungen'**
   String get profil_reiter_einstellungen;
 
+  /// Zeile unter den Medaillen im Profil, führt zu den Abzeichen von „Die andere Hälfte“.
+  ///
+  /// In de, this message translates to:
+  /// **'Abzeichen der langen Geschichte'**
+  String get profil_geschichte_abzeichen;
+
   /// Überschrift über den Erfolgen im Profil.
   ///
   /// In de, this message translates to:

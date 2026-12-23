@@ -6709,6 +6709,9 @@ class LDe extends L {
   String get profil_reiter_einstellungen => 'Einstellungen';
 
   @override
+  String get profil_geschichte_abzeichen => 'Abzeichen der langen Geschichte';
+
+  @override
   String get profil_medaillen => 'Medaillen';
 
   @override

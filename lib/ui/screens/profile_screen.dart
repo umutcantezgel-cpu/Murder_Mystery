@@ -39,14 +39,17 @@ import 'sprachkarte.dart';
 /// - „Musik“: die Plattenkiste mit den Stücken der gespielten Akten.
 /// - „Einstellungen“: Sprache, Ton, Bildschirm, Stimmen, Spielstand und Rechtliches.
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.erfolge = false});
+
+  /// Gleich bei den Erfolgen aufschlagen.
+  final bool erfolge;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  int _reiter = 0;
+  late int _reiter = widget.erfolge ? 1 : 0;
 
   @override
   Widget build(BuildContext context) {
@@ -834,6 +837,8 @@ class _Erfolge extends StatelessWidget {
               );
             },
           ),
+          const SizedBox(height: MMass.s24),
+          _Weg(symbol: Icons.military_tech_outlined, text: l.profil_geschichte_abzeichen, onTap: () => context.go(Routes.geschichteAbzeichenAusProfil)),
         ],
       );
   }

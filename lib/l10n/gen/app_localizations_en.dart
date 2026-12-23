@@ -6684,6 +6684,9 @@ class LEn extends L {
   String get profil_reiter_einstellungen => 'Settings';
 
   @override
+  String get profil_geschichte_abzeichen => 'Badges of the long story';
+
+  @override
   String get profil_medaillen => 'Medals';
 
   @override

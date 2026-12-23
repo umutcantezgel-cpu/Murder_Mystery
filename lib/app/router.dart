@@ -113,6 +113,7 @@ abstract final class Routes {
   /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
   static const geschichte = '/geschichte';
   static const geschichteAbzeichen = '/geschichte/abzeichen';
+  static const geschichteAbzeichenAusProfil = '/geschichte/abzeichen?aus=profil';
   static const geschichteKartei = '/geschichte/kartei';
   static const geschichteAsservate = '/geschichte/asservate';
   static const geschichteWege = '/geschichte/wege';
@@ -156,6 +157,7 @@ abstract final class Routes {
   /// Deck-Bau der Sammlung (drei Plätze).
   static const sammlungDeck = '/sammlung/deck';
   static const profile = '/profile';
+  static const profilErfolge = '/profile?reiter=erfolge';
 
   // Entwickler- und Altrouten.
   static const cases = '/cases';
@@ -291,7 +293,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     ),
     GoRoute(
       path: Routes.geschichteAbzeichen,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, const AbzeichenSeite())),
+      pageBuilder: (c, s) {
+        final ziel = s.uri.queryParameters['aus'] == 'profil' ? Routes.profilErfolge : Routes.geschichte;
+        return _fade(c, s, _zurueckNach(ziel, AbzeichenSeite(zurueck: ziel)));
+      },
     ),
     GoRoute(
       path: Routes.geschichteWege,
@@ -361,7 +366,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.abendBelohnung, pageBuilder: (c, s) => _fade(c, s, const BelohnungSeite())),
     GoRoute(path: Routes.sammlung, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, const SammlungSeite()))),
     GoRoute(path: Routes.sammlungDeck, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.sammlung, const DeckSeite()))),
-    GoRoute(path: Routes.profile, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, const ProfileScreen()))),
+    GoRoute(path: Routes.profile, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, ProfileScreen(erfolge: s.uri.queryParameters['reiter'] == 'erfolge')))),
     // Entwickler- und Altrouten (nicht im Menü).
     GoRoute(path: Routes.klassik, pageBuilder: (c, s) => _fade(c, s, const HubScreen())),
     GoRoute(path: Routes.cases, pageBuilder: (c, s) => _fade(c, s, const CasesScreen())),
