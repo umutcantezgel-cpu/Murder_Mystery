@@ -155,7 +155,7 @@ Application → Steam Cloud, 1 MB und 10 Dateien je Person, dann Auto-Cloud:
 |---|---|---|---|
 | WinAppDataRoaming | `codayweb/Mordakte` | `shared_preferences.json` | alle (Cross-Platform) |
 
-1 MB reicht weit: Ein ganzer Abend mit 20 Personen belegt 8 KB (gemessen 2026-12-23), es liegt immer nur einer ab.
+1 MB reicht weit (gemessen 2026-12-23): Ein ganzer Abend mit 20 Personen belegt 8 KB, ein kleiner Online-Abend 4 KB.
 
 Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgDataHome`, Pfad ersetzen durch
 `de.codayweb.mordakte`. macOS bleibt draußen: Dort liegt der Spielstand in einem anderen Format.

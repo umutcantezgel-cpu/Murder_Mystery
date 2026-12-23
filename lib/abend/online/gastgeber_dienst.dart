@@ -131,6 +131,7 @@ class GastgeberDienst extends ChangeNotifier {
         akte: akte,
         festerGastgeber: true,
         gastgeberSitz: _sitzAus(meta),
+        detektiv: meta['detektiv'] == 'm' ? 'm' : 'w',
         katalog: katalog,
         abstecher: abstecher,
         // Rundenuhr und Diashow (M4): Dauer der Einrichtung, Bilder der Akte.

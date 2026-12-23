@@ -127,6 +127,7 @@ class SchlosskellerRaum implements AbendRaum {
     this.akte = 'schlosskeller',
     this.festerGastgeber = false,
     this.gastgeberSitz = Sitz.detektiv,
+    this.detektiv = 'm',
     KartenKatalog? katalog,
     List<AbstecherOrt> abstecher = const [],
     this.rundenMinuten = 30,
@@ -175,6 +176,10 @@ class SchlosskellerRaum implements AbendRaum {
   /// Kurzer oder langer Abend (M7b). Lang lebt die Rundenuhr über Gespräche
   /// und Entscheidungen ([UhrModul.lang]); sonst ändert sie nichts am Abend.
   final Abendfassung fassung;
+
+  /// Detektivin (`w`) oder Detektiv (`m`), wie eingerichtet: für das Bild in der
+  /// Lobby. Ab dem Start gilt, was die Nachricht `start` sagt.
+  final String detektiv;
 
   /// Einstimmung der Akte (Vorgeschichte und Vorstellung, A-063), wenn sie
   /// eingeschaltet ist; sonst `null` und der Abend wie bisher.
@@ -780,9 +785,9 @@ class SchlosskellerRaum implements AbendRaum {
       'kannWeiter': _kannWeiter,
       // In der Lobby liegt die Rollenzahl im Raum (`besetzung`).
       if (p == null && _sitze.rollen != null) 'rollen': _sitze.rollen,
+      if ((p?.spiel.einstellungen.detektiv ?? detektiv) == 'w') 'detektivGeschlecht': 'w',
       if (p != null) ...{
         'rollen': p.spiel.einstellungen.rollen,
-        if (p.spiel.einstellungen.detektiv == 'w') 'detektivGeschlecht': 'w',
         'restMinuten': p.restMinuten, 'marken': p.marken,
         if (vorleserSitz) ...{
           'erzaehlerLiest': fenster.isNotEmpty,
