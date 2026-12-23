@@ -283,7 +283,7 @@ def post(repo, arbeit, *nur):
     das ganze Blatt spricht, wer es geschrieben hat, und die Antwort, wer sie schickt (Besetzung unter `post`)."""
     tafel = json.loads((repo / f'content/sprachen/{KURZ}/geschichte.json').read_text())['texte'] if KURZ != 'de' else {}
     alle, personen, k = {}, leute(repo)['geschichte'], {'id': 'post', 'akte': 'geschichte'}
-    for f in json.loads((repo / 'content/geschichte/zustellungen.json').read_text())['faelle']:
+    for nummer, f in enumerate(json.loads((repo / 'content/geschichte/zustellungen.json').read_text())['faelle']):
         if nur and f['nach'] not in nur:
             continue
         t = alle.setdefault(f"kapitel/post_{f['nach']}", {})
@@ -291,11 +291,23 @@ def post(repo, arbeit, *nur):
         stuecke = [('zettel', [STIMME, 0], z) for z in f['zeilen']] + [('halb', [STIMME, 0], [x['text'] for x in f['halb']]), ('ganz', ganz, [x['text'] for x in f['ganz']])]
         for art, rolle, text in stuecke + [('antwort', antwort, z) for z in f['antwort']['zeilen']]:
             reden = rollen_der_reden(k, text, personen, None, []) if art == 'zettel' else []
+            # Was auf der Rückseite steht, hat jemand geschrieben, den man nie sieht: jedes Mal eine andere Stimme, dicht am Ohr.
+            for i, rede in enumerate(ZITAT.findall(text) if reden else ()):
+                if 'Aufgabe ' in rede:
+                    reden[i] = BESETZUNG['post']['aufgabe'][nummer % len(BESETZUNG['post']['aufgabe'])]
             text = am_stueck([tafel.get(z, z) for z in ([text] if isinstance(text, str) else text)])
             if any(reden) and len(ZITAT.findall(text)) != len(reden):
                 print('Zahl der Reden weicht ab:', f['id'], text)
                 reden = []
             t['|'.join([art, f"{f['id']}.{art}", str(len(t)), json.dumps(rolle), *(map(json.dumps, reden) if any(reden) else ())])] = text
+        # Ein Tonband oder ein Funkgerät unter den Aufgaben bringt sein eigenes Band mit.
+        for szene in (s['daten'].get('szene') or {} for s in f['schritte'] if 'daten' in s):
+            for wo, wer, text in kapitelzeilen({'raetsel': [{'szene': szene}]}):
+                if not wer:  # Morsezeichen
+                    continue
+                rolle = [*BESETZUNG['kapitel'][szene['kapitel']][wer][:2], TECHNIK[wo]]
+                band = alle.setdefault(f"kapitel/{szene['kapitel']}", {})
+                band['|'.join([wo, wer, str(len(band)), json.dumps(rolle)])] = tafel.get(text, text)
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')

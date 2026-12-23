@@ -1,7 +1,14 @@
 {
  "post": [
   {"de": "Eine Karte!", "wer": "walter"},
-  {"de": "Zu spät für Weihnachten", "wer": "tamme"}
+  {"de": "Zu spät für Weihnachten", "wer": "tamme"},
+  {"de": "Fluss", "wer": "tamme"},
+  {"de": "Oben, wo die Schafe sind", "wer": "tamme"},
+  {"de": "Wer schreibt denn so etwas an Kinder", "wer": "merle"},
+  {"de": "Ich darf Ihnen nicht sagen, für wen das war", "wer": "yilmaz"},
+  {"de": "Aber ich darf Ihnen sagen, dass ich mich", "wer": "yilmaz"},
+  {"de": "Einen hab ich noch", "wer": "walter"},
+  {"de": "Vierzig Jahre Dienst", "wer": "walter"}
  ],
  "geschichte_01": [
   {"de": "Es ist offen. Es war immer offen.", "wer": "marlies"}

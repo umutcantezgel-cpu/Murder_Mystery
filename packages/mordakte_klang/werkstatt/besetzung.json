@@ -102,6 +102,9 @@
     "sechste-saite": [["paul", -0.5], ["fantine", 0], ["azelma", 0]]
  },
  "kapitel": {
+  "post": {"yilmaz": ["vera", 0.5]},
+  "post_gleis_drei": {"loos": ["charles", 1]},
+  "post_funken": {"kapitaen": ["george", -2.5], "wetterfrau": ["eve", 0.5]},
   "*": {
    "nachtradio": ["vera", -1, "funk"], "marcy": ["vera", -1], "marlies": ["fantine", -3, "alt"], "fatma": ["eponine", 0], "merle": ["anna", 0], "jutta": ["jane", -1.5],
    "walter": ["paul", -2.5], "can": ["george", 2.5], "schneider": ["paul", -3], "rojda": ["eve", 0], "burgwart": ["michael", -2.5], "swantje": ["azelma", 0],
@@ -159,6 +162,7 @@
   "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
  },
  "post": {
+  "aufgabe": [["charles", 1.5, "nah"], ["jane", -2, "nah"], ["michael", 2, "nah"], ["vera", -2, "nah"], ["paul", 2.5, "nah"], ["eve", -1.5, "nah"], ["george", 1, "nah"]],
   "schluckauf": [["fantine", 0], ["paul", 0]],
   "bitter": [["mary", -0.5], ["george", -1.5]],
   "gruppenbild": [["michael", -1], ["michael", -1]],
