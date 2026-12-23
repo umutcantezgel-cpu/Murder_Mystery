@@ -6,6 +6,7 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/game/schleich_plan.dart';
 
 /// Spielt ein Kapitel mit den echten Regeln durch: Alles untersuchen, alles
 /// fragen, jeden Widerspruch finden. [wahl] ist die Nummer der Option.
@@ -113,6 +114,14 @@ void main() {
             if (karte.raumVon(o) == null) stumm.add('$id: $p steht bei $o nirgends');
           });
           for (final st in s.stellen) {
+            for (final h in s.handgriffe(st)) {
+              final gang = g.kapitel.raetselVon[h.raetsel]?.daten['gang'];
+              if (gang == null) continue;
+              final plan = SchleichPlan.fromJson((gang as Map).cast<String, Object?>())..baue(karte);
+              for (final p in plan.personen) {
+                if (!s.personen.containsKey(p)) stumm.add('$id: $p fehlt bei ${h.raetsel}');
+              }
+            }
             if (karte.raumVon(st.platz) == null) stumm.add('$id: ${st.id} liegt nirgends');
           }
         });

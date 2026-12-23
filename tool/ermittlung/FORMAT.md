@@ -212,6 +212,32 @@ Zwischen den Tischdecken liegt eine einzelne Socke. Sie sieht aus, als hätte si
 - Eine Stelle an einem Möbel oder an einer Tür (`ort=tuer_…`) geht vor: Dann öffnet man über die Stelle, und das Möbel bleibt danach offen stehen.
 - Vier bis sechs kleine Überraschungen je Kapitel lohnen sich. Wer in Schränke sieht, soll etwas finden.
 
+## Belauschen und Folgen
+Ein Rätsel mit `art=schleichen` läuft in der Spielwelt selbst: Man duckt sich hinter Sofas und Schränke, hört Wort für Wort mit oder folgt jemandem durchs Haus. Es hängt wie jedes Rätsel an einem `+griff … raetsel=…`. Regeln und alle Felder: `docs/SPIELWELT.md`.
+```
+@raetsel l_crane art=schleichen gibt=f_x
+# Stimmen am Kamin
+= Voices by the fire
+Mr Crane und Tilly stehen am Kamin. Sie haben dich nicht gehört.
+= Mr Crane and Tilly are standing by the fire. They haven't heard you.
+$ art: "belauschen"
+$ ort: "am_salonkamin"
+$ leute: ["anwalt", "zofe"]
+$ schwer: "leicht"
+$ ich: "am_laeufer"
++saetze
+anwalt: Eine Schere vergisst nichts.
+= A pair of scissors forgets nothing.
++entdeckt
+anwalt: Suchen Sie etwas?
+= Are you looking for something?
+! Was man danach denkt.
+= …
+```
+- Folgen: `$ art: "folgen"`, `$ wer: "zofe"`, `$ start: "am_salonkamin"`, `$ weg: ["table_14_10", {"ort": "tuer_hall_dining", "pause": 2, "umdrehen": true}]`, dazu `+verloren`.
+- `ich` stellt den Detektiv zu Beginn dorthin. Wer mitmacht, muss im Kapitel irgendwo stehen.
+- Wer entdeckt wird, darf es noch einmal versuchen. `wenn=entdeckt:l_crane` lässt die Leute später darauf zurückkommen: kein Muss, aber ein Vergnügen.
+
 ## Umfang und Ton
 Ziel sind 45 bis 60 Minuten: rund 4.500 Wörter, 15 bis 25 Stellen, drei bis vier Rätsel, ein bis zwei Verhöre, zwei bis vier Schlüsse, eine Entscheidung. Kein Fehler versperrt den Weg, jedes Ziel hat zwei bis drei Hilfen. Sätze kurz halten, sie werden später vorgelesen. Keine Gedankenstriche, kein Alkohol, nichts Gerauchtes, kein Blut.
 

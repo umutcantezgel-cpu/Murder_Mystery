@@ -225,6 +225,13 @@ class ErmittlungsStand extends ChangeNotifier {
     return _gib([...r.gibt, for (final f in gefunden) ...?r.funde[f]], r.geloest, dazu: 'raetsel:${r.id}');
   }
 
+  /// Beim Belauschen oder Folgen bemerkt worden: Die Leute erinnern sich daran
+  /// (`wenn=entdeckt:<rätsel>`), der Weg bleibt trotzdem offen.
+  void entdeckt(String raetsel) {
+    fehler++;
+    merke('entdeckt:$raetsel');
+  }
+
   /// Zwischenstand eines Rätsels, damit nichts verloren geht.
   Object? raetselStand(String id) => _raetsel[id];
   void merkeRaetsel(String id, Object? stand) => _raetsel[id] = stand;

@@ -17,7 +17,7 @@ WURZEL = Path(__file__).resolve().parents[2]
 QUELLEN = WURZEL / 'tool/ermittlung'
 ZIEL = WURZEL / 'content/ermittlung'
 TAFELN = WURZEL / 'content/sprachen/en'
-RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'handgriff'}
+RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'handgriff', 'schleichen'}
 
 
 class Fehler(Exception):
@@ -273,6 +273,21 @@ def lies(d, id_):
             r['text'] = []
             aus['raetsel'].append(r)
             continue
+        if art == 'schleichen':
+            # Ein Gang für lib/game/schleich_plan.dart: `$`-Werte, `+saetze`, dazu was geschieht, wenn es misslingt.
+            r['gang'] = {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}
+            r['art'] = art
+            for t in b.kinder:
+                if t.typ == 'saetze':
+                    r['gang']['saetze'] = [x for x in t.zeilen() if isinstance(x, dict)]
+                elif t.typ in ('entdeckt', 'verloren'):
+                    r[t.typ] = t.zeilen()
+                else:
+                    raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
+            if 'entdeckt' not in r or (r['gang']['art'] == 'folgen') != ('verloren' in r):
+                raise Fehler(f'Zeile {b.nr}: was geschieht, wenn man entdeckt wird (und beim Folgen: die Spur verliert)?')
+            aus['raetsel'].append(r)
+            continue
         for t in b.kinder:
             r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
         if art == 'auswahl':
@@ -404,6 +419,8 @@ def pruefe(k, orte, dinge, figuren, bleibende, ausfuehrlich):
                         m = f'griff:{s["id"]}.{h["id"]}'
                         if m not in getan and gilt(h.get('wenn'), da) and ('braucht' not in h or h['braucht'] in da):
                             if r := h.get('raetsel'):
+                                if raetsel[r]['art'] == 'schleichen':
+                                    gib(f'entdeckt:{r}', {})
                                 gib(f'raetsel:{r}', {'gibt': [*raetsel[r].get('gibt', []), *(x for l in raetsel[r].get('funde', {}).values() for x in l)]})
                             gib(m, h)
             for x in k.get('dinge', []):

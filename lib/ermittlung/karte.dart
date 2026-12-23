@@ -54,6 +54,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   /// Freie Kachel zu einem Platz: ein Ort liegt schon frei, vor ein Möbelstück
   /// stellt man sich.
   (double, double)? platz(Platz p) {
+    if (daten.kanon.graph.tueren[p.ort] case final t?) return _vorTuer(t);
     final z = _punkt(p);
     if (z == null || raster.canStand(z.$1, z.$2, Tuning.playerRadius)) return z;
     (double, double)? best;
@@ -70,6 +71,17 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
       }
     }
     return best;
+  }
+
+  /// Vor einer Tür: auf der Seite, auf der man schon ist, sonst dort, von wo sie aufgeht.
+  (double, double)? _vorTuer(Tuer t) {
+    final hier = raumHier, seite = hier == t.nach ? t.nach : t.von;
+    final k = t.kacheln.first;
+    for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]) {
+      final x = k.x + dx + 0.5, y = k.y + dy + 0.5;
+      if (daten.kanon.graph.raumAn(x, y)?.id == seite && raster.canStand(x, y, Tuning.playerRadius)) return (x, y);
+    }
+    return null;
   }
 
   (double, double)? _punkt(Platz p) {
@@ -177,7 +189,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste.
   @override
   Map<String, ZielArt> get wahl {
-    if (_still) return const {};
+    if (_still || schleichen != null) return const {};
     final sicht = sichtbareRaeume(detektivX, detektivY);
     bool da(Platz p) => sicht == null || sicht.contains(raumVon(p));
     return {
@@ -281,20 +293,20 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   @override
   void send(Command command) {
-    if (_still || entsorgt || command is! Interact) return;
+    if (_still || entsorgt || schleichen != null || command is! Interact) return;
     if (stand.stellen.where((s) => s.id == command.target).firstOrNull case final s?) return onZiel(stelle: s);
     final person = _person(command.target);
     if (stand.personen.containsKey(person)) onZiel(person: person);
   }
 
   @override
-  String? npcAktion(String npcId) => stand.kapitel.gespraechMit.containsKey(_person(npcId)) || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
+  String? npcAktion(String npcId) => schleichen != null ? null : stand.kapitel.gespraechMit.containsKey(_person(npcId)) || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
 
   @override
   bool npcUntersuchen(String npcId) => false;
 
   @override
-  String? hotspotAktion(String hotspotId) => oberflaeche.ziel_untersuchen;
+  String? hotspotAktion(String hotspotId) => schleichen == null ? oberflaeche.ziel_untersuchen : null;
 
   @override
   bool get eingabeGesperrt => _still;

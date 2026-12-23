@@ -9,10 +9,13 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../game/detektiv_look.dart';
 import '../game/game_view.dart';
+import '../game/schleich_plan.dart';
+import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
 import '../handgriffe/handgriff_szene.dart';
+import '../handgriffe/lausch_tafel.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
@@ -99,6 +102,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   String? _spricht;
   bool _fertig = false;
 
+  /// Belauschen oder Folgen, solange es läuft.
+  Schleichen? _gang;
+  Timer? _gangEnde;
+
   @override
   void initState() {
     super.initState();
@@ -151,6 +158,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _uhr.cancel();
     _speichern?.cancel();
+    _gangEnde?.cancel();
     _sichere();
     _stand.removeListener(_geaendert);
     _karte.dispose();
@@ -273,7 +281,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Handlungen --------------------------------------------------------------
 
   void _ziel({Stelle? stelle, String? person}) {
-    if (_fenster != null || _szene != null) return;
+    if (_fenster != null || _szene != null || _gang != null) return;
     if (stelle != null) return _stelle(stelle);
     if (person != null) _person(person);
   }
@@ -300,10 +308,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void geloest([Set<String> gefunden = const {}]) {
       final a = _stand.loese(raetsel, gefunden: gefunden);
       final b = _stand.greife(s, h);
-      zu();
+      if (raetsel.art != RaetselArt.schleichen) zu();
       _zeige((zeilen: [...a.zeilen, ...b.zeilen], neu: [...a.neu, ...b.neu]));
     }
 
+    if (raetsel.art == RaetselArt.schleichen) return _schleiche(raetsel, geloest);
     _oeffne(
       klang: Kapitelszene.raetsel,
       () => raetsel.art == RaetselArt.handgriff
@@ -322,6 +331,41 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             )
           : RaetselFenster(key: ValueKey('raetsel-$r'), stand: _stand, raetsel: raetsel, onZu: zu, onGeloest: geloest),
     );
+  }
+
+  /// Der Gang läuft in der Spielwelt selbst. Wer entdeckt wird, darf es noch
+  /// einmal versuchen, aber die Leute wissen es dann.
+  void _schleiche(Raetsel r, VoidCallback geloest) {
+    final plan = r.daten['gang'] as Json;
+    _schliesse();
+    // Wer die Karte nicht sieht, hört gleich alles.
+    if (MediaQuery.accessibleNavigationOf(context)) {
+      return _zeige((zeilen: [...r.text, ...Zeile.liste(plan['saetze'])], neu: const []), titel: r.titel, danach: geloest);
+    }
+    _zeige(
+      (zeilen: r.text, neu: const []),
+      titel: r.titel,
+      danach: () {
+        if (plan['ich'] case final ich?) _karte.versetze(Platz.aus(ich));
+        final gang = SchleichPlan.fromJson(plan).baue(
+          _karte,
+          onEnde: (e) => _gangEnde = Timer(const Duration(milliseconds: 1600), () {
+            _gangAus();
+            if (e == SchleichEnde.gelungen) return geloest();
+            if (e == SchleichEnde.entdeckt) _stand.entdeckt(r.id);
+            _zeige((zeilen: Zeile.liste(r.daten[e.name]), neu: const []));
+          }),
+        );
+        _karte.schleiche(gang);
+        setState(() => _gang = gang);
+      },
+    );
+  }
+
+  void _gangAus() {
+    _gangEnde?.cancel();
+    _karte.schleiche(null);
+    if (mounted) setState(() => _gang = null);
   }
 
   void _person(String p) {
@@ -472,10 +516,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final breit = MRahmen.doppelseite(context);
     final rand = MediaQuery.paddingOf(context);
     final szene = _szene;
-    final frei = _fenster == null && szene == null;
+    final frei = _fenster == null && szene == null, ruhig = frei && _gang == null;
     final ziel = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
     return CallbackShortcuts(
-      bindings: frei
+      bindings: ruhig
           ? {const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch, const SingleActivator(LogicalKeyboardKey.keyO): _orte, const SingleActivator(LogicalKeyboardKey.keyZ): _ziele}
           : const {},
       child: Stack(
@@ -505,12 +549,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _raus),
+                      _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _gang == null ? _raus : _gangAus),
                       const SizedBox(width: MMass.s8),
                       Expanded(
                         child: Align(
                           alignment: Alignment.topLeft,
-                          child: ziel == null && !_stand.berichtOffen
+                          child: _gang != null || (ziel == null && !_stand.berichtOffen)
                               ? const SizedBox.shrink()
                               : ConstrainedBox(
                                   constraints: const BoxConstraints(maxWidth: 520),
@@ -521,14 +565,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                         ),
                       ),
                       const SizedBox(width: MMass.s8),
-                      _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, zahl: _stand.ungelesen, onTap: frei ? _notizbuch : null),
+                      _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, zahl: _stand.ungelesen, onTap: ruhig ? _notizbuch : null),
                       const SizedBox(width: MMass.s8),
-                      _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, onTap: frei ? _orte : null),
+                      _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, onTap: ruhig ? _orte : null),
                     ],
                   ),
                 ),
               ),
             ),
+          if (_gang case final g? when frei) Positioned.fill(child: LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id)),
           if (!frei)
             const Positioned.fill(
               child: IgnorePointer(child: ColoredBox(color: Color(0x55000000))),

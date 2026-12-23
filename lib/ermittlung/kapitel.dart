@@ -218,7 +218,7 @@ class Verhoer {
   final List<Zeile> falsch, abbruch, ende;
 }
 
-enum RaetselArt { schloss, reihe, zuordnen, scheibe, gitter, auswahl, handgriff }
+enum RaetselArt { schloss, reihe, zuordnen, scheibe, gitter, auswahl, handgriff, schleichen }
 
 /// Ein Rätsel; die Felder je Art liest `raetsel.dart` aus [daten].
 class Raetsel {

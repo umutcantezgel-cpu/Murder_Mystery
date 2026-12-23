@@ -14,7 +14,8 @@
   "ravensmoor_01",
   "ravensmoor_02",
   "ravensmoor_03",
-  "ravensmoor_04"
+  "ravensmoor_04",
+  "ravensmoor_05"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -229,7 +230,17 @@
   "rm_crane_tuer": "ravensmoor_04",
   "rm_hobbs_streit": "ravensmoor_04",
   "rm_grab": "ravensmoor_04",
-  "rm_marsh_wahr": "ravensmoor_04"
+  "rm_marsh_wahr": "ravensmoor_04",
+  "rm_kein_gift": "ravensmoor_05",
+  "rm_halber_satz": "ravensmoor_05",
+  "rm_wald": "ravensmoor_05",
+  "rm_seite_vier": "ravensmoor_05",
+  "rm_knistern": "ravensmoor_05",
+  "rm_belauscht": "ravensmoor_05",
+  "rm_zwei_tassen": "ravensmoor_05",
+  "rm_zettel_zwei": "ravensmoor_05",
+  "rm_keller_zug": "ravensmoor_05",
+  "rm_crane_neun": "ravensmoor_05"
  },
  "orte": [
   "detektei"

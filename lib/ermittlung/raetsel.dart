@@ -53,7 +53,7 @@ class _RaetselFensterState extends State<RaetselFenster> {
         RaetselArt.zuordnen || RaetselArt.gitter => List.filled(_texte('links').length, -1),
         RaetselArt.scheibe => [0],
         RaetselArt.auswahl => [],
-        RaetselArt.handgriff => const [],
+        RaetselArt.handgriff || RaetselArt.schleichen => const [],
       };
 
   void _setze(VoidCallback f) {
@@ -76,7 +76,7 @@ class _RaetselFensterState extends State<RaetselFenster> {
         RaetselArt.zuordnen || RaetselArt.gitter => [for (var i = 0; i < _wert.length; i++) _texte('rechts')[_wert[i]] == _texte('rechts')[i]].every((x) => x),
         RaetselArt.scheibe => _wert.single == d['schluessel'],
         RaetselArt.auswahl => {..._wert}.length == (d['loesung'] as List).length && (d['loesung'] as List).every(_wert.contains),
-        RaetselArt.handgriff => false,
+        RaetselArt.handgriff || RaetselArt.schleichen => false,
       };
 
   void _pruefe() {
@@ -112,7 +112,7 @@ class _RaetselFensterState extends State<RaetselFenster> {
                       if (!_wert.remove(i)) _wert.add(i);
                     })),
             ],
-          RaetselArt.handgriff => const [],  // spielt in HandgriffSzene
+          RaetselArt.handgriff || RaetselArt.schleichen => const [],  // spielt in HandgriffSzene
         },
         if (_meldung case final m?) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Semantics(liveRegion: true, child: Text(m, style: s.erzaehler))),
         for (final h in r.hilfen.take(hilfen)) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(h, style: s.leise)),
