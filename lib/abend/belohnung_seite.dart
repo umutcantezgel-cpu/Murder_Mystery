@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../karten/katalog_laden.dart';
 import '../karten/widgets/karten_ansicht.dart';
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart';
@@ -69,6 +70,7 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
         _figuren = figuren;
         _belohnung = b;
       });
+      Klang.instanz.stich('stich_karte', laut: 0.8);
     } catch (e, st) {
       debugPrint('ABEND belohnung fehler $e\n$st');
       if (mounted) setState(() => _fehler = true);
@@ -169,8 +171,16 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
             neu: b.neu.toSet(),
             figuren: _figuren,
             aufgedeckt: _aufgedeckt,
-            onUmgedreht: (i, vorn) => setState(() => vorn ? _aufgedeckt.add(i) : _aufgedeckt.remove(i)),
-            onAlle: () => setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i])),
+            onUmgedreht: (i, vorn) {
+              Klang.instanz.spiele('karte');
+              setState(() => vorn ? _aufgedeckt.add(i) : _aufgedeckt.remove(i));
+            },
+            onAlle: () {
+              for (var i = _aufgedeckt.length; i < defs.length; i++) {
+                Klang.instanz.spiele('karte', laut: 0.8, nach: Duration(milliseconds: 90 * (i - _aufgedeckt.length)));
+              }
+              setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i]));
+            },
           ),
         if (erfahrung) ...[const SizedBox(height: MMass.s32), _Erfahrung(belohnung: b)],
       ],

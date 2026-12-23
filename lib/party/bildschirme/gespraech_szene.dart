@@ -5,6 +5,7 @@ import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/mappe/assistent_formular.dart' show MFormkopf;
 import '../../stil/stil.dart';
+import '../aussage_stimme.dart';
 import '../sitzung.dart';
 
 /// Randgespräch mit einem Zeugen als Vernehmungsprotokoll (M6): oben der
@@ -72,6 +73,8 @@ class GespraechsSzene extends StatelessWidget {
                   ],
                 ),
               ),
+              // Erzähler und Figur sprechen den Text; mit jeder Antwort den nächsten.
+              AussageStimme(key: ValueKey('hoeren-$schritt'), sitzung: sitzung, kennung: lauf.kennung, text: jetzt.figur, vonSelbst: true),
             ],
           ),
           const SizedBox(height: 8),

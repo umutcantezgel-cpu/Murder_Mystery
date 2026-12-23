@@ -11,6 +11,7 @@ import '../../detektei/akte_bausteine.dart' show akteSigel, akteTonText;
 import '../../detektei/akten.dart';
 import '../../karten/katalog_laden.dart';
 import '../../karten/widgets/deck_zeile.dart';
+import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
@@ -348,7 +349,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         : _zurDruckmappe
             ? (l.abend_zur_druckmappe, Icons.print_outlined)
             : (l.abend_start, Icons.play_arrow_rounded);
-    return AkteThema(
+    final seite = AkteThema(
       akte: _akteId ?? '',
       child: Builder(
         // Die Zurück-Taste (Android) geht wie der Knopf einen Schritt zurück, statt die App zu verlassen.
@@ -393,6 +394,8 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         ),
       ),
     );
+    // Schon beim Einrichten läuft die Musik der gewählten Akte.
+    return AktenMusik(akte: _akteId, child: seite);
   }
 
   Widget _inhalt(BuildContext context, L l) {

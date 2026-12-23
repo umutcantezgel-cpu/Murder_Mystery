@@ -5941,6 +5941,42 @@ abstract class L {
   /// **'Ton'**
   String get ton_titel;
 
+  /// Profil: Regler für die Musik
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get ton_musik;
+
+  /// Regler im Profil: Lautstärke der Erzählerstimme
+  ///
+  /// In de, this message translates to:
+  /// **'Erzähler'**
+  String get ton_stimme;
+
+  /// Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten
+  ///
+  /// In de, this message translates to:
+  /// **'Plattenkiste'**
+  String get platten_titel;
+
+  /// Profil: Hinweis unter der Überschrift Plattenkiste
+  ///
+  /// In de, this message translates to:
+  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.'**
+  String get platten_hinweis;
+
+  /// Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Noch verschlossen'**
+  String get platten_leer;
+
+  /// Profil: Zusatz für Vorleseprogramme bei der laufenden Platte
+  ///
+  /// In de, this message translates to:
+  /// **'liegt auf'**
+  String get platten_laeuft;
+
   /// Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)
   ///
   /// In de, this message translates to:
@@ -6336,6 +6372,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Gelesen, zudecken'**
   String get erzaehlerpult_zudecken;
+
+  /// Knopf am Vernehmungsprotokoll (Solo): Die Figur spricht ihre Aussage
+  ///
+  /// In de, this message translates to:
+  /// **'Aussage anhören'**
+  String get aussage_hoeren;
+
+  /// Knopf am Vernehmungsprotokoll, während die Figur spricht
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get aussage_halt;
 
   /// Karte: ein anderes Gerät liest vor
   ///

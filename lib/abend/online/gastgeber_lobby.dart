@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
 import '../../karten/widgets/deck_zeile.dart';
+import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
@@ -87,9 +88,15 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> {
     super.dispose();
   }
 
+  /// Zahl der Gäste beim letzten Blick: Kommt einer dazu, klopft es.
+  int _gaesteVorher = 0;
+
   void _geaendert() {
     if (!mounted) return;
     setState(() {});
+    final gaeste = _dienst?.gaeste.length ?? 0;
+    if (gaeste > _gaesteVorher && _inLobby) Klang.instanz.spiele('klopfen');
+    _gaesteVorher = gaeste;
     _rollenNachziehen();
     _vorbelegen();
   }

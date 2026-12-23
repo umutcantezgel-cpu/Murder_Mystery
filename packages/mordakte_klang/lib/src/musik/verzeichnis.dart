@@ -1,0 +1,49 @@
+import 'partitur.dart';
+import 'stuecke/abendfrieden.dart';
+import 'stuecke/blue_palm.dart';
+import 'stuecke/detektei.dart';
+import 'stuecke/finale.dart';
+import 'stuecke/gewoelbe.dart';
+import 'stuecke/nachtexpress.dart';
+import 'stuecke/ravensmoor.dart';
+import 'stuecke/schlosskeller.dart';
+import 'stuecke/sendeschluss.dart';
+import 'stuecke/siegel.dart';
+import 'stuecke/stiche.dart';
+import 'stuecke/trailer.dart';
+
+/// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
+/// weitere Stämme `musik_<name>_<stamm>.ogg`.
+final Map<String, Partitur Function()> musikKatalog = {
+  'detektei': detektei,
+  'schlosskeller': schlosskeller,
+  'gewoelbe': gewoelbe,
+  'ravensmoor': ravensmoor,
+  'nachtexpress': nachtexpress,
+  'blue_palm': bluePalm,
+  'sendeschluss': sendeschluss,
+  'abendfrieden': abendfrieden,
+  'siegel': siegel,
+  'anklage': anklage,
+  'finale': finale,
+  'aufloesung': aufloesungHell,
+  'aufloesung_dunkel': aufloesungDunkel,
+};
+
+/// Kurze Einsätze ohne Schleife (Dateiname ohne Endung → Partitur).
+final Map<String, Partitur Function()> stichKatalog = {
+  'stich_auftakt': stichAuftakt,
+  'stich_runde': stichRunde,
+  'stich_fund': stichFund,
+  'stich_enthuellung': stichEnthuellung,
+  'stich_anklage': stichAnklage,
+  'stich_karte': stichKarte,
+  'ende_meister': endeMeister,
+  'ende_teilerfolg': endeTeilerfolg,
+  'ende_justizirrtum': endeJustizirrtum,
+  'ende_eskalation': endeEskalation,
+};
+
+/// Musik für Filme über das Spiel. Sie liegt nicht in der App:
+/// `backen.dart trailer --wav=<Ordner>`.
+final Map<String, Partitur Function()> filmKatalog = {'trailer': trailer};

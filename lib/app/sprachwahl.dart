@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../klang/aufnahmen.dart';
 import '../l10n/sprache.dart';
 
 /// Merkt sich die gewählte Sprache und kennt, was es in ihr schon gibt.
@@ -14,6 +15,8 @@ abstract final class Sprachwahl {
 
   /// Vor `runApp`: die Sprache der letzten Sitzung. `--dart-define=SPRACHE=…` geht vor.
   static Future<void> starten() async {
+    sprache.addListener(_stimmeFolgt);
+    _stimmeFolgt();
     if (const bool.hasEnvironment('SPRACHE')) return;
     try {
       final gemerkt = (await SharedPreferences.getInstance()).getString(_schluessel);
@@ -22,6 +25,9 @@ abstract final class Sprachwahl {
       // Ohne Speicher bleibt es bei der Vorgabe.
     }
   }
+
+  /// Aufnahmen gibt es je Sprache. Fehlen sie, bleibt der Erzähler still, statt deutsch zu sprechen.
+  static void _stimmeFolgt() => Aufnahmen.instanz.sprache = sprache.value;
 
   static Future<void> setze(String kuerzel) async {
     sprache.value = kuerzel;

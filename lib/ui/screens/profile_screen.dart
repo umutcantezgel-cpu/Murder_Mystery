@@ -16,6 +16,7 @@ import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
 import '../../klang/klang.dart';
+import '../../klang/plattenkiste.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
@@ -32,8 +33,9 @@ import 'sprachkarte.dart';
 /// - Die Klassen als Karteikarten in einer Mappe; die gewählte trägt den Stempel „Gewählt“.
 ///   Darüber steht, in welchen Akten ihre Fähigkeiten wirken.
 /// - Die Garderobe: Hüte als Fotoabzüge, Mäntel als Stoffmuster.
+/// - Die Plattenkiste: die Musik der gespielten Akten zum Auflegen.
 /// - Die Erfolge als Urkundenblatt mit Messingmedaillen.
-/// - Der Ton: Kippschalter und Messingregler für Geräusche und Atmosphäre.
+/// - Der Ton: Kippschalter und Messingregler für Musik, Stimme, Geräusche und Atmosphäre.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -105,6 +107,8 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: MMass.s32),
             _Garderobe(meta: meta),
             const SizedBox(height: MMass.s32),
+            Plattenkiste(akten: meta.akten),
+            const SizedBox(height: MMass.s32),
             _Erfolge(meta: meta),
             if (!breit) ...[const SizedBox(height: MMass.s32), const Sprachkarte(), const SizedBox(height: MMass.s24), const _Tonregler()],
             const SizedBox(height: MMass.s16),
@@ -116,7 +120,7 @@ class ProfileScreen extends StatelessWidget {
 }
 
 /// Ton auf einer Karteikarte: Kippschalter, darunter je ein Messingregler für
-/// Geräusche und Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein
+/// Musik, Erzählerstimme, Geräusche und Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein
 /// Knopf in der neuen Lautstärke; gespeichert wird erst dann.
 class _Tonregler extends StatelessWidget {
   const _Tonregler();
@@ -126,7 +130,7 @@ class _Tonregler extends StatelessWidget {
     final l = L.of(context);
     final k = Klang.instanz;
     return ListenableBuilder(
-      listenable: Listenable.merge([k.an, k.lautstaerke]),
+      listenable: Listenable.merge([k.an, k.lautstaerke, k.musikLautstaerke, k.stimmeLautstaerke]),
       builder: (context, _) {
         final an = k.an.value;
         final (effekte, atmosphaere) = k.lautstaerke.value;
@@ -170,6 +174,8 @@ class _Tonregler extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: MMass.s8),
+              regler(l.ton_musik, k.musikLautstaerke.value, (v) => k.setzeLautstaerke(musik: v), () => k.setzeLautstaerke(speichern: true)),
+              regler(l.ton_stimme, k.stimmeLautstaerke.value, (v) => k.setzeLautstaerke(stimme: v), () => k.setzeLautstaerke(speichern: true)),
               regler(l.ton_effekte, effekte, (v) => k.setzeLautstaerke(effekte: v), () {
                 k.setzeLautstaerke(speichern: true);
                 k.spiele('knopf');

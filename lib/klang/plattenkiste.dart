@@ -1,0 +1,237 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../detektei/schreibtisch.dart' show GanzeWorte;
+import '../l10n/lookup.dart';
+import '../meta/meta_store.dart' show AkteStand;
+import '../stil/stil.dart';
+import 'klang.dart';
+import 'regie.dart';
+
+/// Eine Schallplatte: Stück, Titel und die Akte, die sie mitbringt.
+class Platte {
+  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende});
+
+  final String musik;
+  final String titel;
+  final Color farbe;
+
+  /// Muss gespielt sein, damit die Platte in der Kiste liegt; `null`: von Anfang an da.
+  final String? akte;
+
+  /// Ein Ende, das in irgendeiner Akte erreicht sein muss.
+  final String? ende;
+
+  bool frei(Map<String, AkteStand> akten) => switch ((akte, ende)) {
+        (final a?, _) => (akten[a]?.gespielt ?? 0) > 0,
+        (_, final e?) => akten.values.any((s) => s.enden.contains(e)),
+        _ => true,
+      };
+}
+
+/// Alle Platten in der Reihenfolge der Kiste. Titel wie in
+/// `packages/mordakte_klang/HERKUNFT.md`.
+const platten = [
+  Platte('detektei', 'Nach Mitternacht', Color(0xFFE8A33D)),
+  Platte('schlosskeller', 'Geisterwalzer', Color(0xFFFF9329), akte: 'schlosskeller'),
+  Platte('gewoelbe', 'Passacaglia auf Schartenfels', Color(0xFF7FA7D9), akte: 'gewoelbe'),
+  Platte('ravensmoor', 'Die Standuhr', Color(0xFF6FC3C8), akte: 'ravensmoor'),
+  Platte('nachtexpress', 'Schlafwagen-Swing', Color(0xFFC9A66B), akte: 'nachtexpress'),
+  Platte('blue_palm', 'Zimmer 7', Color(0xFF3FD1C9), akte: 'blue_palm'),
+  Platte('sendeschluss', 'Bitte warten', Color(0xFFE0574A), akte: 'sendeschluss'),
+  Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden'),
+  Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel'),
+  Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
+  Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
+];
+
+/// Plattenkiste im Profil: die Musik der gespielten Akten zum Auflegen. Was noch
+/// fehlt, steht als eine einzige leere Hülle da, damit niemand vorab erfährt,
+/// welche Akten und Enden es gibt.
+class Plattenkiste extends StatelessWidget {
+  const Plattenkiste({super.key, required this.akten});
+
+  final Map<String, AkteStand> akten;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final regie = Musikregie.instanz;
+    final da = [for (final p in platten) if (p.frei(akten)) p];
+    return ListenableBuilder(
+      listenable: Listenable.merge([regie.platte, Klang.instanz.an]),
+      builder: (context, _) {
+        final auf = regie.platte.value ?? 'detektei';
+        return MBlatt(
+          art: PapierArt.karteikarte,
+          kopfLinie: 7,
+          linien: false,
+          neigung: 0.003,
+          samen: 87,
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.platten_titel, style: MPapierSchrift.ueberschrift),
+              const SizedBox(height: MMass.s8),
+              Text(l.platten_hinweis, style: MPapierSchrift.leise),
+              const SizedBox(height: MMass.s16),
+              Wrap(
+                spacing: 14,
+                runSpacing: 14,
+                children: [
+                  for (final p in da)
+                    _Huelle(
+                      key: ValueKey('platte-${p.musik}'),
+                      platte: p,
+                      laeuft: p.musik == auf && Klang.instanz.an.value,
+                      onTap: () => regie.auflegen(p.musik == auf || p.musik == 'detektei' ? null : p.musik),
+                    ),
+                  if (da.length < platten.length) const _Huelle(key: ValueKey('platte-leer')),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Plattenhülle mit herausschauender Scheibe; liegt die Platte auf, dreht sie sich.
+class _Huelle extends StatefulWidget {
+  const _Huelle({super.key, this.platte, this.laeuft = false, this.onTap});
+
+  final Platte? platte;
+  final bool laeuft;
+  final VoidCallback? onTap;
+
+  @override
+  State<_Huelle> createState() => _HuelleState();
+}
+
+class _HuelleState extends State<_Huelle> with SingleTickerProviderStateMixin {
+  /// 33⅓ Umdrehungen in der Minute.
+  late final AnimationController _dreht = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _stelle();
+  }
+
+  @override
+  void didUpdateWidget(_Huelle alt) {
+    super.didUpdateWidget(alt);
+    _stelle();
+  }
+
+  void _stelle() {
+    final an = widget.laeuft && !MediaQuery.disableAnimationsOf(context);
+    if (an == _dreht.isAnimating) return;
+    an ? _dreht.repeat() : _dreht.stop();
+  }
+
+  @override
+  void dispose() {
+    _dreht.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final p = widget.platte;
+    final titel = p?.titel ?? l.platten_leer;
+    return Semantics(
+      button: p != null,
+      selected: widget.laeuft,
+      label: widget.laeuft ? '$titel, ${l.platten_laeuft}' : titel,
+      excludeSemantics: true,
+      onTap: widget.onTap,
+      child: InkWell(
+        onTap: widget.onTap,
+        borderRadius: BorderRadius.circular(4),
+        child: SizedBox(
+          width: 128,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: widget.laeuft ? 1 : 0),
+                duration: const Duration(milliseconds: 420),
+                curve: Curves.easeOutCubic,
+                builder: (context, heraus, _) => RepaintBoundary(
+                  child: CustomPaint(size: const Size(128, 92), painter: _PlattenMaler(farbe: p?.farbe, heraus: heraus, dreht: _dreht)),
+                ),
+              ),
+              const SizedBox(height: 6),
+              GanzeWorte(titel, style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.25, color: p == null ? MRoh.tinteLeise : MRoh.tinte)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlattenMaler extends CustomPainter {
+  _PlattenMaler({required this.farbe, required this.heraus, required this.dreht}) : super(repaint: dreht);
+
+  /// `null`: leere, verschlossene Hülle.
+  final Color? farbe;
+
+  /// Wie weit die Scheibe aus der Hülle schaut (0..1).
+  final double heraus;
+  final Animation<double> dreht;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const kante = 92.0;
+    final huelle = RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, kante, kante), const Radius.circular(2));
+    final f = farbe;
+    if (f != null) {
+      final mitte = Offset(kante / 2 + 14 + 22 * heraus, kante / 2);
+      canvas.drawCircle(mitte.translate(1.5, 2), 43, Paint()..color = const Color(0x33000000));
+      canvas.drawCircle(mitte, 43, Paint()..color = const Color(0xFF17140F));
+      final rille = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.6
+        ..color = const Color(0x22FFFFFF);
+      for (var r = 19.0; r < 42; r += 3.2) {
+        canvas.drawCircle(mitte, r, rille);
+      }
+      // Der Lichtreflex steht, das Etikett dreht sich.
+      for (final w in const [-0.9, math.pi - 0.9]) {
+        canvas.drawArc(Rect.fromCircle(center: mitte, radius: 30), w, 0.42, false, Paint()..style = PaintingStyle.stroke..strokeWidth = 21..color = const Color(0x16FFFFFF));
+      }
+      canvas.drawCircle(mitte, 15, Paint()..color = f);
+      final w = dreht.value * 2 * math.pi;
+      final strich = Paint()..color = const Color(0x99201810)..strokeWidth = 1.4;
+      for (final (a, von, bis) in const [(0.0, 6.0, 12.0), (0.5, 7.0, 12.0), (math.pi, 6.0, 12.0)]) {
+        final r = Offset(math.cos(w + a), math.sin(w + a));
+        canvas.drawLine(mitte + r * von, mitte + r * bis, strich);
+      }
+      canvas.drawCircle(mitte, 1.8, Paint()..color = const Color(0xFF17140F));
+    }
+    canvas.drawRRect(huelle.shift(const Offset(1.5, 2)), Paint()..color = const Color(0x2A000000));
+    canvas.drawRRect(huelle, Paint()..color = f == null ? const Color(0xFFCDBF9F) : Color.lerp(const Color(0xFF2A211A), f, 0.18)!);
+    if (f == null) {
+      canvas.drawRRect(huelle.deflate(5), Paint()..style = PaintingStyle.stroke..color = const Color(0x55403020));
+      canvas.drawCircle(const Offset(kante / 2, kante / 2), 15, Paint()..color = const Color(0x22403020));
+      return;
+    }
+    // Umschlag: Ringe in der Farbe der Akte, wie auf Hüllen der Fünfziger.
+    canvas.save();
+    canvas.clipRRect(huelle);
+    for (var i = 0; i < 4; i++) {
+      canvas.drawCircle(const Offset(kante * 0.3, kante * 0.72), 58 - i * 14, Paint()..color = f.withValues(alpha: 0.16 + 0.17 * i));
+    }
+    canvas.drawRect(const Rect.fromLTWH(0, 10, kante, 3), Paint()..color = f);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_PlattenMaler alt) => alt.farbe != farbe || alt.heraus != heraus;
+}

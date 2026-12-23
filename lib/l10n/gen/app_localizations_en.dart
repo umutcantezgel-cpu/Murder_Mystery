@@ -3420,6 +3420,25 @@ class LEn extends L {
   String get ton_titel => 'Sound';
 
   @override
+  String get ton_musik => 'Music';
+
+  @override
+  String get ton_stimme => 'Narrator';
+
+  @override
+  String get platten_titel => 'Record box';
+
+  @override
+  String get platten_hinweis =>
+      'Every case you have played brings its music along. Tap a record and it plays at the agency.';
+
+  @override
+  String get platten_leer => 'Still sealed';
+
+  @override
+  String get platten_laeuft => 'now playing';
+
+  @override
   String get ton_effekte => 'Sound effects';
 
   @override
@@ -3647,6 +3666,12 @@ class LEn extends L {
 
   @override
   String get erzaehlerpult_zudecken => 'Read, cover it up';
+
+  @override
+  String get aussage_hoeren => 'Listen to the statement';
+
+  @override
+  String get aussage_halt => 'Stop';
 
   @override
   String get vorleser_titel => 'Read aloud';

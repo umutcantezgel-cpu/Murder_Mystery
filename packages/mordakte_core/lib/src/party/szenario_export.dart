@@ -116,7 +116,7 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
   // schon sagt, was darauf liegt, bleiben für sich.
   String? gestalt(String typ, int x, int y) {
     final e = anStelle[(x, y)];
-    return e == null ? null : gestaltNach(typ: typ, id: e.id, name: e.name);
+    return e == null ? null : gestaltNach(typ: typ, id: e.id, name: e.urname);
   }
 
   final tische = {

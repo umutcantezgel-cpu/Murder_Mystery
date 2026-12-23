@@ -4,6 +4,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/mordakte_core.dart' as kern show abendMinutenCa;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
+import '../../klang/aufnahmen.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/gaesteliste.dart';
@@ -68,7 +69,11 @@ class EinrichtungsWerte extends ChangeNotifier {
 
   /// Rundendauer in Minuten (eine der [minutenOptionen]).
   int minuten;
-  bool stimme = false;
+
+  /// Erzählerstimme. Ohne eigene Wahl liest sie im Solo vor, wenn die Akte
+  /// eingesprochen ist; am Tisch lesen die Leute gern selbst.
+  bool get stimme => _stimme ?? (_solo && Aufnahmen.instanz.gibtEs(sitzung.daten.fall));
+  bool? _stimme;
 
   /// Kurzer oder langer Abend; lang nur bei [langfassung] und nie im Druckspiel.
   Abendfassung fassung = Abendfassung.kurz;
@@ -233,7 +238,7 @@ class EinrichtungsWerte extends ChangeNotifier {
   }
 
   void setzeStimme(bool wert) {
-    stimme = wert;
+    _stimme = wert;
     notifyListeners();
   }
 

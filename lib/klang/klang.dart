@@ -3,19 +3,24 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show atmosphaerenKatalog, klangKatalog;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'aufnahmen.dart';
+import 'fuehlbar.dart';
 import 'klang_umgebung.dart';
 
-/// Ton der App (M7): kurze Klänge der Bedienung und der Welt, dazu eine
-/// Atmosphäre je Akte. Alle Klänge sind per Code erzeugt
+/// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
+/// je Akte und Musik in zwei Spuren. Alles ist per Code erzeugt
 /// (`packages/mordakte_klang`, gebacken nach `assets/klang/`).
 ///
 /// - Startet nur über [starten] (aus `main`), nie in Tests.
 /// - Im Web erst nach der ersten Berührung (Regel der Browser).
 /// - Schweigt, solange er nicht bereit ist, und bei jedem Fehler.
+/// - Geräusche liegen entpackt im Speicher; Musik und Atmosphären lädt er bei
+///   Bedarf und entpackt sie beim Spielen.
 class Klang {
   Klang._();
 
@@ -24,22 +29,34 @@ class Klang {
   static const _schluesselAn = 'mordakte.ton';
   static const _schluesselEffekte = 'mordakte.ton.effekte';
   static const _schluesselAtmo = 'mordakte.ton.atmosphaere';
+  static const _schluesselMusik = 'mordakte.ton.musik';
+  static const _schluesselStimme = 'mordakte.ton.stimme';
+
+  /// Meldet Wechsel der Musik und Atmosphäre auf der Konsole (Browserproben).
+  static bool protokoll = false;
 
   /// Ton an oder aus (gespeichert).
   final ValueNotifier<bool> an = ValueNotifier(true);
   double effekte = 0.8;
   double atmosphaere = 0.5;
+  double musik = 0.7;
+  double stimme = 0.9;
 
   /// Klänge und Atmosphäre als Paar, für Regler in der Oberfläche.
   final ValueNotifier<(double, double)> lautstaerke = ValueNotifier((0.8, 0.5));
 
+  /// Lautstärke der Musik, für den Regler in der Oberfläche.
+  final ValueNotifier<double> musikLautstaerke = ValueNotifier(0.7);
+
+  /// Lautstärke der Erzählerstimme, für den Regler in der Oberfläche.
+  final ValueNotifier<double> stimmeLautstaerke = ValueNotifier(0.9);
+
   bool _gestartet = false;
   bool _bereit = false;
-  final Map<String, AudioSource> _quellen = {};
+  bool _verborgen = false;
+  final Map<String, List<AudioSource>> _geraeusche = {};
+  final Map<String, Future<AudioSource?>> _laedt = {};
   final math.Random _zufall = math.Random();
-  SoundHandle? _atmoGriff;
-  String? _atmoName;
-  String? _atmoWunsch;
 
   bool get bereit => _bereit;
 
@@ -53,8 +70,15 @@ class Klang {
       an.value = p.getBool(_schluesselAn) ?? true;
       effekte = p.getDouble(_schluesselEffekte) ?? effekte;
       atmosphaere = p.getDouble(_schluesselAtmo) ?? atmosphaere;
+      musik = p.getDouble(_schluesselMusik) ?? musik;
+      stimme = p.getDouble(_schluesselStimme) ?? stimme;
       lautstaerke.value = (effekte, atmosphaere);
+      musikLautstaerke.value = musik;
+      stimmeLautstaerke.value = stimme;
     } catch (_) {}
+    unawaited(Aufnahmen.instanz.laden());
+    // Liegt die App im Hintergrund, schweigt sie; danach geht es weiter, wo sie war.
+    AppLifecycleListener(onHide: () => _ruhen(true), onShow: () => _ruhen(false));
     if (kIsWeb) {
       void beiBeruehrung(PointerEvent e) {
         if (e is! PointerDownEvent) return;
@@ -72,44 +96,66 @@ class Klang {
     try {
       final s = SoLoud.instance;
       if (!s.isInitialized) await s.init(bufferSize: 1024);
-      for (final name in [...klangKatalog.keys, ...atmosphaerenKatalog.keys]) {
-        _quellen[name] = await s.loadAsset('assets/klang/$name.wav');
-      }
+      // Zwei Musikstücke im Übergang, Atmosphäre und viele Schritte zugleich.
+      s.setMaxActiveVoiceCount(32);
       _bereit = true;
-      final wunsch = _atmoWunsch;
-      if (wunsch != null) atmosphaereSpielen(wunsch);
+      _atmoStellen();
+      _musikStellen();
+      // Musik und Atmosphäre zuerst; die Geräusche kommen nach und nach dazu.
+      for (final name in geraeuschNamen.keys) {
+        final fassungen = await Future.wait([for (final d in geraeuschDateien(name)) s.loadAsset('assets/klang/$d.ogg')]);
+        _geraeusche[name] = fassungen;
+      }
     } catch (e) {
       debugPrint('Ton bleibt aus: $e');
       _bereit = false;
     }
   }
 
+  /// Lädt Musik, Einsatz oder Atmosphäre [name] einmal; `null` bei Fehlern.
+  Future<AudioSource?> _hole(String name) => _laedt[name] ??= () async {
+        try {
+          return await SoLoud.instance.loadAsset('assets/klang/musik/$name.ogg', mode: LoadMode.disk);
+        } catch (e) {
+          debugPrint('Klang $name fehlt: $e');
+          return null;
+        }
+      }();
+
   /// Schaltet den Ton an oder aus und merkt sich die Wahl.
   Future<void> schalten(bool wert) async {
     an.value = wert;
+    _atmoStellen();
+    _musikStellen();
     if (!wert) {
-      _atmoStoppen();
-    } else if (_atmoWunsch != null) {
-      atmosphaereSpielen(_atmoWunsch);
+      _stichStoppen();
+      aufnahmeStopp();
     }
     try {
       (await SharedPreferences.getInstance()).setBool(_schluesselAn, wert);
     } catch (_) {}
   }
 
-  /// Lautstärke der Klänge und der Atmosphäre (je 0..1). Die laufende
-  /// Atmosphäre folgt sofort; [speichern] merkt sich die Werte (am Ende des
+  /// Lautstärke der Klänge, der Atmosphäre, der Musik und der Stimme (je 0..1). Was gerade
+  /// läuft, folgt sofort; [speichern] merkt sich die Werte (am Ende des
   /// Ziehens, nicht bei jedem Schritt).
-  void setzeLautstaerke({double? effekte, double? atmosphaere, bool speichern = false}) {
+  void setzeLautstaerke({double? effekte, double? atmosphaere, double? musik, double? stimme, bool speichern = false}) {
     if (effekte != null) this.effekte = effekte.clamp(0.0, 1.0);
     if (atmosphaere != null) {
       this.atmosphaere = atmosphaere.clamp(0.0, 1.0);
       final h = _atmoGriff;
-      if (h != null && _bereit) {
-        try {
-          SoLoud.instance.setVolume(h, this.atmosphaere);
-        } catch (_) {}
-      }
+      if (h != null && _bereit) _versuche((s) => s.setVolume(h, this.atmosphaere * _unterStimme));
+    }
+    if (musik != null) {
+      this.musik = musik.clamp(0.0, 1.0);
+      musikLautstaerke.value = this.musik;
+      _musikPegeln(const Duration(milliseconds: 60));
+    }
+    if (stimme != null) {
+      this.stimme = stimme.clamp(0.0, 1.0);
+      stimmeLautstaerke.value = this.stimme;
+      final h = _aufnahmeGriff;
+      if (h != null && _bereit) _versuche((s) => s.setVolume(h, this.stimme));
     }
     lautstaerke.value = (this.effekte, this.atmosphaere);
     if (speichern) unawaited(_lautstaerkeSpeichern());
@@ -120,53 +166,309 @@ class Klang {
       final p = await SharedPreferences.getInstance();
       await p.setDouble(_schluesselEffekte, effekte);
       await p.setDouble(_schluesselAtmo, atmosphaere);
+      await p.setDouble(_schluesselMusik, musik);
+      await p.setDouble(_schluesselStimme, stimme);
     } catch (_) {}
   }
 
-  /// Spielt einen kurzen Klang. Mit [varianten] wird zufällig eine der
-  /// nummerierten Fassungen gewählt (`tippen1` … `tippen3`); [streuung]
-  /// verändert die Tonhöhe leicht, damit Wiederholungen lebendig klingen.
-  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1}) {
-    if (!_bereit || !an.value) return;
-    final n = varianten > 0 ? '$name${_zufall.nextInt(varianten) + 1}' : name;
-    final q = _quellen[n];
-    if (q == null) return;
+  void _versuche(void Function(SoLoud s) f) {
     try {
-      final s = SoLoud.instance;
-      final h = s.play(q, volume: (laut * effekte).clamp(0.0, 1.0));
-      final hoehe = tonhoehe * (1 + (_zufall.nextDouble() * 2 - 1) * streuung);
-      if ((hoehe - 1).abs() > 0.001) s.setRelativePlaySpeed(h, hoehe);
+      f(SoLoud.instance);
     } catch (_) {}
   }
 
-  /// Atmosphäre einer Akte (`atmo_regen` …) oder `null` für Stille; blendet
-  /// in 1,5 s über.
-  void atmosphaereSpielen(String? name) {
-    _atmoWunsch = name;
+  void _ruhen(bool ja) {
+    if (_verborgen == ja) return;
+    _verborgen = ja;
     if (!_bereit) return;
-    if (name == _atmoName && _atmoGriff != null) return;
-    _atmoStoppen();
-    if (name == null || !an.value) return;
-    final q = _quellen[name];
-    if (q == null) return;
-    try {
-      final s = SoLoud.instance;
-      final h = s.play(q, volume: 0, looping: true);
-      s.fadeVolume(h, atmosphaere, const Duration(milliseconds: 1500));
-      _atmoGriff = h;
-      _atmoName = name;
-    } catch (_) {}
+    for (final h in [_atmoGriff, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
+      if (h != null) _versuche((s) => s.setPause(h, ja));
+    }
   }
 
-  void _atmoStoppen() {
-    final h = _atmoGriff;
+  // --- Geräusche -------------------------------------------------------------------
+
+  /// Halbtöne von D bis zum Grundton der laufenden Musik. Einsätze und
+  /// Würfelproben stehen in D und werden darauf umgestimmt.
+  int tonart = 0;
+
+  static const _musikalisch = {'erfolg', 'pech'};
+  final Map<String, int> _zuletzt = {};
+
+  /// Spielt einen kurzen Klang. Gibt es mehrere Fassungen, wechselt er
+  /// zwischen ihnen und nimmt nie zweimal dieselbe; [streuung] verändert die
+  /// Tonhöhe leicht, damit Wiederholungen lebendig klingen. [nach] wartet.
+  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, Duration nach = Duration.zero}) {
+    if (!_gestartet || _verborgen) return;
+    if (nach > Duration.zero) {
+      Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe));
+      return;
+    }
+    // Zu spüren ist der Augenblick auch bei ausgeschaltetem Ton.
+    fuehle(name);
+    if (!_bereit || !an.value) return;
+    final fassungen = _geraeusche[name];
+    if (fassungen == null || fassungen.isEmpty) return;
+    var n = _zufall.nextInt(fassungen.length);
+    if (n == _zuletzt[name]) n = (n + 1) % fassungen.length;
+    _zuletzt[name] = n;
+    _versuche((s) {
+      final h = s.play(fassungen[n], volume: (laut * effekte).clamp(0.0, 1.0));
+      final hoehe = _musikalisch.contains(name) ? tonhoehe * math.pow(2, tonart / 12) : tonhoehe * (1 + (_zufall.nextDouble() * 2 - 1) * streuung);
+      if ((hoehe - 1).abs() > 0.001) s.setRelativePlaySpeed(h, hoehe.toDouble());
+    });
+  }
+
+  // --- Atmosphäre --------------------------------------------------------------------
+
+  SoundHandle? _atmoGriff;
+  String? _atmoName;
+  String? _atmoKarte;
+  String? _atmoGrund;
+
+  /// Atmosphäre der Karte (`atmo_regen` …), solange sie zu sehen ist; `null`
+  /// gibt an [grundAtmosphaere] zurück. Blendet in 1,5 s über.
+  void atmosphaereSpielen(String? name) {
+    _atmoKarte = name;
+    _atmoStellen();
+  }
+
+  /// Atmosphäre des Abends oder der Detektei, wenn keine Karte eine eigene hat.
+  void grundAtmosphaere(String? name) {
+    _atmoGrund = name;
+    _atmoStellen();
+  }
+
+  void _atmoStellen() {
+    if (!_bereit) return;
+    final wunsch = an.value ? _atmoKarte ?? _atmoGrund : null;
+    if (wunsch == _atmoName) return;
+    final alt = _atmoGriff;
     _atmoGriff = null;
-    _atmoName = null;
-    if (h == null || !_bereit) return;
+    _atmoName = wunsch;
+    if (alt != null) _ausblenden(alt, const Duration(milliseconds: 1500));
+    if (protokoll) debugPrint('KLANG atmosphaere=$wunsch');
+    if (wunsch == null) return;
+    unawaited(_hole(wunsch).then((q) {
+      // Inzwischen kann etwas anderes gewünscht sein.
+      if (q == null || _atmoName != wunsch || _atmoGriff != null) return;
+      _versuche((s) {
+        final h = s.play(q, volume: 0, looping: true, paused: _verborgen);
+        s.setProtectVoice(h, true);
+        s.fadeVolume(h, atmosphaere * _unterStimme, const Duration(milliseconds: 1500));
+        _atmoGriff = h;
+      });
+    }));
+  }
+
+  void _ausblenden(SoundHandle h, Duration dauer) => _versuche((s) {
+        s.setProtectVoice(h, false);
+        s.fadeVolume(h, 0, dauer);
+        s.scheduleStop(h, dauer + const Duration(milliseconds: 100));
+      });
+
+  // --- Musik -------------------------------------------------------------------------------
+
+  _Lauf? _lauf;
+  String? _musikName;
+  bool _musikMitSpannung = false;
+  double _musikPegel = 1;
+  double _spannung = 0;
+
+  /// Solange ein Einsatz klingt, tritt die Musik zurück.
+  double _musikWeicht = 1;
+
+  /// Musik [name] (`detektei`, `schlosskeller` …) oder `null` für Stille. Mit
+  /// [zweispurig] läuft die Spannungsspur im Gleichschritt mit und ist nach
+  /// [spannung] (0..1) zu hören. [pegel] senkt beide Spuren, etwa unter
+  /// Gesprächen. Dasselbe Stück läuft weiter und wird nur neu gepegelt.
+  void musikSpielen(String? name, {bool zweispurig = false, double pegel = 1, double spannung = 0, Duration blende = const Duration(milliseconds: 2500)}) {
+    final gleich = name == _musikName;
+    _musikName = name;
+    _musikMitSpannung = zweispurig;
+    _musikPegel = pegel.clamp(0.0, 1.0);
+    _spannung = spannung.clamp(0.0, 1.0);
+    if (gleich) {
+      _musikPegeln(blende);
+    } else {
+      _musikStellen(blende);
+    }
+  }
+
+  String? get musikStueck => _musikName;
+
+  /// Unter der Vorlesestimme ist alles leiser.
+  double _unterStimme = 1;
+
+  double get _laut => musik * _musikPegel * _musikWeicht * _unterStimme;
+
+  Timer? _stimmePause;
+
+  /// Die Vorlesestimme beginnt oder endet: Musik und Atmosphäre machen Platz.
+  /// Zwischen zwei Texten bleiben sie leise, damit sie nicht aufwogen.
+  void stimmeSpricht(bool ja) {
+    _stimmePause?.cancel();
+    _stimmePause = null;
+    if (ja) {
+      _unterStimmePegeln(true);
+    } else if (_unterStimme < 1) {
+      _stimmePause = Timer(const Duration(milliseconds: 700), () => _unterStimmePegeln(false));
+    }
+  }
+
+  void _unterStimmePegeln(bool ja) {
+    final neu = ja ? 0.35 : 1.0;
+    if (neu == _unterStimme) return;
+    _unterStimme = neu;
+    final dauer = Duration(milliseconds: ja ? 350 : 1400);
+    _musikPegeln(dauer);
+    final h = _atmoGriff;
+    if (h != null && _bereit) _versuche((s) => s.fadeVolume(h, atmosphaere * _unterStimme, dauer));
+  }
+
+  void _musikPegeln(Duration dauer) {
+    final l = _lauf;
+    if (l == null || !_bereit) return;
+    _versuche((s) {
+      s.fadeVolume(l.basis, _laut, dauer);
+      final z = l.spannung;
+      if (z != null) s.fadeVolume(z, _laut * _spannung, dauer);
+    });
+  }
+
+  void _musikStellen([Duration blende = const Duration(milliseconds: 2500)]) {
+    if (!_bereit) return;
+    final name = an.value ? _musikName : null;
+    if (_lauf?.name == name) return;
+    final alt = _lauf;
+    _lauf = null;
+    if (alt != null) {
+      _ausblenden(alt.basis, blende);
+      if (alt.spannung != null) _ausblenden(alt.spannung!, blende);
+    }
+    if (protokoll) debugPrint('KLANG musik=$name');
+    if (name == null) return;
+    final zwei = _musikMitSpannung;
+    unawaited(() async {
+      final basis = await _hole('musik_$name');
+      final zweite = zwei ? await _hole('musik_${name}_spannung') : null;
+      if (basis == null || _musikName != name || !an.value || _lauf != null) return;
+      _versuche((s) {
+        final b = s.play(basis, volume: 0, looping: true, paused: true);
+        final z = zweite == null ? null : s.play(zweite, volume: 0, looping: true, paused: true);
+        for (final h in [b, ?z]) {
+          s.setProtectVoice(h, true);
+          // Auch die stumme Spannungsspur zählt mit, sonst liefen beide auseinander.
+          s.setInaudibleBehavior(h, true, false);
+        }
+        _lauf = _Lauf(name, b, z);
+        if (_verborgen) return;
+        if (z == null) {
+          s.setPause(b, false);
+        } else {
+          // Als Gruppe im selben Augenblick los.
+          final g = s.createVoiceGroup();
+          s.addVoicesToGroup(g, [b, z]);
+          s.setPause(g, false);
+          s.destroyVoiceGroup(g);
+        }
+      });
+      _musikPegeln(blende);
+    }());
+  }
+
+  // --- Erzählerstimme -------------------------------------------------------------------
+
+  SoundHandle? _aufnahmeGriff;
+  int _aufnahmeNummer = 0;
+
+  /// Spielt die Aufnahme [datei] der Erzählerstimme. `true`, wenn sie bis zum
+  /// Ende lief; `false` nach [aufnahmeStopp], ohne Ton und bei Fehlern.
+  Future<bool> sprichAufnahme(String datei) async {
+    if (!_bereit || !an.value) return false;
+    aufnahmeStopp();
+    final nummer = _aufnahmeNummer;
+    if (protokoll) debugPrint('KLANG stimme=$datei');
+    AudioSource? quelle;
     try {
       final s = SoLoud.instance;
-      s.fadeVolume(h, 0, const Duration(milliseconds: 1200));
-      s.scheduleStop(h, const Duration(milliseconds: 1300));
-    } catch (_) {}
+      quelle = await s.loadAsset(datei, mode: LoadMode.disk);
+      if (nummer != _aufnahmeNummer) return false;
+      final ende = quelle.allInstancesFinished.first;
+      final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
+      s.setProtectVoice(h, true);
+      await ende;
+      if (nummer != _aufnahmeNummer) return false;
+      _aufnahmeGriff = null;
+      return true;
+    } catch (e) {
+      debugPrint('Aufnahme $datei fehlt: $e');
+      return false;
+    } finally {
+      final q = quelle;
+      if (q != null) unawaited(SoLoud.instance.disposeSource(q).catchError((_) {}));
+    }
   }
+
+  /// Bricht die laufende Aufnahme ab, weich in einem Atemzug.
+  void aufnahmeStopp() {
+    _aufnahmeNummer++;
+    final h = _aufnahmeGriff;
+    _aufnahmeGriff = null;
+    if (h != null) _ausblenden(h, const Duration(milliseconds: 160));
+  }
+
+  // --- Einsätze --------------------------------------------------------------------------------
+
+  SoundHandle? _stichGriff;
+  Timer? _stichEnde;
+
+  /// Kurzer musikalischer Einsatz (`stich_fund`, `ende_meister` …) in der
+  /// [tonart] der Musik, die zurückweicht und danach wiederkommt. [nach] wartet.
+  void stich(String name, {double laut = 1, double weichen = 0.25, Duration nach = Duration.zero}) {
+    if (!_gestartet || _verborgen) return;
+    if (nach > Duration.zero) {
+      Timer(nach, () => stich(name, laut: laut, weichen: weichen));
+      return;
+    }
+    fuehle(name);
+    if (!_bereit || !an.value || musik <= 0) return;
+    if (protokoll) debugPrint('KLANG stich=$name');
+    unawaited(_hole(name).then((q) {
+      if (q == null || !an.value) return;
+      _stichStoppen();
+      _versuche((s) {
+        final tempo = math.pow(2, tonart / 12).toDouble();
+        final h = s.play(q, volume: (musik * 1.35 * laut * _unterStimme).clamp(0.0, 1.0));
+        s.setProtectVoice(h, true);
+        if (tonart != 0) s.setRelativePlaySpeed(h, tempo);
+        _stichGriff = h;
+        final dauer = s.getLength(q) * (0.72 / tempo);
+        _musikWeicht = weichen;
+        _musikPegeln(const Duration(milliseconds: 180));
+        _stichEnde = Timer(dauer, () {
+          _stichGriff = null;
+          _musikWeicht = 1;
+          _musikPegeln(const Duration(milliseconds: 1800));
+        });
+      });
+    }));
+  }
+
+  void _stichStoppen() {
+    _stichEnde?.cancel();
+    _stichEnde = null;
+    _musikWeicht = 1;
+    final h = _stichGriff;
+    _stichGriff = null;
+    if (h != null) _ausblenden(h, const Duration(milliseconds: 300));
+  }
+}
+
+/// Ein laufendes Musikstück mit seinen beiden Spuren.
+class _Lauf {
+  const _Lauf(this.name, this.basis, this.spannung);
+  final String name;
+  final SoundHandle basis;
+  final SoundHandle? spannung;
 }

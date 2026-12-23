@@ -1,43 +1,54 @@
-import 'dart:math' as math;
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:mordakte_klang/mordakte_klang.dart';
+import 'package:mordakte_klang/musik.dart';
 import 'package:test/test.dart';
 
+const _ordner = '../../assets/klang';
+
+/// Länge einer OGG-Datei in Sekunden (letzte Granulatposition, 44,1 kHz).
+double _dauer(File f) {
+  final b = f.readAsBytesSync();
+  final d = ByteData.sublistView(b);
+  for (var i = b.length - 14; i >= 0; i--) {
+    if (b[i] == 0x4f && b[i + 1] == 0x67 && b[i + 2] == 0x67 && b[i + 3] == 0x53) return d.getUint64(i + 6, Endian.little) / musikRate;
+  }
+  throw FormatException('${f.path} ist kein OGG');
+}
+
 void main() {
-  test('Jeder Klang ist kurz, laut genug und übersteuert nicht', () {
-    for (final e in klangKatalog.entries) {
-      final p = e.value();
-      final spitze = p.fold<double>(0, (m, v) => math.max(m, v.abs()));
-      expect(p.length, greaterThan(0), reason: e.key);
-      expect(p.length / klangRate, lessThan(4), reason: e.key);
-      expect(spitze, inInclusiveRange(0.3, 0.95), reason: e.key);
-      expect(p.first.abs(), lessThan(0.02), reason: '${e.key} beginnt ohne Knacken');
-      expect(p.last.abs(), lessThan(0.02), reason: '${e.key} endet ohne Knacken');
-    }
-  });
-
-  test('Atmosphären sind nahtlose Schleifen von acht Sekunden', () {
-    for (final e in atmosphaerenKatalog.entries) {
-      final p = e.value();
-      expect(p.length, 8 * klangRate, reason: e.key);
-      // Der Sprung vom Ende zum Anfang ist nicht größer als der größte darin.
-      var groesster = 0.0;
-      for (var i = 1; i < p.length; i++) {
-        groesster = math.max(groesster, (p[i] - p[i - 1]).abs());
+  test('Jedes Geräusch ist kurz, übersteuert nicht und beginnt und endet ohne Knacken', () {
+    for (final e in geraeuschNamen.entries) {
+      for (var v = 1; v <= e.value; v++) {
+        final b = geraeusch(e.key, v);
+        expect(b.n / musikRate, lessThan(9), reason: '${e.key} $v');
+        expect(b.spitze, inInclusiveRange(0.1, 0.9), reason: '${e.key} $v');
+        expect(b.l.first.abs() + b.r.first.abs(), lessThan(0.01), reason: '${e.key} $v beginnt mit einem Knacken');
+        expect(b.l.last.abs() + b.r.last.abs(), lessThan(0.01), reason: '${e.key} $v endet mit einem Knacken');
       }
-      expect((p.first - p.last).abs(), lessThanOrEqualTo(groesster * 1.01), reason: e.key);
     }
   });
 
-  test('Gleiche Formel, gleicher Klang (deterministisch)', () {
-    expect(knopf(), knopf());
-    expect(atmoRegen().sublist(0, 2000), atmoRegen().sublist(0, 2000));
+  test('Gleicher Samen, gleicher Klang; andere Fassung, anderer Klang', () {
+    expect(geraeusch('blatt', 1).l, geraeusch('blatt', 1).l);
+    expect(geraeusch('blatt', 1).l, isNot(geraeusch('blatt', 2).l));
   });
 
-  test('WAV-Kopf stimmt', () {
-    final w = wavMono16(knopf(), klangRate);
-    expect(String.fromCharCodes(w.sublist(0, 4)), 'RIFF');
-    expect(String.fromCharCodes(w.sublist(8, 12)), 'WAVE');
-    expect(w.length, 44 + knopf().length * 2);
+  test('Alle Geräusche, Einsätze und Atmosphären sind gebacken, nichts liegt herum', () {
+    final da = {for (final f in Directory(_ordner).listSync(recursive: true).whereType<File>()) f.path.substring(_ordner.length + 1)};
+    final soll = {
+      for (final n in geraeuschNamen.keys) ...[for (final d in geraeuschDateien(n)) '$d.ogg'],
+      for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys]) 'musik/$n.ogg',
+      for (final n in musikKatalog.keys) 'musik/musik_$n.ogg',
+      for (final n in musikMitSpannung) 'musik/musik_${n}_spannung.ogg',
+    };
+    expect(da, soll);
+  });
+
+  test('Beide Spuren einer Akte sind auf die Probe gleich lang', () {
+    for (final n in musikMitSpannung) {
+      expect(_dauer(File('$_ordner/musik/musik_${n}_spannung.ogg')), _dauer(File('$_ordner/musik/musik_$n.ogg')), reason: n);
+    }
   });
 }

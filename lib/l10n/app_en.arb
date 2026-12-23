@@ -1421,5 +1421,13 @@
   "verlauf_aufloesung": "Solution",
   "verlauf_runde": "Round {nr}",
   "sprache_titel": "Language",
-  "sprache_fehlt": "Still in German: {akten}"
+  "sprache_fehlt": "Still in German: {akten}",
+  "ton_musik": "Music",
+  "ton_stimme": "Narrator",
+  "platten_titel": "Record box",
+  "platten_hinweis": "Every case you have played brings its music along. Tap a record and it plays at the agency.",
+  "platten_leer": "Still sealed",
+  "platten_laeuft": "now playing",
+  "aussage_hoeren": "Listen to the statement",
+  "aussage_halt": "Stop"
 }

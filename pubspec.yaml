@@ -41,6 +41,7 @@ flutter:
   assets:
     - assets/fonts/lizenzen/
     - assets/klang/
+    - assets/klang/musik/
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json

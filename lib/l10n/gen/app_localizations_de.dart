@@ -3439,6 +3439,25 @@ class LDe extends L {
   String get ton_titel => 'Ton';
 
   @override
+  String get ton_musik => 'Musik';
+
+  @override
+  String get ton_stimme => 'Erzähler';
+
+  @override
+  String get platten_titel => 'Plattenkiste';
+
+  @override
+  String get platten_hinweis =>
+      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.';
+
+  @override
+  String get platten_leer => 'Noch verschlossen';
+
+  @override
+  String get platten_laeuft => 'liegt auf';
+
+  @override
   String get ton_effekte => 'Geräusche';
 
   @override
@@ -3669,6 +3688,12 @@ class LDe extends L {
 
   @override
   String get erzaehlerpult_zudecken => 'Gelesen, zudecken';
+
+  @override
+  String get aussage_hoeren => 'Aussage anhören';
+
+  @override
+  String get aussage_halt => 'Anhalten';
 
   @override
   String get vorleser_titel => 'Vorlesen';
