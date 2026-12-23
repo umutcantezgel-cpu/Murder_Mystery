@@ -210,8 +210,8 @@ NEUE = [
     person('milo', 'Milo', 'Milo Brenner', 12, 'm', 'Zwölf Jahre alt, dritter Stock', 'am_milo_radio',
            {'haut': '#efc9a6', 'haar': '#5b3a22', 'kopf': 'none', 'statur': 'small', 'schnitt': 'suit'}, '#C8782E', 'Kürbisorange',
            'Hört alles und malt alles. Fünf Nächte in der Woche ist er allein.'),
-    person('brenner', 'Frau Brenner', 'Katja Brenner', 38, 'w', 'Milos Mutter, Nachtschwester', 'am_milo_tisch',
-           {'haut': '#eec6a4', 'haar': '#7a4a28', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'dress'}, '#3F7D5A', 'Tannengrün',
+    person('brenner', 'Frau Brenner', 'Sonja Brenner', 41, 'w', 'Milos Mutter, Nachtschwester', 'am_milo_tisch',
+           {'haut': '#e8bd9a', 'haar': '#6b3f26', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'dress'}, '#3F7D5A', 'Tannengrün',
            'Arbeitet nachts im Haus am Hang und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.'),
     person('yilmaz', 'Frau Doktor Yilmaz', 'Selin Yilmaz', 49, 'w', 'Ärztin, erster Stock rechts', 'an_yilmaz_tisch',
            {'haut': '#d9a77f', 'haar': '#2b211d', 'kopf': 'bun', 'statur': 'tall', 'schnitt': 'suit'}, '#A33A4A', 'Kirschrot',
@@ -242,7 +242,7 @@ def main():
             figuren.append({k: f[k] for k in ('id', 'name', 'vollerName', 'aussprache', 'age', 'geschlecht', 'colorCode', 'farbname', 'look') if k in f}
                            | {'roleTitle': rolle, 'isPotentialKiller': False, 'ermittlungsOrt': platz})
     # Ohne diese Angaben bekäme der Junge von der Ableitung einen Anzug und einen Schnurrbart.
-    next(f for f in figuren if f['id'] == 'milo')['visualSpecs'] = {'outfit': 'Kapuzenpulli', 'distinguishingFeature': 'glatt rasiert'}
+    next(f for f in figuren if f['id'] == 'milo')['visualSpecs'] = {'outfit': 'Kapuzenpulli', 'distinguishingFeature': 'bartlos'}
     detektiv = detektei['detektiv'] | {'startRoom': 'buero', 'ermittlungsOrt': 'vor_der_tafel', 'coordinates': {'x': 16.5, 'y': 6.5}}
 
     ZIEL.mkdir(parents=True, exist_ok=True)

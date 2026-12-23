@@ -1691,7 +1691,7 @@
     "titel": "Der Mann mit dem Sonnenhut",
     "auftrag": "Sieh dir den Rand an, die Rückseite und die Pappe.",
     "handgriff": "nahaufnahme",
-    "grund": "holz",
+    "grund": "dielen",
     "dinge": [
      {
       "was": "nadel",
@@ -1732,7 +1732,8 @@
       "text": "„Tal des Mondes“, steht da. Und darunter, so klein, dass man es für Staub halten könnte: „Er wollte noch etwas sagen. C.“"
      },
      {
-      "was": "blatt",
+      "was": "zettel",
+      "farbe": "b79d6e",
       "x": 60,
       "y": 72,
       "gross": 1.3,

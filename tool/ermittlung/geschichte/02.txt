@@ -29,7 +29,7 @@ Trotzdem schreibst du ganz unten auf die Seite, wie von selbst: Etwas fehlt. Und
 = Mr. Kubin
 * Hausmeister, neuerdings auch Humorist
 = Caretaker, and recently a humorist too
-@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m clothing=Kapuzenpulli feature=glatt_rasiert
+@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m clothing=Kapuzenpulli feature=bartlos
 # Milo
 = Milo
 * Zwölf Jahre alt, ehemalige Nachteule

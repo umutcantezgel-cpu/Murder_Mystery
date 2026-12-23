@@ -139,14 +139,14 @@
    },
    "visualSpecs": {
     "outfit": "Kapuzenpulli",
-    "distinguishingFeature": "glatt rasiert"
+    "distinguishingFeature": "bartlos"
    }
   },
   {
    "id": "brenner",
    "name": "Frau Brenner",
-   "vollerName": "Katja Brenner",
-   "age": 38,
+   "vollerName": "Sonja Brenner",
+   "age": 41,
    "geschlecht": "w",
    "roleTitle": "Milos Mutter, Nachtschwester",
    "isPotentialKiller": false,
@@ -155,8 +155,8 @@
    "ermittlungsOrt": "am_milo_tisch",
    "motiveAndConflict": "Arbeitet nachts im Haus am Hang und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.",
    "look": {
-    "haut": "#eec6a4",
-    "haar": "#7a4a28",
+    "haut": "#e8bd9a",
+    "haar": "#6b3f26",
     "kopf": "none",
     "statur": "slim",
     "schnitt": "dress"
