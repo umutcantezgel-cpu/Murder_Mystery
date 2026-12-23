@@ -2617,3 +2617,268 @@ Brückenstraße
 = Bridge Street
 am Schneidetisch
 = at the cutting table
+
+// Das Haus der Detektei am Heiligabend (content/ermittlung/orte/haus/raeume.json).
+@ort haus
+Herr Petersen
+= Mr. Petersen
+Hinrich Petersen
+= Hinrich Petersen
+Erster Stock links
+= First floor left
+Grüßt seit sechs Wochen wieder zurück. Er übt noch.
+= Has been returning greetings again for six weeks. He is still practising.
+Frau Sommerfeld
+= Mrs. Sommerfeld
+Adele Sommerfeld
+= Adele Sommerfeld
+Klavierlehrerin aus dem zweiten Stock
+= Piano teacher from the second floor
+Hat immer kalte Hände und spielt trotzdem jeden Abend.
+= Always has cold hands and plays every evening all the same.
+Herr Kubin
+= Mr. Kubin
+Alfons Kubin
+= Alfons Kubin
+Hausmeister
+= Caretaker
+Hält das Haus zusammen, notfalls mit Klebeband. Er redet am liebsten mit dem Heizkessel.
+= Holds the house together, with sticky tape if need be. He likes talking to the boiler best.
+Milo
+= Milo
+Milo Brenner
+= Milo Brenner
+Zwölf Jahre alt, dritter Stock
+= Twelve years old, third floor
+Hört alles und malt alles. Fünf Nächte in der Woche ist er allein.
+= Hears everything and draws everything. Five nights a week he is on his own.
+Frau Brenner
+= Mrs. Brenner
+Katja Brenner
+= Katja Brenner
+Milos Mutter, Nachtschwester
+= Milo’s mother, night nurse
+Arbeitet nachts im Haus am Hang und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.
+= Works nights at Hillside House and sleeps by day, if people let her. Today she has laid out the green dress.
+Frau Doktor Yilmaz
+= Dr. Yilmaz
+Selin Yilmaz
+= Selin Yilmaz
+Ärztin, erster Stock rechts
+= Doctor, first floor right
+Sagt alles in einem Satz und malt den Gesunden ein lachendes Gesicht dazu.
+= Says everything in one sentence and draws a smiling face for those who are well.
+Herrn Petersens Wohnung
+= Mr. Petersen’s flat
+ein Gedeck
+= a single place setting
+Regal mit Reiseführern
+= Shelf of travel guides
+Ein Sessel, ein Teller, eine Tasse, ein Fenster. Alles ist einmal da, und alles steht gerade.
+= One armchair, one plate, one cup, one window. There is one of everything, and everything stands straight.
+die lange Tafel
+= the long table
+Christbaum
+= Christmas tree
+Beide Schreibtische sind an die Wand gerückt. Dazwischen steht eine lange Tafel mit einem weißen Tuch und sehr viel Platz.
+= Both desks have been pushed against the wall. Between them stands a long table with a white cloth and a great deal of room.
+Herd mit dem großen Topf
+= Stove with the big pot
+Tassen
+= Cups
+Klappe zum Büro
+= Hatch to the office
+Gelbe Fliesen, zwanzig Tassen und ein Topf, in dem man ein Kind baden könnte. Es riecht nach Lorbeer.
+= Yellow tiles, twenty cups and a pot you could bath a child in. It smells of bay leaves.
+Wohnung von Frau Doktor Yilmaz
+= Dr. Yilmaz’s flat
+Bücher
+= Books
+Akkordeon
+= Accordion
+gepackte Tasche
+= packed bag
+Bücher in Stapeln, ein Skelett mit Schal und ein Akkordeon, das jeden vorwurfsvoll ansieht.
+= Books in piles, a skeleton with a scarf and an accordion that looks at everyone reproachfully.
+Fahrstuhl
+= Lift
+Fußmatten
+= Doormats
+Schachbrettfliesen, neun Briefkästen und vor jeder Tür eine Fußmatte. Von oben und unten kommt Licht.
+= Chequered tiles, nine letterboxes and a doormat outside every door. Light comes from above and below.
+Frau Sommerfelds Wohnung
+= Mrs. Sommerfeld’s flat
+Klavier
+= Piano
+Metronom
+= Metronome
+Notenschrank
+= Music cabinet
+Ein Klavier und rundherum das Nötigste. Auf dem Klavier stehen die Gesichter von vierzig Jahren Schülern.
+= A piano and the bare essentials around it. On the piano stand the faces of forty years of pupils.
+Bei Milo
+= At Milo’s
+Dachfenster
+= Skylight
+Ganz oben unter der Schräge. Ein Tisch für zwei, ein Radio für einen und überall Zeichnungen.
+= Right at the top under the slope of the roof. A table for two, a radio for one and drawings everywhere.
+Herrn Kubins Reich
+= Mr. Kubin’s realm
+Erdgeschoss, hinten. Hier wohnt Herr Kubin, und daneben wohnt der Heizkessel. Sie teilen sich die Wärme.
+= Ground floor, at the back. Mr. Kubin lives here, and the boiler lives next to him. They share the warmth.
+Seit dem Nachmittag schneit es. Die Kastanie trägt einen weißen Mantel und ihr blaues Samtband.
+= It has been snowing since the afternoon. The chestnut tree is wearing a white coat and its blue velvet ribbon.
+Tür von Herrn Petersen
+= Mr. Petersen’s door
+Tür von Frau Doktor Yilmaz
+= Dr. Yilmaz’s door
+Treppe in den zweiten Stock
+= Stairs to the second floor
+Treppe in den dritten Stock
+= Stairs to the third floor
+Treppe ins Erdgeschoss
+= Stairs to the ground floor
+Haustür zum Hof
+= Front door to the courtyard
+Kleiner Tisch mit einem Gedeck
+= Small table laid for one
+Der einzige Stuhl
+= The only chair
+Herd mit Blechen voller Gebäck
+= Stove with trays full of biscuits
+Anrichte mit Dosen
+= Sideboard with tins
+Garderobe mit einem Mantel
+= Coat stand with one coat
+Vales Schrank
+= Vale’s cabinet
+Lange Tafel mit weißem Tuch
+= Long table with a white cloth
+Stuhl an der Tafel
+= Chair at the long table
+Herd mit dem Suppentopf
+= Stove with the soup pot
+Bord mit zwanzig Tassen
+= Shelf with twenty cups
+Kühlschrank mit lauter Zetteln
+= Fridge covered in notes
+Kleine Lampe
+= Small lamp
+Bücherwand
+= Wall of books
+Noch mehr Bücher
+= Even more books
+Schreibtisch mit Rezeptblock
+= Desk with a prescription pad
+Bürostuhl
+= Office chair
+Skelett mit einem Schal
+= Skeleton with a scarf
+Kiste mit dem Akkordeon
+= Case with the accordion
+Sofa unter Büchern
+= Sofa under a pile of books
+Koffer, fertig gepackt
+= Suitcase, packed and ready
+Bett, ungemacht
+= Bed, unmade
+Neun Briefkästen aus Messing
+= Nine brass letterboxes
+Büste von Vale mit Hut
+= Bust of Vale with a hat
+Schwarzes Brett
+= Notice board
+Eimer mit Schirmen
+= Bucket of umbrellas
+Klavierhocker
+= Piano stool
+Sofa mit Häkeldecke
+= Sofa with a crocheted blanket
+Rundes Tischchen
+= Small round table
+Hoher Sessel
+= High armchair
+Lampe mit Fransen
+= Lamp with a fringe
+Zimmerpflanze
+= House plant
+Bett
+= Bed
+Küchentisch für zwei
+= Kitchen table for two
+Milos Stuhl
+= Milo’s chair
+Stuhl der Mutter
+= His mother’s chair
+Milos Bett
+= Milo’s bed
+Pinnwand mit Zeichnungen
+= Pinboard with drawings
+Schrank
+= Wardrobe
+Leuchtglobus
+= Illuminated globe
+Kiste mit Werkzeug
+= Box of tools
+Bett, glatt wie ein Brett
+= Bed, smooth as a board
+Schrank mit Schlüsseln
+= Key cabinet
+Sicherungskasten
+= Fuse box
+Mülltonne
+= Dustbin
+am Fenster
+= by the window
+bei Herrn Petersen
+= with Mr. Petersen
+hinter der Tür
+= behind the door
+am Christbaum
+= by the Christmas tree
+am Kopfende der Tafel
+= at the head of the table
+am anderen Ende der Tafel
+= at the far end of the table
+vor der Tafel
+= in front of the table
+hinter der Tafel
+= behind the table
+an den Tassen
+= by the cups
+in der Küche
+= in the kitchen
+am Akkordeon
+= by the accordion
+an der Bücherwand
+= by the wall of books
+bei Frau Doktor Yilmaz
+= with Dr. Yilmaz
+vor Herrn Petersens Tür
+= outside Mr. Petersen’s door
+vor der Tür von Frau Doktor Yilmaz
+= outside Dr. Yilmaz’s door
+an der Treppe zu Frau Sommerfeld
+= by the stairs to Mrs. Sommerfeld
+an der Treppe zu Milo
+= by the stairs to Milo
+an der Treppe zu Herrn Kubin
+= by the stairs to Mr. Kubin
+an der Haustür
+= by the front door
+am Schwarzen Brett
+= by the notice board
+am Klavier
+= at the piano
+am Notenschrank
+= by the music cabinet
+bei Frau Sommerfeld
+= with Mrs. Sommerfeld
+am Dachfenster
+= by the skylight
+bei Milo
+= with Milo
+am Sicherungskasten
+= by the fuse box
+bei Herrn Kubin
+= with Mr. Kubin

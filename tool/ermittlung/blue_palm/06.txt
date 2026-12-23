@@ -512,7 +512,7 @@ Drei Hemden, eine Jacke, alles auf Abstand. Unten liegt eine graue Wolldecke, vi
 Heb sie hoch.
 = Lift it.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 $ grundfarbe: "6b4a33"
 $ rahmen: "kiste"
 +fund buch was=notizbuch x=52 y=54 gross=1.6 dreh=-7 farbe=1c1a1c

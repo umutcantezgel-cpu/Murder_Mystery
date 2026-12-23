@@ -136,6 +136,10 @@
     "kopf": "none",
     "statur": "small",
     "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "glatt rasiert"
    }
   },
   {
@@ -149,7 +153,7 @@
    "colorCode": "#3F7D5A",
    "farbname": "Tannengrün",
    "ermittlungsOrt": "am_milo_tisch",
-   "motiveAndConflict": "Arbeitet nachts im Krankenhaus und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.",
+   "motiveAndConflict": "Arbeitet nachts im Haus am Hang und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.",
    "look": {
     "haut": "#eec6a4",
     "haar": "#7a4a28",

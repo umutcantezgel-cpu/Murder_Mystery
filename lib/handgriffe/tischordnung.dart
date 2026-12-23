@@ -271,7 +271,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
       szene: LayoutBuilder(
         builder: (context, box) {
           final s = box.biggest, polster = MediaQuery.paddingOf(context), scaler = MediaQuery.textScalerOf(context), breit = s.width >= 760 && s.width > s.height;
-          final oben = polster.top + HandgriffRahmen.oben + math.max(0.0, scaler.scale(14) - 14) * 2.6, unten = s.height - polster.bottom - HandgriffRahmen.unten - 26;
+          final oben = polster.top + HandgriffRahmen.oben + math.max(0.0, scaler.scale(14) - 14) * 2.6, unten = s.height - polster.bottom - HandgriffRahmen.unten - 36;
           final blattBreite = breit ? math.min(360.0, s.width * 0.32) : math.min(s.width - 24, 560.0);
           final blattHoehe = _Wunschblatt.hoehe(_spiel.regeln, blattBreite, scaler);
           final frei = breit ? Rect.fromLTRB(blattBreite + 44, oben, s.width - 20, unten) : Rect.fromLTRB(8, oben + blattHoehe + 8, s.width - 8, math.max(unten, oben + blattHoehe + 300));
@@ -388,7 +388,7 @@ class _Tischbild {
     final mehr = math.max(spiel.oben, spiel.unten), wartend = spiel.gaeste.length;
     // Die Wartenden stehen unten in einer Reihe, notfalls in zweien.
     reihen = frei.width / wartend < 52 ? 2 : 1;
-    r = math.min(math.min(40, frei.height * 0.082), frei.width / (mehr + 1.4) / 2.35);
+    r = math.min(math.min(40, frei.height * 0.07), frei.width / (mehr + 1.4) / 2.35);
     final zeile = r * 2 + _namen;
     ablage = Rect.fromLTRB(frei.left, frei.bottom - zeile * reihen - 4, frei.right, frei.bottom);
     final feld = Rect.fromLTRB(frei.left, frei.top, frei.right, ablage.top - 6), seite = r * 2.3;
@@ -435,8 +435,8 @@ class _Tischbild {
       o += spiel.ort(s, tisch, r * 0.95);
     }
     o = o / m.stellen.length.toDouble();
-    if (m.stellen.length == 1 && (o.dy - tisch.center.dy).abs() < 1) return o + Offset(o.dx < tisch.center.dx ? 0 : 0, -r * 1.75);
-    return o + Offset(0, o.dy < tisch.center.dy ? -r * 1.65 : r * 1.95);
+    if (m.stellen.length == 1 && (o.dy - tisch.center.dy).abs() < 1) return o + Offset(0, r + _namen + 12);
+    return o + Offset(0, o.dy < tisch.center.dy ? -r * 1.65 : r + _namen + 12);
   }
 
   void _male(Canvas c, Stift s) {

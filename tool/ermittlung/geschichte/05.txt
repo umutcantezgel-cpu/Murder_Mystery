@@ -510,7 +510,7 @@ Es hängt an einem Nagel zwischen zwei Regalen, genau in Augenhöhe. Der Hut ist
 Sieh dir den Rand an, die Rückseite und die Pappe.
 = Look at the edge, the back, and the cardboard.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 +ding was=nadel x=86 y=20 gross=0.9
 Der Nagel. Er ist älter als die Wand.
 = The nail. It is older than the wall.
@@ -527,7 +527,7 @@ Kein Hopser und kein Zacken. Nur am Mund hat die Schere dreimal angesetzt. Wer d
 = Two lines on the back
 „Tal des Mondes“, steht da. Und darunter, so klein, dass man es für Staub halten könnte: „Er wollte noch etwas sagen. C.“
 = “Valley of the Moon,” it says. And below that, so small that you might take it for dust: “He was going to say something else. C.”
-+fund fleck5 was=blatt x=60 y=72 gross=1.3 dreh=3 sicht=lampe gibt=a5_umriss
++fund fleck5 was=zettel farbe=b79d6e x=60 y=72 gross=1.3 dreh=3 sicht=lampe gibt=a5_umriss
 # Die Pappe dahinter
 = The cardboard behind it
 Im Streiflicht siehst du ein helles Rechteck. Hier lag einmal ein gefalteter Brief. Der Staub drumherum hat ihn noch nicht vergessen.

@@ -1698,7 +1698,7 @@ Der Zettel, der am Montag an der Tür hing.
 = The slip that was stuck to the door on Monday.
 $ handgriff: "wenden"
 $ grund: "dielen"
-+karte farbe=f4f1e8 tinte=26324a hand=-1
++karte farbe=f4f1e8 tinte=26324a hand=-1 gesicht=1
 # Doktor S. Yilmaz
 = Dr. S. Yilmaz
 Ihren Nachtdienst

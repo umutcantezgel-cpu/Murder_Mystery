@@ -31,7 +31,7 @@ class KartenWenden extends StatefulWidget {
 }
 
 class _Karte {
-  _Karte(Map<String, Object?> j) : name = j.text('name'), vorn = j.text('vorn'), hinten = j.text('hinten'), dazu = j.text('dazu'), tinte = farbeAus(j.text('tinte')), vonHand = (j['hand'] as num?)?.toInt() ?? 0, farbe = farbeAus(j.text('farbe')) ?? const Color(0xFFB9D6EA);
+  _Karte(Map<String, Object?> j) : name = j.text('name'), vorn = j.text('vorn'), hinten = j.text('hinten'), dazu = j.text('dazu'), gesicht = j['gesicht'] != null, tinte = farbeAus(j.text('tinte')), vonHand = (j['hand'] as num?)?.toInt() ?? 0, farbe = farbeAus(j.text('farbe')) ?? const Color(0xFFB9D6EA);
 
   final String name, vorn, hinten, dazu;
   final Color farbe;
@@ -39,6 +39,9 @@ class _Karte {
 
   /// So viele letzte Zeilen der Rückseite sind mit der Hand geschrieben. Bei −1 ist es die ganze Karte.
   final int vonHand;
+
+  /// Unten auf der Rückseite lacht ein gemaltes Gesicht.
+  final bool gesicht;
 
   /// Halbe Drehungen: gerade liegt die Vorderseite oben.
   double lage = 0, ziel = 0;
@@ -211,7 +214,7 @@ class _KartenWendenState extends AufgabeZustand<KartenWenden> {
     final maschine = MDruckSchrift.maschine.copyWith(fontSize: 21, height: 1.45, color: const Color(0xFF27486B)), hand = MDruckSchrift.hand.copyWith(fontSize: 29, height: 1.35, color: k.tinte ?? const Color(0xFF1C1A20));
     return CustomPaint(
       size: Size(breite, hoehe),
-      painter: _KartenMaler(k.farbe, hinten),
+      painter: _KartenMaler(k.farbe, hinten, zettel: k.vonHand < 0, gesicht: k.gesicht),
       child: SizedBox(
         width: breite,
         height: hoehe,
@@ -220,7 +223,7 @@ class _KartenWendenState extends AufgabeZustand<KartenWenden> {
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: SizedBox(
-              width: 330,
+              width: 400,
               child: Text.rich(
                 TextSpan(children: [
                   for (final (i, z) in zeilen.indexed) TextSpan(text: i == zeilen.length - 1 ? z : '$z\n', style: i < getippt ? maschine : hand),
@@ -366,12 +369,12 @@ class _KartenWendenState extends AufgabeZustand<KartenWenden> {
   }
 }
 
-/// Karton mit Struktur, auf der Vorderseite ein kleiner Stern.
+/// Karton mit Struktur, auf der Vorderseite ein kleiner Stern. Ein [zettel] ist liniert und hat keinen.
 class _KartenMaler extends CustomPainter {
-  const _KartenMaler(this.farbe, this.hinten);
+  const _KartenMaler(this.farbe, this.hinten, {this.zettel = false, this.gesicht = false});
 
   final Color farbe;
-  final bool hinten;
+  final bool hinten, zettel, gesicht;
 
   @override
   void paint(Canvas c, Size g) {
@@ -381,7 +384,7 @@ class _KartenMaler extends CustomPainter {
       ..drawRRect(r, Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(g.width, g.height), [ton(farbe, 0.14), ton(farbe, hinten ? -0.06 : -0.02)]))
       ..drawRRect(r.deflate(g.width * 0.03), Paint()..style = PaintingStyle.stroke..strokeWidth = g.width * 0.0035..color = const Color(0x5527486B));
     // Was auf der anderen Seite getippt ist, drückt sich ganz leicht durch.
-    for (var z = 0; z < 3; z++) {
+    for (var z = 0; z < (zettel ? 0 : 3); z++) {
       final y = g.height * (0.74 + z * 0.055);
       for (var i = 0; i < 26 - z * 5; i++) {
         final x = g.width * (0.2 + i * 0.024 + z * 0.05);
@@ -389,7 +392,23 @@ class _KartenMaler extends CustomPainter {
         c.drawCircle(Offset(x, y), g.width * 0.0028, Paint()..color = const Color(0x16102030));
       }
     }
-    if (hinten) return;
+    if (zettel) {
+      for (var y = 0.2; y < 0.95; y += 0.125) {
+        c.drawLine(Offset(g.width * 0.06, g.height * y), Offset(g.width * 0.94, g.height * y), Paint()..strokeWidth = g.width * 0.002..color = const Color(0x3327486B));
+      }
+    }
+    if (hinten && gesicht) {
+      final o = Offset(g.width * 0.84, g.height * 0.78), q = g.width * 0.055;
+      final stift = Paint()..style = PaintingStyle.stroke..strokeCap = StrokeCap.round..strokeWidth = g.width * 0.005..color = const Color(0xCC26324A);
+      c
+        ..drawArc(Rect.fromCenter(center: o, width: q * 2, height: q * 1.9), 0.3, math.pi * 2 - 0.1, false, stift)
+        ..drawArc(Rect.fromCenter(center: o + Offset(0, q * 0.1), width: q * 1.1, height: q), 0.25, math.pi - 0.5, false, stift)
+        ..drawCircle(o + Offset(-q * 0.35, -q * 0.28), q * 0.07, stift)
+        ..drawCircle(o + Offset(q * 0.35, -q * 0.28), q * 0.07, stift)
+        // Der Einstich der Reißzwecke, mitten hindurch.
+        ..drawCircle(o + Offset(0, -q * 0.02), q * 0.09, Paint()..color = const Color(0xAA050302));
+    }
+    if (hinten || zettel) return;
     final m = Offset(g.width / 2, g.height * 0.145), q = g.width * 0.026, stern = Path();
     for (var i = 0; i < 10; i++) {
       final o = m + Offset.fromDirection(-math.pi / 2 + i * math.pi / 5, i.isEven ? q : q * 0.42);
@@ -399,5 +418,5 @@ class _KartenMaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_KartenMaler alt) => alt.farbe != farbe || alt.hinten != hinten;
+  bool shouldRepaint(_KartenMaler alt) => alt.farbe != farbe || alt.hinten != hinten || alt.zettel != zettel || alt.gesicht != gesicht;
 }
