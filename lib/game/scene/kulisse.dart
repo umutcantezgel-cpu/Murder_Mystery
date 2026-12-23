@@ -10,8 +10,10 @@ import 'kulisse_alpen.dart';
 import 'kulisse_burg.dart';
 import 'kulisse_fels.dart';
 import 'kulisse_hoehe.dart';
+import 'kulisse_kolonie.dart';
 import 'kulisse_meer.dart';
 import 'kulisse_moor.dart';
+import 'kulisse_sendehoehe.dart';
 import 'kulisse_tal.dart';
 import 'lighting.dart';
 import 'palette.dart';
@@ -40,7 +42,7 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender);
 
   final List<KulissenStueck> stuecke;
 
@@ -55,6 +57,9 @@ class Kulisse {
 
   /// Moor mit Regenringen und Irrlichtern (Kulisse `moor`).
   final Moor? moor;
+
+  /// Stadtlichter und Warnlichter am Mast (Kulisse `tannenhoehe`).
+  final Sendehoehe? sender;
 
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
@@ -108,7 +113,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -122,10 +127,10 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
@@ -136,6 +141,12 @@ class _Plan {
   /// Felswände, Grab und Suchschnitt um das Lager in der Wüste.
   late final Wuestental? tal = art == 'wueste' ? Wuestental(w, h, pal) : null;
 
+  /// Nachbargärten und Bahndamm um die Kleingartenanlage.
+  late final Kolonie? kolonie = art == 'kleingarten' ? Kolonie(w, h, pal) : null;
+
+  /// Hang, Sendemast und Stadt um das Fernsehhaus.
+  late final Sendehoehe? sender = art == 'tannenhoehe' ? Sendehoehe(w, h, pal, deckkraft) : null;
+
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
 
@@ -145,7 +156,7 @@ class _Plan {
   /// Hochwasser im Moor vor dem Herrenhaus.
   late final Moor? moor = art == 'moor' ? Moor(w, h, reichweite, pal, deckkraft, regen: wetter == 'rain') : null;
 
-  late final bool schnee = wetter == 'snow' || art == 'burg';
+  late final bool schnee = wetter == 'snow' || art == 'burg' || art == 'tannenhoehe';
 
   final Map<Pt, int> abstand = {};
   final Map<Pt, String> boden = {};
@@ -195,6 +206,7 @@ class _Plan {
         'motel' => 'sand',
         'wueste' => 'wuestensand',
         'hoehe' => 'tiefe',
+        'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
         _ => 'rasen',
       };
     }
@@ -215,6 +227,10 @@ class _Plan {
         _hoehe(Rng(0x686f65));
       case 'wueste':
         _wueste(Rng(0x777565));
+      case 'kleingarten':
+        _kleingarten(Rng(0x6b6c67));
+      case 'tannenhoehe':
+        _tannenhoehe(Rng(0x74616e));
     }
   }
 
@@ -282,12 +298,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
   /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
-  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster'};
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -310,7 +326,7 @@ class _Plan {
     }
     if (a == 'kutsche') lichter.add(GlowLight(x + 0.9, y + 1.0, 0.9, 2.2, const Color(0xFFFFCB7E), 0.75));
     if (a == 'pfeiler') lichter.add(GlowLight(x + 0.5, y + 0.5, 1.32, 3.0, const Color(0xFFFFCB7E), 0.9));
-    if (a == 'sperre') lichter.add(GlowLight(x + 0.5, y + 0.5, 0.72, 1.5, const Color(0xFFFFA63D), 0.9));
+    if (a == 'sperre' || a == 'absperrung') lichter.add(GlowLight(x + 0.5, y + 0.5, 0.72, 1.5, const Color(0xFFFFA63D), 0.9));
     if (a == 'rundturm') lichter.add(GlowLight(x + 0.9, y + 0.9, 1.7 * groesse, 2.6 * groesse, const Color(0xFFFFB661), 0.75));
     if (a == 'laterne') {
       lichter.add(GlowLight(x + 0.5 + versatz, y + 0.5 + versatz, 2.55, 2.9, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 1.0));
@@ -592,6 +608,123 @@ class _Plan {
 
   /// Wüste: Sand mit Windrippen, Felsbrocken, trockene Büsche, wenige Palmen;
   /// hinter dem Lager ein paar Dünen. Keine Straße, keine Hecke.
+  void _kleingarten(Rng rng) {
+    final k = kolonie!, r = reichweite;
+    // Wege zwischen den Gärten; der mittlere führt zur Unterführung.
+    _flaeche('kies', -4, Kolonie.dammY + 1, -3, h + r);
+    _flaeche('kies', Kolonie.tunnelX, Kolonie.dammY + 1, Kolonie.tunnelX + 2, -2);
+    _flaeche('kies', -4, -2, w + r, -2);
+    _flaeche('kies', w + 2, -2, w + 3, h + 2);
+    _flaeche('kies', -r, h + 2, w + r, h + 3);
+    zeichen.add(k.male);
+    for (var x = -r; x < w + r; x++) {
+      setze('damm', x, Kolonie.dammY, rng);
+    }
+    const tx = Kolonie.tunnelX, ty = Kolonie.dammY + 1;
+    setze('unterfuehrung', tx + 2, ty, rng);
+    lichter.add(const GlowLight(tx + 1.5, ty + 1.6, 1.4, 4.2, Color(0xFFFFD79A), 0.9));
+    setze('absperrung', tx, -4, rng);
+    setze('absperrung', tx + 1, -4, rng);
+    setze('absperrung', tx + 2, -4, rng);
+    for (final (i, p) in k.parzellen.indexed) {
+      final hecke = i % 3 != 1;
+      final torX = p.x0 + 2 + rng.nextInt(2), torY = p.y0 + 2 + rng.nextInt(2);
+      // Laube auf der Seite, die vom Tor am weitesten weg ist.
+      final (lx, ly) = switch (p.tor) { 's' => (p.x0 + 2 + rng.nextInt(3), p.y0 + 2), 'n' => (p.x0 + 2 + rng.nextInt(3), p.y1 - 1), 'o' => (p.x0 + 2, p.y0 + 2 + rng.nextInt(3)), _ => (p.x1 - 1, p.y0 + 2 + rng.nextInt(3)) };
+      final licht = rng.chance(0.55);
+      if (setze('laube', lx, ly, rng, farbe: licht ? 'an' : null)) {
+        belegt.addAll([Pt(lx - 1, ly), Pt(lx, ly - 1), Pt(lx - 1, ly - 1)]);
+        if (licht) lichter.add(GlowLight(lx + 0.4, ly + 1.0, 0.5, 2.6, const Color(0xFFFFC777), 0.8));
+      }
+      for (var y = p.y0; y <= p.y1; y++) {
+        for (var x = p.x0; x <= p.x1; x++) {
+          final seiten = [if (y == p.y0) 'n', if (y == p.y1) 's', if (x == p.x0) 'w', if (x == p.x1) 'o'].join();
+          if (seiten.isNotEmpty) {
+            final tor = switch (p.tor) { 's' => y == p.y1 && x == torX, 'n' => y == p.y0 && x == torX, 'o' => x == p.x1 && y == torY, _ => x == p.x0 && y == torY };
+            if (!tor) setze(hecke ? 'hecke' : 'zaun', x, y, rng, farbe: seiten);
+            continue;
+          }
+          final wahl = rng.nextDouble();
+          if (wahl < 0.42) {
+            setze('beet', x, y, rng);
+          } else if (wahl < 0.52) {
+            setze('sonnenblumen', x, y, rng);
+          } else if (wahl < 0.6) {
+            setze('tonne', x, y, rng);
+          } else if (wahl < 0.72) {
+            setze('baum', x, y, rng, groesse: 0.72 + rng.nextDouble() * 0.2, rand: 1);
+          } else if (wahl < 0.8) {
+            setze('busch', x, y, rng, groesse: 0.8);
+          }
+        }
+      }
+    }
+    for (var y = -5; y < h; y += 7) {
+      setze('laterne', -2, y, rng);
+    }
+    for (var x = 5; x < w; x += 9) {
+      setze('laterne', x, -1, rng);
+    }
+  }
+
+  void _tannenhoehe(Rng rng) {
+    final s = sender!, r = reichweite;
+    _flaeche('asphalt', Sendehoehe.strasseX, -r, Sendehoehe.strasseX + 1, s.strasseY + 1);
+    _flaeche('asphalt', Sendehoehe.strasseX, s.strasseY, w + 3, s.strasseY + 1);
+    zeichen
+      ..add(s.male)
+      ..add(s.schein);
+    if (setze('sendemast', s.mastX, Sendehoehe.mastY, rng)) {
+      for (final z in Sendehoehe.warnlichter) {
+        lichter.add(GlowLight(s.mastX + 0.5, Sendehoehe.mastY + 0.5, z, 2.2, const Color(0xFFFF4A38), 0.6));
+      }
+      for (var dy = -1; dy <= 2; dy++) {
+        for (var dx = -1; dx <= 2; dx++) {
+          belegt.add(Pt(s.mastX + dx, Sendehoehe.mastY + dy));
+        }
+      }
+    }
+    final hausX = s.mastX + 4, hausY = Sendehoehe.mastY + 2;
+    if (setze('technikhaus', hausX, hausY, rng)) {
+      belegt.addAll([Pt(hausX - 1, hausY), Pt(hausX, hausY - 1), Pt(hausX - 1, hausY - 1)]);
+      lichter.add(GlowLight(hausX + 0.4, hausY + 1.0, 0.6, 2.8, const Color(0xFFFFC777), 0.8));
+    }
+    const lacke = ['#7D2E2A', '#3E5C74', '#C9BC9A', '#4C5A48'];
+    for (final (i, x) in [w * 0.16, w * 0.42, w * 0.74].indexed) {
+      setze('auto', x.round(), s.strasseY + (i.isEven ? 0 : 1), rng, farbe: lacke[i]);
+    }
+    setze('auto', Sendehoehe.strasseX + 1, (h * 0.45).round(), rng, farbe: lacke[3]);
+    for (var y = -r + 2; y < h; y += 6) {
+      setze('laterne', Sendehoehe.strasseX + 2, y, rng);
+    }
+    for (var x = 3; x < w; x += 8) {
+      setze('laterne', x, -2, rng);
+    }
+    for (var x = -r; x <= w + 3; x += 2) {
+      setze('stange', x, s.strasseY + 2, rng);
+    }
+    for (var y = -r; y < s.strasseY; y += 3) {
+      setze('stange', Sendehoehe.strasseX - 1, y, rng);
+    }
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!, tief = s.hang(t.x + 0.5, t.y + 0.5);
+      if (boden[t] == 'asphalt') continue;
+      if (tief > -0.6) {
+        // Wipfel am Hang, darunter öffnet sich der Blick ins Tal.
+        if (tief < 2.4 && rng.chance(0.62)) {
+          setze('wipfel', t.x, t.y, rng);
+        } else if (tief > 1.8 && rng.chance(0.26)) {
+          setze('haus', t.x, t.y, rng, groesse: 0.5 + rng.nextDouble() * 0.12);
+        }
+        continue;
+      }
+      if (d >= 3 && rng.chance(d <= 4 ? 0.26 : 0.55)) {
+        if (setze('tanne', t.x, t.y, rng, groesse: 0.85 + rng.nextDouble() * 0.5, rand: rng.chance(0.5) ? 1 : 0)) continue;
+      }
+      if (d >= 2 && rng.chance(0.05)) setze('fels', t.x, t.y, rng, groesse: 0.9 + rng.nextDouble() * 0.5);
+    }
+  }
+
   void _wueste(Rng rng) {
     final t0 = tal!;
     zeichen.add(t0.male);
@@ -702,7 +835,7 @@ class _Plan {
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
-    ], meer, moor);
+    ], meer, moor, sender);
   }
 
   Picture _versetzt(Picture welt) {
@@ -1140,6 +1273,28 @@ class _Plan {
         malePalme(pen, pal, rng);
       case 'fels':
         _fels(pen, rng);
+      case 'laube':
+        kolonie!.laube(pen, rng, licht: d.farbe != null);
+      case 'hecke' || 'zaun':
+        kolonie!.einfassung(pen, d.farbe!, rng, hecke: d.art == 'hecke');
+      case 'beet':
+        kolonie!.beet(pen, rng);
+      case 'sonnenblumen':
+        kolonie!.sonnenblumen(pen, rng);
+      case 'tonne':
+        kolonie!.tonne(pen);
+      case 'damm':
+        kolonie!.damm(pen, d.x, rng);
+      case 'absperrung':
+        kolonie!.absperrung(pen);
+      case 'unterfuehrung':
+        kolonie!.unterfuehrung(pen);
+      case 'sendemast':
+        sender!.mast(pen);
+      case 'technikhaus':
+        sender!.technikhaus(pen, rng);
+      case 'stange':
+        sender!.stange(pen);
       case 'felswand':
         tal!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
       case 'felsgrab':
@@ -1185,9 +1340,9 @@ class _Plan {
       case 'sonnenschirm':
         meer!.sonnenschirm(pen);
       case 'wipfel':
-        blick!.wipfel(pen, rng);
+        (blick ?? sender!.tal).wipfel(pen, rng);
       case 'haus':
-        blick!.haus(pen, rng);
+        (blick ?? sender!.tal).haus(pen, rng);
     }
     c.restore();
   }
