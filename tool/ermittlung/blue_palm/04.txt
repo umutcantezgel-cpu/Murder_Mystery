@@ -1,0 +1,874 @@
+// Blue Palm 1986, Kapitel 4: halb drei bis fünf nach drei. Wasser in der Waschküche, vierzig Dollar, ein halbes Fax und ein ganzer Satz.
+@kapitel minuten=60 start=24.5/3.5 zeit=nacht ende=bericht braucht=bp_kaffee,bp_drei,bp_halb_toby,bp_halb_dottie,bp_fax_oben,bp_prospekt,bp_absatz
+# Schwäne zählen
+= Counting Swans
+* Vierzig Schwäne schwimmen. Einer hat mitgezählt, und niemand hat es gemerkt.
+= Forty swans are swimming. Somebody has been keeping count, and nobody noticed.
+
+@vorspann
+Halb drei. Dottie steht auf der Waschmaschine, die Schuhe in der Hand. Unter ihr schwimmen vierzig gefaltete Schwäne im Kreis, sehr würdevoll.
+= Half past two. Dottie is standing on the washing machine with her shoes in her hand. Below her forty folded swans are swimming in a circle, with great dignity.
+„Das ist das erste Mal, dass sie schwimmen“, sagt Dottie. „Ich weiß gar nicht, ob ich weinen soll.“
+= “It’s the first time they’ve ever swum,” says Dottie. “I don’t know whether to cry.”
+Mitten unter ihnen treibt eine Reisetasche. Sie ist aufgegangen. Oben auf liegt ein Heft, und die Tinte läuft heraus wie ein Refrain.
+= In their midst floats a travel bag. It has come open. An exercise book is lying on top, and the ink is running out of it like a chorus.
+
+@personen dottie=23.5/2.5 gus=26.5/4.5 toby=an_der_vermittlung frank=am_beckenrand sol=hinter_der_theke viv=an_der_buehne marcy=am_kassettenregal dale=am_lounge_tisch
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_wasser fertig=bp_fax_klumpen
+# Das Wasser muss weg, bevor Dottie schwimmen lernt.
+= The water has to go before Dottie learns to swim.
+? In der Mitte vom Boden ist ein Abfluss. Er ist verstopft.
+= There is a drain in the middle of the floor. It is blocked.
+? Zieh alles zur Seite, was darauf liegt.
+= Pull aside everything that is lying on it.
+@ziel z_tasche fertig=bp_vierzig
+# Rette Tobys Reisetasche.
+= Rescue Toby’s travel bag.
+? Sie treibt vor den Spülbecken, rechts in der Waschküche.
+= It is floating in front of the sinks, on the right of the laundry room.
+@ziel z_foyer wenn=ereignis:e_trocken fertig=raetsel:l_toby
+# Toby redet in der Rezeption mit jemandem. Sehr leise.
+= Toby is talking to somebody in the lobby. Very quietly.
+? Geh über das Pooldeck und bleib hinter dem Schrank neben der Glastür.
+= Cross the pool deck and stay behind the cabinet beside the glass door.
+@ziel z_fax wenn=bp_fax_klumpen fertig=bp_fax_unten
+# Trockne das Papier aus dem Abfluss und leg es zusammen.
+= Dry the paper from the drain and piece it together.
+? Der Trockner in der Waschküche ist warm.
+= The dryer in the laundry room is warm.
+@ziel z_rolle wenn=raetsel:l_toby fertig=bp_vermittlung
+# Die Vermittlung schreibt jede Verbindung mit. Bring die Zettel in Ordnung.
+= The switchboard keeps a record of every call. Put the slips in order.
+? Toby sitzt davor. Die Zettel hängen an einem Nagel daneben.
+= Toby is sitting in front of it. The slips are hanging on a nail beside it.
+? Das Fax kam um acht vor zwölf. Geflackert hat es um Viertel nach.
+= The fax came at eight minutes to twelve. The flicker was at a quarter past.
+@ziel z_toby wenn=bp_vermittlung,bp_vierzig fertig=verhoer:v_toby
+# Setz dich zu Toby. Bring Milch mit.
+= Sit down with Toby. Bring some milk.
+? „Keine Sekunde weg“, hat er gesagt. Leg die Zettel daneben.
+= “Not gone for a single second,” he said. Put the slips beside that.
+@ziel z_kiste wenn=ereignis:e_trocken fertig=bp_farbband
+# Dottie hebt alles auf. Sieh dir ihre Fundkiste an.
+= Dottie keeps everything. Take a look in her lost-and-found box.
+? Erst fragt man höflich nach Zimmer sieben. Oder man stellt Kaffee hin.
+= First you ask politely about room seven. Or you put down some coffee.
+? In der Kiste liegt ein altes Farbband. Darauf kann man lesen.
+= There is an old typewriter ribbon in the box. You can read what is on it.
+@ziel z_schwaene wenn=bp_farbband fertig=bp_ganz_dottie
+# An der Tür vom Wäscheschrank stehen Zahlen. Es ist nicht Dotties Schrift.
+= There are numbers on the door of the linen cupboard. It isn’t Dottie’s handwriting.
+? Neuntausendachthundert waren es an Ostern. Dann jede Woche zwölf dazu.
+= It was nine thousand eight hundred at Easter. Then twelve more every week.
+? Rechne zuerst fünfzehn mal zwölf.
+= Work out fifteen times twelve first.
+@ziel z_frank4 wenn=bp_fax_unten,verhoer:v_toby fertig=f_frank_fax
+# Auf dem Fax steht ein Name. Stell ihm eine Tasse hin.
+= There is a name on the fax. Put down a cup for him.
+? Frank ist wieder draußen am Becken.
+= Frank is back outside by the pool.
+@ziel z_bericht wenn=verhoer:v_toby,bp_ganz_dottie,f_frank_fax,f_gus_schlaf fertig=bericht
+# Schreib Seite drei.
+= Write page three.
+? Oben auf dem Bild liegt dein Notizbuch.
+= Your notebook is at the top of the picture.
+@ziel z_gus wenn=ereignis:e_trocken fertig=f_gus_schlaf
+# Gus sieht dich nicht an. Setz dich zu ihm.
+= Gus won’t look at you. Sit down with him.
+? Er steht noch in der Waschküche, mit einem Eimer, den niemand mehr braucht.
+= He is still in the laundry room, holding a bucket nobody needs any more.
+
+// ---------------------------------------------------------------- Türen und Möbel
+
+@ding room7_pool zu=bericht
+! Abgeschlossen. Der Wind hat Luckys Hut von innen gegen die Tür geweht. Man hört ihn leise klopfen.
+= Locked. The wind has blown Lucky’s hat against the inside of the door. You can hear it knocking softly.
+@ding room6_pool zu=bericht
+! Zimmer sechs ist abgeschlossen. Frank hat den Knauf mit einem Gummiband gesichert. Das macht er überall.
+= Room six is locked. Frank has secured the knob with a rubber band. He does that everywhere.
+@ding waschmaschine
+Sie steht im Wasser und wäscht zum ersten Mal sich selbst.
+= It is standing in water, washing itself for the first time.
+@ding buegeltisch
+Er steht auf vier Eimern. Dottie sieht dich an. Du bist nass. Du gehst einen Schritt zurück.
+= It is standing on four buckets. Dottie looks at you. You are wet. You take one step back.
+@ding limoautomat
+Du drückst auf Limone. Es kommt Limone. Du siehst dich um, aber niemand hat es gesehen.
+= You press lemon-lime. Out comes lemon-lime. You look round, but nobody saw it.
+@ding sofa_1_12
+Zwischen den Polstern steckt wieder eine Badekappe. Es ist eine andere.
+= There is a bathing cap between the cushions again. It is a different one.
+@ding fridge_22_7
+Die weiße Schachtel ist noch da. Jemand hat ein Ohr daran gehalten, man sieht den Abdruck im Reif.
+= The white box is still there. Somebody has held an ear against it, you can see the print in the frost.
+
+// ---------------------------------------------------------------- Wasser
+
+@stelle abfluss ort=25.5/3.5 wenn=!bp_fax_klumpen
+# Der Abfluss
+= The drain
+Es gluckert. Darüber dreht sich ein sehr langsamer Strudel, und in dem Strudel dreht sich ein Schwan.
+= It is gurgling. Above it turns a very slow whirlpool, and in the whirlpool turns a swan.
++griff frei raetsel=r_abfluss gibt=bp_fax_klumpen
+# Den Abfluss freimachen
+= Clear the drain
+Es schmatzt. Dann sinken vierzig Schwäne ganz langsam auf die Fliesen, alle gleichzeitig, wie auf ein Zeichen.
+= There is a slurp. Then forty swans sink very slowly on to the tiles, all at once, as if at a signal.
+@raetsel r_abfluss art=handgriff
+# Was im Sieb steckt
+= What is stuck in the strainer
+Zieh weg, was auf dem Abfluss liegt, und sieh nach, was ihn verstopft.
+= Pull away whatever is lying on the drain and see what is blocking it.
+$ handgriff: "nahaufnahme"
+$ grund: "wasser"
+$ grundfarbe: "7fb0b8"
++fund klumpen was=papiere x=50 y=50 gross=1.1 dreh=12 farbe=f2efe6
+# Ein Klumpen aus dünnem Papier
+= A lump of thin paper
+Es glänzt auf einer Seite. So glänzt nur Faxpapier. Jemand hat es zerrissen und zusammengeknüllt, und dann hat es aufgegeben.
+= It is shiny on one side. Only fax paper shines like that. Somebody tore it up and crumpled it, and then it gave up.
++ding was=tuch x=50 y=47 gross=1.9 dreh=-8 farbe=f7f4ec lose=ja ueber=klumpen
+Ein Schwan. Aufgeweicht sieht er aus wie ein Mensch, der die Arme hängen lässt.
+= A swan. Soaked through, it looks like a person whose arms are hanging down.
++ding was=socken x=24 y=32 gross=1.0 dreh=20 farbe=c06a4a lose=ja
+Eine Socke mit Noten darauf. In der Socke steckt ein Plektrum.
+= A sock with music notes on it. There is a guitar pick inside.
++ding was=knopf x=76 y=70 gross=0.7 dreh=0 farbe=e9d25a
+Ein gelber Knopf von Dotties Kittel. Er sucht sie seit dem Frühjahr.
+= A yellow button from Dottie’s smock. It has been looking for her since spring.
++ding was=bleistift x=74 y=28 gross=1.0 dreh=60 lose=ja
+Ein Bleistift, an beiden Enden angekaut. So kaut man bei der zweiten Strophe.
+= A pencil, chewed at both ends. That is how you chew over a second verse.
+? Der große Schwan in der Mitte liegt genau über dem Sieb. Zieh ihn weg.
+= The big swan in the middle is lying right on top of the strainer. Pull it away.
+! Das Wasser läuft ab. In deiner Hand liegt ein nasser Klumpen Papier.
+= The water drains away. In your hand is a wet lump of paper.
+@fakt bp_fax_klumpen ding bleibt
+# Zerrissenes Faxpapier
+= Torn fax paper
+Es steckte im Abfluss der Waschküche, nicht weit von Tobys Reisetasche.
+= It was stuck in the laundry room drain, not far from Toby’s travel bag.
+
+@stelle tasche4 ort=26.5/2.5 wenn=!bp_vierzig
+# Tobys Reisetasche
+= Toby’s travel bag
+Man macht fremde Taschen nicht auf. Diese hier ist von allein aufgegangen. Das ist etwas anderes.
+= You don’t open other people’s bags. This one came open by itself. That is a different matter.
++griff retten gibt=bp_vierzig
+# Alles herausheben und auf die Leine hängen
+= Lift everything out and hang it on the line
+Zwei Hemden. Ein Kamm. Ein Heft voller Reime. „Nashville“ reimt sich dort auf „stad still“ und auf „was ich will“.
+= Two shirts. A comb. An exercise book full of rhymes. In it “Nashville” rhymes with “dead still” and with “the last hill”.
+In einer Kassettenhülle, ganz trocken, liegen zwei Zwanziger. Sie sind so oft gefaltet worden, dass sie sich schämen.
+= In a cassette case, quite dry, lie two twenties. They have been folded so many times that they look ashamed.
+Ganz unten liegt ein Foto vom Busbahnhof. Ein Junge mit Rucksack, und daneben auf der Bank ein breiter Mann mit Hut. Beide warten.
+= Right at the bottom is a photo of the bus station. A boy with a rucksack, and next to him on the bench a broad man with a hat. They are both waiting.
+@fakt bp_vierzig ding bleibt
+# Vierzig Dollar in einer Kassettenhülle
+= Forty dollars in a cassette case
+Zwei gefaltete Zwanziger in Tobys Reisetasche. Der Bus nach Nashville kostet neununddreißig.
+= Two folded twenties in Toby’s travel bag. The bus to Nashville costs thirty-nine.
+
+@ereignis e_trocken wenn=bp_fax_klumpen,bp_vierzig zu=24.5/3.5
+# Nach der Flut
+= After the flood
+Dottie steigt von der Waschmaschine. Sie hebt einen Schwan auf, wringt ihn aus und setzt ihn auf den Trockner. Dann den nächsten.
+= Dottie climbs down from the washing machine. She picks up a swan, wrings it out and puts it on the dryer. Then the next one.
+gus: Der Abfluss heißt Kostas. Er ist sonst sehr zuverlässig.
+= The drain is called Kostas. He’s usually very reliable.
+Durch die offene Tür siehst du Toby. Er sitzt nicht mehr an der Vermittlung. Er steht im Foyer, und vor ihm steht jemand, der einen Kopf größer ist.
+= Through the open door you can see Toby. He is no longer sitting at the switchboard. He is standing in the lobby, and in front of him stands somebody a head taller.
++personen toby=4.5/11.5 frank=3.5/11.5 gus=26.5/4.5
+
+// ---------------------------------------------------------------- Das Foyer
+
+@stelle schrank4 ort=6.5/8.5 wenn=ereignis:e_trocken,!raetsel:l_toby
+# Hinter dem Schrank
+= Behind the cabinet
+Langsam kennst du diesen Schrank ganz gut. Er riecht nach Badekappen.
+= You are getting to know this cabinet quite well. It smells of bathing caps.
++griff hoeren raetsel=l_toby gibt=bp_kleb_ihn
+# Stehen bleiben
+= Stand still
+@raetsel l_toby art=schleichen
+# Man reißt keine Zettel durch
+= You don’t tear notes in half
+Toby und Frank stehen im Foyer. Toby flüstert. Frank redet so leise wie immer.
+= Toby and Frank are standing in the lobby. Toby is whispering. Frank is talking as quietly as ever.
+$ art: "belauschen"
+$ ort: "im_foyer"
+$ leute: ["toby", "frank"]
+$ schwer: "mittel"
+$ ich: "6.5/8.5"
++saetze
+toby: Ich habe den unteren Teil abgerissen, Mister Kowalski. Weil Ihr Name draufsteht.
+= I tore off the bottom part, Mister Kowalski. Because it’s got your name on it.
+frank: Wo ist er?
+= Where is it?
+toby: In meiner Tasche. Bei den Socken. Und dann kam das Wasser.
+= In my bag. With the socks. And then the water came.
+frank: Dann hol ihn heraus und gib ihn Lenz.
+= Then get it out and give it to Lenz.
+toby: Aber dann denken alle, dass Sie … Sie haben mir das Fahren beigebracht!
+= But then everybody will think that you … You taught me how to drive!
+frank: Dann denken sie das. Man reißt keine Zettel durch, Toby. Das geht nie gut aus.
+= Then that’s what they’ll think. You don’t tear notes in half, Toby. It never ends well.
++entdeckt
+frank: Kommen Sie ruhig heraus, Lenz. Der Schrank ist zu schmal für uns alle.
+= You can come out, Lenz. That cabinet’s too narrow for all of us.
+? Der Schrank steht links neben der Glastür. Bleib dahinter.
+= The cabinet is to the left of the glass door. Stay behind it.
+? Beweg dich nur, wenn draußen etwas scheppert.
+= Only move when something rattles outside.
+! Frank legt Toby kurz die Hand auf den Kopf, wie man einen Hut zurechtrückt. Dann geht er wieder hinaus in den Regen.
+= Frank puts his hand on Toby’s head for a moment, the way you straighten a hat. Then he goes back out into the rain.
+@fakt bp_kleb_ihn aussage bleibt
+# Man reißt keine Zettel durch
+= You don’t tear notes in half
+Toby hat die untere Hälfte vom Fax abgerissen, weil Franks Name daraufsteht. Frank hat gesagt, er soll sie dir geben.
+= Toby tore off the lower half of the fax because Frank’s name is on it. Frank told him to give it to you.
+
+@ereignis e_foyer wenn=raetsel:l_toby
+# Milch
+= Milk
+Toby setzt sich an die Vermittlung und setzt den Kopfhörer auf. Dann setzt er ihn wieder ab. Er sieht, dass deine Hosenbeine nass sind, und wird rot.
+= Toby sits down at the switchboard and puts his earphones on. Then he takes them off again. He sees that your trouser legs are wet, and blushes.
++personen toby=an_der_vermittlung frank=am_beckenrand
+
+// ---------------------------------------------------------------- Das Fax
+
+@stelle trockner4 ort=am_trockner wenn=bp_fax_klumpen,!bp_fax_unten
+# Der Trockner
+= The dryer
+Er brummt vor sich hin. Oben auf ist er so warm wie ein Hund.
+= It is humming to itself. On top it is as warm as a dog.
++griff legen raetsel=r_fax gibt=bp_fax_unten
+# Das Papier trocknen und zusammenlegen
+= Dry the paper and piece it together
+@raetsel r_fax art=handgriff
+# Die untere Hälfte
+= The lower half
+Leg die Schnipsel zusammen. Vorsicht, das Papier wird an der Wärme grau.
+= Piece the scraps together. Careful, the paper goes grey in the heat.
+$ handgriff: "brief"
+$ teile: 9
+$ rand: "gerissen"
+$ tinte: "2a2a30"
++text
+in der Sache gegen Kowalski, Frank.
+= in the matter of Kowalski, Frank.
+Er ist seit März vom Dienst beurlaubt.
+= He has been suspended from duty since March.
+Es geht um Umschläge.
+= It concerns envelopes.
+Bringen Sie alle Aufzeichnungen mit,
+= Bring all your records with you,
+vom ersten bis zum letzten Blatt.
+= from the first page to the last.
++gruss
+Dienstaufsicht Miami
+= Internal Affairs, Miami
++stelle blatt
+# Bis zum letzten Blatt
+= To the last page
+Sie wollten alles lesen, von vorn bis hinten. Du unterstreichst es. Du weißt noch nicht, warum.
+= They wanted to read everything, from beginning to end. You underline it. You don’t know why yet.
+- vom ersten bis zum letzten Blatt.
+= from the first page to the last.
++frage
+In welcher Zeile steht, wie viel sie lesen wollten?
+= Which line says how much they wanted to read?
++ende
+Die Risse passen an die obere Hälfte wie ein Schlüssel. Jetzt ist es ein ganzes Fax. Es ist das erste ganze Blatt heute Nacht.
+= The tears fit the upper half like a key. Now it is a whole fax. It is the first whole sheet of the night.
+? Fang mit den Rändern an. Oben ist die Kante schief gerissen.
+= Start with the edges. The top edge is torn at an angle.
+? Antippen dreht einen Schnipsel.
+= Tap a scrap to turn it.
+! „Kowalski, Frank.“ Der Name, den Toby nicht zeigen wollte.
+= “Kowalski, Frank.” The name Toby didn’t want to show.
+@fakt bp_fax_unten schrift bleibt
+# Das Fax aus Miami, untere Hälfte
+= The fax from Miami, lower half
+Lucky sollte am Montag um neun aussagen. Es ging um Frank.
+= Lucky was to testify at nine on Monday. It was about Frank.
+- in der Sache gegen Kowalski, Frank
+= in the matter of Kowalski, Frank
+- Es geht um Umschläge.
+= It concerns envelopes.
+- Alle Aufzeichnungen, vom ersten bis zum letzten Blatt.
+= All records, from the first page to the last.
+
+// ---------------------------------------------------------------- Die Vermittlung
+
+@stelle zettelnagel ort=4.5/8.5 wenn=raetsel:l_toby
+# Die Zettel der Vermittlung
+= The switchboard slips
+Das Gerät druckt für jede Verbindung einen kleinen Zettel. Jemand hat sie vom Nagel gerissen und in der falschen Reihenfolge wieder aufgespießt.
+= The machine prints a little slip for every call. Somebody has torn them off the nail and spiked them again in the wrong order.
++griff ordnen raetsel=r_rolle gibt=bp_vermittlung
+# Die Zettel ordnen
+= Put the slips in order
+@raetsel r_rolle art=reihe
+# Eine Nacht auf Zetteln
+= A night on slips of paper
+Die Uhrzeiten sind verwischt. Was kam zuerst?
+= The times have run. What came first?
++teile
+Zimmer drei verlangt Houston. Verbunden.
+= Room three wants Houston. Connected.
+Houston ist weg. Leitung tot.
+= Houston is gone. Line dead.
+Fax für Büro. Dringend.
+= Fax for the office. Urgent.
+Zimmer drei klingelt. Niemand hebt ab.
+= Room three rings. Nobody answers.
+Strom weg, Strom da, dreimal.
+= Power off, power on, three times.
+Zimmer drei wählt noch einmal Houston.
+= Room three dials Houston once more.
+? Um neunzehn vor zwölf fing Dale an zu telefonieren. Das Fax kam um acht vor zwölf.
+= Dale started his call at nineteen minutes to twelve. The fax came at eight minutes to.
+? Das Gespräch dauerte nur zwei Minuten. Danach war es schon vorbei.
+= The call lasted only two minutes. After that it was already over.
+? Um Viertel nach zwölf flackerte das Licht. Kurz davor hat es geklingelt, und niemand kam.
+= At a quarter past twelve the lights flickered. Shortly before that it rang, and nobody came.
+! Zwei Dinge stehen auf diesen Zetteln. Dale hat keine Stunde telefoniert, sondern zwei Minuten. Und um acht nach zwölf saß niemand an der Vermittlung.
+= These slips say two things. Dale wasn’t on the phone for an hour but for two minutes. And at eight minutes past twelve nobody was sitting at the switchboard.
+@fakt bp_vermittlung schrift bleibt
+# Die Zettel der Vermittlung
+= The switchboard slips
+Das Gerät lügt nicht. Es weiß gar nicht, wie das geht.
+= The machine doesn’t lie. It has no idea how.
+- Neunzehn vor zwölf: Zimmer drei, Houston.
+= Nineteen to twelve: room three, Houston.
+- Siebzehn vor zwölf: Leitung tot.
+= Seventeen to twelve: line dead.
+- Acht nach zwölf: Zimmer drei klingelt. Niemand hebt ab.
+= Eight past twelve: room three rings. Nobody answers.
+- Drei nach halb eins: Zimmer drei wählt noch einmal.
+= Twenty-seven to one: room three dials again.
+
+@gespraech toby wenn=!raetsel:l_toby
+Toby sieht auf deine nassen Schuhe. „Ist etwas mit der Waschküche?“, fragt er, viel zu schnell.
+= Toby looks at your wet shoes. “Is something wrong with the laundry room?” he asks, much too quickly.
++nichts
+toby: Ich war hier. Ich bin hier. Ich werde hier gewesen sein. Das reimt sich fast.
+= I was here. I am here. I shall have been here. That almost rhymes.
+toby: Fragen Sie mich etwas, worauf ich eine Strophe habe.
+= Ask me something I’ve got a verse for.
+
+@gespraech toby wenn=raetsel:l_toby
+Toby hat beide Hände auf dem Schaltbrett. Es sind sehr junge Hände. An den Fingerkuppen sieht man die Saiten.
+= Toby has both hands on the switchboard. They are very young hands. You can see the strings on his fingertips.
++thema lied4 wenn=verhoer:v_toby
+# Du legst ihm sein Heft hin. Es ist fast trocken.
+= You put his book down in front of him. It is almost dry.
+toby: „Nashville, da stehn die Uhren still.“ Das ist schlecht, oder? Onkel Ray hat jede Strophe auswendig gekonnt. Auch die schlechten. Die schlechten am besten.
+= “Nashville, where every clock stands still.” That’s bad, isn’t it? Uncle Ray knew every verse by heart. Even the bad ones. The bad ones best.
++thema frank4 wenn=raetsel:l_toby
+# Du siehst zur Glastür hinaus.
+= You look out through the glass door.
+toby: Mister Kowalski hat mir auf dem Parkplatz das Fahren beigebracht. In seinem Wagen. Ich habe zweimal die Telefonzelle erwischt. Er hat nur gesagt: „Die steht da ungünstig.“
+= Mister Kowalski taught me to drive in the parking lot. In his car. I hit the phone booth twice. All he said was: “It’s badly placed.”
++nichts
+toby: Darauf reimt sich „leider“.
+= “Sorry” is all that rhymes with that.
+toby: Kann ich erst die Milch austrinken?
+= Can I finish the milk first?
+
+@verhoer v_toby person=toby wenn=bp_vermittlung,bp_vierzig gibt=bp_toby_stiefel geduld=6
+# Keine Sekunde weg
+= Not gone for a second
++runde
+? Um acht nach zwölf hat es geklingelt. Wer hätte abheben müssen?
+= At eight minutes past twelve it rang. Who should have answered?
+Toby rührt in der Milch. Es ist nichts darin, was man rühren müsste.
+= Toby is stirring his milk. There is nothing in it that needs stirring.
+++satz
+# Das Fax kam um acht vor zwölf.
+= The fax came at eight minutes to twelve.
+> toby: Da war ich noch da. Also, da war ich da. Wie immer.
+= I was still there then. I mean, I was there then. Like always.
+++satz bricht=bp_vermittlung
+# Ich war die ganze Nacht hier. Keine Sekunde weg.
+= I was here all night. Not gone for a single second.
+> toby: Wirklich nicht. Ich schwöre es bei meiner Gitarre.
+= I really wasn’t. I swear on my guitar.
+! Du legst den vierten Zettel neben das Glas. „Zimmer drei klingelt. Niemand hebt ab.“
+= You put the fourth slip beside the glass. “Room three rings. Nobody answers.”
+! toby: Oh. Das druckt der? Das druckt der ja wirklich. Alles.
+= Oh. It prints that? It really does print it. Everything.
+++satz
+# Zimmer drei hat mit Houston telefoniert.
+= Room three was on the phone to Houston.
+> toby: Ich habe ihn verbunden. Mehr weiß ich nicht, ich höre nie mit. Nur aus Versehen.
+= I put him through. That’s all I know, I never listen in. Only by accident.
++falsch
+toby: Das ist eine andere Strophe.
+= That’s a different verse.
++abbruch
+Toby setzt den Kopfhörer auf und wippt mit dem Fuß, ganz ohne Takt. Du trinkst den Rest der Milch selbst. Dann holst du neue.
+= Toby puts on his earphones and taps his foot, completely out of time. You drink the rest of the milk yourself. Then you fetch some more.
++ende
+toby: Gut. Ich war weg. Eine Viertelstunde. Von fünf nach zwölf bis zwanzig nach. Ich dachte, bei dem Wetter ruft sowieso keiner an.
+= All right. I was gone. A quarter of an hour. From five past twelve to twenty past. I thought nobody would call in weather like that anyway.
++runde
+? Was lag trocken in der Tasche, als alles andere nass war?
+= What was dry in the bag when everything else was wet?
+toby: Mir war warm. Ich wollte Luft.
+= I was warm. I wanted some air.
+++satz
+# Ich bin über das Pooldeck gelaufen und wieder zurück.
+= I ran across the pool deck and back again.
+> toby: Gelaufen, geflogen. Es ist schwer zu sagen bei dem Wind.
+= Ran, flew. It’s hard to tell in that wind.
+++satz
+# Meine Reisetasche steht immer in der Waschküche.
+= My travel bag is always in the laundry room.
+> toby: Gepackt. Seit April. Dottie wäscht einmal im Monat alles durch und packt es wieder ein.
+= Packed. Since April. Dottie washes everything once a month and packs it again.
+++satz bricht=bp_vierzig
+# Ich habe nur nachgesehen, ob sie trocken steht.
+= I only checked that it was standing somewhere dry.
+> toby: Ehrlich. Ich habe nur geguckt.
+= Honestly. I only had a look.
+! Du legst die Kassettenhülle auf das Schaltbrett. Sie klappert. Toby sieht sie an, als wäre sie ein Gedicht, das er selbst geschrieben hat.
+= You put the cassette case on the switchboard. It rattles. Toby looks at it as if it were a poem he had written himself.
+! toby: Aus dem Trinkgeldglas. Vierzig Dollar. Ich wollte um sechs den Bus nehmen, sobald die Brücke aufgeht. Weil er doch gesagt hat, dass ich ihn vergessen kann.
+= From the tip jar. Forty dollars. I was going to take the first bus as soon as the bridge opened. Because he said I could forget about it.
++falsch
+toby: Das klingt gut, aber es stimmt nicht.
+= That sounds good, but it isn’t true.
++ende
+toby: Und dann hat er dagelegen. Und ich hatte das Geld schon in der Tasche. Wissen Sie, wie sich das anfühlt? Ich habe vierzig Dollar von jemandem gestohlen, der mir seinen Mantel geschenkt hätte.
+= And then he was lying there. And I already had the money in my bag. Do you know how that feels? I stole forty dollars from somebody who would have given me his coat.
++runde
+? Er war um zehn nach zwölf auf dem Pooldeck. Und dann hört er auf zu reden.
+= He was on the pool deck at ten past twelve. And then he stops talking.
+Toby will die Milch wegschieben. Du schiebst sie zurück.
+= Toby wants to push the milk away. You push it back.
+++satz
+# Ich bin am Becken entlang, unter den Palmen.
+= I went along the pool, under the palm trees.
+> toby: Immer von Baum zu Baum. Wie ein Eichhörnchen mit Schulden.
+= From tree to tree. Like a squirrel in debt.
+++satz bricht=bp_kaffee
+# Und vor Zimmer sieben war … nichts. Da war nichts.
+= And outside room seven there was … nothing. There was nothing.
+> toby: Es war dunkel. Es hat geblitzt. Ich habe nichts gesehen.
+= It was dark. There was lightning. I didn’t see a thing.
+! Du stellst ihm deine eigene Tasse hin. Er trinkt sonst keinen Kaffee. Er nimmt einen Schluck und verzieht das Gesicht, und dann redet er.
+= You put your own cup in front of him. He doesn’t usually drink coffee. He takes a sip and pulls a face, and then he talks.
+! toby: Es hat geblitzt, und da standen zwei Stiefel. Unter dem Vordach. Schwarz und nass, mit so einem schrägen Absatz. Der Rest war dunkel. Ich dachte: Schön, da ist noch einer wach.
+= There was a flash, and there stood two boots. Under the canopy. Black and wet, with that kind of slanted heel. The rest was dark. I thought: good, somebody else is up.
+++satz
+# Zurück bin ich durch die Rezeption gerannt.
+= On the way back I ran through the lobby.
+> toby: Um zwanzig nach. Da lag das Fax noch da. Ich habe es eine halbe Stunde lang angesehen. Dann habe ich es zerrissen.
+= At twenty past. The fax was still lying there. I looked at it for half an hour. Then I tore it.
++falsch
+toby: Nein. Es war etwas anderes. Es war weiter unten.
+= No. It was something else. It was lower down.
++ende
+toby: Ich habe nicht gefragt, wer da steht. Ich hätte nur „Hallo“ sagen müssen.
+= I didn’t ask who was standing there. All I had to do was say “Hello”.
+Du kennst diesen Satz. Du hast ihn heute Nacht schon selbst gedacht, an der Theke, neben einer kalten Tasse.
+= You know that sentence. You have thought it yourself tonight, at the counter, beside a cold cup.
+@fakt bp_toby_stiefel aussage bleibt
+# Zwei nasse Stiefel
+= Two wet boots
+Um zehn nach zwölf stand jemand mit nassen Cowboystiefeln vor Zimmer sieben. Toby hat sie im Blitz gesehen. Nur die Stiefel.
+= At ten past twelve somebody in wet cowboy boots was standing outside room seven. Toby saw them in a flash of lightning. Only the boots.
+
+// ---------------------------------------------------------------- Gus
+
+@gespraech gus wenn=!ereignis:e_trocken
+Gus schöpft mit einer Kapitänsmütze. Es ist die falsche Größe für ein Meer.
+= Gus is bailing with a captain’s cap. It is the wrong size for an ocean.
++nichts
+gus: Erst der Abfluss! Dann die Gefühle!
+= First the drain! Then the feelings!
+
+@gespraech gus wenn=ereignis:e_trocken
+Gus hält noch immer den Eimer. Es ist nichts darin. Er sieht hinein, als müsste gleich etwas kommen.
+= Gus is still holding the bucket. There is nothing in it. He is looking into it as if something had to turn up any moment.
++thema kaffee4 gibt=f_gus_schlaf
+# Du stellst eine Tasse in den Eimer. Jetzt ist etwas darin.
+= You put a cup in the bucket. Now there is something in it.
+gus: Ich habe geschlafen.
+= I was asleep.
+Er sagt es zum Eimer. Der Eimer nimmt es gut auf.
+= He says it to the bucket. The bucket takes it well.
+gus: Am Nachmittag. In der Hängematte hinter dem Schild. Ich sollte die Läden zumachen, alle, bis sechs. Und ich habe geschlafen bis Viertel vor sieben. Darum haben Sol und ich um Mitternacht gehämmert.
+= In the afternoon. In the hammock behind the sign. I was supposed to close the shutters, all of them, by six. And I slept till a quarter to seven. That’s why Sol and I were hammering at midnight.
+gus: Wenn ich nicht geschlafen hätte, dann hätten wir alle zusammengesessen. Und Lucky mittendrin. Und das Haus wäre dicht gewesen. Verstehst du? Ein Nickerchen!
+= If I hadn’t been asleep, we’d all have been sitting together. With Lucky right in the middle. And the house would have been sealed. Do you see? A nap!
++thema zwoelf wenn=thema:gus_kaffee4
+# Du wartest. Da ist noch etwas.
+= You wait. There is something else.
+gus: Beim Hämmern habe ich mit der Lampe einmal über den Parkplatz geleuchtet. Alle Wagen da, nichts umgekippt. In Franks Wagen Licht. Nur …
+= While she was hammering I swung the flashlight across the parking lot once. All the cars there, nothing tipped over. The light on in Frank’s car. Only …
+In der Ferne hustet etwas. Dann wird es dunkel, dann wieder hell.
+= Somewhere in the distance something coughs. Then it goes dark, then light again.
+gus: Helena! Ich komme, mein Mädchen!
+= Helena! I’m coming, my girl!
+Weg ist er. Das „Nur“ hängt noch in der Waschküche, zwischen den Schwänen.
+= And he’s gone. The “only” is still hanging in the laundry room, among the swans.
++nichts
+gus: Frag das den Eimer.
+= Ask the bucket.
+gus: Ich repariere heute alles, was man reparieren kann. Es ist nur leider so wenig.
+= I’ll fix everything tonight that can be fixed. It’s just that there’s so little of it.
+@fakt f_gus_schlaf aussage
+# Gus hat geschlafen
+= Gus was asleep
+Darum waren die Läden um Mitternacht noch offen, und darum saß niemand bei Lucky.
+= That is why the shutters were still open at midnight, and why nobody was sitting with Lucky.
+
+// ---------------------------------------------------------------- Dottie
+
+@gespraech dottie wenn=!ereignis:e_trocken
+dottie: Neununddreißig. Einer fehlt. Kindchen, sehen Sie mal in den Strudel!
+= Thirty-nine. There’s one missing. Kindchen, have a look in the whirlpool!
++nichts
+dottie: Ich komme hier erst herunter, wenn ich den Boden sehe.
+= I’m not coming down until I can see the floor.
+
+@gespraech dottie wenn=ereignis:e_trocken
+Dottie bringt ihre Schwäne in eine Reihe. Sie tropfen alle nach links.
+= Dottie is lining up her swans. They are all dripping to the left.
++thema falk gibt=f_falk
+# Du stellst ihr Kaffee hin und siehst in Richtung Zimmer sieben.
+= You put down some coffee for her and look towards room seven.
+dottie: Mister Ray hat da erst seit April geschlafen. Vorher war es sechs Jahre lang Miss Falks Zimmer. So klein war die. So gerade. Dreiundneunzig ist sie geworden.
+= Mister Ray only slept there from April on. Before that it was Miss Falk’s room for six years. She was this small. This straight. She lived to be ninety-three.
+dottie: Jeden Freitag saß sie in der Lounge, zwei Tische neben Mister Kowalski. Mit einer Limonade. Sie hat ihn angesehen und nie etwas gesagt. Ich habe gedacht: Na, die Miss Falk, in dem Alter!
+= Every Friday she sat in the lounge, two tables away from Mister Kowalski. With one lemonade. She looked at him and never said anything. I thought: well, Miss Falk, at her age!
++thema klopfen wenn=thema:dottie_falk gibt=bp_zimmer_drei
+# Sie kennen jedes Zimmer hier.
+= You know every room here.
+dottie: Weil ich klopfe, Kindchen. Ich klopfe immer. Außer gestern Abend um zehn, da hatte ich zwei Schwäne in jeder Hand.
+= Because I knock, Kindchen. I always knock. Except last night at ten, I had two swans in each hand then.
+Sie sieht auf ihre Schuhe. Dann schüttelt sie den Kopf, als hätte sie jemand ermahnt, und sieht dich an.
+= She looks at her shoes. Then she shakes her head as if somebody had told her off, and looks at you.
+dottie: Zimmer drei. Mister Whitmore. Auf seinem Bett lag eine Police mit Mister Rays Namen, ohne Stempel. Und daneben ein Bündel Scheine. Er hat die Decke darübergezogen, als wäre ich seine Mutter.
+= Room three. Mister Whitmore. There was a policy on his bed with Mister Ray’s name on it, no stamp. And beside it a bundle of money. He pulled the bedspread over it as if I was his mother.
++thema kiste4 wenn=thema:dottie_falk gibt=f_fundkiste
+# Du siehst zu der Kiste neben dem Schrank.
+= You look over at the box beside the cupboard.
+dottie: Meine Fundsachen. Ich werfe nichts weg. Von Miss Falk liegt auch noch etwas darin. Den großen Koffer hat Mister Ray geerbt. Ein Ungetüm! Ich weiß gar nicht, wo er den hingestellt hat.
+= My lost-and-found. I never throw anything away. There’s still something of Miss Falk’s in there too. The big trunk went to Mister Ray. A monster! I’ve no idea where he put it.
+Sie stützt sich auf den Bügeltisch. Er ist wirklich sehr stabil.
+= She leans on the ironing table. It really is very sturdy.
++nichts
+dottie: Danach fragt man eine Dame nicht, Kindchen. Und einen Schwan auch nicht.
+= You don’t ask a lady that, Kindchen. Nor a swan.
+dottie: Das weiß ich nicht. Und wenn ich es nicht weiß, war es auch nicht da.
+= I don’t know that. And if I don’t know it, it wasn’t there.
+@fakt f_falk aussage
+# Miss Falk aus Zimmer sieben
+= Miss Falk from room seven
+Sie wohnte sechs Jahre dort und starb im April, mit dreiundneunzig. Freitags saß sie zwei Tische neben Frank und sagte nichts.
+= She lived there for six years and died in April, aged ninety-three. On Fridays she sat two tables away from Frank and said nothing.
+@fakt bp_zimmer_drei aussage bleibt
+# Was Dottie in Zimmer drei gesehen hat
+= What Dottie saw in room three
+Um zehn Uhr abends, ohne zu klopfen. Eine Police mit Luckys Namen, ohne Stempel, und daneben ein Bündel Scheine.
+= At ten in the evening, without knocking. A policy with Lucky’s name on it, no stamp, and beside it a bundle of money.
+@fakt f_fundkiste gedanke amRand
+# Dotties Fundkiste
+= Dottie’s lost-and-found
+Von Miss Falk liegt auch noch etwas darin.
+= There is still something of Miss Falk’s in there too.
+
+@stelle kiste4 ort=crate_22_4 wenn=f_fundkiste
+# Die Fundkiste
+= The lost-and-found box
+„Gefunden“, steht darauf. Und darunter: „Noch nicht vermisst.“
+= “Found”, it says on it. And underneath: “Not missed yet.”
++griff suchen raetsel=r_kiste gibt=bp_farbband
+# In der Kiste suchen
+= Search the box
+@raetsel r_kiste art=handgriff
+# Noch nicht vermisst
+= Not missed yet
+Such, was Miss Falk gehört hat.
+= Find what belonged to Miss Falk.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "b7a88c"
+$ rahmen: "kiste"
++fund handschuhe was=handschuh x=20 y=60 gross=1.2 dreh=-14 farbe=8a8a90
+# Graue Handschuhe
+= Grey gloves
+Sehr klein, aus Wolle. Innen steht mit Tinte: „G. F.“ Der rechte Zeigefinger ist innen ganz glatt. So wird ein Handschuh, wenn man oft eine Schere hält.
+= Very small, made of wool. Inside, in ink, it says: “G. F.” The right index finger is worn quite smooth on the inside. That is what happens to a glove when you hold scissors a lot.
++fund band was=farbband x=66 y=62 gross=1.4 dreh=18
+# Ein altes Farbband
+= An old typewriter ribbon
+Für eine deutsche Reiseschreibmaschine. Es ist nur einmal benutzt worden. Darum kann man noch lesen, was darauf getippt wurde.
+= For a German portable typewriter. It has only been used once. That is why you can still read what was typed on it.
++ding was=tuch x=66 y=58 gross=1.7 dreh=6 farbe=e7a7b9 lose=ja ueber=band
+Ein rosa Badetuch: „Gestohlen im Hotel Fontana.“ Hier wurde es verloren. Es gibt eine Gerechtigkeit.
+= A pink bath towel: “Stolen from the Hotel Fontana.” It was lost here. There is such a thing as justice.
++ding was=brille x=26 y=26 gross=1.0 dreh=-10 lose=ja
+Eine Lesebrille. Dottie hat sie aufprobiert und seitdem in Gebrauch, nur montags.
+= A pair of reading glasses. Dottie tried them on and has been using them ever since, on Mondays only.
++ding was=schachfigur x=80 y=26 gross=0.9 dreh=70
+Ein weißes Pferd. In Zimmer zwei spielt seit neunzehnhundertvierundachtzig jemand mit einem Salzstreuer weiter.
+= A white knight. In room two somebody has been playing on with a salt shaker since nineteen eighty-four.
++ding was=ohrring x=50 y=32 gross=0.8 dreh=0
+Ein Ohrring. Der zweite liegt in einer anderen Kiste in einem anderen Motel. Dottie ist sich da sicher.
+= One earring. The other is in another box in another motel. Dottie is sure of that.
+? Unter dem rosa Badetuch liegt etwas Rundes.
+= There is something round under the pink bath towel.
+? Die Handschuhe sind klein und grau. Links.
+= The gloves are small and grey. On the left.
+! Du ziehst das Farbband ein Stück von der Spule und hältst es gegen die Lampe. Kleine helle Buchstaben, einer nach dem anderen.
+= You pull a length of ribbon off the spool and hold it up to the lamp. Small bright letters, one after the other.
+! „Zimmer sieben hat den schönsten Blick.“ Den Satz kennst du. So stand er im Prospekt. Nur geht er hier weiter.
+= “Room seven has the finest view.” You know that sentence. That is what it said in the brochure. Only here it goes on.
+@fakt bp_farbband schrift bleibt
+# Miss Falks Farbband
+= Miss Falk’s ribbon
+Im März getippt, auf Deutsch. In der Mitte ist das Band gerissen. Im Prospekt stand nur die erste Zeile.
+= Typed in March, in German. The ribbon is torn in the middle. Only the first line was in the brochure.
+- Zimmer sieben hat den schönsten Blick.
+= Room seven has the finest view.
+- Man sieht von dort einen Mann, dem ich etwas schulde.
+= From there you can see a man to whom I owe something.
+- … bringen Sie ihn mit.
+= … bring it with you.
+
+@ereignis e_farbband wenn=bp_farbband
+# Ein Brief, kein Prospekt
+= A letter, not a brochure
+Im März lag ein Prospekt in deinem Briefkasten, mit einem einzigen Satz. Du hast ihn für Werbung gehalten. Es war der Anfang von einem Brief.
+= In March there was a brochure in your letterbox with one single sentence. You took it for an advertisement. It was the beginning of a letter.
+Jemand hat den Rest abgeschnitten. Und du hast nicht gefragt. Du hast vier Monate gewartet und einen Badeanzug gekauft.
+= Somebody cut off the rest. And you didn’t ask. You waited four months and bought a bathing suit.
+dottie: Kindchen? Sie sehen aus, als hätten Sie Post bekommen.
+= Kindchen? You look as if you’ve had some mail.
+Sie macht den Wäscheschrank auf, um dir ein trockenes Handtuch zu geben. Innen an der Tür steht etwas mit Bleistift.
+= She opens the linen cupboard to give you a dry towel. There is something in pencil on the inside of the door.
+
+@stelle schrank_zahlen ort=waescheschrank wenn=ereignis:e_farbband
+# Die Tür vom Wäscheschrank
+= The door of the linen cupboard
+Lauter Striche in Fünferbündeln, von oben bis unten. Darunter eine große, vergnügte Schrift. Sie gehört nicht Dottie.
+= Nothing but strokes in bundles of five, from top to bottom. Underneath, large cheerful handwriting. It isn’t Dottie’s.
++griff zaehlen raetsel=r_schwaene gibt=bp_ganz_dottie
+# Nachrechnen
+= Do the sum
+@raetsel r_schwaene art=schloss
+# Wie viele sind es?
+= How many are there?
+„Schwäne, Stand Ostern: neuntausendachthundert. Seitdem fünfzehn Wochen, jede Woche zwölf. Diese Woche schon sechzehn, wegen Delia!“
+= “Swans, as of Easter: nine thousand eight hundred. Fifteen weeks since then, twelve every week. Sixteen already this week, because of Delia!”
+$ loesung: "9996"
+? Fünfzehn mal zwölf sind hundertachtzig.
+= Fifteen times twelve is a hundred and eighty.
+? Neuntausendachthundert und hundertachtzig. Dann noch sechzehn.
+= Nine thousand eight hundred and a hundred and eighty. Then sixteen more.
+! Neuntausendneunhundertsechsundneunzig. Du siehst lange auf diese Zahl. Dann auf Dottie.
+= Nine thousand nine hundred and ninety-six. You look at this number for a long time. Then at Dottie.
+! ich: „Dottie, deine Schwäne sind gezählt.“
+= “Dottie, your swans are numbered.”
+! dottie: Ja, das hat er gesagt. Warum … Oh.
+= Yes, that’s what he said. Why … Oh.
+! Sie nimmt die Brille für montags heraus und setzt sie auf. Sie fährt mit dem Finger über die Striche. Achtzehn Jahre.
+= She takes out the glasses for Mondays and puts them on. She runs a finger over the strokes. Eighteen years.
+! dottie: Er hat sie gezählt. Kindchen, er hat sie alle gezählt!
+= He numbered them. Kindchen, he counted every one!
+@fakt bp_ganz_dottie gedanke bleibt
+# Der erste ganze Satz
+= The first whole sentence
+„Deine Schwäne sind gezählt.“ Es war keine Drohung. Lucky hat achtzehn Jahre lang mitgezählt. Es sind neuntausendneunhundertsechsundneunzig.
+= “Your swans are numbered.” It wasn’t a threat. Lucky kept count for eighteen years. There are nine thousand nine hundred and ninety-six.
+
+@ereignis e_gezaehlt wenn=bp_ganz_dottie
+# Vier noch
+= Four more
+Dottie setzt sich auf die Kiste. Dann steht sie wieder auf und nimmt ein Handtuch vom Stapel. Sie faltet sehr langsam.
+= Dottie sits down on the box. Then she gets up again and takes a towel from the pile. She folds very slowly.
+dottie: Und was ist bei zehntausend?
+= And what happens at ten thousand?
+ich: Das hat er nicht mehr gesagt.
+= He didn’t get round to saying.
+In deinem Notizbuch stehen noch sechs solcher Sätze. Du hast sie alle für böse gehalten. Du bist auf einmal nicht mehr sicher.
+= There are six more such sentences in your notebook. You took them all for unkind ones. Suddenly you aren’t so sure.
+
+// ---------------------------------------------------------------- Frank
+
+@gespraech frank wenn=!ereignis:e_foyer
+frank: Nasse Füße?
+= Wet feet?
+Du nickst.
+= You nod.
++nichts
+frank: Gehen Sie zu dem Jungen. Der braucht jemanden.
+= Go and see the boy. He needs somebody.
+
+@gespraech frank wenn=ereignis:e_foyer
+Frank steht am Becken. Er hat auf dich gewartet. Man sieht es daran, dass er eine leere Tasse in der Hand hält.
+= Frank is standing by the pool. He has been waiting for you. You can tell because he is holding an empty cup.
++thema fax4 wenn=bp_fax_unten,verhoer:v_toby gibt=f_frank_fax
+# Du gießt ihm ein. Du legst das ganze Fax auf das Geländer.
+= You pour him some coffee. You put the whole fax on the railing.
+Er liest es nicht. Er kennt es schon.
+= He doesn’t read it. He knows it already.
+frank: Montag um neun. Ray hat es mir am Dienstag gesagt. Er hat dabei gelacht.
+= Monday at nine. Ray told me on Tuesday. He was laughing.
+frank: Es stimmt. Es gab Umschläge. Früher. Zwölf Stück. Ich habe weggesehen, wenn er freitags Karten gespielt hat.
+= It’s true. There were envelopes. Back then. Twelve of them. I looked the other way when he had his Friday card games.
+Er redet mehr als in den zwei Tagen davor. Der Regen läuft ihm über das Gesicht, und er wischt ihn nicht weg.
+= He is saying more than in the two days before. The rain is running down his face and he doesn’t wipe it away.
+frank: Fragen Sie mich, Lenz. Jetzt. Ich antworte Ihnen.
+= Ask me, Lenz. Now. I’ll answer you.
+Du siehst auf deinen Block. Zwei Minuten Houston. Eine Police ohne Stempel. Nasse Cowboystiefel. Du denkst: Wer lügt, der kommt zuerst. Wer redet, hat Zeit.
+= You look at your pad. Two minutes of Houston. A policy without a stamp. Wet cowboy boots. You think: the one who is lying comes first. The one who is talking can wait.
+ich: Erst der Texaner. Dann Sie.
+= The Texan first. Then you.
+Frank nickt. Er trinkt aus. „Später“, sagt er. Er sagt es für dich.
+= Frank nods. He finishes his coffee. “Later,” he says. He says it for you.
++nichts
+frank: Ich laufe nicht weg.
+= I’m not going anywhere.
+frank: Die Brücke ist zu.
+= The bridge is closed.
+@fakt f_frank_fax aussage
+# Frank gibt es zu
+= Frank admits it
+Er hat früher Umschläge genommen, zwölf Stück. Er wusste seit Dienstag, dass Lucky am Montag aussagen sollte.
+= He used to take envelopes, twelve of them. He had known since Tuesday that Lucky was to testify on Monday.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech viv
+Viv sitzt auf der Bühnenkante und singt ganz leise. Es ist Lied Nummer elf. Wenn jemand hinsieht, wird es der Hit.
+= Viv is sitting on the edge of the stage, singing very softly. It is song number eleven. When anybody looks, it turns into the hit.
++thema falk4 wenn=f_falk
+# Zwei Tische neben Frank saß früher eine Dame.
+= A lady used to sit two tables away from Frank.
+viv: Miss Falk! Mein treuestes Publikum. Bei der Strophe hat sie immer mitgesprochen. Und danach hat sie weitergesprochen, ohne Ton. Ich dachte, sie betet.
+= Miss Falk! My most loyal audience. She always spoke the verse along with me. And then she went on speaking, without a sound. I thought she was praying.
++nichts
+viv: Nicht jetzt, Schätzchen. Ich glaube, mir fällt gerade etwas ein.
+= Not now, darling. I think something’s just coming to me.
+viv: Frag mich, wo ich morgen sing. Das weiß ich nämlich auch nicht.
+= Ask me where I’ll sing tonight. Because I don’t know that either.
+
+@gespraech sol
+Sol hat Rührei für neun gemacht. Dann hat sie einen Teller wieder in den Schrank gestellt.
+= Sol has made scrambled eggs for nine. Then she put one of the plates back in the cupboard.
++thema trinkgeld wenn=bp_vierzig
+# Du siehst zum Trinkgeldglas.
+= You look at the tip jar.
+sol: Vierzig fehlen. Ich weiß. Es ist Tobys Trinkgeld. Er weiß nicht, dass es seins ist. Lucky wollte es ihm …
+= There’s forty missing. I know. It’s Toby’s tips. He doesn’t know they’re his. Lucky was going to …
+Sie hält inne. „Montag“, sagt sie. Dann lacht sie, ganz kurz, und wischt sich mit dem Handrücken über die Augen.
+= She stops. “Monday,” she says. Then she laughs, very briefly, and wipes her eyes with the back of her hand.
++nichts
+sol: Iss das. Dann reden wir.
+= Eat that. Then we’ll talk.
+
+@gespraech marcy
+Marcy sortiert Kassetten nach Farben. Sie braucht etwas für die Hände.
+= Marcy is sorting cassettes by colour. She needs something to do with her hands.
++thema falk5 wenn=f_falk
+# Kannten Sie die alte Dame aus Zimmer sieben?
+= Did you know the old lady in room seven?
+marcy: Beim zweiten Besuch habe ich neben ihr gesessen. Sie hat meinen Rekorder angesehen, sehr lange. „Wer alles aufnimmt, muss auch alles senden“, hat sie gesagt.
+= On my second visit I sat next to her. She looked at my recorder for a very long time. “If you record everything, you must broadcast everything,” she said.
+marcy: Ich dachte, das ist ein Scherz. Sie hat aber gar nicht gelacht.
+= I thought it was a joke. But she wasn’t laughing.
++nichts
+marcy: Ich überlege noch.
+= I’m still thinking.
+marcy: Fragen Sie mich, wie sich das anfühlt. Das fragt mich nämlich nie jemand.
+= Ask me how that feels. Because nobody ever asks me that.
+Du fragst nicht. Du schreibst es auch nicht auf. Es fällt dir erst auf, als du schon weitergegangen bist.
+= You don’t ask. You don’t write it down either. It only strikes you when you have already moved on.
+
+@gespraech dale
+Dale zählt an den Fingern etwas ab und verrechnet sich.
+= Dale is counting something on his fingers and getting it wrong.
++thema houston4 wenn=bp_vermittlung
+# Du gibst ihm die Hand. Nur einmal.
+= You shake his hand. Only once.
+dale: Eine Stunde! Fast! Mein Chef redet wirklich gern! Wir haben über … über Rasenmäher geredet!
+= An hour! Almost! My boss really does like to talk! We talked about … about lawnmowers!
+Er schwitzt Pfefferminz. Du sagst nichts. Er kommt als Nächster dran, und er weiß es.
+= He is sweating peppermint. You say nothing. He is next, and he knows it.
++nichts
+dale: Das ist mein gutes Recht! Glaube ich!
+= I’m well within my rights! I think!
+dale: Kennen Sie sich mit Hausbooten aus? Nein? Gut!
+= Do you know anything about houseboats? No? Good!
+
+// ---------------------------------------------------------------- Seite drei
+
+@bericht wenn=verhoer:v_toby,bp_ganz_dottie,f_frank_fax,f_gus_schlaf
+# Seite drei
+= Page three
+Toby war von fünf nach zwölf bis {bis} nicht an der Vermittlung. Er brachte {geld} in seine Tasche.
+= Toby was away from the switchboard from five past twelve until {bis}. He was putting {geld} in his bag.
+Vor Zimmer sieben sah er im Blitz {gesehen}. Dale hat {houston} mit Houston telefoniert.
+= In a flash of lightning outside room seven he saw {gesehen}. Dale was on the phone to Houston for {houston}.
+„Deine Schwäne sind gezählt“ war {satz}.
+= “Your swans are numbered” was {satz}.
+? Toby hat dir gesagt, wie lange er fort war.
+= Toby told you how long he was gone.
+? Die Zettel sagen, wann die Leitung nach Houston tot war.
+= The slips say when the line to Houston went dead.
+? Lucky hat wirklich gezählt. Mit Bleistift.
+= Lucky really did count. In pencil.
++liste bis4 bis=2
+- zehn nach zwölf
+= ten past twelve
+- zwanzig nach zwölf
+= twenty past twelve
+- halb eins
+= half past twelve
++liste geld4 geld=1
+- vierzig Dollar
+= forty dollars
+- dreihundert Dollar
+= three hundred dollars
+- das Notizbuch
+= the notebook
++liste gesehen4 gesehen=3
+- einen hellen Anzug
+= a pale suit
+- eine Taschenlampe
+= a flashlight
+- nasse Cowboystiefel
+= wet cowboy boots
++liste houston4 houston=1
+- zwei Minuten
+= two minutes
+- eine knappe Stunde
+= just under an hour
+- keine Sekunde
+= not one second
++liste satz4 satz=2
+- eine Kündigung
+= a dismissal
+- eine Zählung
+= a count
+- eine Drohung
+= a threat
+
+@abspann
+Fünf nach drei. Ein Name ist durchgestrichen, und einer ist unterstrichen. Dale Whitmore, Houston.
+= Five past three. One name has been crossed out, and one has been underlined. Dale Whitmore, Houston.
+In der Lounge probiert Dale gerade die Tür zum Parkplatz. Er hat seinen Aktenkoffer unter dem Arm und einen zweiten Koffer in der Hand. Aus dem zweiten schaut ein Stiefelschaft.
+= In the lounge Dale is just trying the door to the parking lot. He has his briefcase under his arm and a suitcase in his hand. The top of a boot is sticking out of the suitcase.
+dale: Ich wollte nur kurz nachsehen, ob die Brücke noch da ist!
+= I was just going to check whether the bridge is still there!
+Der Wind drückt die Tür wieder zu. Er macht das fast höflich. Dale bleibt mit dem Rücken daran stehen und gibt dir die Hand.
+= The wind pushes the door shut again. It does so almost politely. Dale stands there with his back against it and holds out his hand to you.

@@ -1,0 +1,1880 @@
+{
+ "format": "ermittlung/1",
+ "id": "blue_palm_02",
+ "akte": "blue_palm",
+ "nr": 2,
+ "titel": "Zimmer sieben",
+ "untertitel": "Es hat gepoltert, und du hast gewartet. Jetzt wartet jemand auf dich.",
+ "minuten": 45,
+ "start": [
+  24.5,
+  11.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "bp_kaffee",
+  "bp_drei",
+  "bp_notizbuch",
+  "bp_umschlag",
+  "bp_halb_ich"
+ ],
+ "ende": [
+  "bericht"
+ ],
+ "tot": [
+  "lucky"
+ ],
+ "vorspann": [
+  "Zehn vor eins. In der Tür zum Diner steht Toby. Das Wasser läuft ihm aus den Ärmeln. Er hat ein Blatt Papier in der Hand, das einmal ein Fax war.",
+  "„Ich wollte ihm nur das hier bringen“, sagt er. „Er lag da. Der Fernseher rauscht. Ich habe Onkel Ray gesagt, und er hat nicht Montag gesagt.“",
+  "Viv hört auf zu singen. Das ist das Schlimmste. Den Wind hat sie den ganzen Abend übertönt, und jetzt hört man ihn.",
+  "Du stehst auf. Vor dir steht eine volle Tasse. Der Kaffee darin hat eine Haut."
+ ],
+ "abspann": [
+  "Viertel vor zwei. Du liest die Seite noch einmal durch. Sie ist ordentlich, und sie hilft niemandem.",
+  "Frank sieht dir über die Schulter. „Das ist gut“, sagt er. „So hätte ich es auch geschrieben.“",
+  "Drinnen probiert Viv, ob ihre Stimme noch da ist. Sie singt die eine Strophe, ganz leise. Dann hört sie auf. Und in der Stille danach singt jemand draußen unter dem Vordach weiter.",
+  "Nur vier Wörter. Du hättest gern gefragt, welche."
+ ],
+ "personen": {
+  "toby": [
+   23.5,
+   11.5
+  ],
+  "sol": "hinter_der_theke",
+  "viv": "an_der_buehne",
+  "marcy": [
+   24.5,
+   14.5
+  ],
+  "gus": [
+   26.5,
+   11.5
+  ],
+  "frank": [
+   18.5,
+   7.5
+  ],
+  "dale": "am_pool_west",
+  "dottie": "bei_der_waesche",
+  "lucky": "am_toten"
+ },
+ "fakten": [
+  {
+   "id": "f_drinnen",
+   "titel": "Franks Handschuhe",
+   "text": "Er hatte sie in der Jacke. Alte Gewohnheit, sagt er.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "bp_zwei_finger",
+   "titel": "Zwei Finger und einer",
+   "text": "Lucky hat gezählt, als es geschah. Zwei Finger sind eingeklappt, der dritte steht noch. Er war bei zwei.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_buch_weg",
+   "titel": "Das Notizbuch ist weg",
+   "text": "Jemand hat es Lucky aus der Brusttasche gezogen, sehr eilig.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_schlag",
+   "titel": "Ein Schlag von hinten",
+   "text": "Lucky hatte sich umgedreht. Er kannte den Menschen hinter sich.",
+   "art": "ding"
+  },
+  {
+   "id": "bp_flamingo_weg",
+   "titel": "Der Flamingo ist weg",
+   "text": "Er stand seit Viertel vor neun auf dem Fernseher in Zimmer sieben. Messing, rosa Lack, eine Delle. Schwer genug.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_ring",
+   "titel": "Eine Hand mit einem breiten Ring",
+   "text": "Ein nasser Abdruck am Vorhang von Zimmer sieben. Am Ringfinger saß ein breiter Ehering.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_absatz",
+   "titel": "Der Absatz eines Cowboystiefels",
+   "text": "Er steht im nassen Ameisenpulver vor dem Fenster von Zimmer sieben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_teppich",
+   "titel": "Der violette Teppich haart",
+   "text": "Er ist vom Fenster her nass. Wer in Zimmer sieben war, trägt violette Fasern mit sich herum.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_blick",
+   "titel": "Vom Fenster aus",
+   "text": "Man sieht den ganzen Parkplatz. In Franks Wagen brennt Licht.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_vier_fuesse",
+   "titel": "Vier Gummifüße",
+   "text": "Auf Luckys Nachttisch stand bis vor Kurzem ein Gerät, so groß wie ein Schuhkarton.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_bibel",
+   "titel": "Eine fremde Bibel",
+   "text": "„G. F.“ Sie gehörte nicht Lucky. Darin liegt ein gefaltetes Blatt.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_kanne",
+   "titel": "Sieben Tassen",
+   "text": "Du musst nicht fragen. Du musst nur bei jedem lange genug sitzen bleiben.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_alle_alibi",
+   "titel": "Die Serviette",
+   "text": "Wer um Viertel nach zwölf wo war, jedenfalls nach eigener Aussage.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Viv auf der Bühne. Marcy davor. Beide selbst gesehen.",
+    "Sol und Gus an den Läden. Alle haben es gehört.",
+    "Dale in Zimmer drei, am Telefon mit Houston.",
+    "Dottie in der Waschküche. Toby an der Rezeption.",
+    "Frank: Im Wagen war Licht."
+   ]
+  },
+  {
+   "id": "f_kuh",
+   "titel": "Die Kuh in Zimmer zwei",
+   "text": "Beim letzten Hurrikan hat Frank sie die ganze Nacht gehalten. Lucky hat das Foto an seinen Tresor geklebt.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_band_buero",
+   "titel": "Eine Nachricht vom Notariat",
+   "text": "Am Montag um elf sollte Lucky mit einer Dame kommen. Es sollte eine Überraschung sein.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_kalender",
+   "titel": "Luckys Montag",
+   "text": "Neun Uhrzeiten an einem einzigen Tag, und hinter jeder eine Zeichnung.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "neun Uhr, ein Stern",
+    "elf Uhr, ein Schlüssel",
+    "zwölf Uhr, eine Note",
+    "ein Uhr, ein Auto",
+    "zwei Uhr, ein Fisch",
+    "drei Uhr, eine Torte",
+    "vier Uhr, ein Telefon",
+    "acht Uhr abends, ein Mond",
+    "irgendwann, ein Koffer, Fragezeichen"
+   ]
+  },
+  {
+   "id": "bp_schachteln",
+   "titel": "Keine Schachteln",
+   "text": "Viv hat Angst, dass jemand in ihrem Zimmer zwei flache Schachteln findet.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_wo_viv",
+   "titel": "Viv stand auf der Bühne",
+   "text": "Sie hat ohne Pause gesungen, bis kurz vor eins. Du hast es selbst gehört.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_licht_wagen",
+   "titel": "Licht in Franks Wagen",
+   "text": "Viv hat es von der Bühne aus gesehen. Es brannte die ganze Nacht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_wo_sol",
+   "titel": "Sol war an den Läden",
+   "text": "Von zwölf bis halb eins, ohne Pause. Alle haben sie gehört.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wo_gus",
+   "titel": "Gus hat geleuchtet",
+   "text": "Er stand neben Sol. Die Läden waren zu, in Franks Wagen brannte Licht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wo_dale",
+   "titel": "Dale hat telefoniert",
+   "text": "Aus Zimmer drei nach Houston, sagt er, von zwanzig vor zwölf bis halb eins.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wo_toby",
+   "titel": "Toby saß an der Rezeption",
+   "text": "Die ganze Nacht, keine Sekunde weg. Er hat es dreimal gesagt.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_fax_oben",
+   "titel": "Ein Fax aus Miami, obere Hälfte",
+   "text": "Acht vor zwölf eingegangen. Es hört mitten im Satz auf.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Polizei Miami, Dienstaufsicht. Dringend.",
+    "An Mister Ray Delgado, Blue Palm Motel.",
+    "Sie werden für Montag, neun Uhr, als Zeuge geladen, in der Sache gegen"
+   ]
+  },
+  {
+   "id": "f_wo_frank",
+   "titel": "Franks Satz",
+   "text": "„Im Wagen hat die ganze Nacht Licht gebrannt.“ Mehr hat er nicht gesagt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wo_dottie",
+   "titel": "Dottie war in der Waschküche",
+   "text": "Vorher ging sie mit den Handtüchern am Büro vorbei. Da hat sie aufgehört zu reden.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_halb_sol",
+   "titel": "Was Dottie am Büro gehört hat",
+   "text": "„Das Blue Palm gehört bald jemand anderem. Sol bekommt keinen Cent.“ Dann eine Pause. Danach kam noch etwas, aber ihr Wagen hat gequietscht.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "zimmertuer",
+   "ort": [
+    18.5,
+    7.5
+   ],
+   "titel": "Die Tür von Zimmer sieben",
+   "text": [
+    "Frank steht im Regen, breit wie ein Schrank. Er lässt niemanden hinein. Dich sieht er an und macht einen Schritt zur Seite."
+   ],
+   "wenn": [
+    "!ereignis:e_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinein",
+     "text": "Hineingehen",
+     "zeilen": [
+      "Er drückt dir etwas in die Hand. Es ist ein Paar dünne Handschuhe.",
+      {
+       "wer": "frank",
+       "text": "Fassen Sie nichts an, was Sie noch brauchen."
+      }
+     ],
+     "gibt": [
+      "f_drinnen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bei_lucky",
+   "ort": "am_toten",
+   "titel": "Lucky",
+   "text": [
+    "Er sieht überrascht aus. Nicht erschrocken. So sieht jemand aus, der gerade ein Geschenk hinter dem Rücken hält."
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "hand",
+     "text": "Die rechte Hand ansehen",
+     "zeilen": [
+      "Drei Finger. Der erste ist eingeklappt. Der zweite ist eingeklappt. Der dritte steht noch.",
+      "Du siehst sehr lange auf diese Hand."
+     ],
+     "gibt": [
+      "bp_zwei_finger"
+     ]
+    },
+    {
+     "id": "tasche",
+     "text": "In die Brusttasche sehen",
+     "zeilen": [
+      "Der Stift ist da. Das schwarze Notizbuch ist weg. Das Futter hängt heraus, wie eine Zunge.",
+      {
+       "wer": "frank",
+       "text": "Das Buch."
+      },
+      {
+       "wer": "ich",
+       "text": "Ja."
+      },
+      {
+       "wer": "frank",
+       "text": "Dann hat es jemand, der darinsteht."
+      },
+      {
+       "wer": "ich",
+       "text": "Stehen nicht alle darin?"
+      },
+      "Frank kaut. „Doch“, sagt er."
+     ],
+     "gibt": [
+      "bp_buch_weg"
+     ]
+    },
+    {
+     "id": "kopf",
+     "text": "Nachsehen, was passiert ist",
+     "zeilen": [
+      "Ein einziger Schlag, von hinten, mit etwas Schwerem. Er hat sich gerade umgedreht. Er wollte jemandem etwas zeigen."
+     ],
+     "gibt": [
+      "f_schlag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fernseher7",
+   "ort": "tv_20_3",
+   "titel": "Der Fernseher",
+   "text": [
+    "Er rauscht. Auf dem Gehäuse liegt Staub, und in dem Staub fehlt etwas."
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "staub",
+     "text": "Den Staub ansehen",
+     "zeilen": [],
+     "gibt": [
+      "bp_flamingo_weg"
+     ],
+     "raetsel": "r_staub"
+    }
+   ]
+  },
+  {
+   "id": "fenster7",
+   "ort": "am_fenster_7",
+   "titel": "Das Fenster",
+   "text": [
+    "Es war einen Spalt offen. Darum ist der Teppich nass. Auf der Fensterbank liegt weißes Pulver, gegen Ameisen. Der Regen hat Brei daraus gemacht."
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Vorhang und Boden absuchen",
+     "zeilen": [],
+     "gibt": [
+      "bp_ring",
+      "bp_absatz"
+     ],
+     "raetsel": "r_fenster"
+    },
+    {
+     "id": "blick",
+     "text": "Hinaussehen",
+     "zeilen": [
+      "Das also ist der schönste Blick. Regen, ein schwarzes Becken und dahinter der ganze Parkplatz. Ein einziges Licht brennt dort, in einem Wagen."
+     ],
+     "gibt": [
+      "f_blick"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nachttisch7",
+   "ort": "am_nachttisch_7",
+   "titel": "Der Nachttisch",
+   "text": [
+    "Eine Lesebrille, ein Glas Wasser, eine Bibel mit sehr dünnem Rücken. Dazwischen ist etwas verschwunden."
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "fuesse",
+     "text": "Die Platte ansehen",
+     "zeilen": [
+      "Vier kleine runde Abdrücke von Gummifüßen, sauber im Rechteck. Hier hat ein Gerät gestanden, so groß wie ein Schuhkarton. Es ist noch nicht lange fort."
+     ],
+     "gibt": [
+      "bp_vier_fuesse"
+     ]
+    },
+    {
+     "id": "bibel",
+     "text": "Die Bibel aufschlagen",
+     "zeilen": [
+      "Vorn stehen zwei Buchstaben, sehr klein, sehr gerade: „G. F.“ Lucky hieß Ray Delgado.",
+      "Weiter hinten liegt ein gefaltetes Blatt als Lesezeichen. Du lässt es liegen. Man liest nicht in fremden Bibeln."
+     ],
+     "gibt": [
+      "f_bibel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kanne2",
+   "ort": "diner_theke_2",
+   "titel": "Die große Kanne",
+   "text": [
+    "Sie fasst zwölf Tassen. Das ist ungefähr eine Aussage je Tasse."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "handgriffe": [
+    {
+     "id": "kochen",
+     "text": "Kaffee kochen und hinstellen",
+     "zeilen": [
+      "Du stellst sieben Tassen auf sieben Plätze. Du sagst nichts. Es dauert keine Minute, da sehen dich alle an, als hättest du sie etwas gefragt."
+     ],
+     "gibt": [
+      "f_kanne"
+     ],
+     "wenn": [
+      "!f_kanne"
+     ]
+    },
+    {
+     "id": "serviette",
+     "text": "Alles auf eine Serviette schreiben",
+     "zeilen": [],
+     "gibt": [
+      "bp_alle_alibi"
+     ],
+     "wenn": [
+      "f_wo_viv",
+      "f_wo_sol",
+      "f_wo_gus",
+      "f_wo_dale",
+      "f_wo_dottie",
+      "f_wo_frank",
+      "f_wo_toby"
+     ],
+     "raetsel": "r_wo"
+    }
+   ]
+  },
+  {
+   "id": "tresor2",
+   "ort": "am_wandtresor",
+   "titel": "Der Wandtresor",
+   "text": [
+    "Er ist zu. An der Tür klebt ein Foto von einer Kuh in der Rezeption. Die Kuh trägt eine Badekappe."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "handgriffe": [
+    {
+     "id": "foto",
+     "text": "Das Foto umdrehen",
+     "zeilen": [
+      "Hinten steht: „Hurrikan Elena, Zimmer zwei. Frank hat sie die ganze Nacht gehalten, sie hatte Angst vor dem Donner.“",
+      "Auf dem Foto sieht man am Rand einen Ärmel und eine große Hand auf einem großen Kopf."
+     ],
+     "gibt": [
+      "f_kuh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beantworter",
+   "ort": "schreibtisch_2",
+   "titel": "Der Anrufbeantworter",
+   "text": [
+    "Ein rotes Licht blinkt. Es blinkt sehr höflich, einmal alle zwei Sekunden."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Auf „Abspielen“ drücken",
+     "zeilen": [
+      "„Ray, hier ist Consuelo vom Notariat. Montag um elf, wie besprochen. Bringst du die Dame mit, oder soll es wirklich eine Überraschung bleiben? Ray, ich sage dir als Freundin: Sag es den Leuten vorher. Einmal in deinem Leben.“",
+      "Dann piept es. Das war um sechs. Er hat es offenbar noch gehört. Auf dem Band ist eine Sekunde lang sein Lachen."
+     ],
+     "gibt": [
+      "f_band_buero"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kalender",
+   "ort": "am_schreibtisch",
+   "titel": "Luckys Kalender",
+   "text": [
+    "Er hängt über dem Schreibtisch. Alle Tage sind leer. Nur einer nicht."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "handgriffe": [
+    {
+     "id": "montag",
+     "text": "Montag ansehen",
+     "zeilen": [
+      "Der Montag ist so voll, dass er in den Dienstag hinüberwächst. Neun Uhrzeiten, und hinter jeder eine kleine Zeichnung. Zeichnen konnte er nicht. Er hat es trotzdem getan.",
+      "Ein Stern. Ein Schlüssel. Eine Note. Ein Auto. Ein Fisch. Eine Torte. Ein Telefon. Ein Mond. Und ganz unten ein Koffer mit einem Fragezeichen.",
+      "Neun Leute, neun Sätze. Du schreibst sie alle ab. Zum ersten Mal heute Nacht hast du das Gefühl, dass Lucky dir gleich etwas verrät."
+     ],
+     "gibt": [
+      "bp_kalender"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lounge_ecke",
+   "ort": [
+    24.5,
+    14.5
+   ],
+   "titel": "Der Tisch vor der Bühne",
+   "text": [
+    "Viv ist zur Theke hinübergegangen, in Strümpfen. Sie flüstert. Es klingt wie bei anderen Leuten Rufen."
+   ],
+   "wenn": [
+    "f_wo_viv",
+    "!raetsel:l_schachteln"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Hinter dem Sessel bleiben",
+     "zeilen": [],
+     "gibt": [
+      "bp_schachteln"
+     ],
+     "raetsel": "l_schachteln"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank steht an der Tür und sieht nicht zu Lucky hin. Er sieht auf den Fernseher. Da ist nur Schnee."
+   ],
+   "themen": [
+    {
+     "id": "frank_lange",
+     "frage": "Kannten Sie ihn lange?",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Sieben Jahre. Jeden Freitag."
+      },
+      "Er sagt es, als müsste er es irgendwo abgeben."
+     ]
+    },
+    {
+     "id": "frank_zustaendig",
+     "frage": "Wer ist hier eigentlich zuständig?",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Niemand. Die Brücke ist zu, die Leitungen sind tot. Bis sieben sind Sie Urlauber, und ich bin suspendiert."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Schreiben Sie es auf. Nachher ist es anders."
+    },
+    {
+     "wer": "frank",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_tuer",
+    "!ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv hat die Schuhe ausgezogen. Ohne die Absätze ist sie kleiner, als du dachtest. Sie hält die Tasse mit beiden Händen."
+   ],
+   "themen": [
+    {
+     "id": "viv_flackern",
+     "frage": "Du setzt dich dazu.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Du hast mich doch gehört, Schätzchen. Bis kurz vor eins. Ich wollte aufhören, aber wenn ich aufhöre, merken die Leute, dass sie Angst haben."
+      },
+      {
+       "wer": "viv",
+       "text": "Um Viertel nach zwölf hat das Licht dreimal gezwinkert. Ich habe zurückgezwinkert."
+      }
+     ],
+     "gibt": [
+      "f_wo_viv"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    },
+    {
+     "id": "viv_parkplatz",
+     "frage": "Von der Bühne sieht man hinaus.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Auf den Parkplatz, ja. Reizend, bei dem Wetter. In Franks Wagen hat die ganze Nacht das Licht gebrannt. Das war das einzige Publikum da draußen."
+      }
+     ],
+     "gibt": [
+      "bp_licht_wagen"
+     ],
+     "wenn": [
+      "f_wo_viv"
+     ]
+    },
+    {
+     "id": "viv_lucky2",
+     "frage": "Du wartest.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Er hat mir ein Zimmer gegeben, als keiner mehr meine Nummer kannte. Und gestern sagt er … ach. Sing du mal gegen so einen Satz an."
+      },
+      "Sie schiebt dir die Tasse zurück. Sie ist noch voll. „Morgen“, sagt sie. „Oder nachher.“"
+     ],
+     "wenn": [
+      "f_wo_viv"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Frag mich nicht, Schätzchen."
+    },
+    {
+     "wer": "viv",
+     "text": "Ich habe heute keine Stimme mehr für so etwas."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Sol wischt die Theke. Sie ist sauber. Sie wischt trotzdem weiter."
+   ],
+   "themen": [
+    {
+     "id": "sol_haemmern",
+     "frage": "Du schiebst ihr eine Tasse hin.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Läden. Ab zwölf, bis halb eins, ohne Pause. Gus hat geleuchtet. Man hat uns bis Key West gehört."
+      },
+      "Sie zeigt dir ihre Hand. Am Daumen klebt ein Pflaster. „Er hat auf die Möwe geleuchtet“, sagt sie."
+     ],
+     "gibt": [
+      "f_wo_sol"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    },
+    {
+     "id": "sol_streit2",
+     "frage": "Du siehst die Uhr über der Tür an.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Ich weiß, dass du uns gehört hast. Nachmittags. Halb sieben. Ich hatte recht, und er ist tot. Beides zusammen kann ich gerade nicht."
+      }
+     ],
+     "wenn": [
+      "f_wo_sol"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Diese Ausrede nehme ich heute nicht an. Auch nicht von mir."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus hat die Mütze vor sich auf der Theke liegen. Er dreht an einer Schraube, die in nichts steckt."
+   ],
+   "themen": [
+    {
+     "id": "gus_laeden",
+     "frage": "Du setzt dich neben ihn.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Ich habe geleuchtet, Sol hat gehämmert. Alles in Ordnung da draußen, habe ich gesagt. Die Läden zu, die Palme dran, in Franks Wagen Licht. Alles in Ordnung."
+      },
+      "Er legt die Schraube hin. „Nichts war in Ordnung“, sagt er."
+     ],
+     "gibt": [
+      "f_wo_gus"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    },
+    {
+     "id": "gus_flamingo",
+     "frage": "Der Flamingo ist weg.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Den habe ich da hingestellt. Ich! Damit ihm nichts passiert!"
+      },
+      "Er sagt eine ganze Weile nichts. Dann sagt er: „Ein Ziegenhirt …“ Und dann hört er auf. Diesmal lacht er nicht."
+     ],
+     "wenn": [
+      "f_wo_gus"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Das kann ich nicht reparieren."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale gibt dir die Hand. Einmal. Die zweite vergisst er."
+   ],
+   "themen": [
+    {
+     "id": "dale_houston",
+     "frage": "Du stellst den Kaffee neben die Jukebox.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Telefoniert! Mit Houston! Zimmer drei, von zwanzig vor zwölf bis halb eins. Mein Chef redet gern. Fast eine Stunde! Das können Sie überall nachfragen. Also, nicht jetzt. Die Leitungen sind ja tot."
+      },
+      "Er lächelt. Auf seiner Stirn steht Wasser. Es kommt nicht vom Regen, sein Anzug ist trocken."
+     ],
+     "gibt": [
+      "f_wo_dale"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    },
+    {
+     "id": "dale_police2",
+     "frage": "Du siehst auf seinen Aktenkoffer.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Die Police? Ach, das ist reine Routine. Das zahlt sich aus. Also, nicht für mich! Für, für die Hinterbliebenen!"
+      }
+     ],
+     "wenn": [
+      "f_wo_dale"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Ein Kunde in Waco … Verzeihung. Mir fällt der Rasenmäher nicht ein."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy hat keine Tasse. Sie hat einen Block, und zum ersten Mal steht nichts darauf.",
+    {
+     "wer": "marcy",
+     "text": "Ich weiß, ich soll Sie jetzt fragen, wie sich das anfühlt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marcy_platz",
+     "frage": "Sie saßen vor der Bühne.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Die ganze Zeit. Sie haben mich gesehen, und ich habe Sie gesehen. Sie haben um Viertel nach zwölf zur Tür geschaut. Ich habe Sie angeschaut. Keiner von uns ist aufgestanden."
+      },
+      "Das stimmt. Es ist kein angenehmer Satz. Er ist sehr gerade."
+     ]
+    },
+    {
+     "id": "marcy_block",
+     "frage": "Schreiben Sie alles mit?",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ich schreibe am liebsten mit der Hand. Dann hört man besser zu."
+      },
+      "Neben ihrem Stuhl steht eine Tasche aus Jeansstoff. Sie rückt sie mit dem Fuß ein Stück unter den Tisch."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Dazu möchte ich nichts sagen."
+    },
+    {
+     "wer": "marcy",
+     "text": "Fragen Sie das die anderen. Ich höre zu."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby hat beide Kopfhörer auf. Es läuft nichts. Man sieht, dass die Kassette nicht eingelegt ist."
+   ],
+   "themen": [
+    {
+     "id": "toby_wo",
+     "frage": "Du stellst ihm eine Tasse auf die Theke, mit viel Milch.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Ich war hier. Die ganze Nacht. Keine Sekunde weg. Wirklich keine."
+      },
+      "Das ist einmal zu viel. Du merkst es dir und sagst nichts."
+     ],
+     "gibt": [
+      "f_wo_toby"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    },
+    {
+     "id": "toby_blatt",
+     "frage": "Du siehst auf das nasse Blatt.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Es kam um acht vor zwölf. Aus Miami. Ich wollte es ihm erst morgen geben, aber es stand „dringend“ darauf."
+      },
+      "Du legst es auf die Heizung neben der Vermittlung. Es hört mitten im Satz auf. Der untere Rand ist schief abgerissen.",
+      {
+       "wer": "toby",
+       "text": "Das Papier hat geklemmt. Der Rest ist … Ich weiß nicht, wo der Rest ist."
+      }
+     ],
+     "gibt": [
+      "bp_fax_oben"
+     ]
+    },
+    {
+     "id": "toby_onkel",
+     "frage": "Du bleibst noch einen Augenblick stehen.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Er sagte immer: Das Haus gewinnt. Er hat nie gesagt, was passiert, wenn man selbst das Haus ist."
+      }
+     ],
+     "wenn": [
+      "thema:toby_blatt"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Darauf reimt sich heute gar nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank steht unter dem Vordach und sieht auf das Becken. Der Regen macht ein Geräusch darauf wie Beifall."
+   ],
+   "themen": [
+    {
+     "id": "frank_tasse2",
+     "frage": "Du stellst zwei Tassen auf das Geländer und wartest.",
+     "zeilen": [
+      "Er trinkt. Ihr seht beide in dieselbe Richtung. Es dauert, bis er etwas sagt.",
+      {
+       "wer": "frank",
+       "text": "Im Wagen hat die ganze Nacht Licht gebrannt. Das sieht man von der Bühne aus."
+      },
+      "Du nickst. Du schreibst es auf. Es ist ein sorgfältiger Satz. Du denkst: So redet einer, der selbst einmal Aussagen aufgenommen hat."
+     ],
+     "gibt": [
+      "f_wo_frank"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    },
+    {
+     "id": "frank_fragen",
+     "frage": "Er sieht dich an. Er wartet auch.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Wollen Sie mich nicht noch etwas fragen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Später."
+      },
+      "Er nickt langsam. Er sieht fast enttäuscht aus. Das bildest du dir sicher ein."
+     ],
+     "wenn": [
+      "f_wo_frank"
+     ]
+    },
+    {
+     "id": "frank_stiefel",
+     "frage": "Ein Cowboystiefel. Wer trägt hier so etwas?",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Halb Florida. Ich. Der Texaner hat auch welche, im Koffer. Gus zieht seine nur zu Hochzeiten an."
+      }
+     ],
+     "wenn": [
+      "bp_absatz"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Kann sein."
+    },
+    {
+     "wer": "frank",
+     "text": "Fragen Sie mich das um sieben noch mal."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "id": "frank#2"
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie faltet. Unter ihren Händen entsteht eine Ente. Dann noch eine."
+   ],
+   "themen": [
+    {
+     "id": "dottie_waesche",
+     "frage": "Du stellst ihr den Kaffee auf die Waschmaschine.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Ich war hier, Kindchen. Alles hat gezittert, sogar die Maschinen. Ich habe noch gedacht: Jetzt fliegt das Dach weg, und ich habe die Laken noch nicht gemangelt."
+      },
+      {
+       "wer": "dottie",
+       "text": "Und vorher habe ich nur die Handtücher verteilt. Am Büro bin ich bloß vorbei… ach, nichts."
+      },
+      "Sie faltet schneller. Die nächste Ente hat keinen Kopf."
+     ],
+     "gibt": [
+      "f_wo_dottie"
+     ],
+     "wenn": [
+      "f_kanne"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Ich sage nichts. Ich falte."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_dottie",
+   "person": "dottie",
+   "titel": "Eine Ente ohne Kopf",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Du setzt dich auf die Kiste mit dem Waschpulver. Du hast Zeit.",
+      {
+       "wer": "dottie",
+       "text": "Ich falte nur, Kindchen. Ich höre nie zu."
+      }
+     ],
+     "hilfe": "Eine Tasse Kaffee gehört auf den Satz, bei dem sie aufhört zu reden.",
+     "behauptungen": [
+      {
+       "text": "Um halb zehn habe ich Handtücher verteilt.",
+       "mehr": [
+        {
+         "wer": "dottie",
+         "text": "Acht Stück. Zwei Schwäne, sechs normale."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Am Büro bin ich nur vorbei … ach, nichts.",
+       "mehr": [
+        {
+         "wer": "dottie",
+         "text": "Nichts, habe ich gesagt. Mir ist ein Schwan heruntergefallen."
+        }
+       ],
+       "bruch": [
+        "Du schiebst ihr die Tasse hin. Du sagst nichts. Der Trockner dreht sich dreimal.",
+        {
+         "wer": "dottie",
+         "text": "Die Tür war nur angelehnt. Mister Ray hat telefoniert. Meine Großtante hat einmal etwas gewusst und auf ihre Schuhe gesehen. Das hat sie bis zuletzt erzählt. In unserer Familie sieht man seitdem hin."
+        }
+       ],
+       "bricht": [
+        "bp_kaffee"
+       ]
+      },
+      {
+       "text": "Mister Ray war den ganzen Abend vergnügt.",
+       "mehr": [
+        {
+         "wer": "dottie",
+         "text": "Wie ein Kind vor der Bescherung. Darum verstehe ich es ja nicht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Sie stellt die Tasse ab, sehr vorsichtig, als könnte sie etwas verraten.",
+      {
+       "wer": "dottie",
+       "text": "Er hat gesagt: „Das Blue Palm gehört bald jemand anderem. Sol bekommt keinen Cent.“"
+      },
+      {
+       "wer": "dottie",
+       "text": "Und das nach all den Jahren. Wie soll ich ihr denn jetzt die Servietten bringen?"
+      }
+     ],
+     "hilfe": "Wie hören Luckys Sätze immer auf? Leg das neben Dotties Satz.",
+     "behauptungen": [
+      {
+       "text": "Seine Stimme war ganz fröhlich dabei.",
+       "mehr": [
+        {
+         "wer": "dottie",
+         "text": "Das war ja das Schlimme."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Sol weiß es noch nicht.",
+       "mehr": [
+        {
+         "wer": "dottie",
+         "text": "Ich habe es ihr nicht gesagt. Ich habe ihr nur eine Ente mehr gegeben."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Damit war er fertig.",
+       "mehr": [
+        {
+         "wer": "dottie",
+         "text": "Mehr habe ich nicht gehört."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Er war nie fertig. Er macht vor dem Ende eine Pause."
+        },
+        {
+         "wer": "dottie",
+         "text": "Eine Pause … Ja. Da war eine Pause. Und dann habe ich mich so erschrocken, dass mein Wagen gequietscht hat."
+        }
+       ],
+       "bricht": [
+        "bp_drei"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_wo_dottie"
+   ],
+   "gibt": [
+    "bp_halb_sol"
+   ],
+   "falsch": [
+    {
+     "wer": "dottie",
+     "text": "Das ist mir zu hoch, Kindchen. Ich falte nur."
+    },
+    {
+     "wer": "dottie",
+     "text": "Ich weiß nur, was ich gehört habe."
+    }
+   ],
+   "abbruch": [
+    "Dottie faltet dir einen Waschlappen. Er soll ein Trost sein. Du bedankst dich und setzt dich noch einmal hin."
+   ],
+   "ende": [
+    {
+     "wer": "dottie",
+     "text": "Da kam noch etwas, Kindchen. Ich habe es nicht verstanden. Ich hätte ja nur einen Schritt näher gehen müssen."
+    },
+    "Sie sieht auf ihre Schuhe. Dann merkt sie es und sieht dich an."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_staub",
+   "art": "handgriff",
+   "titel": "Wer stand hier?",
+   "text": [],
+   "hilfen": [
+    "Nimm die Lampe und geh mit dem Licht langsam über die Mitte.",
+    "Der Splitter liegt rechts unten. Dafür brauchst du die Lupe."
+   ],
+   "geloest": [
+    "Um Viertel vor neun hat Gus hier den Messingflamingo abgestellt, ins Trockene. Jetzt ist er weg. Und er war sehr schwer."
+   ],
+   "szene": {
+    "titel": "Wer stand hier?",
+    "auftrag": "Sieh dir den Staub auf dem Fernseher an. Licht von der Seite.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "4a3b35",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 48,
+      "y": 42,
+      "gross": 1.7,
+      "dreh": 0,
+      "sicht": "lampe",
+      "id": "fuss",
+      "name": "Der Rand von einem Sockel",
+      "text": "Eckig, sauber, so groß wie ein Toaster. In der Mitte hat das Gewicht eine Delle in das Blech gedrückt, von einem einzigen Bein. Du kennst nur ein Tier, das so auf einem Fernseher steht."
+     },
+     {
+      "was": "splitter",
+      "x": 68,
+      "y": 62,
+      "gross": 0.8,
+      "dreh": 20,
+      "farbe": "F08AA8",
+      "sicht": "lupe",
+      "id": "lack",
+      "name": "Ein rosa Splitter",
+      "text": "Lack, frisch abgeplatzt. Gus ist damit gegen die Glastür gestoßen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tonkassette",
+      "x": 24,
+      "y": 66,
+      "gross": 1.0,
+      "dreh": -12,
+      "text": "Eine leere Kassettenhülle ohne Beschriftung. Lucky hat nie etwas beschriftet. Er wollte sich selbst überraschen."
+     },
+     {
+      "was": "muenze",
+      "x": 82,
+      "y": 26,
+      "gross": 0.8,
+      "dreh": 0,
+      "text": "Ein Vierteldollar. Er steht auf der Kante. Das kann nur in diesem Haus passieren."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fenster",
+   "art": "handgriff",
+   "titel": "Jemand stand am Fenster",
+   "text": [],
+   "hilfen": [
+    "Die Hand ist oben links auf dem Vorhang, der Absatz unten im Pulver.",
+    "Halt die Lampe schräg. Nasses glänzt."
+   ],
+   "geloest": [
+    "Jemand hat hier gestanden und hinausgesehen, nachdem es passiert war. Er wollte wissen, ob ihn jemand gehört hat."
+   ],
+   "szene": {
+    "titel": "Jemand stand am Fenster",
+    "auftrag": "Leuchte Vorhang und Boden ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4c3568",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "handabdruck",
+      "x": 38,
+      "y": 32,
+      "gross": 1.5,
+      "dreh": -6,
+      "sicht": "lampe",
+      "id": "hand",
+      "name": "Eine nasse Hand",
+      "text": "Groß, flach auf den Stoff gedrückt. Am Ringfinger ist eine Stelle breit und glatt. Ein Ehering, einer von der dicken Sorte."
+     },
+     {
+      "was": "absatzabdruck",
+      "x": 62,
+      "y": 72,
+      "gross": 1.3,
+      "dreh": 14,
+      "sicht": "lampe",
+      "id": "absatz",
+      "name": "Ein schräger Absatz",
+      "text": "Im nassen Pulver. Schmal und nach hinten abgeschrägt. So sieht kein Schuh aus. So sieht ein Cowboystiefel aus."
+     },
+     {
+      "was": "faden",
+      "x": 80,
+      "y": 44,
+      "gross": 0.8,
+      "dreh": 30,
+      "farbe": "8A4FC0",
+      "sicht": "lupe",
+      "noetig": false,
+      "id": "faser",
+      "name": "Violette Fasern",
+      "text": "Der nasse Teppich haart wie ein alter Hund. Wer hier drin war, hat davon etwas an den Schuhen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "muschel",
+      "x": 18,
+      "y": 78,
+      "gross": 0.9,
+      "dreh": 20,
+      "text": "Eine Muschel, als Türstopper gedacht. Sie hat noch nie eine Tür gestoppt."
+     }
+    ]
+   },
+   "funde": {
+    "faser": [
+     "bp_teppich"
+    ]
+   }
+  },
+  {
+   "id": "r_wo",
+   "art": "gitter",
+   "titel": "Viertel nach zwölf",
+   "text": [
+    "Als die Lampen flackerten: Wer war wo?"
+   ],
+   "hilfen": [
+    "Fang mit denen an, die du selbst gehört hast.",
+    "Der letzte Hinweis passt nur auf einen, der wenig redet."
+   ],
+   "geloest": [
+    "Die Serviette ist voll. Jeder war irgendwo. Einer davon war außerdem noch in Zimmer sieben."
+   ],
+   "links": [
+    "Viv",
+    "Sol und Gus",
+    "Dale",
+    "Dottie",
+    "Toby",
+    "Frank"
+   ],
+   "rechts": [
+    "auf der Bühne",
+    "an den Fensterläden",
+    "in Zimmer drei am Telefon",
+    "zwischen den Waschmaschinen",
+    "an der Rezeption",
+    "„Im Wagen war Licht.“"
+   ],
+   "hinweise": [
+    "Du hast selbst gehört, wie jemand gegen den Wind sang, ohne Pause.",
+    "Die Hammerschläge hörten nicht auf. Dafür braucht man eine, die schlägt, und einen, der leuchtet.",
+    "Der Mann mit den zwei Händedrücken hat nach Houston telefoniert.",
+    "Wer Schwäne faltet, hat gemerkt, wie sogar die Maschinen zitterten.",
+    "Der Junge mit dem Kopfhörer sagt, er sei keine Sekunde fort gewesen.",
+    "Einer hat dir nicht gesagt, wo er war. Nur, was man sehen konnte."
+   ]
+  },
+  {
+   "id": "l_schachteln",
+   "titel": "Keine Schachteln",
+   "text": [
+    "Viv und Sol stecken die Köpfe zusammen."
+   ],
+   "hilfen": [
+    "Der Sessel vor der Bühne ist breit genug.",
+    "Bei Viv darfst du dich bewegen. Sie hört sich selbst am liebsten."
+   ],
+   "geloest": [
+    "Im Kassettenregal war gestern eine Lücke, genau zwei Schachteln breit."
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "hocker_2",
+    "leute": [
+     "viv",
+     "sol"
+    ],
+    "schwer": "leicht",
+    "ich": "25.5/14.5",
+    "saetze": [
+     {
+      "wer": "viv",
+      "text": "Glaubst du, sie durchsuchen auch die Zimmer?"
+     },
+     {
+      "wer": "sol",
+      "text": "Wessen Zimmer?"
+     },
+     {
+      "wer": "viv",
+      "text": "Ganz allgemein. Falls jemand zum Beispiel zwei flache Schachteln hätte."
+     },
+     {
+      "wer": "sol",
+      "text": "Welche Schachteln?"
+     },
+     {
+      "wer": "viv",
+      "text": "Keine Schachteln."
+     },
+     {
+      "wer": "sol",
+      "text": "Viv. Das ist die schlechteste Ausrede seit dem Alligator."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "viv",
+     "text": "Schätzchen! Wir haben gerade überhaupt nicht über dich geredet!"
+    }
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_hin",
+   "text": "Geh zu Zimmer sieben.",
+   "hilfen": [
+    "Durch die Seitentür der Lounge, dann über das Pooldeck.",
+    "Die Tür liegt oben am Becken. Sie steht offen, und Frank steht davor."
+   ],
+   "fertig": [
+    "ereignis:e_tuer"
+   ]
+  },
+  {
+   "id": "z_lucky2",
+   "text": "Sieh ihn dir an. Das bist du ihm schuldig.",
+   "hilfen": [
+    "Lucky liegt vor dem Bett.",
+    "Sieh dir seine rechte Hand an und seine Brusttasche."
+   ],
+   "wenn": [
+    "ereignis:e_tuer"
+   ],
+   "fertig": [
+    "bp_zwei_finger"
+   ]
+  },
+  {
+   "id": "z_zimmer",
+   "text": "Such das Zimmer ab, bevor der Wind es tut.",
+   "hilfen": [
+    "Auf dem Fernseher hat etwas gestanden. Sieh dir den Staub an.",
+    "Am Fenster hat jemand gestanden. Nimm die Lampe."
+   ],
+   "wenn": [
+    "bp_zwei_finger"
+   ],
+   "fertig": [
+    "bp_flamingo_weg",
+    "bp_ring",
+    "bp_absatz"
+   ]
+  },
+  {
+   "id": "z_fax",
+   "text": "Toby hat noch immer das nasse Blatt in der Hand.",
+   "hilfen": [
+    "Er sitzt wieder an der Vermittlung in der Rezeption."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "fertig": [
+    "bp_fax_oben"
+   ]
+  },
+  {
+   "id": "z_kanne",
+   "text": "Du fragst nicht. Du kochst Kaffee. Und dann wartest du, wer kommt.",
+   "hilfen": [
+    "Die Kanne steht auf der Theke im Diner."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "fertig": [
+    "f_kanne"
+   ]
+  },
+  {
+   "id": "z_reden",
+   "text": "Hör dir an, wo alle um Viertel nach zwölf waren.",
+   "hilfen": [
+    "Setz dich zu jedem. Sie fangen von allein an.",
+    "Dale steht in der Lounge, Dottie in der Waschküche, Frank vor Zimmer sieben."
+   ],
+   "wenn": [
+    "f_kanne"
+   ],
+   "fertig": [
+    "f_wo_viv",
+    "f_wo_sol",
+    "f_wo_gus",
+    "f_wo_dale",
+    "f_wo_dottie",
+    "f_wo_frank",
+    "f_wo_toby"
+   ]
+  },
+  {
+   "id": "z_gitter",
+   "text": "Schreib auf eine Serviette, wer wo war.",
+   "hilfen": [
+    "Die Servietten liegen neben der Kanne."
+   ],
+   "wenn": [
+    "f_wo_viv",
+    "f_wo_sol",
+    "f_wo_gus",
+    "f_wo_dale",
+    "f_wo_dottie",
+    "f_wo_frank",
+    "f_wo_toby"
+   ],
+   "fertig": [
+    "bp_alle_alibi"
+   ]
+  },
+  {
+   "id": "z_dottie",
+   "text": "Dottie hat mitten im Satz aufgehört. Setz dich noch einmal zu ihr.",
+   "hilfen": [
+    "Nimm eine Tasse Kaffee mit. Leg sie auf den Satz, der nicht zu Ende geht.",
+    "Beim zweiten Mal hilft dir, was du über Luckys Sätze weißt."
+   ],
+   "wenn": [
+    "f_wo_dottie"
+   ],
+   "fertig": [
+    "verhoer:v_dottie"
+   ]
+  },
+  {
+   "id": "z_buero",
+   "text": "Sieh dich in Luckys Büro um.",
+   "hilfen": [
+    "Die Tür liegt hinter der Rezeption. Sie ist nur angelehnt.",
+    "An der Wand hängt ein Kalender. Ein Tag darin ist sehr voll."
+   ],
+   "wenn": [
+    "ereignis:e_auftrag"
+   ],
+   "fertig": [
+    "bp_kalender"
+   ]
+  },
+  {
+   "id": "z_schachteln",
+   "text": "Viv flüstert mit Sol. Viv flüstert sonst nie.",
+   "hilfen": [
+    "Sie stehen an der Theke im Diner. Schleich dich an den Tisch vor der Bühne."
+   ],
+   "wenn": [
+    "f_wo_viv"
+   ],
+   "fertig": [
+    "raetsel:l_schachteln"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib auf, was du weißt. Es ist noch nicht viel.",
+   "hilfen": [
+    "Oben auf dem Bild liegt dein Notizbuch."
+   ],
+   "wenn": [
+    "bp_alle_alibi",
+    "verhoer:v_dottie",
+    "bp_fax_oben",
+    "bp_kalender",
+    "raetsel:l_schachteln"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "sonnenliege_2",
+   "zeilen": [
+    "Alle anderen Liegen sind davongeflogen oder liegen im Becken. Nur diese steht noch da, und das Handtuch hält."
+   ]
+  },
+  {
+   "id": "room6_pool",
+   "fehlt": [
+    "Zimmer sechs. Hier wohnt Frank, wenn er freitags bleibt. Er schließt immer ab. Alte Gewohnheit."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "tree_9_14",
+   "zeilen": [
+    "Die Palme verbeugt sich. Sie meint es nicht persönlich."
+   ]
+  },
+  {
+   "id": "room7_pool",
+   "zeilen": [
+    "Das Schloss ist heil. Hier hat niemand gedrückt und niemand gezogen. Lucky hat aufgemacht. Lucky hat immer aufgemacht."
+   ]
+  },
+  {
+   "id": "kleiderschrank_7",
+   "zeilen": [
+    "Links hängen sieben helle Leinenanzüge. Rechts hängt ein einziger grauer Wollmantel, für eine sehr kleine Dame. In Florida."
+   ]
+  },
+  {
+   "id": "badewanne_7",
+   "zeilen": [
+    "Randvoll mit Wasser, für den Notfall. Darin schwimmt eine Ente mit Sonnenbrille. Sie sieht als Einzige aus, als hätte sie alles im Griff."
+   ]
+  },
+  {
+   "id": "aktenschrank_buero",
+   "zeilen": [
+    "„Rechnungen“, „Mahnungen“, „Mahnungen, nett“, „Mahnungen, nicht nett“. Die letzte Schublade ist die vollste. Oben auf liegt eine Hupe."
+   ]
+  },
+  {
+   "id": "standuhr_buero",
+   "zeilen": [
+    "Sie geht eine Stunde vor. An ihr klebt ein Zettel: „Damit ich pünktlich bin.“ Darunter: „Hat nicht geholfen.“"
+   ]
+  },
+  {
+   "id": "fernseher_buero",
+   "zeilen": [
+    "Auch hier nur Schnee. Der Sender hat um Mitternacht aufgegeben."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_tuer",
+   "zeilen": [
+    "Das Zimmer ist violett. Der Teppich, die Decke auf dem Bett, sogar der Lampenschirm. Vom Fenster her ist der Teppich nass. Der Fernseher zeigt Schnee.",
+    "Lucky liegt vor dem Bett, als hätte er sich nur kurz hingelegt, um den Teppich besser zu verstehen. Sein Hut liegt neben ihm. Es ist das erste Mal, dass du ihn ohne Hut siehst.",
+    "Du nimmst deinen auch ab."
+   ],
+   "wenn": [
+    "f_drinnen"
+   ],
+   "titel": "Der schönste Blick",
+   "zu": [
+    18.5,
+    5.5
+   ],
+   "personen": {
+    "frank": [
+     19.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "e_auftrag",
+   "zeilen": [
+    "Frank schließt die Tür ab und gibt Toby den Schlüssel. Toby sieht ihn an, als wäre er sehr schwer.",
+    {
+     "wer": "toby",
+     "text": "Sie sind doch von der Polizei. Beide. Finden Sie heraus, wer das war. Bis die Brücke öffnet."
+    },
+    "Der Arzt hat gesagt: nicht arbeiten. Der Arzt hat Lucky nicht gekannt.",
+    {
+     "wer": "frank",
+     "text": "Ich helfe Ihnen. Wenn Sie wollen."
+    },
+    "Er fragt es nicht. Du antwortest auch nicht. Ihr nickt beide.",
+    {
+     "wer": "frank",
+     "text": "Fangen Sie ruhig mit mir an."
+    },
+    {
+     "wer": "ich",
+     "text": "Später."
+    }
+   ],
+   "wenn": [
+    "bp_zwei_finger",
+    "bp_buch_weg",
+    "bp_flamingo_weg",
+    "bp_ring",
+    "bp_absatz",
+    "bp_vier_fuesse"
+   ],
+   "titel": "Bis die Brücke öffnet",
+   "personen": {
+    "toby": "an_der_vermittlung",
+    "frank": "am_beckenrand",
+    "sol": "hinter_der_theke",
+    "viv": "am_lounge_tisch",
+    "gus": [
+     26.5,
+     11.5
+    ],
+    "dale": "an_der_jukebox",
+    "marcy": "am_kassettenregal",
+    "dottie": "bei_der_waesche"
+   },
+   "wahl": {
+    "frage": "Auf der Theke steht noch Luckys Tasse.",
+    "optionen": [
+     {
+      "id": "stehen",
+      "text": "Sie bleibt stehen, bis du weißt, wer es war.",
+      "zeilen": [
+       "Sol will sie wegnehmen. Dann sieht sie dein Gesicht und wischt darum herum."
+      ],
+      "gibt": [
+       "g_bp_tasse_steht"
+      ]
+     },
+     {
+      "id": "trinken",
+      "text": "Du trinkst sie aus. Kalt.",
+      "zeilen": [
+       "Er schmeckt so, wie kalter Kaffee eben schmeckt. Du hast es verdient. Dann stellst du die leere Tasse auf seinen Platz."
+      ],
+      "gibt": [
+       "g_bp_tasse_leer"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Seite eins",
+  "saetze": [
+   "Ray Delgado, genannt Lucky, starb um {zeit}. Wer zuschlug, stand {seite} und nahm dazu {waffe}.",
+   "Mitgenommen wurde {beute}. Er selbst war gerade dabei, {tat}."
+  ],
+  "hilfen": [
+   "Es hat gepoltert, und das Licht hat geflackert. Du hast auf die Uhr gesehen.",
+   "Auf dem Fernseher fehlt etwas Schweres. In der Brusttasche fehlt etwas Dickes.",
+   "Sieh dir noch einmal seine Finger an."
+  ],
+  "luecken": {
+   "zeit": {
+    "liste": "zeiten2",
+    "wort": 1
+   },
+   "seite": {
+    "liste": "seiten2",
+    "wort": 0
+   },
+   "waffe": {
+    "liste": "waffen2",
+    "wort": 2
+   },
+   "beute": {
+    "liste": "beute2",
+    "wort": 1
+   },
+   "tat": {
+    "liste": "taten2",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "zeiten2": [
+    {
+     "text": "Mitternacht"
+    },
+    {
+     "text": "genau Viertel nach zwölf"
+    },
+    {
+     "text": "zehn vor eins"
+    }
+   ],
+   "seiten2": [
+    {
+     "text": "hinter ihm"
+    },
+    {
+     "text": "vorn, aus der Tür"
+    },
+    {
+     "text": "draußen, durchs Fenster"
+    }
+   ],
+   "waffen2": [
+    {
+     "text": "eine Lampe"
+    },
+    {
+     "text": "einen Hammer"
+    },
+    {
+     "text": "den Messingflamingo"
+    }
+   ],
+   "beute2": [
+    {
+     "text": "sein Geld"
+    },
+    {
+     "text": "sein Notizbuch"
+    },
+    {
+     "text": "seine Uhr"
+    }
+   ],
+   "taten2": [
+    {
+     "text": "müde einzuschlafen"
+    },
+    {
+     "text": "zu telefonieren"
+    },
+    {
+     "text": "bis drei zu zählen"
+    }
+   ]
+  },
+  "wenn": [
+   "bp_alle_alibi",
+   "verhoer:v_dottie",
+   "bp_fax_oben",
+   "bp_kalender",
+   "raetsel:l_schachteln"
+  ]
+ }
+}
