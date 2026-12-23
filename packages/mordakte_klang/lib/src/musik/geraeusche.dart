@@ -37,7 +37,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'tuer': (_tuer, -19),
   'klopfen': (_klopfen, -20),
   'donner': (_donnerschlag, -15.5),
-  'knall': (_knall, -15.5),
+  'knall': (_knall, -18.5),
   'scheppern': (_scheppern, -17),
   'licht': (_licht, -22),
   'wuerfel': (_wuerfel, -21),

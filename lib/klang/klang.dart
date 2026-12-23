@@ -344,11 +344,13 @@ class Klang {
     }));
   }
 
-  /// Spielt einen fernen Laut [name] sofort und aus der Mitte (Klangpult).
+  /// Spielt einen fernen Laut [name] sofort und aus der Mitte (Klangpult),
+  /// angehoben auf die Lautheit der anderen Geräusche: Hier ist er kein
+  /// Hintergrund, jemand hat ihn gerufen.
   void spieleFern(String name) {
     if (!_bereit || !an.value) return;
     unawaited(_hole(_ferne.fassung(name)).then((q) {
-      if (q != null) _versuche((s) => s.play(q, volume: (1.3 * effekte).clamp(0.0, 1.0)));
+      if (q != null) _versuche((s) => s.play(q, volume: 2.2 * effekte));
     }));
   }
 

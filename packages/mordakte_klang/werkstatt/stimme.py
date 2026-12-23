@@ -70,7 +70,7 @@ SCHNEIDER = ('paul', -3)
 RUFE = [SCHNEIDER, SCHNEIDER, SCHNEIDER, ('charles', 2), SCHNEIDER, SCHNEIDER, ('michael', 1), SCHNEIDER]
 # … und welche Geräusche nach welchem Stück (Absatz, Stück) klingen: (Name, Verzögerung, Dezibel) und die Pause der Stimme in Sekunden.
 GERAEUSCHE = {
-    (1, 0): ([('knall', 0.05, 2)], 2.9),
+    (1, 0): ([('knall', 0.05, 5)], 2.9),
     (3, 0): ([('scheppern', 0.1, 0)], 3.6),
     (4, 0): ([('licht', 0.0, -4)] + [('turmglocke', 0.5 + 2.1 * i, -9 - i) for i in range(12)], 1.6),
     (5, 0): ([('tuer1', 0.05, -2)], 0.8),
@@ -314,8 +314,8 @@ def _abzug(s, hoert, sekunden):
     return 0.1 * (not 8.5 < len(s) / sekunden < 22) + 0.06 * _verschluckt(s, hoert)
 
 
-def _hoere(ohr, probe):
-    teile, _ = ohr.transcribe(probe, language=KURZ, beam_size=1, condition_on_previous_text=False, without_timestamps=True)
+def _hoere(ohr, probe, **mehr):
+    teile, _ = ohr.transcribe(probe, language=KURZ, beam_size=1, condition_on_previous_text=False, without_timestamps=True, **mehr)
     return ''.join(t.text for t in teile).strip()
 
 
@@ -324,7 +324,8 @@ def _gemeinsam(ohr, paket):
     Gehörte auf. Was zwischen zwei Abschnitten dazukam, zählt bei beiden."""
     import numpy as np
 
-    hoert = _glatt(_hoere(ohr, np.concatenate([y for _, x in paket for y in (x, np.zeros(9600, 'f4'))])))
+    # Nur ein Versuch je Fenster: Was unklar bleibt, hört das Ohr ohnehin noch einmal einzeln.
+    hoert = _glatt(_hoere(ohr, np.concatenate([y for _, x in paket for y in (x, np.zeros(9600, 'f4'))]), temperature=0))
     soll = [_glatt(gesprochen(s)) for s, _ in paket]
     gleich = [b for b in difflib.SequenceMatcher(None, ''.join(soll), hoert, autojunk=False).get_matching_blocks() if b.size]
     ab = 0
