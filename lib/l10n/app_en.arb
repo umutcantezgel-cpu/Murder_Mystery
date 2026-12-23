@@ -1713,13 +1713,7 @@
   "start_spielen": "Play",
   "start_ansehen": "View case",
   "start_akte_nummer": "Case {n}",
-  "@start_akte_nummer": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
+  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
   "start_eigener_abend": "Plan your own evening",
   "handgriff_hand": "Hand",
   "handgriff_lupe": "Magnifier",
@@ -1768,6 +1762,14 @@
   "handgriff_tipp_figur": "{name} belongs here at this time.",
   "handgriff_tipp_weg": "{name} wasn't here at this time.",
   "handgriff_stand": "{n} of {m}",
+  "@start_akte_nummer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "start_eigener_abend": "Plan your own evening",
   "stimmen_titel": "Voices",
   "stimmen_hinweis": "When you open a case or a chapter, the app downloads its voices. If one is missing, your device's own voice reads instead.",
   "stimmen_von_selbst": "Download voices automatically",
