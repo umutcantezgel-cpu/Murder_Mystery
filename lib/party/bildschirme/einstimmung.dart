@@ -4,6 +4,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../../l10n/gen/app_localizations_de.dart';
 import '../../stil/mappe/online_bausteine.dart' show MOnlineSilhouette;
 import '../../stil/stil.dart';
+import '../einstimmungsbilder.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -23,6 +24,9 @@ final _de = LDe();
 /// - Darunter das [ErzaehlerFeld] mit genau der Kennung des Schritts: Die
 ///   Stimme liest wortgleich, am Tisch liegt der Text zugedeckt im Pult, am
 ///   Erzähler-Handy liest der Erzähler.
+/// - Auf dem PC und am Fernseher ein Bilderbuch ([EinstimmungsSeite]): zu jedem
+///   Baustein ein Bild aus der Spielwelt, der Text liegt auf seinem unteren Rand,
+///   die Karte der Figur in der linken Spalte.
 /// - „Weiter“ und „… überspringen“ drückt, wer leitet ([PartySitzung.einstimmungSteuerbar]).
 class EinstimmungBildschirm extends StatelessWidget {
   const EinstimmungBildschirm({super.key, required this.sitzung});
@@ -32,6 +36,25 @@ class EinstimmungBildschirm extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: sitzung, builder: (context, _) => _inhalt(context));
 
+  /// Links am PC: die Karte der Figur und die schon Vorgestellten; sonst bleibt der Ablauf des
+  /// Abends stehen (`null`).
+  Widget? _spalte(Widget? karte) {
+    final s = sitzung;
+    final vorher = [
+      for (final e in s.einstimmungSchritte.take(s.einstimmungNr))
+        if (e.figur case final f? when f != Besetzung.detektiv) f,
+    ];
+    if (karte == null && vorher.isEmpty) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ?karte,
+        if (karte != null && vorher.isNotEmpty) const SizedBox(height: MMass.s24),
+        if (vorher.isNotEmpty) _SchonVorgestellt(sitzung: s, figuren: vorher),
+      ],
+    );
+  }
+
   Widget _inhalt(BuildContext context) {
     final s = sitzung;
     final schritt = s.einstimmung;
@@ -40,11 +63,14 @@ class EinstimmungBildschirm extends StatelessWidget {
     final steuerbar = s.einstimmungSteuerbar;
     final wer = s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim();
     final figur = schritt.figur;
+    final breit = MRahmen.doppelseite(context);
+    final karte = figur == null ? null : VorstellungsKarte.fuer(s, figur, key: ValueKey('vorstellung-$figur'));
     return PartyFussHinweis(
       text: steuerbar ? null : _de.einstimmung_fuehrt(wer),
       child: PartyRahmen(
         marke: einstimmungZaehler(schritt),
         titel: s.ui(schritt.titel),
+        linkeSpalte: breit ? _spalte(karte) : null,
         aktionen: [
           if (!letzter)
             PartyKnopf(
@@ -61,19 +87,52 @@ class EinstimmungBildschirm extends StatelessWidget {
             onPressed: steuerbar ? s.einstimmungWeiter : null,
           ),
         ],
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (figur != null) ...[
-              VorstellungsKarte.fuer(s, figur, key: ValueKey('vorstellung-$figur')),
-              const SizedBox(height: MMass.s16),
-            ],
-            ErzaehlerFeld(sitzung: s, kennungen: [schritt.kennung]),
-          ],
-        ),
+        child: breit
+            ? EinstimmungsSeite(
+                daten: s.daten,
+                kennung: schritt.kennung,
+                beschriftung: s.ui(schritt.titel),
+                detektiv: s.einstellungen.detektiv,
+                textHoehe: !s.istVorleser ? 190 : (schritt.teil == EinstimmungTeil.vorgeschichte ? 370 : 290),
+                blatt: ErzaehlerFeld(sitzung: s, kennungen: [schritt.kennung], kopfUnten: true),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (karte != null) ...[karte, const SizedBox(height: MMass.s16)],
+                  ErzaehlerFeld(sitzung: s, kennungen: [schritt.kennung]),
+                ],
+              ),
       ),
     );
   }
+}
+
+/// Wer in der Vorstellungsrunde schon dran war, als kleine Fotoabzüge mit Namen (linke Spalte
+/// am PC). So wächst die Runde neben der Karte der Figur mit.
+class _SchonVorgestellt extends StatelessWidget {
+  const _SchonVorgestellt({required this.sitzung, required this.figuren});
+
+  final PartySitzung sitzung;
+  final List<String> figuren;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+        key: const ValueKey('schon-vorgestellt'),
+        spacing: MMass.s12,
+        runSpacing: MMass.s8,
+        children: [
+          for (final (i, f) in figuren.indexed)
+            MFotoabzug(
+              look: sitzung.figurAussehen(f),
+              groesse: 58,
+              // Ohne Anrede („Lady Constance“): Unter das kleine Bild passt nur ein Wort.
+              beschriftung: sitzung.figurName(f).split(' ').last,
+              neigung: i.isEven ? -0.03 : 0.035,
+              akzent: sitzung.figurFarbe(f),
+            ),
+        ],
+      );
 }
 
 /// Kapitelzähler eines Schritts: „Vorgeschichte · 3 von 7“.

@@ -41,6 +41,9 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
 
   final PartySitzung sitzung;
 
+  @override
+  String get detektivGeschlecht => sitzung.einstellungen.detektiv;
+
   /// Rückblende statt Ermittlung.
   final bool rueckblendeModus;
 

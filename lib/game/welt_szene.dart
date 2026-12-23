@@ -8,6 +8,7 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
 import '../session/game_session.dart';
+import 'detektiv_look.dart';
 import 'szenen_erweiterung.dart';
 
 /// Gemeinsame Grundlage der Szenen auf der Karte einer Partyakte (M1.5).
@@ -26,7 +27,6 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     final ort = kanon.graph.orte[d['ermittlungsOrt'] as String]!;
     detektivX = ort.x;
     detektivY = ort.y;
-    _aussehen = LookDef.fromJson(renderLook(d));
     _offeneTueren = {
       for (final t in kanon.graph.tueren.values)
         if (t.zustand == 'offen') ...[(t.von, t.nach), (t.nach, t.von)],
@@ -42,7 +42,11 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   /// oder in Akten ohne die Fähigkeit `klassen`: dann bleibt alles wie bisher.
   final SzenenKlasse? klasse;
 
-  late final LookDef _aussehen;
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend; `null` ohne Abend.
+  String? get detektivGeschlecht => null;
+
+  late final LookDef _aussehen =
+      detektivLook(daten.kanon.figur((daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!, detektivGeschlecht);
   late final Set<(String, String)> _offeneTueren;
   final _world = ValueNotifier<WorldSnapshot?>(null);
   final _case = ValueNotifier<CaseView?>(null);

@@ -104,13 +104,16 @@ class AnsichtsKartenQuelle implements KartenQuelle {
 /// Keine Steuerung: Wahl, Würfel und Funde laufen über die Karten der
 /// Gastseite. Die Klasse des Detektiv-Sitzes wirkt über [klasse] wie am Tisch.
 class GastKarteSession extends WeltSzene implements GefuehrteSzene {
-  GastKarteSession(PartyDaten daten, this._quelle, {required this.name, this.onAktionFertig, super.klasse}) : super(daten, _quelle) {
+  GastKarteSession(PartyDaten daten, this._quelle, {required this.name, this.detektivGeschlecht, this.onAktionFertig, super.klasse}) : super(daten, _quelle) {
     zeigeFall();
     zeigeWelt();
     _timer = Timer.periodic(const Duration(milliseconds: 100), (_) => zeigeWelt());
   }
 
   final AnsichtsKartenQuelle _quelle;
+
+  @override
+  final String? detektivGeschlecht;
 
   /// Name des Detektivs am Tisch (Namensschild).
   final String Function() name;

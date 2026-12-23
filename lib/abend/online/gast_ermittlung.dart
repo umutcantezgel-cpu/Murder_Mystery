@@ -154,6 +154,7 @@ class _GastErmittlungState extends State<GastErmittlung> {
         daten,
         quelle,
         name: () => c.nameVon(c.ichId),
+        detektivGeschlecht: c.detektivGeschlecht,
         // Die eigene Meldung kommt still: War der Gastgeber schneller, ist sie veraltet.
         onAktionFertig: (nr) => unawaited(widget.kontext.dienst.befehl({'typ': 'aktionFertig', 'aktion': nr})),
         klasse: f == null || !daten.hat('klassen')
