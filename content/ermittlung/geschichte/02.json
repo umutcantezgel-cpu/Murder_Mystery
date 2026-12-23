@@ -1591,8 +1591,14 @@
    "text": [
     "Oben liegt das Schildchen vom schwarzen Umschlag, darunter deine Abschrift von Marlies’ Maschine. Welche zwei Aussagen sind durch den Vergleich bewiesen?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Name auf dem Schild lautet: Can, Nachteule. Mit großem N.",
+    "Ein gemeinsamer Fehler heißt: dieselbe Reihe. Ein eigener Fehler heißt: dieses eine Stück.",
+    "Das e verbindet beide. Das N trennt sie."
+   ],
+   "geloest": [
+    "Bei Marlies fehlt dem N die linke obere Ecke. Auf dem Umschlag ist sie da. Es sind Schwestern. Keine Zwillinge."
+   ],
    "gibt": [
     "f_schwester"
    ],
@@ -1615,8 +1621,14 @@
    "text": [
     "Kein Name steht darauf. Aber jeder Mensch hinterlässt auf seinem Papier mehr als Buchstaben. Wer hat was bekommen oder geschrieben?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer in diesem Haus schreibt mit dem Lineal? Am Montag hing ein Zettel davon im Treppenhaus.",
+    "Klavier spielt man mit beiden Händen. Und Rezepte schreibt eine Ärztin.",
+    "Lineal Kubin, Himmelblau Marlies, Noten Sommerfeld, Rezeptblock Yilmaz."
+   ],
+   "geloest": [
+    "Auf der himmelblauen Hälfte steht hinten: „Aus unserem Treppenhaus.“ Jemand hier wartet auf den Anfang. Oder jemand hat nur den Anfang und wartet auf gar nichts mehr."
+   ],
    "gibt": [
     "f_petersen_zwei"
    ],

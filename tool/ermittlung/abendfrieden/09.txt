@@ -1,0 +1,801 @@
+// Mord im Abendfrieden, Kapitel 9: einen Tag später. Zwei Cent, ein schwarzes Gesicht und ein Stuhl, der noch frei ist.
+@kapitel akte=gefaengnis_heute minuten=65 start=am_tor zeit=tag ende=ereignis:e_schwer braucht=af_kopie,af_auf_nachfrage,af_weg_blatt,blatt_abendfrieden_halb,af_schnitt,af_komma nimmt=af_hoererin,af_hilde_bote,af_alle_geschwiegen,af_dame_kasten,af_pausenzeichen,af_neunundsiebzig,a4_lieferung,a4_tannenhoehe,af_heft
+# Beleg vierhundertzwölf
+= Receipt Four Hundred and Twelve
+* Auskunft nur auf Nachfrage. Heute fragst du nach.
+= Information on request only. Today you are requesting it.
+
+@vorspann
+Fünf vor zwei. Das Gefängnis ist alt, und du warst noch nie hier. Trotzdem weißt du, wo die Pforte ist und wohin der Flur führt.
+= Five to two. The prison is old, and you have never been here before. And yet you know where the gatehouse is and where the corridor leads.
+Vor über hundert Jahren stand Vale vor so einer Mauer, mit einem ganzen Brief in der Tasche. Drinnen saß einer mit einer Schere.
+= More than a hundred years ago Vale stood in front of a wall like this with a whole letter in one pocket. Inside sat a man with a pair of scissors.
+In deiner Tasche liegen ein brauner Umschlag, ein halber Zettel und eine sehr kleine Münze. Du hast sie heute früh in der Teeküche gesucht, vierzig Minuten lang.
+= In your pocket there are a brown envelope, half a note and a very small coin. You spent forty minutes looking for it in the kitchenette this morning.
+Im Hof steht ein einziger Busch. Jemand hat ihm einen rosa Mantel gestrickt.
+= There is one single bush in the yard. Somebody has knitted it a pink coat.
+
+@abspann
+Um Mitternacht sitzt du neben Marlies vor dem grünen Auge. Der schwarze Umschlag liegt zwischen euch auf dem Tisch. Keiner von euch macht ihn auf.
+= At midnight you are sitting next to Marlies in front of the green eye. The black envelope is on the table between you. Neither of you opens it.
+„Wissen Sie, was drinsteht?“, fragt sie. „Ja“, sagst du. „Dass noch ein Stuhl frei ist.“
+= “Do you know what it says?” she asks. “Yes,” you say. “That there is a chair free.”
+Dann knackt es im Lautsprecher, und eine sehr freundliche Stimme sagt Guten Abend zu Parzelle dreizehn.
+= Then the loudspeaker crackles, and a very friendly voice says good evening to plot thirteen.
+
+@personen adeyemi=hinter_dem_pult bruno=an_den_bottichen jutta=besuch_innen swantje=- walter=-
+
+// ------------------------------------------------------------- Fakten
+@fakt f9_aushang schrift
+# Aushang an der Pforte
+= Notice in the gatehouse
+Er ist lang. Aber unter jeder Regel steht in anderer Schrift, warum es sie gibt.
+= It is long. But below every rule, in a different hand, it says why it exists.
+- „Kein Geld über das Pult. Ausgenommen: Einzahlungen in die Küchenkasse.“
+= “No money across the desk. Except: payments into the kitchen fund.”
+- „Briefe bleiben zu. Aufmachen darf sie, wer darauf steht.“
+= “Letters stay closed. They may be opened by the person named on them.”
+- „Suppe muss vorher probiert werden. Von mir. G. Adeyemi.“
+= “Soup must be tasted first. By me. G. Adeyemi.”
+@fakt af_paket ding bleibt
+# Die Papiere des Kontors
+= The Counting House papers
+Im November hast du Jutta alles geschickt, was nach Rechnung aussah: Lieferscheine, Frachtzettel, Quittungen von Blattgold. Mit Rückporto. Sie hat jedes Blatt gelocht und keines geknickt.
+= In November you sent Jutta everything that looked like a bill: delivery notes, freight notes, Goldleaf receipts. With return postage. She has punched holes in every sheet and creased none of them.
+@fakt af_haus_am_hang schrift bleibt
+# Zwei Cent, von Hand nachgetragen
+= Two cents, added by hand
+Auf jeder Frachtrechnung fehlen zwei Cent. Und jedes Mal hat sie jemand nachgezahlt, mit einer Briefmarke, damit die Summe stimmt. Daneben steht in feiner alter Schrift, wer.
+= Every freight bill is two cents short. And every time somebody has made up the difference with a postage stamp so that the sum comes out right. Next to it, in fine old handwriting, it says who.
+- „Rest beglichen. H. S., Haus am Hang, Station drei.“
+= “Balance paid. H. S., Hillside House, Ward Three.”
+@fakt f9_letzte schrift
+# Die letzte Rechnung
+= The last bill
+Ausgestellt auf das Ausschnittbüro, Fernsehhaus Tannenhöhe. Alles im Voraus bezahlt, bis zum letzten Tag des Jahres.
+= Made out to the Cuttings Bureau, Television House, Fir Hill. Everything paid in advance, up to the last day of the year.
+- „Acht Umschläge, schwarz, mit Namen.“
+= “Eight envelopes, black, with names.”
+- „Neun Stühle, gepolstert.“
+= “Nine chairs, upholstered.”
+- „Ein Mikrofon, neue Schnur.“
+= “One microphone, new cable.”
+- „Konto wird zum ersten Januar aufgelöst.“
+= “Account to be closed on the first of January.”
++pruefung zeilen=2 gibt=af_neunter_stuhl
+# Welche Zahl passt nicht zu den anderen?
+= Which number doesn’t match the others?
+Acht Umschläge und neun Stühle. Für wen ist der neunte? Jutta hat ein kleines Fragezeichen danebengesetzt. Mit Lineal.
+= Eight envelopes and nine chairs. Who is the ninth one for? Jutta has put a small question mark next to it. With a ruler.
+@fakt af_neunter_stuhl gedanke bleibt
+# Der neunte Stuhl
+= The ninth chair
+Marcy Ellison lädt acht Gäste auf die Tannenhöhe. Bestellt hat sie neun Stühle. Und am ersten Januar ist das Konto des Kontors leer.
+= Marcy Ellison is inviting eight guests to Fir Hill. She has ordered nine chairs. And on the first of January the Counting House’s account will be empty.
+@fakt riss_abendfrieden ding bleibt
+# Halm in schwarzem Papier
+= Halm in black paper
+So gerade wie eine Bohnenstange, mit dem Zollstock in der Brusttasche. Am Kinn macht der Schnitt einen winzigen Hopser. Jutta hat ihn gelocht und abgeheftet.
+= As straight as a beanpole, with the folding rule in his breast pocket. At the chin the cut gives a tiny hop. Jutta punched holes in it and filed it.
+- … and said nothing.
+= … and said nothing.
+@fakt af_unterschriften schrift bleibt
+# Fünf Unterschriften
+= Five signatures
+Unter den letzten Worten stehen Namen, jeder in einer anderen Tinte. Der letzte ist schwarz und sehr gerade.
+= Below the last words there are names, each in a different ink. The last one is black and very straight.
+- A. Crane
+= A. Crane
+- T. Wren
+= T. Wren
+- Greta Falk
+= Greta Falk
+- Hedda Seidel
+= Hedda Seidel
+- M. Ellison
+= M. Ellison
+@fakt af_zeile_frei ding bleibt
+# Die sechste Zeile
+= The sixth line
+Unter „M. Ellison“ hat jemand noch einen Strich gezogen. Er ist frisch. Darauf steht kein Name.
+= Below “M. Ellison” somebody has drawn one more line. It is fresh. There is no name on it.
+@fakt af_urkunde schrift bleibt
+# Die ganze Urkunde
+= The whole charter
+Neun Stücke aus über hundert Jahren, und zum ersten Mal liegen sie nebeneinander.
+= Nine pieces from more than a hundred years, and for the first time they are lying side by side.
+- „Wir lügen nie. Wir schneiden nur.“
+= “We never lie. We only cut.”
+- „Was wir weglassen, ist allein die Schuld derer, die nicht fragen.“
+= “What we leave out is no one’s fault but theirs who fail to ask.”
+- „Jede Leitung wählt die nächste unter denen, die es sahen und schwiegen.“
+= “Each Keeper chooses the next from those who saw and said nothing.”
+@fakt af_gemeint gedanke bleibt
+# Die Zeile ist für mich
+= The line is for me
+Ich habe im August eine gerade Kante gesehen und nichts gesagt. Marcy Ellison sucht keinen Gast. Sie sucht eine Nachfolge.
+= In August I saw a straight edge and said nothing. Marcy Ellison isn’t looking for a guest. She is looking for a successor.
+@fakt blatt_abendfrieden_ganz schrift bleibt
+# Halms ganzer Zettel
+= Halm’s whole note
+Drei Wochen vor dem Fest geschrieben, auf die Rückseite eines alten Wahlzettels.
+= Written three weeks before the party, on the back of an old ballot paper.
+- „Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser.“
+= “Jutta: no, not treasurer again. Jutta: chair. She can do it better.”
+- „Zwölfmal versprochen, zwölfmal gekniffen. Ich wusste nicht, wohin ich dann gehen soll.“
+= “Promised twelve times, backed out twelve times. I didn’t know where I would go then.”
+- „Nach der Wahl frage ich sie, ob neben ihr noch ein Stuhl frei ist.“
+= “After the election I shall ask her whether there is a chair free next to her.”
+@fakt af_frage_plan gedanke bleibt
+# Eine sehr harmlose Frage
+= A very harmless question
+Swantje ruft heute um Mitternacht beim Nachtradio an und fragt, ob Jutta das Rätsel gelöst hat. Wer darauf antwortet, war dabei.
+= Tonight at midnight Swantje is going to ring Night Radio and ask whether Jutta solved the puzzle. Anyone who answers that was in on it.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_pforte fertig=m_durch
+# Bring alles durch die Pforte. Auch die zwei Cent.
+= Get everything through the gatehouse. Including the two cents.
+? Frau Adeyemi sitzt am Pult. Sie erklärt dir jede Regel, wenn du fragst.
+= Ms. Adeyemi is at the desk. She will explain every rule if you ask.
+? Lies den Aushang am Pult. Für jedes Ding gibt es einen erlaubten Weg.
+= Read the notice at the desk. There is a permitted way for everything.
+@ziel z_cent9 wenn=m_durch fertig=af_haus_am_hang,af_neunter_stuhl
+# Zahl die zwei Cent in die Küchenkasse ein. Und sieh nach, was nicht stimmt.
+= Pay the two cents into the kitchen fund. And find out what doesn’t add up.
+? Die Küche liegt hinten am Flur. Das Küchenbuch liegt auf dem Pult.
+= The kitchen is at the far end of the corridor. The ledger is on the desk.
+? Neben dem Küchenbuch steht ein Ordner: „Kontor“. Rechne die Fracht nach.
+= Next to the ledger is a file: “Counting House”. Check the sums on the freight bill.
+? Zur letzten Rechnung stellt dir dein Notizbuch eine Frage.
+= Your notebook has a question for you about the last bill.
+@ziel z_beleg9 wenn=m_durch fertig=riss_abendfrieden,af_unterschriften
+# Frag Jutta nach Beleg vierhundertzwölf.
+= Ask Jutta for receipt four hundred and twelve.
+? Sie sitzt im Besuchszimmer und wartet darauf, dass du fragst.
+= She is in the visiting room, waiting for you to ask.
+? Danach liegt er auf dem Tisch. Dreh ihn um.
+= After that it will be on the table. Turn it over.
+@ziel z_urkunde wenn=af_unterschriften fertig=af_gemeint
+# Das letzte Stück der Urkunde ist da. Leg alle nebeneinander.
+= The last piece of the charter is here. Lay them all side by side.
+? Der Tisch im Besuchszimmer ist lang genug.
+= The table in the visiting room is long enough.
+? Lies den letzten Satz. Dann sieh dir im Notizbuch die leere Zeile dazu an.
+= Read the last sentence. Then look at the empty line next to it in your notebook.
+@ziel z_ganz wenn=af_gemeint fertig=blatt_abendfrieden_ganz
+# Gib Jutta den braunen Umschlag.
+= Give Jutta the brown envelope.
+? Er gehört ihr seit August.
+= It has been hers since August.
+? Der halbe Zettel und die Kopie gehören nebeneinander, auf den langen Tisch.
+= The half note and the copy belong side by side, on the long table.
+@ziel z_frage wenn=ereignis:e_stuhl9 fertig=af_frage_plan
+# Marcy sendet heute Nacht. Was fragt man jemanden, der nie lügt?
+= Marcy is on air tonight. What do you ask somebody who never lies?
+? Sprich mit Jutta. Sie kennt sich mit Leuten aus, die nur die Hälfte sagen.
+= Talk to Jutta. She knows about people who only say half of it.
+? Auf dem langen Tisch liegt ein Zettel mit vier Fragen.
+= There is a list of four questions on the long table.
+@ziel z_nachtrag wenn=af_frage_plan,af_neunter_stuhl fertig=bericht
+# Dein Bericht vom August hat noch eine freie Zeile.
+= There is still one empty line in your August report.
+? Alles, was du brauchst, steht in deinem Notizbuch.
+= Everything you need is in your notebook.
+
+// ------------------------------------------------------------- Stellen
+@stelle pult9 ort=pult gibt=f9_aushang
+# Der Aushang am Pult
+= The notice at the desk
+„Warum steht da überall, warum?“, fragst du. „Weil ich zwölf Jahre lang gefragt wurde“, sagt Frau Adeyemi. „Jetzt steht es da, und ich habe Zeit für Kreuzworträtsel.“
+= “Why does it say why everywhere?” you ask. “Because people asked me for twelve years,” says Ms. Adeyemi. “Now it’s written down, and I’ve got time for crosswords.”
++griff tasche9 wenn=thema:adeyemi_regeln9 raetsel=r_tasche gibt=m_durch
+# Die Taschen ausleeren
+= Empty your pockets
+Sie stempelt jedes Ding einzeln, sogar die Suppe. „Zwei Cent, durchlaufend, zugunsten der Küche.“ Du bekommst eine Quittung. Sie ist größer als die Münze.
+= She stamps every item separately, even the soup. “Two cents, in transit, in favour of the kitchen.” You are given a receipt. It is bigger than the coin.
+
+@stelle buch9 ort=kuechenpult wenn=m_durch
+# Das Küchenbuch
+= The kitchen ledger
+Juttas Schrift, Zeile für Zeile. „Kartoffeln, vierhundertzwölf Stück. Zufall.“ Die Kasse stimmt seit Ende November auf den Cent.
+= Jutta’s handwriting, line after line. “Potatoes, four hundred and twelve. Coincidence.” The fund has added up to the last cent since the end of November.
++griff einzahlen9 gibt=m_eingezahlt
+# Zwei Cent einzahlen
+= Pay in two cents
+Die Münze fällt in die Büchse. Es klingt sehr klein. Bruno nimmt trotzdem die Mütze ab.
+= The coin drops into the tin. It makes a very small sound. Bruno takes his cap off all the same.
++griff ordner9 raetsel=r_fracht gibt=af_paket,af_haus_am_hang
+# Den Ordner „Kontor“ aufschlagen
+= Open the file marked “Counting House”
+„H. S.“, liest du. Du kennst diese Buchstaben von einem Tonband. Du hast auch schon ein Besucherschild vom Haus am Hang gesehen. Es lag auf Marlies’ Schreibtisch.
+= “H. S.,” you read. You know those letters from a tape. You have seen a visitor’s badge from Hillside House as well. It was on Marlies’ desk.
++griff letzte9 wenn=af_haus_am_hang gibt=f9_letzte
+# Die letzte Rechnung herausnehmen
+= Take out the last bill
+Jutta hat sie ganz nach hinten geheftet und einen Reiter darangeklebt. Er ist rot. Rot nimmt sie sonst nie.
+= Jutta has filed it right at the back and stuck a tab on it. The tab is red. She never uses red.
+
+@stelle tisch9 ort=besuchstisch_a wenn=thema:jutta_beleg9
+# Der Beleg in der Hülle
+= The receipt in its sleeve
+Er steckt in einer Klarsichthülle, oben links gelocht. Daneben hat sie den Preis eingetragen: „Kosten: unbekannt.“
+= It is in a clear plastic sleeve, with holes punched on the left. Next to it she has entered the price: “Cost: unknown.”
++griff beleg9 raetsel=r_beleg gibt=riss_abendfrieden,af_unterschriften,af_zeile_frei
+# Den Beleg untersuchen
+= Examine the receipt
+Da steht er, ausgeschrieben, mit Punkt. Du hast den Namen hundertmal gehört. Gelesen hast du ihn noch nie.
+= There it is, written out, with a full stop. You have heard that name a hundred times. You have never read it.
++griff urkunde9 wenn=af_unterschriften raetsel=r_urkunde gibt=af_urkunde
+# Alle neun Stücke auslegen
+= Lay out all nine pieces
+Du liest es laut vor, bis zum letzten Wort. Frau Adeyemi hat aufgehört zu rätseln. Im Flur ist es ganz still.
+= You read it out loud, right to the last word. Ms. Adeyemi has stopped doing her crossword. It is perfectly quiet in the corridor.
++griff ganz9 wenn=thema:jutta_geben9 raetsel=r_ganz gibt=blatt_abendfrieden_ganz
+# Die beiden Hälften zusammenlegen
+= Put the two halves together
+Jutta hat nicht geatmet, während du gelegt hast. Jetzt atmet sie.
+= Jutta hasn’t been breathing while you were doing it. Now she breathes.
++griff fragen9 wenn=thema:jutta_marcy9 raetsel=r_frage gibt=af_frage_plan
+# Vier Fragen auf einem Zettel
+= Four questions on a list
+Jutta setzt einen Haken dahinter. „Das ist gemein“, sagt sie anerkennend. „Das könnte von mir sein.“
+= Jutta puts a tick next to it. “That’s mean,” she says appreciatively. “That could have been one of mine.”
+
+@stelle zimmer9 ort=tisch_elf wenn=m_durch
+# Juttas Tisch
+= Jutta’s table
+Die Tür steht offen. Zwölf Ordner, alle leer bis auf einen. Darin sind vier Ansichtskarten vom Verein, jede mit Eingangsstempel.
+= The door is open. Twelve files, all empty except one. It contains four postcards from the club, each stamped with the date it arrived.
++griff stuhl9
+# Der zweite Stuhl
+= The second chair
+Auf der Lehne liegt ein gefaltetes Handtuch. Unter dem Sitz steht mit Bleistift: „Frei. Seit September. J. P.“
+= There is a folded towel over the back. Under the seat is written in pencil: “Free. Since September. J. P.”
+
+@stelle krimis9 ort=krimiregal wenn=m_durch
+# Die Krimis
+= The crime novels
+In einem steckt ein Lesezeichen aus Papier, auf Seite vierhundertzwölf. „Der Autor hat sich verrechnet“, steht darauf. „Der Gärtner kann es nicht gewesen sein. Er hatte nur zehn Minuten.“ In einem anderen Band steckt als Lesezeichen ein Teelöffel. Er ist sehr sauber abgeleckt.
+= One of them has a paper bookmark at page four hundred and twelve. “The author has miscounted,” it says. “It can’t have been the gardener. He only had ten minutes.” In another volume the bookmark is a teaspoon. It has been licked very clean.
+
+@stelle pudding9 ort=kuehlschrank wenn=m_durch
+# Wer hat den Pudding gegessen?
+= Who ate the pudding?
+An der Kühlschranktür klebt eine Tabelle mit Uhrzeiten und Alibis. Es fehlt ein Vanillepudding. Es fehlt außerdem ein Löffel. „Ich habe einen Verdacht“, steht darunter. „Aber ich halte mich zurzeit zurück. J. P.“
+= There is a table with times and alibis on the fridge door. One vanilla pudding is missing. One spoon is missing as well. “I have a suspicion,” it says below. “But I am holding back at the moment. J. P.”
++griff alibis9 raetsel=r_pudding gibt=m_pudding
+# Die Tabelle ausfüllen
+= Fill in the table
+Du trägst die letzte Zeile ein. Bruno sieht dir über die Schulter. „Der Novak“, sagt er. „Der liest doch nur.“
+= You fill in the last line. Bruno looks over your shoulder. “Novak,” he says. “But all he ever does is read.”
+
+@stelle hof9 ort=hofbusch wenn=m_durch
+# Der Busch im rosa Mantel
+= The bush in the pink coat
+Am untersten Knopf hängt ein Schildchen: „Für Jutta. Sie frieren leicht. G. D.“ Gisela hat sechs Stunden für die Ärmel gebraucht. Ein Busch hat keine Arme.
+= There is a little tag on the bottom button: “For Jutta. They feel the cold. G. D.” It took Gisela six hours to do the sleeves. A bush doesn’t have arms.
+
+@ding suppenkessel
+Es ist Linsensuppe. An der Wand hängt ein Rezept in gelber Schrift: „Mit Liebe von Hannes. Kurkuma: mehr. Nein, noch mehr.“
+= It is lentil soup. On the wall there is a recipe in yellow writing: “With love from Hannes. Turmeric: more. No, more than that.”
+@ding werkbank
+Ein Vogelhaus in Form eines Gewächshauses. Auf dem Dach steht ein Zwerg, so groß wie ein Daumen.
+= A birdhouse in the shape of a greenhouse. On the roof stands a gnome the size of a thumb.
+@ding schliessfaecher
+Fach dreizehn steht offen. „Das hebe ich Ihnen auf“, sagt Frau Adeyemi. „Das will sonst keiner.“
+= Locker thirteen is open. “I’ll keep it for you,” says Ms. Adeyemi. “Nobody else wants it.”
+@ding pfortenuhr
+Sie geht genau. Darunter klebt ein Zettel in vertrauter Schrift: „Geprüft. J. P.“
+= It is exactly right. There is a note underneath in familiar handwriting: “Checked. J. P.”
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_tasche art=zuordnen
+# Fünf Dinge auf einem Pult
+= Five things on a desk
+Frau Adeyemi sieht sich jedes Ding an. Was kommt wohin?
+= Ms. Adeyemi looks at everything. What goes where?
++links
+Das Handy
+= The phone
+Die Lupe
+= The magnifying glass
+Der zugeklebte Umschlag
+= The sealed envelope
+Zwei Cent
+= Two cents
+Eine Schüssel Suppe von Hannes
+= A bowl of soup from Hannes
++rechts
+Ins Schließfach, denn es klingelt immer im falschen Moment
+= Into the locker, because it always rings at the wrong moment
+Darf mit, sie gilt als Brille
+= May come in, it counts as glasses
+Darf mit, aber nur Jutta macht ihn auf
+= May come in, but only Jutta opens it
+In die Küchenkasse, gegen Quittung
+= Into the kitchen fund, against a receipt
+Bleibt am Pult und wird gründlich probiert
+= Stays at the desk and is tasted thoroughly
+? Lies den Aushang. Für das Geld gibt es genau eine Ausnahme.
+= Read the notice. There is exactly one exception for money.
+? Handy ins Fach, Suppe bleibt hier. Der Rest darf mit.
+= Phone in the locker, soup stays here. The rest may come in.
+! „Sehr ordentlich“, sagt Frau Adeyemi. „Sie sind bestimmt mit Frau Pfennig befreundet.“ Du überlegst kurz. „Ja“, sagst du.
+= “Very tidy,” says Ms. Adeyemi. “You must be a friend of Ms. Pfennig’s.” You think for a moment. “Yes,” you say.
+
+@raetsel r_fracht art=auswahl
+# Vier Rechnungen von Blattgold
+= Four bills from Goldleaf
+Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Bei welcher Rechnung?
+= Jutta has written next to them: “Two cents are missing here. Not my doing.” On which bill?
+$ loesung: [3]
++optionen
+Miete für den Wagen, vier Wochen zu je neunzig Euro. Bezahlt: dreihundertsechzig Euro.
+= Van hire, four weeks at ninety euros each. Paid: three hundred and sixty euros.
+Schwarze Umschläge, hundert Stück zu je zwanzig Cent. Bezahlt: zwanzig Euro.
+= Black envelopes, one hundred at twenty cents each. Paid: twenty euros.
+Fracht, elf Kisten zu je zwölf Euro und zwei Cent. Bezahlt: hundertzweiunddreißig Euro und zwanzig Cent.
+= Freight, eleven crates at twelve euros and two cents each. Paid: one hundred and thirty-two euros and twenty cents.
+Lilien, zwölf Stück zu je drei Euro. Bezahlt: sechsunddreißig Euro.
+= Lilies, twelve at three euros each. Paid: thirty-six euros.
+? Rechne jede nach. Drei gehen glatt auf.
+= Check every sum. Three of them work out exactly.
+? Elfmal zwölf Euro sind hundertzweiunddreißig. Und elfmal zwei Cent?
+= Eleven times twelve euros is a hundred and thirty-two. And eleven times two cents?
+! Zweiundzwanzig, nicht zwanzig. Und unter der Summe klebt eine Briefmarke. Jemand konnte die zwei Cent auch nicht stehen lassen.
+= Twenty-two, not twenty. And there is a stamp stuck below the total. Somebody else couldn’t leave those two cents alone either.
+
+@raetsel r_pudding art=gitter
+# Vier Alibis und ein Löffel
+= Four alibis and one spoon
+Der Pudding verschwand um zehn Uhr abends. Wer hat was getan?
+= The pudding disappeared at ten in the evening. Who was doing what?
+Jutta hat notiert: Bruno hatte bis zu den Ellbogen Mandelteig. Kalle baut Vogelhäuser und friert nie. Frau Adeyemi hatte die Taschenlampe. Herr Novak verwaltet die Bücherstube.
+= Jutta has noted: Bruno was up to his elbows in almond dough. Kalle builds birdhouses and never feels the cold. Ms. Adeyemi had the torch. Mr. Novak looks after the book room.
++links
+Bruno
+= Bruno
+Frau Adeyemi
+= Ms. Adeyemi
+Kalle
+= Kalle
+Herr Novak
+= Mr. Novak
++rechts
+Hat geknetet, und am Kühlschrank klebt kein Krümel
+= Was kneading, and there isn’t a crumb on the fridge
+Hat den Rundgang gemacht und jede Tür zweimal geprüft
+= Was doing the rounds and checked every door twice
+Hat draußen im Hof ein Dach gestrichen
+= Was out in the yard painting a roof
+Hat etwas gebraucht, um eine Seite wiederzufinden
+= Needed something to find a page again
+? Ein Löffel fehlt. In der Bücherstube steckt etwas in einem Krimi.
+= A spoon is missing. In the book room there is something stuck in a crime novel.
+? Wer Teig an den Händen hat, hinterlässt Krümel. Am Kühlschrank ist keiner.
+= Anyone with dough on their hands leaves crumbs. There are none on the fridge.
+! Der Täter ist gefunden. Nur eines steht nicht in der Tabelle: warum. Vielleicht weiß Frau Adeyemi mehr.
+= The culprit has been found. There is just one thing the table doesn’t say: why. Perhaps Ms. Adeyemi knows more.
+
+@raetsel r_beleg art=handgriff
+# Ein Mann aus schwarzem Papier
+= A man made of black paper
+Sieh ihn dir von beiden Seiten an.
+= Look at him from both sides.
+$ handgriff: "nahaufnahme"
+$ grund: "schreibtisch"
+$ streu: ["faden"]
+$ menge: 3
++ding was=foto x=34 y=42 gross=1.7 farbe=17171a
++fund kinn was=nadel x=36 y=56 gross=0.7 sicht=lupe
+# Ein Hopser am Kinn
+= A hop at the chin
+Dieselbe Scharte wie auf der Kante. Der Zettel und das Gesicht kamen von derselben Schere.
+= The same nick as on the edge. The note and the face came from the same scissors.
++fund rueck was=papyrus x=66 y=36 gross=1.2 sicht=offen
+# Das letzte Stück
+= The last piece
+Auf der Rückseite klebt ein Streifen vom alten Bogen. „… and said nothing.“ Und schwiegen. Dahinter steht zum ersten Mal ein Punkt.
+= Glued to the back is a strip of the old sheet. “… and said nothing.” For the first time there is a full stop at the end.
++fund namen was=fuellfeder x=68 y=62 gross=1.0 sicht=lupe
+# Fünf Namen
+= Five names
+Winzig, untereinander, in fünf Tinten. Crane. Wren. Falk. Seidel. Und ganz unten, schwarz und gerade: M. Ellison.
+= Tiny, one below the other, in five inks. Crane. Wren. Falk. Seidel. And right at the bottom, black and straight: M. Ellison.
++fund strich was=faden x=62 y=80 gross=0.8 farbe=15151a sicht=lampe
+# Ein leerer Strich
+= An empty line
+Unter dem letzten Namen ist noch eine Zeile gezogen. Sie glänzt im flachen Licht. Die Tinte ist jünger als alles andere hier.
+= One more line has been drawn below the last name. It shines in the low light. The ink is younger than everything else here.
++ende
+„Das hat mich fünf Monate lang gestört“, sagt Jutta. „Eine leere Zeile. So etwas unterschreibt man doch nicht.“
+= “That bothered me for five months,” says Jutta. “An empty line. You don’t sign a thing like that.”
+
+@raetsel r_urkunde art=reihe
+# Neun Stücke, ein Satz
+= Nine pieces, one text
+Acht Rückseiten hast du abgeschrieben, die neunte liegt vor dir. Bring sie in die richtige Reihenfolge.
+= You have copied out eight backs, the ninth is lying in front of you. Get them into the right order.
++teile
+Brandts Bild: „Wir …“
+= Brandt’s picture: “We …”
+Schlosskeller: „… lügen nie. Wir …“
+= Castle cellar: “… never lie. We …”
+Gewölbe: „… schneiden nur. Was …“
+= Vault: “… only cut. What …”
+Ravensmoor: „… wir weglassen, ist …“
+= Ravensmoor: “… we leave out is no …”
+Das rote Siegel: „… allein die Schuld derer …“
+= The Red Seal: “… one’s fault but theirs …”
+Nachtexpress: „… die nicht fragen. Jede …“
+= Night Express: “… who fail to ask. Each …”
+Sendeschluss: „… Leitung wählt die nächste …“
+= Sign-Off: “… Keeper chooses the next …”
+Blue Palm: „… unter denen, die es sahen …“
+= Blue Palm: “… from those who saw …”
+Abendfrieden: „… und schwiegen.“
+= Evenrest Gardens: “… and said nothing.”
+? Es sind drei Sätze. Der erste beginnt mit einem Wort auf Brandts eigenem Bild.
+= There are three sentences. The first begins with a word on Brandt’s own picture.
+? Wir lügen nie. Wir schneiden nur. Was wir weglassen, ist …
+= We never lie. We only cut. What we leave out is …
+? Der letzte Satz: Jede Leitung wählt die nächste, und zwar unter denen, die es sahen.
+= The last sentence: each Keeper chooses the next, and does so from those who saw.
+! Jutta liest mit dem Finger mit. Beim letzten Punkt klopft sie zweimal auf den Tisch. „Aufgegangen“, sagt sie. „Leider.“
+= Jutta follows with her finger. At the last full stop she knocks twice on the table. “It comes out right,” she says. “Unfortunately.”
+
+@raetsel r_ganz art=handgriff
+# Halms ganzer Zettel
+= Halm’s whole note
+Jutta löst den Tesafilm ab. Leg die Stücke zusammen, damit sie alles auf einmal lesen kann.
+= Jutta peels off the sticky tape. Put the pieces together so that she can read all of it at once.
+$ handgriff: "brief"
+$ teile: 12
+$ rand: "geschnitten"
+$ tinte: "2a3b2e"
++text
+Wahlzettel neu drucken.
+= Reprint ballots.
+Jutta: nein,
+= Jutta: no,
+nicht wieder Kasse.
+= not treasurer again.
+Jutta: Vorsitz. Sie kann es besser.
+= Jutta: chair. She can do it better.
+Zwölfmal versprochen, zwölfmal gekniffen.
+= Promised twelve times, backed out twelve times.
+Ich wusste nicht, wohin ich dann gehen soll.
+= I didn’t know where I would go then.
+Nach der Wahl frage ich sie,
+= After the election I shall ask her
+ob neben ihr noch ein Stuhl frei ist.
+= whether there is a chair free next to her.
++stelle stuhl
+# Was niemand vorgelesen hat
+= What nobody read out
+Swantje hat diese Zeile zugeklebt, weil sie zu persönlich war. Marcy hat sie abgeschnitten. Und Halm hat sie nur aufgeschrieben, statt zu fragen.
+= Swantje taped this line over because it was too personal. Marcy cut it off. And Halm only wrote it down instead of asking.
+- ob neben ihr noch ein Stuhl frei ist.
+= whether there is a chair free next to her.
++frage
+Welche Zeile wollte er am liebsten selbst sagen?
+= Which line did he most want to say himself?
++ende
+Jutta liest. Dann liest sie noch einmal, und diesmal liest sie bis ganz unten.
+= Jutta reads. Then she reads again, and this time she reads all the way to the bottom.
+
+@raetsel r_frage art=auswahl
+# Was fragt man jemanden, der nie lügt?
+= What do you ask somebody who never lies?
+Marcy schneidet alles heraus, was ihr gefährlich wird. Welche Frage lässt sie trotzdem durch?
+= Marcy cuts out anything that could be dangerous to her. Which question will she let through all the same?
+$ loesung: [2]
++optionen
+„Arbeiten Sie für das Kontor?“
+= “Do you work for the Counting House?”
+„Hat Jutta das Rätsel eigentlich gelöst?“
+= “Did Jutta ever solve the puzzle?”
+„Warum haben Sie Halms Zettel zerschnitten?“
+= “Why did you cut up Halm’s note?”
+„Wo sind Sie an Silvester?“
+= “Where will you be on New Year’s Eve?”
+? Die Frage muss freundlich klingen. So freundlich, dass niemand zur Schere greift.
+= The question has to sound friendly. So friendly that nobody reaches for the scissors.
+? Wer Ja oder Nein sagt, muss das Rätsel kennen. Und das Rätsel kannte nur, wer es bestellt hat.
+= Anyone who says yes or no has to know the puzzle. And the only person who knew the puzzle is the one who ordered it.
+! Eine Frage wie ein Stück Kuchen. Man nimmt sie, bevor man nachdenkt. Und dann steht man mit Krümeln da.
+= A question like a piece of cake. You take it before you think. And then you’re standing there with crumbs on you.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech adeyemi
+adeyemi: Guten Tag. Nummer dreizehn hat Besuchszeit, sagt mein Plan. Ist das eine Uhrzeit oder sind Sie das?
+= Good afternoon. My schedule says thirteen has visiting time. Is that a time or is that you?
++thema regeln9
+# Darf ich zwei Cent mit hineinnehmen?
+= Can I take two cents in with me?
+adeyemi: Geld geht nicht über mein Pult. Außer … Lesen Sie ruhig, was da hängt. Ich habe es so geschrieben, dass man es zu Ende lesen kann.
+= Money doesn’t cross my desk. Except … Do read what’s on the notice. I wrote it so that people can get to the end.
++thema briefe9
+# Schneiden Sie hier Briefe auf?
+= Do you cut letters open here?
+adeyemi: Aufschneiden? Nein. Ich habe einmal einen Brief gelesen, in dem ein Loch war. Da hatte jemand vor mir „zur Sicherheit“ etwas herausgeschnitten. Die Frau hat drei Jahre lang gedacht, ihr Sohn schreibt nicht, dass er sie vermisst.
+= Cut them open? No. I once read a letter with a hole in it. Somebody before me had cut something out “for safety”. For three years the woman thought her son hadn’t written that he missed her.
+adeyemi: Seitdem gibt es hier keine Schere mehr am Pult. Nur Stempel.
+= Since then there haven’t been any scissors at this desk. Only stamps.
++thema jutta9 wenn=m_durch
+# Wie geht es Jutta?
+= How is Jutta?
+adeyemi: Sie hat unser Inventar neu gemacht. Wir besitzen jetzt elf Löffel mehr als vorher. Und sonntags lässt sie im Speisesaal immer einen Stuhl neben sich frei. Ich habe nicht gefragt, für wen.
+= She’s redone our inventory. We now own eleven more spoons than we did before. And on Sundays she always keeps a chair free next to her in the dining hall. I haven’t asked who for.
+ich: Vielleicht sollte man.
+= Perhaps somebody should.
++thema pudding9 wenn=m_pudding gibt=g_af_pudding
+# Herr Novak hat den Pudding genommen.
+= Mr. Novak took the pudding.
+adeyemi: Das weiß ich. Er hat ihn mir auf das Pult gestellt, mit einer Kerze darin. Ich hatte an dem Abend Geburtstag. Das wusste niemand, denn es steht nur in meinem Ausweis.
+= I know. He put it on my desk with a candle in it. It was my birthday that night. Nobody knew, because it only says so on my pass.
+ich: Und das hat er niemandem gesagt?
+= And he didn’t tell anybody?
+adeyemi: Es hat ihn niemand gefragt. Alle hatten ja schon den Löffel.
+= Nobody asked him. They had the spoon, after all.
++zeige af_kopie
+adeyemi: Zugeklebt und mit Namen. Sehr gut. Das ist ein Brief, der weiß, was er will.
+= Sealed and with a name on it. Very good. That’s a letter that knows what it wants.
++zeige blatt_abendfrieden_ganz
+Sie liest nicht. Sie sieht nur nach, ob er ganz ist. Dann stempelt sie ihn: „Vollständig.“
+= She doesn’t read it. She only checks that it is whole. Then she stamps it: “Complete.”
++nichts
+adeyemi: Dafür habe ich keinen Stempel.
+= I haven’t got a stamp for that.
+
+@gespraech bruno
+bruno: Du bist Dreizehn! Sie hat gesagt, du kommst um zwei. Und es ist zwei. Setz dich auf die Kartoffeln.
+= You’re Thirteen! She said you’d be here at two. And it’s two. Sit down on the potatoes.
++thema wer9
+# Und was hast du angestellt?
+= And what did you do?
+bruno: Fünfzig-Euro-Scheine gebacken. Aus Marzipan. Mein Fehler war, dass sie so gut waren. Eine Bank hat sie drei Wochen lang im Tresor gehabt. Dann kamen die Ameisen.
+= I baked fifty-euro notes. Out of marzipan. My mistake was that they were so good. A bank kept them in its safe for three weeks. Then the ants came.
++thema kasse9
+# Stimmt die Küchenkasse?
+= Does the kitchen fund add up?
+bruno: Seit die Jutta da ist? Ich traue mich nicht mehr zu naschen. Neulich fehlte eine Rosine. Sie hat mich nur angesehen.
+= Since Jutta came? I don’t dare nibble any more. The other day a raisin was missing. She just looked at me.
++thema nachts9 wenn=af_haus_am_hang
+# Hat sie lange an dem Ordner gesessen?
+= Did she spend a long time on that file?
+bruno: Vier Nächte. Und in der letzten hat sie gelacht. Das erste Mal. Sie hat gesagt: „Bruno, da draußen ist noch eine, die keine zwei Cent liegen lassen kann.“
+= Four nights. And on the last one she laughed. For the first time. She said: “Bruno, there’s another one out there who can’t leave two cents lying around.”
++zeige af_neunter_stuhl
+bruno: Neun Stühle für acht Leute? In der Küche nennt man das: Es kommt noch wer.
+= Nine chairs for eight people? In the kitchen we call that: somebody else is coming.
++nichts
+bruno: Kann man das essen? Dann kenne ich mich nicht aus.
+= Can you eat it? Then I’m no expert.
+
+@gespraech jutta wenn=!m_durch
+Durch die Scheibe siehst du Jutta am Tisch sitzen. Sie hebt die Hand und zeigt auf die Uhr. Sie zieht nichts mehr ab.
+= Through the glass you can see Jutta sitting at the table. She raises her hand and points at the clock. She doesn’t subtract anything any more.
++nichts
+Sie schüttelt den Kopf und zeigt auf die Pforte. Erst der Stempel.
+= She shakes her head and points at the gatehouse. The stamp comes first.
+
+@gespraech jutta wenn=m_durch,!blatt_abendfrieden_ganz
+Jutta trägt eine graue Strickjacke mit zwölf Knöpfen. Ihr Daumen ist nackt. „Du bist pünktlich“, sagt sie, und es klingt wie „Du fehlst mir“.
+= Jutta is wearing a grey cardigan with twelve buttons. Her thumb is bare. “You’re on time,” she says, and it sounds like “I’ve missed you”.
++thema gehts9
+# Wie geht es dir?
+= How are you?
+jutta: Ordentlich. Ich schlafe. Ich zähle nicht mehr nachts. Weißt du, was komisch ist? Seit alles auf dem Tisch liegt, stimmt es.
+= Tidy. I sleep. I’ve stopped counting at night. Do you know what’s funny? Ever since everything’s been out on the table, it adds up.
++thema becken9
+# Dein Becken hat ein Loch im Eis.
+= There’s a hole in the ice on your pool.
+jutta: Wer macht das?
+= Who does that?
+ich: Rüdiger. Jeden Morgen. Damit du siehst, dass es noch da ist.
+= Rüdiger. Every morning. So that you can see it’s still there.
+Sie sieht lange aus dem Fenster. Von hier sieht man nur eine Mauer. „Rund?“, fragt sie. „Kreisrund“, sagst du.
+= She looks out of the window for a long time. All you can see from here is a wall. “Round?” she asks. “Perfectly round,” you say.
++thema beleg9
+# Zeigst du mir Beleg vierhundertzwölf?
+= Will you show me receipt four hundred and twelve?
+Sie schiebt einen Ordner über den Tisch. Er war die ganze Zeit unter ihrer Hand.
+= She pushes a file across the table. It was under her hand the whole time.
+jutta: Danke für die Nachfrage. Er lag mit im Umschlag. Ein Bild ohne Rechnung. So etwas macht mich wahnsinnig. Da will jemand etwas quittieren und sagt nicht, was.
+= Thank you for asking. It was in the envelope with the note. A picture without a bill. That sort of thing drives me mad. Somebody wants to give a receipt and doesn’t say what for.
+ich: Warum hast du mir im August nichts von dem Zettel gesagt?
+= Why didn’t you tell me about the note in August?
+jutta: Du hast mich nach dem Bild gefragt. Und ich habe dir das Bild gesagt. Seitdem weiß ich, wie das geht: nicht lügen und trotzdem lügen.
+= You asked me about the picture. And I told you about the picture. Since then I’ve known how it’s done: not lying, and lying all the same.
++thema geben9 wenn=af_gemeint
+# Ich habe dir etwas mitgebracht. Es ist von Halm.
+= I’ve brought you something. It’s from Halm.
+Du legst den braunen Umschlag hin. Daneben legst du den halben Zettel, den sie eine Nacht lang in der Brusttasche getragen hat.
+= You put down the brown envelope. Next to it you put the half note that she carried in her breast pocket for a whole night.
+jutta: Ich kenne den Rest. Du hast ihn mir im August gezeigt. Aus dem grünen Heft.
+= I know the rest. You showed it to me in August. From the green notebook.
+ich: Das war die Seite vom Samstag. Das hier ist drei Wochen älter. Und es geht weiter.
+= That was Saturday’s page. This one is three weeks older. And it goes on.
+Ihre Hand liegt schon auf dem Klebestreifen. Sie zieht ihn nicht ab. „Zusammen“, sagt sie. „Bitte.“
+= Her hand is already on the strip of tape. She doesn’t peel it off. “Together,” she says. “Please.”
++zeige af_hilde_bote
+jutta: Hilde? Mit ihren schlechten Augen?
+= Hilde? With her bad eyes?
+Sie denkt nach. Dann lächelt sie zum ersten Mal. „Sie hat im Juli meine Quittung über den Tisch hinweg gelesen. Auf dem Kopf.“
+= She thinks about it. Then she smiles for the first time. “In July she read my receipt from the other side of the table. Upside down.”
++zeige af_weg_blatt
+jutta: Fünf nette Leute und eine Schere. Das ist eine ordentliche Aufstellung. Ich würde nur noch jemanden eintragen. Mich. Ich hätte fragen können.
+= Five kind people and one pair of scissors. That’s a proper statement. I’d only add one more person. Me. I could have asked.
++zeige af_haus_am_hang
+jutta: Wer ist H. S.? Die möchte ich kennenlernen. Sie klebt Briefmarken, damit eine Summe stimmt, die nicht einmal ihre ist. So jemand ist nicht böse. So jemand kann nur nicht aufhören.
+= Who is H. S.? I’d like to meet her. She sticks on stamps to make a sum come out right that isn’t even hers. Somebody like that isn’t wicked. Somebody like that just can’t stop.
++zeige af_neunter_stuhl
+jutta: Acht und neun. Das ist kein Rechenfehler. Den Fehler macht sie nicht. Das ist eine Einladung ohne Umschlag.
+= Eight and nine. That isn’t a mistake in the sums. She doesn’t make mistakes like that. That’s an invitation without an envelope.
++zeige af_gemeint wenn=g_af_kante_gesagt
+jutta: Aber du hast es gesagt. Am Imbiss, vor allen. Swantje hat es mir am Telefon vorgelesen, mit Datum und Uhrzeit. Dann passt du nicht mehr auf die Zeile.
+= But you did say it. At the snack table, in front of everyone. Swantje read it out to me on the phone, with date and time. So you don’t fit on that line any more.
++zeige af_gemeint wenn=!g_af_kante_gesagt
+jutta: Dann sag es. Am besten laut. Solange es keiner weiß, steht dein Name da schon mit Bleistift.
+= Then say it. Out loud, for preference. As long as nobody knows, your name is already there in pencil.
++nichts
+jutta: Das hefte ich unter „Sonstiges“.
+= I’ll file that under “Miscellaneous”.
+
+@gespraech jutta wenn=blatt_abendfrieden_ganz
+Der Zettel liegt zwischen euch. Jutta hat ihn nicht gelocht. Sie hat eine leere Hülle geholt und ihn wieder weggelegt, weil er noch nicht abgeheftet werden soll.
+= The note is lying between you. Jutta hasn’t punched holes in it. She fetched an empty sleeve and put it away again, because the note isn’t ready to be filed.
++thema sonntag9
+# Hältst du sonntags einen Stuhl frei?
+= Do you keep a chair free on Sundays?
+jutta: Seit September. Ich wusste nicht, warum. Es sah nur besser aus.
+= Since September. I didn’t know why. It just looked better.
++thema marcy9 wenn=ereignis:e_stuhl9
+# Heute Nacht sendet sie. Ich möchte ihr eine Frage stellen lassen.
+= She’s on air tonight. I’d like somebody to ask her a question.
+jutta: Und sie schneidet sie heraus.
+= And she’ll cut it out.
+ich: Nur, wenn sie merkt, dass es eine ist.
+= Only if she notices that it is one.
+Jutta nimmt den Stift. Ihre Augen werden sehr schmal und sehr wach. So sah sie aus, wenn jemand die Quittung vergessen hatte. „Schreib vier auf“, sagt sie. „Dann streichen wir drei.“
+= Jutta picks up her pen. Her eyes go very narrow and very bright. That’s how she used to look when somebody had forgotten a receipt. “Write down four,” she says. “Then we’ll cross out three.”
++thema pudding8 wenn=g_af_pudding
+# Der Pudding war ein Geburtstagsgeschenk.
+= The pudding was a birthday present.
+Sie nimmt den Stift und schreibt es sofort in ihr Heft. Dann streicht sie „Täter“ durch und schreibt „Gratulant“ darüber.
+= She takes her pen and writes it straight into her notebook. Then she crosses out “culprit” and writes “well-wisher” above it.
+jutta: Einen Löffel zu finden, ist leicht. Ich hätte nach der Kerze fragen sollen.
+= Finding a spoon is easy. I should have asked about the candle.
++thema komma9
+# Was machst du jetzt mit dem Zettel?
+= What are you going to do with the note now?
+jutta: Ich schreibe ihm eine Antwort. Drei Buchstaben. Ohne Komma dahinter.
+= I’m going to write him an answer. Three letters. With no comma after it.
++zeige af_alle_geschwiegen
+jutta: Sag ihnen, es ist geprüft. Und dass ich niemandem etwas berechne.
+= Tell them it’s been checked. And that I’m not charging anybody anything.
++nichts
+jutta: Heute nicht mehr. Heute habe ich schon genug gelesen.
+= Not today. I’ve read enough for one day.
+
+@gespraech swantje
+Swantje hat ihren Block im Schnee liegen lassen. Sie hält ein Taschentuch in der Hand, und es ist nicht für sie.
+= Swantje has left her notepad lying in the snow. She is holding a handkerchief, and it isn’t for herself.
++thema wie9
+# Wie war es?
+= How was it?
+swantje: Sie hat gesagt, ich soll mich setzen. Auf den freien Stuhl. Und dann hat sie gesagt: „Nur ausgeliehen.“
+= She told me to sit down. On the free chair. And then she said: “Only on loan.”
++nichts
+swantje: Ohne Kommentar. Diesmal wirklich.
+= No comment. Really, this time.
+
+@gespraech walter
+walter: Er lag um vier in deiner neuen Klappe. Keine Marke. Kein Absender. Da bin ich gleich losgelaufen.
+= It was in your new flap at four o’clock. No stamp. No sender. So I set off straight away.
++nichts
+walter: Erst aufmachen. Und wenn, dann nicht allein.
+= Open it first. And if you do, not on your own.
+
+// ------------------------------------------------------------- Schluss
+@schluss af_urkunde,af_zeile_frei gibt=af_gemeint
+„Jede Leitung wählt die nächste unter denen, die es sahen und schwiegen.“ Crane wählte Tilly. Tilly wählte Greta. Jede von ihnen hatte einmal ein halbes Blatt gesehen und den Mund gehalten.
+= “Each Keeper chooses the next from those who saw and said nothing.” Crane chose Tilly. Tilly chose Greta. Each of them had once seen half a sheet of paper and kept quiet.
+Im August hast du mit dem Finger über eine Kante gestrichen. Und dieses letzte Stück lag nicht irgendwo. Es lag in deinem Fall.
+= In August you ran your finger along an edge. And this last piece wasn’t left just anywhere. It was left in your case.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis e_stuhl9 wenn=blatt_abendfrieden_ganz
+# Ein Stuhl
+= A chair
+„Neben mir war immer einer frei“, sagt Jutta. „Zweiundzwanzig Jahre lang. Ich habe meine Tasche daraufgestellt, damit es nicht so aussieht.“ Sie legt die Hand flach auf das Blatt. „Und er hat jedes Jahr gefragt, ob da besetzt ist. Und ich habe gesagt: Da steht meine Tasche.“
+= “There was always one free next to me,” says Jutta. “For twenty-two years. I put my bag on it so that it wouldn’t look like that.” She lays her hand flat on the paper. “And every year he asked if that seat was taken. And I said: my bag’s on it.”
++wahl
+# Was machst du?
+= What do you do?
+++option fragen gibt=g_af_gefragt
+# „Und wenn er richtig gefragt hätte?“
+= “And if he had asked properly?”
+„Dann hätte ich die Tasche auf den Boden gestellt“, sagt sie sofort. Als hätte die Antwort seit Jahren bereitgelegen. Dann weint sie, sehr leise und sehr genau, und du bleibst sitzen, bis es stimmt.
+= “Then I’d have put my bag on the floor,” she says at once. As if the answer had been lying ready for years. Then she cries, very quietly and very precisely, and you stay where you are until it adds up.
+++option setzen gibt=g_af_gesetzt
+# Ich gehe um den Tisch und setze mich neben sie.
+= I walk around the table and sit down next to her.
+Es gibt keine Leiste, und auf dem Schild steht, dass man es darf. Ihr seht beide geradeaus auf die Wand, wie bei einem Sommerfest. „Zehn Minuten“, sagt sie irgendwann. „Paragraf sieben.“ Es ist die dritte Ruheprobe. Danach geht es ein bisschen besser.
+= There is no bar across the table, and the sign says that you may. You both look straight ahead at the wall, as if you were at a summer party. “Ten minutes,” she says at some point. “Paragraph seven.” It is the third silence. After that it is a little better.
+
+@ereignis e_swantje9 wenn=ereignis:e_stuhl9,g_af_swantje_mit
+# Swantje kommt herein
+= Swantje comes in
+Sie hat die ganze Zeit auf der Bank im Flur gesessen. Jetzt steht sie in der Tür. „Ich habe etwas weggelassen“, sagt sie. „Zweimal. Einmal für das Radio und einmal für mich.“
+= She has been sitting on the bench in the corridor the whole time. Now she is standing in the doorway. “I left something out,” she says. “Twice. Once for the radio and once for myself.”
+Jutta sieht sie an und rechnet. Dann schiebt sie mit dem Fuß einen Stuhl vor. „Setz dich“, sagt sie. „Und dann erzähl mir von der Kasse. Von Anfang an. Auch die Pausen.“
+= Jutta looks at her and does the sum. Then she pushes a chair out with her foot. “Sit down,” she says. “And then tell me about the accounts. From the beginning. The gaps as well.”
++personen swantje=an_der_besuchstuer
+
+@ereignis e_zettel9 wenn=ereignis:e_stuhl9,!g_af_swantje_mit
+# Ein kleiner Zettel von Swantje
+= A little note from Swantje
+Du gibst Jutta den Zettel, den Swantje dir mitgegeben hat. Er ist nicht zugeklebt. „Es tut mir leid. Punkt. Ich habe den unteren Teil nicht erwähnt, weil er schön war. Man erwähnt immer nur das Schlimme. Das höre ich jetzt auf. S.“
+= You give Jutta the note from Swantje. It isn’t sealed. “I’m sorry. Full stop. I didn’t mention the bottom part because it was lovely. People only ever mention the bad things. I’m stopping that now. S.”
+Jutta liest ihn bis zum letzten Punkt und dreht ihn dann um, falls hinten noch etwas steht. Hinten steht: „Sonntag um drei komme ich. S.“
+= Jutta reads it to the last full stop and then turns it over in case there is something on the back. On the back it says: “I’m coming on Sunday at three. S.”
+
+@bericht wenn=af_frage_plan,af_neunter_stuhl gibt=g_abendfrieden_ganz
+# Nachtrag zum Bericht vom August
+= Addition to the August report
+Der Zettel war ganz, als er den Verein verließ. Die untere Hälfte nahm {wer} weg.
+= The note was whole when it left the club. The bottom half was taken off by {wer}.
+Auf der unteren Hälfte stand, dass Halm neben Jutta {was} wollte.
+= On the bottom half it said that Halm wanted to {was} next to Jutta.
+Alle im Verein haben etwas gesehen. Auch ich habe etwas gesehen, nämlich {ich}.
+= Everyone at the club saw something. I saw something as well, namely {ich}.
+Der Fall ist gelöst. Gefehlt hat {fehlt}.
+= The case is solved. What was missing was {fehlt}.
+? Auf dem Beleg stehen fünf Namen. Die letzte Tinte ist schwarz.
+= There are five names on the receipt. The last ink is black.
+? Du hast im August mit dem Finger darübergestrichen.
+= You ran your finger along it in August.
++liste leute wer=3
+- Swantje Federsen
+= Swantje Federsen
+- Hilde Morgenstern
+= Hilde Morgenstern
+- Marcy Ellison
+= Marcy Ellison
+- Walter Linde
+= Walter Linde
++liste wuensche was=2
+- die Kasse führen
+= keep the accounts
+- einen Stuhl
+= have a chair
+- eine Tomate pflanzen
+= plant a tomato
++liste gesehen ich=2
+- eine Dame mit Handschuhen
+= a lady in gloves
+- eine gerade Kante
+= a straight edge
+- eine Brille
+= a pair of glasses
++liste fehlte fehlt=3
+- ein Beweis
+= a piece of evidence
+- ein Geständnis
+= a confession
+- eine Frage
+= a question
+
+@ereignis e_schwer wenn=bericht
+# Schwer genug
+= Heavy enough
+Draußen wird es blau. An der Laterne vor dem Tor wartet Walter, mit Schnee auf der Dienstmütze. In der Hand hat er einen schwarzen Umschlag. „Der lag um vier in deiner neuen Klappe“, sagt er. „Keine Marke.“
+= Outside the light is turning blue. Walter is waiting by the lantern in front of the gate with snow on his postman’s cap. He has a black envelope in his hand. “This was in your new flap at four o’clock,” he says. “No stamp.”
+Er legt ihn dir auf die flache Hand. Du wiegst ihn. Er drückt ein bisschen nach. „Ja“, sagt Walter. „Der ist ganz. Das macht mir mehr Angst als alle halben.“
+= He puts it on the palm of your hand. You weigh it. It pushes back a little. “Yes,” says Walter. “That one’s whole. That scares me more than all the half ones.”
+Darauf steht in sehr gerader Schrift: „Parzelle dreizehn. Ein Stuhl ist noch frei.“
+= On it, in very straight handwriting, it says: “Plot thirteen. There is a chair free.”
++personen walter=an_der_torlaterne

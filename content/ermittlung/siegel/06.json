@@ -1313,7 +1313,12 @@
      ]
     },
     {
-     "auftakt": [],
+     "auftakt": [
+      {
+       "wer": "clara",
+       "text": "Vielleicht habe ich einmal nicht aufgepasst."
+      }
+     ],
      "hilfe": "Einmal nicht aufgepasst, sagt sie. Zähl die Nadeln.",
      "behauptungen": [
       {
@@ -1365,6 +1370,10 @@
    "falsch": [
     {
      "wer": "clara",
+     "text": "Diese Linie führt nirgendwohin."
+    },
+    {
+     "wer": "clara",
      "text": "Das ist richtig gezeichnet. Aber es ist die falsche Seite."
     }
    ],
@@ -1397,8 +1406,14 @@
    "text": [
     "Fünf Rinden sind übrig. Welche gehört zu wem?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei Leute haben einen Kreis hinterlassen. In einem davon steht ein Datum.",
+    "Ein Ausrufezeichen ist ein Strich und ein Punkt. Yusufs Zeichen hat einen Punkt mehr.",
+    "Übrig bleibt eine glatte Rinde. Und eine Person, die von einem Bleistift erzählt."
+   ],
+   "geloest": [
+    "Keine Rinde trägt einen langen Strich quer. Du siehst dreimal nach. Dann siehst du zum Zeichenzelt hinüber und wünschst dir, du hättest dich verzählt."
+   ],
    "links": [
     "Idris",
     "Nadia",
@@ -1426,8 +1441,12 @@
    "art": "handgriff",
    "titel": "Eine Hand am Seil",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die Lampe zeigt das Rote, die Lupe das Graue."
+   ],
+   "geloest": [
+    "Wer hier ging, hatte rote Masse und Bleistiftstaub an derselben Hand. Beides zusammen gibt es in diesem Lager nur an einem Paar Hände."
+   ],
    "szene": {
     "titel": "Eine Hand am Seil",
     "auftrag": "Wer hat sich hier festgehalten? Such das Seil ab.",
@@ -1484,8 +1503,16 @@
    "text": [
     "Was ist heute anders als am Donnerstag? Zwei Dinge stimmen."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Eine Platte läuft drei Minuten. Dann muss jemand aufstehen, sie umdrehen und die Kurbel aufziehen.",
+    "Harriet summt gestern und heute dasselbe Lied. Aber gestern kam sie über ein Wort nicht hinaus."
+   ],
+   "geloest": [
+    {
+     "wer": "harriet",
+     "text": "„Mond“! Ich habe die ganze Zeit „Mond“ gehört. Ich dachte, das bin ich. Ich dachte, so ist das eben, wenn man Angst hat."
+    }
+   ],
    "loesung": [
     1,
     3
@@ -1518,8 +1545,12 @@
    "art": "handgriff",
    "titel": "„Der Mond zieht seine Runde“",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Im Streiflicht glänzt, was blank gerieben ist."
+   ],
+   "geloest": [
+    "Eine Viertelstunde lang ist diese Platte im Kreis gelaufen, immer im selben. Und niemand war da, um sie anzustoßen."
+   ],
    "szene": {
     "titel": "„Der Mond zieht seine Runde“",
     "auftrag": "Was ist mit dieser Platte geschehen? Nimm Lampe und Lupe.",
@@ -1696,7 +1727,9 @@
    "text": [
     "Sie geht am Laternenseil entlang, eine Hand am Seil, obwohl kein Wind mehr weht. Bleib hinter ihr."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Vor dem Grab bleibt sie stehen und dreht sich um. Warte so lange am Schuttwagen."
+   ],
    "geloest": [],
    "gang": {
     "art": "folgen",

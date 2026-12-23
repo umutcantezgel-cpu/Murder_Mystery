@@ -1396,6 +1396,816 @@
      "Der siebte Stuhl blieb leer. Keine hat gefragt. Erst an der Tür hast du es gesagt, so leise wie eine Störung: „Ich weiß, wo sie ist.“ Da haben wir uns alle noch einmal hingesetzt."
     ]
    }
+  },
+  {
+   "id": "leiden",
+   "nach": "ravensmoor",
+   "titel": "In diesem Regen",
+   "untertitel": "Vierter Karton, vom Rand eines Stadtanzeigers",
+   "zeilen": [
+    "Bleistift, sehr klein, sehr schief. Hinten steht: „Aufgabe vierundachtzig. Steckte in einer Zeitung, die nicht für mich war.“",
+    "Walter hält das Papier gegen das Licht. Es ist gewellt. „Das ist nass geworden“, sagt er. „Und danach auf einer Heizung getrocknet. Das kenne ich. Ich bin Briefträger.“"
+   ],
+   "halb": [
+    {
+     "text": "sehen in diesem Regen. Nehmen Sie bitte den Schirm."
+    },
+    {
+     "text": "Er steht hinter der Eistruhe. Ich brauche ihn nicht. Ich wohne oben drüber."
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Schild am Kiosk",
+     "untertitel": "Haltestelle Lindenplatz, mit Klebestreifen befestigt",
+     "zeilen": [
+      "Der Kiosk hat ein Fenster, so groß wie ein Tablett. Darüber hängt das Schild, und zwar schon sehr lange."
+     ],
+     "liste": [
+      {
+       "text": "Guten Morgen. Ich rede erst ab acht."
+      },
+      {
+       "text": "Bis dahin lese ich, nicke ich, und Sie bekommen Ihr Wechselgeld."
+      },
+      {
+       "text": "Wer etwas wissen will, findet einen Zettel in der Zeitung. J. Stein"
+      }
+     ]
+    },
+    {
+     "titel": "Was vor acht verkauft wird",
+     "untertitel": "Aus dem Kassenheft von Jakob Stein",
+     "zeilen": [
+      "Eine ganz normale Regenwoche im Oktober. Er schreibt alles auf, auch das Wetter an den Leuten."
+     ],
+     "liste": [
+      {
+       "text": "Sechs Uhr fünf: Herr Behrens, Stadtanzeiger. Trocken. Hat einen Hut wie ein Vordach."
+      },
+      {
+       "text": "Sechs Uhr zehn: die Dame mit den roten Handschuhen, Stadtanzeiger. Tropft auf die Bonbons."
+      },
+      {
+       "text": "Sechs Uhr zwölf: zwei Schulkinder, saure Schlangen. Nass, aber absichtlich."
+      },
+      {
+       "text": "Sechs Uhr fünfzehn: Frau Doktor Yilmaz, nur Kaugummi. Fährt Auto."
+      }
+     ]
+    },
+    {
+     "titel": "Aus dem Fahrtenbuch der Linie sechs",
+     "untertitel": "Der Fahrer schreibt gern, wenn die Ampel rot ist",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Neunter Oktober: Frau Nowak steigt am Lindenplatz ein, wie immer. Sie wringt ihre Handschuhe aus. Rote."
+      },
+      {
+       "text": "Zehnter Oktober: Frau Nowak steigt an der Kirchgasse ein. Das sind elf Minuten zu Fuß, bergauf. Es gießt."
+      },
+      {
+       "text": "Seitdem immer Kirchgasse. Ich habe gefragt. Sie sagt: „Dort ist man wenigstens freundlich.“ An der Kirchgasse steht nur ein Mülleimer."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Leserbrief",
+     "untertitel": "Stadtanzeiger, fünfzehnter Oktober",
+     "zeilen": [
+      "„Ich kaufe seit vier Jahren jeden Morgen dieselbe Zeitung bei demselben Herrn. Ich sage Guten Morgen. Er nickt.“",
+      "„Ich dachte, das ist seine Art. Jetzt habe ich es schriftlich. Man kann einem Menschen vieles sagen. Aber doch nicht vor der ersten Tasse Kaffee. Eine ehemalige Kundin.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Der Schirm",
+     "untertitel": "Von Walter vor Ort besichtigt",
+     "zeilen": [
+      "Dunkelgrün, mit einem Griff aus Holz. Er steht noch da. Am Griff hängt ein Anhänger mit einem einzigen Wort: „Dienstag?“ Das Wort ist durchgestrichen.",
+      "Darunter steht „Mittwoch?“, auch durchgestrichen. So geht es weiter. Walter hat fünfzig Tage gezählt."
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum schreibt Jakob Stein einen Zettel, statt etwas zu sagen?",
+     "punkte": [
+      "Weil er heiser ist",
+      "Weil er Frau Nowak nicht mag",
+      "Weil es vor acht Uhr ist"
+     ],
+     "loesung": 2,
+     "tipp": "Über seinem Fenster hängt die Hausordnung.",
+     "erklaerung": "Vor acht redet er mit niemandem. Der Zettel war für seine Verhältnisse eine lange Rede."
+    },
+    {
+     "frage": "Für wen war der Schirm?",
+     "punkte": [
+      "Für Herrn Behrens",
+      "Für Frau Nowak",
+      "Für die Schulkinder"
+     ],
+     "loesung": 1,
+     "tipp": "Vergleiche das Kassenheft mit dem Fahrtenbuch. Beide schreiben über dieselben Handschuhe.",
+     "erklaerung": "Frau Nowak tropft auf die Bonbons, und Frau Nowak trägt die roten Handschuhe. Die Kinder waren mit Absicht nass."
+    },
+    {
+     "frage": "Was stand auf der Hälfte, die Frau Nowak gelesen hat?",
+     "punkte": [
+      "Ich kann Sie nicht leiden",
+      "Ich kann Sie nicht verstehen",
+      "Ich kann Sie nicht bedienen"
+     ],
+     "loesung": 0,
+     "tipp": "Danach kommt das Wort „sehen“. Und trotzdem läuft sie seitdem elf Minuten durch den Regen.",
+     "erklaerung": "Er konnte sie nicht leiden sehen. Ohne das letzte Wort kann er sie nur noch nicht leiden."
+    },
+    {
+     "frage": "Seit wann wartet der Schirm?",
+     "punkte": [
+      "Seit gestern",
+      "Seit dem Tag, an dem sie zum ersten Mal an der Kirchgasse einstieg",
+      "Seit vier Jahren"
+     ],
+     "loesung": 1,
+     "tipp": "Walter hat die Tage am Griff gezählt. Rechne vom zehnten Oktober an.",
+     "erklaerung": "Fünfzig Morgen lang stand er griffbereit. Und fünfzig Morgen lang hat Jakob Stein einen Tag durchgestrichen."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Ich kann Sie nicht leiden"
+    },
+    {
+     "text": "sehen in diesem Regen. Nehmen Sie bitte den Schirm."
+    },
+    {
+     "text": "Er steht hinter der Eistruhe. Ich brauche ihn nicht. Ich wohne oben drüber."
+    }
+   ],
+   "antwort": {
+    "wer": "Halina Nowak",
+    "zeilen": [
+     "Sehr geehrte Detektei, Ihr Briefträger kam im strömenden Regen und hatte einen Schirm dabei. Er hat ihn nicht aufgespannt. Er hat gesagt, das sei nicht seiner.",
+     "Heute war ich wieder am Lindenplatz. Ich habe Guten Morgen gesagt. Herr Stein hat genickt. Dann hat er auf die Uhr gesehen. Es war zehn nach sechs. Und dann hat er gesagt: „Guten Morgen, Frau Nowak.“",
+     "Herr Behrens hat vor Schreck seinen Hut fallen lassen."
+    ]
+   }
+  },
+  {
+   "id": "weihnachten",
+   "nach": "ravensmoor",
+   "titel": "Zwei Teller mehr",
+   "untertitel": "Vierter Karton, auf kariertem Papier mit Wellenrand",
+   "zeilen": [
+    "Der Zettel riecht nach Fisch und nach Winter. Hinten steht: „Aufgabe siebenundachtzig. Lag bei uns im falschen Briefkasten.“",
+    "Marlies liest ihn und sieht auf den Kalender. „Diesmal“, sagt sie, „kommen wir nicht zu spät. Wenn Walter jetzt den Mantel anzieht.“"
+   ],
+   "halb": [
+    {
+     "text": "allein. Stell bitte zwei Teller mehr hin,"
+    },
+    {
+     "text": "einen davon ganz klein. Dein Henrik"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Handschuh ohne Freund",
+     "untertitel": "Lag im selben Umschlag, rote Wolle",
+     "zeilen": [
+      "Er ist so klein, dass er auf Cans Daumen passt. Can hat es sofort ausprobiert und will ihn nicht mehr hergeben.",
+      "Innen ist ein Bändchen eingenäht. Darauf steht mit der Hand gestickt: „Martha“."
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Fahrschein von der Nordfähre",
+     "untertitel": "Durchschlag, noch nicht abgestempelt",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Abfahrt: dreiundzwanzigster Dezember, abends"
+      },
+      {
+       "text": "Ankunft: vierundzwanzigster Dezember, zehn Uhr vormittags"
+      },
+      {
+       "text": "Zwei Erwachsene, Name Jansen"
+      },
+      {
+       "text": "Ein Kind unter zwei Jahren, fährt umsonst"
+      },
+      {
+       "text": "Bemerkung: Kinderwagen, sehr breit. Bitte keine Treppen."
+      }
+     ]
+    },
+    {
+     "titel": "Wochenplan vom Seniorentreff",
+     "untertitel": "Mit Anmerkungen der Leiterin",
+     "zeilen": [
+      "Vier Frauen stehen auf der Liste für die Weihnachtsfeier. Die Leiterin fragt jedes Jahr, wer am Heiligen Abend allein ist. Dann setzt sie Leute zusammen."
+     ],
+     "liste": [
+      {
+       "text": "Frau Lorenz: kommt mit fünf Enkeln. Die Enkel sollen bitte nicht singen."
+      },
+      {
+       "text": "Martha Jansen: hat abgesagt. Ihr Sohn komme nicht. Sie wolle lieber wegfahren, dahin, wo niemand fragt."
+      },
+      {
+       "text": "Frau Henrichs: hat keinen Sohn, aber einen Papagei."
+      },
+      {
+       "text": "Frau Thiele: ist jedes Jahr allein und findet das herrlich."
+      }
+     ]
+    },
+    {
+     "titel": "Reisebüro Sonnig",
+     "untertitel": "Anmeldung, mit Bleistift ausgefüllt",
+     "zeilen": [
+      "„Weihnachten für Alleinreisende. Busfahrt ins Allgäu mit Blockflötenkonzert.“ Eine Person, Einzelzimmer."
+     ],
+     "liste": [
+      {
+       "text": "Abfahrt: vierundzwanzigster Dezember, neun Uhr"
+      },
+      {
+       "text": "Bis Freitag kostenlos zu ändern"
+      },
+      {
+       "text": "Besondere Wünsche: „Bitte nicht neben jemanden, der von seinen Kindern erzählt.“"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Brief vom letzten Winter",
+     "untertitel": "Henrik an seinen alten Meister in der Radiowerkstatt",
+     "zeilen": [
+      "„Ich wohne jetzt auf der Wetterstation, ganz oben. Der Postsack geht alle sechs Wochen. Ich habe meiner Mutter von Sina erzählt. Das andere erzähle ich ihr, wenn ich vor ihr stehe. So etwas schreibt man nicht. So etwas trägt man hinein.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Wer hat die andere Hälfte dieses Zettels gelesen?",
+     "punkte": [
+      "Frau Henrichs",
+      "Martha Jansen",
+      "Frau Lorenz"
+     ],
+     "loesung": 1,
+     "tipp": "Sie glaubt, dass ihr Sohn nicht kommt. Auf der Liste steht nur eine, die das gesagt hat.",
+     "erklaerung": "„Dieses Weihnachten komme ich nicht.“ Mehr hat sie nicht bekommen. Daraufhin hat sie die Feier abgesagt und einen Bus gebucht."
+    },
+    {
+     "frage": "Wem gehört der rote Handschuh?",
+     "punkte": [
+      "Martha Jansen, als sie noch klein war",
+      "Einer Puppe von Sina",
+      "Einem Kind, das so heißt wie seine Großmutter"
+     ],
+     "loesung": 2,
+     "tipp": "Auf der Fähre reist jemand umsonst. Und der Name im Handschuh steht schon auf einer anderen Liste.",
+     "erklaerung": "Henrik hat eine Tochter, und sie heißt Martha. Er wollte es nicht schreiben. Er wollte sie hineintragen."
+    },
+    {
+     "frage": "Was passiert, wenn der Zettel liegen bleibt?",
+     "punkte": [
+      "Henrik steht am Heiligen Abend mit seiner Familie vor einer verschlossenen Tür.",
+      "Die Fähre fährt ohne Henrik ab.",
+      "Frau Jansen muss für fünf Enkel kochen."
+     ],
+     "loesung": 0,
+     "tipp": "Leg den Fahrschein neben die Anmeldung und vergleiche die Uhrzeiten.",
+     "erklaerung": "Um neun fährt ihr Bus. Um zehn legt die Fähre an. Sie hätten sich um eine Stunde verpasst."
+    },
+    {
+     "frage": "Bis wann muss Walter bei ihr sein?",
+     "punkte": [
+      "Bis Silvester",
+      "Bis Freitag",
+      "Bis die Blockflöten kommen"
+     ],
+     "loesung": 1,
+     "tipp": "Das Kleingedruckte steht im Reisebüro.",
+     "erklaerung": "Bis Freitag kostet das Umbuchen nichts. Danach kostet es ein Weihnachten."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Mama, dieses Weihnachten komme ich nicht"
+    },
+    {
+     "text": "allein. Stell bitte zwei Teller mehr hin,"
+    },
+    {
+     "text": "einen davon ganz klein. Dein Henrik"
+    }
+   ],
+   "antwort": {
+    "wer": "Martha Jansen",
+    "zeilen": [
+     "Liebe Detektei, ich habe den Bus umgebucht. Frau Thiele fährt jetzt an meiner Stelle. Sie sagt, Blockflöten machen ihr nichts aus. Sie hört ja nichts.",
+     "Ich habe zwei Teller herausgeholt. Dann habe ich den kleinen gegen einen noch kleineren getauscht. Dreimal. Zum Schluss stand da eine Untertasse.",
+     "Ihr junger Mann hat den Handschuh sehr ungern hergegeben. Sagen Sie ihm, ich stricke ihm einen Daumenwärmer."
+    ]
+   }
+  },
+  {
+   "id": "stoert",
+   "nach": "ravensmoor",
+   "titel": "Bela stört",
+   "untertitel": "Vierter Karton, aus einem Mitteilungsheft der Grundschule",
+   "zeilen": [
+    "Rote Tinte, sehr ordentlich. Hinten steht: „Aufgabe sechsundachtzig. Aus dem Ranzen meines Banknachbarn. Er hat nichts gemerkt. Er merkt gerade gar nichts.“",
+    "Fatma liest es zweimal. Dann holt sie den großen Teller mit den Keksen, ohne zu sagen, warum."
+   ],
+   "halb": [
+    {
+     "text": "Liebe Familie Farkas,"
+    },
+    {
+     "text": "Ihr Sohn Bela stört meinen Unterricht"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Klassenbuch der dritten Klasse",
+     "untertitel": "Geführt von K. Roth",
+     "zeilen": [
+      "Vor den Ferien ist die Seite voll. Nach den Ferien wird sie immer leerer."
+     ],
+     "liste": [
+      {
+       "text": "Juni: Bela erzählt, sein Hund könne rechnen. Klasse lacht zwanzig Minuten."
+      },
+      {
+       "text": "Juli: Bela bellt bei der richtigen Lösung. Alle bellen mit."
+      },
+      {
+       "text": "September: Bela sieht aus dem Fenster."
+      },
+      {
+       "text": "Oktober: Bela sieht aus dem Fenster. Er hat noch nicht einmal beim Einmaleins gebellt."
+      }
+     ]
+    },
+    {
+     "titel": "Regeln für Bela",
+     "untertitel": "Am Kühlschrank der Familie Farkas",
+     "zeilen": [
+      "Oben steht: „Wegen des Briefes aus der Schule.“ Die Eltern backen nachts Brot und schlafen tagsüber. Sie haben wenig Zeit und eine sehr klare Schrift."
+     ],
+     "liste": [
+      {
+       "text": "Kein Fernsehen, bis du im Unterricht still bist"
+      },
+      {
+       "text": "Kein Fußball, bis du im Unterricht still bist"
+      },
+      {
+       "text": "Darunter, in Kinderschrift: „Ich bin doch schon still.“"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Bild aus dem Kunstunterricht",
+     "untertitel": "Thema: Mein schönstes Ferienerlebnis",
+     "zeilen": [
+      "Bela hat einen Bahnsteig gemalt. Darauf stehen Koffer, ein Vater, eine Mutter und ein Kind. Das Kind hält eine Leine. Am Ende der Leine ist nichts.",
+      "Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise sein, sonst hört man ihn nicht, wenn er bellt.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Fundbüro der Bahn",
+     "untertitel": "Monatsliste August, Seite zwei",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Vierundzwanzig Schirme"
+      },
+      {
+       "text": "Ein Gebiss, vermutlich vermisst"
+      },
+      {
+       "text": "Ein Hund, klein, braun, sieht aus wie heruntergefallen. Frisst nur Brotrinde. Hört auf keinen Namen, aber bellt genau viermal, wenn man fragt, was zwei und zwei ist."
+      },
+      {
+       "text": "Vermerk: Wohnt seitdem beim Stationsvorsteher. Der rechnet jetzt viel."
+      }
+     ]
+    },
+    {
+     "titel": "Zettel an der Bäckerei Farkas",
+     "untertitel": "Klebt innen an der Scheibe, von außen kaum zu lesen",
+     "zeilen": [
+      "„Hund entlaufen. Er heißt Krümel. Er ist gut in Mathe.“ Darunter steht keine Telefonnummer. Bela hat vergessen, dass man eine braucht."
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Seit wann ist Bela still?",
+     "punkte": [
+      "Seit den Ferien",
+      "Seit dem Brief aus der Schule",
+      "Er war schon immer still."
+     ],
+     "loesung": 0,
+     "tipp": "Im Klassenbuch wird vor einer bestimmten Zeit noch gebellt.",
+     "erklaerung": "Im Juli bellt noch die ganze Klasse. Im September sieht er nur noch aus dem Fenster."
+    },
+    {
+     "frage": "Warum ist Bela still?",
+     "punkte": [
+      "Weil er kein Fernsehen bekommt",
+      "Weil er endlich brav sein will",
+      "Weil er sonst nicht hört, wenn sein Hund bellt"
+     ],
+     "loesung": 2,
+     "tipp": "Dreh sein Bild um.",
+     "erklaerung": "Er horcht. Seit dem Sommer horcht er, und alle halten es für gutes Benehmen oder schlechtes."
+    },
+    {
+     "frage": "Wo ist Krümel?",
+     "punkte": [
+      "Noch auf dem Bahnsteig",
+      "Beim Stationsvorsteher",
+      "In der Bäckerei"
+     ],
+     "loesung": 1,
+     "tipp": "Welcher Hund kann rechnen und frisst nur Brotrinde? Seine Familie backt Brot.",
+     "erklaerung": "Braun, klein, gut in Mathe. Seit August wohnt er am Bahnhof und hat die Fahrpläne im Griff."
+    },
+    {
+     "frage": "Was wollte K. Roth den Eltern wirklich sagen?",
+     "punkte": [
+      "Dass Bela zu still geworden ist",
+      "Dass Bela strenger bestraft werden soll",
+      "Dass Bela die Klasse wechseln muss"
+     ],
+     "loesung": 0,
+     "tipp": "Eine Lehrkraft, die das Bellen mitschreibt, vermisst es vielleicht auch.",
+     "erklaerung": "Auf der anderen Hälfte steht das Wichtigste. Die Eltern haben nur gelesen, dass er stört."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Familie Farkas,"
+    },
+    {
+     "text": "Ihr Sohn Bela stört meinen Unterricht"
+    },
+    {
+     "text": "immer weniger. Seit den Ferien hat er kein Wort gesagt."
+    },
+    {
+     "text": "Ich vermisse ihn. Bitte kommen Sie vorbei. K. Roth"
+    }
+   ],
+   "antwort": {
+    "wer": "Klasse drei, alle zusammen",
+    "zeilen": [
+     "Liebe Detektei, am Montag ging die Tür auf. Da stand Walter mit einer Leine. Diesmal war etwas dran.",
+     "Bela hat eine Minute lang nichts gesagt. Dann hat er gefragt: „Was ist sieben mal sieben?“ Krümel hat neunundvierzigmal gebellt. Wir haben alle mitgezählt. Es hat gedauert.",
+     "Der Unterricht ist jetzt wieder sehr gestört. Mit freundlichen Grüßen, auch von K. Roth."
+    ]
+   }
+  },
+  {
+   "id": "italien",
+   "nach": "ravensmoor",
+   "titel": "Der zweite Löffel",
+   "untertitel": "Vierter Karton, untere Hälfte einer Ansichtskarte",
+   "zeilen": [
+    "Vorn sieht man einen halben See und ein ganzes Ruderboot. Hinten steht am Rand: „Aufgabe achtundsiebzig. Lag auf der Fußmatte meiner Nachbarn.“",
+    "„Eine Karte zerschneiden“, sagt Walter leise. Er setzt die Mütze ab. „Eine Karte!“"
+   ],
+   "halb": [
+    {
+     "text": "ohne dich. Luigi stellt jeden Abend zwei Löffel hin."
+    },
+    {
+     "text": "Ich esse dann beide Eise. Deine Ursel"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Aus dem Tagebuch vom Reisebüro Sonnig",
+     "untertitel": "Mit wachsender Verzweiflung geführt",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Montag: Herr Brinkmann bucht Italien für zwei. Seine Frau darf nichts wissen. Es ist eine Überraschung."
+      },
+      {
+       "text": "Mittwoch: Herr Brinkmann storniert. Er hat Post bekommen. Er sieht aus wie Regen."
+      },
+      {
+       "text": "Freitag: Frau Brinkmann bucht Italien für zwei. Ihr Mann darf nichts wissen."
+      },
+      {
+       "text": "Samstag: Frau Brinkmann storniert. Sie sagt, zu Hause sei das Wort Italien verboten."
+      },
+      {
+       "text": "Ich trinke jetzt erst einmal einen Tee."
+      }
+     ]
+    },
+    {
+     "titel": "Volkshochschule, Raum vier",
+     "untertitel": "Teilnehmerliste: Italienisch für Anfänger",
+     "zeilen": [
+      "Die Lehrerin schreibt hinter jeden Namen, was er schon kann."
+     ],
+     "liste": [
+      {
+       "text": "Frau Lorenz: kann singen"
+      },
+      {
+       "text": "Horst Brinkmann: übt seit August einen einzigen Satz. „Bitte noch einen Löffel, ich gehöre dazu.“"
+      },
+      {
+       "text": "Seit Mittwoch: Horst Brinkmann fehlt."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Attest",
+     "untertitel": "Vom letzten Sommer, zwei Tage vor der Abreise",
+     "zeilen": [
+      "„Herr Brinkmann hat sich beim Kofferpacken den Fuß gebrochen. Er darf nicht reisen. Er besteht darauf, dass seine Frau trotzdem fährt. Er sagt, einer müsse ja nach dem See sehen.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Brief von Luigi",
+     "untertitel": "Aus dem Eiscafé am See, mit Hilfe seiner Tochter geschrieben",
+     "zeilen": [
+      "„Signora Ursel saß jeden Abend am Tisch am Wasser. Ich habe zwei Löffel gebracht, wie in all den Jahren. Am ersten Abend hat sie geweint. Am zweiten hat sie gelacht.“",
+      "„Am letzten Abend hat sie gesagt: Der andere Löffel kommt nächstes Jahr selbst. Ich halte den Tisch frei.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Stimmung im Hause Brinkmann",
+     "untertitel": "Beobachtet von der Nachbarin, durch die Hecke",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Er hat den Reiseführer in die Papiertonne geworfen."
+      },
+      {
+       "text": "Sie hat ihn wieder herausgeholt."
+      },
+      {
+       "text": "Er kocht keine Nudeln mehr. Sie kocht keine Nudeln mehr. Beide sehen hungrig aus."
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum war Ursel Brinkmann allein in Italien?",
+     "punkte": [
+      "Weil sie sich gestritten hatten",
+      "Weil Horst sich beim Packen den Fuß gebrochen hatte",
+      "Weil Horst keine Seen mag"
+     ],
+     "loesung": 1,
+     "tipp": "Es gibt dafür eine Bescheinigung.",
+     "erklaerung": "Er wollte, dass sie fährt. Einer musste ja nach dem See sehen."
+    },
+    {
+     "frage": "Welche Worte hat Horst am Mittwoch gelesen?",
+     "punkte": [
+      "Ich bleibe in Italien",
+      "Luigi heißt jetzt mein Freund",
+      "Nie wieder Italien"
+     ],
+     "loesung": 2,
+     "tipp": "Er hat die Reise noch am selben Tag abgesagt. Die Karte geht mit „ohne dich“ weiter.",
+     "erklaerung": "Nie wieder Italien. Drei Worte. Da bricht einem mehr als der Fuß."
+    },
+    {
+     "frage": "Warum hat auch Ursel wieder abgesagt?",
+     "punkte": [
+      "Weil Horst nichts mehr von Italien hören wollte",
+      "Weil das Reisebüro geschlossen war",
+      "Weil Luigi keinen Tisch mehr hatte"
+     ],
+     "loesung": 0,
+     "tipp": "Lies, was sie am Samstag gesagt hat.",
+     "erklaerung": "Er schwieg, weil sie nicht mehr hinwollte. Sie schwieg, weil er nicht mehr hinwollte. Und beide wollten hin."
+    },
+    {
+     "frage": "Was sollte Walter außer der Karte noch mitbringen?",
+     "punkte": [
+      "Einen neuen Koffer",
+      "Einen zweiten Löffel",
+      "Ein Ruderboot"
+     ],
+     "loesung": 1,
+     "tipp": "Denk an den Satz, den Horst seit August übt.",
+     "erklaerung": "Fatma hat ihm einen mitgegeben, in eine Serviette gewickelt. Es ist der gute."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Horst, der See steht noch. Nie wieder Italien"
+    },
+    {
+     "text": "ohne dich. Luigi stellt jeden Abend zwei Löffel hin."
+    },
+    {
+     "text": "Ich esse dann beide Eise. Deine Ursel"
+    }
+   ],
+   "antwort": {
+    "wer": "Ursel und Horst Brinkmann",
+    "zeilen": [
+     "Liebe Detektei, wir standen beide am Donnerstag im Reisebüro. Jeder wollte den anderen überraschen. Der Mann am Schalter hat sich hingesetzt und um ein Glas Wasser gebeten.",
+     "Horst packt schon. Es ist noch ein halbes Jahr, aber er packt sehr langsam. Wegen des Fußes.",
+     "Ihren Löffel haben wir behalten. Den bringen wir Luigi mit. Dann hat er drei, falls einmal jemand dazukommt."
+    ]
+   }
+  },
+  {
+   "id": "selten",
+   "nach": "ravensmoor",
+   "titel": "So selten wie bisher",
+   "untertitel": "Vierter Karton, obere Hälfte einer Postkarte ohne Bild",
+   "zeilen": [
+    "Eine sehr gerade Handschrift. Hinten steht: „Aufgabe sechzig. Hing bei meinem Vermieter am Kühlschrank, sehr einsam.“",
+    "In der Ecke steht ganz klein: „Zug einundvierzig.“ Can sucht im Fahrplan. Merle nimmt ihm den Fahrplan weg."
+   ],
+   "halb": [
+    {
+     "text": "Lieber Kasimir, damit du es rechtzeitig weißt:"
+    },
+    {
+     "text": "Wir sehen uns nie wieder"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Schachbrett unter Glas",
+     "untertitel": "In der Wohnung von Kasimir Blum",
+     "zeilen": [
+      "Die Figuren stehen mitten im Spiel. An der Wand hängen vierzig Postkarten in einer Reihe. Auf jeder steht ein Zug und ein Satz."
+     ],
+     "liste": [
+      {
+       "text": "Zug eins: Bauer vor. Mir geht es gut."
+      },
+      {
+       "text": "Zug zwölf: Springer zurück. Mir geht es nicht so gut. Anna ist gestorben."
+      },
+      {
+       "text": "Zug dreizehn: Ich setze diesmal aus. Du auch? Danke."
+      },
+      {
+       "text": "Zug vierzig: Turm nach links. Hier ist es zu still. Man hört die Treppe nicht einmal knarren."
+      }
+     ]
+    },
+    {
+     "titel": "Regeln der Fernpartie",
+     "untertitel": "Zwei Unterschriften, vor vierzehn Jahren",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Jeder hat für einen Zug so viel Zeit, wie die Post braucht, plus eine Suppe."
+      },
+      {
+       "text": "Man trifft sich einmal im Jahr, genau in der Mitte, am Bahnhof von Hainstedt."
+      },
+      {
+       "text": "Wer nicht mehr spielen will, schreibt es ehrlich und in einem Satz."
+      }
+     ]
+    },
+    {
+     "titel": "Klingelschilder in der Rosenstraße",
+     "untertitel": "Abgeschrieben von Walter, im Gehen",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Nummer sieben: K. Blum, dritter Stock"
+      },
+      {
+       "text": "Nummer acht: Familie Otto, bitte leise klingeln"
+      },
+      {
+       "text": "Nummer neun: gestern noch leer. Heute klebt dort ein Streifen Papier: L. Winter."
+      },
+      {
+       "text": "Nummer zehn: Klavierunterricht, bitte laut klingeln"
+      }
+     ]
+    },
+    {
+     "titel": "Umzugsfirma Hau und Ruck",
+     "untertitel": "Ladeliste, mit einer Beschwerde",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Ein Bett, ein Topf, siebzehn Kisten Bücher"
+      },
+      {
+       "text": "Ein Schachtisch. Durfte nicht gekippt werden. Durfte nicht geschüttelt werden. Der Kunde ist vorausgegangen und hat die Figuren einzeln getragen."
+      },
+      {
+       "text": "Ziel: Rosenstraße. Der Kunde wollte einen Balkon, von dem man die Sieben sehen kann."
+      }
+     ]
+    },
+    {
+     "titel": "Der Mann am Bahnhof von Hainstedt",
+     "untertitel": "Erzählt von der Frau am Zeitungsstand",
+     "zeilen": [
+      "„Im Mai kamen sonst immer zwei. Dieses Jahr kam nur einer, der Große. Er hatte ein kleines Brett dabei und hat fünf Stunden gewartet. Dann hat er gegen mich gespielt. Ich habe gewonnen. Ich kann gar kein Schach.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Was dachte Kasimir Blum, als er die obere Hälfte las?",
+     "punkte": [
+      "Dass Leopold gestorben ist",
+      "Dass Leopold nicht mehr spielen will",
+      "Dass die Post teurer wird"
+     ],
+     "loesung": 1,
+     "tipp": "Für so etwas haben die beiden eine Regel unterschrieben.",
+     "erklaerung": "Ehrlich und in einem Satz. Genau so sah es aus. Also hat er die Regel geachtet und nicht nachgefragt."
+    },
+    {
+     "frage": "Wer hat am Bahnhof fünf Stunden gewartet?",
+     "punkte": [
+      "Leopold Winter",
+      "Kasimir Blum",
+      "Der Mann von der Umzugsfirma"
+     ],
+     "loesung": 0,
+     "tipp": "Einer von beiden glaubte, das Spiel sei vorbei. Der andere hatte nichts davon gehört.",
+     "erklaerung": "Kasimir blieb zu Hause, weil er sich abgesagt fühlte. Leopold wartete und dachte, Kasimir sei beleidigt."
+    },
+    {
+     "frage": "Wo wohnt Leopold Winter seit gestern?",
+     "punkte": [
+      "In Hainstedt, genau in der Mitte",
+      "In der Rosenstraße sieben",
+      "In der Rosenstraße neun"
+     ],
+     "loesung": 2,
+     "tipp": "Walter hat die Klingeln abgeschrieben. Eine war gestern noch leer.",
+     "erklaerung": "Zwei Türen weiter. Er ist sogar umgezogen, obwohl er dachte, Kasimir sei ihm böse."
+    },
+    {
+     "frage": "Was hat Leopold in seiner alten Wohnung am meisten gefehlt?",
+     "punkte": [
+      "Ein Balkon",
+      "Jemand auf der Treppe",
+      "Ein größerer Topf"
+     ],
+     "loesung": 1,
+     "tipp": "Lies die vierzigste Karte. Es ist der Zug mit dem Turm.",
+     "erklaerung": "Es war ihm zu still. Ein Umzug nur für ein Schachspiel wäre übertrieben. Für einen Freund ist er das nicht."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Kasimir, damit du es rechtzeitig weißt:"
+    },
+    {
+     "text": "Wir sehen uns nie wieder"
+    },
+    {
+     "text": "so selten wie bisher. Ich ziehe in deine Straße, Nummer neun."
+    },
+    {
+     "text": "Du bist am Zug. Leopold"
+    }
+   ],
+   "antwort": {
+    "wer": "Kasimir Blum",
+    "zeilen": [
+     "Sehr geehrte Detektei, ich bin sofort hinübergegangen. In Hausschuhen. Er hat aufgemacht, als hätte er hinter der Tür gestanden. Hat er auch.",
+     "Wir haben die Partie zu Ende gespielt. Es ging sehr schnell, denn ohne die Post hat man ja kaum Zeit zum Nachdenken. Ich habe verloren und mich noch nie so gefreut.",
+     "Heute Morgen lag trotzdem eine Karte im Kasten. Ohne Marke. „Neues Spiel. Bauer vor. Mir geht es gut.“"
+    ]
+   }
   }
  ]
 }

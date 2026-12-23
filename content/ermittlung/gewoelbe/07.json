@@ -1013,7 +1013,7 @@
        "text": "Hol dein Notizbuch. Ich sage es dir, und du schreibst mit. Dann muss es keiner herausfinden."
       }
      ],
-     "hilfe": "Sie macht sich schlechter, als sie ist. Zwei Sätze stimmen. Einer nicht. Du kannst ihn widerlegen.",
+     "hilfe": "Sie macht sich schlechter, als sie ist. Zwei Sätze stimmen. Einer nicht. Du kannst ihn widerlegen. Wo lag der Taler zwei Minuten vor zwölf?",
      "behauptungen": [
       {
        "text": "Ich habe den Taler gestohlen.",
@@ -1067,7 +1067,7 @@
        "text": "Schreibst du? Du schreibst gar nicht."
       }
      ],
-     "hilfe": "Wieder sagt sie etwas Falsches über sich selbst. Jemand hat gehört, was sie nach dem Schlag getan hat.",
+     "hilfe": "Wieder sagt sie etwas Falsches über sich selbst. Jemand hat gehört, was sie nach dem Schlag getan hat. Der Burgwart lag am Boden, aber er war nicht taub.",
      "behauptungen": [
       {
        "text": "Um zwölf stand ich neben Adnan, als wäre ich nie weg gewesen.",
@@ -1291,8 +1291,14 @@
    "text": [
     "Die Stiefel führen vom Kellerhals geradewegs zum Burgtor. Dort sind viele Abdrücke auf einem Fleck, alle übereinander. Dann gehen sie zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Torhaustür hören sie auf. Was ist damit bewiesen?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer rennt, macht große Schritte.",
+    "Es gibt eine Spur hin. Such die Spur zurück.",
+    "Viele Abdrücke auf einem Fleck heißt: Da stand jemand und trat von einem Fuß auf den anderen."
+   ],
+   "geloest": [
+    "Kein Schritt führt zurück. Sie ist da drin."
+   ],
    "loesung": [
     1,
     4
@@ -1312,8 +1318,14 @@
    "text": [
     "Links steht, was fehlte. Rechts steht, wie es zurückkam. Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Womit rührt man Marmelade?",
+    "Wohin fährt man nach einer Hochzeit?",
+    "Löffel klebt, Schulklasse Groschen, Schnurrbart Spanien, Geleucht Hund."
+   ],
+   "geloest": [
+    "Du blätterst weiter. Ein Gebetbuch. Ein Fernrohr. Ein Schuh, einzeln. Alles kam zurück. Hinter jedem steht: „Nicht gefragt.“"
+   ],
    "links": [
     "Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte",
     "Zwanzig Mark Eintritt, am Tag der Schulklasse",

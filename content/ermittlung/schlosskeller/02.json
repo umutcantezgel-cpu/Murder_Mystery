@@ -1579,8 +1579,14 @@
    "text": [
     "Alle haben etwas gehört, und jeder etwas anderes. Leg die Geräusche in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Damir kennt den Anfang, Emine das Ende. Joanna hat die Mitte gezählt.",
+    "Der Knall kommt zuerst, die Schlüssel kommen zuletzt. Das Getrappel gehört zwischen die beiden Rufe.",
+    "Knall, Tür, erster Ruf, Getrappel, zweiter Ruf, Scheppern, Schlüssel."
+   ],
+   "geloest": [
+    "Du liest es laut vor. Im Saal wird es still. Alle hören es noch einmal, und einer von ihnen hört es zum dritten Mal."
+   ],
    "gibt": [
     "f_ablauf"
    ],
@@ -1601,8 +1607,13 @@
    "text": [
     "Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Kaffeemaschine tausendvierhundert, Teekocher tausendachthundert, Ladegerät zwanzig, Verstärker sechshundert. Welche zwei Geräte haben sie gemeinsam zu Fall gebracht, als der Teekocher schon lief?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Teekocher lief den ganzen Abend. Was kam kurz vor zwölf dazu?",
+    "Teekocher und Kaffeemaschine allein hätten gerade noch gepasst. Mit dem lauten Verstärker war es zu viel."
+   ],
+   "geloest": [
+    "Zusammen sind es dreitausendachthundert. Dreihundert Watt haben entschieden, dass es dunkel wurde. Niemand hat das ausgerechnet. Jedenfalls nicht vorher."
+   ],
    "gibt": [
     "m_strom_klar"
    ],

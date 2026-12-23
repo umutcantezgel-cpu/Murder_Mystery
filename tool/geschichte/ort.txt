@@ -132,3 +132,968 @@ vor der Büste
 = in front of the bust
 zwischen den Regalen
 = between the shelves
+
+// Personen, Beschreibungen und Kleinkram der Detektei
+@ort detektei_rest
+Der Detektiv / Die Detektivin
+= The Detective
+Marlies
+= Marlies
+Marlies Engel
+= Marlies Engel
+Leiterin der Detektei
+= Head of the agency
+War Ansagerin beim Fernsehen, dann sechzig Jahre lang hier. Liest noch immer alles vom Zettel ab.
+= Used to be a television announcer, then spent sixty years here. Still reads everything from a slip of paper.
+Fatma
+= Fatma
+Papier und Schnitt
+= Paper and cuts
+Can
+= Can
+Der Spaßvogel
+= The joker
+Herr Schneider
+= Mr. Schneider
+Der Schlossverwalter
+= The castle caretaker
+Merle
+= Merle
+Merle Hartwig
+= Merle Hartwig
+Alte Akten
+= Old files
+Rojda
+= Rojda
+Rojda Baran
+= Rojda Baran
+Die Geräuschemacherin
+= The sound-effects artist
+Eckehard Lüddecke
+= Eckehard Lüddecke
+Der Burgwart
+= The warden
+Walter
+= Walter
+Walter Linde
+= Walter Linde
+Der Zusteller
+= The delivery man
+Swantje
+= Swantje
+Swantje Federsen
+= Swantje Federsen
+Die Schriftführerin
+= The secretary
+zwei Schreibtische
+= two desks
+der verschlossene Schrank
+= the locked cabinet
+Radio
+= Radio
+Zwei Schreibtische, ein grünes Sofa und ein Kachelofen, der nur eine Seite wärmt. Hinter Glas stehen Akten bis unter die Decke.
+= Two desks, a green sofa and a tiled stove that only warms one side of you. Behind glass, files right up to the ceiling.
+Garderobe
+= Coat stand
+Empfang
+= Reception
+Hier wartet, wer etwas verloren hat. Die Bank ist hart. So überlegt man vorher, ob es wichtig ist.
+= This is where people wait who have lost something. The bench is hard. It makes you think beforehand about whether it really matters.
+Herd
+= Stove
+Küchentisch
+= Kitchen table
+Gelbe Fliesen, ein runder Tisch und siebzehn Tassen, von denen keine zur anderen passt.
+= Yellow tiles, a round table and seventeen mugs, no two of which match.
+Briefkästen
+= Letterboxes
+Büste
+= Bust
+Schachbrettfliesen, Briefkästen aus Messing und eine Büste mit abgegriffener Nase.
+= Chequerboard tiles, brass letterboxes and a bust with a worn-down nose.
+fünf Regale
+= five shelves
+Lesetisch
+= Reading table
+Der Keller. Fünf Regale, ein Lesetisch, ein Heizkessel, der seufzt. Hier liegt alles, was gelöst ist.
+= The basement. Five shelves, a reading table and a boiler that sighs. Everything that has been solved is kept here.
+Laterne
+= Lamp
+Kies, eine Kastanie und eine Laterne. Am Hoftor klebt seit Jahren ein Zettel: Bitte leise schließen.
+= Gravel, a chestnut tree and a lamp. For years there has been a note on the courtyard gate: Please close quietly.
+Bürotür
+= Office door
+Küchentür
+= Kitchen door
+Hoftür
+= Courtyard door
+Aktenschrank
+= Filing cabinet
+Standuhr
+= Grandfather clock
+Dein Schreibtisch
+= Your desk
+Dein Stuhl
+= Your chair
+Ohrensessel
+= Wing chair
+Gummibaum
+= Rubber plant
+Teppich
+= Rug
+Spüle
+= Sink
+Lesesessel
+= Reading chair
+Regentonne
+= Rain barrel
+am Küchentisch
+= at the kitchen table
+am Herd
+= at the stove
+an den Briefkästen
+= by the letterboxes
+
+// Das Gefängnis (content/ermittlung/orte/gefaengnis)
+@ort gefaengnis
+Der Inspektor / Die Inspektorin
+= The Inspector
+Um halb eins bittet dich Pell: „Finden Sie heraus, wer das war. Bis das Wasser sinkt.“
+= At half past twelve Pell asks you: “Find out who it was. Before the water goes down.”
+Mr Bodkin
+= Mr Bodkin
+Horace Bodkin
+= Horace Bodkin
+Der Oberaufseher
+= The head warder
+Mr Nib
+= Mr Nib
+Percival Nib
+= Percival Nib
+Gast in Zelle elf
+= Guest in cell eleven
+Zelle elf
+= Cell eleven
+Pritsche
+= Plank bed
+Tisch mit Tintenflecken
+= Table with ink stains
+vergittertes Fenster
+= barred window
+Eine Pritsche, ein Tisch, ein Fenster so groß wie ein Tablett. An der Wand übt jemand Unterschriften.
+= A plank bed, a table, a window the size of a tray. Somebody has been practising signatures on the wall.
+Zelle dreiundzwanzig
+= Cell twenty-three
+Tisch
+= Table
+Waschschüssel
+= Washbowl
+Die Decke auf der Pritsche hat keine einzige Falte. Der Blechnapf glänzt wie Silber.
+= The blanket on the plank bed hasn’t a single crease. The tin bowl shines like silver.
+Zelle vierundzwanzig
+= Cell twenty-four
+Eimer
+= Bucket
+Leer. Nur ein Spinnennetz, und das ist sehr ordentlich.
+= Empty. Just a spider’s web, and a very tidy one.
+Waschküche
+= Laundry
+zwei Bottiche
+= two tubs
+Mangel
+= Mangle
+Wäscheleinen
+= Washing lines
+Zwei Bottiche, ein Ofen und zwölf Leinen voller grauer Hemden, alle mit Nummer.
+= Two tubs, a stove and twelve lines full of grey shirts, all of them numbered.
+Zellengang
+= Cell corridor
+Eisentüren
+= Iron doors
+Laternen
+= Lanterns
+Hausordnung an der Wand
+= House rules on the wall
+Ein langer Gang aus Stein. Jeder Schritt kommt zweimal zurück.
+= A long stone corridor. Every footstep comes back twice.
+Amtsstube
+= Office of the head warder
+Schreibtisch
+= Desk
+Regal mit Vorschriften
+= Shelf of regulations
+Ofen
+= Stove
+Ein Schreibtisch, an dem jeder Stift seinen Platz hat. An der Wand stehen elf Bände Vorschriften.
+= A desk where every pencil has its place. On the wall stand eleven volumes of regulations.
+Pforte
+= Gatehouse
+Pult
+= Counter
+Hinter dem Pult hängen vierundzwanzig Schlüssel. Davor steht eine Bank, auf der man Geduld lernt.
+= Twenty-four keys hang behind the counter. In front of it is a bench on which one learns patience.
+Besuchszimmer
+= Visiting room
+langer Tisch
+= long table
+zwei Stühle
+= two chairs
+Hocker für die Aufsicht
+= stool for the warder
+Ein langer Tisch mit einer Leiste in der Mitte. Darüber darf keine Hand.
+= A long table with a strip of wood down the middle. No hand may cross it.
+Kleiderkammer
+= Clothing store
+Regale mit Pappschachteln
+= Shelves of cardboard boxes
+Waage
+= Scales
+Regale voller Schachteln. In jeder liegt, was jemand am letzten freien Tag in den Taschen hatte.
+= Shelves full of boxes. In each one is whatever somebody had in their pockets on their last day of freedom.
+Vorplatz
+= Forecourt
+Tor
+= Gate
+Bank
+= Bench
+Ein eisernes Tor, eine Laterne und eine Bank, die keiner freiwillig benutzt.
+= An iron gate, a lantern and a bench that nobody uses by choice.
+Gefängnishof
+= Prison yard
+Rundweg
+= Circular path
+Pfütze
+= Puddle
+ein einzelner Busch
+= a single bush
+Ein Rundweg im Kies, von vielen Schuhen ausgetreten. In der Mitte wächst ein einziger Busch.
+= A circular path in the gravel, worn down by many shoes. In the middle grows one single bush.
+Zellentür elf
+= Door of cell eleven
+Zellentür dreiundzwanzig
+= Door of cell twenty-three
+Zellentür vierundzwanzig
+= Door of cell twenty-four
+Tür zur Waschküche
+= Door to the laundry
+Gittertür
+= Barred door
+Tür zum Besuchszimmer
+= Door to the visiting room
+Tür zur Amtsstube
+= Door to the head warder’s office
+Tür zur Kleiderkammer
+= Door to the clothing store
+Kleine Tür im großen Tor
+= Small door in the big gate
+Hocker
+= Stool
+Pritsche mit glatter Decke
+= Plank bed with a smooth blanket
+Leere Pritsche
+= Empty plank bed
+Waschbottich
+= Washtub
+Spülbottich
+= Rinsing tub
+Wäschemangel
+= Laundry mangle
+Kiste mit Hemden
+= Crate of shirts
+Korb mit Handtüchern
+= Basket of towels
+Bank im Gang
+= Bench in the corridor
+Hausordnung
+= House rules
+Kiste mit Blechnäpfen
+= Crate of tin bowls
+Stuhl
+= Chair
+Elf Bände Vorschriften
+= Eleven volumes of regulations
+Kanonenofen
+= Cast-iron stove
+Tisch für die Post
+= Table for the post
+Pult der Pforte
+= Gatehouse counter
+Schlüsselbrett
+= Key board
+Schirmständer
+= Umbrella stand
+Langer Tisch
+= Long table
+Hocker der Aufsicht
+= Warder’s stool
+Wanduhr
+= Wall clock
+Kalter Ofen
+= Cold stove
+Regal eins bis zwölf
+= Shelf one to twelve
+Regal dreizehn bis vierundzwanzig
+= Shelf thirteen to twenty-four
+Tisch mit der Waage
+= Table with the scales
+Truhe
+= Trunk
+Kleiderstange
+= Clothes rail
+Eisernes Tor
+= Iron gate
+Laterne am Tor
+= Lantern by the gate
+Bank vor dem Tor
+= Bench outside the gate
+Der einzige Busch
+= The only bush
+Laterne im Hof
+= Lantern in the yard
+Bank im Hof
+= Bench in the yard
+Kiste mit Besen
+= Crate of brooms
+am Pult der Pforte
+= at the gatehouse counter
+hinter dem Pult
+= behind the counter
+am Schlüsselbrett
+= by the key board
+am Tor
+= at the gate
+an der Bank vor dem Tor
+= by the bench outside the gate
+am Schreibtisch
+= at the desk
+hinter dem Schreibtisch
+= behind the desk
+vor den Vorschriften
+= by the regulations
+am Tisch für die Post
+= at the table for the post
+am Tisch mit der Waage
+= at the table with the scales
+vor dem Regal
+= by the shelf
+vor dem vorderen Regal
+= by the front shelf
+im Gang
+= in the corridor
+vor Zelle dreiundzwanzig
+= outside cell twenty-three
+vor der Hausordnung
+= by the house rules
+am Ende des Gangs
+= at the end of the corridor
+an der Bank im Gang
+= by the bench in the corridor
+in Zelle elf
+= in cell eleven
+am Tisch in Zelle elf
+= at the table in cell eleven
+in Zelle dreiundzwanzig
+= in cell twenty-three
+am Tisch in Zelle dreiundzwanzig
+= at the table in cell twenty-three
+in Zelle vierundzwanzig
+= in cell twenty-four
+an den Bottichen
+= by the tubs
+an der Mangel
+= by the mangle
+auf der einen Seite des Tisches
+= on one side of the table
+auf der anderen Seite des Tisches
+= on the other side of the table
+auf dem Hocker der Aufsicht
+= on the warder’s stool
+an der Tür zum Besuchszimmer
+= at the door to the visiting room
+am einzigen Busch
+= by the only bush
+im Hof
+= in the yard
+an der Bank im Hof
+= by the bench in the yard
+Laternen im ganzen Haus
+= Lanterns throughout the building
+
+// Der Kleingarten im Schnee (content/ermittlung/orte/garten_winter)
+@ort garten_winter
+SWANT-je
+= SVANT-yeh
+HAN-nes
+= HAN-ness
+RÜ-di-ger
+= REW-dee-ger
+GI-se-la
+= GEE-ze-la
+HIL-de
+= HIL-da
+TA-rek
+= TAH-rek
+WAL-ter
+= VAL-ter
+Ein warmer Kachelofen
+= A warm tiled stove
+Der Ofen bullert. Auf allen Stühlen trocknen Handschuhe.
+= The stove is roaring. There are gloves drying on all the chairs.
+Eine Dusche mit Namensschild
+= A shower with a name tag
+Das Wasser ist abgestellt. Nur an der Dusche hängt ein frisches Handtuch.
+= The water has been turned off. There is just a fresh towel hanging by the shower.
+Leeres Zwergenregal
+= Empty gnome shelf
+Das Regal mit den eingezogenen Zwergen ist leer. Sie stehen jetzt alle draußen.
+= The shelf for confiscated gnomes is empty. They are all outside now.
+Ein altes Auto unter Schnee
+= An old car under the snow
+Das Tor ist geölt. Eine Schneeschaufel lehnt daran, an ihr hängt ein Dienstplan.
+= The gate has been oiled. A snow shovel is leaning against it with a duty roster hanging from it.
+Frisch gestreute Asche
+= Freshly scattered ash
+Eine Spur ist freigeschaufelt, so gerade wie mit dem Lineal gezogen.
+= A path has been cleared, as straight as if drawn with a ruler.
+Rosen im Wollmantel
+= Roses in woollen coats
+Rosenbank unter Schnee
+= Rose bench under the snow
+Jede Rose trägt einen rosa Strickmantel. Der Birnbaum steht noch.
+= Every rose is wearing a pink knitted coat. The pear tree is still standing.
+Kasimir auf seinem Sockel
+= Kasimir on his pedestal
+Tisch mit Suppentöpfen
+= Table with soup pots
+Lichterketten
+= Fairy lights
+Mitten im Schnee steht ein Zwerg mit roter Mütze und leuchtet.
+= In the middle of the snow stands a gnome in a red cap, glowing.
+Kübelpflanzen im Winterquartier
+= Potted plants in winter quarters
+Hier überwintert alles, was friert. Im Korbsessel liegt eine Decke für jeden, der sich setzt.
+= Everything that feels the cold spends the winter here. There is a blanket in the wicker chair for anyone who sits down.
+Vor jedem Gartentor ist der Schnee weg. Vor deinem auch.
+= The snow has been cleared outside every garden gate. Outside yours as well.
+Eine Hecke mit Schneehaube
+= A hedge with a cap of snow
+Die Hecke trägt eine Haube aus Schnee, überall gleich hoch. Walter hat nachgemessen.
+= The hedge is wearing a cap of snow, the same height all the way along. Walter has measured it.
+Kräuterbeete unter Stroh
+= Herb beds under straw
+Der Lehmofen ist noch warm. Im Schnee davor sind viele Fußspuren.
+= The clay oven is still warm. There are a lot of footprints in the snow in front of it.
+Ein blaues Becken
+= A blue pool
+Liegestuhl mit Schneehaube
+= Deckchair with a cap of snow
+Am Becken steht ein Schild: „Löschwasserteich. Genehmigt.“ Darunter klein: „Baden sinngemäß erlaubt.“
+= There is a sign by the pool: “Fire pond. Approved.” Below it, in small letters: “Bathing permitted accordingly.”
+Eine dichte Tür
+= A proper door
+An der Tür hängt eine Hausnummer. Drinnen steht ein Weihnachtsbaum aus Draht.
+= There is a house number on the door. Inside there is a Christmas tree made of wire.
+Bienenkästen mit Schneemütze
+= Beehives in snow caps
+Eine Grube, die ein Teich wird
+= A pit that is going to be a pond
+Wo der Teich war, ist wieder eine Grube. Ein Schild sagt: „Heinz kommt im Mai.“
+= There is a pit again where the pond used to be. A sign says: “Heinz is coming in May.”
+Dusche mit Namensschild
+= Shower with a name tag
+Altes Auto unter Schnee
+= Old car under the snow
+Leeres Regal für Zwerge
+= Empty shelf for gnomes
+Strauch im Wollmantel
+= Shrub in a woollen coat
+Großer Kübel im Wollmantel
+= Large tub in a woollen coat
+Mast mit Lichterkette
+= Post with fairy lights
+Imbiss von Hannes
+= Hannes’ snack table
+Kochplatte mit Suppentöpfen
+= Hotplate with soup pots
+Bank am Imbiss
+= Bench by the snack table
+Kübelpflanze im Winterquartier
+= Potted plant in winter quarters
+Topfpalme im Winterquartier
+= Potted palm in winter quarters
+Eimer mit Setzlingen
+= Bucket of seedlings
+Beet unter Tannenzweigen
+= Bed under fir branches
+Minze unter Packstroh
+= Mint under packing straw
+Thymian unter Packstroh
+= Thyme under packing straw
+Koriander unter Packstroh
+= Coriander under packing straw
+Teichgrube
+= Pond pit
+Löschwasserteich
+= Fire pond
+auf der verschneiten Festwiese
+= on the snowy party lawn
+an Halms Korbsessel
+= by Halm’s wicker chair
+an der Kochplatte
+= at the hotplate
+am Löschwasserteich
+= by the fire pond
+an der Teichgrube
+= by the pond pit
+an der Bank vor dem Imbiss
+= by the bench in front of the snack table
+hinter dem Imbiss
+= behind the snack table
+bei Kasimir
+= next to Kasimir
+am leeren Zwergenregal
+= by the empty gnome shelf
+Laternen und Lichterketten in der ganzen Anlage
+= Lanterns and fairy lights all over the gardens
+Vorsitzende, vorläufig
+= The chair, for the time being
+Der Koch mit dem Imbiss
+= The cook with the snack stand
+Der Platzwart
+= The groundsman
+Briefträger im Ruhestand
+= Retired postman
+Kleingartenanlage Abendfrieden im Winter
+= Evenrest Gardens in winter
+Vereinsheim
+= Clubhouse
+Pokalschrank
+= Trophy cabinet
+Schreibtisch am Fenster
+= Desk by the window
+Waschhaus
+= Washhouse
+Zwei Waschbecken
+= Two washbasins
+Kernseife an einer Schnur
+= Soap on a string
+Geräteschuppen
+= Tool shed
+Kiste mit der Aufschrift „Belege“
+= Crate marked “Receipts”
+Gestapelte Stühle
+= Stacked chairs
+Torplatz
+= Gate square
+Eisernes Vereinstor
+= The society's iron gate
+Hauptweg
+= Main path
+Schaukasten
+= Display case
+Rosengarten
+= Rose garden
+Ein alter Birnbaum
+= An old pear tree
+Festwiese
+= Party lawn
+Gewächshaus
+= Greenhouse
+Pflanztisch
+= Potting table
+Halms Korbsessel
+= Halm's wicker armchair
+Nebenweg
+= Side path
+Niedrige Gartentore
+= Low garden gates
+Walters Klappstuhl
+= Walter's folding chair
+Heckengarten
+= Hedge garden
+Ein alter gelber Briefkasten
+= An old yellow letter box
+Gartentisch
+= Garden table
+Kräutergarten
+= Herb garden
+Lehmofen
+= Clay oven
+Regal mit Einmachgläsern
+= Shelf of preserving jars
+Liegewiese
+= Sunbathing lawn
+Laube
+= Cabin
+Schmales Bett
+= Narrow bed
+Kleiderschrank
+= Wardrobe
+Teichgarten
+= Pond garden
+Tür zum Vereinsheim
+= Door to the clubhouse
+Tür zum Waschhaus
+= Door to the washhouse
+Tür zum Geräteschuppen
+= Door to the tool shed
+Zugang zum Torplatz
+= Way to the gate square
+Rosentor
+= Rose gate
+Lücke zur Festwiese
+= Gap to the party lawn
+Tor zur Festwiese
+= Gate to the party lawn
+Vordere Glastür
+= Front glass door
+Hintere Glastür
+= Back glass door
+Hinteres Tor der Festwiese
+= Back gate of the party lawn
+Walters Gartentor
+= Walter's garden gate
+Hannes’ Gartentor
+= Hannes's garden gate
+Juttas Gartentor
+= Jutta's garden gate
+Laubentür
+= Cabin door
+Tor zum Teichgarten
+= Gate to the pond garden
+Seitentür der Laube
+= Side door of the cabin
+Regal mit Protokollen
+= Shelf of minutes
+Ausgabe mit Tassen
+= Serving counter with cups
+Kaffeemaschine
+= Coffee machine
+Uhr, die vorgeht
+= Clock that is fast
+Lampe im Vereinsheim
+= Lamp in the clubhouse
+Zähltisch
+= Counting table
+Sofa
+= Sofa
+Waschbecken
+= Washbasin
+Holzbank
+= Wooden bench
+Regal mit Blumentöpfen
+= Shelf of flowerpots
+Schrank mit Werkzeug
+= Cupboard of tools
+Lampe im Geräteschuppen
+= Lamp in the tool shed
+Rasenmäher unter einer Decke
+= Lawnmower under a blanket
+Vereinstor
+= The society's gate
+Bank am Hauptweg
+= Bench on the main path
+Laterne im Rosengarten
+= Lantern in the rose garden
+Birnbaum
+= Pear tree
+Rosenbank
+= Rose bench
+Lampe im Gewächshaus
+= Lamp in the greenhouse
+Ständer mit Geräten
+= Rack of tools
+Busch
+= Bush
+Walters Hecke
+= Walter's hedge
+Alter gelber Briefkasten
+= Old yellow letter box
+Kochplatte
+= Hotplate
+Korbstuhl
+= Wicker chair
+Laterne im Kräutergarten
+= Lantern in the herb garden
+Lampe mit Muscheln
+= Lamp with seashells
+Rüdigers Kleiderschrank
+= Rüdiger's wardrobe
+Lampe in der Laube
+= Lamp in the cabin
+Bienenkasten
+= Beehive
+am Pokalschrank
+= by the trophy cabinet
+am Zähltisch
+= at the counting table
+am Schreibtisch am Fenster
+= at the desk by the window
+im Waschhaus
+= in the washhouse
+in der Mitte des Geräteschuppens
+= in the middle of the tool shed
+an der Kiste mit den Belegen
+= by the crate of receipts
+am Vereinstor
+= by the society's gate
+am Schaukasten
+= by the display case
+an der Bank am Hauptweg
+= by the bench on the main path
+vor dem Gewächshaus
+= in front of the greenhouse
+an der Rosenbank
+= by the rose bench
+unter dem Birnbaum
+= under the pear tree
+am Pflanztisch
+= at the potting table
+am Ständer mit den Geräten
+= by the rack of tools
+an Walters Klappstuhl
+= by Walter's folding chair
+im Heckengarten
+= in the hedge garden
+am alten gelben Briefkasten
+= by the old yellow letter box
+am Regal mit den Einmachgläsern
+= by the shelf of preserving jars
+am Lehmofen
+= by the clay oven
+am Korbstuhl
+= by the wicker chair
+am Liegestuhl
+= by the deckchair
+an Rüdigers Kleiderschrank
+= by Rüdiger's wardrobe
+an den Bienenkästen
+= by the beehives
+Der Kommissar / Die Kommissarin
+= The Inspector
+Hannes
+= Hannes
+Hannes Löffler
+= Hannes Löffler
+Rüdiger
+= Rüdiger
+Rüdiger Hecht
+= Rüdiger Hecht
+Gisela
+= Gisela
+Gisela Dorn
+= Gisela Dorn
+Die Rosenkönigin
+= The queen of roses
+Hilde
+= Hilde
+Hildegard Morgenstern
+= Hildegard Morgenstern
+Das älteste Mitglied
+= The oldest member
+Tarek
+= Tarek
+Tarek Haddad
+= Tarek Haddad
+Der Imker
+= The beekeeper
+
+// Das Gefängnis heute (content/ermittlung/orte/gefaengnis_heute)
+@ort gefaengnis_heute
+JUT-ta
+= YOO-ta
+Zimmer elf
+= Room eleven
+Zwölf Ordner
+= Twelve files
+ein Tisch
+= a table
+Zwölf Ordner mit gleichen Etiketten. Vor dem Tisch stehen zwei Stühle, und einer davon ist frei.
+= Twelve files with identical labels. There are two chairs at the table, and one of them is free.
+Bücherstube
+= Book room
+Regal mit Krimis
+= Shelf of crime novels
+Ein Regal voller Krimis. Auf jedem klebte ein Zettel, wer es war. Jemand hat sie alle wieder abgemacht.
+= A shelf full of crime novels. Every one had a note on it saying who did it. Somebody has taken them all off again.
+Werkstatt
+= Workshop
+Werkbank
+= Workbench
+Farbeimer
+= Paint buckets
+Hier werden Vogelhäuser gebaut. Sie haben alle eine Tür, die sich von innen öffnen lässt.
+= They build birdhouses in here. All of them have a door that opens from the inside.
+Küche
+= Kitchen
+ein großer Suppenkessel
+= a large soup kettle
+Ausgabe
+= Serving counter
+Kühlschrank
+= Fridge
+Ein Kessel, so groß wie eine Badewanne. Darüber hängt ein Plan, in dem jede Kartoffel eine Zeile hat.
+= A kettle the size of a bathtub. Above it hangs a chart in which every potato has its own line.
+Flur
+= Corridor
+Türen mit Namensschildern
+= Doors with name plates
+Lampen
+= Lamps
+Aushang
+= Notice
+Ein langer Flur. An jeder Tür steht ein Name statt einer Nummer.
+= A long corridor. Every door has a name on it instead of a number.
+Dienstzimmer
+= Staff room
+Ordner
+= Files
+Heizofen
+= Heater
+Ein Schreibtisch, eine Kanne Tee und ein Stapel Post. Kein Brief hat ein Loch.
+= A desk, a pot of tea and a pile of post. None of the letters has a hole in it.
+Schließfächer
+= Lockers
+Ein Pult, eine Bank und sehr viele kleine Schließfächer. Es riecht nach Bohnerwachs und Suppe.
+= A desk, a bench and a great many small lockers. It smells of floor polish and soup.
+Topfpflanze
+= Potted plant
+Ein langer Tisch ohne Leiste. Man darf sich die Hand geben. Es steht sogar auf einem Schild.
+= A long table with no bar across it. You are allowed to shake hands. There is even a sign that says so.
+Regale mit Kartons
+= Shelves of boxes
+Regale voller Kartons. In einem liegt ein roter Fingerhut. Er ist nur ausgeliehen.
+= Shelves full of boxes. In one of them there is a red thimble. It is only on loan.
+Ein eisernes Tor, eine Laterne und eine Bank. Jemand hat den Schnee davon gewischt.
+= An iron gate, a lantern and a bench. Somebody has wiped the snow off it.
+Hof
+= Yard
+Rundweg im Schnee
+= Circular path in the snow
+Ein Rundweg, in den Schnee getreten. In der Mitte steht ein Busch, und er trägt einen rosa Wollmantel.
+= A circular path trodden into the snow. In the middle stands a bush, and it is wearing a pink woollen coat.
+Bett mit glatter Decke
+= Bed with a smooth blanket
+Tisch mit zwölf Ordnern
+= Table with twelve files
+Papierkorb
+= Waste-paper basket
+Werkbank mit Vogelhäusern
+= Workbench with birdhouses
+Eimer mit Farbe
+= Bucket of paint
+Kochplatte mit Suppenkessel
+= Hotplate with soup kettle
+Arbeitsplatte mit Teig
+= Worktop with dough
+Ausgabe mit Tabletts
+= Counter with trays
+Kiste mit Kartoffeln
+= Crate of potatoes
+Kiste mit Zwiebeln
+= Crate of onions
+Lampe
+= Lamp
+Kiste mit Spielen
+= Box of games
+Regal mit Ordnern
+= Shelf of files
+Buchsbaum im Schnee
+= Box tree in the snow
+Busch im Wollmantel
+= Bush in a woollen coat
+Pult mit dem Küchenbuch
+= Desk with the kitchen ledger
+Zweiter Stuhl
+= Second chair
+an den Schließfächern
+= by the lockers
+am Regal mit den Ordnern
+= by the shelf of files
+im Flur
+= in the corridor
+vor der Bücherstube
+= outside the book room
+vor dem Aushang
+= in front of the notice
+hinten im Flur
+= at the far end of the corridor
+an der Bank im Flur
+= by the bench in the corridor
+in Zimmer elf
+= in room eleven
+am Tisch in Zimmer elf
+= at the table in room eleven
+in der Bücherstube
+= in the book room
+in der Werkstatt
+= in the workshop
+am Suppenkessel
+= by the soup kettle
+an der Ausgabe
+= at the serving counter
+auf dem Hocker am Fenster
+= on the stool by the window
+Frau Adeyemi
+= Ms. Adeyemi
+Grace Adeyemi
+= Grace Adeyemi
+Hat heute Dienst
+= On duty today
+Bruno
+= Bruno
+Bruno Zuckmantel
+= Bruno Zuckmantel
+Der Koch, noch elf Monate
+= The cook, eleven months to go
+Jutta
+= Jutta
+Jutta Pfennig
+= Jutta Pfennig
+Führt das Küchenbuch
+= Keeps the kitchen ledger
+Die Haftanstalt am Stadtrand
+= The prison on the edge of town
+
+// Das Frauengefängnis in Kairo und der Rahmen von „Das rote Siegel“
+@ort gefaengnis_kairo
+Um zwanzig vor elf knistert das Funkgerät. Die Polizei in Kairo sagt: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“
+= At twenty to eleven the radio crackles. The police in Cairo say: “Nobody can get through before sunrise. You know about these things. So go ahead and dig up the culprit.”
+Frau Hosni
+= Mrs Hosni
+Dalila Hosni
+= Dalila Hosni
+Die Leiterin
+= The governor
+Madame Colette
+= Madame Colette
+Colette Rossignol
+= Colette Rossignol
+Tisch mit Farbflecken
+= Table with paint stains
+Eine Pritsche, ein Tisch und eine Wand voller Bilderrahmen. Die Rahmen sind mit Kreide gemalt.
+= A bunk, a table and a wall full of picture frames. The frames are drawn in chalk.
+Die Decke ist Kante auf Kante gefaltet. Auf dem Tisch liegt ein Bleistift, so kurz wie ein Fingernagel.
+= The blanket is folded edge to edge. On the table lies a pencil as short as a fingernail.
+Leer. Auf der Fensterbank wohnt eine Taube. Sie zahlt nichts.
+= Empty. A pigeon lives on the window sill. It doesn’t pay.
+Zwei Bottiche und zwölf Leinen voller Laken. Es ist der kühlste Ort der Stadt.
+= Two tubs and twelve lines full of sheets. It is the coolest place in the city.
+Ein langer Gang mit runder Decke. Durch kleine Löcher fällt das Licht in Münzen auf den Boden.
+= A long corridor with a rounded ceiling. Through small holes the light falls on the floor in coins.
+Regal mit Büchern
+= Bookshelf
+Ein Schreibtisch, ein Regal voller Romane und eine Kanne Hibiskustee. Vorschriften gibt es auch, eine Seite.
+= A desk, a shelf full of novels and a pot of hibiscus tea. There are regulations too, one page of them.
+Regale voller Schachteln, jede mit einem Namen darauf. Nummern gibt es hier nicht.
+= Shelves full of boxes, each with a name on it. There are no numbers here.
+Ein eisernes Tor, eine Laterne und eine Bank im Schatten. Der Schatten ist um elf Uhr vergeben.
+= An iron gate, a lantern and a bench in the shade. By eleven o’clock the shade is taken.
+Ein Rundweg im Sand. In der Mitte wächst ein einziger Busch, und alle gießen ihn.
+= A circular path in the sand. A single bush grows in the middle, and everybody waters it.
+Hausordnung, eine Seite
+= House rules, one page
+Regal mit Romanen
+= Shelf of novels
+Ofen mit Teekanne
+= Stove with a teapot

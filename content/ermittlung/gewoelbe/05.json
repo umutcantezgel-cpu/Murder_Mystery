@@ -1208,8 +1208,14 @@
    "text": [
     "Sieh auf Azads Bild ganz genau hin. Zwei müssen es sein."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Es muss aus Wolle sein. Cord zählt nicht, und Filz auch nicht.",
+    "Einer steht ganz hinten und ruft etwas. Eine sitzt vorn und schreibt.",
+    "Jonas und Merle."
+   ],
+   "geloest": [
+    "Ein Pullover, glatt wie ein Blatt. Und eine Jacke, dick und verschlungen wie ein Hefezopf. Der Burgwart hat nur die Farbe gesagt."
+   ],
    "loesung": [
     1,
     4
@@ -1230,8 +1236,14 @@
    "text": [
     "Vier Karten sind durcheinandergeraten. Ordne sie den Leuten zu, die im Turm waren."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit den leisen Schuhen an.",
+    "Zwei haben dieselben Stiefel. Wer von beiden ist gestolpert?",
+    "Glatt ist Rojda, Kreuz ist Adnan, vollzählig ist Jonas, verwischt ist Merle."
+   ],
+   "geloest": [
+    "Henrik legt die vier Karten nebeneinander. „Zwei Hirsche mit demselben Tritt“, sagt er. „Das gibt es. Aber keine zwei nutzen sich gleich ab.“"
+   ],
    "links": [
     "Glatte Sohle, darauf ein Kringel Punsch",
     "Kreuzprofil, breit wie ein Backblech",

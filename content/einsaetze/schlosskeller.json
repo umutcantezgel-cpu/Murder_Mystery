@@ -1,0 +1,1025 @@
+{
+ "haus": {
+  "titel": "Die letzte Zeile",
+  "text": "Hedwig ist 91 und hat vergessen, wie ihre Torte geht. Das Rezept liegt im Schlosskeller, und die letzte Zeile fehlt. Drei Nächte mit Mehl an den Fingern."
+ },
+ "einsaetze": [
+  {
+   "titel": "Hedwigs Buch",
+   "untertitel": "Schreib ein Rezept ab, das nicht mehr ihr gehört",
+   "auftrag": [
+    "Fünfzig Jahre lang hat Hedwig hier unten gekocht. Dann wurde der Keller verpachtet, mit Töpfen, Stühlen und dem Rezeptbuch. Am Sonntag wird sie 92 und möchte ihre Torte backen. Sie weiß nur nicht mehr, wie.",
+    "Der neue Wirt hat gesagt: Betriebsgeheimnis. Abschreiben ist nicht stehlen, findet Hedwig. Sie hat dir einen Bleistift mitgegeben."
+   ],
+   "start": [
+    14.5,
+    21.5
+   ],
+   "ausgang": [
+    15.5,
+    20.5
+   ],
+   "zeit": 140,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_wirt",
+     "name": "Der Wirt",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      14.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        8.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_putz",
+     "name": "Die Reinigungskraft",
+     "look": {
+      "coat": "#8a4a6a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Kittel, Turnschuhe",
+      "feature": "Kopftuch, Kopfhörer"
+     },
+     "start": [
+      2.5,
+      17.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "kasse",
+     "titel": "Finde heraus, wo das Buch steht",
+     "name": "Die Zettel an der Theke",
+     "ort": "theke_16",
+     "art": "ansehen",
+     "was": "zettel",
+     "text": "„Buch in die Vitrine zu dem anderen alten Kram. Sieht gut aus.“ Hedwig wird nicht erfahren, dass jemand ihr Buch Kram genannt hat."
+    },
+    {
+     "id": "vitrine",
+     "titel": "Schreib das Rezept ab",
+     "name": "Die Schauvitrine im Turmgang",
+     "ort": "vitrine",
+     "art": "handgriff",
+     "nach": [
+      "kasse"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "sk1_vitrine",
+       "titel": "Die Vitrine",
+       "auftrag": "Ein Schlösschen für Ausstellungsstücke. Ganz vorsichtig.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Die Tortenseite",
+       "auftrag": "Butterflecken zeigen die besten Seiten. Finde die Torte.",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "seite",
+         "was": "halbblatt",
+         "x": 56,
+         "y": 58,
+         "name": "„Mitternachtstorte“",
+         "text": "Mehl, Butter, Kirschen, alles da. Aber unten ist das Blatt abgeschnitten, sauber, mit einer Schere.",
+         "gross": 1.6,
+         "dreh": -6
+        }
+       ],
+       "dinge": [
+        {
+         "was": "buch",
+         "x": 54,
+         "y": 56,
+         "lose": true,
+         "ueber": "seite",
+         "gross": 2.0,
+         "farbe": "6A3A2E"
+        },
+        {
+         "was": "muenze",
+         "x": 20,
+         "y": 28
+        },
+        {
+         "was": "ring",
+         "x": 84,
+         "y": 30
+        },
+        {
+         "was": "loeffel",
+         "x": 26,
+         "y": 74,
+         "dreh": 50
+        },
+        {
+         "was": "fingerhut",
+         "x": 82,
+         "y": 76
+        },
+        {
+         "was": "kerze",
+         "x": 46,
+         "y": 24,
+         "dreh": 80
+        }
+       ],
+       "grundfarbe": "3E2A44"
+      }
+     ],
+     "was": "halbblatt",
+     "text": "Du schreibst alles ab, Zeile für Zeile. Nach „Zum Schluss aber“ hört das Blatt auf. Zum Schluss aber was?"
+    },
+    {
+     "id": "tafel",
+     "titel": "Lies den Plan im Ostsaal",
+     "name": "Die Wandtafel",
+     "ort": [
+      24.5,
+      10.5
+     ],
+     "art": "ansehen",
+     "nach": [
+      "vitrine"
+     ],
+     "was": "karte",
+     "text": "„Sonntag: geschlossene Gesellschaft. Torte vom Großhändler, zwölf Stück, gefroren.“ Am Sonntag ist Hedwigs Geburtstag. In ihrem Keller. Mit gefrorener Torte."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "regal_mitte",
+     "was": "einmachglas",
+     "name": "Kirschen von 1998",
+     "text": "Auf dem Deckel steht: „Für etwas Wichtiges.“ Es war wohl noch nichts wichtig genug.",
+     "farbe": "8A2A3A"
+    },
+    {
+     "id": "f2",
+     "ort": "anrichte",
+     "was": "fingerhut",
+     "name": "Ein Fingerhut im Kerzenständer",
+     "text": "Damit hat Hedwig den Zucker abgemessen. „Drei Fingerhut“ steht im Rezept. Jetzt ergibt das Sinn."
+    },
+    {
+     "id": "f3",
+     "ort": "ost_tafel_22_15",
+     "was": "loeffel",
+     "name": "Ein Löffel mit Gravur",
+     "text": "„H und E, 1957.“ Er liegt unter dem Tischtuch, an einem Platz, den niemand deckt.",
+     "farbe": "C4C8CC"
+    }
+   ],
+   "verstecke": {
+    "getraenkekisten": "Hinter den Kisten",
+    "ruestung": "Hinter der Rüstung",
+    "jackenstaender": "Zwischen den Jacken",
+    "regal_ost": "Hinter dem Regal",
+    "linkes_buffet_15": "Unter dem Buffettisch",
+    "west_tafel_3_16": "Unter der Tafel"
+   },
+   "geraete": {
+    "sicherungskasten": {
+     "tun": "Sicherung herausdrehen",
+     "weite": 4,
+     "strom": true,
+     "klang": "schalter"
+    }
+   },
+   "ende": {
+    "gut": "Hedwig liest das Rezept mit dem Finger. Bei „Zum Schluss aber“ bleibt er stehen. „Das hat Emil abgeschnitten“, sagt sie. „Mein Mann. Er hat gesagt, das kriegt niemand außer mir.“ Sie überlegt. „Aber er hat nie gesagt, wo er es hingetan hat.“",
+    "gesehen": "Der Wirt hat jetzt ein Schild an der Tür: „Rezepte werden nicht verkauft.“ Hedwig lacht darüber, bis sie an die Stelle „Zum Schluss aber“ kommt. „Das hat Emil abgeschnitten“, sagt sie. „Mein Mann. Er hat nie gesagt, wo er es hingetan hat.“"
+   },
+   "id": "schlosskeller_1",
+   "nr": 1
+  },
+  {
+   "titel": "Emils Versteck",
+   "untertitel": "Finde die Zeile, die nur Hedwig lesen soll",
+   "auftrag": [
+    "Emil war Uhrmacher und hat nie etwas einfach hingelegt. Hedwig hat dir gezeigt, was er ihr hinterlassen hat: zwei Pappscheiben mit Buchstaben und einen Satz, den keiner versteht.",
+    "Sie hat ihn dir vorgelesen. „Er hat gesagt, ich finde den Schlüssel dort, wo ich ihn zum ersten Mal nass gemacht habe.“ Sie wurde ein bisschen rot dabei."
+   ],
+   "start": [
+    14.5,
+    21.5
+   ],
+   "ausgang": [
+    15.5,
+    20.5
+   ],
+   "zeit": 170,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_wirt",
+     "name": "Der Wirt",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        14.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_putz",
+     "name": "Die Reinigungskraft",
+     "look": {
+      "coat": "#8a4a6a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Kittel, Turnschuhe",
+      "feature": "Kopftuch, Kopfhörer"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        18.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        1.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        1.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_makler",
+     "name": "Der Mann mit dem Klemmbrett",
+     "look": {
+      "coat": "#4a5468",
+      "skin": "#edd0b4",
+      "hair": "#a8885a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grauer Anzug, gelbe Krawatte",
+      "feature": "Klemmbrett, Zollstock"
+     },
+     "start": [
+      2.5,
+      4.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "spuele",
+     "titel": "Such dort, wo Emil nass wurde",
+     "name": "Die alte Spüle",
+     "ort": "spuele",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Unter der Spüle",
+       "auftrag": "1957 stand er hier und Hedwig hatte den Schlauch.",
+       "grund": "fliesen",
+       "funde": [
+        {
+         "id": "zahl",
+         "was": "zahnrad",
+         "x": 64,
+         "y": 58,
+         "name": "Ein Zahnrad am Abflussrohr",
+         "text": "Es ist festgelötet. Sieben Zähne. Emil hat nie etwas ohne Grund angelötet.",
+         "gross": 1.4,
+         "sicht": "lampe"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 26,
+         "y": 64,
+         "gross": 1.3,
+         "farbe": "9AB0B8"
+        },
+        {
+         "was": "topfdeckel",
+         "x": 80,
+         "y": 28,
+         "gross": 1.2
+        },
+        {
+         "was": "flaeschchen",
+         "x": 30,
+         "y": 28
+        },
+        {
+         "was": "schraube",
+         "x": 48,
+         "y": 80
+        },
+        {
+         "was": "spinnwebe",
+         "x": 86,
+         "y": 80
+        },
+        {
+         "was": "glassplitter",
+         "x": 48,
+         "y": 36
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "zahnrad",
+     "text": "Sieben Zähne. Die Zahl sieben also. Du siehst die beiden vor dir: einen klatschnassen Uhrmacher und eine Köchin, die lacht."
+    },
+    {
+     "id": "scheibe",
+     "titel": "Entschlüssle Emils Satz am Kamin",
+     "name": "Die Kamin-Nische",
+     "ort": "kamin",
+     "art": "handgriff",
+     "nach": [
+      "spuele"
+     ],
+     "szenen": [
+      {
+       "handgriff": "scheibe",
+       "id": "sk2_scheibe",
+       "titel": "Emils Scheiben",
+       "auftrag": "Dreh die Scheibe, bis der Satz lesbar wird.",
+       "klartext": "SCHAU DEM RITTER UNTER DEN KRAGEN",
+       "schluessel": 7,
+       "text": [
+        "Das Zahnrad unter der Spüle hatte sieben Zähne."
+       ],
+       "hilfen": [
+        "Zähl die Zähne.",
+        "Sieben Schritte weiter."
+       ]
+      }
+     ],
+     "was": "plan",
+     "text": "Der Ritter im Turmgang. Seit sechzig Jahren laufen Leute an ihm vorbei, die nicht wissen, dass er ein Briefkasten ist."
+    },
+    {
+     "id": "ritter",
+     "titel": "Schau dem Ritter unter den Kragen",
+     "name": "Die Ritterrüstung",
+     "ort": "ruestung",
+     "art": "handgriff",
+     "nach": [
+      "scheibe"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "sk2_zeile",
+       "titel": "Emils Zeile",
+       "auftrag": "Das Papier ist brüchig. Leg es behutsam zusammen.",
+       "schrift": "hand",
+       "format": "streifen",
+       "teile": 6,
+       "text": "Zum Schluss aber:\nzwei Teller.\nAllein schmeckt sie nicht.\nDein E.",
+       "stellen": [
+        {
+         "id": "teller",
+         "worte": "zwei Teller",
+         "name": "Die letzte Zutat",
+         "text": "Kein Zucker, kein Gewürz. Zwei Teller."
+        }
+       ],
+       "frage": "Was ist die letzte Zutat? Tippe sie an."
+      }
+     ],
+     "was": "zettel",
+     "text": "Du liest es und liest es noch einmal. Dann faltest du das Papier so vorsichtig, wie du noch nie etwas gefaltet hast.",
+     "wahl": {
+      "frage": "Wie bekommt Hedwig die Zeile?",
+      "optionen": [
+       {
+        "id": "sk_hedwig",
+        "text": "Ich bringe sie ihr morgen früh",
+        "folge": "Sie soll sie als Erste lesen. Es war immer nur für sie. Danach will sie wissen, wie der Wirt heißt und ob er abends ans Telefon geht."
+       },
+       {
+        "id": "sk_warten",
+        "text": "Sie liegt am Sonntag unter der Torte",
+        "folge": "Emil hätte es auch spannend gemacht. Du steckst sie ein und sagst Hedwig nur: „Fast.“"
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "anrichte_ost",
+     "was": "uhr",
+     "name": "Eine Eieruhr mit zu vielen Zeigern",
+     "text": "Emil hat sie umgebaut. Sie zeigt an, wann das Ei fertig ist, wann der Bus fährt und wann Hedwig Feierabend hat."
+    },
+    {
+     "id": "f2",
+     "ort": "regal_torte",
+     "was": "schachtel",
+     "name": "Die Torte vom Großhändler",
+     "text": "Zutatenliste: 41 Wörter. Kirschen sind nicht dabei."
+    },
+    {
+     "id": "f3",
+     "ort": "vitrine",
+     "was": "foto",
+     "name": "Ein Bild von einem nassen Mann",
+     "text": "Er steht vor der Spüle und strahlt. Auf der Rückseite: „1957. Sie hat mich angesehen.“"
+    }
+   ],
+   "verstecke": {
+    "getraenkekisten": "Hinter den Kisten",
+    "jackenstaender": "Zwischen den Jacken",
+    "regal_ost": "Hinter dem Regal",
+    "linkes_buffet_15": "Unter dem Buffettisch",
+    "west_tafel_3_16": "Unter der Tafel"
+   },
+   "geraete": {
+    "sicherungskasten": {
+     "tun": "Sicherung herausdrehen",
+     "weite": 4,
+     "strom": true,
+     "klang": "schalter"
+    }
+   },
+   "ende": {
+    "gut": "Hedwig hält deinen Zettel mit den Zutaten in der Hand. „Fünfzig Jahre habe ich die Torte für andere gemacht“, sagt sie. „Und er hat immer gewartet, bis alle weg waren.“ Dann steht sie auf und sucht ihre Schürze.",
+    "gesehen": "Der Wirt fragt im ganzen Ort, wer sich für alte Rüstungen interessiert. Hedwig sagt: „Ich.“ Er wird rot, denn sie hat ihm früher Pudding gegeben. Dann steht sie auf und sucht ihre Schürze."
+   },
+   "id": "schlosskeller_2",
+   "nr": 2
+  },
+  {
+   "titel": "Mitternachtstorte",
+   "untertitel": "Back die Torte dort, wo sie hingehört",
+   "auftrag": [
+    "Samstagnacht. Hedwig sitzt draußen im Auto, mit Decke und Fernglas. Sie sagt an, du backst. Ihr alter Ofen steht noch da, und er kennt nur eine Temperatur: ihre.",
+    "Wenn die Gesellschaft morgen den Saal betritt, soll ihre Torte auf der Tafel stehen und nicht die gefrorene. Mit zwei Tellern."
+   ],
+   "start": [
+    14.5,
+    21.5
+   ],
+   "ausgang": [
+    15.5,
+    20.5
+   ],
+   "zeit": 210,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_wirt",
+     "name": "Der Wirt",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      14.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        8.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ]
+      },
+      {
+       "ort": [
+        9.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 1.1,
+     "wenn": "!sk_hedwig"
+    },
+    {
+     "id": "w_wirt2",
+     "name": "Der Wirt",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 10,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        18.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "sk_hedwig"
+    },
+    {
+     "id": "w_makler",
+     "name": "Der Mann mit dem Klemmbrett",
+     "look": {
+      "coat": "#4a5468",
+      "skin": "#edd0b4",
+      "hair": "#a8885a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grauer Anzug, gelbe Krawatte",
+      "feature": "Klemmbrett, Zollstock"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        17.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_putz",
+     "name": "Die Reinigungskraft",
+     "look": {
+      "coat": "#8a4a6a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Kittel, Turnschuhe",
+      "feature": "Kopftuch, Kopfhörer"
+     },
+     "start": [
+      2.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        2.5,
+        9.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        2.5,
+        4.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.95
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "zutaten",
+     "titel": "Hol die Zutaten aus dem Vorratsraum",
+     "name": "Das Regal mit Vorräten",
+     "ort": "regal_mitte",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Drei Dinge fehlen",
+       "auftrag": "Kirschen, Zimt und den Fingerhut für den Zucker.",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "kirschen",
+         "was": "einmachglas",
+         "x": 26,
+         "y": 40,
+         "name": "Die Kirschen von 1998",
+         "text": "„Für etwas Wichtiges.“ Heute.",
+         "farbe": "8A2A3A",
+         "gross": 1.2
+        },
+        {
+         "id": "zimt",
+         "was": "zimtstange",
+         "x": 74,
+         "y": 70,
+         "name": "Zimt",
+         "text": "Eine Stange. Hedwig sagt: „Nicht zwei. Emil musste davon niesen.“",
+         "gross": 1.1,
+         "dreh": 24
+        },
+        {
+         "id": "fingerhut",
+         "was": "fingerhut",
+         "x": 52,
+         "y": 62,
+         "name": "Der Fingerhut",
+         "text": "Drei davon, gestrichen.",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "sack",
+         "x": 50,
+         "y": 60,
+         "lose": true,
+         "ueber": "fingerhut",
+         "gross": 1.5
+        },
+        {
+         "was": "teedose",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "was": "einmachglas",
+         "x": 50,
+         "y": 26,
+         "farbe": "6A8A3A"
+        },
+        {
+         "was": "blechdose",
+         "x": 24,
+         "y": 80
+        },
+        {
+         "was": "kruemel",
+         "x": 62,
+         "y": 86
+        },
+        {
+         "was": "tuch",
+         "x": 76,
+         "y": 70,
+         "lose": true,
+         "ueber": "zimt",
+         "gross": 1.3,
+         "farbe": "C9B48A"
+        }
+       ]
+      }
+     ],
+     "gibt": "zutaten",
+     "was": "einmachglas",
+     "farbe": "8A2A3A",
+     "text": "Mehl, Butter und Eier bringst du mit, der Wirt soll nichts vermissen. Außer der gefrorenen Torte. Aber die wird niemand vermissen."
+    },
+    {
+     "id": "backen",
+     "titel": "Back die Torte an der Anrichte",
+     "name": "Hedwigs alte Anrichte",
+     "ort": "anrichte",
+     "art": "handgriff",
+     "nach": [
+      "zutaten"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "sk3_torte",
+       "titel": "Mitternachtstorte",
+       "auftrag": "Hedwig sagt an. Bring die Schritte in Ordnung.",
+       "text": [
+        "„Rühren kommt nach dem Schmelzen, Kind. Und die Kirschen erst, wenn der Teig nicht mehr schmollt.“"
+       ],
+       "teile": [
+        "Butter schmelzen, bis sie nach Sonntag riecht",
+        "Zucker und Eier hinein und rühren",
+        "Mehl dazu, bis der Teig nicht mehr schmollt",
+        "Kirschen hineinfallen lassen, alle",
+        "In den Ofen und nicht hineinsehen",
+        "Zum Schluss aber: zwei Teller"
+       ],
+       "hilfen": [
+        "Mit der Butter fängt es an.",
+        "Erst wenn das Mehl drin ist, kommen die Kirschen."
+       ]
+      }
+     ],
+     "was": "torte",
+     "text": "Der ganze Keller riecht. Nach Butter, Kirschen und 1957. Oben im Auto lässt jemand das Fenster herunter und atmet ein."
+    },
+    {
+     "id": "tafel",
+     "titel": "Stell die Torte auf die Tafel im Ostsaal",
+     "name": "Die lange Tafel",
+     "ort": "ost_tafel_22_12",
+     "art": "legen",
+     "nach": [
+      "backen"
+     ],
+     "was": "teller",
+     "text": "In die Mitte. Davor zwei Teller und der Löffel mit „H und E, 1957“. Du rückst den zweiten Stuhl ein wenig heran, so wie man es für jemanden tut, der gleich kommt."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "getraenkekisten",
+     "was": "zettel",
+     "name": "Ein Zettel vom Wirt an sich selbst",
+     "text": "„Frau Hedwig einladen? Traue mich nicht. Sie wird sehen, dass ich den guten Topf verbrannt habe.“"
+    },
+    {
+     "id": "f2",
+     "ort": "teekocher",
+     "was": "topfdeckel",
+     "name": "Der gute Topf",
+     "text": "Schwarz bis zum Rand. Er hat ihn hinter dem Teekocher versteckt und mit einem Tuch zugedeckt wie einen Papagei."
+    },
+    {
+     "id": "f3",
+     "ort": "vitrine",
+     "was": "pokal",
+     "name": "Ein Pokal: „Beste Torte, 1961“",
+     "text": "Zweiter Platz steht klein darunter, durchgestrichen. Mit Emils Handschrift: „Unfug.“"
+    }
+   ],
+   "verstecke": {
+    "ruestung": "Hinter der Rüstung",
+    "jackenstaender": "Zwischen den Jacken",
+    "regal_ost": "Hinter dem Regal",
+    "linkes_buffet_15": "Unter dem Buffettisch",
+    "west_tafel_3_16": "Unter der Tafel"
+   },
+   "geraete": {
+    "sicherungskasten": {
+     "tun": "Sicherung herausdrehen",
+     "weite": 4,
+     "strom": true,
+     "klang": "schalter"
+    }
+   },
+   "ende": {
+    "gut": "Sonntag, zwei Uhr. Der Wirt macht die Tür auf, riecht und bleibt stehen. Dann sieht er Hedwig an der Tafel sitzen, vor zwei Tellern. Er nimmt die Mütze ab. „Der gute Topf“, sagt er leise. „Ich weiß“, sagt sie. „Setz dich.“",
+    "gesehen": "Der Wirt hat in der Nacht jemanden in seiner Küche gesehen und die Polizei nicht gerufen. „Einbrecher backen nicht“, sagt er am Sonntag zu Hedwig und schaut auf die zwei Teller. „Setz dich“, sagt sie."
+   },
+   "id": "schlosskeller_3",
+   "nr": 3
+  }
+ ]
+}

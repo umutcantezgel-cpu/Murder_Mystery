@@ -1,0 +1,26 @@
+{
+ "settingId": "gefaengnis_heute",
+ "schauplatz": "Die Haftanstalt am Stadtrand",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0b0e12",
+   "floor": "#6f7478",
+   "floorAlt": "#63686c",
+   "wall": "#4a5a58",
+   "wallTop": "#74857f",
+   "trim": "#c9c2ae",
+   "accent": "#e0a04a",
+   "light": "#fff0cc",
+   "danger": "#b3263a",
+   "text": "#f3f1e8",
+   "fog": "#1a222a"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.72,
+  "nachtLicht": 0.1,
+  "ratsraum": "gefaengnis_besuch",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

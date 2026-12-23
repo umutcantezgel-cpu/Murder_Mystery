@@ -1530,8 +1530,14 @@
    "text": [
     "Du kennst jetzt den Track und du kennst deine Ohren. Woher kam welches Geräusch?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Auf Emres Karte stehen nur Wind, Ketten und ein Schrei.",
+    "Was nicht auf der Karte steht, ist wirklich passiert.",
+    "Klimpern und Ruf sind echt. Ketten und Schrei sind vom Band."
+   ],
+   "geloest": [
+    "Der Burgwart hat recht. Er hat nie geschrien. Geschrien hat ein Lautsprecher, zwei Minuten zu spät."
+   ],
    "links": [
     "Ein Klimpern wie Silber auf Blech",
     "Das Rasseln der Ketten",
@@ -1588,8 +1594,14 @@
    "text": [
     "Die alte Sicherung schafft zehn. Alles darüber, und es knallt wieder. Welche vier Dinge dürfen an?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Kessel und Heizstrahler sind die Vielfraße. Lass sie aus.",
+    "Eins und drei und vier und zwei. Das passt genau.",
+    "Lichterkette, Kühlschrank, Treppe, Verstärker."
+   ],
+   "geloest": [
+    "„Den Kühlschrank zuerst“, ruft der Burgwart von oben auf der Treppe. Niemand weiß, wie er dorthin gekommen ist. Diyar führt ihn zurück zum Sessel."
+   ],
    "loesung": [
     0,
     2,

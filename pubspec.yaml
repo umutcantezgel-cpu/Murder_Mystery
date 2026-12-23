@@ -150,9 +150,14 @@ flutter:
     - content/ermittlung/gewoelbe/
     - content/ermittlung/orte/detektei/
     - content/ermittlung/orte/gefaengnis/
+    - content/ermittlung/orte/garten_winter/
+    - content/ermittlung/orte/gefaengnis_heute/
+    - content/ermittlung/orte/gefaengnis_kairo/
     - content/ermittlung/ravensmoor/
+    - content/ermittlung/abendfrieden/
     - content/ermittlung/schlosskeller/
     - content/ermittlung/siegel/
+    - content/ermittlung/nachtexpress/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/
@@ -197,6 +202,8 @@ flutter:
     - content/erzaehlung/siegel/
     - content/sprachen/
     - content/sprachen/en/
+    - content/einsaetze/
+    - content/einsaetze/en/
     - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/

@@ -2089,8 +2089,12 @@
    "art": "handgriff",
    "titel": "Was auf dem Schreibtisch liegt",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Halte die Lampe schräg. Flaches Licht zeigt, was eben war."
+   ],
+   "geloest": [
+    "Der wichtigste Brief seines Lebens lag genau hier. Jetzt liegt hier nur noch der Platz dafür."
+   ],
    "gibt": [
     "f_brieffehlt"
    ],
@@ -2199,8 +2203,13 @@
    "text": [
     "Auf jeder Flocke glänzt noch ein Stück Schrift. Ordne die Versuche vom ersten bis zum letzten. Lord Edmund wurde von Mal zu Mal ehrlicher."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der erste Versuch klingt wie ein Brief an die Bank.",
+    "Erst fremd, dann höflich, dann ein Name, dann die Wahrheit."
+   ],
+   "geloest": [
+    "Vier Anfänge. Wer A. auch ist, er oder sie hat Lord Edmund mehr Mut gekostet als alles andere in diesem Haus."
+   ],
    "teile": [
     "Sehr geehrter Herr, hiermit teile ich Ihnen mit",
     "Mein lieber Mann, es gibt da eine Angelegenheit",
@@ -2215,8 +2224,14 @@
    "text": [
     "Schließ die Augen. Vor fünf Stunden standest du genau hier. Wähle die drei Dinge, die jetzt nicht mehr im Zimmer sind."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Hirsch sieht noch immer beleidigt aus. Er ist also da.",
+    "Zähle die Soldaten. Und denk an den Brief auf dem Schreibtisch.",
+    "Brieföffner, Zinnsoldat, Brief."
+   ],
+   "geloest": [
+    "Du zählst zweimal. Zweiundzwanzig Soldaten. Auf dem Sims ist ein schmaler Strich ohne Staub, so lang wie eine Hand."
+   ],
    "loesung": [
     1,
     3,
@@ -2238,8 +2253,13 @@
    "text": [
     "So haben sie es dir gesagt. Ob es stimmt, ist eine andere Frage. Trage erst einmal ein, was sie behaupten."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Lies die acht Aussagen im Notizbuch noch einmal.",
+    "Zwei waren in der Bibliothek: eine am Pult, einer am Fenster. Zwei waren oben."
+   ],
+   "geloest": [
+    "Acht Menschen, sechs Zimmer, und alle waren woanders. Jemand davon hat dir etwas Falsches gesagt."
+   ],
    "links": [
     "Pell",
     "Doktor Marsh",

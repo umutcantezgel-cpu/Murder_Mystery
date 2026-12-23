@@ -1,0 +1,1312 @@
+{
+ "format": "ermittlung/1",
+ "id": "abendfrieden_06",
+ "akte": "abendfrieden",
+ "nr": 6,
+ "titel": "Zwei Töne",
+ "untertitel": "Acht Leute, acht Haken, und trotzdem ist jemand tot. Dann muss man den Menschen befragen, der die Haken gemacht hat.",
+ "minuten": 60,
+ "start": [
+  6.5,
+  4.5
+ ],
+ "zeit": "nacht",
+ "wetter": false,
+ "braucht": [
+  "af_streifen",
+  "af_zacken",
+  "af_sieben",
+  "af_protokoll",
+  "af_muenze",
+  "af_zwei_cent",
+  "af_jutta_frei",
+  "af_spaten",
+  "af_spaten_falsch",
+  "af_schrank_leer",
+  "af_vorsitz_jutta",
+  "af_sturm",
+  "af_inventar",
+  "af_nein",
+  "af_anderer_halm",
+  "af_plaetze"
+ ],
+ "nimmt": [
+  "af_zweites_blatt",
+  "af_jutta_sicher"
+ ],
+ "ende": [
+  "ereignis:e_kasimir"
+ ],
+ "tot": [
+  "halm"
+ ],
+ "vorspann": [
+  "Halb vier. Alle schlafen. Es klingt, als hätte jemand acht verschiedene Kaffeemaschinen angestellt.",
+  "An dieser Stelle fehlt in deinem Bericht eine Seite. Marlies hat es sofort bemerkt. „Sie haben hier etwas ausgelassen“, sagt sie. „Seite neun. Danach kommt elf.“",
+  "„Es war nicht wichtig“, sagst du.",
+  "Marlies sieht dich an, wie nur Marlies es kann. Also erzählst du es ihr.",
+  "Zwei Töne. Vier nach zehn, ein Zacken auf dem Papier. Sieben nach zehn, ein dumpfer Schlag auf dem Band. Dein Streifen hat den zweiten nicht gehört. Und das Band kennt den ersten nicht."
+ ],
+ "abspann": [
+  "Kasimir lächelt. Er hat Papierfusseln im Bart und eine Steuererklärung um den Bauch wie einen Schal.",
+  "Du hebst ihn heraus. Er ist schwer. In seinem Inneren klappert etwas Flaches.",
+  "Draußen singt der erste Vogel. Jemand steigt aus dem Wasser und wickelt sich in ein Handtuch."
+ ],
+ "personen": {
+  "halm": "bei_halm",
+  "jutta": [
+   9.5,
+   9.5
+  ],
+  "swantje": "am_schreibtisch_swantje",
+  "gisela": [
+   5.5,
+   6.5
+  ],
+  "walter": [
+   3.5,
+   6.5
+  ],
+  "hannes": [
+   8.5,
+   6.5
+  ],
+  "hilde": [
+   9.5,
+   6.5
+  ],
+  "ruediger": [
+   2.5,
+   5.5
+  ],
+  "tarek": [
+   2.5,
+   4.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "af_taub",
+   "titel": "Der Streifen war taub",
+   "text": "Nach fünf nach zehn hat jemand geschnieft, ein Bleistift lag plötzlich auf dem Tisch, und jemand hat sich geräuspert. Ich habe es selbst gehört. Auf dem Streifen steht davon nichts. Er war nicht glatt, weil es still war. Er war glatt, weil die Feder nicht mehr schreiben konnte.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_hut",
+   "titel": "Mein Strohhut",
+   "text": "Auf der Krempe ist ein feiner blauer Strich. Es ist die Tinte aus dem Messgerät. Ich habe den Hut um fünf nach zehn auf den Tisch gelegt, und zwar mitten auf die Feder. Der einzige Zeuge des Abends hatte meinen Hut auf dem Kopf.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_versuch",
+   "titel": "Der Versuch mit der Münze",
+   "text": "Eine kleine Münze fällt im Vereinsheim auf die Dielen, das Fenster ist offen. Auf dem Papier entsteht ein einziger spitzer Zacken. Es ist genau derselbe.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_liegt_noch",
+   "titel": "Zwei Cent unter dem Pokalschrank",
+   "text": "Sie liegen ganz hinten an der Fußleiste, sauber und ohne Staub. Seit gestern Abend also. Und niemand hat sie aufgehoben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_zwei_rollen",
+   "titel": "Zwei Münzrollen",
+   "text": "In zehn Minuten schafft Jutta zwölf. In der Kasse liegen zwei. Der Rest ist loses Kleingeld.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_swantje_zwei",
+   "titel": "Swantje hat danach nichts mehr gehört",
+   "text": "Zwei Rollen, dann die Münze, dann nichts. Kurz vor dem Ende saß Jutta wieder hinter ihr und war außer Atem.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_sieben_wahr",
+   "titel": "Es war um sieben nach zehn",
+   "text": "Der Zacken war eine Münze. Der dumpfe Ton war der Schlag. Ich habe allen die falsche Minute abgefragt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_liegen_lassen",
+   "titel": "Sie hat sie liegen lassen",
+   "text": "Drei Nächte hat Jutta einmal nach zwei Cent gesucht. Diese hier hat sie fallen hören und nicht aufgehoben. Da war sie schon aufgestanden. Und sie hatte etwas in der Hand.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_weg",
+   "titel": "Fünf Minuten",
+   "text": "Vom Zähltisch zum Pokalschrank sind es drei Schritte. Von dort über den Hauptweg zur vorderen Glastür eine Minute, wenn man leise geht. Ich saß auf der Festwiese, mit dem Rücken dazu, und wischte mir den Schweiß aus den Augen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_kasimir_da",
+   "titel": "Kasimir in der Kiste",
+   "text": "Unter zehn Jahren Steuererklärungen, sorgfältig eingewickelt. Sogar im schlimmsten Augenblick ihres Lebens hat sie ihn gepolstert.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tisch6",
+   "ort": "zaehltisch",
+   "titel": "Streifen und Band",
+   "text": [
+    "Links der Papierstreifen, glatt und stolz. Rechts Tareks Gerät mit der nassen Socke. Dazwischen dein Notizbuch. Du liest noch einmal, was du selbst aufgeschrieben hast. „Jemand räuspert sich“, steht da. „Elf nach zehn.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "fehlt6",
+     "text": "Beides Minute für Minute vergleichen",
+     "zeilen": [
+      "Es ist nicht so, dass alle still waren. Niemand ist zehn Minuten lang still. Es hat nur keiner mehr mitgeschrieben."
+     ],
+     "gibt": [
+      "af_taub"
+     ],
+     "raetsel": "r_fehlt"
+    }
+   ]
+  },
+  {
+   "id": "platz6",
+   "ort": "messgeraet",
+   "titel": "Dein Platz auf der Festwiese",
+   "text": [
+    "Du setzt dich wieder hin, genau wie gestern Abend. Die Hände auf die Knie. Dir läuft der Schweiß in die Augen, auch das stimmt noch. Du nimmst den Hut ab, wischst dir die Stirn und legst ihn vor dich auf den Tisch.",
+    "Dann siehst du nach unten."
+   ],
+   "wenn": [
+    "raetsel:r_fehlt"
+   ],
+   "handgriffe": [
+    {
+     "id": "hut6",
+     "text": "Den Hut ganz langsam wieder hochheben",
+     "zeilen": [
+      "Elf Jahre Warteliste, und am ersten Tag setzt du dem einzigen Zeugen deinen Hut auf. Du bleibst eine Weile sitzen. Es ist niemand da, dem du es erzählen könntest."
+     ],
+     "gibt": [
+      "af_hut"
+     ],
+     "raetsel": "r_hut"
+    }
+   ]
+  },
+  {
+   "id": "unten6",
+   "ort": "am_pokalschrank",
+   "titel": "Der Spalt unter dem Pokalschrank",
+   "text": [
+    "Zwei Finger breit. Du legst dich auf den Bauch, mitten zwischen die Schlafenden. Walter murmelt eine Postleitzahl."
+   ],
+   "wenn": [
+    "af_versuch"
+   ],
+   "handgriffe": [
+    {
+     "id": "leuchten6",
+     "text": "Hineinleuchten",
+     "zeilen": [
+      "Zwei Cent. Du lässt sie liegen, wo sie sind. So etwas fasst man nicht an, bevor man weiß, was es bedeutet."
+     ],
+     "gibt": [
+      "af_liegt_noch"
+     ],
+     "raetsel": "r_unten"
+    }
+   ]
+  },
+  {
+   "id": "kasse6",
+   "ort": [
+    5.5,
+    3.5
+   ],
+   "titel": "Die Kasse",
+   "text": [
+    "Sie ist nicht abgeschlossen. Jutta hat gestern etwas hineingeräumt, sehr schnell, als wäre es peinlich. Loses Kleingeld, ein ganzer Berg. Und dazwischen die Rollen."
+   ],
+   "wenn": [
+    "af_versuch"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen6",
+     "text": "Die Rollen zählen",
+     "zeilen": [
+      "Eins. Zwei. Du suchst weiter, weil du möchtest, dass es mehr sind."
+     ],
+     "gibt": [
+      "af_zwei_rollen"
+     ],
+     "raetsel": "r_rollen"
+    }
+   ]
+  },
+  {
+   "id": "weg6",
+   "ort": [
+    6.5,
+    8.5
+   ],
+   "titel": "Vor der Tür des Vereinsheims",
+   "text": [
+    "Rechts der Hauptweg. Kies am Rand, aber in der Mitte Platten, damit niemand knirscht. Halm hat sie selbst verlegt, für die Ruheprobe. Am Ende schimmert die vordere Glastür."
+   ],
+   "wenn": [
+    "af_swantje_zwei",
+    "af_sieben_wahr"
+   ],
+   "handgriffe": [
+    {
+     "id": "nach6",
+     "text": "Die zehn Minuten nachstellen",
+     "zeilen": [
+      "Es geht. Es geht sogar ganz leicht. Das ist das Schlimmste daran."
+     ],
+     "gibt": [
+      "af_weg"
+     ],
+     "raetsel": "r_weg"
+    }
+   ]
+  },
+  {
+   "id": "kiste6",
+   "ort": "belegkiste",
+   "titel": "Die Kiste mit den Belegen",
+   "text": [
+    "Obenauf die zerknitterte Steuererklärung. Darunter Jahrgang um Jahrgang, sauber gelocht. Du greifst bis zum Ellbogen hinein, dann bis zur Schulter. Unten ist etwas Kaltes, Rundes. Es hat einen Bart."
+   ],
+   "gibt": [
+    "af_kasimir_da"
+   ],
+   "wenn": [
+    "raetsel:r_weg"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "ruhig6",
+   "ort": "korbsessel_halm",
+   "titel": "Halm",
+   "text": [
+    "Du setzt dich auf einen umgedrehten Eimer zu ihm. „Ich habe das Gerät zugedeckt“, sagst du. „Aus Versehen. Mit dem Hut.“ Er hätte jetzt sein Heft geholt. Du hättest ihm sogar den Stift gegeben."
+   ],
+   "wenn": [
+    "af_hut"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "pflanzen6",
+   "ort": [
+    20.5,
+    8.5
+   ],
+   "titel": "Der Weg zu Parzelle dreizehn",
+   "text": [
+    "Der Regen hat die Brennnesseln umgelegt. Zum ersten Mal kannst du in deinen Garten sehen. In der Mitte steht, was niemand erwähnt hat: ein Bänkchen, frisch gestrichen. Darauf ein Schild: „Trocknet noch. S. H.“"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "topf6",
+   "ort": [
+    9.5,
+    5.5
+   ],
+   "titel": "Der kleine Topf",
+   "text": [
+    "Die Blätter hängen. Die Erde ist seit gestern Abend ganz fest geworden. Du denkst: gleich. Du hast zwei Töne im Kopf und keine Hand frei."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "licht6",
+   "ort": "am_buffettisch",
+   "titel": "Das Büfett",
+   "text": [
+    "Neun Kuchen, vom Regen aufgeweicht. Acht davon hat etwas mit kleinen Händen probiert. Der neunte ist unberührt. Es ist der von Jutta."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "jutta",
+   "gruss": [
+    "Sie sitzt vor dem Schaukasten auf einer umgedrehten Kiste, in eine Decke gewickelt. Sie sieht zu, wie es hinter dem Bahndamm hell wird."
+   ],
+   "themen": [
+    {
+     "id": "jutta_wach6",
+     "frage": "Du kannst auch nicht schlafen.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Ich rechne. Nachts rechne ich immer. Schafe zählen andere."
+      },
+      {
+       "wer": "ich",
+       "text": "Und? Geht es auf?"
+      },
+      {
+       "wer": "jutta",
+       "text": "Nein."
+      }
+     ]
+    },
+    {
+     "id": "jutta_versuch6",
+     "frage": "Kannst du mir bei einem Versuch helfen?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Natürlich. Was brauchst du?"
+      },
+      {
+       "wer": "ich",
+       "text": "Dass du drinnen etwas fallen lässt. Eine Münze. Ich sehe so lange auf die Feder."
+      },
+      "Sie sieht dich lange an. Dann steht sie auf und faltet die Decke zusammen, Kante auf Kante.",
+      {
+       "wer": "jutta",
+       "text": "Was für eine Münze?"
+      },
+      {
+       "wer": "ich",
+       "text": "Eine kleine."
+      }
+     ],
+     "wenn": [
+      "af_hut"
+     ]
+    },
+    {
+     "id": "jutta_zucker6",
+     "frage": "Danke für die Hilfe.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Es muss ja stimmen."
+      }
+     ],
+     "wenn": [
+      "af_versuch"
+     ]
+    },
+    {
+     "id": "jutta_leise6",
+     "frage": "Jutta …",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Nachher. Wenn alle wach sind. Bitte."
+      }
+     ],
+     "wenn": [
+      "af_kasimir_da"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Zeig es mir, wenn es hell ist."
+    }
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Swantje liegt mit dem Kopf auf der Schreibmaschine. Auf ihrer Wange steht spiegelverkehrt „asdf“. Ihre Augen sind fest geschlossen. Zu fest."
+   ],
+   "themen": [
+    {
+     "id": "swantje_schlaf6",
+     "frage": "Swantje. Du schläfst gar nicht.",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Doch. Ich träume gerade, dass du mich etwas fragst. Es ist kein schöner Traum."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Ich schlafe."
+    }
+   ]
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    "Gisela schläft im Sitzen, mit geradem Rücken. Der rechte Handschuh fehlt. Ihre Hand liegt auf Walters Ärmel."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Nicht so viel Wasser, Alfred."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter schläft mit offenen Augen. Das hat er im Dienst gelernt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Vorsicht, bissiger Hund."
+    }
+   ]
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Ich bin wach. Jemand muss ja die Brötchen denken. Was machst du für ein Gesicht?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "hannes_nase6",
+     "frage": "Hast du in der Ruheprobe die Nase hochgezogen?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Zweimal. Ist das strafbar?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Aber es steht nirgends."
+      },
+      {
+       "wer": "hannes",
+       "text": "Dann ist doch gut."
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Dann ist es gar nicht gut."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Nicht vor dem Frühstück."
+    }
+   ]
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Ich schlafe seit zehn Jahren nicht mehr, Kindchen. Ich ruhe nur die Augen aus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_jutta6",
+     "frage": "Hilde, was hältst du von Jutta?",
+     "zeilen": [
+      "Sie denkt lange nach. Diesmal bietet sie dir kein Bonbon an.",
+      {
+       "wer": "hilde",
+       "text": "Alle fragen sie immer, wie es der Kasse geht. Ich auch. Vierzehn Jahre lang. Ich schäme mich ein bisschen."
+      }
+     ],
+     "wenn": [
+      "af_zwei_rollen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Leg es hin. Es wird ja gleich hell."
+    }
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger schläft und lächelt. Er hält den Zwerg mit der Angel im Arm."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Nicht so gierig, Heinz."
+    }
+   ]
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Ist es wegen der sieben Minuten?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_sieben6",
+     "frage": "Kann dein Gerät sich irren?",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Es tickt seit zwei Jahren. Die Bienen stehen danach auf. Nein."
+      },
+      "Er richtet sich auf. „Und deins?“, fragt er."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Ich höre es. Aber ich verstehe es noch nicht."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_swantje6",
+   "person": "swantje",
+   "titel": "Swantje, noch einmal",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "swantje",
+       "text": "Musst du mich das fragen?"
+      }
+     ],
+     "hilfe": "Sie hat die Münze gehört. Was hat sie danach gehört?",
+     "behauptungen": [
+      {
+       "text": "Ich habe gehört, wie sie rollte.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Es klang wie Regen auf einem Puppenhaus. Das ist ein guter Satz."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Sie hat die ganze Zeit gerollt.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Eine Rolle nach der anderen. Zehn Minuten lang."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Du hast geschrieben: „Es ist sehr still.“ Fünfmal. Alle fünf nach dem Pling."
+        },
+        {
+         "wer": "swantje",
+         "text": "Ich schreibe eben genau. Das ist mein Fehler. Ich schreibe immer genau, und dann lese ich es und verstehe es erst."
+        }
+       ],
+       "bricht": [
+        "af_protokoll"
+       ]
+      },
+      {
+       "text": "Ich habe mich nicht umgedreht.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Das weißt du doch schon."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "swantje",
+       "text": "Vielleicht hat sie nur nachgedacht. Man kann ja auch still nachdenken."
+      }
+     ],
+     "hilfe": "Nach der Münze war es still. Wie viele Rollen waren es vorher?",
+     "behauptungen": [
+      {
+       "text": "Es waren bestimmt zehn oder zwölf Rollen.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Sie schafft immer zwölf. Jedes Jahr."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "In der Kasse liegen zwei."
+        },
+        {
+         "wer": "swantje",
+         "text": "Zwei. Ja. Ich habe zwei gehört. Ich habe mitgezählt, ich zähle immer mit."
+        }
+       ],
+       "bricht": [
+        "af_zwei_rollen"
+       ]
+      },
+      {
+       "text": "Sie hatte doch gar keinen Grund!",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Er wollte ihr alles geben! Den Vorsitz, den Schlüssel, alles! Du hast es selbst gesagt!"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe Angst vor meinem eigenen Protokoll.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Darum liege ich darauf."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "af_zwei_rollen",
+    "af_liegt_noch"
+   ],
+   "gibt": [
+    "af_swantje_zwei"
+   ],
+   "falsch": [
+    {
+     "wer": "swantje",
+     "text": "Nein. Das ist ein anderer Absatz."
+    },
+    {
+     "wer": "swantje",
+     "text": "Bitte. Such woanders."
+    }
+   ],
+   "abbruch": [
+    "Swantje hält sich die Ohren zu und sagt ein Gedicht auf. Es handelt von Schilf. Du wartest, bis die letzte Strophe vorbei ist."
+   ],
+   "ende": [
+    {
+     "wer": "swantje",
+     "text": "Zwei Rollen. Dann das Pling. Dann nichts, ganz lange. Und kurz vor dem Ende war sie wieder da und hat geatmet, als wäre sie gerannt."
+    },
+    {
+     "wer": "ich",
+     "text": "Warum hast du mir das nicht gesagt?"
+    },
+    {
+     "wer": "swantje",
+     "text": "Du hast nach der Münze gefragt. Und als ich von der Münze erzählt habe, da hast du so erleichtert ausgesehen."
+    },
+    "Das stimmt. Du hattest einen Haken gemacht."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_fehlt",
+   "art": "auswahl",
+   "titel": "Was auf dem Streifen fehlt",
+   "text": [
+    "Fünf Geräusche von gestern Abend. Welche drei müssten hinter dem Zacken stehen und tun es nicht?"
+   ],
+   "hilfen": [
+    "Die Glocke und der Löffel kamen vor dem Zacken. Sie sind auf dem Papier zu sehen.",
+    "Drei Geräusche kamen später als fünf nach zehn."
+   ],
+   "geloest": [
+    "Ein Bleistift, eine Nase, ein Räuspern. Das Gerät hört jedes Flüstern. Diese drei hat es nicht gehört. Und einen Schlag also auch nicht."
+   ],
+   "loesung": [
+    1,
+    2,
+    4
+   ],
+   "optionen": [
+    "Die Glocke um zehn Uhr",
+    "Swantje legt ihren Bleistift hin, sieben nach zehn",
+    "Hannes zieht die Nase hoch, etwa acht nach zehn",
+    "Der Löffel im Suppentopf, gleich zu Beginn",
+    "Jemand räuspert sich und erschrickt, elf nach zehn"
+   ]
+  },
+  {
+   "id": "r_hut",
+   "art": "handgriff",
+   "titel": "Der Hut und die Feder",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Hut und die Feder",
+    "auftrag": "Sieh dir an, was der Hut auf dem Gerät hinterlassen hat. Und das Gerät auf dem Hut.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "8d8f88",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "papiere",
+      "x": 60,
+      "y": 60,
+      "gross": 1.0
+     },
+     {
+      "was": "zahnrad",
+      "x": 80,
+      "y": 26,
+      "gross": 0.9
+     }
+    ],
+    "funde": [
+     {
+      "was": "fuellfeder",
+      "x": 34,
+      "y": 36,
+      "gross": 1.0,
+      "sicht": "offen",
+      "id": "strich",
+      "name": "Die Feder",
+      "text": "Sie ist ein wenig verbogen, genau in der Mitte. Ein Strohhut wiegt nicht viel. Für eine Feder reicht es."
+     },
+     {
+      "was": "faden",
+      "x": 66,
+      "y": 46,
+      "gross": 0.8,
+      "farbe": "D9C27A",
+      "sicht": "lupe",
+      "id": "stroh",
+      "name": "Ein Strohhalm",
+      "text": "Er klemmt unter der Feder. Er ist neu und goldgelb und riecht nach Kaufhaus."
+     },
+     {
+      "was": "fleck",
+      "x": 44,
+      "y": 74,
+      "gross": 0.8,
+      "farbe": "2D4C8A",
+      "sicht": "uv",
+      "id": "tinte",
+      "name": "Blaue Tinte",
+      "text": "Derselbe Strich wie auf deiner Hutkrempe. Sie passen aneinander wie zwei Hälften."
+     }
+    ],
+    "ende": "Fünf nach zehn: Hut auf der Feder. Vierzehn nach zehn: Hut wieder auf dem Kopf. Dazwischen neun Minuten, die du selbst zugedeckt hast."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_unten",
+   "art": "handgriff",
+   "titel": "Unter dem Pokalschrank",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Unter dem Pokalschrank",
+    "auftrag": "Leuchte ganz nach hinten.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "licht": "dunkel",
+    "belag": "staub",
+    "streu": [
+     "haar",
+     "faden",
+     "zweig"
+    ],
+    "menge": 12,
+    "dinge": [
+     {
+      "was": "knopf",
+      "x": 20,
+      "y": 60,
+      "gross": 0.7
+     }
+    ],
+    "funde": [
+     {
+      "was": "muenze",
+      "x": 72,
+      "y": 30,
+      "gross": 0.7,
+      "farbe": "B8743C",
+      "sicht": "lampe",
+      "id": "cent",
+      "name": "Zwei Cent",
+      "text": "Blank, kein Stäubchen darauf. Ringsum liegt der Staub von Jahren. Sie ist also gestern hierhergerollt."
+     },
+     {
+      "was": "schleifspur",
+      "x": 46,
+      "y": 52,
+      "gross": 1.1,
+      "sicht": "pinsel",
+      "id": "spur",
+      "name": "Eine schmale Spur im Staub",
+      "text": "Sie kommt vom Zähltisch her, macht einen Bogen und endet an der Fußleiste. Man sieht noch, wie sie zum Schluss getaumelt ist."
+     },
+     {
+      "was": "staubrand",
+      "x": 30,
+      "y": 30,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "noetig": false,
+      "id": "staub",
+      "name": "Kein Handabdruck",
+      "text": "Niemand hat hier hineingegriffen. Niemand hat auch nur versucht, sie herauszuholen."
+     }
+    ],
+    "ende": "Zwei Cent. Jutta hat sie fallen hören, Swantje hat sie fallen hören. Und da liegen sie immer noch."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rollen",
+   "art": "schloss",
+   "titel": "Wie lange braucht man für eine Rolle?",
+   "text": [
+    "„Fünfzig Sekunden für eine Rolle“, hat Jutta gestern stolz gesagt, als du ihr beim Zählen zugesehen hast. Wie viele müssten es nach zehn Minuten sein?"
+   ],
+   "hilfen": [
+    "Zehn Minuten sind sechshundert Sekunden.",
+    "Sechshundert geteilt durch fünfzig.",
+    "Zwölf."
+   ],
+   "geloest": [
+    "Zwölf müssten es sein. Zwei sind es. Es fehlen also zehn Rollen oder acht Minuten und ein bisschen."
+   ],
+   "loesung": "12"
+  },
+  {
+   "id": "r_weg",
+   "art": "handgriff",
+   "titel": "Von zehn bis zehn nach zehn",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Von zehn bis zehn nach zehn",
+    "auftrag": "Stell die drei an ihre Plätze, Minute für Minute.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "jutta",
+     "swantje",
+     "halm"
+    ],
+    "plaetze": [
+     {
+      "ort": "am_zaehltisch",
+      "id": "tisch",
+      "name": "Zähltisch"
+     },
+     {
+      "ort": "am_pokalschrank",
+      "id": "schrank",
+      "name": "Pokalschrank"
+     },
+     {
+      "ort": "am_schreibtisch_swantje",
+      "id": "fenster",
+      "name": "Fenster"
+     },
+     {
+      "x": 15.5,
+      "y": 8.5,
+      "id": "weg",
+      "name": "Hauptweg"
+     },
+     {
+      "ort": "am_pflanztisch",
+      "id": "pflanztisch",
+      "name": "Pflanztisch"
+     },
+     {
+      "ort": "bei_halm",
+      "id": "sessel",
+      "name": "Korbsessel"
+     }
+    ],
+    "aussagen": [
+     "Swantje: „Ich saß die ganze Zeit am Fenster. Zwei Rollen, dann die Münze.“",
+     "Der Streifen: Um vier nach zehn fällt im Vereinsheim eine Münze. Sie rollt unter den Pokalschrank.",
+     "Das Band: Um sieben nach zehn ein dumpfer Schlag im Gewächshaus.",
+     "Halm saß im Korbsessel, als Gisela ihn fand. Er ist nicht mehr aufgestanden.",
+     "Swantje: „Kurz vor dem Ende war Jutta wieder da und ganz außer Atem.“"
+    ],
+    "momente": [
+     {
+      "zeit": "22:01",
+      "text": "Papier raschelt um eine Münzrolle. Alles ist, wie es sein soll.",
+      "loesung": {
+       "jutta": "tisch",
+       "swantje": "fenster",
+       "halm": "sessel"
+      },
+      "einwaende": {
+       "jutta": "Die ersten beiden Rollen hat Swantje deutlich gehört.",
+       "halm": "Er ist aus seinem Sessel nicht mehr aufgestanden.",
+       "swantje": "Sie saß die ganze Zeit am Fenster."
+      }
+     },
+     {
+      "zeit": "22:04",
+      "text": "Pling.",
+      "loesung": {
+       "jutta": "schrank",
+       "swantje": "fenster",
+       "halm": "sessel"
+      },
+      "einwaende": {
+       "jutta": "Die Münze rollte unter den Pokalschrank. Dort stand sie gerade.",
+       "halm": "Er ist aus seinem Sessel nicht mehr aufgestanden.",
+       "swantje": "Sie hat sich nicht umgedreht und nicht bewegt."
+      }
+     },
+     {
+      "zeit": "22:05",
+      "text": "Auf der Festwiese nimmt jemand einen Hut ab.",
+      "loesung": {
+       "jutta": "weg",
+       "swantje": "fenster",
+       "halm": "sessel"
+      },
+      "einwaende": {
+       "jutta": "Um sieben nach zehn ist sie im Gewächshaus. Jetzt muss sie unterwegs sein.",
+       "halm": "Er ist aus seinem Sessel nicht mehr aufgestanden.",
+       "swantje": "Sie schreibt: „Es ist sehr still.“"
+      }
+     },
+     {
+      "zeit": "22:07",
+      "text": "Ein dumpfer Ton. Rüdiger fragt im Schlaf, was das war.",
+      "loesung": {
+       "jutta": "pflanztisch",
+       "swantje": "fenster",
+       "halm": "sessel"
+      },
+      "haltung": {
+       "halm": "liegt"
+      },
+      "einwaende": {
+       "jutta": "Der Schlag kam aus dem Gewächshaus.",
+       "halm": "Er saß im Korbsessel, als Gisela ihn fand.",
+       "swantje": "Sie legt gerade ihren Bleistift hin."
+      }
+     },
+     {
+      "zeit": "22:09",
+      "text": "Hinter Swantje atmet jemand sehr schnell.",
+      "loesung": {
+       "jutta": "tisch",
+       "swantje": "fenster",
+       "halm": "sessel"
+      },
+      "haltung": {
+       "halm": "liegt"
+      },
+      "einwaende": {
+       "jutta": "Kurz vor dem Ende war sie wieder da.",
+       "halm": "Er ist nicht mehr aufgestanden.",
+       "swantje": "Sie sitzt noch immer am Fenster."
+      }
+     }
+    ],
+    "ende": "Es dauert fünf Minuten. Danach hat sie ein Handtuch verteilt, Tee gekocht und drei Spalten gezogen.",
+    "id": "r_weg"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "af_versuch",
+    "af_sieben"
+   ],
+   "zeilen": [
+    "Der Zacken war eine Münze. Dann bleibt für den Schlag nur der andere Ton. Sieben Minuten nach zehn, als dein Hut auf der Feder lag.",
+    "Du hast acht Leute nach der falschen Minute gefragt. Und eine von ihnen hat gemerkt, dass es die falsche war. „Dann ist das ja einfach“, hat sie gesagt."
+   ],
+   "gibt": [
+    "af_sieben_wahr"
+   ]
+  },
+  {
+   "aus": [
+    "af_zwei_cent",
+    "af_liegt_noch"
+   ],
+   "zeilen": [
+    "Sie kann kein Geldstück liegen lassen. Nicht einmal ein fremdes. Das ist wie Schluckauf, hat sie gesagt.",
+    "Dieses hat sie liegen lassen. Neun Stunden lang, drei Schritte von ihrem Stuhl. Und sie hat niemandem davon erzählt."
+   ],
+   "gibt": [
+    "af_liegen_lassen"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_streifen6",
+   "text": "Leg den Streifen neben das Band. Was passt nicht?",
+   "hilfen": [
+    "Beides liegt auf dem Zähltisch.",
+    "Was hast du nach dem Zacken noch gehört? Steht es auf dem Papier?"
+   ],
+   "fertig": [
+    "raetsel:r_fehlt"
+   ]
+  },
+  {
+   "id": "z_hut",
+   "text": "Warum hat das Gerät nichts mehr aufgeschrieben? Geh zu deinem Platz.",
+   "hilfen": [
+    "Es ist dein Klappstuhl auf der Festwiese. Was lag da noch?",
+    "Vergleiche das Messgerät mit deinem Hut."
+   ],
+   "wenn": [
+    "raetsel:r_fehlt"
+   ],
+   "fertig": [
+    "af_hut"
+   ]
+  },
+  {
+   "id": "z_versuch",
+   "text": "Wenn der Zacken nicht der Schlag war, was war er dann? Mach einen Versuch.",
+   "hilfen": [
+    "Jemand muss im Vereinsheim etwas fallen lassen, während du auf die Feder siehst.",
+    "Jutta ist wach. Sie sitzt vor dem Vereinsheim am Schaukasten. Frag sie."
+   ],
+   "wenn": [
+    "af_hut"
+   ],
+   "fertig": [
+    "af_versuch"
+   ]
+  },
+  {
+   "id": "z_cent",
+   "text": "Eine Münze ist gefallen. Wo ist sie geblieben?",
+   "hilfen": [
+    "Münzen rollen. Und sie bleiben dort liegen, wo niemand hinsieht.",
+    "Leuchte unter den Pokalschrank im Vereinsheim."
+   ],
+   "wenn": [
+    "af_versuch"
+   ],
+   "fertig": [
+    "raetsel:r_unten"
+   ]
+  },
+  {
+   "id": "z_rollen",
+   "text": "Wie viele Rollen hat Jutta wirklich geschafft?",
+   "hilfen": [
+    "Sieh in die Kasse auf dem Schreibtisch neben der Kaffeemaschine."
+   ],
+   "wenn": [
+    "af_versuch"
+   ],
+   "fertig": [
+    "af_zwei_rollen"
+   ]
+  },
+  {
+   "id": "z_swantje6",
+   "text": "Swantje tut nur so, als ob sie schläft. Weck sie leise.",
+   "hilfen": [
+    "Sie sitzt an ihrer Schreibmaschine. Halte ihr das Protokoll und die Rollen vor."
+   ],
+   "wenn": [
+    "raetsel:r_unten",
+    "af_zwei_rollen"
+   ],
+   "fertig": [
+    "af_swantje_zwei"
+   ]
+  },
+  {
+   "id": "z_weg",
+   "text": "Geh den Weg nach. Von zehn bis zehn nach zehn.",
+   "hilfen": [
+    "Stell dich auf den Hauptweg vor das Vereinsheim und stell die Minuten nach.",
+    "Bei vier nach zehn steht sie am Pokalschrank. Bei sieben am Pflanztisch."
+   ],
+   "wenn": [
+    "af_swantje_zwei",
+    "af_sieben_wahr"
+   ],
+   "fertig": [
+    "raetsel:r_weg"
+   ]
+  },
+  {
+   "id": "z_kiste",
+   "text": "Vier Verstecke gab es beim Gewitter. In drei hast du nachgesehen.",
+   "hilfen": [
+    "Rosenkübel, Lehmofen, Zwergenregal. Und?",
+    "Die Kiste mit den Belegen im Geräteschuppen. Ganz nach unten greifen."
+   ],
+   "wenn": [
+    "raetsel:r_weg"
+   ],
+   "fertig": [
+    "af_kasimir_da"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "heimsofa",
+   "zeilen": [
+    "Tarek und Rüdiger teilen sich ein Kissen. Beide summen. In D."
+   ]
+  },
+  {
+   "id": "vereinsuhr",
+   "zeilen": [
+    "Viertel vor vier, sagt sie. Also sechs nach halb. Du ziehst inzwischen ganz von selbst elf Minuten ab. So schnell gewöhnt man sich an einen Verein."
+   ]
+  },
+  {
+   "id": "tomatenreihe_1",
+   "zeilen": [
+    "Harald hat über Nacht eine Tomate bekommen. Sie ist klein und noch grün und sehr gerade."
+   ]
+  },
+  {
+   "id": "wegbank",
+   "zeilen": [
+    "Auf der Bank liegt ein nasses Kreuzworträtsel. Sieben waagerecht: „Was man überhört, wenn man zu laut denkt.“ Hilde hat es leer gelassen."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_muenzwurf",
+   "zeilen": [
+    "Sie geht hinein. Durch das offene Fenster siehst du ihren Umriss. Dann ist es still, so still wie gestern um zehn.",
+    "Pling.",
+    "Die Feder zuckt. Ein einziger spitzer Zacken. Du legst den alten Streifen daneben. Sie sehen aus wie Zwillinge.",
+    "Jutta kommt heraus. In der Hand hält sie die Münze. Diesmal hat sie sie aufgehoben.",
+    {
+     "wer": "jutta",
+     "text": "Und? Stimmt es?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ja. Es stimmt."
+    },
+    "Sie nickt. Sie legt die Münze in deine Hand und schließt deine Finger darum. „Dann schreib es auf“, sagt sie."
+   ],
+   "wenn": [
+    "thema:jutta_versuch6"
+   ],
+   "gibt": [
+    "af_versuch"
+   ],
+   "titel": "Der Versuch",
+   "zu": "am_messgeraet"
+  },
+  {
+   "id": "e_bahnen",
+   "zeilen": [
+    "Fünf Uhr. Der Himmel ist rosa wie Giselas Wolle. Auf der Liegewiese plätschert es leise. Du gehst näher, bis zum Gartentor.",
+    "Jutta schwimmt. Sie schwimmt sehr ordentlich, Zug um Zug, das Kinn über dem Wasser. An der Wand dreht sie um. Das war die erste."
+   ],
+   "wenn": [
+    "raetsel:r_weg"
+   ],
+   "titel": "Drei Bahnen",
+   "zeit": "abend",
+   "wahl": {
+    "frage": "Was machst du?",
+    "optionen": [
+     {
+      "id": "lassen",
+      "text": "Ich lasse sie zu Ende schwimmen.",
+      "zeilen": [
+       "Du lehnst dich an Walters Hecke, bis es quietscht. Zwei. Drei. Danach bleibt sie im Wasser stehen, mit geschlossenen Augen. Niemand fragt sie nach einem Beleg."
+      ],
+      "gibt": [
+       "g_af_drei_bahnen"
+      ]
+     },
+     {
+      "id": "rufen",
+      "text": "Ich rufe leise ihren Namen.",
+      "zeilen": [
+       "Sie hört auf zu schwimmen. „Noch eine“, sagt sie. „Es sind immer drei.“ Du nickst. Es wäre dir auch falsch vorgekommen, bei zwei aufzuhören."
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "jutta": "am_liegestuhl"
+   }
+  },
+  {
+   "id": "e_kasimir",
+   "zeilen": [
+    "Du weißt jetzt, wer. Du weißt, wann und wie und auf welchen Platten. Nur eines weißt du nicht.",
+    "Halm wollte ihr alles geben. Warum erschlägt man einen Menschen, der einem gerade alles schenken will?"
+   ],
+   "wenn": [
+    "af_kasimir_da",
+    "af_liegen_lassen",
+    "ereignis:e_bahnen"
+   ],
+   "titel": "Warum?"
+  }
+ ]
+}

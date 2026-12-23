@@ -1,0 +1,10 @@
+{
+ "format": "welt/1",
+ "akte": "gefaengnis_heute",
+ "hinweis": "Ein altes Gefängnis am Stadtrand, heute.",
+ "aussen": [
+  "vorplatz",
+  "hof"
+ ],
+ "kulisse": "altstadt"
+}

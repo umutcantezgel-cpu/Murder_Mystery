@@ -1,0 +1,182 @@
+{
+ "settingId": "garten_winter",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "torplatz",
+  "ermittlungsOrt": "am_vereinstor",
+  "coordinates": {
+   "x": 26.5,
+   "y": 3.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "swantje",
+   "name": "Swantje",
+   "vollerName": "Swantje Federsen",
+   "aussprache": "SWANT-je",
+   "age": 38,
+   "geschlecht": "w",
+   "colorCode": "#3F6FB0",
+   "farbname": "Tintenblau",
+   "look": {
+    "haut": "#f0cdb6",
+    "haar": "#d8b56a",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Vorsitzende, vorläufig",
+   "ermittlungsOrt": "am_schreibtisch_swantje",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "hannes",
+   "name": "Hannes",
+   "vollerName": "Hannes Löffler",
+   "aussprache": "HAN-nes",
+   "age": 41,
+   "geschlecht": "m",
+   "colorCode": "#E2A21F",
+   "farbname": "Kurkumagelb",
+   "look": {
+    "haut": "#eec7a8",
+    "haar": "#8a4f2a",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Koch mit dem Imbiss",
+   "ermittlungsOrt": "hinter_dem_imbiss",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "ruediger",
+   "name": "Rüdiger",
+   "vollerName": "Rüdiger Hecht",
+   "aussprache": "RÜ-di-ger",
+   "age": 61,
+   "geschlecht": "m",
+   "colorCode": "#5B6B3A",
+   "farbname": "Olivgrün",
+   "look": {
+    "haut": "#dfb08e",
+    "haar": "#8d8a80",
+    "kopf": "fedora",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Platzwart",
+   "ermittlungsOrt": "auf_der_wegbank",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "gisela",
+   "name": "Gisela",
+   "vollerName": "Gisela Dorn",
+   "aussprache": "GI-se-la",
+   "age": 68,
+   "geschlecht": "w",
+   "colorCode": "#C23B66",
+   "farbname": "Rosenrot",
+   "look": {
+    "haut": "#f3d8c6",
+    "haar": "#e6e2da",
+    "kopf": "cloche",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Die Rosenkönigin",
+   "ermittlungsOrt": "am_birnbaum",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "hilde",
+   "name": "Hilde",
+   "vollerName": "Hildegard Morgenstern",
+   "aussprache": "HIL-de",
+   "age": 81,
+   "geschlecht": "w",
+   "colorCode": "#8E6BA8",
+   "farbname": "Fliederfarben",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#d9d6d0",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Das älteste Mitglied",
+   "ermittlungsOrt": "am_heimsofa",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "tarek",
+   "name": "Tarek",
+   "vollerName": "Tarek Haddad",
+   "aussprache": "TA-rek",
+   "age": 23,
+   "geschlecht": "m",
+   "colorCode": "#D98E2B",
+   "farbname": "Honigfarben",
+   "look": {
+    "haut": "#c08a5e",
+    "haar": "#1f1a17",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Imker",
+   "ermittlungsOrt": "an_den_bienenkaesten",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Briefträger im Ruhestand",
+   "ermittlungsOrt": "am_vereinstor",
+   "isPotentialKiller": false
+  }
+ ]
+}

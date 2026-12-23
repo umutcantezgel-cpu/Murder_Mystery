@@ -1,0 +1,1315 @@
+// Mord im Abendfrieden, Kapitel 1: ein Samstag im August, der erste Tag im eigenen Garten. Alle leben.
+@kapitel minuten=60 start=25.5/4.5 zeit=tag trocken ende=ereignis:e_glocke
+# Parzelle dreizehn
+= Plot Thirteen
+* Du hast elf Jahre auf einen Garten gewartet. Heute bekommst du ihn. Er besteht aus Brennnesseln.
+= You have waited eleven years for a garden. Today you get it. It consists of stinging nettles.
+
+@vorspann
+Zwischen den Jahren ist es in der Detektei sehr still. Marlies legt dir eine dünne Mappe auf den Tisch. „Sieben alte Fälle haben wir zusammen gelesen“, sagt sie. „Einen noch nicht. Ihren.“
+= Between Christmas and New Year it is very quiet at the agency. Marlies puts a thin folder on your desk. “We have read seven old cases together,” she says. “There is one we haven’t. Yours.”
+Du schlägst sie auf. Auf der ersten Seite klebt eine getrocknete Zucchiniblüte. Und auf einmal riecht es nach Sommer.
+= You open it. A dried courgette flower is stuck to the first page. And all at once it smells of summer.
+August, ein Samstag. Hinter dem Bahndamm führt eine Unterführung ins Grüne. Dahinter liegt der Kleingartenverein Abendfrieden. Du hast elf Jahre auf der Warteliste gestanden. Heute früh kam ein Anruf: Parzelle dreizehn ist frei.
+= August, a Saturday. Beyond the railway embankment an underpass leads into the green. Behind it lies the Evenrest Gardens allotment club. You spent eleven years on the waiting list. This morning the phone rang: plot thirteen is free.
+Du hast dir einen Strohhut gekauft, einen Klappstuhl und Gummistiefel. An einem davon hängt noch das Preisschild. Von Beruf suchst du Mörder. Aber heute hast du frei.
+= You have bought a straw hat, a folding chair and a pair of wellingtons. One of them still has its price tag on. You look for murderers for a living. But today is your day off.
+Am Tor wartet ein Mann, so lang und dünn und gerade wie eine Bohnenstange. Er sieht erst auf seine Uhr. Dann auf dich. Dann holt er einen Zollstock heraus.
+= A man is waiting at the gate, as long and thin and straight as a beanpole. First he looks at his watch. Then at you. Then he takes out a folding rule.
+
+@abspann
+Elf Minuten nach zehn. Jemand räuspert sich, ganz leise, und erschrickt vor sich selbst.
+= Eleven minutes past ten. Somebody clears their throat, very quietly, and is startled by the sound.
+Zwölf Minuten nach zehn. Über der Stadt wird es kurz hell. Es donnert nicht. Noch nicht.
+= Twelve minutes past ten. There is a brief flash of light over the town. There is no thunder. Not yet.
+Dreizehn Minuten nach zehn. Alle sehen zum Gewächshaus. Niemand steht auf. Man hat es ihnen ja zweiundzwanzig Jahre lang beigebracht.
+= Thirteen minutes past ten. Everyone is looking towards the greenhouse. Nobody gets up. After all, they have been trained not to for twenty-two years.
+Dann geht eine Frau mit weißen Handschuhen über die Wiese. Sie klopft an das Glas.
+= Then a woman in white gloves walks across the grass. She knocks on the glass.
+
+@personen halm=26.5/3.5 jutta=am_zaehltisch swantje=am_schreibtisch_swantje gisela=auf_der_rosenbank walter=an_walters_stuhl hannes=am_suppentopf hilde=am_korbstuhl ruediger=an_der_haengematte tarek=an_den_bienenkaesten
+
+// ------------------------------------------------------------- Fakten
+@fakt af_ordnung schrift bleibt
+# Die Gartenordnung
+= The club rules
+Siebenundvierzig Seiten in Klarsichthülle. Halm hat dir die wichtigsten Paragrafen angestrichen. Es sind fast alle.
+= Forty-seven pages in a plastic sleeve. Halm has marked the most important paragraphs for you. That is nearly all of them.
+- Paragraf eins: Im Verein duzt man sich. Ausnahmen sind schriftlich zu beantragen.
+= Paragraph one: Members are on first-name terms. Exceptions must be applied for in writing.
+- Paragraf drei: Das Tor ist ab halb zehn abends verschlossen.
+= Paragraph three: The gate is locked from half past nine in the evening.
+- Paragraf sieben: Beim Sommerfest ist um zehn Uhr zehn Minuten lang Ruhe. Jeder bleibt auf seinem Platz.
+= Paragraph seven: At the summer party there is silence for ten minutes at ten o’clock. Everyone stays where they are.
+- Paragraf neunzehn: Mehr als zwei Zwerge pro Garten sind eine Versammlung.
+= Paragraph nineteen: More than two gnomes per garden constitute an assembly.
+- Paragraf dreiundzwanzig: Das Gegenteil gilt sinngemäß.
+= Paragraph twenty-three: The opposite applies accordingly.
+@fakt f_laufzettel schrift
+# Der Laufzettel
+= The signature sheet
+Fünf Unterschriften, dann gehörst du dazu. Halm hat die Linien mit dem Lineal gezogen.
+= Five signatures, and then you are one of them. Halm drew the lines with a ruler.
+- Kasse: Jutta
+= Treasurer: Jutta
+- Nachbarin zur Linken: Gisela
+= Neighbour on the left: Gisela
+- Nachbar zur Rechten: Hannes
+= Neighbour on the right: Hannes
+- Gewässer: Rüdiger. Es gibt keines mehr. Trotzdem fragen.
+= Waters: Rüdiger. There are none any more. Ask anyway.
+- Post: Walter
+= Post: Walter
+@fakt af_belege schrift bleibt
+# Juttas Belegheft
+= Jutta’s receipt book
+Jeder Beleg hat eine Nummer. Es gibt in vierzehn Jahren keine einzige Lücke.
+= Every receipt has a number. In fourteen years there isn’t a single gap.
+- Beleg vierhundertzehn: neun Zucchinikuchen, gespendet
+= Receipt four hundred and ten: nine courgette cakes, donated
+- Beleg vierhundertelf: zwölf Lampions, davon einer mit Mückenloch
+= Receipt four hundred and eleven: twelve paper lanterns, one with a mosquito hole
+- Beleg vierhundertzwölf: ein Bild, schwarz. Lag im Kasten. Wer hat das bestellt?
+= Receipt four hundred and twelve: one picture, black. Was in the letterbox. Who ordered this?
+- Beleg vierhundertdreizehn: Wahlzettel, einmal neu gedruckt, zwei Euro vierzig
+= Receipt four hundred and thirteen: ballot papers, reprinted once, two euros forty
++pruefung zeilen=3 gibt=af_bild
+# Welcher Beleg passt nicht dazu?
+= Which receipt doesn’t belong?
+Zu allem anderen gibt es einen Preis oder einen Spender. Nur das schwarze Bild hat niemand bestellt und niemand bezahlt. Jutta hat es trotzdem abgeheftet. Ordnung ist Ordnung.
+= Everything else has a price or a donor. Only the black picture was ordered by nobody and paid for by nobody. Jutta filed it all the same. Order is order.
+@fakt af_bild gedanke bleibt amRand
+# Ein Bild ohne Rechnung
+= A picture without a bill
+Beleg vierhundertzwölf ist ein schwarzes Bild. Es lag am Samstagmittag im Briefkasten der Kasse. Niemand hat es bestellt.
+= Receipt four hundred and twelve is a black picture. It was in the treasurer’s letterbox at noon on Saturday. Nobody ordered it.
+@fakt af_zwei_cent aussage bleibt
+# Drei Nächte für zwei Cent
+= Three nights for two cents
+Einmal fehlten in der Kasse zwei Cent. Jutta hat drei Nächte lang gesucht. Sie sagt, sie könne kein Geldstück liegen lassen, nicht einmal ein fremdes.
+= Once there were two cents missing from the cash box. Jutta searched for three nights. She says she can’t leave a coin lying about, not even somebody else’s.
+@fakt af_vorsitz aussage bleibt
+# „Nächstes Mal, Jutta“
+= “Next time, Jutta”
+Morgen wählt der Verein seinen Vorsitz. Seit zwölf Jahren steht nur ein Name auf dem Zettel: Halm. Jutta sagt, sie habe das nie gewollt. Sie sagt es sehr schnell.
+= Tomorrow the club elects its chair. For twelve years there has been only one name on the ballot: Halm. Jutta says she never wanted it. She says so very quickly.
+@fakt af_birnbaum aussage bleibt
+# Zweimal gemessen
+= Measured twice
+Am Freitag hat Halm Giselas Birnbaum gemessen, und zwar zweimal. Alfred hat ihn gepflanzt, eine Woche bevor er starb. Halm hat etwas ins grüne Heft geschrieben und nichts gesagt.
+= On Friday Halm measured Gisela’s pear tree, and he did it twice. Alfred planted it a week before he died. Halm wrote something in the green notebook and said nothing.
+@fakt af_teich aussage bleibt
+# Wo der Teich war
+= Where the pond used to be
+Im Frühjahr ließ Halm Rüdigers Teich zuschütten. Darin lebte Heinz, ein Karpfen, elf Jahre alt. Seitdem hat Rüdiger mit Halm kein Wort gesprochen.
+= In spring Halm had Rüdiger’s pond filled in. Heinz lived in it, a carp, eleven years old. Rüdiger hasn’t said a word to Halm since.
+@fakt af_imbiss aussage bleibt
+# Der beste Imbiss der Stadt
+= The best snack stand in town
+Hannes hatte einen Imbiss mit einer Schlange bis zur Ampel. Vor einem Jahr war er plötzlich zu. Hannes sagt: freiwillig. Dabei salzt er dieselbe Suppe zum dritten Mal.
+= Hannes had a snack stand with a queue all the way to the traffic lights. A year ago it suddenly closed. By choice, Hannes says. As he says it he salts the same soup for the third time.
+@fakt af_spaten ding bleibt
+# Der Goldene Spaten
+= The Golden Spade
+Der Wanderpokal für den schönsten Garten. Er steht im Pokalschrank im Vereinsheim, und der ist nie abgeschlossen. Er ist schwerer, als er aussieht.
+= The challenge trophy for the most beautiful garden. It stands in the trophy cabinet in the clubhouse, and that is never locked. It is heavier than it looks.
+@fakt af_muetze ding bleibt
+# Frische Farbe auf Kasimirs Mütze
+= Fresh paint on Kasimir’s cap
+Halm hat die Mütze seines liebsten Gartenzwergs neu gestrichen, in Rot. Bis morgen früh muss sie trocknen. Rüdiger hat danebengestanden und den Dünger gebracht.
+= Halm has repainted the cap of his favourite garden gnome, in red. It needs until tomorrow morning to dry. Rüdiger stood next to him and brought the fertiliser.
+@fakt af_telefon aussage bleibt
+# „Nein, das nehme ich auf mich“
+= “No, I’ll take that on myself”
+Halm hat am Abend telefoniert. „Alle vier“, sagte er. „Morgen vor der Wahl. Nein, das nehme ich auf mich.“
+= Halm made a telephone call in the early evening. “All four,” he said. “Tomorrow, before the election. No, I’ll take that on myself.”
+@fakt af_rede aussage bleibt
+# „Kasimir weiß alles“
+= “Kasimir knows everything”
+Halms Rede zum Sommerfest, mit dem Zwerg unter dem Arm: „Morgen mache ich reinen Tisch. Kasimir weiß alles.“
+= Halm’s speech at the summer party, with the gnome under his arm: “Tomorrow I shall come clean about everything. Kasimir knows it all.”
+@fakt f_r_gisela aussage
+# Gisela denkt an eine Säge
+= Gisela is thinking of a saw
+Sie glaubt, dass Halm morgen über Alfreds Birnbaum spricht. Gefragt hat sie ihn nicht.
+= She believes Halm will talk about Alfred’s pear tree tomorrow. She hasn’t asked him.
+@fakt f_r_jutta aussage
+# Jutta sagt: „Ach. Nichts.“
+= Jutta says: “Oh. Nothing.”
+Sie hat mit dem Daumen etwas gezählt und bei zwölf aufgehört.
+= She counted something with her thumb and stopped at twelve.
+@fakt f_r_ruediger aussage
+# Rüdiger denkt an seine Laube
+= Rüdiger is thinking of his summerhouse
+Halm hat sie sich vorige Woche angesehen. Rüdiger hat das Wort „meine“ zweimal gesagt.
+= Halm took a look at it last week. Rüdiger said the word “mine” twice.
+@fakt f_r_hannes aussage
+# Hannes denkt an einen Brief
+= Hannes is thinking of a letter
+Halm hat ihm schon einmal etwas genommen, sagt er. Danach hat er schnell Brot gegessen.
+= Halm has taken something from him before, he says. After that he quickly ate some bread.
+@fakt af_vier_gesichter gedanke bleibt
+# Vier Leute sind still geworden
+= Four people went quiet
+Gisela, Jutta, Rüdiger und Hannes haben aus derselben Rede eine Drohung gehört. Jeder eine andere. Gefragt hat keiner.
+= Gisela, Jutta, Rüdiger and Hannes all heard a threat in the same speech. Each of them a different one. Nobody asked.
+@fakt af_plaetze schrift bleibt
+# Wer in der Ruheprobe wo saß
+= Who sat where during the silence
+Fünf vor zehn, von dir aufgeschrieben. Einmal Dienst, immer Dienst.
+= Five to ten, written down by you. Once on duty, always on duty.
+- Vereinsheim: Jutta am Zähltisch, Swantje am Fenster, Rücken an Rücken
+= Clubhouse: Jutta at the counting table, Swantje at the window, back to back
+- Rosengarten: Gisela auf der Bank, dahinter Walter auf dem Nebenweg
+= Rose garden: Gisela on the bench, Walter behind it on the side path
+- Kräutergarten: Hannes am Topf, Hilde im Korbstuhl
+= Herb garden: Hannes at the pot, Hilde in the wicker chair
+- Teichgarten: Rüdiger in der Hängematte, Tarek bei den Bienen
+= Pond garden: Rüdiger in the hammock, Tarek with the bees
+- Festwiese: ich, am Messgerät. Gewächshaus: Halm, allein
+= Party lawn: me, at the meter. Greenhouse: Halm, alone
+@fakt af_umschlag aussage bleibt amRand
+# Ein Umschlag ohne Marke
+= An envelope without a stamp
+Heute Mittag lag ein schwarzer Umschlag im Sammelkasten am Tor. Darauf stand nur: „An die Kasse.“ Walter hat ihn Jutta gebracht. „Ein Briefträger liefert“, sagt er.
+= At noon today there was a black envelope in the box at the gate. All it said was: “To the Treasurer.” Walter took it to Jutta. “A postman delivers,” he says.
+@fakt af_warteliste schrift bleibt amRand
+# Die Warteliste
+= The waiting list
+Sie hängt im Schaukasten und ist das Älteste im ganzen Verein. Dein Name ist seit heute durchgestrichen, mit Lineal.
+= It hangs in the noticeboard and is the oldest thing in the whole club. As of today your name is crossed out, with a ruler.
+- Parzelle gesucht, dringend. Unser Kind heißt noch nicht, aber es braucht Tomaten.
+= Plot wanted, urgent. Our child has no name yet, but needs tomatoes.
+- Parzelle gesucht, möglichst weit weg von meinem Schwager
+= Plot wanted, as far away as possible from my brother-in-law
+- Keine Parzelle. Ich höre nur gern zu. M. E.
+= No plot. I just like to listen. M. E.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_tor fertig=f_laufzettel
+# Sag dem Mann mit dem Zollstock guten Tag.
+= Say hello to the man with the folding rule.
+? Er steht direkt am Tor und misst gerade deinen Schatten.
+= He is standing right by the gate, measuring your shadow.
+? Sprich mit Halm und frage, was du jetzt tun musst.
+= Talk to Halm and ask what you have to do now.
+@ziel z_kasse wenn=f_laufzettel fertig=m_u_jutta
+# Laufzettel, erste Unterschrift: Jutta, die Kasse.
+= Signature sheet, first signature: Jutta, the treasurer.
+? Sie sitzt im Vereinsheim am Zähltisch und sucht etwas.
+= She is sitting at the counting table in the clubhouse, looking for something.
+? Hilf ihr suchen. Sieh dir ihre Hände an. Dann prüfe mit ihr die Festkasse auf dem Zähltisch.
+= Help her look. Take a look at her hands. Then check the party cash with her at the counting table.
+@ziel z_rosen wenn=f_laufzettel fertig=m_u_gisela
+# Zweite Unterschrift: Gisela im Rosengarten.
+= Second signature: Gisela in the rose garden.
+? Gisela hat im Beet unter dem Birnbaum etwas verloren.
+= Gisela has lost something in the bed under the pear tree.
+? Such im Beet am Birnbaum. Der Pinsel hilft gegen die Erde, die Lupe gegen alles andere.
+= Search the bed by the pear tree. The brush helps with the soil, the magnifying glass with everything else.
+@ziel z_suppe wenn=f_laufzettel fertig=m_u_hannes
+# Dritte Unterschrift: Hannes am Suppentopf.
+= Third signature: Hannes at the soup pot.
+? Hannes unterschreibt nur satten Leuten. Vorher muss die Suppe fertig werden.
+= Hannes only signs for people who have eaten. First the soup has to be finished.
+? Sieh dir den Topf an und bring die Zutaten in die richtige Reihenfolge.
+= Look at the pot and put the ingredients in the right order.
+@ziel z_teich wenn=f_laufzettel fertig=m_u_ruediger
+# Vierte Unterschrift: Rüdiger. Zuständig für Gewässer, die es nicht mehr gibt.
+= Fourth signature: Rüdiger. In charge of waters that no longer exist.
+? Er steht an der Hängematte und sieht ein Beet an.
+= He is standing by the hammock, looking at a flower bed.
+? Sprich ihn auf das runde Beet an. Danach hilft vor allem eines: nichts sagen.
+= Ask him about the round bed. After that, one thing helps most of all: saying nothing.
+@ziel z_post wenn=f_laufzettel fertig=m_u_walter
+# Fünfte Unterschrift: Walter, die Post.
+= Fifth signature: Walter, the post.
+? Walter sitzt auf dem Nebenweg vor seiner Hecke und hat vier Karten, die nass geworden sind.
+= Walter is sitting on the side path in front of his hedge with four cards that got wet.
+? Finde heraus, welche Karte zu welchem Garten gehört. Die Gerüche und Flecken helfen.
+= Work out which card belongs to which garden. The smells and stains will help.
+@ziel z_halm wenn=m_u_jutta,m_u_gisela,m_u_hannes,m_u_ruediger,m_u_walter fertig=ereignis:e_tomate
+# Bring Halm den vollen Laufzettel.
+= Take the completed sheet to Halm.
+? Er ist in seinem Gewächshaus. Man erkennt ihn an den Namensschildern. An denen der Tomaten.
+= He is in his greenhouse. You can tell by the name tags. The ones on the tomatoes.
+? Sprich mit Halm und gib ihm den Zettel zurück.
+= Talk to Halm and give him the sheet.
+@ziel z_telefon wenn=ereignis:e_tomate fertig=raetsel:l_telefon
+# Halm telefoniert. Er klingt anders als sonst.
+= Halm is on the telephone. He sounds different from usual.
+? Von den Gurken aus hört man gut. Es ist ein Gewächshaus, da ist nichts sehr geheim.
+= You can hear well from among the cucumbers. It’s a greenhouse, nothing in it is very secret.
+? Geh zu den Gurken im Gewächshaus und bleib in Deckung.
+= Go to the cucumbers in the greenhouse and stay under cover.
+@ziel z_fest wenn=ereignis:e_rede fertig=af_vier_gesichter
+# Hör dich nach der Rede auf dem Fest um.
+= Listen around at the party after the speech.
+? Vier Leute haben aufgehört zu lachen, als Halm vom reinen Tisch sprach.
+= Four people stopped laughing when Halm talked about coming clean.
+? Frage Gisela, Jutta, Rüdiger und Hannes, was sie von der Rede halten.
+= Ask Gisela, Jutta, Rüdiger and Hannes what they think of the speech.
+@ziel z_ruhe wenn=ereignis:e_plaetze fertig=raetsel:r_stille
+# Setz dich ans Messgerät und sei still.
+= Sit down by the meter and be quiet.
+? Es steht mitten auf der Festwiese, neben deinem Klappstuhl.
+= It stands in the middle of the party lawn, next to your folding chair.
+? Tippe das Messgerät an. In der Stille hört man mehr, als man denkt.
+= Tap the meter. In the silence you hear more than you would think.
+
+// ------------------------------------------------------------- Stellen am Tag
+@stelle tor1 ort=am_vereinstor wenn=f_laufzettel
+# Das Vereinstor
+= The club gate
+Eisen, zwei Meter hoch, mit einem Schloss so dick wie ein Brötchen. Ab halb zehn ist zu. Halm trägt den einzigen Schlüssel an einer Schnur um den Hals.
+= Iron, two metres high, with a lock as thick as a bread roll. It is shut from half past nine. Halm wears the only key on a string around his neck.
++griff schild1
+# Das Schild lesen
+= Read the sign
+„Willkommen. Hunde an die Leine. Kinder an die Hand. Zucchini bitte wieder mitnehmen.“
+= “Welcome. Dogs on leads. Children by the hand. Please take your courgettes home with you.”
+
+@stelle kasten1 ort=an_den_briefkaesten wenn=f_laufzettel
+# Die Briefkästen
+= The letterboxes
+Dreißig kleine Türen, frisch gestrichen. Auf deiner steht schon dein Name, in Halms Schrift. Er muss sie heute früh gemalt haben, bevor er dich angerufen hat.
+= Thirty small doors, freshly painted. Yours already has your name on it, in Halm’s handwriting. He must have painted it this morning, before he rang you.
++griff mein1
+# Deinen eigenen Kasten öffnen
+= Open your own box
+Er ist nicht leer. Darin liegt eine Zucchini. Jemand war schneller als die Post.
+= It isn’t empty. There is a courgette in it. Somebody was quicker than the post.
++griff rosa1 wenn=m_u_walter
+# Noch einmal hineinsehen
+= Look inside again
+Jetzt sind es zwei.
+= Now there are two.
+
+@stelle brett1 ort=am_schaukasten wenn=f_laufzettel gibt=af_warteliste
+# Der Schaukasten
+= The noticeboard
+Hinter der Scheibe hängt die Warteliste, daneben die neueste „Blattlaus“. Das ist eine Zeitung, die niemand schreibt und jeder liest.
+= Behind the glass hangs the waiting list, and next to it the latest “Greenfly”. It is a newspaper that nobody writes and everybody reads.
++griff laus1
+# Die „Blattlaus“ lesen
+= Read the “Greenfly”
+„Eilmeldung: Der Zwerg K. bekommt eine neue Mütze. Der Vorsitzende H. ist gerührt und bestreitet es. Seite zwei: Wer hat heimlich gegossen?“ Eine zweite Seite gibt es nicht.
+= “Breaking news: Gnome K. is getting a new cap. Chairman H. is moved and denies it. Page two: Who has been watering in secret?” There is no page two.
+
+@stelle nesseln1 ort=20.5/8.5 wenn=f_laufzettel
+# Der Weg zu Parzelle dreizehn
+= The path to plot thirteen
+Hinter dem Geräteschuppen beginnt dein Garten. Man erkennt ihn daran, dass man nicht hineinkommt. Die Brennnesseln stehen so hoch wie du und sehen dich an.
+= Your garden starts behind the tool shed. You can tell it by the fact that you can’t get in. The nettles are as tall as you are, and they are looking at you.
++griff rein1
+# Einen Schritt hineingehen
+= Take one step inside
+Du gehst einen Schritt hinein und zwei wieder hinaus. Vielleicht stellst du den Klappstuhl erst einmal auf die Festwiese.
+= You take one step in and two steps out. Perhaps you’ll put the folding chair on the party lawn for now.
+
+@stelle zaehl1 ort=zaehltisch wenn=thema:jutta_hut
+# Die Festkasse
+= The party cash
+Jutta hat alles aufgeschrieben. Trotzdem geht es nicht auf. Es fehlen genau zwei Cent, und sie hat davon einen roten Fleck am Hals bekommen.
+= Jutta has written everything down. Even so, it doesn’t add up. It is exactly two cents short, and it has given her a red blotch on her neck.
++griff rechnen1 raetsel=r_kasse
+# Die Liste mit ihr durchgehen
+= Go through the list with her
+jutta: Die Schuhsohle von der Hilde! Da klebt es! Ich könnte die ganze Welt umarmen. Aber erst abheften.
+= The sole of Hilde’s shoe! That’s where it’s stuck! I could hug the whole world. But filing first.
+
+@stelle belege1 ort=5.5/3.5 wenn=raetsel:r_kasse gibt=af_belege
+# Das Belegheft
+= The receipt book
+Es liegt aufgeschlagen auf der Ausgabe. Vierzehn Jahre Leben, sauber gelocht. Der letzte Eintrag ist von heute Mittag.
+= It lies open on the counter. Fourteen years of life, neatly hole-punched. The last entry is from noon today.
+
+@stelle pokal1 ort=am_pokalschrank wenn=f_laufzettel gibt=af_spaten
+# Der Pokalschrank
+= The trophy cabinet
+Drei Schritte neben Juttas Tisch. Zwei Becher vom Kegeln, eine Urkunde für die ruhigste Anlage im Bezirk und in der Mitte der Goldene Spaten. Auf dem Schild steht neunmal derselbe Name: Gisela Dorn.
+= Three steps from Jutta’s table. Two skittles cups, a certificate for the quietest allotments in the district, and in the middle the Golden Spade. The plaque has the same name on it nine times: Gisela Dorn.
++griff heben1
+# Den Spaten kurz anheben
+= Lift the spade for a moment
+Du brauchst beide Hände. „Finger weg!“, ruft Jutta, ohne aufzusehen. „Der ist nicht versichert. Ich schon.“
+= You need both hands. “Hands off!” calls Jutta without looking up. “It isn’t insured. I am.”
+
+@stelle beet1 ort=am_birnbaum wenn=thema:gisela_ring
+# Das Beet unter dem Birnbaum
+= The bed under the pear tree
+Die Erde ist weich und ganz trocken. Am Stamm hängt an einem Nagel ein alter Zollstock. Den Griff hat jemand mit rotem Garn umwickelt.
+= The soil is soft and quite dry. An old folding rule hangs from a nail in the trunk. Somebody has wound red thread around the end.
++griff ring1 raetsel=r_ring gibt=m_ring
+# Nach dem Ring suchen
+= Look for the ring
+Du legst ihr den Ring in den weißen Handschuh. Sie sieht ihn lange an. Dann pustet sie ein Krümelchen Erde weg, das du gar nicht gesehen hast.
+= You put the ring in her white glove. She looks at it for a long time. Then she blows away a crumb of soil that you hadn’t even seen.
++griff zoll1
+# Alfreds Zollstock ansehen
+= Look at Alfred’s folding rule
+Auf dem letzten Glied steht mit Bleistift: „Halm lügt!“ Das Ausrufezeichen hat ein Gesicht. Es lacht.
+= On the last section somebody has written in pencil: “Halm is a liar!” The exclamation mark has a face. It is laughing.
+
+@stelle reihe1 ort=an_der_rosenreihe wenn=f_laufzettel
+# Die hinterste Rosenreihe
+= The back row of roses
+gisela: Ach, da hinten ist es nass! Da holst du dir was weg!
+= Oh, it’s wet back there! You’ll catch something!
+Es hat seit fünf Wochen nicht geregnet. Du bleibst trotzdem stehen.
+= It hasn’t rained for five weeks. You stay where you are all the same.
+
+@stelle topf1 ort=suppentopf wenn=thema:hannes_suppe
+# Der Suppentopf
+= The soup pot
+Ein Topf, in dem man ein mittleres Kind baden könnte. Hannes kocht für zwölf. Drei haben zugesagt.
+= A pot you could bath a medium-sized child in. Hannes is cooking for twelve. Three have said yes.
++griff kochen1 raetsel=r_suppe gibt=m_suppe
+# Beim Kochen helfen
+= Help with the cooking
+Du bekommst einen Teller, einen Löffel und noch einen Teller. Es schmeckt wie nach Hause kommen, obwohl du den Weg gar nicht kennst.
+= You get a plate, a spoon and another plate. It tastes like coming home, even though you don’t know the way.
+
+@stelle glas1 ort=am_vorratsregal wenn=m_u_hannes
+# Das Regal mit den Einmachgläsern
+= The shelf of preserving jars
+Gurken, Bohnen, Chutney. Jedes Glas hat ein Etikett, und jedes Etikett hat einen Preis, den jemand wieder weggekratzt hat.
+= Gherkins, beans, chutney. Every jar has a label, and every label has a price that somebody has scratched off again.
+
+@stelle ofen1 ort=am_lehmofen wenn=f_laufzettel
+# Der Lehmofen
+= The clay oven
+Selbst gebaut und ein wenig schief. Seit dem Feuerverbot ist er kalt. In der Klappe wohnt eine Spinne. Sie hat sich schon eingerichtet.
+= Home-made and a little crooked. It has been cold since the fire ban. A spider lives in the hatch. She has made herself comfortable.
+
+@stelle rund1 ort=am_teichbeet wenn=f_laufzettel
+# Ein kreisrundes Beet
+= A perfectly round flower bed
+Alle Beete hier sind eckig. Dieses ist rund. Am Rand stehen noch drei flache Steine, wie man sie an ein Ufer legt.
+= All the beds here have corners. This one is round. At the edge there are still three flat stones, the kind you put on a bank.
+
+@stelle bienen1 ort=an_den_bienenkaesten wenn=f_laufzettel
+# Die Bienenkästen
+= The beehives
+Drei Kästen, gelb, blau und grün. Daneben steht ein Blumenkasten mit bunten Punkten. Er summt auch.
+= Three hives, yellow, blue and green. Next to them is a window box with coloured spots. It is humming too.
++griff geraet1 wenn=thema:tarek_musik
+# Das kleine Gerät auf dem gelben Kasten
+= The little machine on the yellow hive
+Ein Aufnahmegerät, mit einer Socke gegen den Wind. Es läuft jede Nacht. „Bienen reden im Schlaf“, sagt Tarek. „Ich will wissen, wovon.“
+= A recorder, with a sock on it against the wind. It runs every night. “Bees talk in their sleep,” says Tarek. “I want to know what about.”
+
+@stelle plane1 ort=an_der_plane wenn=f_laufzettel
+# Eine große blaue Plane
+= A large blue tarpaulin
+Sie ist größer als ein Auto und an den Rändern mit Steinen beschwert. Es geht kein Wind. Trotzdem hebt sie sich ein wenig und senkt sich wieder.
+= It is bigger than a car and weighed down with stones at the edges. There is no wind. Even so it lifts a little and sinks again.
+
+@stelle hecke1 ort=im_heckengarten wenn=f_laufzettel
+# Walters Hecke
+= Walter’s hedge
+So gerade, dass man eine Tasse darauf abstellen könnte. Du beugst dich vor und riechst daran. Sie riecht nach neuem Auto.
+= So straight you could stand a cup on it. You lean forward and smell it. It smells like a new car.
+
+@stelle zwerge1 ort=am_zwergenregal wenn=f_laufzettel
+# Zwölf Gartenzwerge
+= Twelve garden gnomes
+Halm hat sie eingezogen. Jeder trägt ein Schild um den Hals. „Dritter Zwerg in einem Garten.“ „Unerlaubtes Winken.“ „Hat dem Vorsitzenden die Zunge gezeigt.“
+= Halm confiscated them. Each wears a sign around its neck. “Third gnome in one garden.” “Unauthorised waving.” “Stuck its tongue out at the chairman.”
++griff staub1
+# Einen Zwerg anfassen
+= Touch one of the gnomes
+Kein Staubkorn. Neben dem Regal hängt ein weiches Tuch. Jemand putzt sie, und zwar jede Woche.
+= Not a speck of dust. A soft cloth hangs by the shelf. Somebody cleans them, and does so every week.
+
+@stelle belegkiste1 ort=an_der_belegkiste wenn=m_u_jutta
+# Die Kiste mit der Aufschrift „Belege“
+= The crate marked “Receipts”
+Eine Holzkiste, so schwer wie ein Klavier. „Da schaut keiner freiwillig rein“, hat Jutta gesagt. „Die ist sicherer als jeder Tresor.“
+= A wooden crate, as heavy as a piano. “Nobody looks in there by choice,” said Jutta. “It’s safer than any safe.”
+
+@stelle tomaten1 ort=22.5/12.5 wenn=f_laufzettel
+# Tomaten mit Namen
+= Tomatoes with names
+Harald, Heidi, Helga, Horst. Ilse und Inge. Karin hat eine Stütze, Kurt lehnt sich an sie. Ludwig ist der Größte. Auf seinem Schild steht: „Nicht loben. Er hört es.“
+= Harald, Heidi, Helga, Horst. Ilse and Inge. Karin has a cane, Kurt is leaning on her. Ludwig is the tallest. His sign says: “Do not praise. He can hear you.”
+
+@stelle kasimir1 ort=zwergenplatz wenn=ereignis:e_streicht
+# Kasimir
+= Kasimir
+Ein Gartenzwerg mit Laterne, etwa so hoch wie ein Gummistiefel und viel schwerer. Er lächelt, als hätte er etwas versprochen und würde es auch halten.
+= A garden gnome with a lantern, about as tall as a wellington boot and much heavier. He is smiling as if he had promised something and meant to keep it.
++griff muetze1 gibt=af_muetze
+# Die rote Mütze berühren
+= Touch the red cap
+Frische Farbe. Jetzt hast du auch einen roten Finger. Halm hat denselben. Ihr seht euch an und versteckt beide die Hand.
+= Fresh paint. Now you have a red finger too. So does Halm. You look at each other and both hide your hands.
+
+@stelle gurken1 ort=bei_den_gurken wenn=ereignis:e_tomate,!ereignis:e_rede
+# Zwischen den Gurken
+= Among the cucumbers
+Hier ist es warm und grün und eng. Halm steht am Pflanztisch, den Hörer am Ohr, und dreht dir den Rücken zu.
+= It is warm and green and narrow in here. Halm is standing at the potting table with the receiver to his ear and his back to you.
++griff lauschen1 raetsel=l_telefon gibt=af_telefon
+# Stehen bleiben und zuhören
+= Stay where you are and listen
+Er legt auf. Dann sagt er leise: „So, Ludwig. Jetzt gibt es kein Zurück.“ Du nimmst an, dass er mit der Tomate spricht.
+= He puts down the receiver. Then he says quietly: “Right, Ludwig. There’s no going back now.” You assume he is talking to the tomato.
+
+// ------------------------------------------------------------- Kleinkram
+@ding kaffeemaschine
+Sie macht ein Geräusch wie ein Motorboot. Heraus kommen vier Tropfen. „Das ist die Sparstufe“, sagt Jutta.
+= It makes a noise like a motorboat. Out come four drops. “That’s the economy setting,” says Jutta.
+@ding vereinsuhr
+Sie geht vor. Jemand hat einen Zettel daran geklebt: „Elf Minuten. Stimmt genau, wenn man es weiß.“
+= It is fast. Somebody has stuck a note on it: “Eleven minutes. Perfectly accurate, once you know.”
+@ding ordnerregal
+Protokolle aus zweiundzwanzig Jahren. Das vom März hat nur eine Zeile: „Es wurde spät.“
+= Minutes from twenty-two years. Those for March have only one line: “It got late.”
+@ding dusche
+Kernseife, ein Kamm und eine Badeente mit Anglerhut. Jemand fühlt sich hier sehr zu Hause.
+= Plain soap, a comb and a rubber duck in a fishing hat. Somebody feels very much at home here.
+@ding altes_auto
+Es fährt seit neun Jahren nicht mehr. Auf dem Rücksitz wachsen Radieschen, sauber in Reihen. Auch das ist gemessen.
+= It hasn’t moved for nine years. Radishes are growing on the back seat, in neat rows. Those have been measured too.
+@ding alter_briefkasten
+Gelb, mit einem Horn. Walter leert ihn jeden Abend um sechs. Es liegt nie etwas darin. „Man weiß ja nie“, sagt er.
+= Yellow, with a post horn. Walter empties it every evening at six. There is never anything in it. “You never know,” he says.
+@ding werkzeugschrank
+An jedem Haken hängt ein Umriss aus Kreide. Unter dem Umriss der Heckenschere steht: „Ausgeliehen von Walter. Wozu?“
+= Every hook has a chalk outline. Under the outline of the hedge trimmer it says: “Borrowed by Walter. What for?”
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_kasse art=auswahl
+# Wo sind die zwei Cent?
+= Where are the two cents?
+Jutta hat alle Wege aufgeschrieben, die das Geld heute genommen hat. An einer Stelle ging etwas verloren.
+= Jutta has written down every route the money has taken today. Somewhere along the way something got lost.
+$ loesung: [3]
++optionen
+Das Eintrittsgeld lag im Körbchen und wurde zweimal gezählt.
+= The entrance money was in the little basket and was counted twice.
+Die Lampions hat Jutta aus der Handkasse bezahlt, passend.
+= Jutta paid for the lanterns out of petty cash, with the exact money.
+Hilde kam zum Bezahlen, ließ ihr Kleingeld fallen und stand beim Aufsammeln darauf. Seitdem klickt ihr linker Schuh.
+= Hilde came to pay, dropped her small change and stood on it while it was being picked up. Her left shoe has been clicking ever since.
+Hannes hat mit einem Schein bezahlt und auf das Wechselgeld verzichtet.
+= Hannes paid with a note and didn’t want any change.
+? Zwei Cent sind klein und aus Metall. Wer hat heute ein neues Geräusch?
+= Two cents are small and made of metal. Who has a new sound today?
+? Hildes linker Schuh klickt. Aber erst, seit sie ihr Kleingeld fallen ließ.
+= Hilde’s left shoe clicks. But only since she dropped her small change.
+! Jutta sieht dich an, als hättest du einen Drachen besiegt. „Drei Nächte“, sagt sie. „Letztes Mal habe ich drei Nächte gebraucht.“
+= Jutta looks at you as if you had slain a dragon. “Three nights,” she says. “Last time it took me three nights.”
+
+@raetsel r_ring art=handgriff
+# Alfreds Ring
+= Alfred’s ring
+Gisela hat beim Pflanzen ihren Ehering verloren. Such im Beet.
+= Gisela lost her wedding ring while planting. Search the bed.
+$ handgriff: "nahaufnahme"
+$ grund: "erde"
+$ belag: "erde"
+$ streu: ["kiesel", "zweig", "laub"]
+$ menge: 16
++ding was=erdklumpen x=30 y=30 gross=1.2 lose=ja
++ding was=laub x=70 y=64 gross=1.1 lose=ja
++fund ring was=ring x=66 y=40 gross=0.8 sicht=pinsel
+# Ein goldener Ring
+= A gold ring
+Innen steht: „Gisela, wächst von allein.“ Alfred hatte offenbar Humor.
+= Inside it says: “Gisela, grows by itself.” Alfred evidently had a sense of humour.
++fund birne was=samen x=28 y=68 gross=0.6 sicht=lupe
+# Ein Birnenkern
+= A pear pip
+Er hat schon ein winziges Schwänzchen. Hier will noch einer groß werden.
+= It already has a tiny tail. Here’s another one that wants to grow up.
++fund schild was=zettel x=78 y=76 gross=0.5 sicht=lupe noetig=nein
+# Ein Fitzel Papier mit Strichen
+= A scrap of paper with stripes
+Schwarze Striche, mal dick, mal dünn. So etwas klebt sonst auf Joghurt.
+= Black stripes, some thick, some thin. You normally find that on yoghurt.
++ende
+Alfred hat hier vor sechs Jahren gegraben, ein junger Baum im Eimer und eine Woche Zeit. Man sieht noch, wie gerade er steht.
+= Alfred dug here six years ago, with a young tree in a bucket and one week left. You can still see how straight it stands.
+
+@raetsel r_suppe art=reihe
+# Linsensuppe nach Hannes
+= Lentil soup the way Hannes makes it
+Hannes redet beim Kochen mit dem Topf. „Erst wird geweint, dann wird es gelb. Danach dürfen die Kleinen baden. Sauer werden wir immer erst am Schluss. Und Grün ist nur für die Augen.“
+= Hannes talks to the pot while he cooks. “First we cry, then it turns yellow. After that the little ones may have their bath. We only ever turn sour at the end. And green is just for the eyes.”
++teile
+Zwiebeln, sehr langsam
+= Onions, very slowly
+Kurkuma, bis die Finger gelb sind
+= Turmeric, until your fingers are yellow
+Linsen und viel Wasser
+= Lentils and plenty of water
+Zitrone
+= Lemon
+Koriander, obendrauf
+= Coriander, on top
+? Wobei weint man in der Küche?
+= What makes you cry in a kitchen?
+? Die Kleinen, die baden, sind rund und braun. Grün kommt ganz zuletzt, weil es nur schön aussehen soll.
+= The little ones having a bath are round and brown. Green comes last of all because it is only meant to look nice.
+! hannes: Moin! Du hast das im Blut. Im Gemüse, meine ich.
+= Well, hello! You’ve got it in your blood. In your vegetables, I mean.
+
+@raetsel r_post art=gitter
+# Vier nasse Karten
+= Four wet cards
+Walter hat vier Einladungen zum Fest. Eine Gießkanne hat die Namen verwischt. Aber jede Karte hat schon einmal in einem Garten gelegen.
+= Walter has four invitations to the party. A watering can has smudged the names. But each card has already spent some time in a garden.
++links
+Die Karte mit dem gelben Daumen
+= The card with the yellow thumbprint
+Die Karte, die ganz leise klebt
+= The card that is ever so slightly sticky
+Die Karte mit den zwei Löchern am Rand
+= The card with two holes along the edge
+Die Karte mit der bunten Feder
+= The card with the coloured feather
++rechts
+Hannes
+= Hannes
+Tarek
+= Tarek
+Jutta
+= Jutta
+Rüdiger
+= Rüdiger
++hinweise
+Wer mit Kurkuma kocht, hinterlässt Spuren.
+= Anyone who cooks with turmeric leaves traces.
+Einer von ihnen locht alles, was flach ist.
+= One of them punches holes in everything that is flat.
+Honig bekommt man nie ganz von den Fingern.
+= You never quite get honey off your fingers.
+? Fang mit dem gelben Daumen an. Den hast du heute schon gesehen.
+= Start with the yellow thumb. You have seen it today already.
+? Gelocht hat Jutta, geklebt hat Tareks Honig. Und wer bindet Federn an Haken?
+= The holes are Jutta’s, the stickiness is Tarek’s honey. And who ties feathers to hooks?
+! Walter setzt die Mütze auf, die er gar nicht dabeihat. „So“, sagt er. „Und jetzt stellen wir zu.“ Ihr geht zusammen einmal rund um die Anlage. Es ist der längste kurze Weg deines Lebens.
+= Walter puts on the cap he hasn’t got with him. “Right,” he says. “Now we deliver.” You walk once around the whole place together. It is the longest short walk of your life.
+
+@raetsel l_telefon art=schleichen
+# Ein Gespräch im Gewächshaus
+= A conversation in the greenhouse
+Halm telefoniert. Er steht am Pflanztisch und sieht nicht in deine Richtung.
+= Halm is on the telephone. He is standing at the potting table and isn’t looking your way.
+$ art: "belauschen"
+$ ort: "am_pflanztisch"
+$ leute: ["halm"]
+$ schwer: "leicht"
+$ ich: "bei_den_gurken"
++saetze
+halm: Hier Halm. Ja, der mit den Formularen.
+= Halm here. Yes, the one with the forms.
+halm: Ich möchte etwas abbestellen. Für Montag. Ja, das Amt weiß noch nichts davon.
+= I would like to cancel something. For Monday. No, the council doesn’t know yet.
+halm: Alle vier. Ich sage es ihnen morgen, vor der Wahl. Dann ist es heraus.
+= All four. I’ll tell them tomorrow, before the election. Then it will be out.
+halm: Nein. Nein, das nehme ich auf mich. Wie immer.
+= No. No, I’ll take that on myself. As always.
+halm: Ob sie mir böse sind? Ich glaube, sie haben sich daran gewöhnt.
+= Are they angry with me? I think they’ve got used to it.
++entdeckt
+halm: Wer da? Paragraf elf! Lauschen nur am eigenen Zaun!
+= Who’s there? Paragraph eleven! Eavesdropping at your own fence only!
+! Alle vier. Du weißt nicht, wen er meint. Er klang nicht wie jemand, der droht. Er klang wie jemand, der übt.
+= All four. You don’t know who he means. He didn’t sound like someone making a threat. He sounded like someone rehearsing.
+
+@raetsel r_stille art=zuordnen gibt=af_plaetze
+# Zehn Minuten
+= Ten minutes
+Erst hörst du gar nichts. Dann die Grillen. Und dann, ganz langsam, hörst du alle.
+= At first you hear nothing at all. Then the crickets. And then, very slowly, you hear everyone.
++links
+Klick, klick, klick, wie eine sehr kleine Uhr
+= Click, click, click, like a very small clock
+Ein Löffel, immer im Kreis
+= A spoon, round and round
+Ein Summen, aber eine Oktave zu tief
+= A hum, but an octave too low
+Ein leises Klimpern hinter dem offenen Fenster
+= A soft clinking behind the open window
+Eine Feder auf Papier, dann ein Strich
+= A pen on paper, then a crossing-out
++rechts
+Gisela strickt
+= Gisela is knitting
+Hannes rührt
+= Hannes is stirring
+Rüdiger ist eingeschlafen
+= Rüdiger has fallen asleep
+Jutta rollt Münzen
+= Jutta is rolling coins
+Swantje schreibt Protokoll
+= Swantje is taking the minutes
+? Fang mit dem Löffel an. Nur einer steht heute am Topf.
+= Start with the spoon. Only one person is standing at the pot tonight.
+? Neben den Bienen liegt jemand in der Hängematte. Und am offenen Fenster vom Vereinsheim sitzen zwei.
+= Someone is lying in the hammock next to the bees. And two people are sitting by the open clubhouse window.
+! Du sitzt mitten in einem Verein, der so tut, als wäre er nicht da. Es ist das Friedlichste, was du je gehört hast.
+= You are sitting in the middle of a club that is pretending not to be there. It is the most peaceful thing you have ever heard.
+
+@stelle geraet1 ort=messgeraet wenn=f_laufzettel,!ereignis:e_plaetze
+# Das Messgerät
+= The meter
+Ein grauer Kasten mit einer Feder, die auf einen Papierstreifen schreibt. Es hört jedes Flüstern. Du sagst leise Guten Tag. Die Feder macht einen kleinen Hüpfer.
+= A grey box with a pen that writes on a strip of paper. It hears every whisper. You say a quiet hello. The pen gives a little hop.
+
+@stelle kuchen1 ort=am_buffettisch wenn=f_laufzettel
+# Neun Kuchen
+= Nine cakes
+Es sind neun. Alle aus Zucchini. An jedem steckt ein Fähnchen mit dem Namen, und alle neun Namen tun überrascht.
+= There are nine of them. All made of courgettes. Each has a little flag with a name on it, and all nine names are acting surprised.
++griff essen1 wenn=ereignis:e_rede
+# Ein Stück probieren
+= Try a slice
+Es schmeckt nach Pappe und gutem Willen. Du nimmst noch eins, weil Hilde zusieht.
+= It tastes of cardboard and good intentions. You take another slice, because Hilde is watching.
+
+@stelle ruhe1 ort=messgeraet wenn=ereignis:e_plaetze
+# Die Ruheprobe
+= The silence
+Eine Minute vor zehn. Die Lampions hängen still. Du sitzt auf deinem Klappstuhl, die Hände auf den Knien. Vor dir läuft der Papierstreifen und wartet auf einen Fehler.
+= One minute to ten. The lanterns are hanging still. You are sitting on your folding chair with your hands on your knees. In front of you the strip of paper is running, waiting for a mistake.
++griff hoeren1 raetsel=r_stille
+# Die Luft anhalten und zuhören
+= Hold your breath and listen
+Dann zuckt die Feder.
+= Then the pen jerks.
+
+// ------------------------------------------------------------- Gespräche am Tag
+@gespraech halm wenn=!ereignis:e_streicht
+halm: Du kommst vier Minuten zu früh. Das ist nicht verboten. Ich habe nachgesehen.
+= You are four minutes early. That is not forbidden. I looked it up.
+Er misst deinen Klappstuhl, deinen Hut und, nach kurzem Zögern, deinen Schatten. Alles zweimal.
+= He measures your folding chair, your hat and, after a moment’s hesitation, your shadow. Everything twice.
++thema zettel gibt=f_laufzettel,af_ordnung
+# Was muss ich jetzt tun?
+= What do I have to do now?
+halm: Erstens: lesen. Siebenundvierzig Seiten. Das Wichtigste habe ich angestrichen.
+= First: read. Forty-seven pages. I have marked the important bits.
+halm: Zweitens: der Laufzettel. Fünf Unterschriften. Ohne die bist du hier nur Besuch, und Besuch muss um acht nach Hause.
+= Second: the signature sheet. Five signatures. Without them you are only a visitor here, and visitors have to go home at eight.
+ich: Und dann bekomme ich meinen Garten?
+= And then I get my garden?
+halm: Den hast du schon. Hinter dem Geräteschuppen. Man kommt nur gerade nicht hinein.
+= You already have it. Behind the tool shed. It’s just that one can’t get into it at the moment.
++thema messen
+# Warum messen Sie alles zweimal?
+= Why do you measure everything twice?
+halm: Du. Paragraf eins. Und einmal kann jeder. Beim zweiten Mal hofft man, dass etwas Netteres herauskommt.
+= First names, please. Paragraph one. And anyone can do it once. The second time you’re hoping for a nicer result.
++thema chef
+# Wie lange machst du das schon?
+= How long have you been doing this?
+halm: Zweiundzwanzig Jahre. Morgen ist Wahl. Es ist sehr spannend. Man kann mich ankreuzen oder nicht ankreuzen.
+= Twenty-two years. The election is tomorrow. It’s very exciting. You can put a cross by my name or not put a cross.
++nichts
+halm: Dafür gibt es ein Formular.
+= There is a form for that.
+
+@gespraech halm wenn=ereignis:e_streicht,!ereignis:e_rede
+halm: Vorsicht, frisch gestrichen. Der Zwerg. Ich auch ein bisschen.
+= Careful, wet paint. The gnome. And me, a little.
++thema kasimir
+# Das ist also Kasimir.
+= So this is Kasimir.
+halm: Kasimir war schon vor mir hier. Er hat vier Vorsitzende überlebt. Er sagt nie etwas, aber man fühlt sich danach besser.
+= Kasimir was here before me. He has outlived four chairmen. He never says anything, but you feel better afterwards.
+halm: Morgen soll er gut aussehen. Es wird sein großer Tag.
+= He should look his best tomorrow. It’s going to be his big day.
++thema namen2
+# Warum haben die Tomaten Namen?
+= Why do the tomatoes have names?
+halm: Abends sage ich ihnen gute Nacht. Ohne Namen wüssten sie ja nicht, wer gemeint ist.
+= In the evenings I say good night to them. Without names they wouldn’t know who was meant.
+Er sagt das wie eine Uhrzeit. Dann rückt er an Kurts Schild, bis es gerade hängt.
+= He says it as if he were telling you the time. Then he adjusts Kurt’s sign until it hangs straight.
++thema heft
+# Was schreibst du in das grüne Heft?
+= What do you write in the green notebook?
+halm: Alles, was hier gegen die Ordnung verstößt. Es ist das vierzehnte Heft. Oder das fünfzehnte. Der Verein lebt sehr.
+= Everything here that is against the rules. This is the fourteenth notebook. Or the fifteenth. The club is very much alive.
+ich: Und was passiert dann mit den Leuten?
+= And what happens to the people then?
+halm: Das steht auch im Heft.
+= That’s in the notebook too.
+Er schiebt es in Kasimirs Richtung und klopft dem Zwerg auf den Bauch. Mehr bekommst du nicht heraus.
+= He pushes it towards Kasimir and pats the gnome on the tummy. You get nothing more out of him.
++thema fertig wenn=m_u_jutta,m_u_gisela,m_u_hannes,m_u_ruediger,m_u_walter gibt=m_fertig
+# Hier ist der Laufzettel. Alle fünf.
+= Here’s the sheet. All five.
+Er liest jede Unterschrift. Er prüft sogar die Rückseite. Dann faltet er das Blatt ganz klein und steckt es in die Brusttasche, zum Zollstock.
+= He reads every signature. He even checks the back. Then he folds the sheet up very small and puts it in his breast pocket with the folding rule.
+halm: Rüdiger hat auch unterschrieben? Mit seinem ganzen Namen?
+= Rüdiger signed too? With his full name?
+ich: Ja.
+= Yes.
+halm: Das ist gut. Das ist wirklich gut.
+= That’s good. That is really good.
++nichts
+halm: Dafür gibt es ein Formular.
+= There is a form for that.
+halm: Das müsste ich zweimal messen.
+= I would have to measure that twice.
+
+@gespraech jutta wenn=!ereignis:e_rede
+jutta: Moment! Nicht bewegen! Du stehst vielleicht drauf!
+= Wait! Don’t move! You might be standing on it!
++thema hut
+# Was suchst du denn?
+= What are you looking for?
+jutta: Meinen Fingerhut! Rot, aus Gummi, für die Scheine. Ohne den zähle ich wie ein Mensch. Das geht nicht.
+= My thimble! Red, rubber, for the banknotes. Without it I count like a human being. That won’t do.
+Du siehst unter den Tisch. Du siehst unter das Sofa. Dann siehst du auf ihren Daumen.
+= You look under the table. You look under the sofa. Then you look at her thumb.
+ich: Meinst du den da?
+= Do you mean that one?
+jutta: Oh. Das bleibt aber unter uns, gell? Eine Kassenwartin verliert nichts. Sie hat es nur kurz woanders.
+= Oh. But that stays between us, all right? A treasurer doesn’t lose things. They’re just briefly somewhere else.
++thema cent wenn=raetsel:r_kasse gibt=af_zwei_cent
+# Du hast wirklich drei Nächte nach zwei Cent gesucht?
+= You really spent three nights looking for two cents?
+jutta: In der dritten habe ich sie gefunden, hinter der Fußleiste. Dann habe ich allen ein Eis ausgegeben. Zweiundvierzig Euro. Das war es mir wert.
+= On the third night I found them, behind the skirting board. Then I bought everybody an ice cream. Forty-two euros. It was worth it.
+jutta: Ich kann nichts liegen lassen. Nicht einmal, wenn es mir nicht gehört. Das ist wie Schluckauf.
+= I can’t leave a coin lying about. Not even if it isn’t mine. It’s like hiccups.
++thema rollen1 wenn=raetsel:r_kasse
+# Wie schnell du die Münzen einrollst!
+= How fast you roll those coins!
+jutta: Fünfzig Sekunden für eine Rolle. Das ist Vereinsrekord. Es tritt auch keiner gegen mich an.
+= Fifty seconds for one roll. That’s the club record. Then again, nobody else competes.
+jutta: In der Ruheprobe schaffe ich immer genau zwölf. Leise ist sogar schneller. Da redet keiner dazwischen.
+= During the silence I always manage exactly twelve. Being quiet even makes it quicker. Nobody interrupts.
++thema unterschrift wenn=raetsel:r_kasse gibt=m_u_jutta
+# Unterschreibst du mir den Laufzettel?
+= Will you sign my sheet?
+jutta: Mit Vergnügen. Datum, Uhrzeit, Kugelschreiber blau. Willkommen im Verein. Wenn du etwas brauchst, frag mich. Leiter, Schubkarre, Pflaster. Ich schreibe es auf, aber ich leihe es her.
+= With pleasure. Date, time, blue ballpoint. Welcome to the club. If you need anything, ask me. Ladder, wheelbarrow, plasters. I write it down, but I do lend it.
+Du magst sie sofort.
+= You like her straight away.
++thema wahl gibt=af_vorsitz
+# Morgen ist Wahl. Wolltest du nie den Vorsitz?
+= The election is tomorrow. Did you never want to be chair?
+jutta: Ich? Nein! Zu viele Hände schütteln, zu wenig rechnen.
+= Me? No! Too much shaking hands, not enough arithmetic.
+Hinter ihr hört die Schreibmaschine auf zu klappern. Swantje sieht aus dem Fenster, als gäbe es dort etwas.
+= Behind her the typewriter stops clattering. Swantje looks out of the window as if there were something there.
+jutta: Er hat es mir einmal angeboten. Nächstes Mal, Jutta, hat er gesagt. Das ist lange her. Zwölf Mal ist das her. Sonst noch etwas?
+= He did offer it to me once. Next time, Jutta, he said. That was a long while ago. Twelve times ago. Anything else?
++thema bild1 wenn=af_bild
+# Was ist das für ein schwarzes Bild?
+= What’s that black picture?
+jutta: Keine Ahnung. Ein Kopf von der Seite. Lag heute Mittag im Kasten, ohne Rechnung, ohne Gruß. Ich habe es abgeheftet, bis sich jemand meldet.
+= No idea. A head from the side. It was in the letterbox at noon, no bill, no greeting. I’ve filed it until somebody asks for it.
++thema plane1 wenn=stelle:plane1
+# Was ist eigentlich unter der blauen Plane?
+= What’s actually under the blue tarpaulin?
+jutta: Rindenmulch.
+= Bark mulch.
+ich: Er atmet.
+= It’s breathing.
+jutta: Frischer Rindenmulch.
+= Fresh bark mulch.
++nichts
+jutta: Hast du dafür einen Beleg?
+= Have you got a receipt for that?
+jutta: Das kommt unter Verschiedenes.
+= That goes under miscellaneous.
+
+@gespraech swantje wenn=!ereignis:e_rede
+swantje: Moin. Sag ruhig etwas. Ich schreibe es auf.
+= Hello. Do say something. I’ll write it down.
++thema protokoll1
+# Du schreibst das Protokoll?
+= You take the minutes?
+swantje: Siebzig Seiten im Jahr. Halm streicht die lustigen Stellen. Danach sind es elf.
+= Seventy pages a year. Halm crosses out the funny bits. After that it’s eleven.
+swantje: Ich sammle Sätze, die Leute nur einmal sagen. Mein liebster ist von ihm: „Eine Hecke ist auch nur ein Mensch.“
+= I collect sentences that people only say once. My favourite is one of his: “A hedge is only human too.”
++thema laus2 wenn=stelle:brett1
+# Wer schreibt eigentlich die „Blattlaus“?
+= Who actually writes the “Greenfly”?
+swantje: Das weiß niemand. Eine Schande. Aber gut geschrieben, oder?
+= Nobody knows. It’s a disgrace. Well written, though, isn’t it?
+Sie hat drei Kugelschreiber im Haar und an jedem Finger Tinte.
+= She has three ballpoints in her hair and ink on every finger.
++thema zettel2 wenn=af_belege
+# Hier steht, die Wahlzettel wurden neu gedruckt.
+= It says here the ballot papers were reprinted.
+swantje: Ja, gestern Abend noch. Den Zettel, was darauf soll, hat Halm mir schon vor drei Wochen hingelegt. Ich habe getippt.
+= Yes, as late as last night. Halm left me a note with what to put on them three weeks ago. I typed them.
+Sie fängt an zu lächeln und hört schnell wieder damit auf.
+= She starts to smile and quickly stops again.
+swantje: Mehr darf ich nicht sagen. Es ist eine Überraschung. Ich platze fast.
+= That’s all I’m allowed to say. It’s a surprise. I’m nearly bursting.
++nichts
+swantje: Schade. Das hätte eine gute Überschrift gegeben.
+= Pity. That would have made a good headline.
+swantje: Sag das noch einmal, aber mit einem Verb.
+= Say that again, but with a verb.
+
+@gespraech gisela wenn=!ereignis:e_rede
+gisela: Ach, der Garten dreizehn! Endlich jemand, der die Nesseln wegmacht. Man will ja nichts sagen. Aber man sieht es.
+= Ah, garden thirteen! At last somebody to get rid of the nettles. One doesn’t like to say anything. But one can see it.
++thema rosen1
+# Deine Rosen sind unglaublich.
+= Your roses are incredible.
+gisela: Ach, die wachsen von allein.
+= Oh, they grow by themselves.
+Sie hebt das Kinn. Ihre Handschuhe sind so weiß, dass man blinzeln muss.
+= She lifts her chin. Her gloves are so white they make you blink.
++thema ring
+# Du suchst doch etwas.
+= You’re looking for something, aren’t you?
+gisela: Meinen Ring. Heute früh, beim Pflanzen. Ich habe den Handschuh ausgezogen, nur ganz kurz. Sag es bitte keinem. Es klingt, als hätte ich nicht aufgepasst auf ihn.
+= My ring. This morning, while I was planting. I took off my glove, only for a moment. Please don’t tell anyone. It sounds as if I hadn’t looked after him.
+Du brauchst einen Moment, bis du verstehst, dass sie nicht den Ring meint.
+= It takes you a moment to realise that she doesn’t mean the ring.
++thema unterschrift2 wenn=m_ring gibt=m_u_gisela
+# Würdest du mir den Laufzettel unterschreiben?
+= Would you sign my sheet?
+Sie zieht dafür sogar den rechten Handschuh aus. Ihre Hände sind ganz klein.
+= She even takes off her right glove for it. Her hands are very small.
+gisela: Im Herbst stelle ich dir ein Glas Birnenkompott vor das Tor. Das bekommt hier jeder. Auch Leute, die es nicht verdienen.
+= In autumn I’ll put a jar of stewed pears by your gate. Everybody here gets one. Even people who don’t deserve it.
++thema birne1 wenn=m_ring gibt=af_birnbaum
+# Der Birnbaum ist von deinem Mann?
+= The pear tree was your husband’s?
+gisela: Von Alfred. Eine Woche später war er tot. Und der Baum ist einfach weitergewachsen. Das habe ich ihm lange übel genommen. Dem Baum.
+= Alfred’s. A week later he was dead. And the tree just went on growing. I held that against it for a long time. Against the tree.
+gisela: Am Freitag stand Halm davor. Mit dem Zollstock. Zweimal hat er gemessen. Dann hat er etwas aufgeschrieben und gesagt: „Aha.“
+= On Friday Halm was standing in front of it. With his folding rule. He measured it twice. Then he wrote something down and said: “Aha.”
+gisela: Ich habe die ganze Nacht über dieses Aha nachgedacht.
+= I spent the whole night thinking about that aha.
++nichts
+gisela: Damit gehst du besser zu Walter.
+= You’d better take that to Walter.
+gisela: Sehr hübsch. Aber es gehört gegossen.
+= Very pretty. But it needs watering.
+
+@gespraech walter wenn=!ereignis:e_rede
+walter: Na, da schau her! Frischer Nachbar. Setz dich. Aber nicht an die Hecke lehnen.
+= Well, look at that! A brand-new neighbour. Sit down. But don’t lean on the hedge.
++thema hecke2
+# Wie bekommst du sie so gerade?
+= How do you get it so straight?
+walter: Übung. Jeden Samstag. Mit dem Tuch. Mit der Schere, meine ich.
+= Practice. Every Saturday. With the cloth. With the shears, I mean.
+Er streicht über ein Blatt und wischt es danach mit dem Taschentuch ab.
+= He strokes a leaf and then wipes it with his handkerchief.
++thema post1 gibt=m_post
+# Du warst Briefträger?
+= You were a postman?
+walter: Vierzig Jahre. Seit neun bin ich in Rente. Ich bin nur noch nicht dazu gekommen, damit aufzuhören.
+= Forty years. I’ve been retired for nine. I just haven’t got round to stopping yet.
+walter: Hier, vier Einladungen fürs Fest. Halm hat sie geschrieben, und die Gießkanne hat sie gelesen. Hilfst du mir sortieren?
+= Here, four invitations for the party. Halm wrote them, and the watering can read them. Will you help me sort them?
++thema unterschrift3 wenn=raetsel:r_post gibt=m_u_walter
+# Bekomme ich jetzt eine Unterschrift?
+= Do I get a signature now?
+walter: Du bekommst sogar einen Stempel. Den habe ich noch. Offiziell habe ich ihn verloren.
+= You even get a postmark. I’ve still got the stamp. Officially I lost it.
+walter: Ein Brief muss ankommen, weißt du. Sonst ist er nur Papier.
+= A letter has to arrive, you know. Otherwise it’s only paper.
++thema umschlag1 wenn=raetsel:r_post gibt=af_umschlag
+# War heute sonst noch Post da?
+= Was there any other post today?
+walter: Eines war seltsam. Ein schwarzer Umschlag, ganz ohne Marke. „An die Kasse“, sonst nichts. Den hat jemand selbst eingeworfen.
+= There was one odd thing. A black envelope, no stamp at all. “To the Treasurer”, nothing else. Somebody put that in the box in person.
+walter: Ich habe ihn kurz in der Hand gewogen. Leicht wie nichts. Und dann habe ich ihn zugestellt. Ein Briefträger liefert.
+= I weighed it in my hand for a moment. Light as a feather. And then I delivered it. A postman delivers.
++nichts
+walter: Das ist nicht ausreichend frankiert.
+= There’s insufficient postage on that.
+walter: Da weiß ich auch nicht, wer der Empfänger ist.
+= I wouldn’t know who to address that to either.
+
+@stelle karten1 ort=6.5/19.5 wenn=m_post
+# Walters nasse Post
+= Walter’s wet post
+Vier Karten hängen an einer Schnur, mit vier Wäscheklammern. Die Tinte ist weg. Der Rest ist noch da.
+= Four cards are hanging on a line with four clothes pegs. The ink has gone. The rest is still there.
++griff sortieren1 raetsel=r_post
+# Die Karten sortieren
+= Sort the cards
+Vier Karten, vier Gärten, keine einzige falsch. Walter sieht aus wie an seinem ersten Arbeitstag.
+= Four cards, four gardens, not one of them wrong. Walter looks the way he must have looked on his first day at work.
+
+@gespraech hannes wenn=!ereignis:e_rede
+hannes: Moin! Du siehst hungrig aus. Nein? Dann sieht es nur so aus. Setz dich trotzdem.
+= Hello there! You look hungry. No? Then it only looks that way. Sit down anyway.
++thema suppe
+# Kannst du mir das hier unterschreiben?
+= Could you sign this for me?
+hannes: Auf leeren Magen unterschreibe ich nichts. Und du auch nicht. Komm, hilf mir eben. Danach reden wir über Papier.
+= I don’t sign anything on an empty stomach. And neither do you. Come on, give me a hand. Then we’ll talk about paper.
++thema unterschrift4 wenn=m_suppe gibt=m_u_hannes
+# So. Jetzt bin ich satt.
+= Right. Now I’m full.
+Er unterschreibt. Auf dem Laufzettel ist jetzt ein gelber Daumen. „Das geht nie wieder raus“, sagt er zufrieden.
+= He signs. There is now a yellow thumbprint on the sheet. “That will never come out,” he says contentedly.
++thema imbiss1 wenn=m_suppe gibt=af_imbiss
+# Du kochst wie jemand, der das gelernt hat.
+= You cook like someone who has trained for it.
+hannes: Ich hatte einen Imbiss. „Bei Hannes“, vorn an der Ampel. Ich habe ihn zugemacht. Freiwillig. Man soll aufhören, wenn es am besten schmeckt.
+= I had a snack stand. “Hannes’s Place”, down by the traffic lights. I closed it. By choice. You should stop when it tastes best.
+Er salzt die Suppe. Er hat sie vorhin schon gesalzen. Zweimal.
+= He salts the soup. He has already salted it. Twice.
++nichts
+hannes: Kann man das essen? Dann später.
+= Can you eat it? Then later.
+hannes: Da fehlt Zitrone.
+= It needs lemon.
+
+@gespraech hilde wenn=!ereignis:e_rede
+hilde: Komm näher, Kindchen. Noch näher. Ach, du bist das gar nicht. Magst du ein Bonbon?
+= Come closer, dear. Closer still. Oh, it isn’t you at all. Would you like a sweet?
++thema bonbon1
+# Danke. Wer sollte ich denn sein?
+= Thank you. Who was I supposed to be?
+hilde: Der Junge vom Amt. Oder der vom Gas. In meinem Alter sehen alle aus wie jemand.
+= The boy from the council. Or the one from the gas company. At my age everybody looks like somebody.
+Ihr linker Schuh klickt, wenn sie mit dem Fuß wippt.
+= Her left shoe clicks when she taps her foot.
++thema verein1
+# Du bist schon lange hier?
+= Have you been here a long time?
+hilde: Als ich kam, war das ein Kartoffelacker. Vier Vorsitzende habe ich erlebt. Keiner war so streng, und keiner war so allein.
+= When I came, this was a potato field. I’ve seen four chairmen. None was as strict, and none was as lonely.
++thema minka1
+# Hast du ein Haustier?
+= Do you have a pet?
+hilde: Minka. Eine ganz normale Katze. Sie wäscht sich nur sehr gern die Hände.
+= Minka. A perfectly normal cat. She just likes washing her hands.
++nichts
+hilde: Meine Brille ist weg. Was siehst du denn da?
+= My glasses have gone. What is it you’ve got there?
+Sie hat sie auf der Nase.
+= They are on her nose.
+
+@gespraech ruediger wenn=!ereignis:e_rede
+Rüdiger sieht dich an. Er zählt die Angelfliegen an seinem Hut. Dann sieht er dich wieder an. Das war vermutlich die Begrüßung.
+= Rüdiger looks at you. He counts the fishing flies on his hat. Then he looks at you again. That was presumably the greeting.
++thema teich1 gibt=m_teich
+# War hier früher ein Teich?
+= Did there use to be a pond here?
+ruediger: Ja.
+= Yes.
+Du wartest. Es kommt nichts mehr. Er setzt sich auf einen der flachen Steine und zeigt auf den daneben.
+= You wait. Nothing more comes. He sits down on one of the flat stones and points at the one next to it.
++thema heinz1 wenn=ereignis:e_sitzen gibt=af_teich
+# Wer war Heinz?
+= Who was Heinz?
+ruediger: Ein Karpfen. Elf Jahre. Im März war ich beim Zahnarzt. Als ich zurückkam, war da ein Beet.
+= A carp. Eleven years. In March I was at the dentist’s. When I got back there was a flower bed.
+ruediger: Er hat mir eine Rechnung geschickt. Vier Fuhren Erde. Mehr will ich dazu nicht sagen. Das war schon mehr als im ganzen Sommer.
+= He sent me a bill. Four loads of soil. I don’t want to say any more. That was more than I’ve said all summer.
++thema duenger1 wenn=ereignis:e_streicht
+# Aber den Dünger hast du Halm gebracht?
+= But you did take Halm his fertiliser?
+ruediger: Hingestellt. Nicht gebracht.
+= I put it down. I didn’t take it to him.
++nichts
+Rüdiger sieht es lange an. Dann nickt er. Es ist kein Ja.
+= Rüdiger looks at it for a long time. Then he nods. It isn’t a yes.
+ruediger: Hm.
+= Hm.
+
+@gespraech tarek wenn=!ereignis:e_rede
+tarek: Langsam. Ganz langsam. So. Jetzt kennen sie dich. Moin sagen musst du nicht.
+= Slowly. Very slowly. There. Now they know you. You don’t have to say hello.
++thema musik
+# Du spielst Geige?
+= You play the violin?
+tarek: Ich studiere das. Und die Bienen hören zu. Bei Mozart sind sie fleißiger. Bei Schlagern ziehen sie um.
+= I’m studying it. And the bees listen. They work harder to Mozart. If I play pop songs they move out.
++thema ruediger2
+# Dein Nachbar redet nicht viel.
+= Your neighbour doesn’t talk much.
+tarek: Er hat mir die Kästen gebaut. Aus seinem Angelsteg. Da brauchte er ihn ja nicht mehr. Er redet schon. Man muss nur leise genug sein.
+= He built me the hives. Out of his fishing jetty. He didn’t need it any more, after all. He does talk. You just have to be quiet enough.
++thema blumen1 wenn=stelle:bienen1
+# Der Blumenkasten summt.
+= The window box is humming.
+tarek: Der freut sich nur.
+= It’s just happy.
++nichts
+tarek: Halt das bitte nicht so nah an den gelben Kasten.
+= Please don’t hold that so close to the yellow hive.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis e_streicht wenn=f_laufzettel
+# Halm hat zu tun
+= Halm has things to do
+Halm sieht auf die Uhr. „Halb vier“, sagt er. „Ich muss Kasimir die Mütze streichen.“ Er sagt es, wie andere Leute sagen, dass sie zum Arzt müssen. Dann geht er mit sehr geraden Schritten zu seinem Gewächshaus.
+= Halm looks at his watch. “Half past three,” he says. “I have to paint Kasimir’s cap.” He says it the way other people say they have a doctor’s appointment. Then he walks off to his greenhouse with very straight steps.
+Du stehst allein auf dem Kies, mit einem Klappstuhl, siebenundvierzig Seiten und einem Laufzettel. Irgendwo riecht es nach Zwiebeln.
+= You are left alone on the gravel with a folding chair, forty-seven pages and a signature sheet. Somewhere it smells of onions.
++personen halm=bei_halm
+
+@ereignis e_sitzen wenn=m_teich zu=am_teichbeet
+# Zwei Steine
+= Two stones
+Ihr sitzt nebeneinander an einem Ufer, das keines mehr ist. Rüdiger sagt nichts. In der Hecke zwitschert etwas. Oben fährt ein Zug vorbei, und Tarek winkt.
+= You sit side by side on a bank that no longer is one. Rüdiger says nothing. Something is twittering in the hedge. A train goes by up on the embankment, and Tarek waves.
+Es ist so still, dass du deine neuen Stiefel quietschen hörst, obwohl du gar nicht gehst.
+= It is so quiet that you can hear your new boots squeak even though you aren’t walking.
++wahl
+# Was machst du?
+= What do you do?
+++option schweigen gibt=m_u_ruediger,g_af_ruediger_still
+# Ich sage auch nichts.
+= I don’t say anything either.
+Nach einer Weile nimmt er dir den Laufzettel aus der Hand und unterschreibt. Mit seinem ganzen Namen. „Gutes Gespräch“, sagt er.
+= After a while he takes the sheet out of your hand and signs it. With his full name. “Good conversation,” he says.
+++option fragen gibt=m_u_ruediger
+# Ich frage, ob ihm der Teich fehlt.
+= I ask whether he misses the pond.
+„Um den Teich ist es nicht schade“, sagt er. Dann sieht er sehr lange auf das Beet. Er unterschreibt, ohne hinzusehen. Sein Name ist ein bisschen verrutscht.
+= “The pond’s no great loss,” he says. Then he looks at the bed for a very long time. He signs without looking. His name comes out a little crooked.
+
+@ereignis e_tomate wenn=m_fertig
+# Buchstabe M
+= Letter M
+Halm holt einen Topf unter dem Pflanztisch hervor. Darin steht eine Tomatenpflanze, so klein, dass sie noch gar nicht weiß, was sie wird.
+= Halm brings out a pot from under the potting table. In it is a tomato plant so small that it doesn’t know yet what it’s going to be.
+halm: Die ist für Parzelle dreizehn. Ich topfe sie heute Abend noch um. Danach kannst du sie mitnehmen.
+= This is for plot thirteen. I’ll repot it this evening. After that you can take it with you.
+halm: Aber sie braucht einen Namen. Wir sind bei M.
+= But it needs a name. We’ve got as far as M.
++wahl
+# Wie soll sie heißen?
+= What should it be called?
+++option magda gibt=g_tomate_magda
+# Magda
+= Magda
+„Magda“, sagt Halm und schreibt es auf ein Schild. „Das ist ein ernster Name. Die wird was.“
+= “Magda,” says Halm and writes it on a sign. “That’s a serious name. She’ll go far.”
+++option moritz gibt=g_tomate_moritz
+# Moritz
+= Moritz
+„Moritz“, sagt Halm und schreibt es auf ein Schild. „Auf den muss man aufpassen. Das hört man gleich.“
+= “Moritz,” says Halm and writes it on a sign. “You’ll have to keep an eye on that one. You can tell straight away.”
+++option mensch gibt=g_tomate_mensch
+# Mir fällt keiner ein.
+= I can’t think of one.
+„Dann nennen wir sie vorläufig Mensch“, sagt Halm und schreibt es auf ein Schild. „Das ist am Anfang jeder.“
+= “Then for the time being we’ll call it Mensch,” says Halm and writes it on a sign. “It means human being. We all start out as one.”
+
+@ereignis e_hecke wenn=raetsel:l_telefon
+# Der Fußball
+= The football
+Zwanzig vor sieben. Ein Fußball fliegt über den Zaun, macht einen Bogen und trifft Walters Hecke in der Mitte.
+= Twenty to seven. A football comes flying over the fence, curves and hits Walter’s hedge right in the middle.
+Die Hecke raschelt nicht. Sie quietscht. Dann kippt sie um, und zwar im Ganzen.
+= The hedge doesn’t rustle. It squeaks. Then it falls over, all in one piece.
+Walter kommt, stellt sie wieder hin, klopft sie ab und sieht in die Runde. Neun Leute betrachten auf einmal sehr aufmerksam die Lampions.
+= Walter comes along, stands it up again, dusts it down and looks around. Suddenly nine people are studying the lanterns very closely.
+
+@ereignis e_rede wenn=ereignis:e_hecke zeit=abend zu=15.5/14.5 gibt=af_rede
+# Die Rede
+= The speech
+Sieben Uhr. Die Lampions gehen an, einer nach dem anderen, als müsste jeder erst überredet werden. An der Festtafel sitzen fast alle. Der Verein riecht nach Linsen, Rosen und Sonnencreme.
+= Seven o’clock. The lanterns come on one by one, as if each of them had to be talked into it. Nearly everyone is at the long table. The club smells of lentils, roses and sun cream.
+Halm steht auf. Unter dem linken Arm trägt er Kasimir. Er hat sich ein Blatt aufgeschrieben, aber dann faltet er es zusammen und steckt es weg.
+= Halm stands up. Under his left arm he is carrying Kasimir. He has written something down on a sheet of paper, but then he folds it up and puts it away.
+halm: Liebe Mitglieder. Ihr kennt mich. Ich messe nach.
+= Dear members. You know me. I check the measurements.
+halm: Zweiundzwanzig Jahre lang habe ich aufgeschrieben, was hier gegen die Ordnung verstößt. Morgen vor der Wahl mache ich reinen Tisch. Kasimir weiß alles.
+= For twenty-two years I have written down everything here that is against the rules. Tomorrow, before the election, I shall come clean about everything. Kasimir knows it all.
+Er hebt den Zwerg hoch. Es wird still, obwohl es noch lange nicht zehn ist. Dann klatscht Hilde, weil sie dachte, es sei vorbei.
+= He holds up the gnome. It goes quiet, although it is nowhere near ten yet. Then Hilde claps because she thought it was over.
+Du siehst in die Gesichter. Das ist ein Berufsfehler. Vier davon lächeln weiter, aber nur noch mit dem Mund.
+= You look at the faces. That’s an occupational hazard. Four of them go on smiling, but only with their mouths.
++personen halm=17.5/14.5 gisela=18.5/14.5 jutta=14.5/12.5 ruediger=12.5/12.5 hannes=12.5/14.5 hilde=16.5/14.5 tarek=15.5/12.5 walter=17.5/12.5 swantje=18.5/12.5
+
+// ------------------------------------------------------------- Gespräche am Abend
+@gespraech halm wenn=ereignis:e_rede,!ereignis:e_plaetze
+halm: War das zu lang? Ich hatte noch eine Seite.
+= Was that too long? I had another page.
++thema rede1
+# Was meinst du mit reinem Tisch?
+= What do you mean by coming clean?
+halm: Das erfährst du morgen. Um neun. Pünktlich.
+= You’ll find out tomorrow. At nine. On the dot.
+halm: Es ist nicht leicht, weißt du. Man schreibt zweiundzwanzig Jahre lang alles auf. Aber sagen, das ist ein ganz anderes Fach.
+= It isn’t easy, you know. You write everything down for twenty-two years. But saying it is a different subject altogether.
++thema tomate2
+# Ist meine Tomate schon umgetopft?
+= Has my tomato been repotted yet?
+halm: Während der Ruheprobe. Da bin ich allein, da habe ich beide Hände frei. Du bekommst sie gleich danach.
+= During the silence. I’m on my own then, and I have both hands free. You’ll get it straight afterwards.
+Er sieht dabei fast vergnügt aus.
+= As he says it he looks almost cheerful.
++nichts
+halm: Morgen. Alles morgen.
+= Tomorrow. Everything tomorrow.
+
+@gespraech gisela wenn=ereignis:e_rede,!ereignis:e_plaetze
+gisela: Nimm dir Kuchen. Der von mir ist der linke. Der andere ist auch da.
+= Have some cake. Mine is the one on the left. The other one is there too.
++thema rede2 gibt=f_r_gisela
+# Du bist blass geworden.
+= You’ve gone pale.
+gisela: Reinen Tisch, sagt er. Weißt du, womit man reinen Tisch macht? Mit einer Säge.
+= Coming clean, he says. Clearing the table. Do you know what you clear things with? A saw.
+gisela: Er soll mich doch einfach fragen. Und ich? Ich frage ihn auch nicht. Es ist albern. Wir wohnen Zaun an Zaun.
+= He could simply ask me. And me? I don’t ask him either. It’s silly. We live fence to fence.
++nichts
+gisela: Nicht jetzt, bitte. Haltung.
+= Not now, please. Composure.
+
+@gespraech jutta wenn=ereignis:e_rede,!ereignis:e_plaetze
+jutta: Hast du schon bezahlt? Nein, stimmt, du bist ja jetzt einer von uns.
+= Have you paid yet? No, that’s right, you’re one of us now.
++thema rede3 gibt=f_r_jutta
+# Wie fandest du die Rede?
+= What did you think of the speech?
+jutta: Kurz. Kurz ist gut. Kurz kostet nichts.
+= Short. Short is good. Short costs nothing.
+Sie zählt mit dem Daumen etwas, das nicht da ist. Bei zwölf hört sie auf.
+= With her thumb she counts something that isn’t there. At twelve she stops.
+jutta: Morgen vor der Wahl, hat er gesagt. Vor der Wahl! Damit es auch jeder hört. Na gut. Dann weiß man wenigstens, woran man ist.
+= Tomorrow before the election, he said. Before the election! So that everybody hears it. All right. At least one knows where one stands.
+ich: Woran ist man denn?
+= And where does one stand?
+jutta: Ach. Nichts. Möchtest du noch ein Stück Kuchen? Ich schreibe es nicht auf.
+= Oh. Nothing. Would you like another piece of cake? I won’t write it down.
++nichts
+jutta: Morgen. Jetzt ist Fest.
+= Tomorrow. This is a party.
+
+@gespraech ruediger wenn=ereignis:e_rede,!ereignis:e_plaetze
+ruediger: Laut hier.
+= Loud here.
++thema rede4 gibt=f_r_ruediger
+# Was könnte Halm meinen?
+= What could Halm mean?
+ruediger: Er hat eine Laube angesehen. Vorige Woche. Meine.
+= He was looking at a summerhouse. Last week. Mine.
+Er sagt eine Weile nichts. Dann noch einmal, leiser: „Meine.“
+= He says nothing for a while. Then once more, more quietly: “Mine.”
+ruediger: Wenn er alles sagt, sagt er auch das.
+= If he tells them everything, he’ll tell them that too.
++nichts
+ruediger: Hm.
+= Hm.
+
+@gespraech hannes wenn=ereignis:e_rede,!ereignis:e_plaetze
+hannes: Teller leer? Nein? Dann iss.
+= Plate empty? No? Then eat.
++thema rede5 gibt=f_r_hannes
+# Dir ist der Löffel heruntergefallen.
+= You dropped your spoon.
+hannes: Der war glatt. Kasimir weiß alles. Was soll ein Zwerg schon wissen? Wer hier Gurken holt?
+= It was slippery. Kasimir knows everything. What’s a gnome supposed to know? Who comes here for gherkins?
+Er hört sich selbst zu und stopft sich schnell ein Stück Brot in den Mund.
+= He hears himself and quickly stuffs a piece of bread into his mouth.
+hannes: Einmal hat er mir schon etwas genommen. Mit einem Brief. Ich meine: freiwillig. Ich habe freiwillig zugemacht.
+= He’s taken something from me once before. With a letter. I mean: by choice. I closed by choice.
++nichts
+hannes: Mit vollem Mund kann ich nicht lesen.
+= I can’t read with my mouth full.
+
+@gespraech hilde wenn=ereignis:e_rede,!ereignis:e_plaetze
+hilde: Schön hat er geredet, der Junge. Was hat er denn gesagt?
+= He spoke beautifully, that boy. What did he say?
++thema rede6
+# Er will morgen reinen Tisch machen.
+= He wants to come clean tomorrow.
+hilde: Das will er seit zwanzig Jahren. Dann kriegt er kalte Füße und misst lieber eine Hecke.
+= He’s been wanting to for twenty years. Then he gets cold feet and measures a hedge instead.
++nichts
+hilde: Halt es mal ans Licht, Kindchen.
+= Hold it up to the light, dear.
+
+@gespraech tarek wenn=ereignis:e_rede,!ereignis:e_plaetze
+tarek: Bienen merken so etwas. Eben haben alle auf einmal die Luft angehalten. Hast du es auch gehört?
+= Bees notice that sort of thing. Just now everyone held their breath at once. Did you hear it too?
++thema rede7
+# Wer hat die Luft angehalten?
+= Who held their breath?
+tarek: Vier. Ich sage keine Namen. Aber einer davon wohnt neben mir.
+= Four. I’m not naming names. But one of them lives next door to me.
++nichts
+tarek: Ich höre lieber zu.
+= I’d rather listen.
+
+@gespraech walter wenn=ereignis:e_rede,!ereignis:e_plaetze
+walter: Das mit der Hecke war der Wind.
+= That thing with the hedge was the wind.
++thema rede8
+# Natürlich. Der Wind.
+= Of course. The wind.
+walter: Siehst du. Ein guter Nachbar sieht etwas und sagt nichts. Das ist hier Tradition. Manchmal glaube ich, wir übertreiben es damit.
+= There you are. A good neighbour sees something and says nothing. It’s a tradition here. Sometimes I think we overdo it.
++nichts
+walter: Morgen. Heute stelle ich nichts mehr zu.
+= Tomorrow. I’m not delivering anything else today.
+
+@gespraech swantje wenn=ereignis:e_rede,!ereignis:e_plaetze
+swantje: „Morgen mache ich reinen Tisch.“ Das ist gut. Das ist sehr gut. Damit fange ich an.
+= “Tomorrow I shall come clean.” That’s good. That’s very good. I’ll start with that.
++thema rede9
+# Weißt du, was er vorhat?
+= Do you know what he’s planning?
+swantje: Ein bisschen. Nur ein Zettelchen voll. Und ich habe daraus schon ein Rätsel gemacht, für jemanden, der Rätsel mag. Morgen lachen wir alle darüber.
+= A little. Just a slip of paper’s worth. And I’ve already turned it into a puzzle for somebody who likes puzzles. Tomorrow we’ll all have a good laugh about it.
+Sie freut sich so, dass ihr ein Kugelschreiber aus dem Haar fällt.
+= She is so pleased that a ballpoint falls out of her hair.
++nichts
+swantje: Pst. Ich schreibe.
+= Shh. I’m writing.
+
+@schluss f_r_gisela,f_r_jutta,f_r_ruediger,f_r_hannes gibt=af_vier_gesichter
+Gisela denkt an eine Säge. Rüdiger denkt an seine Laube. Hannes denkt an einen Brief. Und Jutta sagt „ach, nichts“. Vier Leute haben dieselben zwei Sätze gehört und vier verschiedene daraus gemacht.
+= Gisela is thinking of a saw. Rüdiger is thinking of his summerhouse. Hannes is thinking of a letter. And Jutta says “oh, nothing”. Four people heard the same two sentences and made four different ones out of them.
+Halm sitzt mittendrin und isst Kuchen. Er merkt nichts. Er freut sich auf morgen.
+= Halm is sitting right in the middle, eating cake. He doesn’t notice a thing. He is looking forward to tomorrow.
+
+@ereignis e_minka wenn=f_r_hannes
+# Der dritte Gast von links
+= The third guest from the left
+Zwanzig vor acht. Auf dem Büfett sitzt jemand, der vorher nicht da war. Er trägt eine schwarze Maske und hat sehr geschickte Hände.
+= Twenty to eight. There is somebody sitting on the buffet who wasn’t there before. He is wearing a black mask and has very clever hands.
+„Minka, aus!“, ruft Hilde. Der Waschbär nimmt sich einen Maiskolben, wischt ihn ab und geht. Er geht auf zwei Beinen.
+= “Minka, no!” calls Hilde. The raccoon helps himself to a corn cob, wipes it down and leaves. He leaves on two legs.
+Eine ganz normale Katze. Niemand widerspricht. Jutta notiert den Maiskolben unter Verschiedenes.
+= A perfectly normal cat. Nobody contradicts her. Jutta enters the corn cob under miscellaneous.
+
+@ereignis e_plaetze wenn=af_vier_gesichter,ereignis:e_minka zeit=nacht zu=am_klappstuhl
+# Fünf vor zehn
+= Five to ten
+Es wird dunkel, aber nicht kühler. Um halb zehn hat Halm das Tor abgeschlossen. Jetzt geht er mit einer kleinen Glocke von Tisch zu Tisch. „Ruheprobe“, sagt er. „Bitte die Plätze einnehmen. Wer niesen muss, niest jetzt.“
+= It is getting dark, but no cooler. At half past nine Halm locked the gate. Now he goes from table to table with a small bell. “The silence,” he says. “Please take your places. Anyone who needs to sneeze, sneeze now.”
+Alle gehen. Es sieht aus wie ein sehr langsames Spiel. Rüdiger legt sich in seine Hängematte. Gisela setzt sich mit dem Strickzeug auf ihre Bank. Jutta trägt die Festkasse ins Vereinsheim. Hannes geht zurück zu seinem Topf.
+= Everyone sets off. It looks like a very slow game. Rüdiger lies down in his hammock. Gisela sits down on her bench with her knitting. Jutta carries the party cash into the clubhouse. Hannes goes back to his pot.
+halm: Du bleibst am Messgerät. Das ist eine Ehre. Das letzte Mal saß da der Bürgermeister. Er hatte Schluckauf.
+= You stay by the meter. That’s an honour. The last one to sit there was the mayor. He had hiccups.
+Dann geht er ins Gewächshaus. In der Glastür dreht er sich noch einmal um, sieht über seine Anlage und nickt. Zum ersten Mal hat er nichts auszusetzen.
+= Then he goes into the greenhouse. In the glass door he turns round once more, looks over his allotments and nods. For the first time he can find nothing wrong.
++personen halm=bei_halm gisela=auf_der_rosenbank walter=an_walters_stuhl jutta=am_zaehltisch swantje=am_schreibtisch_swantje hannes=am_suppentopf hilde=am_korbstuhl ruediger=an_der_haengematte tarek=an_den_bienenkaesten
+
+@ereignis e_zacken wenn=raetsel:r_stille
+# Vier Minuten nach zehn
+= Four minutes past ten
+Ein einziger spitzer Zacken auf dem Papier. Gehört hast du nichts. Vielleicht warst du es selbst.
+= One single sharp spike on the paper. You didn’t hear anything. Perhaps it was you.
+Dir läuft der Schweiß in die Augen. Du nimmst den Strohhut ab, wischst dir die Stirn und legst ihn vor dich auf den Tisch, ganz leise. Danach sitzt du wieder still.
+= Sweat is running into your eyes. You take off your straw hat, wipe your forehead and put it down on the table in front of you, very quietly. Then you sit still again.
+Der Rest ist Sommer. Fünf Minuten. Sechs. Irgendwo zieht jemand die Nase hoch und schämt sich.
+= The rest is summer. Five minutes. Six. Somewhere someone sniffs and is ashamed of it.
+
+@ereignis e_glocke wenn=ereignis:e_zacken
+# Keine Glocke
+= No Bell
+Zehn nach zehn. Jetzt müsste er läuten.
+= Ten past ten. He ought to be ringing it now.
+Alle warten. Man hört, wie alle warten. Im Gewächshaus brennt Licht, und zwischen den Tomaten rührt sich nichts.
+= Everyone is waiting. You can hear everyone waiting. There is a light on in the greenhouse, and nothing is moving among the tomatoes.

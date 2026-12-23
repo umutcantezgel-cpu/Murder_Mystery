@@ -254,6 +254,16 @@
       "f_scherbe"
      ],
      "raetsel": "r_sieb"
+    },
+    {
+     "id": "schubkarre",
+     "text": "Die Schubkarre ansehen",
+     "zeilen": [
+      "Voll. Als du heute Morgen fertig warst, war sie leer. Die Wüste gibt nicht so schnell auf wie du."
+     ],
+     "wenn": [
+      "raetsel:r_sieb"
+     ]
     }
    ]
   },
@@ -2282,6 +2292,14 @@
     {
      "auftakt": [
       {
+       "wer": "ich",
+       "text": "Üben? Wofür übt man, ein Siegel zuzumachen, wenn man es am Freitag aufmachen will?"
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Das ist eine ausgezeichnete Frage. Die nehme ich mit."
+      },
+      {
        "wer": "morgenroth",
        "text": "War das alles?"
       }
@@ -2327,6 +2345,22 @@
     },
     {
      "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Sie wissen, wer es ist."
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Ja. Seit acht Wochen. Morgen lese ich es vor."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum nicht jetzt?"
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Weil sechzig Leute heute noch einmal gut schlafen sollen. Und einer auch."
+      },
       {
        "wer": "morgenroth",
        "text": "Noch eine? Sie wollten doch Urlaub machen."
@@ -2386,6 +2420,14 @@
    "falsch": [
     {
      "wer": "morgenroth",
+     "text": "Das ist hübsch. Aber was hat es mit meinem Eimer zu tun?"
+    },
+    {
+     "wer": "morgenroth",
+     "text": "Damit kommen Sie dem Dieb nicht näher. Und Sie stehen gar nicht so weit weg."
+    },
+    {
+     "wer": "morgenroth",
      "text": "Das ist richtig. Aber es ist nicht, was Sie fragen wollten."
     }
    ],
@@ -2419,8 +2461,12 @@
    "art": "handgriff",
    "titel": "Ladung Nummer vierhundertzwölf",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wische mit dem Pinsel über die glatten Stellen."
+   ],
+   "geloest": [
+    "Du hältst die Scherbe ins Licht. Irgendwer hat vor dreitausend Jahren diesen Strich gezogen und war wahrscheinlich zufrieden damit."
+   ],
    "szene": {
     "titel": "Ladung Nummer vierhundertzwölf",
     "auftrag": "Was liegt im Sand? Nimm den Pinsel. Dreitausend Jahre haben es nicht eilig.",
@@ -2472,8 +2518,7 @@
       "gross": 0.9,
       "text": "Kein Schmuckstück, sondern ein Käfer. Er lebt, und er hätte gern seine Ruhe."
      }
-    ],
-    "griff": "Voll. Als du heute Morgen fertig warst, war sie leer. Die Wüste gibt nicht so schnell auf wie du."
+    ]
    },
    "funde": {}
   },
@@ -2484,8 +2529,13 @@
    "text": [
     "Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Pulver kann man nur in etwas streuen, das schon flüssig ist.",
+    "Das Öl kommt erst, wenn die Masse glatt ist. Ganz am Ende kommt das Tuch."
+   ],
+   "geloest": [
+    "Bis zum Abend weich. Das steht wirklich da. Du hast versprochen, nicht zu fragen, warum."
+   ],
    "teile": [
     "Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.",
     "Rotes Pulver in das flüssige Harz rieseln lassen.",
@@ -2501,8 +2551,13 @@
    "text": [
     "Mit jedem Griff wird Konrads Daumen sauberer. Wo war er zuerst, wo zuletzt?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Öl nutzt sich ab. Am Anfang steht der Motor.",
+    "Von schwarz nach hell. Das Teeglas ist das Letzte."
+   ],
+   "geloest": [
+    "Pip schreibt sich die Methode auf. „Daumenkunde“, sagt er ehrfürchtig."
+   ],
    "teile": [
     "Am Tankdeckel: pechschwarz und noch nass.",
     "Am Laternenmast: dunkelgrau, am Rand schon blass.",
@@ -2518,7 +2573,9 @@
     "Der Professor spricht über Funk, und der Funk spricht zurück. Sie haben dich nicht gehört."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Draußen auf der Zeltgasse steht Nadia, ganz still. Sie hat denselben Satz gehört wie du. Ihr nickt euch zu und tut beide so, als wäre nichts."
+   ],
    "gibt": [
     "si_schuldsatz"
    ],
@@ -2569,8 +2626,13 @@
    "text": [
     "Wer ist wer? Sieh dir an, was jeder auf seinem Bild bei sich hat."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei haben einen Bleistift am Kopf. Einer trägt dazu eine Schutzbrille, die andere einen Hut.",
+    "Quasten trägt nur Idris. Ein Pflaster trägt nur Pip."
+   ],
+   "geloest": [
+    "Die Kanten sind sauber geschnitten. Nur an jedem Bild ist unten ein winziger Zacken, immer an derselben Stelle der Schere."
+   ],
    "links": [
     "Kinn hoch, Hut mit Schleier, ein aufgeklappter Fächer.",
     "Ein Stift quer zwischen den Zähnen.",
@@ -2597,8 +2659,12 @@
    "art": "handgriff",
    "titel": "Das Zepter eines kleinen Königs",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Unter der Lupe zeigen sich ein Stempel und ein roter Rest."
+   ],
+   "geloest": [
+    "Es ist der Kochlöffel. Das ganze Lager sucht ihn seit Montag. Und jemand hat damit etwas gerührt, das keine Linsen waren."
+   ],
    "szene": {
     "titel": "Das Zepter eines kleinen Königs",
     "auftrag": "Was für ein König war das? Wische den Sand ab und nimm die Lupe.",

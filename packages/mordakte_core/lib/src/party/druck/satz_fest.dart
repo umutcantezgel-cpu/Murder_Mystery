@@ -7,7 +7,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 /// Festlicher Satzstil des Druckpakets (Abend am Bildschirm): eine Ermittlungsmappe
-/// auf hellem Aktenpapier. Playfair Display für Titel und Namen, Lora für den Lesetext,
+/// auf hellem Aktenpapier. Die Plakatschrift für Titel und Namen, Lora für den Lesetext,
 /// Lora kursiv für Zitate, Special Elite für Formularköpfe und Stempel, Caveat für
 /// Randnotizen, Inter nur für kleine Funktionstexte (DESIGN-ERMITTLUNGSMAPPE).
 ///
@@ -427,7 +427,7 @@ class FestStil {
         ),
       );
 
-  /// Überschrift eines Abschnitts: Raute in [farbe], Titel in Playfair, feine Linie bis zum Rand.
+  /// Überschrift eines Abschnitts: Raute in [farbe], Titel in der Plakatschrift, feine Linie bis zum Rand.
   pw.Widget kopfzeile(String titel, {double g = 16, PdfColor farbe = kerze, double abstand = 6}) => pw.Padding(
         padding: pw.EdgeInsets.only(bottom: abstand),
         child: pw.Row(

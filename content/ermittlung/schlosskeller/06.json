@@ -1274,8 +1274,14 @@
    "text": [
     "Herr Schneider hatte einen breiten, gewebten Gurt in der Hand. Welche Tasche könnte das gewesen sein?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Keine der fünf Taschen auf der Bank hat einen breiten, gewebten Gurt.",
+    "Wer hat seine Tasche nicht abgegeben?",
+    "Es ist die sechste Antwort. Eine fehlt."
+   ],
+   "geloest": [
+    "„Fatma wollte ihre behalten“, sagt Tugba. „Wegen der Bücher.“ Sie klebt trotzdem einen leeren Zettel auf die Bank, für die Vollständigkeit."
+   ],
    "gibt": [
     "m_taschen"
    ],
@@ -1298,8 +1304,14 @@
    "text": [
     "Bring alles in die richtige Reihenfolge, was heute an der Vitrine geschah."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Sibel war um neun, die Kerzen kamen um zehn.",
+    "Damirs Bild entstand kurz vor dem Ruß. Joannas Bild kurz vor Mitternacht.",
+    "Glas, Kerzen, Damir, Ruß, Joanna, Samttuch."
+   ],
+   "geloest": [
+    "Zwischen dem Ruß und Joannas Foto liegen zwanzig Minuten. Alle haben gehustet, alle haben gelacht. Eine Person ging in die andere Richtung."
+   ],
    "gibt": [
     "f_fenster"
    ],
@@ -1319,8 +1331,14 @@
    "text": [
     "Sechs Leute, sechs Orte. Du hast die ganze Nacht dafür gebraucht. Jetzt häng es auf."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Ahmet und Olli hielten sich beide an jemandem fest. Damir hat einen blauen Arm, Azra kennt einen Witz.",
+    "Can war im Turm, Serkan am Tor, Tim auf dem Weg zum Licht.",
+    "Ahmet zu Damir, Olli zu Azra, Can in den Turm, Serkan in den Windfang, Tim zum Kasten. Fatma bleibt übrig."
+   ],
+   "geloest": [
+    "Fünf Zettel sagen: So war es. Der sechste sagt: „Sagt Emine.“ Es ist ein kleiner Unterschied. Du siehst ihn lange an."
+   ],
    "gibt": [
     "f_alibis"
    ],

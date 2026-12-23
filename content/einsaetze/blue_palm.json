@@ -1,0 +1,1126 @@
+{
+ "haus": {
+  "titel": "Das Lied in Zimmer 7",
+  "text": "Eine Kellnerin hat ein Lied geschrieben. Ein Mann mit Sonnenbrille hat es mitgenommen. Drei warme Nächte, eine Kassette und sehr viel Neonlicht."
+ },
+ "einsaetze": [
+  {
+   "titel": "Seite B",
+   "untertitel": "Finde die Kassette, die niemandem gehören soll",
+   "auftrag": [
+    "Rosa bedient im Diner und singt, wenn sie glaubt, dass keiner zuhört. Gestern hat jemand zugehört. Der Herr aus Zimmer 7 hat ihre Kassette „nur mal ausgeliehen“. Heute sagt er, es habe nie eine gegeben.",
+    "Er sitzt bis drei am Pool und telefoniert mit niemandem. Such in seinem Zimmer. Den Schlüssel hat er an der Rezeption abgegeben, da liegt er im Fach."
+   ],
+   "start": [
+    2.5,
+    18.5
+   ],
+   "ausgang": [
+    1.5,
+    18.5
+   ],
+   "zeit": 240,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_portier",
+     "name": "Der Nachtportier",
+     "look": {
+      "coat": "#2f6f7a",
+      "skin": "#c98f68",
+      "hair": "#1d1a1a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Türkises Hawaiihemd mit Palmen, weiße Hose",
+      "feature": "Schnurrbart, Namensschild, Schlüsselbund"
+     },
+     "start": [
+      3.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        8.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        12.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        12.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        17.5,
+        14.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        14.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        3.5,
+        12.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_agent",
+     "name": "Der Mann aus Zimmer 7",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#e8c7a8",
+      "hair": "#c9a24a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Sandfarbener Anzug mit hochgeschobenen Ärmeln, rosa Hemd",
+      "feature": "Sonnenbrille, auch nachts"
+     },
+     "start": [
+      18.5,
+      10.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_wache",
+     "name": "Die Wachfrau",
+     "look": {
+      "coat": "#2a3040",
+      "skin": "#e0b596",
+      "hair": "#5a4030",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Dunkelblaue Uniform einer Wachfirma, Schirmmütze",
+      "feature": "Kaugummi, Taschenlampe am Gürtel"
+     },
+     "start": [
+      22.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        22.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        7.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "room7_pool": {
+     "schluessel": "schluessel7",
+     "text": "Verschlossen. Am Griff hängt ein Schild: „Künstler. Nicht stören.“"
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Hol den Schlüssel zu Zimmer 7",
+     "name": "Das Schlüsselfach",
+     "ort": "empfangstheke_2",
+     "art": "nehmen",
+     "gibt": "schluessel7",
+     "gibtName": "Schlüssel zu Zimmer 7",
+     "was": "schluessel",
+     "farbe": "C79A3F",
+     "text": "Fach sieben. Neben dem Schlüssel liegt eine Nachricht für ihn: „Ihre Plattenfirma kennt Sie immer noch nicht.“ Der Portier hat einen Smiley dazugemalt."
+    },
+    {
+     "id": "tasche",
+     "titel": "Durchsuch Zimmer 7",
+     "name": "Der Nachttisch",
+     "ort": "nachttisch_7",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Die Nachttischschublade",
+       "auftrag": "Lauter Kassetten. Rosas ist die mit dem Kirschstiel.",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "band",
+         "was": "tonkassette",
+         "x": 62,
+         "y": 62,
+         "name": "Rosas Kassette",
+         "text": "Auf dem Aufkleber ein geklebter Kirschstiel. Sein eigener Name steht drüber, mit frischem Filzstift.",
+         "gross": 1.3,
+         "dreh": 14,
+         "farbe": "D8586A"
+        },
+        {
+         "id": "stift",
+         "was": "bleistift",
+         "x": 30,
+         "y": 70,
+         "name": "Der Filzstift",
+         "text": "Die Kappe ist noch ab. Er hatte es eilig.",
+         "gross": 1.1,
+         "dreh": 50,
+         "farbe": "222222"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "brille",
+         "x": 60,
+         "y": 60,
+         "lose": true,
+         "ueber": "band",
+         "gross": 1.5
+        },
+        {
+         "was": "tonkassette",
+         "x": 26,
+         "y": 30,
+         "dreh": -20,
+         "farbe": "6E7B8A",
+         "text": "„Meine größten Erfolge“. Das Band ist leer."
+        },
+        {
+         "was": "tonkassette",
+         "x": 82,
+         "y": 32,
+         "dreh": 30,
+         "farbe": "4E6A5A",
+         "text": "„Meeresrauschen, zum Einschlafen“."
+        },
+        {
+         "was": "kamm",
+         "x": 46,
+         "y": 84
+        },
+        {
+         "was": "muenze",
+         "x": 84,
+         "y": 80
+        },
+        {
+         "was": "streichholzschachtel",
+         "x": 48,
+         "y": 26
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "6A4632"
+      }
+     ],
+     "was": "tonkassette",
+     "farbe": "D8586A",
+     "text": "Du ziehst das Klebeband mit seinem Namen ab. Darunter steht in runder Schrift: „Rosa, Seite B, nicht anhören!“ Zu spät."
+    },
+    {
+     "id": "tausch",
+     "titel": "Leg ihm eine andere Kassette hin",
+     "name": "Das Kassettenregal in der Lounge",
+     "ort": "kassettenregal",
+     "art": "nehmen",
+     "nach": [
+      "tasche"
+     ],
+     "was": "tonkassette",
+     "farbe": "E2B66A",
+     "text": "„Blockflöte für Anfänger, Lektion eins bis neun.“ Du tauschst die Hüllen. Er wird sie morgen seiner Plattenfirma vorspielen. Man soll Menschen fördern."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "table_11_13",
+     "was": "eisbecher",
+     "name": "Ein Eisbecher mit 14 Schirmchen",
+     "text": "Jemand hat nur wegen der Schirmchen bestellt. Unter dem letzten liegt ein Zettel: „Ihr hattet recht, 15 passen nicht.“"
+    },
+    {
+     "id": "f2",
+     "ort": "luggage_13_5",
+     "was": "brille",
+     "name": "Noch eine Sonnenbrille",
+     "text": "Preisschild am Bügel: 99 Cent. An der Bar hat er gesagt, sie sei aus Paris."
+    },
+    {
+     "id": "f3",
+     "ort": "waescheschrank",
+     "was": "socken",
+     "name": "Eine Schachtel einzelner Socken",
+     "text": "Beschriftet: „Wartezimmer“. Manche warten seit acht Jahren.",
+     "farbe": "E07A8A"
+    }
+   ],
+   "verstecke": {
+    "telefonzelle": "In der Telefonzelle",
+    "sofa_1_12": "Hinter dem Sofa",
+    "muellcontainer": "Hinter dem Container",
+    "kleiderschrank_7": "Im Kleiderschrank"
+   },
+   "ende": {
+    "gut": "Rosa hält die Kassette fest, als könnte sie weglaufen. „Hast du sie gehört?“ Du sagst nein. Sie sieht dich an. Dann lacht sie und singt dir die erste Zeile vor, damit du aufhörst zu lügen.",
+    "gesehen": "Der Mann aus Zimmer 7 erzählt beim Frühstück von Einbrechern, die es auf Künstler abgesehen haben. Rosa schenkt ihm Kaffee nach und summt. Es ist die erste Zeile von Seite B."
+   },
+   "id": "blue_palm_1",
+   "nr": 1
+  },
+  {
+   "titel": "Wer hat es geschrieben?",
+   "untertitel": "Beweise, dass das Lied schon vor dem Dieb da war",
+   "auftrag": [
+    "Lektion eins bis neun hat Eindruck gemacht. Der Mann mit der Sonnenbrille hat sich entschuldigt und behauptet nun, das echte Lied habe er in der ersten Nacht hier geschrieben, am Klavier. Er habe Zeugen: sich selbst.",
+    "Rosa sagt, sie hat es vor zwei Sommern gesungen, auf den Anrufbeantworter von Lucky, weil sie eine Stelle wollte. Finde die alte Kassette. Und sieh nach, wann er überhaupt angekommen ist."
+   ],
+   "start": [
+    2.5,
+    18.5
+   ],
+   "ausgang": [
+    1.5,
+    18.5
+   ],
+   "zeit": 280,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_portier",
+     "name": "Der Nachtportier",
+     "look": {
+      "coat": "#2f6f7a",
+      "skin": "#c98f68",
+      "hair": "#1d1a1a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Türkises Hawaiihemd mit Palmen, weiße Hose",
+      "feature": "Schnurrbart, Namensschild, Schlüsselbund"
+     },
+     "start": [
+      3.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        8.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        7.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_wache",
+     "name": "Die Wachfrau",
+     "look": {
+      "coat": "#2a3040",
+      "skin": "#e0b596",
+      "hair": "#5a4030",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Dunkelblaue Uniform einer Wachfirma, Schirmmütze",
+      "feature": "Kaugummi, Taschenlampe am Gürtel"
+     },
+     "start": [
+      14.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        13.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        19.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        11.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        19.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        10.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        13.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_koch",
+     "name": "Der Koch",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#8a5a3c",
+      "hair": "#22201e",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kochjacke mit Ketchupfleck, karierte Hose",
+      "feature": "Kopftuch"
+     },
+     "start": [
+      26.5,
+      2.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "office_lobby": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "bp2_buero",
+      "titel": "Die Bürotür",
+      "auftrag": "„Sicherheitsschloss“ steht drauf. Das ist mehr ein Wunsch.",
+      "stifte": 3,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Verschlossen. Drinnen blinkt ein kleines rotes Licht."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "buch",
+     "titel": "Schau ins Gästebuch",
+     "name": "Das Gästebuch",
+     "ort": "empfangstheke_1",
+     "art": "ansehen",
+     "was": "buch",
+     "farbe": "2F6F7A",
+     "text": "„Angekommen: letzten Dienstag. Beruf: Legende.“ Der Portier hat daneben geschrieben: „Zahlt mit Schecks und Komplimenten.“ Letzten Dienstag also. Das Lied ist zwei Sommer alt."
+    },
+    {
+     "id": "band",
+     "titel": "Finde das Band vom Anrufbeantworter",
+     "name": "Der Schreibtisch mit dem Anrufbeantworter",
+     "ort": "schreibtisch_2",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Luckys Bänder",
+       "auftrag": "Zwei Sommer zurück. Welches Band ist es?",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "alt",
+         "was": "tonkassette",
+         "x": 36,
+         "y": 58,
+         "name": "„Bewerbungen, Sommer vor zwei Jahren“",
+         "text": "Darauf ein Herz und ein Fragezeichen. Lucky hat ein gutes Gehör.",
+         "gross": 1.3,
+         "dreh": -8,
+         "sicht": "lampe",
+         "farbe": "C9A24A"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "papiere",
+         "x": 38,
+         "y": 56,
+         "lose": true,
+         "ueber": "alt",
+         "gross": 1.5
+        },
+        {
+         "was": "tonkassette",
+         "x": 74,
+         "y": 34,
+         "dreh": 24,
+         "farbe": "6E7B8A",
+         "text": "„Beschwerden“. Das Band ist voll."
+        },
+        {
+         "was": "tonkassette",
+         "x": 76,
+         "y": 72,
+         "dreh": -30,
+         "farbe": "A85A4A",
+         "text": "„Mama“. Siebzehn Nachrichten."
+        },
+        {
+         "was": "muenze",
+         "x": 20,
+         "y": 24
+        },
+        {
+         "was": "fuellfeder",
+         "x": 54,
+         "y": 82,
+         "dreh": 70
+        },
+        {
+         "was": "zettel",
+         "x": 22,
+         "y": 80,
+         "dreh": -14
+        }
+       ],
+       "licht": "dunkel",
+       "grundfarbe": "5A3B2A"
+      }
+     ],
+     "gibt": "altesband",
+     "was": "tonkassette",
+     "farbe": "C9A24A",
+     "text": "Du hältst den Kopfhörer ans Ohr. Eine junge Stimme sagt: „Ich kann servieren, und das hier kann ich auch.“ Dann singt sie. Danach hört man Lucky atmen. Lange."
+    },
+    {
+     "id": "klavier",
+     "titel": "Vergleiche die Melodie am Klavier",
+     "name": "Das Klavier in der Lounge",
+     "ort": "klavier",
+     "art": "handgriff",
+     "nach": [
+      "band",
+      "buch"
+     ],
+     "szenen": [
+      {
+       "handgriff": "klavier",
+       "id": "bp2_lied",
+       "titel": "Rosas Lied",
+       "auftrag": "Leise. Spiel nach, was auf dem Band zu hören ist.",
+       "melodie": [
+        "E5",
+        "G5",
+        "A5",
+        "G5:2",
+        "E5",
+        "D5",
+        "C5:2",
+        "A4",
+        "C5",
+        "D5:2"
+       ],
+       "teile": [
+        4,
+        7,
+        10
+       ],
+       "tempo": 92,
+       "schwer": "leicht"
+      }
+     ],
+     "was": "tonkassette",
+     "farbe": "C9A24A",
+     "text": "Ton für Ton dasselbe. Und eine Taste klemmt, das hohe E. Wer hier komponiert hätte, wüsste das. Der Mann mit der Sonnenbrille hat dem Portier vorgeschwärmt, wie wunderbar das hohe E klingt.",
+     "wahl": {
+      "frage": "Wem gibst du das alte Band?",
+      "optionen": [
+       {
+        "id": "bp_rosa",
+        "text": "Rosa. Es ist ihr Lied.",
+        "folge": "Du steckst es in ihre Schürze am Haken. Was sie damit macht, ist ihre Sache."
+       },
+       {
+        "id": "bp_lucky",
+        "text": "Lucky. Er soll es noch einmal hören.",
+        "folge": "Du legst es ihm auf den Apparat und spulst zurück bis zu der Stelle, an der er atmet. Von da an lässt er seine Bürotür nachts offen."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "aktenschrank_buero",
+     "was": "zettel",
+     "name": "Eine Liste: „Songs, die ich schreiben würde“",
+     "text": "Von Lucky. Alle Titel handeln von einem Swimmingpool. Einer ist gut."
+    },
+    {
+     "id": "f2",
+     "ort": "cabinet_6_7",
+     "was": "schluesselbund",
+     "name": "Der Bund der verlorenen Schlüssel",
+     "text": "Zimmer 13 ist dabei. Es gibt hier kein Zimmer 13. Der Portier hat trotzdem ein Fragezeichen auf den Anhänger gemalt."
+    },
+    {
+     "id": "f3",
+     "ort": "buegeltisch",
+     "was": "pailletten",
+     "name": "Ein Kleid mit losen Pailletten",
+     "text": "Rosa näht es nachts. Am Kragen steckt eine Nadel, daran ein Zettel: „Wenn du fertig bist, traust du dich.“"
+    }
+   ],
+   "verstecke": {
+    "telefonzelle": "In der Telefonzelle",
+    "sofa_1_12": "Hinter dem Sofa",
+    "muellcontainer": "Hinter dem Container",
+    "lounge_sessel": "Hinter dem Sessel"
+   },
+   "ende": {
+    "gut": "Beim Frühstück fragt Rosa den Mann mit der Sonnenbrille, ob er ihr das Lied vorspielt. „Gern“, sagt er, „es lebt vom hohen E.“ Er drückt die Taste. Es kommt kein Ton. Im ganzen Diner legt jemand nach dem anderen die Gabel hin.",
+    "gesehen": "Die Wachfrau hat dich am Klavier gesehen und nichts gesagt. Sie hat gewartet, bis das Lied zu Ende war. Beim Frühstück drückt der Mann mit der Sonnenbrille das hohe E, und es kommt kein Ton. Sie lacht als Erste."
+   },
+   "id": "blue_palm_2",
+   "nr": 2
+  },
+  {
+   "titel": "Livesendung",
+   "untertitel": "Bring Rosas Lied ins Radio, bevor er es tut",
+   "auftrag": [
+    "Um fünf Uhr früh spielt der Inselsender neue Lieder, jeden Tag nur eins. Der Mann aus Zimmer 7 hat seins schon angemeldet: „Seite B“, von ihm selbst. Auf dem Parkplatz steht der Wagen des Senders, die Fahrerin schläft im Motel.",
+    "Tausch das Band im Wagen und den Namen auf der Liste. Der Wagenschlüssel liegt bei Lucky im Tresor, denn Lucky passt gut auf Dinge auf."
+   ],
+   "start": [
+    27.5,
+    19.5
+   ],
+   "ausgang": [
+    27.5,
+    17.5
+   ],
+   "zeit": 240,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_portier",
+     "name": "Der Nachtportier",
+     "look": {
+      "coat": "#2f6f7a",
+      "skin": "#c98f68",
+      "hair": "#1d1a1a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Türkises Hawaiihemd mit Palmen, weiße Hose",
+      "feature": "Schnurrbart, Namensschild, Schlüsselbund"
+     },
+     "start": [
+      3.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        2.5,
+        8.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        3.5,
+        17.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        7.5,
+        10.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        10.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        7.5,
+        10.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_wache",
+     "name": "Die Wachfrau",
+     "look": {
+      "coat": "#2a3040",
+      "skin": "#e0b596",
+      "hair": "#5a4030",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Dunkelblaue Uniform einer Wachfirma, Schirmmütze",
+      "feature": "Kaugummi, Taschenlampe am Gürtel"
+     },
+     "start": [
+      20.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        23.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        17.5
+       ]
+      },
+      {
+       "ort": [
+        9.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        17.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 1.1
+    },
+    {
+     "id": "w_agent",
+     "name": "Der Mann aus Zimmer 7",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#e8c7a8",
+      "hair": "#c9a24a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Sandfarbener Anzug mit hochgeschobenen Ärmeln, rosa Hemd",
+      "feature": "Sonnenbrille, auch nachts"
+     },
+     "start": [
+      18.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        19.5,
+        13.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        19.5,
+        11.5
+       ],
+       "pause": 4
+      }
+     ],
+     "tempo": 0.9
+    },
+    {
+     "id": "w_koch",
+     "name": "Der Koch",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#8a5a3c",
+      "hair": "#22201e",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kochjacke mit Ketchupfleck, karierte Hose",
+      "feature": "Kopftuch"
+     },
+     "start": [
+      25.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        8.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        11.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "verschlossen": {
+    "office_lobby": {
+     "wenn": "!bp_lucky",
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "bp3_buero",
+      "titel": "Die Bürotür",
+      "auftrag": "Lucky hat ein neues Schloss. Es glänzt vor Stolz.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "silber"
+     },
+     "text": "Verschlossen. Das Schloss ist neu."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "tresor",
+     "titel": "Öffne Luckys Wandtresor",
+     "name": "Der Wandtresor",
+     "ort": "wandtresor",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "tresor",
+       "id": "bp3_tresor",
+       "titel": "Luckys Tresor",
+       "auftrag": "Dreh langsam und achte auf den Ausschlag.",
+       "folge": [
+        7,
+        21,
+        77
+       ],
+       "inhalt": [
+        {
+         "was": "schluessel",
+         "x": 50,
+         "y": 60,
+         "farbe": "C79A3F"
+        },
+        {
+         "was": "tonkassette",
+         "x": 26,
+         "y": 66,
+         "farbe": "C9A24A"
+        },
+        {
+         "was": "muenze",
+         "x": 76,
+         "y": 70
+        }
+       ],
+       "farbe": "3F6E74",
+       "innenfarbe": "6A2E46"
+      }
+     ],
+     "gibt": "wagenschluessel",
+     "gibtName": "Schlüssel des Senderwagens",
+     "was": "schluessel",
+     "farbe": "C79A3F",
+     "text": "Der Schlüssel liegt auf einem Samtkissen. Daneben liegt Luckys einzige andere Kostbarkeit: ein Foto von Rosa an ihrem ersten Arbeitstag, mit elf Tellern auf einem Arm."
+    },
+    {
+     "id": "liste",
+     "titel": "Ändere den Namen auf der Sendeliste",
+     "name": "Das Faxgerät",
+     "ort": "faxgeraet",
+     "art": "handgriff",
+     "nach": [
+      "tresor"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "bp3_liste",
+       "titel": "Die Sendeliste",
+       "auftrag": "Stempel den Namen, der dort stehen muss.",
+       "text": [
+        "5:00 Uhr. Titel: „Seite B“. Gesungen von einer Person, die servieren kann. Geschrieben vor zwei Sommern."
+       ],
+       "optionen": [
+        "Der Mann aus Zimmer 7",
+        "Lucky und die Swimmingpools",
+        "Rosa",
+        "Unbekannt"
+       ],
+       "loesung": [
+        2
+       ],
+       "hilfen": [
+        "Wer kann servieren?"
+       ]
+      }
+     ],
+     "was": "papiere",
+     "text": "Das Fax rattert los, als hätte es darauf gewartet. „Seite B. Rosa.“ Mehr Platz ist auf der Zeile nicht. Mehr braucht es auch nicht."
+    },
+    {
+     "id": "wagen",
+     "titel": "Leg Rosas Band in den Senderwagen",
+     "name": "Der Wagen des Senders",
+     "ort": "car_24_18",
+     "art": "handgriff",
+     "nach": [
+      "liste"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Das Handschuhfach",
+       "auftrag": "Nimm sein Band heraus. Es ist das ohne Kirschstiel.",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "seins",
+         "was": "tonkassette",
+         "x": 60,
+         "y": 46,
+         "name": "Sein Band",
+         "text": "„Seite B, von mir.“ Er hat „mir“ unterstrichen.",
+         "gross": 1.3,
+         "dreh": 10,
+         "farbe": "B8B2A6"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "karte",
+         "x": 58,
+         "y": 48,
+         "lose": true,
+         "ueber": "seins",
+         "gross": 1.5
+        },
+        {
+         "was": "handschuh",
+         "x": 26,
+         "y": 40,
+         "gross": 1.2
+        },
+        {
+         "was": "brille",
+         "x": 30,
+         "y": 74
+        },
+        {
+         "was": "stulle",
+         "x": 78,
+         "y": 76
+        },
+        {
+         "was": "muenze",
+         "x": 84,
+         "y": 26
+        },
+        {
+         "was": "muschel",
+         "x": 46,
+         "y": 82
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "2E3A44"
+      }
+     ],
+     "was": "tonkassette",
+     "farbe": "D8586A",
+     "text": "Rosas Kassette rutscht ins Fach. In zwei Stunden hört die ganze Insel zu. Du hast Herzklopfen, und du singst nicht einmal selbst."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "fridge_22_7",
+     "was": "zettel",
+     "name": "Ein Zettel am Kuchen",
+     "text": "„Für Rosa, falls es klappt. Für uns, falls nicht.“ Darunter hat der ganze Diner unterschrieben."
+    },
+    {
+     "id": "f2",
+     "ort": "crate_22_4",
+     "was": "peruecke",
+     "name": "Eine Perücke mit Föhnwelle",
+     "text": "Aus Zimmer 7. Zusammen mit der Sonnenbrille bleibt von dem Mann nicht mehr viel übrig.",
+     "farbe": "C9A24A"
+    },
+    {
+     "id": "f3",
+     "ort": "vending_17_16",
+     "was": "muenze",
+     "name": "Eine Münze im Rückgabefach",
+     "text": "Darauf klebt ein Zettelchen: „Viel Glück. Die Automaten.“ Jemand hier hat Humor."
+    }
+   ],
+   "verstecke": {
+    "telefonzelle": "In der Telefonzelle",
+    "sofa_1_12": "Hinter dem Sofa",
+    "muellcontainer": "Hinter dem Container",
+    "lounge_sessel": "Hinter dem Sessel",
+    "bush_16_20": "Hinter dem Busch"
+   },
+   "ende": {
+    "gut": "Fünf Uhr. Der Koch dreht das Radio auf. Niemand sagt etwas, drei Minuten lang. Danach klingelt an der Rezeption das Telefon, und dann das zweite, und dann alle. Rosa trägt elf Teller. Sie lässt keinen fallen.",
+    "gesehen": "Fünf Uhr. Die Wachfrau hat die ganze Nacht nach dir gesucht und setzt sich nun müde an die Theke. Der Koch dreht das Radio auf. Nach der ersten Zeile nimmt sie die Mütze ab. „Na gut“, sagt sie. „Dafür.“"
+   },
+   "id": "blue_palm_3",
+   "nr": 3
+  }
+ ]
+}

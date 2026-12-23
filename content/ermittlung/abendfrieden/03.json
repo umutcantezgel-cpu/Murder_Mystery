@@ -1,0 +1,1569 @@
+{
+ "format": "ermittlung/1",
+ "id": "abendfrieden_03",
+ "akte": "abendfrieden",
+ "nr": 3,
+ "titel": "Gemüse und Unkraut",
+ "untertitel": "Drei Zeugen haben gelogen, und keiner hat es gern getan. Im Regen findet man manchmal, was bei Sonne keiner zeigt.",
+ "minuten": 60,
+ "start": [
+  6.5,
+  4.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "af_o_gisela",
+  "af_o_hannes",
+  "af_zacken",
+  "af_streifen",
+  "af_saege",
+  "af_birnbaum",
+  "af_imbiss",
+  "af_muenze",
+  "af_sturm",
+  "af_jemand"
+ ],
+ "nimmt": [
+  "af_vier_gesichter"
+ ],
+ "ende": [
+  "ereignis:e_leuchtet"
+ ],
+ "tot": [
+  "halm"
+ ],
+ "vorspann": [
+  "In deinem Bericht vom Sommer steht für diese Stunde nur eine Zeile: „Zeugen befragt.“ Marlies tippt mit dem Finger darauf. „Zwei Wörter“, sagt sie. „So ordentlich war es bestimmt nicht.“",
+  "War es nicht.",
+  "Viertel nach elf. Der Regen fällt senkrecht. Im Vereinsheim sitzen die Leute auf ihren Stühlen wie Pflanzen, die jemand zu eng gesetzt hat. Du gehst die Liste durch. „Sie war ruhig.“ „Ich habe so schlechte Augen.“ „Dazu möchte ich erst nachdenken.“",
+  "Du hast in deinem Leben viele Lügen gehört. So höfliche noch nie.",
+  "Dann zählst du die Stühle. Einer ist leer."
+ ],
+ "abspann": [
+  "Es leuchtet blau, von unten, und der Regen macht Ringe hinein. Neben dir hört jemand auf zu atmen.",
+  "Jutta sagt sehr leise: „Rindenmulch.“ Und dann, noch leiser: „Ach, verflixt.“"
+ ],
+ "personen": {
+  "halm": "bei_halm",
+  "gisela": [
+   5.5,
+   6.5
+  ],
+  "walter": [
+   3.5,
+   6.5
+  ],
+  "jutta": "am_zaehltisch",
+  "swantje": "am_schreibtisch_swantje",
+  "hannes": "am_vorratsregal",
+  "hilde": [
+   9.5,
+   6.5
+  ],
+  "ruediger": [
+   2.5,
+   5.5
+  ],
+  "tarek": [
+   7.5,
+   2.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "af_preisschild",
+   "titel": "Drei zum Preis von zwei",
+   "text": "Unter dem letzten Rosentopf klebt noch ein Schild vom Gartencenter. An den anderen Töpfen hat jemand die Schilder abgekratzt, mit viel Geduld.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_absatz",
+   "titel": "Ein Absatz mit Posthorn",
+   "text": "In der trockenen Erde unter der Folie ist der Abdruck eines Schuhs. Im Absatz steckt ein kleines Posthorn. Er ist also älter als der Regen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_plastik",
+   "titel": "Die schönste Hecke der Anlage",
+   "text": "Unten am Stamm hängt ein Etikett: „Buche, immergrün. Abwaschbar. Nicht in den Trockner.“",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "af_schal",
+   "titel": "Der Schal als Tagebuch",
+   "text": "Giselas Strickzeug hat alles mitgeschrieben. Für die Ruheprobe hat sie weiße Wolle genommen.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "Nach der Rede: rosa, so fest gestrickt, dass keine Nadel hindurchpasst",
+    "Zehn vor acht: eine Masche fallen gelassen. Das war der Waschbär.",
+    "Ruheprobe: elf weiße Reihen, eine wie die andere, ohne Lücke",
+    "Danach: eine halbe Reihe, dann nichts mehr"
+   ]
+  },
+  {
+   "id": "af_walter_wahr",
+   "titel": "Walter kniete bei den Rosen",
+   "text": "In der Ruheprobe hat er die letzten Preisschilder abgekratzt, zwei Meter hinter Giselas Bank. Ihre Nadeln klickten die ganze Zeit. Sie wusste, dass er da war.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_rosen",
+   "titel": "Giselas Rosen wachsen nicht von allein",
+   "text": "Seit Alfred tot ist, gehen ihr die eigenen Rosen ein. Walter holt ihr jedes Jahr neue, nachts, mit dem Fahrradanhänger. Er hat nie gefragt, warum.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_frei_gw",
+   "titel": "Gisela und Walter waren es nicht",
+   "text": "Elf gleiche Reihen und ein Mann mit einem Fingernagel. Sie waren zehn Minuten lang zu zweit und haben sich beide dafür geschämt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_glaeser",
+   "titel": "Der Preis auf der Rückseite",
+   "text": "Hannes verkauft seine Gläser an Leute aus der Stadt. Gestern waren es zwanzig Stück für achtundsiebzig Euro. Davon bezahlt er die Linsen für alle.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "af_brief_hannes",
+   "titel": "„Betrifft: Imbiss Löffler“",
+   "text": "Die Abschrift eines Briefes von Halm an das Ordnungsamt. Die untere Hälfte ist im Einmachwasser aufgeweicht. Lesbar ist nur der Anfang.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Sie haben mich nach meiner Meinung gefragt.“",
+    "„Bitte schließen Sie ihn“"
+   ]
+  },
+  {
+   "id": "af_raetselheft",
+   "titel": "Hildes Kreuzworträtsel",
+   "text": "Lauter winzige Buchstaben, sauber in winzigen Kästchen. Am Rand steht mit spitzem Bleistift:",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Halb fünf. Frau mit Kühltasche. Grünes Rad, Klingel mit Frosch.“",
+    "„Zwanzig Gläser. Umschlag. Braver Junge, dummer Junge.“"
+   ]
+  },
+  {
+   "id": "af_topfboden",
+   "titel": "Der Boden des Suppentopfs",
+   "text": "Blank wie ein Spiegel. Linsen brennen nach zwei Minuten an, wenn keiner rührt. Hier ist nichts angebrannt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_hilde_wahr",
+   "titel": "Hilde hat gute Augen",
+   "text": "Hannes hat zehn Minuten lang gerührt, immer links herum. Sie hat ihn angesehen, bis ihr die Augen zufielen. Zweimal hat er sich mit dem Ärmel über das Gesicht gewischt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_frei_hh",
+   "titel": "Hannes und Hilde waren es nicht",
+   "text": "Linsen lügen nicht. Und Hilde lügt nur für andere.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_halm_brav",
+   "titel": "Zwei Portionen, zur Kontrolle",
+   "text": "Halm hat bei Hannes jeden Sonntag gegessen und jeden Montag stand ein Sack Linsen am Zaun. Ohne Absender. Walter weiß, wer ihn bringen ließ. Er sagt es nicht.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "rosen3",
+   "ort": "rosenreihe",
+   "titel": "Die hinterste Rosenreihe",
+   "text": [
+    "Gisela hat eine Folie darübergespannt und mit Wäscheklammern befestigt. Darunter ist es trocken und still wie in einem Zelt. Zwanzig Rosen sehen dich an und denken sich ihren Teil."
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen3",
+     "text": "Unter der Folie suchen",
+     "zeilen": [
+      "Du kriechst wieder hinaus. Eine der Rosen hat dir den Hut vom Kopf genommen und gibt ihn nur ungern zurück."
+     ],
+     "raetsel": "r_rosen"
+    }
+   ]
+  },
+  {
+   "id": "bank3",
+   "ort": "rosenbank",
+   "titel": "Die Rosenbank",
+   "text": [
+    "Von hier sind es über die Festwiese etwa vierzig Schritte bis zum Gewächshaus. Bis zur letzten Rosenreihe sind es zwei. Wer hier sitzt, hört dort hinten jedes Kratzen."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "birne3",
+   "ort": "birnbaum",
+   "titel": "Alfreds Birnbaum",
+   "text": [
+    "Der Regen läuft am Stamm hinunter. Du nimmst den alten Zollstock vom Nagel und misst selbst. Vier Meter und zwei Handbreit. Du misst noch einmal, falls etwas Netteres herauskommt."
+   ],
+   "handgriffe": [
+    {
+     "id": "kreuz3",
+     "text": "Das Bleistiftkreuz ansehen",
+     "zeilen": [
+      "Bei genau vier Metern hat jemand ein Kreuz gemacht. Daneben steht: „Bis hier und keinen Zweig weiter, sagt H.“ Alfred wusste also Bescheid und hat den Baum trotzdem gepflanzt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hecke3",
+   "ort": "im_heckengarten",
+   "titel": "Walters Hecke im Regen",
+   "text": [
+    "Echte Hecken tropfen nach. Diese perlt ab wie ein Regenmantel. Du bückst dich nach dem Etikett."
+   ],
+   "gibt": [
+    "af_plastik"
+   ],
+   "handgriffe": [
+    {
+     "id": "tuch3",
+     "text": "In den alten Briefkasten sehen",
+     "zeilen": [
+      "Ein Staubtuch, eine Flasche Spülmittel und eine Urkunde: „Schönste Hecke, zum sechsten Mal.“ Sie liegt mit dem Gesicht nach unten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stuhl3",
+   "ort": "walters_stuhl",
+   "titel": "Walters Stuhl auf dem Nebenweg",
+   "text": [
+    "Ein Klappstuhl, darauf ein Kissen, darunter eine Thermoskanne. Das Kissen ist glatt und aufgeschüttelt. Heute Abend hat hier niemand lange gesessen."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "glas3",
+   "ort": "vorratsregal",
+   "titel": "Sechs Bretter voller Gläser",
+   "text": [
+    "Gurken, Bohnen, Chutney. Hannes hat angefangen, sie in Kartoffelsäcke zu packen. Weit ist er nicht gekommen. Er hat jedes Glas vorher noch einmal poliert."
+   ],
+   "wenn": [
+    "thema:hannes_nass"
+   ],
+   "handgriffe": [
+    {
+     "id": "preis3",
+     "text": "Ein Glas umdrehen",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Es ist gegen Paragraf neun. Kein Handel. Ich weiß. Aber zwölf Teller am Tag, und von irgendwas müssen die Linsen ja kommen."
+      }
+     ],
+     "gibt": [
+      "af_glaeser"
+     ],
+     "raetsel": "r_preis"
+    },
+    {
+     "id": "brett3",
+     "text": "Das unterste Brett abräumen",
+     "zeilen": [
+      "Hinter dem Chutney klebt ein Umschlag an der Wand. Er ist in etwas Saures gefallen und wieder getrocknet, und das nicht nur einmal. Jemand hat ihn oft in der Hand gehabt."
+     ],
+     "gibt": [
+      "af_brief_hannes"
+     ],
+     "wenn": [
+      "raetsel:r_preis"
+     ],
+     "raetsel": "r_brief"
+    }
+   ]
+  },
+  {
+   "id": "korb3",
+   "ort": "korbstuhl_hilde",
+   "titel": "Hildes Korbstuhl",
+   "text": [
+    "Unter dem Sitz, im Trockenen, liegen eine Tüte Bonbons und ein Rätselheft. Es ist die Ausgabe für Fortgeschrittene. Die Kästchen sind so klein wie Reiskörner."
+   ],
+   "gibt": [
+    "af_raetselheft"
+   ],
+   "wenn": [
+    "thema:hannes_nass"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "ofen3",
+   "ort": "lehmofen",
+   "titel": "Der Lehmofen",
+   "text": [
+    "Drei Knoten, dreimal fest. Du ziehst den ersten auf. „Bitte nicht“, ruft Hannes. „Da ist nur Brot drin!“"
+   ],
+   "handgriffe": [
+    {
+     "id": "klappe3",
+     "text": "Die Klappe trotzdem öffnen",
+     "zeilen": [
+      "Darin ist Brot. Drei Laibe, in ein Handtuch gewickelt, noch trocken. Die Spinne sitzt daneben und bewacht sie. Kein Zwerg."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuebel3",
+   "ort": "rosenkuebel",
+   "titel": "Der große Rosenkübel",
+   "text": [
+    "Auch er ist zugedeckt. Du gräbst mit beiden Händen und stößt auf etwas Hartes. Dick, rund, schwer. Du ziehst, bis du auf dem Hosenboden sitzt. Es ist eine Wurzel."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "theke3",
+   "ort": [
+    6.5,
+    2.5
+   ],
+   "titel": "Giselas Strickzeug",
+   "text": [
+    "Ein halber Schal, sehr lang und sehr ehrlich. Gisela hat ihn glatt gestrichen und sich dann mit dem Gesicht zur Wand gesetzt."
+   ],
+   "wenn": [
+    "thema:gisela_schal3"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen3",
+     "text": "Den Schal von unten nach oben lesen",
+     "zeilen": [
+      "Du legst ihn zusammen, so gut du es kannst. Gisela legt ihn noch einmal zusammen."
+     ],
+     "gibt": [
+      "af_schal"
+     ],
+     "raetsel": "r_schal"
+    }
+   ]
+  },
+  {
+   "id": "topf3",
+   "ort": "vereinstheke",
+   "titel": "Der Suppentopf",
+   "text": [
+    "Fast leer. Du kippst ihn ins Licht und fährst mit dem Löffel über den Boden. Kein Kratzen, kein brauner Rand. Dann isst du den Rest. Das ist Spurensicherung."
+   ],
+   "gibt": [
+    "af_topfboden"
+   ],
+   "wenn": [
+    "thema:hannes_linsen"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "stuhl4",
+   "ort": [
+    8.5,
+    6.5
+   ],
+   "titel": "Der leere Stuhl",
+   "text": [
+    "Unter dem Sitz ist eine Pfütze, und eine Spur aus nassen Holzschuhen führt zur Tür. Er ist nicht geschlichen. Holzschuhe können das nicht."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "heft3",
+   "ort": "zaehltisch",
+   "titel": "Das karierte Heft",
+   "text": [
+    "Drei Spalten, dazu eine vierte. Unter „Sonstiges“ steht: „Dreizehn hat noch nichts gegessen.“ Das ist fett unterstrichen."
+   ],
+   "wenn": [
+    "g_af_jutta_hilft"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "hannes",
+   "gruss": [
+    "Hannes steht im Regen vor seinem Regal, in jedem Arm sechs Gläser Gurken. Er erschrickt so, dass alle zwölf klirren."
+   ],
+   "themen": [
+    {
+     "id": "hannes_nass",
+     "frage": "Was machst du hier draußen?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Moin. Ich … bring die Gurken ins Trockene."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie schwimmen seit Juni in Essigwasser."
+      },
+      {
+       "wer": "hannes",
+       "text": "Das ist was anderes. Das ist freiwillig."
+      }
+     ]
+    },
+    {
+     "id": "hannes_linsen",
+     "frage": "Du hast wirklich zehn Minuten lang gerührt?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Klar. Linsen sind nachtragend. Lass sie zwei Minuten allein, und sie sitzen unten fest und nehmen es dir übel. Der Topf wäre hin."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_preis"
+     ]
+    },
+    {
+     "id": "hannes_brief3",
+     "frage": "Du wusstest von dem Brief.",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Die vom Amt haben mir die Abschrift gegeben. Da stand ich dann mit dem Schreiben und mit zwölf Litern Fond. Der untere Teil ist mir in den Topf gefallen. Der obere hat mir gereicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Hast du ihn je gefragt?"
+      },
+      {
+       "wer": "hannes",
+       "text": "Er kam jeden Sonntag. Ich habe ihm jeden Sonntag extra viel Zitrone hineingetan. Mehr habe ich mich nicht getraut. Er hat gesagt, so sei sie am besten."
+      },
+      {
+       "wer": "hannes",
+       "text": "Komisch war nur eins. Jeden Montag stand ein Sack Linsen am Zaun. Bis heute weiß ich nicht, von wem."
+      }
+     ],
+     "gibt": [
+      "af_halm_brav"
+     ],
+     "wenn": [
+      "af_brief_hannes"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_brief_hannes"
+     ],
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Steck ihn weg. Er wird sonst wieder nass."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_topfboden"
+     ],
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Siehst du? Blitzblank. Das ist mein Alibi. Man könnte davon essen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Das kann ich nicht kochen und nicht erklären."
+    }
+   ]
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Ich sitze hier ganz gut. Es zieht nur ein bisschen von der Wahrheit her."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gisela_schal3",
+     "frage": "Darf ich dein Strickzeug sehen?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Das ist privat. Das ist, als würdest du in mein Tagebuch sehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Genau deshalb."
+      },
+      "Sie steht auf, legt den Schal auf die Theke und streicht ihn glatt. „Die weißen Reihen“, sagt sie. „Da war es still.“"
+     ],
+     "wenn": [
+      "raetsel:r_rosen"
+     ]
+    },
+    {
+     "id": "gisela_saege3",
+     "frage": "Montag kommt die Säge. Wusstest du das?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Seit dem Aha. Ein Mann, der Aha sagt, hat eine Telefonnummer."
+      },
+      {
+       "wer": "gisela",
+       "text": "Alfred hat damals zu ihm gesagt: „Er wächst schon nicht.“ Und Halm hat gesagt: „Sie wachsen alle, Herr Dorn.“ Es war das letzte Gespräch, das sie hatten."
+      }
+     ]
+    },
+    {
+     "id": "gisela_rosen4",
+     "frage": "Erzähl mir von den Rosen.",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Alfred hat sie gegossen. Immer Alfred. Ich habe nur danebengestanden und schön ausgesehen. Als er nicht mehr da war, sind sie eingegangen, eine nach der anderen. In einem einzigen Sommer."
+      },
+      {
+       "wer": "gisela",
+       "text": "Und dann stand Halm da mit dem Spaten und sagte: „Frau Dorn, wie jedes Jahr?“ Und ich sagte: „Aber natürlich.“ Verstehst du? Es ging so schnell."
+      },
+      "Sie zieht die Handschuhe aus und legt sie nebeneinander auf die Knie. Es dauert lange.",
+      {
+       "wer": "gisela",
+       "text": "Sechs Jahre. Ich weiß nicht einmal, wie man einen Rosenstock beschneidet."
+      }
+     ],
+     "gibt": [
+      "af_rosen"
+     ],
+     "wenn": [
+      "af_walter_wahr"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_preisschild"
+     ],
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Stell das weg. Bitte. Stell es einfach weg."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_schal"
+     ],
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Die gefallene Masche war das Vieh von der Hilde."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Damit habe ich nichts zu tun. Diesmal wirklich nicht."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Der Empfänger ist zu Hause, aber er macht nicht auf. So ist das, wenn man sein Wort gibt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_wort3",
+     "frage": "Wem hast du dein Wort gegeben?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Wenn ich das sage, habe ich es gebrochen."
+      },
+      "Er sagt es, ohne Gisela anzusehen. Er sieht sie so gründlich nicht an, dass du fast lachen musst."
+     ]
+    },
+    {
+     "id": "walter_linsen3",
+     "frage": "Wer schickt Hannes die Linsen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ein Kunde."
+      },
+      {
+       "wer": "ich",
+       "text": "Walter."
+      },
+      {
+       "wer": "walter",
+       "text": "Ein sehr gerader Kunde. Mehr sage ich nicht. Ich habe die Säcke nur hingestellt."
+      }
+     ],
+     "wenn": [
+      "af_halm_brav"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_plastik"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Die ist pflegeleicht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_umschlag"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Den hat jemand selbst eingeworfen. Am helllichten Mittag. Und keiner hat ihn gesehen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Annahme verweigert."
+    }
+   ]
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Setz dich ans Fenster, Kindchen. Dann sieht man dich besser. Ich meine: dann siehst du besser."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_augen3",
+     "frage": "Wie schlecht sind deine Augen eigentlich?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Furchtbar. Ich erkenne kaum die Knöpfe an deiner Jacke. Der dritte hängt übrigens nur noch an einem Faden."
+      }
+     ]
+    },
+    {
+     "id": "hilde_minka3",
+     "frage": "Wo ist eigentlich Minka?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Auf dem Rasenmäher. Da ist es weich. Sie mag kein Gewitter. Ich auch nicht. Aber in meinem Alter darf man sich nicht mehr auf den Rasenmäher setzen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_glaeser"
+     ],
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "So kleine Zahlen. Die kann ich gar nicht lesen. Vier Euro für Gurken ist aber sehr anständig."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Das ist hübsch. Aber es gehört gebügelt."
+    }
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger zählt die Haken an seinem Hut. Es sind alle da. Er zählt noch einmal, von hinten."
+   ],
+   "themen": [
+    {
+     "id": "ruediger_spaeter3",
+     "frage": "Zu dir komme ich noch.",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Bin hier."
+      },
+      "Du hast das Gefühl, dass das viel mehr bedeutet, als du gerade hörst."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm."
+    }
+   ]
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Ich denke noch nach."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_denken3",
+     "frage": "Hilft dir jemand dabei?",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Rüdiger. Er denkt auch. Man hört es."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Bitte nicht so schnell bewegen."
+    }
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    {
+     "wer": "swantje",
+     "text": "Ich schreibe jetzt alles auf, was er je gesagt hat. Ich bin bei März."
+    }
+   ],
+   "themen": [
+    {
+     "id": "swantje_satz3",
+     "frage": "Und was hat er im März gesagt?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "„Man kann auch höflich graben.“ Da ging es um Rüdigers Teich. Ich habe damals gelacht. Ich hätte fragen sollen, was er meint."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Das hebe ich mir für Kapitel zwei auf."
+    }
+   ]
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    {
+     "wer": "jutta",
+     "text": "Soll ich etwas eintragen? Oder erst eine Tasse Tee?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "jutta_streifen3",
+     "frage": "Sag mal, was hältst du von dem Streifen?",
+     "zeilen": [
+      "Sie beugt sich darüber, sehr genau. Mit dem Finger fährt sie die glatte Linie entlang, bis zum Ende und wieder zurück.",
+      {
+       "wer": "jutta",
+       "text": "Nur ein Zacken? Nur dieser eine?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nur der. Vier Minuten nach zehn."
+      },
+      {
+       "wer": "jutta",
+       "text": "Vier nach zehn. Na so was."
+      },
+      "Sie setzt sich hin. „Dann ist das ja einfach“, sagt sie. „Dann muss man nur wissen, wer da wo war.“"
+     ]
+    },
+    {
+     "id": "jutta_stand3",
+     "frage": "Was meinst du zu Walter und Gisela?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Walter kauft jedes Jahr im Juli einen neuen Fahrradschlauch. Er fährt sonst nie Rad. Ich habe mich immer gewundert. Aber ich habe es abgeheftet."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_rosen"
+     ]
+    },
+    {
+     "id": "jutta_essen3",
+     "frage": "Hannes verkauft Gläser. Wusstest du das?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Die Kasse vom Sommerfest hat noch nie für die Linsen gereicht. Seit einem Jahr reicht sie. Also ja. Ich wusste, dass da etwas nicht stimmt. Es stimmte nur so schön."
+      }
+     ],
+     "wenn": [
+      "af_glaeser"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Das kommt in die vierte Spalte."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_walter",
+   "person": "walter",
+   "titel": "Walter und das Briefgeheimnis",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "walter",
+       "text": "Bitte sehr. Aber ich sage dir gleich: Ich habe schon einmal vier Stunden vor einer Haustür gewartet."
+      }
+     ],
+     "hilfe": "Er sagt, er saß auf seinem Stuhl. Was sagt der Absatz dazu?",
+     "behauptungen": [
+      {
+       "text": "Ich saß auf meinem Stuhl, hinter der Hecke.",
+       "mehr": [
+        {
+         "wer": "walter",
+         "text": "Auf dem Nebenweg. Mit Kissen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Das Kissen ist aufgeschüttelt. Und zwischen den Rosen ist ein Posthorn im Boden."
+        },
+        {
+         "wer": "walter",
+         "text": "Ach. Das sind gute Schuhe. Vierzig Jahre, und sie verraten mich."
+        }
+       ],
+       "bricht": [
+        "af_absatz"
+       ]
+      },
+      {
+       "text": "Gisela war sehr ruhig.",
+       "mehr": [
+        {
+         "wer": "walter",
+         "text": "Mehr habe ich dazu nicht zu sagen. Das ist ja auch wahr."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe nichts Verbotenes gehört.",
+       "mehr": [
+        {
+         "wer": "walter",
+         "text": "Es waren Nadeln. Nadeln sind erlaubt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "walter",
+       "text": "Gut. Ich war drüben. Ich wollte an den Rosen riechen."
+      }
+     ],
+     "hilfe": "Er war bei den Rosen. Wozu kniet ein Briefträger zehn Minuten lang in der Erde?",
+     "behauptungen": [
+      {
+       "text": "Rosen riechen abends am besten.",
+       "mehr": [
+        {
+         "wer": "walter",
+         "text": "Das weiß doch jeder. Frag eine Biene."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Giselas Rosen wachsen von allein.",
+       "mehr": [
+        {
+         "wer": "walter",
+         "text": "Das sagt sie. Und was sie sagt, das stelle ich zu."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Dann stell auch das hier zu. „Drei zum Preis von zwei.“ Unter den anderen Töpfen hat jemand gekratzt."
+        },
+        {
+         "wer": "walter",
+         "text": "Siebzehn habe ich geschafft. Drei haben gefehlt. Es klebt so fest, das Zeug. Und man darf es ja nicht hören."
+        }
+       ],
+       "bricht": [
+        "af_preisschild"
+       ]
+      },
+      {
+       "text": "Mit meinem Anhänger fahre ich nur Kartoffeln.",
+       "mehr": [
+        {
+         "wer": "walter",
+         "text": "Und ab und zu etwas mit Dornen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rosen"
+   ],
+   "gibt": [
+    "af_walter_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "walter",
+     "text": "Falsche Hausnummer."
+    },
+    {
+     "wer": "walter",
+     "text": "Das steht so nicht auf dem Umschlag."
+    }
+   ],
+   "abbruch": [
+    "Walter erzählt dir von einem Hund namens Rolf. Es ist eine lange Geschichte, und Rolf beißt erst am Schluss. Du musst noch einmal anfangen."
+   ],
+   "ende": [
+    {
+     "wer": "walter",
+     "text": "Sie hat die ganze Zeit gestrickt. Klick, klick, klick. Keine Pause. Ich kniete zwei Meter hinter ihr und habe im Takt gekratzt, damit man es nicht hört."
+    },
+    {
+     "wer": "walter",
+     "text": "Ich habe ihr mein Wort gegeben. Lieber sollst du denken, ich hätte es getan."
+    },
+    {
+     "wer": "ich",
+     "text": "Und sie?"
+    },
+    {
+     "wer": "walter",
+     "text": "Sie hätte lieber gehabt, dass du denkst, sie war’s."
+    },
+    "Ihr seht beide zu Gisela hinüber. Sie sitzt sehr gerade und weint ohne ein Geräusch."
+   ]
+  },
+  {
+   "id": "v_hilde",
+   "person": "hilde",
+   "titel": "Hilde und die schlechten Augen",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "hilde",
+       "text": "Oh, ein Verhör! Das hatte ich seit dem Zoll nicht mehr. Bonbon?"
+      }
+     ],
+     "hilfe": "Sie sagt, sie sehe kaum etwas. In ihrem Rätselheft sieht das anders aus.",
+     "behauptungen": [
+      {
+       "text": "Meine Augen sind so schlecht, Kindchen.",
+       "mehr": [
+        {
+         "wer": "hilde",
+         "text": "Alles ganz verschwommen. Du könntest auch ein Schrank sein."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Kästchen wie Reiskörner. Und auf zwanzig Meter erkennst du einen Frosch auf einer Fahrradklingel."
+        },
+        {
+         "wer": "hilde",
+         "text": "Es war ein sehr großer Frosch. Na gut. Er war klein."
+        }
+       ],
+       "bricht": [
+        "af_raetselheft"
+       ]
+      },
+      {
+       "text": "Ich saß im Korbstuhl und war müde.",
+       "mehr": [
+        {
+         "wer": "hilde",
+         "text": "Der Löffel ging so schön im Kreis."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Man petzt nicht. Man geht langsam vorbei.",
+       "mehr": [
+        {
+         "wer": "hilde",
+         "text": "Sehr langsam. In meinem Alter fällt das nicht auf."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "hilde",
+       "text": "Schön, ich sehe gut. Wenn man das erst einmal sagt, muss man ständig etwas bezeugen."
+      }
+     ],
+     "hilfe": "Sie schützt Hannes. Wovor?",
+     "behauptungen": [
+      {
+       "text": "Hannes ist ein guter Junge.",
+       "mehr": [
+        {
+         "wer": "hilde",
+         "text": "Jeden Tag etwas Warmes. Das macht mein eigener Neffe nicht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er verschenkt die Gläser alle.",
+       "mehr": [
+        {
+         "wer": "hilde",
+         "text": "Aus lauter Güte. An Fremde mit Kühltaschen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Zwanzig Stück für achtundsiebzig Euro. Er hat es mir selbst erzählt."
+        },
+        {
+         "wer": "hilde",
+         "text": "Ach, er hat es selbst gesagt? Dann muss ich ja gar nicht mehr blind sein. Das ist eine Erleichterung."
+        }
+       ],
+       "bricht": [
+        "af_glaeser"
+       ]
+      },
+      {
+       "text": "Von dem Brief weiß ich nichts.",
+       "mehr": [
+        {
+         "wer": "hilde",
+         "text": "Welcher Brief? Der hinter dem Chutney?"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "af_raetselheft"
+   ],
+   "gibt": [
+    "af_hilde_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "hilde",
+     "text": "Da verwechselst du mich mit jemandem, Kindchen."
+    },
+    {
+     "wer": "hilde",
+     "text": "Das ist lieb gemeint. Aber falsch."
+    }
+   ],
+   "abbruch": [
+    "Hilde ist eingeschlafen. Oder sie tut so. Du wartest eine Weile und fängst dann von vorn an."
+   ],
+   "ende": [
+    {
+     "wer": "hilde",
+     "text": "Er hat gerührt. Zehn Minuten, immer links herum. Ich habe ihn angesehen, weil mir das guttut. Und zweimal hat er sich mit dem Ärmel über das Gesicht gewischt."
+    },
+    {
+     "wer": "hilde",
+     "text": "Nach der Rede hatte er Angst. Er dachte, morgen nimmt man ihm auch noch den Garten weg."
+    },
+    {
+     "wer": "hilde",
+     "text": "Ich hätte ihn trösten können. Aber es war ja Ruheprobe."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_rosen",
+   "art": "handgriff",
+   "titel": "Unter der Folie",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "af_preisschild",
+    "af_absatz"
+   ],
+   "szene": {
+    "titel": "Unter der Folie",
+    "auftrag": "Such zwischen den Rosentöpfen. Lupe und Lampe helfen.",
+    "handgriff": "nahaufnahme",
+    "grund": "erde",
+    "licht": "dunkel",
+    "streu": [
+     "bluete",
+     "laub",
+     "kiesel"
+    ],
+    "menge": 18,
+    "dinge": [
+     {
+      "was": "erdklumpen",
+      "x": 22,
+      "y": 58,
+      "gross": 1.2,
+      "lose": true
+     },
+     {
+      "was": "laub",
+      "x": 62,
+      "y": 26,
+      "gross": 1.2,
+      "lose": true,
+      "ueber": "schild"
+     }
+    ],
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 62,
+      "y": 26,
+      "gross": 0.7,
+      "sicht": "lupe",
+      "id": "schild",
+      "name": "Ein Preisschild",
+      "text": "„Edelrose, drei zum Preis von zwei.“ Daneben hat ein Fingernagel angefangen zu kratzen und nicht mehr aufgehört, bis jemand klopfte."
+     },
+     {
+      "was": "absatzabdruck",
+      "x": 34,
+      "y": 72,
+      "gross": 1.1,
+      "sicht": "lampe",
+      "id": "absatz",
+      "name": "Ein Absatz",
+      "text": "Mitten im Abdruck sitzt ein kleines Posthorn. Solche Schuhe gab es nur für den Zustelldienst."
+     },
+     {
+      "was": "staubrand",
+      "x": 52,
+      "y": 62,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "noetig": false,
+      "id": "knie",
+      "name": "Zwei runde Mulden",
+      "text": "Hier hat jemand gekniet, und zwar lange. Das macht man mit vierundsiebzig nicht zum Spaß."
+     },
+     {
+      "was": "zettel",
+      "x": 80,
+      "y": 60,
+      "gross": 0.9,
+      "sicht": "offen",
+      "noetig": false,
+      "id": "rezept",
+      "name": "Ein Rezept",
+      "text": "„Birnenkompott nach Alfred. Zucker: weniger, als sie sagt.“"
+     }
+    ],
+    "ende": "Hinter dir liegt die Bank, zwei Schritte weit. Wer hier gekratzt hat, war nicht allein. Und wer dort saß, auch nicht."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schal",
+   "art": "zuordnen",
+   "titel": "Was der Schal erzählt",
+   "text": [
+    "Gisela strickt, wie ihr zumute ist. Welches Stück gehört zu welcher Stunde?"
+   ],
+   "hilfen": [
+    "Für die Ruheprobe hat sie die Farbe gewechselt, damit sie weiß, wann sie angefangen hat.",
+    "Wer Angst hat, zieht den Faden fest. Wer erschrickt, lässt eine Masche fallen."
+   ],
+   "geloest": [
+    "Elf gleiche Reihen in zehn Minuten. Wer zwischendurch aufsteht und einen Menschen erschlägt, strickt danach nicht so weiter. Niemand kann das."
+   ],
+   "links": [
+    "Weite, lockere Maschen in Rosa",
+    "Rosa, aber so fest wie ein Fußabtreter",
+    "Eine gefallene Masche, mitten in der Reihe",
+    "Elf weiße Reihen, eine wie die andere",
+    "Eine halbe weiße Reihe, dann hängt der Faden"
+   ],
+   "rechts": [
+    "Am Nachmittag, mit dem Ring am Finger",
+    "Nach der Rede: „Morgen mache ich reinen Tisch“",
+    "Der Waschbär holt sich den Maiskolben",
+    "Die Ruheprobe",
+    "Es läutet nicht"
+   ]
+  },
+  {
+   "id": "r_preis",
+   "art": "schloss",
+   "titel": "Zwanzig Gläser",
+   "text": [
+    "Auf der Rückseite der Etiketten stehen kleine Zahlen. Gurken vier Euro, Bohnen drei, Chutney fünf. In der Schublade liegt der Zettel von heute: acht Gurken, sieben Bohnen, fünf Chutney. Wie viel war im Umschlag?"
+   ],
+   "hilfen": [
+    "Rechne jede Sorte für sich. Acht mal vier sind zweiunddreißig.",
+    "Zweiunddreißig, einundzwanzig und fünfundzwanzig.",
+    "Achtundsiebzig."
+   ],
+   "geloest": [
+    {
+     "wer": "hannes",
+     "text": "Achtundsiebzig. Und davon habe ich vierzig Kilo Linsen gekauft. Willst du die Quittung sehen? Jutta wäre stolz auf mich."
+    }
+   ],
+   "loesung": "78"
+  },
+  {
+   "id": "r_brief",
+   "art": "handgriff",
+   "titel": "Der Brief hinter dem Chutney",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Brief hinter dem Chutney",
+    "auftrag": "Trockne die Stücke und leg sie zusammen. Der untere Teil ist verloren.",
+    "handgriff": "brief",
+    "teile": 8,
+    "rand": "gerissen",
+    "haelfte": "oben",
+    "schrift": "maschine",
+    "tinte": "2f3a4a",
+    "text": "An das Ordnungsamt.\nBetrifft: Imbiss Löffler.\nSehr geehrte Damen und Herren,\nSie haben mich nach meiner Meinung gefragt.\nBitte schließen Sie ihn\nnicht.\nEs ist die beste Suppe der Stadt.\nDie Miete für ein Jahr\nhabe ich schon bezahlt.\nSiegfried Halm.",
+    "stellen": [
+     {
+      "id": "schliessen",
+      "name": "„Bitte schließen Sie ihn“",
+      "text": "Mehr ist nicht zu lesen. Danach kommt nur noch ein brauner Rand aus Essig und Zwiebeln.",
+      "worte": "Bitte schließen Sie ihn"
+     }
+    ],
+    "ende": "Hannes sieht dir über die Schulter. Er kennt den Brief auswendig. Jedenfalls den oberen Teil.",
+    "frage": "Welcher Satz tut Hannes so weh?"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "af_schal",
+    "af_walter_wahr"
+   ],
+   "zeilen": [
+    "Elf weiße Reihen ohne Lücke. Und zwei Meter dahinter siebzehn abgekratzte Schilder. Jeder von beiden ist der Beweis für den anderen.",
+    "Du streichst zwei Namen durch. Es fühlt sich gut an. Fast wie Unkraut zupfen."
+   ],
+   "gibt": [
+    "af_frei_gw"
+   ]
+  },
+  {
+   "aus": [
+    "af_topfboden",
+    "af_hilde_wahr"
+   ],
+   "zeilen": [
+    "Ein blanker Topf und zwei sehr gute Augen. Hannes ist keine zwei Minuten vom Löffel weggegangen, und Hilde keine zwei Meter von Hannes.",
+    "Wieder zwei Namen. In deinem Notizbuch ist jetzt Platz."
+   ],
+   "gibt": [
+    "af_frei_hh"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_fehlt",
+   "text": "Hannes’ Stuhl ist leer. Wo ist Hannes?",
+   "hilfen": [
+    "Wenn einem Koch etwas wichtig ist, dann steht es in einem Regal.",
+    "Geh in den Kräutergarten, zum Regal mit den Einmachgläsern."
+   ],
+   "fertig": [
+    "thema:hannes_nass"
+   ]
+  },
+  {
+   "id": "z_rosen3",
+   "text": "Walter weicht aus. Sieh dir den Rosengarten an.",
+   "hilfen": [
+    "Am Nachmittag durfte niemand an die hinterste Rosenreihe.",
+    "Unter der Folie ist die Erde trocken geblieben. Dort sind noch Spuren."
+   ],
+   "fertig": [
+    "raetsel:r_rosen"
+   ]
+  },
+  {
+   "id": "z_schal",
+   "text": "Elf Reihen hat Gisela gesagt. Lass dir den Schal zeigen.",
+   "hilfen": [
+    "Gisela sitzt im Vereinsheim. Frag sie nach ihrem Strickzeug, dann liegt es auf der Theke."
+   ],
+   "wenn": [
+    "raetsel:r_rosen"
+   ],
+   "fertig": [
+    "raetsel:r_schal"
+   ]
+  },
+  {
+   "id": "z_walter",
+   "text": "Der Absatz mit dem Posthorn gehört nur einem.",
+   "hilfen": [
+    "Verhöre Walter im Vereinsheim.",
+    "Zeig ihm erst den Abdruck. Danach das Preisschild."
+   ],
+   "wenn": [
+    "raetsel:r_rosen"
+   ],
+   "fertig": [
+    "af_walter_wahr"
+   ]
+  },
+  {
+   "id": "z_glaeser",
+   "text": "Was versteckt Hannes im Regal?",
+   "hilfen": [
+    "Sieh dir die Rückseiten der Etiketten an. Danach das unterste Brett."
+   ],
+   "wenn": [
+    "thema:hannes_nass"
+   ],
+   "fertig": [
+    "af_glaeser",
+    "af_brief_hannes"
+   ]
+  },
+  {
+   "id": "z_hilde",
+   "text": "Hilde sagt, sie sehe schlecht. Stimmt das?",
+   "hilfen": [
+    "Neben ihrem Korbstuhl im Kräutergarten liegt noch etwas im Trockenen.",
+    "Nimm ihr Rätselheft und verhöre sie im Vereinsheim. Zeig ihr dann die Gläser."
+   ],
+   "wenn": [
+    "thema:hannes_nass"
+   ],
+   "fertig": [
+    "af_hilde_wahr"
+   ]
+  },
+  {
+   "id": "z_topf",
+   "text": "Hat Hannes wirklich ohne Pause gerührt? Frag die Suppe.",
+   "hilfen": [
+    "Hannes hat dir gesagt, was Linsen übel nehmen.",
+    "Der Topf steht im Vereinsheim auf der Theke neben der Kaffeemaschine."
+   ],
+   "wenn": [
+    "af_glaeser"
+   ],
+   "fertig": [
+    "af_topfboden"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "heimpflanze",
+   "zeilen": [
+    "Eine Topfpflanze mit Namensschild: „Schriftverkehr, ehemals Efeu.“"
+   ]
+  },
+  {
+   "id": "tomatenreihe_4",
+   "zeilen": [
+    "Die Lampe geht an, sobald man sie streift. Unter der letzten Pflanze sitzt eine Kröte. Auch sie hat ein Schild: „Geduldet.“"
+   ]
+  },
+  {
+   "id": "suppentopf",
+   "zeilen": [
+    "Hier stand der Topf. Im nassen Gras sieht man zwei tiefe Mulden von Holzschuhen. Sie gehen nirgendwohin."
+   ]
+  },
+  {
+   "id": "topfpalme_1",
+   "zeilen": [
+    "Die Palme trägt Gummistiefel. Zwei kleine, bunte. „Damit sie nicht friert“, steht auf einem Zettel. Es ist Juttas Schrift."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_rosen",
+   "zeilen": [
+    "Gisela sieht auf die Tür zur Anlage. „Muss ich es den anderen sagen?“, fragt sie. „Heute?“ Walter hält den Atem an."
+   ],
+   "wenn": [
+    "af_rosen"
+   ],
+   "titel": "Ein Topf mit Preisschild",
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "still",
+      "text": "Nein. Es hat mit dem Fall nichts zu tun.",
+      "zeilen": [
+       "„Danke“, sagt Gisela. Sie zieht die Handschuhe wieder an, aber nur den linken. Den rechten steckt sie in Walters Jackentasche. Er merkt es erst viel später."
+      ],
+      "gibt": [
+       "g_af_rosen_still"
+      ]
+     },
+     {
+      "id": "sagen",
+      "text": "Ich glaube, sie würden dich trotzdem mögen.",
+      "zeilen": [
+       "Sie denkt darüber nach. Dann steht sie auf und sagt es, laut, in den Raum hinein. Es dauert drei Sätze. Danach ist es still. „Welches Gartencenter?“, fragt Hilde. „Meine kriegen immer Läuse.“"
+      ],
+      "gibt": [
+       "g_af_rosen_offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_zurueck",
+   "zeilen": [
+    "Ihr tragt die Gläser gemeinsam ins Vereinsheim, bevor er noch im Stehen einschläft. Er stellt sie der Größe nach auf die Theke. Niemand sagt etwas von Paragraf neun. Rüdiger macht schweigend ein Glas auf und reicht es herum."
+   ],
+   "wenn": [
+    "af_brief_hannes",
+    "af_raetselheft"
+   ],
+   "titel": "Mit den Gurken zurück",
+   "zu": [
+    9.5,
+    5.5
+   ],
+   "personen": {
+    "hannes": [
+     7.5,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "e_leuchtet",
+   "zeilen": [
+    "Halb eins. Vier Namen sind durchgestrichen, vier stehen noch da. Du siehst sie an: Rüdiger, Tarek, Swantje, Jutta. Hinter Juttas Namen ist ein Haken.",
+    "Draußen reißt eine Bö an den Bäumen. Es knallt wie ein Segel. Etwas Großes, Blaues fliegt quer über den Kräutergarten und bleibt in der Hecke hängen. Die Hecke quietscht.",
+    "„Meine Plane“, sagt Jutta.",
+    "Alle gehen zum Fenster. Auf der Liegewiese ist es hell. Dabei gibt es dort gar keine Lampe."
+   ],
+   "wenn": [
+    "af_frei_gw",
+    "af_frei_hh",
+    "af_rosen",
+    "ereignis:e_zurueck",
+    "ereignis:e_rosen"
+   ],
+   "titel": "Etwas leuchtet"
+  }
+ ]
+}

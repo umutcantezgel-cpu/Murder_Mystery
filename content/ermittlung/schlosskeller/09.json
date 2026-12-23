@@ -1149,8 +1149,14 @@
    "text": [
     "Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Satz, den Fatma kennt, kommt zuerst. Er geht weiter.",
+    "„Gebt ihr welche.“ Welche was? Das muss davor stehen.",
+    "Nicht an. Nicht ohne Handschuhe. Gebt ihr welche. Endlich mal eine."
+   ],
+   "geloest": [
+    "Es ist dieselbe Nachricht. Kein Wort ist anders. Es sind nur alle da."
+   ],
    "gibt": [
     "blatt_schlosskeller_ganz"
    ],
@@ -1168,8 +1174,14 @@
    "text": [
     "Fünf der Schlüssel passen zu Schränken, die es nicht mehr gibt. Vier brauchst du. Welcher gehört wohin?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Was glänzt, gehört zu etwas, das Herr Schneider gern hat.",
+    "Das Tor ist das älteste Schloss. Der Kasten ist das neueste.",
+    "Lang zum Tor, blank zur Hoftür, Messing zur Vitrine, flach zum Kasten."
+   ],
+   "geloest": [
+    "Der flache dreht sich ganz leicht. Er wurde vor drei Tagen zuletzt benutzt."
+   ],
    "links": [
     "Lang wie eine Hand, schwer, mit Rost",
     "Mittelgroß, der Bart ist blank vom vielen Drehen",
@@ -1190,8 +1202,14 @@
    "text": [
     "Der Satz liegt in Stücken da. Hilf Fatma, ihn zu Ende zu schreiben."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Man grüßt zuerst. Und man fragt zuletzt.",
+    "Vor der Frage kommt die Entschuldigung. Davor kommt die Schatulle.",
+    "Gruß, Schatulle, Entschuldigung, noch eine Frage, dürfte ich."
+   ],
+   "geloest": [
+    "Sie liest es dreimal leise. Beim vierten Mal stockt sie nicht mehr."
+   ],
    "teile": [
     "Guten Morgen, Herr Schneider.",
     "Ich habe etwas, das Ihnen gehört,",
@@ -1207,8 +1225,13 @@
    "text": [
     "Auf dem Fetzen steht: „never lie. We“. Danach reißt es ab. Was sagt dir dieses Stück mit Sicherheit?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Nach dem Punkt fängt etwas Neues an. Aber was?",
+    "Du hast heute gelernt, was ein halber Satz wert ist."
+   ],
+   "geloest": [
+    "Wir lügen nie. Wir. Und dann kommt der Rest, den man dir nicht gibt."
+   ],
    "gibt": [
     "f_we_never_lie"
    ],

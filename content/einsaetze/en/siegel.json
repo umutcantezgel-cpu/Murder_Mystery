@@ -1,0 +1,1020 @@
+{
+ "haus": {
+  "titel": "The jug with the cat",
+  "text": "Karim carries the water in camp and gave his mother a pretty shard. Unfortunately it was the most important one of the year. Three nights under a great many stars."
+ },
+ "einsaetze": [
+  {
+   "titel": "One shard short",
+   "untertitel": "Return a present that should never have been one",
+   "auftrag": [
+    "It was Karim’s mother’s birthday. In the sand he found something blue with an ear on it and gave it to her. Today the professor wrote on the board: “Wanted: blue shard with ear. Priceless.”",
+    "His mother wrapped it in a cloth and said nothing. That was worse than being told off. Put it back before anyone counts tomorrow."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "lagertor",
+   "zeit": 210,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_waechter",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      14.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        8.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_prof",
+     "name": "The professor",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Heller Leinenanzug, zerknittert",
+      "feature": "Runde Brille, zerzaustes Haar"
+     },
+     "start": [
+      4.5,
+      4.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord"
+    },
+    {
+     "id": "w_koch",
+     "name": "The cook",
+     "look": {
+      "coat": "#e6dfd0",
+      "skin": "#8a5a3c",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Schürze über gestreiftem Hemd",
+      "feature": "Schnurrbart"
+     },
+     "start": [
+      19.5,
+      25.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "tafel",
+     "titel": "Find out where the shard belongs",
+     "name": "The cabinet of find lists",
+     "ort": "listenschrank",
+     "art": "ansehen",
+     "was": "papiere",
+     "text": "“Jug no. 7. 61 pieces, 59 present. In the supply tent beside the lentils, for the good light.” Fifty-nine. One is in your pocket. And the other?"
+    },
+    {
+     "id": "scherbe",
+     "titel": "Put the shard with the others",
+     "name": "The table of shards",
+     "ort": "scherbentisch",
+     "art": "handgriff",
+     "nach": [
+      "tafel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Jug number seven",
+       "auftrag": "Which shard does the ear belong next to?",
+       "grund": "leinen",
+       "funde": [
+        {
+         "id": "gesicht",
+         "was": "tonscherbe",
+         "x": 34,
+         "y": 58,
+         "name": "A shard with an eye",
+         "text": "One eye and half a set of whiskers. The ear fits exactly. It is a cat.",
+         "gross": 1.5,
+         "farbe": "4A7FA8",
+         "sicht": "lupe"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tonscherbe",
+         "x": 62,
+         "y": 40,
+         "gross": 1.2,
+         "farbe": "8A5A3C",
+         "dreh": 30
+        },
+        {
+         "was": "tonscherbe",
+         "x": 74,
+         "y": 64,
+         "gross": 1.3,
+         "farbe": "A86E48",
+         "dreh": -40
+        },
+        {
+         "was": "tonscherbe",
+         "x": 24,
+         "y": 28,
+         "gross": 1.1,
+         "farbe": "9A6A4A",
+         "dreh": 80
+        },
+        {
+         "was": "tonscherbe",
+         "x": 50,
+         "y": 78,
+         "gross": 1.2,
+         "farbe": "7A4E34"
+        },
+        {
+         "was": "tonscherbe",
+         "x": 84,
+         "y": 26,
+         "farbe": "B07A50",
+         "dreh": 140
+        },
+        {
+         "was": "pinsel",
+         "x": 88,
+         "y": 82,
+         "dreh": -30
+        },
+        {
+         "was": "tuch",
+         "x": 34,
+         "y": 56,
+         "lose": true,
+         "ueber": "gesicht",
+         "gross": 1.4,
+         "farbe": "D8CDB4"
+        }
+       ],
+       "grundfarbe": "E2D6BC"
+      }
+     ],
+     "was": "tonscherbe",
+     "farbe": "4A7FA8",
+     "text": "There is a tiny sound as the edges touch. They have not done that for three thousand years."
+    },
+    {
+     "id": "geschenk",
+     "titel": "Find a new present for Karim’s mother",
+     "name": "The big tea chest",
+     "ort": "teekiste",
+     "art": "nehmen",
+     "nach": [
+      "scherbe"
+     ],
+     "was": "teedose",
+     "text": "Under the good tea lies an empty tin with a camel on it. You put money in the chest and take the tin. Much more fits into a tin like that than into a shard."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "ersatzteilkiste",
+     "was": "dattel",
+     "name": "Dates under the spare parts",
+     "text": "The note says: “Not a spare part. Essential all the same.”"
+    },
+    {
+     "id": "f2",
+     "ort": "grauer_kasten",
+     "was": "glocke",
+     "name": "An alarm clock in a turban",
+     "text": "Someone wrapped it in cloths because it is so loud. It goes on ticking, offended."
+    },
+    {
+     "id": "f3",
+     "ort": "zeichenregal",
+     "was": "karte",
+     "name": "A drawing of the night sky",
+     "text": "Every star is there, even one that does not exist. Beside it: “This one is mine.”"
+    }
+   ],
+   "verstecke": {
+    "packkiste": "Behind the packing case",
+    "schuttwagen": "Behind the rubble cart",
+    "wasserfass": "Behind the water barrel",
+    "gassenbusch": "Behind the bush",
+    "salonsofa": "Behind the sofa",
+    "brunnen": "Behind the well",
+    "vorratssack": "Behind the sacks",
+    "generator": "Behind the generator",
+    "steinbank": "Behind the stone bench"
+   },
+   "ende": {
+    "gut": "Karim’s mother puts the tin in the window where the shard used to be. “The camel is prettier,” she says. Karim does not believe her, but it is kind. Then he says: “There are sixty now. One is still missing.”",
+    "gesehen": "In the morning the camp tells how the ghost of the jug brought back a shard by itself. The professor does not object. “Sixty,” says Karim. “One is still missing.”"
+   },
+   "id": "siegel_1",
+   "nr": 1
+  },
+  {
+   "titel": "The last shard",
+   "untertitel": "Find the piece with the writing on it",
+   "auftrag": [
+    "The jug is standing again, only there is a hole in the middle of its belly. Writing runs all around it, and exactly where the hole is, the most important part should be. The professor has been digging in the sand for days.",
+    "Karim does not believe in the sand. He says: “He never loses anything outside. He loses everything on his desk.”"
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "lagertor",
+   "zeit": 200,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_waechter",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        25.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        15.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        18.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        24.5,
+        19.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        18.5
+       ]
+      },
+      {
+       "ort": [
+        15.5,
+        12.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_prof",
+     "name": "The professor",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Heller Leinenanzug, zerknittert",
+      "feature": "Runde Brille, zerzaustes Haar"
+     },
+     "start": [
+      6.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        4.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        13.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_koch",
+     "name": "The cook",
+     "look": {
+      "coat": "#e6dfd0",
+      "skin": "#8a5a3c",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Schürze über gestreiftem Hemd",
+      "feature": "Schnurrbart"
+     },
+     "start": [
+      8.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        8.5,
+        18.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "krug",
+     "titel": "Look at the hole in the jug",
+     "name": "Jug number seven",
+     "ort": "waage",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "sg2_bilder",
+       "titel": "The pictures on the jug",
+       "auftrag": "A story runs all around it. Put the pictures in order.",
+       "text": [
+        "Karim reads jugs the way others read the paper. “Start where the fish is still alive.”"
+       ],
+       "teile": [
+        "A fish swims, a cat watches",
+        "The cat jumps",
+        "The cat is wet, the fish is laughing",
+        "A woman gives the cat some bread",
+        "The cat sleeps on the woman’s feet"
+       ],
+       "hilfen": [
+        "Look first, then jump.",
+        "In the end she sleeps."
+       ]
+      }
+     ],
+     "was": "tonkrug",
+     "text": "The hole is under the sleeping cat. That is where it said who made the jug and for whom. The piece must be flat, the size of a hand and slightly curved. A thing like that makes a good saucer."
+    },
+    {
+     "id": "tee",
+     "titel": "Search the professor’s table",
+     "name": "The drawing table",
+     "ort": "zeichentisch",
+     "art": "handgriff",
+     "nach": [
+      "krug"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The professor’s table",
+       "auftrag": "He has been searching for days. What is his cup standing on?",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "scherbe",
+         "was": "tonscherbe",
+         "x": 62,
+         "y": 60,
+         "name": "The last shard",
+         "text": "A brown ring from the cup. Under it writing, three thousand years old and a little sticky.",
+         "gross": 1.7,
+         "farbe": "4A7FA8"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tasse",
+         "x": 62,
+         "y": 58,
+         "lose": true,
+         "ueber": "scherbe",
+         "gross": 1.5
+        },
+        {
+         "was": "papiere",
+         "x": 28,
+         "y": 34,
+         "gross": 1.3
+        },
+        {
+         "was": "kartenrolle",
+         "x": 80,
+         "y": 28,
+         "dreh": 20
+        },
+        {
+         "was": "brille",
+         "x": 24,
+         "y": 66,
+         "text": "His glasses. He is probably looking for those too."
+        },
+        {
+         "was": "brille",
+         "x": 44,
+         "y": 82,
+         "text": "Another pair."
+        },
+        {
+         "was": "teeblaetter",
+         "x": 78,
+         "y": 82
+        },
+        {
+         "was": "bleistift",
+         "x": 46,
+         "y": 24,
+         "dreh": -20
+        }
+       ],
+       "grundfarbe": "7A5A3A"
+      }
+     ],
+     "gibt": "scherbe",
+     "was": "tonscherbe",
+     "farbe": "4A7FA8",
+     "text": "You wipe it with your sleeve. For a week the most important find of the year has been a coaster."
+    },
+    {
+     "id": "schrift",
+     "titel": "Translate the writing with Clara’s notebooks",
+     "name": "The notebooks",
+     "ort": "hefttisch",
+     "art": "handgriff",
+     "nach": [
+      "tee"
+     ],
+     "szenen": [
+      {
+       "handgriff": "faeden",
+       "id": "sg2_schrift",
+       "titel": "Four signs",
+       "auftrag": "Connect each sign with its meaning.",
+       "text": [
+        "The notebook says: “A person who eats holds a hand to the mouth. A person who says no spreads their arms.”"
+       ],
+       "links": [
+        "Two arms spread wide",
+        "A jug in flight",
+        "A woman holding a child by the hand",
+        "A small figure with a brush"
+       ],
+       "rechts": [
+        "Do not",
+        "throw",
+        "For my mother",
+        "Made by me"
+       ],
+       "hilfen": [
+        "Arms wide means no.",
+        "Whoever holds the brush did the painting."
+       ]
+      }
+     ],
+     "was": "notizbuch",
+     "text": "“For my mother. Made by me. Do not throw.” You read it three times. Three thousand years ago a child gave its mother something blue.",
+     "wahl": {
+      "frage": "Who should find the shard tomorrow?",
+      "optionen": [
+       {
+        "id": "sg_karim",
+        "text": "Karim, while fetching water",
+        "folge": "You lay it by the well, half in the sand. Tomorrow the whole watch will come running to see it."
+       },
+       {
+        "id": "sg_prof",
+        "text": "The professor, under his cup",
+        "folge": "You put the cup next to it. He will understand, and he will never tell a soul."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "konserven",
+     "was": "blechdose",
+     "name": "A tin with no label",
+     "text": "Chalked on it: “Surprise.” It has been there since day one. Nobody dares."
+    },
+    {
+     "id": "f2",
+     "ort": "hutschachtel",
+     "was": "hutschleife",
+     "name": "A hat ribbon full of sand",
+     "text": "A little from every country the hat has been to. It is well travelled, for a hat."
+    },
+    {
+     "id": "f3",
+     "ort": "schachtisch",
+     "was": "schachfigur",
+     "name": "A knight made of bread",
+     "text": "The real one has vanished. The new one has gone hard and wins all the same."
+    }
+   ],
+   "verstecke": {
+    "packkiste": "Behind the packing case",
+    "schuttwagen": "Behind the rubble cart",
+    "wasserfass": "Behind the water barrel",
+    "gassenbusch": "Behind the bush",
+    "salonsofa": "Behind the sofa",
+    "brunnen": "Behind the well",
+    "vorratssack": "Behind the sacks",
+    "generator": "Behind the generator",
+    "steinbank": "Behind the stone bench"
+   },
+   "ende": {
+    "gut": "Karim reads the three lines aloud, first to you, then to his mother. She says nothing for a long time. Then she asks: “Did she throw it? The mother?” Karim looks at the jug that has lasted three thousand years. “No,” he says.",
+    "gesehen": "“A shadow was at my tea,” says the professor at breakfast. Nobody laughs until Karim reads out the three lines: “For my mother. Made by me. Do not throw.” Then even the professor laughs, and after that he has to clean his glasses."
+   },
+   "id": "siegel_2",
+   "nr": 2
+  },
+  {
+   "titel": "Who found it?",
+   "untertitel": "Make sure the right names get into the paper",
+   "auftrag": [
+    "Tomorrow the jug leaves for Cairo, and at six the telegram goes out to the papers. “Found by a European in a hat”, it says, more or less. Twenty-three people did the digging. One carried the water.",
+    "Karim knows every name by heart, because he brought every one of them water. He has written them down for you. They belong on the label and in the telegram."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "lagertor",
+   "zeit": 330,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_waechter",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      18.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        12.5
+       ]
+      }
+     ],
+     "tempo": 1.15,
+     "wenn": "!sg_karim"
+    },
+    {
+     "id": "w_waechter2",
+     "name": "The night watchman",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      26.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        9.5
+       ],
+       "pause": 8,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        16.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "sg_karim"
+    },
+    {
+     "id": "w_reporterin",
+     "name": "The reporter",
+     "look": {
+      "coat": "#7a4a3a",
+      "skin": "#e8c7a8",
+      "hair": "#8a3a24",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Rostrote Bluse, Reithose, Stiefel",
+      "feature": "Kurzhaarschnitt, Notizblock"
+     },
+     "start": [
+      9.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        4.5,
+        19.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        23.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        19.5
+       ]
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_prof",
+     "name": "The professor",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Heller Leinenanzug, zerknittert",
+      "feature": "Runde Brille, zerzaustes Haar"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 6,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.8
+    }
+   ],
+   "verschlossen": {
+    "funk_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "sg3_funk",
+      "titel": "The radio tent",
+      "auftrag": "A padlock on a tent. It is the principle that counts.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Secured with a padlock. It is a tent, but fine."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schild",
+     "titel": "Rewrite the label on the jug",
+     "name": "The crate for Cairo",
+     "ort": "fundschrank",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "sg3_schild",
+       "titel": "The label",
+       "auftrag": "What should the label say? There is room for two lines.",
+       "text": [
+        "Jug no. 7. Everything here is true. But only two lines matter."
+       ],
+       "optionen": [
+        "Found in the presence of a hat",
+        "Made by a child for its mother",
+        "Found by twenty-three people and Karim",
+        "Was a coaster for one week"
+       ],
+       "loesung": [
+        1,
+        2
+       ],
+       "hilfen": [
+        "Who made it?",
+        "And who found it?"
+       ]
+      }
+     ],
+     "was": "anhaenger",
+     "text": "The professor will read it tomorrow, take off his hat and sign. You know this because under his own label he had already written “or something like that”."
+    },
+    {
+     "id": "entwurf",
+     "titel": "Find the text of the telegram",
+     "name": "The typewriter in the press tent",
+     "ort": "schreibmaschine",
+     "art": "handgriff",
+     "nach": [
+      "schild"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "sg3_telegramm",
+       "titel": "The draft",
+       "auftrag": "The reporter tore it up herself. Why?",
+       "schrift": "maschine",
+       "format": "quer",
+       "teile": 8,
+       "text": "SENSATION IN THE DESERT\nJUG DISCOVERED BY\nA GREAT SCHOLAR\nTHAT IS NOT TRUE\nWHO WAS IT REALLY",
+       "stellen": [
+        {
+         "id": "wahr",
+         "worte": "THAT IS NOT TRUE",
+         "name": "A doubt",
+         "text": "She knows. All she needs is the names."
+        }
+       ],
+       "frage": "What does she really think? Tap it."
+      }
+     ],
+     "was": "telegramm",
+     "text": "You lay Karim’s list beside the typewriter and take a copy with you. She will find it. She looks like someone who finds lists."
+    },
+    {
+     "id": "funk",
+     "titel": "Put the names on the radio",
+     "name": "The radio set",
+     "ort": "funkgeraet",
+     "art": "legen",
+     "nach": [
+      "entwurf"
+     ],
+     "was": "telegramm",
+     "text": "Twenty-four names, the last in a child’s writing. Underneath you write: “Please send all of them. Including the last.”"
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "teestelle",
+     "was": "tasse",
+     "name": "A cup marked “Coaster!”",
+     "text": "The professor labelled it himself. An arrow points downwards."
+    },
+    {
+     "id": "f2",
+     "ort": "packkiste",
+     "was": "stroh",
+     "name": "A cat’s bed in the packing straw",
+     "text": "Still warm. The camp cat evidently wanted to go to Cairo too."
+    },
+    {
+     "id": "f3",
+     "ort": "werkbank",
+     "was": "draht",
+     "name": "A camel made of wire",
+     "text": "With a moving head. On its belly it says: “For the tin.”"
+    }
+   ],
+   "verstecke": {
+    "schuttwagen": "Behind the rubble cart",
+    "wasserfass": "Behind the water barrel",
+    "gassenbusch": "Behind the bush",
+    "salonsofa": "Behind the sofa",
+    "brunnen": "Behind the well",
+    "vorratssack": "Behind the sacks",
+    "generator": "Behind the generator",
+    "steinbank": "Behind the stone bench"
+   },
+   "ende": {
+    "gut": "Three weeks later a newspaper reaches the camp, six days old and well travelled. Twenty-four names, one below the other. Karim reads them out, one by one, and everyone who hears their name stands up.",
+    "gesehen": "The reporter saw you leave the list. She waited until you had gone and then typed all night. Three weeks later Karim reads the newspaper aloud. Everyone who hears their name stands up."
+   },
+   "id": "siegel_3",
+   "nr": 3
+  }
+ ]
+}

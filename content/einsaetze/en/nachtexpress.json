@@ -1,0 +1,1023 @@
+{
+ "haus": {
+  "titel": "Forty left shoes",
+  "text": "A child is given the wrong suitcase. It holds forty shoes, every one of them a left. Three nights on a train stuck in the snow."
+ },
+ "einsaetze": [
+  {
+   "titel": "The wrong suitcase",
+   "untertitel": "Fetch back the head of Mister Director",
+   "auftrag": [
+    "Ida is eight and travelling alone. She has her puppet theatre with her, on Sunday it is to play in Istanbul. But the suitcase under her bed holds no puppet theatre. It holds shoes.",
+    "Her own suitcase must still be in the luggage van. The conductor says: complaints from eight in the morning. At seven the luggage will be moved to another train."
+   ],
+   "start": [
+    2.5,
+    10.5
+   ],
+   "ausgang": "plattform_tuer",
+   "zeit": 270,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_schaffner",
+     "name": "The conductor",
+     "look": {
+      "coat": "#1f2d4a",
+      "skin": "#e0b596",
+      "hair": "#3b3330",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Schaffneruniform mit Silberknöpfen, Schirmmütze",
+      "feature": "Schnurrbart, Umhängetasche"
+     },
+     "start": [
+      24.5,
+      2.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        2.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        26.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        17.5,
+        10.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        26.5,
+        3.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_post",
+     "name": "The mail clerk",
+     "look": {
+      "coat": "#6a5a3a",
+      "skin": "#e8c7a8",
+      "hair": "#b9b2a6",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Ockerfarbene Postjacke, Ärmelschoner",
+      "feature": "Runde Brille, Halbglatze"
+     },
+     "start": [
+      2.5,
+      2.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued"
+    },
+    {
+     "id": "w_kellner",
+     "name": "The waiter",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#c98f68",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kellnerjacke, schwarze Fliege",
+      "feature": "Schmaler Schnurrbart"
+     },
+     "start": [
+      24.5,
+      11.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "liste",
+     "titel": "Find the suitcase in the luggage list",
+     "name": "The luggage list",
+     "ort": "schreibpult_post",
+     "art": "ansehen",
+     "was": "papiere",
+     "text": "“No. 214, brown child’s case, number lock.” Beside it someone has written: “Lock is not stuck, it is the same number.” Tidy people are a gift."
+    },
+    {
+     "id": "koffer",
+     "titel": "Open Ida’s suitcase",
+     "name": "A brown child’s suitcase",
+     "ort": "luggage_10_4",
+     "art": "handgriff",
+     "nach": [
+      "liste"
+     ],
+     "szenen": [
+      {
+       "handgriff": "zahlenschloss",
+       "id": "ne1_koffer",
+       "titel": "Number 214",
+       "auftrag": "Turn the wheels to the luggage number.",
+       "loesung": "214",
+       "grund": "leinen",
+       "grundfarbe": "7A4E2C",
+       "text": [
+        "The list said: the lock has the same number as the case."
+       ],
+       "hilfen": [
+        "The luggage number is in the clerk’s list.",
+        "Two, one, four."
+       ]
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The puppet theatre",
+       "auftrag": "One is missing: Mister Director. Where is he?",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "kopf",
+         "was": "holzkopf",
+         "x": 56,
+         "y": 60,
+         "name": "The head of Mister Director",
+         "text": "He looks offended. He always looks offended.",
+         "gross": 1.4,
+         "dreh": -20
+        },
+        {
+         "id": "fliege",
+         "was": "fliege",
+         "x": 24,
+         "y": 34,
+         "name": "His bow tie",
+         "text": "Red with dots, a little crushed.",
+         "farbe": "B8342E",
+         "gross": 1.2
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 58,
+         "y": 58,
+         "lose": true,
+         "ueber": "kopf",
+         "gross": 1.9,
+         "farbe": "2F5D62"
+        },
+        {
+         "was": "garnrolle",
+         "x": 82,
+         "y": 28
+        },
+        {
+         "was": "pailletten",
+         "x": 40,
+         "y": 82
+        },
+        {
+         "was": "schachtel",
+         "x": 80,
+         "y": 78,
+         "gross": 1.2
+        },
+        {
+         "was": "schere",
+         "x": 22,
+         "y": 72,
+         "dreh": 40
+        },
+        {
+         "was": "hutschleife",
+         "x": 26,
+         "y": 34,
+         "lose": true,
+         "ueber": "fliege",
+         "gross": 1.3
+        }
+       ],
+       "rahmen": "koffer",
+       "grundfarbe": "5B3A4A"
+      }
+     ],
+     "gibt": "kopf",
+     "was": "holzkopf",
+     "text": "You put Mister Director in your coat pocket. His stare sticks out at the top. Now the luggage van has an empty theatre and one director fewer."
+    },
+    {
+     "id": "schild",
+     "titel": "Give Ida’s suitcase the right tag",
+     "name": "The sorting desk",
+     "ort": "sortierpult_gepaeck",
+     "art": "nehmen",
+     "nach": [
+      "koffer"
+     ],
+     "was": "anhaenger",
+     "text": "“Stays on the train, will be collected, please treat kindly.” You tie the tag to the handle. No other tag in the whole van says kindly."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "luggage_20_4",
+     "was": "socken",
+     "name": "A pair of travelling socks",
+     "text": "Embroidered: “Monday”. It is Thursday. This train really is late.",
+     "farbe": "8A3B3B"
+    },
+    {
+     "id": "f2",
+     "ort": "crate_12_4",
+     "was": "stroh",
+     "name": "Straw and a bill",
+     "text": "“One swan, stuffed, bitten once.” One wonders by whom."
+    },
+    {
+     "id": "f3",
+     "ort": "cabinet_20_9",
+     "was": "schachfigur",
+     "name": "A white bishop",
+     "text": "It lies behind the glasses in the saloon. Somewhere on this train they have been playing with a salt cellar for weeks.",
+     "farbe": "EDE6D6"
+    }
+   ],
+   "verstecke": {
+    "table_23_9": "Under the tablecloth",
+    "sofa_salon": "Behind the sofa"
+   },
+   "ende": {
+    "gut": "Ida puts Mister Director on an empty lemonade bottle and stands him by the window. “He never says thank you,” she explains. Then she points at the wrong suitcase. “But who is missing all those shoes?”",
+    "gesehen": "In the morning the conductor asks everyone who walks through his train at night. “A director,” says Ida truthfully. Then she points at the wrong suitcase. “But who is missing all those shoes?”"
+   },
+   "id": "nachtexpress_1",
+   "nr": 1
+  },
+  {
+   "titel": "All of them left",
+   "untertitel": "Find out who owns forty left shoes",
+   "auftrag": [
+    "Forty shoes, each wrapped in tissue paper, not a right one among them. Ida has lined them up by size. They reach from the window to the door and halfway back.",
+    "Whoever loses something like that does not report it. They are embarrassed. Look for someone who wrote a message and then did not send it after all."
+   ],
+   "start": [
+    2.5,
+    10.5
+   ],
+   "ausgang": "plattform_tuer",
+   "zeit": 330,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_schaffner",
+     "name": "The conductor",
+     "look": {
+      "coat": "#1f2d4a",
+      "skin": "#e0b596",
+      "hair": "#3b3330",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Schaffneruniform mit Silberknöpfen, Schirmmütze",
+      "feature": "Schnurrbart, Umhängetasche"
+     },
+     "start": [
+      16.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        20.5,
+        2.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_kellner",
+     "name": "The waiter",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#c98f68",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kellnerjacke, schwarze Fliege",
+      "feature": "Schmaler Schnurrbart"
+     },
+     "start": [
+      23.5,
+      10.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord"
+    },
+    {
+     "id": "w_post",
+     "name": "The mail clerk",
+     "look": {
+      "coat": "#6a5a3a",
+      "skin": "#e8c7a8",
+      "hair": "#b9b2a6",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Ockerfarbene Postjacke, Ärmelschoner",
+      "feature": "Runde Brille, Halbglatze"
+     },
+     "start": [
+      6.5,
+      2.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        4.5,
+        3.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        2.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "papierkorb",
+     "titel": "Search the typewriter table",
+     "name": "The table with the travelling typewriter",
+     "ort": "schreibmaschinentisch",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "ne2_telegramm",
+       "titel": "A torn telegram",
+       "auftrag": "Someone thought better of it. Put it together.",
+       "schrift": "telegramm",
+       "format": "quer",
+       "teile": 8,
+       "text": "TO ALBERT PILZ ISTANBUL\nALL LEFT ONES GONE STOP\nASKED CONDUCTOR NO\nTOO EMBARRASSING STOP\nDO NOT BE ANGRY STOP\nYOUR BROTHER OTTO",
+       "stellen": [
+        {
+         "id": "otto",
+         "worte": "YOUR BROTHER OTTO",
+         "name": "The sender",
+         "text": "Otto Pilz, then. And his brother Albert presumably has the right ones."
+        }
+       ],
+       "frage": "Who wrote this? Tap the spot."
+      }
+     ],
+     "was": "telegramm",
+     "text": "Two brothers, one shoe shop, two trains. Anyone who steals only left shoes gains nothing. It is the cleverest idea in the world until you lose the case."
+    },
+    {
+     "id": "bett",
+     "titel": "Find out which berth Otto Pilz sleeps in",
+     "name": "The berth plan",
+     "ort": "klapptisch_brandli",
+     "art": "handgriff",
+     "nach": [
+      "papierkorb"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "ne2_bett",
+       "titel": "Which berth?",
+       "auftrag": "Stamp the right berth.",
+       "text": [
+        "Pilz does not sleep above the water pipe, it drips on shoes.",
+        "He asked for a berth beside a wardrobe.",
+        "He complained about the snoring from berth two, right next to him."
+       ],
+       "optionen": [
+        "Berth one, above the water pipe",
+        "Berth three, between berth two and the wardrobe",
+        "Berth four, by the window",
+        "Berth six, beside the wardrobe"
+       ],
+       "loesung": [
+        1
+       ],
+       "hilfen": [
+        "Two berths stand beside a wardrobe.",
+        "Only one of them is also next to berth two."
+       ]
+      }
+     ],
+     "was": "plan",
+     "text": "Berth three. Pencilled beside the number: “This gentleman polishes shoes at night. Only left ones. Do not wake.”"
+    },
+    {
+     "id": "zettel",
+     "titel": "Leave Otto a message in the wardrobe",
+     "name": "The case by the wardrobe",
+     "ort": "luggage_20_4",
+     "art": "legen",
+     "nach": [
+      "bett"
+     ],
+     "was": "zettel",
+     "text": "“Forty left shoes safe and well in compartment 8. They are lined up by size.” You add a scrap of tissue paper so he will believe it.",
+     "wahl": {
+      "frage": "And the telegram to his brother?",
+      "optionen": [
+       {
+        "id": "ne_telegramm",
+        "text": "Rewrite it: “Everything fine”",
+        "folge": "“LEFT ONES WELL STOP LOOKING FORWARD STOP OTTO.” It is only a tiny lie. By tomorrow morning it will even be true."
+       },
+       {
+        "id": "ne_ehrlich",
+        "text": "That is for Otto to decide",
+        "folge": "You lay the scraps neatly beside it. Some sentences a person has to send themselves."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "counter_28_10",
+     "was": "loeffel",
+     "name": "A spoon from another train",
+     "text": "Engraved: “Property of the competition”. The galley is evidently proud of it.",
+     "farbe": "C4C8CC"
+    },
+    {
+     "id": "f2",
+     "ort": "luggage_25_4",
+     "was": "theaterdolch",
+     "name": "A cardboard dagger",
+     "text": "A note attached: “For the part of the murderer. Please do not show to customs.”"
+    },
+    {
+     "id": "f3",
+     "ort": "cabinet_20_9",
+     "was": "foto",
+     "name": "A photo of two boys",
+     "text": "Each proudly lifts a foot. One the left, the other the right. They are sharing a single pair of new shoes."
+    }
+   ],
+   "verstecke": {
+    "table_23_9": "Under the tablecloth",
+    "sofa_salon": "Behind the sofa"
+   },
+   "ende": {
+    "gut": "At six a small man stands outside compartment 8 in his socks. He sees the row from the window to the door and halfway back. Then he sits down on the floor and counts to forty with his finger. “All here,” he says. “All left.”",
+    "gesehen": "The conductor puts up a sign: “Please sleep at night.” All the same, at six a small man stands outside compartment 8 in his socks, counts to forty with his finger and says: “All here. All left.”"
+   },
+   "id": "nachtexpress_2",
+   "nr": 2
+  },
+  {
+   "titel": "The other half",
+   "untertitel": "Free forty right shoes from the customs cabinet",
+   "auftrag": [
+    "The snow plough brought the mail, and with the mail came a customs officer. She opened Albert’s case: forty shoes, all right. “Those are not goods,” she said, “that is a suspicion.” Now the case lies sealed in the mail van.",
+    "If the pairs stand together at daybreak, they are goods again. The key to the customs cabinet hangs where customs officers eat."
+   ],
+   "start": [
+    2.5,
+    10.5
+   ],
+   "ausgang": "plattform_tuer",
+   "zeit": 420,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_schaffner",
+     "name": "The conductor",
+     "look": {
+      "coat": "#1f2d4a",
+      "skin": "#e0b596",
+      "hair": "#3b3330",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Schaffneruniform mit Silberknöpfen, Schirmmütze",
+      "feature": "Schnurrbart, Umhängetasche"
+     },
+     "start": [
+      18.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        2.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_zoll",
+     "name": "The customs officer",
+     "look": {
+      "coat": "#39463a",
+      "skin": "#d7a582",
+      "hair": "#22201e",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Graugrüne Zolluniform mit hohem Kragen, Schirmmütze",
+      "feature": "Strenger Zopf"
+     },
+     "start": [
+      12.5,
+      2.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        10.5,
+        2.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        3.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        16.5,
+        2.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.05,
+     "wenn": "!ne_telegramm"
+    },
+    {
+     "id": "w_zoll2",
+     "name": "The customs officer",
+     "look": {
+      "coat": "#39463a",
+      "skin": "#d7a582",
+      "hair": "#22201e",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Graugrüne Zolluniform mit hohem Kragen, Schirmmütze",
+      "feature": "Strenger Zopf"
+     },
+     "start": [
+      16.5,
+      3.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        3.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        16.5,
+        2.5
+       ],
+       "pause": 7,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.85,
+     "wenn": "ne_telegramm"
+    },
+    {
+     "id": "w_kellner",
+     "name": "The waiter",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#c98f68",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kellnerjacke, schwarze Fliege",
+      "feature": "Schmaler Schnurrbart"
+     },
+     "start": [
+      24.5,
+      10.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "postwagen_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "ne3_post",
+      "titel": "The mail van",
+      "auftrag": "An iron door. The cold makes the pins stubborn.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Locked. The draught through the gap smells of sealing wax."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Find the customs officer’s key",
+     "name": "The galley sideboard",
+     "ort": "counter_28_10",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The customs officer’s tray",
+       "auftrag": "She ate here. What did she leave behind?",
+       "grund": "leinen",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 60,
+         "y": 56,
+         "name": "The customs key",
+         "text": "Under the plate. The last place anyone looks who ought to be washing up.",
+         "gross": 1.4,
+         "dreh": -35,
+         "farbe": "B8963E"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "teller",
+         "x": 60,
+         "y": 56,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.6
+        },
+        {
+         "was": "brot",
+         "x": 28,
+         "y": 40
+        },
+        {
+         "was": "tasse",
+         "x": 82,
+         "y": 30
+        },
+        {
+         "was": "kruemel",
+         "x": 40,
+         "y": 70
+        },
+        {
+         "was": "kruemel",
+         "x": 48,
+         "y": 80
+        },
+        {
+         "was": "loeffel",
+         "x": 22,
+         "y": 70,
+         "dreh": 60
+        },
+        {
+         "was": "zeitung",
+         "x": 78,
+         "y": 82,
+         "dreh": 10,
+         "text": "One article is marked: “Smugglers in the shoe”."
+        }
+       ],
+       "grundfarbe": "E9E2D2"
+      }
+     ],
+     "gibt": "zollschluessel",
+     "gibtName": "Customs key",
+     "was": "schluessel",
+     "farbe": "B8963E",
+     "text": "A little tag hangs from the key: “Official.” That is all it says. It still sounds like a threat."
+    },
+    {
+     "id": "schrank",
+     "titel": "Open the customs cabinet in the mail van",
+     "name": "The customs cabinet",
+     "ort": "cabinet_2_1",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Albert’s suitcase",
+       "auftrag": "The seal must stay whole. Where does the case open?",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "naht",
+         "was": "schraube",
+         "x": 74,
+         "y": 62,
+         "name": "A loose screw at the hinge",
+         "text": "A case has two sides. The customs officer sealed only one.",
+         "sicht": "lupe",
+         "gross": 1.1
+        },
+        {
+         "id": "zweite",
+         "was": "schraube",
+         "x": 26,
+         "y": 64,
+         "name": "Another one",
+         "text": "And it folds open the other way.",
+         "sicht": "lupe",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "siegel",
+         "x": 50,
+         "y": 26,
+         "gross": 1.5,
+         "text": "Intact. That is how it should stay."
+        },
+        {
+         "was": "anhaenger",
+         "x": 82,
+         "y": 26,
+         "dreh": 20
+        },
+        {
+         "was": "seil",
+         "x": 48,
+         "y": 48,
+         "gross": 1.6
+        },
+        {
+         "was": "zettel",
+         "x": 18,
+         "y": 24,
+         "dreh": -12,
+         "text": "“Suspected of being right.”"
+        }
+       ],
+       "grundfarbe": "6B4A2E"
+      }
+     ],
+     "gibt": "rechte",
+     "was": "seidenpapier",
+     "text": "Forty right shoes, each wrapped in tissue paper. You fill the case with empty tissue paper, close it and tighten the screws. The seal has noticed nothing."
+    },
+    {
+     "id": "paare",
+     "titel": "Bring the pairs together in the saloon car",
+     "name": "The table in the saloon",
+     "ort": "stammplatz_tisch",
+     "art": "handgriff",
+     "nach": [
+      "schrank"
+     ],
+     "szenen": [
+      {
+       "handgriff": "faeden",
+       "id": "ne3_paare",
+       "titel": "Left and right",
+       "auftrag": "Connect each left shoe with its right one.",
+       "text": [
+        "Albert put a note with every shoe. So did Otto. Unfortunately they did not agree on the wording."
+       ],
+       "links": [
+        "The silver one that shines in the dark",
+        "The one with snow on its sole",
+        "The one that squeaks when it walks",
+        "The one for the circus, size 52",
+        "The one for the bride"
+       ],
+       "rechts": [
+        "Dancing shoe, like moonlight",
+        "Mountain boot with nails",
+        "New patent shoe, still stiff",
+        "Clown’s shoe, yellow",
+        "White satin with a bow"
+       ],
+       "hinweise": [
+        "The mountain boots were out last.",
+        "New leather is loud."
+       ],
+       "hilfen": [
+        "Moonlight is silver.",
+        "Nobody takes size 52 except in a circus."
+       ]
+      }
+     ],
+     "was": "schachtel",
+     "text": "Twenty pairs on the carpet, twenty under the armchairs. The saloon car looks as if a very polite party had vanished into thin air."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "crate_3_4",
+     "was": "glocke",
+     "name": "A train bell in wood wool",
+     "text": "Addressed to the conductor in person: “For your anniversary. Please do not try it at night.”",
+     "farbe": "C79A3F"
+    },
+    {
+     "id": "f2",
+     "ort": "crate_16_4",
+     "was": "stempel",
+     "name": "A stamp with a shoe on it",
+     "text": "“Pilz and Pilz, Istanbul and Vienna. We walk apart so that you can walk together.”"
+    },
+    {
+     "id": "f3",
+     "ort": "counter_18_9",
+     "was": "pelz",
+     "name": "A forgotten fur",
+     "text": "In its pocket are children’s gloves, so small they fit on two fingers. Someone has been carrying them around for years."
+    }
+   ],
+   "verstecke": {
+    "table_23_9": "Under the tablecloth",
+    "sofa_salon": "Behind the sofa",
+    "barrel_15_4": "Behind the barrel"
+   },
+   "ende": {
+    "gut": "In the morning the customs officer stands in the saloon car for a long time. “Forty pairs,” she says at last. “Those are goods.” She stamps. Ida gets a red pair, three sizes too big. “To grow into,” says Otto. Mister Director gets one too. He does not say thank you.",
+    "gesehen": "“Someone has been at my cabinet,” says the customs officer. “The seal is whole, so nobody has been at my cabinet.” She stamps the pairs and does not look at you while she does it. Ida gets a red pair, three sizes too big, to grow into."
+   },
+   "id": "nachtexpress_3",
+   "nr": 3
+  }
+ ]
+}

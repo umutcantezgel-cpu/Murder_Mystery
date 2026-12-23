@@ -1507,7 +1507,9 @@
    "art": "handgriff",
    "titel": "Der Rand",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Oben, unten und einmal genau im Schnitt. Nimm die Lupe."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Der Rand",
@@ -1576,7 +1578,10 @@
    "art": "handgriff",
    "titel": "Was der Brief zurückließ",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Schalte auf die Lampe um und fahre langsam über das leere Blatt.",
+    "Oben, unten rechts und ganz unten links sind Rillen."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Was der Brief zurückließ",
@@ -1648,8 +1653,13 @@
    "text": [
     "Lord Edmund hat denselben Brief zweimal geschrieben. Was geschah wann?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Erst schreiben, dann schneiden, dann suchen. Danach kommt Pell, und zwar zweimal.",
+    "Schreiben, fünf Uhr, Dinner, halb zehn, zehn, Donner, zwei Minuten später."
+   ],
+   "geloest": [
+    "Der erste Brief wurde zerschnitten. Der zweite war ganz. Und der zweite ist fort."
+   ],
    "teile": [
     "Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.",
     "Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.",
@@ -1667,8 +1677,13 @@
    "text": [
     "Vier Papiere, vier Werkzeuge. Was hat was zerschnitten?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Schuppen kommen vom Fisch. Fetzen kommen vor dem Zahltag.",
+    "Du hast vorhin selbst mit einer Schere geschnitten, die hüpft."
+   ],
+   "geloest": [
+    "Du schiebst deinen Probeschnitt neben den Streifen. Hopser neben Hopser. Sie passen wie zwei Zähne eines Reißverschlusses, den noch keiner erfunden hat."
+   ],
    "links": [
     "Der Streifen: gerade wie ein Lineal, mit einem winzigen Hopser",
     "Das Käsepapier: krumm, mit Schuppen daran",
@@ -1689,8 +1704,12 @@
    "text": [
     "Was soll Pell bei sich haben? Wähle drei."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Etwas für die Hände, etwas für die Tasche und etwas zum Geburtstag, auch wenn keiner ist."
+   ],
+   "geloest": [
+    "Putztuch, Zinnsoldat, Apfel. Mehr passt nicht hinein. Mehr muss auch nicht hinein."
+   ],
    "loesung": [
     1,
     3,
@@ -1712,8 +1731,13 @@
    "text": [
     "Tilly antwortet genau auf das, was du fragst. Was fragst du?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Dass er geschnitten hat, weißt du schon. Was weißt du noch nicht?",
+    "Eine gute Frage hat nur eine einzige Antwort. Frag nach dem Papier."
+   ],
+   "geloest": [
+    "Drei Wörter hätten gereicht, am Mittwoch, vor dem Dinner. Aber niemand wusste, dass man fragen muss."
+   ],
    "loesung": [
     2
    ],
@@ -1732,8 +1756,13 @@
    "text": [
     "Vier Rechnungen. Was sagen Pells Papiere dazu?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer nass ist, hat keinen Zaun getroffen.",
+    "Tropfen kommen durchs Dach. Dohlen wohnen im Schornstein."
+   ],
+   "geloest": [
+    "Vier Rechnungen, vier Luftschlösser. Immerhin mit Zaun."
+   ],
    "links": [
     "Ein Zaun um den Teich",
     "Ein neues Dach für Silas",
@@ -1754,8 +1783,13 @@
    "text": [
     "Mr Crane steht in der Halle und hört zu. Was sagst du, damit er sofort in den Keller geht? Lügen darfst du nicht."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei der Sätze sind gelogen. Einer ist wahr, aber dann wäre er gewarnt.",
+    "Er muss glauben, dass ihm jemand zuvorkommt, der von nichts weiß."
+   ],
+   "geloest": [
+    "Jedes Wort stimmt. Genau so macht er es auch."
+   ],
    "loesung": [
     3
    ],
@@ -1772,7 +1806,9 @@
    "text": [
     "Bleib hinter ihm. Wenn seine Knie knacken, bleibt er stehen und sieht sich um."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "In der Küche und im Speisesaal dreht er sich um. Bleib so lange hinter etwas Großem."
+   ],
    "geloest": [],
    "gang": {
     "art": "folgen",
