@@ -40,7 +40,7 @@ class ErsthinweisBereich extends InheritedWidget {
   bool updateShouldNotify(ErsthinweisBereich alt) => false;
 }
 
-/// Ein Notizzettel, der genau dort liegt, wo etwas zum ersten Mal vorkommt. Er hält nichts auf:
+/// Ein Hinweis, der genau dort steht, wo etwas zum ersten Mal vorkommt. Er hält nichts auf:
 /// „Verstanden“ räumt ihn weg, und mit dem Abschnitt verschwindet er von selbst. Danach kommt er
 /// nicht wieder, bis jemand die Hinweise für einen neuen Abend einschaltet.
 class ErstHinweis extends StatefulWidget {
@@ -85,59 +85,72 @@ class _ErstHinweisState extends State<ErstHinweis> {
   }
 
   static (String, String) _text(L l, Ersthinweis h, String solo) => switch (h) {
-        Ersthinweis.zuhoeren => (l.tipp_zuhoeren_titel, l.tipp_zuhoeren),
-        Ersthinweis.fragen => (l.tipp_fragen_titel, l.tipp_fragen),
-        Ersthinweis.gespraech => (l.tipp_gespraech_titel, l.tipp_gespraech),
-        Ersthinweis.karte => (l.tipp_karte_titel, l.tipp_karte(solo)),
-        Ersthinweis.wuerfel => (l.tipp_wuerfel_titel, l.tipp_wuerfel(solo)),
-        Ersthinweis.wahl => (l.tipp_wahl_titel, l.tipp_wahl(solo)),
-        Ersthinweis.resuemee => (l.tipp_resuemee_titel, l.tipp_resuemee(solo)),
-        Ersthinweis.anklage => (l.tipp_anklage_titel, l.tipp_anklage(solo)),
-        Ersthinweis.gastRolle => (l.tipp_gast_rolle_titel, l.tipp_gast_rolle),
-        Ersthinweis.gastVorlesen => (l.tipp_gast_vorlesen_titel, l.tipp_gast_vorlesen),
-        Ersthinweis.gastGespraech => (l.tipp_gast_gespraech_titel, l.tipp_gast_gespraech),
-        Ersthinweis.gastFragen => (l.tipp_gast_fragen_titel, l.tipp_gast_fragen),
-        Ersthinweis.gastErmittlung => (l.tipp_gast_ermittlung_titel, l.tipp_gast_ermittlung),
-        Ersthinweis.gastKarte => (l.tipp_gast_karte_titel, l.tipp_gast_karte),
-        Ersthinweis.gastWahl => (l.tipp_gast_wahl_titel, l.tipp_gast_wahl),
-        Ersthinweis.gastAnklage => (l.tipp_gast_anklage_titel, l.tipp_gast_anklage),
-      };
+    Ersthinweis.zuhoeren => (l.tipp_zuhoeren_titel, l.tipp_zuhoeren),
+    Ersthinweis.fragen => (l.tipp_fragen_titel, l.tipp_fragen),
+    Ersthinweis.gespraech => (l.tipp_gespraech_titel, l.tipp_gespraech),
+    Ersthinweis.karte => (l.tipp_karte_titel, l.tipp_karte(solo)),
+    Ersthinweis.wuerfel => (l.tipp_wuerfel_titel, l.tipp_wuerfel(solo)),
+    Ersthinweis.wahl => (l.tipp_wahl_titel, l.tipp_wahl(solo)),
+    Ersthinweis.resuemee => (l.tipp_resuemee_titel, l.tipp_resuemee(solo)),
+    Ersthinweis.anklage => (l.tipp_anklage_titel, l.tipp_anklage(solo)),
+    Ersthinweis.gastRolle => (l.tipp_gast_rolle_titel, l.tipp_gast_rolle),
+    Ersthinweis.gastVorlesen => (l.tipp_gast_vorlesen_titel, l.tipp_gast_vorlesen),
+    Ersthinweis.gastGespraech => (l.tipp_gast_gespraech_titel, l.tipp_gast_gespraech),
+    Ersthinweis.gastFragen => (l.tipp_gast_fragen_titel, l.tipp_gast_fragen),
+    Ersthinweis.gastErmittlung => (l.tipp_gast_ermittlung_titel, l.tipp_gast_ermittlung),
+    Ersthinweis.gastKarte => (l.tipp_gast_karte_titel, l.tipp_gast_karte),
+    Ersthinweis.gastWahl => (l.tipp_gast_wahl_titel, l.tipp_gast_wahl),
+    Ersthinweis.gastAnklage => (l.tipp_gast_anklage_titel, l.tipp_gast_anklage),
+  };
 
   @override
   Widget build(BuildContext context) {
     if (!_da) return const SizedBox.shrink();
     final l = Localizations.of<L>(context, L) ?? oberflaeche;
     final (titel, text) = _text(l, widget.hinweis, widget.solo ? 'ja' : 'nein');
+    final f = MFarben.von(context);
+    final s = MSchrift.von(context);
     return Padding(
       padding: widget.rand,
-      child: MBlatt(
+      child: DecoratedBox(
         key: ValueKey('ersthinweis-${widget.hinweis.name}'),
-        art: PapierArt.notiz,
-        linien: false,
-        klebestreifen: true,
-        neigung: -0.004,
-        samen: 200 + widget.hinweis.index,
-        padding: const EdgeInsets.fromLTRB(18, 18, 14, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            MGanzeWorte(titel, stil: MPapierSchrift.hand.copyWith(fontSize: 23, height: 1.15)),
-            const SizedBox(height: MMass.s4),
-            Text(text, style: MPapierSchrift.text.copyWith(fontSize: 15, height: 1.4)),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: _verstanden,
-                style: TextButton.styleFrom(
-                  foregroundColor: MRoh.stempelRot,
-                  minimumSize: const Size(MMass.tippflaeche, MMass.tippflaeche),
-                  textStyle: MPapierSchrift.maschine.copyWith(fontSize: 15),
-                ),
-                child: Text(l.tipp_verstanden),
+        decoration: BoxDecoration(
+          color: Color.lerp(f.flaeche, f.akzent, 0.1)!.withValues(alpha: 0.94),
+          border: Border(left: BorderSide(color: f.akzent, width: 5)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 8, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.lightbulb_rounded, size: 24, color: f.akzent),
+                  const SizedBox(width: MMass.s8),
+                  Expanded(child: MGanzeWorte(titel, stil: s.ueberschrift.copyWith(fontSize: 21, height: 1.12))),
+                ],
               ),
-            ),
-          ],
+              const SizedBox(height: MMass.s4),
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Text(text, style: s.text.copyWith(fontSize: 16, height: 1.38)),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: _verstanden,
+                  style: TextButton.styleFrom(
+                    foregroundColor: f.akzentHell,
+                    minimumSize: const Size(MMass.tippflaeche, MMass.tippflaeche),
+                    textStyle: MRohSchrift.knopf.copyWith(fontSize: 17),
+                  ),
+                  child: Text(l.tipp_verstanden),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
