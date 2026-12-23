@@ -657,7 +657,7 @@ class _AkteWahl extends StatelessWidget {
               Positioned(
                 top: 0,
                 right: MMass.s16,
-                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, groesse: 14, winkel: -0.08, aufschlagen: true)),
+                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 14, winkel: -0.08, aufschlagen: true)),
               ),
           ],
         ),
@@ -769,7 +769,7 @@ class _WeiseKarte extends StatelessWidget {
               Positioned(
                 top: -10,
                 right: 10,
-                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, groesse: 14, winkel: -0.09, aufschlagen: true)),
+                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 14, winkel: -0.09, aufschlagen: true)),
               ),
           ],
         ),

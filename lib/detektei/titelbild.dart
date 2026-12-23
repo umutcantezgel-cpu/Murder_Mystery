@@ -215,20 +215,7 @@ class _Wand extends StatelessWidget {
                       Positioned(
                         right: -6,
                         bottom: breite * 0.2,
-                        child: Transform.rotate(
-                          angle: -0.12,
-                          // Ein Etikett: Auf dem dunklen Foto wäre der Stempel nicht zu lesen.
-                          child: DecoratedBox(
-                            decoration: const BoxDecoration(
-                              color: MRoh.papier,
-                              boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 4, offset: Offset(1, 3))],
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(5),
-                              child: AkteStempel(stand: staende[a.id], groesse: breite * 0.075, winkel: 0),
-                            ),
-                          ),
-                        ),
+                        child: AkteStempel(stand: staende[a.id], groesse: breite * 0.075, winkel: -0.12, etikett: true),
                       ),
                   ],
                 ),

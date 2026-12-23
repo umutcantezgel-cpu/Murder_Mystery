@@ -173,7 +173,7 @@ class _Deckblatt extends StatelessWidget {
     final stil = AkteStil.fuer(akte.id);
     final nr = akteNummer(index);
     final stand = context.watch<MetaStore>().akten[akte.id];
-    final stempel = AkteStempel(stand: stand, aufschlagen: true);
+    final stempel = AkteStempel(stand: stand, etikett: true, aufschlagen: true);
     final zeichen = Text('$nr/${akteSigel(akte)}', style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise, letterSpacing: 1.2));
     final kopf = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
