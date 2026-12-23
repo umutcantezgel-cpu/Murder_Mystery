@@ -5986,4 +5986,15 @@ class LEn extends L {
 
   @override
   String get titel_womit => 'How?';
+
+  @override
+  String detektei_akte_stand(int abende, int punkte) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: 'best $punkte out of 9',
+      one: '$punkte out of 9',
+    );
+    return '$_temp0';
+  }
 }

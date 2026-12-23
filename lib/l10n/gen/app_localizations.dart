@@ -10230,6 +10230,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Womit?'**
   String get titel_womit;
+
+  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
+  String detektei_akte_stand(int abende, int punkte);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

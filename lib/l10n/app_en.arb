@@ -1688,5 +1688,6 @@
   "titel_taste": "Press any key",
   "titel_wer": "Who?",
   "titel_warum": "Why?",
-  "titel_womit": "How?"
+  "titel_womit": "How?",
+  "detektei_akte_stand": "{abende, plural, one{{punkte} out of 9} other{best {punkte} out of 9}}"
 }

@@ -180,14 +180,7 @@ class _Deckblatt extends StatelessWidget {
     final stil = AkteStil.fuer(akte.id);
     final nr = akteNummer(index);
     final stand = context.watch<MetaStore>().akten[akte.id];
-    final geloest = akteGeloest(stand);
-    final stempel = MStempel(
-      text: geloest ? l.verdict_stamp_solid : l.verdict_stamp_unsolved,
-      farbe: geloest ? const Color(0xFF2F6B37) : MRoh.stempelRot,
-      groesse: 20,
-      winkel: -0.16,
-      aufschlagen: true,
-    );
+    final stempel = AkteStempel(stand: stand, aufschlagen: true);
     final zeichen = Text('$nr/${akteSigel(akte)}', style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise, letterSpacing: 1.2));
     final kopf = Column(
       crossAxisAlignment: CrossAxisAlignment.start,

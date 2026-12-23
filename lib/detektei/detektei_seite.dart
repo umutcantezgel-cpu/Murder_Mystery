@@ -172,6 +172,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
               AkteKarte(
                 akte: akten[i],
                 nummer: i,
+                stand: meta.akten[akten[i].id],
                 onTap: () => context.go(Routes.akteVon(akten[i].id)),
                 // Der Weg zur Druckmappe bei ihrer Mappe, ohne den Umweg über die Akte.
                 // Nur beim Kammerspiel; die übrigen Akten haben den Knopf auf ihrer eigenen Seite.
