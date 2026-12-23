@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../ermittlung/laden.dart';
 import '../klang/geschichte.dart';
 import '../klang/nachtradio.dart';
 import '../l10n/lookup.dart';
@@ -18,12 +19,15 @@ import 'schattenriss.dart';
 
 /// Eine Folge des „Nachtradios“: Marcy Ellison erzählt, was bisher geschah, und lässt eine Sache weg.
 class Radiofolge {
-  const Radiofolge({required this.nr, required this.nach, required this.titel, required this.untertitel, required this.zeilen, this.frage});
+  const Radiofolge({required this.nr, required this.nach, required this.ab, required this.titel, required this.untertitel, required this.zeilen, this.frage});
 
   final int nr;
 
-  /// Der Teil der Geschichte, nach dem die Folge läuft.
+  /// Der Teil der Geschichte, zu dem die Folge gehört.
   final String nach;
+
+  /// Das letzte Kapitel der Akte. Danach läuft die Folge, noch vor dem Archivkapitel, das von ihr spricht.
+  final String ab;
   final String titel;
   final String untertitel;
   final List<String> zeilen;
@@ -41,6 +45,7 @@ class Radiofolge {
         Radiofolge(
           nr: f['nr'] as int,
           nach: f['nach'] as String,
+          ab: f['ab'] as String,
           titel: f['titel'] as String,
           untertitel: f['untertitel'] as String,
           zeilen: (f['zeilen'] as List).cast<String>(),
@@ -64,6 +69,9 @@ class NachtradioSeite extends StatefulWidget {
 class _NachtradioSeiteState extends State<NachtradioSeite> {
   Radiofolge? _folge;
   Nachtradio? _sendung;
+
+  /// Das Kapitel nach der Akte.
+  String? _danach;
   bool _fertigGeladen = false;
   final _aktuell = GlobalKey();
   int _zuletzt = -1;
@@ -79,11 +87,13 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
   Future<void> _laden() async {
     final folge = (await Radiofolge.laden()).where((f) => f.nr == widget.nr).firstOrNull;
     final sendung = folge == null ? null : await Nachtradio.laden(folge.nr, zeilen: folge.zeilen);
+    final danach = folge == null ? null : (await Ermittlungen.verzeichnis()).danach(folge.ab);
     if (!mounted) return sendung?.dispose();
     sendung?.addListener(_weiter);
     setState(() {
       _folge = folge;
       _sendung = sendung;
+      _danach = danach;
       _fertigGeladen = true;
     });
   }
@@ -145,7 +155,7 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
   Widget _seite(L l, MetaStore meta, Radiofolge f, Nachtradio s) {
     final gehoert = meta.geschichteGetan(f.gehoert);
     final bis = gehoert ? f.zeilen.length : s.zeile + 1;
-    final frage = f.frage;
+    final frage = f.frage, danach = _danach;
     return MRahmen(
       aktionen: [
         MKnopf(
@@ -153,6 +163,8 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
           icon: s.laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded,
           onPressed: s.laeuft ? s.anhalten : s.abspielen,
         ),
+        if (gehoert && danach != null && meta.ermittlungFertig(f.ab) != null && meta.ermittlungFertig(danach) == null)
+          MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: () => context.go(Routes.ermittlungVon(danach))),
         if (!gehoert) MKnopf(text: l.geschichte_lieber_lesen, art: MKnopfArt.zweit, icon: Icons.notes_rounded, onPressed: _lesen),
         _zurueck(l),
       ],

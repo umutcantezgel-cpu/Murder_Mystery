@@ -5,6 +5,7 @@
    "id": "folge_1",
    "nr": 1,
    "nach": "schlosskeller",
+   "ab": "schlosskeller_09",
    "titel": "Zwei Minuten im Dunkeln",
    "untertitel": "Ein Schloss, eine Schatulle und ein Mann, der immer abschließt",
    "zeilen": [
@@ -86,6 +87,7 @@
    "id": "folge_2",
    "nr": 2,
    "nach": "gewoelbe",
+   "ab": "gewoelbe_09",
    "titel": "Ein Gespenst bringt etwas zurück",
    "untertitel": "Eine Burg im Eisnebel, ein Taler und sehr viele Dosen",
    "zeilen": [
@@ -161,6 +163,7 @@
    "id": "folge_3",
    "nr": 3,
    "nach": "ravensmoor",
+   "ab": "ravensmoor_09",
    "titel": "Zwölf Gabeln für jeden",
    "untertitel": "Ein Haus am Moor, ein Gewitter und ein sehr gerader Rücken",
    "zeilen": [
@@ -230,6 +233,7 @@
    "id": "folge_4",
    "nr": 4,
    "nach": "siegel",
+   "ab": "siegel_09",
    "titel": "Eine Woche in der Wüste",
    "untertitel": "Ein rotes Siegel, ein Fluch und ein verschwundener Kochlöffel",
    "zeilen": [
@@ -307,6 +311,7 @@
    "id": "folge_5",
    "nr": 5,
    "nach": "nachtexpress",
+   "ab": "nachtexpress_09",
    "titel": "Klavier im Schnee",
    "untertitel": "Ein Zug, der nicht weiterfährt, und eine Frau, die weiterspielt",
    "zeilen": [
@@ -372,6 +377,7 @@
    "id": "folge_6",
    "nr": 6,
    "nach": "sendeschluss",
+   "ab": "sendeschluss_09",
    "titel": "Bitte warten",
    "untertitel": "Ein Fernsehabend, ein Schrei und ein Blatt Papier",
    "zeilen": [
@@ -443,6 +449,7 @@
    "id": "folge_7",
    "nr": 7,
    "nach": "blue_palm",
+   "ab": "blue_palm_09",
    "titel": "Mein altes Band",
    "untertitel": "Ein Motel, ein Hurrikan und eine junge Reporterin",
    "zeilen": [
@@ -514,6 +521,7 @@
    "id": "folge_8",
    "nr": 8,
    "nach": "abendfrieden",
+   "ab": "abendfrieden_09",
    "titel": "Zehn Minuten Ruhe",
    "untertitel": "Eine Gartenordnung, neun Kuchen und jemand, der zuhört",
    "zeilen": [

@@ -12,6 +12,7 @@ import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
+import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
 import '../handgriffe/handgriff_szene.dart';
@@ -102,6 +103,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   String? _spricht;
   bool _fertig = false;
 
+  /// Die Folge des Nachtradios, die nach diesem Kapitel läuft.
+  Radiofolge? _radio;
+
   /// Belauschen oder Folgen, solange es läuft.
   Schleichen? _gang;
   Timer? _gangEnde;
@@ -117,6 +121,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     Stimmlager.instanz
       ..vorbereiten(_k.id, danach: widget.geladen.danach)
       ..addListener(_holeStimme);
+    unawaited(Radiofolge.laden().then((alle) => _radio = alle.where((f) => f.ab == _k.id).firstOrNull));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _holeStimme();
       if (!mounted) return;
@@ -240,7 +245,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       _fertig = true;
       _meta.schliesseErmittlung(_k.id, sterne: _stand.sterne, minuten: (_stand.sekunden / 60).round(), merker: _stand.neueMerker, mitgenommen: [for (final f in _stand.bleibende) f.id]);
       final danach = widget.geladen.danach;
-      _oeffne(() => EndeFenster(stand: _stand, onZurueck: _raus, onWeiter: danach == null ? null : () => context.go(Routes.ermittlungVon(danach))));
+      final radio = _radio;
+      _oeffne(() => EndeFenster(
+            stand: _stand,
+            onZurueck: _raus,
+            onWeiter: danach == null ? null : () => context.go(Routes.ermittlungVon(danach)),
+            onRadio: radio == null || _meta.geschichteGetan(radio.gehoert) ? null : () => context.go(Routes.geschichteRadio(radio.nr)),
+          ));
     }
 
     if (_k.abspann.isEmpty) return ende();

@@ -94,8 +94,8 @@ def main():
     if (p := QUELLEN / 'nachtradio.txt').exists():
         d = lies(p)
         for b in d.alle('folge'):
-            # Die Folge läuft nach dem ganzen Teil, auch wenn dort das letzte Kapitel der Akte steht.
-            f = {'id': f'folge_{b.id}', 'nr': int(b.id), 'nach': re.sub(r'_\d+$', '', b.werte['nach']), 'titel': titel(b), 'untertitel': eins(b, '*'), 'zeilen': b.worte_text('')}
+            # Die Folge steht beim ganzen Teil und läuft, sobald das letzte Kapitel der Akte gelöst ist.
+            f = {'id': f'folge_{b.id}', 'nr': int(b.id), 'nach': re.sub(r'_\d+$', '', b.werte['nach']), 'ab': b.werte['nach'], 'titel': titel(b), 'untertitel': eins(b, '*'), 'zeilen': b.worte_text('')}
             if b.kinder:
                 f |= frage(b.kinder[0])
             for zeichen, name, z in b.texte:
