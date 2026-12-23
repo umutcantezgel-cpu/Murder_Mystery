@@ -101,7 +101,10 @@ void main() {
     expect(find.byType(ErzaehlerakteSeite), findsOneWidget);
     spieleBisSitz(raum, 'finale', detektiv: 'gastgeber', leiter: 'g2');
     cleo.geaendert();
-    await t.pumpAndSettle();
+    // Im Finale läuft der Zeitraffer; die Seite kommt nie ganz zur Ruhe.
+    for (var i = 0; i < 10; i++) {
+      await t.pump(const Duration(milliseconds: 200));
+    }
     expect(find.byType(ErzaehlerakteSeite), findsNothing, reason: 'Nie ab dem Finale');
     expect(find.byKey(_knopf), findsNothing);
     expect(gastErzaehlerakteErlaubt(cleo), isFalse);

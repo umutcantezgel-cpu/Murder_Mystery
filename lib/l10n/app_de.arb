@@ -3541,6 +3541,18 @@
   "@pinnwand_hinweis": {
     "description": "Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen"
   },
+  "aufloesung_entlastet": "Entlastet",
+  "@aufloesung_entlastet": {
+    "description": "Auflösung: Stempel auf dem Blatt einer verdächtigen Person, die es nicht war"
+  },
+  "aufloesung_ueberfuehrt": "Überführt",
+  "@aufloesung_ueberfuehrt": {
+    "description": "Auflösung: Stempel auf dem Blatt der schuldigen Person nach richtiger Anklage"
+  },
+  "aufloesung_uebersehen": "Übersehen",
+  "@aufloesung_uebersehen": {
+    "description": "Auflösung: Stempel auf dem Blatt der schuldigen Person nach falscher Anklage"
+  },
   "party_intro_bild": "Bild {nr} von {anzahl}",
   "@party_intro_bild": {
     "description": "Diashow der Einleitung: Zähler und Beschriftung für den Bildschirmleser",

@@ -88,7 +88,7 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                   ),
                 const SizedBox(height: 10),
                 Pinnwand(
-                  sitzung: s,
+                  inhalt: PinnwandInhalt.ausSitzung(s),
                   oben: (context, anker) => LayoutBuilder(
                     builder: (context, box) {
                       // Zwei Karten nebeneinander, auf breiten Bildschirmen vier; bei

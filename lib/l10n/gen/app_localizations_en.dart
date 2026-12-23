@@ -4516,6 +4516,15 @@ class LEn extends L {
       'A thread leads to everyone named on the note. It is not a verdict.';
 
   @override
+  String get aufloesung_entlastet => 'Cleared';
+
+  @override
+  String get aufloesung_ueberfuehrt => 'Caught';
+
+  @override
+  String get aufloesung_uebersehen => 'Missed';
+
+  @override
   String party_intro_bild(String nr, String anzahl) {
     return 'Picture $nr of $anzahl';
   }

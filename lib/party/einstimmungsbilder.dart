@@ -164,7 +164,7 @@ Diashow? _bauen(PartyDaten daten) {
       runde(Einstimmung.npc, figuren.take(diaFigurenMax).toList(), DiaFahrt.zurueck, 1.3),
       runde('vorstellung.detektiv', figuren.take(diaFigurenMax).toList(), DiaFahrt.schwenk, 1.3),
     ],
-  ]);
+  ], trocken: true);
 }
 
 /// Bild und Text der Einstimmung auf einer breiten Seite: oben das Bild zum

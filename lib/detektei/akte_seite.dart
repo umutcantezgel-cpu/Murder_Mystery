@@ -203,7 +203,8 @@ class _Deckblatt extends StatelessWidget {
         const SizedBox(height: MMass.s16),
         AkteMarken(akte: akte),
         KostprobeKnopf(akte: akte.id),
-        EinladungKnopf(akte: akte.id, titel: akte.titel),
+        // Auf der Doppelseite liegt sie rechts bei den Vorbereitungen.
+        if (!MRahmen.doppelseite(context)) EinladungKnopf(akte: akte.id, titel: akte.titel),
       ],
     );
     return LayoutBuilder(
@@ -270,6 +271,7 @@ class _VorbereitenBlatt extends StatelessWidget {
           children: [
             MBlattKopf(zeile: L.of(context).detektei_akte_vorher),
             Wrap(spacing: MMass.s12, runSpacing: MMass.s8, children: knoepfe),
+            Align(alignment: Alignment.centerLeft, child: EinladungKnopf(akte: akte.id, titel: akte.titel)),
           ],
         ),
       );

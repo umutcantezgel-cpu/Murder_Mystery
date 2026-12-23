@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:mordakte_core/mordakte_core.dart' show Rueckblende;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
 import '../../netz/ablage_prefs.dart';
@@ -20,6 +21,9 @@ final _sitzungen = Expando<GastLeseSitzung>();
 /// jede Frage geht als Raumnachricht hinaus. So nutzt der Gast-Detektiv
 /// dieselben Bausteine wie der Gastgeber: Befragungskarten (M2), Detektivkarte
 /// (M6), Texte der Oberfläche (`ui`) und Figuren.
+///
+/// Erst wenn der Raum die Auflösung schickt (ab dem Finale), kennt sie den Pfad
+/// und zeigt die Rückblende.
 ///
 /// Nie ein Dossier, nie die Täterfassung: Die Ansicht des Detektivs trägt sie
 /// nicht, und die Sitzung zeigt nichts außerhalb von ihr.
@@ -63,6 +67,21 @@ class GastLeseSitzung extends PartySitzung {
 
   @override
   bool get online => true;
+
+  @override
+  String get detektivGeschlecht => _ansicht['detektivGeschlecht'] == 'w' ? 'w' : 'm';
+
+  /// Ab dem Finale nennt der Raum allen den Pfad (`aufloesung`), vorher niemandem.
+  @override
+  bool get nachFinale => _ansicht['aufloesung'] is Map;
+
+  @override
+  String get pfad => nachFinale ? jText(jMap(_ansicht['aufloesung'])['pfad']) : super.pfad;
+
+  /// Der Zeitraffer des Finales entsteht auf dem Gerät selbst aus der Akte.
+  @override
+  Rueckblende get rueckblende => _rueckblende ??= karte.rueckblende(pfad);
+  Rueckblende? _rueckblende;
 
   @override
   bool get detektivAmGeraet => _privat['detektiv'] == true;

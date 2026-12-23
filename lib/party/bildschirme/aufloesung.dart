@@ -7,6 +7,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
+import '../aufloesungsblatt.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -49,6 +50,17 @@ class AufloesungBildschirm extends StatelessWidget {
               nebeneinander: true,
               vorher: (k) => switch (_rolle(k)) {
                 final r? => _Rolle(sitzung: s, rolle: r),
+                null => null,
+              },
+              kopfImBlatt: (k) => switch (_rolle(k)) {
+                final r? => AufloesungsKopf(
+                    look: s.figurAussehen(r),
+                    farbe: s.figurFarbe(r),
+                    name: s.spielerName(r),
+                    unter: s.figurName(r) == s.spielerName(r) ? null : s.ui('ui.aufloesung.figur', {'name': s.figurName(r)}),
+                    urteil: _urteil(s, r),
+                    nr: s.besetzt.indexOf(r),
+                  ),
                 null => null,
               },
             ),
@@ -212,6 +224,8 @@ class AufloesungBildschirm extends StatelessWidget {
       );
 }
 
+AufloesungsUrteil? _urteil(PartySitzung s, String rolle) => AufloesungsUrteil.fuer(s.kanon, rolle, pfad: s.pfad, richtig: s.ende.richtig);
+
 /// Rolle einer Kennung `aufloesung.<rolle>` oder `aufloesung.<rolle>.<taeter|unschuldig>`.
 /// Die Gruppenzeile `aufloesung.gruppe.<n>` hat keine Rolle.
 String? _rolle(String kennung) {
@@ -254,6 +268,8 @@ class _Rolle extends StatelessWidget {
                 children: [
                   MGanzwortText(spieler, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
                   if (figur != spieler) Text(sitzung.ui('ui.aufloesung.figur', {'name': figur}), style: MPapierSchrift.leise),
+                  if (_urteil(sitzung, rolle) case final u?)
+                    Padding(padding: const EdgeInsets.only(top: 8), child: UrteilStempel(urteil: u, groesse: 13, nr: nr)),
                 ],
               ),
             ),

@@ -348,7 +348,7 @@ class PartySitzung extends ChangeNotifier {
 
   /// Aussehen einer Figur für Porträts und Fotoabzüge (aus `look` und Farbcode).
   LookDef figurAussehen(String id) => id == (kanon.figurenJson['detektiv'] as Map)['id']
-      ? _aussehen['$id-${einstellungen.detektiv}'] ??= detektivLook(figur(id), einstellungen.detektiv)
+      ? _aussehen['$id-$detektivGeschlecht'] ??= detektivLook(figur(id), detektivGeschlecht)
       : _aussehen[id] ??= LookDef.fromJson(renderLook(figur(id)));
   final Map<String, LookDef> _aussehen = {};
 
@@ -770,6 +770,9 @@ class PartySitzung extends ChangeNotifier {
   }
 
   Einstellungen get einstellungen => spiel.einstellungen;
+
+  /// `w` für eine Detektivin, `m` für einen Detektiv.
+  String get detektivGeschlecht => einstellungen.detektiv;
   List<String> get besetzt => spiel.besetzt;
 
   // ---------------------------------------------------------------------------

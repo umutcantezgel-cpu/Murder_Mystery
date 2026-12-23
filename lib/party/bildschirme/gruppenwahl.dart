@@ -7,6 +7,7 @@ import '../../stil/stil.dart';
 import '../ersthinweis.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
+import '../tischumschlaege.dart';
 
 /// Gruppenwahl reihum und verdeckt (F4-BAUMEISTER-04, Master 7.8, E-025).
 /// Jede besetzte Rolle wählt geheim zwischen zwei Handlungen; das
@@ -86,7 +87,8 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
           ErstHinweis(Ersthinweis.wahl, solo: s.solo, rand: const EdgeInsets.only(top: 8, bottom: 20)),
           offen.isEmpty ? _alleGewaehlt() : _naechste(offen.first),
           const SizedBox(height: 24),
-          _verzeichnis(schon, offen),
+          // Am PC liegt für jede Person ein Umschlag auf dem Tisch, am Handy steht das Verzeichnis.
+          if (MRahmen.doppelseite(context)) _umschlaege(offen) else _verzeichnis(schon, offen),
         ],
       ),
     );
@@ -138,6 +140,23 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
             ),
           ],
         ),
+      );
+
+  /// Die Umschläge der Runde nebeneinander, in der Reihenfolge am Tisch.
+  Widget _umschlaege(List<String> offen) => Tischumschlaege(
+        siegel: _sigel,
+        umschlaege: [
+          for (final r in s.besetzt)
+            Tischumschlag(
+              rolle: r,
+              name: s.spielerName(r),
+              look: s.figurAussehen(r),
+              farbe: s.figurFarbe(r),
+              zu: !offen.contains(r),
+              dran: offen.isNotEmpty && offen.first == r,
+              zustand: s.ui(offen.contains(r) ? 'ui.gruppenwahl.offen' : 'ui.gruppenwahl.hat_gewaehlt'),
+            ),
+        ],
       );
 
   /// Wählerverzeichnis auf einer Karteikarte: wer schon gewählt hat und wer noch offen ist.

@@ -8,8 +8,11 @@ import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
+import '../../party/aufloesungsblatt.dart';
 import '../../party/daten.dart';
 import '../../party/ersthinweis.dart';
+import '../../party/pinnwand.dart';
+import '../../party/rueckblende_ansicht.dart';
 import '../../party/rueckblendebilder.dart';
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
@@ -20,6 +23,7 @@ import 'gast_dienst.dart';
 import 'gast_einstimmung.dart';
 import 'gast_erzaehler.dart';
 import 'gast_ermittlung.dart';
+import 'gast_lese_sitzung.dart';
 import 'gast_lobby.dart';
 import 'gast_moment.dart';
 import 'gast_rundgang.dart';
@@ -261,18 +265,20 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
     case 'gruppenwahl':
       return _abschnitt(c, rundenMarke, l.online_phase_gruppenwahl, [GastGruppenwahl(key: ValueKey('wahl-${c.runde}'), kontext: c)]);
     case 'bonus':
-      return _abschnitt(c, rundenMarke, l.online_phase_bonus, []);
+      return _abschnitt(c, rundenMarke, l.online_phase_bonus, [?_funde(c)]);
     // „Dein Moment“: im Zwischenresümee die Leisten und Gerüchte der Runde für alle.
     case 'resuemee':
-      return _abschnitt(c, rundenMarke, l.online_phase_resuemee, [if (c.ermittelt) GastResuemeeBogen(kontext: c), ?gastEinflussWirkungen(c)]);
+      return _abschnitt(c, rundenMarke, l.online_phase_resuemee, [if (c.ermittelt) GastResuemeeBogen(kontext: c), ?gastEinflussWirkungen(c), ?_funde(c)]);
     case 'anklage' when c.ermittelt:
-      return _abschnitt(c, marke, l.online_phase_anklage, [GastAnklage(kontext: c)]);
+      return _abschnitt(c, marke, l.online_phase_anklage, [GastAnklage(kontext: c), ?_funde(c)]);
     case 'anklage':
-      return _abschnitt(c, marke, l.online_phase_anklage, [if (c.dossier != null) gastHinweis(Ersthinweis.gastAnklage), _anklage(c), ?_funde(c)]);
+      return _abschnitt(c, marke, l.online_phase_anklage, [if (c.dossier != null) gastHinweis(Ersthinweis.gastAnklage), ..._anklage(c)]);
     case 'finale':
-      return _abschnitt(c, marke, l.online_phase_finale, [?_rueckblende(c)], aktionen: _belohnungOhneGastgeber(c));
+      return _abschnitt(c, marke, l.online_phase_finale, [?_rueckblende(c), _erzaehler(c, nebeneinander: true)],
+          mitErzaehlertext: false, aktionen: _belohnungOhneGastgeber(c));
     case 'aufloesung':
-      return _abschnitt(c, marke, l.online_phase_aufloesung, [_aufloesung(c), ?gastEinflussAufloesung(c)], aktionen: _belohnungOhneGastgeber(c));
+      return _abschnitt(c, marke, l.online_phase_aufloesung, [..._aufloesungsBlaetter(c), _aufloesung(c), ?gastEinflussAufloesung(c)],
+          mitErzaehlertext: false, aktionen: _belohnungOhneGastgeber(c));
     // Langer Abend (M7b): nach der Auflösung der Morgen, dann das Schlussbild.
     case 'ende' when gastRundgang(c) != null:
       return _abschnitt(c, marke, l.rundgang_morgen, [GastRundgang(kontext: c)],
@@ -371,33 +377,32 @@ Widget _foto(GastKontext c, String? id, {double groesse = 52, double neigung = -
 
 /// Erzählertext (fertige Texte aus der Ansicht) als getippte Berichtsblätter,
 /// leicht versetzt gestapelt. Vor dem Finale hat ihn nur der Vorleser-Sitz.
-Widget _erzaehler(GastKontext c) {
+Widget _erzaehler(GastKontext c, {bool nebeneinander = false}) {
   final bloecke = c.erzaehlerTexte;
   if (bloecke.isEmpty) return const SizedBox.shrink();
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (var i = 0; i < bloecke.length; i++)
-        Padding(
-          padding: EdgeInsets.only(top: i == 0 ? MMass.s12 : 0, bottom: MMass.s16),
-          child: MBlatt(
-            neigung: i.isEven ? -0.004 : 0.005,
-            klammer: i == 0,
-            samen: _samen(bloecke[i], 0),
-            padding: EdgeInsets.fromLTRB(22, i == 0 ? 34 : 20, 22, 22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (i == 0) ..._formkopf(c.l.online_erzaehler_titel.toUpperCase()),
-                // Schmal und mit großer Schrift bricht kein Wort mitten durch (wie am Tisch).
-                MGanzeWorte(bloecke[i], stil: MPapierSchrift.erzaehler, minimum: 14),
-              ],
-            ),
+  final spalten = nebeneinander && bloecke.length > 1 && MRahmen.doppelseite(c.context);
+  final blaetter = [
+    for (var i = 0; i < bloecke.length; i++)
+      Padding(
+        padding: EdgeInsets.only(top: i == 0 || spalten ? MMass.s12 : 0, bottom: MMass.s16),
+        child: MBlatt(
+          neigung: i.isEven ? -0.004 : 0.005,
+          klammer: i == 0,
+          samen: _samen(bloecke[i], 0),
+          padding: EdgeInsets.fromLTRB(22, i == 0 ? 34 : 20, 22, 22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (i == 0) ..._formkopf(c.l.online_erzaehler_titel.toUpperCase()),
+              // Schmal und mit großer Schrift bricht kein Wort mitten durch (wie am Tisch).
+              MGanzeWorte(bloecke[i], stil: spalten ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
+            ],
           ),
         ),
-    ],
-  );
+      ),
+  ];
+  return spalten ? MSpalten(ab: 0, kinder: blaetter) : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: blaetter);
 }
 
 /// Eine Zeile Text mit Tintenpunkt (auf Papier).
@@ -860,7 +865,7 @@ class _BotBlase extends StatelessWidget {
 
 // ---------------------------------------------------------------- Ermittlung
 
-/// Wortlaut einer Entscheidung der Akte, sonst leer.
+/// Die Frage einer Entscheidung aus der Akte (leer, solange sie lädt).
 String _frageZu(GastKontext c, String id) {
   try {
     return c.daten?.karte.ermittlung.entscheidung(id).frage ?? '';
@@ -869,18 +874,17 @@ String _frageZu(GastKontext c, String id) {
   }
 }
 
-/// Was bisher gefunden wurde, für alle am Tisch (`null`: noch nichts). In der Ermittlung und vor
-/// der Anklage, damit alle mitreden können.
-Widget? _funde(GastKontext c) {
-  final notizbuch = jMap(c.v['notizbuch']);
+/// Das Notizbuch der Runde: alle Funde, die am Tisch schon bekannt sind.
+Widget? _notizbuch(GastKontext c) {
+  final funde = jMap(c.v['notizbuch']);
   // „Dein Moment“: ausgepackte Fakten zählen wie ein Fund (§3.6).
   final ausgepackt = gastAusgepackt(c);
-  if (notizbuch.isEmpty && ausgepackt == null) return null;
+  if (funde.isEmpty && ausgepackt == null) return null;
   return _Block(
     titel: c.l.online_notizbuch_titel,
     art: PapierArt.notiz,
     kinder: [
-      for (final eintrag in notizbuch.entries)
+      for (final eintrag in funde.entries)
         Padding(
           padding: const EdgeInsets.only(bottom: MMass.s12),
           child: Column(
@@ -892,6 +896,30 @@ Widget? _funde(GastKontext c) {
           ),
         ),
       ?ausgepackt,
+    ],
+  );
+}
+
+/// Alle Funde zum Mitgrübeln: am breiten Bildschirm die Pinnwand mit den
+/// Verdächtigen, sonst das Notizbuch.
+Widget? _funde(GastKontext c) {
+  final daten = c.daten;
+  if (daten == null) return _notizbuch(c);
+  final inhalt = PinnwandInhalt(
+    daten: daten,
+    look: (p) => c.aussehen(p)!,
+    farbe: c.figurFarbe,
+    funde: {for (final f in jMap(c.v['notizbuch']).entries) f.key: jTexte(f.value)},
+    gewaehlt: {for (final g in jMap(c.v['gewaehlt']).entries) g.key: jText(g.value)},
+  );
+  if (!Pinnwand.zeigt(c.context, inhalt)) return _notizbuch(c);
+  final ausgepackt = gastAusgepackt(c);
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: Pinnwand(inhalt: inhalt)),
+      if (ausgepackt != null) _Block(titel: c.l.online_notizbuch_titel, art: PapierArt.notiz, kinder: [ausgepackt]),
     ],
   );
 }
@@ -1012,7 +1040,7 @@ Widget _ermittlung(GastKontext c) {
     kinder.add(_notiz(c.v['einfluss'] is Map ? l.online_ermittlung_fertig_moment : l.online_ermittlung_fertig));
   }
 
-  if (_funde(c) case final f?) kinder.add(f);
+  if (_notizbuch(c) case final buch?) kinder.add(buch);
   if (wuerfe.isNotEmpty) {
     kinder.add(_Block(
       titel: l.online_wuerfe_titel,
@@ -1295,15 +1323,19 @@ class _WahlKarte extends StatelessWidget {
 // ------------------------------------------------- Anklage und Auflösung
 
 /// Die Verdächtigen als Reihe von Fotoabzügen, alle gleich gesetzt: kein
-/// Ausgrauen, keine Reihenfolge nach Verdacht.
-Widget _anklage(GastKontext c) {
+/// Ausgrauen, keine Reihenfolge nach Verdacht. Am breiten Bildschirm hängen sie
+/// über den Funden an der Pinnwand.
+List<Widget> _anklage(GastKontext c) {
   final l = c.l;
   final verdaechtige = jTexte(c.v['verdaechtige']);
-  return _Block(
+  final wartet = c.mitErzaehlerSitz ? l.online_anklage_wartet : l.online_anklage_wartet_leitung;
+  final funde = _funde(c);
+  if (funde != null && MRahmen.doppelseite(c.context) && c.daten != null) return [_notiz(wartet), funde];
+  final liste = _Block(
     titel: l.online_verdaechtige_titel,
     reissnagel: true,
     kinder: [
-      Text(c.mitErzaehlerSitz ? l.online_anklage_wartet : l.online_anklage_wartet_leitung, style: MPapierSchrift.leise),
+      Text(wartet, style: MPapierSchrift.leise),
       const SizedBox(height: MMass.s16),
       for (var i = 0; i < verdaechtige.length; i++)
         Padding(
@@ -1322,14 +1354,17 @@ Widget _anklage(GastKontext c) {
         ),
     ],
   );
+  return [liste, ?funde];
 }
 
-/// Im Finale zeigt jedes Gerät die Rückblende als Bilder; den Text dazu liest
-/// der Tisch. Akten mit Simulation zeigen ihren Zeitraffer nur beim Gastgeber.
+/// Im Finale zeigt jedes Gerät die Rückblende: als Zeitraffer, bei einer Akte
+/// ohne Simulation als Bilder. Den Text dazu liest der Tisch.
 Widget? _rueckblende(GastKontext c) {
   final daten = c.daten;
-  final show = daten == null ? null : rueckblendebilder(daten, jText(jMap(c.v['aufloesung'])['pfad']));
-  if (daten == null || show == null) return null;
+  final s = GastLeseSitzung.fuer(c);
+  if (daten == null || s == null || !s.nachFinale) return null;
+  final show = rueckblendebilder(daten, s.pfad);
+  if (show == null && !s.hatRueckblende) return null;
   return Padding(
     padding: const EdgeInsets.only(bottom: MMass.s16),
     child: MBlatt(
@@ -1337,10 +1372,66 @@ Widget? _rueckblende(GastKontext c) {
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
       child: RueckblendeFoto(
         unterschrift: daten.texte.baustein('ui.finale.rueckblende'),
-        child: RueckblendeBilder(daten: daten, show: show),
+        child: show == null ? RueckblendeAnsicht(sitzung: s) : RueckblendeBilder(daten: daten, show: show),
       ),
     ),
   );
+}
+
+/// Die Auflösung als Blätter: zuerst der Satz zur Gruppe, dann je Person Foto,
+/// Name, Stempel und Text. Der Raum schickt nur die Texte; zu wem einer gehört,
+/// steht in der Akte. Solange sie lädt, stehen die Texte für sich.
+List<Widget> _aufloesungsBlaetter(GastKontext c) {
+  final daten = c.daten;
+  final a = c.v['aufloesung'];
+  if (daten == null || a is! Map) return [_erzaehler(c)];
+  final pfad = jText(a['pfad']);
+  final richtig = c.endeRegel(jText(a['ende']))?.richtig ?? false;
+  final figuren = {
+    for (final r in daten.npcKennung.keys)
+      for (final k in ['aufloesung.$r', 'aufloesung.$r.taeter', 'aufloesung.$r.unschuldig', 'aufloesung.$r.unschuldig.$pfad'])
+        ?daten.texte.sammlung.bausteine[k]: r,
+  };
+  final breit = MRahmen.doppelseite(c.context);
+  Widget blatt(int i, String text) {
+    final rolle = figuren[text];
+    final look = rolle == null ? null : c.aussehen(rolle);
+    return Padding(
+      padding: EdgeInsets.only(top: i == 0 ? MMass.s12 : 0, bottom: MMass.s12),
+      child: MBlatt(
+        neigung: i.isEven ? -0.004 : 0.005,
+        klammer: i == 0,
+        samen: _samen(text, 0),
+        padding: EdgeInsets.fromLTRB(22, i == 0 ? 34 : 20, 22, 22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (i == 0) ..._formkopf(c.l.online_erzaehler_titel.toUpperCase()),
+            if (rolle != null && look != null) ...[
+              AufloesungsKopf(
+                look: look,
+                farbe: c.figurFarbe(rolle),
+                name: c.personAmTisch(rolle),
+                unter: c.personAmTisch(rolle) == c.figurName(rolle) ? null : c.figurName(rolle),
+                urteil: AufloesungsUrteil.fuer(daten.kanon, rolle, pfad: pfad, richtig: richtig),
+                nr: i,
+              ),
+              const SizedBox(height: 14),
+            ],
+            MGanzeWorte(text, stil: breit ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
+          ],
+        ),
+      ),
+    );
+  }
+
+  final texte = c.erzaehlerTexte;
+  if (texte.isEmpty) return const [];
+  return [
+    blatt(0, texte.first),
+    MSpalten(ab: 640, abstand: MMass.s12, kinder: [for (final (i, x) in texte.skip(1).indexed) blatt(i + 1, x)]),
+  ];
 }
 
 Widget _aufloesung(GastKontext c) {
@@ -1361,30 +1452,50 @@ Widget _aufloesung(GastKontext c) {
           ],
         ),
       );
+  final werte = [
+    wert(l.online_aufloesung_punkte, '${jZahl(a['punkte'])}'),
+    if (regel != null) wert(l.online_aufloesung_ende, regel.name),
+    // Bei fester Lösung führt kein Code zu einem anderen Abend (wie auf der Abschlusstafel).
+    if (c.daten?.kanon.festeLoesung != true)
+      wert(l.online_aufloesung_code, jText(a['fallCode']), stil: MPapierSchrift.maschine.copyWith(fontSize: 22, letterSpacing: 3)),
+  ];
+  // Erst nach dem Finale: Die Akte wird zugestempelt, bei jedem Ausgang mit demselben Stempel.
+  Widget stempel(double groesse) => Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: const EdgeInsets.only(top: MMass.s4, right: MMass.s4),
+          child: MStempel(text: l.ending_case_closed, groesse: groesse, winkel: -0.14, aufschlagen: true),
+        ),
+      );
+  final breit = MRahmen.doppelseite(c.context);
   return _Block(
     titel: l.online_aufloesung_titel,
     hervorgehoben: true,
     klammer: true,
-    kinder: [
-      MOnlineBildZeile(
-        bild: _foto(c, pfad, groesse: 76),
-        text: wert(l.online_aufloesung_taeter, c.figurName(pfad)),
-      ),
-      const SizedBox(height: MMass.s8),
-      wert(l.online_aufloesung_punkte, '${jZahl(a['punkte'])}'),
-      if (regel != null) wert(l.online_aufloesung_ende, regel.name),
-      // Bei fester Lösung führt kein Code zu einem anderen Abend (wie auf der Abschlusstafel).
-      if (c.daten?.kanon.festeLoesung != true)
-        wert(l.online_aufloesung_code, jText(a['fallCode']), stil: MPapierSchrift.maschine.copyWith(fontSize: 22, letterSpacing: 3)),
-      // Erst nach dem Finale: Die Akte wird zugestempelt, bei jedem Ausgang mit demselben Stempel.
-      Align(
-        alignment: Alignment.centerRight,
-        child: Padding(
-          padding: const EdgeInsets.only(top: MMass.s4, right: MMass.s4),
-          child: MStempel(text: l.ending_case_closed, groesse: 15, winkel: -0.14, aufschlagen: true),
-        ),
-      ),
-    ],
+    kinder: breit
+        ? [
+            // Aufgeschlagen wie beim Gastgeber: links das große Foto, rechts die Zahlen.
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(padding: const EdgeInsets.fromLTRB(4, 8, 0, 8), child: _foto(c, pfad, groesse: 196)),
+                const SizedBox(width: 36),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [wert(l.online_aufloesung_taeter, c.figurName(pfad), stil: MPapierSchrift.titel), ...werte, stempel(20)],
+                  ),
+                ),
+              ],
+            ),
+          ]
+        : [
+            MOnlineBildZeile(bild: _foto(c, pfad, groesse: 76), text: wert(l.online_aufloesung_taeter, c.figurName(pfad))),
+            const SizedBox(height: MMass.s8),
+            ...werte,
+            stempel(15),
+          ],
   );
 }
 

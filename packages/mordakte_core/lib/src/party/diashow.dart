@@ -95,7 +95,7 @@ class Diashow {
   Diashow._(this.akte, this.dias, {this.trocken = false});
 
   /// Bilder, deren Regie im Programm steht (Einstimmung).
-  factory Diashow.ausBildern(String akte, List<Dia> dias) => Diashow._(akte, List.unmodifiable(dias));
+  factory Diashow.ausBildern(String akte, List<Dia> dias, {bool trocken = false}) => Diashow._(akte, List.unmodifiable(dias), trocken: trocken);
 
   final String akte;
 
