@@ -271,6 +271,110 @@
           {"was": "bleistift", "x": 84, "y": 84, "dreh": 40}
         ]
       }
+    ],
+    "e1_1_nadia": [
+      {
+        "handgriff": "befragen",
+        "person": "nadia",
+        "titel": "In dreifacher Ausfertigung",
+        "auftrag": "Nadia stempelt alles. Hol dir eine Genehmigung.",
+        "satz": "„Protokoll“, sagt sie und steht auf, als würde sie vereidigt. „Kurz vor dem Essen. Am Funkgerät. Der Professor.“",
+        "schritte": [
+          {"art": "ton", "text": "Nadia haucht ihren Stempel an. „Ihre Fragen“, sagt sie. „In dreifacher Ausfertigung.“", "miene": "ruhig", "antworten": [{"text": "Gibt es eine Ausnahme?", "gut": 1, "antwort": "„Es gab einmal eine“, sagt sie. „Sie wurde nicht genehmigt.“", "miene": "ruhig"}, {"text": "Ihr Stempel ist mir gleich.", "gut": 0, "antwort": "Er kracht auf den Tisch, dass der Sand von der Zeltstange rieselt. Es war der für Ablehnungen.", "miene": "aergerlich"}, {"text": "Eine habe ich dabei. Die anderen zwei schreibe ich ab.", "gut": 2, "antwort": "Sie sieht dir zu, bis zum letzten Punkt. Dann setzt sie den Stempel so sanft auf, als könnte das Papier aufwachen. „Genehmigt“, sagt sie.", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Vor dem Essen prüfe ich immer die Fundliste.“", "miene": "ruhig"}, {"text": "„Sand im Stempelkissen ist ein Dienstvergehen.“", "miene": "ruhig"}, {"text": "„Fremde Gespräche höre ich nicht.“", "miene": "ruhig", "verrat": "traurig"}], "antwort": "Sie legt den Stempel hin. „Es ging mich nichts an“, sagt sie. „Aber es klang so traurig, dass ich stehen geblieben bin.“"}
+        ]
+      }
+    ],
+    "e1_1_pip": [
+      {
+        "handgriff": "befragen",
+        "person": "pip",
+        "titel": "Fast passend",
+        "auftrag": "Pip freut sich über jede Frage. Fast über jede.",
+        "satz": "Er setzt sich auf seine Hände, damit sie nichts umwerfen. „Idris’ Zelt steht genau gegenüber“, sagt er. „Ich erzähle es einfach, ja?“",
+        "schritte": [
+          {"art": "ton", "text": "Pip hält zwei Scherben aneinander und strahlt. Sie passen nicht. Er dreht eine um und strahlt wieder. Sie passen immer noch nicht.", "miene": "freundlich", "antworten": [{"text": "Hinlegen, bevor noch etwas zerbricht.", "gut": 0, "antwort": "Er legt sie so vorsichtig hin, als wäre genau das schon einmal schiefgegangen.", "miene": "erschrocken"}, {"text": "Vielleicht gehören sie nicht zusammen.", "gut": 1, "antwort": "„Irgendwo gehört jeder hin“, sagt er tröstend, mehr zu den Scherben.", "miene": "traurig"}, {"text": "Und wenn man beide umdreht?", "gut": 2, "antwort": "Klack. Ihr starrt beide auf die Scherben. „Das glaube ich jetzt nicht“, flüstert Pip. „Sie sind ja ein Naturtalent!“", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„So ein Zelt ist eigentlich nur ein sehr großes Hemd.“", "miene": "freundlich"}, {"text": "„Im Sturm war ich vollkommen ruhig.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Wenn drüben Licht ist, sieht man jeden Schatten.“", "miene": "ruhig"}], "antwort": "„Ich habe nach meiner Mutter gerufen“, sagt er. „Aber der Sturm war lauter. Also zählt es nicht.“"}
+        ]
+      }
+    ],
+    "e1_2_harriet": [
+      {
+        "handgriff": "befragen",
+        "person": "harriet",
+        "titel": "Drei Fragen auf einmal",
+        "auftrag": "Harriet fragt schneller als du. Halt dagegen.",
+        "satz": "Sie nimmt den Bleistift aus dem Hutband und gibt ihn dir. „Diesmal schreiben Sie“, sagt sie. „Ich diktiere.“",
+        "schritte": [
+          {"art": "ton", "text": "„Wer sind Sie, was wissen Sie, und wie buchstabiert man das?“, fragt Harriet in einem Atemzug.", "miene": "freundlich", "antworten": [{"text": "Wo waren Sie, was haben Sie gehört, und mit einem oder zwei R?", "gut": 2, "antwort": "Harriet lässt den Bleistift sinken. „Drei auf einmal“, sagt sie ehrfürchtig. „Mit zwei. Sie könnten bei uns anfangen.“", "miene": "freundlich"}, {"text": "Eins nach dem anderen.", "gut": 1, "antwort": "„Dafür ist die Spalte zu schmal“, sagt sie.", "miene": "ruhig"}, {"text": "Hier stelle nur ich die Fragen.", "gut": 0, "antwort": "Sie schreibt den Satz auf und liest ihn dir vor, mit deiner Betonung. Er klingt nicht gut.", "miene": "aergerlich"}]},
+          {"art": "schweigen", "text": "„Im Sturm hört man ja sein eigenes Wort nicht“, sagt sie und tippt mit zwei Fingern auf ihrem Knie.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Das wäre übrigens eine gute Überschrift.“", "„Oder: Wüste verschluckt Reporterin.“"], "antwort": "„Das schreibe ich auf“, sagt sie sofort, ganz gleich, was es war.", "satz": "Die Finger hören auf zu tippen. Dann tippen sie weiter, aber im Takt. „Ach ja“, sagt sie. „Da war ja Musik.“"}
+        ]
+      }
+    ],
+    "e1_2_adelheid": [
+      {
+        "handgriff": "befragen",
+        "person": "adelheid",
+        "titel": "Drei Fingerspitzen",
+        "auftrag": "Adelheid ist sehr vornehm. Sei es auch.",
+        "satz": "Sie zieht ein schmales Heft aus dem Täschchen, als gehörte es jemand anderem. „Der letzte Abschnitt“, sagt sie. „Verzeihen Sie die Falten.“",
+        "schritte": [
+          {"art": "ton", "text": "Adelheid reicht dir die Fingerspitzen, genau drei. „Man hat mir keinen Stuhl angeboten“, sagt sie. „Und keinen Schatten.“", "miene": "ruhig", "antworten": [{"text": "Schatten ist hier leider aus.", "gut": 1, "antwort": "„So etwas hätte es bei uns nicht gegeben“, sagt sie.", "miene": "ruhig"}, {"text": "Nehmen Sie meinen Platz. Und meinen Hut als Fächer.", "gut": 2, "antwort": "Sie fächelt, erst sehr vornehm und dann wie jemand, dem wirklich heiß ist. „Himmlisch“, seufzt sie und klingt auf einmal sehr nett.", "miene": "freundlich"}, {"text": "Wir sind hier nicht im Schloss.", "gut": 0, "antwort": "„Was wissen Sie schon von Schlössern“, sagt sie, und die Brosche hebt und senkt sich.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Über Geld spricht man nicht.“", "miene": "ruhig"}, {"text": "„Kamele haben schönere Wimpern als Herzöge.“", "miene": "freundlich"}, {"text": "„Und ich gebe gern. Jedes Mal wieder.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "Der Fächer klappt zu. „Die ersten Male“, sagt sie. „Danach gibt man aus Gewohnheit. Und dann aus Ärger.“"}
+        ]
+      }
+    ],
+    "e1_3_clara": [
+      {
+        "handgriff": "befragen",
+        "person": "clara",
+        "titel": "Nicht bewegen",
+        "auftrag": "Clara zeichnet dich. Halt still und frag dabei.",
+        "satz": "Sie hält das Skizzenbuch fest, und dann lässt sie los. „Die letzte Seite ist nicht meine schönste“, sagt sie. „Aber die ehrlichste.“",
+        "schritte": [
+          {"art": "ton", "text": "„Nicht bewegen“, sagt Clara, kneift ein Auge zu und misst dich mit dem Stift. „Sie haben eine wunderbare Nase. Sie sitzt nur nicht in der Mitte.“", "miene": "freundlich", "antworten": [{"text": "Ich bin nicht zum Zeichnen hier.", "gut": 0, "antwort": "Sie zeichnet trotzdem weiter. Auf dem Bild bekommst du sehr große Ohren.", "miene": "aergerlich"}, {"text": "Dann zeichnen Sie sie ruhig dort, wo sie ist.", "gut": 2, "antwort": "„Endlich!“, ruft sie. „Alle anderen wollen immer schöner aussehen als echt.“ Sie zeichnet so schnell, dass der Stift pfeift.", "miene": "freundlich"}, {"text": "Darf ich mal sehen?", "gut": 1, "antwort": "„Erst, wenn es fertig ist“, sagt sie. „Also vielleicht nie.“", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Auf meinen Kittel kommt nie ein Tropfen Tinte.“", "miene": "ruhig"}, {"text": "„Morgens um sechs ist das Licht am schönsten.“", "miene": "freundlich"}, {"text": "„Der Professor und ich, das war wunderbare Teamarbeit.“", "miene": "freundlich", "verrat": "aergerlich"}], "antwort": "Der Stift macht einen dicken Strich quer über das Blatt. „Ich habe gezeichnet“, sagt sie. „Er war auch da.“"}
+        ]
+      }
+    ],
+    "e1_3_yusuf": [
+      {
+        "handgriff": "befragen",
+        "person": "yusuf",
+        "titel": "Bitte kommen",
+        "auftrag": "Yusuf funkt kurz. Antworte noch kürzer.",
+        "satz": "Er nimmt den Kopfhörer ab und zählt etwas an den Fingern nach. „Lange Meldung“, sagt er. „Ausnahmsweise.“",
+        "schritte": [
+          {"art": "ton", "text": "Yusuf wischt sich Sand vom Schuh. „Kurze Meldung“, sagt er. „Wer fragt was? Bitte kommen.“", "miene": "ruhig", "antworten": [{"text": "Lassen Sie den Unsinn.", "gut": 0, "antwort": "„Rauschen“, sagt er und dreht an einem Knopf, den es nicht gibt.", "miene": "aergerlich"}, {"text": "Ich hätte da eine etwas längere Frage zu dem Sturm von vorhin.", "gut": 1, "antwort": "„Kam nur halb an“, sagt er. „Bitte kürzen.“", "miene": "misstrauisch"}, {"text": "Ich. Sturm. Konrad. Bitte kommen.", "gut": 2, "antwort": "„Verstanden“, sagt er und steht gleich gerader. „So kurz schafft es sonst nicht einmal Kairo.“", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Strom kommt nur, wenn jemand kurbelt.“", "miene": "ruhig"}, {"text": "„Bei Sturm hört man bloß noch Knistern.“", "miene": "ruhig"}, {"text": "„Meine Schuhe putze ich nur am Freitag.“", "miene": "freundlich", "verrat": "misstrauisch"}], "antwort": "Er sieht auf die blanken Spitzen. „Und an den anderen sechs Tagen“, sagt er. „Ende der Meldung.“"}
+        ]
+      }
+    ],
+    "e3_3_pip": [
+      {
+        "handgriff": "befragen",
+        "person": "pip",
+        "titel": "Streng geheim",
+        "auftrag": "Pip hat etwas versprochen. Es fällt ihm sehr schwer.",
+        "satz": "Er sieht sich nach allen Seiten um und stößt dabei gegen eine Lampe. „Es ist ein sehr gutes Versteck“, flüstert er. „Also, bis jetzt.“",
+        "schritte": [
+          {"art": "ton", "text": "„Idris? Welcher Idris?“, fragt Pip. Im ganzen Tal gibt es nur einen.", "miene": "erschrocken", "antworten": [{"text": "Der mit den Schachfiguren. Spielt er gut?", "gut": 2, "antwort": "„Unheimlich gut!“, platzt Pip heraus. „Ich habe noch nie …“ Er hält sich den Mund zu. Dahinter strahlt er trotzdem.", "miene": "freundlich"}, {"text": "Lügen haben kurze Beine.", "gut": 0, "antwort": "Er sieht an sich hinunter. „Meine sind eigentlich ziemlich lang“, sagt er unglücklich.", "miene": "traurig"}, {"text": "Sie wissen genau, welcher.", "gut": 1, "antwort": "„Ach, der Idris“, sagt Pip und wird rot bis zum Pflaster.", "miene": "erschrocken"}]},
+          {"art": "schweigen", "text": "„Ich darf wirklich nichts sagen“, sagt er. Man sieht ihm an, dass er gleich platzt.", "miene": "misstrauisch", "sekunden": 7, "zeilen": ["„Es ist auch gar nichts Schlimmes.“", "„Eher etwas Kühles.“", "„Mit Pferdchen.“"], "antwort": "„Puh“, sagt er. „Danke. Fast hätte ich es gesagt.“", "satz": "„Gut!“, ruft er. „Gut, gut, gut! Aber sagen Sie Idris bitte, Sie hätten mich gekitzelt.“"}
+        ]
+      }
+    ],
+    "e3_3_nadia": [
+      {
+        "handgriff": "befragen",
+        "person": "nadia",
+        "titel": "Kein Formular dafür",
+        "auftrag": "Nadia weiß etwas Amtliches. Ganz inoffiziell.",
+        "satz": "„Ich habe es nicht gemeldet“, sagt sie. „In den Vorschriften steht nämlich nicht, dass man jemanden mögen darf.“",
+        "schritte": [
+          {"art": "ton", "text": "„Über Pässe gebe ich keine Auskunft“, sagt Nadia. „Dafür gibt es ein Formular. Und für das Formular gibt es ein Formular.“", "miene": "ruhig", "antworten": [{"text": "Dann fülle ich beide aus.", "gut": 1, "antwort": "„Vier bis sechs Wochen“, sagt sie.", "miene": "ruhig"}, {"text": "Und welches Formular nimmt man unter Kollegen?", "gut": 2, "antwort": "„Dafür gibt es keins“, sagt sie langsam, als wäre ihr das nie aufgefallen. „Dafür nimmt man wohl Tee.“", "miene": "freundlich"}, {"text": "Sie behindern die Ermittlung.", "gut": 0, "antwort": "„Das wäre Formular elf“, sagt sie.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich prüfe jeden Namen zweimal.“", "miene": "ruhig"}, {"text": "„Bei einem falschen Komma werde ich streng.“", "miene": "freundlich"}, {"text": "„An den Pässen hier war alles wie immer.“", "miene": "ruhig", "verrat": "erschrocken"}], "antwort": "Der Stempel rutscht ihr aus der Hand und lässt einen kleinen, schiefen Abdruck auf dem Tisch. „Das war nicht genehmigt“, sagt sie."}
+        ]
+      }
     ]
   }
 }

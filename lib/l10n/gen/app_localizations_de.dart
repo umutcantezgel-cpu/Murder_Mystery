@@ -7123,7 +7123,18 @@ class LDe extends L {
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 
   @override
-  String get einsatz_plakat => 'Schleich dich nachts durch die Häuser';
+  String get einsatz_plakat => 'Alle schlafen. Fast alle.';
+
+  @override
+  String einsatz_umfang(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Nächte',
+      one: 'Eine Nacht',
+    );
+    return '$_temp0 zum Schleichen, allein';
+  }
 
   @override
   String get einsatz_titel => 'Nachteinsätze';
@@ -8080,5 +8091,67 @@ class LDe extends L {
   @override
   String gemeinsam_weiter_kapitel(String titel) {
     return 'Weiterspielen: $titel';
+  }
+
+  @override
+  String get befragen_knopf => 'Selbst fragen';
+
+  @override
+  String get befragen_folge =>
+      'Triffst du den Ton, wird es ein Erfolg, sonst ein Teilerfolg.';
+
+  @override
+  String get befragen_folge_gruendlich =>
+      'Du fragst gründlich: Ein falscher Ton ist frei.';
+
+  @override
+  String get befragen_vertrauen => 'Vertrauen';
+
+  @override
+  String get befragen_gesicht =>
+      'Hör zu und sieh ins Gesicht. Bei einem Satz passt es nicht.';
+
+  @override
+  String get befragen_gesicht_wahl =>
+      'Bei welchem Satz hat das Gesicht etwas anderes gesagt?';
+
+  @override
+  String get befragen_nochmal => 'Noch einmal';
+
+  @override
+  String get befragen_daneben =>
+      'Da war nichts. So ein Verdacht kostet Vertrauen.';
+
+  @override
+  String get befragen_schweigen =>
+      'Jetzt nichts sagen. Halte den Knopf gedrückt und das Schweigen aus.';
+
+  @override
+  String get befragen_halten => 'Gedrückt halten und schweigen';
+
+  @override
+  String get befragen_haelt => 'Nicht loslassen …';
+
+  @override
+  String get befragen_weiter => 'Weiter';
+
+  @override
+  String get befragen_zuhoeren => 'Zuhören';
+
+  @override
+  String get befragen_gut => 'Selbst gefragt, jeden Ton getroffen';
+
+  @override
+  String get befragen_halb => 'Selbst gefragt, mit einem Stolperer';
+
+  @override
+  String get befragen_protokoll => 'selbst gefragt';
+
+  @override
+  String get befragen_ueberspringen => 'Überspringen';
+
+  @override
+  String befragen_gewinn(int min) {
+    return 'Jeden Ton getroffen. Das spart $min Nachtminuten.';
   }
 }

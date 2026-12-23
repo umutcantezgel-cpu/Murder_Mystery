@@ -463,7 +463,10 @@ Jede Runde hat fünf Schritte. Mit „Dein Moment“ läuft sie etwas anders (n�
   keinen zweiten Versuch.
 - Danach **läuft die Figur sichtbar zum Ziel** und führt die Handlung aus. **Szene abkürzen** verkürzt nur die
   Darstellung, nie die Regeln.
-- **Befragungen sind würfelfrei.** Beim Suchen würfelst du den **Würfel**. Vorher zeigt die App die
+- **Befragungen sind würfelfrei, ihr fragt selbst.** Triff den richtigen Ton, achte aufs Gesicht, halte ein
+  Schweigen aus. Sitzt jeder Ton, spart das **3 Nachtminuten**. Wer stolpert oder überspringt, verliert nichts: Die
+  Aussage ist immer dieselbe.
+- Beim Suchen würfelst du den **Würfel**. Vorher zeigt die App die
   **Chancen**: Lupe (Erfolg), Glühbirne (Teilerfolg), Gespenst (Pech). Bei „reihum“ geht das Gerät dafür an den
   Würfelpaten.
 - **Gründlich suchen** gibt +2 auf den Wurf und kostet 2 Nachtminuten mehr. Eine **Marke** gibt

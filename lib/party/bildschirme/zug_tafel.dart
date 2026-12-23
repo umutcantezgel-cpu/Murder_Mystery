@@ -75,7 +75,7 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
         if (darf) ...[
           // Gibt es hier etwas zum Anfassen, geht es auch ganz ohne Würfel.
           if (handarbeit)
-            MKnopf(key: const Key('selbst-suchen'), text: oberflaeche.selbst_knopf, icon: Icons.search_rounded, gross: true, onPressed: () => selbstSuchen(context, s)),
+            MKnopf(key: const Key('selbst-suchen'), text: s.selbstFragen ? oberflaeche.befragen_knopf : oberflaeche.selbst_knopf, icon: s.selbstFragen ? Icons.forum_rounded : Icons.search_rounded, gross: true, onPressed: () => selbstSuchen(context, s)),
           MKnopf(text: s.ui('ui.zug.werfen'), gross: !handarbeit, art: handarbeit ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: wirf),
         ] else
           Text(oberflaeche.online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
@@ -134,7 +134,12 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
           if (handarbeit)
             Padding(
               padding: const EdgeInsets.only(top: MMass.s4),
-              child: Text('${oberflaeche.selbst_knopf}: ${s.gruendlich ? oberflaeche.selbst_folge_gruendlich : oberflaeche.selbst_folge}', style: t.leise),
+              child: Text(
+                s.selbstFragen
+                    ? '${oberflaeche.befragen_knopf}: ${s.gruendlich ? oberflaeche.befragen_folge_gruendlich : oberflaeche.befragen_folge}'
+                    : '${oberflaeche.selbst_knopf}: ${s.gruendlich ? oberflaeche.selbst_folge_gruendlich : oberflaeche.selbst_folge}',
+                style: t.leise,
+              ),
             ),
         ],
       ),
@@ -432,7 +437,12 @@ class Wurfwort extends StatelessWidget {
             Urteilsbalken(text: s.ui('ui.zug.${wurf.stufe.name}'), gut: wurf.stufe == Stufe.erfolg, farbe: farbe, auf: auf, groesse: gross ? (breit ? 58 : 40) : (breit ? 30 : 22)),
             Text(
               wurf.vonHand
-                  ? (wurf.stufe == Stufe.erfolg ? oberflaeche.selbst_gefunden : oberflaeche.selbst_mit_hilfe)
+                  ? switch ((s.selbstFragen, wurf.stufe == Stufe.erfolg)) {
+                      (true, true) => oberflaeche.befragen_gut,
+                      (true, false) => oberflaeche.befragen_halb,
+                      (false, true) => oberflaeche.selbst_gefunden,
+                      (false, false) => oberflaeche.selbst_mit_hilfe,
+                    }
                   : s.ui('ui.zug.rechnung', {'a': '${wurf.a}', 'b': '${wurf.b}', 'mod': '${wurf.mod}', 'summe': '${wurf.summe}', 'anlauf': '${wurf.anlauf}'}),
               style: t.leise,
             ),

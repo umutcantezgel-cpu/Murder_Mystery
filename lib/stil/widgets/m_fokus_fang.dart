@@ -74,6 +74,9 @@ abstract final class MFokus {
         _ => false,
       };
 
+  /// Gehört dieser Fokus zu etwas, womit niemand anfängt (Schließen, Schalter)?
+  static bool nebensache(FocusNode k) => _art(k) is RahmenNebensache;
+
   /// Liegt der Fokus auf einem Knopf, der gerade nichts tut?
   static bool gesperrt(FocusNode k) => switch (_art(k)) {
         RahmenKnopf(:final gesperrt) => gesperrt,

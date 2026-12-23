@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../party/daten.dart';
 import 'abdruck.dart';
+import 'befragen.dart';
 import 'brief.dart';
 import 'dietrich.dart';
 import 'faeden.dart';
@@ -33,7 +34,7 @@ class HandgriffSzene extends StatelessWidget {
   final ValueChanged<HandgriffErgebnis> onFertig;
   final VoidCallback? onZurueck;
 
-  /// Die Akte, in deren Räumen die Szene spielt; nur der Tathergang braucht sie.
+  /// Die Akte, in deren Räumen die Szene spielt; nur der Tathergang und das Befragen brauchen sie.
   final PartyDaten? daten;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
@@ -51,6 +52,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.befragen when daten != null => Befragen(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dietrich => Dietrich(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.reihe => ReiheLegen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.faeden => FadenSpannen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),

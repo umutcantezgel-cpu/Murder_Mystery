@@ -9,6 +9,7 @@ import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
+import '../einsatz/einsatz.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
@@ -39,15 +40,20 @@ class DetekteiSeite extends StatefulWidget {
 }
 
 class _DetekteiSeiteState extends State<DetekteiSeite> {
-  late Future<(List<AkteInfo>, Geschichte?)> _programm = _laden();
+  late Future<(List<AkteInfo>, Geschichte?, List<String>)> _programm = _laden();
 
-  /// Alle Akten und die lange Geschichte. Ist sie nicht zu lesen, stehen die Akten allein da.
-  static Future<(List<AkteInfo>, Geschichte?)> _laden() async {
+  /// Alle Akten, die lange Geschichte und die Nachteinsätze. Was davon nicht zu lesen ist, fehlt im
+  /// Programm; nur ohne die Akten geht es nicht.
+  static Future<(List<AkteInfo>, Geschichte?, List<String>)> _laden() async {
     final geschichte = Geschichte.laden().then<Geschichte?>((g) => g).catchError((Object e) {
       debugPrint('DETEKTEI geschichte fehler $e');
       return null;
     });
-    return (await AktenKatalog.laden(), await geschichte);
+    final naechte = Einsaetze.kennungen().catchError((Object e) {
+      debugPrint('DETEKTEI einsaetze fehler $e');
+      return const <String>[];
+    });
+    return (await AktenKatalog.laden(), await geschichte, await naechte);
   }
 
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
@@ -94,8 +100,27 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
-  List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, MetaStore meta) => [
+  /// Die Nachteinsätze als zweiter Film: gleich in die nächste offene Nacht, alle auf ihrer Seite.
+  Filmtitel _einsaetze(L l, List<String> naechte, MetaStore meta) {
+    final offen = naechte.where((n) => meta.einsatz(n) == null).firstOrNull;
+    final sterne = naechte.fold(0, (n, e) => n + (meta.einsatz(e)?.anzahl ?? 0));
+    return Filmtitel(
+      id: 'nacht',
+      titel: l.einsatz_titel,
+      zeile: l.einsatz_plakat,
+      marke: l.einsatz_umfang(naechte.length),
+      spielen: () => context.go(offen == null ? Routes.einsaetze : Routes.einsatzVon(offen)),
+      spielenText: offen == null ? l.einsatz_nochmal : l.einsatz_beginnen,
+      ansehen: () => context.go(Routes.einsaetze),
+      ansehenText: l.einsatz_alle,
+      vermerk: sterne == 0 ? null : l.einsatz_sterne(naechte.length * 3, sterne),
+      geloest: offen == null,
+    );
+  }
+
+  List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
+    if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,
@@ -113,13 +138,13 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   ];
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?)>(
+  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?, List<String>)>(
     future: _programm,
     builder: (context, snap) {
       final l = L.of(context);
       final meta = context.watch<MetaStore>();
-      final (akten, geschichte) = snap.data ?? (const <AkteInfo>[], null);
-      final filme = _filme(l, akten, geschichte, meta);
+      final (akten, geschichte, naechte) = snap.data ?? (const <AkteInfo>[], null, const <String>[]);
+      final filme = _filme(l, akten, geschichte, naechte, meta);
       final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
@@ -213,7 +238,6 @@ class _Leinwand extends StatelessWidget {
             children: [
               if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
               MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
-              MKnopf(text: l.einsatz_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.einsaetze)),
               MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
               MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, onPressed: () => context.go(Routes.profile)),
             ],
@@ -441,7 +465,6 @@ class _Handzettel extends StatelessWidget {
                     children: [
                       const TagesfallZettel(),
                       const SizedBox(height: MMass.s16),
-                      _Eintrag(bild: const Icon(Icons.nightlight_round, size: 30), titel: l.einsatz_titel, hinweis: l.einsatz_plakat, onTap: () => context.go(Routes.einsaetze)),
                       _Eintrag(
                         bild: const Icon(Icons.style_outlined, size: 30),
                         titel: l.detektei_sammlung,

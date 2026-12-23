@@ -126,7 +126,7 @@ class _NotizbuchSeiteState extends State<NotizbuchSeite> {
         children: [
           _Kopf(_s.ui('ui.zug.protokoll')),
           for (final w in _s.wuerfe)
-            _Wurfzeile(wurf: w, wozu: _wozu(w.id), garantie: w.garantie ? _s.ui('ui.zug.garantie_kurz') : null),
+            _Wurfzeile(wurf: w, gefragt: _s.selbstGefragt(w), wozu: _wozu(w.id), garantie: w.garantie ? _s.ui('ui.zug.garantie_kurz') : null),
         ],
       );
 
@@ -371,9 +371,12 @@ class _Zitat extends StatelessWidget {
 
 /// Ein Wurf: die Summe groß, daneben wie er ausging und wofür, rechts die beiden Würfel.
 class _Wurfzeile extends StatelessWidget {
-  const _Wurfzeile({required this.wurf, required this.wozu, required this.garantie});
+  const _Wurfzeile({required this.wurf, required this.gefragt, required this.wozu, required this.garantie});
 
   final Wurf wurf;
+
+  /// Von Hand, und zwar im Gespräch.
+  final bool gefragt;
   final String? wozu, garantie;
 
   @override
@@ -398,7 +401,7 @@ class _Wurfzeile extends StatelessWidget {
             SizedBox(width: gross ? 72 : 52, child: ExcludeSemantics(
                 child: w.vonHand
                     // Selbst nachgesehen statt gewürfelt: keine Augen, keine Summe.
-                    ? Align(alignment: Alignment.centerLeft, child: Icon(Icons.pan_tool_alt_rounded, size: 34, color: context.farben.akzent))
+                    ? Align(alignment: Alignment.centerLeft, child: Icon(gefragt ? Icons.forum_rounded : Icons.pan_tool_alt_rounded, size: 34, color: context.farben.akzent))
                     : Text('${w.summe}', style: t.titel.copyWith(fontSize: 38, height: 1, color: context.farben.akzent)),
               ),
             ),
@@ -406,7 +409,7 @@ class _Wurfzeile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text([w.stufe.wort, if (w.vonHand) oberflaeche.selbst_protokoll, ?garantie].join(' · '), style: t.text),
+                  Text([w.stufe.wort, if (w.vonHand) gefragt ? oberflaeche.befragen_protokoll : oberflaeche.selbst_protokoll, ?garantie].join(' · '), style: t.text),
                   if (wozu != null) Text(wozu!, style: t.leise),
                   if (gross && !w.vonHand) wuerfel,
                 ],
