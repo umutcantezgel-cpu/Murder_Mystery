@@ -988,6 +988,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));
   }();
 
+  /// Woher jeder Fund dieses Kapitels kommt.
+  late final Map<String, Herkunft> _herkunft = herkunftVon(_k);
+
   Sprecher? _sprecher(String wer) {
     if (_neue[wer] case final n?) return n;
     final s = _daten.szenario.suspectById[_daten.npcKennung[wer] ?? wer];
@@ -1056,6 +1059,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               stimme: _stimme,
               kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id),
               sprecher: _sprecher,
+              quelle: (f) => (wer: switch (_herkunft[f.id]?.person) { null => null, final p => _sprecher(p) }, wo: _herkunft[f.id]?.stelle),
               ich: switch (szene.von) { null => _ich, final m => (name: m.name, rolle: '', look: m.look) },
               onFertig: _szeneFertig,
             ),

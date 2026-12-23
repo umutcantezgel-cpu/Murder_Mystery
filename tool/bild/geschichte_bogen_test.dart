@@ -137,7 +137,7 @@ void main() {
           );
 
       Widget lesung(String id, List<Zeile> zeilen, {String? titel, List<Fakt> neu = const []}) =>
-          Lesung(titel: titel, zeilen: zeilen, neu: neu, sprecher: (w) => sprecher(id, w), ich: ich(id), onFertig: () {});
+          Lesung(titel: titel, zeilen: zeilen, neu: neu, sprecher: (w) => sprecher(id, w), ich: ich(id), onFertig: () {}, quelle: (f) => (wer: switch (herkunftVon(kapitel[id]!.kapitel)[f.id]?.person) { null => null, final p => sprecher(id, p) }, wo: herkunftVon(kapitel[id]!.kapitel)[f.id]?.stelle));
 
       Future<void> tippe(int mal) async {
         for (var i = 0; i < mal; i++) {
@@ -154,7 +154,22 @@ void main() {
       await bild('vorspann', vor('siegel_03', (_) => lesung('siegel_03', siegel.vorspann, titel: siegel.titel)));
       await bild('lesung1', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(1));
       await bild('lesung2', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(2));
-      await bild('funde', vor('siegel_03', (_) => lesung('siegel_03', const [], neu: voll.notizbuch.take(3).toList())));
+      {
+        final notizen = stand('ravensmoor_01').notizbuch;
+        Fakt von(FaktArt a, [bool blatt = false]) => notizen.firstWhere((f) => f.art == a && f.zeilen.isNotEmpty == blatt);
+        final funde = [von(FaktArt.ding), von(FaktArt.aussage), von(FaktArt.schrift, true), von(FaktArt.gedanke)];
+        for (final (i, f) in funde.indexed) {
+          await bild('funde_$i', vor('ravensmoor_01', (_) => lesung('ravensmoor_01', const [], neu: [f, if (i == 0) ...funde.skip(1)])));
+        }
+        await bild('funde_flug', vor('ravensmoor_01', (_) => lesung('ravensmoor_01', const [], neu: funde)), vorher: () async {
+          await t.tap(find.text('Weiter'));
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 120));
+          await bildJetzt('funde_flug_a');
+          await t.pump(const Duration(milliseconds: 100));
+          await bildJetzt('funde_flug_b');
+        });
+      }
       for (final (i, id) in ['siegel_03', 'ravensmoor_01', 'ravensmoor_09', 'schlosskeller_03'].indexed) {
         final k = kapitel[id]!.kapitel;
         // Einmal ganz am Anfang, sonst mit allem, was man wissen kann.
