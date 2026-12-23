@@ -265,8 +265,10 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     final nur = widget.nur;
     final einzeln = nur != null && nur >= 0 && nur < widget.kennungen.length ? widget.kennungen[nur] : null;
     final inSpalten = widget.nebeneinander && nur == null && widget.verborgen.isEmpty && kennungen.length > 2 && MRahmen.doppelseite(context);
-    // Drei oder fünf Berichte füllen drei Spalten, zwei oder vier füllen zwei.
-    final spalten = kennungen.length - 1 == 3 || kennungen.length - 1 > 4 ? 3 : 2;
+    // Drei oder fünf kurze Berichte füllen drei Spalten, zwei oder vier füllen zwei. Lange Texte brauchen Breite.
+    final berichte = kennungen.length - 1;
+    final kurz = inSpalten && kennungen.skip(1).every((k) => s.text(k).length < 320);
+    final spalten = kurz && (berichte == 3 || berichte > 4) ? 3 : 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
