@@ -2054,6 +2054,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (b == null) return;
     final map = scene.map;
     final faellt = _weather?.faellt ?? false;
+    scene.kulisse?.meer?.brandung(c, cull, t);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();
       c.clipPath(_freiluftWelt(scene));

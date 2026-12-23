@@ -218,13 +218,14 @@ class StaticScene {
             gelaender: gelaenderAt(x, y),
             hofmauer: _hofmauer(x, y),
             girlande: tall && _festlich(x, y),
+            zinnen: _zinnen(x, y, tall: tall),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
             x: x,
             y: y,
             depth: x + y + 1.0,
-            bounds: Iso.tileBounds(x, y, info.height, 2),
+            bounds: Iso.tileBounds(x, y, info.height + (info.zinnen == 0 ? 0 : 0.5), 2),
             height: info.height,
             tall: tall,
             wall: info,
@@ -260,13 +261,13 @@ class StaticScene {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y));
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y), zinnen: _zinnen(x, y, tall: tall));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
             y: y,
             depth: x + y + 1.0,
-            bounds: Iso.tileBounds(x, y, tall ? kWallTall : 0.7, 4),
+            bounds: Iso.tileBounds(x, y, (tall ? kWallTall : 0.7) + (info.zinnen == 0 ? 0 : 0.5), 4),
             height: tall ? kWallTall : 0.6,
             tall: tall,
             door: info,
@@ -516,6 +517,17 @@ class StaticScene {
   bool _festlich(int x, int y) => _festsaele.isNotEmpty && [map.roomAt(x, y + 1), map.roomAt(x + 1, y)].any((r) => r != null && _festsaele.contains(r.id));
 
   /// Wandkachel, die nur an Höfe und Plätze grenzt, nicht an ein Zimmer.
+  /// Zinnen auf den Außenmauern der Burg: hinten auf jeder hohen Mauer, vorn
+  /// nur auf der niedrigen Brüstung unter freiem Himmel. Zum Raum hin
+  /// aufgeschnittene Wände bleiben flach.
+  int _zinnen(int x, int y, {required bool tall}) {
+    if (scenario.theme.backdrop != 'burg') return 0;
+    bool leer(int dx, int dy) => map.charAt(x + dx, y + dy) == TileChar.void_;
+    if (tall) return (leer(0, -1) ? WallInfo.zinneNord : 0) | (leer(-1, 0) ? WallInfo.zinneWest : 0);
+    if (!_hofmauer(x, y)) return 0;
+    return (leer(0, 1) ? WallInfo.zinneSued : 0) | (leer(1, 0) ? WallInfo.zinneOst : 0);
+  }
+
   bool _hofmauer(int x, int y) {
     var hof = false;
     for (var dy = -1; dy <= 1; dy++) {

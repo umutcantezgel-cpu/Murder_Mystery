@@ -6,7 +6,9 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
+import 'kulisse_burg.dart';
 import 'kulisse_hoehe.dart';
+import 'kulisse_meer.dart';
 import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
@@ -34,7 +36,7 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter, this.baeume);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer);
 
   final List<KulissenStueck> stuecke;
 
@@ -43,6 +45,9 @@ class Kulisse {
 
   /// Bäume rund um die Karte (Mitte in Kacheln), für die Schatten am Morgen.
   final List<({double x, double y, double groesse})> baeume;
+
+  /// Meer mit bewegter Brandung (Kulisse `motel`).
+  final Meer? meer;
 
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
@@ -96,7 +101,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'duene' => 96.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -110,13 +115,16 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = art == 'keller' ? 7 : (art == 'hoehe' ? 13 : 11);
+  late final int reichweite = switch (art) { 'keller' => 7, 'hoehe' => 13, 'motel' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = art == 'keller' ? 1.6 : (art == 'hoehe' ? 5 : 3.5);
+  late final double dicht = switch (art) { 'keller' => 1.6, 'hoehe' => 5, 'motel' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
+
+  /// Strand und Meer um das Motel.
+  late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
 
   late final bool schnee = wetter == 'snow' || art == 'burg';
 
@@ -148,7 +156,7 @@ class _Plan {
     return c == TileChar.wall || c == TileChar.window;
   }
 
-  double deckkraft(int d) {
+  double deckkraft(num d) {
     if (d <= dicht) return 1;
     // Am Rand der Reichweite ganz durchsichtig: kein Umriss am Ende.
     final t = (1 - (d - dicht) / (reichweite - 0.5 - dicht)).clamp(0.0, 1.0);
@@ -255,7 +263,10 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+
+  /// Schlanke Dinge am Strand, die neben der Karte stehen dürfen.
+  static const _strand = {'rettungsturm', 'surfbretter', 'sonnenschirm'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -264,7 +275,8 @@ class _Plan {
     final d = abstand[t];
     if (d == null || deckkraft(d) < (a == 'laterne' ? 0.7 : 0.2)) return false;
     final hoehe = (_hoehen[a] ?? 1) * groesse;
-    final erlaubt = hoehe > 1.0 ? _hinten(x, y) : _niedrig(x, y, hoehe);
+    if (meer case final m? when a != 'sperre' && a != 'auto' && m.tiefe(x + 0.5, y + 0.5) > -0.7) return false;
+    final erlaubt = hoehe > 1.0 && !_strand.contains(a) ? _hinten(x, y) : _niedrig(x, y, hoehe);
     if (!erlaubt || !_frei(x, y, rand)) return false;
     belegt.add(t);
     dinge.add(_Ding(a, x, y, groesse, _hoehen[a] ?? 1, rng.nextUint32(), farbe: farbe));
@@ -273,6 +285,8 @@ class _Plan {
         ..add(GlowLight(x + 0.5, y + 0.5, 2.3, 4.2, const Color(0xFF5FD8F2), 1.0))
         ..add(GlowLight(x + 0.5, y + 0.5, 2.0, 2.4, const Color(0xFFFF7CB8), 0.7));
     }
+    if (a == 'sperre') lichter.add(GlowLight(x + 0.5, y + 0.5, 0.72, 1.5, const Color(0xFFFFA63D), 0.9));
+    if (a == 'rundturm') lichter.add(GlowLight(x + 0.9, y + 0.9, 1.7 * groesse, 2.6 * groesse, const Color(0xFFFFB661), 0.75));
     if (a == 'laterne') {
       lichter.add(GlowLight(x + 0.5 + versatz, y + 0.5 + versatz, 2.55, 2.9, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 1.0));
     }
@@ -309,6 +323,17 @@ class _Plan {
       if (abstand[t]! <= 1) boden[t] = 'fels';
     }
     _flaeche('kies', -4, -r, -3, h + r);
+    // Vom Burgtor führt ein Weg hinüber zur Straße.
+    for (var x = 0; x < w; x++) {
+      final y = [for (var y = 0; y < h; y++) y].where((y) => map.charAt(x, y) != TileChar.void_).firstOrNull;
+      if (y == null || !{TileChar.door, TileChar.lockedDoor}.contains(map.charAt(x, y))) continue;
+      _flaeche('kies', x, -5, x + 1, y - 1);
+      _flaeche('kies', -3, -5, x + 1, -4);
+    }
+    // Rundtürme an den Ecken, der dickste mit der Wendeltreppe in der Mitte.
+    for (final (x, y, g) in _burgecken()) {
+      setze('rundturm', x, y, rng, groesse: g, rand: 1);
+    }
     for (var y = -r + 2; y < h + r; y += 7) {
       setze('laterne', -5, y, rng);
     }
@@ -320,6 +345,18 @@ class _Plan {
       }
       if (d >= 2 && rng.chance(0.06)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.7, rand: 1);
     }
+  }
+
+  /// Äußere Ecken der Burg, hinter denen ein Turm nichts verdeckt.
+  List<(int, int, double)> _burgecken() {
+    int? oben(int x) => [for (var y = 0; y < h; y++) y].where((y) => map.charAt(x, y) != TileChar.void_).firstOrNull;
+    final liste = <(int, int, double)>[(-1, -1, 1.0), (w, -2, 0.92), (-2, h - 1, 0.92)];
+    // Wo die Nordmauer zurückspringt und wieder vorkommt, steht der Treppenturm.
+    for (var x = 1; x < w; x++) {
+      final a = oben(x - 1), b = oben(x);
+      if (a != null && b != null && a > b + 1) liste.add((x - 2, b - 1, 1.22));
+    }
+    return liste;
   }
 
   void _garten(Rng rng) {
@@ -444,7 +481,7 @@ class _Plan {
   void _motel(Rng rng) {
     final r = reichweite;
     // Gehweg, vierspurige Küstenstraße im Süden, Rasenstreifen hinter dem Haus.
-    _flaeche('rasen', -r, -2, w + r, -1);
+    _flaeche('rasen', -r, -2, w, -1);
     _flaeche('beton', -r, h, w + r, h);
     _flaeche('asphalt', -r, h + 1, w + r, h + 4);
     _flaeche('beton', -r, h + 5, w + r, h + 5);
@@ -454,6 +491,19 @@ class _Plan {
     }
     for (var x = 3; x < w; x += 10) {
       setze('laterne', x, -3, rng);
+    }
+    // Die Brücke zum Festland ist gesperrt, am Strand hat alles zu.
+    final auf = meer!.bruecke.left.ceil();
+    for (final y in const [1, 2, 3, 4]) {
+      setze('sperre', auf, h + y, rng);
+    }
+    if (setze('rettungsturm', w + 3, 12, rng, rand: 1)) lichter.add(GlowLight(w + 4.3, 13.4, 1.25, 3.6, const Color(0xFFFFD79A), 0.55));
+    setze('surfbretter', w + 3, 6, rng, rand: 1);
+    for (final y in const [1, 15, 17]) {
+      setze('sonnenschirm', w + 3, y, rng);
+    }
+    for (final l in meer!.steglampen) {
+      lichter.add(GlowLight(l.dx, l.dy, 0.9, 2.6, const Color(0xFFFFD79A), 0.75));
     }
     // Das Wahrzeichen des Motels leuchtet an der Einfahrt.
     setze('neonpalme', -2, h - 5, rng, rand: 1);
@@ -563,7 +613,7 @@ class _Plan {
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
-    ]);
+    ], meer);
   }
 
   Picture _versetzt(Picture welt) {
@@ -614,6 +664,7 @@ class _Plan {
       _uebergang(c, t);
     }
     if (blick == null && zug == null) _kontaktschatten(c, tiles);
+    meer?.male(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
@@ -996,6 +1047,9 @@ class _Plan {
       case 'auto':
         _schattenOval(pen, 0.5, 0.55, 0.62);
         props.paint(c, PropDef(type: 'car', x: d.x, y: d.y, color: d.farbe));
+      case 'rundturm':
+        weicherFleck(c, pen.p(0.9, 0.7, 0), 86, 40, 0, const Color(0xFF16233C), 0.5);
+        maleRundturm(pen, pal, rng, schnee: schnee);
       case 'tanne':
         _tanne(pen, rng);
       case 'palme':
@@ -1013,6 +1067,14 @@ class _Plan {
         _neonpalme(pen);
       case 'mauer':
         _mauerkrone(pen);
+      case 'sperre':
+        meer!.sperre(pen);
+      case 'rettungsturm':
+        meer!.rettungsturm(pen);
+      case 'surfbretter':
+        meer!.surfbretter(pen);
+      case 'sonnenschirm':
+        meer!.sonnenschirm(pen);
       case 'wipfel':
         blick!.wipfel(pen, rng);
       case 'haus':

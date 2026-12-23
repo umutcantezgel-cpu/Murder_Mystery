@@ -2,10 +2,11 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:mordakte_core/mordakte_core.dart' show RoomDef;
+import 'package:mordakte_core/mordakte_core.dart' show RoomDef, Rng;
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
+import 'kulisse_burg.dart' show burgstein;
 import 'palette.dart';
 import 'zug.dart';
 
@@ -84,6 +85,10 @@ class WallInfo {
   /// Wimpel und Lichterkette unter der Decke (Festsaal).
   final bool girlande;
 
+  /// Zinnen an der Außenkante der Burgmauer (Summe aus [zinneNord] und so weiter).
+  final int zinnen;
+  static const zinneNord = 1, zinneWest = 2, zinneSued = 4, zinneOst = 8;
+
   const WallInfo({
     required this.x,
     required this.y,
@@ -104,6 +109,7 @@ class WallInfo {
     this.gelaender = 0,
     this.hofmauer = false,
     this.girlande = false,
+    this.zinnen = 0,
   });
 
   WallInfo niedrig() => WallInfo(
@@ -135,6 +141,7 @@ class WallInfo {
         if (fuge) 'j',
         if (hofmauer && !tall) 'm',
         if (girlande) 'l',
+        if (zinnen != 0) 'z$zinnen',
         if (schnee) 'w${(x * 3 + y * 5) % 4}',
         if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
         if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
@@ -173,7 +180,10 @@ class DoorInfo {
   /// Wimpel und Lichterkette laufen über den Sturz weiter.
   final bool girlande;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false, this.girlande = false});
+  /// Zinnen über dem Burgtor, siehe [WallInfo.zinnen].
+  final int zinnen;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false, this.girlande = false, this.zinnen = 0});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -206,6 +216,7 @@ class WallPainter {
     }
     _krone(c, w, x, y, h);
     if (w.schnee && w.tall) _schneehaube(c, w, x, y, h);
+    if (w.zinnen != 0) _zinnenkranz(c, w.x, w.y, h, w.zinnen, w.tall ? 0.42 : 0.27);
     // Lichtkante an der Ecke zwischen beiden Seiten.
     if (w.south && w.east) {
       c.drawLine(
@@ -215,6 +226,27 @@ class WallPainter {
           ..color = withAlpha(shade(pal.wand, 0.5), 0.35)
           ..strokeWidth = 1.1,
       );
+    }
+  }
+
+  /// Brustwehr mit einer Zinne je Kachel an der Außenkante der Burgmauer.
+  void _zinnenkranz(Canvas c, int wx, int wy, double h, int seiten, double hoch) {
+    final pen = IsoPen(c, wx.toDouble(), wy.toDouble());
+    final stein = burgstein(pal);
+    final schnee = wetter == 'snow';
+    const dick = 0.3, weiss = Color(0xFFDDE6F2);
+    void block(double u0, double v0, double u1, double v1, double z0, double z1, int nr) {
+      pen.box(u0, v0, u1, v1, z0, z1, stein, top: shade(stein, 0.16));
+      pen.quader(u0, v0, u1, v1, z0, z1, stein, Rng(nr), lage: 0.13, stein: 0.26);
+      if (schnee) pen.box(u0 - 0.015, v0 - 0.015, u1 + 0.02, v1 + 0.02, z1, z1 + 0.045, weiss, top: shade(weiss, 0.1), eastC: const Color(0xFF9FB0CC));
+    }
+
+    final nr = (wx % 4) * 7 + (wy % 4) * 3 + 11;
+    final brust = h + hoch * 0.36, oben = h + hoch;
+    for (final (seite, laengs, rand) in const [(WallInfo.zinneNord, true, 0.0), (WallInfo.zinneWest, false, 0.0), (WallInfo.zinneSued, true, 1 - dick), (WallInfo.zinneOst, false, 1 - dick)]) {
+      if (seiten & seite == 0) continue;
+      laengs ? block(0, rand, 1, rand + dick, h, brust, nr) : block(rand, 0, rand + dick, 1, h, brust, nr + 1);
+      laengs ? block(0.22, rand, 0.78, rand + dick, brust, oben, nr + 2) : block(rand, 0.22, rand + dick, 0.78, brust, oben, nr + 3);
     }
   }
 
@@ -1610,12 +1642,12 @@ class WallPainter {
       if (d.alongX) {
         pen.worldBox(0.05, 0.44, 0.95, 0.56, 0, zTop, wood);
         Offset at(double u, double z) => pen.w(u, 0.56, z);
-        _doorPanels(c, at, zTop, 0.05, 0.95, wood);
+        _tuerblatt(c, at, zTop, 0.05, 0.95, wood, d);
         _lock(c, at, 0.8, zTop * 0.48);
       } else {
         pen.worldBox(0.44, 0.05, 0.56, 0.95, 0, zTop, wood);
         Offset at(double u, double z) => pen.w(0.56, 1 - u, z);
-        _doorPanels(c, at, zTop, 0.05, 0.95, shade(wood, -0.2));
+        _tuerblatt(c, at, zTop, 0.05, 0.95, shade(wood, -0.2), d);
         _lock(c, at, 0.8, zTop * 0.48);
       }
     } else if (d.locked && open) {
@@ -1635,6 +1667,7 @@ class WallPainter {
       final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil, fuge: d.fuge);
       _krone(c, sturz, fx, fy, kWallTall);
       if (d.schnee) _schneehaube(c, sturz, fx, fy, kWallTall);
+      if (d.zinnen != 0) _zinnenkranz(c, d.x, d.y, kWallTall, d.zinnen, 0.42);
       // In der Hecke ein weißes Gartentor, sonst Holzzarge.
       final trim = d.stil == WandStil.hecke || d.stil == WandStil.glas ? const Color(0xFFC9CEC2) : mix(pal.trim, pal.darkWood, 0.5);
       if (d.alongX) {
@@ -1689,10 +1722,30 @@ class WallPainter {
       return w(p.dx, p.dy, z);
     }
 
-    if (hoehe > 0.5) _doorPanels(c, at, hoehe, 0.0, 1.0, flaeche);
+    if (hoehe > 0.5) _tuerblatt(c, at, hoehe, 0.0, 1.0, flaeche, d);
     final knauf = at(0.86, hoehe * 0.48);
     c.drawCircle(knauf, 1.6, Paint()..color = const Color(0xFFC8A24A));
     c.drawCircle(knauf.translate(-0.4, -0.4), 0.6, Paint()..color = withAlpha(const Color(0xFFFFFFFF), 0.6));
+  }
+
+  /// Türblatt: Füllungen im Haus, in Mauern aus Bruchstein schwere Bohlen mit
+  /// Eisenbändern und Nägeln.
+  void _tuerblatt(Canvas c, _FaceAt at, double h, double u0, double u1, Color wood, DoorInfo d) {
+    if (d.zinnen == 0 && d.stil != WandStil.stein) return _doorPanels(c, at, h, u0, u1, wood);
+    final b = u1 - u0;
+    void bohle(int von, int bis, double k) =>
+        c.drawPath(Path()..addPolygon([at(u0 + b * von / 5, 0.01), at(u0 + b * bis / 5, 0.01), at(u0 + b * bis / 5, h), at(u0 + b * von / 5, h)], true), Paint()..color = shade(wood, k));
+    bohle(0, 5, -0.08);
+    bohle(1, 2, 0.05);
+    bohle(3, 4, 0.08);
+    c.drawPoints(PointMode.lines, [for (var i = 1; i < 5; i++) for (final z in [0.02, h]) at(u0 + b * i / 5, z)], Paint()..color = withAlpha(shade(wood, -0.7), 0.8)..strokeWidth = 0.9);
+    final baender = Path(), naegel = <Offset>[];
+    for (final z in [h * 0.2, h * 0.52, h * 0.84]) {
+      baender.addPolygon([at(u0, z - 0.035), at(u0 + b * 0.94, z - 0.02), at(u0 + b * 0.94, z + 0.02), at(u0, z + 0.035)], true);
+      naegel.addAll([for (var i = 0; i < 5; i++) at(u0 + b * (i + 0.5) / 5, z)]);
+    }
+    c.drawPath(baender, Paint()..color = const Color(0xFF2B2D33));
+    c.drawPoints(PointMode.points, naegel, Paint()..color = const Color(0xFF858C98)..strokeWidth = 1.6..strokeCap = StrokeCap.round);
   }
 
   void _doorPanels(Canvas c, _FaceAt at, double h, double u0, double u1, Color wood) {
