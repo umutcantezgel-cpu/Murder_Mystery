@@ -1,5 +1,6 @@
 {
  "schlosskeller": {
+  "ahmet": ["charles", 0], "fatma": ["eponine", 0], "olli": ["michael", -1.5], "can": ["george", 2.5],
   "enes": ["george", 1], "meryem": ["fantine", 0], "murat": ["paul", 1], "serkan": ["michael", 1]
  },
  "gewoelbe": {

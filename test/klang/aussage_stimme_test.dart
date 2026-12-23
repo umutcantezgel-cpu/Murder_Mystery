@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/bildschirme/befragung.dart';
 import 'package:mordakte/party/bildschirme/gespraech_szene.dart';
 import 'package:mordakte/party/bildschirme/solo_gespraeche.dart';
 import 'package:mordakte/party/sitzung.dart';
@@ -113,6 +114,46 @@ void main() {
     await t.pump();
     await t.pump();
     expect(ablauf, ['ravensmoor/$erste', 'still', 'ravensmoor/${s.gespraech!.kennung}']);
+    await t.pumpWidget(const SizedBox());
+    s.dispose();
+  });
+
+  testWidgets('Befragung im Schlosskeller: Die Antwort spricht, sobald gefragt ist, ältere nur auf Knopfdruck', (t) async {
+    final ablauf = <String>[];
+    Stimme.testStimme = () => _Stimme(ablauf);
+    addTearDown(() => Stimme.testStimme = null);
+    addTearDown(() => Aufnahmen.instanz.verzeichnis = const {});
+    // Ein zweiter gleicher Abend verrät vorab, was die Figuren antworten.
+    final [s, vorab] = [for (var i = 0; i < 2; i++) neueSitzung(rollen: 4, solo: true)];
+    for (final x in [s, vorab]) {
+      spieleBis(x, PartyPhase.gespraeche);
+    }
+    final eins = s.befragungen.firstWhere((k) => k.pflicht);
+    final zwei = s.befragungen.firstWhere((k) => !k.pflicht);
+    s.befragen(eins.id, 0);
+    for (final k in [eins, zwei]) {
+      vorab.befragen(k.id, 0);
+    }
+    Aufnahmen.instanz.verzeichnis = {
+      'schlosskeller': {for (final k in vorab.befragungen) if (k.antwort case final a?) k.id: Aufnahmen.pruefsumme(a.join(' '))},
+    };
+    vorab.dispose();
+    s.stimmeAn = true;
+    await t.pumpWidget(MaterialApp(
+      theme: ThemeData.dark(),
+      home: Scaffold(body: SingleChildScrollView(child: ListenableBuilder(listenable: s, builder: (_, _) => BefragungsListe(sitzung: s, onFrage: s.befragen)))),
+    ));
+    await t.pump();
+    expect(ablauf, isEmpty);
+    expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
+    await t.ensureVisible(find.byKey(ValueKey('wahl-${zwei.id}')));
+    await t.tap(find.byKey(ValueKey('wahl-${zwei.id}')));
+    await t.pump();
+    await t.ensureVisible(find.text(zwei.fragen.first));
+    await t.tap(find.text(zwei.fragen.first));
+    await t.pump();
+    await t.pump();
+    expect(ablauf, ['schlosskeller/${zwei.id}']);
     await t.pumpWidget(const SizedBox());
     s.dispose();
   });

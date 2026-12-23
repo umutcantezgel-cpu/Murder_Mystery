@@ -12,14 +12,14 @@ import 'stimme.dart';
 final _de = LDe();
 
 /// Hörknopf zu einer Aussage: Die Figur spricht sie mit ihrer eigenen Stimme.
-/// Mit [vonSelbst] beginnt sie, sobald die Aussage zu sehen ist und die
+/// Mit [vonSelbst] beginnt sie an dieser Stelle der Reihe, sobald die Aussage zu sehen ist und die
 /// Erzählerstimme an ist. Ohne Aufnahme gibt es keinen Knopf.
 class AussageStimme extends StatefulWidget {
-  const AussageStimme({super.key, required this.sitzung, required this.kennung, required this.text, this.vonSelbst = false});
+  const AussageStimme({super.key, required this.sitzung, required this.kennung, required this.text, this.vonSelbst});
 
   final PartySitzung sitzung;
   final String kennung, text;
-  final bool vonSelbst;
+  final int? vonSelbst;
 
   @override
   State<AussageStimme> createState() => _AussageStimmeState();
@@ -42,8 +42,11 @@ class _AussageStimmeState extends State<AussageStimme> {
 
   /// Nach dem Aufbau: Der Erzähler auf demselben Bildschirm hat das erste Wort.
   void _vonSelbst() {
-    if (!widget.vonSelbst || !_da) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    final stelle = widget.vonSelbst;
+    if (stelle == null || !_da) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // Wer sich zuerst anstellt, spricht zuerst.
+      if (stelle > 0) await Future<void>.delayed(Duration(milliseconds: 30 * stelle));
       if (mounted && s.stimmeAn && !_spricht) unawaited(_sprich());
     });
   }
@@ -74,11 +77,26 @@ class _AussageStimmeState extends State<AussageStimme> {
   @override
   Widget build(BuildContext context) {
     if (!_da) return const SizedBox.shrink();
-    return IconButton(
-      onPressed: _spricht ? _halt : () => unawaited(_sprich()),
-      tooltip: _spricht ? _de.aussage_halt : _de.aussage_hoeren,
-      icon: Icon(_spricht ? Icons.stop_rounded : Icons.volume_up_rounded),
-      color: _spricht ? MRoh.stempelRot : MRoh.tinte,
+    return ValueListenableBuilder(
+      valueListenable: Erzaehlerstimme.amWort,
+      builder: (context, amWort, _) {
+        // Liegen mehrere Aussagen auf dem Tisch, warten die übrigen, bis sie an der Reihe sind.
+        final wartet = _spricht && _stimme is Erzaehlerstimme && amWort != _stimme;
+        return IconButton(
+          onPressed: _spricht ? _halt : () => unawaited(_sprich()),
+          tooltip: _spricht ? _de.aussage_halt : _de.aussage_hoeren,
+          icon: Icon(wartet
+              ? Icons.more_horiz_rounded
+              : _spricht
+                  ? Icons.stop_rounded
+                  : Icons.volume_up_rounded),
+          color: wartet
+              ? MRoh.tinteLeise
+              : _spricht
+                  ? MRoh.stempelRot
+                  : MRoh.tinte,
+        );
+      },
     );
   }
 }
