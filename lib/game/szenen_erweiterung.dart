@@ -214,6 +214,10 @@ class SzenenUmgebung {
   final Color mitte, rand;
   const SzenenUmgebung({required this.mitte, required this.rand});
 
+  /// Dunkler Grund für Szenen, die in einem schwarzen Bildkasten laufen
+  /// (Diashow, Rückblende): Das Gelände läuft weich in den Kasten aus.
+  static const nacht = SzenenUmgebung(mitte: Color(0xFF17141C), rand: Color(0xFF0B0A0E));
+
   @override
   bool operator ==(Object other) => other is SzenenUmgebung && other.mitte == mitte && other.rand == rand;
 

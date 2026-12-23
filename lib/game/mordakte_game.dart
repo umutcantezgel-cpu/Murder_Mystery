@@ -14,6 +14,7 @@ import 'iso_math.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
 import 'scene/figure_painter.dart';
+import 'scene/fussspuren.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
 import 'szenen_erweiterung.dart';
@@ -261,6 +262,9 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Sonne am Morgen draußen ([SzenenLicht.tag]), sonst `null`.
   Morgensonne? _sonne;
+
+  /// Spuren der hervorgehobenen Personen (Rückblende).
+  Fussspuren? _spuren;
 
   /// Ruhige Stellen aus dem [Standbild] statt jedes Mal neu (Tests und
   /// Messungen vergleichen beides).
@@ -2318,6 +2322,11 @@ class MordakteGame extends Game with KeyboardEvents {
     );
     // Umrisse und Hervorhebungen über der Dunkelheit (Rückblende)
     final ext = _ext!;
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
+      if ((ext.hervorhebung(n.id) ?? 0) <= 0) continue;
+      if (_tracks['n:${n.id}'] case final tr?) (_spuren ??= Fussspuren()).merke(n.id, tr.x, tr.y, t);
+    }
+    _spuren?.male(canvas, t, _pal.accent);
     for (final n in _world?.npcs ?? const <NpcView>[]) {
       final h = ext.hervorhebung(n.id);
       if (h == null) continue;
