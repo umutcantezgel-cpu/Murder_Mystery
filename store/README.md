@@ -86,6 +86,12 @@ jeweiligen Sprache auf. Die englischen Titel der Akten stehen in `content/sprach
 - `metadata/android/<sprache>/` und `metadata/ios/<sprache>/`
 - `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`, danach neu aufnehmen
 
+## Angabe zu KI
+Steam verlangt sie (`steam/inhaltsumfrage.md`). Bei Google Play gilt die Regel zu KI-Inhalten für Apps, die während der
+Nutzung Inhalte erzeugen, das tut Mordakte nicht. Ein Pflichtfeld für vorab erzeugte Inhalte war im Dezember 2026 weder
+bei Google noch bei Apple zu finden. Dieselbe Aussage wie bei Steam steht darum auf der Webseite unter „Hilfe“ und in den
+Prüfhinweisen für Apple. Fragt ein Formular danach, denselben Text nehmen. Ändert sich eine Stelle, alle drei anpassen.
+
 ## Anforderungen der Stores (Stand Dezember 2026)
 - Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
 - Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das neueste stabile Xcode

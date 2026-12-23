@@ -25,7 +25,8 @@ args=(--release --no-codesign --build-number "${MORDAKTE_BUILD_NUMMER:-${GITHUB_
 while IFS= read -r zeile; do
   if [ -n "$zeile" ]; then args+=("$zeile"); fi
 done < <(bash tool/ci/dart_defines.sh)
-flutter build ipa "${args[@]}"
+# Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+flutter build ipa "${args[@]}" || { sleep 20; flutter build ipa "${args[@]}"; }
 
 archiv=build/ios/archive/Runner.xcarchive
 test -d "$archiv"

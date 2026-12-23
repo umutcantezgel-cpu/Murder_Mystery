@@ -16,7 +16,8 @@ args=(--release --build-number "${GITHUB_RUN_NUMBER:-1}")
 while IFS= read -r zeile; do
   if [ -n "$zeile" ]; then args+=("$zeile"); fi
 done < <(bash tool/ci/dart_defines.sh)
-flutter build apk "${args[@]}"
+# Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+flutter build apk "${args[@]}" || { sleep 20; flutter build apk "${args[@]}"; }
 mkdir -p build/release
 cp build/app/outputs/flutter-apk/app-release.apk build/release/mordakte.apk
 (cd build/release && sha256sum mordakte.apk >mordakte.apk.sha256)

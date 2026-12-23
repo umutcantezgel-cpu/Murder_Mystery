@@ -1,7 +1,9 @@
-No account or login is needed. The game is available in German and English. To switch, open the profile ("Profil") on the start page and choose English under "Sprache".
+No account or login is needed. The game is available in English and German and follows the language of the device on first launch. You can switch in the profile on the start page.
 
 Quickest way to see the game: enter any name on first launch, then tap "Investigate now" ("Sofort ermitteln" in German). This starts a solo case with bots.
 
 Online play needs a second device: on the first, tap "New evening", choose a case, then "Everyone on their own device" and "Open room". On the second, tap "Join" and enter the room code. There is no matchmaking, no chat and no user-generated content visible to strangers; the only free text is a player name shown to people who were given the room code.
+
+The game does not generate any content with AI at runtime; bots follow fixed rules. Texts, artwork, music and voices were made beforehand with the help of AI tools and are part of the app.
 
 The privacy policy is also in the app: Profil, then "Datenschutz und Impressum".
