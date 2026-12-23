@@ -8,7 +8,7 @@ import '../party_widgets/hilfe.dart';
 
 void main() {
   test('Jede Klangquelle ist gebacken', () {
-    for (final name in Klangquellen.dinge.values) {
+    for (final name in [...Klangquellen.dinge.values, ...Klangquellen.raeume.values]) {
       expect(File('assets/klang/musik/$name.ogg').existsSync(), isTrue, reason: name);
     }
   });

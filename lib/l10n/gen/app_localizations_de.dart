@@ -7474,4 +7474,89 @@ class LDe extends L {
   String geschichte_antwort_von(String name) {
     return 'Antwort von $name';
   }
+
+  @override
+  String get handgriff_funk_hilfe =>
+      'Dreh am Knopf. Schließt sich das grüne Auge, ist da jemand.';
+
+  @override
+  String get handgriff_funk_steht => 'Das steht jetzt im Buch.';
+
+  @override
+  String get handgriff_funk_andere => 'Der gehört nicht dazu. Such weiter.';
+
+  @override
+  String get handgriff_funk_morse => 'Morsezeichen. Schreib sie mit.';
+
+  @override
+  String get handgriff_funk_mitschreiben => 'Mitschreiben';
+
+  @override
+  String get handgriff_funk_tafel =>
+      'Der Streifen zeigt den Buchstaben. Such ihn auf der Tafel.';
+
+  @override
+  String get handgriff_funk_tipp => 'Dort, wo es leuchtet, sendet jemand.';
+
+  @override
+  String get handgriff_funk_tipp_tafel => 'Einer von diesen ist es.';
+
+  @override
+  String get handgriff_funk_fertig => 'Buch auswerten';
+
+  @override
+  String get handgriff_glas_hilfe =>
+      'Zieh das Glas über die Wand und folge der Stimme. Was leise wird, verstehst du nicht.';
+
+  @override
+  String get handgriff_glas_beginn => 'Lauschen';
+
+  @override
+  String get handgriff_glas_wieder => 'Weiter lauschen';
+
+  @override
+  String get handgriff_glas_luecke =>
+      'Da fehlt noch etwas Wichtiges. Sie fangen gleich wieder davon an.';
+
+  @override
+  String get handgriff_glas_tipp =>
+      'Eine Runde lang siehst du, wo die Stimme ist.';
+
+  @override
+  String get handgriff_glas_leise =>
+      'Jetzt wird geflüstert. Du musst ganz nah heran.';
+
+  @override
+  String get handgriff_geraeusch_hilfe =>
+      'Tipp auf eine Stelle im Band, dann probier die Sachen auf dem Tisch.';
+
+  @override
+  String get handgriff_geraeusch_legen => 'Hinlegen';
+
+  @override
+  String get handgriff_geraeusch_vergleich => 'Alles vergleichen';
+
+  @override
+  String get handgriff_geraeusch_echt => 'Das ist echt';
+
+  @override
+  String handgriff_geraeusch_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Stellen klingen anders.',
+      one: 'Eine Stelle klingt anders.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_geraeusch_tipp =>
+      'Eine Stelle ist jetzt richtig belegt.';
+
+  @override
+  String get handgriff_geraeusch_band => 'Band';
+
+  @override
+  String get handgriff_geraeusch_tisch => 'Tisch';
 }

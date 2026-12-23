@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, tastenMitte;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -142,7 +142,7 @@ class Klang {
   /// Lädt Musik, Einsatz oder Atmosphäre [name] einmal; `null` bei Fehlern.
   Future<AudioSource?> _hole(String name) => _laedt[name] ??= () async {
         try {
-          return await SoLoud.instance.loadAsset('assets/klang/musik/$name.ogg', mode: LoadMode.disk);
+          return await SoLoud.instance.loadAsset('assets/klang/${musikDatei(name)}', mode: LoadMode.disk);
         } catch (e) {
           debugPrint('Klang $name fehlt: $e');
           // Im Browser war vielleicht nur kurz das Netz weg: Der nächste Wunsch versucht es neu.
@@ -298,18 +298,50 @@ class Klang {
     spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), spuerbar: false);
   }
 
+  SoundHandle? _einmalGriff;
+  int _einmalNr = 0;
+
+  /// Spielt genau diese Datei (`donner2`, `szene_hufe`, `fern_bahn1`), jedes Mal
+  /// gleich: für Rätsel, in denen man Geräusche vergleicht. Was vorher so klang,
+  /// hört auf.
+  void einmal(String datei, {double laut = 1, double tonhoehe = 1}) {
+    einmalStopp();
+    if (!_bereit || !an.value) return;
+    final nr = _einmalNr;
+    void los(AudioSource? q) {
+      if (q == null || nr != _einmalNr || !an.value) return;
+      _versuche((s) {
+        final h = _einmalGriff = s.play(q, volume: (laut * effekte * (datei.startsWith('fern_') ? 2.2 : 1)).clamp(0.0, 1.6));
+        if (tonhoehe != 1) s.setRelativePlaySpeed(h, tonhoehe);
+      });
+    }
+
+    if (datei.startsWith('fern_') || datei.startsWith('szene_')) return unawaited(_hole(datei).then(los));
+    final m = RegExp(r'^(.*?)(\d*)$').firstMatch(datei)!, fassungen = _geraeusche[m[1]];
+    if (fassungen != null && fassungen.isNotEmpty) los(fassungen[((int.tryParse(m[2]!) ?? 1) - 1).clamp(0, fassungen.length - 1)]);
+  }
+
+  void einmalStopp() {
+    _einmalNr++;
+    if (_einmalGriff case final h?) _ausblenden(h, const Duration(milliseconds: 90));
+    _einmalGriff = null;
+  }
+
   // --- Atmosphäre --------------------------------------------------------------------
 
   SoundHandle? _atmoGriff;
   String? _atmoName;
   String? _atmoKarte;
   String? _atmoGrund;
+  String? _atmoRaum;
+  bool _grundGilt = false;
 
   /// Atmosphäre der Karte (`atmo_regen` …), solange sie zu sehen ist; `null`
   /// gibt an [grundAtmosphaere] zurück. Blendet in 1,5 s über.
   void atmosphaereSpielen(String? name) {
     _atmoKarte = name;
     if (name == null) {
+      _atmoRaum = null;
       _orte = const {};
       _imHaus = 1;
       _orteStellen(const Duration(milliseconds: 600));
@@ -317,25 +349,35 @@ class Klang {
     _atmoStellen();
   }
 
+  /// Atmosphäre des Raums, in dem die eigene Figur gerade steht (Grabkammer,
+  /// Regie). Geht allem anderen vor; `null`: Hier klingt es wie überall.
+  void raumAtmosphaere(String? name) {
+    if (name == _atmoRaum) return;
+    _atmoRaum = name;
+    _atmoStellen();
+  }
+
   /// Atmosphäre des Abends oder der Detektei, wenn keine Karte eine eigene hat.
-  void grundAtmosphaere(String? name) {
+  /// Mit [gilt] behält sie auch auf der Karte recht.
+  void grundAtmosphaere(String? name, {bool gilt = false}) {
     _atmoGrund = name;
+    _grundGilt = gilt && name != null;
     _atmoStellen();
   }
 
   /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
   /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
-  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen'};
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan'};
 
   /// Was von draußen kommt und im Haus leiser wird.
-  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen'};
+  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_sonntag'};
 
   double _imHaus = 1;
   double get _atmoLaut => atmosphaere * _unterStimme * (_vonDraussen.contains(_atmoName) ? _imHaus : 1);
 
   void _atmoStellen() {
     if (!_bereit) return;
-    final wunsch = !an.value ? null : (_eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
+    final wunsch = !an.value ? null : _atmoRaum ?? (_grundGilt || _eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
     if (!an.value) _orteStellen(const Duration(milliseconds: 300));
     if (wunsch == _atmoName) return;
     final alt = _atmoGriff;

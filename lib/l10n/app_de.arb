@@ -7011,5 +7011,102 @@
         "type": "String"
       }
     }
+  },
+  "handgriff_funk_hilfe": "Dreh am Knopf. Schließt sich das grüne Auge, ist da jemand.",
+  "@handgriff_funk_hilfe": {
+    "description": "Funkgerät: erste Hilfe"
+  },
+  "handgriff_funk_steht": "Das steht jetzt im Buch.",
+  "@handgriff_funk_steht": {
+    "description": "Funkgerät: eine Meldung ist vollständig mitgeschrieben"
+  },
+  "handgriff_funk_andere": "Der gehört nicht dazu. Such weiter.",
+  "@handgriff_funk_andere": {
+    "description": "Funkgerät: ein Sender, der nur ablenkt"
+  },
+  "handgriff_funk_morse": "Morsezeichen. Schreib sie mit.",
+  "@handgriff_funk_morse": {
+    "description": "Funkgerät: ein Sender morst"
+  },
+  "handgriff_funk_mitschreiben": "Mitschreiben",
+  "@handgriff_funk_mitschreiben": {
+    "description": "Funkgerät: Knopf, öffnet die Morsetafel"
+  },
+  "handgriff_funk_tafel": "Der Streifen zeigt den Buchstaben. Such ihn auf der Tafel.",
+  "@handgriff_funk_tafel": {
+    "description": "Funkgerät: Hilfe zur Morsetafel"
+  },
+  "handgriff_funk_tipp": "Dort, wo es leuchtet, sendet jemand.",
+  "@handgriff_funk_tipp": {
+    "description": "Funkgerät: Tipp auf der Skala"
+  },
+  "handgriff_funk_tipp_tafel": "Einer von diesen ist es.",
+  "@handgriff_funk_tipp_tafel": {
+    "description": "Funkgerät: Tipp auf der Morsetafel"
+  },
+  "handgriff_funk_fertig": "Buch auswerten",
+  "@handgriff_funk_fertig": {
+    "description": "Funkgerät: Knopf, stellt die Schlussfrage"
+  },
+  "handgriff_glas_hilfe": "Zieh das Glas über die Wand und folge der Stimme. Was leise wird, verstehst du nicht.",
+  "@handgriff_glas_hilfe": {
+    "description": "An der Wand lauschen: Hilfe"
+  },
+  "handgriff_glas_beginn": "Lauschen",
+  "@handgriff_glas_beginn": {
+    "description": "An der Wand lauschen: Knopf"
+  },
+  "handgriff_glas_wieder": "Weiter lauschen",
+  "@handgriff_glas_wieder": {
+    "description": "An der Wand lauschen: Knopf nach einer Runde mit Lücken"
+  },
+  "handgriff_glas_luecke": "Da fehlt noch etwas Wichtiges. Sie fangen gleich wieder davon an.",
+  "@handgriff_glas_luecke": {
+    "description": "An der Wand lauschen: nach einer Runde mit Lücken"
+  },
+  "handgriff_glas_tipp": "Eine Runde lang siehst du, wo die Stimme ist.",
+  "@handgriff_glas_tipp": {
+    "description": "An der Wand lauschen: Tipp"
+  },
+  "handgriff_glas_leise": "Jetzt wird geflüstert. Du musst ganz nah heran.",
+  "@handgriff_glas_leise": {
+    "description": "An der Wand lauschen: ein leiser Satz beginnt"
+  },
+  "handgriff_geraeusch_hilfe": "Tipp auf eine Stelle im Band, dann probier die Sachen auf dem Tisch.",
+  "@handgriff_geraeusch_hilfe": {
+    "description": "Geräusche entlarven: Hilfe"
+  },
+  "handgriff_geraeusch_legen": "Hinlegen",
+  "@handgriff_geraeusch_legen": {
+    "description": "Geräusche entlarven: Knopf, legt den Gegenstand an die Bandstelle"
+  },
+  "handgriff_geraeusch_vergleich": "Alles vergleichen",
+  "@handgriff_geraeusch_vergleich": {
+    "description": "Geräusche entlarven: Knopf"
+  },
+  "handgriff_geraeusch_echt": "Das ist echt",
+  "@handgriff_geraeusch_echt": {
+    "description": "Geräusche entlarven: Kärtchen für ein Geräusch, das niemand gemacht hat"
+  },
+  "handgriff_geraeusch_falsch": "{n, plural, =1{Eine Stelle klingt anders.} other{{n} Stellen klingen anders.}}",
+  "@handgriff_geraeusch_falsch": {
+    "description": "Geräusche entlarven: so viele Stellen passen nicht",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_geraeusch_tipp": "Eine Stelle ist jetzt richtig belegt.",
+  "@handgriff_geraeusch_tipp": {
+    "description": "Geräusche entlarven: Tipp"
+  },
+  "handgriff_geraeusch_band": "Band",
+  "@handgriff_geraeusch_band": {
+    "description": "Geräusche entlarven: Beschriftung der oberen Welle"
+  },
+  "handgriff_geraeusch_tisch": "Tisch",
+  "@handgriff_geraeusch_tisch": {
+    "description": "Geräusche entlarven: Beschriftung der unteren Welle"
   }
 }

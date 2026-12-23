@@ -12618,6 +12618,144 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Antwort von {name}'**
   String geschichte_antwort_von(String name);
+
+  /// Funkgerät: erste Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh am Knopf. Schließt sich das grüne Auge, ist da jemand.'**
+  String get handgriff_funk_hilfe;
+
+  /// Funkgerät: eine Meldung ist vollständig mitgeschrieben
+  ///
+  /// In de, this message translates to:
+  /// **'Das steht jetzt im Buch.'**
+  String get handgriff_funk_steht;
+
+  /// Funkgerät: ein Sender, der nur ablenkt
+  ///
+  /// In de, this message translates to:
+  /// **'Der gehört nicht dazu. Such weiter.'**
+  String get handgriff_funk_andere;
+
+  /// Funkgerät: ein Sender morst
+  ///
+  /// In de, this message translates to:
+  /// **'Morsezeichen. Schreib sie mit.'**
+  String get handgriff_funk_morse;
+
+  /// Funkgerät: Knopf, öffnet die Morsetafel
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschreiben'**
+  String get handgriff_funk_mitschreiben;
+
+  /// Funkgerät: Hilfe zur Morsetafel
+  ///
+  /// In de, this message translates to:
+  /// **'Der Streifen zeigt den Buchstaben. Such ihn auf der Tafel.'**
+  String get handgriff_funk_tafel;
+
+  /// Funkgerät: Tipp auf der Skala
+  ///
+  /// In de, this message translates to:
+  /// **'Dort, wo es leuchtet, sendet jemand.'**
+  String get handgriff_funk_tipp;
+
+  /// Funkgerät: Tipp auf der Morsetafel
+  ///
+  /// In de, this message translates to:
+  /// **'Einer von diesen ist es.'**
+  String get handgriff_funk_tipp_tafel;
+
+  /// Funkgerät: Knopf, stellt die Schlussfrage
+  ///
+  /// In de, this message translates to:
+  /// **'Buch auswerten'**
+  String get handgriff_funk_fertig;
+
+  /// An der Wand lauschen: Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh das Glas über die Wand und folge der Stimme. Was leise wird, verstehst du nicht.'**
+  String get handgriff_glas_hilfe;
+
+  /// An der Wand lauschen: Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Lauschen'**
+  String get handgriff_glas_beginn;
+
+  /// An der Wand lauschen: Knopf nach einer Runde mit Lücken
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter lauschen'**
+  String get handgriff_glas_wieder;
+
+  /// An der Wand lauschen: nach einer Runde mit Lücken
+  ///
+  /// In de, this message translates to:
+  /// **'Da fehlt noch etwas Wichtiges. Sie fangen gleich wieder davon an.'**
+  String get handgriff_glas_luecke;
+
+  /// An der Wand lauschen: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Runde lang siehst du, wo die Stimme ist.'**
+  String get handgriff_glas_tipp;
+
+  /// An der Wand lauschen: ein leiser Satz beginnt
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt wird geflüstert. Du musst ganz nah heran.'**
+  String get handgriff_glas_leise;
+
+  /// Geräusche entlarven: Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Stelle im Band, dann probier die Sachen auf dem Tisch.'**
+  String get handgriff_geraeusch_hilfe;
+
+  /// Geräusche entlarven: Knopf, legt den Gegenstand an die Bandstelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hinlegen'**
+  String get handgriff_geraeusch_legen;
+
+  /// Geräusche entlarven: Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Alles vergleichen'**
+  String get handgriff_geraeusch_vergleich;
+
+  /// Geräusche entlarven: Kärtchen für ein Geräusch, das niemand gemacht hat
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist echt'**
+  String get handgriff_geraeusch_echt;
+
+  /// Geräusche entlarven: so viele Stellen passen nicht
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Stelle klingt anders.} other{{n} Stellen klingen anders.}}'**
+  String handgriff_geraeusch_falsch(int n);
+
+  /// Geräusche entlarven: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stelle ist jetzt richtig belegt.'**
+  String get handgriff_geraeusch_tipp;
+
+  /// Geräusche entlarven: Beschriftung der oberen Welle
+  ///
+  /// In de, this message translates to:
+  /// **'Band'**
+  String get handgriff_geraeusch_band;
+
+  /// Geräusche entlarven: Beschriftung der unteren Welle
+  ///
+  /// In de, this message translates to:
+  /// **'Tisch'**
+  String get handgriff_geraeusch_tisch;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

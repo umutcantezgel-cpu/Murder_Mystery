@@ -164,6 +164,80 @@ Partitur verhoerGarten() {
   return p;
 }
 
+/// Verhör im Treppenhaus „Zwei Stufen Abstand“: Marcy Ellison steht vor einem,
+/// und mit ihr die Melodie ihrer Sendung. Einer der acht Töne fehlt jedes Mal,
+/// und alle zwölf Takte geht das Licht aus: Dann bleiben Bass und Schritte.
+Partitur verhoerTreppe() {
+  final p = Partitur(tempo: 84, zaehler: 4, takte: 32, swing: 0.58, raum: Raum.saal, samen: 641, glanz: 0.5);
+  const gangA = 'D2:1.5 D2:.5@.45 A1:1 C2:1 | Bb1:1.5 Bb1:.5@.45 F2:1 D2:1 | G1:1.5 G1:.5@.45 D2:1 Bb1:1 | A1:2 E2:1 C#2:1 |';
+  p.stimme('bass', klang: kontrabass, pegel: -22.5, hall: 0.12, locker: 0.01)
+    ..spiele('$gangA $gangA', v: 0.62)
+    ..spiele('Bb1:1.5 F2:.5 D2:2 | A1:1.5 E2:.5 C#2:2 |', takt: 9, v: 0.66)
+    // Das Licht ist aus.
+    ..spiele('D2:1 r:3 | r:2 A1:1 r:1 |', takt: 11, v: 0.56)
+    ..spiele('$gangA Bb1:1.5 F2:.5 D2:2 | G1:1.5 D2:.5 Bb1:2 | E2:1.5 Bb1:.5 G1:2 | A1:1.5 E2:.5 C#2:2 |', takt: 13, v: 0.66)
+    ..spiele('F1:1.5 C2:.5 F2:2 | E2:1.5 Bb1:.5 G1:2 |', takt: 21, v: 0.66)
+    ..spiele('D2:1 r:3 | r:2 A1:1 r:1 |', takt: 23, v: 0.56)
+    ..spiele('$gangA Bb1:2 F2:1 D2:1 | G1:2 D2:1 E2:1 | A1:2 E2:1 C#2:1 | D2:3 r:1 |', takt: 25, v: 0.6);
+  const akk = 'F3+A3+C4+E4 F3+A3+D4 F3+A3+Bb3+D4 G3+C#4+F4';
+  const schlag = ['.5:1.3@.42 3:.9@.36', '1:1.2@.4 2.5:1.3@.44'];
+  p.stimme('epiano', klang: epiano, pegel: -26, hall: 0.34, lage: -0.3, locker: 0.014, nach: (b) => b.tremolo(4.1, 0.35))
+    ..begleite('$akk $akk F3+A3+D4 G3+C#4+E4', schlag, v: 0.44)
+    ..begleite('$akk F3+A3+D4 F3+Bb3+D4 G3+Bb3+D4 G3+C#4+F4 A3+C4+E4 G3+Bb3+D4', schlag, takt: 13, v: 0.44)
+    ..begleite('$akk F3+A3+D4 F3+Bb3+D4 G3+C#4+F4 F3+A3+C4+E4', const ['0:3.4@.4'], takt: 25, v: 0.44);
+  // Die Melodie vom Nachtradio. Jedes Mal fehlt ein anderer Ton, am Ende ist sie ganz.
+  p.stimme('vibraphon', klang: vibraphon, pegel: -23, hall: 0.55, lage: 0.2, locker: 0.012, nach: (b) => b.tremolo(5.2, 0.3))
+    ..spiele('D5:.5 F5:.5 r:1 A5:1 Bb5:.5 G5:.5 | E5:1 D5:3 |', takt: 3, v: 0.54)
+    ..spiele('D5:.5 F5:.5 C#6:1 A5:1 r:.5 G5:.5 | E5:1 D5:3 |', takt: 7, v: 0.54)
+    ..spiele('D5:.5 F5:.5 C#6:1 A5:1 Bb5:.5 G5:.5 | r:1 D5:3 |', takt: 15, v: 0.56)
+    ..spiele('A5:1.5 G5:.5 F5:1 D5:1 | Bb5:1.5 A5:.5 G5:1 D5:1 | C#6:1.5 Bb5:.5 G5:1 E5:1 | F5:1 C#5:1 A4:2 |', takt: 17, v: 0.5)
+    ..spiele('D5:.5 F5:.5 C#6:1 A5:1 Bb5:.5 G5:.5 | E5:1 D5:3 |', takt: 29, v: 0.58);
+  p.stimme('klarinette', linie: LinienArt.klarinette, pegel: -25, hall: 0.45, lage: -0.1, locker: 0.02)
+    ..spiele('r:2 A3:.5 C4:.5 E4:1 | D4:3 r:1 |', takt: 1, v: 0.46)
+    ..spiele('r:2 Bb3:.5 D4:.5 F4:1 | E4:2 C#4:1 r:1 |', takt: 9, v: 0.48)
+    ..spiele('r:2 A3:.5 C4:.5 E4:1 | F4:3 r:1 |', takt: 13, v: 0.48)
+    ..spiele('C4:1 F4:1 A4:1.5 r:.5 | G4:1.5 E4:.5 D4:1 r:1 |', takt: 21, v: 0.52)
+    ..spiele('r:2 A3:.5 C4:.5 E4:1 | D4:3 r:1 | r:2 G3:.5 Bb3:.5 D4:1 | C#4:3 r:1 |', takt: 25, v: 0.46);
+  final kreis = p.stimme('kreis', klang: besenKreis, pegel: -37, hall: 0.16, lage: 0.1);
+  final tipp = p.stimme('besen', klang: besenTipp, pegel: -35, hall: 0.14, lage: -0.1, locker: 0.005);
+  for (final (takt, anzahl) in const [(1, 10), (13, 10), (25, 8)]) {
+    kreis.muster('5.4.', takt: takt, anzahl: anzahl, dauer: 1.6);
+    tipp.muster('..5...4.', takt: takt, anzahl: anzahl);
+  }
+  // Das Licht: ein Schalter fällt, jemand steht still, jemand drückt ihn wieder.
+  final schalter = p.stimme('schalter', klang: randschlag, pegel: -33, hall: 0.6, lage: -0.35, locker: 0);
+  for (final takt in const [11, 23]) {
+    schalter
+      ..muster('8.......', takt: takt, anzahl: 1)
+      ..muster('.......7', takt: takt + 1, anzahl: 1);
+  }
+  // Schritte im Dunkeln, zwei Stufen höher.
+  final stufen = p.stimme('stufen', klang: pizzicato, pegel: -28, hall: 0.6, lage: 0.3, locker: 0.006);
+  for (final takt in const [11, 23]) {
+    stufen.spiele('r:1 D3:.5 r:1 E3:.5 r:1 | F3:.5 r:1 G3:.5 r:2 |', takt: takt, v: 0.5);
+  }
+
+  // --- Der Druck ---
+  p.stimme('uhr', klang: uhrtick, pegel: -31, hall: 0.2, lage: 0.35, locker: 0, stamm: 'spannung').muster('7...5...6...5...', anzahl: 32, takteJeMuster: 1);
+  p.stimme('herz', klang: herzschlag, pegel: -25.5, hall: 0.1, locker: 0, stamm: 'spannung').muster('8.7.....', anzahl: 32, dauer: 0.7);
+  const zA = 'D4+A4:4 | D4+Bb4:4 | D4+G4:4 | C#4+G4:4 |';
+  p.stimme('zitter', klang: zitterstreicher, pegel: -24.5, hall: 0.36, lage: -0.2, stamm: 'spannung')
+    ..spiele('$zA $zA F4+Bb4:4 | E4+C#5:4 |', v: 0.48)
+    ..spiele('A4+D5:4 | A4+D5:2 A4+C#5:2 |', takt: 11, v: 0.34)
+    ..spiele('$zA F4+Bb4:4 | G4+Bb4:4 | G4+D5:4 | G4+C#5:4 | F4+C5:4 | G4+Bb4:4 |', takt: 13, v: 0.58)
+    ..spiele('A4+D5:4 | A4+D5:2 A4+C#5:2 |', takt: 23, v: 0.34)
+    ..spiele('$zA F4+Bb4:4 | G4+D5:4 | G4+C#5:4 | F4+D5:3 r:1 |', takt: 25, v: 0.6);
+  p.stimme('klavier', klang: barklavier, pegel: -25, hall: 0.24, lage: 0.05, locker: 0.004, stamm: 'spannung')
+    ..zerlege('D3+A3+D4 D3+F3+Bb3 D3+G3+Bb3 E3+G3+C#4 D3+A3+D4 D3+F3+Bb3', '01201201', takt: 5, v: 0.46, halten: 0.5)
+    ..zerlege('D3+A3+D4 D3+F3+Bb3 D3+G3+Bb3 E3+G3+C#4 D3+F3+Bb3 D3+G3+Bb3 E3+G3+Bb3 E3+G3+C#4 F3+A3+C4 E3+G3+Bb3', '01201212', takt: 13, v: 0.5, halten: 0.5)
+    ..zerlege('D3+A3+D4 D3+F3+Bb3 D3+G3+Bb3 E3+G3+C#4 D3+F3+Bb3 D3+G3+Bb3 E3+G3+C#4 D3+A3+D4', '01201212', takt: 25, v: 0.52, halten: 0.5);
+  p.stimme('chor', klang: chorUh, pegel: -29, hall: 0.55, lage: 0.15, stamm: 'spannung')
+    ..spiele('D4+F4:4 | C#4+E4:4 |', takt: 11, v: 0.4)
+    ..spiele('D4+F4:4 | D4+Bb4:4 | D4+G4:4 | E4+C#5:4 | F4+A4:4 | E4+G4:4 | D4+F4:4 | C#4+E4:4 |', takt: 17, v: 0.46)
+    ..spiele('F4+Bb4:4 | G4+Bb4:4 | E4+C#5:4 | D4+A4:3 r:1 |', takt: 29, v: 0.48);
+  return p;
+}
+
 /// Verhör an der Ausgrabung „Im Schatten des Zelts“: Oud und Rahmentrommel auf
 /// einem Bordun, darüber eine Flöte mit der übermäßigen Sekunde.
 Partitur verhoerSiegel() {

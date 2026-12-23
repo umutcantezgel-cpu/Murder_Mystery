@@ -50,6 +50,15 @@ enum HandgriffArt {
   /// Eine verstellte Stimme klar machen und erkennen, wem sie gehört.
   stimmprobe,
 
+  /// An einem alten Funkgerät Stimmen und Morsezeichen suchen und mitschreiben.
+  funk,
+
+  /// Mit einem Glas an der Wand einem Gespräch folgen, das nebenan umhergeht.
+  wand,
+
+  /// Herausfinden, womit die Geräusche auf einem Band gemacht sind.
+  geraeusche,
+
   /// Zettel an der Wand in die richtige Reihenfolge hängen.
   reihe,
 

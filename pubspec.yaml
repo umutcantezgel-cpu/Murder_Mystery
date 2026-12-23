@@ -45,6 +45,9 @@ flutter:
     - assets/plakate/
     - assets/klang/
     - assets/klang/musik/
+    # Vierte Stücke der langen Kapitel, für Handys zu viel.
+    - path: assets/klang/nacht/
+      platforms: [web, windows, linux, macos]
     - assets/klang/einladung/
     - assets/klang/einladung/en/
     - assets/klang/stimme/
@@ -80,7 +83,41 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_08/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_09/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_01/
       platforms: [web, windows, linux, macos]
@@ -99,22 +136,6 @@ flutter:
     - path: assets/klang/stimme/schlosskeller_08/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_09/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_01/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_02/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_03/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_04/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_05/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_06/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_07/
-      platforms: [web, windows, linux, macos]
-    - path: assets/klang/stimme/nachtradio_08/
       platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/

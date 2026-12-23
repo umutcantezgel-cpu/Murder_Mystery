@@ -1,7 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/funk_spiel.dart';
+import 'package:mordakte/handgriffe/geraeusche_spiel.dart';
 import 'package:mordakte/handgriffe/klavier_spiel.dart';
 import 'package:mordakte/handgriffe/stimmprobe_spiel.dart';
 import 'package:mordakte/handgriffe/tonband_spiel.dart';
+import 'package:mordakte/handgriffe/wand_spiel.dart';
+import 'package:mordakte/klang/huellen.dart';
 
 import 'hoer_szenen.dart';
 
@@ -67,5 +71,77 @@ void main() {
       ..waehle('');
     expect(s.lege(), isTrue);
     expect(s.ergebnis.gefunden, {'anruferin'});
+  });
+
+  test('Funk: Stimmen zu Ende hören, Morsezeichen mitschreiben, die Lüge finden', () {
+    final s = FunkSpiel(funkSzene);
+    expect(s.auf, isNull);
+    for (final x in s.sender.where((x) => x.pflicht)) {
+      s.drehe(s.ort(x) - s.stellung);
+      expect(s.auf, x);
+      if (!x.tastet) {
+        expect(s.hoere(x, 0.5), isFalse);
+        expect(s.hoere(x, 1), isTrue);
+        continue;
+      }
+      s.taste();
+      expect(s.schreibe('X'), isFalse);
+      while (s.dran != null) {
+        expect(s.schreibe(s.dran!), isTrue);
+      }
+      expect(s.entziffert(x), 'LICHT AUS');
+    }
+    s
+      ..schliesse()
+      ..waehle(0);
+    expect(s.lege(), isFalse);
+    s.waehle(1);
+    expect(s.lege(), isTrue);
+    expect(s.ergebnis.gefunden, {'funkspruch'});
+  });
+
+  test('Wand: Wer dem Gespräch folgt, versteht alles; wer stehen bleibt, bekommt eine zweite Runde', () {
+    WandSpiel neu() => WandSpiel(wandSzene, dauer: (_, _) => const Duration(seconds: 3));
+    final gut = neu()..beginne();
+    while (gut.phase == WandPhase.lauschen) {
+      final (x, y) = gut.stimme;
+      gut
+        ..setze(x, y)
+        ..schritt(0.05);
+    }
+    expect(gut.phase, WandPhase.frage);
+    expect(gut.saetze.every(gut.sitzt), isTrue);
+
+    final faul = neu()
+      ..setze(0, 1)
+      ..beginne();
+    while (faul.phase == WandPhase.lauschen) {
+      faul.schritt(0.05);
+    }
+    expect(faul.phase, WandPhase.bereit);
+    expect(faul.runde, 2);
+    expect(faul.mitschrieb(faul.saetze.first), contains('–'));
+  });
+
+  test('Geräusche: Was passt, steht fest, der Rest kommt zurück auf den Tisch', () {
+    final s = GeraeuscheSpiel(geraeuscheSzene)
+      ..lege(0, 'blech')
+      ..lege(1, 'sieb')
+      ..lege(2, 'handschuh')
+      ..lege(3, 'beutel')
+      ..lege(4, GeraeuscheSpiel.echt);
+    expect(s.voll, isTrue);
+    final falsch = s.vergleiche();
+    expect(falsch, [2]);
+    s.raeume(falsch);
+    s.lege(2, 'nuss');
+    expect(s.vergleiche(), isEmpty);
+    s.waehle(1);
+    expect(s.schliesse(), isTrue);
+    expect(s.ergebnis.guete, 2);
+    // Ohne Ton löst man es am Schirm: Jeder Klang hat seinen Umriss.
+    for (final k in [for (final b in s.band) b.klang, for (final d in s.dinge) d.klang]) {
+      expect(huellen, contains(k));
+    }
   });
 }

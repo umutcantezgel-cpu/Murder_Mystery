@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'klang.dart';
@@ -9,9 +10,9 @@ enum Kapitelszene {
   /// Übersicht der Geschichte, Kapitelbild, Zwischenszene.
   titel,
 
-  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Die drei
-  /// Fassungen der Akte wechseln sich mit Pausen ab, damit eine Stunde lang ist
-  /// und nicht dieselben zwei Minuten.
+  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Vier Fassungen
+  /// der Akte (auf dem Handy drei) wechseln sich mit Pausen ab, damit eine Stunde
+  /// lang ist und nicht dieselben zwei Minuten.
   erkunden,
 
   /// Vorlesen, Schriftstücke ansehen, in Ruhe mit jemandem reden.
@@ -60,21 +61,67 @@ String _verhoer(String? akte) => switch (akte) {
   _ => 'verhoer',
 };
 
+/// Verhöre mit eigener Musik, auf Handys mit der ihrer Akte: Marcy Ellison steht
+/// im Treppenhaus, und ihre Sendung steht mit da.
+const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe'};
+
+/// Handys haben die vierten Stücke und [kapitelVerhoer] nicht dabei (`musikNurGross`).
+bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
+/// Kapitel, in denen es anders klingt als sonst in ihrer Akte: Zuerst wird
+/// gefeiert, am Morgen danach ist der Sturm vorbei. Gilt auch auf der Karte.
+const Map<String, String> kapitelOrt = {
+  'schlosskeller_01': 'atmo_fest',
+  'schlosskeller_09': 'atmo_morgen',
+  'gewoelbe_01': 'atmo_fest',
+  'gewoelbe_07': 'atmo_schnee',
+  'gewoelbe_08': 'atmo_schnee',
+  'gewoelbe_09': 'atmo_tafel',
+  'ravensmoor_01': 'atmo_tafel',
+  // Der Sturm ist vorbei, im Kamin brennt es noch.
+  'ravensmoor_05': 'atmo_salon',
+  'ravensmoor_06': 'atmo_moor',
+  'ravensmoor_07': 'atmo_moor',
+  'ravensmoor_08': 'atmo_moor',
+  'ravensmoor_09': 'atmo_gefaengnis',
+  // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
+  'nachtexpress_01': 'atmo_zug',
+};
+
+/// Akten, deren Kapitel meistens anders klingen als ihr Abend.
+const Map<String, String> kapitelGrund = {'nachtexpress': 'atmo_schneezug'};
+
+/// Wie es bei Tag klingt (`zeit: tag` im Kapitel), wo die Nacht etwas anderes
+/// erzählt: Auf der Grabung wird gearbeitet, am Pool lachen die Möwen.
+const Map<String, String> tagOrt = {'siegel': 'atmo_grabung', 'blue_palm': 'atmo_pool', 'abendfrieden': 'atmo_sonntag'};
+
+/// Orte mit eigener Karte, die zu keiner Akte allein gehören
+/// (`content/ermittlung/orte`), und wie es dort klingt.
+const Map<String, String> schauplatz = {'gefaengnis': 'atmo_gefaengnis'};
+
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
-Klangbild kapitelKlang(String? akte, Kapitelszene s, {double druck = 0}) {
+/// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt], und
+/// [tag] die Tageszeit, siehe [tagOrt].
+///
+/// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
+/// Musik bei der Akte, zu der es gehört.
+Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false}) {
+  final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
+  final genau = kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
+  if (!akteKlang.containsKey(akte) && akteKlang.containsKey(reihe)) akte = reihe;
   final eigen = akteKlang[akte];
-  final ort = eigen?.atmosphaere ?? 'atmo_buero';
-  Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort);
+  final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
+  Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort, ortGilt: gilt && atmosphaere == null);
   return switch (s) {
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
-        ? const Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: 'atmo_buero', pausen: true)
-        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur']),
+        ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['detektei_abend', 'detektei_spur'])
+        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
-    Kapitelszene.verhoer => Klangbild(musik: _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort),
-    Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
+    Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
+    Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),
     Kapitelszene.kontor => fest('kontor', 0.75),
@@ -116,10 +163,16 @@ const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
 /// sich Szene oder [druck], wandert die Musik mit. Liegt ein zweites Kapitelton-
 /// Feld darüber (etwa ein Rätsel im Kapitel), gibt es sie danach zurück.
 class KapitelMusik extends StatefulWidget {
-  const KapitelMusik({super.key, required this.akte, required this.szene, this.druck = 0, required this.child});
+  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, required this.child});
 
   final String? akte;
   final Kapitelszene szene;
+
+  /// Kennung des Kapitels (`ravensmoor_03`): Dann klingt auch der Ort danach.
+  final String? kapitel;
+
+  /// Ob es gerade Tag ist (`zeit` des Kapitels).
+  final bool tag;
 
   /// Wie eng es wird, 0 bis 1.
   final double druck;
@@ -133,7 +186,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
   /// Alle offenen Felder, das oberste zuletzt.
   static final List<_KapitelMusikState> _offen = [];
 
-  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, druck: widget.druck.clamp(0.0, 1.0)));
+  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, druck: widget.druck.clamp(0.0, 1.0)));
 
   @override
   void initState() {
@@ -145,7 +198,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
   @override
   void didUpdateWidget(KapitelMusik alt) {
     super.didUpdateWidget(alt);
-    if (alt.akte == widget.akte && alt.szene == widget.szene && alt.druck == widget.druck) return;
+    if (alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
     if (identical(_offen.last, this)) _stellen();
   }
 

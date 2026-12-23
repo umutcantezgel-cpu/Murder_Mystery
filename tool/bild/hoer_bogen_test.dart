@@ -69,6 +69,81 @@ void main() {
     if (nur == null || nur == name) testWidgets(name, lauf);
   }
 
+  szene('funk', (t) async {
+    await zeige(t, funkSzene);
+    await ruhe(t);
+    await bild(t, 'funk_1');
+    // Mit den Tasten zum Leuchtturm ganz rechts.
+    for (var i = 0; i < 160 && find.byKey(const Key('funk-tafel')).evaluate().isEmpty; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await t.pump(const Duration(milliseconds: 20));
+      if (i == 150) await t.sendKeyEvent(LogicalKeyboardKey.pageUp);
+    }
+    await bild(t, 'funk_2_morse');
+    if (find.byKey(const Key('funk-tafel')).evaluate().isEmpty) return;
+    await t.tap(find.byKey(const Key('funk-tafel')));
+    await ruhe(t, 24);
+    for (final k in [LogicalKeyboardKey.keyL, LogicalKeyboardKey.keyI, LogicalKeyboardKey.keyC]) {
+      await t.sendKeyEvent(k);
+      await ruhe(t, 24);
+    }
+    await bild(t, 'funk_3_tafel');
+    for (final k in [LogicalKeyboardKey.keyH, LogicalKeyboardKey.keyT, LogicalKeyboardKey.keyA, LogicalKeyboardKey.keyU, LogicalKeyboardKey.keyS]) {
+      await t.sendKeyEvent(k);
+      await ruhe(t, 4);
+    }
+    await ruhe(t);
+    await bild(t, 'funk_4_buch');
+  });
+
+  szene('wand', (t) async {
+    await zeige(t, wandSzene);
+    await ruhe(t);
+    await bild(t, 'wand_1');
+    await t.tap(find.byKey(const Key('wand-los')));
+    final g = await t.startGesture(stelle(t, 28, 26));
+    await ruhe(t, 40);
+    await bild(t, 'wand_2_lauscht');
+    await ruhe(t, 120);
+    await bild(t, 'wand_3');
+    await g.up();
+    await ruhe(t, 200);
+    await bild(t, 'wand_4_luecke');
+  });
+
+  szene('geraeusche', (t) async {
+    await zeige(t, geraeuscheSzene);
+    await ruhe(t);
+    await bild(t, 'geraeusche_1');
+    Future<void> taste(LogicalKeyboardKey k, [int n = 6]) async {
+      await t.sendKeyEvent(k);
+      await ruhe(t, n);
+    }
+
+    await taste(LogicalKeyboardKey.enter);
+    await taste(LogicalKeyboardKey.arrowRight);
+    await taste(LogicalKeyboardKey.arrowRight, 30);
+    await bild(t, 'geraeusche_2_probiert');
+    await taste(LogicalKeyboardKey.enter);
+    for (final n in [3, 5, 4, 7]) {
+      for (var i = 0; i < n; i++) {
+        await taste(LogicalKeyboardKey.arrowRight, 1);
+      }
+      await taste(LogicalKeyboardKey.enter);
+    }
+    await bild(t, 'geraeusche_3_voll');
+    if (find.byKey(const Key('geraeusch-vergleich')).evaluate().isNotEmpty) await t.tap(find.byKey(const Key('geraeusch-vergleich')));
+    await ruhe(t, 10);
+    await bild(t, 'geraeusche_4_vergleich');
+    await ruhe(t, 40);
+    for (var i = 0; i < 5; i++) {
+      if (find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty) await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await ruhe(t, 4);
+    }
+    await ruhe(t, 20);
+    await bild(t, 'geraeusche_5_frage');
+  });
+
   szene('tonband', (t) async {
     await zeige(t, tonbandSzene);
     await ruhe(t);

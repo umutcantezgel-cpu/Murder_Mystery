@@ -22,6 +22,8 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'bandtaste': (_bandtaste, -20),
   'bandstopp': (_bandstopp, -20.5),
   'spule': (_spule, -25),
+  'morse_kurz': ((v) => _morse(0.09), -22),
+  'morse_lang': ((v) => _morse(0.27), -22),
   for (final m in tastenMitte) ...{
     'taste_klavier_$m': ((v) => _taste(barklavier, m, 1.9), -21),
     'taste_spieluhr_$m': ((v) => _taste(spieluhr, m, 1.7), -23),
@@ -306,4 +308,16 @@ Bus _tasteStumm(int v) {
   _koerper(p, z, 0.002, 0.5, const [(118, 1, 0.08), (262, 0.6, 0.05), (540, 0.25, 0.03)]);
   _stoss(p, z, 0.052, 0.25, 0.008, [Filter.band(1700, q: 0.8)]);
   return _raum(p, raum: _kammer, hall: 0.12, nach: 0.2, ziel: 0.7);
+}
+
+/// Ein Morsezeichen aus dem Kopfhörer: ein runder Ton, eng gefiltert, ein
+/// Hauch vom Rauschen drum herum.
+Bus _morse(double dauer) {
+  final z = KlangZufall(dauer > 0.2 ? 5991 : 5990);
+  final p = Float64List(_n(dauer + 0.05)), eng = Filter.band(700, q: 1.4);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, w = zweiPi * 700 * s;
+    p[i] = eng.schritt((math.sin(w) + 0.12 * math.sin(3 * w) + 0.03 * z.rauschen()) * weich(s / 0.006) * weich((dauer - s) / 0.008));
+  }
+  return _raum(p, raum: _kammer, hall: 0.06, nach: 0.06, ziel: 0.5);
 }
