@@ -707,6 +707,695 @@
      "Am Donnerstag war ich wieder beim Kegeln. Es gab eine Suppe ohne. Alle haben sie gegessen. Keiner hat etwas gesagt. Aber diesmal war es ein gutes Nichts."
     ]
    }
+  },
+  {
+   "id": "adam",
+   "nach": "gewoelbe",
+   "titel": "Frau Adam muss raus",
+   "untertitel": "Zweiter Karton, ein Aushang mit vier Löchern von Reißzwecken",
+   "zeilen": [
+    "Der Zettel hing im Treppenhaus der Lindenstraße sieben. Neun Leute haben unterschrieben, quer am Rand. Darum sind die Unterschriften noch da.",
+    "Auf der Rückseite steht: „Aufgabe achtundzwanzig. Hing bei uns neben den Briefkästen.“ Neben zwei Namen sind kleine Herzen gemalt. Fatma findet das besonders gemein."
+   ],
+   "halb": [
+    {
+     "text": "An alle im Haus:"
+    },
+    {
+     "text": "Frau Adam aus dem vierten Stock muss raus"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Elf Kartons vor einer Wohnungstür",
+     "untertitel": "Vierter Stock, gesehen von Walter",
+     "zeilen": [
+      "Sie stehen ordentlich an der Wand, nach Größe. Auf jedem klebt ein Zettel, wohin er soll."
+     ],
+     "liste": [
+      {
+       "text": "Nichte, vielleicht"
+      },
+      {
+       "text": "Nichte, falls sie Platz hat"
+      },
+      {
+       "text": "Keine Ahnung"
+      }
+     ]
+    },
+    {
+     "titel": "Wer wohnt wo?",
+     "untertitel": "Tafel neben der Haustür, Lindenstraße sieben",
+     "zeilen": [
+      "Ein schmales altes Haus. Die Tafel ist liebevoll beschriftet. Nur ganz unten hat jemand mit Kugelschreiber etwas ergänzt."
+     ],
+     "liste": [
+      {
+       "text": "Erster Stock: Familie Okafor, vier Kinder"
+      },
+      {
+       "text": "Zweiter Stock: Herr Blum, Krankengymnastik"
+      },
+      {
+       "text": "Dritter Stock: zwei Studentinnen, ein Cello"
+      },
+      {
+       "text": "Vierter Stock: Irmgard Adam, zweiundachtzig Stufen"
+      },
+      {
+       "text": "Fahrstuhl: wäre schön"
+      }
+     ]
+    },
+    {
+     "titel": "Der Wochenplan von Herrn Blum",
+     "untertitel": "Hängt innen an seiner Tür",
+     "zeilen": [
+      "Er schreibt mit sehr weichem Bleistift. Man sieht, wo er lange überlegt hat."
+     ],
+     "liste": [
+      {
+       "text": "Montag: bei Frau Adam geläutet, Treppe üben. Nicht geöffnet."
+      },
+      {
+       "text": "Dienstag: noch einmal geläutet. Nicht geöffnet."
+      },
+      {
+       "text": "Mittwoch: Kuchen vor die Tür gestellt."
+      },
+      {
+       "text": "Donnerstag: Kuchen steht noch da. Vielleicht mag sie uns nicht."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Brief an eine Nichte",
+     "untertitel": "Nie abgeschickt, lag auf dem obersten Karton",
+     "zeilen": [
+      "„Liebe Nora, die Leute im Haus möchten, dass ich gehe. Alle neun haben unterschrieben. Ich nehme es ihnen nicht übel. Seit der Sache mit dem Knie höre ich ja nur noch das Cello durch die Decke.“",
+      "„Nur die Herzen neben den Namen finde ich ein bisschen frech.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum packt Frau Adam ihre Sachen?",
+     "punkte": [
+      "Weil ihre Nichte sie eingeladen hat",
+      "Weil sie nur zwei Zeilen und neun Unterschriften kennt",
+      "Weil ihr das Cello zu laut ist"
+     ],
+     "loesung": 1,
+     "tipp": "Was genau hing da noch im Treppenhaus, als sie es gelesen hat?",
+     "erklaerung": "Sie hat den Aushang gesehen, als der untere Teil schon fehlte. Neun Nachbarn, zwei Zeilen und kein Wort dazu, warum."
+    },
+    {
+     "frage": "Was wollten die neun wirklich?",
+     "punkte": [
+      "Dass sie ihre Wohnung an das Cello abgibt",
+      "Dass sie zu ihrer Nichte zieht",
+      "Dass sie nicht mehr allein da oben sitzt"
+     ],
+     "loesung": 2,
+     "tipp": "Herr Blum hat jeden Tag geläutet. Was wollte er mit ihr üben?",
+     "erklaerung": "Zweiundachtzig Stufen, ein krankes Knie und kein Fahrstuhl. Herr Blum wollte mit ihr die Treppe üben. Die anderen wollten mitgehen."
+    },
+    {
+     "frage": "Wer malt Herzen neben seinen Namen?",
+     "punkte": [
+      "Die Kinder aus dem ersten Stock",
+      "Herr Blum",
+      "Jemand, der sich über sie lustig macht"
+     ],
+     "loesung": 0,
+     "tipp": "Zähl nach, wer im Haus wohnt. Bei neun Unterschriften müssen auch kleine Leute dabei sein.",
+     "erklaerung": "Sechs Erwachsene bekommt man in diesem Haus nicht zusammen, wenn Frau Adam nicht mitzählt. Der Rest hat Buntstifte."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "An alle im Haus:"
+    },
+    {
+     "text": "Frau Adam aus dem vierten Stock muss raus"
+    },
+    {
+     "text": "an die frische Luft! Allein schafft sie die Treppe nicht."
+    },
+    {
+     "text": "Wer geht mit? Bitte eintragen, jeden Tag einer."
+    }
+   ],
+   "antwort": {
+    "wer": "Irmgard Adam",
+    "zeilen": [
+     "Sehr geehrte Detektei, Ihr Briefträger hat den Zettel im Treppenhaus laut vorgelesen, vom ersten Stock bis zum vierten. In jedem Stock ging eine Tür auf. Meine war die letzte.",
+     "Heute war ich auf der Straße. Zweiundachtzig Stufen, vor mir ein Cello und hinter mir vier Kinder. Herr Blum hat mitgezählt. Er hat den Kuchen noch einmal gebacken.",
+     "Die Kartons haben die Kinder bekommen. Sie haben eine Burg daraus gebaut. Über dem Tor steht noch: Keine Ahnung."
+    ]
+   }
+  },
+  {
+   "id": "tandem",
+   "nach": "gewoelbe",
+   "titel": "Nie mein Freund",
+   "untertitel": "Zweiter Karton, auf der Rückseite einer Startnummer",
+   "zeilen": [
+    "Startnummer vierzehn, mit Löchern von Sicherheitsnadeln. Hinten steht: „Aufgabe dreiunddreißig. Lag im Vereinsheim, in einem Fahrradhelm.“",
+    "Walter hat den Helm gleich mitgebracht. Er passt niemandem. „Das ist ein sehr dicker Kopf gewesen“, sagt Can. „Oder ein sehr sturer.“"
+   ],
+   "halb": [
+    {
+     "text": "Nach einunddreißig Jahren sage ich es dir jetzt, Rolf:"
+    },
+    {
+     "text": "Du warst nie mein Freund."
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Aus der Vereinschronik",
+     "untertitel": "Radfreunde Rückenwind, Abteilung Tandem",
+     "zeilen": [
+      "Die Abteilung Tandem besteht aus genau einem Tandem. Die Chronik ist trotzdem vierzig Seiten lang."
+     ],
+     "liste": [
+      {
+       "text": "Vorn: Rolf Kessler. Hinten: Egon Pütz."
+      },
+      {
+       "text": "Siebenmal dritter Platz, vierundzwanzigmal vierter Platz"
+      },
+      {
+       "text": "Egon Pütz hat in einunddreißig Jahren kein einziges Ziel gesehen. Nur Rolfs Rücken."
+      }
+     ]
+    },
+    {
+     "titel": "Zwei auf einem Rad",
+     "untertitel": "Zeitungsausschnitt, das Foto zeigt nur Rolf",
+     "zeilen": [
+      "Kessler: „Ich war immer ein Einzelkind. Darum sitze ich vorn.“",
+      "Pütz: „Rolf redet beim Fahren. Ich verstehe kein Wort, wegen dem Wind. Ich sage immer Ja.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Eine Anzeige am Schwarzen Brett",
+     "untertitel": "Im Vereinsheim, seit dem Frühjahr",
+     "zeilen": [
+      "„Tandem zu verkaufen. Vorn abgenutzt, hinten auch. Anrufe bitte nur von Fremden. R. Kessler.“",
+      "Daneben hängt noch Platz für eine zweite Anzeige. Jemand hat dorthin geschrieben: „Ihr spinnt doch beide.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Eine Karte vom Meer",
+     "untertitel": "An die Radfreunde, von Egon Pütz",
+     "zeilen": [
+      "„Ich wohne jetzt bei meiner Tochter, direkt am Strand. Sehr flach hier. Rolf hat auf meinen Zettel nicht geantwortet. Das verstehe ich. So etwas muss man erst einmal verdauen. Mir kamen beim Schreiben auch die Tränen.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Wie ging der Zettel wohl weiter?",
+     "punkte": [
+      "Du warst mein Gegner.",
+      "Du warst mir viel zu langsam.",
+      "Du warst etwas, das Rolf nie hatte."
+     ],
+     "loesung": 2,
+     "tipp": "Rolf sagt in der Zeitung etwas über sich als Kind. Was fehlte ihm?",
+     "erklaerung": "Rolf war ein Einzelkind. Ein Freund wäre schön gewesen. Egon hatte ein besseres Wort dafür."
+    },
+    {
+     "frage": "Warum hat Egon nie nachgefragt?",
+     "punkte": [
+      "Er dachte, Rolf ist zu gerührt, um zu antworten.",
+      "Er war beleidigt wegen der Anzeige.",
+      "Er hat das Schreiben ganz vergessen."
+     ],
+     "loesung": 0,
+     "tipp": "Lies die Karte vom Meer noch einmal. Was muss man erst verdauen?",
+     "erklaerung": "Der eine wartete auf eine Antwort, der andere auf eine Entschuldigung. Dazwischen lagen zweihundert Kilometer und eine Schere."
+    },
+    {
+     "frage": "Wem bringt Walter das ganze Blatt?",
+     "punkte": [
+      "Egon, ans Meer",
+      "Rolf, zusammen mit dem Helm",
+      "Dem Schwarzen Brett"
+     ],
+     "loesung": 1,
+     "tipp": "Einer von beiden kennt den ganzen Satz schon. Er hat ihn ja geschrieben.",
+     "erklaerung": "Rolf bekommt das Blatt. Und den Helm gleich dazu. Er passt genau."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Nach einunddreißig Jahren sage ich es dir jetzt, Rolf:"
+    },
+    {
+     "text": "Du warst nie mein Freund."
+    },
+    {
+     "text": "Du warst mein Bruder. Ich habe es nur nie gesagt,"
+    },
+    {
+     "text": "weil ich immer hinter dir saß. Egon"
+    }
+   ],
+   "antwort": {
+    "wer": "Rolf Kessler",
+    "zeilen": [
+     "Ich habe das Tandem vom Speicher geholt und bin losgefahren. Allein. Hinten fehlt einer, der immer Ja sagt. Man merkt das besonders bergauf.",
+     "Bis zum Meer sind es zwei Tage. In jedem Dorf hat mir jemand nachgerufen: „Sie haben unterwegs einen verloren!“ Ich habe gesagt: „Ich hole ihn gerade ab.“",
+     "Egon sitzt jetzt vorn. Er sagt, das mit der Aussicht hätte ich ihm ruhig früher erzählen können."
+    ]
+   }
+  },
+  {
+   "id": "fussball",
+   "nach": "gewoelbe",
+   "titel": "Weniger als Fußball",
+   "untertitel": "Zweiter Karton, vom Rand einer Stadionzeitung",
+   "zeilen": [
+    "Geschrieben mit einem Kugelschreiber, der am Ende war. Hinten steht: „Aufgabe vierundvierzig. Klebte bei meinem Nachbarn am Badezimmerspiegel.“",
+    "Can liest es und setzt sich. „Das schreibt man doch nicht auf eine Stadionzeitung“, sagt er. Dann liest er, wer gespielt hat, und versteht es ein bisschen."
+   ],
+   "halb": [
+    {
+     "text": "Liebe Petra, ich muss dir etwas gestehen."
+    },
+    {
+     "text": "Ich liebe dich nicht"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Eine Dauerkarte und noch eine",
+     "untertitel": "Block C, Reihe neun",
+     "zeilen": [
+      "Zwei Karten, vom selben Mann bezahlt, seit sechs Jahren. Der Kartenverkauf hat sich eine Notiz gemacht."
+     ],
+     "liste": [
+      {
+       "text": "Platz elf: Uwe Petersmann, war immer da"
+      },
+      {
+       "text": "Platz zwölf: Uwe Petersmann, war nie jemand da"
+      },
+      {
+       "text": "Auf Nachfrage: „Der ist für den Fall, dass sie mal möchte.“"
+      }
+     ]
+    },
+    {
+     "titel": "Petras Kalender",
+     "untertitel": "Küchenwand bei ihrer Schwester",
+     "zeilen": [
+      "Er ist erst seit drei Wochen aufgehängt. Vorher hing hier ein Bild von einem Huhn."
+     ],
+     "liste": [
+      {
+       "text": "Sonntag: Uwe beim Spiel"
+      },
+      {
+       "text": "Montag: Uwe erzählt vom Spiel"
+      },
+      {
+       "text": "Dienstag: Zettel am Spiegel"
+      },
+      {
+       "text": "Seit Mittwoch: Schwester, Sofa"
+      }
+     ]
+    },
+    {
+     "titel": "Protokoll vom Fanklub",
+     "untertitel": "Treue Socken, Sitzung nach dem Spiel",
+     "zeilen": [
+      "„Drei Tore für uns. Uwe hat bei keinem gejubelt. In der Halbzeit hat er sich eine Stadionzeitung gekauft und nur den Rand gelesen. Auf die Frage, ob er krank sei, sagte er: Nein, ich denke nach. Der Klub macht sich Sorgen.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Eine Tabelle an Uwes Kühlschrank",
+     "untertitel": "Mit Lineal gezogen, sehr ernst",
+     "zeilen": [
+      "Oben steht: „Was mir wichtig ist.“ Es spielen nur zwei Mannschaften."
+     ],
+     "liste": [
+      {
+       "text": "Fußball: einundsiebzig Punkte"
+      },
+      {
+       "text": "Petra: einundsiebzig Punkte"
+      },
+      {
+       "text": "Petra lacht über meine Witze: Tordifferenz spricht für Petra"
+      },
+      {
+       "text": "Rolltreppe, Regen, Rest: abgestiegen"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Für wen ist Platz zwölf?",
+     "punkte": [
+      "Für Uwes Jacke",
+      "Für Petra, falls sie einmal möchte",
+      "Für den Fanklub"
+     ],
+     "loesung": 1,
+     "tipp": "Der Kartenverkauf hat nachgefragt. Lies die letzte Zeile.",
+     "erklaerung": "Sechs Jahre lang hat er einen Platz bezahlt, auf dem niemand saß. Er hat ihr nur nie davon erzählt."
+    },
+    {
+     "frage": "Worüber hat Uwe in der Halbzeit nachgedacht?",
+     "punkte": [
+      "Über die Aufstellung",
+      "Über eine andere Frau",
+      "Über den Abstand zwischen Petra und Fußball"
+     ],
+     "loesung": 2,
+     "tipp": "An seinem Kühlschrank hängt das Ergebnis.",
+     "erklaerung": "Er hat gerechnet, eine ganze Halbzeit lang. Am Ende stand es unentschieden."
+    },
+    {
+     "frage": "Wer steht in Uwes Tabelle vorn?",
+     "punkte": [
+      "Petra, wegen der Tordifferenz",
+      "Der Fußball, wegen der Heimspiele",
+      "Die Rolltreppe"
+     ],
+     "loesung": 0,
+     "tipp": "Bei gleicher Punktzahl entscheidet etwas anderes. Es hat mit seinen Witzen zu tun.",
+     "erklaerung": "Petra lacht über seine Witze. Das hat der Fußball in all den Jahren nicht ein einziges Mal getan."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Petra, ich muss dir etwas gestehen."
+    },
+    {
+     "text": "Ich liebe dich nicht"
+    },
+    {
+     "text": "weniger als Fußball. Ich habe am Sonntag nachgerechnet."
+    },
+    {
+     "text": "Kommst du nächstes Mal mit? Dein Uwe"
+    }
+   ],
+   "antwort": {
+    "wer": "Petra",
+    "zeilen": [
+     "Liebe Detektei, ich habe den ganzen Zettel jetzt viermal gelesen. Er ist immer noch furchtbar. Aber Uwe hat bisher nur Einkaufslisten geschrieben. Verglichen damit ist es ein Gedicht.",
+     "Am Sonntag saß ich auf Platz zwölf. Es war kalt, es war laut, und wir haben verloren. Ich habe gefragt, was Abseits ist. Er hat es elf Minuten lang erklärt und hatte dabei Tränen in den Augen.",
+     "Im Januar kommt er mit mir zum Töpfern. Dann steht es unentschieden."
+    ]
+   }
+  },
+  {
+   "id": "wegwerfen",
+   "nach": "gewoelbe",
+   "titel": "Alles wegwerfen",
+   "untertitel": "Dritter Karton, auf braunem Packpapier",
+   "zeilen": [
+    "Eine zittrige, sehr genaue Schrift. Hinten steht: „Aufgabe fünfundfünfzig. Hing in der Werkstatt von meinem Großonkel. Der braucht sie ja nicht mehr.“",
+    "Marlies hält das Papier ans Ohr. Fragen Sie nicht, warum. Sie sagt, es riecht nach Uhrenöl, und das müsse man auch hören können."
+   ],
+   "halb": [
+    {
+     "text": "Für den Tag, an dem ich nicht mehr in die Werkstatt komme:"
+    },
+    {
+     "text": "Alles wegwerfen"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Lieferschein",
+     "untertitel": "Entrümpelung Ruck, Abholung im Frühjahr",
+     "zeilen": [
+      "Herr Ruck hat unten etwas dazugeschrieben. Das macht er sonst nie."
+     ],
+     "liste": [
+      {
+       "text": "Vierzig Uhren, verschiedene Größen"
+      },
+      {
+       "text": "Eine Kiste Federn, eine Kiste Zahnräder"
+      },
+      {
+       "text": "Zustand der Uhren: alle gehen"
+      },
+      {
+       "text": "Soll das wirklich weg? Bitte noch einmal bestätigen!"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Brief der Familie",
+     "untertitel": "An eine Tante, die nicht kommen konnte",
+     "zeilen": [
+      "„Wir haben alles genau so gemacht, wie Onkel Anton es wollte. Lene hat geweint. Sie hat gefragt, ob sie nicht wenigstens eine behalten darf, die kleine mit dem Vogel. Aber da stand nun einmal: alles.“",
+      "„Übrigens hat Peter gefragt, was die Uhren wert waren. Und Klaus auch. Und ich, das gebe ich zu.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Lob von einem Fahrgast",
+     "untertitel": "Verkehrsbetriebe, Beschwerdestelle",
+     "zeilen": [
+      "„Ich möchte mich über niemanden beschweren. Aber die Fahrerin der Linie neun, Lene Vogt, hält auf die Sekunde. Ich stelle meine Armbanduhr nach ihr. Hat sie das irgendwo gelernt?“",
+      "Antwort der Beschwerdestelle: „Bei ihrem Onkel. Sie saß als Kind jeden Samstag bei ihm unter der Werkbank.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Eine Postkarte aus dem Hotel",
+     "untertitel": "Von Frau Ruck an ihren Mann",
+     "zeilen": [
+      "„Lieber Dieter, ich habe dich gern. Aber ich komme erst wieder nach Hause, wenn es aus unserer Garage nicht mehr zu jeder vollen Stunde vierzigmal schlägt. Du bist Entrümpler. Du sollst wegwerfen, nicht aufziehen.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Was wollte Anton wirklich wegwerfen lassen?",
+     "punkte": [
+      "Alle vierzig Uhren",
+      "Nur, was nicht mehr geht",
+      "Die Werkbank"
+     ],
+     "loesung": 1,
+     "tipp": "Wie viele der Uhren waren kaputt? Der Lieferschein sagt es dir.",
+     "erklaerung": "Keine einzige war kaputt. Er hatte sie alle repariert. Es gab nichts wegzuwerfen."
+    },
+    {
+     "frage": "Wer sollte bekommen, was noch tickt?",
+     "punkte": [
+      "Peter",
+      "Klaus",
+      "Die Tante, die nicht kommen konnte",
+      "Lene"
+     ],
+     "loesung": 3,
+     "tipp": "Drei Leute haben gefragt, was die Uhren wert sind. Wer hat etwas anderes gefragt?",
+     "erklaerung": "Lene wollte nur eine behalten. Die kleine mit dem Vogel. Auf der Straße hält sie seitdem auf die Sekunde."
+    },
+    {
+     "frage": "Wo sind die vierzig Uhren jetzt?",
+     "punkte": [
+      "In der Garage von Herrn Ruck",
+      "Auf der Müllkippe",
+      "Im Hotel bei Frau Ruck"
+     ],
+     "loesung": 0,
+     "tipp": "Eine Frau kommt erst nach Hause, wenn etwas aufhört zu schlagen.",
+     "erklaerung": "Herr Ruck wirft beruflich weg. Aber vierzig Stück, und alle haben getickt. Das hat er nicht übers Herz gebracht."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Für den Tag, an dem ich nicht mehr in die Werkstatt komme:"
+    },
+    {
+     "text": "Alles wegwerfen"
+    },
+    {
+     "text": "was nicht mehr geht. Was noch tickt, bekommt Lene."
+    },
+    {
+     "text": "Sie hat nie gefragt, was es wert ist. Anton"
+    }
+   ],
+   "antwort": {
+    "wer": "Lene Vogt",
+    "zeilen": [
+     "Vierzig Uhren stehen jetzt in meiner Wohnung. Keine geht wie die andere. Zwölf Uhr dauert bei mir zwanzig Minuten.",
+     "Am Montag bin ich mit der Linie neun zum ersten Mal zu spät losgefahren. Ich stand im Flur und habe zugehört. Drei Fahrgäste haben ihre Armbanduhren umgestellt.",
+     "Herr Ruck kommt sonntags zum Aufziehen. Seine Frau ist wieder zu Hause. Jetzt kann sie nicht schlafen, weil es so still ist. Wir haben ihnen zwei geliehen."
+    ]
+   }
+  },
+  {
+   "id": "traudl",
+   "nach": "gewoelbe",
+   "titel": "Komm auf keinen Fall",
+   "untertitel": "Dritter Karton, ganz unten, auf Büttenpapier",
+   "zeilen": [
+    "Marlies hat die Schrift schon von der Tür aus erkannt. Sie ist in die Küche gegangen und hat Wasser aufgesetzt. Das ist zwei Stunden her. Es kocht noch immer.",
+    "Hinten steht: „Aufgabe einundsiebzig. Aus der Seniorenresidenz, in der ich Nachtdienst habe. Die alten Damen schreiben sich dauernd.“"
+   ],
+   "halb": [
+    {
+     "text": "Liebe Marlies, im Mai werde ich neunzig."
+    },
+    {
+     "text": "Bitte komm auf keinen Fall"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Das Foto aus der Schreibmaschine",
+     "untertitel": "Silvester neunzehnhundertsechzig, Schreibzimmer",
+     "zeilen": [
+      "Sieben Frauen an sieben Maschinen, Luftschlangen im Haar. Eine ist ausgeschnitten. Hinten steht in blauer Tinte, wer wer ist."
+     ],
+     "liste": [
+      {
+       "text": "Von links: Gerda, Ilse, ich, Traudl"
+      },
+      {
+       "text": "Dann ein Loch"
+      },
+      {
+       "text": "Dann Rosi und Annegret"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Bestellzettel",
+     "untertitel": "Konditorei Wendelin, im Mai",
+     "zeilen": [
+      "Der Konditor hat das Blatt aufgehoben. Er sagt, so eine traurige Torte habe er noch nie gegessen."
+     ],
+     "liste": [
+      {
+       "text": "Eine Torte, sieben Stücke"
+      },
+      {
+       "text": "Aufschrift: „Wir sind auf Sendung“"
+      },
+      {
+       "text": "Geliefert in die Seniorenresidenz, Zimmer elf"
+      },
+      {
+       "text": "Abends zurückgeholt. Es war keiner da außer ihr."
+      }
+     ]
+    },
+    {
+     "titel": "Ein himmelblauer Zettel",
+     "untertitel": "An eurem Kühlschrank, ganz hinten, unter „Milch“",
+     "zeilen": [
+      "„Traudl, neunzig. Nicht hingehen. Sie möchte es nicht. Sie hat jedes Recht dazu.“",
+      "Das Wort „jedes“ ist zweimal unterstrichen. Darunter hat jemand sehr viel später geschrieben: „Blumen?“ Und dann durchgestrichen."
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Was aus den anderen wurde",
+     "untertitel": "Von Walter in zwei Tagen herausgefunden",
+     "zeilen": [
+      "Walter kennt an jedem Ort jemanden, der jemanden kennt. Alle vier wohnen weniger als eine Stunde von Traudl entfernt."
+     ],
+     "liste": [
+      {
+       "text": "Gerda: hört schlecht, sagt es aber nicht"
+      },
+      {
+       "text": "Ilse: hört gut, sagt aber alles"
+      },
+      {
+       "text": "Rosi: besitzt zwei Telefone und geht an keines"
+      },
+      {
+       "text": "Annegret: fährt noch selbst, leider"
+      },
+      {
+       "text": "Alle vier sagen: „Marlies wollte uns doch Bescheid geben.“"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum war an Traudls Geburtstag niemand da?",
+     "punkte": [
+      "Weil sich die Frauen gestritten haben",
+      "Weil Marlies die anderen mitbringen sollte und es nicht wusste",
+      "Weil Traudl ihre Ruhe haben wollte"
+     ],
+     "loesung": 1,
+     "tipp": "Die vier anderen haben gewartet, dass jemand anruft. Wer?",
+     "erklaerung": "Traudl hat nur einen Brief geschrieben, an die Zuverlässigste von allen. Die Zuverlässigste hat gehorcht und ist zu Hause geblieben."
+    },
+    {
+     "frage": "Wie viele Frauen sollten an diesem Tisch sitzen?",
+     "punkte": [
+      "Vier",
+      "Fünf",
+      "Sechs, aber es gab sieben Stücke Torte"
+     ],
+     "loesung": 2,
+     "tipp": "Zähl die Namen auf dem Foto. Und dann zähl die Tortenstücke.",
+     "erklaerung": "Gerda, Ilse, Marlies, Traudl, Rosi, Annegret. Das sind sechs. Eine Konditorei verrechnet sich nicht. Traudl auch nicht."
+    },
+    {
+     "frage": "Für wen war das siebte Stück?",
+     "punkte": [
+      "Für die Frau an Maschine fünf",
+      "Für den Konditor",
+      "Für Lenz"
+     ],
+     "loesung": 0,
+     "tipp": "Zwischen Traudl und Rosi sitzt auf dem Foto ein Loch.",
+     "erklaerung": "Jemand hat sie aus dem Bild geschnitten. Traudl hat ihr trotzdem ein Stück Torte bestellt."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Marlies, im Mai werde ich neunzig."
+    },
+    {
+     "text": "Bitte komm auf keinen Fall"
+    },
+    {
+     "text": "ohne die anderen. Du weißt doch, wo sie alle sind."
+    },
+    {
+     "text": "Ich habe sieben Stühle bestellt. Deine Traudl"
+    }
+   ],
+   "antwort": {
+    "wer": "Traudl",
+    "zeilen": [
+     "Liebe Marlies, du schickst also einen Briefträger, statt selbst zu kommen. Das sieht dir ähnlich. Und dann stehst du hinter ihm und weinst. Das auch.",
+     "Annegret hat alle abgeholt. Sie fährt wie früher, also laut. Wir haben die Torte nachbestellt und im Chor angesagt, wer welches Stück bekommt. Gerda hat kein Wort verstanden und sehr gelacht.",
+     "Der siebte Stuhl blieb leer. Keine hat gefragt. Erst an der Tür hast du es gesagt, so leise wie eine Störung: „Ich weiß, wo sie ist.“ Da haben wir uns alle noch einmal hingesetzt."
+    ]
+   }
   }
  ]
 }
