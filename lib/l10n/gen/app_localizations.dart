@@ -8685,6 +8685,108 @@ abstract class L {
   /// **'{name} war um diese Zeit nicht hier.'**
   String handgriff_tipp_weg(String name);
 
+  /// Hilfe beim Schlossknacken, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Halte einen Stift gedrückt und schieb ihn langsam hoch.'**
+  String get handgriff_dietrich_hilfe;
+
+  /// Schlossknacken: dieser Stift ist noch nicht dran
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
+  String get handgriff_dietrich_locker;
+
+  /// Schlossknacken: der Stift ist hoch genug
+  ///
+  /// In de, this message translates to:
+  /// **'Klick. Jetzt loslassen.'**
+  String get handgriff_dietrich_klick;
+
+  /// Schlossknacken: der Stift wurde zu hoch gedrückt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit. Ein Stift ist wieder gefallen.'**
+  String get handgriff_dietrich_zuweit;
+
+  /// Tipp beim Schlossknacken
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stift klemmt. Schieb ihn bis zur Linie.'**
+  String get handgriff_tipp_stift;
+
+  /// Hilfe am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh langsam und achte auf den lauten Klick.'**
+  String get handgriff_tresor_hilfe;
+
+  /// Hilfe am Tresor, wenn man die Zahlen kennt
+  ///
+  /// In de, this message translates to:
+  /// **'Stell die Zahlen nacheinander ein.'**
+  String get handgriff_tresor_code;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach rechts drehen'**
+  String get handgriff_tresor_rechts;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach links drehen'**
+  String get handgriff_tresor_links;
+
+  /// Knopf am Tresor: diese Zahl gilt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier'**
+  String get handgriff_tresor_nehmen;
+
+  /// Tresor: eine Zahl ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zahl sitzt. Jetzt andersherum.'**
+  String get handgriff_tresor_sitzt;
+
+  /// Tresor: das war nicht die richtige Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier klickt nichts. Such weiter.'**
+  String get handgriff_tresor_nichts;
+
+  /// Tresor: die Zahlenfolge stimmt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Der Griff sitzt fest. Noch einmal von vorn.'**
+  String get handgriff_tresor_falsch;
+
+  /// Tresor: das Rad wird zu schnell gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schnell. So hörst du nichts.'**
+  String get handgriff_tresor_schnell;
+
+  /// Knopf und Überschrift: was man schon weiß
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen'**
+  String get handgriff_notizen;
+
+  /// Tipp am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Lausch zwischen {von} und {bis}.'**
+  String handgriff_tipp_zahl(String von, String bis);
+
+  /// Tipp am Tresor, wenn man die Zahlen kennen kann
+  ///
+  /// In de, this message translates to:
+  /// **'Die {nr}. Zahl ist {zahl}.'**
+  String handgriff_tipp_code(String nr, String zahl);
+
   /// Handgriff: so viele Spuren sind gefunden
   ///
   /// In de, this message translates to:

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
@@ -18,6 +20,12 @@ Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {PartyDa
     home: Scaffold(body: HandgriffSzene(szene: szene, daten: daten, onFertig: onFertig ?? (_) {}, onZurueck: onZurueck ?? () {})),
   ));
   await t.pump(const Duration(milliseconds: 50));
+}
+
+/// Die freie Fläche in Einheiten der Szene, dazu Bildpunkte je Einheit.
+(Rect, double) freieFlaeche(WidgetTester t) {
+  final s = t.view.physicalSize / t.view.devicePixelRatio, u = math.sqrt(s.width * s.height) / 84;
+  return (Rect.fromLTRB(16 / u, 104 / u, (s.width - 16) / u, (s.height - 112) / u), u);
 }
 
 /// Punkt in Hundertsteln der freien Fläche.
