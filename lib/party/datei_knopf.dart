@@ -20,7 +20,7 @@ typedef FertigeDatei = ({String name, Uint8List bytes});
 /// direkt im Tipp liegen, auf Android wählt man den Weg. Dann steht da ein Knopf
 /// je Weg ([dateiWege]): immer „Herunterladen“ (Android: Speichern-Dialog des
 /// Systems) und, wenn das Gerät Dateien teilen kann, daneben „Teilen“. Scheitert
-/// etwas, steht darunter ein Satz in Handschrift.
+/// etwas, steht darunter ein Satz.
 ///
 /// Während die Datei entsteht, steht eine ruhende Sanduhr mit Hinweis da, kein
 /// Ladekreis: Der Kreis ließ die ganze Seite bei jedem Zwischenschritt neu
@@ -194,7 +194,7 @@ class _DateiKnopfState extends State<DateiKnopf> {
           _wegKnoepfe(wege, schrift),
         if (_fehler) ...[
           const SizedBox(height: 6),
-          Text(_de.druck_datei_fehler, style: MSchrift.von(context).text.copyWith(color: MFarben.von(context).signal)),
+          Text(_de.druck_datei_fehler, style: MSchrift.von(context).text.copyWith(color: schrift)),
         ],
       ],
     );
