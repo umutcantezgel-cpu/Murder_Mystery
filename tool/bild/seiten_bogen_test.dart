@@ -26,11 +26,15 @@ import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/karten/widgets/karten_ansicht.dart';
 import 'package:mordakte/karten/widgets/karten_schau.dart';
 import 'package:mordakte/meta/meta_store.dart';
-import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
+import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte/abend/online/online_teile.dart' show CodeKacheln;
+import 'package:mordakte/abend/pause.dart' show PauseBild;
 import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
 import 'package:mordakte/geraet/umzug_bild.dart';
 import 'package:mordakte/geraet/umzug_seite.dart';
+import 'package:mordakte/klang/aufnahmen.dart';
+import 'package:mordakte/klang/klangpult.dart';
+import 'package:mordakte/party/kammer_laden.dart' show kammerInhaltLaden;
 import 'package:mordakte/recht/recht_seite.dart';
 import 'package:mordakte/ui/screens/profile_screen.dart';
 import 'package:mordakte_netz/io.dart' show PhoenixAttrappe;
@@ -280,6 +284,49 @@ void main() {
         await t.pump(const Duration(seconds: 30));
       }
       await bild('recht', (_) => const RechtSeite());
+      Widget ueber(Widget oben) => AkteThema(
+        akte: 'schlosskeller',
+        child: Scaffold(
+          body: Stack(
+            fit: StackFit.expand,
+            children: [const Kulissenbild(akte: 'schlosskeller', bild: 2), oben],
+          ),
+        ),
+      );
+      await bild('pause', (_) => ueber(const PauseBild(solo: true)));
+      await bild('pause-unten', (_) => ueber(const PauseBild(solo: true)), rollen: 700);
+      await bild('dialog', (_) => ueber(ColoredBox(
+        color: const Color(0xC7000000),
+        child: MKarteikartenDialog(
+          titel: 'Abend abbrechen?',
+          text: 'Der Abend endet hier, es gibt keine Belohnung. Er lässt sich danach nicht fortsetzen.',
+          aktionen: [MKnopf(text: 'Weiterspielen', art: MKnopfArt.zweit, onPressed: () {}), MKnopf(text: 'Abend abbrechen', art: MKnopfArt.gefahr, onPressed: () {})],
+        ),
+      )));
+
+      if (will('klangpult')) {
+        final heft = (await t.runAsync(kammerInhaltLaden))!.erzaehlerheft;
+        await t.runAsync(Aufnahmen.instanz.laden);
+        Widget pult(BuildContext _) => AkteThema(akte: 'schlosskeller', child: KlangpultSeite(key: UniqueKey(), akte: 'schlosskeller', heft: heft, detektiv: 'w'));
+        Future<void> tippe(Finder f) async {
+          await t.ensureVisible(f);
+          await t.pump();
+          await t.tap(f);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 500));
+        }
+
+        await bild('klangpult', pult);
+        await bild('klangpult-tat', pult, vorher: () => tippe(find.byKey(const ValueKey('pult-schritt-2'))));
+        await bild('klangpult-runde', pult, vorher: () => tippe(find.byKey(const ValueKey('pult-schritt-6'))));
+        await bild('klangpult-tasten', pult, vorher: () async {
+          await tippe(find.byKey(const ValueKey('pult-schritt-4')));
+          final r = find.text('Geräusche');
+          if (r.evaluate().length == 1) await tippe(r);
+          await tippe(find.text('Donner'));
+        });
+        await t.pumpWidget(const SizedBox());
+      }
 
       final karte = find.byType(KartenBlick);
       await bild('sammlung', (_) => const SammlungSeite(), vorher: () => warteAuf(karte));

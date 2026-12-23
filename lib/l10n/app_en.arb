@@ -1896,5 +1896,7 @@
   "profil_frisur_glatze": "Bald",
   "profil_ton": "Shade {n}",
   "karten_blatt_vorige": "Previous card",
-  "karten_blatt_naechste": "Next card"
+  "karten_blatt_naechste": "Next card",
+  "pult_reiter_ablauf": "Evening",
+  "pult_naechster": "Next step"
 }

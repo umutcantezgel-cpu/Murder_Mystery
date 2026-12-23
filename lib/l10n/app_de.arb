@@ -6226,5 +6226,13 @@
     }
   },
   "karten_blatt_vorige": "Vorige Karte",
-  "karten_blatt_naechste": "Nächste Karte"
+  "karten_blatt_naechste": "Nächste Karte",
+  "pult_reiter_ablauf": "Ablauf",
+  "@pult_reiter_ablauf": {
+    "description": "Klangpult: Reiter mit den Schritten des Abends"
+  },
+  "pult_naechster": "Nächster Schritt",
+  "@pult_naechster": {
+    "description": "Klangpult: Knopf, der zum nächsten Schritt des Abends springt"
+  }
 }

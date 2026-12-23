@@ -109,7 +109,7 @@ class PauseBild extends StatelessWidget {
             ],
           )
         : RollFlaeche(
-            padding: const EdgeInsets.symmetric(vertical: MMass.s32),
+            padding: const EdgeInsets.symmetric(horizontal: MMass.s20, vertical: MMass.s32),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 560),
@@ -144,7 +144,7 @@ class PauseBild extends StatelessWidget {
                 ),
               ),
             ),
-            SafeArea(child: Padding(padding: EdgeInsets.symmetric(horizontal: breit ? 64 : MMass.s20), child: inhalt)),
+            SafeArea(child: Padding(padding: EdgeInsets.symmetric(horizontal: breit ? 64 : 0), child: inhalt)),
           ],
         ),
       ),

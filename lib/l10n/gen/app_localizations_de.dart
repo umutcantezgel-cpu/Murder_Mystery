@@ -6756,4 +6756,10 @@ class LDe extends L {
 
   @override
   String get karten_blatt_naechste => 'Nächste Karte';
+
+  @override
+  String get pult_reiter_ablauf => 'Ablauf';
+
+  @override
+  String get pult_naechster => 'Nächster Schritt';
 }

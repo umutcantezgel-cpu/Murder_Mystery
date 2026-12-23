@@ -6730,4 +6730,10 @@ class LEn extends L {
 
   @override
   String get karten_blatt_naechste => 'Next card';
+
+  @override
+  String get pult_reiter_ablauf => 'Evening';
+
+  @override
+  String get pult_naechster => 'Next step';
 }

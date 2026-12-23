@@ -11430,6 +11430,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nächste Karte'**
   String get karten_blatt_naechste;
+
+  /// Klangpult: Reiter mit den Schritten des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Ablauf'**
+  String get pult_reiter_ablauf;
+
+  /// Klangpult: Knopf, der zum nächsten Schritt des Abends springt
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Schritt'**
+  String get pult_naechster;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
