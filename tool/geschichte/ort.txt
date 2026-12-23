@@ -1391,3 +1391,321 @@ Wartet im Hof
 = Waiting in the yard
 MER-le HART-wich
 = MAIR-luh HART-vikh
+
+@ort bahnhof
+Frau Achleitner
+= Ms. Achleitner
+Resi Achleitner
+= Resi Achleitner
+Die Fahrdienstleiterin
+= The stationmaster
+Leitet den Bahnhof seit fünfunddreißig Jahren. In all der Zeit ist kein Zug ihretwegen zu spät gekommen.
+= Has run the station for thirty-five years. In all that time not one train has been late on her account.
+Enzo
+= Enzo
+Enzo Rinaldi
+= Enzo Rinaldi
+Der Mann am Ofen
+= The man by the stove
+Sitzt jeden Donnerstag hier und wartet. Worauf, hat ihn noch keiner gefragt.
+= Sits here every Thursday, waiting. What for, nobody has ever asked him.
+Herr Zirngibl
+= Mr. Zirngibl
+Alois Zirngibl
+= Alois Zirngibl
+Der Fahrgast mit dem großen Kasten
+= The passenger with the big case
+Reist mit einem Kontrabass, spielt ihn aber nicht. Darauf legt er großen Wert.
+= Travels with a double bass, but doesn’t play it. He sets great store by that.
+Die Stimme am Telefon
+= The voice on the telephone
+Friert mit Begeisterung
+= Feels the cold with enthusiasm
+Fundbüro
+= Lost property office
+Regale mit Schirmen
+= Shelves of umbrellas
+das Fundbuch
+= the lost property book
+ein Schaukelpferd
+= a rocking horse
+Vierzig Schirme, hundertvier einzelne Handschuhe und ein Schaukelpferd. Alles hat einen Zettel, und auf jedem Zettel steht ein Datum.
+= Forty umbrellas, a hundred and four single gloves, and a rocking horse. Everything has a label, and every label has a date on it.
+Bahnhofsküche
+= Station kitchen
+Durchreiche
+= Serving hatch
+Früher gab es hier Erbsensuppe für ganze Züge. Heute steht noch ein Topf auf dem Herd, und der ist riesig.
+= They used to serve pea soup to whole trains here. There is still one pot on the cooker, and it is enormous.
+Seilkammer
+= Ropeway room
+ein mannshohes Rad
+= a wheel as tall as a man
+zwei Seile
+= two cables
+eine Gondel aus Blech
+= a metal gondola
+Ein Rad, so hoch wie ein Mensch, zwei armdicke Seile und ein Loch in der Nordwand. Dahinter ist nichts als Schnee und Nacht.
+= A wheel as tall as a person, two cables as thick as an arm, and a hole in the north wall. Beyond it there is nothing but snow and night.
+Dienstraum
+= Office
+Hebelbank
+= Lever bench
+Streckentelefon
+= Line telephone
+Bahnhofsuhr
+= Station clock
+Acht Hebel, ein Telefon und eine Uhr, nach der sich früher das ganze Tal gerichtet hat. An den Wänden stehen Umzugskisten.
+= Eight levers, a telephone, and a clock that the whole valley used to go by. Packing boxes stand along the walls.
+Wartesaal
+= Waiting room
+Eisenofen
+= Iron stove
+Wartebänke
+= Waiting benches
+Streckenplan an der Wand
+= Map of the line on the wall
+Holzbänke, ein bollernder Ofen und ein Streckenplan, der oben sehr gerade aufhört. Es riecht nach nassen Mänteln und Orangen.
+= Wooden benches, a roaring stove, and a map of the line that stops very straight at the top. It smells of wet coats and oranges.
+Güterschuppen
+= Goods shed
+Stapel leerer Kisten
+= Stack of empty crates
+Rolltor
+= Roller door
+Eine Waage, groß genug für ein Klavier, und Kisten, in denen schon lange nichts mehr verreist ist.
+= A pair of scales big enough for a piano, and crates in which nothing has travelled for a long time.
+Laderampe zwei
+= Loading bay two
+Rollenbahn
+= Roller track
+Blechtor ohne Griff
+= Metal gate without a handle
+Eine Rampe, eine Lampe und eine schiefe Rollenbahn. Sie endet an einem Blechtor, und das Blechtor hat keinen Griff.
+= A loading bay, a lamp, and a crooked roller track. It ends at a metal gate, and the metal gate has no handle.
+Bahnsteig
+= Platform
+Bank unter dem Vordach
+= Bench under the canopy
+Anschlagtafel
+= Notice board
+Lautsprecher
+= Loudspeaker
+Frischer Schnee, vier Laternen und ein Lautsprecher, in dem eine Meise wohnt.
+= Fresh snow, four lamps, and a loudspeaker with a great tit living in it.
+Tür zum Fundbüro
+= Door to the lost property office
+Schwingtür zur Küche
+= Swing door to the kitchen
+Tür zum Dienstraum
+= Door to the office
+Schiebetür zum Schuppen
+= Sliding door to the shed
+Rolltor zur Laderampe
+= Roller door to the loading bay
+Tür mit der Aufschrift Strom
+= Door marked Electricity
+Diensttür zum Bahnsteig
+= Staff door to the platform
+Flügeltür zum Bahnsteig
+= Double doors to the platform
+Gatter zum Bahnsteig
+= Gate to the platform
+Regal mit vierzig Schirmen
+= Shelf with forty umbrellas
+Regal mit einzelnen Handschuhen
+= Shelf of single gloves
+Regal mit vergessenen Hüten
+= Shelf of forgotten hats
+Schrankkoffer ohne Besitzer
+= Wardrobe trunk without an owner
+Überseekoffer mit Aufklebern
+= Overseas trunk with stickers
+Truhe mit Kleinkram
+= Chest of odds and ends
+Theke mit dem Fundbuch
+= Counter with the lost property book
+Theke mit der Klingel
+= Counter with the bell
+Schaukelpferd unter einem Tuch
+= Rocking horse under a cloth
+Lampe mit grünem Schirm
+= Lamp with a green shade
+Sack mit alter Post
+= Sack of old post
+Großer Kohleherd
+= Large coal range
+Spülstein
+= Stone sink
+Alter Eisschrank
+= Old icebox
+Langer Küchentisch
+= Long kitchen table
+Großer Instrumentenkasten
+= Large instrument case
+Eimer mit Kohlen
+= Bucket of coal
+Küchenlampe
+= Kitchen lamp
+Seilrad
+= Ropeway wheel
+Gondel aus Blech
+= Metal gondola
+Schaltpult mit der Bremse
+= Control desk with the brake
+Werkbank mit Ölkanne
+= Workbench with an oil can
+Regal mit Frachtbüchern
+= Shelf of freight books
+Kabeltrommel mit Ersatzseil
+= Drum of spare cable
+Sessel mit Flickendecke
+= Armchair with a patchwork blanket
+Lampe über dem Rad
+= Lamp above the wheel
+Leere Kisten mit Zettel
+= Empty crates with a label
+Hebelbank mit acht Hebeln
+= Lever bench with eight levers
+Tisch mit dem Telefon
+= Table with the telephone
+Pult mit dem Mikrofon
+= Desk with the microphone
+Schreibtisch der Fahrdienstleiterin
+= The stationmaster’s desk
+Dienststuhl
+= Office chair
+Umzugskiste mit Fahrplänen
+= Packing box of timetables
+Umzugskiste mit Kleinkram
+= Packing box of odds and ends
+Umzugskiste mit Pokalen
+= Packing box of trophies
+Schrank mit Uniform
+= Locker with a uniform
+Dienstlampe
+= Office lamp
+Gummibaum mit Schaffnermütze
+= Rubber plant with a guard’s cap
+Schaukasten mit dem Streckenplan
+= Display case with the map of the line
+Schalter für Fahrkarten
+= Ticket window
+Wartebank am Ofen
+= Waiting bench by the stove
+Lange Wartebank
+= Long waiting bench
+Tisch mit Brettspiel
+= Table with a board game
+Automat mit Nüssen
+= Vending machine with nuts
+Lampe am Schalter
+= Lamp by the ticket window
+Lampe am Ofen
+= Lamp by the stove
+Kleiner Tannenbaum
+= Small Christmas tree
+Große Waage
+= Large scales
+Leere Obstkiste
+= Empty fruit crate
+Leere Kiste mit Deckel
+= Empty crate with a lid
+Schubkarre für Koffer
+= Barrow for suitcases
+Ballen Packstroh
+= Bale of packing straw
+Stehpult mit den Frachtscheinen
+= Standing desk with the freight notes
+Schuppenlampe
+= Shed lamp
+Lampe über der Rampe
+= Lamp over the loading bay
+Kiste mit Streusand
+= Box of grit
+Prellbock
+= Buffer stop
+Bahnsteiglaterne
+= Platform lamp
+Schaukasten mit dem Fahrplan
+= Display case with the timetable
+Gepäckwagen
+= Luggage trolley
+Gelber Briefkasten
+= Yellow letterbox
+Ständer mit Geräten für den Schnee
+= Rack of tools for the snow
+am Fundbuch
+= at the lost property book
+hinter der Theke
+= behind the counter
+an den Schirmen
+= by the umbrellas
+am Schaukelpferd
+= by the rocking horse
+am langen Tisch
+= at the long table
+am Instrumentenkasten
+= by the instrument case
+in der Bahnhofsküche
+= in the station kitchen
+vor dem großen Rad
+= in front of the big wheel
+am Schaltpult
+= at the control desk
+an der Gondel
+= by the gondola
+an den Frachtbüchern
+= by the freight books
+mitten in der Seilkammer
+= in the middle of the ropeway room
+hinter dem Blechtor
+= behind the metal gate
+an der Hebelbank
+= at the lever bench
+am Telefon
+= at the telephone
+am Mikrofon
+= at the microphone
+mitten im Dienstraum
+= in the middle of the office
+am Eisenofen
+= by the iron stove
+am Streckenplan
+= at the map of the line
+am Schalter
+= at the ticket window
+an der langen Bank
+= by the long bench
+mitten im Wartesaal
+= in the middle of the waiting room
+am Brettspiel
+= at the board game
+am Tannenbaum
+= by the Christmas tree
+an der Waage
+= at the scales
+am Frachtpult
+= at the freight desk
+am Rolltor
+= by the roller door
+mitten im Güterschuppen
+= in the middle of the goods shed
+an der Rollenbahn
+= by the roller track
+vor dem Blechtor
+= in front of the metal gate
+auf der Laderampe zwei
+= on loading bay two
+am Gleis
+= by the track
+unter dem Vordach
+= under the canopy
+am Fahrplan
+= at the timetable
+am Ende des Bahnsteigs
+= at the end of the platform
+am Anfang des Bahnsteigs
+= at the start of the platform
+Lampen im ganzen Bahnhof
+= Lamps throughout the station

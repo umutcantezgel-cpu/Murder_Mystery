@@ -492,7 +492,7 @@ Sieh dir das Tor von unten an. Licht von der Seite hilft.
 $ handgriff: "nahaufnahme"
 $ grund: "schnee"
 $ licht: "dunkel"
-+ding was=laub x=14 y=24 gross=1.0 dreh=30
++ding was=ahornblatt x=14 y=24 gross=1.0 dreh=30
 Ein Blatt vom letzten Herbst. Es ist als Einziges noch ganz.
 = A leaf from last autumn. It is the only one round here that is still whole.
 +ding was=schuhabdruck x=86 y=78 gross=1.2 dreh=-20
@@ -694,7 +694,7 @@ Ein altes Brettspiel, bei dem man sich nicht ärgern soll. Es fehlen zwölf Figu
 @raetsel r_niemand art=gitter gibt=a6_unsichtbar
 # Halb neun, Licht aus
 = Half past eight, lights out
-Ihr wart alle beim Suppetopf. Drei Leute haben ausgesagt, und alle drei sagen: „Niemand.“ Du hast aber vier Figuren.
+Ihr wart alle beim Suppentopf. Drei Leute haben ausgesagt, und alle drei sagen: „Niemand.“ Du hast aber vier Figuren.
 = All of you were at the soup pot. Three people have made a statement, and all three of them say: “Nobody.” But you have four pieces.
 +links
 Rot, für Frau Achleitner

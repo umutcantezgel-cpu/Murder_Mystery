@@ -14,7 +14,7 @@ ZIEL = WURZEL / 'content/ermittlung/orte/bahnhof'
 
 RAEUME = [
     raum('fundbuero', 'Fundbüro', 1, 1, 8, 6, 'planks', ['Regale mit Schirmen', 'das Fundbuch', 'ein Schaukelpferd'],
-         'Vierzig Schirme, elf einzelne Handschuhe und ein Schaukelpferd. Alles hat einen Zettel, und auf jedem Zettel steht ein Datum.'),
+         'Vierzig Schirme, hundertvier einzelne Handschuhe und ein Schaukelpferd. Alles hat einen Zettel, und auf jedem Zettel steht ein Datum.'),
     raum('kueche', 'Bahnhofsküche', 10, 1, 9, 6, 'tiles', ['Herd', 'Durchreiche', 'langer Tisch'],
          'Früher gab es hier Erbsensuppe für ganze Züge. Heute steht noch ein Topf auf dem Herd, und der ist riesig.'),
     raum('seilkammer', 'Seilkammer', 24, 1, 11, 6, 'stone', ['ein mannshohes Rad', 'zwei Seile', 'eine Gondel aus Blech'],
@@ -26,9 +26,9 @@ RAEUME = [
     raum('schuppen', 'Güterschuppen', 23, 8, 6, 7, 'concrete', ['Waage', 'Stapel leerer Kisten', 'Rolltor'],
          'Eine Waage, groß genug für ein Klavier, und Kisten, in denen schon lange nichts mehr verreist ist.'),
     raum('rampe', 'Laderampe zwei', 30, 8, 5, 7, 'snow', ['Rollenbahn', 'Blechtor ohne Griff', 'Lampe'],
-         'Eine Rampe, eine Lampe und eine schiefe Rollenbahn, die an einer Klappe in der Mauer endet. Das Blechtor daneben hat keinen Griff.'),
+         'Eine Rampe, eine Lampe und eine schiefe Rollenbahn. Sie endet an einem Blechtor, und das Blechtor hat keinen Griff.'),
     raum('bahnsteig', 'Bahnsteig', 1, 16, 34, 5, 'snow', ['Bank unter dem Vordach', 'Anschlagtafel', 'Lautsprecher'],
-         'Frischer Schnee, vier Laternen und ein Lautsprecher, aus dem seit Jahren niemand mehr gesprochen hat.'),
+         'Frischer Schnee, vier Laternen und ein Lautsprecher, in dem eine Meise wohnt.'),
 ]
 
 TUEREN = [
@@ -88,7 +88,7 @@ EINRICHTUNG = [
     ding('schreibtisch', 'Schreibtisch der Fahrdienstleiterin', 'desk', 3, 12),
     ding('dienststuhl', 'Dienststuhl', 'chair', 4, 12),
     ding('umzug_1', 'Umzugskiste mit Fahrplänen', 'crate', 8, 14),
-    ding('umzug_2', 'Umzugskiste mit Tassen', 'crate', 7, 14),
+    ding('umzug_2', 'Umzugskiste mit Kleinkram', 'crate', 7, 14),
     ding('umzug_3', 'Umzugskiste mit Pokalen', 'crate', 9, 14),
     ding('spind', 'Schrank mit Uniform', 'wardrobe', 1, 14),
     ding('dienstlampe', 'Dienstlampe', 'lamp', 1, 12),
@@ -104,15 +104,15 @@ EINRICHTUNG = [
     ding('wartetisch', 'Tisch mit Brettspiel', 'table', 19, 12),
     ding('wartestuhl_1', 'Stuhl', 'chair', 18, 12),
     ding('wartestuhl_2', 'Stuhl', 'chair', 20, 12),
-    ding('automat', 'Automat mit Schokolade', 'vending', 21, 8),
+    ding('automat', 'Automat mit Nüssen', 'vending', 21, 8),
     ding('saallampe_1', 'Lampe am Schalter', 'lamp', 21, 14),
     ding('saallampe_2', 'Lampe am Ofen', 'lamp', 11, 14),
-    ding('christbaum', 'Tannenbaum mit Fahrkarten', 'tree', 13, 14),
+    ding('christbaum', 'Kleiner Tannenbaum', 'tree', 13, 14),
     # Güterschuppen
     ding('waage', 'Große Waage', 'table', 25, 9),
     ding('leerkiste_1', 'Stapel leerer Kisten', 'crate', 23, 8),
     ding('leerkiste_2', 'Leere Obstkiste', 'crate', 23, 14),
-    ding('leerkiste_3', 'Kiste mit Glocken', 'crate', 24, 14),
+    ding('leerkiste_3', 'Leere Kiste mit Deckel', 'crate', 24, 14),
     ding('sackkarre', 'Schubkarre für Koffer', 'crate', 27, 14),
     ding('stroh', 'Ballen Packstroh', 'crate', 28, 8),
     ding('frachtpult', 'Stehpult mit den Frachtscheinen', 'desk', 27, 8),

@@ -23,7 +23,7 @@
     "das Fundbuch",
     "ein Schaukelpferd"
    ],
-   "beschreibung": "Vierzig Schirme, elf einzelne Handschuhe und ein Schaukelpferd. Alles hat einen Zettel, und auf jedem Zettel steht ein Datum."
+   "beschreibung": "Vierzig Schirme, hundertvier einzelne Handschuhe und ein Schaukelpferd. Alles hat einen Zettel, und auf jedem Zettel steht ein Datum."
   },
   {
    "id": "kueche",
@@ -137,7 +137,7 @@
     "Blechtor ohne Griff",
     "Lampe"
    ],
-   "beschreibung": "Eine Rampe, eine Lampe und eine schiefe Rollenbahn, die an einer Klappe in der Mauer endet. Das Blechtor daneben hat keinen Griff."
+   "beschreibung": "Eine Rampe, eine Lampe und eine schiefe Rollenbahn. Sie endet an einem Blechtor, und das Blechtor hat keinen Griff."
   },
   {
    "id": "bahnsteig",
@@ -156,7 +156,7 @@
     "Anschlagtafel",
     "Lautsprecher"
    ],
-   "beschreibung": "Frischer Schnee, vier Laternen und ein Lautsprecher, aus dem seit Jahren niemand mehr gesprochen hat."
+   "beschreibung": "Frischer Schnee, vier Laternen und ein Lautsprecher, in dem eine Meise wohnt."
   }
  ],
  "tueren": [
@@ -626,7 +626,7 @@
   },
   {
    "id": "umzug_2",
-   "name": "Umzugskiste mit Tassen",
+   "name": "Umzugskiste mit Kleinkram",
    "typ": "crate",
    "x": 7,
    "y": 14,
@@ -746,7 +746,7 @@
   },
   {
    "id": "automat",
-   "name": "Automat mit Schokolade",
+   "name": "Automat mit Nüssen",
    "typ": "vending",
    "x": 21,
    "y": 8,
@@ -770,7 +770,7 @@
   },
   {
    "id": "christbaum",
-   "name": "Tannenbaum mit Fahrkarten",
+   "name": "Kleiner Tannenbaum",
    "typ": "tree",
    "x": 13,
    "y": 14,
@@ -802,7 +802,7 @@
   },
   {
    "id": "leerkiste_3",
-   "name": "Kiste mit Glocken",
+   "name": "Leere Kiste mit Deckel",
    "typ": "crate",
    "x": 24,
    "y": 14,

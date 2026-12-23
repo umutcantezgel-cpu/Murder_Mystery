@@ -2268,7 +2268,7 @@
     "licht": "dunkel",
     "dinge": [
      {
-      "was": "laub",
+      "was": "ahornblatt",
       "x": 14,
       "y": 24,
       "gross": 1.0,
@@ -2552,7 +2552,7 @@
    "art": "gitter",
    "titel": "Halb neun, Licht aus",
    "text": [
-    "Ihr wart alle beim Suppetopf. Drei Leute haben ausgesagt, und alle drei sagen: „Niemand.“ Du hast aber vier Figuren."
+    "Ihr wart alle beim Suppentopf. Drei Leute haben ausgesagt, und alle drei sagen: „Niemand.“ Du hast aber vier Figuren."
    ],
    "hilfen": [
     "Fang mit dem Stroh an. Wo liegt in diesem Bahnhof ein großer Kasten?",
