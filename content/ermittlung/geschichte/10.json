@@ -699,7 +699,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "handgriffe": [
     {
@@ -927,7 +927,7 @@
     "f_b_swantje",
     "f_b_enzo",
     "f_b_hedda",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "handgriffe": [
     {
@@ -1193,7 +1193,7 @@
    ],
    "wenn": [
     "ereignis:fahrt1",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ]
   },
   {
@@ -2017,7 +2017,7 @@
      ],
      "wenn": [
       "ereignis:lesen10",
-      "!ereignis:kreis10"
+      "!ereignis:kommen10"
      ]
     }
    ],
@@ -2241,7 +2241,7 @@
      ],
      "wenn": [
       "ereignis:lesen10",
-      "!ereignis:kreis10"
+      "!ereignis:kommen10"
      ]
     },
     {
@@ -2388,7 +2388,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "fatma#2"
   },
@@ -2453,7 +2453,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "marlies#2"
   },
@@ -2532,7 +2532,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "merle#2"
   },
@@ -2603,7 +2603,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "burgwart#2"
   },
@@ -2674,7 +2674,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "frank#2"
   },
@@ -2730,7 +2730,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "swantje#2"
   },
@@ -2788,7 +2788,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "enzo#2"
   },
@@ -2856,7 +2856,7 @@
    ],
    "wenn": [
     "ereignis:lesen10",
-    "!ereignis:kreis10"
+    "!ereignis:kommen10"
    ],
    "id": "schneider#2"
   },
@@ -4892,7 +4892,13 @@
    "titel": "Nummer sechs",
    "personen": {
     "rosi": "an_maschine_sechs",
-    "hedda": "am_regiepult"
+    "hedda": "am_regiepult",
+    "schneider": "am_tischende",
+    "burgwart": "hinter_stuhl_drei",
+    "merle": "hinter_stuhl_vier",
+    "swantje": "hinter_stuhl_fuenf",
+    "fatma": "hinter_stuhl_sieben",
+    "frank": "studiotuer"
    }
   },
   {
@@ -5111,9 +5117,31 @@
    }
   },
   {
-   "id": "kreis10",
+   "id": "kommen10",
    "zeilen": [
     "Sie kommen. Keiner schnell, und keiner sieht den anderen an. Fatma hat den Blumentopf dabei. Frank hat Schnee auf den Schultern. Hedda geht an Marlies’ Arm. Hinter ihnen, in der offenen Tür, steht das ganze Foyer und isst nicht mehr.",
+    "Einer nach dem anderen setzt sich. Die Stühle knarren, sonst hört man nichts."
+   ],
+   "wenn": [
+    "griff:kreis10s.glocke10"
+   ],
+   "titel": "Alle auf ihre Plätze",
+   "zu": "hinter_stuhl_neun",
+   "personen": {
+    "hedda": "am_tischende",
+    "schneider": "hinter_stuhl_zwei",
+    "fatma": "hinter_stuhl_drei",
+    "burgwart": "hinter_stuhl_vier",
+    "merle": "hinter_stuhl_fuenf",
+    "frank": "hinter_stuhl_sechs",
+    "swantje": "hinter_stuhl_sieben",
+    "enzo": "hinter_stuhl_acht",
+    "marlies": "am_pappkamin"
+   }
+  },
+  {
+   "id": "kreis10",
+   "zeilen": [
     {
      "wer": "ich",
      "text": "Ihr habt alle nur unten gelesen. Ich auch. Oben steht bei jedem das Ende von seinem Nachbarn. Wir müssen es uns nur vorlesen."
@@ -5203,13 +5231,12 @@
     }
    ],
    "wenn": [
-    "griff:kreis10s.glocke10"
+    "ereignis:kommen10"
    ],
    "gibt": [
     "a10_blaetter"
    ],
-   "titel": "Einmal im Kreis",
-   "zu": "hinter_stuhl_neun"
+   "titel": "Einmal im Kreis"
   },
   {
    "id": "hedda_blatt10",
@@ -5254,18 +5281,7 @@
    "wenn": [
     "ereignis:kreis10"
    ],
-   "titel": "Die letzte Lücke",
-   "personen": {
-    "hedda": "am_tischende",
-    "schneider": "hinter_stuhl_zwei",
-    "fatma": "hinter_stuhl_drei",
-    "burgwart": "hinter_stuhl_vier",
-    "merle": "hinter_stuhl_fuenf",
-    "frank": "hinter_stuhl_sechs",
-    "swantje": "hinter_stuhl_sieben",
-    "enzo": "hinter_stuhl_acht",
-    "marlies": "am_pappkamin"
-   }
+   "titel": "Die letzte Lücke"
   },
   {
    "id": "uhren10",

@@ -492,7 +492,7 @@ brenner: Wir haben uns unterhalten. Hundertzwölf Sekunden! Sie hatte einmal ein
 = We’ve been talking. For a hundred and twelve seconds! She used to have a motorbike.
 +personen hedda=an_der_waage brenner=an_der_deckentruhe
 
-@gespraech hedda wenn=ereignis:fahrt1,!ereignis:kreis10
+@gespraech hedda wenn=ereignis:fahrt1,!ereignis:kommen10
 Hedda steht da, die Hand in der Manteltasche. Darin klickt etwas, Metall auf Metall. Zwei kleine Münzen.
 = Hedda is standing there with one hand in her coat pocket. Something is clicking inside, metal on metal. Two small coins.
 hedda: Fragen Sie. Ich habe es mir heute angewöhnt.
@@ -1002,7 +1002,7 @@ Milo strahlt so sehr, dass man die Lampe über den Leitungen ausschalten könnte
 = Milo is beaming so hard that you could switch off the lamp above the lines.
 milo: Es geht! Er hat gleich gefragt!
 = It works! He asked straight away!
-+personen rosi=an_maschine_sechs hedda=am_regiepult
++personen rosi=an_maschine_sechs hedda=am_regiepult schneider=am_tischende burgwart=hinter_stuhl_drei merle=hinter_stuhl_vier swantje=hinter_stuhl_fuenf fatma=hinter_stuhl_sieben frank=studiotuer
 
 // ----- Station drei im Saal
 @gespraech wachsmuth wenn=ereignis:abend10
@@ -1138,7 +1138,7 @@ Doktor Yilmaz hat ihre Tasche auf dem Schoß und beobachtet siebenundzwanzig Leu
 = Is anybody ill?
 yilmaz: Bisher haben mir elf Leute ihren Puls gezeigt. Keiner war krank. Sie wollten nur, dass jemand kurz ihre Hand hält. Ich habe es als Untersuchung aufgeschrieben.
 = So far eleven people have shown me their pulse. None of them was ill. They only wanted somebody to hold their hand for a moment. I’ve put it down as an examination.
-+thema halbblatt_y10 wenn=ereignis:lesen10,!ereignis:kreis10
++thema halbblatt_y10 wenn=ereignis:lesen10,!ereignis:kommen10
 # Hilft etwas gegen halbe Sätze?
 = Is there anything that helps against half sentences?
 yilmaz: Ja. Das zweite Blatt. Aber man muss es sich holen, das gibt es nicht rezeptfrei.
@@ -1236,7 +1236,7 @@ Milo sitzt vor den sechs Leitungen und hat den Stuhl so hoch gedreht, wie es geh
 = Milo is sitting in front of the six lines and has screwed the chair up as high as it will go. His feet are dangling in the air.
 milo: Ich bin jetzt die Vermittlung. Herr Enzo hat mich gefragt.
 = I’m the switchboard now. Mr. Enzo asked me.
-+thema blatt_milo10 wenn=ereignis:lesen10,!ereignis:kreis10
++thema blatt_milo10 wenn=ereignis:lesen10,!ereignis:kommen10
 # Hast du auch ein Blatt bekommen?
 = Did you get a sheet, too?
 Er zieht es aus der Hosentasche. Es ist ganz, von oben bis unten, und mit Buntstift beschrieben.
@@ -1504,7 +1504,7 @@ Du siehst hin. Frank geht zuerst, dann Fatma, dann alle anderen, jeder in eine a
 = You watch. Frank goes first, then Fatma, then all the others, each in a different direction. You could have said something. Your notes now say very precisely who went where. That is how it once began for Greta Falk, too.
 +personen hedda=am_regiepult schneider=an_der_deckentruhe fatma=an_maschine_drei burgwart=am_ofen merle=am_lesetisch_archiv frank=am_gelaender swantje=am_sofa_neun enzo=am_pappkamin marlies=hinter_stuhl_zwei
 
-@stelle lautsprecher10 ort=studiotuer wenn=ereignis:lesen10,!ereignis:kreis10
+@stelle lautsprecher10 ort=studiotuer wenn=ereignis:lesen10,!ereignis:kommen10
 # Der Lautsprecher über der Tür
 = The loudspeaker above the door
 Er rauscht ganz leise. Man hört daran, dass jemand zuhört.
@@ -1528,7 +1528,7 @@ Er rauscht ganz leise. Man hört daran, dass jemand zuhört.
 = Once you know all the sheets, lay them out on the long table in the studio.
 
 // ----- Fatma
-@gespraech fatma wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech fatma wenn=ereignis:lesen10,!ereignis:kommen10
 Fatma sitzt auf dem Boden, den Rücken an der Schreibmaschine, die keine mehr ist. Vor ihr steht der Blumentopf. Sie erklärt ihm gerade etwas und hört auf, als du kommst.
 = Fatma is sitting on the floor, her back against the typewriter table that no longer has a typewriter. The flowerpot is in front of her. She has been explaining something to it, and stops when you come in.
 +thema blatt_fatma10 gibt=f_b_fatma
@@ -1560,7 +1560,7 @@ fatma: Frag den Blumentopf. Der ist auf meiner Seite.
 = Ask the flowerpot. It’s on my side.
 
 // ----- Marlies, nach dem Lesen
-@gespraech marlies wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech marlies wenn=ereignis:lesen10,!ereignis:kommen10
 Marlies steht hinter den leeren Stühlen und zählt sie mit dem Finger. Es werden nicht mehr.
 = Marlies is standing behind the empty chairs, counting them with one finger. The number isn’t going up.
 marlies: Sie waren doch gerade noch so lustig!
@@ -1592,7 +1592,7 @@ marlies: Ich kann jetzt gar nicht denken. Ich muss erst jemanden füttern.
 = I can’t think at all just now. I have to feed somebody first.
 
 // ----- Merle
-@gespraech merle wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech merle wenn=ereignis:lesen10,!ereignis:kommen10
 Merle sitzt zwischen neunundneunzig Kontobüchern. Sie hat drei davon aufgeschlagen, eine Lupe in der Hand und den Bleistift quer im Mund. Wer sie nicht kennt, würde denken, sie arbeitet.
 = Merle is sitting among ninety-nine account books. She has three of them open, a magnifying glass in her hand and her pencil between her teeth. Anybody who didn’t know her would think she was working.
 +thema blatt_merle10 gibt=f_b_merle
@@ -1635,7 +1635,7 @@ Sie stehen in der Reihenfolge, in der Hedda sie geschrieben hat. Bei jedem fehle
 = They are standing in the order in which Hedda wrote them. For every missing piece they say who it is missing from and where it is. For the first time the books and the scraps are in the same room. You could almost believe they are saying hello.
 
 // ----- Der Burgwart
-@gespraech burgwart wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech burgwart wenn=ereignis:lesen10,!ereignis:kommen10
 Der Burgwart sitzt auf der leeren Kohlenkiste vor dem großen kalten Ofen. Er redet leise. Es ist ein gutes Gespräch, denn nebenan brummt das Aggregat an den richtigen Stellen.
 = The warden is sitting on the empty coal box in front of the big cold furnace. He is talking quietly. It is a good conversation, because the generator next to it hums in all the right places.
 +thema kessel10
@@ -1670,7 +1670,7 @@ burgwart: Sag ihr: Hm.
 = Tell her: hm.
 
 // ----- Frank
-@gespraech frank wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech frank wenn=ereignis:lesen10,!ereignis:kommen10
 Frank steht am Geländer, im Schnee, ohne Mantel. In Florida braucht man keinen. Die Glastür hinter ihm steht offen. Er hat sie offen gelassen, falls ihm jemand nachkommt.
 = Frank is standing at the railing in the snow without a coat. You don’t need one in Florida. The glass door behind him is open. He has left it that way in case somebody comes after him.
 +thema blatt_frank10 gibt=f_b_frank
@@ -1705,7 +1705,7 @@ frank: Ich pass auf die Tür auf. Das kann ich.
 = I’ll watch the door. That’s something I can do.
 
 // ----- Swantje
-@gespraech swantje wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech swantje wenn=ereignis:lesen10,!ereignis:kommen10
 Swantje sitzt auf dem Sofa in der Garderobe neun. Alle drei Stifte stecken im Haar. Keiner ist in ihrer Hand.
 = Swantje is sitting on the sofa in dressing room nine. All three pens are in her hair. None of them is in her hand.
 swantje: Kein Interview.
@@ -1766,7 +1766,7 @@ Lies selbst. Ganz unten. Und dann sag mir bitte nicht, dass es nett gemeint ist.
 = Read it yourself. Right at the bottom. And then please don’t tell me it was meant kindly.
 
 // ----- Enzo
-@gespraech enzo wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech enzo wenn=ereignis:lesen10,!ereignis:kommen10
 Enzo putzt eine Lampe. Sie ist sauber. Er putzt sie trotzdem weiter, mit dem Rücken zu Marlies.
 = Enzo is polishing a lamp. It is clean. He goes on polishing it anyway, with his back to Marlies.
 enzo: Halleluja, ist hier Staub.
@@ -1846,7 +1846,7 @@ Er nimmt die Mütze ab und hält sie dir hin wie ein Schälchen. Darin liegt das
 = He takes off his cap and holds it out to you like a little bowl. The sheet is lying inside.
 
 // ----- Herr Schneider
-@gespraech schneider wenn=ereignis:lesen10,!ereignis:kreis10
+@gespraech schneider wenn=ereignis:lesen10,!ereignis:kommen10
 Herr Schneider zählt Decken. Er ist bei elf. Er war schon einmal bei elf.
 = Mr. Schneider is counting blankets. He has got to eleven. He has got to eleven before.
 +thema warten_schneider10 wenn=!raetsel:r_schneider10
@@ -2366,7 +2366,7 @@ Der Frachtschein ist zugestellt. Um zehn vor elf lag er wieder auf der großen W
 ? Auf dem Tisch steht eine Glocke. Läute sie, wenn alles passt.
 = There is a bell on the table. Ring it when everything fits.
 
-@stelle kreis10s ort=am_langen_tisch wenn=ereignis:schatten10,f_nachbar10,f_b_fatma,f_b_merle,f_b_burgwart,f_b_schneider,f_b_frank,f_b_swantje,f_b_enzo,f_b_hedda,!ereignis:kreis10
+@stelle kreis10s ort=am_langen_tisch wenn=ereignis:schatten10,f_nachbar10,f_b_fatma,f_b_merle,f_b_burgwart,f_b_schneider,f_b_frank,f_b_swantje,f_b_enzo,f_b_hedda,!ereignis:kommen10
 # Neun Blätter auf einem leeren Tisch
 = Nine sheets on an empty table
 Sie haben sie dir alle mitgegeben. Du legst jedes an seinen Platz und gehst einmal um den Tisch herum. Der Tisch hat keinen Anfang. Vielleicht ist das der Trick.
@@ -2422,11 +2422,18 @@ Er hat einfach das Licht angelassen. Marlies
 ! Du liest einmal im Kreis herum, erst leise, dann halblaut. Beim siebten Satz musst du aufhören, weil deine Stimme nicht mitmacht. Dann putzt du dir die Nase. Niemand schneidet es heraus.
 = You read once all the way round, first silently, then half out loud. At the seventh sentence you have to stop, because your voice won’t cooperate. Then you blow your nose. Nobody cuts it out.
 
-@ereignis kreis10 wenn=griff:kreis10s.glocke10 gibt=a10_blaetter zu=hinter_stuhl_neun
-# Einmal im Kreis
-= Once around the table
+@ereignis kommen10 wenn=griff:kreis10s.glocke10 zu=hinter_stuhl_neun
+# Alle auf ihre Plätze
+= Places, everybody
 Sie kommen. Keiner schnell, und keiner sieht den anderen an. Fatma hat den Blumentopf dabei. Frank hat Schnee auf den Schultern. Hedda geht an Marlies’ Arm. Hinter ihnen, in der offenen Tür, steht das ganze Foyer und isst nicht mehr.
 = They come. None of them quickly, and none of them looking at the others. Fatma has brought the flowerpot. There is snow on Frank’s shoulders. Hedda is walking on Marlies’s arm. Behind them, in the open doorway, the whole foyer is standing, and nobody is eating.
+Einer nach dem anderen setzt sich. Die Stühle knarren, sonst hört man nichts.
+= One after another they sit down. The chairs creak, and otherwise there is nothing to be heard.
++personen hedda=am_tischende schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=hinter_stuhl_acht marlies=am_pappkamin
+
+@ereignis kreis10 wenn=ereignis:kommen10 gibt=a10_blaetter
+# Einmal im Kreis
+= Once around the table
 ich: Ihr habt alle nur unten gelesen. Ich auch. Oben steht bei jedem das Ende von seinem Nachbarn. Wir müssen es uns nur vorlesen.
 = You’ve all only read the bottom. So did I. At the top, each of you has got the end of your neighbour’s. All we have to do is read it out to each other.
 Es ist nicht leicht, den schlimmen Satz selbst laut zu sagen. Darum fängt auch niemand an. Bis sich jemand räuspert, der sich sonst nie meldet.
@@ -2521,7 +2528,6 @@ hedda: Um elf. Ich will, dass sie es live bekommt.
 = At eleven. I want her to have it live.
 Die neun Blätter liegen jetzt Kante an Kante. Wer am Tisch entlanggeht, kann lesen und lesen und kommt nie an ein Ende. Du stehst hinter dem neunten Stuhl. Alle sehen dich an, dann ihn. Du schüttelst den Kopf. Noch nicht.
 = The nine sheets are lying edge to edge now. If you walk along the table you can read and read and never come to an end. You are standing behind the ninth chair. Everybody looks at you, then at the chair. You shake your head. Not yet.
-+personen hedda=am_tischende schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=hinter_stuhl_acht marlies=am_pappkamin
 
 // ----- Danach: Gespräche am Tisch
 @gespraech schneider wenn=ereignis:hedda_blatt10

@@ -373,7 +373,7 @@
   },
   {
    "id": "burgwart",
-   "name": "Eckehard Lüddecke",
+   "name": "Der Burgwart",
    "age": 71,
    "geschlecht": "m",
    "colorCode": "#7A6A55",
@@ -385,7 +385,7 @@
     "statur": "broad",
     "schnitt": "suit"
    },
-   "roleTitle": "Der Burgwart",
+   "roleTitle": "Redet nicht viel",
    "isPotentialKiller": false,
    "ermittlungsOrt": "am_ofen"
   },

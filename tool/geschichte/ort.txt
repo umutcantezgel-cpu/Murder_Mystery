@@ -4060,6 +4060,8 @@ Schlossverwalter
 = Castle caretaker
 Eckehard Lüddecke
 = Eckehard Lüddecke
+Redet nicht viel
+= A man of few words
 Der Burgwart
 = The warden
 Swantje

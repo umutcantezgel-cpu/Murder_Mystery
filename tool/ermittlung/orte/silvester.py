@@ -306,7 +306,7 @@ BEKANNTE = [
     ('sommerfeld', 'haus', 'Klavierlehrerin', 'in_reihe_zwei_foyer'),
     ('yilmaz', 'haus', 'Ärztin', 'an_der_waage'),
     ('schneider', 'detektei', 'Schlossverwalter', 'an_der_deckentruhe'),
-    ('burgwart', 'detektei', 'Der Burgwart', 'am_ofen'),
+    ('burgwart', 'detektei', 'Redet nicht viel', 'am_ofen'),
     ('swantje', 'detektei', 'Die Schriftführerin', 'am_spiegel_neun'),
     ('fatma', 'theater', 'Papier und Schnitt', 'an_den_buendeln'),
     ('can', 'theater', 'Nimmt alles auf', 'am_foyerpult'),
@@ -358,6 +358,8 @@ def main():
     for id_, ort, rolle, platz in BEKANNTE:
         # Der Satz über die Person gehört zu ihrer alten Karte („sitzt jeden Donnerstag hier“) und bleibt dort.
         figuren.append({k: v for k, v in aus(f'content/ermittlung/orte/{ort}/figuren.json', id_).items() if k != 'motiveAndConflict'} | {'roleTitle': rolle, 'ermittlungsOrt': platz})
+    # Seinen Namen verrät er nur, wem er will. Hier oben heißt er für alle, wie er sich vorstellt.
+    next(f for f in figuren if f['id'] == 'burgwart')['name'] = 'Der Burgwart'
     # Frank kennt man nur aus dem Sommer 1986. Seitdem sind vierzig Jahre vergangen.
     frank = aus('content/party/blue_palm/figuren.json', 'frank')
     figuren.append({k: frank[k] for k in ('id', 'name', 'vollerName', 'geschlecht', 'colorCode', 'farbname') if k in frank}
