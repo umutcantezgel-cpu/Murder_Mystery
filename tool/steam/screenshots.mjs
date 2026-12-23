@@ -1,6 +1,7 @@
 // Screenshots für die Steam-Seite: 1920 × 1080, nur echtes Spiel, keine Auflösung (Täter!).
 // Vorher: flutter build web --release --no-web-resources-cdn
 // Aufruf: node tool/steam/screenshots.mjs [name …]   Ergebnis: steam/bilder/screenshots/
+// BAU=<Ordner> nimmt einen anderen Bau als build/web.
 // Englisch: beim Bauen `--dart-define=SPRACHE=en` dazu, hier SPRACHE=en davor. Ergebnis in steam/bilder/screenshots/en/
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -14,7 +15,17 @@ const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${ext
 // Intro, Probewurf und Auftrag wegdrücken, bis die Karte frei liegt.
 const karte = ['Enter', 'Enter', 2500, 'Enter', 'Enter', 2500, 'Enter', 'Enter', 3000];
 
-/// [name, Adresse, Wartezeit, Tasten und Pausen]
+// Ein angefangenes Kapitel, damit Gespräch, Verhör und Rätsel gleich offenstehen: Kapitel 1 verrät noch nichts.
+const ravensmoor1 = (stelle, merkmale = []) => ({
+  'ermittlung.ravensmoor_01': {
+    merkmale: ['m_vorspann', 'thema:butler_ankunft', 'thema:edmund_gefallen', 'thema:witwe_tisch', 'f_tagesplan', 'f_uhr_nach', 'f_vor_sechs', 'f_rennzeitung', 'f_auftrag', 'f_herzbube', 'f_rose', 'f_stiefel', 'f_senf', ...merkmale],
+    fehler: 0,
+    sekunden: 1400,
+    stelle,
+  },
+});
+
+/// [name, Adresse, Wartezeit, Tasten, Pausen und Klicks [x, y], gespeicherter Stand]
 const ansichten = [
   ['01-karte-ravensmoor', abend('ravensmoor', 'entscheidungen'), 22000, karte],
   ['02-gespraech', abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), 24000, []],
@@ -33,6 +44,12 @@ const ansichten = [
   ['15-karte-abendfrieden', abend('abendfrieden', 'entscheidungen'), 24000, karte],
   // Die Pinnwand der Ermittlung nach der ersten Runde: Ihre Funde verraten noch niemanden.
   ['16-pinnwand', abend('siegel', 'resuemee'), 11000, ['PageDown', 800, 'PageDown', 1500]],
+  ['17-kapitel', '#/ermittlung/ravensmoor/01', 24000, [], ravensmoor1([13.6, 11.4])],
+  ['18-gespraech-kapitel', '#/ermittlung/ravensmoor/01', 26000, ['e', 15000], ravensmoor1([3.6, 11.6])],
+  // Verhör: ansprechen, zur Rede stellen, zwei Sätze Auftakt.
+  ['19-verhoer', '#/ermittlung/ravensmoor/01', 26000, ['e', 15000, [1552, 734], 9000, [1700, 1000], 9000, [1700, 1000], 9000], ravensmoor1([3.6, 11.6], ['gruss:neffe', 'f_julian_kassette', 'f_julian_stadt', 'f_wagen'])],
+  ['20-geschichte', '#/geschichte?teil=schlosskeller', 9000, [], { ermittlungen: { fertig: { geschichte_01: [3, 52], schlosskeller_01: [3, 48], schlosskeller_02: [2, 55] }, merker: [], mitgenommen: [] } }],
+  ['21-nachteinsatz', '#/einsatz/ravensmoor_1', 9000, ['Enter', 2500, 'Enter', 20000]],
 ];
 
 const nur = process.argv.slice(2);
@@ -44,15 +61,19 @@ const vorhanden = (route) => {
 };
 const offen = ansichten.filter(([n, route]) => (!nur.length || nur.some((x) => n.includes(x))) && vorhanden(route));
 await fs.mkdir(ziel, { recursive: true });
-const server = await starteServer(path.join(repo, 'build/web'));
+const server = await starteServer(process.env.BAU ?? path.join(repo, 'build/web'));
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await starteBrowser();
 const fehler = [];
 async function reihe() {
   for (let a; (a = offen.shift()); ) {
-    const [name, route, warte, schritte] = a;
+    const [name, route, warte, schritte, stand = {}] = a;
     const context = await browser.newContext({ locale: sprache === 'de' ? 'de-DE' : sprache, viewport: { width: 1920, height: 1080 } });
-    await context.addInitScript((n) => localStorage.setItem('flutter.mordakte.name', JSON.stringify(n)), sprache === 'en' ? 'Detective' : 'Ermittlerin');
+    // Die Einstellungen liegen im Browser als JSON-Text, ganze Stände darin noch einmal als Text.
+    const speicher = { name: 'Alex', ...Object.fromEntries(Object.entries(stand).map(([k, v]) => [k, JSON.stringify(v)])) };
+    await context.addInitScript((alles) => {
+      for (const [k, v] of Object.entries(alles)) localStorage.setItem(`flutter.mordakte.${k}`, JSON.stringify(v));
+    }, speicher);
     const seite = await context.newPage();
     seite.on('pageerror', (e) => fehler.push(`${name}: ${e.message}`));
     await seite.goto(base + route, { waitUntil: 'load' });
@@ -60,6 +81,7 @@ async function reihe() {
     await seite.waitForTimeout(warte);
     for (const s of schritte) {
       if (typeof s === 'number') await seite.waitForTimeout(s);
+      else if (Array.isArray(s)) await seite.mouse.click(...s);
       else {
         await seite.keyboard.press(s);
         await seite.waitForTimeout(300);
@@ -69,12 +91,13 @@ async function reihe() {
     await seite.mouse.move(1500, 1040);
     await seite.mouse.move(1510, 1060);
     await seite.waitForTimeout(700);
-    await seite.screenshot({ path: path.join(ziel, `${name}.png`) });
+    await seite.screenshot({ path: path.join(ziel, `${name}.png`), timeout: 180000 });
     console.log(name);
     await context.close();
   }
 }
-await Promise.all([reihe(), reihe(), reihe()]);
+// Die Karten der Kapitel sind ohne Grafikkarte schwer: REIHEN=1 nimmt ein Bild nach dem anderen auf.
+await Promise.all(Array.from({ length: Number(process.env.REIHEN ?? 3) }, reihe));
 await browser.close();
 server.close();
 if (fehler.length) {

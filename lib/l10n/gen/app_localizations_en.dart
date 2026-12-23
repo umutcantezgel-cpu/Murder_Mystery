@@ -7095,7 +7095,18 @@ class LEn extends L {
   String get handgriff_tipp_scheibe_da => 'Now you can read it.';
 
   @override
-  String get einsatz_plakat => 'Sneak through the houses at night';
+  String get einsatz_plakat => 'Everyone is asleep. Almost everyone.';
+
+  @override
+  String einsatz_umfang(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl nights',
+      one: 'One night',
+    );
+    return '$_temp0 of sneaking, solo';
+  }
 
   @override
   String get einsatz_titel => 'Night jobs';

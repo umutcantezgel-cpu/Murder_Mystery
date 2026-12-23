@@ -12037,11 +12037,17 @@ abstract class L {
   /// **'So lässt es sich lesen.'**
   String get handgriff_tipp_scheibe_da;
 
-  /// Zeile unter dem Eintrag Nachteinsätze auf der Startseite.
+  /// Der eine Satz unter dem Titel der Nachteinsätze auf ihrem Plakat.
   ///
   /// In de, this message translates to:
-  /// **'Schleich dich nachts durch die Häuser'**
+  /// **'Alle schlafen. Fast alle.'**
   String get einsatz_plakat;
+
+  /// Über dem Titel der Nachteinsätze auf der Startseite: wie viele Nächte es gibt.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{Eine Nacht} other{{anzahl} Nächte}} zum Schleichen, allein'**
+  String einsatz_umfang(int anzahl);
 
   /// Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen.
   ///

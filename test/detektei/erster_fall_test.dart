@@ -15,6 +15,7 @@ import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
+import 'package:mordakte/einsatz/einsatz.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -38,6 +39,7 @@ Future<AppState> _oeffnen(WidgetTester tester, MetaStore meta, {Map<String, Obje
   await tester.runAsync(() async {
     await AktenKatalog.laden();
     await Geschichte.laden();
+    await Einsaetze.kennungen();
     await PartyDaten.laden(rootBundle, fall: 'schlosskeller');
     await ladeAbstecher('schlosskeller');
     await ladeKartenKatalog();
