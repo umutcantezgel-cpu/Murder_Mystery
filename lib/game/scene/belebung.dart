@@ -88,6 +88,16 @@ class Belebung {
     }
   }
 
+  /// Warmer Hof um ein erleuchtetes Fenster, von draußen gesehen.
+  void fensterHof(Canvas c, Rect cull, FensterLicht f, Color farbe) {
+    final m = Iso.toScreen(f.x, f.y, 0.98);
+    if (!cull.inflate(40).contains(m)) return;
+    _hof.shader = Gradient.radial(m, 38, [withAlpha(farbe, 0.34), withAlpha(farbe, 0.12), withAlpha(farbe, 0)], const [0, 0.45, 1]);
+    c.drawCircle(m, 38, _hof);
+  }
+
+  final Paint _hof = Paint()..blendMode = BlendMode.plus;
+
   /// Staub, der durch die Lichtbahn eines Fensters sinkt.
   void fensterStaub(Canvas c, Rect cull, FensterLicht f, double t, double staerke) {
     final m = Iso.toScreen(f.x, f.y);

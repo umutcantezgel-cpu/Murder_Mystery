@@ -2095,6 +2095,10 @@ class MordakteGame extends Game with KeyboardEvents {
       if (sicht > 0.1) p.glanz(c, cull, t, regen: faellt, kraft: sicht * (nacht ? 1.0 : 0.6));
     }
     for (final f in _fensterLicht(scene, cull)) {
+      if (f.farbe case final farbe?) {
+        if (nacht) b.fensterHof(c, cull, f, farbe);
+        continue;
+      }
       b.fensterStaub(c, cull, f, t, nacht ? 0.55 : 0.4);
     }
     for (final a in _atmende) {
@@ -2764,7 +2768,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (!d.bounds.overlaps(sicht)) continue;
       final feld = PropPainter.bewegtesFeld(d.prop);
       if (feld != null) sb.bewegt(feld);
-      if (nass && d.cut < 0.5 && (d.wall?.hasWindowFace ?? false)) sb.bewegt(WallPainter.fensterFeld(d.wall!));
+      if (nass && d.cut < 0.5 && (d.wall?.fensterInnen ?? false)) sb.bewegt(WallPainter.fensterFeld(d.wall!));
     }
     sb.abgleichen(
       stand: _standVon,
@@ -3108,7 +3112,7 @@ class MordakteGame extends Game with KeyboardEvents {
       scene.wallPainter.paintDoorLeaf(c, tuer, _tueren[Pt(d.x, d.y)]?.winkel ?? 0.32, hoehe);
     }
     final wall = d.wall;
-    if (!ruhig && wall != null && wall.hasWindowFace && d.cut < 0.5) {
+    if (!ruhig && wall != null && wall.fensterInnen && d.cut < 0.5) {
       scene.wallPainter.paintWindowWeather(c, wall, scene.scenario.theme.weather, _time, _flash);
     }
     if (faded) c.restore();

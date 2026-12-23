@@ -194,7 +194,7 @@ class StaticScene {
             x: x,
             y: y,
             tall: tall,
-            window: map.charAt(x, y) == TileChar.window,
+            window: map.charAt(x, y) == TileChar.window || _schmuckfenster(x, y, sued: true) || _schmuckfenster(x, y, sued: false),
             // Seiten zu absenkbaren Nachbarn mitzeichnen (sonst Loch im Cutaway).
             // Am Ende des Hauses steht die hohe Wand neben einer niedrigen:
             // auch dort sieht man ihre Seite.
@@ -211,6 +211,7 @@ class StaticScene {
             schnee: tall && _amHof(x, y),
             fuge: _zug?.fuge(x, y) ?? false,
             gelaender: gelaenderAt(x, y),
+            hofmauer: _hofmauer(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
@@ -233,8 +234,12 @@ class StaticScene {
           }
           drawables.add(d);
           if (info.hasWindowFace) {
-            if (info.southFloor && !(map.roomAt(x, y + 1)?.outdoor ?? true)) fensterLichter.add(FensterLicht(x + 0.5, y + 1.0, sued: true));
-            if (info.eastFloor && !(map.roomAt(x + 1, y)?.outdoor ?? true)) fensterLichter.add(FensterLicht(x + 1.0, y + 0.5, sued: false));
+            // Zum Innenraum fällt Licht von draußen, nach draußen Lampenlicht.
+            for (final sued in [if (info.southFloor) true, if (info.eastFloor) false]) {
+              final raum = map.roomAt(sued ? x : x + 1, sued ? y + 1 : y);
+              if (raum == null) continue;
+              fensterLichter.add(FensterLicht(sued ? x + 0.5 : x + 1.0, sued ? y + 1.0 : y + 0.5, sued: sued, farbe: raum.outdoor ? _ausDemHaus : null));
+            }
           }
         } else if (_isDoor(x, y)) {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
@@ -480,6 +485,20 @@ class StaticScene {
     return false;
   }
 
+  /// Wandkachel, die nur an Höfe und Plätze grenzt, nicht an ein Zimmer.
+  bool _hofmauer(int x, int y) {
+    var hof = false;
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        final r = map.roomAt(x + dx, y + dy);
+        if (r == null) continue;
+        if (!r.outdoor) return false;
+        hof = true;
+      }
+    }
+    return hof;
+  }
+
   /// Bauweise der Seite, mit der die Wandkachel ([x], [y]) nach ([dx], [dy])
   /// schaut. Zwischen zwei Gartenflächen steht eine Hecke, und das Gewächshaus
   /// ist auch von außen aus Glas.
@@ -507,6 +526,43 @@ class StaticScene {
     return garten;
   }
 
+  late final Color _ausDemHaus = shade(mix(pal.light, const Color(0xFFFFC98A), 0.5), -0.15);
+
+  /// Räume, in denen es kein Fenster geben kann oder darf.
+  static final _fensterlos = RegExp('keller|cellar|gruft|crypt|gew(oe|ö)lbe|kammer|vorrat|pantry|archiv|fundus|studio|regie|kabine|magazin|lager|schuppen|turm|windfang|durchgang');
+
+  /// Fenster in der Außenwand eines Zimmers, gleichmäßig über die Wand
+  /// verteilt: von innen zum Hof oder ins Freie, von außen erleuchtet. Nur
+  /// Darstellung nach dem Raumplan, nie ein Hinweis.
+  bool _schmuckfenster(int x, int y, {required bool sued}) {
+    Pt lage(int l, int v) => sued ? Pt(x + l, y + v) : Pt(x + v, y + l);
+    bool frei(int l) {
+      final w = lage(l, 0), f = lage(l, 1);
+      return map.charAt(w.x, w.y) == TileChar.wall && _floorLike(f.x, f.y);
+    }
+
+    if (!frei(0) || !frei(-1) || !frei(1)) return false;
+    final davor = lage(0, 1), dahinter = lage(0, -1);
+    final vorn = map.roomAt(davor.x, davor.y), hinten = map.roomAt(dahinter.x, dahinter.y);
+    if (vorn == null) return false;
+    final RoomDef zimmer;
+    if (vorn.outdoor) {
+      if (hinten == null || hinten.outdoor) return false;
+      zimmer = hinten;
+    } else {
+      if (hinten == null ? map.charAt(dahinter.x, dahinter.y) != TileChar.void_ : !hinten.outdoor) return false;
+      zimmer = vorn;
+    }
+    if (_fensterlos.hasMatch(zimmer.id)) return false;
+    final stil = _stil(zimmer.x, zimmer.y);
+    if (stil != WandStil.tapete && stil != WandStil.wagen && stil != WandStil.neon && stil != WandStil.kacheln) return false;
+    final ding = _dinge[davor];
+    if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return false;
+    final lang = sued ? zimmer.w : zimmer.h, ort = sued ? x - zimmer.x : y - zimmer.y;
+    final n = lang ~/ 3;
+    return [for (var i = 0; i < n; i++) ((i + 0.5) * lang / n - 0.5).round()].contains(ort);
+  }
+
   late final Map<Pt, PropDef> _dinge = {for (final p in map.props) Pt(p.x, p.y): p};
 
   /// Schmuck für die Süd- ([sued]) oder Ostseite einer hohen Wand: nur auf
@@ -522,7 +578,15 @@ class StaticScene {
 
     final davor = lage(0, 1);
     final raum = map.roomAt(davor.x, davor.y);
-    if (raum == null || raum.outdoor || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
+    if (raum == null || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
+    if (raum.outdoor) {
+      // Am Haus mit Garten klettert Efeu, wo kein Fenster ist.
+      final haus = map.roomAt(lage(0, -1).x, lage(0, -1).y);
+      final k = sued ? x : y;
+      return scenario.theme.backdrop == 'garten' && haus != null && !haus.outdoor && _stil(davor.x, davor.y) == WandStil.mauer && (k * 5 + (sued ? y : x)) % 4 < 1
+          ? WandDekor.efeu
+          : WandDekor.keins;
+    }
     final ding = _dinge[davor];
     // Über dem Waschbecken hängt schon ein Spiegel.
     if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return WandDekor.keins;
@@ -542,7 +606,7 @@ class StaticScene {
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
       WandStil.zelt => const [WandDekor.wandlampe, WandDekor.keins, WandDekor.keins, WandDekor.netz][wahl],
-      WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas || WandStil.waggon || WandStil.balg => WandDekor.keins,
+      WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas || WandStil.waggon || WandStil.balg || WandStil.putz => WandDekor.keins,
     };
   }
 
