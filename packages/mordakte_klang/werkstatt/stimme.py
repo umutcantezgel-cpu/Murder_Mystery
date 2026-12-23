@@ -221,8 +221,8 @@ def kapitel(repo, arbeit, *nur):
         if nur and k['id'] not in nur:
             continue
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
-        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör oder Ereignis anders.
-        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse') for x in k.get(art, ()) if x['id'] == name.split('@')[1]
+        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, in diesem Ereignis oder an dieser Stelle anders.
+        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen') for x in k.get(art, ()) if x['id'] == name.split('@')[1]
                      for _, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0]}
         t = {}
         for wo, wer, text, partner, davor in mit_umfeld(k):

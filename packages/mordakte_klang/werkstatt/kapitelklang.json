@@ -237,5 +237,86 @@
  "schlosskeller_09": [
   {"de": "Dein Handy klingelt.", "en": "Your phone rings.", "klang": "telefon", "laut": 0.4, "halt": 1700},
   {"de": "wie von einer Schere.", "en": "like scissors.", "klang": "szene_schere", "laut": 0.3, "halt": 1000}
+ ],
+ "siegel_01": [
+  {"de": "Man dreht, und im Funkzelt klingelt es.", "en": "You turn it, and it rings in the radio tent.", "klang": "szene_feldtelefon", "laut": 0.7, "halt": 2500},
+  {"de": "Man schüttet oben etwas hinein.", "en": "You pour something in at the top.", "klang": "szene_sand", "laut": 0.8, "halt": 1100},
+  {"de": "und setzt ihn auf, mitten ins Papier.", "en": "brings it down right in the middle of the page.", "klang": "stempel", "laut": 0.7, "halt": 500},
+  {"de": "Er klopft zweimal gegen den Zeltpfosten,", "en": "He knocks twice on the tent pole,", "klang": "klopfen", "laut": 0.7, "halt": 800},
+  {"de": "Es klirrt sehr schwer.", "en": "It makes a very heavy clink.", "klang": "szene_glas", "laut": 0.8, "halt": 900},
+  {"de": "Danach kommt niemand herein, ohne dass es scheppert.", "en": "After that nobody gets in without a clatter.", "klang": "szene_dosen", "laut": 0.6, "halt": 2000},
+  {"de": "Er schenkt dir Tee ein, aus großer Höhe, und verschüttet keinen Tropfen.", "en": "He pours you some tea from a great height and doesn't spill a drop.", "klang": "szene_einschenken", "laut": 1, "halt": 2300},
+  {"de": "Konrad stößt sein Glas um,", "en": "Konrad knocks over his glass,", "klang": "szene_klirren", "laut": 0.5, "halt": 500},
+  {"de": "und jemand fängt an zu klatschen, aus Verlegenheit.", "en": "and somebody starts clapping out of embarrassment.", "klang": "szene_beifall", "laut": 0.6, "halt": 1900},
+  {"de": "Um neun scheppern die Dosen, als er den Draht einhängt.", "en": "At nine the cans rattle as he hooks up the wire.", "klang": "szene_dosen", "laut": 0.8, "halt": 2200},
+  {"de": "Idris stellt das Schachbrett auf.", "en": "Idris sets up the chessboard.", "klang": "figur", "laut": 0.7, "halt": 500},
+  {"de": "Drüben setzt ein Grammophon ein.", "en": "Across the way a gramophone starts to play.", "klang": "szene_grammophon", "laut": 0.6, "halt": 2600},
+  {"de": "Der Motor hustet zweimal und geht aus.", "en": "The engine coughs twice and dies.", "klang": "szene_motorstirbt", "laut": 0.8, "halt": 2800},
+  {"de": "Dann ist die Wüste da, die ganze auf einmal.", "en": "Then the desert arrives, all of it at once.", "klang": "szene_sandsturm", "laut": 1, "halt": 2800},
+  {"de": "durch das Brausen eine Klingel zu hören.", "en": "Once you think you hear a bell through the roaring.", "klang": "szene_sturmklingel", "laut": 0.9, "halt": 3300}
+ ],
+ "siegel_02": [
+  {"de": "Irgendwo beschwert sich ein Kamel,", "en": "Somewhere a camel complains,", "klang": "fern_kamel", "laut": 1, "halt": 1400},
+  {"de": "als das Funkgerät knistert.", "en": "when the radio crackles.", "klang": "szene_funk", "laut": 0.6, "halt": 1700},
+  {"de": "Sie reißt den Bogen in der Mitte durch", "en": "She tears the sheet down the middle", "klang": "blatt", "laut": 0.9, "halt": 400},
+  {"de": "mit zwei Fingern, wie immer.", "en": "with two fingers, as always.", "klang": "szene_schreibmaschine", "laut": 0.6, "halt": 3300},
+  {"de": "Der Stein geht auf.", "en": "The stone swings open.", "klang": "szene_steintuer", "laut": 0.9, "halt": 2300},
+  {"de": "Der Stuhl knarrt.", "en": "The chair creaks.", "klang": "fern_knarz", "laut": 0.7, "halt": 800},
+  {"de": "Es scheppert hundertfach.", "en": "It rattles a hundredfold.", "klang": "szene_dosen", "laut": 1, "halt": 2300},
+  {"de": "und niest dir den halben Sturm ins Gesicht.", "en": "and sneezes half the storm into your face.", "klang": "szene_niesen", "laut": 1, "halt": 2000},
+  {"de": "Nadia stempelt den Bericht zweimal.", "en": "Nadia stamps the report twice.", "klang": "stempel", "laut": 0.7, "halt": 500},
+  {"de": "Irgendwo hinter den Zelten brummt etwas,", "en": "Somewhere behind the tents something is humming,", "klang": "szene_eiskasten", "laut": 0.8, "halt": 1800},
+  {"de": "Ein Stuhl knarrt, ein Blatt raschelt.", "en": "A chair creaks, a page rustles.", "klang": "blatt", "laut": 0.6, "halt": 500},
+  {"de": "Man hört nur seine Uhr.", "en": "All you can hear is his watch.", "klang": "ticken", "laut": 0.9, "halt": 1400}
+ ],
+ "siegel_03": [
+  {"de": "Trotzdem brummt hier etwas.", "en": "And yet something is humming in here.", "klang": "szene_eiskasten", "laut": 1, "halt": 2000},
+  {"de": "Er klopft gegen das Blech, zweimal,", "en": "He knocks on the tin, twice,", "klang": "klopfen", "laut": 0.8, "halt": 800},
+  {"de": "Aus dem Lautsprecher kommt ein Orchester, tausend Kilometer weit weg und trotzdem mitten im Zelt.", "en": "An orchestra comes out of the loudspeaker, hundreds of miles away and yet right in the middle of the tent.", "klang": "szene_tanzfunk", "laut": 1, "halt": 4800},
+  {"de": "Es klickt vierfach.", "en": "It clicks four times.", "klang": "szene_klick", "laut": 0.8, "halt": 500},
+  {"de": "als fiele ein Schrank um.", "en": "as if a wardrobe had fallen over.", "klang": "szene_poltern", "laut": 1, "halt": 1200},
+  {"de": "Dann noch einer.", "en": "Then another.", "klang": "szene_schwer", "laut": 1, "halt": 1000},
+  {"de": "rollt etwas Kleines, Rundes auf dich zu", "en": "Something small and round rolls right across the tent towards you", "klang": "szene_klimpern", "laut": 0.4, "halt": 1200}
+ ],
+ "siegel_04": [
+  {"de": "rieselt es wie aus einem kaputten Sack.", "en": "as if out of a torn sack.", "klang": "szene_knoepfe", "laut": 0.9, "halt": 2600},
+  {"de": "Darunter klappert es.", "en": "Beneath that, something rattles.", "klang": "szene_knoepfe", "laut": 0.6, "halt": 1700},
+  {"de": "Sie stempelt das Datum.", "en": "She stamps the date.", "klang": "stempel", "laut": 0.8, "halt": 500},
+  {"de": "Dann stempelt sie es noch einmal,", "en": "Then she stamps it again,", "klang": "stempel", "laut": 0.8, "halt": 500},
+  {"de": "habe ich sie aufgezogen, statt zu fragen.", "en": "I wound it up instead of asking.", "klang": "szene_spieluhr", "laut": 1, "halt": 4200},
+  {"de": "Sie zieht das Blatt aus der Maschine,", "en": "She pulls the sheet out of the typewriter,", "klang": "blatt", "laut": 0.8, "halt": 400},
+  {"de": "Ihr Bleistift bricht ab.", "en": "Her pencil breaks.", "klang": "szene_klick", "laut": 0.6, "halt": 400},
+  {"de": "Dann holt sie ihren Stempel.", "en": "Then she fetches her stamp.", "klang": "stempel", "laut": 0.8, "halt": 500}
+ ],
+ "siegel_05": [
+  {"de": "Idris gießt dir am Brunnen ein Glas Tee ein.", "en": "By the well Idris pours you a glass of tea.", "klang": "szene_einschenken", "laut": 1, "halt": 2300},
+  {"de": "Hinter dir klappern Tasten.", "en": "Behind you, keys are clattering.", "klang": "szene_schreibmaschine", "laut": 0.5, "halt": 2600},
+  {"de": "und stempelt über ihr eigenes Formular.", "en": "stamps right across her own form.", "klang": "stempel", "laut": 0.8, "halt": 500},
+  {"de": "Nadia stempelt.", "en": "Nadia stamps it.", "klang": "stempel", "laut": 0.25, "halt": 900},
+  {"de": "Dann führt er den Zug aus.", "en": "Then he makes the move.", "klang": "figur", "laut": 0.9, "halt": 700},
+  {"de": "Du lässt den Eimer hinunter und zählst.", "en": "You let down the bucket and count.", "klang": "szene_brunnen", "laut": 1, "halt": 1900},
+  {"de": "Den Haken an der Tür legt er selbst vor,", "en": "He fastens the hook on the door himself,", "klang": "riegel", "laut": 0.8, "halt": 500},
+  {"de": "Zum ersten Mal stellt er es ein wenig zu laut ab.", "en": "For the first time he puts it down a little too loudly.", "klang": "szene_glas", "laut": 0.9, "halt": 700},
+  {"de": "Darunter klingt das Holz ein wenig hohl.", "en": "Beneath them the wood sounds a little hollow.", "klang": "klopfen", "laut": 0.7, "halt": 700},
+  {"de": "Aus dem Pressezelt kommt kein Geräusch.", "en": "There isn't a sound from the press tent.", "klang": "stille", "laut": 1, "halt": 900}
+ ],
+ "siegel_06": [
+  {"de": "Um neun hängt Yusuf den Draht mit den Blechdosen ein.", "en": "At nine Yusuf hooks up the wire with the tin cans.", "klang": "szene_dosen", "laut": 0.8, "halt": 2100},
+  {"de": "wie einen Zug, der keine Schienen braucht.", "en": "like a train that doesn't need any rails.", "klang": "szene_sandsturm", "laut": 1, "halt": 2800},
+  {"de": "Die Dosen am Tor fangen an zu schreien.", "en": "The cans at the gate begin to scream.", "klang": "szene_dosen", "laut": 1, "halt": 2200},
+  {"de": "Er hört auf, wie er gestern aufgehört hat, mitten im Satz.", "en": "It stops the way it stopped yesterday, in the middle of a sentence.", "klang": "stille", "laut": 1, "halt": 900},
+  {"de": "Ein letzter Eimer Sand fällt vom Himmel,", "en": "One last bucketful of sand falls from the sky,", "klang": "szene_sand", "laut": 1, "halt": 800},
+  {"de": "Dann, sehr leise, ein Grammophon.", "en": "Then, very softly, a gramophone.", "klang": "szene_grammophon", "laut": 0.5, "halt": 4300},
+  {"de": "„Der Mond zieht seine Runde, der Mond, der Mond, der Mond.“", "en": "“The moon goes on her way, the moon, the moon, the moon.”", "klang": "szene_haengt", "laut": 0.8, "halt": 6200},
+  {"de": "Der Bleistift rollt vom Tisch.", "en": "The pencil rolls off the table.", "klang": "szene_bleistift", "laut": 1, "halt": 1700},
+  {"de": "Von gegenüber kommt Musik,", "en": "Music is coming from across the way,", "klang": "szene_grammophon", "laut": 0.6, "halt": 1700},
+  {"de": "Um ihr Handgelenk liegt die Schlinge. Das Seil zuckt.", "en": "The loop is round her wrist. The rope twitches.", "klang": "fern_seil", "laut": 0.8, "halt": 600},
+  {"de": "Er hebt eine Figur, setzt sie ab", "en": "It lifts a piece, puts it down", "klang": "figur", "laut": 0.6, "halt": 400},
+  {"de": "Und jetzt kratzt es.", "en": "And now it's scratching.", "klang": "nadel", "laut": 0.8, "halt": 600},
+  {"de": "Erst als du sie drehst, klingelt es drüben.", "en": "Only when you turn it does it ring at the other end.", "klang": "szene_feldtelefon", "laut": 0.9, "halt": 2400},
+  {"de": "darüber und stempelt es.", "en": "at the top and stamps it.", "klang": "stempel", "laut": 0.7, "halt": 500},
+  {"de": "Er kurbelt mit beiden Händen.", "en": "He is cranking with both hands.", "klang": "szene_kurbel", "laut": 0.9, "halt": 2400},
+  {"de": "Es ist straff wie eine Saite und brummt.", "en": "It is as taut as a string and humming.", "klang": "szene_seil", "laut": 1, "halt": 2200},
+  {"de": "und den Arm wieder aufsetzen.", "en": "and put the arm back down.", "klang": "nadel", "laut": 0.8, "halt": 900}
  ]
 }

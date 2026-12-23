@@ -69,5 +69,21 @@
   {"de": "Es wollte mal eins werden", "en": "It looked as if it had meant to be", "rolle": ["charles", 2, "nah"]},
   {"de": "Regel elf", "en": "Rule eleven", "rolle": ["george", -2, "nah"]},
   {"de": "War es denn etwas Fröhliches", "en": "Was it a cheerful one", "rolle": ["george", -2, "nah"]}
+ ],
+ "siegel_01": [
+  {"de": "Ein Löffel, Pip", "wer": "morgenroth"},
+  {"de": "Hier Funkzelt. Falls es um Datteln geht", "en": "Radio tent here. If this is about dates", "rolle": ["paul", 1, "telefon"]}
+ ],
+ "siegel_02": [
+  {"de": "Zählen!", "wer": "idris"}
+ ],
+ "siegel_03": [
+  {"de": "Donnerstags ist es Zitrone", "wer": "pip"}
+ ],
+ "siegel_04": [
+  {"de": "Guten Morgen.", "en": "Guten Morgen.", "rolle": ["azelma", 1.5]}
+ ],
+ "siegel_05": [
+  {"de": "Guten Morgen.", "en": "Good morning.", "rolle": ["george", -2, "alt"]}
  ]
 }

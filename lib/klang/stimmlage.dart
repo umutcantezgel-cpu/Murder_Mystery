@@ -9,12 +9,13 @@ const Map<String, Map<String, int>> stimmlagen = {
   'blue_palm': {'dale': 93, 'dottie': 177, 'frank': 74, 'gus': 105, 'hedda': 184, 'marcy': 180, 'sol': 207, 'toby': 130, 'viv': 152},
   'sendeschluss': {'bruno': 111, 'enzo': 126, 'greta': 163, 'hedda': 201, 'marlies': 204, 'poldi': 83, 'thea': 165, 'vera': 188, 'voss': 74},
   'abendfrieden': {'gisela': 160, 'hannes': 93, 'hilde': 190, 'jutta': 152, 'ruediger': 74, 'swantje': 207, 'tarek': 126, 'walter': 96},
-  'siegel': {'adelheid': 160, 'clara': 201, 'harriet': 188, 'idris': 74, 'konrad': 93, 'miss_wren': 212, 'nadia': 175, 'pip': 130, 'yusuf': 118},
+  'siegel': {'adelheid': 160, 'clara': 201, 'harriet': 188, 'hassan': 91, 'idris': 74, 'konrad': 93, 'miss_wren': 212, 'morgenroth': 103, 'nadia': 175, 'pip': 130, 'yusuf': 118},
   '*': {'burgwart': 80, 'can': 134, 'clara': 201, 'crane': 93, 'ebert': 167, 'enzo': 106, 'fatma': 161, 'frank': 68, 'greta': 188, 'hedda': 169, 'jutta': 190, 'kubin': 72, 'marcy': 170, 'marlies': 172, 'merle': 201, 'milo': 239, 'nachtradio': 170, 'petersen': 109, 'rojda': 175, 'ruby': 219, 'schneider': 93, 'sommerfeld': 177, 'swantje': 219, 'walter': 96},
   'geschichte_02': {'burgwart': 80, 'nachtradio': 170},
   'ravensmoor_07': {},
   'ravensmoor_09': {'bodkin': 80, 'nib': 107},
   'geschichte_04': {'fahrer': 104, 'hedda': 184, 'nachtradio': 170},
+  'siegel_06': {},
 };
 
 /// Wie hoch [wer] im Kapitel [kapitel] (`ravensmoor_03`) spricht, oder `null`.

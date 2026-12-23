@@ -61,6 +61,19 @@ void main() {
     expect(r.bild.musik, 'detektei');
   });
 
+  test('Orte je Kapitel gibt es als Datei, und im Sturm klingt es nach Sturm', () {
+    for (final ort in {...kapitelOrt.values, ...kapitelGrund.values, ...tagOrt.values, ...schauplatz.values, for (final w in kapitelWende.values) ...w.map((x) => x.$2).nonNulls}) {
+      expect(File('assets/klang/${musikDatei(ort)}').existsSync(), isTrue, reason: ort);
+    }
+    final erreicht = <String>{};
+    String? ort() => kapitelKlang('siegel', Kapitelszene.erkunden, kapitel: 'siegel_06', wende: wendeOrt('siegel_06', erreicht.contains)).atmosphaere;
+    expect(ort(), 'atmo_wueste');
+    erreicht.add('ereignis:e_wind');
+    expect(ort(), 'atmo_sandsturm');
+    erreicht.add('ereignis:e_ruhe');
+    expect(ort(), 'atmo_wueste');
+  });
+
   test('ein eigener Schauplatz behält die Musik seiner Akte', () {
     final k = kapitelKlang('gefaengnis', Kapitelszene.erkunden, kapitel: 'ravensmoor_09');
     expect((k.musik, k.atmosphaere, k.ortGilt), ('ravensmoor', 'atmo_gefaengnis', true));

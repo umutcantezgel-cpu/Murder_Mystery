@@ -37,6 +37,9 @@ class FerneLaute {
     'atmo_pool': ['auto', 'brandung', 'palme'],
     'atmo_hurrikan': ['palme', 'laden', 'knarz'],
     'atmo_sonntag': ['gueterzug', 'hund', 'windspiel'],
+    'atmo_sandsturm': ['kamel', 'knarz'],
+    'atmo_kairo': ['tuer', 'schritte', 'kette'],
+    'atmo_gartenfest': ['windspiel', 'hund', 'gueterzug'],
     'atmo_fest': ['tuer', 'schritte'],
     'atmo_tafel': ['knarz', 'schritte', 'tuer'],
   };

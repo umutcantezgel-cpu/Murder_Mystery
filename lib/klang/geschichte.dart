@@ -84,9 +84,30 @@ const Map<String, String> kapitelOrt = {
   'ravensmoor_07': 'atmo_moor',
   'ravensmoor_08': 'atmo_moor',
   'ravensmoor_09': 'atmo_gefaengnis',
+  // Der Brief wird im Besuchszimmer gelesen, draußen ruft ein Händler.
+  'siegel_09': 'atmo_kairo',
+  // Noch leben alle, und jemand spielt Akkordeon.
+  'abendfrieden_01': 'atmo_gartenfest',
+  'abendfrieden_08': 'atmo_schnee',
   // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
   'nachtexpress_01': 'atmo_zug',
 };
+
+/// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
+/// klingt der Ort so. Das letzte erreichte gilt, `null` heißt wieder wie sonst.
+const Map<String, List<(String, String?)>> kapitelWende = {
+  'siegel_06': [('ereignis:e_wind', 'atmo_sandsturm'), ('ereignis:e_ruhe', null)],
+};
+
+/// Der Ort nach der letzten Wende, die [weiss] kennt.
+String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
+  if (weiss == null) return null;
+  String? ort;
+  for (final (merkmal, klang) in kapitelWende[kapitel] ?? const <(String, String?)>[]) {
+    if (weiss(merkmal)) ort = klang;
+  }
+  return ort;
+}
 
 /// Akten, deren Kapitel meistens anders klingen als ihr Abend.
 const Map<String, String> kapitelGrund = {'nachtexpress': 'atmo_schneezug'};
@@ -103,13 +124,13 @@ const Map<String, String> schauplatz = {'gefaengnis': 'atmo_gefaengnis'};
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
 /// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt], und
-/// [tag] die Tageszeit, siehe [tagOrt].
+/// [tag] die Tageszeit, siehe [tagOrt]. [wende] geht allem vor, siehe [kapitelWende].
 ///
 /// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
 /// Musik bei der Akte, zu der es gehört.
-Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false}) {
+Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende}) {
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
-  final genau = kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
+  final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
   if (!akteKlang.containsKey(akte) && akteKlang.containsKey(reihe)) akte = reihe;
   final eigen = akteKlang[akte];
   final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
@@ -163,7 +184,7 @@ const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
 /// sich Szene oder [druck], wandert die Musik mit. Liegt ein zweites Kapitelton-
 /// Feld darüber (etwa ein Rätsel im Kapitel), gibt es sie danach zurück.
 class KapitelMusik extends StatefulWidget {
-  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, required this.child});
+  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, this.weiss, required this.child});
 
   final String? akte;
   final Kapitelszene szene;
@@ -176,6 +197,9 @@ class KapitelMusik extends StatefulWidget {
 
   /// Wie eng es wird, 0 bis 1.
   final double druck;
+
+  /// Was der Spieler schon erreicht hat, für Orte, die sich unterwegs ändern.
+  final bool Function(String merkmal)? weiss;
   final Widget child;
 
   @override
@@ -186,7 +210,9 @@ class _KapitelMusikState extends State<KapitelMusik> {
   /// Alle offenen Felder, das oberste zuletzt.
   static final List<_KapitelMusikState> _offen = [];
 
-  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, druck: widget.druck.clamp(0.0, 1.0)));
+  late String? _wende = wendeOrt(widget.kapitel, widget.weiss);
+
+  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
 
   @override
   void initState() {
@@ -198,7 +224,9 @@ class _KapitelMusikState extends State<KapitelMusik> {
   @override
   void didUpdateWidget(KapitelMusik alt) {
     super.didUpdateWidget(alt);
-    if (alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
+    final vorher = _wende;
+    _wende = wendeOrt(widget.kapitel, widget.weiss);
+    if (vorher == _wende && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
     if (identical(_offen.last, this)) _stellen();
   }
 
