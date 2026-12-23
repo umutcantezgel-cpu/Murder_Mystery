@@ -148,6 +148,29 @@ wird erst nach der letzten Zahl.
 | `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
 | `farbe`, `innenfarbe` | Tür und Samt im Innern |
 
+# Denkaufgaben mit den Händen
+
+Fünf Arten, die es auch als Rätsel in den langen Kapiteln gibt. `raetselSzene(art, daten)`
+aus `raetsel_szene.dart` macht aus einem Kapitelrätsel (`reihe`, `zuordnen`, `gitter`,
+`auswahl`, `schloss`, `scheibe`) die passende Szene, an den Kapiteln ändert sich nichts.
+Gemischt wird nach der `id`, also immer gleich und nie in die Lösung.
+
+Alle kennen `titel`, `auftrag` (darf fehlen), `text` (Liste, die Aufgabe auf dem
+Blatt) und `hilfen` (Liste, der Tipp zeigt sie der Reihe nach). Sind die Hilfen
+aufgebraucht, legt der Tipp selbst Hand an. Falsch geprüft und jeder Tipp zählen als
+Patzer: ohne Patzer Güte 3, bis zwei Güte 2, sonst 1. `HandgriffSzene` nimmt hier
+einen Zwischenstand (`stand`) und meldet jeden neuen an `onStand`; er lässt sich
+als JSON speichern. Ansehen: `flutter test tool/bild/wand_bogen_test.dart`, mit
+`DATEI=<kapitel.json>` alle Rätsel eines Kapitels.
+
+| `handgriff` | Was man tut | Felder |
+| --- | --- | --- |
+| `reihe` | Zettel an der Wand in die richtige Reihenfolge ziehen, ein roter Faden läuft durch alle | `teile`, schon richtig geordnet. 3 bis 8, bis etwa 85 Zeichen |
+| `faeden` | Wollfäden von Karte zu Karte spannen, umhängen, abziehen | `links`, `rechts` (gleiche Stelle gehört zusammen, gleiche Texte rechts sind austauschbar), 3 bis 8. `hinweise`: Sätze zum Durchstreichen |
+| `stempel` | den Stempel auf die richtigen Antworten drücken | `optionen`, 3 bis 6. `loesung`: ihre Stellen, von 0 gezählt |
+| `zahlenschloss` | Rädchen drehen, dann den Bügel drücken | `loesung`, 2 bis 6 Zeichen. `zeichen`: was auf jedem Rädchen steht, sonst die Ziffern. `grund`, `grundfarbe`: die Kiste, sonst `dielen` |
+| `scheibe` | zwei Pappscheiben drehen, bis der Satz lesbar wird | `klartext` in Großbuchstaben ohne Umlaute, bis etwa 50 Zeichen. `schluessel`: um wie viele Buchstaben, 1 bis 25. `grund`, `grundfarbe` |
+
 # Szenen zum Hören
 
 Alle drei gehen auch ohne Ton: Was man hört, ist zugleich zu sehen. Die Stimmen

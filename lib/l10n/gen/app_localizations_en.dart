@@ -7006,6 +7006,86 @@ class LEn extends L {
   String get tagesfall_markieren => 'Tap a sentence to highlight it.';
 
   @override
+  String get handgriff_reihe_hilfe => 'Drag the notes into the right order.';
+
+  @override
+  String get handgriff_faeden_hilfe =>
+      'Use threads to connect what belongs together.';
+
+  @override
+  String handgriff_stempel_hilfe(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: 'Stamp the $anzahl answers that fit.',
+      two: 'Stamp the two answers that fit.',
+      one: 'Stamp the one answer that fits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_stempel_voll =>
+      'Take one stamp mark off first. Tap it to do that.';
+
+  @override
+  String handgriff_stempel_an(String text) {
+    return '$text, stamped';
+  }
+
+  @override
+  String handgriff_faden_an(String karte, String andere) {
+    return '$karte, connected to: $andere';
+  }
+
+  @override
+  String get handgriff_wand_pruefen => 'Check';
+
+  @override
+  String get handgriff_wand_nicht => 'Something does not fit yet.';
+
+  @override
+  String get handgriff_tipp_reihe => 'Everything with a golden pin is right.';
+
+  @override
+  String get handgriff_tipp_faden =>
+      'The thread with the golden pins is right.';
+
+  @override
+  String get handgriff_tipp_faellt => 'A wrong note has fallen off.';
+
+  @override
+  String get handgriff_raedchen_hilfe =>
+      'Turn the wheels, then press the hasp.';
+
+  @override
+  String handgriff_raedchen(int n) {
+    return 'Wheel $n';
+  }
+
+  @override
+  String get handgriff_oeffnen => 'Open';
+
+  @override
+  String get handgriff_tipp_raedchen =>
+      'The wheel with the golden rim is right.';
+
+  @override
+  String get handgriff_scheibe_hilfe =>
+      'Turn the inner disc until you can read the text.';
+
+  @override
+  String get handgriff_scheibe => 'Cipher disc';
+
+  @override
+  String handgriff_tipp_scheibe(String buchstabe) {
+    return 'The first word begins with $buchstabe.';
+  }
+
+  @override
+  String get handgriff_tipp_scheibe_da => 'Now you can read it.';
+
+  @override
   String get ermittlung_weiter => 'Continue';
 
   @override
