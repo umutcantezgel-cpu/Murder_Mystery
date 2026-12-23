@@ -102,7 +102,7 @@ class Sprachtafel {
   static final RegExp _ermittlung = RegExp(r'^content/ermittlung/([a-z0-9_]+)/');
 
   static final RegExp _kammer = RegExp(r'^content/kammerspiel/([a-z0-9_]+)/');
-  static final RegExp _akte = RegExp(r'^content/(?:party/zusatz|party|welt|erzaehlung)/([a-z0-9_]+)/|^content/karten/([a-z0-9_]+)\.json$');
+  static final RegExp _akte = RegExp(r'^content/(?:party/zusatz|party|welt|erzaehlung)/([a-z0-9_]+)/|^content/(?:karten|handgriffe)/([a-z0-9_]+)\.json$');
 
   /// Die Akte, zu der die Inhaltsdatei [pfad] gehört; [gemeinsam] für Texte aller Akten,
   /// `null` für Dateien ohne übersetzbaren Text.

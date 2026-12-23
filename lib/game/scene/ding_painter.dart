@@ -8,6 +8,7 @@ import 'iso_pen.dart';
 import 'palette.dart';
 import 'palme.dart';
 
+part 'ding_detektei.dart';
 part 'ding_garten.dart';
 part 'ding_grabung.dart';
 
@@ -181,7 +182,7 @@ class DingPainter {
       case 'wasserkanister':
         _kanister(pen);
       default:
-        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng);
+        return garten(pen, p, farbe, rng, rueck: rueck) || grabung(pen, p, farbe, rng) || detektei(pen, p, farbe, rng, offen: offen);
     }
     return true;
   }

@@ -228,7 +228,7 @@ class Zugschicht {
   /// „gründlich“ nur mit Wurf, es kostet wie im Pflichtzug +2 min (Kern 1.1).
   /// Mit [gratis] (Abstecher-Karte) kostet der Gang selbst keine Nachtminuten;
   /// ein Pech-Zuschlag bleibt, die Reserve-Regel ebenso.
-  Wurf? abstecher(String id, {bool mitWurf = false, bool werkzeug = false, bool gruendlich = false, bool marke = false, bool gratis = false}) {
+  Wurf? abstecher(String id, {bool mitWurf = false, bool werkzeug = false, bool gruendlich = false, bool marke = false, bool gratis = false, Stufe? hand}) {
     final g = mitWurf && gruendlich;
     if (!abstecherErlaubt(gruendlich: g)) throw StateError('Reserve-Regel sperrt Abstecher $id');
     rest -= (gratis ? 0 : p.abstecher) + (g ? p.gruendlich : 0);
@@ -237,7 +237,7 @@ class Zugschicht {
       ereignisse.add('$id:-');
       return null;
     }
-    final w = _werfen(id, 1, werkzeug: werkzeug, gruendlich: g, marke: marke, garantie: false, markenAmZiel: 0);
+    final w = _werfen(id, 1, werkzeug: werkzeug, gruendlich: g, marke: marke, garantie: false, markenAmZiel: 0, hand: hand);
     if (w.stufe == Stufe.pech) {
       _pech();
       rest -= p.abstecherPechZeit;
@@ -305,7 +305,14 @@ class Zugschicht {
       required bool marke,
       required bool garantie,
       required int markenAmZiel,
-      int extra = 0}) {
+      int extra = 0,
+      Stufe? hand}) {
+    if (hand != null) {
+      if (hand == Stufe.pech) throw ArgumentError('Wer selbst sucht, findet auch etwas');
+      final w = Wurf.vonHand(id, anlauf, hand);
+      wuerfe.add(w);
+      return w;
+    }
     final m = marke && _markeWirkt(werkzeug: werkzeug, gruendlich: gruendlich, markenAmZiel: markenAmZiel, extra: extra);
     if (m) {
       markenBestand--;
@@ -356,7 +363,10 @@ class Zugschicht {
 
   /// Nächster Anlauf der laufenden Untersuchung. Pech-Garantie: ab dem dritten
   /// Anlauf oder nach zwei Pech in Folge mindestens Teilerfolg (K-10).
-  Wurf anlauf({bool werkzeug = false, bool marke = false}) {
+  ///
+  /// Mit [hand] wird nicht gewürfelt: Der Tisch hat selbst gesucht, und das
+  /// Ergebnis (Erfolg oder Teilerfolg) gilt wie ein Wurf.
+  Wurf anlauf({bool werkzeug = false, bool marke = false, Stufe? hand}) {
     final u = _lauf ?? (throw StateError('keine Untersuchung offen'));
     if (u.wartetAufTischruf) throw StateError('Tischruf fehlt');
     final vorher = markenEingeloest;
@@ -366,7 +376,8 @@ class Zugschicht {
         marke: marke,
         garantie: u.anlauf >= 3 || u.pechFolge >= 2,
         markenAmZiel: u.marken,
-        extra: _extra(u));
+        extra: _extra(u),
+        hand: hand);
     u.marken += markenEingeloest - vorher;
     u.nachUmweg = false;
     ereignisse.add('${u.option}:${u.anlauf}${w.stufe.kurz}');
@@ -427,6 +438,9 @@ class Zugschicht {
 
   /// Pech in der laufenden Untersuchung: „Die Spur verwischt“ (Finale §3.4).
   bool get verwischt => _lauf?.verwischt ?? false;
+
+  /// Läuft die Untersuchung gründlich?
+  bool get gruendlich => _lauf?.gruendlich ?? false;
 
   bool get untersuchungOffen => _lauf != null;
   bool get wartetAufTischruf => _lauf?.wartetAufTischruf ?? false;

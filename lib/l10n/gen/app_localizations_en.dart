@@ -6723,4 +6723,24 @@ class LEn extends L {
   String schleichen_verloren(String name) {
     return '$name has vanished.';
   }
+
+  @override
+  String get selbst_knopf => 'Take a look yourself';
+
+  @override
+  String get selbst_folge =>
+      'Without a hint it counts as a success, with a hint as a partial success.';
+
+  @override
+  String get selbst_folge_gruendlich =>
+      'You are searching thoroughly: one hint is free.';
+
+  @override
+  String get selbst_gefunden => 'Found by hand, with no help at all';
+
+  @override
+  String get selbst_mit_hilfe => 'Found by hand, with a little help';
+
+  @override
+  String get selbst_protokoll => 'searched by hand';
 }

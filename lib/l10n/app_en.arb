@@ -1882,5 +1882,11 @@
   "schleichen_belauscht": "You heard everything.",
   "schleichen_gefolgt": "Now you know where {name} was going.",
   "schleichen_entdeckt": "You have been noticed.",
-  "schleichen_verloren": "{name} has vanished."
+  "schleichen_verloren": "{name} has vanished.",
+  "selbst_knopf": "Take a look yourself",
+  "selbst_folge": "Without a hint it counts as a success, with a hint as a partial success.",
+  "selbst_folge_gruendlich": "You are searching thoroughly: one hint is free.",
+  "selbst_gefunden": "Found by hand, with no help at all",
+  "selbst_mit_hilfe": "Found by hand, with a little help",
+  "selbst_protokoll": "searched by hand"
 }

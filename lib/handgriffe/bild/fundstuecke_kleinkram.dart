@@ -179,21 +179,7 @@ final Map<String, Fundstueck> _kleinkram = {
     s.koernung(p, 160, const Color(0x18FFFFFF), const Color(0x2A000000));
     s.c.restore();
   }),
-  'taschentuch': Fundstueck(12, 11, (s) {
-    final f = s.wahl(const Color(0xFFE8E4DA));
-    final p = s.klecks(Offset.zero, 5.8, 5.2, ecken: 9, unruhe: 0.2);
-    s.koerper(p, f, h: 0.4, tief: 0.2, kante: 0.1);
-    s.c.save();
-    s.c.clipPath(p);
-    for (var i = 0; i < 7; i++) {
-      final a = Offset(s.z.zwischen(-5, 5), s.z.zwischen(-5, 5)), b = a + Offset(s.z.zwischen(-4, 4), s.z.zwischen(-4, 4));
-      s.linie(Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(a.dx * 0.4, b.dy * 0.6, b.dx, b.dy), const Color(0x2A5A5040), 0.5);
-      s.linie(Path()..moveTo(a.dx - 0.3, a.dy - 0.3)..quadraticBezierTo(a.dx * 0.4 - 0.3, b.dy * 0.6 - 0.3, b.dx - 0.3, b.dy - 0.3), const Color(0x66FFFFFF), 0.3);
-    }
-    s.c.restore();
-    // Gesticktes Zeichen in der Ecke.
-    s.linie(Path()..moveTo(2.2, 2.4)..quadraticBezierTo(2.8, 1, 3.4, 2.4)..quadraticBezierTo(3.9, 3.4, 2.7, 3.2), const Color(0xFF7A3040), 0.18);
-  }, deckt: true),
+  'taschentuch': Fundstueck(12, 11, (s) => _taschentuch(s, zeichen: true), deckt: true),
   'streichholz': Fundstueck(6, 0.8, (s) {
     s.koerper(Path()..addRect(const Rect.fromLTRB(-3, -0.17, 2.4, 0.17)), const Color(0xFFD9BE8C), h: 0.2, kante: 0.05);
     s.koerper(ovalPfad(const Offset(2.6, 0), 1, 0.62), s.wahl(const Color(0xFF241C1A)), h: 0.2);

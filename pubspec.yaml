@@ -124,6 +124,7 @@ flutter:
     - content/erzaehlung/siegel/
     - content/sprachen/
     - content/sprachen/en/
+    - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/
     - content/kammerspiel/schlosskeller/rollen/

@@ -300,21 +300,7 @@ class RundenPartie {
         werkzeug = true;
       }
     }
-    if (z.istAbstecher) {
-      final w = _zuege.abstecher('abstecher:${z.abstecher}',
-          mitWurf: true, werkzeug: werkzeug, gruendlich: _abstecherGruendlich, gratis: _abstecherKarte != null)!;
-      if (karte != null) vorrat.verbrauche(karte);
-      if (_abstecherKarte != null) vorrat.verbrauche(_abstecherKarte!);
-      _abstecherKarte = null;
-      abstecherErgebnis[z.abstecher!] = w.stufe;
-      final ort = abstecherOrte.firstWhere((a) => a.id == z.abstecher);
-      _zug = RundenZug._(
-        id: z.id, option: null, suche: true, phase: RundenZugPhase.fund, aktion: z.aktion, wurf: w,
-        abstecher: z.abstecher,
-        nebenfund: switch (w.stufe) { Stufe.erfolg => ort.erfolg, Stufe.teilerfolg => ort.teilerfolg, Stufe.pech => ort.pech },
-      );
-      return w;
-    }
+    if (z.istAbstecher) return _abstecherErgebnis(z, werkzeug: werkzeug, karte: karte);
     final w = z.istAuftakt ? _zuege.auftakt() : _zuege.anlauf(werkzeug: werkzeug, marke: marke);
     if (karte != null) vorrat.verbrauche(karte);
     if (z.istAuftakt) {
@@ -325,6 +311,38 @@ class RundenPartie {
     } else {
       _aufdecken(wurf: w);
     }
+    return w;
+  }
+
+  /// Statt des Wurfs: Jemand am Tisch hat die gewählte Stelle selbst durchsucht.
+  /// [stufe] ist Erfolg (ohne Hilfe) oder Teilerfolg (mit Hilfe), nie Pech. Es
+  /// gelten dieselben Folgen wie bei einem Wurf mit diesem Ergebnis; Karten und
+  /// Marken bleiben unberührt.
+  Wurf vonHand(Stufe stufe) {
+    final z = _erwarte(RundenZugPhase.wurf);
+    if (z.istAuftakt) throw StateError('Der Auftakt wird gewürfelt');
+    if (z.istAbstecher) return _abstecherErgebnis(z, hand: stufe);
+    final w = _zuege.anlauf(hand: stufe);
+    _aufdecken(wurf: w);
+    return w;
+  }
+
+  /// Wird an der offenen Stelle gründlich gesucht?
+  bool get gruendlich => _zug?.istAbstecher == true ? _abstecherGruendlich : _zuege.gruendlich;
+
+  Wurf _abstecherErgebnis(RundenZug z, {bool werkzeug = false, String? karte, Stufe? hand}) {
+    final w = _zuege.abstecher('abstecher:${z.abstecher}',
+        mitWurf: true, werkzeug: werkzeug, gruendlich: _abstecherGruendlich, gratis: _abstecherKarte != null, hand: hand)!;
+    if (karte != null) vorrat.verbrauche(karte);
+    if (_abstecherKarte != null) vorrat.verbrauche(_abstecherKarte!);
+    _abstecherKarte = null;
+    abstecherErgebnis[z.abstecher!] = w.stufe;
+    final ort = abstecherOrte.firstWhere((a) => a.id == z.abstecher);
+    _zug = RundenZug._(
+      id: z.id, option: null, suche: true, phase: RundenZugPhase.fund, aktion: z.aktion, wurf: w,
+      abstecher: z.abstecher,
+      nebenfund: switch (w.stufe) { Stufe.erfolg => ort.erfolg, Stufe.teilerfolg => ort.teilerfolg, Stufe.pech => ort.pech },
+    );
     return w;
   }
 

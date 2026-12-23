@@ -70,7 +70,7 @@ class _FingerabdruckState extends HandgriffZustand<Fingerabdruck> {
     // Ein Druck auf einen klaren Abdruck soll abziehen, nicht weiter stäuben.
     if (_staeubt && _spiel.bei(p, rand: rand * 0.3) == null) {
       _spiel.beginneStrich(p);
-      Klang.instanz.spiele('blatt', laut: 0.16, tonhoehe: 1.6);
+      streicht();
     } else {
       _spiel.bewege(p);
     }
@@ -80,7 +80,9 @@ class _FingerabdruckState extends HandgriffZustand<Fingerabdruck> {
   void bewege(Offset p) {
     if (gedrueckt && _staeubt && gezogen && !_begonnen) setState(() => _begonnen = true);
     if (gedrueckt && _staeubt && gezogen && _spiel.striche.isEmpty) _spiel.beginneStrich(p);
-    _spiel.bewege(p, streicht: gedrueckt && gezogen);
+    final strich = gedrueckt && gezogen;
+    _spiel.bewege(p, streicht: strich);
+    if (strich && _staeubt) streicht();
   }
 
   @override
@@ -94,7 +96,7 @@ class _FingerabdruckState extends HandgriffZustand<Fingerabdruck> {
       return;
     }
     Haptics.medium();
-    Klang.instanz.spiele('blatt', laut: 0.5);
+    Klang.instanz.spiele('folie', laut: 0.8);
     melde(null);
     setState(() => _spiel.ziehAb(a));
     lebe();

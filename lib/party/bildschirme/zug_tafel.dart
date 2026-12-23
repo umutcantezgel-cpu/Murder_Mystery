@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../../handgriffe/rahmen.dart' show FundBild;
 import '../../karten/widgets/karten_ansicht.dart';
 import '../../karten/widgets/karten_hand.dart';
 import '../../klang/klang.dart';
@@ -13,6 +14,7 @@ import '../karten_figur.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 import 'moment.dart' show momentTexte;
+import 'selbst_suchen.dart';
 
 /// Öffentliche Würfelbühne: Chancen vor dem Wurf, Wort und Symbol danach.
 /// Weder Bild noch Animation ermitteln das Ergebnis; allein der Zugkern würfelt.
@@ -94,10 +96,17 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
           const SizedBox(height: 10),
           Text(z.istAbstecher ? KartenTexte.erkundenWuerfel : s.ui(z.istAuftakt ? 'ui.zug.auftakt_folge' : 'ui.zug.pech_folge'), style: t.leise),
           const SizedBox(height: 16),
+          if (darf && s.handszenen.isNotEmpty) ...[
+            MKnopf(key: const Key('selbst-suchen'), text: L.of(context).selbst_knopf, gross: true, onPressed: () => selbstSuchen(context, s)),
+            const SizedBox(height: 6),
+            Text(s.gruendlich ? L.of(context).selbst_folge_gruendlich : L.of(context).selbst_folge, style: t.leise, textAlign: TextAlign.center),
+            const SizedBox(height: 14),
+          ],
           if (darf)
             MKnopf(
               text: s.ui('ui.zug.werfen'),
-              gross: true,
+              gross: s.handszenen.isEmpty,
+              art: s.handszenen.isEmpty ? MKnopfArt.haupt : MKnopfArt.zweit,
               onPressed: () {
                 Klang.instanz.spiele('wuerfel');
                 s.wuerfeln(marke: _marke && markeMoeglich, karte: _karte);
@@ -280,7 +289,9 @@ class WurfErgebnis extends StatelessWidget {
                     case Stufe.pech: Klang.instanz.spiele('pech', laut: 0.7);
                   }
                 },
-                builder: (context, t, _) => _Wurfbild(a: wurf.a, b: wurf.b, t: ruhig ? 1 : t),
+                builder: (context, t, _) => wurf.vonHand
+                    ? Opacity(opacity: ruhig ? 1 : t, child: SizedBox(height: 130, child: FundBild(s.handfund, 7)))
+                    : _Wurfbild(a: wurf.a, b: wurf.b, t: ruhig ? 1 : t),
               ),
             ),
           ),
@@ -306,10 +317,12 @@ class WurfErgebnis extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    s.ui('ui.zug.rechnung', {
-                      'a': '${wurf.a}', 'b': '${wurf.b}', 'mod': '${wurf.mod}',
-                      'summe': '${wurf.summe}', 'anlauf': '${wurf.anlauf}',
-                    }),
+                    wurf.vonHand
+                        ? (wurf.stufe == Stufe.erfolg ? L.of(context).selbst_gefunden : L.of(context).selbst_mit_hilfe)
+                        : s.ui('ui.zug.rechnung', {
+                            'a': '${wurf.a}', 'b': '${wurf.b}', 'mod': '${wurf.mod}',
+                            'summe': '${wurf.summe}', 'anlauf': '${wurf.anlauf}',
+                          }),
                     style: MPapierSchrift.maschine.copyWith(fontSize: 14),
                     textAlign: TextAlign.center,
                   ),
