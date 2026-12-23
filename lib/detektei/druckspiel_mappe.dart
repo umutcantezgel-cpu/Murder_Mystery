@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show Besetzung;
 import 'package:provider/provider.dart';
 
-import '../abend/einrichtung/abschnitte.dart' show EinrichtungsTafel, FesteLoesungHinweis;
+import '../abend/einrichtung/abschnitte.dart' show FesteLoesungHinweis;
+import '../abend/online/online_teile.dart' show CodeKacheln;
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -12,7 +13,9 @@ import '../party/ermittler_wahl.dart';
 import '../party/sitzung.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
-import 'schreibtisch.dart' show GanzeWorte;
+import '../ui/widgets/einstellungen.dart' show EinstellungsKopf;
+import 'dienstausweis.dart' show detektivAussehen;
+import 'druck_teile.dart';
 
 /// Die Druckmappe einer Akte ohne Kammerspiel: Zahl der Rollen, Detektiv oder
 /// Detektivin und der Fall, darunter die Dateien der [DruckTafel].
@@ -102,38 +105,31 @@ class _DruckspielMappeState extends State<DruckspielMappe> {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    if (_fehler) {
-      return MBlatt(
-        art: PapierArt.notiz,
-        neigung: -0.006,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l.abend_fehler, style: MPapierSchrift.text),
-            const SizedBox(height: MMass.s12),
-            Align(alignment: Alignment.centerLeft, child: MKnopf(text: l.abend_nochmal, art: MKnopfArt.zweit, onPressed: _laden)),
-          ],
-        ),
-      );
-    }
+    if (_fehler) return DruckFehler(nochmal: _laden);
     final s = _sitzung;
     if (s == null) return Text(l.abend_laedt, style: MSchrift.von(context).leise);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _personen(l, s),
-        EinrichtungsTafel(
-          ueberschrift: l.detektei_druck_detektiv,
-          kinder: [
-            MAnkreuzWahl<String>(
-              optionen: ermittlerWahl(s.ui),
-              gewaehlt: _detektiv,
-              onWahl: (w) => _aendern(() => _detektiv = w),
-            ),
+        TischRegler(
+          // Zu den Rollen kommen die Person, die ermittelt, und die Spielleitung.
+          anzahl: _rollen + 2,
+          wert: _rollen,
+          min: s.minRollen,
+          max: s.maxRollen,
+          zeile: l.druckspiel_personen('$_rollen', s.ui('ui.allgemein.detektiv')),
+          leute: [
+            (id: 'detektiv', look: detektivAussehen(context.watch<MetaStore>()), farbe: null),
+            (id: 'erzaehler', look: null, farbe: null),
+            for (final r in s.besetzt) (id: r, look: s.figurAussehen(r), farbe: s.figurFarbe(r)),
           ],
+          onWahl: (n) => _aendern(() => _rollen = n),
         ),
+        EinstellungsKopf(l.detektei_druck_detektiv),
+        MAnkreuzWahl<String>(optionen: ermittlerWahl(s.ui), gewaehlt: _detektiv, onWahl: (w) => _aendern(() => _detektiv = w)),
+        const SizedBox(height: MMass.s24),
         if (_daten!.kanon.festeLoesung) const FesteLoesungHinweis() else _fall(l, s),
-        const SizedBox(height: MMass.s8),
+        const SizedBox(height: MMass.s16),
         // Neue Einstellungen, neue Dateien: Kein Knopf bietet noch eine Datei des alten Falls an.
         DruckTafel(key: ValueKey('${s.fallCode.code}-$_rollen-$_detektiv'), sitzung: s),
       ],
@@ -141,11 +137,13 @@ class _DruckspielMappeState extends State<DruckspielMappe> {
   }
 
   /// Der gezogene Fall und der Knopf für den nächsten.
-  Widget _fall(L l, PartySitzung s) => EinrichtungsTafel(
-        ueberschrift: l.druckspiel_fall,
-        kinder: [
-          const SizedBox(height: MMass.s8),
-          GanzeWorte(l.druckspiel_fall_hinweis(s.fallCode.code), style: MPapierSchrift.text),
+  Widget _fall(L l, PartySitzung s) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          EinstellungsKopf(l.druckspiel_fall),
+          ExcludeSemantics(child: CodeKacheln(zeichen: s.fallCode.code, anzahl: s.fallCode.code.length, groesste: 46)),
+          const SizedBox(height: MMass.s12),
+          Text(l.druckspiel_fall_hinweis(s.fallCode.code), style: MSchrift.von(context).text),
           const SizedBox(height: MMass.s12),
           Align(
             alignment: Alignment.centerLeft,
@@ -157,51 +155,7 @@ class _DruckspielMappeState extends State<DruckspielMappe> {
               onPressed: () => setState(() => _auftrag(neuerFall: true)),
             ),
           ),
+          const SizedBox(height: MMass.s16),
         ],
-      );
-
-  Widget _personen(L l, PartySitzung s) => EinrichtungsTafel(
-        ueberschrift: l.detektei_druck_personen,
-        kinder: [
-          // Zu den Rollen kommen die Person, die ermittelt, und die Spielleitung.
-          GanzeWorte(l.detektei_druck_personen_anzahl('${_rollen + 2}'), style: MPapierSchrift.ueberschrift, textAlign: TextAlign.center),
-          const SizedBox(height: MMass.s4),
-          Row(
-            children: [
-              _stellknopf(l.detektei_druck_personen_weniger, Icons.remove_circle_outline, _rollen > s.minRollen ? _rollen - 1 : null),
-              Expanded(
-                child: MPapierRegler(
-                  child: Slider(
-                    value: _rollen.toDouble(),
-                    min: s.minRollen.toDouble(),
-                    max: s.maxRollen.toDouble(),
-                    divisions: s.maxRollen - s.minRollen,
-                    onChanged: (v) {
-                      if (v.round() != _rollen) _aendern(() => _rollen = v.round());
-                    },
-                  ),
-                ),
-              ),
-              _stellknopf(l.detektei_druck_personen_mehr, Icons.add_circle_outline, _rollen < s.maxRollen ? _rollen + 1 : null),
-            ],
-          ),
-          const SizedBox(height: MMass.s8),
-          GanzeWorte(
-            l.druckspiel_personen('$_rollen', s.ui('ui.allgemein.detektiv')),
-            style: MPapierSchrift.leise,
-            textAlign: TextAlign.center,
-          ),
-        ],
-      );
-
-  /// Eine Person weniger oder mehr; [ziel] `null` an den Grenzen.
-  Widget _stellknopf(String tooltip, IconData icon, int? ziel) => IconButton(
-        tooltip: tooltip,
-        onPressed: ziel == null ? null : () => _aendern(() => _rollen = ziel),
-        icon: Icon(icon),
-        iconSize: 28,
-        color: MRoh.tinte,
-        disabledColor: MRoh.tinte.withValues(alpha: 0.25),
-        highlightColor: MRoh.tinte.withValues(alpha: 0.08),
       );
 }

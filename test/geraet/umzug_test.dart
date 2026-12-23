@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/abend/online/online_teile.dart' show CodeKacheln;
 import 'package:mordakte/geraet/spielstand.dart';
 import 'package:mordakte/geraet/umzug_seite.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/meta/meta_store.dart';
-import 'package:mordakte/netz/relay_einstellung.dart';
 import 'package:mordakte_netz/io.dart';
 import 'package:mordakte_netz/mordakte_netz.dart';
 import 'package:provider/provider.dart';
@@ -40,8 +40,9 @@ void main() {
   test('Einsetzen ersetzt den Spielstand samt neuer Schlüssel, Einstellungen bleiben, Zurückholen tauscht', () async {
     final text = await packeAls(_stand('Käthe', 5000, 12));
     expect(text, isNot(contains('bleibt hier')));
-    expect(Spielstand.info(text), (name: 'Käthe', rang: Spielstand.info(text).rang, abende: 12));
-    expect(Spielstand.belegt(Spielstand.info(text)), isTrue);
+    final info = Spielstand.info(text);
+    expect((info.name, info.abende), ('Käthe', 12));
+    expect(Spielstand.belegt(info), isTrue);
 
     SharedPreferences.setMockInitialValues({'mordakte.name': 'Otto', 'mordakte.nur_otto': 3, 'mordakte.ton.musik': 0.9, 'mordakte.netz.host': 'x'});
     final meta = await MetaStore.load();
@@ -122,6 +123,8 @@ void main() {
       await t.pump();
     }
 
+    Finder kacheln(String zeichen) => find.byWidgetPredicate((w) => w is CodeKacheln && w.zeichen == zeichen);
+
     Future<void> ende(WidgetTester t) async {
       await t.pumpWidget(const SizedBox());
       await drueben(t, attrappe.schliessen);
@@ -133,10 +136,10 @@ void main() {
       await starten(t);
       await zeige(t, (await t.runAsync(MetaStore.load))!);
       await tippe(t, 'Code zeigen');
-      final code = find.textContaining(RegExp(r'^[A-Z0-9]{3}-[A-Z0-9]{3}$'));
+      final code = find.byType(CodeKacheln);
       await warte(t, code);
-      final neu = await drueben(t, () => UmzugsEmpfaenger.verbinden(RaumCode.lesen(t.widget<SelectableText>(find.byType(SelectableText)).data!)!, relay: relay));
-      await warte(t, find.text(neu.pruefzahl));
+      final neu = await drueben(t, () => UmzugsEmpfaenger.verbinden(RaumCode.lesen(t.widget<CodeKacheln>(code).zeichen)!, relay: relay));
+      await warte(t, kacheln(neu.pruefzahl));
       await tippe(t, 'Ja, senden');
       await warte(t, find.text('Angekommen'));
       expect(Spielstand.info(await drueben(t, () => neu.text)).name, 'Käthe');
@@ -155,11 +158,10 @@ void main() {
       await t.enterText(find.byKey(const ValueKey('umzug-code')), 'abc');
       await tippe(t, 'Verbinden');
       expect(find.textContaining('Diesen Code gibt es nicht'), findsOneWidget);
-      await t.enterText(find.byKey(const ValueKey('umzug-code')), alt.code.toLowerCase());
-      expect(find.text(raumCodeAnzeige(alt.code)), findsOneWidget);
-      await tippe(t, 'Verbinden');
+      // Beim sechsten Zeichen verbindet sich die Seite von selbst.
+      await t.runAsync(() => t.enterText(find.byKey(const ValueKey('umzug-code')), alt.code.toLowerCase()));
       final g = (await drueben(t, () => alt.gegenueber.firstWhere((g) => g != null)))!;
-      await warte(t, find.text(g.pruefzahl));
+      await warte(t, kacheln(g.pruefzahl));
       await drueben(t, () => alt.senden(g, text));
       await warte(t, find.text('Übernehmen'));
       expect(find.textContaining('Käthe'), findsOneWidget);

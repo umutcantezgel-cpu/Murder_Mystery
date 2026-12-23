@@ -40,6 +40,9 @@ flutter:
   generate: true
   assets:
     - assets/fonts/lizenzen/
+    - assets/fonts/Plakat-Druck.ttf
+    - assets/kulissen/
+    - assets/plakate/
     - assets/klang/
     - assets/klang/musik/
     - assets/klang/einladung/
@@ -54,15 +57,24 @@ flutter:
     - assets/klang/stimme/abendfrieden/
     - assets/klang/stimme/siegel/
     - assets/klang/stimme/tagesfall/
-    - assets/klang/stimme/en/schlosskeller/
-    - assets/klang/stimme/en/gewoelbe/
-    - assets/klang/stimme/en/ravensmoor/
-    - assets/klang/stimme/en/nachtexpress/
-    - assets/klang/stimme/en/blue_palm/
-    - assets/klang/stimme/en/sendeschluss/
-    - assets/klang/stimme/en/abendfrieden/
-    - assets/klang/stimme/en/siegel/
-    - assets/klang/stimme/en/tagesfall/
+    - path: assets/klang/stimme/en/schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/tagesfall/
+      platforms: [web, windows, linux, macos]
     # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
@@ -169,12 +181,52 @@ flutter:
     - content/kammerspiel/schlosskeller/ui/
     - content/kammerspiel/schlosskeller/rollen/
   fonts:
+    - family: Plakat
+      fonts:
+        - asset: assets/fonts/Plakat.ttf
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/Alegreya.ttf
+        - asset: assets/fonts/Alegreya-Italic.ttf
+          style: italic
+    - family: AlegreyaSans
+      fonts:
+        - asset: assets/fonts/AlegreyaSans-Regular.ttf
+        - asset: assets/fonts/AlegreyaSans-Italic.ttf
+          style: italic
+        - asset: assets/fonts/AlegreyaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AlegreyaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/AlegreyaSans-ExtraBold.ttf
+          weight: 800
+    - family: Titel_schlosskeller
+      fonts:
+        - asset: assets/fonts/titel/schlosskeller.ttf
+    - family: Titel_gewoelbe
+      fonts:
+        - asset: assets/fonts/titel/gewoelbe.ttf
+    - family: Titel_ravensmoor
+      fonts:
+        - asset: assets/fonts/titel/ravensmoor.ttf
+    - family: Titel_nachtexpress
+      fonts:
+        - asset: assets/fonts/titel/nachtexpress.ttf
+    - family: Titel_blue_palm
+      fonts:
+        - asset: assets/fonts/titel/blue_palm.ttf
+    - family: Titel_sendeschluss
+      fonts:
+        - asset: assets/fonts/titel/sendeschluss.ttf
+    - family: Titel_abendfrieden
+      fonts:
+        - asset: assets/fonts/titel/abendfrieden.ttf
+    - family: Titel_siegel
+      fonts:
+        - asset: assets/fonts/titel/siegel.ttf
     - family: SpecialElite
       fonts:
         - asset: assets/fonts/SpecialElite-Regular.ttf
-    - family: Playfair
-      fonts:
-        - asset: assets/fonts/PlayfairDisplay-Variabel.ttf
     - family: Lora
       fonts:
         - asset: assets/fonts/Lora-Variabel.ttf
@@ -186,9 +238,6 @@ flutter:
     - family: Caveat
       fonts:
         - asset: assets/fonts/Caveat-Variabel.ttf
-    - family: KlarHand
-      fonts:
-        - asset: assets/fonts/KlarHand-Regular.ttf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Regular.ttf

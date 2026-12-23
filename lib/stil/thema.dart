@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'tokens.dart';
 
 /// Das Material-Thema des Spiels (dunkel, Material 3) aus den Tokens.
-/// Schriften: SpecialElite (Titel) und Inter (Text).
 ThemeData buildMordakteTheme({AkteStil? akte}) {
   final f = akte?.farben(MFarben.mordakte) ?? MFarben.mordakte;
   final schrift = MSchrift.fuer(f);
@@ -43,6 +42,7 @@ ThemeData buildMordakteTheme({AkteStil? akte}) {
     textTheme: base.textTheme.apply(fontFamily: MRohSchrift.text, bodyColor: f.papier, displayColor: f.papier),
     dividerTheme: DividerThemeData(color: f.linie, space: 1, thickness: 1),
     dialogTheme: DialogThemeData(
+      barrierColor: Colors.black.withValues(alpha: 0.78),
       backgroundColor: f.flaeche,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MMass.r14), side: BorderSide(color: f.linie)),
     ),
@@ -59,6 +59,16 @@ ThemeData buildMordakteTheme({AkteStil? akte}) {
       enabledBorder: _feldRand(f.linieStark),
       focusedBorder: _feldRand(f.akzent, breite: 1.6),
     ),
+    // Ein feiner Strich am Rand, kein Balken über dem Bild.
+    scrollbarTheme: ScrollbarThemeData(
+      thickness: WidgetStateProperty.resolveWith((z) => z.contains(WidgetState.hovered) || z.contains(WidgetState.dragged) ? 7 : 3),
+      thumbColor: WidgetStateProperty.resolveWith((z) => z.contains(WidgetState.dragged) ? f.signal : f.papier.withValues(alpha: z.contains(WidgetState.hovered) ? 0.5 : 0.26)),
+      trackColor: const WidgetStatePropertyAll(Colors.transparent),
+      trackBorderColor: const WidgetStatePropertyAll(Colors.transparent),
+      radius: Radius.zero,
+      crossAxisMargin: 2,
+      mainAxisMargin: 2,
+    ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(
         color: f.flaecheHoch,
@@ -69,8 +79,8 @@ ThemeData buildMordakteTheme({AkteStil? akte}) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: f.akzent,
-        foregroundColor: f.akzentAuf,
+        backgroundColor: f.signal,
+        foregroundColor: f.signalAuf,
         disabledBackgroundColor: f.flaecheHoch,
         disabledForegroundColor: f.papierLeise,
         minimumSize: mindest,
@@ -107,8 +117,8 @@ OutlineInputBorder _feldRand(Color farbe, {double breite = 1}) => OutlineInputBo
       borderSide: BorderSide(color: farbe, width: breite),
     );
 
-/// Was eine Akte am Grundton ändert: nur Akzent und Hintergrundton.
-/// Alle übrigen Farben, Schriften und Maße bleiben die von Mordakte.
+/// Die Farben einer Akte. Jede Akte ist ein eigener Film: Nacht, Licht und Signalton gehören ihr
+/// allein; Schriften und Maße bleiben überall gleich.
 @immutable
 class AkteStil {
   const AkteStil({
@@ -116,17 +126,29 @@ class AkteStil {
     required this.akzent,
     required this.akzentHell,
     required this.hintergrund,
+    required this.nacht,
+    required this.signal,
+    this.signalAuf = MRoh.signalAuf,
     this.akzent2,
     this.sigel = '',
   });
 
   /// Kennung der Akte (`schlosskeller`, `gewoelbe`, …).
   final String id;
+
+  /// Licht dieser Nacht: Marken, Hervorhebungen, Links.
   final Color akzent;
   final Color akzentHell;
 
-  /// Obere Tönung des Hintergrunds (Nachtverlauf).
+  /// Farbe des Filmplakats und des oberen Bildrands.
   final Color hintergrund;
+
+  /// Der dunkle Grund aller Seiten.
+  final Color nacht;
+
+  /// Fläche und Schrift der Hauptknöpfe.
+  final Color signal;
+  final Color signalAuf;
 
   /// Zweiter Akzent (z. B. das Rosa von Blue Palm); sonst der helle Akzent.
   final Color? akzent2;
@@ -136,94 +158,116 @@ class AkteStil {
 
   Color get akzentSchwach => akzent.withValues(alpha: 0.2);
 
-  /// Der Grundton Kerzenmessing, wenn keine Akte bekannt ist.
+  static const _dunkleSchrift = Color(0xFF1B1204);
+
+  /// Der leere Saal, wenn keine Akte bekannt ist.
   static const kerzenmessing = AkteStil(
     id: '',
     akzent: MRoh.akzent,
     akzentHell: MRoh.akzentHell,
     hintergrund: MRoh.nachtOben,
+    nacht: MRoh.grund,
+    signal: MRoh.signal,
     sigel: 'M',
   );
 
-  /// Schlosskeller: Kerzenorange.
+  /// Schlosskeller: Kerzen auf altem Stein.
   static const schlosskeller = AkteStil(
     id: 'schlosskeller',
-    akzent: Color(0xFFFF9329),
-    akzentHell: Color(0xFFFFC27A),
-    hintergrund: Color(0xFF231620),
+    akzent: Color(0xFFFFA04A),
+    akzentHell: Color(0xFFFFCB94),
+    hintergrund: Color(0xFF3A1D12),
+    nacht: Color(0xFF180B07),
+    signal: Color(0xFFD94A12),
     sigel: 'SK',
   );
 
-  /// Gewölbe: Spukcyan über Moos.
+  /// Gewölbe: Spuklicht im Schnee.
   static const gewoelbe = AkteStil(
     id: 'gewoelbe',
-    akzent: Color(0xFF6FC3C8),
-    akzentHell: Color(0xFFA9E3E6),
-    hintergrund: Color(0xFF141D18),
-    akzent2: Color(0xFF7C9A5B),
+    akzent: Color(0xFF74DAD5),
+    akzentHell: Color(0xFFB9F1ED),
+    hintergrund: Color(0xFF0E2C30),
+    nacht: Color(0xFF061416),
+    signal: Color(0xFF0D857F),
+    akzent2: Color(0xFFFFB866),
     sigel: 'GW',
   );
 
-  /// Ravensmoor: Mondblau.
+  /// Ravensmoor: Weinrot und Kaminlicht.
   static const ravensmoor = AkteStil(
     id: 'ravensmoor',
-    akzent: Color(0xFF7FA7D9),
-    akzentHell: Color(0xFFB6CFEE),
-    hintergrund: Color(0xFF141A2A),
+    akzent: Color(0xFFF3B66E),
+    akzentHell: Color(0xFFFFDBA6),
+    hintergrund: Color(0xFF3A0E1C),
+    nacht: Color(0xFF17060D),
+    signal: Color(0xFFC01A3C),
     sigel: 'RM',
   );
 
-  /// Nachtexpress: Messing und Stahl.
+  /// Nachtexpress: Nachtblau, Lampenlicht, Signalrot.
   static const nachtexpress = AkteStil(
     id: 'nachtexpress',
-    akzent: Color(0xFFC9A66B),
-    akzentHell: Color(0xFFE5CE9F),
-    hintergrund: Color(0xFF181B21),
-    akzent2: Color(0xFF9FB1C2),
+    akzent: Color(0xFFFFC765),
+    akzentHell: Color(0xFFFFE0A3),
+    hintergrund: Color(0xFF0F1E46),
+    nacht: Color(0xFF080E1F),
+    signal: Color(0xFFDD3A2B),
+    akzent2: Color(0xFF9DB9F2),
     sigel: 'NE',
   );
 
   /// Blue Palm: Neon in Türkis und Rosa.
   static const blauePalme = AkteStil(
     id: 'blue_palm',
-    akzent: Color(0xFF3FD1C9),
-    akzentHell: Color(0xFF8FE6E1),
-    hintergrund: Color(0xFF0F1E26),
-    akzent2: Color(0xFFFF5FA2),
+    akzent: Color(0xFF4FE3DB),
+    akzentHell: Color(0xFFA8F5F0),
+    hintergrund: Color(0xFF3F1157),
+    nacht: Color(0xFF150624),
+    signal: Color(0xFFE3247F),
+    akzent2: Color(0xFFFF7CBB),
     sigel: 'BP',
   );
 
-  /// Sendeschluss: Blaugrau der Bildröhre und das Rotlicht im Studio.
+  /// Sendeschluss: Blaugrau der Bildröhre, Gelb der Scheinwerfer.
   static const sendeschluss = AkteStil(
     id: 'sendeschluss',
-    akzent: Color(0xFF8FB3C7),
-    akzentHell: Color(0xFFC3DAE6),
-    hintergrund: Color(0xFF10161F),
-    akzent2: Color(0xFFC8483C),
+    akzent: Color(0xFFA5D3E9),
+    akzentHell: Color(0xFFD6EDF8),
+    hintergrund: Color(0xFF21333F),
+    nacht: Color(0xFF0A1117),
+    signal: Color(0xFFF3BE1A),
+    signalAuf: _dunkleSchrift,
+    akzent2: Color(0xFFFF7A66),
     sigel: 'SE',
   );
 
   /// Abendfrieden: Heckengrün und das Orange der Lampions.
   static const abendfrieden = AkteStil(
     id: 'abendfrieden',
-    akzent: Color(0xFFA3C56C),
-    akzentHell: Color(0xFFD0E5A8),
-    hintergrund: Color(0xFF131C15),
-    akzent2: Color(0xFFF2A14A),
+    akzent: Color(0xFFBCDD79),
+    akzentHell: Color(0xFFDFF2B5),
+    hintergrund: Color(0xFF123A22),
+    nacht: Color(0xFF07150C),
+    signal: Color(0xFFF59B23),
+    signalAuf: _dunkleSchrift,
+    akzent2: Color(0xFFFFB45E),
     sigel: 'AF',
   );
 
-  /// Das rote Siegel: Siegelwachs und Wüstensand.
+  /// Das rote Siegel: Wüstensand, Siegelwachs, Fayence.
   static const siegel = AkteStil(
     id: 'siegel',
-    akzent: Color(0xFFE0705A),
-    akzentHell: Color(0xFFF2AC98),
-    hintergrund: Color(0xFF1F1512),
-    akzent2: Color(0xFFE3BE7E),
+    akzent: Color(0xFFF2C47E),
+    akzentHell: Color(0xFFFFE2B0),
+    hintergrund: Color(0xFF4A2B12),
+    nacht: Color(0xFF1A0F06),
+    signal: Color(0xFF127E77),
+    akzent2: Color(0xFFFF8B73),
     sigel: 'RS',
   );
 
-  /// Stil einer Akte nach Kennung; unbekannte Akten bekommen Kerzenmessing.
+  /// Stil einer Akte nach Kennung; unbekannte Akten bekommen den leeren Saal.
   static AkteStil fuer(String akteId) => switch (akteId) {
         'schlosskeller' => schlosskeller,
         'gewoelbe' => gewoelbe,
@@ -236,14 +280,21 @@ class AkteStil {
         _ => kerzenmessing,
       };
 
-  /// [basis] mit dem Akzent und dem Hintergrundton dieser Akte.
+  /// [basis] in den Farben dieser Akte.
   MFarben farben(MFarben basis) => basis.copyWith(
+        grund: nacht,
+        grund2: Color.lerp(nacht, hintergrund, 0.45),
+        flaeche: Color.lerp(nacht, hintergrund, 0.8),
+        flaecheHoch: Color.lerp(hintergrund, Colors.white, 0.12),
         akzent: akzent,
         akzentHell: akzentHell,
         akzentSchwach: akzentSchwach,
         akzent2: akzent2 ?? akzentHell,
         nachtOben: hintergrund,
         schein: akzent2 ?? akzent,
+        signal: signal,
+        signalAuf: signalAuf,
+        akte: id,
       );
 
   /// [thema] mit dem Akzent dieser Akte (Material-Farben und Tokens).
@@ -251,6 +302,8 @@ class AkteStil {
     final f = farben(thema.extension<MFarben>() ?? MFarben.mordakte);
     return thema.copyWith(
       colorScheme: thema.colorScheme.copyWith(primary: akzent),
+      scaffoldBackgroundColor: nacht,
+      canvasColor: nacht,
       extensions: <ThemeExtension<dynamic>>[
         f,
         MSchrift.fuer(f),
@@ -260,8 +313,8 @@ class AkteStil {
       filledButtonTheme: FilledButtonThemeData(
         style: (thema.filledButtonTheme.style ?? const ButtonStyle()).merge(
           FilledButton.styleFrom(
-            backgroundColor: f.akzent,
-            foregroundColor: f.akzentAuf,
+            backgroundColor: f.signal,
+            foregroundColor: f.signalAuf,
             disabledBackgroundColor: f.flaecheHoch,
             disabledForegroundColor: f.papierLeise,
           ),

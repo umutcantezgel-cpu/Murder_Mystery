@@ -75,7 +75,7 @@ void main() {
     }
   });
 
-  testWidgets('am PC steht das Bild über dem Text und wechselt mit; auf dem Handy bleibt der Text allein', (t) async {
+  testWidgets('das Bild füllt die Seite und wechselt mit dem Text, am PC wie auf dem Handy', (t) async {
     final d = akten.firstWhere((d) => d.einstimmung != null);
     Future<PartySitzung> zeige(Size g) async {
       t.view.physicalSize = g;
@@ -99,12 +99,12 @@ void main() {
     while (s.einstimmung!.figur == null) {
       s.einstimmungWeiter();
     }
-    s.einstimmungWeiter();
+    // Danach stehen die Leute selbst groß im Bild, einer nach dem anderen.
     await t.pump();
-    expect(find.byKey(const ValueKey('schon-vorgestellt')), findsOneWidget);
+    expect(find.byKey(ValueKey('vorstellung-${s.einstimmung!.figur}')), findsOneWidget);
     expect(t.takeException(), isNull);
     await zeige(const Size(390, 844));
-    expect(find.byType(DiashowAnsicht), findsNothing);
+    expect(find.byType(DiashowAnsicht), findsOneWidget, reason: 'Auch auf dem Handy füllt das Bild die Seite');
     await t.pumpWidget(const SizedBox.shrink());
   });
 }

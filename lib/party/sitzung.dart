@@ -6,6 +6,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
 import '../game/detektiv_look.dart';
+import '../handgriffe/bild/stift.dart' show farbeAus;
+import '../handgriffe/handgriff.dart' show SzenenFelder;
 import 'daten.dart';
 import 'einfluss_sicht.dart';
 import 'erzaehler_begleitung.dart';
@@ -1144,18 +1146,19 @@ class PartySitzung extends ChangeNotifier {
   /// Bild des wichtigsten Fundes der Stelle, an der man gerade war (Wort der
   /// Handgriffe), für das Ergebnisblatt: das gesuchte Beweisstück selbst,
   /// sonst der erste Fund der letzten Szene.
-  String get handfund {
+  ({String was, Color? farbe}) get handfund {
     final z = zug, stelle = z?.option ?? z?.abstecher;
     final szenen = stelle == null ? null : daten.handarbeit?.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
-    String? bild;
+    ({String was, Color? farbe}) bild(Map<String, Object?> f) => (was: f.text('was'), farbe: farbeAus(f.text('farbe')));
+    ({String was, Color? farbe})? erster;
     for (final s in szenen ?? const <Map<String, Object?>>[]) {
-      final funde = [for (final f in s['funde'] as List? ?? const []) f as Map];
+      final funde = s.liste('funde');
       for (final f in funde) {
-        if (f['fakt'] case final String id when id.startsWith('f_fundort')) return f['was'] as String;
+        if (f.text('fakt').startsWith('f_fundort')) return bild(f);
       }
-      if (funde.isNotEmpty) bild = funde.first['was'] as String;
+      if (funde.isNotEmpty) erster = bild(funde.first);
     }
-    return bild ?? 'schluessel';
+    return erster ?? (was: 'schluessel', farbe: null);
   }
 
   /// Sucht der Tisch an dieser Stelle gründlich (mehr Nachtminuten eingesetzt)?

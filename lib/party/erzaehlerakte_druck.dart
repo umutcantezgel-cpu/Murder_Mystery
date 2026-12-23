@@ -30,7 +30,7 @@ Future<FestStil> festStilAusBuendel([AssetBundle? bundle]) async {
   }
 
   return FestStil(
-    titel: await schrift('PlayfairDisplay-Variabel.ttf'),
+    titel: await schrift('Plakat-Druck.ttf'),
     text: await schrift('Lora-Variabel.ttf'),
     kursiv: await schrift('Lora-Kursiv-Variabel.ttf'),
     hand: await schrift('Caveat-Variabel.ttf'),

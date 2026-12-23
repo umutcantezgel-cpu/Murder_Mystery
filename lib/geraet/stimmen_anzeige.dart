@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../l10n/lookup.dart';
+import '../detektei/schreibtisch.dart' show TintenBalken;
 import '../stil/stil.dart';
+import '../ui/widgets/einstellungen.dart' show EinstellungsKopf;
 import 'stimmlager.dart';
 
 /// Eine Zeile über einem Kapitel, solange seine Stimmen noch nicht alle auf dem
@@ -63,41 +65,31 @@ class StimmenKarte extends StatelessWidget {
           final s = MSchrift.von(context);
           final hindernis = _hindernis(l, stand);
           return Padding(
-            padding: const EdgeInsets.only(bottom: MMass.s16),
-            child: MTafel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l.stimmen_titel, style: s.ueberschrift),
-                  const SizedBox(height: MMass.s8),
-                  Text(l.stimmen_hinweis, style: s.text),
-                  const SizedBox(height: MMass.s12),
-                  Row(
-                    children: [
-                      Expanded(child: ExcludeSemantics(child: Text(l.stimmen_von_selbst, style: s.text))),
-                      const SizedBox(width: MMass.s8),
-                      MSchalter(wert: lager.erlaubt, onChanged: (w) => unawaited(lager.erlauben(w)), semantik: l.stimmen_von_selbst),
-                    ],
-                  ),
-                  const SizedBox(height: MMass.s12),
-                  Text(l.stimmen_stand(_mb(stand.da), _mb(stand.gesamt)), style: s.leise),
-                  _Balken(stand),
-                  if (hindernis != null) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(hindernis, style: s.leise)),
-                  const SizedBox(height: MMass.s12),
-                  Wrap(
-                    spacing: MMass.s12,
-                    runSpacing: MMass.s8,
-                    children: [
-                      if (stand.laeuft)
-                        MKnopf(text: l.stimmen_anhalten, art: MKnopfArt.zweit, icon: Icons.pause_rounded, onPressed: lager.anhalten)
-                      else if (stand.da < stand.gesamt)
-                        MKnopf(text: l.stimmen_alle_laden, art: MKnopfArt.zweit, icon: Icons.download_rounded, onPressed: lager.allesLaden),
-                      if (stand.da > 0)
-                        MKnopf(text: l.stimmen_loeschen, art: MKnopfArt.leise, icon: Icons.delete_outline_rounded, onPressed: () => unawaited(lager.leeren())),
-                    ],
-                  ),
-                ],
-              ),
+            padding: const EdgeInsets.only(bottom: MMass.s24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                EinstellungsKopf(l.stimmen_titel),
+                Text(l.stimmen_hinweis, style: s.text),
+                MSchalterZeile(text: l.stimmen_von_selbst, wert: lager.erlaubt, onChanged: (w) => unawaited(lager.erlauben(w)), semantik: l.stimmen_von_selbst),
+                const SizedBox(height: MMass.s4),
+                Text(l.stimmen_stand(_mb(stand.da), _mb(stand.gesamt)), style: s.leise),
+                _Balken(stand),
+                if (hindernis != null) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(hindernis, style: s.leise)),
+                const SizedBox(height: MMass.s12),
+                Wrap(
+                  spacing: MMass.s12,
+                  runSpacing: MMass.s8,
+                  children: [
+                    if (stand.laeuft)
+                      MKnopf(text: l.stimmen_anhalten, art: MKnopfArt.zweit, icon: Icons.pause_rounded, onPressed: lager.anhalten)
+                    else if (stand.da < stand.gesamt)
+                      MKnopf(text: l.stimmen_alle_laden, art: MKnopfArt.zweit, icon: Icons.download_rounded, onPressed: lager.allesLaden),
+                    if (stand.da > 0)
+                      MKnopf(text: l.stimmen_loeschen, art: MKnopfArt.leise, icon: Icons.delete_outline_rounded, onPressed: () => unawaited(lager.leeren())),
+                  ],
+                ),
+              ],
             ),
           );
         },
@@ -118,18 +110,8 @@ class _Balken extends StatelessWidget {
   final StimmStand stand;
 
   @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: MMass.s4),
-      child: ExcludeSemantics(
-        child: LinearProgressIndicator(
-          value: stand.da / stand.gesamt,
-          minHeight: 4,
-          color: f.akzent,
-          backgroundColor: f.papierLeise.withValues(alpha: 0.25),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: MMass.s4),
+        child: ExcludeSemantics(child: TintenBalken(wert: stand.da / stand.gesamt, hoehe: 10)),
+      );
 }

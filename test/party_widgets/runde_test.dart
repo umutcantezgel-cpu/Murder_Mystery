@@ -8,8 +8,7 @@ import 'package:mordakte/party/party_stil.dart';
 import 'package:mordakte/party/runden_uhr.dart' show SitzungsUhr;
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/skript.dart';
-import 'package:mordakte/stil/mappe/zeichen.dart' show MStempel;
-import 'package:mordakte/stil/widgets/m_knopf.dart' show MKnopf;
+import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte_core/runden.dart' show FesterWuerfel, UhrAktion, botAntwort;
 
 import 'hilfe.dart';
@@ -22,6 +21,7 @@ Future<PartySitzung> _uhrBild(WidgetTester t) async {
   s.rundendauer = const Duration(seconds: 5);
   testAbendzeit(t, s);
   await t.pumpWidget(rahmen(ListenableBuilder(listenable: s, builder: (_, _) => RundeBildschirm(sitzung: s))));
+  await erzaehlerVorbei(t);
   return s;
 }
 
@@ -37,6 +37,7 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.gespraeche, runde: 1);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     expect(find.text(s.rundenName), findsOneWidget);
     expect(find.textContaining('00:30'), findsOneWidget);
   });
@@ -47,9 +48,7 @@ void main() {
     // 12 Rollen: Zeynep ist besetzt, Aylin, Wojtek und Sibel spielt niemand.
     expect(s.erzaehler, ['runde.3.start', 'npc.aylin.3', 'npc.kaan.3', 'npc.selin.3']);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
-    for (final k in s.erzaehler) {
-      expect(find.text(s.text(k)), findsOneWidget, reason: k);
-    }
+    await erzaehlerSpricht(t, s.erzaehler.map(s.text));
     expect(find.text(s.text('npc.zeynep.3')), findsNothing);
   });
 
@@ -57,6 +56,7 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.gespraeche, runde: 2);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     expect(find.text(s.rundenName), findsOneWidget);
     expect(find.textContaining('01:15'), findsOneWidget);
   });
@@ -172,6 +172,7 @@ void main() {
     );
     spieleBis(s, PartyPhase.gespraeche);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     final tisch = s.tisch(s.runde);
     expect(tisch, hasLength(7), reason: 'Ein Tischgespräch je Rolle');
     for (final z in tisch) {
@@ -188,6 +189,7 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.gespraeche, runde: 2);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     final gespraeche = s.gespraeche(2);
     expect(gespraeche, isNotEmpty);
     for (final z in gespraeche) {
@@ -200,6 +202,7 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.gespraeche, runde: 2);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     for (final z in s.gespraeche(2)) {
       expect(z.gespraech.text, isEmpty, reason: 'Modell befragung: Stichpunkte statt Eröffnungssatz');
       for (final p in z.gespraech.stichpunkte) {
@@ -226,6 +229,7 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.gespraeche);
     await t.pumpWidget(rahmen(ListenableBuilder(listenable: s, builder: (_, _) => RundeBildschirm(sitzung: s))));
+    await erzaehlerVorbei(t);
     expect(s.kannWeiter, isFalse);
     await t.tap(find.text(s.ui('ui.runde.weiter')));
     await t.pump();
@@ -256,7 +260,7 @@ void main() {
     await t.pump();
     expect(s.verdeckt, isNull);
     expect(s.befragungVon(k.rolle)!.erledigt, isTrue, reason: 'Mit dem Zudecken ist die Frage beantwortet');
-    expect(find.byWidgetPredicate((w) => w is MStempel && w.text == s.ui('ui.befragung.erledigt')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.text(s.ui('ui.befragung.erledigt'))), findsOneWidget);
     PartySkript.befragungenErledigen(s);
     await t.pump();
     expect(s.kannWeiter, isTrue);
@@ -299,12 +303,13 @@ void main() {
     final s = neueSitzung(rollen: 7, pfad: 'fatma');
     spieleBis(s, PartyPhase.gespraeche, runde: 2);
     await t.pumpWidget(rahmen(ListenableBuilder(listenable: s, builder: (_, _) => RundeBildschirm(sitzung: s))));
+    await erzaehlerVorbei(t);
     const rolle = 'emine';
     final name = s.spielerName(rolle);
     final eigen = partyDaten.texte.sammlung.gespraeche.firstWhere((g) => g.rolle == rolle && g.runde == 2);
     final vorher = partyDaten.texte.sammlung.gespraeche.firstWhere((g) => g.rolle == rolle && g.runde == 1);
     expect(find.text(eigen.stichpunkte.first), findsNothing);
-    final person = find.text(name).last;
+    final person = find.byKey(const ValueKey('spickzettel-$rolle'));
     await t.ensureVisible(person);
     await t.tap(person);
     await t.pump();
@@ -336,6 +341,7 @@ void main() {
     final s = neueSitzung(rollen: 12);
     spieleBis(s, PartyPhase.gespraeche);
     await t.pumpWidget(rahmen(ListenableBuilder(listenable: s, builder: (_, _) => RundeBildschirm(sitzung: s))));
+    await erzaehlerVorbei(t);
     final frei = [for (final k in s.befragungen) if (!k.pflicht) k];
     final wahlen = s.befragungenFrei;
     expect(wahlen, inInclusiveRange(1, 2));
@@ -379,13 +385,14 @@ void main() {
     final s = neueSitzung()..einrichten(rollen: 7, detektiv: 'w', druck: true);
     spieleBis(s, PartyPhase.gespraeche);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     expect(s.befragungAufPapier, isTrue);
     expect(s.kannWeiter, isTrue);
     expect(find.text(s.ui('ui.befragung.hinweis_druck')), findsOneWidget);
     final k = s.befragungen.firstWhere((k) => k.pflicht);
     expect(find.byKey(ValueKey(k.id)), findsOneWidget);
     expect(find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.text(k.fragen.first)), findsOneWidget);
-    expect(find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.byType(MKnopf)), findsNothing, reason: 'Keine Frage zum Antippen');
+    expect(find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.byType(Antwortbalken)), findsNothing, reason: 'Keine Frage zum Antippen');
     expect(() => s.befragen(k.id, 0), throwsStateError);
     await t.tap(find.text(s.ui('ui.runde.weiter')));
     expect(s.phase, PartyPhase.entscheidungen);
@@ -397,6 +404,7 @@ void main() {
       ..einrichten(rollen: 7, detektiv: 'w', code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche, runde: 2);
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     expect(s.befragungsmodell, isFalse);
     final gespraeche = s.gespraeche(2);
     expect(gespraeche, hasLength(21));
@@ -404,7 +412,9 @@ void main() {
       expect(z.gespraech.text, isNotEmpty);
       expect(find.textContaining(z.gespraech.text), findsNothing, reason: z.gespraech.id);
       final paarung = s.ui('ui.runde.paarung', {'sprecher': s.spielerName(z.gespraech.rolle), 'partner': s.personAmTisch(z.partner)});
-      expect(find.descendant(of: find.byKey(ValueKey(z.gespraech.id)), matching: find.text(paarung)), findsOneWidget, reason: z.gespraech.id);
+      final zeile = t.widget<Semantics>(find.byKey(ValueKey(z.gespraech.id)));
+      expect(zeile.properties.label, startsWith(paarung), reason: z.gespraech.id);
+      expect(find.descendant(of: find.byKey(ValueKey(z.gespraech.id)), matching: find.text(s.personAmTisch(z.partner))), findsOneWidget, reason: z.gespraech.id);
     }
     await t.tap(find.text(s.ui('ui.runde.weiter')));
     expect(s.phase, PartyPhase.entscheidungen);
@@ -419,6 +429,7 @@ void main() {
     spieleBis(s, PartyPhase.gespraeche);
     expect(s.besetzt, hasLength(20));
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     expect(t.takeException(), isNull);
   });
 
@@ -431,6 +442,7 @@ void main() {
     spieleBis(s, PartyPhase.gespraeche);
     expect(s.besetzt, hasLength(20));
     await t.pumpWidget(rahmen(RundeBildschirm(sitzung: s)));
+    await erzaehlerVorbei(t);
     expect(t.takeException(), isNull);
   });
 }

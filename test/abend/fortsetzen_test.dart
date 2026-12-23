@@ -11,6 +11,7 @@ import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/abend_seite.dart';
 import 'package:mordakte/abend/belohnung_seite.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
+import 'package:mordakte/abend/pause.dart' show PauseBild;
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
@@ -61,6 +62,8 @@ Future<void> _warten(WidgetTester tester, {Finder? bis}) async {
 }
 
 Future<void> _tippen(WidgetTester tester, String text, {Finder? bis}) async {
+  await tester.ensureVisible(find.text(text).first);
+  await tester.pump();
   await tester.tap(find.text(text).first);
   await _warten(tester, bis: bis);
 }
@@ -240,7 +243,7 @@ void main() {
     final state = await _oeffnen(tester, Routes.abendNeu);
     await _soloAbend(tester);
     await tester.tap(find.byKey(const ValueKey('abend-pause')));
-    await _warten(tester, bis: find.byType(MKarteikartenDialog));
+    await _warten(tester, bis: find.byType(PauseBild));
     await tester.tap(find.text('Später weiterspielen'));
     await _warten(tester, bis: find.byType(DetekteiSeite));
     expect(await _ablage(tester), isNotNull);
@@ -256,7 +259,7 @@ void main() {
     await _soloAbend(tester);
     expect(await _ablage(tester), isNotNull);
     await tester.tap(find.byKey(const ValueKey('abend-pause')));
-    await _warten(tester, bis: find.byType(MKarteikartenDialog));
+    await _warten(tester, bis: find.byType(PauseBild));
     await tester.tap(find.text('Abend abbrechen'));
     await _warten(tester, bis: find.text('Abend abbrechen?'));
     await tester.tap(find.text('Abend abbrechen').last);

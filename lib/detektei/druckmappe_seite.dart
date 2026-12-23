@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:mordakte_core/party_druck.dart';
 import 'package:provider/provider.dart';
 
-import '../abend/einrichtung/abschnitte.dart' show EinrichtungsTafel;
 import '../app/router.dart';
+import '../karten/katalog_laden.dart' show KartenFigur, ladeKartenFiguren;
 import '../klang/klangpult.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -13,10 +14,11 @@ import '../party/kammer_laden.dart';
 import '../party/kammer_tafel.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
-import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'druckspiel_mappe.dart';
-import 'schreibtisch.dart' show GanzeWorte;
+import '../ui/widgets/einstellungen.dart' show EinstellungsKopf;
+import 'dienstausweis.dart' show detektivAussehen;
+import 'druck_teile.dart';
 
 /// Druckmappe einer Akte (Route `/akte/:id/druck`): das Kammerspiel zum
 /// Ausdrucken (B1, B3). Es ersetzt hier das alte Druckspiel; der Fall ist fest
@@ -35,8 +37,8 @@ import 'schreibtisch.dart' show GanzeWorte;
 /// (Steckbrief-Seite, M5) gibt die Personenzahl vor ([kammerPersonenVorgabe])
 /// und die Namen auf den Knöpfen „Senden an …“.
 ///
-/// Oben liegt die Mappe der Druckfassung (Reiter mit der Aktennummer, Titel der
-/// Akte, Anleitung), darunter die Einstellungen auf dem Schreibtisch.
+/// Mit dem Regler setzen sich die Leute der Akte an den Tisch ([TischRegler]),
+/// darunter liegen die Blätter, die gleich aus dem Drucker kommen.
 class DruckmappeSeite extends StatefulWidget {
   const DruckmappeSeite({super.key, required this.akteId, this.zurueck});
 
@@ -61,6 +63,9 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
   /// Spielernamen der Gästeliste je Kanon-Figur, für „Senden an …“.
   Map<String, String> _spieler = const {};
 
+  /// Die Gesichter der Rollen, je Kanon-Figur.
+  Map<String, KartenFigur> _figuren = const {};
+
   /// Der Kontext der aktuellen Einstellungen; ändern sie sich, entsteht er neu.
   KammerKontext? _kontext;
 
@@ -80,10 +85,12 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
     if (_fehler) setState(() => _fehler = false);
     try {
       final g = await kammerGrundlageLaden(rootBundle);
+      final figuren = await ladeKartenFiguren(widget.akteId);
       if (!mounted) return;
       final gaeste = context.read<MetaStore>().gaesteliste(widget.akteId);
       setState(() {
         _grundlage = g;
+        _figuren = figuren;
         _personen = kammerPersonenVorgabe(g.inhalt.fall, gaeste.personen);
         _spieler = gaeste.namenJeFigur;
       });
@@ -128,150 +135,87 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
     final k = _kontextJetzt();
     return AkteThema(
       akte: widget.akteId,
-      child: Builder(
-        builder: (context) => Scaffold(
-          backgroundColor: MFarben.von(context).grund,
-          body: MRahmen(
-            aktionen: [
-              MKnopf(
-                text: l.common_back,
-                art: MKnopfArt.zweit,
-                icon: Icons.arrow_back_rounded,
-                onPressed: () => context.go(widget.zurueck ?? Routes.akteVon(widget.akteId)),
-              ),
-              if (!_bereit && k != null)
-                MKnopf(
-                  text: l.detektei_druck_vorbereiten,
-                  icon: Icons.print_rounded,
-                  // Schritt 2 der Anleitung nennt ihn: auch am kleinen Handy mit großer Schrift ganz.
-                  ganzeWorte: true,
-                  onPressed: _vorbereiten,
-                ),
-            ],
-            // Am PC liegt die Mappe links, die Blätter daneben.
-            linkeSpalte: Padding(
-              padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s32),
-              child: FutureBuilder<List<AkteInfo>>(
-                future: _akten,
-                builder: (context, snap) => _Deckel(akteId: widget.akteId, akten: snap.data ?? const []),
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (!_mitKammerspiel)
-                  DruckspielMappe(akteId: widget.akteId)
-                else if (_fehler)
-                  MBlatt(
-                    art: PapierArt.notiz,
-                    neigung: -0.006,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(l.abend_fehler, style: MPapierSchrift.text),
-                        const SizedBox(height: MMass.s12),
-                        Align(alignment: Alignment.centerLeft, child: MKnopf(text: l.abend_nochmal, art: MKnopfArt.zweit, onPressed: _laden)),
-                      ],
+      child: MKulisse(
+        bild: 3,
+        offen: 0.36,
+        child: FutureBuilder<List<AkteInfo>>(
+          future: _akten,
+          builder: (context, snap) {
+            final akten = snap.data ?? const <AkteInfo>[];
+            final index = akten.indexWhere((a) => a.id == widget.akteId);
+            return Scaffold(
+              backgroundColor: MFarben.von(context).grund,
+              body: MRahmen(
+                marke: index < 0 ? null : '${l.start_akte_nummer(akteNummer(index))}  ·  ${akten[index].titel}',
+                titel: l.detektei_druck_titel,
+                aktionen: [
+                  MKnopf(
+                    text: l.common_back,
+                    art: MKnopfArt.zweit,
+                    icon: Icons.arrow_back_rounded,
+                    onPressed: () => context.go(widget.zurueck ?? Routes.akteVon(widget.akteId)),
+                  ),
+                  if (!_bereit && k != null)
+                    MKnopf(
+                      text: l.detektei_druck_vorbereiten,
+                      icon: Icons.print_rounded,
+                      // Schritt 2 der Anleitung nennt ihn: auch am kleinen Handy mit großer Schrift ganz.
+                      ganzeWorte: true,
+                      onPressed: _vorbereiten,
                     ),
-                  )
-                else if (k == null)
-                  Text(l.abend_laedt, style: MSchrift.von(context).leise)
-                else if (_bereit)
-                  KammerTafel(key: _tafel, kontext: k)
-                else ...[
-                  _PersonenTafel(kontext: k, onPersonen: _setzePersonen),
-                  _DetektivTafel(detektiv: _detektiv, onWahl: (w) => setState(() => _detektiv = w)),
-                  if (MRahmen.doppelseite(context)) _Inhalt(kontext: k),
                 ],
-                if (_mitKammerspiel && _grundlage != null) ...[
-                  const SizedBox(height: MMass.s16),
-                  KlangpultBlatt(akte: widget.akteId, heft: _grundlage!.inhalt.erzaehlerheft, detektiv: _detektiv),
-                ],
-              ],
-            ),
-          ),
+                linkeSpalte: DruckSchritte(_mitKammerspiel ? l.detektei_druck_hinweis : l.druckspiel_hinweis),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!_mitKammerspiel)
+                      DruckspielMappe(akteId: widget.akteId)
+                    else if (_fehler)
+                      DruckFehler(nochmal: _laden)
+                    else if (k == null)
+                      Text(l.abend_laedt, style: MSchrift.von(context).leise)
+                    else if (_bereit)
+                      KammerTafel(key: _tafel, kontext: k, figuren: _figuren)
+                    else ...[
+                      TischRegler(
+                        anzahl: k.personen,
+                        wert: k.personen,
+                        min: k.fall.personenMin,
+                        max: k.fall.personenMax,
+                        zeile: l.detektei_druck_personen_rollen('${k.besetzung.rollen}'),
+                        leute: [
+                          (id: 'detektiv', look: detektivAussehen(context.watch<MetaStore>()), farbe: null),
+                          (id: 'erzaehler', look: null, farbe: null),
+                          for (final p in k.besetzung.besetzt) (id: p.id, look: _figuren[p.kanonFigur]?.look ?? const LookDef(), farbe: _figuren[p.kanonFigur]?.farbe),
+                        ],
+                        onWahl: _setzePersonen,
+                      ),
+                      EinstellungsKopf(l.detektei_druck_detektiv),
+                      MAnkreuzWahl<String>(
+                        optionen: [('m', l.detektei_druck_detektiv_m), ('w', l.detektei_druck_detektiv_w)],
+                        gewaehlt: _detektiv,
+                        onWahl: (w) => setState(() => _detektiv = w),
+                      ),
+                      const SizedBox(height: MMass.s24),
+                      _Inhalt(kontext: k),
+                    ],
+                    if (_mitKammerspiel && _grundlage != null) ...[
+                      const SizedBox(height: MMass.s32),
+                      KlangpultBlatt(akte: widget.akteId, heft: _grundlage!.inhalt.erzaehlerheft, detektiv: _detektiv),
+                    ],
+                    const SizedBox(height: MMass.s16),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-/// Personen am Tisch (6 bis 20) per Regler, darunter, was die Zahl bedeutet
-/// („8 Rollen, Detektiv und Erzähler“, aus der Besetzung). Im Stil der
-/// Einrichtung eines Abends; deren Personen-Abschnitt zählt Rollen der App mit
-/// Namensfeldern und passt nicht zum Kammerspiel.
-class _PersonenTafel extends StatelessWidget {
-  const _PersonenTafel({required this.kontext, required this.onPersonen});
-
-  final KammerKontext kontext;
-  final ValueChanged<int> onPersonen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final f = kontext.fall;
-    final n = kontext.personen;
-    return EinrichtungsTafel(
-      ueberschrift: l.detektei_druck_personen,
-      kinder: [
-        GanzeWorte(l.detektei_druck_personen_anzahl('$n'), style: MPapierSchrift.ueberschrift, textAlign: TextAlign.center),
-        const SizedBox(height: MMass.s4),
-        Row(
-          children: [
-            _Stellknopf(
-              tooltip: l.detektei_druck_personen_weniger,
-              icon: Icons.remove_circle_outline,
-              onPressed: n > f.personenMin ? () => onPersonen(n - 1) : null,
-            ),
-            Expanded(
-              child: MPapierRegler(
-                child: Slider(
-                  value: n.toDouble(),
-                  min: f.personenMin.toDouble(),
-                  max: f.personenMax.toDouble(),
-                  divisions: f.personenMax - f.personenMin,
-                  onChanged: (v) => onPersonen(v.round()),
-                ),
-              ),
-            ),
-            _Stellknopf(
-              tooltip: l.detektei_druck_personen_mehr,
-              icon: Icons.add_circle_outline,
-              onPressed: n < f.personenMax ? () => onPersonen(n + 1) : null,
-            ),
-          ],
-        ),
-        const SizedBox(height: MMass.s8),
-        GanzeWorte(l.detektei_druck_personen_rollen('${kontext.besetzung.rollen}'), style: MPapierSchrift.leise, textAlign: TextAlign.center),
-      ],
-    );
-  }
-}
-
-/// Detektiv oder Detektivin: Ankreuzfelder wie in der Einrichtung eines Abends.
-class _DetektivTafel extends StatelessWidget {
-  const _DetektivTafel({required this.detektiv, required this.onWahl});
-
-  final String detektiv;
-  final ValueChanged<String> onWahl;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return EinrichtungsTafel(
-      ueberschrift: l.detektei_druck_detektiv,
-      kinder: [
-        MAnkreuzWahl<String>(
-          optionen: [('m', l.detektei_druck_detektiv_m), ('w', l.detektei_druck_detektiv_w)],
-          gewaehlt: detektiv,
-          onWahl: onWahl,
-        ),
-      ],
-    );
-  }
-}
-
-/// Am PC: was gleich aus dem Drucker kommt, als kleine Blätter. Die Stapel der Hefte wachsen
+/// Was gleich aus dem Drucker kommt, als kleine Blätter. Die Stapel der Hefte wachsen
 /// mit dem Regler für die Personen.
 class _Inhalt extends StatelessWidget {
   const _Inhalt({required this.kontext});
@@ -295,164 +239,103 @@ class _Inhalt extends StatelessWidget {
     final zusatz = kontext.besetzung.besetzt.where((p) => p.art == KammerArt.zusatz).length;
     final hefte = {'10': kontext.besetzung.rollen - zusatz, '12': zusatz};
     final teile = [for (final t in kammerDruckteile(kontext)) if (hefte[t.nr] != 0) t];
-    return Padding(
-      padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(header: true, child: Text(l.detektei_druck_inhalt.toUpperCase(), style: MSchrift.von(context).marke)),
-          const SizedBox(height: MMass.s16),
-          Wrap(
-            spacing: MMass.s24,
-            runSpacing: MMass.s24,
-            children: [
-              for (final (i, t) in teile.indexed)
-                _Heft(
-                  nr: i,
-                  zeichen: _zeichen[t.nr] ?? Icons.description_outlined,
-                  titel: kammerKlartext(t.titel),
-                  zusatz: hefte[t.nr] == null ? null : l.detektei_druck_hefte(hefte[t.nr]!),
-                  lagen: hefte[t.nr] ?? 1,
-                ),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        EinstellungsKopf(l.detektei_druck_inhalt),
+        const SizedBox(height: MMass.s8),
+        LayoutBuilder(
+          builder: (context, box) {
+            const abstand = MMass.s16;
+            final skala = MediaQuery.textScalerOf(context).scale(1);
+            final spalten = (box.maxWidth / (150 * skala)).floor().clamp(1, 6);
+            final breite = ((box.maxWidth - abstand * (spalten - 1)) / spalten).clamp(0.0, 190.0 * skala).floorToDouble();
+            return Wrap(
+              spacing: abstand,
+              runSpacing: MMass.s20,
+              children: [
+                for (final (i, t) in teile.indexed)
+                  _Heft(
+                    nr: i,
+                    breite: breite,
+                    zeichen: _zeichen[t.nr] ?? Icons.description_outlined,
+                    titel: kammerKlartext(t.titel),
+                    zusatz: hefte[t.nr] == null ? null : l.detektei_druck_hefte(hefte[t.nr]!),
+                    lagen: hefte[t.nr] ?? 1,
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }
 
-/// Ein kleines Blatt mit Zeichen und Titel; ab zwei Heften liegen weitere Lagen darunter.
+/// Ein Blatt, wie es gleich aus dem Drucker kommt: weißes Papier, schwarze Schrift. Ab zwei Heften
+/// liegen weitere Lagen darunter.
 class _Heft extends StatelessWidget {
-  const _Heft({required this.nr, required this.zeichen, required this.titel, required this.lagen, this.zusatz});
+  const _Heft({required this.nr, required this.breite, required this.zeichen, required this.titel, required this.lagen, this.zusatz});
 
   final int nr;
+  final double breite;
   final IconData zeichen;
   final String titel;
   final String? zusatz;
   final int lagen;
 
+  static const _papier = Color(0xFFEDE6D8), _tinte = Color(0xFF1B1512);
+
   @override
   Widget build(BuildContext context) {
     final neigung = (nr.isEven ? -1 : 1) * (0.008 + nr % 3 * 0.006);
+    Widget lage(double winkel, Color farbe, [Widget? inhalt]) => Transform.rotate(
+          angle: winkel,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: farbe, boxShadow: const [BoxShadow(color: Color(0x73000000), blurRadius: 6, offset: Offset(1, 3))]),
+            child: inhalt,
+          ),
+        );
     return SizedBox(
-      width: 156,
+      width: breite,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          for (var i = lagen - 1; i > 0; i--)
-            Positioned.fill(
-              child: Transform.translate(
-                offset: Offset(i * 2.4, i * 2.4),
-                child: Transform.rotate(
-                  angle: neigung + (i.isEven ? 0.012 : -0.008),
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(color: Color(0xFFE4D8BE), boxShadow: [BoxShadow(color: Color(0x59000000), blurRadius: 2, offset: Offset(1, 1))]),
-                  ),
+          for (var i = lagen.clamp(1, 7) - 1; i > 0; i--)
+            Positioned.fill(child: Transform.translate(offset: Offset(i * 2.2, i * 2.6), child: lage(neigung + (i.isEven ? 0.014 : -0.01), const Color(0xFFCFC6B4)))),
+          lage(
+            neigung,
+            _papier,
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: breite * 1.18, minWidth: breite),
+              child: Padding(
+                padding: const EdgeInsets.all(MMass.s12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(zeichen, size: 30, color: _tinte),
+                        const Spacer(),
+                        ColoredBox(color: MFarben.von(context).signal, child: const SizedBox(width: 26, height: 6)),
+                      ],
+                    ),
+                    const SizedBox(height: MMass.s12),
+                    MGanzeWorte(titel, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 21, height: 1.1, color: _tinte), minimum: 13),
+                    if (zusatz case final z?) Text(z, style: MPapierSchrift.leise.copyWith(color: const Color(0xFF5B4E45))),
+                    const SizedBox(height: MMass.s12),
+                    // Zeilen, die man aus der Ferne für Text hält.
+                    for (final w in const [1.0, 0.86, 0.94])
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: w, child: ColoredBox(color: _tinte.withValues(alpha: 0.16), child: const SizedBox(height: 3))),
+                      ),
+                  ],
                 ),
-              ),
-            ),
-          MBlatt(
-            samen: 80 + nr,
-            neigung: neigung,
-            padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 128),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(alignment: Alignment.centerLeft, child: Icon(zeichen, size: 34, color: MRoh.tinte)),
-                  const SizedBox(height: MMass.s8),
-                  Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-                  const SizedBox(height: MMass.s8),
-                  MGanzeWorte(titel, stil: MPapierSchrift.maschine),
-                  if (zusatz case final z?) Text(z, style: MPapierSchrift.leise),
-                ],
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Kleiner Stellknopf (eine Person weniger oder mehr) in Tinte.
-class _Stellknopf extends StatelessWidget {
-  const _Stellknopf({required this.tooltip, required this.icon, required this.onPressed});
-
-  final String tooltip;
-  final IconData icon;
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-        tooltip: tooltip,
-        onPressed: onPressed,
-        icon: Icon(icon),
-        iconSize: 28,
-        color: MRoh.tinte,
-        disabledColor: MRoh.tinte.withValues(alpha: 0.25),
-        highlightColor: MRoh.tinte.withValues(alpha: 0.08),
-      );
-}
-
-/// Die Mappe der Druckfassung: Reiter „Akte Nr. 0X“, Formularkopf mit dem Titel
-/// der Akte, „Druckmappe“ in Playfair und die Anleitung in Tinte.
-class _Deckel extends StatelessWidget {
-  const _Deckel({required this.akteId, required this.akten});
-
-  final String akteId;
-  final List<AkteInfo> akten;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final index = akten.indexWhere((a) => a.id == akteId);
-    final akte = index < 0 ? null : akten[index];
-    return LayoutBuilder(
-      builder: (context, aussen) => MAktenmappe(
-        reiter: index < 0 ? l.detektei_akte_druckmappe : l.case_file_no(akteNummer(index)),
-        farbe: AkteStil.fuer(akteId).akzent,
-        siegel: akte == null ? null : akteSigel(akte),
-        // Höchstens zwei Blätter: weitere schöben sich auf breiten Mappen über den Reiter.
-        blaetter: mappenBlaetter(aussen.maxWidth),
-        neigung: -0.003,
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 26),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            // Der Drucker steht neben dem Text, solange daneben noch Platz für ganze Wörter bleibt.
-            final skala = MediaQuery.textScalerOf(context).scale(1);
-            final drucker = box.maxWidth - 42 >= 200 * skala;
-            final text = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (akte != null) ...[
-                  // Formularkopf wie MBlattKopf, aber ohne Wortbruch bei großer Schrift.
-                  GanzeWorte(akte.titel, style: MPapierSchrift.zwischentitel.copyWith(color: MFarben.von(context).akzent)),
-                  const SizedBox(height: MMass.s4),
-                  Container(height: 1, color: MFarben.von(context).linieStark),
-                  const SizedBox(height: 10),
-                ],
-                Semantics(header: true, child: GanzeWorte(l.detektei_druck_titel, style: MPapierSchrift.titel)),
-                const SizedBox(height: MMass.s12),
-                GanzeWorte(hatKammerspiel(akteId) ? l.detektei_druck_hinweis : l.druckspiel_hinweis, style: MPapierSchrift.text),
-              ],
-            );
-            if (!drucker) return text;
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: text),
-                const SizedBox(width: MMass.s12),
-                const Padding(
-                  padding: EdgeInsets.only(top: 4),
-                  child: Icon(Icons.print_rounded, size: 30, color: MRoh.tinteLeise),
-                ),
-              ],
-            );
-          },
-        ),
       ),
     );
   }

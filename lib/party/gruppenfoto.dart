@@ -18,7 +18,7 @@ import 'sitzung.dart';
 /// in Reihen in einem Raum ihres Falls, der Detektiv mit der Lupe in der Mitte.
 /// Nur Darstellung nach dem Ende, ohne Eingabe und ohne Ermittlung.
 class GruppenfotoSzene extends WeltSzene implements GefuehrteSzene, SzenenFoto {
-  GruppenfotoSzene(PartyDaten daten, this.rollen, {required this.jubel}) : super(daten, const _Ende()) {
+  GruppenfotoSzene(PartyDaten daten, this.rollen, {required this.jubel, this.unterTitel = false}) : super(daten, const _Ende()) {
     aufstellung = Fotoaufstellung.finde(raster, daten.szenario.map.rooms, rollen.length);
     final d = aufstellung.detektiv;
     stelleDetektiv(d.dx, d.dy);
@@ -32,11 +32,14 @@ class GruppenfotoSzene extends WeltSzene implements GefuehrteSzene, SzenenFoto {
   @override
   final bool jubel;
 
+  /// Über den Köpfen bleibt Platz für einen Titel.
+  final bool unterTitel;
+
   late final Fotoaufstellung aufstellung;
   late final Timer _timer;
 
   @override
-  Size get ausschnitt => aufstellung.ausschnitt;
+  Size get ausschnitt => unterTitel ? Size(aufstellung.ausschnitt.width, aufstellung.ausschnitt.height * 1.3) : aufstellung.ausschnitt;
 
   @override
   bool get zeigtErmittlung => false;
@@ -54,7 +57,7 @@ class GruppenfotoSzene extends WeltSzene implements GefuehrteSzene, SzenenFoto {
   );
 
   @override
-  Offset? get kamera => aufstellung.mitte;
+  Offset? get kamera => unterTitel ? aufstellung.mitte - const Offset(0.7, 0.7) : aufstellung.mitte;
 
   static const _warm = Color(0xFFFFDDB0), _lampe = Color(0xFFE6B57A);
 
@@ -212,10 +215,10 @@ class _Ende implements KartenQuelle {
 /// Gruppenfoto als Abzug mit weißem Rand. Er entwickelt sich beim Öffnen wie
 /// ein Sofortbild; darunter stehen die Namen am Tisch, Reihe für Reihe wie im Bild.
 class Gruppenfoto extends StatefulWidget {
-  const Gruppenfoto({super.key, required this.daten, required this.rollen, required this.name, required this.jubel});
+  const Gruppenfoto({super.key, required this.daten, required this.rollen, required this.name, required this.jubel, this.rahmenlos = false});
 
   /// Das Foto des Abends am Tisch und beim Gastgeber.
-  Gruppenfoto.sitzung(PartySitzung s, {super.key}) : daten = s.daten, rollen = s.besetzt, name = s.spielerName, jubel = s.ende.richtig;
+  Gruppenfoto.sitzung(PartySitzung s, {super.key, this.rahmenlos = false}) : daten = s.daten, rollen = s.besetzt, name = s.spielerName, jubel = s.ende.richtig;
 
   final PartyDaten daten;
 
@@ -227,6 +230,22 @@ class Gruppenfoto extends StatefulWidget {
 
   /// Fall gelöst: Alle reißen die Arme hoch, und es regnet Konfetti.
   final bool jubel;
+
+  /// Nur das Bild, so groß wie der Platz, ohne Abzug und Namen (Schlussbild des Abends).
+  final bool rahmenlos;
+
+  /// Die Namen am Tisch, Reihe für Reihe wie im Bild (hinten zuerst).
+  static List<String> namen(PartySitzung s) {
+    final rollen = [for (final r in s.besetzt) if (s.daten.npcKennung.containsKey(r)) r];
+    if (rollen.isEmpty) return const [];
+    final auf = Fotoaufstellung.finde(TileGrid(s.daten.szenario.map), s.daten.szenario.map.rooms, rollen.length);
+    return _reihen(auf, rollen, s.spielerName);
+  }
+
+  static List<String> _reihen(Fotoaufstellung auf, List<String> rollen, String Function(String) name) {
+    var ab = 0;
+    return [for (final zahl in auf.reihen) [for (final r in rollen.skip((ab += zahl) - zahl).take(zahl)) name(r)].join('  ·  ')];
+  }
 
   @override
   State<Gruppenfoto> createState() => _GruppenfotoState();
@@ -240,7 +259,7 @@ class _GruppenfotoState extends State<Gruppenfoto> {
     super.didChangeDependencies();
     final rollen = [for (final r in widget.rollen) if (widget.daten.npcKennung.containsKey(r)) r];
     if (rollen.isEmpty) return;
-    (_szene ??= GruppenfotoSzene(widget.daten, rollen, jubel: widget.jubel)).bewegungReduziert = MediaQuery.disableAnimationsOf(context);
+    (_szene ??= GruppenfotoSzene(widget.daten, rollen, jubel: widget.jubel, unterTitel: widget.rahmenlos)).bewegungReduziert = MediaQuery.disableAnimationsOf(context);
   }
 
   @override
@@ -254,11 +273,28 @@ class _GruppenfotoState extends State<Gruppenfoto> {
     final szene = _szene;
     if (szene == null) return const SizedBox.shrink();
     final ruhig = szene.bewegungReduziert;
-    var ab = 0;
-    final namen = [
-      for (final zahl in szene.aufstellung.reihen)
-        [for (final r in szene.rollen.skip((ab += zahl) - zahl).take(zahl)) widget.name(r)].join('  ·  '),
-    ];
+    final bild = ExcludeSemantics(
+      child: IgnorePointer(
+        child: ClipRect(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: ruhig ? 1 : 0, end: 1),
+            duration: Duration(milliseconds: ruhig ? 0 : 2600),
+            curve: Curves.easeInOut,
+            builder: (context, v, bild) => Stack(
+              fit: StackFit.expand,
+              children: [
+                bild!,
+                if (szene.jubel && !ruhig) const _Konfetti(),
+                if (v < 1) ColoredBox(color: Color.lerp(const Color(0xFFF7F3E6), const Color(0xFF6B5A3C), (v * 2.2).clamp(0.0, 1.0))!.withValues(alpha: 1 - v)),
+              ],
+            ),
+            child: GameView(session: szene, steuerung: false, umgebung: SzenenUmgebung.nacht),
+          ),
+        ),
+      ),
+    );
+    if (widget.rahmenlos) return bild;
+    final namen = Gruppenfoto._reihen(szene.aufstellung, szene.rollen, widget.name);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -274,34 +310,12 @@ class _GruppenfotoState extends State<Gruppenfoto> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    AspectRatio(
-                      aspectRatio: 1.62,
-                      child: ExcludeSemantics(
-                        child: IgnorePointer(
-                          child: ClipRect(
-                            child: TweenAnimationBuilder<double>(
-                              tween: Tween(begin: ruhig ? 1 : 0, end: 1),
-                              duration: Duration(milliseconds: ruhig ? 0 : 2600),
-                              curve: Curves.easeInOut,
-                              builder: (context, v, bild) => Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  bild!,
-                                  if (szene.jubel && !ruhig) const _Konfetti(),
-                                  if (v < 1) ColoredBox(color: Color.lerp(const Color(0xFFF7F3E6), const Color(0xFF6B5A3C), (v * 2.2).clamp(0.0, 1.0))!.withValues(alpha: 1 - v)),
-                                ],
-                              ),
-                              child: GameView(session: szene, steuerung: false, umgebung: SzenenUmgebung.nacht),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                    AspectRatio(aspectRatio: 1.62, child: bild),
                     const SizedBox(height: 8),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Column(
-                        children: [for (final n in namen) Text(n, maxLines: 1, style: MPapierSchrift.hand.copyWith(fontSize: 19, height: 1.25))],
+                        children: [for (final n in namen) Text(n, maxLines: 1, style: MDruckSchrift.hand.copyWith(fontSize: 19, height: 1.25))],
                       ),
                     ),
                   ],

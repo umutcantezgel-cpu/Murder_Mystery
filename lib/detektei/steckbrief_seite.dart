@@ -16,7 +16,6 @@ import '../party/datei_knopf.dart';
 import '../party/ermittler_wahl.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
-import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'schreibtisch.dart' show GanzeWorte;
 
@@ -455,9 +454,6 @@ class _Deckel extends StatelessWidget {
       builder: (context, aussen) => MAktenmappe(
         reiter: index < 0 ? l.steckbrief_titel : l.case_file_no(akteNummer(index)),
         farbe: AkteStil.fuer(akteId).akzent,
-        siegel: akte == null ? null : akteSigel(akte),
-        blaetter: mappenBlaetter(aussen.maxWidth),
-        neigung: 0.003,
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 26),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

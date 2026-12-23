@@ -15,7 +15,6 @@ import '../../meta/progression.dart' show AbendUmstand;
 import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
 import '../../party/einfluss_sicht.dart' show AufloesungSicht;
 import '../../party/ersthinweis.dart' show ErsthinweisBereich;
-import '../../stil/mappe/online_bausteine.dart' show mOnlineStempelGruen;
 import '../../stil/stil.dart';
 import '../../geraet/wach_bleiben.dart';
 import '../abend_halter.dart';
@@ -24,9 +23,11 @@ import 'ansicht.dart';
 import 'gast_ansicht.dart';
 import 'gast_dienst.dart';
 import 'gast_lese_sitzung.dart';
+import 'nacht_seite.dart';
 import 'online_fehler.dart';
 import 'online_halter.dart';
 import 'online_teile.dart';
+import 'zettel_ansicht.dart';
 
 /// Der Abend auf dem Gerät eines Gastes (Route `/gast`). Alles, was hier steht,
 /// kommt aus der Ansicht des Gastgebers für dieses Gerät: die Lobby mit der
@@ -230,21 +231,40 @@ class _GastSeiteState extends State<GastSeite> with WachBleiben {
             );
             final inhalt = baueGastSeite(kontext);
             final rand = MRahmen.doppelseite(context) ? inhalt.kinder.whereType<GastRand>().toList() : const <GastRand>[];
-            return Scaffold(
-              backgroundColor: MFarben.von(context).grund,
-              body: MRahmen(
-                marke: inhalt.marke,
-                titel: inhalt.titel,
-                untertitel: inhalt.untertitel,
-                kopf: d.status == VerbindungsStatus.verbunden ? null : _StatusBand(dienst: d, onDetektei: _zurDetektei),
-                aktionen: inhalt.aktionen,
-                linkeSpalte: rand.isEmpty ? null : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rand),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final k in inhalt.kinder) if (!rand.contains(k)) k,
-                    GastFuss(kontext: kontext, onVerlassen: _verlassen),
-                  ],
+            final auftritt = inhalt.auftritt;
+            final (bild, offen) = switch (kontext.phase) {
+              'entscheidungen' || 'bonus' || 'resuemee' => (3, 0.5),
+              'anklage' || 'gruppenwahl' => (4, 0.6),
+              'finale' || 'aufloesung' || 'ende' => (1, 0.7),
+              _ => (2, 0.7),
+            };
+            return MKulisse(
+              bild: bild,
+              offen: offen,
+              child: Scaffold(
+                backgroundColor: MFarben.von(context).grund,
+                body: ZettelBereich(
+                  hoerer: d,
+                  lage: () => ZettelLage.gast(d),
+                  child: NachtSeite(
+                    figur: auftritt?.figur,
+                    hoehe: auftritt?.hoehe ?? 0,
+                    figurAmPc: auftritt?.amPc ?? false,
+                    marke: inhalt.marke,
+                    titel: inhalt.titel,
+                    schriftzug: inhalt.schriftzug,
+                    untertitel: inhalt.untertitel,
+                    kopf: d.status == VerbindungsStatus.verbunden ? null : _StatusBand(dienst: d, onDetektei: _zurDetektei),
+                    aktionen: inhalt.aktionen,
+                    linkeSpalte: rand.isEmpty ? null : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rand),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final k in inhalt.kinder) if (!rand.contains(k)) k,
+                        GastFuss(kontext: kontext, onVerlassen: _verlassen),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             );
@@ -315,7 +335,7 @@ class _MusikKnopf extends StatelessWidget {
   }
 }
 
-/// Hinweis zum Zustand der Verbindung als Telegramm: Aufbau, eigene Verbindung
+/// Hinweis zum Zustand der Verbindung: Aufbau, eigene Verbindung
 /// weg, Gastgeber getrennt, Abend beendet.
 class _StatusBand extends StatelessWidget {
   const _StatusBand({required this.dienst, required this.onDetektei});
@@ -327,8 +347,8 @@ class _StatusBand extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final (icon, text, farbe) = switch (dienst.status) {
-      VerbindungsStatus.verbinde => (Icons.sync_rounded, l.online_status_verbinde, MRoh.tinteBlau),
-      VerbindungsStatus.verbunden => (Icons.wifi_rounded, '', mOnlineStempelGruen),
+      VerbindungsStatus.verbinde => (Icons.sync_rounded, l.online_status_verbinde, MRoh.geist),
+      VerbindungsStatus.verbunden => (Icons.wifi_rounded, '', MRoh.erfolg),
       VerbindungsStatus.getrennt => (Icons.wifi_off_rounded, l.online_status_getrennt, onlineWarnTinte),
       VerbindungsStatus.pausiert => (Icons.pause_circle_outline_rounded, l.online_status_pausiert, onlineWarnTinte),
       VerbindungsStatus.geschlossen => (Icons.info_outline_rounded, l.online_status_geschlossen, MRoh.stempelRot),
@@ -340,7 +360,6 @@ class _StatusBand extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: MMass.s4),
         child: OnlineHinweisKarte(
           key: const ValueKey('online-status'),
-          art: PapierArt.telegramm,
           icon: icon,
           text: text,
           farbe: farbe,

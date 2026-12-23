@@ -79,7 +79,8 @@ void main() {
         expect(t.takeException(), isNull, reason: '${akte.id} ${l.localeName}');
         final block = find.byKey(const ValueKey('einladung-text'));
         final platz = t.getSize(find.ancestor(of: block, matching: find.byType(FittedBox)).first);
-        expect(t.getSize(block).height, lessThanOrEqualTo(platz.height), reason: '${akte.id} ${l.localeName}: Der Text wird verkleinert');
+        // Lange Texte werden kleiner, aber nie unter 13 Punkt (17 × 0,77).
+        expect(platz.height / t.getSize(block).height, greaterThan(0.77), reason: '${akte.id} ${l.localeName}: Der Text wird zu klein');
       }
     }
   });

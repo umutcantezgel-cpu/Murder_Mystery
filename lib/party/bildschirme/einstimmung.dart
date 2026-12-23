@@ -5,6 +5,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/online_bausteine.dart' show MOnlineSilhouette;
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart';
 import '../einstimmungsbilder.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
@@ -25,9 +26,8 @@ L get _de => oberflaeche;
 /// - Darunter das [ErzaehlerFeld] mit genau der Kennung des Schritts: Die
 ///   Stimme liest wortgleich, am Tisch liegt der Text zugedeckt im Pult, am
 ///   Erzähler-Handy liest der Erzähler.
-/// - Auf dem PC und am Fernseher ein Bilderbuch ([EinstimmungsSeite]): zu jedem
-///   Baustein ein Bild aus der Spielwelt, der Text liegt auf seinem unteren Rand,
-///   die Karte der Figur in der linken Spalte.
+/// - Dahinter füllt zu jedem Baustein ein Bild aus der Spielwelt die Seite
+///   ([einstimmungsbild]), der Text läuft als Untertitel.
 /// - „Weiter“ und „… überspringen“ drückt, wer leitet ([PartySitzung.einstimmungSteuerbar]).
 class EinstimmungBildschirm extends StatelessWidget {
   const EinstimmungBildschirm({super.key, required this.sitzung});
@@ -37,25 +37,6 @@ class EinstimmungBildschirm extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListenableBuilder(listenable: sitzung, builder: (context, _) => _inhalt(context));
 
-  /// Links am PC: die Karte der Figur und die schon Vorgestellten; sonst bleibt der Ablauf des
-  /// Abends stehen (`null`).
-  Widget? _spalte(Widget? karte) {
-    final s = sitzung;
-    final vorher = [
-      for (final e in s.einstimmungSchritte.take(s.einstimmungNr))
-        if (e.figur case final f? when f != Besetzung.detektiv) f,
-    ];
-    if (karte == null && vorher.isEmpty) return null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ?karte,
-        if (karte != null && vorher.isNotEmpty) const SizedBox(height: MMass.s24),
-        if (vorher.isNotEmpty) _SchonVorgestellt(sitzung: s, figuren: vorher),
-      ],
-    );
-  }
-
   Widget _inhalt(BuildContext context) {
     final s = sitzung;
     final schritt = s.einstimmung;
@@ -64,14 +45,16 @@ class EinstimmungBildschirm extends StatelessWidget {
     final steuerbar = s.einstimmungSteuerbar;
     final wer = s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim();
     final figur = schritt.figur;
-    final breit = MRahmen.doppelseite(context);
-    final karte = figur == null ? null : VorstellungsKarte.fuer(s, figur, key: ValueKey('vorstellung-$figur'));
+    final bild = einstimmungsbild(s.daten, schritt.kennung, detektiv: s.einstellungen.detektiv, beschriftung: s.ui(schritt.titel));
     return PartyFussHinweis(
       text: steuerbar ? null : _de.einstimmung_fuehrt(wer),
-      child: PartyRahmen(
+      child: PartySzene(
+        bild: bild,
+        kulisse: 1 + s.einstimmungNr % 4,
         marke: einstimmungZaehler(schritt),
-        titel: s.ui(schritt.titel),
-        linkeSpalte: breit ? _spalte(karte) : null,
+        titel: figur == null ? s.ui(schritt.titel) : null,
+        figuren: figur == null ? null : VorstellungsKarte.fuer(s, figur, key: ValueKey('vorstellung-$figur')),
+        onTippen: steuerbar && !letzter ? s.einstimmungWeiter : null,
         aktionen: [
           if (!letzter)
             PartyKnopf(
@@ -88,52 +71,10 @@ class EinstimmungBildschirm extends StatelessWidget {
             onPressed: steuerbar ? s.einstimmungWeiter : null,
           ),
         ],
-        child: breit
-            ? EinstimmungsSeite(
-                daten: s.daten,
-                kennung: schritt.kennung,
-                beschriftung: s.ui(schritt.titel),
-                detektiv: s.einstellungen.detektiv,
-                textHoehe: !s.istVorleser ? 190 : (schritt.teil == EinstimmungTeil.vorgeschichte ? 370 : 290),
-                blatt: ErzaehlerFeld(sitzung: s, kennungen: [schritt.kennung], kopfUnten: true),
-              )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (karte != null) ...[karte, const SizedBox(height: MMass.s16)],
-                  ErzaehlerFeld(sitzung: s, kennungen: [schritt.kennung]),
-                ],
-              ),
+        text: ErzaehlerFeld(sitzung: s, kennungen: [schritt.kennung], film: true),
       ),
     );
   }
-}
-
-/// Wer in der Vorstellungsrunde schon dran war, als kleine Fotoabzüge mit Namen (linke Spalte
-/// am PC). So wächst die Runde neben der Karte der Figur mit.
-class _SchonVorgestellt extends StatelessWidget {
-  const _SchonVorgestellt({required this.sitzung, required this.figuren});
-
-  final PartySitzung sitzung;
-  final List<String> figuren;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-        key: const ValueKey('schon-vorgestellt'),
-        spacing: MMass.s12,
-        runSpacing: MMass.s8,
-        children: [
-          for (final (i, f) in figuren.indexed)
-            MFotoabzug(
-              look: sitzung.figurAussehen(f),
-              groesse: 58,
-              // Ohne Anrede („Lady Constance“): Unter das kleine Bild passt nur ein Wort.
-              beschriftung: sitzung.figurName(f).split(' ').last,
-              neigung: i.isEven ? -0.03 : 0.035,
-              akzent: sitzung.figurFarbe(f),
-            ),
-        ],
-      );
 }
 
 /// Kapitelzähler eines Schritts: „Vorgeschichte · 3 von 7“.
@@ -187,50 +128,88 @@ class VorstellungsKarte extends StatelessWidget {
   final String? marke;
 
   @override
-  Widget build(BuildContext context) {
-    final rolle = this.rolle, satz = this.satz, spieler = this.spieler, marke = this.marke;
-    return MBlatt(
-      key: const ValueKey('vorstellungskarte'),
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      randFarbe: akzent,
-      neigung: -0.004,
-      samen: name.codeUnits.fold(17, (a, b) => (a * 31 + b) & 0xffff),
-      padding: const EdgeInsets.fromLTRB(16, 14, 18, 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ExcludeSemantics(
-            child: look == null
-                ? const MOnlineSilhouette(groesse: 76, samen: 17)
-                : MFotoabzug(look: look!, groesse: 76, neigung: -0.04, klammer: true, akzent: akzent),
-          ),
-          const SizedBox(width: MMass.s16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) => LayoutBuilder(
+        key: const ValueKey('vorstellungskarte'),
+        builder: (context, box) {
+          // Zwischen anderem Inhalt (Gastseite): Kopf und Angaben nebeneinander.
+          if (!box.hasBoundedHeight) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                if (marke != null) ...[
-                  Align(alignment: Alignment.centerLeft, child: MChip(marke, key: const ValueKey('vorstellung-marke'), icon: Icons.star_rounded, gefuellt: true)),
-                  const SizedBox(height: MMass.s8),
-                ],
-                MGanzeWorte(name, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 21), minimum: 16),
-                if (rolle != null && rolle.isNotEmpty) Text(rolle, style: MPapierSchrift.leise),
-                if (satz != null && satz.isNotEmpty) ...[
-                  const SizedBox(height: MMass.s8),
-                  Text(oberflaeche.common_zitat(satz), key: const ValueKey('vorstellung-satz'), style: MPapierSchrift.kursiv),
-                ],
-                if (spieler != null) ...[
-                  const SizedBox(height: MMass.s8),
-                  Text(spieler, key: const ValueKey('vorstellung-spieler'), style: MPapierSchrift.hand.copyWith(fontSize: 20)),
-                ],
+                _bueste(context, 116),
+                const SizedBox(width: MMass.s16),
+                Expanded(child: _angaben(context, 30)),
               ],
-            ),
+            );
+          }
+          if (MRahmen.doppelseite(context)) {
+            final groesse = (box.maxHeight * 1.02).clamp(120.0, 620.0);
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: MFilmszene.ueberlappung - 12),
+                    child: SingleChildScrollView(reverse: true, child: _angaben(context, 84)),
+                  ),
+                ),
+                const SizedBox(width: MMass.s32),
+                SizedBox(width: groesse, child: OverflowBox(minHeight: 0, maxHeight: groesse, alignment: Alignment.bottomCenter, child: _bueste(context, groesse))),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const SizedBox(height: MMass.s12),
+              Flexible(flex: 0, child: ConstrainedBox(constraints: BoxConstraints(maxHeight: box.maxHeight * 0.62), child: SingleChildScrollView(child: _angaben(context, 44)))),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, rest) {
+                    final groesse = (rest.maxHeight * 1.05).clamp(60.0, 420.0);
+                    return OverflowBox(minWidth: 0, minHeight: 0, maxHeight: groesse, maxWidth: groesse, alignment: Alignment.bottomCenter, child: _bueste(context, groesse));
+                  },
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+  Widget _bueste(BuildContext context, double groesse) => ExcludeSemantics(
+        child: look == null
+            ? MOnlineSilhouette(groesse: groesse, samen: 17)
+            : LebendesPortrait(look: look!, size: groesse, stimmung: PortraitStimmung.freundlich, kante: akzent, accent: akzent ?? context.farben.akzent),
+      );
+
+  /// Name, Rolle, typischer Satz und wer sie spielt, gesetzt wie ein Vorspann.
+  Widget _angaben(BuildContext context, double groesse) {
+    final rolle = this.rolle, satz = this.satz, spieler = this.spieler, marke = this.marke;
+    final gross = groesse > 60;
+    const schatten = [Shadow(color: Color(0xCC000000), blurRadius: 14)];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (marke != null) ...[
+          Align(alignment: Alignment.centerLeft, child: MChip(marke, key: const ValueKey('vorstellung-marke'), icon: Icons.star_rounded, gefuellt: true)),
+          const SizedBox(height: MMass.s8),
+        ],
+        if (rolle != null && rolle.isNotEmpty) Text(rolle.toUpperCase(), style: MRohSchrift.knopf.copyWith(fontSize: gross ? 24 : 17, letterSpacing: 1.4, color: context.farben.akzent, shadows: schatten)),
+        MGanzeWorte(name, stil: context.schrift.titel.copyWith(fontSize: groesse, height: 0.98, shadows: schatten), minimum: 20),
+        if (satz != null && satz.isNotEmpty) ...[
+          SizedBox(height: gross ? MMass.s16 : MMass.s8),
+          Text(
+            oberflaeche.common_zitat(satz),
+            key: const ValueKey('vorstellung-satz'),
+            style: MRohSchrift.erzaehler.copyWith(fontSize: gross ? 25 : 18, height: 1.3, fontStyle: MKlareSchrift.kursive, shadows: schatten),
           ),
         ],
-      ),
+        if (spieler != null) ...[
+          SizedBox(height: gross ? MMass.s12 : MMass.s8),
+          Text(spieler, key: const ValueKey('vorstellung-spieler'), style: context.schrift.leise.copyWith(fontSize: gross ? 19 : 16, shadows: schatten)),
+        ],
+      ],
     );
   }
 }

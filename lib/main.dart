@@ -14,12 +14,14 @@ import 'app/router.dart';
 import 'app/sprachwahl.dart';
 import 'klang/klangtext.dart';
 import 'app/spielstand_sicherung.dart' if (dart.library.js_interop) 'app/spielstand_sicherung_web.dart';
+import 'klang/aufnahmen.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
 import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
+import 'stil/kino.dart' show Kulissenbild;
 import 'ui/haptics.dart';
 import 'ui/widgets/fehlerblatt.dart';
 
@@ -44,9 +46,11 @@ Future<void> main() async {
   }
 
   await Sprachwahl.starten();
-
   // Welche Stimmen auf dem Handy liegen, muss vor dem ersten Vorlesen feststehen.
   await Stimmlager.instanz.laden();
+  Aufnahmen.instanz
+    ..da = Stimmlager.instanz.da
+    ..ort = Stimmlager.instanz.ort;
 
   final meta = await MetaStore.load();
   try {
@@ -71,6 +75,7 @@ Future<void> main() async {
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
   // Am Rechner beginnt das Spiel mit dem Titelbild, am Handy und im Browser gleich in der Detektei.
   if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
+  Kulissenbild.fahrt = true;
   runApp(KlangUntertitel(child: MordakteApp(app: app, initialLocation: initial)));
 }
 
@@ -78,7 +83,17 @@ Future<void> main() async {
 /// erscheinen in der Lizenzübersicht der App.
 void _schriftLizenzen() {
   const schriften = {
-    'Playfair Display': 'OFL-PlayfairDisplay.txt',
+    'Big Shoulders Display': 'OFL-BigShoulders.txt',
+    'Alegreya': 'OFL-Alegreya.txt',
+    'Alegreya Sans': 'OFL-AlegreyaSans.txt',
+    'Grenze Gotisch': 'OFL-GrenzeGotisch.txt',
+    'New Rocker': 'OFL-NewRocker.txt',
+    'UnifrakturCook': 'OFL-UnifrakturCook.txt',
+    'Limelight': 'OFL-Limelight.txt',
+    'Yellowtail': 'Apache-Yellowtail.txt',
+    'Righteous': 'OFL-Righteous.txt',
+    'Chango': 'OFL-Chango.txt',
+    'Cinzel Decorative': 'OFL-CinzelDecorative.txt',
     'Lora': 'OFL-Lora.txt',
     'Courier Prime': 'OFL-CourierPrime.txt',
     'Caveat': 'OFL-Caveat.txt',

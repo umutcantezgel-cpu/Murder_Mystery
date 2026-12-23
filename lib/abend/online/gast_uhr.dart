@@ -25,7 +25,7 @@ Widget? gastRundenUhr(GastKontext c) {
       uhr: uhr,
       jetzt: () => c.dienst.gastgeberZeit,
       texte: gastUhrTexte(l),
-      groesse: 220,
+      groesse: 168,
       steuern: c.leitet && c.verbunden
           ? (aktion, {minuten}) => c.befehl({'typ': 'uhr', 'aktion': aktion.name, 'minuten': ?minuten})
           : null,

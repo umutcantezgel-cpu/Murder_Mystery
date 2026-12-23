@@ -69,7 +69,7 @@ Future<void> _zeige(WidgetTester t, PartySitzung s) async {
           listenable: s,
           builder: (_, _) => switch (s.zug!.phase) {
             RundenZugPhase.wurf => WuerfelTafel(sitzung: s),
-            _ => WurfErgebnis(sitzung: s, wurf: s.zug!.wurf!),
+            _ => Wurfwort(sitzung: s, wurf: s.zug!.wurf!),
           },
         ),
       ),
@@ -92,7 +92,9 @@ Future<void> _finde(WidgetTester t, double x, double y) async {
 }
 
 void main() {
-  final akten = (_lies('content/handgriffe/index.json')['akten']! as List).cast<String>();
+  // Szenen dürfen vor ihrer Akte da sein; geprüft wird, was man spielen kann.
+  final spielbar = {for (final a in _lies('content/party/akten.json')['akten']! as List) (a as Map)['id']};
+  final akten = (_lies('content/handgriffe/index.json')['akten']! as List).cast<String>().where(spielbar.contains);
 
   for (final akte in akten) {
     test('$akte: Szenen passen zu Suchen, Fakten und Zeichnungen', () {
@@ -137,7 +139,7 @@ void main() {
   testWidgets('Zwei Szenen ohne Tipp: Erfolg, Fund und Nachtminuten wie beim Würfeln', (t) async {
     final s = _vorDemWurf(_mitHand('schlosskeller', _knoepfe)), minuten = s.restMinuten;
     await _zeige(t, s);
-    expect(find.text('Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'), findsOneWidget);
+    expect(find.textContaining('Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'), findsOneWidget);
     await _oeffne(t);
     expect(find.text('Eins'), findsOneWidget);
     await _finde(t, 50, 50);

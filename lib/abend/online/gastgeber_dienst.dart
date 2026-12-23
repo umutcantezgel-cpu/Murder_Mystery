@@ -151,6 +151,8 @@ class GastgeberDienst extends ChangeNotifier {
         // „Dein Moment“ (Finale §3): nur aus der Meta und nur in Akten mit Regeln; sonst wie bisher.
         einfluss: meta['einfluss'] == true ? daten.einfluss : null,
         kombinieren: meta['kombinieren'] == true,
+        // Abende von vor den Zetteln laufen ohne sie weiter.
+        zettel: meta['zettel'] == true,
       );
 
   /// Die Erkundung der Akte für den Streifzug, nur im langen Abend einer Akte
@@ -194,6 +196,7 @@ class GastgeberDienst extends ChangeNotifier {
     bool einstimmung = false,
     bool einfluss = false,
     bool kombinieren = false,
+    bool zettel = true,
     RelayParameter? relay,
     void Function(String)? log,
   }) async {
@@ -217,6 +220,7 @@ class GastgeberDienst extends ChangeNotifier {
       if (einstimmung) 'einstimmung': true,
       if (einfluss) 'einfluss': true,
       if (kombinieren) 'kombinieren': true,
+      if (zettel) 'zettel': true,
     };
     final erkundung = await _erkundungFuer(daten, akteId, fassung);
     final host = await RelayHost.neu(

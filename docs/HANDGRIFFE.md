@@ -33,7 +33,7 @@ Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
 | Feld | Bedeutung |
 | --- | --- |
 | `titel`, `auftrag`, `ende` | Überschrift, ein Satz, Text auf der letzten Karte (darf fehlen) |
-| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork` |
+| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser` |
 | `grundfarbe` | andere Farbe für den Grund |
 | `rahmen` | `schublade`, `koffer`, `kiste`, `grube` |
 | `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
@@ -48,7 +48,7 @@ Ein Fund: `id`, `was`, `x`, `y`, `gross`, `dreh`, `farbe`, `name`, `text`,
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -147,6 +147,60 @@ wird erst nach der letzten Zahl.
 | `notizen` | Sätze zum Nachlesen, etwa Hinweise auf die Folge |
 | `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
 | `farbe`, `innenfarbe` | Tür und Samt im Innern |
+
+# Szenen zum Hören
+
+Alle drei gehen auch ohne Ton: Was man hört, ist zugleich zu sehen. Die Stimmen
+kommen aus dem Band des Kapitels (`kapitel`, etwa `sendeschluss_03`), `wer` ist
+die Kennung der Person dort. Ohne Aufnahme laufen die Sätze im Lesetempo mit.
+Beispiele: `test/handgriffe/hoer_szenen.dart`, Bilder: `tool/bild/hoer_bogen_test.dart`.
+
+## `tonband`: den Schnitt finden und das fehlende Stück einsetzen
+
+Im Hintergrund der Aufnahme tickt eine Uhr. Wo jemand Band herausgeschnitten
+hat, stolpert sie. Ist die Stelle gefunden, liegen Schnipsel aus dem Papierkorb
+bereit. Nur im richtigen tickt die Uhr sauber weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `kapitel` | Band mit den Stimmen |
+| `saetze` | der Reihe nach: `wer`, `name`, `text`; `schnitt: true`, wenn dahinter etwas fehlt; `knackt: true` für ein harmloses Knacken, das täuscht; `pause` in Sekunden danach |
+| `schnipsel` | `wer`, `name`, `text`; `nach` ist die Nummer des Satzes, hinter den er gehört (ab 0). Ohne `nach` ist er falsch, `warum` sagt dann den Grund. Ohne Schnipsel genügt es, die Schnitte zu finden |
+| `farbe`, `grund`, `grundfarbe` | Gerät und Tisch |
+
+## `klavier`: eine Melodie nachspielen
+
+Es spielt vor, man spielt nach, und jede Runde wird es ein Stück länger. Eine
+stumme Taste kann etwas verbergen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `melodie` | Töne von A3 bis C7 als `D5`, `C#6`, `Bb5`; mit `:2` doppelt so lang |
+| `tempo` | Schläge je Minute, sonst 96 |
+| `teile` | Töne je Runde, etwa `[3, 5, 8]`; sonst von selbst |
+| `schwer` | `leicht` (sonst): alle Tasten leuchten beim Vorspielen; `mittel`: nur die erste neue; `schwer`: keine |
+| `stumm` | Tasten ohne Ton |
+| `versteck` | was unter der stummen Taste liegt: `id`, `was`, `name`, `text`, `farbe` |
+| `instrument` | `klavier` (sonst) oder `spieluhr` |
+
+## `stimmprobe`: eine verstellte Stimme erkennen
+
+Ein mitgeschnittener Anruf, die Stimme zu tief oder zu hoch, dazu Rauschen und
+Brummen. Drei Regler holen sie zurück. Danach vergleicht man sie mit denen, die
+in Frage kommen: Bei derselben Person laufen die Linien über die Naht weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `frage`, `ende`, `id`, `notizen` | wie oben; `frage` steht beim Vergleichen, sonst „Wer ist das am Telefon?“ |
+| `kapitel` | Band mit den Stimmen |
+| `anruf` | `wer` (die echte Person, sie spricht), `name` (was auf dem Zettel steht, etwa „Unbekannt“), `text` |
+| `tempo` | so schnell lief das Band: 0.6 bis 0.8 zu tief, 1.25 bis 1.5 zu hoch, sonst 0.72 |
+| `stoerung` | welche Regler es außer dem Tempo gibt: `["rauschen", "brummen"]`, sonst beide |
+| `personen` | 2 bis 5: `id` (Person des Kapitels), `name`, `text` (ein Satz von ihr), `warum` (warum sie es nicht ist) |
+| `keine` | `true`: „Keine davon“ steht zur Wahl. Kommt von selbst, wenn die Stimme nicht in der Reihe ist |
+| `loesung` | sonst `anruf.wer`; `-` heißt, keine davon stimmt |
 
 ## „Selbst nachsehen“: Suchen im Krimiabend
 

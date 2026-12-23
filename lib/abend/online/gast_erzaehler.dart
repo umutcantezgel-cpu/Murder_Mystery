@@ -65,15 +65,12 @@ class BefragungsStand extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: MMass.s16),
       child: MBlatt(
-        art: PapierArt.notiz,
-        samen: 71,
-        neigung: 0.003,
         padding: const EdgeInsets.fromLTRB(22, 18, 22, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(l.party_befragung_oeffentlich.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
+            OnlineRegisterKopf(l.party_befragung_oeffentlich.toUpperCase()),
             const SizedBox(height: MMass.s8),
             for (final b in befragungen)
               Padding(
@@ -86,11 +83,11 @@ class BefragungsStand extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           MGanzeWorte(person(jText(b['rolle'])), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-                          if (jText(b['thema']).isNotEmpty) MGanzeWorte(jText(b['thema']), stil: MPapierSchrift.maschine.copyWith(fontSize: 14), minimum: 10),
+                          if (jText(b['thema']).isNotEmpty) MGanzeWorte(jText(b['thema']), stil: MPapierSchrift.leise, minimum: 10),
                         ],
                       ),
                     ),
-                    if (b['erledigt'] == true) Icon(Icons.check_rounded, color: MRoh.stempelRot, semanticLabel: erledigtText),
+                    if (b['erledigt'] == true) Icon(Icons.check_rounded, color: MRoh.erfolg, semanticLabel: erledigtText),
                   ],
                 ),
               ),
@@ -200,11 +197,6 @@ class _AufklappState extends State<_Aufklapp> {
               button: true,
               expanded: _offen,
               child: MBlatt(
-                art: PapierArt.karteikarte,
-                kopfLinie: 7,
-                linien: false,
-                neigung: -0.002,
-                samen: widget.titel.length,
                 onTap: () => setState(() => _offen = !_offen),
                 padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
                 child: Row(
@@ -264,25 +256,20 @@ class _Karte extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: MMass.s12),
       child: MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        neigung: nr.isEven ? -0.003 : 0.003,
-        samen: 120 + nr,
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
             MOnlineBildZeile(
-              bild: foto != null ? MFotoabzug(look: foto, groesse: 40, neigung: nr.isEven ? -0.05 : 0.04) : MOnlineSilhouette(groesse: 40, samen: nr),
+              bild: OnlineKopf(look: foto, groesse: 48),
               text: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   MGanzeWorte(kopf, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
                   if (marke != null) Text(marke!.toUpperCase(), style: MPapierSchrift.marke),
-                  if (unter.isNotEmpty) MGanzeWorte(unter, stil: MPapierSchrift.maschine.copyWith(fontSize: 14), minimum: 10),
+                  if (unter.isNotEmpty) MGanzeWorte(unter, stil: MPapierSchrift.leise, minimum: 10),
                 ],
               ),
             ),

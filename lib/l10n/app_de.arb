@@ -1239,7 +1239,7 @@
   "@stimmen_titel": {
     "description": "Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden"
   },
-  "stimmen_hinweis": "Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.",
+  "stimmen_hinweis": "Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.",
   "stimmen_von_selbst": "Stimmen von selbst laden",
   "@stimmen_von_selbst": {
     "description": "Schalter in der Karte „Stimmen der Geschichte“"
@@ -1284,7 +1284,7 @@
       }
     }
   },
-  "stimmen_fehlen": "Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.",
+  "stimmen_fehlen": "Die Stimmen dazu sind noch nicht auf dem Gerät.",
   "stimmen_kein_netz": "Gerade kein Netz. Die App versucht es gleich wieder.",
   "stimmen_kein_platz": "Auf dem Gerät ist kein Platz mehr für die Stimmen.",
   "stimmen_laden": "Laden",
@@ -1875,6 +1875,18 @@
   "online_tisch_leer": "Noch ist niemand beigetreten.",
   "online_spielleitung": "Gastgeber",
   "online_bereit": "Bereit",
+  "online_bereit_stand": "{bereit} von {alle} bereit",
+  "@online_bereit_stand": {
+    "description": "Lobby: wie viele Gäste „Bereit“ getippt haben.",
+    "placeholders": {
+      "bereit": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
   "online_nicht_bereit": "Nicht bereit",
   "online_getrennt": "Getrennt",
   "online_verbunden": "Verbunden",
@@ -2041,6 +2053,8 @@
   "online_dossier_tarnung": "Meine Tarngeschichte",
   "online_dossier_tatwissen": "Was wirklich geschah",
   "online_dossier_besetzung": "Besetzung",
+  "online_dossier_aufdecken": "Aufdecken",
+  "online_dossier_zudecken": "Wieder zudecken",
   "online_dossier_stempel": "Geheim",
   "online_gelesen_knopf": "Gelesen",
   "online_gelesen_warten": "Du hast deine Rolle gelesen. Es geht weiter, sobald alle gelesen haben.",
@@ -3670,6 +3684,14 @@
   "@party_intro_naechstes": {
     "description": "Diashow der Einleitung: zum nächsten Bild"
   },
+  "fallwand": "Fallwand",
+  "fallwand_titel": "Die Fallwand",
+  "fallwand_tipp": "Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.",
+  "anklage_vortreten": "Die Verdächtigen ansehen",
+  "aufloesung_alle": "Alle auf einen Blick",
+  "wand_zurueck": "Zurück",
+  "runde_an_den_tisch": "An den Tisch",
+  "runde_erzaehler_nochmal": "Erzähler nochmal",
   "pinnwand_hinweis": "Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.",
   "@pinnwand_hinweis": {
     "description": "Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen"
@@ -4492,6 +4514,22 @@
   "@streifzug_rundenstart_unter": {
     "description": "Streifzug (M7b): Zeile unter „Rundenstart“"
   },
+  "streifzug_abschnitt_treffen": "Wen triffst du?",
+  "@streifzug_abschnitt_treffen": {
+    "description": "Überschrift über den Treffen der Runde im Streifzug."
+  },
+  "streifzug_abschnitt_orte": "Was siehst du dir an?",
+  "@streifzug_abschnitt_orte": {
+    "description": "Überschrift über den Orten zum Erkunden im Streifzug."
+  },
+  "streifzug_uhr_start": "Rundenuhr starten",
+  "@streifzug_uhr_start": {
+    "description": "Vorlesetext des Knopfs, der die Rundenuhr im Streifzug startet."
+  },
+  "streifzug_uhr_titel": "Rundenuhr",
+  "@streifzug_uhr_titel": {
+    "description": "Titel der Seite mit der großen Rundenuhr im Streifzug."
+  },
   "streifzug_impuls_titel": "Am Tisch jetzt",
   "@streifzug_impuls_titel": {
     "description": "Streifzug (M7b): Impulskarte bei einer Befragung: worüber die Figur am Tisch spricht"
@@ -4728,7 +4766,7 @@
   "@wahrheit_titel_eine": {
     "description": "Seite einer Akte mit nur einem Täter: Kopf über dem Umschlag"
   },
-  "wahrheit_hinweis_start": "In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.",
+  "wahrheit_hinweis_start": "In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.",
   "@wahrheit_hinweis_start": {
     "description": "Noch keine Wahrheit gelöst",
     "placeholders": {
@@ -4741,15 +4779,15 @@
   "@wahrheit_hinweis_weiter": {
     "description": "Einige, aber nicht alle Wahrheiten gelöst"
   },
-  "wahrheit_hinweis_alle": "Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.",
+  "wahrheit_hinweis_alle": "Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.",
   "@wahrheit_hinweis_alle": {
     "description": "Alle Wahrheiten gelöst"
   },
-  "wahrheit_hinweis_eine": "In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.",
+  "wahrheit_hinweis_eine": "Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.",
   "@wahrheit_hinweis_eine": {
     "description": "Akte mit nur einem Täter, noch nicht gelöst"
   },
-  "wahrheit_hinweis_eine_offen": "Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.",
+  "wahrheit_hinweis_eine_offen": "Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.",
   "@wahrheit_hinweis_eine_offen": {
     "description": "Akte mit nur einem Täter, gelöst"
   },
@@ -4777,11 +4815,11 @@
   "@wahrheit_lesen": {
     "description": "Unter einem offenen Umschlag: Nachspiel lesen"
   },
-  "wahrheit_weglegen": "Weglegen",
+  "wahrheit_weglegen": "Schließen",
   "@wahrheit_weglegen": {
     "description": "Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt"
   },
-  "wahrheit_umschlag_offen": "Offener Umschlag: {name}",
+  "wahrheit_umschlag_offen": "Nachspiel: {name}",
   "@wahrheit_umschlag_offen": {
     "description": "Für Bildschirmleser",
     "placeholders": {
@@ -5560,82 +5598,10 @@
       }
     }
   },
-  "solo_genug_gehoert": "Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.",
-  "solo_am_rande": "Am Rande gehört",
-  "solo_am_rande_hinweis": "{anzahl, plural, one{Ein Gespräch, in dem niemand etwas zur Nacht sagt.} other{{anzahl} Gespräche, in denen niemand etwas zur Nacht sagt.}} Hör hinein, wenn du die Leute besser kennenlernen möchtest.",
-  "@solo_am_rande_hinweis": {"placeholders": {"anzahl": {"type": "int"}}},
-  "solo_am_rande_wer": "{name} mit {partner}",
-  "@solo_am_rande_wer": {"placeholders": {"name": {"type": "String"}, "partner": {"type": "String"}}},
-  "karte_hinweis_auf": "Anleitung einblenden",
-  "karte_hinweis_zu": "Anleitung ausblenden",
-  "solo_notiert": "Fürs Notizbuch",
-  "ermittlung_weiter": "Weiter",
-  "ermittlung_schliessen": "Schließen",
-  "ermittlung_neu_notiert": "Neu im Notizbuch",
-  "ermittlung_zeigen": "Etwas zeigen",
-  "ermittlung_sprechen": "Ansprechen",
-  "ermittlung_ding_oeffnen": "Öffnen",
-  "ermittlung_ding_schliessen": "Schließen",
-  "ermittlung_ding_nachsehen": "Nachsehen",
-  "ermittlung_ding_aufraeumen": "Aufräumen",
-  "ermittlung_ding_licht_aus": "Licht aus",
-  "ermittlung_ding_licht_an": "Licht an",
-  "ermittlung_ding_probieren": "Rütteln",
-  "ermittlung_verhoer": "Zur Rede stellen",
-  "ermittlung_runde": "Runde {runde} von {gesamt}",
-  "@ermittlung_runde": {"placeholders": {"runde": {"type": "int"}, "gesamt": {"type": "int"}}},
-  "ermittlung_geduld": "Geduld: {rest} von {gesamt}",
-  "@ermittlung_geduld": {"placeholders": {"rest": {"type": "int"}, "gesamt": {"type": "int"}}},
-  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.",
-  "ermittlung_hilfe": "Hilfe",
-  "ermittlung_mehr_hilfe": "Noch eine Hilfe",
-  "ermittlung_nachhaken": "Nachhaken",
-  "ermittlung_widersprechen": "Widersprechen",
-  "ermittlung_passt_nicht": "Daraus ergibt sich nichts. Etwas anderes gehört zusammen.",
-  "ermittlung_notizbuch": "Notizbuch",
-  "ermittlung_verbinden_anleitung": "Welche Notizen ergeben zusammen etwas Neues?",
-  "ermittlung_womit": "Was legst du vor?",
-  "ermittlung_alles": "Alles",
-  "ermittlung_dinge": "Funde",
-  "ermittlung_aussagen": "Aussagen",
-  "ermittlung_schriften": "Schriftstücke",
-  "ermittlung_gedanken": "Gedanken",
-  "ermittlung_notizbuch_leer": "Noch leer. Sieh dich um und sprich mit den Leuten.",
-  "ermittlung_verbinden": "Verbinden",
-  "ermittlung_abbrechen": "Abbrechen",
-  "ermittlung_passt_zusammen": "Das gehört zusammen",
-  "ermittlung_anstreichen": "Diese Stelle",
-  "ermittlung_nicht_die_stelle": "Das ist nicht die Stelle. Lies noch einmal genau.",
-  "ermittlung_ziele": "Was gerade zu tun ist",
-  "ermittlung_offene_schluesse": "{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}",
-  "@ermittlung_offene_schluesse": {"placeholders": {"n": {"type": "int"}}},
-  "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
-  "@ermittlung_am_rand": {"placeholders": {"da": {"type": "int"}, "alle": {"type": "int"}}},
-  "ermittlung_wohin": "Wohin?",
-  "ermittlung_entscheidung": "Deine Entscheidung",
-  "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",
-  "ermittlung_einreichen": "Bericht abschließen",
-  "ermittlung_bericht_falsch": "{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}",
-  "@ermittlung_bericht_falsch": {"placeholders": {"n": {"type": "int"}}},
-  "ermittlung_geschafft": "„{titel}“ ist geschafft",
-  "@ermittlung_geschafft": {"placeholders": {"titel": {"type": "String"}}},
-  "ermittlung_sterne": "{n} von drei Sternen",
-  "@ermittlung_sterne": {"placeholders": {"n": {"type": "int"}}},
-  "ermittlung_dauer": "Gespielt: {minuten} Minuten",
-  "@ermittlung_dauer": {"placeholders": {"minuten": {"type": "int"}}},
-  "ermittlung_zur_uebersicht": "Zur Akte",
-  "ermittlung_naechstes": "Nächstes Kapitel",
-  "ermittlung_noch_nicht": "So geht es noch nicht auf.",
-  "ermittlung_pruefen": "Prüfen",
-  "ermittlung_reihe_anleitung": "Tippe eine Zeile an, dann die Stelle, an die sie gehört.",
-  "ermittlung_zuordnen_anleitung": "Tippe eine Zeile an und wähle darunter das passende Kärtchen.",
-  "ermittlung_zurueckdrehen": "Zurückdrehen",
-  "ermittlung_weiterdrehen": "Weiterdrehen",
-  "ermittlung_fehler": "Dieses Kapitel lässt sich gerade nicht öffnen.",
-  "ermittlung_vorlegen": "Was zeigst du {name}?",
-  "@ermittlung_vorlegen": {"placeholders": {"name": {"type": "String"}}},
-  "ermittlung_du": "Du",
-  "ermittlung_bericht_schreiben": "Bericht schreiben",
+  "titel_taste": "Drück eine Taste",
+  "@titel_taste": {
+    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  },
   "detektei_akte_stand": "{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}",
   "@detektei_akte_stand": {
     "description": "Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte",
@@ -5648,13 +5614,41 @@
       }
     }
   },
-  "titel_taste": "Drück eine Taste",
-  "@titel_taste": {
-    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  "solo_genug_gehoert": "Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.",
+  "solo_am_rande": "Am Rande gehört",
+  "solo_am_rande_hinweis": "{anzahl, plural, one{Ein Gespräch, in dem niemand etwas zur Nacht sagt.} other{{anzahl} Gespräche, in denen niemand etwas zur Nacht sagt.}} Hör hinein, wenn du die Leute besser kennenlernen möchtest.",
+  "@solo_am_rande_hinweis": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
   },
-  "titel_wer": "Wer?",
-  "titel_warum": "Warum?",
-  "titel_womit": "Womit?",
+  "solo_am_rande_wer": "{name} mit {partner}",
+  "@solo_am_rande_wer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "karte_hinweis_auf": "Anleitung einblenden",
+  "karte_hinweis_zu": "Anleitung ausblenden",
+  "solo_notiert": "Fürs Notizbuch",
+  "start_spielen": "Spielen",
+  "start_ansehen": "Akte ansehen",
+  "start_akte_nummer": "Akte {n}",
+  "@start_akte_nummer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "start_eigener_abend": "Eigenen Abend planen",
   "handgriff_hand": "Hand",
   "@handgriff_hand": {
     "description": "Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt"
@@ -5819,24 +5813,36 @@
   "@handgriff_tat_woanders": {
     "description": "Einwand beim Abspielen, die Figur steht falsch",
     "placeholders": {
-      "zeit": {"type": "String"},
-      "name": {"type": "String"}
+      "zeit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tat_fehlt": "{zeit}: {name} fehlt noch.",
   "@handgriff_tat_fehlt": {
     "description": "Einwand beim Abspielen, die Figur ist nicht aufgestellt",
     "placeholders": {
-      "zeit": {"type": "String"},
-      "name": {"type": "String"}
+      "zeit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tat_nichthier": "{zeit}: {name} war gar nicht hier.",
   "@handgriff_tat_nichthier": {
     "description": "Einwand beim Abspielen, die Figur gehört nicht in den Raum",
     "placeholders": {
-      "zeit": {"type": "String"},
-      "name": {"type": "String"}
+      "zeit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tat_stimmt": "So war es",
@@ -5847,16 +5853,426 @@
   "@handgriff_tipp_figur": {
     "description": "Tipp beim Tathergang: eine Figur wird richtig hingestellt",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tipp_weg": "{name} war um diese Zeit nicht hier.",
   "@handgriff_tipp_weg": {
     "description": "Tipp beim Tathergang: eine Figur wird weggenommen",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
+  "handgriff_stand": "{n} von {m}",
+  "@handgriff_stand": {
+    "description": "Handgriff: so viele Spuren sind gefunden",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_titel": "Unter dem Tisch",
+  "@zettel_titel": {
+    "description": "Fenster für heimliche Zettel und Zwischenrufe im Online-Abend."
+  },
+  "zettel_knopf": "Zettel und Zwischenrufe",
+  "@zettel_knopf": {
+    "description": "Beschriftung des Knopfes, der die Zettel öffnet."
+  },
+  "zettel_fuer_dich": "{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}",
+  "@zettel_fuer_dich": {
+    "description": "Papierecke am Bildrand, wenn ungelesene Zettel da sind.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_unterwegs": "Unter dem Tisch wandert ein Zettel.",
+  "@zettel_unterwegs": {
+    "description": "Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt."
+  },
+  "zettel_alle_offen": "Alle Zettel liegen offen",
+  "@zettel_alle_offen": {
+    "description": "Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel."
+  },
+  "zettel_alle_titel": "Die Zettel des Abends",
+  "@zettel_alle_titel": {
+    "description": "Titel des Fensters in der Auflösung."
+  },
+  "zettel_alle_keine": "Heute Abend blieb alles über dem Tisch.",
+  "@zettel_alle_keine": {
+    "description": "In der Auflösung, wenn niemand einen Zettel geschrieben hat."
+  },
+  "zettel_post": "Für dich",
+  "@zettel_post": {
+    "description": "Überschrift über den erhaltenen Zetteln."
+  },
+  "zettel_auffalten": "Zettel auffalten",
+  "@zettel_auffalten": {
+    "description": "Ansage für Vorleseprogramme auf einem zugefalteten Zettel."
+  },
+  "zettel_schreiben": "Zettel zustecken",
+  "@zettel_schreiben": {
+    "description": "Überschrift über dem Schreiben eines Zettels."
+  },
+  "zettel_hinweis": "Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.",
+  "@zettel_hinweis": {
+    "description": "Regel unter der Überschrift."
+  },
+  "zettel_rest": "{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}",
+  "@zettel_rest": {
+    "description": "Wie viele Zettel dieser Platz noch schreiben darf.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_an": "An wen?",
+  "@zettel_an": {
+    "description": "Auswahl des Empfängers."
+  },
+  "zettel_was": "Was steht darauf?",
+  "@zettel_was": {
+    "description": "Auswahl des Satzes."
+  },
+  "zettel_wer": "Wen meinst du?",
+  "@zettel_wer": {
+    "description": "Auswahl der Figur im Satz."
+  },
+  "zettel_wo": "Welcher Ort?",
+  "@zettel_wo": {
+    "description": "Auswahl des Raums im Satz."
+  },
+  "zettel_unterschreiben": "Mit deinem Namen unterschreiben",
+  "@zettel_unterschreiben": {
+    "description": "Schalter: Der Empfänger erfährt, von wem der Zettel ist."
+  },
+  "zettel_zustecken": "Zustecken",
+  "@zettel_zustecken": {
+    "description": "Knopf, der den Zettel abschickt."
+  },
+  "zettel_zugesteckt": "Zugesteckt.",
+  "@zettel_zugesteckt": {
+    "description": "Kurze Meldung nach dem Abschicken."
+  },
+  "zettel_ohne_namen": "Ohne Unterschrift",
+  "@zettel_ohne_namen": {
+    "description": "Unter einem Zettel, dessen Absender geheim ist."
+  },
+  "zettel_runde": "Runde {runde}",
+  "@zettel_runde": {
+    "description": "Wann ein Zettel zugesteckt wurde.",
+    "placeholders": {
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_von_an": "{von} an {an}",
+  "@zettel_von_an": {
+    "description": "Absender und Empfänger in der Auflösung.",
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "an": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_gelesen": "{name} hat deinen Zettel gelesen",
+  "@zettel_an_gelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_ungelesen": "{name} hat deinen Zettel noch nicht gelesen",
+  "@zettel_an_ungelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_weissWas": "Ich weiß, was du getan hast.",
+  "@zettel_satz_weissWas": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_luegst": "Du lügst.",
+  "@zettel_satz_luegst": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_schweige": "Ich sage nichts. Noch nicht.",
+  "@zettel_satz_schweige": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_angebot": "Ich habe einen Vorschlag für dich.",
+  "@zettel_satz_angebot": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_hilfe": "Hilf mir, dann helfe ich dir.",
+  "@zettel_satz_hilfe": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_zusammen": "Lass uns zusammenhalten.",
+  "@zettel_satz_zusammen": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_beobachtet": "Du wirst beobachtet.",
+  "@zettel_satz_beobachtet": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ablenken": "Lenk die anderen ab.",
+  "@zettel_satz_ablenken": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_verzeih": "Es tut mir leid.",
+  "@zettel_satz_verzeih": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_danke": "Danke. Das vergesse ich dir nicht.",
+  "@zettel_satz_danke": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ja": "Ja.",
+  "@zettel_satz_ja": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_nein": "Nein.",
+  "@zettel_satz_nein": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_traueNicht": "Trau {figur} nicht.",
+  "@zettel_satz_traueNicht": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_luegt": "{figur} lügt.",
+  "@zettel_satz_luegt": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_gesehen": "Ich habe {figur} gesehen.",
+  "@zettel_satz_gesehen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_fragNoch": "Frag {figur} noch einmal.",
+  "@zettel_satz_fragNoch": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_treffen": "Treffpunkt: {ort}.",
+  "@zettel_satz_treffen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_schauNach": "Schau noch einmal nach. Ort: {ort}.",
+  "@zettel_satz_schauNach": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_warDort": "{figur} war dort. Ort: {ort}.",
+  "@zettel_satz_warDort": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      },
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "ruf_titel": "Dazwischenrufen",
+  "@ruf_titel": {
+    "description": "Überschrift über den Zwischenrufen."
+  },
+  "ruf_oh": "Oho!",
+  "@ruf_oh": {
+    "description": "Zwischenruf."
+  },
+  "ruf_verdacht": "Verdächtig!",
+  "@ruf_verdacht": {
+    "description": "Zwischenruf."
+  },
+  "ruf_unsinn": "Unsinn!",
+  "@ruf_unsinn": {
+    "description": "Zwischenruf."
+  },
+  "ruf_bravo": "Bravo!",
+  "@ruf_bravo": {
+    "description": "Zwischenruf."
+  },
+  "ruf_ruhe": "Ruhe!",
+  "@ruf_ruhe": {
+    "description": "Zwischenruf."
+  },
+  "online_fehler_zettel_leer": "In dieser Runde hast du keinen Zettel mehr.",
+  "@online_fehler_zettel_leer": {
+    "description": "Meldung, wenn die Zettel der Runde verbraucht sind."
+  },
+  "online_fehler_zu_schnell": "Einen Moment, gleich darfst du wieder rufen.",
+  "@online_fehler_zu_schnell": {
+    "description": "Meldung bei zu schnellen Zwischenrufen."
+  },
+  "profil_reiter_detektiv": "Detektiv",
+  "@profil_reiter_detektiv": {
+    "description": "Reiter im Profil: Kleidung und Klasse."
+  },
+  "profil_reiter_musik": "Musik",
+  "@profil_reiter_musik": {
+    "description": "Reiter im Profil: die Plattenkiste."
+  },
+  "profil_reiter_einstellungen": "Einstellungen",
+  "@profil_reiter_einstellungen": {
+    "description": "Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand."
+  },
+  "profil_medaillen": "Medaillen",
+  "@profil_medaillen": {
+    "description": "Überschrift über den Erfolgen im Profil."
+  },
+  "profil_fach_kleidung": "Kleidung",
+  "@profil_fach_kleidung": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_gesicht": "Gesicht",
+  "@profil_fach_gesicht": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_haare": "Haare",
+  "@profil_fach_haare": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_wuerfeln": "Aussehen auswürfeln",
+  "@profil_wuerfeln": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_schal": "Schal",
+  "@profil_schal": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege": "Züge",
+  "@profil_zuege": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_markant": "Markant",
+  "@profil_zuege_markant": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_weich": "Weich",
+  "@profil_zuege_weich": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haut": "Hautton",
+  "@profil_haut": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart": "Bart",
+  "@profil_bart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_ohne": "Ohne",
+  "@profil_bart_ohne": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_schnurrbart": "Schnurrbart",
+  "@profil_bart_schnurrbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_vollbart": "Vollbart",
+  "@profil_bart_vollbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_brille": "Brille",
+  "@profil_brille": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur": "Frisur",
+  "@profil_frisur": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haarfarbe": "Haarfarbe",
+  "@profil_haarfarbe": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_kurz": "Kurz",
+  "@profil_frisur_kurz": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_seitenscheitel": "Scheitel",
+  "@profil_frisur_seitenscheitel": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zurueck": "Gekämmt",
+  "@profil_frisur_zurueck": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_locken": "Locken",
+  "@profil_frisur_locken": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_lang": "Lang",
+  "@profil_frisur_lang": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zopf": "Zopf",
+  "@profil_frisur_zopf": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_glatze": "Glatze",
+  "@profil_frisur_glatze": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_ton": "Ton {n}",
+  "@profil_ton": {
+    "description": "Farbfeld für Haut oder Haar, nur für Vorleseprogramme.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "karten_blatt_vorige": "Vorige Karte",
+  "karten_blatt_naechste": "Nächste Karte",
   "handgriff_dietrich_hilfe": "Halte einen Stift gedrückt und schieb ihn langsam hoch.",
   "@handgriff_dietrich_hilfe": {
     "description": "Hilfe beim Schlossknacken, am Anfang"
@@ -5921,31 +6337,26 @@
   "@handgriff_tipp_zahl": {
     "description": "Tipp am Tresor beim Lauschen",
     "placeholders": {
-      "von": {"type": "String"},
-      "bis": {"type": "String"}
+      "von": {
+        "type": "String"
+      },
+      "bis": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tipp_code": "Die {nr}. Zahl ist {zahl}.",
   "@handgriff_tipp_code": {
     "description": "Tipp am Tresor, wenn man die Zahlen kennen kann",
     "placeholders": {
-      "nr": {"type": "String"},
-      "zahl": {"type": "String"}
-    }
-  },
-  "handgriff_stand": "{n} von {m}",
-  "@handgriff_stand": {
-    "description": "Handgriff: so viele Spuren sind gefunden",
-    "placeholders": {
-      "n": {
-        "type": "int"
+      "nr": {
+        "type": "String"
       },
-      "m": {
-        "type": "int"
+      "zahl": {
+        "type": "String"
       }
     }
   },
-  "ermittlung_luecke": "Lücke",
   "schleichen_lauschen_naeher": "Geh näher heran, aber bleib aus den gelben Blickfeldern.",
   "@schleichen_lauschen_naeher": {
     "description": "Belauschen: noch zu weit weg, man versteht nichts"
@@ -6010,74 +6421,6 @@
       }
     }
   },
-  "geschichte_beginnen": "Geschichte beginnen",
-  "@geschichte_beginnen": {"description": "Große Geschichte: Knopf vor dem ersten Kapitel"},
-  "geschichte_weiter": "Weiterspielen",
-  "@geschichte_weiter": {"description": "Große Geschichte: Knopf zum nächsten Kapitel"},
-  "geschichte_als_naechstes": "Als Nächstes",
-  "@geschichte_als_naechstes": {"description": "Große Geschichte: Zeile über dem nächsten Kapitel"},
-  "geschichte_fortschritt": "{fertig} von {alle} Kapiteln gelöst",
-  "@geschichte_fortschritt": {"description": "Große Geschichte: Fortschritt", "placeholders": {"fertig": {"type": "int"}, "alle": {"type": "int"}}},
-  "geschichte_geloest": "Gelöst",
-  "@geschichte_geloest": {"description": "Große Geschichte: Stempel auf einem fertigen Teil"},
-  "geschichte_offen": "Offen",
-  "@geschichte_offen": {"description": "Große Geschichte: Teil ist spielbar"},
-  "geschichte_versiegelt": "Noch versiegelt",
-  "@geschichte_versiegelt": {"description": "Große Geschichte: Teil oder Kapitel ist noch nicht dran"},
-  "geschichte_kommt_noch": "Diese Akte liegt noch beim Buchbinder.",
-  "@geschichte_kommt_noch": {"description": "Große Geschichte: zu diesem Teil gibt es noch keine Kapitel"},
-  "geschichte_kapitel": "Kapitel {nr}: {titel}",
-  "@geschichte_kapitel": {"description": "Große Geschichte: Kapitel in der Liste", "placeholders": {"nr": {"type": "int"}, "titel": {"type": "String"}}},
-  "geschichte_kapitel_zu": "Kapitel {nr}",
-  "@geschichte_kapitel_zu": {"description": "Große Geschichte: versiegeltes Kapitel, ohne Titel", "placeholders": {"nr": {"type": "int"}}},
-  "geschichte_minuten": "Etwa {minuten} Minuten.",
-  "@geschichte_minuten": {"description": "Große Geschichte: Spielzeit eines Kapitels", "placeholders": {"minuten": {"type": "int"}}},
-  "geschichte_fehler": "Dieses Blatt lässt sich gerade nicht öffnen.",
-  "@geschichte_fehler": {"description": "Große Geschichte: Inhalt fehlt oder ist nicht lesbar"},
-  "geschichte_nachtradio": "Nachtradio",
-  "@geschichte_nachtradio": {"description": "Name der Sendung von Marcy Ellison"},
-  "geschichte_folge": "Folge {nr}",
-  "@geschichte_folge": {"description": "Nachtradio: Nummer der Folge", "placeholders": {"nr": {"type": "int"}}},
-  "geschichte_mitschrift": "Mitschrift der Sendung",
-  "@geschichte_mitschrift": {"description": "Nachtradio: Kopf der Mitschrift"},
-  "geschichte_weiterhoeren": "Weiter zuhören",
-  "@geschichte_weiterhoeren": {"description": "Nachtradio: zeigt den nächsten Absatz der Sendung"},
-  "geschichte_einschalten": "Radio einschalten",
-  "@geschichte_einschalten": {"description": "Nachtradio: startet die Sendung"},
-  "geschichte_lieber_lesen": "Lieber lesen",
-  "@geschichte_lieber_lesen": {"description": "Nachtradio: zeigt die ganze Mitschrift, ohne zu hören"},
-  "geschichte_radio_bereit": "Das Radio steht bereit. Die Eule wartet.",
-  "@geschichte_radio_bereit": {"description": "Nachtradio: steht im leeren Blatt, bevor die Sendung läuft"},
-  "geschichte_marlies_fragt": "Marlies fragt",
-  "@geschichte_marlies_fragt": {"description": "Nachtradio: Zeile über der Frage, was gefehlt hat"},
-  "geschichte_radio_neu": "Marcy Ellison erzählt, was bisher geschah.",
-  "@geschichte_radio_neu": {"description": "Übersicht: Hinweis auf eine neue Folge"},
-  "geschichte_luecke_bemerkt": "Du hast bemerkt, was gefehlt hat.",
-  "@geschichte_luecke_bemerkt": {"description": "Übersicht: Frage zur Folge richtig beantwortet"},
-  "geschichte_antwort_waehlen": "Wähle eine Antwort",
-  "@geschichte_antwort_waehlen": {"description": "Frage: Knopf, solange nichts gewählt ist"},
-  "geschichte_antwort_pruefen": "So muss es sein",
-  "@geschichte_antwort_pruefen": {"description": "Frage: Knopf, prüft die gewählte Antwort"},
-  "geschichte_richtig": "Richtig",
-  "@geschichte_richtig": {"description": "Frage: Vorlesetext der richtigen Antwort"},
-  "geschichte_falsch": "Kann nicht sein",
-  "@geschichte_falsch": {"description": "Frage: Vorlesetext einer falschen Antwort"},
-  "geschichte_zustellung": "Zustellung",
-  "@geschichte_zustellung": {"description": "Nebenfall: ein halbes Blatt, das jemandem fehlt"},
-  "geschichte_zustellungen": "Zustellungen",
-  "@geschichte_zustellungen": {"description": "Übersicht: Überschrift über den Nebenfällen"},
-  "geschichte_zustellungen_text": "Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.",
-  "@geschichte_zustellungen_text": {"description": "Übersicht: Erklärung der Nebenfälle"},
-  "geschichte_erst_lesen": "Öffne zuerst alle Fundstücke.",
-  "@geschichte_erst_lesen": {"description": "Zustellung: Fragen erscheinen erst nach dem Lesen"},
-  "geschichte_schritt": "Frage {nr} von {alle}",
-  "@geschichte_schritt": {"description": "Zustellung: Zähler über der Frage", "placeholders": {"nr": {"type": "int"}, "alle": {"type": "int"}}},
-  "geschichte_zustellen": "Walter losschicken",
-  "@geschichte_zustellen": {"description": "Zustellung: Knopf, das ganze Blatt wird zugestellt"},
-  "geschichte_zugestellt": "Zugestellt",
-  "@geschichte_zugestellt": {"description": "Zustellung: Stempel und Zeile, wenn sie erledigt ist"},
-  "geschichte_antwort_von": "Antwort von {name}",
-  "@geschichte_antwort_von": {"description": "Zustellung: Kopf des Antwortbriefs", "placeholders": {"name": {"type": "String"}}},
   "selbst_knopf": "Selbst nachsehen",
   "@selbst_knopf": {
     "description": "Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab"
@@ -6234,6 +6577,358 @@
   "@handgriff_stimme_tipp_weg": {
     "description": "Handgriff Tonband: erste Anleitung"
   },
+  "pult_reiter_ablauf": "Ablauf",
+  "@pult_reiter_ablauf": {
+    "description": "Klangpult: Reiter mit den Schritten des Abends"
+  },
+  "pult_naechster": "Nächster Schritt",
+  "@pult_naechster": {
+    "description": "Klangpult: Knopf, der zum nächsten Schritt des Abends springt"
+  },
+  "notizbuch_alle": "Alle",
+  "@notizbuch_alle": {
+    "description": "Notizbuch: Filter über alle Personen"
+  },
+  "notizbuch_aussagen": "Aussagen",
+  "@notizbuch_aussagen": {
+    "description": "Notizbuch: Reiter mit den Antworten und Aussagen"
+  },
+  "notizbuch_funde": "Funde",
+  "@notizbuch_funde": {
+    "description": "Notizbuch: Reiter mit den Funden"
+  },
+  "notizbuch_wuerfe": "Würfe",
+  "@notizbuch_wuerfe": {
+    "description": "Notizbuch: Reiter mit dem Würfelprotokoll"
+  },
+  "notizbuch_filter": "Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.",
+  "@notizbuch_filter": {
+    "description": "Notizbuch: Hinweis über den Gesichtern zum Filtern"
+  },
+  "notizbuch_nichts": "Zu {name} steht hier noch nichts.",
+  "@notizbuch_nichts": {
+    "description": "Notizbuch: Mit gewählter Person gibt es in diesem Teil keinen Eintrag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_markieren": "Tippe auf einen Satz, um ihn anzustreichen.",
+  "@tagesfall_markieren": {
+    "description": "Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen."
+  },
+  "ermittlung_weiter": "Weiter",
+  "ermittlung_schliessen": "Schließen",
+  "ermittlung_neu_notiert": "Neu im Notizbuch",
+  "ermittlung_zeigen": "Etwas zeigen",
+  "ermittlung_sprechen": "Ansprechen",
+  "ermittlung_ding_oeffnen": "Öffnen",
+  "ermittlung_ding_schliessen": "Schließen",
+  "ermittlung_ding_nachsehen": "Nachsehen",
+  "ermittlung_ding_aufraeumen": "Aufräumen",
+  "ermittlung_ding_licht_aus": "Licht aus",
+  "ermittlung_ding_licht_an": "Licht an",
+  "ermittlung_ding_probieren": "Rütteln",
+  "ermittlung_verhoer": "Zur Rede stellen",
+  "ermittlung_runde": "Runde {runde} von {gesamt}",
+  "@ermittlung_runde": {
+    "placeholders": {
+      "runde": {
+        "type": "int"
+      },
+      "gesamt": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_geduld": "Geduld: {rest} von {gesamt}",
+  "@ermittlung_geduld": {
+    "placeholders": {
+      "rest": {
+        "type": "int"
+      },
+      "gesamt": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.",
+  "ermittlung_hilfe": "Hilfe",
+  "ermittlung_mehr_hilfe": "Noch eine Hilfe",
+  "ermittlung_nachhaken": "Nachhaken",
+  "ermittlung_widersprechen": "Widersprechen",
+  "ermittlung_passt_nicht": "Daraus ergibt sich nichts. Etwas anderes gehört zusammen.",
+  "ermittlung_notizbuch": "Notizbuch",
+  "ermittlung_verbinden_anleitung": "Welche Notizen ergeben zusammen etwas Neues?",
+  "ermittlung_womit": "Was legst du vor?",
+  "ermittlung_alles": "Alles",
+  "ermittlung_dinge": "Funde",
+  "ermittlung_aussagen": "Aussagen",
+  "ermittlung_schriften": "Schriftstücke",
+  "ermittlung_gedanken": "Gedanken",
+  "ermittlung_notizbuch_leer": "Noch leer. Sieh dich um und sprich mit den Leuten.",
+  "ermittlung_verbinden": "Verbinden",
+  "ermittlung_abbrechen": "Abbrechen",
+  "ermittlung_passt_zusammen": "Das gehört zusammen",
+  "ermittlung_anstreichen": "Diese Stelle",
+  "ermittlung_nicht_die_stelle": "Das ist nicht die Stelle. Lies noch einmal genau.",
+  "ermittlung_ziele": "Was gerade zu tun ist",
+  "ermittlung_offene_schluesse": "{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}",
+  "@ermittlung_offene_schluesse": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
+  "@ermittlung_am_rand": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_wohin": "Wohin?",
+  "ermittlung_entscheidung": "Deine Entscheidung",
+  "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",
+  "ermittlung_einreichen": "Bericht abschließen",
+  "ermittlung_bericht_falsch": "{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}",
+  "@ermittlung_bericht_falsch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_geschafft": "„{titel}“ ist geschafft",
+  "@ermittlung_geschafft": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_sterne": "{n} von drei Sternen",
+  "@ermittlung_sterne": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_dauer": "Gespielt: {minuten} Minuten",
+  "@ermittlung_dauer": {
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_zur_uebersicht": "Zur Akte",
+  "ermittlung_naechstes": "Nächstes Kapitel",
+  "ermittlung_noch_nicht": "So geht es noch nicht auf.",
+  "ermittlung_pruefen": "Prüfen",
+  "ermittlung_reihe_anleitung": "Tippe eine Zeile an, dann die Stelle, an die sie gehört.",
+  "ermittlung_zuordnen_anleitung": "Tippe eine Zeile an und wähle darunter das passende Kärtchen.",
+  "ermittlung_zurueckdrehen": "Zurückdrehen",
+  "ermittlung_weiterdrehen": "Weiterdrehen",
+  "ermittlung_fehler": "Dieses Kapitel lässt sich gerade nicht öffnen.",
+  "ermittlung_vorlegen": "Was zeigst du {name}?",
+  "@ermittlung_vorlegen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_du": "Du",
+  "ermittlung_bericht_schreiben": "Bericht schreiben",
+  "ermittlung_luecke": "Lücke",
+  "geschichte_beginnen": "Geschichte beginnen",
+  "@geschichte_beginnen": {
+    "description": "Große Geschichte: Knopf vor dem ersten Kapitel"
+  },
+  "geschichte_weiter": "Weiterspielen",
+  "@geschichte_weiter": {
+    "description": "Große Geschichte: Knopf zum nächsten Kapitel"
+  },
+  "geschichte_als_naechstes": "Als Nächstes",
+  "@geschichte_als_naechstes": {
+    "description": "Große Geschichte: Zeile über dem nächsten Kapitel"
+  },
+  "geschichte_fortschritt": "{fertig} von {alle} Kapiteln gelöst",
+  "@geschichte_fortschritt": {
+    "description": "Große Geschichte: Fortschritt",
+    "placeholders": {
+      "fertig": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_geloest": "Gelöst",
+  "@geschichte_geloest": {
+    "description": "Große Geschichte: Stempel auf einem fertigen Teil"
+  },
+  "geschichte_offen": "Offen",
+  "@geschichte_offen": {
+    "description": "Große Geschichte: Teil ist spielbar"
+  },
+  "geschichte_versiegelt": "Noch versiegelt",
+  "@geschichte_versiegelt": {
+    "description": "Große Geschichte: Teil oder Kapitel ist noch nicht dran"
+  },
+  "geschichte_kommt_noch": "Diese Akte liegt noch beim Buchbinder.",
+  "@geschichte_kommt_noch": {
+    "description": "Große Geschichte: zu diesem Teil gibt es noch keine Kapitel"
+  },
+  "geschichte_kapitel": "Kapitel {nr}: {titel}",
+  "@geschichte_kapitel": {
+    "description": "Große Geschichte: Kapitel in der Liste",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "geschichte_kapitel_zu": "Kapitel {nr}",
+  "@geschichte_kapitel_zu": {
+    "description": "Große Geschichte: versiegeltes Kapitel, ohne Titel",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_minuten": "Etwa {minuten} Minuten.",
+  "@geschichte_minuten": {
+    "description": "Große Geschichte: Spielzeit eines Kapitels",
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_fehler": "Dieses Blatt lässt sich gerade nicht öffnen.",
+  "@geschichte_fehler": {
+    "description": "Große Geschichte: Inhalt fehlt oder ist nicht lesbar"
+  },
+  "geschichte_nachtradio": "Nachtradio",
+  "@geschichte_nachtradio": {
+    "description": "Name der Sendung von Marcy Ellison"
+  },
+  "geschichte_folge": "Folge {nr}",
+  "@geschichte_folge": {
+    "description": "Nachtradio: Nummer der Folge",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_mitschrift": "Mitschrift der Sendung",
+  "@geschichte_mitschrift": {
+    "description": "Nachtradio: Kopf der Mitschrift"
+  },
+  "geschichte_weiterhoeren": "Weiter zuhören",
+  "@geschichte_weiterhoeren": {
+    "description": "Nachtradio: zeigt den nächsten Absatz der Sendung"
+  },
+  "geschichte_einschalten": "Radio einschalten",
+  "@geschichte_einschalten": {
+    "description": "Nachtradio: startet die Sendung"
+  },
+  "geschichte_lieber_lesen": "Lieber lesen",
+  "@geschichte_lieber_lesen": {
+    "description": "Nachtradio: zeigt die ganze Mitschrift, ohne zu hören"
+  },
+  "geschichte_radio_bereit": "Das Radio steht bereit. Die Eule wartet.",
+  "@geschichte_radio_bereit": {
+    "description": "Nachtradio: steht im leeren Blatt, bevor die Sendung läuft"
+  },
+  "geschichte_marlies_fragt": "Marlies fragt",
+  "@geschichte_marlies_fragt": {
+    "description": "Nachtradio: Zeile über der Frage, was gefehlt hat"
+  },
+  "geschichte_radio_neu": "Marcy Ellison erzählt, was bisher geschah.",
+  "@geschichte_radio_neu": {
+    "description": "Übersicht: Hinweis auf eine neue Folge"
+  },
+  "geschichte_luecke_bemerkt": "Du hast bemerkt, was gefehlt hat.",
+  "@geschichte_luecke_bemerkt": {
+    "description": "Übersicht: Frage zur Folge richtig beantwortet"
+  },
+  "geschichte_antwort_waehlen": "Wähle eine Antwort",
+  "@geschichte_antwort_waehlen": {
+    "description": "Frage: Knopf, solange nichts gewählt ist"
+  },
+  "geschichte_antwort_pruefen": "So muss es sein",
+  "@geschichte_antwort_pruefen": {
+    "description": "Frage: Knopf, prüft die gewählte Antwort"
+  },
+  "geschichte_richtig": "Richtig",
+  "@geschichte_richtig": {
+    "description": "Frage: Vorlesetext der richtigen Antwort"
+  },
+  "geschichte_falsch": "Kann nicht sein",
+  "@geschichte_falsch": {
+    "description": "Frage: Vorlesetext einer falschen Antwort"
+  },
+  "geschichte_zustellung": "Zustellung",
+  "@geschichte_zustellung": {
+    "description": "Nebenfall: ein halbes Blatt, das jemandem fehlt"
+  },
+  "geschichte_zustellungen": "Zustellungen",
+  "@geschichte_zustellungen": {
+    "description": "Übersicht: Überschrift über den Nebenfällen"
+  },
+  "geschichte_zustellungen_text": "Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.",
+  "@geschichte_zustellungen_text": {
+    "description": "Übersicht: Erklärung der Nebenfälle"
+  },
+  "geschichte_erst_lesen": "Öffne zuerst alle Fundstücke.",
+  "@geschichte_erst_lesen": {
+    "description": "Zustellung: Fragen erscheinen erst nach dem Lesen"
+  },
+  "geschichte_schritt": "Frage {nr} von {alle}",
+  "@geschichte_schritt": {
+    "description": "Zustellung: Zähler über der Frage",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_zustellen": "Walter losschicken",
+  "@geschichte_zustellen": {
+    "description": "Zustellung: Knopf, das ganze Blatt wird zugestellt"
+  },
+  "geschichte_zugestellt": "Zugestellt",
+  "@geschichte_zugestellt": {
+    "description": "Zustellung: Stempel und Zeile, wenn sie erledigt ist"
+  },
+  "geschichte_antwort_von": "Antwort von {name}",
+  "@geschichte_antwort_von": {
+    "description": "Zustellung: Kopf des Antwortbriefs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_titel": "Gemeinsam ermitteln",
   "gemeinsam_text": "Spielt die Geschichte zu zweit, zu dritt oder zu viert, jeder am eigenen Gerät. Was einer findet, wissen alle.",
   "gemeinsam_oeffnen": "Runde eröffnen",
@@ -6242,7 +6937,13 @@
   "gemeinsam_code": "Euer Rundencode",
   "gemeinsam_code_hinweis": "Gib ihn den anderen weiter. Er bleibt gleich, auch beim nächsten Mal.",
   "gemeinsam_moechte_rein": "{name} möchte mitermitteln.",
-  "@gemeinsam_moechte_rein": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_moechte_rein": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_reinlassen": "Hereinlassen",
   "gemeinsam_abweisen": "Nicht jetzt",
   "gemeinsam_klopft": "Du klopfst an …",
@@ -6252,7 +6953,13 @@
   "gemeinsam_abgelehnt": "Diesmal bleibt die Tür zu. Frag noch einmal nach, ob du dabei sein kannst.",
   "gemeinsam_voll": "Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.",
   "gemeinsam_warte_kapitel": "{name} schlägt gleich ein Kapitel auf.",
-  "@gemeinsam_warte_kapitel": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_warte_kapitel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_kapitel": "Welches Kapitel?",
   "gemeinsam_aufschlagen": "Kapitel aufschlagen",
   "gemeinsam_wieder": "Ihr macht dort weiter, wo ihr aufgehört habt.",
@@ -6262,9 +6969,21 @@
   "gemeinsam_du": "Du",
   "gemeinsam_weg": "gerade nicht da",
   "gemeinsam_tut_verhoer": "verhört {person}",
-  "@gemeinsam_tut_verhoer": {"placeholders": {"person": {"type": "String"}}},
+  "@gemeinsam_tut_verhoer": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_tut_gespraech": "spricht mit {person}",
-  "@gemeinsam_tut_gespraech": {"placeholders": {"person": {"type": "String"}}},
+  "@gemeinsam_tut_gespraech": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_tut_raetsel": "knobelt an etwas",
   "gemeinsam_tut_bericht": "schreibt am Bericht",
   "gemeinsam_tut_notizbuch": "liest im Notizbuch",
@@ -6276,13 +6995,43 @@
   "gemeinsam_mitlesen_alles": "Alles nachlesen",
   "gemeinsam_mitlesen_leer": "Nichts verpasst. Was die anderen erleben, während du woanders bist, steht später hier.",
   "gemeinsam_fragt": "{name}: {text}",
-  "@gemeinsam_fragt": {"placeholders": {"name": {"type": "String"}, "text": {"type": "String"}}},
+  "@gemeinsam_fragt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_zeigt": "{name} zeigt: {text}",
-  "@gemeinsam_zeigt": {"placeholders": {"name": {"type": "String"}, "text": {"type": "String"}}},
+  "@gemeinsam_zeigt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_hakt_nach": "{name} hakt nach",
-  "@gemeinsam_hakt_nach": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_hakt_nach": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_widerspricht": "{name} widerspricht",
-  "@gemeinsam_widerspricht": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_widerspricht": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_zuruf_schau": "Schau mal hier!",
   "gemeinsam_zuruf_komm": "Komm zu mir!",
   "gemeinsam_zuruf_gefunden": "Ich hab was!",
@@ -6293,26 +7042,89 @@
   "gemeinsam_zeigen_hinweis": "Drück lange auf den Boden, um den anderen eine Stelle zu zeigen.",
   "gemeinsam_wahl": "Entscheidet zusammen",
   "gemeinsam_fehlt": "Es fehlt noch: {namen}",
-  "@gemeinsam_fehlt": {"placeholders": {"namen": {"type": "String"}}},
+  "@gemeinsam_fehlt": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_uneinig": "Ihr seid euch nicht einig. Redet darüber, oder lasst die Würfel entscheiden.",
   "gemeinsam_wuerfeln": "Würfeln",
   "gemeinsam_ohne": "Nicht länger warten",
   "gemeinsam_wurf": "Die höchste Zahl entscheidet.",
   "gemeinsam_entschieden": "Eure Entscheidung: {text}",
-  "@gemeinsam_entschieden": {"placeholders": {"text": {"type": "String"}}},
+  "@gemeinsam_entschieden": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_geloest": "{name} hat es gelöst.",
-  "@gemeinsam_geloest": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_geloest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_da": "{name} ist dabei.",
-  "@gemeinsam_da": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_da": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_gegangen": "{name} ist gerade weg.",
-  "@gemeinsam_gegangen": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_gegangen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_getrennt": "Keine Verbindung. Du kannst weiterspielen, später gleicht sich alles ab.",
   "gemeinsam_naechstes": "{name} schlägt das nächste Kapitel auf.",
-  "@gemeinsam_naechstes": {"placeholders": {"name": {"type": "String"}}},
+  "@gemeinsam_naechstes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_einladung": "Ermittelst du mit mir in Mordakte? {link}\nRundencode: {code}",
-  "@gemeinsam_einladung": {"placeholders": {"link": {"type": "String"}, "code": {"type": "String"}}},
+  "@gemeinsam_einladung": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_neu_fakt": "{name} hat gefunden: {text}",
-  "@gemeinsam_neu_fakt": {"placeholders": {"name": {"type": "String"}, "text": {"type": "String"}}},
+  "@gemeinsam_neu_fakt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "gemeinsam_neu_mehr": "{name} hat {zahl} Dinge gefunden",
-  "@gemeinsam_neu_mehr": {"placeholders": {"name": {"type": "String"}, "zahl": {"type": "int"}}}
+  "@gemeinsam_neu_mehr": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "zahl": {
+        "type": "int"
+      }
+    }
+  }
 }

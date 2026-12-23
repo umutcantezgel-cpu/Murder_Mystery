@@ -79,7 +79,7 @@ void main() {
     for (var i = 0; i < kennungen.length; i++) {
       expect(s.dia, i);
       expect(find.byType(DiashowAnsicht), findsOneWidget);
-      expect(find.text(s.ui('ui.intro.bild', {'nr': '${i + 1}', 'anzahl': '6'}).toUpperCase()), findsOneWidget);
+      expect(find.text(s.ui('ui.intro.bild', {'nr': '${i + 1}', 'anzahl': '6'})), findsOneWidget);
       for (var j = 0; j < kennungen.length; j++) {
         expect(_text(s, kennungen[j]), j == i ? findsOneWidget : findsNothing, reason: 'Bild $i, Text $j');
       }
@@ -142,7 +142,7 @@ void main() {
     await t.ensureVisible(find.byKey(const ValueKey('dia-naechstes')));
     await t.tap(find.byKey(const ValueKey('dia-naechstes')));
     await t.pump();
-    expect(find.text(s.ui('ui.intro.bild', {'nr': '2', 'anzahl': '6'}).toUpperCase()), findsOneWidget);
+    expect(find.text(s.ui('ui.intro.bild', {'nr': '2', 'anzahl': '6'})), findsOneWidget);
     expect(_text(s, s.erzaehler[1]), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox.shrink());
@@ -157,9 +157,8 @@ void main() {
       await _zeige(t, s);
       expect(find.byType(DiashowAnsicht), findsNothing, reason: d.fall);
       expect(find.byKey(const ValueKey('dia-naechstes')), findsNothing, reason: d.fall);
-      for (final k in s.erzaehler.where(s.hatText)) {
-        expect(_text(s, k), findsOneWidget, reason: '${d.fall}: $k');
-      }
+      // Ohne Bilder spricht der Erzähler einen Baustein nach dem anderen.
+      await erzaehlerSpricht(t, s.erzaehler.where(s.hatText).map(s.text));
       await t.pumpWidget(const SizedBox.shrink());
     }
   });

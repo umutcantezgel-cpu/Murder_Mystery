@@ -22,7 +22,7 @@ void main() {
               ),
               child: MRahmen(
                 titel: titel,
-                untertitel: 'Ein Satz, der erklärt, was in diesem Abschnitt zu tun ist. ' * 3,
+                untertitel: 'Ein Satz, der erklärt, was in diesem Abschnitt zu tun ist. ' * 2,
                 aktionen: [
                   MKnopf(text: 'Weiter', onPressed: () {}),
                   MKnopf(text: 'Zurück', art: MKnopfArt.zweit, onPressed: () {}),

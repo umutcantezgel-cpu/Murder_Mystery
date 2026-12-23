@@ -48,9 +48,6 @@ class TitelBildschirm extends StatelessWidget {
     return MAktenmappe(
       reiter: akte.sigel,
       farbe: context.farben.akzent,
-      siegel: akte.sigel,
-      blaetter: 3,
-      neigung: -0.008,
       padding: EdgeInsets.fromLTRB(breite < 400 ? 14 : 22, 28, breite < 400 ? 14 : 22, 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

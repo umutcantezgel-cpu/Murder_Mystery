@@ -288,7 +288,6 @@ Future<void> zeigeRollenUebersicht(
   final l = L.of(context);
   return showDialog<void>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) => MKarteikartenDialog(
       titel: l.rollen_uebersicht_titel,
       inhalt: RollenUebersicht(

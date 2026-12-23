@@ -19,7 +19,7 @@ import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/erzaehler_ausgabe.dart';
 import 'package:mordakte/party/party_seite.dart';
 import 'package:mordakte/party/sitzung.dart';
-import 'package:mordakte/stil/stil.dart' show MFotoabzug;
+import 'package:mordakte/ui/widgets/portrait.dart' show LebendesPortrait;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'erzaehl_hilfe.dart';
@@ -146,7 +146,7 @@ void main() {
     await _zeige(t, PartyAblauf(sitzung: s));
     expect(find.byType(EinstimmungBildschirm), findsOneWidget);
     final e = s.einstimmung!;
-    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorgeschichte, '1', '${e.von}').toUpperCase()), findsOneWidget);
+    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorgeschichte, '1', '${e.von}')), findsOneWidget);
     expect(find.text(s.ui(e.titel)), findsOneWidget);
     expect(find.text(s.text(e.kennung)), findsOneWidget, reason: 'Solo steht der Text offen');
     expect(find.byType(VorstellungsKarte), findsNothing);
@@ -156,12 +156,11 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     final ahmet = s.einstimmung!;
-    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorstellung, '2', '${ahmet.von}').toUpperCase()), findsOneWidget);
-    expect(find.text(s.ui(Einstimmung.vorstellungTitel)), findsOneWidget, reason: 'Titel der Vorstellung');
+    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorstellung, '2', '${ahmet.von}')), findsOneWidget);
     expect(_inKarte(find.text(s.figurName('ahmet'))), findsOneWidget);
-    expect(_inKarte(find.text(s.figurTitel('ahmet'))), findsOneWidget);
+    expect(_inKarte(find.text(s.figurTitel('ahmet').toUpperCase())), findsOneWidget);
     expect(_inKarte(find.text('„${erzaehlDaten.steckbriefe!.je['ahmet']!.satz}“')), findsOneWidget);
-    expect(_inKarte(find.byType(MFotoabzug)), findsOneWidget);
+    expect(_inKarte(find.byType(LebendesPortrait)), findsOneWidget);
     expect(_inKarte(find.text(_de.einstimmung_app_spielt(s.figurName('ahmet')))), findsOneWidget);
     expect(_imFeld(find.textContaining('App spielt')), findsNothing);
     expect(find.text(s.text('vorstellung.ahmet')), findsOneWidget);

@@ -8,10 +8,10 @@ import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akte_bausteine.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
+import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/detektei/titelbild.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/meta/meta_store.dart';
-import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -46,20 +46,18 @@ void main() {
     }
   }
 
-  testWidgets('Alle Akten hängen an der Wand, nichts überdeckt sich', (t) async {
-    for (final g in const [Size(1280, 800), Size(1280, 720), Size(1024, 700), Size(2560, 1080)]) {
+  testWidgets('Die Vorschau wechselt durch alle Akten', (t) async {
+    for (final g in const [Size(1280, 800), Size(1024, 700), Size(2560, 1080)]) {
       await oeffne(t, groesse: g);
       final akten = (await t.runAsync(AktenKatalog.laden))!;
-      final fotos = [for (final f in t.widgetList<AkteTatortfoto>(find.byType(AkteTatortfoto))) t.getRect(find.byWidget(f))];
-      expect(fotos, hasLength(akten.length), reason: '$g');
-      final marke = t.getRect(find.text('MORDAKTE'));
-      for (final (i, f) in fotos.indexed) {
-        expect(f.overlaps(marke), isFalse, reason: '$g Foto $i');
-        expect((Offset.zero & g).inflate(6).contains(f.center), isTrue);
-        for (final h in fotos.skip(i + 1)) {
-          expect(f.deflate(6).overlaps(h.deflate(6)), isFalse, reason: '$g Foto $i');
-        }
+      final gesehen = <String>{};
+      for (var i = 0; i < akten.length; i++) {
+        gesehen.add(t.widget<MAktentitel>(find.byType(MAktentitel).last).titel);
+        await t.pump(TitelbildSeite.takt);
+        await t.pump(const Duration(seconds: 1));
       }
+      expect(gesehen, {for (final a in akten) a.titel}, reason: '$g');
+      expect(find.text('Mordakte'), findsOneWidget);
       expect(t.takeException(), isNull);
     }
     await t.pumpWidget(const SizedBox.shrink());
@@ -82,7 +80,7 @@ void main() {
     await t.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Nach einem Abend stehen Stempel und bestes Ergebnis auf der Mappe', (t) async {
+  testWidgets('Nach einem Abend stehen Haken und bestes Ergebnis beim Film', (t) async {
     final meta = MetaStore.memory()..initKarten(katalog);
     void abend(String id, String akte, String ende, int punkte) => meta.verbucheAbend(
       abendId: id,
@@ -95,16 +93,15 @@ void main() {
     abend('c', 'ravensmoor', 'ende_justizirrtum', 4);
     await oeffne(t, meta: meta, ort: Routes.detektei);
     await warte(t);
-    expect(find.text('am besten 8 von 9', skipOffstage: false), findsOneWidget);
-    expect(find.text('4 von 9 Punkten', skipOffstage: false), findsOneWidget);
-    expect([for (final s in t.widgetList<AkteStempel>(find.byType(AkteStempel, skipOffstage: false))) akteGeloest(s.stand)], [true, false]);
-    // An der Korkwand trägt nur die gelöste Akte ein Etikett.
-    await oeffne(t, meta: meta);
-    expect(find.byType(AkteStempel), findsOneWidget);
+    expect(find.text('Gelöst, am besten 8 von 9'), findsOneWidget);
+    expect([for (final p in t.widgetList<Filmplakat>(find.byType(Filmplakat, skipOffstage: false))) if (p.geloest) p.akte], ['schlosskeller']);
+    await t.tap(find.byKey(const ValueKey('plakat-ravensmoor')));
+    await warte(t);
+    expect(find.text('4 von 9 Punkten'), findsOneWidget);
     await t.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Gelöste Akten tragen den Stempel, ohne Bewegung steht das Bild still', (t) async {
+  testWidgets('Gelöst ist eine Akte nur mit richtigem Ende, ohne Bewegung steht das Titelbild still', (t) async {
     expect(akteGeloest(null), isFalse);
     expect(akteGeloest(const AkteStand(gespielt: 1, enden: ['ende_fehlurteil'])), isFalse);
     expect(akteGeloest(const AkteStand(gespielt: 1, enden: ['ende_meister'])), isTrue);
@@ -112,7 +109,6 @@ void main() {
     addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await oeffne(t);
     await t.pumpAndSettle();
-    expect(find.byType(MStempel), findsNothing);
     await t.sendKeyEvent(LogicalKeyboardKey.space);
     await t.pumpAndSettle();
     expect(find.byType(DetekteiSeite), findsOneWidget);

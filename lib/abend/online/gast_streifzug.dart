@@ -174,7 +174,13 @@ class GastStreifzug implements StreifzugAbend {
   String? get detektivGeschlecht => c.detektivGeschlecht;
 
   @override
-  Widget? rundenstart(BuildContext context) => null;
+  Widget? rundenstart(BuildContext context, VoidCallback los) => null;
+
+  @override
+  VoidCallback? get uhrStarten => null;
+
+  @override
+  bool get uhrNachStart => false;
 }
 
 /// Statuskarte der übrigen Gäste im Streifzug (R17): Der Detektiv streift
@@ -201,10 +207,7 @@ Widget? gastStreifzugStatus(GastKontext c) {
     key: const ValueKey('gast-streifzug'),
     padding: const EdgeInsets.only(bottom: MMass.s16),
     child: MBlatt(
-      art: PapierArt.notiz,
       hervorgehoben: mich,
-      neigung: -0.004,
-      samen: 29 + c.runde,
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -215,7 +218,7 @@ Widget? gastStreifzugStatus(GastKontext c) {
           for (final (text, key) in punkte)
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
-              child: Text(text, key: key, style: mich && key != null ? MPapierSchrift.hand.copyWith(fontSize: 20) : MPapierSchrift.text),
+              child: Text(text, key: key, style: mich && key != null ? MPapierSchrift.kursiv.copyWith(fontSize: 21, color: MRoh.akzentHell) : MPapierSchrift.text),
             ),
         ],
       ),
@@ -312,10 +315,9 @@ class _StreifzugZuschauerState extends State<StreifzugZuschauer> {
       mainAxisSize: MainAxisSize.min,
       children: [
         OnlineRegisterKopf(l.streifzug_zuschauer_titel.toUpperCase()),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(MMass.r10),
+        ClipRect(
           child: SizedBox(
-            height: 260,
+            height: 300,
             child: k == null
                 ? const Center(child: SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)))
                 : IgnorePointer(child: GameView(key: ValueKey('zuschauer-$_stelle'), session: k, steuerung: false, kameraPassend: true, umgebung: onlineUmgebung(context))),

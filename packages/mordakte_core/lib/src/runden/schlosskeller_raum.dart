@@ -203,6 +203,7 @@ class SchlosskellerRaum implements AbendRaum {
   /// Zieht der Tisch die Schlüsse selbst? Dann lässt das Resümee Restverdächtige und Lage
   /// weg ([resuemeeOhneHilfe]), und der Detektiv bekommt keine Kreuze für seinen Bogen.
   final bool kombinieren;
+
   /// Dürfen sich die Plätze Zettel zustecken und dazwischenrufen ([ZettelModul])? Ohne bleibt jede Ansicht bytegleich.
   final bool zettel;
 

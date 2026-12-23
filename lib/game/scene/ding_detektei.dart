@@ -7,8 +7,14 @@ extension _Detektei on DingPainter {
     switch (p.gestalt) {
       case 'siegelschrank':
         _siegelschrank(pen, offen: offen);
+      case 'valeschrank':
+        _valeschrank(pen, offen: offen);
       case 'bueste':
         _bueste(pen);
+      case 'bueste_schal':
+        _bueste(pen, schal: true);
+      case 'bueste_nasenlos':
+        _bueste(pen, schal: true, nase: false);
       case 'tonbandtisch':
         _schreibtisch(pen);
         _spulengeraet(pen);
@@ -103,8 +109,93 @@ extension _Detektei on DingPainter {
     }
   }
 
-  /// Marmorkopf auf hohem Sockel, mit echtem Hut und Schal.
-  void _bueste(IsoPen pen) {
+  /// Vales Schrank: weder Schlüsselloch noch Kette, dafür fünf Wachssiegel über
+  /// der Türkante. Die drei Schlösser stecken im breiten Rahmen, als Gesicht ohne
+  /// Nase, als Postkarte vom Meer und als kleines Messingsieb.
+  void _valeschrank(IsoPen pen, {required bool offen}) {
+    const holz = Color(0xFF4A2F22), wachs = Color(0xFFB3322C);
+    pen.box(0.02, 0.1, 0.98, 0.7, 0, 0.12, shade(holz, -0.25));
+    pen.box(0.05, 0.13, 0.95, 0.66, 0.12, 1.6, shade(holz, 0.06), edge: withAlpha(shade(holz, 0.6), 0.45));
+    pen.onFront(0.66, () {
+      final c = pen.c;
+      // Der Rahmen steht vor, die Türen liegen dahinter.
+      c.drawRect(const Rect.fromLTRB(0.185, 0.165, 0.815, 1.555), Paint()..color = shade(holz, -0.5));
+      for (final (l, r) in const [(0.2, 0.496), (0.504, 0.8)]) {
+        c.drawRect(Rect.fromLTRB(l, 0.18, r, 1.54), Paint()..shader = Gradient.linear(Offset(l, 1.54), Offset(r, 0.18), [shade(holz, 0.2), shade(holz, -0.12)]));
+        for (final (z0, z1) in const [(0.25, 0.62), (0.7, 1.47)]) {
+          final feld = Rect.fromLTRB(l + 0.05, z0, r - 0.05, z1);
+          c
+            ..drawRect(feld, Paint()..color = shade(holz, -0.3))
+            ..drawRect(feld.deflate(0.028), Paint()..color = shade(holz, 0.08))
+            ..drawRect(feld, _strich(shade(holz, 0.45), 0.01));
+        }
+      }
+      c.drawLine(const Offset(0.5, 0.18), const Offset(0.5, 1.54), _strich(DingPainter._dunkel, 0.014));
+      // Geschnitztes Gesicht: Augen, Mund und wo die Nase war, helles Holz.
+      const g = Offset(0.122, 1.36);
+      final kopf = Rect.fromCenter(center: g, width: 0.094, height: 0.128);
+      c
+        ..drawOval(kopf.shift(const Offset(0.006, -0.01)), Paint()..color = withAlpha(DingPainter._dunkel, 0.6))
+        ..drawOval(kopf, Paint()..shader = Gradient.linear(kopf.bottomLeft, kopf.topRight, [shade(holz, 0.62), shade(holz, 0.22)]))
+        ..drawOval(kopf, _strich(shade(holz, -0.45), 0.008));
+      for (final s in const [-1.0, 1.0]) {
+        c
+          ..drawCircle(g.translate(0.02 * s, 0.02), 0.0085, Paint()..color = DingPainter._dunkel)
+          ..drawLine(g.translate(0.01 * s, 0.038), g.translate(0.032 * s, 0.036), _strich(shade(holz, -0.4), 0.006));
+      }
+      c
+        ..drawOval(Rect.fromCenter(center: g.translate(0, -0.006), width: 0.018, height: 0.026), Paint()..color = const Color(0xFFD8B184))
+        ..drawArc(Rect.fromCenter(center: g.translate(0, -0.028), width: 0.044, height: 0.024), math.pi, math.pi, false, _strich(DingPainter._dunkel, 0.008));
+      // Postkarte vom Meer, mit Reißzwecke.
+      c.save();
+      c.translate(0.882, 0.98);
+      c.rotate(0.07);
+      c
+        ..drawRect(const Rect.fromLTRB(-0.062, -0.052, 0.062, 0.05), Paint()..color = withAlpha(DingPainter._dunkel, 0.5))
+        ..drawRect(const Rect.fromLTRB(-0.062, -0.045, 0.06, 0.055), Paint()..color = DingPainter._papier)
+        ..drawRect(const Rect.fromLTRB(-0.052, 0.008, 0.05, 0.046), Paint()..color = const Color(0xFFA9CFDC))
+        ..drawRect(const Rect.fromLTRB(-0.052, -0.02, 0.05, 0.01), Paint()..color = const Color(0xFF2F7E99))
+        ..drawRect(const Rect.fromLTRB(-0.052, -0.036, 0.05, -0.018), Paint()..color = const Color(0xFFE2C78C))
+        ..drawLine(const Offset(-0.04, -0.006), const Offset(0.0, -0.004), _strich(const Color(0xCCFFFFFF), 0.005))
+        ..drawPath(Path()..addPolygon(const [Offset(0.012, 0.008), Offset(0.012, 0.034), Offset(0.034, 0.008)], true), Paint()..color = DingPainter._white)
+        ..drawCircle(const Offset(0, 0.05), 0.012, Paint()..color = const Color(0xFFC24A3A))
+        ..restore();
+      // Messingsieb wie ein kleiner Lautsprecher.
+      const sieb = Offset(0.122, 0.4);
+      c
+        ..drawCircle(sieb.translate(0.004, -0.008), 0.05, Paint()..color = withAlpha(DingPainter._dunkel, 0.6))
+        ..drawCircle(sieb, 0.048, Paint()..color = DingPainter._brass)
+        ..drawCircle(sieb, 0.036, Paint()..color = shade(DingPainter._brass, -0.3));
+      for (var i = 0; i < 7; i++) {
+        final a = i * math.pi / 3, o = i == 6 ? sieb : sieb.translate(math.cos(a) * 0.022, math.sin(a) * 0.022);
+        c.drawCircle(o, 0.0065, Paint()..color = DingPainter._dunkel);
+      }
+      if (offen) return;
+      // Fünf Siegel, halb auf der einen, halb auf der anderen Tür.
+      for (var i = 0; i < 5; i++) {
+        final o = Offset(0.5 + (i.isEven ? 0.004 : -0.005), 1.38 - i * 0.235);
+        final klecks = Path();
+        for (var k = 0; k < 18; k++) {
+          final a = k / 18 * math.pi * 2, r = 0.058 + 0.007 * math.sin(k * 2.4 + i * 1.9);
+          final q = o.translate(math.cos(a) * r, math.sin(a) * r);
+          k == 0 ? klecks.moveTo(q.dx, q.dy) : klecks.lineTo(q.dx, q.dy);
+        }
+        klecks.close();
+        c
+          ..drawPath(klecks.shift(const Offset(0.006, -0.012)), Paint()..color = withAlpha(DingPainter._dunkel, 0.65))
+          ..drawPath(klecks, Paint()..shader = Gradient.linear(o.translate(-0.05, 0.05), o.translate(0.05, -0.05), [shade(wachs, 0.32), shade(wachs, -0.12)]))
+          ..drawCircle(o, 0.036, Paint()..color = shade(wachs, -0.22))
+          ..drawArc(Rect.fromCircle(center: o, radius: 0.036), 3.4, 2.6, false, _strich(shade(wachs, 0.45), 0.007))
+          ..drawPath(Path()..moveTo(o.dx - 0.017, o.dy + 0.016)..lineTo(o.dx, o.dy - 0.018)..lineTo(o.dx + 0.017, o.dy + 0.016), _strich(shade(wachs, 0.4), 0.01));
+      }
+    });
+    pen.box(0.01, 0.09, 0.99, 0.72, 1.6, 1.68, shade(holz, 0.14), edge: withAlpha(shade(holz, 0.65), 0.5));
+    pen.box(0.06, 0.14, 0.94, 0.67, 1.68, 1.75, shade(holz, 0.02), edge: withAlpha(shade(holz, 0.55), 0.4));
+  }
+
+  /// Marmorkopf auf hohem Sockel, mit echtem Hut und später mit Schal. Ohne
+  /// [nase] bleibt eine helle Bruchstelle.
+  void _bueste(IsoPen pen, {bool schal = false, bool nase = true}) {
     const marmor = Color(0xFFD3CEC4), filz = Color(0xFF4A3B31);
     pen.box(0.2, 0.2, 0.8, 0.8, 0, 0.09, shade(marmor, -0.25));
     pen.box(0.27, 0.27, 0.73, 0.73, 0.09, 0.78, shade(marmor, -0.12));
@@ -138,16 +229,29 @@ extension _Detektei on DingPainter {
     form(Path()..addOval(Rect.fromCenter(center: f.translate(0, -23), width: 13.4, height: 16)), stein(-7, 7));
     final zug = pen.stroke(withAlpha(shade(marmor, -0.55), 0.75), 0.9);
     c
-      ..drawPath(Path()..moveTo(f.dx - 2.4, f.dy - 25.5)..lineTo(f.dx - 4, f.dy - 20.8)..lineTo(f.dx - 1.8, f.dy - 20.4), zug)
       ..drawLine(f.translate(-5.4, -25), f.translate(-3.6, -25.2), zug)
       ..drawLine(f.translate(0, -25.2), f.translate(2.2, -25), zug)
       ..drawPath(Path()..moveTo(f.dx - 5, f.dy - 18.6)..quadraticBezierTo(f.dx - 1.6, f.dy - 20.2, f.dx + 1.8, f.dy - 18.4), pen.stroke(shade(marmor, -0.2), 2))
       ..drawLine(f.translate(-3, -17), f.translate(0, -17), zug);
-    // Schal in Rot, einmal herumgelegt.
-    c
-      ..drawPath(Path()..moveTo(f.dx - 6, f.dy - 13)..quadraticBezierTo(f.dx, f.dy - 9.4, f.dx + 6, f.dy - 13), pen.stroke(const Color(0xFF9A4038), 4.6))
-      ..drawLine(f.translate(3.4, -11), f.translate(5.2, -1), pen.stroke(const Color(0xFF8A362F), 4))
-      ..drawLine(f.translate(2.2, -10.6), f.translate(3.4, -3), pen.stroke(const Color(0x55FFD9C8), 0.8));
+    if (nase) {
+      c.drawPath(Path()..moveTo(f.dx - 2.4, f.dy - 25.5)..lineTo(f.dx - 4, f.dy - 20.8)..lineTo(f.dx - 1.8, f.dy - 20.4), zug);
+    } else {
+      final bruch = Path()..addPolygon([f.translate(-3.1, -24.6), f.translate(-1.5, -24), f.translate(-1.1, -21.4), f.translate(-2.6, -20.5), f.translate(-4, -21.6)], true);
+      c
+        ..drawPath(bruch, pen.fill(const Color(0xFFF3F0EA)))
+        ..drawPath(bruch, pen.stroke(withAlpha(shade(marmor, -0.55), 0.8), 0.6));
+    }
+    if (schal) {
+      // Beerenrot, einmal herumgelegt.
+      const wolle = Color(0xFF9B2748);
+      c
+        ..drawPath(Path()..moveTo(f.dx - 6, f.dy - 13)..quadraticBezierTo(f.dx, f.dy - 9.4, f.dx + 6, f.dy - 13), pen.stroke(wolle, 4.6))
+        ..drawLine(f.translate(3.4, -11), f.translate(5.2, -1), pen.stroke(shade(wolle, -0.12), 4))
+        ..drawLine(f.translate(2.2, -10.6), f.translate(3.4, -3), pen.stroke(const Color(0x66FFC9D8), 0.8));
+      for (var i = 0; i < 4; i++) {
+        c.drawLine(f.translate(3.7 + i, -0.6), f.translate(3.9 + i, 1.4), pen.stroke(shade(wolle, i.isEven ? 0.15 : -0.1), 0.7));
+      }
+    }
     // Hut.
     final krempe = Rect.fromCenter(center: f.translate(-0.4, -29), width: 21, height: 6.4);
     c

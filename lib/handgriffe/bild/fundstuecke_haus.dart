@@ -68,11 +68,20 @@ final Map<String, Fundstueck> _haus = {
     s.koerper(kreisPfad(const Offset(0.05, 0), 0.8), const Color(0xFFE2D2A8), h: 0, kante: 0.06);
     s.strang(Path()..moveTo(0, 0)..quadraticBezierTo(0.2, -0.5, 0.5, -0.5), const Color(0xFF1C1512), 0.22, h: 0.2);
   }),
+  // Erstarrtes Kerzenwachs: dicker Rand, Mulde und ein heller Glanz, damit es auch
+  // in Rot nach Kerze aussieht.
   'wachs': Fundstueck(4, 3, (s) {
     final f = s.wahl(const Color(0xFFEBDDBA));
-    s.koerper(s.klecks(const Offset(-0.4, 0), 1.4, 1.1), f, h: 0.15, glanz: 0.4, kante: 0.06);
-    s.koerper(s.klecks(const Offset(1.4, 0.6), 0.5, 0.42), f, h: 0.12, glanz: 0.4, kante: 0.05);
-    s.koerper(kreisPfad(const Offset(1.2, -0.8), 0.26), f, h: 0.1, glanz: 0.4, kante: 0.04);
+    void tropfen(Offset o, double r) {
+      s.koerper(s.klecks(o, r * 1.15, r * 0.95, unruhe: 0.1), ton(f, 0.12), h: r * 0.28, glanz: 0.55, kante: r * 0.1);
+      s.linie(Path()..addOval(Rect.fromCenter(center: o, width: r * 1.5, height: r * 1.2)), ton(f, -0.22), r * 0.09);
+      s.linie(Path()..addArc(Rect.fromCenter(center: o, width: r * 1.5, height: r * 1.2), 0.3, 1.8), ton(f, 0.5), r * 0.1);
+      s.linie(Path()..addArc(Rect.fromCenter(center: o, width: r * 1.95, height: r * 1.6), 3.5, 0.9), ton(f, 0.75), r * 0.13);
+    }
+
+    tropfen(const Offset(-0.4, 0), 1.2);
+    tropfen(const Offset(1.35, 0.6), 0.5);
+    tropfen(const Offset(1.2, -0.75), 0.28);
   }),
   'glassplitter': Fundstueck(5, 4, (s) {
     const f = Color(0xFF9FC4C4);

@@ -68,6 +68,11 @@ abstract final class Tagesfall {
   /// Die Uhr; Tests stellen sie.
   static DateTime Function() jetzt = DateTime.now;
 
+  /// Jeder Wochentag hat seinen Raum und damit seine Farbe: Akte und Bild der Kulisse.
+  static const _raeume = [('sendeschluss', 4), ('ravensmoor', 4), ('blue_palm', 2), ('nachtexpress', 3), ('abendfrieden', 2), ('schlosskeller', 3), ('siegel', 3)];
+
+  static (String, int) raum(DateTime tag) => _raeume[tag.weekday - 1];
+
   /// Tag null der Zählung.
   static final _beginn = DateTime.utc(2026, 12, 23);
 

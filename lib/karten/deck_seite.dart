@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
-import '../stil/mappe/material.dart' show ManilaMaler;
 import '../stil/stil.dart';
 import 'katalog_laden.dart';
 import 'widgets/karten_ansicht.dart';
@@ -20,9 +19,8 @@ class _Daten {
   final Map<String, Map<String, KartenFigur>> figuren;
 }
 
-/// Deck-Bau (Route `/sammlung/deck`): ein Kartenkasten mit drei Fächern und
-/// einem Etikett für die Ladungen; besessene spielbare Karten darunter
-/// antippen zum Einsetzen oder Herausnehmen. Je Art liegt höchstens eine Karte
+/// Deck-Bau (Route `/sammlung/deck`): oben die drei Plätze des Decks und die Ladungen, darunter die
+/// besessenen spielbaren Karten; antippen setzt sie ein oder nimmt sie heraus. Je Art liegt höchstens eine Karte
 /// im Deck (eine Karte gleicher Art ersetzt die bisherige), zusammen höchstens
 /// vier Ladungen. Jede Änderung wird sofort im [MetaStore] gespeichert.
 class DeckSeite extends StatefulWidget {
@@ -119,14 +117,10 @@ class _DeckSeiteState extends State<DeckSeite> {
             final t = MSchrift.von(context);
             if (snap.hasError) {
               return MBlatt(
-                art: PapierArt.telegramm,
-                neigung: -0.004,
-                samen: 83,
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(l.karten_fehler, style: MPapierSchrift.telegramm.copyWith(fontSize: 17)),
+                    Text(l.karten_fehler, style: MPapierSchrift.text),
                     const SizedBox(height: MMass.s16),
                     Align(
                       alignment: Alignment.centerLeft,
@@ -178,27 +172,30 @@ class _Bau extends StatelessWidget {
         const abstand = MMass.s12;
         final spalten = box.maxWidth >= 640 ? 4 : 3;
         final breite = (box.maxWidth - abstand * (spalten - 1)) / spalten;
-        // Die Fächer im Kasten: Innenrand und Trennwände abgezogen.
-        const fachAbstand = MMass.s8;
-        final fachBreite = (box.maxWidth - 2 * _Kasten.rand - fachAbstand * (TischVorrat.maxKarten - 1)) / TischVorrat.maxKarten;
+        // Die drei Plätze sind groß, aber die Auswahl darunter bleibt am Tablet im Bild.
+        final fachBreite = ((box.maxWidth - abstand * (TischVorrat.maxKarten - 1)) / TischVorrat.maxKarten).clamp(0.0, 210.0);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Kasten(
-              ladungen: ladungen,
-              faecher: [
-                for (var i = 0; i < TischVorrat.maxKarten; i++) ...[
-                  if (i > 0) const SizedBox(width: fachAbstand),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: abstand,
+              children: [
+                for (var i = 0; i < TischVorrat.maxKarten; i++)
                   SizedBox(
                     width: fachBreite,
-                    child: _Platz(
-                      nummer: i + 1,
-                      def: i < deck.length ? deck[i] : null,
-                      figuren: daten.figuren,
-                      onTipp: onTipp,
-                    ),
+                    child: _Platz(nummer: i + 1, def: i < deck.length ? deck[i] : null, figuren: daten.figuren, onTipp: onTipp),
                   ),
-                ],
+              ],
+            ),
+            const SizedBox(height: MMass.s16),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: MMass.s12,
+              runSpacing: MMass.s4,
+              children: [
+                Text(l.karten_deck_ladungen(ladungen, TischVorrat.maxLadungen), style: t.ueberschrift),
+                LadungsStriche(voll: ladungen, gesamt: TischVorrat.maxLadungen, hoehe: 16),
               ],
             ),
             if (hinweis != null)
@@ -219,7 +216,7 @@ class _Bau extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: MMass.s32),
-            Text(l.karten_deck_deine.toUpperCase(), style: t.marke),
+            Text(l.karten_deck_deine, style: t.ueberschrift),
             const SizedBox(height: MMass.s12),
             if (eigene.isEmpty) Text(l.karten_deck_keine, style: t.leise),
             Wrap(
@@ -249,104 +246,7 @@ class _Bau extends StatelessWidget {
   }
 }
 
-/// Der Kartenkasten aus Karton: drei Fächer nebeneinander, vorn ein geklebtes
-/// Etikett mit den Ladungen als Text und als Messingnieten.
-class _Kasten extends StatelessWidget {
-  const _Kasten({required this.faecher, required this.ladungen});
-
-  /// Innenrand des Kastens.
-  static const rand = 14.0;
-
-  final List<Widget> faecher;
-  final int ladungen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(MMass.r6),
-        boxShadow: const [
-          BoxShadow(color: Color(0x99000000), blurRadius: 18, offset: Offset(0, 9)),
-          BoxShadow(color: Color(0x55000000), blurRadius: 2, offset: Offset(0, 1)),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(MMass.r6),
-        child: CustomPaint(
-          painter: const ManilaMaler(samen: 9, farbe: MRoh.manilaDunkel),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(rand, rand, rand, MMass.s12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: faecher),
-                const SizedBox(height: MMass.s12),
-                Center(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: MRoh.karteikarte,
-                      borderRadius: BorderRadius.circular(2),
-                      border: Border.all(color: MRoh.tinte.withValues(alpha: 0.35)),
-                      boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 3, offset: Offset(0, 1))],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(MMass.s12, 6, MMass.s12, 6),
-                      child: Wrap(
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: 10,
-                        runSpacing: 4,
-                        children: [
-                          Text(l.karten_deck_ladungen(ladungen, TischVorrat.maxLadungen), style: MPapierSchrift.maschine.copyWith(fontSize: 15)),
-                          ExcludeSemantics(child: _Nieten(voll: ladungen, gesamt: TischVorrat.maxLadungen)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Messingnieten für die Ladungen des Decks: gefüllt = belegt.
-class _Nieten extends StatelessWidget {
-  const _Nieten({required this.voll, required this.gesamt});
-
-  final int voll;
-  final int gesamt;
-
-  @override
-  Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < gesamt; i++)
-            Container(
-              width: 11,
-              height: 11,
-              margin: const EdgeInsets.symmetric(horizontal: 2),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: i < voll
-                    ? const RadialGradient(
-                        center: Alignment(-0.35, -0.4),
-                        colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel],
-                        stops: [0, 0.55, 1],
-                      )
-                    : null,
-                border: Border.all(color: i < voll ? MRoh.messingDunkel : MRoh.tinte.withValues(alpha: 0.45), width: i < voll ? 1 : 1.4),
-              ),
-            ),
-        ],
-      );
-}
-
-/// Ein Fach des Kastens: die eingesetzte Karte (Tipp nimmt sie heraus) oder ein
-/// leeres Fach mit Etikett.
+/// Ein Platz im Deck: die eingesetzte Karte (Tipp nimmt sie heraus) oder die Nummer im Dunkel.
 class _Platz extends StatelessWidget {
   const _Platz({required this.nummer, required this.def, required this.figuren, required this.onTipp});
 
@@ -356,8 +256,19 @@ class _Platz extends StatelessWidget {
   final ValueChanged<KartenDef> onTipp;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => AnimatedSwitcher(
+        duration: MBewegung.normal(context),
+        // Eine neue Karte fällt auf ihren Platz.
+        transitionBuilder: (kind, a) => FadeTransition(
+          opacity: CurvedAnimation(parent: a, curve: const Interval(0, 0.6)),
+          child: ScaleTransition(scale: Tween(begin: 1.25, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutBack)), child: kind),
+        ),
+        child: KeyedSubtree(key: ValueKey(def?.id), child: _inhalt(context)),
+      );
+
+  Widget _inhalt(BuildContext context) {
     final l = L.of(context);
+    final f = MFarben.von(context);
     final k = def;
     final platz = l.karten_deck_platz(nummer);
     if (k == null) {
@@ -367,40 +278,26 @@ class _Platz extends StatelessWidget {
         child: AspectRatio(
           aspectRatio: MMass.kartenSeiten,
           child: DecoratedBox(
-            // Vertieftes Fach: dunkler Grund, oben ein Schattenrand.
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(MMass.r6),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Colors.black.withValues(alpha: 0.32), Colors.black.withValues(alpha: 0.14)],
-              ),
-              border: Border.all(color: MRoh.manilaDunkel.withValues(alpha: 0.9)),
+              color: f.grund.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(3),
+              border: Border.all(color: f.linieStark, width: 1.4),
             ),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(MMass.s4),
-                // Das Fach hat die feste Form einer Karte: bei großer Schrift wird das Etikett kleiner.
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: MRoh.karteikarte,
-                      borderRadius: BorderRadius.circular(2),
-                      boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 3, offset: Offset(0, 1))],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: MMass.s8, vertical: 6),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(l.karten_deck_leer, textAlign: TextAlign.center, style: MPapierSchrift.maschine.copyWith(fontSize: 14)),
-                          Text(platz, textAlign: TextAlign.center, style: MPapierSchrift.leise.copyWith(fontSize: 12)),
-                        ],
-                      ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 4, 8, 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Spacer(),
+                  Expanded(
+                    flex: 2,
+                    child: FittedBox(
+                      child: Text('$nummer', textScaler: TextScaler.noScaling, style: MSchrift.von(context).titel.copyWith(fontSize: 80, height: 1, color: f.akzent.withValues(alpha: 0.55))),
                     ),
                   ),
-                ),
+                  // Der Platz hat die feste Form einer Karte: Bei großer Schrift wird das Wort kleiner.
+                  Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.karten_deck_leer, style: MSchrift.von(context).leise))),
+                ],
               ),
             ),
           ),
@@ -455,7 +352,7 @@ class _Auswahl extends StatelessWidget {
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(MMass.r14),
+                    borderRadius: BorderRadius.circular(3),
                     border: Border.all(color: f.akzent, width: 2),
                   ),
                   child: Align(
@@ -472,27 +369,7 @@ class _Auswahl extends StatelessWidget {
                   ),
                 ),
               ),
-            // Mehrere Exemplare: ein kleines Papieretikett an der Ecke.
-            if (anzahl > 1)
-              Positioned(
-                right: 6,
-                top: 6,
-                child: Transform.rotate(
-                  angle: 0.06,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: MRoh.karteikarte,
-                      borderRadius: BorderRadius.circular(2),
-                      border: Border.all(color: MRoh.tinte.withValues(alpha: 0.35)),
-                      boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 1))],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      child: Text(l.karten_anzahl(anzahl), style: MPapierSchrift.maschine.copyWith(fontSize: 13)),
-                    ),
-                  ),
-                ),
-              ),
+            if (anzahl > 1) Positioned(right: 0, top: 0, child: KartenAnzahl(anzahl)),
           ],
         ),
       ),

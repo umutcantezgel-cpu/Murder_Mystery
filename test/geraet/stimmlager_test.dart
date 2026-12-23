@@ -119,6 +119,15 @@ void main() {
     expect(neu.gesamt!.da, 0);
   });
 
+  test('Wer nach einer fehlenden Aufnahme fragt, bekommt gleich ihren ganzen Ordner', () async {
+    final s = await lager();
+    expect(s.da('${wurzel}siegel_02/a.ogg'), isFalse);
+    expect(s.da('${wurzel}siegel_02/b.ogg'), isFalse);
+    await pumpEventQueue();
+    expect(geholt, ['siegel_02/a.ogg', 'siegel_02/b.ogg']);
+    expect(s.da('${wurzel}siegel_02/a.ogg'), isTrue);
+  });
+
   test('Ohne Erlaubnis lädt nichts von selbst, auf Wunsch schon', () async {
     await (await lager()).erlauben(false);
     final s = await lager();

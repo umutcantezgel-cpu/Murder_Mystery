@@ -119,7 +119,7 @@ void main() {
     // Rundenstart: Erzähltext und Uhr, dann los.
     expect(s.streifzug.offen, streifzugStart);
     expect(find.text(s.text('runde.1.start')), findsOneWidget);
-    expect(find.text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': '00:30'})), findsOneWidget);
+    expect(find.textContaining('00:30'), findsWidgets);
     await _tippe(t, find.byKey(const ValueKey('streifzug-los')));
     expect(s.streifzug.offen, isNull);
 
