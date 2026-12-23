@@ -28,14 +28,18 @@ abstract final class SchleichZeichen {
         _stimmen(c, s, t, ruhig: ruhig);
       case Verfolgen():
         _spur(c, s);
+      case Nachtwache():
+        _wellen(c, s, sicht);
     }
     for (final f in s.figuren) {
+      if (f is Waechter && !f.wach) continue;
       final k = sicht(f.x, f.y);
       if (k < 0.05) continue;
       if (f.unruhe > 0) _blickfeld(c, s, f, f.gleich, k * 0.55 * f.unruhe, _ruhig, nurRand: true);
-      _blickfeld(c, s, f, f.blick, k, Color.lerp(_ruhig, _alarm, f.sieht > 0 ? 0.5 + 0.5 * s.argwohn : 0)!);
+      _blickfeld(c, s, f, f.blick, k, Color.lerp(_ruhig, _alarm, f is Waechter && f.tun == WachTun.jagt ? 1 : (f.sieht > 0 ? 0.5 + 0.5 * s.argwohn : 0))!);
     }
     c.restore();
+    if (s is Nachtwache) _muenzen(c, s);
   }
 
   static void _blickfeld(Canvas c, Schleichen s, SchleichFigur f, double blick, double deckung, Color farbe, {bool nurRand = false}) {
@@ -110,10 +114,47 @@ abstract final class SchleichZeichen {
     }
   }
 
+  /// Schritte und andere Geräusche laufen als Ringe über den Boden. Die eigenen
+  /// sind blau, damit man sieht, wie laut man ist.
+  static void _wellen(Canvas c, Nachtwache s, double Function(double x, double y) sicht) {
+    for (final w in s.wellen) {
+      final k = w.alter / Schallwelle.dauer, frei = w.eigen || w.fern ? 1.0 : math.max(0.35, sicht(w.x, w.y));
+      final farbe = w.eigen ? _stimme : _hell;
+      for (var i = 0; i < 2; i++) {
+        final r = w.weite * (1 - math.pow(1 - math.max(0, k - i * 0.16), 2.4)).toDouble();
+        if (r <= 0.05) continue;
+        c.drawCircle(
+          Offset(w.x, w.y),
+          r,
+          Paint()
+            ..color = withAlpha(farbe, (w.eigen ? 0.42 : w.fern ? 0.5 : 0.6) * frei * (1 - k) * (i == 0 ? 1 : 0.5))
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.07,
+        );
+      }
+    }
+  }
+
+  /// Die Münze in der Luft, im Bogen.
+  static void _muenzen(Canvas c, Nachtwache s) {
+    for (final w in s.wuerfe) {
+      final k = (w.alter / w.dauer).clamp(0.0, 1.0);
+      final o = Iso.toScreen(w.vonX + (w.x - w.vonX) * k, w.vonY + (w.y - w.vonY) * k).translate(0, -34 * (1 - k) - math.sin(k * math.pi) * 46);
+      c.drawCircle(o, 7, Paint()..color = withAlpha(_ruhig, 0.22));
+      c.save();
+      c.translate(o.dx, o.dy);
+      c.scale(1, 0.35 + 0.65 * math.cos(k * 19).abs());
+      c.drawCircle(Offset.zero, 3.6, Paint()..color = _ruhig);
+      c.drawCircle(Offset.zero, 3.6, Paint()..color = _hell..style = PaintingStyle.stroke..strokeWidth = 1);
+      c.restore();
+    }
+  }
+
   // --- über den Köpfen -----------------------------------------------------------
 
   /// Zeichen über [f]; [o] liegt knapp über dem Kopf.
   static void kopf(Canvas c, Offset o, Schleichen s, SchleichFigur f, double t, {double massstab = 1, bool ruhig = false}) {
+    if (f is Waechter) return _wachkopf(c, o, f, t, massstab, ruhig, gefasst: s.ende == SchleichEnde.entdeckt && identical(f, s.misstrauisch));
     final entdeckt = s.ende == SchleichEnde.entdeckt && identical(f, s.misstrauisch);
     final auge = s.ende == null && identical(f, s.misstrauisch) && s.argwohn > 0.01;
     if (!entdeckt && !auge && f.unruhe <= 0) return;
@@ -144,6 +185,64 @@ abstract final class SchleichZeichen {
     }
     c.restore();
   }
+
+  /// Schläft, wundert sich, sucht oder rennt: ein Zeichen für jedes.
+  static void _wachkopf(Canvas c, Offset o, Waechter w, double t, double massstab, bool ruhig, {required bool gefasst}) {
+    final jagt = gefasst || w.tun == WachTun.jagt;
+    if (w.tun == WachTun.runde && w.argwohn < 0.02) return;
+    c.save();
+    c.translate(o.dx, o.dy);
+    c.scale(massstab);
+    if (w.tun == WachTun.schlaeft) {
+      for (var i = 0; i < 3; i++) {
+        final k = ruhig ? (i + 0.5) / 3 : (t * 0.32 + i / 3) % 1;
+        _schlaf(c, Offset(4 + k * 13 + math.sin(k * 6) * 2, 4 - k * 27), 2.6 + k * 3, withAlpha(_hell, math.sin(k * math.pi) * 0.95));
+      }
+    } else if (jagt) {
+      final huepf = ruhig ? 0.0 : math.sin(t * 9).abs() * 3;
+      _scheibe(c, Offset(0, -12 - huepf), 11, _alarm);
+      _ausruf(c, Offset(0, -12 - huepf), _hell);
+    } else {
+      const m = Offset(0, -12);
+      final farbe = Color.lerp(_ruhig, _alarm, w.argwohn)!;
+      _scheibe(c, m, 11, withAlpha(_hell, 0.35));
+      if (w.argwohn > 0.01) {
+        c.drawArc(
+          Rect.fromCircle(center: m, radius: 11),
+          -math.pi / 2,
+          math.pi * 2 * w.argwohn,
+          false,
+          Paint()
+            ..color = farbe
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3
+            ..strokeCap = StrokeCap.round,
+        );
+      }
+      if (w.sieht > 0) {
+        _auge(c, m, 1, _alarm);
+      } else {
+        c.translate(0, -12);
+        c.rotate(ruhig ? 0 : math.sin(t * (w.tun == WachTun.horcht ? 16 : 5)) * 0.09);
+        _frage(c, Offset.zero, w.tun == WachTun.runde ? withAlpha(_hell, 0.6) : _hell);
+      }
+    }
+    c.restore();
+  }
+
+  static void _schlaf(Canvas c, Offset m, double g, Color farbe) => c.drawPath(
+    Path()
+      ..moveTo(m.dx - g / 2, m.dy - g / 2)
+      ..lineTo(m.dx + g / 2, m.dy - g / 2)
+      ..lineTo(m.dx - g / 2, m.dy + g / 2)
+      ..lineTo(m.dx + g / 2, m.dy + g / 2),
+    Paint()
+      ..color = farbe
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round,
+  );
 
   /// Zeichen über dem Detektiv: Ohr oder Fußspuren, und wie weit er ist.
   static void ich(Canvas c, Offset o, Schleichen s, double t, {double massstab = 1, bool ruhig = false}) {
@@ -181,6 +280,8 @@ abstract final class SchleichZeichen {
           c.drawOval(Rect.fromCenter(center: m.translate(x, y - 1.5), width: 4, height: 6), p);
           c.drawOval(Rect.fromCenter(center: m.translate(x, y + 3.2), width: 3, height: 2.6), p);
         }
+      case Nachtwache():
+        break;
     }
     c.restore();
   }

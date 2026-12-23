@@ -1,0 +1,1032 @@
+{
+ "haus": {
+  "titel": "The ghost of the battlements",
+  "text": "Every night at eleven something howls at the castle. The guests are delighted, but one small boy has stopped sleeping. Three nights on the trail of a ghost that needs batteries."
+ },
+ "einsaetze": [
+  {
+   "titel": "Whooo",
+   "untertitel": "Find out what the ghost howls with",
+   "auftrag": [
+    "Leo is six. Ever since his family came to the castle on holiday he has slept in ski goggles, because of the ghost. His sister says there are no ghosts. Leo says: “Then prove it.”",
+    "She asked you. The howling comes from the battlements, every night at eleven, on the dot. Ghosts are rarely on time."
+   ],
+   "start": [
+    2.5,
+    9.5
+   ],
+   "ausgang": [
+    1.5,
+    9.5
+   ],
+   "zeit": 130,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_kastellan",
+     "name": "The castellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      10.5,
+      6.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        6.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        7.5
+       ]
+      },
+      {
+       "ort": [
+        9.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        7.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_student",
+     "name": "The trial night guard",
+     "look": {
+      "coat": "#3c4a5a",
+      "skin": "#e8c7a8",
+      "hair": "#7a5a34",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkler Parka, Strickmütze",
+      "feature": "Bart, Kopfhörer um den Hals"
+     },
+     "start": [
+      20.5,
+      9.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "zinne",
+     "titel": "Search the battlements",
+     "name": "The third merlon",
+     "ort": [
+      23.5,
+      1.5
+     ],
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Behind the merlon",
+       "auftrag": "This is where it howled. What is lying there?",
+       "grund": "stein",
+       "funde": [
+        {
+         "id": "kabel",
+         "was": "draht",
+         "x": 60,
+         "y": 60,
+         "name": "A black cable",
+         "text": "It runs down along the wall. Ghosts rarely have a plug.",
+         "gross": 1.6,
+         "dreh": 20,
+         "farbe": "22242A"
+        },
+        {
+         "id": "schraube",
+         "was": "schraube",
+         "x": 30,
+         "y": 36,
+         "name": "A new screw",
+         "text": "Shiny, a week old at most. The wall is eight hundred years old.",
+         "sicht": "lampe",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "laub",
+         "x": 58,
+         "y": 58,
+         "lose": true,
+         "ueber": "kabel",
+         "gross": 1.7
+        },
+        {
+         "was": "laub",
+         "x": 76,
+         "y": 30,
+         "gross": 1.3
+        },
+        {
+         "was": "feder",
+         "x": 22,
+         "y": 70,
+         "text": "A pigeon. It lives here and never complains."
+        },
+        {
+         "was": "kiesel",
+         "x": 84,
+         "y": 76
+        },
+        {
+         "was": "kiesel",
+         "x": 44,
+         "y": 24
+        },
+        {
+         "was": "zweig",
+         "x": 48,
+         "y": 84
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "draht",
+     "farbe": "22242A",
+     "text": "The cable vanishes into a crack and comes out again inside. It leads down into the tower. You follow it with your finger, then with your feet."
+    },
+    {
+     "id": "kunibert",
+     "titel": "Follow the cable to Kunibert",
+     "name": "The suit of armour",
+     "ort": "ruestung",
+     "art": "handgriff",
+     "nach": [
+      "zinne"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Inside Kunibert",
+       "auftrag": "A knight with a cable. What is inside him?",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "recorder",
+         "was": "tonband",
+         "x": 54,
+         "y": 62,
+         "name": "A tape recorder",
+         "text": "The tape says “Whooo, long”. So there is a short one too.",
+         "gross": 1.6
+        },
+        {
+         "id": "uhr",
+         "was": "uhr",
+         "x": 26,
+         "y": 32,
+         "name": "A timer",
+         "text": "Set to 11 p.m. Then paused until tomorrow.",
+         "gross": 1.2
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 52,
+         "y": 60,
+         "lose": true,
+         "ueber": "recorder",
+         "gross": 1.9,
+         "farbe": "7A3A34"
+        },
+        {
+         "was": "spinnwebe",
+         "x": 82,
+         "y": 24,
+         "gross": 1.4
+        },
+        {
+         "was": "schraube",
+         "x": 80,
+         "y": 74
+        },
+        {
+         "was": "handschuh",
+         "x": 24,
+         "y": 76,
+         "gross": 1.2,
+         "text": "Iron, size L."
+        },
+        {
+         "was": "stulle",
+         "x": 82,
+         "y": 48,
+         "text": "A sausage sandwich. Kunibert does not eat. Somebody else does."
+        }
+       ],
+       "grundfarbe": "5A6068"
+      }
+     ],
+     "was": "tonband",
+     "text": "You press “play”, just for a moment. “Whoo,” says Kunibert. That will do as proof. You leave him the tape, otherwise someone will notice."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "vitrine",
+     "was": "tonscherbe",
+     "name": "A shard with a price tag",
+     "text": "“12th century”. On the back it says: “Replica, 9.90”. At least the tag is genuine."
+    },
+    {
+     "id": "f2",
+     "ort": "waeschekorb",
+     "was": "kissen",
+     "name": "A sheet with two holes",
+     "text": "For the eyes. It is a fitted sheet. The ghost has an elastic hem.",
+     "farbe": "EDEAE2"
+    },
+    {
+     "id": "f3",
+     "ort": "sicherungskasten",
+     "was": "zettel",
+     "name": "A label",
+     "text": "“Lights. Kitchen. Heating. WHOOO.” Someone has treated their ghost to its own fuse."
+    }
+   ],
+   "verstecke": {
+    "tonne": "Behind the barrel",
+    "brunnen": "Behind the well",
+    "bank_am_kamin": "Behind the bench",
+    "holztruhe": "In the wooden chest"
+   },
+   "ende": {
+    "gut": "Leo listens to everything, very seriously, goggles on. “So there is no ghost,” he says. Then he thinks. “But somebody goes out in the dark every evening and switches it on. Are they not lonely?”",
+    "gesehen": "In the morning the guests tell each other about a second figure in the courtyard. Leo is pleased: at least the ghost has a visitor now. “And who switches it on?” he asks. “Are they not lonely?”"
+   },
+   "id": "gewoelbe_1",
+   "nr": 1
+  },
+  {
+   "titel": "Who feeds Kunibert?",
+   "untertitel": "Find out who switches the ghost on every evening",
+   "auftrag": [
+    "Leo has made a list: the castellan, the guide, the student. All three have a key to the tower. One of them eats sausage sandwiches and writes “Whooo” with three o’s.",
+    "Look in the pantry to see whose lunch box is there. And get a fingerprint from something only the ghost touches."
+   ],
+   "start": [
+    2.5,
+    9.5
+   ],
+   "ausgang": [
+    1.5,
+    9.5
+   ],
+   "zeit": 125,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_kastellan",
+     "name": "The castellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      12.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ]
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        18.5,
+        14.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_fuehrerin",
+     "name": "The guide",
+     "look": {
+      "coat": "#7a2f3a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Rote Fleecejacke mit Burgwappen, Jeans",
+      "feature": "Lockenkopf, Umhängeschild"
+     },
+     "start": [
+      12.5,
+      7.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        7.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_student",
+     "name": "The trial night guard",
+     "look": {
+      "coat": "#3c4a5a",
+      "skin": "#e8c7a8",
+      "hair": "#7a5a34",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkler Parka, Strickmütze",
+      "feature": "Bart, Kopfhörer um den Hals"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "eichentuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "gw2_eiche",
+      "titel": "The oak door",
+      "auftrag": "Eight hundred years of oak, a lock from the DIY shop.",
+      "stifte": 3,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Locked. It smells of cake behind it."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "dose",
+     "titel": "Find the lunch box",
+     "name": "The shelf by the iron door",
+     "ort": "regal_rechts",
+     "art": "ansehen",
+     "was": "blechdose",
+     "text": "A tin with the castle crest. Inside, on sticky tape: “Dad, please eat some vegetables too. Your little one.” You picture the castellan with a carrot."
+    },
+    {
+     "id": "abdruck",
+     "titel": "Take a print from the fuse box",
+     "name": "The fuse box",
+     "ort": "sicherungskasten",
+     "art": "handgriff",
+     "nach": [
+      "dose"
+     ],
+     "szenen": [
+      {
+       "handgriff": "abdruck",
+       "id": "gw2_abdruck",
+       "titel": "The switch marked “Whooo”",
+       "auftrag": "Dust it and lift the clear print.",
+       "frage": "Who presses “Whooo” every evening?",
+       "ding": "tuerklinke",
+       "grund": "metall",
+       "abdruecke": [
+        {
+         "id": "daumen",
+         "x": 50,
+         "y": 46,
+         "person": "gw_kastellan",
+         "name": "Thumb on the switch",
+         "text": "The castellan. The man who says by day that he does not believe in ghosts."
+        },
+        {
+         "id": "wisch",
+         "x": 24,
+         "y": 60,
+         "verwischt": true,
+         "noetig": false
+        }
+       ],
+       "kartei": [
+        {
+         "id": "gw_kastellan",
+         "name": "The castellan",
+         "text": "From his coffee mug"
+        },
+        {
+         "id": "gw_fuehrerin",
+         "name": "The guide",
+         "text": "From a ticket"
+        },
+        {
+         "id": "gw_student",
+         "name": "The student",
+         "text": "From his headphones"
+        }
+       ]
+      }
+     ],
+     "was": "fingerabdruck",
+     "text": "The castellan, then. Every night at eleven he walks alone through the cold tower, presses “Whooo” and eats a sausage sandwich next to Kunibert."
+    },
+    {
+     "id": "brief",
+     "titel": "Find the reason, under the long table",
+     "name": "The box under the table",
+     "ort": "tafel_nord_10",
+     "art": "handgriff",
+     "nach": [
+      "abdruck"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "gw2_brief",
+       "titel": "A crumpled letter",
+       "auftrag": "He meant to throw it away. Put it together.",
+       "schrift": "maschine",
+       "format": "hoch",
+       "teile": 9,
+       "text": "Dear castellan,\ntoo few guests come in winter.\nWe will close the castle in March.\nUnless you can think\nof something to draw a crowd.",
+       "stellen": [
+        {
+         "id": "maerz",
+         "worte": "We will close the castle in March",
+         "name": "The reason",
+         "text": "It has howled for a week. For a week the castle has been full."
+        }
+       ],
+       "frage": "Why does the castle need a ghost? Tap it."
+      }
+     ],
+     "was": "brief",
+     "text": "It was no prank. He has been saving a castle, with a tape recorder and a fitted sheet.",
+     "wahl": {
+      "frage": "What do you tell Leo?",
+      "optionen": [
+       {
+        "id": "gw_wahrheit",
+        "text": "The truth. He can keep a secret.",
+        "folge": "Leo is silent for a very long time. Then, for the first time, he takes off the goggles. “May I help? I can keep him busy with questions.”"
+       },
+       {
+        "id": "gw_netter",
+        "text": "That it is a friendly ghost",
+        "folge": "Leo nods. “I thought so,” he says. “Bad ghosts do not eat sausage sandwiches.”"
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "regal_links",
+     "was": "torte",
+     "name": "The cake, guarded by a note",
+     "text": "“I have been counted. All twelve slices.” There are eleven. The note is by the culprit."
+    },
+    {
+     "id": "f2",
+     "ort": "tiefkuehltruhe",
+     "was": "eis",
+     "name": "A snowball from last winter",
+     "text": "In a box, with a date. “For the little one, in case it stops snowing.”"
+    },
+    {
+     "id": "f3",
+     "ort": "kartoffelkisten_1",
+     "was": "wurzel",
+     "name": "A potato with a face",
+     "text": "Someone has made it a tinfoil hat. According to its label it is called “Kunibert II”."
+    }
+   ],
+   "verstecke": {
+    "tonne": "Behind the barrel",
+    "ruestung": "Behind Kunibert",
+    "brunnen": "Behind the well",
+    "bank_am_kamin": "Behind the bench",
+    "holztruhe": "In the wooden chest"
+   },
+   "ende": {
+    "gut": "The next evening the castellan finds a peeled carrot beside Kunibert and a note in a child’s writing: “Whooo has three o’s. That is correct.” He reads it twice and has to sit down for a moment.",
+    "gesehen": "The castellan saw you but did not give you away. He could hardly explain what he was doing there himself. The next evening a peeled carrot lies beside Kunibert. He eats it all up."
+   },
+   "id": "gewoelbe_2",
+   "nr": 2
+  },
+  {
+   "titel": "The grand ghost night",
+   "untertitel": "Make the ghost so good that nobody closes the castle",
+   "auftrag": [
+    "Tomorrow the lady from the head office is coming. She wants to hear for herself whether the place is haunted. And today of all days Kunibert’s tape has snapped. The castellan does not know yet.",
+    "Leo has drawn a plan in four colours. New tape, a lantern on the battlements, the sheet on the line. All before the castellan presses the button at eleven."
+   ],
+   "start": [
+    2.5,
+    9.5
+   ],
+   "ausgang": [
+    1.5,
+    9.5
+   ],
+   "zeit": 180,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_kastellan",
+     "name": "The castellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      18.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ]
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        7.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        13.5,
+        6.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        18.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.1,
+     "wenn": "!gw_wahrheit"
+    },
+    {
+     "id": "w_kastellan2",
+     "name": "The castellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      12.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 9,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 6,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        18.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ]
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "gw_wahrheit"
+    },
+    {
+     "id": "w_fuehrerin",
+     "name": "The guide",
+     "look": {
+      "coat": "#7a2f3a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Rote Fleecejacke mit Burgwappen, Jeans",
+      "feature": "Lockenkopf, Umhängeschild"
+     },
+     "start": [
+      8.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        6.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.0
+    },
+    {
+     "id": "w_dame",
+     "name": "The lady from head office",
+     "look": {
+      "coat": "#5a5666",
+      "skin": "#edd0b4",
+      "hair": "#3a3a42",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Grauer Hosenanzug, Klemmbrett",
+      "feature": "Strenger Kurzhaarschnitt, Brille"
+     },
+     "start": [
+      8.5,
+      13.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        8.5,
+        13.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "band",
+     "titel": "Get a new tape from the pantry",
+     "name": "The shelf with the cake",
+     "ort": "regal_links",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Behind the cake",
+       "auftrag": "No nibbling. The spare tape is somewhere here.",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "band",
+         "was": "tonband",
+         "x": 70,
+         "y": 58,
+         "name": "“Whooo, extra long”",
+         "text": "He has been saving it for special occasions.",
+         "gross": 1.4,
+         "dreh": 12
+        }
+       ],
+       "dinge": [
+        {
+         "was": "torte",
+         "x": 68,
+         "y": 56,
+         "lose": true,
+         "ueber": "band",
+         "gross": 2.0
+        },
+        {
+         "was": "loeffel",
+         "x": 28,
+         "y": 70,
+         "dreh": 40
+        },
+        {
+         "was": "teller",
+         "x": 26,
+         "y": 34,
+         "gross": 1.2
+        },
+        {
+         "was": "kruemel",
+         "x": 46,
+         "y": 80
+        },
+        {
+         "was": "kruemel",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "was": "einmachglas",
+         "x": 86,
+         "y": 26
+        }
+       ]
+      }
+     ],
+     "was": "tonband",
+     "text": "Extra long. You take one crumb as a finder’s fee. Just one."
+    },
+    {
+     "id": "einlegen",
+     "titel": "Put the tape into Kunibert",
+     "name": "The suit of armour",
+     "ort": "ruestung",
+     "art": "handgriff",
+     "nach": [
+      "band"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "gw3_band",
+       "titel": "Kunibert’s instructions",
+       "auftrag": "Put the steps in the right order.",
+       "text": [
+        "The castellan wrote himself instructions and then dropped the slips."
+       ],
+       "teile": [
+        "Visor up, or the arm will jam",
+        "Take out the old tape",
+        "Insert the new tape, shiny side down",
+        "Rewind to the beginning",
+        "Visor down and apologise"
+       ],
+       "hilfen": [
+        "Nothing works without the visor open.",
+        "The apology comes last."
+       ]
+      }
+     ],
+     "was": "zahnrad",
+     "text": "It clicks, it whirs. “Sorry,” you whisper, because the instructions say so. Kunibert takes it like a knight."
+    },
+    {
+     "id": "laterne",
+     "titel": "Put the lantern on the battlements",
+     "name": "The third merlon",
+     "ort": [
+      23.5,
+      1.5
+     ],
+     "art": "legen",
+     "nach": [
+      "einlegen"
+     ],
+     "was": "lampe",
+     "text": "You pull the sheet over the lantern and hang the lot on the line. It glows from within and it flutters. You know exactly what it is. You leave a little faster all the same."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "vitrine",
+     "was": "karte",
+     "name": "Leo’s plan, second version",
+     "text": "Four colours, an arrow, a knight with a carrot. In the corner: “Top secret, please not in front of Mum.”"
+    },
+    {
+     "id": "f2",
+     "ort": "tiefkuehltruhe",
+     "was": "eisbecher",
+     "name": "Ice cream for the ghost",
+     "text": "The castellan has put out a portion for it. Perhaps he does believe in it a little."
+    },
+    {
+     "id": "f3",
+     "ort": "waeschekorb",
+     "was": "socken",
+     "name": "A child’s sock with ghosts on it",
+     "text": "Since yesterday Leo has been wearing ordinary pyjamas again. He even asked for socks with ghosts.",
+     "farbe": "6E8FB8"
+    }
+   ],
+   "verstecke": {
+    "tonne": "Behind the barrel",
+    "brunnen": "Behind the well",
+    "bank_am_kamin": "Behind the bench",
+    "holztruhe": "In the wooden chest"
+   },
+   "ende": {
+    "gut": "Eleven o’clock. It howls, extra long. Something white floats above the battlements. The lady from head office drops her clipboard, and beside her a small boy without goggles says: “Do not be scared. He is nice.” The castle stays open.",
+    "gesehen": "Eleven o’clock. It howls, extra long. The lady from head office writes on her clipboard: “At least two ghosts, one of them in a coat.” She underlines it. The castle stays open."
+   },
+   "id": "gewoelbe_3",
+   "nr": 3
+  }
+ ]
+}

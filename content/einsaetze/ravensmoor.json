@@ -1,0 +1,993 @@
+{
+ "haus": {
+  "titel": "Der Brief, der nie ankam",
+  "text": "Ein Brief landet im falschen Haus. Drei Nächte lang geht es um eine Dorflehrerin, einen Unbekannten und eine sehr wache Haushälterin."
+ },
+ "einsaetze": [
+  {
+   "titel": "Ein Umschlag zu viel",
+   "untertitel": "Hol einen Brief zurück, den niemand lesen sollte",
+   "auftrag": [
+    "Die Dorflehrerin hat sich beim Straßennamen vertan. Nun liegt ihr Brief in Ravensmoor, mitten in der Post des Hausherrn. Morgen beim Frühstück wird sie geöffnet.",
+    "Hol ihn heraus, bevor das Haus aufwacht. Und leg einen anderen Umschlag an seine Stelle: Die Haushälterin zählt nach."
+   ],
+   "start": [
+    6.5,
+    17.5
+   ],
+   "ausgang": "tuer_salon_garden",
+   "zeit": 270,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_diener",
+     "name": "Der Nachtdiener",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      15.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        13.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ]
+      },
+      {
+       "ort": [
+        8.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        10.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_knecht",
+     "name": "Der Stallknecht",
+     "look": {
+      "coat": "#5b4a35",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      20.5,
+      5.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "tablett",
+     "titel": "Sieh auf dem Posttablett nach",
+     "name": "Das Posttablett",
+     "ort": "cabinet_27_8",
+     "art": "ansehen",
+     "was": "zettel",
+     "text": "Das Tablett ist leer bis auf einen Zettel: „Post liegt schon im Sekretär. Wegen der Mäuse.“ Es gibt hier also Mäuse, die Briefe fressen. Oder jemanden, der gern vor den anderen liest."
+    },
+    {
+     "id": "sekretaer",
+     "titel": "Öffne den Sekretär",
+     "name": "Der Sekretär",
+     "ort": "cabinet_10_2",
+     "art": "handgriff",
+     "nach": [
+      "tablett"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "rm1_sekretaer",
+       "titel": "Der Sekretär",
+       "auftrag": "Ein altes Schloss. Heb die Stifte an, bis es klickt.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Die Postschublade",
+       "auftrag": "Hellblaues Papier, runde Schrift. Wo ist er?",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "brief",
+         "was": "umschlag",
+         "x": 58,
+         "y": 58,
+         "name": "Der Brief der Lehrerin",
+         "text": "Hellblau, wie sie gesagt hat. Er riecht nach Lavendel.",
+         "farbe": "A9C3DC",
+         "gross": 1.5,
+         "dreh": -12
+        },
+        {
+         "id": "leim",
+         "was": "wachs",
+         "x": 34,
+         "y": 34,
+         "name": "Frischer Leim",
+         "text": "Jemand hat hier heute etwas zugeklebt.",
+         "sicht": "lampe",
+         "farbe": "E4D9B4",
+         "gross": 0.8
+        }
+       ],
+       "dinge": [
+        {
+         "was": "papiere",
+         "x": 60,
+         "y": 60,
+         "lose": true,
+         "ueber": "brief",
+         "gross": 1.7
+        },
+        {
+         "was": "umschlag",
+         "x": 24,
+         "y": 66,
+         "dreh": 20
+        },
+        {
+         "was": "umschlag",
+         "x": 80,
+         "y": 30,
+         "dreh": -30,
+         "farbe": "E9DFC6"
+        },
+        {
+         "was": "brieföffner",
+         "x": 40,
+         "y": 84,
+         "dreh": 70
+        },
+        {
+         "was": "siegellack",
+         "x": 82,
+         "y": 78
+        },
+        {
+         "was": "muenze",
+         "x": 16,
+         "y": 20
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "4A2E38"
+      }
+     ],
+     "was": "umschlag",
+     "farbe": "A9C3DC",
+     "gibt": "brief",
+     "text": "Du hältst den Brief ans Licht. Die Klappe ist einmal offen gewesen und wieder zugeklebt worden, sehr sauber. Jemand in diesem Haus kennt ihn schon."
+    },
+    {
+     "id": "umschlag",
+     "titel": "Such einen anderen Umschlag",
+     "name": "Der Schreibtisch in der Bibliothek",
+     "ort": "desk_8_5",
+     "art": "nehmen",
+     "nach": [
+      "tablett"
+     ],
+     "was": "umschlag",
+     "farbe": "D9E2E8",
+     "text": "Ein leerer Umschlag, fast derselbe Farbton. Du steckst ein Blatt hinein. „Dieser Brief ist leider leer“, schreibst du darauf. Das ist nicht gelogen."
+    },
+    {
+     "id": "tausch",
+     "titel": "Leg den Umschlag in den Sekretär",
+     "name": "Der Sekretär",
+     "ort": "cabinet_10_2",
+     "art": "legen",
+     "nach": [
+      "sekretaer",
+      "umschlag"
+     ],
+     "was": "umschlag",
+     "farbe": "D9E2E8",
+     "text": "Elf Umschläge vorher, elf Umschläge nachher. Die Haushälterin wird zufrieden sein."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "cabinet_19_8",
+     "was": "loeffel",
+     "name": "Ein Löffel mit Bissspuren",
+     "text": "Kleine Zähne, vor langer Zeit. Jemand hat ihn trotzdem all die Jahre mitgeputzt.",
+     "farbe": "C4C8CC"
+    },
+    {
+     "id": "f2",
+     "ort": "cabinet_9_8",
+     "was": "kamm",
+     "name": "Ein Kamm für einen Bart",
+     "text": "Er liegt hinter den Noten. Der Nachtdiener macht sich offenbar schön, wenn niemand zusieht."
+    },
+    {
+     "id": "f3",
+     "ort": "bookshelf_5_1",
+     "was": "bluete",
+     "name": "Ein gepresstes Veilchen",
+     "text": "Es liegt in einem Buch über Pumpen. Niemand liest freiwillig ein Buch über Pumpen. Ein gutes Versteck.",
+     "farbe": "6B4E9A"
+    }
+   ],
+   "verstecke": {
+    "bush_11_18": "Hinter dem Busch"
+   },
+   "ende": {
+    "gut": "Die Lehrerin nimmt den Brief, als wäre er aus Glas. Dann sieht sie die Klappe. „Er war offen“, sagt sie. „Und da liegt etwas drin, das ich nicht hineingetan habe.“ Es ist ein Veilchen.",
+    "gesehen": "Die Lehrerin nimmt den Brief, als wäre er aus Glas. In Ravensmoor spricht man am Morgen von einem Dieb, der nichts gestohlen hat. Im Umschlag aber liegt etwas, das sie nicht hineingetan hat: ein Veilchen."
+   },
+   "id": "ravensmoor_1",
+   "nr": 1
+  },
+  {
+   "titel": "Die Handschrift",
+   "untertitel": "Finde heraus, wer das Veilchen in den Brief gelegt hat",
+   "auftrag": [
+    "Auf dem Veilchen klebt ein Streifen Papier, darauf drei Worte: „Bitte noch einen.“ Die Lehrerin hat ihn seit einer Woche nicht aus der Hand gelegt.",
+    "Drei Leute in Ravensmoor schreiben jeden Tag etwas auf. Besorg dir von jedem eine Probe und vergleiche. Aber leise: Die Haushälterin schläft seit dem leeren Brief schlecht."
+   ],
+   "start": [
+    14.5,
+    17.5
+   ],
+   "ausgang": "tuer_hall_garden",
+   "zeit": 330,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_diener",
+     "name": "Der Nachtdiener",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      13.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        5.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_haus",
+     "name": "Die Haushälterin",
+     "look": {
+      "coat": "#26232b",
+      "skin": "#e6c2a6",
+      "hair": "#8d8780",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Hochgeschlossenes schwarzes Kleid mit weißer Schürze",
+      "feature": "Schlüsselbund am Gürtel, kleine Brille"
+     },
+     "start": [
+      22.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        5.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        26.5,
+        13.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        13.5
+       ],
+       "pause": 1.5
+      }
+     ],
+     "tempo": 1.05
+    },
+    {
+     "id": "w_knecht",
+     "name": "Der Stallknecht",
+     "look": {
+      "coat": "#5b4a35",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      24.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        19.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 1.0
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "speiseplan",
+     "titel": "Besorg den Speiseplan",
+     "name": "Der Speiseschrank",
+     "ort": "cabinet_17_1",
+     "art": "nehmen",
+     "was": "zettel",
+     "text": "„Montag: Hammel. Dienstag: Reste vom Hammel. Mittwoch: Hammel vergessen.“ Die Köchin schreibt eng und spitz und setzt auf jedes i einen dicken Punkt."
+    },
+    {
+     "id": "samen",
+     "titel": "Besorg eine Samentüte",
+     "name": "Die Gerätekiste",
+     "ort": "crate_26_21",
+     "art": "nehmen",
+     "was": "umschlag",
+     "farbe": "B89B6A",
+     "text": "„Wicken, nicht gießen, die können das.“ Der Gärtner malt große Druckbuchstaben, und seine i haben gar keinen Punkt."
+    },
+    {
+     "id": "wachbuch",
+     "titel": "Schau ins Wachbuch",
+     "name": "Das Wachbuch",
+     "ort": [
+      14.5,
+      10.5
+     ],
+     "art": "ansehen",
+     "was": "notizbuch",
+     "text": "„Zwei Uhr: nichts. Drei Uhr: nichts. Vier Uhr: ein Igel. Sehr schön.“ Der Nachtdiener schreibt rund und weich. Über jedem i schwebt ein winziger Kreis."
+    },
+    {
+     "id": "vergleich",
+     "titel": "Vergleiche die Schriften in der Bibliothek",
+     "name": "Der Lesetisch",
+     "ort": "table_4_3",
+     "art": "handgriff",
+     "nach": [
+      "speiseplan",
+      "samen",
+      "wachbuch"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "rm2_schrift",
+       "titel": "Wer schreibt so?",
+       "auftrag": "Drück den Stempel auf den richtigen Namen.",
+       "text": [
+        "Auf dem Streifen steht: „Bitte noch einen.“ Die Schrift ist rund. Die beiden i tragen keinen Punkt, sondern einen kleinen Kreis."
+       ],
+       "optionen": [
+        "Die Köchin",
+        "Der Gärtner",
+        "Der Nachtdiener",
+        "Die Haushälterin"
+       ],
+       "loesung": [
+        2
+       ],
+       "hilfen": [
+        "Sieh auf die i. Wer malt Kreise?",
+        "Es ist jemand, der nachts viel Zeit hat."
+       ]
+      }
+     ],
+     "was": "bluete",
+     "farbe": "6B4E9A",
+     "text": "Kein Zweifel. Der Mann, vor dem du dich seit zwei Nächten versteckst, hat das Veilchen gepresst. Er liest fremde Briefe, das stimmt. Aber diesen hat er wohl nicht wieder aus dem Kopf bekommen.",
+     "wahl": {
+      "frage": "Was machst du damit?",
+      "optionen": [
+       {
+        "id": "rm_bluete",
+        "text": "Eine Blüte ins Wachbuch legen",
+        "folge": "Du brichst eine Rosenknospe ab und legst sie auf Seite drei. Er wird sie finden, zwischen drei Uhr nichts und vier Uhr Igel."
+       },
+       {
+        "id": "rm_schweigen",
+        "text": "Nichts anfassen und schweigen",
+        "folge": "Du lässt alles, wie es ist. Das hier geht nur zwei Leute etwas an. Du bist keiner davon."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "cabinet_25_5",
+     "was": "flaeschchen",
+     "name": "Hustensaft, Jahrgang 1871",
+     "text": "Jemand hat mit Kreide „guter Jahrgang“ daneben geschrieben.",
+     "farbe": "7A4A2A"
+    },
+    {
+     "id": "f2",
+     "ort": "fridge_22_1",
+     "was": "zettel",
+     "name": "Eine Warnung",
+     "text": "„Der Pudding ist gezählt.“ Einen Pudding kann man nicht zählen. Es wirkt trotzdem."
+    },
+    {
+     "id": "f3",
+     "ort": "desk_12_3",
+     "was": "krawattennadel",
+     "name": "Eine Nadel in Form eines Hechts",
+     "text": "Auf der Rückseite steht: „Gefangen, dann verloren, dann diese hier gekauft.“",
+     "farbe": "C79A3F"
+    }
+   ],
+   "verschlossen": {
+    "tuer_kitchen_cellar": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "rm2_keller",
+      "titel": "Der Vorratskeller",
+      "auftrag": "Ein Kellerschloss, schwer und verrostet.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Verschlossen. Dahinter riecht es nach Äpfeln."
+    }
+   },
+   "verstecke": {
+    "bush_11_18": "Hinter dem Busch",
+    "bush_17_18": "Hinter dem Busch"
+   },
+   "ende": {
+    "gut": "Die Lehrerin legt die drei Proben nebeneinander und sieht lange auf die kleinen Kreise. „Ein Igel“, sagt sie dann. „Er schreibt einen Igel ins Wachbuch.“ Du lässt sie mit dem Igel allein.",
+    "gesehen": "Man hat dich gesehen, und im Wachbuch steht nun: „Zwei Uhr: jemand. Drei Uhr: niemand mehr. Schade.“ Die Lehrerin liest es dreimal und lächelt über die kleinen Kreise."
+   },
+   "id": "ravensmoor_2",
+   "nr": 2
+  },
+  {
+   "titel": "Punkt Mitternacht",
+   "untertitel": "Stell eine Antwort zu, von der nur einer wissen darf",
+   "auftrag": [
+    "Die Lehrerin hat geantwortet. Eine Einladung zum Tee, am Sonntag um vier. Mit der Post kann sie nicht kommen, die geht durch die Hände der Haushälterin.",
+    "Jede Nacht zieht der Nachtdiener die Standuhr in der Halle auf. Leg die Karte ins Uhrgehäuse. Und sieh nach, ob er am Sonntag überhaupt frei hat: Der Dienstplan hängt im Vorratskeller."
+   ],
+   "start": [
+    25.5,
+    17.5
+   ],
+   "ausgang": "tuer_dining_garden",
+   "zeit": 390,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_diener",
+     "name": "Der Nachtdiener",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      14.5,
+      12.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        5.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        12.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "!rm_bluete"
+    },
+    {
+     "id": "w_traum",
+     "name": "Der Nachtdiener",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      3.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        18.5
+       ],
+       "pause": 9
+      },
+      {
+       "ort": [
+        8.5,
+        18.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "rm_bluete",
+     "tempo": 0.8
+    },
+    {
+     "id": "w_haus",
+     "name": "Die Haushälterin",
+     "look": {
+      "coat": "#26232b",
+      "skin": "#e6c2a6",
+      "hair": "#8d8780",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Hochgeschlossenes schwarzes Kleid mit weißer Schürze",
+      "feature": "Schlüsselbund am Gürtel, kleine Brille"
+     },
+     "start": [
+      20.5,
+      5.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        16.5,
+        12.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        20.5,
+        5.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_knecht",
+     "name": "Der Stallknecht",
+     "look": {
+      "coat": "#5b4a35",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      22.5,
+      13.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_knecht2",
+     "name": "Der Kutscher",
+     "look": {
+      "coat": "#3d4a3a",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "bowler",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      12.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "tuer_kitchen_cellar": {
+     "schluessel": "kellerschluessel",
+     "text": "Verschlossen. Der Schlüssel muss hier irgendwo in der Küche sein."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Finde den Kellerschlüssel",
+     "name": "Die Kiste neben dem Schrank",
+     "ort": "crate_17_4",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Die Kartoffelkiste",
+       "auftrag": "Hier hat ihn jemand vor den Mäusen versteckt.",
+       "grund": "erde",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 44,
+         "y": 62,
+         "name": "Der Kellerschlüssel",
+         "text": "Kalt, schwer, ein bisschen Erde dran.",
+         "sicht": "pinsel",
+         "gross": 1.5,
+         "dreh": 30,
+         "farbe": "8A8D92"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "kiesel",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "was": "kiesel",
+         "x": 70,
+         "y": 74,
+         "gross": 1.3
+        },
+        {
+         "was": "tuch",
+         "x": 48,
+         "y": 58,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.5,
+         "farbe": "8A7A5A"
+        },
+        {
+         "was": "erdklumpen",
+         "x": 78,
+         "y": 30,
+         "gross": 1.4
+        },
+        {
+         "was": "erdklumpen",
+         "x": 24,
+         "y": 78,
+         "gross": 1.2
+        },
+        {
+         "was": "zweig",
+         "x": 60,
+         "y": 22
+        }
+       ],
+       "rahmen": "kiste",
+       "belag": "erde"
+      }
+     ],
+     "gibt": "kellerschluessel",
+     "gibtName": "Kellerschlüssel",
+     "was": "schluessel",
+     "farbe": "8A8D92",
+     "text": "Unter den Kartoffeln, in ein Küchentuch gewickelt. Auf einem Anhänger steht: „Finger weg, Alfred.“"
+    },
+    {
+     "id": "plan",
+     "titel": "Lies den Dienstplan im Vorratskeller",
+     "name": "Der Dienstplan",
+     "ort": "cabinet_25_6",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "rm3_plan",
+       "titel": "Der Dienstplan",
+       "auftrag": "Häng die Zettel so, dass er am Sonntag frei hat.",
+       "text": [
+        "Der Nachtdiener braucht den Sonntag. Nach dem Waschtag hat niemand Dienst am Abend, und der Jagdtag kommt immer direkt vor dem freien Tag."
+       ],
+       "teile": [
+        "Donnerstag: Waschtag, alle",
+        "Freitag: abends niemand",
+        "Samstag: Jagd, der Stallknecht",
+        "Sonntag: der Nachtdiener hat frei"
+       ],
+       "hilfen": [
+        "Mit dem Waschtag fängt es an.",
+        "Der freie Tag gehört ans Ende."
+       ]
+      }
+     ],
+     "was": "papiere",
+     "text": "Vorher stand am Sonntag sein Name. Jetzt steht dort „frei“, und die Haushälterin wird glauben, sie habe es selbst so geschrieben."
+    },
+    {
+     "id": "uhr",
+     "titel": "Leg die Karte in die Standuhr",
+     "name": "Das Uhrgehäuse",
+     "ort": "clock_15_8",
+     "art": "handgriff",
+     "nach": [
+      "plan"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "rm3_uhr",
+       "titel": "Die Standuhr",
+       "auftrag": "Ein feines Uhrenschloss. Ganz sachte.",
+       "stifte": 4,
+       "schwer": "mittel",
+       "schloss": "silber"
+      }
+     ],
+     "was": "karte",
+     "farbe": "A9C3DC",
+     "text": "Die Karte lehnt am Pendel. Es schlägt zwölf, und beim letzten Schlag zittert sie ein wenig. Jetzt aber hinaus, er kommt gleich."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "cabinet_19_8",
+     "was": "tasse",
+     "name": "Zwei Tassen mit Veilchen",
+     "text": "Aus einem Service, das sonst keiner benutzt. An einer hängt ein Zettel: „Reserviert, A.“",
+     "farbe": "E9E4F2"
+    },
+    {
+     "id": "f2",
+     "ort": "crate_28_6",
+     "was": "buch",
+     "name": "Ein Benimmbuch",
+     "text": "Ein Eselsohr bei „Tee am Nachmittag“, eins bei „Worüber man nicht spricht“. Igel sind nicht aufgeführt.",
+     "farbe": "3F5E4A"
+    },
+    {
+     "id": "f3",
+     "ort": "cabinet_9_8",
+     "was": "kamm",
+     "name": "Ein zweiter Bartkamm",
+     "text": "Neu, noch im Papier. Er nimmt den Sonntag ernst."
+    }
+   ],
+   "verstecke": {
+    "bush_22_19": "Hinter der Hecke"
+   },
+   "ende": {
+    "gut": "Am Sonntag um vier stehen zwei Tassen am Fenster der Schule. Der Mann, der hereinkommt, hat einen sehr ordentlichen Bart. „Ich glaube, ich kenne Ihre Schritte“, sagt er im Vorbeigehen zu dir. „Sie gehen sehr leise.“",
+    "gesehen": "Am Sonntag um vier stehen zwei Tassen am Fenster der Schule. Der Mann mit dem ordentlichen Bart sieht dich auf der Straße und zieht den Hut. „Beim nächsten Mal“, sagt er, „nehmen Sie den Teppich. Das Parkett verrät jeden.“"
+   },
+   "id": "ravensmoor_3",
+   "nr": 3
+  }
+ ]
+}

@@ -96,20 +96,15 @@ abstract final class RegieZeichen {
     }
   }
 
-  /// Zeichnet eine Figur in ihrer Haltung: [liegt] kippt sie auf den Rücken
-  /// (Kopf nach hinten links), [geduckt] lässt sie in die Knie gehen; 0 bis 1.
-  static void inHaltung(Canvas c, Offset o, double geduckt, double liegt, void Function() malen) {
-    if (geduckt < 0.01 && liegt < 0.01) return malen();
+  /// Zeichnet eine Figur in ihrer Haltung: [liegt] (0 bis 1) kippt sie auf den
+  /// Rücken, Kopf nach hinten links. In die Hocke geht sie im Figurenmaler.
+  static void inHaltung(Canvas c, Offset o, double liegt, void Function() malen) {
+    if (liegt < 0.01) return malen();
     c.save();
-    if (liegt >= 0.01) {
-      final m = _mitte * liegt;
-      c.translate(o.dx - m.dx, o.dy - m.dy);
-      c.rotate(-1.107 * liegt);
-      c.translate(-o.dx, -o.dy);
-    } else {
-      c.clipRect(Rect.fromLTRB(o.dx - 60, o.dy - 110, o.dx + 60, o.dy + 3));
-      c.translate(0, 13 * geduckt);
-    }
+    final m = _mitte * liegt;
+    c.translate(o.dx - m.dx, o.dy - m.dy);
+    c.rotate(-1.107 * liegt);
+    c.translate(-o.dx, -o.dy);
     malen();
     c.restore();
   }

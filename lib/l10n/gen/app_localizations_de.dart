@@ -7123,6 +7123,250 @@ class LDe extends L {
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 
   @override
+  String get einsatz_plakat => 'Schleich dich nachts durch die Häuser';
+
+  @override
+  String get einsatz_titel => 'Nachteinsätze';
+
+  @override
+  String get einsatz_einleitung =>
+      'Manches findet man nur heraus, wenn alle schlafen. Allein hinein, ungesehen wieder hinaus.';
+
+  @override
+  String einsatz_nacht(int nummer) {
+    return '$nummer. Nacht';
+  }
+
+  @override
+  String get einsatz_beginnen => 'Hineinschleichen';
+
+  @override
+  String get einsatz_nochmal => 'Noch einmal';
+
+  @override
+  String get einsatz_weiter => 'Weiter';
+
+  @override
+  String get einsatz_naechste => 'Nächste Nacht';
+
+  @override
+  String get einsatz_alle => 'Alle Einsätze';
+
+  @override
+  String get einsatz_abbrechen => 'Abbrechen';
+
+  @override
+  String get einsatz_abbruch_frage =>
+      'Den Einsatz abbrechen? Was du bis hierher getan hast, geht verloren.';
+
+  @override
+  String get einsatz_dableiben => 'Weiterschleichen';
+
+  @override
+  String get einsatz_ausgang => 'Der Weg hinaus';
+
+  @override
+  String get einsatz_hinaus => 'Hinausschleichen';
+
+  @override
+  String get einsatz_jetzt_hinaus => 'Alles erledigt. Jetzt ungesehen hinaus.';
+
+  @override
+  String get einsatz_ducken => 'Ducken';
+
+  @override
+  String get einsatz_aufrecht => 'Aufrecht';
+
+  @override
+  String get einsatz_muenze => 'Münze werfen';
+
+  @override
+  String einsatz_muenzen(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Münzen',
+      one: 'Eine Münze',
+      zero: 'Keine Münzen mehr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get einsatz_muenze_hilfe =>
+      'Lange auf den Boden drücken, um genau dorthin zu werfen.';
+
+  @override
+  String get einsatz_radio => 'Radio anschalten';
+
+  @override
+  String get einsatz_fernseher => 'Fernseher anschalten';
+
+  @override
+  String get einsatz_klavier => 'Eine Taste drücken';
+
+  @override
+  String get einsatz_uhr => 'Den Schlag stellen';
+
+  @override
+  String get einsatz_abstellen => 'Abstellen';
+
+  @override
+  String get einsatz_aufschliessen => 'Aufschließen';
+
+  @override
+  String get einsatz_schloss => 'Schloss öffnen';
+
+  @override
+  String get einsatz_ruetteln => 'Rütteln';
+
+  @override
+  String get einsatz_verschlossen =>
+      'Verschlossen. Dafür braucht es einen Schlüssel.';
+
+  @override
+  String get einsatz_licht_an => 'Licht an';
+
+  @override
+  String get einsatz_licht_aus => 'Licht aus';
+
+  @override
+  String get einsatz_oeffnen => 'Öffnen';
+
+  @override
+  String get einsatz_schliessen => 'Schließen';
+
+  @override
+  String get einsatz_nachsehen => 'Nachsehen';
+
+  @override
+  String get einsatz_nehmen => 'Mitnehmen';
+
+  @override
+  String get einsatz_legen => 'Hinlegen';
+
+  @override
+  String get einsatz_ansehen => 'Ansehen';
+
+  @override
+  String einsatz_im_raum(String raum, String ziel) {
+    return '$ziel  ·  $raum';
+  }
+
+  @override
+  String get einsatz_erwischt => 'Erwischt';
+
+  @override
+  String get einsatz_erwischt_text =>
+      'Man setzt dich vor die Tür. Was du in den Taschen hast, hat zum Glück niemand gesehen.';
+
+  @override
+  String einsatz_versuche(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: 'Noch $anzahl Versuche.',
+      one: 'Noch ein Versuch.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get einsatz_gescheitert => 'Für heute ist Schluss';
+
+  @override
+  String get einsatz_gescheitert_text =>
+      'Jetzt brennt im ganzen Haus Licht, und an jeder Tür steht jemand. Komm in einer anderen Nacht wieder.';
+
+  @override
+  String get einsatz_geschafft => 'Geschafft';
+
+  @override
+  String get einsatz_stern_ungesehen => 'Niemand hat dich erkannt';
+
+  @override
+  String einsatz_stern_zeit(String zeit) {
+    return 'Unter $zeit';
+  }
+
+  @override
+  String get einsatz_stern_funde => 'Alle Kleinigkeiten gefunden';
+
+  @override
+  String einsatz_deine_zeit(String zeit) {
+    return 'Deine Zeit: $zeit';
+  }
+
+  @override
+  String einsatz_bestzeit(String zeit) {
+    return 'Bestzeit $zeit';
+  }
+
+  @override
+  String get einsatz_neue_bestzeit => 'Neue Bestzeit';
+
+  @override
+  String einsatz_kleinigkeit(int alle, int nummer) {
+    return 'Kleinigkeit $nummer von $alle';
+  }
+
+  @override
+  String einsatz_kleinigkeiten(int alle, int nummer) {
+    return 'Kleinigkeiten $nummer von $alle';
+  }
+
+  @override
+  String get einsatz_gewarnt =>
+      'In der letzten Nacht hat dich jemand gesehen. Das Haus passt heute besser auf.';
+
+  @override
+  String einsatz_verschlossen_bis(int nummer) {
+    return 'Erst die $nummer. Nacht';
+  }
+
+  @override
+  String einsatz_sterne(int alle, int anzahl) {
+    return '$anzahl von $alle Sternen';
+  }
+
+  @override
+  String get einsatz_hilfe_titel => 'So bleibst du unsichtbar';
+
+  @override
+  String get einsatz_hilfe_ducken =>
+      'Geduckt hört dich niemand. Aufrecht bist du schnell, aber auf Holz und Kies laut.';
+
+  @override
+  String get einsatz_hilfe_licht =>
+      'Im Dunkeln sehen Wachen nur halb so weit. Lampen lassen sich löschen.';
+
+  @override
+  String get einsatz_hilfe_laerm =>
+      'Radio, Uhr oder eine geworfene Münze locken eine Wache fort.';
+
+  @override
+  String get einsatz_hilfe_flucht =>
+      'Erkannt? Lauf um die Ecke und versteck dich. Erst wer eingeholt wird, ist erwischt.';
+
+  @override
+  String get einsatz_laedt => 'Das Haus wird dunkel …';
+
+  @override
+  String get einsatz_fehler => 'Dieser Einsatz lässt sich gerade nicht öffnen.';
+
+  @override
+  String get einsatz_status_ruhig => 'Niemand ahnt etwas';
+
+  @override
+  String get einsatz_status_sucht => 'Jemand sieht nach';
+
+  @override
+  String get einsatz_status_jagt => 'Man ist dir auf den Fersen';
+
+  @override
+  String get einsatz_status_versteckt => 'Im Versteck';
+
+  @override
   String get ermittlung_weiter => 'Weiter';
 
   @override

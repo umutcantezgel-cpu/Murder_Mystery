@@ -1,0 +1,1092 @@
+{
+ "haus": {
+  "titel": "A tomato called Kurt",
+  "text": "Mina is seven and has exactly one tomato. The evening before the contest it is gone. Three nights among hedges, hedgehogs and people who water in secret."
+ },
+ "einsaetze": [
+  {
+   "titel": "Kurt is gone",
+   "untertitel": "Find a flowerpot with a single tomato",
+   "auftrag": [
+    "Tomorrow is the tomato contest. Mina has one plant, and on that plant hangs one tomato. His name is Kurt. Kurt is the size of a marble, and since this evening he has vanished, pot and all.",
+    "The grown-ups say: “We will look for him tomorrow.” The weighing is at ten tomorrow. Nobody is allowed in the gardens at night, because of the hedgehogs and because of rule nine."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "vereinstor",
+   "zeit": 350,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_wart",
+     "name": "The night warden",
+     "look": {
+      "coat": "#4a5a3a",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Olivgrüne Weste mit vielen Taschen, kariertes Hemd",
+      "feature": "Schnauzbart, Trillerpfeife"
+     },
+     "start": [
+      14.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_igel",
+     "name": "The hedgehog counter",
+     "look": {
+      "coat": "#6a5a7a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "small",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Strickjacke, Gummistiefel",
+      "feature": "Dutt, Stirnlampe"
+     },
+     "start": [
+      10.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        9.5,
+        19.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        19.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.9
+    },
+    {
+     "id": "w_jung",
+     "name": "The warden’s son",
+     "look": {
+      "coat": "#3a6a7a",
+      "skin": "#e8c7a8",
+      "hair": "#a85a2a",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Blauer Kapuzenpulli, kurze Hose",
+      "feature": "Sommersprossen, Kopfhörer"
+     },
+     "start": [
+      7.5,
+      5.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "platz",
+     "titel": "Look at Kurt’s spot",
+     "name": "Kurt’s spot by the garden table",
+     "ort": "walters_tisch",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Where Kurt stood",
+       "auftrag": "A round patch without dew. What lies next to it?",
+       "grund": "gras",
+       "funde": [
+        {
+         "id": "ring",
+         "was": "staubrand",
+         "x": 48,
+         "y": 50,
+         "name": "The mark of the pot",
+         "text": "He stood here. The pot was lifted, not dragged. Carefully.",
+         "gross": 1.5
+        },
+        {
+         "id": "faden",
+         "was": "faden",
+         "x": 72,
+         "y": 66,
+         "name": "A thread of towelling",
+         "text": "Light brown, from a bathrobe. Who steals in a bathrobe?",
+         "sicht": "lupe",
+         "gross": 1.2,
+         "farbe": "B08A54"
+        },
+        {
+         "id": "schuh",
+         "was": "schleifspur",
+         "x": 26,
+         "y": 72,
+         "name": "A slipper track",
+         "text": "It leads to the side path and from there to the greenhouse.",
+         "sicht": "lampe",
+         "gross": 1.3
+        }
+       ],
+       "dinge": [
+        {
+         "was": "blatt",
+         "x": 48,
+         "y": 48,
+         "lose": true,
+         "ueber": "ring",
+         "gross": 1.5
+        },
+        {
+         "was": "blatt",
+         "x": 82,
+         "y": 28
+        },
+        {
+         "was": "kiesel",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "was": "pflanzschild",
+         "x": 58,
+         "y": 24,
+         "text": "“Kurt. Please say hello.”"
+        },
+        {
+         "was": "laub",
+         "x": 84,
+         "y": 82
+        },
+        {
+         "was": "giesskanne",
+         "x": 30,
+         "y": 26,
+         "gross": 0.9
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "pflanzschild",
+     "text": "No thief wears slippers. At least no good one. You follow the track to the greenhouse."
+    },
+    {
+     "id": "haus",
+     "titel": "Look for Kurt in the greenhouse",
+     "name": "The empty spot in the greenhouse",
+     "ort": "zwergenplatz",
+     "art": "handgriff",
+     "nach": [
+      "platz"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Among giants",
+       "auftrag": "A marble among melons. Where is Kurt?",
+       "grund": "erde",
+       "funde": [
+        {
+         "id": "kurt",
+         "was": "tomate",
+         "x": 60,
+         "y": 58,
+         "name": "Kurt",
+         "text": "Round, red, in good health. Someone has wrapped him in a fleece scarf.",
+         "gross": 0.8
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 60,
+         "y": 60,
+         "lose": true,
+         "ueber": "kurt",
+         "gross": 1.6,
+         "farbe": "E6E2D4"
+        },
+        {
+         "was": "tomate",
+         "x": 26,
+         "y": 36,
+         "gross": 1.9,
+         "text": "Harald. 640 grams. He knows it."
+        },
+        {
+         "was": "tomate",
+         "x": 82,
+         "y": 34,
+         "gross": 1.8,
+         "dreh": 20,
+         "text": "Inge. 710 grams. She says nothing."
+        },
+        {
+         "was": "blumentopf",
+         "x": 30,
+         "y": 76,
+         "gross": 1.2
+        },
+        {
+         "was": "pflanzschild",
+         "x": 84,
+         "y": 74
+        },
+        {
+         "was": "blatt",
+         "x": 48,
+         "y": 22
+        }
+       ]
+      }
+     ],
+     "was": "tomate",
+     "farbe": "D23B2A",
+     "text": "A note is stuck in his pot: “Four degrees tonight. Too cold for him. Will bring him back tomorrow.” No signature. Kurt was not stolen. Kurt was tucked in."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "zwergenregal",
+     "was": "gartenzwerg",
+     "name": "A garden gnome with a file number",
+     "text": "“Confiscated, 3 cm too tall.” Somebody has given him a blanket. A lot of things get tucked in around here."
+    },
+    {
+     "id": "f2",
+     "ort": "vorratsregal",
+     "was": "einmachglas",
+     "name": "A jar marked “Courage”",
+     "text": "It is gherkins. Very sour ones.",
+     "farbe": "6A8A3A"
+    },
+    {
+     "id": "f3",
+     "ort": "spatenstaender",
+     "was": "spaten",
+     "name": "A child’s spade",
+     "text": "There are stars on the handle, one for every week that Kurt grew. There are eleven."
+    }
+   ],
+   "verstecke": {
+    "altes_auto": "Behind the old car",
+    "heimsofa": "Behind the sofa",
+    "rosenbank": "Behind the rose bench",
+    "wegbusch": "Behind the bush",
+    "pflanztisch": "Under the potting table",
+    "rasenmaeher": "Behind the lawnmower",
+    "regentonne": "Behind the rain barrel",
+    "blaue_plane": "Under the blue tarpaulin",
+    "birnbaum": "Behind the pear tree",
+    "hecke_7": "In the hedge",
+    "dusche": "In the shower"
+   },
+   "ende": {
+    "gut": "Mina reads the note twice. “A bathrobe,” she says. “And slippers.” She thinks of everyone she knows and pictures them in a bathrobe. At one of them she stops laughing. “Him? But he does not even like us.”",
+    "gesehen": "In the morning a notice hangs in the display case: “Rule nine applies to everyone, shadows included.” Mina prefers the other note. “A bathrobe,” she says. “And slippers. Who could it have been?”"
+   },
+   "id": "abendfrieden_1",
+   "nr": 1
+  },
+  {
+   "titel": "Who waters at night",
+   "untertitel": "Find out who secretly looks after everything",
+   "auftrag": [
+    "The contest has been postponed because of rain, and Mina has been asking around. Something happened at night in every garden: gherkins tied up, gnomes tucked in, roses watered. Nobody admits it. Everybody was secretly pleased.",
+    "The watering can in the rose garden is covered in fingerprints. And perhaps the minutes will say who cannot sleep at night."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "vereinstor",
+   "zeit": 200,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_wart",
+     "name": "The night warden",
+     "look": {
+      "coat": "#4a5a3a",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Olivgrüne Weste mit vielen Taschen, kariertes Hemd",
+      "feature": "Schnauzbart, Trillerpfeife"
+     },
+     "start": [
+      24.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_igel",
+     "name": "The hedgehog counter",
+     "look": {
+      "coat": "#6a5a7a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "small",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Strickjacke, Gummistiefel",
+      "feature": "Dutt, Stirnlampe"
+     },
+     "start": [
+      20.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        18.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_jung",
+     "name": "The warden’s son",
+     "look": {
+      "coat": "#3a6a7a",
+      "skin": "#e8c7a8",
+      "hair": "#a85a2a",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Blauer Kapuzenpulli, kurze Hose",
+      "feature": "Sommersprossen, Kopfhörer"
+     },
+     "start": [
+      7.5,
+      13.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "kanne",
+     "titel": "Take a print from the watering can",
+     "name": "The watering can by the roses",
+     "ort": "rosenkuebel",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "abdruck",
+       "id": "ab2_kanne",
+       "titel": "The watering can",
+       "auftrag": "Dust the handle and lift the clear print.",
+       "frage": "Who watered the roses at night?",
+       "ding": "giesskanne",
+       "grund": "gras",
+       "abdruecke": [
+        {
+         "id": "griff",
+         "x": 52,
+         "y": 44,
+         "person": "ab_nachbar",
+         "name": "Index finger on the handle",
+         "text": "The man from the corner garden. The one who signs every letter “With only just kind regards”."
+        },
+        {
+         "id": "wisch",
+         "x": 30,
+         "y": 66,
+         "verwischt": true,
+         "noetig": false
+        }
+       ],
+       "kartei": [
+        {
+         "id": "ab_wart",
+         "name": "The night warden",
+         "text": "From his whistle"
+        },
+        {
+         "id": "ab_nachbar",
+         "name": "The man from the corner garden",
+         "text": "From a letter of complaint"
+        },
+        {
+         "id": "ab_igel",
+         "name": "The hedgehog counter",
+         "text": "From her tally card"
+        }
+       ]
+      }
+     ],
+     "was": "giesskanne",
+     "text": "Of all people. He has written fourteen complaints this year, three of them about Mina’s laughter."
+    },
+    {
+     "id": "protokoll",
+     "titel": "Read the minutes in the clubhouse",
+     "name": "The shelf of minutes",
+     "ort": "ordnerregal",
+     "art": "handgriff",
+     "nach": [
+      "kanne"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "ab2_protokoll",
+       "titel": "A torn-out page",
+       "auftrag": "Somebody did not want this in the file.",
+       "schrift": "maschine",
+       "format": "hoch",
+       "teile": 9,
+       "text": "Motion number 15.\nI have slept badly since my\nwife is no longer here. She always\nwatered everything in the evening.\nI could take that on.\nWithdrawn.",
+       "stellen": [
+        {
+         "id": "uebernehmen",
+         "worte": "I could take that on",
+         "name": "The only motion without a complaint",
+         "text": "He withdrew it before anyone could read it. And then he did it anyway."
+        }
+       ],
+       "frage": "What did he really want? Tap it."
+      }
+     ],
+     "was": "papiere",
+     "text": "Fourteen complaints and one motion. You file the page back where it belongs, between fence heights and dustbins.",
+     "wahl": {
+      "frage": "What do you do about it?",
+      "optionen": [
+       {
+        "id": "ab_danke",
+        "text": "Hang a thank-you note on his watering can",
+        "folge": "“Thank you. Kurt is well.” Tomorrow night he will stand in front of it for a long time and not notice who walks past behind him."
+       },
+       {
+        "id": "ab_schweigen",
+        "text": "Nothing. He does not want anyone to know.",
+        "folge": "Some people are only kind at night. That is better than not at all."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "werkzeugschrank",
+     "was": "schere",
+     "name": "Engraved shears",
+     "text": "“For my roses and my old grouch.” They have been freshly oiled."
+    },
+    {
+     "id": "f2",
+     "ort": "buffettisch",
+     "was": "teller",
+     "name": "A plate with a “no entry” sign",
+     "text": "“No courgette cake for hedgehogs.” Below it, tiny paw prints and very few crumbs."
+    },
+    {
+     "id": "f3",
+     "ort": "suppentopf",
+     "was": "loeffel",
+     "name": "Soup for whoever comes by at night",
+     "text": "It is still warm. So somebody else knows too.",
+     "farbe": "C4C8CC"
+    }
+   ],
+   "verstecke": {
+    "altes_auto": "Behind the old car",
+    "heimsofa": "Behind the sofa",
+    "rosenbank": "Behind the rose bench",
+    "wegbusch": "Behind the bush",
+    "pflanztisch": "Under the potting table",
+    "rasenmaeher": "Behind the lawnmower",
+    "regentonne": "Behind the rain barrel",
+    "blaue_plane": "Under the blue tarpaulin",
+    "birnbaum": "Behind the pear tree",
+    "hecke_7": "In the hedge",
+    "dusche": "In the shower"
+   },
+   "ende": {
+    "gut": "Mina listens to the very end. Then she fetches a sheet of paper and draws. It turns into a man in a bathrobe, very big, and beside him a tomato, almost as big. “Kurt is going to win tomorrow,” she says. “Then he will have to come to the prize-giving.”",
+    "gesehen": "The night warden has reported someone, “presumably without a bathrobe”. Mina listens to you all the same, to the very end. “Kurt is going to win tomorrow,” she says. “Then he will have to come to the prize-giving.”"
+   },
+   "id": "abendfrieden_2",
+   "nr": 2
+  },
+  {
+   "titel": "19 grams",
+   "untertitel": "Help the smallest tomato win a cup",
+   "auftrag": [
+    "The contest rules say: “Minimum weight 200 grams.” Kurt weighs nineteen. Mina has done the sums. He would need another two years, and tomorrow is at ten.",
+    "But people who write rules rarely read them again. One more line, one more cup, and Kurt in the place of honour. At eight the committee unlocks the files."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "vereinstor",
+   "zeit": 440,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_wart",
+     "name": "The night warden",
+     "look": {
+      "coat": "#4a5a3a",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Olivgrüne Weste mit vielen Taschen, kariertes Hemd",
+      "feature": "Schnauzbart, Trillerpfeife"
+     },
+     "start": [
+      14.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_giesser",
+     "name": "The man from the corner garden",
+     "look": {
+      "coat": "#8a6a3a",
+      "skin": "#c98f68",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Bademantel über Schlafanzug, Pantoffeln",
+      "feature": "Gießkanne in der Hand"
+     },
+     "start": [
+      6.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        24.5,
+        13.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "!ab_danke"
+    },
+    {
+     "id": "w_giesser2",
+     "name": "The man from the corner garden",
+     "look": {
+      "coat": "#8a6a3a",
+      "skin": "#c98f68",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Bademantel über Schlafanzug, Pantoffeln",
+      "feature": "Gießkanne in der Hand"
+     },
+     "start": [
+      6.5,
+      15.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        15.5
+       ],
+       "pause": 12,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        12.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.7,
+     "wenn": "ab_danke"
+    },
+    {
+     "id": "w_igel",
+     "name": "The hedgehog counter",
+     "look": {
+      "coat": "#6a5a7a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "small",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Strickjacke, Gummistiefel",
+      "feature": "Dutt, Stirnlampe"
+     },
+     "start": [
+      18.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        8.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_jung",
+     "name": "The warden’s son",
+     "look": {
+      "coat": "#3a6a7a",
+      "skin": "#e8c7a8",
+      "hair": "#a85a2a",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Blauer Kapuzenpulli, kurze Hose",
+      "feature": "Sommersprossen, Kopfhörer"
+     },
+     "start": [
+      20.5,
+      4.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        4.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.8
+    }
+   ],
+   "verschlossen": {
+    "heim_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "ab3_heim",
+      "titel": "The clubhouse",
+      "auftrag": "A lock with the club crest. Very proud, a little rusty.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Locked. “Meeting from eight”, it says beside it. “Punctual!”"
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "pokal",
+     "titel": "Get a cup from the shed",
+     "name": "The crate marked “Receipts”",
+     "ort": "belegkiste",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "No receipts",
+       "auftrag": "Old cups. Find one that is small enough.",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "pokal",
+         "was": "pokal",
+         "x": 62,
+         "y": 60,
+         "name": "The smallest cup",
+         "text": "Really an egg cup with handles. Just right.",
+         "gross": 0.8,
+         "dreh": -10
+        }
+       ],
+       "dinge": [
+        {
+         "was": "pokal",
+         "x": 26,
+         "y": 44,
+         "gross": 1.7,
+         "text": "“Biggest cabbage, 1974.”"
+        },
+        {
+         "was": "pokal",
+         "x": 84,
+         "y": 34,
+         "gross": 1.5,
+         "dreh": 30,
+         "text": "“Quietest hedge, 1988.” There was only one entrant."
+        },
+        {
+         "was": "papiere",
+         "x": 60,
+         "y": 62,
+         "lose": true,
+         "ueber": "pokal",
+         "gross": 1.5
+        },
+        {
+         "was": "hutschleife",
+         "x": 40,
+         "y": 80
+        },
+        {
+         "was": "spinnwebe",
+         "x": 88,
+         "y": 86
+        }
+       ],
+       "rahmen": "kiste",
+       "grundfarbe": "5A4A38"
+      }
+     ],
+     "gibt": "pokal",
+     "was": "pokal",
+     "text": "It fits in your hand. You scratch “19 g” into the base with a needle. It looks more official than anything else in the crate."
+    },
+    {
+     "id": "ordnung",
+     "titel": "Add to the contest rules",
+     "name": "The desk by the window",
+     "ort": "schreibtisch_swantje",
+     "art": "handgriff",
+     "nach": [
+      "pokal"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "ab3_regel",
+       "titel": "Rule 12",
+       "auftrag": "There is space here. Which line is missing?",
+       "text": [
+        "“Prizes are awarded for: the biggest, the heaviest, the loudest tomato (deleted).” Below that one line is free."
+       ],
+       "optionen": [
+        "The tomato with the best name",
+        "The best-loved tomato",
+        "Tomatoes that do not exist",
+        "Anything under 20 grams is forbidden"
+       ],
+       "loesung": [
+        1
+       ],
+       "hilfen": [
+        "Why was Kurt tucked in?"
+       ]
+      }
+     ],
+     "was": "stempel",
+     "text": "“The best-loved tomato.” Stamped, punched, filed. Nobody on the committee will be able to object without feeling ashamed."
+    },
+    {
+     "id": "kurt",
+     "titel": "Put Kurt on the long table",
+     "name": "The place of honour",
+     "ort": "festtafel_2",
+     "art": "legen",
+     "nach": [
+      "ordnung"
+     ],
+     "was": "tomate",
+     "farbe": "D23B2A",
+     "text": "Between Harald, 640 grams, and Inge, 710 grams. You put the egg cup in front of him and straighten it. Kurt looks as if he had never expected anything else."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "waschbank",
+     "was": "socken",
+     "name": "A pair of wet slipper socks",
+     "text": "Hung up to dry with tomato-shaped pegs. So he does have a sense of humour.",
+     "farbe": "B08A54"
+    },
+    {
+     "id": "f2",
+     "ort": "werkzeugschrank",
+     "was": "fliege",
+     "name": "A bow tie with tomatoes on it",
+     "text": "In tissue paper, not worn for years. A note: “For the prize-giving. Wear it, old grouch.”",
+     "farbe": "C0392B"
+    },
+    {
+     "id": "f3",
+     "ort": "pokalschrank",
+     "was": "foto",
+     "name": "A photo of a laughing woman",
+     "text": "She is holding a very small tomato up to the camera. On the frame: “Last place, 1991. She was thrilled.”"
+    }
+   ],
+   "verstecke": {
+    "altes_auto": "Behind the old car",
+    "heimsofa": "Behind the sofa",
+    "rosenbank": "Behind the rose bench",
+    "wegbusch": "Behind the bush",
+    "pflanztisch": "Under the potting table",
+    "rasenmaeher": "Behind the lawnmower",
+    "regentonne": "Behind the rain barrel",
+    "blaue_plane": "Under the blue tarpaulin",
+    "birnbaum": "Behind the pear tree",
+    "hecke_7": "In the hedge"
+   },
+   "ende": {
+    "gut": "The committee reads rule 12 three times and clears its throat. Then Kurt is given his egg cup. Right at the back stands a man in a tomato bow tie who starts clapping last but claps the longest. “Rule nine,” Mina tells him, “does not apply to kind people.”",
+    "gesehen": "The night warden swears that rule 12 was shorter yesterday. “Then you did not read it to the end,” says a man in a tomato bow tie. Kurt gets his egg cup, and Mina laughs so loudly that you can hear it in the corner garden. Nobody complains."
+   },
+   "id": "abendfrieden_3",
+   "nr": 3
+  }
+ ]
+}

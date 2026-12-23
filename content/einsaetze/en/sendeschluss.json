@@ -1,0 +1,977 @@
+{
+ "haus": {
+  "titel": "Hare number twelve",
+  "text": "Film is expensive, so the station wipes old programmes. Tomorrow it is reel twelve’s turn: an old man and a hare that only children knew. Three nights against the eraser."
+ },
+ "einsaetze": [
+  {
+   "titel": "Reel twelve",
+   "untertitel": "Save a film before it is wiped in the morning",
+   "auftrag": [
+    "For six years, Wednesdays at four, Theo played a hare. Not the man beside it: the hare, with his hand, from under the table. Nobody knows his face. Now he is eighty and heard on the radio that the station is wiping old films.",
+    "“One episode,” he said. “I have never seen one. I was always under the table.” The van to the wiping room comes at six."
+   ],
+   "start": [
+    25.5,
+    20.5
+   ],
+   "ausgang": "hof_tuer",
+   "zeit": 160,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_pfoertner",
+     "name": "The doorman",
+     "look": {
+      "coat": "#3a3f4c",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelgraue Pförtneruniform, Schirmmütze",
+      "feature": "Schnurrbart, Brille an einer Kette"
+     },
+     "start": [
+      11.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        11.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        11.5,
+        16.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        3.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        11.5,
+        17.5
+       ]
+      },
+      {
+       "ort": [
+        22.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        11.5,
+        17.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_technik",
+     "name": "The engineer",
+     "look": {
+      "coat": "#4a5e6a",
+      "skin": "#e8c7a8",
+      "hair": "#7a4a2a",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Blaugrauer Arbeitskittel, Hosen",
+      "feature": "Bleistift hinterm Ohr, Kabelrolle über der Schulter"
+     },
+     "start": [
+      10.5,
+      4.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_koechin",
+     "name": "The cook",
+     "look": {
+      "coat": "#e8e2d4",
+      "skin": "#d8a985",
+      "hair": "#8d8780",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Weiße Kittelschürze",
+      "feature": "Haarnetz"
+     },
+     "start": [
+      17.5,
+      20.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "liste",
+     "titel": "Read the wiping list on the notice board",
+     "name": "The notice board",
+     "ort": "schwarzes_brett",
+     "art": "ansehen",
+     "was": "zettel",
+     "text": "“To be wiped: weather maps 1 to 90. Chess. The man with the hare, no. 12.” Next to it a child from a guided tour has drawn a picture. Two long ears. The child remembered the table."
+    },
+    {
+     "id": "regal",
+     "titel": "Find reel twelve in the film archive",
+     "name": "The shelf of film cans",
+     "ort": "filmregal",
+     "art": "handgriff",
+     "nach": [
+      "liste"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Among the cans",
+       "auftrag": "Twelve is not where twelve should be. Find the hare.",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "dose",
+         "was": "filmdose",
+         "x": 66,
+         "y": 62,
+         "name": "Reel twelve",
+         "text": "Someone has scratched two ears into the tin.",
+         "gross": 1.4,
+         "dreh": 8
+        },
+        {
+         "id": "karotte",
+         "was": "zettel",
+         "x": 26,
+         "y": 34,
+         "name": "An old running order",
+         "text": "“Hare sneezes. Man jumps. Children laugh.” The last one was written there every time, and every time it was true.",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "filmdose",
+         "x": 64,
+         "y": 58,
+         "lose": true,
+         "ueber": "dose",
+         "gross": 1.6,
+         "dreh": -18
+        },
+        {
+         "was": "filmdose",
+         "x": 24,
+         "y": 74,
+         "gross": 1.3,
+         "text": "“Chess, game 40.” A draw."
+        },
+        {
+         "was": "filmdose",
+         "x": 84,
+         "y": 26,
+         "gross": 1.2,
+         "text": "“Weather, 3 May.” It rained."
+        },
+        {
+         "was": "filmrolle",
+         "x": 50,
+         "y": 24
+        },
+        {
+         "was": "spinnwebe",
+         "x": 88,
+         "y": 84,
+         "gross": 1.3
+        }
+       ],
+       "grundfarbe": "4E565C"
+      }
+     ],
+     "gibt": "rolle",
+     "was": "filmdose",
+     "text": "It is lighter than you expected. Six years of Wednesdays, and this is all that is left."
+    },
+    {
+     "id": "tausch",
+     "titel": "Put an empty can in its place",
+     "name": "The crate of empty reels",
+     "ort": "archivkiste",
+     "art": "nehmen",
+     "nach": [
+      "regal"
+     ],
+     "was": "filmrolle",
+     "text": "You label it carefully: “No. 12”. Tomorrow morning the station will wipe an empty reel with great solemnity."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "hutkiste",
+     "was": "perueckennadel",
+     "name": "A whisker made of wire",
+     "text": "A note is wrapped around it: “Spare, left side. He loses them when he laughs.”"
+    },
+    {
+     "id": "f2",
+     "ort": "archivregal_2",
+     "was": "filmdose",
+     "name": "“Animals, wrongly labelled”",
+     "text": "A lion, according to the label. According to the note below, a very confident cat."
+    },
+    {
+     "id": "f3",
+     "ort": "geraeuschetisch",
+     "was": "blechdose",
+     "name": "A tin marked “Thunder”",
+     "text": "It holds dried peas. Beside it “Rain”: rice. “Sea”: also rice, but slower."
+    }
+   ],
+   "verstecke": {
+    "tonkiste": "Behind the crate",
+    "kulissensofa_1": "Behind the stage sofa",
+    "uebertragungswagen": "Behind the broadcast van",
+    "regiepult": "Under the control desk",
+    "hallensofa": "Behind the sofa",
+    "kostuemschrank_2": "In the cupboard among the coats",
+    "flurbank": "Behind the bench"
+   },
+   "ende": {
+    "gut": "Theo holds the can on his knees. He does not open it, he just rests his hand on it, the right one. It twitches a little. “He is pleased,” says Theo. “But tell me, does he have a voice as well? The sound was always kept separately.”",
+    "gesehen": "The doorman writes “suspicious ears in the corridor” in his book, because it was dark. Theo holds the can on his knees. “But tell me,” he asks, “does he have a voice as well? The sound was always kept separately.”"
+   },
+   "id": "sendeschluss_1",
+   "nr": 1
+  },
+  {
+   "titel": "The voice of the hare",
+   "untertitel": "Find the sound tape that belongs to the film",
+   "auftrag": [
+    "The film is silent. You see a man, a table and two ears, all of them moving their mouths. Someone recorded the sound on a separate tape, and the label does not say “hare”.",
+    "Theo remembers just one thing: in episode twelve there were three sneezes, and then something in the studio broke. Look for a tape where you can hear that."
+   ],
+   "start": [
+    25.5,
+    20.5
+   ],
+   "ausgang": "hof_tuer",
+   "zeit": 290,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_pfoertner",
+     "name": "The doorman",
+     "look": {
+      "coat": "#3a3f4c",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelgraue Pförtneruniform, Schirmmütze",
+      "feature": "Schnurrbart, Brille an einer Kette"
+     },
+     "start": [
+      18.5,
+      16.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        16.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        12.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        24.5,
+        17.5
+       ]
+      },
+      {
+       "ort": [
+        7.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        11.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        11.5,
+        17.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_technik",
+     "name": "The engineer",
+     "look": {
+      "coat": "#4a5e6a",
+      "skin": "#e8c7a8",
+      "hair": "#7a4a2a",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Blaugrauer Arbeitskittel, Hosen",
+      "feature": "Bleistift hinterm Ohr, Kabelrolle über der Schulter"
+     },
+     "start": [
+      5.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        4.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        4.5,
+        5.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_loescher",
+     "name": "The man with the wiping list",
+     "look": {
+      "coat": "#5a4a3a",
+      "skin": "#edd0b4",
+      "hair": "#2a2624",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Anzug mit Ärmelschonern, schmale Krawatte",
+      "feature": "Hornbrille, Seitenscheitel"
+     },
+     "start": [
+      16.5,
+      4.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "schrank",
+     "titel": "Search the cabinet of sound tapes",
+     "name": "The tape cabinet",
+     "ort": "bandschrank",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "ss2_band",
+       "titel": "Which tape?",
+       "auftrag": "Stamp the tape the hare must be on.",
+       "text": [
+        "The sound engineer never wrote down titles, only what can be heard."
+       ],
+       "optionen": [
+        "“Applause, long. Coughing. Applause, polite.”",
+        "“Sneeze, sneeze, sneeze. Crash. Children, very loud.”",
+        "“Footsteps on gravel. A door. Silence, expensive.”",
+        "“A sheep. It really is a sheep.”"
+       ],
+       "loesung": [
+        1
+       ],
+       "hilfen": [
+        "There were three sneezes."
+       ]
+      }
+     ],
+     "gibt": "tonband",
+     "was": "tonband",
+     "text": "You hold the tape up to the light. A grey hair is stuck to the edge. It is plush."
+    },
+    {
+     "id": "schneiden",
+     "titel": "Bring picture and sound together at the editing table",
+     "name": "The editing table",
+     "ort": "schneidetisch",
+     "art": "handgriff",
+     "nach": [
+      "schrank"
+     ],
+     "szenen": [
+      {
+       "handgriff": "faeden",
+       "id": "ss2_schnitt",
+       "titel": "Picture and sound",
+       "auftrag": "Connect each picture with its sound.",
+       "text": [
+        "On the left what you see. On the right what you hear."
+       ],
+       "links": [
+        "The hare sneezes",
+        "The vase wobbles",
+        "The man raises a finger",
+        "The hare waves goodbye",
+        "All the lights go out"
+       ],
+       "rechts": [
+        "“Achoo!”",
+        "A long, slow crash",
+        "“Now, now, now!”",
+        "A small voice: “See you Wednesday!”",
+        "Someone goes on laughing in the dark"
+       ],
+       "hinweise": [
+        "Vases crash only after they have wobbled.",
+        "The laughter comes at the end."
+       ],
+       "hilfen": [
+        "A raised finger scolds.",
+        "When you wave goodbye you say when you will meet again."
+       ]
+      }
+     ],
+     "was": "filmrolle",
+     "text": "It fits. “See you Wednesday,” says the hare, and his lips match. After that someone laughs under the table, in the dark, when he thinks the microphone is off.",
+     "wahl": {
+      "frage": "Do you cut out the laughter?",
+      "optionen": [
+       {
+        "id": "ss_lachen",
+        "text": "No. That is him.",
+        "folge": "You leave it in, all eleven seconds of it. Behind you someone quietly clears her throat. It is the engineer. She says nothing and walks on."
+       },
+       {
+        "id": "ss_schnitt",
+        "text": "Yes, or the magic is gone",
+        "folge": "You cut it out and pocket the strip. Eleven seconds. Theo gets those separately."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "schminktisch",
+     "was": "pinsel",
+     "name": "A brush just for noses",
+     "text": "“Hare, pink inside”, says the handle. And below: “Not for ministers.”"
+    },
+    {
+     "id": "f2",
+     "ort": "krimiregal",
+     "was": "buch",
+     "name": "“How to sit under tables”",
+     "text": "It is only a cover, with a cushion inside. Somebody saved Theo’s knees."
+    },
+    {
+     "id": "f3",
+     "ort": "perueckenregal",
+     "was": "handschuh",
+     "name": "A grey glove without a hare",
+     "text": "It is worn right through inside, at the index finger. That was the left ear.",
+     "farbe": "9A9AA0"
+    }
+   ],
+   "verstecke": {
+    "tonkiste": "Behind the crate",
+    "kulissensofa_1": "Behind the stage sofa",
+    "uebertragungswagen": "Behind the broadcast van",
+    "regiepult": "Under the control desk",
+    "hallensofa": "Behind the sofa",
+    "kostuemschrank_2": "In the cupboard among the coats",
+    "flurbank": "Behind the bench"
+   },
+   "ende": {
+    "gut": "You tell Theo what is on the tape. At the third sneeze he laughs so hard that the nurse looks in. “The vase,” he says, “was real. It belonged to the director.” Then he goes quiet. “Do you know who would have liked to see it once more? Everyone.”",
+    "gesehen": "There is now a note in the programme office: “Whoever sneezes at night, please come forward.” You tell Theo and he laughs so hard that the nurse looks in. Then he goes quiet. “Do you know who would have liked to see it once more? Everyone.”"
+   },
+   "id": "sendeschluss_2",
+   "nr": 2
+  },
+  {
+   "titel": "See you Wednesday",
+   "untertitel": "Send the hare out once more after closedown",
+   "auftrag": [
+    "After the last announcement comes the test card, and after that nothing until morning. Five hours of nothing. There would be room in there for a hare, eleven minutes long.",
+    "Today is Wednesday. You need power at the lighting desk, the tape in the machine and the film in the control room. Theo is sitting in front of the television, and the whole ward is sitting up with him. They just do not know yet what they are waiting for."
+   ],
+   "start": [
+    25.5,
+    20.5
+   ],
+   "ausgang": "hof_tuer",
+   "zeit": 240,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_pfoertner",
+     "name": "The doorman",
+     "look": {
+      "coat": "#3a3f4c",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelgraue Pförtneruniform, Schirmmütze",
+      "feature": "Schnurrbart, Brille an einer Kette"
+     },
+     "start": [
+      11.5,
+      20.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        11.5,
+        20.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        11.5,
+        16.5
+       ]
+      },
+      {
+       "ort": [
+        24.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        16.5
+       ]
+      },
+      {
+       "ort": [
+        3.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        20.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        16.5
+       ]
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_technik",
+     "name": "The engineer",
+     "look": {
+      "coat": "#4a5e6a",
+      "skin": "#e8c7a8",
+      "hair": "#7a4a2a",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Blaugrauer Arbeitskittel, Hosen",
+      "feature": "Bleistift hinterm Ohr, Kabelrolle über der Schulter"
+     },
+     "start": [
+      10.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        13.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        18.5,
+        11.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        4.5,
+        5.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        9.5
+       ]
+      }
+     ],
+     "tempo": 1.05,
+     "wenn": "!ss_lachen"
+    },
+    {
+     "id": "w_technik2",
+     "name": "The engineer",
+     "look": {
+      "coat": "#4a5e6a",
+      "skin": "#e8c7a8",
+      "hair": "#7a4a2a",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Blaugrauer Arbeitskittel, Hosen",
+      "feature": "Bleistift hinterm Ohr, Kabelrolle über der Schulter"
+     },
+     "start": [
+      18.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        11.5
+       ],
+       "pause": 10,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        13.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.8,
+     "wenn": "ss_lachen"
+    },
+    {
+     "id": "w_loescher",
+     "name": "The man with the wiping list",
+     "look": {
+      "coat": "#5a4a3a",
+      "skin": "#edd0b4",
+      "hair": "#2a2624",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Anzug mit Ärmelschonern, schmale Krawatte",
+      "feature": "Hornbrille, Seitenscheitel"
+     },
+     "start": [
+      16.5,
+      4.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        4.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        17.5,
+        5.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "verschlossen": {
+    "regie_tuer": {
+     "schluessel": "regieschluessel",
+     "text": "Locked. You can see the test card through the glass. It looks stern."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Find the control room key",
+     "name": "The doorman’s table",
+     "ort": "pfoertnertisch",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The doorman’s drawer",
+       "auftrag": "The control room key has a red tag.",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 70,
+         "y": 60,
+         "name": "The control room key",
+         "text": "A tiny plush hare hangs from the tag as well. You look twice.",
+         "gross": 1.4,
+         "dreh": -24,
+         "farbe": "B23A34"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "stulle",
+         "x": 68,
+         "y": 58,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.6
+        },
+        {
+         "was": "notizbuch",
+         "x": 26,
+         "y": 40,
+         "dreh": -8,
+         "text": "“11.10: Nothing. 11.20: Still nothing. I like it.”"
+        },
+        {
+         "was": "schluesselbund",
+         "x": 28,
+         "y": 76
+        },
+        {
+         "was": "brille",
+         "x": 82,
+         "y": 28
+        },
+        {
+         "was": "bleistift",
+         "x": 50,
+         "y": 26,
+         "dreh": 30
+        },
+        {
+         "was": "muenze",
+         "x": 52,
+         "y": 82
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "5A4632"
+      }
+     ],
+     "gibt": "regieschluessel",
+     "gibtName": "Control room key",
+     "was": "schluessel",
+     "farbe": "B23A34",
+     "text": "A plush hare on the control room key. The doorman has worked here for forty years, Wednesdays included."
+    },
+    {
+     "id": "ton",
+     "titel": "Thread the tape in the sound booth",
+     "name": "The tape machine",
+     "ort": "tonbandmaschine",
+     "art": "legen",
+     "nach": [
+      "schluessel"
+     ],
+     "was": "tonband",
+     "text": "You thread the tape the way Theo explained on the phone. “Shiny side in. And tell him break a leg.” You tell him."
+    },
+    {
+     "id": "pult",
+     "titel": "Start the film at the control desk",
+     "name": "The control desk",
+     "ort": "regieschrank",
+     "art": "handgriff",
+     "nach": [
+      "ton"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "ss3_pult",
+       "titel": "The last broadcast",
+       "auftrag": "Put the steps in the right order.",
+       "text": [
+        "An instruction sheet for stand-ins is taped to the desk. It is torn to pieces, because nobody here ever needed one."
+       ],
+       "teile": [
+        "Wait until the announcer has said good night",
+        "Fade out the test card",
+        "Bring up the sound, at first just a hiss",
+        "Roll film",
+        "Hands off the desk and watch"
+       ],
+       "hilfen": [
+        "One does not interrupt an announcer.",
+        "Sound comes before picture so that nobody gets a fright."
+       ]
+      }
+     ],
+     "was": "filmrolle",
+     "text": "A table appears on the screen. Then an ear. Then another. All over town, lights go on behind the curtains."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "kuehlschrank",
+     "was": "teller",
+     "name": "A plate with one carrot",
+     "text": "“For Wednesdays”, says the note. It is very old. The carrot is from today."
+    },
+    {
+     "id": "f2",
+     "ort": "reisekoffer_fundus",
+     "was": "peruecke",
+     "name": "A second hare",
+     "text": "No eyes, never finished. A pin in its belly holds a note: “His sister?”",
+     "farbe": "A8A29A"
+    },
+    {
+     "id": "f3",
+     "ort": "schreibtisch_quast",
+     "was": "papiere",
+     "name": "A script never performed",
+     "text": "“Episode 13: The hare comes out from under the table.” Someone has written in the margin: “One day.”"
+    }
+   ],
+   "verstecke": {
+    "tonkiste": "Behind the crate",
+    "kulissensofa_1": "Behind the stage sofa",
+    "uebertragungswagen": "Behind the broadcast van",
+    "regiepult": "Under the control desk",
+    "hallensofa": "Behind the sofa",
+    "kostuemschrank_2": "In the cupboard among the coats",
+    "flurbank": "Behind the bench"
+   },
+   "ende": {
+    "gut": "At midnight four hundred people phone the station. Not one of them complains. They all want to know the same thing: who was the hare? The following Wednesday an old man is in the studio. This time he sits on the chair, not under the table.",
+    "gesehen": "The doorman caught you outside the control room, almost. Then he heard the sneeze. He stood beside you, took off his cap and wrote nothing in his book for eleven minutes. The following Wednesday Theo is in the studio, on the chair, not under the table."
+   },
+   "id": "sendeschluss_3",
+   "nr": 3
+  }
+ ]
+}

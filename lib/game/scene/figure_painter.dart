@@ -135,6 +135,7 @@ class FigurePainter {
     double taetigkeitsGrad = 0,
     double taetigkeitsZeit = 0,
     double rede = 0,
+    double hocke = 0,
   }) {
     final (wm, _) = buildScale(look.build);
     final sd = Iso.facingToScreen(facing);
@@ -160,6 +161,7 @@ class FigurePainter {
       taetigkeitsGrad: taetigkeitsGrad,
       taetigkeitsZeit: taetigkeitsZeit,
       rede: rede,
+      hocke: hocke,
     );
     c.restore();
   }

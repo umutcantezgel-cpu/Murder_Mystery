@@ -362,7 +362,7 @@ List<Object?> faehigkeiten(String wurzel, String fall) {
 FestStil festStil(String wurzel) {
   Uint8List schrift(String name) => File('$wurzel/assets/fonts/$name').readAsBytesSync();
   return FestStil(
-    titel: schrift('PlayfairDisplay-Variabel.ttf'),
+    titel: schrift('Plakat-Druck.ttf'),
     text: schrift('Lora-Variabel.ttf'),
     kursiv: schrift('Lora-Kursiv-Variabel.ttf'),
     hand: schrift('Caveat-Variabel.ttf'),

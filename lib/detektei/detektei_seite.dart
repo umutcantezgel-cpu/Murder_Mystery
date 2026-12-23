@@ -213,6 +213,7 @@ class _Leinwand extends StatelessWidget {
             children: [
               if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
               MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
+              MKnopf(text: l.einsatz_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.einsaetze)),
               MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
               MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, onPressed: () => context.go(Routes.profile)),
             ],
@@ -440,6 +441,7 @@ class _Handzettel extends StatelessWidget {
                     children: [
                       const TagesfallZettel(),
                       const SizedBox(height: MMass.s16),
+                      _Eintrag(bild: const Icon(Icons.nightlight_round, size: 30), titel: l.einsatz_titel, hinweis: l.einsatz_plakat, onTap: () => context.go(Routes.einsaetze)),
                       _Eintrag(
                         bild: const Icon(Icons.style_outlined, size: 30),
                         titel: l.detektei_sammlung,
