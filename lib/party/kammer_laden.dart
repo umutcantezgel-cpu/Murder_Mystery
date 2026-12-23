@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/party_druck.dart';
 
+import '../l10n/sprache.dart';
+
 // Das Kammerspiel in der App (ARCHITEKTUR A2, B1, B3): Der Kern lädt den Inhalt
 // ohne `dart:io` ([KammerInhalt.ausJson]); die App liest dieselben Dateien wie
 // die Kommandozeile ([kammerInhaltDateien] unter [kammerInhaltOrdner], in
@@ -13,10 +15,11 @@ import 'package:mordakte_core/party_druck.dart';
 bool hatKammerspiel(String akteId) => kammerInhaltOrdner == 'content/kammerspiel/$akteId';
 
 /// Lädt alle Inhaltsdateien des Kammerspiels aus [bundle] (Vorgabe:
-/// `rootBundle`) und prüft sie streng ([KammerInhalt.ausJson]). Fehlt eine
-/// Datei oder ein Feld, scheitert das Laden mit der Meldung des Kerns.
+/// `rootBundle`) in der Sprache der App und prüft sie streng
+/// ([KammerInhalt.ausJson]). Fehlt eine Datei oder ein Feld, scheitert das
+/// Laden mit der Meldung des Kerns.
 Future<KammerInhalt> kammerInhaltLaden([AssetBundle? bundle]) async {
-  final b = bundle ?? rootBundle;
+  final b = inhalte(bundle ?? rootBundle);
   final texte = await Future.wait([for (final d in kammerInhaltDateien) b.loadString('$kammerInhaltOrdner/$d')]);
   return KammerInhalt.ausJson({for (final (i, d) in kammerInhaltDateien.indexed) d: texte[i]});
 }
