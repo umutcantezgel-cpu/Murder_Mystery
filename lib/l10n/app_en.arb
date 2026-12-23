@@ -2013,28 +2013,28 @@
   "@handgriff_funk_fertig": {
     "description": "Funkgerät: Knopf, stellt die Schlussfrage"
   },
-  "handgriff_wand_hilfe": "Slide the glass across the wall and follow the voice. If it fades, you miss the words.",
-  "@handgriff_wand_hilfe": {
+  "handgriff_glas_hilfe": "Slide the glass across the wall and follow the voice. If it fades, you miss the words.",
+  "@handgriff_glas_hilfe": {
     "description": "An der Wand lauschen: Hilfe"
   },
-  "handgriff_wand_beginn": "Listen",
-  "@handgriff_wand_beginn": {
+  "handgriff_glas_beginn": "Listen",
+  "@handgriff_glas_beginn": {
     "description": "An der Wand lauschen: Knopf"
   },
-  "handgriff_wand_wieder": "Keep listening",
-  "@handgriff_wand_wieder": {
+  "handgriff_glas_wieder": "Keep listening",
+  "@handgriff_glas_wieder": {
     "description": "An der Wand lauschen: Knopf nach einer Runde mit Lücken"
   },
-  "handgriff_wand_luecke": "You missed something important. They're about to bring it up again.",
-  "@handgriff_wand_luecke": {
+  "handgriff_glas_luecke": "You missed something important. They're about to bring it up again.",
+  "@handgriff_glas_luecke": {
     "description": "An der Wand lauschen: nach einer Runde mit Lücken"
   },
-  "handgriff_wand_tipp": "For one round you can see where the voice is.",
-  "@handgriff_wand_tipp": {
+  "handgriff_glas_tipp": "For one round you can see where the voice is.",
+  "@handgriff_glas_tipp": {
     "description": "An der Wand lauschen: Tipp"
   },
-  "handgriff_wand_leise": "They're whispering now. Get right up close.",
-  "@handgriff_wand_leise": {
+  "handgriff_glas_leise": "They're whispering now. Get right up close.",
+  "@handgriff_glas_leise": {
     "description": "An der Wand lauschen: ein leiser Satz beginnt"
   },
   "handgriff_geraeusch_hilfe": "Tap a spot on the tape, then try the things on the table.",

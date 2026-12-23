@@ -7063,25 +7063,25 @@ class LDe extends L {
   String get handgriff_funk_fertig => 'Buch auswerten';
 
   @override
-  String get handgriff_wand_hilfe =>
+  String get handgriff_glas_hilfe =>
       'Zieh das Glas über die Wand und folge der Stimme. Was leise wird, verstehst du nicht.';
 
   @override
-  String get handgriff_wand_beginn => 'Lauschen';
+  String get handgriff_glas_beginn => 'Lauschen';
 
   @override
-  String get handgriff_wand_wieder => 'Weiter lauschen';
+  String get handgriff_glas_wieder => 'Weiter lauschen';
 
   @override
-  String get handgriff_wand_luecke =>
+  String get handgriff_glas_luecke =>
       'Da fehlt noch etwas Wichtiges. Sie fangen gleich wieder davon an.';
 
   @override
-  String get handgriff_wand_tipp =>
+  String get handgriff_glas_tipp =>
       'Eine Runde lang siehst du, wo die Stimme ist.';
 
   @override
-  String get handgriff_wand_leise =>
+  String get handgriff_glas_leise =>
       'Jetzt wird geflüstert. Du musst ganz nah heran.';
 
   @override

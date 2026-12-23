@@ -11969,37 +11969,37 @@ abstract class L {
   ///
   /// In de, this message translates to:
   /// **'Zieh das Glas über die Wand und folge der Stimme. Was leise wird, verstehst du nicht.'**
-  String get handgriff_wand_hilfe;
+  String get handgriff_glas_hilfe;
 
   /// An der Wand lauschen: Knopf
   ///
   /// In de, this message translates to:
   /// **'Lauschen'**
-  String get handgriff_wand_beginn;
+  String get handgriff_glas_beginn;
 
   /// An der Wand lauschen: Knopf nach einer Runde mit Lücken
   ///
   /// In de, this message translates to:
   /// **'Weiter lauschen'**
-  String get handgriff_wand_wieder;
+  String get handgriff_glas_wieder;
 
   /// An der Wand lauschen: nach einer Runde mit Lücken
   ///
   /// In de, this message translates to:
   /// **'Da fehlt noch etwas Wichtiges. Sie fangen gleich wieder davon an.'**
-  String get handgriff_wand_luecke;
+  String get handgriff_glas_luecke;
 
   /// An der Wand lauschen: Tipp
   ///
   /// In de, this message translates to:
   /// **'Eine Runde lang siehst du, wo die Stimme ist.'**
-  String get handgriff_wand_tipp;
+  String get handgriff_glas_tipp;
 
   /// An der Wand lauschen: ein leiser Satz beginnt
   ///
   /// In de, this message translates to:
   /// **'Jetzt wird geflüstert. Du musst ganz nah heran.'**
-  String get handgriff_wand_leise;
+  String get handgriff_glas_leise;
 
   /// Geräusche entlarven: Hilfe
   ///

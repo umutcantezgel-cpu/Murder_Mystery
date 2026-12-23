@@ -118,7 +118,7 @@ class _WandState extends HandgriffZustand<Wand> {
     if (neu != null) {
       unawaited(_stimme?.sprich(neu.wer, neu.text));
       if (neu.stoerung.isNotEmpty) Klang.instanz.einmal(neu.stoerung, laut: 0.8);
-      if (neu.lautstaerke < 0.75) melde(L.of(context).handgriff_wand_leise);
+      if (neu.lautstaerke < 0.75) melde(L.of(context).handgriff_glas_leise);
     }
     final p = s.redet ? 0.05 + 0.95 * s.klar : 1.0;
     if ((p - _pegel).abs() > 0.015) Klang.instanz.aufnahmeTempo(1, pegel: _pegel = p);
@@ -130,7 +130,7 @@ class _WandState extends HandgriffZustand<Wand> {
     Klang.instanz.dauertoene();
     if (_spiel!.phase == WandPhase.bereit) {
       Klang.instanz.spiele('stift', laut: 0.5);
-      melde(L.of(context).handgriff_wand_luecke);
+      melde(L.of(context).handgriff_glas_luecke);
     } else {
       Haptics.medium();
       Klang.instanz.spiele('blatt', laut: 0.8);
@@ -185,7 +185,7 @@ class _WandState extends HandgriffZustand<Wand> {
 
   void _tipp() {
     _spiel!.tipp();
-    melde(L.of(context).handgriff_wand_tipp);
+    melde(L.of(context).handgriff_glas_tipp);
     lebe();
   }
 
@@ -206,9 +206,9 @@ class _WandState extends HandgriffZustand<Wand> {
           onZurueck: widget.onZurueck,
           onTipp: s.phase == WandPhase.bereit || s.phase == WandPhase.lauschen ? (s.tippAn ? null : _tipp) : null,
           onTaste: _tastatur,
-          meldung: meldung ?? (s.phase == WandPhase.bereit ? (s.runde == 1 ? l.handgriff_wand_hilfe : l.handgriff_wand_luecke) : null),
+          meldung: meldung ?? (s.phase == WandPhase.bereit ? (s.runde == 1 ? l.handgriff_glas_hilfe : l.handgriff_glas_luecke) : null),
           werkzeuge: [if (notizen.isNotEmpty) HandgriffWerkzeug(l.handgriff_notizen, Icons.sticky_note_2_outlined, gewaehlt: false, onTap: () => setState(() => _notizen = true))],
-          fertig: s.phase == WandPhase.bereit ? HandgriffFertig(s.runde == 1 ? l.handgriff_wand_beginn : l.handgriff_wand_wieder, _los, schluessel: const Key('wand-los')) : null,
+          fertig: s.phase == WandPhase.bereit ? HandgriffFertig(s.runde == 1 ? l.handgriff_glas_beginn : l.handgriff_glas_wieder, _los, schluessel: const Key('wand-los')) : null,
           auflage: _notizen
               ? HandgriffAuflage(
                   titel: l.handgriff_notizen,

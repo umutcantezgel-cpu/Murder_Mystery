@@ -7035,25 +7035,25 @@ class LEn extends L {
   String get handgriff_funk_fertig => 'Read the log';
 
   @override
-  String get handgriff_wand_hilfe =>
+  String get handgriff_glas_hilfe =>
       'Slide the glass across the wall and follow the voice. If it fades, you miss the words.';
 
   @override
-  String get handgriff_wand_beginn => 'Listen';
+  String get handgriff_glas_beginn => 'Listen';
 
   @override
-  String get handgriff_wand_wieder => 'Keep listening';
+  String get handgriff_glas_wieder => 'Keep listening';
 
   @override
-  String get handgriff_wand_luecke =>
+  String get handgriff_glas_luecke =>
       'You missed something important. They\'re about to bring it up again.';
 
   @override
-  String get handgriff_wand_tipp =>
+  String get handgriff_glas_tipp =>
       'For one round you can see where the voice is.';
 
   @override
-  String get handgriff_wand_leise =>
+  String get handgriff_glas_leise =>
       'They\'re whispering now. Get right up close.';
 
   @override
