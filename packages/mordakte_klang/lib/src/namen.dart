@@ -121,3 +121,11 @@ const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor',
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
 const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'live', 'ohne_schnitt'};
+
+/// Viertes Stück je Akte für die langen Kapitel. Es liegt in `nacht/` statt in
+/// `musik/`, weil nur PC und Web es mitbringen: Auf Handys zählt jedes Megabyte.
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht'};
+
+/// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
+/// Atmosphären.
+String musikDatei(String name) => '${musikNurGross.contains(name.replaceFirst('musik_', '')) ? 'nacht' : 'musik'}/$name.ogg';

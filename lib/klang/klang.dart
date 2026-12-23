@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, tastenMitte;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -142,7 +142,7 @@ class Klang {
   /// Lädt Musik, Einsatz oder Atmosphäre [name] einmal; `null` bei Fehlern.
   Future<AudioSource?> _hole(String name) => _laedt[name] ??= () async {
         try {
-          return await SoLoud.instance.loadAsset('assets/klang/musik/$name.ogg', mode: LoadMode.disk);
+          return await SoLoud.instance.loadAsset('assets/klang/${musikDatei(name)}', mode: LoadMode.disk);
         } catch (e) {
           debugPrint('Klang $name fehlt: $e');
           // Im Browser war vielleicht nur kurz das Netz weg: Der nächste Wunsch versucht es neu.

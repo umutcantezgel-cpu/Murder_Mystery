@@ -1,13 +1,18 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/geschichte.dart';
 import 'package:mordakte/klang/regie.dart';
+import 'package:mordakte_klang/mordakte_klang.dart' show musikDatei;
 
 void main() {
   test('Zu jeder Szene eines Kapitels gibt es Musik und Atmosphäre, in jeder Akte und ohne', () {
-    bool da(String name) => File('assets/klang/musik/$name.ogg').existsSync();
+    // Am PC sind auch die vierten Stücke dabei.
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    bool da(String name) => File('assets/klang/${musikDatei(name)}').existsSync();
     for (final akte in [...akteKlang.keys, null, 'noch_ohne_musik']) {
       for (final s in Kapitelszene.values) {
         final b = kapitelKlang(akte, s, druck: 1);
@@ -19,6 +24,9 @@ void main() {
         if (b.atmosphaere != null) expect(da(b.atmosphaere!), isTrue, reason: '$akte $s');
       }
     }
+    expect(kapitelKlang('siegel', Kapitelszene.erkunden).wechsel, contains('siegel_nacht'));
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(kapitelKlang('siegel', Kapitelszene.erkunden).wechsel, isNot(contains('siegel_nacht')));
     for (final nr in ['', for (var i = 1; i <= 8; i++) '$i']) {
       expect(da('stich_radio$nr'), isTrue);
     }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'klang.dart';
@@ -9,9 +10,9 @@ enum Kapitelszene {
   /// Übersicht der Geschichte, Kapitelbild, Zwischenszene.
   titel,
 
-  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Die drei
-  /// Fassungen der Akte wechseln sich mit Pausen ab, damit eine Stunde lang ist
-  /// und nicht dieselben zwei Minuten.
+  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Vier Fassungen
+  /// der Akte (auf dem Handy drei) wechseln sich mit Pausen ab, damit eine Stunde
+  /// lang ist und nicht dieselben zwei Minuten.
   erkunden,
 
   /// Vorlesen, Schriftstücke ansehen, in Ruhe mit jemandem reden.
@@ -60,6 +61,9 @@ String _verhoer(String? akte) => switch (akte) {
   _ => 'verhoer',
 };
 
+/// Handys haben die vierten Stücke nicht dabei (`musikNurGross`).
+bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
 /// Kapitel, in denen es anders klingt als sonst in ihrer Akte: Zuerst wird
 /// gefeiert, am Morgen danach ist der Sturm vorbei. Gilt auch auf der Karte.
 const Map<String, String> kapitelOrt = {
@@ -99,8 +103,8 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
   return switch (s) {
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
-        ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true)
-        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur']),
+        ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['detektei_abend', 'detektei_spur'])
+        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer => Klangbild(musik: _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),

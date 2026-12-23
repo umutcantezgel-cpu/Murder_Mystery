@@ -129,6 +129,13 @@ zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
 Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
 Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“ (`stuecke/spur.dart`).
 
+Am PC und im Browser wechselt sich noch ein viertes Stück ab,
+`musik_<akte>_nacht` im Ordner `nacht/`: Kerzenreste, Schnee auf den Zinnen, Der
+Morgen nach dem Sturm, Alle schlafen, „Vier Uhr zehn“, Testbild, Nach zehn, Unter
+dem Sand. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
+`detektei_spur` (Siebenunddreißig Stufen); in beiden steckt das Pausenzeichen der
+Tannenhöhe, C A F E (`stuecke/nacht.dart`).
+
 Musik der großen Geschichte (`stuecke/geschichte.dart`): `geschichte` (Die
 andere Hälfte), `verhoer` (Setzen Sie sich), `kontor` (Wir schneiden nur),
 `nachtradio` (Nachtradio), `raetsel` (Kopf über Papier), `archiv` (Fünf
