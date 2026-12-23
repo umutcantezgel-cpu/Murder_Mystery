@@ -65,6 +65,17 @@ def kammertexte(heft):
     return {f'kammer.{k}': x for k, x in t.items()}
 
 
+# „Fall des Tages“: ein Absatz mit der Frage, drei Leute (der Erzähler stellt sie vor, dann sprechen sie selbst), Hinweis und Auflösung.
+# So setzt auch lib/klang/tagesfall_stimme.dart die Texte zusammen.
+def tagesfaelle(faelle, neu):
+    t = {}
+    for f in faelle:
+        t[f['id']] = [f"{neu(f['titel'])}.", neu(f['text']), neu(f['frage'])]
+        t |= {f"{f['id']}.{i}": f"{neu(p['name'])}: {neu(p['beschreibung'])}. {neu(p['behauptung'])}" for i, p in enumerate(f['personen'])}
+        t |= {f"{f['id']}.tipp": neu(f['tipp']), f"{f['id']}.loesung": neu(f['erklaerung'])}
+    return t
+
+
 # Wer die Einladung zum Abend spricht (einladung.py); sonst der Erzähler.
 LAEDT = {a: x['spricht'] for a, x in json.loads((Path(__file__).parent / 'einladungen.json').read_text()).items() if 'spricht' in x}
 
@@ -167,6 +178,9 @@ def teile(akte, kennung, text):
         gast = LAEDT.get(akte)
         brief, schluss = text.split('\n\n')
         folge = [(brief, tuple(BESETZUNG[akte][gast]) if gast else erzaehler), (schluss, erzaehler)]
+    elif akte == 'tagesfall' and (m := re.fullmatch(r'(.+)\.(\d)', kennung)):
+        wer, aussage = text.split('. ', 1)
+        folge = [(wer + '.', erzaehler), (aussage, tuple(BESETZUNG[akte][m[1]][int(m[2])]))]
     elif m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif m := re.match(r'einfluss\.bot\.([^.]+)\.', kennung):
@@ -267,6 +281,11 @@ def texte(repo, arbeit):
         t = {k: ' '.join(x) if isinstance(x, list) else x for k, x in t.items()}
         if t:
             alle[index.parent.name] = t
+    kurz = repo / 'content/tagesfall/faelle.json'
+    if kurz.exists():
+        tafel = json.loads((repo / f'content/sprachen/{KURZ}/tagesfall.json').read_text())['texte'] if KURZ != 'de' else {}
+        t = tagesfaelle(json.loads(kurz.read_text())['faelle'], lambda x: tafel[x] if tafel else x)
+        alle['tagesfall'] = {k: ' '.join(x) if isinstance(x, list) else x for k, x in t.items()}
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print({a: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
@@ -319,7 +338,8 @@ def _verschluckt(s, hoert):
 def _abzug(s, hoert, sekunden):
     """Zu lang heißt: Die Stimme hat gestockt oder etwas dazuerfunden. Ein
     verschluckter Anfang („Beklagst“ statt „Du klagst“) fällt sofort auf."""
-    return 0.1 * (not 8.5 < len(s) / sekunden < 22) + 0.06 * _verschluckt(s, hoert)
+    langsamste = 8.5 if len(s) > 40 else 5  # In kurzen Sätzen wiegen die Pausen mehr.
+    return 0.1 * (not langsamste < len(s) / sekunden < 22) + 0.06 * _verschluckt(s, hoert)
 
 
 def _hoere(ohr, probe, **mehr):

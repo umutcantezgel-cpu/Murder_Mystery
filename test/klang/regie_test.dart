@@ -99,6 +99,19 @@ void main() {
     expect(r.bild.musik, isNull);
   });
 
+  test('Der Fall des Tages klingt nach seinem Ort, danach wieder nach der Detektei', () {
+    final r = Musikregie.instanz, seite = Object();
+    expect({for (final a in kurzfallOrt.values) 'assets/klang/musik/$a.ogg'}.every((f) => File(f).existsSync()), isTrue);
+    r
+      ..beginnen()
+      ..kurzfall(seite, 'trockener-mantel');
+    expect((r.bild.musik, r.bild.atmosphaere), (klangDetektei.musik, 'atmo_regen'));
+    r.kurzfall(seite, 'neuer-fall');
+    expect(r.bild.atmosphaere, klangDetektei.atmosphaere);
+    r.verlassen(seite);
+    expect(r.bild, same(klangDetektei));
+  });
+
   test('Der Erzähler sagt fünf Minuten, eine Minute und das Ende an, sonst nichts', () {
     final gesagt = [for (var s = 1200; s > 0; s--) ?zeitansageFuer(s, s - 1)];
     expect(gesagt, ['fuenf', 'eine', 'um']);

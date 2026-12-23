@@ -36,5 +36,38 @@
  "siegel": {
   "idris": ["charles", 0], "clara": ["anna", 0], "konrad": ["michael", 0], "adelheid": ["vera", -2],
   "nadia": ["eve", 0], "pip": ["george", 2], "yusuf": ["paul", 1], "harriet": ["mary", 0]
+ },
+ "tagesfall": {
+  "trockener-mantel": [["eve", 0], ["george", 0], ["anna", -1.5]],
+  "kuckuck": [["charles", -2], ["mary", 0], ["jane", 0]],
+  "teekanne": [["fantine", 0], ["paul", -2], ["michael", -0.5]],
+  "alter-atlas": [["azelma", 0], ["george", -2], ["charles", -2]],
+  "eis-im-glas": [["eponine", 0], ["paul", 1.5], ["michael", 1.5]],
+  "regenbogen": [["george", -0.5], ["estelle", -1.5], ["vera", 0]],
+  "grosses-kino": [["charles", 0], ["eve", 0], ["paul", 0]],
+  "frischer-schnee": [["anna", 0], ["michael", 1.5], ["mary", 0]],
+  "roemische-muenze": [["george", -0.5], ["jane", 0], ["charles", -0.5]],
+  "papagei": [["paul", -2], ["michael", 0], ["fantine", 0]],
+  "neumond": [["azelma", 0], ["george", 1.5], ["charles", -2]],
+  "frisch-gestrichen": [["eponine", 0], ["paul", -0.5], ["michael", -2]],
+  "schach": [["george", 0], ["estelle", 0], ["vera", 0]],
+  "licht-aus": [["charles", 1.5], ["eve", 0], ["paul", 1.5]],
+  "eisbaeren": [["anna", 0], ["michael", -2], ["mary", 0]],
+  "stiller-hund": [["george", 0], ["charles", -2], ["jane", 0]],
+  "ebbe": [["paul", 1.5], ["fantine", 0], ["michael", 1.5]],
+  "weisse-schuhe": [["george", -0.5], ["charles", -0.5], ["azelma", 0]],
+  "vollbart": [["paul", 0], ["michael", 0], ["george", -2]],
+  "klavier": [["charles", 1.5], ["paul", 1.5], ["eponine", -1.5]],
+  "erste-elisabeth": [["michael", -0.5], ["estelle", 0], ["vera", 0]],
+  "kirschen": [["eve", -1.5], ["george", 0], ["charles", -2]],
+  "lange-schatten": [["paul", 1.5], ["anna", 0], ["michael", 1.5]],
+  "zeitung": [["george", -0.5], ["mary", 0], ["charles", -0.5]],
+  "pauke": [["jane", 0], ["paul", 0], ["fantine", 0]],
+  "brille": [["michael", -2], ["azelma", 0], ["eponine", 0]],
+  "sonnenuhr": [["estelle", -1.5], ["vera", 0], ["george", -0.5]],
+  "tiefe-spuren": [["eve", 0], ["charles", 0], ["paul", -2]],
+  "stilles-tal": [["michael", -2], ["anna", 0], ["mary", -1.5]],
+  "polarstern": [["jane", 0], ["george", -0.5], ["charles", -0.5]],
+  "kerze": [["fantine", 0], ["paul", 0], ["michael", -2]]
  }
 }
