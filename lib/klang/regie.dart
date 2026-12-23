@@ -217,6 +217,16 @@ class Musikregie {
     if (s != null) Klang.instanz.stich(s, nach: s == 'stich_auftakt' ? const Duration(milliseconds: 900) : Duration.zero);
   }
 
+  /// Ein Bildschirm stellt das Klangbild selbst (Klangpult), dazu auf Wunsch
+  /// ein Einsatz; [verlassen] gibt die Musik zurück.
+  void pult(Object besitzer, Klangbild b, {String? stich}) {
+    _blick?.cancel();
+    _besitzer = besitzer;
+    _lage = null;
+    if (b != _bild) _stelle(b);
+    if (stich != null) Klang.instanz.stich(stich);
+  }
+
   /// Geräusche zu dem, was sich im Abend von [von] nach [nach] getan hat.
   void augenblick(Augenblick? von, Augenblick nach) {
     final k = Klang.instanz;

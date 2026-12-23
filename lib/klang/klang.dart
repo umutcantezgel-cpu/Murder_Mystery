@@ -344,6 +344,14 @@ class Klang {
     }));
   }
 
+  /// Spielt einen fernen Laut [name] sofort und aus der Mitte (Klangpult).
+  void spieleFern(String name) {
+    if (!_bereit || !an.value) return;
+    unawaited(_hole(_ferne.fassung(name)).then((q) {
+      if (q != null) _versuche((s) => s.play(q, volume: (1.3 * effekte).clamp(0.0, 1.0)));
+    }));
+  }
+
   // --- Klänge mit Ort ----------------------------------------------------------------------
 
   Map<String, Ortsklang> _orte = const {};

@@ -23,7 +23,7 @@ void main() {
   });
 
   testWidgets('Ohne Aufnahmen gibt es den Knopf nicht, sonst hält ein zweiter Tipp an', (t) async {
-    Widget seite() => MaterialApp(localizationsDelegates: L.localizationsDelegates, supportedLocales: L.supportedLocales, home: Scaffold(body: KostprobeKnopf(key: UniqueKey(), akte: 'siegel')));
+    Widget seite() => MaterialApp(localizationsDelegates: L.localizationsDelegates, supportedLocales: L.supportedLocales, locale: const Locale('de'), home: Scaffold(body: KostprobeKnopf(key: UniqueKey(), akte: 'siegel')));
     await t.pumpWidget(seite());
     expect(find.byType(TextButton), findsNothing);
     Aufnahmen.instanz.verzeichnis = verzeichnis;

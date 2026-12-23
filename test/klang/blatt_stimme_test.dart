@@ -39,6 +39,7 @@ void main() {
     Widget blatt(String pfad) => MaterialApp(
           localizationsDelegates: L.localizationsDelegates,
           supportedLocales: L.supportedLocales,
+          locale: const Locale('de'),
           home: Scaffold(body: BlattStimme.nachspiel(akte: 'ravensmoor', pfad: pfad, titel: 'Ein Brief', zeilen: const ['Liebe Detektei!', 'Es ist still.'], satz: 'Ihre Tilly.')),
         );
     const text = 'Ein Brief. Liebe Detektei! Es ist still. Ihre Tilly.';
@@ -75,6 +76,7 @@ void main() {
     Widget blatt(bool gleich) => MaterialApp(
           localizationsDelegates: L.localizationsDelegates,
           supportedLocales: L.supportedLocales,
+          locale: const Locale('de'),
           home: Scaffold(body: BlattStimme(key: ValueKey(gleich), akte: 'schlosskeller', kennung: 'rundgang.v_park', text: 'Ein Park.', gleich: gleich, onSchalten: an.add)),
         );
 

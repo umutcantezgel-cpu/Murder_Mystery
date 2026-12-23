@@ -33,6 +33,9 @@ class FerneLaute {
   /// Bis zum nächsten Laut: eine halbe bis anderthalb Minuten.
   Duration pause() => Duration(milliseconds: 32000 + _zufall.nextInt(58000));
 
+  /// Datei einer zufälligen Fassung von [name].
+  String fassung(String name) => 'fern_$name${1 + _zufall.nextInt(fernNamen[name]!)}';
+
   /// Der nächste Laut zu [atmosphaere]: Name, Datei, Stärke und Richtung.
   /// Nicht zweimal derselbe, wenn es eine Wahl gibt.
   ({String name, String datei, double laut, double lage})? naechster(String? atmosphaere) {
@@ -42,7 +45,7 @@ class FerneLaute {
     final name = _zuletzt = wahl[_zufall.nextInt(wahl.length)];
     return (
       name: name,
-      datei: 'fern_$name${1 + _zufall.nextInt(fernNamen[name]!)}',
+      datei: fassung(name),
       laut: 0.55 + 0.4 * _zufall.nextDouble(),
       lage: (_zufall.nextBool() ? 1 : -1) * (0.25 + 0.55 * _zufall.nextDouble()),
     );

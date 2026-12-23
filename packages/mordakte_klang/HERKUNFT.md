@@ -36,9 +36,10 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 ## Die Erzählerstimme
 
 Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaehler-*.json`,
-die Hinweise (`bonus.json`), die Nachspiele, „Dein Moment“ (`einfluss.json`) und
-Vorspiel und Morgen des langen Abends, auf Englisch deren Übersetzung aus
-`content/sprachen/en/<akte>.json`.
+die Hinweise (`bonus.json`), die Nachspiele, „Dein Moment“ (`einfluss.json`),
+Vorspiel und Morgen des langen Abends und das Erzählerheft des Kammerspiels auf
+Papier, auf Englisch deren Übersetzung aus `content/sprachen/en/`. In den
+Tat-Moment des Kammerspiels sind Geräusche aus derselben Werkstatt gemischt.
 
 | Baustein | Lizenz | Was daraus folgt |
 | --- | --- | --- |
