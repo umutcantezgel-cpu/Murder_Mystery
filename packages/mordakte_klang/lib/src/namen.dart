@@ -130,12 +130,12 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'live', 'ohne_schnitt'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'live', 'ohne_schnitt', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
 /// Atmosphären.

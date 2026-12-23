@@ -9,6 +9,7 @@ import 'stuecke/gewoelbe.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
+import 'stuecke/schleichen.dart';
 import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
@@ -79,6 +80,11 @@ final Map<String, Partitur Function()> musikKatalog = {
   'finale': finale,
   'aufloesung': aufloesungHell,
   'aufloesung_dunkel': aufloesungDunkel,
+  // Die Nachteinsätze
+  'schleichen': schleichen,
+  'schleichen_haus': schleichenHaus,
+  'schleichen_sand': schleichenSand,
+  'schleichen_neon': schleichenNeon,
 };
 
 /// Kurze Einsätze ohne Schleife (Dateiname ohne Endung → Partitur).
