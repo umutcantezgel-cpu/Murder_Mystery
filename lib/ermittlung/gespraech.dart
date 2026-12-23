@@ -85,9 +85,13 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
           final h = box.maxHeight, w = box.maxWidth;
           final mitFigur = h >= 520 && MediaQuery.textScalerOf(context).scale(10) <= 15;
           final seite = breit ? 56.0 : MMass.s20;
-          final figur = breit ? math.min(h * 0.94, w * 0.58) : math.min(w * 1.24, h * 0.6);
+          final figur = breit ? math.min(h * 0.94, w * 0.54) : math.min(w * 1.24, h * 0.6);
           // Mit wenigen Fragen rückt die Person auf dem Handy tiefer, damit unter ihr kein Loch bleibt.
           final tief = breit ? 0.0 : math.max(0, 4 - fragen.length) * 0.032 * h;
+          final platz = breit ? Rect.fromLTWH(w * 0.72 - figur / 2, h - figur, figur, figur) : Rect.fromLTWH((w - figur) / 2, rand.top + h * 0.1 + tief, figur, figur);
+          // Dort steht sie gleich, wenn sie antwortet; mit der Frage tritt sie schon dahin.
+          final danach = breit ? math.min(h * 0.73, 660.0) : math.min(h * 0.5, (w - 40) * 0.92);
+          final antwort = Rect.fromLTWH(breit ? w - danach - w * 0.063 : w - danach * 0.93, h * (breit ? 0.835 : 0.73) - danach, danach, danach);
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -95,7 +99,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: RadialGradient(
-                      center: Alignment(breit ? -0.34 : 0, -0.2),
+                      center: Alignment(breit ? 0.44 : 0, -0.2),
                       radius: breit ? 0.95 : 1.05,
                       colors: [Color.lerp(f.grund, farbe, 0.42)!.withValues(alpha: 0.5), f.grund.withValues(alpha: 0.93)],
                     ),
@@ -103,15 +107,20 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                 ),
               ),
               if (mitFigur)
-                Positioned(
-                  left: breit ? w * 0.33 - figur / 2 : (w - figur) / 2,
-                  bottom: breit ? 0 : null,
-                  top: breit ? null : rand.top + h * 0.1 + tief,
+                Positioned.fromRect(
+                  rect: platz,
                   child: ExcludeSemantics(
                     child: AnimatedBuilder(
                       animation: _flug,
-                      builder: (context, kind) => Transform.scale(scale: 1 + 0.03 * Curves.easeOut.transform(_flug.value), alignment: Alignment.bottomCenter, child: kind),
-                      child: LebendesPortrait(look: wer.look, size: figur, stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch, schaut: _blick, kante: farbe, accent: farbe),
+                      builder: (context, kind) {
+                        final v = Curves.easeInOutCubic.transform(_flug.value);
+                        final d = Rect.lerp(platz, antwort, v)!;
+                        return Transform.translate(offset: d.topLeft - platz.topLeft, child: Transform.scale(scale: d.width / platz.width, alignment: Alignment.topLeft, child: kind));
+                      },
+                      child: Transform.flip(
+                        flipX: true,
+                        child: LebendesPortrait(look: wer.look, size: figur, stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch, schaut: _blick, kante: farbe, accent: farbe),
+                      ),
                     ),
                   ),
                 ),
@@ -139,17 +148,17 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                 ),
               ),
               Positioned(
-                left: breit ? w * 0.4 : 0,
-                right: 0,
-                top: breit ? 96 : (mitFigur ? h * 0.44 : rand.top + 140),
+                left: 0,
+                right: breit ? w * 0.42 : 0,
+                top: breit ? 200 : (mitFigur ? h * 0.44 : rand.top + 140),
                 bottom: 0,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisAlignment: breit ? MainAxisAlignment.center : MainAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Flexible(
                       child: RollFlaeche(
-                        padding: EdgeInsets.fromLTRB(breit ? w * 0.16 : MMass.s16, MMass.s16, breit ? 56 : MMass.s16, breit ? MMass.s16 : MMass.s12),
+                        padding: EdgeInsets.fromLTRB(breit ? 56 : MMass.s16, MMass.s16, breit ? 24 : MMass.s16, breit ? MMass.s24 : MMass.s12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           mainAxisSize: MainAxisSize.min,
@@ -157,11 +166,10 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
                         ),
                       ),
                     ),
-                    if (!breit) Padding(padding: EdgeInsets.fromLTRB(MMass.s20, 0, MMass.s20, rand.bottom + MMass.s20), child: _griffe(l, verhoer, breit)),
+                    Padding(padding: EdgeInsets.fromLTRB(seite, 0, seite, rand.bottom + (breit ? 44 : MMass.s20)), child: _griffe(l, verhoer, breit)),
                   ],
                 ),
               ),
-              if (breit) Positioned(left: seite, bottom: rand.bottom + 44, child: _griffe(l, verhoer, breit)),
               Positioned(
                 top: rand.top + (breit ? MMass.s20 : MMass.s8),
                 right: breit ? MMass.s20 : MMass.s8,
@@ -197,7 +205,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
     );
   }
 
-  /// Von rechts schieben sie sich herein; die gestellte fliegt hinüber, die anderen treten zurück.
+  /// Von links schieben sie sich herein; die gestellte fliegt hinüber, die anderen treten zurück.
   Widget _streifen(int i, Thema t, int n, bool breit) => AnimatedBuilder(
         animation: Listenable.merge([_auftritt, _flug]),
         builder: (context, kind) {
@@ -207,20 +215,20 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
           return Opacity(
             opacity: (an * (1 - (ich ? v * v : v))).clamp(0.0, 1.0),
             child: Transform.translate(
-              offset: Offset((1 - an) * 70 + (ich ? (breit ? -190 * v : 0) : 26 * v), ich && !breit ? -150 * v : 0),
+              offset: Offset((1 - an) * -70 + (ich ? (breit ? 260 * v : 60 * v) : -26 * v), ich && !breit ? -150 * v : 0),
               child: Transform.scale(scale: ich ? 1 - 0.3 * v : 1, child: kind),
             ),
           );
         },
         child: Padding(
           // Die Streifen stehen versetzt, ihre schrägen Kanten laufen in einer Linie.
-          padding: EdgeInsets.only(bottom: breit ? 12 : 8, left: breit ? math.max(0, (n - 1 - i) * 16) : 0, right: breit ? i * 16 : 0),
+          padding: EdgeInsets.only(bottom: breit ? 12 : 8, right: breit ? i * 16 : 0),
           child: Fragestreifen(
             key: ValueKey('frage-${t.id}'),
             text: t.frage,
             gefragt: widget.stand.gefragt(t),
             breit: breit,
-            onSchau: (an) => _blick.value = an ? Offset(breit ? 0.9 : 0, breit ? (n == 1 ? 0.2 : i / (n - 1) * 0.9 - 0.2) : 0.9) : null,
+            onSchau: (an) => _blick.value = an ? Offset(breit ? 0.9 : 0, breit ? 0.55 - math.min(n - 1 - i, 4) * 0.2 : 0.9) : null,
             onTap: () => _frage(t),
           ),
         ),
@@ -259,7 +267,7 @@ class _FragestreifenState extends State<Fragestreifen> {
       checked: widget.gefragt ? true : null,
       child: AnimatedContainer(
         duration: MBewegung.schnell(context),
-        transform: Matrix4.translationValues(_an && widget.breit ? -10 : 0, 0, 0),
+        transform: Matrix4.translationValues(_an && widget.breit ? 12 : 0, 0, 0),
         clipBehavior: Clip.antiAlias,
         decoration: ShapeDecoration(
           color: _an ? f.signal : (alt ? f.flaecheHoch.withValues(alpha: 0.86) : kartenPapier),
@@ -346,8 +354,8 @@ class _TascheState extends State<_Tasche> {
             if (n > 0)
               Positioned(
                 left: 4,
-                bottom: 26,
-                height: schaut + 60,
+                bottom: MMass.tippflaeche - 1,
+                height: schaut + 38,
                 width: b + (n - 1) * b * 0.52 + 30,
                 child: ClipRect(
                   clipper: const _NurOben(),

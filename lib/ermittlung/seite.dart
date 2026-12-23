@@ -138,7 +138,7 @@ class _LadenState extends State<_Laden> {
 }
 
 /// Was gerade zu lesen ist und was danach geschieht.
-typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg});
+typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor});
 
 /// Eine Szene, die jemand anderes gerade erlebt, zum Mithören.
 typedef _Mitgehoert = ({Mitspieler von, GelesenSzene szene, String titel, List<Fakt> neu});
@@ -330,14 +330,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
   }
 
-  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg}) {
+  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor}) {
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
       danach?.call();
       return _weiter();
     }
     setState(() {
       _szenenNr++;
-      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg);
+      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg, davor: davor);
     });
     _halte();
   }
@@ -470,7 +470,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_k.abspann.isEmpty) return ende();
     setState(() {
       _szenenNr++;
-      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null);
+      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null, davor: null);
     });
     _halte();
   }
@@ -795,7 +795,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
       tut: 'gespraech:$p',
-      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t)), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
     );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);
@@ -1024,6 +1024,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               marke: szene.marke,
               zeilen: szene.zeilen,
               neu: szene.neu,
+              davor: szene.davor,
               stimme: _stimme,
               kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id),
               sprecher: _sprecher,
