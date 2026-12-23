@@ -1,0 +1,417 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../klang/klang.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../stil/stil.dart';
+import 'bild/fundstuecke.dart';
+
+/// Tasten, die den Zeiger lenken, und Tasten, die wie ein Finger drücken.
+final handgriffPfeile = {LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight, LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown};
+final handgriffDruck = {LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space, LogicalKeyboardKey.gameButtonA};
+
+/// Ein Werkzeug in der Leiste am unteren Rand.
+class HandgriffWerkzeug {
+  const HandgriffWerkzeug(this.name, this.icon, {required this.gewaehlt, required this.onTap});
+
+  final String name;
+  final IconData icon;
+  final bool gewaehlt;
+  final VoidCallback onTap;
+}
+
+/// Der goldene Knopf rechts unten, sobald man aufhören oder sich festlegen darf.
+class HandgriffFertig {
+  const HandgriffFertig(this.text, this.onTap, {required this.schluessel});
+
+  final String text;
+  final VoidCallback onTap;
+  final Key schluessel;
+}
+
+/// Der Rahmen aller Handgriffe: die Szene füllt den ganzen Bildschirm, oben
+/// stehen Titel und Auftrag, unten die Werkzeuge. Escape geht zurück, die
+/// Ziffern wählen ein Werkzeug, Bild auf und ab das vorige und nächste, T gibt
+/// einen Tipp, F drückt den goldenen Knopf. Am Controller sind das B, LB und RB,
+/// Y und X (er sendet dafür N und L).
+class HandgriffRahmen extends StatefulWidget {
+  const HandgriffRahmen({
+    super.key,
+    required this.titel,
+    required this.auftrag,
+    required this.szene,
+    required this.onZurueck,
+    this.stand,
+    this.werkzeuge = const [],
+    this.onTipp,
+    this.fertig,
+    this.meldung,
+    this.auflage,
+    this.onTaste,
+    this.onBlaettern,
+    this.leiste,
+  });
+
+  final String titel, auftrag;
+
+  /// Die spielbare Fläche hinter allem.
+  final Widget szene;
+  final VoidCallback onZurueck;
+
+  /// Wie weit man ist („2 von 4“).
+  final String? stand;
+  final List<HandgriffWerkzeug> werkzeuge;
+  final VoidCallback? onTipp;
+
+  final HandgriffFertig? fertig;
+
+  /// Eigene Zeile der Szene zwischen Meldung und Werkzeugen.
+  final Widget? leiste;
+
+  /// Bild auf (-1) und Bild ab (1), wenn es etwas anderes tut als Werkzeuge wechseln.
+  final ValueChanged<int>? onBlaettern;
+
+  /// Kurzer Satz über den Werkzeugen (Tipp, Bemerkung).
+  final String? meldung;
+
+  /// Karte über allem (Fund, Ende). Solange sie steht, ruht die Leiste.
+  final Widget? auflage;
+
+  /// Weitere Tasten der Szene. Wahr, wenn sie die Taste verbraucht hat.
+  final bool Function(KeyEvent e)? onTaste;
+
+  /// Höhe der Zeilen, die oben und unten über der Szene liegen.
+  static const oben = 104.0, unten = 112.0;
+
+  @override
+  State<HandgriffRahmen> createState() => _HandgriffRahmenState();
+}
+
+class _HandgriffRahmenState extends State<HandgriffRahmen> {
+  final _fokus = FocusNode(debugLabel: 'handgriff');
+
+  @override
+  void didUpdateWidget(HandgriffRahmen alt) {
+    super.didUpdateWidget(alt);
+    if (alt.auflage != null && widget.auflage == null) _fokus.requestFocus();
+  }
+
+  @override
+  void dispose() {
+    _fokus.dispose();
+    super.dispose();
+  }
+
+  KeyEventResult _taste(FocusNode _, KeyEvent e) {
+    if (widget.auflage != null) return KeyEventResult.ignored;
+    if (widget.onTaste?.call(e) ?? false) return KeyEventResult.handled;
+    if (e is! KeyDownEvent) return KeyEventResult.ignored;
+    if (e.logicalKey == LogicalKeyboardKey.escape) {
+      widget.onZurueck();
+      return KeyEventResult.handled;
+    }
+    if (e.logicalKey == LogicalKeyboardKey.keyT || e.logicalKey == LogicalKeyboardKey.keyN) {
+      widget.onTipp?.call();
+      return KeyEventResult.handled;
+    }
+    if (e.logicalKey == LogicalKeyboardKey.keyF || e.logicalKey == LogicalKeyboardKey.keyL) {
+      widget.fertig?.onTap();
+      return KeyEventResult.handled;
+    }
+    final seite = e.logicalKey == LogicalKeyboardKey.pageUp ? -1 : (e.logicalKey == LogicalKeyboardKey.pageDown ? 1 : 0);
+    if (seite != 0) {
+      final w = widget.werkzeuge, i = w.indexWhere((x) => x.gewaehlt);
+      if (widget.onBlaettern != null) {
+        widget.onBlaettern!(seite);
+      } else if (w.isNotEmpty) {
+        w[(i + seite) % w.length].onTap();
+      }
+      return KeyEventResult.handled;
+    }
+    final n = e.logicalKey.keyId - LogicalKeyboardKey.digit1.keyId;
+    if (n >= 0 && n < widget.werkzeuge.length) {
+      widget.werkzeuge[n].onTap();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final schrift = MSchrift.von(context), f = MFarben.von(context), l = L.of(context);
+    const schatten = [Shadow(color: Color(0xCC000000), blurRadius: 8), Shadow(color: Color(0x99000000), blurRadius: 2, offset: Offset(0, 1))];
+    final kopf = IgnorePointer(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(widget.titel, maxLines: 1, style: schrift.ueberschrift.copyWith(shadows: schatten))),
+          const SizedBox(height: MMass.s4),
+          Text(widget.auftrag, maxLines: 2, overflow: TextOverflow.ellipsis, style: schrift.leise.copyWith(color: f.papier, shadows: schatten)),
+        ],
+      ),
+    );
+    return Focus(
+      focusNode: _fokus,
+      autofocus: true,
+      onKeyEvent: _taste,
+      child: ColoredBox(
+        color: MRoh.schwarz,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            widget.szene,
+            const IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xD907060A), Color(0x0007060A), Color(0x0007060A), Color(0xE607060A)],
+                    stops: [0, 0.2, 0.76, 1],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(MMass.s8, MMass.s8, MMass.s16, 0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        IconButton(
+                          key: const Key('handgriff-zurueck'),
+                          onPressed: widget.auflage == null ? widget.onZurueck : null,
+                          tooltip: l.handgriff_zurueck,
+                          icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
+                        ),
+                        const SizedBox(width: MMass.s4),
+                        Expanded(child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf)),
+                        if (widget.stand != null)
+                          Padding(
+                            padding: const EdgeInsets.only(left: MMass.s12, top: 12),
+                            child: Text(widget.stand!, style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten)),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  AnimatedSwitcher(
+                    duration: MBewegung.schnell(context),
+                    child: widget.meldung == null
+                        ? const SizedBox(height: 30)
+                        : Padding(
+                            key: ValueKey(widget.meldung),
+                            padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
+                              child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                            ),
+                          ),
+                  ),
+                  const SizedBox(height: MMass.s8),
+                  ?widget.leiste,
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(children: [for (final w in widget.werkzeuge) _Werkzeug(w)]),
+                          ),
+                        ),
+                        if (widget.onTipp != null)
+                          _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: widget.onTipp!), key: const Key('handgriff-tipp')),
+                        if (widget.fertig case final f?)
+                          Padding(
+                            padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
+                            child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (widget.auflage != null) Positioned.fill(child: widget.auflage!),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Werkzeug extends StatelessWidget {
+  const _Werkzeug(this.w, {super.key});
+
+  final HandgriffWerkzeug w;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), farbe = w.gewaehlt ? f.akzentHell : f.papier;
+    return Semantics(
+      button: true,
+      selected: w.gewaehlt,
+      label: w.name,
+      excludeSemantics: true,
+      child: InkResponse(
+        onTap: () {
+          Klang.instanz.spiele('knopf', laut: 0.5);
+          w.onTap();
+        },
+        radius: 38,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 62, minHeight: 58),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(w.icon, size: 27, color: farbe),
+              const SizedBox(height: 3),
+              Text(w.name, maxLines: 1, style: MSchrift.von(context).leise.copyWith(fontSize: 12, color: farbe, fontWeight: w.gewaehlt ? FontWeight.w600 : null)),
+              const SizedBox(height: 3),
+              AnimatedContainer(duration: MBewegung.schnell(context), height: 2.5, width: w.gewaehlt ? 26 : 0, color: f.akzent),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Eine Karte über der Szene: ein Bild im Lichtkegel, Überschrift, Text, Knopf.
+class HandgriffAuflage extends StatefulWidget {
+  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.bild, this.bildHoehe = 220, this.zettel = const []});
+
+  final String titel, text, knopf;
+  final VoidCallback onKnopf;
+  final Widget? bild;
+  final double bildHoehe;
+
+  /// Einzelne Sätze untereinander, etwa Zeugenaussagen.
+  final List<String> zettel;
+
+  @override
+  State<HandgriffAuflage> createState() => _HandgriffAuflageState();
+}
+
+class _HandgriffAuflageState extends State<HandgriffAuflage> {
+  // Die Szene darunter hält den Tastenfokus schon, `autofocus` griffe nicht.
+  late final _fokus = FocusScopeNode(debugLabel: 'handgriff-karte');
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _fokus.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _fokus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final schrift = MSchrift.von(context);
+    final inhalt = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.bild != null) SizedBox(height: widget.bildHoehe, width: double.infinity, child: widget.bild),
+        const SizedBox(height: MMass.s16),
+        Text(widget.titel, textAlign: TextAlign.center, style: schrift.titel),
+        if (widget.text.isNotEmpty) ...[const SizedBox(height: MMass.s12), Text(widget.text, textAlign: TextAlign.center, style: schrift.text)],
+        for (final z in widget.zettel)
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 9, right: MMass.s12),
+                  child: SizedBox(width: 14, height: 2.5, child: ColoredBox(color: MFarben.von(context).akzent)),
+                ),
+                Expanded(child: Text(z, style: schrift.text)),
+              ],
+            ),
+          ),
+        const SizedBox(height: MMass.s24),
+        MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: widget.onKnopf, gross: true),
+      ],
+    );
+    return CallbackShortcuts(
+      bindings: {
+        for (final t in [LogicalKeyboardKey.escape, ...handgriffDruck]) SingleActivator(t): widget.onKnopf,
+      },
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: MBewegung.normal(context),
+        curve: Curves.easeOutCubic,
+        builder: (context, t, kind) => ColoredBox(
+          color: Color.fromRGBO(7, 6, 10, 0.84 * t),
+          child: Opacity(opacity: t, child: Transform.translate(offset: Offset(0, 24 * (1 - t)), child: kind)),
+        ),
+        child: FocusScope(
+          node: _fokus,
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(MMass.s24),
+                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: inhalt),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Ein Fund groß im Lichtkegel.
+class FundBild extends StatelessWidget {
+  const FundBild(this.was, this.samen, {super.key, this.farbe});
+
+  final String was;
+  final int samen;
+  final Color? farbe;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(painter: _FundMaler(was, samen, farbe));
+}
+
+class _FundMaler extends CustomPainter {
+  _FundMaler(this.was, this.samen, this.farbe);
+
+  final String was;
+  final int samen;
+  final Color? farbe;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final m = size.center(Offset.zero), r = size.height * 0.62;
+    canvas.drawCircle(
+      m,
+      r,
+      Paint()..shader = const RadialGradient(colors: [Color(0xFF8A7355), Color(0xFF4A3B2C), Color(0x00201812)], stops: [0, 0.55, 1]).createShader(Rect.fromCircle(center: m, radius: r)),
+    );
+    final s = fundstuecke[was] ?? fundstuecke['knopf']!;
+    final k = math.min(size.width * 0.8 / s.breite, size.height * 0.74 / s.hoehe);
+    canvas
+      ..save()
+      ..translate(m.dx, m.dy)
+      ..rotate(-0.09)
+      ..scale(math.min(k, 46));
+    maleFundstueck(canvas, was, samen, farbe: farbe);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_FundMaler alt) => alt.was != was || alt.samen != samen || alt.farbe != farbe;
+}

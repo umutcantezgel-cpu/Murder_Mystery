@@ -5471,5 +5471,215 @@
   "start_ansehen": "Akte ansehen",
   "start_akte_nummer": "Akte {n}",
   "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
-  "start_eigener_abend": "Eigenen Abend planen"
+  "start_eigener_abend": "Eigenen Abend planen",
+  "handgriff_hand": "Hand",
+  "@handgriff_hand": {
+    "description": "Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt"
+  },
+  "handgriff_lupe": "Lupe",
+  "@handgriff_lupe": {
+    "description": "Nahaufnahme: Werkzeug"
+  },
+  "handgriff_lampe": "Lampe",
+  "@handgriff_lampe": {
+    "description": "Nahaufnahme: Werkzeug, eine Taschenlampe"
+  },
+  "handgriff_uv": "UV-Licht",
+  "@handgriff_uv": {
+    "description": "Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht"
+  },
+  "handgriff_pinsel": "Pinsel",
+  "@handgriff_pinsel": {
+    "description": "Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt"
+  },
+  "handgriff_tipp": "Tipp",
+  "@handgriff_tipp": {
+    "description": "Handgriff: Knopf für eine kleine Hilfe"
+  },
+  "handgriff_zurueck": "Zurück",
+  "@handgriff_zurueck": {
+    "description": "Handgriff: Szene verlassen, ohne sie zu lösen"
+  },
+  "handgriff_sichern": "Sichern",
+  "@handgriff_sichern": {
+    "description": "Handgriff: gefundene Spur einpacken"
+  },
+  "handgriff_weiter": "Weiter",
+  "@handgriff_weiter": {
+    "description": "Handgriff: Szene ist geschafft"
+  },
+  "handgriff_genug": "Fertig",
+  "@handgriff_genug": {
+    "description": "Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen"
+  },
+  "handgriff_alles": "Alles gesichert",
+  "@handgriff_alles": {
+    "description": "Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind"
+  },
+  "handgriff_geschafft": "Geschafft",
+  "@handgriff_geschafft": {
+    "description": "Handgriff: Überschrift am Ende"
+  },
+  "handgriff_tipp_offen": "Sieh hier genauer hin.",
+  "@handgriff_tipp_offen": {
+    "description": "Tipp der Nahaufnahme: Die Spur liegt offen da"
+  },
+  "handgriff_tipp_unter": "Hier liegt etwas darunter.",
+  "@handgriff_tipp_unter": {
+    "description": "Tipp der Nahaufnahme: Etwas verdeckt die Spur"
+  },
+  "handgriff_tipp_lupe": "Das ist winzig. Nimm die Lupe.",
+  "@handgriff_tipp_lupe": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_tipp_lampe": "Halte die Lampe schräg daneben.",
+  "@handgriff_tipp_lampe": {
+    "description": "Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht"
+  },
+  "handgriff_tipp_uv": "Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.",
+  "@handgriff_tipp_uv": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_tipp_pinsel": "Wisch hier vorsichtig frei.",
+  "@handgriff_tipp_pinsel": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_brief_hilfe": "Zieh die Stücke zusammen. Antippen dreht sie.",
+  "@handgriff_brief_hilfe": {
+    "description": "Hilfe beim zerrissenen Brief, am Anfang"
+  },
+  "handgriff_brief_lesen": "Welche Stelle verrät etwas? Tippe sie an.",
+  "@handgriff_brief_lesen": {
+    "description": "Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden"
+  },
+  "handgriff_brief_nichts": "Daran ist nichts Auffälliges.",
+  "@handgriff_brief_nichts": {
+    "description": "Antwort auf eine falsche Stelle im Brief"
+  },
+  "handgriff_tipp_lege": "Dieses Stück gehört hierher.",
+  "@handgriff_tipp_lege": {
+    "description": "Tipp beim zerrissenen Brief: ein Stück wird angelegt"
+  },
+  "handgriff_tipp_lies": "Lies diese Stelle noch einmal.",
+  "@handgriff_tipp_lies": {
+    "description": "Tipp beim Lesen des Briefs"
+  },
+  "handgriff_abdruck_hilfe": "Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.",
+  "@handgriff_abdruck_hilfe": {
+    "description": "Hilfe beim Fingerabdruck, am Anfang"
+  },
+  "handgriff_abdruck_verwischt": "Verwischt. Damit lässt sich nichts anfangen.",
+  "@handgriff_abdruck_verwischt": {
+    "description": "Antippen eines unbrauchbaren Fingerabdrucks"
+  },
+  "handgriff_abdruck_vergleichen": "Wem gehört er? Beide Lupen zeigen dieselbe Stelle.",
+  "@handgriff_abdruck_vergleichen": {
+    "description": "Auftrag beim Vergleich mit der Kartei"
+  },
+  "handgriff_abdruck_falsch": "Die Rillen laufen anders. Das ist ein anderer Finger.",
+  "@handgriff_abdruck_falsch": {
+    "description": "Falsche Karte gewählt"
+  },
+  "handgriff_abdruck_doch": "Sieh genauer hin. Eine Karte passt.",
+  "@handgriff_abdruck_doch": {
+    "description": "Zu früh gesagt, dass keine Karte passt"
+  },
+  "handgriff_abdruck_passt": "Passt",
+  "@handgriff_abdruck_passt": {
+    "description": "Knopf: diese Karteikarte passt zum Abdruck"
+  },
+  "handgriff_abdruck_keiner": "Keine passt",
+  "@handgriff_abdruck_keiner": {
+    "description": "Knopf: keine Karteikarte passt zum Abdruck"
+  },
+  "handgriff_abdruck_fremd": "Nicht in der Kartei",
+  "@handgriff_abdruck_fremd": {
+    "description": "Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört"
+  },
+  "handgriff_abdruck_tatort": "Vom Tatort",
+  "@handgriff_abdruck_tatort": {
+    "description": "Beschriftung der Karte mit dem gefundenen Abdruck"
+  },
+  "handgriff_vorige": "Vorige",
+  "@handgriff_vorige": {
+    "description": "Knopf: vorige Karte"
+  },
+  "handgriff_naechste": "Nächste",
+  "@handgriff_naechste": {
+    "description": "Knopf: nächste Karte"
+  },
+  "handgriff_tipp_staub": "Stäube hier.",
+  "@handgriff_tipp_staub": {
+    "description": "Tipp beim Fingerabdruck: hier ist einer"
+  },
+  "handgriff_tipp_abziehen": "Dieser ist klar genug. Tippe ihn an.",
+  "@handgriff_tipp_abziehen": {
+    "description": "Tipp beim Fingerabdruck: diesen abziehen"
+  },
+  "handgriff_tipp_karte": "Diese Karte scheidet aus.",
+  "@handgriff_tipp_karte": {
+    "description": "Tipp beim Vergleich: eine falsche Karte wird durchgestrichen"
+  },
+  "handgriff_tat_hilfe": "Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.",
+  "@handgriff_tat_hilfe": {
+    "description": "Hilfe beim Tathergang, am Anfang"
+  },
+  "handgriff_tat_aussagen": "Aussagen",
+  "@handgriff_tat_aussagen": {
+    "description": "Knopf und Überschrift: was die Zeugen gesagt haben"
+  },
+  "handgriff_tat_los": "Abspielen",
+  "@handgriff_tat_los": {
+    "description": "Knopf: den Tathergang ablaufen lassen"
+  },
+  "handgriff_tat_woanders": "{zeit}: {name} war woanders.",
+  "@handgriff_tat_woanders": {
+    "description": "Einwand beim Abspielen, die Figur steht falsch",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_fehlt": "{zeit}: {name} fehlt noch.",
+  "@handgriff_tat_fehlt": {
+    "description": "Einwand beim Abspielen, die Figur ist nicht aufgestellt",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_nichthier": "{zeit}: {name} war gar nicht hier.",
+  "@handgriff_tat_nichthier": {
+    "description": "Einwand beim Abspielen, die Figur gehört nicht in den Raum",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_stimmt": "So war es",
+  "@handgriff_tat_stimmt": {
+    "description": "Überschrift, wenn der Tathergang stimmt"
+  },
+  "handgriff_tipp_figur": "{name} gehört um diese Zeit hierher.",
+  "@handgriff_tipp_figur": {
+    "description": "Tipp beim Tathergang: eine Figur wird richtig hingestellt",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tipp_weg": "{name} war um diese Zeit nicht hier.",
+  "@handgriff_tipp_weg": {
+    "description": "Tipp beim Tathergang: eine Figur wird weggenommen",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_stand": "{n} von {m}",
+  "@handgriff_stand": {
+    "description": "Handgriff: so viele Spuren sind gefunden",
+    "placeholders": {
+      "n": {"type": "int"},
+      "m": {"type": "int"}
+    }
+  }
 }

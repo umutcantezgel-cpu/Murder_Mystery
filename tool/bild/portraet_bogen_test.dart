@@ -2,6 +2,7 @@
 // als PNG. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/portraet_bogen_test.dart  →  build/bild/portraets.png
 // AKTE=schlosskeller: nur diese Akte. GROESSE=320: Kantenlänge je Bild.
+// MIENEN=1: von einigen Figuren alle Stimmungen, Blinzeln und Sprechen.
 // Die letzte Reihe zeigt dieselben Bilder als kleine runde Marken (44 px).
 import 'dart:convert';
 import 'dart:io';
@@ -25,6 +26,29 @@ void main() {
       for (final f in (j['figuren'] as List).cast<Map<String, dynamic>>()) {
         looks.add(LookDef.fromJson(renderLook(f.cast<String, Object?>())));
       }
+    }
+    if (Platform.environment['MIENEN'] != null) {
+      final auswahl = [for (final i in (Platform.environment['MIENEN']!.split(','))) looks[(int.tryParse(i) ?? 0) % looks.length]];
+      final bilder = <PortraitPainter Function(LookDef)>[
+        for (final s in PortraitStimmung.values) (l) => PortraitPainter(look: l, stimmung: s, kante: const Color(0xFFFFB45A)),
+        (l) => PortraitPainter(look: l, lid: 0.55),
+        (l) => PortraitPainter(look: l, lid: 1, kante: const Color(0xFF6FB6FF)),
+        (l) => PortraitPainter(look: l, mund: 0.4),
+        (l) => PortraitPainter(look: l, stimmung: PortraitStimmung.freundlich, mund: 0.8),
+      ];
+      final rec = ui.PictureRecorder(), c = Canvas(rec);
+      for (var y = 0; y < auswahl.length * 2; y++) {
+        for (var x = 0; x < 5; x++) {
+          c.save();
+          c.translate(x * (g + 8), y * (g + 8));
+          bilder[(y % 2) * 5 + x](auswahl[y ~/ 2]).paint(c, Size.square(g));
+          c.restore();
+        }
+      }
+      final i = await rec.endRecording().toImage((5 * (g + 8)).round(), (auswahl.length * 2 * (g + 8)).round());
+      Directory('build/bild').createSync(recursive: true);
+      File('build/bild/portraets_mienen.png').writeAsBytesSync((await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+      return;
     }
     const rand = 8.0, klein = 44.0;
     final spalten = math.max(1, (1960 / (g + rand)).floor());

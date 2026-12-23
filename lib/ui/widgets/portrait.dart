@@ -9,9 +9,12 @@ import '../../game/scene/figur_rig.dart';
 import '../../game/scene/figure_painter.dart' show FigureLook, aussehenAus;
 import '../../game/scene/palette.dart' show luminance, mix, shade;
 
+part 'portrait_fein.dart';
 part 'portrait_haar.dart';
 part 'portrait_kleidung.dart';
 part 'portrait_kopf.dart';
+part 'portrait_leben.dart';
+part 'portrait_miene.dart';
 part 'portrait_zier.dart';
 
 /// Code-gezeichnete Büste einer Figur (Verdächtige, Detektive).
@@ -46,6 +49,8 @@ class Portrait extends StatelessWidget {
       );
     }
     if (circle) p = ClipOval(child: p);
+    // Große Bilder bestehen aus Tausenden Haaren: nur zeichnen, wenn nötig.
+    if (size >= 240) p = RepaintBoundary(child: p);
     return SizedBox.square(dimension: size, child: p);
   }
 }
@@ -108,11 +113,46 @@ class DetectiveAvatar extends StatelessWidget {
 /// Gezeichnet wird in Hundertsteln der Bildbreite, nur mit Verläufen und ohne
 /// Weichzeichner: billig genug für Listen und für den Druck im Browser.
 class PortraitPainter extends CustomPainter {
-  PortraitPainter({required this.look, this.background = true, this.accent = Noir.brass});
+  PortraitPainter({
+    required this.look,
+    this.background = true,
+    this.accent = Noir.brass,
+    this.stimmung = PortraitStimmung.ruhig,
+    this.miene,
+    this.lid = 0,
+    this.mund = 0,
+    this.kante,
+    this.fein,
+  });
 
   final LookDef look;
   final bool background;
   final Color accent;
+  final PortraitStimmung stimmung;
+
+  /// Eine gemischte Miene, geht vor [stimmung].
+  final Miene? miene;
+
+  /// 0 offen, 1 geschlossen (Blinzeln).
+  final double lid;
+
+  /// 0 zu, 1 weit offen (Sprechen).
+  final double mund;
+
+  /// Farbiges Licht von hinten rechts.
+  final Color? kante;
+
+  /// Haare, Stoff und Filmlicht im Einzelnen; sonst ab 240 Pixeln von selbst.
+  final bool? fein;
+
+  late final Miene _m = switch (miene ?? Miene.fuer(stimmung)) {
+    final m when mund > m.offen => m.mit(offen: mund.clamp(0, 1)),
+    final m => m,
+  };
+  double get _zu => lid.clamp(0.0, 1.0);
+
+  /// Große Bilder bekommen feine Strähnen, Stoff und Schatten.
+  bool _fein = false;
 
   static final Map<int, FigurAussehen> _cache = {};
 
@@ -127,30 +167,55 @@ class PortraitPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final a = _a;
-    final m = _Masse.fuer(a);
+    final (a, m) = _bereit(size);
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     if (background) _hintergrund(canvas, size);
     canvas.scale(size.width / 100);
+    if (_fein || kante != null) {
+      _imLicht(canvas, size, (c) => _bueste(c, a, m, size));
+    } else {
+      _bueste(canvas, a, m, size);
+    }
+    canvas.restore();
+  }
+
+  (FigurAussehen, _Masse) _bereit(Size size) {
+    final a = _a;
+    _fein = fein ?? size.width >= 240;
+    return (
+      a,
+      _Masse.fuer(a)
+        ..fall = _m.offen * 1.7
+        ..arme = _fein ? 7 : 0,
+    );
+  }
+
+  /// Die Figur ohne Hintergrund, in Hundertsteln der Bildbreite.
+  void _bueste(Canvas canvas, FigurAussehen a, _Masse m, Size size, [Set<_Teil> teile = const {..._Teil.values}]) {
     // Statur im Bild: Kleine stehen tiefer, Große höher; Hüte brauchen Luft.
     final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
     final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
     // Als kleine Marke rückt die Kamera näher ans Gesicht.
-    final nah = size.width < 64 ? 1.16 : 1.0;
-    canvas.translate(50, 48 + tiefer + ht + (nah > 1 ? 2.5 : 0));
+    // Große Bilder rücken so nah, dass die Schultern den Rand erreichen.
+    final gross = _fein ? ((size.width - 240) / 240).clamp(0.0, 1.0) : 0.0;
+    final nah = size.width < 64 ? 1.16 : 1 + (a.hut == 'top' ? 0.0 : (hf < 1 ? 0.07 : 0.13)) * gross;
+    canvas.translate(50, 48 + tiefer + ht + (size.width < 64 ? 2.5 : (a.hut == 'top' ? 0 : 1.5) * gross));
     canvas.scale(faktor * hf * nah);
     canvas.translate(-50, -50);
-    _haarHinten(canvas, a, m);
-    _zierHinten(canvas, a, m);
-    _kleidung(canvas, a, m);
-    _zierBrust(canvas, a, m);
-    _kopf(canvas, a, m);
-    _haarVorn(canvas, a, m);
-    _kopfbedeckung(canvas, a, m);
-    if (a.brille) _brille(canvas, a, m);
-    _zierKopf(canvas, a, m);
-    canvas.restore();
+    if (teile.contains(_Teil.hinten)) {
+      _haarHinten(canvas, a, m);
+      _zierHinten(canvas, a, m);
+      _kleidung(canvas, a, m);
+      _zierBrust(canvas, a, m);
+    }
+    if (teile.contains(_Teil.kopf)) _kopf(canvas, a, m);
+    if (teile.contains(_Teil.vorn)) {
+      _haarVorn(canvas, a, m);
+      _kopfbedeckung(canvas, a, m);
+      if (a.brille) _brille(canvas, a, m);
+      _zierKopf(canvas, a, m);
+    }
   }
 
   void _hintergrund(Canvas c, Size size) {
@@ -208,8 +273,15 @@ class PortraitPainter extends CustomPainter {
       old.look.clothing != look.clothing ||
       old.look.feature != look.feature ||
       old.background != background ||
+      old._m != _m ||
+      old.lid != lid ||
+      old.kante != kante ||
+      old.fein != fein ||
       old.accent != accent;
 }
+
+/// Ebenen der Büste. Lebendige Bilder zeichnen nur den Kopf jedes Mal neu.
+enum _Teil { hinten, kopf, vorn }
 
 /// Trägt die Figur eine Krawatte? Nur zum Anzug, nie zur Fliege, und jede
 /// vierte trägt den Kragen offen.
@@ -309,9 +381,16 @@ class _Masse {
 
   double get oben => 20;
   double get kinn => 62;
+
+  /// So weit sinkt der Unterkiefer beim Sprechen.
+  double fall = 0;
+  double get kiefernrand => kinn + fall;
   double get augenY => 41.6;
   double get nasenY => 50.6;
   double get mundY => 55.0;
+
+  /// Große Bilder zeigen die Oberarme bis zum Rand.
+  double arme = 0;
   double get schulterY => 78;
 
   /// Mitte des Gesichts (Nase, Mund), leicht zur Blickrichtung verschoben.
@@ -320,7 +399,7 @@ class _Masse {
 
   /// Umriss des Gesichts ohne Ohren.
   Path get gesicht {
-    final o = oben, k = kinn, v = dreh * 0.9;
+    final o = oben, k = kiefernrand, v = dreh * 0.9;
     return Path()
       ..moveTo(50, o)
       ..cubicTo(50 + b * 0.62, o, 50 + b, o + 7, 50 + b, o + 18)
@@ -337,12 +416,12 @@ class _Masse {
   Path rumpf({double weit = 0, double hoch = 0}) {
     final s = schulter + weit, y = schulterY - hoch, h = hals + math.min(weit, 1.5);
     return Path()
-      ..moveTo(50 - s - 4, 118)
-      ..cubicTo(50 - s - 3.4, 102, 50 - s - 2, y + 8.5, 50 - s + 5.5, y + 3.6)
+      ..moveTo(50 - s - 4 - arme, 118)
+      ..cubicTo(50 - s - 3.4 - arme * 0.8, 102, 50 - s - 2 - arme * 0.3, y + 8.5, 50 - s + 5.5, y + 3.6)
       ..cubicTo(50 - s * 0.62, y - 0.4, 50 - h - 5.5, y - 2.4, 50 - h - 0.4, y - 8.5)
       ..lineTo(50 + h + 0.4, y - 8.5)
       ..cubicTo(50 + h + 5.5, y - 2.4, 50 + s * 0.62, y - 0.4, 50 + s - 5.5, y + 3.6)
-      ..cubicTo(50 + s + 2, y + 8.5, 50 + s + 3.4, 102, 50 + s + 4, 118)
+      ..cubicTo(50 + s + 2 + arme * 0.3, y + 8.5, 50 + s + 3.4 + arme * 0.8, 102, 50 + s + 4 + arme, 118)
       ..close();
   }
 }
