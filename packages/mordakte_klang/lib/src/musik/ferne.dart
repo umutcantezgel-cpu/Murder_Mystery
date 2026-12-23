@@ -31,6 +31,11 @@ final Map<String, (Bus Function(KlangZufall z, int v), double)> _katalog = {
   'weiche': (_weiche, -25),
   'windspiel': (_windspiel, -29),
   'kamel': (_kamel, -26),
+  'gueterzug': (_gueterzug, -27),
+  'brandung': (_brandung, -27),
+  'palme': (_palme, -30),
+  'seil': (_seil, -29),
+  'eis': (_eis, -29),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -316,4 +321,130 @@ Bus _kamel(KlangZufall z, int v) {
     p[i] = weich(u / 0.1) * weich((1 - u) / 0.3) * gurgel * (f1.schritt(saege) + 0.7 * f2.schritt(saege) + 0.2 * f3.schritt(saege + 0.4 * z.rauschen()));
   }
   return _fern(p, dumpf: 1700, raum: _hof(), hall: 0.3, nach: 0.7);
+}
+
+/// Oben auf dem Bahndamm rollt ein Güterzug vorbei, Achse um Achse.
+Bus _gueterzug(KlangZufall z, int v) {
+  final dauer = v == 1 ? 9.0 : 7.0, takt = v == 1 ? 0.64 : 0.52;
+  final p = Float64List(_n(dauer));
+  double nah(double t) => math.pow(math.sin(math.pi * klemme(t / dauer, 0, 1)), 1.6).toDouble();
+  final r = RosaRauschen(z), tief = Filter.tief(170), mitte = Filter.band(520, q: 0.6), roll = Wanderer(z, 6), last = Wanderer(z, 1.7);
+  final quietsch = Wanderer(z, 2.3);
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final a = nah(i / musikRate), w = r.schritt();
+    // Ein Bremsklotz singt leise mit, ganz oben und nie gleich.
+    ph += zweiPi * (2150 + 60 * quietsch.schritt()) / musikRate;
+    p[i] = a * (1.1 * tief.schritt(w) * (0.8 + 0.3 * roll.schritt()) + 0.35 * a * mitte.schritt(w) * (0.8 + 0.4 * last.schritt()) + 0.010 * a * math.max(0, quietsch.schritt()) * math.sin(ph));
+  }
+  // Je Wagen zwei Achsen kurz nacheinander über den Schienenstoß.
+  for (var t = 0.4; t < dauer - 0.5; t += takt * (0.98 + 0.04 * z.naechste())) {
+    for (final (nach, st) in const [(0.0, 1.0), (0.115, 0.8)]) {
+      final a = nah(t + nach) * st * (0.85 + 0.3 * z.naechste());
+      _stoss(p, z, t + nach, 0.32 * a, 0.014, Filter.band(360, q: 0.6));
+      for (final (f, g, t60) in const [(61.0, 1.0, 0.16), (112.0, 0.7, 0.10), (640.0, 0.10, 0.05), (1310.0, 0.07, 0.04)]) {
+        mode(p, f, a * g * 0.30, t60, ab: _n(t + nach));
+      }
+    }
+  }
+  return _fern(p, dumpf: 1500, raum: _hof(), hall: 0.5, nach: 1.0);
+}
+
+/// Vor dem Hurrikan läuft die Dünung hoch auf: Eine Welle bricht am Strand und zieht sich zurück.
+Bus _brandung(KlangZufall z, int v) {
+  final dauer = v == 1 ? 9.0 : 7.6, bruch = v == 1 ? 2.2 : 1.7;
+  final p = Float64List(_n(dauer));
+  final r = RosaRauschen(z), tief = Filter.tief(210), mitte = Filter.band(760, q: 0.45), hell = Filter.band(2600, q: 0.5), kies = Filter.band(3900, q: 0.7);
+  final unruhe = Wanderer(z, 5), perlen = Wanderer(z, 34);
+  for (var i = 0; i < p.length; i++) {
+    final t = i / musikRate, d = t - bruch, w = r.schritt(), n = z.rauschen();
+    // Anlauf: ein Grollen, das wächst. Bruch: erst tief, dann hell. Rücklauf: Schaum zischt über den Sand.
+    double huelle(double anstieg, double tau) => d < 0 ? 0.30 * math.exp(d / (anstieg * 1.6)) : (0.30 + 0.70 * weich(d / anstieg)) * math.exp(-math.max(0, d - anstieg) / tau);
+    final zurueck = weich((d - 0.9) / 1.6) * weich((dauer - t) / 2.6);
+    p[i] = (1.5 * tief.schritt(w) * huelle(0.45, 1.5) * (0.9 + 0.2 * unruhe.schritt()) +
+            0.9 * mitte.schritt(w) * huelle(0.28, 1.15) +
+            0.16 * hell.schritt(n) * huelle(0.20, 0.8) +
+            0.045 * kies.schritt(n) * zurueck * (0.7 + 0.6 * perlen.schritt().abs())) *
+        weich(t / 0.8) *
+        weich((dauer - t) / 1.2);
+  }
+  return _fern(p, dumpf: 3200, raum: _hof(), hall: 0.35, nach: 1.0);
+}
+
+/// Eine Bö fährt in die Palmen, die trockenen Wedel schlagen aneinander.
+Bus _palme(KlangZufall z, int v) {
+  final dauer = v == 1 ? 4.2 : 5.6;
+  final p = Float64List(_n(dauer));
+  double boe(double t) {
+    final u = klemme(t / dauer, 0, 1);
+    return v == 1 ? math.pow(math.sin(math.pi * math.pow(u, 0.8)), 1.5).toDouble() : 0.75 * math.exp(-math.pow((u - 0.28) / 0.13, 2)) + math.exp(-math.pow((u - 0.66) / 0.15, 2));
+  }
+
+  final r = RosaRauschen(z), wind = Filter.band(480, q: 0.5), blatt = Filter.band(2300, q: 0.5);
+  final wackel = Wanderer(z, 11);
+  for (var i = 0; i < p.length; i++) {
+    final a = boe(i / musikRate);
+    p[i] = a * (0.55 * wind.schritt(r.schritt()) + 0.05 * a * blatt.schritt(z.rauschen()) * (1 + 0.8 * wackel.schritt()));
+  }
+  var t = 0.1;
+  while (t < dauer - 0.1) {
+    final a = boe(t);
+    if (z.naechste() < a) _stoss(p, z, t, 0.55 * a * (0.3 + 0.7 * z.naechste()), 0.0025 + 0.005 * z.naechste(), Filter.band(1500 + 2600 * z.naechste(), q: 1.1));
+    t += 0.004 + 0.022 * z.naechste();
+  }
+  return _fern(p, dumpf: 4200, raum: _hof(), hall: 0.25, nach: 0.7);
+}
+
+/// Die vereisten Abspannseile des Sendemasts singen im Wind. Reißt Eis ab,
+/// läuft der Schlag das Seil hinunter: hohe Töne zuerst, tiefe hinterher.
+Bus _seil(KlangZufall z, int v) {
+  final dauer = v == 1 ? 6.4 : 5.0;
+  final p = Float64List(_n(dauer));
+  final toene = v == 1 ? const [(146.8, 0.9), (220.6, 0.6), (293.1, 0.35), (441.7, 0.16)] : const [(110.2, 0.9), (165.1, 0.7), (247.4, 0.3), (330.9, 0.18)];
+  for (final (f, a) in toene) {
+    final zug = Wanderer(z, 0.8), kraft = Wanderer(z, 1.3);
+    var ph = 0.0;
+    for (var i = 0; i < p.length; i++) {
+      final u = i / p.length;
+      ph += zweiPi * f * (1 + 0.012 * zug.schritt()) / musikRate;
+      p[i] += 0.16 * a * math.pow(math.sin(math.pi * u), 1.3) * (0.55 + 0.45 * kraft.schritt()) * (math.sin(ph) + 0.22 * math.sin(2 * ph) + 0.1 * math.sin(3 * ph));
+    }
+  }
+  final r = RosaRauschen(z), luft = Filter.band(900, q: 0.6);
+  for (var i = 0; i < p.length; i++) {
+    p[i] += 0.10 * luft.schritt(r.schritt()) * math.pow(math.sin(math.pi * i / p.length), 1.5);
+  }
+  for (final (ab, a) in v == 1 ? const [(2.7, 1.0), (2.98, 0.35)] : const [(1.1, 0.7), (3.0, 1.0), (3.26, 0.4)]) {
+    final i0 = _n(ab), n = math.min(p.length - i0, _n(0.7));
+    var ph = 0.0;
+    for (var i = 0; i < n; i++) {
+      final s = i / musikRate;
+      ph += zweiPi * (170 + 3300 * math.exp(-s / 0.030) + 520 * math.exp(-s / 0.16)) / musikRate;
+      p[i0 + i] += 0.24 * a * math.min(1, i / 30) * math.exp(-s / 0.12) * (math.sin(ph) + 0.3 * math.sin(2.01 * ph));
+    }
+  }
+  return _fern(p, dumpf: 3000, raum: _hof(), hall: 0.7, nach: 1.6);
+}
+
+/// Eiszapfen brechen vom Mast und zerspringen unten auf dem Hof.
+Bus _eis(KlangZufall z, int v) {
+  final p = Float64List(_n(2.4));
+  void splitter(double ab, double a, int zahl, double streu) {
+    _stoss(p, z, ab, 0.5 * a, 0.004, Filter.band(2400, q: 0.7));
+    mode(p, 260, 0.07 * a, 0.04, ab: _n(ab));
+    var t = ab;
+    for (var k = 0; k < zahl; k++) {
+      final f = 1900 + 4200 * z.naechste(), g = a * math.pow(1 - k / (zahl + 4), 1.4) * (0.35 + 0.65 * z.naechste());
+      mode(p, f, 0.20 * g, 0.05 + 0.13 * z.naechste(), ab: _n(t));
+      mode(p, f * 1.47, 0.09 * g, 0.04 + 0.05 * z.naechste(), ab: _n(t));
+      t += streu * (0.15 + 1.7 * z.naechste()) * (1 + k * 0.10);
+    }
+  }
+
+  // Der Bruch oben am Mast, dann der Fall, dann der Aufschlag.
+  _stoss(p, z, 0.02, 0.35, 0.003, Filter.band(3100, q: 1.2));
+  mode(p, 3350, 0.10, 0.05, ab: _n(0.02));
+  splitter(v == 1 ? 0.62 : 0.55, 1, v == 1 ? 20 : 13, 0.022);
+  if (v == 2) splitter(1.05, 0.55, 9, 0.028);
+  return _fern(p, dumpf: 5200, raum: _hof(), hall: 0.45, nach: 1.2);
 }

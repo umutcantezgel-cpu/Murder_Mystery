@@ -63,6 +63,11 @@ const Map<String, int> fernNamen = {
   'weiche': 2,
   'windspiel': 2,
   'kamel': 2,
+  'gueterzug': 2,
+  'brandung': 2,
+  'palme': 2,
+  'seil': 2,
+  'eis': 2,
 };
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur

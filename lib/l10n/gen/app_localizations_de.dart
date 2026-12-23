@@ -3482,6 +3482,11 @@ class LDe extends L {
       'fern_weiche': 'Der Zug poltert über eine Weiche',
       'fern_windspiel': 'Ein Windspiel klingt',
       'fern_kamel': 'Ein Kamel beschwert sich',
+      'fern_gueterzug': 'Auf dem Bahndamm fährt ein Güterzug vorbei',
+      'fern_brandung': 'Eine Welle bricht am Strand',
+      'fern_palme': 'Eine Bö fährt in die Palmen',
+      'fern_seil': 'Die Seile am Sendemast singen',
+      'fern_eis': 'Eis fällt vom Sendemast',
       'other': '',
     });
     return '$_temp0';
