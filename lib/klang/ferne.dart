@@ -38,6 +38,10 @@ class FerneLaute {
     'atmo_regie': ['schritte', 'tuer', 'heizung'],
     'atmo_pool': ['auto', 'brandung', 'palme'],
     'atmo_hurrikan': ['palme', 'laden', 'knarz'],
+    // Im Auge ist es so still, dass man das Meer hört.
+    'atmo_auge': ['brandung'],
+    'atmo_wagen': ['palme'],
+    'atmo_nachsturm': ['brandung', 'palme', 'auto'],
     'atmo_sonntag': ['gueterzug', 'hund', 'windspiel'],
     'atmo_sandsturm': ['kamel', 'knarz'],
     'atmo_kairo': ['tuer', 'schritte', 'kette'],

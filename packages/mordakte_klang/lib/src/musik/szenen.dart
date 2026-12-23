@@ -9,6 +9,7 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_motel.dart';
 part 'szenen_reise.dart';
 part 'szenen_studio.dart';
 
@@ -191,6 +192,42 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_halbschlag': (_halbschlag, -23),
   'szene_kiesteller': (_kiesteller, -21),
   'szene_parkettleise': (_parkettleise, -27),
+  'szene_schildbrummt': (_schildbrummt, -27),
+  'szene_schildganz': (_schildan, -23),
+  'szene_schilddrei': (((z) => _schildan(z, aus: 3.4)), -23),
+  'szene_flamingogong': (_flamingogong, -20),
+  'szene_haemmern': (_haemmern, -21),
+  'szene_letzternagel': (_letzternagel, -22),
+  'szene_dreimalflackern': (_dreimalflackern, -20),
+  'szene_sturmtuer': (_sturmtuer, -17),
+  'szene_seitentuer': (_seitentuer, -19),
+  'szene_abfluss': (_abfluss, -21),
+  'szene_nasserschwan': (_nasserschwan, -25),
+  'szene_helenaan': (_helenaan, -18),
+  'szene_helenahustet': (_helenahustet, -24),
+  'szene_auge': (_auge, -18),
+  'szene_wandzurueck': (_wandzurueck, -16),
+  'szene_tassezittert': (_tassezittert, -25),
+  'szene_spuleflattert': (_spuleflattert, -24),
+  'szene_pelikan': (_pelikan, -23),
+  'szene_moewe': (_moewe, -24),
+  'szene_brueckenruf': (((z) => _brueckensirene(z, const [(0.05, 3.2)])), -24),
+  'szene_brueckezweimal': (((z) => _brueckensirene(z, const [(0.05, 0.75), (1.15, 0.8)], bewegt: 4.2)), -23),
+  'szene_standuhracht': (((z) => _standuhr(z, 8)), -23),
+  'szene_standuhrneun': (((z) => _standuhr(z, 9)), -23),
+  'szene_fax': (_fax, -25),
+  'szene_faxriss': (((z) => _fax(z, abgerissen: true)), -25),
+  'szene_insbecken': (_insbecken, -21),
+  'szene_vivsklavier': (_vivsklavier, -22),
+  'szene_vivsganz': (((z) => _vivsklavier(z, stumm: false)), -22),
+  'szene_vivsummt': (_vivsummt, -26),
+  'szene_wagentuer': (_wagentuerzu, -20),
+  'szene_zweiwagen': (_zweiwagen, -22),
+  'szene_wagenfort': (_wagenfort, -22),
+  'szene_registrierkasse': (_registrierkasse, -22),
+  'szene_indenkaffee': (_indenkaffee, -28),
+  'szene_loeffelspringen': (_loeffelspringen, -19),
+  'szene_wagenlichtaus': (_wagenlichtaus, -27),
 };
 
 int _n(double s) => (s * musikRate).round();

@@ -159,6 +159,31 @@ void main() {
     expect(laeuft({'ereignis:e_dame_geht', 'ereignis:e_umschlag'}), isNot(contains('quelle_seilrad')));
   });
 
+  test('Über dem Motel kommt der Sturm, hält um vier den Atem an und geht um sieben', () async {
+    Klangbild bild(String kapitel, [Set<String> weiss = const {}, Kapitelszene s = Kapitelszene.erkunden, String? verhoer]) =>
+        kapitelKlang('blue_palm', s, kapitel: kapitel, verhoer: verhoer, tag: kapitel.endsWith('01') || kapitel.endsWith('09'), wende: wendeOrt(kapitel, weiss.contains));
+    expect(bild('blue_palm_01').atmosphaere, 'atmo_pool');
+    expect(bild('blue_palm_01', {'ereignis:e_bruecke'}).atmosphaere, 'atmo_neon');
+    expect(bild('blue_palm_01', {'ereignis:e_bruecke', 'ereignis:e_beifall'}).atmosphaere, 'atmo_hurrikan');
+    expect(bild('blue_palm_06').atmosphaere, 'atmo_auge');
+    expect(bild('blue_palm_07', {'ereignis:e_zurueck'}).atmosphaere, 'atmo_wagen');
+    expect(bild('blue_palm_07', {'ereignis:e_zurueck', 'ereignis:e_hinein'}).atmosphaere, 'atmo_hurrikan');
+    expect(bild('blue_palm_08', {'ereignis:e_sieben'}).atmosphaere, 'atmo_nachsturm');
+    expect(bild('blue_palm_09').atmosphaere, 'atmo_nachsturm');
+
+    final b = _Dateien(), v = await Ermittlungen.verzeichnis(b);
+    final karte = TileGrid((await v.lade('blue_palm_03', mitgenommen: const {}, bundle: b)).daten.szenario.map);
+    Set<String> laeuft(String kapitel, [Set<String> weiss = const {}]) => {for (final (name, _, _) in Klangquellen.orte(karte, geraeteStand(kapitel, weiss.contains))) name};
+    // Dreimal dasselbe Lied, dann ist der Stecker draußen. Im Dunkeln springt Helena an und läuft bis sieben.
+    expect(laeuft('blue_palm_01'), contains('quelle_jukebox'));
+    expect(laeuft('blue_palm_01', {'ereignis:e_dreimal'}), isNot(contains('quelle_jukebox')));
+    expect(laeuft('blue_palm_03'), allOf(contains('quelle_neon'), isNot(contains('quelle_generator'))));
+    expect(laeuft('blue_palm_03', {'ereignis:e_dunkel', 'ereignis:e_container'}), allOf(contains('quelle_generator'), isNot(contains('quelle_neon'))));
+    expect(laeuft('blue_palm_08'), contains('quelle_generator'));
+    expect(laeuft('blue_palm_08', {'ereignis:e_sieben'}), isNot(contains('quelle_generator')));
+    expect(laeuft('blue_palm_09'), containsAll(['quelle_neon', 'quelle_jukebox']));
+  });
+
   test('In der Passage hört man Greta hinten tippen, bis man laut vorliest', () async {
     final b = _Dateien(), v = await Ermittlungen.verzeichnis(b);
     final karte = TileGrid((await v.lade('nachtexpress_09', mitgenommen: const {}, bundle: b)).daten.szenario.map);

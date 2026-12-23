@@ -91,6 +91,10 @@ const Map<String, String> kapitelVerhoer = {
   'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
   'sendeschluss_03': 'verhoer_hedda',
   'sendeschluss_04': 'verhoer_voss',
+  // Viv sucht die zweite Strophe, Dale gibt die Hand zweimal, und Frank zählt nur bis zwei.
+  'blue_palm_03/v_viv': 'verhoer_viv',
+  'blue_palm_05': 'verhoer_dale',
+  'blue_palm_07': 'verhoer_frank',
 };
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
@@ -128,6 +132,15 @@ const Map<String, String> kapitelOrt = {
   // Am Nachmittag wird noch genagelt und gepfiffen. Der Eisregen kommt um fünf.
   'sendeschluss_01': 'atmo_probe',
   'nachtexpress_08': 'atmo_zug',
+  // Der Hurrikan steht über dem Motel, bis um vier das Auge kommt.
+  'blue_palm_02': 'atmo_hurrikan',
+  'blue_palm_03': 'atmo_hurrikan',
+  'blue_palm_04': 'atmo_hurrikan',
+  'blue_palm_05': 'atmo_hurrikan',
+  'blue_palm_06': 'atmo_auge',
+  'blue_palm_07': 'atmo_auge',
+  'blue_palm_08': 'atmo_regen',
+  'blue_palm_09': 'atmo_nachsturm',
 };
 
 /// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
@@ -148,6 +161,12 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'sendeschluss_01': [('ereignis:e_umschlag', 'atmo_studio')],
   // „Bitte warten“: vier Töne aus jedem Lautsprecher, bis ein Tierfilm läuft.
   'sendeschluss_02': [('ereignis:e_tot', 'atmo_sendepause'), ('ereignis:e_film', null)],
+  // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
+  'blue_palm_01': [('ereignis:e_bruecke', 'atmo_neon'), ('ereignis:e_beifall', 'atmo_hurrikan')],
+  // Der Regen kommt zurück, und Frank und die zweite Tasse sitzen im Wagen.
+  'blue_palm_07': [('ereignis:e_zurueck', 'atmo_wagen'), ('ereignis:e_hinein', 'atmo_hurrikan')],
+  // Auf einmal ist es still, und diesmal bleibt es so.
+  'blue_palm_08': [('ereignis:e_sieben', 'atmo_nachsturm')],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -232,7 +251,30 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     (null, {'kantine': 'quelle_brummen', 'tonkabine': 'quelle_band'}),
     ('raetsel:r_schwan', {'kantine': null}),
   ],
+  // Dreimal dasselbe Lied, dann zieht Sol den Stecker.
+  'blue_palm_01': [('ereignis:e_dreimal', {'jukebox': null})],
+  'blue_palm_02': [(null, {'jukebox': null})],
+  // Der Strom ist weg. Danach läuft draußen Helena, und zwar für alle hörbar.
+  'blue_palm_03': [
+    (null, {'jukebox': null}),
+    ('ereignis:e_dunkel', {'trockner': null, 'waschmaschine': null, 'neon_sign': null, 'telefonzelle': null, 'fridge': null}),
+    ('ereignis:e_container', {'parking': 'quelle_generator', 'fridge': 'quelle_kuehlung'}),
+  ],
+  'blue_palm_04': _notstrom,
+  'blue_palm_05': _notstrom,
+  'blue_palm_06': _notstrom,
+  'blue_palm_07': _notstrom,
+  // Um sieben ist Helena müde, und keiner braucht sie mehr.
+  'blue_palm_08': [
+    ..._notstrom,
+    ('ereignis:e_sieben', {'parking': null}),
+  ],
 };
+
+/// Das Motel ohne Leitung: Musik, Wäsche und Schild stehen still, draußen läuft Helena.
+const _notstrom = <(String?, Map<String, String?>)>[
+  (null, {'jukebox': null, 'waschmaschine': null, 'neon_sign': null, 'telefonzelle': null, 'parking': 'quelle_generator'}),
+];
 
 /// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.
 Map<String, String?> geraeteStand(String? kapitel, bool Function(String merkmal)? weiss) => {
@@ -372,6 +414,8 @@ const Map<String, String> regungen = {
   'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
   // Sendeschluss: Hedda hört auf zu summen, und Voss stoppt eine Zeit, die niemand läuft.
   'hedda': 'regung_summen', 'voss': 'regung_stoppuhr',
+  // Blue Palm: Franks Ring klopft an die Tasse, und Toby hört auf zu wippen.
+  'frank': 'regung_ring', 'toby': 'regung_fuss', 'dottie': 'regung_stoff', 'sol': 'regung_glas', 'dale': 'regung_finger', 'viv': 'regung_stuhl',
   // Die Gegenseite. Die Dame im Studio schneidet auch gern Fäden ab.
   'wren': 'regung_schere', 'falk': 'regung_schere',
 };

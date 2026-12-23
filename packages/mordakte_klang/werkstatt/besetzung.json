@@ -143,7 +143,7 @@
   "sendeschluss": {"greta": ["mary", -2.5], "quast": ["michael", 1], "falk": ["mary", -2.5, "langsam"], "pfoertner": ["george", -3], "brieftraeger": ["paul", -1.5, "leise"], "karl": ["paul", -1.5, "leise"], "chef": ["charles", -2.5, "telefon"], "kasselerin": ["eponine", 1.5, "telefon", "langsam"], "baeckerin": ["jane", -0.5, "telefon"]},
   "sendeschluss_03": {"voss@e_zeitung": ["charles", 0, "teppich"], "thea@r_kanaele": ["eve", -1, "funk"], "bruno@r_kanaele": ["paul", 0, "funk"], "vera@r_kanaele": ["mary", 0, "funk"], "hedda@v_hedda": ["anna", 0, "nah"]},
   "sendeschluss_04": {"voss@v_voss": ["charles", 0, "nah"]},
-  "blue_palm": {"hedda": ["anna", -1.5]}
+  "blue_palm": {"hedda": ["anna", -1.5], "badegast": ["anna", -3], "lucky": ["george", -3.5], "marlies": ["fantine", -2, "telefon"], "mama_whitmore": ["mary", -3, "telefon", "alt"], "ruth_band": ["azelma", 0, "band"], "kind_band": ["fantine", 5, "band"], "consuelo": ["eve", 0, "telefon"]}
  },
  "wachen": {
   "schlosskeller": {"w_wirt": ["michael", -1.5], "w_putz": ["eve", -1], "w_makler": ["paul", 0]},

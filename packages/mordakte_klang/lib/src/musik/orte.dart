@@ -988,3 +988,134 @@ Bus atmoCafe() {
   b.addiere(Raum.neu(0.9, vor: 0.01, dumpf: 0.5, samen: 1490).hall(innen), 0.5);
   return _fertig(b, -29);
 }
+
+/// Das Auge steht über dem Motel: kein Wind, kein Regen, Sterne. Es tropft vom
+/// Dach ins Becken, und rundherum, sehr weit weg und auf allen Seiten, dreht
+/// sich eine Wand. Man hört sie nur, wenn man die Luft anhält.
+Bus atmoAuge() {
+  final n = _n(46), z = KlangZufall(1481);
+  final kreis = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(150), () => Filter.hoch(30)], gleich: 0.0, huelle: (i) => 0.15 + 0.1 * kreis.bei(i));
+  // Die Wand geht einmal um das Haus herum.
+  final wand = Float64List(n), rosa = RosaRauschen(z), f = Filter.band(260, q: 0.8);
+  for (var i = 0; i < n; i++) {
+    wand[i] = 0.055 * f.schritt(rosa.schritt());
+  }
+  final l = Float64List(n), r = Float64List(n);
+  for (var i = 0; i < n; i++) {
+    final w = zweiPi * i / n, rand = weich(i / _n(0.4)) * weich((n - 1 - i) / _n(0.4));
+    l[i] = wand[i] * (1 + 0.8 * math.sin(w)) * rand;
+    r[i] = wand[i] * (1 - 0.8 * math.sin(w)) * rand;
+  }
+  b.mische(Probe(l, r), 0, g: 1);
+  // Das Becken schwappt noch.
+  final becken = Bus(n);
+  for (final t in _zeiten(z, 0.6, 45, 2.1, streuung: 0.6)) {
+    becken.mische(_pfuetze(z), _n(t), g: 0.05 + 0.06 * z.naechste(), lage: -0.3 + 0.5 * z.naechste());
+  }
+  _nachtropfen(becken, z, 45, 0.75, 0.07);
+  _nachtropfen(becken, z, 45, 2.6, 0.13);
+  b.addiere(becken);
+  b.addiere(Raum.gewoelbe().hall(becken), 0.42);
+  // Das Schild hält durch.
+  final schild = Float64List(n);
+  for (final (h, a) in const [(120.0, 1.0), (240.0, 0.6), (360.0, 0.4), (600.0, 0.2)]) {
+    for (var i = 0; i < n; i++) {
+      schild[i] += 0.0035 * a * math.sin(zweiPi * h * i / musikRate);
+    }
+  }
+  b.mische(Probe.mono(schild), 0, g: 1, lage: 0.65);
+  // Eine einzige Grille traut sich heraus. Dann besinnt sie sich.
+  _grillen(b, z, 14, const [(4150.0, 2.1, 0.010, -0.7)]);
+  return _fertig(b, -37);
+}
+
+/// Franks Wagen im zweiten Teil des Sturms: Regen auf Blech, der Wind schiebt,
+/// die Federn geben nach. Drinnen ist es fast gemütlich, das ist das Schlimme.
+Bus atmoWagen() {
+  final n = _n(44), z = KlangZufall(1483);
+  final boe = RingKurve(z, n, 12), guss = RingKurve(z, n, 19);
+  double zug(int i) => klemme(0.2 + 0.9 * boe.bei(i) - 0.1, 0, 1.1);
+  // Das Dach.
+  final b = _bett(n, z, [() => Filter.band(620, q: 0.6), () => Filter.tief(2600)], gleich: 0.35, rosa: false, huelle: (i) => 0.13 * (0.45 + 0.8 * guss.bei(i)));
+  // Die Scheiben: hell und nass.
+  b.addiere(_bett(n, z, [() => Filter.hoch(2200), () => Filter.tief(6800)], gleich: 0.1, rosa: false, huelle: (i) => 0.035 * (0.4 + guss.bei((i + 7000) % n))));
+  // Draußen der Wind, durch die Türen hindurch.
+  b.addiere(_bett(n, z, [() => Filter.tief(260), () => Filter.hoch(32)], gleich: 0.5, huelle: (i) => 0.95 * zug(i)));
+  for (final (f0, lage) in const [(290.0, -0.7), (415.0, 0.7)]) {
+    final p = Float64List(n), f = Filter.band(f0, q: 9), rosa = RosaRauschen(z);
+    for (var i = 0; i < n; i++) {
+      final g = zug(i);
+      if (i & 127 == 0) f.stimme(Filter.band(f0 * (0.8 + 0.35 * g), q: 9));
+      p[i] = f.schritt(rosa.schritt()) * math.pow(g, 2.6) * weich(i / _n(0.4)) * weich((n - 1 - i) / _n(0.4));
+    }
+    b.mische(Probe.mono(p), 0, g: 0.55, lage: lage);
+  }
+  final innen = Bus(n);
+  // Einzelne dicke Tropfen genau über dem Kopf.
+  _tropfen(innen, z, jeSekunde: 34, fMin: 380, fMax: 900, staerke: 0.16, t60: 0.03, haerte: 1.6);
+  for (final (ab, d) in const [(4.2, 0.9), (13.7, 1.2), (24.1, 0.8), (33.5, 1.1), (40.3, 0.7)]) {
+    innen.mische(_knarren(z, d, 380), _n(ab), g: 0.10, lage: 0.35);
+  }
+  // Etwas Leeres rollt an der Bordsteinkante entlang.
+  for (final ab in const [9.3, 29.2]) {
+    for (var k = 0; k < 6; k++) {
+      innen.mische(_schlag(0.3, [(980 + 90 * z.naechste(), 0.7, 0.07), (2140, 0.4, 0.05)]), _n(ab + 0.21 * k * (1 + 0.1 * z.naechste())), g: 0.03 * (1 - k / 8), lage: -0.8 + 0.22 * k);
+    }
+  }
+  b.addiere(innen);
+  b.addiere(Raum.neu(0.25, vor: 0.003, dumpf: 0.7, samen: 1484).hall(innen), 0.3);
+  return _fertig(b, -27);
+}
+
+/// Samstagmorgen, der Himmel ist gebügelt: Alles tropft, jedes Dach in seinem
+/// eigenen Takt, die Dünung geht wieder, eine Möwe erzählt die Nacht nach, und
+/// irgendwo zieht jemand Nägel aus einem Brett.
+Bus atmoNachsturm() {
+  final n = _n(48), z = KlangZufall(1487);
+  final wellen = Float64List(n);
+  for (var i = 0; i < n; i++) {
+    final u = (i * 5 / n) % 1;
+    wellen[i] = u < 0.6 ? math.pow(math.sin(math.pi * u / 1.2), 2).toDouble() : math.pow(math.cos(math.pi * (u - 0.6) / 0.8), 2).toDouble();
+  }
+  final b = _bett(n, z, [() => Filter.tief(700), () => Filter.hoch(80)], gleich: 0.15, huelle: (i) => 0.05 + 0.15 * wellen[i]);
+  b.addiere(_bett(n, z, [() => Filter.hoch(1800), () => Filter.tief(6200)], gleich: 0.1, rosa: false, huelle: (i) => 0.032 * math.pow(wellen[(i - 14000 + n) % n], 2)));
+  final hof = Bus(n);
+  // Vier Dachrinnen, vier Takte.
+  for (final (abstand, g, lage) in const [(0.47, 0.055, -0.7), (0.73, 0.07, 0.5), (1.31, 0.09, -0.1), (2.17, 0.12, 0.8)]) {
+    final zahl = (48 / abstand).round();
+    for (var k = 0; k < zahl; k++) {
+      hof.mische(_pfuetze(z), _n(48 * k / zahl + 0.02 * z.naechste()), g: g * (0.7 + 0.5 * z.naechste()), lage: lage);
+    }
+  }
+  // Der Pelikan auf dem Dach klappert, wenn niemand hinsieht.
+  for (final ab in const [11.2, 31.6]) {
+    for (var k = 0; k < 5; k++) {
+      hof.mische(_schlag(0.2, [(640 + 40 * z.naechste(), 0.9, 0.05), (1180, 0.6, 0.04)]), _n(ab + 0.1 * k + 0.02 * z.naechste()), g: 0.05, lage: 0.35);
+    }
+  }
+  // Jemand zieht Nägel. Jeder quietscht ein bisschen anders.
+  for (final (ab, f) in const [(5.6, 880.0), (8.1, 940.0), (20.3, 840.0), (22.6, 990.0), (39.4, 900.0)]) {
+    hof.mische(_knarren(z, 0.5, f), _n(ab), g: 0.05, lage: -0.5);
+    hof.mische(_schlag(0.3, [(220, 0.7, 0.08), (510, 0.5, 0.06), (1300, 0.3, 0.03)]), _n(ab + 0.55), g: 0.06, lage: -0.5);
+  }
+  void moewe(double ab, double g, double lage, int lacher) {
+    for (var k = 0; k <= lacher; k++) {
+      final d = k == 0 ? 0.6 : 0.2, h = k == 0 ? 960.0 : 1040 - 20.0 * k;
+      final p = Float64List(_n(d)), f1 = Filter.band(1500, q: 1.4), f2 = Filter.band(3100, q: 1.6), s = Schwinger();
+      for (var i = 0; i < p.length; i++) {
+        final u = i / p.length, x = s.saege(h * (0.78 + 0.34 * math.sin(math.pi * math.pow(u, 0.6)) - 0.12 * u));
+        p[i] = (f1.schritt(x) + 0.7 * f2.schritt(x)) * math.pow(math.sin(math.pi * u), 0.6);
+      }
+      hof.mische(Probe.mono(p), _n(k == 0 ? ab : ab + 0.5 + 0.24 * k), g: g, lage: lage);
+    }
+  }
+
+  moewe(2.4, 0.045, 0.3, 5);
+  moewe(16.9, 0.03, -0.6, 0);
+  moewe(26.0, 0.05, 0.1, 7);
+  moewe(43.2, 0.028, 0.7, 3);
+  b.addiere(hof);
+  b.addiere(Raum.saal().hall(hof), 0.2);
+  return _fertig(b, -30);
+}

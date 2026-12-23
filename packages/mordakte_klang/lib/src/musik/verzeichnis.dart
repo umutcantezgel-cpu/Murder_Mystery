@@ -7,6 +7,8 @@ import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/gewoelbe.dart';
 import 'stuecke/kapitel.dart';
+import 'stuecke/lied.dart';
+import 'stuecke/motel.dart';
 import 'stuecke/museum.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
@@ -82,6 +84,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_zirngibl': verhoerZirngibl,
   'verhoer_hedda': verhoerHedda,
   'verhoer_voss': verhoerVoss,
+  'verhoer_frank': verhoerFrank,
+  'verhoer_viv': verhoerViv,
+  'verhoer_dale': verhoerDale,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,
@@ -134,4 +139,4 @@ final Map<String, Partitur Function()> stichKatalog = {
 
 /// Musik für Filme über das Spiel. Sie liegt nicht in der App:
 /// `backen.dart trailer --wav=<Ordner>`.
-final Map<String, Partitur Function()> filmKatalog = {'trailer': trailer};
+final Map<String, Partitur Function()> filmKatalog = {'trailer': trailer, 'lied_kapelle': liedKapelle};
