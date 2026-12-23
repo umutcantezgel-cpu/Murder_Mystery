@@ -92,6 +92,9 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   bool get eingabeGesperrt => zuschauer || rueckblendeModus || sitzung.phase != PartyPhase.entscheidungen ||
       sitzung.zug != null || sitzung.vorschlag != null || sitzung.letzterFund != null || sitzung.gespraech != null;
 
+  @override
+  String? get vorgemerkteOption => sitzung.zug == null ? sitzung.vorschlag?.option : null;
+
   /// Position der Figur im laufenden Randgespräch (Kachelkoordinaten).
   Offset? get _gespraechsOrt {
     final g = sitzung.gespraech;

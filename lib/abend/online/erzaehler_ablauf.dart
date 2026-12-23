@@ -128,7 +128,7 @@ class _ErzaehlerPultOnlineState extends State<ErzaehlerPultOnline> {
                         borderRadius: BorderRadius.circular(MMass.r10),
                         child: SizedBox(
                           height: 280,
-                          child: IgnorePointer(child: GameView(key: const ValueKey('zuschauerkarte'), session: _zuschauer(), steuerung: false, kameraPassend: true)),
+                          child: IgnorePointer(child: GameView(key: const ValueKey('zuschauerkarte'), session: _zuschauer(), steuerung: false, kameraPassend: true, umgebung: onlineUmgebung(context))),
                         ),
                       ),
                       const SizedBox(height: MMass.s12),

@@ -312,7 +312,7 @@ class _StreifzugZuschauerState extends State<StreifzugZuschauer> {
             height: 260,
             child: k == null
                 ? const Center(child: SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)))
-                : IgnorePointer(child: GameView(key: ValueKey('zuschauer-$_stelle'), session: k, steuerung: false, kameraPassend: true)),
+                : IgnorePointer(child: GameView(key: ValueKey('zuschauer-$_stelle'), session: k, steuerung: false, kameraPassend: true, umgebung: onlineUmgebung(context))),
           ),
         ),
         const SizedBox(height: MMass.s8),

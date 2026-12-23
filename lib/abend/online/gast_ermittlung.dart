@@ -190,8 +190,26 @@ class _GastErmittlungState extends State<GastErmittlung> {
             padding: const EdgeInsets.only(bottom: MMass.s16),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(MMass.r10),
-              // Nur lesend: Die Seite rollt über die Karte hinweg.
-              child: SizedBox(height: 260, child: IgnorePointer(child: GameView(key: const ValueKey('gast-karte'), session: karte, steuerung: false, kameraPassend: true))),
+              // Ohne Steuerung: Die Seite rollt über die Karte hinweg. Wer ein
+              // Ziel antippt, wählt dessen Option wie in der Liste darunter.
+              child: SizedBox(
+                height: 260,
+                child: GameView(
+                  key: const ValueKey('gast-karte'),
+                  session: karte,
+                  steuerung: false,
+                  kameraPassend: true,
+                  umgebung: onlineUmgebung(context),
+                  onWahl: (id) {
+                    final option = karte.optionZu(id);
+                    if (option == null || z != null) return;
+                    setState(() {
+                      _option = option;
+                      karte.markiert = option;
+                    });
+                  },
+                ),
+              ),
             ),
           ),
         Wrap(

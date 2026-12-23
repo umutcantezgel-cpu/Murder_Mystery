@@ -128,6 +128,14 @@ class GastKarteSession extends WeltSzene implements GefuehrteSzene {
   /// nicht bestätigt); ihr Ziel funkelt und bleibt im Bild.
   String? markiert;
 
+  @override
+  String? get vorgemerkteOption => _quelle.zug == null ? markiert : null;
+
+  /// Option der offenen Entscheidung, deren Ziel die Kennung [id] im Bild trägt.
+  String? optionZu(String id) => _quelle.zug != null
+      ? null
+      : _quelle.laufendeEntscheidung?.optionen.map((o) => o.id).where((o) => kennungVon(o) == id).firstOrNull;
+
   /// Neue Ansicht des Raums: Ziele, Zug und Weg neu lesen.
   void ansichtGeaendert() => zeigeFall();
 

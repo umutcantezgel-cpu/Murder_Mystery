@@ -212,6 +212,20 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   Map<String, ZielArt> get wahl => _wahl;
 
   @override
+  String? get vorgemerkt => kennungVon(vorgemerkteOption);
+
+  /// Vorgeschlagene, noch nicht bestätigte Option der laufenden Entscheidung.
+  @protected
+  String? get vorgemerkteOption => null;
+
+  /// Kennung im Renderer (Figur oder Hotspot) zum Ziel der Option [option].
+  String? kennungVon(String? option) {
+    final ziel = daten.karte.ziele[option];
+    if (ziel == null) return null;
+    return ziel.person == null ? ziel.hotspot : daten.npcKennung[ziel.person];
+  }
+
+  @override
   SzenenAusgang? get ausgang => _ausgang;
 
   /// Ein Fund zählt, wenn seine Karte gelesen ist; Pech, wenn der Tisch
