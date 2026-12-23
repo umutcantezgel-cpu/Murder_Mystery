@@ -58,6 +58,16 @@ ThemeData buildMordakteTheme({AkteStil? akte}) {
       enabledBorder: _feldRand(f.linieStark),
       focusedBorder: _feldRand(f.akzent, breite: 1.6),
     ),
+    // Ein feiner Strich am Rand, kein Balken über dem Bild.
+    scrollbarTheme: ScrollbarThemeData(
+      thickness: WidgetStateProperty.resolveWith((z) => z.contains(WidgetState.hovered) || z.contains(WidgetState.dragged) ? 7 : 3),
+      thumbColor: WidgetStateProperty.resolveWith((z) => z.contains(WidgetState.dragged) ? f.signal : f.papier.withValues(alpha: z.contains(WidgetState.hovered) ? 0.5 : 0.26)),
+      trackColor: const WidgetStatePropertyAll(Colors.transparent),
+      trackBorderColor: const WidgetStatePropertyAll(Colors.transparent),
+      radius: Radius.zero,
+      crossAxisMargin: 2,
+      mainAxisMargin: 2,
+    ),
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(
         color: f.flaecheHoch,
