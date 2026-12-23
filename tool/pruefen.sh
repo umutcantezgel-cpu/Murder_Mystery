@@ -97,7 +97,7 @@ if [ "$STUFE" != "schnell" ]; then
   rm -rf .dart_tool/flutter_build
   # Dieses Artefakt wird Release-ZIP und GitHub Pages: Server und Relais kommen wie in
   # build.sh über tool/ci/dart_defines.sh (nur die gesetzten, öffentlichen Werte).
-  web_args=(--release --no-web-resources-cdn -o build/web)
+  web_args=(--release --no-web-resources-cdn --wasm -o build/web)
   while IFS= read -r zeile; do
     if [ -n "$zeile" ]; then web_args+=("$zeile"); fi
   done < <(bash tool/ci/dart_defines.sh)

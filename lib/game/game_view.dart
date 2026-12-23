@@ -30,6 +30,7 @@ class GameView extends StatefulWidget {
     super.key,
     required this.session,
     this.steuerung = true,
+    this.verdeckt = false,
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
@@ -56,6 +57,9 @@ class GameView extends StatefulWidget {
   /// Joystick, Aktionsknopf und Eingabe; `false` für reine Ansichten
   /// (Rückblende im Partymodus).
   final bool steuerung;
+
+  /// Liegt ein Fenster darüber, bleibt die Welt im Browser stehen ([MordakteGame.verdeckt]).
+  final bool verdeckt;
 
   /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
   final FocusNode? fokus;
@@ -94,6 +98,8 @@ class _GameViewState extends State<GameView> {
 
   MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
     ..focusNode = _focus
+    ..verdeckt = widget.verdeckt
+    ..begleitet = !widget.steuerung
     ..kameraPassend = widget.kameraPassend
     ..sichtRand = widget.sichtRand
     ..umgebung = widget.umgebung;
@@ -102,6 +108,8 @@ class _GameViewState extends State<GameView> {
   void didUpdateWidget(GameView old) {
     super.didUpdateWidget(old);
     _game
+      ..verdeckt = widget.verdeckt
+      ..begleitet = !widget.steuerung
       ..kameraPassend = widget.kameraPassend
       ..sichtRand = widget.sichtRand
       ..umgebung = widget.umgebung;

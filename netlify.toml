@@ -9,3 +9,10 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Eigener Faden zum Zeichnen (build.sh, --wasm)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Embedder-Policy = "require-corp"

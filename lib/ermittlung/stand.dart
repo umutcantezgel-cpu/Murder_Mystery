@@ -489,22 +489,42 @@ class ErmittlungsStand extends ChangeNotifier {
         if (stelle case (final x, final y)) 'stelle': [x, y],
       };
 
+  /// Liest einen gespeicherten Stand. Er kann aus einer älteren Fassung des Kapitels stammen: Was
+  /// nicht mehr passt, fällt einzeln weg, damit es nie das ganze Kapitel versperrt.
   void _lies(Json j) {
-    _merkmale.addAll((j['merkmale'] as List? ?? const []).cast<String>());
-    _ungelesen.addAll((j['ungelesen'] as List? ?? const []).cast<String>());
-    _verpasst.addAll((j['verpasst'] as List? ?? const []).cast<String>());
-    _angekuendigt.addAll((j['angekuendigt'] as List? ?? const []).cast<String>().where((id) => kapitel.ereignisse.any((e) => e.id == id)));
-    _umgelegt.addAll((j['dinge'] as List? ?? const []).cast<String>());
-    for (final e in ((j['verhoer'] as Map?) ?? const {}).entries) {
-      final l = (e.value as List).cast<int>();
-      final v = kapitel.verhoere.where((v) => v.id == e.key).firstOrNull;
-      if (v != null && l[0] < v.runden.length) _verhoer[v.id] = (runde: l[0], geduld: l[1], gehoert: {...l.skip(2)});
+    void teil(String name, void Function(Object wert) lies) {
+      final wert = j[name];
+      if (wert == null) return;
+      try {
+        lies(wert);
+      } catch (e) {
+        debugPrint('Ermittlung ${kapitel.id}: „$name“ im Stand passt nicht mehr ($e)');
+      }
     }
-    _hilfen.addAll(((j['hilfen'] as Map?) ?? const {}).cast<String, int>());
-    _raetsel.addAll(((j['raetsel'] as Map?) ?? const {}).cast<String, Object?>());
-    _bericht.addAll(((j['bericht'] as Map?) ?? const {}).cast<String, int>());
-    fehler = (j['fehler'] as num?)?.toInt() ?? 0;
-    sekunden = (j['sekunden'] as num?)?.toInt() ?? 0;
+
+    void namen(String name, void Function(Iterable<String>) nimm) => teil(name, (w) => nimm((w as List).whereType<String>()));
+    namen('merkmale', _merkmale.addAll);
+    namen('ungelesen', (ids) => _ungelesen.addAll(ids.where((id) => fakt(id) != null)));
+    namen('verpasst', _verpasst.addAll);
+    namen('angekuendigt', (ids) => _angekuendigt.addAll(ids.where((id) => kapitel.ereignisse.any((e) => e.id == id))));
+    namen('dinge', _umgelegt.addAll);
+    teil('verhoer', (w) {
+      for (final e in (w as Map).entries) {
+        final l = (e.value as List).cast<int>();
+        final v = kapitel.verhoere.where((v) => v.id == e.key).firstOrNull;
+        if (v != null && l[0] < v.runden.length) _verhoer[v.id] = (runde: l[0], geduld: l[1], gehoert: {...l.skip(2)});
+      }
+    });
+    teil('hilfen', (w) => _hilfen.addAll((w as Map).cast()));
+    teil('raetsel', (w) => _raetsel.addAll((w as Map).cast()));
+    teil('bericht', (w) {
+      for (final MapEntry(key: luecke, value: wort) in (w as Map).cast<String, int>().entries) {
+        final liste = kapitel.bericht?.listen[kapitel.bericht!.luecken[luecke]?.liste];
+        if (liste != null && wort >= 0 && wort < liste.length) _bericht[luecke] = wort;
+      }
+    });
+    teil('fehler', (w) => fehler = (w as num).toInt());
+    teil('sekunden', (w) => sekunden = (w as num).toInt());
     if (j['stelle'] case [final num x, final num y]) stelle = (x.toDouble(), y.toDouble());
   }
 }
