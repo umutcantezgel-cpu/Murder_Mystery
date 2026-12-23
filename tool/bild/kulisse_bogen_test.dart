@@ -1,25 +1,26 @@
 // Bildwerkstatt: zeichnet je Akte die ganze Karte samt Kulisse als PNG
 // (Boden, Kulisse, Wände und Requisiten, ohne Licht). Keine Behauptungen.
 // Aufruf: flutter test tool/bild/kulisse_bogen_test.dart  →  build/bild/kulisse_<akte>.png
-// Mit AKTE=<id> nur eine Akte, SKALA=<f> für den Maßstab (Vorgabe 0,5),
+// Mit AKTE=<id> nur eine Akte, KULISSE=<name> für eine andere Umgebung, SKALA=<f> für den Maßstab (Vorgabe 0,5),
 // TUER=<winkel> für die Türblätter (Vorgabe 0,32 = Ruhestellung).
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/scene/static_scene.dart';
 import 'package:mordakte/game/scene/wall_painter.dart';
-import 'package:mordakte/party/daten.dart';
+
+import '../../test/party_widgets/klasse_hilfe.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  probeKulisse = Platform.environment['KULISSE'];
   test('Kulissenbogen', () async {
     final nur = Platform.environment['AKTE'];
     for (final fall in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
       if (nur != null && nur != fall) continue;
-      final d = await PartyDaten.laden(rootBundle, fall: fall);
+      final d = klassenDaten(fall);
       final uhr = Stopwatch()..start();
       final scene = StaticScene.build(d.szenario);
       final ms = uhr.elapsedMilliseconds;

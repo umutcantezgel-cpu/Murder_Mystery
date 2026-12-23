@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'kulisse_alpen.dart';
+import 'kulisse_altstadt.dart';
 import 'kulisse_burg.dart';
 import 'kulisse_fels.dart';
 import 'kulisse_hoehe.dart';
@@ -118,8 +119,8 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
-    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
+    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
   }
 }
 
@@ -132,10 +133,10 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
@@ -148,6 +149,9 @@ class _Plan {
 
   /// Nachbargärten und Bahndamm um die Kleingartenanlage.
   late final Kolonie? kolonie = art == 'kleingarten' ? Kolonie(w, h, pal) : null;
+
+  /// Häuserzeilen und Marktplatz der Kulisse `altstadt`.
+  late final Altstadt? stadt = art == 'altstadt' ? Altstadt(w, h, pal) : null;
 
   /// Hang, Sendemast und Stadt um das Fernsehhaus.
   late final Sendehoehe? sender = art == 'tannenhoehe' ? Sendehoehe(w, h, pal, deckkraft) : null;
@@ -219,6 +223,7 @@ class _Plan {
         'motel' => 'sand',
         'wueste' => 'wuestensand',
         'hoehe' => 'tiefe',
+        'altstadt' => 'kopfstein',
         'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
         _ => 'rasen',
       };
@@ -244,6 +249,8 @@ class _Plan {
         _kleingarten(Rng(0x6b6c67));
       case 'tannenhoehe':
         _tannenhoehe(Rng(0x74616e));
+      case 'altstadt':
+        _altstadt(Rng(0x616c74));
     }
   }
 
@@ -311,12 +318,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
   /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
-  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen'};
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -695,6 +702,78 @@ class _Plan {
     }
   }
 
+  /// Zwei Gassen mit Häuserzeilen gegenüber, davor der Marktplatz.
+  void _altstadt(Rng rng) {
+    final s = stadt!, r = reichweite;
+    _flaeche('platten', Altstadt.gehweg, Altstadt.gehweg, w + r, -1);
+    _flaeche('platten', Altstadt.gehweg, Altstadt.gehweg, -1, h + r);
+    _flaeche('platten', Altstadt.bahnBis + 1, Altstadt.drueben, w + r, Altstadt.drueben);
+    _flaeche('platten', Altstadt.drueben, Altstadt.bahnBis + 1, Altstadt.drueben, h + r);
+    // Rings um das Haus läuft auch vorn ein schmaler Gehweg.
+    _flaeche('platten', 0, h, w, h);
+    _flaeche('platten', w, 0, w, h);
+    final spiegel = <({double x, double y, double z, Color farbe})>[];
+    void leuchte(double x, double y, double z, Color f) => spiegel.add((x: x, y: y, z: z, farbe: f));
+    if (setze('kirchturm', -11, -11, rng)) lichter.add(const GlowLight(-9.3, -9.3, 5.2, 4.2, Color(0xFFFFC777), 0.7));
+    for (final b in s.haeuser) {
+      if (!setze('stadthaus', b.x, b.y, rng, farbe: b.kennung)) continue;
+      if (!Altstadt.offen(dinge.last.samen)) continue;
+      final m = b.breit / 2, d = deckkraft(abstand[Pt(b.x, b.y)]!);
+      final (x, y) = b.ost ? (b.x + 1.7, b.y + m) : (b.x + m, b.y + 1.7);
+      lichter.add(GlowLight(x, y, 0.6, 3.4, const Color(0xFFFFC777), 0.85 * d));
+      if (d > 0.6) leuchte(x, y, 0.9, const Color(0xFFFFB964));
+    }
+    for (var x = 3; x < w + 6; x += 7) {
+      if (setze('laterne', x, Altstadt.drueben, rng)) leuchte(x + 0.5, Altstadt.drueben + 0.5, 2.5, const Color(0xFFFFD79A));
+      if (setze('laterne', x + 3, Altstadt.gehweg, rng)) leuchte(x + 3.5, Altstadt.gehweg + 0.5, 0.6, const Color(0xFFFFD79A));
+    }
+    for (var y = 3; y < h + 6; y += 7) {
+      if (setze('laterne', Altstadt.drueben, y, rng)) leuchte(Altstadt.drueben + 0.5, y + 0.5, 2.5, const Color(0xFFFFD79A));
+      if (setze('laterne', Altstadt.gehweg, y + 3, rng)) leuchte(Altstadt.gehweg + 0.5, y + 3.5, 0.6, const Color(0xFFFFD79A));
+    }
+    const lacke = ['#5A1E24', '#24384A', '#C9BC9A', '#2E3B2A'];
+    setze('auto', (w * 0.3).round(), Altstadt.bahnBis, rng, farbe: lacke[0]);
+    setze('auto', (w * 0.72).round(), Altstadt.bahnBis, rng, farbe: lacke[1]);
+    // Der Marktplatz: Brunnen, Stände, Säule, Bänke, Poller am Rand.
+    final mx = w + 5, my = (h * 0.7).round();
+    if (setze('brunnen', mx, my, rng, rand: 1)) lichter.add(GlowLight(mx + 0.5, my + 0.5, 0.6, 2.8, const Color(0xFF8FD6E6), 0.8));
+    for (final (x, y) in [(1, h + 3), (10, h + 4), (w - 6, h + 3), (w + 1, h + 2), (w + 3, my - 3), (w + 3, 2), (5, h + 8), (w - 10, h + 8), (w + 8, my + 2)]) {
+      if (!setze('kandelaber', x, y, rng)) continue;
+      lichter.add(GlowLight(x + 0.5, y + 0.5, 1.8, 3.6, const Color(0xFFFFDDA4), 1));
+      leuchte(x + 0.5, y + 0.5, 0.9, const Color(0xFFFFD79A));
+    }
+    for (final (x, y) in [(3, h + 4), (7, h + 5), (12, h + 4)]) {
+      if (setze('marktstand', x, y, rng, rand: 1)) belegt.addAll([Pt(x - 1, y), Pt(x - 1, y + 1)]);
+    }
+    setze('litfass', (w * 0.68).round(), h + 5, rng, rand: 1);
+    setze('litfass', w + 5, 3, rng, rand: 1);
+    if (setze('telefonzelle', w + 6, 6, rng, rand: 1)) lichter.add(GlowLight(w + 6.9, 6.9, 1.0, 2.6, const Color(0xFFFFE2A8), 0.8));
+    for (final (x, y) in [(mx - 2, my + 3), (mx + 3, my - 2), (9, h + 8), (w - 3, h + 6)]) {
+      setze('bank', x, y, rng, rand: 1);
+    }
+    setze('auto', (w * 0.5).round(), Altstadt.bahnVon, rng, farbe: lacke[2]);
+    setze('auto', -4, h - 3, rng, farbe: lacke[3]);
+    for (var x = 1; x < w + 1; x++) {
+      if (x % 9 < 6) setze('poller', x, h + 2, rng, farbe: x % 9 == 5 ? null : 's');
+    }
+    for (var y = 1; y < h; y++) {
+      if (y % 8 < 5) setze('poller', w + 2, y, rng, farbe: y % 8 == 4 ? null : 'o');
+    }
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!;
+      if (t.x < 0 || t.y < 0 || d < 3 || d > 10) continue;
+      final wahl = rng.nextDouble();
+      if (wahl < 0.022) {
+        setze('kuebel', t.x, t.y, rng, rand: 1);
+      } else if (wahl < 0.034) {
+        setze('raeder', t.x, t.y, rng, rand: 1);
+      } else if (wahl < 0.06 && d > 6) {
+        setze('baum', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.2, rand: 1);
+      }
+    }
+    zeichen.add((c) => s.male(c, spiegel, reichweite.toDouble()));
+  }
+
   void _tannenhoehe(Rng rng) {
     final s = sender!, r = reichweite;
     _flaeche('asphalt', Sendehoehe.strasseX, -r, Sendehoehe.strasseX + 1, s.strasseY + 1);
@@ -939,7 +1018,9 @@ class _Plan {
     // Dinge blenden als Ganzes aus, nach dem Abstand ihres Fußes: So bleibt
     // keine Baumspitze über dem Dunkel hängen. Ferne Dinge werden Schattenriss.
     for (final d in ds) {
-      final a = deckkraft(abstand[Pt(d.x, d.y)]!);
+      // Beim Eckhaus zählt die Ecke, die der Karte am nächsten steht.
+      final nah = d.art == 'stadthaus' && d.farbe!.endsWith('e') ? int.parse(d.farbe![1]) - 1 : 0;
+      final a = deckkraft(abstand[Pt(d.x + nah, d.y)]!);
       if (a >= 0.995) {
         _ding(c, d);
         continue;
@@ -998,6 +1079,8 @@ class _Plan {
       'kies' => (mix(const Color(0xFF706A61), f, 0.2), mix(const Color(0xFF4E4943), f, 0.2)),
       'schotter' => (mix(const Color(0xFF59534D), f, 0.15), mix(const Color(0xFF3A3632), f, 0.15)),
       'schnee' => (mix(const Color(0xFFDCE4EE), f, 0.08), mix(const Color(0xFFA9B8CC), f, 0.08)),
+      'kopfstein' => (mix(const Color(0xFF6A6B70), f, 0.12), mix(const Color(0xFF3F4047), f, 0.12)),
+      'platten' => (mix(const Color(0xFF7F7B74), f, 0.14), mix(const Color(0xFF5F5C58), f, 0.14)),
       'asphalt' => (mix(const Color(0xFF303237), f, 0.08), mix(const Color(0xFF222428), f, 0.08)),
       'fels' => (mix(const Color(0xFF4B4641), f, 0.3), mix(const Color(0xFF2B2825), f, 0.3)),
       'beton' => (mix(const Color(0xFF85827A), f, 0.15), mix(const Color(0xFF65625C), f, 0.15)),
@@ -1110,6 +1193,10 @@ class _Plan {
             c.drawLine(o + Offset(i * 0.03, i * 0.02), o + Offset(i * 0.03 - 0.12 + i * 0.02, i * 0.02 - 0.13), halm);
           }
         }
+      case 'kopfstein':
+        Altstadt.kopfstein(c, t.x, t.y, rng, a, b);
+      case 'platten':
+        Altstadt.platten(c, t.x, t.y, rng, a, b);
       case 'asphalt':
         for (var i = 0; i < 10; i++) {
           p.color = withAlpha(rng.chance(0.5) ? _weiss : _schwarz, 0.08 + rng.nextDouble() * 0.08);
@@ -1325,6 +1412,30 @@ class _Plan {
         sender!.technikhaus(pen, rng);
       case 'stange':
         sender!.stange(pen);
+      case 'stadthaus':
+        final f = d.farbe!, ost = f.startsWith('o');
+        stadt!.stadthaus(ost ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(f[1]), ecke: f.endsWith('e'));
+      case 'kirchturm':
+        stadt!.kirchturm(pen, rng);
+      case 'litfass':
+        stadt!.litfass(pen, rng);
+      case 'brunnen':
+        stadt!.brunnen(pen);
+      case 'kandelaber':
+        stadt!.kandelaber(pen);
+      case 'marktstand':
+        stadt!.marktstand(pen, rng);
+      case 'bank':
+        stadt!.bank(pen);
+      case 'poller':
+        stadt!.poller(pen, nach: d.farbe);
+      case 'kuebel':
+        stadt!.kuebel(pen, rng);
+      case 'raeder':
+        stadt!.raeder(pen, rng);
+      case 'telefonzelle':
+        _schattenOval(pen, 0.5, 0.55, 0.5);
+        props.paint(c, PropDef(type: 'cabinet', gestalt: 'telefonzelle', x: d.x, y: d.y, color: '#D9A92C'));
       case 'felswand':
         tal!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
       case 'felsgrab':
