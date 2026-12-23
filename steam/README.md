@@ -113,7 +113,8 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 
 - Das Spiel erkennt den Controller selbst und zeigt A, B, X und Y statt der Tasten. In Steam Input die Vorlage
   „Gamepad“ lassen, keine eigene Belegung nötig.
-- In einem Textfeld öffnet sich die Bildschirmtastatur von Steam.
+- Namen und Raumcode tippt man mit A in einem Textfeld auf der Schreibmaschine des Spiels (`lib/app/schreibmaschine.dart`).
+  Sie braucht weder Steam noch dessen Bildschirmtastatur. X löscht, Y macht ein Leerzeichen, Start schickt ab.
 - 1280 × 800 ist das Entwurfsmaß des breiten Layouts.
 - Nach dem ersten Upload auf einem Deck prüfen und in Steamworks die Prüfung für „Deck Verified“ anfordern.
 

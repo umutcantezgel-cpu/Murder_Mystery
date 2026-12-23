@@ -4985,4 +4985,19 @@ class LDe extends L {
   String verlauf_runde(int nr) {
     return 'Runde $nr';
   }
+
+  @override
+  String get schreibmaschine_tippen => 'Tippen';
+
+  @override
+  String get schreibmaschine_leer => 'Leerzeichen';
+
+  @override
+  String get schreibmaschine_loeschen => 'Löschen';
+
+  @override
+  String get schreibmaschine_umschalten => 'Umschalten';
+
+  @override
+  String get schreibmaschine_fertig => 'Fertig';
 }

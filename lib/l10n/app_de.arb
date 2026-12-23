@@ -4363,5 +4363,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "schreibmaschine_tippen": "Tippen",
+  "schreibmaschine_leer": "Leerzeichen",
+  "schreibmaschine_loeschen": "Löschen",
+  "schreibmaschine_umschalten": "Umschalten",
+  "schreibmaschine_fertig": "Fertig"
 }

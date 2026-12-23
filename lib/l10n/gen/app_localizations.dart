@@ -8600,6 +8600,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Runde {nr}'**
   String verlauf_runde(int nr);
+
+  /// No description provided for @schreibmaschine_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen'**
+  String get schreibmaschine_tippen;
+
+  /// No description provided for @schreibmaschine_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Leerzeichen'**
+  String get schreibmaschine_leer;
+
+  /// No description provided for @schreibmaschine_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get schreibmaschine_loeschen;
+
+  /// No description provided for @schreibmaschine_umschalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschalten'**
+  String get schreibmaschine_umschalten;
+
+  /// No description provided for @schreibmaschine_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get schreibmaschine_fertig;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

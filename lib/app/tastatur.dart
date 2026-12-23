@@ -10,6 +10,7 @@ import '../stil/widgets/m_abschnitt.dart';
 import '../stil/widgets/m_fokus_fang.dart';
 import '../stil/widgets/roll_flaeche.dart';
 import 'rechner.dart';
+import 'schreibmaschine.dart';
 import 'steuergeraet.dart';
 
 /// Bedienung mit Tastatur und Controller für alle Bildschirme.
@@ -157,7 +158,7 @@ class _TastaturState extends State<Tastatur> {
     final jetzt = primaryFocus;
     final ort = jetzt?.context;
     if (jetzt == null || ort == null || MAbschnittswechsel.ruht(ort)) return;
-    // Aus dem Textfeld führt A am Controller zum Hauptknopf des Fensters.
+    // Aus einem Textfeld, in das die Schreibmaschine nicht schreiben kann, führt A am Controller zum Hauptknopf.
     if (_imTextfeld) {
       final bereich = jetzt.enclosingScope;
       if (bereich != null) MFokus.hauptknopf(bereich)?.requestFocus();
@@ -181,7 +182,7 @@ class _TastaturState extends State<Tastatur> {
             _DrueckenIntent: _Druecken(_druecke),
             MZurueckIntent: CallbackAction<MZurueckIntent>(
               onInvoke: (_) {
-                if (_imTextfeld) {
+                if (_imTextfeld && !Eingabe.pad.value) {
                   primaryFocus?.unfocus();
                 } else {
                   unawaited(widget.zurueck());
@@ -197,7 +198,7 @@ class _TastaturState extends State<Tastatur> {
               },
             ),
           },
-          child: FocusTraversalGroup(policy: _regel, child: FokusRahmen(child: widget.child)),
+          child: FocusTraversalGroup(policy: _regel, child: SchreibmaschinenTisch(child: FokusRahmen(child: widget.child))),
         ),
       );
 }
@@ -208,14 +209,14 @@ class _Pfeil extends Action<_PfeilIntent> {
   final void Function(TraversalDirection) gehe;
 
   /// Im Textfeld bewegen links und rechts die Schreibmarke, hoch und runter
-  /// verlassen ein einzeiliges Feld.
+  /// verlassen ein einzeiliges Feld. Der Controller verlässt es in jede Richtung.
   @override
   bool isEnabled(_PfeilIntent intent) {
     if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.idle) return false;
     final feld = _TastaturState._textfeld;
-    if (feld == null) return true;
+    if (feld == null || Eingabe.pad.value) return true;
     final senkrecht = intent.richtung == TraversalDirection.up || intent.richtung == TraversalDirection.down;
-    return senkrecht && (feld.maxLines == 1 || Eingabe.pad.value);
+    return senkrecht && feld.maxLines == 1;
   }
 
   @override
