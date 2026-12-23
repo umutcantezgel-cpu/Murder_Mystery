@@ -1,0 +1,2537 @@
+{
+ "format": "ermittlung/1",
+ "id": "siegel_08",
+ "akte": "siegel",
+ "nr": 8,
+ "titel": "Die nette Dame",
+ "untertitel": "Der Fall ist gelöst. Auf der Wäscheleine schaukeln acht Gesichter, und noch nie hat sie jemand umgedreht.",
+ "minuten": 70,
+ "start": [
+  16.5,
+  13.5
+ ],
+ "zeit": "abend",
+ "wetter": false,
+ "braucht": [
+  "si_bericht_halb",
+  "si_telegramm_halb",
+  "si_vertrag_halb",
+  "blatt_siegel_halb",
+  "si_wren",
+  "si_beileid",
+  "si_gestaendnis",
+  "si_seite_eins",
+  "si_bestellt",
+  "si_fallen",
+  "si_dose_da",
+  "si_alle_wussten"
+ ],
+ "nimmt": [
+  "si_ausgehorcht",
+  "si_harcastle",
+  "si_dieb_ahnung",
+  "rm_scharte"
+ ],
+ "ende": [
+  "ereignis:e_letzter_bogen"
+ ],
+ "tot": [
+  "morgenroth"
+ ],
+ "vorspann": [
+  "Samstagabend. Das Geschirr ist gespült. In deinem Dienstbuch steht seit einer Stunde: Der Fall ist gelöst.",
+  "Du hast den Satz zweimal unterstrichen. Davon ist er nicht wahrer geworden.",
+  "Auf der langen Tafel stehen vier Lampen. Unter jeder liegt ein Blatt: ein Bericht, ein Telegramm, ein Vertrag und ein Zettel. Drei davon haben nur wehgetan. Eines hat einen Menschen das Leben gekostet.",
+  "Und alle vier hören auf, als hätte jemand mitten im Satz die Tür zugemacht."
+ ],
+ "abspann": [
+  "Unten in der Dose klebt noch ein Kärtchen. Es ist an dich.",
+  "„Lieber Brandt! Wenn Sie das hier lesen, habe ich wieder nur die Hälfte gesagt. Fragen Sie bitte weiter. Sie machen das sehr gut. Ihr A. M.“",
+  "Du steckst es in dein Dienstbuch, an die Stelle, an der steht: Der Fall ist gelöst. Dann streichst du den Punkt und schreibst weiter. „Etwas fehlt.“",
+  "Um vier Uhr früh sattelt Idris ein Kamel. Es heißt Herr Doktor. Es hat Urlaub, genau wie du."
+ ],
+ "personen": {
+  "clara": "am_siegel",
+  "idris": [
+   9.5,
+   4.5
+  ],
+  "konrad": [
+   15.5,
+   24.5
+  ],
+  "adelheid": "am_teetisch",
+  "nadia": [
+   21.5,
+   5.5
+  ],
+  "harriet": "an_der_schreibmaschine",
+  "yusuf": "am_funkgeraet",
+  "pip": "an_den_scherben"
+ },
+ "fakten": [
+  {
+   "id": "si_zacken",
+   "titel": "Eine Schere, vier Schnitte",
+   "text": "Bericht, Telegramm, Vertrag und Zettel wurden mit derselben Schere geschnitten. Sie hat eine winzige Scharte.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "si_miss_wren",
+   "titel": "Miss Wren hat geschnitten",
+   "text": "Die Schere, von der die Bilder auf der Leine stammen, hat auch die vier Blätter gekürzt.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_w_konrad",
+   "titel": "Konrads linke Schublade",
+   "text": "Miss Wren wollte wissen, was er ganz sicher wieder in die Hand nimmt. Dort lag am Montag der halbe Bericht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_konrad_ganz",
+   "titel": "Konrad hat den ganzen Satz",
+   "text": "Fünf Tage war er böse auf den Professor. Jetzt hängt das Kohlepapier an seiner Werkbank.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_w_adelheid",
+   "titel": "Adelheids grüner Hut",
+   "text": "Miss Wren wollte wissen, welchen Hut sie an großen Tagen trägt. In seinem Futter steckte das Telegramm.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_adelheid_ganz",
+   "titel": "Adelheid hat beide Seiten",
+   "text": "Der Professor wollte ihr heimlich alles zurückzahlen. Und er wusste seit Langem, wer sie ist.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_w_idris",
+   "titel": "Tee für den letzten Tag",
+   "text": "Miss Wren wollte wissen, was Idris trinkt, wenn eine Arbeit fertig ist. In dieser Dose lag der halbe Vertrag.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_idris_ganz",
+   "titel": "Idris lehnt ab",
+   "text": "Genau wie der Professor es vorausgesagt hat. Er hat die Seite trotzdem behalten.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_w_clara",
+   "titel": "Heft sieben, Seite vier",
+   "text": "Miss Wren wollte wissen, welche Seite Clara morgens zuerst aufschlägt. Dort lag am Donnerstag der halbe Zettel.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schneiderin",
+   "titel": "Nadia hat gestempelt",
+   "text": "Miss Wren wollte wissen, ob Nadia alles liest. Danach gab sie ihr einen Ankunftszettel, den bis heute niemand gelesen hat.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_stapel",
+   "titel": "Fünf Papiere mit „Hiermit“",
+   "text": "Eins davon ist die Abschrift von Idris’ Vertrag. Sie hängen am Aktenschrank.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_w_harriet",
+   "titel": "Harriet hat alles erzählt",
+   "text": "Miss Wren musste sie nicht einmal fragen. Sie hat auch selbst etwas erzählt, von einem halben Brief in einem Haus im Moor. Harriet hat nicht nachgehakt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kohle",
+   "titel": "Ein Kohlepapier mit Löchern",
+   "text": "Der Professor hat es nur einmal benutzt. Es liegt hinter Harriets Schreibmaschine.",
+   "art": "ding"
+  },
+  {
+   "id": "f_w_yusuf",
+   "titel": "Yusufs Leuchtturm",
+   "text": "Miss Wren fragte nach seinem Heimweh. Während er zur Zeltwand sah, lagen die Durchschläge offen vor ihr.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tischbein",
+   "titel": "Papier unter dem Tischbein",
+   "text": "Der handgeschriebene Zettel zu Adelheids Telegramm. Yusuf hat ihn achtmal gefaltet, damit der Funktisch nicht wackelt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_w_pip",
+   "titel": "Pip wollte fragen",
+   "text": "Miss Wren sammelt jeden Schnipsel in einer Schachtel. Pip wollte wissen, wozu. Sie wartete, und er traute sich nicht.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_schade",
+   "titel": "Ein Wort im Papiervogel",
+   "text": "Miss Wren faltete ihn für Pip, weil er sie nicht gefragt hat. Es klingt, als hätte sie gern geantwortet.",
+   "art": "schrift",
+   "bleibt": true,
+   "amRand": true,
+   "zeilen": [
+    "Schade."
+   ]
+  },
+  {
+   "id": "si_rueckseiten",
+   "titel": "Was auf den Rückseiten steht",
+   "text": "Miss Wren hat auf jedes Bild geschrieben, wie man den Menschen darauf trifft. Acht Tage hing es offen auf der Leine. Niemand hat eines umgedreht.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Heft sieben, Seite vier. Donnerstag früh."
+   ]
+  },
+  {
+   "id": "si_formular",
+   "titel": "Zweck der Reise",
+   "text": "Miss Wren hat jede Frage wahrheitsgemäß beantwortet. Nadia hat gestempelt, ohne zu lesen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Vier Leuten etwas zu lesen geben.",
+    "Frühere Stellung: Zofe. Ravensmoor, England."
+   ]
+  },
+  {
+   "id": "si_ravensmoor",
+   "titel": "Eine Zofe aus Ravensmoor",
+   "text": "Die Schere mit der Scharte war schon einmal in einem Haus, in dem ein halber Brief einen Menschen das Leben kostete. In der Detektei gibt es davon ein Foto.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "si_bericht_ganz",
+   "titel": "Der ganze Bericht",
+   "text": "Das Kohlepapier hat alles behalten, was vom Blatt abgeschnitten wurde.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Schuld: Eisenmann trifft keine.",
+    "Er hat mich dreimal gewarnt. Ich habe nicht zugehört."
+   ]
+  },
+  {
+   "id": "si_telegramm_ganz",
+   "titel": "Das ganze Telegramm",
+   "text": "Der Professor schrieb es von Hand, bevor Yusuf es sendete. Es stützte seit zwei Wochen den Funktisch.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Frau von Stetten heimlich alles zurückzahlen.",
+    "Sie heißt Kuntze und verkauft Knöpfe. Eine echtere Baronin habe ich nie getroffen."
+   ]
+  },
+  {
+   "id": "si_vertrag_ganz",
+   "titel": "Der ganze Vertrag",
+   "text": "Nadia hatte die Abschrift, seit Mittwoch und mit Stempel. Sie hat die zweite Seite nicht gelesen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Morgen unterschreibe ich, dass das nicht mehr gilt. Alles bleibt hier.",
+    "Das Dorf bekommt ein Museum. Der Leiter heißt Idris Mansur. Er weiß noch nichts davon und wird sicher ablehnen."
+   ]
+  },
+  {
+   "id": "f_seil",
+   "titel": "Alle an einem Seil",
+   "text": "Der Mast steht wieder. Es hat drei Versuche gebraucht und alle Hände im Lager.",
+   "art": "ding"
+  },
+  {
+   "id": "si_welcher",
+   "titel": "Zwei Namen auf dem Titelblatt",
+   "text": "Der Verlag hat nie einen Auftrag zum Streichen bekommen. Auf dem Zettel steht nicht, welcher Name gemeint ist.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zwei Namen auf Titelblatt. Welcher soll weg?"
+   ]
+  },
+  {
+   "id": "si_auftrag",
+   "titel": "Kürzen ist nicht verboten",
+   "text": "Lord Harcastle hat vier halbe Wahrheiten bestellt, damit etwas passiert. Es war ihm gleich, was. Es gibt kein Gesetz dagegen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_bogen_eins",
+   "titel": "„Der Dieb bin ich“",
+   "text": "So fängt der erste Bogen an. Am Freitag hätten jetzt alle durcheinandergerufen.",
+   "art": "schrift"
+  },
+  {
+   "id": "si_dieb",
+   "titel": "Dreiundzwanzig Stücke, sechzig Löhne",
+   "text": "Berlin zahlte seit Februar nicht mehr. Der Professor hat Funde verkauft, damit die Arbeiter ihr Geld bekommen. Er wollte es am Freitag selbst vorlesen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Der Dieb bin ich.",
+    "Bitte seid mir böse, aber nicht zu lange."
+   ]
+  },
+  {
+   "id": "f_bogen_zwei",
+   "titel": "Der Eisenmann-Schacht",
+   "text": "Der zweite Bogen ist für Konrad. Der Professor wusste seit Februar vom Vanille-Eis.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_bogen_drei",
+   "titel": "Taschengeld",
+   "text": "Der dritte Bogen ist für Adelheid. Sie soll bitte nichts merken.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_bogen_vier",
+   "titel": "Das schönste Geschenk",
+   "text": "Der vierte Bogen ist für Idris. Der Professor wusste, dass die Kammer eine Überraschung für ihn war.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_abschrift",
+   "titel": "Die Abschrift des Briefs an Lindner",
+   "text": "Clara sollte sie am Freitag selbst vorlesen. Sie ist nicht geschnitten.",
+   "art": "schrift"
+  },
+  {
+   "id": "si_brief_ganz",
+   "titel": "Der ganze Brief an Lindner",
+   "text": "Er lag in der Teedose, unzerschnitten. Clara ist seit einer halben Stunde auf dem Weg nach Kairo. Du hast ihr die andere Hälfte versprochen.",
+   "art": "schrift",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tafel_1",
+   "ort": [
+    16.5,
+    14.5
+   ],
+   "titel": "Vier Blätter unter vier Lampen",
+   "text": [
+    "Links Konrad, daneben Adelheid, dann Idris, rechts Clara. Du hast sie so hingelegt, wie sie gesessen haben."
+   ],
+   "wenn": [
+    "!ereignis:e_tick"
+   ],
+   "handgriffe": [
+    {
+     "id": "kanten",
+     "text": "Die vier Ränder vergleichen",
+     "zeilen": [
+      "Vier Blätter, vier verschiedene Sorten Papier, und nur eine Schere.",
+      "Du kennst so einen Zacken. In der Detektei liegt eine alte Akte von Vale, aus einem Haus im Moor. Man zeigt sie allen am ersten Tag. „Merk dir den Rand“, heißt es dazu. Neun Jahre lang hast du ihn dir umsonst gemerkt."
+     ],
+     "gibt": [
+      "si_zacken"
+     ],
+     "raetsel": "r_kanten"
+    }
+   ]
+  },
+  {
+   "id": "papiervogel",
+   "ort": [
+    19.5,
+    24.5
+   ],
+   "titel": "Der schwarze Vogel",
+   "text": [
+    "Er ist so groß wie ein Daumen. Der Schnabel ist schärfer gefaltet als alles, was Pip je geklebt hat."
+   ],
+   "wenn": [
+    "f_w_pip"
+   ],
+   "handgriffe": [
+    {
+     "id": "falten",
+     "text": "Den Vogel vorsichtig auffalten",
+     "zeilen": [
+      "Innen steht ein einziges Wort, mit weißem Stift geschrieben, sehr klein: „Schade.“",
+      "Du faltest ihn wieder zu. Es dauert viermal so lange, und danach sieht er aus wie ein Huhn. Pip sagt, das macht nichts."
+     ],
+     "gibt": [
+      "si_schade"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waeschemast",
+   "ort": [
+    11.5,
+    19.5
+   ],
+   "titel": "Die Wäscheleine",
+   "text": [
+    "Claras Kittel ist fort. Nur die acht schwarzen Gesichter hängen noch da. Der Wind dreht sie halb herum und wieder zurück, als wollte er dir seit Tagen etwas zeigen."
+   ],
+   "wenn": [
+    "ereignis:e_fragen",
+    "!ereignis:e_tick"
+   ],
+   "handgriffe": [
+    {
+     "id": "umdrehen",
+     "text": "Die Bilder umdrehen",
+     "zeilen": [
+      "Du hängst sie wieder auf. Diesmal mit der Rückseite nach vorn."
+     ],
+     "gibt": [
+      "si_rueckseiten"
+     ],
+     "raetsel": "r_rueckseiten"
+    }
+   ]
+  },
+  {
+   "id": "amtstisch",
+   "ort": [
+    22.5,
+    4.5
+   ],
+   "titel": "Miss Wrens Ankunftszettel",
+   "text": [
+    "Ein gelber Zettel, sauber ausgefüllt. Quer darüber, dreimal kräftig gestempelt: „Genehmigt.“"
+   ],
+   "wenn": [
+    "f_schneiderin"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Den Zettel ganz lesen",
+     "zeilen": [
+      "Nadia hat die ganze Zeit deinen Rücken angesehen. Du liest es ihr vor. Sie sagt nichts. Dann nimmt sie den Stempel „Genehmigt“, legt ihn in die unterste Schublade und schließt ab."
+     ],
+     "gibt": [
+      "si_formular"
+     ],
+     "raetsel": "r_formular"
+    }
+   ]
+  },
+  {
+   "id": "pressetisch",
+   "ort": [
+    3.5,
+    22.5
+   ],
+   "titel": "Hinter der Schreibmaschine",
+   "text": [
+    "Drei leere Pralinenschachteln, ein Hutband und ganz hinten ein schwarzer Bogen. Er ist so durchlöchert wie ein Sieb."
+   ],
+   "wenn": [
+    "f_kohle"
+   ],
+   "handgriffe": [
+    {
+     "id": "kohle",
+     "text": "Das Kohlepapier vor die Lampe halten",
+     "zeilen": [
+      "Hinter dir atmet Harriet sehr laut. „Darf ich das drucken?“, fragt sie. Und dann, ganz schnell: „Nein. Erst Konrad.“"
+     ],
+     "gibt": [
+      "si_bericht_ganz"
+     ],
+     "raetsel": "r_kohle"
+    }
+   ]
+  },
+  {
+   "id": "funktisch",
+   "ort": [
+    10.5,
+    23.5
+   ],
+   "titel": "Das linke Tischbein",
+   "text": [
+    "Yusuf hebt den Tisch an, du ziehst. Heraus kommt ein Päckchen, so fest wie ein Brotrand. In den Falten ist es gebrochen."
+   ],
+   "wenn": [
+    "f_tischbein"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen",
+     "text": "Die Stücke auseinanderfalten und zusammenlegen",
+     "zeilen": [
+      "Yusuf liest mit und nimmt langsam den Kopfhörer ab. „Ich habe das gesendet“, sagt er. „Wort für Wort. Ich habe es nicht einmal gemerkt.“",
+      "Dann wackelt der Tisch. Er lässt ihn wackeln."
+     ],
+     "gibt": [
+      "si_telegramm_ganz"
+     ],
+     "raetsel": "r_tischbein"
+    }
+   ]
+  },
+  {
+   "id": "aktenschrank",
+   "ort": [
+    22.5,
+    3.5
+   ],
+   "titel": "Fünfmal „Hiermit“",
+   "text": [
+    "Fünf Papiere, mit Nadeln an den Schrank geheftet. Von Weitem sehen sie aus wie Fünflinge."
+   ],
+   "wenn": [
+    "f_stapel"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Die richtige Abschrift finden",
+     "zeilen": [
+      "Nadia blättert um. Auf der zweiten Seite steht mehr, als auf die erste gepasst hat. Sie liest es laut vor, mit ihrer Amtsstimme. In der Mitte ist es plötzlich keine Amtsstimme mehr.",
+      {
+       "wer": "nadia",
+       "text": "Das habe ich gestempelt. Am Mittwoch. Ich hätte es ihm am selben Abend sagen können."
+      }
+     ],
+     "gibt": [
+      "si_vertrag_ganz"
+     ],
+     "raetsel": "r_abschrift"
+    }
+   ]
+  },
+  {
+   "id": "mast_2",
+   "ort": [
+    19.5,
+    12.5
+   ],
+   "titel": "Der verbogene Mast",
+   "text": [
+    "Konrad hat ein Seil um die Spitze gelegt. Es ist das Seil, an dem Adelheid im Sturm gezogen hat. Nun ist es lang genug für alle."
+   ],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_mast"
+   ],
+   "handgriffe": [
+    {
+     "id": "fassen",
+     "text": "Mit anfassen",
+     "zeilen": [
+      "Sechs Leute an einem Seil, und mit dir sind es sieben. „Auf drei“, sagt Konrad. „Und bitte alle gleichzeitig. Das haben wir noch nie gemacht.“",
+      "Beim ersten Mal ziehen alle nacheinander. Beim zweiten Mal zieht Pip in die falsche Richtung. Beim dritten Mal kommt von hinten noch jemand dazu, mit einem Schal und sieben Quasten.",
+      {
+       "wer": "idris",
+       "text": "Sie hat gesagt, ich soll helfen gehen. Sie passt so lange auf sich selbst auf."
+      },
+      "Es knirscht. Es ächzt. Dann steht der Mast vor den Sternen, so gerade wie ein Ausrufezeichen."
+     ],
+     "gibt": [
+      "f_seil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samtkissen",
+   "ort": "am_samtkissen",
+   "titel": "Die rote Teedose",
+   "text": [
+    "Der Deckel liegt daneben. In der Dose steckt eine Rolle Papier, mit einem Schuhband zusammengebunden. Es riecht nach Tee, nach Bonbons und nach ihm.",
+    "Obenauf liegt ein Kärtchen: „Für Freitag. Vier schöne Dinge und ein hässliches. Laut lesen!“"
+   ],
+   "wenn": [
+    "ereignis:e_tick"
+   ],
+   "handgriffe": [
+    {
+     "id": "bogen_eins",
+     "text": "Den ersten Bogen vorlesen",
+     "zeilen": [
+      "„Liebe Freunde. Zuerst das Hässliche, dann haben wir es hinter uns. Der Dieb bin ich.“",
+      "Du lässt den Bogen sinken. So wäre es am Freitag gewesen: Alle hätten durcheinandergerufen. Jetzt ruft niemand.",
+      "Er hat dich um etwas gebeten. Du hast es ihm versprochen."
+     ],
+     "gibt": [
+      "f_bogen_eins"
+     ]
+    },
+    {
+     "id": "weiter_eins",
+     "text": "„Und weiter, Albrecht?“",
+     "zeilen": [
+      "Es klingt sehr laut unter so vielen Sternen. Du drehst den Bogen um.",
+      "„Im Februar hat Berlin aufgehört zu zahlen. Sechzig Männer haben weitergegraben, weil ich gesagt habe: Das Geld kommt. Also musste es kommen.“",
+      "„Dreiundzwanzig Stücke. Ich habe jedes gezeichnet, gewogen und um Verzeihung gebeten. Die Liste liegt bei. Sobald das Buch erscheint, kaufe ich alles zurück. Bis dahin: Bitte seid mir böse, aber nicht zu lange.“",
+      {
+       "wer": "idris",
+       "text": "Er hat jeden Freitag gesagt: „Seht ihr, Berlin ist zuverlässig.“"
+      }
+     ],
+     "gibt": [
+      "si_dieb"
+     ],
+     "braucht": "f_bogen_eins",
+     "fehlt": "Lies zuerst den ersten Bogen vor."
+    },
+    {
+     "id": "weiter_zwei",
+     "text": "„Und weiter, Albrecht?“",
+     "zeilen": [
+      "Diesmal ruft Pip mit. Er wird rot und ruft trotzdem.",
+      "„Konrad. Der Bericht nach Kairo ist fertig, und Sie kommen gut darin weg. Ab Freitag heißt der Schacht Eisenmann-Schacht. Achtzehn Balken! Übrigens weiß ich seit Februar, was in dem grauen Kasten ist. Ich mag Vanille.“",
+      "Konrad sagt nichts. Er steht auf, holt eine Schale und stellt sie vor den leeren Klappstuhl. Dann setzt er sich wieder."
+     ],
+     "gibt": [
+      "f_bogen_zwei"
+     ],
+     "braucht": "si_dieb",
+     "fehlt": "Es geht der Reihe nach."
+    },
+    {
+     "id": "weiter_drei",
+     "text": "„Und weiter, Albrecht?“",
+     "zeilen": [
+      "Jetzt sind es schon vier Stimmen. Adelheid ruft am lautesten, noch bevor sie dran ist.",
+      "„Verehrte Baronin! Sie haben dieser Grabung Ihr Vermögen geliehen und gesagt, es sei Taschengeld. Sie bekommen es wieder. Sie werden es nicht merken, dafür habe ich gesorgt. Falls Sie es gerade merken: Bitte merken Sie nichts.“",
+      {
+       "wer": "adelheid",
+       "text": "Ich merke nichts! Ich merke überhaupt nichts!"
+      },
+      "Sie weint in den grünen Hut. Er ist für große Tage."
+     ],
+     "gibt": [
+      "f_bogen_drei"
+     ],
+     "braucht": "f_bogen_zwei",
+     "fehlt": "Es geht der Reihe nach."
+    },
+    {
+     "id": "weiter_vier",
+     "text": "„Und weiter, Albrecht?“",
+     "zeilen": [
+      "Alle rufen. Sogar das Kamel sagt etwas.",
+      "„Idris. Ich weiß, dass Sie die Kammer schon kannten. Ich weiß auch, warum Sie sie wieder zugemacht haben. Es ist das schönste Geschenk, das mir je ein Mensch gemacht hat. Darum habe ich nichts gesagt. Ein Geschenk packt man nicht vor dem Geburtstag aus.“",
+      "„Das Museum nehmen Sie an. Falls er ablehnt: Bitte jetzt alle gleichzeitig nicken.“",
+      "Alle nicken gleichzeitig. Idris sieht einen nach dem anderen an. Dann nickt er auch, ein einziges Mal. Er tut so, als wäre es der Wind."
+     ],
+     "gibt": [
+      "f_bogen_vier"
+     ],
+     "braucht": "f_bogen_drei",
+     "fehlt": "Es geht der Reihe nach."
+    },
+    {
+     "id": "weiter_fuenf",
+     "text": "„Und weiter, Albrecht?“",
+     "zeilen": [
+      "„Und nun Clara. Das lese ich nicht vor. Dabei werde ich heulen, und das will keiner sehen. Clara liest es bitte selbst, und zwar laut. Es ist ein Brief an Lindner. Hier ist die Abschrift.“",
+      "Der letzte Bogen ist anders gefaltet. Er ist ganz. Oben steht: „Lieber Lindner, das Buch ist fertig.“ Der untere Rand ist krumm und hat einen Teefleck."
+     ],
+     "gibt": [
+      "f_abschrift"
+     ],
+     "braucht": "f_bogen_vier",
+     "fehlt": "Es geht der Reihe nach."
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "konrad",
+   "gruss": [
+    "Vor ihm steht die Schale mit der Dose. „Tick“, macht sie. Konrad hat ihr ein kleines Dach aus Pappe gebaut, wegen des Staubs.",
+    {
+     "wer": "konrad",
+     "text": "Ein Haar breit. Seit vier Uhr. Sie kommt, wenn sie kommt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_wren_konrad",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Wo ich die Sachen hinlege, die ich ganz sicher noch in die Hand nehme."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wo ist das?"
+      },
+      {
+       "wer": "konrad",
+       "text": "Linke Schublade. Das habe ich ihr gesagt. Sie hat genickt, als wäre das eine schöne Antwort."
+      }
+     ],
+     "gibt": [
+      "f_w_konrad"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "konrad_schere",
+     "frage": "Sie wollten ihre Schere schleifen.",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Eine Scharte, so groß wie nichts. Zehn Minuten Arbeit. „Bloß nicht“, hat sie gesagt. „Daran erkennt man sie.“"
+      },
+      "Er dreht den Schraubenschlüssel in der Hand.",
+      {
+       "wer": "konrad",
+       "text": "Ich habe gedacht, sie meint die Bilder."
+      }
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "konrad_ganz",
+     "frage": "Ihr Satz geht weiter, Konrad.",
+     "zeilen": [
+      "Du legst das Kohlepapier auf die Werkbank und hältst die Lampe dahinter. Er liest langsam, von rechts nach links. Er liest es noch einmal.",
+      {
+       "wer": "konrad",
+       "text": "„Trifft keine.“"
+      },
+      "Er setzt sich auf die Ersatzteilkiste. Er nimmt die Schutzbrille ab, und dann setzt er sie sehr schnell wieder auf.",
+      {
+       "wer": "konrad",
+       "text": "Fünf Tage. Fünf Tage lang war ich böse auf ihn. Er hat mich am Donnerstag gefragt, ob ich ihm die Suppe reiche. Ich habe gesagt: Nehmen Sie sie sich doch."
+      },
+      "Die Dose macht „tick“. Ihr wartet beide auf den nächsten.",
+      {
+       "wer": "konrad",
+       "text": "Darf ich das behalten? Zum Hinhängen. In die linke Schublade kommt es nicht."
+      }
+     ],
+     "gibt": [
+      "f_konrad_ganz"
+     ],
+     "wenn": [
+      "si_bericht_ganz"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Leise, bitte. Sie arbeitet."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    "Sie sitzt vor vierzehn Hüten und hat keinen auf.",
+    {
+     "wer": "adelheid",
+     "text": "Ich wollte einen aufsetzen, Kindchen. Aber welcher ist denn für Samstage, an denen so etwas war?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "adelheid_wren_adelheid",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Welchen Hut ich trage, wenn es wichtig wird. Den grünen, habe ich gesagt. Der ist für Donnerstage und für große Tage. Und dieser Donnerstag war beides!"
+      },
+      "Sie nimmt den grünen in die Hand und legt ihn wieder hin.",
+      {
+       "wer": "adelheid",
+       "text": "Und wovor ich Angst habe. Das habe ich ihr auch gesagt. Sie hat meine Hand gehalten. Sie hat sehr warme Hände."
+      }
+     ],
+     "gibt": [
+      "f_w_adelheid"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "adelheid_ganz",
+     "frage": "Ihre zwei Flecken sind wieder da.",
+     "zeilen": [
+      "Du legst ihr den geflickten Zettel in den Schoß. Sie liest ihn mit dem Finger, Wort für Wort. Beim zweiten Loch bleibt der Finger stehen.",
+      {
+       "wer": "adelheid",
+       "text": "„Heimlich.“ Der dumme, liebe Mann. Er wollte mir alles heimlich zurückgeben!"
+      },
+      {
+       "wer": "ich",
+       "text": "Drehen Sie ihn um."
+      },
+      "Sie dreht ihn um. Sie liest die Rückseite. Dann nimmt sie den Hut für Donnerstage und hält ihn sich vor das Gesicht.",
+      {
+       "wer": "adelheid",
+       "text": "Er wusste es. Und er hat mir jeden Morgen die Hand geküsst. Mir! Mit Knopflöchern in den Fingern!"
+      }
+     ],
+     "gibt": [
+      "f_adelheid_ganz"
+     ],
+     "wenn": [
+      "si_telegramm_ganz"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_miss_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Nein. Doch. Ach, Kindchen. Ich hätte ihr alles verkauft und den Faden dazugegeben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Kommen Sie nachher zum Tee. Ich zähle bis dahin Hüte."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    "Zwischen ihm und Clara steht das Schachbrett auf einer Fundkiste. Die Steintür hat die beste Sicht auf das Spiel.",
+    {
+     "wer": "idris",
+     "text": "Sie hat mir die Dame genommen. Mit einem Bauern. Ich bin sehr stolz."
+    }
+   ],
+   "themen": [
+    {
+     "id": "idris_wren_idris",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Was ich am letzten Tag trinke. An dem Tag, an dem eine Arbeit fertig ist."
+      },
+      {
+       "wer": "ich",
+       "text": "Den Tee aus der kleinen Dose."
+      },
+      {
+       "wer": "idris",
+       "text": "Den. Eine schöne Frage, dachte ich. Niemand fragt einen Vorarbeiter nach dem letzten Tag. Alle fragen nach dem ersten."
+      }
+     ],
+     "gibt": [
+      "f_w_idris"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "idris_ganz",
+     "frage": "Ihr Vertrag hat noch eine Seite.",
+     "zeilen": [
+      "Er liest sie im Stehen, ohne eine Miene zu verziehen. Dann faltet er sie, steckt sie ein, zieht sie heraus und liest sie wieder.",
+      {
+       "wer": "idris",
+       "text": "Ein Museum. Ich. Das ist lächerlich. Ich lehne ab."
+      },
+      {
+       "wer": "clara",
+       "text": "Lesen Sie den letzten Satz."
+      },
+      "Er liest den letzten Satz. „Er wird sicher ablehnen“, steht dort. Idris setzt sich auf den Boden, mitten in seine Bauern.",
+      {
+       "wer": "idris",
+       "text": "Zwei Jahre habe ich mit diesem Mann Schach gespielt. Ich habe jeden seiner Züge gesehen. Nur den nicht."
+      }
+     ],
+     "gibt": [
+      "f_idris_ganz"
+     ],
+     "wenn": [
+      "si_vertrag_ganz"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Ein kleiner Zug, dann bin ich bei Ihnen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    {
+     "wer": "clara",
+     "text": "Er lässt mich gewinnen. Ich merke es, und er merkt, dass ich es merke. Es ist sehr freundlich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "clara_wren_clara",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Welche Seite ich morgens zuerst aufschlage."
+      },
+      "Sie zieht mit dem Finger eine Linie auf ihren Rock.",
+      {
+       "wer": "clara",
+       "text": "Heft sieben, Seite vier. Da steht die Wand mit den Zwiebeln. Ich habe sie jeden Tag angesehen, ob ich es endlich sage. Das habe ich ihr erzählt. Die Hälfte."
+      },
+      {
+       "wer": "ich",
+       "text": "Und sie?"
+      },
+      {
+       "wer": "clara",
+       "text": "Sie sagte: „Dann schlagen Sie sie am Donnerstag ganz früh auf.“ Es klang wie ein guter Rat."
+      }
+     ],
+     "gibt": [
+      "f_w_clara"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "clara_ahnt",
+     "frage": "Ich suche noch nach dem Rest.",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich weiß. Ich höre Sie hin und her laufen. Es ist ein gutes Geräusch."
+      }
+     ],
+     "wenn": [
+      "g_si_clara_ahnt"
+     ]
+    },
+    {
+     "id": "clara_spaeter",
+     "frage": "Ich habe Ihnen etwas versprochen.",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Die andere Hälfte. Ich habe nicht gefragt, wovon. Es ist das erste Mal, dass ich auf etwas warte und keine Angst davor habe."
+      }
+     ],
+     "wenn": [
+      "g_si_clara_spaeter"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Pst. Er überlegt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    "Vor ihr türmen sich vierhundert Blätter. Sie hat die Ärmel mit Büroklammern befestigt."
+   ],
+   "themen": [
+    {
+     "id": "nadia_wren_nadia",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Ob ich alles lese, was ich stempele."
+      },
+      "Sie rückt den Stempel gerade, der schon gerade steht.",
+      {
+       "wer": "nadia",
+       "text": "Ich habe gesagt: Selbstverständlich. Es war das einzige Mal in diesem Jahr, dass ich gelogen habe. Sie hat mir ihren Ankunftszettel gegeben, und ich habe ihn gestempelt."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie ihn gelesen?"
+      },
+      {
+       "wer": "nadia",
+       "text": "Er liegt auf dem Tisch. Ich traue mich nicht."
+      }
+     ],
+     "gibt": [
+      "f_schneiderin"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "nadia_abschrift",
+     "frage": "Haben Sie die Abschrift von Idris’ Vertrag?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Fünf Papiere kommen infrage. Alle fangen mit „Hiermit“ an. Ich habe sie an den Schrank geheftet. Meine Augen machen nicht mehr mit."
+      }
+     ],
+     "gibt": [
+      "f_stapel"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Blatt zweihundertsechs. Setzen Sie sich, wenn Sie einen Platz finden, der kein Papier ist."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    "Auf dem Blatt in der Maschine steht jetzt ein ganzer Satz. „Er war freundlich zu Scherben.“",
+    {
+     "wer": "harriet",
+     "text": "Mehr habe ich nicht. Aber der Satz ist wahr. Ich habe dreimal nachgesehen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_wren_harriet",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Gar nichts! Ich habe ihr alles so erzählt. Wer wem schreibt. Wer wen nicht ansieht. Wer wovor Angst hat."
+      },
+      "Sie hört sich selbst zu, und du siehst, wie es ihr dabei kalt wird.",
+      {
+       "wer": "harriet",
+       "text": "Sie hat auch etwas erzählt. Von einem Haus im Moor und einem Diener, der einen halben Brief gelesen hat. Ich habe gesagt: Das wäre eine Überschrift! Sie hat gewartet. Und ich habe von mir weitergeredet."
+      }
+     ],
+     "gibt": [
+      "f_w_harriet"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "harriet_maschine",
+     "frage": "Hat der Professor einmal auf Ihrer Maschine getippt?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Einmal, vor zwei Wochen. Mit einem Finger, von Tee bis Abendbrot. Er wollte ein frisches Kohlepapier, für einen Durchschlag. Den Durchschlag hat er dann vergessen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das Kohlepapier?"
+      },
+      {
+       "wer": "harriet",
+       "text": "Das habe ich nie wieder benutzt. Er hatte so fest getippt, dass es Löcher hat. Es muss noch hinter der Maschine liegen."
+      }
+     ],
+     "gibt": [
+      "f_kohle"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Ein Wort noch. Dann höre ich zu. Ich lerne es gerade."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Hier Funkzelt. Ich bin da."
+    },
+    "Er sagt es jetzt jedes Mal so. Kairo hat schon gefragt, ob das ein neues Rufzeichen ist."
+   ],
+   "themen": [
+    {
+     "id": "yusuf_wren_yusuf",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Ob ich nie Heimweh habe. Ich habe gesagt: Doch, nach dem Leuchtturm. Mein Vater war dort Wärter. Dann musste ich eine Weile zur Zeltwand hinübersehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Durchschläge lagen offen auf dem Tisch."
+      },
+      {
+       "wer": "yusuf",
+       "text": "Ja. Eine ganze Weile."
+      }
+     ],
+     "gibt": [
+      "f_w_yusuf"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    },
+    {
+     "id": "yusuf_zettel",
+     "frage": "Wo lassen Sie die Zettel, die der Professor von Hand geschrieben hat?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Vorgeschrieben ist: aufspießen, sammeln, verbrennen. Aber der Tisch hat so gewackelt."
+      },
+      "Ihr seht beide unter den Tisch. Unter dem linken Bein steckt ein dickes Päckchen Papier.",
+      {
+       "wer": "yusuf",
+       "text": "Es war der einzige Zettel mit der richtigen Dicke."
+      }
+     ],
+     "gibt": [
+      "f_tischbein"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Ich bleibe auf Empfang."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    "Auf dem Regal zwischen den Scherben sitzt ein kleiner schwarzer Vogel aus Papier. Er war immer schon da. Du hast ihn für eine Scherbe gehalten."
+   ],
+   "themen": [
+    {
+     "id": "pip_wren_pip",
+     "frage": "Was wollte Miss Wren von Ihnen wissen?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Von mir gar nichts. Aber ich wollte etwas von ihr wissen! Sie hat jeden Schnipsel in eine Schachtel gelegt. Jeden! Ich wollte fragen, wozu."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "pip",
+       "text": "Sie hat es mir angesehen. Sie hat die Schere hingelegt und gewartet. Und ich habe gesagt: „Nichts, nichts!“ Ich sage immer nichts, nichts."
+      },
+      {
+       "wer": "pip",
+       "text": "Da hat sie mir den Vogel gefaltet. Innen steht ein Wort. Ich verstehe es nicht. Falten Sie ihn ruhig auf. Aber bitte auch wieder zu."
+      }
+     ],
+     "gibt": [
+      "f_w_pip"
+     ],
+     "wenn": [
+      "si_zacken"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Vorsicht, die Scherben schlafen schon."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halbe"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Zwei Leitungen und zwei Ohren. Das geht genau auf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_lindner",
+     "frage": "Fragen Sie Leipzig nach dem gestrichenen Namen.",
+     "zeilen": [
+      "Yusuf klopft. Ihr wartet. Leipzig hat um diese Zeit eigentlich schon die Pantoffeln an.",
+      {
+       "wer": "yusuf",
+       "text": "„Verlag Lindner und Sohn. Kein Brief von Morgenroth seit Weihnachten. Weiß nichts von Streichung.“ Und dann kommt noch eine Frage. „Zwei Namen auf Titelblatt. Welcher soll weg?“"
+      },
+      "Er dreht sich zu dir um. Du siehst auf den Zettel. „Titelblatt: Name streichen.“",
+      {
+       "wer": "ich",
+       "text": "Welcher."
+      },
+      {
+       "wer": "yusuf",
+       "text": "Wie bitte?"
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist die richtige Frage. Es ist die erste richtige Frage, die jemand zu diesem Zettel stellt."
+      }
+     ],
+     "gibt": [
+      "si_welcher"
+     ]
+    },
+    {
+     "id": "yusuf_detektei",
+     "frage": "Ein Telegramm an die Detektei: Bitte das Foto aus Vales Akte schicken.",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "An die Detektei. „Foto Ravensmoor.“ Sonst noch etwas? Grüße?"
+      },
+      {
+       "wer": "ich",
+       "text": "„Urlaub schön.“"
+      },
+      "Er sieht dich an. Dann streicht er das Wort „schön“ und sendet den Rest."
+     ],
+     "wenn": [
+      "si_ravensmoor"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "London versteht das nicht. Leipzig auch nicht. Mailand singt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_mast",
+    "!ereignis:e_tick"
+   ],
+   "id": "yusuf#2"
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "Ich habe gerade gekündigt. Mir ist schlecht. Es fühlt sich wunderbar an."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_wahrheit",
+     "frage": "Was schreiben Sie jetzt?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Alles. Auch das, was ich der Dame erzählt habe. Das zuerst."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Darüber muss ich nachdenken. Wirklich nachdenken. Nicht tippen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_kuendigung",
+    "!ereignis:e_tick"
+   ],
+   "id": "harriet#2"
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Zwei Haare breit. Es wird. Gehen Sie zum Funk. Hier tickt es auch ohne Sie."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_tick"
+   ],
+   "id": "konrad#2"
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Ich habe für nachher gedeckt. Wofür, weiß ich nicht. Aber gedeckt ist gedeckt!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_tick"
+   ],
+   "id": "adelheid#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Ich lese meine eigenen Akten. Von vorn. Manche sind erstaunlich komisch."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_tick"
+   ],
+   "id": "nadia#2"
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ich habe in die richtige Richtung gezogen! Beim dritten Mal!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_tick"
+   ],
+   "id": "pip#2"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Sie hat inzwischen alle Figuren abgestaubt. Meine auch. Jetzt sehe ich erst, wie schlecht ich stehe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_tick"
+   ],
+   "id": "idris#2"
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    {
+     "wer": "clara",
+     "text": "Ich habe es gehört. Drei haben ihre Hälfte wieder. Konrad pfeift so falsch wie der Professor."
+    },
+    "Sie sagt nicht, worauf sie wartet. Du sagst auch nichts. Du siehst nur auf die Uhr."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_halbe",
+    "!ereignis:e_tick"
+   ],
+   "id": "clara#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_london",
+   "person": "yusuf",
+   "titel": "Worte nach London",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Yusuf hat sich eine Serviette in den Kragen gesteckt. „Damit ich ihn richtig treffe“, sagt er. Neben ihm sitzt Harriet und hält ihren Hut fest.",
+      {
+       "wer": "yusuf",
+       "text": "„Hier Harcastle. Fassen Sie sich kurz. Es gibt Zitronencreme.“"
+      }
+     ],
+     "hilfe": "Wann ging sein Beileid ab? Und wann starb der Professor?",
+     "behauptungen": [
+      {
+       "text": "„Vom Unglück erfuhr ich erst heute früh.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Aus der Zeitung.“ Aus welcher, sagt er nicht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ihr Beileid ging am Donnerstag um vier Uhr ab. Um vier Uhr hat der Professor mit mir Sand gesiebt."
+        }
+       ],
+       "bricht": [
+        "si_beileid"
+       ]
+      },
+      {
+       "text": "„Mein Beileid war aufrichtig.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Ich habe es sorgfältig formuliert.“"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "„Ich habe den Professor nie getroffen.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Man sagt, er sei unterhaltsam gewesen. Wenn man ihn ausreden ließ.“"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [],
+     "hilfe": "Wer hat Miss Wren ins Lager empfohlen?",
+     "behauptungen": [
+      {
+       "text": "„Ich habe an diesem Fluch gut verdient.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Das ist kein Verbrechen. Das ist Frühstück.“"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "„Eine Miss Wren ist mir nicht bekannt.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Buchstabieren Sie das doch einmal.“"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Sie haben sie Harriet empfohlen. „Nette Person, seien Sie freundlich.“ Und sie hat Ihnen gemeldet: Vier sind fertig."
+        }
+       ],
+       "bricht": [
+        "si_seite_eins",
+        "si_bestellt"
+       ]
+      },
+      {
+       "text": "„Miss Pennington wusste von nichts.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Man muss Reportern nicht alles sagen. Sie schreiben es sonst auf.“"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [],
+     "hilfe": "Was hat Miss Wren unter „Zweck der Reise“ geschrieben?",
+     "behauptungen": [
+      {
+       "text": "„Bestellt habe ich lediglich vier Porträts.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Schwarz auf weiß. Sehr dekorativ.“"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ihre Porträtistin hat den Zweck der Reise angegeben. „Vier Leuten etwas zu lesen geben.“"
+        }
+       ],
+       "bricht": [
+        "si_formular"
+       ]
+      },
+      {
+       "text": "„Es wurde kein einziges falsches Wort geschrieben.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Prüfen Sie es nach. Jedes stammt vom Professor selbst.“"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "„Ich habe niemandem etwas zuleide getan.“",
+       "mehr": [
+        {
+         "wer": "yusuf",
+         "text": "„Ich war die ganze Woche in London. Fragen Sie meinen Friseur.“"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:e_mast"
+   ],
+   "gibt": [
+    "si_auftrag"
+   ],
+   "falsch": [
+    {
+     "wer": "yusuf",
+     "text": "„Dagegen lässt sich nichts sagen. Darum habe ich es ja gesagt.“"
+    }
+   ],
+   "abbruch": [
+    "Es wird still. Dann singt Mailand. Yusuf dreht so lange, bis der Löffel wieder da ist."
+   ],
+   "ende": [
+    "Lange kommt nichts. Als Yusuf weiterliest, ist seine Stimme sehr flach.",
+    {
+     "wer": "yusuf",
+     "text": "„Vier echte Blätter, nur etwas kürzer. Kürzen ist nicht verboten. Sonst müsste jede Zeitung schließen. Die Firma ist sehr diskret. Man findet sie nicht. Man wird empfohlen. Gute Nacht.“"
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_kanten",
+   "art": "handgriff",
+   "titel": "Vier Kanten nebeneinander",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Vier Kanten nebeneinander",
+    "auftrag": "Suche auf jedem Blatt die Stelle, an der die Schere gestolpert ist.",
+    "handgriff": "nahaufnahme",
+    "grund": "schreibtisch",
+    "funde": [
+     {
+      "was": "halbblatt",
+      "x": 20,
+      "y": 34,
+      "gross": 1.7,
+      "dreh": -4,
+      "sicht": "lupe",
+      "id": "konrad",
+      "name": "Der Bericht, unter „Eisenmann“",
+      "text": "Ein Hopser im Schnitt, so klein wie ein Sandkorn. Genau in der Mitte."
+     },
+     {
+      "was": "telegramm",
+      "x": 44,
+      "y": 62,
+      "gross": 1.6,
+      "dreh": 5,
+      "sicht": "lupe",
+      "id": "adelheid",
+      "name": "Das Telegramm, an zwei Löchern",
+      "text": "Acht kurze Schnitte. Bei jedem zweiten sitzt derselbe Hopser."
+     },
+     {
+      "was": "halbblatt",
+      "x": 66,
+      "y": 32,
+      "gross": 1.7,
+      "dreh": 3,
+      "sicht": "lupe",
+      "id": "idris",
+      "name": "Der Vertrag, hinter dem falschen Punkt",
+      "text": "Schweres Papier. Hier hat die Schere fester gebissen, und der Hopser ist tiefer."
+     },
+     {
+      "was": "halbblatt",
+      "x": 82,
+      "y": 66,
+      "gross": 1.5,
+      "dreh": -6,
+      "sicht": "lupe",
+      "id": "clara",
+      "name": "Der Zettel, unter „streichen“",
+      "text": "Drei gerissene Ränder und ein geschnittener. Der Hopser sitzt unter dem letzten Wort, als wäre er der Punkt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "radiergummi",
+      "x": 12,
+      "y": 78,
+      "text": "Der gehört Clara. Sie hat gesagt, sie braucht ihn heute nicht."
+     },
+     {
+      "was": "teedose",
+      "x": 52,
+      "y": 18,
+      "text": "Zucker, von Adelheid. Falls einer der vier Sätze doch noch süß ausgeht."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rueckseiten",
+   "art": "zuordnen",
+   "titel": "Acht Rückseiten",
+   "text": [
+    "Auf jeder Rückseite steht etwas mit weißem Stift, aber kein Name. Wer ist gemeint?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "„Linke Schublade.“",
+    "„Der grüne. Hat Angst vor dem eigenen Namen.“",
+    "„Tee, am letzten Tag.“",
+    "„Heft sieben, Seite vier. Donnerstag früh.“",
+    "„Stempelt alles.“",
+    "„Weiß alles und hört nichts.“",
+    "„Leuchtturm. Etwa vier Minuten.“",
+    "„Beinahe.“"
+   ],
+   "rechts": [
+    "Konrad",
+    "Adelheid",
+    "Idris",
+    "Clara",
+    "Nadia",
+    "Harriet",
+    "Yusuf",
+    "Pip"
+   ]
+  },
+  {
+   "id": "r_formular",
+   "art": "handgriff",
+   "titel": "Vier ehrliche Antworten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Vier ehrliche Antworten",
+    "auftrag": "Lies unter den Stempeln, was Miss Wren eingetragen hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "e8d79a",
+    "funde": [
+     {
+      "was": "durchdruck",
+      "x": 30,
+      "y": 20,
+      "gross": 1.4,
+      "sicht": "lampe",
+      "id": "beruf",
+      "name": "Beruf",
+      "text": "„Schneiderin.“ Dahinter hat Nadia in Klammern gefragt: Kleider? Und darunter steht: „Nein.“"
+     },
+     {
+      "was": "durchdruck",
+      "x": 66,
+      "y": 36,
+      "gross": 1.3,
+      "sicht": "lampe",
+      "id": "gepaeck",
+      "name": "Gepäck",
+      "text": "„Eine Schere. Schwarzes Papier. Eine Schachtel für das, was übrig bleibt.“"
+     },
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 56,
+      "gross": 1.5,
+      "sicht": "lampe",
+      "id": "zweck",
+      "name": "Zweck der Reise",
+      "text": "„Vier Leuten etwas zu lesen geben.“ Genehmigt. Genehmigt. Genehmigt."
+     },
+     {
+      "was": "durchdruck",
+      "x": 68,
+      "y": 76,
+      "gross": 1.4,
+      "sicht": "lampe",
+      "id": "stellung",
+      "name": "Frühere Stellung",
+      "text": "„Zofe. Ravensmoor, England.“ Ein Haus im Moor. Du liest es dreimal, und dir wird kühl."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "stempel",
+      "x": 84,
+      "y": 16,
+      "text": "Er ist noch feucht. Nadia hat ihn vorhin gestreichelt."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kohle",
+   "art": "handgriff",
+   "titel": "Sterne aus Buchstaben",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Sterne aus Buchstaben",
+    "auftrag": "Das Licht scheint durch jeden Anschlag. Du musst nur von rechts nach links lesen.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "1b1d26",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "durchdruck",
+      "x": 62,
+      "y": 24,
+      "gross": 1.5,
+      "farbe": "e8dcb0",
+      "sicht": "lampe",
+      "id": "schuld",
+      "name": "„Schuld: Eisenmann“",
+      "text": "Bis hierher kennt ihr es. Der Professor hat den Namen so fest getippt, als wollte er ihm auf die Schulter klopfen."
+     },
+     {
+      "was": "durchdruck",
+      "x": 38,
+      "y": 42,
+      "gross": 1.5,
+      "farbe": "e8dcb0",
+      "sicht": "lampe",
+      "id": "keine",
+      "name": "„trifft keine.“",
+      "text": "Kleines t. Der Satz ging also einfach weiter. Er hatte nie einen Punkt."
+     },
+     {
+      "was": "durchdruck",
+      "x": 58,
+      "y": 60,
+      "gross": 1.4,
+      "farbe": "e8dcb0",
+      "sicht": "lampe",
+      "id": "dreimal",
+      "name": "„Er hat mich dreimal gewarnt.“",
+      "text": "Bei „dreimal“ hat er sich vertippt. Dreimal."
+     },
+     {
+      "was": "durchdruck",
+      "x": 34,
+      "y": 78,
+      "gross": 1.4,
+      "farbe": "e8dcb0",
+      "sicht": "lampe",
+      "id": "zugehoert",
+      "name": "„Ich habe nicht zugehört.“",
+      "text": "Hier sind die Löcher am größten."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tischbein",
+   "art": "handgriff",
+   "titel": "Achtmal gefaltet",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Achtmal gefaltet",
+    "auftrag": "Lege die Stücke zusammen und finde die Wörter, die im Telegramm fehlten.",
+    "handgriff": "brief",
+    "teile": 8,
+    "schrift": "hand",
+    "kopf": "An die Handelsbank, Wuppertal",
+    "text": "Frau von Stetten heimlich alles zurückzahlen.\nJeden Monat ein Stück. Sie merkt nichts.\nBitte kein Wort zu ihr! Morgenroth",
+    "stellen": [
+     {
+      "id": "woerter",
+      "name": "Zwei Wörter",
+      "text": "Genau diese beiden wurden aus dem Durchschlag geschnitten. Ohne sie klingt es wie Diebstahl. Mit ihnen klingt es wie ein Geburtstag.",
+      "worte": "heimlich alles zurückzahlen"
+     }
+    ],
+    "ende": "Auf der Rückseite steht noch etwas, schräg und in Eile: „Sie heißt Kuntze und verkauft Knöpfe. Eine echtere Baronin habe ich nie getroffen.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_abschrift",
+   "art": "auswahl",
+   "titel": "Welches Papier ist der neue Vertrag?",
+   "text": [
+    "Drücke den Stempel auf das richtige Papier."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1
+   ],
+   "optionen": [
+    "Hiermit wird beantragt, einen Antrag stellen zu dürfen. Drei Seiten.",
+    "Hiermit gehen alle Funde nach Berlin. Vom Januar. Eine Seite.",
+    "Hiermit gehen alle Funde nach Berlin. Vom letzten Mittwoch. Zwei Seiten.",
+    "Hiermit beschwert sich das Amt über ein Kamel. Vom letzten Mittwoch. Zwei Seiten.",
+    "Hiermit beschwert sich das Kamel. Ohne Datum. Handschrift: Pip."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "si_zacken",
+    "si_wren"
+   ],
+   "zeilen": [
+    "Du musst nicht lange suchen. Auf der Zeltgasse hängen acht Bilder aus schwarzem Papier, und jedes hat unten denselben Hopser. „Nette Person“, haben alle gesagt. Es stimmt vermutlich sogar."
+   ],
+   "gibt": [
+    "si_miss_wren"
+   ]
+  },
+  {
+   "aus": [
+    "si_formular",
+    "si_zacken"
+   ],
+   "zeilen": [
+    "Eine Schere mit einer Scharte. Ein Haus im Moor. Die Zofe von damals hieß in Vales Akte nur Tilly. Sie war neunzehn, und das ist lange her. Du schreibst dir einen Satz auf: In der Detektei nach dem alten Foto fragen."
+   ],
+   "gibt": [
+    "si_ravensmoor"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_kanten",
+   "text": "Vier Blätter, vier Kanten. Sieh sie dir nebeneinander an.",
+   "hilfen": [
+    "Sie liegen auf der langen Tafel, direkt vor dir.",
+    "Lies nicht die Wörter. Nimm die Lupe und sieh nur auf die Ränder."
+   ],
+   "fertig": [
+    "si_zacken"
+   ]
+  },
+  {
+   "id": "z_fragen",
+   "text": "Alle mochten Miss Wren. Frage jeden im Lager, was sie wissen wollte.",
+   "hilfen": [
+    "Acht Leute, acht Antworten. Clara und Idris sind im Grab, vor der Steintür.",
+    "Konrad steht an der Werkbank, Pip bei den Scherben, Nadia im Amtszelt."
+   ],
+   "wenn": [
+    "si_zacken"
+   ],
+   "fertig": [
+    "ereignis:e_fragen"
+   ]
+  },
+  {
+   "id": "z_leine",
+   "text": "Miss Wren hat acht Bilder dagelassen. Dreh sie um.",
+   "hilfen": [
+    "Sie hängen auf der Wäscheleine in der Zeltgasse.",
+    "Auf den Rückseiten steht, was sie gehört hat. Du hast heute dieselben Antworten bekommen."
+   ],
+   "wenn": [
+    "ereignis:e_fragen"
+   ],
+   "fertig": [
+    "raetsel:r_rueckseiten"
+   ]
+  },
+  {
+   "id": "z_formular",
+   "text": "Nadia hat Miss Wrens Ankunftszettel. Lies ihn ganz.",
+   "hilfen": [
+    "Er liegt im Amtszelt auf dem Tisch.",
+    "Beruf, Gepäck, Zweck der Reise, frühere Stellung."
+   ],
+   "wenn": [
+    "f_schneiderin"
+   ],
+   "fertig": [
+    "si_formular"
+   ]
+  },
+  {
+   "id": "z_konrad",
+   "text": "Finde die andere Hälfte von Konrads Bericht und bring sie ihm.",
+   "hilfen": [
+    "Der Bericht ist getippt. Im Lager gibt es nur eine Schreibmaschine.",
+    "Frag Harriet, ob der Professor sie benutzt hat. Halte dann das Kohlepapier vor eine Lampe."
+   ],
+   "wenn": [
+    "si_zacken"
+   ],
+   "fertig": [
+    "thema:konrad_ganz"
+   ]
+  },
+  {
+   "id": "z_adelheid",
+   "text": "Finde die zwei fehlenden Stellen aus Adelheids Telegramm und bring sie ihr.",
+   "hilfen": [
+    "Der Durchschlag ist zerschnitten. Aber der Professor hat das Telegramm zuerst von Hand geschrieben.",
+    "Frag Yusuf, wo er solche Zettel lässt. Der Tisch mit dem Funkgerät wackelt nicht mehr."
+   ],
+   "wenn": [
+    "si_zacken"
+   ],
+   "fertig": [
+    "thema:adelheid_ganz"
+   ]
+  },
+  {
+   "id": "z_idris",
+   "text": "Finde den Rest von Idris’ Vertrag und bring ihn ihm.",
+   "hilfen": [
+    "Nadia sucht seit gestern nach der Abschrift. Hilf ihr.",
+    "Der alte Vertrag und der neue fangen genau gleich an."
+   ],
+   "wenn": [
+    "si_zacken"
+   ],
+   "fertig": [
+    "thema:idris_ganz"
+   ]
+  },
+  {
+   "id": "z_mast",
+   "text": "Du brauchst London und Leipzig. Dafür muss der Mast gerade stehen.",
+   "hilfen": [
+    "Der verbogene Mast steht am Rand des Lagerplatzes. Alle warten dort auf dich."
+   ],
+   "wenn": [
+    "ereignis:e_halbe"
+   ],
+   "fertig": [
+    "ereignis:e_mast"
+   ]
+  },
+  {
+   "id": "z_london",
+   "text": "Stell Lord Harcastle zur Rede. Er sitzt in London beim Abendessen.",
+   "hilfen": [
+    "Yusuf hat ihn in der Leitung. Wähle „Zur Rede stellen“.",
+    "Denk an sein Beileid, an seine Empfehlung und an Miss Wrens Ankunftszettel."
+   ],
+   "wenn": [
+    "ereignis:e_mast"
+   ],
+   "fertig": [
+    "verhoer:v_london"
+   ]
+  },
+  {
+   "id": "z_leipzig",
+   "text": "Frag beim Verlag in Leipzig nach dem gestrichenen Namen.",
+   "hilfen": [
+    "Yusuf schickt das Telegramm für dich ab."
+   ],
+   "wenn": [
+    "ereignis:e_mast"
+   ],
+   "fertig": [
+    "si_welcher"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib auf, was im Polizeibericht nicht stehen wird.",
+   "hilfen": [
+    "Oben auf dem Bild wartet dein Dienstbuch."
+   ],
+   "wenn": [
+    "ereignis:e_reicht"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_dose",
+   "text": "Die Dose ist offen. Lies vor, was der Professor vorlesen wollte.",
+   "hilfen": [
+    "Alle sitzen an der langen Tafel. Die Dose steht auf dem Samtkissen.",
+    "Er hat dich um etwas gebeten. Ruf nach jedem Bogen: Und weiter, Albrecht?"
+   ],
+   "wenn": [
+    "ereignis:e_tick"
+   ],
+   "fertig": [
+    "ereignis:e_letzter_bogen"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "schubkarre",
+   "zeilen": [
+    "Leer. Clara hat allen Sand gesiebt, den es gab. Morgen gibt es neuen."
+   ]
+  },
+  {
+   "id": "spiegel",
+   "zeilen": [
+    "Rechts im Rahmen steckt ein Zettel in Claras Schrift: „Brandt, bitte Öl auf die Nase.“"
+   ]
+  },
+  {
+   "id": "futtertrog",
+   "zeilen": [
+    "Das Kamel, das Herr Doktor heißt, steht davor und kaut. Es sieht dich an wie ein Arzt, der schlechte Nachrichten hat und gerade isst."
+   ]
+  },
+  {
+   "id": "hefttisch",
+   "zeilen": [
+    "Sieben Hefte, sauber gestapelt. Obenauf liegt ein achtes. Es ist neu und leer, und auf dem Etikett steht schon „Heft acht“."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_fragen",
+   "zeilen": [
+    "Kaffee, Komplimente, eine warme Hand. Miss Wren hat niemanden bedroht und niemanden belogen. Sie hat nur jedem die eine Frage gestellt, auf die er seit Jahren gewartet hat.",
+    "Und sie hat sich die Antwort aufgeschrieben. Irgendwo muss sie das getan haben."
+   ],
+   "wenn": [
+    "f_w_konrad",
+    "f_w_adelheid",
+    "f_w_idris",
+    "f_w_clara",
+    "f_schneiderin",
+    "f_w_harriet",
+    "f_w_yusuf",
+    "f_w_pip"
+   ],
+   "titel": "Acht nette Gespräche"
+  },
+  {
+   "id": "e_halbe",
+   "zeilen": [
+    "Es ist dunkel geworden. Konrad pfeift. Adelheid trägt den grünen Hut. Idris hat schon viermal abgelehnt und jedes Mal ein wenig leiser.",
+    "Nur ein Blatt liegt noch unter seiner Lampe. „Titelblatt: Name streichen.“ Für dieses hat niemand ein Kohlepapier.",
+    {
+     "wer": "yusuf",
+     "text": "Der Verlag sitzt in Leipzig. Und Lord Harcastle in London. Ich käme an beide heran. Aber der Mast steht wie eine Sieben."
+    },
+    {
+     "wer": "konrad",
+     "text": "Dann machen wir eine Eins daraus."
+    }
+   ],
+   "wenn": [
+    "thema:konrad_ganz",
+    "thema:adelheid_ganz",
+    "thema:idris_ganz",
+    "raetsel:r_rueckseiten",
+    "si_formular"
+   ],
+   "titel": "Drei von vier",
+   "zeit": "nacht",
+   "zu": [
+    14.5,
+    14.5
+   ],
+   "personen": {
+    "konrad": [
+     18.5,
+     12.5
+    ],
+    "yusuf": [
+     19.5,
+     13.5
+    ],
+    "adelheid": [
+     17.5,
+     12.5
+    ],
+    "pip": [
+     16.5,
+     12.5
+    ],
+    "nadia": [
+     15.5,
+     12.5
+    ],
+    "harriet": [
+     14.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "e_mast",
+   "zeilen": [
+    "Im Funkzelt pfeift es, knackt es, und dann sagt jemand sehr weit weg etwas sehr Höfliches.",
+    {
+     "wer": "yusuf",
+     "text": "London! Ich habe London! Und eine Oper aus Mailand, aber die mache ich leiser!"
+    }
+   ],
+   "wenn": [
+    "f_seil"
+   ],
+   "titel": "London, bitte warten",
+   "personen": {
+    "yusuf": "am_funkgeraet",
+    "harriet": [
+     8.5,
+     23.5
+    ],
+    "konrad": [
+     15.5,
+     24.5
+    ],
+    "adelheid": "an_der_langen_tafel",
+    "pip": [
+     17.5,
+     14.5
+    ],
+    "nadia": [
+     15.5,
+     14.5
+    ],
+    "idris": [
+     9.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "e_kuendigung",
+   "zeilen": [
+    "Harriet steht auf. Sie zieht Yusuf das Mikrofon weg und bemerkt dann, dass man damit nicht telegrafieren kann. Also diktiert sie.",
+    {
+     "wer": "harriet",
+     "text": "An Harcastle. „Seite eins können Sie behalten. Ich kündige.“ Unterschrift Pennington. Zwei N in der Mitte. Er hat es drei Jahre lang falsch geschrieben!"
+    },
+    {
+     "wer": "yusuf",
+     "text": "Das sind zehn Wörter. Neun wären billiger."
+    },
+    {
+     "wer": "harriet",
+     "text": "Dann nehmen Sie elf. „Sofort.“"
+    }
+   ],
+   "wenn": [
+    "verhoer:v_london"
+   ],
+   "titel": "Pennington mit zwei N"
+  },
+  {
+   "id": "e_reicht",
+   "zeilen": [
+    "Du kennst das Gesetz gut. Du gehst es im Kopf durch, von vorn und von hinten. Für Miss Wren steht nichts darin, und für Lord Harcastle auch nicht.",
+    "Dann schreib es wenigstens auf."
+   ],
+   "wenn": [
+    "ereignis:e_kuendigung",
+    "si_welcher"
+   ],
+   "titel": "Kein Paragraf"
+  },
+  {
+   "id": "e_lichter",
+   "zeilen": [
+    "Um elf sieht Pip zwei Lichter in der Wüste. Erst sagt er, es sind Sterne. Dann hupen die Sterne.",
+    "Es ist der zweite Lastwagen, der den ersten ausgegraben hat. Darin sitzen drei Polizisten aus Kairo und ein sehr müder Fahrer.",
+    {
+     "wer": "nadia",
+     "text": "Sie sind zu früh. Das ist noch nie vorgekommen. Dafür gibt es kein Formular."
+    },
+    "Der Offizier ist höflich. Morgen kommt wieder Wind, sagt er. Er will zurück sein, bevor die Piste verweht. In einer Viertelstunde fährt er ab.",
+    "Du siehst zum Generatorzelt. Konrad schüttelt den Kopf. „Noch ein Haar“, sagt er. „Vielleicht zwei.“"
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Zwei Lichter",
+   "zu": "an_der_langen_tafel",
+   "personen": {
+    "clara": [
+     16.5,
+     15.5
+    ],
+    "idris": [
+     15.5,
+     15.5
+    ],
+    "harriet": [
+     17.5,
+     15.5
+    ],
+    "nadia": [
+     14.5,
+     14.5
+    ],
+    "yusuf": [
+     18.5,
+     15.5
+    ],
+    "pip": [
+     17.5,
+     12.5
+    ],
+    "konrad": [
+     15.5,
+     24.5
+    ],
+    "adelheid": "an_der_langen_tafel"
+   }
+  },
+  {
+   "id": "e_abschied",
+   "zeilen": [
+    "Clara steht auf dem Lagerplatz, in Harriets Reisemantel. Er ist ihr zu groß. In einer Tasche stecken Pralinen, von denen sie nichts weiß.",
+    "Jeder sagt ihr etwas. Pip sagt, dass er das Kamel von ihr grüßen wird. Konrad kommt gelaufen, sagt: „Achtzehn Balken, Clara. Immer achtzehn“, und läuft wieder zurück zur Dose.",
+    {
+     "wer": "idris",
+     "text": "Die Partie ist nicht zu Ende. Ich schreibe Ihnen meinen nächsten Zug. Sie haben viel Zeit zum Überlegen."
+    },
+    "Dann steht sie vor dir. Es sind noch drei Minuten.",
+    {
+     "wer": "clara",
+     "text": "Haben Sie sie? Die andere Hälfte?"
+    },
+    {
+     "wer": "ich",
+     "text": "Noch nicht. Aber ich weiß jetzt die Frage."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lichter"
+   ],
+   "titel": "Fünfzehn Minuten",
+   "wahl": {
+    "frage": "Was gibst du ihr mit auf den Weg?",
+    "optionen": [
+     {
+      "id": "platte",
+      "text": "Die Schallplatte mit dem Mond",
+      "zeilen": [
+       {
+        "wer": "clara",
+        "text": "Sie hat einen Kratzer."
+       },
+       {
+        "wer": "ich",
+        "text": "Deshalb. Dann muss jemand hingehen und sie anstoßen."
+       },
+       "Sie nimmt die Platte unter den Arm, sehr vorsichtig, wie man ein Ei nimmt."
+      ],
+      "gibt": [
+       "g_si_clara_platte"
+      ]
+     },
+     {
+      "id": "heft",
+      "text": "Heft acht und einen neuen Stift",
+      "zeilen": [
+       {
+        "wer": "clara",
+        "text": "Es ist leer."
+       },
+       {
+        "wer": "ich",
+        "text": "Ja. Und es gehört nur Ihnen. Das steht auch vorn drauf."
+       },
+       "Sie schlägt es auf. Sie liest ihren eigenen Namen, zweimal. Dann klappt sie es sehr leise zu."
+      ],
+      "gibt": [
+       "g_si_clara_heft"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_abfahrt",
+   "zeilen": [
+    "Nadia steigt als Letzte ein. Sie hat ein Kissen unter dem Arm und einen Stempel in der Tasche. „Dienstlich“, sagt sie. „Ich begleite einen Vorgang.“",
+    "Clara setzt sich ans Fenster. Als der Wagen anfährt, klopft sie an die Scheibe. Du liest es von ihren Lippen ab. „Und weiter?“, sagt sie.",
+    "Dann sind es nur noch zwei rote Punkte. Dann einer. Dann keiner.",
+    "Um das Lager ist es so still wie am ersten Abend. Bis Konrad aus dem Generatorzelt kommt. Er rennt."
+   ],
+   "wenn": [
+    "ereignis:e_abschied"
+   ],
+   "titel": "Rücklichter",
+   "personen": {
+    "clara": null,
+    "nadia": null
+   }
+  },
+  {
+   "id": "e_tick",
+   "zeilen": [
+    {
+     "wer": "konrad",
+     "text": "Sie ist auf! Eben gerade! Ganz von allein! Es hat „plopp“ gemacht!"
+    },
+    "Er stellt die rote Dose auf das Samtkissen. Dorthin, wo am Donnerstag der Hammer lag.",
+    "Ihr seht alle in die Richtung, in der die Rücklichter verschwunden sind. Zwanzig Minuten. Man hätte nur noch zwanzig Minuten warten müssen.",
+    {
+     "wer": "adelheid",
+     "text": "Setzt euch. Alle. Er wollte es vorlesen, also wird es vorgelesen. Der Tee ist heiß."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_abfahrt"
+   ],
+   "titel": "Plopp",
+   "zu": "an_der_langen_tafel",
+   "personen": {
+    "konrad": [
+     17.5,
+     14.5
+    ],
+    "adelheid": [
+     17.5,
+     12.5
+    ],
+    "idris": [
+     15.5,
+     14.5
+    ],
+    "harriet": [
+     16.5,
+     12.5
+    ],
+    "yusuf": [
+     15.5,
+     12.5
+    ],
+    "pip": [
+     14.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "e_letzter_bogen",
+   "zeilen": [
+    "Du liest ihn im Stehen, ohne die Lippen zu bewegen. Bis „Name streichen“ kennst du ihn auswendig. Danach kommen noch drei Wörter und eine halbe Seite.",
+    "Du liest die drei Wörter. Dann setzt du dich hin, und zwar neben die Bank.",
+    "Niemand lacht. Sechs Leute sehen dich an, und ihr Tee wird kalt.",
+    {
+     "wer": "harriet",
+     "text": "Und weiter?"
+    },
+    "Sie fragt es ganz leise. Es ist die beste Frage, die sie je gestellt hat.",
+    {
+     "wer": "ich",
+     "text": "Das muss zuerst jemand anderes hören."
+    }
+   ],
+   "wenn": [
+    "f_abschrift"
+   ],
+   "gibt": [
+    "si_brief_ganz"
+   ],
+   "titel": "Der letzte Bogen"
+  }
+ ],
+ "bericht": {
+  "titel": "Dienstbuch, Samstag, zehn Uhr abends",
+  "saetze": [
+   "Der Täter steht fest. Aber vier Blätter wurden gekürzt, und zwar von {wer}. Bestellt hat es {auftrag}.",
+   "Gelogen war daran {gelogen}. Drei Leute haben {drei}, und eine hat zugeschlagen.",
+   "Zu Claras Zettel fehlt noch eine Antwort. Die Frage lautet: {frage}"
+  ],
+  "hilfen": [
+   "Wessen Schere hat eine Scharte, die niemand schleifen darf?",
+   "Harcastle hat in einem Punkt recht: Jedes Wort stammte vom Professor.",
+   "Der Verlag hat die Frage gestellt."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "wer",
+    "wort": 1
+   },
+   "auftrag": {
+    "liste": "auftrag",
+    "wort": 0
+   },
+   "gelogen": {
+    "liste": "gelogen",
+    "wort": 2
+   },
+   "drei": {
+    "liste": "drei",
+    "wort": 0
+   },
+   "frage": {
+    "liste": "frage",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "wer": [
+    {
+     "text": "Harriet, aus Versehen"
+    },
+    {
+     "text": "Miss Wren, mit Absicht"
+    },
+    {
+     "text": "dem Kamel, aus Hunger"
+    }
+   ],
+   "auftrag": [
+    {
+     "text": "Lord Harcastle"
+    },
+    {
+     "text": "der Verlag in Leipzig"
+    },
+    {
+     "text": "das Museum in Berlin"
+    }
+   ],
+   "gelogen": [
+    {
+     "text": "jedes Wort"
+    },
+    {
+     "text": "jedes zweite Wort"
+    },
+    {
+     "text": "kein einziges Wort"
+    }
+   ],
+   "drei": [
+    {
+     "text": "still gelitten"
+    },
+    {
+     "text": "laut gefragt"
+    },
+    {
+     "text": "herzlich gelacht"
+    }
+   ],
+   "frage": [
+    {
+     "text": "Wann?"
+    },
+    {
+     "text": "Welcher Name?"
+    },
+    {
+     "text": "Wie viele Seiten?"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_reicht"
+  ]
+ }
+}

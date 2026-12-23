@@ -37,7 +37,8 @@
   "siegel_04",
   "siegel_05",
   "siegel_06",
-  "siegel_07"
+  "siegel_07",
+  "siegel_08"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -936,7 +937,20 @@
   "si_alle_wussten": "siegel_07",
   "si_gestaendnis": "siegel_07",
   "blatt_siegel_halb": "siegel_07",
-  "si_beileid": "siegel_07"
+  "si_beileid": "siegel_07",
+  "si_zacken": "siegel_08",
+  "si_miss_wren": "siegel_08",
+  "si_schade": "siegel_08",
+  "si_rueckseiten": "siegel_08",
+  "si_formular": "siegel_08",
+  "si_ravensmoor": "siegel_08",
+  "si_bericht_ganz": "siegel_08",
+  "si_telegramm_ganz": "siegel_08",
+  "si_vertrag_ganz": "siegel_08",
+  "si_welcher": "siegel_08",
+  "si_auftrag": "siegel_08",
+  "si_dieb": "siegel_08",
+  "si_brief_ganz": "siegel_08"
  },
  "orte": [
   "detektei",
