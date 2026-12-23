@@ -49,6 +49,16 @@ abstract interface class SzenenErweiterung {
   bool get exakteFiguren;
 }
 
+/// Optional: ein Gruppenfoto. Alle schauen in die Kamera, der Detektiv steht
+/// mit im Bild, und der Ausschnitt passt sich der Gruppe an.
+abstract interface class SzenenFoto {
+  /// So viel der Szene soll ins Bild passen (Pixel bei Zoom 1).
+  Size get ausschnitt;
+
+  /// Reißen gerade alle die Arme hoch? Sonst stehen sie da und lachen.
+  bool get jubel;
+}
+
 /// Optionale, vom Spielablauf geführte Figur. Klassische Sessions implementieren
 /// dies nicht und behalten ihre Vorhersage, Tastatur und Joystick-Steuerung.
 abstract interface class GefuehrteSzene {
@@ -103,6 +113,26 @@ abstract interface class SzenenWahl {
 /// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
 /// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
 typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
+
+/// Haltung einer Figur in einer Vorführung.
+enum Koerperhaltung { steht, geduckt, liegt }
+
+/// Optional: Regie einer Vorführung (Rückblende im Finale). Die Kamera rückt
+/// nach [naehe] heran, Figuren ducken sich oder liegen, wer spricht, trägt
+/// eine Sprechblase, und Knall oder Schlag sind zu sehen. Nur Darstellung.
+abstract interface class SzenenRegie {
+  /// 0 Übersicht, 1 ganz nah.
+  double get naehe;
+
+  Koerperhaltung haltungVon(String npcId);
+
+  /// Figuren (Kennung im Renderer), die gerade etwas sagen.
+  Set<String> get sprechende;
+
+  /// Knall ([funken]) oder Schlag, der gerade zu sehen ist: Kachelkoordinaten
+  /// und Alter in Sekunden.
+  ({Offset ort, double alter, bool funken})? get wucht;
+}
 
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
 /// umsehen oder die Ebene wechseln.
