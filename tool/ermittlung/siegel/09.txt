@@ -666,7 +666,7 @@ Ein heller Strich, dünn wie ein Haar. Auf Claras Zeichnung sitzt er genau dort.
 = The chin
 Gerade wie eine Tischkante. Ohren altern und Haare auch. Dieses Kinn hat sich nur ein wenig müde gemacht.
 = Straight as the edge of a table. Ears age and so does hair. This chin has only grown a little tired.
-+fund name was=blatt x=70 y=78 gross=1.2 dreh=4 sicht=lampe
++fund name was=zettel x=70 y=78 gross=1.0 dreh=4 sicht=lampe
 # Die Namen unter dem Bild
 = The names under the picture
 Winzig, in Vales Schrift. Ganz links: „Tilly Wren, Zofe. Neunzehn. Hat alles gesehen.“
@@ -848,7 +848,7 @@ Hut, Kragen, ein müder Mund. An der Nase hat die Schere lauter winzige Fransen 
 = The strip on the back
 Dasselbe braune Papier wie beim Professor. Darauf stehen eine Jahreszahl und ein englisches Wort: „We“. Es sieht aus wie der Anfang von etwas.
 = The same brown paper as the Professor's. It has a year on it and a single word: “We”. It looks like the beginning of something.
-+fund zettel was=blatt x=74 y=64 gross=1.5 dreh=5 sicht=offen
++fund zettel was=zettel x=74 y=64 gross=1.2 dreh=5 sicht=offen
 # Ein kleiner Zettel
 = A small note
 „Sie haben gefragt. Das tut sonst niemand. T. W.“

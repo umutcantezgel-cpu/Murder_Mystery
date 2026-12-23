@@ -7563,7 +7563,7 @@ class LEn extends L {
 
   @override
   String ermittlung_sterne(int n) {
-    return '$n of three stars';
+    return '$n of 3 stars';
   }
 
   @override
@@ -8443,7 +8443,7 @@ class LEn extends L {
 
   @override
   String handgriff_schritte_hilfe(String raum) {
-    return 'He starts here: $raum. Listen, then tap the rooms he walks through.';
+    return 'The footsteps start here: $raum. Listen, then tap the rooms they pass through.';
   }
 
   @override

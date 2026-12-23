@@ -1,0 +1,672 @@
+// Zustellungen nach Sendeschluss: fünf halbe Blätter, die mit Fernsehen, Radio und Stimmen zu tun haben.
+
+@post wetter nach=sendeschluss
+# Der Mann mit dem Wetter
+= The man with the weather
+* Siebter Karton, mit Erde in der Falte
+= Seventh box, with soil in the fold
+Dickes Packpapier, grüner Filzstift. Hinten steht: „Aufgabe fünfundsechzig. Lag bei uns in der Poststelle im Fernsehen. Ich habe ihm den freundlicheren Teil gelassen. Glaube ich.“
+= Thick wrapping paper, green felt pen. On the back it says: “Challenge sixty-five. Was in our post room at the TV station. I left him the friendlier part. I think.”
+Herr Kubin hält das Blatt gegen das Licht. „Den hab ich immer gern gesehen“, sagt er. „Der hat sich für jeden Regen entschuldigt.“
+= Mr. Kubin holds the sheet up to the light. “I always liked watching him,” he says. “He apologised for every drop of rain.”
+- immer „leider“ zu sagen, wenn es regnet!
+= saying “unfortunately” every time it rains!
+- Ich habe eine Gärtnerei. Bei mir tanzen dann die Gurken. Paula Moos
+= I run a market garden. When it rains, my cucumbers dance. Paula Moos
++spur
+# Sendeprotokoll
+= Broadcast log
+* Regionalfernsehen, Studio zwei
+= Regional television, studio two
+- Bis Mai: Winfried Sonntag sagt das Wetter an. Seit achtzehn Jahren, immer mit Schirm.
+= Until May: Winfried Sonntag presents the weather. For eighteen years, always with an umbrella.
+- Seit Juni: eine Landkarte mit Musik. Niemand sagt etwas.
+= Since June: a map with music. Nobody says anything.
+- Grund: „Auf Wunsch einer Zuschauerin.“
+= Reason: “At the request of a viewer.”
++spur
+# Eine Strichliste
+= A tally
+* Hängt in einem Gewächshaus neben dem kleinen Fernseher
+= Hanging in a greenhouse next to the little television
+- Mai: elfmal „leider“. Dreimal „bedauerlicherweise“. Einmal hat er geseufzt.
+= May: eleven times “unfortunately”. Three times “I’m sorry to say”. One sigh.
+- Juni: gar nichts. Nur Musik. Habe die Tomaten zweimal gegossen, dann kam der Regen auch noch.
+= June: nothing at all. Just music. Watered the tomatoes twice, and then it rained on top of that.
+- Juli: Ich vermisse ihn. Das wollte ich nicht.
+= July: I miss him. That isn’t what I wanted.
++spur
+# Drei Briefe, ungeöffnet
+= Three letters, unopened
+* Aus Herrn Sonntags Fach
+= From Mr. Sonntag’s pigeonhole
+Er macht keine Post mehr auf. Milo hat sie gegen die Lampe gehalten. Das ist nicht schön, aber es hilft.
+= He doesn’t open his post any more. Milo held them up to the lamp. It isn’t nice, but it helps.
+- Drachenverein Luftikus: „Bitte warnen Sie nie wieder vor Wind. Freuen Sie sich mit uns!“
+= Airhead Kite Club: “Please never warn us about wind again. Be happy with us!”
+- Eislaufplatz am Weiher: „Frost ist kein Unglück. Frost ist unser Geschäft.“
+= The skating rink on the pond: “Frost is no disaster. Frost is our business.”
+- Eine Fotografin: „Wenn Sie Nebel sagen, stelle ich den Wecker auf fünf.“
+= A photographer: “When you say fog, I set my alarm for five.”
++spur
+# Von nebenan
+= From next door
+* Zettel einer Nachbarin
+= A neighbour’s note
+„Herr Sonntag steht jeden Abend um acht auf dem Balkon und sieht nach oben. Er macht den Mund auf. Dann macht er ihn wieder zu. Gestern hatte er den Schirm dabei.“
+= “Every evening at eight Mr. Sonntag stands on his balcony and looks up. He opens his mouth. Then he closes it again. Yesterday he had the umbrella with him.”
++schritt loesung=2
+# Warum sagt er nichts mehr?
+= Why has he stopped talking?
+- Weil ihm die Musik besser gefällt
+= Because he prefers the music
+- Weil ihn jemand gebeten hat aufzuhören
+= Because somebody asked him to stop
+- Weil sein Schirm kaputt ist
+= Because his umbrella is broken
+? Was steht im Protokoll unter „Grund“?
+= What does the log say under “Reason”?
+! Bei ihm kam nur an: Bitte hören Sie auf. Also hat er aufgehört. Er war immer ein sehr höflicher Mensch.
+= All that reached him was: please stop. So he stopped. He has always been a very polite man.
++raetsel wer_freut art=zuordnen
+# Wer freut sich worüber?
+= Who is happy about what?
+Schlechtes Wetter gibt es gar nicht. Es kommt nur manchmal bei den Falschen an.
+= There is no such thing as bad weather. It just gets delivered to the wrong people sometimes.
+++links
+Regen
+= Rain
+Wind
+= Wind
+Frost
+= Frost
+Nebel
+= Fog
+++rechts
+Paula Moos und ihre Gurken
+= Paula Moos and her cucumbers
+Der Verein mit den Drachen
+= The club with the kites
+Der Eislaufplatz am Weiher
+= The skating rink on the pond
+Eine Frau mit Kamera, um fünf Uhr früh
+= A woman with a camera, at five in the morning
+? Wessen Wecker klingelt um fünf?
+= Whose alarm goes off at five?
+! Fatma sieht aus dem Fenster in den Schneeregen. „Und wer freut sich über das da?“ Walter hebt die Hand. „Gummistiefel“, sagt er. „Ganz neue.“
+= Fatma looks out of the window at the sleet. “And who’s happy about that?” Walter raises his hand. “Wellingtons,” he says. “Brand-new ones.”
++raetsel wetterschublade art=handgriff
+# Die Schublade in Studio zwei
+= The drawer in studio two
+Hier liegen Sonne, Wolken und alles, was er zurückgelassen hat.
+= The sun, the clouds and everything else he left behind are in here.
+$ handgriff: "nahaufnahme"
+$ grund: "kork"
+$ rahmen: "schublade"
+++ding was=schachtel x=34 y=36 gross=1.6 dreh=-8 lose=ja ueber=wolke_sonntag
+Ein Karton mit Blitzen. Es sind noch alle da. Er hat Gewitter nie gern gezeigt.
+= A box of lightning bolts. They’re all still here. He never liked showing thunderstorms.
+++ding was=brille x=68 y=72 gross=1.0
+Seine Lesebrille. Für Nieselregen, der ist immer so klein gedruckt.
+= His reading glasses. For drizzle, which is always in such small print.
+++fund wolke_sonntag was=zettel x=36 y=38 gross=1.3 farbe=d8e2ea
+# Eine Regenwolke aus Pappe
+= A cardboard rain cloud
+Hinten hat er mit Bleistift geübt: „Morgen regnet es. Leider. Bedauerlicherweise. Tut mir leid.“ Alles ist durchgestrichen.
+= On the back he has been practising in pencil: “Rain tomorrow. Unfortunately. I’m sorry to say. I do apologise.” It’s all crossed out.
+++fund brief_moos was=halbblatt x=74 y=30 gross=1.2 dreh=6
+# Die obere Hälfte
+= The top half
+„Sehr geehrter Herr Sonntag, bitte hören Sie auf“. Er hat sie glatt gestrichen, sehr oft.
+= “Dear Mr. Sonntag, please stop”. He has smoothed it out, over and over again.
+++fund sonne_klein was=knopf x=20 y=76 gross=0.8 farbe=e8b830 sicht=lupe
+# Eine winzige gelbe Sonne
+= A tiny yellow sun
+Auf der Rückseite steht: „Für den Fall, dass mich jemand vermisst.“
+= On the back it says: “In case anybody misses me.”
+! Er hat eine Sonne für den Tag aufgehoben, an dem ihn jemand vermisst. Laut Strichliste war das der erste Juli.
+= He saved a sun for the day when somebody would miss him. According to the tally, that was the first of July.
++ganz
+- Sehr geehrter Herr Sonntag, bitte hören Sie auf
+= Dear Mr. Sonntag, please stop
+- immer „leider“ zu sagen, wenn es regnet!
+= saying “unfortunately” every time it rains!
+- Ich habe eine Gärtnerei. Bei mir tanzen dann die Gurken. Paula Moos
+= I run a market garden. When it rains, my cucumbers dance. Paula Moos
++antwort
+# Winfried Sonntag, Studio zwei
+= Winfried Sonntag, studio two
+Sehr geehrte Detektei, gestern um acht stand ich wieder vor der Karte. „Morgen regnet es“, habe ich gesagt. Dann habe ich tief Luft geholt. „Herzlichen Glückwunsch.“
+= Dear agency, at eight o’clock last night I stood in front of the map again. “It will rain tomorrow,” I said. Then I took a deep breath. “Congratulations.”
+Das Telefon klingelte bis Mitternacht. Drei Hochzeiten haben sich beschwert, eine ganze Gärtnerei hat gejubelt. Den Hochzeiten habe ich meinen Ersatzschirm geschickt.
+= The telephone rang until midnight. Three weddings complained and an entire market garden cheered. I have sent the weddings my spare umbrella.
+Frau Moos hat mir eine Gurke gebracht. Sie hat wirklich eine sehr fröhliche Form.
+= Ms. Moos brought me a cucumber. It really is a very cheerful shape.
+
+@post pfote nach=sendeschluss
+# Herr Pfote kommt nicht
+= Mr. Paw isn’t coming
+* Siebter Karton, bunte Pappe mit Sandkörnern
+= Seventh box, coloured card with grains of sand
+Eine Karte in Pfotenform, die Zehen sind abgeschnitten. Hinten steht: „Aufgabe dreiundsechzig. Lag im Fach der Löwenzahngruppe. Kinder glauben ja alles.“
+= A card in the shape of a paw, with its toes cut off. On the back it says: “Challenge sixty-three. Was in the Dandelion group’s pigeonhole. Children will believe anything.”
+Milo liest die Rückseite zweimal. „Wer schneidet denn einem Kindergarten die Zehen ab?“, fragt er.
+= Milo reads the back twice. “Who cuts the toes off a nursery school?” he asks.
+- allein. Er bringt seine kleine Schwester mit.
+= on his own. He’s bringing his little sister.
+- Sie ist sehr schüchtern. Malt ihr vielleicht jemand ein Bild? Eure Trude
+= She’s very shy. Would somebody paint a picture for her? Love, Trude
++spur
+# Aus dem Programm
+= From the listings
+* Lokalfernsehen, seit elf Jahren
+= Local television, for the past eleven years
+„Montags um vier: Eine Viertelstunde mit Herrn Pfote. Ein Hund aus einer grauen Socke erklärt die Welt. Es spielt Trude Lenk, mit der linken Hand.“
+= “Mondays at four: a quarter of an hour with Mr. Paw. A dog made from a grey sock explains the world. Performed by Trude Lenk, with her left hand.”
++spur
+# Gruppenbuch Löwenzahn
+= Dandelion group diary
+* Kindergarten am Bahndamm
+= The nursery school by the railway embankment
+- Dienstag: Die Karte ist da. Lea fragt: „Und nächsten Montag?“ Davon steht hier nichts.
+= Tuesday: The card has arrived. Lea asks: “What about the Monday after that?” It doesn’t say.
+- Yusuf sagt, dann ist er tot. Yusuf kennt sich aus. Er hatte einen Hamster.
+= Yusuf says in that case he’s dead. Yusuf knows about these things. He used to have a hamster.
+- Seitdem bleibt der Fernseher montags aus. „Aus Respekt“, sagt Yusuf.
+= Since then the television has stayed off on Mondays. “Out of respect,” says Yusuf.
++spur
+# Programm für die Feier
+= Order of service
+* Mit Wachsmalkreide, viel Schwarz, viel Glitzer
+= In wax crayon, lots of black, lots of glitter
+- Erst singen wir das Lied von der Welt.
+= First we sing the song about the world.
+- Dann gibt es einen Keks.
+= Then there’s a biscuit.
+- Dann singen wir noch mal, weil der Keks so gut war.
+= Then we sing again, because the biscuit was so good.
+- Zum Schluss sagt jeder etwas Nettes über ihn.
+= At the end everybody says something nice about him.
++spur
+# Ein Brief an den Sender
+= A letter to the station
+* Von Trude, vier Wochen später
+= From Trude, four weeks later
+„Es ist kein einziges Bild gekommen. Ich habe Fräulein Pfote wieder in die Kiste gelegt. Sie sagt, das macht ihr nichts. Sie ist eine Socke und lügt trotzdem schlecht.“
+= “Not a single picture arrived. I’ve put little Miss Paw back in her box. She says she doesn’t mind. She is a sock, and she’s still a bad liar.”
++schritt loesung=1
+# Warum kam bei Trude kein Bild an?
+= Why didn’t Trude get any pictures?
+- Die Kinder wussten nichts von der Schwester
+= The children knew nothing about the sister
+- Die Kinder mögen keine Socken
+= The children don’t like socks
+- Die Bilder gingen in der Post verloren
+= The pictures got lost in the post
+? Auf welcher Hälfte steht die Schwester?
+= Which half mentions the sister?
+! Die Kinder lasen: Er kommt am Montag nicht. Trude wartete auf Bilder. Und beide Seiten waren sehr tapfer.
+= The children read: he isn’t coming on Monday. Trude waited for pictures. And both sides were being very brave.
++raetsel sandkasten art=handgriff
+# Im Sandkasten, hinten links
+= In the sandpit, back left
+Der Hausmeister gräbt hier nicht. „Da liegt einer“, haben die Kinder gesagt. Sieh ganz behutsam nach.
+= The caretaker won’t dig here. “There’s somebody in there,” the children told him. Have a very gentle look.
+$ handgriff: "nahaufnahme"
+$ grund: "sand"
+$ belag: "sand"
+++ding was=muschel x=16 y=28 gross=1.0
+Eine Muschel. Sie markiert die Stelle für den Kopf.
+= A shell. It marks where the head goes.
+++ding was=muschel x=84 y=72 gross=1.0 dreh=120
+Noch eine. Für den Schwanz.
+= Another one. For the tail.
+++fund sockenhund was=socken x=50 y=48 gross=1.5 farbe=8a8a90 sicht=pinsel
+# Eine graue Socke mit Knopfaugen
+= A grey sock with button eyes
+Es ist nicht Herr Pfote. Es ist die beste graue Socke von Yusufs Vater. Er sucht sie noch.
+= It isn’t Mr. Paw. It’s the best grey sock belonging to Yusuf’s father. He’s still looking for it.
+++fund keksdose was=blechdose x=76 y=34 gross=1.0 sicht=pinsel
+# Eine kleine Blechdose
+= A small tin
+Drin liegt ein halber Keks. „Für unterwegs“ steht auf dem Deckel. Die andere Hälfte war dann wohl doch zu gut.
+= There’s half a biscuit inside. The lid says “For the journey”. The other half must have been too good after all.
+++fund bild_pfote was=zettel x=26 y=68 gross=1.5 farbe=cfe3f2 dreh=-10 sicht=pinsel
+# Ein gemaltes Bild
+= A painted picture
+Ein Hund auf einer Wolke. Er erklärt der Wolke die Welt. Die Wolke hört zu.
+= A dog on a cloud. He is explaining the world to the cloud. The cloud is listening.
+++ende
+Merle dreht sich um und sucht sehr lange nach einem Taschentuch. Milo legt alles wieder genau so hin, wie es war.
+= Merle turns away and spends a long time looking for a handkerchief. Milo puts everything back exactly the way it was.
+! Eine würdigere Feier hat nie eine Socke bekommen. Jetzt muss nur noch jemand den Fernseher einschalten.
+= No sock has ever had a more dignified send-off. Now somebody just has to turn the television on.
++schritt loesung=2
+# „Wenn Herr Pfote tot ist“, fragt Lea, „wen haben wir dann gestern im Fenster vom Sender gesehen?“
+= “If Mr. Paw is dead,” asks Lea, “then who did we see in the window of the TV station yesterday?”
+- Einen Geist
+= A ghost
+- Herrn Pfote. Nur die Karte war nicht ganz da.
+= Mr. Paw. It was only the card that wasn’t all there.
+- Eine andere Socke, die ihm ähnlich sieht
+= A different sock that looks like him
+? Es ist nie falsch, einem Kind die Wahrheit zu sagen.
+= It’s never wrong to tell a child the truth.
+! Lea überlegt. „Dann müssen wir ihm sagen, dass er lebt“, sagt sie. „Sonst weiß er es vielleicht nicht.“
+= Lea thinks about it. “Then we have to tell him he’s alive,” she says. “He might not know.”
++ganz
+- Liebe Löwenzahngruppe, Herr Pfote kommt am Montag nicht
+= Dear Dandelion group, on Monday Mr. Paw isn’t coming
+- allein. Er bringt seine kleine Schwester mit.
+= on his own. He’s bringing his little sister.
+- Sie ist sehr schüchtern. Malt ihr vielleicht jemand ein Bild? Eure Trude
+= She’s very shy. Would somebody paint a picture for her? Love, Trude
++antwort
+# Trude Lenk und zwei Socken
+= Trude Lenk and two socks
+Liebe Detektei, am Montag kamen dreiundzwanzig Bilder. Auf neunzehn davon steht „Willkommen zurück im Leben“. Herr Pfote war sehr gerührt. Er wusste gar nicht, dass er weg war.
+= Dear agency, on Monday twenty-three pictures arrived. Nineteen of them say “Welcome back to life”. Mr. Paw was very moved. He had no idea he’d been gone.
+Fräulein Pfote hat zum ersten Mal etwas gesagt. Sie hat „Hallo“ gesagt. Der ganze Kindergarten hat zurückgerufen, man hörte es bis in den Sender.
+= Little Miss Paw spoke for the first time. She said “hello”. The whole nursery school shouted back, you could hear it all the way to the studio.
+Die Socke im Sand haben wir besucht. Yusuf hat eine Rede gehalten. Sie sei eine gute Vertretung gewesen.
+= We paid a visit to the sock in the sand. Yusuf gave a speech. He said it had been a very good stand-in.
+
+@post gebaerden nach=sendeschluss
+# Keine Untertitel mehr
+= No more subtitles
+* Siebter Karton, zwischen zwei Seiten einer Fernsehzeitung
+= Seventh box, between two pages of a TV guide
+Ein Blatt vom Schreibblock, blaue Kugelschreiberschrift, die sich Mühe gibt. Hinten steht: „Aufgabe achtundfünfzig. Aus dem Briefschlitz gegenüber. Nur der erste Satz bleibt übrig.“
+= A sheet from a notepad, in blue ballpoint handwriting that is trying its best. On the back it says: “Challenge fifty-eight. From the letterbox across the hall. Only the first sentence stays.”
+Can liest leise mit und bewegt dabei die Finger, ohne es zu merken.
+= Can reads along silently, moving his fingers without noticing.
+- ich lerne jetzt nämlich Gebärden. Mittwochs, bei Frau Duarte.
+= because I’m learning to sign. On Wednesdays, with Ms. Duarte.
+- „Haus“ und „danke“ kann ich schon. Mehr nicht. Bis Dienstag! Bastian
+= I can already do “house” and “thank you”. That’s all. See you on Tuesday! Bastian
++spur
+# Bastians Schreibblock
+= Bastian’s notepad
+* Alte Krimis, ohne Untertitel. Er schreibt sie für Ilka mit.
+= Old crime series, without subtitles. He writes them down for Ilka.
+- „Eine Tür quietscht. Sehr lange. Die ölt auch keiner.“
+= “A door creaks. For ages. Nobody ever oils it.”
+- „Geigen. Man soll Angst haben. Ich habe welche.“
+= “Violins. You’re supposed to be scared. I am.”
+- „Er sagt: Ich liebe Sie. Sie sagt: Haben Sie den Hund gefüttert?“
+= “He says: I love you. She says: have you fed the dog?”
++spur
+# Ilkas Kalender
+= Ilka’s calendar
+* In der Küche gegenüber
+= In the kitchen across the hall
+- Dienstags, seit sechs Jahren: „Krimi bei Bastian. Er schreibt, ich lache.“
+= Tuesdays, for the past six years: “Crime night at Bastian’s. He writes, I laugh.”
+- Der erste Dienstag im April: „Gebügelt.“
+= The first Tuesday in April: “Did the ironing.”
+- Der zweite: „Wieder gebügelt. Es ist nichts mehr da.“ Danach steht dienstags nichts mehr.
+= The second: “Ironed again. There’s nothing left.” After that, Tuesdays are blank.
++spur
+# Aus der Abendschule
+= From the evening school
+* Gebärden für Anfänger, Notizen von Frau Duarte
+= Signing for beginners, Ms. Duarte’s notes
+- Herr Keller übt so eifrig, dass er eine Vase umgestoßen hat.
+= Mr. Keller practises so eagerly that he has knocked over a vase.
+- Er kommt immer zu früh und geht immer zuletzt.
+= He is always the first to arrive and the last to leave.
+- Auf die Frage, für wen er das lernt, wurde er rot und zeigte „Haus“. Er kann noch nicht viel.
+= Asked who he was learning it for, he went red and signed “house”. He can’t say much yet.
++spur
+# Ein Zettel im Treppenhaus
+= A note on the stairs
+* Mit Tesafilm an Ilkas Tür
+= Taped to Ilka’s door
+„Ilka, hast du meinen Brief bekommen? Ich habe geklingelt, dein Licht hat geblinkt, das habe ich unter der Tür gesehen. B.“
+= “Ilka, did you get my letter? I rang the bell, and your light flashed, I saw it under the door. B.”
+Darunter in anderer Schrift: „Ja. Danke. Ich habe verstanden.“
+= Below it in different handwriting: “Yes. Thank you. I understood.”
++schritt loesung=3
+# Was hat Ilka verstanden?
+= What did Ilka understand?
+- Dass Bastian verreist ist
+= That Bastian has gone away
+- Dass Bastian keine Krimis mehr mag
+= That Bastian doesn’t like crime series any more
+- Dass Bastian die Dienstage zu viel sind
+= That Tuesdays have become too much for Bastian
+? Sie hat nur den ersten Satz bekommen.
+= She only received the first sentence.
+! „Ich schreibe dir ab heute keine Untertitel mehr.“ Sie hat sich höflich bedankt und das Bügeleisen geholt.
+= “From today I won’t be writing you any more subtitles.” She said a polite thank you and got out the iron.
++raetsel vier_zeichen art=zuordnen
+# Vier Karten von Frau Duarte
+= Four cards from Ms. Duarte
+Man muss es gar nicht gelernt haben. Mach es einmal nach, dann weißt du es.
+= You don’t need any lessons for this. Copy it once and you’ll know.
+++links
+Beide Hände bilden ein spitzes Dach.
+= Both hands make a pointed roof.
+Die Wange legt sich auf die flache Hand.
+= A cheek rests on a flat hand.
+Zwei Handflächen klappen auseinander.
+= Two palms fold open.
+Die flache Hand geht vom Kinn nach vorn.
+= A flat hand moves forward from the chin.
+++rechts
+Haus
+= House
+Schlafen
+= Sleep
+Buch
+= Book
+Danke
+= Thank you
+? Was klappt auf, wenn man es liest?
+= What do you open when you want to read?
+? Das letzte ist höflich.
+= The last one is polite.
+! Die ganze Detektei sitzt am Küchentisch und zeigt sich Häuser. Marlies kann „danke“ besonders schön.
+= The whole agency is sitting round the kitchen table showing each other houses. Marlies does a particularly lovely “thank you”.
++raetsel zweiter_brief art=handgriff
+# Aus Bastians Papierkorb
+= From Bastian’s waste paper basket
+Er hat noch einmal geschrieben. Und es dann zerrissen.
+= He wrote again. And then tore it up.
+$ handgriff: "brief"
+$ teile: 8
+$ rand: "gerissen"
+$ format: "quer"
+++text
+Liebe Ilka, am Dienstag habe ich zwei Tassen hingestellt.
+= Dear Ilka, on Tuesday I put out two cups.
+Eine war dann übrig.
+= One was left over.
+Ich habe einen ganzen Satz gelernt.
+= I have learned a whole sentence.
+Ich habe ihn jeden Abend vor dem Spiegel geübt.
+= I practised it every evening in front of the mirror.
+Der Spiegel hat ihn jetzt verstanden.
+= The mirror understands it now.
+++gruss
+Dein Bastian
+= Yours, Bastian
+++stelle spiegel_satz
+# Ein ganzer Satz
+= A whole sentence
+Er will ihn ihr nicht aufschreiben. Er will ihn ihr sagen.
+= He doesn’t want to write it down for her. He wants to say it to her.
+- Ich habe einen ganzen Satz gelernt.
+= I have learned a whole sentence.
+++frage
+Was hat er vorbereitet? Tippe die Stelle an.
+= What has he been preparing? Tap the spot.
+! Sechs Jahre lang hat er für sie zugehört. Jetzt möchte er endlich mit ihr reden.
+= For six years he did the listening for her. Now at last he’d like to talk to her.
++ganz
+- Liebe Ilka, ich schreibe dir ab heute keine Untertitel mehr,
+= Dear Ilka, from today I won’t be writing you any more subtitles,
+- ich lerne jetzt nämlich Gebärden. Mittwochs, bei Frau Duarte.
+= because I’m learning to sign. On Wednesdays, with Ms. Duarte.
+- „Haus“ und „danke“ kann ich schon. Mehr nicht. Bis Dienstag! Bastian
+= I can already do “house” and “thank you”. That’s all. See you on Tuesday! Bastian
++antwort
+# Ilka, gegenüber
+= Ilka, across the hall
+Liebe Detektei, ich habe geklingelt. Er hat aufgemacht, die Tasse abgestellt und mit beiden Händen seinen Satz gesagt: „Schön, dass du Haus bist.“
+= Dear agency, I rang his bell. He opened the door, put down his cup and said his sentence with both hands: “How lovely that you are house.”
+Ich musste mich auf die Treppe setzen, so habe ich gelacht. Dann habe ich ihm gezeigt, wie „hier“ geht. Er übt es noch. Ich komme dafür jetzt auch donnerstags.
+= I laughed so much that I had to sit down on the stairs. Then I showed him how to do “here”. He’s still practising. I come round on Thursdays as well now, to help.
+Den Block hat er doch behalten. Geigen kann man nämlich nicht zeigen, sagt er. Ich habe ihm gezeigt, dass man das sehr wohl kann.
+= He kept the notepad after all. You can’t sign violins, he says. I showed him that you most certainly can.
+
+@post funken nach=sendeschluss
+# Ende der Durchsage
+= End of transmission
+* Siebter Karton, steckte in einem Lautsprecher
+= Seventh box, was stuck in a loudspeaker
+Kariert, mit Druckbuchstaben, alles sehr gerade. Hinten steht: „Aufgabe siebenundvierzig. Das Postschiff hatte Verspätung, da hatte ich Zeit. Funker nehmen es genau. Mal sehen, wie genau.“
+= Squared paper, block capitals, all very straight. On the back it says: “Challenge forty-seven. The mail boat was late, so I had time. Radio operators are very precise. Let’s see how precise.”
+Herr Kubin hat sein altes Funkgerät aus dem Keller geholt. Er sagt, es sei für die Ermittlung. Er hat Kopfhörer für alle dabei.
+= Mr. Kubin has fetched his old radio set from the cellar. He says it’s for the investigation. He has brought headphones for everybody.
+- weil ich am Samstag um drei vor deiner Tür stehe.
+= because on Saturday at three I’ll be standing at your door.
+- Setz Wasser auf und nimm die Kopfhörer ab. Dreiundsiebzig, Josef
+= Put the kettle on and take off your headphones. Seventy-three, Josef
++spur
+# Aus dem Handbuch für Funker
+= From the radio operator’s handbook
+* Seite zwölf, mit Kaffeefleck
+= Page twelve, with a coffee stain
+- Wer sprechen will, sagt zuerst, wer er ist. Dann wartet er.
+= If you want to speak, first say who you are. Then wait.
+- „Dreiundsiebzig“ heißt: viele Grüße.
+= “Seventy-three” means: best regards.
+- Man unterbricht nicht. Man lässt niemanden ohne Antwort.
+= Do not interrupt. Do not leave anybody without an answer.
++spur
+# Arvids Logbuch
+= Arvid’s logbook
+* Leuchtturm auf der Vogelinsel
+= Lighthouse on Bird Island
+- Seit zweiundzwanzig Jahren jeden Abend um acht: Josef, Berghütte. Empfang gut. Witze mäßig.
+= Every evening at eight for twenty-two years: Josef, mountain hut. Reception good. Jokes fair.
+- Donnerstag: Brief von Josef. Er funkt nicht mehr mit mir. Gerät ausgeschaltet.
+= Thursday: letter from Josef. He won’t be talking to me by radio any more. Switched off the set.
+- Samstag: Mit dem Boot hinaus. Wollte die Stille nicht im Haus haben.
+= Saturday: took the boat out. Didn’t want the silence in the house.
++spur
+# Fahrkarte und Quittung
+= A ticket and a receipt
+* Aus einer Jackentasche, Berghütte
+= From a jacket pocket, mountain hut
+- Fähre zur Vogelinsel, Samstag, hin und zurück
+= Ferry to Bird Island, Saturday, return
+- Ein Käsebrot, zwei Stück Kuchen. Beide Stücke wieder mitgenommen.
+= One cheese sandwich, two slices of cake. Both slices taken home again.
+- Auf der Rückseite: „Niemand da. Wasser war nicht aufgesetzt.“
+= On the back: “Nobody there. The kettle wasn’t on.”
++spur
+# Ein Blatt aus der Wetterstation
+= A sheet from the weather station
+* Dort hört nachts jemand alle Wellen ab
+= Somebody there listens to every frequency at night
+„Seit Januar tippt um acht jemand auf derselben Welle immer dasselbe Wort. Keiner antwortet. Es ist nicht verboten. Es ist nur schlecht auszuhalten.“
+= “Since January somebody has been tapping out the same word on the same frequency at eight o’clock. Nobody answers. It isn’t against the rules. It’s just hard to bear.”
++raetsel acht_uhr art=handgriff
+# Punkt acht
+= Eight o’clock sharp
+Herr Kubin hat die Röhren vorgewärmt. Dreh langsam und schreib mit.
+= Mr. Kubin has warmed up the valves. Turn slowly and write it all down.
+$ handgriff: "funk"
+++sender kapitaen bei=18 wandert=1.5
+# Postschiff
+= Mail boat
+Vogelinsel, hier Postschiff. Wir legen morgen um neun an. Der Leuchtturmwärter winkt nicht mehr. Ist er krank?
+= Bird Island, this is the mail boat. We’ll dock at nine tomorrow. The lighthouse keeper has stopped waving. Is he ill?
+++sender bei=48 morse=ARVID
+# Unbekannte Station
+= Unknown station
+Ein Name, immer wieder, mit sehr geduldiger Hand. Dazwischen lange Pausen, in denen jemand horcht.
+= A name, again and again, tapped by a very patient hand. In between, long pauses while somebody listens.
+++sender wetterfrau bei=80 wandert=2
+# Wetterstation
+= Weather station
+Hier Wetterstation. Wer auch immer da um acht tippt: Ich höre Sie. Ich bin nur leider nicht die Richtige.
+= Weather station here. Whoever is tapping away at eight: I can hear you. I’m just not the right person, I’m afraid.
+? Die Zeichen liegen etwa in der Mitte der Skala.
+= The signals are somewhere around the middle of the dial.
+++frage
+Wer tippt da jeden Abend?
+= Who is tapping every evening?
+++antwort
+Der Kapitän vom Postschiff
+= The captain of the mail boat
+! Der hat eine Stimme und benutzt sie auch.
+= He has a voice, and he uses it.
+++antwort richtig=ja
+Josef in der Berghütte
+= Josef in the mountain hut
+++antwort
+Arvid im Leuchtturm
+= Arvid in the lighthouse
+! Sein Gerät ist seit Januar aus. Und niemand ruft sich selbst.
+= His set has been off since January. And nobody calls himself.
+! Herr Kubin nimmt die Kopfhörer ab und putzt sie sehr gründlich. „Man lässt niemanden ohne Antwort“, sagt er. „Seite zwölf.“
+= Mr. Kubin takes off his headphones and polishes them very thoroughly. “Do not leave anybody without an answer,” he says. “Page twelve.”
++schritt loesung=2
+# Was glaubt Josef?
+= What does Josef believe?
+- Dass Arvid keinen Kuchen mag
+= That Arvid doesn’t like cake
+- Dass Arvid ihn nicht sehen wollte
+= That Arvid didn’t want to see him
+- Dass Arvid weggezogen ist
+= That Arvid has moved away
+? Er stand um drei vor der Tür. Und Arvid?
+= He was at the door at three. And where was Arvid?
+! Der eine fuhr über das Meer zu ihm. Der andere fuhr auf das Meer hinaus, um nicht an ihn zu denken. Sie müssen aneinander vorbeigefahren sein.
+= One of them crossed the sea to visit him. The other went out to sea so as not to think about him. They must have passed each other.
++ganz
+- Lieber Arvid, ich funke jetzt nicht mehr mit dir,
+= Dear Arvid, I won’t be talking to you by radio any more,
+- weil ich am Samstag um drei vor deiner Tür stehe.
+= because on Saturday at three I’ll be standing at your door.
+- Setz Wasser auf und nimm die Kopfhörer ab. Dreiundsiebzig, Josef
+= Put the kettle on and take off your headphones. Seventy-three, Josef
++antwort
+# Arvid, Leuchtturm Vogelinsel
+= Arvid, Bird Island lighthouse
+Hier Arvid. Ich habe das Gerät um acht eingeschaltet. Es hat getippt. Ich habe zurückgetippt: „Hier.“ Dann war lange nichts. Dann kam: „Wo warst du, du Kamel?“
+= Arvid here. I switched on the set at eight. It was tapping. I tapped back: “Here.” Then there was nothing for a long time. Then came: “Where were you, you great camel?”
+Am Samstag kommt er noch einmal. Das Wasser steht seit gestern auf dem Herd, nur zur Sicherheit. Ich habe mich rasiert. Er weiß ja nicht, wie ich aussehe.
+= He’s coming again on Saturday. The kettle has been on the stove since yesterday, just to be on the safe side. I’ve shaved. He doesn’t know what I look like, after all.
+Dreiundsiebzig an alle. Und an den Herrn in Ihrem Keller, der gestern so laut mitgesungen hat: Ihr Mikrofon war an.
+= Seventy-three to you all. And to the gentleman in your cellar who was singing along so loudly last night: your microphone was on.
+
+@post band nach=sendeschluss
+# Das alte Band
+= The old tape
+* Siebter Karton, klebte an einer leeren Spule
+= Seventh box, was stuck to an empty reel
+Ein Blatt mit Entchen am Rand, wie man es zur Geburt geschenkt bekommt. Hinten steht: „Aufgabe neunundsechzig. Aus dem Briefkasten meines Nachbarn. Er macht sowieso immer, was sie sagt.“
+= A sheet with ducklings round the edge, the kind you’re given when a baby is born. On the back it says: “Challenge sixty-nine. From my neighbour’s letterbox. He always does what she says anyway.”
+Marlies legt die Hand auf das Blatt und sagt eine Weile nichts.
+= Marlies puts her hand on the sheet and doesn’t say anything for a while.
+- mit einem trockenen Tuch ab, aber lösch es bloß nicht!
+= with a dry cloth, but whatever you do, don’t erase it!
+- Auf der Rückseite singt Mama. Ich brauche das Lied für die Kleine. Judith
+= Mum is singing on the other side. I need the song for the little one. Judith
++spur
+# Die Hülle vom Band
+= The box the tape came in
+* Schrank im Wohnzimmer, oberstes Fach
+= Living room cupboard, top shelf
+- Seite eins: „Onkel Rolfs Geburtstag. Reden. Sehr viele Reden.“
+= Side one: “Uncle Rolf’s birthday. Speeches. A great many speeches.”
+- Seite zwei: Da steht nichts. Nur ein kleiner Haken mit Bleistift.
+= Side two: nothing. Just a little tick in pencil.
++spur
+# Hannes’ Küchenkalender
+= Hannes’s kitchen calendar
+* Jeden Abend ein Eintrag
+= One entry every evening
+- Montag: Band eingelegt. Finger auf dem roten Knopf. Nicht gedrückt.
+= Monday: put the tape in. Finger on the red button. Didn’t press it.
+- Dienstag: Band eingelegt. Nicht gedrückt. Tee gekocht.
+= Tuesday: put the tape in. Didn’t press it. Made tea.
+- Mittwoch: Judith wird ihre Gründe haben. Morgen aber wirklich.
+= Wednesday: Judith must have her reasons. Tomorrow, though, for sure.
+- So geht es seit dem Sommer.
+= It has been like this since the summer.
++spur
+# Eine Nachricht an die Hebamme
+= A message to the midwife
+* Von Judith, nachts um drei
+= From Judith, at three in the morning
+„Die Kleine schläft nur, wenn ich summe. Ich kenne aber nur den Anfang. Mama kannte es ganz. Papa hat auf meinen Brief nicht geantwortet. Vielleicht tut es ihm zu weh.“
+= “The little one only sleeps when I hum. But I only know the beginning. Mum knew all of it. Dad hasn’t answered my letter. Perhaps it hurts him too much.”
++spur
+# Zettel an der Kellertür
+= A note on the cellar door
+* Von der Nachbarin im Erdgeschoss
+= From the neighbour on the ground floor
+„Lieber Hannes, du summst wieder im Treppenhaus. Immer sechs Töne, dann hörst du auf. Es macht mich ganz verrückt. Wie geht es denn weiter?“
+= “Dear Hannes, you’re humming on the stairs again. Always six notes, then you stop. It’s driving me mad. How does the rest of it go?”
++schritt loesung=1
+# Warum drückt er nicht auf den roten Knopf?
+= Why doesn’t he press the red button?
+- Weil er nicht löschen will, was sie angeblich loswerden möchte
+= Because he can’t erase what he thinks she wants to be rid of
+- Weil der Knopf klemmt
+= Because the button is stuck
+- Weil er Onkel Rolfs Reden so mag
+= Because he likes Uncle Rolf’s speeches so much
+? Jeden Abend legt er es ein. Und nimmt es wieder heraus.
+= Every evening he puts it in. And takes it out again.
+! Bei ihm stand nur: Lieber Papa, wisch bitte das alte Band. Und das Blatt hatte einen sehr geraden Rand. Zum Glück ist er nur beim Teekochen schnell.
+= All it said was: Dear Dad, please wipe the old tape. And the sheet had a very straight edge. Luckily tea is the only thing he does quickly.
++raetsel spieluhr_judith art=handgriff
+# Die Spieluhr aus dem Kinderzimmer
+= The music box from the nursery
+Sie kann das ganze Lied. Hör zu und spiel es nach. Eine Taste bleibt stumm.
+= It knows the whole song. Listen and play it back. One of the keys is silent.
+$ handgriff: "klavier"
+$ instrument: "spieluhr"
+$ melodie: ["A4","A4","C5:2","A4","A4","C5:2","A4","C5","F5:2","E5","D5","D5","C5:2"]
+$ teile: [3, 6, 13]
+$ tempo: 84
+$ schwer: "leicht"
+$ stumm: ["G5"]
+++versteck foto_mama was=foto
+# Ein Foto, so klein wie eine Briefmarke
+= A photo as small as a postage stamp
+Hannes, seine Frau und zwischen ihnen Judith, noch ganz klein. Alle drei haben den Mund offen. Nur eine singt.
+= Hannes, his wife and, between them, a very small Judith. All three have their mouths open. Only one of them is singing.
+++ende
+Guten Abend, gut Nacht. Nach sechs Tönen hört Hannes immer auf. Jetzt weißt du, was danach kommt.
+= “Guten Abend, gut’ Nacht”: the old German lullaby. After six notes Hannes always stops. Now you know what comes next.
+! Es ist das bekannteste Schlaflied der Welt. Aber für diese beiden gibt es nur eine einzige Aufnahme.
+= It is the best-known lullaby in the world. But for these two there is only one recording.
++raetsel huelle_innen art=handgriff
+# Im Deckel der Hülle
+= Inside the lid
+Der Haken mit Bleistift muss etwas bedeuten. Sieh genau hin.
+= The little pencil tick must mean something. Look closely.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ rahmen: "schublade"
+++ding was=tonband x=34 y=46 gross=2.0
+Das Band. Hannes hat es jeden Abend abgestaubt. Es ist das sauberste Band der Stadt.
+= The tape. Hannes has dusted it every evening. It is the cleanest tape in town.
+++ding was=tuch x=82 y=76 gross=0.8 farbe=8fa3b5
+Ein weiches Tuch. Trocken. Er hat es schon ganz von allein richtig gemacht.
+= A soft cloth. Dry. He got it right all by himself.
+++fund deckel_schrift was=zettel x=72 y=30 gross=1.0 dreh=-5 sicht=lupe
+# Eine Zeile in winziger Schrift
+= A line in tiny handwriting
+„Für später. Falls ich mal heiser bin. M.“
+= “For later. In case I’m hoarse one day. M.”
+++fund schleife_rosa was=hutschleife x=18 y=78 gross=0.7 farbe=e6b7c0 sicht=lupe
+# Eine rosa Schleife
+= A pink ribbon
+Sie ist von Judiths erster Mütze. Damit hat jemand die Stelle markiert, an der das Lied beginnt.
+= It’s from Judith’s first bonnet. Somebody used it to mark the place where the song begins.
+! Sie hat es nicht nur aufgenommen. Sie hat auch dafür gesorgt, dass man es findet.
+= She didn’t just record it. She made sure that somebody would find it.
++ganz
+- Lieber Papa, wisch bitte das alte Band
+= Dear Dad, please wipe the old tape
+- mit einem trockenen Tuch ab, aber lösch es bloß nicht!
+= with a dry cloth, but whatever you do, don’t erase it!
+- Auf der Rückseite singt Mama. Ich brauche das Lied für die Kleine. Judith
+= Mum is singing on the other side. I need the song for the little one. Judith
++antwort
+# Hannes, jetzt Opa
+= Hannes, now a grandad
+Liebe Detektei, ich habe den anderen Knopf gedrückt. Erst hat es gerauscht. Dann hat sie gehustet. Dann hat sie gesagt: „Hannes, läuft das?“ Es lief.
+= Dear agency, I pressed the other button. First there was a hiss. Then she coughed. Then she said: “Hannes, is this running?” It was.
+Judith kam noch am selben Abend mit der Kleinen. Die schläft nach der zweiten Zeile ein. Wir nicht. Wir hören bis zum Schluss.
+= Judith came round that same evening with the little one, who falls asleep after the second line. We don’t. We listen to the very end.
+Ganz am Ende sagt sie nämlich: „So. Und jetzt du.“ Das habe ich nicht gewusst. Ich singe nicht schön. Aber die Kleine hat sich noch nie beschwert.
+= Because at the very end she says: “There. And now it’s your turn.” I never knew that. I haven’t got much of a voice. But the little one has never complained.

@@ -90,7 +90,7 @@ NEUE = [
            {'haut': '#ead0bd', 'haar': '#d9d6d0', 'kopf': 'cloche', 'statur': 'small', 'schnitt': 'dress'}, '#5B6470', 'Schiefergrau',
            'Sehr feine Schuhe, sehr gerade Haltung. Beantwortet jede Frage, wenn man sie nur stellt.'),
     person('oschmann', 'Frau Oschmann', 'Irmgard Oschmann', 53, 'w', 'Hat an der Pforte Dienst', 'hinter_dem_pult_haft',
-           {'haut': '#eac2a6', 'haar': '#8a5a3c', 'kopf': 'bun', 'statur': 'broad', 'schnitt': 'suit'}, '#3E5C4A', 'Dienstgrün',
+           {'haut': '#eac2a6', 'haar': '#77736e', 'kopf': 'cap', 'statur': 'broad', 'schnitt': 'suit'}, '#3E5C4A', 'Dienstgrün',
            'Kennt die Hausordnung auswendig und jede Folge von „Nebel über Dover“ noch besser.'),
     person('karl', 'Karl', 'Karl Kessel', 40, 'm', 'Brunos Bruder. Hat jetzt eine Rolle', 'am_stuhl_tau',
            {'haut': '#e0b999', 'haar': '#6b5a48', 'kopf': 'none', 'statur': 'broad', 'schnitt': 'suit'}, '#2F4A6B', 'Postblau',

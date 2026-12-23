@@ -460,7 +460,7 @@ Leer. Sogar die Mottenkugel ist weg. Mr Crane hat seine Taschen heute Abend ausg
 Wer gesund wird, bezahlt Doktor Marsh mit einem Knopf. Vier davon stammen aus diesem Haus. Findest du sie?
 = Anyone who gets well pays Doctor Marsh with a button. Four of them come from this house. Can you find them?
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 $ grundfarbe: "3a2a1e"
 $ rahmen: "ohne"
 +fund weiss was=knopf x=26 y=34 gross=0.8 farbe=f4efe4 sicht=offen

@@ -554,17 +554,17 @@ Was ist auf jedem Bogen gleich? Nimm die Lupe.
 $ handgriff: "nahaufnahme"
 $ grund: "leinen"
 $ grundfarbe: "2a2233"
-+fund nord was=blatt x=30 y=34 gross=1.7 dreh=-4 sicht=lupe
++fund nord was=brief x=26 y=40 gross=0.9 dreh=-4 sicht=lupe
 # Nordische Brückenwerke
 = Nordic Bridgeworks
 Ein goldener Kran. Ganz klein darunter: Telefon Göteborg, achtundsiebzig.
 = A golden crane. In tiny print underneath: Telephone Gothenburg, seventy-eight.
-+fund sued was=blatt x=66 y=30 gross=1.7 dreh=5 sicht=lupe
++fund sued was=brief x=72 y=38 gross=0.9 dreh=5 sicht=lupe
 # Süddeutsche Trägergesellschaft
 = South German Girder Company
 Zwei Löwen halten einen Balken. Telefon Göteborg, achtundsiebzig.
 = Two lions holding up a beam. Telephone Gothenburg, seventy-eight.
-+fund donau was=blatt x=48 y=66 gross=1.7 dreh=-2 sicht=lupe
++fund donau was=brief x=49 y=58 gross=0.9 dreh=-2 sicht=lupe
 # Vereinigte Donaustahl
 = United Danube Steel
 Ein Adler mit Zahnrad. Telefon Göteborg, achtundsiebzig. Daneben ist ein kleiner Wasserfleck. Es war also wirklich im Bad.

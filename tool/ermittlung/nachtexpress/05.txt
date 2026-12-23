@@ -254,7 +254,7 @@ Du drehst es um. Nichts läuft heraus. Die Tinte ist festgefroren, und obenauf l
 = The pen
 Blank wie am ersten Tag. Sie hat seit Wien kein Papier berührt.
 = As bright as new. It hasn't touched paper since Vienna.
-+fund papier was=blatt x=52 y=74 gross=1.3 dreh=4 sicht=lupe
++fund papier was=papiere x=50 y=68 gross=0.9 dreh=4 sicht=lupe
 # Das Briefpapier
 = The writing paper
 Oben steht auf jedem Bogen nur ein Wort: „Mein“. Weiter ist sie nie gekommen. Der ganze Stapel ist so, vor vielen Wochen geschrieben.

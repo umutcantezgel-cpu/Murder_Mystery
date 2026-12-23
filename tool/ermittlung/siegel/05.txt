@@ -193,7 +193,7 @@ Du hast in sechs Tagen sehr viel Sand kennengelernt. Dieser hier ist nicht von d
 Woher kommt der Staub an den Figuren? Nimm Lampe und Lupe.
 = Where does the dust on the pieces come from? Use the lamp and the magnifying glass.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 +fund rot was=staubrand x=30 y=36 gross=1.3 farbe=a8452f sicht=lupe
 # Roter Staub im Filz
 = Red dust in the felt
@@ -209,6 +209,9 @@ Der gelbe liegt nur obenauf. Er ist von gestern Nacht. Das Brett stand im Sturm 
 = Red at the foot of the white queen
 Eine Spur trockener roter Masse, rundherum, ganz gleichmäßig. Als hätte jemand die Dame irgendwo hineingedrückt.
 = A trace of dry red paste, all the way round, quite even. As if somebody had pressed the queen into something.
++ding was=schachfigur x=40 y=46 gross=1.5 farbe=f2e8d2
++ding was=schachfigur x=78 y=72 gross=1.5 farbe=4a342a
++ding was=schachfigur x=60 y=30 gross=1.5 farbe=f2e8d2 dreh=-70
 +ding was=samen x=84 y=30 gross=1.2 farbe=4a2f1c
 Eine Kaffeebohne. Sie ersetzt den dritten schwarzen Bauern.
 = A coffee bean. It is standing in for the third black pawn.
@@ -238,7 +241,7 @@ Unter dem Samstag liegt ein Heft. In der Dose „Donnerstag“ steckt ein gefalt
 Was hebt ein Mann unter seinem Tee auf? Räum die Dosen beiseite.
 = What does a man keep underneath his tea? Move the tins out of the way.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 $ rahmen: "schublade"
 +fund heft was=buch x=30 y=58 gross=1.8 farbe=2f4a5a sicht=offen
 # Ein Heft mit blauem Rücken

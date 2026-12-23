@@ -42,6 +42,9 @@ class Mitspieler {
   /// `raetsel:<id>`, `bericht`, `liest` oder `null`.
   String? tut;
 
+  /// Beweis, den die Person im Verhör [tut] gerade hochhält, und der Satz, über dem er schwebt.
+  ({String fakt, int? satz})? karte;
+
   /// Kapitel, in dem die Person ist.
   String? kapitel;
 
@@ -223,6 +226,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     _abgleich = null;
     _wo = null;
     _tut = null;
+    _karte = null;
     _stimme = null;
     wurf = null;
   }
@@ -267,7 +271,18 @@ class Ermittlungsrunde extends ChangeNotifier {
   void tut(String? was) {
     if (_tut == was) return;
     _tut = was;
+    if (!(was ?? '').startsWith('verhoer:')) _karte = null;
     _sende({'t': was ?? ''});
+  }
+
+  (String, int)? _karte;
+
+  /// Hält im Verhör einen Beweis hoch, [satz] ist der Satz darunter. Gesendet wird nur, was sich ändert.
+  void halte(String? fakt, [int? satz]) {
+    final neu = fakt == null ? null : (fakt, satz ?? -1);
+    if (_karte == neu) return;
+    _karte = neu;
+    _sende({'vk': [?neu?.$1, ?neu?.$2]});
   }
 
   void rufe(Zuruf z) {
@@ -393,6 +408,7 @@ class Ermittlungsrunde extends ChangeNotifier {
         if (_abgleich case final a?) 'h': a.abdruck,
         if (_wo != null) ..._woJson,
         't': _tut ?? '',
+        if (_karte case (final f, final s)?) 'vk': [f, s],
         if (_stimme case (final e, final o)?) 'st': [e, o],
       };
 
@@ -423,6 +439,7 @@ class Ermittlungsrunde extends ChangeNotifier {
           ..wo = null
           ..raum = null
           ..tut = null
+          ..karte = null
           ..stimme = null;
         _pruefeStimmen();
         notifyListeners();
@@ -458,6 +475,11 @@ class Ermittlungsrunde extends ChangeNotifier {
       final was = t.isEmpty ? null : t;
       neu |= m.tut != was;
       m.tut = was;
+      if (!t.startsWith('verhoer:')) m.karte = null;
+    }
+    if (p['vk'] case final List<Object?> k) {
+      m.karte = switch (k) { [final String fakt, final int satz] => (fakt: fakt, satz: satz < 0 ? null : satz), _ => null };
+      neu = true;
     }
     if (p['st'] case [final String e, final String o]) {
       neu |= m.stimme != (e, o);
