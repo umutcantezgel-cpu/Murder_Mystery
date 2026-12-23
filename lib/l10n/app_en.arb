@@ -1539,7 +1539,7 @@
   "pult_pause": "Break",
   "pult_tipp": "Guessing round",
   "pult_anklage": "Accusation",
-  "pult_aufloesung": "The solution",
+  "pult_aufloesung": "Solution",
   "pult_ausklang": "Winding down",
   "pult_lesen_beginn": "Read the opening",
   "pult_lesen_schluss": "Read the ending",
@@ -1561,7 +1561,6 @@
   "pult_g_streichholz": "Match",
   "pult_g_fund": "Evidence!",
   "pult_runde": "Round {nr}",
-  "pult_aufloesung": "Solution",
   "online_musik_an": "Play music here",
   "online_musik_aus": "Turn off music here",
   "online_musik_hinweis": "The music is now playing here too. If you are all sitting at the same table, it is better to turn it off again.",
@@ -1620,13 +1619,12 @@
   "gastkarte_kleidung_beispiel": "Come as you are",
   "gastkarte_dazu": "Anything else",
   "gastkarte_dazu_beispiel": "Come hungry!",
-  "gastkarte_worum": "A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, and you don't need to know anything beforehand.",
+  "gastkarte_worum": "A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, no experience needed.",
   "gastkarte_bild": "Card as a picture",
   "gastkarte_nachricht": "Share as a message",
   "gastkarte_kopieren": "Copy as text",
   "gastkarte_kopiert": "The invitation is on your clipboard.",
   "gastkarte_vorschau": "Preview of the invitation card",
   "gastkarte_schreiben": "Write an invitation",
-  "gastkarte_betreff": "Invitation: {titel}",
-  "gastkarte_worum": "A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, no experience needed."
+  "gastkarte_betreff": "Invitation: {titel}"
 }
