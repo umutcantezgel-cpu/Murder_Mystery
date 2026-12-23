@@ -81,7 +81,8 @@
   "abendfrieden_08",
   "abendfrieden_09",
   "geschichte_09",
-  "geschichte_10"
+  "geschichte_10",
+  "geschichte_11"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -985,6 +986,17 @@
     "en": "New Year’s Eve on Fir Hill. Nine chairs, nine sheets and a gondola with room for two."
    },
    "minuten": 145
+  },
+  "geschichte_11": {
+   "titel": {
+    "de": "Auf Sendung",
+    "en": "On the Air"
+   },
+   "untertitel": {
+    "de": "Silvester, eine Minute vor elf. Hundert Leute sind still, und eine Lampe ist noch aus.",
+    "en": "New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off."
+   },
+   "minuten": 135
   }
  },
  "bleibende": {
@@ -1917,7 +1929,25 @@
   "a10_blaetter": "geschichte_10",
   "a10_uhren": "geschichte_10",
   "a10_zeugen": "geschichte_10",
-  "a10_rueckseite": "geschichte_10"
+  "a10_rueckseite": "geschichte_10",
+  "a11_live": "geschichte_11",
+  "a11_ja": "geschichte_11",
+  "a11_sechs": "geschichte_11",
+  "a11_gefragt": "geschichte_11",
+  "a11_sender": "geschichte_11",
+  "a11_gondel": "geschichte_11",
+  "a11_gelogen": "geschichte_11",
+  "a11_schere": "geschichte_11",
+  "a11_schnitt": "geschichte_11",
+  "a11_anrufe": "geschichte_11",
+  "a11_vier_minuten": "geschichte_11",
+  "a11_frank": "geschichte_11",
+  "a11_schuld": "geschichte_11",
+  "a11_vierzig": "geschichte_11",
+  "a11_hedda": "geschichte_11",
+  "a11_hinauf": "geschichte_11",
+  "a11_da": "geschichte_11",
+  "a11_protokoll": "geschichte_11"
  },
  "orte": [
   "bahnhof",

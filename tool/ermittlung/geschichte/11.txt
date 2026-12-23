@@ -1,0 +1,2782 @@
+// Finale, zweiter Teil: die Livesendung, elf bis eine Minute vor Mitternacht. Acht Lücken, eine Frage und eine Gondel, die in der Mitte hält.
+@kapitel minuten=120 start=regiemitte zeit=nacht akte=silvester ende=ereignis:zehn11 braucht=a3_silvester,a5_vom_band,a7_zeugen,a8_versprochen,a9_buecher,a9_antwort,a9_muenzen,a9_schere_im_umschlag,bp_vier_minuten,bp_seite_marcy,a10_telefon,a10_automat,a10_falls_nein,a10_fracht,a10_rueckseite,a10_seilbahn
+# Auf Sendung
+= On the Air
+* Silvester, eine Minute vor elf. Hundert Leute sind still, und eine Lampe ist noch aus.
+= New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off.
+
+@vorspann
+Donnerstag, der einunddreißigste Dezember, eine Minute vor elf. Auf der Tannenhöhe sitzen neunundneunzig Leute auf Stühlen, die nicht zusammenpassen. Keiner hustet. Das haben sie vorher so abgesprochen.
+= Thursday, the thirty-first of December, one minute to eleven. On Fir Hill ninety-nine people are sitting on chairs that don’t match. Nobody is coughing. They agreed on that beforehand.
+Acht halbe Blätter haben heute Abend ihre andere Hälfte gefunden, reihum, laut vorgelesen. Danach ist niemand aufgestanden und gegangen. Damit hatte hier oben keiner gerechnet, am wenigsten das Haus.
+= This evening eight half pages found their other halves, read aloud in a circle. Afterwards nobody got up and left. Nobody up here had expected that, least of all the house.
+Hinter dem Studio liegt die Regie, und hinter der Regie eine Scheibe. Dahinter sitzt jemand, dessen Stimme du seit November kennst. Das Gesicht hast du noch nie länger als einen Augenblick gesehen.
+= Behind the studio lies the control room, and behind the control room a pane of glass. Behind it sits somebody whose voice you have known since November. You have never seen the face for longer than a moment.
+Über der Scheibe hängt eine rote Lampe. Wenn sie angeht, hört die ganze Stadt zu. Und dann kann keiner mehr etwas wegnehmen.
+= Above the glass hangs a red lamp. When it goes on, the whole town will be listening. And after that nobody can take anything back out.
+
+@abspann
+Im ganzen Land stehen jetzt Leute an ihren Fenstern, das Radio auf dem Fensterbrett. Manche haben Wunderkerzen. Manche haben jemanden angerufen, zum ersten Mal seit Jahren, und keiner von beiden legt auf.
+= All over the country people are standing at their windows now, the radio on the sill. Some have sparklers. Some have rung somebody up, for the first time in years, and neither of them is hanging up.
+Auf der Tannenhöhe steht ein grüner Klappstuhl, der sein Leben lang geklemmt hat. Man muss ihn nur fragen.
+= On Fir Hill there is a green folding chair that has jammed all its life. You only have to ask it.
+Noch neun Sekunden. Es ist genug Zeit. Es war, wenn man es genau nimmt, immer genug Zeit.
+= Nine seconds left. It is time enough. Strictly speaking, it was always time enough.
+
+// ------------------------------------------------------------- Personen
+@personen marcy=hinter_dem_mikrofon hedda=am_regiepult milo=an_den_leitungen can=an_der_tonbandmaschine marlies=an_den_baendern schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=an_der_hebelbank walter=studiotuer rosi=in_reihe_eins petersen=in_reihe_zwei_foyer brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio sommerfeld=3.5/8.5 wachsmuth=am_empfang_foyer wenk=ganz_hinten
+@neu nachtradio coat=#2a2540 hair=#6b4a3a hat=none build=slim outfit=dress gender=w
+# Marcys Stimme vom Band
+= Marcy’s voice on tape
+* Aufgenommen am Mittwoch. Für den Fall, dass.
+= Recorded on Wednesday. Just in case.
+@neu nachtweih coat=#46536b hair=#8d8a84 hat=cap build=broad outfit=suit gender=m
+# Jupp Nachtweih
+= Jupp Nachtweih
+* Leitung Wren, aus dem Stadtmuseum
+= Line Wren, from the town museum
+@neu jutta coat=#7a5c74 hair=#a9826a hat=none build=normal outfit=dress gender=w
+# Jutta
+= Jutta
+* Leitung Seidel, neun Cent die Minute
+= Line Seidel, nine cents a minute
+@neu rojda coat=#5A5F66 hair=#2a1a14 hat=none build=normal outfit=suit gender=w
+# Rojda
+= Rojda
+* Leitung Ellison, aus dem Funkhaus
+= Line Ellison, from the broadcasting house
+
+// ============================================================= Erster Akt: Das rote Licht
+@ziel z_glas11 fertig=griff:glas11.nicken11
+# Hinter der Scheibe sitzt Marcy Ellison. Geh ans Glas.
+= Behind the glass sits Marcy Ellison. Go up to it.
+? Die Scheibe ist rechts, neben der gepolsterten Tür.
+= The glass is on the right, next to the padded door.
+@ziel z_pult11 wenn=griff:glas11.nicken11 fertig=raetsel:r_regler11,raetsel:r_plan11
+# Noch eine Minute. Bring das Regiepult in Ordnung.
+= One minute to go. Get the mixing desk in order.
+? Frag Hedda, was zu tun ist. Sie sitzt schon da.
+= Ask Hedda what needs doing. She is already sitting there.
+? Am linken Pult fehlen die Schilder an den Reglern. Am rechten liegen acht Karten durcheinander.
+= On the left-hand desk the faders have lost their labels. On the right-hand one eight cards are lying in a muddle.
+@ziel z_rot11 wenn=raetsel:r_regler11,raetsel:r_plan11 fertig=ereignis:rot11
+# Regler zwölf ist Marcys Mikrofon. Schieb ihn hoch.
+= Fader twelve is Marcy’s microphone. Push it up.
+? Er ist am Regiepult, direkt vor Hedda. Sie fasst ihn nicht an.
+= It is on the mixing desk, right in front of Hedda. She isn’t touching it.
+
+@stelle glas11 ort=am_glas wenn=!ereignis:rot11
+# Hinter der Scheibe
+= Behind the glass
+Marcy Ellison ist kleiner als ihre Stimme. Sie hat graues Haar, eine Strickjacke in verblasstem Korallenrot und einen Bleistift hinter dem Ohr. Im Bus würde man sich gern neben sie setzen.
+= Marcy Ellison is smaller than her voice. She has grey hair, a cardigan in faded coral red and a pencil behind her ear. On a bus you would be glad to sit next to her.
++griff haende11 wenn=!g_handschuh_behalten
+# Auf ihre Hände sehen
+= Look at her hands
+Sie sind nackt. Die Handschuhe liegen auf dem Pult, einer im anderen, als hielten sie sich fest. Du hast ihre Finger noch nie gesehen. Es sind ganz gewöhnliche Finger. Am rechten Zeigefinger ist Tinte.
+= They are bare. The gloves are lying on the desk, one inside the other, as if they were holding on. You have never seen her fingers before. They are perfectly ordinary fingers. There is ink on the right index finger.
++griff eine11 wenn=g_handschuh_behalten
+# Auf ihre Hände sehen
+= Look at her hands
+Sie sind nackt. Auf dem Pult liegt ein einzelner schwarzer Handschuh. Der andere steckt in deiner Manteltasche, warm und ein bisschen vorwurfsvoll. Am rechten Zeigefinger hat sie Tinte.
+= They are bare. On the desk lies a single black glove. The other one is in your coat pocket, warm and slightly reproachful. There is ink on her right index finger.
++griff nicken11
+# Ihr zunicken
+= Nod to her
+Sie nickt zurück, sehr höflich. Dann hält sie ein Blatt an die Scheibe, mit der Hand geschrieben, für dich von außen lesbar. Sie hat es also spiegelverkehrt geübt.
+= She nods back, very politely. Then she holds a sheet against the glass, handwritten, and you can read it from outside. So she has practised it in mirror writing.
+„Hier drinnen gibt es keinen Regler. Den haben Sie. M. E.“
+= “There is no fader in here. You have it. M. E.”
+
+@gespraech hedda wenn=!ereignis:rot11
+Hedda sitzt am Pult, den Mantel über den Knien, als hätte sie diesen Stuhl nur kurz verlassen. Vor ihr steht Regler zwölf ganz unten.
+= Hedda is sitting at the desk, her coat over her knees, as if she had only left this chair for a moment. In front of her, fader twelve is right down at the bottom.
+hedda: Setzen Sie sich, junger Mensch. Das Pult beißt nicht. Es ist nur alt. Das verwechselt man leicht.
+= Sit down, my dear. The desk doesn’t bite. It’s only old. People often confuse the two.
++thema pult11
+# Was muss ich tun?
+= What do I have to do?
+hedda: Hören. Und dann schieben. Nie andersherum.
+= Listen. And then push. Never the other way round.
+hedda: Von hundert Knöpfen gehen noch elf. Fünf davon sind Regler, und die Schilder sind abgefallen. Das macht nichts. Regler liest man nicht. Man setzt die Kopfhörer auf.
+= Out of a hundred knobs, eleven still work. Five of them are faders, and the labels have dropped off. That doesn’t matter. You don’t read faders. You put on the headphones.
++thema kind11
+# Haben Sie schon mit ihr geredet?
+= Have you talked to her yet?
+hedda: Durch eine Scheibe redet man nicht. Man winkt höchstens.
+= You don’t talk through a pane of glass. At most you wave.
+In ihrer Manteltasche klickt es leise, zweimal.
+= There is a soft click in her coat pocket, twice.
+hedda: Sie hat mich angesehen, als ich hereinkam. Ich habe es gehört. Der Stuhl hat aufgehört zu knarren.
+= She looked at me when I came in. I heard it. The chair stopped creaking.
++thema zwoelf11
+# Warum fassen Sie Regler zwölf nicht an?
+= Why won’t you touch fader twelve?
+hedda: Weil ich weiß, wie man ihn zuzieht. Das kann ich im Schlaf.
+= Because I know how to pull it down. I can do that in my sleep.
+hedda: Heute brauchen wir jemanden, der nur weiß, wie man ihn aufmacht.
+= Tonight we need somebody who only knows how to open it.
++nichts
+hedda: Sie flüstern. In einer Regie darf man laut reden. Dafür ist die Scheibe da.
+= You’re whispering. In a control room you may talk out loud. That’s what the glass is for.
+hedda: Später. In fünfzig Sekunden ist elf.
+= Later. It’s eleven in fifty seconds.
+
+@gespraech milo wenn=!ereignis:rot11
+Milo sitzt an den Leitungen, auf zwei Telefonbüchern. In seinem Heft steht „Sendung“, zweimal unterstrichen. Darunter steht noch nichts.
+= Milo is sitting at the telephone lines, on top of two directories. In his notebook it says “Broadcast”, underlined twice. There is nothing underneath yet.
++thema bauch11
+# Bist du aufgeregt?
+= Are you nervous?
+milo: Nein. Nur mein Bauch.
+= No. Only my tummy.
+Er überlegt.
+= He thinks about it.
+milo: Ich hab ihr hundertmal zugehört, da war sie immer allein. Jetzt guck ich ihr dabei zu. Sie sieht gar nicht aus wie jemand, der allein sein will.
+= I’ve listened to her a hundred times, and she was always on her own. Now I’m watching her do it. She doesn’t look at all like somebody who wants to be on her own.
++thema leitungen11
+# Gehen alle Leitungen?
+= Are all the lines working?
+milo: Fünf haben Schilder. Crane, Wren, Falk, Seidel, Ellison. Die tuten alle anders. Bei Crane klingt es, als wäre man schon wieder zu spät.
+= Five have labels. Crane, Wren, Falk, Seidel, Ellison. They all sound different. Crane sounds as if you were late again.
+milo: Die sechste hat keins. Da hängt nur ein Telefon dran, aber ein ziemlich gutes.
+= The sixth one hasn’t got one. There’s only one telephone on it, but it’s quite a good one.
++nichts
+milo: Weiß ich nicht. Soll ich das aufschreiben?
+= I don’t know. Shall I write it down?
+milo: Pst. Ich höre gerade, wie die Uhr Anlauf nimmt.
+= Shh. I’m just listening to the clock taking a run-up.
+
+@gespraech marlies wenn=!ereignis:rot11
+Marlies steht neben dem Bandregal. Sie hat Lippenstift aufgelegt. Zum Radio, sagt sie, gehe man nicht ungeschminkt.
+= Marlies is standing beside the tape shelf. She has put on lipstick. One doesn’t go to the radio, she says, without make-up.
++thema zettel11
+# Haben Sie einen Zettel für heute?
+= Do you have your notes for tonight?
+marlies: Acht. Aber nicht für mich. Für Sie. Wenn es so weit ist.
+= Eight. But not for me. For you. When the time comes.
+Sie klopft auf ihre Handtasche. Es raschelt himmelblau.
+= She pats her handbag. It rustles in sky blue.
++thema damals11
+# Hier haben Sie damals gestanden.
+= This is where you used to stand.
+marlies: Da drüben. Zwei Schritte links vom Glas. Im Boden ist noch die Delle von meinem Absatz.
+= Over there. Two steps to the left of the glass. The dent from my heel is still in the floor.
+marlies: Und hinter mir saß Hedda. Ich habe ihren Hinterkopf besser gekannt als meinen eigenen.
+= And Hedda sat behind me. I knew the back of her head better than my own.
+hedda: Du hast immer zu früh geatmet.
+= You always breathed too soon.
+marlies: Und du hast es mir nie gesagt!
+= And you never told me!
+hedda: Doch. Heute früh um vier. Und um fünf. Und vorhin.
+= I did. At four o’clock this morning. And at five. And just now.
++nichts
+marlies: Fragen Sie Hedda. Ich frage sie auch dauernd. Es ist herrlich.
+= Ask Hedda. I keep asking her too. It’s glorious.
+marlies: Nachher. Meine Hände sind gerade so albern.
+= Afterwards. My hands are being so silly just now.
+
+@stelle pult11 ort=regiepult_links wenn=griff:glas11.nicken11,!raetsel:r_regler11
+# Fünf Regler ohne Schild
+= Five faders without labels
+Fünf weiße Griffe auf schwarzem Blech, dahinter fünf helle Vierecke, wo einmal Schilder klebten. Die Kopfhörer sind so schwer wie eine Katze.
+= Five white knobs on black metal, and behind them five pale squares where labels used to be. The headphones are as heavy as a cat.
++griff hoeren11 raetsel=r_regler11
+# Die Kopfhörer aufsetzen
+= Put on the headphones
+
+@raetsel r_regler11 art=zuordnen
+# Regler liest man nicht
+= You don’t read faders
+Hör in jeden Regler hinein. Wo steht das Mikrofon?
+= Listen in on each fader. Where is the microphone?
++links
+Achtzig Leute, die alle gleichzeitig nicht husten
+= Eighty people all not coughing at the same time
+Neun Stühle, einer davon wackelt und schämt sich
+= Nine chairs, one of them wobbling and embarrassed
+Ein Seil, das singt, und jemand, der ihm gut zuredet
+= A rope that sings, and somebody talking to it nicely
+Fünfmal Tuten, und jedes klingt ein wenig anders
+= Five dialling tones, each a little different
+Ein einzelner Mensch, der zu hoch atmet
+= One single person, breathing too high
++rechts
+Foyer
+= Foyer
+Studio eins
+= Studio One
+Bergstation
+= Top station
+Telefonleitungen
+= Telephone lines
+Kabine
+= Booth
+? Enzo hat eben die Lampen im Studio gedimmt und ist wieder bei seiner Gondel. Er spricht mit allem, was sich dreht.
+= Enzo has just dimmed the lamps in the studio and is back with his gondola. He talks to anything that turns.
+? Im Foyer sitzen die meisten. Am langen Tisch im Studio stehen neun Stühle.
+= Most people are sitting in the foyer. There are nine chairs at the long table in the studio.
+! Hedda schreibt fünf Schilder, ohne hinzusehen. „Kabine“ klebt sie an Regler zwölf. „Sie atmet wie vor einer Prüfung“, sagt sie. „Das habe ich ihr abgewöhnt. Vor vierzig Jahren. Sehr gründlich war ich wohl nicht.“
+= Hedda writes five labels without looking. She sticks “Booth” on fader twelve. “She’s breathing as if she had an exam,” she says. “I broke her of that. Forty years ago. I can’t have been very thorough.”
+
+@stelle karten11 ort=regiepult_rechts wenn=griff:glas11.nicken11,!raetsel:r_plan11
+# Acht Karten
+= Eight cards
+Das ist der Sendeplan. Er ist vom Pult gefallen, und jemand hat ihn aufgehoben und sich nicht getraut, es zu sagen. Milo sieht sehr aufmerksam in eine andere Richtung.
+= This is the running order. It has fallen off the desk, and somebody picked it up and didn’t dare to say so. Milo is looking very attentively in another direction.
++griff ordnen11 raetsel=r_plan11
+# Den Sendeplan ordnen
+= Put the running order straight
+
+@raetsel r_plan11 art=reihe gibt=f_plan11
+# Der Sendeplan
+= The running order
+Auf dem Deckblatt steht: „So, wie es geschehen ist. Nur mein altes Band kommt zum Schluss. Ich weiß, dass das geschummelt ist. M. E.“
+= The cover sheet says: “In the order it happened. Only my old tape comes last. I know that’s cheating. M. E.”
++teile
+Zwölf Gabeln für jeden. Radio gibt es noch nicht.
+= Twelve forks each. There is no radio yet.
+Eine Woche in der Wüste. Brandt macht Urlaub.
+= A week in the desert. Brandt is on holiday.
+Klavier im Schnee. Brandt macht wieder Urlaub.
+= A piano in the snow. Brandt is on holiday again.
+Bitte warten. Das ganze Land sitzt vor dem Fernseher.
+= Please stand by. The whole country is watching television.
+Zehn Minuten Ruhe. Du hast seit Kurzem einen Garten.
+= Ten minutes’ quiet. You have recently acquired a garden.
+Zwei Minuten im Dunkeln. Fatma kennt dich noch nicht.
+= Two minutes in the dark. Fatma doesn’t know you yet.
+Ein Gespenst bringt etwas zurück. Fatma kennt dich schon.
+= A ghost brings something back. Fatma knows you by now.
+Mein altes Band. Ein Motel, ein Sturm und eine Reporterin.
+= My old tape. A motel, a storm and a reporter.
+? Brandt fährt zuerst nach Ägypten und erst danach mit dem Zug.
+= Brandt goes to Egypt first and only afterwards takes the train.
+? Dein Garten kam im August. Fatma hast du erst im November kennengelernt.
+= Your garden came in August. You only met Fatma in November.
+! Sieben Karten sind glatt. Die achte ist weich wie ein altes Taschentuch. Diese hat sie am öftesten in der Hand gehabt.
+= Seven cards are smooth. The eighth is as soft as an old handkerchief. That is the one she has held most often.
+@fakt f_plan11 ding
+# Der Sendeplan
+= The running order
+Acht Geschichten in der Reihenfolge, in der sie geschehen sind. Nur Blue Palm liegt am falschen Platz, ganz hinten. Marcy hat ihre eigene Geschichte aufgehoben, bis es keine andere mehr gibt.
+= Eight stories in the order in which they happened. Only Blue Palm is in the wrong place, right at the end. Marcy has saved her own story until there are no others left.
+
+@stelle zwoelf11 ort=regiepult_links wenn=raetsel:r_regler11,raetsel:r_plan11,!ereignis:rot11
+# Regler zwölf
+= Fader twelve
+Hedda hat ihren Stuhl eine Handbreit zurückgeschoben. Der Sekundenzeiger hat noch ein kleines Stück zu gehen.
+= Hedda has pushed her chair back by the width of a hand. The second hand still has a little way to go.
++griff schieben11
+# Den Regler hochschieben
+= Push the fader up
+Er geht schwer, wie eine Tür, die lange niemand aufgemacht hat.
+= It moves stiffly, like a door that nobody has opened for a long time.
+
+@ereignis rot11 wenn=griff:zwoelf11.schieben11 gibt=a11_live zu=am_glas
+# Elf Uhr
+= Eleven o’clock
+Über der Scheibe wird es rot. Unten in der Stadt schlägt die Domglocke, und im selben Augenblick schlägt sie aus dem Lautsprecher. Dazwischen passt kein Blatt Papier.
+= Above the glass it turns red. Down in the town the cathedral bell strikes, and at the very same moment it strikes from the loudspeaker. You couldn’t fit a sheet of paper in between.
+Marcy Ellison atmet ein. Hundert Leute atmen mit.
+= Marcy Ellison breathes in. A hundred people breathe with her.
+marcy: Guten Abend, ihr Nachteulen. Es ist elf Uhr. Heute dürft ihr mir das einfach glauben.
+= Good evening, you night owls. It is eleven o’clock. Tonight you may simply believe me.
+marcy: Nachtmeldungen gibt es keine. Ich habe neulich gesagt, das waren die letzten in diesem Jahr, und daran halte ich mich. Nur so viel: Die Eule auf unserem Dach hat Besuch.
+= There is no night news. I said the other day that was the last of the year, and I am keeping to that. Just this much: the owl on our roof has company.
+Im Foyer lacht jemand und erschrickt über sich selbst.
+= Somebody in the foyer laughs and is startled at themselves.
+marcy: Ich habe euch in diesem Herbst acht Geschichten erzählt. In jeder hat etwas gefehlt. Ein Satz, ein Mensch, einmal ein ganzer Donnerstag. Gelogen habe ich nie. Ich habe nur aufgehört, bevor es zu Ende war.
+= This autumn I told you eight stories. In each of them something was missing. A sentence, a person, once a whole Thursday. I never lied. I only stopped before it was over.
+marcy: Heute machen wir es andersherum. Ich fange an. Und jemand anders sagt, wie es weitergeht.
+= Tonight we do it the other way round. I begin. And somebody else says how it goes on.
+Sie nimmt die erste Karte. Ihre Hand zittert ein wenig. Man hört es am Papier.
+= She picks up the first card. Her hand is trembling a little. You can hear it in the paper.
+marcy: Ich weiß nicht, ob jemand etwas sagt. Sonst weiß ich immer, wie es ausgeht. Es ist ein sehr merkwürdiges Gefühl. Vielleicht kennt ihr das.
+= I don’t know whether anybody will say anything. I usually know how things turn out. It is a very peculiar feeling. Perhaps you know it.
++personen marlies=2.5/5.5
+
+@fakt a11_live aussage bleibt
+# Auf Sendung
+= On the Air
+Seit elf Uhr sendet Marcy Ellison live, ohne Schleife und ohne Schere. Sie erzählt ihre acht Geschichten noch einmal und lässt die Lücken offen. Füllen muss sie jemand anders.
+= Since eleven o’clock Marcy Ellison has been broadcasting live, without a loop and without scissors. She is telling her eight stories again and leaving the gaps open. Somebody else has to fill them.
+
+// ============================================================= Zweiter Akt: Acht Lücken
+@ereignis zettel11 wenn=ereignis:rot11
+# Acht himmelblaue Zettel
+= Eight sky-blue slips
+Marlies öffnet ihre Handtasche und legt dir acht Zettel aufs Pult, in einer Reihe, wie Teller.
+= Marlies opens her handbag and lays eight slips on the desk for you, in a row, like plates.
+marlies: Zu jeder Sendung einer. Darauf steht, was gefehlt hat. Wir haben ja jedes Mal mitgeschrieben.
+= One for each programme. They say what was missing. After all, we took notes every time.
+ich: Dann könnten wir sie einfach vorlesen.
+= Then we could simply read them out.
+hedda: Könnten wir. Dann hätte es ihnen wieder nur jemand erzählt.
+= We could. Then once again somebody would only have told them about it.
+Durch die Scheibe hörst du Marcy von einem Haus am Moor erzählen. Sie macht es gut. Sie macht es immer gut.
+= Through the glass you hear Marcy telling the story of a house on the moor. She does it well. She always does it well.
+hedda: Es muss einer sagen, der dabei war. Suchen Sie die Leute, junger Mensch. Ich mache die Regler auf.
+= It has to be said by somebody who was there. Find the people, my dear. I’ll open the faders.
+Sie zeigt auf einen kleinen grauen Kasten am Rand des Pults. Eine Nadel zittert darin.
+= She points at a small grey box at the edge of the desk. A needle is trembling inside it.
+hedda: Der da mag keine Stille. Nach zehn Sekunden wirft er die Maschine an, egal was darauf liegt. Wenn es also dauert, spielt nebenan Frau Sommerfeld. So lange dürfen Sie laufen.
+= That thing doesn’t care for silence. After ten seconds it starts the machine, never mind what is on it. So when it takes a while, Mrs. Sommerfeld will play next door. That is how long you may run.
+
+@ziel z_stimmen11 wenn=ereignis:zettel11 fertig=raetsel:r_stimmen11
+# Acht Lücken. Überleg, wer sie füllen kann.
+= Eight gaps. Work out who can fill them.
+? Die acht Zettel liegen auf dem rechten Regiepult.
+= The eight slips are on the right-hand mixing desk.
+@stelle zettel11 ort=regiepult_rechts wenn=ereignis:zettel11,!raetsel:r_stimmen11
+# Acht Zettel, acht Lücken
+= Eight slips, eight gaps
+Himmelblaue Tinte, und bei jedem Zettel ist der Punkt am Ende sehr fest gesetzt.
+= Sky-blue ink, and on every slip the full stop at the end has been put down very firmly.
++griff verteilen11 raetsel=r_stimmen11
+# Überlegen, wer was sagen muss
+= Work out who has to say what
+
+@raetsel r_stimmen11 art=zuordnen gibt=f_stimmen11
+# Wer war dabei?
+= Who was there?
+Zu jeder Lücke gehört ein Mensch, der sie füllen kann.
+= To every gap belongs a person who can fill it.
++links
+Mr Crane auf dem sechsten Stuhl
+= Mr Crane on the sixth chair
+Der fehlende Donnerstag mit Miss Wren
+= The missing Thursday with Miss Wren
+Greta Falk hat das Telegramm getippt
+= Greta Falk typed the telegram
+Die dritte Zeile auf Quasts letztem Blatt
+= The third line on Quast’s last page
+Beleg vierhundertzwölf
+= Receipt four hundred and twelve
+Wer in der Woche davor im Schloss war
+= Who had been at the castle the week before
+Aufgabe neunzig und der zweite Zettel
+= Challenge ninety and the second note
+Vier Minuten in Florida
+= Four minutes in Florida
++rechts
+Milo. Er hat zweimal gezählt
+= Milo. He counted twice
+Herr Nachtweih. Ihm hat selbst einer gefehlt
+= Mr. Nachtweih. He was missing one himself
+Frank. Es ging um seine Mutter
+= Frank. It was about his mother
+Marlies. Sie hat den Umschlag getragen
+= Marlies. She carried the envelope
+Jutta. Sie überspringt nie eine Zahl
+= Jutta. She never skips a number
+Herr Schneider. Er hat die Tür aufgemacht
+= Mr. Schneider. He opened the door
+Rojda. Sie hat beide hingelegt
+= Rojda. She put both of them there
+Hier fällt dir niemand ein
+= Nobody comes to mind here
+? Zu einem Zettel passt niemand im ganzen Haus. Leg ihn zuletzt.
+= There is one slip that nobody in the whole house fits. Leave it till last.
+? Das Telegramm hieß: „Ruth Kowalski gefunden.“ Einer im Studio heißt auch so.
+= The telegram said: “Ruth Kowalski found.” Somebody in the studio has the same name.
+! Sieben Zettel bekommen einen Namen. Den achten drehst du um. Hinten steht nichts. „Der bleibt erst einmal liegen“, sagst du. Hedda sieht auf die Stoppuhr neben dem Pult. Sie steht bei vier Minuten.
+= Seven slips are given a name. You turn over the eighth. There is nothing on the back. “We’ll leave that one for now,” you say. Hedda looks at the stopwatch next to the desk. It has stopped at four minutes.
+@fakt f_stimmen11 gedanke
+# Sieben Namen und ein leerer Zettel
+= Seven names and one blank slip
+Für sieben Lücken gibt es jemanden, der dabei war und reden kann. Für die achte nicht. Bei den vier Minuten in Florida stand nur eine einzige Person unter dem Vordach.
+= For seven gaps there is somebody who was there and can speak. Not for the eighth. During those four minutes in Florida only one single person was standing under the canopy.
+
+// ----- Erste Lücke: Milo
+@ereignis luecke1 wenn=raetsel:r_stimmen11
+# Der sechste Stuhl
+= The sixth chair
+marcy: Sechs Leute saßen bei diesem Dinner. Fünf habe ich euch genannt. Auf dem sechsten Stuhl saß
+= Six people sat down to that dinner. I named five of them for you. On the sixth chair sat
+Dann sagt sie nichts mehr. Sie legt den Bleistift hin und sieht durch die Scheibe zu dir herüber.
+= Then she says no more. She puts down her pencil and looks at you through the glass.
+Neben dir ist der Stuhl vor den Leitungen leer. Unter dem Pult sieht man zwei Turnschuhe.
+= Next to you the chair in front of the telephone lines is empty. Under the desk you can see two trainers.
+@ziel z_milo11 wenn=ereignis:luecke1 fertig=ereignis:voll1
+# Milo ist dran. Er sitzt unter dem Pult.
+= It’s Milo’s turn. He is sitting under the desk.
+? Hock dich zu ihm, an den Leitungen.
+= Crouch down with him, by the telephone lines.
+@gespraech milo wenn=ereignis:luecke1,!ereignis:mut11
+Milo hat sein Heft aufgeschlagen, auf der Seite mit den sechs Stühlen. Er hält es sich vors Gesicht wie ein sehr kleines Dach.
+= Milo has opened his notebook at the page with the six chairs. He is holding it in front of his face like a very small roof.
++thema dran11 gibt=m_milo11
+# Du bist dran.
+= It’s your turn.
+milo: Ich weiß. Ich kann bloß nicht. Da draußen sitzt meine Mutter. Und Frau Sommerfeld. Und ungefähr alle.
+= I know. I just can’t. My mum’s out there. And Mrs. Sommerfeld. And roughly everybody.
+milo: Beim Telefonieren war das anders. Da war sie allein, und ich auch.
+= It was different on the phone. She was on her own then, and so was I.
++nichts
+milo: Ich bin gerade ein Kabel.
+= I’m a cable right now.
+milo: Wenn man die Luft anhält, sieht einen keiner. Hab ich gelesen.
+= If you hold your breath nobody can see you. I read that.
+@ereignis mut11 wenn=m_milo11
+# Unter dem Pult
+= Under the desk
+Hedda hat Regler drei schon in der Hand. Sie drängelt nicht. Im Radio ist es seit sechs Sekunden still.
+= Hedda already has her hand on fader three. She isn’t rushing anybody. It has been quiet on the radio for six seconds.
++wahl
+# Was sagst du zu ihm?
+= What do you say to him?
+++option erzaehl11 gibt=g_milo_mir
+# „Erzähl es mir. Die anderen hören nur zufällig mit.“
+= “Tell me. The others just happen to be listening.”
+Milo sieht dich über den Rand vom Heft an. „Nur dir“, sagt er. Du nickst. Du hältst ihm das Mikrofon hin, als wäre es ein Pausenbrot.
+= Milo looks at you over the top of the notebook. “Just you,” he says. You nod. You hold the microphone out to him as if it were a sandwich.
+++option mal11 gibt=g_milo_malen
+# „Mal es noch einmal. Und sag dazu, was du malst.“
+= “Draw it again. And say what you’re drawing as you go.”
+Er nimmt den Bleistift. Man hört ihn über das Papier gehen, im ganzen Land. Erst eine Lehne. Dann vier Beine.
+= He takes the pencil. You can hear it moving across the paper, all over the country. First a chair back. Then four legs.
+@ereignis voll1 wenn=wahl:mut11=erzaehl11|wahl:mut11=mal11
+# Mr Crane
+= Mr Crane
+milo: Also, da sind sechs Stühle. Und zwölf Gabeln für jeden, die male ich jetzt nicht. Auf dem sechsten Stuhl sitzt Mr Crane. Das ist der Anwalt.
+= So, there are six chairs. And twelve forks each, I’m not drawing those now. On the sixth chair sits Mr Crane. He’s the lawyer.
+milo: Er hat an dem Abend für alle ein Gesicht ausgeschnitten, aus schwarzem Papier. Alle fanden das hübsch. Keiner hat gefragt, wofür er das braucht.
+= That evening he cut out a face for everyone, from black paper. They all thought it was pretty. Nobody asked what he needed it for.
+Er denkt nach.
+= He thinks.
+milo: Ich hätte gefragt. Aber ich war ja noch nicht da.
+= I would have asked. But I wasn’t around yet.
+Aus dem Foyer kommt ein Geräusch, als setzte sich jemand sehr plötzlich hin. Das ist Frau Brenner. Danach klatscht eine einzige Person, mit kalten Händen, im Dreivierteltakt.
+= From the foyer comes a sound as if somebody had sat down very suddenly. That is Mrs. Brenner. After that one single person claps, with cold hands, in three-four time.
+marcy: Danke, Nachteule viertausendzwölf. Du hattest zweimal richtig gezählt. Ich habe gesagt, Kinder sind wunderbar, und das stimmt. Aber es war keine Antwort.
+= Thank you, night owl four thousand and twelve. You had counted correctly, twice. I said that children are wonderful, and that is true. But it wasn’t an answer.
+Sie schreibt ein Wort auf die erste Karte und legt sie weg, mit der Schrift nach oben. Von hier aus kann man es lesen: „Ganz.“
+= She writes one word on the first card and puts it aside, face up. You can read it from here: “Whole.”
+
+// ----- Zweite Lücke: Herr Nachtweih
+@ereignis luecke2 wenn=ereignis:voll1
+# Mittwoch, Freitag
+= Wednesday, Friday
+marcy: Ägypten, das Tal des Mondes. Auf Mittwoch folgte bei mir Freitag, und alle redeten noch von gestern. Gestern war
+= Egypt, the Valley of the Moon. In my version Wednesday was followed by Friday, and everybody was still talking about yesterday. Yesterday was
+Sie hört auf. Im selben Augenblick leuchtet an der Vermittlung ein Lämpchen, das mit dem kleinen schwarzen Vogel.
+= She stops. At that very moment a little lamp lights up on the switchboard, the one with the small black bird.
+milo: Leitung Wren! Da ist einer dran. Er sagt aber nicht, wer er ist. Er hat ein Taschentuch vor dem Hörer. Glaub ich. Oder einen Vorhang.
+= Line Wren! There’s somebody on it. But he won’t say who he is. He’s got a handkerchief over the receiver. I think. Or a curtain.
++personen milo=an_den_leitungen
+@ziel z_wren11 wenn=ereignis:luecke2 fertig=ereignis:voll2
+# Auf Leitung Wren ruft jemand an und will nicht sagen, wer er ist.
+= Somebody is calling on line Wren and won’t say who he is.
+? Die Vermittlung mit den sechs Leitungen ist in der Regie, bei Milo.
+= The switchboard with the six lines is in the control room, by Milo.
+@stelle leitung11 ort=vermittlung_sechs wenn=ereignis:luecke2,!raetsel:r_anrufer11
+# Leitung Wren
+= Line Wren
+Es rauscht, es brummt, und mittendrin räuspert sich jemand sehr weit unten.
+= It hisses, it hums, and in the middle of it somebody clears his throat, very low down.
++griff abhoeren11 raetsel=r_anrufer11
+# Die Stimme zurückholen
+= Bring the voice back
+@raetsel r_anrufer11 art=handgriff
+# Jemand hinter einem Vorhang
+= Somebody behind a curtain
+Hol die Stimme zurück und finde heraus, wer da anruft.
+= Bring the voice back and find out who is calling.
+$ handgriff: "stimmprobe"
+$ tempo: 0.7
++anruf nachtweih
+# Niemand
+= Nobody
+Guten Abend, Telefon. Guten Abend, Radio. Ich bin niemand. Ich möchte nur etwas zu einem Donnerstag sagen.
+= Good evening, telephone. Good evening, radio. I’m nobody. I just want to say something about a Thursday.
++person kubin
+# Herr Kubin
+= Mr. Kubin
+Der Kessel hat heute zweimal geklopft. Ich habe zurückgeklopft.
+= The boiler knocked twice today. I knocked back.
+! Herr Kubin redet mit einem Kessel. Mit allem anderen redet er nur, wenn er muss. Und er sitzt draußen unter der Foyeruhr.
+= Mr. Kubin talks to a boiler. He only talks to anything else when he has to. And he is sitting out there under the foyer clock.
++person petersen
+# Herr Petersen
+= Mr. Petersen
+Guten Abend. Ich hoffe, ich störe nicht. Ich gehe sonst gleich wieder.
+= Good evening. I hope I’m not disturbing you. Otherwise I’ll leave at once.
+! Herr Petersen grüßt neuerdings jeden. Aber er grüßt Leute und keine Telefone.
+= These days Mr. Petersen greets everybody. But he greets people, not telephones.
++person nachtweih
+# Herr Nachtweih, Stadtmuseum
+= Mr. Nachtweih, town museum
+Guten Abend, Kasse. Guten Abend, Garderobe. Guten Abend, Tannenbaum. Morgen packen wir dich aus.
+= Good evening, ticket desk. Good evening, cloakroom. Good evening, Christmas tree. Tomorrow we’ll unwrap you.
++frage
+Wer sagt „Guten Abend“ zu einem Telefon?
+= Who says “good evening” to a telephone?
++ende
+Die Linien laufen glatt über die Naht. So grüßt in dieser Stadt nur einer.
+= The lines run smoothly across the seam. Only one person in this town greets like that.
+@ereignis voll2 wenn=raetsel:r_anrufer11
+# Ein Donnerstag
+= A Thursday
+ich: Guten Abend, Herr Nachtweih.
+= Good evening, Mr. Nachtweih.
+nachtweih: Woher wissen Sie das? Ich habe doch den Vorhang genommen!
+= How do you know? I used the curtain!
+nachtweih: Ich habe nämlich Dienst. Im Dienst darf ich nicht ins Radio. Außer, es ist wichtig. Ist es wichtig?
+= I’m on duty, you see. I’m not allowed on the radio when I’m on duty. Unless it’s important. Is it important?
+marcy: Ja, Herr Nachtweih. Sehr.
+= Yes, Mr. Nachtweih. Very.
+nachtweih: Dann war gestern Donnerstag. Da war Besuch im Lager, eine Miss Wren, und die hat für jeden ein Bild geschnitten. Beim Essen hat sie gefragt, ob jemand eine Frage an sie hat. Acht Leute. Keiner hatte eine.
+= Then yesterday was Thursday. There was a visitor at the camp, a Miss Wren, and she cut a picture for everybody. At dinner she asked whether anyone had a question for her. Eight people. Nobody had one.
+Er schnauft.
+= He puffs.
+nachtweih: Ich hätte gefragt, ob sie noch Nachtisch möchte. Das ist doch auch eine Frage. Dann wäre sie vielleicht noch sitzen geblieben.
+= I would have asked whether she’d like some more pudding. That’s a question too, after all. Then perhaps she would have stayed sitting there.
+Hinter ihm fängt es an zu schlagen, erst eine Uhr, dann alle vierzig. Sie treffen sich genau in der Mitte.
+= Behind him a clock begins to strike, then all forty of them. They meet exactly in the middle.
+nachtweih: Hören Sie das? Alle zusammen! Kein bisschen nach! Entschuldigung. Ich muss auflegen. Ich möchte das gern im Stehen hören.
+= Do you hear that? All together! Not one bit slow! I’m sorry. I have to hang up. I’d like to listen to this standing up.
+marcy: Ein Donnerstag. Danke. Ich habe damals zu Ihnen gesagt, die Rückseite interessiert ja keinen. Das war ein gemeiner Satz. Leider war er wahr.
+= A Thursday. Thank you. I told you back then that nobody is interested in the back. That was a mean thing to say. Unfortunately it was true.
+
+// ----- Dritte Lücke: Frank
+@ereignis luecke3 wenn=ereignis:voll2
+# Die Hutschachtel
+= The hatbox
+marcy: Ein Zug im Schnee, neunzehnhunderteinunddreißig, und eine Frau am Klavier. In ihrer Hutschachtel liegt ein Telegramm. „Ruth Kowalski gefunden, reist nach Paris.“ Das war nicht alles, was daraufstand. Und getippt hat das
+= A train in the snow, nineteen thirty-one, and a woman at the piano. In her hatbox lies a telegram. “Ruth Kowalski found, travelling to Paris.” That wasn’t all it said. And it was typed by
+Die Maschine lobt sie diesmal nicht. Sie faltet die Hände und wartet.
+= This time she doesn’t praise the typewriter. She folds her hands and waits.
++personen frank=hinter_stuhl_sechs
+@ziel z_frank11 wenn=ereignis:luecke3 fertig=ereignis:voll3
+# Frank ist dran. Er sitzt im Studio am langen Tisch.
+= It’s Frank’s turn. He is in the studio at the long table.
+? Durch die schmale Tür in der Regie kommst du direkt ins Studio eins.
+= The narrow door in the control room leads straight into Studio One.
+@gespraech frank wenn=ereignis:luecke3,!ereignis:voll3
+Frank steht hinter seinem Stuhl und hält ihn an der Lehne fest, als wäre er eine Tür, durch die noch jemand kommt.
+= Frank is standing behind his chair and holding it by its back, as if it were a door and somebody was still to come through.
++thema mutter11
+# Sie redet von Ihrer Mutter.
+= She’s talking about your mother.
+frank: Ja. Ich hör’s. Komisch. Ich kenn die Geschichte nur von hinten. Als es losging, war ich noch nicht geboren.
+= Yeah. I hear it. Funny. I only know that story from the back end. When it started I hadn’t been born.
+frank: Den Rest hat mir ein Brief erzählt, der vierzig Jahre in einem Koffer lag. Ich war fünfundvierzig und hatte Handschellen in der Tasche. Meine eigenen.
+= The rest I got from a letter that sat in a trunk for forty years. I was forty-five and had handcuffs in my pocket. My own.
++thema mikro11 gibt=m_frank11
+# Da vorn ist ein Mikrofon.
+= There’s a microphone over there.
+frank: Hab ich gesehen. Hab gehofft, das ist kaputt.
+= I saw it. I was hoping it’s broken.
+Er lässt den Stuhl los. Für einen Mann von fünfundachtzig, der drei Flugzeuge hinter sich hat, geht er sehr gerade.
+= He lets go of the chair. For a man of eighty-five with three flights behind him, he walks very straight.
++nichts
+frank: Fragen Sie mich das hinterher. Hinterher kann ich alles.
+= Ask me that afterwards. Afterwards I can do anything.
+frank: Ich halt den hier nur fest. Der wackelt. Glaub ich.
+= I’m just holding on to this one. It wobbles. I think.
+@ereignis voll3 wenn=m_frank11
+# Die untere Hälfte
+= The bottom half
+Frank beugt sich zum Mikrofon hinunter. Es ist für kleinere Leute gebaut.
+= Frank bends down to the microphone. It was made for smaller people.
+frank: Mein Name ist Frank Kowalski. Die Frau am Klavier war meine Mutter. Getippt hat das eine Miss Falk. Und unten stand noch was.
+= My name is Frank Kowalski. The woman at the piano was my mother. It was typed by a Miss Falk. And there was more at the bottom.
+frank: „Vertrag gekauft und vernichtet. Sie ist frei.“
+= “Contract bought and destroyed. She is free.”
+Er lässt den Satz eine Weile stehen. Man soll ihn von allen Seiten ansehen können.
+= He lets the sentence stand for a while. People should be able to look at it from all sides.
+frank: Sie hat bloß die obere Hälfte gekriegt. Da hat sie zugeschlagen. Fünfundfünfzig Jahre später hab ich auch bloß eine Hälfte gekriegt. Und ich hab’s genauso gemacht. Das liegt nicht in der Familie. Das liegt am Papier.
+= She only got the top half. So she struck. Fifty-five years later I only got one half too. And I did exactly the same. It doesn’t run in the family. It runs in the paper.
+frank: Ich sag das nur, falls hier wer sitzt, der auch gerade so was in der Tasche hat.
+= I’m only saying it in case somebody’s sitting here with something like that in his pocket.
+Hinter der Glaswand zum Foyer greifen sich mehrere Leute an die Jacke, alle gleichzeitig. Keiner sieht den anderen an.
+= Out in the foyer several people reach for their jackets, all at the same time. None of them looks at the others.
+marcy: Danke, Frank.
+= Thank you, Frank.
+frank: Schon gut, Miss Ellison. Machen Sie ruhig weiter. Wir kommen ja noch zu uns.
+= That’s all right, Miss Ellison. You just carry on. We’ll be getting round to us.
+
+// ----- Vierte Lücke: Marlies
+@ereignis luecke4 wenn=ereignis:voll3 zu=regiemitte
+# Die dritte Zeile
+= The third line
+marcy: Und dann hier, in diesem Haus. Ein Mittwoch im Januar, neunzehnhunderteinundsechzig. Das ganze Land sitzt vor dem Fernseher. Auf dem letzten Blatt standen drei Zeilen. Ich habe euch zwei vorgelesen.
+= And then here, in this house. A Wednesday in January, nineteen sixty-one. The whole country is sitting in front of the television. There were three lines on the last page. I read you two of them.
+Diesmal sieht sie nicht zu dir. Sie sieht an dir vorbei, zu der gepolsterten Tür. Davor steht Marlies.
+= This time she isn’t looking at you. She is looking past you, at the padded door. Marlies is standing in front of it.
++personen marlies=am_glas
+@ziel z_marlies11 wenn=ereignis:luecke4 fertig=ereignis:voll4
+# Marlies ist dran. Sie steht vor der Kabine und geht nicht hinein.
+= It’s Marlies’s turn. She is standing in front of the booth and isn’t going in.
+? Sprich mit ihr, am Glas.
+= Talk to her, by the glass.
+@gespraech marlies wenn=ereignis:luecke4,!ereignis:voll4
+Marlies hat die Hand auf der Klinke. Sie drückt sie nicht. Sie hält sie nur, wie man einem Kind die Hand hält, vor dem ersten Schultag.
+= Marlies has her hand on the door handle. She isn’t pressing it. She is only holding it, as you hold a child’s hand before the first day of school.
++thema tuer11
+# Waren Sie seitdem noch einmal da drin?
+= Have you been in there since?
+marlies: Seit fünfundsechzig Jahren gehe ich daran vorbei. Auch in Straßen, in denen es gar keine Kabine gibt.
+= For sixty-five years I have been walking past it. Even in streets where there isn’t any booth.
++thema zettelfrei11 gibt=m_marlies11
+# Wo ist Ihr Zettel?
+= Where are your notes?
+marlies: Ich habe keinen. Bitte merken Sie sich das. Es ist das erste Mal in meinem Leben, und ich finde es ganz entsetzlich.
+= I haven’t any. Please make a note of that. It is the first time in my life, and I find it quite dreadful.
+hedda: Vor dem letzten Wort, Marlies.
+= Before the last word, Marlies.
+marlies: Ich weiß!
+= I know!
+Sie macht die Tür auf. Sie ist leichter, als alle gedacht haben.
+= She opens the door. It is lighter than everybody had thought.
++nichts
+marlies: Fragen Sie mich jetzt bitte nicht nach dem Kaffee.
+= Please don’t ask me about coffee just now.
+marlies: Sitzt mein Haar? Ach, es ist ja Radio. Sitzt es trotzdem?
+= Is my hair all right? Oh, of course, it’s radio. Is it all right anyway?
+@ereignis voll4 wenn=m_marlies11
+# Zwei an einem Mikrofon
+= Two at one microphone
+Marcy rückt ein Stück zur Seite. Nun sitzen da zwei Frauen vor demselben Mikrofon, und beide unterschreiben mit denselben zwei Buchstaben.
+= Marcy moves over a little. Now two women are sitting at the same microphone, and both of them sign with the same two letters.
+marlies: Guten Abend, meine Damen und Herren. Hier spricht Marlies Engel. Ich war in diesem Haus die Ansagerin.
+= Good evening, ladies and gentlemen. This is Marlies Engel. I used to be the announcer in this house.
+marlies: Die dritte Zeile hieß: Der Mörder hielt das Messer. Aber wer hielt die
+= The third line was: The murderer held the knife. But who held the
+Sie atmet ein. Man hört es bis hinunter in die Stadt.
+= She breathes in. You can hear it all the way down in the town.
+marlies: Schere?
+= scissors?
+Hedda bewegt die Lippen mit. Sie nickt, ganz knapp. Es ist wohl das größte Lob, das es in dieser Regie je gegeben hat.
+= Hedda moves her lips along with it. She nods, very briefly. It is probably the highest praise there has ever been in this control room.
+marlies: Den Umschlag mit dem halben Blatt habe ich getragen. Er war offen. Man hat mich gefragt, ob ich nicht wissen möchte, was darin ist. Ich habe gesagt: Nein, danke. Das war mein ganzer Beitrag. Zwei Wörter. Ich war sehr höflich.
+= I carried the envelope with the half page. It was open. I was asked whether I wouldn’t like to know what was in it. I said: No, thank you. That was my whole contribution. Three words. I was very polite.
+marcy: Das war schön geatmet.
+= That was beautifully breathed.
+marlies: Es hat mir jemand beigebracht. Ihnen ja auch.
+= Somebody taught me. The same somebody taught you.
+Jetzt sehen beide durch die Scheibe zu Hedda. Hedda schaut auf ihre Regler, als gäbe es dort etwas zu reparieren.
+= Now they both look through the glass at Hedda. Hedda is looking at her faders as if something there needed mending.
++personen marlies=am_glas_innen
+
+// ----- Fünfte Lücke: Jutta
+@ereignis luecke5 wenn=ereignis:voll4
+# Eine Zahl fehlt
+= A number is missing
+marcy: Und jetzt kommen wir in dieses Jahr. August, die heißeste Nacht. Eine Kleingartenanlage und eine Kasse, die stimmt. Beleg vierhundertzehn. Beleg vierhundertelf. Beleg vierhundertdreizehn.
+= And now we come to this year. August, the hottest night. A garden colony and a cash box that adds up. Receipt four hundred and ten. Receipt four hundred and eleven. Receipt four hundred and thirteen.
+Sie liest die Zahlen langsam vor, wie jemand, der eine Treppe hinuntergeht und weiß, dass eine Stufe fehlt.
+= She reads the numbers slowly, like somebody walking down a staircase and knowing that one step is missing.
+milo: Leitung Seidel leuchtet! Die Dame will zuerst einen Beleg für das Gespräch.
+= Line Seidel is lit! The lady wants a receipt for the call first.
+@ziel z_jutta11 wenn=ereignis:luecke5 fertig=ereignis:voll5
+# Jutta ruft auf Leitung Seidel an. Stell sie durch.
+= Jutta is calling on line Seidel. Put her through.
+? An der Vermittlung in der Regie steckst du den Stecker um.
+= Move the plug on the switchboard in the control room.
+@stelle leitung12 ort=vermittlung_sechs wenn=ereignis:luecke5,!ereignis:voll5
+# Leitung Seidel
+= Line Seidel
+Die Buchse ist mit Watte gepolstert. Der Stecker gleitet hinein, ohne das kleinste Klicken.
+= The socket is padded with cotton wool. The plug slides in without the slightest click.
++griff jutta11
+# Jutta durchstellen
+= Put Jutta through
+Milo schreibt sorgfältig: „Ein Gespräch, neun Cent.“ Er unterschreibt und macht einen Durchschlag.
+= Milo writes carefully: “One call, nine cents.” He signs it and makes a carbon copy.
+@ereignis voll5 wenn=griff:leitung12.jutta11 gibt=a11_ja
+# Vierhundertzwölf
+= Four hundred and twelve
+jutta: Guten Abend. Hier ist Jutta. Ich habe neun Minuten, jede kostet neun Cent, und ich bezahle selbst.
+= Good evening. This is Jutta. I have nine minutes, each of them costs nine cents, and I’m paying myself.
+jutta: Es fehlt Beleg vierhundertzwölf. Das ist kein Kuchen und kein Lampion. Das ist ein Gesicht aus schwarzem Papier. Auf der Rückseite stehen fünf Unterschriften. Die letzte lautet: M. Ellison.
+= Receipt four hundred and twelve is missing. It isn’t a cake and it isn’t a paper lantern. It’s a face made of black paper. There are five signatures on the back. The last one reads: M. Ellison.
+Niemand sagt etwas. Man hört Jutta umblättern.
+= Nobody says a word. You can hear Jutta turning a page.
+jutta: Ich möchte nur wissen, ob die Buchung stimmt.
+= I’d just like to know whether the entry is correct.
+Marlies ist ganz still. Marcy zieht das Mikrofon zu sich heran, einen Fingerbreit.
+= Marlies is quite still. Marcy draws the microphone towards her, by the width of a finger.
+marcy: Ja. Sie stimmt.
+= Yes. It is correct.
+marcy: Es gibt ein Büro, das halbe Blätter hinlegt. Seit über hundertdreißig Jahren. Man nennt es das Kontor. Es hat eine einzige Mitarbeiterin, und ihr schlaft seit vierzig Jahren bei ihr ein. Das bin ich.
+= There is an office that leaves half pages lying about. It has done so for more than a hundred and thirty years. It is called The Counting House. It has one single employee, and you have been falling asleep to her for forty years. That’s me.
+jutta: Danke. Dann kann ich das abheften.
+= Thank you. Then I can file that.
+Sie legt auf. Danach ist es im Haus sehr still. Es ist nicht die schöne Sorte.
+= She hangs up. After that it is very quiet in the house. It isn’t the nice kind.
+@fakt a11_ja aussage bleibt
+# „Das bin ich.“
+= “That’s me.”
+Marcy Ellison hat es live gesagt, vor hundert Zeugen und einem ganzen Land: Sie ist das Kontor. Eine andere Mitarbeiterin gibt es nicht. Sie hat es zugegeben, sobald jemand danach gefragt hat.
+= Marcy Ellison said it live, in front of a hundred witnesses and a whole country: she is The Counting House. There is no other employee. She admitted it as soon as somebody asked.
+
+// ----- Der Saal steht auf
+@ereignis saal11 wenn=ereignis:voll5 zu=foyermitte_oben
+# Klappstuhl vierzehn
+= Folding chair fourteen
+Als du ins Foyer kommst, sieht dich niemand an. Alle sehen auf eine Frau mit roter Mütze. Sie ist aufgestanden, und ihr Stuhl hat sich hinter ihr zugeklappt.
+= When you come into the foyer nobody looks at you. They are all looking at a woman in a red hat. She has stood up, and her chair has folded itself shut behind her.
+Sie hält einen Zettel hoch. Er ist so oft gefaltet worden, dass er fast nur noch aus Falten besteht. Can hält ihr das Mikrofon hin. Er macht das sehr behutsam, wie bei einem scheuen Tier.
+= She is holding up a slip of paper. It has been folded so many times that it hardly consists of anything but folds. Can holds the microphone out to her. He does it very gently, as you would with a shy animal.
+gast11: So einen habe ich auch. Seit neun Jahren. Von meinem Mann. „Ich kann nicht mehr mit dir“, steht da. Sonst nichts. Ist der von Ihnen?
+= I’ve got one of those too. For nine years. From my husband. “I can’t go on with you,” it says. Nothing else. Is this one of yours?
+marcy: Ja.
+= Yes.
+Im ganzen Foyer knarren Stühle.
+= All over the foyer chairs are creaking.
+gast11: Und wie geht er weiter?
+= And how does it go on?
+Aus dem Lautsprecher kommt lange nichts.
+= For a long time nothing comes from the loudspeaker.
+marcy: Drittes Regal, zweites Brett. Ich weiß es auswendig. Aber Sie sollten es nicht von mir hören. Sie sollten es in der Hand halten.
+= Third bookcase, second shelf. I know it by heart. But you shouldn’t hear it from me. You should hold it in your hand.
+Da steht der Nächste auf. Dann noch einer. Am Ende stehen sechs Leute im Foyer, jeder mit einem halben Blatt. Hundert andere überlegen, ob sie jetzt gehen sollten.
+= Then the next one stands up. Then another. In the end six people are standing in the foyer, each with half a page. The rest are wondering whether they ought to leave now.
+Frank geht zur großen Glastür und macht sie auf. Es schneit herein.
+= Frank walks over to the big glass door and opens it. Snow blows in.
+frank: Wer gehen will, kann gehen. Ich halt auf.
+= Anybody who wants to leave can leave. I’ll hold it.
+Man hört den Wind. Man hört die Uhr. Niemand geht. Frau Nothnagel sagt, es ziehe.
+= You can hear the wind. You can hear the clock. Nobody leaves. Mrs. Nothnagel says there is a draught.
+merle: Wir holen sie! Fatma, du nimmst links! Herr Wenk, den Wäschewagen!
+= We’ll fetch them! Fatma, you take the left! Mr. Wenk, the laundry cart!
++personen frank=an_der_terrassentuer merle=am_ende_der_regale fatma=vor_den_regalen wenk=an_den_buendeln
+
+@neu gast11 coat=#6d4a52 hair=#7a6a5c hat=none build=normal outfit=dress gender=w
+# Eine Frau mit roter Mütze
+= A woman in a red hat
+* Klappstuhl vierzehn
+= Folding chair fourteen
+
+@ziel z_haelften11 wenn=ereignis:saal11 fertig=ereignis:ganz11
+# Sechs Leute warten auf ihre andere Hälfte. Such sie im Archiv.
+= Six people are waiting for their other halves. Look for them in the archive.
+? Das Archiv liegt hinter dem Schreibzimmer. Merle und Fatma sind schon dort.
+= The archive is behind the typing room. Merle and Fatma are already there.
+? Alles, was sie finden, landet auf dem Lesetisch.
+= Everything they find ends up on the reading table.
+@stelle lesetisch11 ort=lesetisch_archiv wenn=ereignis:saal11,!raetsel:r_haelften11
+# Der Lesetisch
+= The reading table
+Sechs Blätter liegen unter der Lampe. Merle ist außer Atem und sehr glücklich. „Sie hat alles sortiert“, flüstert sie. „Nach dem Wort, das fehlt!“
+= Six pages are lying under the lamp. Merle is out of breath and very happy. “She’s sorted everything,” she whispers. “By the missing word!”
++griff paaren11 raetsel=r_haelften11
+# Die Hälften zusammenlegen
+= Put the halves together
+@raetsel r_haelften11 art=zuordnen
+# Sechs halbe Sätze
+= Six half sentences
+Links steht, was die Leute mitgebracht haben. Rechts liegt, was hier oben im Regal stand.
+= On the left is what people have brought with them. On the right is what was on the shelves up here.
++links
+Ich kann nicht mehr mit dir
+= I can’t go on with you
+Bitte komm nicht zu meinem Geburtstag
+= Please don’t come to my birthday party
+Ihr Sohn ist mir leider heute wieder
+= I’m sorry to say that today your son once again
+So wie dich habe ich noch keine Schwester
+= I have never known a sister who
+Der Hund muss weg
+= The dog has to go
+Wir werden Sie nicht vermissen
+= We shall not miss you
++rechts
+Karten spielen. Du mogelst, und ich merke es immer erst im Bett.
+= playing cards. You cheat, and I only ever notice in bed.
+mit leeren Händen. Bring deine Gitarre mit!
+= empty-handed. Bring your guitar!
+aufgefallen, weil er drei Kindern die Schuhe zugebunden hat.
+= caught my eye, because he tied three children’s shoelaces.
+so laut lachen gehört. Mach das bitte bei meiner Hochzeit auch.
+= laughs as loudly as you. Please do that at my wedding too.
+von der Heizung. Er schwitzt so, und er traut sich nicht, es zu sagen.
+= and lie somewhere else. The radiator is too hot, and he doesn’t dare to say so.
+müssen, denn wir kommen Sie jeden Sonntag besuchen.
+= because we are coming to visit you every Sunday.
+? Lies laut. Der Satz muss über den Schnitt laufen, ohne zu stolpern.
+= Read aloud. The sentence has to run across the cut without stumbling.
+? Zu einer Einladung bringt man etwas mit. Und mancher liegt gern zu warm.
+= You bring something along to a party. And some like to lie where it’s too warm.
+! Fatma hält zwei Hälften gegen die Lampe. Der Schnitt ist so gerade, dass man ihn nicht mehr sieht. „Sie hat die richtig gut geschnitten“, sagt sie. „Das ist ja das Gemeine. Sie passen auch richtig gut wieder zusammen.“
+= Fatma holds two halves up to the lamp. The cut is so straight that you can’t see it any more. “She really cut these well,” she says. “That’s the mean thing about it. They go back together really well too.”
+
+@gespraech merle wenn=ereignis:saal11,!ereignis:luecke6
+Merle hat Staub auf der Nase und eine Trittleiter unter dem Arm.
+= Merle has dust on her nose and a stepladder under her arm.
++thema wut11
+# Bist du wütend auf sie?
+= Are you angry with her?
+merle: Ich such die ganze Zeit danach. Die Wut müsste irgendwo bei W stehen.
+= I’ve been looking for it the whole time. My anger ought to be somewhere under A.
+Sie zieht eine Schublade auf und wieder zu.
+= She pulls a drawer open and pushes it shut again.
+merle: Sie hat jedes einzelne Blatt gebügelt. Wer macht denn so was? Wer schneidet was ab und bügelt es dann?
+= She ironed every single page. Who does that? Who cuts something off and then irons it?
++nichts
+merle: Steht bestimmt hier. Gib mir zehn Jahre.
+= It’s bound to be in here. Give me ten years.
+merle: Frag mich morgen. Heute les ich nur die Enden.
+= Ask me tomorrow. Today I’m only reading the endings.
+@gespraech fatma wenn=ereignis:saal11,!ereignis:luecke6
+Fatma steht vor dem Regal mit den halben Zeugnissen. In ihrer Hand ist eines, das sie nicht wieder hineinstellt.
+= Fatma is standing in front of the shelf with the half references. There is one in her hand that she isn’t putting back.
++thema wem11
+# Wem gehört das?
+= Whose is that?
+fatma: Keine Ahnung. Aber die zweite Hälfte ist so lieb. Ich kann die doch nicht einfach wieder ins Regal tun. Das wär ja, als würd ich’s noch mal abschneiden.
+= No idea. But the second half is so kind. I can’t just put it back on the shelf. That would be like cutting it off all over again.
+fatma: Hedda hat doch Bücher darüber. Neunundneunzig Stück. Da steht drin, wem was fehlt.
+= Hedda has books about all this, doesn’t she? Ninety-nine of them. They say who’s missing what.
+Sie sieht die Regale entlang. Es sind sehr viele Regale. Ihr denkt beide dasselbe und sagt es nicht, weil es so groß ist.
+= She looks along the shelves. There are a great many shelves. You are both thinking the same thing, and you don’t say it because it is so big.
++nichts
+fatma: Halt mal kurz. Nein, mit beiden Händen.
+= Hold this a second. No, with both hands.
+fatma: Gleich. Ich muss das hier erst zu Ende lesen.
+= In a minute. I have to read this one to the end first.
+
+@ereignis ganz11 wenn=raetsel:r_haelften11 gibt=a11_sechs zu=foyermitte_oben
+# Sechs ganze Sätze
+= Six whole sentences
+Herr Wenk schiebt den Wäschewagen durchs Foyer wie ein Kellner. Sechs Leute nehmen sich, was ihnen gehört.
+= Mr. Wenk pushes the laundry cart through the foyer like a waiter. Six people take what belongs to them.
+Die Frau mit der roten Mütze legt die beiden Hälften aneinander. Sie liest. Dann liest sie es noch einmal, mit dem Finger.
+= The woman in the red hat puts the two halves together. She reads. Then she reads it again, with her finger.
+gast11: Karten spielen.
+= Playing cards.
+Sie sieht sich um, als müsste das jemand bestätigen.
+= She looks round as if somebody had to confirm it.
+gast11: Er wollte bloß nicht mehr mit mir Karten spielen!
+= He just didn’t want to play cards with me any more!
+Hinten lacht ein Mann laut auf und hält sich sofort den Mund zu. Er hält eine Hochzeitseinladung in der Hand. Sie ist elf Jahre alt.
+= At the back a man laughs out loud and claps his hand over his mouth at once. He is holding a wedding invitation. It is eleven years old.
+gast11: Gibt es hier ein Telefon?
+= Is there a telephone here?
+milo: Leitung Crane ist frei! Da kommt man allerdings immer ein bisschen zu spät.
+= Line Crane is free! Only you’re always a bit late on that one.
+gast11: Das macht nichts. Das bin ich ja schon.
+= That doesn’t matter. I already am.
+Sie geht telefonieren. Niemand hat das Foyer verlassen. Frank wartet noch einen Augenblick, dann macht er die Tür zu.
+= She goes to make her call. Nobody has left the foyer. Frank waits a moment longer, then he closes the door.
++personen fatma=hinter_stuhl_drei merle=hinter_stuhl_fuenf wenk=an_den_buegeln frank=hinter_stuhl_sechs
+
+@fakt a11_sechs aussage bleibt
+# Sechs Blätter sind jetzt Post
+= Six pages are post now
+Sechs Leute haben heute Abend ihre andere Hälfte bekommen, aus Marcys Regalen. Marcy wusste bei jeder auswendig, wo sie steht. Im Archiv fehlen jetzt sechs Blätter von einundvierzig Tonnen.
+= Tonight six people were given their other halves, from Marcy’s shelves. For every single one Marcy knew by heart where it was. The archive is now short of six pages out of forty-one tonnes.
+
+// ----- Sechste Lücke: Herr Schneider
+@ereignis luecke6 wenn=ereignis:ganz11
+# Vorige Woche war
+= Last week there was
+Aus allen Lautsprechern kommt wieder Marcys Stimme. Sie ist ein wenig heiser.
+= Marcy’s voice comes from all the loudspeakers again. It is a little hoarse.
+marcy: Danke, dass ihr noch da seid. Ich hätte das verstanden. Sechste Karte. November, ein altes Schloss. Herr Schneider hat mir etwas auf Band gesprochen, und mitten im Satz macht es klick. „Vorige Woche war“, sagt er.
+= Thank you for still being here. I would have understood. Sixth card. November, an old castle. Mr. Schneider recorded something for me, and in the middle of a sentence there is a click. “Last week there was,” he says.
+marcy: Das Klicken war ich.
+= The click was me.
+Am langen Tisch im Studio hebt Herr Schneider den Kopf. Er hat nicht geschlafen. Er hat nur sehr gründlich zugehört, mit geschlossenen Augen.
+= At the long table in the studio Mr. Schneider raises his head. He hasn’t been asleep. He was only listening very thoroughly, with his eyes shut.
+schneider: Den Satz habe ich zu Ende gesprochen! Ich spreche alle Sätze zu Ende!
+= I finished that sentence! I finish all my sentences!
+can: Ich hab die Folge. Ich hab alle Folgen! Und im Körbchen neben ihrem Mikro liegen die Schnipsel. Sie hat die nicht mal weggeschmissen.
+= I’ve got that programme. I’ve got all of them! And the snippets are in the little basket next to her mike. She didn’t even throw them away.
++personen can=an_der_tonbandmaschine
+@ziel z_schneider11 wenn=ereignis:luecke6 fertig=ereignis:voll6
+# Setz Herrn Schneiders Satz wieder zusammen. Can wartet an der Tonbandmaschine.
+= Put Mr. Schneider’s sentence back together. Can is waiting by the tape machine.
+? Die Tonbandmaschine steht in der Regie, ganz links oben.
+= The tape machine is in the control room, at the top left.
+@stelle band11 ort=tonbandmaschine wenn=ereignis:luecke6,!raetsel:r_schnipsel11
+# Das Körbchen mit den fünf Sekunden
+= The basket with the five seconds
+Marlies hat es aus der Kabine herausgereicht. Darin liegen kurze braune Bandstücke, jedes mit einer Büroklammer und einem Namen. Auf der Maschine lag noch die Spule mit der Aufschrift „Falls nein“. Marlies hat sie heruntergenommen und ins Regal gestellt, das Schild zur Wand. „Damit sie uns nicht so ansieht“, sagt sie.
+= Marlies has passed it out of the booth. Inside are short brown pieces of tape, each with a paper clip and a name. The reel marked “If no” was still on the machine. Marlies has taken it off and put it on the shelf, label to the wall. “So that it doesn’t look at us like that,” she says.
++griff einsetzen11 raetsel=r_schnipsel11
+# Das fehlende Stück einsetzen
+= Put the missing piece in
+@raetsel r_schnipsel11 art=handgriff
+# Es macht klick
+= There is a click
+Such die Stelle, an der die Uhr stolpert, und setz das richtige Stück ein.
+= Find the place where the clock stumbles and put the right piece in.
+$ handgriff: "tonband"
++satz schneider knackt=ja
+# Herr Schneider, auf Band
+= Mr. Schneider, on tape
+Ich wische jeden Morgen Staub. Ich schließe jeden Abend ab.
+= I dust it every morning. I lock up every evening.
++satz schneider schnitt=ja
+# Herr Schneider, auf Band
+= Mr. Schneider, on tape
+Vorige Woche war
+= Last week there was
++satz schneider
+# Herr Schneider, auf Band
+= Mr. Schneider, on tape
+gar nichts Besonderes. Bei mir ist nie etwas Besonderes.
+= nothing special at all. There is never anything special here.
++schnipsel schneider nach=1
+# Büroklammer: Schneider
+= Paper clip: Schneider
+eine Dame vom Radio da, mit schöner Schrift und einer Schere in der Hand. Sonst war
+= a lady from the radio, with beautiful handwriting and a pair of scissors in her hand. Apart from that there was
++schnipsel rojda
+# Büroklammer: Rojda
+= Paper clip: Rojda
+Aufgabe von den Nachteulen, Nummer neunzig.
+= challenge for the night owls, number ninety.
+! Can schüttelt den Kopf. „Das ist Rojda. Die kommt erst in der zweiten Folge.“
+= Can shakes his head. “That’s Rojda. She isn’t on until the second programme.”
++schnipsel nachtweih
+# Büroklammer: Nachtweih
+= Paper clip: Nachtweih
+Es steht auch noch ein Satz darunter.
+= There is another sentence underneath it, too.
+! Hinter dieser Stimme ticken vierzig Uhren. Bei Herrn Schneider tickt nur eine, und die geht nach.
+= Forty clocks are ticking behind this voice. At Mr. Schneider’s there is only one, and it’s slow.
++ende
+Can klebt den Streifen fest und fährt mit dem Daumen darüber. „So“, sagt er. „Der hat jetzt sieben Wochen auf seine Mitte gewartet.“
+= Can sticks the strip down and runs his thumb over it. “There,” he says. “That’s been waiting seven weeks for its middle.”
+? Das Knacken am Anfang ist nur ein Knacken. Achte auf die Uhr.
+= The crackle at the start is only a crackle. Listen to the clock.
+? Er sagt „Vorige Woche war“. Wer war da?
+= He says “Last week there was”. Who was?
+@ereignis voll6 wenn=raetsel:r_schnipsel11 zu=am_glas
+# Eine Dame vom Radio
+= A lady from the radio
+Hedda schiebt den Regler hoch, und der ganze Satz läuft durch die Stadt, ohne einen einzigen Hopser.
+= Hedda pushes up the fader, and the whole sentence runs through the town without a single hop.
+schneider: Na also. Sag ich doch. Eine Dame vom Radio, mit einer Schere in der Hand.
+= There you are. That’s what I said. A lady from the radio with a pair of scissors in her hand.
+Man hört, wie er nachdenkt. Es dauert. Er schließt auch dabei immer gründlich ab.
+= You can hear him thinking. It takes a while. He is always thorough about locking up there, too.
+schneider: Moment. Das sind ja Sie!
+= Just a moment. That’s you!
+marcy: Ja, Herr Schneider.
+= Yes, Mr. Schneider.
+schneider: Sie haben mein Profil gelobt!
+= You praised my profile!
+marcy: Das war nicht gelogen.
+= That wasn’t a lie.
+schneider: So.
+= I see.
+Im Foyer warten hundert Leute darauf, dass er wütend wird. Er wartet offenbar auch darauf.
+= In the foyer a hundred people are waiting for him to get angry. Apparently he is waiting for it too.
+schneider: Dann haben Sie wenigstens davon etwas verstanden. Von der Studentin verstehen Sie gar nichts. Der habe ich nämlich Handschuhe geben wollen. Schreiben Sie das auf Ihre Karte.
+= Then at least you know something about that. You know nothing at all about the student. I wanted to give her gloves, you see. Write that on your card.
+marcy: Steht schon da. Es stand die ganze Zeit da.
+= It’s already there. It was there the whole time.
++personen can=am_foyerpult
+
+// ----- Siebte Lücke: Rojda
+@ereignis luecke7 wenn=ereignis:voll6 zu=regiemitte
+# Leitung Ellison
+= Line Ellison
+marcy: Siebte Karte. Eine Burg im Eisnebel, ein Taler und ein Zettel. Hingelegt hat ihn
+= Seventh card. A castle in freezing fog, a thaler and a note. It was put there by
+Sie kommt nicht dazu aufzuhören. Das fünfte Lämpchen springt an, ohne dass Milo etwas berührt.
+= She doesn’t get round to stopping. The fifth lamp comes on without Milo touching anything.
+milo: Die hat sich selbst durchgestellt!
+= She’s put herself through!
+rojda: Marcy? Hier ist Rojda. Ich sitze am Sender. Ja, ich weiß, ich hab Urlaub. Aber irgendwer muss ja aufpassen, dass du heute nicht rausfliegst.
+= Marcy? This is Rojda. I’m at the transmitter. Yes, I know I’m on holiday. But somebody has to make sure you don’t get cut off tonight.
+Marcy legt die Hand flach auf den Tisch.
+= Marcy lays her hand flat on the table.
+marcy: Guten Abend, Rojda.
+= Good evening, Rojda.
+rojda: Also. Der Zettel, das war doch die Aufgabe von den Nachteulen, Nummer neunzig. Ich hab ihn hingelegt. Ich hab gesehen, dass noch ein zweiter dranhing, und ich hab’s keinem gesagt. Jetzt hab ich’s gesagt.
+= Right. The note, that was the challenge for the night owls, number ninety. I put it there. I saw that there was a second one stuck to it, and I didn’t tell anybody. Now I have.
+marcy: Danke.
+= Thank you.
+rojda: Das hast du damals rausgeschnitten, damit keiner böse auf mich ist. Oder?
+= You cut that out so that nobody would be angry with me. Didn’t you?
+marcy: Auch.
+= That too.
+Man hört Rojda schlucken. Dreißig Kilometer Draht liegen dazwischen, und man hört es trotzdem.
+= You can hear Rojda swallow. There are thirty kilometres of wire in between, and you can hear it all the same.
+rojda: Ich hab jahrelang deine Bänder eingelegt. Ich hätt alles für dich gemacht. Warum hast du mich nicht einfach
+= I’ve been threading your tapes for years. I’d have done anything for you. Why didn’t you just
+Es ist still. Marcy hat den Kopf gehoben. Sie sieht aus wie jemand, der auf einem Bahnsteig einen Zug hört.
+= It is quiet. Marcy has raised her head. She looks like somebody on a platform who can hear a train.
+rojda: Ach, egal. Ist schon gut. Du hast heute genug um die Ohren.
+= Oh, never mind. It’s all right. You’ve got enough on your plate tonight.
+Es knackt. Das Lämpchen geht aus.
+= There is a click. The little lamp goes out.
+Marcy schreibt „Ganz“ auf die siebte Karte. Sie sieht es sich eine Weile an. Dann streicht sie es wieder durch.
+= Marcy writes “Whole” on the seventh card. She looks at it for a while. Then she crosses it out again.
+@fakt f_egal11 aussage amRand
+# „Ach, egal.“
+= “Oh, never mind.”
+Rojda wollte Marcy etwas fragen und hat es mitten im Satz gelassen. Sie hat es freundlich gemeint. Marcy hat das Wort „Ganz“ wieder durchgestrichen.
+= Rojda wanted to ask Marcy something and dropped it in the middle of a sentence. She meant it kindly. Marcy crossed out the word “Whole” again.
+// ============================================================= Dritter Akt: Die achte Karte
+@ziel z_achte11 wenn=ereignis:luecke7 fertig=ereignis:achte11
+# Eine Karte ist noch übrig. Geh ans Glas.
+= There is one card left. Go to the glass.
+? Die Scheibe ist rechts, neben der gepolsterten Tür.
+= The glass is on the right, next to the padded door.
+@stelle glas12 ort=am_glas wenn=ereignis:luecke7,!ereignis:achte11
+# Die achte Karte
+= The eighth card
+Marcy hält sie mit beiden Händen, wie man ein Foto hält, das nicht knicken soll. Vor ihr liegen sieben Karten mit der Schrift nach oben. Auf sechs davon steht „Ganz“.
+= Marcy is holding it in both hands, the way you hold a photograph that mustn’t bend. In front of her lie seven cards, face up. Six of them say “Whole”.
++griff nahe11
+# Näher an die Scheibe treten
+= Step closer to the glass
+Sie sieht kurz auf. Dann sieht sie wieder auf die Karte. Im Studio hört Frau Sommerfeld auf zu spielen, mitten im Takt. Es passt gerade kein Klavier dazu.
+= She glances up. Then she looks at the card again. In the studio Mrs. Sommerfeld stops playing, in the middle of a bar. A piano doesn’t fit right now.
+
+@ereignis achte11 wenn=griff:glas12.nahe11 zu=am_glas
+# Und dann
+= And then
+marcy: Achte Karte. Florida, neunzehnhundertsechsundachtzig. Ein Motel, ein Sturm und eine Reporterin. Sie war neunundzwanzig und hielt sich für sehr aufmerksam.
+= Eighth card. Florida, nineteen eighty-six. A motel, a storm and a reporter. She was twenty-nine and thought of herself as very observant.
+marcy: Ihr kennt den Fall. Ihr kennt das Klavier und den Eimer und den Pelikan. Auf dieser Karte steht etwas, was ich im Herbst nicht erzählt habe.
+= You know the case. You know the piano and the bucket and the pelican. There is something on this card that I didn’t tell you in the autumn.
+marcy: Am Freitag, um Viertel nach fünf, legt die Reporterin ihren Rekorder unter eine Liege am Becken. Sie will den Regen aufnehmen. Es regnet aber noch nicht. Und über der Liege steht ein Fenster offen.
+= On the Friday, at a quarter past five, the reporter puts her recorder under a sun lounger by the pool. She wants to tape the rain. But it isn’t raining yet. And above the lounger there is an open window.
+marcy: Um elf in der Nacht hört sie das Band ab. Fünf Minuten lang rascheln Palmen. Zehn Minuten lang. Fünfzehn. Und dann
+= At eleven that night she plays the tape back. For five minutes there are palm trees rustling. For ten. For fifteen. And then
+Sie legt die Karte hin. Sie schaut geradeaus durch das Glas. Es ist das erste Mal an diesem Abend, dass sie dabei nicht lächelt.
+= She puts the card down. She looks straight ahead through the glass. It is the first time this evening that she isn’t smiling.
+Zwei Sekunden. Drei. Irgendwo im Foyer rutscht jemand auf seinem Stuhl herum.
+= Two seconds. Three. Somewhere in the foyer somebody shifts on their chair.
+petersen: Also, ich fand das bis hierher sehr schön!
+= Well, I thought that was lovely so far!
+brenner: Sie müssen das nicht erzählen, wenn es Ihnen schwerfällt. Wirklich nicht!
+= You don’t have to tell us if it’s hard for you. You really don’t!
+Jemand fängt an zu klatschen. Dann klatschen alle, das ganze Foyer, neunzig Leute. Es ist warm gemeint. Es klingt, als ginge irgendwo leise eine Tür zu.
+= Somebody starts to clap. Then everyone is clapping, the whole foyer, ninety people. It is kindly meant. It sounds as if a door were closing softly somewhere.
+marcy: Danke. Das ist sehr freundlich.
+= Thank you. That is very kind.
+Hedda beugt sich zu dir. Sie flüstert nicht. In einer Regie darf man laut reden.
+= Hedda leans over to you. She doesn’t whisper. You can talk out loud in a control room.
+hedda: Den Satz kenne ich. Den hat sie von mir. Jetzt, junger Mensch. Solange sie noch klatschen.
+= I know that line. She got it from me. Now, my dear. While they are still clapping.
+
+@ziel z_taste11 wenn=ereignis:achte11 fertig=ereignis:zehn_s11
+# Alle sind freundlich. Niemand fragt. Frag du.
+= Everyone is being kind. Nobody is asking. You ask.
+? Am linken Regiepult ist eine Sprechtaste. Sie führt direkt in Marcys Kopfhörer.
+= There is a talkback button on the left-hand desk. It goes straight to Marcy’s headphones.
+@stelle taste11 ort=regiepult_links wenn=ereignis:achte11,!ereignis:frage11
+# Die Sprechtaste
+= The talkback button
+Sie ist rund und schwarz und an einer Stelle ganz blank. Da lag zwanzig Jahre lang Heddas Zeigefinger. Wer sie drückt, den hört Marcy. Und heute hören ihn alle anderen auch.
+= It is round and black, and worn quite shiny in one spot. That is where Hedda’s forefinger used to rest, for twenty years. Whoever presses it, Marcy can hear them. And tonight so can everyone else.
++griff druecken11
+# Die Taste drücken
+= Press the button
+Es knackt. Das Klatschen hört auf, als hätte es jemand abgeschnitten. Marcy hat den Kopf gehoben.
+= There is a click. The clapping stops as if somebody had cut it off. Marcy has raised her head.
+
+@ereignis frage11 wenn=griff:taste11.druecken11
+# Hundert Leute hören zu
+= A hundred people are listening
+Du hast acht Akten gelesen, zehn Wochen gesucht und fast hundert Fragen aufgeschrieben. Es darf nur eine sein. Sie muss kurz sein. Du hast nicht viel Luft.
+= You have read eight case files, searched for ten weeks and written down nearly a hundred questions. It can only be one. It has to be short. You haven’t got much breath.
++wahl
+# Was fragst du?
+= What do you ask?
+++option ja11 gibt=g_elf_ja
+# „Ja?“
+= “Yes?”
+Marcys Bleistift fällt ihr hinter dem Ohr heraus. Sie merkt es nicht. Zwei Buchstaben und ein Haken. Es ist die kürzeste Frage, die es gibt, und sie passt genau in die Lücke.
+= Marcy’s pencil drops from behind her ear. She doesn’t notice. Three letters and a hook. There is hardly a shorter question in the world, and it fits the gap exactly.
+++option was11 gibt=g_elf_was
+# „Was war in den vier Minuten?“
+= “What was in the four minutes?”
+Sie nickt, ganz langsam. So nickt man an der Tür, wenn auf dem Paket wirklich der eigene Name steht.
+= She nods, very slowly. It is how you nod at the front door when the name on the parcel really is your own.
+++option warum11 gibt=g_elf_warum
+# „Warum haben Sie es niemandem gesagt?“
+= “Why didn’t you tell anyone?”
+Sie blinzelt, als hätte jemand in einem dunklen Zimmer Licht gemacht. Es ist keine freundliche Frage. Sie sieht erleichtert aus.
+= She blinks as if somebody had switched on a light in a dark room. It is not a kind question. She looks relieved.
+
+@fakt a11_gefragt aussage bleibt
+# Endlich gefragt
+= Asked at last
+Du hast Marcy Ellison live gefragt, was auf der achten Karte fehlt. Vor vierzig Jahren saß schon einmal die Detektei neben ihr, und da ist es nicht passiert. Sie hat eingeatmet. Sie wollte antworten.
+= You asked Marcy Ellison, live on air, what is missing from the eighth card. Forty years ago the agency was sitting next to her once before, and it didn’t happen. She breathed in. She was going to answer.
+
+@ereignis zehn_s11 wenn=wahl:frage11=ja11|wahl:frage11=was11|wahl:frage11=warum11 gibt=a11_gefragt,f_kasten11
+# Zehn Sekunden
+= Ten seconds
+Marcy macht den Mund auf. Es kommt nichts. Das macht nichts. Man soll fragen, und dann soll man warten.
+= Marcy opens her mouth. Nothing comes. That’s all right. You should ask, and then you should wait.
+Drei Sekunden. Vier. Im Foyer hält Herr Petersen sich selbst die Hand vor den Mund.
+= Three seconds. Four. In the foyer Mr. Petersen is holding his hand over his own mouth.
+Sechs. Frau Sommerfeld hebt die Finger über die Tasten und lässt sie wieder sinken. Sie will nicht stören.
+= Six. Mrs. Sommerfeld raises her fingers above the keys and lets them sink again. She doesn’t want to intrude.
+Acht. Marcy atmet ein.
+= Eight. Marcy breathes in.
+Neun.
+= Nine.
+Am Rand des Regiepults, in einem kleinen grauen Kasten, macht es klick.
+= At the edge of the mixing desk, inside a small grey box, something goes click.
+nachtradio: Und dann nichts weiter. Das war die achte Karte. Mehr steht nicht darauf.
+= And then nothing else. That was the eighth card. There is no more on it.
+Es ist Marcys Stimme. Sie ist warm und ganz ruhig, und sie kommt von der anderen Seite des Raums. Hinter der Scheibe hat Marcy die Lippen nicht bewegt.
+= It is Marcy’s voice. It is warm and perfectly calm, and it is coming from the other side of the room. Behind the glass Marcy hasn’t moved her lips.
+nachtradio: Niemand hat gefragt. Das ist nicht schlimm. Das tut fast nie jemand.
+= Nobody asked. That’s all right. Hardly anyone ever does.
+Über der Scheibe geht die rote Lampe aus.
+= Above the glass the red light goes out.
+
+@fakt f_kasten11 ding
+# Zehn Sekunden waren zu kurz
+= Ten seconds were too short
+Du hast gefragt, und Marcy hat Luft geholt. Nach zehn Sekunden Stille hat der graue Kasten von selbst das Band gestartet. „Falls nein.“ Jetzt hört die ganze Stadt die Marcy von gestern.
+= You asked, and Marcy took a breath. After ten seconds of silence the grey box started the tape all by itself. “If no.” Now the whole city is listening to yesterday’s Marcy.
+
+@ereignis aufgeraeumt11 wenn=ereignis:zehn_s11 zu=am_glas
+# Can hat aufgeräumt
+= Can has tidied up
+can: Nein! Nein, nein, nein! Wieso läuft das?
+= No! No, no, no! Why is that running?
+Er kommt aus dem Foyer gerannt und bleibt vor der Tonbandmaschine stehen. Die Spule dreht sich, sehr gleichmäßig.
+= He comes racing in from the foyer and stops in front of the tape machine. The reel is turning, very steadily.
+can: Ich hab bloß aufgeräumt! Nach dem Satz von Herrn Schneider! Die Maschine war leer, und im Regal stand eine Spule mit dem Etikett nach hinten. Ich dachte, die gehört da drauf!
+= I only tidied up! After Mr. Schneider’s line! The machine was empty, and there was a reel on the shelf with its label facing the wall. I thought that was where it belonged!
+hedda: Heute Abend um zwanzig vor acht hast du mitten in Mitternacht angefangen. Davor sind zwanzig Minuten Band. Die hören wir jetzt.
+= This evening, at twenty to eight, you started it right in the middle of midnight. There are twenty minutes of tape before that. That is what we are hearing now.
+Hinter der Scheibe steht Marcy auf. Sie nimmt die Kopfhörer ab und legt sie genau auf den Abdruck, den sie auf dem Tisch hinterlassen haben. Dann sieht sie dich an.
+= Behind the glass Marcy stands up. She takes off her headphones and puts them down exactly on the mark they have left on the table. Then she looks at you.
+Sie sagt etwas. Man hört es nicht, der Regler hört ja jetzt auf das Band. Aber man kann es sehen. Es ist ein kurzes Wort, und sie nickt dabei.
+= She says something. You can’t hear it, because the fader is listening to the tape now. But you can see it. It is two short words, and she nods as she says them.
+milo: „Danke.“ Sie hat „danke“ gesagt.
+= “Thank you.” She said “thank you”.
+Die hintere Tür der Kabine geht auf. Sie quietscht. Dann geht sie wieder zu.
+= The back door of the booth opens. It squeaks. Then it closes again.
+hedda: Vier Schritte. Dann die Diele. Dann das Archiv.
+= Four steps. Then the floorboard. Then the archive.
+Sie sitzt ganz gerade. In ihrer Tasche klickt nichts.
+= She is sitting very straight. Nothing clicks in her pocket.
+hedda: Sie geht so, wie ich es ihr beigebracht habe. Man merkt es erst, wenn es zu spät ist.
+= She leaves the way I taught her to. You only notice when it is too late.
++personen marcy=- can=an_der_tonbandmaschine marlies=2.5/5.5
+
+@ziel z_kabine11 wenn=ereignis:aufgeraeumt11 fertig=raetsel:r_kabine11
+# Marcys Stuhl ist leer. Sieh nach, was sie dagelassen hat.
+= Marcy’s chair is empty. See what she has left behind.
+? Die gepolsterte Tür neben der Scheibe führt in die Kabine.
+= The padded door next to the glass leads into the booth.
+? Geh ans Mikrofon und sieh dir den Tisch genau an.
+= Go up to the microphone and take a close look at the table.
+
+@gespraech hedda wenn=ereignis:aufgeraeumt11,!raetsel:r_kabine11
+Hedda hört dem Band zu. Sie hält den Kopf ein wenig schief, wie jemand, der nach einem Fehler sucht und keinen findet.
+= Hedda is listening to the tape. She holds her head a little to one side, like somebody who is looking for a mistake and can’t find one.
++thema schoen11
+# Wie ist das Band?
+= What is the tape like?
+hedda: Makellos. Kein Schmatzen, kein Papier. Vor jedem letzten Wort atmet sie ein.
+= Flawless. No lip noise, no paper. She breathes in before every last word.
+hedda: Ich habe zwanzig Jahre lang gedacht, so müsste das klingen. Es ist ja niemand drin.
+= For twenty years I thought that was how it ought to sound. There’s nobody in it.
++thema falsch11
+# „Niemand hat gefragt“, sagt sie.
+= “Nobody asked,” she says.
+Hedda hebt den Kopf. Ganz langsam.
+= Hedda raises her head. Very slowly.
+hedda: Als sie das aufgenommen hat, da stimmte es.
+= When she recorded that, it was true.
++nichts
+hedda: Nachher. Gehen Sie hinein. Ich kann das nicht. Ich höre nur, dass keiner da ist.
+= Later. You go in. I can’t. All I can hear is that nobody is there.
+hedda: Fragen Sie nicht mich. Sehen Sie auf den Tisch. Sie räumt sonst immer auf.
+= Don’t ask me. Look at the table. She usually tidies up.
+
+@gespraech can wenn=ereignis:aufgeraeumt11,!ereignis:weg11
+Can steht vor der Maschine und traut sich nicht, sie anzufassen.
+= Can is standing in front of the machine and doesn’t dare to touch it.
++thema stopp11
+# Kannst du es anhalten?
+= Can you stop it?
+can: Hab ich schon! Ich drück auf Stopp, und sie bleibt stehen. Dann sind zehn Sekunden Stille. Und dann macht der Kasten wieder klick.
+= I already did! I press Stop, and it stops. Then there are ten seconds of silence. And then the box goes click again.
+Er zeigt es dir. Er hat recht. Es ist, als wollte man einen sehr höflichen Menschen aus der Tür schieben.
+= He shows you. He is right. It is like trying to push a very polite person out of the door.
++nichts
+can: Ich rühr hier nie wieder was an. Außer, du sagst es.
+= I’m never touching anything in here again. Unless you say so.
+can: Jemand muss doch wissen, wie das geht! Ich hab siebenhundert Folgen und keine Anleitung!
+= Somebody must know how this works! I’ve got seven hundred episodes and no manual!
+
+@gespraech milo wenn=ereignis:aufgeraeumt11,!raetsel:r_kabine11
+Milo sitzt vor den Leitungen und sieht abwechselnd auf den leeren Stuhl und auf den Lautsprecher.
+= Milo is sitting in front of the lines, looking back and forth between the empty chair and the loudspeaker.
++thema doppelt11
+# Du hast es gleich gemerkt.
+= You noticed straight away.
+milo: Die im Radio atmet nicht richtig. Die atmet nur an den Stellen, wo man soll.
+= The one on the radio isn’t breathing properly. She only breathes in the places where you’re supposed to.
+milo: Und meine Mutter hat gesagt, sie muss es nicht erzählen. Das war nett. Aber jetzt ist sie weg.
+= And my mum said she didn’t have to tell it. That was nice. But now she’s gone.
++nichts
+milo: Ich schreib alles auf. Grad schreib ich „Stuhl leer“.
+= I’m writing everything down. Right now I’m writing “chair empty”.
+milo: Weiß ich nicht. Aber ich hör keine Schritte mehr.
+= I don’t know. But I can’t hear any footsteps now.
+
+@stelle kabine11 ort=am_mikrofon wenn=ereignis:aufgeraeumt11,!raetsel:r_kabine11
+# Marcys Tisch
+= Marcy’s table
+Es ist ein sehr kleiner Raum für eine ganze Stadt. Ein Tisch, eine Lampe, ein Mikrofon. Der Stuhl ist noch warm.
+= It is a very small room for a whole city. A table, a lamp, a microphone. The chair is still warm.
++griff ansehen11 raetsel=r_kabine11
+# Den Tisch absuchen
+= Search the table
+
+@raetsel r_kabine11 art=handgriff gibt=a11_sender,f_schein11
+# Was sie dagelassen hat
+= What she left behind
+Sieh dir an, was auf Marcys Tisch liegt. Und was nicht mehr da liegt.
+= Look at what is on Marcy’s table. And at what isn’t there any more.
+$ handgriff: "nahaufnahme"
+$ grund: "schreibtisch"
++ding was=tasse x=16 y=26 gross=1.1 dreh=8
+Tee, bis zum Rand voll und kalt. Auf der Untertasse liegt ein Zettel an sie selbst: „Trinken!“
+= Tea, full to the brim and cold. On the saucer there is a note she wrote to herself: “Drink!”
++ding was=bleistift x=80 y=78 gross=1.1 dreh=-24
+Er ist ihr vorhin hinter dem Ohr herausgefallen. Er ist an beiden Enden gespitzt.
+= It dropped from behind her ear earlier. It has been sharpened at both ends.
++ding was=karte x=52 y=80 gross=1.2 dreh=-5
+Die achte Karte. „Und dann“ steht ganz unten in der Mitte. Danach kommt sehr viel weißes Papier.
+= The eighth card. “And then” is written at the very end. After that there is a great deal of white paper.
++fund huelle11 was=staubrand x=22 y=66 gross=1.2 dreh=3 sicht=offen
+# Ein helles Rechteck
+= A pale rectangle
+Hier lag eine Kassette. Rundherum ist Staub, sonst nirgends auf dem ganzen Tisch. Sie hat jeden Tag um sie herumgewischt. Jetzt hat sie sie mitgenommen.
+= A cassette used to lie here. There is dust all around it, and nowhere else on the entire table. Every day she wiped around it. Now she has taken it with her.
++fund schein11 was=papiere x=78 y=34 gross=1.3 dreh=-6 sicht=offen
+# Der Frachtschein
+= The freight bill
+Walter hat ihn ihr zurückgebracht, mit deiner Antwort auf der Rückseite. Unten steht noch immer: „Eine Kiste, hinunter. Zwanzig vor zwölf.“ Nur „Bitte nicht wiegen“ hat sie durchgestrichen.
+= Walter took it back to her, with your answer on the reverse. Below it still says: “One crate, going down. Twenty to twelve.” Only “Please do not weigh” has been crossed out.
++fund sender11 was=brief x=50 y=42 gross=0.9 dreh=12 sicht=lupe
+# Unter dem Fuß vom Mikrofon
+= Under the foot of the microphone
+Ein Brief, klein gefaltet, damit das Mikrofon nicht wackelt. Sie hat vierzig Jahre lang darauf gesprochen. „Nachtsender Tampa, im Oktober neunzehnhundertsechsundachtzig.“
+= A letter, folded small, so that the microphone doesn’t wobble. She has been speaking on top of it for forty years. “Night Station Tampa, October nineteen eighty-six.”
+? Eines liegt da, wo nichts mehr liegt. Achte auf den Staub.
+= One of them is where nothing is any more. Look at the dust.
+? Das Mikrofon steht ein wenig schief. Nimm die Lupe.
+= The microphone is standing at a slight angle. Use the magnifying glass.
+! Du faltest den Brief auf. Er zerfällt fast an den Knicken. „Sie sind uns empfohlen worden“, steht da. Du liest zweimal, von wem. Von wem, das steht da nämlich nicht.
+= You unfold the letter. It is almost coming apart at the creases. “You have been recommended to us,” it says. You read twice who by. Because who by is not what it says.
+@fakt a11_sender schrift bleibt
+# Brief vom Nachtsender Tampa
+= Letter from Night Station Tampa
+Marcys erste Zusage, seit vierzig Jahren unter ihrem Mikrofon. Auf die Rückseite hat sie mit Bleistift zwei Wörter geschrieben.
+= Marcy’s first job offer, under her microphone for forty years. On the back she has pencilled three words.
+- Sie sind uns empfohlen worden. Von jemandem, der Ihnen nach eigenen Worten noch etwas schuldet.
+= You have been recommended to us. By somebody who, in their own words, still owes you something.
+- Hinten: Dafür also.
+= On the back: For that, then.
+@fakt f_schein11 schrift
+# Zwanzig vor zwölf
+= Twenty to twelve
+Der Frachtschein gilt. Eine Kiste, hinunter. „Bitte nicht wiegen“ ist durchgestrichen. Auf der Rückseite steht ihre Frage und darunter deine Antwort.
+= The freight bill still stands. One crate, going down. “Please do not weigh” has been crossed out. On the back there is her question, and underneath it your answer.
+
+@ereignis weg11 wenn=raetsel:r_kabine11
+# Es läutet
+= A bell rings
+Die Uhr über dem Tisch springt um. Es ist zwanzig vor zwölf.
+= The clock above the table jumps. It is twenty to twelve.
+Weit weg, hinter dem Studio und hinter dem Foyer, läutet eine kleine Glocke. Einmal. Danach summt es, tief und gleichmäßig, durch das ganze Haus.
+= Far away, beyond the studio and beyond the foyer, a small bell rings. Once. After that there is a humming, deep and steady, through the entire house.
+milo: Das ist die Gondel! Die fährt!
+= That’s the gondola! It’s moving!
+hedda: Laufen Sie. Hundertzwölf Sekunden. Es sind nur noch hundertfünf.
+= Run. A hundred and twelve seconds. It’s only a hundred and five now.
++personen petersen=an_der_waage enzo=am_kuchen_foyer
+
+@ziel z_seil11 wenn=ereignis:weg11 fertig=ereignis:haelt11
+# Die Gondel fährt hinunter. Lauf zur Bergstation!
+= The gondola is going down. Run to the top station!
+? Die Bergstation liegt links hinter dem Foyer.
+= The top station is on the left, beyond the foyer.
+? An der Hebelbank gibt es drei Hebel. Einer hält die Gondel genau in der Mitte an.
+= There are three levers on the lever bench. One of them stops the gondola exactly halfway.
+
+@gespraech petersen wenn=ereignis:weg11,!ereignis:haelt11
+Herr Petersen steht an der Waage und strahlt. So sieht jemand aus, der zum ersten Mal im Leben etwas in Gang gesetzt hat.
+= Mr. Petersen is standing by the scales, beaming. This is what somebody looks like who has set something in motion for the first time in their life.
+petersen: Guten Abend! Ich habe geholfen!
+= Good evening! I’ve been helping!
++thema wer11
+# Wer ist in der Gondel?
+= Who is in the gondola?
+petersen: Eine Dame. Sehr nett. Herr Enzo holt sich nur schnell ein Stück Kuchen. Da hat sie mich gefragt, ob ich wohl so freundlich wäre und an dem Hebel ziehe.
+= A lady. Very nice. Mr. Enzo has just popped out for a piece of cake. So she asked me if I would be so kind as to pull the lever.
+ich: Haben Sie gefragt, wohin sie will?
+= Did you ask where she was going?
+Man kann zusehen, wie das Strahlen aus seinem Gesicht geht. Es geht nicht auf einmal. Es geht der Reihe nach.
+= You can watch the beam go out of his face. It doesn’t go all at once. It goes bit by bit.
+petersen: Nein. Ich dachte, das wäre neugierig.
+= No. I thought that would be nosy.
++nichts
+petersen: Ich habe auch „gute Fahrt“ gesagt. War das falsch?
+= I said “have a good trip” as well. Was that wrong?
+petersen: Oh. Oh je. Soll ich lieber wieder schieben?
+= Oh. Oh dear. Should I push it back?
+
+@stelle hebel11 ort=an_der_hebelbank wenn=ereignis:weg11,!ereignis:haelt11
+# Drei Hebel
+= Three levers
+„Auf.“ „Ab.“ „Nachdenken.“ Der mittlere ist gezogen. Hinter der Klappe läuft das Seil über die Rolle, und das kleine Licht der Gondel wird im Schneetreiben immer kleiner.
+= “Up.” “Down.” “Think.” The middle one has been pulled. Beyond the hatch the rope runs over its pulley, and out in the driving snow the gondola’s little light is getting smaller and smaller.
++griff auf11
+# „Auf“ ziehen
+= Pull “Up”
+Der Hebel lässt sich nicht bewegen. Solange die Gondel hinunterfährt, will das Seil von hinauf nichts hören.
+= The lever won’t budge. As long as the gondola is going down, the rope doesn’t want to hear about up.
++griff ab11
+# „Ab“ fester ziehen
+= Pull “Down” harder
+Sie fährt schon hinunter. Es hilft niemandem, wenn man das auch noch unterstützt.
+= It is already going down. Nobody is helped by encouraging it.
++griff denken11
+# „Nachdenken“ ziehen
+= Pull “Think”
+Er geht ganz leicht. Man fragt sich, warum ihn nicht öfter jemand nimmt.
+= It moves quite easily. You wonder why people don’t use it more often.
+
+@ereignis haelt11 wenn=griff:hebel11.denken11 gibt=a11_gondel zu=an_der_hebelbank
+# In der Mitte
+= Halfway
+Das Seil wird langsamer. Es singt noch einen tiefen Ton, dann schweigt es. Draußen im Schnee bleibt das kleine Licht stehen, genau da, wo es nach oben so weit ist wie nach unten.
+= The rope slows down. It sings one last low note, and then it is silent. Out in the snow the little light stops, exactly where it is as far to the top as it is to the bottom.
+Hinter dir fällt eine Kuchengabel auf den Boden.
+= Behind you a cake fork drops to the floor.
+enzo: Wer hat mein Seil angehalten? Und wer hat es losgelassen? Und wieso weiß ich beides nicht?
+= Who stopped my rope? And who set it going? And how come I don’t know either of those things?
+petersen: Das eine war ich. Ich habe nicht gefragt.
+= One of them was me. I didn’t ask.
+Enzo sieht zu dem Licht hinaus. Er stellt den Teller auf die Waage. Er wiegt fast nichts.
+= Enzo looks out at the light. He puts his plate on the scales. It weighs next to nothing.
+enzo: „Nachdenken“, das war meine Idee. Der steht in keinem Handbuch. Mir ist aufgefallen, dass die Leute oben immer wissen, wo sie herkommen. Und unten wissen sie, wo sie hinwollen. Nur dazwischen hat mal einer kurz Ruhe.
+= “Think”, that was my idea. You won’t find it in any manual. I noticed that people at the top always know where they’ve come from. And at the bottom they know where they want to go. It’s only in between that anybody gets a moment’s peace.
+ich: Holen Sie sie wieder herauf?
+= Will you bring her back up?
+Er legt die Hand auf den Hebel. Dann nimmt er sie wieder weg.
+= He puts his hand on the lever. Then he takes it away again.
+enzo: Nein. Hier wird keiner heraufgezogen, der nicht will. Und hinuntergelassen auch nicht. Da drin ist eine Klingel. Einmal heißt hinunter, zweimal heißt herauf. Wenn sie klingelt, fahre ich. So rum oder so rum.
+= No. Nobody gets pulled up here who doesn’t want to be. Or let down, either. There’s a bell in there. Once means down, twice means up. When she rings, I drive. One way or the other.
+Aus dem Lautsprecher über der Waage kommt Marcys Stimme, warm und ganz ohne Schnee.
+= Marcy’s voice comes from the loudspeaker above the scales, warm and without any snow in it at all.
+nachtradio: Ihr sitzt sicher gemütlich. Bleibt noch ein bisschen. Gleich gibt es Glocken.
+= I’m sure you’re sitting comfortably. Stay a while longer. There will be bells in a moment.
+ich: In der Gondel hängt Rosis Telefon.
+= Rosi’s telephone is in the gondola.
+enzo: Nummer sechs. Hab ich selbst angeschraubt. Aber solange die da im Radio redet, hört die echte keiner. Bringt erst mal das Band zum Schweigen. Ich bleib bei ihr.
+= Number six. I screwed it on myself. But as long as that one on the radio is talking, nobody can hear the real one. Get the tape to shut up first. I’ll stay with her.
+Er zieht sich einen Klappstuhl an die Klappe und setzt sich so hin, dass sie sein Fenster sehen kann. Dann macht er eine kleine gelbe Lampe an.
+= He pulls a folding chair up to the hatch and sits down where she can see his window. Then he switches on a small yellow lamp.
++personen enzo=an_der_hebelbank petersen=an_der_waage
+
+@fakt a11_gondel aussage bleibt
+# Zwischen oben und unten
+= Between top and bottom
+Marcy sitzt in der Gondel, genau in der Mitte. Sie hat jemanden gebeten, am Hebel zu ziehen, und niemand hat gefragt, wohin sie will. Klingelt sie einmal, fährt Enzo sie hinunter. Klingelt sie zweimal, holt er sie herauf. Vorher nicht.
+= Marcy is sitting in the gondola, exactly halfway. She asked somebody to pull the lever, and nobody asked where she was going. If she rings once, Enzo will take her down. If she rings twice, he will bring her up. Not before.
+// ============================================================= Vierter Akt: Der letzte Schnitt
+@ziel z_kasten11 wenn=ereignis:haelt11 fertig=m_kasten11
+# Das Band muss aufhören. Frag Hedda nach dem grauen Kasten.
+= The tape has to stop. Ask Hedda about the grey box.
+? Hedda sitzt in der Regie, neben dem Kasten.
+= Hedda is in the control room, next to the box.
+
+@gespraech hedda wenn=ereignis:haelt11,!ereignis:schnitt11
+Hedda hat die flache Hand auf den grauen Kasten gelegt, wie auf einen Hund, dem man einmal zu viel vertraut hat.
+= Hedda has laid her palm on the grey box, as if on a dog that she trusted once too often.
++thema bau11
+# Wer hat den gebaut?
+= Who built that?
+hedda: Bestellt habe ich ihn. Im Frühjahr zweiundsechzig. Ein Schauspieler hatte live seinen Text verloren. Elf Sekunden lang. Er stand nur da und sah in die Kamera.
+= I ordered it. In the spring of sixty-two. An actor had lost his lines, live on air. For eleven seconds. He just stood there and looked into the camera.
+hedda: Danach hat das Telefon geklingelt. Sechzig Leute. Sie wollten alle dasselbe wissen: ob es ihm gut geht.
+= Afterwards the telephone rang. Sixty people. They all wanted to know the same thing: if he was all right.
+Sie hört, was sie gerade gesagt hat. Es dauert einen Augenblick, bis es bei ihr ankommt.
+= She hears what she has just said. It takes a moment to reach her.
+hedda: Und ich habe einen Kasten bauen lassen, damit das nie wieder vorkommt.
+= And I had a box built so that it would never happen again.
++thema aus11 gibt=m_kasten11
+# Wie schaltet man ihn aus?
+= How do you switch it off?
+hedda: Gar nicht. Einen Schalter hätte ja jemand benutzen können.
+= You don’t. If there were a switch, somebody might have used it.
+hedda: Hinten kommen fünf Drähte heraus. Einer davon ist seiner. Den muss man durchschneiden. Welcher, das hat der Hausmeister gewusst. Der ist seit vierzig Jahren in Rente.
+= There are five wires coming out at the back. One of them is his. That is the one you have to cut. The caretaker knew which one. He retired forty years ago.
+kubin: Es ist ein Hausmeister da.
+= There is a caretaker here.
+Herr Kubin steht in der Tür, mit Schraubenzieher. Er muss gerannt sein. Man sieht es nur an seinem Knie.
+= Mr. Kubin is standing in the doorway with a screwdriver. He must have been running. You can only tell by his knee.
++thema gelogen11 wenn=m_kasten11 gibt=a11_gelogen
+# Das Band sagt immer noch, niemand habe gefragt.
+= The tape is still saying that nobody asked.
+hedda: Als sie es aufgenommen hat, stimmte jedes Wort. Darauf hat sie immer geachtet. Vierzig Jahre lang, bei jedem Satz.
+= When she recorded it, every word was true. She was always careful about that. For forty years, with every sentence.
+ich: Aber jetzt habe ich gefragt.
+= But now I have asked.
+hedda: Ja. Jetzt ist es gelogen.
+= Yes. Now it is a lie.
+Sie nimmt die Hand vom Kasten, als wäre er heiß.
+= She takes her hand off the box as if it were hot.
+hedda: Das ist ihre erste Lüge. Und sie sitzt da draußen und muss sie sich anhören. Schneiden Sie, junger Mensch. Schneiden Sie schnell.
+= That is her first lie. And she is sitting out there and has to listen to it. Cut it, my dear. Cut it quickly.
++nichts
+hedda: Leiser. Ich will hören, wann sie das nächste Mal atmet.
+= Quieter. I want to hear when she takes her next breath.
+hedda: Das weiß der Hausmeister. Ich habe immer nur bestellt.
+= The caretaker knows that. I only ever placed the orders.
+
+@fakt a11_gelogen gedanke bleibt
+# Der erste falsche Satz
+= The first false sentence
+„Niemand hat gefragt“, sagt das Band. Als Marcy es aufnahm, war das wahr. Seit zwanzig vor zwölf ist es gelogen, und eine ganze Stadt hört dabei zu. Sie selbst auch.
+= “Nobody asked,” says the tape. When Marcy recorded it, that was true. Since twenty to twelve it has been a lie, and a whole city is listening to it. So is she.
+
+@ereignis kubin11 wenn=m_kasten11
+# Fünf Drähte
+= Five wires
+Herr Kubin schraubt die Rückwand ab. Dahinter hängen fünf bunte Drähte, sauber gebündelt. Einen Plan gibt es nicht. An der Innenseite klebt ein Zettel: „Nicht anfassen. Hedda S.“
+= Mr. Kubin unscrews the back panel. Behind it hang five coloured wires, neatly bundled. There is no diagram. On the inside there is a note: “Do not touch. Hedda S.”
+Hinter euch drängen sich immer mehr Leute durch die schmale Tür. Alle haben so etwas schon einmal im Kino gesehen. Alle wissen, wie es geht.
+= More and more people are squeezing through the narrow door behind you. All of them have seen this sort of thing at the pictures. All of them know how it’s done.
+petersen: Entschuldigung. Im Film ist es immer der rote.
+= Excuse me. In films it’s always the red one.
+kubin: Nicht den roten! Im Film geht es dann schief!
+= Not the red one! In films that’s when it all goes wrong!
+fatma: Im Film tickt es auch. Hier tickt nichts. Darf ich mal? Nein? Ist ja gut!
+= In films it ticks as well. Nothing is ticking here. May I? No? All right, all right!
++personen kubin=4.5/2.5 petersen=7.5/5.5 fatma=7.5/2.5
+
+@ziel z_draht11 wenn=ereignis:kubin11 fertig=raetsel:r_draht11
+# Fünf Drähte, und nur einer gehört dem Kasten. Finde heraus, welcher.
+= Five wires, and only one belongs to the box. Find out which.
+? Der offene Kasten sitzt am rechten Rand vom Regiepult.
+= The open box is at the right-hand edge of the mixing desk.
+? Herr Kubin hat nacheinander an jedem gewackelt und sagt dir, was dabei passiert ist.
+= Mr. Kubin has jiggled each of them in turn and tells you what happened.
+@stelle draht11 ort=regiepult_rechts wenn=ereignis:kubin11,!raetsel:r_draht11
+# Der offene Kasten
+= The open box
+Rot, gelb, weiß, grün, blau. Sie sind dünn wie Schnürsenkel. Es ist erstaunlich, was alles an so etwas hängen kann.
+= Red, yellow, white, green, blue. They are as thin as shoelaces. It is astonishing what can hang by a thing like that.
++griff wackeln11 raetsel=r_draht11
+# Mit Herrn Kubin die Drähte durchgehen
+= Go through the wires with Mr. Kubin
+
+@raetsel r_draht11 art=gitter gibt=f_draht11
+# Welcher Draht gehört wem?
+= Which wire belongs to what?
+Herr Kubin wackelt, und die anderen rufen aus dem ganzen Haus, was passiert ist.
+= Mr. Kubin jiggles, and from all over the house the others shout what has happened.
++links
+Der rote Draht
+= The red wire
+Der gelbe Draht
+= The yellow wire
+Der weiße Draht
+= The white wire
+Der grüne Draht
+= The green wire
+Der blaue Draht
+= The blue wire
++rechts
+Der graue Kasten
+= The grey box
+Die rote Lampe
+= The red light
+Die Kaffeemaschine
+= The coffee machine
+Die Uhr in der Regie
+= The clock in the control room
+Regler zwölf
+= Fader twelve
++hinweise
+Beim weißen ruft jemand aus dem Foyer: „Hier wird was nicht mehr warm!“
+= At the white one somebody shouts from the foyer: “Something in here has stopped being warm!”
+Der Draht der Lampe hat nicht ihre Farbe. Das war dem Elektriker wohl zu einfach.
+= The light’s wire isn’t the same colour as the light. The electrician must have thought that was too easy.
+Beim blauen bleibt die Uhr nicht stehen, und die Lampe über der Scheibe flackert auch nicht.
+= At the blue one the clock doesn’t stop, and the light above the glass doesn’t flicker either.
+Der grüne führt nach oben an die Wand. Dort hängen nur die Uhr und ein Kalender.
+= The green one leads up the wall. The only things there are the clock and a calendar.
+Hedda sagt: „Meinen Regler habe ich blau bestellt. Blau hört sich ruhiger an.“
+= Hedda says: “I ordered blue for my fader. Blue sounds calmer.”
+? Zwei Drähte stehen in den Hinweisen ganz offen da. Fang mit denen an.
+= The clues give two of the wires away. Start with those.
+? Für Rot und Gelb bleiben die Lampe und der Kasten.
+= That leaves the light and the box for red and yellow.
+! „Der rote“, sagt Herr Kubin. Er wird blass. „Es ist wirklich der rote.“ Herr Petersen sagt nichts. Er sieht nur sehr zufrieden aus und schämt sich gleich dafür.
+= “The red one,” says Mr. Kubin. He turns pale. “It really is the red one.” Mr. Petersen says nothing. He just looks very pleased, and is ashamed of it at once.
+@fakt f_draht11 gedanke
+# Der rote Draht
+= The red wire
+Rot gehört zum grauen Kasten. Wer ihn durchschneidet, hält das Band an und schaltet zugleich den Automaten ab. Alle anderen Drähte werden noch gebraucht, besonders der weiße.
+= Red belongs to the grey box. Cut it and you stop the tape and switch off the machine for good. All the other wires are still needed, the white one in particular.
+
+@ziel z_schere11 wenn=raetsel:r_draht11 fertig=raetsel:r_umschlag11
+# Jetzt braucht ihr nur noch etwas zum Schneiden.
+= Now all you need is something to cut with.
+? Im Archiv hängt ein Brett mit Scheren.
+= There is a board with scissors in the archive.
+? Eine Schere hast du schon seit zwei Tagen bei dir. Leg den schwarzen Umschlag auf das linke Pult.
+= You have been carrying a pair of scissors for two days. Put the black envelope on the left-hand desk.
+@ereignis womit11 wenn=raetsel:r_draht11
+# Womit?
+= With what?
+kubin: So. Schere.
+= Right. Scissors.
+Er hält die Hand auf wie ein Chirurg. Es legt niemand etwas hinein.
+= He holds out his hand like a surgeon. Nobody puts anything in it.
+fatma: Du hast doch immer eine Zange dabei!
+= But you always carry pliers!
+kubin: Die hat Herr Schneider. Für den Klappstuhl.
+= Mr. Schneider has them. For the folding chair.
+schneider: Die liegt unten im Tal. Ich wollte sie pfleglich behandeln. Also habe ich sie nicht mit in den Schnee genommen.
+= They are down in the valley. I wanted to take good care of them. So I didn’t bring them out into the snow.
+Alle sehen dich an. Dann sehen alle auf deinen Mantel. Du merkst, dass du die Hand auf der Tasche hast.
+= Everyone looks at you. Then everyone looks at your coat. You notice that your hand is on the pocket.
++personen schneider=5.5/5.5
+
+@stelle scheren11 ort=an_den_scheren wenn=raetsel:r_draht11,!ereignis:schnitt11
+# Vier Scheren auf Samt
+= Four pairs of scissors on velvet
+Unter jeder steht, wem sie gehört hat und wer sie bekam. Das fünfte Schild liegt noch immer allein da.
+= Below each one it says whose it was and who was given it. The fifth label is still lying there by itself.
++griff probieren11
+# Eine Schere herausnehmen und probieren
+= Take one out and try it
+Sie ist rund geschliffen, bis vorn an die Spitze. Man könnte damit nicht einmal Butter erschrecken. Alle vier sind so. Wer aufhört, macht die Schere stumpf. Vier Leute haben also aufhören wollen. Und jedes Mal kam eine neue.
+= It has been ground down until it is round, right to the tip. You couldn’t even frighten butter with it. All four are like that. Whoever stops makes the scissors blunt. So four people wanted to stop. And every time there came a new pair.
+
+@stelle umschlag11 ort=regiepult_links wenn=raetsel:r_draht11,!raetsel:r_umschlag11
+# Der schwarze Umschlag
+= The black envelope
+Er liegt vor dir auf dem Pult. „Parzelle dreizehn. Ein Stuhl ist noch frei.“ Du hast ihn zwei Tage lang nicht aufgemacht, weil du zu wissen glaubst, was darin steht. Etwas Hartes rutscht darin herum. Durch das Papier fühlst du einen kleinen Vogelkopf und zwei Klingen.
+= It is lying in front of you on the desk. “Plot thirteen. One chair is still free.” For two days you haven’t opened it, because you think you know what it says. Something hard is sliding about inside it. Through the paper you can feel a small bird’s head and two blades.
++griff oeffnen11 raetsel=r_umschlag11
+# Den Umschlag öffnen
+= Open the envelope
+
+@raetsel r_umschlag11 art=handgriff gibt=a11_schere
+# Für Parzelle dreizehn
+= For plot thirteen
+Dein Blatt. Es ist mit der Hand geschrieben.
+= Your sheet of paper. It is written by hand.
+$ handgriff: "wenden"
+$ grund: "schreibtisch"
++karte farbe=f4f1e8 tinte=1d1d22 hand=-1
+# An dich
+= To you
+Im August haben Sie
+= In August you saw it
+es gesehen und geschwiegen.
+= and said nothing.
+So fängt es immer an.
+= That is how it always begins.
+Die sechste Zeile ist
+= The sixth line is
+für Sie frei.
+= free for you.
+Nehmen Sie die Schere
+= Take the scissors
+! weg.
+= away.
+! Geben Sie sie niemandem mehr.
+= Don’t give them to anyone.
+! Auch mir nicht, wenn ich bitte.
+= Not even me, if I ask.
+! Ich bitte sehr höflich.
+= I ask very politely.
+! M. E.
+= M. E.
+> Schwarze Tinte, sehr gerade
+= Black ink, very straight
++ende
+Du liest die Vorderseite noch einmal, dann die Rückseite. Zwei Tage lang hast du gewusst, was in diesem Umschlag steht. Du hast es sogar geglaubt. Du hättest nur aufmachen müssen.
+= You read the front once more, then the back. For two days you knew what was in this envelope. You even believed it. All you had to do was open it.
+@fakt a11_schere schrift bleibt
+# „Nehmen Sie die Schere weg.“
+= “Take the scissors away.”
+Der schwarze Umschlag war keine Berufung. Er war eine Bitte. Marcy hat ihn geschrieben, bevor sie zum letzten Mal zu Hedda fuhr.
+= The black envelope wasn’t an appointment. It was a request. Marcy wrote it before she drove to see Hedda for the last time.
+- Vorn: Nehmen Sie die Schere
+= Front: Take the scissors
+- Hinten: weg. Geben Sie sie niemandem mehr. Auch mir nicht, wenn ich bitte.
+= Back: away. Don’t give them to anyone. Not even me, if I ask.
+
+@ereignis gelesen11 wenn=raetsel:r_umschlag11
+# Umblättern
+= Turn the page
+ich: „Nehmen Sie die Schere weg.“
+= “Take the scissors away.”
+hedda: Das hat sie geschrieben?
+= She wrote that?
+ich: Auf zwei Seiten.
+= On two sides.
+Hedda streckt die Hand aus. Du legst ihr die Schere hinein. Sie fährt mit dem Daumen über den Vogelkopf, so wie man jemanden begrüßt, den man nicht vermisst hat.
+= Hedda holds out her hand. You put the scissors into it. She runs her thumb over the bird’s head, the way you greet somebody you haven’t missed.
+hedda: Die ist noch scharf. Meine habe ich ihr geschenkt und die stumpfe behalten. Ich habe gedacht, das wäre großzügig.
+= They are still sharp. I gave her the good ones and kept the blunt pair myself. I thought I was being generous.
+Sie gibt sie dir zurück, mit dem Griff voran.
+= She gives them back to you, handles first.
+hedda: Einmal noch, junger Mensch. Und dann nie wieder.
+= Once more, my dear. And then never again.
+
+@ziel z_schnitt11 wenn=ereignis:gelesen11 fertig=ereignis:schnitt11
+# Der letzte Schnitt.
+= The last cut.
+? Der offene Kasten sitzt am rechten Regiepult. Der rote Draht gehört ihm.
+= The open box is on the right-hand desk. The red wire is the one that belongs to it.
+@stelle schnitt11 ort=regiepult_rechts wenn=ereignis:gelesen11,!ereignis:schnitt11
+# Fünf Drähte, eine Schere
+= Five wires, one pair of scissors
+Die Regie hält den Atem an. Aus dem Lautsprecher redet die Marcy von gestern, sehr freundlich, über den Schnee.
+= The control room is holding its breath. From the loudspeaker yesterday’s Marcy is talking, very pleasantly, about the snow.
++griff weiss11
+# Den weißen Draht durchschneiden
+= Cut the white wire
+Fünf Hände halten dich gleichzeitig fest. „Das ist der Kaffee!“, ruft Marlies. So schnell hat sich an diesem Abend noch niemand für etwas eingesetzt.
+= Five hands grab hold of you at once. “That’s the coffee!” cries Marlies. Nobody has stood up for anything so quickly all evening.
++griff gruen11
+# Den grünen Draht durchschneiden
+= Cut the green wire
+Herr Kubin stellt sich davor. „Die Uhr stimmt seit heute“, sagt er. „Zum ersten Mal. Die nicht.“
+= Mr. Kubin steps in front of it. “That clock has been right since today,” he says. “For the first time. Not that one.”
++griff blau11
+# Den blauen Draht durchschneiden
+= Cut the blue wire
+Hedda räuspert sich. Mehr tut sie nicht. Du nimmst die Schere wieder weg.
+= Hedda clears her throat. That is all she does. You take the scissors away again.
++griff rot11
+# Den roten Draht durchschneiden
+= Cut the red wire
+Herr Petersen macht die Augen zu. Herr Kubin auch. Dann schneidest du.
+= Mr. Petersen closes his eyes. So does Mr. Kubin. Then you cut.
+
+@ereignis schnitt11 wenn=griff:schnitt11.rot11 gibt=a11_schnitt
+# Schnipp
+= Snip
+nachtradio: Es ist schön, dass ihr alle nicht allein
+= How nice that none of you is
+Mitten im Satz ist es still. Die Spule dreht sich noch ein wenig aus, dann bleibt sie stehen. Niemand hat diesen Satz zu Ende gehört. Es wird ihn auch niemand suchen.
+= In the middle of the sentence it goes silent. The reel turns a little further, then it stops. Nobody heard the end of that sentence. And nobody is going to look for it.
+Über der Scheibe geht die rote Lampe wieder an.
+= Above the glass the red light comes back on.
+Zehn Sekunden. Elf. Zwölf. Nichts klickt. Es ist einfach nur still, in der ganzen Stadt.
+= Ten seconds. Eleven. Twelve. Nothing clicks. It is simply silent, all over the city.
+marlies: Wir sind auf Sendung. Und es sagt keiner etwas. Hedda!
+= We’re on the air. And nobody is saying anything. Hedda!
+hedda: Vor dem letzten Wort, Marlies.
+= Before the last word, Marlies.
+Marlies geht in die Kabine. Diesmal bleibt sie nicht vor der Tür stehen. Sie streicht ihr Kleid glatt, obwohl es Radio ist.
+= Marlies walks into the booth. This time she doesn’t stop at the door. She smooths down her dress, even though it’s radio.
+marlies: Meine Damen und Herren, wir haben eine kleine Störung. Bitte bleiben Sie dran. Wir müssen sie nicht suchen. Wir wissen, wo sie ist. Sie sitzt zwischen Berg und Tal in einer Gondel, und wir rufen sie jetzt
+= Ladies and gentlemen, we have a small interruption. Please stay with us. We don’t have to look for it. We know where it is. It is sitting in a gondola between the mountain and the valley, and we are going to telephone her
+Sie atmet ein.
+= She breathes in.
+marlies: an.
+= now.
++personen marlies=am_mikrofon
+
+@fakt a11_schnitt ding bleibt
+# Der letzte Schnitt
+= The last cut
+Du hast mit Marcys Schere den roten Draht durchgeschnitten. Das Band schweigt, und der Automat springt nie wieder an. Seit über hundertdreißig Jahren ist es der erste Schnitt mit so einer Schere, nach dem man mehr hört als vorher.
+= You cut the red wire with Marcy’s scissors. The tape is silent, and the machine will never start again. In more than a hundred and thirty years it is the first cut with scissors like these after which you can hear more than before.
+
+@ereignis leuchten11 wenn=ereignis:schnitt11 gibt=a11_anrufe
+# Alle auf einmal
+= All at once
+An der Vermittlung springt ein Lämpchen an. Dann das nächste. Dann alle fünf, und sie hören nicht auf zu blinken.
+= A small lamp comes on at the switchboard. Then the next one. Then all five, and they don’t stop blinking.
+milo: Leitung Crane! Leitung Falk! Seidel! Wren! Alle gleichzeitig! Moment, bitte bleiben Sie, ich habe nur zwei Ohren!
+= Crane line! Falk line! Seidel! Wren! All at the same time! One moment, please hold on, I’ve only got two ears!
+Er hört in die erste Leitung hinein. In die zweite. In die dritte. Er schreibt nichts auf. Er sieht dich nur an.
+= He listens to the first line. To the second. To the third. He doesn’t write anything down. He just looks at you.
+milo: Die fragen alle dasselbe.
+= They’re all asking the same thing.
+ich: Was denn?
+= What?
+milo: Ob es ihr gut geht.
+= If she’s all right.
+Hedda nimmt die Hand vor den Mund. Es ist über sechzig Jahre her, dass sie dieses Geräusch zuletzt gehört hat.
+= Hedda puts a hand to her mouth. It is more than sixty years since she last heard that sound.
+
+@fakt a11_anrufe aussage bleibt
+# Ob es ihr gut geht
+= If she’s all right
+Sobald es still wurde, haben die Leute angerufen. Die ganze Stadt, auf allen fünf Leitungen. Jeder hatte dieselbe Frage. Der graue Kasten hat dafür gesorgt, dass sie seit über sechzig Jahren keiner mehr gestellt hat.
+= As soon as it went quiet, people started to ring. The entire city, on all five lines. Every one of them had the same question. For more than sixty years the grey box had made sure that nobody asked it.
+// ============================================================= Fünfter Akt: Vierzig Sekunden
+@ziel z_sechs11 wenn=ereignis:leuchten11 fertig=ereignis:dran11
+# Ruf in der Gondel an. Es ist Leitung sechs.
+= Ring the gondola. It’s line six.
+? Die Vermittlung steht in der Regie, bei Milo. Die sechste Buchse hat kein Schild.
+= The switchboard is in the control room, next to Milo. The sixth socket has no label.
+@gespraech milo wenn=ereignis:leuchten11,!ereignis:dran11
+Milo drückt sich zwei Hörer an zwei Ohren. Er sieht aus wie jemand, der gerade sehr schnell größer wird.
+= Milo is pressing two receivers to two ears. He looks like somebody who is growing up very quickly.
++thema antwort11
+# Was sagst du den Leuten?
+= What are you telling people?
+milo: Ich sag: Ich weiß es noch nicht. Aber wir fragen sie gleich.
+= I say: I don’t know yet. But we’re about to ask her.
+milo: Dann sagen alle: „Gut, ich warte.“ Keiner legt auf!
+= And then everybody says: “Good, I’ll wait.” Nobody hangs up!
++nichts
+milo: Leitung Falk, einen Augenblick. Ja, ich bin wirklich acht.
+= Falk line, one moment. Yes, I really am eight.
+milo: Pst. Da weint einer. Aber glaub ich nett.
+= Shh. Somebody’s crying. But in a nice way, I think.
+@stelle sechs11 ort=vermittlung_sechs wenn=ereignis:leuchten11,!ereignis:dran11
+# Die Buchse ohne Schild
+= The socket without a label
+Fünf Lämpchen blinken. Das sechste ist dunkel. Dahinter hängt ein Kabel, das durch drei Türen und einen Schneesturm führt.
+= Five small lamps are blinking. The sixth is dark. Behind it hangs a cable that runs through three doors and a snowstorm.
++griff anrufen11
+# Die Kurbel drehen
+= Turn the crank
+Milo bittet fünfmal um ein wenig Geduld. Dann steckt er um, und du drehst.
+= Milo asks for a little patience, five times over. Then he switches the plug, and you turn the crank.
+
+@ereignis dran11 wenn=griff:sechs11.anrufen11
+# Leitung sechs
+= Line six
+Es klingelt. Man hört es in der Regie, im Foyer und in jeder Küche der Stadt. Einmal. Zweimal. Dreimal.
+= It rings. You can hear it in the control room, in the foyer and in every kitchen in the city. Once. Twice. Three times.
+Beim fünften Mal sagt niemand mehr etwas. Beim sechsten macht Marlies in der Kabine die Augen zu.
+= By the fifth time nobody is talking any more. At the sixth, in the booth, Marlies closes her eyes.
+Beim siebten Mal knackt es.
+= At the seventh there is a click.
+marcy: Ich habe gesagt, ich gehe dran.
+= I said I would answer.
+Es ist nicht die Stimme vom Band. Diese hier ist kleiner, und an den Rändern zittert sie.
+= It isn’t the voice from the tape. This one is smaller, and it trembles round the edges.
+ich: Guten Abend, Frau Ellison. Wie geht es Ihnen?
+= Good evening, Ms. Ellison. How are you?
+In der Bergstation nickt jemand. Man kann es nicht sehen. Man kann es sich denken.
+= In the top station somebody nods. You can’t see it. You can guess it.
+marcy: Das fragen heute wohl viele. Ich höre Radio. Ich habe ein kleines in der Manteltasche. Ich wollte wissen, wie es ohne mich weitergeht.
+= A lot of people seem to be asking that tonight. I’m listening to the radio. I have a little one in my coat pocket. I wanted to know how it goes on without me.
+ich: Und? Wie geht es weiter?
+= And? How does it go on?
+marcy: Es lügt.
+= It lies.
+Sie sagt es wie jemand, der etwas im Schuh hat.
+= She says it like somebody with a stone in their shoe.
+marcy: „Niemand hat gefragt.“ Das war meine Stimme. Und es war nicht wahr. Das ist mir noch nie passiert. Ich habe das Radio ausgemacht, und ich habe es noch immer gehört.
+= “Nobody asked.” That was my voice. And it wasn’t true. That has never happened to me before. I switched the radio off, and I could still hear it.
+ich: Wir haben es durchgeschnitten. Mit Ihrer Schere. Danach habe ich sie weggenommen.
+= We cut it. With your scissors. And then I took them away.
+Es ist lange still. In der Regie liegt ein roter Draht auf dem Boden und tut nichts.
+= There is a long silence. On the control room floor lies a red wire, doing nothing.
+marcy: Dann haben Sie umgeblättert.
+= Then you turned the page.
++personen milo=an_den_leitungen fatma=hinter_stuhl_drei petersen=in_reihe_zwei_foyer kubin=an_der_foyeruhr schneider=hinter_stuhl_zwei
+
+@ziel z_anruf11 wenn=ereignis:dran11 fertig=raetsel:r_anruf11
+# Sie ist dran. Frag, und dann halt es aus.
+= She has answered. Ask, and then bear it.
+? Der Hörer liegt an der Vermittlung.
+= The receiver is at the switchboard.
+? Sie muss den Satz selbst zu Ende bringen. Sag nichts, solange sie sucht.
+= She has to finish the sentence herself. Say nothing while she is searching.
+@stelle hoerer11 ort=vermittlung_sechs wenn=ereignis:dran11,!raetsel:r_anruf11
+# Der Hörer
+= The receiver
+Er ist aus schwarzem Bakelit und so schwer, dass man ihn mit beiden Händen halten möchte. Am anderen Ende atmet jemand. Zu hoch.
+= It is made of black Bakelite and so heavy that you want to hold it with both hands. At the other end somebody is breathing. Too high.
++griff reden11 raetsel=r_anruf11
+# Mit Marcy reden
+= Talk to Marcy
+
+@raetsel r_anruf11 art=handgriff
+# Eine Kiste im Schnee
+= A crate in the snow
+Die ganze Stadt hört mit. Vergiss sie. Da ist nur ein Mensch in einer Gondel.
+= The whole city is listening. Forget them. There is only one person in a gondola.
+$ handgriff: "befragen"
+$ person: "marcy"
++ton miene=ruhig
+Sie dürfen jetzt auflegen. Das meine ich freundlich. Das haben bisher alle so gemacht.
+= You may hang up now. I mean that kindly. It is what everyone has done until now.
+++antwort gut=0 miene=traurig
+# Dann passen Sie auf sich auf.
+= Then take care of yourself.
+Ja. Das ist ein sehr freundlicher Satz. Den kenne ich schon.
+= Yes. That is a very kind thing to say. I have heard it before.
+++antwort gut=1 miene=ruhig
+# Ich lege nicht auf.
+= I’m not hanging up.
+Das sagen Sie jetzt. Es wird aber lang.
+= You say that now. But it’s going to take a while.
+++antwort gut=2 miene=erschrocken
+# Ist neben Ihnen noch ein Platz frei?
+= Is there a free seat next to you?
+Hier ist eine Kiste. Ich habe meine Tasche daraufgestellt. Moment. Jetzt ist sie frei.
+= There is a crate. I had put my bag on it. Just a moment. Now it’s free.
++gesicht
+++satz miene=ruhig
+Es schneit. Man sieht von hier aus beide Lichter, das obere und das untere.
+= It’s snowing. From here you can see both lights, the one at the top and the one at the bottom.
+++satz miene=freundlich
+Milo hat seine Sache sehr gut gemacht. Ich habe zwölf Gabeln gehört.
+= Milo did very well. I heard twelve forks.
+++satz miene=ruhig verrat=traurig
+Die achte Karte ist nicht wichtig. Sie ist nur von mir.
+= The eighth card doesn’t matter. It is only mine.
+++satz miene=ruhig
+Der Tee ist noch warm. Auf der Kanne steht: „Für die Kiste.“
+= The tea is still warm. On the flask it says: “For the crate.”
+! Doch. Sie ist wichtig. Sieben Karten lang habe ich nur Anlauf genommen.
+= No. It does matter. For seven cards I was only taking a run-up.
++schweigen miene=traurig sekunden=9
+Ich habe das Band abgehört. Fünfzehn Minuten Palmen. Und dann …
+= I played the tape back. Fifteen minutes of palm trees. And then …
+- Der Wind schiebt die Gondel ein Stück zur Seite und wieder zurück.
+= The wind pushes the gondola a little to one side and back again.
+- Hinter dir hält Can sich mit beiden Händen den Mund zu.
+= Behind you Can is holding both hands over his mouth.
+- „Sind Sie noch da?“, fragt sie. Du atmest so, dass sie es hören kann.
+= “Are you still there?” she asks. You breathe so that she can hear it.
+! Danke. Jetzt haben Sie es mir leicht gemacht. Das ist lieb. Dann brauche ich es ja nicht mehr zu sagen.
+= Thank you. Now you have made it easy for me. That is sweet of you. So I don’t need to say it any more.
+> … und dann habe ich alles gehört. Jedes Wort. Bis zum Punkt.
+= … and then I heard everything. Every word. Right up to the full stop.
++ende
+An dieser Stelle hat früher ein Kasten geklickt. Heute klickt nichts. Sie holt Luft, und dann redet sie weiter.
+= This is where a box used to go click. Tonight nothing clicks. She takes a breath, and then she goes on talking.
+
+@ereignis vier11 wenn=raetsel:r_anruf11 gibt=a11_vier_minuten
+# Vier Minuten
+= Four minutes
+marcy: Das Fenster gehörte zu Zimmer sieben. Der Mann darin hieß Lucky. Er sprach seine Sätze nie zu Ende. Aber an diesem Nachmittag schon. Eine Dame half ihm dabei. „Noch einmal“, sagte sie. „Und vor dem letzten Wort atmen Sie ein.“
+= The window belonged to room seven. The man inside was called Lucky. He never finished his sentences. But that afternoon he did. A lady was helping him. “Once more,” she said. “And before the last word you breathe in.”
+Hedda sitzt vor Regler zwölf und bewegt sich nicht.
+= Hedda is sitting in front of fader twelve and doesn’t move.
+marcy: Er sagte: „Kowalski steht im Buch, von der ersten bis zur letzten Seite, weil er jedes Mal geholfen hat.“ Und er sagte: „Der Mann ist sauber.“
+= He said: “Kowalski is in the book, from the first page to the last, because he helped every single time.” And he said: “The man is clean.”
+marcy: Es war elf Uhr nachts. Da lebte er noch. Und auf dem Parkplatz, dreißig Schritte weiter, saß Frank Kowalski im Auto und kannte nur die Hälfte davon. Ich kannte alles.
+= It was eleven at night. He was still alive. And in the car park, thirty steps away, Frank Kowalski was sitting in his car and knew only half of it. I knew all of it.
+marcy: Ich habe gedacht: Das ist meine Geschichte. Es war meine erste. Morgen beim Frühstück erzähle ich sie, wenn alle zuhören. Und damit sie mir vorher keiner wegnimmt, habe ich die vier Minuten herausgeschnitten. Mit einer Nagelschere.
+= I thought: this is my story. It was my first. I’ll tell it tomorrow at breakfast, when everybody is listening. And so that nobody could take it from me before then, I cut the four minutes out. With a pair of nail scissors.
+marcy: Eine Stunde später war Lucky tot.
+= An hour later Lucky was dead.
+Im Studio hört man einen Stuhl. Niemand dreht sich um.
+= In the studio you hear a chair. Nobody turns round.
+marcy: Am Morgen hatte ich den Satz noch immer. Er hat nur keinem mehr genützt. Ich habe mich an das Becken gesetzt und gedacht: Wenn mich einer fragt, sage ich es. Ich habe bis neun gewartet. Alle sind vorbeigekommen. Alle waren sehr freundlich.
+= In the morning I still had the sentence. It just wasn’t any use to anyone now. I sat down by the pool and thought: if somebody asks me, I’ll say it. I waited until nine. Everyone came past. Everyone was very kind.
+marcy: Da habe ich begriffen, wie leicht das geht. Man muss gar nicht lügen. Man muss nur aufhören, bevor es wehtut. Es fragt ja niemand nach.
+= That was when I understood how easy it is. You don’t have to lie at all. You only have to stop before it hurts. Nobody ever asks what comes next.
+marcy: Das waren die vier Minuten.
+= Those were the four minutes.
+
+@fakt a11_vier_minuten aussage bleibt
+# Die vier Minuten
+= The four minutes
+Um elf in der Nacht kannte Marcy den ganzen Satz über Frank. Sie wollte ihn für sich, als erste große Geschichte, und schnitt ihn heraus. Eine Stunde später war Lucky tot. Am Morgen hat sie gewartet, dass jemand fragt. Alle waren freundlich.
+= At eleven that night Marcy knew the whole sentence about Frank. She wanted it for herself, as her first big story, and cut it out. An hour later Lucky was dead. In the morning she waited for somebody to ask. Everyone was kind.
+
+@ziel z_frank12 wenn=ereignis:vier11 fertig=ereignis:frank_s11
+# Einer hier hat etwas dazu zu sagen. Frag ihn, ob er möchte.
+= There is one person here who has something to say to that. Ask if he wants to.
+? Frank steht im Studio, hinter seinem Stuhl. Durch die schmale Tür kommst du direkt zu ihm.
+= Frank is in the studio, behind his chair. The narrow door takes you straight to him.
+@gespraech frank wenn=ereignis:vier11,!ereignis:frank_s11
+Frank steht hinter seinem Stuhl. Alle anderen am Tisch sehen auf ihre Hände, damit er nicht auch noch angesehen wird.
+= Frank is standing behind his chair. Everyone else at the table is looking at their own hands, so that he doesn’t have to be looked at on top of everything.
++thema moechten11 gibt=m_frank12
+# Möchten Sie ihr etwas sagen?
+= Would you like to say something to her?
+frank: Vierzig Jahre hab ich überlegt, was ich dem erzähl, der das gewusst hat. Ich hab mir den immer groß vorgestellt. Mit Hut.
+= Forty years I’ve been thinking about what I’d say to the fella who knew. I always pictured him big. With a hat.
+frank: Und jetzt sitzt da eine auf einer Kiste und friert.
+= And now it’s a lady on a crate, freezing.
+Er schiebt den Stuhl an den Tisch, ganz gerade. Dann geht er zum Mikrofon.
+= He pushes the chair up to the table, perfectly straight. Then he walks over to the microphone.
++nichts
+frank: Das zeigen Sie mir nachher. Jetzt nicht.
+= Show me that later. Not now.
+frank: Ich muss erst wissen, wo ich die Hände hintu.
+= First I got to figure out where to put my hands.
+
+@ereignis frank_s11 wenn=m_frank12 gibt=a11_frank zu=am_langen_tisch
+# Dreißig Schritte
+= Thirty steps
+frank: Miss Ellison. Hier ist Frank Kowalski.
+= Miss Ellison. This is Frank Kowalski.
+marcy: Ja.
+= Yes.
+frank: Ich hab in dem Auto gesessen. Mit Licht an.
+= I was sitting in that car. With the light on.
+marcy: Ich habe das Licht gesehen. Ich habe gedacht: Der liest auch noch.
+= I saw the light. I thought: he’s still up reading too.
+frank: Wenn Sie an die Scheibe geklopft hätten, dann hätt ich’s gewusst.
+= If you’d knocked on the window, I’d have known.
+marcy: Ja.
+= Yes.
+Er wartet, ob noch ein Aber kommt. Es kommt keins.
+= He waits to see if there is a “but” coming. There isn’t.
+frank: Gut. Dann sag ich jetzt meins. In meinem Handschuhfach lag ein Brief von Lucky. Der ganze. Alle Seiten. Seit zehn nach zehn. Das sind dreißig Zentimeter vor meinem Knie. Ich hab ihn bloß nicht aufgemacht. Ich dachte, ich weiß, was drinsteht.
+= Okay. Then here’s mine. There was a letter from Lucky in my glove compartment. The whole thing. Every page. Since ten past ten. That’s one foot away from my knee. I just didn’t open it. I figured I knew what it said.
+Du siehst auf deine eigenen Hände. Du kennst jemanden mit einem schwarzen Umschlag.
+= You look at your own hands. You know somebody with a black envelope.
+frank: Zugeschlagen hab ich. Nicht Sie. Das nehm ich Ihnen nicht ab, und das kriegen Sie auch nicht. Und Ihre vier Minuten nehm ich Ihnen auch nicht ab. Die müssen Sie schon selber tragen.
+= I’m the one who hit him. Not you. You can’t have that, and I’m not giving it to you. And I’m not taking your four minutes off you either. You got to carry those yourself.
+Er reibt sich mit dem Handrücken die Nase.
+= He rubs his nose with the back of his hand.
+frank: Nur halt nicht da draußen. Da zieht’s.
+= Just not out there. There’s a draught.
+Man hört, dass sie etwas sagen will, was sie sonst immer sagt. Es fängt mit einem D an. Dann hört man, wie sie es wieder hinunterschluckt.
+= You can hear that she is about to say what she always says. It begins with a “Th”. Then you can hear her swallow it again.
+marcy: Es tut mir leid, Frank.
+= I’m sorry, Frank.
+Das ist kein freundlicher Satz. Es ist nur der richtige.
+= That isn’t a kind sentence. It is just the right one.
+frank: Ja. Mir auch.
+= Yeah. Me too.
+
+@fakt a11_frank aussage bleibt
+# Was Frank gesagt hat
+= What Frank said
+Der ganze Brief lag die ganze Zeit in seinem Handschuhfach. Er nimmt Marcy ihre vier Minuten nicht ab und gibt ihr nichts von seiner eigenen Schuld. Aber tragen soll sie das nicht da draußen, wo es zieht.
+= The whole letter was in his glove compartment the whole time. He won’t take Marcy’s four minutes off her, and he won’t give her any of his own guilt. But she shouldn’t have to carry it out there, in the draught.
+
+@ereignis lohn11 wenn=ereignis:frank_s11 zu=regiemitte
+# Der Stuhl
+= The chair
+marcy: Das Schlimmste kommt noch.
+= The worst is still to come.
+Es ist zehn vor zwölf. Niemand sieht auf die Uhr.
+= It is ten to twelve. Nobody looks at the clock.
+marcy: Im Herbst kam ein Brief vom Nachtsender in Tampa. Sie hatten eine Stelle für mich, nachts, am Mikrofon. Jemand hatte mich empfohlen. Jemand, der mir noch etwas schuldet.
+= In the autumn a letter came from Night Station Tampa. They had a job for me, at night, at the microphone. Somebody had recommended me. Somebody who still owed me something.
+marcy: Ich hatte geschwiegen, und dann kam so ein Brief. Ich habe zwei Wörter auf die Rückseite geschrieben und bin hingefahren.
+= I had kept quiet, and then a letter like that came. I wrote three words on the back and went.
+marcy: Jede Nacht seit vierzig Jahren setze ich mich auf diesen Stuhl und denke: Der ist fürs Schweigen. Und dann sage ich Guten Abend.
+= Every night for forty years I have sat down on that chair and thought: this is for keeping quiet. And then I say good evening.
+Hedda hebt den Kopf. Sie macht den Mund auf und wieder zu. Zum ersten Mal, seit du sie kennst, hat sie vor dem letzten Wort eingeatmet und es dann nicht gesagt. Sie sieht zu dir.
+= Hedda raises her head. She opens her mouth and closes it again. For the first time since you have known her, she has breathed in before the last word and then not said it. She looks at you.
+hedda: Sie haben es doch in der Tasche, junger Mensch. Ich habe es gestern knistern hören.
+= But you’ve got it in your pocket, my dear. I heard it crackling yesterday.
+
+@ziel z_lohn11 wenn=ereignis:lohn11 fertig=a11_schuld
+# Wer hat Marcy damals wirklich empfohlen?
+= Who really recommended Marcy back then?
+? In deinem Notizbuch steckt seit Florida eine Karte, die Marcy nie gelesen hat.
+= Ever since Florida there has been a card in your notebook that Marcy has never read.
+? Leg Luckys Karte neben den Brief vom Nachtsender Tampa.
+= Put Lucky’s card next to the letter from Night Station Tampa.
+@schluss a11_sender,bp_seite_marcy gibt=a11_schuld
+„Der Brief an den Sender ist unterwegs.“ Das hat Lucky geschrieben, an seinem letzten Tag. Und der Sender schreibt: „Von jemandem, der Ihnen noch etwas schuldet.“ Es war nie ein Lohn. Lucky hatte ihr nur einen halben Satz gesagt und schuldete ihr die andere Hälfte.
+= “The letter to the station is on its way.” Lucky wrote that on his last day. And the station writes: “By somebody who still owes you something.” It was never a payment. Lucky had only told her half a sentence, and he owed her the other half.
+@fakt a11_schuld gedanke bleibt
+# Es war nie ein Lohn
+= It was never a payment
+Empfohlen hat Marcy kein Kontor. Es war Lucky, an seinem letzten Tag. Er hat an sie geglaubt und es ihr nur zur Hälfte gesagt. Vierzig Jahre lang hat sie sein Geschenk für Schweigegeld gehalten.
+= It wasn’t the Counting House that recommended Marcy. It was Lucky, on his last day. He believed in her and told her only half of it. For forty years she has taken his present for hush money.
+
+@ereignis karte11 wenn=a11_schuld
+# Luckys Karte
+= Lucky’s card
+Sie steckte vierzig Jahre lang zwischen zwei leeren Seiten in einem Dienstbuch. Sie ist kaum größer als eine Spielkarte. „An Marcy“, steht darauf. Sie ist nicht für dich. Du hast sie trotzdem den ganzen Winter getragen.
+= For forty years it was tucked between two empty pages of a logbook. It is hardly bigger than a playing card. “To Marcy,” it says. It isn’t for you. You have carried it all winter all the same.
+ich: Frau Ellison, ich habe hier Post für Sie. Sie ist etwas spät.
+= Ms. Ellison, I have some post for you here. It’s a little late.
++wahl
+# Wer liest sie ihr vor?
+= Who reads it to her?
+++option frank12 gibt=g_karte_frank
+# Frank. Es ist Luckys letzter Brief.
+= Frank. It is Lucky’s last letter.
+Frank hält die Karte weit von sich weg und dann ganz nah. „Eine Reporterin wird aus Ihnen nie“, liest er. „Das ist er. So hat er geredet.“ Dann liest er weiter, und seine Stimme wird bei jedem Wort kleiner. „Reporter wollen eine Antwort und legen auf. Aus Ihnen wird die Stimme, bei der nachts alle das Licht ausmachen. Der Brief an den Sender ist unterwegs. Und fragen Sie mich endlich mal nach! L.“
+= Frank holds the card at arm’s length and then very close. “You’ll never make a reporter,” he reads. “That’s him. That’s how he talked.” Then he reads on, and with every word his voice gets smaller. “Reporters want an answer and hang up. You’re going to be the voice everybody turns the light out to at night. The letter to the station is on its way. And for once, ask me what I mean! L.”
+++option milo12 gibt=g_karte_milo
+# Milo. Er lässt nie etwas weg.
+= Milo. He never leaves anything out.
+Milo liest mit dem Finger, und er nimmt jedes Wort gleich wichtig. „Eine Reporterin wird aus Ihnen nie. Punkt.“ Er holt Luft. „Reporter wollen eine Antwort und legen auf. Aus Ihnen wird die Stimme, bei der nachts alle das Licht ausmachen. Der Brief an den Sender ist unterwegs. Und fragen Sie mich endlich mal nach! Mit Ausrufezeichen. L Punkt.“ Er dreht die Karte um. „Hinten steht nichts“, sagt er. „Ich hab nachgesehen.“
+= Milo reads with his finger, and he takes every word equally seriously. “You’ll never make a reporter. Full stop.” He takes a breath. “Reporters want an answer and hang up. You’re going to be the voice everybody turns the light out to at night. The letter to the station is on its way. And for once, ask me what I mean! With an exclamation mark. L full stop.” He turns the card over. “There’s nothing on the back,” he says. “I checked.”
+++option selbst12 gibt=g_karte_ich
+# Du liest selbst.
+= You read it yourself.
+Du liest langsam. „Eine Reporterin wird aus Ihnen nie.“ Am anderen Ende hört man jemanden zusammenzucken. Du atmest ein, und dann liest du weiter. „Reporter wollen eine Antwort und legen auf. Aus Ihnen wird die Stimme, bei der nachts alle das Licht ausmachen. Der Brief an den Sender ist unterwegs. Und fragen Sie mich endlich mal nach! L.“ Es sind nur fünf Sätze. Man hätte sie jederzeit vorlesen können.
+= You read slowly. “You’ll never make a reporter.” At the other end you can hear somebody flinch. You breathe in, and then you read on. “Reporters want an answer and hang up. You’re going to be the voice everybody turns the light out to at night. The letter to the station is on its way. And for once, ask me what I mean! L.” It is only five sentences. They could have been read out at any time.
+
+@ereignis satz11 wenn=wahl:karte11=frank12|wahl:karte11=milo12|wahl:karte11=selbst12
+# Die andere Hälfte
+= The other half
+marcy: Den ersten Satz kenne ich. Er hat sich eine ganze Nacht lang meine Bänder angehört, und am Morgen hat er ihn gesagt. Nur den einen. Drei Finger, und weg war er.
+= I know the first sentence. He listened to my tapes for a whole night, and in the morning he said it. Only that one. Three fingers, and he was gone.
+Der Wind geht. Man hört ein Seil, das leise singt.
+= The wind is blowing. You can hear a rope, singing quietly.
+marcy: Ich hätte nur „Warum?“ sagen müssen.
+= All I had to say was “Why?”
+hedda: Den Brief an den Sender habe ich zum Kasten gebracht. Er war offen. Es ist der einzige in meinem Leben, an dem ich nichts zu schneiden fand.
+= I took the letter to the station to the postbox. It wasn’t sealed. It is the only one in my life in which I found nothing to cut.
+marcy: Sie haben das gewusst? Die ganze Zeit?
+= You knew that? The whole time?
+hedda: Vierzig Jahre.
+= Forty years.
+marcy: Und warum haben Sie mir nichts gesagt?
+= And why didn’t you say anything to me?
+hedda: Du hast mich nie gefragt.
+= You never asked me.
+Es ist ein alter Satz. Er ist in diesem Haus sehr oft gefallen, und er hat immer funktioniert. Hedda hört ihm nach, wie er durch die ganze Stadt geht.
+= It is an old line. It has been spoken in this house a great many times, and it has always worked. Hedda listens to it as it travels right across the city.
+hedda: Nein. Das stimmt, und es ist trotzdem eine Ausrede. Mit dem Satz haben wir das alle gemacht. Seit über hundertdreißig Jahren.
+= No. That is true, and it is an excuse all the same. That is the line we all did it with. For more than a hundred and thirty years.
+Dann sagt sie nichts mehr. Und Marcy auch nicht.
+= After that she says nothing more. And neither does Marcy.
+
+@ereignis vierzig11 wenn=ereignis:satz11 gibt=a11_vierzig
+# Vierzig Sekunden
+= Forty seconds
+Fünf Sekunden. Zehn. Niemand hilft ihr. Es ist das Freundlichste, was heute Nacht jemand für sie getan hat.
+= Five seconds. Ten. Nobody helps her. It is the kindest thing that anybody has done for her tonight.
+Am Sender, dreißig Kilometer weiter, liegt Rojdas Finger auf einem Knopf. Er ist für Pannen da. Sie nimmt den Finger weg und setzt sich darauf.
+= At the transmitter, thirty kilometres away, Rojda’s finger is resting on a button. It is there for breakdowns. She takes the finger away and sits on it.
+Im Stadtmuseum steht Jupp Nachtweih zwischen vierzig Uhren und hält die Mütze in der Hand.
+= At the City Museum Jupp Nachtweih is standing among forty clocks with his cap in his hand.
+In einer Zelle schaut Jutta nicht auf die Minuten. Das kostet heute eben, was es kostet.
+= In a cell, Jutta isn’t watching the minutes. Tonight it will simply cost what it costs.
+In Florida ist es noch früh am Abend. Eine Frau hat ihr Telefon auf ein altes Klavier gelegt, um mitzuhören. Sie nimmt die Hände von den Tasten.
+= In Florida it is still early in the evening. A woman has put her phone on an old piano so that she can listen in. She takes her hands off the keys.
+Zwanzig Sekunden.
+= Twenty seconds.
+Auf einer Landstraße hält ein Taxi an, ohne dass jemand aussteigen will. In einer Küche wird ein Wasserhahn zugedreht. In einem Hausflur stehen zwei Nachbarn, die sich seit Jahren nur zunicken. Aus beiden Wohnungen kommt dieselbe Stille.
+= On a country road a taxi pulls over, though nobody wants to get out. In a kitchen a tap is turned off. In a stairwell stand two neighbours who have only nodded at each other for years. The same silence is coming out of both their flats.
+Dreißig. In einem Wohnzimmer dreht jemand den Kopf und sieht den Menschen an, der seit vielen Jahren neben ihm sitzt.
+= Thirty. In a living room somebody turns their head and looks at the person who has been sitting next to them for many years.
+Im Herbst neunzehnhundertsechsundachtzig hat Marcys allererste Sendung mit vierzig Sekunden Stille angefangen. Damals dachten alle, etwas sei kaputt.
+= In the autumn of nineteen eighty-six Marcy’s very first show began with forty seconds of silence. At the time everyone thought that something was broken.
+Vierzig.
+= Forty.
+marcy: Er hat an mich geglaubt.
+= He believed in me.
+Das ist keine Frage. Aber sie sagt es so, dass die ganze Stadt nickt.
+= It isn’t a question. But she says it in such a way that the whole city nods.
+
+@fakt a11_vierzig aussage bleibt
+# Vierzig Sekunden
+= Forty seconds
+Marcy Ellison hat im Radio vierzig Sekunden lang nichts gesagt, und niemand hat abgeschaltet. Dann hat sie gesagt: „Er hat an mich geglaubt.“
+= Marcy Ellison said nothing on the radio for forty seconds, and nobody switched off. Then she said: “He believed in me.”
+
+@ereignis donnerstag11 wenn=ereignis:vierzig11 gibt=a11_hedda
+# Es ist Donnerstag
+= It is Thursday
+Hedda steht auf. Sie braucht dafür die Tischkante und keinen Arm. Sie geht drei Schritte bis zur Vermittlung und lässt sich von Milo den Hörer geben.
+= Hedda gets up. She needs the edge of the desk for that and nobody’s arm. She walks three steps to the switchboard and lets Milo hand her the receiver.
+Dann greift sie in die Manteltasche und legt zwei Münzen auf das Holz. Klick. Und noch einmal klick.
+= Then she reaches into her coat pocket and puts two coins down on the wood. Click. And once more, click.
+hedda: Du wolltest mich etwas fragen, Kind. Es ist Donnerstag.
+= You wanted to ask me something, child. It is Thursday.
+Man hört, wie da draußen jemand aufsteht. Die Gondel schwankt.
+= You can hear somebody out there getting to their feet. The gondola sways.
+marcy: Hätte ich damals etwas sagen sollen?
+= Should I have said something back then?
+hedda: Ja.
+= Yes.
+Es ist nur ein kleines Wort. Es hat vierzig Jahre gebraucht.
+= It is only a small word. It took forty years.
+hedda: Um elf. Und ich hätte dich um zehn fragen sollen. Ich hatte den Rekorder unter der Liege gesehen. Ich wusste, dass du es hast. Ich habe gewartet, ob du etwas sagst. Und als du nichts gesagt hast, da habe ich gedacht: Die nehme ich.
+= At eleven. And I should have asked you at ten. I had seen the recorder under the lounger. I knew that you had it. I waited to see if you would say anything. And when you didn’t, I thought: I’ll take that one.
+marcy: So haben Sie mich ausgesucht.
+= So that is how you chose me.
+hedda: So bin ich auch ausgesucht worden. Das macht es nicht besser. Das macht es nur länger.
+= That is how I was chosen, too. It doesn’t make it any better. It only makes it longer.
+Sie dreht eine der Münzen um. Dann atmet sie ein, und diesmal sagt sie es.
+= She turns one of the coins over. Then she breathes in, and this time she says it.
+hedda: Und dann noch das andere. Du warst gut, Marcy. Jede Nacht. Du warst die Beste, die ich je hatte. Ich habe es nie gesagt, weil ich dachte, du hörst es.
+= And then the other thing. You were good, Marcy. Every night. You were the best I ever had. I never said so because I thought you could hear it.
+In vierzig Jahren hat sie „Kind“ gesagt. Alle in der Regie merken es. Milo schreibt es auf und unterstreicht es.
+= For forty years she has said “child”. Everyone in the control room notices. Milo writes it down and underlines it.
+marcy: Das war jetzt live.
+= That was live just now.
+hedda: Ja. Das kann keine von uns mehr herausschneiden.
+= Yes. Neither of us can cut that out any more.
+
+@fakt a11_hedda aussage bleibt
+# Zwei Antworten für zwei Cent
+= Two answers for two cents
+Hedda hat Marcy live geantwortet. Ja, sie hätte damals etwas sagen sollen, um elf. Und Hedda hätte sie um zehn fragen sollen. Außerdem war Marcy die Beste, die sie je hatte.
+= Hedda gave Marcy her answer live on air. Yes, she should have said something back then, at eleven. And Hedda should have asked her at ten. What is more, Marcy was the best she ever had.
+
+@ziel z_klingel11 wenn=ereignis:donnerstag11 fertig=ereignis:hinauf11
+# In der Bergstation wartet Enzo auf die Klingel. Geh zu ihm.
+= In the top station Enzo is waiting for the bell. Go to him.
+? Er sitzt an der Hebelbank, neben der kleinen gelben Lampe.
+= He is sitting at the lever bench, next to the small yellow lamp.
+@gespraech enzo wenn=ereignis:donnerstag11,!ereignis:klingel11
+Enzo sitzt noch genauso da. Auf seiner Mütze liegt Schnee, der durch die Klappe geweht ist. Sein Kuchen steht unberührt auf der Waage.
+= Enzo is still sitting exactly as before. There is snow on his cap, blown in through the hatch. His cake is standing on the scales, untouched.
++thema warten11 gibt=m_enzo11
+# Hat sie geklingelt?
+= Has she rung?
+enzo: Noch nicht. Sie steht. Vorhin hat sie gesessen. Das sieht man an der Lampe.
+= Not yet. She’s standing. Before, she was sitting. You can tell by the lamp.
+ich: Und wenn sie nur einmal klingelt?
+= And what if she only rings once?
+enzo: Dann fahre ich sie hinunter. Langsam. Und unten rufe ich noch mal an und frag, wie es ihr geht.
+= Then I’ll take her down. Slowly. And at the bottom I’ll ring again and ask her how she is.
++nichts
+enzo: Ein Beleuchter guckt. Der redet nicht.
+= A lighting man watches. He doesn’t talk.
+enzo: Später, ragazzi. Ich halt hier grad jemanden fest, ohne ihn anzufassen.
+= Later, ragazzi. I’m holding on to somebody here without touching her.
+
+@ereignis klingel11 wenn=m_enzo11
+# Einmal
+= Once
+Über der Hebelbank hängt eine kleine Messingglocke. Sie zuckt.
+= Above the lever bench hangs a small brass bell. It twitches.
+Es klingelt. Einmal.
+= It rings. Once.
+Einmal heißt hinunter. Enzo sieht dich an. Dann legt er die Hand auf den Hebel, so vorsichtig, als könnte er brechen.
+= Once means down. Enzo looks at you. Then he puts his hand on the lever, as carefully as if it might break.
+Neben euch hängt der alte Hörer an seiner Schnur.
+= Next to you the old receiver is hanging from its cord.
++wahl
+# Was tust du?
+= What do you do?
+++option warten12 gibt=g_klingel_gewartet
+# Enzos Hand festhalten und warten.
+= Hold Enzo’s hand still and wait.
+Du sagst nichts. Du legst nur deine Hand auf seine. Drei Atemzüge lang hört man das Seil, den Schnee und sonst nichts. Wer eine halbe Antwort bekommt, muss die andere Hälfte abwarten können.
+= You say nothing. You just lay your hand on his. For three breaths you hear the rope, the snow and nothing else. When you get half an answer, you have to be able to wait for the other half.
+++option fragen12 gibt=g_klingel_gefragt
+# Den Hörer nehmen. „War das schon alles?“
+= Pick up the receiver. “Was that all?”
+Es kommt keine Antwort. Man hört nur, wie jemand den Hörer ganz nah an den Mund hält und dann doch nichts sagt. Du wartest. Das gehört dazu. Man soll fragen, und dann soll man warten.
+= There is no answer. You can only hear somebody holding the receiver very close to their mouth and then not speaking after all. You wait. That is part of it. You should ask, and then you should wait.
+
+@ereignis hinauf11 wenn=wahl:klingel11=warten12|wahl:klingel11=fragen12 gibt=a11_hinauf
+# Zweimal
+= Twice
+Die Glocke zuckt noch einmal.
+= The bell twitches again.
+enzo: Zweimal. Das waren zweimal! Das gilt!
+= Twice. That was twice! That counts!
+marcy: Entschuldigung. Meine Finger sind kalt.
+= I’m sorry. My fingers are cold.
+Sie räuspert sich. Eine ganze Stadt hört zu, wie jemand um etwas bittet, der das seit vierzig Jahren nicht getan hat.
+= She clears her throat. A whole city is listening as somebody asks for something for the first time in forty years.
+marcy: Hinauf, bitte.
+= Up, please.
+
+@fakt a11_hinauf aussage bleibt
+# „Hinauf, bitte.“
+= “Up, please.”
+Einmal klingeln heißt hinunter, zweimal heißt herauf. Es hat zweimal geklingelt. Niemand hat Marcy gezogen. Sie hat darum gebeten.
+= One ring means down, two mean up. There were two rings. Nobody dragged Marcy. She asked.
+// ============================================================= Sechster Akt: Hinauf
+@ereignis hand11 wenn=ereignis:hinauf11
+# Auf
+= Up
+Enzo spuckt in die Hände und zieht den Hebel. Die Rolle zuckt. Im ganzen Haus wird das Licht gelb, dann braun. Das Seil rührt sich keinen Fingerbreit.
+= Enzo spits on his hands and pulls the lever. The pulley twitches. All over the house the light turns yellow, then brown. The rope doesn’t move a finger’s breadth.
+enzo: Halt, halt, halt! Sonst geht uns die Sendung aus!
+= Stop, stop, stop! Or we’ll lose the show!
+Er schiebt den Hebel zurück. Es wird wieder hell.
+= He pushes the lever back. The light returns.
+enzo: Aus der Mitte, mit Eis auf dem Seil, das schafft der Notstrom nicht. Hinunter ginge es. Hinunter geht es immer.
+= From the middle, with ice on the rope, the emergency power can’t do it. Down would work. Down always works.
+ich: Und von Hand?
+= What about by hand?
+enzo: Neunundfünfzig haben wir so das Klavier heraufgeholt. Mit zwölf starken Leuten.
+= In fifty-nine we got the piano up that way. With twelve strong people.
+Ihr seht beide durch die Schiebetür ins Foyer. Dort sitzt Station drei. Das Durchschnittsalter liegt bei vierundachtzig.
+= You both look through the sliding door into the foyer. That is where ward three is sitting. The average age is eighty-four.
+enzo: Oder mit hundert anderen. Ich brauch nur etwas Langes, an dem alle ziehen können.
+= Or with a hundred other ones. I just need something long that everybody can pull on.
++personen marcy=- walter=an_den_frachtscheinen burgwart=13.5/13.5
+
+@ziel z_tau11 wenn=ereignis:hand11 fertig=ereignis:tau11
+# Finde etwas, woran hundert Leute ziehen können.
+= Find something a hundred people can pull on.
+? Im Studio steht etwas, auf das hundert Meter gewickelt sind.
+= In the studio there is something with a hundred metres wound onto it.
+? Es ist die Kabeltrommel, rechts neben dem langen Tisch.
+= It’s the cable drum, to the right of the long table.
+@stelle tau11 ort=kabeltrommel wenn=ereignis:hand11,!ereignis:tau11
+# Die Kabeltrommel
+= The cable drum
+Hundert Meter Kamerakabel, daumendick. Es hat einmal ein ganzes Land mit einem Butler verbunden. Seit sechzig Jahren hat es niemand mehr abgerollt.
+= A hundred metres of camera cable, as thick as your thumb. It once connected an entire country to a butler. Nobody has unrolled it for sixty years.
++griff rollen11
+# Die Trommel zur Bergstation rollen
+= Roll the drum to the top station
+Sie bewegt sich nicht. Du stemmst dich dagegen. Dann bewegt sie sich plötzlich doch, denn neben dir steht der Burgwart und trägt sie.
+= It doesn’t move. You brace yourself against it. Then all of a sudden it does move, because the warden is standing next to you and carrying it.
+
+@ereignis tau11 wenn=griff:tau11.rollen11 zu=foyermitte_oben
+# Hundert Meter
+= A hundred metres
+burgwart: Rüstung ist schwerer. Und die sagt auch nicht Danke.
+= A suit of armour is heavier. And that doesn’t say thank you either.
+Das Kabel läuft von der Rolle ab, aus der Bergstation heraus, quer durch das Foyer und um den Gummibaum herum bis zur Studiotür. Es liegt zwischen den Stuhlreihen wie eine sehr lange Frage.
+= The cable unwinds from the drum, out of the top station, right across the foyer and round the rubber plant to the studio door. It lies between the rows of chairs like a very long question.
+Einen Augenblick lang sehen alle es nur an.
+= For a moment everybody just looks at it.
+Dann klappt jemand seinen Stuhl zusammen. Es ist die Frau mit der roten Mütze. Dann klappt der nächste. Neunundneunzig Klappstühle hintereinander, das klingt wie Applaus, nur ernster gemeint.
+= Then somebody folds up their chair. It is the woman with the red hat. Then the next one folds. Ninety-nine folding chairs, one after another: it sounds like applause, except that they mean it.
+gast11: Neun Jahre lang war ich wütend. Ich habe sehr viel Kraft übrig.
+= I was angry for nine years. I’ve got a great deal of strength left over.
+wachsmuth: Station drei zieht im Sitzen! Eingetragen!
+= Ward three is pulling sitting down! It’s in the book!
++personen burgwart=im_gang hedda=5.5/8.5 frank=5.5/19.5
+
+@ziel z_reihe11 wenn=ereignis:tau11 fertig=raetsel:r_reihe11
+# Hundert Leute, ein Kabel, und alle reden durcheinander. Stell sie auf.
+= A hundred people, one cable, and everybody talking at once. Line them up.
+? Frau Nothnagel hat am Rednerpult im Foyer eine Liste angefangen.
+= Mrs. Nothnagel has started a list at the lectern in the foyer.
+@stelle liste11 ort=foyerpult wenn=ereignis:tau11,!raetsel:r_reihe11
+# Wer steht wo?
+= Who stands where?
+„Es gibt Wünsche“, sagt Frau Nothnagel. Sie hat sie alle mitgeschrieben und mit dem Zirkel nachgemessen, ob es passt.
+= “There have been requests,” says Mrs. Nothnagel. She has written them all down and measured with her compasses to see if it fits.
++griff stellen11 raetsel=r_reihe11
+# Die Leute aufstellen
+= Line people up
+
+@raetsel r_reihe11 art=reihe
+# Von der Rolle bis zur Studiotür
+= From the pulley to the studio door
+Enzo muss an die Rolle. Frank will gleich danach an der Klappe stehen. Fatma passt von hinten auf, dass Herr Schneider ordentlich zieht. Station drei sitzt mitten im Foyer. Der Burgwart ist der Schwerste und kommt ans Ende. Direkt vor ihm steht Swantje, weil sie alles überblicken will. Merle möchte neben ihr stehen.
+= Enzo has to be at the pulley. Frank wants to stand at the hatch, right after him. Fatma keeps an eye from behind to make sure that Mr. Schneider is pulling properly. Ward three is sitting in the middle of the foyer. The warden is the heaviest and goes at the end. Directly in front of him is Swantje, because she wants to see everything. Merle would like to be next to her.
++teile
+Enzo, eine Hand an der Rolle
+= Enzo, one hand on the pulley
+Frank, mit dem Blick in den Schnee
+= Frank, with his eyes on the snow
+Herr Schneider, in Handschuhen
+= Mr. Schneider, in gloves
+Fatma, die ihm sagt, wie man zieht
+= Fatma, telling him how to pull
+Siebenundzwanzig Leute auf Klappstühlen
+= Twenty-seven people on folding chairs
+Merle, die das Kabel vorher datiert hat
+= Merle, who has dated the cable first
+Swantje, mit einem Stift hinter dem Ohr
+= Swantje, with a pen behind her ear
+Der Burgwart, einmal herumgewickelt
+= The warden, with the cable wrapped round him once
+? Vorn stehen Enzo und Frank. Fatma steht hinter Herrn Schneider.
+= Enzo and Frank are at the front. Fatma is behind Mr. Schneider.
+? Die Klappstühle kommen in die Mitte. Hinten stehen Merle, Swantje und der Burgwart.
+= The folding chairs go in the middle. At the back are Merle, Swantje and the warden.
+! Alle stehen. Oder sitzen. Jeder hat das Kabel in der Hand, und niemand muss einen anderen dafür loslassen. „Wie rum?“, fragt jemand. „Zu uns“, sagt Frau Nothnagel.
+= Everyone is standing. Or sitting. Everybody has hold of the cable, and nobody has to let go of anyone else to do it. “Which way?” somebody asks. “Towards us,” says Mrs. Nothnagel.
+
+@ereignis hauruck11 wenn=raetsel:r_reihe11
+# Hau ruck
+= Heave
+enzo: Und zieht!
+= And pull!
+Hundert Leute ziehen. Die einen sofort, die anderen nach kurzem Überlegen, und Station drei etwas später. Das Kabel macht einen Buckel und schüttelt sich. Draußen rührt sich nichts.
+= A hundred people pull. Some of them at once, others after a moment’s thought, and ward three a little later. The cable humps its back and shakes itself. Outside nothing moves.
+schneider: So geht das nicht! Es zieht ja jeder, wann er will!
+= That’s no good! Everybody is pulling whenever they like!
+hedda: Es fehlt der Takt.
+= What’s missing is the beat.
+Sie steht in der Regietür, mit einer Hand am Rahmen. Sie dreht den Kopf zum Klavier.
+= She is standing in the control room door, with one hand on the frame. She turns her head towards the piano.
+hedda: Frau Sommerfeld. Kennen Sie „Frag mich nicht“?
+= Mrs. Sommerfeld. Do you know “Don’t You Ask Me”?
+
+@ziel z_takt11 wenn=ereignis:hauruck11 fertig=raetsel:r_ziehen11
+# Hundert Leute brauchen einen Takt. Geh zu Frau Sommerfeld ans Klavier.
+= A hundred people need a beat. Go to Mrs. Sommerfeld at the piano.
+? Das Klavier steht im Studio, oben links.
+= The piano is in the studio, top left.
+@gespraech sommerfeld wenn=ereignis:hauruck11,!raetsel:r_ziehen11
+Frau Sommerfeld hat die Ärmel hochgeschoben. Ihre linke Hand liegt schon auf den Tasten. In der rechten hält sie das Ende vom Kabel. Neben ihr steht Herr Habicht und horcht in den Kasten hinein.
+= Mrs. Sommerfeld has pushed up her sleeves. Her left hand is already on the keys. In her right she is holding the end of the cable. Next to her Mr. Habicht is standing with his ear to the case.
+habicht: Das hohe F hat mir vorhin nicht gefallen. Jetzt stimmt es.
+= I didn’t care for the top F earlier. Now it’s right.
++thema rechts11
+# Brauchen Sie noch eine Hand?
+= Do you need another hand?
+sommerfeld: Zwei. Ich spiele links, und rechts muss ich ziehen. Für die Melodie bleibt niemand übrig.
+= Two. I’m playing with my left, and I have to pull with my right. There’s nobody left for the tune.
+sommerfeld: Setzen Sie sich. Es ist nur ein Klavier. Es hat mehr Angst vor Ihnen als Sie vor ihm.
+= Sit down. It’s only a piano. It’s more afraid of you than you are of it.
++nichts
+sommerfeld: Erst das Lied. Das Reden kommt nachher.
+= The song first. We can talk afterwards.
+sommerfeld: Moment. Ich zähle noch, wie viele falsch singen werden.
+= Just a moment. I’m still counting how many are going to sing off-key.
+@stelle klavier11 ort=klavier wenn=ereignis:hauruck11,!raetsel:r_ziehen11
+# Das Klavier aus Dover
+= The piano from Dover
+Auf der Bank ist rechts ein Platz frei. Die Tasten sind gelb wie alte Zähne und ganz warm von einem langen Abend.
+= There is room on the right-hand side of the bench. The keys are as yellow as old teeth and quite warm from a long evening.
++griff spielen11 raetsel=r_ziehen11
+# Die rechte Hand übernehmen
+= Take over the right hand
+@raetsel r_ziehen11 art=handgriff
+# Die zweite Strophe
+= The second verse
+„Es ist die zweite Strophe“, sagt Frau Sommerfeld. „Die geht nach oben.“
+= “It’s the second verse,” says Mrs. Sommerfeld. “That one goes up.”
+$ handgriff: "klavier"
+$ melodie: ["A4","C5","D5","F5:2","D5","C5","A4","G4","A4","C5","F5:2"]
+$ tempo: 80
++ende
+Bei jedem langen Ton ziehen hundert Leute. Man hört es im Boden.
+= On every long note a hundred people pull. You can hear it in the floor.
+? Der höchste Ton kommt zweimal. Beim zweiten Mal bleibt er stehen.
+= The highest note comes twice. The second time it stays.
+! Enzo ruft etwas aus der Bergstation. Man versteht es nicht, weil er dabei lacht.
+= Enzo is shouting something from the top station. You can’t make it out, because he is laughing.
+
+@ereignis ziehen11 wenn=raetsel:r_ziehen11 zu=an_der_gondel
+# Frag mich nicht
+= Don’t You Ask Me
+Als Erster singt Frank. Er kennt beide Strophen, seit vierzig Jahren. Dann summt Station drei. Dann singen alle, die einen mit Text und die anderen mit Überzeugung.
+= The first to sing is Frank. He has known both verses for forty years. Then ward three starts to hum. Then everybody sings, some of them with the words and the others with conviction.
+Zug um Zug läuft das Seil über die Rolle. Das kleine Licht im Schnee wird größer.
+= Pull by pull the rope runs over the pulley. The little light in the snow is getting bigger.
+Dann hält es an. Noch zehn Meter. Die Arme sind müde. Jemand fragt, ob man vielleicht kurz absetzen dürfe. Man darf nicht.
+= Then it stops. Ten metres to go. Their arms are tired. Somebody asks if they might put it down for a moment. They might not.
+frank: „Und nennt mich einer bei meinem Namen …“
+= “And if somebody calls me by my real name …”
+Er singt nicht weiter. Er wartet. Eine Pause ist manchmal auch eine Frage.
+= He doesn’t sing on. He waits. Sometimes a pause is a question too.
+Und hundert Leute, die sie bis heute nur aus dem Radio kannten, rufen alle auf einmal in den Schnee hinaus:
+= And a hundred people, who until tonight had only known her from the radio, all call out into the snow at once:
+„Marcy!“
+= “Marcy!”
+Es gibt einen Ruck. Das Kabel springt einen halben Meter, Herr Schneider sitzt auf dem Boden, Fatma sitzt auf Herrn Schneider, und die Gondel rumst gegen die Rampe.
+= There is a jolt. The cable jumps half a metre, Mr. Schneider is sitting on the floor, Fatma is sitting on Mr. Schneider, and the gondola bumps against the ramp.
+Der Wind hört auf, als hätte er gewonnen und wüsste nicht, was.
+= The wind drops, as if it had won and didn’t know what.
++personen marcy=6.5/18.5 hedda=stationsmitte wenk=7.5/21.5 milo=11.5/21.5
+
+@ereignis ankunft11 wenn=ereignis:ziehen11 gibt=a11_da
+# Vier Minuten vor zwölf
+= Four minutes to twelve
+Enzo macht die Tür auf. Drinnen brennt eine Taschenlampe. Auf einer Kiste sitzt eine kleine Frau in Korallenrot, mit einer Decke um die Schultern und einem Telefonhörer in der Hand.
+= Enzo opens the door. Inside a torch is burning. On a crate sits a small woman in coral pink, with a blanket round her shoulders and a telephone receiver in her hand.
+marcy: Ich habe gehört, wie hundert Leute meinen Namen gerufen haben. Einmal durch das Telefon und einmal durch die Wand. Ich wusste nicht, bei welchem ich mich umdrehen soll.
+= I heard a hundred people calling my name. Once down the telephone and once through the wall. I didn’t know which one to turn round for.
+Sie steht auf und macht einen Schritt über die Schwelle. Es ist der Schritt auf die Waage. Der Zeiger wandert und bleibt stehen.
+= She gets up and takes a step across the threshold. It is the step onto the scales. The needle travels round and comes to rest.
+wenk: Siebenundfünfzig! Auf dem Schein stehen achtundfünfzig. Da fehlt was!
+= Fifty-seven! It says fifty-eight on the bill. There’s something missing!
+marcy: Ja. Zum Glück.
+= Yes. Fortunately.
+Über der Tür springt der große Zeiger. Es ist vier Minuten vor zwölf. Jemand merkt es, dann merken es alle.
+= Above the door the big hand jumps. It is four minutes to twelve. Somebody notices, and then everyone notices.
+hedda: Vier Minuten. Das reicht. Es hätte damals auch gereicht.
+= Four minutes. That is enough. It would have been enough back then, too.
+Sie hat die Stoppuhr vom Pult dabei. Sie drückt auf den Knopf, und zum ersten Mal seit vielen Jahren läuft der kleine Zeiger wieder.
+= She has brought the stopwatch from the desk. She presses the button, and for the first time in many years the little hand is moving again.
++personen marcy=an_der_waage petersen=13.5/14.5
+
+@fakt a11_da aussage bleibt
+# Hundert Leute und ein Name
+= A hundred people and a name
+Sie haben Marcy von Hand heraufgezogen, im Takt von „Frag mich nicht“. Um vier Minuten vor zwölf stand sie auf der Waage. Siebenundfünfzig Kilo. Eines fehlt, und niemand sucht es.
+= They pulled Marcy up by hand, to the beat of “Don’t You Ask Me”. At four minutes to twelve she was standing on the scales. Fifty-seven kilos. One is missing, and nobody is looking for it.
+
+@ereignis handschuh_b11 wenn=ereignis:ankunft11,g_handschuh_behalten
+# Der einzelne Handschuh
+= The single glove
+Du ziehst den schwarzen Handschuh aus der Manteltasche. Er hat eine Woche lang bei dir gewohnt.
+= You take the black glove out of your coat pocket. It has been living with you for a week.
+ich: Den haben Sie vergessen.
+= You forgot this.
+marcy: Nein. Den habe ich dagelassen. Das ist etwas anderes.
+= No. I left it. That’s a different thing.
+Sie macht dir die Hand wieder zu, mit dem Handschuh darin. Ihre Finger sind eiskalt und sehr freundlich.
+= She closes your hand around the glove again. Her fingers are freezing cold and very friendly.
+
+@ereignis handschuh_z11 wenn=ereignis:ankunft11,!g_handschuh_behalten
+# Zwei Handschuhe auf einer Kiste
+= Two gloves on a crate
+In der Gondel liegen zwei schwarze Handschuhe, ordentlich aufeinander.
+= In the gondola lie two black gloves, neatly one on top of the other.
+enzo: Die gehören Ihnen.
+= Those are yours.
+marcy: Die dürfen hinunterfahren. Schreiben Sie auf den Schein: ein Paar Handschuhe, gebraucht. Kommt nicht zurück.
+= They may go down. Write on the bill: one pair of gloves, used. Not coming back.
+
+@ziel z_marcy11 wenn=ereignis:ankunft11 fertig=thema:marcy_trinken11
+# Marcy steht im Warmen und weiß nicht, wohin. Frag sie etwas Kleines.
+= Marcy is standing in the warm and doesn’t know where to go. Ask her something small.
+? Sie steht an der großen Waage in der Bergstation.
+= She is standing by the big scales in the top station.
+? Sie trinkt keinen Kaffee. Das sagt sie jedem. Es hat nur nie jemand weitergefragt.
+= She doesn’t drink coffee. She tells everybody. It’s just that nobody has ever asked the next question.
+@gespraech marcy wenn=ereignis:ankunft11,!ereignis:zehnter11
+Marcy Ellison steht auf der Waage und traut sich nicht herunter. Aus der Nähe riecht sie nach Pfefferminz und nach kaltem Eisen.
+= Marcy Ellison is standing on the scales and doesn’t dare to step off. Close up she smells of peppermint and cold iron.
++thema trinken11
+# Sie trinken keinen Kaffee. Was trinken Sie denn?
+= You don’t drink coffee. So what do you drink?
+Sie will antworten und merkt, dass sie keine Antwort hat.
+= She is about to answer and notices that she hasn’t got one.
+marcy: Das hat mich noch nie jemand gefragt.
+= Nobody has ever asked me that.
+Sie denkt nach. Man sieht, wie sie in einem sehr alten Schrank sucht.
+= She thinks. You can see her searching in a very old cupboard.
+marcy: Kakao. Ich glaube, ich mag Kakao.
+= Cocoa. I think I like cocoa.
+Milo rennt schon.
+= Milo is already running.
++thema lampe11
+# Warum haben Sie zweimal geklingelt?
+= Why did you ring twice?
+marcy: Da war eine kleine gelbe Lampe. Eine ganze Weile lang. Ich dachte erst, die hat jemand vergessen.
+= There was a small yellow lamp. For quite a while. At first I thought somebody had forgotten it.
+marcy: Dann hat sie sich bewegt. Da habe ich gemerkt, dass einer dahintersitzt.
+= Then it moved. And I realised that there was somebody sitting behind it.
++thema kassette11
+# Wo ist die Kassette?
+= Where is the cassette?
+Sie greift in die Strickjacke. Es ist eine ganz gewöhnliche Kassette. „Freitag“ steht darauf, mit Ausrufezeichen.
+= She reaches into her cardigan. It is a perfectly ordinary cassette. “Friday” is written on it, with an exclamation mark.
+marcy: Die gehört Frank. Ich gebe sie ihm nachher. Nicht auf dem Flur, nicht im Umschlag. In die Hand.
+= It belongs to Frank. I’ll give it to him later. Not in the corridor, and not in an envelope. Into his hand.
++nichts
+marcy: Und wie fühlt sich … nein. Entschuldigung. Alte Gewohnheit.
+= And how does that … no. I’m sorry. Old habit.
+marcy: Das möchte ich nachher beantworten. Ich meine wirklich nachher.
+= I’d like to answer that later. I really do mean later.
+
+@ereignis kakao11 wenn=thema:marcy_trinken11
+# Kakao
+= Cocoa
+Milo kommt mit einer Tasse zurück, die er mit beiden Händen trägt. Er geht dabei so langsam, dass alle für ihn mitatmen.
+= Milo comes back with a cup that he is carrying in both hands. He walks so slowly that everyone is breathing for him.
+milo: Der ist von meiner Mama. Ich hab zwei Löffel gesagt. Dann hab ich gesagt, vielleicht drei.
+= It’s from my mum. I said two spoons. Then I said, maybe three.
+Marcy trinkt. Die Bergstation sieht zu, als wäre es eine Kunst.
+= Marcy drinks. The top station watches as if it were an art.
+marcy: Doch. Ich mag Kakao.
+= Yes. I do like cocoa.
+hedda: Drei Minuten.
+= Three minutes.
++personen marcy=4.5/9.5 hedda=am_tischende fatma=hinter_stuhl_drei schneider=hinter_stuhl_zwei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=hinter_stuhl_acht milo=2.5/10.5
+
+@ziel z_stuhl11 wenn=ereignis:kakao11 fertig=ereignis:zehnter11
+# Am langen Tisch fehlt ein Platz. Herr Petersen hat eine Idee.
+= There is a place missing at the long table. Mr. Petersen has an idea.
+? Er wartet gleich hinter der Studiotür. Er hat seinen Stuhl dabei.
+= He is waiting just inside the studio door. He has brought his chair with him.
+@gespraech petersen wenn=ereignis:kakao11,!ereignis:zehnter11
+Herr Petersen hält einen grünen Klappstuhl im Arm. Es ist der, der den ganzen Tag geklemmt hat, bis er ihn gefragt hat.
+= Mr. Petersen is holding a green folding chair in his arms. It is the one that stuck all day, until he asked it.
++thema stuhl_p11 gibt=m_stuhl11
+# Ist das nicht Ihrer?
+= Isn’t that yours?
+petersen: Doch. Ich möchte ihn gern verleihen. Ich habe vorhin etwas falsch gemacht. Ich habe an einem Hebel gezogen und nicht gefragt, wohin.
+= Yes. I’d like to lend it to somebody. I did something wrong earlier. I pulled a lever and didn’t ask where to.
+petersen: Bei dem hier muss man fragen. Sonst geht er nicht auf. Vielleicht ist das ein guter Stuhl für sie.
+= With this one you have to ask. Otherwise it won’t open. Perhaps it’s a good chair for her.
++nichts
+petersen: Guten Abend. Ich bin gerade ein Möbelstück.
+= Good evening. I’m a piece of furniture just now.
+petersen: Entschuldigung. Ich halte ihn schon die ganze Zeit falsch herum.
+= I’m sorry. I’ve been holding it upside down the whole time.
+
+@ereignis zehnter11 wenn=m_stuhl11 zu=hinter_stuhl_neun
+# Der zehnte Stuhl
+= The tenth chair
+Sie sitzen alle wieder da. Fatma, Herr Schneider, der Burgwart, Merle, Frank, Swantje, Enzo. Hedda hat ihren Platz am Kopf des Tisches genommen, und zum ersten Mal an diesem Abend trägt sie keinen Mantel.
+= They are all sitting there again. Fatma, Mr. Schneider, the warden, Merle, Frank, Swantje, Enzo. Hedda has taken her place at the head of the table, and for the first time this evening she isn’t wearing a coat.
+Herr Petersen stellt den grünen Stuhl neben sie. Er ist zugeklappt. Marcy steht davor, mit der Tasse in der Hand.
+= Mr. Petersen puts the green chair down next to her. It is folded shut. Marcy stands in front of it with the cup in her hand.
+Über der Studiotür leuchtet das rote Licht. Die ganze Stadt hört, dass niemand etwas sagt.
+= Above the studio door the red light is on. The whole city can hear that nobody is saying anything.
+marcy: Darf ich mich zu Ihnen setzen?
+= May I sit down with you?
+Es ist nicht ganz klar, wen sie fragt.
+= It isn’t entirely clear who she is asking.
+fatma: Na endlich! Wir dachten schon, du fragst nie!
+= At last! We were starting to think you’d never ask!
+schneider: Füße abtreten.
+= Wipe your feet.
+burgwart: Hm.
+= Hm.
+merle: Das heißt ja.
+= That means yes.
+Frank sagt nichts. Er rückt nur seinen Stuhl eine Handbreit zur Seite, damit mehr Platz ist.
+= Frank says nothing. He just moves his chair a hand’s breadth to one side, so that there is more room.
+Der grüne Stuhl klappt auf. Es quietscht nicht einmal.
+= The green chair opens. It doesn’t even squeak.
+Marcy setzt sich. Sie sitzt ganz vorn auf der Kante, wie jemand, der gleich wieder gehen muss. Dann rutscht sie nach hinten.
+= Marcy sits down. She sits right on the edge, like somebody who has to leave again in a moment. Then she slides back.
+hedda: Du atmest zu hoch.
+= You’re breathing too high.
+marcy: Ich weiß.
+= I know.
+Hedda legt ihr die Hand auf den Rücken, zwischen die Schulterblätter. Da, wo man es lernt.
+= Hedda puts a hand on her back, between the shoulder blades. That is where you learn it.
++personen marcy=3.5/10.5 petersen=an_den_schwarzen_bildern
+
+@ziel z_neun11 wenn=ereignis:zehnter11 fertig=ereignis:neun11
+# Ein Stuhl ist noch frei.
+= One chair is still free.
+? Er steht genau vor dir. Auf der Lehne klebt ein Schild.
+= It is right in front of you. There is a label on the back.
+@stelle neun11 ort=stuhl_neun wenn=ereignis:zehnter11,!ereignis:neun11
+# Der neunte Stuhl
+= The ninth chair
+„Falls ja.“ Du hast wochenlang geglaubt, das hier sei eine Berufung. Es ist ein Stuhl. Er hat vier Beine, und das Preisschild hängt noch daran.
+= “If yes.” For weeks you believed that this was an appointment. It is a chair. It has four legs, and the price tag is still on it.
++griff setzen11
+# Dich setzen
+= Sit down
+Du setzt dich. Es passiert gar nichts. Enzo schiebt dir den Kuchenteller herüber.
+= You sit down. Nothing happens at all. Enzo slides the cake plate over to you.
+
+@ereignis neun11 wenn=griff:neun11.setzen11 zu=am_langen_tisch
+# Alle da
+= All here
+Zehn Stühle, zehn Leute. An der Wand hängen acht schwarze Gesichter aus Papier, und davor sitzen welche, die sich bewegen.
+= Ten chairs, ten people. On the wall hang eight black faces made of paper, and in front of them sit some that move.
+wachsmuth: Verzeihung. Für das Sendeprotokoll. Wer schreibt?
+= Excuse me. For the broadcast log. Who is writing it?
+Alle sehen zu Hedda. Hedda sieht zu dir.
+= Everyone looks at Hedda. Hedda looks at you.
+hedda: Ich diktiere, Sie schreiben. Sie waren dabei. Lassen Sie nichts weg.
+= I’ll dictate, you write. You were there. Leave nothing out.
+
+@bericht wenn=ereignis:neun11 gibt=a11_protokoll
+# Sendeprotokoll, letzte Seite des Jahres
+= Broadcast log, last page of the year
+Um zwanzig vor zwölf sagte ein Band: „{satz}.“ Das war gelogen.
+= At twenty to twelve a tape said: “{satz}.” That was a lie.
+Wir haben es angehalten, am {draht} Draht.
+= We stopped it, at the {draht} wire.
+Im schwarzen Umschlag stand, man solle die Schere {was}.
+= The black envelope said that somebody should {was}.
+Empfohlen hat Frau Ellison damals {wer}.
+= Ms. Ellison was recommended back then by {wer}.
+Heraufgekommen ist sie, weil {warum}.
+= She came back up because {warum}.
+? Als Marcy den Satz aufnahm, stimmte er. Als er lief, hattest du schon etwas getan.
+= When Marcy recorded that sentence, it was true. By the time it played, you had already done something.
+? Der Umschlag hatte zwei Seiten.
+= The envelope had two sides to it.
+? Es hat zweimal geklingelt. Wer hat geklingelt?
+= The bell rang twice. Who rang it?
++liste saetze satz=2
+- Es schneit
+= It is snowing
+- Niemand hat gefragt
+= Nobody asked
+- Ihr sitzt sicher gemütlich
+= I’m sure you’re sitting comfortably
++liste draehte draht=1
+- roten
+= red
+- weißen
+= white
+- blauen
+= blue
++liste taten was=3
+- nehmen und weitermachen
+= take the scissors and carry on
+- an Hedda zurückgeben
+= give the scissors back to Hedda
+- wegnehmen
+= take the scissors away
++liste leute wer=1
+- Lucky
+= Lucky
+- Hedda Seidel
+= Hedda Seidel
+- das Kontor
+= the Counting House
++liste gruende warum=3
+- der Strom wieder reichte
+= there was enough power again
+- Enzo sie geholt hat
+= Enzo fetched her
+- sie darum gebeten hat
+= she asked
+! Hedda lässt sich jede Zeile vorlesen. Beim letzten Satz nickt sie. „Kein Wort zu viel“, sagt sie. Dann überlegt sie. „Und keins zu wenig. Das ist neu.“
+= Hedda has every line read out to her. At the last one she nods. “Not a word too many,” she says. Then she considers. “And not one too few. That’s new.”
+@fakt a11_protokoll schrift bleibt
+# Das Sendeprotokoll
+= The broadcast log
+Fünf Zeilen, von Hedda diktiert, von dir geschrieben. Es ist das erste Protokoll der Tannenhöhe, in dem nichts fehlt.
+= Five lines, dictated by Hedda, written by you. It is the first log at Fir Hill with nothing missing.
+
+@ziel z_alles11 wenn=bericht fertig=ereignis:zehn11
+# Noch eine Minute. Am Regiepult ist ein Knopf, den nie jemand gedrückt hat.
+= One more minute. On the mixing desk there is a button nobody has ever pressed.
+? Durch die schmale Tür in die Regie. Der Knopf ist am linken Pult.
+= Through the narrow door into the control room. The button is on the left-hand desk.
+@stelle alles11 ort=regiepult_links wenn=bericht,!ereignis:zehn11
+# „Alles senden“
+= “Broadcast everything”
+Hundert Knöpfe, die meisten blind und abgegriffen. Dieser hier glänzt wie am ersten Tag. Er öffnet alle Mikrofone im ganzen Haus auf einmal. „Das habe ich nie jemandem erlaubt“, ruft Hedda durch die offene Tür. „Man weiß ja dann nicht mehr, wer redet.“ Es ist kurz still. „Drücken Sie ihn.“
+= A hundred buttons, most of them blind and worn. This one is as shiny as on its first day. It opens every microphone in the building at once. “I never let anybody do that,” Hedda calls through the open door. “You wouldn’t know who is talking any more.” There is a short silence. “Press it.”
++griff alles_an11
+# Den Knopf drücken
+= Press the button
+Er sitzt so fest, dass du beide Daumen brauchst. Dann rastet er ein.
+= It is so stiff that you need both thumbs. Then it clicks into place.
+
+@ereignis zehn11 wenn=griff:alles11.alles_an11 zu=am_langen_tisch
+# Alles
+= Everything
+Auf einmal hört die Stadt das ganze Haus. Das Seil, das tropft. Den Tee, der in den Kannen gluckert. Jemand sucht seine Brille. Eine Gans sagt etwas dazu.
+= All at once the city can hear the entire building. The rope, dripping. Tea gurgling in the flasks. Somebody looking for their glasses. A goose has something to say about it.
+Enzo flüstert Marlies etwas ins Ohr, und das ganze Land erfährt, dass es um Hamburg geht. Station drei streitet sich, ob man bei zehn anfängt oder bei zwölf. Am Telefon warten fünf Leitungen, und keine legt auf.
+= Enzo is whispering something in Marlies’s ear, and the whole country learns that it’s about Hamburg. Ward three is arguing about whether you start at ten or at twelve. Five lines are waiting on the telephone, and nobody hangs up.
+marcy: Ihr Nachteulen. Das hier sind alle. Ich habe nichts weggelassen.
+= My night owls. This is everyone. I haven’t left anything out.
+Sie sieht auf ihre Karten. Da steht nichts mehr.
+= She looks at her cards. There is nothing left on them.
+marcy: Ich weiß nicht, was jetzt kommt.
+= I don’t know what comes next.
+Sie sagt es wie jemand, der gerade ein Geschenk aufmacht.
+= She says it like somebody who is just opening a present.
+Unter dem großen Zeiger im Foyer hebt Herr Kubin die Hand. Er hat seinen besten Schraubenzieher eingesteckt, für alle Fälle.
+= Under the big hand of the foyer clock Mr. Kubin raises his arm. He has his best screwdriver in his pocket, just in case.
+kubin: Achtung.
+= Ready.
+Und dann rufen alle, die Stadt und das Haus und der ganze Berg:
+= And then everybody shouts, the city and the house and the whole mountain:
+„Zehn!“
+= “Ten!”
+// ============================================================= Was man sieht, wenn man hinsieht
+@ding monitor_studio
+Auf dem Bildschirm sitzen acht Leute um einen Tisch und sehen alle in dieselbe Richtung. Dort hängt ein Lautsprecher.
+= On the screen eight people are sitting round a table, all looking the same way. There is a loudspeaker hanging there.
+@ding monitor_aus
+Der dunkle Bildschirm. Heute steht hinter deinem Spiegelbild noch jemand. Es ist Milo, er schneidet eine Grimasse.
+= The dark screen. Tonight there is somebody standing behind your reflection. It is Milo, pulling a face.
+@ding baender_regie
+Eine Reihe ist leer. Davor klebt ein Streifen Papier: „Dieses Jahr, Silvester. Kommt nicht aufs Band.“
+= One row is empty. A strip of paper is stuck in front of it: “This year, New Year’s Eve. Not going on tape.”
+@ding uhr_regie
+Jemand hat sie um fünf Sekunden vorgestellt. Auf dem Zettel darunter steht jetzt: „Danke, brauche ich nicht mehr.“
+= Somebody has put it forward by five seconds. The note underneath now says: “Thank you, I don’t need them any more.”
+@ding regielampe
+Sie flackert. Unten in der Stadt stellen gerade viele Leute gleichzeitig einen Topf auf.
+= It is flickering. Down in the city a lot of people are putting a pan on at the same moment.
+@ding stuhl_leitungen
+Zwei Telefonbücher liegen darauf, von A bis Z. Milo sitzt also gerade auf der ganzen Stadt.
+= There are two telephone directories on it, from A to Z. So Milo is sitting on the entire city.
+@ding kommode_kabine
+Die Schubladen sind leer. Kein einziger Handschuh. In der obersten liegt ein Zettel für den Nächsten: „Klemmt. Leicht anheben.“
+= The drawers are empty. Not a single glove. In the top one lies a note for whoever comes next: “Sticks. Lift slightly.”
+@ding tassentisch
+Der Tee ist wieder kalt. Von dem halben Keks fehlt jetzt auch die andere Hälfte. Jemand war aufgeregt.
+= The tea has gone cold again. Now the other half of the half biscuit is missing too. Somebody was nervous.
+@ding marcys_stuhl
+Auf dem Kissen ist ein Abdruck. Man sieht genau, dass sie heute den ganzen Abend vorn auf der Kante saß.
+= There is a dent in the cushion. You can see exactly that she has been sitting right on the edge all evening.
+@ding briefkorb
+Obenauf liegt ein frischer Brief. „Liebe Marcy, ich höre jede Nacht. Heute höre ich mit meiner Frau.“
+= On top lies a new letter. “Dear Marcy, I listen every night. Tonight I’m listening with my wife.”
+@ding kabinenlampe
+Die Lampe steht jetzt vor dem Stuhl. Es ist nur ein Meter. Man sieht das ganze Gesicht.
+= The lamp is now in front of the chair. It is only a metre. You can see the whole face.
+@ding regal_briefe
+Eine Lücke zwischen zwei Umschlägen. Genau so breit wie ein Blatt Papier. Merle hat einen Zettel hineingesteckt: „Abgeholt!“
+= A gap between two envelopes. Exactly as wide as one sheet of paper. Merle has put a note in it: “Collected!”
+@ding regal_briefe_zwei
+Fatmas Fingerabdrücke, in Puderzucker, auf drei Brettern. Sie hat nichts herausgenommen. Sie hat nur überall kurz angehalten.
+= Fatma’s fingerprints, in icing sugar, on three shelves. She took nothing out. She only stopped for a moment at each one.
+@ding regal_zeugnisse
+„… und wir ließen sie sehr ungern gehen.“ Das Blatt steckt jetzt quer. So liest man es im Vorbeigehen.
+= “… and we were very sorry to see her go.” Somebody has turned the page sideways. That way you read it in passing.
+@ding regal_testamente
+Der Karton „Hunde“ ist offen. Der Burgwart hat ein halbes Wurstbrot danebengelegt, für alle Fälle.
+= The box marked “Dogs” is open. The warden has left half a sausage sandwich next to it, just in case.
+@ding regal_telegramme
+Auf jedem Streifen steht dasselbe Wort: „nicht“. Zusammen klingt es wie ein ganzer Wald, der den Kopf schüttelt.
+= Every strip has the same word on it: “not”. Together it sounds like a whole forest shaking its head.
+@ding regal_leer
+Auf dem leeren Regal schläft eine Gans. Sie gehört sicher jemandem. Sie sieht nicht so aus, als würde sie es verraten.
+= There is a goose asleep on the empty shelf. It must belong to somebody. It doesn’t look as if it is going to say who.
+@ding insel_1
+In Cranes Mappe steckt ein Bleistift, so lang wie neu. Er hat offenbar nie etwas angestrichen, was ihm gefiel.
+= There is a pencil in Crane’s folder, as long as new. Apparently he never marked anything he liked.
+@ding insel_2
+Der Lavendel riecht noch. Auf dem Band darum steht in winziger Schrift: „Für R. K., falls sie einmal fragt.“
+= The lavender still smells. On the ribbon round it, in tiny writing: “For R. K., in case she ever asks.”
+@ding insel_3
+„Stille, vier Sorten.“ Neben das Band hat jemand ein leeres gestellt. „Fünfte Sorte“, steht darauf. „Von heute.“
+= “Silence, four kinds.” Somebody has put a blank tape next to it. “Fifth kind,” it says. “From tonight.”
+@ding kalter_ofen
+Die Maus ist umgezogen. Im Nest liegt nur noch ein Schnipsel. „… und du auch.“
+= The mouse has moved out. There is only one scrap of paper left in the nest. “… and so do you.”
+@ding stromaggregat
+Es brummt vor sich hin und hält ein ganzes Haus im Gespräch. Jemand hat ihm eine Papierblume angesteckt.
+= It hums to itself and keeps an entire house talking. Somebody has pinned a paper flower on it.
+@ding tafel_5
+Das Taschentuch um den Klöppel ist fort. Wer jetzt läutet, den hört man auch.
+= The handkerchief round the clapper is gone. Anyone who rings it now will be heard.
+@ding tafel_9
+Der helle Fleck ist noch da. Jemand hat einen Teller daraufgestellt, mit dem letzten Stück Walnusskuchen. „Für später.“
+= The pale patch is still there. Somebody has put a plate on it, with the last piece of walnut cake. “For later.”
+@ding stuhl_eins
+Der Stuhl am Kopf des Tisches. Seit heute Abend hat auch er ein Kissen. Es ist gehäkelt, und es ist sehr rosa.
+= The chair at the head of the table. Since this evening it has a cushion too. It is crocheted, and it is very pink.
+@ding stuhl_acht
+Er wackelt nicht mehr. Der gefaltete Brief ist weg. Unter dem Bein liegt jetzt ein Untersetzer aus dem Café.
+= It doesn’t wobble any more. The folded letter has gone. Under the leg there is now a coaster from the café.
+@ding kamin_pappe
+In der Öffnung sitzt ein kleines Mädchen und wärmt sich die Hände. Sie sagt, es helfe.
+= A little girl is sitting in the opening, warming her hands. She says it helps.
+@ding ohrensessel_dover
+Der Ohrensessel aus „Nebel über Dover“. Herr Schneiders Mütze liegt darauf. Sonst hat sich noch immer keiner getraut.
+= The wing chair from “Fog over Dover”. Mr. Schneider’s cap is lying on it. Otherwise nobody has dared yet.
+@ding kamera_1
+Das rote Lämpchen brennt. Aufnehmen kann sie nichts mehr. Enzo hat es nur angeschlossen, damit sie sich nicht so allein fühlt.
+= The little red light is on. She can’t record anything any more. Enzo only wired it up so that she wouldn’t feel so lonely.
+@ding geraeuschetisch
+Das Donnerblech liegt unter einer Wolldecke. Auf einem Zettel steht: „Heute bitte nur echtes Wetter.“
+= The thunder sheet is lying under a woollen blanket. A note says: “Real weather only tonight, please.”
+@ding pinnwand_studio
+Der leere Umriss hat ein Gesicht bekommen, mit Kugelschreiber. Es lächelt ein wenig schief. Darunter steht: „Milo, neun.“
+= The blank outline has been given a face, in ballpoint pen. It has a slightly crooked smile. Underneath it says: “Milo, nine.”
+@ding seilrad
+Eis hängt an den Speichen. Das Rad steht still und sieht dabei aus, als überlegte es.
+= There is ice hanging from the spokes. The wheel is standing still and looks as if it were thinking it over.
+@ding frachtscheine
+Hinter dem Glas ist noch ein Platz frei. Enzo hat den Nagel schon eingeschlagen.
+= Behind the glass there is one space left. Enzo has already put the nail in.
+@ding deckentruhe
+Leer. Alle Decken sind vergeben. Am Boden liegt ein Zettel: „Bitte zu zweit benutzen.“
+= Empty. All the blankets have been taken. At the bottom lies a note: “Please use in twos.”
+@ding kuchen_foyer
+Vom Kuchen ist noch die Hälfte da. Seit einer Stunde traut sich niemand an das letzte halbe Blech. Es ist heute das falsche Wort.
+= Half the cake is left. For an hour nobody has dared to touch the last half tray. Tonight it is the wrong word.
+@ding kannen_foyer
+Drei Kannen Tee. „Vorher“ ist leer. „Währenddessen“ geht gerade zur Neige. „Danach“ hat noch niemand angerührt.
+= Three flasks of tea. “Before” is empty. “During” is just running out. Nobody has touched “After” yet.
+@ding vitrine_foyer
+In der Vitrine steht der Pokal für die beliebteste Ansagerin. Heute hängt ein Schal daran, und das Glas ist frisch geputzt.
+= In the cabinet stands the cup for the most popular announcer. Tonight there is a scarf round it, and the glass has just been polished.
+@ding mantelstange
+Hundert Mäntel, dicht an dicht. Im Dunkeln haben sie schon angefangen, sich zu unterhalten.
+= A hundred coats, packed tight. In the dark they have already started talking to each other.
+@ding gummibaum_foyer_zwei
+Der Gummibaum trägt eine Papierschlange und trägt sie mit Fassung.
+= The rubber plant is wearing a paper streamer, and wearing it with dignity.
+@ding feuerwerk
+Merle hat die eine trockene Schachtel obenauf gelegt. „Erst fragen, dann anzünden“, steht jetzt darauf.
+= Merle has put the one dry box on top. “Ask first, light later,” it now says.
