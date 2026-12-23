@@ -5,6 +5,9 @@ part of 'portrait.dart';
 ///
 /// Kleidung und Haare werden einmal gerastert, je Bild entsteht nur das
 /// Gesicht neu. Steht die Bewegung im System aus, bleibt das Bild ruhig.
+///
+/// Im Browser ([Schonung]) taktet sich die Büste selbst mit zwanzig Bildern in der Sekunde
+/// und atmet nicht: So steht die Seite still, solange niemand blinzelt oder spricht.
 class LebendesPortrait extends StatefulWidget {
   const LebendesPortrait({
     super.key,
@@ -41,6 +44,10 @@ typedef _Regung = ({Miene miene, double lid, double mund});
 
 class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerProviderStateMixin {
   late final _uhr = createTicker(_lebe);
+
+  /// Der Takt im Browser. Ein laufender `Ticker` ließe dort jedes Bild des Monitors die ganze Seite neu zeichnen.
+  Timer? _takt;
+  late ValueListenable<TickerModeData> _sichtbar;
   late final _z = math.Random(widget.look.hashCode ^ identityHashCode(this));
   late final _regung = ValueNotifier<_Regung>((miene: Miene.fuer(widget.stimmung), lid: 0, mund: 0));
   final _atem = ValueNotifier<double>(0);
@@ -58,11 +65,21 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
   void didChangeDependencies() {
     super.didChangeDependencies();
     _ruhig = MediaQuery.disableAnimationsOf(context);
+    _sichtbar = TickerMode.getValuesNotifier(context);
     if (_ruhig) {
       _uhr.stop();
+      _takt?.cancel();
+      _takt = null;
       _nach = Miene.fuer(widget.stimmung);
       _regung.value = (miene: _nach, lid: 0, mund: 0);
       _atem.value = 0;
+    } else if (Schonung.an) {
+      var schlaege = 0;
+      _takt ??= Timer.periodic(const Duration(milliseconds: 50), (uhr) {
+        final vergangen = (uhr.tick - schlaege) * 50000;
+        schlaege = uhr.tick;
+        if (_sichtbar.value.enabled) _lebe(Duration(microseconds: (_zeit * 1e6).round() + vergangen));
+      });
     } else if (!_uhr.isActive) {
       _uhr.start();
     }
@@ -82,6 +99,7 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
   @override
   void dispose() {
     _uhr.dispose();
+    _takt?.cancel();
     _regung.dispose();
     _atem.dispose();
     _tafel?.dispose();
@@ -89,9 +107,9 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
   }
 
   void _lebe(Duration seit) {
-    final jetzt = seit.inMicroseconds / 1e6, dt = (jetzt - _zeit).clamp(0.0, 0.05);
+    final jetzt = seit.inMicroseconds / 1e6, dt = (jetzt - _zeit).clamp(0.0, Schonung.an ? 0.12 : 0.05);
     _zeit = jetzt;
-    _atem.value = math.sin(jetzt * 1.5);
+    if (!Schonung.an) _atem.value = math.sin(jetzt * 1.5);
     _seit = math.min(1, _seit + dt / 0.38);
     // Lidschlag: 0,07 s zu, 0,11 s auf, ab und zu doppelt.
     var lid = 0.0;

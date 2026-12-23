@@ -1,9 +1,11 @@
+import 'dart:async' show Timer;
 import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/game.dart';
 import 'package:flame/input.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:mordakte_core/mordakte_core.dart';
@@ -14,6 +16,7 @@ import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../party/karten_aktion.dart';
 import '../session/game_session.dart';
+import '../stil/schonung.dart';
 import '../ui/pfade.dart';
 import 'iso_math.dart';
 import 'scene/belebung.dart';
@@ -901,7 +904,10 @@ class MordakteGame extends Game with KeyboardEvents {
       if (event is KeyDownEvent) triggerAction();
       return KeyEventResult.handled;
     }
-    if (_moveKeys.contains(k)) return KeyEventResult.handled;
+    if (_moveKeys.contains(k)) {
+      _wecke();
+      return KeyEventResult.handled;
+    }
     return KeyEventResult.ignored;
   }
 
@@ -994,7 +1000,7 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Schont auf dem Handy den Akku: höchstens rund 60 Bilder in der Sekunde,
   /// im Stillstand 30. Die Zeit läuft dabei unverändert weiter.
   void _takteBilder() {
-    if (kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) || !isAttached) return;
+    if (Schonung.an || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) || !isAttached) return;
     final schleife = renderBox.gameLoop;
     if (schleife == null || identical(schleife, _getaktet)) return;
     _getaktet = schleife;
@@ -1006,6 +1012,112 @@ class MordakteGame extends Game with KeyboardEvents {
       _gespart = 0;
       renderBox.gameLoopCallback(gesamt);
     };
+  }
+
+  // --- Takt im Browser ---------------------------------------------------------
+  //
+  // Jedes Bild der Spielwelt füllt dort die ganze Seite neu (siehe [Schonung]). Die Schleife der
+  // Engine liefe mit dem Monitor mit. Stattdessen bestellt das Spiel seine Bilder selbst: alle,
+  // solange etwas läuft oder schwenkt, sonst so viele, wie Regen und Flammen brauchen.
+
+  /// Verdeckt ein Fenster die Welt? Dann bleibt im Browser nach einem Augenblick das letzte Bild stehen.
+  bool get verdeckt => _verdeckt;
+  bool _verdeckt = false;
+  set verdeckt(bool v) {
+    if (v == _verdeckt) return;
+    _verdeckt = v;
+    _verdecktSeit = 0;
+    if (!v) _wecke();
+  }
+
+  /// Nur Bühne hinter einem Text: Dafür reicht ein ruhigerer Takt.
+  bool begleitet = false;
+
+  /// Zeitstempel des letzten Bildes; leer nach einer Pause, die im Spiel nicht zählt.
+  Duration? _letztesBild;
+  Timer? _naechstes;
+  bool _bestellt = false;
+  double _verdecktSeit = 0;
+
+  /// Das stehende Bild der verdeckten Welt.
+  Image? _stehbild;
+  bool get _steht => Schonung.an && _verdeckt && _verdecktSeit > 0.7 && (_stillstand || _verdecktSeit > 2.5);
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    // Ein neues Fenstermaß braucht ein neues Bild, auch hinter einem Fenster.
+    _verdecktSeit = 0;
+    _wecke();
+  }
+
+  void _taktBeginnen() {
+    if (!Schonung.an) return;
+    pauseEngine();
+    _letztesBild = null;
+    _wecke();
+  }
+
+  void _taktBeenden() {
+    _naechstes?.cancel();
+    _naechstes = null;
+    _stehbild?.dispose();
+    _stehbild = null;
+  }
+
+  /// Das nächste Bild sofort, etwa weil jemand eine Taste drückt.
+  void _wecke() {
+    if (!Schonung.an) return;
+    _naechstes?.cancel();
+    _naechstes = null;
+    if (_bestellt || !isAttached) return;
+    _bestellt = true;
+    SchedulerBinding.instance.scheduleFrameCallback(_schritt);
+  }
+
+  void _schritt(Duration zeit) {
+    _bestellt = false;
+    if (!isAttached) return;
+    final dt = _letztesBild == null ? 0.0 : (zeit - _letztesBild!).inMicroseconds / 1e6;
+    _letztesBild = zeit;
+    if (_verdeckt) _verdecktSeit += math.min(dt, 0.25);
+    stepEngine(stepTime: dt);
+    if (_steht) {
+      _letztesBild = null;
+      return;
+    }
+    if (!_stillstand) return _wecke();
+    _naechstes = Timer(Duration(milliseconds: begleitet ? 66 : 40), _wecke);
+  }
+
+  /// Zeichnet die verdeckte Welt als ein einziges Bild; `false`, wenn sie lebt.
+  bool _zeichneStehbild(Canvas canvas) {
+    if (!_steht) {
+      _stehbild?.dispose();
+      _stehbild = null;
+      return false;
+    }
+    final dichte = math.min(1.5, PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1.0);
+    final b = (size.x * dichte).round(), h = (size.y * dichte).round();
+    if (b < 1 || h < 1) return false;
+    if (_stehbild case final alt? when alt.width != b || alt.height != h) {
+      alt.dispose();
+      _stehbild = null;
+    }
+    if (_stehbild == null) {
+      final rec = PictureRecorder();
+      _zeichneWelt(Canvas(rec)..scale(b / size.x, h / size.y));
+      final pic = rec.endRecording();
+      try {
+        _stehbild = pic.toImageSync(b, h);
+      } catch (_) {
+        return false;
+      } finally {
+        pic.dispose();
+      }
+    }
+    canvas.drawImageRect(_stehbild!, Rect.fromLTWH(0, 0, b.toDouble(), h.toDouble()), Rect.fromLTWH(0, 0, size.x, size.y), Paint()..filterQuality = FilterQuality.low);
+    return true;
   }
 
   // Schwingende Türen (M4): Unverschlossene Türen stehen einen Spalt offen,
@@ -1212,12 +1324,14 @@ class MordakteGame extends Game with KeyboardEvents {
   @override
   void onAttach() {
     super.onAttach();
+    _taktBeginnen();
     _angemeldet = true;
     Klang.instanz.atmosphaereSpielen(_atmosphaere);
   }
 
   @override
   void onDetach() {
+    _taktBeenden();
     _angemeldet = false;
     Klang.instanz.atmosphaereSpielen(null);
     super.onDetach();
@@ -2145,6 +2259,10 @@ class MordakteGame extends Game with KeyboardEvents {
   @override
   void render(Canvas canvas) {
     gezeichnet++;
+    if (!_zeichneStehbild(canvas)) _zeichneWelt(canvas);
+  }
+
+  void _zeichneWelt(Canvas canvas) {
     final scene = _scene;
     final viewSize = Size(size.x, size.y);
     if (scene == null || viewSize.isEmpty) return;
