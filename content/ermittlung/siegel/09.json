@@ -31,7 +31,7 @@
  "vorspann": [
   "Vom Tal des Mondes nach Kairo braucht der Lastwagen einen halben Tag. Herr Doktor braucht anderthalb. Er hat unterwegs zwei Dörfer besucht und eine Hochzeit.",
   "Montag, kurz nach acht. Vor dir steht eine helle Mauer, und in der Mauer ein Tor. Drinnen singt jemand beim Wischen.",
-  "Auf der Bank vor dem Tor sitzen zwei Frauen. Die eine hat ein Kissen auf den Knien. Die andere trägt einen Schleier gegen den Staub.",
+  "Auf der Bank vor dem Tor sitzen zwei Frauen. Die eine hat ein Kissen auf den Knien. Die andere trägt einen Schleier gegen den Staub. „Haben Sie es eilig?“, fragt sie freundlich. Du nickst.",
   "In deiner Brusttasche liegt der Brief. Du hast ihn unterwegs kein einziges Mal gelesen. Du hast ihn nur festgehalten.",
   "Du kennst die andere Hälfte seit zwei Nächten. Clara kennt sie noch nicht. So schwer war Papier noch nie."
  ],
@@ -65,6 +65,20 @@
     "skin": "#c68f66",
     "hair": "#1e1715",
     "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "dame",
+   "name": "Dame mit Schleier",
+   "titel": "Wartet auch",
+   "look": {
+    "coat": "#6E6A78",
+    "skin": "#e9cdb8",
+    "hair": "#a9a4a0",
+    "hat": "kopftuch",
     "build": "small",
     "outfit": "dress",
     "gender": "w"
@@ -156,7 +170,14 @@
   }
  ],
  "personen": {
-  "nadia": "an_der_torbank",
+  "nadia": [
+   15.5,
+   20.5
+  ],
+  "dame": [
+   16.5,
+   20.5
+  ],
   "hosni": "hinter_dem_pult",
   "clara": "in_23",
   "colette": "in_elf"
@@ -258,7 +279,7 @@
   {
    "id": "f_dame",
    "titel": "Die Dame auf der Bank",
-   "text": "Sie saß heute früh neben Nadia, mit Schleier. Du bist an ihr vorbeigegangen. Um halb elf fuhr ihr Zug.",
+   "text": "Sie saß heute früh neben Nadia, mit Schleier. „Haben Sie es eilig?“, hat sie gefragt. Um halb elf fuhr ihr Zug.",
    "art": "aussage"
   },
   {
@@ -322,38 +343,13 @@
    "bleibt": true,
    "zeilen": [
     "Jeder hat etwas gewusst. Keiner hat gefragt. Das nächste Mal frage ich früher.",
-    "Tilly Wren. Hat heute früh gewartet. Ich hatte es eilig.",
+    "Tilly Wren saß heute früh vor dem Tor und hat gewartet. Ich hatte es eilig.",
     "Der Fall ist gelöst. Etwas fehlt.",
     "Brandt, mit Sonnenbrand"
    ]
   }
  ],
  "stellen": [
-  {
-   "id": "bank_schleier",
-   "ort": "an_der_torbank",
-   "titel": "Das andere Ende der Bank",
-   "text": [
-    "Dort sitzt die Dame mit dem Schleier. Sie sitzt sehr gerade, die Hände im Schoß. Vermutlich wartet sie auch auf die Besuchszeit."
-   ],
-   "wenn": [
-    "!ereignis:e_eingelassen"
-   ],
-   "handgriffe": [
-    {
-     "id": "gruessen",
-     "text": "Guten Morgen sagen",
-     "zeilen": [
-      "„Guten Morgen“, sagt sie. „Haben Sie es eilig?“",
-      {
-       "wer": "ich",
-       "text": "Ja. Leider. Jemand wartet auf mich."
-      },
-      "„Dann will ich Sie nicht aufhalten“, sagt sie freundlich. Sie rückt sogar ein Stück, damit du vorbeikannst."
-     ]
-    }
-   ]
-  },
   {
    "id": "besuchszettel",
    "ort": [
@@ -609,7 +605,7 @@
   {
    "id": "torbank",
    "ort": [
-    15.5,
+    16.5,
     20.5
    ],
    "titel": "Der Umschlag auf dem Kissen",
@@ -740,6 +736,72 @@
    ],
    "wenn": [
     "!ereignis:e_offen"
+   ]
+  },
+  {
+   "person": "dame",
+   "gruss": [
+    "Sie sitzt sehr gerade, die Hände im Schoß. Der Schleier hält den Staub ab und auch sonst alles.",
+    {
+     "wer": "dame",
+     "text": "Guten Morgen. Ein schönes Kamel. Hat es einen Namen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Herr Doktor."
+    },
+    {
+     "wer": "dame",
+     "text": "Dann hört er sicher gut zu."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dame_warten",
+     "frage": "Warten Sie auch auf die Besuchszeit?",
+     "zeilen": [
+      {
+       "wer": "dame",
+       "text": "Ich warte schon eine Weile. Man gewöhnt sich daran. Fragen Sie ruhig, wenn Sie etwas wissen möchten."
+      },
+      {
+       "wer": "ich",
+       "text": "Später gern. Drinnen wartet jemand auf mich."
+      },
+      {
+       "wer": "dame",
+       "text": "Natürlich. Später."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_siegel_halb"
+     ],
+     "zeilen": [
+      "Sie sieht lange hin. Ihre Hände bleiben ganz ruhig.",
+      {
+       "wer": "dame",
+       "text": "Ein sehr sauberer Rand. Und das hat jemand bis zu Ende gelesen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Eben nicht. Deshalb bin ich hier."
+      },
+      {
+       "wer": "dame",
+       "text": "Dann will ich Sie nicht aufhalten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dame",
+     "text": "Gehen Sie nur hinein. Man soll niemanden warten lassen."
+    }
    ]
   },
   {
@@ -1128,7 +1190,7 @@
     "Nadia sitzt auf der Bank. Neben ihr liegt das Kissen, und auf dem Kissen liegt ein Umschlag. Sonst ist da niemand.",
     {
      "wer": "nadia",
-     "text": "Ich wollte ihn gerade bringen. Ich habe ihn schon dreimal gelesen. Außen."
+     "text": "Sie wollen mich etwas fragen. Bitte fragen Sie. Ich darf es sonst nicht sagen."
     }
    ],
    "themen": [
@@ -1138,12 +1200,20 @@
      "zeilen": [
       {
        "wer": "nadia",
-       "text": "Die Dame mit dem Schleier. Sehr höflich. Sie saß schon da, als Sie ankamen. Sie sind an ihr vorbeigegangen."
+       "text": "Endlich! Die Dame mit dem Schleier. Sie saß schon da, als Sie ankamen. Sie hat Sie sogar etwas gefragt."
       },
       "Dir wird kalt, bei fünfunddreißig Grad im Schatten.",
       {
        "wer": "nadia",
-       "text": "Als ich vorhin zurückkam, saß sie noch immer da. Sie hat gefragt, ob ich jetzt alles lese. Ich habe gesagt: Ja, alles. Da hat sie genickt und mir den Umschlag gegeben. „Dann lesen Sie bitte, für wen er ist.“"
+       "text": "Sie hat gefragt, ob ich jetzt alles lese. Ich habe gesagt: Ja, alles. Da hat sie genickt und mir den Umschlag gegeben. „Geben Sie ihn Brandt, sobald Brandt nach mir fragt. Nicht vorher.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn ich nicht gefragt hätte?"
+      },
+      {
+       "wer": "nadia",
+       "text": "Dann sollte ich ihn behalten und es keinem sagen. Ich habe den ganzen Vormittag gehofft."
       },
       {
        "wer": "ich",
@@ -1943,7 +2013,8 @@
    "personen": {
     "clara": "besuch_innen",
     "hosni": "an_der_aufsicht",
-    "nadia": "an_der_besuchstuer"
+    "nadia": "an_der_besuchstuer",
+    "dame": null
    }
   },
   {
@@ -2035,7 +2106,7 @@
    "id": "e_bank",
    "zeilen": [
     "Du läufst. In Zelle elf fällt ein Stück Kreide herunter, die Taube fliegt auf, und Frau Hosni ruft dir etwas nach. Sie ruft es bis zu Ende.",
-    "Eine Frau, die sehr gerade sitzt. Neben Nadia. Auf der Bank, an der du vor zwei Stunden vorbeigegangen bist."
+    "Eine Frau, die sehr gerade sitzt. Auf der Bank, an der du vor zwei Stunden vorbeigelaufen bist. „Haben Sie es eilig?“, hat sie gefragt. Und du hast genickt."
    ],
    "wenn": [
     "f_gesehen9",
@@ -2044,7 +2115,10 @@
    "titel": "Heute früh",
    "zu": "an_der_hausordnung",
    "personen": {
-    "nadia": "an_der_torbank"
+    "nadia": [
+     15.5,
+     20.5
+    ]
    }
   },
   {

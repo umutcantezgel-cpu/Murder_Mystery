@@ -10,14 +10,14 @@ Vom Tal des Mondes nach Kairo braucht der Lastwagen einen halben Tag. Herr Dokto
 = From the Valley of the Moon to Cairo takes the lorry half a day. It takes Herr Doktor a day and a half. On the way he called at two villages and a wedding.
 Montag, kurz nach acht. Vor dir steht eine helle Mauer, und in der Mauer ein Tor. Drinnen singt jemand beim Wischen.
 = Monday, just after eight. In front of you is a pale wall, and in the wall a gate. Inside, somebody is singing while mopping the floor.
-Auf der Bank vor dem Tor sitzen zwei Frauen. Die eine hat ein Kissen auf den Knien. Die andere trägt einen Schleier gegen den Staub.
-= Two women are sitting on the bench outside the gate. One has a pillow on her knees. The other is wearing a veil against the dust.
+Auf der Bank vor dem Tor sitzen zwei Frauen. Die eine hat ein Kissen auf den Knien. Die andere trägt einen Schleier gegen den Staub. „Haben Sie es eilig?“, fragt sie freundlich. Du nickst.
+= Two women are sitting on the bench outside the gate. One has a pillow on her knees. The other is wearing a veil against the dust. “Are you in a hurry?” she asks kindly. You nod.
 In deiner Brusttasche liegt der Brief. Du hast ihn unterwegs kein einziges Mal gelesen. Du hast ihn nur festgehalten.
 = The letter is in your breast pocket. You didn't read it once on the way. You only held on to it.
 Du kennst die andere Hälfte seit zwei Nächten. Clara kennt sie noch nicht. So schwer war Papier noch nie.
 = You have known the other half for two nights. Clara doesn't know it yet. Paper has never been so heavy.
 
-@personen nadia=an_der_torbank hosni=hinter_dem_pult clara=in_23 colette=in_elf
+@personen nadia=15.5/20.5 dame=16.5/20.5 hosni=hinter_dem_pult clara=in_23 colette=in_elf
 @neu clara coat=#D9A441 skin=#f0cbb0 hair=#5a3322 hat=bun build=slim outfit=dress gender=w
 # Clara
 = Clara
@@ -28,6 +28,11 @@ Du kennst die andere Hälfte seit zwei Nächten. Clara kennt sie noch nicht. So 
 = Nadia
 * Begleitet einen Vorgang
 = Accompanying a file
+@neu dame coat=#6E6A78 skin=#e9cdb8 hair=#a9a4a0 hat=kopftuch build=small outfit=dress gender=w
+# Dame mit Schleier
+= Lady in a Veil
+* Wartet auch
+= Waiting too
 @neu harriet coat=#4C8DAE skin=#f1cbb4 hair=#a8482a hat=beret build=slim outfit=suit gender=w
 # Harriet
 = Harriet
@@ -185,20 +190,39 @@ nadia: Nein. Erst sie.
 nadia: Einen Augenblick. Ich lese das erst zu Ende.
 = One moment. I'll finish reading this first.
 
-@stelle bank_schleier ort=an_der_torbank wenn=!ereignis:e_eingelassen
-# Das andere Ende der Bank
-= The other end of the bench
-Dort sitzt die Dame mit dem Schleier. Sie sitzt sehr gerade, die Hände im Schoß. Vermutlich wartet sie auch auf die Besuchszeit.
-= That is where the lady in the veil is sitting. She is sitting very straight, her hands in her lap. Presumably she is waiting for visiting hours too.
-+griff gruessen
-# Guten Morgen sagen
-= Say good morning
-„Guten Morgen“, sagt sie. „Haben Sie es eilig?“
-= “Good morning,” she says. “Are you in a hurry?”
-ich: Ja. Leider. Jemand wartet auf mich.
-= Yes. I'm afraid so. Somebody is waiting for me.
-„Dann will ich Sie nicht aufhalten“, sagt sie freundlich. Sie rückt sogar ein Stück, damit du vorbeikannst.
-= “Then I won't keep you,” she says kindly. She even moves over a little to let you pass.
+@gespraech dame
+Sie sitzt sehr gerade, die Hände im Schoß. Der Schleier hält den Staub ab und auch sonst alles.
+= She is sitting very straight, her hands in her lap. The veil keeps out the dust, and everything else as well.
+dame: Guten Morgen. Ein schönes Kamel. Hat es einen Namen?
+= Good morning. A handsome camel. Does it have a name?
+ich: Herr Doktor.
+= Herr Doktor.
+dame: Dann hört er sicher gut zu.
+= Then I'm sure he is a good listener.
++thema warten
+# Warten Sie auch auf die Besuchszeit?
+= Are you waiting for visiting hours too?
+dame: Ich warte schon eine Weile. Man gewöhnt sich daran. Fragen Sie ruhig, wenn Sie etwas wissen möchten.
+= I have been waiting for some time. One gets used to it. Do ask, if there is anything you would like to know.
+ich: Später gern. Drinnen wartet jemand auf mich.
+= Later, gladly. Somebody is waiting for me inside.
+dame: Natürlich. Später.
+= Of course. Later.
++zeige blatt_siegel_halb
+Sie sieht lange hin. Ihre Hände bleiben ganz ruhig.
+= She looks at it for a long time. Her hands stay perfectly calm.
+dame: Ein sehr sauberer Rand. Und das hat jemand bis zu Ende gelesen?
+= A very clean edge. And did somebody read this to the end?
+ich: Eben nicht. Deshalb bin ich hier.
+= No. That's exactly why I'm here.
+dame: Dann will ich Sie nicht aufhalten.
+= Then I won't keep you.
++nichts
+dame: Das müssen Sie nicht mir zeigen.
+= I am not the one you need to show that to.
++nichts
+dame: Gehen Sie nur hinein. Man soll niemanden warten lassen.
+= Do go in. One shouldn't keep people waiting.
 
 // ---------------------------------------------------------------- Pforte
 
@@ -382,7 +406,7 @@ Frau Hosni bringt Clara nach nebenan. Sie rückt ihr den Stuhl zurecht und stell
 = Mrs Hosni takes Clara next door. She pulls out the chair for her and puts down a glass of water. Then she sits on the warder's stool and takes off both pairs of glasses.
 hosni: Damit ich nichts sehe. Hören muss ich leider.
 = So that I don't see anything. I'm afraid I can't help hearing.
-+personen clara=besuch_innen hosni=an_der_aufsicht nadia=an_der_besuchstuer
++personen clara=besuch_innen hosni=an_der_aufsicht nadia=an_der_besuchstuer dame=-
 
 // ---------------------------------------------------------------- Der Brief
 
@@ -758,24 +782,28 @@ Das Bild des Professors war fertig, bevor etwas geschehen war. Der Streifen dahi
 = This Morning
 Du läufst. In Zelle elf fällt ein Stück Kreide herunter, die Taube fliegt auf, und Frau Hosni ruft dir etwas nach. Sie ruft es bis zu Ende.
 = You run. In cell eleven a piece of chalk drops, the pigeon flies up and Mrs Hosni shouts something after you. She shouts it right to the end.
-Eine Frau, die sehr gerade sitzt. Neben Nadia. Auf der Bank, an der du vor zwei Stunden vorbeigegangen bist.
-= A woman who sits very straight. Next to Nadia. On the bench you walked past two hours ago.
-+personen nadia=an_der_torbank
+Eine Frau, die sehr gerade sitzt. Auf der Bank, an der du vor zwei Stunden vorbeigelaufen bist. „Haben Sie es eilig?“, hat sie gefragt. Und du hast genickt.
+= A woman who sits very straight. On the bench you hurried past two hours ago. “Are you in a hurry?” she asked. And you nodded.
++personen nadia=15.5/20.5
 
 @gespraech nadia wenn=ereignis:e_bank,!ereignis:e_besuch
 Nadia sitzt auf der Bank. Neben ihr liegt das Kissen, und auf dem Kissen liegt ein Umschlag. Sonst ist da niemand.
 = Nadia is sitting on the bench. Next to her lies the pillow, and on the pillow lies an envelope. There is nobody else there.
-nadia: Ich wollte ihn gerade bringen. Ich habe ihn schon dreimal gelesen. Außen.
-= I was just about to bring it. I have read it three times. The outside.
+nadia: Sie wollen mich etwas fragen. Bitte fragen Sie. Ich darf es sonst nicht sagen.
+= You want to ask me something. Please ask. Otherwise I am not allowed to say it.
 +thema dame gibt=f_dame
 # Wer saß heute früh neben Ihnen?
 = Who was sitting next to you this morning?
-nadia: Die Dame mit dem Schleier. Sehr höflich. Sie saß schon da, als Sie ankamen. Sie sind an ihr vorbeigegangen.
-= The lady in the veil. Very polite. She was already sitting here when you arrived. You walked past her.
+nadia: Endlich! Die Dame mit dem Schleier. Sie saß schon da, als Sie ankamen. Sie hat Sie sogar etwas gefragt.
+= At last! The lady in the veil. She was already sitting here when you arrived. She even asked you something.
 Dir wird kalt, bei fünfunddreißig Grad im Schatten.
 = You feel cold, though it is baking even in the shade.
-nadia: Als ich vorhin zurückkam, saß sie noch immer da. Sie hat gefragt, ob ich jetzt alles lese. Ich habe gesagt: Ja, alles. Da hat sie genickt und mir den Umschlag gegeben. „Dann lesen Sie bitte, für wen er ist.“
-= When I came back just now, she was still sitting here. She asked whether I read everything now. I said: Yes, everything. Then she nodded and gave me the envelope. “Then please read who it is for.”
+nadia: Sie hat gefragt, ob ich jetzt alles lese. Ich habe gesagt: Ja, alles. Da hat sie genickt und mir den Umschlag gegeben. „Geben Sie ihn Brandt, sobald Brandt nach mir fragt. Nicht vorher.“
+= She asked whether I read everything now. I said: Yes, everything. Then she nodded and gave me the envelope. “Give it to Brandt as soon as Brandt asks about me. Not before.”
+ich: Und wenn ich nicht gefragt hätte?
+= And if I hadn't asked?
+nadia: Dann sollte ich ihn behalten und es keinem sagen. Ich habe den ganzen Vormittag gehofft.
+= Then I was to keep it and not tell anyone. I have been hoping all morning.
 ich: Hat sie noch etwas gesagt?
 = Did she say anything else?
 nadia: „In London hat Brandt nach mir gefragt. Und in Berlin. Es ist lange her, dass jemand nach mir gefragt hat.“ Dann hat sie auf die Uhr gesehen. Um halb elf ging ihr Zug.
@@ -788,10 +816,10 @@ nadia: Ich habe neben ihr gesessen. Ich habe ihr von meinem Kissen erzählt.
 @fakt f_dame aussage
 # Die Dame auf der Bank
 = The lady on the bench
-Sie saß heute früh neben Nadia, mit Schleier. Du bist an ihr vorbeigegangen. Um halb elf fuhr ihr Zug.
-= She was sitting next to Nadia this morning, in a veil. You walked past her. Her train left at half past ten.
+Sie saß heute früh neben Nadia, mit Schleier. „Haben Sie es eilig?“, hat sie gefragt. Um halb elf fuhr ihr Zug.
+= She was sitting next to Nadia this morning, in a veil. “Are you in a hurry?” she asked. Her train left at half past ten.
 
-@stelle torbank ort=15.5/20.5 wenn=ereignis:e_bank
+@stelle torbank ort=16.5/20.5 wenn=ereignis:e_bank
 # Der Umschlag auf dem Kissen
 = The envelope on the pillow
 „Für Brandt“ steht darauf. Eine ruhige, gerade Schrift. Sie zittert an keiner Stelle.
@@ -1068,8 +1096,8 @@ Die letzte Seite. Sie riecht nach Zwiebeln.
 = The last page. It smells of onions.
 - Jeder hat etwas gewusst. Keiner hat gefragt. Das nächste Mal frage ich früher.
 = Everyone knew something. Nobody asked. Next time I shall ask sooner.
-- Tilly Wren. Hat heute früh gewartet. Ich hatte es eilig.
-= Tilly Wren. Was waiting this morning. I was in a hurry.
+- Tilly Wren saß heute früh vor dem Tor und hat gewartet. Ich hatte es eilig.
+= Tilly Wren was sitting outside the gate this morning, waiting. I was in a hurry.
 - Der Fall ist gelöst. Etwas fehlt.
 = The case is solved. Something is missing.
 - Brandt, mit Sonnenbrand
