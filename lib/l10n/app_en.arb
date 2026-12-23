@@ -1655,5 +1655,6 @@
   "gastkarte_vorschau": "Preview of the invitation card",
   "gastkarte_schreiben": "Write an invitation",
   "gastkarte_betreff": "Invitation: {titel}",
-  "gastkarte_worum": "A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, no experience needed."
+  "gastkarte_worum": "A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, no experience needed.",
+  "pinnwand_hinweis": "A thread leads to everyone named on the note. It is not a verdict."
 }
