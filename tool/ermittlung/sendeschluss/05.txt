@@ -118,7 +118,7 @@ Daran hängt eine alte graue Jacke, zugeknöpft bis oben. Um den Haken klebt wei
 = Half a letter
 Blaue Tinte, Tortenkrümel. Unten ist das Blatt zu Ende, der Satz aber nicht.
 = Blue ink, cake crumbs. The sheet comes to an end at the bottom, but the sentence doesn't.
-+fund brot was=stulle x=36 y=70 gross=1.1 sicht=offen
++fund brot was=seidenpapier x=36 y=70 gross=1.1 farbe=e9dcbc sicht=offen
 # Butterbrotpapier
 = Sandwich paper
 „Für K.“, steht darauf, in derselben blauen Tinte. Er hat es glatt gestrichen und aufgehoben.

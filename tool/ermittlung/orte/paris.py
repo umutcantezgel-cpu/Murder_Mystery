@@ -52,14 +52,14 @@ TUEREN = [
 EINRICHTUNG = [
     # Ausschnittbüro
     ding('tresen', 'Tresen', 'counter', 3, 2), ding('tresen_b', 'Tresen mit Klingel', 'counter', 4, 2),
-    ding('schubladen_a', 'Schubladen A bis H', 'cabinet', 1, 1), ding('schubladen_b', 'Schubladen I bis P', 'cabinet', 2, 1),
-    ding('schubladen_c', 'Schubladen Q bis Z', 'cabinet', 6, 1), ding('hutablage', 'Hutablage', 'jackenstaender', 8, 1, darstellung='wardrobe'),
+    ding('schubladen_a', 'Aktenschrank A bis H', 'cabinet', 1, 1), ding('schubladen_b', 'Aktenschrank I bis P', 'cabinet', 2, 1),
+    ding('schubladen_c', 'Aktenschrank Q bis Z', 'cabinet', 6, 1), ding('hutablage', 'Garderobe mit Hüten', 'jackenstaender', 8, 1, darstellung='wardrobe'),
     ding('sessel_wirtin', 'Sessel am Fenster', 'armchair', 7, 3), ding('teetischchen', 'Teetischchen', 'table', 7, 4), ding('sessel_gast', 'Sessel für Gäste', 'armchair', 7, 5),
     ding('schaufenster_bureau', 'Schaukasten mit schwarzen Bildern', 'cabinet', 2, 5), ding('stehlampe_bureau', 'Stehlampe', 'lamp', 1, 4),
     # Schneidezimmer
     *[ding(f'linealtisch_{i}', 'Langer Tisch mit Linealen', 'desk', x, 3) for i, x in enumerate(range(12, 17), 1)],
     ding('hocker_1', 'Hocker', 'chair', 12, 2), ding('hocker_2', 'Hocker', 'chair', 14, 2), ding('hocker_3', 'Hocker', 'chair', 16, 2), ding('hocker_4', 'Hocker', 'chair', 13, 4), ding('hocker_5', 'Hocker', 'chair', 15, 4),
-    ding('scherenbrett', 'Brett mit Scheren', 'cabinet', 14, 1), ding('zeitungen_a', 'Stapel Zeitungen', 'crate', 10, 5), ding('zeitungen_b', 'Stapel Zeitungen', 'crate', 11, 5),
+    ding('scherenbrett', 'Pinnwand mit Scheren', 'cabinet', 14, 1), ding('zeitungen_a', 'Stapel Zeitungen', 'crate', 10, 5), ding('zeitungen_b', 'Stapel Zeitungen', 'crate', 11, 5),
     ding('schnipselkorb', 'Korb mit Schnipseln', 'barrel', 18, 5), ding('schneidelampe_a', 'Lampe', 'lamp', 10, 1), ding('schneidelampe_b', 'Lampe', 'lamp', 18, 1),
     # Archiv
     ding('kaesten_a', 'Kästen bis 1899', 'bookshelf', 20, 1), ding('kaesten_b', 'Kästen bis 1910', 'bookshelf', 22, 1), ding('kaesten_c', 'Kästen bis 1920', 'bookshelf', 24, 1),
@@ -71,7 +71,7 @@ EINRICHTUNG = [
     ding('passagenuhr', 'Uhr der Passage', 'clock', 18, 7), ding('spiegelwand', 'Der große Standspiegel', 'cabinet', 28, 8), ding('passagenbank', 'Bank unter dem Glasdach', 'party_bank', 11, 9), ding('palme_a', 'Zimmerpalme', 'plant', 1, 7), ding('palme_b', 'Zimmerpalme', 'plant', 16, 9),
     ding('passagenlaterne_a', 'Gaslaterne', 'party_laterne', 3, 9), ding('passagenlaterne_b', 'Gaslaterne', 'party_laterne', 23, 9),
     # Gefängnis
-    ding('pult_paris', 'Pult', 'desk', 3, 12), ding('schluessel_paris', 'Schlüsselbrett', 'cabinet', 1, 11), ding('uhr_paris', 'Wanduhr', 'clock', 5, 11), ding('bank_paris', 'Wartebank', 'party_bank', 1, 14), ding('ofen_paris', 'Kleiner Ofen', 'fireplace', 1, 12),
+    ding('pult_paris', 'Pult', 'desk', 3, 12), ding('schluessel_paris', 'Pinnwand mit Schlüsseln', 'cabinet', 1, 11), ding('uhr_paris', 'Wanduhr', 'clock', 5, 11), ding('bank_paris', 'Wartebank', 'party_bank', 1, 14), ding('ofen_paris', 'Kleiner Ofen', 'fireplace', 1, 12),
     ding('besuchstisch', 'Tisch', 'table', 10, 13), ding('stuhl_ruth', 'Stuhl', 'chair', 10, 12), ding('stuhl_gast', 'Stuhl', 'chair', 10, 14), ding('harmonium', 'Altes Harmonium', 'piano', 8, 15), ding('besuchslampe', 'Lampe', 'lamp', 13, 11), ding('strickkorb', 'Korb mit Strickzeug', 'crate', 7, 11),
     ding('pritsche_neun', 'Pritsche', 'bed', 18, 11), ding('schuessel_neun', 'Waschschüssel', 'sink', 15, 11), ding('hocker_neun', 'Hocker', 'chair', 17, 15),
     # Torbogen

@@ -441,7 +441,7 @@
   },
   {
    "id": "scherenbrett_falk",
-   "name": "Brett mit Haken",
+   "name": "Pinnwand mit Haken",
    "typ": "cabinet",
    "x": 11,
    "y": 1,
@@ -618,7 +618,7 @@
   },
   {
    "id": "baum_tau",
-   "name": "Kahle Linde",
+   "name": "Alte Eibe",
    "typ": "tree",
    "x": 8,
    "y": 10,
@@ -626,7 +626,7 @@
   },
   {
    "id": "baum_tau_b",
-   "name": "Kahle Linde",
+   "name": "Alte Eibe",
    "typ": "tree",
    "x": 15,
    "y": 10,
@@ -658,7 +658,7 @@
   },
   {
    "id": "schluessel_haft",
-   "name": "Schlüsselbrett",
+   "name": "Aktenschrank mit den Schlüsseln",
    "typ": "cabinet",
    "x": 1,
    "y": 12,
@@ -690,7 +690,7 @@
   },
   {
    "id": "hausordnung_haft",
-   "name": "Hausordnung",
+   "name": "Pinnwand mit der Hausordnung",
    "typ": "bookshelf",
    "x": 5,
    "y": 12,
@@ -730,7 +730,7 @@
   },
   {
    "id": "vorhang_haft",
-   "name": "Vorhang am Fenster",
+   "name": "Alter Bühnenvorhang",
    "typ": "wardrobe",
    "x": 9,
    "y": 12,
@@ -834,7 +834,7 @@
   },
   {
    "id": "kastanie_tau",
-   "name": "Kastanie",
+   "name": "Alte Eibe",
    "typ": "tree",
    "x": 28,
    "y": 20,
