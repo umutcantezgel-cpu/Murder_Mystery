@@ -7631,6 +7631,12 @@ class LEn extends L {
   String get geschichte_offen => 'Open';
 
   @override
+  String get geschichte_nochmal => 'Investigate again';
+
+  @override
+  String get geschichte_aufschlagen => 'Open the chapter';
+
+  @override
   String get geschichte_versiegelt => 'Still sealed';
 
   @override

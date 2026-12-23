@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../geschichte/kapitelwand.dart' show Fotoabzug;
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Personenreihe;
@@ -12,7 +13,7 @@ import 'stand.dart';
 /// Das Kapitel ist geschafft: ein Filmplakat mit den Leuten, um die es ging. Erst gehen sie im
 /// Licht an, dann schlagen die Sterne auf, unten stehen Spielzeit und Entscheidungen im Abspann.
 class EndeFenster extends StatefulWidget {
-  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck, this.onRadio, this.hinweis, this.leute = const [], this.kulisse, this.bild = 1});
+  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck, this.folgt, this.onRadio, this.hinweis, this.leute = const [], this.kulisse, this.bild = 1});
   final ErmittlungsStand stand;
 
   /// Wer auf dem Plakat steht.
@@ -24,6 +25,9 @@ class EndeFenster extends StatefulWidget {
 
   /// Nächstes Kapitel; `null`, wenn es keines gibt.
   final VoidCallback? onWeiter;
+
+  /// Kennung und Titel des nächsten Kapitels: Sein Foto entwickelt sich, während der Abspann läuft.
+  final ({String id, String titel})? folgt;
 
   /// Nach einer Akte läuft erst das Nachtradio, dann geht es weiter.
   final VoidCallback? onRadio;
@@ -169,6 +173,24 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
       ),
     );
 
+    /// Das Foto des nächsten Kapitels; in die Hand genommen wird gleich weitergespielt.
+    Widget? foto(double groesse) => switch (widget.folgt) {
+          final k? when widget.onRadio == null && MediaQuery.textScalerOf(context).scale(10) <= 15 => _spaeter(
+              0.74,
+              GestureDetector(
+                onTap: widget.onWeiter,
+                child: ExcludeSemantics(
+                  child: AnimatedBuilder(
+                    animation: _lauf,
+                    // Erst wenn es zu sehen ist, fängt es an, sich zu entwickeln.
+                    builder: (context, _) => _lauf.value < 0.74 ? SizedBox(width: groesse) : Fotoabzug(k.id, titel: k.titel, breite: groesse, frisch: true, winkel: breit ? 0.026 : -0.03),
+                  ),
+                ),
+              ),
+            ),
+          _ => null,
+        };
+
     return MFokusFang(
       child: LayoutBuilder(
         builder: (context, box) {
@@ -244,10 +266,11 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                             children: [
                               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s16), abspann])),
                               const SizedBox(width: MMass.s32),
-                              Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [sterne, const SizedBox(height: MMass.s20), ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(w * 0.36, 520)), child: knoepfe)]),
+                              Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [if (h >= 700) if (foto(300) case final b?) ...[b, const SizedBox(height: MMass.s32)], sterne, const SizedBox(height: MMass.s20), ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(w * 0.36, 520)), child: knoepfe)]),
                             ],
                           )
-                        : Column(mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s8), sterne, const SizedBox(height: MMass.s8), abspann, const SizedBox(height: MMass.s20), knoepfe]),
+                        : Column(mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s8), sterne, const SizedBox(height: MMass.s8), abspann, const SizedBox(height: MMass.s20),
+                            if (h >= 700 && widget.folgt != null && widget.onRadio == null) Row(children: [foto(w * 0.4) ?? const SizedBox.shrink(), const SizedBox(width: MMass.s16), Expanded(child: knoepfe)]) else knoepfe]),
                   ),
                 ),
               ),

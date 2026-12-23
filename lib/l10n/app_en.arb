@@ -2140,6 +2140,8 @@
   "geschichte_fortschritt": "{fertig} of {alle} chapters solved",
   "geschichte_geloest": "Solved",
   "geschichte_offen": "Open",
+  "geschichte_nochmal": "Investigate again",
+  "geschichte_aufschlagen": "Open the chapter",
   "geschichte_versiegelt": "Still sealed",
   "geschichte_kommt_noch": "This file is still at the bookbinder’s.",
   "geschichte_kapitel": "Chapter {nr}: {titel}",

@@ -7008,6 +7008,14 @@
   "@geschichte_offen": {
     "description": "Große Geschichte: Teil ist spielbar"
   },
+  "geschichte_nochmal": "Noch einmal ermitteln",
+  "@geschichte_nochmal": {
+    "description": "Knopf an einem gelösten Kapitel"
+  },
+  "geschichte_aufschlagen": "Kapitel aufschlagen",
+  "@geschichte_aufschlagen": {
+    "description": "Knopf an einem Kapitel, das noch nie offen war"
+  },
   "geschichte_versiegelt": "Noch versiegelt",
   "@geschichte_versiegelt": {
     "description": "Große Geschichte: Teil oder Kapitel ist noch nicht dran"

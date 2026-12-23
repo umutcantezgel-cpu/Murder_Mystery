@@ -336,7 +336,7 @@ void main() {
         await t.pump(const Duration(milliseconds: 460));
       });
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
-      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, onWeiter: () {}, onZurueck: () {})));
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
         final graph = kapitel[id]!.daten.kanon.graph;
         final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();
@@ -376,11 +376,24 @@ void main() {
       await bild('uebersicht_neu', (_) => const GeschichteSeite());
       await t.runAsync(() async {
         for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {
-          meta.schliesseErmittlung(k, sterne: 1 + k.length % 3, minuten: 48);
+          meta.schliesseErmittlung(k, sterne: 1 + k.codeUnits.last % 3, minuten: 48);
         }
       });
       await bild('uebersicht_mitte', (_) => const GeschichteSeite());
+      await bild('uebersicht_wand', (_) => const GeschichteSeite(), rollen: groesse.width < 600 ? 760 : 300);
+      await bild('uebersicht_hand', (_) => const GeschichteSeite(teil: 'ravensmoor'), vorher: () async {
+        final foto = find.byKey(const ValueKey('kapitel-ravensmoor_03'));
+        await t.ensureVisible(foto);
+        await t.pump(const Duration(milliseconds: 400));
+        await t.tap(foto);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 600));
+      });
       await bild('uebersicht_keller', (_) => const GeschichteSeite(teil: 'schlosskeller'), rollen: groesse.width < 600 ? 1100 : 600);
+      for (final (i, z) in (await t.runAsync(Zustellung.laden))!.where((z) => z.nach == 'gewoelbe').indexed) {
+        if (i < 2) meta.setzeGeschichte(z.zugestellt);
+      }
+      await bild('uebersicht_post', (_) => const GeschichteSeite(teil: 'gewoelbe'), rollen: 5000);
       await bild('uebersicht_zu', (_) => const GeschichteSeite(teil: 'blue_palm'));
       await bild('radio_bereit', (_) => const NachtradioSeite(nr: 3));
       meta.setzeGeschichte('folge_1');

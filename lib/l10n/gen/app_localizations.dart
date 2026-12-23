@@ -12889,6 +12889,18 @@ abstract class L {
   /// **'Offen'**
   String get geschichte_offen;
 
+  /// Knopf an einem gelösten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal ermitteln'**
+  String get geschichte_nochmal;
+
+  /// Knopf an einem Kapitel, das noch nie offen war
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel aufschlagen'**
+  String get geschichte_aufschlagen;
+
   /// Große Geschichte: Teil oder Kapitel ist noch nicht dran
   ///
   /// In de, this message translates to:

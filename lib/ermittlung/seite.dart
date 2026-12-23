@@ -234,7 +234,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
     });
     Stimmlager.instanz
-      ..vorbereiten(_k.id, danach: widget.geladen.danach)
+      ..vorbereiten(_k.id, danach: widget.geladen.danach?.id)
       ..addListener(_holeStimme);
     unawaited(Radiofolge.laden().then((alle) => _radio = alle.where((f) => f.ab == _k.id).firstOrNull));
     final neu = _titelbild;
@@ -479,7 +479,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _beende() {
     _abschliessen();
     void ende() {
-      final danach = widget.geladen.danach;
+      final folgt = widget.geladen.danach, danach = folgt?.id;
       final radio = _radio;
       final r = _runde;
       final leute = <String>{for (final g in _k.gespraeche) g.person, for (final v in _k.verhoere) v.person};
@@ -488,6 +488,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             leute: [for (final p in leute) ?_sprecher(p)],
             kulisse: _LadenState._stil(_k),
             bild: 1 + _k.nr % 4,
+            folgt: folgt,
             onZurueck: _raus,
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),

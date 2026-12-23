@@ -7662,6 +7662,12 @@ class LDe extends L {
   String get geschichte_offen => 'Offen';
 
   @override
+  String get geschichte_nochmal => 'Noch einmal ermitteln';
+
+  @override
+  String get geschichte_aufschlagen => 'Kapitel aufschlagen';
+
+  @override
   String get geschichte_versiegelt => 'Noch versiegelt';
 
   @override
