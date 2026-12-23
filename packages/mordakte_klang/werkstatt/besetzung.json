@@ -127,6 +127,17 @@
    "nachtradio": ["vera", -1, "nah"], "nachtradio@mitternacht6": ["vera", -1, "funk"],
    "marlies@anruf6": ["fantine", -3, "telefon"], "marlies@ansage6": ["fantine", -3, "telefon"], "zirngibl@v_zirngibl": ["paul", 1.5, "nah"]
   },
+  "geschichte_07": {
+   "sacht": ["mary", 0, "leise"], "sacht@anruf7": ["mary", 0], "sacht@rosi7": ["mary", 0], "pfannstiel": ["paul", 1], "hopf": ["jane", 0.5], "krall": ["michael", -2], "pia": ["eve", 1],
+   "rosi": ["jane", -3, "telefon"], "band": ["vera", -1, "funk"], "nachtradio": ["vera", -1, "telefon"]
+  },
+  "geschichte_08": {
+   "yilmaz": ["vera", 0.5], "brenner": ["jane", 0], "fahrer": ["michael", 2], "frank": ["charles", -1.5, "telefon", "alt"], "nachtradio": ["vera", -1, "telefon"], "nachtradio@live8": ["vera", -1, "sender"], "nachtradio@klingeln8": ["vera", -1, "funk"]
+  },
+  "geschichte_09": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "rosi": ["jane", -3, "telefon"],
+   "quast": ["michael", 1, "band"], "falk": ["mary", -2.5, "band"], "hedda@r_band9": ["anna", 0, "band"], "marlies@r_band9": ["fantine", 0, "band"], "hedda@elf9": ["anna", -3, "funk"], "habicht@v_habicht9": ["paul", -2, "nah"]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},
