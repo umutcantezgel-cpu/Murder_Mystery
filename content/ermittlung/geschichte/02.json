@@ -1,0 +1,1842 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_02",
+ "akte": "detektei",
+ "nr": 2,
+ "titel": "Die Stimme im Vorzimmer",
+ "untertitel": "Eine Kundin, die nie lügt, und eine Schreibmaschine, die es besser weiß.",
+ "minuten": 50,
+ "start": "buero_mitte",
+ "zeit": "tag",
+ "braucht": [
+  "f_schrank",
+  "aufgabe_nachteulen",
+  "riss_schlosskeller",
+  "f_rueckseite",
+  "f_sonderaufgabe",
+  "f_schere_tisch",
+  "f_marcy_wusste",
+  "blatt_schlosskeller_ganz"
+ ],
+ "nimmt": [
+  "f_radio_dame",
+  "f_gaestebuch",
+  "f_we_never_lie",
+  "f_vorher"
+ ],
+ "ende": [
+  "ereignis:angebot"
+ ],
+ "vorspann": [
+  "Dienstag, kurz nach drei. Auf der Treppe zur Detektei hängt ein neues Schild. „Kerzenständer bitte beim Hausmeister abgeben.“ Herr Kubin hält das für Humor.",
+  "Fatma hat es gelesen, einmal geschluckt und dann mit weichem Bleistift einen sehr schönen Kerzenständer daruntergezeichnet.",
+  "Es ist ihr erster Tag. Marlies hat ihr einen Schlüssel gegeben, eine Lampe und eine Tasse mit der Nummer achtzehn. Es ist die erste neue Tasse seit siebenunddreißig Jahren.",
+  "In deiner Manteltasche liegt ein Stück schwarzes Papier. Du hast es noch niemandem gezeigt."
+ ],
+ "abspann": [
+  "Um Mitternacht sitzt ihr zu dritt vor dem grünen Auge des Radios. Marlies hat die Hände gefaltet. Fatma zeichnet. Du schreibst mit.",
+  "Marcy Ellison erzählt die Geschichte vom Keller. Von der Torte, vom Brot, von zwei Minuten Dunkelheit. Sie erzählt sie so gut, dass du zweimal vergisst mitzuschreiben.",
+  "Jedes Wort stimmt. Du prüfst es nach, Zeile für Zeile. Jedes einzelne Wort.",
+  "Trotzdem schreibst du ganz unten auf die Seite, wie von selbst: Etwas fehlt. Und diesmal machst du einen Strich darunter."
+ ],
+ "neue": [
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "titel": "Hausmeister, neuerdings auch Humorist",
+   "look": {
+    "coat": "#5a6470",
+    "hair": "#8d8a86",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "titel": "Zwölf Jahre alt, ehemalige Nachteule",
+   "look": {
+    "coat": "#c8782e",
+    "hair": "#5b3a22",
+    "hat": "none",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme des Nachtradios, zum ersten Mal mit Gesicht",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "petersen",
+   "name": "Herr Petersen",
+   "titel": "Erster Stock links, grüßt nie zurück",
+   "look": {
+    "coat": "#6d6a5e",
+    "hair": "#a9a39a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "an_marlies_tisch",
+  "fatma": "am_buecherregal",
+  "can": "an_der_wartebank",
+  "walter": "am_kuechentisch",
+  "kubin": "am_hoftor",
+  "milo": "unter_der_kastanie",
+  "petersen": "treppenhaus_ende"
+ },
+ "fakten": [
+  {
+   "id": "f_zeichnung",
+   "titel": "Die Schatulle, gezeichnet",
+   "text": "Weicher Bleistift, zwei Stunden, ohne Glas dazwischen. Auf der Waage liegt der Daumen. Darunter steht in brummiger Schrift: „Abgenommen. Schneider.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_umgedreht",
+   "titel": "Sie wusste, wo sie nachsehen muss",
+   "text": "Du hast Marlies den Schattenriss mit der schwarzen Seite nach oben gegeben. Sie hat ihn sofort umgedreht. Dabei hattest du von der Rückseite noch kein Wort gesagt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_marcy_sagt",
+   "titel": "Marcy Ellisons Auskunft",
+   "text": "„Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige.“ Die Eule auf den Briefen sei ihre, Schnabel für Schnabel. Aber die Briefe seien es nicht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_kiste",
+   "titel": "Drei Kartons voller Hälften",
+   "text": "Vierzig halbe Blätter, die Nachteulen an die Sendung geschickt haben. Briefe, Zettel, Fotos, ein Rezept. Zu jedem fehlt irgendwo jemandem etwas.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_profil",
+   "titel": "Ein Kompliment",
+   "text": "„Sie haben ein sehr gutes Profil“, sagte Marcy Ellison zum Abschied. „Schade, dass man das im Radio nicht sieht.“",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_atem",
+   "titel": "Die Pause vor dem letzten Wort",
+   "text": "Marlies sagt, Marcy Ellison atme immer vor dem letzten Wort. Das lerne man nicht in Florida. Das lerne man auf der Tannenhöhe.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_ohne_stimme",
+   "titel": "Eine Dame vom Radio, die nicht spricht",
+   "text": "Kopftuch, dunkle Brille, Handschuhe. Auf ihrem ersten Zettel stand: „Heute leider ohne Stimme.“ Alle Fragen stellte sie schriftlich. Das war an einem Donnerstag.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_marlies_weg",
+   "titel": "Marlies war fort",
+   "text": "Herr Kubin hat es gesehen: An einem Donnerstag, kurz bevor du kamst, verließ Marlies um acht das Haus. Kopftuch, dunkle Brille. Sie kam erst abends wieder.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_getippt",
+   "titel": "Die Schrift auf dem schwarzen Umschlag",
+   "text": "Cans Anschrift ist mit der Maschine geschrieben, auf einem weißen Schildchen. Das kleine e hängt ein wenig unter der Zeile. Bei jedem Wort.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_kein_stempel",
+   "titel": "Keine Marke, kein Stempel",
+   "text": "Walter hat den Umschlag gegen das Licht gehalten und daran gerochen. Der ist nie durch eine Post gegangen. Er riecht nach Druckerschwärze.",
+   "art": "ding"
+  },
+  {
+   "id": "f_maschine",
+   "titel": "Marlies’ Schreibmaschine",
+   "text": "Grau, schwer, unter einer Häkeldecke. Auf dem Papier, das noch eingespannt ist, hängt das kleine e ein wenig unter der Zeile. Bei jedem Wort.",
+   "art": "ding"
+  },
+  {
+   "id": "f_gravur",
+   "titel": "Die Unterseite der Maschine",
+   "text": "Auf einem Blechschild steht: „Fernsehhaus Tannenhöhe. Maschine drei von sieben.“",
+   "art": "ding"
+  },
+  {
+   "id": "f_schwester",
+   "titel": "Eine Schwester",
+   "text": "Beide Maschinen haben dasselbe hängende e. Aber nur bei Marlies ist das große N an der Ecke gebrochen. Die schwarzen Briefe schreibt eine andere Maschine aus derselben Reihe.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_schwarzer_rand",
+   "titel": "Ein schwarzer Rand im Schrank",
+   "text": "Unter der Tür von Vales Schrank ist ein Spalt, fein wie eine Messerklinge. Im Licht der Taschenlampe siehst du Papier. Es ist schwarz, und es hat eine Nase.",
+   "art": "ding"
+  },
+  {
+   "id": "f_sechs",
+   "titel": "Sechs im Schrank",
+   "text": "In Vales Schrank liegen sechs Schattenrisse. Marlies hat sie nie jemandem gezeigt. Sie öffnet ihn erst, wenn ein zweiter neuer auftaucht. „Einmal ist ein Fund. Zweimal ist ein Muster.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_beilage",
+   "titel": "Wie die Aufgaben kommen",
+   "text": "Milo sagt: immer mittwochs, immer in der Zeitung. Der Brief liegt einfach drin, zwischen Sport und Wetter. Aber nur bei Leuten, die einmal an die Eule geschrieben haben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_lieferschein",
+   "titel": "Der Streifen vom Zeitungsbündel",
+   "text": "Er klebte noch an der Schnur. Kubin wirft nichts weg, was man noch einmal verknoten kann.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Beilage Nummer neunundachtzig, schwarzer Umschlag",
+    "Nur an die Anschriften der Liste",
+    "Auftraggeber: Das Kontor",
+    "Im Voraus bezahlt bis Nummer fünfundneunzig, Silvester"
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile sagt dir, wie viel Zeit du noch hast?",
+    "loesung": [
+     3
+    ],
+    "text": "Sechs Briefe noch. Dann ist Schluss. Was passiert an Silvester, dass man danach keine Aufgaben mehr braucht?",
+    "gibt": [
+     "f_silvester"
+    ]
+   }
+  },
+  {
+   "id": "f_silvester",
+   "titel": "Bis Silvester",
+   "text": "Die letzte Aufgabe ist längst bezahlt. Sie kommt an Silvester. Danach plant der Auftraggeber nichts mehr.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_kontor",
+   "titel": "Das Kontor",
+   "text": "Der Absender hat einen Namen. Keine Anschrift, kein Telefon, nur ein altes Wort für ein Büro, in dem man rechnet. Und eine Schreibmaschine von der Tannenhöhe.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_petersen_zwei",
+   "titel": "Eine Hälfte mit himmelblauer Tinte",
+   "text": "Sie lag im zweiten Karton. Hinten steht mit Buntstift: „Aufgabe einundvierzig. Aus unserem Treppenhaus.“ Der Rand ist in sechs Schnitten getrennt.",
+   "art": "schrift",
+   "zeilen": [
+    "im Vorbeigehen. Kommen Sie lieber einmal herein.",
+    "Donnerstags gibt es Kuchen. Marlies Engel."
+   ]
+  },
+  {
+   "id": "f_petersen_eins",
+   "titel": "Der Zettel in Herrn Petersens Brieftasche",
+   "text": "Gefaltet, gelesen, wieder gefaltet, ein Jahr lang. Himmelblaue Tinte. Der untere Rand ist schnurgerade.",
+   "art": "schrift",
+   "zeilen": [
+    "Lieber Herr Petersen,",
+    "bitte grüßen Sie mich nicht mehr"
+   ]
+  },
+  {
+   "id": "f_petersen_ganz",
+   "titel": "Eine Einladung, ein Jahr alt",
+   "text": "„Lieber Herr Petersen, bitte grüßen Sie mich nicht mehr im Vorbeigehen. Kommen Sie lieber einmal herein. Donnerstags gibt es Kuchen. Marlies Engel.“",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_umschlag2",
+   "titel": "Der schwarze Umschlag",
+   "text": "In Folie verpackt, von Can persönlich. Schwarz, mit einem weißen Schildchen für die Anschrift. Can hatte ihn für einen Postbrief gehalten.",
+   "art": "ding"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "radio2",
+   "ort": "am_radio",
+   "titel": "Das Radio",
+   "text": [
+    "Das grüne Auge ist zu. Marlies hat ein Deckchen darübergelegt, als du mit Fatma hereingekommen bist. Das hat sie noch nie getan."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schrank2",
+   "ort": "am_schrank",
+   "titel": "Vales Schrank",
+   "text": [
+    "Fünf rote Siegel, fünf Namen. Alles wie am Montag. Nur der Teppich davor ist verrutscht. Hier stand heute Nacht jemand und ist nicht gleich wieder gegangen."
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "handgriffe": [
+    {
+     "id": "ritze",
+     "text": "Mit der Taschenlampe unter die Tür leuchten",
+     "zeilen": [
+      "Du legst dich flach auf den Boden. Fatma tut so, als sei das normal. Der Spalt ist sehr schmal. Aber er reicht."
+     ],
+     "gibt": [
+      "f_schwarzer_rand"
+     ]
+    },
+    {
+     "id": "siegel2",
+     "text": "Die Siegel prüfen",
+     "zeilen": [
+      "Unversehrt. Wer hier nachts steht, will nichts herausholen. Der will nur sicher sein, dass es noch drin ist."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maschine",
+   "ort": "hinter_empfang",
+   "titel": "Die Häkeldecke hinter dem Empfang",
+   "text": [
+    "Darunter steht eine Schreibmaschine. Marlies tippt darauf Rechnungen, Mahnungen und einmal im Jahr eine Einladung zum Sommerfest, zu dem dann niemand kommt."
+   ],
+   "gibt": [
+    "f_maschine"
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "handgriffe": [
+    {
+     "id": "umdrehen",
+     "text": "Die Maschine ankippen",
+     "zeilen": [
+      "Sie wiegt so viel wie ein mittlerer Hund. Unten klebt Staub von mehreren Jahrzehnten. Und ein Schild."
+     ],
+     "gibt": [
+      "f_gravur"
+     ]
+    },
+    {
+     "id": "probe",
+     "text": "Cans Anschrift abtippen und vergleichen",
+     "zeilen": [
+      "Zwei Zettel, nebeneinander. Fatma legt die Lupe darauf und hält die Luft an.",
+      {
+       "wer": "fatma",
+       "text": "Fast. Aber fast ist in meinem Fach ein anderes Wort für nein."
+      }
+     ],
+     "wenn": [
+      "f_getippt"
+     ],
+     "raetsel": "r_schrift"
+    }
+   ]
+  },
+  {
+   "id": "telefon2",
+   "ort": "am_empfang",
+   "titel": "Das Telefon am Empfang",
+   "text": [
+    "Ein grauer Apparat mit Wählscheibe. Daneben liegt ein Zettel in himmelblauer Tinte: „Erst atmen, dann melden.“"
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "handgriffe": [
+    {
+     "id": "schneider2",
+     "text": "Im Schloss anrufen",
+     "zeilen": [
+      "Es läutet elfmal. Dann atmet jemand in den Hörer, als wäre das Klingeln eine Beleidigung.",
+      {
+       "wer": "schneider",
+       "text": "Die Dame vom Radio? Kopftuch, dunkle Brille, Handschuhe. Das Gesicht habe ich nicht gesehen. Ich habe ja auf die Schere geschaut. Die lag auf meinem Tisch!"
+      },
+      {
+       "wer": "schneider",
+       "text": "Gesagt hat sie nichts. Kein Wort. Sie hat mir einen Zettel hingeschoben: „Heute leider ohne Stimme.“ Am Donnerstag war das. Alt? Jung? Irgendwas zwischen fünfzig und hundert. Man fragt doch nicht."
+      },
+      "Er legt auf. Zehn Sekunden später läutet es bei dir.",
+      {
+       "wer": "schneider",
+       "text": "Und die Zeichnung ist gut geworden. Das sagen Sie ihr aber nicht. Doch. Sagen Sie es ihr."
+      }
+     ],
+     "gibt": [
+      "f_ohne_stimme"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "karton",
+   "ort": [
+    13.5,
+    3.5
+   ],
+   "titel": "Drei Schuhkartons",
+   "text": [
+    "Sie stehen neben der Garderobe, mit Schleifen aus Paketschnur. Auf den Deckeln steht nichts. Innen liegen halbe Blätter, sortiert nach Größe, jedes in einem Umschlag aus Seidenpapier."
+   ],
+   "wenn": [
+    "ereignis:besuch"
+   ],
+   "handgriffe": [
+    {
+     "id": "durchsehen",
+     "text": "Die Hälften durchsehen",
+     "zeilen": [
+      "„… und darum heirate ich dich nicht“ steht auf einer. Auf einer anderen: „… weniger als ein Löffel, sonst wird er bitter.“ Du machst den Deckel wieder zu. Man bekommt kaum noch Luft."
+     ],
+     "gibt": [
+      "f_kiste"
+     ]
+    },
+    {
+     "id": "nachbarn",
+     "text": "Nach bekannten Namen suchen",
+     "zeilen": [
+      "Vier Hälften stammen aus eurer Straße. Du legst sie auf die Wartebank, nebeneinander, wie Karten in einem Spiel, das niemand gewinnen will."
+     ],
+     "wenn": [
+      "f_kiste"
+     ],
+     "raetsel": "r_nachbarn"
+    }
+   ]
+  },
+  {
+   "id": "zeichenmappe",
+   "ort": "am_buecherregal",
+   "titel": "Fatmas Mappe",
+   "text": [
+    "Sie hat sie zwischen die Fahrpläne und das Buch über Knoten gestellt. Schwarz, groß, an einer Ecke ein Kratzer. Der Kratzer ist von Sonntag."
+   ],
+   "handgriffe": [
+    {
+     "id": "aufmachen",
+     "text": "Die Zeichnung von gestern ansehen",
+     "zeilen": [
+      "Du siehst zuerst die Waage. Dann den Daumen. Dann merkst du, dass du seit einer Minute lächelst."
+     ],
+     "gibt": [
+      "f_zeichnung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuehlschrank2",
+   "ort": "am_kuehlschrank",
+   "titel": "Der Kühlschrank mit den Zetteln",
+   "text": [
+    "Milch kaufen. Atmen. Tasse achtzehn bestellen, das ist durchgestrichen. Und immer noch, schon ganz blass: Herrn Petersen grüßen, obwohl er nie zurückgrüßt."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "briefkaesten2",
+   "ort": "an_den_briefkaesten",
+   "titel": "Die Briefkästen",
+   "text": [
+    "Neun Schildchen, neun Schlitze. Am ersten Kasten von links steht Petersen, sehr klein, als wolle er nicht stören."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "altpapier2",
+   "ort": [
+    22.5,
+    14.5
+   ],
+   "titel": "Kubins Schnursammlung",
+   "text": [
+    "Neben dem Altpapier hängt ein Haken mit alten Schnüren, nach Länge geordnet. An der vordersten klebt noch ein Papierstreifen. Er ist vom vorigen Mittwoch."
+   ],
+   "gibt": [
+    "f_lieferschein"
+   ],
+   "wenn": [
+    "f_beilage"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "bank2",
+   "ort": "an_der_wartebank",
+   "titel": "Die Bank im Vorzimmer",
+   "text": [
+    "Ein schwarzer Schirm lehnt daran. Er ist trocken. Es hat heute noch gar nicht geregnet."
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "handgriffe": [
+    {
+     "id": "schirm",
+     "text": "Den Schirm ansehen",
+     "zeilen": [
+      "Der Griff ist aus dunklem Holz und hat die Form eines Vogelkopfs. Es könnte eine Eule sein. Der Schnabel ist leicht offen."
+     ],
+     "gibt": [
+      "m_schirm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bueste2",
+   "ort": "an_der_bueste",
+   "titel": "Die Büste von Vale",
+   "text": [
+    "Jemand hat ihr einen Schal umgelegt. Er ist beerenrot. In diesem Haus fängt man offenbar mit den Toten an, wenn man Freunde sucht."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "treppe2",
+   "ort": [
+    13.5,
+    10.5
+   ],
+   "titel": "Das Fensterbrett im Treppenhaus",
+   "text": [
+    "Neben den Briefkästen ist ein Fensterbrett, gerade breit genug für zwei halbe Zettel."
+   ],
+   "wenn": [
+    "f_petersen_eins"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen2",
+     "text": "Den Zettel zusammensetzen",
+     "zeilen": [
+      "Herr Petersen schaut nicht hin. Er schaut so sehr nicht hin, dass man es hört."
+     ],
+     "raetsel": "r_petersen"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Guten Tag. Der Kaffee ist frisch, die Kollegin ist pünktlich, und Sie haben etwas in der Manteltasche."
+    },
+    {
+     "wer": "ich",
+     "text": "Woher wissen Sie das?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Sie fassen seit zehn Minuten hin. So habe ich früher nach meinem Text gefühlt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_fatma2",
+     "frage": "Wie macht sich Fatma?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Sie hat mir heute früh gesagt, dass auf unserem Messingschild ein Buchstabe zu weit links sitzt. Seit hundert Jahren sitzt er da. Niemand hat es je gemerkt."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich konnte die halbe Mittagspause nicht wegsehen. Sie bleibt."
+      }
+     ]
+    },
+    {
+     "id": "marlies_stimme2",
+     "frage": "Wie fanden Sie Marcy Ellison?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich hatte die Augen zu. Bei Stimmen muss man die Augen zumachen, sonst hört man das Kleid mit."
+      },
+      {
+       "wer": "marlies",
+       "text": "Sie atmet vor dem letzten Wort. Immer. Dann hängt das ganze Land an ihren Lippen. Wer hat ihr das beigebracht?"
+      },
+      {
+       "wer": "ich",
+       "text": "Eine Lehrerin in Florida, sagt sie."
+      },
+      {
+       "wer": "marlies",
+       "text": "Das lernt man nicht in Florida. Das hat man bei uns gelernt, auf der Tannenhöhe. Von genau einer Person. Aber die hat seit Jahrzehnten niemand mehr gehört."
+      }
+     ],
+     "gibt": [
+      "f_atem"
+     ],
+     "wenn": [
+      "ereignis:abgang"
+     ]
+    },
+    {
+     "id": "marlies_donnerstag",
+     "frage": "Wo waren Sie an dem Donnerstag, bevor ich kam?",
+     "zeilen": [
+      "Sie greift nach ihren Zetteln. Sie blättert. Sie blättert noch einmal. Dann legt sie den Stapel hin.",
+      {
+       "wer": "marlies",
+       "text": "Beim Zahnarzt."
+      },
+      {
+       "wer": "ich",
+       "text": "Den ganzen Tag? Mit dunkler Brille?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Er hat eine sehr helle Lampe."
+      }
+     ],
+     "wenn": [
+      "f_marlies_weg"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "riss_schlosskeller"
+     ],
+     "zeilen": [
+      "Du legst ihr das schwarze Papier in die Hand. Herr Schneider, mit beleidigtem Kinn. Marlies sieht nicht hin. Sie dreht ihn um.",
+      "Ihre Finger sind sonst ruhig wie ein Testbild. Jetzt zittert das alte braune Papier.",
+      {
+       "wer": "marlies",
+       "text": "Wo?"
+      },
+      {
+       "wer": "ich",
+       "text": "Im Helm einer Rüstung. In derselben Nacht. Der Umschlag kam aber schon am Mittwoch davor."
+      },
+      {
+       "wer": "marlies",
+       "text": "Legen Sie das weg. Bitte. Nicht auf meinen Tisch."
+      },
+      "Sie nimmt die Tasse, trinkt und stellt sie genau auf den alten Kaffeering. Sie war leer."
+     ],
+     "gibt": [
+      "f_umgedreht"
+     ]
+    },
+    {
+     "fakt": [
+      "f_rueckseite"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich kann kein Englisch. Jedenfalls nicht dieses."
+      }
+     ],
+     "wenn": [
+      "f_umgedreht"
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_schlosskeller_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Endlich mal eine, die hinsieht. Das hätte mir auch einmal jemand sagen dürfen."
+      },
+      "Sie sagt es zu ihren Händen."
+     ]
+    },
+    {
+     "fakt": [
+      "f_petersen_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Das ist meine Tinte. Das ist mein Kuchen. Ich habe ein Jahr lang jeden Donnerstag ein Stück aufgehoben. Ich dachte, er mag keinen Mohn."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_petersen_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Sagen Sie es ihm. Ich habe genug auf Zettel geschrieben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_gaestebuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "M. E. Ja, ich sehe schon, was Sie denken. Schwarze Tinte. Ich besitze keine schwarze Tinte. Aber das würde ich natürlich auch sagen, wenn es anders wäre."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Dafür habe ich keinen Zettel."
+    },
+    {
+     "wer": "marlies",
+     "text": "Zeigen Sie es Fatma. Ich sehe Papier nur an. Sie sieht hinein."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Ich habe eine Tasse. Mit einer Nummer. Ich hatte noch nie etwas mit einer Nummer, außer in der Mensa."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_montag2",
+     "frage": "Wie war es gestern bei Herrn Schneider?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Er hat mir einen Hocker hingestellt. Und Tee. Dann hat er zwei Stunden lang so getan, als würde er die Heizung prüfen. Direkt hinter mir."
+      },
+      {
+       "wer": "fatma",
+       "text": "Am Schluss hat er gesagt: „Der Daumen sitzt.“ Ich habe erst im Bus geweint. Aber gut geweint."
+      }
+     ]
+    },
+    {
+     "id": "fatma_schild",
+     "frage": "Stört dich das Schild im Treppenhaus?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Nein. Doch. Es ist auch schlecht gesetzt. Beides."
+      }
+     ]
+    },
+    {
+     "id": "fatma_schnitt2",
+     "frage": "Was sagt dir der Schattenriss?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Ein einziger Schnitt, ohne abzusetzen. Das Papier dreht sich, nicht die Schere. So etwas übt man nicht ein paar Wochen. So etwas bringt einem jemand bei, und der hat es auch von jemandem."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_sonderaufgabe"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Silberne Schrift, gedruckt. Aber das Schildchen auf dem Umschlag ist getippt. Mit einer richtigen Maschine. Schau, das kleine e. Das hängt."
+      },
+      {
+       "wer": "fatma",
+       "text": "Jede alte Maschine hat so einen Fehler. Das ist wie eine Stimme."
+      }
+     ],
+     "gibt": [
+      "f_getippt"
+     ],
+     "wenn": [
+      "m_brief2"
+     ]
+    },
+    {
+     "fakt": [
+      "f_maschine"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das e hängt auch. Ich weiß, was du jetzt denkst. Ich denke es auch. Tipp erst einmal dasselbe ab, bevor wir es laut sagen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_kiste"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Vierzig. Vierzig Leute, die irgendwo sitzen und auf dem falschen Satz herumkauen. So wie ich. Die müssen wir finden. Alle."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_schwester"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Schwestern. Sieben Stück gab es, wenn das Schild stimmt. Eine steht hier. Eine tippt noch."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Dazu brauche ich besseres Licht."
+    },
+    {
+     "wer": "fatma",
+     "text": "Frag mich so etwas nicht vor dem Tee."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Ich trage nur die Stifte. Offiziell. Inoffiziell sitze ich hier, bis Fatma Feierabend hat, und berühre nichts. Gar nichts!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_brief2",
+     "frage": "Hast du den Umschlag von dem schwarzen Brief noch?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Hier. In Folie. Ich hab jetzt alles in Folie. Meine Oma hat mir die Zeitung geschenkt, ein Jahresabo. Da lag er drin. Ich hab gesagt, mit der Post. Aber eigentlich lag er in der Zeitung."
+      }
+     ],
+     "gibt": [
+      "m_brief2",
+      "f_umschlag2"
+     ]
+    },
+    {
+     "id": "can_marcy2",
+     "frage": "Was hast du gedacht, als sie hereinkam?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Gänsehaut. Ich hab die zwei Jahre lang jede Nacht gehört. Und dann steht sie da und sagt: „Sie sind sicher Can.“ Woher weiß die, wie ich aussehe?"
+      }
+     ],
+     "wenn": [
+      "ereignis:abgang"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Finger weg, sag ich mir da. Ich hab dazugelernt."
+    },
+    {
+     "wer": "can",
+     "text": "Kann ich dazu einen Witz machen? Nein? Gut. War auch keiner da."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Dreiundzwanzig Stufen bis zu euch. Ich habe sie gezählt. Früher hätte ich dafür einen Aufschlag verlangt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_jutta2",
+     "frage": "Was schreibt Jutta?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Dass die Küchenkasse jetzt stimmt. Und dass sie sich langweilt. Wenn du mal Bücher hast, bei denen etwas nicht aufgeht, sollst du sie ihr schicken. Mit Rückporto."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_umschlag2"
+     ],
+     "zeilen": [
+      "Walter setzt die Brille auf. Er hält den Umschlag ans Fenster, dreht ihn und riecht daran wie an einer Melone.",
+      {
+       "wer": "walter",
+       "text": "Mit der Post? Nie im Leben. Keine Marke, kein Stempel. Und er riecht nach Druckerschwärze. Der hat in einer Zeitung geschlafen."
+      }
+     ],
+     "gibt": [
+      "f_kein_stempel"
+     ]
+    },
+    {
+     "fakt": [
+      "f_kiste"
+     ],
+     "zeilen": [
+      "Er sieht in den Karton. Lange. Dann nimmt er die Mütze ab, die er gar nicht aufhat.",
+      {
+       "wer": "walter",
+       "text": "Das ist nicht zugestellte Post. Vierzig Stück. Weißt du, was das für mich ist? Das ist, als ob vierzig Leute gleichzeitig an der Tür stehen und keiner macht auf."
+      },
+      {
+       "wer": "walter",
+       "text": "Finde du heraus, wem sie gehören. Ich bringe sie hin. Zu Fuß, wenn es sein muss."
+      }
+     ],
+     "gibt": [
+      "m_walter_will"
+     ]
+    },
+    {
+     "fakt": [
+      "f_petersen_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Himmelblau. Die ist aus dem Haus. Dann fang doch da an. Der im ersten Stock, der immer an der Wand entlanggeht. Der sieht aus wie ein Brief, den man zweimal gefaltet hat."
+      }
+     ],
+     "wenn": [
+      "m_walter_will"
+     ]
+    },
+    {
+     "fakt": [
+      "f_petersen_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Zugestellt. Ein Jahr Laufzeit. Das ist sogar für meine alte Dienststelle viel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Unzustellbar. Vorerst."
+    },
+    {
+     "wer": "walter",
+     "text": "Da fehlt der Absender. Immer nach dem Absender fragen."
+    }
+   ]
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Der Kerzenständer war gut gezeichnet. Ich lasse das hängen. Sagen Sie ihr das nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kubin_schnur",
+     "frage": "Sammeln Sie Schnüre?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Ich sammle nicht. Ich werfe nur nicht weg. Jeden Mittwoch um vier liegt das Zeitungsbündel vor der Tür. Gute Schnur. Hängt alles beim Altpapier."
+      }
+     ]
+    },
+    {
+     "id": "kubin_marlies2",
+     "frage": "Geht Marlies eigentlich nie aus?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Nie. Neun Jahre lang nur Bäcker, Briefkasten, Bäcker. Und dann, an einem Donnerstag, kurz bevor Sie kamen: um acht aus dem Haus. Mit Kopftuch und dunkler Brille. Wie im Film."
+      },
+      {
+       "wer": "kubin",
+       "text": "Erst nach der Tagesschau war sie wieder da. Ich sage nichts. Ich habe nur das Licht im Treppenhaus angelassen."
+      }
+     ],
+     "gibt": [
+      "f_marlies_weg"
+     ],
+     "wenn": [
+      "ereignis:abgang"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Ist das verkehrssicher? Dann ist es mir egal."
+    },
+    {
+     "wer": "kubin",
+     "text": "Sehe ich aus wie ein Fundbüro?"
+    }
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Wir hatten heute Deutsch. Ich hab einen Aufsatz geschrieben: „Warum man ganze Sätze lesen soll.“ Eine Eins. Mama hat wieder Fieber gemessen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_wie2",
+     "frage": "Wie kommen die Aufgaben eigentlich zu dir?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "In der Zeitung. Immer mittwochs, zwischen Sport und Wetter. Man schreibt einmal eine Karte an die Eule, dann steht man auf der Liste. Runter kommt man nicht mehr. Ich hab es versucht."
+      }
+     ],
+     "gibt": [
+      "f_beilage"
+     ]
+    },
+    {
+     "id": "milo_wohin",
+     "frage": "Und wohin schickst du die Hälften?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "An die Sendung. Die Adresse kennt jeder, die sagt sie doch jede Nacht am Schluss. „Schreiben Sie mir. Ich hebe alles auf.“"
+      }
+     ],
+     "wenn": [
+      "f_beilage"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_marcy_sagt"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Die Aufgaben sind gar nicht von ihr? Aber da ist doch ihre Eule drauf. Und sie hat noch nie gesagt, dass wir damit aufhören sollen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_lieferschein"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Kontor. Das klingt wie ein Endgegner."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ist das eine Falle? Ich schneide nichts mehr durch."
+    }
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Herr Petersen kommt gerade vom Einkaufen. Er sieht dich, wird langsamer und studiert plötzlich sehr genau den Fahrplan des kaputten Fahrstuhls."
+   ],
+   "themen": [
+    {
+     "id": "petersen_gruss2",
+     "frage": "Guten Tag, Herr Petersen.",
+     "zeilen": [
+      "Er macht den Mund auf. Er macht ihn wieder zu. Dann hebt er zwei Finger an einen Hut, den er nicht trägt, und lässt sie auf halbem Weg stehen.",
+      {
+       "wer": "petersen",
+       "text": "Entschuldigung."
+      }
+     ]
+    },
+    {
+     "id": "petersen_warum2",
+     "frage": "Warum grüßen Sie hier eigentlich niemanden?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Weil man es nicht möchte."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer möchte das nicht?"
+      },
+      {
+       "wer": "petersen",
+       "text": "Ich habe das schriftlich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_petersen_zwei"
+     ],
+     "zeilen": [
+      "Er erkennt die Tinte sofort. Er stellt die Einkaufstasche ab, zieht eine Brieftasche hervor und daraus einen Zettel, der an den Falten schon durchsichtig ist.",
+      {
+       "wer": "petersen",
+       "text": "Den habe ich voriges Jahr unter meiner Tür gefunden. Ich habe sie immer gern gegrüßt. Sie hat so schön zurückgenickt. Und dann das."
+      },
+      {
+       "wer": "petersen",
+       "text": "Da dachte ich: Wenn ich sie schon störe, dann störe ich wohl alle."
+      }
+     ],
+     "gibt": [
+      "f_petersen_eins"
+     ]
+    },
+    {
+     "fakt": [
+      "f_petersen_ganz"
+     ],
+     "zeilen": [
+      "Du liest es ihm vor. Vorlesen hilft mehr als zeigen. Bei „im Vorbeigehen“ hält er sich am Geländer fest.",
+      {
+       "wer": "petersen",
+       "text": "Kuchen."
+      },
+      {
+       "wer": "ich",
+       "text": "Donnerstags."
+      },
+      {
+       "wer": "petersen",
+       "text": "Das sind zweiundfünfzig Stück Kuchen."
+      },
+      "Er sieht nach oben, zur Tür der Detektei. Dann stellt er die Einkaufstasche wieder ab, kämmt sich mit den Fingern und geht los. Mitten auf der Treppe. Nicht an der Wand entlang."
+     ],
+     "gibt": [
+      "m_petersen"
+     ]
+    }
+   ],
+   "nichts": [
+    "Er schüttelt den Kopf, sehr höflich, und tritt einen Schritt zur Seite, damit du an ihm vorbeikannst."
+   ]
+  },
+  {
+   "person": "nachtradio",
+   "gruss": [
+    "Sie ist kleiner, als ihre Stimme klingt. Graues Kostüm, silberne Haarnadel, ein schwarzer Schirm. Sie steht im Vorzimmer, als hätte man die Lampen für sie so gehängt.",
+    {
+     "wer": "nachtradio",
+     "text": "Marcy Ellison. Wir kennen uns schon, bis hierher."
+    },
+    "Sie zeigt auf ihr Ohr und lächelt. Man lächelt zurück, ob man will oder nicht."
+   ],
+   "themen": [
+    {
+     "id": "nachtradio_aufgaben2",
+     "frage": "Warum verschicken Sie Aufgaben, bei denen Menschen verletzt werden?",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige. Fragen Sie meine Redaktion. Fragen Sie, wen Sie wollen."
+      },
+      {
+       "wer": "ich",
+       "text": "Auf den Briefen ist Ihre Eule."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Ja. Schnabel für Schnabel. Da hat sich jemand wirklich Mühe gegeben."
+      }
+     ],
+     "gibt": [
+      "f_marcy_sagt"
+     ]
+    },
+    {
+     "id": "nachtradio_kartons2",
+     "frage": "Was ist in den drei Kartons?",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Hälften. Die Leute schicken sie mir, seit fast zwei Jahren. Ich habe in der Sendung nie darum gebeten. Aber wegwerfen konnte ich sie auch nicht. Eine Hälfte wirft man nicht weg."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Ich dachte, bei Ihnen sind sie gut aufgehoben. Sie sammeln doch jetzt so etwas."
+      }
+     ],
+     "gibt": [
+      "m_kartons"
+     ]
+    },
+    {
+     "id": "nachtradio_auftrag2",
+     "frage": "Und was möchten Sie von uns?",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Ich möchte wissen, ob Sie herausfinden, wer dahintersteckt."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie wollen uns beauftragen?"
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Ich zahle, was es kostet. Im Voraus. Das ist bei uns so üblich."
+      }
+     ],
+     "gibt": [
+      "m_auftrag"
+     ],
+     "wenn": [
+      "f_marcy_sagt"
+     ]
+    },
+    {
+     "id": "nachtradio_lehrerin",
+     "frage": "Wo haben Sie so sprechen gelernt?",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "In Florida. Drei Sender, zwei Wirbelstürme und eine Lehrerin, die mir gezeigt hat, wo man atmet. Und wo man aufhört."
+      }
+     ]
+    },
+    {
+     "id": "nachtradio_dame2",
+     "frage": "Hat jemand von Ihnen Herrn Schneider aufgenommen?",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Eine von uns, ja. Für die Reihe über alte Häuser. Er war großartig. Er wusste nur nicht, wohin mit den Händen."
+      },
+      {
+       "wer": "ich",
+       "text": "Wie heißt die Kollegin?"
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Das steht auf dem Band. Ich lasse es Ihnen gern heraussuchen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "riss_schlosskeller"
+     ],
+     "zeilen": [
+      "Sie nimmt ihn nicht. Sie beugt sich nur darüber, die Hände auf dem Rücken, wie im Museum.",
+      {
+       "wer": "nachtradio",
+       "text": "Das ist er. Das ist er ganz und gar. Den hat jemand sehr genau angesehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie so etwas schon einmal gesehen?"
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Auf Jahrmärkten hat man früher ganze Familien so geschnitten. Eine schöne Kunst. Sie kommt aus der Mode."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_marcy_wusste"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Woher ich von der Beule wusste? Das Haus war voller Nachteulen. Und um sieben hatten sie alle wieder Empfang."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "aufgabe_nachteulen"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "„Schneidet sie so ab, dass sie noch stimmt.“ Das ist gut geschrieben. Das muss man zugeben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_we_never_lie"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "„Never lie.“ Ein schönes Motto. Ich halte mich selbst daran."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nachtradio",
+     "text": "Erzählen Sie mir ruhig die Hälfte."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Wie interessant. Das behalte ich."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_marlies",
+   "person": "marlies",
+   "titel": "Marlies, ohne Zettel",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      "Du schließt die Tür zum Vorzimmer. Marlies sieht auf ihre Zettel. Für diese Szene hat sie keinen.",
+      {
+       "wer": "marlies",
+       "text": "Das ist ungewöhnlich. Bisher habe immer ich die Fragen gestellt."
+      }
+     ],
+     "hilfe": "Sie sagt, sie habe so ein Papier noch nie gesehen. Was tat sie, als du es ihr gabst?",
+     "behauptungen": [
+      {
+       "text": "So einen Scherenschnitt sehe ich zum ersten Mal.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Man kennt so etwas ja nur aus Kinderbüchern."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Sie haben ihn umgedreht, bevor ich ein Wort über die Rückseite gesagt hatte."
+        },
+        "Marlies schließt die Augen. „Dreißig Jahre Livesendung“, murmelt sie, „und dann so ein Anfängerfehler.“"
+       ],
+       "bricht": [
+        "f_umgedreht"
+       ]
+      },
+      {
+       "text": "Ich mochte Scheren noch nie.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "In diesem Büro gibt es keine einzige. Ist Ihnen das nie aufgefallen? Wir reißen hier alles am Lineal ab."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "marlies",
+       "text": "Sie glauben doch nicht, dass ich diese Umschläge getippt habe."
+      }
+     ],
+     "hilfe": "Sie sagt, ihre Schreibmaschine sei einmalig. Dreh sie um.",
+     "behauptungen": [
+      {
+       "text": "Die schwarzen Briefe sind nicht von mir.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Das ist die Wahrheit. Ich kann sie Ihnen nur nicht vorlesen, sie steht nirgends."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Von meiner Maschine gibt es kein zweites Stück.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Ein Einzelstück. Ein Geschenk. Mehr müssen Sie darüber nicht wissen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Unten steht: Fernsehhaus Tannenhöhe, Maschine drei von sieben. Eine der anderen sechs schreibt die Umschläge."
+        },
+        {
+         "wer": "marlies",
+         "text": "Sieben. Ja. Im Schreibzimmer standen sie in einer Reihe. Meine war die dritte. Die am Fenster gehörte …"
+        },
+        "Sie bricht ab. So hat sie noch nie aufgehört, mitten im Satz."
+       ],
+       "bricht": [
+        "f_gravur",
+        "f_schwester"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "marlies",
+       "text": "Fragen Sie schon."
+      }
+     ],
+     "hilfe": "Was liegt in Vales Schrank? Du hast unter die Tür geleuchtet.",
+     "behauptungen": [
+      {
+       "text": "In dem Schrank liegen nur alte Akten.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Akten. Staub. Und ein Paar Galoschen von Brandt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Da liegt schwarzes Papier. Es hat eine Nase."
+        },
+        "Es wird still. Die Standuhr macht zehnmal ihr Geräusch. Marlies legt alle ihre Zettel auf einen Stapel und den Stapel in die Schublade."
+       ],
+       "bricht": [
+        "f_schwarzer_rand"
+       ]
+      },
+      {
+       "text": "Ich habe Ihnen nichts verschwiegen, was Ihnen heute hilft.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Heute. Achten Sie auf das Wort. Ich habe es mir gut überlegt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_umgedreht",
+    "f_schwester",
+    "f_gravur",
+    "f_schwarzer_rand"
+   ],
+   "gibt": [
+    "f_sechs"
+   ],
+   "falsch": [
+    {
+     "wer": "marlies",
+     "text": "Das gehört in eine andere Sendung."
+    },
+    {
+     "wer": "marlies",
+     "text": "Bitte nicht improvisieren. Das konnte ich noch nie leiden."
+    }
+   ],
+   "abbruch": [
+    "Marlies steht auf und gießt den Gummibaum. Er hatte heute schon. Ihr fangt noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "marlies",
+     "text": "Sechs. In jeder alten Akte lag einer. Und Brandt hat noch einen dazugelegt, den eigenen. Alle in einem Zug geschnitten. Alle mit so einem braunen Fetzen auf dem Rücken."
+    },
+    {
+     "wer": "ich",
+     "text": "Dann machen wir den Schrank auf."
+    },
+    {
+     "wer": "marlies",
+     "text": "Nein. Einmal ist ein Fund. Zweimal ist ein Muster. Ich habe schon einmal auf ein halbes Blatt hin gehandelt. Das passiert mir nicht wieder."
+    },
+    "Mehr sagt sie nicht. Aber sie nimmt das Deckchen vom Radio."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_schrift",
+   "art": "auswahl",
+   "titel": "Dasselbe e, dieselbe Hand?",
+   "text": [
+    "Oben liegt das Schildchen vom schwarzen Umschlag, darunter deine Abschrift von Marlies’ Maschine. Welche zwei Aussagen sind durch den Vergleich bewiesen?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_schwester"
+   ],
+   "loesung": [
+    1,
+    3
+   ],
+   "optionen": [
+    "Marlies hat die schwarzen Umschläge beschriftet",
+    "Beide Maschinen haben dieselbe Bauart und denselben Fehler beim kleinen e",
+    "Die Umschläge wurden vor sechzig Jahren getippt",
+    "Das gebrochene große N gibt es nur auf Marlies’ Maschine",
+    "Can hat sich den Brief selbst geschrieben"
+   ]
+  },
+  {
+   "id": "r_nachbarn",
+   "art": "zuordnen",
+   "titel": "Vier Hälften aus eurer Straße",
+   "text": [
+    "Kein Name steht darauf. Aber jeder Mensch hinterlässt auf seinem Papier mehr als Buchstaben. Wer hat was bekommen oder geschrieben?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_petersen_zwei"
+   ],
+   "links": [
+    "Mit Lineal geschrieben: „… sonst mache ich es eben selbst.“",
+    "Himmelblaue Tinte: „… Donnerstags gibt es Kuchen.“",
+    "Notenpapier: „… aber beim nächsten Mal bitte mit beiden Händen.“",
+    "Rezeptblock: „… und das ist auch schon das Schlimmste daran.“"
+   ],
+   "rechts": [
+    "Herr Kubin, Hausmeister",
+    "Marlies Engel, Leiterin der Detektei",
+    "Frau Sommerfeld, Klavierlehrerin",
+    "Frau Doktor Yilmaz, Ärztin"
+   ]
+  },
+  {
+   "id": "r_petersen",
+   "art": "reihe",
+   "titel": "Ein Zettel von vor einem Jahr",
+   "text": [
+    "Vier Zeilen, zwei Blätter, eine Handschrift. Leg sie so, wie Marlies sie geschrieben hat."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_petersen_ganz"
+   ],
+   "teile": [
+    "Lieber Herr Petersen,",
+    "bitte grüßen Sie mich nicht mehr",
+    "im Vorbeigehen. Kommen Sie lieber einmal herein.",
+    "Donnerstags gibt es Kuchen. Marlies Engel."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_lieferschein",
+    "f_marcy_sagt"
+   ],
+   "zeilen": [
+    "Die Sendung verschickt nichts. Jemand anderes zahlt, tippt und liefert. Er nennt sich „Das Kontor“. Und er benutzt eine Eule, die alle für harmlos halten."
+   ],
+   "gibt": [
+    "f_kontor"
+   ]
+  },
+  {
+   "aus": [
+    "f_ohne_stimme",
+    "f_marlies_weg"
+   ],
+   "zeilen": [
+    "Kopftuch, dunkle Brille, ein Donnerstag. Eine Frau, die nicht sprechen will, weil man ihre Stimme erkennen könnte. Du kennst zwei solche Stimmen. Eine davon kocht dir jeden Morgen Kaffee."
+   ],
+   "gibt": [
+    "m_verdacht_marlies"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_zeigen2",
+   "text": "Zeig Marlies, was du mitgebracht hast.",
+   "hilfen": [
+    "Sprich mit ihr und leg ihr den Schattenriss vor."
+   ],
+   "fertig": [
+    "f_umgedreht"
+   ]
+  },
+  {
+   "id": "z_kundin",
+   "text": "Sprich mit der Kundin im Vorzimmer.",
+   "hilfen": [
+    "Frag Marcy Ellison nach den Aufgaben, nach den Kartons und danach, was sie von dir will."
+   ],
+   "wenn": [
+    "ereignis:besuch"
+   ],
+   "fertig": [
+    "f_marcy_sagt",
+    "m_auftrag",
+    "m_kartons"
+   ]
+  },
+  {
+   "id": "z_petersen",
+   "text": "Stell die erste Hälfte zu.",
+   "hilfen": [
+    "Sieh die Kartons neben der Garderobe durch und such nach Nachbarn.",
+    "Wer im Haus grüßt nie zurück? Zeig ihm die himmelblaue Hälfte.",
+    "Setz den Zettel bei den Briefkästen zusammen und lies ihn Herrn Petersen vor."
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "fertig": [
+    "m_petersen"
+   ]
+  },
+  {
+   "id": "z_absender",
+   "text": "Finde heraus, wer die Aufgaben verschickt.",
+   "hilfen": [
+    "Frag Can nach dem Umschlag und zeig ihn Walter.",
+    "Milo weiß, wie die Briefe kommen. Kubin hebt die Schnüre der Bündel auf.",
+    "Verbinde im Notizbuch den Streifen vom Bündel mit Marcy Ellisons Auskunft."
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "fertig": [
+    "f_kontor"
+   ]
+  },
+  {
+   "id": "z_marlies2",
+   "text": "Bring Marlies zum Reden.",
+   "hilfen": [
+    "Zeig Fatma den schwarzen Brief. Sie sieht, womit die Anschrift geschrieben wurde.",
+    "Hinter dem Empfang steht eine Maschine unter einer Decke. Kipp sie an und mach eine Schriftprobe.",
+    "Leuchte unter die Tür von Vales Schrank. Dann stell Marlies zur Rede."
+   ],
+   "wenn": [
+    "ereignis:abgang"
+   ],
+   "fertig": [
+    "f_sechs"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "besuch",
+   "zeilen": [
+    "Es läutet. Dann läutet es noch einmal. Marlies sagt nicht, dass offen ist. Sie sagt gar nichts.",
+    "Die Tür geht auf. Can springt von der Wartebank, als hätte sie ihn gebissen.",
+    {
+     "wer": "nachtradio",
+     "text": "Guten Tag. Ich bin nicht angemeldet. Aber ich habe zweimal geläutet."
+    },
+    "Es ist die Stimme. Hier, im Vorzimmer, mitten am Tag. Drei Schuhkartons stellt sie auf den Boden, so behutsam, als schliefe darin etwas.",
+    {
+     "wer": "nachtradio",
+     "text": "Sie sind sicher Can. Und Sie müssen Fatma sein. Wie schön, dass Sie hier sind. Ich habe so viel von Ihnen gehört."
+    }
+   ],
+   "wenn": [
+    "f_umgedreht"
+   ],
+   "titel": "Es läutet zweimal",
+   "zu": "vorzimmer_mitte",
+   "personen": {
+    "nachtradio": "vorzimmer_mitte",
+    "fatma": "am_empfang"
+   }
+  },
+  {
+   "id": "abgang",
+   "zeilen": [
+    "Marcy Ellison sieht auf die Standuhr, dann auf dich. Sie legt den Kopf ein wenig schief.",
+    {
+     "wer": "nachtradio",
+     "text": "Sie haben ein sehr gutes Profil, wissen Sie das? Schade, dass man das im Radio nicht sieht."
+    },
+    "Dann ist sie fort. Man hört sie auf der Treppe nicht. Nur Marlies, im Büro, atmet hörbar aus.",
+    {
+     "wer": "fatma",
+     "text": "Hat sie eben meinen Namen gesagt? Im Radio hieß ich nur „die Studentin“."
+    }
+   ],
+   "wenn": [
+    "f_marcy_sagt",
+    "m_auftrag",
+    "m_kartons"
+   ],
+   "gibt": [
+    "f_profil"
+   ],
+   "titel": "Ein Kompliment zum Abschied",
+   "personen": {
+    "nachtradio": null,
+    "fatma": "buero_mitte"
+   }
+  },
+  {
+   "id": "kaffee",
+   "zeilen": [
+    "Es klopft. Einmal, sehr leise. In der Tür steht Herr Petersen, mit geradem Scheitel und einem Blumenkohl, weil er so schnell nichts anderes gefunden hat.",
+    {
+     "wer": "petersen",
+     "text": "Guten Tag, Frau Engel."
+    },
+    "Marlies steht auf. Das tut sie sonst nur für die Nationalhymne.",
+    {
+     "wer": "marlies",
+     "text": "Guten Tag, Herr Petersen. Sie sind ein Jahr zu spät. Der Kaffee ist noch warm."
+    },
+    "Walter steht in der Küchentür und hakt etwas auf einem Zettel ab. „Neununddreißig“, sagt er. „Wem gehört die nächste?“"
+   ],
+   "wenn": [
+    "m_petersen"
+   ],
+   "gibt": [
+    "g_zustellung"
+   ],
+   "titel": "Donnerstag an einem Dienstag",
+   "personen": {
+    "petersen": [
+     20.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "angebot",
+   "zeilen": [
+    "Es ist fast dunkel, als es wieder zweimal läutet.",
+    {
+     "wer": "nachtradio",
+     "text": "Mein Schirm. Ich lasse gern etwas liegen. Dann hat man einen Grund, wiederzukommen."
+    },
+    "Sie nimmt ihn von der Bank. Der Vogelkopf verschwindet in ihrer Hand.",
+    {
+     "wer": "nachtradio",
+     "text": "Haben Sie schon etwas herausgefunden? Ich frage nur. Wir könnten uns zusammentun. Sie sagen mir, was Sie haben. Ich sage Ihnen, was ich höre."
+    }
+   ],
+   "wenn": [
+    "f_kontor",
+    "f_sechs",
+    "ereignis:kaffee",
+    "f_silvester"
+   ],
+   "titel": "Der vergessene Schirm",
+   "zu": "vorzimmer_mitte",
+   "personen": {
+    "nachtradio": "vorzimmer_mitte"
+   },
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "zusammen",
+      "text": "„Einverstanden. Der Absender nennt sich Kontor.“",
+      "zeilen": [
+       "Sie nickt langsam. Einen Moment lang sieht sie aus, als hätte ihr jemand ein altes Lied vorgespielt.",
+       {
+        "wer": "nachtradio",
+        "text": "Kontor. So schnell. Das hat noch niemand so schnell geschafft. Ich melde mich, sobald ich etwas höre. Versprochen."
+       },
+       "Erst auf der Treppe fällt dir der Satz auf. Noch niemand? Wer hat es denn vorher versucht?"
+      ],
+      "gibt": [
+       "g_marcy_bund"
+      ]
+     },
+     {
+      "id": "allein",
+      "text": "„Den Bericht bekommen Sie, wenn er ganz ist.“",
+      "zeilen": [
+       {
+        "wer": "nachtradio",
+        "text": "Ganz. Was für ein großes Wort. So lange kann das Radio meistens nicht warten."
+       },
+       "Sie lächelt, spannt im trockenen Treppenhaus den Schirm auf und geht hinunter. Marlies hat zugehört. Sie legt dir wortlos ein Bonbon auf den Tisch."
+      ],
+      "gibt": [
+       "g_marcy_distanz"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

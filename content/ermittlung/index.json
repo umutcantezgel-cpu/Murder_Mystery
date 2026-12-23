@@ -9,7 +9,8 @@
   "schlosskeller_06",
   "schlosskeller_07",
   "schlosskeller_08",
-  "schlosskeller_09"
+  "schlosskeller_09",
+  "geschichte_02"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -133,6 +134,20 @@
   "f_frage_gestellt": "schlosskeller_09",
   "f_schneider_antwort": "schlosskeller_09",
   "f_we_never_lie": "schlosskeller_09",
-  "f_marcy_wusste": "schlosskeller_09"
+  "f_marcy_wusste": "schlosskeller_09",
+  "f_zeichnung": "geschichte_02",
+  "f_umgedreht": "geschichte_02",
+  "f_marcy_sagt": "geschichte_02",
+  "f_kiste": "geschichte_02",
+  "f_profil": "geschichte_02",
+  "f_atem": "geschichte_02",
+  "f_ohne_stimme": "geschichte_02",
+  "f_marlies_weg": "geschichte_02",
+  "f_schwester": "geschichte_02",
+  "f_sechs": "geschichte_02",
+  "f_lieferschein": "geschichte_02",
+  "f_silvester": "geschichte_02",
+  "f_kontor": "geschichte_02",
+  "f_petersen_ganz": "geschichte_02"
  }
 }
