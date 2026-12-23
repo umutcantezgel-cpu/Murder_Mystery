@@ -29,7 +29,8 @@
   "ravensmoor_06",
   "ravensmoor_07",
   "ravensmoor_08",
-  "ravensmoor_09"
+  "ravensmoor_09",
+  "geschichte_04"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -287,6 +288,7 @@
   "a3_silvester": "geschichte_03",
   "a3_urlaub": "geschichte_03",
   "a3_leitung": "geschichte_03",
+  "a3_nase": "geschichte_03",
   "a3_tonband": "geschichte_03",
   "a3_lachen": "geschichte_03",
   "a3_milo_ganz": "geschichte_03",
@@ -442,7 +444,25 @@
   "riss_ravensmoor": "ravensmoor_09",
   "rm_vorher": "ravensmoor_09",
   "rm_firma": "ravensmoor_09",
-  "buch_vale": "ravensmoor_09"
+  "buch_vale": "ravensmoor_09",
+  "a4_milo_hat": "geschichte_04",
+  "a4_stuhl": "geschichte_04",
+  "a4_karten": "geschichte_04",
+  "a4_tilly": "geschichte_04",
+  "a4_verpasst": "geschichte_04",
+  "a4_wahlspruch": "geschichte_04",
+  "a4_can_ganz": "geschichte_04",
+  "a4_quelle": "geschichte_04",
+  "a4_stimme": "geschichte_04",
+  "a4_ohne_luft": "geschichte_04",
+  "a4_zeigt_wieder": "geschichte_04",
+  "a4_lieferung": "geschichte_04",
+  "a4_tannenhoehe": "geschichte_04",
+  "a4_marcy_tilly": "geschichte_04",
+  "a4_eine": "geschichte_04",
+  "a4_lehrerin": "geschichte_04",
+  "a4_allein": "geschichte_04",
+  "a4_besuch": "geschichte_04"
  },
  "orte": [
   "detektei",

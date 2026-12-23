@@ -126,7 +126,7 @@ Unter einer angepinnten Karte vom Meer sitzt ein Drehrad mit hundert Strichen. B
 = Four little wheels under the brass grille
 Es sieht aus wie ein Lautsprecher. Darunter sitzen vier Rädchen, auf jedem die Buchstaben von A bis H. Lenz wollte also ein Wort.
 = It looks like a loudspeaker. Below it are four little wheels, each with the letters from A to H. So Lenz wanted a word.
-@fakt a3_nase ding
+@fakt a3_nase ding bleibt
 # Vales Nase
 = Vale’s nose
 Aus Bronze, abgegriffen, handwarm. Auf der Rückseite sitzt ein Bart wie bei einem Schlüssel. Seit über hundert Jahren reibt das ganze Haus daran.
