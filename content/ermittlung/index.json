@@ -11,7 +11,8 @@
   "schlosskeller_08",
   "schlosskeller_09",
   "ravensmoor_01",
-  "ravensmoor_02"
+  "ravensmoor_02",
+  "ravensmoor_03"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -179,7 +180,26 @@
   "f_eier": "ravensmoor_02",
   "f_ort_silas": "ravensmoor_02",
   "f_silas_draussen": "ravensmoor_02",
-  "f_leuchter": "ravensmoor_02"
+  "f_leuchter": "ravensmoor_02",
+  "f_name": "ravensmoor_03",
+  "f_randnotiz": "ravensmoor_03",
+  "f_palmer": "ravensmoor_03",
+  "rm_rueckseite": "ravensmoor_03",
+  "f_kopie": "ravensmoor_03",
+  "f_haushalt": "ravensmoor_03",
+  "rm_crane_rechnung": "ravensmoor_03",
+  "f_gesehen": "ravensmoor_03",
+  "rm_kerzen": "ravensmoor_03",
+  "rm_alibi_constance": "ravensmoor_03",
+  "rm_alibi_julian": "ravensmoor_03",
+  "f_tilly_licht": "ravensmoor_03",
+  "f_loeffel": "ravensmoor_03",
+  "f_pfandschein": "ravensmoor_03",
+  "f_vorschuss": "ravensmoor_03",
+  "rm_crane_knapp": "ravensmoor_03",
+  "f_marsh_kasten": "ravensmoor_03",
+  "rm_constance_wahr": "ravensmoor_03",
+  "rm_julian_wahr": "ravensmoor_03"
  },
  "orte": [
   "detektei"
