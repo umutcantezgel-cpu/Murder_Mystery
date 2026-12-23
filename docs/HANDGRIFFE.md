@@ -192,6 +192,29 @@ groß im Bild und lebt, ihr Gesicht gehört zum Rätsel. Die Szene steht wie die
 | `schweigen` | den Knopf halten und nichts sagen, während sie es einem schwer macht | `text`, `miene`, `sekunden` (4 bis 9), `zeilen` (was sie dazwischenwirft), `antwort` (wenn man doch redet), `satz` (wenn man durchhält) |
 
 Mienen: `ruhig`, `freundlich`, `traurig`, `misstrauisch`, `erschrocken`, `aergerlich`.
+
+In den langen Kapiteln ist es ein Rätsel wie jedes andere: `@raetsel … art=handgriff`,
+`$ handgriff: "befragen"`, `$ person: "<Kennung>"`, dann ein bis drei Schritte und `+ende`
+(womit sie zu erzählen anfängt).
+
+```
++ton miene=misstrauisch
+Was sie sagt.
+++antwort gut=2 miene=freundlich
+# Was du sagst
+Was sie darauf sagt.
++gesicht
+++satz miene=ruhig
+Ein Satz.
+++satz miene=ruhig verrat=erschrocken
+Der Satz, bei dem das Gesicht nicht passt.
+! Was sie sagt, wenn du es merkst.
++schweigen miene=traurig sekunden=7
+Womit sie stockt.
+- Was dazwischenkommt, damit du redest.
+! Wenn du doch etwas sagst.
+> Wenn du es aushältst.
+```
 Ein Gespräch verrät nie mehr als die Karte danach und nie etwas, das vom Täter abhängt:
 Es klingt in jedem Pfad gleich.
 

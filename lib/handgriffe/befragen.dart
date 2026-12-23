@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../ermittlung/bausteine.dart' show Sprecher, sprecherFarbe;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/daten.dart';
@@ -21,10 +22,13 @@ import 'rahmen.dart' show handgriffDruck;
 /// Schweigen aus, bis sie von selbst weiterredet. Was sie dann zu erzählen
 /// hat, steht nicht hier, sondern auf der Fundkarte.
 class Befragen extends StatefulWidget {
-  const Befragen({super.key, required this.szene, required this.daten, required this.onFertig, required this.onZurueck, this.ueberKarte = false, this.gewinn});
+  const Befragen({super.key, required this.szene, this.daten, this.wer, required this.onFertig, required this.onZurueck, this.ueberKarte = false, this.gewinn}) : assert(daten != null || wer != null);
 
   final Map<String, Object?> szene;
-  final PartyDaten daten;
+  final PartyDaten? daten;
+
+  /// Wer da spricht, wenn es nicht aus dem Kanon kommt: die Leute der langen Kapitel.
+  final Sprecher? wer;
   final ValueChanged<HandgriffErgebnis> onFertig;
   final VoidCallback onZurueck;
 
@@ -41,9 +45,11 @@ class Befragen extends StatefulWidget {
 @visibleForTesting
 class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin {
   late final spiel = Befragung(widget.szene);
-  late final _figur = widget.daten.kanon.figur(spiel.person) ?? const <String, Object?>{};
-  late final _look = LookDef.fromJson(renderLook(_figur));
-  late final _farbe = Color(int.parse((_figur['colorCode'] as String? ?? '#8A6A3A').substring(1), radix: 16) | 0xFF000000);
+  late final _figur = widget.daten?.kanon.figur(spiel.person) ?? const <String, Object?>{};
+  late final _name = widget.wer?.name ?? _figur['name'] as String? ?? '';
+  late final _rolle = widget.wer?.rolle ?? _figur['roleTitle'] as String?;
+  late final _look = widget.wer?.look ?? LookDef.fromJson(renderLook(_figur));
+  late final _farbe = widget.wer == null ? Color(int.parse((_figur['colorCode'] as String? ?? '#8A6A3A').substring(1), radix: 16) | 0xFF000000) : sprecherFarbe(_look);
   final _fokus = FocusNode(debugLabel: 'befragen');
 
   /// So lange dauert das Schweigen; gehalten läuft sie vor, losgelassen zurück.
@@ -313,7 +319,7 @@ class BefragenState extends State<Befragen> with SingleTickerProviderStateMixin 
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Bauchbinde(name: _figur['name'] as String? ?? '', farbe: _farbe, dazu: _figur['roleTitle'] as String?),
+        Bauchbinde(name: _name, farbe: _farbe, dazu: _rolle),
         const SizedBox(height: MMass.s12),
         if (_ich case final satz?) ...[Text('${l.gespraech_ich}: $satz', style: context.schrift.text.copyWith(color: context.farben.akzentHell)), const SizedBox(height: MMass.s8)],
         if (geantwortet)

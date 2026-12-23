@@ -8443,7 +8443,7 @@ class LEn extends L {
 
   @override
   String handgriff_schritte_hilfe(String raum) {
-    return 'He starts here: $raum. Listen, then tap the rooms he walks through.';
+    return 'The footsteps start here: $raum. Listen, then tap the rooms they pass through.';
   }
 
   @override

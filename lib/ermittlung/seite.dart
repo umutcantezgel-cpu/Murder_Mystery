@@ -761,6 +761,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
 
     if (raetsel.art == RaetselArt.schleichen) return _schleiche(raetsel, geloest);
+    final szene = raetselSzene(raetsel.art.name, raetsel.daten) ?? raetsel.daten['szene'] as Json;
     _oeffne(
       klang: Kapitelszene.raetsel,
       tut: 'raetsel:$r',
@@ -768,8 +769,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         key: ValueKey('handgriff-$r'),
         color: MFarben.von(context).grund,
         child: HandgriffSzene(
-          szene: raetselSzene(raetsel.art.name, raetsel.daten) ?? raetsel.daten['szene'] as Json,
+          szene: szene,
           daten: _daten,
+          wer: switch (szene['person']) { final String p => _sprecher(p), _ => null },
           stand: _stand.raetselStand(r),
           onStand: (w) => _stand.merkeRaetsel(r, w),
           onZurueck: zu,
