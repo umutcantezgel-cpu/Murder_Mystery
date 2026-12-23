@@ -70,7 +70,11 @@ class PultSchritt {
 List<PultSchritt> pultSchritte(L l, String akte, KammerErzaehlerheft h, String detektiv) {
   Klangbild bild(PartyPhase p, [int runde = 0]) => klangbildFuer(AbendLage(akte: akte, phase: p, runde: runde));
   Vortrag v(String knopf, String kennung, String text) => (knopf: knopf, kennung: 'kammer.$kennung', text: text);
-  final ruhig = Klangbild(musik: bild(PartyPhase.gespraeche).musik, pegel: 0.8, atmosphaere: bild(PartyPhase.gespraeche).atmosphaere);
+  final gespraech = bild(PartyPhase.gespraeche);
+  final ruhig = Klangbild(musik: gespraech.musik, pegel: 0.75, atmosphaere: gespraech.atmosphaere, pausen: true);
+  // Die letzte Runde drängt, aber eine halbe Stunde lang reden alle dabei: leiser und mit Pausen.
+  final akteMusik = bild(PartyPhase.gruppenwahl, 3);
+  final letzte = Klangbild(musik: akteMusik.musik, zweispurig: akteMusik.zweispurig, pegel: 0.55, spannung: 0.6, atmosphaere: akteMusik.atmosphaere, pausen: true);
   final karte = [for (final (i, x) in h.lageplanFuehrung.indexed) if (x.vorlesen) (i, x)];
   return [
     PultSchritt(l.pult_ankommen, ruhig),
@@ -88,7 +92,7 @@ List<PultSchritt> pultSchritte(L l, String akte, KammerErzaehlerheft h, String d
     ]),
     for (final r in h.runden) ...[
       if (r.nr == h.runden.length) PultSchritt(l.pult_pause, ruhig),
-      PultSchritt(l.pult_runde('${r.nr}'), bild(r.nr == h.runden.length ? PartyPhase.gruppenwahl : PartyPhase.gespraeche, r.nr), stich: 'stich_runde', vortraege: [
+      PultSchritt(l.pult_runde('${r.nr}'), r.nr == h.runden.length ? letzte : bild(PartyPhase.gespraeche, r.nr), stich: 'stich_runde', vortraege: [
         v(l.pult_lesen_beginn, 'runde.${r.nr}.start', r.start),
         if (r.schluss case final s?) v(l.pult_lesen_schluss, 'runde.${r.nr}.schluss', s),
       ]),
