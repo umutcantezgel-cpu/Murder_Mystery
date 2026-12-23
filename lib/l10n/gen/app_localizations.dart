@@ -9192,6 +9192,102 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Kostprobe anhören'**
   String get kostprobe_hoeren;
+
+  /// Online-Gast, Rolle lesen: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Das liest nur du'**
+  String get tipp_gast_rolle_titel;
+
+  /// Online-Gast, Rolle lesen. Für alle Rollen gleich, damit ein Blick über die Schulter nichts verrät
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist deine Figur für heute Abend. Auswendig lernen musst du nichts. Was du verbirgst, behältst du für dich. Unter „Meine Rolle“ schlägst du später alles wieder nach.'**
+  String get tipp_gast_rolle;
+
+  /// Online-Gast, der den Abend führt: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Du liest vor'**
+  String get tipp_gast_vorlesen_titel;
+
+  /// Online-Gast, der den Abend führt
+  ///
+  /// In de, this message translates to:
+  /// **'Lies den Text laut und in Ruhe vor. Geht es weiter, tippst du unten auf den Knopf. Alle anderen Geräte blättern dann mit.'**
+  String get tipp_gast_vorlesen;
+
+  /// Online-Gast mit Rolle, Gespräche: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt redet ihr'**
+  String get tipp_gast_gespraech_titel;
+
+  /// Online-Gast mit Rolle, Gespräche
+  ///
+  /// In de, this message translates to:
+  /// **'Sprich die Leute auf deinen Karten an, am Tisch oder im Videochat. Sag in eigenen Worten, was auf der Karte steht. Niemand erwartet ein Theaterstück.'**
+  String get tipp_gast_gespraech;
+
+  /// Online-Gast, der ermittelt, Gespräche: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Du stellst die Fragen'**
+  String get tipp_gast_fragen_titel;
+
+  /// Online-Gast, der ermittelt, Gespräche
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Frage an und stell sie laut, am Tisch oder im Videochat. Spielt die App eine Person, steht ihre Antwort gleich darunter. Nicht alles davon stimmt.'**
+  String get tipp_gast_fragen;
+
+  /// Online-Gast, der nicht ermittelt, Spurensuche: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Rede ruhig mit'**
+  String get tipp_gast_ermittlung_titel;
+
+  /// Online-Gast, der nicht ermittelt, Spurensuche
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Person sucht die Spuren, und du siehst hier jeden Schritt. Sag laut, was du davon hältst. Manchmal würfelst du. Dann erscheint hier ein Knopf.'**
+  String get tipp_gast_ermittlung;
+
+  /// Online-Gast, der ermittelt, Spurensuche: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Mehrere Spuren, eine Wahl'**
+  String get tipp_gast_karte_titel;
+
+  /// Online-Gast, der ermittelt, Spurensuche
+  ///
+  /// In de, this message translates to:
+  /// **'Zu jeder Frage gibt es mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Frag ruhig die anderen, was sie meinen. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.'**
+  String get tipp_gast_karte;
+
+  /// Online-Gast mit Rolle, Gruppenwahl: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Helfen oder nicht?'**
+  String get tipp_gast_wahl_titel;
+
+  /// Online-Gast mit Rolle, Gruppenwahl
+  ///
+  /// In de, this message translates to:
+  /// **'Nur du siehst, was du wählst. Helfen genug, stimmt der nächste Hinweis. Sonst führt er die anderen vielleicht in die Irre. Entscheide so, wie es zu deiner Figur passt.'**
+  String get tipp_gast_wahl;
+
+  /// Online-Gast mit Rolle, Anklage: Titel des Hinweiszettels
+  ///
+  /// In de, this message translates to:
+  /// **'Sag, wen du verdächtigst'**
+  String get tipp_gast_anklage_titel;
+
+  /// Online-Gast mit Rolle, Anklage. Für alle Rollen gleich
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich fällt die Anklage. Sag laut, wer es deiner Meinung nach war. Hast du etwas zu verbergen, lenk ruhig von dir ab. Danach erfahrt ihr die ganze Wahrheit.'**
+  String get tipp_gast_anklage;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

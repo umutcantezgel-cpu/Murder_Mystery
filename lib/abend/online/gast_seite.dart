@@ -14,6 +14,7 @@ import '../../meta/meta_store.dart';
 import '../../meta/progression.dart' show AbendUmstand;
 import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
 import '../../party/einfluss_sicht.dart' show AufloesungSicht;
+import '../../party/ersthinweis.dart' show ErsthinweisBereich;
 import '../../stil/mappe/online_bausteine.dart' show mOnlineStempelGruen;
 import '../../stil/stil.dart';
 import '../../geraet/wach_bleiben.dart';
@@ -192,7 +193,8 @@ class _GastSeiteState extends State<GastSeite> with WachBleiben {
   Widget build(BuildContext context) {
     final d = _dienst;
     if (d == null) return Scaffold(backgroundColor: MFarben.von(context).grund);
-    return ListenableBuilder(
+    final stand = context.read<MetaStore?>();
+    final seite = ListenableBuilder(
       listenable: d,
       builder: (context, _) => AkteThema(
         akte: jText(d.ansicht['akte']),
@@ -228,6 +230,8 @@ class _GastSeiteState extends State<GastSeite> with WachBleiben {
         ),
       ),
     );
+    // Wer zum ersten Mal mitspielt, findet an seinem Handy kurze Hinweiszettel.
+    return stand == null ? seite : ErsthinweisBereich(stand: stand, child: seite);
   }
 }
 

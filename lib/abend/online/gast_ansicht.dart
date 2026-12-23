@@ -9,6 +9,7 @@ import '../../l10n/sprache.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
 import '../../party/daten.dart';
+import '../../party/ersthinweis.dart';
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
@@ -263,7 +264,7 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
     case 'anklage' when c.ermittelt:
       return _abschnitt(c, marke, l.online_phase_anklage, [GastAnklage(kontext: c)]);
     case 'anklage':
-      return _abschnitt(c, marke, l.online_phase_anklage, [_anklage(c)]);
+      return _abschnitt(c, marke, l.online_phase_anklage, [if (c.dossier != null) gastHinweis(Ersthinweis.gastAnklage), _anklage(c), ?_funde(c)]);
     case 'finale':
       return _abschnitt(c, marke, l.online_phase_finale, [], aktionen: _belohnungOhneGastgeber(c));
     case 'aufloesung':
@@ -280,6 +281,11 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
 }
 
 // ---------------------------------------------------------------- Bausteine
+
+/// Hinweiszettel für Neulinge auf der Gastseite. Der Schlüssel hält ihn fest, wenn darüber etwas
+/// dazukommt: Sonst gälte er als gelesen, sobald die Ansicht sich ändert.
+Widget gastHinweis(Ersthinweis hinweis) =>
+    ErstHinweis(hinweis, key: ValueKey('gast-hinweis-${hinweis.name}'), solo: true, rand: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s20));
 
 /// Formularkopf eines Blatts: Schreibmaschinenzeile in Stempelrot über einer
 /// Tintenlinie.
@@ -551,6 +557,7 @@ GastSeiteninhalt _abschnitt(GastKontext c, String marke, String titel, List<Widg
     kinder: [
       // Die gemeinsame Rundenuhr steht oben, solange sie läuft (M4, gast_uhr.dart).
       ?gastRundenUhr(c),
+      if (c.leitet && c.phase == 'intro') gastHinweis(Ersthinweis.gastVorlesen),
       if (mitErzaehlertext) _erzaehler(c),
       if (liestAnderswo)
         Padding(
@@ -617,6 +624,7 @@ GastSeiteninhalt _rollen(GastKontext c) {
     titel: c.figurName(c.rolle),
     untertitel: titel.isEmpty ? null : titel,
     kinder: [
+      gastHinweis(Ersthinweis.gastRolle),
       Padding(padding: const EdgeInsets.only(bottom: MMass.s24), child: DossierAnsicht(kontext: c)),
       if (gelesen) _notiz(l.online_gelesen_warten, textKey: const ValueKey('rolle-gelesen')),
     ],
@@ -741,6 +749,7 @@ Widget _gespraeche(GastKontext c) {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (c.dossier != null) ...[
+        gastHinweis(Ersthinweis.gastGespraech),
         const SizedBox(height: MMass.s8),
         OnlineRegisterKopf(l.online_gespraeche_titel.toUpperCase()),
         if (eigene.isEmpty) _notiz(l.online_gespraeche_keine, uhr: false),
@@ -847,6 +856,42 @@ class _BotBlase extends StatelessWidget {
 
 // ---------------------------------------------------------------- Ermittlung
 
+/// Wortlaut einer Entscheidung der Akte, sonst leer.
+String _frageZu(GastKontext c, String id) {
+  try {
+    return c.daten?.karte.ermittlung.entscheidung(id).frage ?? '';
+  } catch (_) {
+    return '';
+  }
+}
+
+/// Was bisher gefunden wurde, für alle am Tisch (`null`: noch nichts). In der Ermittlung und vor
+/// der Anklage, damit alle mitreden können.
+Widget? _funde(GastKontext c) {
+  final notizbuch = jMap(c.v['notizbuch']);
+  // „Dein Moment“: ausgepackte Fakten zählen wie ein Fund (§3.6).
+  final ausgepackt = gastAusgepackt(c);
+  if (notizbuch.isEmpty && ausgepackt == null) return null;
+  return _Block(
+    titel: c.l.online_notizbuch_titel,
+    art: PapierArt.notiz,
+    kinder: [
+      for (final eintrag in notizbuch.entries)
+        Padding(
+          padding: const EdgeInsets.only(bottom: MMass.s12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (_frageZu(c, eintrag.key).isNotEmpty) Text(_frageZu(c, eintrag.key), style: MPapierSchrift.leise),
+              for (final f in jTexte(eintrag.value)) _punkt(f),
+            ],
+          ),
+        ),
+      ?ausgepackt,
+    ],
+  );
+}
+
 Widget _ermittlung(GastKontext c) {
   final l = c.l;
   final z = c.v['zug'] is Map ? jMap(c.v['zug']) : null;
@@ -854,16 +899,7 @@ Widget _ermittlung(GastKontext c) {
   final daten = c.daten;
   final restMin = jZahl(c.v['restMinuten']);
   final marken = jZahl(c.v['marken']);
-  final notizbuch = jMap(c.v['notizbuch']);
   final wuerfe = jMaps(c.v['wuerfe']);
-
-  String frageZu(String id) {
-    try {
-      return daten?.karte.ermittlung.entscheidung(id).frage ?? '';
-    } catch (_) {
-      return '';
-    }
-  }
 
   String optionText(String id, String option) {
     try {
@@ -874,6 +910,8 @@ Widget _ermittlung(GastKontext c) {
   }
 
   final kinder = <Widget>[
+    // Der Erzähler-Sitz ermittelt nicht mit; er liest vor.
+    if (c.sitz != Sitz.erzaehler) gastHinweis(Ersthinweis.gastErmittlung),
     Padding(
       padding: const EdgeInsets.only(bottom: MMass.s16),
       child: Wrap(
@@ -894,7 +932,7 @@ Widget _ermittlung(GastKontext c) {
     final zugPhase = jText(z['phase']);
     // Altakten (ohne Erzähler-Sitz) sagen wie vor M3 „Spielleitung“, nie das Wort des Schlosskellers.
     final neu = c.mitErzaehlerSitz;
-    final frage = id == 'auftakt' ? l.online_auftakt : (id.startsWith('abstecher:') ? (neu ? l.online_abstecher : l.online_abstecher_leitung) : frageZu(id));
+    final frage = id == 'auftakt' ? l.online_auftakt : (id.startsWith('abstecher:') ? (neu ? l.online_abstecher : l.online_abstecher_leitung) : _frageZu(c, id));
     final gewaehlt = option == null ? '' : optionText(id, option);
     final wurf = z['wurf'] is Map ? jMap(z['wurf']) : null;
     kinder.add(_Block(
@@ -970,28 +1008,7 @@ Widget _ermittlung(GastKontext c) {
     kinder.add(_notiz(c.v['einfluss'] is Map ? l.online_ermittlung_fertig_moment : l.online_ermittlung_fertig));
   }
 
-  // „Dein Moment“: ausgepackte Fakten zählen wie ein Fund (§3.6).
-  final ausgepackt = gastAusgepackt(c);
-  if (notizbuch.isNotEmpty || ausgepackt != null) {
-    kinder.add(_Block(
-      titel: l.online_notizbuch_titel,
-      art: PapierArt.notiz,
-      kinder: [
-        for (final eintrag in notizbuch.entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: MMass.s12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (frageZu(eintrag.key).isNotEmpty) Text(frageZu(eintrag.key), style: MPapierSchrift.leise),
-                for (final f in jTexte(eintrag.value)) _punkt(f),
-              ],
-            ),
-          ),
-        ?ausgepackt,
-      ],
-    ));
-  }
+  if (_funde(c) case final f?) kinder.add(f);
   if (wuerfe.isNotEmpty) {
     kinder.add(_Block(
       titel: l.online_wuerfe_titel,
@@ -1203,7 +1220,7 @@ class _GastGruppenwahlState extends State<GastGruppenwahl> {
     if (wahl == null) {
       return _notiz(l.online_warten_spielleitung);
     }
-    return _Block(
+    final zettel = _Block(
       titel: l.online_wahl_titel,
       hervorgehoben: true,
       klebestreifen: true,
@@ -1221,6 +1238,7 @@ class _GastGruppenwahlState extends State<GastGruppenwahl> {
         ),
       ],
     );
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [gastHinweis(Ersthinweis.gastWahl), zettel]);
   }
 }
 

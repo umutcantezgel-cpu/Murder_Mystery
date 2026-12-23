@@ -5347,4 +5347,60 @@ class LDe extends L {
 
   @override
   String get kostprobe_hoeren => 'Kostprobe anhören';
+
+  @override
+  String get tipp_gast_rolle_titel => 'Das liest nur du';
+
+  @override
+  String get tipp_gast_rolle =>
+      'Das ist deine Figur für heute Abend. Auswendig lernen musst du nichts. Was du verbirgst, behältst du für dich. Unter „Meine Rolle“ schlägst du später alles wieder nach.';
+
+  @override
+  String get tipp_gast_vorlesen_titel => 'Du liest vor';
+
+  @override
+  String get tipp_gast_vorlesen =>
+      'Lies den Text laut und in Ruhe vor. Geht es weiter, tippst du unten auf den Knopf. Alle anderen Geräte blättern dann mit.';
+
+  @override
+  String get tipp_gast_gespraech_titel => 'Jetzt redet ihr';
+
+  @override
+  String get tipp_gast_gespraech =>
+      'Sprich die Leute auf deinen Karten an, am Tisch oder im Videochat. Sag in eigenen Worten, was auf der Karte steht. Niemand erwartet ein Theaterstück.';
+
+  @override
+  String get tipp_gast_fragen_titel => 'Du stellst die Fragen';
+
+  @override
+  String get tipp_gast_fragen =>
+      'Tippe eine Frage an und stell sie laut, am Tisch oder im Videochat. Spielt die App eine Person, steht ihre Antwort gleich darunter. Nicht alles davon stimmt.';
+
+  @override
+  String get tipp_gast_ermittlung_titel => 'Rede ruhig mit';
+
+  @override
+  String get tipp_gast_ermittlung =>
+      'Eine Person sucht die Spuren, und du siehst hier jeden Schritt. Sag laut, was du davon hältst. Manchmal würfelst du. Dann erscheint hier ein Knopf.';
+
+  @override
+  String get tipp_gast_karte_titel => 'Mehrere Spuren, eine Wahl';
+
+  @override
+  String get tipp_gast_karte =>
+      'Zu jeder Frage gibt es mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Frag ruhig die anderen, was sie meinen. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.';
+
+  @override
+  String get tipp_gast_wahl_titel => 'Helfen oder nicht?';
+
+  @override
+  String get tipp_gast_wahl =>
+      'Nur du siehst, was du wählst. Helfen genug, stimmt der nächste Hinweis. Sonst führt er die anderen vielleicht in die Irre. Entscheide so, wie es zu deiner Figur passt.';
+
+  @override
+  String get tipp_gast_anklage_titel => 'Sag, wen du verdächtigst';
+
+  @override
+  String get tipp_gast_anklage =>
+      'Gleich fällt die Anklage. Sag laut, wer es deiner Meinung nach war. Hast du etwas zu verbergen, lenk ruhig von dir ab. Danach erfahrt ihr die ganze Wahrheit.';
 }

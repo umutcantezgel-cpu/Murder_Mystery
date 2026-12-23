@@ -5333,4 +5333,60 @@ class LEn extends L {
 
   @override
   String get kostprobe_hoeren => 'Listen to a taster';
+
+  @override
+  String get tipp_gast_rolle_titel => 'For your eyes only';
+
+  @override
+  String get tipp_gast_rolle =>
+      'This is your character for tonight. You don’t have to learn anything by heart. Keep what you are hiding to yourself. You can look everything up again later under “My role”.';
+
+  @override
+  String get tipp_gast_vorlesen_titel => 'You read aloud';
+
+  @override
+  String get tipp_gast_vorlesen =>
+      'Read the text aloud and take your time. When it is time to move on, tap the button at the bottom. All the other devices turn the page with you.';
+
+  @override
+  String get tipp_gast_gespraech_titel => 'Now it’s your turn to talk';
+
+  @override
+  String get tipp_gast_gespraech =>
+      'Talk to the people on your cards, at the table or on a video call. Say what is on the card in your own words. Nobody expects a stage play.';
+
+  @override
+  String get tipp_gast_fragen_titel => 'You ask the questions';
+
+  @override
+  String get tipp_gast_fragen =>
+      'Tap a question and ask it aloud, at the table or on a video call. If the app plays a person, their answer appears right below. Not all of it is true.';
+
+  @override
+  String get tipp_gast_ermittlung_titel => 'Do join in';
+
+  @override
+  String get tipp_gast_ermittlung =>
+      'One person looks for the clues, and you see every step here. Say aloud what you make of it. Sometimes it is your turn to roll the dice. Then a button appears here.';
+
+  @override
+  String get tipp_gast_karte_titel => 'Several leads, one choice';
+
+  @override
+  String get tipp_gast_karte =>
+      'Every question comes with several leads. You can only follow one of them, and the case can still be solved. Do ask the others what they think. Night minutes are game time. They only pass when you do something.';
+
+  @override
+  String get tipp_gast_wahl_titel => 'To help or not to help?';
+
+  @override
+  String get tipp_gast_wahl =>
+      'Only you can see what you choose. If enough people help, the next clue is true. If not, it may lead the others astray. Choose whatever suits your character.';
+
+  @override
+  String get tipp_gast_anklage_titel => 'Say who you suspect';
+
+  @override
+  String get tipp_gast_anklage =>
+      'The accusation is about to be made. Say aloud who you think it was. If you have something to hide, feel free to point elsewhere. After that you will all learn the whole truth.';
 }
