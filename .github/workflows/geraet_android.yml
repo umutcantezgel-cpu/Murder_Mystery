@@ -84,10 +84,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: android-14, api: 34, grafik: swiftshader_indirect, ton: -no-audio}
-          - {name: angle, api: 35, grafik: swangle_indirect, ton: -no-audio}
-          - {name: mit-ton, api: 35, grafik: swiftshader_indirect, ton: ''}
-          - {name: lavapipe, api: 35, grafik: lavapipe, ton: -no-audio}
+          - {name: fassung-33, api: 34, fassung: '10696886'}
+          - {name: fassung-34, api: 34, fassung: '12038310'}
+          - {name: fassung-36, api: 34, fassung: '14214601'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -99,20 +98,23 @@ jobs:
       - name: Emulator starten
         env:
           API: ${{ matrix.api }}
-          GRAFIK: ${{ matrix.grafik }}
-          TON: ${{ matrix.ton }}
+          FASSUNG: ${{ matrix.fassung }}
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
           # Sonst legt avdmanager das Gerät woanders ab, als der Emulator es sucht.
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           mkdir -p "$ANDROID_AVD_HOME" build/geraetestart
           abbild="system-images;android-$API;google_apis;x86_64"
           sdkmanager --install emulator platform-tools "$abbild" </dev/null >/dev/null
           avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
-          nohup bash -c 'emulator -avd handy -no-window '"$TON"' -no-boot-anim -no-snapshot -gpu '"$GRAFIK"' -memory 4096; echo "Emulator beendet mit $?"' \
+          # Die Software-Grafik von Emulator 37 stürzt mitten im Spiel ab (SIGSEGV oder SIGILL im Emulator, nicht in der App).
+          curl -fsSL -o emulator.zip "https://dl.google.com/android/repository/emulator-linux_x64-$FASSUNG.zip"
+          sudo rm -rf "$ANDROID_HOME/emulator"
+          unzip -q emulator.zip -d "$ANDROID_HOME"
+          nohup bash -c '"$ANDROID_HOME/emulator/emulator" -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096; echo "Emulator beendet mit $?"' \
             >build/geraetestart/emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
       - name: Abend spielen und Bilder machen
