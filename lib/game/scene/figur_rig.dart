@@ -49,7 +49,6 @@ class FigurRig {
         taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit);
 
     c.save();
-    c.translate(p.gewicht, -p.wippen);
     if (suchen) {
       // Vorgebeugt zur Spur, aufrecht im Stand.
       c.translate(p.vorX * 2.2, 0);
@@ -60,6 +59,14 @@ class FigurRig {
     if (!ghost) {
       _bein(c, p, p.fernSeite);
       _bein(c, p, p.nahSeite);
+    }
+    // Der Oberkörper wiegt über dem Standbein und lehnt sich in den Schritt;
+    // die Füße bleiben, wo sie stehen.
+    c.translate(p.gewicht + p.wiegen, -p.wippen);
+    if (p.move > 0) {
+      c.translate(0, p.hueftY);
+      c.skew(-0.07 * p.vorX * p.move, 0);
+      c.translate(0, -p.hueftY);
     }
     if (p.profil) _arm(c, p, p.fernSeite, hinten: true);
     // Langes Haar und Zopf liegen hinter Hals und Schultern.
@@ -224,7 +231,9 @@ class _Pose {
         } *
         this.grad;
     nicken = befragen ? math.sin(handlungsZeit * 2.6) * 0.5 : 0.0;
-    wippen = math.sin(walk).abs() * 1.8 * move;
+    // Am höchsten, wenn die Beine aneinander vorbeigehen, am tiefsten im weiten Schritt.
+    wippen = math.cos(walk).abs() * 1.5 * move;
+    wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
     blinzeln = takt < 0.11;
@@ -251,7 +260,7 @@ class _Pose {
   late final bool profil;
   late final double nahSeite, fernSeite, vorX, vorY;
   late final double wm, hm;
-  late final double atmen, gewicht, kopfDrehung, nicken, wippen;
+  late final double atmen, gewicht, kopfDrehung, nicken, wippen, wiegen;
   late final bool blinzeln;
 
   double get _drehbreite => 0.62 + 0.38 * frontAbs;
