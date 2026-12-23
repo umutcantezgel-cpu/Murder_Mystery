@@ -32,11 +32,12 @@ export const texte = {
     haelfteText: 'Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Über 40 Stunden, und es kommen laufend neue Kapitel dazu.',
     haelfte: [
       ['Verhören', 'Hör dir jeden Satz an und sieh der Person ins Gesicht. Einer ist gelogen. Leg das Beweisstück auf den Tisch, das ihn widerlegt.'],
-      ['Selbst Hand anlegen', 'Dreh Zahlenschlösser, entziffere Geheimschriften, spann Fäden zwischen den Funden.'],
+      ['Alles an die Wand hängen', 'Fotos, Funde und Briefe hängen an deiner Fallwand. Zieh einen Faden zwischen zwei Dingen, die zusammengehören, und du weißt mehr als vorher.'],
+      ['Selbst Hand anlegen', 'Dreh Zahlenschlösser, entziffere Geheimschriften, setz zerrissene Briefe zusammen.'],
       ['Gemeinsam ermitteln', 'Zu zweit bis zu viert im selben Kapitel, jeder am eigenen Gerät. Was eine Person findet, steht bei allen im Notizbuch.'],
     ],
     haelfteKnopf: 'Geschichte beginnen',
-    haelfteBilder: ['Übersicht der Geschichte mit den Schattenrissen der gelösten Akten', 'Verhör: drei Sätze, einer davon ist gelogen'],
+    haelfteBilder: ['Die Fallwand: Fotos, Funde und Notizen, mit roten Fäden verbunden', 'Verhör: drei Sätze, einer davon ist gelogen'],
     ablaufTitel: 'Von der Dämmerung bis zum Morgen',
     ablauf: [
       { zeit: 'Am Abend', bild: 'rollen', titel: 'Rollen verteilen', text: 'Jede Person liest ihre Rolle verdeckt: wer sie ist, was sie weiß und was sie lieber für sich behält.', alt: 'Verdeckte Rollenvergabe: Das Handy geht reihum' },
@@ -83,11 +84,12 @@ export const texte = {
     haelfteText: 'Behind the eight cases lies one long story that you uncover chapter by chapter. Over 40 hours, with new chapters still arriving.',
     haelfte: [
       ['Question suspects', 'Listen to every line and watch the face. One of them is a lie. Put down the piece of evidence that breaks it.'],
-      ['Get your hands on it', 'Turn combination locks, read secret writing, run threads between the finds.'],
+      ['Pin it all to the wall', 'Photos, finds and letters hang on your case wall. Pull a thread between two things that belong together and you know more than before.'],
+      ['Get your hands on it', 'Turn combination locks, read secret writing, piece torn letters back together.'],
       ['Investigate together', 'Two to four players in the same chapter, each on their own device. What one of you finds goes into everyone’s notebook.'],
     ],
     haelfteKnopf: 'Start the story',
-    haelfteBilder: ['Story overview with the silhouettes of the solved cases', 'Questioning: three lines, one of them is a lie'],
+    haelfteBilder: ['The case wall: photos, finds and notes joined by red threads', 'Questioning: three lines, one of them is a lie'],
     ablaufTitel: 'From dusk until morning',
     ablauf: [
       { zeit: 'In the evening', bild: 'rollen', titel: 'Hand out the roles', text: 'Everyone reads their role in secret: who they are, what they know and what they would rather keep quiet.', alt: 'Secret roles: the phone goes around the table' },

@@ -30,10 +30,10 @@ const roh = path.join(repo, 'build/store-bilder/roh');
 // Google Play nimmt je Gerät nur acht Bilder, der App Store zehn: Die letzten beiden gibt es nur dort.
 const motive = [
   { id: 'verhoer', akte: 'ravensmoor', de: ['Ein Satz ist|gelogen', 'Hör zu, sieh ins Gesicht, widersprich'], en: ['One line|is a lie', 'Listen, watch the face, object'] },
+  { id: 'wand', akte: 'nachtexpress', de: ['Häng alles|an die Wand', 'Zieh Fäden zwischen allem, was zusammengehört'], en: ['Build your|case wall', 'Pull threads between clues that belong together'] },
   { id: 'karte', akte: 'siegel', de: ['Geh durch|den Tatort', '{akten} Schauplätze, jeder Raum zum Durchsuchen'], en: ['Walk the|crime scene', '{akten} locations, every room yours to search'] },
   { id: 'geschichte', akte: 'gewoelbe', de: ['Eine große|Geschichte', '{kapitel} Kapitel, über {stunden} Stunden Ermittlung'], en: ['One long|story', '{kapitel} chapters, over {stunden} hours of detective work'] },
   { id: 'rollen', akte: 'schlosskeller', de: ['Einer von|euch war es', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it', 'A murder mystery night for 4 to 20'] },
-  { id: 'wand', akte: 'nachtexpress', de: ['Häng alles|an die Wand', 'Zieh Fäden zwischen allem, was zusammengehört'], en: ['Build your|case wall', 'Pull threads between clues that belong together'] },
   { id: 'gemeinsam', akte: 'nachtexpress', de: ['Ermittelt|zusammen', 'Zu zweit bis zu viert, jeder am eigenen Gerät'], en: ['Solve it|together', 'Two to four players, each on their own device'] },
   { id: 'scheibe', akte: 'abendfrieden', de: ['Knack|den Code', 'Schlösser, Geheimschriften, Rätsel zum Anfassen'], en: ['Crack|the code', 'Locks, ciphers and puzzles you can touch'] },
   { id: 'start', akte: 'blue_palm', de: ['{Akten} Akten.|Jede lösbar', 'Such dir einen Fall aus'], en: ['{Akten} cases.|All solvable', 'Pick your next case'] },
@@ -79,6 +79,8 @@ async function setzen(browser) {
     .replace('{akten}', satz.zahlwort(zahlen.akten, sprache))
     .replace('{kapitel}', zahlen.kapitel)
     .replace('{stunden}', Math.floor(zahlen.stunden / 5) * 5);
+  // Sonst bleiben Bilder liegen, deren Motiv es nicht mehr gibt.
+  for (const laden of ['appstore', 'play']) await fs.rm(path.join(ausgabe, laden), { recursive: true, force: true });
   const seite = await browser.newPage();
   await seite.setContent(`<style>${await satz.schriften()}${satz.plakat}</style>
     <div id="blatt"><img id="raum"><div id="licht"></div><div id="text"><h1><span></span><b></b></h1><p></p></div><div id="geraet"><img></div></div>`);

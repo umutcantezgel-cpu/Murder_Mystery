@@ -186,8 +186,8 @@ class Werkbank {
     return los;
   }
 
-  /// Die Fallwand eines Kapitels, kurz bevor der Faden von [von] nach [bis] einrastet. [ohne] lässt weg, was zu viel verrät.
-  Future<void> wand(String id, String von, String bis, {double blick = 0.8, Set<String> ohne = const {}}) async {
+  /// Die Fallwand eines Kapitels, kurz bevor der Faden von [von] nach [bis] einrastet. Im Bild steht [mitte], [ohne] lässt weg, was zu viel verrät.
+  Future<void> wand(String id, String von, String bis, {required String mitte, double blick = 0.8, Set<String> ohne = const {}}) async {
     final k = await kapitel(id);
     final ganz = k.stand();
     spiele(ganz);
@@ -202,7 +202,7 @@ class Werkbank {
     await fenster(k, (_) => NotizbuchFenster(stand: s, sprecher: k.sprecher, merk: WandMerk()..blick = (Matrix4.identity()..scaleByDouble(blick, blick, blick, 1)), onZu: () {}, onErtrag: (_) {}));
     await warte(4);
     final wand = t.state<FallwandState>(find.byType(Fallwand));
-    wand.zeige(von);
+    wand.zeige(mitte);
     await laufe(const Duration(milliseconds: 700));
     final finger = await t.startGesture(wand.nadel(von));
     await finger.moveTo(wand.nadel(bis) + const Offset(30, 40));

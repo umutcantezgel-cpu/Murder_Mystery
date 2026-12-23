@@ -17,7 +17,7 @@ const adresse = (betreiber.webadresse ?? '').trim().replace(/\/+$/, '');
 const seiten = { de: 'spiel.html', en: 'game.html' };
 
 // Handybilder der Seite: Szenen aus tool/bild/store_bild_test.dart. Kein Ende und keine Auflösung: Sie zeigen den Täter.
-const handys = ['verhoer', 'geschichte', 'rollen', 'burg', 'anklage'];
+const handys = ['verhoer', 'wand', 'rollen', 'burg', 'anklage'];
 
 async function bilder() {
   const { starteBrowser } = await import('../e2e/browser.mjs');
@@ -131,7 +131,7 @@ function seite(sprache) {
       <a class="knopf" href="./#/geschichte">${t.haelfteKnopf}</a>
     </div>
     <div class="paar">
-      ${handy('geschichte', sprache, t.haelfteBilder[0])}
+      ${handy('wand', sprache, t.haelfteBilder[0])}
       ${handy('verhoer', sprache, t.haelfteBilder[1])}
     </div>
   </section>
