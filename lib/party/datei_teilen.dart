@@ -21,6 +21,8 @@ Future<bool> dateiTeilen(String name, Uint8List bytes, {String typ = 'applicatio
     await dateiTeilenUeber(ShareParams(
       files: [XFile.fromData(bytes, mimeType: typ, name: name)],
       fileNameOverrides: [name],
+      // Ohne Titel zeigt das Teilen-Fenster auf dem iPhone nur „PDF“ und die Größe.
+      title: name,
       sharePositionOrigin: ursprung,
     ));
     return true;

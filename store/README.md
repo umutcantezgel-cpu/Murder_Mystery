@@ -63,6 +63,15 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
 7. **Server für Online-Abende.** Das Supabase-Projekt muss laufen. Im Gratis-Tarif pausiert es nach etwa sieben Tagen
    mit wenig Betrieb, dann findet kein Gerät mehr in einen Raum. Für den Launch braucht es einen bezahlten Tarif.
 
+## Auf dem ersten echten Handy ausprobieren
+Das sieht oder hört man im Emulator und im Simulator nicht:
+- **iPhone auf stumm:** Lesen Erzähler und Figuren am Tisch vor, hört man sie trotzdem. Allein bleibt das Spiel stumm.
+- **Eigene Musik läuft:** Ist der Ton im Profil aus, spielt sie beim Öffnen der App weiter.
+- **Bildschirm bleibt an,** solange ein Abend offen ist, und geht in der Detektei wieder normal aus.
+- **Anruf oder andere App mitten im Vorlesen:** Danach geht der Abend an derselben Stelle weiter, der Ton auch.
+- **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum.
+- **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
+
 ## Selbst bauen
 - Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)
 - Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`

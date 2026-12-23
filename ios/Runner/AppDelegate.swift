@@ -1,3 +1,4 @@
+import AVFoundation
 import Flutter
 import UIKit
 
@@ -12,14 +13,22 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
-    // Solange ein Abend offen ist, bleibt der Bildschirm an (lib/geraet/wach_bleiben.dart).
+    // wach: Solange ein Abend offen ist, bleibt der Bildschirm an (lib/geraet/wach_bleiben.dart).
+    // laut: Beim Vorlesen am Tisch klingt es auch, wenn das iPhone auf stumm steht; sonst gilt der Stummschalter.
     let geraet = FlutterMethodChannel(
       name: "mordakte/geraet",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()
     )
     geraet.setMethodCallHandler { call, result in
-      guard call.method == "wach" else { return result(FlutterMethodNotImplemented) }
-      UIApplication.shared.isIdleTimerDisabled = call.arguments as? Bool ?? false
+      let an = call.arguments as? Bool ?? false
+      switch call.method {
+      case "wach":
+        UIApplication.shared.isIdleTimerDisabled = an
+      case "laut":
+        try? AVAudioSession.sharedInstance().setCategory(an ? .playback : .soloAmbient)
+      default:
+        return result(FlutterMethodNotImplemented)
+      }
       result(nil)
     }
   }

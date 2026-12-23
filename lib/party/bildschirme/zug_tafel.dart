@@ -242,9 +242,12 @@ class _PunkteMaler extends CustomPainter {
 final _geklungen = Expando<bool>('geklungen');
 
 class WurfErgebnis extends StatelessWidget {
-  const WurfErgebnis({super.key, required this.sitzung, required this.wurf});
+  const WurfErgebnis({super.key, required this.sitzung, required this.wurf, this.folge = true});
   final PartySitzung sitzung;
   final Wurf wurf;
+
+  /// Satz unter der Rechnung, was der Wurf bringt.
+  final bool folge;
 
   @override
   Widget build(BuildContext context) {
@@ -315,14 +318,16 @@ class WurfErgebnis extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            s.zug?.istAbstecher == true
-                ? KartenTexte.erkundenFolge(wurf.stufe, const ZugParameter())
-                : s.ui(s.zug?.istAuftakt == true ? 'ui.zug.auftakt_folge' : 'ui.zug.${wurf.stufe.name}_folge'),
-            style: t.leise,
-            textAlign: TextAlign.center,
-          ),
+          if (folge) ...[
+            const SizedBox(height: 12),
+            Text(
+              s.zug?.istAbstecher == true
+                  ? KartenTexte.erkundenFolge(wurf.stufe, const ZugParameter())
+                  : s.ui(s.zug?.istAuftakt == true ? 'ui.zug.auftakt_folge' : 'ui.zug.${wurf.stufe.name}_folge'),
+              style: t.leise,
+              textAlign: TextAlign.center,
+            ),
+          ],
         ],
       ),
     );
@@ -382,8 +387,10 @@ class TischrufTafel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = sitzung;
+    final verwischt = s.einfluss && s.zug!.verwischt;
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      WurfErgebnis(sitzung: s, wurf: s.zug!.wurf!),
+      // „Eine Marke dazu; danach Nochmal oder Umweg“ sagt sonst das Telegramm darunter noch einmal.
+      WurfErgebnis(sitzung: s, wurf: s.zug!.wurf!, folge: verwischt || s.zug!.istAbstecher),
       const SizedBox(height: 14),
       MBlatt(
         art: PapierArt.telegramm,
@@ -394,9 +401,17 @@ class TischrufTafel extends StatelessWidget {
           MGanzwortText(s.ui('ui.zug.tischruf'), style: MPapierSchrift.ueberschrift),
           const SizedBox(height: 8),
           // „Dein Moment“ (Finale §3.4): Die Spur verwischt; der Tisch ruft nochmal oder einen Umweg.
-          Text(s.ui(s.einfluss && s.zug!.verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: MPapierSchrift.text),
+          Text(s.ui(verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: MPapierSchrift.text),
+          const SizedBox(height: 14),
+          MKnopf(text: s.ui('ui.zug.nochmal'), onPressed: () => s.tischruf(Tischruf.nochmal)),
+          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.nochmal'), style: MPapierSchrift.leise)),
+          const SizedBox(height: 8),
+          MKnopf(text: s.ui('ui.zug.umweg_knopf'), art: MKnopfArt.zweit, onPressed: () => s.tischruf(Tischruf.umweg)),
+          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.umweg'), style: MPapierSchrift.leise)),
+          // Die Karten stehen unter den Knöpfen: Auf dem Handy sind so beide Wege
+          // ohne Rollen zu sehen, die angeschnittenen Karten laden zum Rollen ein.
           if (s.hatKarten) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             MKartenablage(
               child: KartenHand(
                 vorrat: s.vorrat,
@@ -411,12 +426,6 @@ class TischrufTafel extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 16),
-          MKnopf(text: s.ui('ui.zug.nochmal'), onPressed: () => s.tischruf(Tischruf.nochmal)),
-          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.nochmal'), style: MPapierSchrift.leise)),
-          const SizedBox(height: 8),
-          MKnopf(text: s.ui('ui.zug.umweg_knopf'), art: MKnopfArt.zweit, onPressed: () => s.tischruf(Tischruf.umweg)),
-          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.umweg'), style: MPapierSchrift.leise)),
         ]),
       ),
     ]);
