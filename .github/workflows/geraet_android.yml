@@ -84,7 +84,7 @@ jobs:
           done < <(bash tool/ci/dart_defines.sh)
           zeichnen EnableImpeller=false
           flutter build apk --release "${args[@]}"
-          cp build/app/outputs/flutter-"apk/${{ matrix.name }}.apk" apk/skia.apk
+          cp build/app/outputs/flutter-apk/app-release.apk apk/skia.apk
           zeichnen EnableImpeller=false EnableSoftwareRendering=true
           flutter build apk --profile "${args[@]}"
           cp build/app/outputs/flutter-apk/app-profile.apk apk/prozessor.apk
