@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
+import 'kulisse_alpen.dart';
 import 'kulisse_burg.dart';
 import 'kulisse_hoehe.dart';
 import 'kulisse_meer.dart';
@@ -105,7 +106,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -119,16 +120,19 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'keller' => 7, 'hoehe' => 13, 'motel' || 'moor' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'keller' => 7, 'hoehe' => 13, 'motel' || 'moor' || 'gleis' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 1.6, 'hoehe' => 5, 'motel' || 'moor' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 1.6, 'hoehe' => 5, 'motel' || 'moor' || 'gleis' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
 
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
+
+  /// Berg und Tunnel hinter dem Nachtexpress.
+  late final Alpen? alpen = art == 'gleis' ? Alpen(w, h, reichweite, pal, deckkraft, tunnel: [-6.0, 3.0, 11.0, h + 4.0]) : null;
 
   /// Hochwasser im Moor vor dem Herrenhaus.
   late final Moor? moor = art == 'moor' ? Moor(w, h, reichweite, pal, deckkraft, regen: wetter == 'rain') : null;
@@ -270,7 +274,7 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
@@ -284,6 +288,7 @@ class _Plan {
     final d = abstand[t];
     if (d == null || deckkraft(d) < (a == 'laterne' ? 0.7 : 0.2)) return false;
     final hoehe = (_hoehen[a] ?? 1) * groesse;
+    if (alpen?.belegt(x + 0.5, y + 0.5) ?? false) return false;
     if (moor case final m? when !_imMoor.contains(a) && m.tiefe(x + 0.5, y + 0.5) > -0.5) return false;
     if (meer case final m? when a != 'sperre' && a != 'auto' && m.tiefe(x + 0.5, y + 0.5) > -0.7) return false;
     final erlaubt = hoehe > 1.0 && !_schlank.contains(a) ? _hinten(x, y) : _niedrig(x, y, hoehe);
@@ -428,6 +433,8 @@ class _Plan {
     }
   }
 
+  static const _mastAbstand = 7;
+
   void _gleis(Rng rng) {
     final r = reichweite;
     // Gleisbetten: unter beiden Wagenreihen, ein Nachbargleis im Norden und
@@ -455,13 +462,18 @@ class _Plan {
     for (final l in schlusslaternen) {
       lichter.add(GlowLight(l.dx, l.dy, 0.4, 1.7, const Color(0xFFFF5A3C), 0.8));
     }
-    _flaeche('beton', -r, -2, w + r, -1);
     zeichen.add((c) {
       for (final yc in gleise) {
         _schienen(c, yc, -r.toDouble(), (w + r).toDouble());
       }
-      _bahnsteigKante(c, -0.32, -r.toDouble(), (w + r).toDouble());
     });
+    for (final (x, y, z) in alpen!.laternen) {
+      lichter.add(GlowLight(x + versatz, y + versatz, z, 3.6, const Color(0xFFFFCF8A), 0.9));
+    }
+    if (setze('signal', w + 1, -2, rng)) lichter.add(GlowLight(w + 1.5 + versatz, -1.5 + versatz, 2.2, 2.2, const Color(0xFFFF5A46), 0.8));
+    for (var x = -4; x < w + r; x += _mastAbstand) {
+      setze('telegrafenmast', x, -3, rng);
+    }
     for (var x = 2; x < w; x += 7) {
       setze('laterne', x, -2, rng);
     }
@@ -595,10 +607,11 @@ class _Plan {
     const zelle = 512.0, rand = 4.0;
     final kacheln = <(int, int), List<Pt>>{};
     final dingeJe = <(int, int), List<_Ding>>{};
-    void eintragen<T>(Map<(int, int), List<T>> ziel, Rect r, T wert) {
+    void eintragen<T extends Object>(Map<(int, int), List<T>> ziel, Rect r, T? wert) {
       for (var j = ((r.top - rand) / zelle).floor(); j <= ((r.bottom + rand) / zelle).floor(); j++) {
         for (var i = ((r.left - rand) / zelle).floor(); i <= ((r.right + rand) / zelle).floor(); i++) {
-          (ziel[(i, j)] ??= []).add(wert);
+          final liste = ziel[(i, j)] ??= [];
+          if (wert != null) liste.add(wert);
         }
       }
     }
@@ -610,6 +623,8 @@ class _Plan {
     for (final d in dinge) {
       eintragen(dingeJe, d.grenzen, d);
     }
+    // Der Berg ragt über seine Bodenkacheln hinaus.
+    if (alpen case final a?) eintragen(dingeJe, a.feld, null);
     final maske = _maske();
     final stuecke = <KulissenStueck>[];
     final schluessel = {...kacheln.keys, ...dingeJe.keys}.toList()..sort((a, b) => a.$2 != b.$2 ? a.$2.compareTo(b.$2) : a.$1.compareTo(b.$1));
@@ -617,7 +632,7 @@ class _Plan {
       final rect = Rect.fromLTWH(k.$1 * zelle, k.$2 * zelle, zelle, zelle);
       final tiles = kacheln[k] ?? const <Pt>[];
       final ds = dingeJe[k] ?? const <_Ding>[];
-      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty) continue;
+      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty && !(alpen?.feld.overlaps(rect) ?? false)) continue;
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
       final rec = PictureRecorder();
       final c = Canvas(rec);
@@ -650,6 +665,7 @@ class _Plan {
       }
     }
     maske?.dispose();
+    alpen?.dispose();
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
@@ -713,6 +729,7 @@ class _Plan {
     }
     c.restore();
     _ausblenden(c, tiles, maske);
+    alpen?.male(c);
     if (zug case final z?) {
       final maler = ZugMaler(pal, schnee: schnee)..untenrum(c, z);
       for (final l in schlusslaternen) {
@@ -1041,14 +1058,6 @@ class _Plan {
     }
   }
 
-  void _bahnsteigKante(Canvas c, double y, double x0, double x1) {
-    c.drawRect(Rect.fromLTRB(x0, y, x1, y + 0.18), Paint()..color = mix(const Color(0xFFB8B4AA), pal.fog, 0.1));
-    final gelb = Paint()..color = mix(const Color(0xFFE2C04A), pal.fog, 0.15);
-    for (var x = x0; x < x1; x += 0.5) {
-      c.drawRect(Rect.fromLTWH(x, y - 0.32, 0.32, 0.08), gelb);
-    }
-  }
-
   void _strasse(Canvas c, double y0, double y1, double x0, double x1) {
     final rand = Paint()
       ..color = withAlpha(const Color(0xFFE8E4D6), 0.55)
@@ -1108,6 +1117,10 @@ class _Plan {
         _neonpalme(pen);
       case 'mauer':
         _mauerkrone(pen);
+      case 'telegrafenmast':
+        alpen!.telegrafenmast(pen, d.x + _mastAbstand < w + reichweite ? _mastAbstand.toDouble() : 0);
+      case 'signal':
+        alpen!.signal(pen);
       case 'schilf':
         moor!.schilf(pen, rng);
       case 'bult':
