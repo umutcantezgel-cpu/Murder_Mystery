@@ -392,7 +392,7 @@ class OnlineCodeTafel extends StatelessWidget {
 
   final String code;
 
-  /// Beitrittsadresse der Webfassung oder `null` (dann enthält der QR-Code nur den Code).
+  /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
   final String? link;
 
   /// Kürzel der Akte für das Siegel der Platzkarte.
@@ -487,7 +487,7 @@ class OnlineQrKarte extends StatelessWidget {
 
   final String code;
 
-  /// Beitrittsadresse der Webfassung oder `null` (dann enthält der QR-Code nur den Code).
+  /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
   final String? link;
   final String sigel;
   final double groesse;
