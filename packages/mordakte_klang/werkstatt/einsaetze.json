@@ -327,6 +327,45 @@
     ],
     "neumond": [
       {"de": "Straßenlampen gibt es dort nicht", "en": "There are no street lamps there", "klang": "fern_kauz", "laut": 1, "halt": 1600}
+    ],
+    "strickleiter": [
+      {"de": "die Schiffsglocke gestohlen", "en": "the ship's bell was stolen", "klang": "turmglocke", "laut": 0.5, "halt": 1300}
+    ],
+    "busfahrt": [
+      {"de": "der Briefkasten aufgebrochen", "en": "the village postbox was broken open", "klang": "szene_quietschen", "laut": 0.6, "halt": 1000}
+    ],
+    "stern-im-mond": [
+      {"de": "Mondsichel am Himmel", "en": "crescent moon in the sky", "klang": "fern_kauz", "laut": 1, "halt": 1500}
+    ],
+    "scherben": [
+      {"de": "das Fenster im Wohnzimmer ist kaputt", "en": "the living room window is broken", "klang": "scheppern", "laut": 0.6, "halt": 1100}
+    ],
+    "auto-im-schnee": [
+      {"de": "und seitdem hat es nicht aufgehört", "en": "and hasn't stopped since", "klang": "szene_wind", "laut": 0.8, "halt": 1500}
+    ],
+    "ausgleich": [
+      {"de": "Das Spiel ging null zu null aus", "en": "The match ended nil nil", "klang": "szene_beifall", "laut": 0.5, "halt": 1500}
+    ],
+    "weltall": [
+      {"de": "kommt ein Anruf", "en": "there is a phone call", "klang": "telefon", "laut": 0.6, "halt": 1700}
+    ],
+    "suesser-tee": [
+      {"de": "in ihren Tee und rührt um", "en": "in her tea and stirs", "klang": "szene_klimpern", "laut": 0.6, "halt": 1000}
+    ],
+    "stoerche": [
+      {"de": "Drei Fotos sind in der letzten Runde", "en": "have made it to the final round", "klang": "foto", "laut": 0.8, "halt": 700}
+    ],
+    "schluesselloch": [
+      {"de": "schließt sich in ihrem Zimmer ein", "en": "locks herself in her room", "klang": "tuer", "laut": 0.7, "halt": 900}
+    ],
+    "donner-vor-blitz": [
+      {"de": "Ein einziger Blitz schlug ganz in der Nähe ein", "en": "lightning struck close by", "klang": "donner", "laut": 0.9, "halt": 1900}
+    ],
+    "katze": [
+      {"de": "in den Gartenzaun gefahren", "en": "drove into the garden fence", "klang": "szene_poltern", "laut": 0.8, "halt": 1100}
+    ],
+    "wuerfel": [
+      {"de": "spielen um den letzten Keks", "en": "are playing for the last biscuit", "klang": "wuerfel", "laut": 0.9, "halt": 900}
     ]
   }
 }
