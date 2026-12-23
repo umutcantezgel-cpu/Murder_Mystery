@@ -40,6 +40,7 @@
   "siegel_07",
   "siegel_08",
   "siegel_09",
+  "geschichte_05",
   "nachtexpress_01",
   "nachtexpress_02",
   "abendfrieden_01",
@@ -492,6 +493,17 @@
     "en": "A camel, a letter and visiting hours until eleven. Somebody is already sitting on the bench outside the gate this morning."
    },
    "minuten": 50
+  },
+  "geschichte_05": {
+   "titel": {
+    "de": "Der fehlende Donnerstag",
+    "en": "The Missing Thursday"
+   },
+   "untertitel": {
+    "de": "Ein Museum bei Nacht, vierzig Uhren und ein Wächter, der alles grüßt.",
+    "en": "A museum at night, forty clocks, and a guard who says good evening to everything."
+   },
+   "minuten": 85
   },
   "nachtexpress_01": {
    "titel": {
@@ -1123,6 +1135,20 @@
   "si_quittung": "siegel_09",
   "si_brandt_riss": "siegel_09",
   "buch_brandt": "siegel_09",
+  "a5_anruf": "geschichte_05",
+  "a5_bild": "geschichte_05",
+  "a5_karte": "geschichte_05",
+  "a5_von_clara": "geschichte_05",
+  "a5_fuenf": "geschichte_05",
+  "a5_besuch": "geschichte_05",
+  "a5_vom_band": "geschichte_05",
+  "a5_vier": "geschichte_05",
+  "a5_frage": "geschichte_05",
+  "a5_antwort": "geschichte_05",
+  "a5_gefragt": "geschichte_05",
+  "a5_milo_bild": "geschichte_05",
+  "a5_auftrag": "geschichte_05",
+  "a5_acht_bilder": "geschichte_05",
   "ne_schritte": "nachtexpress_01",
   "ne_montag": "nachtexpress_01",
   "ne_hut": "nachtexpress_01",
@@ -1269,6 +1295,7 @@
   "garten_winter",
   "gefaengnis",
   "gefaengnis_heute",
-  "gefaengnis_kairo"
+  "gefaengnis_kairo",
+  "museum"
  ]
 }

@@ -1097,3 +1097,297 @@ Regal mit Romanen
 = Shelf of novels
 Ofen mit Teekanne
 = Stove with a teapot
+
+@ort museum
+Das Stadtmuseum bei Nacht
+= The town museum at night
+Kleines Stadtmuseum am Markt.
+= Small town museum on the market square.
+Saal zwei, Tal des Mondes
+= Room Two, Valley of the Moon
+Nachbau eines Grabungszelts
+= Replica of an excavation tent
+Steintür aus Gips
+= Plaster stone door
+Glasvitrine
+= Glass case
+Ein halbes Zelt, eine Tür aus Gips und echter Sand in Säcken. An der Decke hängt ein Mond aus Pappe.
+= Half a tent, a plaster door, and real sand in sacks. A cardboard moon hangs from the ceiling.
+Saal drei, Die Uhren
+= Room Three, The Clocks
+zwölf Standuhren
+= twelve grandfather clocks
+Vitrinen mit Taschenuhren
+= cases of pocket watches
+Vierzig Uhren, und alle gehen. Man hört erst eine, dann alle und nach einer Weile keine mehr.
+= Forty clocks, and all of them are going. First you hear one, then all of them, and after a while none at all.
+Saal fünf, Dinge ohne Namen
+= Room Five, Things Without Names
+fünf Vitrinen
+= five glass cases
+ein leeres Samtkissen
+= an empty velvet cushion
+Pinnwand mit Leihgaben
+= Pinboard with loans
+Hier steht alles, von dem niemand mehr weiß, wozu es gut war. Auf den Schildern steht nur eine Nummer.
+= This is where they keep everything nobody remembers the use of. The labels only have a number on them.
+Eingangshalle
+= Entrance hall
+Kasse
+= Till
+Pult mit dem Besucherbuch
+= Desk with the visitors’ book
+Regal mit den Hörern
+= Rack with the handsets
+Schachbrettfliesen, eine Kasse ohne Kundschaft und ein Tannenbaum, der noch im Netz steckt.
+= Chequered tiles, a till without customers, and a Christmas tree still in its net.
+Wächterstube
+= Guard’s room
+Schlüsselschrank
+= Key cabinet
+Ein Sessel, ein Radio und ein Teekessel. An der Wand hängen sechzig Schlüssel, und jeder hat einen eigenen Haken.
+= An armchair, a radio, and a kettle. Sixty keys hang on the wall, and each has a hook of its own.
+Zeichentisch
+= Drawing table
+Regal mit Leim
+= Shelf of glue
+Schneiderpuppe
+= Dressmaker’s dummy
+Es riecht nach Leim und Bienenwachs. Auf dem Tisch liegt ein Teller, der seit neun Jahren trocknet.
+= It smells of glue and beeswax. On the table lies a plate that has been drying for nine years.
+Depot
+= Store room
+Regale mit Scherben
+= shelves of potsherds
+ein kleiner Schreibtisch
+= a small desk
+Kisten unter Tüchern
+= crates under cloths
+Der Keller. Hier liegt alles, was keinen Platz in den Sälen hat. Also fast alles.
+= The basement. Everything there is no room for upstairs is kept here. So almost everything.
+Lieferhof
+= Delivery yard
+Rampe
+= Loading bay
+alter Lieferwagen
+= old delivery van
+Frischer Schnee, zwei Laternen und eine Rampe. Der Lieferwagen des Museums hat seit Jahren keine Räder mehr.
+= Fresh snow, two lamps, and a loading bay. The museum’s delivery van hasn’t had any wheels for years.
+Durchgang zum Tal des Mondes
+= Passage to the Valley of the Moon
+Durchgang zu den Uhren
+= Passage to the clocks
+Bogen zwischen Saal zwei und drei
+= Arch between Rooms Two and Three
+Bogen zwischen Saal drei und fünf
+= Arch between Rooms Three and Five
+Tapetentür
+= Hidden door
+Tür zur Wächterstube
+= Door to the guard’s room
+Werkstatttür
+= Workshop door
+Kellertür zum Depot
+= Basement door to the store room
+Rampentür
+= Loading bay door
+Hintertür
+= Back door
+Wandbild mit den Zwiebeln
+= Wall painting with the onions
+Wächter aus Gips
+= Plaster guardian
+Grammophon
+= Gramophone
+Feldbett aus dem Lager
+= Camp bed from the dig
+Zeichentisch von Clara Winterfeld
+= Clara Winterfeld’s drawing table
+Klappstuhl des Professors
+= The professor’s folding chair
+Vitrine mit vielen Kleinigkeiten
+= Glass case with lots of little things
+Vitrine mit vierhundert Knöpfen
+= Glass case with four hundred buttons
+Sandsieb
+= Sand sieve
+Säcke mit echtem Sand
+= Sacks of real sand
+Tonkrug Nummer vier
+= Clay jug number four
+Lampe im Zelt
+= Lamp in the tent
+Standuhr aus dem Rathaus
+= Grandfather clock from the town hall
+Standuhr mit Schiff
+= Grandfather clock with a ship
+Standuhr mit Mond
+= Grandfather clock with a moon
+Standuhr des Bäckers
+= The baker’s grandfather clock
+Standuhr ohne Türchen
+= Grandfather clock without its little door
+Standuhr mit Kuckuck
+= Grandfather clock with a cuckoo
+Standuhr aus dem Bahnhof
+= Grandfather clock from the station
+Standuhr der Schule
+= The school’s grandfather clock
+Schmale Standuhr
+= Thin grandfather clock
+Dicke Standuhr
+= Fat grandfather clock
+Vitrine mit Taschenuhren
+= Glass case with pocket watches
+Vitrine mit Weckern
+= Glass case with alarm clocks
+Sessel für Leute mit Zeit
+= Armchair for people with time to spare
+Vitrine eins
+= Glass case one
+Vitrine zwei
+= Glass case two
+Vitrine drei
+= Glass case three
+Vitrine vier
+= Glass case four
+Vitrine fünf
+= Glass case five
+Samtkissen Nummer siebzehn
+= Velvet cushion number seventeen
+Bank für müde Füße
+= Bench for tired feet
+Tannenbaum im Netz
+= Christmas tree in its net
+Eingangstür
+= Front door
+Kochplatte mit Teekessel
+= Hotplate with a kettle
+Tisch mit dem Wachbuch
+= Desk with the logbook
+Stuhl des Wächters
+= The guard’s chair
+Abtreter für Stiefel
+= Mat for boots
+Stehlampe
+= Floor lamp
+Regal mit Leim und Papier
+= Shelf of glue and paper
+Großer Zeichentisch
+= Large drawing table
+Pappkartons
+= Cardboard boxes
+Lampe über dem Zeichentisch
+= Lamp over the drawing table
+Regal mit Scherben, A bis F
+= Shelf of potsherds, A to F
+Regal mit Scherben, G bis M
+= Shelf of potsherds, G to M
+Regal mit Scherben, N bis S
+= Shelf of potsherds, N to S
+Regal mit Scherben, T bis Z
+= Shelf of potsherds, T to Z
+Kleiner Schreibtisch
+= Small desk
+Stuhl mit Kissen
+= Chair with a cushion
+Alte Lampe
+= Old lamp
+Etwas Großes unter einem Tuch
+= Something large under a cloth
+Etwas Kleines unter einem Tuch
+= Something small under a cloth
+Kartenröhren
+= Map tubes
+Kiste mit Packstroh
+= Crate of packing straw
+Lieferwagen des Museums, ohne Räder
+= The museum’s delivery van, no wheels
+Bank an der Mauer
+= Bench by the wall
+Verschneite Tanne
+= Snow-covered fir
+Verschneiter Buchsbaum
+= Snow-covered box bush
+an der Kasse
+= by the till
+hinter der Kasse
+= behind the till
+am Regal mit den Hörern
+= by the rack with the handsets
+am Besucherbuch
+= by the visitors’ book
+am Eingang
+= by the entrance
+mitten in der Halle
+= in the middle of the hall
+an der Bank
+= by the bench
+vor der Steintür
+= in front of the stone door
+vor dem Wandbild
+= in front of the wall painting
+an der Glasvitrine
+= by the glass case
+im halben Zelt
+= in the half tent
+im Tal des Mondes
+= in the Valley of the Moon
+zwischen den Uhren
+= among the clocks
+vor der Rathausuhr
+= in front of the town hall clock
+an den Weckern
+= by the alarm clocks
+am Sessel
+= by the armchair
+am leeren Samtkissen
+= by the empty velvet cushion
+vor den Vitrinen
+= in front of the glass cases
+an der Pinnwand
+= by the pinboard
+am Tisch mit dem Wachbuch
+= by the desk with the logbook
+am Teekessel
+= by the kettle
+am Ohrensessel
+= by the wing chair
+am Schlüsselschrank
+= by the key cabinet
+an der Hintertür
+= by the back door
+am Zeichentisch
+= by the drawing table
+an der Werkbank
+= by the workbench
+an der Schneiderpuppe
+= by the dressmaker’s dummy
+am kleinen Schreibtisch
+= by the small desk
+an der Wand mit dem schwarzen Bild
+= by the wall with the black picture
+mitten im Depot
+= in the middle of the store room
+an der Rampe
+= at the loading bay
+am alten Lieferwagen
+= by the old delivery van
+mitten im Lieferhof
+= in the middle of the yard
+Nachtlicht im ganzen Haus
+= Night lights all over the building
+Herr Nachtweih
+= Mr. Nachtweih
+Jupp Nachtweih
+= Jupp Nachtweih
+Der Nachtwächter
+= The night guard
+Bewacht das Museum seit einunddreißig Jahren und grüßt jedes Stück einzeln.
+= Has guarded the museum for thirty-one years and says good evening to every single piece.
+Dschan
+= JEM
+Wartet im Hof
+= Waiting in the yard
+MER-le HART-wich
+= MAIR-luh HART-vikh

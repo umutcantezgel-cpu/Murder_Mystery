@@ -1,0 +1,26 @@
+{
+ "settingId": "museum",
+ "schauplatz": "Das Stadtmuseum bei Nacht",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#070a10",
+   "floor": "#5b4a3d",
+   "floorAlt": "#4f4035",
+   "wall": "#23343d",
+   "wallTop": "#3a5058",
+   "trim": "#a88a55",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#10161d"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.72,
+  "nachtLicht": 0.1,
+  "ratsraum": "halle",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}
