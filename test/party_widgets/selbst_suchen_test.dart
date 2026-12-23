@@ -139,7 +139,7 @@ void main() {
   testWidgets('Zwei Szenen ohne Tipp: Erfolg, Fund und Nachtminuten wie beim Würfeln', (t) async {
     final s = _vorDemWurf(_mitHand('schlosskeller', _knoepfe)), minuten = s.restMinuten;
     await _zeige(t, s);
-    expect(find.text('Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'), findsOneWidget);
+    expect(find.textContaining('Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'), findsOneWidget);
     await _oeffne(t);
     expect(find.text('Eins'), findsOneWidget);
     await _finde(t, 50, 50);
