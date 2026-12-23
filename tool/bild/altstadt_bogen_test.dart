@@ -1,0 +1,115 @@
+// Bildwerkstatt: die freie Altstadt auf ihrer echten Seite.
+// Aufruf: [GERAET=hoch|quer|pc] SZENEN="tag/zeit/ort/was …" flutter test tool/bild/altstadt_bogen_test.dart
+//   →  build/bild/altstadt_<gerät>_<nummer>_<was>.png
+// zeit: 0 Tag, 1 Dämmerung, 2 Abend. ort: Name aus raeume.json oder `x,y`.
+// was: eingang (Karte über den Aufträgen), strasse, blende, sucher, buch0 bis buch4, buero, gehen, sitz, rede:<wer>, antwort:<wer>, geh:<gefallen> (letzter Schritt läuft).
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/altstadt/karte.dart';
+import 'package:mordakte/altstadt/seite.dart';
+import 'package:mordakte/altstadt/stand.dart';
+
+import '../../test/altstadt/hilfe.dart';
+import '../../test/altstadt/seiten.dart';
+import '../../test/party_widgets/hilfe.dart';
+
+const _geraete = {'hoch': Size(390, 844), 'quer': Size(844, 390), 'pc': Size(1440, 810)};
+
+void main() {
+  setUpAll(() async {
+    await echteSchriften();
+    final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    if (symbole.existsSync()) await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+  });
+
+  final env = Platform.environment, g = env['GERAET'] ?? 'quer', stadt = stadtInhalt();
+  for (final (nr, szene) in (env['SZENEN'] ?? '0/0/tuer_nord_2/strasse').split(' ').indexed) {
+    final [tag, zeit, ort, was] = szene.split('/');
+    testWidgets('Altstadt $g $szene', (t) async {
+      if (g == 'pc') debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      t.view.physicalSize = _geraete[g]! * 2;
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      final rahmen = GlobalKey();
+      final stand = Stadtstand()
+        ..tag = int.parse(tag)
+        ..zeit = int.parse(zeit);
+      if (was.startsWith('buch') || was == 'buero') {
+        stand
+          ..offen.addAll({for (final g in stadt.gefallen.take(4)) g.id: 0})
+          ..erledigt.addAll([for (final g in stadt.gefallen.skip(4).take(9)) g.id])
+          ..gehoert.addAll([for (final m in stadt.leute.values.take(16)) for (final p in m.geschichten.take(3)) p.id])
+          ..tasche.addAll(stadt.fundsachen.keys.take(4))
+          ..kleider.addAll(stadt.kleider.keys.take(5));
+      }
+      if (was.startsWith('geh:')) {
+        final g = stadt.gefallen.firstWhere((g) => g.id == was.substring(4));
+        final i = g.schritte.lastIndexWhere((s) => s.buehne.isNotEmpty);
+        stand
+          ..offen[g.id] = i < 0 ? 0 : i
+          ..erledigt.addAll([for (final x in stadt.gefallen) if (x != g) x.id])
+          ..merker.addAll((env['MERKER'] ?? 'fe_brunnen').split(','));
+      }
+      final p = await Altstadtprobe.oeffne(t, stand: stand, rahmen: rahmen, ab: was == 'eingang' ? '/beschattungen' : '/altstadt');
+      await p.warteAuf(find.byKey(ValueKey(was == 'eingang' ? 'altstadt' : 'los')));
+      if (was == 'eingang') {
+        await t.runAsync(() async {
+          for (final e in find.byType(Image).evaluate()) {
+            await precacheImage((e.widget as Image).image, e);
+          }
+        });
+        await p.warte(10);
+      } else if (was != 'blende') {
+        await p.hinaus();
+        final k = p.seite.karte!;
+        final (x, y) = k.platz(ort.contains(',') ? [for (final z in ort.split(',')) double.parse(z)] : ort)!;
+        // Alle laufen eine Weile, bevor das Bild entsteht.
+        for (var i = 0; i < 150; i++) {
+          k.szenenSchritt(0.1);
+        }
+        k.setzeDetektiv(x, y, facing: 1.2);
+        for (var i = 0; i < 24; i++) {
+          await t.pump(const Duration(milliseconds: 33));
+        }
+        switch (was.split(':')) {
+          case ['rede', final wer]:
+            p.seite.rede(p.seite.leben!.sprich(wer));
+          case ['antwort', final wer]:
+            p.seite.rede(p.seite.leben!.sprich(wer));
+            await t.pump();
+            await p.hoereZu();
+          case ['sucher']:
+            await t.tap(find.byKey(const ValueKey('kamera')));
+          case ['buero']:
+            p.seite.auf(Auflagenart.buero);
+          case ['gehen']:
+            p.seite.auf(Auflagenart.gehen);
+          case ['sitz']:
+            k.onTat(Ansehen(stadt.sehenswertes.firstWhere((s) => s.sitz)));
+          case [final b] when b.startsWith('buch'):
+            p.seite.auf(Auflagenart.notizbuch);
+            await p.warte();
+            await p.tippe('blatt-${b.substring(4)}');
+        }
+        for (var i = 0; i < 12; i++) {
+          await t.pump(const Duration(milliseconds: 33));
+        }
+      }
+      await t.runAsync(() async {
+        final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: g == 'pc' ? 1 : 2);
+        final png = await b.toByteData(format: ui.ImageByteFormat.png);
+        Directory('build/bild').createSync(recursive: true);
+        File('build/bild/altstadt_${g}_${nr}_${was.replaceAll(':', '_')}.png').writeAsBytesSync(png!.buffer.asUint8List());
+        b.dispose();
+      });
+      await p.schliesse();
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
+}

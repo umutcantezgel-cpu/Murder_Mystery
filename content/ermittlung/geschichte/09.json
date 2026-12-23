@@ -1,0 +1,5022 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_09",
+ "akte": "hanghaus",
+ "nr": 9,
+ "titel": "Ist schon Donnerstag?",
+ "untertitel": "Mittwoch, der dreißigste Dezember, kurz nach zehn. Im Haus am Hang ist eine alte Dame verschwunden, und alle geben sich große Mühe, erstaunt zu sein.",
+ "minuten": 120,
+ "start": "an_der_haustuer",
+ "zeit": "nacht",
+ "braucht": [
+  "sd_tonband",
+  "a7_offen",
+  "a7_hedda",
+  "a7_zeugnis",
+  "a7_rosi",
+  "a8_station",
+  "af_haus_am_hang",
+  "af_neunter_stuhl",
+  "af_gemeint"
+ ],
+ "ende": [
+  "ereignis:morgen9"
+ ],
+ "vorspann": [
+  "Auf jeder Frachtrechnung vom Kontor fehlen zwei Cent. Und jedes Mal zahlt sie jemand nach, mit einer Briefmarke. H. S., Haus am Hang, Station drei.",
+  "Hedda Seidel war Tonmeisterin. Danach hat sie fünfundzwanzig Jahre lang die Schere geführt. Morgen ist Silvester, und auf der Tannenhöhe steht ein neunter Stuhl. Vorher willst du mit jemandem reden, der schon einmal darauf gesessen hat.",
+  "Der letzte Bus fährt bei Schnee nur bis zur Kapelle. Den Rest geht ihr zu Fuß. Marlies trägt eine Thermoskanne und ihre zweitbeste Laune.",
+  "„Sie wird nicht da sein“, sagt Marlies. „Es ist Mittwoch. Mittwochs ist sie nicht da. Das hat sie mir einmal erklärt.“",
+  "„Sie ist neunundneunzig“, sagst du. „Wo soll sie denn sein?“ Marlies stapft weiter. „Danach“, sagt sie, „habe ich nicht gefragt.“"
+ ],
+ "abspann": [
+  "Um neun fährt der erste Bus. Der Fahrer fragt, ob ihr die ganze Nacht oben wart. „Ja“, sagt Marlies. „Seit neunzehnhunderteinundsechzig.“",
+  "Sie schläft ein, noch bevor die Kapelle vorbei ist. Ihr Kopf liegt an deiner Schulter. Die Thermoskanne ist leer.",
+  "Hinter euch wird das Haus am Hang kleiner. Auf der Terrasse steht jemand in einem warmen Mantel und übt winken."
+ ],
+ "neue": [
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme aus dem Radio",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "falk",
+   "name": "Die Dame",
+   "titel": "Eine Stimme auf Band, neunzehnhunderteinundsechzig",
+   "look": {
+    "coat": "#5d6b58",
+    "hair": "#b9b4a8",
+    "hat": "cloche",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "quast",
+   "name": "Quast",
+   "titel": "Eine Stimme auf Band, kurz vor drei",
+   "look": {
+    "coat": "#6a4a35",
+    "hair": "#8a7f74",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "rosi",
+   "name": "Rosi Sacht",
+   "titel": "Besitzt zwei Telefone",
+   "look": {
+    "coat": "#9a8fb0",
+    "hair": "#ece8e1",
+    "hat": "none",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "eingang_mitte",
+  "wachsmuth": "hinter_der_pforte",
+  "brenner": "am_dienstplan",
+  "habicht": "am_klavier",
+  "nothnagel": "am_fernrohr",
+  "wenk": "an_den_karten"
+ },
+ "fakten": [
+  {
+   "id": "a9_me",
+   "titel": "Besuch um zwanzig nach drei",
+   "text": "Ein Eintrag im Gästebuch vom Haus am Hang, Mittwoch, dreißigster Dezember. Herr Wachsmuth dachte an Marlies Engel. Es gibt aber noch jemanden, der so unterschreibt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "M. E.",
+    "Zu Fräulein Seidel.",
+    "Um zu fragen."
+   ]
+  },
+  {
+   "id": "f_dame9",
+   "titel": "Ein Handschuh und ein Danke",
+   "text": "Schal, dunkle Brille, ein einzelner Handschuh. Sie sagte nur ein Wort, und Herr Wachsmuth machte danach das Licht aus. Marcy Ellison war heute hier.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_weg9",
+   "titel": "Der Sessel ist noch warm",
+   "text": "Um zehn saß Hedda noch am Fenster. Ihr kamt um fünf nach zehn. Wo eine Frau von neunundneunzig Jahren in so kurzer Zeit hinkommt, hängt davon ab, wer ihr hilft.",
+   "art": "ding"
+  },
+  {
+   "id": "f_bademantel9",
+   "titel": "Schnee, der noch nicht taut",
+   "text": "Ein Bademantel mit nassen Ärmeln. Der Schnee auf dem Kragen ist keine fünf Minuten alt. Sie war draußen, und sie ist wieder hereingekommen. Nach euch.",
+   "art": "ding"
+  },
+  {
+   "id": "f_haken9",
+   "titel": "Terrasse, nachts",
+   "text": "Ein blanker Haken ohne Schlüssel. Jemand geht jede Nacht auf die Terrasse. Und alle, die davon wissen müssten, wissen angeblich nichts.",
+   "art": "ding"
+  },
+  {
+   "id": "f_bank9",
+   "titel": "Eine Armlänge",
+   "text": "Hedda saß auf der Bank, Marcy stand davor. Sie trat vor und zurück, als wollte sie noch etwas sagen. Dann ging sie zum Tor, ohne sich umzudrehen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_kuchen9",
+   "titel": "Zwei Stücke um halb vier",
+   "text": "Hedda schneidet seit vierzig Jahren nichts mehr, sagt Marlies. Heute hat sie geschnitten, für Marcy, und zwar Kuchen. Ihr eigenes Stück steht unberührt im Kühlschrank.",
+   "art": "ding"
+  },
+  {
+   "id": "f_spalten9",
+   "titel": "Buch neunundneunzig",
+   "text": "Drei Spalten: Was, Wem, Wo. In der ersten steht, was fehlt. In der zweiten, wem es fehlt. Und in der dritten, wo es geblieben ist. Auf der letzten Zeile steht der jüngste Eintrag.",
+   "art": "schrift",
+   "zeilen": [
+    "Zwei Cent. Dem Kind. Mit Marke zurück."
+   ]
+  },
+  {
+   "id": "f_buch34",
+   "titel": "Buch vierunddreißig",
+   "text": "Neunzehnhunderteinundsechzig. Das erste Buch, in dem überhaupt etwas steht. Es sind nur zwei Zeilen, aber sie hat dafür eine ganze Seite genommen.",
+   "art": "schrift",
+   "zeilen": [
+    "Vierzig Sekunden Band. Mir. In der Dose: Regen, falsch.",
+    "Zeugnis, ab Zeile zwei. R. Sacht. Hier."
+   ]
+  },
+  {
+   "id": "f_buch59",
+   "titel": "Buch neunundfünfzig",
+   "text": "Der Sommer in Florida. Es ist das vollste von allen. Eine Zeile hat Marlies zweimal gelesen, ganz ohne Brille.",
+   "art": "schrift",
+   "amRand": true,
+   "zeilen": [
+    "Vier Töne am Telefon. M. E. weiß jetzt, wo ich bin. M. E. sagt Lenz nichts. Danke, M. E."
+   ]
+  },
+  {
+   "id": "f_dose9",
+   "titel": "Eine Dose, die keiner öffnet",
+   "text": "Darin liegen die vierzig Sekunden, die seit neunzehnhunderteinundsechzig auf dem Band fehlen. „Mir“, steht im Buch. Marlies will sie nicht hören, bevor Hedda es erlaubt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_walze9",
+   "titel": "Was die Walze noch weiß",
+   "text": "Hedda hat es heute Abend getippt, gleich nach zehn, denn die Farbe ist noch feucht. Das Blatt dazu fehlt.",
+   "art": "schrift",
+   "amRand": true,
+   "zeilen": [
+    "Zwei Personen am Wegweiser. Eine mit Kaffee. Es ist Mittwoch! Bitte abholen."
+   ]
+  },
+  {
+   "id": "f_mantel9",
+   "titel": "Nie getragen",
+   "text": "Ein Mantel, elf Jahre alt und nagelneu. Hedda geht nachts im Bademantel hinaus. Ein Mantel wäre für länger gewesen.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_leitung9",
+   "titel": "Eine Leitung, die niemand abgemeldet hat",
+   "text": "Heddas Mischpult hängt noch immer an der Tannenhöhe. Regler zwölf ist Marcys Mikrofon, und zwar vor der Schere. Das Radio kommt fünf Sekunden später.",
+   "art": "ding"
+  },
+  {
+   "id": "f_im_haus9",
+   "titel": "Sie ist im Haus",
+   "text": "Hedda ist nicht weg. Hedda ist nur immer gerade woanders.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a9_leitung",
+   "titel": "Marcy, bevor sie schneidet",
+   "text": "Mitgeschrieben am Mischpult, Mittwoch, elf Uhr. So hat sie es gesagt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Ich war heute bei jemandem, der sehr gut hört.",
+    "Es gab Kuchen. Er war so gerade geschnitten, dass ich mich kaum getraut habe.",
+    "Ich habe gefragt, ob ich damals etwas hätte sagen sollen.",
+    "Morgen um elf sende ich noch einmal. Danach ist Ruhe.",
+    "Bringt jemanden mit, den ihr noch nie etwas gefragt habt."
+   ],
+   "pruefung": {
+    "frage": "Welcher Satz kam im Radio nicht an?",
+    "loesung": [
+     2
+    ],
+    "text": "Fünf Sekunden hatte sie dafür. Für die ganze Stadt war Marcy heute nur Kuchen essen. Dass sie etwas gefragt hat, weiß niemand außer euch. Und außer Hedda.",
+    "gibt": [
+     "a9_frage"
+    ]
+   }
+  },
+  {
+   "id": "f_radio9",
+   "titel": "Marcy, fünf Sekunden später",
+   "text": "Mitgeschrieben von Marlies, am Radio. So kam es an.",
+   "art": "schrift",
+   "zeilen": [
+    "Ich war heute bei jemandem, der sehr gut hört.",
+    "Es gab Kuchen. Er war so gerade geschnitten, dass ich mich kaum getraut habe.",
+    "Morgen um elf sende ich noch einmal. Danach ist Ruhe.",
+    "Bringt jemanden mit, den ihr noch nie etwas gefragt habt."
+   ]
+  },
+  {
+   "id": "a9_frage",
+   "titel": "Marcys Frage",
+   "text": "Marcy war heute bei Hedda, um etwas zu fragen, was sie seit vierzig Jahren mit sich herumträgt. Dann hat sie es aus der eigenen Sendung geschnitten.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Ich habe gefragt, ob ich damals etwas hätte sagen sollen."
+   ]
+  },
+  {
+   "id": "f_zu_frueh9",
+   "titel": "Zu früh, Kind",
+   "text": "Heddas Stimme, aus der Rufanlage, mitten in Marcys Pause. Sie ist wach, sie ist im Haus, und sie hört Radio.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zwoelf9",
+   "titel": "Lampe zwölf",
+   "text": "Die Leitung für den Techniker geht durch jeden Raum im Haus. Hedda kann sprechen, von wo sie will. Und hören auch.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tasten9",
+   "titel": "Ein Ton für jeden Raum",
+   "text": "Frau Nothnagel hat das Haus vermessen und auf die Tastatur gelegt. Herr Habicht spielt, wo du bist. Und jemand mit sehr guten Ohren hört zu und geht woandershin.",
+   "art": "ding"
+  },
+  {
+   "id": "f_rat9",
+   "titel": "Alle drei stecken unter einer Decke",
+   "text": "Herr Habicht spielt, Frau Nothnagel sieht nach, Herr Wenk fährt. Sie bringen Hedda von Zimmer zu Zimmer. Und zwar vor euch weg.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_habicht9",
+   "titel": "Alle sehen weg",
+   "text": "Seit drei Jahren sieht eine ganze Station jede Nacht elf Minuten lang weg. Nicht aus Angst und nicht aus Bequemlichkeit. Hier schweigen alle, damit eine hinausgehen kann.",
+   "art": "aussage"
+  },
+  {
+   "id": "a9_fernrohr",
+   "titel": "Die Schranke ist zu",
+   "text": "Seit heute Abend kommt auf der Straße niemand mehr zur Tannenhöhe. Drinnen stehen neun gepolsterte Stühle und siebenundzwanzig Klappstühle. Marcy hat auf jedem einmal gesessen, damit er nicht kalt ist.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_zettel9",
+   "titel": "Post aus der Wand",
+   "text": "Eine Büchse aus der Rohrpost, abgeschickt vor einer Minute, irgendwo im Haus. Sie hatte den Zettel schon fertig.",
+   "art": "schrift",
+   "zeilen": [
+    "Sie atmen zu laut. Mittwochs bin ich nicht da. H. S."
+   ]
+  },
+  {
+   "id": "f_still9",
+   "titel": "Sie hört jeden Schritt",
+   "text": "Hedda hört euch, bevor ihr wisst, wohin ihr wollt. Kein Zimmer ist leise genug. Man kann sie nicht finden, solange man sie sucht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_warten9",
+   "titel": "Da, wo sie ankommt",
+   "text": "Still, warm, mit Blick auf den Mast. Das ist ihr eigener Sessel. Man muss sich hineinsetzen und aufhören zu suchen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_rohr9",
+   "titel": "Rohr zwei",
+   "text": "Zwischen dem Haus am Hang und der Tannenhöhe läuft seit über sechzig Jahren eine Rohrpost. Jeden Donnerstag um vier Uhr früh kommt eine Rechnung herunter. Und eine Briefmarke geht hinauf.",
+   "art": "aussage"
+  },
+  {
+   "id": "a9_buecher",
+   "titel": "Mit den Büchern ist es Post",
+   "text": "Heddas Kontobücher sagen zu jedem Schnipsel im Archiv, wem er fehlt und wo er liegt. Einundvierzig Tonnen Papier lassen sich damit zustellen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a9_zwei_cent",
+   "titel": "Damit man zurückschreibt",
+   "text": "Marcy lässt auf jeder Rechnung zwei Cent weg, seit vierzig Jahren. Es ist kein Fehler. Es ist die einzige Art, wie sie noch um Antwort bittet.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_abschied9",
+   "titel": "Ein Antrag",
+   "text": "Im schwarzen Umschlag steckt die Schere der Leitung. Marcy will aufhören, und du sollst weitermachen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a9_schere_im_umschlag",
+   "titel": "Was im Umschlag klappert",
+   "text": "Hedda hat gehört, was darin ist: ein ganzes Blatt, beide Seiten beschrieben, und eine kleine Schere. Sie gehörte Greta Falk, dann ihr, dann Marcy. Du hast den Umschlag noch nicht geöffnet.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a9_antwort",
+   "titel": "Du bist zu früh, Kind",
+   "text": "Marcy hat Hedda gefragt, ob sie damals etwas hätte sagen sollen. Hedda hatte die Antwort. Sie hat stattdessen auf den Kalender gezeigt. Marcy hat „Danke“ gesagt und ist gefahren.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Hätte ich damals etwas sagen sollen, Hedda?",
+    "Du bist zu früh, Kind. Es ist erst Mittwoch."
+   ]
+  },
+  {
+   "id": "a9_vierzig",
+   "titel": "Die vierzig Sekunden",
+   "text": "Greta Falk hat an einem einzigen Nachmittag zwei Frauen zum Schweigen gebracht. Und jeder hat sie gesagt, sie solle die andere bloß nicht fragen. Mehr war nicht nötig. Es hat fünfundsechzig Jahre gehalten.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Ich brauche jemanden, der alles hört und nichts sagt.",
+    "Und Fräulein Engel fragen Sie besser nicht."
+   ]
+  },
+  {
+   "id": "f_streifen9",
+   "titel": "Was unter der Schere lag",
+   "text": "Vier Streifen aus Buch vierunddreißig, mit Heddas Maschine getippt, am einunddreißigsten März neunzehnhunderteinundsechzig.",
+   "art": "schrift",
+   "zeilen": [
+    "In dieser Zeit hat nie ein Blatt gefehlt.",
+    "Auch das letzte hat nicht sie hinausgetragen.",
+    "Das weiß ich, denn ich habe gehört, wer es war.",
+    "Ich bitte das Haus, sie zu behalten."
+   ]
+  },
+  {
+   "id": "a9_zeugnis_ganz",
+   "titel": "Rosis ganzes Zeugnis",
+   "text": "Zum ersten Mal wieder in einem Stück. Hedda hat es geschrieben, weil sie Rosi helfen wollte. Und sie hat es gekürzt, weil sie Lenz helfen wollte.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Fräulein Sacht hat vier Jahre lang mit dem Papier des Hauses gearbeitet.",
+    "In dieser Zeit hat nie ein Blatt gefehlt.",
+    "Auch das letzte hat nicht sie hinausgetragen.",
+    "Das weiß ich, denn ich habe gehört, wer es war.",
+    "Ich bitte das Haus, sie zu behalten."
+   ]
+  },
+  {
+   "id": "f_luft9",
+   "titel": "Dreimal die Luft angehalten",
+   "text": "Hedda hat mich nach dem neunten Stuhl gefragt, vor Marlies. Sie hat gewartet, bis ich etwas sagte.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a9_rechnung",
+   "titel": "Die erste Rechnung, die stimmt",
+   "text": "Vierzig Jahre lang haben zwei Cent gefehlt. Auf der letzten Rechnung fehlt nichts. Marcy wartet nicht mehr auf Antwort.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Summe: sechsundzwanzig Euro.",
+    "Konto ausgeglichen."
+   ]
+  },
+  {
+   "id": "a9_rosi",
+   "titel": "Rosi hat es zweimal gehört",
+   "text": "Hedda hat Rosi Sacht das ganze Zeugnis vorgelesen, live, am Telefon, vor elf Zeugen. Rosi kommt heute Abend auf die Tannenhöhe. Sie bringt Hannelore mit und ihr zweites Telefon.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a9_hedda_kommt",
+   "titel": "Hedda kommt mit",
+   "text": "Sie will Marcy selbst antworten. Eine Antwort, sagt sie, schickt man nicht mit der Rohrpost.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a9_station_kommt",
+   "titel": "Die ganze Station",
+   "text": "Herr Habicht, Frau Nothnagel, Herr Wenk, Herr Wachsmuth, Frau Brenner und siebenundzwanzig weitere kommen heute Abend auf die Tannenhöhe. Mit Decken. Jetzt weiß man, für wen die Klappstühle sind.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a9_hundert",
+   "titel": "Buch hundert",
+   "text": "Noch in Folie. Hedda wird heute um Mitternacht hundert Jahre alt. In dem Buch steht noch kein einziges Wort.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a9_muenzen",
+   "titel": "Zwei Cent, echte",
+   "text": "„Frag mich noch einmal“, hat Hedda auf die Marke geschrieben. Vier Stunden später kamen zwei Münzen zurück. Marcys Rechnung geht nicht mehr auf. Sie wartet also doch auf eine Antwort.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "gaestebuch9",
+   "ort": "am_gaestebuch",
+   "titel": "Das Gästebuch",
+   "text": [
+    "Name, Uhrzeit, zu wem und warum. Der letzte Eintrag ist von heute Nachmittag. Die Tinte ist schwarz."
+   ],
+   "wenn": [
+    "!ereignis:eintrag9"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen9",
+     "text": "Den letzten Eintrag lesen",
+     "zeilen": [
+      "„M. E.“, liest Marlies. „Das bin ja ich.“ Sie sieht auf ihre Hände, als hätten die etwas hinter ihrem Rücken unternommen. „Aber ich bin donnerstags.“"
+     ],
+     "gibt": [
+      "a9_me"
+     ]
+    },
+    {
+     "id": "schreiben9",
+     "text": "Euch beide eintragen",
+     "zeilen": [
+      "Marlies schreibt ihren Namen aus, alle beiden Teile, sehr leserlich. Dann schiebt sie dir den Stift hin. Eine Spalte ist noch leer."
+     ],
+     "gibt": [
+      "m_feder9"
+     ],
+     "wenn": [
+      "a9_me"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zimmertuer9",
+   "ort": "vor_dem_zimmer",
+   "titel": "Heddas Tür",
+   "text": [
+    "Auf dem Schild steht „H. Seidel“. Darunter klebt ein zweites, viel kleineres: „Bitte nicht rufen. Ich höre Sie.“"
+   ],
+   "wenn": [
+    "ereignis:eintrag9",
+    "!ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen9",
+     "text": "Anklopfen",
+     "zeilen": [
+      "Du klopfst. Niemand sagt „Herein“. Niemand sagt „Schuhgröße einundvierzig“. Es ist so still, dass man den Schnee hört."
+     ],
+     "gibt": [
+      "m_geklopft9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garderobe9",
+   "ort": "an_der_garderobe",
+   "titel": "Der vierte Haken",
+   "text": [
+    "Als du deinen Mantel aufgehängt hast, war hier noch ein Haken leer. Jetzt hängt ein Bademantel daran."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "aermel9",
+     "text": "Den Bademantel befühlen",
+     "zeilen": [
+      "Die Ärmel sind nass. Auf dem Kragen liegt Schnee, noch ganz locker. Hier drinnen sind es vierundzwanzig Grad. Du siehst zu, wie die erste Flocke zu einem Tropfen wird.",
+      "Herr Wachsmuth hat plötzlich sehr viel mit seinem Radiergummi zu tun."
+     ],
+     "gibt": [
+      "f_bademantel9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schluessel9",
+   "ort": "hinter_der_pforte",
+   "titel": "Der Schlüsselkasten",
+   "text": [
+    "Dreißig Haken, neunundzwanzig Schlüssel. Herr Wachsmuth rückt mit dem Stuhl davor, soweit das ein Stuhl kann."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "haken9",
+     "text": "Den leeren Haken ansehen",
+     "zeilen": [
+      "„Terrasse, nachts“, steht darunter. Der Haken ist blank gerieben. An den anderen klebt Staub. Dieser hier wird jeden Abend gebraucht."
+     ],
+     "gibt": [
+      "f_haken9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank9",
+   "ort": "bank_aussicht",
+   "titel": "Die Bank mit der freien Stelle",
+   "text": [
+    "Am Nachmittag hat es getaut, am Abend ist alles gefroren. Darauf liegt dünner neuer Schnee. Wer ihn wegpustet, findet den Nachmittag noch darunter."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "pusten9",
+     "text": "Pusten",
+     "zeilen": [],
+     "raetsel": "r_bank9"
+    }
+   ]
+  },
+  {
+   "id": "kuchen9",
+   "ort": "kuchentisch",
+   "titel": "Ein halber Napfkuchen",
+   "text": [
+    "Darüber hängt ein Zettel von Frau Brenner: „Er war für Silvester! Wer war das?“ Fünf Bewohner haben etwas daruntergeschrieben. Es sind fünf Ausreden."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "fragen9",
+     "text": "Die fünf Ausreden vergleichen",
+     "zeilen": [],
+     "raetsel": "r_kuchen9"
+    }
+   ]
+  },
+  {
+   "id": "buecher9",
+   "ort": "kontobuecher",
+   "titel": "Neunundneunzig Kontobücher",
+   "text": [
+    "Sie stehen da wie eine Mannschaft. Auf jedem Rücken eine Nummer, sonst nichts. Ganz rechts ist noch genau ein Buch breit Platz."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "letztes9",
+     "text": "Das letzte Buch ansehen",
+     "zeilen": [
+      "Buch neunundneunzig. Es ist das von diesem Jahr. Drei Spalten, mit dem Lineal gezogen. Ganz unten steht der Eintrag von voriger Woche. Marlies sieht über deine Schulter und dann schnell aus dem Fenster."
+     ],
+     "gibt": [
+      "f_spalten9"
+     ]
+    },
+    {
+     "id": "suchen9",
+     "text": "Das Buch von der Tannenhöhe suchen",
+     "zeilen": [
+      "Buch vierunddreißig. Du blätterst zurück, in dreiunddreißig, in zweiunddreißig, bis zur Nummer eins. Sie sind leer, alle. In den ersten dreiunddreißig Jahren ihres Lebens hat Hedda Seidel nichts weggelassen."
+     ],
+     "gibt": [
+      "f_buch34"
+     ],
+     "wenn": [
+      "f_spalten9"
+     ],
+     "raetsel": "r_buch9"
+    },
+    {
+     "id": "sechsundachtzig9",
+     "text": "Das Buch vom Sommer in Florida suchen",
+     "zeilen": [
+      "Vor vierzig Jahren war sie neunundfünfzig. Du musst nicht einmal mehr rechnen, Marlies hat es schon in der Hand."
+     ],
+     "gibt": [
+      "f_buch59"
+     ],
+     "wenn": [
+      "raetsel:r_buch9"
+     ]
+    },
+    {
+     "id": "streifen9",
+     "text": "In Buch vierunddreißig nach „Hier“ suchen",
+     "zeilen": [],
+     "wenn": [
+      "thema:hedda_zeugnis9"
+     ],
+     "raetsel": "r_streifen9"
+    }
+   ]
+  },
+  {
+   "id": "dose9",
+   "ort": "baender",
+   "titel": "Regen, falsch",
+   "text": [
+    "Zwischen „Regen auf Laub“ und „Regen auf Blech“ steht eine Dose ohne Staub."
+   ],
+   "wenn": [
+    "f_buch34"
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen9",
+     "text": "Die Dose herausnehmen",
+     "zeilen": [
+      "Sie wiegt fast nichts. Vierzig Sekunden Band sind fünfzehn Meter, sagt Marlies. Du hast schon den Daumen am Deckel. Da legt sie ihre Hand darauf.",
+      {
+       "wer": "marlies",
+       "text": "Nein. Das fragen wir sie selbst."
+      }
+     ],
+     "gibt": [
+      "f_dose9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "walze9",
+   "ort": "schreibmaschine",
+   "titel": "Heddas Schreibmaschine",
+   "text": [
+    "Ein leeres Blatt ist eingespannt. Auf der Walze darunter stecken noch die Buchstaben vom letzten Mal."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "walze9",
+     "text": "Mit der Lampe über die Walze leuchten",
+     "zeilen": [
+      "Man muss sie von rechts nach links lesen. Marlies kann das. Sie hat es im selben Zimmer gelernt wie Hedda."
+     ],
+     "gibt": [
+      "f_walze9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mantel9",
+   "ort": "kleiderschrank_hedda",
+   "titel": "Ein warmer Mantel",
+   "text": [
+    "Dunkelblau, gefüttert, mit großen Knöpfen. Das Schild aus dem Laden hängt noch daran."
+   ],
+   "wenn": [
+    "ereignis:leer9",
+    "!ereignis:rosi9"
+   ],
+   "handgriffe": [
+    {
+     "id": "schild9",
+     "text": "Das Schild lesen",
+     "zeilen": [
+      "„Den habe ich ihr gekauft“, sagt Marlies. „Vor elf Jahren. Sie hat gesagt, sie geht ja nirgends hin.“"
+     ],
+     "gibt": [
+      "f_mantel9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pult9",
+   "ort": "mischpult",
+   "titel": "Heddas altes Mischpult",
+   "text": [
+    "Das Kabel hängt lose herunter. Du verfolgst es mit dem Finger. Ein zweites, sehr dünnes geht durch die Fußleiste nach draußen."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "regler9",
+     "text": "Den zwölften Regler hochschieben",
+     "zeilen": [
+      "Erst rauscht es. Dann knarrt ein Stuhl. Jemand blättert um, trinkt einen Schluck und stellt die Tasse ab, sehr leise, auf Holz.",
+      "Marlies hält sich am Bettpfosten fest.",
+      {
+       "wer": "marlies",
+       "text": "Das ist kein Programm. Das ist ein Zimmer."
+      },
+      "Du kennst diesen Atem. Er gehört der Stimme, bei der nachts alle das Licht ausmachen. Sie weiß nicht, dass ihr zuhört. Oder sie weiß es seit vierzig Jahren."
+     ],
+     "gibt": [
+      "f_leitung9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noten9",
+   "ort": "klavier",
+   "titel": "Ein Notenblatt ohne Noten",
+   "text": [
+    "Auf dem Klavier liegt ein Blatt. Statt Noten ist eine Tastatur darauf gezeichnet, sehr genau, mit Maßstab und Nordpfeil. Unten rechts steht: „A. Nothnagel, Vermessung.“"
+   ],
+   "wenn": [
+    "ereignis:elf9",
+    "!raetsel:r_luft9"
+   ],
+   "handgriffe": [
+    {
+     "id": "plan9",
+     "text": "Den Plan entziffern",
+     "zeilen": [],
+     "wenn": [
+      "!raetsel:r_tasten9"
+     ],
+     "raetsel": "r_tasten9"
+    },
+    {
+     "id": "luft9",
+     "text": "„Luft rein“ spielen",
+     "zeilen": [],
+     "wenn": [
+      "verhoer:v_habicht9"
+     ],
+     "raetsel": "r_luft9"
+    }
+   ]
+  },
+  {
+   "id": "glastuer9",
+   "ort": "am_teewagen",
+   "titel": "Die Glastür zum Tagesraum",
+   "text": [
+    "Drinnen ist es dunkel geworden. Drei Köpfe stecken über dem Kartentisch zusammen."
+   ],
+   "wenn": [
+    "f_tasten9",
+    "!f_rat9"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen9",
+     "text": "Näher herangehen und zuhören",
+     "zeilen": [],
+     "raetsel": "l_rat9"
+    }
+   ]
+  },
+  {
+   "id": "fernrohr9",
+   "ort": "am_fernrohr",
+   "titel": "Das Beobachtungsbuch",
+   "text": [
+    "Auf dem Stativ liegt ein Stapel Zettel. Auf jedem steht, was Frau Nothnagel heute auf der Tannenhöhe gesehen hat. Nur die Uhrzeit fehlt."
+   ],
+   "wenn": [
+    "ereignis:elf9"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen9",
+     "text": "Die Zettel ordnen",
+     "zeilen": [],
+     "raetsel": "r_protokoll9"
+    }
+   ]
+  },
+  {
+   "id": "wagen9",
+   "ort": "flur_mitte",
+   "titel": "Ein Quietschen im Flur",
+   "text": [
+    "Der Wäschewagen steht nicht mehr da, wo er vorhin stand. Weiter hinten quietscht ein Rad."
+   ],
+   "wenn": [
+    "raetsel:r_luft9",
+    "!raetsel:l_wenk9"
+   ],
+   "handgriffe": [
+    {
+     "id": "folgen9",
+     "text": "Dem Quietschen folgen",
+     "zeilen": [],
+     "raetsel": "l_wenk9"
+    }
+   ]
+  },
+  {
+   "id": "sessel9",
+   "ort": "sessel_fenster",
+   "titel": "Heddas Sessel",
+   "text": [
+    "Vier Dellen im Teppich. Vom Polster aus sieht man die Tannenhöhe, den Mast und das rote Licht. Und wenn man die Augen zumacht, hört man das ganze Haus."
+   ],
+   "wenn": [
+    "f_warten9",
+    "!raetsel:r_schritte9"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen9",
+     "text": "Sich hineinsetzen und nichts tun",
+     "zeilen": [],
+     "raetsel": "r_schritte9"
+    }
+   ]
+  },
+  {
+   "id": "hedda9s",
+   "ort": "zimmer_mitte",
+   "titel": "Hedda Seidel",
+   "text": [
+    "Sie steht zwischen dir und der Tür. Die Tür ist offen. Es wären nur drei Schritte."
+   ],
+   "wenn": [
+    "ereignis:kommt9",
+    "!raetsel:r_hedda9"
+   ],
+   "handgriffe": [
+    {
+     "id": "sitzen9",
+     "text": "Sitzen bleiben",
+     "zeilen": [],
+     "raetsel": "r_hedda9"
+    }
+   ]
+  },
+  {
+   "id": "nachmittag9",
+   "ort": "hocker_mischpult",
+   "titel": "Auf dem Hocker, ihr gegenüber",
+   "text": [
+    "Der Hocker ist auf die Größe einer großen Frau eingestellt. Marcy muss hier früher oft gesessen haben."
+   ],
+   "wenn": [
+    "thema:hedda_buecher9",
+    "thema:hedda_mittwoch9",
+    "f_abschied9",
+    "a9_frage",
+    "!a9_antwort"
+   ],
+   "handgriffe": [
+    {
+     "id": "frage9",
+     "text": "„Was wollte Marcy heute wissen?“",
+     "zeilen": [],
+     "raetsel": "r_frage9"
+    }
+   ]
+  },
+  {
+   "id": "band9",
+   "ort": "waeschewagen",
+   "titel": "Ein Tonbandgerät zwischen Laken",
+   "text": [
+    "Auf der großen Spule ist der Nachmittag in der Kulisse, neunzehnhunderteinundsechzig. Auf der kleinen ist, was fehlt."
+   ],
+   "wenn": [
+    "m_maschine9",
+    "!raetsel:r_band9"
+   ],
+   "handgriffe": [
+    {
+     "id": "kleben9",
+     "text": "Das Stück wieder einsetzen",
+     "zeilen": [],
+     "raetsel": "r_band9"
+    }
+   ]
+  },
+  {
+   "id": "rechnung9",
+   "ort": "an_der_schreibmaschine",
+   "titel": "Die Rechnung von heute",
+   "text": [
+    "Ausschnittbüro, Tannenhöhe. An Fräulein H. Seidel, Station drei. Drei Zeilen und ein Strich."
+   ],
+   "wenn": [
+    "ereignis:buechse9",
+    "!raetsel:r_rechnung9"
+   ],
+   "handgriffe": [
+    {
+     "id": "rechnen9",
+     "text": "Nachrechnen",
+     "zeilen": [],
+     "raetsel": "r_rechnung9"
+    }
+   ]
+  },
+  {
+   "id": "telefon9",
+   "ort": "pforte_1",
+   "titel": "Das graue Telefon",
+   "text": [
+    "Es ist halb sechs. „Rosi Sacht fischt“, sagt Marlies. „Wer fischt, ist um diese Zeit schon fast wieder müde.“ Auf dem ganzen Flur steht jede Tür einen Spalt weit offen."
+   ],
+   "wenn": [
+    "ereignis:abschied9",
+    "!ereignis:rosi9"
+   ],
+   "handgriffe": [
+    {
+     "id": "waehlen9",
+     "text": "Die Nummer vom zweiten Telefon wählen",
+     "zeilen": [
+      "Du wählst. Die Scheibe schnurrt. Hedda hält den Hörer mit beiden Händen, und Marlies hält Hedda."
+     ],
+     "gibt": [
+      "m_waehlt9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mantel9b",
+   "ort": "kleiderschrank_hedda",
+   "titel": "Der warme Mantel",
+   "text": [
+    "Hedda schlüpft hinein, erst links, dann rechts. Er passt. Er hat elf Jahre lang gewartet und ist kein bisschen beleidigt. Am obersten Knopf baumelt das Schild aus dem Laden."
+   ],
+   "wenn": [
+    "ereignis:rosi9",
+    "!m_schild9"
+   ],
+   "handgriffe": [
+    {
+     "id": "schnitt9",
+     "text": "Das Schild abschneiden",
+     "zeilen": [
+      "Frau Brenner reicht dir die Verbandschere. Es wird still im Zimmer. Du setzt an, ein kleiner Schnitt, und das Schild fällt auf den Teppich."
+     ],
+     "gibt": [
+      "m_schild9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hinaus9s",
+   "ort": "am_gaestebuch",
+   "titel": "Eine Spalte, die es nicht gibt",
+   "text": [
+    "Name, Uhrzeit, zu wem, warum. Hedda hat den Stift in der Hand. Sie weiß nicht, wohin damit."
+   ],
+   "wenn": [
+    "wahl:mantel9e=ich9b|wahl:mantel9e=hedda9b",
+    "!ereignis:hinaus9"
+   ],
+   "handgriffe": [
+    {
+     "id": "lineal9",
+     "text": "Herrn Wachsmuth um sein Lineal bitten",
+     "zeilen": [
+      "Er zieht den Strich selbst. Er braucht zwei Anläufe, weil seine Hand zittert. Darüber schreibt er in Druckbuchstaben: „Hinaus“."
+     ],
+     "gibt": [
+      "m_lineal9"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "wachsmuth",
+   "gruss": [
+    "Hinter der Pforte sitzt ein Mann mit Schnurrbart und Uniformjacke. Er hält einen Bleistift wie eine Angel.",
+    {
+     "wer": "wachsmuth",
+     "text": "Guten Abend. Name, Uhrzeit, zu wem und warum. Das Warum ist mir das Liebste."
+    }
+   ],
+   "themen": [
+    {
+     "id": "wachsmuth_warum9",
+     "frage": "Warum steht im Gästebuch eine Spalte „Warum“?",
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Die habe ich selbst dazugemalt. Zwanzig Jahre lang wusste ich, wer kommt und wann. Und ich wusste trotzdem nichts."
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Die meisten schreiben „Darum“. Aber einmal im Monat schreibt jemand etwas Richtiges. Dann habe ich die ganze Nacht etwas davon."
+      }
+     ]
+    },
+    {
+     "id": "wachsmuth_wort9",
+     "frage": "Kommen Sie mit dem Kreuzworträtsel voran?",
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Mir fehlt ein Wort. „Man sieht es und sagt nichts.“ Neun Buchstaben."
+      },
+      {
+       "wer": "marlies",
+       "text": "Schweigen."
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Das hatte ich auch. Aber dann passt „Kuchen“ nicht mehr."
+      }
+     ]
+    },
+    {
+     "id": "wachsmuth_dame9",
+     "frage": "Wer hat sich heute um zwanzig nach drei eingetragen?",
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Na, die Dame neben Ihnen. M. E., Marlies Engel. Sie kommt ja jede Woche."
+      },
+      {
+       "wer": "marlies",
+       "text": "Donnerstags."
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Eben. Ich dachte noch: Da hat sich aber jemand im Tag geirrt."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie ihr Gesicht gesehen?"
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Schal bis hier, dunkle Brille, und nur einen Handschuh an. Gesagt hat sie bloß „Danke“."
+      },
+      "Er legt den Bleistift hin.",
+      {
+       "wer": "wachsmuth",
+       "text": "Ich habe danach nur so dagesessen. Und dann habe ich das Licht ausgemacht. Um halb vier am Nachmittag. Fragen Sie mich nicht, warum."
+      }
+     ],
+     "gibt": [
+      "f_dame9"
+     ],
+     "wenn": [
+      "a9_me"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_haus_am_hang"
+     ],
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "H. S.? Das wäre Fräulein Seidel. Die bekommt nur Post, die von unten kommt."
+      },
+      {
+       "wer": "ich",
+       "text": "Aus der Stadt?"
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Aus dem Keller."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "wachsmuth",
+     "text": "Tut mir leid. Haben Sie es auch mit fünf Buchstaben?"
+    },
+    {
+     "wer": "wachsmuth",
+     "text": "Eingetragen wird im Buch. Bei mir wird nur geraten."
+    }
+   ],
+   "wenn": [
+    "!ereignis:leer9"
+   ]
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner steht vor dem Dienstplan. In jedem Feld steht ihr eigener Name. Sie liest ihn trotzdem noch einmal durch.",
+    {
+     "wer": "brenner",
+     "text": "Da sind Sie ja. Schuhe abklopfen, bitte, und leise. Nicht wegen der Bewohner. Wegen Fräulein Seidel. Die sagt mir sonst morgen, welche Größe Sie haben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "brenner_wach9",
+     "frage": "Ist sie noch wach?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Sie ist immer wach. Um zehn mache ich ihre Tür auf und wieder zu, damit sie weiß, dass ich da bin. Sie weiß es natürlich vorher."
+      }
+     ]
+    },
+    {
+     "id": "brenner_milo9",
+     "frage": "Wie geht es Milo?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Er hat sein Radio in einen Rucksack gebaut. Er sagt, morgen Abend braucht er es unterwegs. Er sagt nicht, wohin."
+      },
+      "Sie sieht dich an. Du siehst den Dienstplan an.",
+      {
+       "wer": "brenner",
+       "text": "Aha. Darüber reden wir noch."
+      }
+     ]
+    },
+    {
+     "id": "brenner_nachts9",
+     "frage": "Was macht sie die ganze Nacht?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Zuhören. Um halb eins hustet Herr Habicht. Um zwei geht Frau Nothnagel ans Fenster. Fräulein Seidel sagt es mir über die Rufanlage, bevor es passiert."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Pst. Gehen Sie nur. Letzte Tür links."
+    }
+   ],
+   "wenn": [
+    "ereignis:eintrag9",
+    "!ereignis:leer9"
+   ]
+  },
+  {
+   "person": "wachsmuth",
+   "gruss": [
+    "Herr Wachsmuth füllt ein Kästchen aus. Dann radiert er es wieder. Es war kein Buchstabe, es war ein Herzchen."
+   ],
+   "themen": [
+    {
+     "id": "wachsmuth_hinaus9",
+     "frage": "Hat heute Abend jemand das Haus verlassen?",
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Hinein darf nur, wer im Buch steht. Hinaus hat noch nie jemand gefragt. Dafür habe ich gar keine Spalte."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_haken9"
+     ],
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Da hing noch nie einer."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das Schild?"
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Das ist Dekoration."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_bademantel9"
+     ],
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Der gehört mir."
+      },
+      {
+       "wer": "ich",
+       "text": "Er ist rosa. Und er hört Ihnen an den Ellbogen auf."
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Ich friere nur oben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a9_me"
+     ],
+     "zeilen": [
+      {
+       "wer": "wachsmuth",
+       "text": "Um zu fragen. Das hat mir gefallen. Als sie ging, habe ich gefragt, ob sie eine Antwort bekommen hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "wachsmuth",
+       "text": "Sie hat wieder „Danke“ gesagt. Aber anders."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "wachsmuth",
+     "text": "Dazu steht nichts in meinem Rätsel."
+    },
+    {
+     "wer": "wachsmuth",
+     "text": "Ich bin nur die Tür."
+    }
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "id": "wachsmuth#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt auf der Bettkante, sehr gerade, die Kanne auf dem Schoß. Sie sitzt da wie in einem Wartezimmer."
+   ],
+   "themen": [
+    {
+     "id": "marlies_mittwoch9",
+     "frage": "Was hat sie über den Mittwoch gesagt?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich wollte einmal an einem Mittwoch kommen. Da hat sie gesagt: Mittwochs bin ich nicht da. Ich habe gedacht, es ist ein Scherz. Hedda macht einen Scherz im Jahrzehnt."
+      },
+      {
+       "wer": "ich",
+       "text": "Es war ein Mittwoch, damals auf der Tannenhöhe."
+      },
+      "Marlies sieht auf die Kanne.",
+      {
+       "wer": "marlies",
+       "text": "Ja. Es war ein Mittwoch."
+      }
+     ]
+    },
+    {
+     "id": "marlies_worueber9",
+     "frage": "Worüber reden Sie donnerstags mit ihr?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Über Kaffee. Ob er stärker ist als vorige Woche. Er ist immer gleich. Darüber kann man sehr lange reden."
+      },
+      {
+       "wer": "ich",
+       "text": "Und über früher?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich habe sie nie gefragt, und sie hat mich nie gefragt. Wir haben beide gedacht, das wäre höflich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_spalten9"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "„Dem Kind.“ So nennt sie die Frau vom Radio. Ich dachte immer, sie meint eine Nichte."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_buch59"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "„Danke, M. E.“ Vierzig Jahre lang habe ich gedacht, sie nimmt es mir übel. Und dabei hat sie sich bedankt. In einem Buch, in das nie jemand sieht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a9_me"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Marcy Ellison und ich. Wir teilen uns zwei Buchstaben. Hoffentlich nicht noch mehr."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_im_haus9"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Dann hört sie uns jetzt."
+      },
+      "Sie wendet sich zur Zimmerdecke.",
+      {
+       "wer": "marlies",
+       "text": "Hedda, das ist kindisch."
+      },
+      "Die Zimmerdecke denkt darüber nach."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Ich weiß es nicht. Ich habe ja nie gefragt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Der Kaffee hält bis zwei. Danach kann ich für nichts garantieren."
+    }
+   ],
+   "wenn": [
+    "ereignis:leer9",
+    "!ereignis:elf9"
+   ]
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner hat den Bericht vor sich. „Schnee“, steht darin. Darunter hat sie angefangen zu schreiben und wieder aufgehört."
+   ],
+   "themen": [
+    {
+     "id": "brenner_bisher9",
+     "frage": "Ist sie früher schon einmal verschwunden?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Nein."
+      },
+      "Es kommt zu schnell. Sie merkt es selbst.",
+      {
+       "wer": "brenner",
+       "text": "Nicht so lange."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_haken9"
+     ],
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Den Schlüssel suche ich auch schon eine Weile. Seit ungefähr drei Jahren. Immer zwischen elf und zehn nach elf. Da suche ich sehr gründlich im Dienstplan."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_kuchen9"
+     ],
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Fräulein Seidel hat Kuchen geschnitten? Sie nimmt nicht einmal ein Messer für ihr Brötchen. Sie sagt, sie hat in ihrem Leben genug geteilt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Bis Mitternacht. Länger kann ich nicht wegsehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:leer9",
+    "!ereignis:elf9"
+   ],
+   "id": "brenner#2"
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Zwölf Lämpchen, elf dunkel. Frau Brenner sieht das zwölfte an wie jemanden, den sie gut kennt."
+   ],
+   "themen": [
+    {
+     "id": "brenner_zwoelf9",
+     "frage": "Welches Zimmer ist die Zwölf?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Keins. Wir haben elf Betten auf diesem Flur. Die Zwölf ist die Leitung für den Techniker. Die geht durch das ganze Haus."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer spricht da jede Nacht mit Ihnen?"
+      },
+      {
+       "wer": "brenner",
+       "text": "Ich habe immer „Guten Abend, Fräulein Seidel“ gesagt. Und sie hat „Guten Abend“ gesagt. Von wo, habe ich nie gefragt."
+      },
+      "Das Lämpchen flackert, als hätte es etwas gehört."
+     ],
+     "gibt": [
+      "f_zwoelf9"
+     ]
+    },
+    {
+     "id": "brenner_beunruhigt9",
+     "frage": "Sie haben gelächelt.",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Sie hat „Kind“ gesagt. Sie sagt es immer an derselben Stelle. Solange sie das sagt, ist ihr nicht kalt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_tasten9"
+     ],
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Ach du liebe Zeit. Und ich habe gedacht, er übt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Noch nicht Mitternacht. Suchen Sie weiter."
+    }
+   ],
+   "wenn": [
+    "ereignis:elf9",
+    "!ereignis:kommt9"
+   ],
+   "id": "brenner#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies schreibt noch. Sie schreibt so fest, dass man es im Flur hören müsste."
+   ],
+   "themen": [
+    {
+     "id": "marlies_satz9",
+     "frage": "Sie hat gefragt, ob sie etwas hätte sagen sollen.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Und Hedda?"
+      },
+      {
+       "wer": "ich",
+       "text": "Das steht nicht dabei."
+      },
+      {
+       "wer": "marlies",
+       "text": "Dann war es die falsche Antwort. Eine richtige hätte sie im Radio erzählt."
+      }
+     ],
+     "wenn": [
+      "a9_frage"
+     ]
+    },
+    {
+     "id": "marlies_ruhe9",
+     "frage": "„Danach ist Ruhe.“ Was meint sie?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Dass sie aufhört. Oder dass jemand anders anfängt."
+      },
+      "Sie sieht dich nicht an, als sie das sagt. Du sagst auch nichts. Es ist nicht dasselbe wie höflich."
+     ],
+     "wenn": [
+      "a9_leitung"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Gehen Sie nur. Ich bleibe am Radio. Falls sie wieder „Kind“ sagt."
+    }
+   ],
+   "wenn": [
+    "ereignis:elf9",
+    "!ereignis:kommt9"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "habicht",
+   "gruss": [
+    "Ein langer Herr mit Fliege sitzt am Klavier. Die Hände liegen im Schoß. Eine davon ist eben erst dort angekommen.",
+    {
+     "wer": "habicht",
+     "text": "Quirin Habicht. Ich darf es nicht stimmen. Sonst merken die anderen, wie sie singen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "habicht_ton9",
+     "frage": "Sie haben gerade einen Ton gespielt.",
+     "zeilen": [
+      {
+       "wer": "habicht",
+       "text": "Ich? Das Haus arbeitet. Holz."
+      },
+      {
+       "wer": "ich",
+       "text": "Es war ein Ton auf dem Klavier."
+      },
+      {
+       "wer": "habicht",
+       "text": "Auch das ist Holz."
+      }
+     ]
+    },
+    {
+     "id": "habicht_heddaweg9",
+     "frage": "Haben Sie Fräulein Seidel gesehen?",
+     "zeilen": [
+      {
+       "wer": "habicht",
+       "text": "Gesehen? Nein. Ich sehe schlecht. Fragen Sie Adele, die hat ein Fernrohr."
+      }
+     ],
+     "wenn": [
+      "ereignis:leer9"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_kuchen9"
+     ],
+     "zeilen": [
+      {
+       "wer": "habicht",
+       "text": "Ein Stück! Mit Serviette! Ich bin doch kein Tier."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "habicht",
+     "text": "Verzeihung, dafür bin ich zu alt."
+    },
+    {
+     "wer": "habicht",
+     "text": "Dieses C. Hören Sie das? Es klingt wie ein H. Seit Jahren. Und ich sitze daneben."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_habicht9"
+   ]
+  },
+  {
+   "person": "habicht",
+   "gruss": [
+    "Er summt vier Töne, jedes Mal ein bisschen zu tief. Er merkt es, und es macht ihm nichts aus. Das ist neu."
+   ],
+   "themen": [
+    {
+     "id": "habicht_unterschied9",
+     "frage": "Man sieht etwas und sagt nichts. Ist das nicht immer dasselbe?",
+     "zeilen": [
+      {
+       "wer": "habicht",
+       "text": "Ein Klavier hat auch immer dieselben Tasten."
+      },
+      {
+       "wer": "habicht",
+       "text": "Fragen Sie sich, wer davon etwas hat. Wenn nur der etwas davon hat, der schweigt, ist es falsch gestimmt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "habicht",
+     "text": "Fragen Sie nur. Ich habe heute Nacht meine höfliche Phase."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_habicht9",
+    "!ereignis:morgen9"
+   ],
+   "id": "habicht#2"
+  },
+  {
+   "person": "nothnagel",
+   "gruss": [
+    "Frau Nothnagel sitzt am Fernrohr. Sie ist sehr klein, und das Fernrohr ist sehr groß. Man weiß nicht gleich, wer hier wen hält.",
+    {
+     "wer": "nothnagel",
+     "text": "Adele Nothnagel, Vermessung. Sie stehen einen Meter vierzig von mir weg. Das ist angenehm. Bleiben Sie so."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nothnagel_sterne9",
+     "frage": "Sehen Sie sich die Sterne an?",
+     "zeilen": [
+      {
+       "wer": "nothnagel",
+       "text": "Sterne bewegen sich nicht vom Fleck. Der Berg da drüben schon. Seit einer Woche fahren die hinauf und hinunter wie die Ameisen."
+      }
+     ]
+    },
+    {
+     "id": "nothnagel_gesehen9",
+     "frage": "Haben Sie Fräulein Seidel gesehen?",
+     "zeilen": [
+      {
+       "wer": "nothnagel",
+       "text": "Durch dieses Gerät sehe ich nur, was weiter weg ist als achthundert Meter. So weit kommt sie in Hausschuhen nicht."
+      },
+      "Sie hat es vorhin ausgerechnet, sagt sie. Nur aus Interesse."
+     ],
+     "wenn": [
+      "ereignis:leer9"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_tasten9"
+     ],
+     "zeilen": [
+      {
+       "wer": "nothnagel",
+       "text": "Ein sauberer Plan. Wer hat ihn denn gezeichnet?"
+      },
+      {
+       "wer": "ich",
+       "text": "Es steht Ihr Name darunter."
+      },
+      {
+       "wer": "nothnagel",
+       "text": "Dann ist er erst recht sauber."
+      }
+     ],
+     "gibt": [
+      "m_zirkel9"
+     ]
+    },
+    {
+     "fakt": [
+      "f_kuchen9"
+     ],
+     "zeilen": [
+      {
+       "wer": "nothnagel",
+       "text": "Im Dunkeln schmeckt er besser. Man sieht nicht, wie viel noch da ist."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nothnagel",
+     "text": "Das liegt außerhalb meines Messbereichs."
+    }
+   ],
+   "wenn": [
+    "!ereignis:keller9"
+   ]
+  },
+  {
+   "person": "wenk",
+   "gruss": [
+    "Ein kleiner Mann mit Hosenträgern spielt Karten gegen drei leere Stühle. Es sieht nicht gut für ihn aus.",
+    {
+     "wer": "wenk",
+     "text": "Wenk. Rohrpost, dreißig Jahre. Setzen Sie sich, aber nicht auf Adele."
+    }
+   ],
+   "themen": [
+    {
+     "id": "wenk_post9",
+     "frage": "Was schickt man denn mit der Rohrpost?",
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Alles, was hineinpasst und nicht atmet. Einmal eine Schildkröte. Die hat aber geatmet. Das gab ein Gespräch."
+      }
+     ]
+    },
+    {
+     "id": "wenk_laken9",
+     "frage": "Gehört Ihnen der Wäschewagen im Flur?",
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Ich schiebe ihn gern ein bisschen. Für den Kreislauf."
+      },
+      {
+       "wer": "ich",
+       "text": "Mitten in der Nacht?"
+      },
+      {
+       "wer": "wenk",
+       "text": "Mein Kreislauf hat Spätschicht."
+      }
+     ],
+     "wenn": [
+      "ereignis:leer9"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rat9"
+     ],
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Das war ein Kartenspiel. Wenn ich „Ich fahre“ sage, dann heißt das Herz."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "wenk",
+     "text": "Pik. Ich meine: Weiß ich nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:keller9"
+   ]
+  },
+  {
+   "person": "wenk",
+   "gruss": [
+    "Herr Wenk poliert eine Büchse. Man kann sich darin sehen. Du siehst müde aus."
+   ],
+   "themen": [
+    {
+     "id": "wenk_finden9",
+     "frage": "Wie findet man jemanden, der alles hört?",
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Gar nicht."
+      },
+      "Er haucht das Messing an.",
+      {
+       "wer": "wenk",
+       "text": "Bei der Rohrpost habe ich eins gelernt. Man läuft der Büchse nicht nach. Man setzt sich dahin, wo sie ankommt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wo kommt Fräulein Seidel an?"
+      },
+      {
+       "wer": "wenk",
+       "text": "Wo es still ist. Und wo es warm ist. Und wo sie den Mast sieht."
+      }
+     ],
+     "gibt": [
+      "f_warten9"
+     ]
+    },
+    {
+     "id": "wenk_rohre9",
+     "frage": "Wohin führen die vier Rohre?",
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Eins in die Teeküche. Drei zu Detlef. Vier ist verstopft, seit der Schildkröte."
+      },
+      {
+       "wer": "ich",
+       "text": "Und zwei?"
+      },
+      {
+       "wer": "wenk",
+       "text": "Zwei geht hinauf. Das hier war früher das Wohnheim für die Leute vom Fernsehen. Elfhundert Meter Rohr, und nie hat es jemand abgestellt. Donnerstags um vier kommt eine Rechnung herunter."
+      },
+      {
+       "wer": "wenk",
+       "text": "Fräulein Seidel klebt eine Marke darauf, und ich schicke sie zurück. Seit vierzig Jahren."
+      }
+     ],
+     "gibt": [
+      "f_rohr9"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_haus_am_hang"
+     ],
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Zwei Cent. Jede Woche. Ich habe mal gesagt: Runden Sie doch auf. Da hat sie drei Tage nicht mit mir geredet."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zettel9"
+     ],
+     "zeilen": [
+      {
+       "wer": "wenk",
+       "text": "Sie hat immer ein paar Zettel in der Tasche. Meiner heißt: „Sie pfeifen schon wieder.“"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "wenk",
+     "text": "Das passt in keine Büchse."
+    }
+   ],
+   "wenn": [
+    "ereignis:keller9"
+   ],
+   "id": "wenk#2"
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda hält die Tasse mit beiden Händen. Sie trinkt nicht. Sie hört ihr zu, wie sie abkühlt."
+   ],
+   "themen": [
+    {
+     "id": "hedda_mittwoch9",
+     "frage": "Warum sind Sie mittwochs nicht da?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Weil am Mittwoch einmal jemand gestorben ist, und ich habe zugehört. Seitdem halte ich mir den Tag frei."
+      },
+      {
+       "wer": "ich",
+       "text": "Seit fünfundsechzig Jahren?"
+      },
+      {
+       "wer": "hedda",
+       "text": "Es sind ja nur die Mittwoche. Das macht zusammen neun Jahre. Neunzig bin ich also höchstens."
+      }
+     ]
+    },
+    {
+     "id": "hedda_buecher9",
+     "frage": "Was steht in den neunundneunzig Büchern?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Was fehlt. Wem es fehlt. Und wo es liegt."
+      },
+      {
+       "wer": "ich",
+       "text": "Von allem, was das Kontor je abgeschnitten hat?"
+      },
+      {
+       "wer": "hedda",
+       "text": "Von allem seit Fräulein Falk. Ihre Zettel habe ich nachgetragen, das hat einen Winter gedauert. Da oben liegen einundvierzig Tonnen, junger Mensch. Ohne die Bücher ist das Papier. Mit den Büchern ist es Post."
+      },
+      {
+       "wer": "marlies",
+       "text": "Und warum hast du das niemandem gesagt?"
+      },
+      {
+       "wer": "hedda",
+       "text": "Es hat niemand gefragt."
+      }
+     ],
+     "gibt": [
+      "a9_buecher"
+     ]
+    },
+    {
+     "id": "hedda_cent9",
+     "frage": "Warum fehlen auf jeder Rechnung zwei Cent?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Das Kind kann rechnen. Besser als ich."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann ist es Absicht."
+      },
+      {
+       "wer": "hedda",
+       "text": "Zwei Cent sind zu wenig für eine Mahnung. Und zu viel, um nichts zu sagen. Es ist genau so viel, dass man zurückschreiben muss."
+      },
+      {
+       "wer": "hedda",
+       "text": "Früher stand noch „Liebe Hedda“ darüber. Dann hat sie das weggelassen. Dann „Viele Grüße“. Am Ende war nur noch das übrig, was fehlt."
+      },
+      "Sie sieht zum Mast hinüber.",
+      {
+       "wer": "hedda",
+       "text": "Auf die Rückseite der Marke schreibe ich immer etwas. Das Wetter meistens."
+      }
+     ],
+     "gibt": [
+      "a9_zwei_cent"
+     ],
+     "wenn": [
+      "thema:hedda_buecher9"
+     ]
+    },
+    {
+     "id": "hedda_umschlag9",
+     "frage": "Ich habe gestern einen schwarzen Umschlag bekommen.",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Geben Sie her."
+      },
+      "Sie macht ihn nicht auf. Sie hält ihn ans Ohr und schüttelt ihn. Einmal, wie ein Ei.",
+      {
+       "wer": "hedda",
+       "text": "Ein Blatt. Ein ganzes, einmal gefaltet, beide Seiten beschrieben. Und etwas Kleines aus Metall, mit einem Gelenk."
+      },
+      {
+       "wer": "marlies",
+       "text": "Eine Brille?"
+      },
+      {
+       "wer": "hedda",
+       "text": "Eine Schere. Meine. Vorher war es die von Fräulein Falk."
+      },
+      "Sie gibt dir den Umschlag zurück. Er ist nicht schwerer geworden. Es kommt dir nur so vor.",
+      {
+       "wer": "hedda",
+       "text": "Sie macht Ihnen einen Antrag. So eine Schere bekommt man nur einmal. Und man bekommt sie immer dann, wenn man gerade etwas gesehen und nichts gesagt hat."
+      }
+     ],
+     "gibt": [
+      "f_abschied9",
+      "a9_schere_im_umschlag"
+     ],
+     "wenn": [
+      "thema:hedda_buecher9"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_bademantel9"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Der gehört Detlef. Rosa steht ihm."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_habicht9"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Ich weiß. Alle denken, ich weiß es nicht. Quirin spielt extra falsch, damit es nach Zufall klingt. Das kostet ihn sehr viel Kraft."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zettel9"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Sie atmen immer noch zu laut. Aber inzwischen stört es mich weniger."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a9_leitung"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "„Danach ist Ruhe.“ Ja. Das habe ich auch gehört. Die Stelle davor habe ich lieber überhört."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "sd_tonband"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Fünf Stunden, und ich hätte jemanden warnen können. Ich habe die Aussteuerung nachgestellt. Er hat ein bisschen gescheppert."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_mantel9"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Marlies kauft mir jedes Jahr etwas für draußen. Mützen habe ich elf."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a7_hedda"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Buch neunundfünfzig. Sie wusste es, und ich wusste, dass sie es wusste. Wir haben zwanzig Jahre lang donnerstags darüber geschwiegen. Es war sehr laut."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Fragen Sie genauer. Ich höre gut, aber ich rate schlecht."
+    },
+    {
+     "wer": "hedda",
+     "text": "Pst. Jetzt hustet gleich Quirin."
+    },
+    "Weiter hinten hustet jemand."
+   ],
+   "wenn": [
+    "ereignis:mitternacht9",
+    "!ereignis:rosi9"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies rührt in einer Tasse, in der gar kein Zucker ist."
+   ],
+   "themen": [
+    {
+     "id": "marlies_antwort9",
+     "frage": "Hedda hat ihr nicht geantwortet.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Und das Kind hat „Danke“ gesagt. Das kenne ich. Wenn jemand einem die Tür zumacht, bedankt man sich, damit es nicht so aussieht."
+      }
+     ],
+     "wenn": [
+      "a9_antwort"
+     ]
+    },
+    {
+     "id": "marlies_dose9",
+     "frage": "Fragen Sie sie nach der Dose?",
+     "zeilen": [
+      "Marlies nimmt die Dose und stellt sie Hedda auf die Decke. Das Etikett zeigt nach oben.",
+      {
+       "wer": "marlies",
+       "text": "Hedda. Was ist da drin?"
+      },
+      "Das ist, soweit du weißt, die erste Frage seit fünfundsechzig Jahren, die nichts mit Kaffee zu tun hat."
+     ],
+     "gibt": [
+      "m_gefragt9"
+     ],
+     "wenn": [
+      "a9_antwort"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Später. Sie ist gerade erst gekommen."
+    }
+   ],
+   "wenn": [
+    "ereignis:mitternacht9",
+    "!ereignis:vierzig9"
+   ],
+   "id": "marlies#3"
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda sieht jünger aus als vorhin. Vielleicht um einen Mittwoch."
+   ],
+   "themen": [
+    {
+     "id": "hedda_zeugnis9",
+     "frage": "Wie ging Rosi Sachts Zeugnis weiter?",
+     "zeilen": [
+      "Hedda stellt die Tasse ab. Es macht kein Geräusch, und das liegt nicht an der Tasse.",
+      {
+       "wer": "hedda",
+       "text": "Das war mein erster. Man vergisst seinen ersten Schnitt nicht. Buch vierunddreißig, die zweite Zeile. „Hier“ heißt hier."
+      }
+     ]
+    },
+    {
+     "id": "hedda_wer9",
+     "frage": "Wer hat Quasts letztes Blatt hinausgetragen?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Lenz."
+      },
+      "Marlies setzt sich.",
+      {
+       "wer": "hedda",
+       "text": "In der linken Manteltasche. Es hat bei jedem Schritt geknistert. Lenz wollte es jemandem bringen, für den es bestimmt war. Das war anständig. Und am nächsten Morgen hat man im Haus jemanden gesucht, der schuld ist."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Lenz wusste nichts davon."
+      },
+      {
+       "wer": "hedda",
+       "text": "Ich hätte sagen müssen: Es war nicht Rosi. Dann hätte jeder gefragt: Wer dann? Ich wollte Lenz nicht verraten. Da stand auf einmal Fräulein Falk hinter mir."
+      },
+      {
+       "wer": "hedda",
+       "text": "Sie hat gesagt: Der erste Satz ist doch wahr. Mehr muss da gar nicht stehen. Und sie hat mir ihre Schere hingelegt."
+      },
+      "Der Mast blinkt. Niemand sagt etwas. Es ist kein gutes Schweigen, aber es ist ein ehrliches.",
+      {
+       "wer": "hedda",
+       "text": "Man fängt nicht an, weil man böse ist. Man fängt an, weil man jemanden mag und es sich leicht machen möchte."
+      }
+     ],
+     "gibt": [
+      "m_wer9"
+     ],
+     "wenn": [
+      "a9_zeugnis_ganz"
+     ]
+    },
+    {
+     "id": "hedda_florida9",
+     "frage": "Haben Sie jemals etwas nicht geschnitten?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Einen einzigen Brief. Neunzehnhundertsechsundachtzig, an einen Radiosender. Den habe ich so zur Post gebracht, wie er war. Mit allen Schreibfehlern."
+      },
+      {
+       "wer": "ich",
+       "text": "Was stand darin?"
+      },
+      {
+       "wer": "hedda",
+       "text": "Dass man das Kind einstellen soll. Sie weiß bis heute nicht, von wem er war. Sie hat mich nie gefragt."
+      },
+      "Sie hört sich selbst zu und verzieht das Gesicht.",
+      {
+       "wer": "hedda",
+       "text": "Ja. Schreiben Sie das auf."
+      }
+     ],
+     "wenn": [
+      "thema:hedda_zeugnis9"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a9_schere_im_umschlag"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Lassen Sie ihn noch zu. So etwas öffnet man nicht allein."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a9_vierzig"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "„Es würde sie nur kränken.“ Sieben Wörter ungefähr. Fräulein Falk war sehr sparsam."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_neunter_stuhl"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Der neunte Stuhl war immer der mit dem Rücken zur Tür. Auf dem merkt man nicht, wenn jemand geht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Fragen Sie morgen noch einmal. Nein. Morgen bin ich vielleicht nicht da."
+    },
+    {
+     "wer": "hedda",
+     "text": "Darüber muss ich erst schweigen. Dann weiß ich es."
+    }
+   ],
+   "wenn": [
+    "ereignis:vierzig9",
+    "!ereignis:rosi9"
+   ],
+   "id": "hedda#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_habicht9",
+   "person": "habicht",
+   "titel": "Herr Habicht spielt nur",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Herr Habicht, warum spielen Sie nachts einzelne Töne?"
+      }
+     ],
+     "hilfe": "Er sagt, die Töne haben nichts zu bedeuten. Es gibt einen Plan mit Nordpfeil.",
+     "behauptungen": [
+      {
+       "text": "Ich habe sechzig Jahre lang Klaviere gestimmt. Man hört nie ganz auf.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "In der Oper habe ich einmal während der Vorstellung gestimmt. Es hat Applaus gegeben. Für mich!"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das ist kein Zeichen. Das ist reine Nostalgie.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Mal fehlt mir das tiefe A, mal das hohe C. Das kommt und geht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Es kommt und geht mit mir. Hier ist der Plan dazu."
+        },
+        "Er nimmt das Blatt, sieht den Nordpfeil an und wird ein bisschen stolz.",
+        {
+         "wer": "habicht",
+         "text": "Sie hat drei Tage daran gezeichnet. Mit Zirkel."
+        }
+       ],
+       "bricht": [
+        "f_tasten9"
+       ]
+      },
+      {
+       "text": "Das C ist verstimmt. Darum spiele ich es öfter.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Ich hoffe jedes Mal, dass es sich entschuldigt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Was passiert hier jeden Abend um elf?"
+      }
+     ],
+     "hilfe": "Er tut, als ginge nachts niemand hinaus. Dagegen spricht ein blanker Haken.",
+     "behauptungen": [
+      {
+       "text": "Um elf kommt das Radio. Dann bin ich ganz Ohr.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Das ganze eine. Das andere ist aus Kunststoff."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Nachts geht hier niemand auf die Terrasse.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Viel zu glatt. Und viel zu dunkel. Und verboten ist es auch."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Der Haken für den Schlüssel ist blank gerieben. Jeden Abend nimmt ihn jemand herunter."
+        },
+        {
+         "wer": "habicht",
+         "text": "Detlef! Ich habe ihm gesagt, er soll die anderen auch polieren."
+        }
+       ],
+       "bricht": [
+        "f_haken9"
+       ]
+      },
+      {
+       "text": "Um elf suche ich immer meine Brille.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Zehn Minuten lang. Sie liegt jedes Mal woanders. Auf meiner Nase zum Beispiel."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Und wo ist Fräulein Seidel jetzt?"
+      }
+     ],
+     "hilfe": "Schnee auf einem Kragen, der noch nicht taut. Das war heute Abend.",
+     "behauptungen": [
+      {
+       "text": "Sie schläft. Wie wir alle.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Ich auch. Was Sie hier sehen, ist ein sehr lebhafter Traum."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das müssen Sie Adele fragen.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Adele wird sagen, Sie müssen mich fragen. Das kann dauern. Wir haben Zeit."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Fräulein Seidel hat heute keinen Fuß vor die Tür gesetzt.",
+       "mehr": [
+        {
+         "wer": "habicht",
+         "text": "Bei dem Wetter! In dem Alter! In Hausschuhen!"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Auf ihrem Bademantel lag um halb elf noch Schnee."
+        },
+        "Er sieht seine Hände an. Dann klappt er langsam den Deckel über die Tasten."
+       ],
+       "bricht": [
+        "f_bademantel9"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_tasten9",
+    "f_rat9",
+    "f_haken9"
+   ],
+   "gibt": [
+    "f_habicht9"
+   ],
+   "falsch": [
+    {
+     "wer": "habicht",
+     "text": "Davon verstehe ich nichts. Hören Sie lieber dieses C."
+    },
+    "Er drückt darauf. Man hört überhaupt nichts. „Sehen Sie?“, sagt er. „Seit heute Abend ist es ganz beleidigt.“"
+   ],
+   "abbruch": [
+    "Herr Habicht schläft ein, mitten im Satz und sehr gerade. Nach zwei Minuten macht er ein Auge auf. „Sind Sie noch da?“, fragt er. „Schade.“"
+   ],
+   "ende": [
+    {
+     "wer": "habicht",
+     "text": "Wir geben sie nicht her."
+    },
+    {
+     "wer": "habicht",
+     "text": "Vor drei Jahren ging Frau Ott aus Zimmer vier nachts in den Garten. Jemand hat es gemeldet. Danach bekam sie eine Tür, die piept. Sie ist nie wieder hinausgegangen. Auch nicht am Tag."
+    },
+    {
+     "wer": "habicht",
+     "text": "Fräulein Seidel geht jede Nacht um elf hinaus, elf Minuten lang. Adele sieht nach, ob es glatt ist. Ich spiele, damit keiner die Tür hört. Detlef sucht ein Wort. Und die Schwester sucht einen Schlüssel."
+    },
+    {
+     "wer": "ich",
+     "text": "Und heute?"
+    },
+    {
+     "wer": "habicht",
+     "text": "Heute hat sie gesagt: Da kommen zwei den Berg herauf, die wollen mich etwas fragen. Und zwar einen Tag zu früh."
+    },
+    {
+     "wer": "ich",
+     "text": "Wir wollen sie wirklich nur etwas fragen."
+    },
+    {
+     "wer": "habicht",
+     "text": "Ja. Das ist es ja, wovor sie Angst hat."
+    },
+    "Er rückt ein Stück auf der Klavierbank. Es ist eine Einladung.",
+    {
+     "wer": "habicht",
+     "text": "Vier Töne heißen „Luft rein“. Dann fährt Wenk. Aber eins sage ich Ihnen: Wer sie jagt, der kriegt sie nie."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_bank9",
+   "art": "handgriff",
+   "titel": "Der Nachmittag unter dem Schnee",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_bank9"
+   ],
+   "szene": {
+    "titel": "Der Nachmittag unter dem Schnee",
+    "auftrag": "Vor der Bank ist alles so geblieben, wie es um vier gefroren ist.",
+    "handgriff": "nahaufnahme",
+    "grund": "schnee",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "laub",
+      "x": 12,
+      "y": 22,
+      "gross": 1.0,
+      "dreh": 24,
+      "text": "Ein Blatt vom Herbst. Es hat hier mehr Zeit verbracht als mancher Besucher."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 88,
+      "y": 80,
+      "gross": 0.9,
+      "dreh": -14,
+      "text": "Eine Katze. Sie hat sich beide angehört und ist dann gegangen."
+     }
+    ],
+    "funde": [
+     {
+      "was": "schuhabdruck",
+      "x": 34,
+      "y": 38,
+      "gross": 1.2,
+      "dreh": 4,
+      "sicht": "lampe",
+      "id": "filz9",
+      "name": "Filzsohlen",
+      "text": "Hausschuhe, sehr klein, ordentlich nebeneinander. Hier hat jemand gesessen und die Füße nicht bewegt. Kein einziges Mal."
+     },
+     {
+      "was": "absatzabdruck",
+      "x": 62,
+      "y": 52,
+      "gross": 1.2,
+      "dreh": -8,
+      "sicht": "lampe",
+      "id": "absatz9",
+      "name": "Schmale Absätze",
+      "text": "Jemand hat davor gestanden. Die Absätze gehen einen Schritt vor und einen zurück, elfmal. Gesetzt hat sie sich nicht."
+     },
+     {
+      "was": "kruemel",
+      "x": 50,
+      "y": 78,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "kuchen9",
+      "name": "Krümel vom Napfkuchen",
+      "text": "Nur auf der Seite mit den Absätzen. Wer sitzt, hat nichts gegessen. Wer steht, hat alles gegessen, sogar die Krümel aufgepickt. Fast alle."
+     }
+    ],
+    "ende": "Zwischen den Hausschuhen und den Absätzen ist der Schnee glatt. Eine Armlänge breit. Keine von beiden ist hinübergegangen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kuchen9",
+   "art": "gitter",
+   "titel": "Wer war wann am Kuchen?",
+   "text": [
+    "Fünf Leute, fünf Teller in der Spüle. Alle haben gegessen, aber nicht alle dasselbe."
+   ],
+   "hilfen": [
+    "Zwei sind schnell verteilt: Wer packt ein, und wer kommt um fünf?",
+    "Herr Habicht kam nach fünf und vor Frau Nothnagel."
+   ],
+   "geloest": [
+    "Der erste Schnitt war um halb vier, und er ist schnurgerade. Zwei Stücke, eins davon für Besuch. Hedda hat Marcy Kuchen aufgeschnitten."
+   ],
+   "gibt": [
+    "f_kuchen9"
+   ],
+   "links": [
+    "Fräulein Seidel",
+    "Herr Wachsmuth",
+    "Herr Habicht",
+    "Frau Nothnagel",
+    "Herr Wenk"
+   ],
+   "rechts": [
+    "Um halb vier, zwei Stücke auf einmal",
+    "Um fünf, ein Stück, im Stehen",
+    "Um sechs, ein Stück, mit Serviette",
+    "Um acht, ein Stück, im Dunkeln",
+    "Um neun, ein Stück, gut eingewickelt"
+   ],
+   "hinweise": [
+    "Herr Wachsmuth verlässt die Pforte nur einmal am Tag. Um fünf, wenn das Telefon Pause hat.",
+    "Herr Wenk hat dreißig Jahre lang Büchsen verschickt. Er packt alles ein, bevor er es irgendwohin bringt.",
+    "Herr Habicht schwört, er sei erst nach Herrn Wachsmuth in der Küche gewesen.",
+    "Frau Nothnagel schwört, Herr Habicht sei vor ihr dort gewesen. Die Serviette lag noch da.",
+    "Fräulein Seidel hat als Einzige nichts geschrieben. Sie hat nur einen Punkt gemacht."
+   ]
+  },
+  {
+   "id": "r_buch9",
+   "art": "schloss",
+   "titel": "Welche Nummer hat das Buch von der Tannenhöhe?",
+   "text": [
+    "Hedda hat jedem Jahr ein Buch gegeben. Buch neunundneunzig ist das von diesem Jahr. Auf der Tannenhöhe war sie vor fünfundsechzig Jahren."
+   ],
+   "hilfen": [
+    "Die Nummer auf dem Rücken ist immer genau so alt wie Hedda.",
+    "Neunundneunzig weniger fünfundsechzig."
+   ],
+   "geloest": [
+    "Das ist es. Der Rücken ist dunkler als die anderen. Dieses Buch hat sie oft in der Hand gehabt."
+   ],
+   "loesung": "34"
+  },
+  {
+   "id": "r_tasten9",
+   "art": "zuordnen",
+   "titel": "Ein Haus mit achtundachtzig Tasten",
+   "text": [
+    "Am Rand steht: „Weiß ist Bergseite. Schwarz ist Talseite. Links ist links. Bitte nur einmal anschlagen, wir sind nicht taub.“"
+   ],
+   "hilfen": [
+    "Stell dich in den Flur und sieh zum Berg. Auf dieser Seite liegen Zimmer, Schwestern und Wintergarten.",
+    "Der Keller liegt links, die Pforte rechts. Beide zeigen ins Tal."
+   ],
+   "geloest": [
+    "Es stimmt. Als du bei Hedda warst, kam der tiefste Ton. An der Pforte ein hoher, schwarzer. Er sagt jemandem Bescheid, wo du gerade bist."
+   ],
+   "gibt": [
+    "f_tasten9"
+   ],
+   "links": [
+    "Die weiße Taste ganz links",
+    "Die weiße Taste in der Mitte",
+    "Die weiße Taste ganz rechts",
+    "Eine schwarze Taste links",
+    "Eine schwarze Taste rechts"
+   ],
+   "rechts": [
+    "Heddas Zimmer, die letzte Tür am Flur",
+    "Das Schwesternzimmer",
+    "Der Wintergarten, hinter dem Tagesraum",
+    "Der Keller, unter der schmalen Tür",
+    "Der Eingang mit der Pforte"
+   ]
+  },
+  {
+   "id": "l_rat9",
+   "titel": "Der Rat der Station drei",
+   "text": [
+    "Drei Leute mit zusammen zweihundertsiebenundsechzig Jahren flüstern. Bleib in Deckung."
+   ],
+   "hilfen": [
+    "Der Teewagen, das Aquarium und das grüne Sofa geben Deckung."
+   ],
+   "geloest": [
+    "„Wenn du spielst“, hat Herr Wenk gesagt. „Ich fahre.“ Im Flur steht ein Wäschewagen mit frischen Laken. Er ist sehr groß für so wenig Laken."
+   ],
+   "gibt": [
+    "f_rat9"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "an_den_karten",
+    "leute": [
+     "habicht",
+     "nothnagel",
+     "wenk"
+    ],
+    "schwer": "leicht",
+    "ich": "am_teewagen",
+    "saetze": [
+     {
+      "wer": "nothnagel",
+      "text": "Der Kombi ist um vier gefahren, bergauf. Seitdem steht nichts mehr am Tor."
+     },
+     {
+      "wer": "habicht",
+      "text": "Und die zwei bei ihr im Zimmer? Haben sie die Bücher?"
+     },
+     {
+      "wer": "nothnagel",
+      "text": "Sie haben Buch vierunddreißig. Die können rechnen, Quirin."
+     },
+     {
+      "wer": "wenk",
+      "text": "Ich fahre, wenn du spielst. Sie sagt, im Keller zieht es."
+     },
+     {
+      "wer": "habicht",
+      "text": "Noch nicht. Erst wenn die Luft rein ist."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "nothnagel",
+     "text": "Da steht jemand hinter dem Tee."
+    },
+    "Drei Köpfe drehen sich um. Dann spielen drei Leute sehr überzeugend Karten. Ohne Karten."
+   ]
+  },
+  {
+   "id": "r_luft9",
+   "art": "handgriff",
+   "titel": "Vier Töne für „Luft rein“",
+   "text": [],
+   "hilfen": [
+    "C, A, F und E. So hat auf der Tannenhöhe jede Sendung angefangen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Vier Töne für „Luft rein“",
+    "auftrag": "Herr Habicht summt vor. Eine Taste sagt nichts. Drück sie trotzdem.",
+    "handgriff": "klavier",
+    "melodie": [
+     "C5",
+     "A5",
+     "F5",
+     "E5:2",
+     "C5",
+     "A5",
+     "F5",
+     "E5:2"
+    ],
+    "tempo": 80,
+    "stumm": [
+     "C5"
+    ],
+    "versteck": {
+     "was": "zettel",
+     "farbe": "e8dcc0",
+     "name": "Unter dem C",
+     "text": "Da steckt ein gefalteter Zettel. Heddas Maschine, das kleine e hängt: „Lieber Herr Habicht, es ist nicht beleidigt. Es bewahrt nur etwas für mich auf. H. S.“ Darin liegt ein Schlüssel.",
+     "id": "zettel9"
+    },
+    "ende": "„Terrasse, nachts“, steht auf dem Anhänger. Herr Habicht drückt noch einmal das C. Es klingt wie ein C. Er holt sein Taschentuch heraus und sagt, es ziehe.",
+    "id": "r_luft9"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_protokoll9",
+   "art": "reihe",
+   "titel": "Ein Tag auf der Tannenhöhe",
+   "text": [
+    "„Uhrzeiten sind für Leute ohne Logik“, sagt Frau Nothnagel. „Lesen Sie, wer wem im Weg steht.“"
+   ],
+   "hilfen": [
+    "Zuerst steht nur der Kombi da. Zuletzt sind alle Stühle drinnen.",
+    "Der Lieferwagen parkt in Spuren. Also war der Kombi da schon fort."
+   ],
+   "geloest": [
+    "Neun mit Polster und siebenundzwanzig zum Klappen, hat Frau Nothnagel gezählt. Probegesessen hat nur eine einzige Person. Auf dem neunten blieb sie am längsten."
+   ],
+   "gibt": [
+    "a9_fernrohr"
+   ],
+   "teile": [
+    "Der Hof ist leer bis auf einen grauen Kombi.",
+    "Der Kombi fährt hinunter. Im Schnee bleiben zwei Spuren.",
+    "Ein goldener Lieferwagen hält genau in den zwei Spuren. Er bringt Stühle.",
+    "Der Kombi kommt zurück und muss warten. Der Hof ist voller Stühle.",
+    "Der Lieferwagen fährt ab. Hinter ihm geht die Schranke zu.",
+    "Im großen Fenster wird es hell. Jemand setzt sich auf jeden Stuhl, der Reihe nach."
+   ]
+  },
+  {
+   "id": "l_wenk9",
+   "titel": "Ein sehr schwerer Wagen voller Laken",
+   "text": [
+    "Herr Wenk schiebt. Bleib dahinter und lass ihm Zeit. Er ist sechsundachtzig."
+   ],
+   "hilfen": [
+    "Bleib stehen, wenn das Rad stehen bleibt.",
+    "Die Grünlilie, die Bank und der Fahrstuhl geben Deckung."
+   ],
+   "geloest": [
+    "Er fährt zur Kellertreppe. Unten geht ein Licht an. Dann ist es sehr lange still."
+   ],
+   "gang": {
+    "art": "folgen",
+    "wer": "wenk",
+    "start": "am_dienstplan",
+    "schwer": "leicht",
+    "ich": "am_teewagen",
+    "weg": [
+     {
+      "ort": "an_der_rufanlage",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_fahrstuhl",
+      "pause": 2
+     },
+     {
+      "ort": "vor_dem_zimmer",
+      "pause": 2,
+      "umdrehen": true
+     },
+     "kellertreppe"
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "wenk",
+     "text": "Ach, Sie sind es. Ich bringe nur die Laken ins Bett."
+    },
+    "Aus den Laken kommt ein leises, trockenes Husten. Herr Wenk hustet schnell hinterher."
+   ],
+   "verloren": [
+    "Das Quietschen ist weg. Nach einer Weile fängt es wieder an, genau an derselben Stelle wie vorhin."
+   ]
+  },
+  {
+   "id": "r_schritte9",
+   "art": "handgriff",
+   "titel": "Das ganze Haus in einem Sessel",
+   "text": [],
+   "hilfen": [
+    "Es fängt mit Schnee an. Dann kommt eine Glastür.",
+    "Nach dem Stein wird es weich, dann kommt Holz."
+   ],
+   "geloest": [
+    "Die Schwelle knarrt. Dann knarrt nichts mehr. Jemand steht im Dunkeln und atmet sehr leise. Leiser als du."
+   ],
+   "szene": {
+    "titel": "Das ganze Haus in einem Sessel",
+    "auftrag": "Licht aus. Jemand geht durch das Haus. Zeichne den Weg ein.",
+    "handgriff": "schritte",
+    "hoerer": "zimmer",
+    "weg": [
+     "terrasse",
+     "winter",
+     "tages",
+     "flur",
+     "zimmer"
+    ],
+    "gang": {
+     "takt": 0.95,
+     "schrittweite": 0.4
+    },
+    "raeume": [
+     {
+      "id": "zimmer",
+      "name": "Heddas Zimmer",
+      "boden": "teppich",
+      "x": 0,
+      "y": 0,
+      "b": 6,
+      "h": 5
+     },
+     {
+      "id": "schwester",
+      "name": "Schwestern",
+      "boden": "stein",
+      "x": 6,
+      "y": 0,
+      "b": 5,
+      "h": 5
+     },
+     {
+      "id": "tages",
+      "name": "Tagesraum",
+      "boden": "teppich",
+      "x": 11,
+      "y": 0,
+      "b": 8,
+      "h": 5
+     },
+     {
+      "id": "winter",
+      "name": "Wintergarten",
+      "boden": "stein",
+      "x": 19,
+      "y": 0,
+      "b": 6,
+      "h": 5
+     },
+     {
+      "id": "terrasse",
+      "name": "Terrasse",
+      "boden": "schnee",
+      "x": 19,
+      "y": 5,
+      "b": 6,
+      "h": 8
+     },
+     {
+      "id": "flur",
+      "name": "Flur",
+      "boden": "holz",
+      "x": 0,
+      "y": 5,
+      "b": 19,
+      "h": 3
+     },
+     {
+      "id": "kueche",
+      "name": "Teeküche",
+      "boden": "stein",
+      "x": 6,
+      "y": 8,
+      "b": 5,
+      "h": 5
+     },
+     {
+      "id": "eingang",
+      "name": "Eingang",
+      "boden": "stein",
+      "x": 11,
+      "y": 8,
+      "b": 8,
+      "h": 5
+     }
+    ],
+    "tueren": [
+     {
+      "von": "terrasse",
+      "nach": "winter",
+      "art": "glas"
+     },
+     {
+      "von": "terrasse",
+      "nach": "eingang",
+      "art": "tuer"
+     },
+     {
+      "von": "winter",
+      "nach": "tages",
+      "art": "glas"
+     },
+     {
+      "von": "tages",
+      "nach": "flur",
+      "art": "glas"
+     },
+     {
+      "von": "schwester",
+      "nach": "flur",
+      "art": "tuer"
+     },
+     {
+      "von": "kueche",
+      "nach": "flur",
+      "art": "tuer"
+     },
+     {
+      "von": "eingang",
+      "nach": "flur",
+      "art": "tuer"
+     },
+     {
+      "von": "flur",
+      "nach": "zimmer",
+      "art": "schwelle"
+     }
+    ],
+    "notizen": [
+     "Der Wintergarten hat Steinboden und eine Glastür auf jeder Seite.",
+     "Im Flur liegt Holz. Vor Heddas Tür knarrt die Schwelle, bei jedem, auch bei ihr.",
+     "Im Eingang ist Stein, und die Haustür ist aus schwerem Holz."
+    ],
+    "frage": "Wer geht da?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Hedda, in Filzpantoffeln"
+     },
+     {
+      "text": "Frau Brenner, in Turnschuhen",
+      "warum": "Frau Brenner macht große Schritte. Diese hier sind kaum länger als ein Schuh."
+     },
+     {
+      "text": "Herr Wenk, ohne Wagen",
+      "warum": "Herr Wenk pfeift. Er merkt es nur nicht."
+     }
+    ],
+    "id": "r_schritte9"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_hedda9",
+   "art": "handgriff",
+   "titel": "Drei Schritte bis zur Tür",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Drei Schritte bis zur Tür",
+    "auftrag": "Sie wartet darauf, dass du etwas sagst. Dann kann sie gehen.",
+    "handgriff": "befragen",
+    "person": "hedda",
+    "schritte": [
+     {
+      "art": "schweigen",
+      "miene": "misstrauisch",
+      "sekunden": 8,
+      "text": "Es ist Mittwoch. Mittwochs bin ich nicht da.",
+      "zeilen": [
+       "Sie wollen etwas fragen. Ihr Hals wird schon trocken.",
+       "Ihr linkes Knie knackt. Das sollten Sie ansehen lassen.",
+       "Da draußen hält ein Auto. Nein. Es fährt weiter."
+      ],
+      "antwort": "Hedda dreht sich um. „Sehen Sie“, sagt sie. „Alle reden.“ An der Tür bleibt sie stehen. Du machst den Mund wieder zu.",
+      "satz": "Hm. Das können nicht viele."
+     },
+     {
+      "art": "ton",
+      "miene": "ruhig",
+      "text": "Und wenn ich jetzt trotzdem wieder gehe?",
+      "antworten": [
+       {
+        "gut": 0,
+        "miene": "misstrauisch",
+        "text": "Dann muss Frau Brenner es melden.",
+        "antwort": "Mit so etwas sind schon ganz andere durch diese Tür gekommen."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "Dann suchen wir Sie noch einmal.",
+        "antwort": "Das glaube ich Ihnen. Sie sind sehr laut und sehr fleißig."
+       },
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "Dann halte ich Ihnen den Sessel warm.",
+        "antwort": "Oh. Das hat noch niemand gesagt. Und ich habe schon sehr viel gehört."
+       }
+      ]
+     }
+    ],
+    "satz": "Also gut. Rücken Sie. Der Sessel ist für mich allein gekauft worden, das sieht man ihm hoffentlich an. Wie spät ist es?"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_frage9",
+   "art": "handgriff",
+   "titel": "Elf Minuten auf einer Bank",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a9_antwort"
+   ],
+   "szene": {
+    "titel": "Elf Minuten auf einer Bank",
+    "auftrag": "Hedda erzählt vom Nachmittag. Hör zu und sieh hin.",
+    "handgriff": "befragen",
+    "person": "hedda",
+    "schritte": [
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Ich habe sie schon an der Kapelle gehört. Sie fährt immer im zweiten Gang, viel zu hoch."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Ich habe ihr Kuchen geschnitten. Sie ist so dünn geworden, das hört man an den Schritten."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Dann hat sie etwas gefragt, und ich habe ihr geantwortet."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Um vier ist sie gefahren. Das Tor hat sie offen gelassen."
+       }
+      ],
+      "antwort": "Nein. Sie haben recht. Ich habe etwas gesagt. Geantwortet habe ich nicht."
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Sie hat mich gefragt …",
+      "zeilen": [
+       "… es war sehr windig …",
+       "… man verhört sich ja auch einmal …",
+       "Marlies rückt mit dem Stuhl. Hedda sieht zu Boden."
+      ],
+      "antwort": "Sie nickt, sehr höflich, und nimmt das Wort, das du ihr hinhältst. Es ist nicht ihres. Ihr merkt es beide.",
+      "satz": "„Hätte ich damals etwas sagen sollen, Hedda?“"
+     }
+    ],
+    "satz": "Vierzig Jahre wartet sie damit. Und ich sage: Du bist zu früh, Kind. Es ist erst Mittwoch."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_band9",
+   "art": "handgriff",
+   "titel": "Der Nachmittag, ganz",
+   "text": [],
+   "hilfen": [
+    "Achte auf das Ticken. Ein Knacken ist noch kein Schnitt.",
+    "Sie fragt, ob jemand zuhört. Darauf gibt es eine Antwort."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Nachmittag, ganz",
+    "auftrag": "Such den Schnitt, und setz ein, was dort hingehört. Hör auf die Uhr.",
+    "handgriff": "tonband",
+    "saetze": [
+     {
+      "name": "Quast",
+      "text": "Heute Abend lese ich alles vor. Auch die Stellen, die Sie weggelassen haben.",
+      "wer": "quast"
+     },
+     {
+      "schnitt": true,
+      "name": "Die Dame",
+      "text": "Das ist sehr anständig von Ihnen. Hört uns hier jemand zu?",
+      "wer": "falk"
+     },
+     {
+      "name": "Die Dame",
+      "text": "Soll ich Ihnen das abtippen? Ich habe die Maschine dabei.",
+      "wer": "falk"
+     },
+     {
+      "knackt": true,
+      "name": "Quast",
+      "text": "Das wäre reizend! Meine Schrift ist eine Zumutung.",
+      "wer": "quast"
+     }
+    ],
+    "schnipsel": [
+     {
+      "nach": 1,
+      "name": "Dose: Regen, falsch",
+      "text": "Nur Fräulein Seidel. Die hört alles. Die sagt aber nichts.",
+      "wer": "quast"
+     },
+     {
+      "name": "Dose: Regen auf Blech",
+      "text": "Probe Regen, die dritte. Bitte Ruhe im Haus.",
+      "wer": "hedda",
+      "warum": "Hier tickt überhaupt keine Uhr. Das ist wirklich nur Regen."
+     },
+     {
+      "name": "Dose: Regen auf Laub",
+      "text": "Guten Abend, meine Damen und Herren. Es folgt der Wetterbericht.",
+      "wer": "marlies",
+      "warum": "Die Uhr tickt, aber sie klingt nach Studio und nicht nach Kulisse. Marlies wird rot. „Das hast du aufgehoben?“, fragt sie."
+     }
+    ],
+    "ende": "Die Uhr tickt durch. Zum ersten Mal seit fünfundsechzig Jahren hat dieser Nachmittag keine Lücke mehr. Hedda hebt den Finger. Es geht noch weiter.",
+    "id": "r_band9",
+    "kapitel": "geschichte_09"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_streifen9",
+   "art": "reihe",
+   "titel": "Vier schmale Streifen",
+   "text": [
+    "Zwischen den Seiten kleben vier Streifen Papier, quer durcheinander. Damit nicht einmal sie selbst es lesen konnte."
+   ],
+   "hilfen": [
+    "Vorher steht: „… hat vier Jahre lang mit dem Papier des Hauses gearbeitet.“ Der nächste Satz handelt von diesen vier Jahren.",
+    "Die Bitte steht ganz am Schluss."
+   ],
+   "geloest": [
+    "Auf jedem Streifen hängt das kleine e. Marlies liest es laut, vom ersten Wort bis zum Punkt. Hedda bewegt die Lippen mit."
+   ],
+   "gibt": [
+    "f_streifen9"
+   ],
+   "teile": [
+    "„In dieser Zeit hat nie ein Blatt gefehlt.“",
+    "„Auch das letzte hat nicht sie hinausgetragen.“",
+    "„Das weiß ich, denn ich habe gehört, wer es war.“",
+    "„Ich bitte das Haus, sie zu behalten.“"
+   ]
+  },
+  {
+   "id": "r_rechnung9",
+   "art": "schloss",
+   "titel": "Wie viel ist es wirklich?",
+   "text": [
+    "Acht Umschläge, schwarz, zu sechzig Cent. Neun Kissen zu zwei Euro. Eine Fahrt zum Haus am Hang, hin und zurück, drei Euro zwanzig. Schreib die Summe in Cent."
+   ],
+   "hilfen": [
+    "Die Umschläge kosten vier Euro achtzig.",
+    "Vier Euro achtzig, achtzehn Euro, drei Euro zwanzig."
+   ],
+   "geloest": [
+    "Sechsundzwanzig Euro. Unter dem Strich steht: sechsundzwanzig Euro. Du rechnest noch einmal. Es stimmt auf den Cent."
+   ],
+   "gibt": [
+    "a9_rechnung"
+   ],
+   "loesung": "2600"
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_bademantel9",
+    "f_weg9"
+   ],
+   "zeilen": [
+    "Der Bademantel kam nach euch herein. Durch die Haustür ist niemand mehr gegangen. Also hört sie gerade zu, wie ihr sie sucht."
+   ],
+   "gibt": [
+    "f_im_haus9"
+   ]
+  },
+  {
+   "aus": [
+    "a7_zeugnis",
+    "f_streifen9"
+   ],
+   "zeilen": [
+    "Du legst sie aneinander. Die Kanten passen auf den Millimeter. Aus einem Satz, der wie ein Verdacht klang, wird ein Zeugnis."
+   ],
+   "gibt": [
+    "a9_zeugnis_ganz"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_eintrag9",
+   "text": "Melde dich an der Pforte an.",
+   "hilfen": [
+    "Das Gästebuch liegt auf dem Lesepult, gegenüber von Herrn Wachsmuth.",
+    "Lies erst, wer heute vor dir da war. Dann schreib dich ein."
+   ],
+   "fertig": [
+    "ereignis:eintrag9"
+   ]
+  },
+  {
+   "id": "z_klopfen9",
+   "text": "Geh mit Frau Brenner zu Hedda.",
+   "hilfen": [
+    "Den Flur nach links, die letzte Tür. Auf dem Schild steht „H. Seidel“."
+   ],
+   "wenn": [
+    "ereignis:eintrag9"
+   ],
+   "fertig": [
+    "ereignis:leer9"
+   ]
+  },
+  {
+   "id": "z_spuren9",
+   "text": "Hedda ist fort, und um Mitternacht muss Frau Brenner es melden. Such, was hier nicht stimmt.",
+   "hilfen": [
+    "An der Garderobe war vorhin ein Haken leer. Ist er es noch?",
+    "Auf der Terrasse steht eine Bank mit einer freien Stelle.",
+    "In der Teeküche liegt ein halber Kuchen, den niemand angeschnitten hat."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "fertig": [
+    "f_bank9",
+    "f_kuchen9",
+    "f_bademantel9"
+   ]
+  },
+  {
+   "id": "z_buch9",
+   "text": "Neunundneunzig Kontobücher. Finde das von der Tannenhöhe.",
+   "hilfen": [
+    "Sieh dir zuerst das letzte Buch an. Auf dem Rücken steht eine Nummer, und die ist kein Zufall.",
+    "Hedda ist neunundneunzig, und das Buch von diesem Jahr heißt neunundneunzig. Auf der Tannenhöhe war sie vor fünfundsechzig Jahren."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "fertig": [
+    "f_buch34"
+   ]
+  },
+  {
+   "id": "z_pult9",
+   "text": "An Heddas altem Mischpult stehen elf Regler auf null und einer nicht.",
+   "hilfen": [
+    "Das Mischpult steht mitten in ihrem Zimmer. Schieb den zwölften Regler hoch und sei still."
+   ],
+   "wenn": [
+    "ereignis:leer9"
+   ],
+   "fertig": [
+    "f_leitung9"
+   ]
+  },
+  {
+   "id": "z_satz9",
+   "text": "Zwei Mitschriften, ein Unterschied. Was hat das Radio nicht gesendet?",
+   "hilfen": [
+    "Beide liegen im Notizbuch. Prüf die vom Mischpult.",
+    "In der einen stehen fünf Sätze, in der anderen vier."
+   ],
+   "wenn": [
+    "ereignis:elf9"
+   ],
+   "fertig": [
+    "a9_frage"
+   ]
+  },
+  {
+   "id": "z_ruf9",
+   "text": "Hedda spricht über die Rufanlage. Finde heraus, von wo.",
+   "hilfen": [
+    "Frau Brenner steht davor, im Flur."
+   ],
+   "wenn": [
+    "ereignis:elf9"
+   ],
+   "fertig": [
+    "f_zwoelf9"
+   ]
+  },
+  {
+   "id": "z_toene9",
+   "text": "Immer wenn du einen Raum betrittst, spielt Herr Habicht einen einzelnen Ton. Warum?",
+   "hilfen": [
+    "Auf dem Klavier im Tagesraum liegt ein Notenblatt ohne Noten."
+   ],
+   "wenn": [
+    "ereignis:elf9"
+   ],
+   "fertig": [
+    "f_tasten9"
+   ]
+  },
+  {
+   "id": "z_habicht9",
+   "text": "Sie verstecken Hedda. Alle zusammen. Rede mit Herrn Habicht.",
+   "hilfen": [
+    "Er sitzt am Klavier und hat die saubersten Fingernägel der Station."
+   ],
+   "wenn": [
+    "f_tasten9",
+    "f_rat9",
+    "f_haken9"
+   ],
+   "fertig": [
+    "verhoer:v_habicht9"
+   ]
+  },
+  {
+   "id": "z_rat9",
+   "text": "Im Tagesraum wird geflüstert. Hör zu, bevor sie dich hören.",
+   "hilfen": [
+    "Stell dich in den Flur, nahe an die Glastür. Beim Teewagen steht man gut."
+   ],
+   "wenn": [
+    "f_tasten9"
+   ],
+   "fertig": [
+    "f_rat9"
+   ]
+  },
+  {
+   "id": "z_luft9",
+   "text": "Spiel das Zeichen „Luft rein“. Dann fährt der Wäschewagen los.",
+   "hilfen": [
+    "Vier Töne, sagt Herr Habicht. Man kennt sie. Ein Zettel im Klavier erinnert daran.",
+    "Danach geh in den Flur und folge Herrn Wenk."
+   ],
+   "wenn": [
+    "verhoer:v_habicht9"
+   ],
+   "fertig": [
+    "raetsel:l_wenk9"
+   ]
+  },
+  {
+   "id": "z_wenk9",
+   "text": "Frag Herrn Wenk, wie man jemanden findet, der alles hört.",
+   "hilfen": [
+    "Er steht an der Rohrpost und poliert, was schon glänzt."
+   ],
+   "wenn": [
+    "ereignis:keller9"
+   ],
+   "fertig": [
+    "thema:wenk_finden9"
+   ]
+  },
+  {
+   "id": "z_warten9",
+   "text": "Hör auf zu suchen.",
+   "hilfen": [
+    "Ihr Sessel steht am Fenster. Setz dich hinein."
+   ],
+   "wenn": [
+    "f_warten9"
+   ],
+   "fertig": [
+    "raetsel:r_schritte9"
+   ]
+  },
+  {
+   "id": "z_hedda9",
+   "text": "Sie ist da. Verjag sie nicht.",
+   "hilfen": [
+    "Man soll fragen. Und dann soll man warten. Heute ist die Reihenfolge umgekehrt."
+   ],
+   "wenn": [
+    "ereignis:kommt9"
+   ],
+   "fertig": [
+    "raetsel:r_hedda9"
+   ]
+  },
+  {
+   "id": "z_reden9",
+   "text": "Es ist Donnerstag. Frag Hedda.",
+   "hilfen": [
+    "Fang mit etwas Kleinem an. Mit dem Mittwoch zum Beispiel. Oder mit zwei Cent."
+   ],
+   "wenn": [
+    "ereignis:mitternacht9"
+   ],
+   "fertig": [
+    "thema:hedda_buecher9",
+    "thema:hedda_mittwoch9",
+    "f_abschied9"
+   ]
+  },
+  {
+   "id": "z_besuch9",
+   "text": "Was hat Marcy gefragt, und was hat Hedda geantwortet?",
+   "hilfen": [
+    "Sieh Hedda an, wenn sie vom Nachmittag erzählt. Ein Satz passt nicht zu ihrem Gesicht."
+   ],
+   "wenn": [
+    "thema:hedda_buecher9",
+    "thema:hedda_mittwoch9",
+    "f_abschied9"
+   ],
+   "fertig": [
+    "a9_antwort"
+   ]
+  },
+  {
+   "id": "z_dose9",
+   "text": "Fragt sie nach der Dose.",
+   "hilfen": [
+    "„Regen, falsch.“ Marlies hat sie auf den Tisch gestellt."
+   ],
+   "wenn": [
+    "a9_antwort"
+   ],
+   "fertig": [
+    "ereignis:vierzig9"
+   ]
+  },
+  {
+   "id": "z_zeugnis9",
+   "text": "Rosis Zeugnis hört nach einem Satz auf. Hedda weiß, wie es weiterging.",
+   "hilfen": [
+    "Frag sie. Sie hat in dieser Nacht schon Schwereres beantwortet.",
+    "In Buch vierunddreißig steht in der dritten Spalte „Hier“. Sieh im Buch nach."
+   ],
+   "wenn": [
+    "wahl:vierzig9=hinaus9|wahl:vierzig9=giessen9"
+   ],
+   "fertig": [
+    "a9_zeugnis_ganz"
+   ]
+  },
+  {
+   "id": "z_wer9",
+   "text": "„Ich habe gehört, wer es war.“ Frag sie, wen sie gehört hat.",
+   "hilfen": [
+    "Hedda sitzt in ihrem Sessel und wartet schon darauf."
+   ],
+   "wenn": [
+    "a9_zeugnis_ganz"
+   ],
+   "fertig": [
+    "wahl:selbst9=ehrlich9|wahl:selbst9=ausweichen9"
+   ]
+  },
+  {
+   "id": "z_rechnung9",
+   "text": "Rechne die letzte Rechnung nach.",
+   "hilfen": [
+    "Sie liegt auf der Schreibmaschine.",
+    "Acht mal sechzig Cent, neun mal zwei Euro, und dann noch die Fahrt."
+   ],
+   "wenn": [
+    "ereignis:buechse9"
+   ],
+   "fertig": [
+    "raetsel:r_rechnung9"
+   ]
+  },
+  {
+   "id": "z_anruf9",
+   "text": "Hedda will telefonieren. Nur das Telefon an der Pforte geht nach draußen.",
+   "hilfen": [
+    "Es ist grau und hat eine Wählscheibe. Es steht an der Pforte."
+   ],
+   "wenn": [
+    "ereignis:abschied9"
+   ],
+   "fertig": [
+    "ereignis:rosi9"
+   ]
+  },
+  {
+   "id": "z_mantel9",
+   "text": "Hedda geht aus. Dafür braucht sie etwas Warmes.",
+   "hilfen": [
+    "Im Schrank hängt ein Mantel, elf Jahre alt und nagelneu."
+   ],
+   "wenn": [
+    "ereignis:rosi9"
+   ],
+   "fertig": [
+    "wahl:mantel9e=ich9b|wahl:mantel9e=hedda9b"
+   ]
+  },
+  {
+   "id": "z_hinaus9",
+   "text": "Bring Hedda zur Pforte.",
+   "hilfen": [
+    "Sie steht am Gästebuch und sucht eine Spalte, die es nicht gibt."
+   ],
+   "wenn": [
+    "wahl:mantel9e=ich9b|wahl:mantel9e=hedda9b"
+   ],
+   "fertig": [
+    "ereignis:hinaus9"
+   ]
+  },
+  {
+   "id": "z_bericht9",
+   "text": "Schreib die Nacht ins Dienstbuch.",
+   "hilfen": [
+    "Es war niemand verschwunden. Schreib es trotzdem auf."
+   ],
+   "wenn": [
+    "ereignis:hinaus9"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "bett_hedda",
+   "zeilen": [
+    "Das Bett ist gemacht, so glatt, dass eine Münze darauf springen würde. Heute Nacht hat hier noch niemand gelegen."
+   ]
+  },
+  {
+   "id": "nachttisch_hedda",
+   "zeilen": [
+    "Ein Wasserglas, ein Wecker und ein Bleistift. Der Wecker ist nicht gestellt. Der Bleistift ist gespitzt."
+   ]
+  },
+  {
+   "id": "kontobuecher",
+   "zeilen": [
+    "Neunundneunzig Kontobücher, alle gleich hoch. Auf jedem Rücken steht eine Nummer und sonst nichts. Man müsste nur eines herausziehen. Es würde sofort auffallen."
+   ]
+  },
+  {
+   "id": "baender",
+   "zeilen": [
+    "Spulen in runden Dosen, sorgfältig beschriftet. „Regen auf Blech.“ „Regen auf Laub.“ „Regen, falsch.“ Vor dem letzten Fach liegt kein Staub."
+   ]
+  },
+  {
+   "id": "radio_hedda",
+   "zeilen": [
+    "Das Radio ist leise gestellt. So leise, dass jeder andere glauben würde, es sei aus."
+   ]
+  },
+  {
+   "id": "stehlampe_hedda",
+   "zeilen": [
+    "Eine Stehlampe mit gelbem Schirm. Die Glühbirne ist die schwächste, die man kaufen kann. Wer gut hört, braucht nicht viel Licht."
+   ]
+  },
+  {
+   "id": "sessel_fenster",
+   "zeilen": [
+    "Der Sessel steht genau so, dass man die Tannenhöhe sieht. Im Teppich sind vier Dellen. Er steht schon sehr lange genau so."
+   ]
+  },
+  {
+   "id": "kleiderschrank_hedda",
+   "zeilen": [
+    "Sieben Kleider, sieben Strickjacken. Ganz außen hängt ein warmer Mantel. An den Knöpfen hängt noch das Schild aus dem Laden."
+   ]
+  },
+  {
+   "id": "mischpult",
+   "zeilen": [
+    "Zwölf Regler, blank an den Stellen, an denen ein Finger liegt. Das Kabel hängt lose herunter. Trotzdem stehen elf Regler auf null und einer nicht."
+   ]
+  },
+  {
+   "id": "hocker_mischpult",
+   "zeilen": [
+    "Der Hocker ist auf die Größe einer großen Frau eingestellt. Niemand hat ihn seitdem heruntergedreht."
+   ]
+  },
+  {
+   "id": "schreibmaschine",
+   "zeilen": [
+    "Eine graue Schreibmaschine, frisch geölt. Das kleine e hängt ein wenig. Ein leeres Blatt ist eingespannt und wartet."
+   ]
+  },
+  {
+   "id": "alpenveilchen",
+   "zeilen": [
+    "Ein Alpenveilchen mit elf Blüten. Im Topf steckt ein Zettel: „Bitte nicht gießen. Das machen schon die anderen.“"
+   ]
+  },
+  {
+   "id": "pflasterschrank",
+   "zeilen": [
+    "Pflaster in allen Größen und eine Schachtel mit Dinosauriern darauf. Die mit den Dinosauriern ist fast leer."
+   ]
+  },
+  {
+   "id": "zeichnungen",
+   "zeilen": [
+    "Elf Zeichnungen, alle von derselben Hand. Ein Haus am Hang, ein Mast mit rotem Licht, eine Frau in Grün. Unten rechts steht jedes Mal „Milo“."
+   ]
+  },
+  {
+   "id": "aktenschrank_station",
+   "zeilen": [
+    "Drei Schubladen. „Diät“, „Besuch“ und „Beschwerden über den Pudding“. Die dritte klemmt, so voll ist sie."
+   ]
+  },
+  {
+   "id": "spind_brenner",
+   "zeilen": [
+    "Im Spind hängt ein Kinderschal. Daneben steckt ein Stundenplan der siebten Klasse. Mittwoch ist rot eingekreist: „Turnbeutel!“"
+   ]
+  },
+  {
+   "id": "spind_leer",
+   "zeilen": [
+    "Der Spind hat kein Schild und kein Schloss. Innen liegt ein einzelner Kleiderbügel. Er wartet auf eine Kollegin, die seit drei Jahren gesucht wird."
+   ]
+  },
+  {
+   "id": "waschbecken",
+   "zeilen": [
+    "Ein Waschbecken und ein Spiegel. Am Spiegel klebt ein Herz aus Papier. Darunter steht: „Hab dich lieb. Nicht einschlafen.“"
+   ]
+  },
+  {
+   "id": "schreibtisch_schwester",
+   "zeilen": [
+    "Ein Bericht, ein Becher Tee und eine halbe Mandarine. Im Bericht steht für heute Nacht bisher ein Wort: „Schnee.“"
+   ]
+  },
+  {
+   "id": "nachtlampe",
+   "zeilen": [
+    "Die kleine Lampe hat einen Schirm aus Filz. Jemand hat Sterne hineingeschnitten. An der Decke ist deshalb immer Nacht mit Aussicht."
+   ]
+  },
+  {
+   "id": "pritsche",
+   "zeilen": [
+    "Eine Pritsche für die Pause. Die Decke ist gefaltet wie am ersten Tag. Hier hat noch nie jemand Pause gemacht."
+   ]
+  },
+  {
+   "id": "gummibaum_station",
+   "zeilen": [
+    "Der Gummibaum trägt eine Weihnachtskugel. Er hält sich seitdem sehr gerade."
+   ]
+  },
+  {
+   "id": "grossdruck",
+   "zeilen": [
+    "Bücher in großer Schrift. Bei allen Krimis fehlt die letzte Seite. Auf einem Zettel steht: „Gegen Pfand an der Pforte.“"
+   ]
+  },
+  {
+   "id": "spieleregal",
+   "zeilen": [
+    "Halma, Mühle, Dame. Dem Memory fehlt eine Karte. Seitdem gewinnt immer die Frau, die sich merkt, welche."
+   ]
+  },
+  {
+   "id": "aquarium_vitrine",
+   "zeilen": [
+    "Elf Fische und ein Pokal. Der Pokal steht auf dem Grund. Der kleinste Fisch hat ihn beim Wettschwimmen gewonnen. Es war niemand sonst angetreten."
+   ]
+  },
+  {
+   "id": "fernseher",
+   "zeilen": [
+    "Der Fernseher zeigt das Testbild. Auf dem Zettel daneben steht: „Bitte nicht umschalten. Herr Habicht mag die Folge.“"
+   ]
+  },
+  {
+   "id": "standuhr_tag",
+   "zeilen": [
+    "Die Standuhr geht zehn Minuten nach. Man lässt sie. So fängt hier alles erst an, wenn auch der Letzte sitzt."
+   ]
+  },
+  {
+   "id": "klavier",
+   "zeilen": [
+    "Ein schwarzes Klavier mit zwei Kerzen. Das mittlere C fehlt nicht. Es ist nur beleidigt und klingt seit Jahren wie ein H."
+   ]
+  },
+  {
+   "id": "langer_tisch",
+   "zeilen": [
+    "An diesem Tisch isst Station drei zu Mittag. Unter der Platte klebt Kaugummi. Es ist die Sorte, die es seit dreißig Jahren nicht mehr gibt."
+   ]
+  },
+  {
+   "id": "tisch_karten",
+   "zeilen": [
+    "Vier Blätter liegen verdeckt auf dem Tisch. Drei gehören zu einem Spiel mit zweiunddreißig Karten. Das vierte gehört jemandem, der eigene mitgebracht hat."
+   ]
+  },
+  {
+   "id": "tisch_puzzle",
+   "zeilen": [
+    "Ein Puzzle mit tausend Teilen, nur Himmel. Es fehlt ein einziges. Jemand hat das Loch mit einem Stück blauer Socke gefüllt. Es passt."
+   ]
+  },
+  {
+   "id": "sofa_tag",
+   "zeilen": [
+    "Das grüne Sofa ist an drei Stellen durchgesessen. Die Stellen haben Namen. Man setzt sich nicht einfach irgendwohin."
+   ]
+  },
+  {
+   "id": "ohrensessel",
+   "zeilen": [
+    "Ein Ohrensessel mit Blick auf alle Türen. Auf der Lehne liegt ein Kissen. Darauf steht in Kreuzstich: „Ich schlafe nicht.“"
+   ]
+  },
+  {
+   "id": "zimmerpalme",
+   "zeilen": [
+    "Die Palme stößt oben an das Glas. Der Hausmeister wollte sie kürzen. Es gab eine Abstimmung. Der Hausmeister verlor mit einer Stimme."
+   ]
+  },
+  {
+   "id": "pflanztisch",
+   "zeilen": [
+    "Salat, Kresse und ein Kaktus, der dazugehören möchte. In der Erde stecken Löffel mit Namen. „Adele.“ „Adele.“ „Quirin, versuchsweise.“"
+   ]
+  },
+  {
+   "id": "topfregal",
+   "zeilen": [
+    "Dreißig leere Blumentöpfe. In einem liegt ein Schlüssel. An dem Schlüssel hängt ein Schild: „Nicht der, den Sie suchen.“"
+   ]
+  },
+  {
+   "id": "zitronenbaum",
+   "zeilen": [
+    "Eine einzige Zitrone, dafür eine schöne. Sie hat einen eigenen kleinen Schirm gegen die Zugluft."
+   ]
+  },
+  {
+   "id": "kamera_1_fernrohr",
+   "zeilen": [
+    "Das Fernrohr ist auf die Tannenhöhe gerichtet. Am Stativ klebt ein Zettel mit einer Liste. „Sterne“ ist durchgestrichen."
+   ]
+  },
+  {
+   "id": "sternkarte",
+   "zeilen": [
+    "Eine drehbare Sternkarte, eingestellt auf heute Nacht. Mit Bleistift ist ein Stern dazugemalt, rot und sehr tief. Das ist der Mast."
+   ]
+  },
+  {
+   "id": "korbsessel_1",
+   "zeilen": [
+    "Ein Korbsessel mit zwei Decken. Die obere ist noch warm. Fürs Sternegucken ist es eigentlich zu bewölkt."
+   ]
+  },
+  {
+   "id": "kakteen",
+   "zeilen": [
+    "Drei Kakteen in einer Reihe. Sie heißen laut Schild „Frühdienst“, „Spätdienst“ und „Nachtdienst“. Der dritte blüht."
+   ]
+  },
+  {
+   "id": "hausschuhe",
+   "zeilen": [
+    "Achtunddreißig Paar Hausschuhe, nach Größe geordnet. Dazwischen steht ein Paar Bergstiefel. Es ist gefettet und bereit."
+   ]
+  },
+  {
+   "id": "flurbank",
+   "zeilen": [
+    "Die Bank steht genau auf halbem Weg zwischen Zimmer und Kuchen. In der Lehne ist eine Kerbe für jeden, der es bis hierher geschafft hat."
+   ]
+  },
+  {
+   "id": "fahrstuhl",
+   "zeilen": [
+    "Der Fahrstuhl hat vier Knöpfe. Drei, Keller, Pforte und Himmel. Am letzten klebt ein Pflaster."
+   ]
+  },
+  {
+   "id": "waeschewagen",
+   "zeilen": [
+    "Frische Laken, noch warm aus dem Trockner. Ganz oben liegt ein Zettel: „Bitte nicht hineinlegen. Das gilt auch für Herrn Wenk.“"
+   ]
+  },
+  {
+   "id": "vermittlung_ruf",
+   "zeilen": [
+    "Zwölf Lämpchen für zwölf Zimmer. Elf sind dunkel. Unter dem zwölften klebt ein Streifen: „Leuchtet immer. Will nur reden.“"
+   ]
+  },
+  {
+   "id": "dienstplan",
+   "zeilen": [
+    "Der Dienstplan für die Nächte zwischen den Jahren. In jedem Feld steht „Brenner“. In einem steht „Brenner, bitte schlafen“."
+   ]
+  },
+  {
+   "id": "teewagen",
+   "zeilen": [
+    "Zwei Kannen und ein Teller mit Obst. Auf der einen Kanne steht „Tee“. Auf der anderen steht „Auch Tee, aber der gute“."
+   ]
+  },
+  {
+   "id": "bewohnertafel",
+   "zeilen": [
+    "Hinter Glas hängen die Bewohner, jeder mit Foto und Beruf. Bei Herrn Habicht steht „Klavierstimmer“. Bei Hedda steht nur „Ton“."
+   ]
+  },
+  {
+   "id": "gehstoecke",
+   "zeilen": [
+    "Neun Gehstöcke und ein Paddel. Das Paddel hat dieselbe Gummispitze wie die anderen. Es wird also benutzt."
+   ]
+  },
+  {
+   "id": "flurpflanze",
+   "zeilen": [
+    "Die Grünlilie hat siebzehn Ableger. Jeder steckt in einem eigenen Joghurtbecher. Zum Mitnehmen, steht daran. Es ist eher eine Bitte."
+   ]
+  },
+  {
+   "id": "waschmaschine_1",
+   "zeilen": [
+    "Die Trommel dreht sich leise. Etwas darin klackt bei jeder Runde. Es ist entweder ein Knopf oder ein Gebiss."
+   ]
+  },
+  {
+   "id": "waschmaschine_2",
+   "zeilen": [
+    "„Nur für Wolle“, steht auf dem Deckel. Darunter in anderer Schrift: „Seit dem Vorfall.“"
+   ]
+  },
+  {
+   "id": "trockner",
+   "zeilen": [
+    "Im Sieb des Trockners liegt Flaum in allen Farben des Hauses. Oben ist es meistens Senfgelb."
+   ]
+  },
+  {
+   "id": "hebelbank_rohrpost",
+   "zeilen": [
+    "Vier Rohre, vier Klappen, vier Hebel. Unter jedem war einmal ein Schild. Man sieht noch die Schrauben. Aus dem zweiten Rohr zieht es."
+   ]
+  },
+  {
+   "id": "rohrpostbuechsen",
+   "zeilen": [
+    "Kleine Büchsen aus Messing, innen mit Filz. Herr Wenk poliert sie jeden Sonntag. Falls es wieder losgeht, will er nicht schuld sein."
+   ]
+  },
+  {
+   "id": "heizkessel_haus",
+   "zeilen": [
+    "Der Heizkessel brummt einen Ton, der zum Klavier oben passt. Herr Habicht sagt, das sei Absicht. Der Heizkessel sagt nichts dazu."
+   ]
+  },
+  {
+   "id": "waescheregal_haus",
+   "zeilen": [
+    "Laken, Bezüge, Handtücher. Im untersten Fach liegen vierzig Nikolausmützen, gebügelt und gestapelt."
+   ]
+  },
+  {
+   "id": "buegeltisch",
+   "zeilen": [
+    "Das Bügeleisen ist kalt. Unter dem Bezug liegt etwas Flaches. Es ist eine Tageszeitung. Jemand bügelt sie glatt, bevor sie nach oben geht."
+   ]
+  },
+  {
+   "id": "waeschekorb_2",
+   "zeilen": [
+    "Einundsechzig einzelne Socken. An den Korb ist eine Liste geheftet: „Vermisst seit“. Der älteste Eintrag ist von einem Mann, der inzwischen Barfußwanderer ist."
+   ]
+  },
+  {
+   "id": "werkbank",
+   "zeilen": [
+    "Hammer, Zange und ein Vogelhaus, noch ohne Dach. Auf dem Bauplan steht oben „Geheim“ und unten „Für alle“."
+   ]
+  },
+  {
+   "id": "fundsachen_1",
+   "zeilen": [
+    "Vier Brillen, ein Hörgerät, ein einzelner Rollschuh. Auf dem Karton steht: „Bitte nur abholen, was Ihnen gehört.“ „Bitte“ ist zweimal unterstrichen."
+   ]
+  },
+  {
+   "id": "fundsachen_2",
+   "zeilen": [
+    "In dem Karton liegen Lichterketten. Sie sind so verknotet, dass man sie seit Jahren als Ganzes aufhängt."
+   ]
+  },
+  {
+   "id": "bett_alt",
+   "zeilen": [
+    "Ein altes Bett aus Station drei, frisch bezogen. Hier unten schläft Herr Wenk, wenn oben zu viel geredet wird. Offiziell weiß das niemand."
+   ]
+  },
+  {
+   "id": "kuehlschrank",
+   "zeilen": [
+    "Der Kühlschrank ist voller Zettel. „Meins.“ „Auch meins.“ „Das war einmal meins.“ Der letzte klebt an einem leeren Teller."
+   ]
+  },
+  {
+   "id": "herd",
+   "zeilen": [
+    "Auf dem Herd steht ein Topf Milch, die nicht überkochen darf. Es steht aber niemand daneben. Sie weiß es zum Glück nicht."
+   ]
+  },
+  {
+   "id": "spuele",
+   "zeilen": [
+    "Eine Tasse, ein Löffel, ein Teller. Daran klebt noch Kuchen. Die Liste sagt nein. Der Teller sagt ja."
+   ]
+  },
+  {
+   "id": "tassenbord",
+   "zeilen": [
+    "Vierzig Tassen mit Namen. An jedem Haken hängt eine. Nur an einem hängt ein Zettel: „Ist unterwegs.“"
+   ]
+  },
+  {
+   "id": "vorratsschrank",
+   "zeilen": [
+    "Zwieback, Hagebuttentee und elf Gläser Pflaumenmus. Auf jedem Glas steht ein anderes Jahr. Man isst hier der Reihe nach."
+   ]
+  },
+  {
+   "id": "kuchentisch",
+   "zeilen": [
+    "Ein halber Napfkuchen unter einer Haube. Die Schnittkante ist vollkommen gerade. Das war jemand mit einer sehr ruhigen Hand."
+   ]
+  },
+  {
+   "id": "schnittlauch",
+   "zeilen": [
+    "Ein Topf Schnittlauch auf dem Boden. Er ist mit der Schere gestutzt, jeder Halm gleich lang."
+   ]
+  },
+  {
+   "id": "pforte_1",
+   "zeilen": [
+    "Ein graues Telefon mit Wählscheibe. Auf dem Zettel daneben stehen vier Nummern. „Arzt“, „Taxi“, „Kuchen“ und „Nur im äußersten Notfall: meine Frau“."
+   ]
+  },
+  {
+   "id": "pforte_2",
+   "zeilen": [
+    "Ein Kreuzworträtsel, fast fertig. Es fehlt ein Wort mit fünf Buchstaben: „Das Gegenteil von Lärm.“ Herr Wachsmuth hat „Nacht“ hineingeschrieben. Es passt."
+   ]
+  },
+  {
+   "id": "pforte_3",
+   "zeilen": [
+    "Eine kleine Klingel aus Messing. „Bitte nur einmal drücken“, steht darunter. „Ich höre Sie. Ich komme nur langsam.“"
+   ]
+  },
+  {
+   "id": "schluesselkasten",
+   "zeilen": [
+    "Dreißig Haken, neunundzwanzig Schlüssel. Unter dem leeren Haken steht „Terrasse, nachts“."
+   ]
+  },
+  {
+   "id": "briefkaesten_haus",
+   "zeilen": [
+    "Zwölf Briefkästen. An elf steht „Bitte keine Werbung“. Am zwölften steht „Doch“."
+   ]
+  },
+  {
+   "id": "hausordnung",
+   "zeilen": [
+    "Drei Regeln. „Ruhe ab neun.“ „Kein Ballspiel im Flur.“ „Wer Regel eins bricht, spült.“ Darunter folgen zwei Seiten Ausnahmen, fast alle für Frau Nothnagel."
+   ]
+  },
+  {
+   "id": "besuchersofa",
+   "zeilen": [
+    "Das Sofa ist weich und tief. Wer sich setzt, bleibt mindestens eine Stunde. Man vermutet Absicht."
+   ]
+  },
+  {
+   "id": "besuchertisch",
+   "zeilen": [
+    "Zeitschriften aus sieben Jahren. In allen sind die Kreuzworträtsel gelöst. In einer hat jemand das Horoskop verbessert."
+   ]
+  },
+  {
+   "id": "christbaum_haus",
+   "zeilen": [
+    "Der Schnee auf dem Baum ist Watte. Die Kugeln hängen alle auf derselben Seite. Dort stehen die Stühle, wenn gesungen wird."
+   ]
+  },
+  {
+   "id": "bank_aussicht",
+   "zeilen": [
+    "Eine Bank mit Blick über die ganze Stadt. Der Schnee darauf ist unberührt. Nur in der Mitte ist eine Stelle frei, so breit wie eine Person."
+   ]
+  },
+  {
+   "id": "vogelhaus_bienenkasten",
+   "zeilen": [
+    "Das Vogelhaus war einmal ein Bienenkasten. Die Blaumeisen haben umgebaut. Am Flugloch hängt ein Meisenknödel mit Schleife."
+   ]
+  },
+  {
+   "id": "liegestuhl_1",
+   "zeilen": [
+    "Auf dem Liegestuhl liegt ein Handtuch, steif gefroren. Es ist seit September reserviert."
+   ]
+  },
+  {
+   "id": "liegestuhl_2",
+   "zeilen": [
+    "Auch hier liegt ein Handtuch. Darauf ist ein Zettel festgefroren: „Ich war zuerst da. Q. Habicht.“"
+   ]
+  },
+  {
+   "id": "wegweiser",
+   "zeilen": [
+    "Zwei Bretter an einem Pfahl. Auf dem einen steht „Stadt, bergab“. Auf dem anderen steht „Zurück, bergauf, tut mir leid“."
+   ]
+  },
+  {
+   "id": "streukiste",
+   "zeilen": [
+    "Eine Kiste mit Streusand. In den Deckel hat jemand eine Landkarte geritzt. Es ist der Weg zur Bushaltestelle, mit allen Stellen, an denen es rutscht."
+   ]
+  },
+  {
+   "id": "gartentor",
+   "zeilen": [
+    "Das Tor zur Straße ist nur angelehnt. Im Schnee davor sind Reifenspuren, schon halb zugeschneit."
+   ]
+  },
+  {
+   "id": "laterne_hang",
+   "zeilen": [
+    "Die letzte Laterne vor dem Hang. Darunter liegt die Stadt. Von hier oben sieht sie aus, als würde sie nie jemand belügen."
+   ]
+  },
+  {
+   "id": "garderobe_haus",
+   "zeilen": [
+    "Drei Mäntel und ein leerer Haken. Darunter steht eine sehr kleine Pfütze."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "eintrag9",
+   "zeilen": [
+    "Der Stift hängt über der letzten Spalte. Herr Wachsmuth tut, als läse er. Er hält die Zeitung verkehrt herum."
+   ],
+   "wenn": [
+    "m_feder9"
+   ],
+   "titel": "Warum?",
+   "wahl": {
+    "frage": "Was schreibst du in die Spalte „Warum“?",
+    "optionen": [
+     {
+      "id": "fragen9",
+      "text": "„Um zu fragen.“",
+      "zeilen": [
+       "Erst als es dasteht, siehst du, dass es genau unter demselben Satz steht. Zwei Zeilen, zwei Handschriften, drei Wörter. „Oh“, sagt Herr Wachsmuth. „Zwei an einem Tag.“"
+      ],
+      "gibt": [
+       "g_warum_fragen"
+      ]
+     },
+     {
+      "id": "darum9",
+      "text": "„Darum.“",
+      "zeilen": [
+       "Herr Wachsmuth seufzt und dreht die Zeitung richtig herum. „Macht nichts“, sagt er. „Es ist ja noch früh.“"
+      ],
+      "gibt": [
+       "g_warum_darum"
+      ]
+     },
+     {
+      "id": "spaeter9",
+      "text": "„Weiß ich noch nicht.“",
+      "zeilen": [
+       "„Das hatte ich noch nie“, sagt Herr Wachsmuth. Er legt ein Löschblatt an die Stelle. „Dann tragen Sie es nach. Ich bin bis acht da.“"
+      ],
+      "gibt": [
+       "g_warum_offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "leer9",
+   "zeilen": [
+    "Frau Brenner macht die Tür auf. Das Radio flüstert. Die Stehlampe brennt. Das Bett ist glatt wie ein Briefbogen. Und der Sessel am Fenster ist leer.",
+    {
+     "wer": "marlies",
+     "text": "Mittwochs ist sie nicht da."
+    },
+    "Marlies legt die Hand auf das Polster.",
+    {
+     "wer": "marlies",
+     "text": "Er ist noch warm."
+    },
+    {
+     "wer": "brenner",
+     "text": "Um zehn hat sie hier gesessen. Ich habe die Tür aufgemacht und wieder zu."
+    },
+    "Sie sieht unter das Bett. Dann in den Schrank. Sie macht es ganz ruhig, aber sie macht es zweimal.",
+    {
+     "wer": "brenner",
+     "text": "Hören Sie. Wenn sie bis Mitternacht nicht in diesem Sessel sitzt, muss ich es melden. Dann kommen Leute mit Lampen."
+    },
+    {
+     "wer": "brenner",
+     "text": "Und dann bekommt sie ein Zimmer mit einer Tür, die piept. Das hatten wir schon einmal. Das will hier niemand noch einmal."
+    },
+    {
+     "wer": "ich",
+     "text": "Dann finden wir sie vorher."
+    },
+    "Es ist zwanzig vor elf. Irgendwo weiter hinten spielt jemand auf dem Klavier einen einzigen Ton."
+   ],
+   "wenn": [
+    "m_geklopft9"
+   ],
+   "gibt": [
+    "f_weg9"
+   ],
+   "titel": "Ein leerer Sessel",
+   "zu": "zimmer_mitte",
+   "personen": {
+    "marlies": "am_bett",
+    "brenner": "am_schwestertisch"
+   }
+  },
+  {
+   "id": "elf9",
+   "zeilen": [
+    "Es schlägt elf. Du sitzt am Mischpult, Marlies kniet vor dem Radio. Du hörst Marcy zuerst. Marlies hört sie fünf Sekunden später.",
+    {
+     "wer": "nachtradio",
+     "text": "Guten Abend, ihr Nachteulen. Es ist Mittwoch, und es schneit bis hinunter zum Fluss."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Ich war heute bei jemandem, der sehr gut hört. Es gab Kuchen."
+    },
+    "Marlies hebt die Hand, sobald ein Satz bei ihr angekommen ist. Du sagst leise mit. Einmal bist du ihr weit voraus, und ihre Hand bleibt unten.",
+    "Dann macht Marcy eine Pause. Eine Sekunde. Anderthalb.",
+    "Da knackt es draußen im Flur, in allen Lautsprechern zugleich.",
+    {
+     "wer": "hedda",
+     "text": "Zu früh, Kind."
+    },
+    "Frau Brenner steht in der Tür. Sie hat eine Hand auf dem Herzen und lächelt trotzdem.",
+    {
+     "wer": "brenner",
+     "text": "Das kam aus dem Haus."
+    }
+   ],
+   "wenn": [
+    "f_leitung9",
+    "f_kuchen9",
+    "f_bank9",
+    "f_bademantel9",
+    "f_dose9"
+   ],
+   "gibt": [
+    "a9_leitung",
+    "f_radio9",
+    "f_zu_frueh9"
+   ],
+   "titel": "Elf Uhr, zweimal",
+   "zu": "zimmer_mitte",
+   "personen": {
+    "marlies": "am_radio_hedda",
+    "brenner": "an_der_rufanlage"
+   }
+  },
+  {
+   "id": "keller9",
+   "zeilen": [
+    "Der Wagen steht mitten im Keller. Du hebst das oberste Laken an. Darunter ist eine Mulde, so groß wie eine kleine alte Dame, und sie ist noch warm. Darin steht eine Tasse. „Hedda“, steht darauf.",
+    "Herr Wenk setzt sich auf das Bett neben dem Heizkessel und lässt die Beine baumeln.",
+    {
+     "wer": "wenk",
+     "text": "Zu spät. Sie hat Sie auf der vierten Stufe gehört. Die knarrt."
+    },
+    "Im zweiten Messingrohr rumpelt es. Etwas kommt näher, sehr schnell. Es macht Plopp, und eine Büchse liegt im Korb.",
+    "Darin liegt ein Zettel. Das kleine e hängt."
+   ],
+   "wenn": [
+    "raetsel:l_wenk9"
+   ],
+   "gibt": [
+    "f_zettel9",
+    "f_still9"
+   ],
+   "titel": "Zwischen den Laken",
+   "zu": "keller_mitte",
+   "personen": {
+    "wenk": "an_der_rohrpost"
+   }
+  },
+  {
+   "id": "kommt9",
+   "zeilen": [
+    {
+     "wer": "hedda",
+     "text": "Sie sitzen auf meinem Platz."
+    },
+    "Die Stimme kommt aus der Tür. Sie ist kein bisschen gealtert. Alles andere an ihr schon. Eine sehr kleine, sehr gerade Frau in Senfgelb, mit Schnee in den Haaren.",
+    "Marlies steht auf. Sie sagt nichts. Sie hebt nur die Thermoskanne ein Stück, wie einen Ausweis.",
+    {
+     "wer": "hedda",
+     "text": "Dich habe ich schon am Wegweiser gehört. Du trittst auf, als wäre der Schnee schuld."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_schritte9"
+   ],
+   "titel": "Zwölf Minuten vor Mitternacht",
+   "zu": "am_sessel",
+   "personen": {
+    "hedda": "zimmer_mitte",
+    "marlies": "am_bett",
+    "brenner": "am_dienstplan",
+    "wenk": "an_den_karten"
+   }
+  },
+  {
+   "id": "mitternacht9",
+   "zeilen": [
+    "Hedda setzt sich. Marlies legt ihr eine Decke um. Dann noch eine. Zwischen ihnen steht die Kanne, und keine macht sie auf.",
+    {
+     "wer": "hedda",
+     "text": "Ist denn schon Donnerstag?"
+    },
+    {
+     "wer": "marlies",
+     "text": "In vier Minuten."
+    },
+    {
+     "wer": "hedda",
+     "text": "Dann bin ich noch nicht da."
+    },
+    "Also wartet ihr. Der Mast blinkt. Im Tagesraum wird ein Klavierdeckel zugemacht, sehr vorsichtig. In der Tür steht Frau Brenner und sieht auf ihre Uhr.",
+    "Dann schlägt es zwölf. Marlies schraubt die Kanne auf.",
+    {
+     "wer": "marlies",
+     "text": "Jetzt."
+    },
+    {
+     "wer": "hedda",
+     "text": "Guten Morgen, Marlies."
+    },
+    {
+     "wer": "marlies",
+     "text": "Guten Morgen, Hedda. Er ist etwas stärker als vorige Woche."
+    },
+    {
+     "wer": "hedda",
+     "text": "Das glaube ich nicht."
+    },
+    "Frau Brenner schreibt etwas in den Bericht. Unter „Schnee“ steht jetzt: „Alle da.“"
+   ],
+   "wenn": [
+    "raetsel:r_hedda9"
+   ],
+   "titel": "Mitternacht",
+   "zu": "am_fenster_hedda",
+   "personen": {
+    "hedda": "am_sessel",
+    "marlies": "an_der_schreibmaschine"
+   }
+  },
+  {
+   "id": "dose9e",
+   "zeilen": [
+    "Hedda streicht über den Deckel.",
+    {
+     "wer": "hedda",
+     "text": "Das ist kein Regen."
+    },
+    {
+     "wer": "marlies",
+     "text": "Das habe ich mir gedacht."
+    },
+    {
+     "wer": "hedda",
+     "text": "Herr Wenk! Sie stehen seit zehn Minuten vor der Tür. Holen Sie bitte die Maschine."
+    },
+    "Man hört ein Rad quietschen. Dann rollt der Wäschewagen herein. Zwischen den Laken steht ein Tonbandgerät, so groß wie ein Koffer. „Frisch aus der Wäsche“, sagt Herr Wenk.",
+    {
+     "wer": "hedda",
+     "text": "Sie legen ein. Meine Hände sind heute zu laut."
+    }
+   ],
+   "wenn": [
+    "m_gefragt9"
+   ],
+   "gibt": [
+    "m_maschine9"
+   ],
+   "titel": "Regen, falsch",
+   "personen": {
+    "wenk": "vor_dem_zimmer"
+   }
+  },
+  {
+   "id": "vierzig9",
+   "zeilen": [
+    "Es rauscht. Eine Wanduhr tickt. Dann kommen Schritte, ganz nah. Jemand beugt sich über ein Mikrofon, das eigentlich niemand kennen dürfte.",
+    {
+     "wer": "falk",
+     "text": "Guten Tag, Fräulein Seidel."
+    },
+    "Hedda macht die Augen zu.",
+    {
+     "wer": "falk",
+     "text": "Sie hören uns doch zu. Das ist gar keine Schande. Das ist ein Talent. In diesem Haus hat es bloß noch niemand bemerkt."
+    },
+    {
+     "wer": "falk",
+     "text": "Ich brauche jemanden, der alles hört und nichts sagt. Überlegen Sie es sich. Sie dürfen dabei sitzen."
+    },
+    "Die Uhr tickt viermal.",
+    {
+     "wer": "falk",
+     "text": "Und Fräulein Engel fragen Sie besser nicht. Ich habe ihr heute einen Umschlag gegeben, und sie wollte nicht wissen, was darin ist. Es würde sie nur kränken."
+    },
+    "Dann entfernen sich die Schritte. „Soll ich Ihnen das abtippen?“, sagt die Stimme, freundlich und schon wieder ganz weit weg.",
+    "Das Band läuft aus. Es klatscht gegen die Spule, wieder und wieder. Niemand hält es an.",
+    {
+     "wer": "marlies",
+     "text": "Zu mir hat sie gesagt: Fragen Sie Fräulein Seidel lieber nicht. Sie ist so empfindlich."
+    },
+    "Hedda öffnet die Augen.",
+    {
+     "wer": "hedda",
+     "text": "Wann?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Um halb drei. Auf dem Flur. Mit dem Umschlag in der Hand."
+    },
+    {
+     "wer": "hedda",
+     "text": "Das waren zwanzig Minuten vorher."
+    },
+    "Sie rechnen beide. Man sieht es. Es sind sehr viele Donnerstage.",
+    {
+     "wer": "marlies",
+     "text": "Du hast mich immer nur nach dem Kaffee gefragt."
+    },
+    {
+     "wer": "hedda",
+     "text": "Du hast mir immer nur Kaffee gebracht."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_band9"
+   ],
+   "gibt": [
+    "a9_vierzig"
+   ],
+   "titel": "Vierzig Sekunden",
+   "zu": "am_bett",
+   "wahl": {
+    "frage": "Die Kanne ist noch halb voll. Was tust du?",
+    "optionen": [
+     {
+      "id": "hinaus9",
+      "text": "Hinausgehen und die Tür anlehnen",
+      "zeilen": [
+       "Du setzt dich im Flur auf die Bank. Durch den Spalt hörst du nichts. Dann lachen zwei alte Damen, sehr leise und beinahe gleichzeitig. Nach einer Viertelstunde klopft jemand von innen."
+      ],
+      "gibt": [
+       "g_hedda_allein"
+      ]
+     },
+     {
+      "id": "giessen9",
+      "text": "Beiden nachschenken und sitzen bleiben",
+      "zeilen": [
+       "Du gießt ein, erst Hedda, dann Marlies. „Danke“, sagen beide. Und dann sagt Marlies: „Wie hat es sich angehört, damals? Ich meine: ich?“ Hedda überlegt lange. „Als ob jemand gleich etwas sagen wollte“, sagt sie."
+      ],
+      "gibt": [
+       "g_hedda_kaffee"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "selbst9",
+   "zeilen": [
+    "Hedda dreht den Sessel ein Stück. Zum ersten Mal in dieser Nacht sieht sie nicht den Mast an, sondern dich.",
+    {
+     "wer": "hedda",
+     "text": "Jetzt frage ich einmal. Und dann warte ich."
+    },
+    {
+     "wer": "hedda",
+     "text": "Marlies hat heute dreimal vom neunten Stuhl gesprochen. Und dreimal haben Sie die Luft angehalten. Was haben Sie ihr weggelassen?"
+    },
+    "Marlies stellt ihre Tasse ab. Der Mast blinkt einmal, zweimal, dreimal. Hedda wartet. Sie kann das sehr gut."
+   ],
+   "wenn": [
+    "m_wer9"
+   ],
+   "gibt": [
+    "f_luft9"
+   ],
+   "titel": "Und Sie?",
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "ehrlich9",
+      "text": "„Der neunte Stuhl ist für mich. Und die sechste Zeile auch.“",
+      "zeilen": [
+       "Es ist sehr still. Dann sagt Marlies: „Ich weiß.“ Sie dreht den Löffel um. „Seit gestern. Ich habe gewartet, dass Sie es mir sagen. Gefragt habe ich nicht. Also haben wir es beide falsch gemacht.“ Sie gießt dir den letzten starken Kaffee ein."
+      ],
+      "gibt": [
+       "g_hedda_ehrlich"
+      ]
+     },
+     {
+      "id": "ausweichen9",
+      "text": "„Nichts Wichtiges.“",
+      "zeilen": [
+       "„Nichts Wichtiges“, wiederholt Hedda. „Das habe ich fünfundzwanzig Jahre lang in die erste Spalte geschrieben.“ Marlies sagt nichts. Sie schiebt dir nur die Zuckerdose hin, obwohl sie weiß, dass du keinen nimmst."
+      ],
+      "gibt": [
+       "g_hedda_ausweichen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "termin9",
+   "zeilen": [
+    "Marlies räuspert sich. Sie hat die Hände im Schoß gefaltet, wie vor einer Ansage.",
+    {
+     "wer": "marlies",
+     "text": "Wir waren jetzt bei Hedda. Sie haben gesagt, dann darf ich fragen."
+    }
+   ],
+   "wenn": [
+    "g_marlies_spaeter",
+    "wahl:selbst9=ehrlich9|wahl:selbst9=ausweichen9"
+   ],
+   "titel": "Ein Termin",
+   "wahl": {
+    "frage": "Was antwortest du ihr?",
+    "optionen": [
+     {
+      "id": "bleibe9",
+      "text": "„Ich bleibe. Ich wollte nur vorher alles hören.“",
+      "zeilen": [
+       "„Das ist vernünftig“, sagt Marlies. Sie sucht lange nach ihrem Taschentuch. Hedda reicht ihr eins, ohne hinzusehen. „Rechte Manteltasche“, sagt sie. „Aber nimm lieber meins.“"
+      ],
+      "gibt": [
+       "g_marlies_gut"
+      ]
+     },
+     {
+      "id": "wehgetan9",
+      "text": "„Ich bleibe. Aber es hat wehgetan.“",
+      "zeilen": [
+       "„Ja“, sagt Marlies. „Danke, dass Sie das nicht weggelassen haben.“ Hedda schiebt ihr die zweite Decke hinüber. Mehr passiert nicht. Es ist trotzdem etwas passiert."
+      ],
+      "gibt": [
+       "g_marlies_gut",
+       "g_marlies_wehgetan"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "buechse9",
+   "zeilen": [
+    "Marlies ist eingeschlafen, aufrecht, mit der Kanne im Arm. Es schlägt vier. Unten im Haus rumpelt etwas, wird lauter und macht Plopp.",
+    {
+     "wer": "hedda",
+     "text": "Rohr zwei. Auf die Sekunde."
+    },
+    "Herr Wenk kommt mit einer Büchse. Er ist im Schlafanzug und trägt trotzdem Hosenträger.",
+    {
+     "wer": "wenk",
+     "text": "Sie ist leichter als sonst."
+    },
+    "Hedda hat die Briefmarke schon in der Hand. Dann liest sie. Und dann liest sie noch einmal. Sie gibt dir das Blatt.",
+    {
+     "wer": "hedda",
+     "text": "Rechnen Sie das bitte nach. Ich glaube, ich habe mich verhört."
+    }
+   ],
+   "wenn": [
+    "wahl:selbst9=ehrlich9|wahl:selbst9=ausweichen9"
+   ],
+   "gibt": [
+    "m_buechse9"
+   ],
+   "titel": "Vier Uhr",
+   "personen": {
+    "wenk": "vor_dem_zimmer"
+   }
+  },
+  {
+   "id": "abschied9",
+   "zeilen": [
+    "Du sagst es ihr. Hedda hält immer noch die Briefmarke. Es gibt nichts, worauf man sie kleben könnte.",
+    {
+     "wer": "hedda",
+     "text": "So hört es sich also an."
+    },
+    {
+     "wer": "ich",
+     "text": "Was?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Wenn jemand nicht mehr fragt."
+    },
+    "Marlies ist wach. Sie ist es wohl schon eine Weile.",
+    {
+     "wer": "marlies",
+     "text": "Dann antworte ihr eben, ohne dass etwas fehlt."
+    },
+    "Hedda dreht die Marke um. Sie leckt am Bleistift und schreibt, sehr klein. Es sind vier Wörter. Sie zeigt sie dir: „Frag mich noch einmal.“",
+    "Herr Wenk trägt die Büchse hinunter wie ein rohes Ei. Ihr hört, wie sie hinauffährt, elfhundert Meter, bis nichts mehr zu hören ist. Hedda hört noch eine Weile länger zu.",
+    {
+     "wer": "hedda",
+     "text": "Angekommen. Und jetzt die andere. Die wartet schon länger."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_rechnung9"
+   ],
+   "gibt": [
+    "m_marke9"
+   ],
+   "titel": "Konto ausgeglichen",
+   "personen": {
+    "hedda": "vor_der_pforte",
+    "marlies": "am_gaestebuch",
+    "wachsmuth": "hinter_der_pforte",
+    "brenner": "eingang_mitte",
+    "wenk": "an_der_rohrpost",
+    "habicht": "am_besuchersofa",
+    "nothnagel": "am_christbaum"
+   }
+  },
+  {
+   "id": "rosi9",
+   "zeilen": [
+    {
+     "wer": "rosi",
+     "text": "Das ist das zweite Telefon. Und es ist halb sechs."
+    },
+    {
+     "wer": "hedda",
+     "text": "Hier ist Hedda Seidel. Maschine fünf. Am Fenster."
+    },
+    "In der Leitung tickt eine Küchenuhr.",
+    {
+     "wer": "rosi",
+     "text": "Die immer gepfiffen hat."
+    },
+    {
+     "wer": "hedda",
+     "text": "Ich habe Ihr Zeugnis geschrieben. Und dann habe ich es abgeschnitten. Ich lese Ihnen jetzt vor, wie es weitergeht. Bitte sagen Sie nichts, sonst höre ich auf."
+    },
+    "Du hältst ihr die Streifen hin. Sie braucht sie nicht. Sie kann es auswendig, seit fünfundsechzig Jahren.",
+    "Sie liest es vor, im Dunkeln, mit geschlossenen Augen. Sie atmet vor dem letzten Wort. Dann setzt sie den Punkt, und man hört ihn.",
+    "Es tickt. Es tickt sehr lange.",
+    {
+     "wer": "rosi",
+     "text": "Noch einmal, bitte. Hannelore soll es auch hören."
+    },
+    "Hedda liest es noch einmal. Hinter ihr stehen jetzt elf Leute in Bademänteln, und niemand hustet, nicht einmal Herr Habicht.",
+    {
+     "wer": "rosi",
+     "text": "Wissen Sie, was ich danach gemacht habe? Fisch verkauft. Vierzig Jahre lang. Jeden einzelnen in Zeitung eingeschlagen. Und nie hat ein Blatt gefehlt."
+    },
+    {
+     "wer": "hedda",
+     "text": "Es tut mir leid. Das hätte in die erste Zeile gehört."
+    },
+    {
+     "wer": "rosi",
+     "text": "Ja. Hätte es."
+    },
+    "Dann schnieft es, und zwar auf beiden Seiten.",
+    {
+     "wer": "rosi",
+     "text": "Hannelore hat eine Einladung für heute Abend. Auf den Berg. Gehen Sie da hin?"
+    },
+    "Hedda sieht dich an. Du sagst nichts. Du hast heute Nacht gelernt, wie das geht.",
+    {
+     "wer": "hedda",
+     "text": "Ja."
+    },
+    "Es ist, soweit alle hier wissen, das erste Mal seit elf Jahren.",
+    {
+     "wer": "rosi",
+     "text": "Dann komme ich auch. Ich bringe das Telefon mit. Das zweite."
+    },
+    "Sie legt auf. Herr Wachsmuth hat sein Kreuzworträtsel vollgeweint. „Jetzt passt gar nichts mehr“, sagt er glücklich."
+   ],
+   "wenn": [
+    "m_waehlt9"
+   ],
+   "gibt": [
+    "a9_rosi",
+    "a9_hedda_kommt"
+   ],
+   "titel": "Vom ersten Wort bis zum Punkt",
+   "personen": {
+    "hedda": "zimmer_mitte",
+    "marlies": "am_bett"
+   }
+  },
+  {
+   "id": "mantel9e",
+   "zeilen": [
+    {
+     "wer": "hedda",
+     "text": "Sauber. Das ist der erste, nach dem mehr da ist als vorher."
+    },
+    "Sie macht die Knöpfe zu. Dann zeigt sie auf das Regal.",
+    {
+     "wer": "hedda",
+     "text": "Und die da? Ohne sie findet da oben niemand etwas wieder. Mit ihnen auch nur, wer sehr viel Zeit hat."
+    }
+   ],
+   "wenn": [
+    "m_schild9"
+   ],
+   "titel": "Ein guter Schnitt",
+   "wahl": {
+    "frage": "Neunundneunzig Kontobücher. Wer bringt sie hinauf?",
+    "optionen": [
+     {
+      "id": "ich9b",
+      "text": "„Ich trage sie.“",
+      "zeilen": [
+       "„Alle?“, fragt Hedda. „Alle“, sagst du. Marlies zieht schweigend Buch eins bis dreiunddreißig heraus und stellt sie zurück. „Die sind leer“, sagt sie. „Man muss es auch nicht übertreiben.“"
+      ],
+      "gibt": [
+       "g_buecher_ich"
+      ]
+     },
+     {
+      "id": "hedda9b",
+      "text": "„Das sind Ihre. Die bringen Sie selbst.“",
+      "zeilen": [
+       "Hedda denkt nach. Dann ruft sie auf den Flur: „Herr Wenk! Ist im Wäschewagen noch Platz?“ Das Quietschen kommt so schnell, als hätte es schon hinter der Tür gestanden."
+      ],
+      "gibt": [
+       "g_buecher_hedda"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "hedda": "am_gaestebuch",
+    "marlies": "eingang_mitte",
+    "wachsmuth": "vor_der_pforte",
+    "habicht": "am_besuchersofa",
+    "nothnagel": "am_christbaum",
+    "wenk": "an_den_briefkaesten",
+    "brenner": "vor_der_pforte"
+   }
+  },
+  {
+   "id": "hinaus9",
+   "zeilen": [
+    "Hedda schreibt. H. Seidel, zwanzig nach sieben, hinaus. Und in die letzte Spalte: „Ich will es selbst hören.“",
+    "Sie will den Stift hinlegen. Da nimmt ihn ihr jemand aus der Hand.",
+    {
+     "wer": "habicht",
+     "text": "Habicht. Hinaus. Warum? Vielleicht haben die da oben ein Klavier."
+    },
+    {
+     "wer": "nothnagel",
+     "text": "Nothnagel. Achthundert Meter Luftlinie. Ich möchte es einmal nachmessen."
+    },
+    {
+     "wer": "wenk",
+     "text": "Wenk. Ich will sehen, wo Rohr zwei aufhört."
+    },
+    "Hinter ihnen steht der ganze Flur. Dreißig Leute in Bademänteln, Mützen und Bergstiefeln, dazu ein Paddel. Die Schlange reicht bis zum Kuchen.",
+    {
+     "wer": "brenner",
+     "text": "Das kann ich nicht verantworten. Nicht in dieser Kälte. Nicht ohne …"
+    },
+    "Sie bricht ab. Alle warten. Keiner hilft ihr mit einem Wort aus.",
+    {
+     "wer": "brenner",
+     "text": "… Decken."
+    },
+    "Der Jubel ist so leise, wie es die Hausordnung verlangt.",
+    "Hedda hält etwas unter dem Mantel, flach und noch in Folie. Auf dem Rücken steht: „Hundert“.",
+    {
+     "wer": "marlies",
+     "text": "Hedda. Morgen ist der erste Januar."
+    },
+    {
+     "wer": "hedda",
+     "text": "Pst. Sonst backt wieder jemand."
+    }
+   ],
+   "wenn": [
+    "m_lineal9"
+   ],
+   "gibt": [
+    "a9_station_kommt",
+    "a9_hundert"
+   ],
+   "titel": "Hinaus"
+  },
+  {
+   "id": "nachtrag9",
+   "zeilen": [
+    "Herr Wachsmuth blättert eine Seite zurück. Dort liegt noch das Löschblatt. Neben deinem Namen ist die letzte Spalte leer.",
+    {
+     "wer": "wachsmuth",
+     "text": "Wissen Sie es jetzt?"
+    }
+   ],
+   "wenn": [
+    "ereignis:hinaus9",
+    "g_warum_offen"
+   ],
+   "titel": "Ein Löschblatt im Gästebuch",
+   "wahl": {
+    "frage": "Warum bist du hier?",
+    "optionen": [
+     {
+      "id": "zuhoeren9",
+      "text": "„Um zuzuhören.“",
+      "zeilen": [
+       "Er liest es, nickt und legt den Bleistift hinters Ohr. „Das nehme ich mit nach Hause“, sagt er."
+      ],
+      "gibt": [
+       "g_warum_zuhoeren"
+      ]
+     },
+     {
+      "id": "abholen9",
+      "text": "„Um jemanden abzuholen.“",
+      "zeilen": [
+       "„Das stimmt sogar“, sagt Herr Wachsmuth. „Sie glauben gar nicht, wie selten das ist.“"
+      ],
+      "gibt": [
+       "g_warum_abholen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "morgen9",
+   "zeilen": [
+    "Es wird hell. Hedda schließt die Terrassentür selbst auf, mit dem Schlüssel für nachts. Es ist ihr erster Morgen hier draußen seit drei Jahren.",
+    "Sie setzt sich auf die freie Stelle auf der Bank. Marlies wischt daneben den Schnee fort und setzt sich dazu. Jetzt sind es zwei Stellen.",
+    "Drüben auf dem Berg geht das rote Licht aus, wie jeden Morgen um acht. Ihr seht alle drei hin.",
+    {
+     "wer": "hedda",
+     "text": "Hören Sie das?"
+    },
+    "Du hörst nichts. Dann kommt Herr Wenk durch den Schnee, in Bergstiefeln, so schnell ein Mann von sechsundachtzig eben kommt. Er hält eine Büchse hoch.",
+    {
+     "wer": "wenk",
+     "text": "Rohr zwei! Um diese Zeit! Das gab es noch nie!"
+    },
+    "Hedda schraubt sie auf. Es ist kein Zettel darin. Es klimpert nur. Sie dreht die Büchse um, und in ihre Hand fallen zwei Münzen. Ein Cent. Und noch ein Cent.",
+    "Marlies hält sich die Handschuhe vor den Mund.",
+    {
+     "wer": "hedda",
+     "text": "Jetzt fehlen ihr wieder welche."
+    },
+    "Sie macht die Hand zu, sehr fest. So sitzt ihr da, bis die Sonne über die Dächer kommt.",
+    {
+     "wer": "hedda",
+     "text": "Ist noch Donnerstag?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Seit acht Stunden. Und noch sechzehn."
+    },
+    {
+     "wer": "hedda",
+     "text": "Dann bin ich ja da."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "gibt": [
+    "a9_muenzen"
+   ],
+   "titel": "Seit acht Stunden",
+   "zeit": "tag",
+   "zu": "an_der_bank",
+   "personen": {
+    "hedda": "bank_aussicht",
+    "marlies": "an_der_bank",
+    "wenk": "terrasse_mitte",
+    "wachsmuth": "vor_dem_haus"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, Haus am Hang",
+  "saetze": [
+   "Hedda Seidel hat sich versteckt, weil wir {warum} wollten.",
+   "Gefunden haben wir sie, als wir {wie}.",
+   "Auf dem alten Band fehlte {band}.",
+   "Rosis Zeugnis wurde gekürzt, damit niemand nach {wem} fragt.",
+   "Auf der letzten Rechnung fehlten {cent}."
+  ],
+  "hilfen": [
+   "Herr Habicht hat es gesagt: Davor hat sie Angst.",
+   "In ihrer linken Manteltasche hat es nicht geknistert. In wessen dann?",
+   "Du hast die Rechnung selbst nachgerechnet."
+  ],
+  "luecken": {
+   "warum": {
+    "liste": "gruende",
+    "wort": 1
+   },
+   "wie": {
+    "liste": "wege",
+    "wort": 2
+   },
+   "band": {
+    "liste": "stuecke",
+    "wort": 0
+   },
+   "wem": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "cent": {
+    "liste": "betraege",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "gruende": [
+    {
+     "text": "sie abholen"
+    },
+    {
+     "text": "sie etwas fragen"
+    },
+    {
+     "text": "ihre Bücher mitnehmen"
+    }
+   ],
+   "wege": [
+    {
+     "text": "dem Wagen gefolgt sind"
+    },
+    {
+     "text": "die Töne verstanden haben"
+    },
+    {
+     "text": "still in ihrem Sessel saßen"
+    }
+   ],
+   "stuecke": [
+    {
+     "text": "ein Gruß an Hedda"
+    },
+    {
+     "text": "das Geräusch von Regen"
+    },
+    {
+     "text": "ein Geständnis von Quast"
+    }
+   ],
+   "leute": [
+    {
+     "text": "Marlies"
+    },
+    {
+     "text": "Lenz"
+    },
+    {
+     "text": "Fräulein Falk"
+    }
+   ],
+   "betraege": [
+    {
+     "text": "zwei Cent"
+    },
+    {
+     "text": "drei Euro zwanzig"
+    },
+    {
+     "text": "null Cent"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:hinaus9"
+  ]
+ }
+}

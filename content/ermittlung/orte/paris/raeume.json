@@ -382,7 +382,7 @@
   },
   {
    "id": "schubladen_a",
-   "name": "Schubladen A bis H",
+   "name": "Aktenschrank A bis H",
    "typ": "cabinet",
    "x": 1,
    "y": 1,
@@ -390,7 +390,7 @@
   },
   {
    "id": "schubladen_b",
-   "name": "Schubladen I bis P",
+   "name": "Aktenschrank I bis P",
    "typ": "cabinet",
    "x": 2,
    "y": 1,
@@ -398,7 +398,7 @@
   },
   {
    "id": "schubladen_c",
-   "name": "Schubladen Q bis Z",
+   "name": "Aktenschrank Q bis Z",
    "typ": "cabinet",
    "x": 6,
    "y": 1,
@@ -406,7 +406,7 @@
   },
   {
    "id": "hutablage",
-   "name": "Hutablage",
+   "name": "Garderobe mit Hüten",
    "typ": "jackenstaender",
    "x": 8,
    "y": 1,
@@ -535,7 +535,7 @@
   },
   {
    "id": "scherenbrett",
-   "name": "Brett mit Scheren",
+   "name": "Pinnwand mit Scheren",
    "typ": "cabinet",
    "x": 14,
    "y": 1,
@@ -759,7 +759,7 @@
   },
   {
    "id": "schluessel_paris",
-   "name": "Schlüsselbrett",
+   "name": "Pinnwand mit Schlüsseln",
    "typ": "cabinet",
    "x": 1,
    "y": 11,

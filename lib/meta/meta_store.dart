@@ -325,6 +325,9 @@ class MetaStore extends ChangeNotifier {
   final Map<String, int> _beschattungen = {};
   final Set<String> _beschattungMerker = {};
 
+  // Freie Altstadt (lib/altstadt): der Stand als JSON.
+  String? _altstadt;
+
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
 
@@ -405,6 +408,15 @@ class MetaStore extends ChangeNotifier {
 
   /// Das Bild, das man selbst fürs Album wählte (PNG, base64).
   String? beschattungsbildVon(String id) => switch (_get('beschattungsbild.$id')) {
+    null || '' => null,
+    final b => b,
+  };
+
+  /// Wie weit es in der freien Altstadt ist (`Stadtstand.toJson`), `null` vor dem ersten Besuch.
+  Map<String, Object?>? get altstadt => switch (_altstadt) { null => null, final s => (jsonDecode(s) as Map).cast() };
+
+  /// Eigenes Bild im Stadtalbum (JPEG, base64).
+  String? altstadtbildVon(String motiv) => switch (_get('altstadtbild.$motiv')) {
     null || '' => null,
     final b => b,
   };
@@ -579,6 +591,17 @@ class MetaStore extends ChangeNotifier {
 
   void beschattungsbild(String id, String png) {
     _put('beschattungsbild.$id', png);
+    notifyListeners();
+  }
+
+  void sichereAltstadt(Map<String, Object?> stand) {
+    _altstadt = jsonEncode(stand);
+    _put('altstadt', _altstadt!);
+    notifyListeners();
+  }
+
+  void altstadtbild(String motiv, String jpeg) {
+    _put('altstadtbild.$motiv', jpeg);
     notifyListeners();
   }
 
@@ -947,6 +970,7 @@ class MetaStore extends ChangeNotifier {
     _hinweise.clear();
     _einsatzMerker.clear();
     _beschattungMerker.clear();
+    _altstadt = null;
     _hinweiseAn = true;
     _read();
     notifyListeners();
@@ -1139,6 +1163,8 @@ class MetaStore extends ChangeNotifier {
 
   void _leseBeschattungen() {
     try {
+      final stadt = _get('altstadt');
+      if (stadt != null && stadt.isNotEmpty && jsonDecode(stadt) is Map) _altstadt = stadt;
       final raw = _get('beschattungen');
       if (raw == null || raw.isEmpty) return;
       final j = jsonDecode(raw) as Map;

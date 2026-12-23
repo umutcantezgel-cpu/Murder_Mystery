@@ -1,6 +1,9 @@
 [build]
   publish = "build/web"
   command = "bash build.sh"
+  # Die Live-Seite läuft auf Vercel. Jede Veröffentlichung aus main kostet bei Netlify Guthaben, darum hier nur, wenn
+  # [netlify] in der Nachricht des letzten Commits steht. Vorschauen von Pull Requests bauen immer (Ende 1 = bauen).
+  ignore = "[ \"$BRANCH\" = main ] && ! git log -1 --pretty=%B | grep -qF '[netlify]'"
 
 [[redirects]]
   from = "/*"

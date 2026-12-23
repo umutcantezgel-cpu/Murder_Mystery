@@ -24,6 +24,7 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
+import '../altstadt/seite.dart';
 import '../beschattung/beschattung_seite.dart';
 import '../beschattung/uebersicht.dart';
 import '../einsatz/einsatz_seite.dart';
@@ -102,6 +103,7 @@ abstract final class Routes {
   static String einsatzVon(String id) => '/einsatz/$id';
 
   /// Beschattungen: Auswahl und ein einzelner Auftrag.
+  static const altstadt = '/altstadt';
   static const beschattungen = '/beschattungen';
   static const beschattung = '/beschattung/:id';
   static String beschattungVon(String id) => '/beschattung/$id';
@@ -230,6 +232,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.start, AkteSeite(akteId: id))));
       },
     ),
+    GoRoute(path: Routes.altstadt, pageBuilder: (c, s) => _fade(c, s, const AltstadtSeite())),
     GoRoute(
       path: Routes.beschattungen,
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, const BeschattungenSeite())),

@@ -14604,6 +14604,395 @@ abstract class L {
   /// **'{art, select, tuer{Tür} glas{Glastür} gitter{Gitter} vorhang{Vorhang} treppe{{stufen} Stufen} schwelle{Diele knarrt} other{kein Laut}}'**
   String handgriff_schritte_durch(String art, int stufen);
 
+  /// Etwas auf der Straße ansehen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Ansehen'**
+  String get altstadt_ansehen;
+
+  /// Jemanden auf der Straße ansprechen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Ansprechen'**
+  String get altstadt_ansprechen;
+
+  /// Etwas Verlorenes aufheben (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Aufheben'**
+  String get altstadt_aufheben;
+
+  /// Name eines Fundstücks, bevor man es aufhebt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da liegt etwas'**
+  String get altstadt_etwas;
+
+  /// An einer Stelle nachsehen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get altstadt_nachsehen;
+
+  /// Etwas an seinem Ziel tun (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Erledigen'**
+  String get altstadt_erledigen;
+
+  /// Etwas festhalten, das davonlief (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Festhalten'**
+  String get altstadt_fangen;
+
+  /// Die Tür zur eigenen Detektei.
+  ///
+  /// In de, this message translates to:
+  /// **'Detektei'**
+  String get altstadt_detektei;
+
+  /// In die Detektei gehen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Hineingehen'**
+  String get altstadt_heim;
+
+  /// Antwort im Gespräch: nach einem Gefallen fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kann ich Ihnen helfen?'**
+  String get altstadt_helfen;
+
+  /// Antwort im Gespräch: Fundsachen zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gehört das Ihnen?'**
+  String get altstadt_zeigen;
+
+  /// Antwort im Gespräch: es beenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Wiedersehen.'**
+  String get altstadt_gehen;
+
+  /// Einen Gefallen annehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das mache ich gern.'**
+  String get altstadt_annehmen;
+
+  /// Einen Gefallen ablehnen; man kann später wieder fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute nicht. Vielleicht später.'**
+  String get altstadt_spaeter;
+
+  /// Der Detektiv zeigt eine Fundsache.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe etwas gefunden. Gehört das Ihnen?'**
+  String get altstadt_gehoert_ihnen;
+
+  /// Jemand hat gerade nichts zu erzählen.
+  ///
+  /// In de, this message translates to:
+  /// **'Guten Tag. Ein andermal gern.'**
+  String get altstadt_keine_zeit;
+
+  /// Die Fundsache gehört jemand anderem.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein, meins ist das nicht.'**
+  String get altstadt_abwinken_1;
+
+  /// Die Fundsache gehört jemand anderem.
+  ///
+  /// In de, this message translates to:
+  /// **'Das habe ich noch nie gesehen. Fragen Sie weiter.'**
+  String get altstadt_abwinken_2;
+
+  /// Die Fundsache gehört jemand anderem.
+  ///
+  /// In de, this message translates to:
+  /// **'Schön wäre es. Aber nein.'**
+  String get altstadt_abwinken_3;
+
+  /// Nach dem Aufheben einer Fundsache.
+  ///
+  /// In de, this message translates to:
+  /// **'Wem das wohl gehört?'**
+  String get altstadt_wem;
+
+  /// Zurück ins Menü (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Altstadt verlassen'**
+  String get altstadt_verlassen;
+
+  /// Frage vor dem Verlassen der freien Altstadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Bummel wartet auf dich. Beim nächsten Mal stehst du wieder vor der Detektei.'**
+  String get altstadt_gehen_frage;
+
+  /// Weiter in der freien Altstadt (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter durch die Stadt'**
+  String get altstadt_weiterbummeln;
+
+  /// Überschrift und Knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch'**
+  String get altstadt_notizbuch;
+
+  /// Über einem neuen Bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Stadtalbum'**
+  String get altstadt_neu_motiv;
+
+  /// Über einem erledigten Gefallen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefallen getan'**
+  String get altstadt_neu_gefallen;
+
+  /// Über einer zurückgebrachten Fundsache.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgebracht'**
+  String get altstadt_neu_sache;
+
+  /// Über einem neuen Kleidungsstück.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu in der Garderobe'**
+  String get altstadt_neu_kleid;
+
+  /// Man hat alle Geschichten einer Person gehört.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut bekannt'**
+  String get altstadt_neu_bekannt;
+
+  /// Begrüßung beim ersten Besuch der freien Altstadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute gibt es keinen Auftrag. Geh, wohin du willst. Sprich mit den Leuten, sieh dich um und nimm die Kamera mit.'**
+  String get altstadt_willkommen;
+
+  /// Einblendung, wenn es dämmert.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Laternen gehen an. Wer Feierabend hat, macht noch einen kleinen Umweg.'**
+  String get altstadt_es_daemmert;
+
+  /// Einblendung am Abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Es ist Abend. Hinter den Fenstern brennt Licht, und auf der Straße hört man die eigenen Schritte.'**
+  String get altstadt_es_wird_nacht;
+
+  /// Knopf der Einblendung.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinausgehen'**
+  String get altstadt_hinaus;
+
+  /// Von der Bank aufstehen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Aufstehen'**
+  String get altstadt_aufstehen;
+
+  /// Zeit vergehen lassen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Bleiben, bis es dämmert'**
+  String get altstadt_bis_daemmerung;
+
+  /// Zeit vergehen lassen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Bleiben, bis es Abend ist'**
+  String get altstadt_bis_abend;
+
+  /// Zeit bis zum nächsten Morgen vergehen lassen (Knopf).
+  ///
+  /// In de, this message translates to:
+  /// **'Schluss für heute, bis morgen'**
+  String get altstadt_bis_morgen;
+
+  /// In der Detektei.
+  ///
+  /// In de, this message translates to:
+  /// **'Marlies hat Kaffee gekocht und fragt nicht, wo du warst. Der Schirm im Ständer ist noch nass.'**
+  String get altstadt_buero_text;
+
+  /// Überschrift über Mänteln und Hüten.
+  ///
+  /// In de, this message translates to:
+  /// **'Garderobe'**
+  String get altstadt_garderobe;
+
+  /// Noch keine geschenkte Kleidung.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier hängt nur dein eigener Mantel. Wer Gefallen tut, bekommt manchmal etwas geschenkt.'**
+  String get altstadt_garderobe_leer;
+
+  /// Eintrag in der Garderobe.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein eigener Mantel'**
+  String get altstadt_eigener_mantel;
+
+  /// Tageszeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Tag'**
+  String get altstadt_tag;
+
+  /// Tageszeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Dämmerung'**
+  String get altstadt_daemmerung;
+
+  /// Tageszeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Abend'**
+  String get altstadt_abend;
+
+  /// Reiter im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefallen'**
+  String get altstadt_gefallen;
+
+  /// Reiter im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Leute'**
+  String get altstadt_leute;
+
+  /// Reiter im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Fotos'**
+  String get altstadt_album;
+
+  /// Reiter im Notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Tasche'**
+  String get altstadt_tasche;
+
+  /// Notizbuch ohne offene Gefallen.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Augenblick hat dich niemand um etwas gebeten. Wer etwas auf dem Herzen hat, trägt ein kleines Zeichen über dem Kopf.'**
+  String get altstadt_keine_gefallen;
+
+  /// Dieser Gefallen steht oben im Bild (Bildschirmleser).
+  ///
+  /// In de, this message translates to:
+  /// **'Wird im Bild gezeigt'**
+  String get altstadt_verfolgt;
+
+  /// Eine Person, die man noch nicht kennt.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht bekannt'**
+  String get altstadt_unbekannt;
+
+  /// Leere Tasche.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Tasche ist leer. In der Stadt geht ständig etwas verloren. Halte die Augen offen.'**
+  String get altstadt_tasche_leer;
+
+  /// Wann ein Schritt möglich ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Geht wieder: {wann}'**
+  String altstadt_wieder(String wann);
+
+  /// Zeitangabe.
+  ///
+  /// In de, this message translates to:
+  /// **'heute, {zeit}'**
+  String altstadt_heute(String zeit);
+
+  /// Zeitangabe.
+  ///
+  /// In de, this message translates to:
+  /// **'morgen, {zeit}'**
+  String altstadt_morgen(String zeit);
+
+  /// Zeitangabe.
+  ///
+  /// In de, this message translates to:
+  /// **'{tag} (in {tage} Tagen), {zeit}'**
+  String altstadt_am(String tag, int tage, String zeit);
+
+  /// Wie viele Tage man schon hier ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Tag {n}'**
+  String altstadt_tag_nr(int n);
+
+  /// Zahl der Gefallen.
+  ///
+  /// In de, this message translates to:
+  /// **'Erledigt: {fertig} von {alle}'**
+  String altstadt_erledigt(int alle, int fertig);
+
+  /// Bildschirmleser.
+  ///
+  /// In de, this message translates to:
+  /// **'{gehoert} von {alle} Geschichten gehört'**
+  String altstadt_geschichten(int alle, int gehoert);
+
+  /// Stand des Stadtalbums.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Bildern'**
+  String altstadt_album_stand(int alle, int da);
+
+  /// Stand der Fundsachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückgebracht: {da} von {alle} Fundsachen'**
+  String altstadt_zurueckgebracht(int alle, int da);
+
+  /// Karte der freien Altstadt auf der Seite der Aufträge.
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf ohne Auftrag durch die Stadt. Lerne die Leute kennen, tu ihnen Gefallen, sammle Bilder.'**
+  String get altstadt_einleitung;
+
+  /// Name der freien Altstadt.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Altstadt'**
+  String get altstadt_titel;
+
+  /// Stand auf der Karte.
+  ///
+  /// In de, this message translates to:
+  /// **'{gefallen} von {alleGefallen} Gefallen, {bilder} von {alleBilder} Bildern'**
+  String altstadt_stand(
+    int gefallen,
+    int alleGefallen,
+    int bilder,
+    int alleBilder,
+  );
+
   /// Sitzordnung: wie man Leute setzt
   ///
   /// In de, this message translates to:

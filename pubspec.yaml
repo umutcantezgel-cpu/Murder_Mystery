@@ -291,6 +291,8 @@ flutter:
     - content/beschattung/
     - content/beschattung/en/
     - content/beschattung/altstadt/
+    - content/altstadt/
+    - content/altstadt/en/
     - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/

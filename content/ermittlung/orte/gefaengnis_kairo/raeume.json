@@ -506,7 +506,7 @@
   },
   {
    "id": "hausordnung",
-   "name": "Hausordnung, eine Seite",
+   "name": "Pinnwand mit einer Seite Hausordnung",
    "typ": "bookshelf",
    "x": 12,
    "y": 7,
@@ -594,7 +594,7 @@
   },
   {
    "id": "schluesselbrett",
-   "name": "Schlüsselbrett",
+   "name": "Pinnwand mit Schlüsseln",
    "typ": "cabinet",
    "x": 10,
    "y": 11,
