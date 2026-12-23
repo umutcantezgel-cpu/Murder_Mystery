@@ -110,8 +110,8 @@ Links Konrad, daneben Adelheid, dann Idris, rechts Clara. Du hast sie so hingele
 = Compare the four edges
 Vier Blätter, vier verschiedene Sorten Papier, und nur eine Schere.
 = Four sheets, four different kinds of paper, and only one pair of scissors.
-Du kennst so einen Zacken. In der Detektei liegt eine alte Akte von Vale, aus einem Haus im Moor. Man zeigt sie allen am ersten Tag. „Merk dir den Rand“, heißt es dazu. Neun Jahre lang hast du ihn dir umsonst gemerkt.
-= You know a nick like that. At the detective agency there is an old file of Vale's, from a house on a moor. Everyone is shown it on their first day. “Remember the edge,” they are told. For nine years you remembered it for nothing.
+Du kennst so einen Zacken. Im Flur der Detektei hängt ein Streifen Papier hinter Glas, aus Vales erstem Fall. Man zeigt ihn allen am ersten Tag. „Merkt euch den Rand“, steht darunter. Neun Jahre lang hast du ihn dir umsonst gemerkt.
+= You know a nick like that. In the hallway of the detective agency hangs a strip of paper behind glass, from Vale's first case. Everyone is shown it on their first day. “Remember the edge,” it says below. For nine years you remembered it for nothing.
 @raetsel r_kanten art=handgriff
 # Vier Kanten nebeneinander
 = Four edges side by side
@@ -653,13 +653,13 @@ Miss Wren hat jede Frage wahrheitsgemäß beantwortet. Nadia hat gestempelt, ohn
 - Frühere Stellung: Zofe. Ravensmoor, England.
 = Previous position: lady's maid. Ravensmoor, England.
 @schluss si_formular,si_zacken gibt=si_ravensmoor
-Eine Schere mit einer Scharte. Ein Haus im Moor. Die Zofe von damals hieß in Vales Akte nur Tilly. Sie war neunzehn, und das ist lange her. Du schreibst dir einen Satz auf: In der Detektei nach dem alten Foto fragen.
-= A pair of scissors with a nick. A house on a moor. In Vale's file the maid of those days was only called Tilly. She was nineteen, and that was a long time ago. You make a note to yourself: Ask the agency for the old photograph.
+Eine Schere mit einer Scharte. Ein Haus im Moor. Vales erste Akte heißt Ravensmoor. Sie ist versiegelt, seit sechsunddreißig Jahren, und niemand hat sie je geöffnet. Du schreibst dir einen Satz auf: In der Detektei nach der Zofe fragen.
+= A pair of scissors with a nick. A house on a moor. Vale's first file is called Ravensmoor. It has been sealed for thirty-six years, and nobody has ever opened it. You make a note to yourself: Ask the agency about the maid.
 @fakt si_ravensmoor gedanke bleibt amRand
 # Eine Zofe aus Ravensmoor
 = A maid from Ravensmoor
-Die Schere mit der Scharte war schon einmal in einem Haus, in dem ein halber Brief einen Menschen das Leben kostete. In der Detektei gibt es davon ein Foto.
-= The scissors with the nick have been in another house where half a letter cost a life. The detective agency has a photograph from there.
+Miss Wren war einmal Zofe in Ravensmoor. Dort spielte Vales erster Fall. Von dort stammt auch der Papierrand mit dem Zacken, der in der Detektei hinter Glas hängt.
+= Miss Wren was once a lady's maid at Ravensmoor. That is where Vale's first case took place. It is also where the paper edge with the nick comes from, the one behind glass at the detective agency.
 
 // ---------------------------------------------------------------- Drei Hälften
 
@@ -875,10 +875,10 @@ yusuf: Wie bitte?
 ich: Das ist die richtige Frage. Es ist die erste richtige Frage, die jemand zu diesem Zettel stellt.
 = That's the right question. It's the first right question anybody has asked about this note.
 +thema detektei wenn=si_ravensmoor
-# Ein Telegramm an die Detektei: Bitte das Foto aus Vales Akte schicken.
-= A telegram to the agency: Please send the photograph from Vale's file.
-yusuf: An die Detektei. „Foto Ravensmoor.“ Sonst noch etwas? Grüße?
-= To the agency. “Ravensmoor photograph.” Anything else? Regards?
+# Ein Telegramm an die Detektei: Wer war die Zofe von Ravensmoor?
+= A telegram to the agency: Who was the maid at Ravensmoor?
+yusuf: An die Detektei. „Wer war Zofe Ravensmoor.“ Sonst noch etwas? Grüße?
+= To the agency. “Who was maid Ravensmoor.” Anything else? Regards?
 ich: „Urlaub schön.“
 = “Holiday lovely.”
 Er sieht dich an. Dann streicht er das Wort „schön“ und sendet den Rest.

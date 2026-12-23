@@ -1,6 +1,7 @@
 """Schauplatz „Gefängnis“ für die letzten Kapitel der Akten.
 
 Der Grundriss ist immer derselbe, Zeit, Farben und Leute kommen aus FASSUNGEN.
+`raeume` und `dinge` ersetzen dort einzelne Beschreibungen und Namen.
 Aufruf: python3 tool/ermittlung/orte/gefaengnis.py
 """
 import json
@@ -67,11 +68,33 @@ FASSUNGEN = {
             {'id': 'nib', 'name': 'Mr Nib', 'vollerName': 'Percival Nib', 'age': 67, 'geschlecht': 'm', 'roleTitle': 'Gast in Zelle elf', 'colorCode': '#8A7F6A', 'farbname': 'Sandgrau', 'ermittlungsOrt': 'in_elf', 'look': {'haut': '#ecd0ba', 'haar': '#e6e2d8', 'kopf': 'none', 'statur': 'slim', 'schnitt': 'suit', 'glatze': True}},
         ],
     },
+    'gefaengnis_kairo': {
+        'schauplatz': 'Das Frauengefängnis in Kairo', 'datum': 'Montag, 18. April 1927', 'kulisse': 'wueste', 'vorlage': 'content/scenarios/ravensmoor.json', 'wetter': 'dust', 'detektiv': 'siegel',
+        'hinweis': 'Kleines Gefängnis am Rand von Kairo.',
+        'palette': {'background': '#120c08', 'floor': '#a88f6c', 'floorAlt': '#97805f', 'wall': '#7d674a', 'wallTop': '#c4ab80', 'trim': '#e5d09b', 'accent': '#d9482f', 'light': '#ffe2a6', 'danger': '#c9432f', 'text': '#f6efe0', 'fog': '#2a1d13'},
+        'raeume': {
+            'zelle_elf': (['Pritsche', 'Tisch mit Farbflecken', 'vergittertes Fenster'], 'Eine Pritsche, ein Tisch und eine Wand voller Bilderrahmen. Die Rahmen sind mit Kreide gemalt.'),
+            'zelle_23': (['Pritsche', 'Tisch', 'Waschschüssel'], 'Die Decke ist Kante auf Kante gefaltet. Auf dem Tisch liegt ein Bleistift, so kurz wie ein Fingernagel.'),
+            'zelle_24': (['Pritsche', 'Eimer'], 'Leer. Auf der Fensterbank wohnt eine Taube. Sie zahlt nichts.'),
+            'waschkueche': (['zwei Bottiche', 'Mangel', 'Wäscheleinen'], 'Zwei Bottiche und zwölf Leinen voller Laken. Es ist der kühlste Ort der Stadt.'),
+            'zellengang': (['Eisentüren', 'Laternen', 'Hausordnung an der Wand'], 'Ein langer Gang mit runder Decke. Durch kleine Löcher fällt das Licht in Münzen auf den Boden.'),
+            'amtsstube': (['Schreibtisch', 'Regal mit Büchern', 'Ofen'], 'Ein Schreibtisch, ein Regal voller Romane und eine Kanne Hibiskustee. Vorschriften gibt es auch, eine Seite.'),
+            'gefaengnis_kammer': (['Regale mit Pappschachteln', 'Tisch', 'Waage'], 'Regale voller Schachteln, jede mit einem Namen darauf. Nummern gibt es hier nicht.'),
+            'vorplatz': (['Tor', 'Laterne', 'Bank'], 'Ein eisernes Tor, eine Laterne und eine Bank im Schatten. Der Schatten ist um elf Uhr vergeben.'),
+            'hof': (['Rundweg', 'Pfütze', 'ein einzelner Busch'], 'Ein Rundweg im Sand. In der Mitte wächst ein einziger Busch, und alle gießen ihn.'),
+        },
+        'dinge': {'tisch_elf': 'Tisch mit Farbflecken', 'vorschriften': 'Regal mit Romanen', 'amtsofen': 'Ofen mit Teekanne', 'hausordnung': 'Hausordnung, eine Seite'},
+        'figuren': [
+            {'id': 'hosni', 'name': 'Frau Hosni', 'vollerName': 'Dalila Hosni', 'age': 54, 'geschlecht': 'w', 'roleTitle': 'Die Leiterin', 'colorCode': '#2F6B62', 'farbname': 'Flaschengrün', 'ermittlungsOrt': 'am_pult', 'look': {'haut': '#b97f57', 'haar': '#4a4340', 'kopf': 'bun', 'statur': 'broad', 'schnitt': 'dress'}},
+            {'id': 'colette', 'name': 'Madame Colette', 'vollerName': 'Colette Rossignol', 'age': 71, 'geschlecht': 'w', 'roleTitle': 'Gast in Zelle elf', 'colorCode': '#8C5A7A', 'farbname': 'Altrosa', 'ermittlungsOrt': 'in_elf', 'look': {'haut': '#f0d2bd', 'haar': '#ece6dc', 'kopf': 'none', 'statur': 'small', 'schnitt': 'dress'}},
+        ],
+    },
 }
 
 
 def baue(id_, f):
     raum = {r[0]: r for r in RAEUME}
+    neue_raeume, neue_dinge = f.get('raeume', {}), f.get('dinge', {})
     belegt = {}
     for d in DINGE:
         if not any(r[2] <= d[3] < r[2] + r[4] and r[3] <= d[4] < r[3] + r[5] for r in RAEUME):
@@ -89,9 +112,9 @@ def baue(id_, f):
         (ordner / name).write_text(json.dumps(j, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     schreibe('raeume.json', {
         'settingId': id_, 'massstab': '1 Kachel = 1 Meter; x nach Osten, y nach Süden.', 'raster': {'breite': 29, 'hoehe': 23},
-        'rooms': [{'id': i, 'name': n, 'anzeigename': n, 'widthMeters': b, 'rechteck': {'x': x, 'y': y, 'b': b, 'l': l}, 'boden': bo, 'features': fe, 'beschreibung': be} for i, n, x, y, b, l, bo, fe, be in RAEUME],
+        'rooms': [{'id': i, 'name': n, 'anzeigename': n, 'widthMeters': b, 'rechteck': {'x': x, 'y': y, 'b': b, 'l': l}, 'boden': bo, 'features': neue_raeume.get(i, (fe, be))[0], 'beschreibung': neue_raeume.get(i, (fe, be))[1]} for i, n, x, y, b, l, bo, fe, be in RAEUME],
         'tueren': [{'id': i, 'name': n, 'von': v, 'nach': z, 'kacheln': [[x, y]], 'art': a, 'zustand': 'offen', 'quietscht': q} for i, n, v, z, x, y, a, q in TUEREN],
-        'einrichtung': [{'id': i, 'name': n, 'typ': t, 'x': x, 'y': y, 'blockiert': t != 'puddle'} for i, n, t, x, y in DINGE],
+        'einrichtung': [{'id': i, 'name': neue_dinge.get(i, n), 'typ': t, 'x': x, 'y': y, 'blockiert': t != 'puddle'} for i, n, t, x, y in DINGE],
         'orte': [{'id': i, 'raum': r, 'x': x, 'y': y, 'name': n} for i, r, x, y, n in ORTE],
         'lichtquellen': [{'id': 'licht_gefaengnis', 'art': 'kerze' if f.get('kerzen') else 'elektrisch', 'name': 'Laternen im ganzen Haus', 'raeume': [r[0] for r in RAEUME], 'an': [['00:00', '23:59:59']]}],
         'luftzug': [],
@@ -101,7 +124,7 @@ def baue(id_, f):
     detektiv = json.loads(akte.read_text(encoding='utf-8'))['detektiv'] | {'startRoom': 'gefaengnis_pforte', 'ermittlungsOrt': 'am_pult', 'coordinates': {'x': 12.5, 'y': 13.5}}
     schreibe('figuren.json', {'settingId': id_, 'detektiv': detektiv, 'figuren': [{**x, 'isPotentialKiller': False} for x in f['figuren']]})
     schreibe('setting.json', {'settingId': id_, 'schauplatz': f['schauplatz'], 'datum': f['datum'], 'darstellung': {'palette': f['palette'], 'wetter': f['wetter'], 'blitze': False, 'tagLicht': 0.72, 'nachtLicht': 0.1, 'ratsraum': 'gefaengnis_besuch', 'vorlage': f['vorlage']}})
-    schreibe('welt.json', {'format': 'welt/1', 'akte': id_, 'hinweis': 'Kleines Gefängnis am Rand der Stadt.', 'aussen': ['vorplatz', 'hof'], 'kulisse': f['kulisse']})
+    schreibe('welt.json', {'format': 'welt/1', 'akte': id_, 'hinweis': f.get('hinweis', 'Kleines Gefängnis am Rand der Stadt.'), 'aussen': ['vorplatz', 'hof'], 'kulisse': f['kulisse']})
 
 
 for id_, f in FASSUNGEN.items():

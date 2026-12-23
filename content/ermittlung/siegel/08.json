@@ -208,7 +208,7 @@
   {
    "id": "si_ravensmoor",
    "titel": "Eine Zofe aus Ravensmoor",
-   "text": "Die Schere mit der Scharte war schon einmal in einem Haus, in dem ein halber Brief einen Menschen das Leben kostete. In der Detektei gibt es davon ein Foto.",
+   "text": "Miss Wren war einmal Zofe in Ravensmoor. Dort spielte Vales erster Fall. Von dort stammt auch der Papierrand mit dem Zacken, der in der Detektei hinter Glas hängt.",
    "art": "gedanke",
    "bleibt": true,
    "amRand": true
@@ -338,7 +338,7 @@
      "text": "Die vier Ränder vergleichen",
      "zeilen": [
       "Vier Blätter, vier verschiedene Sorten Papier, und nur eine Schere.",
-      "Du kennst so einen Zacken. In der Detektei liegt eine alte Akte von Vale, aus einem Haus im Moor. Man zeigt sie allen am ersten Tag. „Merk dir den Rand“, heißt es dazu. Neun Jahre lang hast du ihn dir umsonst gemerkt."
+      "Du kennst so einen Zacken. Im Flur der Detektei hängt ein Streifen Papier hinter Glas, aus Vales erstem Fall. Man zeigt ihn allen am ersten Tag. „Merkt euch den Rand“, steht darunter. Neun Jahre lang hast du ihn dir umsonst gemerkt."
      ],
      "gibt": [
       "si_zacken"
@@ -1255,11 +1255,11 @@
     },
     {
      "id": "yusuf_detektei",
-     "frage": "Ein Telegramm an die Detektei: Bitte das Foto aus Vales Akte schicken.",
+     "frage": "Ein Telegramm an die Detektei: Wer war die Zofe von Ravensmoor?",
      "zeilen": [
       {
        "wer": "yusuf",
-       "text": "An die Detektei. „Foto Ravensmoor.“ Sonst noch etwas? Grüße?"
+       "text": "An die Detektei. „Wer war Zofe Ravensmoor.“ Sonst noch etwas? Grüße?"
       },
       {
        "wer": "ich",
@@ -1895,7 +1895,7 @@
     "si_zacken"
    ],
    "zeilen": [
-    "Eine Schere mit einer Scharte. Ein Haus im Moor. Die Zofe von damals hieß in Vales Akte nur Tilly. Sie war neunzehn, und das ist lange her. Du schreibst dir einen Satz auf: In der Detektei nach dem alten Foto fragen."
+    "Eine Schere mit einer Scharte. Ein Haus im Moor. Vales erste Akte heißt Ravensmoor. Sie ist versiegelt, seit sechsunddreißig Jahren, und niemand hat sie je geöffnet. Du schreibst dir einen Satz auf: In der Detektei nach der Zofe fragen."
    ],
    "gibt": [
     "si_ravensmoor"
