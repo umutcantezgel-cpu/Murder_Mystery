@@ -10,6 +10,7 @@ import 'package:mordakte/abend/abend_speicher.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/beschattung/auftrag.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
@@ -78,6 +79,7 @@ void main() {
       await AktenKatalog.laden();
       await Geschichte.laden();
       await Einsaetze.kennungen();
+      await Beschattungen.kennungen();
       await tester.pumpWidget(MordakteApp(app: state, initialLocation: ort));
     });
     await warten(tester, find.byType(Filmplakat));
@@ -178,11 +180,26 @@ void main() {
     mitten.dispose();
   });
 
+  testWidgets('Der dritte Film sind die Beschattungen: „Auftrag annehmen“ führt in den nächsten offenen Auftrag', (tester) async {
+    DetekteiSeite.zuletzt = 'strasse';
+    handy(tester, 390, 1);
+    final auftraege = (await tester.runAsync(Beschattungen.kennungen))!;
+    String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
+    final state = await starte(tester, vorher: (m) => m.bucheBeschattung(auftraege.first, sterne: 5));
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(2), ['nacht', 'strasse']);
+    expect(find.text('2 von 30 Sternen'), findsOneWidget);
+    await tester.tap(find.text('Auftrag annehmen'));
+    await warten(tester);
+    expect(pfad(), Routes.beschattungVon(auftraege[1]));
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     for (final (i, titel) in akten.indexed.skip(1)) {
-      await tester.tap(find.byType(Filmplakat).at(i + 2));
+      await tester.tap(find.byType(Filmplakat).at(i + 3));
       await warten(tester);
       final held = find.byWidgetPredicate((w) => w is MAktentitel && w.titel == titel && w.groesse > 50);
       expect(held, findsOneWidget, reason: titel);
