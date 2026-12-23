@@ -3723,6 +3723,27 @@ class LDe extends L {
   String get kostprobe_hoeren => 'Kostprobe anhören';
 
   @override
+  String get einladung_titel => 'Gäste einladen';
+
+  @override
+  String get einladung_text =>
+      'Eine Hörnachricht für deine Gäste, eine halbe Minute lang. Wann und wo ihr euch trefft, schreibst du dazu.';
+
+  @override
+  String get einladung_hoeren => 'Einladung anhören';
+
+  @override
+  String get einladung_senden => 'Einladung verschicken';
+
+  @override
+  String get einladung_name => 'Einladung';
+
+  @override
+  String einladung_datei(String titel) {
+    return 'Einladung $titel';
+  }
+
+  @override
   String get vorleser_titel => 'Vorlesen';
 
   @override
