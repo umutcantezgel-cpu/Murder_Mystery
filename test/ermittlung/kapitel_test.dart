@@ -71,7 +71,8 @@ void spiele(ErmittlungsStand s, {int wahl = 0, void Function()? jeSchritt}) {
         for (final (i, b) in v.runden[runde].behauptungen.indexed) {
           s.nachhaken(v, i);
           if (b.bricht.where(s.weiss).firstOrNull case final f?) {
-            expect(s.widersprich(v, i, f).gebrochen, isTrue);
+            // Kein `expect`: Der Roboter in der echten App spielt damit auch.
+            if (!s.widersprich(v, i, f).gebrochen) throw StateError('${v.id}: „$f“ bricht den Satz nicht');
             tat();
             break;
           }

@@ -791,7 +791,7 @@ extension _PortraetHaar on PortraitPainter {
       ..cubicTo(50 + m.kiefer * 0.72 + v, m.kinn - 1.2, 50 + b * 0.94 + v * 0.4, m.kinn - 9, 50 + b * 0.96 + v * 0.4, m.augenY + 3)
       ..cubicTo(50 + b * 0.98 + v * 0.4, o + 13, 50 + b * 0.66 + v, o + 5.2, 50 + v * 0.6, o + 5.4)
       ..close();
-    final tuch = Path.combine(PathOperation.difference, aussen, innen);
+    final tuch = verschneide(PathOperation.difference, aussen, innen);
     // Schatten des Tuchs auf dem Gesicht.
     c.save();
     c.clipPath(innen);

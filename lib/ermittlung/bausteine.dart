@@ -20,6 +20,8 @@ import 'kapitel.dart';
 /// Wer im Kapitel spricht: Name, Rolle und Bild.
 typedef Sprecher = ({String name, String rolle, LookDef look});
 
+Sprecher sprecherAus(NeuePerson n) => (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look));
+
 /// Die Farbe, an der man eine Person wiedererkennt: die ihres Mantels, hell genug für den dunklen Grund.
 Color sprecherFarbe(LookDef look) {
   final h = HSLColor.fromColor(hexColor(look.coat));

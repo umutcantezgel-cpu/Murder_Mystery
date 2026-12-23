@@ -12,6 +12,8 @@ import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
+import '../geschichte/abzeichen.dart';
+import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
@@ -234,7 +236,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
     });
     Stimmlager.instanz
-      ..vorbereiten(_k.id, danach: widget.geladen.danach)
+      ..vorbereiten(_k.id, danach: widget.geladen.danach?.id)
       ..addListener(_holeStimme);
     unawaited(Radiofolge.laden().then((alle) => _radio = alle.where((f) => f.ab == _k.id).firstOrNull));
     final neu = _titelbild;
@@ -464,6 +466,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       }
     }
     final schonGeloest = _meta.ermittlungFertig(_k.id) != null;
+    final vorher = verlieheneAbzeichen(_meta, widget.geladen.alle);
+    final (da, alle) = _stand.amRand;
     _fertig = true;
     _meta.schliesseErmittlung(
       _k.id,
@@ -472,14 +476,28 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       // Wer das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
       merker: _runde != null && !_runde!.gastgeber && schonGeloest ? const {} : _stand.neueMerker,
       mitgenommen: [for (final f in _stand.bleibende) f.id],
+      protokoll: Kartei.mitschrift(_k, _stand.weiss),
     );
     if (_runde != null) _meta.merkeErmittlung(_platz, null);
+    for (final (tat, getan) in [
+      (Abzeichen.rand, alle > 0 && da == alle),
+      (Abzeichen.hilfe, _stand.hilfenGesamt == 0),
+      (Abzeichen.zusammen, _runde != null),
+      (Abzeichen.verhoer, _k.verhoere.any((v) => _stand.weiss('verhoer:${v.id}') && !_stand.weiss('daneben:${v.id}'))),
+      (Abzeichen.schleichen, _k.raetsel.any((r) => r.art == RaetselArt.schleichen && _stand.raetselGeloest(r.id) && !_stand.weiss('entdeckt:${r.id}'))),
+    ]) {
+      if (getan) _meta.setzeGeschichte(tat.tat);
+    }
+    _verliehen = verlieheneAbzeichen(_meta, widget.geladen.alle).difference(vorher);
   }
+
+  /// Was dieses Kapitel an Abzeichen gebracht hat.
+  Set<Abzeichen> _verliehen = const {};
 
   void _beende() {
     _abschliessen();
     void ende() {
-      final danach = widget.geladen.danach;
+      final folgt = widget.geladen.danach, danach = folgt?.id;
       final radio = _radio;
       final r = _runde;
       final leute = <String>{for (final g in _k.gespraeche) g.person, for (final v in _k.verhoere) v.person};
@@ -488,6 +506,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             leute: [for (final p in leute) ?_sprecher(p)],
             kulisse: _LadenState._stil(_k),
             bild: 1 + _k.nr % 4,
+            folgt: folgt,
+            abzeichen: _verliehen.toList(),
             onZurueck: _raus,
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
@@ -827,10 +847,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
       tut: 'gespraech:$p',
-      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v), onFrueher: !_ohneKarte.contains(p) && Kartei.kennt(_meta, widget.geladen.alle, _k.id, p) ? () => _frueher(p) : null),
     );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);
+  }
+
+  /// Ältere Spielstände wissen nicht, wer wo stand: Diese Leute kamen vorher doch nicht vor.
+  final Set<String> _ohneKarte = {};
+
+  /// Die Karte aus der Kartei: was die Person in früheren Kapiteln gesagt hat.
+  Future<void> _frueher(String p) async {
+    final karte = (await Kartei.laden(_meta, Kartei.reiheVon(_k.id), person: p, vor: _k.id)).firstOrNull;
+    if (!mounted) return;
+    if (karte == null) return setState(() => _ohneKarte.add(p));
+    await zeigeKartei(context, karte);
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
@@ -995,7 +1026,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   // --- Personen ----------------------------------------------------------------
 
-  late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look))};
+  late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: sprecherAus(n)};
   late final Sprecher _ich = () {
     final d = _daten.kanon.figur((_daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
     return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));

@@ -80,7 +80,9 @@
   "abendfrieden_07",
   "abendfrieden_08",
   "abendfrieden_09",
-  "geschichte_09"
+  "geschichte_09",
+  "geschichte_10",
+  "geschichte_11"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -973,6 +975,28 @@
     "en": "Wednesday, the thirtieth of December, just after ten. At Hillside House an old lady has disappeared, and everybody is trying very hard to look surprised."
    },
    "minuten": 130
+  },
+  "geschichte_10": {
+   "titel": {
+    "de": "Zeugen, lebend",
+    "en": "Witnesses, Live"
+   },
+   "untertitel": {
+    "de": "Silvester auf der Tannenhöhe. Neun Stühle, neun Blätter und eine Gondel, in die nur zwei passen.",
+    "en": "New Year’s Eve on Fir Hill. Nine chairs, nine sheets and a gondola with room for two."
+   },
+   "minuten": 145
+  },
+  "geschichte_11": {
+   "titel": {
+    "de": "Auf Sendung",
+    "en": "On the Air"
+   },
+   "untertitel": {
+    "de": "Silvester, eine Minute vor elf. Hundert Leute sind still, und eine Lampe ist noch aus.",
+    "en": "New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off."
+   },
+   "minuten": 135
   }
  },
  "bleibende": {
@@ -1892,7 +1916,38 @@
   "a9_hedda_kommt": "geschichte_09",
   "a9_station_kommt": "geschichte_09",
   "a9_hundert": "geschichte_09",
-  "a9_muenzen": "geschichte_09"
+  "a9_muenzen": "geschichte_09",
+  "a10_schleife": "geschichte_10",
+  "a10_leitungen": "geschichte_10",
+  "a10_strom": "geschichte_10",
+  "a10_seilbahn": "geschichte_10",
+  "a10_telefon": "geschichte_10",
+  "a10_gaeste": "geschichte_10",
+  "a10_falls_nein": "geschichte_10",
+  "a10_automat": "geschichte_10",
+  "a10_fracht": "geschichte_10",
+  "a10_blaetter": "geschichte_10",
+  "a10_uhren": "geschichte_10",
+  "a10_zeugen": "geschichte_10",
+  "a10_rueckseite": "geschichte_10",
+  "a11_live": "geschichte_11",
+  "a11_ja": "geschichte_11",
+  "a11_sechs": "geschichte_11",
+  "a11_gefragt": "geschichte_11",
+  "a11_sender": "geschichte_11",
+  "a11_gondel": "geschichte_11",
+  "a11_gelogen": "geschichte_11",
+  "a11_schere": "geschichte_11",
+  "a11_schnitt": "geschichte_11",
+  "a11_anrufe": "geschichte_11",
+  "a11_vier_minuten": "geschichte_11",
+  "a11_frank": "geschichte_11",
+  "a11_schuld": "geschichte_11",
+  "a11_vierzig": "geschichte_11",
+  "a11_hedda": "geschichte_11",
+  "a11_hinauf": "geschichte_11",
+  "a11_da": "geschichte_11",
+  "a11_protokoll": "geschichte_11"
  },
  "orte": [
   "bahnhof",
@@ -1905,6 +1960,7 @@
   "haus",
   "museum",
   "paris",
+  "silvester",
   "tauwetter",
   "theater"
  ]

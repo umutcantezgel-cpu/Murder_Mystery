@@ -46,7 +46,7 @@ extension _PortraetFein on PortraitPainter {
 
     // Abstehende Härchen nur am Umriss, nie im Gesicht.
     c.save();
-    c.clipPath(Path.combine(PathOperation.difference, Path()..addRect(feld.inflate(4)), m.gesicht));
+    c.clipPath(verschneide(PathOperation.difference, Path()..addRect(feld.inflate(4)), m.gesicht));
     for (final metrik in form.computeMetrics()) {
       for (var i = 0; i < 34; i++) {
         final n = metrik.getTangentForOffset(z.nextDouble() * metrik.length);

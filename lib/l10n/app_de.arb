@@ -6918,6 +6918,209 @@
   "ermittlung_rueck_weiter": "Weiter ermitteln",
   "ermittlung_rueck_ueberspringen": "Überspringen",
   "ermittlung_verhoer_hand": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.",
+  "abzeichen_seite": "Abzeichen",
+  "@abzeichen_seite": {
+    "description": "Überschrift und Knopf zu den Abzeichen der langen Geschichte"
+  },
+  "abzeichen_neu": "Neues Abzeichen",
+  "@abzeichen_neu": {
+    "description": "Am Ende eines Kapitels"
+  },
+  "abzeichen_verliehen": "Verliehen.",
+  "@abzeichen_verliehen": {
+    "description": "Für Bildschirmleser"
+  },
+  "abzeichen_offen": "Noch offen.",
+  "@abzeichen_offen": {
+    "description": "Für Bildschirmleser"
+  },
+  "abzeichen_schrank": "Der Schrank ist offen",
+  "@abzeichen_schrank": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_schrank_text": "Löse das erste Kapitel.",
+  "@abzeichen_schrank_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_akte": "Akte geschlossen",
+  "@abzeichen_akte": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_akte_text": "Löse alle Kapitel einer Akte.",
+  "@abzeichen_akte_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_haelfte": "Die erste Hälfte",
+  "@abzeichen_haelfte": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_haelfte_text": "Löse die Hälfte aller Kapitel.",
+  "@abzeichen_haelfte_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ganz": "Die andere Hälfte",
+  "@abzeichen_ganz": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ganz_text": "Löse alle Kapitel.",
+  "@abzeichen_ganz_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_sterne": "Sauberer Bericht",
+  "@abzeichen_sterne": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_sterne_text": "Schließe ein Kapitel mit drei Sternen ab.",
+  "@abzeichen_sterne_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_himmel": "Sternenhimmel",
+  "@abzeichen_himmel": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_himmel_text": "Sammle hundert Sterne.",
+  "@abzeichen_himmel_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_verhoer": "Keine Karte zu viel",
+  "@abzeichen_verhoer": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_verhoer_text": "Führe ein Verhör ohne einen falschen Beweis.",
+  "@abzeichen_verhoer_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_rand": "Auch am Rand gesucht",
+  "@abzeichen_rand": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_rand_text": "Finde in einem Kapitel alles, was am Rand liegt.",
+  "@abzeichen_rand_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_hilfe": "Umschläge zu",
+  "@abzeichen_hilfe": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_hilfe_text": "Löse ein Kapitel ganz ohne Hilfen.",
+  "@abzeichen_hilfe_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_schleichen": "Auf Socken",
+  "@abzeichen_schleichen": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_schleichen_text": "Schleich dich in einem Kapitel beim ersten Versuch durch.",
+  "@abzeichen_schleichen_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_zusammen": "Vier Augen",
+  "@abzeichen_zusammen": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_zusammen_text": "Löse ein Kapitel gemeinsam mit anderen.",
+  "@abzeichen_zusammen_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_post": "Walters rechte Hand",
+  "@abzeichen_post": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_post_text": "Stelle zehn halbe Blätter zu.",
+  "@abzeichen_post_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_radio": "Nachteule",
+  "@abzeichen_radio": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_radio_text": "Höre alle Folgen des Nachtradios.",
+  "@abzeichen_radio_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_zahl": "{n} von {alle} verliehen",
+  "@abzeichen_zahl": {
+    "description": "Wie viele Abzeichen es schon sind",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "kartei_titel": "Personenkartei",
+  "@kartei_titel": {
+    "description": "Seite mit allen Personen, die man in der langen Geschichte getroffen hat"
+  },
+  "kartei_leer": "Noch ist der Kasten leer. Wer dir begegnet, bekommt eine Karte.",
+  "@kartei_leer": {
+    "description": "Personenkartei ohne Karten"
+  },
+  "kartei_detektei": "Die Detektei heute",
+  "@kartei_detektei": {
+    "description": "Reiter der Kartei: die Kapitel, die heute spielen"
+  },
+  "kartei_frueher": "Frühere Gespräche",
+  "@kartei_frueher": {
+    "description": "Knopf im Gespräch: was die Person in früheren Kapiteln gesagt hat"
+  },
+  "kartei_hoeren": "Noch einmal hören",
+  "@kartei_hoeren": {
+    "description": "Für Bildschirmleser"
+  },
+  "kartei_halt": "Anhalten",
+  "@kartei_halt": {
+    "description": "Für Bildschirmleser"
+  },
+  "kartei_verhoert": "Verhört",
+  "@kartei_verhoert": {
+    "description": "Stempel auf dem Protokoll"
+  },
+  "kartei_beweis": "Du legst einen Beweis vor.",
+  "@kartei_beweis": {
+    "description": "Im Protokoll"
+  },
+  "kartei_zahl": "{n, plural, =1{Eine Person getroffen} other{{n} Personen getroffen}}",
+  "@kartei_zahl": {
+    "description": "Unter dem Titel der Kartei",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kartei_kapitel": "{n, plural, =1{Kapitel {liste}} other{Kapitel {liste}}}",
+  "@kartei_kapitel": {
+    "description": "In welchen Kapiteln man die Person getroffen hat",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "liste": {
+        "type": "String"
+      }
+    }
+  },
+  "kartei_kapitel_nr": "Kapitel {nr}",
+  "@kartei_kapitel_nr": {
+    "description": "Kopf eines Protokolls",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "kartei_beweis_titel": "Du zeigst: {beweis}",
+  "@kartei_beweis_titel": {
+    "description": "Im Protokoll, mit dem Titel des Beweises",
+    "placeholders": {
+      "beweis": {
+        "type": "String"
+      }
+    }
+  },
   "ermittlung_wohin": "Wohin?",
   "ermittlung_entscheidung": "Deine Entscheidung",
   "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",
@@ -7007,6 +7210,14 @@
   "geschichte_offen": "Offen",
   "@geschichte_offen": {
     "description": "Große Geschichte: Teil ist spielbar"
+  },
+  "geschichte_nochmal": "Noch einmal ermitteln",
+  "@geschichte_nochmal": {
+    "description": "Knopf an einem gelösten Kapitel"
+  },
+  "geschichte_aufschlagen": "Kapitel aufschlagen",
+  "@geschichte_aufschlagen": {
+    "description": "Knopf an einem Kapitel, das noch nie offen war"
   },
   "geschichte_versiegelt": "Noch versiegelt",
   "@geschichte_versiegelt": {
@@ -7946,5 +8157,97 @@
   "handgriff_wenden_tipp": "Karten haben zwei Seiten. Wisch zur Seite, dann dreht sie sich.",
   "@handgriff_wenden_tipp": {
     "description": "Karten: Tipp zum Umdrehen"
-  }
+  },
+  "altstadt_fall": "Fall",
+  "@altstadt_fall": {"description": "Reiter im Notizbuch: der kleine Fall"},
+  "altstadt_fall_annehmen": "Ich gehe der Sache nach.",
+  "@altstadt_fall_annehmen": {"description": "Kleiner Fall: annehmen"},
+  "altstadt_fall_fang_an": "Diese waren in der Nähe: {namen}. Fang dort an.",
+  "@altstadt_fall_fang_an": {"description": "Marlies nennt die Zeugen", "placeholders": {"namen": {"type": "String"}}},
+  "altstadt_fall_gesehen": "Haben Sie {zeit} etwas gesehen?",
+  "@altstadt_fall_gesehen": {"description": "Frage an Zeugen", "placeholders": {"zeit": {"type": "String"}}},
+  "altstadt_fall_gesehen_du": "Hast du {zeit} etwas gesehen?",
+  "@altstadt_fall_gesehen_du": {"description": "Frage an Zeugen, die Kinder sind", "placeholders": {"zeit": {"type": "String"}}},
+  "altstadt_fall_wo": "Wo waren Sie {zeit}?",
+  "@altstadt_fall_wo": {"description": "Frage nach dem Alibi", "placeholders": {"zeit": {"type": "String"}}},
+  "altstadt_fall_wo_du": "Wo warst du {zeit}?",
+  "@altstadt_fall_wo_du": {"description": "Frage nach dem Alibi, an Kinder", "placeholders": {"zeit": {"type": "String"}}},
+  "altstadt_fall_sie": "Ich glaube, Sie waren es.",
+  "@altstadt_fall_sie": {"description": "Jemanden beschuldigen"},
+  "altstadt_fall_sie_du": "Ich glaube, du warst es.",
+  "@altstadt_fall_sie_du": {"description": "Ein Kind beschuldigen"},
+  "altstadt_fall_sicher": "Bist du dir sicher? Wer zu Unrecht beschuldigt wird, vergisst das nicht so schnell. Es kostet einen Stern.",
+  "@altstadt_fall_sicher": {"description": "Rückfrage vor dem Beschuldigen"},
+  "altstadt_fall_sicher_offen": "Du kennst noch nicht alle Hinweise. Bist du dir trotzdem sicher? Ein falscher Verdacht kostet einen Stern.",
+  "@altstadt_fall_sicher_offen": {"description": "Rückfrage, solange Hinweise fehlen"},
+  "altstadt_fall_ja": "Ja. Sie waren es.",
+  "@altstadt_fall_ja": {"description": "Beschuldigen bestätigen"},
+  "altstadt_fall_ja_du": "Ja. Du warst es.",
+  "@altstadt_fall_ja_du": {"description": "Beschuldigen bestätigen, Kind"},
+  "altstadt_fall_nicht": "Noch nicht.",
+  "@altstadt_fall_nicht": {"description": "Beschuldigen abbrechen"},
+  "altstadt_fall_spur": "Was ist hier liegen geblieben?",
+  "@altstadt_fall_spur": {"description": "Auftrag beim Suchen der Spur"},
+  "altstadt_fall_zuhause": "zu Hause",
+  "@altstadt_fall_zuhause": {"description": "Alibi in zwei Worten"},
+  "altstadt_fall_wartet": "In der Detektei wartet jemand auf dich",
+  "@altstadt_fall_wartet": {"description": "Hinweis auf einen neuen Fall"},
+  "altstadt_und": "und",
+  "@altstadt_und": {"description": "Verbindet die letzten zwei Namen einer Aufzählung"},
+  "altstadt_fall_neu": "Neuer Fall",
+  "@altstadt_fall_neu": {"description": "Kopf der Neuigkeit"},
+  "altstadt_fall_geloest": "Fall gelöst",
+  "@altstadt_fall_geloest": {"description": "Kopf der Neuigkeit"},
+  "altstadt_fall_ruf": "Dein Ruf in der Stadt",
+  "@altstadt_fall_ruf": {"description": "Kopf der Neuigkeit und Überschrift"},
+  "altstadt_fall_klient": "{name} wartet auf dich.",
+  "@altstadt_fall_klient": {"description": "In der Detektei", "placeholders": {"name": {"type": "String"}}},
+  "altstadt_fall_anhoeren": "Anhören",
+  "@altstadt_fall_anhoeren": {"description": "In der Detektei: den Fall anhören"},
+  "altstadt_fall_keiner": "Gerade gibt es keinen Fall. Wenn in der Detektei jemand wartet, erfährst du es.",
+  "@altstadt_fall_keiner": {"description": "Notizbuch ohne Fall"},
+  "altstadt_fall_erst": "Tu erst ein paar Leuten einen Gefallen. Dann spricht sich herum, dass man dich fragen kann.",
+  "@altstadt_fall_erst": {"description": "Notizbuch, bevor es Fälle gibt"},
+  "altstadt_fall_hinweise": "Hinweise: {da} von {alle}",
+  "@altstadt_fall_hinweise": {"description": "Überschrift", "placeholders": {"da": {"type": "int"}, "alle": {"type": "int"}}},
+  "altstadt_fall_verdaechtige": "Verdächtige",
+  "@altstadt_fall_verdaechtige": {"description": "Überschrift"},
+  "altstadt_fall_streichen": "Tippe an, wer nicht infrage kommt.",
+  "@altstadt_fall_streichen": {"description": "Erklärung zu den Verdächtigen"},
+  "altstadt_fall_gestrichen": "{name}, gestrichen",
+  "@altstadt_fall_gestrichen": {"description": "Vorlesetext", "placeholders": {"name": {"type": "String"}}},
+  "altstadt_fall_frag": "Frag {name}",
+  "@altstadt_fall_frag": {"description": "Hinweis, der noch fehlt", "placeholders": {"name": {"type": "String"}}},
+  "altstadt_fall_suche": "Such am Ort: {ort}",
+  "@altstadt_fall_suche": {"description": "Spur, die noch fehlt", "placeholders": {"ort": {"type": "String"}}},
+  "altstadt_fall_suchen": "Spur suchen",
+  "@altstadt_fall_suchen": {"description": "Aktion am Ort"},
+  "altstadt_fall_vor_ort": "Am Ort gefunden",
+  "@altstadt_fall_vor_ort": {"description": "Herkunft der Spur"},
+  "altstadt_fall_von": "Sagt {name}",
+  "@altstadt_fall_von": {"description": "Herkunft eines Hinweises", "placeholders": {"name": {"type": "String"}}},
+  "altstadt_fall_schatten": "Schattenriss: {was}",
+  "@altstadt_fall_schatten": {"description": "Vorlesetext zum Schattenriss", "placeholders": {"was": {"type": "String"}}},
+  "altstadt_fall_schatten_kurz": "Ein Schatten hinter dem Vorhang",
+  "@altstadt_fall_schatten_kurz": {"description": "Karte im Notizbuch"},
+  "altstadt_fall_irrt": "Genau eine Aussage ist falsch.",
+  "@altstadt_fall_irrt": {"description": "Warnung bei schweren Fällen"},
+  "altstadt_fall_alibi_offen": "Noch nicht gefragt",
+  "@altstadt_fall_alibi_offen": {"description": "Alibi unbekannt"},
+  "altstadt_fall_alibi": "War {wo}",
+  "@altstadt_fall_alibi": {"description": "Alibi in der Karte", "placeholders": {"wo": {"type": "String"}}},
+  "altstadt_fall_hilfe": "Marlies fragen (kostet einen Stern)",
+  "@altstadt_fall_hilfe": {"description": "Hilfe: streicht zwei Unschuldige"},
+  "altstadt_fall_wer": "Alle Hinweise sind da. Wer war es?",
+  "@altstadt_fall_wer": {"description": "Auftragszeile, wenn alles gehört ist"},
+  "altstadt_fall_stand": "{faelle} gelöst, {sterne} Sterne",
+  "@altstadt_fall_stand": {"description": "Bilanz", "placeholders": {"faelle": {"type": "int"}, "sterne": {"type": "int"}}},
+  "altstadt_fall_naechster": "Der nächste Ruf kommt nach {n} gelösten Fällen.",
+  "@altstadt_fall_naechster": {"description": "Bilanz", "placeholders": {"n": {"type": "int"}}},
+  "altstadt_fall_akten": "Gelöste Fälle",
+  "@altstadt_fall_akten": {"description": "Überschrift"},
+  "altstadt_fall_sterne": "{n} von 3 Sternen",
+  "@altstadt_fall_sterne": {"description": "Vorlesetext", "placeholders": {"n": {"type": "int"}}},
+  "altstadt_jetzt": "jetzt unterwegs",
+  "@altstadt_jetzt": {"description": "Die Person ist gerade in der Stadt"}
 }

@@ -17,7 +17,10 @@ List<List<String>> entscheidungen() => [
     if ((a as Map)['wahl'] case final Map w) [for (final o in w['optionen'] as List) (o as Map)['id'] as String],
 ];
 
-const _sprueche = Stadtsprueche(helfen: 'helfen', zeigen: 'zeigen', gehen: 'gehen', annehmen: 'annehmen', spaeter: 'später', gehoertIhnen: 'gehört', keineZeit: 'keine Zeit', abwinken: ['nein']);
+Stadtsprueche get _sprueche => Stadtsprueche(
+  fallAnnehmen: 'annehmen', fallFangAn: (n) => 'Fang bei $n an', fallGesehen: (du) => 'gesehen {zeit}', fallWoWaren: (du) => 'wo {zeit}', fallSieWaren: (du) => 'beschuldigen', fallSicher: (alles) => 'sicher', fallJa: (du) => 'ja', fallNochNicht: 'noch nicht',
+  fallSpurAuftrag: 'Was liegt hier?', fallZuHause: 'zu Hause', fallWartet: 'wartet', und: 'und',
+  helfen: 'helfen', zeigen: 'zeigen', gehen: 'gehen', annehmen: 'annehmen', spaeter: 'später', gehoertIhnen: 'gehört', keineZeit: 'keine Zeit', abwinken: ['nein']);
 
 /// Ein Leben, in dem alle Aufträge erledigt sind; entschieden wurde immer
 /// für die Antwort [wahl].

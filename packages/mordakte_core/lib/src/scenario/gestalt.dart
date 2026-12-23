@@ -192,6 +192,12 @@ const gestaltHoehen = <String, double>{
   'lesepult': 1.44,
   // Haus am Heiligabend
   'christbaum': 2.02,
+  'kahler_baum': 2.1,
+  // Schränke, denen man ansieht, was darin ist
+  'schluesselbrett': 1.45,
+  'werkzeugschrank': 1.64,
+  'notenschrank': 1.52,
+  'schliessfaecher': 1.56,
   'skelett': 1.66,
   // Studio-Requisite
   'kieskiste': 0.24,
@@ -207,6 +213,11 @@ typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 const _regeln = <_Regel>[
   // Haus am Heiligabend
   (muster: 'christbaum', gestalt: 'christbaum', arten: {'tree'}),
+  (muster: 'kahl', gestalt: 'kahler_baum', arten: {'tree'}),
+  (muster: 'schlüssel(brett|schrank|kasten)| schrank mit (den )?schlüsseln|pinnwand mit (den )?schlüsseln', gestalt: 'schluesselbrett', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
+  (muster: 'werkzeugschrank|schrank mit werkzeug', gestalt: 'werkzeugschrank', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
+  (muster: 'notenschrank|schrank mit noten', gestalt: 'notenschrank', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
+  (muster: 'schließf[aä]ch', gestalt: 'schliessfaecher', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
   (muster: 'skelett', gestalt: 'skelett', arten: {'statue'}),
   // Theater
   (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),
