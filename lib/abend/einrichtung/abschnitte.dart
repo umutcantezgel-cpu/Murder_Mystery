@@ -948,7 +948,8 @@ class EinstimmungAbschnitt extends _Abschnitt {
                       ),
                     ),
                     const SizedBox(width: MMass.s12),
-                    MSchalter(wert: werte.einstimmung, onChanged: werte.setzeEinstimmung, symbolAn: Icons.auto_stories_outlined, symbolAus: Icons.close_rounded),
+                    // Die ganze Zeile ist der Knopf: ein zweiter Halt für die Pfeiltasten verwirrt nur.
+                    ExcludeFocus(child: MSchalter(wert: werte.einstimmung, onChanged: werte.setzeEinstimmung, symbolAn: Icons.auto_stories_outlined, symbolAus: Icons.close_rounded)),
                   ],
                 ),
               ),
@@ -1037,7 +1038,8 @@ class StimmeAbschnitt extends _Abschnitt {
                       ),
                     ),
                     const SizedBox(width: MMass.s12),
-                    MSchalter(wert: werte.stimme, onChanged: werte.setzeStimme, symbolAn: Icons.volume_up, symbolAus: Icons.volume_off),
+                    // Die ganze Zeile ist der Knopf: ein zweiter Halt für die Pfeiltasten verwirrt nur.
+                    ExcludeFocus(child: MSchalter(wert: werte.stimme, onChanged: werte.setzeStimme, symbolAn: Icons.volume_up, symbolAus: Icons.volume_off)),
                   ],
                 ),
               ),
@@ -1090,7 +1092,8 @@ class MomentAbschnitt extends _Abschnitt {
                       ),
                     ),
                     const SizedBox(width: MMass.s12),
-                    MSchalter(wert: werte.einfluss, onChanged: werte.setzeEinfluss, symbolAn: Icons.auto_awesome_rounded, symbolAus: Icons.block_rounded),
+                    // Die ganze Zeile ist der Knopf: ein zweiter Halt für die Pfeiltasten verwirrt nur.
+                    ExcludeFocus(child: MSchalter(wert: werte.einfluss, onChanged: werte.setzeEinfluss, symbolAn: Icons.auto_awesome_rounded, symbolAus: Icons.block_rounded)),
                   ],
                 ),
               ),

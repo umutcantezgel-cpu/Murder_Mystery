@@ -94,35 +94,28 @@ class BildschirmEinstellungen extends StatelessWidget {
       listenable: Listenable.merge([r.vollbild, r.groesse, r.ruhig]),
       builder: (context, _) {
         final stufe = Rechner.groessen.indexOf(r.groesse.value);
-        Widget schalter(String titel, MSchalter s) => Padding(
-              padding: const EdgeInsets.only(top: MMass.s8),
-              child: Row(children: [Expanded(child: Text(titel, style: MPapierSchrift.text)), s]),
-            );
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l.rechner_titel, style: MPapierSchrift.ueberschrift),
+            const SizedBox(height: MMass.s8),
             if (Rechner.aktiv)
-              schalter(
-                l.rechner_vollbild,
-                MSchalter(
-                  wert: r.vollbild.value,
-                  onChanged: (w) => unawaited(r.setzeVollbild(w)),
-                  semantik: r.vollbild.value ? l.rechner_vollbild_an : l.rechner_vollbild_aus,
-                  symbolAn: Icons.fullscreen_rounded,
-                  symbolAus: Icons.fullscreen_exit_rounded,
-                ),
+              MSchalterZeile(
+                text: l.rechner_vollbild,
+                wert: r.vollbild.value,
+                onChanged: (w) => unawaited(r.setzeVollbild(w)),
+                semantik: r.vollbild.value ? l.rechner_vollbild_an : l.rechner_vollbild_aus,
+                symbolAn: Icons.fullscreen_rounded,
+                symbolAus: Icons.fullscreen_exit_rounded,
               ),
-            schalter(
-              l.rechner_ruhig,
-              MSchalter(
-                wert: r.ruhig.value,
-                onChanged: (w) => unawaited(r.setzeRuhig(w)),
-                semantik: r.ruhig.value ? l.rechner_ruhig_an : l.rechner_ruhig_aus,
-                symbolAn: Icons.self_improvement_rounded,
-                symbolAus: Icons.directions_run_rounded,
-              ),
+            MSchalterZeile(
+              text: l.rechner_ruhig,
+              wert: r.ruhig.value,
+              onChanged: (w) => unawaited(r.setzeRuhig(w)),
+              semantik: r.ruhig.value ? l.rechner_ruhig_an : l.rechner_ruhig_aus,
+              symbolAn: Icons.self_improvement_rounded,
+              symbolAus: Icons.directions_run_rounded,
             ),
             const SizedBox(height: MMass.s8),
             Text(l.rechner_groesse, style: MPapierSchrift.text),
