@@ -6968,4 +6968,241 @@ class LEn extends L {
 
   @override
   String get handgriff_stimme_tipp_weg => 'You can cross one voice off.';
+
+  @override
+  String get gemeinsam_titel => 'Investigate together';
+
+  @override
+  String get gemeinsam_text =>
+      'Play the story with one, two or three friends, everyone on their own device. What one finds, everyone knows.';
+
+  @override
+  String get gemeinsam_oeffnen => 'Open a group';
+
+  @override
+  String get gemeinsam_wieder_oeffnen => 'Reopen your group';
+
+  @override
+  String get gemeinsam_beitreten => 'Join with a code';
+
+  @override
+  String get gemeinsam_code => 'Your group code';
+
+  @override
+  String get gemeinsam_code_hinweis =>
+      'Pass it on to the others. It stays the same next time.';
+
+  @override
+  String gemeinsam_moechte_rein(String name) {
+    return '$name wants to join the investigation.';
+  }
+
+  @override
+  String get gemeinsam_reinlassen => 'Let them in';
+
+  @override
+  String get gemeinsam_abweisen => 'Not now';
+
+  @override
+  String get gemeinsam_klopft => 'You are knocking …';
+
+  @override
+  String get gemeinsam_klopft_text =>
+      'Nobody has opened yet. Is the group open and the code correct?';
+
+  @override
+  String get gemeinsam_wartet => 'The door is about to open';
+
+  @override
+  String get gemeinsam_wartet_text =>
+      'Whoever opened the group still has to let you in.';
+
+  @override
+  String get gemeinsam_abgelehnt =>
+      'The door stays closed this time. Ask again whether you can join.';
+
+  @override
+  String get gemeinsam_voll =>
+      'The group is full. A chapter has room for four people at most.';
+
+  @override
+  String gemeinsam_warte_kapitel(String name) {
+    return '$name is about to open a chapter.';
+  }
+
+  @override
+  String get gemeinsam_kapitel => 'Which chapter?';
+
+  @override
+  String get gemeinsam_aufschlagen => 'Open the chapter';
+
+  @override
+  String get gemeinsam_wieder => 'You carry on where you left off.';
+
+  @override
+  String get gemeinsam_allein =>
+      'You are still alone. Feel free to start, the others can join at any time.';
+
+  @override
+  String get gemeinsam_verlassen => 'Leave the group';
+
+  @override
+  String get gemeinsam_runde => 'Your group';
+
+  @override
+  String get gemeinsam_du => 'You';
+
+  @override
+  String get gemeinsam_weg => 'away right now';
+
+  @override
+  String gemeinsam_tut_verhoer(String person) {
+    return 'is interrogating $person';
+  }
+
+  @override
+  String gemeinsam_tut_gespraech(String person) {
+    return 'is talking to $person';
+  }
+
+  @override
+  String get gemeinsam_tut_raetsel => 'is working on a puzzle';
+
+  @override
+  String get gemeinsam_tut_bericht => 'is writing the report';
+
+  @override
+  String get gemeinsam_tut_notizbuch => 'is reading the notebook';
+
+  @override
+  String get gemeinsam_tut_wahl => 'is thinking it over';
+
+  @override
+  String get gemeinsam_hingehen => 'Go there';
+
+  @override
+  String get gemeinsam_dazukommen => 'Join in';
+
+  @override
+  String get gemeinsam_mitlesen => 'Read up';
+
+  @override
+  String get gemeinsam_mitlesen_titel => 'What you missed';
+
+  @override
+  String get gemeinsam_mitlesen_alles => 'Read everything';
+
+  @override
+  String get gemeinsam_mitlesen_leer =>
+      'Nothing missed. Whatever the others experience while you are elsewhere will be listed here.';
+
+  @override
+  String gemeinsam_fragt(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String gemeinsam_zeigt(String name, String text) {
+    return '$name shows: $text';
+  }
+
+  @override
+  String gemeinsam_hakt_nach(String name) {
+    return '$name presses the point';
+  }
+
+  @override
+  String gemeinsam_widerspricht(String name) {
+    return '$name objects';
+  }
+
+  @override
+  String get gemeinsam_zuruf_schau => 'Look here!';
+
+  @override
+  String get gemeinsam_zuruf_komm => 'Come to me!';
+
+  @override
+  String get gemeinsam_zuruf_gefunden => 'I found something!';
+
+  @override
+  String get gemeinsam_zuruf_luegt => 'Someone is lying.';
+
+  @override
+  String get gemeinsam_zuruf_warte => 'Wait a moment.';
+
+  @override
+  String get gemeinsam_zuruf_gut => 'Well done!';
+
+  @override
+  String get gemeinsam_rufen => 'Call out to the others';
+
+  @override
+  String get gemeinsam_zeigen_hinweis =>
+      'Press and hold on the floor to point out a spot to the others.';
+
+  @override
+  String get gemeinsam_wahl => 'Decide together';
+
+  @override
+  String gemeinsam_fehlt(String namen) {
+    return 'Still missing: $namen';
+  }
+
+  @override
+  String get gemeinsam_uneinig =>
+      'You do not agree. Talk it over, or let the dice decide.';
+
+  @override
+  String get gemeinsam_wuerfeln => 'Roll the dice';
+
+  @override
+  String get gemeinsam_ohne => 'Stop waiting';
+
+  @override
+  String get gemeinsam_wurf => 'The highest number decides.';
+
+  @override
+  String gemeinsam_entschieden(String text) {
+    return 'Your decision: $text';
+  }
+
+  @override
+  String gemeinsam_geloest(String name) {
+    return '$name solved it.';
+  }
+
+  @override
+  String gemeinsam_da(String name) {
+    return '$name has joined.';
+  }
+
+  @override
+  String gemeinsam_gegangen(String name) {
+    return '$name is away.';
+  }
+
+  @override
+  String get gemeinsam_getrennt =>
+      'No connection. You can keep playing, everything syncs up later.';
+
+  @override
+  String gemeinsam_naechstes(String name) {
+    return '$name opens the next chapter.';
+  }
+
+  @override
+  String gemeinsam_einladung(String link, String code) {
+    return 'Will you investigate with me in Mordakte? $link\nGroup code: $code';
+  }
+
+  @override
+  String gemeinsam_neu_fakt(String name, String text) {
+    return '$name found: $text';
+  }
+
+  @override
+  String gemeinsam_neu_mehr(String name, int zahl) {
+    return '$name found $zahl things';
+  }
 }

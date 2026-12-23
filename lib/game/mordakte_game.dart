@@ -3564,7 +3564,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final x = isMe ? _px : tr!.x, y = isMe ? _py : tr!.y;
       final o = Iso.toScreen(x, y);
       if (!cull.contains(o)) continue;
-      final eigenesAussehen = isMe ? _ext?.detektivAussehen : null;
+      final eigenesAussehen = isMe ? _ext?.detektivAussehen : (session is SzenenMitspieler ? (session as SzenenMitspieler).aussehenVon(d.id) : null);
       final look = eigenesAussehen != null ? FigureLook.fromLook(eigenesAussehen) : FigureLook.detective(d.coat, d.hat, d.id);
       final facing = isMe ? _pf : tr!.facing;
       final walk = isMe ? _walk : tr!.walk;
@@ -3996,6 +3996,8 @@ class MordakteGame extends Game with KeyboardEvents {
       final tr = _tracks['d:${d.id}'];
       if (!isMe && tr == null) continue;
       final x = isMe ? _px : tr!.x, y = isMe ? _py : tr!.y;
+      // Wer hinter einer Wand im Dunkeln steht, trägt dort auch kein Schild.
+      if (!isMe && _nebelSicht(x, y) < 0.4) continue;
       final feet = _toView(Iso.toScreen(x, y));
       if (feet.dx < -60 || feet.dy < -60 || feet.dx > size.x + 60 || feet.dy > size.y + 100) continue;
       final down = d.life == LifeState.downed;

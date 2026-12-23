@@ -11832,6 +11832,390 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Eine Stimme kannst du streichen.'**
   String get handgriff_stimme_tipp_weg;
+
+  /// No description provided for @gemeinsam_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Gemeinsam ermitteln'**
+  String get gemeinsam_titel;
+
+  /// No description provided for @gemeinsam_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielt die Geschichte zu zweit, zu dritt oder zu viert, jeder am eigenen Gerät. Was einer findet, wissen alle.'**
+  String get gemeinsam_text;
+
+  /// No description provided for @gemeinsam_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde eröffnen'**
+  String get gemeinsam_oeffnen;
+
+  /// No description provided for @gemeinsam_wieder_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Runde wieder öffnen'**
+  String get gemeinsam_wieder_oeffnen;
+
+  /// No description provided for @gemeinsam_beitreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Code beitreten'**
+  String get gemeinsam_beitreten;
+
+  /// No description provided for @gemeinsam_code.
+  ///
+  /// In de, this message translates to:
+  /// **'Euer Rundencode'**
+  String get gemeinsam_code;
+
+  /// No description provided for @gemeinsam_code_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Gib ihn den anderen weiter. Er bleibt gleich, auch beim nächsten Mal.'**
+  String get gemeinsam_code_hinweis;
+
+  /// No description provided for @gemeinsam_moechte_rein.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} möchte mitermitteln.'**
+  String gemeinsam_moechte_rein(String name);
+
+  /// No description provided for @gemeinsam_reinlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hereinlassen'**
+  String get gemeinsam_reinlassen;
+
+  /// No description provided for @gemeinsam_abweisen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht jetzt'**
+  String get gemeinsam_abweisen;
+
+  /// No description provided for @gemeinsam_klopft.
+  ///
+  /// In de, this message translates to:
+  /// **'Du klopfst an …'**
+  String get gemeinsam_klopft;
+
+  /// No description provided for @gemeinsam_klopft_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch macht niemand auf. Ist die Runde geöffnet und der Code richtig?'**
+  String get gemeinsam_klopft_text;
+
+  /// No description provided for @gemeinsam_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich geht die Tür auf'**
+  String get gemeinsam_wartet;
+
+  /// No description provided for @gemeinsam_wartet_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer die Runde eröffnet hat, muss dich noch hereinlassen.'**
+  String get gemeinsam_wartet_text;
+
+  /// No description provided for @gemeinsam_abgelehnt.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal bleibt die Tür zu. Frag noch einmal nach, ob du dabei sein kannst.'**
+  String get gemeinsam_abgelehnt;
+
+  /// No description provided for @gemeinsam_voll.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.'**
+  String get gemeinsam_voll;
+
+  /// No description provided for @gemeinsam_warte_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schlägt gleich ein Kapitel auf.'**
+  String gemeinsam_warte_kapitel(String name);
+
+  /// No description provided for @gemeinsam_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Kapitel?'**
+  String get gemeinsam_kapitel;
+
+  /// No description provided for @gemeinsam_aufschlagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel aufschlagen'**
+  String get gemeinsam_aufschlagen;
+
+  /// No description provided for @gemeinsam_wieder.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr macht dort weiter, wo ihr aufgehört habt.'**
+  String get gemeinsam_wieder;
+
+  /// No description provided for @gemeinsam_allein.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch bist du allein. Fang ruhig an, die anderen kommen einfach dazu.'**
+  String get gemeinsam_allein;
+
+  /// No description provided for @gemeinsam_verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde verlassen'**
+  String get gemeinsam_verlassen;
+
+  /// No description provided for @gemeinsam_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Runde'**
+  String get gemeinsam_runde;
+
+  /// No description provided for @gemeinsam_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get gemeinsam_du;
+
+  /// No description provided for @gemeinsam_weg.
+  ///
+  /// In de, this message translates to:
+  /// **'gerade nicht da'**
+  String get gemeinsam_weg;
+
+  /// No description provided for @gemeinsam_tut_verhoer.
+  ///
+  /// In de, this message translates to:
+  /// **'verhört {person}'**
+  String gemeinsam_tut_verhoer(String person);
+
+  /// No description provided for @gemeinsam_tut_gespraech.
+  ///
+  /// In de, this message translates to:
+  /// **'spricht mit {person}'**
+  String gemeinsam_tut_gespraech(String person);
+
+  /// No description provided for @gemeinsam_tut_raetsel.
+  ///
+  /// In de, this message translates to:
+  /// **'knobelt an etwas'**
+  String get gemeinsam_tut_raetsel;
+
+  /// No description provided for @gemeinsam_tut_bericht.
+  ///
+  /// In de, this message translates to:
+  /// **'schreibt am Bericht'**
+  String get gemeinsam_tut_bericht;
+
+  /// No description provided for @gemeinsam_tut_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'liest im Notizbuch'**
+  String get gemeinsam_tut_notizbuch;
+
+  /// No description provided for @gemeinsam_tut_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'überlegt'**
+  String get gemeinsam_tut_wahl;
+
+  /// No description provided for @gemeinsam_hingehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hingehen'**
+  String get gemeinsam_hingehen;
+
+  /// No description provided for @gemeinsam_dazukommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazukommen'**
+  String get gemeinsam_dazukommen;
+
+  /// No description provided for @gemeinsam_mitlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachlesen'**
+  String get gemeinsam_mitlesen;
+
+  /// No description provided for @gemeinsam_mitlesen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du verpasst hast'**
+  String get gemeinsam_mitlesen_titel;
+
+  /// No description provided for @gemeinsam_mitlesen_alles.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles nachlesen'**
+  String get gemeinsam_mitlesen_alles;
+
+  /// No description provided for @gemeinsam_mitlesen_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts verpasst. Was die anderen erleben, während du woanders bist, steht später hier.'**
+  String get gemeinsam_mitlesen_leer;
+
+  /// No description provided for @gemeinsam_fragt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: {text}'**
+  String gemeinsam_fragt(String name, String text);
+
+  /// No description provided for @gemeinsam_zeigt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} zeigt: {text}'**
+  String gemeinsam_zeigt(String name, String text);
+
+  /// No description provided for @gemeinsam_hakt_nach.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hakt nach'**
+  String gemeinsam_hakt_nach(String name);
+
+  /// No description provided for @gemeinsam_widerspricht.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} widerspricht'**
+  String gemeinsam_widerspricht(String name);
+
+  /// No description provided for @gemeinsam_zuruf_schau.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau mal hier!'**
+  String get gemeinsam_zuruf_schau;
+
+  /// No description provided for @gemeinsam_zuruf_komm.
+  ///
+  /// In de, this message translates to:
+  /// **'Komm zu mir!'**
+  String get gemeinsam_zuruf_komm;
+
+  /// No description provided for @gemeinsam_zuruf_gefunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich hab was!'**
+  String get gemeinsam_zuruf_gefunden;
+
+  /// No description provided for @gemeinsam_zuruf_luegt.
+  ///
+  /// In de, this message translates to:
+  /// **'Da lügt jemand.'**
+  String get gemeinsam_zuruf_luegt;
+
+  /// No description provided for @gemeinsam_zuruf_warte.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte kurz.'**
+  String get gemeinsam_zuruf_warte;
+
+  /// No description provided for @gemeinsam_zuruf_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut gemacht!'**
+  String get gemeinsam_zuruf_gut;
+
+  /// No description provided for @gemeinsam_rufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den anderen etwas zurufen'**
+  String get gemeinsam_rufen;
+
+  /// No description provided for @gemeinsam_zeigen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Drück lange auf den Boden, um den anderen eine Stelle zu zeigen.'**
+  String get gemeinsam_zeigen_hinweis;
+
+  /// No description provided for @gemeinsam_wahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Entscheidet zusammen'**
+  String get gemeinsam_wahl;
+
+  /// No description provided for @gemeinsam_fehlt.
+  ///
+  /// In de, this message translates to:
+  /// **'Es fehlt noch: {namen}'**
+  String gemeinsam_fehlt(String namen);
+
+  /// No description provided for @gemeinsam_uneinig.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr seid euch nicht einig. Redet darüber, oder lasst die Würfel entscheiden.'**
+  String get gemeinsam_uneinig;
+
+  /// No description provided for @gemeinsam_wuerfeln.
+  ///
+  /// In de, this message translates to:
+  /// **'Würfeln'**
+  String get gemeinsam_wuerfeln;
+
+  /// No description provided for @gemeinsam_ohne.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht länger warten'**
+  String get gemeinsam_ohne;
+
+  /// No description provided for @gemeinsam_wurf.
+  ///
+  /// In de, this message translates to:
+  /// **'Die höchste Zahl entscheidet.'**
+  String get gemeinsam_wurf;
+
+  /// No description provided for @gemeinsam_entschieden.
+  ///
+  /// In de, this message translates to:
+  /// **'Eure Entscheidung: {text}'**
+  String gemeinsam_entschieden(String text);
+
+  /// No description provided for @gemeinsam_geloest.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat es gelöst.'**
+  String gemeinsam_geloest(String name);
+
+  /// No description provided for @gemeinsam_da.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist dabei.'**
+  String gemeinsam_da(String name);
+
+  /// No description provided for @gemeinsam_gegangen.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist gerade weg.'**
+  String gemeinsam_gegangen(String name);
+
+  /// No description provided for @gemeinsam_getrennt.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung. Du kannst weiterspielen, später gleicht sich alles ab.'**
+  String get gemeinsam_getrennt;
+
+  /// No description provided for @gemeinsam_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} schlägt das nächste Kapitel auf.'**
+  String gemeinsam_naechstes(String name);
+
+  /// No description provided for @gemeinsam_einladung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ermittelst du mit mir in Mordakte? {link}\nRundencode: {code}'**
+  String gemeinsam_einladung(String link, String code);
+
+  /// No description provided for @gemeinsam_neu_fakt.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat gefunden: {text}'**
+  String gemeinsam_neu_fakt(String name, String text);
+
+  /// No description provided for @gemeinsam_neu_mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat {zahl} Dinge gefunden'**
+  String gemeinsam_neu_mehr(String name, int zahl);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

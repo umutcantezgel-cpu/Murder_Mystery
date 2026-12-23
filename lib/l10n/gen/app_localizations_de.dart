@@ -6998,4 +6998,242 @@ class LDe extends L {
 
   @override
   String get handgriff_stimme_tipp_weg => 'Eine Stimme kannst du streichen.';
+
+  @override
+  String get gemeinsam_titel => 'Gemeinsam ermitteln';
+
+  @override
+  String get gemeinsam_text =>
+      'Spielt die Geschichte zu zweit, zu dritt oder zu viert, jeder am eigenen Gerät. Was einer findet, wissen alle.';
+
+  @override
+  String get gemeinsam_oeffnen => 'Runde eröffnen';
+
+  @override
+  String get gemeinsam_wieder_oeffnen => 'Eure Runde wieder öffnen';
+
+  @override
+  String get gemeinsam_beitreten => 'Mit Code beitreten';
+
+  @override
+  String get gemeinsam_code => 'Euer Rundencode';
+
+  @override
+  String get gemeinsam_code_hinweis =>
+      'Gib ihn den anderen weiter. Er bleibt gleich, auch beim nächsten Mal.';
+
+  @override
+  String gemeinsam_moechte_rein(String name) {
+    return '$name möchte mitermitteln.';
+  }
+
+  @override
+  String get gemeinsam_reinlassen => 'Hereinlassen';
+
+  @override
+  String get gemeinsam_abweisen => 'Nicht jetzt';
+
+  @override
+  String get gemeinsam_klopft => 'Du klopfst an …';
+
+  @override
+  String get gemeinsam_klopft_text =>
+      'Noch macht niemand auf. Ist die Runde geöffnet und der Code richtig?';
+
+  @override
+  String get gemeinsam_wartet => 'Gleich geht die Tür auf';
+
+  @override
+  String get gemeinsam_wartet_text =>
+      'Wer die Runde eröffnet hat, muss dich noch hereinlassen.';
+
+  @override
+  String get gemeinsam_abgelehnt =>
+      'Diesmal bleibt die Tür zu. Frag noch einmal nach, ob du dabei sein kannst.';
+
+  @override
+  String get gemeinsam_voll =>
+      'Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.';
+
+  @override
+  String gemeinsam_warte_kapitel(String name) {
+    return '$name schlägt gleich ein Kapitel auf.';
+  }
+
+  @override
+  String get gemeinsam_kapitel => 'Welches Kapitel?';
+
+  @override
+  String get gemeinsam_aufschlagen => 'Kapitel aufschlagen';
+
+  @override
+  String get gemeinsam_wieder =>
+      'Ihr macht dort weiter, wo ihr aufgehört habt.';
+
+  @override
+  String get gemeinsam_allein =>
+      'Noch bist du allein. Fang ruhig an, die anderen kommen einfach dazu.';
+
+  @override
+  String get gemeinsam_verlassen => 'Runde verlassen';
+
+  @override
+  String get gemeinsam_runde => 'Eure Runde';
+
+  @override
+  String get gemeinsam_du => 'Du';
+
+  @override
+  String get gemeinsam_weg => 'gerade nicht da';
+
+  @override
+  String gemeinsam_tut_verhoer(String person) {
+    return 'verhört $person';
+  }
+
+  @override
+  String gemeinsam_tut_gespraech(String person) {
+    return 'spricht mit $person';
+  }
+
+  @override
+  String get gemeinsam_tut_raetsel => 'knobelt an etwas';
+
+  @override
+  String get gemeinsam_tut_bericht => 'schreibt am Bericht';
+
+  @override
+  String get gemeinsam_tut_notizbuch => 'liest im Notizbuch';
+
+  @override
+  String get gemeinsam_tut_wahl => 'überlegt';
+
+  @override
+  String get gemeinsam_hingehen => 'Hingehen';
+
+  @override
+  String get gemeinsam_dazukommen => 'Dazukommen';
+
+  @override
+  String get gemeinsam_mitlesen => 'Nachlesen';
+
+  @override
+  String get gemeinsam_mitlesen_titel => 'Was du verpasst hast';
+
+  @override
+  String get gemeinsam_mitlesen_alles => 'Alles nachlesen';
+
+  @override
+  String get gemeinsam_mitlesen_leer =>
+      'Nichts verpasst. Was die anderen erleben, während du woanders bist, steht später hier.';
+
+  @override
+  String gemeinsam_fragt(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String gemeinsam_zeigt(String name, String text) {
+    return '$name zeigt: $text';
+  }
+
+  @override
+  String gemeinsam_hakt_nach(String name) {
+    return '$name hakt nach';
+  }
+
+  @override
+  String gemeinsam_widerspricht(String name) {
+    return '$name widerspricht';
+  }
+
+  @override
+  String get gemeinsam_zuruf_schau => 'Schau mal hier!';
+
+  @override
+  String get gemeinsam_zuruf_komm => 'Komm zu mir!';
+
+  @override
+  String get gemeinsam_zuruf_gefunden => 'Ich hab was!';
+
+  @override
+  String get gemeinsam_zuruf_luegt => 'Da lügt jemand.';
+
+  @override
+  String get gemeinsam_zuruf_warte => 'Warte kurz.';
+
+  @override
+  String get gemeinsam_zuruf_gut => 'Gut gemacht!';
+
+  @override
+  String get gemeinsam_rufen => 'Den anderen etwas zurufen';
+
+  @override
+  String get gemeinsam_zeigen_hinweis =>
+      'Drück lange auf den Boden, um den anderen eine Stelle zu zeigen.';
+
+  @override
+  String get gemeinsam_wahl => 'Entscheidet zusammen';
+
+  @override
+  String gemeinsam_fehlt(String namen) {
+    return 'Es fehlt noch: $namen';
+  }
+
+  @override
+  String get gemeinsam_uneinig =>
+      'Ihr seid euch nicht einig. Redet darüber, oder lasst die Würfel entscheiden.';
+
+  @override
+  String get gemeinsam_wuerfeln => 'Würfeln';
+
+  @override
+  String get gemeinsam_ohne => 'Nicht länger warten';
+
+  @override
+  String get gemeinsam_wurf => 'Die höchste Zahl entscheidet.';
+
+  @override
+  String gemeinsam_entschieden(String text) {
+    return 'Eure Entscheidung: $text';
+  }
+
+  @override
+  String gemeinsam_geloest(String name) {
+    return '$name hat es gelöst.';
+  }
+
+  @override
+  String gemeinsam_da(String name) {
+    return '$name ist dabei.';
+  }
+
+  @override
+  String gemeinsam_gegangen(String name) {
+    return '$name ist gerade weg.';
+  }
+
+  @override
+  String get gemeinsam_getrennt =>
+      'Keine Verbindung. Du kannst weiterspielen, später gleicht sich alles ab.';
+
+  @override
+  String gemeinsam_naechstes(String name) {
+    return '$name schlägt das nächste Kapitel auf.';
+  }
+
+  @override
+  String gemeinsam_einladung(String link, String code) {
+    return 'Ermittelst du mit mir in Mordakte? $link\nRundencode: $code';
+  }
+
+  @override
+  String gemeinsam_neu_fakt(String name, String text) {
+    return '$name hat gefunden: $text';
+  }
+
+  @override
+  String gemeinsam_neu_mehr(String name, int zahl) {
+    return '$name hat $zahl Dinge gefunden';
+  }
 }
