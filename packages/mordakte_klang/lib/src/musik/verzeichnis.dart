@@ -5,6 +5,7 @@ import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
+import 'stuecke/gipfel.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/gewoelbe.dart';
 import 'stuecke/hang.dart';
@@ -124,6 +125,12 @@ final Map<String, Partitur Function()> musikKatalog = {
   // Mittwochnacht im Haus am Hang
   'donnerstag': donnerstag,
   'verhoer_habicht': verhoerHabicht,
+  // Silvester auf der Tannenhöhe
+  'hundert_stuehle': hundertStuehle,
+  'fuenf_leitungen': fuenfLeitungen,
+  'nachdenken': nachdenken,
+  'danach': danach,
+  'ganz': ganz,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

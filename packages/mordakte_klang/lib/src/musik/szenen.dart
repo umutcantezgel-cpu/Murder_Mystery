@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import '../namen.dart';
 import '../zufall.dart';
+import 'atmosphaeren.dart' show murmeln;
 import 'grund.dart';
 import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
 import 'menge.dart';
@@ -10,6 +11,7 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_gipfel.dart';
 part 'szenen_hang.dart';
 part 'szenen_haus.dart';
 part 'szenen_motel.dart';
@@ -308,6 +310,76 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_standuhrelf': (((z) => _standuhr(z, 11)), -25),
   'szene_standuhrzwoelf': (((z) => _standuhr(z, 12)), -25),
   'szene_standuhrvier': (((z) => _standuhr(z, 4)), -26),
+  'szene_seileins': (((z) => _seilglocke(z, 1)), -24),
+  'szene_seilzwei': (((z) => _seilglocke(z, 2, zurueck: 2)), -24),
+  'szene_seildrei': (((z) => _seilglocke(z, 3)), -24),
+  'szene_seilvier': (((z) => _seilglocke(z, 4)), -24),
+  'szene_seilfuenf': (((z) => _seilglocke(z, 5, zurueck: 1, pause: 2.6)), -24),
+  'szene_seilsechs': (((z) => _seilglocke(z, 6, zurueck: 7)), -24),
+  'szene_seilnochmal': (((z) => _seilglocke(z, 2)), -24),
+  'szene_seilsturm': (_seilsturm, -22),
+  'szene_gondelan': (_gondelan, -23),
+  'szene_stromweg': (_stromweg, -24),
+  'szene_aggregat': (_aggregat, -24),
+  'szene_rostlacht': (_rostlacht, -26),
+  'szene_stoepsel': (_stoepsel, -26),
+  'szene_anderthalb': (_anderthalb, -29),
+  'szene_hallodu': (_hallodu, -25),
+  'szene_dreitakte': (_dreitakte, -28),
+  'szene_achtblaetter': (_achtblaetter, -26),
+  'szene_bandjubel': (_bandjubel, -20),
+  'szene_spulehaelt': (_spulehaelt, -23),
+  'szene_lautsprecheratem': (_lautsprecheratem, -29),
+  'szene_siebenstuehle': (_siebenstuehle, -26),
+  'szene_setztsich': (_setztsich, -28),
+  'szene_uhrengleich': (_uhrengleich, -26),
+  'szene_haken': (_haken, -30),
+  'szene_klappstuhl': (_klappstuhl, -26),
+  'szene_klappstuhlzu': (_klappstuhlzu, -24),
+  'szene_stuehlezu': (_stuehlezu, -20),
+  'szene_gespraecheaus': (_gespraecheaus, -24),
+  'szene_domradio': (_domradio, -23),
+  'szene_hundertatmen': (_hundertatmen, -27),
+  'szene_kartezittert': (_kartezittert, -32),
+  'szene_walzerklatscht': (_walzerklatscht, -24),
+  'szene_tuerschnee': (_tuerschnee, -25),
+  'szene_klatschttuer': (_klatschttuer, -21),
+  'szene_klatschenab': (_klatschenab, -21),
+  'szene_gondelgeht': (_gondelgeht, -26),
+  'szene_seilhaelt': (_seilhaelt, -26),
+  'szene_kuchengabel': (_kuchengabel, -26),
+  'szene_bandschnitt': (_bandschnitt, -25),
+  'szene_amtsrufdrei': (((z) => _amtsruf(z, 3)), -22),
+  'szene_amtsrufab': (((z) => _amtsruf(z, 1, ab: true)), -23),
+  'szene_seilsingt': (_seilsingt, -28),
+  'szene_gondelschwankt': (_gondelschwankt, -27),
+  'szene_lichtbraun': (_lichtbraun, -23),
+  'szene_kabelrollt': (_kabelrollt, -25),
+  'szene_hauruck': (_hauruck, -21),
+  'szene_ruckrampe': (_ruckrampe, -20),
+  'szene_windhoertauf': (_windhoertauf, -25),
+  'szene_zeigerspringt': (_zeigerspringt, -25),
+  'szene_allemikrofone': (_allemikrofone, -25),
+  'szene_mitternacht': (_mitternacht, -19),
+  'szene_umarmung': (_umarmung, -20),
+  'szene_dreilieder': (_dreilieder, -23),
+  'szene_kerzeaus': (_kerzeaus, -28),
+  'szene_lichtreihum': (_lichtreihum, -25),
+  'szene_wunderkerze': (_wunderkerze, -27),
+  'szene_fragenregen': (_fragenregen, -24),
+  'szene_stempelrad': (_stempelrad, -27),
+  'szene_stempelab': (_stempelab, -26),
+  'szene_dritterschrank': (_dritterschrank, -26),
+  'szene_dreilachen': (_dreilachen, -24),
+  'szene_hundertschlaf': (_hundertschlaf, -29),
+  'szene_stempelei': (_stempelei, -25),
+  'szene_telefonstuhl': (_telefonstuhl, -28),
+  'szene_uhrennach': (_uhrennach, -31),
+  'szene_kreischt': (_kreischt, -23),
+  'szene_leerruf': (((z) => _amtsruf(z, 2, leer: true)), -25),
+  'szene_leerrufeins': (((z) => _amtsruf(z, 1, leer: true)), -25),
+  'szene_leitungatem': (_leitungatem, -28),
+  'szene_fensteran': (_fensteran, -27),
 };
 
 int _n(double s) => (s * musikRate).round();
