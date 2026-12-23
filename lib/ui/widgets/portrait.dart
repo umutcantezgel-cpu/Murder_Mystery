@@ -357,15 +357,15 @@ class _Masse {
     double zug(int bit, int n) => ((v >> bit) % n) / (n - 1) * 2 - 1;
     if (a.kind) {
       return _Masse(
-        b: 14.6,
-        kiefer: 12.7 + zug(2, 5) * 0.3,
-        kinnBreite: 4.0 + zug(4, 4) * 0.3,
-        hals: 5.6,
-        schulter: 25,
+        b: 15.2,
+        kiefer: 14.2 + zug(2, 5) * 0.3,
+        kinnBreite: 4.9 + zug(4, 4) * 0.3,
+        hals: 4.9,
+        schulter: 23,
         dreh: v.isEven ? 1.0 : -1.0,
-        nase: 0.68 + zug(6, 5) * 0.06,
-        auge: 1.3 + zug(8, 4) * 0.05,
-        mund: 0.84 + zug(10, 5) * 0.06,
+        nase: 0.6 + zug(6, 5) * 0.05,
+        auge: 1.36 + zug(8, 4) * 0.05,
+        mund: 0.8 + zug(10, 5) * 0.06,
         braue: zug(12, 5),
         falten: false,
         kind: true,
@@ -398,18 +398,18 @@ class _Masse {
   final bool falten, kind;
 
   double get oben => 20;
-  double get kinn => kind ? 60.5 : 62;
+  double get kinn => kind ? 60 : 62;
 
   /// So weit sinkt der Unterkiefer beim Sprechen.
   double fall = 0;
   double get kiefernrand => kinn + fall;
-  double get augenY => kind ? 43.8 : 41.6;
-  double get nasenY => kind ? 50.2 : 50.6;
-  double get mundY => kind ? 54.4 : 55.0;
+  double get augenY => kind ? 45 : 41.6;
+  double get nasenY => kind ? 50.9 : 50.6;
+  double get mundY => kind ? 54.7 : 55.0;
 
   /// Große Bilder zeigen die Oberarme bis zum Rand.
   double arme = 0;
-  double get schulterY => 78;
+  double get schulterY => kind ? 75 : 78;
 
   /// Mitte des Gesichts (Nase, Mund), leicht zur Blickrichtung verschoben.
   double get mitte => 50 + dreh * 1.5;

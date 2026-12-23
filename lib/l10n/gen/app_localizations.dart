@@ -14758,6 +14758,282 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Karten haben zwei Seiten. Wisch zur Seite, dann dreht sie sich.'**
   String get handgriff_wenden_tipp;
+
+  /// Reiter im Notizbuch: der kleine Fall
+  ///
+  /// In de, this message translates to:
+  /// **'Fall'**
+  String get altstadt_fall;
+
+  /// Kleiner Fall: annehmen
+  ///
+  /// In de, this message translates to:
+  /// **'Ich gehe der Sache nach.'**
+  String get altstadt_fall_annehmen;
+
+  /// Marlies nennt die Zeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese waren in der Nähe: {namen}. Fang dort an.'**
+  String altstadt_fall_fang_an(String namen);
+
+  /// Frage an Zeugen
+  ///
+  /// In de, this message translates to:
+  /// **'Haben Sie {zeit} etwas gesehen?'**
+  String altstadt_fall_gesehen(String zeit);
+
+  /// Frage an Zeugen, die Kinder sind
+  ///
+  /// In de, this message translates to:
+  /// **'Hast du {zeit} etwas gesehen?'**
+  String altstadt_fall_gesehen_du(String zeit);
+
+  /// Frage nach dem Alibi
+  ///
+  /// In de, this message translates to:
+  /// **'Wo waren Sie {zeit}?'**
+  String altstadt_fall_wo(String zeit);
+
+  /// Frage nach dem Alibi, an Kinder
+  ///
+  /// In de, this message translates to:
+  /// **'Wo warst du {zeit}?'**
+  String altstadt_fall_wo_du(String zeit);
+
+  /// Jemanden beschuldigen
+  ///
+  /// In de, this message translates to:
+  /// **'Ich glaube, Sie waren es.'**
+  String get altstadt_fall_sie;
+
+  /// Ein Kind beschuldigen
+  ///
+  /// In de, this message translates to:
+  /// **'Ich glaube, du warst es.'**
+  String get altstadt_fall_sie_du;
+
+  /// Rückfrage vor dem Beschuldigen
+  ///
+  /// In de, this message translates to:
+  /// **'Bist du dir sicher? Wer zu Unrecht beschuldigt wird, vergisst das nicht so schnell. Es kostet einen Stern.'**
+  String get altstadt_fall_sicher;
+
+  /// Rückfrage, solange Hinweise fehlen
+  ///
+  /// In de, this message translates to:
+  /// **'Du kennst noch nicht alle Hinweise. Bist du dir trotzdem sicher? Ein falscher Verdacht kostet einen Stern.'**
+  String get altstadt_fall_sicher_offen;
+
+  /// Beschuldigen bestätigen
+  ///
+  /// In de, this message translates to:
+  /// **'Ja. Sie waren es.'**
+  String get altstadt_fall_ja;
+
+  /// Beschuldigen bestätigen, Kind
+  ///
+  /// In de, this message translates to:
+  /// **'Ja. Du warst es.'**
+  String get altstadt_fall_ja_du;
+
+  /// Beschuldigen abbrechen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht.'**
+  String get altstadt_fall_nicht;
+
+  /// Auftrag beim Suchen der Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Was ist hier liegen geblieben?'**
+  String get altstadt_fall_spur;
+
+  /// Alibi in zwei Worten
+  ///
+  /// In de, this message translates to:
+  /// **'zu Hause'**
+  String get altstadt_fall_zuhause;
+
+  /// Hinweis auf einen neuen Fall
+  ///
+  /// In de, this message translates to:
+  /// **'In der Detektei wartet jemand auf dich'**
+  String get altstadt_fall_wartet;
+
+  /// Verbindet die letzten zwei Namen einer Aufzählung
+  ///
+  /// In de, this message translates to:
+  /// **'und'**
+  String get altstadt_und;
+
+  /// Kopf der Neuigkeit
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Fall'**
+  String get altstadt_fall_neu;
+
+  /// Kopf der Neuigkeit
+  ///
+  /// In de, this message translates to:
+  /// **'Fall gelöst'**
+  String get altstadt_fall_geloest;
+
+  /// Kopf der Neuigkeit und Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Ruf in der Stadt'**
+  String get altstadt_fall_ruf;
+
+  /// In der Detektei
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wartet auf dich.'**
+  String altstadt_fall_klient(String name);
+
+  /// In der Detektei: den Fall anhören
+  ///
+  /// In de, this message translates to:
+  /// **'Anhören'**
+  String get altstadt_fall_anhoeren;
+
+  /// Notizbuch ohne Fall
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade gibt es keinen Fall. Wenn in der Detektei jemand wartet, erfährst du es.'**
+  String get altstadt_fall_keiner;
+
+  /// Notizbuch, bevor es Fälle gibt
+  ///
+  /// In de, this message translates to:
+  /// **'Tu erst ein paar Leuten einen Gefallen. Dann spricht sich herum, dass man dich fragen kann.'**
+  String get altstadt_fall_erst;
+
+  /// Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Hinweise: {da} von {alle}'**
+  String altstadt_fall_hinweise(int da, int alle);
+
+  /// Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Verdächtige'**
+  String get altstadt_fall_verdaechtige;
+
+  /// Erklärung zu den Verdächtigen
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe an, wer nicht infrage kommt.'**
+  String get altstadt_fall_streichen;
+
+  /// Vorlesetext
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, gestrichen'**
+  String altstadt_fall_gestrichen(String name);
+
+  /// Hinweis, der noch fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Frag {name}'**
+  String altstadt_fall_frag(String name);
+
+  /// Spur, die noch fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Such am Ort: {ort}'**
+  String altstadt_fall_suche(String ort);
+
+  /// Aktion am Ort
+  ///
+  /// In de, this message translates to:
+  /// **'Spur suchen'**
+  String get altstadt_fall_suchen;
+
+  /// Herkunft der Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Am Ort gefunden'**
+  String get altstadt_fall_vor_ort;
+
+  /// Herkunft eines Hinweises
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt {name}'**
+  String altstadt_fall_von(String name);
+
+  /// Vorlesetext zum Schattenriss
+  ///
+  /// In de, this message translates to:
+  /// **'Schattenriss: {was}'**
+  String altstadt_fall_schatten(String was);
+
+  /// Karte im Notizbuch
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Schatten hinter dem Vorhang'**
+  String get altstadt_fall_schatten_kurz;
+
+  /// Warnung bei schweren Fällen
+  ///
+  /// In de, this message translates to:
+  /// **'Genau eine Aussage ist falsch.'**
+  String get altstadt_fall_irrt;
+
+  /// Alibi unbekannt
+  ///
+  /// In de, this message translates to:
+  /// **'Noch nicht gefragt'**
+  String get altstadt_fall_alibi_offen;
+
+  /// Alibi in der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'War {wo}'**
+  String altstadt_fall_alibi(String wo);
+
+  /// Hilfe: streicht zwei Unschuldige
+  ///
+  /// In de, this message translates to:
+  /// **'Marlies fragen (kostet einen Stern)'**
+  String get altstadt_fall_hilfe;
+
+  /// Auftragszeile, wenn alles gehört ist
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Hinweise sind da. Wer war es?'**
+  String get altstadt_fall_wer;
+
+  /// Bilanz
+  ///
+  /// In de, this message translates to:
+  /// **'{faelle} gelöst, {sterne} Sterne'**
+  String altstadt_fall_stand(int faelle, int sterne);
+
+  /// Bilanz
+  ///
+  /// In de, this message translates to:
+  /// **'Der nächste Ruf kommt nach {n} gelösten Fällen.'**
+  String altstadt_fall_naechster(int n);
+
+  /// Überschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Gelöste Fälle'**
+  String get altstadt_fall_akten;
+
+  /// Vorlesetext
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 3 Sternen'**
+  String altstadt_fall_sterne(int n);
+
+  /// Die Person ist gerade in der Stadt
+  ///
+  /// In de, this message translates to:
+  /// **'jetzt unterwegs'**
+  String get altstadt_jetzt;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

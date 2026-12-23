@@ -199,7 +199,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -248,7 +249,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -502,7 +504,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -532,7 +535,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -739,7 +743,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -787,7 +792,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -822,7 +828,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -1063,7 +1070,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "aktentasche"
+     "traegt": "aktentasche",
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -1096,7 +1104,8 @@
        "blick": "west"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -1339,7 +1348,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 2.1
+     "tempo": 2.1,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -1383,7 +1393,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 2.1
+     "tempo": 2.1,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -1606,7 +1617,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.7
+     "tempo": 1.7,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -1645,7 +1657,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.7
+     "tempo": 1.7,
+     "gegend": "park"
     }
    ],
    "plausch": [
@@ -1864,7 +1877,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.95
+     "tempo": 0.95,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -1895,7 +1909,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -2150,7 +2165,8 @@
      ],
      "kreis": true,
      "tempo": 1.5,
-     "traegt": "aktentasche"
+     "traegt": "aktentasche",
+     "gegend": "katzengasse"
     },
     {
      "wenn": [
@@ -2184,7 +2200,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.2
+     "tempo": 1.2,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -2215,7 +2232,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "aktentasche"
+     "traegt": "aktentasche",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -2421,7 +2439,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "arzttasche"
+     "traegt": "arzttasche",
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -2461,7 +2480,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "arzttasche"
+     "traegt": "arzttasche",
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -2492,7 +2512,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "arzttasche"
+     "traegt": "arzttasche",
+     "gegend": "faerbergasse"
     }
    ],
    "plausch": [
@@ -2704,7 +2725,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.9
+     "tempo": 0.9,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -2732,7 +2754,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.9
+     "tempo": 0.9,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -2949,7 +2972,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -2982,7 +3006,8 @@
        "moment": "bank"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -3029,7 +3054,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -3251,7 +3277,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -3291,7 +3318,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -3323,7 +3351,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "tuete"
+     "traegt": "tuete",
+     "gegend": "faerbergasse"
     }
    ],
    "plausch": [
@@ -3752,7 +3781,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -3796,7 +3826,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -3828,7 +3859,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -4259,7 +4291,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -4300,7 +4333,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.6
+     "tempo": 1.6,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -4338,7 +4372,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.4
+     "tempo": 1.4,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -4539,7 +4574,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -4585,7 +4621,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "schirmzu"
+     "traegt": "schirmzu",
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -4624,7 +4661,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -4885,7 +4923,8 @@
      ],
      "kreis": true,
      "traegt": "schirm",
-     "tempo": 1.6
+     "tempo": 1.6,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -4925,7 +4964,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -5154,7 +5194,8 @@
       }
      ],
      "kreis": false,
-     "traegt": "umschlag"
+     "traegt": "umschlag",
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -5188,7 +5229,8 @@
        "moment": "schach"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "cafe"
     },
     {
      "wenn": [
@@ -5218,7 +5260,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -5416,7 +5459,8 @@
        "moment": "schach"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "cafe"
     },
     {
      "wenn": [
@@ -5450,7 +5494,8 @@
        "moment": "kaffeetafel"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -5495,7 +5540,8 @@
        "pause": 4
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -5530,7 +5576,8 @@
        "tut": "verschraenkt"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     }
    ],
    "plausch": [
@@ -5713,7 +5760,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -5753,7 +5801,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "buecher"
+     "traegt": "buecher",
+     "gegend": "buchgasse"
     }
    ],
    "plausch": [
@@ -5977,7 +6026,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "buecher"
+     "traegt": "buecher",
+     "gegend": "buchgasse"
     },
     {
      "wenn": [
@@ -6020,7 +6070,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "paket"
+     "traegt": "paket",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -6212,7 +6263,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -6252,7 +6304,8 @@
        "tut": "verschraenkt"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "katzengasse"
     }
    ],
    "plausch": [
@@ -6456,7 +6509,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -6486,7 +6540,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -6540,7 +6595,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -6758,7 +6814,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -6796,7 +6853,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -6941,7 +6999,8 @@
        "moment": "kaffeetafel"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -6977,7 +7036,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -7009,7 +7069,8 @@
        "tut": "uhr"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     }
    ],
    "plausch": [
@@ -7182,7 +7243,8 @@
      ],
      "kreis": true,
      "traegt": "blumen",
-     "tempo": 1.5
+     "tempo": 1.5,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -7228,7 +7290,8 @@
      ],
      "kreis": true,
      "traegt": "blumen",
-     "tempo": 1.5
+     "tempo": 1.5,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -7398,7 +7461,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -7438,7 +7502,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "geigenkasten"
+     "traegt": "geigenkasten",
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -7469,7 +7534,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "park"
     }
    ],
    "plausch": [
@@ -7642,7 +7708,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -7678,7 +7745,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "koffer"
+     "traegt": "koffer",
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -7709,7 +7777,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "koffer"
+     "traegt": "koffer",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -7888,7 +7957,8 @@
        "blick": "west"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -7921,7 +7991,8 @@
        "moment": "bank"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -7961,7 +8032,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -8156,7 +8228,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "cafe"
     },
     {
      "wenn": [
@@ -8191,7 +8264,8 @@
        "pause": 6
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -11963,6 +12037,71 @@
   }
  },
  "kleider": [
+  {
+   "id": "taschen",
+   "name": "Mantel mit zwölf Taschen",
+   "text": "Elf sind leer. In der zwölften steckt der Bleistift, den du seit Wochen suchst.",
+   "look": {
+    "coat": "#5b6b78",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "cap",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Graublauer Mantel mit vielen Taschen",
+    "headColor": "#46535e"
+   }
+  },
+  {
+   "id": "melone",
+   "name": "Melone vom Fundbüro",
+   "text": "Zwanzig Jahre lang hat niemand danach gefragt. Sie passt, als hätte sie gewartet.",
+   "look": {
+    "coat": "#3a3f4a",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "bowler",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Dunkler Anzugmantel",
+    "headColor": "#1f2229"
+   }
+  },
+  {
+   "id": "stroh",
+   "name": "Strohhut mit Loch",
+   "text": "Durch das Loch sieht man erstaunlich viel.",
+   "look": {
+    "coat": "#a8b08a",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "fedora",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Leichte Leinenjacke",
+    "feature": "Strohhut",
+    "headColor": "#d9c48a"
+   }
+  },
+  {
+   "id": "weiss",
+   "name": "Der Mantel, den alle kennen",
+   "text": "Wenn du damit um die Ecke kommst, fangen die Leute an zu erzählen. Ganz von allein.",
+   "look": {
+    "coat": "#e4dcc8",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "fedora",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Heller Mantel",
+    "headColor": "#4a3b2e"
+   }
+  },
   {
    "id": "seemann",
    "name": "Mantel eines Seemanns",
@@ -23629,5 +23768,3111 @@
     ]
    ]
   }
- ]
+ ],
+ "steckbriefe": {
+  "berta": {
+   "zuege": [
+    "tuch",
+    "farbe:rot",
+    "haar:rot"
+   ],
+   "unklar": [
+    "umgang:papier",
+    "umgang:gebaeck"
+   ],
+   "zeuge": [
+    "Hinter so einer Kioskscheibe sieht man alles. Man wird nur nie gefragt.",
+    "Setzen Sie sich, das dauert. Nein, eigentlich dauert es gar nicht."
+   ],
+   "nein": [
+    "Ich? Schätzchen, ich komme seit dreißig Jahren nicht aus diesem Kiosk heraus.",
+    "Dafür müsste ich ja zumachen. Haben Sie mich je zumachen sehen?"
+   ],
+   "ja": [
+    "Ach je. Und ich hatte mir so eine schöne Ausrede überlegt.",
+    "Na endlich fragt mal einer."
+   ]
+  },
+  "elli": {
+   "zuege": [
+    "tuch",
+    "farbe:orange",
+    "umgang:blumen"
+   ],
+   "unklar": [
+    "haar:dunkel",
+    "haar:rot"
+   ],
+   "zeuge": [
+    "Zwischen zwei Sträußen sieht man so einiges.",
+    "Ja, da war jemand. Ich habe noch gedacht: Kauf doch was."
+   ],
+   "nein": [
+    "Mit diesen Händen? Da wäre überall Erde.",
+    "Nein. Aber wenn Sie schon einmal da sind, die Astern sind heute schön."
+   ],
+   "ja": [
+    "Gut. Aber ich sage es nur einmal, und dabei binde ich weiter.",
+    "Jetzt werde ich rot wie meine Tulpen."
+   ]
+  },
+  "tilo": {
+   "zuege": [
+    "muetze",
+    "farbe:orange",
+    "haar:dunkel",
+    "umgang:gebaeck"
+   ],
+   "unklar": [
+    "farbe:orange",
+    "farbe:rot"
+   ],
+   "zeuge": [
+    "Ein Kellner sieht nie hin. Deshalb sieht er alles.",
+    "Ich habe gerade ein Tablett getragen, aber das habe ich gesehen."
+   ],
+   "nein": [
+    "Fragen Sie meinen Bruder. Nein, fragen Sie ihn nicht, der sagt, ich war es.",
+    "Ich hatte die ganze Zeit vier Teller auf dem Arm."
+   ],
+   "ja": [
+    "Die Rechnung, bitte. Ich gebe es zu.",
+    "Sie haben mich. Darf ich trotzdem noch die Milch aufschäumen?"
+   ]
+  },
+  "emil": {
+   "zuege": [
+    "muetze",
+    "bart",
+    "farbe:blau",
+    "haar:dunkel",
+    "umgang:papier"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Ich kenne hier jeden Schritt. Diesen kannte ich nicht sofort.",
+    "Zwischen Hausnummer sieben und neun, da habe ich mich umgedreht."
+   ],
+   "nein": [
+    "Ich bringe Sachen. Ich nehme nie welche mit. Das wäre ja verkehrt herum.",
+    "Mit der Tasche? Ich komme damit kaum durch eine Tür."
+   ],
+   "ja": [
+    "Zugestellt. Sie haben den richtigen Briefkasten.",
+    "Ich habe schlecht geschlafen deswegen. Und ich schlafe sonst sehr gut."
+   ]
+  },
+  "timo": {
+   "zuege": [
+    "kind",
+    "barhaupt",
+    "farbe:blau",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "farbe:blau",
+    "farbe:gruen",
+    "umgang:tiere",
+    "umgang:musik"
+   ],
+   "zeuge": [
+    "Ich war im Gebüsch. Dienstlich.",
+    "Ich habe was gesehen! Ich sehe immer was!"
+   ],
+   "nein": [
+    "Diesmal nicht! Ehrlich! Sonst würde ich ja rennen.",
+    "Nee. Aber das ist eine gute Idee."
+   ],
+   "ja": [
+    "Mist. Wie haben Sie das gemacht?",
+    "Na gut. Aber Sie sagen es nicht Berta."
+   ]
+  },
+  "mila": {
+   "zuege": [
+    "kind",
+    "barhaupt",
+    "farbe:rot",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "schal",
+    "umgang:tiere"
+   ],
+   "zeuge": [
+    "Ich habe gerade Fenster gezählt. Bei zweiundvierzig kam jemand.",
+    "Der Stein hat es auch gesehen. Aber der redet nicht mit Großen."
+   ],
+   "nein": [
+    "Nein. Und mein Stein sagt auch nein.",
+    "Ich darf gar nicht allein über die Allee."
+   ],
+   "ja": [
+    "Ja. War das schlimm?",
+    "Ich habe es dem Stein erzählt. Hat er gepetzt?"
+   ]
+  },
+  "gustl": {
+   "zuege": [
+    "muetze",
+    "bart",
+    "farbe:orange",
+    "haar:hell"
+   ],
+   "unklar": [
+    "umgang:musik"
+   ],
+   "zeuge": [
+    "Ich sehe den ganzen Tag nach unten. Aber da habe ich einmal hochgesehen.",
+    "Ich fege, und dabei denke ich mir meinen Teil. Einen Teil davon kriegen Sie."
+   ],
+   "nein": [
+    "Ich räume weg, was andere liegen lassen. Ich lasse nichts mitgehen.",
+    "Wenn ich das gewesen wäre, wäre es sauberer."
+   ],
+   "ja": [
+    "Unter den Teppich kehren kann ich nicht. Berufsehre.",
+    "Ja. Der Besen und ich, wir geben es zu."
+   ]
+  },
+  "wanda": {
+   "zuege": [
+    "muetze",
+    "gross",
+    "farbe:blau",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "umgang:holz",
+    "farbe:grau"
+   ],
+   "zeuge": [
+    "Von der Leiter aus ist diese Stadt ein Puppenhaus.",
+    "Unter meiner dritten Laterne, da habe ich es genau gesehen. Gutes Licht dort."
+   ],
+   "nein": [
+    "Wenn ich etwas anstelle, dann brennt danach mehr Licht, nicht weniger.",
+    "Ich war oben. Fragen Sie die Motten."
+   ],
+   "ja": [
+    "Ertappt. Und das bei der Beleuchtung.",
+    "Da geht mir ja ein Licht auf. Ihnen zuerst, wie es aussieht."
+   ]
+  },
+  "aylin": {
+   "zuege": [
+    "barhaupt",
+    "schal",
+    "farbe:gruen",
+    "haar:dunkel",
+    "umgang:tiere"
+   ],
+   "unklar": [
+    "farbe:blau"
+   ],
+   "zeuge": [
+    "Bei Tieren achte ich auf den Gang. Bei Menschen auch, aus Gewohnheit.",
+    "Ich hatte ein Kaninchen auf dem Arm, aber ja, ich habe hingesehen."
+   ],
+   "nein": [
+    "Ich hatte Sprechstunde. Der Kater von nebenan hat mich gebissen, der kann es bezeugen.",
+    "Nein. Und atmen Sie ruhig weiter, Sie sind ganz blass vor lauter Verdacht."
+   ],
+   "ja": [
+    "Diagnose richtig.",
+    "Es tut nur kurz weh, wenn man es zugibt. Das sage ich sonst zu Hunden."
+   ]
+  },
+  "wieland": {
+   "zuege": [
+    "hut",
+    "bart",
+    "gross",
+    "farbe:braun",
+    "haar:hell",
+    "umgang:tiere"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Baron hat geknurrt. Darum habe ich hingesehen.",
+    "Ein Lehrer sieht auch nach der Pensionierung, wer in der letzten Reihe schwatzt."
+   ],
+   "nein": [
+    "Setzen, sechs. Das war falsch.",
+    "Ich gehe um diese Zeit immer dieselbe Runde. Baron führt Buch."
+   ],
+   "ja": [
+    "Sehr gut. Eine glatte Eins. Ich war es.",
+    "Baron hat mich die ganze Zeit vorwurfsvoll angesehen. Er sieht allerdings immer so."
+   ]
+  },
+  "hedwig": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "schal",
+    "farbe:rot",
+    "haar:hell",
+    "umgang:gebaeck"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Während der Teig geht, stehe ich am Fenster. Da sieht man Dinge.",
+    "Nehmen Sie erst ein Stück Kuchen. So. Und jetzt hören Sie zu."
+   ],
+   "nein": [
+    "Wenn ich es gewesen wäre, hätte ich Kuchen dagelassen.",
+    "Junger Mensch, in meinem Alter hat man für so etwas Leute."
+   ],
+   "ja": [
+    "Ich wollte es Ihnen sagen. Ich wollte nur vorher noch etwas backen dafür.",
+    "Albert weiß es nicht. Doch, er weiß es. Er tut nur so, der Gute."
+   ]
+  },
+  "albert": {
+   "zuege": [
+    "muetze",
+    "brille",
+    "bart",
+    "farbe:braun",
+    "haar:hell",
+    "umgang:holz"
+   ],
+   "unklar": [
+    "umgang:gebaeck",
+    "umgang:musik"
+   ],
+   "zeuge": [
+    "Ich habe gerade Schritte geübt. Eins, zwei, und bei drei kam jemand.",
+    "Ein Schreiner hat Augenmaß. Ich sage Ihnen, was ich gesehen habe."
+   ],
+   "nein": [
+    "Ich? Ich habe fünfzig Jahre lang gerade Bretter gesägt. Ich bin kein krummer Hund.",
+    "Da habe ich Walzer geübt. Allein. Das ist mir jetzt peinlicher als ein Diebstahl."
+   ],
+   "ja": [
+    "Da habe ich mich wohl verzählt.",
+    "Ja, ja. Sagen Sie es Hedwig nicht, bevor ich es ihr gesagt habe."
+   ]
+  },
+  "rosa": {
+   "zuege": [
+    "baske",
+    "farbe:rot",
+    "haar:dunkel",
+    "umgang:musik"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Ich erkenne Menschen am Takt. Aber ich habe auch hingesehen.",
+    "Gang wie ein langsamer Foxtrott. Und nun zum Wichtigen."
+   ],
+   "nein": [
+    "Mein Herz, ich schleiche nicht. Ich trete auf.",
+    "Falscher Fuß. Noch einmal von vorn."
+   ],
+   "ja": [
+    "Touché. Sie führen.",
+    "Eine Drehung zu viel, und schon ist man ertappt."
+   ]
+  },
+  "kolb": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "farbe:grau",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "farbe:blau",
+    "haar:dunkel"
+   ],
+   "zeuge": [
+    "Ich habe es notiert. Mit Uhrzeit. Ich notiere alles mit Uhrzeit.",
+    "Für das Protokoll: Ich habe es nur einmal gesehen, dafür gründlich."
+   ],
+   "nein": [
+    "Dafür gibt es ein Formular. Ich habe es nicht ausgefüllt, also war ich es nicht.",
+    "Ich verwahre Dinge. Ich entwende sie nicht. Das ist ein anderer Schalter."
+   ],
+   "ja": [
+    "Ich möchte das ordnungsgemäß zu Protokoll geben.",
+    "In zweiundzwanzig Jahren meine erste Unregelmäßigkeit. Es fühlt sich gar nicht so schlecht an."
+   ]
+  },
+  "thea": {
+   "zuege": [
+    "barhaupt",
+    "schal",
+    "farbe:gelb",
+    "haar:dunkel"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Unter einem Schirm sieht man vor allem die untere Hälfte. Aber ich hatte ihn gerade zu.",
+    "Ich habe jemandem einen Schirm angeboten. Die Person hatte es eilig."
+   ],
+   "nein": [
+    "Ich verteile Sachen! Ich habe noch nie eine wieder mitgenommen!",
+    "Nein, aber darf ich Ihnen einen Schirm geben? Sie sehen nach Regen aus."
+   ],
+   "ja": [
+    "Oh. Ich dachte, es merkt keiner. Das denke ich immer.",
+    "Erwischt. Wollen Sie trotzdem einen Schirm?"
+   ]
+  },
+  "oskar": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "schal",
+    "gross",
+    "farbe:blau",
+    "haar:hell"
+   ],
+   "unklar": [
+    "farbe:schwarz"
+   ],
+   "zeuge": [
+    "Ich habe auf einen Zug gewartet, der seit elf Jahren nicht kommt. Da sieht man viel.",
+    "Ich beobachte immer drei Züge voraus. Diesen hatte ich nicht kommen sehen."
+   ],
+   "nein": [
+    "Ein schwacher Zug. Sie haben Ihre Dame hängen lassen.",
+    "Berührt, geführt. Ich habe nichts berührt."
+   ],
+   "ja": [
+    "Schach. Und matt. Ich gebe auf.",
+    "Sie haben sieben Züge gebraucht. Ich hatte mit neun gerechnet."
+   ]
+  },
+  "martha": {
+   "zuege": [
+    "baske",
+    "schal",
+    "haar:hell",
+    "farbe:lila"
+   ],
+   "unklar": [
+    "farbe:rot"
+   ],
+   "zeuge": [
+    "Ich gewinne meistens, weil ich hinsehe, wenn andere reden.",
+    "Mein Küchenfenster geht genau dorthin. Reiner Zufall, dass ich dort saß. Seit drei."
+   ],
+   "nein": [
+    "Schlechter Bauer, schlechter Zug. Versuchen Sie es woanders.",
+    "Wenn ich so etwas tue, merkt es keiner. Also war ich es nicht."
+   ],
+   "ja": [
+    "Hm. Sie spielen besser, als Sie aussehen.",
+    "Einverstanden. Diese Partie geht an Sie."
+   ]
+  },
+  "ida": {
+   "zuege": [
+    "barhaupt",
+    "haar:hell",
+    "farbe:rot",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "brille"
+   ],
+   "zeuge": [
+    "Ich habe gerade ein Kapitel zu Ende gelesen und aufgesehen. Genau da.",
+    "In einem Roman hätte ich weitergeblättert. Aber ich habe hingeschaut."
+   ],
+   "nein": [
+    "Im dritten Kapitel verdächtigt man immer die Falsche. Das ist ganz normal.",
+    "Nein. Aber Sie sind nah dran, das spüre ich. Das ist die Mitte des Buches."
+   ],
+   "ja": [
+    "Die letzte Seite. Wie schön, dass Sie bis hierher gelesen haben.",
+    "Ja. Und ich hatte so gehofft, dass es einen zweiten Band gibt."
+   ]
+  },
+  "jonas": {
+   "zuege": [
+    "muetze",
+    "farbe:orange",
+    "haar:dunkel",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "farbe:orange",
+    "farbe:rot"
+   ],
+   "zeuge": [
+    "Ich stand auf der Leiter bei Q. Da sieht man bis auf die Straße.",
+    "Sie glauben mir nie, wenn ich etwas gesehen habe. Aber diesmal stimmt es."
+   ],
+   "nein": [
+    "Das war Tilo! Nein, Quatsch. Ich meine nur, wir sehen uns ähnlich.",
+    "Ich habe Bücher sortiert. Nach Farben. Das ist verboten, aber kein Verbrechen."
+   ],
+   "ja": [
+    "Oje. Muss das ins Buch?",
+    "Ich habe es dreimal aufgeschrieben und dreimal nicht abgeschickt."
+   ]
+  },
+  "henk": {
+   "zuege": [
+    "barhaupt",
+    "bart",
+    "farbe:hell",
+    "haar:hell",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "umgang:holz"
+   ],
+   "zeuge": [
+    "Leim braucht Zeit. Da sieht man eben aus dem Fenster.",
+    "Kurz gesagt: ja. Etwas länger gesagt:"
+   ],
+   "nein": [
+    "Nein.",
+    "Ich binde Bücher. Ich binde Ihnen keinen Bären auf."
+   ],
+   "ja": [
+    "Ja.",
+    "Das hält nicht. Ich habe schlecht geleimt."
+   ]
+  },
+  "anton": {
+   "zuege": [
+    "hut",
+    "bart",
+    "schal",
+    "gross",
+    "farbe:braun",
+    "haar:hell"
+   ],
+   "unklar": [
+    "umgang:papier"
+   ],
+   "zeuge": [
+    "Die Linie drei hatte Verspätung. Ein Glück für die Beobachtung.",
+    "Als Wissenschaftler sage ich nur, was ich gesehen habe."
+   ],
+   "nein": [
+    "Eine kühne These. Leider ohne Belege.",
+    "Mit dem Stock? Man hätte mich bis zum Dom gehört."
+   ],
+   "ja": [
+    "Quod erat demonstrandum. Was zu beweisen war.",
+    "Ich habe gehofft, dass jemand nachrechnet."
+   ]
+  },
+  "nora": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "farbe:gruen",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "farbe:blau"
+   ],
+   "zeuge": [
+    "Ich habe eigentlich auf meinen Onkel aufgepasst. Aber das habe ich gesehen.",
+    "Ich bin schnell gelaufen, aber ich habe mich umgedreht."
+   ],
+   "nein": [
+    "Ich komme ja kaum dazu, meine eigenen Sachen zu verlegen.",
+    "Nein. Aber fragen Sie ruhig, ich mag Leute, die fragen."
+   ],
+   "ja": [
+    "Ja, gut, ich war es. Puh. Das tut gut.",
+    "Mein Onkel sagt, ich kann nicht lügen. Er hat recht."
+   ]
+  },
+  "lotte": {
+   "zuege": [
+    "hut",
+    "farbe:blau",
+    "haar:hell"
+   ],
+   "unklar": [
+    "umgang:blumen",
+    "umgang:papier",
+    "farbe:grau"
+   ],
+   "zeuge": [
+    "Meine Tür ist grün, und dahinter steht ein Stuhl. Von dort sieht man gut.",
+    "Man grüßt, und man merkt sich, wer nicht zurückgrüßt."
+   ],
+   "nein": [
+    "Mit diesen Schuhen, mein Lieber? Ich bitte Sie.",
+    "Ich hatte Besuch. Von mir selbst, mit Tee."
+   ],
+   "ja": [
+    "Eine Dame gesteht nur einmal. Hören Sie also gut zu.",
+    "Nun ja. Ein kleines Geheimnis darf man haben. Zwei wären zu viel."
+   ]
+  },
+  "pablo": {
+   "zuege": [
+    "baske",
+    "brille",
+    "bart",
+    "farbe:gruen",
+    "haar:dunkel",
+    "umgang:blumen"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Ich hatte zwölf Sträuße im Arm und trotzdem ein Auge frei.",
+    "Beim Ausliefern sieht man, wer es eilig hat."
+   ],
+   "nein": [
+    "Ich war es nicht, aber ich bringe gern Blumen zur Versöhnung.",
+    "Meine Route liegt andersherum. Sehen Sie auf den Plan."
+   ],
+   "ja": [
+    "Mit Kärtchen oder ohne? Ohne. Ich war es.",
+    "Oh Mann. Und ich habe noch gewinkt."
+   ]
+  },
+  "ilja": {
+   "zuege": [
+    "barhaupt",
+    "farbe:schwarz",
+    "haar:dunkel",
+    "umgang:musik"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Zwischen zwei Stücken ist eine Pause. In der Pause sieht man hoch.",
+    "Die Schritte waren in Moll. Aber ich habe auch etwas gesehen."
+   ],
+   "nein": [
+    "Falscher Ton. Hören Sie es auch?",
+    "Ich habe gespielt. Es haben mindestens drei Leute zugehört und eine Taube."
+   ],
+   "ja": [
+    "Der letzte Akkord. Sie haben ihn vor mir gehört.",
+    "Ja. Ich habe sogar eine kleine Melodie darüber geschrieben."
+   ]
+  },
+  "viktor": {
+   "zuege": [
+    "baske",
+    "schal",
+    "farbe:rot",
+    "haar:hell",
+    "umgang:holz"
+   ],
+   "unklar": [
+    "farbe:orange"
+   ],
+   "zeuge": [
+    "Mein Krokodil hat es zuerst gesehen. Ich übersetze.",
+    "Jede Figur verrät sich beim Abgang. Diese auch."
+   ],
+   "nein": [
+    "Das Krokodil sagt: Nein. Und es beißt, wenn man ihm nicht glaubt.",
+    "Ich spiele Schurken. Ich bin keiner. Nur mittwochs."
+   ],
+   "ja": [
+    "Vorhang! Der Schurke verbeugt sich.",
+    "Das Krokodil hat mich angestiftet. Wir teilen uns die Schuld."
+   ]
+  },
+  "konrad": {
+   "zuege": [
+    "hut",
+    "brille",
+    "bart",
+    "farbe:gruen",
+    "haar:hell"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Ich habe dreißig Jahre lang so gestanden, dass mich keiner sieht. Man verlernt es nicht.",
+    "Ein Bild habe ich nicht. Aber das hier habe ich behalten."
+   ],
+   "nein": [
+    "Wäre ich es gewesen, hätten Sie mich nicht einmal verdächtigt.",
+    "Unscharf. Noch einmal hinsehen."
+   ],
+   "ja": [
+    "Scharf gestellt. Gute Arbeit.",
+    "Ich wollte sehen, ob mich heute noch jemand erwischt."
+   ]
+  },
+  "irma": {
+   "zuege": [
+    "barhaupt",
+    "farbe:rot",
+    "haar:hell",
+    "umgang:holz"
+   ],
+   "unklar": [
+    "schal",
+    "umgang:tiere"
+   ],
+   "zeuge": [
+    "Beim Schnitzen sieht man auf das Messer. Aber ich hatte gerade den Fuchs fertig.",
+    "Ich merke mir Gestalten. Das bringt das Holz so mit sich."
+   ],
+   "nein": [
+    "Nein, mein Lieber. Ich nehme nur Holz weg. Und das auch nur, bis ein Tier da ist.",
+    "Da habe ich im Kinderheim vorgelesen. Sechs Bären können es bezeugen."
+   ],
+   "ja": [
+    "Ja, das war ich. Kommen Sie, nehmen Sie einen Igel.",
+    "Ich habe gelacht wie ein Kind dabei. Verraten Sie es nur den Kindern nicht."
+   ]
+  }
+ },
+ "vorfaelle": [
+  {
+   "id": "kuchen",
+   "titel": "Der Apfelkuchen vom Fensterbrett",
+   "klient": [
+    "hedwig"
+   ],
+   "ort": "tuer_nord_6",
+   "ortsname": "Unter dem Fensterbrett",
+   "was": "torte",
+   "grund": "pflaster",
+   "nicht": [
+    "albert"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Er stand am Fenster zum Auskühlen, {zeit}. Ich drehe mich um, hole den Zucker, drehe mich zurück: kein Kuchen."
+    ],
+    [
+     "klient",
+     "Die Form stand noch da. Gespült! Wer stiehlt denn einen Kuchen und spült die Form?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich wollte nur daran riechen. Dann nur ein Stück. Und bei einem halben Kuchen dachte ich: So kann man den nicht stehen lassen."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Der Kuchen ist im Krankenhaus. Zimmer vier. Da hatte jemand Geburtstag, und keiner wusste es außer mir."
+     ],
+     [
+      "taeter",
+      "Ich hätte fragen sollen. Aber dann hätte ich weinen müssen."
+     ]
+    ]
+   ],
+   "frage": "Wie bringst du es {klient_n} bei?",
+   "wahl": [
+    {
+     "text": "„Backt doch den nächsten zusammen.“",
+     "folge": [
+      [
+       "",
+       "Am Nachmittag riecht die halbe Färbergasse nach Zimt. Durchs Fenster sieht man zwei Schürzen."
+      ],
+      [
+       "klient",
+       "Der zweite ist besser geworden. Das kommt vom Reden beim Rühren."
+      ]
+     ]
+    },
+    {
+     "text": "Das Rezept als Lösegeld verlangen.",
+     "folge": [
+      [
+       "klient",
+       "Meines? Ach so, ein neues! {taeter} hat eins von der Großmutter? Das wiegt einen Kuchen auf."
+      ],
+      [
+       "",
+       "{klient} schreibt es ab. Zweimal, zur Sicherheit."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schirm",
+   "titel": "Ein Schirm zu viel",
+   "klient": [
+    "kolb",
+    "thea"
+   ],
+   "ort": "dom_unten",
+   "ortsname": "Neben dem Schirmständer",
+   "was": "faden",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Etwas Unerhörtes. Im Ständer am Ende der Domgasse stehen neun Schirme. {zeit} waren es acht."
+    ],
+    [
+     "klient",
+     "Weg ist nichts. Es ist einer zu viel. Und am Griff hängt eine kleine Schleife."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Den habe ich mir vor drei Jahren dort geliehen, als es goss. Ich habe mich nie getraut, ihn zurückzustellen."
+     ],
+     [
+      "taeter",
+      "Die Schleife ist eine Entschuldigung."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Es regnet so oft, und immer fehlt jemandem genau einer. Jetzt fehlt keiner."
+     ]
+    ]
+   ],
+   "frage": "Was soll mit dem neunten Schirm geschehen?",
+   "wahl": [
+    {
+     "text": "Er bleibt. Mit Schleife.",
+     "folge": [
+      [
+       "",
+       "Ein Schild wird gemalt: „Für alle Fälle“. Es hängt ein wenig schief, und das ist richtig so."
+      ],
+      [
+       "klient",
+       "Neun ist eine gute Zahl. Man gewöhnt sich daran."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} soll ihn selbst jemandem geben.",
+     "folge": [
+      [
+       "",
+       "Beim nächsten Schauer läuft {taeter} einer fremden Frau hinterher. Man hört sie bis zum Dom lachen."
+      ],
+      [
+       "klient",
+       "Das kam in keinem Formular vor. Schön war es trotzdem."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giesskanne",
+   "titel": "Die wandernde Gießkanne",
+   "klient": [
+    "elli",
+    "pablo"
+   ],
+   "ort": "markt_west",
+   "ortsname": "Hinter dem Blumenstand",
+   "was": "giesskanne",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Meine Gießkanne ist weg. {zeit} stand sie noch hinter dem Stand."
+    ],
+    [
+     "klient",
+     "Das Seltsame ist: Heute früh war sie wieder da. Leer. Und jetzt ist sie wieder weg!"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Hinter dem Denkmal wächst eine Sonnenblume. Aus einer Ritze! Die hat doch niemanden."
+     ],
+     [
+      "taeter",
+      "Ich wollte es sagen, wenn sie blüht."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe einen Eimer Wasser gebraucht, weil ich die Bänke abgewischt habe. Sie waren voller Tauben. Also, nicht mehr voller Tauben. Sie wissen schon."
+     ]
+    ]
+   ],
+   "frage": "Und nun?",
+   "wahl": [
+    {
+     "text": "Eine zweite Kanne kaufen, zum Teilen.",
+     "folge": [
+      [
+       "",
+       "Die neue Kanne ist gelb. Auf dem Boden steht mit Lack: „Gehört dem, der gießt“."
+      ],
+      [
+       "klient",
+       "So viele Leute habe ich noch nie gießen sehen. Meine Astern ertrinken fast."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} gießt eine Woche lang den Stand.",
+     "folge": [
+      [
+       "",
+       "Nach drei Tagen kennt {taeter} die Namen aller Blumen und zwei, die es gar nicht gibt."
+      ],
+      [
+       "klient",
+       "Am liebsten würde ich noch etwas vermissen, damit das weitergeht."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band_drei",
+   "titel": "Band drei fehlt",
+   "klient": [
+    "ida",
+    "jonas"
+   ],
+   "ort": "im_laden",
+   "ortsname": "Im Regal bei den Fortsetzungen",
+   "was": "buch",
+   "grund": "parkett",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "„Die Fähre nach Norden“, vier Bände. Band drei ist weg, seit {zeit}."
+    ],
+    [
+     "klient",
+     "Eins, zwei und vier hat keiner angerührt. Wer nimmt denn die Mitte einer Geschichte?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich habe die ersten zwei hier im Stehen gelesen. Und dann haben Sie geschlossen, mitten im Sturm! Ich musste wissen, ob sie ankommen."
+     ],
+     [
+      "taeter",
+      "Sie kommen an. Seite dreihundertzwölf."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Darin ist ein Fleck auf Seite neunzig. Den habe ich vor Jahren gemacht. Ich wollte ihn endlich wegbekommen."
+     ],
+     [
+      "taeter",
+      "Jetzt ist es ein größerer Fleck."
+     ]
+    ]
+   ],
+   "frage": "Was schlägst du vor?",
+   "wahl": [
+    {
+     "text": "Ein Lesesessel am Fenster, für alle.",
+     "folge": [
+      [
+       "",
+       "Der Sessel quietscht. Er ist seitdem fast nie frei."
+      ],
+      [
+       "klient",
+       "Ich verkaufe seitdem mehr. Wer sitzt, liest weiter, und wer weiterliest, will auch Band vier."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} liest Band vier laut vor.",
+     "folge": [
+      [
+       "",
+       "Am Freitag sitzen elf Leute zwischen den Regalen. Beim letzten Satz sagt keiner etwas."
+      ],
+      [
+       "klient",
+       "So liest man ein Ende."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metronom",
+   "titel": "Der verschwundene Takt",
+   "klient": [
+    "rosa"
+   ],
+   "ort": [
+    39.6,
+    20.6
+   ],
+   "ortsname": "Auf der Bank im Park",
+   "was": "uhr",
+   "grund": "dielen",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Mein Metronom! {zeit} stand es auf der Bank und hat für mich gezählt."
+    ],
+    [
+     "klient",
+     "Ohne Takt tanzen die Leute nach Gefühl. Können Sie sich vorstellen, wie das aussieht?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Es klang wie die Küchenuhr meiner Großmutter. Ich habe es mitgenommen und bin danach zum ersten Mal seit Wochen eingeschlafen."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich wollte heimlich üben. Alle können es besser als ich, und beim Üben wollte ich keinen dabeihaben außer dem Ding."
+     ]
+    ]
+   ],
+   "frage": "Und jetzt?",
+   "wahl": [
+    {
+     "text": "Eine Tanzstunde nur für {taeter_n}.",
+     "folge": [
+      [
+       "klient",
+       "Kein Gefühl für links. Aber ein Lächeln! Damit kommt man durch jeden Walzer."
+      ],
+      [
+       "",
+       "Am Abend tickt es im Park, und zwei Schatten zählen mit."
+      ]
+     ]
+    },
+    {
+     "text": "Das Metronom wird abends verliehen.",
+     "folge": [
+      [
+       "",
+       "Es geht jetzt reihum. Man hört, bei wem es gerade ist: Dort ist es am ruhigsten."
+      ],
+      [
+       "klient",
+       "Ein Haus nach dem anderen im Takt. Mein größter Tanzkurs bisher."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koenig",
+   "titel": "Der weiße König",
+   "klient": [
+    "oskar",
+    "martha"
+   ],
+   "ort": "denkmal_platz",
+   "ortsname": "Unter dem Schachtisch",
+   "was": "schachfigur",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Der weiße König ist verschwunden. {zeit} stand er noch in der Ecke, in großer Bedrängnis."
+    ],
+    [
+     "klient",
+     "An seinem Platz liegt ein Knopf. Das ist kein Ersatz. Ein Knopf kann nicht einmal rochieren."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Er war doch eingekreist! Von allen Seiten! Ich habe ihn gerettet."
+     ],
+     [
+      "taeter",
+      "Der Knopf hat sich freiwillig gemeldet."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ihm fehlt seit Jahren das Kreuz auf der Krone. Ich wollte ihm ein neues machen. Es ist ein bisschen groß geworden."
+     ]
+    ]
+   ],
+   "frage": "Wie geht die Partie weiter?",
+   "wahl": [
+    {
+     "text": "Mit dem König. Und der Knopf darf bleiben.",
+     "folge": [
+      [
+       "",
+       "Der Knopf steht jetzt neben dem Brett. Man nennt ihn den Prinzen."
+      ],
+      [
+       "klient",
+       "Schlecht gespielt hat er nicht. Er hat elf Züge überlebt."
+      ]
+     ]
+    },
+    {
+     "text": "Mit einem Remis und einem Kaffee.",
+     "folge": [
+      [
+       "",
+       "Drei Leute, zwei Tassen, ein König. Niemand zählt die Züge."
+      ],
+      [
+       "klient",
+       "Ein Remis. Dass ich das noch erleben darf."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klingel",
+   "titel": "Klingeling",
+   "klient": [
+    "emil"
+   ],
+   "ort": "allee_nord",
+   "ortsname": "Am Postfahrrad",
+   "was": "glocke",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Die Klingel an meinem Fahrrad ist weg. Abgeschraubt, sauber, {zeit}."
+    ],
+    [
+     "klient",
+     "Jetzt rufe ich „Klingeling“, wenn ich um die Ecke komme. Die Leute halten mich für fröhlich."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich höre sie jeden Morgen und denke: Heute kommt vielleicht ein Brief. Es kommt nie einer. Ich konnte sie nicht mehr hören."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Sie war verrostet und hat nur noch geschnarrt. Ich habe sie poliert. Ich wollte sie heute Nacht wieder anschrauben."
+     ]
+    ]
+   ],
+   "frage": "Was machst du mit der Klingel?",
+   "wahl": [
+    {
+     "text": "Sie kommt zurück, und {taeter} bekommt einen Brief.",
+     "folge": [
+      [
+       "",
+       "Am nächsten Morgen klingelt es zweimal. {taeter} steht schon an der Tür."
+      ],
+      [
+       "klient",
+       "Absender darf ich nicht verraten. Aber die Handschrift kenne ich vom Dienstplan."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} darf sie selbst anschrauben.",
+     "folge": [
+      [
+       "",
+       "Sie klingt jetzt heller. Man hört sie zwei Gassen weiter."
+      ],
+      [
+       "klient",
+       "Früher hat sie geklingelt. Jetzt singt sie."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "besen",
+   "titel": "Gustls Besen",
+   "klient": [
+    "gustl"
+   ],
+   "ort": "faerber_mitte",
+   "ortsname": "Wo der Besen lehnte",
+   "was": "zweig",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Mein Besen. Der gute. {zeit} habe ich ihn an die Wand gelehnt und mir die Schuhe gebunden."
+    ],
+    [
+     "klient",
+     "Zwanzig Jahre. Man gewöhnt sich an einen Griff. Das ist wie eine Hand."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich habe mir vorgestellt, wie es ist, wenn alle schlafen und hinter einem wird es sauber. Einmal wollte ich das auch."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Der Stiel hatte einen Riss. Man hätte sich einen Splitter geholt. Ich habe ihn geschliffen und geölt."
+     ]
+    ]
+   ],
+   "frage": "Wie geht es aus?",
+   "wahl": [
+    {
+     "text": "Mit zwei Besen und einer Frühschicht.",
+     "folge": [
+      [
+       "",
+       "Um fünf Uhr früh hört man es zweimal fegen, nicht ganz im selben Takt."
+      ],
+      [
+       "klient",
+       "Zu zweit ist man langsamer. Man redet so viel. Ich empfehle es."
+      ]
+     ]
+    },
+    {
+     "text": "Mit einem Danke, laut, mitten auf der Gasse.",
+     "folge": [
+      [
+       "",
+       "Drei Fenster gehen auf. Einer klatscht, dann alle."
+      ],
+      [
+       "klient",
+       "Das war mir unangenehm. Machen Sie das ruhig wieder."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leiter",
+   "titel": "Die Leiter unter dem falschen Fenster",
+   "klient": [
+    "wanda"
+   ],
+   "ort": "katze",
+   "ortsname": "Am Fuß der Leiter",
+   "was": "splitter",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Jemand hat meine Leiter benutzt, {zeit}. Sie lehnte unter einem Fenster in der Katzengasse."
+    ],
+    [
+     "klient",
+     "Es fehlt nirgends etwas, ich habe gefragt. Aber wer auf meine Leiter steigt, den will ich kennen. Sie wackelt auf der vierten Sprosse."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Da oben saß ein junger Vogel in der Dachrinne. Der Kater hat schon geguckt. Ich habe nicht nachgedacht."
+     ],
+     [
+      "taeter",
+      "Die vierte Sprosse, ja. Die habe ich kennengelernt."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich wollte einmal sehen, was Sie jeden Abend sehen. Die Dächer. Nur einmal."
+     ]
+    ]
+   ],
+   "frage": "Was sagst du {klient_n}?",
+   "wahl": [
+    {
+     "text": "Die ganze Wahrheit, mit der wackligen Sprosse.",
+     "folge": [
+      [
+       "",
+       "Die Sprosse ist noch am selben Tag fest. {klient} hält die Leiter, {taeter} schraubt."
+      ],
+      [
+       "klient",
+       "Wer meine Leiter repariert, darf auch hinauf."
+      ]
+     ]
+    },
+    {
+     "text": "Dass {taeter} einmal mit hinauf möchte.",
+     "folge": [
+      [
+       "",
+       "Als die Laternen angehen, sitzen zwei auf dem Dachfirst und zählen Schornsteine."
+      ],
+      [
+       "klient",
+       "Man sieht von dort, dass es eine gute Stadt ist. Unten vergisst man es manchmal."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krokodil",
+   "titel": "Das Krokodil ist weg",
+   "klient": [
+    "viktor"
+   ],
+   "ort": [
+    31.5,
+    14.6
+   ],
+   "ortsname": "Neben der Puppenkiste",
+   "was": "socken",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Das Krokodil! {zeit} lag es noch in der Kiste, neben dem König. Der König sagt nichts."
+    ],
+    [
+     "klient",
+     "Ohne Krokodil muss ich eine Liebesgeschichte spielen. Ich bin nicht so weit."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Es sah so traurig aus mit dem losen Zahn. Ich habe ihn angenäht. Und dann hat es mir abends noch etwas erzählt, und dann war es spät."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "In jedem Stück bekommt es eins auf die Nase. Ich fand, es hat sich ein paar freie Tage verdient."
+     ]
+    ]
+   ],
+   "frage": "Was wird aus dem Krokodil?",
+   "wahl": [
+    {
+     "text": "Es bekommt ein Stück, in dem es gewinnt.",
+     "folge": [
+      [
+       "",
+       "Die Kinder toben. Zum ersten Mal ruft keiner „Pass auf!“, sondern alle rufen „Bravo!“."
+      ],
+      [
+       "klient",
+       "Ausverkauft. Der König ist beleidigt."
+      ]
+     ]
+    },
+    {
+     "text": "Mittwochs hat es frei und ist bei {taeter_n}.",
+     "folge": [
+      [
+       "",
+       "Seither sieht man mittwochs ein Krokodil am Fenster. Es winkt."
+      ],
+      [
+       "klient",
+       "Es kommt immer mit guter Laune zurück. Und mit Keksen in der Backe."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stempel",
+   "titel": "Der Stempel „Erledigt“",
+   "klient": [
+    "kolb"
+   ],
+   "ort": "dom_oben",
+   "ortsname": "Vor dem Fundbüro",
+   "was": "stempel",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Mein Stempel ist entwendet worden. „Erledigt“, in Blau. {zeit} lag er noch auf dem Kissen."
+    ],
+    [
+     "klient",
+     "Seitdem ist hier nichts mehr erledigt. Sie machen sich kein Bild."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich habe eine Liste. Dinge, die ich seit Jahren tun will. Ich wollte einmal sehen, wie es aussieht, wenn alles erledigt ist."
+     ],
+     [
+      "taeter",
+      "Es sah schön aus. Dann habe ich mich geschämt und drei davon wirklich gemacht."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe damit alle Laternenpfähle gestempelt. Nein. Nur einen. Es war ein sehr guter Moment."
+     ]
+    ]
+   ],
+   "frage": "Was bekommt {klient} zurück?",
+   "wahl": [
+    {
+     "text": "Den Stempel und die Liste.",
+     "folge": [
+      [
+       "",
+       "{klient} liest die Liste zweimal. Dann stempelt {klient} die drei Dinge ab. Einzeln. Mit Nachdruck."
+      ],
+      [
+       "klient",
+       "Nummer vier können wir morgen angehen. Ich habe da ein Formular."
+      ]
+     ]
+    },
+    {
+     "text": "Den Stempel und einen neuen: „Schön“.",
+     "folge": [
+      [
+       "",
+       "Seither gibt es im Fundbüro zwei Stempel. Der zweite nutzt sich schneller ab."
+      ],
+      [
+       "klient",
+       "Es ist nicht vorgesehen. Aber es ist schön."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ball",
+   "titel": "Der Ball ist nicht vom Dach",
+   "klient": [
+    "timo"
+   ],
+   "ort": "park_tor",
+   "ortsname": "Am Parktor",
+   "was": "blatt",
+   "grund": "erde",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Mein Ball ist weg! Und er ist NICHT auf dem Dach, da habe ich geguckt!"
+    ],
+    [
+     "klient",
+     "{zeit} lag er am Parktor. Ich war nur kurz was trinken. Drei Minuten! Oder dreißig."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Er hatte keine Luft mehr. Ich habe eine Pumpe, aber sie ist sehr alt. Ich pumpe seit gestern."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe ihn einmal geschossen. Nur einmal, weil keiner guckte. Er flog wunderbar. Bis in den Kanal."
+     ],
+     [
+      "taeter",
+      "Ich habe ihn herausgefischt. Er trocknet auf meinem Ofen."
+     ]
+    ]
+   ],
+   "frage": "Was wünscht sich {klient}?",
+   "wahl": [
+    {
+     "text": "Ein Spiel. Mit {taeter_n} im Tor.",
+     "folge": [
+      [
+       "klient",
+       "Elf zu null! Für alle!"
+      ],
+      [
+       "",
+       "Wer gewonnen hat, weiß keiner. Der Rasen hat verloren."
+      ]
+     ]
+    },
+    {
+     "text": "Den Ball. Und eine Runde Limonade.",
+     "folge": [
+      [
+       "klient",
+       "Das ist gerecht. Mit Strohhalm ist es sehr gerecht."
+      ],
+      [
+       "",
+       "{taeter} zahlt. {klient} nimmt zwei."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strauss",
+   "titel": "Blumen ohne Kärtchen",
+   "klient": [
+    "lotte",
+    "martha"
+   ],
+   "ort": "tuer_west_4",
+   "ortsname": "Vor der Haustür",
+   "was": "bluete",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Vor meiner Tür lagen Blumen, {zeit}. Kein Kärtchen, kein Name."
+    ],
+    [
+     "klient",
+     "Verstehen Sie mich nicht falsch. Ich will niemanden anzeigen. Ich will mich bedanken."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Voriges Jahr ging es mir nicht gut. Da hat mich jemand an der Haltestelle gefragt, ob ich mich setzen möchte. Mehr nicht. Ich habe es nicht vergessen."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe sie geschenkt bekommen und bin dagegen allergisch. Wegwerfen konnte ich sie nicht. Und diese Tür sah aus, als würde sie sich freuen."
+     ]
+    ]
+   ],
+   "frage": "Darf {klient} erfahren, wer es war?",
+   "wahl": [
+    {
+     "text": "Ja. {taeter} klingelt selbst.",
+     "folge": [
+      [
+       "",
+       "Die Tür geht auf, und eine Weile sagt keiner etwas. Dann riecht es nach Tee."
+      ],
+      [
+       "klient",
+       "Es wurde spät. Wir haben die Vase dreimal umgestellt."
+      ]
+     ]
+    },
+    {
+     "text": "Nein. Aber die Blumen sollen im Fenster stehen.",
+     "folge": [
+      [
+       "",
+       "Am Abend geht {taeter} zufällig dort vorbei. Dann noch einmal, zufällig."
+      ],
+      [
+       "klient",
+       "Ich weiß es trotzdem. Man erkennt einen Menschen daran, wie er nicht hinsieht."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kreide",
+   "titel": "Herzen auf dem Pflaster",
+   "klient": [
+    "berta",
+    "gustl",
+    "tilo"
+   ],
+   "ort": "brunnen",
+   "ortsname": "Rund um den Brunnen",
+   "was": "farbstrich",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Haben Sie den Markt gesehen? Kreideherzen, vom Brunnen bis zur Haltestelle. Siebenundvierzig Stück, {zeit} gemalt."
+    ],
+    [
+     "klient",
+     "Alle gehen jetzt im Zickzack, damit sie auf keines treten. Ich will wissen, wer das war."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Es sollte nur eins werden. Für jemanden. Dann dachte ich, das fällt auf, wenn da nur eins ist. Also habe ich es versteckt. Unter sechsundvierzig anderen."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Alle sehen nach unten, wenn sie über den Markt gehen. Ich wollte, dass da etwas liegt, wofür es sich lohnt."
+     ]
+    ]
+   ],
+   "frage": "Was geschieht mit den Herzen?",
+   "wahl": [
+    {
+     "text": "Sie bleiben, bis es regnet.",
+     "folge": [
+      [
+       "",
+       "Es regnet drei Tage lang nicht. Gustl behauptet, er habe damit nichts zu tun."
+      ],
+      [
+       "klient",
+       "Eins ist noch da, unter der Bank. Da kommt der Regen nicht hin."
+      ]
+     ]
+    },
+    {
+     "text": "Wer mag, malt eins dazu.",
+     "folge": [
+      [
+       "",
+       "Am Abend sind es hundertdrei. Eines hat einen Bart."
+      ],
+      [
+       "klient",
+       "Meines ist das schiefe. Verraten Sie es nicht."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gefegt",
+   "titel": "Die saubere Gasse",
+   "klient": [
+    "gustl"
+   ],
+   "ort": "west_ende",
+   "ortsname": "In der frisch gefegten Rinne",
+   "was": "laub",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Heute früh war die Färbergasse schon gefegt. Von wem? Von mir nicht!"
+    ],
+    [
+     "klient",
+     "Ordentlich gefegt, das muss ich sagen. Nur die Ecken. An den Ecken erkennt man den Laien."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Sie haben {zeit} so gehustet. Ich dachte, einmal ausschlafen schadet nicht."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe dort etwas Kleines verloren und den ganzen Dreck einmal durchgesehen. Und wenn man schon dabei ist."
+     ],
+     [
+      "taeter",
+      "Gefunden habe ich es nicht. Aber dafür zwei Pfennig und einen Zahn."
+     ]
+    ]
+   ],
+   "frage": "Was sagst du {klient_n}?",
+   "wahl": [
+    {
+     "text": "Wer es war. Und warum.",
+     "folge": [
+      [
+       "",
+       "{klient} schnäuzt sich lange. Das ist die Erkältung, sagt {klient}."
+      ],
+      [
+       "klient",
+       "Die Ecken zeige ich {taeter_n} morgen. Mit Gefühl aus dem Handgelenk."
+      ]
+     ]
+    },
+    {
+     "text": "Dass es eine Heinzelmännchensache war.",
+     "folge": [
+      [
+       "",
+       "{klient} stellt am Abend eine Flasche Limonade an die Ecke. Am Morgen ist sie leer."
+      ],
+      [
+       "klient",
+       "Heinzelmännchen mit Schuhgröße einundvierzig. Mir soll es recht sein."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gedicht",
+   "titel": "Ein Gedicht im Briefkasten",
+   "klient": [
+    "martha",
+    "anton",
+    "lotte"
+   ],
+   "ort": "tuer_west_6",
+   "ortsname": "Unter dem Briefkasten",
+   "was": "brief",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "{zeit} lag ein Gedicht in meinem Briefkasten. Acht Zeilen, es reimt sich, und in der siebten stolpert es."
+    ],
+    [
+     "klient",
+     "Es handelt von einem Fenster, in dem abends Licht brennt. Es ist mein Fenster."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich gehe jeden Abend daran vorbei. Wenn das Licht brennt, denke ich: gut, alles in Ordnung. Das wollte ich einmal aufschreiben."
+     ],
+     [
+      "taeter",
+      "Die siebte Zeile, ich weiß."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Es war eine Wette mit mir selbst. Einmal im Leben etwas schreiben, das jemand liest."
+     ]
+    ]
+   ],
+   "frage": "Und die Antwort?",
+   "wahl": [
+    {
+     "text": "Eine neunte Zeile, von {klient_n}.",
+     "folge": [
+      [
+       "",
+       "Sie liegt am nächsten Morgen in einem anderen Briefkasten. Sie reimt sich auf nichts. Sie passt genau."
+      ],
+      [
+       "klient",
+       "Ich habe das seit der Schule nicht mehr gemacht."
+      ]
+     ]
+    },
+    {
+     "text": "Heute Abend zweimal das Licht an und aus.",
+     "folge": [
+      [
+       "",
+       "Unten auf der Gasse bleibt jemand stehen. Dann geht eine Taschenlampe an. Zweimal."
+      ],
+      [
+       "klient",
+       "Wir machen das jetzt jeden Abend. Es ist albern. Ich freue mich ab vier Uhr darauf."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "denkmalhut",
+   "titel": "Der Herr mit dem neuen Hut",
+   "klient": [
+    "wieland",
+    "wanda",
+    "nora"
+   ],
+   "ort": "denkmal_platz",
+   "ortsname": "Am Sockel des Denkmals",
+   "was": "stofffetzen",
+   "grund": "pflaster",
+   "nicht": [
+    "mila",
+    "timo"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Das Denkmal trägt einen Hut. Seit {zeit}. Einen Strohhut, mit Band!"
+    ],
+    [
+     "klient",
+     "Es steht ihm, das ist ja das Schlimme. Aber wie kommt der da hinauf? Und von wem?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Hundertzehn Jahre steht er da. Im Regen, in der Sonne. Und nie hat ihm einer etwas aufgesetzt."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Der Hut gehörte jemandem, der nicht mehr da ist. Zu Hause lag er im Schrank. Hier sieht ihn jeder."
+     ],
+     [
+      "taeter",
+      "Ich gehe jetzt gern durch den Park."
+     ]
+    ]
+   ],
+   "frage": "Was wird aus dem Hut?",
+   "wahl": [
+    {
+     "text": "Er bleibt oben.",
+     "folge": [
+      [
+       "",
+       "Bei Wind bindet ihn jemand fest. Bei Schnee bekommt er einen Schal dazu. Nie sieht man, wer."
+      ],
+      [
+       "klient",
+       "Ich grüße ihn jetzt. Man grüßt doch, wenn einer einen Hut hat."
+      ]
+     ]
+    },
+    {
+     "text": "Er wandert: jede Woche ein anderer Kopf.",
+     "folge": [
+      [
+       "",
+       "In der ersten Woche trägt ihn Baron. Er tut, als hätte er ihn ausgesucht."
+      ],
+      [
+       "klient",
+       "Der Hut war jetzt überall. Er kennt die Stadt besser als ich."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stein",
+   "titel": "Der vertauschte Stein",
+   "klient": [
+    "mila"
+   ],
+   "ort": "teich",
+   "ortsname": "Am Ufer des Teichs",
+   "was": "kiesel",
+   "grund": "gras",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Jemand hat meinen Stein vertauscht! Den Grauen! Er lag hier zum Sonnen, {zeit}."
+    ],
+    [
+     "klient",
+     "Der neue ist schöner. Er glitzert. Aber er kennt mich doch gar nicht!"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Den Glitzerstein habe ich gefunden und sofort an {klient_n} gedacht. Und den grauen habe ich mitgenommen, damit ich auch einen habe. Er liegt auf meinem Nachttisch."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich bin auf den grauen getreten, und da hatte er einen Sprung. Ich habe mich so erschrocken, dass ich den schönsten hingelegt habe, den ich finden konnte."
+     ],
+     [
+      "taeter",
+      "Der graue ist geklebt. Er sieht jetzt aus wie ein Seeräuber."
+     ]
+    ]
+   ],
+   "frage": "Was sagt {klient} dazu?",
+   "wahl": [
+    {
+     "text": "Beide Steine sollen sich kennenlernen.",
+     "folge": [
+      [
+       "klient",
+       "Sie mögen sich! Sie reden die ganze Zeit. Man hört es nur nachts."
+      ],
+      [
+       "",
+       "Nummer dreihundertzwölf ist {taeter}. Ehrenhalber."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} darf den grauen behalten, mit Besuchsrecht.",
+     "folge": [
+      [
+       "klient",
+       "Jeden Sonntag. Ich bringe ihm Moos mit."
+      ],
+      [
+       "",
+       "{klient} schreibt es auf. Mit Buntstift, also gilt es."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raetsel",
+   "titel": "Das gelöste Kreuzworträtsel",
+   "klient": [
+    "berta"
+   ],
+   "ort": [
+    36.6,
+    12.6
+   ],
+   "ortsname": "Am Zeitungsständer",
+   "was": "zeitung",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "In zwölf Zeitungen ist das Kreuzworträtsel schon gelöst! Mit Bleistift, ganz fein!"
+    ],
+    [
+     "klient",
+     "{zeit} waren sie noch leer. Jetzt will sie keiner kaufen. Doch, einer. Der fand es praktisch."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Bei sieben waagerecht stand jeden Tag etwas Trauriges. Ich habe überall etwas anderes hineingeschrieben. „Pudding“. Es passt immer."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich kann nicht aufhören, wenn eines offen ist. Es war wie eine Reihe offener Schubladen."
+     ]
+    ]
+   ],
+   "frage": "Wie machst du das bei {klient_n} wieder gut?",
+   "wahl": [
+    {
+     "text": "{taeter} denkt sich ein eigenes Rätsel aus.",
+     "folge": [
+      [
+       "",
+       "Es hängt jetzt jeden Samstag am Kiosk. Die Leute stehen Schlange, mit Stift."
+      ],
+      [
+       "klient",
+       "Drei senkrecht war „Berta“. Mit fünf Buchstaben: die Beste. Ich habe es eingerahmt."
+      ]
+     ]
+    },
+    {
+     "text": "Die zwölf Zeitungen kauft {taeter}.",
+     "folge": [
+      [
+       "",
+       "Daraus werden zwölf Hüte aus Papier. Am Nachmittag trägt der halbe Park einen."
+      ],
+      [
+       "klient",
+       "Zwölf auf einen Schlag. So einen Tag hatte ich noch nie."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geigenkasten",
+   "titel": "Zu viel im Geigenkasten",
+   "klient": [
+    "ilja"
+   ],
+   "ort": "kai_mitte",
+   "ortsname": "Wo der Geigenkasten stand",
+   "was": "umschlag",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "In meinem Geigenkasten lag ein Umschlag, {zeit}. Darin war so viel, wie ich sonst in einem Monat bekomme."
+    ],
+    [
+     "klient",
+     "Kein Name. Nur: „Für die Saite.“ Mir war eine gerissen. Ich möchte es zurückgeben. Oder mich wenigstens verbeugen."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich wollte auf etwas sparen. Dann habe ich {klient_n} auf drei Saiten spielen hören, und mir fiel nicht mehr ein, worauf."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich stehe jeden Tag hinten und höre zu und gehe, bevor der Hut herumgeht. Seit einem Jahr. Ich habe es ausgerechnet."
+     ]
+    ]
+   ],
+   "frage": "Wie bedankt sich {klient}?",
+   "wahl": [
+    {
+     "text": "Mit einem Stück nur für {taeter_n}.",
+     "folge": [
+      [
+       "",
+       "Es heißt „Für die Saite“ und dauert zwei Minuten. Am Ende dreht sich {taeter} zum Kanal um."
+      ],
+      [
+       "klient",
+       "Es hat vier Stimmen. Damit man hört, wofür die vierte gut ist."
+      ]
+     ]
+    },
+    {
+     "text": "Mit einem Platz in der ersten Reihe.",
+     "folge": [
+      [
+       "",
+       "Es gibt am Kai keine erste Reihe. Also stellt {klient} einen Stuhl hin."
+      ],
+      [
+       "klient",
+       "Der Stuhl bleibt stehen. Wer müde ist, darf auch."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koerbchen",
+   "titel": "Das Körbchen vor der Praxis",
+   "klient": [
+    "aylin"
+   ],
+   "ort": "tuer_nord_9",
+   "ortsname": "Vor der Tierarztpraxis",
+   "was": "faden",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "{zeit} stand ein Korb vor meiner Tür. Ich dachte sofort: ein ausgesetztes Tier."
+    ],
+    [
+     "klient",
+     "Aber darin lagen elf gestrickte Decken. Ganz kleine. Jede in einer anderen Farbe."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Als ich klein war, ist unsere Katze bei Ihnen gestorben. Nein, nicht bei Ihnen, bei dem davor. Auf einem kalten Tisch. Daran habe ich beim Stricken gedacht."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich lerne gerade stricken. Mehr als eine kleine Decke halte ich nicht durch. Und irgendwann waren es elf."
+     ]
+    ]
+   ],
+   "frage": "Was tust du?",
+   "wahl": [
+    {
+     "text": "{taeter} darf die erste Decke selbst verschenken.",
+     "folge": [
+      [
+       "",
+       "Ein Kater mit Verband bekommt die gelbe. Er dreht sich dreimal und schläft ein. Alle flüstern."
+      ],
+      [
+       "klient",
+       "So schnell ist mir noch keiner eingeschlafen. Ich verschreibe das jetzt."
+      ]
+     ]
+    },
+    {
+     "text": "Wolle besorgen. Viel Wolle.",
+     "folge": [
+      [
+       "",
+       "Dienstags wird im Wartezimmer jetzt gestrickt. Die Hunde finden es spannend, die Katzen finden es fangbar."
+      ],
+      [
+       "klient",
+       "Decke vierzig war ein Pullover. Für einen Dackel. Ich sage nicht, für welchen."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laterne",
+   "titel": "Die rote Laterne",
+   "klient": [
+    "wanda",
+    "lotte"
+   ],
+   "ort": "faerber_ost",
+   "ortsname": "Unter der Laterne",
+   "was": "seidenpapier",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Eine meiner Laternen leuchtet rot. Seit {zeit}. Jemand hat Seidenpapier um das Glas gewickelt."
+    ],
+    [
+     "klient",
+     "Verboten ist es bestimmt. Hübsch ist es auch. Ich muss nur wissen, ob es brennen kann."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Ich erwarte Besuch. Jemand, der sich hier verläuft. Ich habe geschrieben: Geh, bis das Licht rot ist, dann bist du da."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Unter dieser Laterne wirken alle so blass. Unter der roten sehen sie aus, als hätten sie sich gerade gefreut."
+     ]
+    ]
+   ],
+   "frage": "Was wird aus dem Licht?",
+   "wahl": [
+    {
+     "text": "{klient} setzt ein rotes Glas ein.",
+     "folge": [
+      [
+       "",
+       "Es passt auf den Millimeter. Man trifft sich seitdem „bei der Roten“."
+      ],
+      [
+       "klient",
+       "Die Stadt hat gefragt, was das soll. Ich habe gesagt: ein Versuch. Der läuft noch."
+      ]
+     ]
+    },
+    {
+     "text": "Papier ab, aber jeden Ersten im Monat eine Farbe.",
+     "folge": [
+      [
+       "",
+       "Der nächste Monat wird grün. Die Tauben sehen darin aus wie Papageien."
+      ],
+      [
+       "klient",
+       "Mich haben noch nie so viele Leute gefragt, wann der Erste ist."
+      ]
+     ]
+    }
+   ],
+   "farbe": "#c0392b"
+  },
+  {
+   "id": "tasse",
+   "titel": "Die Tasse am Kanal",
+   "klient": [
+    "tilo"
+   ],
+   "ort": "kai_ost",
+   "ortsname": "Auf der Kaimauer",
+   "was": "tasse",
+   "grund": "stein",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Uns fehlen Tassen. Jeden Tag eine. {zeit} wieder."
+    ],
+    [
+     "klient",
+     "Und heute standen alle neun auf der Kaimauer. Abgewaschen. In einer Reihe. Mit dem Henkel nach links."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Der Kaffee schmeckt am Wasser besser. Und jedes Mal, wenn ich die Tasse zurückbringen wollte, war so viel los. Da habe ich mich nicht getraut."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ein alter Bootsmann sitzt da unten. Der geht in kein Café, der mag keine Decken über dem Kopf. Ich habe ihm jeden Tag eine gebracht."
+     ]
+    ]
+   ],
+   "frage": "Was sagst du im Café?",
+   "wahl": [
+    {
+     "text": "Ein Haken an der Kaimauer, nur für Tassen.",
+     "folge": [
+      [
+       "",
+       "Es sind sechs Haken geworden. Abends sammelt Tilo sie ein und pfeift."
+      ],
+      [
+       "klient",
+       "Unsere kleinste Filiale. Keine Tische, aber Möwen."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} bringt ab jetzt die Bestellungen ans Wasser.",
+     "folge": [
+      [
+       "",
+       "{taeter} verschüttet beim ersten Mal die Hälfte. Beim zehnten Mal nichts mehr."
+      ],
+      [
+       "klient",
+       "Ich habe jetzt Hilfe. Bezahlt wird in Kuchen."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foto",
+   "titel": "Das leere Passepartout",
+   "klient": [
+    "konrad"
+   ],
+   "ort": "allee_sued",
+   "ortsname": "Vor dem Schaukasten",
+   "was": "foto",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "In meinem Schaukasten fehlt ein Bild. {zeit} hing es noch. Nur der Rahmen aus Pappe ist noch da."
+    ],
+    [
+     "klient",
+     "Es war kein gutes Bild. Leute auf dem Markt, dreißig Jahre alt, etwas unscharf. Wer nimmt so etwas?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Hinten links, neben dem Karren. Das ist meine Mutter. Ich habe kein anderes Bild, auf dem sie lacht."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich bin selbst darauf. Ganz klein. Ich wusste gar nicht, dass mich damals jemand gesehen hat."
+     ]
+    ]
+   ],
+   "frage": "Was macht {klient}?",
+   "wahl": [
+    {
+     "text": "Einen Abzug, größer und schärfer.",
+     "folge": [
+      [
+       "",
+       "Aus der Dunkelkammer kommt ein Gesicht. {taeter} sieht es an, bis es trocken ist."
+      ],
+      [
+       "klient",
+       "Unscharf war es nie. Ich hatte nur auf das Falsche gestellt."
+      ]
+     ]
+    },
+    {
+     "text": "Einen Kasten voller alter Bilder: Wer kennt wen?",
+     "folge": [
+      [
+       "",
+       "Vor dem Schaukasten steht jetzt immer jemand und zeigt auf jemanden."
+      ],
+      [
+       "klient",
+       "Siebzehn Namen in drei Tagen. In dreißig Jahren hatte ich vier."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuchs",
+   "titel": "Der Fuchs aus Lindenholz",
+   "klient": [
+    "irma"
+   ],
+   "ort": "buchgasse_mitte",
+   "ortsname": "Im Buchgässchen",
+   "was": "splitter",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Mein Fuchs ist fort. Lindenholz, so groß wie eine Hand. {zeit} saß er noch auf der Fensterbank."
+    ],
+    [
+     "klient",
+     "Er war für ein Kind im Heim. Es fängt morgen in der Schule an. Verstehen Sie?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Er lag auf dem Boden, vom Wind. Ein Ohr war ab. Ich wollte ihn nicht mit einem Ohr zurückbringen. Der Leim ist noch nicht trocken."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe als Kind auch auf so einen gewartet. Es kam nie einer. Ich wollte ihn nur eine Nacht dahaben."
+     ]
+    ]
+   ],
+   "frage": "Wie geht es weiter?",
+   "wahl": [
+    {
+     "text": "{taeter} bringt ihn selbst ins Heim.",
+     "folge": [
+      [
+       "",
+       "Das Kind fragt, ob der Fuchs beißt. „Nur Hausaufgaben“, sagt {taeter}."
+      ],
+      [
+       "klient",
+       "{taeter} musste versprechen wiederzukommen. Das war nicht meine Idee."
+      ]
+     ]
+    },
+    {
+     "text": "{klient} schnitzt noch einen. Für {taeter}.",
+     "folge": [
+      [
+       "",
+       "Er hat zwei verschieden große Ohren. Mit Absicht."
+      ],
+      [
+       "klient",
+       "Man ist nie zu alt für einen Fuchs."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hundekuchen",
+   "titel": "Barons Gewicht",
+   "klient": [
+    "wieland",
+    "aylin"
+   ],
+   "ort": [
+    39.6,
+    25.6
+   ],
+   "ortsname": "Neben Barons Lieblingsbaum",
+   "was": "kruemel",
+   "grund": "gras",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Baron nimmt zu. Zwei Pfund in einem Monat. Ich gebe ihm nichts extra, das schwöre ich."
+    ],
+    [
+     "klient",
+     "Aber {zeit} lag unter seinem Lieblingsbaum wieder ein Hundekuchen. Selbst gebacken. In Knochenform!"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Er schaut einen so an! Als hätte er seit dem Krieg nichts bekommen!"
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich hatte früher einen Hund, der sah genauso an mir vorbei. Ich backe die Kuchen immer noch. Und irgendwo müssen sie ja hin."
+     ]
+    ]
+   ],
+   "frage": "Was verordnest du?",
+   "wahl": [
+    {
+     "text": "Eine Runde mehr am Tag, mit {taeter_n} an der Leine.",
+     "folge": [
+      [
+       "",
+       "Wer wen führt, ist nicht ganz klar. Baron wirkt zufrieden."
+      ],
+      [
+       "klient",
+       "Er hat ein Pfund verloren. {taeter} auch."
+      ]
+     ]
+    },
+    {
+     "text": "Kuchen aus Möhren.",
+     "folge": [
+      [
+       "",
+       "Baron riecht daran. Er sieht in die Ferne. Er frisst sie aus Höflichkeit."
+      ],
+      [
+       "klient",
+       "Er hat mir einen in den Schuh gelegt. Ich nehme es als Kompliment."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spaetes_buch",
+   "titel": "Dreißig Jahre zu spät",
+   "klient": [
+    "henk",
+    "ida"
+   ],
+   "ort": "tuer_nord_3",
+   "ortsname": "Vor der Buchbinderei",
+   "was": "buch",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Vor der Tür lag ein Buch, {zeit}. Leihfrist: vor dreißig Jahren abgelaufen. Dazu ein Glas Marmelade."
+    ],
+    [
+     "klient",
+     "Die Bücherei gibt es nicht mehr. Die Marmelade ist von diesem Jahr. Wer war das?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Es war das erste Buch, das mir jemand anvertraut hat. Ich konnte es nicht hergeben. Und dann konnte ich es nicht mehr zurückbringen."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Es lag beim Umzug hinter dem Schrank. Ich habe die Gebühr ausgerechnet. Es sind vierundzwanzig Gläser. Eines habe ich schon gebracht."
+     ]
+    ]
+   ],
+   "frage": "Was geschieht mit dem Buch?",
+   "wahl": [
+    {
+     "text": "Es wird neu gebunden und kommt zurück zu {taeter_n}.",
+     "folge": [
+      [
+       "",
+       "Vorn klebt noch immer der alte Leihzettel. Darauf steht jetzt: „Verlängert“."
+      ],
+      [
+       "klient",
+       "Dreißig Jahre gelesen, und kein Eselsohr. Das verdient einen Lederrücken."
+      ]
+     ]
+    },
+    {
+     "text": "Es kommt in ein Regal auf der Straße, für alle.",
+     "folge": [
+      [
+       "",
+       "Das Regal hat ein Dach und eine kleine Glocke. Am Sonntag stehen schon vierzehn Bücher darin."
+      ],
+      [
+       "klient",
+       "Ohne Leihfrist. Man lernt dazu."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kissen",
+   "titel": "Das Kissen an der Haltestelle",
+   "klient": [
+    "anton",
+    "nora"
+   ],
+   "ort": "halt",
+   "ortsname": "Auf der Bank an der Haltestelle",
+   "was": "kissen",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Auf der Bank an der Haltestelle liegt ein Kissen. Seit {zeit}. Bestickt! „Kommt gleich“, steht darauf."
+    ],
+    [
+     "klient",
+     "Es ist das Freundlichste, was dieser Haltestelle je passiert ist. Ich möchte wissen, von wem."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Da sitzt jeden Tag jemand und wartet, und die Bank ist aus Eisen. Mir tat es beim Hinsehen weh."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich habe dort einmal zwei Stunden gesessen. Es kam keine Bahn, aber lauter nette Leute. Das Kissen ist ein Dankeschön an die Bank."
+     ]
+    ]
+   ],
+   "frage": "Was wünschst du dir für die Bank?",
+   "wahl": [
+    {
+     "text": "Ein zweites Kissen. Man wartet besser zu zweit.",
+     "folge": [
+      [
+       "",
+       "Auf dem zweiten steht: „Oder auch nicht“. Beide sind fast immer besetzt."
+      ],
+      [
+       "klient",
+       "Ich habe die Linie drei gestern absichtlich fahren lassen."
+      ]
+     ]
+    },
+    {
+     "text": "Ein Dach für das Kissen.",
+     "folge": [
+      [
+       "",
+       "Wanda sägt, Albert misst, {taeter} hält fest. Am Ende passt auch ein Mensch darunter."
+      ],
+      [
+       "klient",
+       "Statisch gesehen ist es ein Wunder. Bei Regen ist es ein Zuhause."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uhr",
+   "titel": "Fünf Minuten geschenkt",
+   "klient": [
+    "emil",
+    "nora",
+    "anton"
+   ],
+   "ort": [
+    33.6,
+    20.6
+   ],
+   "ortsname": "Unter der Uhr an der Haltestelle",
+   "was": "zahnrad",
+   "grund": "pflaster",
+   "nicht": [
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Die Uhr an der Haltestelle geht fünf Minuten vor. Seit {zeit}. Das war ein Mensch, keine Feder."
+    ],
+    [
+     "klient",
+     "Alle sind plötzlich pünktlich. Es ist unheimlich."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Jemand, den ich mag, verpasst jeden Tag die Bahn. Immer um drei Minuten. Und steht dann da."
+     ],
+     [
+      "taeter",
+      "Seit gestern nicht mehr."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Ich wollte sehen, ob es jemand merkt. Fünf Minuten! Alle schauen auf die Uhr, und keiner sieht sie an."
+     ]
+    ]
+   ],
+   "frage": "Wie soll die Uhr gehen?",
+   "wahl": [
+    {
+     "text": "Vor. Es weiß ja keiner.",
+     "folge": [
+      [
+       "",
+       "Ein paar wissen es doch. Sie kommen extra früh und reden miteinander."
+      ],
+      [
+       "klient",
+       "Fünf geschenkte Minuten am Tag. Das sind dreißig Stunden im Jahr. Ich habe es nachgerechnet."
+      ]
+     ]
+    },
+    {
+     "text": "Richtig. Aber {taeter} wartet ab jetzt mit.",
+     "folge": [
+      [
+       "",
+       "Zu zweit verpasst man eine Bahn anders. Man merkt es nämlich erst bei der übernächsten."
+      ],
+      [
+       "klient",
+       "Die Uhr geht wieder. Die Leute auch, nur langsamer."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaertchen",
+   "titel": "Vertauschte Kärtchen",
+   "klient": [
+    "pablo",
+    "elli"
+   ],
+   "ort": "markt_ost",
+   "ortsname": "Hinter dem Blumenwagen",
+   "was": "karte",
+   "grund": "pflaster",
+   "nicht": [
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Jemand hat an meinen Sträußen die Kärtchen vertauscht, {zeit}. Alle acht!"
+    ],
+    [
+     "klient",
+     "Der Bürgermeister bekam: „Du fehlst mir.“ Und meine Tante: „Mit vorzüglicher Hochachtung.“"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Mir sind sie heruntergefallen. Alle auf einmal. Ich habe sie wieder angesteckt, so gut ich konnte. Ich hatte die Brille nicht auf."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Auf einem stand etwas Kaltes, und ich wusste, für wen es war. Das konnte ich nicht so lassen. Und dann fehlte ja woanders eins."
+     ]
+    ]
+   ],
+   "frage": "Wie bringst du das in Ordnung?",
+   "wahl": [
+    {
+     "text": "Gar nicht. Erst einmal abwarten.",
+     "folge": [
+      [
+       "",
+       "Der Bürgermeister geht am Abend zu Fuß nach Hause und klingelt bei seiner Schwester."
+      ],
+      [
+       "klient",
+       "Es haben sich sieben bedankt. Und meine Tante grüßt vorzüglich zurück."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} schreibt acht neue.",
+     "folge": [
+      [
+       "",
+       "Auf jedem steht etwas anderes. Auf dem letzten steht nur: „Doch.“"
+      ],
+      [
+       "klient",
+       "Die verkaufen sich besser als die Blumen."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "falltexte": {
+  "zeit": [
+   "gestern Nachmittag",
+   "gestern in der Dämmerung",
+   "gestern Abend"
+  ],
+  "zeit_neulich": [
+   "neulich am Nachmittag",
+   "neulich in der Dämmerung",
+   "neulich Abend"
+  ],
+  "lehre": {
+   "anfang": [
+    "Im Notizbuch stehen die Verdächtigen. Wer zu einer Aussage nicht passt, den streichst du. Am Ende bleibt eine Person übrig.",
+    "Dann geh hin und sag es ihr ins Gesicht. Freundlich. Es sind Nachbarn."
+   ],
+   "spur": [
+    "Und sieh dir die Stelle an, wo es passiert ist. Irgendetwas bleibt immer liegen."
+   ],
+   "schatten": [
+    "Diesmal hat jemand nur einen Schatten gesehen. Achte auf den Umriss."
+   ],
+   "alibi": [
+    "Frag die Verdächtigen auch, wo sie waren. Das brauchst du diesmal."
+   ],
+   "gelogen": [
+    "Und glaub nicht jedem. Eine Person sagt dir nicht die Wahrheit darüber, wo sie war."
+   ],
+   "irrt": [
+    "Jetzt wird es knifflig: Eine Aussage ist falsch. Genau eine. Jemand hat sich verguckt, und keiner weiß, wer. Gesucht ist, zu wem alles andere passt."
+   ]
+  },
+  "wo": {
+   "faerbergasse": "in der Färbergasse",
+   "domgasse": "in der Domgasse",
+   "katzengasse": "in der Katzengasse",
+   "markt": "auf dem Markt",
+   "lindenallee": "in der Lindenallee",
+   "park": "im Stadtpark",
+   "kai": "unten am Kanal",
+   "buchgasse": "im Buchgässchen",
+   "buchladen": "im Buchladen",
+   "cafe": "im Café"
+  },
+  "zug": {
+   "hut": [
+    "Die Person trug einen richtigen Hut. Mit Krempe.",
+    "Einen Hut habe ich gesehen. Der hat sich an der Ecke noch einmal umgedreht."
+   ],
+   "muetze": [
+    "Eine Mütze. Tief im Gesicht, mit Schirm.",
+    "Da ging jemand mit einer Schirmmütze. Ganz sicher."
+   ],
+   "baske": [
+    "Eine Baskenmütze. Schräg aufgesetzt.",
+    "Auf dem Kopf saß so eine flache, runde Baskenmütze."
+   ],
+   "tuch": [
+    "Die Person hatte ein Tuch um den Kopf gebunden.",
+    "Ein Kopftuch habe ich gesehen. Das vergesse ich nicht."
+   ],
+   "barhaupt": [
+    "Nichts auf dem Kopf. Bei dem Wetter!",
+    "Kein Hut, keine Mütze, kein Tuch. Nur Haare."
+   ],
+   "brille": [
+    "Da hat etwas geblitzt. Brillengläser.",
+    "Die Person trug eine Brille und hat sie unterwegs geputzt."
+   ],
+   "bart": [
+    "Ein Bart. Ob groß oder klein, weiß ich nicht mehr. Aber ein Bart.",
+    "Da war ein Bart im Gesicht. Oder ein Schnurrbart. Jedenfalls war da etwas."
+   ],
+   "schal": [
+    "Um den Hals hatte die Person einen Schal gewickelt.",
+    "Ein Schal. Das eine Ende hing nach hinten."
+   ],
+   "gross": [
+    "Groß. Die Person musste sich unter dem Schild bücken.",
+    "Auffallend groß. Einen Kopf größer als die anderen."
+   ],
+   "kind": [
+    "Das war ein Kind. Ich habe es kichern gehört.",
+    "Klein. So klein wie ein Kind. Weil es ein Kind war."
+   ],
+   "haar:hell": [
+    "Helles Haar. Grau oder weiß, im Licht sah man es gut.",
+    "Die Haare waren hell. Dunkel waren sie auf keinen Fall."
+   ],
+   "haar:dunkel": [
+    "Dunkles Haar. Da bin ich mir sicher.",
+    "Die Haare waren dunkel. Kein bisschen grau."
+   ],
+   "farbe:rot": [
+    "Ich habe nur etwas Rotes oder Rosafarbenes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war rot oder rosa."
+   ],
+   "farbe:orange": [
+    "Ich habe nur etwas Orangefarbenes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war orange."
+   ],
+   "farbe:gelb": [
+    "Ich habe nur etwas Gelbes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war gelb."
+   ],
+   "farbe:gruen": [
+    "Ich habe nur etwas Grünes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war grün."
+   ],
+   "farbe:blau": [
+    "Ich habe nur etwas Blaues vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war blau."
+   ],
+   "farbe:braun": [
+    "Ich habe nur etwas Braunes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war braun."
+   ],
+   "farbe:schwarz": [
+    "Ich habe nur etwas Schwarzes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war schwarz."
+   ],
+   "farbe:grau": [
+    "Ich habe nur etwas Graues vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war grau."
+   ],
+   "farbe:hell": [
+    "Ich habe nur etwas ganz Helles vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war ganz helles Leinen."
+   ],
+   "farbe:lila": [
+    "Ich habe nur etwas Lilafarbenes vorbeihuschen sehen. Das war die Kleidung.",
+    "Das Kleid oder die Jacke, das war lila."
+   ]
+  },
+  "kein": {
+   "hut": [
+    "Einen Hut? Nein. Einen Hut hatte die Person nicht."
+   ],
+   "muetze": [
+    "Eine Schirmmütze war es nicht. Das hätte ich gemerkt."
+   ],
+   "brille": [
+    "Keine Brille. Ich habe in die Augen gesehen, einen Moment lang."
+   ],
+   "bart": [
+    "Ganz glatt im Gesicht. Kein Bart, auch kein kleiner."
+   ],
+   "schal": [
+    "Der Hals war frei. Kein Schal. Ich habe noch gedacht: Da holt sich jemand was."
+   ],
+   "kind": [
+    "Ein Kind war es nicht. Das war jemand Erwachsenes."
+   ],
+   "gross": [
+    "Besonders groß war die Person nicht."
+   ]
+  },
+  "ort": [
+   "Ich habe {wo} jemanden gesehen, mit etwas unter dem Arm. Wer {zeit} {wo} war, den würde ich fragen.",
+   "Die Person kam von dort und ging auch wieder hin. Sie muss {zeit} {wo} gewesen sein."
+  ],
+  "entlastet": [
+   "{namen}? Nein. Die waren {zeit} bei mir und haben geredet. Die ganze Zeit.",
+   "{namen} waren es nicht, das weiß ich sicher. Ich hatte beide im Blick."
+  ],
+  "gelogen": [
+   "Ich war {zeit} selbst {wo}. Und jemand, der sagt, er wäre auch dort gewesen, war es nicht. Den Namen sage ich nicht gern.",
+   "Merkwürdig. Jemand behauptet, {zeit} {wo} gewesen zu sein. Ich war dort. Da fehlte jemand."
+  ],
+  "gelogen_ausser": [
+   "Ich war {zeit} selbst {wo}. Dort war auch: {namen}. Aber sonst behauptet noch jemand, dort gewesen zu sein, und das stimmt nicht."
+  ],
+  "schatten": [
+   "Ich habe nur einen Schatten hinter dem Vorhang gesehen. So sah er aus.",
+   "Gegen das Licht sieht man keine Farben. Nur das hier."
+  ],
+  "alibi": [
+   "{zeit} war ich {wo}. Fragen Sie ruhig nach.",
+   "Da muss ich nicht lange nachdenken. {zeit} war ich {wo}.",
+   "{wo} war ich. {zeit}, die ganze Zeit."
+  ],
+  "zuhause": [
+   "{zeit} war ich zu Hause. Allein. Das ist wohl kein gutes Alibi.",
+   "Zu Hause. Mit einer Decke. Die Decke kann es bezeugen."
+  ],
+  "notiz": {
+   "hut": "Trägt einen Hut mit Krempe",
+   "muetze": "Trägt eine Schirmmütze",
+   "baske": "Trägt eine Baskenmütze",
+   "tuch": "Trägt ein Kopftuch",
+   "barhaupt": "Hat nichts auf dem Kopf",
+   "brille": "Trägt eine Brille",
+   "bart": "Hat einen Bart oder Schnurrbart",
+   "schal": "Trägt einen Schal",
+   "gross": "Ist auffallend groß",
+   "kind": "Ist ein Kind",
+   "haar:hell": "Hat helles oder graues Haar",
+   "haar:dunkel": "Hat dunkles Haar",
+   "haar:rot": "Hat rotes Haar",
+   "farbe:rot": "Kleidung: Rot oder Rosa",
+   "farbe:orange": "Kleidung: Orange",
+   "farbe:gelb": "Kleidung: Gelb",
+   "farbe:gruen": "Kleidung: Grün",
+   "farbe:blau": "Kleidung: Blau",
+   "farbe:braun": "Kleidung: Braun",
+   "farbe:schwarz": "Kleidung: Schwarz",
+   "farbe:grau": "Kleidung: Grau",
+   "farbe:hell": "Kleidung: Helles Leinen",
+   "farbe:lila": "Kleidung: Lila",
+   "umgang:blumen": "Hat mit Blumen zu tun",
+   "umgang:papier": "Hat mit Papier und Büchern zu tun",
+   "umgang:gebaeck": "Hat mit Gebäck zu tun",
+   "umgang:tiere": "Hat viel mit Tieren zu tun",
+   "umgang:musik": "Hat mit Musik zu tun",
+   "umgang:holz": "Arbeitet mit Holz",
+   "kein:hut": "Trägt keinen Hut",
+   "kein:muetze": "Trägt keine Schirmmütze",
+   "kein:brille": "Trägt keine Brille",
+   "kein:bart": "Hat keinen Bart",
+   "kein:schal": "Trägt keinen Schal",
+   "kein:kind": "Ist kein Kind",
+   "kein:gross": "Ist nicht besonders groß",
+   "ort": "War {zeit} {wo}",
+   "entlastet": "Waren es nicht: {namen}",
+   "gelogen": "Sagt, {wo} gewesen zu sein, und das stimmt nicht",
+   "gelogen_ausser": "Sagt, {wo} gewesen zu sein, und das stimmt nicht. Wirklich dort: {namen}"
+  },
+  "spur": {
+   "farbe:rot": {
+    "was": "faden",
+    "farbe": "#b8505f",
+    "name": "Ein Wollfaden: Rot oder Rosa",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:orange": {
+    "was": "faden",
+    "farbe": "#c26a34",
+    "name": "Ein Wollfaden: Orange",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:gelb": {
+    "was": "faden",
+    "farbe": "#d9a92c",
+    "name": "Ein Wollfaden: Gelb",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:gruen": {
+    "was": "faden",
+    "farbe": "#4f7a52",
+    "name": "Ein Wollfaden: Grün",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:blau": {
+    "was": "faden",
+    "farbe": "#3f5f92",
+    "name": "Ein Wollfaden: Blau",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:braun": {
+    "was": "faden",
+    "farbe": "#7a5f45",
+    "name": "Ein Wollfaden: Braun",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:schwarz": {
+    "was": "faden",
+    "farbe": "#22262e",
+    "name": "Ein Wollfaden: Schwarz",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:grau": {
+    "was": "faden",
+    "farbe": "#6f7a84",
+    "name": "Ein Wollfaden: Grau",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:hell": {
+    "was": "faden",
+    "farbe": "#d8cfbc",
+    "name": "Ein Wollfaden: Helles Leinen",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "farbe:lila": {
+    "was": "faden",
+    "farbe": "#7b4a6b",
+    "name": "Ein Wollfaden: Lila",
+    "text": "Er hängt an einer rauen Stelle. Jemand ist hier hängen geblieben, mit der Jacke oder dem Kleid."
+   },
+   "haar:hell": {
+    "was": "haar",
+    "farbe": "#d8d2c6",
+    "name": "Ein helles Haar",
+    "text": "Grau, fast weiß. Dunkel ist es an keiner Stelle."
+   },
+   "haar:dunkel": {
+    "was": "haar",
+    "farbe": "#2a1d14",
+    "name": "Ein dunkles Haar",
+    "text": "Dunkel bis zur Spitze. Kein bisschen grau."
+   },
+   "kind": {
+    "was": "schuhabdruck",
+    "gross": 0.75,
+    "name": "Ein sehr kleiner Schuhabdruck",
+    "text": "Er ist kürzer als deine Hand. So kleine Füße hat nur ein Kind."
+   },
+   "umgang:blumen": {
+    "was": "bluete",
+    "name": "Ein Blütenblatt und feuchte Erde",
+    "text": "Frisch geschnitten. Wer mit Blumen arbeitet, trägt so etwas an den Schuhen herum."
+   },
+   "umgang:papier": {
+    "was": "stiftstummel",
+    "name": "Ein Bleistiftstummel",
+    "text": "Kurz gespitzt, mit Leim am Ende. Den trägt hinter dem Ohr, wer den ganzen Tag mit Papier zu tun hat."
+   },
+   "umgang:gebaeck": {
+    "was": "kruemel",
+    "name": "Butterkrümel",
+    "text": "Ganz frisch. Wer bäckt oder Kuchen serviert, hat so etwas immer an der Schürze."
+   },
+   "umgang:tiere": {
+    "was": "haar",
+    "farbe": "#9a6a3a",
+    "name": "Ein kurzes Tierhaar",
+    "text": "Fuchsbraun und borstig, kein Menschenhaar. Es saß wohl an einem Ärmel, der viele Tiere streichelt."
+   },
+   "umgang:musik": {
+    "was": "stimmgabel",
+    "name": "Eine Stimmgabel",
+    "text": "Sie summt noch, wenn man sie antippt. So etwas steckt nur in der Tasche, wer mit Musik lebt."
+   },
+   "umgang:holz": {
+    "was": "splitter",
+    "name": "Ein Hobelspan",
+    "text": "Er riecht nach frischem Holz. Wer schreinert oder schnitzt, verliert so etwas auf Schritt und Tritt."
+   }
+  },
+  "ruf": [
+   [
+    0,
+    "Neu in der Gasse"
+   ],
+   [
+    1,
+    "Hat ein Auge dafür"
+   ],
+   [
+    3,
+    "Fragt die richtigen Leute",
+    "taschen"
+   ],
+   [
+    6,
+    "Kennt jede Haustür"
+   ],
+   [
+    10,
+    "Wird auf der Straße gegrüßt",
+    "melone"
+   ],
+   [
+    15,
+    "Wird gerufen, bevor etwas passiert"
+   ],
+   [
+    22,
+    "Hört das Gras wachsen",
+    "stroh"
+   ],
+   [
+    30,
+    "Liest in Schaufenstern"
+   ],
+   [
+    40,
+    "Das Gedächtnis der Altstadt",
+    "weiss"
+   ],
+   [
+    55,
+    "Legende der Färbergasse"
+   ]
+  ]
+ }
 }

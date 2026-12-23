@@ -8777,4 +8777,178 @@ class LEn extends L {
   @override
   String get handgriff_wenden_tipp =>
       'Cards have two sides. Swipe sideways to turn it over.';
+
+  @override
+  String get altstadt_fall => 'Case';
+
+  @override
+  String get altstadt_fall_annehmen => 'I will look into it.';
+
+  @override
+  String altstadt_fall_fang_an(String namen) {
+    return 'These were nearby: $namen. Start there.';
+  }
+
+  @override
+  String altstadt_fall_gesehen(String zeit) {
+    return 'Did you see anything $zeit?';
+  }
+
+  @override
+  String altstadt_fall_gesehen_du(String zeit) {
+    return 'Did you see anything $zeit?';
+  }
+
+  @override
+  String altstadt_fall_wo(String zeit) {
+    return 'Where were you $zeit?';
+  }
+
+  @override
+  String altstadt_fall_wo_du(String zeit) {
+    return 'Where were you $zeit?';
+  }
+
+  @override
+  String get altstadt_fall_sie => 'I think it was you.';
+
+  @override
+  String get altstadt_fall_sie_du => 'I think it was you.';
+
+  @override
+  String get altstadt_fall_sicher =>
+      'Are you sure? People do not quickly forget being accused for nothing. It costs a star.';
+
+  @override
+  String get altstadt_fall_sicher_offen =>
+      'You do not know all the clues yet. Are you sure anyway? A false accusation costs a star.';
+
+  @override
+  String get altstadt_fall_ja => 'Yes. It was you.';
+
+  @override
+  String get altstadt_fall_ja_du => 'Yes. It was you.';
+
+  @override
+  String get altstadt_fall_nicht => 'Not yet.';
+
+  @override
+  String get altstadt_fall_spur => 'What was left behind here?';
+
+  @override
+  String get altstadt_fall_zuhause => 'at home';
+
+  @override
+  String get altstadt_fall_wartet => 'Someone is waiting for you at the agency';
+
+  @override
+  String get altstadt_und => 'and';
+
+  @override
+  String get altstadt_fall_neu => 'New case';
+
+  @override
+  String get altstadt_fall_geloest => 'Case solved';
+
+  @override
+  String get altstadt_fall_ruf => 'Your reputation in town';
+
+  @override
+  String altstadt_fall_klient(String name) {
+    return '$name is waiting for you.';
+  }
+
+  @override
+  String get altstadt_fall_anhoeren => 'Listen';
+
+  @override
+  String get altstadt_fall_keiner =>
+      'There is no case at the moment. You will hear when someone is waiting at the agency.';
+
+  @override
+  String get altstadt_fall_erst =>
+      'Do a few people a favour first. Then word gets round that you are the one to ask.';
+
+  @override
+  String altstadt_fall_hinweise(int da, int alle) {
+    return 'Clues: $da of $alle';
+  }
+
+  @override
+  String get altstadt_fall_verdaechtige => 'Suspects';
+
+  @override
+  String get altstadt_fall_streichen => 'Tap anyone you can rule out.';
+
+  @override
+  String altstadt_fall_gestrichen(String name) {
+    return '$name, ruled out';
+  }
+
+  @override
+  String altstadt_fall_frag(String name) {
+    return 'Ask $name';
+  }
+
+  @override
+  String altstadt_fall_suche(String ort) {
+    return 'Search the scene: $ort';
+  }
+
+  @override
+  String get altstadt_fall_suchen => 'Look for traces';
+
+  @override
+  String get altstadt_fall_vor_ort => 'Found at the scene';
+
+  @override
+  String altstadt_fall_von(String name) {
+    return 'Says $name';
+  }
+
+  @override
+  String altstadt_fall_schatten(String was) {
+    return 'Silhouette: $was';
+  }
+
+  @override
+  String get altstadt_fall_schatten_kurz => 'A shadow behind the curtain';
+
+  @override
+  String get altstadt_fall_irrt => 'Exactly one statement is wrong.';
+
+  @override
+  String get altstadt_fall_alibi_offen => 'Not asked yet';
+
+  @override
+  String altstadt_fall_alibi(String wo) {
+    return 'Was $wo';
+  }
+
+  @override
+  String get altstadt_fall_hilfe => 'Ask Marlies (costs a star)';
+
+  @override
+  String get altstadt_fall_wer => 'You have all the clues. Who did it?';
+
+  @override
+  String altstadt_fall_stand(int faelle, int sterne) {
+    return '$faelle solved, $sterne stars';
+  }
+
+  @override
+  String altstadt_fall_naechster(int n) {
+    return 'The next step comes after $n solved cases.';
+  }
+
+  @override
+  String get altstadt_fall_akten => 'Solved cases';
+
+  @override
+  String altstadt_fall_sterne(int n) {
+    return '$n of 3 stars';
+  }
+
+  @override
+  String get altstadt_jetzt => 'out and about now';
 }

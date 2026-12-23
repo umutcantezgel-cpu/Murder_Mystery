@@ -33,8 +33,12 @@ class Kalendertag {
 class Tagesplan {
   Tagesplan(Felder j, String id, String name, Map<String, Object?> look)
     : wenn = _worte(j['wenn']),
+      gegend = j['gegend'] as String? ?? '',
       gang = Strassenperson({...j, 'id': id, 'name': name, 'look': look});
   final List<String> wenn;
+
+  /// Wo der Weg beginnt. Dort war die Person, wenn man sie später danach fragt.
+  final String gegend;
   final Strassenperson gang;
 }
 
@@ -294,6 +298,78 @@ class Gefallen {
   final String? merker;
 }
 
+/// Was man an jemandem sieht und was man von ihm weiß. Für die kleinen Fälle.
+class Steckbrief {
+  Steckbrief(Felder j) : zuege = {..._worte(j['zuege'])}, unklar = {..._worte(j['unklar'])}, zeuge = _worte(j['zeuge']), nein = _worte(j['nein']), ja = _worte(j['ja']);
+
+  /// Etwa `hut`, `brille`, `farbe:gruen`, `umgang:blumen`.
+  final Set<String> zuege;
+
+  /// Züge, bei denen man streiten könnte. Danach fragt kein Hinweis.
+  final Set<String> unklar;
+
+  /// Wie die Person einen Hinweis einleitet, einen Verdacht abweist, gesteht.
+  final List<String> zeuge, nein, ja;
+}
+
+/// Was in einem kleinen Fall geschehen sein kann.
+class Vorfall {
+  Vorfall(Felder j)
+    : id = j['id'] as String,
+      titel = j['titel'] as String,
+      klient = _worte(j['klient']),
+      ort = j['ort'],
+      ortsname = j['ortsname'] as String,
+      nicht = {..._worte(j['nicht'])},
+      was = j['was'] as String,
+      farbe = j['farbe'] as String?,
+      grund = j['grund'] as String,
+      anfang = _gespraech(j['anfang']),
+      gruende = [for (final g in j['gruende'] as List) _gespraech(g)],
+      frage = j['frage'] as String,
+      wahl = _liste(j['wahl'], (w) => (text: w['text'] as String, folge: _gespraech(w['folge'])));
+  final String id, titel, ortsname, was, grund, frage;
+  final String? farbe;
+
+  /// Wer damit in die Detektei kommt; eine Person wird ausgelost.
+  final List<String> klient;
+
+  /// Wo es geschah: Ort oder `[x, y]`.
+  final Object? ort;
+
+  /// Zu wem die Geschichte nicht passt.
+  final Set<String> nicht;
+  final List<Zeile> anfang;
+
+  /// Warum es jemand getan hat; eine Fassung wird ausgelost.
+  final List<List<Zeile>> gruende;
+  final List<({String text, List<Zeile> folge})> wahl;
+}
+
+/// Die Bausteine, aus denen Aussagen, Spuren und Notizen entstehen.
+class Falltexte {
+  Falltexte(this._j);
+  final Felder _j;
+
+  /// Fassungen zu [art], etwa `alibi`, oder zu einem Zug, etwa `zug` und `hut`.
+  List<String> fassungen(String art, [String? wert]) => _worte(wert == null ? _j[art] : (_j[art] as Map)[wert]);
+  String notiz(String was) => (_j['notiz'] as Map)[was] as String;
+  String wo(String gegend) => (_j['wo'] as Map)[gegend] as String;
+  bool hatSpur(String zug) => (_j['spur'] as Map).containsKey(zug);
+  Felder spur(String zug) => ((_j['spur'] as Map)[zug] as Map).cast();
+
+  /// Kleider, die es nur für gelöste Fälle gibt.
+  Set<String> get kleider => {for (final r in (_j['ruf'] as List).cast<List>()) if (r.length > 2) r[2] as String};
+
+  /// Wie der Ruf heißt, den man nach [geloest] Fällen hat, ab wann der nächste kommt
+  /// und welches Kleid es zu diesem Ruf gibt.
+  ({String name, int? naechster, String? kleid}) ruf(int geloest) {
+    final alle = (_j['ruf'] as List).cast<List>();
+    final i = alle.lastIndexWhere((r) => (r[0] as int) <= geloest);
+    return (name: alle[i][1] as String, naechster: i + 1 < alle.length ? alle[i + 1][0] as int : null, kleid: alle[i].elementAtOrNull(2) as String?);
+  }
+}
+
 /// Alles, was in der freien Altstadt geschieht, in der Sprache der App.
 class Stadt {
   Stadt(Felder j)
@@ -308,7 +384,10 @@ class Stadt {
       fundsachen = {for (final f in _liste(j['fundsachen'], Fundsache.new)) f.id: f},
       sachen = ((j['sachen'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (name: (v as Map)['name'] as String, was: v['was'] as String, farbe: v['farbe'] as String?))),
       kleider = {for (final k in _liste(j['kleider'], Kleid.new)) k.id: k},
-      gefallen = _liste(j['gefallen'], Gefallen.new);
+      gefallen = _liste(j['gefallen'], Gefallen.new),
+      steckbriefe = {for (final MapEntry(:key, :value) in (j['steckbriefe'] as Map).entries) key as String: Steckbrief((value as Map).cast())},
+      vorfaelle = {for (final v in _liste(j['vorfaelle'], Vorfall.new)) v.id: v},
+      falltexte = Falltexte((j['falltexte'] as Map).cast());
 
   final Map<String, String> gegenden;
   final List<Kalendertag> kalender;
@@ -328,6 +407,11 @@ class Stadt {
   final Map<String, ({String name, String was, String? farbe})> sachen;
   final Map<String, Kleid> kleider;
   final List<Gefallen> gefallen;
+
+  /// Woraus die kleinen Fälle gebaut werden (`faelle.dart`).
+  final Map<String, Steckbrief> steckbriefe;
+  final Map<String, Vorfall> vorfaelle;
+  final Falltexte falltexte;
 
   static final Map<String, Future<Stadt>> _geladen = {};
 

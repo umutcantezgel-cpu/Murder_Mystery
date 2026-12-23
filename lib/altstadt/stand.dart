@@ -1,3 +1,5 @@
+import 'faelle.dart';
+
 /// Was in der Altstadt schon geschehen ist: der Tag, wen man kennt, welche
 /// Gefallen offen sind, was in der Tasche steckt und welche Bilder es gibt.
 class Stadtstand {
@@ -34,6 +36,13 @@ class Stadtstand {
   /// Beim Suchen schon nachgesehen: `<gefallen>:<schritt>:<ort>`.
   final Set<String> nachgesehen = {};
 
+  /// Der kleine Fall, der gerade auf dem Tisch liegt, und alle gelösten, die ältesten zuerst.
+  KleinerFall? fall;
+  final List<GeloesterFall> geloest = [];
+
+  /// Tag mal drei plus Zeit, zu der zuletzt ein Fall zu Ende ging; bis dahin gemeldete Fälle.
+  int fallZeit = -1, fallGemeldet = -1;
+
   factory Stadtstand.ausJson(Map<String, Object?> j) {
     final s = Stadtstand()
       ..tag = j['tag'] as int? ?? 0
@@ -41,7 +50,10 @@ class Stadtstand {
       ..kleid = j['kleid'] as String?
       ..verfolgt = j['verfolgt'] as String?
       ..bittenTag = j['bittenTag'] as int? ?? -1
-      ..bitten = j['bitten'] as int? ?? 0;
+      ..bitten = j['bitten'] as int? ?? 0
+      ..fallZeit = j['fallZeit'] as int? ?? -1
+      ..fallGemeldet = j['fallGemeldet'] as int? ?? -1
+      ..fall = switch (j['fall']) { final Map f => KleinerFall.ausJson(f.cast()), _ => null };
     void lies(String feld, dynamic ziel) => ziel.addAll([for (final x in j[feld] as List? ?? const []) x as String]);
     lies('merker', s.merker);
     lies('gehoert', s.gehoert);
@@ -52,6 +64,9 @@ class Stadtstand {
     lies('kleider', s.kleider);
     lies('nachgesehen', s.nachgesehen);
     s.offen.addAll(((j['offen'] as Map?) ?? const {}).cast<String, int>());
+    for (final g in (j['geloest'] as List? ?? const []).cast<List>()) {
+      s.geloest.add((vorfall: g[0] as String, taeter: g[1] as String, sterne: g[2] as int));
+    }
     s.erzaehlt.addAll(((j['erzaehlt'] as Map?) ?? const {}).cast<String, int>());
     return s;
   }
@@ -73,5 +88,9 @@ class Stadtstand {
     'nachgesehen': [...nachgesehen],
     'kleid': ?kleid,
     'verfolgt': ?verfolgt,
+    'fall': ?fall?.toJson(),
+    'fallZeit': fallZeit,
+    'fallGemeldet': fallGemeldet,
+    'geloest': [for (final g in geloest) [g.vorfall, g.taeter, g.sterne]],
   };
 }
