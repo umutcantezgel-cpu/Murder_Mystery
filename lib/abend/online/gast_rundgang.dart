@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show RundgangTeil, RundgangText;
+import 'package:mordakte_core/mordakte_core.dart' show RundgangTeil;
 
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
-import '../../party/bildschirme/rundgang.dart' show RundgangKarteBlatt;
+import '../../party/bildschirme/rundgang.dart' show RundgangPunkte;
 import '../../stil/stil.dart';
 import 'ansicht.dart';
 import 'gast_ansicht.dart' show GastKontext;
@@ -36,7 +36,6 @@ class GastRundgang extends StatelessWidget {
     final station = jZahl(r['station']);
     final anzahl = jZahl(r['anzahl'], 1);
     final karte = jMap(r['karte']);
-    final text = RundgangText(titel: jText(karte['titel']), punkte: jTexte(karte['punkte']), vorlesen: '');
     final vorlesen = c.privat['rundgangText'];
     return Column(
       key: ValueKey('gast-rundgang-${teil?.name}-$station'),
@@ -50,17 +49,13 @@ class GastRundgang extends StatelessWidget {
             style: c.t.marke,
           ),
         ),
-        RundgangKarteBlatt(text: text, zaehler: l.rundgang_station('${station + 1}', '$anzahl')),
-        const SizedBox(height: MMass.s12),
+        MGanzeWorte(jText(karte['titel']), stil: c.t.titel.copyWith(fontSize: 34, height: 1.06)),
+        Text(l.rundgang_station('${station + 1}', '$anzahl'), style: c.t.leise),
+        const SizedBox(height: MMass.s16),
+        RundgangPunkte(punkte: jTexte(karte['punkte'])),
+        const SizedBox(height: MMass.s16),
         if (vorlesen is String)
-          MBlatt(
-            key: const ValueKey('gast-rundgang-vorlesetext'),
-            klammer: true,
-            neigung: 0.004,
-            samen: vorlesen.length,
-            padding: const EdgeInsets.fromLTRB(22, 30, 22, 20),
-            child: MGanzeWorte(vorlesen, stil: MPapierSchrift.erzaehler, minimum: 14),
-          )
+          MGanzeWorte(vorlesen, key: const ValueKey('gast-rundgang-vorlesetext'), stil: MPapierSchrift.erzaehler, minimum: 14)
         else
           VorleserKarte(name: c.leiterName, texte: 1),
         if (!c.leitet) ...[

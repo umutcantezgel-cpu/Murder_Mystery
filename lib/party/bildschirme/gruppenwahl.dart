@@ -1,10 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
-import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
 import '../ersthinweis.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 import '../tischumschlaege.dart';
@@ -14,10 +12,10 @@ import '../tischumschlaege.dart';
 /// Geburtstagskind wählt nicht mit. Keine Ansicht zeigt eine Stimmenzahl oder
 /// was jemand gewählt hat.
 ///
-/// Neutral liegen ein Umschlag für die Person, die dran ist, und das
-/// Wählerverzeichnis auf dem Tisch. Verdeckt steckt ein Stimmzettel mit zwei
-/// Wahlkreisen im Umschlag. Der Zettel sieht für jede Rolle gleich aus; nur
-/// der Wortlaut der Wahl B ist bei der Täterrolle die Sabotage (E-041).
+/// Offen steht groß da, wer dran ist, darunter die Runde mit einem Haken für
+/// alle, die gewählt haben. Verdeckt stehen die zwei Handlungen nebeneinander.
+/// Sie sehen für jede Rolle gleich aus; nur der Wortlaut der Wahl B ist bei der
+/// Täterrolle die Sabotage (E-041). Am Ende liegen alle Umschläge versiegelt da.
 class GruppenwahlBildschirm extends StatefulWidget {
   const GruppenwahlBildschirm({super.key, required this.sitzung});
 
@@ -28,7 +26,7 @@ class GruppenwahlBildschirm extends StatefulWidget {
 }
 
 class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
-  /// Gewählte Karte der verdeckten Ansicht: `true` ist A (kooperativ), `false` ist B.
+  /// Gewählte Handlung der verdeckten Ansicht: `true` ist A (kooperativ), `false` ist B.
   bool? _kooperativ;
 
   /// Der Bildschirm ist gerade zugedeckt worden; der Hinweis bleibt bis zur nächsten Person.
@@ -36,274 +34,156 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
 
   PartySitzung get s => widget.sitzung;
 
-  /// Kürzel der Akte für Siegel.
-  String get _sigel => AkteStil.fuer(s.daten.fall).sigel;
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: s,
         builder: (context, _) {
           final v = s.verdeckt;
-          return v == null ? _neutral() : _verdeckt(v);
+          if (v != null) return _verdeckt(v);
+          final offen = s.offeneWaehler;
+          return offen.isEmpty ? _alleGewaehlt() : _dran(offen);
         },
       );
 
-  /// Neutrale Ansicht: Erklärung, wer dran ist, wer schon gewählt hat und wer noch fehlt.
-  Widget _neutral() {
-    final offen = s.offeneWaehler;
-    final schon = [
-      for (final r in s.besetzt)
-        if (!offen.contains(r)) r,
-    ];
-    return PartyRahmen(
-      marke: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
+  String get _runde => s.ui('ui.allgemein.runde', {'nr': '${s.runde}'});
+
+  /// Wer ist als Nächstes dran: Gerät weitergeben, dann ansehen.
+  Widget _dran(List<String> offen) {
+    final r = offen.first;
+    final breit = MRahmen.doppelseite(context);
+    return PartySzene(
+      kulisse: 3,
+      offen: 0.8,
+      marke: _runde,
       titel: s.ui('ui.gruppenwahl.titel'),
-      untertitel: s.ui(s.solo ? 'ui.solo.gruppenwahl' : 'ui.gruppenwahl.erklaerung'),
-      aktionen: [
-        if (s.alleGestimmt) PartyKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null),
-      ],
-      child: Column(
+      figuren: Gespraechsbuehne(sprecher: s.figurAussehen(r), farbe: s.figurFarbe(r)),
+      aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.frage', {'name': s.spielerName(r)}), icon: Icons.visibility_rounded, onPressed: () => _aufdecken(r))],
+      text: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          if (_zugedecktEben) ...[
-            Align(
-              alignment: Alignment.centerLeft,
-              child: MBlatt(
-                art: PapierArt.telegramm,
-                neigung: -0.008,
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.visibility_off_outlined, size: 18, color: MRoh.tinteLeise),
-                    const SizedBox(width: 10),
-                    Flexible(child: Text(s.ui('ui.verdeckt.neutral'), style: MPapierSchrift.telegramm)),
-                  ],
-                ),
+          ErstHinweis(Ersthinweis.wahl, solo: s.solo, rand: const EdgeInsets.only(bottom: MMass.s16)),
+          if (_zugedecktEben)
+            Padding(
+              padding: const EdgeInsets.only(bottom: MMass.s8),
+              child: Row(
+                children: [
+                  Icon(Icons.visibility_off_rounded, size: 20, color: context.farben.akzent),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(s.ui('ui.verdeckt.neutral'), style: context.schrift.text.copyWith(color: context.farben.akzentHell))),
+                ],
               ),
             ),
-            const SizedBox(height: 18),
-          ],
-          ErstHinweis(Ersthinweis.wahl, solo: s.solo, rand: const EdgeInsets.only(top: 8, bottom: 20)),
-          offen.isEmpty ? _alleGewaehlt() : _naechste(offen.first),
-          const SizedBox(height: 24),
-          // Am PC liegt für jede Person ein Umschlag auf dem Tisch, am Handy steht das Verzeichnis.
-          if (MRahmen.doppelseite(context)) _umschlaege(offen) else _verzeichnis(schon, offen),
+          MGanzeWorte(s.ui('ui.verdeckt.weitergeben', {'name': s.spielerName(r)}), stil: context.schrift.titel.copyWith(fontSize: breit ? 50 : 30, height: 1.02)),
+          const SizedBox(height: MMass.s8),
+          Text(s.ui(s.solo ? 'ui.solo.gruppenwahl' : 'ui.gruppenwahl.erklaerung'), style: context.schrift.text),
+          const SizedBox(height: MMass.s16),
+          _verzeichnis(offen),
         ],
       ),
     );
   }
 
-  /// Alle haben gewählt: der Umschlag ist zu und versiegelt.
-  Widget _alleGewaehlt() => Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: MUmschlag(
-            offen: false,
-            siegel: _sigel,
-            siegelFarbe: context.farben.gefahr,
-            child: Text(s.ui('ui.gruppenwahl.alle'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20), textAlign: TextAlign.center),
+  /// Alle haben gewählt: Die Umschläge sind zu und versiegelt.
+  Widget _alleGewaehlt() => PartySzene(
+        kulisse: 3,
+        offen: 0.8,
+        marke: _runde,
+        titel: s.ui('ui.gruppenwahl.titel'),
+        figuren: Padding(
+          padding: const EdgeInsets.only(top: MMass.s24, bottom: MFilmszene.ueberlappung - 20),
+          child: LayoutBuilder(
+            builder: (context, box) => Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: box.maxWidth.clamp(0.0, 980.0),
+                  child: Tischumschlaege(
+                    siegel: AkteStil.fuer(s.daten.fall).sigel,
+                    umschlaege: [
+                      for (final r in s.besetzt)
+                        Tischumschlag(rolle: r, name: s.spielerName(r), look: s.figurAussehen(r), farbe: s.figurFarbe(r), zu: true, zustand: s.ui('ui.gruppenwahl.hat_gewaehlt')),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
-      );
-
-  /// Wer ist als Nächstes dran: ein Umschlag mit dem Fotoabzug der Person,
-  /// Gerät weitergeben, dann ansehen.
-  Widget _naechste(String r) => MBlatt(
-        art: PapierArt.telegramm,
-        padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
-        neigung: -0.006,
-        samen: r.codeUnits.fold(3, (a, b) => (a * 31 + b) & 0xffff),
-        child: Column(
+        aktionen: [PartyKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
+        text: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Center(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  MFotoabzug(look: s.figurAussehen(r), groesse: 64, neigung: -0.05, akzent: s.figurFarbe(r)),
-                  const SizedBox(width: 14),
-                  MSiegel(kuerzel: _sigel, farbe: context.farben.gefahr, groesse: 46),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(s.ui('ui.verdeckt.weitergeben', {'name': s.spielerName(r)}), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20), textAlign: TextAlign.center),
-            const SizedBox(height: 18),
-            Center(
-              child: PartyKnopf(
-                text: s.ui('ui.verdeckt.frage', {'name': s.spielerName(r)}),
-                icon: Icons.visibility_outlined,
-                onPressed: () => _aufdecken(r),
-              ),
-            ),
+            MGanzeWorte(s.ui('ui.gruppenwahl.alle'), stil: MRohSchrift.erzaehler.copyWith(fontSize: MRahmen.doppelseite(context) ? 28 : 21)),
+            const SizedBox(height: MMass.s8),
+            Text(s.ui(s.solo ? 'ui.solo.gruppenwahl' : 'ui.gruppenwahl.erklaerung'), style: context.schrift.leise),
           ],
         ),
       );
 
-  /// Die Umschläge der Runde nebeneinander, in der Reihenfolge am Tisch.
-  Widget _umschlaege(List<String> offen) => Tischumschlaege(
-        siegel: _sigel,
-        umschlaege: [
-          for (final r in s.besetzt)
-            Tischumschlag(
-              rolle: r,
-              name: s.spielerName(r),
-              look: s.figurAussehen(r),
-              farbe: s.figurFarbe(r),
-              zu: !offen.contains(r),
-              dran: offen.isNotEmpty && offen.first == r,
-              zustand: s.ui(offen.contains(r) ? 'ui.gruppenwahl.offen' : 'ui.gruppenwahl.hat_gewaehlt'),
-            ),
-        ],
+  /// Die Runde am Tisch: wer schon gewählt hat und wer noch offen ist, nie was.
+  Widget _verzeichnis(List<String> offen) => Wrap(
+        spacing: MMass.s16,
+        runSpacing: MMass.s8,
+        children: [for (final r in s.besetzt) _Waehler(key: ValueKey(r), sitzung: s, rolle: r, gewaehlt: !offen.contains(r), dran: offen.first == r)],
       );
 
-  /// Wählerverzeichnis auf einer Karteikarte: wer schon gewählt hat und wer noch offen ist.
-  Widget _verzeichnis(List<String> schon, List<String> offen) => MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        neigung: 0.004,
-        samen: 29,
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _gruppe(
-              s.ui('ui.gruppenwahl.schon'),
-              [for (final r in schon) _zeile(r, gewaehlt: true)],
-              leer: s.ui('ui.gruppenwahl.niemand'),
-            ),
-            if (offen.isNotEmpty) ...[
-              const SizedBox(height: 18),
-              _gruppe(s.ui('ui.gruppenwahl.offen'), [for (final r in offen) _zeile(r, gewaehlt: false)]),
-            ],
-          ],
-        ),
-      );
-
-  /// Formularkopf und Namen einer Gruppe; ohne Namen steht [leer] darunter.
-  Widget _gruppe(String ueberschrift, List<Widget> zeilen, {String? leer}) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(ueberschrift.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, letterSpacing: 1.1)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: 10),
-          if (zeilen.isEmpty && leer != null) Text(leer, style: MPapierSchrift.leise),
-          Wrap(spacing: 18, runSpacing: 12, children: zeilen),
-        ],
-      );
-
-  /// Ein Name am Tisch. Der Schlüssel ist die Rolle.
-  Widget _zeile(String r, {required bool gewaehlt}) => _NamenZeile(
-        key: ValueKey(r),
-        sitzung: s,
-        rolle: r,
-        gewaehlt: gewaehlt,
-        hinweis: gewaehlt ? s.ui('ui.gruppenwahl.hat_gewaehlt') : null,
-      );
-
-  /// Verdeckte Ansicht der Person [v]: der Stimmzettel im Umschlag, A oben.
+  /// Verdeckte Ansicht der Person [v]: zwei Handlungen, A zuerst.
   Widget _verdeckt(String v) {
     final w = s.wahl(v);
-    return PartyRahmen(
+    final felder = [
+      (marke: s.ui('ui.rollen.wahl_a'), text: w.a, wert: true),
+      (marke: s.ui('ui.rollen.wahl_b'), text: w.b, wert: false),
+    ];
+    return PartySzene(
+      kulisse: 3,
+      offen: 0.6,
       marke: s.rundenName,
       titel: s.spielerName(v),
-      untertitel: s.ui('ui.gruppenwahl.frage'),
+      textBreite: 1080,
+      figuren: Gespraechsbuehne(sprecher: s.figurAussehen(v), farbe: s.figurFarbe(v)),
       aktionen: [
         PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), haupt: false, onPressed: _schliessen),
         PartyKnopf(text: s.ui('ui.gruppenwahl.bestaetigen'), onPressed: _kooperativ == null ? null : () => _bestaetigen(v)),
       ],
-      child: Column(
+      text: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: LayoutBuilder(
-                // Schmal (oder mit großer Schrift) rückt der Umschlag enger an das Blatt.
-                builder: (context, box) {
-                  final schmal = box.maxWidth < 360;
-                  final titel = s.ui('ui.gruppenwahl.titel');
-                  final titelStil = MPapierSchrift.ueberschrift.copyWith(fontSize: 20);
-                  return MUmschlag(
-                    einstecken: 34,
-                    rand: schmal ? 7 : 14,
-                    child: MBlatt(
-                      samen: 31,
-                      neigung: -0.004,
-                      padding: EdgeInsets.fromLTRB(schmal ? 12 : 18, 18, schmal ? 12 : 18, 48),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          LayoutBuilder(
-                            builder: (context, innen) => Text(
-                              titel,
-                              style: titelStil.copyWith(fontSize: ganzeWorteGroesse(context, titel, titelStil, innen.maxWidth)),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          const _Doppellinie(),
-                          LayoutBuilder(
-                            // Beide Wahlkreise in derselben Schrift: Reicht die Breite für ein
-                            // langes Wort nicht, werden beide gleich kleiner (gleiche Gestalt, E-041).
-                            builder: (context, innen) {
-                              final feld = innen.maxWidth - _Wahlfeld.rand;
-                              final eng = schmalFuerSchrift(context, feld);
-                              final textBreite = eng ? feld : feld - _Wahlfeld.kreisPlatz;
-                              final groesse = math.min(
-                                ganzeWorteGroesse(context, w.a, MPapierSchrift.text, textBreite),
-                                ganzeWorteGroesse(context, w.b, MPapierSchrift.text, textBreite),
-                              );
-                              final stil = groesse == MPapierSchrift.text.fontSize ? MPapierSchrift.text : MPapierSchrift.text.copyWith(fontSize: groesse);
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _Wahlfeld(
-                                    marke: s.ui('ui.rollen.wahl_a'),
-                                    text: w.a,
-                                    stil: stil,
-                                    eng: eng,
-                                    gewaehlt: _kooperativ == true,
-                                    onTippen: () => setState(() => _kooperativ = true),
-                                  ),
-                                  Container(height: 2, color: MRoh.tinte.withValues(alpha: 0.75)),
-                                  _Wahlfeld(
-                                    marke: s.ui('ui.rollen.wahl_b'),
-                                    text: w.b,
-                                    stil: stil,
-                                    eng: eng,
-                                    gewaehlt: _kooperativ == false,
-                                    onTippen: () => setState(() => _kooperativ = false),
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                          const _Doppellinie(),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
+          MGanzeWorte(s.ui('ui.gruppenwahl.frage'), stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 44 : 28, height: 1.02)),
+          const SizedBox(height: 4),
           Text(s.ui('ui.gruppenwahl.tippen'), style: context.schrift.leise),
+          const SizedBox(height: MMass.s12),
+          LayoutBuilder(
+            builder: (context, box) {
+              final nebeneinander = box.maxWidth >= 640 && MediaQuery.textScalerOf(context).scale(1) < 1.5;
+              final breite = nebeneinander ? (box.maxWidth - MMass.s16) / 2 : box.maxWidth;
+              // Beide Handlungen in derselben Schrift: Reicht die Breite für ein langes Wort nicht,
+              // werden beide gleich kleiner (gleiche Gestalt, E-041).
+              final stil = MRohSchrift.erzaehler.copyWith(fontSize: nebeneinander ? 21 : 18, height: 1.3);
+              final groesse = [for (final f in felder) ganzeWorteGroesse(context, f.text, stil, breite - _Handlung.rand)].reduce((a, b) => a < b ? a : b);
+              final karten = [
+                for (final f in felder)
+                  _Handlung(
+                    marke: f.marke,
+                    text: f.text,
+                    stil: stil.copyWith(fontSize: groesse),
+                    gewaehlt: _kooperativ == f.wert,
+                    onTippen: () => setState(() => _kooperativ = f.wert),
+                  ),
+              ];
+              return nebeneinander
+                  ? IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: karten[0]), const SizedBox(width: MMass.s16), Expanded(child: karten[1])]))
+                  : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [karten[0], const SizedBox(height: MMass.s12), karten[1]]);
+            },
+          ),
         ],
       ),
     );
   }
 
-  /// Der gewählte Wahlkreis geht als Stimme ein; danach ist der Bildschirm zugedeckt.
+  /// Die gewählte Handlung geht als Stimme ein; danach ist der Bildschirm zugedeckt.
   void _bestaetigen(String v) {
     final k = _kooperativ;
     if (k == null) return;
@@ -333,94 +213,73 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
   }
 }
 
-/// Zwei feine Tintenlinien, wie oben und unten auf einem amtlichen Zettel.
-class _Doppellinie extends StatelessWidget {
-  const _Doppellinie();
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(height: 1.4, color: MRoh.tinte.withValues(alpha: 0.7)),
-          const SizedBox(height: 2),
-          Container(height: 0.8, color: MRoh.tinte.withValues(alpha: 0.5)),
-        ],
-      );
-}
-
-/// Ein Feld des Stimmzettels: Kennung (Option A/B), der Wortlaut und rechts
-/// der Wahlkreis. Gewählt trägt der Kreis ein Kreuz in Füllertinte.
+/// Eine der zwei Handlungen: Kennung, Wortlaut, bei der Wahl im vollen Signal der Seite.
 ///
-/// Für den Bildschirmleser ist das Feld ein Knopf mit dem Wortlaut als Namen
-/// und dem Zustand „angekreuzt“; die Kennung ist nur gedruckt.
-class _Wahlfeld extends StatelessWidget {
-  const _Wahlfeld({
-    required this.marke,
-    required this.text,
-    required this.stil,
-    required this.eng,
-    required this.gewaehlt,
-    required this.onTippen,
-  });
+/// Für den Bildschirmleser ist sie ein Knopf mit dem Wortlaut als Namen und dem
+/// Zustand „angekreuzt“; die Kennung ist nur gezeichnet.
+class _Handlung extends StatefulWidget {
+  const _Handlung({required this.marke, required this.text, required this.stil, required this.gewaehlt, required this.onTippen});
 
   /// Innenabstand links und rechts zusammen.
-  static const rand = 6.0;
-
-  /// Platz des Wahlkreises neben dem Wortlaut (Abstand und Kreis).
-  static const kreisPlatz = 54.0;
+  static const rand = 60.0;
 
   final String marke;
   final String text;
 
-  /// Schrift des Wortlauts (für beide Felder eines Zettels gleich).
+  /// Schrift des Wortlauts (für beide Handlungen gleich).
   final TextStyle stil;
-
-  /// Schmal (gemessen an der Schriftgröße): der Wahlkreis steht neben der
-  /// Kennung, der Wortlaut darunter in voller Breite.
-  final bool eng;
   final bool gewaehlt;
   final VoidCallback onTippen;
 
   @override
+  State<_Handlung> createState() => _HandlungState();
+}
+
+class _HandlungState extends State<_Handlung> {
+  bool _nah = false;
+
+  @override
   Widget build(BuildContext context) {
-    final kennung = ExcludeSemantics(child: Text(marke, style: MPapierSchrift.zwischentitel.copyWith(fontSize: 13, letterSpacing: 1.1)));
-    final wortlaut = Text(text, style: stil);
+    final f = context.farben, an = widget.gewaehlt;
     return MergeSemantics(
       child: Semantics(
         button: true,
-        checked: gewaehlt,
+        checked: an,
         inMutuallyExclusiveGroup: true,
-        child: InkWell(
-          onTap: onTippen,
-          splashFactory: NoSplash.splashFactory,
-          highlightColor: MRoh.tinteBlau.withValues(alpha: 0.06),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(4, 14, 2, 14),
-              child: eng
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisSize: MainAxisSize.min,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: widget.onTippen,
+            onHover: (n) => setState(() => _nah = n),
+            onFocusChange: (n) => setState(() => _nah = n),
+            splashFactory: NoSplash.splashFactory,
+            hoverColor: Colors.transparent,
+            focusColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            child: AnimatedContainer(
+              duration: MBewegung.schnell(context),
+              constraints: const BoxConstraints(minHeight: 84),
+              decoration: ShapeDecoration(
+                color: an ? f.signal : f.flaeche.withValues(alpha: 0.94),
+                shape: MSchraege(schraege: 18, side: BorderSide(color: an ? f.signal : (_nah ? f.papier : Colors.white.withValues(alpha: 0.3)), width: 2)),
+              ),
+              padding: const EdgeInsets.fromLTRB(20, 12, _Handlung.rand - 20, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: Row(
                       children: [
-                        Row(children: [Expanded(child: kennung), const SizedBox(width: 10), _Wahlkreis(gewaehlt: gewaehlt)]),
-                        const SizedBox(height: 6),
-                        wortlaut,
-                      ],
-                    )
-                  : Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [kennung, const SizedBox(height: 4), wortlaut],
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        _Wahlkreis(gewaehlt: gewaehlt),
+                        Expanded(child: Text(widget.marke, style: MRohSchrift.knopf.copyWith(fontSize: 17, color: an ? f.signalAuf : f.akzent))),
+                        Icon(an ? Icons.check_circle_rounded : Icons.circle_outlined, size: 24, color: an ? f.signalAuf : f.papierLeise),
                       ],
                     ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(widget.text, style: widget.stil.copyWith(color: an ? f.signalAuf : f.papier)),
+                ],
+              ),
             ),
           ),
         ),
@@ -429,89 +288,33 @@ class _Wahlfeld extends StatelessWidget {
   }
 }
 
-/// Kreis zum Ankreuzen; das Kreuz wird mit dem Füller gezogen (ruhig: sofort da).
-class _Wahlkreis extends StatelessWidget {
-  const _Wahlkreis({required this.gewaehlt});
-
-  final bool gewaehlt;
-
-  @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(end: gewaehlt ? 1 : 0),
-        duration: MBewegung.normal(context),
-        curve: Curves.easeOut,
-        builder: (context, t, _) => SizedBox.square(dimension: 40, child: CustomPaint(painter: _KreuzMaler(t))),
-      );
-}
-
-class _KreuzMaler extends CustomPainter {
-  _KreuzMaler(this.t);
-
-  /// Fortschritt des Kreuzes (0 leer, 1 ganz gezogen).
-  final double t;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final m = size.center(Offset.zero);
-    final r = size.shortestSide * 0.42;
-    canvas.drawCircle(
-      m,
-      r,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.8
-        ..color = MRoh.tinte.withValues(alpha: 0.85),
-    );
-    if (t <= 0) return;
-    final stift = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.2
-      ..strokeCap = StrokeCap.round
-      ..color = MRoh.tinteBlau;
-    // Erster Strich von links oben nach rechts unten, dann der zweite.
-    final a1 = m + Offset(-r * 0.95, -r * 0.8);
-    final a2 = m + Offset(r * 0.9, r * 0.95);
-    final b1 = m + Offset(r * 0.85, -r * 0.9);
-    final b2 = m + Offset(-r * 0.8, r * 0.85);
-    final t1 = (t * 2).clamp(0.0, 1.0);
-    final t2 = (t * 2 - 1).clamp(0.0, 1.0);
-    canvas.drawLine(a1, Offset.lerp(a1, a2, t1)!, stift);
-    if (t2 > 0) canvas.drawLine(b1, Offset.lerp(b1, b2, t2)!, stift);
-  }
-
-  @override
-  bool shouldRepaint(covariant _KreuzMaler alt) => alt.t != t;
-}
-
-/// Ein Name am Tisch im Wählerverzeichnis: kleiner Fotoabzug, Name und ein
-/// Tintenhaken (schon gewählt) oder ein leerer Kreis (noch offen).
-class _NamenZeile extends StatelessWidget {
-  const _NamenZeile({super.key, required this.sitzung, required this.rolle, required this.gewaehlt, this.hinweis});
+/// Ein Name am Tisch: kleine Büste und ein Haken (schon gewählt) oder ein
+/// leerer Kreis (noch offen). Wer dran ist, steht hell da.
+class _Waehler extends StatelessWidget {
+  const _Waehler({super.key, required this.sitzung, required this.rolle, required this.gewaehlt, required this.dran});
 
   final PartySitzung sitzung;
   final String rolle;
   final bool gewaehlt;
-  final String? hinweis;
+  final bool dran;
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) {
+    final f = context.farben;
+    return Semantics(
+      container: true,
+      label: '${sitzung.spielerName(rolle)}, ${sitzung.ui(gewaehlt ? 'ui.gruppenwahl.hat_gewaehlt' : 'ui.gruppenwahl.offen')}',
+      excludeSemantics: true,
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          MFotoabzug(
-            look: sitzung.figurAussehen(rolle),
-            groesse: 36,
-            neigung: rolle.codeUnits.fold(0, (a, b) => a + b).isEven ? -0.05 : 0.05,
-            akzent: sitzung.figurFarbe(rolle),
-          ),
-          const SizedBox(width: 10),
-          Flexible(child: Text(sitzung.spielerName(rolle), style: MPapierSchrift.text.copyWith(fontSize: 17))),
+          MPortrait(look: sitzung.figurAussehen(rolle), groesse: 44, akzent: sitzung.figurFarbe(rolle)),
           const SizedBox(width: 8),
-          Icon(
-            gewaehlt ? Icons.check : Icons.radio_button_unchecked,
-            size: 20,
-            color: gewaehlt ? MRoh.tinteBlau : MRoh.tinteLeise,
-            semanticLabel: hinweis,
-          ),
+          Flexible(child: Text(sitzung.spielerName(rolle), style: context.schrift.text.copyWith(color: dran || gewaehlt ? f.papier : f.papierLeise))),
+          const SizedBox(width: 6),
+          Icon(gewaehlt ? Icons.check_circle_rounded : Icons.circle_outlined, size: 20, color: gewaehlt ? f.akzent : f.papierLeise),
         ],
-      );
+      ),
+    );
+  }
 }

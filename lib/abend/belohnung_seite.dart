@@ -8,29 +8,31 @@ import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../detektei/akten.dart';
+import '../detektei/dienstausweis.dart' show detektivAussehen;
+import '../detektei/schreibtisch.dart' show TintenBalken;
 import '../detektei/urkunde.dart';
 import '../karten/katalog_laden.dart';
 import '../karten/widgets/karten_ansicht.dart';
+import '../karten/widgets/karten_blatt.dart';
+import '../karten/widgets/karten_schau.dart' show kartenFigurName;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart';
-import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
 import '../ui/icons.dart';
 import '../ui/widgets/meters.dart' show RankBadge;
 import 'abend_halter.dart';
 import 'abend_speicher.dart';
 import 'nachspiel_blatt.dart';
+import 'online/nacht_seite.dart';
 
 /// Belohnung nach dem Abend (Route `/abend/belohnung`): bucht den Abend im
 /// [MetaStore] (genau einmal, Schlüssel ist die Abendkennung) und zeigt ihn wie
-/// auf dem Schreibtisch: oben ein Extrablatt mit dem Ende des Abends, darunter
-/// die erhaltenen Karten (verdeckt hereingleitend und schräg hingelegt, Tipp
-/// dreht sie um, „NEU“ für erstmals besessene), nach einer richtigen Anklage das
-/// Nachspiel ([AbendNachspiel]) und ein Telegramm mit der
-/// Erfahrung auf einer Messingskala und, bei einer Beförderung, dem Rangstempel.
-/// Mit „Bewegung reduzieren“ liegen alle Karten offen auf Karteikarten.
+/// das Ende eines Films: die eigene Figur mit zwei anderen vom Tisch groß im Raum, darüber das Ende
+/// des Abends, die Erfahrung und, bei einer Beförderung, der neue Rang. Dann gleiten die Karten
+/// verdeckt herein; ein Tipp dreht eine um, der nächste zeigt sie groß. Nach einer richtigen Anklage
+/// folgt das Nachspiel ([AbendNachspiel]). Mit „Bewegung reduzieren“ liegen alle Karten offen.
 class BelohnungSeite extends StatefulWidget {
   const BelohnungSeite({super.key});
 
@@ -103,29 +105,22 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
       akte: a?.ergebnis.akte ?? '',
       child: Builder(
         builder: (context) {
-          // Auf der Doppelseite liegen Extrablatt und Telegramm links, rechts die Karten.
-          final breit = MRahmen.doppelseite(context);
-          final blatt = _Extrablatt(ende: a?.endeName ?? '');
           final b = _belohnung;
-          return Scaffold(
-            backgroundColor: MFarben.von(context).grund,
-            body: MRahmen(
-              linkeSpalte: breit
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        blatt,
-                        if (b != null && !_fehler) ...[const SizedBox(height: MMass.s24), _Erfahrung(belohnung: b)],
-                      ],
-                    )
-                  : null,
-              aktionen: [MKnopf(text: l.abend_belohnung_detektei, icon: Icons.home_rounded, onPressed: _zurDetektei)],
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (!breit) ...[blatt, const SizedBox(height: MMass.s32)],
-                  _inhalt(context, erfahrung: !breit),
-                ],
+          final ende = a?.endeName ?? '';
+          return MKulisse(
+            bild: 4,
+            offen: 0.6,
+            child: Scaffold(
+              backgroundColor: MFarben.von(context).grund,
+              body: NachtSeite(
+                marke: l.abend_belohnung_marke,
+                titel: l.abend_belohnung_titel,
+                untertitel: ende.isEmpty ? null : ende,
+                figur: _tisch(),
+                hoehe: 0.36,
+                linkeSpalte: b != null && !_fehler ? _Erfahrung(belohnung: b) : null,
+                aktionen: [MKnopf(text: l.abend_belohnung_detektei, icon: Icons.home_rounded, onPressed: _zurDetektei)],
+                child: _inhalt(context),
               ),
             ),
           );
@@ -134,20 +129,26 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
     );
   }
 
-  Widget _inhalt(BuildContext context, {required bool erfahrung}) {
+  /// Vorn die eigene Rolle (oder der eigene Detektiv), dahinter zwei andere vom Tisch.
+  Widget? _tisch() {
+    final e = _abschluss?.ergebnis;
+    if (e == null || _katalog == null) return null;
+    final figuren = _figuren[e.akte] ?? const <String, KartenFigur>{};
+    final ich = figuren[e.rolle]?.look ?? detektivAussehen(_meta);
+    final andere = [for (final id in {...e.tischFiguren, ...figuren.keys}) if (id != e.rolle) ?figuren[id]?.look];
+    return Buesten([ich, ...andere.take(2)], tiefe: true);
+  }
+
+  Widget _inhalt(BuildContext context) {
     final l = L.of(context);
     final t = MSchrift.von(context);
     final b = _belohnung;
     if (_fehler) {
       return MBlatt(
-        art: PapierArt.telegramm,
-        neigung: -0.004,
-        samen: 83,
-        padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.abend_belohnung_fehler, style: MPapierSchrift.telegramm.copyWith(fontSize: 17)),
+            Text(l.abend_belohnung_fehler, style: MPapierSchrift.text),
             const SizedBox(height: MMass.s16),
             Align(
               alignment: Alignment.centerLeft,
@@ -172,8 +173,8 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
           Text(l.abend_belohnung_bereits, style: t.leise),
           const SizedBox(height: MMass.s12),
         ],
-        Text(l.abend_belohnung_karten.toUpperCase(), style: t.marke),
-        const SizedBox(height: MMass.s12),
+        Text(l.abend_belohnung_karten, style: t.ueberschrift),
+        const SizedBox(height: MMass.s4),
         if (defs.isEmpty)
           Text(l.abend_belohnung_keine, style: t.text)
         else if (MBewegung.ruhig(context))
@@ -184,10 +185,11 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
             neu: b.neu.toSet(),
             figuren: _figuren,
             aufgedeckt: _aufgedeckt,
-            onUmgedreht: (i, vorn) {
+            onAufdecken: (i) {
               Klang.instanz.spiele('karte');
-              setState(() => vorn ? _aufgedeckt.add(i) : _aufgedeckt.remove(i));
+              setState(() => _aufgedeckt.add(i));
             },
+            onAnsehen: (i) => _zeigeGross(defs, i),
             onAlle: () {
               for (var i = _aufgedeckt.length; i < defs.length; i++) {
                 Klang.instanz.spiele('karte', laut: 0.8, nach: Duration(milliseconds: 90 * (i - _aufgedeckt.length)));
@@ -197,9 +199,23 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
           ),
         AbendNachspiel(ergebnis: _abschluss!.ergebnis),
         if (b.erfolge.isNotEmpty) ...[const SizedBox(height: MMass.s32), _NeueErfolge(erfolge: b.erfolge)],
-        if (erfahrung) ...[const SizedBox(height: MMass.s32), _Erfahrung(belohnung: b)],
       ],
     );
+  }
+
+  /// Eine aufgedeckte Karte groß; gewischt wird durch alle aufgedeckten.
+  void _zeigeGross(List<KartenDef> defs, int nr) {
+    final l = L.of(context);
+    KartenEintrag eintrag(KartenDef d) {
+      final figur = kartenFigurVon(_figuren, d);
+      return KartenEintrag(def: d, figur: figur, figurName: kartenFigurName(l, d.figur, figur), anzahl: _meta.kartenAnzahl(d.id));
+    }
+
+    final folge = <String, KartenEintrag>{
+      for (var i = 0; i < defs.length; i++)
+        if (_aufgedeckt.contains(i) || i == nr) defs[i].id: eintrag(defs[i]),
+    };
+    zeigeKartenBlatt(context, def: defs[nr], anzahl: 1, folge: [...folge.values]);
   }
 }
 
@@ -213,10 +229,6 @@ class _NeueErfolge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return MBlatt(
-      klebestreifen: true,
-      neigung: 0.003,
-      samen: 97,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
       child: Column(
         key: const ValueKey('belohnung-erfolge'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -232,60 +244,6 @@ class _NeueErfolge extends StatelessWidget {
   }
 }
 
-/// Extrablatt über dem Abend: eine Zeitungsseite mit Kopfzeile, Schlagzeile und
-/// dem Namen des erreichten Endes darunter.
-class _Extrablatt extends StatelessWidget {
-  const _Extrablatt({required this.ende});
-
-  final String ende;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    return MBlatt(
-      klebestreifen: true,
-      neigung: -0.008,
-      samen: 77,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l.abend_belohnung_marke.toUpperCase(),
-            textAlign: TextAlign.center,
-            style: MPapierSchrift.maschine.copyWith(fontSize: 13, letterSpacing: 3, color: MRoh.stempelRot),
-          ),
-          const SizedBox(height: MMass.s8),
-          const _Zeitungslinie(),
-          const SizedBox(height: MMass.s12),
-          Text(l.abend_belohnung_titel, textAlign: TextAlign.center, style: MPapierSchrift.aufmacher.copyWith(fontSize: 30, height: 1.15)),
-          if (ende.isNotEmpty) ...[
-            const SizedBox(height: MMass.s12),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.35)),
-            const SizedBox(height: MMass.s8),
-            Text(ende, textAlign: TextAlign.center, style: MPapierSchrift.kursiv),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Doppellinie unter dem Zeitungskopf: eine kräftige und eine feine Linie.
-class _Zeitungslinie extends StatelessWidget {
-  const _Zeitungslinie();
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(height: 2.4, color: MRoh.tinte.withValues(alpha: 0.85)),
-          const SizedBox(height: 2),
-          Container(height: 0.8, color: MRoh.tinte.withValues(alpha: 0.7)),
-        ],
-      );
-}
-
 /// Karten ohne Bewegung: alle offen, mit Titel, Wirkung und Marke.
 class _KartenListe extends StatelessWidget {
   const _KartenListe({required this.defs, required this.neu, required this.figuren});
@@ -297,6 +255,7 @@ class _KartenListe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
+    final f = MFarben.von(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -304,34 +263,25 @@ class _KartenListe extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: MMass.s16),
             child: MBlatt(
-              art: PapierArt.karteikarte,
-              kopfLinie: 7,
-              linien: false,
-              neigung: i.isEven ? -0.004 : 0.004,
-              samen: 40 + i,
-              padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
+              padding: const EdgeInsets.all(MMass.s12),
               child: LayoutBuilder(
                 builder: (context, box) {
                   final d = defs[i];
-                  // Die Karte liegt leicht schräg auf der Karteikarte.
-                  final karte = Transform.rotate(
-                    angle: i.isEven ? 0.02 : -0.016,
-                    child: KartenKarte(def: d, figur: kartenFigurVon(figuren, d), breite: 96),
-                  );
+                  final karte = KartenKarte(def: d, figur: kartenFigurVon(figuren, d), breite: 96);
                   final text = Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(d.titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17, height: 1.3)),
+                      Text(d.titel, style: MPapierSchrift.ueberschrift),
                       const SizedBox(height: MMass.s4),
-                      Text(d.text, style: MPapierSchrift.text.copyWith(fontSize: 15, height: 1.45)),
+                      Text(d.text, style: MPapierSchrift.text),
                       const SizedBox(height: MMass.s8),
                       Wrap(
                         spacing: MMass.s8,
                         runSpacing: MMass.s8,
                         children: [
-                          if (neu.contains(d.id)) const NeuMarke() else MChip(l.abend_belohnung_doppelt, farbe: MRoh.tinteLeise),
-                          MChip(KartenTexte.seltenheit(d.seltenheit), farbe: seltenheitTinte(d.seltenheit)),
+                          if (neu.contains(d.id)) const NeuMarke() else MChip(l.abend_belohnung_doppelt, farbe: f.papierLeise),
+                          MChip(KartenTexte.seltenheit(d.seltenheit), farbe: f.seltenheit(seltenheitStufe(d.seltenheit).index)),
                         ],
                       ),
                     ],
@@ -358,14 +308,15 @@ class _KartenListe extends StatelessWidget {
   }
 }
 
-/// Verdeckte Karten, die nacheinander hereingleiten; ein Tipp dreht sie um.
+/// Verdeckte Karten, die nacheinander hereingleiten; ein Tipp dreht eine um, der nächste zeigt sie groß.
 class _KartenStapel extends StatefulWidget {
   const _KartenStapel({
     required this.defs,
     required this.neu,
     required this.figuren,
     required this.aufgedeckt,
-    required this.onUmgedreht,
+    required this.onAufdecken,
+    required this.onAnsehen,
     required this.onAlle,
   });
 
@@ -373,7 +324,8 @@ class _KartenStapel extends StatefulWidget {
   final Set<String> neu;
   final Map<String, Map<String, KartenFigur>> figuren;
   final Set<int> aufgedeckt;
-  final void Function(int index, bool vorn) onUmgedreht;
+  final ValueChanged<int> onAufdecken;
+  final ValueChanged<int> onAnsehen;
   final VoidCallback onAlle;
 
   @override
@@ -412,10 +364,9 @@ class _KartenStapelState extends State<_KartenStapel> with SingleTickerProviderS
             const abstand = MMass.s12;
             // Auf der Doppelseite ist Platz für große Karten: Der Text darauf wird lesbar.
             final gross = MRahmen.doppelseite(context);
-            final proReihe = math.min(n, !gross && box.maxWidth >= 560 ? 4 : 3);
-            final breite = math.min(gross ? 236.0 : 170.0, (box.maxWidth - abstand * (proReihe - 1)) / proReihe);
+            final proReihe = gross || box.maxWidth < 560 ? 3 : 4;
+            final breite = math.min(gross ? 236.0 : 190.0, (box.maxWidth - abstand * (math.min(n, proReihe) - 1)) / math.min(n, proReihe));
             return Wrap(
-              alignment: WrapAlignment.center,
               spacing: abstand,
               runSpacing: MMass.s16,
               children: [
@@ -428,7 +379,7 @@ class _KartenStapelState extends State<_KartenStapel> with SingleTickerProviderS
         const SizedBox(height: MMass.s12),
         if (widget.aufgedeckt.length < n)
           Align(
-            alignment: Alignment.center,
+            alignment: Alignment.centerLeft,
             child: MKnopf(text: l.abend_belohnung_alle, art: MKnopfArt.leise, icon: Icons.flip_rounded, onPressed: widget.onAlle),
           ),
       ],
@@ -447,17 +398,16 @@ class _KartenStapelState extends State<_KartenStapel> with SingleTickerProviderS
           width: breite,
           child: Column(
             children: [
-              // Wie auf den Schreibtisch geworfen: jede Karte liegt etwas anders schräg.
-              Transform.rotate(
-                angle: const [-0.035, 0.025, -0.015, 0.03, -0.025][i % 5],
+              MTipp(
+                onTap: vorn ? () => widget.onAnsehen(i) : null,
                 child: KartenKarte(
                   key: ValueKey('belohnung-karte-$i'),
                   def: d,
                   figur: kartenFigurVon(widget.figuren, d),
                   breite: breite,
                   aufgedeckt: vorn,
-                  umdrehbar: true,
-                  onUmgedreht: (v) => widget.onUmgedreht(i, v),
+                  umdrehbar: !vorn,
+                  onUmgedreht: (_) => widget.onAufdecken(i),
                   rueckseitenSemantik: l.abend_belohnung_verdeckt(i + 1, widget.defs.length),
                 ),
               ),
@@ -483,10 +433,9 @@ class _KartenStapelState extends State<_KartenStapel> with SingleTickerProviderS
   }
 }
 
-/// Erfahrung als Telegramm: die getippte Zeile mit den Punkten und eine
-/// Messingskala, die sich von der alten zur neuen Erfahrung füllt. Bei einer
-/// Beförderung läuft sie bis zum Rand, springt auf null und füllt sich im neuen
-/// Rang; dazu schlägt der Rangstempel auf. Ohne Bewegung steht sofort der Endstand.
+/// Erfahrung: die Punkte groß und ein Balken, der sich von der alten zur neuen Erfahrung füllt. Bei
+/// einer Beförderung läuft er bis zum Rand, springt auf null und füllt sich im neuen Rang; dazu
+/// schlägt der neue Rang auf. Ohne Bewegung steht sofort der Endstand.
 class _Erfahrung extends StatefulWidget {
   const _Erfahrung({required this.belohnung});
 
@@ -537,65 +486,68 @@ class _ErfahrungState extends State<_Erfahrung> with SingleTickerProviderStateMi
     final next = nextRankXp(b.xpNachher);
     final rang = l.rankName(b.rangNachher);
     final stand = next == null ? l.hub_rank_max : l.hub_rank_progress(b.xpNachher, next);
-    return MBlatt(
-      art: PapierArt.telegramm,
-      knick: true,
-      neigung: 0.004,
-      samen: 91,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l.abend_belohnung_xp_titel.toUpperCase(),
-            style: MPapierSchrift.telegramm.copyWith(fontSize: 13, letterSpacing: 2.4, color: MRoh.stempelRot),
-          ),
-          const SizedBox(height: MMass.s8),
-          // Eine getippte Zeile: bei großer Schrift wird sie kleiner, statt „Erfahrungspunkte“ mitten im Wort zu trennen.
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(l.abend_belohnung_xp(b.xp), maxLines: 1, style: MPapierSchrift.telegramm.copyWith(fontSize: 22, height: 1.3)),
-          ),
-          const SizedBox(height: MMass.s16),
-          Semantics(
-            label: '${l.abend_belohnung_xp(b.xp)}, $stand',
-            excludeSemantics: true,
-            child: AnimatedBuilder(
-              animation: _c,
-              // Die Füllung leuchtet im Akzent der Akte, wie Licht hinter Glas.
-              builder: (context, _) => MMessingSkala(key: const ValueKey('belohnung-xp-leiste'), wert: _stand(_c.value), fuellung: f.akzent),
+    final t = MSchrift.von(context);
+    final punkte = l.abend_belohnung_xp(b.xp);
+    // Die Zahl steht in jeder Sprache vorn und groß; sonst bleibt der Satz, wie er ist.
+    final zahl = '+${b.xp}';
+    final gross = punkte.startsWith(zahl);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Bei großer Schrift wird die Zeile kleiner, statt „Erfahrungspunkte“ mitten im Wort zu trennen.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                if (gross) TextSpan(text: zahl, style: t.titel.copyWith(fontSize: 48, height: 1, color: f.akzentHell)),
+                TextSpan(text: gross ? punkte.substring(zahl.length) : punkte, style: t.ueberschrift),
+              ],
             ),
+            maxLines: 1,
           ),
-          const SizedBox(height: MMass.s8),
-          Text(stand, style: MPapierSchrift.telegramm.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
-          if (b.rangAufstieg) ...[
-            const SizedBox(height: MMass.s20),
-            Center(
-              child: AnimatedBuilder(
-                animation: _c,
-                builder: (context, child) {
-                  // Der Stempel schlägt auf, wenn die Skala voll war.
-                  final v = Curves.easeOutBack.transform(((_c.value - 0.7) / 0.3).clamp(0.0, 1.0));
-                  return Opacity(
-                    opacity: v.clamp(0.0, 1.0),
-                    child: Transform.scale(scale: 1.6 - 0.6 * v, child: child),
-                  );
-                },
-                child: Semantics(
-                  label: l.abend_belohnung_rang_semantik(rang),
-                  excludeSemantics: true,
+        ),
+        const SizedBox(height: MMass.s4),
+        Semantics(
+          label: '$punkte, $stand',
+          excludeSemantics: true,
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) => TintenBalken(key: const ValueKey('belohnung-xp-leiste'), wert: _stand(_c.value), hoehe: 12),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(stand, style: t.leise),
+        if (b.rangAufstieg) ...[
+          const SizedBox(height: MMass.s16),
+          AnimatedBuilder(
+            animation: _c,
+            builder: (context, child) {
+              // Der neue Rang schlägt auf, wenn der Balken voll war.
+              final v = Curves.easeOutBack.transform(((_c.value - 0.7) / 0.3).clamp(0.0, 1.0));
+              return Opacity(
+                opacity: v.clamp(0.0, 1.0),
+                child: Transform.scale(scale: 1.6 - 0.6 * v, alignment: Alignment.centerLeft, child: child),
+              );
+            },
+            child: Semantics(
+              label: l.abend_belohnung_rang_semantik(rang),
+              excludeSemantics: true,
+              child: DecoratedBox(
+                key: const ValueKey('belohnung-rang-stempel'),
+                decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 20)),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 10, 34, 10),
                   child: Row(
-                    key: const ValueKey('belohnung-rang-stempel'),
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      RankBadge(rank: b.rangNachher, size: 40),
+                      RankBadge(rank: b.rangNachher, size: 44),
                       const SizedBox(width: MMass.s12),
-                      // Der Stempel hat eine feste Größe; ist er zu breit, wird er kleiner.
-                      Flexible(
+                      Expanded(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: MStempel(text: l.abend_belohnung_rang_stempel(rang), groesse: 17, winkel: -0.07),
+                          alignment: Alignment.centerLeft,
+                          child: Text(l.abend_belohnung_rang_stempel(rang), style: t.titel.copyWith(fontSize: 32, height: 1.05, color: f.signalAuf)),
                         ),
                       ),
                     ],
@@ -603,23 +555,23 @@ class _ErfahrungState extends State<_Erfahrung> with SingleTickerProviderStateMi
                 ),
               ),
             ),
-            if (b.freigeschaltet.isNotEmpty) ...[
-              const SizedBox(height: MMass.s16),
-              Text(
-                l.abend_belohnung_garderobe([
-                  for (final u in b.freigeschaltet)
-                    switch (u.kind) {
-                      'class' => l.className(u.id),
-                      'hat' => l.hatName(u.id),
-                      _ => l.coat_name((int.tryParse(u.id) ?? 0) + 1),
-                    },
-                ].join(', ')),
-                style: MPapierSchrift.telegramm.copyWith(fontSize: 14, height: 1.4),
-              ),
-            ],
+          ),
+          if (b.freigeschaltet.isNotEmpty) ...[
+            const SizedBox(height: MMass.s12),
+            Text(
+              l.abend_belohnung_garderobe([
+                for (final u in b.freigeschaltet)
+                  switch (u.kind) {
+                    'class' => l.className(u.id),
+                    'hat' => l.hatName(u.id),
+                    _ => l.coat_name((int.tryParse(u.id) ?? 0) + 1),
+                  },
+              ].join(', ')),
+              style: t.text,
+            ),
           ],
         ],
-      ),
+      ],
     );
   }
 }

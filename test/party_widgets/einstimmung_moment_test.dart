@@ -255,6 +255,8 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     expect(find.byType(StreifzugBildschirm), findsOneWidget);
+    // Erst der Erzähler zum Beginn der Runde, dann los.
+    await antippen(t, find.byKey(const ValueKey('streifzug-los')));
     expect(find.byType(MomentListe), findsOneWidget);
     expect(t.takeException(), isNull);
 

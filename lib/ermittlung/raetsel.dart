@@ -176,7 +176,6 @@ class _RaetselFensterState extends State<RaetselFenster> {
 
   /// Hinweise eines Gitterrätsels auf einem Zettel; was man verbraucht hat, streicht man durch.
   Widget _hinweise() => MTafel(
-        papier: true,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final (i, h) in _texte('hinweise').indexed)
             Semantics(
@@ -244,7 +243,7 @@ class _RaetselFensterState extends State<RaetselFenster> {
           for (final c in t.toUpperCase().codeUnits) c >= 65 && c <= 90 ? (c - 65 + um + 26) % 26 + 65 : c,
         ]);
     return [
-      MTafel(papier: true, child: Text(dreh(d['klartext'] as String, weit), style: MPapierSchrift.maschine.copyWith(fontSize: 18, letterSpacing: 1.5))),
+      MTafel(child: Text(dreh(d['klartext'] as String, weit), style: MPapierSchrift.maschine.copyWith(fontSize: 18, letterSpacing: 1.5))),
       const SizedBox(height: MMass.s8),
       Row(children: [
         IconButton(icon: const Icon(Icons.rotate_left_rounded), iconSize: 34, tooltip: l.ermittlung_zurueckdrehen, onPressed: () => _setze(() => _wert = [(_wert.single + 25) % 26])),

@@ -113,7 +113,7 @@ function seite(sprache) {
 <title>${t.titel}</title>
 <!-- Erzeugt von tool/store/webseite.mjs, nicht von Hand ändern. -->
 <meta name="description" content="${t.beschreibung}">
-<meta name="theme-color" content="#0D0C11">
+<meta name="theme-color" content="#140806">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${t.titel}">
 <meta property="og:description" content="${t.beschreibung}">${teilen}

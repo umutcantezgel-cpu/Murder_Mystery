@@ -35,15 +35,17 @@ void main() {
       expect(funde, isNotEmpty);
       for (final schrift in [1.0, 1.6]) {
         await zeige(seite, const Size(1280, 800), schrift: schrift);
+        if (phase == PartyPhase.anklage) await zurAnklage(t);
+        await antippen(t, find.byKey(const ValueKey('zur-fallwand')));
+        await t.pump(const Duration(seconds: 1));
+        expect(t.takeException(), isNull);
         final wand = find.byType(Pinnwand);
         for (final f in funde) {
           expect(find.descendant(of: wand, matching: find.text(f.value.first.text)), findsOneWidget, reason: '$phase ${f.key}');
         }
-        expect(find.text(s.ui('ui.pinnwand.hinweis')), findsOneWidget);
       }
       await zeige(seite, const Size(390, 844));
-      expect(find.text(s.ui('ui.pinnwand.hinweis')), findsNothing);
-      expect(find.text(funde.first.value.first.text), findsNothing);
+      expect(find.byType(Pinnwand), findsNothing, reason: 'Die Fallwand ist eine eigene Seite');
     }
   });
 }

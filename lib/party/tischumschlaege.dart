@@ -129,8 +129,6 @@ class _Umschlag extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: MUmschlag(
-              einstecken: 22,
-              farbe: u.dran ? const Color(0xFFE2C48C) : const Color(0xFFCDB284),
               child: Center(child: MFotoabzug(look: u.look, groesse: 96, neigung: nr.isEven ? -0.05 : 0.04, akzent: u.farbe)),
             ),
           ),

@@ -40,11 +40,11 @@ class GastBefragung extends StatelessWidget {
           const SizedBox(height: MMass.s8),
           OnlineRegisterKopf(l.party_befragung_tisch_eigen.toUpperCase()),
           for (var i = 0; i < eigene.length; i++)
-            Padding(padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16), child: _tischKarte(eigene[i], i)),
+            Padding(padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16), child: _tischKarte(eigene[i])),
           _blatt(l.party_befragung_anspricht, [
             if (angesprochen.isEmpty) Text(l.party_befragung_niemand, style: MPapierSchrift.leise),
             for (final a in angesprochen) _zeile(c.personAmTisch(jText(a['sprecher'])), jText(a['thema'])),
-          ], samen: 81),
+          ]),
           if (befragung != null && !jetzt) _befragung(befragung),
         ],
         if (befragungen.isNotEmpty)
@@ -54,31 +54,25 @@ class GastBefragung extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: _zeile(c.personAmTisch(jText(b['rolle'])), jText(b['thema']))),
-                  if (b['erledigt'] == true) Icon(Icons.check_rounded, color: MRoh.stempelRot, semanticLabel: l.party_befragung_erledigt),
+                  if (b['erledigt'] == true) Icon(Icons.check_rounded, color: MRoh.erfolg, semanticLabel: l.party_befragung_erledigt),
                 ],
               ),
-          ], samen: 83),
+          ]),
         if (tisch.isNotEmpty)
           _blatt(l.party_befragung_tisch_titel, [
             for (final t in tisch)
               _zeile(l.online_bot_spricht(c.personAmTisch(jText(t['rolle'])), c.personAmTisch(jText(t['partner']))), jText(t['thema'])),
-          ], samen: 85),
+          ]),
       ],
     );
   }
 
   /// Das eigene Tischgespräch: mit wem, Thema, Ziel und die Stichpunkte.
-  Widget _tischKarte(Map<String, Object?> g, int nr) {
+  Widget _tischKarte(Map<String, Object?> g) {
     final partner = jText(g['partner']);
     final look = c.aussehen(partner);
     return MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      klammer: true,
       randFarbe: c.figurFarbe(partner),
-      neigung: nr.isEven ? -0.004 : 0.004,
-      samen: 40 + nr,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -87,10 +81,10 @@ class GastBefragung extends StatelessWidget {
           Row(
             children: [
               if (look != null) ...[
-                MFotoabzug(look: look, groesse: 52, neigung: 0.04, akzent: c.figurFarbe(partner)),
+                OnlineKopf(look: look, groesse: 64, farbe: c.figurFarbe(partner)),
                 const SizedBox(width: 14),
               ],
-              Expanded(child: Text(c.l.online_gespraech_mit(c.personAmTisch(partner)), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20))),
+              Expanded(child: Text(c.l.online_gespraech_mit(c.personAmTisch(partner)), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 24))),
             ],
           ),
           const SizedBox(height: MMass.s16),
@@ -122,7 +116,7 @@ class GastBefragung extends StatelessWidget {
         [for (final x in jTexte(k['zeilen'])) k['behaupte'] == true ? l.party_befragung_behaupte(x) : x],
     ];
     return _blatt(l.party_befragung_dich, [
-      Text(stand, style: frage != null ? MPapierSchrift.hand.copyWith(fontSize: 22) : MPapierSchrift.kursiv),
+      Text(stand, style: frage != null ? MPapierSchrift.kursiv.copyWith(fontSize: 21, color: MRoh.akzentHell) : MPapierSchrift.kursiv),
       const SizedBox(height: MMass.s8),
       MFeld(name: l.party_befragung_thema, wert: jText(b['thema'])),
       Text(l.party_befragung_fragen, style: MPapierSchrift.leise),
@@ -133,38 +127,32 @@ class GastBefragung extends StatelessWidget {
       const SizedBox(height: 4),
       if (karten.isEmpty) Text(l.party_befragung_nichts, style: MPapierSchrift.kursiv),
       ...spickKarten(karten),
-    ], samen: 87, stempel: b['erledigt'] == true ? l.party_befragung_erledigt : null);
+    ], stempel: b['erledigt'] == true ? l.party_befragung_erledigt : null);
   }
 
-  /// Eine Zeile: Name oder Paarung, darunter das Thema in Schreibmaschine.
+  /// Eine Zeile: Name oder Paarung, darunter das Thema.
   Widget _zeile(String oben, String thema) => Padding(
         padding: const EdgeInsets.only(bottom: MMass.s8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(oben, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-            if (thema.isNotEmpty) Text(thema, style: MPapierSchrift.maschine.copyWith(fontSize: 14)),
+            if (thema.isNotEmpty) Text(thema, style: MPapierSchrift.leise),
           ],
         ),
       );
 
-  /// Ein Blatt mit Formularkopf.
-  Widget _blatt(String titel, List<Widget> kinder, {required int samen, String? stempel}) => Padding(
+  /// Eine Tafel mit Überschrift.
+  Widget _blatt(String titel, List<Widget> kinder, {String? stempel}) => Padding(
         padding: const EdgeInsets.only(bottom: MMass.s16),
         child: MBlatt(
-          art: PapierArt.notiz,
-          samen: samen,
-          neigung: samen.isEven ? -0.004 : 0.004,
-          stempel: stempel,
           padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(titel.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-              const SizedBox(height: 4),
-              Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-              const SizedBox(height: MMass.s12),
+              OnlineRegisterKopf(titel.toUpperCase()),
+              if (stempel != null) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Align(alignment: Alignment.centerLeft, child: onlineStempel(stempel))),
               ...kinder,
             ],
           ),

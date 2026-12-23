@@ -25,7 +25,7 @@ void main() {
       locale: const Locale('de'),
       localizationsDelegates: L.localizationsDelegates,
       supportedLocales: L.supportedLocales,
-      home: Scaffold(body: SingleChildScrollView(child: OnlineCodeTafel(code: 'ABCDEF', link: link, sigel: 'RM'))),
+      home: Scaffold(body: SingleChildScrollView(child: OnlineCodeTafel(code: 'ABCDEF', link: link))),
     ));
     expect(tester.widget<QrBild>(find.byType(QrBild)).daten, link);
     await tester.tap(find.text('Einladung teilen'));
@@ -33,14 +33,14 @@ void main() {
     expect(geteilt.single.text, allOf(contains(link), contains('ABC-DEF')));
     expect(geteilt.single.sharePositionOrigin, isNotNull);
 
-    // Auf dem Handy steht der Knopf zwischen Raumcode und QR-Code.
+    // Auf dem Handy steht der Knopf neben dem QR-Code, vor den Knöpfen zum Kopieren.
     tester.view.physicalSize = const Size(360, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pump();
     expect(tester.takeException(), isNull);
     final knopf = tester.getRect(find.byType(EinladungKnopf));
-    expect(knopf.top, greaterThan(tester.getRect(find.text('Link kopieren')).bottom));
-    expect(knopf.bottom, lessThan(tester.getRect(find.byType(QrBild)).top));
+    expect(knopf.left, greaterThan(tester.getRect(find.byType(QrBild)).right));
+    expect(knopf.bottom, lessThan(tester.getRect(find.text('Code kopieren')).top));
   });
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,13 +8,12 @@ import 'package:mordakte_core/runden.dart' show Abendfassung, AbstecherOrt, Kart
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
-import '../../detektei/akte_bausteine.dart' show AkteTatortfoto, akteSigel, akteTonText;
+import '../../detektei/filmplakat.dart';
 import '../../detektei/akten.dart';
 import '../../karten/katalog_laden.dart';
 import '../../karten/widgets/deck_zeile.dart';
 import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
-import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/ablage_prefs.dart';
 import '../../party/daten.dart';
@@ -150,23 +150,25 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
     _verwerfeGeladene();
     _ladeId = id;
     _ladeFehler = false;
-    Future.wait<Object>([PartyDaten.laden(rootBundle, fall: id), ladeAbstecher(id)]).then((r) {
-      if (!mounted || _ladeId != id) return;
-      final s = PartySitzung(r[0] as PartyDaten);
-      // Eine Druckfassung gibt es nur für Akten mit Druckmappe.
-      final druckbar = _akten?.where((a) => a.id == id).firstOrNull?.druckbar ?? false;
-      // Die Gästeliste der Akte (Steckbrief-Seite, M5) füllt Personenzahl und Namen vor.
-      final meta = context.read<MetaStore>();
-      final werte = EinrichtungsWerte(s, druckbar: druckbar, gaeste: meta.gaesteliste(id))
-        ..solo = _weise == Spielweise.solo
-        ..zufallscode = () => neuerFallCode(meta.akten[id] ?? const AkteStand(), s.kanon.pfade);
-      // Der Fußbereich hängt vom Fall-Code ab: bei jeder Eingabe neu zeichnen.
-      werte.addListener(_werteGeaendert);
-      setState(() => _geladen = _Geladen(id, s, werte, r[1] as List<AbstecherOrt>));
-    }).catchError((Object e, StackTrace st) {
-      debugPrint('ABEND laden fehler $e\n$st');
-      if (mounted && _ladeId == id) setState(() => _ladeFehler = true);
-    });
+    Future.wait<Object>([PartyDaten.laden(rootBundle, fall: id), ladeAbstecher(id)])
+        .then((r) {
+          if (!mounted || _ladeId != id) return;
+          final s = PartySitzung(r[0] as PartyDaten);
+          // Eine Druckfassung gibt es nur für Akten mit Druckmappe.
+          final druckbar = _akten?.where((a) => a.id == id).firstOrNull?.druckbar ?? false;
+          // Die Gästeliste der Akte (Steckbrief-Seite, M5) füllt Personenzahl und Namen vor.
+          final meta = context.read<MetaStore>();
+          final werte = EinrichtungsWerte(s, druckbar: druckbar, gaeste: meta.gaesteliste(id))
+            ..solo = _weise == Spielweise.solo
+            ..zufallscode = () => neuerFallCode(meta.akten[id] ?? const AkteStand(), s.kanon.pfade);
+          // Der Fußbereich hängt vom Fall-Code ab: bei jeder Eingabe neu zeichnen.
+          werte.addListener(_werteGeaendert);
+          setState(() => _geladen = _Geladen(id, s, werte, r[1] as List<AbstecherOrt>));
+        })
+        .catchError((Object e, StackTrace st) {
+          debugPrint('ABEND laden fehler $e\n$st');
+          if (mounted && _ladeId == id) setState(() => _ladeFehler = true);
+        });
   }
 
   void _werteGeaendert() {
@@ -216,12 +218,12 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   bool get _zurDruckmappe => _weise == Spielweise.reihum && (_geladen?.werte.druck ?? false);
 
   bool get _kannWeiter => switch (_schritt) {
-        _Schritt.akte => _akte != null,
-        _Schritt.spielweise => _weise != null,
-        // Zum Drucken zählt kein Fall-Code: Die Druckmappe kennt keinen.
-        _Schritt.einstellungen => _geladen != null && (_zurDruckmappe || _geladen!.werte.codeOk),
-        _Schritt.start => _geladen != null,
-      };
+    _Schritt.akte => _akte != null,
+    _Schritt.spielweise => _weise != null,
+    // Zum Drucken zählt kein Fall-Code: Die Druckmappe kennt keinen.
+    _Schritt.einstellungen => _geladen != null && (_zurDruckmappe || _geladen!.werte.codeOk),
+    _Schritt.start => _geladen != null,
+  };
 
   void _weiter() {
     if (!_kannWeiter) return;
@@ -267,23 +269,14 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
     if (!mounted || _uebergeben) return;
     if (abgelegt) {
       final l = L.of(context);
-      final ja = await frageKarteikarte(
-        context,
-        titel: l.abend_ersetzen_titel,
-        text: l.abend_ersetzen_text,
-        ja: l.abend_ersetzen_ja,
-        nein: l.abend_ersetzen_nein,
-      );
+      final ja = await frageKarteikarte(context, titel: l.abend_ersetzen_titel, text: l.abend_ersetzen_text, ja: l.abend_ersetzen_ja, nein: l.abend_ersetzen_nein);
       if (!ja || !mounted || _uebergeben) return;
     }
     g.werte.solo = _weise == Spielweise.solo;
     // Das Deck des Geräts ist der Kartenvorrat des Abends (Solo wie reihum);
     // die Erkundungsorte gehören zur Akte. Beides gilt vor der Einrichtung.
     final katalog = _katalog;
-    g.sitzung.kartenAnlegen(
-      vorrat: katalog == null ? null : TischVorrat.aus(context.read<MetaStore>().deck, katalog),
-      abstecher: g.abstecher,
-    );
+    g.sitzung.kartenAnlegen(vorrat: katalog == null ? null : TischVorrat.aus(context.read<MetaStore>().deck, katalog), abstecher: g.abstecher);
     g.werte.starten();
     _uebergeben = true;
     context.read<AbendHalter>().uebernehmen(g.sitzung);
@@ -347,13 +340,13 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
       _Schritt.akte => (l.abend_akte_titel, l.abend_akte_hinweis),
       _Schritt.spielweise => (l.abend_spielweise_titel, l.abend_spielweise_hinweis),
       _Schritt.einstellungen => (
-          l.abend_einstellungen_titel,
-          _weise == Spielweise.eigene
-              ? l.online_einstellungen_hinweis
-              : _zurDruckmappe
-                  ? l.abend_einstellungen_druck_hinweis
-                  : _geladen?.sitzung.ui(_weise == Spielweise.solo ? 'ui.solo.einrichtung' : 'ui.einrichtung.hinweis'),
-        ),
+        l.abend_einstellungen_titel,
+        _weise == Spielweise.eigene
+            ? l.online_einstellungen_hinweis
+            : _zurDruckmappe
+            ? l.abend_einstellungen_druck_hinweis
+            : _geladen?.sitzung.ui(_weise == Spielweise.solo ? 'ui.solo.einrichtung' : 'ui.einrichtung.hinweis'),
+      ),
       _Schritt.start => (l.abend_start_titel, _zurDruckmappe ? l.abend_start_druck_hinweis : l.abend_start_hinweis),
     };
     final letzter = _schritt == _Schritt.start;
@@ -361,10 +354,12 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
     final (startText, startIcon) = _weise == Spielweise.eigene
         ? (l.online_raum_oeffnen, Icons.meeting_room_outlined)
         : _zurDruckmappe
-            ? (l.abend_zur_druckmappe, Icons.print_outlined)
-            : (l.abend_start, Icons.play_arrow_rounded);
+        ? (l.abend_zur_druckmappe, Icons.print_outlined)
+        : (l.abend_start, Icons.play_arrow_rounded);
+    // Beim Wählen zeigt der Raum hinter der Seite schon die Akte unter dem Zeiger.
+    final bild = _schritt == _Schritt.akte ? _betrachtet?.id : _akteId;
     final seite = AkteThema(
-      akte: _akteId ?? '',
+      akte: bild ?? '',
       child: Builder(
         // Die Zurück-Taste (Android) geht wie der Knopf einen Schritt zurück, statt die App zu verlassen.
         builder: (context) => PopScope(
@@ -374,40 +369,35 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
           },
           child: Scaffold(
             backgroundColor: MFarben.von(context).grund,
-            body: MRahmen(
-              marke: l.abend_schritt(nummer, _Schritt.values.length),
-              titel: titel,
-              untertitel: untertitel,
-              linkeSpalte: switch (_schritt == _Schritt.akte ? _betrachtet : _akte) {
-                final akte? when MRahmen.doppelseite(context) => _schritt == _Schritt.akte
-                    ? _AkteVorschau(akte: akte)
-                    : _GewaehlteAkte(akte: akte, weise: _weiseName(l), zettel: !letzter),
-                _ => null,
-              },
-              // Die Schritte als Registerreiter der Fallmappe.
-              kopf: MRegisterSchritte(
-                namen: namen,
-                aktuell: _schritt.index,
-                semantik: '${l.abend_schritt(nummer, namen.length)}: ${namen[_schritt.index]}',
-              ),
-              aktionen: [
-                MKnopf(
-                  text: _schritt == _Schritt.akte ? l.common_cancel : l.common_back,
-                  art: MKnopfArt.zweit,
-                  onPressed: _zurueck,
+            body: MKulisse(
+              bild: letzter ? 1 : _schritt.index + 1,
+              offen: letzter ? 0.85 : 0.5,
+              child: MRahmen(
+                marke: l.abend_schritt(nummer, _Schritt.values.length),
+                titel: titel,
+                untertitel: untertitel,
+                linkeSpalte: switch (_schritt == _Schritt.akte ? _betrachtet : _akte) {
+                  final akte? when MRahmen.doppelseite(context) =>
+                    _schritt == _Schritt.akte ? _AkteVorschau(akte: akte) : _GewaehlteAkte(akte: akte, weise: letzter ? null : _weiseName(l)),
+                  _ => null,
+                },
+                // Die Schritte als Registerreiter der Fallmappe.
+                kopf: MRegisterSchritte(namen: namen, aktuell: _schritt.index, semantik: '${l.abend_schritt(nummer, namen.length)}: ${namen[_schritt.index]}'),
+                aktionen: [
+                  MKnopf(text: _schritt == _Schritt.akte ? l.common_cancel : l.common_back, art: MKnopfArt.zweit, onPressed: _zurueck),
+                  MKnopf(
+                    text: letzter ? startText : l.abend_weiter,
+                    icon: letzter ? startIcon : null,
+                    // „Zur Druckmappe“ bräche am kleinen Handy mit großer Schrift sonst mitten im Wort.
+                    ganzeWorte: true,
+                    onPressed: _kannWeiter && !_oeffnet ? (letzter ? _starten : _weiter) : null,
+                  ),
+                ],
+                child: AnimatedSwitcher(
+                  duration: MBewegung.normal(context),
+                  layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...vorher, ?aktuell]),
+                  child: KeyedSubtree(key: ValueKey(_schritt), child: _inhalt(context, l)),
                 ),
-                MKnopf(
-                  text: letzter ? startText : l.abend_weiter,
-                  icon: letzter ? startIcon : null,
-                  // „Zur Druckmappe“ bräche am kleinen Handy mit großer Schrift sonst mitten im Wort.
-                  ganzeWorte: true,
-                  onPressed: _kannWeiter && !_oeffnet ? (letzter ? _starten : _weiter) : null,
-                ),
-              ],
-              child: AnimatedSwitcher(
-                duration: MBewegung.normal(context),
-                layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...vorher, ?aktuell]),
-                child: KeyedSubtree(key: ValueKey(_schritt), child: _inhalt(context, l)),
               ),
             ),
           ),
@@ -419,11 +409,11 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   }
 
   String? _weiseName(L l) => switch (_weise) {
-        Spielweise.solo => l.abend_spielweise_solo,
-        Spielweise.eigene => l.abend_spielweise_eigene,
-        Spielweise.reihum => l.abend_spielweise_reihum,
-        null => null,
-      };
+    Spielweise.solo => l.abend_spielweise_solo,
+    Spielweise.eigene => l.abend_spielweise_eigene,
+    Spielweise.reihum => l.abend_spielweise_reihum,
+    null => null,
+  };
 
   Widget _inhalt(BuildContext context, L l) {
     switch (_schritt) {
@@ -431,7 +421,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         final akten = _akten;
         if (_aktenFehler) return _Fehler(text: l.detektei_akten_fehler, nochmal: _leseAkten);
         if (akten == null) return _Laedt(text: l.appLoading);
-        final wahl = [
+        List<Widget> wahl(double breite) => [
           for (var i = 0; i < akten.length; i++)
             MouseRegion(
               onEnter: (_) => _blicke(akten[i].id, true),
@@ -440,16 +430,17 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
                 canRequestFocus: false,
                 skipTraversal: true,
                 onFocusChange: (drauf) => _blicke(akten[i].id, drauf),
-                child: _AkteWahl(akte: akten[i], nr: i + 1, gewaehlt: akten[i].id == _akteId, onTap: () => _waehleAkte(akten[i].id)),
+                child: _AkteWahl(akte: akten[i], breite: breite, gewaehlt: akten[i].id == _akteId, onTap: () => _waehleAkte(akten[i].id)),
               ),
             ),
         ];
-        if (!MRahmen.doppelseite(context)) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: wahl);
-        // Am PC liegen die Mappen in zwei Spalten: So sind alle Akten auf einen Blick da.
         return LayoutBuilder(
           builder: (context, box) {
-            final breite = ((box.maxWidth - MMass.s20) / 2).floorToDouble();
-            return Wrap(spacing: MMass.s20, children: [for (final w in wahl) SizedBox(width: breite, child: w)]);
+            // Alle Plakate auf einen Blick: am PC vier nebeneinander, am Handy zwei.
+            final spalten = (box.maxWidth / 190).round().clamp(2, 4);
+            const luecke = 14.0;
+            final breite = ((box.maxWidth - luecke * (spalten - 1)) / spalten).floorToDouble();
+            return Wrap(spacing: luecke, runSpacing: luecke, children: wahl(breite));
           },
         );
       case _Schritt.spielweise:
@@ -457,7 +448,6 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _WeiseKarte(
-              nr: 1,
               icon: Icons.smart_toy_outlined,
               titel: l.abend_spielweise_solo,
               text: l.abend_spielweise_solo_text,
@@ -465,7 +455,6 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
               onTap: () => _waehleWeise(Spielweise.solo),
             ),
             _WeiseKarte(
-              nr: 2,
               icon: Icons.groups_2_outlined,
               titel: l.abend_spielweise_reihum,
               text: l.abend_spielweise_reihum_text,
@@ -473,7 +462,6 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
               onTap: () => _waehleWeise(Spielweise.reihum),
             ),
             _WeiseKarte(
-              nr: 3,
               icon: Icons.devices_outlined,
               titel: l.abend_spielweise_eigene,
               text: l.abend_spielweise_eigene_text,
@@ -515,10 +503,9 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         final g = _geladen;
         final akte = _akte;
         if (g == null || akte == null) return _Laedt(text: l.abend_laedt);
-        final nr = (_akten?.indexOf(akte) ?? 0) + 1;
         // Zum Drucken (E17): Akte und Spielart; Klasse, Deck und Belohnung gehören zu einem Abend in der App.
         if (_zurDruckmappe) {
-          return _Bereit(akte: akte, nr: nr, felder: [(l.abend_start_spielweise, g.sitzung.ui('ui.einrichtung.spiel_druck'))]);
+          return _Bereit(akte: akte, felder: [(l.abend_start_spielweise, g.sitzung.ui('ui.einrichtung.spiel_druck'))]);
         }
         return ListenableBuilder(
           listenable: g.werte,
@@ -527,12 +514,8 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
             children: [
               _Bereit(
                 akte: akte,
-                nr: nr,
                 felder: [
-                  (
-                    l.abend_start_spielweise,
-                    _weiseName(l) ?? l.abend_spielweise_reihum,
-                  ),
+                  (l.abend_start_spielweise, _weiseName(l) ?? l.abend_spielweise_reihum),
                   // Online legt die Lobby die Rollen fest, sobald klar ist, wer mitspielt.
                   if (_weise != Spielweise.eigene) (l.abend_start_personen, '${g.werte.rollen}'),
                   if (_weise != Spielweise.solo) (l.abend_start_dauer, l.common_minutes(g.werte.minuten)),
@@ -562,20 +545,17 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
               if (_weise == Spielweise.eigene) ...[
                 const SizedBox(height: MMass.s24),
                 MBlatt(
-                  art: PapierArt.notiz,
-                  klebestreifen: true,
-                  neigung: 0.005,
-                  samen: 71,
-                  padding: const EdgeInsets.fromLTRB(40, 20, 18, 16),
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
                   child: Text(
-                    '${l.online_start_hinweis} ${!g.werte.mitErzaehler ? l.abend_platz_hinweis_allein : g.werte.platz == Sitz.erzaehler ? l.abend_platz_hinweis_erzaehler : l.abend_platz_hinweis_detektiv}',
-                    style: MPapierSchrift.text.copyWith(fontSize: 15),
+                    '${l.online_start_hinweis} ${!g.werte.mitErzaehler
+                        ? l.abend_platz_hinweis_allein
+                        : g.werte.platz == Sitz.erzaehler
+                        ? l.abend_platz_hinweis_erzaehler
+                        : l.abend_platz_hinweis_detektiv}',
+                    style: MPapierSchrift.text,
                   ),
                 ),
-                if (_oeffnenFehler) ...[
-                  const SizedBox(height: MMass.s16),
-                  _Fehler(text: l.online_oeffnen_fehler, nochmal: _raumOeffnen),
-                ],
+                if (_oeffnenFehler) ...[const SizedBox(height: MMass.s16), _Fehler(text: l.online_oeffnen_fehler, nochmal: _raumOeffnen)],
               ],
             ],
           ),
@@ -584,109 +564,40 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   }
 }
 
-/// Eine Akte zur Wahl: eine kleine Aktenmappe aus Manila mit Reiter, Siegel der
-/// Akte, Titel und Untertitel. Die gewählte trägt den Stempel „Gewählt“ und
-/// liegt dicker gefüllt da. Für den Bildschirmleser eine Auswahl mit dem Titel
-/// als Beschriftung und dem Untertitel als Hinweis.
+/// Eine Akte zur Wahl: ihr Filmplakat, die gewählte hell gerahmt mit Haken. Für den
+/// Bildschirmleser eine Auswahl mit dem Titel als Beschriftung und dem Untertitel als Hinweis.
 class _AkteWahl extends StatelessWidget {
-  const _AkteWahl({required this.akte, required this.nr, required this.gewaehlt, required this.onTap});
+  const _AkteWahl({required this.akte, required this.gewaehlt, required this.breite, required this.onTap});
 
   final AkteInfo akte;
-  final int nr;
   final bool gewaehlt;
+  final double breite;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final stil = AkteStil.fuer(akte.id);
-    final min = akte.minRollen, max = akte.maxRollen;
-    final angaben = [
-      if (akte.ton.isNotEmpty) akteTonText(l, akte.ton),
-      if (min != null && max != null) l.detektei_personen(min, max),
-    ].join(' · ');
-    Widget text(bool schmal) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(akte.titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: schmal ? 17 : 20, height: 1.25)),
-        if (akte.untertitel.isNotEmpty) ...[
-          const SizedBox(height: 2),
-          Text(akte.untertitel, style: MPapierSchrift.kursiv.copyWith(fontSize: 15, height: 1.4, color: MRoh.tinteLeise)),
-        ],
-        if (angaben.isNotEmpty) ...[
-          const SizedBox(height: MMass.s8),
-          Text(angaben, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise)),
-        ],
-      ],
-    );
-    final mappe = LayoutBuilder(
-      builder: (context, box) {
-        // Schmal oder mit großer Schrift hängt das Siegel unten an der Mappe, der Text bekommt die ganze Breite.
-        final skala = MediaQuery.textScalerOf(context).scale(1);
-        final schmal = box.maxWidth < 260 * (skala < 1 ? 1 : skala);
-        return MAktenmappe(
-          reiter: oberflaeche.common_nummer(nr.toString().padLeft(2, '0')),
-          farbe: stil.akzent,
-          blaetter: gewaehlt ? 3 : 1,
-          neigung: nr.isEven ? 0.004 : -0.003,
-          siegel: schmal ? akteSigel(akte) : null,
-          padding: schmal ? const EdgeInsets.fromLTRB(10, 12, 10, 30) : const EdgeInsets.fromLTRB(14, 12, 14, 14),
-          onTap: onTap,
-          child: schmal
-              ? SizedBox(width: double.infinity, child: text(true))
-              : Row(
-                  children: [
-                    MSiegel(kuerzel: akteSigel(akte), farbe: stil.akzent, groesse: 50),
-                    const SizedBox(width: 14),
-                    Expanded(child: text(false)),
-                  ],
-                ),
-        );
-      },
-    );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s20),
-      child: Semantics(
-        button: true,
-        selected: gewaehlt,
-        label: akte.titel,
-        hint: akte.untertitel,
-        onTap: onTap,
-        excludeSemantics: true,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            mappe,
-            // Der Stempel schlägt neben dem Reiter auf die Oberkante der Mappe.
-            if (gewaehlt)
-              Positioned(
-                top: 0,
-                right: MMass.s16,
-                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 14, winkel: -0.08, aufschlagen: true)),
-              ),
-          ],
-        ),
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: gewaehlt,
+    label: akte.titel,
+    hint: akte.untertitel,
+    onTap: onTap,
+    excludeSemantics: true,
+    child: MTipp(
+      onTap: onTap,
+      child: AnimatedOpacity(
+        opacity: 1,
+        duration: MBewegung.schnell(context),
+        child: Filmplakat(akte: akte.id, titel: akte.titel, breite: breite, gewaehlt: gewaehlt, geloest: gewaehlt),
       ),
-    );
-  }
+    ),
+  );
 }
 
-/// Eine Spielweise zur Wahl: eine Karteikarte mit gestempeltem Sinnbild, darunter
-/// Ankreuzkästchen und Aktenzeichen, daneben Titel über der roten Linie und
-/// Beschreibung. Die gewählte ist hervorgehoben, angekreuzt, und oben schlägt
-/// der Stempel „Gewählt“ auf die Kante.
+/// Eine Spielweise zur Wahl: links das Sinnbild auf einem schrägen Feld, daneben Name und
+/// Beschreibung. Die gewählte steht im Signalton.
 class _WeiseKarte extends StatelessWidget {
-  const _WeiseKarte({
-    required this.nr,
-    required this.icon,
-    required this.titel,
-    required this.text,
-    required this.gewaehlt,
-    required this.onTap,
-  });
+  const _WeiseKarte({required this.icon, required this.titel, required this.text, required this.gewaehlt, required this.onTap});
 
-  final int nr;
   final IconData icon;
   final String titel;
   final String text;
@@ -695,68 +606,7 @@ class _WeiseKarte extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
-    final zeichen = Text(oberflaeche.common_nummer('$nr'), style: MPapierSchrift.maschine.copyWith(fontSize: 12, color: MRoh.tinteLeise));
-    final karte = MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      onTap: onTap,
-      hervorgehoben: gewaehlt,
-      neigung: const [-0.004, 0.003, -0.002][(nr - 1) % 3],
-      samen: 30 + nr,
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          // Kästchen und Aktenzeichen stehen unter dem Sinnbild; der Text bekommt die volle Breite.
-          final kennung = Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [MKaestchen(gewaehlt: gewaehlt, groesse: 18, samen: nr * 7919), const SizedBox(width: 6), zeichen],
-          );
-          final inhalt = Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20, height: 1.25)),
-              const SizedBox(height: MMass.s4),
-              Container(height: 1.4, color: MRoh.linieRot),
-              const SizedBox(height: 6),
-              Text(text, style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.45)),
-            ],
-          );
-          // Schmal oder mit großer Schrift: Sinnbild, Kästchen und Aktenzeichen über dem Text.
-          final skala = MediaQuery.textScalerOf(context).scale(1);
-          if (box.maxWidth < 250 * (skala < 1 ? 1 : skala)) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    _Sinnbild(icon: icon, gewaehlt: gewaehlt),
-                    const SizedBox(width: MMass.s12),
-                    kennung,
-                  ],
-                ),
-                const SizedBox(height: MMass.s8),
-                inhalt,
-              ],
-            );
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [_Sinnbild(icon: icon, gewaehlt: gewaehlt), const SizedBox(height: 6), kennung],
-              ),
-              const SizedBox(width: 14),
-              Expanded(child: inhalt),
-            ],
-          );
-        },
-      ),
-    );
+    final f = MFarben.von(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: MMass.s12),
       child: Semantics(
@@ -766,125 +616,105 @@ class _WeiseKarte extends StatelessWidget {
         hint: text,
         onTap: onTap,
         excludeSemantics: true,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            karte,
-            // Der Stempel trifft die obere rechte Kante.
-            if (gewaehlt)
-              Positioned(
-                top: -10,
-                right: 10,
-                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 14, winkel: -0.09, aufschlagen: true)),
-              ),
-          ],
+        child: MBlatt(
+          onTap: onTap,
+          hervorgehoben: gewaehlt,
+          padding: EdgeInsets.zero,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // Schmal oder mit großer Schrift steht das Sinnbild über dem Text.
+              final skala = math.max(1.0, MediaQuery.textScalerOf(context).scale(1));
+              final schmal = box.maxWidth < 270 * skala;
+              final bild = AnimatedContainer(
+                duration: MBewegung.schnell(context),
+                decoration: ShapeDecoration(
+                  color: gewaehlt ? f.signal : f.akzent.withValues(alpha: 0.16),
+                  shape: MSchraege(schraege: schmal ? 8 : 18),
+                ),
+                width: schmal ? 72 : 104,
+                height: schmal ? 44 : null,
+                child: Icon(icon, size: schmal ? 28 : 42, color: gewaehlt ? f.signalAuf : f.akzent),
+              );
+              final worte = Padding(
+                padding: const EdgeInsets.fromLTRB(16, 15, 16, 17),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MGanzeWorte(titel, stil: MPapierSchrift.ueberschrift),
+                    const SizedBox(height: MMass.s4),
+                    Text(text, style: MPapierSchrift.text),
+                  ],
+                ),
+              );
+              if (schmal) return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bild, worte]);
+              return Stack(children: [Positioned(left: 0, top: 0, bottom: 0, child: bild), Padding(padding: const EdgeInsets.only(left: 104), child: worte)]);
+            },
+          ),
         ),
       ),
     );
   }
 }
 
-/// Sinnbild einer Spielweise: das Symbol in Füllertinte in einem doppelten
-/// Stempelring, der gewählte Ring in Stempelrot.
-class _Sinnbild extends StatelessWidget {
-  const _Sinnbild({required this.icon, required this.gewaehlt});
-
-  final IconData icon;
-  final bool gewaehlt;
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-        dimension: 58,
-        child: CustomPaint(
-          painter: _RingMaler(gewaehlt ? MRoh.stempelRot : MRoh.tinte.withValues(alpha: 0.5)),
-          child: Center(child: Icon(icon, size: 30, color: gewaehlt ? MRoh.stempelRot : MRoh.tinteBlau)),
-        ),
-      );
-}
-
-class _RingMaler extends CustomPainter {
-  _RingMaler(this.farbe);
-
-  final Color farbe;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final m = size.center(Offset.zero);
-    final r = size.shortestSide / 2;
-    final p = Paint()
-      ..style = PaintingStyle.stroke
-      ..color = farbe;
-    canvas.drawCircle(m, r - 1.5, p..strokeWidth = 2.2);
-    canvas.drawCircle(m, r - 5.5, p..strokeWidth = 0.9);
-  }
-
-  @override
-  bool shouldRepaint(covariant _RingMaler alt) => alt.farbe != farbe;
-}
-
-/// Der Start: die Fallmappe ist gepackt und versiegelt. Reiter mit Aktenzeichen,
-/// Titel der Akte und die Angaben des Abends als Formularfelder; das Siegel der
-/// Akte hält die Mappe zu, bis der Abend beginnt.
+/// Der Start als Vorspann: der Schriftzug der Akte, darunter die Angaben des Abends.
 class _Bereit extends StatelessWidget {
-  const _Bereit({required this.akte, required this.nr, required this.felder});
+  const _Bereit({required this.akte, required this.felder});
 
   final AkteInfo akte;
-  final int nr;
 
   /// Feldname und Wert in Lesereihenfolge.
   final List<(String, String)> felder;
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
-    final stil = AkteStil.fuer(akte.id);
-    return LayoutBuilder(
-      builder: (context, box) {
-        // Schmal oder mit großer Schrift: weniger Rand und ein kleinerer Titel, damit
-        // lange Namen wie „Schlosskeller“ nicht mitten im Wort brechen.
-        final skala = MediaQuery.textScalerOf(context).scale(1);
-        final schmal = box.maxWidth < 300 * (skala < 1 ? 1 : skala);
-        return _mappe(l, stil, schmal);
-      },
+    final f = MFarben.von(context);
+    // Am breiten Bildschirm steht der Schriftzug schon links.
+    final kopf = !MRahmen.doppelseite(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (kopf) ...[
+          MAktentitel(akte: akte.id, titel: akte.titel, groesse: 58),
+          if (akte.untertitel.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: MMass.s8),
+              child: Text(akte.untertitel, style: MPapierSchrift.erzaehler),
+            ),
+          const SizedBox(height: MMass.s20),
+        ],
+        LayoutBuilder(
+          builder: (context, box) {
+            final skala = math.max(1.0, MediaQuery.textScalerOf(context).scale(1));
+            final spalten = (box.maxWidth / (190 * skala)).floor().clamp(1, 3);
+            final breite = ((box.maxWidth - MMass.s20 * (spalten - 1)) / spalten).floorToDouble();
+            return Wrap(
+              spacing: MMass.s20,
+              runSpacing: MMass.s20,
+              children: [
+                for (final (name, wert) in felder)
+                  Container(
+                    key: ValueKey('bereit-$name'),
+                    width: breite,
+                    padding: const EdgeInsets.only(left: 12),
+                    decoration: BoxDecoration(
+                      border: Border(left: BorderSide(color: f.signal, width: 4)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name, style: MPapierSchrift.leise),
+                        MGanzeWorte(wert, stil: MPapierSchrift.ueberschrift),
+                      ],
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
-
-  Widget _mappe(L l, AkteStil stil, bool schmal) => MAktenmappe(
-      reiter: oberflaeche.common_nummer(nr.toString().padLeft(2, '0')),
-      farbe: stil.akzent,
-      siegel: akteSigel(akte),
-      blaetter: 3,
-      padding: schmal ? const EdgeInsets.fromLTRB(10, 14, 10, 34) : const EdgeInsets.fromLTRB(18, 16, 18, 34),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l.abend_start_akte, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise)),
-          const SizedBox(height: 2),
-          Text(akte.titel, style: schmal ? MPapierSchrift.ueberschrift.copyWith(fontSize: 17, height: 1.25) : MPapierSchrift.ueberschrift),
-          if (akte.untertitel.isNotEmpty) ...[
-            const SizedBox(height: MMass.s4),
-            Text(akte.untertitel, style: MPapierSchrift.kursiv.copyWith(fontSize: 15, height: 1.4, color: MRoh.tinteLeise)),
-          ],
-          const SizedBox(height: MMass.s12),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: MMass.s12),
-          LayoutBuilder(
-            builder: (context, box) {
-              // Zwei Spalten wie auf einem Formular, schmal untereinander.
-              final skala = MediaQuery.textScalerOf(context).scale(1);
-              final zwei = box.maxWidth >= 240 * (skala < 1 ? 1 : skala);
-              final breite = zwei ? (box.maxWidth - MMass.s16) / 2 : box.maxWidth;
-              return Wrap(
-                spacing: MMass.s16,
-                children: [
-                  for (final (name, wert) in felder) SizedBox(width: breite, child: MFeld(name: name, wert: wert)),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
-    );
 }
 
 /// Ladeanzeige; bei „Bewegung reduzieren“ ohne drehenden Kreis.
@@ -895,20 +725,20 @@ class _Laedt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: MMass.s32),
-        child: Column(
-          children: [
-            if (!MBewegung.ruhig(context)) ...[
-              const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: MRoh.messingMitte)),
-              const SizedBox(height: MMass.s16),
-            ],
-            Text(text, textAlign: TextAlign.center, style: MSchrift.von(context).leise),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.symmetric(vertical: MMass.s32),
+    child: Column(
+      children: [
+        if (!MBewegung.ruhig(context)) ...[
+          const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: MRoh.stempelRot)),
+          const SizedBox(height: MMass.s16),
+        ],
+        Text(text, textAlign: TextAlign.center, style: MSchrift.von(context).leise),
+      ],
+    ),
+  );
 }
 
-/// Fehlermeldung als Telegramm mit „Nochmal versuchen“.
+/// Fehlermeldung mit „Nochmal versuchen“.
 class _Fehler extends StatelessWidget {
   const _Fehler({required this.text, required this.nochmal});
 
@@ -919,10 +749,7 @@ class _Fehler extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return MBlatt(
-      art: PapierArt.telegramm,
-      neigung: -0.004,
-      samen: 83,
-      padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -931,7 +758,7 @@ class _Fehler extends StatelessWidget {
             children: [
               const Icon(Icons.error_outline, color: MRoh.stempelRot),
               const SizedBox(width: MMass.s12),
-              Expanded(child: Text(text, style: MPapierSchrift.telegramm.copyWith(fontSize: 17))),
+              Expanded(child: Text(text, style: MPapierSchrift.text)),
             ],
           ),
           const SizedBox(height: MMass.s16),
@@ -945,7 +772,7 @@ class _Fehler extends StatelessWidget {
   }
 }
 
-/// Blick in eine Akte, bevor sie gewählt ist: Foto, Zeitpunkt und zwei Stimmungssätze.
+/// Blick in eine Akte, bevor sie gewählt ist: Schriftzug, Zeitpunkt und zwei Stimmungssätze.
 /// Folgt auf dem breiten Bildschirm dem Zeiger und der Wahl der Tasten.
 class _AkteVorschau extends StatefulWidget {
   const _AkteVorschau({required this.akte});
@@ -988,73 +815,46 @@ class _AkteVorschauState extends State<_AkteVorschau> {
         key: ValueKey((akte.id, lage != null)),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s16),
-            child: AkteTatortfoto(akte: akte, seitenverhaeltnis: 8 / 5, neigung: -0.022, klammer: true, beschriftung: akte.titel),
-          ),
-          if (lage != null)
-            MBlatt(
-              art: PapierArt.notiz,
-              linien: false,
-              neigung: 0.012,
-              samen: 87,
-              padding: const EdgeInsets.fromLTRB(40, 14, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (lage.datum.isNotEmpty) Text(lage.datum, style: MPapierSchrift.maschine.copyWith(fontSize: 13, height: 1.35, color: MRoh.stempelRot)),
-                  for (final satz in lage.atmosphaere.take(2))
-                    Padding(
-                      padding: const EdgeInsets.only(top: MMass.s8),
-                      child: Text(satz, style: MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.15)),
-                    ),
-                ],
+          MAktentitel(akte: akte.id, titel: akte.titel, groesse: 58),
+          const SizedBox(height: MMass.s12),
+          Text(aktenAngaben(L.of(context), akte), style: MPapierSchrift.marke.copyWith(color: MFarben.von(context).akzentHell)),
+          const SizedBox(height: MMass.s12),
+          Text(akte.untertitel, style: MPapierSchrift.erzaehler),
+          if (lage != null) ...[
+            const SizedBox(height: MMass.s16),
+            if (lage.datum.isNotEmpty) Text(lage.datum, style: MPapierSchrift.leise.copyWith(color: MFarben.von(context).akzentHell)),
+            for (final satz in lage.atmosphaere.take(2))
+              Padding(
+                padding: const EdgeInsets.only(top: MMass.s8),
+                child: Text(satz, style: MPapierSchrift.text),
               ),
-            ),
+          ],
         ],
       ),
     );
   }
 }
 
-/// Die gewählte Akte in der linken Spalte des breiten Bildschirms: Tatortfoto, darunter ein
-/// Zettel mit dem Untertitel und, sobald gewählt, der Spielweise.
+/// Die gewählte Akte in der linken Spalte des breiten Bildschirms: Schriftzug, Untertitel und,
+/// sobald gewählt, die Spielweise.
 class _GewaehlteAkte extends StatelessWidget {
-  const _GewaehlteAkte({required this.akte, required this.weise, required this.zettel});
+  const _GewaehlteAkte({required this.akte, this.weise});
 
   final AkteInfo akte;
   final String? weise;
 
-  /// `false` beim Start: Dort steht rechts schon alles auf dem Deckblatt.
-  final bool zettel;
-
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s16),
-            child: AkteTatortfoto(akte: akte, seitenverhaeltnis: 8 / 5, neigung: -0.022, klammer: true, beschriftung: akte.titel),
-          ),
-          if (zettel)
-            MBlatt(
-              art: PapierArt.notiz,
-              linien: false,
-              neigung: 0.012,
-              samen: 87,
-              padding: const EdgeInsets.fromLTRB(40, 14, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(akte.untertitel, style: MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.2)),
-                  if (weise case final w?) ...[
-                    const SizedBox(height: MMass.s8),
-                    Text(L.of(context).abend_start_spielweise, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.stempelRot, letterSpacing: 1)),
-                    Text(w, style: MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.2, color: MRoh.tinteBlau)),
-                  ],
-                ],
-              ),
-            ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      MAktentitel(akte: akte.id, titel: akte.titel, groesse: 58),
+      const SizedBox(height: MMass.s12),
+      Text(akte.untertitel, style: MPapierSchrift.erzaehler),
+      if (weise case final w?) ...[
+        const SizedBox(height: MMass.s20),
+        Text(L.of(context).abend_start_spielweise, style: MPapierSchrift.leise),
+        Text(w, style: MPapierSchrift.ueberschrift),
+      ],
+    ],
+  );
 }

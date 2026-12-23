@@ -45,7 +45,12 @@ void main() {
     ));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Profil'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('English'), 300, scrollable: find.byType(Scrollable).first);
+    // Die Sprache steht im Profil unter dem Reiter „Einstellungen“.
+    await tester.ensureVisible(find.text('Einstellungen').last);
+    await tester.tap(find.text('Einstellungen').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.ensureVisible(find.text('English'));
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('English'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Language'), findsOneWidget);

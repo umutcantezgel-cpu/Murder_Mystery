@@ -7,6 +7,7 @@ import 'package:mordakte/klang/aufnahmen.dart';
 import 'package:mordakte/klang/kostprobe.dart';
 import 'package:mordakte/klang/regie.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/stil/stil.dart' show MKnopf;
 
 void main() {
   final verzeichnis = {
@@ -25,12 +26,12 @@ void main() {
   testWidgets('Ohne Aufnahmen gibt es den Knopf nicht, sonst hält ein zweiter Tipp an', (t) async {
     Widget seite() => MaterialApp(localizationsDelegates: L.localizationsDelegates, supportedLocales: L.supportedLocales, locale: const Locale('de'), home: Scaffold(body: KostprobeKnopf(key: UniqueKey(), akte: 'siegel')));
     await t.pumpWidget(seite());
-    expect(find.byType(TextButton), findsNothing);
+    expect(find.byType(MKnopf), findsNothing);
     Aufnahmen.instanz.verzeichnis = verzeichnis;
     await t.pumpWidget(seite());
     expect(find.text('Kostprobe anhören'), findsOneWidget);
     // Ohne Tonausgabe (Test) endet die Vorstellung sofort, der Knopf bleibt.
-    await t.tap(find.byType(TextButton));
+    await t.tap(find.byType(MKnopf));
     await t.pump();
     await t.pump();
     expect(find.text('Kostprobe anhören'), findsOneWidget);

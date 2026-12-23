@@ -104,14 +104,14 @@ void main() {
   }
 
   for (final schrift in [1.0, 2.0]) {
-    testWidgets('Umschläge der Akte: ein Tipp auf den offenen legt das Nachspiel hin (Schrift $schrift)', (tester) async {
+    testWidgets('Enden der Akte: ein Tipp auf das offene zeigt das Nachspiel (Schrift $schrift)', (tester) async {
       final meta = MetaStore.memory();
       await tester.runAsync(() async {
         final katalog = await kartenBereit(meta);
         meta.verbucheAbend(abendId: 'a', ergebnis: _abend('fatma', richtig: true), katalog: katalog);
         meta.verbucheAbend(abendId: 'b', ergebnis: _abend('ahmet', richtig: false), katalog: katalog);
       });
-      await zeige(tester, const WahrheitenBlatt(akte: 'schlosskeller', siegel: 'SK'), meta, schrift: schrift);
+      await zeige(tester, const WahrheitenBlatt(akte: 'schlosskeller'), meta, schrift: schrift);
       expect(find.text('Vier Wahrheiten'), findsOneWidget);
       expect(find.text('1 von 4 gelöst'), findsOneWidget);
       expect(find.text('Fatma'), findsOneWidget);
@@ -129,7 +129,7 @@ void main() {
     });
   }
 
-  testWidgets('Ende des Abends: falsche Anklage lässt den Umschlag zu, richtige öffnet ihn', (tester) async {
+  testWidgets('Ende des Abends: falsche Anklage lässt das Nachspiel zu, richtige öffnet es', (tester) async {
     for (final richtig in [false, true]) {
       final meta = MetaStore.memory();
       final e = _abend('olli', richtig: richtig);

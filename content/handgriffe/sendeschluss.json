@@ -1,0 +1,279 @@
+{
+  "stellen": {
+    "e2_1_koffer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Brunos Kamerakoffer",
+        "auftrag": "Objektive, Tücher, eine Filmdose. Heb alles an.",
+        "grund": "samt",
+        "rahmen": "koffer",
+        "grundfarbe": "3A3346",
+        "funde": [
+          {"id": "kamera", "was": "filmkamera", "x": 34, "y": 34, "gross": 1.5, "name": "Die kleine Filmkamera", "text": "Sie gehört dem Haus."},
+          {"id": "foto", "was": "foto", "x": 66, "y": 66, "fakt": "f_z_bruno", "gross": 0.9, "dreh": 8, "name": "Ein Foto", "text": "Brunos Bruder Karl. Hinten hat Quast etwas notiert."},
+          {"id": "strauss", "was": "brautstrauss", "x": 66, "y": 66, "ohne": "f_z_bruno", "gross": 0.9, "name": "Ein Brautstrauß", "text": "Längst getrocknet."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "kamera", "gross": 1.6, "farbe": "8C2F3C"},
+          {"was": "filmdose", "lose": true, "x": 66, "y": 65, "gross": 1.35},
+          {"was": "filmdose", "x": 26, "y": 72, "text": "„Hochzeit Krause“ steht darauf."},
+          {"was": "gluehbirne", "x": 82, "y": 20},
+          {"was": "krawattennadel", "x": 84, "y": 88}
+        ]
+      }
+    ],
+    "e2_1_fundus": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Kleiderstange",
+        "auftrag": "Leere Bügel, schwere Mäntel. Greif in die Taschen.",
+        "grund": "dielen",
+        "funde": [
+          {"id": "zettel", "was": "anhaenger", "x": 30, "y": 32, "gross": 1.5, "dreh": 12, "name": "Ein Zettel am leeren Bügel", "text": "Mit dem Stempel eines Faschingsvereins."},
+          {"id": "brief", "was": "brief", "x": 66, "y": 68, "fakt": "f_z_thea", "gross": 0.8, "dreh": -6, "name": "Ein Brief an Quast", "text": "Er steckte in einer Manteltasche. Eine Zeile ist angestrichen."},
+          {"id": "rechnung", "was": "zettel", "x": 66, "y": 68, "ohne": "f_z_thea", "gross": 1.1, "dreh": -6, "name": "Eine Rechnung", "text": "Von der Reinigung. Sie steckte in einer Manteltasche."}
+        ],
+        "dinge": [
+          {"was": "buegel", "x": 34, "y": 22},
+          {"was": "buegel", "x": 62, "y": 16, "dreh": -10},
+          {"was": "buegel", "x": 26, "y": 50, "dreh": 14},
+          {"was": "pelz", "lose": true, "x": 66, "y": 68, "gross": 1.25, "farbe": "6A4A3A"},
+          {"was": "tuch", "lose": true, "x": 32, "y": 78, "gross": 1.5, "farbe": "34507E"},
+          {"was": "knopf", "x": 84, "y": 40, "farbe": "C79A3F"}
+        ]
+      }
+    ],
+    "e2_2_tonband": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Tonbandschachtel",
+        "auftrag": "Nimm das Band heraus und sieh darunter.",
+        "grund": "leinen",
+        "rahmen": "kiste",
+        "grundfarbe": "5A4A38",
+        "funde": [
+          {"id": "deckel", "was": "anhaenger", "x": 32, "y": 24, "gross": 1.4, "name": "Die Aufschrift", "text": "„Schrei Vera, laut“."},
+          {"id": "notiz", "was": "zettel", "x": 54, "y": 58, "fakt": "f_z_vera", "gross": 1.2, "dreh": -8, "name": "Ein Zettel von Quast", "text": "„Heute ohne Band!“"},
+          {"id": "tee", "was": "zettel", "x": 54, "y": 58, "ohne": "f_z_vera", "gross": 1.2, "dreh": -8, "name": "Ein Rezept", "text": "Für Salbeitee."}
+        ],
+        "dinge": [
+          {"was": "tonband", "lose": true, "x": 54, "y": 57, "gross": 1.7},
+          {"was": "tuch", "lose": true, "x": 30, "y": 80, "gross": 1, "farbe": "8A7A5C"},
+          {"was": "mikrofon", "x": 82, "y": 24, "dreh": 30},
+          {"was": "sicherung", "x": 84, "y": 84}
+        ]
+      }
+    ],
+    "e2_2_wagen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Eis im Innenhof",
+        "auftrag": "Leuchte ganz flach über den Boden.",
+        "grund": "schnee",
+        "licht": "dunkel",
+        "grundfarbe": "A9BCCB",
+        "funde": [
+          {"id": "rand", "was": "reifenspur", "x": 32, "y": 40, "sicht": "lampe", "gross": 1.6, "dreh": 8, "name": "Die Spur des Wagens", "text": "Glatt überfroren."},
+          {"id": "eis", "was": "eisflaeche", "x": 68, "y": 64, "sicht": "lampe", "gross": 2, "name": "Blankes Eis", "text": "Kein einziger Kratzer. Hier ging niemand."}
+        ],
+        "dinge": [
+          {"was": "schraube", "x": 14, "y": 84},
+          {"was": "zweig", "x": 84, "y": 20, "dreh": 40}
+        ]
+      }
+    ],
+    "e2_3_oeffner": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Brieföffner",
+        "auftrag": "Er liegt unter einem Tuch. Sieh ihn genau an.",
+        "grund": "leinen",
+        "grundfarbe": "D8D2C4",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "oeffner", "was": "brieföffner", "x": 50, "y": 52, "gross": 1.8, "dreh": -22, "name": "Der Brieföffner", "text": "Der Griff ist sauber abgewischt."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "oeffner", "gross": 2, "farbe": "7A8C9A"}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Quasts Schreibtisch",
+        "auftrag": "Was fehlt hier? Leuchte flach über den Staub.",
+        "grund": "schreibtisch",
+        "licht": "dunkel",
+        "funde": [
+          {"id": "platz", "was": "staubrand", "x": 58, "y": 46, "sicht": "lampe", "gross": 1.5, "dreh": -12, "name": "Eine Lücke im Staub", "text": "Schmal und lang, wie der Brieföffner."}
+        ],
+        "dinge": [
+          {"was": "papiere", "x": 26, "y": 28, "dreh": -8},
+          {"was": "fuellfeder", "x": 78, "y": 74, "dreh": 20},
+          {"was": "tintenfass", "x": 84, "y": 22},
+          {"was": "tasse", "x": 20, "y": 78}
+        ]
+      }
+    ],
+    "e2_3_regiebuch": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Regiebuch",
+        "auftrag": "Lose Blätter überall. Sieh dazwischen.",
+        "grund": "schreibtisch",
+        "funde": [
+          {"id": "quittung", "was": "zettel", "x": 34, "y": 38, "gross": 1.1, "dreh": 9, "name": "Eine Quittung", "text": "Vom „Stadtboten“: „Für den Namen des Mörders“."},
+          {"id": "entwurf", "was": "halbblatt", "x": 68, "y": 68, "fakt": "f_z_voss", "gross": 1.1, "dreh": -7, "name": "Ein Entwurf für den Abspann", "text": "Der Name Voss ist dick durchgestrichen."},
+          {"id": "plan", "was": "plan", "x": 68, "y": 68, "ohne": "f_z_voss", "gross": 1, "dreh": -7, "name": "Ein Plan", "text": "Die Wege der Kameras."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "ueber": "quittung", "gross": 1.05},
+          {"was": "papiere", "lose": true, "x": 68, "y": 66, "gross": 1.15, "dreh": 12},
+          {"was": "papiere", "lose": true, "x": 40, "y": 78, "gross": 0.9, "dreh": -14},
+          {"was": "bleistift", "x": 80, "y": 24, "farbe": "B4292C", "dreh": 30},
+          {"was": "tassenrand", "x": 20, "y": 62}
+        ]
+      }
+    ],
+    "e3_1_kulisse": [
+      {
+        "handgriff": "tresor",
+        "id": "sendeschluss_oelbild",
+        "titel": "Der Tresor hinter dem Ölbild",
+        "auftrag": "Nur Theater, aber das Rad klickt wirklich.",
+        "folge": [30, 70, 45],
+        "fakt": "f_fundort_vera",
+        "farbe": "4A4640",
+        "inhalt": [{"was": "kuvert", "x": 50, "y": 56, "gross": 1.6}]
+      },
+      {
+        "handgriff": "tresor",
+        "id": "sendeschluss_oelbild",
+        "titel": "Der Tresor hinter dem Ölbild",
+        "auftrag": "Nur Theater, aber das Rad klickt wirklich.",
+        "folge": [30, 70, 45],
+        "ohne": "f_fundort_vera",
+        "farbe": "4A4640",
+        "inhalt": [{"was": "fliege", "x": 50, "y": 66, "gross": 1.4}]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Im falschen Tresor",
+        "auftrag": "Sperrholz und Goldfarbe. Was liegt darin?",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "grundfarbe": "8A6A44",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "umschlag", "was": "kuvert", "x": 48, "y": 48, "fakt": "f_fundort_vera", "gross": 1.5, "dreh": -5, "name": "Der versiegelte Umschlag", "text": "Darin steckt das letzte Blatt."},
+          {"id": "ecke", "was": "siegel", "x": 74, "y": 74, "fakt": "f_fundort_vera", "sicht": "lupe", "gross": 0.9, "name": "Das rote Siegel", "text": "Eine Ecke fehlt."},
+          {"id": "fliege", "was": "fliege", "x": 58, "y": 60, "ohne": "f_fundort_vera", "sicht": "lupe", "gross": 1.2, "name": "Eine tote Fliege", "text": "Sonst ist hier nichts."}
+        ],
+        "dinge": [
+          {"was": "schraube", "x": 18, "y": 18},
+          {"was": "schraube", "x": 84, "y": 20, "dreh": 40},
+          {"was": "spinnwebe", "x": 20, "y": 82, "gross": 0.8}
+        ]
+      }
+    ],
+    "e3_1_archiv": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Drehbücher",
+        "auftrag": "Folge für Folge. Zieh die Ordner heraus.",
+        "grund": "dielen",
+        "rahmen": "schublade",
+        "funde": [
+          {"id": "umschlag", "was": "kuvert", "x": 56, "y": 58, "fakt": "f_fundort_voss", "gross": 1.2, "dreh": 6, "name": "Der versiegelte Umschlag", "text": "Er steckte zwischen den Folgen vier und fünf."},
+          {"id": "kaffee", "was": "tassenrand", "x": 56, "y": 58, "ohne": "f_fundort_voss", "gross": 1.5, "name": "Kaffeeflecken", "text": "Auf fünf Drehbüchern."}
+        ],
+        "dinge": [
+          {"was": "papiere", "x": 56, "y": 58, "ohne": "f_fundort_voss", "gross": 1.1, "dreh": 3},
+          {"was": "papiere", "lose": true, "x": 56, "y": 57, "gross": 1.25, "dreh": -4},
+          {"was": "papiere", "lose": true, "x": 30, "y": 34, "gross": 1.1, "dreh": 8},
+          {"was": "papiere", "lose": true, "x": 74, "y": 26, "gross": 0.95, "dreh": -12},
+          {"was": "papiere", "lose": true, "x": 28, "y": 80, "gross": 0.95, "dreh": 15}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Filmdosen",
+        "auftrag": "Eine ist mit „Testbild“ beschriftet. Heb sie an.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "grundfarbe": "4E5458",
+        "funde": [
+          {"id": "umschlag", "was": "kuvert", "x": 44, "y": 56, "fakt": "f_fundort_bruno", "gross": 1, "dreh": -9, "name": "Der versiegelte Umschlag", "text": "Er lag in der Dose „Testbild“."},
+          {"id": "testbild", "was": "filmrolle", "x": 44, "y": 56, "ohne": "f_fundort_bruno", "gross": 1.1, "name": "Das Testbild", "text": "Zwei Stunden lang."}
+        ],
+        "dinge": [
+          {"was": "filmdose", "lose": true, "x": 44, "y": 55, "gross": 1.6},
+          {"was": "filmdose", "x": 78, "y": 26, "gross": 1.2},
+          {"was": "filmdose", "x": 82, "y": 72, "gross": 1.2},
+          {"was": "filmdose", "x": 18, "y": 22, "gross": 1.1}
+        ]
+      }
+    ],
+    "e3_1_maske": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Perücken",
+        "auftrag": "Blond, braun, grau. Sieh unter jede.",
+        "grund": "schreibtisch",
+        "grundfarbe": "C9A98C",
+        "funde": [
+          {"id": "umschlag", "was": "kuvert", "x": 52, "y": 50, "fakt": "f_fundort_thea", "gross": 0.95, "dreh": 5, "name": "Der versiegelte Umschlag", "text": "Sauber gefaltet, unter der blonden Perücke."},
+          {"id": "kopf", "was": "holzkopf", "x": 52, "y": 50, "ohne": "f_fundort_thea", "gross": 1, "name": "Der Holzkopf", "text": "Er schaut beleidigt."}
+        ],
+        "dinge": [
+          {"was": "peruecke", "lose": true, "x": 52, "y": 49, "gross": 1.35},
+          {"was": "peruecke", "lose": true, "x": 22, "y": 26, "gross": 1.15, "farbe": "6B4028"},
+          {"was": "peruecke", "lose": true, "x": 80, "y": 76, "gross": 1.15, "farbe": "B9B6B0"},
+          {"was": "kamm", "x": 82, "y": 22, "dreh": -30},
+          {"was": "lippenstift", "x": 18, "y": 80},
+          {"was": "spiegel", "x": 50, "y": 88, "gross": 0.7}
+        ]
+      }
+    ],
+    "e3_2_sessel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Ohrensessel",
+        "auftrag": "Heb das Kissen an und such in allen Ritzen.",
+        "grund": "samt",
+        "grundfarbe": "5C2E33",
+        "funde": [
+          {"id": "dolch", "was": "theaterdolch", "x": 46, "y": 46, "gross": 1.2, "dreh": -16, "name": "Der Theaterdolch", "text": "Er steckte unter dem Kissen."},
+          {"id": "stift", "was": "stiftstummel", "x": 24, "y": 76, "fakt": "f_k_voss", "sicht": "lupe", "gross": 1, "name": "Ein abgebrochener Rotstift", "text": "Angekaut."},
+          {"id": "kruemel", "was": "kruemel", "x": 24, "y": 76, "ohne": "f_k_voss", "sicht": "lupe", "gross": 0.9, "name": "Krümel", "text": "Und ein alter Knopf."},
+          {"id": "nadel", "was": "perueckennadel", "x": 72, "y": 18, "fakt": "f_k_thea", "sicht": "lupe", "gross": 1, "name": "Eine Perückennadel", "text": "Ganz verbogen."},
+          {"id": "naht", "was": "faden", "x": 72, "y": 18, "ohne": "f_k_thea", "sicht": "lupe", "gross": 0.8, "name": "Eine lose Naht", "text": "Sonst ist die Lehne glatt."},
+          {"id": "band", "was": "klebeband", "x": 80, "y": 72, "fakt": "f_k_bruno", "gross": 1, "name": "Ein Streifen Klebeband", "text": "Darauf stehen Zahlen."},
+          {"id": "puder", "was": "pulver", "x": 80, "y": 72, "ohne": "f_k_bruno", "gross": 0.9, "farbe": "E9D3C0", "name": "Etwas Puder", "text": "Von der letzten Probe."}
+        ],
+        "dinge": [
+          {"was": "kissen", "lose": true, "ueber": "dolch", "gross": 1.45, "farbe": "B08A4A"}
+        ]
+      }
+    ],
+    "e3_2_stola": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Veras weiße Stola",
+        "auftrag": "Nimm die Lupe und sieh in die Fransen.",
+        "grund": "leinen",
+        "grundfarbe": "E9E4DA",
+        "funde": [
+          {"id": "lack", "was": "siegellack", "x": 64, "y": 70, "fakt": "f_k_vera", "sicht": "lupe", "gross": 0.6, "name": "Ein Krümel Siegellack", "text": "Rot, wie das Siegel auf dem Umschlag."},
+          {"id": "pailletten", "was": "pailletten", "x": 64, "y": 70, "ohne": "f_k_vera", "sicht": "lupe", "gross": 0.8, "name": "Zwei Pailletten", "text": "Vom Abendkleid."}
+        ],
+        "dinge": [
+          {"was": "schnupftuch", "lose": true, "x": 62, "y": 68, "gross": 1.4, "farbe": "F6F2EA"},
+          {"was": "faden", "x": 24, "y": 82, "farbe": "F7F4EC", "gross": 1.6},
+          {"was": "faden", "x": 44, "y": 88, "farbe": "F7F4EC", "gross": 1.5, "dreh": 30},
+          {"was": "faden", "x": 84, "y": 86, "farbe": "F7F4EC", "gross": 1.6, "dreh": -20},
+          {"was": "ohrring", "x": 24, "y": 22}
+        ]
+      }
+    ]
+  }
+}

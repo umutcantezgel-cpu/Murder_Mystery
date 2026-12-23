@@ -7,12 +7,38 @@ import '../../app/rechner.dart';
 import '../../klang/klang.dart';
 import '../../klang/klangtext.dart';
 import '../../l10n/lookup.dart';
-import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
 import '../../stil/stil.dart';
 
-/// Ton auf Papier: Kippschalter, darunter je ein Messingregler für Musik, Erzählerstimme,
-/// Geräusche und Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein Knopf in der
-/// neuen Lautstärke; gespeichert wird erst dann. Steht im Profil und in der Pause.
+/// Kopf eines Abschnitts der Einstellungen: groß geschrieben, rechts was dazugehört, darunter eine Linie.
+class EinstellungsKopf extends StatelessWidget {
+  const EinstellungsKopf(this.text, {super.key, this.rechts});
+
+  final String text;
+  final Widget? rechts;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: MMass.s12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Semantics(header: true, child: MGanzeWorte(text, stil: MSchrift.von(context).ueberschrift, minimum: 18))),
+                ?rechts,
+              ],
+            ),
+            const SizedBox(height: MMass.s4),
+            ColoredBox(color: MFarben.von(context).linieStark, child: const SizedBox(height: 1)),
+          ],
+        ),
+      );
+}
+
+/// Ton: der Schalter im Kopf, darunter je ein Pegel für Musik, Erzählerstimme, Geräusche und
+/// Atmosphäre. Beim Loslassen des Geräuschreglers klingt ein Knopf in der neuen Lautstärke;
+/// gespeichert wird erst dann. Steht im Profil und in der Pause.
 class TonEinstellungen extends StatelessWidget {
   const TonEinstellungen({super.key});
 
@@ -25,47 +51,32 @@ class TonEinstellungen extends StatelessWidget {
       builder: (context, _) {
         final an = k.an.value;
         final (effekte, atmosphaere) = k.lautstaerke.value;
-        Widget regler(String titel, double wert, ValueChanged<double> setze, VoidCallback fertig) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(titel, style: MPapierSchrift.text.copyWith(color: an ? MRoh.tinte : MRoh.tinteLeise)),
-                Semantics(
-                  label: titel,
-                  child: MPapierRegler(
-                    child: Slider(
-                      value: wert,
-                      onChanged: an ? setze : null,
-                      onChangeEnd: an ? (_) => fertig() : null,
-                      semanticFormatterCallback: (v) => '${(v * 100).round()} %',
-                    ),
-                  ),
-                ),
-              ],
-            );
+        void sichern(double _) => k.setzeLautstaerke(speichern: true);
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              children: [
-                Expanded(child: Text(l.ton_titel, style: MPapierSchrift.ueberschrift)),
-                MSchalter(
-                  wert: an,
-                  onChanged: (w) => unawaited(k.schalten(w)),
-                  semantik: an ? l.ton_an : l.ton_aus,
-                  symbolAn: Icons.volume_up_rounded,
-                  symbolAus: Icons.volume_off_rounded,
-                ),
-              ],
+            EinstellungsKopf(
+              l.ton_titel,
+              rechts: MSchalter(
+                wert: an,
+                onChanged: (w) => unawaited(k.schalten(w)),
+                semantik: an ? l.ton_an : l.ton_aus,
+                symbolAn: Icons.volume_up_rounded,
+                symbolAus: Icons.volume_off_rounded,
+              ),
             ),
-            const SizedBox(height: MMass.s8),
-            regler(l.ton_musik, k.musikLautstaerke.value, (v) => k.setzeLautstaerke(musik: v), () => k.setzeLautstaerke(speichern: true)),
-            regler(l.ton_stimme, k.stimmeLautstaerke.value, (v) => k.setzeLautstaerke(stimme: v), () => k.setzeLautstaerke(speichern: true)),
-            regler(l.ton_effekte, effekte, (v) => k.setzeLautstaerke(effekte: v), () {
-              k.setzeLautstaerke(speichern: true);
-              k.spiele('knopf');
-            }),
-            regler(l.ton_atmosphaere, atmosphaere, (v) => k.setzeLautstaerke(atmosphaere: v), () => k.setzeLautstaerke(speichern: true)),
+            for (final (titel, wert, setze, fertig) in <(String, double, ValueChanged<double>, ValueChanged<double>)>[
+              (l.ton_musik, k.musikLautstaerke.value, (v) => k.setzeLautstaerke(musik: v), sichern),
+              (l.ton_stimme, k.stimmeLautstaerke.value, (v) => k.setzeLautstaerke(stimme: v), sichern),
+              (l.ton_effekte, effekte, (v) => k.setzeLautstaerke(effekte: v), (v) {
+                sichern(v);
+                k.spiele('knopf');
+              }),
+              (l.ton_atmosphaere, atmosphaere, (v) => k.setzeLautstaerke(atmosphaere: v), sichern),
+            ])
+              MReglerZeile(text: titel, wert: wert, onChanged: an ? setze : null, onChangeEnd: an ? fertig : null),
+            const SizedBox(height: MMass.s4),
             const KlangtextSchalter(),
           ],
         );
@@ -82,11 +93,11 @@ class HandyEinstellungen extends StatelessWidget {
   Widget build(BuildContext context) => const Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [TonEinstellungen(), SizedBox(height: MMass.s8), KlareSchriftSchalter()],
+        children: [TonEinstellungen(), KlareSchriftSchalter()],
       );
 }
 
-/// „Klare Schrift“ als Zeile auf Papier. Steht am Rechner in [BildschirmEinstellungen], am Handy unter dem Ton.
+/// „Klare Schrift“ als Zeile. Steht am Rechner in [BildschirmEinstellungen], am Handy unter dem Ton.
 class KlareSchriftSchalter extends StatelessWidget {
   const KlareSchriftSchalter({super.key});
 
@@ -108,7 +119,7 @@ class KlareSchriftSchalter extends StatelessWidget {
   }
 }
 
-/// Bildschirm auf Papier: Vollbild (nur am Rechner), weniger Bewegung, Größe der Oberfläche und die Tasten.
+/// Bildschirm: Vollbild (nur am Rechner), weniger Bewegung, Größe der Oberfläche und die Tasten.
 class BildschirmEinstellungen extends StatelessWidget {
   const BildschirmEinstellungen({super.key, this.protokoll = false});
 
@@ -138,8 +149,7 @@ class BildschirmEinstellungen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.rechner_titel, style: MPapierSchrift.ueberschrift),
-            const SizedBox(height: MMass.s8),
+            EinstellungsKopf(l.rechner_titel),
             if (Rechner.aktiv)
               MSchalterZeile(
                 text: l.rechner_vollbild,
@@ -158,38 +168,31 @@ class BildschirmEinstellungen extends StatelessWidget {
               symbolAus: Icons.directions_run_rounded,
             ),
             const KlareSchriftSchalter(),
-            const SizedBox(height: MMass.s8),
-            Text(l.rechner_groesse, style: MPapierSchrift.text),
-            Semantics(
-              label: l.rechner_groesse,
-              child: MPapierRegler(
-                child: Slider(
-                  value: (stufe < 0 ? 1 : stufe).toDouble(),
-                  max: Rechner.groessen.length - 1,
-                  divisions: Rechner.groessen.length - 1,
-                  onChanged: (v) => unawaited(r.setzeGroesse(Rechner.groessen[v.round()])),
-                  semanticFormatterCallback: (v) => '${(Rechner.groessen[v.round()] * 100).round()} %',
-                ),
-              ),
+            MReglerZeile(
+              text: l.rechner_groesse,
+              wert: (stufe < 0 ? 1 : stufe).toDouble(),
+              max: Rechner.groessen.length - 1,
+              stufen: Rechner.groessen.length - 1,
+              onChanged: (v) => unawaited(r.setzeGroesse(Rechner.groessen[v.round()])),
+              anzeige: (v) => '${(Rechner.groessen[v.round()] * 100).round()} %',
             ),
             if (Eingabe.tastatur) ...[
-              const SizedBox(height: MMass.s12),
-              Text(l.rechner_tasten, style: MPapierSchrift.zwischentitel),
-              const SizedBox(height: MMass.s8),
+              const SizedBox(height: MMass.s24),
+              EinstellungsKopf(l.rechner_tasten),
               for (final (taste, pad, wirkung) in tasten)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Row(
                     children: [
                       SizedBox(width: 92, child: Align(alignment: Alignment.centerLeft, child: MTaste(taste, pad: pad))),
-                      Expanded(child: Text(wirkung, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise))),
+                      Expanded(child: Text(wirkung, style: MPapierSchrift.leise)),
                     ],
                   ),
                 ),
             ],
             if (protokoll && Rechner.aktiv) ...[
               const SizedBox(height: MMass.s12),
-              Text(l.protokoll_text, style: MPapierSchrift.text.copyWith(fontSize: 15, color: MRoh.tinteLeise)),
+              Text(l.protokoll_text, style: MPapierSchrift.leise),
               const SizedBox(height: MMass.s8),
               Align(
                 alignment: Alignment.centerLeft,

@@ -1,15 +1,20 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:mordakte_netz/mordakte_netz.dart';
 import 'package:provider/provider.dart';
 
+import '../abend/online/nacht_seite.dart';
+import '../abend/online/online_teile.dart' show CodeFeld, CodeKacheln;
+import '../detektei/dienstausweis.dart' show ausruestungAussehen, detektivAussehen;
+import '../detektei/schreibtisch.dart' show TintenBalken;
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../netz/relay_einstellung.dart';
 import '../stil/stil.dart';
 import 'spielstand.dart';
+import 'umzug_bild.dart';
 import 'wach_bleiben.dart';
 
 enum _Schritt { wahl, warten, vergleichen, senden, gesendet, code, holen, uebernehmen, uebernommen }
@@ -155,36 +160,63 @@ class _UmzugSeiteState extends State<UmzugSeite> with WachBleiben {
 
   // --- Aussehen ----------------------------------------------------------------
 
+  LookDef _aussehen(String text) => ausruestungAussehen(Spielstand.info(text).ausruestung);
+
+  /// Links das alte, rechts das neue Gerät, so weit wie der Umzug ist.
+  Widget _bild() {
+    final ich = detektivAussehen(context.read<MetaStore>());
+    final kommt = _angekommen == null ? null : _aussehen(_angekommen!);
+    return switch (_schritt) {
+      _Schritt.wahl => UmzugBild(alt: ich, neu: null),
+      _Schritt.warten || _Schritt.vergleichen => UmzugBild(alt: ich, neu: ich, unterwegs: true),
+      _Schritt.senden => UmzugBild(alt: ich, neu: ich, anteil: _fortschritt, unterwegs: true),
+      _Schritt.gesendet => UmzugBild(alt: ich, neu: ich, anteil: 1),
+      _Schritt.code => const UmzugBild(alt: null, neu: null),
+      _Schritt.holen => UmzugBild(alt: null, neu: null, anteil: _fortschritt, unterwegs: true),
+      _Schritt.uebernehmen => UmzugBild(alt: kommt, neu: kommt, anteil: 1),
+      _Schritt.uebernommen => UmzugBild(alt: ich, neu: ich, anteil: 1),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final fertig = _schritt == _Schritt.gesendet || _schritt == _Schritt.uebernommen;
-    return Scaffold(
-      backgroundColor: MFarben.von(context).grund,
-      body: MRahmen(
-        titel: l.umzug_titel,
-        aktionen: [
-          if (fertig)
-            MKnopf(text: l.umzug_fertig, icon: Icons.check_rounded, onPressed: () => Navigator.of(context).pop())
-          else
-            MKnopf(
-              text: _schritt == _Schritt.wahl ? l.common_back : l.common_cancel,
-              art: MKnopfArt.zweit,
-              icon: Icons.arrow_back_rounded,
-              onPressed: () => _schritt == _Schritt.wahl ? Navigator.of(context).pop() : _zuruecksetzen(),
-            ),
-          ..._hauptknopf(l),
-        ],
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (_fehler case final fehler?)
-              Padding(
-                padding: const EdgeInsets.only(bottom: MMass.s16),
-                child: Semantics(liveRegion: true, child: _tafel([_text(fehler)], akzent: MFarben.von(context).akzent)),
+    return MKulisse(
+      bild: 3,
+      offen: 0.25,
+      child: Scaffold(
+        backgroundColor: MFarben.von(context).grund,
+        body: NachtSeite(
+          titel: l.umzug_titel,
+          hoehe: 0.36,
+          figur: KeyedSubtree(key: const ValueKey('geraete'), child: _bild()),
+          aktionen: [
+            if (fertig)
+              MKnopf(text: l.umzug_fertig, icon: Icons.check_rounded, onPressed: () => Navigator.of(context).pop())
+            else
+              MKnopf(
+                text: _schritt == _Schritt.wahl ? l.common_back : l.common_cancel,
+                art: MKnopfArt.zweit,
+                icon: Icons.arrow_back_rounded,
+                onPressed: () => _schritt == _Schritt.wahl ? Navigator.of(context).pop() : _zuruecksetzen(),
               ),
-            ..._inhalt(l),
+            ..._hauptknopf(l),
           ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_fehler case final fehler?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: MMass.s24),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: MBlatt(randFarbe: MFarben.von(context).signal, padding: const EdgeInsets.all(MMass.s16), child: _text(fehler)),
+                  ),
+                ),
+              ..._inhalt(l),
+            ],
+          ),
         ),
       ),
     );
@@ -200,95 +232,72 @@ class _UmzugSeiteState extends State<UmzugSeite> with WachBleiben {
         _ => const [],
       };
 
-  List<Widget> _inhalt(L l) {
-    final s = MSchrift.von(context);
-    return switch (_schritt) {
-      _Schritt.wahl => [
-          _tafel([
-            Text(l.umzug_senden_titel, style: s.ueberschrift),
-            _text(l.umzug_senden_hinweis),
-            MKnopf(text: l.umzug_senden_knopf, icon: Icons.upload_rounded, breit: true, onPressed: _anbieten),
-          ]),
-          const SizedBox(height: MMass.s16),
-          _tafel([
-            Text(l.umzug_holen_titel, style: s.ueberschrift),
-            _text(l.umzug_holen_hinweis),
-            MKnopf(text: l.umzug_holen_knopf, icon: Icons.download_rounded, breit: true, onPressed: () => setState(() {
-              _schritt = _Schritt.code;
-              _fehler = null;
-            })),
-          ]),
-          if (_vorheriger case final v?) ...[
-            const SizedBox(height: MMass.s16),
-            _tafel([
-              Text(l.umzug_vorher_titel, style: s.ueberschrift),
-              _text(_info(l, v)),
-              MKnopf(text: l.umzug_vorher_knopf, art: MKnopfArt.zweit, icon: Icons.history_rounded, breit: true, onPressed: () => _uebernimm(v)),
-            ]),
-          ],
-        ],
-      _Schritt.warten => _sender == null
-          ? [_laedt(l.umzug_verbinde)]
-          : [
-              _tafel([_text(l.umzug_code_zeigen), _gross(raumCodeAnzeige(_sender!.code)), _text(l.umzug_code_wartet)]),
-            ],
-      _Schritt.vergleichen => [
-          _tafel([_text(l.umzug_zahl_frage), _gross(_gegenueber!.pruefzahl), _text(l.umzug_zahl_hinweis)]),
-        ],
-      _Schritt.senden => [_laedt(l.umzug_sendet, _fortschritt)],
-      _Schritt.gesendet => [
-          _tafel([Text(l.umzug_gesendet_titel, style: s.ueberschrift), _text(l.umzug_gesendet)]),
-        ],
-      _Schritt.code => [
-          _tafel([
-            _text(l.umzug_code_eingeben),
-            TextField(
-              key: const ValueKey('umzug-code'),
-              controller: _eingabe,
-              autofocus: true,
-              autocorrect: false,
-              enableSuggestions: false,
-              textAlign: TextAlign.center,
-              textCapitalization: TextCapitalization.characters,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _hole(),
-              inputFormatters: [
-                TextInputFormatter.withFunction((_, neu) {
-                  final roh = neu.text.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
-                  final text = raumCodeAnzeige(roh.length > 6 ? roh.substring(0, 6) : roh);
-                  return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+  List<Widget> _inhalt(L l) => switch (_schritt) {
+        _Schritt.wahl => [
+            _weg(l.umzug_senden_titel, l.umzug_senden_hinweis, MKnopf(text: l.umzug_senden_knopf, icon: Icons.upload_rounded, onPressed: _anbieten)),
+            const SizedBox(height: MMass.s32),
+            _weg(
+              l.umzug_holen_titel,
+              l.umzug_holen_hinweis,
+              MKnopf(
+                text: l.umzug_holen_knopf,
+                art: MKnopfArt.zweit,
+                icon: Icons.download_rounded,
+                onPressed: () => setState(() {
+                  _schritt = _Schritt.code;
+                  _fehler = null;
                 }),
-              ],
-              style: s.aufmacher.copyWith(letterSpacing: 4),
-              decoration: InputDecoration(hintText: l.online_code_platzhalter, hintStyle: s.aufmacher.copyWith(letterSpacing: 4, color: MFarben.von(context).papierLeise.withValues(alpha: 0.4))),
+              ),
             ),
-          ]),
-        ],
-      _Schritt.holen => _empfaenger == null
-          ? [_laedt(l.umzug_verbinde)]
-          : _fortschritt > 0
-              ? [_laedt(l.umzug_holt, _fortschritt)]
-              : [
-                  _tafel([_text(l.umzug_zahl_zeigen), _gross(_empfaenger!.pruefzahl)]),
-                ],
-      _Schritt.uebernehmen => [
-          _tafel([Text(l.umzug_angekommen, style: s.ueberschrift), _text(_info(l, _angekommen!))]),
-          ..._eigener(l),
-        ],
-      _Schritt.uebernommen => [
-          _tafel([Text(l.umzug_uebernommen_titel, style: s.ueberschrift), _text(l.umzug_uebernommen)]),
-        ],
-    };
-  }
+            if (_vorheriger case final v?) ...[
+              const SizedBox(height: MMass.s32),
+              _weg(l.umzug_vorher_titel, _info(l, v), MKnopf(text: l.umzug_vorher_knopf, art: MKnopfArt.zweit, icon: Icons.history_rounded, onPressed: () => _uebernimm(v))),
+            ],
+          ],
+        _Schritt.warten => _sender == null
+            ? [_laedt(l.umzug_verbinde)]
+            : [
+                _text(l.umzug_code_zeigen),
+                _kacheln(raumCodeAnzeige(_sender!.code)),
+                _text(l.umzug_code_wartet, leise: true),
+              ],
+        _Schritt.vergleichen => [
+            _ueberschrift(l.umzug_zahl_frage),
+            _kacheln(_gegenueber!.pruefzahl),
+            _text(l.umzug_zahl_hinweis),
+          ],
+        _Schritt.senden => [_laedt(l.umzug_sendet, _fortschritt)],
+        _Schritt.gesendet => [_ueberschrift(l.umzug_gesendet_titel), _text(l.umzug_gesendet)],
+        _Schritt.code => [
+            _ueberschrift(l.umzug_code_eingeben),
+            const SizedBox(height: MMass.s8),
+            CodeFeld(feldKey: const ValueKey('umzug-code'), controller: _eingabe, semantik: l.umzug_code_eingeben, autofocus: true, onVoll: _hole),
+          ],
+        _Schritt.holen => _empfaenger == null
+            ? [_laedt(l.umzug_verbinde)]
+            : _fortschritt > 0
+                ? [_laedt(l.umzug_holt, _fortschritt)]
+                : [_text(l.umzug_zahl_zeigen), _kacheln(_empfaenger!.pruefzahl)],
+        _Schritt.uebernehmen => [
+            _ueberschrift(l.umzug_angekommen),
+            _text(_info(l, _angekommen!)),
+            ..._eigener(l),
+          ],
+        _Schritt.uebernommen => [_ueberschrift(l.umzug_uebernommen_titel), _text(l.umzug_uebernommen)],
+      };
 
   /// Warnung vor dem Ersetzen, wenn auf diesem Gerät schon gespielt wurde.
   List<Widget> _eigener(L l) {
     final m = context.read<MetaStore>();
-    final eigen = (name: m.name, rang: m.rank, abende: m.akten.values.fold(0, (a, s) => a + s.gespielt));
+    final eigen = (name: m.name, rang: m.rank, abende: m.akten.values.fold(0, (a, s) => a + s.gespielt), ausruestung: m.loadout);
     if (!Spielstand.belegt(eigen)) return const [];
     return [
-      const SizedBox(height: MMass.s16),
-      _tafel([_text(l.umzug_ersetzt(l.umzug_info(eigen.name ?? l.umzug_ohne_name, l.rankName(eigen.rang), eigen.abende)))], akzent: MFarben.von(context).akzent),
+      const SizedBox(height: MMass.s20),
+      MBlatt(
+        randFarbe: MFarben.von(context).signal,
+        padding: const EdgeInsets.all(MMass.s16),
+        child: _text(l.umzug_ersetzt(l.umzug_info(eigen.name ?? l.umzug_ohne_name, l.rankName(eigen.rang), eigen.abende))),
+      ),
     ];
   }
 
@@ -297,26 +306,37 @@ class _UmzugSeiteState extends State<UmzugSeite> with WachBleiben {
     return l.umzug_info(i.name ?? l.umzug_ohne_name, l.rankName(i.rang), i.abende);
   }
 
-  Widget _tafel(List<Widget> teile, {Color? akzent}) => MTafel(
-        akzent: akzent,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, t) in teile.indexed) ...[if (i > 0) const SizedBox(height: MMass.s12), t],
-          ],
+  Widget _ueberschrift(String text) => Padding(
+        padding: const EdgeInsets.only(bottom: MMass.s8),
+        child: Semantics(header: true, child: MGanzeWorte(text, stil: MSchrift.von(context).ueberschrift, minimum: 18)),
+      );
+
+  Widget _text(String text, {bool leise = false}) => Text(text, style: leise ? MSchrift.von(context).leise : MSchrift.von(context).text);
+
+  Widget _weg(String titel, String text, Widget knopf) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _ueberschrift(titel),
+          _text(text),
+          const SizedBox(height: MMass.s16),
+          Align(alignment: Alignment.centerLeft, child: knopf),
+        ],
+      );
+
+  /// Code oder Prüfzahl als große Kacheln, zum Ablesen über den Tisch.
+  Widget _kacheln(String text) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: MMass.s20),
+        child: Semantics(
+          label: text,
+          child: CodeKacheln(zeichen: text.replaceAll('-', ''), anzahl: text.contains('-') ? 6 : text.length),
         ),
       );
 
-  Widget _text(String text) => Text(text, style: MSchrift.von(context).text);
-
-  /// Code oder Prüfzahl, groß genug zum Ablesen über den Tisch.
-  Widget _gross(String text) => FittedBox(
-        fit: BoxFit.scaleDown,
-        child: SelectableText(text, style: MSchrift.von(context).aufmacher.copyWith(fontSize: 56, letterSpacing: 6)),
+  Widget _laedt(String text, [double? wert]) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(liveRegion: true, child: _ueberschrift(text)),
+          if (wert != null) TintenBalken(wert: wert, hoehe: 12),
+        ],
       );
-
-  Widget _laedt(String text, [double? wert]) => _tafel([
-        Semantics(liveRegion: true, child: _text(text)),
-        LinearProgressIndicator(value: wert, minHeight: 4, color: MFarben.von(context).akzent, backgroundColor: MFarben.von(context).papierLeise.withValues(alpha: 0.25)),
-      ]);
 }

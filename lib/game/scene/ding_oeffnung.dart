@@ -9,7 +9,7 @@ import 'palette.dart';
 
 /// Was hinter einer Tür, in einer Lade oder unter einem Deckel zu sehen ist.
 /// Immer Alltägliches: Nichts davon ist eine Spur oder soll so aussehen.
-enum Fuellung { kleider, waesche, geschirr, vorrat, akten, papiere, stoffe, werkzeug, stroh, frost, blech, pendel, wertsachen, saiten, leer }
+enum Fuellung { kleider, waesche, geschirr, vorrat, akten, papiere, stoffe, werkzeug, stroh, frost, blech, pendel, wertsachen, saiten, vale, leer }
 
 /// Woraus eine Tür ist.
 enum _Blatt { holz, spiegel, blech, glas, bild }
@@ -31,10 +31,13 @@ class _Raum extends _Teil {
 
 /// Türflügel: Das Scharnier sitzt bei [u0] ([links]) oder bei [u1].
 class _Fluegel extends _Teil {
-  const _Fluegel(this.u0, this.u1, this.z0, this.z1, this.v, {required this.links, this.blatt = _Blatt.holz});
+  const _Fluegel(this.u0, this.u1, this.z0, this.z1, this.v, {required this.links, this.blatt = _Blatt.holz, this.weit = 2.12});
   final double u0, u1, z0, z1, v;
   final bool links;
   final _Blatt blatt;
+
+  /// So weit (im Bogenmaß) geht er auf, wenn er sonst das Innere verdeckt.
+  final double weit;
 }
 
 /// Schublade, die um [zug] Kacheln herauskommt.
@@ -99,6 +102,11 @@ class DingOeffnung {
       _Raum(0.09, 0.91, 0.17, 1.55, 0.66, Fuellung.akten, tief: 0.46),
       _Fluegel(0.09, 0.495, 0.17, 1.55, 0.66, links: true),
       _Fluegel(0.505, 0.91, 0.17, 1.55, 0.66, links: false),
+    ],
+    'valeschrank': [
+      _Raum(0.2, 0.8, 0.18, 1.54, 0.66, Fuellung.vale, tief: 0.2),
+      _Fluegel(0.2, 0.498, 0.18, 1.54, 0.66, links: true, weit: 2.6),
+      _Fluegel(0.502, 0.8, 0.18, 1.54, 0.66, links: false, weit: 2.6),
     ],
     'seekiste': [_Deckel(0.06, 0.2, 0.94, 0.8, 0.42, Fuellung.stoffe, futter: Color(0xFF7A6A4A))],
     'radiokommode': [
@@ -248,6 +256,7 @@ class DingOeffnung {
       'fridge' => eigen ?? const Color(0xFFD8D2C2),
       'eisschrank' => const Color(0xFFA77B47),
       'siegelschrank' => const Color(0xFF3E2A20),
+      'valeschrank' => const Color(0xFF4A2F22),
       'seekiste' => const Color(0xFF4F6A6C),
       'umzugskisten' => const Color(0xFFB58A58),
       'zettelkuehlschrank' => const Color(0xFFCFDCCB),
@@ -360,7 +369,7 @@ class DingOeffnung {
     final w = t.u1 - t.u0;
     // Der Flügel, der dem Betrachter das Innere verdecken würde, geht weiter auf.
     final fern = t.links == pen.east;
-    final a = g * (fern ? 2.12 : 1.86);
+    final a = g * (fern ? t.weit : 1.86);
     final s = t.links ? 1.0 : -1.0;
     final uh = t.links ? t.u0 : t.u1;
     final du = s * math.cos(a), dv = math.sin(a);
@@ -763,6 +772,49 @@ class DingOeffnung {
         }
       case Fuellung.stoffe || Fuellung.stroh || Fuellung.werkzeug || Fuellung.frost || Fuellung.saiten:
         _stehend(c, Fuellung.waesche, r, f, rng);
+      case Fuellung.vale:
+        // Oben fünf dicke Mappen, darunter fünf schmale Bücher, unten Galoschen.
+        final oben = r.top + h * 0.66, mitte = r.top + h * 0.33;
+        brett(oben);
+        brett(mitte);
+        const mappen = [Color(0xFFB98F52), Color(0xFF8C6A4A), Color(0xFFC7A469), Color(0xFF7E7A5A), Color(0xFFA87C4E)];
+        for (final (i, col) in mappen.indexed) {
+          final m = Rect.fromLTWH(r.left + b * (0.045 + i * 0.186), oben, b * 0.166, h * (0.235 + (i % 3) * 0.012));
+          c
+            ..drawRect(m, Paint()..shader = Gradient.linear(m.centerLeft, m.centerRight, [shade(col, 0.2), shade(col, -0.25)]))
+            ..drawRect(Rect.fromLTRB(m.left + m.width * 0.2, m.bottom - 0.13, m.right - m.width * 0.2, m.bottom - 0.06), Paint()..color = _papier)
+            ..drawLine(Offset(m.left, m.top + m.height * 0.3), Offset(m.right, m.top + m.height * 0.3), _strich(const Color(0xFF7C2F36), 0.012));
+          for (var k = 0; k < 3; k++) {
+            c.drawLine(Offset(m.left + m.width * (0.25 + k * 0.22), m.bottom), Offset(m.left + m.width * (0.3 + k * 0.22), m.bottom + 0.012 + k % 2 * 0.008), _strich(_papier, 0.012));
+          }
+        }
+        const buecher = [Color(0xFF2F4A5E), Color(0xFF7A2F38), Color(0xFF3F5A44), Color(0xFF5A3F5E), Color(0xFF9A7A3A)];
+        for (final (i, col) in buecher.indexed) {
+          final m = Rect.fromLTWH(0, 0, b * 0.082, h * (0.2 + (i * 2 % 3) * 0.012));
+          c.save();
+          c.translate(r.left + b * (0.1 + i * 0.1), mitte);
+          // Das letzte lehnt sich an.
+          if (i == 4) c.rotate(0.24);
+          c
+            ..drawRect(m, Paint()..shader = Gradient.linear(m.centerLeft, m.centerRight, [shade(col, 0.22), shade(col, -0.2)]))
+            ..drawLine(Offset(0.004, m.bottom - 0.05), Offset(m.right - 0.004, m.bottom - 0.05), _strich(_brass, 0.009))
+            ..drawLine(Offset(0.004, 0.045), Offset(m.right - 0.004, 0.045), _strich(_brass, 0.009))
+            ..restore();
+        }
+        for (final (i, u) in const [0.2, 0.52].indexed) {
+          final x = r.left + b * u, w = b * 0.3;
+          final schuh = Path()
+            ..moveTo(x, r.top)
+            ..lineTo(x + w, r.top)
+            ..quadraticBezierTo(x + w * 1.05, r.top + 0.07, x + w * 0.72, r.top + 0.085)
+            ..quadraticBezierTo(x + w * 0.5, r.top + 0.09, x + w * 0.42, r.top + 0.15)
+            ..lineTo(x + w * 0.02, r.top + 0.14)
+            ..close();
+          c
+            ..drawPath(schuh, Paint()..color = shade(const Color(0xFF2A2D31), i == 0 ? 0 : 0.08))
+            ..drawPath(Path()..moveTo(x + w * 0.5, r.top + 0.088)..quadraticBezierTo(x + w * 0.8, r.top + 0.085, x + w * 0.94, r.top + 0.045), _strich(const Color(0xAADCE6EC), 0.012))
+            ..drawLine(Offset(x + w * 0.05, r.top + 0.135), Offset(x + w * 0.38, r.top + 0.143), _strich(const Color(0xFF8E3A34), 0.018));
+        }
       case Fuellung.leer:
         break;
     }
@@ -842,7 +894,7 @@ class DingOeffnung {
         for (var i = 0; i < 12; i++) {
           pen.box(u(i / 12 + 0.02), v(0.42), u(i / 12 + 0.055), v(0.56), z + 0.02, z + 0.06, const Color(0xFFEDE6D4));
         }
-      case Fuellung.geschirr || Fuellung.kleider || Fuellung.vorrat || Fuellung.blech || Fuellung.pendel || Fuellung.wertsachen:
+      case Fuellung.geschirr || Fuellung.kleider || Fuellung.vorrat || Fuellung.blech || Fuellung.pendel || Fuellung.wertsachen || Fuellung.vale:
         _liegend(pen, Fuellung.stoffe, u0, v0, u1, v1, z, f, rng);
       case Fuellung.leer:
         pen.topRect(u0, v0, u1, v1, z - 0.05, pen.fill(shade(f, -0.55)));

@@ -99,13 +99,15 @@ class _AbendSeiteState extends State<AbendSeite> {
     final s = _sitzung;
     if (s == null) return;
     final klasse = s.detektivKlasse ?? context.read<MetaStore>().loadout.cls;
-    _halter.beende(AbendAbschluss(
-      abendId: s.abendId,
-      ergebnis: s.abendErgebnis(rolle: s.detektivAmGeraet ? 'klasse:$klasse' : null),
-      punkte: s.spiel.punkte,
-      endeName: s.ende.name,
-      umstand: AbendUmstand(solo: s.solo, online: s is GastgeberSitzung, lang: s.lang),
-    ));
+    _halter.beende(
+      AbendAbschluss(
+        abendId: s.abendId,
+        ergebnis: s.abendErgebnis(rolle: s.detektivAmGeraet ? 'klasse:$klasse' : null),
+        punkte: s.spiel.punkte,
+        endeName: s.ende.name,
+        umstand: AbendUmstand(solo: s.solo, online: s is GastgeberSitzung, lang: s.lang),
+      ),
+    );
     context.go(Routes.abendBelohnung);
   }
 
@@ -158,9 +160,9 @@ class _AbendSeiteState extends State<AbendSeite> {
             body: ErsthinweisBereich(
               stand: context.read<MetaStore>(),
               child: switch (s) {
-              null => const PartyMeldung(fehler: false),
-              GastgeberSitzung() => GastgeberAblauf(sitzung: s, onEnde: _zurBelohnung),
-              _ => Column(
+                null => const PartyMeldung(fehler: false),
+                GastgeberSitzung() => GastgeberAblauf(sitzung: s, onEnde: _zurBelohnung),
+                _ => Column(
                   children: [
                     _AbendLeiste(
                       onPressed: _pause,
@@ -180,7 +182,10 @@ class _AbendSeiteState extends State<AbendSeite> {
                       child: MediaQuery.removePadding(
                         context: context,
                         removeTop: true,
-                        child: TickerMode(enabled: !_pausiert, child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung)),
+                        child: TickerMode(
+                          enabled: !_pausiert,
+                          child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung),
+                        ),
                       ),
                     ),
                   ],
@@ -194,13 +199,18 @@ class _AbendSeiteState extends State<AbendSeite> {
   }
 }
 
-/// Rand eines leisen Knopfs der Leiste um den Text: Polster und Symbol.
-const _knopfRand = 22.0 * 2 + 20 + MMass.s8;
+/// Rand eines Knopfs der Leiste um den Text: Polster und Symbol.
+const _knopfRand = 12.0 * 2 + 21 + MMass.s8;
+
+TextStyle get _leistenSchrift => MRohSchrift.knopf.copyWith(fontSize: 16, letterSpacing: 0.6);
 
 /// Breite von [text] in der Schrift leiser Knöpfe, in einer Zeile.
 double _breite(BuildContext context, String text) {
-  final stil = MRohSchrift.schreibmaschine.copyWith(fontSize: 15, letterSpacing: 0.6);
-  final tp = TextPainter(text: TextSpan(text: text, style: stil), textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context))..layout();
+  final tp = TextPainter(
+    text: TextSpan(text: text.toUpperCase(), style: _leistenSchrift),
+    textDirection: TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
   final breite = tp.width;
   tp.dispose();
   return breite;
@@ -226,7 +236,7 @@ FutureOr<bool> abendVerlassen(BuildContext context, AbendHalter halter) async {
 }
 
 /// Schmale Leiste über dem Abend (Solo und reihum) mit der „Pause“
-/// und der Detektivkarte: die Lederkante des Schreibtischs mit einer Messinglinie.
+/// und der Detektivkarte, in der Nachtfarbe der Akte: Die Szene darunter beginnt ohne Kante.
 class _AbendLeiste extends StatelessWidget {
   const _AbendLeiste({required this.onPressed, required this.onDetektivKarte, required this.onUebersicht});
 
@@ -240,81 +250,103 @@ class _AbendLeiste extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color.lerp(MRoh.leder, f.grund, 0.35)!, f.grund2],
-        ),
-        border: Border(bottom: BorderSide(color: MRoh.messingMitte.withValues(alpha: 0.35))),
-        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 6, offset: Offset(0, 2))],
-      ),
+    return ColoredBox(
+      color: MFarben.von(context).grund,
       child: SafeArea(
         bottom: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: MMass.s4),
-          child: LayoutBuilder(builder: (context, box) {
-            final l = L.of(context);
-            final karte = MKnopf(text: l.detektiv_karte_oeffnen, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: onDetektivKarte);
-            if (MRahmen.doppelseite(context)) {
-              // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
-              return Row(
-                children: [
-                  karte,
-                  MNebensache(
-                    child: MKnopf(
-                      key: const ValueKey('wer-macht-was'),
-                      text: l.rollen_uebersicht_oeffnen,
-                      art: MKnopfArt.leise,
-                      icon: Icons.groups_outlined,
-                      onPressed: onUebersicht,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final l = L.of(context);
+              final karte = _LeistenKnopf(text: l.detektiv_karte_oeffnen, icon: Icons.badge_rounded, onPressed: onDetektivKarte);
+              if (MRahmen.doppelseite(context)) {
+                // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
+                return Row(
+                  children: [
+                    karte,
+                    MNebensache(
+                      child: _LeistenKnopf(key: const ValueKey('wer-macht-was'), text: l.rollen_uebersicht_oeffnen, icon: Icons.groups_rounded, onPressed: onUebersicht),
                     ),
-                  ),
-                  const Spacer(),
-                  MKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, art: MKnopfArt.leise, icon: Icons.pause_rounded, onPressed: onPressed),
+                    const Spacer(),
+                    _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed),
+                  ],
+                );
+              }
+              final uebersicht = MNebensache(
+                child: IconButton(
+                  key: const ValueKey('wer-macht-was'),
+                  tooltip: l.rollen_uebersicht_oeffnen,
+                  onPressed: onUebersicht,
+                  icon: const Icon(Icons.groups_rounded),
+                  color: MRoh.papier,
+                  constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+                ),
+              );
+              final pause = _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed);
+              // Passen beide Texte ganz neben das Zeichen, steht alles in einer Zeile.
+              final texte = [l.detektiv_karte_oeffnen, l.abend_pause];
+              final ganz = texte.fold(0.0, (b, t) => b + _breite(context, t) + _knopfRand);
+              if (ganz <= box.maxWidth - MMass.tippflaeche) return Row(children: [karte, const Spacer(), uebersicht, pause]);
+              // Sonst steht die Pause nur als Zeichen da: Eine Zeile lässt dem Abend den Platz.
+              final zeichen = IconButton(
+                key: const ValueKey('abend-pause'),
+                tooltip: l.abend_pause,
+                onPressed: onPressed,
+                icon: const Icon(Icons.pause_rounded),
+                color: MRoh.papier,
+                constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+              );
+              final links = Align(alignment: Alignment.centerLeft, child: karte);
+              if (_laengstesWort(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
+                return Row(
+                  children: [
+                    Expanded(child: links),
+                    uebersicht,
+                    zeichen,
+                  ],
+                );
+              }
+              // Sehr schmal und mit großer Schrift bräche ihr langes Wort mitten durch:
+              // Dann steht die Detektivkarte allein in der ersten Zeile.
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  links,
+                  Row(children: [uebersicht, const Spacer(), zeichen]),
                 ],
               );
-            }
-            final uebersicht = MNebensache(
-              child: IconButton(
-                key: const ValueKey('wer-macht-was'),
-                tooltip: l.rollen_uebersicht_oeffnen,
-                onPressed: onUebersicht,
-                icon: const Icon(Icons.groups_outlined),
-                color: MRoh.messingHell,
-                constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
-              ),
-            );
-            final pause = MKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, art: MKnopfArt.leise, icon: Icons.pause_rounded, onPressed: onPressed);
-            // Passen beide Texte ganz neben das Zeichen, steht alles in einer Zeile.
-            final texte = [l.detektiv_karte_oeffnen, l.abend_pause];
-            final ganz = texte.fold(0.0, (b, t) => b + _breite(context, t) + _knopfRand);
-            if (ganz <= box.maxWidth - MMass.tippflaeche) return Row(children: [karte, const Spacer(), uebersicht, pause]);
-            // Sonst steht die Pause nur als Zeichen da: Eine Zeile lässt dem Abend den Platz.
-            final zeichen = IconButton(
-              key: const ValueKey('abend-pause'),
-              tooltip: l.abend_pause,
-              onPressed: onPressed,
-              icon: const Icon(Icons.pause_rounded),
-              color: MRoh.messingHell,
-              constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
-            );
-            final links = Align(alignment: Alignment.centerLeft, child: karte);
-            if (_laengstesWort(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
-              return Row(children: [Expanded(child: links), uebersicht, zeichen]);
-            }
-            // Sehr schmal und mit großer Schrift bräche ihr langes Wort mitten durch:
-            // Dann steht die Detektivkarte allein in der ersten Zeile.
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [links, Row(children: [uebersicht, const Spacer(), zeichen])],
-            );
-          }),
+            },
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Ein Knopf der Leiste: Zeichen und Wort ohne Fläche, beim Zeigen im Signalton.
+class _LeistenKnopf extends StatelessWidget {
+  const _LeistenKnopf({super.key, required this.text, required this.icon, required this.onPressed});
+
+  final String text;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return TextButton.icon(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: MRoh.papier,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        minimumSize: const Size(MMass.tippflaeche, MMass.tippflaeche),
+        shape: const RoundedRectangleBorder(),
+        textStyle: _leistenSchrift,
+      ).copyWith(foregroundColor: WidgetStateProperty.resolveWith((z) => z.contains(WidgetState.hovered) || z.contains(WidgetState.focused) ? f.akzentHell : MRoh.papier)),
+      icon: Icon(icon, size: 21, color: f.akzent),
+      label: Text(text),
     );
   }
 }

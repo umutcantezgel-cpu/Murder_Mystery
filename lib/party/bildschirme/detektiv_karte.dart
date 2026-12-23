@@ -103,7 +103,6 @@ Future<void> zeigeDetektivKarte(BuildContext context, PartySitzung sitzung) {
   Klang.instanz.spiele('blatt', laut: 0.7);
   return showDialog<void>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) {
       final l = _de;
       return MKarteikartenDialog(

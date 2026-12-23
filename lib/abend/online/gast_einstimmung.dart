@@ -56,9 +56,6 @@ class GastEinstimmung extends StatelessWidget {
     final blatt = text is String
         ? MBlatt(
             key: const ValueKey('gast-einstimmung-vorlesetext'),
-            klammer: true,
-            neigung: 0.004,
-            samen: text.length,
             padding: const EdgeInsets.fromLTRB(22, 30, 22, 20),
             child: MGanzeWorte(text, stil: MPapierSchrift.erzaehler, minimum: 14),
           )

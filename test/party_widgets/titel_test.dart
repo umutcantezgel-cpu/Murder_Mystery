@@ -49,9 +49,7 @@ void main() {
     spieleBis(s, PartyPhase.intro);
     await t.pumpWidget(rahmen(IntroBildschirm(sitzung: s)));
     expect(s.erzaehler, isNotEmpty);
-    for (final k in s.erzaehler) {
-      expect(find.text(s.text(k)), findsOneWidget, reason: k);
-    }
+    await erzaehlerSpricht(t, s.erzaehler.map(s.text));
   });
 
   testWidgets('Weiter im Intro beginnt die erste Runde', (t) async {
@@ -69,9 +67,7 @@ void main() {
     spieleBis(s, PartyPhase.bonus, runde: 1);
     await t.pumpWidget(rahmen(ResuemeeBildschirm(sitzung: s)));
     expect(s.erzaehler, hasLength(2));
-    for (final k in s.erzaehler) {
-      expect(find.text(s.text(k)), findsOneWidget, reason: k);
-    }
+    await erzaehlerSpricht(t, s.erzaehler.map(s.text));
   });
 
   testWidgets('Bonus nennt nicht, ob der Hinweis wahr, neutral oder falsch ist', (t) async {
