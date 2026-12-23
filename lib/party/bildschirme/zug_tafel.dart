@@ -64,7 +64,8 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
         children: [
           MGanzwortText(s.ui('ui.zug.wuerfel'), style: t.titel),
           const SizedBox(height: 8),
-          Text(s.ui('ui.zug.pate', {'name': s.wuerfelPate}), style: t.text),
+          // Allein und online geht das Gerät nicht herum.
+          if (!s.solo && !s.online) Text(s.ui('ui.zug.pate', {'name': s.wuerfelPate}), style: t.text),
           const SizedBox(height: 18),
           _Chancenzettel(sitzung: s, vorschau: v),
           if (v.garantie) ...[

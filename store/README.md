@@ -16,6 +16,11 @@ Der Ablauf **Store-Pakete** (`.github/workflows/stores.yml`) baut das Play-Paket
 Store-Bilder. Er läuft bei Änderungen an `android/`, `ios/` und `store/` und jederzeit von Hand (Actions →
 Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts“.
 
+Die Abläufe **Abend auf Android** und **Abend auf iPhone und iPad** spielen die App im Emulator und im Simulator einmal
+durch, vom Namen bis zur Druckmappe, und legen von jedem Schritt ein Bild unter „Artifacts“ ab. Das zeigt, ob sie auf
+einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handys. Der Spieler dazu steht in
+`tool/geraet/abend_spielen.dart`.
+
 ## Bis zum Launch: was nur der Besitzer tun kann
 
 1. **Angaben eintragen.** `store/recht/betreiber.json` ausfüllen (Name, Anschrift, E-Mail, Anbieter der Webseite),
