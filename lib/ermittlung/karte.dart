@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
+import '../game/scene/ding_oeffnung.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
 import '../l10n/sprache.dart';
@@ -17,7 +18,7 @@ import 'stand.dart';
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
 class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
-  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel}) : super(daten, const _KeinAbend()) {
+  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     final (x, y) = stand.stelle ?? platz(stand.kapitel.start) ?? (detektivX, detektivY);
     stelleDetektiv(x, y);
@@ -30,6 +31,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   /// Eine Stelle oder Person ist erreicht (Kennung im Kapitel).
   final void Function({Stelle? stelle, String? person}) onZiel;
+
+  /// Ein Möbel, eine Lampe oder eine Tür wurde benutzt und hat etwas zu sagen.
+  final void Function(Ertrag e)? onDing;
 
   late final Timer _timer;
   late final ScenarioDef _welt;
@@ -50,6 +54,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   /// Freie Kachel zu einem Platz: ein Ort liegt schon frei, vor ein Möbelstück
   /// stellt man sich.
   (double, double)? platz(Platz p) {
+    if (daten.kanon.graph.tueren[p.ort] case final t?) return _vorTuer(t);
     final z = _punkt(p);
     if (z == null || raster.canStand(z.$1, z.$2, Tuning.playerRadius)) return z;
     (double, double)? best;
@@ -68,10 +73,22 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     return best;
   }
 
+  /// Vor einer Tür: auf der Seite, auf der man schon ist, sonst dort, von wo sie aufgeht.
+  (double, double)? _vorTuer(Tuer t) {
+    final hier = raumHier, seite = hier == t.nach ? t.nach : t.von;
+    final k = t.kacheln.first;
+    for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]) {
+      final x = k.x + dx + 0.5, y = k.y + dy + 0.5;
+      if (daten.kanon.graph.raumAn(x, y)?.id == seite && raster.canStand(x, y, Tuning.playerRadius)) return (x, y);
+    }
+    return null;
+  }
+
   (double, double)? _punkt(Platz p) {
     final ort = p.ort;
     if (ort == null) return (p.x, p.y);
     if (daten.kanon.graph.orte[ort] case final o?) return (o.x, o.y);
+    if (daten.kanon.graph.tueren[ort] case final t?) return (t.kacheln.first.x + 0.5, t.kacheln.first.y + 0.5);
     return switch (daten.kanon.graph.einrichtung[ort]) { null => null, final e => (e.x + 0.5, e.y + 0.5) };
   }
 
@@ -82,6 +99,12 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   }
 
   String? get raumHier => daten.kanon.graph.raumAn(detektivX, detektivY)?.id;
+
+  /// Kommt man hinein? Nicht, solange alle Türen dorthin verschlossen sind.
+  bool betretbar(String raum) {
+    final tueren = daten.kanon.graph.tueren.values.where((t) => t.von == raum || t.nach == raum);
+    return raum == raumHier || tueren.isEmpty || tueren.any((t) => !stand.verschlossen(t.id));
+  }
 
   /// Geht ohne Weg in einen Raum: an den ersten Ort darin.
   void geheIn(String raum) {
@@ -166,7 +189,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste.
   @override
   Map<String, ZielArt> get wahl {
-    if (_still) return const {};
+    if (_still || schleichen != null) return const {};
     final sicht = sichtbareRaeume(detektivX, detektivY);
     bool da(Platz p) => sicht == null || sicht.contains(raumVon(p));
     return {
@@ -198,6 +221,65 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   @override
   List<Offset> get kameraZiele => const [];
 
+  // --- Möbel, Lampen, Türen ----------------------------------------------------
+
+  static const _lichter = {'lamp', 'candles', 'fireplace', 'tv', 'radio'};
+
+  /// Womit man nichts öffnet, sondern nur nachsieht.
+  static const _weich = {'sofa', 'armchair', 'seat', 'bed', 'bookshelf'};
+
+  /// Kachel → Kennung und Art aller Dinge, die sich benutzen lassen.
+  late final Map<(int, int), ({String id, String name, PropDef? moebel})> _dinge = () {
+    final g = daten.kanon.graph;
+    final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
+    return {
+      for (final e in g.einrichtung.values)
+        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
+      for (final t in g.tueren.values)
+        if (stand.kapitel.dinge.containsKey(t.id))
+          for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
+    };
+  }();
+
+  /// Möbel, an denen etwas untersucht wurde, bleiben offen stehen.
+  bool _untersucht(String id) => stand.kapitel.stellen.any((s) => s.platz.ort == id && stand.weiss('stelle:${s.id}'));
+
+  DingStand? _dingStand(({String id, String name, PropDef? moebel}) d) {
+    if (stand.verschlossen(d.id)) return DingStand.verschlossen;
+    final anders = stand.umgelegt(d.id);
+    final p = d.moebel;
+    if (p == null) return (stand.kapitel.dinge[d.id]?.stand == 'offen') != anders ? DingStand.offen : null;
+    if (DingOeffnung.kann(p)) return (stand.kapitel.dinge[d.id]?.stand == 'offen' || _untersucht(d.id)) != anders ? DingStand.offen : null;
+    return (stand.kapitel.dinge[d.id]?.stand == 'aus') != anders ? DingStand.aus : null;
+  }
+
+  @override
+  Map<(int, int), DingStand> get dinge => entsorgt ? const {} : {for (final MapEntry(:key, :value) in _dinge.entries) key: ?_dingStand(value)};
+
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) {
+    final d = _still ? null : _dinge[(x, y)];
+    if (d == null) return null;
+    final s = _dingStand(d), l = oberflaeche, p = d.moebel;
+    return (
+      name: d.name,
+      aktion: switch (s) {
+        DingStand.verschlossen => l.ermittlung_ding_probieren,
+        _ when p != null && !DingOeffnung.kann(p) => s == DingStand.aus ? l.ermittlung_ding_licht_an : l.ermittlung_ding_licht_aus,
+        DingStand.offen => p != null && _weich.contains(p.type) ? l.ermittlung_ding_aufraeumen : l.ermittlung_ding_schliessen,
+        _ => p != null && _weich.contains(p.type) ? l.ermittlung_ding_nachsehen : l.ermittlung_ding_oeffnen,
+      },
+    );
+  }
+
+  @override
+  void benutzeDing(int x, int y) {
+    final d = _still || entsorgt ? null : _dinge[(x, y)];
+    if (d == null) return;
+    final e = stand.benutze(d.id);
+    if (e.zeilen.isNotEmpty || e.neu.isNotEmpty) onDing?.call(e);
+  }
+
   // --- Eingabe -----------------------------------------------------------------
 
   @override
@@ -211,20 +293,20 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   @override
   void send(Command command) {
-    if (_still || entsorgt || command is! Interact) return;
+    if (_still || entsorgt || schleichen != null || command is! Interact) return;
     if (stand.stellen.where((s) => s.id == command.target).firstOrNull case final s?) return onZiel(stelle: s);
     final person = _person(command.target);
     if (stand.personen.containsKey(person)) onZiel(person: person);
   }
 
   @override
-  String? npcAktion(String npcId) => stand.kapitel.gespraechMit.containsKey(_person(npcId)) || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
+  String? npcAktion(String npcId) => schleichen != null ? null : stand.kapitel.gespraechMit.containsKey(_person(npcId)) || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
 
   @override
   bool npcUntersuchen(String npcId) => false;
 
   @override
-  String? hotspotAktion(String hotspotId) => oberflaeche.ziel_untersuchen;
+  String? hotspotAktion(String hotspotId) => schleichen == null ? oberflaeche.ziel_untersuchen : null;
 
   @override
   bool get eingabeGesperrt => _still;

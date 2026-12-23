@@ -97,6 +97,27 @@ class ErmittlungsStand extends ChangeNotifier {
     return _gib(h.gibt, h.zeilen, dazu: 'griff:${s.id}.${h.id}');
   }
 
+  // --- Möbel, Lampen, Türen ----------------------------------------------------
+
+  /// Was nicht mehr so steht wie zu Beginn des Kapitels.
+  final Set<String> _umgelegt = {};
+
+  bool umgelegt(String ding) => _umgelegt.contains(ding);
+
+  bool verschlossen(String ding) => switch (kapitel.dinge[ding]) { null => false, final d => !_gilt(d.schluessel) };
+
+  /// Öffnet oder schließt, löscht oder zündet an. Verschlossenes gibt nicht nach.
+  Ertrag benutze(String ding) {
+    final d = kapitel.dinge[ding];
+    if (verschlossen(ding)) return (zeilen: d!.fehlt, neu: const []);
+    if (!_umgelegt.remove(ding)) _umgelegt.add(ding);
+    if (d == null || weiss('ding:$ding')) {
+      notifyListeners();
+      return (zeilen: const [], neu: const []);
+    }
+    return _gib(d.gibt, d.zeilen, dazu: 'ding:$ding');
+  }
+
   /// Wer gerade wo ist: die Plätze des Kapitels, verändert durch die Ereignisse.
   Map<String, Platz> get personen {
     final aus = {...kapitel.personen};
@@ -202,6 +223,13 @@ class ErmittlungsStand extends ChangeNotifier {
   Ertrag loese(Raetsel r, {Set<String> gefunden = const {}}) {
     _raetsel.remove(r.id);
     return _gib([...r.gibt, for (final f in gefunden) ...?r.funde[f]], r.geloest, dazu: 'raetsel:${r.id}');
+  }
+
+  /// Beim Belauschen oder Folgen bemerkt worden: Die Leute erinnern sich daran
+  /// (`wenn=entdeckt:<rätsel>`), der Weg bleibt trotzdem offen.
+  void entdeckt(String raetsel) {
+    fehler++;
+    merke('entdeckt:$raetsel');
   }
 
   /// Zwischenstand eines Rätsels, damit nichts verloren geht.
@@ -312,6 +340,7 @@ class ErmittlungsStand extends ChangeNotifier {
         if (_hilfen.isNotEmpty) 'hilfen': _hilfen,
         if (_raetsel.isNotEmpty) 'raetsel': _raetsel,
         if (_bericht.isNotEmpty) 'bericht': _bericht,
+        if (_umgelegt.isNotEmpty) 'dinge': _umgelegt.toList(),
         'fehler': fehler,
         'sekunden': sekunden,
         if (stelle case (final x, final y)) 'stelle': [x, y],
@@ -320,6 +349,7 @@ class ErmittlungsStand extends ChangeNotifier {
   void _lies(Json j) {
     _merkmale.addAll((j['merkmale'] as List? ?? const []).cast<String>());
     _ungelesen.addAll((j['ungelesen'] as List? ?? const []).cast<String>());
+    _umgelegt.addAll((j['dinge'] as List? ?? const []).cast<String>());
     for (final e in ((j['verhoer'] as Map?) ?? const {}).entries) {
       final l = (e.value as List).cast<int>();
       final v = kapitel.verhoere.where((v) => v.id == e.key).firstOrNull;

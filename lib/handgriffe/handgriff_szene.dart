@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'brief.dart';
+import 'dietrich.dart';
 import 'handgriff.dart';
 import 'nahaufnahme.dart';
 import 'tathergang.dart';
+import 'tresor.dart';
 
 export 'handgriff.dart';
 
@@ -32,6 +34,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.dietrich => Dietrich(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tresor => Tresor(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

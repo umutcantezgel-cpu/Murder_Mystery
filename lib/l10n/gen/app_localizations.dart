@@ -10591,6 +10591,48 @@ abstract class L {
   /// **'Ansprechen'**
   String get ermittlung_sprechen;
 
+  /// No description provided for @ermittlung_ding_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get ermittlung_ding_oeffnen;
+
+  /// No description provided for @ermittlung_ding_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get ermittlung_ding_schliessen;
+
+  /// No description provided for @ermittlung_ding_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get ermittlung_ding_nachsehen;
+
+  /// No description provided for @ermittlung_ding_aufraeumen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufräumen'**
+  String get ermittlung_ding_aufraeumen;
+
+  /// No description provided for @ermittlung_ding_licht_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get ermittlung_ding_licht_aus;
+
+  /// No description provided for @ermittlung_ding_licht_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht an'**
+  String get ermittlung_ding_licht_an;
+
+  /// No description provided for @ermittlung_ding_probieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Rütteln'**
+  String get ermittlung_ding_probieren;
+
   /// No description provided for @ermittlung_verhoer.
   ///
   /// In de, this message translates to:
@@ -11173,11 +11215,185 @@ abstract class L {
   /// **'{name} war um diese Zeit nicht hier.'**
   String handgriff_tipp_weg(String name);
 
+  /// Hilfe beim Schlossknacken, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Halte einen Stift gedrückt und schieb ihn langsam hoch.'**
+  String get handgriff_dietrich_hilfe;
+
+  /// Schlossknacken: dieser Stift ist noch nicht dran
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
+  String get handgriff_dietrich_locker;
+
+  /// Schlossknacken: der Stift ist hoch genug
+  ///
+  /// In de, this message translates to:
+  /// **'Klick. Jetzt loslassen.'**
+  String get handgriff_dietrich_klick;
+
+  /// Schlossknacken: der Stift wurde zu hoch gedrückt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit. Ein Stift ist wieder gefallen.'**
+  String get handgriff_dietrich_zuweit;
+
+  /// Tipp beim Schlossknacken
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stift klemmt. Schieb ihn bis zur Linie.'**
+  String get handgriff_tipp_stift;
+
+  /// Hilfe am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh langsam und achte auf den lauten Klick.'**
+  String get handgriff_tresor_hilfe;
+
+  /// Hilfe am Tresor, wenn man die Zahlen kennt
+  ///
+  /// In de, this message translates to:
+  /// **'Stell die Zahlen nacheinander ein.'**
+  String get handgriff_tresor_code;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach rechts drehen'**
+  String get handgriff_tresor_rechts;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach links drehen'**
+  String get handgriff_tresor_links;
+
+  /// Knopf am Tresor: diese Zahl gilt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier'**
+  String get handgriff_tresor_nehmen;
+
+  /// Tresor: eine Zahl ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zahl sitzt. Jetzt andersherum.'**
+  String get handgriff_tresor_sitzt;
+
+  /// Tresor: das war nicht die richtige Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier klickt nichts. Such weiter.'**
+  String get handgriff_tresor_nichts;
+
+  /// Tresor: die Zahlenfolge stimmt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Der Griff sitzt fest. Noch einmal von vorn.'**
+  String get handgriff_tresor_falsch;
+
+  /// Tresor: das Rad wird zu schnell gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schnell. So hörst du nichts.'**
+  String get handgriff_tresor_schnell;
+
+  /// Knopf und Überschrift: was man schon weiß
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen'**
+  String get handgriff_notizen;
+
+  /// Tipp am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Lausch zwischen {von} und {bis}.'**
+  String handgriff_tipp_zahl(String von, String bis);
+
+  /// Tipp am Tresor, wenn man die Zahlen kennen kann
+  ///
+  /// In de, this message translates to:
+  /// **'Die {nr}. Zahl ist {zahl}.'**
+  String handgriff_tipp_code(String nr, String zahl);
+
   /// Handgriff: so viele Spuren sind gefunden
   ///
   /// In de, this message translates to:
   /// **'{n} von {m}'**
   String handgriff_stand(int n, int m);
+
+  /// No description provided for @ermittlung_luecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Lücke'**
+  String get ermittlung_luecke;
+
+  /// Belauschen: noch zu weit weg, man versteht nichts
+  ///
+  /// In de, this message translates to:
+  /// **'Geh näher heran, aber bleib aus den gelben Blickfeldern.'**
+  String get schleichen_lauschen_naeher;
+
+  /// Belauschen: nah genug, bevor das erste Wort fällt
+  ///
+  /// In de, this message translates to:
+  /// **'Du verstehst jedes Wort. Bleib, wo du bist.'**
+  String get schleichen_lauschen_weiter;
+
+  /// Belauschen und Folgen: Warnung kurz vor einem Blick
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich dreht sich jemand um!'**
+  String get schleichen_gleich;
+
+  /// Belauschen und Folgen: Der Detektiv wird gerade gesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Weg aus dem Blickfeld, schnell!'**
+  String get schleichen_gesehen;
+
+  /// Folgen: alles in Ordnung
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib dran, aber nicht zu dicht.'**
+  String get schleichen_folgen_weiter;
+
+  /// Folgen: Die Person ist weit voraus
+  ///
+  /// In de, this message translates to:
+  /// **'Beeil dich, sonst ist {name} weg.'**
+  String schleichen_folgen_naeher(String name);
+
+  /// Folgen: Die Person ist fast außer Reichweite
+  ///
+  /// In de, this message translates to:
+  /// **'Du verlierst {name}. Folge den Fußspuren!'**
+  String schleichen_folgen_kalt(String name);
+
+  /// Belauschen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast alles gehört.'**
+  String get schleichen_belauscht;
+
+  /// Folgen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du weißt jetzt, wohin {name} wollte.'**
+  String schleichen_gefolgt(String name);
+
+  /// Belauschen und Folgen: Ende, entdeckt
+  ///
+  /// In de, this message translates to:
+  /// **'Man hat dich bemerkt.'**
+  String get schleichen_entdeckt;
+
+  /// Folgen: Ende, Spur verloren
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist verschwunden.'**
+  String schleichen_verloren(String name);
 
   /// Große Geschichte: Knopf vor dem ersten Kapitel
   ///

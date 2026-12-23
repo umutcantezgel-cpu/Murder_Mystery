@@ -55,6 +55,9 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
 
   Offset get zeiger;
 
+  /// Einheiten je Sekunde, mit denen die Pfeiltasten den Zeiger führen.
+  double get tastenTempo => 46;
+
   /// Neue Maße: die ganze Fläche und der Teil, den keine Leiste verdeckt.
   void vermessen(Rect frei, Size pixel, double dichte);
   void druecke(Offset p) {}
@@ -86,7 +89,7 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
       double achse(LogicalKeyboardKey minus, LogicalKeyboardKey plus) => (_tasten.contains(plus) ? 1.0 : 0) - (_tasten.contains(minus) ? 1 : 0);
       final d = Offset(achse(LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight), achse(LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown));
       if (d != Offset.zero) {
-        final p = zeiger + d / d.distance * dt * 46;
+        final p = zeiger + d / d.distance * dt * tastenTempo;
         _ziehe(Offset(p.dx.clamp(0, flaeche.width), p.dy.clamp(0, flaeche.height)));
       }
     }

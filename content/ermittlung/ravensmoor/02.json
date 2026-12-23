@@ -1239,7 +1239,7 @@
       },
       {
        "wer": "zofe",
-       "text": "Einen Brief. Ich habe ihn hinaufgetragen. Ungelesen! Ich habe die Post der Lady nie angerührt."
+       "text": "Einen Brief. Ich habe ihn hinaufgetragen. Er war zu, als ich ihn bekam. Und er war zu, als ich ihn abgab."
       },
       "Sie wird rot bis unter die Haube."
      ],
@@ -1330,7 +1330,7 @@
      "zeilen": [
       {
        "wer": "anwalt",
-       "text": "Den Namen wollte er mir um Mitternacht nennen. Streng genommen weiß ich ihn also nicht."
+       "text": "Den Namen wollte er mir um Mitternacht nennen. Streng genommen hat er es also nie getan."
       },
       {
        "wer": "ich",
@@ -1368,7 +1368,7 @@
      "zeilen": [
       {
        "wer": "anwalt",
-       "text": "Mit niemandem, streng genommen. Mr Julian grüßte mich eben vor dem Portal. Er suchte frische Luft."
+       "text": "In so einer Nacht spricht man nicht. Man stammelt. Mr Julian grüßte mich eben vor dem Portal. Er suchte frische Luft."
       },
       {
        "wer": "ich",
@@ -1376,7 +1376,7 @@
       },
       {
        "wer": "anwalt",
-       "text": "Von Julians Geldsorgen weiß ich nichts. Ich vertrete nur Lord Edmund."
+       "text": "Zu Julians Geldsorgen sage ich nichts. Ich vertrete nur Lord Edmund."
       },
       {
        "wer": "ich",
@@ -1397,7 +1397,7 @@
       "Die Schere in seiner Westentasche klickt. Vielleicht ist es auch die Uhrkette.",
       {
        "wer": "anwalt",
-       "text": "Ein Brief? Davon ist mir nichts bekannt. Menschen kündigen gern Briefe an. Die wenigsten schreiben sie."
+       "text": "Ein Brief? Menschen kündigen gern Briefe an. Die wenigsten schreiben sie."
       }
      ]
     },
@@ -1787,7 +1787,7 @@
      "zeilen": [
       {
        "wer": "koechin",
-       "text": "Siebenundzwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf."
+       "text": "Zwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf."
       },
       {
        "wer": "koechin",
@@ -1876,7 +1876,7 @@
      "zeilen": [
       {
        "wer": "gaertner",
-       "text": "Als er sechs war, hat er mir geholfen, Zwiebeln zu setzen. Verkehrt herum. Sie sind trotzdem gekommen."
+       "text": "In meinem ersten Jahr wollte er mir helfen, Zwiebeln zu setzen. Hat sie alle verkehrt herum gesteckt. Sie sind trotzdem gekommen."
       },
       {
        "wer": "gaertner",
@@ -2446,7 +2446,7 @@
   {
    "id": "e_ende",
    "zeilen": [
-    "Der Regen wird leiser. Irgendwo oben geht eine Tür, sehr vorsichtig, und auf der siebten Stufe knarrt es.",
+    "Der Regen wird leiser. Irgendwo geht eine Tür, sehr vorsichtig, und eine Diele knarrt.",
     "Du bläst die Lampe aus und wartest."
    ],
    "wenn": [

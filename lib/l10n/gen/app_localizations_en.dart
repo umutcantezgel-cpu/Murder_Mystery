@@ -6237,6 +6237,27 @@ class LEn extends L {
   String get ermittlung_sprechen => 'Talk';
 
   @override
+  String get ermittlung_ding_oeffnen => 'Open';
+
+  @override
+  String get ermittlung_ding_schliessen => 'Close';
+
+  @override
+  String get ermittlung_ding_nachsehen => 'Look inside';
+
+  @override
+  String get ermittlung_ding_aufraeumen => 'Tidy up';
+
+  @override
+  String get ermittlung_ding_licht_aus => 'Light out';
+
+  @override
+  String get ermittlung_ding_licht_an => 'Light on';
+
+  @override
+  String get ermittlung_ding_probieren => 'Rattle it';
+
+  @override
   String get ermittlung_verhoer => 'Confront';
 
   @override
@@ -6592,8 +6613,115 @@ class LEn extends L {
   }
 
   @override
+  String get handgriff_dietrich_hilfe =>
+      'Press and hold a pin, then push it up slowly.';
+
+  @override
+  String get handgriff_dietrich_locker =>
+      'This one is still loose. Another pin is stuck.';
+
+  @override
+  String get handgriff_dietrich_klick => 'Click. Let go now.';
+
+  @override
+  String get handgriff_dietrich_zuweit => 'Too far. A pin has dropped again.';
+
+  @override
+  String get handgriff_tipp_stift =>
+      'This pin is stuck. Push it up to the line.';
+
+  @override
+  String get handgriff_tresor_hilfe =>
+      'Turn slowly and listen for the loud click.';
+
+  @override
+  String get handgriff_tresor_code => 'Dial the numbers one after another.';
+
+  @override
+  String get handgriff_tresor_rechts => 'Turn right';
+
+  @override
+  String get handgriff_tresor_links => 'Turn left';
+
+  @override
+  String get handgriff_tresor_nehmen => 'Here';
+
+  @override
+  String get handgriff_tresor_sitzt =>
+      'The number is set. Now turn the other way.';
+
+  @override
+  String get handgriff_tresor_nichts => 'Nothing clicks here. Keep looking.';
+
+  @override
+  String get handgriff_tresor_falsch =>
+      'The handle will not move. Start again.';
+
+  @override
+  String get handgriff_tresor_schnell => 'Too fast. You cannot hear a thing.';
+
+  @override
+  String get handgriff_notizen => 'Notes';
+
+  @override
+  String handgriff_tipp_zahl(String von, String bis) {
+    return 'Listen between $von and $bis.';
+  }
+
+  @override
+  String handgriff_tipp_code(String nr, String zahl) {
+    return 'Number $nr is $zahl.';
+  }
+
+  @override
   String handgriff_stand(int n, int m) {
     return '$n of $m';
+  }
+
+  @override
+  String get ermittlung_luecke => 'Gap';
+
+  @override
+  String get schleichen_lauschen_naeher =>
+      'Move closer, but stay out of the yellow lines of sight.';
+
+  @override
+  String get schleichen_lauschen_weiter =>
+      'You can hear every word. Stay where you are.';
+
+  @override
+  String get schleichen_gleich => 'Someone is about to turn round!';
+
+  @override
+  String get schleichen_gesehen => 'Get out of sight, quickly!';
+
+  @override
+  String get schleichen_folgen_weiter => 'Keep following, but not too close.';
+
+  @override
+  String schleichen_folgen_naeher(String name) {
+    return 'Hurry, or $name will be gone.';
+  }
+
+  @override
+  String schleichen_folgen_kalt(String name) {
+    return 'You are losing $name. Follow the footprints!';
+  }
+
+  @override
+  String get schleichen_belauscht => 'You heard everything.';
+
+  @override
+  String schleichen_gefolgt(String name) {
+    return 'Now you know where $name was going.';
+  }
+
+  @override
+  String get schleichen_entdeckt => 'You have been noticed.';
+
+  @override
+  String schleichen_verloren(String name) {
+    return '$name has vanished.';
   }
 
   @override

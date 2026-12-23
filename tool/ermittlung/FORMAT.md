@@ -196,6 +196,48 @@ die Uhr
 ```
 `wer=2`: In die Lücke `{wer}` gehört das zweite Wort der Liste. Mehrere Lücken können dieselbe Liste nutzen.
 
+## Möbel, Lampen, Türen
+Alles, was in der Spielwelt aufgeht oder leuchtet, lässt sich ohne Eintrag öffnen, schließen, löschen und anzünden. Mit `@ding` bekommt ein Möbel oder eine Tür (Kennung aus `einrichtung` oder `tueren` im Raumplan der Akte) eine Bedeutung:
+```
+@ding tuer_kitchen_cellar zu=f_schluessel
+! Abgeschlossen. Dahinter tropft es.
+= Locked. Something is dripping behind it.
+@ding cabinet_9_8 gibt=f_kappe
+Zwischen den Tischdecken liegt eine einzelne Socke. Sie sieht aus, als hätte sie Pläne.
+= Among the tablecloths lies a single sock. It looks as if it has plans.
+@ding lamp_8_1 aus
+```
+- Der Text steht da, wenn man es zum ersten Mal benutzt; `! ` sagt, was man merkt, solange es verschlossen ist (`zu=` nennt, was gelten muss, damit es aufgeht).
+- Zustand zu Beginn: `offen` oder `aus`. In Räume, deren Türen alle verschlossen sind, führt auch „Wohin?“ nicht; Stellen darin brauchen dasselbe `wenn=`.
+- Eine Stelle an einem Möbel oder an einer Tür (`ort=tuer_…`) geht vor: Dann öffnet man über die Stelle, und das Möbel bleibt danach offen stehen.
+- Vier bis sechs kleine Überraschungen je Kapitel lohnen sich. Wer in Schränke sieht, soll etwas finden.
+
+## Belauschen und Folgen
+Ein Rätsel mit `art=schleichen` läuft in der Spielwelt selbst: Man duckt sich hinter Sofas und Schränke, hört Wort für Wort mit oder folgt jemandem durchs Haus. Es hängt wie jedes Rätsel an einem `+griff … raetsel=…`. Regeln und alle Felder: `docs/SPIELWELT.md`.
+```
+@raetsel l_crane art=schleichen gibt=f_x
+# Stimmen am Kamin
+= Voices by the fire
+Mr Crane und Tilly stehen am Kamin. Sie haben dich nicht gehört.
+= Mr Crane and Tilly are standing by the fire. They haven't heard you.
+$ art: "belauschen"
+$ ort: "am_salonkamin"
+$ leute: ["anwalt", "zofe"]
+$ schwer: "leicht"
+$ ich: "am_laeufer"
++saetze
+anwalt: Eine Schere vergisst nichts.
+= A pair of scissors forgets nothing.
++entdeckt
+anwalt: Suchen Sie etwas?
+= Are you looking for something?
+! Was man danach denkt.
+= …
+```
+- Folgen: `$ art: "folgen"`, `$ wer: "zofe"`, `$ start: "am_salonkamin"`, `$ weg: ["table_14_10", {"ort": "tuer_hall_dining", "pause": 2, "umdrehen": true}]`, dazu `+verloren`.
+- `ich` stellt den Detektiv zu Beginn dorthin. Wer mitmacht, muss im Kapitel irgendwo stehen.
+- Wer entdeckt wird, darf es noch einmal versuchen. `wenn=entdeckt:l_crane` lässt die Leute später darauf zurückkommen: kein Muss, aber ein Vergnügen.
+
 ## Umfang und Ton
 Ziel sind 45 bis 60 Minuten: rund 4.500 Wörter, 15 bis 25 Stellen, drei bis vier Rätsel, ein bis zwei Verhöre, zwei bis vier Schlüsse, eine Entscheidung. Kein Fehler versperrt den Weg, jedes Ziel hat zwei bis drei Hilfen. Sätze kurz halten, sie werden später vorgelesen. Keine Gedankenstriche, kein Alkohol, nichts Gerauchtes, kein Blut.
 
@@ -230,6 +272,8 @@ Was man daran versteht.
 - Listen: `+fund id was=… x=… y=… sicht=… noetig=nein gibt=f_x`, `+ding was=… lose=ja ueber=id`, `+zier …`, `+stelle id` (die Zeile mit `- ` muss wörtlich im deutschen und im englischen Text stehen), `+abdruck id x=… y=… person=butler`, `+karte butler`, `+platz id ort=…`. `# ` ist der Name, eine Zeile ohne Zeichen der Text.
 - `gibt=` an einem Fund, einer Stelle oder einem Abdruck gilt nur, wenn man genau das gefunden hat; `gibt=` am Rätsel gilt immer.
 - Tathergang: `$ figuren: ["butler","zofe"]`, `+aussagen` mit einer `- `-Zeile je Satz und je Uhrzeit ein `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, darin der Satz zum Augenblick und Einwände mit `! butler: …`. `-` heißt „nicht hier“, wer fehlt, darf überall stehen.
+
+- Schloss: `$ handgriff: "dietrich"`, `$ stifte: 5`. Tresor: `$ handgriff: "tresor"`, `$ folge: [72, 18, 45]`, `+notizen` mit `- `-Zeilen, `+inhalt was=brief x=… y=…`.
 
 ## Tote, frühere Kapitel, Sprache
 - `tot=edmund` im Kopf: Die Figur liegt auf der Karte und spricht nicht mehr.

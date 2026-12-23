@@ -22,7 +22,7 @@ Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
 Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
 (1 ist die übliche Größe), `dreh` sind Grad, Farben sechsstellig ohne `#`.
 Übersetzt werden: `titel`, `auftrag`, `frage`, `ende`, `name`, `text`, `kopf`, `gruss`, `worte`,
-`aussagen` und die Texte in `einwaende`.
+`aussagen`, `notizen` und die Texte in `einwaende`.
 
 Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
 `flutter test tool/bild/handgriff_bogen_test.dart` (Bilder in `build/bild/`,
@@ -115,3 +115,35 @@ ein Platz, eine Liste erlaubter Plätze oder `-` für „nicht hier“. Wer dort
 darf überall stehen. `einwaende` je Figur: der Satz, der beim Widerspruch erscheint
 (sonst „20:40: Tilly war woanders.“), er soll begründen und nicht die Lösung
 nennen. `haltung` je Figur: `liegt` oder `geduckt`.
+
+## `dietrich`: ein Schloss knacken
+
+Man sieht ins aufgeschnittene Schloss. Immer nur ein Stift klemmt; den hebt man
+langsam, bis es klickt, und lässt los. Lockere Stifte federn zurück. Zu weit
+gedrückt, fällt der zuletzt gesetzte wieder.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben; aus der `id` folgt, welcher Stift wann klemmt |
+| `stifte` | 3 bis 7, sonst 4 |
+| `schwer` | `leicht`, `mittel` (sonst) oder `schwer`: wie genau man treffen muss |
+| `schloss` | `messing` (sonst), `eisen`, `silber`; oder eine eigene `farbe` |
+| `grund`, `grundfarbe` | die Tür, sonst `dielen` |
+
+## `tresor`: ein Drehrad öffnen
+
+Nach Gehör: langsam drehen, abwechselnd rechts und links herum, bis der
+Papierstreifen laut ausschlägt, dann „Hier“. Zwei dumpfe Stellen täuschen. Oder
+mit `gehoer: false`: Man kennt die Folge aus dem Fall und stellt sie ein, geprüft
+wird erst nach der letzten Zahl.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `folge` | die Zahlen (0 bis 99) oder Buchstaben, 2 bis 5 |
+| `buchstaben` | `true`: A bis Z auf dem Rad, etwa für ein Lösungswort. In der Übersetzung bleibt die Folge gleich, das Wort muss dort also auch aufgehen |
+| `marken` | Zahl der Striche, sonst 100 |
+| `gehoer` | `false`: kein Lauschen, die Folge steckt im Fall |
+| `notizen` | Sätze zum Nachlesen, etwa Hinweise auf die Folge |
+| `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
+| `farbe`, `innenfarbe` | Tür und Samt im Innern |

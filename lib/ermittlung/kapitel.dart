@@ -218,7 +218,7 @@ class Verhoer {
   final List<Zeile> falsch, abbruch, ende;
 }
 
-enum RaetselArt { schloss, reihe, zuordnen, scheibe, gitter, auswahl, handgriff }
+enum RaetselArt { schloss, reihe, zuordnen, scheibe, gitter, auswahl, handgriff, schleichen }
 
 /// Ein Rätsel; die Felder je Art liest `raetsel.dart` aus [daten].
 class Raetsel {
@@ -334,6 +334,31 @@ class Bericht {
   final Map<String, List<Wort>> listen;
 }
 
+/// Ein Möbel, eine Lampe oder eine Tür mit eigener Bedeutung. Alles andere, was
+/// aufgeht oder leuchtet, lässt sich auch ohne Eintrag benutzen.
+class Ding {
+  Ding(Json j)
+      : id = j['id'] as String,
+        stand = j['stand'] as String?,
+        schluessel = _worte(j['zu']),
+        zeilen = Zeile.liste(j['zeilen']),
+        fehlt = Zeile.liste(j['fehlt']),
+        gibt = _worte(j['gibt']);
+
+  /// Kennung aus `einrichtung` oder `tueren` des Raumplans.
+  final String id;
+
+  /// Zustand zu Beginn: `offen`, `aus` oder `null` (wie immer).
+  final String? stand;
+
+  /// Verschlossen, bis das alles gilt.
+  final List<String> schluessel;
+
+  /// Was man beim ersten Benutzen liest, und was, solange es verschlossen ist.
+  final List<Zeile> zeilen, fehlt;
+  final List<String> gibt;
+}
+
 class Kapitel {
   Kapitel(Json j)
       : id = j['id'] as String,
@@ -361,6 +386,7 @@ class Kapitel {
         ziele = _liste(j['ziele'], Ziel.new),
         ereignisse = _liste(j['ereignisse'], Ereignis.new),
         bericht = j['bericht'] == null ? null : Bericht((j['bericht'] as Map).cast<String, Object?>()),
+        dinge = {for (final d in _liste(j['dinge'], Ding.new)) d.id: d},
         ende = _worte(j['ende']) {
     if (j['format'] != 'ermittlung/1') throw FormatException('Kapitel $id: unbekanntes Format ${j['format']}');
   }
@@ -391,6 +417,7 @@ class Kapitel {
   final List<Ziel> ziele;
   final List<Ereignis> ereignisse;
   final Bericht? bericht;
+  final Map<String, Ding> dinge;
 
   /// Das Kapitel ist zu Ende, sobald das gilt (Vorgabe: der Bericht stimmt).
   final List<String> ende;

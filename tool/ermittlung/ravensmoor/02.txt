@@ -729,8 +729,8 @@ zofe: Der Abendbote. Mit dem Kahn! Um Viertel vor elf. Er sagte, die Post kommt 
 = The evening postman. By boat! At a quarter to eleven. He said the post always gets through, even if the postman has to swim.
 ich: Was brachte er?
 = What did he bring?
-zofe: Einen Brief. Ich habe ihn hinaufgetragen. Ungelesen! Ich habe die Post der Lady nie angerührt.
-= A letter. I took it upstairs. Unread! I have never touched her ladyship's post.
+zofe: Einen Brief. Ich habe ihn hinaufgetragen. Er war zu, als ich ihn bekam. Und er war zu, als ich ihn abgab.
+= A letter. I took it upstairs. It was sealed when I got it. And it was sealed when I handed it over.
 Sie wird rot bis unter die Haube.
 = She blushes right up under her cap.
 +zeige rm_scherenschnitt
@@ -780,8 +780,8 @@ anwalt: Hier, am Fenster. Ich wartete auf Lord Edmund. Doktor Marsh saß am Pult
 +thema testament wenn=f_mappe gibt=f_crane_erbe
 # Wer sollte Ravensmoor bekommen?
 = Who was to have Ravensmoor?
-anwalt: Den Namen wollte er mir um Mitternacht nennen. Streng genommen weiß ich ihn also nicht.
-= He was going to tell me the name at midnight. Strictly speaking, then, I don't know it.
+anwalt: Den Namen wollte er mir um Mitternacht nennen. Streng genommen hat er es also nie getan.
+= He was going to tell me the name at midnight. Strictly speaking, then, he never did.
 ich: Und nicht streng genommen?
 = And not strictly speaking?
 Er putzt den Kneifer. Er putzt ihn so lange, bis die Frage weg ist.
@@ -796,19 +796,19 @@ anwalt: Und ich verwalte weiterhin das Vermögen. Bis alles geordnet ist. Ordnun
 +thema julian wenn=thema:anwalt_donner
 # Haben Sie heute Nacht mit jemandem gesprochen?
 = Have you spoken to anyone tonight?
-anwalt: Mit niemandem, streng genommen. Mr Julian grüßte mich eben vor dem Portal. Er suchte frische Luft.
-= To nobody, strictly speaking. Mr Julian greeted me just now by the front door. He was looking for fresh air.
+anwalt: In so einer Nacht spricht man nicht. Man stammelt. Mr Julian grüßte mich eben vor dem Portal. Er suchte frische Luft.
+= On a night like this one doesn't speak. One stammers. Mr Julian greeted me just now by the front door. He was looking for fresh air.
 ich: Worum ging es?
 = What was it about?
-anwalt: Von Julians Geldsorgen weiß ich nichts. Ich vertrete nur Lord Edmund.
-= I know nothing of Julian's money troubles. I represent Lord Edmund alone.
+anwalt: Zu Julians Geldsorgen sage ich nichts. Ich vertrete nur Lord Edmund.
+= I have nothing to say about Julian's money troubles. I represent Lord Edmund alone.
 ich: Ich hatte nicht nach Geldsorgen gefragt.
 = I didn't ask about money troubles.
 +zeige f_brieffehlt
 Die Schere in seiner Westentasche klickt. Vielleicht ist es auch die Uhrkette.
 = The scissors in his waistcoat pocket give a click. Or perhaps it is his watch chain.
-anwalt: Ein Brief? Davon ist mir nichts bekannt. Menschen kündigen gern Briefe an. Die wenigsten schreiben sie.
-= A letter? I know of no such thing. People like to announce letters. Very few of them write any.
+anwalt: Ein Brief? Menschen kündigen gern Briefe an. Die wenigsten schreiben sie.
+= A letter? People like to announce letters. Very few of them write any.
 +zeige f_taschentuch
 anwalt: Meine sind beschriftet. Heute ist Mittwoch. Bitte.
 = Mine are labelled. Today is Wednesday. There you are.
@@ -1013,8 +1013,8 @@ koechin: Dann war es eben ein lauter Pudding.
 +thema edmund wenn=thema:koechin_donner gibt=f_eier
 # Seit wann kannten Sie Lord Edmund?
 = How long had you known Lord Edmund?
-koechin: Siebenundzwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf.
-= Twenty-seven years. On the first day he said: “The soup is cold.” On the second: “The soup is hot.” On the third he said nothing. So I knew I could stay.
+koechin: Zwanzig Jahre. Am ersten Tag hat er gesagt: „Die Suppe ist kalt.“ Am zweiten: „Die Suppe ist heiß.“ Am dritten hat er nichts gesagt. Da wusste ich, dass ich bleiben darf.
+= Twenty years. On the first day he said: “The soup is cold.” On the second: “The soup is hot.” On the third he said nothing. So I knew I could stay.
 koechin: Letzte Woche kam er herunter und fragte, wie man Eier kocht. Für zwei. Er wollte jemandem ein Frühstück machen. Er selbst! Ich hab gelacht. Hätte ich nur nicht gelacht.
 = Last week he came down and asked how to boil eggs. For two. He wanted to make someone breakfast. Him! I laughed. If only I hadn't laughed.
 +zeige f_taschentuch
@@ -1065,8 +1065,8 @@ Von seinem Bart fällt ein Tropfen.
 +thema edmund wenn=gruss:gaertner
 # Sie kannten ihn am längsten.
 = You knew him longest.
-gaertner: Als er sechs war, hat er mir geholfen, Zwiebeln zu setzen. Verkehrt herum. Sie sind trotzdem gekommen.
-= When he was six he helped me plant bulbs. Upside down. They came up all the same.
+gaertner: In meinem ersten Jahr wollte er mir helfen, Zwiebeln zu setzen. Hat sie alle verkehrt herum gesteckt. Sie sind trotzdem gekommen.
+= In my first year he wanted to help me plant bulbs. Put every one of them in upside down. They came up all the same.
 gaertner: Ich hätte ihm das einmal sagen sollen. Dass sie gekommen sind.
 = I should have told him once. That they came up.
 +zeige f_ring_fehlt
@@ -1327,8 +1327,8 @@ Am Schreibtisch fasste diese Person in {spur}.
 = by boat
 
 @ereignis e_ende wenn=bericht
-Der Regen wird leiser. Irgendwo oben geht eine Tür, sehr vorsichtig, und auf der siebten Stufe knarrt es.
-= The rain is growing quieter. Somewhere upstairs a door opens, very carefully, and there is a creak on the seventh step.
+Der Regen wird leiser. Irgendwo geht eine Tür, sehr vorsichtig, und eine Diele knarrt.
+= The rain is growing quieter. Somewhere a door opens, very carefully, and a floorboard creaks.
 Du bläst die Lampe aus und wartest.
 = You blow out the lamp and wait.
 
