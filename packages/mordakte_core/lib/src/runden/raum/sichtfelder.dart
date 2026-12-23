@@ -17,6 +17,8 @@ const raumOeffentlicheSchluessel = <String>{
   'uhr', 'dia',
   // Fassung (M7b): nur im langen Abend, Wert `lang`; nie Pfad, Salz oder Wertung.
   'fassung',
+  // Sprache der Texte des Gastgebers; nur, wenn es nicht Deutsch ist.
+  'sprache',
   // Streifzug (M7b, `raum/streifzug_modul.dart`): Stelle des Detektivs, erkundete Orte, laufendes Treffen; nur lang, rein kosmetisch.
   'streifzug',
   // Vorspiel und Morgen (M7b, `raum/rundgang_modul.dart`): Station und Karte nach R17, nie der Vorlesetext.

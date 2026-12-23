@@ -224,6 +224,7 @@ class BegleiterRaum implements AbendRaum {
       't': 'abend', 'protokoll': 1, 'spiel': sitzung.daten.fall, 'akte': sitzung.daten.fall, 'raum': raumCode,
       // Wie im Online-Raum nur beim langen Abend (M7b).
       if (sitzung.lang) 'fassung': sitzung.fassung.name,
+      if (sprache.value != 'de') 'sprache': sprache.value,
     };
     if (id == tisch) return {...kopf, 'phase': _phase, 'privat': {'spieler': id}};
     if (id != _erzaehler) throw const PartyRaumFehler('not_in_room');
