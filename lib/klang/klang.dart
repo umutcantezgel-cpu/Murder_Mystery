@@ -240,7 +240,7 @@ class Klang {
     _verborgen = ja;
     if (!_bereit) return;
     for (final h in [_atmoGriff, ..._ortGriffe.values, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
-      if (h != null) _versuche((s) => s.setPause(h, ja));
+      if (h != null) _versuche((s) => s.setPause(h, ja || h == _aufnahmeGriff && _angehalten));
     }
   }
 
@@ -474,19 +474,20 @@ class Klang {
   Timer? _stimmePause;
 
   /// Die Vorlesestimme beginnt oder endet: Musik und Atmosphäre machen Platz.
-  /// Zwischen zwei Texten bleiben sie leise, damit sie nicht aufwogen.
-  void stimmeSpricht(bool ja) {
+  /// Zwischen zwei Texten bleiben sie leise, damit sie nicht aufwogen. [allein]:
+  /// Die Aufnahme bringt ihre eigene Musik mit, alles andere schweigt.
+  void stimmeSpricht(bool ja, {bool allein = false}) {
     _stimmePause?.cancel();
     _stimmePause = null;
     if (ja) {
-      _unterStimmePegeln(true);
+      _unterStimmePegeln(true, allein: allein);
     } else if (_unterStimme < 1) {
       _stimmePause = Timer(const Duration(milliseconds: 700), () => _unterStimmePegeln(false));
     }
   }
 
-  void _unterStimmePegeln(bool ja) {
-    final neu = ja ? 0.35 : 1.0;
+  void _unterStimmePegeln(bool ja, {bool allein = false}) {
+    final neu = !ja ? 1.0 : allein ? 0.0 : 0.35;
     if (neu == _unterStimme) return;
     _unterStimme = neu;
     final dauer = Duration(milliseconds: ja ? 350 : 1400);
@@ -550,6 +551,7 @@ class Klang {
   // --- Erzählerstimme -------------------------------------------------------------------
 
   SoundHandle? _aufnahmeGriff;
+  bool _angehalten = false;
   int _aufnahmeNummer = 0;
 
   /// Spielt die Aufnahme [datei] der Erzählerstimme. `true`, wenn sie bis zum
@@ -572,6 +574,7 @@ class Klang {
   Future<bool> _sprich(String datei, List<Einsatz> einsaetze, Future<AudioSource> Function(SoLoud s) laden) async {
     if (!_bereit || !an.value) return false;
     aufnahmeStopp();
+    _angehalten = false;
     final nummer = _aufnahmeNummer;
     if (protokoll) debugPrint('KLANG stimme=$datei');
     AudioSource? quelle;
@@ -580,7 +583,7 @@ class Klang {
       quelle = await laden(s);
       if (nummer != _aufnahmeNummer) return false;
       final ende = quelle.allInstancesFinished.first;
-      final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
+      final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen || _angehalten);
       s.setProtectVoice(h, true);
       _szeneBeginnen(h, einsaetze);
       await ende;
@@ -595,6 +598,28 @@ class Klang {
       final q = quelle;
       if (q != null) unawaited(SoLoud.instance.disposeSource(q).catchError((_) {}));
     }
+  }
+
+  /// Hält die laufende Aufnahme an oder lässt sie weiterlaufen.
+  void aufnahmeRuht(bool ja) {
+    _angehalten = ja;
+    final h = _aufnahmeGriff;
+    if (h != null) _versuche((s) => s.setPause(h, ja || _verborgen));
+  }
+
+  /// Wo die laufende Aufnahme gerade ist, oder `null`, wenn keine läuft.
+  Duration? get aufnahmeStelle {
+    final h = _aufnahmeGriff;
+    if (h == null) return null;
+    Duration? stelle;
+    _versuche((s) => stelle = s.getPosition(h));
+    return stelle;
+  }
+
+  /// Springt in der laufenden Aufnahme, etwa im Mitlesetext einer Sendung.
+  void aufnahmeSpringt(Duration stelle) {
+    final h = _aufnahmeGriff;
+    if (h != null) _versuche((s) => s.seek(h, stelle));
   }
 
   /// Kurzer Satz des Erzählers zwischendurch ([Aufnahmen.ansage]). Liest

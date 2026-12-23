@@ -63,6 +63,11 @@ flutter:
     - assets/klang/stimme/en/abendfrieden/
     - assets/klang/stimme/en/siegel/
     - assets/klang/stimme/en/tagesfall/
+    # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.
+    - path: assets/klang/stimme/geschichte_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_01/
+      platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json

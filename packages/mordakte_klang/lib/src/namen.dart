@@ -78,5 +78,5 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 /// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
-/// Alle Stücke mit zweiter Spur: die der Akten und das Verhör der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer'};
+/// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel'};
