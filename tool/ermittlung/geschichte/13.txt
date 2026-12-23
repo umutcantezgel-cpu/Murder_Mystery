@@ -393,8 +393,8 @@ walter: Jeder. Jeden Tag. Sie sehen den Umschlag an, sie halten ihn gegen das Li
 +thema drei13 wenn=g_ende_post
 # Und die anderen einundvierzig Tonnen?
 = And the other forty-one tons?
-walter: Bei vier am Tag bin ich in etwa dreitausend Jahren fertig. Ich habe mir schon mal ein zweites Paar Schuhe gekauft.
-= At four a day I’ll be done in about three thousand years. I’ve gone ahead and bought a second pair of shoes.
+walter: Bei vier am Tag bin ich in etwa elftausend Jahren fertig. Ich habe mir schon mal ein zweites Paar Schuhe gekauft.
+= At four a day I’ll be done in about eleven thousand years. I’ve gone ahead and bought a second pair of shoes.
 +thema oben13 wenn=g_ende_haus
 # Kommen denn Leute auf die Tannenhöhe?
 = Are people coming up to Fir Hill?
@@ -509,16 +509,16 @@ Der fünfte Eintrag. Drei Spalten, mit dem Lineal gezogen.
 = The fifth entry. Three columns, ruled in pencil.
 - Was: vier Zeilen, ein Name
 = What: four lines, one name
-- Wem: H. Petersen, erster Stock links
-= Whose: H. Petersen, first floor left
+- Wem: J. Petersen, erster Stock links
+= Whose: J. Petersen, first floor left
 - Wo: Tannenhöhe, Regal neunzehn, ganz unten
 = Where: Fir Hill, shelf nineteen, right at the bottom
 
 @ziel z_rand13 wenn=f_eintrag13 fertig=raetsel:r_rand13
 # „Vier Zeilen, ein Name.“ Aber wessen Name? Untersuche die Seite.
 = “Four lines, one name.” But whose name? Examine the page.
-? Der rechte Rand fühlt sich anders an als die anderen.
-= The right-hand edge feels different from the others.
+? Fatma hat in der Neujahrsnacht etwas am rechten Rand gespürt. Danach war sie zu glücklich, um nachzusehen.
+= On New Year’s night Fatma felt something along the right-hand margin. After that she was too happy to look into it.
 @raetsel r_rand13 art=handgriff
 # Der rechte Rand
 = The right-hand edge
@@ -583,8 +583,8 @@ Du lässt es klingeln. Fünfmal, sechsmal. Nach dem neunten Mal hebt jemand ab.
 = Who from
 hedda: Neunmal. Geduldig sind Sie. Wer hat den Rand gefunden?
 = Nine rings. You are patient. Who found the margin?
-ich: Mein Zeigefinger.
-= My index finger.
+ich: Fatmas Daumen. Und dann mein Zeigefinger.
+= Fatma’s thumb. And then my forefinger.
 hedda: Gut. Mit den Augen sieht man ihn nicht. Im Nebenzimmer hat jemand gewettet, dass Sie bis Februar brauchen.
 = Good. You can’t see it with your eyes. Somebody in the next room bet that you’d take until February.
 Im Hintergrund lacht eine Frau. Du kennst dieses Lachen aus dem Radio, aber da war es immer leiser.
@@ -1318,8 +1318,8 @@ Er war einmal ab. Jemand hat ihn mit sehr viel Geduld wieder festgemacht. Mit ei
 +fund schild was=anhaenger x=66 y=30 gibt=f_akkordeon13
 # Ein Schildchen aus Messing
 = A little brass plate
-„H. P.“, so klein eingeritzt, als wollte er das Akkordeon damit nicht belästigen.
-= “H. P.,” scratched in so small, as if he hadn’t wanted to trouble the accordion with it.
+„J. P.“, so klein eingeritzt, als wollte er das Akkordeon damit nicht belästigen.
+= “J. P.,” scratched in so small, as if he hadn’t wanted to trouble the accordion with it.
 +fund quittung was=zettel x=70 y=70 dreh=8
 # Eine gefaltete Quittung
 = A folded receipt
@@ -1543,7 +1543,7 @@ Er sieht das Laken an, als läge da jemand darunter. „Der ist reserviert“, s
 = “The boiler is fine. And you?”
 „Betriebsbereit“, sagt er. Dann merkt er, dass das keine Antwort war, und kratzt an einem Rostfleck.
 = “Operational,” he says. Then he realises that that wasn’t an answer, and scratches at a spot of rust.
-++antwort gut=0 miene=wuetend
+++antwort gut=0 miene=aergerlich
 # „Sie haben ein Buch beschädigt.“
 = “You have damaged a book.”
 „Entlang der dafür vorgesehenen Löcher“, sagt er. Er verschränkt die Arme. So warm es hier ist, du frierst ein bisschen.

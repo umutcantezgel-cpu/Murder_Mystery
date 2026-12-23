@@ -1,0 +1,3969 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_14",
+ "akte": "theater",
+ "nr": 14,
+ "titel": "Die Maske bleibt auf",
+ "untertitel": "Um zehn will der Mond zeigen, wer er ist. Um zehn fehlt jemand.",
+ "minuten": 80,
+ "start": "am_eingang",
+ "zeit": "abend",
+ "braucht": [
+  "f_vierte13",
+  "b1_streifen"
+ ],
+ "nimmt": [
+  "f_buch87_13"
+ ],
+ "ende": [
+  "ereignis:schluss14"
+ ],
+ "vorspann": [
+  "Es ist Faschingsdonnerstag. Der Kuchen in der Detektei fällt aus, weil er heute rund ist, eine Füllung hat und im Theater steht.",
+  "Die Kammerspiele am Markt laden zum Ball. An der Kasse hängt eine einzige Regel: „Bis Mitternacht bleibt jede Maske auf. Wer jemanden fragt, wer er ist, muss mit ihm tanzen.“",
+  "Du hast lange überlegt, als was du gehst. Jetzt trägst du deinen Mantel, deinen Hut und deine Brille. Auf der Treppe hat dir schon jemand auf die Schulter geklopft: „Ein sehr gutes Kostüm.“",
+  "Es ist zwanzig vor zehn, und du kommst spät. Walter wartet schon. Er hat keine Maske. Er hat etwas zuzustellen."
+ ],
+ "abspann": [
+  "Auf dem Heimweg schneit es. Es ist die Nummer vier, die teure, und sie ist echt.",
+  "Herr Petersen und Herr Kubin gehen vor euch her. Sie haben die Kleider zurückgetauscht, nur die Schuhe nicht. Man merkt es daran, dass einer von beiden quietscht.",
+  "Milo schläft im Gehen. Seine Mutter hat ihm die Kapuze über den Kopf gezogen. Die Mütze trägt sie selbst, in der Tasche, mit der Hand darauf.",
+  "Und im Schaukasten vor dem Theater hängt eine neue Karte. „Donnerstag: Der leise König. Mit Gero Pfannstiel.“ Es steht nicht dabei, dass er sich verbeugt."
+ ],
+ "neue": [
+  {
+   "id": "petersen",
+   "name": "Herr Petersen",
+   "titel": "Geht heute als Hausmeister",
+   "look": {
+    "coat": "#2f5a8a",
+    "skin": "#edcbb0",
+    "hair": "#8a8078",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "titel": "Geht heute als Herr Petersen",
+   "look": {
+    "coat": "#6a5d4c",
+    "hair": "#8d8a86",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "titel": "Kapitän, seit heute Nachmittag",
+   "look": {
+    "coat": "#24426b",
+    "hair": "#5b3a22",
+    "hat": "cap",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m",
+    "feature": "bartlos"
+   }
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "titel": "Milos Mutter, kommt vom Dienst",
+   "look": {
+    "coat": "#8a4b57",
+    "skin": "#efcdb4",
+    "hair": "#5b3a22",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "eule",
+   "name": "Die Eule",
+   "titel": "Sitzt gern im Dunkeln",
+   "look": {
+    "coat": "#7a5a3a",
+    "skin": "#b48a5e",
+    "hair": "#6b4f35",
+    "hat": "kopftuch",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "schneemann",
+   "name": "Der Schneemann",
+   "titel": "Mit echter Karotte",
+   "look": {
+    "coat": "#f1f4f7",
+    "skin": "#f7f9fb",
+    "hair": "#e6ebf0",
+    "hat": "top",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "wetter",
+   "name": "Das Aprilwetter",
+   "titel": "Links Sonne, rechts Regen",
+   "look": {
+    "coat": "#6f93b8",
+    "skin": "#f3d9a0",
+    "hair": "#f2c230",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "umschlag",
+   "name": "Der Briefumschlag",
+   "titel": "Sorgfältig zugeklebt",
+   "look": {
+    "coat": "#d3bf97",
+    "skin": "#e8c39c",
+    "hair": "#2b1f1a",
+    "hat": "kopftuch",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "overall",
+   "name": "Der Mann im Overall",
+   "titel": "Mit sehr schwerer Werkzeugtasche",
+   "look": {
+    "coat": "#2f5a8a",
+    "skin": "#edcbb0",
+    "hair": "#8a8078",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "scheitel",
+   "name": "Der Herr mit dem Scheitel",
+   "titel": "Trägt eine Aktentasche und schweigt",
+   "look": {
+    "coat": "#6a5d4c",
+    "hair": "#8d8a86",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "mond",
+   "name": "Der Mond",
+   "titel": "Sagt kein Wort",
+   "look": {
+    "coat": "#d8cc92",
+    "skin": "#f3ecc6",
+    "hair": "#f3ecc6",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m",
+    "feature": "bartlos"
+   }
+  },
+  {
+   "id": "quitt",
+   "name": "Leopold Quitt",
+   "titel": "Schauspieler, zuletzt als Bär",
+   "look": {
+    "coat": "#d8cc92",
+    "skin": "#e6c0a0",
+    "hair": "#efece6",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "am_foyersofa",
+  "enzo": "am_lichtpult",
+  "walter": "an_der_kasse",
+  "milo": "am_kuchen",
+  "eule": "am_kasten",
+  "overall": "am_gong",
+  "scheitel": "an_der_garderobe",
+  "umschlag": "an_der_bilderwand",
+  "wetter": "am_naehtisch",
+  "schneemann": "an_der_schneemaschine",
+  "mond": "am_stehtisch"
+ },
+ "fakten": [
+  {
+   "id": "f_post14",
+   "titel": "Ein halber Brief für den Intendanten",
+   "text": "Buch neunundsiebzig, vierter Eintrag. Drei Spalten, die vierte fehlt.",
+   "art": "schrift",
+   "zeilen": [
+    "Was: vier Zeilen, davon eine über eine Krone",
+    "Wem: Gero Pfannstiel, Kammerspiele",
+    "Wo: Tannenhöhe, Regal acht"
+   ]
+  },
+  {
+   "id": "f_karte14",
+   "titel": "Die Karte im Schaukasten",
+   "text": "„Heute um zehn nehme ich die Maske ab. Dann wissen Sie, wer ich bin. Der Mond.“ Um sieben hing sie dort, um acht war sie fort.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_sicht_walter14",
+   "titel": "Walter, neun Uhr",
+   "text": "Der Mond stand am Kuchen. Gebogen wie ein C, der Bauch nach links.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kommt14",
+   "titel": "Zum ersten Mal seit zwanzig Jahren",
+   "text": "Herr Pfannstiel war früher Schauspieler. Vor zwanzig Jahren hat er plötzlich aufgehört. Heute kommt er zum ersten Mal wieder in einem Kostüm.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_plan14",
+   "titel": "Der Ablauf des Abends",
+   "text": "Von Enzo mit Bleistift auf einen Lampenkarton geschrieben. Von Schnee steht da nichts.",
+   "art": "schrift",
+   "zeilen": [
+    "Neun Uhr: Musik",
+    "Zehn Uhr: Rede des Intendanten",
+    "Zwölf Uhr: Masken ab"
+   ]
+  },
+  {
+   "id": "f_sicht_enzo14",
+   "titel": "Enzo, Viertel nach neun",
+   "text": "Der Mond ging durch den Saal und zählte die Sitze. Gebogen wie ein D, der Bauch nach rechts.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_eule14",
+   "titel": "Die Eule",
+   "text": "Sie sitzt in der Klappe vorn an der Bühne und sagt anderen Leuten ihre Sätze zu Ende.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_schnee14",
+   "titel": "Der Schneemann",
+   "text": "Er unterscheidet Schneesorten nach Nummern und ist beleidigt, wenn man Watte sagt.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_wetter14",
+   "titel": "Das Aprilwetter",
+   "text": "Von links ist sie reizend, von rechts unausstehlich. Sie sitzt im Kostümfundus.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_sicht_pia14",
+   "titel": "Das Aprilwetter, acht Uhr",
+   "text": "Der Mond holte sein Kostüm aus dem Fundus. Der Bauch zeigte nach links. Er hat geflüstert: „Der Mond geht auf.“",
+   "art": "aussage"
+  },
+  {
+   "id": "f_umschlag14",
+   "titel": "Der Briefumschlag",
+   "text": "Erkennt jedes Papier am Griff und hat Kleister an den Fingern.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_sicht_fatma14",
+   "titel": "Der Briefumschlag, halb zehn",
+   "text": "Der Mond ging durch die Garderobe die Treppe hinunter, unter die Bühne. Der Bauch zeigte nach links.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_overall14",
+   "titel": "Der Mann im Overall",
+   "text": "Entschuldigt sich bei einem Gong. Der Overall ist ihm zu weit, und das Nein muss er üben.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_scheitel14",
+   "titel": "Der Herr mit dem Scheitel",
+   "text": "Sagt erst Nein und liest das Freundliche vom Zettel ab. Er klopft Heizkörper.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_muetze14",
+   "titel": "Milos Mütze",
+   "text": "Eine alte Schiffermütze, viel zu groß. Sie lag in einer Kiste unter dem Bett seiner Mutter.",
+   "art": "ding"
+  },
+  {
+   "id": "f_sicht_milo14",
+   "titel": "Milo, halb zehn",
+   "text": "Der Mond stand draußen am Schaukasten. Gebogen wie ein D. Er hatte die Stimme von einem Bären aus dem Fernsehen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_ecke14",
+   "titel": "Abgerissen",
+   "text": "Von der Karte ist nur eine Ecke übrig. Am Glas klebt nasser weißer Flaum. Watte ist es nicht, sagt der Schneemann. Das wäre für Schafe.",
+   "art": "ding"
+  },
+  {
+   "id": "f_uebrig14",
+   "titel": "Der Mond muss der Intendant sein",
+   "text": "Alle anderen Masken haben einen Namen. Übrig bleiben der Mond und Herr Pfannstiel. Das passt so gut, dass du dich freust.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_schnee_zehn14",
+   "titel": "Schnee um zehn",
+   "text": "Als der Mond auf die Bühne trat, rief über ihm jemand „Nein!“, und ein ganzer Sack Schnee fiel herunter.",
+   "art": "ding"
+  },
+  {
+   "id": "f_quitt14",
+   "titel": "Unter der Maske: Leopold Quitt",
+   "text": "Schauspieler, früher an diesem Theater. Vor zwanzig Jahren ging er fort und ließ Herrn Pfannstiel einen Brief da. Er bekam nie eine Antwort. Er ist nicht der Intendant.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_baer14",
+   "titel": "Bruno Brumm",
+   "text": "Leopold Quitt wollte ein großer Schauspieler werden. Er wurde die Stimme eines Bären im Kinderfernsehen, vierhundert Folgen lang.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_erste14",
+   "titel": "Eine Rolle, zwei Monde",
+   "text": "In einem Kinderstück teilten sich Leopold Quitt und Gero Pfannstiel den Mond. Einer nahm zu, der andere ab. Es muss also zwei Masken geben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zwei_monde14",
+   "titel": "Zwei Monde",
+   "text": "Der zunehmende ist Leopold Quitt. Der abnehmende ging um halb zehn die Treppe hinunter, unter die Bühne. Seitdem hat ihn niemand mehr gesehen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_haken14",
+   "titel": "Zwei leere Haken",
+   "text": "Mond, zunehmend: Quitt. Mond, abnehmend: Pfannstiel. Der zweite Haken ist blank. Jemand hat die Maske in all den Jahren immer wieder abgenommen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_zu14",
+   "titel": "Zugeschraubt",
+   "text": "Die Tür zur Unterbühne ist mit zwei langen Schrauben verschlossen. Die Späne sind frisch.",
+   "art": "ding"
+  },
+  {
+   "id": "f_koenig14",
+   "titel": "Der leise König",
+   "text": "Herr Pfannstiel ist unter der Bühne. Er spielt dort den König, seit zwanzig Jahren, jeden Abend. Nur Frau Sacht hat es gewusst.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schraube_k14",
+   "titel": "Herr Kubin über die Schrauben",
+   "text": "Schief, von unten nach oben gedreht. So schraubt jemand, der sonst auf einer Leiter arbeitet.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_halbzehn14",
+   "titel": "Halb zehn: zweimal „Brrrt“",
+   "text": "Herr Pfannstiel ging hinunter, um zu üben. Kurz danach hat jemand die Tür zugeschraubt, mit einem Akkuschrauber.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_gemeint14",
+   "titel": "Er dachte, er sei gemeint",
+   "text": "Herr Pfannstiel hat die Karte des Mondes gelesen und geglaubt, sie sei eine Aufforderung an ihn. Um zehn wollte er zum ersten Mal wieder spielen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_unten14",
+   "titel": "Die untere Hälfte",
+   "text": "Mit der Hand geschrieben, mit viel Schwung. Oben glatt abgeschnitten.",
+   "art": "schrift",
+   "zeilen": [
+    "… bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist.",
+    "Spiel du den König.",
+    "Die Krone liegt im Mond.",
+    "Dein Leopold"
+   ]
+  },
+  {
+   "id": "f_oben14",
+   "titel": "Die obere Hälfte",
+   "text": "Sie hing zwanzig Jahre hinter dem Spiegel. Unten glatt abgeschnitten.",
+   "art": "schrift",
+   "zeilen": [
+    "Lieber Gero, ich spiele den König nicht mehr.",
+    "Ich gehe noch heute nach Wien und komme nicht zurück.",
+    "Auf einer Bühne mit dir will ich nie wieder stehen …"
+   ]
+  },
+  {
+   "id": "f_ganz14",
+   "titel": "Der ganze Brief",
+   "text": "Zwanzig Jahre alt. In der Mitte durchgeschnitten, genau hinter „stehen“.",
+   "art": "schrift",
+   "zeilen": [
+    "Lieber Gero, ich spiele den König nicht mehr. Ich gehe noch heute nach Wien und komme nicht zurück.",
+    "Auf einer Bühne mit dir will ich nie wieder stehen, bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist.",
+    "Spiel du den König. Die Krone liegt im Mond. Dein Leopold"
+   ]
+  },
+  {
+   "id": "f_ich14",
+   "titel": "„Ich habe ihn nie vergessen“",
+   "text": "Seit Leopolds Brief hat Gero Pfannstiel nur noch Regieanweisungen gesprochen. Wer nur sagt, was er tut, muss nie sagen, wie es ihm geht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_karotte14",
+   "titel": "Eine Karotte vor der Tür",
+   "text": "Sie lag genau dort, wo jemand die Tür zur Unterbühne zugeschraubt hat.",
+   "art": "ding"
+  },
+  {
+   "id": "f_schreck14",
+   "titel": "Ein Schreck am falschen Seil",
+   "text": "Als der Mond auf die Bühne kam, erschrak oben jemand und riss am Schneesack. Er hatte nicht damit gerechnet, dass der Mond kommen kann.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zettel14",
+   "titel": "Die Karte des Mondes",
+   "text": "Abgerissen und in den Schneesack gesteckt, von jemandem, der die Handschrift kannte.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_krall14",
+   "titel": "Herr Krall hat den falschen Mond eingeschlossen",
+   "text": "Er wollte Leopold Quitt bis Mitternacht zum Schweigen bringen. Erwischt hat er Herrn Pfannstiel. Es ging um den Brief von vor zwanzig Jahren. Er sollte ihn damals überbringen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_streifen14",
+   "titel": "Der Streifen aus Buch neunundsiebzig",
+   "text": "Er lag in Glas zwölf, zwischen elf Sorten Schnee: „Nicht streuen.“",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Uwe Krall, Bühne",
+    "Welche Zeile macht ihm Angst: die mit „der Bessere“",
+    "Er sagt: Dann geht er auch. Dann habe ich elf Sorten Schnee und niemanden, auf den er fällt."
+   ]
+  },
+  {
+   "id": "f_warum14",
+   "titel": "Damit er bleibt",
+   "text": "Herr Krall hat den Brief schneiden lassen, weil er Angst hatte, dass Gero Pfannstiel auch fortgeht. Er blieb. Aber er spielte nie wieder.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_krone14",
+   "titel": "Die Krone aus dem Mond",
+   "text": "Aus Blech, ein bisschen zu groß, zwanzig Jahre lang im Bauch des Pappmondes. Innen klebt ein Zettel: „Sitzt besser, wenn man nicht daran denkt.“",
+   "art": "ding"
+  },
+  {
+   "id": "f_frieda14",
+   "titel": "In der Mütze steht ein Name",
+   "text": "„A. H.“ und „Frieda“. Die Mütze lag in einer Kiste unter dem Bett von Frau Brenner. Sie sagt, es sei nur eine alte Mütze.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "krapfen14",
+   "ort": "kuchen_2",
+   "titel": "Fünf Krapfen in einer Reihe",
+   "text": [
+    "Von links nach rechts: einer mit Zucker, einer mit Glasur, einer mit bunten Streuseln, einer ohne alles, einer mit einer Kirsche."
+   ],
+   "wenn": [
+    "m_krapfen14",
+    "!raetsel:r_krapfen14"
+   ],
+   "handgriffe": [
+    {
+     "id": "raten14",
+     "text": "Den mit dem Senf suchen",
+     "zeilen": [],
+     "raetsel": "r_krapfen14"
+    }
+   ]
+  },
+  {
+   "id": "kasten14",
+   "ort": "schaukasten",
+   "titel": "Der Schaukasten",
+   "text": [
+    "Das Plakat vom Ball, ein Stück Tesafilm und eine Nadel, an der nichts mehr hängt."
+   ],
+   "wenn": [
+    "f_karte14"
+   ],
+   "handgriffe": [
+    {
+     "id": "nadel14",
+     "text": "Die Nadel ansehen",
+     "zeilen": [
+      "Ein winziges Eck Papier steckt noch daran. Jemand hat die Karte nicht abgenommen. Er hat sie abgerissen. Am Glas klebt etwas Weißes, nass, wie Watte."
+     ],
+     "gibt": [
+      "f_ecke14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fotos14",
+   "ort": "bilderwand",
+   "titel": "Die Theaterfotos",
+   "text": [
+    "Hier hängen alle, die je auf der Bühne standen oder darunter. Ohne Maske. Milo hat heute drei Fotos vom Haus dazugehängt, damit es gerecht zugeht."
+   ],
+   "wenn": [
+    "f_eule14",
+    "f_schnee14",
+    "f_wetter14",
+    "f_umschlag14",
+    "f_overall14",
+    "f_scheitel14",
+    "!raetsel:r_masken14"
+   ],
+   "handgriffe": [
+    {
+     "id": "raten_m14",
+     "text": "Den Masken Namen geben",
+     "zeilen": [],
+     "raetsel": "r_masken14"
+    }
+   ]
+  },
+  {
+   "id": "gong14",
+   "ort": "gong",
+   "titel": "Der Pausengong",
+   "text": [
+    "Herr Petersen reicht dir den Schlägel. „Ich habe mich vorhin schon mit ihm unterhalten“, sagt er. „Bitte nicht zu fest.“"
+   ],
+   "wenn": [
+    "ereignis:maske14",
+    "!ereignis:zehn14"
+   ],
+   "handgriffe": [
+    {
+     "id": "schlagen14",
+     "text": "Schlagen",
+     "zeilen": [
+      "Dong. Im ganzen Haus gehen die Gespräche aus, eines nach dem anderen, wie Lampen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "block14",
+   "ort": "am_schreibblock",
+   "titel": "Der kleine Tisch mit dem Block",
+   "text": [
+    "Fünf Leute haben heute Abend den Mond gesehen. Du schreibst sie untereinander. Irgendetwas daran ist zu viel."
+   ],
+   "wenn": [
+    "f_quitt14",
+    "!raetsel:r_monde14"
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleichen14",
+     "text": "Die fünf Sichtungen vergleichen",
+     "zeilen": [],
+     "raetsel": "r_monde14"
+    }
+   ]
+  },
+  {
+   "id": "haken14",
+   "ort": "peruecken",
+   "titel": "Das Regal mit den Masken",
+   "text": [
+    "Zwischen den Perücken sind zwei leere Haken. Unter beiden klebt ein Schild, noch von Hand beschriftet."
+   ],
+   "wenn": [
+    "f_zwei_monde14"
+   ],
+   "handgriffe": [
+    {
+     "id": "schilder14",
+     "text": "Die Schilder lesen",
+     "zeilen": [
+      "„Mond, zunehmend, L. Quitt.“ Darauf liegt Staub, zwanzig Jahre dick. „Mond, abnehmend, G. Pfannstiel.“ Dieser Haken ist blank, als hätte ihn jemand oft in der Hand gehabt."
+     ],
+     "gibt": [
+      "f_haken14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuer14",
+   "ort": "unter_tuer",
+   "titel": "Die Tür zur Unterbühne",
+   "text": [
+    "Sie geht nicht auf. Du drückst, du ziehst, du sagst bitte. Nichts."
+   ],
+   "wenn": [
+    "f_zwei_monde14",
+    "!ereignis:offen14"
+   ],
+   "handgriffe": [
+    {
+     "id": "ruetteln14",
+     "text": "Mit dem Handy am Rahmen entlangleuchten",
+     "zeilen": [
+      "Zwei lange Schrauben, quer durch den Rahmen ins Holz. Die Späne daneben sind noch hell. Hier ist niemand versehentlich eingeschlossen worden."
+     ],
+     "gibt": [
+      "f_zu14"
+     ]
+    },
+    {
+     "id": "schrauben14",
+     "text": "Die Schrauben herausdrehen",
+     "zeilen": [
+      "Herr Petersen reicht dir das Werkzeug an, immer das richtige, immer mit dem Griff zu dir. Die erste Schraube quietscht. Die zweite seufzt."
+     ],
+     "wenn": [
+      "m_dreher14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klappe14",
+   "ort": "souffleurkasten",
+   "titel": "Der Boden im Souffleurkasten",
+   "text": [
+    "Zwischen zwei Brettern ist ein Spalt, so breit wie ein Finger. Daraus kommt warme Luft und eine Stimme."
+   ],
+   "wenn": [
+    "m_lauschen14",
+    "!raetsel:r_lauschen14"
+   ],
+   "handgriffe": [
+    {
+     "id": "knien14",
+     "text": "Das Ohr an den Boden legen",
+     "zeilen": [],
+     "raetsel": "r_lauschen14"
+    }
+   ]
+  },
+  {
+   "id": "spiegel14",
+   "ort": "garderobenspiegel",
+   "titel": "Der Standspiegel",
+   "text": [
+    "Am Rahmen klebt ein Zettel: „Der Intendant lächelt.“ Darunter noch einer: „Etwas weniger.“"
+   ],
+   "wenn": [
+    "m_spiegel14"
+   ],
+   "handgriffe": [
+    {
+     "id": "rahmen14",
+     "text": "Hinter den Rahmen fassen",
+     "zeilen": [
+      "Ein halbes Blatt, sehr glatt gestrichen. Es ist so oft herausgenommen worden, dass die Ecken rund sind."
+     ],
+     "gibt": [
+      "f_oben14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matratze14",
+   "ort": "matratze",
+   "titel": "Ein Platz unter dem Brunnen",
+   "text": [
+    "In „Frau Holle“ fällt hier Pia hinein, zweimal am Abend. Man sitzt sehr weich."
+   ],
+   "wenn": [
+    "f_ganz14",
+    "!raetsel:r_gero14"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen14",
+     "text": "Dich setzen und Herrn Pfannstiel fragen",
+     "zeilen": [],
+     "raetsel": "r_gero14"
+    }
+   ]
+  },
+  {
+   "id": "rahmen_tuer14",
+   "ort": "unter_tuer",
+   "titel": "Die Schwelle zur Unterbühne",
+   "text": [
+    "Hier hat jemand gekniet, in Eile und im Dunkeln. Wer im Dunkeln schraubt, lässt immer etwas liegen."
+   ],
+   "wenn": [
+    "ereignis:offen14",
+    "!raetsel:r_tuer14"
+   ],
+   "handgriffe": [
+    {
+     "id": "boden14",
+     "text": "Den Boden absuchen",
+     "zeilen": [],
+     "raetsel": "r_tuer14"
+    }
+   ]
+  },
+  {
+   "id": "sack14",
+   "ort": "schneesack_1",
+   "titel": "Ein halb leerer Sack",
+   "text": [
+    "„Nummer neun“, steht darauf. „Programmhefte, fein.“ Obenauf liegt aber etwas Dickeres. Es ist noch nicht ganz Schnee."
+   ],
+   "wenn": [
+    "ereignis:zehn14",
+    "!raetsel:r_zettel14"
+   ],
+   "handgriffe": [
+    {
+     "id": "greifen14",
+     "text": "Die großen Fetzen herausfischen",
+     "zeilen": [],
+     "raetsel": "r_zettel14"
+    }
+   ]
+  },
+  {
+   "id": "glaeser14",
+   "ort": "requisiten",
+   "titel": "Kralls Schneesorten",
+   "text": [
+    "Einmachgläser, eines neben dem anderen, jedes mit einer Nummer. Er hat sie so gestellt, dass das letzte im Schatten steht."
+   ],
+   "wenn": [
+    "m_glas14",
+    "!raetsel:r_glaeser14"
+   ],
+   "handgriffe": [
+    {
+     "id": "glas14",
+     "text": "Glas zwölf suchen",
+     "zeilen": [],
+     "raetsel": "r_glaeser14"
+    }
+   ]
+  },
+  {
+   "id": "kiste14",
+   "ort": "kulissenkiste",
+   "titel": "Die Kiste mit Mond und Gewitter",
+   "text": [
+    "Zuoberst liegt ein Blitz. Darunter der große Mond aus „Der Mond hat Schnupfen“, dick und rund, mit roter Nase. Hinten hat er ein Türchen mit einem Schloss, so klein wie eine Linse."
+   ],
+   "wenn": [
+    "f_unten14",
+    "!raetsel:r_mond14"
+   ],
+   "handgriffe": [
+    {
+     "id": "schuetteln14",
+     "text": "Den Mond schütteln",
+     "zeilen": [
+      "Es klappert. Es klingt nach Blech und nach etwas, das seit zwanzig Jahren findet, es sei an der Reihe."
+     ],
+     "gibt": [
+      "m_klappert14"
+     ]
+    },
+    {
+     "id": "nadel_m14",
+     "text": "Das Türchen mit der Haarnadel öffnen",
+     "zeilen": [],
+     "wenn": [
+      "m_nadel14"
+     ],
+     "raetsel": "r_mond14"
+    }
+   ]
+  },
+  {
+   "id": "karten14",
+   "ort": "lesepult",
+   "titel": "Sechs nasse Karten",
+   "text": [
+    "Die Nummern sind verlaufen. Den Text kann man noch lesen."
+   ],
+   "wenn": [
+    "m_karten14",
+    "!raetsel:r_koenig14"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen14",
+     "text": "Den Text in die richtige Reihenfolge bringen",
+     "zeilen": [],
+     "raetsel": "r_koenig14"
+    }
+   ]
+  },
+  {
+   "id": "sitz14",
+   "ort": "souffleurkasten",
+   "titel": "Der Souffleurkasten",
+   "text": [
+    "Das Kissen ist noch warm. Neben der Lampe liegen sechs Karten, in der richtigen Reihenfolge, und ein Hustenbonbon."
+   ],
+   "wenn": [
+    "ereignis:seil14",
+    "!ereignis:koenig14"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinein14",
+     "text": "Hineinsteigen und das grüne Licht anmachen",
+     "zeilen": [
+      "Von hier sieht man nur Schuhe. Man hört aber alles."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stille_ort14",
+   "ort": "am_kasten",
+   "titel": "Karte fünf",
+   "text": [
+    "Du könntest flüstern. Dafür sitzt man hier."
+   ],
+   "wenn": [
+    "ereignis:koenig14",
+    "!raetsel:r_stille14"
+   ],
+   "handgriffe": [
+    {
+     "id": "warten14",
+     "text": "Hinaufsehen",
+     "zeilen": [],
+     "raetsel": "r_stille14"
+    }
+   ]
+  },
+  {
+   "id": "muetze_t14",
+   "ort": "am_stehtisch",
+   "titel": "Milos Mütze",
+   "text": [
+    "Dunkelblau, mit einem Riemen und einem Knopf, auf dem ein Anker ist. Innen ist das Futter speckig von jemandem, der sie sehr lange getragen hat."
+   ],
+   "wenn": [
+    "m_muetze14",
+    "!f_frieda14"
+   ],
+   "handgriffe": [
+    {
+     "id": "innen14",
+     "text": "Unter das Futter sehen",
+     "zeilen": [
+      "Dort steht etwas, mit Kugelschreiber, fast verwischt: „A. H.“ Und darunter, größer: „Frieda“."
+     ],
+     "gibt": [
+      "f_frieda14"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter trägt seine alte Uniform. An der Kasse hat man ihm dafür den Eintritt erlassen.",
+    {
+     "wer": "walter",
+     "text": "Ich gehe als ich. Vor zwanzig Jahren. Die Knöpfe haben sich sehr gefreut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_post14",
+     "frage": "Für wen ist der Brief?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Herr Gero Pfannstiel, Intendant. Buch neunundsiebzig, vierter Eintrag. Und unten am Rand sind wieder Löcher und kein Streifen."
+      },
+      {
+       "wer": "walter",
+       "text": "Es liegt seit zwanzig Jahren oben. Ich will es ihm heute geben. An so einem Abend ist man doch gut gelaunt, oder?"
+      },
+      {
+       "wer": "ich",
+       "text": "Und wo ist er?"
+      },
+      {
+       "wer": "walter",
+       "text": "Er ist da, sagt die Kasse. Er ist nur verkleidet. Und fragen darf man nicht, sonst muss ich tanzen."
+      }
+     ],
+     "gibt": [
+      "f_post14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "!f_post14"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Er spricht doch immer mit, was er tut. „Der Intendant tritt auf.“ So jemanden müsste man doch hören."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_karte14",
+     "frage": "Haben Sie etwas Besonderes gesehen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Draußen im Schaukasten hing eine Karte. Schöne Schrift, mit Schwung. „Heute um zehn nehme ich die Maske ab. Dann wissen Sie, wer ich bin. Der Mond.“"
+      },
+      {
+       "wer": "walter",
+       "text": "Um sieben hing sie da. Um acht hing nur noch die Nadel."
+      }
+     ],
+     "gibt": [
+      "f_karte14"
+     ]
+    },
+    {
+     "id": "walter_mond_w14",
+     "frage": "Haben Sie den Mond schon getroffen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Um neun, am Kuchen. Er hat sich vor mir verbeugt. Er war so gebogen wie ein C, der Bauch nach links. Ein sehr höflicher Mond. Er hat nur keinen Mund."
+      }
+     ],
+     "gibt": [
+      "f_sicht_walter14"
+     ],
+     "wenn": [
+      "f_karte14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Ich habe die Hände voll. Mit einem halben Brief."
+    }
+   ],
+   "wenn": [
+    "f_post14",
+    "!ereignis:zehn14"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt auf dem roten Sofa und ist gestreift. Grau, gelb, hellblau, grün. In der Mitte trägt sie eine kleine Uhr.",
+    {
+     "wer": "marlies",
+     "text": "Ich bin das Testbild. Nach sechzig Jahren darf ich endlich das sein, was kommt, wenn ich fertig bin."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_intendant14",
+     "frage": "Wissen Sie, als was Herr Pfannstiel kommt?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Er hat mir geschrieben. „Der Intendant kommt verkleidet. Es ist das erste Mal seit zwanzig Jahren. Er ist aufgeregt.“ Mehr nicht. Er schreibt auch so, wissen Sie."
+      },
+      {
+       "wer": "marlies",
+       "text": "Er hat früher gespielt. Sehr gut sogar. Dann hat er von einem Tag auf den anderen aufgehört und ist Direktor geworden. Ich habe damals nur geklatscht. Ich hätte fragen sollen."
+      }
+     ],
+     "gibt": [
+      "f_kommt14"
+     ]
+    },
+    {
+     "id": "marlies_fragen14",
+     "frage": "Darf man wirklich niemanden fragen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Doch. Aber dann müssen Sie tanzen. Und ich habe Sie im Treppenhaus schon tanzen sehen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_karte14"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Um zehn? Das ist eine gute Zeit für so etwas. Um zehn ist man müde genug, um ehrlich zu sein."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Bitte haben Sie etwas Geduld. Das sage ich heute als Bild."
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn14"
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hat sich eine Glühbirne auf den Kopf gebunden. Sie leuchtet nicht. Das, sagt er, sei der Witz daran."
+   ],
+   "themen": [
+    {
+     "id": "enzo_plan14",
+     "frage": "Was ist heute Abend geplant?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Um neun Musik, um zehn die Rede, um zwölf die Masken. Drei Zeilen. So einen kurzen Ablauf hatten wir noch nie. Da steht nichts von Licht und nichts von Schnee."
+      }
+     ],
+     "gibt": [
+      "f_plan14"
+     ]
+    },
+    {
+     "id": "enzo_mond_e14",
+     "frage": "Haben Sie den Mond gesehen?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Um Viertel nach neun, da unten im Saal. Er ging durch den Mittelgang und hat die Sitze gezählt, mit dem Finger. Den Bauch hatte er rechts, wie ein D. Wer zählt denn bei einem Ball die Sitze?"
+      }
+     ],
+     "gibt": [
+      "f_sicht_enzo14"
+     ],
+     "wenn": [
+      "f_karte14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Halten Sie es ins Licht. Nein. Auch dann nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn14"
+   ]
+  },
+  {
+   "person": "eule",
+   "gruss": [
+    "Vorn auf der Bühne ist eine Klappe im Boden. Darin sitzt eine Eule, bis zum Schnabel im Dunkeln, und schreibt etwas auf."
+   ],
+   "themen": [
+    {
+     "id": "eule_dunkel14",
+     "frage": "Ist es da unten nicht …",
+     "zeilen": [
+      {
+       "wer": "eule",
+       "text": "… dunkel? Nein. Eulen mögen es, wenn man sie nicht …"
+      },
+      "Sie wartet. Du auch. Es fällt ihr sichtlich schwer.",
+      {
+       "wer": "eule",
+       "text": "… sieht. Das wollten Sie doch sagen."
+      }
+     ],
+     "gibt": [
+      "f_eule14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "eule",
+     "text": "Das kenne ich nicht auswendig. Also ist es nicht von hier."
+    }
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "schneemann",
+   "gruss": [
+    "Der Schneemann hat einen Zylinder, drei Knöpfe aus Kohle und eine Karotte im Gesicht. Er ist der Einzige hier, dem warm ist."
+   ],
+   "themen": [
+    {
+     "id": "schneemann_schnee14",
+     "frage": "Schönes Kostüm. Ist das Watte?",
+     "zeilen": [
+      {
+       "wer": "schneemann",
+       "text": "Watte! Das ist Nummer sechs. Nasser Schnee, der liegen bleibt. Watte nimmt man für Schafe."
+      },
+      {
+       "wer": "schneemann",
+       "text": "Und fassen Sie die Nase nicht an. Die ist frisch."
+      }
+     ],
+     "gibt": [
+      "f_schnee14"
+     ]
+    },
+    {
+     "id": "schneemann_mond_k14",
+     "frage": "Um zehn nimmt der Mond die Maske ab.",
+     "zeilen": [
+      {
+       "wer": "schneemann",
+       "text": "Wer sagt das? Da hängt keine Karte mehr."
+      },
+      "Er dreht an der Schneemaschine, obwohl sie aus ist. Von einer Karte hattest du gar nichts gesagt."
+     ],
+     "wenn": [
+      "f_karte14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "schneemann",
+     "text": "Vorsicht. Ich taue."
+    }
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "wetter",
+   "gruss": [
+    "Von links scheint eine gelbe Sonne. Von rechts hängen lauter blaue Fäden herunter, und sie tropfen."
+   ],
+   "themen": [
+    {
+     "id": "wetter_links14",
+     "frage": "Guten Abend. Heiter oder wolkig?",
+     "zeilen": [
+      {
+       "wer": "wetter",
+       "text": "Heiter! Wie schön, dass Sie da sind! Ich hab Ihnen einen Krapfen aufgehoben!"
+      },
+      "Sie dreht sich einmal um.",
+      {
+       "wer": "wetter",
+       "text": "Den hab ich gegessen. Was gucken Sie so?"
+      }
+     ],
+     "gibt": [
+      "f_wetter14"
+     ]
+    },
+    {
+     "id": "wetter_mond_p14",
+     "frage": "War der Mond hier?",
+     "zeilen": [
+      {
+       "wer": "wetter",
+       "text": "Um acht. Er hat ein Kostüm geholt und ist damit hinter den Vorhang. Den Bauch nach links. Er hat vor Aufregung zweimal „Der Mond geht auf“ geflüstert."
+      }
+     ],
+     "gibt": [
+      "f_sicht_pia14"
+     ],
+     "wenn": [
+      "f_karte14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "wetter",
+     "text": "Von links betrachtet: toll. Von rechts: was soll das sein?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "umschlag",
+   "gruss": [
+    "Vor den Theaterfotos steht ein Briefumschlag mit Beinen. Er ist sehr sauber gefaltet. Die Briefmarke ist handgemalt."
+   ],
+   "themen": [
+    {
+     "id": "umschlag_papier14",
+     "frage": "Ist das Packpapier?",
+     "zeilen": [
+      {
+       "wer": "umschlag",
+       "text": "Packpapier! Das ist Kraftpapier, hundertzwanzig Gramm, gegen den Strich gefaltet. Fühl mal. Nein, nicht da, da ist noch Kleister."
+      }
+     ],
+     "gibt": [
+      "f_umschlag14"
+     ]
+    },
+    {
+     "id": "umschlag_mond_f14",
+     "frage": "Hast du den Mond gesehen?",
+     "zeilen": [
+      {
+       "wer": "umschlag",
+       "text": "Um halb zehn. Er ging durch die Garderobe und die Treppe hinunter, unter die Bühne. Bauch links. Ich hab ihm noch die Falte am Kragen glatt gestrichen."
+      }
+     ],
+     "gibt": [
+      "f_sicht_fatma14"
+     ],
+     "wenn": [
+      "f_karte14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "umschlag",
+     "text": "Mit den Ärmeln kann ich nichts halten. Ich bin ja zugeklebt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "overall",
+   "gruss": [
+    "Ein schmaler Mann in einem viel zu weiten blauen Overall. An seinem Gürtel hängt eine Werkzeugtasche, die ihn nach rechts zieht."
+   ],
+   "themen": [
+    {
+     "id": "overall_tasche14",
+     "frage": "Die Tasche sieht schwer aus.",
+     "zeilen": [
+      {
+       "wer": "overall",
+       "text": "Entschuldigung. Stehe ich im Weg? Ich gehe gleich zur Seite. Ich muss nur erst herausfinden, zu welcher."
+      },
+      "Er stößt an den Pausengong. Der Gong sagt „Dong“. Der Mann entschuldigt sich auch bei ihm. Dann runzelt er die Stirn und übt etwas.",
+      {
+       "wer": "overall",
+       "text": "„Nein.“ War das gut? Es soll strenger klingen. „Nein, bitte.“"
+      }
+     ],
+     "gibt": [
+      "f_overall14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "overall",
+     "text": "„Dafür haben wir ein Formular.“ Verzeihung. Das gehört zur Rolle."
+    }
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "scheitel",
+   "gruss": [
+    "Ein breiter Herr in einem Anzug, der an den Schultern spannt. Er steht vor der Garderobe und klopft den Heizkörper ab."
+   ],
+   "themen": [
+    {
+     "id": "scheitel_schoen_k14",
+     "frage": "Ein schöner Abend, nicht wahr?",
+     "zeilen": [
+      {
+       "wer": "scheitel",
+       "text": "Nein."
+      },
+      "Er erschrickt. Er sieht auf einen Zettel in seiner Hand. Dann versucht er es noch einmal.",
+      {
+       "wer": "scheitel",
+       "text": "Guten Tag. Das ist aber freundlich. Möchten Sie sich setzen? Der Heizkörper da gehört entlüftet."
+      }
+     ],
+     "gibt": [
+      "f_scheitel14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "scheitel",
+     "text": "So etwas steht nicht auf meinem Zettel."
+    }
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "mond",
+   "gruss": [
+    "Am runden Tisch steht der Mond. Eine große, schmale Sichel aus Pappe, mit einem geschlossenen Auge. Darunter ein alter Frack.",
+    "Er hat keinen Mund. Er zeigt auf die Uhr, hebt zehn Finger und legt einen davon auf die Stelle, wo der Mund wäre."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_post14"
+     ],
+     "zeilen": [
+      "Er liest den Namen auf dem Umschlag. Seine Hand geht hin, sehr schnell, und bleibt in der Luft stehen. Dann schüttelt er den Kopf. Er zeigt noch einmal auf die Uhr."
+     ]
+    },
+    {
+     "fakt": [
+      "f_karte14"
+     ],
+     "zeilen": [
+      "Er verbeugt sich. Der Bauch der Sichel zeigt nach rechts, wie bei einem D."
+     ]
+    }
+   ],
+   "nichts": [
+    "Er hebt die Schultern. Es knistert."
+   ],
+   "wenn": [
+    "!ereignis:maske14"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo trägt eine blaue Jacke und eine echte Schiffermütze. Sie ist ihm viel zu groß. Er hält sie mit den Ohren.",
+    {
+     "wer": "milo",
+     "text": "Cooles Kostüm. Wie echt."
+    },
+    {
+     "wer": "ich",
+     "text": "Danke. Deins auch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_muetze14",
+     "frage": "Woher hast du die Mütze?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Aus einer Kiste unter dem Bett von meiner Mutter. Da sind Karten drin und so ein Messingding. Sie weiß es noch nicht. Sie hat bis elf Dienst."
+      }
+     ],
+     "gibt": [
+      "f_muetze14"
+     ]
+    },
+    {
+     "id": "milo_krapfen14",
+     "frage": "Was machst du da mit den Krapfen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "In einem ist Senf. Das ist Tradition! Ich weiß, welcher. Raten Sie. Wenn Sie falsch raten, müssen Sie ihn trotzdem essen."
+      }
+     ],
+     "gibt": [
+      "m_krapfen14"
+     ]
+    },
+    {
+     "id": "milo_mond_m14",
+     "frage": "Hast du den Mond gesehen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ja, um halb zehn. Da war ich kurz draußen auf dem Markt, Schnee testen. Er stand am Schaukasten und hat die Nadel angeguckt. Zunehmend. Wie ein D."
+      },
+      {
+       "wer": "milo",
+       "text": "Zu mir hat er was gesagt. „Verzeihung, Käpt’n.“ Und ich schwöre, das war die Stimme von Bruno Brumm! Aus dem Fernsehen! Der Bär!"
+      }
+     ],
+     "gibt": [
+      "f_sicht_milo14"
+     ],
+     "wenn": [
+      "f_karte14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Kapitäne kennen das nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn14"
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    {
+     "wer": "petersen",
+     "text": "Sie haben mich erkannt? Woran denn? Ich war doch sehr streng."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "„Nein.“ Das war jetzt besser, oder?"
+    }
+   ],
+   "wenn": [
+    "ereignis:maske14",
+    "!ereignis:zehn14"
+   ]
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    {
+     "wer": "krall",
+     "text": "Keine Zeit. Ich muss etwas suchen."
+    },
+    "Er steht mit dem Rücken zu dir."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Später."
+    }
+   ],
+   "wenn": [
+    "ereignis:maske14",
+    "!ereignis:zehn14"
+   ]
+  },
+  {
+   "person": "mond",
+   "gruss": [
+    "Der Mond sitzt vor dem Spiegel mit den Glühbirnen. Die Maske hat er noch auf. Von der Seite sieht man, dass sie sehr müde ist."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_post14",
+      "f_uebrig14"
+     ],
+     "zeilen": [
+      "Er nimmt den Umschlag nicht. Er liest den Namen darauf, und dann spricht der Mond. Er hat eine Stimme wie ein warmer Ofen.",
+      {
+       "wer": "mond",
+       "text": "Verzeihung. Der bin ich nicht. Wegen dem bin ich hier."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer sind Sie?"
+      },
+      {
+       "wer": "mond",
+       "text": "Leopold Quitt. Die Maske lasse ich auf, wenn Sie erlauben. Ich habe mir vorgenommen, sie vor ihm abzunehmen und vor niemandem sonst."
+      },
+      {
+       "wer": "mond",
+       "text": "Wir haben hier zusammen gespielt. Vor zwanzig Jahren bin ich gegangen und habe ihm einen Brief dagelassen. Er hat nie geantwortet. An Silvester hörte ich im Radio, dass manche Briefe nur halb ankommen."
+      },
+      {
+       "wer": "mond",
+       "text": "Er sollte in der ersten Reihe sitzen. Er sitzt immer in der ersten Reihe. Wo ist er?"
+      }
+     ],
+     "gibt": [
+      "f_quitt14"
+     ]
+    }
+   ],
+   "nichts": [
+    "Er sieht es im Spiegel an, seitenverkehrt. Dann schüttelt er den Kopf."
+   ],
+   "wenn": [
+    "ereignis:zehn14",
+    "!f_quitt14"
+   ],
+   "id": "mond#2"
+  },
+  {
+   "person": "mond",
+   "gruss": [
+    {
+     "wer": "mond",
+     "text": "Haben Sie ihn gefunden?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "mond_baer14",
+     "frage": "Milo sagt, Sie sind ein Bär.",
+     "zeilen": [
+      {
+       "wer": "mond",
+       "text": "Zwanzig Jahre lang. Bruno Brumm, vierhundert Folgen. Ich wollte nach Wien, an die Burg. Man hat mich genommen, wegen der Stimme. Für einen Bären."
+      },
+      {
+       "wer": "mond",
+       "text": "Es war kein schlechtes Leben. Bären bekommen sehr viel Post. Nur nie die eine."
+      }
+     ],
+     "gibt": [
+      "f_baer14"
+     ]
+    },
+    {
+     "id": "mond_kostuem14",
+     "frage": "Woher haben Sie das Kostüm?",
+     "zeilen": [
+      {
+       "wer": "mond",
+       "text": "Das ist meins. „Der Mond hat Schnupfen“, ein Stück für Kinder. Wir haben uns die Rolle geteilt. Ich habe zugenommen, und Gero hat abgenommen. Nur auf der Bühne, leider."
+      }
+     ],
+     "gibt": [
+      "f_erste14"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_karte14"
+     ],
+     "zeilen": [
+      {
+       "wer": "mond",
+       "text": "Das M habe ich extra groß gemacht. Er sollte meine Schrift erkennen. Jemand anders hat sie wohl zuerst erkannt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "mond",
+     "text": "Fragen Sie das den Bären. Der weiß immer etwas."
+    }
+   ],
+   "wenn": [
+    "f_quitt14",
+    "!ereignis:liest14"
+   ],
+   "id": "mond#3"
+  },
+  {
+   "person": "sacht",
+   "gruss": [
+    "Frau Sacht hat die Eulenmaske in den Nacken geschoben. In ihrem Kasten brennt das kleine grüne Licht."
+   ],
+   "themen": [
+    {
+     "id": "sacht_unter14",
+     "frage": "Sie sitzen direkt über der Unterbühne. Hören Sie …",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "… etwas? Das darf ich Ihnen nicht …"
+      },
+      "Sie wartet lange. Diesmal sagst du es nicht für sie.",
+      {
+       "wer": "sacht",
+       "text": "… sagen. Er denkt, es hört ihn keiner. Zwanzig Jahre lang, jeden Abend, wenn alle fort sind. Ich bin geblieben und habe mein Licht ausgemacht."
+      },
+      {
+       "wer": "sacht",
+       "text": "Knien Sie sich hin. Und bitte nicht mitsprechen."
+      }
+     ],
+     "gibt": [
+      "m_lauschen14"
+     ],
+     "wenn": [
+      "f_zwei_monde14"
+     ]
+    },
+    {
+     "id": "sacht_gewusst14",
+     "frage": "Warum haben Sie ihm das nie gesagt?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Weil er dann aufgehört hätte. Er hat kein einziges Mal gestockt, wissen Sie. Ich hätte ihm so gern einmal …"
+      },
+      {
+       "wer": "ich",
+       "text": "… geholfen?"
+      },
+      {
+       "wer": "sacht",
+       "text": "… applaudiert."
+      }
+     ],
+     "wenn": [
+      "f_koenig14"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zu14"
+     ],
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Zugeschraubt? Aber dann kann er ja gar nicht … Oh. Ich dachte, er übt heute nur besonders …"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "sacht",
+     "text": "Das steht nicht in meinem Buch."
+    }
+   ],
+   "wenn": [
+    "ereignis:maske14",
+    "!ereignis:liest14"
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Herr Petersen schüttelt sich Schnee aus dem Overall und entschuldigt sich bei jeder Flocke."
+   ],
+   "themen": [
+    {
+     "id": "petersen_streng14",
+     "frage": "Wie ist es, Herr Kubin zu sein?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Anstrengend. Vier Leute haben mich gefragt, ob ich etwas reparieren kann. Ich habe viermal „Nein“ gesagt und bin dann heimlich zurückgegangen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zu14"
+     ],
+     "zeilen": [
+      "Er macht die Tasche auf. Darin liegt jedes Werkzeug in einem eigenen Fach. Auf jedem Fach steht ein Name, und es sind keine Werkzeugnamen.",
+      {
+       "wer": "petersen",
+       "text": "Der hier heißt Günther. Für Schrauben von dieser Länge. Darf ich mitkommen? Ich wollte schon immer einmal gebraucht werden, und zwar mit Tasche."
+      }
+     ],
+     "gibt": [
+      "m_dreher14"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "„Dafür gibt es ein Formular.“ Ich finde es nur gerade nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn14",
+    "!ereignis:offen14"
+   ],
+   "id": "petersen#2"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    "Herr Kubin sitzt sehr gerade in der letzten Reihe. Er hält sich an der Aktentasche fest. Auf seinem Zettel steht: „Lächeln. Aber nicht zu viel.“"
+   ],
+   "themen": [
+    {
+     "id": "kubin_sein14",
+     "frage": "Wie ist es, Herr Petersen zu sein?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Freundlich. Den ganzen Abend. Mir tut das Gesicht weh."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zu14"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Zeigen Sie mal. Schief. Von unten nach oben gedreht. So schraubt nur einer, der sonst auf einer Leiter steht. Meine sind gerade."
+      },
+      {
+       "wer": "kubin",
+       "text": "Und die Tasche hat heute der andere. Es ist schrecklich. Ich habe nur einen Kamm."
+      }
+     ],
+     "gibt": [
+      "f_schraube_k14"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Nein. Ich meine: Guten Tag."
+    }
+   ],
+   "wenn": [
+    "ereignis:maske14",
+    "!ereignis:offen14"
+   ]
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er streicht sich den Frack glatt. Er wirkt gefasst. Er wirkt es sehr."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pfannstiel_passiert14",
+     "frage": "Was ist passiert?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Halb zehn. Er geht hinunter, um noch einmal zu üben. Da macht es an der Tür: Brrrt. Und noch einmal: Brrrt. Er denkt sich nichts dabei. Dann denkt er sich etwas dabei."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum haben Sie nicht gerufen?"
+      },
+      {
+       "wer": "pfannstiel",
+       "text": "Er hat es erwogen. Aber dann hätte ihn ja jemand gehört."
+      }
+     ],
+     "gibt": [
+      "f_halbzehn14"
+     ]
+    },
+    {
+     "id": "pfannstiel_warum_mond14",
+     "frage": "Warum sind Sie als Mond gekommen?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er las die Karte im Schaukasten. „Heute um zehn nehme ich die Maske ab. Der Mond.“ Er dachte: Man hat mich durchschaut. Er dachte: Jemand will, dass ich es endlich tue."
+      },
+      {
+       "wer": "pfannstiel",
+       "text": "Er wollte den König sprechen. Um zehn. Vor Leuten. Er hatte sogar schon die Schuhe an."
+      }
+     ],
+     "gibt": [
+      "f_gemeint14"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_post14"
+     ],
+     "zeilen": [
+      "Er nimmt den Umschlag. „Er öffnet ihn“, sagt er, und dann hält er ihn eine ganze Weile, ohne es zu tun."
+     ],
+     "gibt": [
+      "m_gibt14"
+     ],
+     "wenn": [
+      "f_halbzehn14",
+      "f_gemeint14"
+     ]
+    },
+    {
+     "fakt": [
+      "f_post14"
+     ],
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Post? Hier unten? Er bittet um einen Augenblick. Er muss erst wieder wissen, wo oben ist."
+      }
+     ],
+     "wenn": [
+      "!f_halbzehn14"
+     ]
+    },
+    {
+     "fakt": [
+      "f_post14"
+     ],
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Post? In diesem Aufzug? Er sieht an sich herab. Er findet, er sollte es erklären."
+      }
+     ],
+     "wenn": [
+      "!f_gemeint14"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er betrachtet es. Es sagt ihm nichts. Er lässt es sich anmerken."
+    }
+   ],
+   "wenn": [
+    "ereignis:offen14",
+    "!ereignis:liest14"
+   ]
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    "Er hält das halbe Blatt mit beiden Händen, ganz oben am Rand, dort, wo es glatt ist."
+   ],
+   "themen": [
+    {
+     "id": "pfannstiel_oben14",
+     "frage": "Kennen Sie die obere Hälfte?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er kennt sie auswendig. Sie steckt in der Garderobe hinter dem Standspiegel. Er sieht sie jeden Abend nicht an."
+      }
+     ],
+     "gibt": [
+      "m_spiegel14"
+     ]
+    },
+    {
+     "id": "pfannstiel_treffen14",
+     "frage": "Leopold sitzt oben in der Garderobe.",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er ist hier? Er setzt sich."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie sitzen schon."
+      },
+      {
+       "wer": "pfannstiel",
+       "text": "Dann steht er auf. Nein. Er möchte ihn sehen. Aber erst möchte er wissen, wer da geschnitten hat. Sonst sagt er etwas Falsches zu dem Falschen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er winkt ab. Es ist eine kleine, aber deutliche Geste."
+    }
+   ],
+   "wenn": [
+    "ereignis:liest14",
+    "!f_ganz14"
+   ],
+   "id": "pfannstiel#2"
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er liest es noch einmal. Dann legt er es weg. Dann liest er es noch einmal."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er kann gerade nichts halten."
+    }
+   ],
+   "wenn": [
+    "f_ganz14",
+    "!raetsel:r_gero14"
+   ],
+   "id": "pfannstiel#3"
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    {
+     "wer": "pfannstiel",
+     "text": "Ich sitze noch ein wenig. Das sage ich nur, weil ich es sagen kann."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pfannstiel_angst14",
+     "frage": "Würden Sie ihn heute noch spielen, den König?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Ohne Krone? Ohne Text? Vor allen? Ja. Aber fragen Sie mich bitte nicht noch einmal, sonst merke ich, was ich gesagt habe."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_krone14"
+     ],
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Die ist aus Blech. Ich weiß. Und trotzdem sieht sie mich an."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Das ist mir ganz neu. Ich finde das gerade alles ganz neu."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_gero14",
+    "!ereignis:wahl14"
+   ],
+   "id": "pfannstiel#4"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo sitzt am Pult, die Hände auf den Reglern. Auf der Glühbirne liegt ein Häubchen Schnee."
+   ],
+   "themen": [
+    {
+     "id": "enzo_schnee_e14",
+     "frage": "Wer hat den Schnee ausgelöst?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Von mir kam das nicht. Der Mond kam heraus, und oben am Seil hat sich jemand so erschrocken, dass er sich festhalten musste. Leider am falschen Seil."
+      },
+      {
+       "wer": "enzo",
+       "text": "Er hat „Nein“ gerufen. Aber nicht so, wie man „Nein“ ruft, wenn etwas schiefgeht. So, wie man es ruft, wenn jemand wieder da ist, den man gerade weggeräumt hat."
+      }
+     ],
+     "gibt": [
+      "f_schreck14"
+     ]
+    },
+    {
+     "id": "enzo_leopold14",
+     "frage": "Kannten Sie Leopold Quitt?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Den habe ich nur als Bären gehört, abends, mit den Enkeln vom Nachbarn. Ich habe immer gesagt: Der Bär hat Heimweh. Man hört es beim Buchstaben O."
+      }
+     ],
+     "wenn": [
+      "f_quitt14"
+     ]
+    },
+    {
+     "id": "enzo_hamburg14",
+     "frage": "Freuen Sie sich auf April?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Marlies packt seit Januar. Sie hat eine Liste, was wir in Hamburg nicht brauchen. Sie nimmt es mit, falls sie sich irrt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Dafür müsste ich ein anderes Licht machen."
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn14"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    "Herr Krall steht an der Schneemaschine und fegt. Er trägt immer noch das Kostüm. Nur im Gesicht hat er jetzt eine Gewürzgurke."
+   ],
+   "themen": [
+    {
+     "id": "krall_nase14",
+     "frage": "Hatten Sie vorhin nicht eine Karotte?",
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Das ist künstlerische Freiheit. Im Februar sind die so."
+      }
+     ]
+    },
+    {
+     "id": "krall_sorten14",
+     "frage": "Wie viele Sorten Schnee haben Sie eigentlich?",
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Elf."
+      },
+      "Er sagt es sehr schnell. Sein Blick geht zum Tisch mit den Requisiten und kommt sofort wieder zurück."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_karotte14"
+     ],
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Ach, da ist sie. Danke. Ich behalt die Gurke. Man gewöhnt sich."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Nicht anfassen. Das liegt da richtig."
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn14",
+    "!verhoer:v_krall14"
+   ],
+   "id": "krall#2"
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    {
+     "wer": "krall",
+     "text": "Und? War es offen? Das Glas?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_streifen14"
+     ],
+     "zeilen": [
+      "Er nimmt den Streifen und rollt ihn um seinen Finger. Man sieht, dass der Finger das kennt.",
+      {
+       "wer": "krall",
+       "text": "Der Leopold hat mir den Brief gegeben. Offen. Er mag keinen Leim. „Bring ihn Gero“, hat er gesagt, „und pass auf ihn auf.“ Da war er schon halb im Zug."
+      },
+      {
+       "wer": "krall",
+       "text": "Und ich hab ihn gelesen. Und da steht: „Du bist der Bessere.“ Und das stimmt ja! Wenn der Gero das glaubt, geht er auch. Nach Wien, nach sonst wohin. Und ich steh hier und mach Schnee."
+      },
+      {
+       "wer": "krall",
+       "text": "Zwei Tage hab ich ihn in der Jacke gehabt. Dann hab ich im Haus am Hang für die Weihnachtsfeier schneien lassen. Da saß eine Dame. Die hat gesagt: „Ihre Jacke ist lauter als Ihre Maschine.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann hat sie nach der Zeile gefragt."
+      },
+      {
+       "wer": "krall",
+       "text": "Ja. Und eine Woche später war der Brief wieder da, die obere Hälfte. Ich hab gedacht, er ist ein bisschen traurig, und dann bleibt er. Und er ist geblieben. Er ist nur nie wieder aufgetreten. Das wollte ich nicht. Das hab ich nicht gewollt."
+      }
+     ],
+     "gibt": [
+      "f_warum14"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Das ist es nicht. Sie wissen genau, was."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_krall14",
+    "!f_warum14"
+   ],
+   "id": "krall#3"
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    {
+     "wer": "krall",
+     "text": "Ich hab ihn jeden Abend gehört, wissen Sie. Da unten. Ich hab gedacht, er übt Reden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "krall_sagen14",
+     "frage": "Wollen Sie es ihm sagen?",
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Ich kann es ihm schneien. Sagen kann ich es nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Ich fege noch."
+    }
+   ],
+   "wenn": [
+    "f_warum14",
+    "!ereignis:koenig14"
+   ],
+   "id": "krall#4"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt in der ersten Reihe, gestreift und eingeschneit. „Bildstörung“, sagt sie."
+   ],
+   "themen": [
+    {
+     "id": "marlies_nadel14",
+     "frage": "Darf ich mir eine Haarnadel leihen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nehmen Sie die mit dem Knick. Mit der habe ich schon einmal eine Senderleitung repariert. Und ein Honigglas geöffnet."
+      }
+     ],
+     "gibt": [
+      "m_nadel14"
+     ],
+     "wenn": [
+      "m_klappert14"
+     ]
+    },
+    {
+     "id": "marlies_gero14",
+     "frage": "Wie war er als Schauspieler?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Leise. Alle anderen haben gespielt. Er hat nur dagestanden, und man wollte sofort nach Hause gehen und jemanden anrufen."
+      }
+     ],
+     "wenn": [
+      "f_unten14"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ganz14"
+     ],
+     "zeilen": [
+      "Sie liest die Naht in der Mitte, nicht die Worte.",
+      {
+       "wer": "marlies",
+       "text": "Hinter „stehen“. Man hätte auch hinter „Wien“ schneiden können. Aber nein. Genau an der Stelle, wo es wehtut."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_streifen14"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Aus Liebe. Es ist immer aus Liebe. Das ist ja das Schlimme an dieser vierten Spalte. Man kann auf niemanden böse sein."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Eine kleine Störung. Bitte verändern Sie nichts an Ihrem Gerät."
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn14",
+    "!ereignis:koenig14"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "sacht",
+   "gruss": [
+    "Frau Sacht hat die Eule abgesetzt. Sie hat geweint und danach aufgeräumt."
+   ],
+   "themen": [
+    {
+     "id": "sacht_text14",
+     "frage": "Haben Sie den Text vom König noch?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Auf sechs Karten. Seit zwanzig Jahren. Und dann kommt dieser Sack herunter, und jetzt weiß ich nicht mehr, welche …"
+      },
+      {
+       "wer": "ich",
+       "text": "… zuerst kommt?"
+      },
+      {
+       "wer": "sacht",
+       "text": "Sie werden besser. Sie liegen auf dem Lesepult."
+      }
+     ],
+     "gibt": [
+      "m_karten14"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ich14"
+     ],
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Er hat „ich“ gesagt? Laut? Ich muss mich kurz …"
+      },
+      "Sie setzt sich, bevor du es ergänzen kannst."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "sacht",
+     "text": "Ich höre lieber nur zu."
+    }
+   ],
+   "wenn": [
+    "ereignis:liest14",
+    "!ereignis:koenig14"
+   ],
+   "id": "sacht#2"
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Sie hat noch den Schal um. Sie wickelt ihn auf und dann wieder zu."
+   ],
+   "themen": [
+    {
+     "id": "brenner_muetze_b14",
+     "frage": "Kennen Sie die Mütze?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Das ist nur eine alte Mütze."
+      },
+      "Das stimmt. Du wartest, ob noch etwas kommt. Es kommt nichts. Aber sie merkt, dass du wartest."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ganz14"
+     ],
+     "zeilen": [
+      "Sie liest den Brief, den ganzen, im Stehen. An der Naht bleibt sie hängen.",
+      {
+       "wer": "brenner",
+       "text": "Zwanzig Jahre. Und das alles wegen einer Zeile. Ist er ihm sehr böse?"
+      },
+      {
+       "wer": "ich",
+       "text": "Er hat ihn gebeten, Kaffee mitzubringen."
+      },
+      "Sie lacht, und dann hört sie damit auf, als wäre ihr etwas eingefallen."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Ich bin müde. Entschuldigung. Es war eine lange Schicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:mitternacht14",
+    "!ereignis:schluss14"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich hab Bruno Brumm die Hand gegeben! Er hat „Käpt’n“ zu mir gesagt! Schon zum zweiten Mal!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_geben14",
+     "frage": "Zeigst du mir mal deine Mütze?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Klar. Vorsicht, die riecht nach Meer. Oder nach Diesel. Ich finde es super."
+      }
+     ],
+     "gibt": [
+      "m_muetze14"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Morgen. Ich bin heute Kapitän im Ruhestand."
+    }
+   ],
+   "wenn": [
+    "ereignis:mitternacht14",
+    "!ereignis:schluss14"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    {
+     "wer": "pfannstiel",
+     "text": "Ich habe Hunger. Das ist kein Hinweis für die Regie. Ich habe wirklich Hunger."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pfannstiel_weiter14",
+     "frage": "Spielen Sie weiter?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Donnerstags. Leopold macht den Narren. Er sagt, der Bär ist sowieso in Rente."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Zeigen Sie mir das morgen. Heute sehe ich nur Gesichter."
+    }
+   ],
+   "wenn": [
+    "ereignis:mitternacht14",
+    "!ereignis:schluss14"
+   ],
+   "id": "pfannstiel#5"
+  },
+  {
+   "person": "quitt",
+   "gruss": [
+    {
+     "wer": "quitt",
+     "text": "Verzeihung, ist da Senf drin? Nein? Schade."
+    }
+   ],
+   "themen": [
+    {
+     "id": "quitt_antwort14",
+     "frage": "Sind Sie Herrn Krall böse?",
+     "zeilen": [
+      {
+       "wer": "quitt",
+       "text": "Ich habe ihm gesagt, er soll auf Gero aufpassen. Das hat er gemacht. Man muss sehr genau aufpassen, was man zu jemandem sagt, der alles wörtlich nimmt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "quitt",
+     "text": "Das ist nichts für Bären."
+    }
+   ],
+   "wenn": [
+    "ereignis:mitternacht14",
+    "!ereignis:schluss14"
+   ]
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    {
+     "wer": "krall",
+     "text": "Zwölf Sorten. Ich sag jetzt zwölf."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Lassen Sie mal. Ich guck gerade."
+    }
+   ],
+   "wenn": [
+    "ereignis:mitternacht14",
+    "!ereignis:schluss14"
+   ],
+   "id": "krall#5"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_krall14",
+   "person": "krall",
+   "titel": "Der Schneemann taut",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "krall",
+       "text": "Machen Sie schnell. Ich tropfe."
+      }
+     ],
+     "hilfe": "Wo war er um halb zehn?",
+     "behauptungen": [
+      {
+       "text": "An der Tür da unten war ich den ganzen Abend nicht.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Da unten ist es mir zu warm. Sehen Sie mich an."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "krall",
+         "text": "Die Nase. Ich hab sie überall gesucht. Sogar im Kühlschrank."
+        }
+       ],
+       "bricht": [
+        "f_karotte14"
+       ]
+      },
+      {
+       "text": "Ich schraube viel. Das ist mein Beruf.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Ohne mich würde hier der Himmel herunterkommen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Halb zehn ist eine Uhrzeit wie jede andere.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Da war es noch nicht zehn. Mehr weiß ich nicht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "krall",
+       "text": "Gut. Ich war an der Tür. Es hat gezogen."
+      }
+     ],
+     "hilfe": "Warum fiel um zehn der Schnee?",
+     "behauptungen": [
+      {
+       "text": "Der Schnee um zehn stand so im Ablauf.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Zehn Uhr, Mond, Schnee. Ein Klassiker."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "krall",
+         "text": "Nur drei Zeilen? Früher waren das zwei Seiten! Da hätte man sich verstecken können."
+        }
+       ],
+       "bricht": [
+        "f_plan14"
+       ]
+      },
+      {
+       "text": "Das war Nummer drei. Die fällt schwer und macht nass.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Für einen Schreck gibt es keine bessere."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Schön ausgesehen hat es trotzdem.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Das müssen Sie zugeben."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "krall",
+       "text": "Ja. Ich hab mich erschrocken. Und ja, ich hab zugeschraubt."
+      }
+     ],
+     "hilfe": "Wen hat er eingeschlossen?",
+     "behauptungen": [
+      {
+       "text": "Unter der Bühne sitzt der Mond von der Karte. Es gibt ja nur einen.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Ich hab ihn doch hinuntergehen sehen. Mit Frack und allem."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "krall",
+         "text": "Zwei? Der abnehmende? Aber das ist doch … Ich habe Gero eingesperrt? Meinen Gero?"
+        }
+       ],
+       "bricht": [
+        "f_zwei_monde14"
+       ]
+      },
+      {
+       "text": "Dem Gero würde ich nie etwas tun.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Niemals. Das können Sie aufschreiben."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es sollte nur Mitternacht werden, ohne dass einer redet.",
+       "mehr": [
+        {
+         "wer": "krall",
+         "text": "Um zwölf gehen alle nach Hause. Dann ist es vorbei."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:liest14",
+    "f_karotte14",
+    "f_zettel14",
+    "f_schreck14",
+    "f_zwei_monde14",
+    "f_plan14"
+   ],
+   "gibt": [
+    "f_krall14",
+    "m_glas14"
+   ],
+   "falsch": [
+    {
+     "wer": "krall",
+     "text": "Das ist Schnee von gestern."
+    },
+    {
+     "wer": "krall",
+     "text": "Vorsicht, da liegt eine Fünf. Die ist glatt."
+    }
+   ],
+   "abbruch": [
+    {
+     "wer": "krall",
+     "text": "Ich muss fegen. Kommen Sie wieder, wenn Sie wissen, was Sie fragen wollen."
+    }
+   ],
+   "ende": [
+    "Er nimmt die Gurke ab. Ohne Nase sieht er sehr traurig aus.",
+    {
+     "wer": "krall",
+     "text": "Ich hab das M erkannt. Der Leopold macht seine M wie Zelte. Wenn der die Maske abnimmt, dann redet er. Und wenn er redet, kommt der Brief heraus."
+    },
+    {
+     "wer": "ich",
+     "text": "Was haben Sie mit dem Brief zu tun?"
+    },
+    {
+     "wer": "krall",
+     "text": "Ich hätte ihn abgeben sollen. Fragen Sie nicht mich. Fragen Sie Glas zwölf."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_krapfen14",
+   "art": "auswahl",
+   "titel": "In welchem ist der Senf?",
+   "text": [
+    "Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“"
+   ],
+   "hilfen": [
+    "Streich zuerst die beiden am Rand.",
+    "Neben dem Zucker liegt die Glasur."
+   ],
+   "geloest": [
+    "„Der ohne alles!“, ruft Milo. „Dem glaubt nämlich jeder.“ Er schiebt den Teller unauffällig zu dem Herrn mit dem Scheitel hinüber. Der isst ihn ganz auf. „Gut“, sagt er."
+   ],
+   "loesung": [
+    3
+   ],
+   "optionen": [
+    "Der mit dem Zucker",
+    "Der mit der Glasur",
+    "Der mit den bunten Streuseln",
+    "Der ohne alles",
+    "Der mit der Kirsche"
+   ]
+  },
+  {
+   "id": "r_masken14",
+   "art": "zuordnen",
+   "titel": "Wer steckt worunter?",
+   "text": [
+    "Sechs Masken und sechs Namen. Verbinde sie."
+   ],
+   "hilfen": [
+    "Wer einen Overall trägt, muss noch kein Hausmeister sein.",
+    "Zwei Leute aus deinem Haus haben die Kleider getauscht."
+   ],
+   "geloest": [
+    "Sechs Masken, sechs Namen. Herr Petersen und Herr Kubin haben getauscht, und beide schwitzen vor Glück. Nur ein Name fehlt noch: der des Intendanten. Und eine Maske ist noch übrig."
+   ],
+   "links": [
+    "Die Eule",
+    "Der Schneemann",
+    "Das Aprilwetter",
+    "Der Briefumschlag",
+    "Der Mann im Overall",
+    "Der Herr mit dem Scheitel"
+   ],
+   "rechts": [
+    "Frau Sacht, die Souffleuse",
+    "Herr Krall von der Bühnentechnik",
+    "Pia, die zwei Schwestern auf einmal spielt",
+    "Fatma, Papier und Schnitt",
+    "Herr Petersen, erster Stock links",
+    "Herr Kubin, Hausmeister"
+   ]
+  },
+  {
+   "id": "r_monde14",
+   "art": "auswahl",
+   "titel": "So schnell geht kein Mond",
+   "text": [
+    "Welche zwei können nicht denselben Mond gesehen haben? Achte auf die Uhr."
+   ],
+   "hilfen": [
+    "Einer war drinnen und einer draußen, zur selben Zeit."
+   ],
+   "geloest": [
+    "Um neun nahm er ab, eine Viertelstunde später nahm er zu, dann wieder ab. Kein Mond macht das. Es sind zwei. Der eine sitzt vor dem Spiegel. Und der andere ging um halb zehn unter die Bühne und kam nicht mehr herauf."
+   ],
+   "gibt": [
+    "f_zwei_monde14"
+   ],
+   "loesung": [
+    3,
+    4
+   ],
+   "optionen": [
+    "Das Aprilwetter, acht Uhr, im Fundus: der Bauch nach links",
+    "Walter, neun Uhr, am Kuchen: wie ein C",
+    "Enzo, Viertel nach neun, im Saal: wie ein D",
+    "Der Briefumschlag, halb zehn, unter die Bühne: der Bauch nach links",
+    "Milo, halb zehn, draußen am Schaukasten: wie ein D"
+   ]
+  },
+  {
+   "id": "r_lauschen14",
+   "art": "handgriff",
+   "titel": "Unter der Bühne spricht jemand",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Du hast Gero Pfannstiel noch nie so reden gehört. Er sagt nicht, dass er traurig ist. Er macht keine Geste dazu, das würdest du hören. Er ist es einfach."
+   ],
+   "gibt": [
+    "f_koenig14"
+   ],
+   "szene": {
+    "titel": "Unter der Bühne spricht jemand",
+    "auftrag": "Er geht auf und ab. Folge ihm mit dem Glas.",
+    "handgriff": "wand",
+    "farbe": "5a3a2a",
+    "holz": "3a281c",
+    "gespraech": [
+     {
+      "wo": [
+       0.2,
+       0.5
+      ],
+      "bis": [
+       0.4,
+       0.45
+      ],
+      "name": "Stimme",
+      "text": "Macht die Fenster auf. Ich will hören, ob noch jemand da ist.",
+      "wer": "pfannstiel"
+     },
+     {
+      "wichtig": true,
+      "wo": [
+       0.4,
+       0.45
+      ],
+      "bis": [
+       0.65,
+       0.5
+      ],
+      "name": "Stimme",
+      "text": "Ich habe befohlen, dass man mich fürchtet. Das ging schnell.",
+      "wer": "pfannstiel"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.7,
+      "wo": [
+       0.7,
+       0.5
+      ],
+      "bis": [
+       0.8,
+       0.6
+      ],
+      "name": "Stimme",
+      "text": "Ich habe befohlen, dass man mich liebt. Da wurde es still.",
+      "wer": "pfannstiel"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.6,
+      "wo": [
+       0.75,
+       0.6
+      ],
+      "bis": [
+       0.45,
+       0.55
+      ],
+      "name": "Stimme",
+      "text": "Jetzt befehle ich nichts mehr. Ich frage.",
+      "wer": "pfannstiel"
+     }
+    ],
+    "frage": "Wer spricht da unten?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Herr Pfannstiel, ohne eine einzige Regieanweisung."
+     },
+     {
+      "text": "Ein Tonband.",
+      "warum": "Ein Band holt vor dem letzten Satz nicht so tief Luft."
+     },
+     {
+      "text": "Der Mond, der um zehn auf der Bühne war.",
+      "warum": "Der sitzt in der Garderobe und hat die Stimme von einem Bären."
+     }
+    ],
+    "id": "r_lauschen14",
+    "kapitel": "geschichte_14"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_gero14",
+   "art": "handgriff",
+   "titel": "Der Intendant sagt nichts",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_ich14"
+   ],
+   "szene": {
+    "titel": "Der Intendant sagt nichts",
+    "auftrag": "Er redet von sich wie von jemand anderem. Bring ihn dazu, „ich“ zu sagen.",
+    "handgriff": "befragen",
+    "person": "pfannstiel",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "ruhig",
+      "text": "Der Intendant nimmt es mit Fassung.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "erschrocken",
+        "text": "„Und was macht Gero?“",
+        "antwort": "Er sieht sich um, ob der auch da ist. „Der“, sagt er, „der ist schon lange nicht mehr aufgetreten.“"
+       },
+       {
+        "gut": 1,
+        "miene": "traurig",
+        "text": "„Das ist viel auf einmal.“",
+        "antwort": "„Er nickt“, sagt er und nickt. Es sieht aus, als täte ihm das Nicken gut."
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Schöne Pause. Die haben Sie gut gesetzt.“",
+        "antwort": "„Er verbeugt sich“, sagt er kühl. Du hast geklatscht, wo keiner klatschen sollte."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Ein Theater braucht jemanden, der die Heizkosten kennt."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Er hat das Spielen dann den Jungen überlassen."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "Es hat ihm auch gar nicht gefehlt."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Und beim Verbeugen war er immer der Zweitbeste."
+       }
+      ],
+      "antwort": "„Doch“, sagt er. „Es hat gefehlt. Er wollte nur nicht, dass es im Protokoll steht.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Der König wurde dann abgesetzt. Den Text hat der Intendant natürlich …",
+      "zeilen": [
+       "Es zieht hier ein wenig.",
+       "Haben Sie die Rede gelesen? Sie hat schöne Pausen.",
+       "Man müsste hier unten einmal ausmisten."
+      ],
+      "antwort": "„Genau“, sagt er und beginnt, die leeren Kisten nach Größe zu stapeln. Er sagt dabei an, welche als Nächste kommt.",
+      "satz": "… nie vergessen. Ich habe ihn nie vergessen. Ich."
+     }
+    ],
+    "satz": "Er erschrickt über das Wort. Dann sagt er es noch einmal, zur Probe: „Ich.“ Es passt ihm. Es ist nur lange nicht getragen worden."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tuer14",
+   "art": "handgriff",
+   "titel": "Vor der zugeschraubten Tür",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Papierschnee, Kohle und eine Nase. Es gibt Abende, da ist Spurenlesen beinahe unhöflich."
+   ],
+   "szene": {
+    "titel": "Vor der zugeschraubten Tür",
+    "auftrag": "Leuchte die Schwelle ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 74,
+      "y": 30,
+      "gross": 0.7,
+      "id": "flocken",
+      "name": "Papierschnee",
+      "text": "Nummer neun, aus alten Programmheften. Auf einer Flocke steht „Pau“, auf einer anderen „se“."
+     },
+     {
+      "was": "wurzel",
+      "farbe": "e8822a",
+      "x": 24,
+      "y": 66,
+      "id": "karotte",
+      "name": "Eine Karotte",
+      "text": "Frisch geputzt, mit einer Druckstelle in der Mitte. Dort, wo man eine Nase festhält."
+     },
+     {
+      "was": "schraube",
+      "x": 60,
+      "y": 72,
+      "id": "schraube",
+      "name": "Eine dritte Schraube",
+      "text": "Sie ist heruntergefallen, und niemand hat sie gesucht. Zwei haben ja gereicht."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "kohle",
+      "x": 40,
+      "y": 28,
+      "text": "Ein Knopf aus Kohle. Er hat einen schwarzen Punkt auf der Schwelle gemacht."
+     }
+    ]
+   },
+   "funde": {
+    "karotte": [
+     "f_karotte14"
+    ]
+   }
+  },
+  {
+   "id": "r_zettel14",
+   "art": "handgriff",
+   "titel": "Noch nicht ganz Schnee",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_zettel14"
+   ],
+   "szene": {
+    "titel": "Noch nicht ganz Schnee",
+    "auftrag": "Leg die Karte wieder zusammen.",
+    "handgriff": "brief",
+    "teile": 8,
+    "schrift": "hand",
+    "format": "quer",
+    "text": "Heute um zehn\nnehme ich die Maske ab.\nDann wissen Sie, wer ich bin.\nDer Mond",
+    "stellen": [
+     {
+      "id": "mond_m",
+      "name": "Das große M",
+      "text": "Es sieht aus wie ein Zelt. Wer dieses M einmal gelesen hat, vergisst es nicht.",
+      "worte": "Mond"
+     }
+    ],
+    "ende": "Die Karte aus dem Schaukasten. Jemand hat sie um acht Uhr abgerissen und wollte Schnee daraus machen. Er hat es nur nicht übers Herz gebracht, sie klein genug zu reißen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_glaeser14",
+   "art": "handgriff",
+   "titel": "Elf Sorten und eine",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Der zweite Streifen. Jemand hat ihn vor vielen Jahren mit der Post bekommen, ohne Absender. Und weil man so etwas nicht wegwirft, hat er ihm eine Nummer gegeben."
+   ],
+   "szene": {
+    "titel": "Elf Sorten und eine",
+    "auftrag": "Such das Glas, von dem er nicht spricht.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "einmachglas",
+      "x": 22,
+      "y": 30,
+      "id": "vier",
+      "name": "Nummer vier",
+      "text": "„Fällt langsam und sieht teuer aus. Nur für Schlüsse, die gut ausgehen.“ Es ist noch fast voll."
+     },
+     {
+      "was": "einmachglas",
+      "x": 52,
+      "y": 66,
+      "id": "sieben",
+      "name": "Nummer sieben",
+      "text": "„Verboten.“ Mehr steht nicht darauf. Man hört es ganz leise knistern."
+     },
+     {
+      "was": "einmachglas",
+      "x": 80,
+      "y": 36,
+      "id": "zwoelf",
+      "name": "Nummer zwölf",
+      "text": "„Nicht streuen.“ Darin liegt nur ein einziger Streifen Papier, zusammengerollt wie eine Schnecke. Eine Seite ist gezahnt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "schere",
+      "x": 34,
+      "y": 70,
+      "text": "Seine Schneeschere. Sie ist stumpf. Das sind neuerdings alle."
+     }
+    ]
+   },
+   "funde": {
+    "zwoelf": [
+     "f_streifen14"
+    ]
+   }
+  },
+  {
+   "id": "r_mond14",
+   "art": "handgriff",
+   "titel": "Der Mond hat ein Türchen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_krone14"
+   ],
+   "szene": {
+    "titel": "Der Mond hat ein Türchen",
+    "auftrag": "Heb immer nur den Stift, der klemmt.",
+    "handgriff": "dietrich",
+    "stifte": 4,
+    "schwer": "mittel",
+    "schloss": "messing",
+    "ende": "Der Mond niest. Es ist nur Staub. Hinter dem Türchen liegt eine Krone aus Blech, in ein Taschentuch gewickelt. Auf dem Taschentuch ist ein Schnurrbart aufgestickt.",
+    "id": "r_mond14"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_koenig14",
+   "art": "reihe",
+   "titel": "„Der leise König“, letzter Auftritt",
+   "text": [
+    "Ein König, der immer nur befohlen hat, hört damit auf. In welcher Reihenfolge spricht er?"
+   ],
+   "hilfen": [
+    "Die ersten vier hast du durch den Boden gehört.",
+    "Erst fragt er. Dann lädt er ein."
+   ],
+   "geloest": [
+    "Frau Sacht liest es und bewegt dabei die Lippen, zum ersten Mal ohne Ton. „Nach der fünften Karte“, sagt sie, „kommt eine Pause. Die steht nicht dabei. Die muss man …“ Sie lässt den Satz einfach liegen."
+   ],
+   "teile": [
+    "Macht die Fenster auf. Ich will hören, ob noch jemand da ist.",
+    "Ich habe befohlen, dass man mich fürchtet. Das ging schnell.",
+    "Ich habe befohlen, dass man mich liebt. Da wurde es still.",
+    "Jetzt befehle ich nichts mehr. Ich frage.",
+    "Ist da einer, der mich kennt, wenn ich die Krone abnehme?",
+    "Dann setz dich zu mir. Der Thron ist breiter, als er aussieht."
+   ]
+  },
+  {
+   "id": "r_stille14",
+   "art": "handgriff",
+   "titel": "Eine Souffleuse, die nicht flüstert",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Souffleuse, die nicht flüstert",
+    "auftrag": "Er weiß den Satz. Gib ihm Zeit.",
+    "handgriff": "befragen",
+    "person": "pfannstiel",
+    "schritte": [
+     {
+      "art": "schweigen",
+      "miene": "erschrocken",
+      "sekunden": 9,
+      "text": "Jetzt befehle ich nichts mehr. Ich frage …",
+      "zeilen": [
+       "In der ersten Reihe greift Frau Sacht nach einer Karte, die nicht da ist.",
+       "Jemand räuspert sich.",
+       "Über dir knarrt das Seil."
+      ],
+      "antwort": "Du flüsterst ihm die ersten drei Wörter zu. Er schüttelt den Kopf, ganz leicht. Er weiß sie ja. Es geht um etwas anderes. Er fängt die Zeile noch einmal an.",
+      "satz": "Ist da einer, der mich kennt, wenn ich die Krone abnehme?"
+     }
+    ],
+    "satz": "Er nimmt sie ab. Sie ist aus Blech, und trotzdem hört man, wie schwer sie war."
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_oben14",
+    "f_unten14"
+   ],
+   "zeilen": [
+    "„Auf einer Bühne mit dir will ich nie wieder stehen, bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist.“ Es war kein Abschied. Es war eine Rolle."
+   ],
+   "gibt": [
+    "f_ganz14"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_walter14",
+   "text": "Walter hat einen Brief für das Theater. Sprich mit ihm.",
+   "hilfen": [
+    "Er steht an der Kasse, gleich beim Eingang."
+   ],
+   "fertig": [
+    "f_post14"
+   ]
+  },
+  {
+   "id": "z_pfannstiel14",
+   "text": "Herr Pfannstiel ist hier, aber verkleidet. Finde heraus, wer unter welcher Maske steckt.",
+   "hilfen": [
+    "Rede mit der Eule, dem Schneemann, dem Aprilwetter, dem Briefumschlag, dem Mann im Overall und dem Herrn mit dem Scheitel.",
+    "Du darfst nicht fragen, wer sie sind. Aber niemand kann den ganzen Abend jemand anders sein.",
+    "Im Foyer hängen die Theaterfotos. Dort sind alle ohne Maske."
+   ],
+   "wenn": [
+    "f_post14"
+   ],
+   "fertig": [
+    "raetsel:r_masken14"
+   ]
+  },
+  {
+   "id": "z_sicht14",
+   "text": "Der Mond will um zehn die Maske abnehmen. Wer hat ihn heute Abend gesehen, und wo?",
+   "hilfen": [
+    "Frag Walter, Milo, Enzo im Lichtraum, das Aprilwetter im Fundus und den Briefumschlag bei den Fotos."
+   ],
+   "wenn": [
+    "f_karte14"
+   ],
+   "fertig": [
+    "f_sicht_walter14",
+    "f_sicht_enzo14",
+    "f_sicht_pia14",
+    "f_sicht_fatma14",
+    "f_sicht_milo14"
+   ]
+  },
+  {
+   "id": "z_gong14",
+   "text": "Gleich ist es zehn. Schlag den Pausengong, damit alle in den Saal kommen.",
+   "hilfen": [
+    "Der Gong hängt im Foyer. Herr Petersen steht davor und traut sich nicht."
+   ],
+   "wenn": [
+    "ereignis:maske14"
+   ],
+   "fertig": [
+    "ereignis:zehn14"
+   ]
+  },
+  {
+   "id": "z_mond14",
+   "text": "Der Mond ist in die Garderobe gegangen. Bring ihm Walters Brief.",
+   "hilfen": [
+    "Die Garderobe liegt links hinter der Bühne. Zeig ihm den halben Brief."
+   ],
+   "wenn": [
+    "ereignis:zehn14"
+   ],
+   "fertig": [
+    "f_quitt14"
+   ]
+  },
+  {
+   "id": "z_wo14",
+   "text": "Der Mond ist nicht der Intendant. Aber wo ist Herr Pfannstiel? Sieh dir noch einmal an, wer den Mond wann gesehen hat.",
+   "hilfen": [
+    "Auf dem Schreibblock in der Garderobe ist noch Platz.",
+    "Zwei Leute haben den Mond um halb zehn gesehen. An zwei verschiedenen Orten."
+   ],
+   "wenn": [
+    "f_quitt14"
+   ],
+   "fertig": [
+    "f_zwei_monde14"
+   ]
+  },
+  {
+   "id": "z_unten14",
+   "text": "Der zweite Mond ist unter der Bühne. Hol ihn herauf.",
+   "hilfen": [
+    "Die Treppe geht von der Garderobe hinunter. Versuch die Tür.",
+    "Frau Sacht sitzt genau darüber. Frag sie, was sie hört.",
+    "Für Schrauben braucht man Werkzeug. Wer hat heute Abend Herrn Kubins Tasche?"
+   ],
+   "wenn": [
+    "f_zwei_monde14"
+   ],
+   "fertig": [
+    "ereignis:offen14"
+   ]
+  },
+  {
+   "id": "z_brief14",
+   "text": "Endlich. Gib Herrn Pfannstiel seine Post.",
+   "hilfen": [
+    "Er sitzt noch unter der Bühne. Zeig ihm den halben Brief."
+   ],
+   "wenn": [
+    "ereignis:offen14"
+   ],
+   "fertig": [
+    "ereignis:liest14"
+   ]
+  },
+  {
+   "id": "z_ganz14",
+   "text": "Zu einer unteren Hälfte gehört eine obere. Frag Herrn Pfannstiel danach.",
+   "hilfen": [
+    "Er bewahrt sie in der Garderobe auf, hinter dem Standspiegel.",
+    "Wenn du beide Hälften hast, leg sie im Notizbuch aneinander."
+   ],
+   "wenn": [
+    "ereignis:liest14"
+   ],
+   "fertig": [
+    "f_ganz14"
+   ]
+  },
+  {
+   "id": "z_gero14",
+   "text": "Jetzt hat er den ganzen Brief. Setz dich zu ihm. Vielleicht sagt er heute einmal „ich“.",
+   "hilfen": [
+    "Unter dem Brunnen liegt eine Matratze. Dort ist noch Platz."
+   ],
+   "wenn": [
+    "f_ganz14"
+   ],
+   "fertig": [
+    "raetsel:r_gero14"
+   ]
+  },
+  {
+   "id": "z_wer14",
+   "text": "Wer hat die Tür zugeschraubt? Und warum fiel um zehn der Schnee?",
+   "hilfen": [
+    "Sieh dir die Tür zur Unterbühne genau an, jetzt, wo sie offen ist.",
+    "Enzo hat vom Lichtraum aus alles gesehen.",
+    "Auf der Seitenbühne stehen die Säcke mit Papierschnee. Einer ist halb leer."
+   ],
+   "wenn": [
+    "ereignis:offen14"
+   ],
+   "fertig": [
+    "f_karotte14",
+    "f_zettel14",
+    "f_schreck14"
+   ]
+  },
+  {
+   "id": "z_krall14",
+   "text": "Eine Karotte, eine Karte und ein Schreck. Rede mit Herrn Krall.",
+   "hilfen": [
+    "Er steht an der Schneemaschine. Sag ihm, was du gefunden hast."
+   ],
+   "wenn": [
+    "f_karotte14",
+    "f_zettel14",
+    "f_schreck14"
+   ],
+   "fertig": [
+    "verhoer:v_krall14"
+   ]
+  },
+  {
+   "id": "z_glas14",
+   "text": "Herr Krall hat elf Sorten Schnee. Was ist in Glas zwölf?",
+   "hilfen": [
+    "Die Gläser stehen auf dem Tisch mit den Requisiten, auf der Seitenbühne."
+   ],
+   "wenn": [
+    "m_glas14"
+   ],
+   "fertig": [
+    "f_streifen14"
+   ]
+  },
+  {
+   "id": "z_warum14",
+   "text": "Zeig Herrn Krall den Streifen. Er hat zwanzig Jahre darauf gewartet, dass jemand fragt.",
+   "hilfen": [
+    "Er steht noch an der Schneemaschine."
+   ],
+   "wenn": [
+    "f_streifen14"
+   ],
+   "fertig": [
+    "f_warum14"
+   ]
+  },
+  {
+   "id": "z_krone14",
+   "text": "„Die Krone liegt im Mond.“ Welcher Mond könnte das sein?",
+   "hilfen": [
+    "Es gibt noch einen dritten. Auf der Seitenbühne steht eine Kiste mit Mond und Gewitter.",
+    "Das Schloss ist sehr klein. Marlies trägt immer Haarnadeln."
+   ],
+   "wenn": [
+    "f_unten14"
+   ],
+   "fertig": [
+    "f_krone14"
+   ]
+  },
+  {
+   "id": "z_text14",
+   "text": "Wenn er heute den König spielt, braucht Frau Sacht den Text. Frag sie, wo er ist.",
+   "hilfen": [
+    "Der Schnee ist auf ihre Karten gefallen. Sie liegen auf dem Lesepult, alle durcheinander."
+   ],
+   "wenn": [
+    "ereignis:liest14"
+   ],
+   "fertig": [
+    "raetsel:r_koenig14"
+   ]
+  },
+  {
+   "id": "z_wahl14",
+   "text": "Eine Krone, ein Text und ein König, der „ich“ sagt. Mehr braucht es nicht bis Mitternacht.",
+   "hilfen": [
+    "Herr Pfannstiel sitzt noch unter der Bühne. Er muss erst den ganzen Brief haben, und jemand muss mit ihm reden.",
+    "Es fehlen noch die Krone aus dem Mond, die sechs Karten von Frau Sacht oder die Antwort von Herrn Krall."
+   ],
+   "wenn": [
+    "ereignis:liest14"
+   ],
+   "fertig": [
+    "ereignis:wahl14"
+   ]
+  },
+  {
+   "id": "z_kasten14",
+   "text": "Frau Sacht möchte einmal in der ersten Reihe sitzen. Setz du dich in den Souffleurkasten.",
+   "hilfen": [
+    "Er ist vorn in der Mitte der Bühne."
+   ],
+   "wenn": [
+    "ereignis:seil14"
+   ],
+   "fertig": [
+    "ereignis:koenig14"
+   ]
+  },
+  {
+   "id": "z_stille14",
+   "text": "Er stockt. Du sitzt im Souffleurkasten und hast den Text.",
+   "hilfen": [
+    "Frau Sacht hat gesagt, was nach der vierten und fünften Karte kommt. Es steht nicht dabei."
+   ],
+   "wenn": [
+    "ereignis:koenig14"
+   ],
+   "fertig": [
+    "raetsel:r_stille14"
+   ]
+  },
+  {
+   "id": "z_muetze14",
+   "text": "Frau Brenner sagt nichts. Sie sieht nur Milos Mütze an. Sprich mit beiden.",
+   "hilfen": [
+    "Milo steht am runden Tisch. Lass dir die Mütze geben."
+   ],
+   "wenn": [
+    "ereignis:mitternacht14"
+   ],
+   "fertig": [
+    "f_frieda14"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "unter_tuer",
+   "zeilen": [
+    "Die Treppe unter die Bühne knarrt auf jeder Stufe anders. Früher haben sie hier damit Spannung gemacht."
+   ],
+   "fehlt": [
+    "Die Tür geht nicht auf. Sie klemmt nicht. Sie ist zu, auf eine sehr gründliche Art."
+   ],
+   "zu": [
+    "ereignis:offen14"
+   ]
+  },
+  {
+   "id": "fundus_tuer",
+   "fehlt": [
+    "Von dieser Seite steht ein Schrank mit Königen davor. Zwölf Könige, voll behängt. Den schiebt heute niemand mehr weg."
+   ],
+   "zu": [
+    "ereignis:offen14"
+   ]
+  },
+  {
+   "id": "backofen",
+   "zeilen": [
+    "Aus dem Märchen ist noch ein Brot übrig. Es ist aus Pappe und sagt nichts mehr."
+   ]
+  },
+  {
+   "id": "papierkorb",
+   "zeilen": [
+    "Ein zerknülltes Blatt: „Rede zum Ball. Der Intendant räuspert sich. Der Intendant räuspert sich noch einmal.“ Weiter ist er nicht gekommen."
+   ]
+  },
+  {
+   "id": "foyeruhr",
+   "zeilen": [
+    "Die Standuhr geht richtig. An einem Theater ist das selten. Herr Kubin hat vorhin im Vorbeigehen dagegengeklopft."
+   ]
+  },
+  {
+   "id": "fundustruhe",
+   "zeilen": [
+    "Bärte, nach Größe sortiert. Der größte hat einen eigenen Namensschild: „Leopold“."
+   ]
+  },
+  {
+   "id": "goldeimer",
+   "zeilen": [
+    "Im Goldeimer liegt noch Gold. Im Pecheimer liegt ein belegtes Brot, auf einem Zettel: „Krall. Nicht anfassen.“"
+   ]
+  },
+  {
+   "id": "telefon",
+   "zeilen": [
+    "Das Münztelefon hat jemand als Telefon verkleidet, mit einer Schleife. Es ist das ehrlichste Kostüm des Abends."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "maske14",
+   "zeilen": [
+    {
+     "wer": "walter",
+     "text": "Dann ist es ganz einfach. Alle haben einen Namen, nur der Mond nicht. Und alle haben eine Maske, nur der Intendant nicht."
+    },
+    {
+     "wer": "ich",
+     "text": "Der Mond ist Herr Pfannstiel."
+    },
+    {
+     "wer": "walter",
+     "text": "Und um zehn sagt er es allen. Da gebe ich ihm den Brief gleich hinterher. Das wird schön."
+    },
+    "Du siehst zum runden Tisch. Der Mond ist schon fort. Nur ein bisschen Goldstaub liegt noch da."
+   ],
+   "wenn": [
+    "raetsel:r_masken14",
+    "f_sicht_walter14",
+    "f_sicht_enzo14",
+    "f_sicht_pia14",
+    "f_sicht_fatma14",
+    "f_sicht_milo14"
+   ],
+   "gibt": [
+    "f_uebrig14"
+   ],
+   "titel": "Eine Maske bleibt übrig",
+   "personen": {
+    "eule": null,
+    "schneemann": null,
+    "wetter": null,
+    "umschlag": null,
+    "overall": null,
+    "scheitel": null,
+    "mond": null,
+    "sacht": "am_kasten",
+    "krall": "an_der_schneemaschine",
+    "pia": "in_reihe_zwei",
+    "fatma": "in_reihe_drei",
+    "petersen": "am_gong",
+    "kubin": "an_der_saaltuer",
+    "marlies": "vor_reihe_eins"
+   }
+  },
+  {
+   "id": "zehn14",
+   "zeilen": [
+    "Das Licht im Saal geht aus. Enzo macht ein anderes an, ein weiches, gelbes. Es sieht aus, als hätte jemand die Tür zum Garten offen gelassen.",
+    "Der Mond tritt auf. Er geht bis zur Mitte. Er hebt beide Hände an die Maske. Es ist so still, dass man die Pappe hört.",
+    "Dann sieht er in den Saal. Er sucht die erste Reihe ab, Platz für Platz. Dann die zweite. Dann die dritte. Er sucht jemanden, und der ist nicht da.",
+    "Irgendwo über der Bühne sagt eine Stimme: „Nein!“ Und dann kommt der Schnee. Nicht Flocken. Ein ganzer Sack.",
+    "Als man wieder etwas sieht, hat der Mond die Hände sinken lassen. Er schüttelt langsam den Kopf. Er verbeugt sich und geht ab. Die Maske bleibt auf.",
+    {
+     "wer": "milo",
+     "text": "Hä?"
+    },
+    {
+     "wer": "walter",
+     "text": "Und jetzt müsste doch der Intendant seine Rede halten. Zehn Uhr, Rede. Wo ist er denn?"
+    }
+   ],
+   "wenn": [
+    "griff:gong14.schlagen14"
+   ],
+   "gibt": [
+    "f_schnee_zehn14"
+   ],
+   "titel": "Zehn Uhr",
+   "zu": "vor_reihe_eins",
+   "personen": {
+    "mond": "am_spiegel",
+    "walter": "im_mittelgang",
+    "krall": "an_der_schneemaschine",
+    "sacht": "am_kasten",
+    "milo": "buehnenmitte",
+    "petersen": "an_der_saaltuer",
+    "kubin": "in_reihe_vier",
+    "marlies": "vor_reihe_eins",
+    "pia": "am_ofen",
+    "fatma": "in_reihe_drei"
+   }
+  },
+  {
+   "id": "offen14",
+   "zeilen": [
+    "Unter der Bühne ist es warm und niedrig. Auf einem Stapel leerer Kisten sitzt der zweite Mond. Die Maske liegt auf seinen Knien, und er hält sie an beiden Spitzen, wie ein Lenkrad.",
+    {
+     "wer": "pfannstiel",
+     "text": "Der Intendant blinzelt ins Licht. Er tut so, als hätte er nicht gesungen."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie haben nicht gesungen."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Er ist erleichtert."
+    },
+    {
+     "wer": "petersen",
+     "text": "Entschuldigung. Wir haben Sie aufgeschraubt."
+    }
+   ],
+   "wenn": [
+    "griff:tuer14.schrauben14"
+   ],
+   "titel": "Der abnehmende Mond",
+   "zu": "unterbuehnenmitte",
+   "personen": {
+    "pfannstiel": "unter_dem_kasten",
+    "petersen": "am_foyersofa",
+    "kubin": "am_stehtisch"
+   }
+  },
+  {
+   "id": "liest14",
+   "zeilen": [
+    {
+     "wer": "pfannstiel",
+     "text": "„… bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist. Spiel du den König. Die Krone liegt im Mond. Dein Leopold.“"
+    },
+    "Du wartest, dass er sagt, was er jetzt tut. Dass er schluckt. Dass er sich setzt. Er tut beides. Er sagt es nicht.",
+    "Oben über euch knarrt ein Brett. Frau Sacht hat ihr kleines Licht ausgemacht."
+   ],
+   "wenn": [
+    "m_gibt14"
+   ],
+   "gibt": [
+    "f_unten14"
+   ],
+   "titel": "Vier Zeilen"
+  },
+  {
+   "id": "wahl14",
+   "zeilen": [
+    "Du bringst ihm die Krone. Er setzt sie nicht auf. Er hält sie wie einen Teller, von dem er nicht weiß, wem er gehört.",
+    {
+     "wer": "pfannstiel",
+     "text": "Ich gehe hinauf. Ich habe nur eine Frage. Von wem?"
+    },
+    "Das ist sie wieder. Er sieht dich an, und über euch hört man, wie jemand sehr leise fegt."
+   ],
+   "wenn": [
+    "f_ich14",
+    "f_warum14",
+    "f_krone14",
+    "raetsel:r_koenig14"
+   ],
+   "titel": "Zwanzig vor zwölf",
+   "zu": "unterbuehnenmitte",
+   "wahl": {
+    "frage": "Sagst du es ihm vor dem Auftritt?",
+    "optionen": [
+     {
+      "id": "vorher14",
+      "text": "Ja. Er soll wissen, wer über ihm am Seil steht.",
+      "zeilen": [
+       "Du gibst ihm den Streifen. Er liest ihn. Er liest auch das mit den elf Sorten.",
+       {
+        "wer": "pfannstiel",
+        "text": "Uwe. Natürlich. Er hat mir in all den Jahren jeden Morgen einen Kaffee hingestellt. Ich habe gedacht, das gehört zum Haus."
+       }
+      ],
+      "gibt": [
+       "g_zb_krall_vorher"
+      ]
+     },
+     {
+      "id": "nachher14",
+      "text": "Nein. Das sagt Ihnen jemand selbst, sobald Sie fertig sind.",
+      "zeilen": [
+       "Er nickt. Dann steckt er die Frage ein, sichtbar, in die Tasche vom Frack.",
+       {
+        "wer": "pfannstiel",
+        "text": "Dann beeile ich mich. Nein. Ich lasse mir Zeit."
+       }
+      ],
+      "gibt": [
+       "g_zb_krall_nachher"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "seil14",
+   "zeilen": [
+    "Ein König im Frack steigt die Treppe hinauf. Jede Stufe knarrt anders. Es klingt wie eine kleine Ouvertüre.",
+    "Er kommt an der Schneemaschine vorbei. Dort steht Herr Krall, ohne Nase, das Seil in der Hand.",
+    {
+     "wer": "pfannstiel",
+     "text": "Uwe. Nummer vier, bitte. Ganz am Schluss."
+    },
+    {
+     "wer": "krall",
+     "text": "Die ist für Schlüsse, die gut ausgehen."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Ja."
+    }
+   ],
+   "wenn": [
+    "ereignis:wahl14"
+   ],
+   "titel": "Auf der Seitenbühne",
+   "personen": {
+    "pfannstiel": "am_hollebett",
+    "mond": "in_reihe_drei",
+    "sacht": "vor_reihe_eins",
+    "fatma": "in_reihe_zwei",
+    "marlies": "in_reihe_vier",
+    "petersen": "an_der_saaltuer",
+    "kubin": "im_mittelgang",
+    "milo": "am_saalfenster"
+   }
+  },
+  {
+   "id": "koenig14",
+   "zeilen": [
+    "Zwei Schuhe kommen in die Mitte. Sie bleiben stehen. Im Saal setzen sich alle, sogar die, die schon sitzen.",
+    {
+     "wer": "pfannstiel",
+     "text": "Macht die Fenster auf. Ich will hören, ob noch jemand da ist."
+    },
+    "Er sagt es nicht laut. Trotzdem hustet keiner mehr.",
+    {
+     "wer": "pfannstiel",
+     "text": "Ich habe befohlen, dass man mich fürchtet. Das ging schnell. Ich habe befohlen, dass man mich liebt. Da wurde es still."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Jetzt befehle ich nichts mehr. Ich frage."
+    },
+    "Und dann fragt er nicht. Die Schuhe rühren sich nicht. Vor dir liegt die fünfte Karte."
+   ],
+   "wenn": [
+    "griff:sitz14.hinein14"
+   ],
+   "titel": "Der leise König",
+   "zu": "am_kasten"
+  },
+  {
+   "id": "maskeab14",
+   "zeilen": [
+    "In der dritten Reihe steht jemand auf. Er ist groß und schmal und nimmt zu. Er hebt beide Hände, und diesmal fällt kein Schnee.",
+    {
+     "wer": "quitt",
+     "text": "Ich."
+    },
+    "Darunter ist ein alter Mann mit sehr viel Gesicht. Milo atmet so laut ein, dass man es bis auf die Bühne hört. „Bruno“, flüstert er.",
+    "Gero Pfannstiel sieht ihn an. Er sagt nicht, dass er ihn ansieht.",
+    {
+     "wer": "pfannstiel",
+     "text": "Du hast zugenommen."
+    },
+    {
+     "wer": "quitt",
+     "text": "Und du hast abgenommen."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Ich hatte nur die obere Hälfte, Leo."
+    },
+    {
+     "wer": "quitt",
+     "text": "Ach, Gero."
+    },
+    "Es ist nicht der Text. Niemand flüstert ihnen etwas zu. Dann rückt der König auf dem Bett der Frau Holle ein Stück zur Seite.",
+    {
+     "wer": "pfannstiel",
+     "text": "Dann setz dich zu mir. Der Thron ist breiter, als er aussieht."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_stille14"
+   ],
+   "titel": "Die Maske",
+   "zu": "vor_reihe_eins",
+   "personen": {
+    "mond": null,
+    "quitt": "am_hollebett",
+    "pfannstiel": "am_ofen",
+    "krall": "an_den_hebeln"
+   }
+  },
+  {
+   "id": "krall_schneit14",
+   "zeilen": [
+    "Es fängt an zu schneien. Es ist die teure Sorte. Sie fällt so langsam, dass man jede einzelne Flocke grüßen könnte.",
+    "Der König sieht hinauf zum Seil. Dort oben hält sich jemand fest, diesmal am richtigen.",
+    {
+     "wer": "pfannstiel",
+     "text": "Ich wäre gegangen, Uwe."
+    },
+    {
+     "wer": "krall",
+     "text": "Ich weiß."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Nein. Ich wäre gegangen und wiedergekommen. In Wien schneit es nämlich nur von selbst."
+    }
+   ],
+   "wenn": [
+    "ereignis:maskeab14",
+    "g_zb_krall_vorher"
+   ],
+   "titel": "Nummer vier"
+  },
+  {
+   "id": "krall_sagt14",
+   "zeilen": [
+    "Es fängt an zu schneien, langsam und teuer. Zwischen den Flocken kommt ein schmaler Streifen herunter, mit Zähnen an einer Seite. Er landet genau auf der Krone.",
+    {
+     "wer": "krall",
+     "text": "Gero? Das ist von mir. Das alles. Ich hatte Angst, du gehst."
+    },
+    "Pfannstiel liest den Streifen. Man könnte eine Nadel fallen hören. Man hört Herrn Petersen sein Taschentuch suchen.",
+    {
+     "wer": "pfannstiel",
+     "text": "Ich wäre auch gegangen, Uwe. Und dann wäre ich wiedergekommen. In Wien schneit es nämlich nur von selbst."
+    },
+    {
+     "wer": "krall",
+     "text": "Wirklich?"
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Komm herunter. Und bring den Kaffee mit."
+    }
+   ],
+   "wenn": [
+    "ereignis:maskeab14",
+    "g_zb_krall_nachher"
+   ],
+   "titel": "Nummer zwölf"
+  },
+  {
+   "id": "mitternacht14",
+   "zeilen": [
+    "Die Standuhr schlägt zwölf, und alle nehmen ab, was sie den ganzen Abend waren. Es liegt jetzt sehr viel Pappe herum.",
+    {
+     "wer": "walter",
+     "text": "Annahme?"
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Ja. Bitte. Ich nehme an."
+    },
+    "Herr Kubin gibt Herrn Petersen den Kamm zurück. Herr Petersen gibt Herrn Kubin die Tasche. „Günther war sehr tapfer“, sagt er.",
+    "Da geht die Tür zum Markt auf. Frau Brenner kommt vom Dienst, mit Schnee auf den Schultern. Sie sucht Milo, sie findet ihn, und dann sieht sie, was er auf dem Kopf hat."
+   ],
+   "wenn": [
+    "ereignis:krall_schneit14|ereignis:krall_sagt14"
+   ],
+   "titel": "Mitternacht",
+   "zeit": "nacht",
+   "zu": "foyermitte",
+   "personen": {
+    "pfannstiel": "am_gong",
+    "quitt": "am_kuchen",
+    "krall": "an_der_garderobe",
+    "sacht": "an_der_bilderwand",
+    "marlies": "am_foyersofa",
+    "walter": "an_der_kasse",
+    "petersen": "am_telefon",
+    "kubin": [
+     10.5,
+     20.5
+    ],
+    "pia": "am_naehtisch",
+    "fatma": "an_den_stangen",
+    "brenner": "am_eingang",
+    "milo": "am_stehtisch"
+   }
+  },
+  {
+   "id": "schluss14",
+   "zeilen": [
+    "Frau Brenner nimmt dir die Mütze aus der Hand, sehr freundlich, und steckt sie ein.",
+    {
+     "wer": "milo",
+     "text": "Wer ist Frieda?"
+    },
+    "Es ist die Art Frage, bei der man bei Hedda die Pause hören würde. Bei Frau Brenner hört man nur den Reißverschluss von Milos Jacke.",
+    {
+     "wer": "brenner",
+     "text": "Ein Schiff, glaube ich. Komm, es ist spät."
+    },
+    "Draußen schneit es. Marlies hakt sich bei dir ein und leuchtet noch ein wenig, grau, gelb, hellblau.",
+    {
+     "wer": "marlies",
+     "text": "Haben Sie bemerkt, dass sie „glaube ich“ gesagt hat?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ja."
+    },
+    {
+     "wer": "marlies",
+     "text": "Gut. Dann fragen wir noch nicht. Wer „glaube ich“ sagt, ist schon unterwegs."
+    }
+   ],
+   "wenn": [
+    "f_frieda14"
+   ],
+   "titel": "Nur eine alte Mütze",
+   "zu": "vor_dem_theater"
+  }
+ ]
+}

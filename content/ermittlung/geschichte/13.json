@@ -116,7 +116,7 @@
    "art": "schrift",
    "zeilen": [
     "Was: vier Zeilen, ein Name",
-    "Wem: H. Petersen, erster Stock links",
+    "Wem: J. Petersen, erster Stock links",
     "Wo: Tannenhöhe, Regal neunzehn, ganz unten"
    ]
   },
@@ -1016,7 +1016,7 @@
      "zeilen": [
       {
        "wer": "walter",
-       "text": "Bei vier am Tag bin ich in etwa dreitausend Jahren fertig. Ich habe mir schon mal ein zweites Paar Schuhe gekauft."
+       "text": "Bei vier am Tag bin ich in etwa elftausend Jahren fertig. Ich habe mir schon mal ein zweites Paar Schuhe gekauft."
       }
      ],
      "wenn": [
@@ -3021,7 +3021,7 @@
       "y": 30,
       "id": "schild",
       "name": "Ein Schildchen aus Messing",
-      "text": "„H. P.“, so klein eingeritzt, als wollte er das Akkordeon damit nicht belästigen."
+      "text": "„J. P.“, so klein eingeritzt, als wollte er das Akkordeon damit nicht belästigen."
      },
      {
       "was": "zettel",
@@ -3124,7 +3124,7 @@
        },
        {
         "gut": 0,
-        "miene": "wuetend",
+        "miene": "aergerlich",
         "text": "„Sie haben ein Buch beschädigt.“",
         "antwort": "„Entlang der dafür vorgesehenen Löcher“, sagt er. Er verschränkt die Arme. So warm es hier ist, du frierst ein bisschen."
        }
@@ -3243,7 +3243,7 @@
    "id": "z_rand13",
    "text": "„Vier Zeilen, ein Name.“ Aber wessen Name? Untersuche die Seite.",
    "hilfen": [
-    "Der rechte Rand fühlt sich anders an als die anderen."
+    "Fatma hat in der Neujahrsnacht etwas am rechten Rand gespürt. Danach war sie zu glücklich, um nachzusehen."
    ],
    "wenn": [
     "f_eintrag13"
@@ -3615,7 +3615,7 @@
     },
     {
      "wer": "ich",
-     "text": "Mein Zeigefinger."
+     "text": "Fatmas Daumen. Und dann mein Zeigefinger."
     },
     {
      "wer": "hedda",

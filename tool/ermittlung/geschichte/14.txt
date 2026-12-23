@@ -1,0 +1,1897 @@
+// Zweites Buch, zweiter Monat. Faschingsdonnerstag in den Kammerspielen. Zwei Monde, ein Brief und jemand, der seit zwanzig Jahren nur Regieanweisungen spricht.
+@kapitel minuten=80 start=am_eingang zeit=abend akte=theater ende=ereignis:schluss14 braucht=f_vierte13,b1_streifen nimmt=f_buch87_13
+# Die Maske bleibt auf
+= The mask stays on
+* Um zehn will der Mond zeigen, wer er ist. Um zehn fehlt jemand.
+= At ten the Moon will show who he is. At ten somebody is missing.
+
+@vorspann
+Es ist Faschingsdonnerstag. Der Kuchen in der Detektei fällt aus, weil er heute rund ist, eine Füllung hat und im Theater steht.
+= It is carnival Thursday. There is no cake at the agency because today’s cake is round, has a filling and is at the theatre.
+Die Kammerspiele am Markt laden zum Ball. An der Kasse hängt eine einzige Regel: „Bis Mitternacht bleibt jede Maske auf. Wer jemanden fragt, wer er ist, muss mit ihm tanzen.“
+= The Kammerspiele on the market square are giving a ball. There is only one rule, and it hangs by the box office: “Every mask stays on until midnight. Anybody who asks who somebody is must dance with them.”
+Du hast lange überlegt, als was du gehst. Jetzt trägst du deinen Mantel, deinen Hut und deine Brille. Auf der Treppe hat dir schon jemand auf die Schulter geklopft: „Ein sehr gutes Kostüm.“
+= You thought for a long time about what to go as. Now you are wearing your coat, your hat and your glasses. On the steps somebody has already slapped you on the shoulder: “Very good costume.”
+Es ist zwanzig vor zehn, und du kommst spät. Walter wartet schon. Er hat keine Maske. Er hat etwas zuzustellen.
+= It is twenty to ten, and you are late. Walter is already waiting. He isn’t wearing a mask. He has something to deliver.
+
+@abspann
+Auf dem Heimweg schneit es. Es ist die Nummer vier, die teure, und sie ist echt.
+= It is snowing on the way home. It’s number four, the expensive one, and it is real.
+Herr Petersen und Herr Kubin gehen vor euch her. Sie haben die Kleider zurückgetauscht, nur die Schuhe nicht. Man merkt es daran, dass einer von beiden quietscht.
+= Mr. Petersen and Mr. Kubin are walking ahead of you. They have swapped their clothes back, except for the shoes. You can tell because one of them squeaks.
+Milo schläft im Gehen. Seine Mutter hat ihm die Kapuze über den Kopf gezogen. Die Mütze trägt sie selbst, in der Tasche, mit der Hand darauf.
+= Milo is asleep on his feet. His mother has pulled his hood up over his head. She is carrying the cap herself, in her pocket, with her hand on top of it.
+Und im Schaukasten vor dem Theater hängt eine neue Karte. „Donnerstag: Der leise König. Mit Gero Pfannstiel.“ Es steht nicht dabei, dass er sich verbeugt.
+= And in the display case outside the theatre there is a new card. “Thursday: The Quiet King. With Gero Pfannstiel.” It doesn’t say that he bows.
+
+// ------------------------------------------------------------- Personen
+@neu petersen coat=#2f5a8a skin=#edcbb0 hair=#8a8078 hat=cap build=slim outfit=suit gender=m
+# Herr Petersen
+= Mr. Petersen
+* Geht heute als Hausmeister
+= Is going as a caretaker tonight
+@neu kubin coat=#6a5d4c hair=#8d8a86 hat=none build=broad outfit=suit gender=m
+# Herr Kubin
+= Mr. Kubin
+* Geht heute als Herr Petersen
+= Is going as Mr. Petersen tonight
+@neu milo coat=#24426b hair=#5b3a22 hat=cap build=small outfit=suit gender=m feature=bartlos
+# Milo
+= Milo
+* Kapitän, seit heute Nachmittag
+= A captain, as of this afternoon
+@neu brenner coat=#8a4b57 skin=#efcdb4 hair=#5b3a22 hat=none build=slim outfit=dress gender=w
+# Frau Brenner
+= Mrs. Brenner
+* Milos Mutter, kommt vom Dienst
+= Milo’s mother, on her way home from work
+@neu eule coat=#7a5a3a skin=#b48a5e hair=#6b4f35 hat=kopftuch build=slim outfit=dress gender=w
+# Die Eule
+= The Owl
+* Sitzt gern im Dunkeln
+= Likes to sit in the dark
+@neu schneemann coat=#f1f4f7 skin=#f7f9fb hair=#e6ebf0 hat=top build=broad outfit=suit gender=m
+# Der Schneemann
+= The Snowman
+* Mit echter Karotte
+= With a real carrot
+@neu wetter coat=#6f93b8 skin=#f3d9a0 hair=#f2c230 hat=none build=slim outfit=dress gender=w
+# Das Aprilwetter
+= The April Weather
+* Links Sonne, rechts Regen
+= Sunny on the left, rain on the right
+@neu umschlag coat=#d3bf97 skin=#e8c39c hair=#2b1f1a hat=kopftuch build=slim outfit=dress gender=w
+# Der Briefumschlag
+= The Envelope
+* Sorgfältig zugeklebt
+= Carefully sealed
+@neu overall coat=#2f5a8a skin=#edcbb0 hair=#8a8078 hat=cap build=slim outfit=suit gender=m
+# Der Mann im Overall
+= The Man in Overalls
+* Mit sehr schwerer Werkzeugtasche
+= With a very heavy tool bag
+@neu scheitel coat=#6a5d4c hair=#8d8a86 hat=none build=broad outfit=suit gender=m
+# Der Herr mit dem Scheitel
+= The Man with the Parting
+* Trägt eine Aktentasche und schweigt
+= Is carrying a briefcase and saying nothing
+@neu mond coat=#d8cc92 skin=#f3ecc6 hair=#f3ecc6 hat=none build=tall outfit=suit gender=m feature=bartlos
+# Der Mond
+= The Moon
+* Sagt kein Wort
+= Doesn’t say a word
+@neu quitt coat=#d8cc92 skin=#e6c0a0 hair=#efece6 hat=none build=tall outfit=suit gender=m
+# Leopold Quitt
+= Leopold Quitt
+* Schauspieler, zuletzt als Bär
+= An actor, most recently as a bear
+
+@personen marlies=am_foyersofa enzo=am_lichtpult walter=an_der_kasse milo=am_kuchen eule=am_kasten overall=am_gong scheitel=an_der_garderobe umschlag=an_der_bilderwand wetter=am_naehtisch schneemann=an_der_schneemaschine mond=am_stehtisch
+
+// ------------------------------------------------------------- Türen und Möbel
+@ding unter_tuer zu=ereignis:offen14
+Die Treppe unter die Bühne knarrt auf jeder Stufe anders. Früher haben sie hier damit Spannung gemacht.
+= The stairs down under the stage creak differently on every step. They used to use that for suspense.
+! Die Tür geht nicht auf. Sie klemmt nicht. Sie ist zu, auf eine sehr gründliche Art.
+= The door won’t open. It isn’t stuck. It is shut, in a very thorough way.
+@ding fundus_tuer zu=ereignis:offen14
+! Von dieser Seite steht ein Schrank mit Königen davor. Zwölf Könige, voll behängt. Den schiebt heute niemand mehr weg.
+= On this side a wardrobe full of kings has been pushed in front of it. Twelve kings, fully dressed. Nobody is going to move that tonight.
+@ding backofen
+Aus dem Märchen ist noch ein Brot übrig. Es ist aus Pappe und sagt nichts mehr.
+= There is one loaf left over from the fairy tale. It is made of cardboard and no longer says anything.
+@ding papierkorb
+Ein zerknülltes Blatt: „Rede zum Ball. Der Intendant räuspert sich. Der Intendant räuspert sich noch einmal.“ Weiter ist er nicht gekommen.
+= A crumpled sheet: “Speech for the ball. The Director clears his throat. The Director clears his throat again.” That is as far as he got.
+@ding foyeruhr
+Die Standuhr geht richtig. An einem Theater ist das selten. Herr Kubin hat vorhin im Vorbeigehen dagegengeklopft.
+= The grandfather clock is right. That is rare in a theatre. Mr. Kubin gave it a knock on his way past earlier.
+@ding fundustruhe
+Bärte, nach Größe sortiert. Der größte hat einen eigenen Namensschild: „Leopold“.
+= Beards, sorted by size. The biggest one has its own nameplate: “Leopold”.
+@ding goldeimer
+Im Goldeimer liegt noch Gold. Im Pecheimer liegt ein belegtes Brot, auf einem Zettel: „Krall. Nicht anfassen.“
+= There is still gold in the gold bucket. In the pitch bucket there is a sandwich on a note: “Krall’s. Don’t touch.”
+@ding telefon
+Das Münztelefon hat jemand als Telefon verkleidet, mit einer Schleife. Es ist das ehrlichste Kostüm des Abends.
+= Somebody has dressed the payphone up as a telephone, with a bow. It is the most honest costume of the evening.
+
+// ============================================================= Erster Akt: Wer steckt worunter
+@ziel z_walter14 fertig=f_post14
+# Walter hat einen Brief für das Theater. Sprich mit ihm.
+= Walter has a letter for the theatre. Talk to him.
+? Er steht an der Kasse, gleich beim Eingang.
+= He is standing at the box office, right by the entrance.
+@gespraech walter wenn=!f_post14
+Walter trägt seine alte Uniform. An der Kasse hat man ihm dafür den Eintritt erlassen.
+= Walter is wearing his old uniform. They let him in free for it at the box office.
+walter: Ich gehe als ich. Vor zwanzig Jahren. Die Knöpfe haben sich sehr gefreut.
+= I’m going as myself. Twenty years ago. The buttons were delighted.
++thema post14 gibt=f_post14
+# Für wen ist der Brief?
+= Who is the letter for?
+walter: Herr Gero Pfannstiel, Intendant. Buch neunundsiebzig, vierter Eintrag. Und unten am Rand sind wieder Löcher und kein Streifen.
+= Mr. Gero Pfannstiel, Director. Book seventy-nine, fourth entry. And there are holes at the margin again, and no strip.
+walter: Es liegt seit zwanzig Jahren oben. Ich will es ihm heute geben. An so einem Abend ist man doch gut gelaunt, oder?
+= It has been lying up there for twenty years. I want to give it to him tonight. People are in a good mood on an evening like this, aren’t they?
+ich: Und wo ist er?
+= And where is he?
+walter: Er ist da, sagt die Kasse. Er ist nur verkleidet. Und fragen darf man nicht, sonst muss ich tanzen.
+= He’s here, the box office says. He’s just in costume. And you’re not allowed to ask, or I’ll have to dance.
+@fakt f_post14 schrift
+# Ein halber Brief für den Intendanten
+= Half a letter for the Director
+Buch neunundsiebzig, vierter Eintrag. Drei Spalten, die vierte fehlt.
+= Book seventy-nine, fourth entry. Three columns, the fourth is missing.
+- Was: vier Zeilen, davon eine über eine Krone
+= What: four lines, one of them about a crown
+- Wem: Gero Pfannstiel, Kammerspiele
+= Whose: Gero Pfannstiel, Kammerspiele
+- Wo: Tannenhöhe, Regal acht
+= Where: Fir Hill, shelf eight
+
+@ziel z_pfannstiel14 wenn=f_post14 fertig=raetsel:r_masken14
+# Herr Pfannstiel ist hier, aber verkleidet. Finde heraus, wer unter welcher Maske steckt.
+= Mr. Pfannstiel is here, but in costume. Find out who is under which mask.
+? Rede mit der Eule, dem Schneemann, dem Aprilwetter, dem Briefumschlag, dem Mann im Overall und dem Herrn mit dem Scheitel.
+= Talk to the Owl, the Snowman, the April Weather, the Envelope, the Man in Overalls and the Man with the Parting.
+? Du darfst nicht fragen, wer sie sind. Aber niemand kann den ganzen Abend jemand anders sein.
+= You aren’t allowed to ask who they are. But nobody can be somebody else all evening.
+? Im Foyer hängen die Theaterfotos. Dort sind alle ohne Maske.
+= The theatre photos are hanging in the foyer. There everybody is without a mask.
+
+@ziel z_sicht14 wenn=f_karte14 fertig=f_sicht_walter14,f_sicht_enzo14,f_sicht_pia14,f_sicht_fatma14,f_sicht_milo14
+# Der Mond will um zehn die Maske abnehmen. Wer hat ihn heute Abend gesehen, und wo?
+= The Moon means to take off his mask at ten. Who has seen him this evening, and where?
+? Frag Walter, Milo, Enzo im Lichtraum, das Aprilwetter im Fundus und den Briefumschlag bei den Fotos.
+= Ask Walter, Milo, Enzo in the lighting room, the April Weather in the costume store and the Envelope by the photos.
+@gespraech walter wenn=f_post14,!ereignis:zehn14
+walter: Er spricht doch immer mit, was er tut. „Der Intendant tritt auf.“ So jemanden müsste man doch hören.
+= He always says what he’s doing out loud. “The Director enters.” You’d think you’d be able to hear somebody like that.
++thema karte14 gibt=f_karte14
+# Haben Sie etwas Besonderes gesehen?
+= Have you noticed anything unusual?
+walter: Draußen im Schaukasten hing eine Karte. Schöne Schrift, mit Schwung. „Heute um zehn nehme ich die Maske ab. Dann wissen Sie, wer ich bin. Der Mond.“
+= There was a card in the display case outside. Beautiful handwriting, with a flourish. “At ten tonight I shall take off my mask. Then you will know who I am. The Moon.”
+walter: Um sieben hing sie da. Um acht hing nur noch die Nadel.
+= At seven it was there. By eight there was only the pin.
++thema mond_w14 wenn=f_karte14 gibt=f_sicht_walter14
+# Haben Sie den Mond schon getroffen?
+= Have you met the Moon yet?
+walter: Um neun, am Kuchen. Er hat sich vor mir verbeugt. Er war so gebogen wie ein C, der Bauch nach links. Ein sehr höflicher Mond. Er hat nur keinen Mund.
+= At nine, by the cakes. He bowed to me. He was curved like a C, with his belly to the left. A very polite moon. He just hasn’t got a mouth.
++nichts
+walter: Ich habe die Hände voll. Mit einem halben Brief.
+= I’ve got my hands full. With half a letter.
+@fakt f_karte14 aussage
+# Die Karte im Schaukasten
+= The card in the display case
+„Heute um zehn nehme ich die Maske ab. Dann wissen Sie, wer ich bin. Der Mond.“ Um sieben hing sie dort, um acht war sie fort.
+= “At ten tonight I shall take off my mask. Then you will know who I am. The Moon.” At seven it was there, by eight it was gone.
+@fakt f_sicht_walter14 aussage
+# Walter, neun Uhr
+= Walter, nine o’clock
+Der Mond stand am Kuchen. Gebogen wie ein C, der Bauch nach links.
+= The Moon was by the cakes. Curved like a C, with his belly to the left.
+
+@gespraech marlies wenn=!ereignis:zehn14
+Marlies sitzt auf dem roten Sofa und ist gestreift. Grau, gelb, hellblau, grün. In der Mitte trägt sie eine kleine Uhr.
+= Marlies is sitting on the red sofa, and she is striped. Grey, yellow, pale blue, green. In the middle she is wearing a little clock.
+marlies: Ich bin das Testbild. Nach sechzig Jahren darf ich endlich das sein, was kommt, wenn ich fertig bin.
+= I’m the test card. After sixty years I’m finally allowed to be what comes on when I’ve finished.
++thema intendant14 gibt=f_kommt14
+# Wissen Sie, als was Herr Pfannstiel kommt?
+= Do you know what Mr. Pfannstiel is coming as?
+marlies: Er hat mir geschrieben. „Der Intendant kommt verkleidet. Es ist das erste Mal seit zwanzig Jahren. Er ist aufgeregt.“ Mehr nicht. Er schreibt auch so, wissen Sie.
+= He wrote to me. “The Director is coming in costume. It is the first time in twenty years. He is nervous.” That’s all. He writes like that, too, you know.
+marlies: Er hat früher gespielt. Sehr gut sogar. Dann hat er von einem Tag auf den anderen aufgehört und ist Direktor geworden. Ich habe damals nur geklatscht. Ich hätte fragen sollen.
+= He used to act. Very well, in fact. Then from one day to the next he stopped and became the director. I only clapped at the time. I should have asked.
++thema fragen14
+# Darf man wirklich niemanden fragen?
+= Is one really not allowed to ask anybody?
+marlies: Doch. Aber dann müssen Sie tanzen. Und ich habe Sie im Treppenhaus schon tanzen sehen.
+= Oh, you are. But then you have to dance. And I’ve seen you dance on the stairs.
++zeige f_karte14
+marlies: Um zehn? Das ist eine gute Zeit für so etwas. Um zehn ist man müde genug, um ehrlich zu sein.
+= At ten? That’s a good time for that sort of thing. By ten people are tired enough to be honest.
++nichts
+marlies: Bitte haben Sie etwas Geduld. Das sage ich heute als Bild.
+= Please bear with us. I’m saying it as a picture tonight.
+@fakt f_kommt14 aussage
+# Zum ersten Mal seit zwanzig Jahren
+= For the first time in twenty years
+Herr Pfannstiel war früher Schauspieler. Vor zwanzig Jahren hat er plötzlich aufgehört. Heute kommt er zum ersten Mal wieder in einem Kostüm.
+= Mr. Pfannstiel used to be an actor. Twenty years ago he suddenly stopped. Tonight he is coming in costume for the first time since then.
+
+@gespraech enzo wenn=!ereignis:zehn14
+Enzo hat sich eine Glühbirne auf den Kopf gebunden. Sie leuchtet nicht. Das, sagt er, sei der Witz daran.
+= Enzo has tied a light bulb to his head. It isn’t lit. That, he says, is the joke.
++thema plan14 gibt=f_plan14
+# Was ist heute Abend geplant?
+= What is planned for this evening?
+enzo: Um neun Musik, um zehn die Rede, um zwölf die Masken. Drei Zeilen. So einen kurzen Ablauf hatten wir noch nie. Da steht nichts von Licht und nichts von Schnee.
+= Music at nine, the speech at ten, the masks at twelve. Three lines. We’ve never had such a short running order. There’s nothing in it about lights and nothing about snow.
++thema mond_e14 wenn=f_karte14 gibt=f_sicht_enzo14
+# Haben Sie den Mond gesehen?
+= Have you seen the Moon?
+enzo: Um Viertel nach neun, da unten im Saal. Er ging durch den Mittelgang und hat die Sitze gezählt, mit dem Finger. Den Bauch hatte er rechts, wie ein D. Wer zählt denn bei einem Ball die Sitze?
+= At a quarter past nine, down there in the auditorium. He was walking up the centre aisle, counting the seats with his finger. He had his belly on the right, like a D. Who counts the seats at a ball?
++nichts
+enzo: Halten Sie es ins Licht. Nein. Auch dann nicht.
+= Hold it up to the light. No. Not even then.
+@fakt f_plan14 schrift
+# Der Ablauf des Abends
+= The running order
+Von Enzo mit Bleistift auf einen Lampenkarton geschrieben. Von Schnee steht da nichts.
+= Written in pencil by Enzo on a light bulb box. There is nothing in it about snow.
+- Neun Uhr: Musik
+= Nine o’clock: music
+- Zehn Uhr: Rede des Intendanten
+= Ten o’clock: speech by the Director
+- Zwölf Uhr: Masken ab
+= Twelve o’clock: masks off
+@fakt f_sicht_enzo14 aussage
+# Enzo, Viertel nach neun
+= Enzo, a quarter past nine
+Der Mond ging durch den Saal und zählte die Sitze. Gebogen wie ein D, der Bauch nach rechts.
+= The Moon walked through the auditorium, counting the seats. Curved like a D, with his belly to the right.
+
+// ------------------------------------------------------------- Die sechs Masken
+@gespraech eule wenn=!ereignis:maske14
+Vorn auf der Bühne ist eine Klappe im Boden. Darin sitzt eine Eule, bis zum Schnabel im Dunkeln, und schreibt etwas auf.
+= At the front of the stage there is a hatch in the floor. In it sits an owl, up to its beak in darkness, writing something down.
++thema dunkel14 gibt=f_eule14
+# Ist es da unten nicht …
+= Isn’t it rather …
+eule: … dunkel? Nein. Eulen mögen es, wenn man sie nicht …
+= … dark? No. Owls like it when one doesn’t …
+Sie wartet. Du auch. Es fällt ihr sichtlich schwer.
+= She waits. So do you. She is visibly finding it hard.
+eule: … sieht. Das wollten Sie doch sagen.
+= … see them. That’s what you were going to say.
++nichts
+eule: Das kenne ich nicht auswendig. Also ist es nicht von hier.
+= I don’t know that by heart. So it isn’t from here.
+@fakt f_eule14 gedanke
+# Die Eule
+= The Owl
+Sie sitzt in der Klappe vorn an der Bühne und sagt anderen Leuten ihre Sätze zu Ende.
+= She sits in the hatch at the front of the stage and finishes other people’s sentences for them.
+
+@gespraech schneemann wenn=!ereignis:maske14
+Der Schneemann hat einen Zylinder, drei Knöpfe aus Kohle und eine Karotte im Gesicht. Er ist der Einzige hier, dem warm ist.
+= The Snowman has a top hat, three coal buttons and a carrot in his face. He is the only person here who is warm.
++thema schnee14 gibt=f_schnee14
+# Schönes Kostüm. Ist das Watte?
+= Nice costume. Is that cotton wool?
+schneemann: Watte! Das ist Nummer sechs. Nasser Schnee, der liegen bleibt. Watte nimmt man für Schafe.
+= Cotton wool! That’s number six. Wet snow that settles. Cotton wool is for sheep.
+schneemann: Und fassen Sie die Nase nicht an. Die ist frisch.
+= And don’t touch the nose. It’s fresh.
++thema mond_k14 wenn=f_karte14
+# Um zehn nimmt der Mond die Maske ab.
+= At ten the Moon is taking off his mask.
+schneemann: Wer sagt das? Da hängt keine Karte mehr.
+= Who says so? There isn’t any card up there any more.
+Er dreht an der Schneemaschine, obwohl sie aus ist. Von einer Karte hattest du gar nichts gesagt.
+= He turns the handle of the snow machine, although it’s switched off. You hadn’t said anything about a card.
++nichts
+schneemann: Vorsicht. Ich taue.
+= Careful. I’m melting.
+@fakt f_schnee14 gedanke
+# Der Schneemann
+= The Snowman
+Er unterscheidet Schneesorten nach Nummern und ist beleidigt, wenn man Watte sagt.
+= He tells types of snow apart by number and is offended if you say cotton wool.
+
+@gespraech wetter wenn=!ereignis:maske14
+Von links scheint eine gelbe Sonne. Von rechts hängen lauter blaue Fäden herunter, und sie tropfen.
+= From the left a yellow sun is shining. On the right hang lots of blue threads, and they are dripping.
++thema links14 gibt=f_wetter14
+# Guten Abend. Heiter oder wolkig?
+= Good evening. Bright or cloudy?
+wetter: Heiter! Wie schön, dass Sie da sind! Ich hab Ihnen einen Krapfen aufgehoben!
+= Bright! How lovely that you’re here! I’ve saved you a doughnut!
+Sie dreht sich einmal um.
+= She turns round.
+wetter: Den hab ich gegessen. Was gucken Sie so?
+= I ate it. What are you looking at?
++thema mond_p14 wenn=f_karte14 gibt=f_sicht_pia14
+# War der Mond hier?
+= Has the Moon been here?
+wetter: Um acht. Er hat ein Kostüm geholt und ist damit hinter den Vorhang. Den Bauch nach links. Er hat vor Aufregung zweimal „Der Mond geht auf“ geflüstert.
+= At eight. He came for a costume and took it behind the curtain. With his belly to the left. He was so nervous he whispered “The moon rises” twice.
++nichts
+wetter: Von links betrachtet: toll. Von rechts: was soll das sein?
+= Seen from the left: brilliant. From the right: what’s that supposed to be?
+@fakt f_wetter14 gedanke
+# Das Aprilwetter
+= The April Weather
+Von links ist sie reizend, von rechts unausstehlich. Sie sitzt im Kostümfundus.
+= From the left she is charming, from the right unbearable. She sits in the costume store.
+@fakt f_sicht_pia14 aussage
+# Das Aprilwetter, acht Uhr
+= The April Weather, eight o’clock
+Der Mond holte sein Kostüm aus dem Fundus. Der Bauch zeigte nach links. Er hat geflüstert: „Der Mond geht auf.“
+= The Moon fetched his costume from the store. His belly was on the left. He whispered: “The moon rises.”
+
+@gespraech umschlag wenn=!ereignis:maske14
+Vor den Theaterfotos steht ein Briefumschlag mit Beinen. Er ist sehr sauber gefaltet. Die Briefmarke ist handgemalt.
+= In front of the theatre photos stands an envelope with legs. It is very neatly folded. The stamp is hand-painted.
++thema papier14 gibt=f_umschlag14
+# Ist das Packpapier?
+= Is that brown paper?
+umschlag: Packpapier! Das ist Kraftpapier, hundertzwanzig Gramm, gegen den Strich gefaltet. Fühl mal. Nein, nicht da, da ist noch Kleister.
+= Brown paper! It’s kraft paper, a hundred and twenty grams, folded against the grain. Feel it. No, not there, the paste is still wet.
++thema mond_f14 wenn=f_karte14 gibt=f_sicht_fatma14
+# Hast du den Mond gesehen?
+= Have you seen the Moon?
+umschlag: Um halb zehn. Er ging durch die Garderobe und die Treppe hinunter, unter die Bühne. Bauch links. Ich hab ihm noch die Falte am Kragen glatt gestrichen.
+= At half past nine. He went through the dressing room and down the stairs, under the stage. Belly on the left. I smoothed out the crease in his collar.
++nichts
+umschlag: Mit den Ärmeln kann ich nichts halten. Ich bin ja zugeklebt.
+= I can’t hold anything with these sleeves. I’m sealed.
+@fakt f_umschlag14 gedanke
+# Der Briefumschlag
+= The Envelope
+Erkennt jedes Papier am Griff und hat Kleister an den Fingern.
+= Can tell any paper by touch and has paste on her fingers.
+@fakt f_sicht_fatma14 aussage
+# Der Briefumschlag, halb zehn
+= The Envelope, half past nine
+Der Mond ging durch die Garderobe die Treppe hinunter, unter die Bühne. Der Bauch zeigte nach links.
+= The Moon went through the dressing room and down the stairs, under the stage. His belly was on the left.
+
+@gespraech overall wenn=!ereignis:maske14
+Ein schmaler Mann in einem viel zu weiten blauen Overall. An seinem Gürtel hängt eine Werkzeugtasche, die ihn nach rechts zieht.
+= A slim man in blue overalls that are much too wide. From his belt hangs a tool bag that is pulling him over to the right.
++thema tasche14 gibt=f_overall14
+# Die Tasche sieht schwer aus.
+= That bag looks heavy.
+overall: Entschuldigung. Stehe ich im Weg? Ich gehe gleich zur Seite. Ich muss nur erst herausfinden, zu welcher.
+= I’m sorry. Am I in the way? I’ll step aside in a moment. I just have to find out which side.
+Er stößt an den Pausengong. Der Gong sagt „Dong“. Der Mann entschuldigt sich auch bei ihm. Dann runzelt er die Stirn und übt etwas.
+= He bumps into the interval gong. “Dong,” says the gong. The man apologises to that as well. Then he frowns and practises something.
+overall: „Nein.“ War das gut? Es soll strenger klingen. „Nein, bitte.“
+= “No.” Was that any good? It’s supposed to sound sterner. “No, please.”
++nichts
+overall: „Dafür haben wir ein Formular.“ Verzeihung. Das gehört zur Rolle.
+= “We have a form for that.” I’m sorry. It’s part of the role.
+@fakt f_overall14 gedanke
+# Der Mann im Overall
+= The Man in Overalls
+Entschuldigt sich bei einem Gong. Der Overall ist ihm zu weit, und das Nein muss er üben.
+= Apologises to a gong. The overalls are too big for him, and he has to practise saying no.
+
+@gespraech scheitel wenn=!ereignis:maske14
+Ein breiter Herr in einem Anzug, der an den Schultern spannt. Er steht vor der Garderobe und klopft den Heizkörper ab.
+= A broad man in a suit that is tight across the shoulders. He is standing by the cloakroom, tapping the radiator.
++thema schoen_k14 gibt=f_scheitel14
+# Ein schöner Abend, nicht wahr?
+= A lovely evening, isn’t it?
+scheitel: Nein.
+= No.
+Er erschrickt. Er sieht auf einen Zettel in seiner Hand. Dann versucht er es noch einmal.
+= He gives a start. He looks at a slip of paper in his hand. Then he tries again.
+scheitel: Guten Tag. Das ist aber freundlich. Möchten Sie sich setzen? Der Heizkörper da gehört entlüftet.
+= Good day. How very kind. Would you like to sit down? That radiator needs bleeding.
++nichts
+scheitel: So etwas steht nicht auf meinem Zettel.
+= That isn’t on my slip of paper.
+@fakt f_scheitel14 gedanke
+# Der Herr mit dem Scheitel
+= The Man with the Parting
+Sagt erst Nein und liest das Freundliche vom Zettel ab. Er klopft Heizkörper.
+= Says no first and reads out the friendly bits from a slip of paper. He taps radiators.
+
+@gespraech mond wenn=!ereignis:maske14
+Am runden Tisch steht der Mond. Eine große, schmale Sichel aus Pappe, mit einem geschlossenen Auge. Darunter ein alter Frack.
+= The Moon is standing at the round table. A tall, thin crescent of papier mâché with one eye closed. Beneath it an old tailcoat.
+Er hat keinen Mund. Er zeigt auf die Uhr, hebt zehn Finger und legt einen davon auf die Stelle, wo der Mund wäre.
+= He hasn’t got a mouth. He points at the clock, holds up ten fingers and lays one of them where his mouth would be.
++zeige f_post14
+Er liest den Namen auf dem Umschlag. Seine Hand geht hin, sehr schnell, und bleibt in der Luft stehen. Dann schüttelt er den Kopf. Er zeigt noch einmal auf die Uhr.
+= He reads the name on the envelope. His hand goes out to it, very fast, and stops in mid-air. Then he shakes his head. He points at the clock again.
++zeige f_karte14
+Er verbeugt sich. Der Bauch der Sichel zeigt nach rechts, wie bei einem D.
+= He bows. The belly of the crescent is on the right, like a D.
++nichts
+Er hebt die Schultern. Es knistert.
+= He shrugs. It rustles.
+
+@gespraech milo wenn=!ereignis:zehn14
+Milo trägt eine blaue Jacke und eine echte Schiffermütze. Sie ist ihm viel zu groß. Er hält sie mit den Ohren.
+= Milo is wearing a blue jacket and a real boatman’s cap. It is much too big for him. His ears are holding it up.
+milo: Cooles Kostüm. Wie echt.
+= Cool costume. Looks real.
+ich: Danke. Deins auch.
+= Thanks. So does yours.
++thema muetze14 gibt=f_muetze14
+# Woher hast du die Mütze?
+= Where did you get the cap?
+milo: Aus einer Kiste unter dem Bett von meiner Mutter. Da sind Karten drin und so ein Messingding. Sie weiß es noch nicht. Sie hat bis elf Dienst.
+= Out of a box under my mum’s bed. There are maps in there and some brass thing. She doesn’t know yet. She’s working till eleven.
++thema krapfen14 gibt=m_krapfen14
+# Was machst du da mit den Krapfen?
+= What are you doing with those doughnuts?
+milo: In einem ist Senf. Das ist Tradition! Ich weiß, welcher. Raten Sie. Wenn Sie falsch raten, müssen Sie ihn trotzdem essen.
+= One of them has mustard in it. It’s a tradition! I know which one. Have a guess. If you guess wrong you have to eat it anyway.
++thema mond_m14 wenn=f_karte14 gibt=f_sicht_milo14
+# Hast du den Mond gesehen?
+= Have you seen the Moon?
+milo: Ja, um halb zehn. Da war ich kurz draußen auf dem Markt, Schnee testen. Er stand am Schaukasten und hat die Nadel angeguckt. Zunehmend. Wie ein D.
+= Yes, at half past nine. I’d nipped out onto the square to test the snow. He was standing by the display case, looking at the pin. Waxing. Like a D.
+milo: Zu mir hat er was gesagt. „Verzeihung, Käpt’n.“ Und ich schwöre, das war die Stimme von Bruno Brumm! Aus dem Fernsehen! Der Bär!
+= He said something to me. “Beg pardon, Captain.” And I swear it was Bruno Grumble’s voice! Off the telly! The bear!
++nichts
+milo: Kapitäne kennen das nicht.
+= Captains don’t know about that.
+@fakt f_muetze14 ding
+# Milos Mütze
+= Milo’s cap
+Eine alte Schiffermütze, viel zu groß. Sie lag in einer Kiste unter dem Bett seiner Mutter.
+= An old boatman’s cap, much too big. It was in a box under his mother’s bed.
+@fakt f_sicht_milo14 aussage
+# Milo, halb zehn
+= Milo, half past nine
+Der Mond stand draußen am Schaukasten. Gebogen wie ein D. Er hatte die Stimme von einem Bären aus dem Fernsehen.
+= The Moon was outside by the display case. Curved like a D. He had the voice of a bear from the television.
+
+@stelle krapfen14 ort=kuchen_2 wenn=m_krapfen14,!raetsel:r_krapfen14
+# Fünf Krapfen in einer Reihe
+= Five doughnuts in a row
+Von links nach rechts: einer mit Zucker, einer mit Glasur, einer mit bunten Streuseln, einer ohne alles, einer mit einer Kirsche.
+= From left to right: one with sugar, one with icing, one with hundreds and thousands, one with nothing at all, one with a cherry.
++griff raten14 raetsel=r_krapfen14
+# Den mit dem Senf suchen
+= Find the one with the mustard
+@raetsel r_krapfen14 art=auswahl
+# In welchem ist der Senf?
+= Which one has the mustard in it?
+Milo gibt drei Hinweise, und er grinst dabei: „Er liegt nicht am Rand. Neben ihm liegt keiner mit Zucker. Und bunt ist er auch nicht.“
+= Milo gives you three clues, grinning as he does so: “It isn’t at either end. It isn’t next to the one with sugar. And it isn’t colourful, either.”
+$ loesung: [4]
++optionen
+Der mit dem Zucker
+= The one with the sugar
+Der mit der Glasur
+= The one with the icing
+Der mit den bunten Streuseln
+= The one with the hundreds and thousands
+Der ohne alles
+= The one with nothing at all
+Der mit der Kirsche
+= The one with the cherry
+? Streich zuerst die beiden am Rand.
+= Cross out the two at the ends first.
+? Neben dem Zucker liegt die Glasur.
+= The icing is next to the sugar.
+! „Der ohne alles!“, ruft Milo. „Dem glaubt nämlich jeder.“ Er schiebt den Teller unauffällig zu dem Herrn mit dem Scheitel hinüber. Der isst ihn ganz auf. „Gut“, sagt er.
+= “The one with nothing on!” cries Milo. “Because everybody trusts that one.” He casually slides the plate over to the Man with the Parting, who eats the whole thing. “Good,” he says.
+
+@stelle kasten14 ort=schaukasten wenn=f_karte14
+# Der Schaukasten
+= The display case
+Das Plakat vom Ball, ein Stück Tesafilm und eine Nadel, an der nichts mehr hängt.
+= The poster for the ball, a bit of sticky tape and a pin with nothing left on it.
++griff nadel14 gibt=f_ecke14
+# Die Nadel ansehen
+= Look at the pin
+Ein winziges Eck Papier steckt noch daran. Jemand hat die Karte nicht abgenommen. Er hat sie abgerissen. Am Glas klebt etwas Weißes, nass, wie Watte.
+= A tiny corner of paper is still stuck to it. Somebody didn’t take the card down. They tore it down. There is something white and wet on the glass, like cotton wool.
+@fakt f_ecke14 ding
+# Abgerissen
+= Torn down
+Von der Karte ist nur eine Ecke übrig. Am Glas klebt nasser weißer Flaum. Watte ist es nicht, sagt der Schneemann. Das wäre für Schafe.
+= Only a corner of the card is left. There is wet white fluff on the glass. It isn’t cotton wool, the Snowman would say. That’s for sheep.
+
+@stelle fotos14 ort=bilderwand wenn=f_eule14,f_schnee14,f_wetter14,f_umschlag14,f_overall14,f_scheitel14,!raetsel:r_masken14
+# Die Theaterfotos
+= The theatre photos
+Hier hängen alle, die je auf der Bühne standen oder darunter. Ohne Maske. Milo hat heute drei Fotos vom Haus dazugehängt, damit es gerecht zugeht.
+= Everybody who ever stood on the stage, or underneath it, is hanging here. Without a mask. Milo has added three photos from your building today, to make it fair.
++griff raten_m14 raetsel=r_masken14
+# Den Masken Namen geben
+= Put names to the masks
+@raetsel r_masken14 art=zuordnen
+# Wer steckt worunter?
+= Who is underneath?
+Sechs Masken und sechs Namen. Verbinde sie.
+= Six masks and six names. Connect them.
++links
+Die Eule
+= The Owl
+Der Schneemann
+= The Snowman
+Das Aprilwetter
+= The April Weather
+Der Briefumschlag
+= The Envelope
+Der Mann im Overall
+= The Man in Overalls
+Der Herr mit dem Scheitel
+= The Man with the Parting
++rechts
+Frau Sacht, die Souffleuse
+= Mrs. Sacht, the prompter
+Herr Krall von der Bühnentechnik
+= Mr. Krall, the stage technician
+Pia, die zwei Schwestern auf einmal spielt
+= Pia, who plays two sisters at once
+Fatma, Papier und Schnitt
+= Fatma, paper and cutting
+Herr Petersen, erster Stock links
+= Mr. Petersen, first floor left
+Herr Kubin, Hausmeister
+= Mr. Kubin, caretaker
+? Wer einen Overall trägt, muss noch kein Hausmeister sein.
+= Not everybody in overalls is a caretaker.
+? Zwei Leute aus deinem Haus haben die Kleider getauscht.
+= Two people from your building have swapped clothes.
+! Sechs Masken, sechs Namen. Herr Petersen und Herr Kubin haben getauscht, und beide schwitzen vor Glück. Nur ein Name fehlt noch: der des Intendanten. Und eine Maske ist noch übrig.
+= Six masks, six names. Mr. Petersen and Mr. Kubin have swapped, and both are sweating with happiness. Only one name is still missing: the Director’s. And there is one mask left over.
+
+@ereignis maske14 wenn=raetsel:r_masken14,f_sicht_walter14,f_sicht_enzo14,f_sicht_pia14,f_sicht_fatma14,f_sicht_milo14 gibt=f_uebrig14
+# Eine Maske bleibt übrig
+= One mask is left over
+walter: Dann ist es ganz einfach. Alle haben einen Namen, nur der Mond nicht. Und alle haben eine Maske, nur der Intendant nicht.
+= Then it’s quite simple. They’ve all got a name except the Moon. And they’ve all got a mask except the Director.
+ich: Der Mond ist Herr Pfannstiel.
+= The Moon is Mr. Pfannstiel.
+walter: Und um zehn sagt er es allen. Da gebe ich ihm den Brief gleich hinterher. Das wird schön.
+= And at ten he’ll tell everybody. I’ll give him the letter straight afterwards. That’ll be nice.
+Du siehst zum runden Tisch. Der Mond ist schon fort. Nur ein bisschen Goldstaub liegt noch da.
+= You look over at the round table. The Moon has already gone. There is only a little gold dust left.
++personen eule=- schneemann=- wetter=- umschlag=- overall=- scheitel=- mond=- sacht=am_kasten krall=an_der_schneemaschine pia=in_reihe_zwei fatma=in_reihe_drei petersen=am_gong kubin=an_der_saaltuer marlies=vor_reihe_eins
+@fakt f_uebrig14 gedanke
+# Der Mond muss der Intendant sein
+= The Moon must be the Director
+Alle anderen Masken haben einen Namen. Übrig bleiben der Mond und Herr Pfannstiel. Das passt so gut, dass du dich freust.
+= All the other masks have a name. That leaves the Moon and Mr. Pfannstiel. It fits so well that you are pleased with yourself.
+
+@ziel z_gong14 wenn=ereignis:maske14 fertig=ereignis:zehn14
+# Gleich ist es zehn. Schlag den Pausengong, damit alle in den Saal kommen.
+= It is nearly ten. Strike the interval gong so that everybody comes into the auditorium.
+? Der Gong hängt im Foyer. Herr Petersen steht davor und traut sich nicht.
+= The gong is in the foyer. Mr. Petersen is standing in front of it and doesn’t dare.
+@stelle gong14 ort=gong wenn=ereignis:maske14,!ereignis:zehn14
+# Der Pausengong
+= The interval gong
+Herr Petersen reicht dir den Schlägel. „Ich habe mich vorhin schon mit ihm unterhalten“, sagt er. „Bitte nicht zu fest.“
+= Mr. Petersen hands you the mallet. “I’ve already had a word with it earlier,” he says. “Not too hard, please.”
++griff schlagen14
+# Schlagen
+= Strike it
+Dong. Im ganzen Haus gehen die Gespräche aus, eines nach dem anderen, wie Lampen.
+= Dong. All through the building the conversations go out, one after another, like lamps.
+@gespraech petersen wenn=ereignis:maske14,!ereignis:zehn14
+petersen: Sie haben mich erkannt? Woran denn? Ich war doch sehr streng.
+= You recognised me? How? I was very stern.
++nichts
+petersen: „Nein.“ Das war jetzt besser, oder?
+= “No.” That was better, wasn’t it?
+@gespraech krall wenn=ereignis:maske14,!ereignis:zehn14
+krall: Keine Zeit. Ich muss etwas suchen.
+= No time. I’m looking for something.
+Er steht mit dem Rücken zu dir.
+= He is standing with his back to you.
++nichts
+krall: Später.
+= Later.
+
+@ereignis zehn14 wenn=griff:gong14.schlagen14 zu=vor_reihe_eins gibt=f_schnee_zehn14
+# Zehn Uhr
+= Ten o’clock
+Das Licht im Saal geht aus. Enzo macht ein anderes an, ein weiches, gelbes. Es sieht aus, als hätte jemand die Tür zum Garten offen gelassen.
+= The lights in the auditorium go out. Enzo turns on a different one, soft and yellow. It looks as if somebody had left the door to the garden open.
+Der Mond tritt auf. Er geht bis zur Mitte. Er hebt beide Hände an die Maske. Es ist so still, dass man die Pappe hört.
+= The Moon enters. He walks to the centre. He raises both hands to his mask. It is so quiet that you can hear the papier mâché.
+Dann sieht er in den Saal. Er sucht die erste Reihe ab, Platz für Platz. Dann die zweite. Dann die dritte. Er sucht jemanden, und der ist nicht da.
+= Then he looks into the auditorium. He searches the front row, seat by seat. Then the second. Then the third. He is looking for somebody, and that somebody isn’t there.
+Irgendwo über der Bühne sagt eine Stimme: „Nein!“ Und dann kommt der Schnee. Nicht Flocken. Ein ganzer Sack.
+= Somewhere above the stage a voice says: “No!” And then comes the snow. Not flakes. A whole sack.
+Als man wieder etwas sieht, hat der Mond die Hände sinken lassen. Er schüttelt langsam den Kopf. Er verbeugt sich und geht ab. Die Maske bleibt auf.
+= When you can see again, the Moon has let his hands fall. He slowly shakes his head. He bows and exits. The mask stays on.
+milo: Hä?
+= Huh?
+walter: Und jetzt müsste doch der Intendant seine Rede halten. Zehn Uhr, Rede. Wo ist er denn?
+= And now the Director ought to be giving his speech. Ten o’clock, speech. So where is he?
++personen mond=am_spiegel walter=im_mittelgang krall=an_der_schneemaschine sacht=am_kasten milo=buehnenmitte petersen=an_der_saaltuer kubin=in_reihe_vier marlies=vor_reihe_eins pia=am_ofen fatma=in_reihe_drei
+@fakt f_schnee_zehn14 ding
+# Schnee um zehn
+= Snow at ten
+Als der Mond auf die Bühne trat, rief über ihm jemand „Nein!“, und ein ganzer Sack Schnee fiel herunter.
+= When the Moon walked onto the stage, somebody above him shouted “No!”, and a whole sack of snow came down.
+
+// ============================================================= Zweiter Akt: Zwei Monde
+@ziel z_mond14 wenn=ereignis:zehn14 fertig=f_quitt14
+# Der Mond ist in die Garderobe gegangen. Bring ihm Walters Brief.
+= The Moon has gone to the dressing room. Take him Walter’s letter.
+? Die Garderobe liegt links hinter der Bühne. Zeig ihm den halben Brief.
+= The dressing room is backstage on the left. Show him the half letter.
+@gespraech mond wenn=ereignis:zehn14,!f_quitt14
+Der Mond sitzt vor dem Spiegel mit den Glühbirnen. Die Maske hat er noch auf. Von der Seite sieht man, dass sie sehr müde ist.
+= The Moon is sitting in front of the mirror with the light bulbs. He still has his mask on. From the side you can see that it is very tired.
++zeige f_post14,f_uebrig14 gibt=f_quitt14
+Er nimmt den Umschlag nicht. Er liest den Namen darauf, und dann spricht der Mond. Er hat eine Stimme wie ein warmer Ofen.
+= He doesn’t take the envelope. He reads the name on it, and then the Moon speaks. He has a voice like a warm stove.
+mond: Verzeihung. Der bin ich nicht. Wegen dem bin ich hier.
+= Beg pardon. That isn’t me. He is the reason I’m here.
+ich: Und wer sind Sie?
+= And who are you?
+mond: Leopold Quitt. Die Maske lasse ich auf, wenn Sie erlauben. Ich habe mir vorgenommen, sie vor ihm abzunehmen und vor niemandem sonst.
+= Leopold Quitt. I’ll leave the mask on, if you don’t mind. I’ve made up my mind to take it off in front of him and nobody else.
+mond: Wir haben hier zusammen gespielt. Vor zwanzig Jahren bin ich gegangen und habe ihm einen Brief dagelassen. Er hat nie geantwortet. An Silvester hörte ich im Radio, dass manche Briefe nur halb ankommen.
+= We used to act here together. Twenty years ago I left, and I left him a letter. He never answered. On New Year’s Eve I heard on the radio that some letters only arrive by half.
+mond: Er sollte in der ersten Reihe sitzen. Er sitzt immer in der ersten Reihe. Wo ist er?
+= He was supposed to be sitting in the front row. He always sits in the front row. Where is he?
++nichts
+Er sieht es im Spiegel an, seitenverkehrt. Dann schüttelt er den Kopf.
+= He looks at it in the mirror, back to front. Then he shakes his head.
+@fakt f_quitt14 aussage
+# Unter der Maske: Leopold Quitt
+= Under the mask: Leopold Quitt
+Schauspieler, früher an diesem Theater. Vor zwanzig Jahren ging er fort und ließ Herrn Pfannstiel einen Brief da. Er bekam nie eine Antwort. Er ist nicht der Intendant.
+= An actor who used to work at this theatre. Twenty years ago he left, and left Mr. Pfannstiel a letter. He never got an answer. He isn’t the Director.
+@gespraech mond wenn=f_quitt14,!ereignis:liest14
+mond: Haben Sie ihn gefunden?
+= Have you found him?
++thema baer14 gibt=f_baer14
+# Milo sagt, Sie sind ein Bär.
+= Milo says you’re a bear.
+mond: Zwanzig Jahre lang. Bruno Brumm, vierhundert Folgen. Ich wollte nach Wien, an die Burg. Man hat mich genommen, wegen der Stimme. Für einen Bären.
+= For twenty years. Bruno Grumble, four hundred episodes. I wanted to go to Vienna, to the great stage. They took me because of my voice. As a bear.
+mond: Es war kein schlechtes Leben. Bären bekommen sehr viel Post. Nur nie die eine.
+= It wasn’t a bad life. Bears get a great deal of post. Just never the one letter.
++thema kostuem14 gibt=f_erste14
+# Woher haben Sie das Kostüm?
+= Where did you get the costume?
+mond: Das ist meins. „Der Mond hat Schnupfen“, ein Stück für Kinder. Wir haben uns die Rolle geteilt. Ich habe zugenommen, und Gero hat abgenommen. Nur auf der Bühne, leider.
+= It’s mine. “The Moon Has a Cold,” a play for children. We shared the part. I was waxing and Gero was waning. Only on stage, unfortunately.
++zeige f_karte14
+mond: Das M habe ich extra groß gemacht. Er sollte meine Schrift erkennen. Jemand anders hat sie wohl zuerst erkannt.
+= I made the M extra big. I wanted him to recognise my handwriting. It seems somebody else recognised it first.
++nichts
+mond: Fragen Sie das den Bären. Der weiß immer etwas.
+= Ask the bear. He always knows something.
+@fakt f_baer14 aussage
+# Bruno Brumm
+= Bruno Grumble
+Leopold Quitt wollte ein großer Schauspieler werden. Er wurde die Stimme eines Bären im Kinderfernsehen, vierhundert Folgen lang.
+= Leopold Quitt wanted to become a great actor. He became the voice of a bear on children’s television, for four hundred episodes.
+@fakt f_erste14 aussage
+# Eine Rolle, zwei Monde
+= One part, two moons
+In einem Kinderstück teilten sich Leopold Quitt und Gero Pfannstiel den Mond. Einer nahm zu, der andere ab. Es muss also zwei Masken geben.
+= In a children’s play, Leopold Quitt and Gero Pfannstiel shared the part of the Moon. One was waxing, the other waning. So there must be two masks.
+
+@ziel z_wo14 wenn=f_quitt14 fertig=f_zwei_monde14
+# Der Mond ist nicht der Intendant. Aber wo ist Herr Pfannstiel? Sieh dir noch einmal an, wer den Mond wann gesehen hat.
+= The Moon isn’t the Director. So where is Mr. Pfannstiel? Look again at who saw the Moon, and when.
+? Auf dem Schreibblock in der Garderobe ist noch Platz.
+= There is still room on the writing pad in the dressing room.
+? Zwei Leute haben den Mond um halb zehn gesehen. An zwei verschiedenen Orten.
+= Two people saw the Moon at half past nine. In two different places.
+@stelle block14 ort=am_schreibblock wenn=f_quitt14,!raetsel:r_monde14
+# Der kleine Tisch mit dem Block
+= The little table with the writing pad
+Fünf Leute haben heute Abend den Mond gesehen. Du schreibst sie untereinander. Irgendetwas daran ist zu viel.
+= Five people have seen the Moon this evening. You write them down one below the other. There is something too much about it.
++griff vergleichen14 raetsel=r_monde14
+# Die fünf Sichtungen vergleichen
+= Compare the five sightings
+@raetsel r_monde14 art=auswahl gibt=f_zwei_monde14
+# So schnell geht kein Mond
+= No moon moves that fast
+Welche zwei können nicht denselben Mond gesehen haben? Achte auf die Uhr.
+= Which two can’t have seen the same moon? Watch the clock.
+$ loesung: [4, 5]
++optionen
+Das Aprilwetter, acht Uhr, im Fundus: der Bauch nach links
+= The April Weather, eight o’clock, costume store: belly on the left
+Walter, neun Uhr, am Kuchen: wie ein C
+= Walter, nine o’clock, by the cakes: like a C
+Enzo, Viertel nach neun, im Saal: wie ein D
+= Enzo, a quarter past nine, auditorium: like a D
+Der Briefumschlag, halb zehn, unter die Bühne: der Bauch nach links
+= The Envelope, half past nine, down under the stage: belly on the left
+Milo, halb zehn, draußen am Schaukasten: wie ein D
+= Milo, half past nine, outside by the display case: like a D
+? Einer war drinnen und einer draußen, zur selben Zeit.
+= One was indoors and one was outside, at the same time.
+! Um neun nahm er ab, eine Viertelstunde später nahm er zu, dann wieder ab. Kein Mond macht das. Es sind zwei. Der eine sitzt vor dem Spiegel. Und der andere ging um halb zehn unter die Bühne und kam nicht mehr herauf.
+= At nine he was waning, a quarter of an hour later he was waxing, then waning again. No moon does that. There are two of them. One is sitting in front of the mirror. And the other went down under the stage at half past nine and never came up again.
+@fakt f_zwei_monde14 gedanke
+# Zwei Monde
+= Two moons
+Der zunehmende ist Leopold Quitt. Der abnehmende ging um halb zehn die Treppe hinunter, unter die Bühne. Seitdem hat ihn niemand mehr gesehen.
+= The waxing one is Leopold Quitt. The waning one went down the stairs under the stage at half past nine. Nobody has seen him since.
+@stelle haken14 ort=peruecken wenn=f_zwei_monde14
+# Das Regal mit den Masken
+= The shelf of masks
+Zwischen den Perücken sind zwei leere Haken. Unter beiden klebt ein Schild, noch von Hand beschriftet.
+= Among the wigs there are two empty hooks. Under each is a label, still written by hand.
++griff schilder14 gibt=f_haken14
+# Die Schilder lesen
+= Read the labels
+„Mond, zunehmend, L. Quitt.“ Darauf liegt Staub, zwanzig Jahre dick. „Mond, abnehmend, G. Pfannstiel.“ Dieser Haken ist blank, als hätte ihn jemand oft in der Hand gehabt.
+= “Moon, waxing, L. Quitt.” There is dust on it, twenty years thick. “Moon, waning, G. Pfannstiel.” This hook is shiny, as if somebody had often had it in their hand.
+@fakt f_haken14 ding
+# Zwei leere Haken
+= Two empty hooks
+Mond, zunehmend: Quitt. Mond, abnehmend: Pfannstiel. Der zweite Haken ist blank. Jemand hat die Maske in all den Jahren immer wieder abgenommen.
+= Moon, waxing: Quitt. Moon, waning: Pfannstiel. The second hook is shiny. Somebody has kept taking the mask down, all these years.
+
+@ziel z_unten14 wenn=f_zwei_monde14 fertig=ereignis:offen14
+# Der zweite Mond ist unter der Bühne. Hol ihn herauf.
+= The second Moon is under the stage. Bring him up.
+? Die Treppe geht von der Garderobe hinunter. Versuch die Tür.
+= The stairs go down from the dressing room. Try the door.
+? Frau Sacht sitzt genau darüber. Frag sie, was sie hört.
+= Mrs. Sacht is sitting right above it. Ask her what she can hear.
+? Für Schrauben braucht man Werkzeug. Wer hat heute Abend Herrn Kubins Tasche?
+= For screws you need tools. Who has Mr. Kubin’s bag this evening?
+@stelle tuer14 ort=unter_tuer wenn=f_zwei_monde14,!ereignis:offen14
+# Die Tür zur Unterbühne
+= The door to the understage
+Sie geht nicht auf. Du drückst, du ziehst, du sagst bitte. Nichts.
+= It won’t open. You push, you pull, you say please. Nothing.
++griff ruetteln14 gibt=f_zu14
+# Mit dem Handy am Rahmen entlangleuchten
+= Shine your phone along the frame
+Zwei lange Schrauben, quer durch den Rahmen ins Holz. Die Späne daneben sind noch hell. Hier ist niemand versehentlich eingeschlossen worden.
+= Two long screws, driven at an angle through the frame into the wood. The shavings beside them are still pale. Nobody has been locked in here by accident.
++griff schrauben14 wenn=m_dreher14
+# Die Schrauben herausdrehen
+= Take out the screws
+Herr Petersen reicht dir das Werkzeug an, immer das richtige, immer mit dem Griff zu dir. Die erste Schraube quietscht. Die zweite seufzt.
+= Mr. Petersen passes you the tools, always the right one, always with the handle towards you. The first screw squeaks. The second one sighs.
+@fakt f_zu14 ding
+# Zugeschraubt
+= Screwed shut
+Die Tür zur Unterbühne ist mit zwei langen Schrauben verschlossen. Die Späne sind frisch.
+= The door to the understage has been closed with two long screws. The shavings are fresh.
+
+@gespraech sacht wenn=ereignis:maske14,!ereignis:liest14
+Frau Sacht hat die Eulenmaske in den Nacken geschoben. In ihrem Kasten brennt das kleine grüne Licht.
+= Mrs. Sacht has pushed the owl mask back on her head. The little green light is on in her box.
++thema unter14 wenn=f_zwei_monde14 gibt=m_lauschen14
+# Sie sitzen direkt über der Unterbühne. Hören Sie …
+= You’re sitting right above the understage. Can you …
+sacht: … etwas? Das darf ich Ihnen nicht …
+= … hear anything? I’m not allowed to …
+Sie wartet lange. Diesmal sagst du es nicht für sie.
+= She waits for a long time. This time you don’t say it for her.
+sacht: … sagen. Er denkt, es hört ihn keiner. Zwanzig Jahre lang, jeden Abend, wenn alle fort sind. Ich bin geblieben und habe mein Licht ausgemacht.
+= … tell you. He thinks nobody can hear him. For twenty years, every evening, when everybody has gone. I stayed, and turned out my light.
+sacht: Knien Sie sich hin. Und bitte nicht mitsprechen.
+= Kneel down. And please don’t say the lines along with him.
++thema gewusst14 wenn=f_koenig14
+# Warum haben Sie ihm das nie gesagt?
+= Why did you never tell him?
+sacht: Weil er dann aufgehört hätte. Er hat kein einziges Mal gestockt, wissen Sie. Ich hätte ihm so gern einmal …
+= Because then he would have stopped. He never once dried, you know. I would so have liked to …
+ich: … geholfen?
+= … help him?
+sacht: … applaudiert.
+= … applaud.
++zeige f_zu14
+sacht: Zugeschraubt? Aber dann kann er ja gar nicht … Oh. Ich dachte, er übt heute nur besonders …
+= Screwed shut? But then he can’t even … Oh. I thought he was just practising particularly …
++nichts
+sacht: Das steht nicht in meinem Buch.
+= That isn’t in my book.
+@stelle klappe14 ort=souffleurkasten wenn=m_lauschen14,!raetsel:r_lauschen14
+# Der Boden im Souffleurkasten
+= The floor of the prompter’s box
+Zwischen zwei Brettern ist ein Spalt, so breit wie ein Finger. Daraus kommt warme Luft und eine Stimme.
+= Between two boards there is a gap as wide as a finger. Warm air is coming out of it, and a voice.
++griff knien14 raetsel=r_lauschen14
+# Das Ohr an den Boden legen
+= Put your ear to the floor
+@raetsel r_lauschen14 art=handgriff gibt=f_koenig14
+# Unter der Bühne spricht jemand
+= Somebody is speaking under the stage
+Er geht auf und ab. Folge ihm mit dem Glas.
+= He is pacing up and down. Follow him with the glass.
+$ handgriff: "wand"
+$ farbe: "5a3a2a"
+$ holz: "3a281c"
++rede pfannstiel wo=0.2/0.5 bis=0.4/0.45
+# Stimme
+= Voice
+Macht die Fenster auf. Ich will hören, ob noch jemand da ist.
+= Open the windows. I want to hear whether anybody is still there.
++rede pfannstiel wichtig=ja wo=0.4/0.45 bis=0.65/0.5
+# Stimme
+= Voice
+Ich habe befohlen, dass man mich fürchtet. Das ging schnell.
+= I gave orders that I should be feared. That was quick.
++rede pfannstiel wichtig=ja laut=0.7 wo=0.7/0.5 bis=0.8/0.6
+# Stimme
+= Voice
+Ich habe befohlen, dass man mich liebt. Da wurde es still.
+= I gave orders that I should be loved. Then it went quiet.
++rede pfannstiel wichtig=ja laut=0.6 wo=0.75/0.6 bis=0.45/0.55
+# Stimme
+= Voice
+Jetzt befehle ich nichts mehr. Ich frage.
+= Now I give no more orders. I ask.
++frage
+Wer spricht da unten?
+= Who is speaking down there?
++antwort richtig=ja
+Herr Pfannstiel, ohne eine einzige Regieanweisung.
+= Mr. Pfannstiel, without a single stage direction.
++antwort
+Ein Tonband.
+= A tape recorder.
+! Ein Band holt vor dem letzten Satz nicht so tief Luft.
+= A tape doesn’t take such a deep breath before the last sentence.
++antwort
+Der Mond, der um zehn auf der Bühne war.
+= The Moon who was on the stage at ten.
+! Der sitzt in der Garderobe und hat die Stimme von einem Bären.
+= He’s sitting in the dressing room, and he has the voice of a bear.
+! Du hast Gero Pfannstiel noch nie so reden gehört. Er sagt nicht, dass er traurig ist. Er macht keine Geste dazu, das würdest du hören. Er ist es einfach.
+= You have never heard Gero Pfannstiel speak like that. He doesn’t say that he is sad. He isn’t making a gesture to go with it, you would hear that. He simply is.
+@fakt f_koenig14 aussage
+# Der leise König
+= The Quiet King
+Herr Pfannstiel ist unter der Bühne. Er spielt dort den König, seit zwanzig Jahren, jeden Abend. Nur Frau Sacht hat es gewusst.
+= Mr. Pfannstiel is under the stage. He has been playing the king there every evening for twenty years. Only Mrs. Sacht knew.
+
+@gespraech petersen wenn=ereignis:zehn14,!ereignis:offen14
+Herr Petersen schüttelt sich Schnee aus dem Overall und entschuldigt sich bei jeder Flocke.
+= Mr. Petersen is shaking snow out of his overalls and apologising to every flake.
++thema streng14
+# Wie ist es, Herr Kubin zu sein?
+= What is it like, being Mr. Kubin?
+petersen: Anstrengend. Vier Leute haben mich gefragt, ob ich etwas reparieren kann. Ich habe viermal „Nein“ gesagt und bin dann heimlich zurückgegangen.
+= Exhausting. Four people asked me whether I could fix something. I said “No” four times and then secretly went back.
++zeige f_zu14 gibt=m_dreher14
+Er macht die Tasche auf. Darin liegt jedes Werkzeug in einem eigenen Fach. Auf jedem Fach steht ein Name, und es sind keine Werkzeugnamen.
+= He opens the bag. Every tool lies in its own compartment. Each compartment has a name on it, and they aren’t the names of tools.
+petersen: Der hier heißt Günther. Für Schrauben von dieser Länge. Darf ich mitkommen? Ich wollte schon immer einmal gebraucht werden, und zwar mit Tasche.
+= This one is called Günther. For screws of that length. May I come along? I’ve always wanted to be needed, and with a bag.
++nichts
+petersen: „Dafür gibt es ein Formular.“ Ich finde es nur gerade nicht.
+= “There’s a form for that.” I just can’t find it at the moment.
+@gespraech kubin wenn=ereignis:maske14,!ereignis:offen14
+Herr Kubin sitzt sehr gerade in der letzten Reihe. Er hält sich an der Aktentasche fest. Auf seinem Zettel steht: „Lächeln. Aber nicht zu viel.“
+= Mr. Kubin is sitting very straight in the back row, holding on to the briefcase. His slip of paper says: “Smile. But not too much.”
++thema sein14
+# Wie ist es, Herr Petersen zu sein?
+= What is it like, being Mr. Petersen?
+kubin: Freundlich. Den ganzen Abend. Mir tut das Gesicht weh.
+= Friendly. All evening. My face hurts.
++zeige f_zu14 gibt=f_schraube_k14
+kubin: Zeigen Sie mal. Schief. Von unten nach oben gedreht. So schraubt nur einer, der sonst auf einer Leiter steht. Meine sind gerade.
+= Let’s see. Crooked. Driven upwards from below. Only somebody who’s normally up a ladder does it like that. Mine are straight.
+kubin: Und die Tasche hat heute der andere. Es ist schrecklich. Ich habe nur einen Kamm.
+= And the other one’s got the bag tonight. It’s terrible. All I’ve got is a comb.
++nichts
+kubin: Nein. Ich meine: Guten Tag.
+= No. I mean: Good day.
+@fakt f_schraube_k14 aussage
+# Herr Kubin über die Schrauben
+= Mr. Kubin on the screws
+Schief, von unten nach oben gedreht. So schraubt jemand, der sonst auf einer Leiter arbeitet.
+= Crooked, driven upwards from below. That is how somebody does it who normally works up a ladder.
+
+@ereignis offen14 wenn=griff:tuer14.schrauben14 zu=unterbuehnenmitte
+# Der abnehmende Mond
+= The waning Moon
+Unter der Bühne ist es warm und niedrig. Auf einem Stapel leerer Kisten sitzt der zweite Mond. Die Maske liegt auf seinen Knien, und er hält sie an beiden Spitzen, wie ein Lenkrad.
+= It is warm and low under the stage. On a stack of empty crates sits the second Moon. The mask is lying on his knees, and he is holding it by both tips, like a steering wheel.
+pfannstiel: Der Intendant blinzelt ins Licht. Er tut so, als hätte er nicht gesungen.
+= The Director blinks into the light. He pretends that he hasn’t been singing.
+ich: Sie haben nicht gesungen.
+= You weren’t singing.
+pfannstiel: Er ist erleichtert.
+= He is relieved.
+petersen: Entschuldigung. Wir haben Sie aufgeschraubt.
+= I’m sorry. We’ve unscrewed you.
++personen pfannstiel=unter_dem_kasten petersen=am_foyersofa kubin=am_stehtisch
+
+@ziel z_brief14 wenn=ereignis:offen14 fertig=ereignis:liest14
+# Endlich. Gib Herrn Pfannstiel seine Post.
+= At last. Give Mr. Pfannstiel his post.
+? Er sitzt noch unter der Bühne. Zeig ihm den halben Brief.
+= He is still sitting under the stage. Show him the half letter.
+@gespraech pfannstiel wenn=ereignis:offen14,!ereignis:liest14
+pfannstiel: Er streicht sich den Frack glatt. Er wirkt gefasst. Er wirkt es sehr.
+= He smooths down his tailcoat. He seems composed. He seems it very much.
++thema passiert14 gibt=f_halbzehn14
+# Was ist passiert?
+= What happened?
+pfannstiel: Halb zehn. Er geht hinunter, um noch einmal zu üben. Da macht es an der Tür: Brrrt. Und noch einmal: Brrrt. Er denkt sich nichts dabei. Dann denkt er sich etwas dabei.
+= Half past nine. He goes down to practise one more time. Then the door goes: Brrrt. And again: Brrrt. He thinks nothing of it. Then he thinks something of it.
+ich: Warum haben Sie nicht gerufen?
+= Why didn’t you call out?
+pfannstiel: Er hat es erwogen. Aber dann hätte ihn ja jemand gehört.
+= He considered it. But then somebody would have heard him.
++thema warum_mond14 gibt=f_gemeint14
+# Warum sind Sie als Mond gekommen?
+= Why did you come as the Moon?
+pfannstiel: Er las die Karte im Schaukasten. „Heute um zehn nehme ich die Maske ab. Der Mond.“ Er dachte: Man hat mich durchschaut. Er dachte: Jemand will, dass ich es endlich tue.
+= He read the card in the display case. “At ten tonight I shall take off my mask. The Moon.” He thought: I’ve been found out. He thought: somebody wants me to do it at last.
+pfannstiel: Er wollte den König sprechen. Um zehn. Vor Leuten. Er hatte sogar schon die Schuhe an.
+= He was going to speak the king. At ten. In front of people. He even had his shoes on.
++zeige f_post14 wenn=f_halbzehn14,f_gemeint14 gibt=m_gibt14
+Er nimmt den Umschlag. „Er öffnet ihn“, sagt er, und dann hält er ihn eine ganze Weile, ohne es zu tun.
+= He takes the envelope. “He opens it,” he says, and then he holds it for quite a while without doing so.
++zeige f_post14 wenn=!f_halbzehn14
+pfannstiel: Post? Hier unten? Er bittet um einen Augenblick. Er muss erst wieder wissen, wo oben ist.
+= Post? Down here? He asks for a moment. He needs to remember which way is up first.
++zeige f_post14 wenn=!f_gemeint14
+pfannstiel: Post? In diesem Aufzug? Er sieht an sich herab. Er findet, er sollte es erklären.
+= Post? Dressed like this? He looks down at himself. He feels he ought to explain.
++nichts
+pfannstiel: Er betrachtet es. Es sagt ihm nichts. Er lässt es sich anmerken.
+= He considers it. It means nothing to him. He lets it show.
+@fakt f_halbzehn14 aussage
+# Halb zehn: zweimal „Brrrt“
+= Half past nine: “Brrrt” twice
+Herr Pfannstiel ging hinunter, um zu üben. Kurz danach hat jemand die Tür zugeschraubt, mit einem Akkuschrauber.
+= Mr. Pfannstiel went down to practise. Shortly afterwards somebody screwed the door shut with a cordless screwdriver.
+@fakt f_gemeint14 aussage
+# Er dachte, er sei gemeint
+= He thought it meant him
+Herr Pfannstiel hat die Karte des Mondes gelesen und geglaubt, sie sei eine Aufforderung an ihn. Um zehn wollte er zum ersten Mal wieder spielen.
+= Mr. Pfannstiel read the Moon’s card and believed it was meant as a challenge to him. At ten he was going to act again for the first time.
+
+@ereignis liest14 wenn=m_gibt14 gibt=f_unten14
+# Vier Zeilen
+= Four lines
+pfannstiel: „… bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist. Spiel du den König. Die Krone liegt im Mond. Dein Leopold.“
+= “… until you know for yourself that you are the better of the two of us. You play the king. The crown is in the moon. Yours, Leopold.”
+Du wartest, dass er sagt, was er jetzt tut. Dass er schluckt. Dass er sich setzt. Er tut beides. Er sagt es nicht.
+= You wait for him to say what he is doing now. That he swallows. That he sits down. He does both. He doesn’t say it.
+Oben über euch knarrt ein Brett. Frau Sacht hat ihr kleines Licht ausgemacht.
+= Above you a board creaks. Mrs. Sacht has turned out her little light.
+@fakt f_unten14 schrift
+# Die untere Hälfte
+= The bottom half
+Mit der Hand geschrieben, mit viel Schwung. Oben glatt abgeschnitten.
+= Written by hand, with plenty of flourish. Cut off cleanly at the top.
+- … bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist.
+= … until you know for yourself that you are the better of the two of us.
+- Spiel du den König.
+= You play the king.
+- Die Krone liegt im Mond.
+= The crown is in the moon.
+- Dein Leopold
+= Yours, Leopold
+
+@gespraech pfannstiel wenn=ereignis:liest14,!f_ganz14
+Er hält das halbe Blatt mit beiden Händen, ganz oben am Rand, dort, wo es glatt ist.
+= He is holding the half sheet in both hands, right at the top, where the edge is smooth.
++thema oben14 gibt=m_spiegel14
+# Kennen Sie die obere Hälfte?
+= Do you know the top half?
+pfannstiel: Er kennt sie auswendig. Sie steckt in der Garderobe hinter dem Standspiegel. Er sieht sie jeden Abend nicht an.
+= He knows it by heart. It is in the dressing room, behind the full-length mirror. Every evening he doesn’t look at it.
++thema treffen14
+# Leopold sitzt oben in der Garderobe.
+= Leopold is sitting upstairs in the dressing room.
+pfannstiel: Er ist hier? Er setzt sich.
+= He’s here? He sits down.
+ich: Sie sitzen schon.
+= You’re already sitting.
+pfannstiel: Dann steht er auf. Nein. Er möchte ihn sehen. Aber erst möchte er wissen, wer da geschnitten hat. Sonst sagt er etwas Falsches zu dem Falschen.
+= Then he stands up. No. He wants to see him. But first he wants to know who did the cutting. Otherwise he’ll say the wrong thing to the wrong person.
++nichts
+pfannstiel: Er winkt ab. Es ist eine kleine, aber deutliche Geste.
+= He waves it away. It is a small but distinct gesture.
+
+@ziel z_ganz14 wenn=ereignis:liest14 fertig=f_ganz14
+# Zu einer unteren Hälfte gehört eine obere. Frag Herrn Pfannstiel danach.
+= A bottom half has a top half. Ask Mr. Pfannstiel about it.
+? Er bewahrt sie in der Garderobe auf, hinter dem Standspiegel.
+= He keeps it in the dressing room, behind the full-length mirror.
+? Wenn du beide Hälften hast, leg sie im Notizbuch aneinander.
+= Once you have both halves, lay them side by side in your notebook.
+@stelle spiegel14 ort=garderobenspiegel wenn=m_spiegel14
+# Der Standspiegel
+= The full-length mirror
+Am Rahmen klebt ein Zettel: „Der Intendant lächelt.“ Darunter noch einer: „Etwas weniger.“
+= There is a note on the frame: “The Director smiles.” Beneath it there is another: “A little less.”
++griff rahmen14 gibt=f_oben14
+# Hinter den Rahmen fassen
+= Reach behind the frame
+Ein halbes Blatt, sehr glatt gestrichen. Es ist so oft herausgenommen worden, dass die Ecken rund sind.
+= Half a page, smoothed very flat. It has been taken out so often that the corners are round.
+@fakt f_oben14 schrift
+# Die obere Hälfte
+= The top half
+Sie hing zwanzig Jahre hinter dem Spiegel. Unten glatt abgeschnitten.
+= It hung behind the mirror for twenty years. Cut off cleanly at the bottom.
+- Lieber Gero, ich spiele den König nicht mehr.
+= Dear Gero, I am not going to play the king any more.
+- Ich gehe noch heute nach Wien und komme nicht zurück.
+= I am leaving for Vienna today, and I am not coming back.
+- Auf einer Bühne mit dir will ich nie wieder stehen …
+= I never want to stand on a stage with you again …
+@schluss f_oben14,f_unten14 gibt=f_ganz14
+„Auf einer Bühne mit dir will ich nie wieder stehen, bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist.“ Es war kein Abschied. Es war eine Rolle.
+= “I never want to stand on a stage with you again until you know for yourself that you are the better of the two of us.” It wasn’t a farewell. It was a part.
+@fakt f_ganz14 schrift
+# Der ganze Brief
+= The whole letter
+Zwanzig Jahre alt. In der Mitte durchgeschnitten, genau hinter „stehen“.
+= Twenty years old. Cut through the middle, right after “again”.
+- Lieber Gero, ich spiele den König nicht mehr. Ich gehe noch heute nach Wien und komme nicht zurück.
+= Dear Gero, I am not going to play the king any more. I am leaving for Vienna today, and I am not coming back.
+- Auf einer Bühne mit dir will ich nie wieder stehen, bevor du nicht selbst weißt, dass du der Bessere von uns beiden bist.
+= I never want to stand on a stage with you again until you know for yourself that you are the better of the two of us.
+- Spiel du den König. Die Krone liegt im Mond. Dein Leopold
+= You play the king. The crown is in the moon. Yours, Leopold
+
+@ziel z_gero14 wenn=f_ganz14 fertig=raetsel:r_gero14
+# Jetzt hat er den ganzen Brief. Setz dich zu ihm. Vielleicht sagt er heute einmal „ich“.
+= Now he has the whole letter. Sit down with him. Perhaps today he will say “I” for once.
+? Unter dem Brunnen liegt eine Matratze. Dort ist noch Platz.
+= There is a mattress under the well. There is room to sit there.
+@gespraech pfannstiel wenn=f_ganz14,!raetsel:r_gero14
+pfannstiel: Er liest es noch einmal. Dann legt er es weg. Dann liest er es noch einmal.
+= He reads it again. Then he puts it away. Then he reads it again.
++nichts
+pfannstiel: Er kann gerade nichts halten.
+= He can’t hold anything just now.
+@stelle matratze14 ort=matratze wenn=f_ganz14,!raetsel:r_gero14
+# Ein Platz unter dem Brunnen
+= A place under the well
+In „Frau Holle“ fällt hier Pia hinein, zweimal am Abend. Man sitzt sehr weich.
+= In “Mother Holle” this is where Pia lands, twice a night. It is very soft to sit on.
++griff setzen14 raetsel=r_gero14
+# Dich setzen und Herrn Pfannstiel fragen
+= Sit down and ask Mr. Pfannstiel
+@raetsel r_gero14 art=handgriff gibt=f_ich14
+# Der Intendant sagt nichts
+= The Director says nothing
+Er redet von sich wie von jemand anderem. Bring ihn dazu, „ich“ zu sagen.
+= He talks about himself as if he were somebody else. Get him to say “I”.
+$ handgriff: "befragen"
+$ person: "pfannstiel"
++ton miene=ruhig
+Der Intendant nimmt es mit Fassung.
+= The Director takes it calmly.
+++antwort gut=2 miene=erschrocken
+# „Und was macht Gero?“
+= “And what is Gero doing?”
+Er sieht sich um, ob der auch da ist. „Der“, sagt er, „der ist schon lange nicht mehr aufgetreten.“
+= He looks round to see whether that person is here as well. “He,” he says, “he hasn’t been on stage for a very long time.”
+++antwort gut=1 miene=traurig
+# „Das ist viel auf einmal.“
+= “That’s a lot all at once.”
+„Er nickt“, sagt er und nickt. Es sieht aus, als täte ihm das Nicken gut.
+= “He nods,” he says, and nods. It looks as if the nodding did him good.
+++antwort gut=0 miene=aergerlich
+# „Schöne Pause. Die haben Sie gut gesetzt.“
+= “Nice pause. Well placed.”
+„Er verbeugt sich“, sagt er kühl. Du hast geklatscht, wo keiner klatschen sollte.
+= “He takes a bow,” he says coolly. You clapped in a place where nobody is supposed to clap.
++gesicht
+++satz miene=ruhig
+Ein Theater braucht jemanden, der die Heizkosten kennt.
+= A theatre needs somebody who knows the heating bill.
+++satz miene=freundlich
+Er hat das Spielen dann den Jungen überlassen.
+= And so he left the acting to the young ones.
+++satz miene=ruhig verrat=traurig
+Es hat ihm auch gar nicht gefehlt.
+= He didn’t even miss it.
+++satz miene=freundlich
+Und beim Verbeugen war er immer der Zweitbeste.
+= And at taking a bow he was only ever second best.
+! „Doch“, sagt er. „Es hat gefehlt. Er wollte nur nicht, dass es im Protokoll steht.“
+= “All right,” he says. “He did miss it. He just didn’t want it in the minutes.”
++schweigen miene=traurig sekunden=8
+Der König wurde dann abgesetzt. Den Text hat der Intendant natürlich …
+= The king was taken off the bill then. The lines, of course, the Director has …
+- Es zieht hier ein wenig.
+= There’s a bit of a draught here.
+- Haben Sie die Rede gelesen? Sie hat schöne Pausen.
+= Have you read the speech? It has lovely pauses.
+- Man müsste hier unten einmal ausmisten.
+= Somebody ought to clear this place out.
+! „Genau“, sagt er und beginnt, die leeren Kisten nach Größe zu stapeln. Er sagt dabei an, welche als Nächste kommt.
+= “Quite,” he says, and starts to stack the empty crates by size. He announces which one is next.
+> … nie vergessen. Ich habe ihn nie vergessen. Ich.
+= … never forgotten. I have never forgotten them. I.
++ende
+Er erschrickt über das Wort. Dann sagt er es noch einmal, zur Probe: „Ich.“ Es passt ihm. Es ist nur lange nicht getragen worden.
+= The word gives him a fright. Then he says it once more, to try it on: “I.” It fits him. It just hasn’t been worn for a long time.
+@fakt f_ich14 aussage
+# „Ich habe ihn nie vergessen“
+= “I have never forgotten them”
+Seit Leopolds Brief hat Gero Pfannstiel nur noch Regieanweisungen gesprochen. Wer nur sagt, was er tut, muss nie sagen, wie es ihm geht.
+= Since Leopold’s letter, Gero Pfannstiel has spoken only in stage directions. If you only say what you are doing, you never have to say how you feel.
+
+@gespraech pfannstiel wenn=raetsel:r_gero14,!ereignis:wahl14
+pfannstiel: Ich sitze noch ein wenig. Das sage ich nur, weil ich es sagen kann.
+= I’m going to sit here a little longer. I’m only saying so because I can.
++thema angst14
+# Würden Sie ihn heute noch spielen, den König?
+= Would you still play him tonight, the king?
+pfannstiel: Ohne Krone? Ohne Text? Vor allen? Ja. Aber fragen Sie mich bitte nicht noch einmal, sonst merke ich, was ich gesagt habe.
+= Without a crown? Without the script? In front of everybody? Yes. But please don’t ask me again, or I’ll notice what I’ve said.
++zeige f_krone14
+pfannstiel: Die ist aus Blech. Ich weiß. Und trotzdem sieht sie mich an.
+= It’s made of tin. I know. And still it’s looking at me.
++nichts
+pfannstiel: Das ist mir ganz neu. Ich finde das gerade alles ganz neu.
+= That’s quite new to me. I’m finding everything quite new just now.
+
+// ------------------------------------------------------------- Wer hat zugeschraubt?
+@ziel z_wer14 wenn=ereignis:offen14 fertig=f_karotte14,f_zettel14,f_schreck14
+# Wer hat die Tür zugeschraubt? Und warum fiel um zehn der Schnee?
+= Who screwed the door shut? And why did the snow fall at ten?
+? Sieh dir die Tür zur Unterbühne genau an, jetzt, wo sie offen ist.
+= Take a close look at the door to the understage now that it’s open.
+? Enzo hat vom Lichtraum aus alles gesehen.
+= Enzo saw everything from the lighting room.
+? Auf der Seitenbühne stehen die Säcke mit Papierschnee. Einer ist halb leer.
+= The sacks of paper snow are in the wings. One of them is half empty.
+@stelle rahmen_tuer14 ort=unter_tuer wenn=ereignis:offen14,!raetsel:r_tuer14
+# Die Schwelle zur Unterbühne
+= The threshold of the understage
+Hier hat jemand gekniet, in Eile und im Dunkeln. Wer im Dunkeln schraubt, lässt immer etwas liegen.
+= Somebody knelt here, in a hurry and in the dark. People who use screwdrivers in the dark always leave something behind.
++griff boden14 raetsel=r_tuer14
+# Den Boden absuchen
+= Search the floor
+@raetsel r_tuer14 art=handgriff
+# Vor der zugeschraubten Tür
+= In front of the screwed-up door
+Leuchte die Schwelle ab.
+= Shine your light along the threshold.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ licht: "dunkel"
++fund flocken was=papiere x=74 y=30 gross=0.7
+# Papierschnee
+= Paper snow
+Nummer neun, aus alten Programmheften. Auf einer Flocke steht „Pau“, auf einer anderen „se“.
+= Number nine, made from old programmes. One flake says “inter”, another says “val”.
++fund karotte was=wurzel farbe=e8822a x=24 y=66 gibt=f_karotte14
+# Eine Karotte
+= A carrot
+Frisch geputzt, mit einer Druckstelle in der Mitte. Dort, wo man eine Nase festhält.
+= Freshly scrubbed, with a dent in the middle. Just where one would hold on to a nose.
++fund schraube was=schraube x=60 y=72
+# Eine dritte Schraube
+= A third screw
+Sie ist heruntergefallen, und niemand hat sie gesucht. Zwei haben ja gereicht.
+= It fell, and nobody looked for it. Two were enough, after all.
++ding was=kohle x=40 y=28
+Ein Knopf aus Kohle. Er hat einen schwarzen Punkt auf der Schwelle gemacht.
+= A coal button. It has left a black dot on the threshold.
+! Papierschnee, Kohle und eine Nase. Es gibt Abende, da ist Spurenlesen beinahe unhöflich.
+= Paper snow, coal and a nose. There are evenings when reading the clues is almost impolite.
+@fakt f_karotte14 ding
+# Eine Karotte vor der Tür
+= A carrot by the door
+Sie lag genau dort, wo jemand die Tür zur Unterbühne zugeschraubt hat.
+= It was lying exactly where somebody screwed the door to the understage shut.
+
+@gespraech enzo wenn=ereignis:zehn14
+Enzo sitzt am Pult, die Hände auf den Reglern. Auf der Glühbirne liegt ein Häubchen Schnee.
+= Enzo is sitting at the desk with his hands on the faders. There is a little cap of snow on the light bulb.
++thema schnee_e14 gibt=f_schreck14
+# Wer hat den Schnee ausgelöst?
+= Who set off the snow?
+enzo: Von mir kam das nicht. Der Mond kam heraus, und oben am Seil hat sich jemand so erschrocken, dass er sich festhalten musste. Leider am falschen Seil.
+= That wasn’t me. The Moon came out, and up by the ropes somebody got such a fright that he had to hold on to something. Unfortunately it was the wrong rope.
+enzo: Er hat „Nein“ gerufen. Aber nicht so, wie man „Nein“ ruft, wenn etwas schiefgeht. So, wie man es ruft, wenn jemand wieder da ist, den man gerade weggeräumt hat.
+= He shouted “No”. But not the way you shout it when something goes wrong. The way you shout it when somebody is back whom you’ve only just put away.
++thema leopold14 wenn=f_quitt14
+# Kannten Sie Leopold Quitt?
+= Did you know Leopold Quitt?
+enzo: Den habe ich nur als Bären gehört, abends, mit den Enkeln vom Nachbarn. Ich habe immer gesagt: Der Bär hat Heimweh. Man hört es beim Buchstaben O.
+= I’ve only ever heard him as a bear, in the evenings, with my neighbour’s grandchildren. I always said: that bear is homesick. You can hear it in the letter O.
++thema hamburg14
+# Freuen Sie sich auf April?
+= Are you looking forward to April?
+enzo: Marlies packt seit Januar. Sie hat eine Liste, was wir in Hamburg nicht brauchen. Sie nimmt es mit, falls sie sich irrt.
+= Marlies has been packing since January. She has a list of what we won’t need in Hamburg. She’s taking it all along in case she’s wrong.
++nichts
+enzo: Dafür müsste ich ein anderes Licht machen.
+= I’d have to do a different light for that.
+@fakt f_schreck14 aussage
+# Ein Schreck am falschen Seil
+= A fright at the wrong rope
+Als der Mond auf die Bühne kam, erschrak oben jemand und riss am Schneesack. Er hatte nicht damit gerechnet, dass der Mond kommen kann.
+= When the Moon walked on, somebody up above got a fright and pulled the snow sack. He hadn’t expected that the Moon would be able to come.
+
+@stelle sack14 ort=schneesack_1 wenn=ereignis:zehn14,!raetsel:r_zettel14
+# Ein halb leerer Sack
+= A half-empty sack
+„Nummer neun“, steht darauf. „Programmhefte, fein.“ Obenauf liegt aber etwas Dickeres. Es ist noch nicht ganz Schnee.
+= “Number nine,” it says. “Programmes, fine.” But there is something thicker lying on top. It isn’t quite snow yet.
++griff greifen14 raetsel=r_zettel14
+# Die großen Fetzen herausfischen
+= Fish out the big scraps
+@raetsel r_zettel14 art=handgriff gibt=f_zettel14
+# Noch nicht ganz Schnee
+= Not quite snow yet
+Leg die Karte wieder zusammen.
+= Put the card back together.
+$ handgriff: "brief"
+$ teile: 8
+$ schrift: "hand"
+$ format: "quer"
++text
+Heute um zehn
+= At ten tonight
+nehme ich die Maske ab.
+= I shall take off my mask.
+Dann wissen Sie, wer ich bin.
+= Then you will know who I am.
+Der Mond
+= The Moon
++stelle mond_m
+# Das große M
+= The big M
+Es sieht aus wie ein Zelt. Wer dieses M einmal gelesen hat, vergisst es nicht.
+= It looks like a tent. Anybody who has read this M once doesn’t forget it.
+- Mond
+= Moon
++ende
+Die Karte aus dem Schaukasten. Jemand hat sie um acht Uhr abgerissen und wollte Schnee daraus machen. Er hat es nur nicht übers Herz gebracht, sie klein genug zu reißen.
+= The card from the display case. Somebody tore it down at eight and was going to turn it into snow. He just didn’t have the heart to tear it small enough.
+@fakt f_zettel14 schrift
+# Die Karte des Mondes
+= The Moon’s card
+Abgerissen und in den Schneesack gesteckt, von jemandem, der die Handschrift kannte.
+= Torn down and stuffed into the snow sack by somebody who knew the handwriting.
+
+@gespraech krall wenn=ereignis:zehn14,!verhoer:v_krall14
+Herr Krall steht an der Schneemaschine und fegt. Er trägt immer noch das Kostüm. Nur im Gesicht hat er jetzt eine Gewürzgurke.
+= Mr. Krall is standing by the snow machine, sweeping. He is still wearing the costume. Only now he has a pickled gherkin in his face.
++thema nase14
+# Hatten Sie vorhin nicht eine Karotte?
+= Didn’t you have a carrot earlier?
+krall: Das ist künstlerische Freiheit. Im Februar sind die so.
+= That’s artistic licence. They’re like that in February.
++thema sorten14
+# Wie viele Sorten Schnee haben Sie eigentlich?
+= How many kinds of snow do you actually have?
+krall: Elf.
+= Eleven.
+Er sagt es sehr schnell. Sein Blick geht zum Tisch mit den Requisiten und kommt sofort wieder zurück.
+= He says it very quickly. His eyes go to the table of props and come straight back.
++zeige f_karotte14
+krall: Ach, da ist sie. Danke. Ich behalt die Gurke. Man gewöhnt sich.
+= Oh, there it is. Thanks. I’ll keep the gherkin. You get used to it.
++nichts
+krall: Nicht anfassen. Das liegt da richtig.
+= Don’t touch. It’s lying just right.
+
+@ziel z_krall14 wenn=f_karotte14,f_zettel14,f_schreck14 fertig=verhoer:v_krall14
+# Eine Karotte, eine Karte und ein Schreck. Rede mit Herrn Krall.
+= A carrot, a card and a fright. Have a word with Mr. Krall.
+? Er steht an der Schneemaschine. Sag ihm, was du gefunden hast.
+= He is by the snow machine. Tell him what you’ve found.
+@verhoer v_krall14 person=krall wenn=ereignis:liest14,f_karotte14,f_zettel14,f_schreck14,f_zwei_monde14,f_plan14 gibt=f_krall14,m_glas14 geduld=5
+# Der Schneemann taut
+= The Snowman thaws
++runde
+? Wo war er um halb zehn?
+= Where was he at half past nine?
+krall: Machen Sie schnell. Ich tropfe.
+= Make it quick. I’m dripping.
+++satz bricht=f_karotte14
+# An der Tür da unten war ich den ganzen Abend nicht.
+= I haven’t been near that door down there all evening.
+> krall: Da unten ist es mir zu warm. Sehen Sie mich an.
+= It’s too warm for me down there. Look at me.
+! krall: Die Nase. Ich hab sie überall gesucht. Sogar im Kühlschrank.
+= The nose. I looked for it everywhere. Even in the fridge.
+++satz
+# Ich schraube viel. Das ist mein Beruf.
+= I use a lot of screws. It’s my job.
+> krall: Ohne mich würde hier der Himmel herunterkommen.
+= Without me the sky would fall down in here.
+++satz
+# Halb zehn ist eine Uhrzeit wie jede andere.
+= Half past nine is a time like any other.
+> krall: Da war es noch nicht zehn. Mehr weiß ich nicht.
+= It wasn’t ten yet. That’s all I know.
++runde
+? Warum fiel um zehn der Schnee?
+= Why did the snow fall at ten?
+krall: Gut. Ich war an der Tür. Es hat gezogen.
+= All right. I was at the door. There was a draught.
+++satz bricht=f_plan14
+# Der Schnee um zehn stand so im Ablauf.
+= The snow at ten was in the running order.
+> krall: Zehn Uhr, Mond, Schnee. Ein Klassiker.
+= Ten o’clock, moon, snow. A classic.
+! krall: Nur drei Zeilen? Früher waren das zwei Seiten! Da hätte man sich verstecken können.
+= Only three lines? It used to be two pages! You could have hidden in there.
+++satz
+# Das war Nummer drei. Die fällt schwer und macht nass.
+= That was number three. It falls heavily and makes you wet.
+> krall: Für einen Schreck gibt es keine bessere.
+= There’s none better for a fright.
+++satz
+# Schön ausgesehen hat es trotzdem.
+= It still looked nice.
+> krall: Das müssen Sie zugeben.
+= You have to admit that.
++runde
+? Wen hat er eingeschlossen?
+= Who did he lock in?
+krall: Ja. Ich hab mich erschrocken. Und ja, ich hab zugeschraubt.
+= Yes. I got a fright. And yes, I screwed it shut.
+++satz bricht=f_zwei_monde14
+# Unter der Bühne sitzt der Mond von der Karte. Es gibt ja nur einen.
+= The Moon from the card is under the stage. There is only one, after all.
+> krall: Ich hab ihn doch hinuntergehen sehen. Mit Frack und allem.
+= I saw him go down. Tailcoat and all.
+! krall: Zwei? Der abnehmende? Aber das ist doch … Ich habe Gero eingesperrt? Meinen Gero?
+= Two? The waning one? But that’s … I locked Gero in? My Gero?
+++satz
+# Dem Gero würde ich nie etwas tun.
+= I’d never do anything to Gero.
+> krall: Niemals. Das können Sie aufschreiben.
+= Never. You can write that down.
+++satz
+# Es sollte nur Mitternacht werden, ohne dass einer redet.
+= I just wanted it to get to midnight without anybody talking.
+> krall: Um zwölf gehen alle nach Hause. Dann ist es vorbei.
+= At twelve everybody goes home. Then it’s over.
++falsch
+krall: Das ist Schnee von gestern.
+= That’s all snow under the bridge.
+krall: Vorsicht, da liegt eine Fünf. Die ist glatt.
+= Careful, there’s a number five there. It’s slippery.
++abbruch
+krall: Ich muss fegen. Kommen Sie wieder, wenn Sie wissen, was Sie fragen wollen.
+= I have to sweep. Come back when you know what you want to ask.
++ende
+Er nimmt die Gurke ab. Ohne Nase sieht er sehr traurig aus.
+= He takes the gherkin off. Without a nose he looks very sad.
+krall: Ich hab das M erkannt. Der Leopold macht seine M wie Zelte. Wenn der die Maske abnimmt, dann redet er. Und wenn er redet, kommt der Brief heraus.
+= I recognised the M. Leopold makes his Ms like tents. If he takes his mask off, he’ll talk. And if he talks, the letter will come out.
+ich: Was haben Sie mit dem Brief zu tun?
+= What have you got to do with the letter?
+krall: Ich hätte ihn abgeben sollen. Fragen Sie nicht mich. Fragen Sie Glas zwölf.
+= I was supposed to hand it over. Don’t ask me. Ask jar twelve.
+@fakt f_krall14 aussage
+# Herr Krall hat den falschen Mond eingeschlossen
+= Mr. Krall locked in the wrong moon
+Er wollte Leopold Quitt bis Mitternacht zum Schweigen bringen. Erwischt hat er Herrn Pfannstiel. Es ging um den Brief von vor zwanzig Jahren. Er sollte ihn damals überbringen.
+= He wanted to keep Leopold Quitt quiet until midnight. He got Mr. Pfannstiel instead. It was about the letter from twenty years ago. He was supposed to deliver it.
+
+// ============================================================= Dritter Akt: Der leise König
+@ziel z_glas14 wenn=m_glas14 fertig=f_streifen14
+# Herr Krall hat elf Sorten Schnee. Was ist in Glas zwölf?
+= Mr. Krall has eleven kinds of snow. What is in jar twelve?
+? Die Gläser stehen auf dem Tisch mit den Requisiten, auf der Seitenbühne.
+= The jars are on the table of props, in the wings.
+@stelle glaeser14 ort=requisiten wenn=m_glas14,!raetsel:r_glaeser14
+# Kralls Schneesorten
+= Krall’s kinds of snow
+Einmachgläser, eines neben dem anderen, jedes mit einer Nummer. Er hat sie so gestellt, dass das letzte im Schatten steht.
+= Preserving jars, one next to the other, each with a number. He has arranged them so that the last one stands in the shadow.
++griff glas14 raetsel=r_glaeser14
+# Glas zwölf suchen
+= Look for jar twelve
+@raetsel r_glaeser14 art=handgriff
+# Elf Sorten und eine
+= Eleven kinds and one more
+Such das Glas, von dem er nicht spricht.
+= Find the jar he doesn’t talk about.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ licht: "dunkel"
++fund vier was=einmachglas x=22 y=30
+# Nummer vier
+= Number four
+„Fällt langsam und sieht teuer aus. Nur für Schlüsse, die gut ausgehen.“ Es ist noch fast voll.
+= “Falls slowly and looks expensive. Only for endings that turn out well.” It is still almost full.
++fund sieben was=einmachglas x=52 y=66
+# Nummer sieben
+= Number seven
+„Verboten.“ Mehr steht nicht darauf. Man hört es ganz leise knistern.
+= “Forbidden.” That is all it says. You can hear it crackling very softly.
++fund zwoelf was=einmachglas x=80 y=36 gibt=f_streifen14
+# Nummer zwölf
+= Number twelve
+„Nicht streuen.“ Darin liegt nur ein einziger Streifen Papier, zusammengerollt wie eine Schnecke. Eine Seite ist gezahnt.
+= “Do not scatter.” There is only a single strip of paper in it, rolled up like a snail. One edge is perforated.
++ding was=schere x=34 y=70
+Seine Schneeschere. Sie ist stumpf. Das sind neuerdings alle.
+= His snow scissors. They are blunt. They all are, these days.
+! Der zweite Streifen. Jemand hat ihn vor vielen Jahren mit der Post bekommen, ohne Absender. Und weil man so etwas nicht wegwirft, hat er ihm eine Nummer gegeben.
+= The second strip. Somebody got it in the post many years ago, with no sender’s name. And because you don’t throw a thing like that away, he gave it a number.
+@fakt f_streifen14 schrift bleibt
+# Der Streifen aus Buch neunundsiebzig
+= The strip from book seventy-nine
+Er lag in Glas zwölf, zwischen elf Sorten Schnee: „Nicht streuen.“
+= It was in jar twelve, among eleven kinds of snow: “Do not scatter.”
+- Von wem: Uwe Krall, Bühne
+= Who from: Uwe Krall, stage
+- Welche Zeile macht ihm Angst: die mit „der Bessere“
+= Which line frightens him: the one with “the better”
+- Er sagt: Dann geht er auch. Dann habe ich elf Sorten Schnee und niemanden, auf den er fällt.
+= He says: Then he’ll go too. Then I’ll have eleven kinds of snow and nobody for it to fall on.
+
+@ziel z_warum14 wenn=f_streifen14 fertig=f_warum14
+# Zeig Herrn Krall den Streifen. Er hat zwanzig Jahre darauf gewartet, dass jemand fragt.
+= Show Mr. Krall the strip. He has been waiting twenty years for somebody to ask.
+? Er steht noch an der Schneemaschine.
+= He is still by the snow machine.
+@gespraech krall wenn=verhoer:v_krall14,!f_warum14
+krall: Und? War es offen? Das Glas?
+= Well? Was it open? The jar?
++zeige f_streifen14 gibt=f_warum14
+Er nimmt den Streifen und rollt ihn um seinen Finger. Man sieht, dass der Finger das kennt.
+= He takes the strip and winds it round his finger. You can see that the finger is used to it.
+krall: Der Leopold hat mir den Brief gegeben. Offen. Er mag keinen Leim. „Bring ihn Gero“, hat er gesagt, „und pass auf ihn auf.“ Da war er schon halb im Zug.
+= Leopold gave me the letter. Unsealed. He doesn’t like glue. “Take it to Gero,” he said, “and look after him.” He was already halfway onto the train.
+krall: Und ich hab ihn gelesen. Und da steht: „Du bist der Bessere.“ Und das stimmt ja! Wenn der Gero das glaubt, geht er auch. Nach Wien, nach sonst wohin. Und ich steh hier und mach Schnee.
+= And I read it. And it says: “You are the better one.” And it’s true! If Gero believes that, he’ll go as well. To Vienna, to wherever. And I’ll be standing here making snow.
+krall: Zwei Tage hab ich ihn in der Jacke gehabt. Dann hab ich im Haus am Hang für die Weihnachtsfeier schneien lassen. Da saß eine Dame. Die hat gesagt: „Ihre Jacke ist lauter als Ihre Maschine.“
+= I had it in my jacket for two days. Then I was making it snow for the Christmas party at Hillside House. There was a lady sitting there. She said: “Your jacket is louder than your machine.”
+ich: Und dann hat sie nach der Zeile gefragt.
+= And then she asked about the line.
+krall: Ja. Und eine Woche später war der Brief wieder da, die obere Hälfte. Ich hab gedacht, er ist ein bisschen traurig, und dann bleibt er. Und er ist geblieben. Er ist nur nie wieder aufgetreten. Das wollte ich nicht. Das hab ich nicht gewollt.
+= Yes. And a week later the letter was back, the top half. I thought: he’ll be a bit sad, and then he’ll stay. And he did stay. He just never went on stage again. I didn’t want that. I never wanted that.
++nichts
+krall: Das ist es nicht. Sie wissen genau, was.
+= That isn’t it. You know exactly what I mean.
+@fakt f_warum14 aussage
+# Damit er bleibt
+= So that he would stay
+Herr Krall hat den Brief schneiden lassen, weil er Angst hatte, dass Gero Pfannstiel auch fortgeht. Er blieb. Aber er spielte nie wieder.
+= Mr. Krall had the letter cut because he was afraid that Gero Pfannstiel would leave as well. He stayed. But he never acted again.
+@gespraech krall wenn=f_warum14,!ereignis:koenig14
+krall: Ich hab ihn jeden Abend gehört, wissen Sie. Da unten. Ich hab gedacht, er übt Reden.
+= I heard him every evening, you know. Down there. I thought he was practising speeches.
++thema sagen14
+# Wollen Sie es ihm sagen?
+= Do you want to tell him?
+krall: Ich kann es ihm schneien. Sagen kann ich es nicht.
+= I can snow it for him. I can’t say it.
++nichts
+krall: Ich fege noch.
+= I’m still sweeping.
+
+// ------------------------------------------------------------- Die Krone im Mond
+@ziel z_krone14 wenn=f_unten14 fertig=f_krone14
+# „Die Krone liegt im Mond.“ Welcher Mond könnte das sein?
+= “The crown is in the moon.” Which moon could that be?
+? Es gibt noch einen dritten. Auf der Seitenbühne steht eine Kiste mit Mond und Gewitter.
+= There is a third one. In the wings there is a crate of moon and thunderstorm.
+? Das Schloss ist sehr klein. Marlies trägt immer Haarnadeln.
+= The lock is very small. Marlies always wears hairpins.
+@stelle kiste14 ort=kulissenkiste wenn=f_unten14,!raetsel:r_mond14
+# Die Kiste mit Mond und Gewitter
+= The crate of moon and thunderstorm
+Zuoberst liegt ein Blitz. Darunter der große Mond aus „Der Mond hat Schnupfen“, dick und rund, mit roter Nase. Hinten hat er ein Türchen mit einem Schloss, so klein wie eine Linse.
+= On top lies a bolt of lightning. Beneath it is the big moon from “The Moon Has a Cold”, fat and round, with a red nose. At the back he has a little door with a lock the size of a lentil.
++griff schuetteln14 gibt=m_klappert14
+# Den Mond schütteln
+= Shake the moon
+Es klappert. Es klingt nach Blech und nach etwas, das seit zwanzig Jahren findet, es sei an der Reihe.
+= It rattles. It sounds like tin, and like something that has felt for twenty years that it is its turn.
++griff nadel_m14 wenn=m_nadel14 raetsel=r_mond14
+# Das Türchen mit der Haarnadel öffnen
+= Open the little door with the hairpin
+@raetsel r_mond14 art=handgriff gibt=f_krone14
+# Der Mond hat ein Türchen
+= The moon has a little door
+Heb immer nur den Stift, der klemmt.
+= Only ever lift the pin that is stuck.
+$ handgriff: "dietrich"
+$ stifte: 4
+$ schwer: "mittel"
+$ schloss: "messing"
++ende
+Der Mond niest. Es ist nur Staub. Hinter dem Türchen liegt eine Krone aus Blech, in ein Taschentuch gewickelt. Auf dem Taschentuch ist ein Schnurrbart aufgestickt.
+= The moon sneezes. It is only dust. Behind the little door lies a tin crown, wrapped in a handkerchief. There is a moustache embroidered on the handkerchief.
+@fakt f_krone14 ding
+# Die Krone aus dem Mond
+= The crown from the moon
+Aus Blech, ein bisschen zu groß, zwanzig Jahre lang im Bauch des Pappmondes. Innen klebt ein Zettel: „Sitzt besser, wenn man nicht daran denkt.“
+= Made of tin, a little too big, twenty years in the belly of the papier mâché moon. There is a note stuck inside: “Fits better if you don’t think about it.”
+
+@gespraech marlies wenn=ereignis:zehn14,!ereignis:koenig14
+Marlies sitzt in der ersten Reihe, gestreift und eingeschneit. „Bildstörung“, sagt sie.
+= Marlies is sitting in the front row, striped and snowed on. “Technical fault,” she says.
++thema nadel14 wenn=m_klappert14 gibt=m_nadel14
+# Darf ich mir eine Haarnadel leihen?
+= May I borrow a hairpin?
+marlies: Nehmen Sie die mit dem Knick. Mit der habe ich schon einmal eine Senderleitung repariert. Und ein Honigglas geöffnet.
+= Take the one with the bend. I once repaired a transmitter line with it. And opened a jar of honey.
++thema gero14 wenn=f_unten14
+# Wie war er als Schauspieler?
+= What was he like as an actor?
+marlies: Leise. Alle anderen haben gespielt. Er hat nur dagestanden, und man wollte sofort nach Hause gehen und jemanden anrufen.
+= Quiet. All the others were acting. He just stood there, and you wanted to go straight home and ring somebody.
++zeige f_ganz14
+Sie liest die Naht in der Mitte, nicht die Worte.
+= She reads the seam in the middle, not the words.
+marlies: Hinter „stehen“. Man hätte auch hinter „Wien“ schneiden können. Aber nein. Genau an der Stelle, wo es wehtut.
+= After “again”. They could have cut after “Vienna”. But no. Exactly at the place where it hurts.
++zeige f_streifen14
+marlies: Aus Liebe. Es ist immer aus Liebe. Das ist ja das Schlimme an dieser vierten Spalte. Man kann auf niemanden böse sein.
+= Out of love. It’s always out of love. That’s the terrible thing about this fourth column. You can’t be angry with anybody.
++nichts
+marlies: Eine kleine Störung. Bitte verändern Sie nichts an Ihrem Gerät.
+= A slight fault. Please do not adjust your set.
+
+// ------------------------------------------------------------- Der Text
+@ziel z_text14 wenn=ereignis:liest14 fertig=raetsel:r_koenig14
+# Wenn er heute den König spielt, braucht Frau Sacht den Text. Frag sie, wo er ist.
+= If he is going to play the king tonight, Mrs. Sacht will need the script. Ask her where it is.
+? Der Schnee ist auf ihre Karten gefallen. Sie liegen auf dem Lesepult, alle durcheinander.
+= The snow fell on her cards. They are on the lectern, all mixed up.
+@gespraech sacht wenn=ereignis:liest14,!ereignis:koenig14
+Frau Sacht hat die Eule abgesetzt. Sie hat geweint und danach aufgeräumt.
+= Mrs. Sacht has taken the owl off. She has been crying, and afterwards she tidied up.
++thema text14 gibt=m_karten14
+# Haben Sie den Text vom König noch?
+= Do you still have the king’s lines?
+sacht: Auf sechs Karten. Seit zwanzig Jahren. Und dann kommt dieser Sack herunter, und jetzt weiß ich nicht mehr, welche …
+= On six cards. For twenty years. And then that sack comes down, and now I don’t know which one …
+ich: … zuerst kommt?
+= … comes first?
+sacht: Sie werden besser. Sie liegen auf dem Lesepult.
+= You’re getting better at it. They’re on the lectern.
++zeige f_ich14
+sacht: Er hat „ich“ gesagt? Laut? Ich muss mich kurz …
+= He said “I”? Out loud? I have to …
+Sie setzt sich, bevor du es ergänzen kannst.
+= She sits down before you can finish it.
++nichts
+sacht: Ich höre lieber nur zu.
+= I’d rather just listen.
+@stelle karten14 ort=lesepult wenn=m_karten14,!raetsel:r_koenig14
+# Sechs nasse Karten
+= Six wet cards
+Die Nummern sind verlaufen. Den Text kann man noch lesen.
+= The numbers have run. The words can still be read.
++griff ordnen14 raetsel=r_koenig14
+# Den Text in die richtige Reihenfolge bringen
+= Put the lines in the right order
+@raetsel r_koenig14 art=reihe
+# „Der leise König“, letzter Auftritt
+= “The Quiet King”, final scene
+Ein König, der immer nur befohlen hat, hört damit auf. In welcher Reihenfolge spricht er?
+= A king who has only ever given orders stops doing so. In what order does he speak?
++teile
+Macht die Fenster auf. Ich will hören, ob noch jemand da ist.
+= Open the windows. I want to hear whether anybody is still there.
+Ich habe befohlen, dass man mich fürchtet. Das ging schnell.
+= I gave orders that I should be feared. That was quick.
+Ich habe befohlen, dass man mich liebt. Da wurde es still.
+= I gave orders that I should be loved. Then it went quiet.
+Jetzt befehle ich nichts mehr. Ich frage.
+= Now I give no more orders. I ask.
+Ist da einer, der mich kennt, wenn ich die Krone abnehme?
+= Is there anybody who knows me when I take off my crown?
+Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.
+= Then come and sit with me. The throne is wider than it looks.
+? Die ersten vier hast du durch den Boden gehört.
+= You heard the first four through the floor.
+? Erst fragt er. Dann lädt er ein.
+= First he asks. Then he invites.
+! Frau Sacht liest es und bewegt dabei die Lippen, zum ersten Mal ohne Ton. „Nach der fünften Karte“, sagt sie, „kommt eine Pause. Die steht nicht dabei. Die muss man …“ Sie lässt den Satz einfach liegen.
+= Mrs. Sacht reads it, moving her lips, for the first time without a sound. “After the fifth card,” she says, “there is a pause. It isn’t written down. One simply has to …” She just leaves the sentence lying there.
+
+@ziel z_wahl14 wenn=ereignis:liest14 fertig=ereignis:wahl14
+# Eine Krone, ein Text und ein König, der „ich“ sagt. Mehr braucht es nicht bis Mitternacht.
+= A crown, a script and a king who says “I”. That is all it takes before midnight.
+? Herr Pfannstiel sitzt noch unter der Bühne. Er muss erst den ganzen Brief haben, und jemand muss mit ihm reden.
+= Mr. Pfannstiel is still sitting under the stage. First he needs the whole letter, and somebody has to talk to him.
+? Es fehlen noch die Krone aus dem Mond, die sechs Karten von Frau Sacht oder die Antwort von Herrn Krall.
+= What is still missing is the crown from the moon, Mrs. Sacht’s six cards or an answer from Mr. Krall.
+@ereignis wahl14 wenn=f_ich14,f_warum14,f_krone14,raetsel:r_koenig14 zu=unterbuehnenmitte
+# Zwanzig vor zwölf
+= Twenty to twelve
+Du bringst ihm die Krone. Er setzt sie nicht auf. Er hält sie wie einen Teller, von dem er nicht weiß, wem er gehört.
+= You bring him the crown. He doesn’t put it on. He holds it like a plate whose owner he doesn’t know.
+pfannstiel: Ich gehe hinauf. Ich habe nur eine Frage. Von wem?
+= I’m going up. I have just one question. Who from?
+Das ist sie wieder. Er sieht dich an, und über euch hört man, wie jemand sehr leise fegt.
+= There it is again. He looks at you, and above you somebody can be heard sweeping very softly.
++wahl
+# Sagst du es ihm vor dem Auftritt?
+= Do you tell him before he goes on?
+++option vorher14 gibt=g_zb_krall_vorher
+# Ja. Er soll wissen, wer über ihm am Seil steht.
+= Yes. He should know who is standing at the rope above him.
+Du gibst ihm den Streifen. Er liest ihn. Er liest auch das mit den elf Sorten.
+= You give him the strip. He reads it. He reads the bit about the eleven kinds as well.
+pfannstiel: Uwe. Natürlich. Er hat mir in all den Jahren jeden Morgen einen Kaffee hingestellt. Ich habe gedacht, das gehört zum Haus.
+= Uwe. Of course. Every morning, all these years, he has put a coffee on my desk. I thought it came with the building.
+++option nachher14 gibt=g_zb_krall_nachher
+# Nein. Das sagt Ihnen jemand selbst, sobald Sie fertig sind.
+= No. Somebody will tell you in person as soon as you’ve finished.
+Er nickt. Dann steckt er die Frage ein, sichtbar, in die Tasche vom Frack.
+= He nods. Then he pockets the question, visibly, in his tailcoat.
+pfannstiel: Dann beeile ich mich. Nein. Ich lasse mir Zeit.
+= Then I’ll hurry. No. I’ll take my time.
+
+@ereignis seil14 wenn=ereignis:wahl14
+# Auf der Seitenbühne
+= In the wings
+Ein König im Frack steigt die Treppe hinauf. Jede Stufe knarrt anders. Es klingt wie eine kleine Ouvertüre.
+= A king in a tailcoat climbs the stairs. Every step creaks differently. It sounds like a little overture.
+Er kommt an der Schneemaschine vorbei. Dort steht Herr Krall, ohne Nase, das Seil in der Hand.
+= He passes the snow machine. Mr. Krall is standing there, without a nose, holding the rope.
+pfannstiel: Uwe. Nummer vier, bitte. Ganz am Schluss.
+= Uwe. Number four, please. Right at the end.
+krall: Die ist für Schlüsse, die gut ausgehen.
+= That’s for endings that turn out well.
+pfannstiel: Ja.
+= Yes.
++personen pfannstiel=am_hollebett mond=in_reihe_drei sacht=vor_reihe_eins fatma=in_reihe_zwei marlies=in_reihe_vier petersen=an_der_saaltuer kubin=im_mittelgang milo=am_saalfenster
+
+@ziel z_kasten14 wenn=ereignis:seil14 fertig=ereignis:koenig14
+# Frau Sacht möchte einmal in der ersten Reihe sitzen. Setz du dich in den Souffleurkasten.
+= Mrs. Sacht would like to sit in the front row for once. You take the prompter’s box.
+? Er ist vorn in der Mitte der Bühne.
+= It is at the front of the stage, in the middle.
+@stelle sitz14 ort=souffleurkasten wenn=ereignis:seil14,!ereignis:koenig14
+# Der Souffleurkasten
+= The prompter’s box
+Das Kissen ist noch warm. Neben der Lampe liegen sechs Karten, in der richtigen Reihenfolge, und ein Hustenbonbon.
+= The cushion is still warm. Next to the lamp lie six cards, in the right order, and a cough sweet.
++griff hinein14
+# Hineinsteigen und das grüne Licht anmachen
+= Climb in and turn on the green light
+Von hier sieht man nur Schuhe. Man hört aber alles.
+= From here you can only see shoes. But you can hear everything.
+
+@ereignis koenig14 wenn=griff:sitz14.hinein14 zu=am_kasten
+# Der leise König
+= The Quiet King
+Zwei Schuhe kommen in die Mitte. Sie bleiben stehen. Im Saal setzen sich alle, sogar die, die schon sitzen.
+= Two shoes come to the centre. They stop. In the auditorium everybody sits down, even those who are already sitting.
+pfannstiel: Macht die Fenster auf. Ich will hören, ob noch jemand da ist.
+= Open the windows. I want to hear whether anybody is still there.
+Er sagt es nicht laut. Trotzdem hustet keiner mehr.
+= He doesn’t say it loudly. Even so, nobody coughs any more.
+pfannstiel: Ich habe befohlen, dass man mich fürchtet. Das ging schnell. Ich habe befohlen, dass man mich liebt. Da wurde es still.
+= I gave orders that I should be feared. That was quick. I gave orders that I should be loved. Then it went quiet.
+pfannstiel: Jetzt befehle ich nichts mehr. Ich frage.
+= Now I give no more orders. I ask.
+Und dann fragt er nicht. Die Schuhe rühren sich nicht. Vor dir liegt die fünfte Karte.
+= And then he doesn’t ask. The shoes don’t move. In front of you lies the fifth card.
+
+@ziel z_stille14 wenn=ereignis:koenig14 fertig=raetsel:r_stille14
+# Er stockt. Du sitzt im Souffleurkasten und hast den Text.
+= He has stopped. You are in the prompter’s box, and you have the lines.
+? Frau Sacht hat gesagt, was nach der vierten und fünften Karte kommt. Es steht nicht dabei.
+= Mrs. Sacht told you what else is needed besides the cards. It isn’t written down.
+@stelle stille_ort14 ort=am_kasten wenn=ereignis:koenig14,!raetsel:r_stille14
+# Karte fünf
+= Card five
+Du könntest flüstern. Dafür sitzt man hier.
+= You could whisper. That is what one sits here for.
++griff warten14 raetsel=r_stille14
+# Hinaufsehen
+= Look up
+@raetsel r_stille14 art=handgriff
+# Eine Souffleuse, die nicht flüstert
+= A prompter who doesn’t whisper
+Er weiß den Satz. Gib ihm Zeit.
+= He knows the line. Give him time.
+$ handgriff: "befragen"
+$ person: "pfannstiel"
++schweigen miene=erschrocken sekunden=9
+Jetzt befehle ich nichts mehr. Ich frage …
+= Now I give no more orders. I ask …
+- In der ersten Reihe greift Frau Sacht nach einer Karte, die nicht da ist.
+= In the front row Mrs. Sacht reaches for a card that isn’t there.
+- Jemand räuspert sich.
+= Somebody clears their throat.
+- Über dir knarrt das Seil.
+= The rope creaks above you.
+! Du flüsterst ihm die ersten drei Wörter zu. Er schüttelt den Kopf, ganz leicht. Er weiß sie ja. Es geht um etwas anderes. Er fängt die Zeile noch einmal an.
+= You whisper the first three words to him. He shakes his head, very slightly. He knows them, after all. It’s about something else. He starts the line again.
+> Ist da einer, der mich kennt, wenn ich die Krone abnehme?
+= Is there anybody who knows me when I take off my crown?
++ende
+Er nimmt sie ab. Sie ist aus Blech, und trotzdem hört man, wie schwer sie war.
+= He takes it off. It is made of tin, and still you can hear how heavy it was.
+
+@ereignis maskeab14 wenn=raetsel:r_stille14 zu=vor_reihe_eins
+# Die Maske
+= The mask
+In der dritten Reihe steht jemand auf. Er ist groß und schmal und nimmt zu. Er hebt beide Hände, und diesmal fällt kein Schnee.
+= In the third row somebody stands up. He is tall and slim and waxing. He raises both hands, and this time no snow falls.
+quitt: Ich.
+= I do.
+Darunter ist ein alter Mann mit sehr viel Gesicht. Milo atmet so laut ein, dass man es bis auf die Bühne hört. „Bruno“, flüstert er.
+= Underneath is an old man with a great deal of face. Milo breathes in so loudly that it can be heard on the stage. “Bruno,” he whispers.
+Gero Pfannstiel sieht ihn an. Er sagt nicht, dass er ihn ansieht.
+= Gero Pfannstiel looks at him. He doesn’t say that he is looking at him.
+pfannstiel: Du hast zugenommen.
+= You’ve filled out.
+quitt: Und du hast abgenommen.
+= And you’ve faded.
+pfannstiel: Ich hatte nur die obere Hälfte, Leo.
+= I only had the top half, Leo.
+quitt: Ach, Gero.
+= Oh, Gero.
+Es ist nicht der Text. Niemand flüstert ihnen etwas zu. Dann rückt der König auf dem Bett der Frau Holle ein Stück zur Seite.
+= Those aren’t the lines. Nobody whispers anything to them. Then the king moves over a little on Mother Holle’s bed.
+pfannstiel: Dann setz dich zu mir. Der Thron ist breiter, als er aussieht.
+= Then come and sit with me. The throne is wider than it looks.
++personen mond=- quitt=am_hollebett pfannstiel=am_ofen krall=an_den_hebeln
+
+@ereignis krall_schneit14 wenn=ereignis:maskeab14,g_zb_krall_vorher
+# Nummer vier
+= Number four
+Es fängt an zu schneien. Es ist die teure Sorte. Sie fällt so langsam, dass man jede einzelne Flocke grüßen könnte.
+= It begins to snow. It is the expensive kind. It falls so slowly that you could say hello to every single flake.
+Der König sieht hinauf zum Seil. Dort oben hält sich jemand fest, diesmal am richtigen.
+= The king looks up at the rope. Somebody up there is holding on, to the right one this time.
+pfannstiel: Ich wäre gegangen, Uwe.
+= I would have gone, Uwe.
+krall: Ich weiß.
+= I know.
+pfannstiel: Nein. Ich wäre gegangen und wiedergekommen. In Wien schneit es nämlich nur von selbst.
+= No. I would have gone and come back. In Vienna, you see, it only snows by itself.
+@ereignis krall_sagt14 wenn=ereignis:maskeab14,g_zb_krall_nachher
+# Nummer zwölf
+= Number twelve
+Es fängt an zu schneien, langsam und teuer. Zwischen den Flocken kommt ein schmaler Streifen herunter, mit Zähnen an einer Seite. Er landet genau auf der Krone.
+= It begins to snow, slowly and expensively. Among the flakes a narrow strip comes down, with teeth along one edge. It lands right on the crown.
+krall: Gero? Das ist von mir. Das alles. Ich hatte Angst, du gehst.
+= Gero? That’s from me. All of it. I was afraid you’d go.
+Pfannstiel liest den Streifen. Man könnte eine Nadel fallen hören. Man hört Herrn Petersen sein Taschentuch suchen.
+= Pfannstiel reads the strip. You could hear a pin drop. You can hear Mr. Petersen looking for his handkerchief.
+pfannstiel: Ich wäre auch gegangen, Uwe. Und dann wäre ich wiedergekommen. In Wien schneit es nämlich nur von selbst.
+= I would have gone, Uwe. And then I would have come back. In Vienna, you see, it only snows by itself.
+krall: Wirklich?
+= Really?
+pfannstiel: Komm herunter. Und bring den Kaffee mit.
+= Come down. And bring the coffee.
+
+@ereignis mitternacht14 wenn=ereignis:krall_schneit14|ereignis:krall_sagt14 zeit=nacht zu=foyermitte
+# Mitternacht
+= Midnight
+Die Standuhr schlägt zwölf, und alle nehmen ab, was sie den ganzen Abend waren. Es liegt jetzt sehr viel Pappe herum.
+= The grandfather clock strikes twelve, and everybody takes off what they have been all evening. There is now a great deal of cardboard lying about.
+walter: Annahme?
+= Accepted?
+pfannstiel: Ja. Bitte. Ich nehme an.
+= Yes. Please. I accept.
+Herr Kubin gibt Herrn Petersen den Kamm zurück. Herr Petersen gibt Herrn Kubin die Tasche. „Günther war sehr tapfer“, sagt er.
+= Mr. Kubin gives Mr. Petersen his comb back. Mr. Petersen gives Mr. Kubin the bag. “Günther was very brave,” he says.
+Da geht die Tür zum Markt auf. Frau Brenner kommt vom Dienst, mit Schnee auf den Schultern. Sie sucht Milo, sie findet ihn, und dann sieht sie, was er auf dem Kopf hat.
+= Then the door to the square opens. Mrs. Brenner has come from work, with snow on her shoulders. She looks for Milo, she finds him, and then she sees what is on his head.
++personen pfannstiel=am_gong quitt=am_kuchen krall=an_der_garderobe sacht=an_der_bilderwand marlies=am_foyersofa walter=an_der_kasse petersen=am_telefon kubin=10.5/20.5 pia=am_naehtisch fatma=an_den_stangen brenner=am_eingang milo=am_stehtisch
+
+// ------------------------------------------------------------- Die Mütze
+@ziel z_muetze14 wenn=ereignis:mitternacht14 fertig=f_frieda14
+# Frau Brenner sagt nichts. Sie sieht nur Milos Mütze an. Sprich mit beiden.
+= Mrs. Brenner says nothing. She just looks at Milo’s cap. Talk to them both.
+? Milo steht am runden Tisch. Lass dir die Mütze geben.
+= Milo is at the round table. Ask him to hand you the cap.
+@gespraech brenner wenn=ereignis:mitternacht14,!ereignis:schluss14
+Sie hat noch den Schal um. Sie wickelt ihn auf und dann wieder zu.
+= She still has her scarf on. She unwinds it and then winds it up again.
++thema muetze_b14
+# Kennen Sie die Mütze?
+= Do you know that cap?
+brenner: Das ist nur eine alte Mütze.
+= It’s just an old cap.
+Das stimmt. Du wartest, ob noch etwas kommt. Es kommt nichts. Aber sie merkt, dass du wartest.
+= That is true. You wait to see whether there is more. There isn’t. But she notices that you are waiting.
++zeige f_ganz14
+Sie liest den Brief, den ganzen, im Stehen. An der Naht bleibt sie hängen.
+= She reads the letter, all of it, standing up. She gets stuck at the seam.
+brenner: Zwanzig Jahre. Und das alles wegen einer Zeile. Ist er ihm sehr böse?
+= Twenty years. And all because of one line. Is he very angry with him?
+ich: Er hat ihn gebeten, Kaffee mitzubringen.
+= He asked him to bring coffee.
+Sie lacht, und dann hört sie damit auf, als wäre ihr etwas eingefallen.
+= She laughs, and then she stops, as if something had occurred to her.
++nichts
+brenner: Ich bin müde. Entschuldigung. Es war eine lange Schicht.
+= I’m tired. I’m sorry. It was a long shift.
+@gespraech milo wenn=ereignis:mitternacht14,!ereignis:schluss14
+milo: Ich hab Bruno Brumm die Hand gegeben! Er hat „Käpt’n“ zu mir gesagt! Schon zum zweiten Mal!
+= I shook hands with Bruno Grumble! He called me “Captain”! That’s the second time!
++thema geben14 gibt=m_muetze14
+# Zeigst du mir mal deine Mütze?
+= Will you show me your cap?
+milo: Klar. Vorsicht, die riecht nach Meer. Oder nach Diesel. Ich finde es super.
+= Sure. Careful, it smells of the sea. Or of diesel. I think it’s great.
++nichts
+milo: Morgen. Ich bin heute Kapitän im Ruhestand.
+= Tomorrow. I’m a retired captain tonight.
+@stelle muetze_t14 ort=am_stehtisch wenn=m_muetze14,!f_frieda14
+# Milos Mütze
+= Milo’s cap
+Dunkelblau, mit einem Riemen und einem Knopf, auf dem ein Anker ist. Innen ist das Futter speckig von jemandem, der sie sehr lange getragen hat.
+= Dark blue, with a strap and a button with an anchor on it. The lining is shiny inside from somebody who wore it for a very long time.
++griff innen14 gibt=f_frieda14
+# Unter das Futter sehen
+= Look under the lining
+Dort steht etwas, mit Kugelschreiber, fast verwischt: „A. H.“ Und darunter, größer: „Frieda“.
+= Something is written there in ballpoint, almost rubbed away: “A. H.” And below it, bigger: “Frieda”.
+@fakt f_frieda14 ding bleibt
+# In der Mütze steht ein Name
+= There is a name in the cap
+„A. H.“ und „Frieda“. Die Mütze lag in einer Kiste unter dem Bett von Frau Brenner. Sie sagt, es sei nur eine alte Mütze.
+= “A. H.” and “Frieda”. The cap was in a box under Mrs. Brenner’s bed. She says it’s just an old cap.
+
+@gespraech pfannstiel wenn=ereignis:mitternacht14,!ereignis:schluss14
+pfannstiel: Ich habe Hunger. Das ist kein Hinweis für die Regie. Ich habe wirklich Hunger.
+= I’m hungry. That isn’t a stage direction. I really am hungry.
++thema weiter14
+# Spielen Sie weiter?
+= Will you go on acting?
+pfannstiel: Donnerstags. Leopold macht den Narren. Er sagt, der Bär ist sowieso in Rente.
+= On Thursdays. Leopold is going to play the fool. He says the bear has retired anyway.
++nichts
+pfannstiel: Zeigen Sie mir das morgen. Heute sehe ich nur Gesichter.
+= Show me that tomorrow. All I can see tonight is faces.
+@gespraech quitt wenn=ereignis:mitternacht14,!ereignis:schluss14
+quitt: Verzeihung, ist da Senf drin? Nein? Schade.
+= Beg pardon, is there mustard in this? No? Pity.
++thema antwort14
+# Sind Sie Herrn Krall böse?
+= Are you angry with Mr. Krall?
+quitt: Ich habe ihm gesagt, er soll auf Gero aufpassen. Das hat er gemacht. Man muss sehr genau aufpassen, was man zu jemandem sagt, der alles wörtlich nimmt.
+= I told him to look after Gero. And he did. You have to be very careful what you say to somebody who takes everything literally.
++nichts
+quitt: Das ist nichts für Bären.
+= That’s not a thing for bears.
+@gespraech krall wenn=ereignis:mitternacht14,!ereignis:schluss14
+krall: Zwölf Sorten. Ich sag jetzt zwölf.
+= Twelve kinds. I say twelve now.
++nichts
+krall: Lassen Sie mal. Ich guck gerade.
+= Leave it. I’m just looking.
+
+@ereignis schluss14 wenn=f_frieda14 zu=vor_dem_theater
+# Nur eine alte Mütze
+= Just an old cap
+Frau Brenner nimmt dir die Mütze aus der Hand, sehr freundlich, und steckt sie ein.
+= Mrs. Brenner takes the cap out of your hand, very kindly, and puts it in her pocket.
+milo: Wer ist Frieda?
+= Who’s Frieda?
+Es ist die Art Frage, bei der man bei Hedda die Pause hören würde. Bei Frau Brenner hört man nur den Reißverschluss von Milos Jacke.
+= It is the kind of question where, with Hedda, you would hear the pause. With Mrs. Brenner you only hear the zip of Milo’s jacket.
+brenner: Ein Schiff, glaube ich. Komm, es ist spät.
+= A ship, I think. Come on, it’s late.
+Draußen schneit es. Marlies hakt sich bei dir ein und leuchtet noch ein wenig, grau, gelb, hellblau.
+= Outside it is snowing. Marlies takes your arm, still glowing a little, grey, yellow, pale blue.
+marlies: Haben Sie bemerkt, dass sie „glaube ich“ gesagt hat?
+= Did you notice that she said “I think”?
+ich: Ja.
+= Yes.
+marlies: Gut. Dann fragen wir noch nicht. Wer „glaube ich“ sagt, ist schon unterwegs.
+= Good. Then we won’t ask just yet. Anybody who says “I think” is already on their way.
