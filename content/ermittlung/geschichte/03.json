@@ -188,7 +188,8 @@
    "id": "a3_nase",
    "titel": "Vales Nase",
    "text": "Aus Bronze, abgegriffen, handwarm. Auf der Rückseite sitzt ein Bart wie bei einem Schlüssel. Seit über hundert Jahren reibt das ganze Haus daran.",
-   "art": "ding"
+   "art": "ding",
+   "bleibt": true
   },
   {
    "id": "a3_karte27",
