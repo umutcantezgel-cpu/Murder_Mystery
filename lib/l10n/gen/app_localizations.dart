@@ -10614,6 +10614,312 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Eigenen Abend planen'**
   String get start_eigener_abend;
+
+  /// Fenster für heimliche Zettel und Zwischenrufe im Online-Abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Tisch'**
+  String get zettel_titel;
+
+  /// Beschriftung des Knopfes, der die Zettel öffnet.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel und Zwischenrufe'**
+  String get zettel_knopf;
+
+  /// Papierecke am Bildrand, wenn ungelesene Zettel da sind.
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}'**
+  String zettel_fuer_dich(int zahl);
+
+  /// Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Tisch wandert ein Zettel.'**
+  String get zettel_unterwegs;
+
+  /// Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Zettel liegen offen'**
+  String get zettel_alle_offen;
+
+  /// Titel des Fensters in der Auflösung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel des Abends'**
+  String get zettel_alle_titel;
+
+  /// In der Auflösung, wenn niemand einen Zettel geschrieben hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Abend blieb alles über dem Tisch.'**
+  String get zettel_alle_keine;
+
+  /// Überschrift über den erhaltenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Für dich'**
+  String get zettel_post;
+
+  /// Ansage für Vorleseprogramme auf einem zugefalteten Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel auffalten'**
+  String get zettel_auffalten;
+
+  /// Überschrift über dem Schreiben eines Zettels.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel zustecken'**
+  String get zettel_schreiben;
+
+  /// Regel unter der Überschrift.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.'**
+  String get zettel_hinweis;
+
+  /// Wie viele Zettel dieser Platz noch schreiben darf.
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}'**
+  String zettel_rest(int zahl);
+
+  /// Auswahl des Empfängers.
+  ///
+  /// In de, this message translates to:
+  /// **'An wen?'**
+  String get zettel_an;
+
+  /// Auswahl des Satzes.
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht darauf?'**
+  String get zettel_was;
+
+  /// Auswahl der Figur im Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen meinst du?'**
+  String get zettel_wer;
+
+  /// Auswahl des Raums im Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Ort?'**
+  String get zettel_wo;
+
+  /// Schalter: Der Empfänger erfährt, von wem der Zettel ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit deinem Namen unterschreiben'**
+  String get zettel_unterschreiben;
+
+  /// Knopf, der den Zettel abschickt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zustecken'**
+  String get zettel_zustecken;
+
+  /// Kurze Meldung nach dem Abschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugesteckt.'**
+  String get zettel_zugesteckt;
+
+  /// Unter einem Zettel, dessen Absender geheim ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Unterschrift'**
+  String get zettel_ohne_namen;
+
+  /// Wann ein Zettel zugesteckt wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {runde}'**
+  String zettel_runde(int runde);
+
+  /// Absender und Empfänger in der Auflösung.
+  ///
+  /// In de, this message translates to:
+  /// **'{von} an {an}'**
+  String zettel_von_an(String von, String an);
+
+  /// Unter den eigenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat deinen Zettel gelesen'**
+  String zettel_an_gelesen(String name);
+
+  /// Unter den eigenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat deinen Zettel noch nicht gelesen'**
+  String zettel_an_ungelesen(String name);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß, was du getan hast.'**
+  String get zettel_satz_weissWas;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du lügst.'**
+  String get zettel_satz_luegst;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich sage nichts. Noch nicht.'**
+  String get zettel_satz_schweige;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe einen Vorschlag für dich.'**
+  String get zettel_satz_angebot;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilf mir, dann helfe ich dir.'**
+  String get zettel_satz_hilfe;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lass uns zusammenhalten.'**
+  String get zettel_satz_zusammen;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirst beobachtet.'**
+  String get zettel_satz_beobachtet;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lenk die anderen ab.'**
+  String get zettel_satz_ablenken;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Es tut mir leid.'**
+  String get zettel_satz_verzeih;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Danke. Das vergesse ich dir nicht.'**
+  String get zettel_satz_danke;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja.'**
+  String get zettel_satz_ja;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein.'**
+  String get zettel_satz_nein;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Trau {figur} nicht.'**
+  String zettel_satz_traueNicht(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur} lügt.'**
+  String zettel_satz_luegt(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe {figur} gesehen.'**
+  String zettel_satz_gesehen(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Frag {figur} noch einmal.'**
+  String zettel_satz_fragNoch(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Treffpunkt: {ort}.'**
+  String zettel_satz_treffen(String ort);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau noch einmal nach. Ort: {ort}.'**
+  String zettel_satz_schauNach(String ort);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur} war dort. Ort: {ort}.'**
+  String zettel_satz_warDort(String figur, String ort);
+
+  /// Überschrift über den Zwischenrufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazwischenrufen'**
+  String get ruf_titel;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Oho!'**
+  String get ruf_oh;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Verdächtig!'**
+  String get ruf_verdacht;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Unsinn!'**
+  String get ruf_unsinn;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Bravo!'**
+  String get ruf_bravo;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhe!'**
+  String get ruf_ruhe;
+
+  /// Meldung, wenn die Zettel der Runde verbraucht sind.
+  ///
+  /// In de, this message translates to:
+  /// **'In dieser Runde hast du keinen Zettel mehr.'**
+  String get online_fehler_zettel_leer;
+
+  /// Meldung bei zu schnellen Zwischenrufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Moment, gleich darfst du wieder rufen.'**
+  String get online_fehler_zu_schnell;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

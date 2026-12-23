@@ -5614,5 +5614,280 @@
   "start_ansehen": "Akte ansehen",
   "start_akte_nummer": "Akte {n}",
   "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
-  "start_eigener_abend": "Eigenen Abend planen"
+  "start_eigener_abend": "Eigenen Abend planen",
+  "zettel_titel": "Unter dem Tisch",
+  "@zettel_titel": {
+    "description": "Fenster für heimliche Zettel und Zwischenrufe im Online-Abend."
+  },
+  "zettel_knopf": "Zettel und Zwischenrufe",
+  "@zettel_knopf": {
+    "description": "Beschriftung des Knopfes, der die Zettel öffnet."
+  },
+  "zettel_fuer_dich": "{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}",
+  "@zettel_fuer_dich": {
+    "description": "Papierecke am Bildrand, wenn ungelesene Zettel da sind.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_unterwegs": "Unter dem Tisch wandert ein Zettel.",
+  "@zettel_unterwegs": {
+    "description": "Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt."
+  },
+  "zettel_alle_offen": "Alle Zettel liegen offen",
+  "@zettel_alle_offen": {
+    "description": "Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel."
+  },
+  "zettel_alle_titel": "Die Zettel des Abends",
+  "@zettel_alle_titel": {
+    "description": "Titel des Fensters in der Auflösung."
+  },
+  "zettel_alle_keine": "Heute Abend blieb alles über dem Tisch.",
+  "@zettel_alle_keine": {
+    "description": "In der Auflösung, wenn niemand einen Zettel geschrieben hat."
+  },
+  "zettel_post": "Für dich",
+  "@zettel_post": {
+    "description": "Überschrift über den erhaltenen Zetteln."
+  },
+  "zettel_auffalten": "Zettel auffalten",
+  "@zettel_auffalten": {
+    "description": "Ansage für Vorleseprogramme auf einem zugefalteten Zettel."
+  },
+  "zettel_schreiben": "Zettel zustecken",
+  "@zettel_schreiben": {
+    "description": "Überschrift über dem Schreiben eines Zettels."
+  },
+  "zettel_hinweis": "Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.",
+  "@zettel_hinweis": {
+    "description": "Regel unter der Überschrift."
+  },
+  "zettel_rest": "{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}",
+  "@zettel_rest": {
+    "description": "Wie viele Zettel dieser Platz noch schreiben darf.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_an": "An wen?",
+  "@zettel_an": {
+    "description": "Auswahl des Empfängers."
+  },
+  "zettel_was": "Was steht darauf?",
+  "@zettel_was": {
+    "description": "Auswahl des Satzes."
+  },
+  "zettel_wer": "Wen meinst du?",
+  "@zettel_wer": {
+    "description": "Auswahl der Figur im Satz."
+  },
+  "zettel_wo": "Welcher Ort?",
+  "@zettel_wo": {
+    "description": "Auswahl des Raums im Satz."
+  },
+  "zettel_unterschreiben": "Mit deinem Namen unterschreiben",
+  "@zettel_unterschreiben": {
+    "description": "Schalter: Der Empfänger erfährt, von wem der Zettel ist."
+  },
+  "zettel_zustecken": "Zustecken",
+  "@zettel_zustecken": {
+    "description": "Knopf, der den Zettel abschickt."
+  },
+  "zettel_zugesteckt": "Zugesteckt.",
+  "@zettel_zugesteckt": {
+    "description": "Kurze Meldung nach dem Abschicken."
+  },
+  "zettel_ohne_namen": "Ohne Unterschrift",
+  "@zettel_ohne_namen": {
+    "description": "Unter einem Zettel, dessen Absender geheim ist."
+  },
+  "zettel_runde": "Runde {runde}",
+  "@zettel_runde": {
+    "description": "Wann ein Zettel zugesteckt wurde.",
+    "placeholders": {
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_von_an": "{von} an {an}",
+  "@zettel_von_an": {
+    "description": "Absender und Empfänger in der Auflösung.",
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "an": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_gelesen": "{name} hat deinen Zettel gelesen",
+  "@zettel_an_gelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_ungelesen": "{name} hat deinen Zettel noch nicht gelesen",
+  "@zettel_an_ungelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_weissWas": "Ich weiß, was du getan hast.",
+  "@zettel_satz_weissWas": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_luegst": "Du lügst.",
+  "@zettel_satz_luegst": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_schweige": "Ich sage nichts. Noch nicht.",
+  "@zettel_satz_schweige": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_angebot": "Ich habe einen Vorschlag für dich.",
+  "@zettel_satz_angebot": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_hilfe": "Hilf mir, dann helfe ich dir.",
+  "@zettel_satz_hilfe": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_zusammen": "Lass uns zusammenhalten.",
+  "@zettel_satz_zusammen": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_beobachtet": "Du wirst beobachtet.",
+  "@zettel_satz_beobachtet": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ablenken": "Lenk die anderen ab.",
+  "@zettel_satz_ablenken": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_verzeih": "Es tut mir leid.",
+  "@zettel_satz_verzeih": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_danke": "Danke. Das vergesse ich dir nicht.",
+  "@zettel_satz_danke": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ja": "Ja.",
+  "@zettel_satz_ja": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_nein": "Nein.",
+  "@zettel_satz_nein": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_traueNicht": "Trau {figur} nicht.",
+  "@zettel_satz_traueNicht": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_luegt": "{figur} lügt.",
+  "@zettel_satz_luegt": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_gesehen": "Ich habe {figur} gesehen.",
+  "@zettel_satz_gesehen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_fragNoch": "Frag {figur} noch einmal.",
+  "@zettel_satz_fragNoch": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_treffen": "Treffpunkt: {ort}.",
+  "@zettel_satz_treffen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_schauNach": "Schau noch einmal nach. Ort: {ort}.",
+  "@zettel_satz_schauNach": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_warDort": "{figur} war dort. Ort: {ort}.",
+  "@zettel_satz_warDort": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      },
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "ruf_titel": "Dazwischenrufen",
+  "@ruf_titel": {
+    "description": "Überschrift über den Zwischenrufen."
+  },
+  "ruf_oh": "Oho!",
+  "@ruf_oh": {
+    "description": "Zwischenruf."
+  },
+  "ruf_verdacht": "Verdächtig!",
+  "@ruf_verdacht": {
+    "description": "Zwischenruf."
+  },
+  "ruf_unsinn": "Unsinn!",
+  "@ruf_unsinn": {
+    "description": "Zwischenruf."
+  },
+  "ruf_bravo": "Bravo!",
+  "@ruf_bravo": {
+    "description": "Zwischenruf."
+  },
+  "ruf_ruhe": "Ruhe!",
+  "@ruf_ruhe": {
+    "description": "Zwischenruf."
+  },
+  "online_fehler_zettel_leer": "In dieser Runde hast du keinen Zettel mehr.",
+  "@online_fehler_zettel_leer": {
+    "description": "Meldung, wenn die Zettel der Runde verbraucht sind."
+  },
+  "online_fehler_zu_schnell": "Einen Moment, gleich darfst du wieder rufen.",
+  "@online_fehler_zu_schnell": {
+    "description": "Meldung bei zu schnellen Zwischenrufen."
+  }
 }

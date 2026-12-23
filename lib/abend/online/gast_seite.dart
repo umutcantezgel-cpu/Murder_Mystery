@@ -27,6 +27,7 @@ import 'nacht_seite.dart';
 import 'online_fehler.dart';
 import 'online_halter.dart';
 import 'online_teile.dart';
+import 'zettel_ansicht.dart';
 
 /// Der Abend auf dem Gerät eines Gastes (Route `/gast`). Alles, was hier steht,
 /// kommt aus der Ansicht des Gastgebers für dieses Gerät: die Lobby mit der
@@ -242,23 +243,27 @@ class _GastSeiteState extends State<GastSeite> with WachBleiben {
               offen: offen,
               child: Scaffold(
                 backgroundColor: MFarben.von(context).grund,
-                body: NachtSeite(
-                  figur: auftritt?.figur,
-                  hoehe: auftritt?.hoehe ?? 0,
-                  figurAmPc: auftritt?.amPc ?? false,
-                  marke: inhalt.marke,
-                  titel: inhalt.titel,
-                  schriftzug: inhalt.schriftzug,
-                  untertitel: inhalt.untertitel,
-                  kopf: d.status == VerbindungsStatus.verbunden ? null : _StatusBand(dienst: d, onDetektei: _zurDetektei),
-                  aktionen: inhalt.aktionen,
-                  linkeSpalte: rand.isEmpty ? null : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rand),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final k in inhalt.kinder) if (!rand.contains(k)) k,
-                      GastFuss(kontext: kontext, onVerlassen: _verlassen),
-                    ],
+                body: ZettelBereich(
+                  hoerer: d,
+                  lage: () => ZettelLage.gast(d),
+                  child: NachtSeite(
+                    figur: auftritt?.figur,
+                    hoehe: auftritt?.hoehe ?? 0,
+                    figurAmPc: auftritt?.amPc ?? false,
+                    marke: inhalt.marke,
+                    titel: inhalt.titel,
+                    schriftzug: inhalt.schriftzug,
+                    untertitel: inhalt.untertitel,
+                    kopf: d.status == VerbindungsStatus.verbunden ? null : _StatusBand(dienst: d, onDetektei: _zurDetektei),
+                    aktionen: inhalt.aktionen,
+                    linkeSpalte: rand.isEmpty ? null : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rand),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final k in inhalt.kinder) if (!rand.contains(k)) k,
+                        GastFuss(kontext: kontext, onVerlassen: _verlassen),
+                      ],
+                    ),
                   ),
                 ),
               ),

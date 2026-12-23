@@ -6283,4 +6283,199 @@ class LDe extends L {
 
   @override
   String get start_eigener_abend => 'Eigenen Abend planen';
+
+  @override
+  String get zettel_titel => 'Unter dem Tisch';
+
+  @override
+  String get zettel_knopf => 'Zettel und Zwischenrufe';
+
+  @override
+  String zettel_fuer_dich(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl Zettel für dich',
+      one: 'Ein Zettel für dich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_unterwegs => 'Unter dem Tisch wandert ein Zettel.';
+
+  @override
+  String get zettel_alle_offen => 'Alle Zettel liegen offen';
+
+  @override
+  String get zettel_alle_titel => 'Die Zettel des Abends';
+
+  @override
+  String get zettel_alle_keine => 'Heute Abend blieb alles über dem Tisch.';
+
+  @override
+  String get zettel_post => 'Für dich';
+
+  @override
+  String get zettel_auffalten => 'Zettel auffalten';
+
+  @override
+  String get zettel_schreiben => 'Zettel zustecken';
+
+  @override
+  String get zettel_hinweis =>
+      'Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.';
+
+  @override
+  String zettel_rest(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: 'Noch $zahl Zettel in dieser Runde',
+      one: 'Noch ein Zettel in dieser Runde',
+      zero: 'Kein Zettel mehr in dieser Runde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_an => 'An wen?';
+
+  @override
+  String get zettel_was => 'Was steht darauf?';
+
+  @override
+  String get zettel_wer => 'Wen meinst du?';
+
+  @override
+  String get zettel_wo => 'Welcher Ort?';
+
+  @override
+  String get zettel_unterschreiben => 'Mit deinem Namen unterschreiben';
+
+  @override
+  String get zettel_zustecken => 'Zustecken';
+
+  @override
+  String get zettel_zugesteckt => 'Zugesteckt.';
+
+  @override
+  String get zettel_ohne_namen => 'Ohne Unterschrift';
+
+  @override
+  String zettel_runde(int runde) {
+    return 'Runde $runde';
+  }
+
+  @override
+  String zettel_von_an(String von, String an) {
+    return '$von an $an';
+  }
+
+  @override
+  String zettel_an_gelesen(String name) {
+    return '$name hat deinen Zettel gelesen';
+  }
+
+  @override
+  String zettel_an_ungelesen(String name) {
+    return '$name hat deinen Zettel noch nicht gelesen';
+  }
+
+  @override
+  String get zettel_satz_weissWas => 'Ich weiß, was du getan hast.';
+
+  @override
+  String get zettel_satz_luegst => 'Du lügst.';
+
+  @override
+  String get zettel_satz_schweige => 'Ich sage nichts. Noch nicht.';
+
+  @override
+  String get zettel_satz_angebot => 'Ich habe einen Vorschlag für dich.';
+
+  @override
+  String get zettel_satz_hilfe => 'Hilf mir, dann helfe ich dir.';
+
+  @override
+  String get zettel_satz_zusammen => 'Lass uns zusammenhalten.';
+
+  @override
+  String get zettel_satz_beobachtet => 'Du wirst beobachtet.';
+
+  @override
+  String get zettel_satz_ablenken => 'Lenk die anderen ab.';
+
+  @override
+  String get zettel_satz_verzeih => 'Es tut mir leid.';
+
+  @override
+  String get zettel_satz_danke => 'Danke. Das vergesse ich dir nicht.';
+
+  @override
+  String get zettel_satz_ja => 'Ja.';
+
+  @override
+  String get zettel_satz_nein => 'Nein.';
+
+  @override
+  String zettel_satz_traueNicht(String figur) {
+    return 'Trau $figur nicht.';
+  }
+
+  @override
+  String zettel_satz_luegt(String figur) {
+    return '$figur lügt.';
+  }
+
+  @override
+  String zettel_satz_gesehen(String figur) {
+    return 'Ich habe $figur gesehen.';
+  }
+
+  @override
+  String zettel_satz_fragNoch(String figur) {
+    return 'Frag $figur noch einmal.';
+  }
+
+  @override
+  String zettel_satz_treffen(String ort) {
+    return 'Treffpunkt: $ort.';
+  }
+
+  @override
+  String zettel_satz_schauNach(String ort) {
+    return 'Schau noch einmal nach. Ort: $ort.';
+  }
+
+  @override
+  String zettel_satz_warDort(String figur, String ort) {
+    return '$figur war dort. Ort: $ort.';
+  }
+
+  @override
+  String get ruf_titel => 'Dazwischenrufen';
+
+  @override
+  String get ruf_oh => 'Oho!';
+
+  @override
+  String get ruf_verdacht => 'Verdächtig!';
+
+  @override
+  String get ruf_unsinn => 'Unsinn!';
+
+  @override
+  String get ruf_bravo => 'Bravo!';
+
+  @override
+  String get ruf_ruhe => 'Ruhe!';
+
+  @override
+  String get online_fehler_zettel_leer =>
+      'In dieser Runde hast du keinen Zettel mehr.';
+
+  @override
+  String get online_fehler_zu_schnell =>
+      'Einen Moment, gleich darfst du wieder rufen.';
 }

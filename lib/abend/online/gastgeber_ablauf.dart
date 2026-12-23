@@ -23,6 +23,7 @@ import 'gastgeber_wartet.dart';
 import 'online_fehler.dart';
 import 'online_halter.dart';
 import 'online_teile.dart';
+import 'zettel_ansicht.dart';
 
 /// Der Abend des Gastgebers: dieselben Bildschirme wie beim Spiel an einem Gerät
 /// ([PartyAblauf]); nur die Rollenphase und die Gruppenwahl zeigen den
@@ -101,10 +102,15 @@ class _GastgeberAblaufState extends State<GastgeberAblauf> {
                   child: MediaQuery.removePadding(
                     context: context,
                     removeTop: true,
-                    child: ListenableBuilder(
-                      listenable: s,
-                      builder: (context, ablauf) => PartyFussHinweis(text: _fuehrtWeiter(L.of(context)), child: ablauf!),
-                      child: PartyAblauf(sitzung: s, onEnde: widget.onEnde, ersatz: _ersatz),
+                    child: ZettelBereich(
+                      hoerer: s.dienst,
+                      lage: () => ZettelLage.gastgeber(s),
+                      mitKnopf: false,
+                      child: ListenableBuilder(
+                        listenable: s,
+                        builder: (context, ablauf) => PartyFussHinweis(text: _fuehrtWeiter(L.of(context)), child: ablauf!),
+                        child: PartyAblauf(sitzung: s, onEnde: widget.onEnde, ersatz: _ersatz),
+                      ),
                     ),
                   ),
                 ),
@@ -146,6 +152,7 @@ class _Leiste extends StatelessWidget {
             final da = gaeste.where((g) => g.online).length;
             // Ohne Relais ist der Stand der Gäste veraltet: nur die Trennung zeigen.
             final getrennt = !sitzung.dienst.geschlossen && !sitzung.dienst.verbunden;
+            final zettel = ZettelLage.gastgeber(sitzung);
             return Padding(
               padding: const EdgeInsets.only(left: MMass.s16, right: MMass.s4),
               child: Row(
@@ -161,6 +168,11 @@ class _Leiste extends StatelessWidget {
                       style: t.maschine.copyWith(fontSize: 13, color: getrennt ? f.warnung : f.papier),
                     ),
                   ),
+                  if (zettel.da)
+                    ZettelKnopf(
+                      lage: zettel,
+                      onTap: () => unawaited(zeigeZettel(context, hoerer: sitzung.dienst, lage: () => ZettelLage.gastgeber(sitzung))),
+                    ),
                   IconButton(
                     tooltip: l.online_menue,
                     onPressed: () => unawaited(zeigeGastgeberMenue(context, sitzung)),

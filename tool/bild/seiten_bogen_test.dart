@@ -93,11 +93,11 @@ void main() {
         if (fehler != null) debugPrint('$name $seite: $fehler');
       }
 
-      Future<void> gast(String seite, AbendRaum raum, {double rollen = 0, String id = 'g1'}) async {
+      Future<void> gast(String seite, AbendRaum raum, {double rollen = 0, String id = 'g1', Future<void> Function(LiveGast)? tun}) async {
         if (!will(seite)) return;
         final g = LiveGast(raum, spielerId: id);
         online.uebernehmeGast(g);
-        await bild(seite, (_) => const GastSeite(), rollen: rollen);
+        await bild(seite, (_) => const GastSeite(), rollen: rollen, vorher: tun == null ? null : () => tun(g));
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 1));
       }
@@ -118,6 +118,44 @@ void main() {
         if (phase != 'rollen') spieleBisSitz(d, phase, detektiv: 'g1', leiter: 'gastgeber', ersteEntscheidung: phase == 'entscheidungen');
         await gast('d-$phase', d);
       }
+      // Zettel unter dem Tisch und Zwischenrufe.
+      final z = sitzRaum(zettel: true);
+      spieleBisSitz(z, 'gespraeche', detektiv: 'gastgeber', leiter: 'gastgeber');
+      await gast('zettel-rufe', z, tun: (g) async {
+        z.nachricht('g2', {'typ': 'zettel', 'an': 'g1', 'satz': 'traueNicht', 'figur': 'ahmet'});
+        z.nachricht('g3', mitAbendzeit({'typ': 'ruf', 'art': 'verdacht'}, 1));
+        g.geaendert();
+        await t.pump();
+        z.nachricht('gastgeber', mitAbendzeit({'typ': 'ruf', 'art': 'oh'}, 1));
+        g.geaendert();
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 700));
+      });
+      await gast('zettel-fenster', z, tun: (_) async {
+        await t.tap(find.byKey(const ValueKey('zettel-ecke')));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 500));
+      });
+      await gast('zettel-schreiben', z, tun: (_) async {
+        Future<void> tippe(String key) async {
+          await t.ensureVisible(find.byKey(ValueKey(key)));
+          await t.pump();
+          await t.tap(find.byKey(ValueKey(key)));
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 500));
+        }
+
+        for (final k in ['zettel-ecke', 'zettel-1', 'zettel-an-g3', 'satz-warDort', 'zettel-figur-fatma', 'ort-turmgang']) {
+          await tippe(k);
+        }
+      });
+      z.nachricht('g1', {'typ': 'zettel', 'an': 'g3', 'satz': 'treffen', 'ort': 'turmgang', 'unterschrieben': true});
+      spieleBisSitz(z, 'aufloesung', detektiv: 'gastgeber', leiter: 'gastgeber');
+      await gast('zettel-alle', z, tun: (_) async {
+        await t.tap(find.byKey(const ValueKey('zettel-ecke')));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 500));
+      });
       await bild('profil', (_) => const ProfileScreen());
       await bild('profil-unten', (_) => const ProfileScreen(), rollen: 1100);
       await bild('sammlung', (_) => const SammlungSeite());

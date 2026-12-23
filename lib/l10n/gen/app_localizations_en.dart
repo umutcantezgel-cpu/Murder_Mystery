@@ -6259,4 +6259,198 @@ class LEn extends L {
 
   @override
   String get start_eigener_abend => 'Plan your own evening';
+
+  @override
+  String get zettel_titel => 'Under the table';
+
+  @override
+  String get zettel_knopf => 'Notes and shouts';
+
+  @override
+  String zettel_fuer_dich(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl notes for you',
+      one: 'A note for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_unterwegs => 'A note is being passed under the table.';
+
+  @override
+  String get zettel_alle_offen => 'All notes are on the table';
+
+  @override
+  String get zettel_alle_titel => 'Tonight\'s notes';
+
+  @override
+  String get zettel_alle_keine => 'Tonight, everything stayed above the table.';
+
+  @override
+  String get zettel_post => 'For you';
+
+  @override
+  String get zettel_auffalten => 'Unfold note';
+
+  @override
+  String get zettel_schreiben => 'Pass a note';
+
+  @override
+  String get zettel_hinweis =>
+      'The table only sees that a note is on its way. Notes may lie.';
+
+  @override
+  String zettel_rest(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl notes left this round',
+      one: 'One note left this round',
+      zero: 'No notes left this round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_an => 'To whom?';
+
+  @override
+  String get zettel_was => 'What does it say?';
+
+  @override
+  String get zettel_wer => 'Who do you mean?';
+
+  @override
+  String get zettel_wo => 'Which place?';
+
+  @override
+  String get zettel_unterschreiben => 'Sign with your name';
+
+  @override
+  String get zettel_zustecken => 'Pass it on';
+
+  @override
+  String get zettel_zugesteckt => 'Passed on.';
+
+  @override
+  String get zettel_ohne_namen => 'Unsigned';
+
+  @override
+  String zettel_runde(int runde) {
+    return 'Round $runde';
+  }
+
+  @override
+  String zettel_von_an(String von, String an) {
+    return '$von to $an';
+  }
+
+  @override
+  String zettel_an_gelesen(String name) {
+    return '$name has read your note';
+  }
+
+  @override
+  String zettel_an_ungelesen(String name) {
+    return '$name hasn\'t read your note yet';
+  }
+
+  @override
+  String get zettel_satz_weissWas => 'I know what you did.';
+
+  @override
+  String get zettel_satz_luegst => 'You\'re lying.';
+
+  @override
+  String get zettel_satz_schweige => 'I won\'t say a word. Not yet.';
+
+  @override
+  String get zettel_satz_angebot => 'I have a proposal for you.';
+
+  @override
+  String get zettel_satz_hilfe => 'Help me and I\'ll help you.';
+
+  @override
+  String get zettel_satz_zusammen => 'Let\'s stick together.';
+
+  @override
+  String get zettel_satz_beobachtet => 'You\'re being watched.';
+
+  @override
+  String get zettel_satz_ablenken => 'Distract the others.';
+
+  @override
+  String get zettel_satz_verzeih => 'I\'m sorry.';
+
+  @override
+  String get zettel_satz_danke => 'Thank you. I won\'t forget this.';
+
+  @override
+  String get zettel_satz_ja => 'Yes.';
+
+  @override
+  String get zettel_satz_nein => 'No.';
+
+  @override
+  String zettel_satz_traueNicht(String figur) {
+    return 'Don\'t trust $figur.';
+  }
+
+  @override
+  String zettel_satz_luegt(String figur) {
+    return '$figur is lying.';
+  }
+
+  @override
+  String zettel_satz_gesehen(String figur) {
+    return 'I saw $figur.';
+  }
+
+  @override
+  String zettel_satz_fragNoch(String figur) {
+    return 'Ask $figur again.';
+  }
+
+  @override
+  String zettel_satz_treffen(String ort) {
+    return 'Meeting place: $ort.';
+  }
+
+  @override
+  String zettel_satz_schauNach(String ort) {
+    return 'Take another look. Place: $ort.';
+  }
+
+  @override
+  String zettel_satz_warDort(String figur, String ort) {
+    return '$figur was there. Place: $ort.';
+  }
+
+  @override
+  String get ruf_titel => 'Call out';
+
+  @override
+  String get ruf_oh => 'Oho!';
+
+  @override
+  String get ruf_verdacht => 'Suspicious!';
+
+  @override
+  String get ruf_unsinn => 'Nonsense!';
+
+  @override
+  String get ruf_bravo => 'Bravo!';
+
+  @override
+  String get ruf_ruhe => 'Quiet!';
+
+  @override
+  String get online_fehler_zettel_leer => 'You have no notes left this round.';
+
+  @override
+  String get online_fehler_zu_schnell =>
+      'One moment, you can call out again shortly.';
 }
