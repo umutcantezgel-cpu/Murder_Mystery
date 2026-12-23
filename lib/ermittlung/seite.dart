@@ -310,6 +310,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               color: MFarben.von(context).grund,
               child: HandgriffSzene(
                 szene: raetsel.daten['szene'] as Json,
+                daten: _daten,
                 onZurueck: zu,
                 onFertig: (e) {
                   if (e.guete < 2) _stand.fehler++;

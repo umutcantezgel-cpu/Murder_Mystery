@@ -133,13 +133,28 @@ def wert(v):
 
 def handgriff(d, b, felder):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
-    listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen'}
+    listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze'}
     szene = {'titel': titel(b), 'auftrag': ' '.join(b.worte_text('')), **felder}
     funde = {}
     if szene['auftrag'] not in d.en:
         d.en[szene['auftrag']] = ' '.join(d.en[t] for t in b.worte_text(''))
     for t in b.kinder:
         zeilen = t.worte_text('')
+        if t.typ == 'aussagen':
+            szene['aussagen'] = t.worte_text('-')
+            continue
+        if t.typ == 'moment':
+            # `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, Text, `! butler: Einwand`
+            m = {'zeit': t.id, 'text': zeilen[0], 'loesung': {}}
+            for wer, wo in t.werte.items():
+                if wer in ('liegt', 'geduckt'):
+                    m.setdefault('haltung', {}).update({x: wer for x in liste(wo)})
+                else:
+                    m['loesung'][wer] = wo.split('|') if '|' in wo else wo
+            if ein := {wer: x for z, wer, x in t.texte if z == '!'}:
+                m['einwaende'] = ein
+            szene.setdefault('momente', []).append(m)
+            continue
         if t.typ not in listen:
             # Text mit mehreren Zeilen: `+text`, `+kopf`, `+gruss`, `+ende`, `+frage`
             szene[t.typ] = '\n'.join(zeilen)
@@ -157,6 +172,13 @@ def handgriff(d, b, felder):
         if 'gibt' in t.werte:
             funde[t.id] = liste(t.werte['gibt'])
         szene.setdefault(listen[t.typ], []).append(e)
+    if 'momente' in szene:
+        szene['id'] = b.id
+        plaetze = {p['id'] for p in szene['plaetze']} | {'-'}
+        for m in szene['momente']:
+            for wer, wo in m['loesung'].items():
+                if wer not in szene['figuren'] or not set([wo] if isinstance(wo, str) else wo) <= plaetze:
+                    raise Fehler(f'Zeile {b.nr}: {m["zeit"]} „{wer}={wo}“ kennt die Szene nicht')
     for s in szene.get('stellen', []):
         if s['worte'] not in szene['text'] or d.en[s['worte']] not in d.en[szene['text']]:
             raise Fehler(f'Zeile {b.nr}: „{s["worte"]}“ steht nicht wörtlich im Text')
@@ -297,6 +319,22 @@ def gilt(wenn, da):
     return all(any((t[1:] not in da) if t[0] == '!' else (t in da) for t in w.split('|')) for w in wenn or [])
 
 
+def bedingungen(o):
+    """Alle Merkmale, nach denen ein Kapitel fragt."""
+    if isinstance(o, dict):
+        for a, b in o.items():
+            if a in ('wenn', 'fertig', 'ende') and isinstance(b, list) and all(isinstance(x, str) for x in b):
+                for w in b:
+                    yield from (t.lstrip('!') for t in w.split('|'))
+            elif a == 'braucht' and isinstance(b, str):
+                yield b
+            else:
+                yield from bedingungen(b)
+    elif isinstance(o, list):
+        for x in o:
+            yield from bedingungen(x)
+
+
 def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
     """Spielt das Kapitel in Gedanken durch: Ist alles erreichbar, geht es zu Ende?"""
     f = []
@@ -315,87 +353,100 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
             if b not in bleibende:
                 f.append(f'„{b}“ bringt kein früheres Kapitel mit')
 
-    da = set(k.get('braucht', []))
-    getan = set()
-    plaetze = dict(k.get('personen', {}))
-    geaendert = True
+    def durchgang(da):
+        getan = set()
+        plaetze = dict(k.get('personen', {}))
+        geaendert = True
 
-    def gib(merkmal, x):
-        nonlocal geaendert
-        for m in [merkmal] + list(x.get('gibt', [])):
-            if m not in da:
-                da.add(m)
-        if merkmal not in getan:
-            getan.add(merkmal)
-            geaendert = True
+        def gib(merkmal, x):
+            nonlocal geaendert
+            for m in [merkmal] + list(x.get('gibt', [])):
+                if m not in da:
+                    da.add(m)
+            if merkmal not in getan:
+                getan.add(merkmal)
+                geaendert = True
 
-    jeder_wert = set()
+        jeder_wert = set()
 
-    def sammle(o):
-        if isinstance(o, dict):
-            for a, b in o.items():
-                if a == 'gibt':
-                    jeder_wert.update(b)
+        def sammle(o):
+            if isinstance(o, dict):
+                for a, b in o.items():
+                    if a == 'gibt':
+                        jeder_wert.update(b)
+                    else:
+                        sammle(b)
+            elif isinstance(o, list):
+                for x in o:
+                    sammle(x)
+        sammle(k)
+        while geaendert:
+            geaendert = False
+            for s in k.get('stellen', []):
+                if f'stelle:{s["id"]}' not in getan and gilt(s.get('wenn'), da):
+                    gib(f'stelle:{s["id"]}', s)
+                if f'stelle:{s["id"]}' in getan:
+                    for h in s.get('handgriffe', []):
+                        m = f'griff:{s["id"]}.{h["id"]}'
+                        if m not in getan and gilt(h.get('wenn'), da) and ('braucht' not in h or h['braucht'] in da):
+                            if r := h.get('raetsel'):
+                                gib(f'raetsel:{r}', {'gibt': [*raetsel[r].get('gibt', []), *(x for l in raetsel[r].get('funde', {}).values() for x in l)]})
+                            gib(m, h)
+            for g in k.get('gespraeche', []):
+                if plaetze.get(g['person']) is None:
+                    continue
+                if f'gruss:{g["person"]}' not in getan:
+                    gib(f'gruss:{g["person"]}', {})
+                for t in g['themen']:
+                    if f'thema:{t["id"]}' not in getan and gilt(t.get('wenn'), da):
+                        gib(f'thema:{t["id"]}', t)
+                for i, r in enumerate(g['reaktionen']):
+                    m = f'reaktion:{g["person"]}.{i}'
+                    if m not in getan and gilt(r.get('wenn'), da) and any(x in da for x in r['fakt']):
+                        gib(m, r)
+            for v in k.get('verhoere', []):
+                if f'verhoer:{v["id"]}' in getan or not gilt(v.get('wenn'), da) or plaetze.get(v['person']) is None:
+                    continue
+                for i, r in enumerate(v['runden']):
+                    gebrochen = False
+                    for j, s in enumerate(r['behauptungen']):
+                        gib(f'satz:{v["id"]}.{i}.{j}', s)
+                        gebrochen |= any(x in da for x in s.get('bricht', []))
+                    if not gebrochen:
+                        break
                 else:
-                    sammle(b)
-        elif isinstance(o, list):
-            for x in o:
-                sammle(x)
-    sammle(k)
-    while geaendert:
-        geaendert = False
-        for s in k.get('stellen', []):
-            if f'stelle:{s["id"]}' not in getan and gilt(s.get('wenn'), da):
-                gib(f'stelle:{s["id"]}', s)
-            if f'stelle:{s["id"]}' in getan:
-                for h in s.get('handgriffe', []):
-                    m = f'griff:{s["id"]}.{h["id"]}'
-                    if m not in getan and gilt(h.get('wenn'), da) and ('braucht' not in h or h['braucht'] in da):
-                        if r := h.get('raetsel'):
-                            gib(f'raetsel:{r}', {'gibt': [*raetsel[r].get('gibt', []), *(x for l in raetsel[r].get('funde', {}).values() for x in l)]})
-                        gib(m, h)
-        for g in k.get('gespraeche', []):
-            if plaetze.get(g['person']) is None:
-                continue
-            if f'gruss:{g["person"]}' not in getan:
-                gib(f'gruss:{g["person"]}', {})
-            for t in g['themen']:
-                if f'thema:{t["id"]}' not in getan and gilt(t.get('wenn'), da):
-                    gib(f'thema:{t["id"]}', t)
-            for i, r in enumerate(g['reaktionen']):
-                m = f'reaktion:{g["person"]}.{i}'
-                if m not in getan and gilt(r.get('wenn'), da) and any(x in da for x in r['fakt']):
-                    gib(m, r)
-        for v in k.get('verhoere', []):
-            if f'verhoer:{v["id"]}' in getan or not gilt(v.get('wenn'), da) or plaetze.get(v['person']) is None:
-                continue
-            for i, r in enumerate(v['runden']):
-                gebrochen = False
-                for j, s in enumerate(r['behauptungen']):
-                    gib(f'satz:{v["id"]}.{i}.{j}', s)
-                    gebrochen |= any(x in da for x in s.get('bricht', []))
-                if not gebrochen:
-                    break
-            else:
-                gib(f'verhoer:{v["id"]}', v)
-        for x in list(fakten.values()):
-            if (p := x.get('pruefung')) and x['id'] in da and f'geprueft:{x["id"]}' not in getan and gilt(p.get('wenn'), da):
-                gib(f'geprueft:{x["id"]}', p)
-        for s in k.get('schluesse', []):
-            m = 'schluss:' + '+'.join(sorted(s['aus']))
-            if m not in getan and all(x in da for x in s['aus']):
-                gib(m, s)
-        for e in k.get('ereignisse', []):
-            if f'ereignis:{e["id"]}' not in getan and gilt(e.get('wenn'), da):
-                gib(f'ereignis:{e["id"]}', e)
-                plaetze.update(e.get('personen', {}))
-                for o in e.get('wahl', {}).get('optionen', []):
-                    gib(f'wahl:{e["id"]}={o["id"]}', o)
-        b = k.get('bericht')
-        if b and 'bericht' not in getan and gilt(b.get('wenn'), da):
-            offen = [l for l, x in b['luecken'].items() if not gilt(b['listen'][x['liste']][x['wort']].get('wenn'), da)]
-            if not offen:
-                gib('bericht', b)
+                    gib(f'verhoer:{v["id"]}', v)
+            for x in list(fakten.values()):
+                if (p := x.get('pruefung')) and x['id'] in da and f'geprueft:{x["id"]}' not in getan and gilt(p.get('wenn'), da):
+                    gib(f'geprueft:{x["id"]}', p)
+            for s in k.get('schluesse', []):
+                m = 'schluss:' + '+'.join(sorted(s['aus']))
+                if m not in getan and all(x in da for x in s['aus']):
+                    gib(m, s)
+            for e in k.get('ereignisse', []):
+                if f'ereignis:{e["id"]}' not in getan and gilt(e.get('wenn'), da):
+                    gib(f'ereignis:{e["id"]}', e)
+                    plaetze.update(e.get('personen', {}))
+                    for o in e.get('wahl', {}).get('optionen', []):
+                        gib(f'wahl:{e["id"]}={o["id"]}', o)
+            b = k.get('bericht')
+            if b and 'bericht' not in getan and gilt(b.get('wenn'), da):
+                offen = [l for l, x in b['luecken'].items() if not gilt(b['listen'][x['liste']][x['wort']].get('wenn'), da)]
+                if not offen:
+                    gib('bericht', b)
+        return da, getan, jeder_wert
+
+    # Was frühere Kapitel über alle Akten hinweg gemerkt haben (g_…), kann gelten oder auch nicht: beides durchspielen.
+    frueher = {t for t in bedingungen(k) if t.startswith('g_')}
+    da, getan, jeder_wert = durchgang(set(k.get('braucht', [])))
+    da2, getan2, _ = durchgang(set(k.get('braucht', [])) | set(k.get('nimmt', [])) | frueher)
+    if not gilt(k.get('ende', ['bericht']), da) or not gilt(k.get('ende', ['bericht']), da2):
+        f.append('Das Kapitel geht nicht zu Ende')
+    for x in fakten:
+        if x not in da and 'amRand' not in fakten[x] and x in da2:
+            f.append(f'Fakt „{x}“ gibt es nur mit einem Fund aus einem früheren Kapitel, er muss amRand sein')
+    da |= da2
+    getan |= getan2
     for x in fakten:
         if x not in da:
             f.append(f'Fakt „{x}“ ist nicht zu finden')
@@ -412,8 +463,6 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
             f.append(f'Ziel „{z["id"]}“ ist nicht zu erreichen')
         if not z.get('hilfen'):
             f.append(f'Ziel „{z["id"]}“ hat keine Hilfe')
-    if not gilt(k.get('ende', ['bericht']), da):
-        f.append('Das Kapitel geht nicht zu Ende')
     for s in k.get('schluesse', []):
         for x in s['aus']:
             if x not in fakten and x not in bleibende:
@@ -427,19 +476,6 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
         if b not in fakten and b not in bleibende:
             f.append(f'Verhör bricht an unbekanntem Fakt „{b}“')
     # Merkmale in Bedingungen, die niemand setzt, sind Tippfehler.
-    def bedingungen(o):
-        if isinstance(o, dict):
-            for a, b in o.items():
-                if a in ('wenn', 'fertig', 'ende') and isinstance(b, list) and all(isinstance(x, str) for x in b):
-                    for w in b:
-                        yield from (t.lstrip('!') for t in w.split('|'))
-                elif a == 'braucht' and isinstance(b, str):
-                    yield b
-                else:
-                    yield from bedingungen(b)
-        elif isinstance(o, list):
-            for x in o:
-                yield from bedingungen(x)
     for t in sorted(set(bedingungen(k))):
         if t not in da and t not in bleibende and not t.startswith('g_'):
             f.append(f'Bedingung „{t}“ setzt niemand')

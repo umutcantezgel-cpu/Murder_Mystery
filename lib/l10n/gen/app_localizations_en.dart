@@ -6508,6 +6508,90 @@ class LEn extends L {
   String get handgriff_tipp_lies => 'Read this passage again.';
 
   @override
+  String get handgriff_abdruck_hilfe =>
+      'Dust with the brush. Tap a clear print to lift it.';
+
+  @override
+  String get handgriff_abdruck_verwischt =>
+      'Smudged. There is nothing to be done with it.';
+
+  @override
+  String get handgriff_abdruck_vergleichen =>
+      'Whose is it? Both lenses show the same spot.';
+
+  @override
+  String get handgriff_abdruck_falsch =>
+      'The ridges run differently. That is another finger.';
+
+  @override
+  String get handgriff_abdruck_doch => 'Look closer. One card does match.';
+
+  @override
+  String get handgriff_abdruck_passt => 'It matches';
+
+  @override
+  String get handgriff_abdruck_keiner => 'None matches';
+
+  @override
+  String get handgriff_abdruck_fremd => 'Not on file';
+
+  @override
+  String get handgriff_abdruck_tatort => 'From the scene';
+
+  @override
+  String get handgriff_vorige => 'Previous';
+
+  @override
+  String get handgriff_naechste => 'Next';
+
+  @override
+  String get handgriff_tipp_staub => 'Dust here.';
+
+  @override
+  String get handgriff_tipp_abziehen => 'This one is clear enough. Tap it.';
+
+  @override
+  String get handgriff_tipp_karte => 'This card is ruled out.';
+
+  @override
+  String get handgriff_tat_hilfe =>
+      'Drag each figure to its place, one time after another.';
+
+  @override
+  String get handgriff_tat_aussagen => 'Statements';
+
+  @override
+  String get handgriff_tat_los => 'Play it';
+
+  @override
+  String handgriff_tat_woanders(String zeit, String name) {
+    return '$zeit: $name was somewhere else.';
+  }
+
+  @override
+  String handgriff_tat_fehlt(String zeit, String name) {
+    return '$zeit: $name is still missing.';
+  }
+
+  @override
+  String handgriff_tat_nichthier(String zeit, String name) {
+    return '$zeit: $name was not here at all.';
+  }
+
+  @override
+  String get handgriff_tat_stimmt => 'That is how it was';
+
+  @override
+  String handgriff_tipp_figur(String name) {
+    return '$name belongs here at this time.';
+  }
+
+  @override
+  String handgriff_tipp_weg(String name) {
+    return '$name was not here at this time.';
+  }
+
+  @override
   String handgriff_stand(int n, int m) {
     return '$n of $m';
   }
