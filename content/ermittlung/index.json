@@ -43,6 +43,7 @@
   "geschichte_05",
   "nachtexpress_01",
   "nachtexpress_02",
+  "nachtexpress_03",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -526,6 +527,17 @@
     "en": "Half past six, six minutes, one spoon. The guest who is always punctual does not come."
    },
    "minuten": 55
+  },
+  "nachtexpress_03": {
+   "titel": {
+    "de": "Dessert",
+    "en": "Dessert"
+   },
+   "untertitel": {
+    "de": "Die Heizung bellt. Bett vier ist bezahlt, und keiner hat es bestellt. Zwei Leute verstecken etwas, und beide sind sehr schlecht darin.",
+    "en": "The heating is barking. Berth four has been paid for, and nobody ordered it. Two people are hiding something, and both are very bad at it."
+   },
+   "minuten": 65
   },
   "abendfrieden_01": {
    "titel": {
@@ -1173,6 +1185,15 @@
   "ne_versprechen": "nachtexpress_02",
   "ne_nacht": "nachtexpress_02",
   "ne_seite": "nachtexpress_02",
+  "ne_tee": "nachtexpress_03",
+  "ne_halsband": "nachtexpress_03",
+  "ne_ofen": "nachtexpress_03",
+  "ne_zuschlag": "nachtexpress_03",
+  "ne_adler": "nachtexpress_03",
+  "ne_mozart": "nachtexpress_03",
+  "ne_fraese": "nachtexpress_03",
+  "ne_leerer_tisch": "nachtexpress_03",
+  "ne_nase": "nachtexpress_03",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
