@@ -6823,6 +6823,10 @@
   "ermittlung_du": "Du",
   "ermittlung_bericht_schreiben": "Bericht schreiben",
   "ermittlung_luecke": "Lücke",
+  "geschichte_eingang": "Die lange Geschichte",
+  "@geschichte_eingang": {
+    "description": "Startseite am PC: Knopf zu den langen Kapiteln"
+  },
   "geschichte_beginnen": "Geschichte beginnen",
   "@geschichte_beginnen": {
     "description": "Große Geschichte: Knopf vor dem ersten Kapitel"

@@ -7332,6 +7332,9 @@ class LDe extends L {
   String get ermittlung_luecke => 'Lücke';
 
   @override
+  String get geschichte_eingang => 'Die lange Geschichte';
+
+  @override
   String get geschichte_beginnen => 'Geschichte beginnen';
 
   @override

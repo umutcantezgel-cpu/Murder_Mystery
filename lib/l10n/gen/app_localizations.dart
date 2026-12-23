@@ -12379,6 +12379,12 @@ abstract class L {
   /// **'Lücke'**
   String get ermittlung_luecke;
 
+  /// Startseite am PC: Knopf zu den langen Kapiteln
+  ///
+  /// In de, this message translates to:
+  /// **'Die lange Geschichte'**
+  String get geschichte_eingang;
+
   /// Große Geschichte: Knopf vor dem ersten Kapitel
   ///
   /// In de, this message translates to:

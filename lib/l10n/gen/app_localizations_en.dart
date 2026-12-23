@@ -7301,6 +7301,9 @@ class LEn extends L {
   String get ermittlung_luecke => 'Gap';
 
   @override
+  String get geschichte_eingang => 'The long story';
+
+  @override
   String get geschichte_beginnen => 'Begin the story';
 
   @override
