@@ -7934,6 +7934,9 @@ class LEn extends L {
       'Put all five faces together correctly in one round.';
 
   @override
+  String get bewertung_weg => 'Rate Mordakte in the Play Store';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

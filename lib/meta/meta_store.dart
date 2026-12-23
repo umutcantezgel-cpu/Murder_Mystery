@@ -457,6 +457,12 @@ class MetaStore extends ChangeNotifier {
     return n;
   }
 
+  int get kapitelGeloest => _ermittlungen.length;
+
+  /// Wann das Fenster für eine Bewertung im Store zuletzt an der Reihe war (`lib/geraet/bewertung.dart`).
+  DateTime? get bewertungGefragt => switch (int.tryParse(_get('bewertung') ?? '')) { null => null, final z => DateTime.fromMillisecondsSinceEpoch(z) };
+  void merkeBewertung(DateTime wann) => _put('bewertung', '${wann.millisecondsSinceEpoch}');
+
   /// Wann zuletzt ein Kapitel zu Ende ging.
   DateTime? get ermittlungZuletzt => _ermittlungZuletzt;
 

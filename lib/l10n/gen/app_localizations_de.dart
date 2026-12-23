@@ -7967,6 +7967,9 @@ class LDe extends L {
       'Setze in einer Runde alle fünf Gesichter richtig zusammen.';
 
   @override
+  String get bewertung_weg => 'Mordakte im Play Store bewerten';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }

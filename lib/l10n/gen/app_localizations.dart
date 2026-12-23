@@ -13423,6 +13423,12 @@ abstract class L {
   /// **'Setze in einer Runde alle fünf Gesichter richtig zusammen.'**
   String get abzeichen_phantom_text;
 
+  /// Zeile im Profil, nur auf Android
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte im Play Store bewerten'**
+  String get bewertung_weg;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

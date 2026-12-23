@@ -7412,6 +7412,10 @@
   },
   "abzeichen_phantom": "Gutes Auge",
   "abzeichen_phantom_text": "Setze in einer Runde alle fünf Gesichter richtig zusammen.",
+  "bewertung_weg": "Mordakte im Play Store bewerten",
+  "@bewertung_weg": {
+    "description": "Zeile im Profil, nur auf Android"
+  },
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

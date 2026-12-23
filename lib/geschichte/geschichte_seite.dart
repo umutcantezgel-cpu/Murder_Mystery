@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../detektei/filmplakat.dart' show MAktentitel;
 import '../ermittlung/bausteine.dart' show WahlZeile;
+import '../geraet/bewertung.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -40,6 +41,12 @@ class GeschichteSeite extends StatefulWidget {
 class _GeschichteSeiteState extends State<GeschichteSeite> {
   late final Future<_Alles> _alles = _laden();
   late String? _teil = widget.teil;
+
+  @override
+  void initState() {
+    super.initState();
+    Bewertung.vielleicht(context.read<MetaStore>());
+  }
 
   @override
   Widget build(BuildContext context) {
