@@ -540,7 +540,7 @@
     "de": "Die Heizung bellt. Bett vier ist bezahlt, und keiner hat es bestellt. Zwei Leute verstecken etwas, und beide sind sehr schlecht darin.",
     "en": "The heating is barking. Berth four has been paid for, and nobody ordered it. Two people are hiding something, and both are very bad at it."
    },
-   "minuten": 65
+   "minuten": 55
   },
   "nachtexpress_04": {
    "titel": {
@@ -551,7 +551,7 @@
     "de": "Ein Uhrmacher war nicht an seinem Platz. Ein Schaffner hat nichts gehört. Beides stimmt, und beides ist nicht alles.",
     "en": "A watchmaker wasn't in his seat. An attendant heard nothing. Both are true, and neither is everything."
    },
-   "minuten": 65
+   "minuten": 50
   },
   "nachtexpress_05": {
    "titel": {
@@ -562,7 +562,7 @@
     "de": "Das Wachs riecht nach Abteil acht. Die Gräfin hat Briefe geschrieben, ohne Tinte. Und jemand kommt auf Skiern zurück.",
     "en": "The wax smells of Compartment Eight. The Countess wrote letters without ink. And somebody comes back on skis."
    },
-   "minuten": 65
+   "minuten": 45
   },
   "nachtexpress_06": {
    "titel": {
@@ -573,7 +573,7 @@
     "de": "Alle setzen sich dorthin, wo sie gestern waren. Diesmal wirklich. Und Brandt muss einen Zeugen verhören, der sehr schlecht geschlafen hat: Brandt.",
     "en": "Everyone sits where they were yesterday. Really, this time. And Brandt has to question a witness who slept very badly: Brandt."
    },
-   "minuten": 65
+   "minuten": 40
   },
   "abendfrieden_01": {
    "titel": {
