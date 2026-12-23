@@ -2,6 +2,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../ui/pfade.dart';
+
 /// Das Bild der Nachteinsätze: Mitten in der Nacht steht eine Tür offen, darin jemand mit Hut und
 /// langem Mantel. Das Licht fällt heraus und mit ihm ein sehr langer Schatten. Füllt den Platz,
 /// unten bündig.
@@ -67,7 +69,7 @@ class NachtMaler extends CustomPainter {
         ..cubicTo(s * 8.6, -1.6, s * 9.6, -0.4, s * 9.2, 0.6)
         ..lineTo(s * 1.7, 0.6)
         ..close(),
-  ].reduce((a, b) => Path.combine(PathOperation.union, a, b));
+  ].reduce((a, b) => verschneide(PathOperation.union, a, b));
 
   /// Die Katze, die auch hinein will. Sitzt, die Ohren gespitzt.
   static final Path _katze = [
@@ -79,7 +81,7 @@ class NachtMaler extends CustomPainter {
       ..close(),
     Path()..addOval(const Rect.fromLTWH(-3.5, -15.6, 7.4, 6.4)),
     for (final s in const [-1.0, 1.0]) Path()..addPolygon([Offset(0.2 + s * 3.5, -12.4), Offset(0.2 + s * 3.3, -17.8), Offset(0.2 + s * 0.6, -15)], true),
-  ].reduce((a, b) => Path.combine(PathOperation.union, a, b));
+  ].reduce((a, b) => verschneide(PathOperation.union, a, b));
 
   @override
   void paint(Canvas canvas, Size size) {

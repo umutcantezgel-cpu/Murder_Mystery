@@ -99,7 +99,7 @@ void main() {
       expect(offen, isEmpty);
       expect(leben.stand.tag, lessThan(28), reason: '${b.fertigAm}');
       expect(leben.stand.tasche.where((x) => !stadt.fundsachen.containsKey(x)), ['traurigerstein'], reason: 'Alles andere ist abgeliefert');
-      expect(leben.stand.kleider, stadt.kleider.keys.toSet());
+      expect(leben.stand.kleider, stadt.kleider.keys.toSet().difference(stadt.falltexte.kleider));
       expect(leben.stand.merker, contains('lichterfest'));
     });
   }

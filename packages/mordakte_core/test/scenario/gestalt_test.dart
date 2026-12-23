@@ -81,4 +81,17 @@ void main() {
     expect(g('bed', 'Bett der Frau Holle'), 'hollebett');
     expect(g('desk', 'Lesepult'), 'lesepult');
   });
+
+  test('Schränke zeigen, was sie hüten', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    for (final n in ['Schlüsselschrank', 'Schlüsselbrett', 'Schrank mit Schlüsseln', 'Pinnwand mit den Schlüsseln']) {
+      expect(g('cabinet', n), 'schluesselbrett', reason: n);
+    }
+    expect(g('cabinet', 'Aktenschrank mit den Schlüsseln'), 'aktenschrank');
+    expect(g('cabinet', 'Schrank mit Werkzeug'), 'werkzeugschrank');
+    expect(g('cabinet', 'Notenschrank'), 'notenschrank');
+    expect(g('cabinet', 'Schließfächer'), 'schliessfaecher');
+    expect(g('tree', 'Kahler Birnbaum'), 'kahler_baum');
+    expect(g('tree', 'Birnbaum'), isNull);
+  });
 }

@@ -142,10 +142,10 @@ extension _PortraetKopf on PortraitPainter {
       final fern = s == m.dreh;
       final q = (fern ? 0.92 : 1.0) * m.auge;
       final x = m.mitte + s * m.abstand - m.dreh * 0.2;
-      final b = 3.35 * q, h = (w ? 1.9 : 1.6) * q;
+      final b = 3.35 * q, h = (a.kind ? 2.15 : w ? 1.9 : 1.6) * q;
       // Augenhöhle: weich dunkler, innen am tiefsten.
-      _fleck(c, Offset(x - s * 1.2, ay - 1.7), 5.0, 3.5, warm, s > 0 ? 0.46 : 0.36);
-      _fleck(c, Offset(x, ay + 2.6), 4.2, 1.9, warm, 0.2);
+      _fleck(c, Offset(x - s * 1.2, ay - 1.7), 5.0, 3.5, warm, (s > 0 ? 0.46 : 0.36) * (a.kind ? 0.55 : 1));
+      _fleck(c, Offset(x, ay + 2.6), 4.2, 1.9, warm, a.kind ? 0.08 : 0.2);
       Offset p(double dx, double dy) => Offset(x + s * dx, ay + dy);
       // Das Oberlid senkt sich bis auf das Unterlid.
       final u = 1 - _m.unterlid * 0.75, schmaler = _m.schief > 0 && !fern ? _m.weite + 0.3 * _m.schief : _m.weite;
@@ -160,7 +160,7 @@ extension _PortraetKopf on PortraitPainter {
       c.save();
       c.clipPath(auge);
       final iris = Offset(x + m.dreh * (0.45 + _m.blick.dx), ay - 0.15 + _m.blick.dy);
-      final r = 1.72 * q;
+      final r = (a.kind ? 1.95 : 1.72) * q;
       final f = shade(a.augen, 0.12);
       c.drawCircle(iris, r, Paint()..shader = ui.Gradient.radial(iris.translate(0.4, 0.7), r * 1.25, [shade(f, 0.38), f, shade(f, -0.5)], const [0, 0.5, 1]));
       c.drawCircle(iris, r, _stift(shade(a.augen, -0.65), 0.32));
@@ -215,7 +215,7 @@ extension _PortraetKopf on PortraitPainter {
   void _braue(Canvas c, FigurAussehen a, _Masse m, double s, double x, double q) {
     final w = a.weiblich && !a.kind;
     final farbe = a.grau ? shade(a.haar, -0.35) : mix(shade(a.haar, -0.3), PortraitPainter._tinte, 0.22);
-    final y = m.augenY - (w ? 4.9 : 4.5);
+    final y = m.augenY - (a.kind ? 6.0 : w ? 4.9 : 4.5);
     final neig = m.braue * 0.35;
     // Bei Zweifel geht nur eine Braue hoch, die andere drückt aufs Auge.
     final hoch = _m.hoch + _m.schief * (s == m.dreh ? -0.7 : 1.5);
@@ -223,7 +223,7 @@ extension _PortraetKopf on PortraitPainter {
     final i = Offset(x - s * (3.4 + math.max(0, innen) * 0.45) * q, y + 0.65 + neig + innen - hoch),
         h = Offset(x + s * 1.4 * q, y - (w ? 1.35 : 1.0) + (innen + _m.aussen) * 0.25 - hoch),
         e = Offset(x + s * 4.6 * q, y + 0.85 - neig + _m.aussen - hoch * 0.8);
-    final d = w ? 0.75 : 1.2;
+    final d = a.kind ? 0.7 : w ? 0.75 : 1.2;
     final form = Path()
       ..moveTo(i.dx, i.dy - d * 0.6)
       ..quadraticBezierTo(h.dx, h.dy - d * 0.9, e.dx, e.dy)
@@ -241,7 +241,8 @@ extension _PortraetKopf on PortraitPainter {
   }
 
   void _nase(Canvas c, FigurAussehen a, _Masse m, Color warm) {
-    final n = m.nase, x = m.mitte + m.dreh * 0.5, y = m.nasenY, ay = m.augenY;
+    // Die Nase eines Kindes ist eine Stupsnase, fast ohne Rücken.
+    final n = m.nase, x = m.mitte + m.dreh * 0.5, y = m.nasenY, ay = m.augenY, tief = a.kind ? 0.4 : 1.0;
     // Rücken: Schatten rechts neben dem Licht.
     c.drawPath(
       Path()
@@ -250,10 +251,10 @@ extension _PortraetKopf on PortraitPainter {
         ..quadraticBezierTo(x + 2.0 * n, y + 0.4, x + 0.9, y - 0.8)
         ..quadraticBezierTo(x + 0.6, ay + 3, x + 1.5, ay - 1.5)
         ..close(),
-      Paint()..shader = ui.Gradient.linear(Offset(x, ay - 2), Offset(x, y), [warm.withValues(alpha: 0.08), warm.withValues(alpha: 0.42)]),
+      Paint()..shader = ui.Gradient.linear(Offset(x, ay - 2), Offset(x, y), [warm.withValues(alpha: 0.08 * tief), warm.withValues(alpha: 0.42 * tief)]),
     );
-    _fleck(c, Offset(x + 0.2, y + 2.3), 4.4 * n, 1.9, warm, 0.36);
-    _fleck(c, Offset(x + 2.6 * n, y - 0.7), 2.0, 1.9, warm, 0.3);
+    _fleck(c, Offset(x + 0.2, y + 2.3), 4.4 * n, 1.9, warm, 0.36 * tief);
+    _fleck(c, Offset(x + 2.6 * n, y - 0.7), 2.0, 1.9, warm, 0.3 * tief);
     // Licht auf Rücken und Spitze.
     c.drawLine(Offset(x - 0.1, ay + 0.5), Offset(x - 0.1, y - 3.4), _stift(PortraitPainter._weiss.withValues(alpha: 0.13), 1.4));
     _fleck(c, Offset(x - 0.5, y - 1.5), 1.9 * n, 1.5, PortraitPainter._weiss, 0.34);

@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 
+import '../ui/pfade.dart';
 import 'bild/stift.dart' show MaterialZufall;
 import 'handgriff.dart';
 import 'schnitt.dart';
@@ -146,7 +147,7 @@ class BriefSpiel extends ChangeNotifier {
     final k = Zerlegung(Path()..addRect(blatt), 1, samen: samen + 9, gerissen: false).kante(a, e);
     final weg = (hochkant ? const Offset(-1, 0) : const Offset(0, -1)) * 200;
     final erste = Path()..addPolygon([...k, k.last + weg, k.first + weg], true);
-    return Path.combine(seite == 'links' || seite == 'oben' ? PathOperation.intersect : PathOperation.difference, ganzesBlatt, erste);
+    return verschneide(seite == 'links' || seite == 'oben' ? PathOperation.intersect : PathOperation.difference, ganzesBlatt, erste);
   }
 
   /// Plätze in Anteilen der freien Fläche, bis sie ausgemessen ist.

@@ -17,6 +17,7 @@ import '../l10n/sprache.dart';
 import '../party/karten_aktion.dart';
 import '../session/game_session.dart';
 import '../stil/schonung.dart';
+import '../ui/pfade.dart';
 import 'iso_math.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
@@ -2457,7 +2458,7 @@ class MordakteGame extends Game with KeyboardEvents {
         (x, y) => m.charAt(x, y) != TileChar.void_ && (turm || !(m.roomAt(x, y)?.outdoor ?? false)),
         flach: flach,
       );
-      _freiluft = Path.combine(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
+      _freiluft = verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
       _freiluftFuer = id;
     }
     return _freiluft!;

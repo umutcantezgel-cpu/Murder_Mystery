@@ -43,7 +43,22 @@ def sammle():
         return {k: v for t in teile for k, v in getattr(t, name, {}).items()}
     return dict(
         format='altstadt/1', gegenden=GEGENDEN, kalender=alle('KALENDER'), leute=alle('LEUTE'), passanten=alle('PASSANTEN'), dinge=alle('DINGE'), tiere=alle('TIERE'), motive=alle('MOTIVE'),
-        gruppen=zusammen('GRUPPEN'), fundsachen=alle('FUNDSACHEN'), sachen=zusammen('SACHEN'), kleider=alle('KLEIDER'), gefallen=alle('GEFALLEN'))
+        gruppen=zusammen('GRUPPEN'), fundsachen=alle('FUNDSACHEN'), sachen=zusammen('SACHEN'), kleider=alle('KLEIDER'), gefallen=alle('GEFALLEN'),
+        steckbriefe=zusammen('STECKBRIEFE'), vorfaelle=alle('VORFAELLE'), falltexte=zusammen('FALLTEXTE'))
+
+
+def gegenden_eintragen(d):
+    """Wo jemand seinen Weg beginnt; danach fragt man in den kleinen Fällen."""
+    r = json.loads((WURZEL / 'content/beschattung/altstadt/raeume.json').read_text())
+    orte = {o['id']: o for o in r['orte']}
+    for m in d['leute']:
+        for p in m['plaene']:
+            o = orte.get(p['start']) if isinstance(p['start'], str) else None
+            if o:
+                p['gegend'] = o['raum']
+                continue
+            x, y = p['start']
+            p['gegend'] = next(z['id'] for z in r['rooms'] for q in [z['rechteck']] if q['x'] <= x < q['x'] + q['b'] and q['y'] <= y < q['y'] + q['l'])
 
 
 def pruefe(d):
@@ -205,6 +220,36 @@ def pruefe(d):
         for o in f['orte']:
             ort(o, f['id'])
 
+    # Kleine Fälle
+    if fehlt := leute - set(d['steckbriefe']) - {'marlies'}:
+        fehler.append(f'ohne Steckbrief: {sorted(fehlt)}')
+    for w, b in d['steckbriefe'].items():
+        if w not in leute or not (b['zeuge'] and b['nein'] and b['ja']):
+            fehler.append(f'Steckbrief {w}: unbekannt oder unvollständig')
+    notiz, spur, zug, kein = (d['falltexte'][x] for x in ('notiz', 'spur', 'zug', 'kein'))
+    for z in {z for b in d['steckbriefe'].values() for z in b['zuege']}:
+        if z not in notiz:
+            fehler.append(f'Zug {z}: keine Notiz')
+        if z not in spur and z not in zug and z != 'haar:rot':
+            fehler.append(f'Zug {z}: davon erzählt nichts')
+    fehler += [f'kein {z}: keine Notiz' for z in kein if f'kein:{z}' not in notiz]
+    if set(d['falltexte']['wo']) != set(d['gegenden']):
+        fehler.append('wo: passt nicht zu den Gegenden')
+    for x in spur.values():
+        if x['was'] not in zeichenbar:
+            fehler.append(f"Spur {x['was']} lässt sich nicht zeichnen")
+    if len({v['id'] for v in d['vorfaelle']}) != len(d['vorfaelle']):
+        fehler.append('Vorfälle: Kennung doppelt')
+    for v in d['vorfaelle']:
+        ort(v['ort'], v['id'])
+        fehler += [f"{v['id']}: {w} kennt niemand" for w in v['klient'] + v['nicht'] if w not in leute]
+        if v['was'] not in zeichenbar:
+            fehler.append(f"{v['id']}: {v['was']} lässt sich nicht zeichnen")
+        for z in [v['anfang'], *v['gruende'], *(w['folge'] for w in v['wahl'])]:
+            reden(z, v['id'], ('klient', 'taeter'))
+        if len(v['wahl']) != 2 or not v['gruende']:
+            fehler.append(f"{v['id']}: zwei Ausgänge und ein Grund")
+
     def texte(o, wo):
         if isinstance(o, str):
             if ' // ' in o:
@@ -232,6 +277,7 @@ def pruefe(d):
 
 def main():
     d = json.loads(json.dumps(sammle()))
+    gegenden_eintragen(d)
     fehler = pruefe(d)
     for f in fehler:
         print(f)
@@ -245,7 +291,7 @@ def main():
         return len(o.split()) if isinstance(o, str) else sum(worte(v) for k, v in o.items() if k != 'look') if isinstance(o, dict) else sum(map(worte, o)) if isinstance(o, list) else 0
     de = sprache(d, 0)
     print(f"{len(d['leute'])} Leute, {sum(len(m['plausch']) for m in d['leute'])} Plaudereien, {len(d['gefallen'])} Gefallen mit {sum(len(g['schritte']) for g in d['gefallen'])} Schritten, "
-          f"{len(d['motive'])} Motive, {len(d['fundsachen'])} Fundsachen, {len(d['dinge'])} Dinge, {sum(bool(t['texte']) for t in d['tiere'])} Tiere, rund {worte(de)} Wörter Deutsch")
+          f"{len(d['motive'])} Motive, {len(d['fundsachen'])} Fundsachen, {len(d['dinge'])} Dinge, {len(d['vorfaelle'])} Vorfälle, {sum(bool(t['texte']) for t in d['tiere'])} Tiere, rund {worte(de)} Wörter Deutsch")
 
 
 if __name__ == '__main__':

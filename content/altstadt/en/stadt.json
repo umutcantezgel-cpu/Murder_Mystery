@@ -199,7 +199,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -248,7 +249,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -502,7 +504,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -532,7 +535,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -739,7 +743,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -787,7 +792,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -822,7 +828,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -1063,7 +1070,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "aktentasche"
+     "traegt": "aktentasche",
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -1096,7 +1104,8 @@
        "blick": "west"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -1339,7 +1348,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 2.1
+     "tempo": 2.1,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -1383,7 +1393,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 2.1
+     "tempo": 2.1,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -1606,7 +1617,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.7
+     "tempo": 1.7,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -1645,7 +1657,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.7
+     "tempo": 1.7,
+     "gegend": "park"
     }
    ],
    "plausch": [
@@ -1864,7 +1877,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.95
+     "tempo": 0.95,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -1895,7 +1909,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -2150,7 +2165,8 @@
      ],
      "kreis": true,
      "tempo": 1.5,
-     "traegt": "aktentasche"
+     "traegt": "aktentasche",
+     "gegend": "katzengasse"
     },
     {
      "wenn": [
@@ -2184,7 +2200,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.2
+     "tempo": 1.2,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -2215,7 +2232,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "aktentasche"
+     "traegt": "aktentasche",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -2421,7 +2439,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "arzttasche"
+     "traegt": "arzttasche",
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -2461,7 +2480,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "arzttasche"
+     "traegt": "arzttasche",
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -2492,7 +2512,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "arzttasche"
+     "traegt": "arzttasche",
+     "gegend": "faerbergasse"
     }
    ],
    "plausch": [
@@ -2704,7 +2725,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.9
+     "tempo": 0.9,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -2732,7 +2754,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.9
+     "tempo": 0.9,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -2949,7 +2972,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -2982,7 +3006,8 @@
        "moment": "bank"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -3029,7 +3054,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -3251,7 +3277,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -3291,7 +3318,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -3323,7 +3351,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "tuete"
+     "traegt": "tuete",
+     "gegend": "faerbergasse"
     }
    ],
    "plausch": [
@@ -3752,7 +3781,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -3796,7 +3826,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -3828,7 +3859,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -4259,7 +4291,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.0
+     "tempo": 1.0,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -4300,7 +4333,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.6
+     "tempo": 1.6,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -4338,7 +4372,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 1.4
+     "tempo": 1.4,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -4539,7 +4574,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -4585,7 +4621,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "schirmzu"
+     "traegt": "schirmzu",
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -4624,7 +4661,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -4885,7 +4923,8 @@
      ],
      "kreis": true,
      "traegt": "schirm",
-     "tempo": 1.6
+     "tempo": 1.6,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -4925,7 +4964,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -5154,7 +5194,8 @@
       }
      ],
      "kreis": false,
-     "traegt": "umschlag"
+     "traegt": "umschlag",
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -5188,7 +5229,8 @@
        "moment": "schach"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "cafe"
     },
     {
      "wenn": [
@@ -5218,7 +5260,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     }
    ],
    "plausch": [
@@ -5416,7 +5459,8 @@
        "moment": "schach"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "cafe"
     },
     {
      "wenn": [
@@ -5450,7 +5494,8 @@
        "moment": "kaffeetafel"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -5495,7 +5540,8 @@
        "pause": 4
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -5530,7 +5576,8 @@
        "tut": "verschraenkt"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     }
    ],
    "plausch": [
@@ -5713,7 +5760,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -5753,7 +5801,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "buecher"
+     "traegt": "buecher",
+     "gegend": "buchgasse"
     }
    ],
    "plausch": [
@@ -5977,7 +6026,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "buecher"
+     "traegt": "buecher",
+     "gegend": "buchgasse"
     },
     {
      "wenn": [
@@ -6020,7 +6070,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "paket"
+     "traegt": "paket",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -6212,7 +6263,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -6252,7 +6304,8 @@
        "tut": "verschraenkt"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "katzengasse"
     }
    ],
    "plausch": [
@@ -6456,7 +6509,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -6486,7 +6540,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -6540,7 +6595,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -6758,7 +6814,8 @@
       }
      ],
      "kreis": true,
-     "tempo": 0.85
+     "tempo": 0.85,
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -6796,7 +6853,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -6941,7 +6999,8 @@
        "moment": "kaffeetafel"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -6977,7 +7036,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "korb"
+     "traegt": "korb",
+     "gegend": "domgasse"
     },
     {
      "wenn": [
@@ -7009,7 +7069,8 @@
        "tut": "uhr"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "domgasse"
     }
    ],
    "plausch": [
@@ -7182,7 +7243,8 @@
      ],
      "kreis": true,
      "traegt": "blumen",
-     "tempo": 1.5
+     "tempo": 1.5,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -7228,7 +7290,8 @@
      ],
      "kreis": true,
      "traegt": "blumen",
-     "tempo": 1.5
+     "tempo": 1.5,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -7398,7 +7461,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -7438,7 +7502,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "geigenkasten"
+     "traegt": "geigenkasten",
+     "gegend": "lindenallee"
     },
     {
      "wenn": [
@@ -7469,7 +7534,8 @@
        "tut": "umsehen"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "park"
     }
    ],
    "plausch": [
@@ -7642,7 +7708,8 @@
        "blick": "ost"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "park"
     },
     {
      "wenn": [
@@ -7678,7 +7745,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "koffer"
+     "traegt": "koffer",
+     "gegend": "markt"
     },
     {
      "wenn": [
@@ -7709,7 +7777,8 @@
       }
      ],
      "kreis": true,
-     "traegt": "koffer"
+     "traegt": "koffer",
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -7888,7 +7957,8 @@
        "blick": "west"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "faerbergasse"
     },
     {
      "wenn": [
@@ -7921,7 +7991,8 @@
        "moment": "bank"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "kai"
     },
     {
      "wenn": [
@@ -7961,7 +8032,8 @@
        "blick": "nord"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "markt"
     }
    ],
    "plausch": [
@@ -8156,7 +8228,8 @@
        "blick": "sued"
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "cafe"
     },
     {
      "wenn": [
@@ -8191,7 +8264,8 @@
        "pause": 6
       }
      ],
-     "kreis": true
+     "kreis": true,
+     "gegend": "lindenallee"
     }
    ],
    "plausch": [
@@ -11963,6 +12037,71 @@
   }
  },
  "kleider": [
+  {
+   "id": "taschen",
+   "name": "A coat with twelve pockets",
+   "text": "Eleven are empty. In the twelfth is the pencil you have been looking for all week.",
+   "look": {
+    "coat": "#5b6b78",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "cap",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Graublauer Mantel mit vielen Taschen",
+    "headColor": "#46535e"
+   }
+  },
+  {
+   "id": "melone",
+   "name": "A bowler from lost property",
+   "text": "Nobody asked for it in twenty years. It fits as if it had been waiting.",
+   "look": {
+    "coat": "#3a3f4a",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "bowler",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Dunkler Anzugmantel",
+    "headColor": "#1f2229"
+   }
+  },
+  {
+   "id": "stroh",
+   "name": "A straw hat with a hole",
+   "text": "You can see a surprising amount through the hole.",
+   "look": {
+    "coat": "#a8b08a",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "fedora",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Leichte Leinenjacke",
+    "feature": "Strohhut",
+    "headColor": "#d9c48a"
+   }
+  },
+  {
+   "id": "weiss",
+   "name": "The coat everyone knows",
+   "text": "When you come round the corner in it, people start talking. All by themselves.",
+   "look": {
+    "coat": "#e4dcc8",
+    "skin": "#e8c2a4",
+    "hair": "#4a3524",
+    "hat": "fedora",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "m",
+    "clothing": "Heller Mantel",
+    "headColor": "#4a3b2e"
+   }
+  },
   {
    "id": "seemann",
    "name": "A sailor’s coat",
@@ -23629,5 +23768,3111 @@
     ]
    ]
   }
- ]
+ ],
+ "steckbriefe": {
+  "berta": {
+   "zuege": [
+    "tuch",
+    "farbe:rot",
+    "haar:rot"
+   ],
+   "unklar": [
+    "umgang:papier",
+    "umgang:gebaeck"
+   ],
+   "zeuge": [
+    "From behind a kiosk window you see everything. It is just that nobody ever asks.",
+    "Sit down, this will take a while. No, actually it will not."
+   ],
+   "nein": [
+    "Me? Sweetheart, I have not got out of this kiosk for thirty years.",
+    "I would have to close for that. Have you ever seen me close?"
+   ],
+   "ja": [
+    "Oh dear. And I had thought up such a nice excuse.",
+    "Well, finally somebody asks."
+   ]
+  },
+  "elli": {
+   "zuege": [
+    "tuch",
+    "farbe:orange",
+    "umgang:blumen"
+   ],
+   "unklar": [
+    "haar:dunkel",
+    "haar:rot"
+   ],
+   "zeuge": [
+    "You see quite a lot between two bouquets.",
+    "Yes, there was someone. I remember thinking: do buy something."
+   ],
+   "nein": [
+    "With these hands? There would be soil everywhere.",
+    "No. But since you are here, the asters are lovely today."
+   ],
+   "ja": [
+    "All right. But I will only say it once, and I shall go on tying.",
+    "Now I am turning as red as my tulips."
+   ]
+  },
+  "tilo": {
+   "zuege": [
+    "muetze",
+    "farbe:orange",
+    "haar:dunkel",
+    "umgang:gebaeck"
+   ],
+   "unklar": [
+    "farbe:orange",
+    "farbe:rot"
+   ],
+   "zeuge": [
+    "A waiter never looks. That is why he sees everything.",
+    "I was carrying a tray, but I did see this."
+   ],
+   "nein": [
+    "Ask my brother. No, do not ask him, he will say it was me.",
+    "I had four plates on my arm the whole time."
+   ],
+   "ja": [
+    "The bill, please. I admit it.",
+    "You have got me. May I still froth the milk?"
+   ]
+  },
+  "emil": {
+   "zuege": [
+    "muetze",
+    "bart",
+    "farbe:blau",
+    "haar:dunkel",
+    "umgang:papier"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "I know every footstep here. I did not recognise this one at once.",
+    "Between number seven and number nine I turned round."
+   ],
+   "nein": [
+    "I bring things. I never take any. That would be the wrong way round.",
+    "With this bag? I can hardly get through a door."
+   ],
+   "ja": [
+    "Delivered. You have the right letterbox.",
+    "I slept badly because of it. And I usually sleep very well."
+   ]
+  },
+  "timo": {
+   "zuege": [
+    "kind",
+    "barhaupt",
+    "farbe:blau",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "farbe:blau",
+    "farbe:gruen",
+    "umgang:tiere",
+    "umgang:musik"
+   ],
+   "zeuge": [
+    "I was in the bushes. On duty.",
+    "I saw something! I always see something!"
+   ],
+   "nein": [
+    "Not this time! Honest! Otherwise I would be running.",
+    "Nope. But it is a good idea."
+   ],
+   "ja": [
+    "Bother. How did you do that?",
+    "All right. But you will not tell Berta."
+   ]
+  },
+  "mila": {
+   "zuege": [
+    "kind",
+    "barhaupt",
+    "farbe:rot",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "schal",
+    "umgang:tiere"
+   ],
+   "zeuge": [
+    "I was counting windows. At forty-two somebody came.",
+    "The stone saw it too. But he does not talk to grown-ups."
+   ],
+   "nein": [
+    "No. And my stone says no too.",
+    "I am not even allowed to cross the avenue on my own."
+   ],
+   "ja": [
+    "Yes. Was it bad?",
+    "I told the stone. Did he tell on me?"
+   ]
+  },
+  "gustl": {
+   "zuege": [
+    "muetze",
+    "bart",
+    "farbe:orange",
+    "haar:hell"
+   ],
+   "unklar": [
+    "umgang:musik"
+   ],
+   "zeuge": [
+    "I look down all day long. But that time I looked up.",
+    "I sweep and think my own thoughts. You can have some of them."
+   ],
+   "nein": [
+    "I clear away what others leave behind. I do not take what is theirs.",
+    "If it had been me, it would be tidier."
+   ],
+   "ja": [
+    "I cannot sweep it under the carpet. Professional pride.",
+    "Yes. The broom and I admit it."
+   ]
+  },
+  "wanda": {
+   "zuege": [
+    "muetze",
+    "gross",
+    "farbe:blau",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "umgang:holz",
+    "farbe:grau"
+   ],
+   "zeuge": [
+    "From the ladder this town is a doll’s house.",
+    "Under my third lamp, I saw it clearly. Good light there."
+   ],
+   "nein": [
+    "When I get up to something there is more light afterwards, not less.",
+    "I was up there. Ask the moths."
+   ],
+   "ja": [
+    "Caught. And in this lighting.",
+    "Well, that is a light coming on. For you first, it seems."
+   ]
+  },
+  "aylin": {
+   "zuege": [
+    "barhaupt",
+    "schal",
+    "farbe:gruen",
+    "haar:dunkel",
+    "umgang:tiere"
+   ],
+   "unklar": [
+    "farbe:blau"
+   ],
+   "zeuge": [
+    "With animals I watch the gait. With people too, out of habit.",
+    "I had a rabbit in my arms, but yes, I did look."
+   ],
+   "nein": [
+    "I was seeing patients. Next door’s tomcat bit me, he can confirm it.",
+    "No. And do keep breathing, you have gone quite pale with suspicion."
+   ],
+   "ja": [
+    "The diagnosis is correct.",
+    "It only hurts for a moment when you admit it. I usually say that to dogs."
+   ]
+  },
+  "wieland": {
+   "zuege": [
+    "hut",
+    "bart",
+    "gross",
+    "farbe:braun",
+    "haar:hell",
+    "umgang:tiere"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Baron growled. That is why I looked.",
+    "Even in retirement a teacher sees who is chatting in the back row."
+   ],
+   "nein": [
+    "Sit down, bottom marks. That was wrong.",
+    "At that hour I always walk the same round. Baron keeps records."
+   ],
+   "ja": [
+    "Very good. Full marks. It was me.",
+    "Baron has been looking at me reproachfully the whole time. Then again, he always does."
+   ]
+  },
+  "hedwig": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "schal",
+    "farbe:rot",
+    "haar:hell",
+    "umgang:gebaeck"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "While the dough is rising I stand at the window. You see things.",
+    "Have a piece of cake first. There. And now listen."
+   ],
+   "nein": [
+    "If it had been me, I would have left cake.",
+    "My dear, at my age one has people for that sort of thing."
+   ],
+   "ja": [
+    "I was going to tell you. I only wanted to bake something for it first.",
+    "Albert does not know. Yes he does. He only pretends, bless him."
+   ]
+  },
+  "albert": {
+   "zuege": [
+    "muetze",
+    "brille",
+    "bart",
+    "farbe:braun",
+    "haar:hell",
+    "umgang:holz"
+   ],
+   "unklar": [
+    "umgang:gebaeck",
+    "umgang:musik"
+   ],
+   "zeuge": [
+    "I was practising my steps. One, two, and on three somebody came.",
+    "A joiner has a good eye. I will tell you what I saw."
+   ],
+   "nein": [
+    "Me? I sawed straight boards for fifty years. There is nothing crooked about me.",
+    "I was practising the waltz. Alone. I find that more embarrassing than theft."
+   ],
+   "ja": [
+    "Then I must have miscounted.",
+    "Yes, yes. Do not tell Hedwig before I have told her."
+   ]
+  },
+  "rosa": {
+   "zuege": [
+    "baske",
+    "farbe:rot",
+    "haar:dunkel",
+    "umgang:musik"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "I recognise people by their rhythm. But I looked as well.",
+    "A walk like a slow foxtrot. And now to what matters."
+   ],
+   "nein": [
+    "Darling, I do not sneak. I make an entrance.",
+    "Wrong foot. Once more from the top."
+   ],
+   "ja": [
+    "Touché. You lead.",
+    "One turn too many, and one is caught."
+   ]
+  },
+  "kolb": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "farbe:grau",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "farbe:blau",
+    "haar:dunkel"
+   ],
+   "zeuge": [
+    "I made a note of it. With the time. I note everything with the time.",
+    "For the record: I saw it only once, but thoroughly."
+   ],
+   "nein": [
+    "There is a form for that. I did not fill it in, so it was not me.",
+    "I keep things safe. I do not take them. That is a different counter."
+   ],
+   "ja": [
+    "I should like to place this on record in the proper way.",
+    "My first irregularity in twenty-two years. It does not feel so bad."
+   ]
+  },
+  "thea": {
+   "zuege": [
+    "barhaupt",
+    "schal",
+    "farbe:gelb",
+    "haar:dunkel"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Under an umbrella you mostly see the lower half. But I had just closed mine.",
+    "I offered someone an umbrella. The person was in a hurry."
+   ],
+   "nein": [
+    "I give things away! I have never once taken one back!",
+    "No, but may I give you an umbrella? You look like rain."
+   ],
+   "ja": [
+    "Oh. I thought nobody would notice. I always think that.",
+    "Caught. Would you like an umbrella anyway?"
+   ]
+  },
+  "oskar": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "schal",
+    "gross",
+    "farbe:blau",
+    "haar:hell"
+   ],
+   "unklar": [
+    "farbe:schwarz"
+   ],
+   "zeuge": [
+    "I was waiting for a move that has not come for eleven years. One sees a lot.",
+    "I always watch three moves ahead. I did not see this one coming."
+   ],
+   "nein": [
+    "A weak move. You have left your queen hanging.",
+    "Touch it, move it. I touched nothing."
+   ],
+   "ja": [
+    "Check. And mate. I resign.",
+    "It took you seven moves. I had reckoned with nine."
+   ]
+  },
+  "martha": {
+   "zuege": [
+    "baske",
+    "schal",
+    "haar:hell",
+    "farbe:lila"
+   ],
+   "unklar": [
+    "farbe:rot"
+   ],
+   "zeuge": [
+    "I usually win because I look while others talk.",
+    "My kitchen window looks straight out there. Pure chance that I was sitting there. Since three."
+   ],
+   "nein": [
+    "Poor pawn, poor move. Try somewhere else.",
+    "When I do such a thing nobody notices. So it was not me."
+   ],
+   "ja": [
+    "Hm. You play better than you look.",
+    "Agreed. This game is yours."
+   ]
+  },
+  "ida": {
+   "zuege": [
+    "barhaupt",
+    "haar:hell",
+    "farbe:rot",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "brille"
+   ],
+   "zeuge": [
+    "I had just finished a chapter and looked up. Just then.",
+    "In a novel I would have turned the page. But I looked."
+   ],
+   "nein": [
+    "In chapter three they always suspect the wrong person. It is quite normal.",
+    "No. But you are close, I can feel it. This is the middle of the book."
+   ],
+   "ja": [
+    "The last page. How nice that you read this far.",
+    "Yes. And I had so hoped there would be a second volume."
+   ]
+  },
+  "jonas": {
+   "zuege": [
+    "muetze",
+    "farbe:orange",
+    "haar:dunkel",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "farbe:orange",
+    "farbe:rot"
+   ],
+   "zeuge": [
+    "I was up the ladder at Q. You can see right out to the street.",
+    "Nobody ever believes me when I have seen something. But this time it is true."
+   ],
+   "nein": [
+    "That was Tilo! No, nonsense. I only mean that we look alike.",
+    "I was sorting books. By colour. That is forbidden, but it is not a crime."
+   ],
+   "ja": [
+    "Oh dear. Does it have to go in the book?",
+    "I wrote it down three times and did not send it three times."
+   ]
+  },
+  "henk": {
+   "zuege": [
+    "barhaupt",
+    "bart",
+    "farbe:hell",
+    "haar:hell",
+    "umgang:papier"
+   ],
+   "unklar": [
+    "umgang:holz"
+   ],
+   "zeuge": [
+    "Glue takes time. So one looks out of the window.",
+    "In short: yes. At slightly greater length:"
+   ],
+   "nein": [
+    "No.",
+    "I bind books. I do not spin yarns."
+   ],
+   "ja": [
+    "Yes.",
+    "It does not hold. I glued it badly."
+   ]
+  },
+  "anton": {
+   "zuege": [
+    "hut",
+    "bart",
+    "schal",
+    "gross",
+    "farbe:braun",
+    "haar:hell"
+   ],
+   "unklar": [
+    "umgang:papier"
+   ],
+   "zeuge": [
+    "Line three was late. Fortunate for the observation.",
+    "As a scientist I say only what I saw."
+   ],
+   "nein": [
+    "A bold thesis. Sadly without evidence.",
+    "With this stick? They would have heard me all the way to the cathedral."
+   ],
+   "ja": [
+    "Quod erat demonstrandum. Which was to be proved.",
+    "I was hoping someone would check the sums."
+   ]
+  },
+  "nora": {
+   "zuege": [
+    "barhaupt",
+    "brille",
+    "farbe:gruen",
+    "haar:dunkel"
+   ],
+   "unklar": [
+    "farbe:blau"
+   ],
+   "zeuge": [
+    "I was really keeping an eye on my uncle. But I did see this.",
+    "I was walking fast, but I turned round."
+   ],
+   "nein": [
+    "I hardly find the time to mislay my own things.",
+    "No. But do ask, I like people who ask."
+   ],
+   "ja": [
+    "Yes, all right, it was me. Phew. That feels good.",
+    "My uncle says I cannot lie. He is right."
+   ]
+  },
+  "lotte": {
+   "zuege": [
+    "hut",
+    "farbe:blau",
+    "haar:hell"
+   ],
+   "unklar": [
+    "umgang:blumen",
+    "umgang:papier",
+    "farbe:grau"
+   ],
+   "zeuge": [
+    "My door is green, and behind it there is a chair. You can see well from there.",
+    "One says good day, and one remembers who does not say it back."
+   ],
+   "nein": [
+    "In these shoes, my dear? I ask you.",
+    "I had company. Myself, with tea."
+   ],
+   "ja": [
+    "A lady confesses only once. So listen closely.",
+    "Well now. One may have one small secret. Two would be too many."
+   ]
+  },
+  "pablo": {
+   "zuege": [
+    "baske",
+    "brille",
+    "bart",
+    "farbe:gruen",
+    "haar:dunkel",
+    "umgang:blumen"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "I had twelve bouquets in my arms and still one eye free.",
+    "On deliveries you see who is in a hurry."
+   ],
+   "nein": [
+    "It was not me, but I am happy to deliver flowers to make up.",
+    "My round goes the other way. Look at the plan."
+   ],
+   "ja": [
+    "With a card or without? Without. It was me.",
+    "Oh man. And I even waved."
+   ]
+  },
+  "ilja": {
+   "zuege": [
+    "barhaupt",
+    "farbe:schwarz",
+    "haar:dunkel",
+    "umgang:musik"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "Between two pieces there is a rest. During the rest you look up.",
+    "The footsteps were in a minor key. But I also saw something."
+   ],
+   "nein": [
+    "Wrong note. Can you hear it too?",
+    "I was playing. At least three people were listening, and a pigeon."
+   ],
+   "ja": [
+    "The final chord. You heard it before I did.",
+    "Yes. I even wrote a little tune about it."
+   ]
+  },
+  "viktor": {
+   "zuege": [
+    "baske",
+    "schal",
+    "farbe:rot",
+    "haar:hell",
+    "umgang:holz"
+   ],
+   "unklar": [
+    "farbe:orange"
+   ],
+   "zeuge": [
+    "My crocodile saw it first. I shall translate.",
+    "Every character gives itself away on exit. This one did too."
+   ],
+   "nein": [
+    "The crocodile says no. And he bites if you do not believe him.",
+    "I play villains. I am not one. Only on Wednesdays."
+   ],
+   "ja": [
+    "Curtain! The villain takes a bow.",
+    "The crocodile put me up to it. We share the blame."
+   ]
+  },
+  "konrad": {
+   "zuege": [
+    "hut",
+    "brille",
+    "bart",
+    "farbe:gruen",
+    "haar:hell"
+   ],
+   "unklar": [],
+   "zeuge": [
+    "For thirty years I stood where nobody could see me. You do not unlearn it.",
+    "I have no picture. But this is what I kept."
+   ],
+   "nein": [
+    "Had it been me, you would not even have suspected me.",
+    "Out of focus. Look again."
+   ],
+   "ja": [
+    "In focus. Good work.",
+    "I wanted to see if anyone could still catch me."
+   ]
+  },
+  "irma": {
+   "zuege": [
+    "barhaupt",
+    "farbe:rot",
+    "haar:hell",
+    "umgang:holz"
+   ],
+   "unklar": [
+    "schal",
+    "umgang:tiere"
+   ],
+   "zeuge": [
+    "When you carve you look at the knife. But I had just finished the fox.",
+    "I remember shapes. It comes with the wood."
+   ],
+   "nein": [
+    "No, my dear. All I take away is wood. And only until there is an animal.",
+    "I was reading to the children at the home. Six bears can confirm it."
+   ],
+   "ja": [
+    "Yes, that was me. Here, have a hedgehog.",
+    "I laughed like a child doing it. Just do not tell the children."
+   ]
+  }
+ },
+ "vorfaelle": [
+  {
+   "id": "kuchen",
+   "titel": "The apple cake on the windowsill",
+   "klient": [
+    "hedwig"
+   ],
+   "ort": "tuer_nord_6",
+   "ortsname": "Under the windowsill",
+   "was": "torte",
+   "grund": "pflaster",
+   "nicht": [
+    "albert"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "It was cooling by the window, {zeit}. I turn round, fetch the sugar, turn back: no cake."
+    ],
+    [
+     "klient",
+     "The tin was still there. Washed! Who steals a cake and washes the tin?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I only wanted to smell it. Then only one slice. And with half a cake left I thought: you cannot leave it like that."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "The cake is at the hospital. Room four. It was someone’s birthday, and nobody knew except me."
+     ],
+     [
+      "taeter",
+      "I should have asked. But then I would have cried."
+     ]
+    ]
+   ],
+   "frage": "How do you break it to {klient}?",
+   "wahl": [
+    {
+     "text": "“Why not bake the next one together?”",
+     "folge": [
+      [
+       "",
+       "That afternoon half of Färbergasse smells of cinnamon. Through the window you can see two aprons."
+      ],
+      [
+       "klient",
+       "The second one turned out better. It is the talking while you stir."
+      ]
+     ]
+    },
+    {
+     "text": "Demand the recipe as ransom.",
+     "folge": [
+      [
+       "klient",
+       "Mine? Oh, a new one! {taeter} has one from a grandmother? That is worth a cake."
+      ],
+      [
+       "",
+       "{klient} copies it out. Twice, to be safe."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schirm",
+   "titel": "One umbrella too many",
+   "klient": [
+    "kolb",
+    "thea"
+   ],
+   "ort": "dom_unten",
+   "ortsname": "Beside the umbrella stand",
+   "was": "faden",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Something unheard of. There are nine umbrellas in the stand at the end of Domgasse. {zeit} there were eight."
+    ],
+    [
+     "klient",
+     "Nothing is missing. There is one too many. And a small bow is tied to the handle."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I borrowed it there three years ago, when it was pouring. I never dared to put it back."
+     ],
+     [
+      "taeter",
+      "The bow is an apology."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "It rains so often, and there is always one person short of an umbrella. Now nobody is."
+     ]
+    ]
+   ],
+   "frage": "What should happen to the ninth umbrella?",
+   "wahl": [
+    {
+     "text": "It stays. With the bow.",
+     "folge": [
+      [
+       "",
+       "A sign is painted: “Just in case”. It hangs a little crooked, and that is how it should be."
+      ],
+      [
+       "klient",
+       "Nine is a good number. One gets used to it."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} should hand it to someone in person.",
+     "folge": [
+      [
+       "",
+       "At the next shower {taeter} runs after a stranger. You can hear her laugh all the way to the cathedral."
+      ],
+      [
+       "klient",
+       "It was not on any form. It was lovely all the same."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giesskanne",
+   "titel": "The wandering watering can",
+   "klient": [
+    "elli",
+    "pablo"
+   ],
+   "ort": "markt_west",
+   "ortsname": "Behind the flower stall",
+   "was": "giesskanne",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "My watering can is gone. {zeit} it was still behind the stall."
+    ],
+    [
+     "klient",
+     "The strange thing is: this morning it was back. Empty. And now it is gone again!"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "A sunflower is growing behind the monument. Out of a crack! It has nobody."
+     ],
+     [
+      "taeter",
+      "I was going to say so when it blooms."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I needed water because I wiped down the benches. They were full of pigeons. Well, no longer full of pigeons. You know what I mean."
+     ]
+    ]
+   ],
+   "frage": "And now?",
+   "wahl": [
+    {
+     "text": "Buy a second can, for sharing.",
+     "folge": [
+      [
+       "",
+       "The new can is yellow. On the bottom, in enamel paint: “Belongs to whoever waters”."
+      ],
+      [
+       "klient",
+       "I have never seen so many people watering. My asters are nearly drowning."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} waters the stall for a week.",
+     "folge": [
+      [
+       "",
+       "After three days {taeter} knows the names of all the flowers and two that do not exist."
+      ],
+      [
+       "klient",
+       "I would quite like something else to go missing, so that this can go on."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band_drei",
+   "titel": "Volume three is missing",
+   "klient": [
+    "ida",
+    "jonas"
+   ],
+   "ort": "im_laden",
+   "ortsname": "On the shelf of sequels",
+   "was": "buch",
+   "grund": "parkett",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "“The Ferry to the North”, four volumes. Volume three is gone, since {zeit}."
+    ],
+    [
+     "klient",
+     "Nobody touched one, two and four. Who takes the middle of a story?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I read the first two standing up in here. And then the shop closed, in the middle of the storm! I had to know if they arrive."
+     ],
+     [
+      "taeter",
+      "They arrive. Page three hundred and twelve."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "There is a stain on page ninety. I made it years ago. I wanted to get it out at last."
+     ],
+     [
+      "taeter",
+      "Now it is a bigger stain."
+     ]
+    ]
+   ],
+   "frage": "What do you suggest?",
+   "wahl": [
+    {
+     "text": "A reading chair by the window, for everyone.",
+     "folge": [
+      [
+       "",
+       "The chair squeaks. It has hardly been free since."
+      ],
+      [
+       "klient",
+       "I have been selling more. If you sit you read on, and if you read on you want volume four."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} reads volume four aloud.",
+     "folge": [
+      [
+       "",
+       "On Friday eleven people sit between the shelves. After the last sentence nobody says a word."
+      ],
+      [
+       "klient",
+       "That is how you read an ending."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "metronom",
+   "titel": "The vanished beat",
+   "klient": [
+    "rosa"
+   ],
+   "ort": [
+    39.6,
+    20.6
+   ],
+   "ortsname": "On the bench in the park",
+   "was": "uhr",
+   "grund": "dielen",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "My metronome! {zeit} it stood on the bench and counted for me."
+    ],
+    [
+     "klient",
+     "Without a beat people dance by feeling. Can you imagine what that looks like?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "It sounded like my grandmother’s kitchen clock. I took it along and fell asleep for the first time in weeks."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I wanted to practise in secret. Everyone is better than I am, and I wanted nobody there while I practised except that thing."
+     ]
+    ]
+   ],
+   "frage": "And now?",
+   "wahl": [
+    {
+     "text": "A dancing lesson just for {taeter}.",
+     "folge": [
+      [
+       "klient",
+       "No sense of left. But what a smile! That gets you through any waltz."
+      ],
+      [
+       "",
+       "In the evening there is a ticking in the park, and two shadows count along."
+      ]
+     ]
+    },
+    {
+     "text": "The metronome is lent out in the evenings.",
+     "folge": [
+      [
+       "",
+       "It now goes from house to house. You can hear who has it: that is where it is quietest."
+      ],
+      [
+       "klient",
+       "One house after another in time. My biggest dance class yet."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koenig",
+   "titel": "The white king",
+   "klient": [
+    "oskar",
+    "martha"
+   ],
+   "ort": "denkmal_platz",
+   "ortsname": "Under the chess table",
+   "was": "schachfigur",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "The white king has vanished. {zeit} he was still in his corner, in great distress."
+    ],
+    [
+     "klient",
+     "There is a button in his place. That is no substitute. A button cannot even castle."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "But he was surrounded! On all sides! I rescued him."
+     ],
+     [
+      "taeter",
+      "The button volunteered."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "He has been missing the cross on his crown for years. I wanted to make him a new one. It turned out a little large."
+     ]
+    ]
+   ],
+   "frage": "How does the game go on?",
+   "wahl": [
+    {
+     "text": "With the king. And the button may stay.",
+     "folge": [
+      [
+       "",
+       "The button now stands beside the board. They call him the prince."
+      ],
+      [
+       "klient",
+       "He did not play badly. He survived eleven moves."
+      ]
+     ]
+    },
+    {
+     "text": "With a draw and a coffee.",
+     "folge": [
+      [
+       "",
+       "Three people, two cups, one king. Nobody counts the moves."
+      ],
+      [
+       "klient",
+       "A draw. That I should live to see it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klingel",
+   "titel": "Ding-a-ling",
+   "klient": [
+    "emil"
+   ],
+   "ort": "allee_nord",
+   "ortsname": "By the post bicycle",
+   "was": "glocke",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "The bell on my bicycle is gone. Unscrewed, neatly, {zeit}."
+    ],
+    [
+     "klient",
+     "Now I call “ding-a-ling” when I come round the corner. People think I am cheerful."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I hear it every morning and think: perhaps there is a letter today. There never is. I could not bear to hear it any more."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "It was rusty and only rattled. I polished it. I was going to screw it back on tonight."
+     ]
+    ]
+   ],
+   "frage": "What do you do with the bell?",
+   "wahl": [
+    {
+     "text": "It goes back, and {taeter} gets a letter.",
+     "folge": [
+      [
+       "",
+       "The next morning it rings twice. {taeter} is already at the door."
+      ],
+      [
+       "klient",
+       "I may not reveal the sender. But I know the handwriting from the duty roster."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} gets to screw it back on.",
+     "folge": [
+      [
+       "",
+       "It sounds brighter now. You can hear it two lanes away."
+      ],
+      [
+       "klient",
+       "It used to ring. Now it sings."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "besen",
+   "titel": "Gustl’s broom",
+   "klient": [
+    "gustl"
+   ],
+   "ort": "faerber_mitte",
+   "ortsname": "Where the broom was leaning",
+   "was": "zweig",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "My broom. The good one. {zeit} I leaned it against the wall and tied my shoes."
+    ],
+    [
+     "klient",
+     "Twenty years. You get used to a handle. It is like a hand."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I imagined what it is like when everyone is asleep and it gets clean behind you. I wanted that too, just once."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "The handle had a crack. You would have got a splinter. I sanded it and oiled it."
+     ]
+    ]
+   ],
+   "frage": "How does it end?",
+   "wahl": [
+    {
+     "text": "With two brooms and an early shift.",
+     "folge": [
+      [
+       "",
+       "At five in the morning you hear two brooms sweeping, not quite in time."
+      ],
+      [
+       "klient",
+       "It is slower with two. You talk so much. I recommend it."
+      ]
+     ]
+    },
+    {
+     "text": "With a thank you, out loud, in the middle of the lane.",
+     "folge": [
+      [
+       "",
+       "Three windows open. One person claps, then everyone."
+      ],
+      [
+       "klient",
+       "That was embarrassing. Feel free to do it again."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leiter",
+   "titel": "The ladder under the wrong window",
+   "klient": [
+    "wanda"
+   ],
+   "ort": "katze",
+   "ortsname": "At the foot of the ladder",
+   "was": "splitter",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Someone used my ladder, {zeit}. It was leaning under a window in Katzengasse."
+    ],
+    [
+     "klient",
+     "Nothing is missing anywhere, I have asked. But I want to know who climbs my ladder. It wobbles on the fourth rung."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "There was a young bird up there in the gutter. The tomcat was already watching. I did not stop to think."
+     ],
+     [
+      "taeter",
+      "The fourth rung, yes. We have met."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I wanted to see what you see every evening. The roofs. Just once."
+     ]
+    ]
+   ],
+   "frage": "What do you tell {klient}?",
+   "wahl": [
+    {
+     "text": "The whole truth, wobbly rung included.",
+     "folge": [
+      [
+       "",
+       "The rung is fixed the same day. {klient} holds the ladder, {taeter} turns the screws."
+      ],
+      [
+       "klient",
+       "Whoever mends my ladder may climb it too."
+      ]
+     ]
+    },
+    {
+     "text": "That {taeter} would like to come up some time.",
+     "folge": [
+      [
+       "",
+       "When the lamps come on, two people sit on the ridge of the roof and count chimneys."
+      ],
+      [
+       "klient",
+       "From up there you can see that it is a good town. Down below you sometimes forget."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krokodil",
+   "titel": "The crocodile is gone",
+   "klient": [
+    "viktor"
+   ],
+   "ort": [
+    31.5,
+    14.6
+   ],
+   "ortsname": "Beside the puppet box",
+   "was": "socken",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "The crocodile! {zeit} he was still in the box, next to the king. The king is not talking."
+    ],
+    [
+     "klient",
+     "Without a crocodile I will have to do a love story. I am not ready."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "He looked so sad with his loose tooth. I sewed it back on. And then he told me something in the evening, and then it was late."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "He gets bopped on the nose in every play. I thought he had earned a few days off."
+     ]
+    ]
+   ],
+   "frage": "What becomes of the crocodile?",
+   "wahl": [
+    {
+     "text": "He gets a play in which he wins.",
+     "folge": [
+      [
+       "",
+       "The children go wild. For the first time nobody shouts “Look out!”, they all shout “Bravo!”."
+      ],
+      [
+       "klient",
+       "Sold out. The king is offended."
+      ]
+     ]
+    },
+    {
+     "text": "Wednesdays are his day off, with {taeter}.",
+     "folge": [
+      [
+       "",
+       "Since then you can see a crocodile at a window on Wednesdays. He waves."
+      ],
+      [
+       "klient",
+       "He always comes back in a good mood. And with biscuits in his cheek."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stempel",
+   "titel": "The stamp that says “Done”",
+   "klient": [
+    "kolb"
+   ],
+   "ort": "dom_oben",
+   "ortsname": "Outside the lost property office",
+   "was": "stempel",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "My stamp has been taken. “Done”, in blue. {zeit} it was still on its pad."
+    ],
+    [
+     "klient",
+     "Nothing has been done here since. You cannot imagine."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I have a list. Things I have wanted to do for years. I wanted to see what it looks like when everything is done."
+     ],
+     [
+      "taeter",
+      "It looked lovely. Then I was ashamed and really did three of them."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I stamped every lamp post with it. No. Just one. It was a very good moment."
+     ]
+    ]
+   ],
+   "frage": "What does {klient} get back?",
+   "wahl": [
+    {
+     "text": "The stamp and the list.",
+     "folge": [
+      [
+       "",
+       "{klient} reads the list twice. Then {klient} stamps the three things. One by one. Firmly."
+      ],
+      [
+       "klient",
+       "We can tackle number four tomorrow. I have a form for it."
+      ]
+     ]
+    },
+    {
+     "text": "The stamp and a new one: “Lovely”.",
+     "folge": [
+      [
+       "",
+       "The lost property office has had two stamps ever since. The second one is wearing out faster."
+      ],
+      [
+       "klient",
+       "It is not provided for. But it is lovely."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ball",
+   "titel": "The ball is not on the roof",
+   "klient": [
+    "timo"
+   ],
+   "ort": "park_tor",
+   "ortsname": "By the park gate",
+   "was": "blatt",
+   "grund": "erde",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "My ball is gone! And it is NOT on the roof, I looked!"
+    ],
+    [
+     "klient",
+     "{zeit} it was by the park gate. I only went for a drink. Three minutes! Or thirty."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "It had no air left. I have a pump, but it is very old. I have been pumping since yesterday."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I kicked it once. Just once, because nobody was looking. It flew beautifully. Into the canal."
+     ],
+     [
+      "taeter",
+      "I fished it out. It is drying on my stove."
+     ]
+    ]
+   ],
+   "frage": "What would {klient} like?",
+   "wahl": [
+    {
+     "text": "A match. With {taeter} in goal.",
+     "folge": [
+      [
+       "klient",
+       "Eleven nil! For everyone!"
+      ],
+      [
+       "",
+       "Nobody knows who won. The lawn lost."
+      ]
+     ]
+    },
+    {
+     "text": "The ball. And a round of lemonade.",
+     "folge": [
+      [
+       "klient",
+       "That is fair. With a straw it is very fair."
+      ],
+      [
+       "",
+       "{taeter} pays. {klient} takes two."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strauss",
+   "titel": "Flowers without a card",
+   "klient": [
+    "lotte",
+    "martha"
+   ],
+   "ort": "tuer_west_4",
+   "ortsname": "On the doorstep",
+   "was": "bluete",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "There were flowers outside my door, {zeit}. No card, no name."
+    ],
+    [
+     "klient",
+     "Do not misunderstand me. I do not want to report anyone. I want to say thank you."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Last year I was not doing well. Someone at the tram stop asked if I would like to sit down. That was all. I have not forgotten."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I was given them, and I am allergic. I could not throw them away. And this door looked as if it would be pleased."
+     ]
+    ]
+   ],
+   "frage": "May {klient} know who it was?",
+   "wahl": [
+    {
+     "text": "Yes. {taeter} will ring the bell.",
+     "folge": [
+      [
+       "",
+       "The door opens, and for a while nobody says anything. Then there is a smell of tea."
+      ],
+      [
+       "klient",
+       "It got late. We moved the vase three times."
+      ]
+     ]
+    },
+    {
+     "text": "No. But the flowers should stand in the window.",
+     "folge": [
+      [
+       "",
+       "In the evening {taeter} happens to walk past. Then happens to walk past again."
+      ],
+      [
+       "klient",
+       "I know anyway. You can tell a person by the way they do not look."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kreide",
+   "titel": "Hearts on the cobbles",
+   "klient": [
+    "berta",
+    "gustl",
+    "tilo"
+   ],
+   "ort": "brunnen",
+   "ortsname": "Around the fountain",
+   "was": "farbstrich",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Have you seen the market square? Chalk hearts, from the fountain to the tram stop. Forty-seven of them, drawn {zeit}."
+    ],
+    [
+     "klient",
+     "Everyone is walking in zigzags now so as not to step on one. I want to know who did it."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "It was only going to be one. For someone. Then I thought it would be obvious if there was only one. So I hid it. Among forty-six others."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Everyone looks down when they cross the square. I wanted there to be something worth looking at."
+     ]
+    ]
+   ],
+   "frage": "What happens to the hearts?",
+   "wahl": [
+    {
+     "text": "They stay until it rains.",
+     "folge": [
+      [
+       "",
+       "It does not rain for three days. Gustl claims he has nothing to do with it."
+      ],
+      [
+       "klient",
+       "One is still there, under the bench. The rain cannot get at it."
+      ]
+     ]
+    },
+    {
+     "text": "Anyone who likes may add one.",
+     "folge": [
+      [
+       "",
+       "By evening there are a hundred and three. One of them has a beard."
+      ],
+      [
+       "klient",
+       "Mine is the crooked one. Do not tell."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gefegt",
+   "titel": "The clean lane",
+   "klient": [
+    "gustl"
+   ],
+   "ort": "west_ende",
+   "ortsname": "In the freshly swept gutter",
+   "was": "laub",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "This morning Färbergasse had already been swept. By whom? Not by me!"
+    ],
+    [
+     "klient",
+     "Properly swept, I must say. Only the corners. You can tell an amateur by the corners."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "You were coughing so badly {zeit}. I thought one lie-in would do no harm."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I lost something small there and went through all the dirt. And once you have started."
+     ],
+     [
+      "taeter",
+      "I did not find it. But I did find two pennies and a tooth."
+     ]
+    ]
+   ],
+   "frage": "What do you tell {klient}?",
+   "wahl": [
+    {
+     "text": "Who it was. And why.",
+     "folge": [
+      [
+       "",
+       "{klient} blows a long nose. It is the cold, says {klient}."
+      ],
+      [
+       "klient",
+       "I will show {taeter} the corners tomorrow. It is all in the wrist."
+      ]
+     ]
+    },
+    {
+     "text": "That it was the work of elves.",
+     "folge": [
+      [
+       "",
+       "In the evening {klient} puts a bottle of lemonade on the corner. In the morning it is empty."
+      ],
+      [
+       "klient",
+       "Elves with size seven shoes. That is fine by me."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gedicht",
+   "titel": "A poem in the letterbox",
+   "klient": [
+    "martha",
+    "anton",
+    "lotte"
+   ],
+   "ort": "tuer_west_6",
+   "ortsname": "Under the letterbox",
+   "was": "brief",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "{zeit} there was a poem in my letterbox. Eight lines, it rhymes, and it stumbles in the seventh."
+    ],
+    [
+     "klient",
+     "It is about a window with a light on in the evenings. It is my window."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I walk past it every evening. When the light is on I think: good, all is well. I wanted to write that down."
+     ],
+     [
+      "taeter",
+      "The seventh line, I know."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "It was a bet with myself. To write, once in my life, something that somebody reads."
+     ]
+    ]
+   ],
+   "frage": "And the reply?",
+   "wahl": [
+    {
+     "text": "A ninth line, by {klient}.",
+     "folge": [
+      [
+       "",
+       "The next morning it lies in another letterbox. It rhymes with nothing. It fits exactly."
+      ],
+      [
+       "klient",
+       "I have not done that since school."
+      ]
+     ]
+    },
+    {
+     "text": "Tonight, the light off and on, twice.",
+     "folge": [
+      [
+       "",
+       "Down in the lane someone stops. Then a torch goes on. Twice."
+      ],
+      [
+       "klient",
+       "We do it every evening now. It is silly. I look forward to it from four o’clock."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "denkmalhut",
+   "titel": "The gentleman with the new hat",
+   "klient": [
+    "wieland",
+    "wanda",
+    "nora"
+   ],
+   "ort": "denkmal_platz",
+   "ortsname": "At the foot of the monument",
+   "was": "stofffetzen",
+   "grund": "pflaster",
+   "nicht": [
+    "mila",
+    "timo"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "The monument is wearing a hat. Since {zeit}. A straw hat, with a ribbon!"
+    ],
+    [
+     "klient",
+     "It suits him, that is the worst of it. But how did it get up there? And from whom?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "He has been standing there for a hundred and ten years. In the rain, in the sun. And nobody ever put anything on his head."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "The hat belonged to someone who is no longer here. At home it lay in the wardrobe. Here everyone sees it."
+     ],
+     [
+      "taeter",
+      "I like walking through the park now."
+     ]
+    ]
+   ],
+   "frage": "What becomes of the hat?",
+   "wahl": [
+    {
+     "text": "It stays up there.",
+     "folge": [
+      [
+       "",
+       "When it is windy someone ties it on. When it snows he gets a scarf as well. You never see who."
+      ],
+      [
+       "klient",
+       "I greet him now. One does greet a gentleman with a hat."
+      ]
+     ]
+    },
+    {
+     "text": "It travels: a different head every week.",
+     "folge": [
+      [
+       "",
+       "In the first week Baron wears it. He behaves as if he had chosen it."
+      ],
+      [
+       "klient",
+       "That hat has been everywhere now. It knows the town better than I do."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stein",
+   "titel": "The swapped stone",
+   "klient": [
+    "mila"
+   ],
+   "ort": "teich",
+   "ortsname": "On the bank of the pond",
+   "was": "kiesel",
+   "grund": "gras",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Someone swapped my stone! The grey one! He was sunbathing here, {zeit}."
+    ],
+    [
+     "klient",
+     "The new one is prettier. He sparkles. But he does not even know me!"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I found the sparkly stone and thought of {klient} at once. And I took the grey one so that I would have one too. He is on my bedside table."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I trod on the grey one and he cracked. I was so upset that I put down the most beautiful one I could find."
+     ],
+     [
+      "taeter",
+      "The grey one has been glued. He looks like a pirate now."
+     ]
+    ]
+   ],
+   "frage": "What does {klient} say to that?",
+   "wahl": [
+    {
+     "text": "The two stones should get to know each other.",
+     "folge": [
+      [
+       "klient",
+       "They like each other! They talk all the time. You can only hear it at night."
+      ],
+      [
+       "",
+       "Number three hundred and twelve is {taeter}. An honorary member."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} may keep the grey one, with visiting rights.",
+     "folge": [
+      [
+       "klient",
+       "Every Sunday. I bring him moss."
+      ],
+      [
+       "",
+       "{klient} writes it down. In coloured pencil, so it counts."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raetsel",
+   "titel": "The finished crossword",
+   "klient": [
+    "berta"
+   ],
+   "ort": [
+    36.6,
+    12.6
+   ],
+   "ortsname": "By the newspaper rack",
+   "was": "zeitung",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "In twelve newspapers the crossword has already been done! In pencil, very neatly!"
+    ],
+    [
+     "klient",
+     "{zeit} they were still blank. Now nobody wants to buy them. Well, one man did. He found it practical."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Seven across was something sad every single day. I wrote something else in all of them. “Pudding”. It always fits."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I cannot stop when one is left open. It was like a row of open drawers."
+     ]
+    ]
+   ],
+   "frage": "How do you make it up to {klient}?",
+   "wahl": [
+    {
+     "text": "{taeter} invents a crossword of their own.",
+     "folge": [
+      [
+       "",
+       "It now hangs at the kiosk every Saturday. People queue, pencil in hand."
+      ],
+      [
+       "klient",
+       "Three down was “Berta”. Five letters: the best. I have framed it."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} buys the twelve newspapers.",
+     "folge": [
+      [
+       "",
+       "They become twelve paper hats. By the afternoon half the park is wearing one."
+      ],
+      [
+       "klient",
+       "Twelve at once. I have never had a day like it."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geigenkasten",
+   "titel": "Too much in the violin case",
+   "klient": [
+    "ilja"
+   ],
+   "ort": "kai_mitte",
+   "ortsname": "Where the violin case stood",
+   "was": "umschlag",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "There was an envelope in my violin case, {zeit}. It held as much as I usually get in a month."
+    ],
+    [
+     "klient",
+     "No name. Only: “For the string.” One of mine had snapped. I would like to give it back. Or at least take a bow."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I was saving up for something. Then I heard {klient} playing on three strings and could not remember what for."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I stand at the back every day and listen, and leave before the hat goes round. For a year now. I worked it out."
+     ]
+    ]
+   ],
+   "frage": "How does {klient} say thank you?",
+   "wahl": [
+    {
+     "text": "With a piece just for {taeter}.",
+     "folge": [
+      [
+       "",
+       "It is called “For the String” and lasts two minutes. At the end {taeter} turns to face the canal."
+      ],
+      [
+       "klient",
+       "It has four voices. So that you can hear what the fourth is good for."
+      ]
+     ]
+    },
+    {
+     "text": "With a seat in the front row.",
+     "folge": [
+      [
+       "",
+       "There is no front row by the canal. So {klient} puts out a chair."
+      ],
+      [
+       "klient",
+       "The chair stays. Anyone who is tired may use it too."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koerbchen",
+   "titel": "The basket outside the surgery",
+   "klient": [
+    "aylin"
+   ],
+   "ort": "tuer_nord_9",
+   "ortsname": "Outside the vet’s surgery",
+   "was": "faden",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "{zeit} there was a basket outside my door. I thought at once: an abandoned animal."
+    ],
+    [
+     "klient",
+     "But inside there were eleven knitted blankets. Very small ones. Each in a different colour."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "When I was small our cat died at the vet’s. Not with you, with the one before. On a cold table. I was thinking of that while I knitted."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I am learning to knit. I cannot manage more than a small blanket at a time. And at some point there were eleven."
+     ]
+    ]
+   ],
+   "frage": "What do you do?",
+   "wahl": [
+    {
+     "text": "{taeter} gets to give the first blanket away.",
+     "folge": [
+      [
+       "",
+       "A tomcat with a bandage gets the yellow one. He turns round three times and falls asleep. Everyone whispers."
+      ],
+      [
+       "klient",
+       "None of them has ever fallen asleep so quickly. I am prescribing it from now on."
+      ]
+     ]
+    },
+    {
+     "text": "Get some wool. Lots of wool.",
+     "folge": [
+      [
+       "",
+       "On Tuesdays there is knitting in the waiting room now. The dogs find it exciting, the cats find it catchable."
+      ],
+      [
+       "klient",
+       "Blanket forty was a jumper. For a dachshund. I will not say which one."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laterne",
+   "titel": "The red lantern",
+   "klient": [
+    "wanda",
+    "lotte"
+   ],
+   "ort": "faerber_ost",
+   "ortsname": "Under the lamp",
+   "was": "seidenpapier",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "One of my lamps is shining red. Since {zeit}. Someone has wrapped tissue paper round the glass."
+    ],
+    [
+     "klient",
+     "I am sure it is forbidden. It is also pretty. I only need to know if it can catch fire."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I am expecting a visitor. Someone who always gets lost here. I wrote: walk until the light is red, then you are there."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "Everyone looks so pale under that lamp. Under the red one they look as if they had just had good news."
+     ]
+    ]
+   ],
+   "frage": "What becomes of the light?",
+   "wahl": [
+    {
+     "text": "{klient} fits a red glass.",
+     "folge": [
+      [
+       "",
+       "It fits to the millimetre. People have been meeting “by the red one” ever since."
+      ],
+      [
+       "klient",
+       "The council asked what it was about. I said: an experiment. It is still running."
+      ]
+     ]
+    },
+    {
+     "text": "Off with the paper, but a colour on the first of every month.",
+     "folge": [
+      [
+       "",
+       "The next month is green. In that light the pigeons look like parrots."
+      ],
+      [
+       "klient",
+       "I have never had so many people ask me when the first is."
+      ]
+     ]
+    }
+   ],
+   "farbe": "#c0392b"
+  },
+  {
+   "id": "tasse",
+   "titel": "The cup by the canal",
+   "klient": [
+    "tilo"
+   ],
+   "ort": "kai_ost",
+   "ortsname": "On the canal wall",
+   "was": "tasse",
+   "grund": "stein",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "We are short of cups. One every day. {zeit} again."
+    ],
+    [
+     "klient",
+     "And today all nine were standing on the canal wall. Washed up. In a row. With the handles to the left."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Coffee tastes better by the water. And every time I wanted to bring the cup back it was so busy. I did not dare."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "There is an old boatman down there. He never goes into cafés, he does not like a ceiling over his head. I took him one every day."
+     ]
+    ]
+   ],
+   "frage": "What do you say at the café?",
+   "wahl": [
+    {
+     "text": "A hook on the canal wall, just for cups.",
+     "folge": [
+      [
+       "",
+       "It turned into six hooks. In the evening Tilo collects them and whistles."
+      ],
+      [
+       "klient",
+       "Our smallest branch. No tables, but seagulls."
+      ]
+     ]
+    },
+    {
+     "text": "From now on {taeter} takes the orders down to the water.",
+     "folge": [
+      [
+       "",
+       "The first time {taeter} spills half of it. By the tenth time, nothing."
+      ],
+      [
+       "klient",
+       "I have help now. The pay is in cake."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foto",
+   "titel": "The empty mount",
+   "klient": [
+    "konrad"
+   ],
+   "ort": "allee_sued",
+   "ortsname": "In front of the display case",
+   "was": "foto",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "A picture is missing from my display case. {zeit} it was still there. Only the cardboard mount is left."
+    ],
+    [
+     "klient",
+     "It was not a good picture. People in the market, thirty years old, slightly blurred. Who takes such a thing?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "At the back on the left, beside the cart. That is my mother. I have no other picture of her laughing."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I am in it myself. Very small. I never knew anyone had seen me back then."
+     ]
+    ]
+   ],
+   "frage": "What does {klient} do?",
+   "wahl": [
+    {
+     "text": "A print, larger and sharper.",
+     "folge": [
+      [
+       "",
+       "A face comes out of the darkroom. {taeter} looks at it until it is dry."
+      ],
+      [
+       "klient",
+       "It was never blurred. I had only focused on the wrong thing."
+      ]
+     ]
+    },
+    {
+     "text": "A case full of old pictures: who knows whom?",
+     "folge": [
+      [
+       "",
+       "There is always somebody in front of the case now, pointing at somebody."
+      ],
+      [
+       "klient",
+       "Seventeen names in three days. In thirty years I had four."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fuchs",
+   "titel": "The limewood fox",
+   "klient": [
+    "irma"
+   ],
+   "ort": "buchgasse_mitte",
+   "ortsname": "In the little book lane",
+   "was": "splitter",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "My fox is gone. Limewood, the size of a hand. {zeit} he was still sitting on the windowsill."
+    ],
+    [
+     "klient",
+     "He was for a child at the home. School starts tomorrow. Do you see?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "He was on the ground, from the wind. One ear had come off. I did not want to bring him back with one ear. The glue is not dry yet."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "As a child I waited for one like that too. None ever came. I only wanted him for one night."
+     ]
+    ]
+   ],
+   "frage": "What happens next?",
+   "wahl": [
+    {
+     "text": "{taeter} takes him to the home in person.",
+     "folge": [
+      [
+       "",
+       "The child asks if the fox bites. “Only homework,” says {taeter}."
+      ],
+      [
+       "klient",
+       "{taeter} had to promise to come back. It was not my idea."
+      ]
+     ]
+    },
+    {
+     "text": "{klient} carves another. For {taeter}.",
+     "folge": [
+      [
+       "",
+       "He has two ears of different sizes. On purpose."
+      ],
+      [
+       "klient",
+       "You are never too old for a fox."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hundekuchen",
+   "titel": "Baron’s weight",
+   "klient": [
+    "wieland",
+    "aylin"
+   ],
+   "ort": [
+    39.6,
+    25.6
+   ],
+   "ortsname": "Beside Baron’s favourite tree",
+   "was": "kruemel",
+   "grund": "gras",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "Baron is putting on weight. Two pounds in a month. I give him nothing extra, I swear."
+    ],
+    [
+     "klient",
+     "But {zeit} there was another dog biscuit under his favourite tree. Home-made. Bone-shaped!"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "It is the way he looks at you! As if he had not eaten since the war!"
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I used to have a dog who looked past me in just the same way. I still bake the biscuits. And they have to go somewhere."
+     ]
+    ]
+   ],
+   "frage": "What do you prescribe?",
+   "wahl": [
+    {
+     "text": "One more walk a day, with {taeter} on the lead.",
+     "folge": [
+      [
+       "",
+       "It is not quite clear who is leading whom. Baron seems satisfied."
+      ],
+      [
+       "klient",
+       "He has lost a pound. So has {taeter}."
+      ]
+     ]
+    },
+    {
+     "text": "Biscuits made of carrots.",
+     "folge": [
+      [
+       "",
+       "Baron sniffs them. He gazes into the distance. He eats them out of politeness."
+      ],
+      [
+       "klient",
+       "He put one in my shoe. I take it as a compliment."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spaetes_buch",
+   "titel": "Thirty years late",
+   "klient": [
+    "henk",
+    "ida"
+   ],
+   "ort": "tuer_nord_3",
+   "ortsname": "Outside the bindery",
+   "was": "buch",
+   "grund": "pflaster",
+   "nicht": [
+    "timo",
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "There was a book outside the door, {zeit}. Due back thirty years ago. And a jar of jam with it."
+    ],
+    [
+     "klient",
+     "The library no longer exists. The jam is from this year. Who was it?"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "It was the first book anyone ever trusted me with. I could not part with it. And then I could no longer take it back."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "It was behind the wardrobe when I moved. I worked out the fine. It comes to twenty-four jars. I have delivered one."
+     ]
+    ]
+   ],
+   "frage": "What happens to the book?",
+   "wahl": [
+    {
+     "text": "It is rebound and goes back to {taeter}.",
+     "folge": [
+      [
+       "",
+       "The old library slip is still inside the cover. It now says: “Renewed”."
+      ],
+      [
+       "klient",
+       "Read for thirty years, and not one dog-ear. That deserves a leather spine."
+      ]
+     ]
+    },
+    {
+     "text": "It goes on a shelf in the street, for everyone.",
+     "folge": [
+      [
+       "",
+       "The shelf has a roof and a small bell. By Sunday there are fourteen books on it."
+      ],
+      [
+       "klient",
+       "No due dates. One learns."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kissen",
+   "titel": "The cushion at the tram stop",
+   "klient": [
+    "anton",
+    "nora"
+   ],
+   "ort": "halt",
+   "ortsname": "On the bench at the tram stop",
+   "was": "kissen",
+   "grund": "pflaster",
+   "nicht": [],
+   "anfang": [
+    [
+     "klient",
+     "There is a cushion on the bench at the tram stop. Since {zeit}. Embroidered! It says “Coming soon”."
+    ],
+    [
+     "klient",
+     "It is the kindest thing that has ever happened to this tram stop. I would like to know who did it."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Someone sits there waiting every day, and the bench is made of iron. It hurt me just to look."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I once sat there for two hours. No tram came, but plenty of nice people did. The cushion is a thank you to the bench."
+     ]
+    ]
+   ],
+   "frage": "What do you wish for the bench?",
+   "wahl": [
+    {
+     "text": "A second cushion. Waiting is better with two.",
+     "folge": [
+      [
+       "",
+       "The second one says: “Or not”. Both are nearly always taken."
+      ],
+      [
+       "klient",
+       "Yesterday I let line three go on purpose."
+      ]
+     ]
+    },
+    {
+     "text": "A roof for the cushion.",
+     "folge": [
+      [
+       "",
+       "Wanda saws, Albert measures, {taeter} holds on. In the end there is room for a person too."
+      ],
+      [
+       "klient",
+       "Structurally it is a miracle. In the rain it is a home."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uhr",
+   "titel": "Five minutes for free",
+   "klient": [
+    "emil",
+    "nora",
+    "anton"
+   ],
+   "ort": [
+    33.6,
+    20.6
+   ],
+   "ortsname": "Under the clock at the tram stop",
+   "was": "zahnrad",
+   "grund": "pflaster",
+   "nicht": [
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "The clock at the tram stop is five minutes fast. Since {zeit}. That was a person, not a spring."
+    ],
+    [
+     "klient",
+     "Suddenly everyone is on time. It is uncanny."
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "Someone I am fond of misses the tram every day. Always by three minutes. And then just stands there."
+     ],
+     [
+      "taeter",
+      "Not since yesterday."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "I wanted to see if anyone would notice. Five minutes! Everyone looks at the clock, and nobody sees it."
+     ]
+    ]
+   ],
+   "frage": "How should the clock run?",
+   "wahl": [
+    {
+     "text": "Fast. Nobody knows, after all.",
+     "folge": [
+      [
+       "",
+       "A few do know. They come early on purpose and talk to each other."
+      ],
+      [
+       "klient",
+       "Five free minutes a day. That makes thirty hours a year. I checked the sums."
+      ]
+     ]
+    },
+    {
+     "text": "Right. But from now on {taeter} waits too.",
+     "folge": [
+      [
+       "",
+       "Missing a tram is different with two. You only notice at the one after next."
+      ],
+      [
+       "klient",
+       "The clock is right again. The people go too, only more slowly."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaertchen",
+   "titel": "The swapped cards",
+   "klient": [
+    "pablo",
+    "elli"
+   ],
+   "ort": "markt_ost",
+   "ortsname": "Behind the flower cart",
+   "was": "karte",
+   "grund": "pflaster",
+   "nicht": [
+    "mila"
+   ],
+   "anfang": [
+    [
+     "klient",
+     "Someone swapped the cards on my bouquets, {zeit}. All eight!"
+    ],
+    [
+     "klient",
+     "The mayor got: “I miss you.” And my aunt got: “Yours faithfully.”"
+    ]
+   ],
+   "gruende": [
+    [
+     [
+      "taeter",
+      "I knocked them off. All at once. I pinned them back on as best I could. I did not have my glasses on."
+     ]
+    ],
+    [
+     [
+      "taeter",
+      "One of them said something cold, and I knew who it was for. I could not leave it like that. And then there was one missing somewhere else."
+     ]
+    ]
+   ],
+   "frage": "How do you put it right?",
+   "wahl": [
+    {
+     "text": "Not at all. Wait and see.",
+     "folge": [
+      [
+       "",
+       "In the evening the mayor walks home and rings his sister’s doorbell."
+      ],
+      [
+       "klient",
+       "Seven people said thank you. And my aunt sends her most faithful regards."
+      ]
+     ]
+    },
+    {
+     "text": "{taeter} writes eight new ones.",
+     "folge": [
+      [
+       "",
+       "Each one says something different. The last one just says: “Yes, really.”"
+      ],
+      [
+       "klient",
+       "They sell better than the flowers."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "falltexte": {
+  "zeit": [
+   "yesterday afternoon",
+   "yesterday at dusk",
+   "yesterday evening"
+  ],
+  "zeit_neulich": [
+   "the other afternoon",
+   "the other day at dusk",
+   "the other evening"
+  ],
+  "lehre": {
+   "anfang": [
+    "The suspects are in the notebook. If someone does not fit a statement, cross them out. In the end one person is left.",
+    "Then go and tell them to their face. Kindly. They are neighbours."
+   ],
+   "spur": [
+    "And take a look at the place where it happened. Something always gets left behind."
+   ],
+   "schatten": [
+    "This time someone only saw a shadow. Look at the outline."
+   ],
+   "alibi": [
+    "Ask the suspects where they were, too. You will need it this time."
+   ],
+   "gelogen": [
+    "And do not believe everyone. One person will not tell you the truth about where they were."
+   ],
+   "irrt": [
+    "Now it gets tricky: one statement is wrong. Exactly one. Somebody misread what they saw, and nobody knows who. You are looking for the person everything else fits."
+   ]
+  },
+  "wo": {
+   "faerbergasse": "in Färbergasse",
+   "domgasse": "in Domgasse",
+   "katzengasse": "in Katzengasse",
+   "markt": "in the market square",
+   "lindenallee": "in Lindenallee",
+   "park": "in the town park",
+   "kai": "down by the canal",
+   "buchgasse": "in Buchgasse",
+   "buchladen": "in the bookshop",
+   "cafe": "in the café"
+  },
+  "zug": {
+   "hut": [
+    "The person wore a proper hat. With a brim.",
+    "I saw a hat. It turned round once more at the corner."
+   ],
+   "muetze": [
+    "A cap. Pulled down low, with a peak.",
+    "Someone with a peaked cap walked by. Quite certain."
+   ],
+   "baske": [
+    "A beret. Worn at an angle.",
+    "On the head sat one of those flat, round berets."
+   ],
+   "tuch": [
+    "The person had a scarf tied round the head.",
+    "I saw a headscarf. I will not forget that."
+   ],
+   "barhaupt": [
+    "Nothing on the head. In this weather!",
+    "No hat, no cap, no scarf. Just hair."
+   ],
+   "brille": [
+    "Something flashed. Spectacles.",
+    "The person wore glasses and polished them on the way."
+   ],
+   "bart": [
+    "A beard or moustache. Large or small, I cannot say. But there was one.",
+    "There was a beard on that face. Or a moustache. Something, anyway."
+   ],
+   "schal": [
+    "The person had a scarf wrapped round the neck.",
+    "A scarf. One end was hanging down the back."
+   ],
+   "gross": [
+    "Tall. The person had to duck under the shop sign.",
+    "Strikingly tall. A head taller than the rest."
+   ],
+   "kind": [
+    "It was a child. I heard giggling.",
+    "Small. As small as a child. Because it was a child."
+   ],
+   "haar:hell": [
+    "Pale hair. Grey or white, you could see it well in the light.",
+    "The hair was pale. It was certainly not dark."
+   ],
+   "haar:dunkel": [
+    "Dark hair. I am sure of that.",
+    "The hair was dark. Not a bit of grey."
+   ],
+   "farbe:rot": [
+    "I only saw something red or pink flit past. That was the clothing.",
+    "The dress or the jacket was red or pink."
+   ],
+   "farbe:orange": [
+    "I only saw something orange flit past. That was the clothing.",
+    "The dress or the jacket was orange."
+   ],
+   "farbe:gelb": [
+    "I only saw something yellow flit past. That was the clothing.",
+    "The dress or the jacket was yellow."
+   ],
+   "farbe:gruen": [
+    "I only saw something green flit past. That was the clothing.",
+    "The dress or the jacket was green."
+   ],
+   "farbe:blau": [
+    "I only saw something blue flit past. That was the clothing.",
+    "The dress or the jacket was blue."
+   ],
+   "farbe:braun": [
+    "I only saw something brown flit past. That was the clothing.",
+    "The dress or the jacket was brown."
+   ],
+   "farbe:schwarz": [
+    "I only saw something black flit past. That was the clothing.",
+    "The dress or the jacket was black."
+   ],
+   "farbe:grau": [
+    "I only saw something grey flit past. That was the clothing.",
+    "The dress or the jacket was grey."
+   ],
+   "farbe:hell": [
+    "I only saw something very pale flit past. That was the clothing.",
+    "The dress or the jacket was very pale linen."
+   ],
+   "farbe:lila": [
+    "I only saw something purple flit past. That was the clothing.",
+    "The dress or the jacket was purple."
+   ]
+  },
+  "kein": {
+   "hut": [
+    "A hat? No. The person had no hat."
+   ],
+   "muetze": [
+    "It was not a peaked cap. I would have noticed."
+   ],
+   "brille": [
+    "No glasses. I looked into those eyes, for a moment."
+   ],
+   "bart": [
+    "Quite smooth in the face. No beard, not even a small one."
+   ],
+   "schal": [
+    "The neck was bare. No scarf. I remember thinking: someone is going to catch a cold."
+   ],
+   "kind": [
+    "It was not a child. It was a grown-up."
+   ],
+   "gross": [
+    "The person was not especially tall."
+   ]
+  },
+  "ort": [
+   "I saw someone {wo}, with something under one arm. I would ask whoever was {wo} {zeit}.",
+   "The person came from there and went back again. They must have been {wo} {zeit}."
+  ],
+  "entlastet": [
+   "{namen}? No. They were with me {zeit}, talking. The whole time.",
+   "It was not {namen}, I know that for certain. I had both of them in sight."
+  ],
+  "gelogen": [
+   "I was {wo} myself {zeit}. And someone who claims to have been there was not. I would rather not say the name.",
+   "Strange. Someone claims to have been {wo} {zeit}. I was there. Somebody was missing."
+  ],
+  "gelogen_ausser": [
+   "I was {wo} myself {zeit}. Also there: {namen}. But someone else claims to have been there, and that is not true."
+  ],
+  "schatten": [
+   "I only saw a shadow behind a curtain. It looked like this.",
+   "Against the light you see no colours. Only this."
+  ],
+  "alibi": [
+   "I was {wo} {zeit}. Do go ahead and ask.",
+   "I do not have to think long about that. I was {wo} {zeit}.",
+   "I was {wo}. {zeit}, the whole time."
+  ],
+  "zuhause": [
+   "I was at home {zeit}. Alone. Not a good alibi, I suppose.",
+   "At home. With a blanket. The blanket can confirm it."
+  ],
+  "notiz": {
+   "hut": "Wears a hat with a brim",
+   "muetze": "Wears a peaked cap",
+   "baske": "Wears a beret",
+   "tuch": "Wears a headscarf",
+   "barhaupt": "Wears nothing on the head",
+   "brille": "Wears glasses",
+   "bart": "Has a beard or moustache",
+   "schal": "Wears a scarf",
+   "gross": "Is strikingly tall",
+   "kind": "Is a child",
+   "haar:hell": "Has pale or grey hair",
+   "haar:dunkel": "Has dark hair",
+   "haar:rot": "Has red hair",
+   "farbe:rot": "Clothing: red or pink",
+   "farbe:orange": "Clothing: orange",
+   "farbe:gelb": "Clothing: yellow",
+   "farbe:gruen": "Clothing: green",
+   "farbe:blau": "Clothing: blue",
+   "farbe:braun": "Clothing: brown",
+   "farbe:schwarz": "Clothing: black",
+   "farbe:grau": "Clothing: grey",
+   "farbe:hell": "Clothing: pale linen",
+   "farbe:lila": "Clothing: purple",
+   "umgang:blumen": "Works with flowers",
+   "umgang:papier": "Works with paper and books",
+   "umgang:gebaeck": "Works with cakes and pastry",
+   "umgang:tiere": "Spends a lot of time with animals",
+   "umgang:musik": "Works with music",
+   "umgang:holz": "Works with wood",
+   "kein:hut": "Wears no hat",
+   "kein:muetze": "Wears no peaked cap",
+   "kein:brille": "Wears no glasses",
+   "kein:bart": "Has no beard",
+   "kein:schal": "Wears no scarf",
+   "kein:kind": "Is not a child",
+   "kein:gross": "Is not especially tall",
+   "ort": "Was {wo} {zeit}",
+   "entlastet": "It was not: {namen}",
+   "gelogen": "Claims to have been {wo}, and that is not true",
+   "gelogen_ausser": "Claims to have been {wo}, and that is not true. Really there: {namen}"
+  },
+  "spur": {
+   "farbe:rot": {
+    "was": "faden",
+    "farbe": "#b8505f",
+    "name": "A thread of wool: red or pink",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:orange": {
+    "was": "faden",
+    "farbe": "#c26a34",
+    "name": "A thread of wool: orange",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:gelb": {
+    "was": "faden",
+    "farbe": "#d9a92c",
+    "name": "A thread of wool: yellow",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:gruen": {
+    "was": "faden",
+    "farbe": "#4f7a52",
+    "name": "A thread of wool: green",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:blau": {
+    "was": "faden",
+    "farbe": "#3f5f92",
+    "name": "A thread of wool: blue",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:braun": {
+    "was": "faden",
+    "farbe": "#7a5f45",
+    "name": "A thread of wool: brown",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:schwarz": {
+    "was": "faden",
+    "farbe": "#22262e",
+    "name": "A thread of wool: black",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:grau": {
+    "was": "faden",
+    "farbe": "#6f7a84",
+    "name": "A thread of wool: grey",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:hell": {
+    "was": "faden",
+    "farbe": "#d8cfbc",
+    "name": "A thread of wool: pale linen",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "farbe:lila": {
+    "was": "faden",
+    "farbe": "#7b4a6b",
+    "name": "A thread of wool: purple",
+    "text": "It is caught on a rough spot. Someone snagged a jacket or a dress here."
+   },
+   "haar:hell": {
+    "was": "haar",
+    "farbe": "#d8d2c6",
+    "name": "A pale hair",
+    "text": "Grey, almost white. There is nothing dark about it."
+   },
+   "haar:dunkel": {
+    "was": "haar",
+    "farbe": "#2a1d14",
+    "name": "A dark hair",
+    "text": "Dark to the very tip. Not a bit of grey."
+   },
+   "kind": {
+    "was": "schuhabdruck",
+    "gross": 0.75,
+    "name": "A very small footprint",
+    "text": "It is shorter than your hand. Only a child has feet that small."
+   },
+   "umgang:blumen": {
+    "was": "bluete",
+    "name": "A petal and damp soil",
+    "text": "Freshly cut. People who work with flowers carry this about on their shoes."
+   },
+   "umgang:papier": {
+    "was": "stiftstummel",
+    "name": "A pencil stub",
+    "text": "Sharpened short, with glue on the end. Someone who handles paper all day keeps it behind one ear."
+   },
+   "umgang:gebaeck": {
+    "was": "kruemel",
+    "name": "Buttery crumbs",
+    "text": "Quite fresh. People who bake or serve cake always have these on their apron."
+   },
+   "umgang:tiere": {
+    "was": "haar",
+    "farbe": "#9a6a3a",
+    "name": "A short animal hair",
+    "text": "Fox-brown and bristly, not human. It must have come from a sleeve that strokes a lot of animals."
+   },
+   "umgang:musik": {
+    "was": "stimmgabel",
+    "name": "A tuning fork",
+    "text": "It still hums when you tap it. Only someone who lives with music carries one of these."
+   },
+   "umgang:holz": {
+    "was": "splitter",
+    "name": "A wood shaving",
+    "text": "It smells of fresh wood. People who plane or carve lose these wherever they go."
+   }
+  },
+  "ruf": [
+   [
+    0,
+    "New in the lane"
+   ],
+   [
+    1,
+    "Has an eye for it"
+   ],
+   [
+    3,
+    "Asks the right people",
+    "taschen"
+   ],
+   [
+    6,
+    "Knows every front door"
+   ],
+   [
+    10,
+    "Is greeted in the street",
+    "melone"
+   ],
+   [
+    15,
+    "Is called before anything happens"
+   ],
+   [
+    22,
+    "Hears the grass grow",
+    "stroh"
+   ],
+   [
+    30,
+    "Reads in shop windows"
+   ],
+   [
+    40,
+    "The memory of the old town",
+    "weiss"
+   ],
+   [
+    55,
+    "Legend of Färbergasse"
+   ]
+  ]
+ }
 }

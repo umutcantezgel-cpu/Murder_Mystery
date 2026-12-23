@@ -23,6 +23,8 @@ import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
+import 'faelle.dart';
+import 'fallblatt.dart';
 import 'jpeg.dart';
 import 'karte.dart';
 import 'leben.dart';
@@ -57,7 +59,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
   int _zeile = 0;
 
   ({String titel, String text, bool sitz})? _tafel;
-  (Gefallen, Schritt)? _griff;
+
+  /// Der Handgriff, der gerade offen ist, und was danach zu sagen ist.
+  ({Map<String, Object?> szene, Gespraech? Function() danach})? _griff;
+
+  /// Womit das Notizbuch aufgeht.
+  int _blatt = 0;
 
   String? _zettel;
   Timer? _zettelZeit;
@@ -98,6 +105,18 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
           gehoertIhnen: l.altstadt_gehoert_ihnen,
           keineZeit: l.altstadt_keine_zeit,
           abwinken: [l.altstadt_abwinken_1, l.altstadt_abwinken_2, l.altstadt_abwinken_3],
+          fallAnnehmen: l.altstadt_fall_annehmen,
+          fallFangAn: l.altstadt_fall_fang_an,
+          fallGesehen: (du) => du ? l.altstadt_fall_gesehen_du('{zeit}') : l.altstadt_fall_gesehen('{zeit}'),
+          fallWoWaren: (du) => du ? l.altstadt_fall_wo_du('{zeit}') : l.altstadt_fall_wo('{zeit}'),
+          fallSieWaren: (du) => du ? l.altstadt_fall_sie_du : l.altstadt_fall_sie,
+          fallSicher: (alles) => alles ? l.altstadt_fall_sicher : l.altstadt_fall_sicher_offen,
+          fallJa: (du) => du ? l.altstadt_fall_ja_du : l.altstadt_fall_ja,
+          fallNochNicht: l.altstadt_fall_nicht,
+          fallSpurAuftrag: l.altstadt_fall_spur,
+          fallZuHause: l.altstadt_fall_zuhause,
+          fallWartet: l.altstadt_fall_wartet,
+          und: l.altstadt_und,
         ),
         sichern: (s) => meta.sichereAltstadt(s.toJson()),
       );
@@ -124,7 +143,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused && _frei) auf(Auflagenart.notizbuch);
+    if (state == AppLifecycleState.paused && _frei) notizbuch();
   }
 
   @override
@@ -142,6 +161,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     unawaited(_karte?.dispose());
     leben?.dispose();
     super.dispose();
+  }
+
+  /// Das Notizbuch, aufgeschlagen bei dem, was gerade verfolgt wird.
+  void notizbuch() {
+    _blatt = leben!.faelle.verfolgt ? Notizbuch.fallblatt : 0;
+    auf(Auflagenart.notizbuch);
   }
 
   void auf(Auflagenart a) {
@@ -206,10 +231,13 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         rede(leben!.sieheNach(gefallen, schritt, ort));
       case Erledigen(:final gefallen, :final schritt):
         if (schritt.szene != null) {
-          _griff = (gefallen, schritt);
+          _griff = (szene: schritt.szene!, danach: () => leben!.weiter(gefallen));
           return auf(Auflagenart.handgriff);
         }
         rede(leben!.weiter(gefallen));
+      case Spurensuche():
+        _griff = (szene: leben!.faelle.spurSzene(), danach: leben!.faelle.spurGefunden);
+        auf(Auflagenart.handgriff);
       case Heimgehen():
         auf(Auflagenart.buero);
     }
@@ -307,7 +335,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       case LogicalKeyboardKey.keyC || LogicalKeyboardKey.keyL:
         kamera();
       case LogicalKeyboardKey.keyM || LogicalKeyboardKey.keyN || LogicalKeyboardKey.tab:
-        auf(Auflagenart.notizbuch);
+        notizbuch();
       default:
         return KeyEventResult.ignored;
     }
@@ -399,9 +427,11 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                     alignment: Alignment.topLeft,
                     child: _zettel != null
                         ? Zettel(_zettel!, key: ValueKey(_zettel))
+                        : b.faelle.verfolgt
+                        ? _Fallzeile(b, onTap: notizbuch)
                         : b.verfolgt == null
                         ? const SizedBox.shrink()
-                        : _Auftragszeile(b, onTap: () => auf(Auflagenart.notizbuch)),
+                        : _Auftragszeile(b, onTap: notizbuch),
                   ),
                 ),
                 const SizedBox(width: MMass.s8),
@@ -422,7 +452,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
             bottom: 24 + 10,
             child: MitTaste(
               taste: amPc ? const MTaste('M', pad: 'Y', hell: true) : null,
-              child: RundKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, gross: true, zahl: b.offene.isEmpty ? null : b.offene.length, onTap: () => auf(Auflagenart.notizbuch)),
+              child: RundKnopf(key: const ValueKey('notizbuch'), icon: Icons.menu_book_rounded, text: l.altstadt_notizbuch, gross: true, zahl: switch (b.offene.length + (b.faelle.fall == null ? 0 : 1)) { 0 => null, final n => n }, onTap: notizbuch),
             ),
           ),
         ],
@@ -438,6 +468,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       NeuigkeitArt.sache => (Icons.assignment_return_rounded, l.altstadt_neu_sache),
       NeuigkeitArt.kleid => (Icons.checkroom_rounded, l.altstadt_neu_kleid),
       NeuigkeitArt.bekannt => (Icons.favorite_rounded, l.altstadt_neu_bekannt),
+      NeuigkeitArt.klient => (Icons.door_front_door_rounded, l.altstadt_fall_neu),
+      NeuigkeitArt.fall => (Icons.verified_rounded, l.altstadt_fall_geloest),
+      NeuigkeitArt.ruf => (Icons.military_tech_rounded, l.altstadt_fall_ruf),
     };
     return Positioned(
       top: MediaQuery.paddingOf(context).top + 72,
@@ -473,6 +506,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                           Text(kopf, style: t.leise),
                           Text(n.titel, style: t.zwischentitel.copyWith(color: f.akzentHell)),
                           if (n.text.isNotEmpty) Text(n.text, style: t.text.copyWith(fontSize: 16, height: 1.35)),
+                          if (n.art == NeuigkeitArt.fall) Fallsterne(leben!.stand.geloest.last.sterne),
                         ],
                       ),
                     ),
@@ -494,12 +528,12 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
     Auflagenart.ansehen => _ansehTafel(context),
     Auflagenart.buero => _buero(context),
     Auflagenart.gehen => _gehen(context),
-    Auflagenart.notizbuch => Notizbuch(leben: leben!, onZu: () => auf(Auflagenart.keine)),
+    Auflagenart.notizbuch => Notizbuch(leben: leben!, blatt: _blatt, onZu: () => auf(Auflagenart.keine)),
     Auflagenart.handgriff => ColoredBox(
       color: MFarben.von(context).grund,
       child: HandgriffSzene(
-        szene: _griff!.$2.szene!,
-        onFertig: (e) => e.geschafft ? rede(leben!.weiter(_griff!.$1)) : auf(Auflagenart.keine),
+        szene: _griff!.szene,
+        onFertig: (e) => e.geschafft ? rede(_griff!.danach()) : auf(Auflagenart.keine),
         onZurueck: () => auf(Auflagenart.keine),
       ),
     ),
@@ -628,6 +662,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                           ),
                         ),
                       ),
+                    if (fertig && g.schatten != null) ...[const SizedBox(height: MMass.s12), Schattenriss(g.schatten!, groesse: schmal ? 132 : 170, leben: leben!)],
                   ],
                 ),
               ),
@@ -685,7 +720,8 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       const SizedBox(height: MMass.s8),
       Text(l.altstadt_buero_text, style: t.text.copyWith(fontSize: 18, height: 1.45)),
       const SizedBox(height: MMass.s16),
-      MKnopf(key: const ValueKey('schlafen'), text: l.altstadt_bis_morgen, icon: Icons.bedtime_rounded, breit: true, onPressed: schlafe),
+      if (b.faelle.wartetJemand) ...[_klient(context), const SizedBox(height: MMass.s16)],
+      MKnopf(key: const ValueKey('schlafen'), text: l.altstadt_bis_morgen, icon: Icons.bedtime_rounded, art: b.faelle.wartetJemand ? MKnopfArt.zweit : MKnopfArt.haupt, breit: true, onPressed: schlafe),
       if (b.stand.zeit < 2) ...[
         const SizedBox(height: MMass.s8),
         MKnopf(text: b.stand.zeit == 0 ? l.altstadt_bis_daemmerung : l.altstadt_bis_abend, icon: Icons.hourglass_bottom_rounded, art: MKnopfArt.zweit, breit: true, onPressed: () => unawaited(_wechsle(leben!.bleibSitzen, bei: StadtKarte.tuer))),
@@ -699,6 +735,32 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
       const SizedBox(height: MMass.s16),
       MKnopf(text: l.altstadt_weiterbummeln, art: MKnopfArt.leise, breit: true, onPressed: () => auf(Auflagenart.keine)),
     ]);
+  }
+
+  /// Wer in der Detektei mit einem kleinen Fall wartet.
+  Widget _klient(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), a = leben!.faelle.angebot, m = leben!.stadt.leute[a.klient]!;
+    return Container(
+      padding: const EdgeInsets.all(MMass.s12),
+      decoration: BoxDecoration(color: f.flaecheHoch, borderRadius: BorderRadius.circular(MMass.r20), border: Border.all(color: f.akzent, width: 2)),
+      child: Row(
+        children: [
+          ExcludeSemantics(child: Portrait(look: m.look, size: 76, circle: true)),
+          const SizedBox(width: MMass.s12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(leben!.stadt.vorfaelle[a.vorfall]!.titel, style: t.zwischentitel.copyWith(color: f.akzentHell)),
+                Text(l.altstadt_fall_klient(m.name), style: t.text.copyWith(fontSize: 17, height: 1.35)),
+                const SizedBox(height: MMass.s8),
+                MKnopf(key: const ValueKey('fall-anhoeren'), text: l.altstadt_fall_anhoeren, icon: Icons.hearing_rounded, onPressed: () => rede(leben!.faelle.hoereAn())),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _gehen(BuildContext context) {
@@ -721,9 +783,43 @@ class _Auftragszeile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context);
-    final g = leben.verfolgt!, s = leben.schrittVon(g)!, wann = leben.wannGeht(s);
-    final spaeter = wann != null && (wann.tage > 0 || wann.zeit != leben.stand.zeit);
+    final s = leben.schrittVon(leben.verfolgt!)!;
+    return _Kopfzeile(leben, text: s.text, wann: leben.wannGeht(s), onTap: onTap);
+  }
+}
+
+/// Der kleine Fall: wen man als Nächstes fragt oder wo man sucht.
+class _Fallzeile extends StatelessWidget {
+  const _Fallzeile(this.leben, {required this.onTap});
+  final Stadtleben leben;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), n = leben.faelle.naechster, von = n?.hinweis.von;
+    return _Kopfzeile(
+      leben,
+      text: n == null
+          ? l.altstadt_fall_wer
+          : von == null
+          ? l.altstadt_fall_suche(leben.faelle.vorfall.ortsname)
+          : l.altstadt_fall_frag(Fallbuch.gebeugt(leben.stadt.leute[von]!.name)),
+      wann: n?.wann,
+      onTap: onTap,
+    );
+  }
+}
+
+class _Kopfzeile extends StatelessWidget {
+  const _Kopfzeile(this.leben, {required this.text, required this.wann, required this.onTap});
+  final Stadtleben leben;
+  final String text;
+  final ({int tage, int zeit})? wann;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context), w = wann;
     return ExcludeFocus(
       child: Material(
         color: f.flaeche.withValues(alpha: 0.88),
@@ -740,8 +836,8 @@ class _Auftragszeile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(s.text, maxLines: 3, overflow: TextOverflow.ellipsis, style: t.text.copyWith(fontSize: 15, height: 1.25)),
-                if (spaeter) Text(l.altstadt_wieder(wannText(l, leben, wann)), style: t.leise.copyWith(color: f.akzentHell, fontSize: 14)),
+                Text(text, maxLines: 3, overflow: TextOverflow.ellipsis, style: t.text.copyWith(fontSize: 15, height: 1.25)),
+                if (w != null && (w.tage > 0 || w.zeit != leben.stand.zeit)) Text(l.altstadt_wieder(wannText(l, leben, w)), style: t.leise.copyWith(color: f.akzentHell, fontSize: 14)),
               ],
             ),
           ),
@@ -750,4 +846,3 @@ class _Auftragszeile extends StatelessWidget {
     );
   }
 }
-
