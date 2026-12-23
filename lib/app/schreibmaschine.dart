@@ -19,6 +19,7 @@ class Schreibmaschine extends ChangeNotifier {
   static final Schreibmaschine instanz = Schreibmaschine._();
 
   EditableTextState? _feld;
+  String _platzhalter = '';
   bool _umschalten = false;
   int _zeile = 1, _spalte = 0;
   double _mitte = 0;
@@ -53,6 +54,7 @@ class Schreibmaschine extends ChangeNotifier {
     if (feld == null || feld.widget.readOnly) return false;
     if (identical(feld, _feld)) return true;
     _feld = feld;
+    _platzhalter = feld.context.findAncestorWidgetOfExactType<TextField>()?.decoration?.hintText ?? '';
     _umschalten = false;
     _waehle(1, 0);
     return true;
@@ -66,7 +68,7 @@ class Schreibmaschine extends ChangeNotifier {
 
   /// Das Feld ist weg oder hat den Fokus verloren.
   void pruefe() {
-    if (offen && !identical(textfeld, _feld)) schliesse();
+    if (_feld != null && !identical(textfeld, _feld)) schliesse();
   }
 
   void _waehle(int zeile, int spalte) {
@@ -255,7 +257,7 @@ class _SchreibmaschinenTischState extends State<SchreibmaschinenTisch> with Sing
   }
 
   void _fokus() {
-    if (!_m.offen || _geplant) return;
+    if (_m._feld == null || _geplant) return;
     _geplant = true;
     scheduleMicrotask(() {
       _geplant = false;
@@ -304,13 +306,12 @@ class _Maschine extends StatelessWidget {
     // Auf niedrigen Fenstern schrumpft die Maschine, damit das Feld darüber sichtbar bleibt.
     final t = math.min(52.0, math.min((platz.width - 80) / _spalten, platz.height * 0.42 / reihen.length));
     final breite = t * _spalten;
-    final feld = m._feld!.context.findAncestorWidgetOfExactType<TextField>();
     return Material(
       type: MaterialType.transparency,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Bogen(wert: m._feld!.textEditingValue, platzhalter: feld?.decoration?.hintText ?? '', code: m._code, breite: breite * 0.78),
+          _Bogen(wert: m._feld!.textEditingValue, platzhalter: m._platzhalter, code: m._code, breite: breite * 0.78),
           CustomPaint(
             painter: const _GehaeuseMaler(),
             child: Padding(

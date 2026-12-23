@@ -177,6 +177,20 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
     await tester.pump();
     expect(maschine.offen, isFalse);
+
+    // Verschwindet die Seite samt Feld, geht die Maschine mit.
+    await druecke(a);
+    expect(find.text('Fertig'), findsWidgets);
+    await tester.pumpWidget(MaterialApp(
+      theme: buildMordakteTheme(),
+      locale: const Locale('de'),
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
+      builder: (context, kind) => Tastatur(zurueck: () async => true, child: kind!),
+      home: Scaffold(body: MKnopf(text: 'Neu', onPressed: () {})),
+    ));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Fertig'), findsNothing);
   });
 
   testWidgets('Vor der Wahl führt A zur ersten Karte, nicht zu „Zurück“ oder einem Schalter', (tester) async {

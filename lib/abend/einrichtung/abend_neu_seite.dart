@@ -75,6 +75,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   bool _aktenFehler = false;
   _Schritt _schritt = _Schritt.akte;
   String? _akteId;
+  String? _blick;
   Spielweise? _weise;
 
   _Geladen? _geladen;
@@ -130,6 +131,14 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
   }
 
   AkteInfo? get _akte => _akten?.where((a) => a.id == _akteId).firstOrNull;
+
+  /// Die Akte, über der gerade der Zeiger oder die Wahl der Tasten steht; sonst die gewählte.
+  AkteInfo? get _betrachtet => _akten?.where((a) => a.id == _blick).firstOrNull ?? _akte;
+
+  void _blicke(String id, bool drauf) {
+    final neu = drauf ? id : (_blick == id ? null : _blick);
+    if (neu != _blick) setState(() => _blick = neu);
+  }
 
   /// Lädt die gewählte Akte (einmal je Akte) und baut Sitzung und Einstellungen.
   void _sichereLaden() {
@@ -362,9 +371,10 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
               marke: l.abend_schritt(nummer, _Schritt.values.length),
               titel: titel,
               untertitel: untertitel,
-              linkeSpalte: switch (_akte) {
-                final akte? when _schritt != _Schritt.akte && MRahmen.doppelseite(context) =>
-                  _GewaehlteAkte(akte: akte, weise: _weiseName(l), zettel: !letzter),
+              linkeSpalte: switch (_schritt == _Schritt.akte ? _betrachtet : _akte) {
+                final akte? when MRahmen.doppelseite(context) => _schritt == _Schritt.akte
+                    ? _AkteVorschau(akte: akte)
+                    : _GewaehlteAkte(akte: akte, weise: _weiseName(l), zettel: !letzter),
                 _ => null,
               },
               // Die Schritte als Registerreiter der Fallmappe.
@@ -416,7 +426,16 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (var i = 0; i < akten.length; i++)
-              _AkteWahl(akte: akten[i], nr: i + 1, gewaehlt: akten[i].id == _akteId, onTap: () => _waehleAkte(akten[i].id)),
+              MouseRegion(
+                onEnter: (_) => _blicke(akten[i].id, true),
+                onExit: (_) => _blicke(akten[i].id, false),
+                child: Focus(
+                  canRequestFocus: false,
+                  skipTraversal: true,
+                  onFocusChange: (drauf) => _blicke(akten[i].id, drauf),
+                  child: _AkteWahl(akte: akten[i], nr: i + 1, gewaehlt: akten[i].id == _akteId, onTap: () => _waehleAkte(akten[i].id)),
+                ),
+              ),
           ],
         );
       case _Schritt.spielweise:
@@ -906,6 +925,78 @@ class _Fehler extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: MKnopf(text: l.abend_nochmal, art: MKnopfArt.zweit, onPressed: nochmal),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Blick in eine Akte, bevor sie gewählt ist: Foto, Zeitpunkt und zwei Stimmungssätze.
+/// Folgt auf dem breiten Bildschirm dem Zeiger und der Wahl der Tasten.
+class _AkteVorschau extends StatefulWidget {
+  const _AkteVorschau({required this.akte});
+
+  final AkteInfo akte;
+
+  @override
+  State<_AkteVorschau> createState() => _AkteVorschauState();
+}
+
+class _AkteVorschauState extends State<_AkteVorschau> {
+  final _lagen = <String, AkteLage>{};
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_lies());
+  }
+
+  @override
+  void didUpdateWidget(_AkteVorschau alt) {
+    super.didUpdateWidget(alt);
+    if (alt.akte.id != widget.akte.id) unawaited(_lies());
+  }
+
+  Future<void> _lies() async {
+    final id = widget.akte.id;
+    if (_lagen.containsKey(id)) return;
+    final lage = (await AkteAuszug.laden(id)).lage;
+    if (mounted && lage != null) setState(() => _lagen[id] = lage);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final akte = widget.akte, lage = _lagen[akte.id];
+    return AnimatedSwitcher(
+      duration: MBewegung.normal(context),
+      layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...vorher, ?aktuell]),
+      child: Column(
+        key: ValueKey((akte.id, lage != null)),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s16),
+            child: AkteTatortfoto(akte: akte, seitenverhaeltnis: 8 / 5, neigung: -0.022, klammer: true, beschriftung: akte.titel),
+          ),
+          if (lage != null)
+            MBlatt(
+              art: PapierArt.notiz,
+              linien: false,
+              neigung: 0.012,
+              samen: 87,
+              padding: const EdgeInsets.fromLTRB(40, 14, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (lage.datum.isNotEmpty) Text(lage.datum, style: MPapierSchrift.maschine.copyWith(fontSize: 13, height: 1.35, color: MRoh.stempelRot)),
+                  for (final satz in lage.atmosphaere.take(2))
+                    Padding(
+                      padding: const EdgeInsets.only(top: MMass.s8),
+                      child: Text(satz, style: MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.15)),
+                    ),
+                ],
+              ),
+            ),
         ],
       ),
     );
