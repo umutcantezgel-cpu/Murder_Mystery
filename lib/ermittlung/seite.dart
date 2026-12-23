@@ -44,6 +44,7 @@ import 'karte.dart';
 import 'laden.dart';
 import 'lampe.dart';
 import 'rueckblick.dart';
+import 'siegel.dart';
 import 'stand.dart';
 import 'verhoer.dart';
 import 'wand.dart';
@@ -244,11 +245,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Das Kapitel beginnt mit seinem Titel, groß wie im Kino; danach der Vorspann.
   late bool _titelbild = !_stand.weiss('m_vorspann');
 
+  /// Will man das Kapitel unter Siegel lösen? Das gibt es nur allein.
+  late bool _siegel = _stand.mitSiegel;
+
   /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
   late final Future<void> _ersteStimme = _holeStimme();
   Future<void> _beginne() async {
     await _ersteStimme;
     if (!mounted || !_titelbild) return;
+    if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
     void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
     final lief = _rueckblick(danach: () {
@@ -482,6 +487,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     ]) {
       if (getan) _meta.setzeGeschichte(tat.tat);
     }
+    if (_stand.siegelHeil) _meta.setzeGeschichte(siegelTat(_k.id));
     _verliehen = verlieheneAbzeichen(_meta, widget.geladen.alle).difference(vorher);
   }
 
@@ -1105,6 +1111,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             if (szene.weg case final weg?)
               Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: weg, text: l.gemeinsam_weghoeren)),
           ],
+          if (_stand.mitSiegel) SiegelWacht(stand: _stand),
           if (_runde != null && (gast != null || zettel != null))
             Positioned(
               left: breit ? 28 : MMass.s12,
@@ -1138,7 +1145,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       child: MFilmszene(
         onTippen: _beginne,
         figuren: Titelkarte(oben: l.geschichte_kapitel_zu(_k.nr), titel: Titelkarte.schrift(context, _k.titel), unten: _k.untertitel),
-        text: StimmenZeile(kapitel: _k.id),
+        text: _runde != null
+            ? StimmenZeile(kapitel: _k.id)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
+                  StimmenZeile(kapitel: _k.id),
+                ],
+              ),
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
           MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _beginne),
@@ -1193,6 +1208,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                     _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, taste: breit ? 'O' : null, onTap: ruhig ? _orte : null),
                   ],
                 ),
+                if (_stand.mitSiegel && _gang == null) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: SiegelMarke(stand: _stand)),
                 if (r != null && _gang == null)
                   Padding(
                     padding: const EdgeInsets.only(top: MMass.s8),

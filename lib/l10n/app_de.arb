@@ -7038,6 +7038,64 @@
   "@abzeichen_radio_text": {
     "description": "Abzeichen der langen Geschichte"
   },
+  "siegel_wahl": "Unter goldenem Siegel lösen",
+  "@siegel_wahl": {
+    "description": "Auswahl auf der Titelseite eines Kapitels: freiwillig schwerer"
+  },
+  "siegel_an": "Unter goldenem Siegel",
+  "@siegel_an": {
+    "description": "Die Auswahl ist getroffen"
+  },
+  "siegel_regel": "Keine Hilfe, beim {n}. Fehler bricht es. Hält es, klebt es für immer auf dem Foto.",
+  "@siegel_regel": {
+    "description": "Regel des goldenen Siegels",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "siegel_hilfe": "Hilfe (bricht das Siegel)",
+  "@siegel_hilfe": {
+    "description": "Knopf und Umschlag, solange das goldene Siegel hält"
+  },
+  "siegel_haelt": "Das Siegel hält noch {n, plural, =1{einen Fehler} other{{n} Fehler}} aus.",
+  "@siegel_haelt": {
+    "description": "Zustand des goldenen Siegels",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "siegel_letzter": "Noch ein Fehler, dann bricht das Siegel.",
+  "@siegel_letzter": {
+    "description": "Zustand des goldenen Siegels"
+  },
+  "siegel_gebrochen": "Das Siegel ist gebrochen. Der Fall geht trotzdem weiter.",
+  "@siegel_gebrochen": {
+    "description": "Zustand des goldenen Siegels"
+  },
+  "siegel_geschafft": "Das goldene Siegel hat gehalten",
+  "@siegel_geschafft": {
+    "description": "Abspann eines Kapitels"
+  },
+  "abzeichen_siegel": "Ohne Netz",
+  "@abzeichen_siegel": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_siegel_text": "Löse ein Kapitel unter goldenem Siegel.",
+  "@abzeichen_siegel_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_siegelkranz": "Siegelbewahrer",
+  "@abzeichen_siegelkranz": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_siegelkranz_text": "Löse zwanzig Kapitel unter goldenem Siegel.",
+  "@abzeichen_siegelkranz_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

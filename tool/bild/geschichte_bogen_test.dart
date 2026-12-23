@@ -21,6 +21,7 @@ import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/rueckblick.dart';
 import 'package:mordakte/ermittlung/seite.dart';
+import 'package:mordakte/ermittlung/siegel.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/ermittlung/wand.dart';
@@ -34,6 +35,7 @@ import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/party/erzaehler_szene.dart' show Titelkarte;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -337,8 +339,26 @@ void main() {
         await t.pump(const Duration(milliseconds: 60));
         await t.pump(const Duration(milliseconds: 460));
       });
+      // Das goldene Siegel: heil, mit Rissen, gebrochen; auf der Titelseite; im Umschlag.
+      await bild('siegel', vor('ravensmoor_01', (context) => Center(child: Wrap(spacing: 28, runSpacing: 28, alignment: WrapAlignment.center, children: [const Goldsiegel(blass: true, groesse: 150), for (var i = 0; i <= ErmittlungsStand.siegelFehler; i++) Goldsiegel(risse: i, groesse: 150), for (var i = 0; i <= ErmittlungsStand.siegelFehler; i++) Goldsiegel(risse: i, groesse: 46)]))));
+      for (final an in const [false, true]) {
+        await bild('siegel_wahl_${an ? 1 : 0}', vor('ravensmoor_01', (context) => MFilmszene(figuren: Titelkarte(oben: 'Kapitel 1', titel: Titelkarte.schrift(context, 'Die Nacht davor'), unten: 'Ein Hof im Schnee'), text: SiegelWahl(an: an, onWahl: (_) {}), aktionen: [MKnopf(text: 'Weiter', onPressed: () {})])));
+      }
+      {
+        final s = mitten('ravensmoor_01', 3)..merke(ErmittlungsStand.siegelMerkmal);
+        await bild('siegel_wacht', vor('ravensmoor_01', (_) => Stack(fit: StackFit.expand, children: [ZieleFenster(stand: s, onZu: () {}, onNotizbuch: () {}), SiegelWacht(stand: s)])), vorher: () async {
+          for (var n = 0; n < 3; n++) {
+            s.entdeckt('probe');
+            await t.pump(const Duration(milliseconds: 16));
+            await t.pump(const Duration(milliseconds: 700));
+            await t.pump(const Duration(milliseconds: 500));
+            await bildJetzt('siegel_wacht_$n');
+            await t.pump(const Duration(seconds: 3));
+          }
+        });
+      }
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
-      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke(ErmittlungsStand.siegelMerkmal)..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
         final graph = kapitel[id]!.daten.kanon.graph;
         final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();

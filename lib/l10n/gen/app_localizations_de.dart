@@ -7655,6 +7655,54 @@ class LDe extends L {
   String get abzeichen_radio_text => 'Höre alle Folgen des Nachtradios.';
 
   @override
+  String get siegel_wahl => 'Unter goldenem Siegel lösen';
+
+  @override
+  String get siegel_an => 'Unter goldenem Siegel';
+
+  @override
+  String siegel_regel(int n) {
+    return 'Keine Hilfe, beim $n. Fehler bricht es. Hält es, klebt es für immer auf dem Foto.';
+  }
+
+  @override
+  String get siegel_hilfe => 'Hilfe (bricht das Siegel)';
+
+  @override
+  String siegel_haelt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Fehler',
+      one: 'einen Fehler',
+    );
+    return 'Das Siegel hält noch $_temp0 aus.';
+  }
+
+  @override
+  String get siegel_letzter => 'Noch ein Fehler, dann bricht das Siegel.';
+
+  @override
+  String get siegel_gebrochen =>
+      'Das Siegel ist gebrochen. Der Fall geht trotzdem weiter.';
+
+  @override
+  String get siegel_geschafft => 'Das goldene Siegel hat gehalten';
+
+  @override
+  String get abzeichen_siegel => 'Ohne Netz';
+
+  @override
+  String get abzeichen_siegel_text => 'Löse ein Kapitel unter goldenem Siegel.';
+
+  @override
+  String get abzeichen_siegelkranz => 'Siegelbewahrer';
+
+  @override
+  String get abzeichen_siegelkranz_text =>
+      'Löse zwanzig Kapitel unter goldenem Siegel.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }

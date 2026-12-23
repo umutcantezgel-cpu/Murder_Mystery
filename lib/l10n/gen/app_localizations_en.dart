@@ -7624,6 +7624,54 @@ class LEn extends L {
       'Listen to every episode of the night radio.';
 
   @override
+  String get siegel_wahl => 'Solve under the golden seal';
+
+  @override
+  String get siegel_an => 'Under the golden seal';
+
+  @override
+  String siegel_regel(int n) {
+    return 'No hints, and mistake number $n breaks it. If it holds, it stays on the photo forever.';
+  }
+
+  @override
+  String get siegel_hilfe => 'Hint (breaks the seal)';
+
+  @override
+  String siegel_haelt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more mistakes',
+      one: 'one more mistake',
+    );
+    return 'The seal can take $_temp0.';
+  }
+
+  @override
+  String get siegel_letzter => 'One more mistake and the seal breaks.';
+
+  @override
+  String get siegel_gebrochen =>
+      'The seal is broken. The case goes on all the same.';
+
+  @override
+  String get siegel_geschafft => 'The golden seal held';
+
+  @override
+  String get abzeichen_siegel => 'No Safety Net';
+
+  @override
+  String get abzeichen_siegel_text => 'Solve a chapter under the golden seal.';
+
+  @override
+  String get abzeichen_siegelkranz => 'Keeper of the Seals';
+
+  @override
+  String get abzeichen_siegelkranz_text =>
+      'Solve twenty chapters under the golden seal.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

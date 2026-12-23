@@ -12913,6 +12913,78 @@ abstract class L {
   /// **'Höre alle Folgen des Nachtradios.'**
   String get abzeichen_radio_text;
 
+  /// Auswahl auf der Titelseite eines Kapitels: freiwillig schwerer
+  ///
+  /// In de, this message translates to:
+  /// **'Unter goldenem Siegel lösen'**
+  String get siegel_wahl;
+
+  /// Die Auswahl ist getroffen
+  ///
+  /// In de, this message translates to:
+  /// **'Unter goldenem Siegel'**
+  String get siegel_an;
+
+  /// Regel des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Hilfe, beim {n}. Fehler bricht es. Hält es, klebt es für immer auf dem Foto.'**
+  String siegel_regel(int n);
+
+  /// Knopf und Umschlag, solange das goldene Siegel hält
+  ///
+  /// In de, this message translates to:
+  /// **'Hilfe (bricht das Siegel)'**
+  String get siegel_hilfe;
+
+  /// Zustand des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Das Siegel hält noch {n, plural, =1{einen Fehler} other{{n} Fehler}} aus.'**
+  String siegel_haelt(int n);
+
+  /// Zustand des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Fehler, dann bricht das Siegel.'**
+  String get siegel_letzter;
+
+  /// Zustand des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Das Siegel ist gebrochen. Der Fall geht trotzdem weiter.'**
+  String get siegel_gebrochen;
+
+  /// Abspann eines Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Das goldene Siegel hat gehalten'**
+  String get siegel_geschafft;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Netz'**
+  String get abzeichen_siegel;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse ein Kapitel unter goldenem Siegel.'**
+  String get abzeichen_siegel_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Siegelbewahrer'**
+  String get abzeichen_siegelkranz;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse zwanzig Kapitel unter goldenem Siegel.'**
+  String get abzeichen_siegelkranz_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

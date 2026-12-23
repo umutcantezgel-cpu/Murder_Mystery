@@ -398,6 +398,17 @@ class ErmittlungsStand extends ChangeNotifier {
 
   int get hilfenGesamt => _hilfen.values.fold(0, (a, b) => a + b);
 
+  // --- Goldenes Siegel ---------------------------------------------------------
+
+  /// Mit diesem Fehler bricht das Siegel; eine Hilfe bricht es sofort.
+  static const siegelFehler = 3;
+  static const siegelMerkmal = 'siegel:gold';
+
+  /// Liegt auf diesem Kapitel ein Siegel, heil oder nicht?
+  bool get mitSiegel => weiss(siegelMerkmal);
+  int get siegelRisse => !mitSiegel ? 0 : (hilfenGesamt > 0 ? siegelFehler : math.min(fehler, siegelFehler));
+  bool get siegelHeil => mitSiegel && siegelRisse < siegelFehler;
+
   // --- Ereignisse, Bericht, Ende -----------------------------------------------
 
   /// Was als Nächstes geschieht.

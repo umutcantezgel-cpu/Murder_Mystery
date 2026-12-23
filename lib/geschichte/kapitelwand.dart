@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../ermittlung/rueckblick.dart' show zeigeRueckblick;
+import '../ermittlung/siegel.dart' show Goldsiegel;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
@@ -26,7 +27,7 @@ sealed class Wandbild {
 }
 
 class Kapitelbild extends Wandbild {
-  const Kapitelbild({required super.schluessel, required super.titel, required super.text, required super.onTap, required this.id, required this.nr, required this.offen, required this.naechstes, this.frisch = false, this.sterne});
+  const Kapitelbild({required super.schluessel, required super.titel, required super.text, required super.onTap, required this.id, required this.nr, required this.offen, required this.naechstes, this.frisch = false, this.sterne, this.siegel = false});
 
   /// Kennung des Kapitels, zugleich der Name seines Fotos.
   final String id;
@@ -38,6 +39,9 @@ class Kapitelbild extends Wandbild {
 
   /// Sterne aus dem Bericht, wenn das Kapitel gelöst ist.
   final int? sterne;
+
+  /// Unter goldenem Siegel gelöst.
+  final bool siegel;
 
   static String pfad(String id) => 'assets/kapitel/$id.webp';
 
@@ -257,6 +261,7 @@ class _SofortbildState extends State<_Sofortbild> {
           ),
         ),
         if (k.sterne case final n?) Positioned(right: 5, bottom: 4, child: Sternreihe(n, groesse: 21)),
+        if (k.siegel) const Positioned(right: 4, top: 4, child: Goldsiegel(groesse: 38)),
         if (k.naechstes)
           Positioned(
             left: 0,
@@ -341,12 +346,12 @@ class Kapitelfoto extends StatelessWidget {
 
 /// Ein Sofortbild für sich allein, mit dem Titel des Kapitels auf dem Rand.
 class Fotoabzug extends StatelessWidget {
-  const Fotoabzug(this.id, {super.key, required this.titel, required this.breite, this.sterne, this.frisch = false, this.winkel = -0.018});
+  const Fotoabzug(this.id, {super.key, required this.titel, required this.breite, this.sterne, this.siegel = false, this.frisch = false, this.winkel = -0.018});
 
   final String id, titel;
   final double breite, winkel;
   final int? sterne;
-  final bool frisch;
+  final bool frisch, siegel;
 
   @override
   Widget build(BuildContext context) {
@@ -364,6 +369,7 @@ class Fotoabzug extends StatelessWidget {
             child: Stack(fit: StackFit.expand, children: [
               Kapitelfoto(id, frisch: frisch),
               if (sterne case final n?) Positioned(right: 10, bottom: 8, child: Sternreihe(n, groesse: 34)),
+              if (siegel) Positioned(right: 10, top: 10, child: Goldsiegel(groesse: breite * 0.17)),
             ]),
           ),
           Padding(
@@ -423,7 +429,7 @@ class _InDerHand extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Fotoabzug(bild.id, titel: bild.titel, breite: breite, sterne: bild.sterne),
+                    Fotoabzug(bild.id, titel: bild.titel, breite: breite, sterne: bild.sterne, siegel: bild.siegel),
                     const SizedBox(height: MMass.s32),
                     Text('${l.geschichte_kapitel_zu(bild.nr)}  ·  $dauer', style: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
                     const SizedBox(height: MMass.s8),

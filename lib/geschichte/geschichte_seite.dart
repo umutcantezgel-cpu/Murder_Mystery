@@ -11,6 +11,7 @@ import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
+import 'abzeichen.dart' show siegelTat;
 import 'geschichte.dart';
 import 'kapitelwand.dart';
 import 'nachtradio.dart';
@@ -581,6 +582,7 @@ class _Kapitelliste extends StatelessWidget {
       naechstes: k.id == s.weiter?.id,
       frisch: sterne == null && !angefangen,
       sterne: sterne,
+      siegel: s.meta.geschichteGetan(siegelTat(k.id)),
       onTap: !offen
           ? null
           : () => zeigeKapitelbild(
