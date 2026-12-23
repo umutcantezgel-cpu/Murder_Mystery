@@ -105,6 +105,9 @@ class GastKontext {
   /// ab dem Finale für alle (öffentlich).
   List<String> get erzaehlerTexte => privat['erzaehler'] is List ? jTexte(privat['erzaehler']) : jTexte(v['erzaehler']);
 
+  /// `w` für eine Detektivin; für einen Detektiv und in der Lobby `null` (die Figur aus dem Kanon).
+  String? get detektivGeschlecht => v['detektivGeschlecht'] is String ? v['detektivGeschlecht'] as String : null;
+
   /// Wer gerade leitet („Weiter“) und vorliest, wie im Raum
   /// (`SchlosskellerRaum.vorleser`): der Erzähler-Sitz, solange er verbunden
   /// ist, sonst der Detektiv-Sitz, sonst der Gastgeber. In der Lobby niemand.
@@ -171,7 +174,7 @@ class GastKontext {
   }
 
   /// Aussehen einer Figur für Fotoabzüge (`null`: Schattenriss).
-  LookDef? aussehen(String? id) => onlineAussehen(daten, id);
+  LookDef? aussehen(String? id) => onlineAussehen(daten, id, detektiv: detektivGeschlecht);
 
   /// Kennung der Detektivfigur der Akte (das Gerät auf dem Detektiv-Sitz spielt sie).
   String? get detektivId => onlineDetektivId(daten);
@@ -229,7 +232,7 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
       return _rollen(c);
     // Einstimmung (A-063): Vorgeschichte und Vorstellung vor Vorspiel und Diashow (gast_einstimmung.dart).
     case 'intro' when gastEinstimmungSchritt(c) != null:
-      return _abschnitt(c, rundenMarke, gastEinstimmungTitel(c, gastEinstimmungSchritt(c)!), [GastEinstimmung(kontext: c)],
+      return _abschnitt(c, rundenMarke, gastEinstimmungTitel(c, gastEinstimmungSchritt(c)!), [?gastVorstellungAmRand(c), GastEinstimmung(kontext: c)],
           mitErzaehlertext: false, vorleserKarte: false, weiter: false, aktionen: gastEinstimmungAktionen(c));
     // Langer Abend (M7b): erst das Vorspiel, dann die Diashow (gast_rundgang.dart).
     case 'intro' when gastRundgang(c) != null:

@@ -788,6 +788,7 @@ class SchlosskellerRaum implements AbendRaum {
       if (p == null && _sitze.rollen != null) 'rollen': _sitze.rollen,
       if (p != null) ...{
         'rollen': p.spiel.einstellungen.rollen,
+        if (p.spiel.einstellungen.detektiv == 'w') 'detektivGeschlecht': 'w',
         'restMinuten': p.restMinuten, 'marken': p.marken,
         if (vorleserSitz) ...{
           'erzaehlerLiest': fenster.isNotEmpty,

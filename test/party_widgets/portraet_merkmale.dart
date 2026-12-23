@@ -6,7 +6,7 @@ import 'package:mordakte/game/scene/figur_rig.dart';
 import 'package:mordakte/ui/widgets/portrait.dart' show traegtKrawatte;
 
 // Der Detektiv im Druck (w und m) kommt aus der App, die die Porträts der Erzählerakte zeichnet.
-export 'package:mordakte/party/druck_portraets.dart' show detektivLook, detektivinHaar;
+export 'package:mordakte/party/druck_portraets.dart' show detektivLook;
 
 /// Trägt die Büste eine Krawatte? Dieselbe Regel, nach der [PortraitPainter] zeichnet.
 bool krawatte(FigurAussehen a) => traegtKrawatte(a);

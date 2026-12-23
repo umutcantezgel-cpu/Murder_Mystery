@@ -97,25 +97,32 @@ class _AkteSeiteState extends State<AkteSeite> {
                 }
                 final akte = liste[index];
                 final breit = MRahmen.doppelseite(context);
+                final werkzeuge = [
+                  if (akte.hat('steckbriefe'))
+                    MKnopf(
+                      text: l.detektei_akte_steckbriefe,
+                      art: MKnopfArt.zweit,
+                      icon: Icons.badge_outlined,
+                      onPressed: () => context.go(Routes.steckbriefeVon(akte.id)),
+                    ),
+                  if (akte.druckbar)
+                    MKnopf(
+                      text: l.detektei_druck_pdfs,
+                      art: MKnopfArt.zweit,
+                      icon: Icons.print_rounded,
+                      ganzeWorte: true,
+                      onPressed: () => context.go(Routes.druckmappeVon(akte.id)),
+                    ),
+                ];
+                final vorher = breit && werkzeuge.isNotEmpty
+                    ? Padding(padding: const EdgeInsets.only(top: MMass.s24), child: _VorbereitenBlatt(akte: akte, knoepfe: werkzeuge))
+                    : null;
                 return MRahmen(
                   linkeSpalte: breit ? _Deckblatt(akte: akte, index: index) : null,
                   aktionen: [
                     zurueck,
-                    if (akte.hat('steckbriefe'))
-                      MKnopf(
-                        text: l.detektei_akte_steckbriefe,
-                        art: MKnopfArt.zweit,
-                        icon: Icons.badge_outlined,
-                        onPressed: () => context.go(Routes.steckbriefeVon(akte.id)),
-                      ),
-                    if (akte.druckbar)
-                      MKnopf(
-                        text: l.detektei_druck_pdfs,
-                        art: MKnopfArt.zweit,
-                        icon: Icons.print_rounded,
-                        ganzeWorte: true,
-                        onPressed: () => context.go(Routes.druckmappeVon(akte.id)),
-                      ),
+                    // Auf der Doppelseite stehen sie rechts, sonst schöben sie das Deckblatt aus dem Bild.
+                    if (!breit) ...werkzeuge,
                     MKnopf(
                       text: l.detektei_akte_spielen,
                       icon: Icons.play_arrow_rounded,
@@ -130,12 +137,13 @@ class _AkteSeiteState extends State<AkteSeite> {
                         future: _auszug,
                         builder: (context, snap) {
                           final a = snap.data;
-                          if (a == null || a.leer) return const SizedBox.shrink();
+                          if (a == null || a.leer) return vorher ?? const SizedBox.shrink();
                           final lage = a.lage;
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               if (lage != null) ...[SizedBox(height: breit ? MMass.s16 : MMass.s32), _LageBlatt(akte: akte, lage: lage)],
+                              ?vorher,
                               WahrheitenBlatt(akte: akte.id, siegel: akteSigel(akte)),
                               if (a.personen.isNotEmpty || a.opfer != null) ...[
                                 const SizedBox(height: MMass.s32),
@@ -193,7 +201,8 @@ class _Deckblatt extends StatelessWidget {
         const SizedBox(height: MMass.s16),
         AkteMarken(akte: akte),
         KostprobeKnopf(akte: akte.id),
-        EinladungKnopf(akte: akte.id, titel: akte.titel),
+        // Auf der Doppelseite liegt sie rechts bei den Vorbereitungen.
+        if (!MRahmen.doppelseite(context)) EinladungKnopf(akte: akte.id, titel: akte.titel),
       ],
     );
     return LayoutBuilder(
@@ -239,6 +248,31 @@ class _Deckblatt extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Was sich vor dem Abend tun lässt, als Streifen auf der rechten Seite der Doppelseite.
+class _VorbereitenBlatt extends StatelessWidget {
+  const _VorbereitenBlatt({required this.akte, required this.knoepfe});
+
+  final AkteInfo akte;
+  final List<Widget> knoepfe;
+
+  @override
+  Widget build(BuildContext context) => MBlatt(
+        art: PapierArt.notiz,
+        linien: false,
+        neigung: 0.004,
+        samen: akteSamen(akte.id) + 5,
+        padding: const EdgeInsets.fromLTRB(22, 18, 22, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            MBlattKopf(zeile: L.of(context).detektei_akte_vorher),
+            Wrap(spacing: MMass.s12, runSpacing: MMass.s8, children: knoepfe),
+            Align(alignment: Alignment.centerLeft, child: EinladungKnopf(akte: akte.id, titel: akte.titel)),
+          ],
+        ),
+      );
 }
 
 /// „Die Lage“: ein Formblatt mit Schauplatz, Anlass und Zeitpunkt; die Stimmung

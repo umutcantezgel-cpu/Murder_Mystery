@@ -94,6 +94,9 @@ class Dia {
 class Diashow {
   Diashow._(this.akte, this.dias, {this.trocken = false});
 
+  /// Bilder, deren Regie im Programm steht (Einstimmung).
+  factory Diashow.ausBildern(String akte, List<Dia> dias, {bool trocken = false}) => Diashow._(akte, List.unmodifiable(dias), trocken: trocken);
+
   final String akte;
 
   /// Alle Bilder ohne das Wetter der Akte: Der Abend beginnt trocken, Regen und
@@ -313,3 +316,8 @@ Set<String> _pfadSpurOrte(Kanon kanon) {
   final ueberall = je.reduce((a, b) => a.intersection(b));
   return alle.difference(ueberall);
 }
+
+/// Was kein Bild von sich aus zeigen darf (R15): Sperrorte und Ziel-Räume nur, wenn der vorgelesene
+/// Text den Raum nennt, Orte mit Spuren einzelner Pfade nie. Auch für die Bilder zur Einstimmung.
+({Set<String> orte, Set<String> spurOrte, Set<String> raeume}) diaSperren(Kanon kanon) =>
+    (orte: _sperrorte(kanon), spurOrte: _pfadSpurOrte(kanon), raeume: _zielRaeume(kanon));

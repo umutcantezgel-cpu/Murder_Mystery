@@ -4379,6 +4379,9 @@ class LDe extends L {
   }
 
   @override
+  String get detektei_akte_vorher => 'Vor dem Abend';
+
+  @override
   String get detektei_akte_steckbriefe => 'Steckbriefe & Übersicht';
 
   @override

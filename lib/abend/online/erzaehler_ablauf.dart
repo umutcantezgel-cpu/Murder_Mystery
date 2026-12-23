@@ -88,7 +88,7 @@ class _ErzaehlerPultOnlineState extends State<ErzaehlerPultOnline> {
           // Langer Abend (M7b): Der Erzähler sieht den Streifzug des Detektivs, nur lesend.
           final weg = s.dienst.ansicht['streifzug'];
           final streifzug = weg is Map
-              ? StreifzugZuschauer(daten: s.daten, weg: jMap(weg), uhrzeit: s.rundenUhrzeit, person: s.personAmTisch)
+              ? StreifzugZuschauer(daten: s.daten, weg: jMap(weg), uhrzeit: s.rundenUhrzeit, person: s.personAmTisch, detektivGeschlecht: s.einstellungen.detektiv)
               : null;
           return PartyRahmen(
             marke: anklage ? s.ui('ui.anklage.marke') : s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
@@ -149,7 +149,7 @@ class _ErzaehlerPultOnlineState extends State<ErzaehlerPultOnline> {
                     key: ValueKey('pult-paket-${s.runde}'),
                     paket: paket,
                     person: s.personAmTisch,
-                    aussehen: (id) => onlineAussehen(s.daten, id),
+                    aussehen: (id) => onlineAussehen(s.daten, id, detektiv: s.einstellungen.detektiv),
                     offen: s.phase == PartyPhase.gespraeche,
                   ),
               ],

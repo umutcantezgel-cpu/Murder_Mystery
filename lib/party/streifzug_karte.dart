@@ -97,6 +97,7 @@ class StreifzugKarte extends AbendKarte {
     super.start,
     super.klasse,
     super.detektivName,
+    super.detektivGeschlecht,
     this.onMarke,
     this.ansprechen = '',
   }) {

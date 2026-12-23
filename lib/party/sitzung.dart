@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../game/detektiv_look.dart';
 import 'daten.dart';
 import 'einfluss_sicht.dart';
 import 'erzaehler_begleitung.dart';
@@ -341,7 +342,9 @@ class PartySitzung extends ChangeNotifier {
   Color figurFarbe(String id) => Color(int.parse((figur(id)['colorCode'] as String).substring(1), radix: 16) | 0xFF000000);
 
   /// Aussehen einer Figur für Porträts und Fotoabzüge (aus `look` und Farbcode).
-  LookDef figurAussehen(String id) => _aussehen[id] ??= LookDef.fromJson(renderLook(figur(id)));
+  LookDef figurAussehen(String id) => id == (kanon.figurenJson['detektiv'] as Map)['id']
+      ? _aussehen['$id-${einstellungen.detektiv}'] ??= detektivLook(figur(id), einstellungen.detektiv)
+      : _aussehen[id] ??= LookDef.fromJson(renderLook(figur(id)));
   final Map<String, LookDef> _aussehen = {};
 
   /// Name am Tisch: Spielername, sonst Figurenname.

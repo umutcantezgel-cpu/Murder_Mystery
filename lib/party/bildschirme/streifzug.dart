@@ -99,6 +99,9 @@ abstract class StreifzugAbend implements Listenable {
   SzenenKlasse? klasse(BuildContext context);
   String get detektivName;
 
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend.
+  String? get detektivGeschlecht;
+
   /// Inhalt der Karte „Rundenstart“ (Erzähltext, Uhr); `null`: keine.
   Widget? rundenstart(BuildContext context);
 }
@@ -174,6 +177,8 @@ class SitzungsStreifzug implements StreifzugAbend {
   SzenenKlasse? klasse(BuildContext context) => KlasseWirkung.diesesGeraets(context, s);
   @override
   String get detektivName => s.personAmTisch((s.kanon.figurenJson['detektiv'] as Map)['id'] as String);
+  @override
+  String get detektivGeschlecht => s.einstellungen.detektiv;
   @override
   Widget? rundenstart(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -353,6 +358,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       start: hier == null ? null : (hier.x, hier.y),
       klasse: a.klasse(context),
       detektivName: a.detektivName,
+      detektivGeschlecht: a.detektivGeschlecht,
       onMarke: _marke,
       ansprechen: streifzugTexte(context).streifzug_ansprechen,
     )..bewegungReduziert = MediaQuery.disableAnimationsOf(context);

@@ -170,6 +170,8 @@ class GastStreifzug implements StreifzugAbend {
 
   @override
   String get detektivName => c.nameVon(c.ichId);
+  @override
+  String? get detektivGeschlecht => c.detektivGeschlecht;
 
   @override
   Widget? rundenstart(BuildContext context) => null;
@@ -226,9 +228,12 @@ Widget? gastStreifzugStatus(GastKontext c) {
 /// Treffpunkt oder sein Ermittlungsort im Keller), darunter ein Satz dazu. Sie
 /// nimmt keine Eingabe an und meldet nichts.
 class StreifzugZuschauer extends StatefulWidget {
-  const StreifzugZuschauer({super.key, required this.daten, required this.weg, required this.uhrzeit, required this.person, this.welt});
+  const StreifzugZuschauer({super.key, required this.daten, required this.weg, required this.uhrzeit, required this.person, this.detektivGeschlecht, this.welt});
 
   final PartyDaten daten;
+
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend.
+  final String? detektivGeschlecht;
 
   /// Öffentliche Ansicht `streifzug` des Raums.
   final Map<String, Object?> weg;
@@ -283,6 +288,7 @@ class _StreifzugZuschauerState extends State<StreifzugZuschauer> {
     if (alt != null) WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(alt.dispose()));
     _stelle = schluessel;
     return _karte = AbendKarte(widget.daten, w.welt, w.szenarien,
+        detektivGeschlecht: widget.detektivGeschlecht,
         lage: WeltLage(lang: true, uhr: Uhrzeit.parse(widget.uhrzeit)), ebene: ebene, start: ebene == kellerEbene && punkt == null ? null : punkt)
       ..bewegungReduziert = MediaQuery.disableAnimationsOf(context);
   }

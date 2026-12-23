@@ -71,7 +71,7 @@ class IntroBildschirm extends StatelessWidget {
     final zumBild = kennungen.indexWhere((k) => show.nrFuer(k) == nr);
     final letztes = nr >= n - 1;
     final beschriftung = s.ui('ui.intro.bild', {'nr': '${nr + 1}', 'anzahl': '$n'});
-    final bild = DiashowAnsicht(key: const ValueKey('intro-diashow'), daten: s.daten, nr: nr, beschriftung: beschriftung);
+    final bild = DiashowAnsicht(key: const ValueKey('intro-diashow'), daten: s.daten, nr: nr, detektiv: s.einstellungen.detektiv, beschriftung: beschriftung);
     final breit = MRahmen.doppelseite(context);
     final zaehler = Padding(
       padding: const EdgeInsets.only(top: 4, bottom: 12),

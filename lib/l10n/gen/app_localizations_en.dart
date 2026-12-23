@@ -4365,6 +4365,9 @@ class LEn extends L {
   }
 
   @override
+  String get detektei_akte_vorher => 'Before the evening';
+
+  @override
   String get detektei_akte_steckbriefe => 'Character profiles & overview';
 
   @override
