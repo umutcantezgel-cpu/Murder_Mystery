@@ -313,7 +313,7 @@ class _WahlZeileState extends State<WahlZeile> {
 /// zuhört, im Halbdunkel daneben; die Plätze bleiben das ganze Gespräch über gleich. Unten steht
 /// der Satz. Am Ende zeigt die Szene, was neu im Notizbuch steht.
 class Lesung extends StatefulWidget {
-  const Lesung({super.key, this.titel, this.marke, this.bild, required this.zeilen, this.neu = const [], this.stimme, this.kopf, required this.sprecher, required this.ich, required this.onFertig});
+  const Lesung({super.key, this.titel, this.marke, this.bild, required this.zeilen, this.neu = const [], this.davor, this.stimme, this.kopf, required this.sprecher, required this.ich, required this.onFertig});
 
   final String? titel;
 
@@ -330,6 +330,9 @@ class Lesung extends StatefulWidget {
   final Widget? kopf;
   final List<Zeile> zeilen;
   final List<Fakt> neu;
+
+  /// Was man selbst gerade gesagt hat und worauf die erste Zeile antwortet.
+  final Zeile? davor;
   final Sprecher? Function(String wer) sprecher;
   final Sprecher ich;
   final VoidCallback onFertig;
@@ -404,7 +407,7 @@ class _LesungState extends State<Lesung> {
   /// Wer bis zur aktuellen Zeile links und rechts Platz genommen hat. Der Spieler sitzt links, alle
   /// anderen wechseln sich rechts ab; ohne ihn sprechen zwei von beiden Seiten.
   (String?, String?) _plaetze() {
-    String? links = widget.zeilen.any((z) => z.wer == 'ich') ? 'ich' : null, rechts, letzter;
+    String? links = widget.davor?.wer == 'ich' || widget.zeilen.any((z) => z.wer == 'ich') ? 'ich' : null, rechts, letzter;
     for (final z in widget.zeilen.take(_da)) {
       final w = z.wer;
       if (w == null || _wer(w) == null) continue;
@@ -430,7 +433,7 @@ class _LesungState extends State<Lesung> {
     final jetzt = gezeigt.isEmpty || _funde ? null : gezeigt.last;
     final wer = _wer(jetzt?.wer);
     final (links, rechts) = _plaetze();
-    final vorher = [...gezeigt.take(gezeigt.length - (jetzt == null ? 0 : 1))];
+    final vorher = [?widget.davor, ...gezeigt.take(gezeigt.length - (jetzt == null ? 0 : 1))];
     final alt = _funde ? const <Zeile>[] : (_alles ? vorher : vorher.skip(math.max(0, vorher.length - 1)).toList());
 
     Widget szene(bool klingt) => MFilmszene(

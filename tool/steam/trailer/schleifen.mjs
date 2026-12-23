@@ -17,17 +17,19 @@ const ziel = path.join(repo, 'steam/bilder/beschreibung', ordner);
 
 /// Name: Ausschnitte [Szene, ab Sekunde, Länge], hintereinander.
 const schleifen = {
-  tatort: [['01_ravensmoor', 0.5, 4]],
-  gespraech: [['02_gespraech', 1.4, 4]],
-  akten: [['05_nachtexpress', 0.8, 1.6], ['06_blue_palm', 0.6, 1.6], ['07_sendeschluss', 0.4, 1.6]],
-  anklage: [['09_anklage', 0.4, 3.2]],
+  tatort: [['02_herrenhaus', 0.2, 2.2], ['03_toter', 0.1, 2.2]],
+  gespraech: [['04_verhoer', 0.4, 4.5]],
+  haende: [['05_spuren', 0.3, 4.2]],
+  fallwand: [['06_fallwand', 0.3, 4]],
+  akten: [['07_nachtexpress', 0.5, 1.4], ['08_blue_palm', 0.5, 1.4], ['09_sendeschluss', 0.5, 1.4]],
+  anklage: [['11_anklage', 1.2, 3]],
 };
 
 const szenen = [...new Set(Object.values(schleifen).flat().map(([s]) => s))];
 await fs.mkdir(roh, { recursive: true });
 await fs.mkdir(ziel, { recursive: true });
 if (!process.argv.includes('schnitt')) {
-  await lauf('flutter', ['test', `--dart-define=SPRACHE=${sprache}`, 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SZENE: szenen.join(','), ZIEL: roh, OHNE_TEXT: '1' }, maxBuffer: 1 << 26 });
+  await lauf('flutter', ['test', '--no-pub', 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SPRACHE: sprache, SZENE: szenen.join(','), ZIEL: roh, OHNE_TEXT: '1' }, maxBuffer: 1 << 26 });
 }
 
 let summe = 0;

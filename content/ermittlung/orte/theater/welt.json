@@ -1,0 +1,9 @@
+{
+ "format": "welt/1",
+ "akte": "theater",
+ "hinweis": "Kleines Theater am Markt.",
+ "aussen": [
+  "markt"
+ ],
+ "kulisse": "altstadt"
+}

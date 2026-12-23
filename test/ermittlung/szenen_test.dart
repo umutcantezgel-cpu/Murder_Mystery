@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/fenster.dart';
 import 'package:mordakte/ermittlung/fundstelle.dart';
 import 'package:mordakte/ermittlung/gespraech.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../abend/online_hilfe.dart' show zeigeImThema;
@@ -73,6 +75,37 @@ void main() {
       expect(gegriffen, ['g5']);
     });
   }
+
+  testWidgets('Ein falscher Bericht bleibt offen, ein richtiger wird gestempelt und geht dann weiter', (t) async {
+    final k = Kapitel({
+      'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
+      'start': 'a',
+      'bericht': {
+        'titel': 'Bericht', 'saetze': ['Es war {wer}.'],
+        'luecken': {'wer': {'liste': 'leute', 'wort': 1}},
+        'listen': {'leute': [{'text': 'Pell'}, {'text': 'Silas'}]},
+      },
+    });
+    final s = ErmittlungsStand(k, gemeinsam: const {}, mitgebracht: const {});
+    var fertig = 0;
+    await zeigeImThema(t, (_) => Scaffold(body: BerichtFenster(stand: s, onRichtig: () => fertig++, onZu: () {})), groesse: const Size(390, 844));
+    await warte(t, 4);
+    await t.tap(find.text('Pell'));
+    await warte(t, 4);
+    await t.tap(find.byIcon(Icons.task_alt_rounded));
+    await warte(t, 40);
+    expect(fertig, 0);
+    await t.tap(find.byKey(const ValueKey('luecke-wer')));
+    await warte(t, 4);
+    await t.tap(find.text('Silas'));
+    await warte(t, 4);
+    await t.tap(find.byIcon(Icons.task_alt_rounded));
+    await warte(t, 10);
+    expect(fertig, 0);
+    expect(find.byType(MStempel), findsOneWidget);
+    await warte(t, 40);
+    expect(fertig, 1);
+  });
 
   test('Das Zeichen am Anhänger passt zum Handgriff, auf Deutsch und Englisch', () {
     expect(griffZeichen('Den obersten Zettel lesen'), griffZeichen('Read the top note'));
