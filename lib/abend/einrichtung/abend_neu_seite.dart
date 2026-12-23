@@ -7,7 +7,7 @@ import 'package:mordakte_core/runden.dart' show Abendfassung, AbstecherOrt, Kart
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
-import '../../detektei/akte_bausteine.dart' show akteSigel, akteTonText;
+import '../../detektei/akte_bausteine.dart' show AkteTatortfoto, akteSigel, akteTonText;
 import '../../detektei/akten.dart';
 import '../../karten/katalog_laden.dart';
 import '../../karten/widgets/deck_zeile.dart';
@@ -362,6 +362,11 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
               marke: l.abend_schritt(nummer, _Schritt.values.length),
               titel: titel,
               untertitel: untertitel,
+              linkeSpalte: switch (_akte) {
+                final akte? when _schritt != _Schritt.akte && MRahmen.doppelseite(context) =>
+                  _GewaehlteAkte(akte: akte, weise: _weiseName(l), zettel: !letzter),
+                _ => null,
+              },
               // Die Schritte als Registerreiter der Fallmappe.
               kopf: MRegisterSchritte(
                 namen: namen,
@@ -393,6 +398,13 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
       ),
     );
   }
+
+  String? _weiseName(L l) => switch (_weise) {
+        Spielweise.solo => l.abend_spielweise_solo,
+        Spielweise.eigene => l.abend_spielweise_eigene,
+        Spielweise.reihum => l.abend_spielweise_reihum,
+        null => null,
+      };
 
   Widget _inhalt(BuildContext context, L l) {
     switch (_schritt) {
@@ -486,11 +498,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
                 felder: [
                   (
                     l.abend_start_spielweise,
-                    switch (_weise) {
-                      Spielweise.solo => l.abend_spielweise_solo,
-                      Spielweise.eigene => l.abend_spielweise_eigene,
-                      _ => l.abend_spielweise_reihum,
-                    },
+                    _weiseName(l) ?? l.abend_spielweise_reihum,
                   ),
                   // Online legt die Lobby die Rollen fest, sobald klar ist, wer mitspielt.
                   if (_weise != Spielweise.eigene) (l.abend_start_personen, '${g.werte.rollen}'),
@@ -902,4 +910,46 @@ class _Fehler extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Die gewählte Akte in der linken Spalte des breiten Bildschirms: Tatortfoto, darunter ein
+/// Zettel mit dem Untertitel und, sobald gewählt, der Spielweise.
+class _GewaehlteAkte extends StatelessWidget {
+  const _GewaehlteAkte({required this.akte, required this.weise, required this.zettel});
+
+  final AkteInfo akte;
+  final String? weise;
+
+  /// `false` beim Start: Dort steht rechts schon alles auf dem Deckblatt.
+  final bool zettel;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s16),
+            child: AkteTatortfoto(akte: akte, seitenverhaeltnis: 8 / 5, neigung: -0.022, klammer: true, beschriftung: akte.titel),
+          ),
+          if (zettel)
+            MBlatt(
+              art: PapierArt.notiz,
+              linien: false,
+              neigung: 0.012,
+              samen: 87,
+              padding: const EdgeInsets.fromLTRB(40, 14, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(akte.untertitel, style: MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.2)),
+                  if (weise case final w?) ...[
+                    const SizedBox(height: MMass.s8),
+                    Text(L.of(context).abend_start_spielweise, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.stempelRot, letterSpacing: 1)),
+                    Text(w, style: MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.2, color: MRoh.tinteBlau)),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      );
 }
