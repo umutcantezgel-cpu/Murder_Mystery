@@ -104,6 +104,71 @@
      "erklaerung": "Theo bekommt Schluckauf, sobald ihn jemand ansieht. Darum wollte sie ihn dort heiraten, wo außer dem Nebel niemand zusieht."
     },
     {
+     "art": "handgriff",
+     "titel": "Auf dem Vorderdeck der Möwe",
+     "zeilen": [
+      "Hier hat sie gewartet. Der Schnee war noch nicht weg."
+     ],
+     "erklaerung": "Zwei Fahrkarten, eine gelocht. Hier war alles bereit, nur kein Bräutigam.",
+     "daten": {
+      "id": "vorderdeck",
+      "art": "handgriff",
+      "titel": "Auf dem Vorderdeck der Möwe",
+      "szene": {
+       "titel": "Auf dem Vorderdeck der Möwe",
+       "auftrag": "Hier hat sie gewartet. Der Schnee war noch nicht weg.",
+       "handgriff": "nahaufnahme",
+       "grund": "dielen",
+       "belag": "schnee",
+       "dinge": [
+        {
+         "was": "seil",
+         "x": 20,
+         "y": 76,
+         "gross": 1.4,
+         "text": "Eine Leine, sauber aufgerollt. Hier arbeitet jemand mit Knotenverstand."
+        }
+       ],
+       "funde": [
+        {
+         "was": "fahrkarte",
+         "x": 34,
+         "y": 30,
+         "gross": 1.1,
+         "dreh": -12,
+         "sicht": "pinsel",
+         "id": "karte_ihre",
+         "name": "Eine Fahrkarte, gelocht",
+         "text": "Einmal über den See und zurück. Freitag, sieben Uhr."
+        },
+        {
+         "was": "fahrkarte",
+         "x": 66,
+         "y": 46,
+         "gross": 1.1,
+         "dreh": 9,
+         "sicht": "pinsel",
+         "id": "karte_seine",
+         "name": "Noch eine, nicht gelocht",
+         "text": "Auf der Rückseite steht: „Für T. Falls er rennt.“ Sie lag die ganze Fahrt neben ihr auf der Bank."
+        },
+        {
+         "was": "knopf",
+         "x": 48,
+         "y": 74,
+         "gross": 0.9,
+         "farbe": "3f6fa8",
+         "sicht": "pinsel",
+         "id": "knopf_blau",
+         "name": "Ein blauer Knopf",
+         "text": "Von einem Kleid. An so einem Knopf dreht man, wenn man elf Minuten lang ans Ufer sieht."
+        }
+       ],
+       "ende": "Die Kapitänin steckt die zweite Fahrkarte ein. „Die gilt noch“, sagt sie. „Bei mir gelten die immer.“"
+      }
+     }
+    },
+    {
      "frage": "Wo hat Ingrid gewartet, und wann?",
      "punkte": [
       "Am Freitag um sieben auf der Möwe",
@@ -238,16 +303,36 @@
      "erklaerung": "Fritz hat jede Zeile befolgt, die er hatte. Die wichtigste hatte er nicht."
     },
     {
-     "frage": "Was ist beim Backen schiefgegangen?",
-     "punkte": [
-      "Die Reibe war stumpf",
-      "Zwölf Orangen Schale statt weniger als ein Löffel",
-      "Er hat Zucker und Salz verwechselt",
-      "Er trug die falsche Schürze"
+     "art": "handgriff",
+     "titel": "Der Brief vor dem Brief",
+     "zeilen": [
+      "Fritz hat erst etwas anderes geschrieben. Leg es zusammen."
      ],
-     "loesung": 1,
-     "tipp": "Zähl die Orangen auf dem Einkaufszettel. Und jetzt lies die Hälfte noch einmal.",
-     "erklaerung": "Er wollte es besonders gut machen. Darum hat er alles hineingerieben, was er hatte. Bis zur zwölften Orange."
+     "erklaerung": "Er hat das Blatt zerrissen und danach einen Brief geschrieben, in dem er sich selbst die Schuld gibt. Dabei stand die Lösung schon in seinem ersten.",
+     "daten": {
+      "id": "erster_entwurf",
+      "art": "handgriff",
+      "titel": "Der Brief vor dem Brief",
+      "szene": {
+       "titel": "Der Brief vor dem Brief",
+       "auftrag": "Fritz hat erst etwas anderes geschrieben. Leg es zusammen.",
+       "handgriff": "brief",
+       "teile": 9,
+       "rand": "gerissen",
+       "format": "quer",
+       "text": "Liebe Kummerecke, ich habe mir solche Mühe gegeben.\nEine neue Reibe habe ich gekauft, und eine Schürze.\nVon zwölf Orangen habe ich die ganze Schale genommen,\ndenn sie sollte stolz auf mich sein.\nGesungen habe ich nicht. Mir war nicht danach.",
+       "gruss": "Ihr Fritz O.",
+       "stellen": [
+        {
+         "id": "zwoelf_orangen",
+         "name": "Eine sehr große Mühe",
+         "text": "Zwölf Orangen. In einen Kuchen. Can zieht hörbar die Luft ein.",
+         "worte": "die ganze Schale"
+        }
+       ],
+       "frage": "Woran lag es? Tippe die Stelle an."
+      }
+     }
     },
     {
      "frage": "Was wusste Hanne über ihren Bruder?",
@@ -361,6 +446,71 @@
      "loesung": 1,
      "tipp": "Fünf Gesichter, sechs Schatten. Welches Instrument fehlt seit November?",
      "erklaerung": "Fünf Westen, sechs Schatten und eine Hand, die übrig ist. Man kann jemanden aus einem Bild schneiden. Sein Schatten bleibt stehen."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Geputzt, aber nicht gründlich",
+     "zeilen": [
+      "Wer hat das Bild zuletzt aus dem Rahmen genommen?"
+     ],
+     "erklaerung": "Kein Beschluss, keine Versammlung. Nur ein Junge, der eine Aufgabe bekommen hat und sehr sorgfältig sägt.",
+     "daten": {
+      "id": "glasplatte",
+      "art": "handgriff",
+      "titel": "Geputzt, aber nicht gründlich",
+      "szene": {
+       "titel": "Geputzt, aber nicht gründlich",
+       "auftrag": "Wer hat das Bild zuletzt aus dem Rahmen genommen?",
+       "handgriff": "abdruck",
+       "ding": "foto",
+       "grund": "dielen",
+       "pulver": "schwarz",
+       "abdruecke": [
+        {
+         "x": 30,
+         "y": 62,
+         "person": "eintracht_enkel",
+         "id": "glas_enkel",
+         "name": "Daumen, unten am Rand",
+         "text": "Er klebt ein bisschen. Lakritz."
+        },
+        {
+         "x": 68,
+         "y": 34,
+         "person": "eintracht_posaune",
+         "verwischt": true,
+         "noetig": false,
+         "id": "glas_wisch",
+         "name": "Handballen, mitten im Bild",
+         "text": "Verwischt. Da hat jemand oft über das Glas gestrichen, genau über das Ende rechts."
+        }
+       ],
+       "kartei": [
+        {
+         "id": "eintracht_trompete",
+         "name": "Der Mann mit der Trompete",
+         "text": "Hat das Bild aufgehängt"
+        },
+        {
+         "id": "eintracht_posaune",
+         "name": "Die Frau mit der Posaune",
+         "text": "Probt am längsten"
+        },
+        {
+         "id": "eintracht_enkel",
+         "name": "Der Enkel der Trompete",
+         "text": "Vierzehn, bastelt gern"
+        },
+        {
+         "id": "eintracht_trommel",
+         "name": "Der Mann mit der Trommel",
+         "text": "Fasst angeblich nie etwas an"
+        }
+       ],
+       "frage": "Zu wem gehört der Daumen?",
+       "ende": "Im Werkraum des Jungen liegt noch ein schmaler Streifen Rahmen. Und ein schwarzer Umschlag mit einer Eule."
+      }
+     }
     },
     {
      "frage": "Was glaubt Wilma seit November?",
@@ -515,6 +665,38 @@
      "erklaerung": "Vierundsechzig passt durch zweiundsiebzig, und acht bleiben für die Finger. Die Erwachsenen haben nur über das Zimmer im ersten Stock geredet. Niemand hat Emmi gefragt."
     },
     {
+     "art": "auswahl",
+     "titel": "Was passt durch Emmis Tür?",
+     "zeilen": [
+      "Die Tür ist zweiundsiebzig Zentimeter breit. Links und rechts müssen noch acht für die Finger bleiben, zusammen. Welche drei Sachen kommen mit?"
+     ],
+     "erklaerung": "Der Stuhl, der Koffer und die Uhr. Der Sonntagsanzug kommt auf einen Bügel. Emmi hat das alles schon vor einem halben Jahr ausgerechnet.",
+     "daten": {
+      "id": "tuer_emmi",
+      "art": "auswahl",
+      "titel": "Was passt durch Emmis Tür?",
+      "text": [
+       "Die Tür ist zweiundsiebzig Zentimeter breit. Links und rechts müssen noch acht für die Finger bleiben, zusammen. Welche drei Sachen kommen mit?"
+      ],
+      "hilfen": [
+       "Zweiundsiebzig weniger acht sind vierundsechzig.",
+       "Der Sessel passt nur ohne Finger. Das will keiner."
+      ],
+      "loesung": [
+       0,
+       2,
+       3
+      ],
+      "optionen": [
+       "Opas Stuhl mit Rädern: vierundsechzig",
+       "Der Ohrensessel aus dem Heim: siebzig",
+       "Der Koffer: fünfundvierzig",
+       "Die Uhr vom Nachttisch: zwölf",
+       "Der Schrank mit den Sonntagsanzügen: neunzig"
+      ]
+     }
+    },
+    {
      "frage": "Wie kam die Hälfte in den Karton?",
      "punkte": [
       "Emmi hat sie selbst abgeschnitten",
@@ -656,6 +838,69 @@
      "loesung": 0,
      "tipp": "Wer kommt seit April nicht mehr zum Kegeln? Und wer hatte danach immer Bauchweh?",
      "erklaerung": "Herr Hagedorn hat gelesen, dass er Abschied nehmen muss. Also hat er Abschied genommen. Von allem, der Reihe nach."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Ein Block, der einfach so daliegt",
+     "zeilen": [
+      "Frau Doktor geht Kaffee holen. Halte die Lampe schräg."
+     ],
+     "erklaerung": "Ein Gemüse, ein Ausrufezeichen und ein Lachen. Schlimm sieht anders aus.",
+     "daten": {
+      "id": "rezeptblock",
+      "art": "handgriff",
+      "titel": "Ein Block, der einfach so daliegt",
+      "szene": {
+       "titel": "Ein Block, der einfach so daliegt",
+       "auftrag": "Frau Doktor geht Kaffee holen. Halte die Lampe schräg.",
+       "handgriff": "nahaufnahme",
+       "grund": "papier",
+       "licht": "dunkel",
+       "dinge": [
+        {
+         "was": "fuellfeder",
+         "x": 82,
+         "y": 26,
+         "gross": 1.2,
+         "dreh": 40,
+         "text": "Sie drückt sehr fest auf. Das machen Ärztinnen, damit man es wenigstens fühlen kann, wenn man es schon nicht lesen kann."
+        }
+       ],
+       "funde": [
+        {
+         "was": "durchdruck",
+         "x": 38,
+         "y": 28,
+         "gross": 1.2,
+         "sicht": "lampe",
+         "id": "druck_wort",
+         "name": "Ein Wort mit acht Buchstaben",
+         "text": "Es beginnt mit einem großen Z. Dahinter hat der Stift einen kleinen Kreis gemalt, mit Schichten."
+        },
+        {
+         "was": "durchdruck",
+         "x": 60,
+         "y": 56,
+         "gross": 1.2,
+         "sicht": "lampe",
+         "id": "druck_schluss",
+         "name": "Zwei Zeilen tiefer",
+         "text": "„Alles Gute“, mit einem Ausrufezeichen. Auf ein schlimmes Blatt schreibt niemand ein Ausrufezeichen."
+        },
+        {
+         "was": "durchdruck",
+         "x": 34,
+         "y": 78,
+         "gross": 1.0,
+         "sicht": "lampe",
+         "id": "druck_gesicht",
+         "name": "Ganz unten",
+         "text": "Ein lachendes Gesicht. Sie malt es allen dazu, die gesund sind."
+        }
+       ],
+       "ende": "Frau Doktor Yilmaz kommt mit zwei Tassen zurück. „Hier hat niemand etwas gesehen“, sagt sie zufrieden."
+      }
+     }
     },
     {
      "frage": "Wovon sollte er sich wirklich verabschieden?",
@@ -832,6 +1077,43 @@
      "loesung": 0,
      "tipp": "Zähl nach, wer im Haus wohnt. Bei neun Unterschriften müssen auch kleine Leute dabei sein.",
      "erklaerung": "Sechs Erwachsene bekommt man in diesem Haus nicht zusammen, wenn Frau Adam nicht mitzählt. Der Rest hat Buntstifte."
+    },
+    {
+     "art": "gitter",
+     "titel": "Der neue Wochenplan",
+     "zeilen": [
+      "Alle wollen mit Frau Adam gehen. Damit es keinen Streit gibt, bekommt jeder einen Tag."
+     ],
+     "erklaerung": "Freitag bis Sonntag ist noch frei. Walter sieht sehr lange auf den Plan. „Freitags“, sagt er dann, „komme ich sowieso vorbei.“",
+     "daten": {
+      "id": "wochenplan_adam",
+      "art": "gitter",
+      "titel": "Der neue Wochenplan",
+      "text": [
+       "Alle wollen mit Frau Adam gehen. Damit es keinen Streit gibt, bekommt jeder einen Tag."
+      ],
+      "hilfen": [
+       "Fang mit Frau Okafor an.",
+       "Dann bleibt für das Cello nur noch ein Tag."
+      ],
+      "links": [
+       "Montag",
+       "Dienstag",
+       "Mittwoch",
+       "Donnerstag"
+      ],
+      "rechts": [
+       "Herr Blum",
+       "Die Kinder aus dem ersten Stock",
+       "Die Studentin mit dem Cello",
+       "Frau Okafor"
+      ],
+      "hinweise": [
+       "Das Cello hat montags und dienstags Unterricht.",
+       "Die Kinder gehen am Tag direkt nach Herrn Blum. Er zeigt ihnen vorher, wie man eine Hand hält.",
+       "Frau Okafor hat nur am letzten der vier Tage frei."
+      ]
+     }
     }
    ],
    "ganz": [
@@ -942,6 +1224,76 @@
      "loesung": 0,
      "tipp": "Lies die Karte vom Meer noch einmal. Was muss man erst verdauen?",
      "erklaerung": "Der eine wartete auf eine Antwort, der andere auf eine Entschuldigung. Dazwischen lagen zweihundert Kilometer und eine Schere."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die Satteltasche vom Tandem",
+     "zeilen": [
+      "Sie hängt noch am hinteren Sattel. Räum sie vorsichtig aus."
+     ],
+     "erklaerung": "Rolf wollte ihn auch etwas fragen. Es lag die ganze Zeit in der Tasche, direkt unter Egon.",
+     "daten": {
+      "id": "satteltasche",
+      "art": "handgriff",
+      "titel": "Die Satteltasche vom Tandem",
+      "szene": {
+       "titel": "Die Satteltasche vom Tandem",
+       "auftrag": "Sie hängt noch am hinteren Sattel. Räum sie vorsichtig aus.",
+       "handgriff": "nahaufnahme",
+       "grund": "leinen",
+       "rahmen": "koffer",
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 46,
+         "y": 42,
+         "gross": 1.7,
+         "farbe": "b0483a",
+         "lose": true,
+         "ueber": "foto_ziel",
+         "text": "Ein Halstuch vom Verein. Es hat mehr Gegenwind gesehen als wir alle."
+        },
+        {
+         "was": "schraube",
+         "x": 80,
+         "y": 74,
+         "gross": 1.0,
+         "text": "Eine Schraube, die übrig war. Einunddreißig Jahre lang hat sich keiner getraut zu fragen, wovon."
+        }
+       ],
+       "funde": [
+        {
+         "was": "foto",
+         "x": 46,
+         "y": 44,
+         "gross": 1.2,
+         "dreh": -6,
+         "id": "foto_ziel",
+         "name": "Ein Zielfoto",
+         "text": "Vierter Platz. Rolf reißt die Arme hoch. Hinter seinem Rücken sieht man zwei Finger, die ein Siegeszeichen machen. Mehr sieht man von Egon nie."
+        },
+        {
+         "was": "zettel",
+         "x": 24,
+         "y": 74,
+         "gross": 1.0,
+         "id": "zettel_rolf",
+         "name": "Ein Zettel in Rolfs Schrift",
+         "text": "„Egon fragen, ob er nicht auch mal vorn sitzen will.“ Das Datum ist vom letzten Frühjahr. Er hat es sich nicht mehr getraut."
+        },
+        {
+         "was": "schachtel",
+         "x": 76,
+         "y": 28,
+         "gross": 0.9,
+         "id": "bonbon",
+         "name": "Eine Dose Pfefferminz, zwei Fächer",
+         "text": "Auf dem einen steht R, auf dem anderen E. Das Fach für E ist noch voll."
+        }
+       ],
+       "ende": "Du legst alles wieder hinein. Nur den Zettel nicht. Den legst du oben auf den Helm."
+      }
+     }
     },
     {
      "frage": "Wem bringt Walter das ganze Blatt?",
@@ -1098,6 +1450,28 @@
      "loesung": 0,
      "tipp": "Bei gleicher Punktzahl entscheidet etwas anderes. Es hat mit seinen Witzen zu tun.",
      "erklaerung": "Petra lacht über seine Witze. Das hat der Fußball in all den Jahren nicht ein einziges Mal getan."
+    },
+    {
+     "art": "schloss",
+     "titel": "Das Drehkreuz",
+     "zeilen": [
+      "Es will erst die Reihe und dann den Platz, mit einer Null davor, wo es nötig ist. Nimm den Platz, auf dem noch nie jemand saß."
+     ],
+     "erklaerung": "Es klackt. Platz zwölf ist sauberer als alle anderen, und auf der Lehne klebt ein kleiner Zettel: „Reserviert. Für den Fall.“",
+     "daten": {
+      "id": "drehkreuz",
+      "art": "schloss",
+      "titel": "Das Drehkreuz",
+      "text": [
+       "Es will erst die Reihe und dann den Platz, mit einer Null davor, wo es nötig ist. Nimm den Platz, auf dem noch nie jemand saß."
+      ],
+      "hilfen": [
+       "Es ist Reihe neun.",
+       "Uwe sitzt auf Platz elf."
+      ],
+      "loesung": "0912",
+      "grundfarbe": "4a5560"
+     }
     }
    ],
    "ganz": [
@@ -1223,6 +1597,82 @@
      "loesung": 0,
      "tipp": "Eine Frau kommt erst nach Hause, wenn etwas aufhört zu schlagen.",
      "erklaerung": "Herr Ruck wirft beruflich weg. Aber vierzig Stück, und alle haben getickt. Das hat er nicht übers Herz gebracht."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Vierzigmal Ticken",
+     "zeilen": [
+      "Es ist dunkel in der Garage. Such die kleine mit dem Vogel."
+     ],
+     "erklaerung": "Herr Ruck zieht sie jeden Abend auf, alle vierzig. Er sagt, sie schlafen sonst so schlecht.",
+     "daten": {
+      "id": "garage_ruck",
+      "art": "handgriff",
+      "titel": "Vierzigmal Ticken",
+      "szene": {
+       "titel": "Vierzigmal Ticken",
+       "auftrag": "Es ist dunkel in der Garage. Such die kleine mit dem Vogel.",
+       "handgriff": "nahaufnahme",
+       "grund": "asphalt",
+       "licht": "dunkel",
+       "dinge": [
+        {
+         "was": "uhr",
+         "x": 20,
+         "y": 24,
+         "gross": 1.4,
+         "text": "Vier Uhr achtzehn. Sie ist sich ganz sicher."
+        },
+        {
+         "was": "armbanduhr",
+         "x": 78,
+         "y": 22,
+         "gross": 1.1,
+         "text": "Eine Uhr für das Handgelenk, sechsmal repariert. Der Besitzer kam jedes Mal, um zu reden."
+        },
+        {
+         "was": "uhr",
+         "x": 80,
+         "y": 62,
+         "gross": 1.6,
+         "text": "Die große aus dem Rathaus von Unterschartental. Sie geht vor. Das war dort so gewünscht."
+        },
+        {
+         "was": "tuch",
+         "x": 44,
+         "y": 60,
+         "gross": 1.6,
+         "farbe": "6a6f5a",
+         "lose": true,
+         "ueber": "vogeluhr",
+         "text": "Eine Decke. Herr Ruck hat sie darübergelegt, damit niemand friert."
+        }
+       ],
+       "funde": [
+        {
+         "was": "uhr",
+         "x": 44,
+         "y": 62,
+         "gross": 0.8,
+         "farbe": "5f8f6a",
+         "id": "vogeluhr",
+         "name": "Die kleine mit dem Vogel",
+         "text": "Der Vogel ist aus Messing und hat einen schiefen Schnabel. Sie tickt schneller als die anderen, wie ein Kinderherz."
+        },
+        {
+         "was": "haar",
+         "x": 22,
+         "y": 78,
+         "gross": 0.9,
+         "sicht": "lampe",
+         "id": "lene_innen",
+         "name": "Eine Gravur auf einem losen Deckel",
+         "text": "„Für L., zum Meisterbrief. Falls sie doch noch will.“ Sie wollte immer. Sie wusste nur nicht, dass man sie gefragt hätte."
+        }
+       ],
+       "ende": "In diesem Moment wird es fünf. Du hältst dir die Ohren zu und lachst, und Herr Ruck lacht auch."
+      }
+     }
     }
    ],
    "ganz": [
@@ -1350,6 +1800,35 @@
      "loesung": 1,
      "tipp": "Die vier anderen haben gewartet, dass jemand anruft. Wer?",
      "erklaerung": "Traudl hat nur einen Brief geschrieben, an die Zuverlässigste von allen. Die Zuverlässigste hat gehorcht und ist zu Hause geblieben."
+    },
+    {
+     "art": "reihe",
+     "titel": "Sieben Plätze",
+     "zeilen": [
+      "Setz die Frauen so hin, wie sie an Silvester saßen, von links nach rechts."
+     ],
+     "erklaerung": "So saßen sie, und so wollte Traudl sie wieder sitzen haben. Auch das Loch.",
+     "daten": {
+      "id": "sitzordnung",
+      "art": "reihe",
+      "titel": "Sieben Plätze",
+      "text": [
+       "Setz die Frauen so hin, wie sie an Silvester saßen, von links nach rechts."
+      ],
+      "hilfen": [
+       "Auf dem Foto steht alles von links. „Ich“ ist Marlies.",
+       "Das Loch sitzt neben Traudl."
+      ],
+      "teile": [
+       "Gerda, die heute schlecht hört",
+       "Ilse, die heute alles sagt",
+       "Marlies, die Zuverlässige",
+       "Traudl, die Einladende",
+       "Ein Loch in Form eines Menschen",
+       "Rosi mit den zwei Telefonen",
+       "Annegret, die noch selbst fährt"
+      ]
+     }
     },
     {
      "frage": "Wie viele Frauen sollten an diesem Tisch sitzen?",
@@ -1511,6 +1990,68 @@
      "loesung": 1,
      "tipp": "Vergleiche das Kassenheft mit dem Fahrtenbuch. Beide schreiben über dieselben Handschuhe.",
      "erklaerung": "Frau Nowak tropft auf die Bonbons, und Frau Nowak trägt die roten Handschuhe. Die Kinder waren mit Absicht nass."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Hinter der Eistruhe",
+     "zeilen": [
+      "Jakob Stein nickt. Das heißt: Du darfst nachsehen."
+     ],
+     "erklaerung": "Ein Schirm, ein Handtuch und ein gebügelter Handschuh. So sieht es aus, wenn jemand nichts sagt.",
+     "daten": {
+      "id": "eistruhe",
+      "art": "handgriff",
+      "titel": "Hinter der Eistruhe",
+      "szene": {
+       "titel": "Hinter der Eistruhe",
+       "auftrag": "Jakob Stein nickt. Das heißt: Du darfst nachsehen.",
+       "handgriff": "nahaufnahme",
+       "grund": "fliesen",
+       "dinge": [
+        {
+         "was": "zeitung",
+         "x": 22,
+         "y": 28,
+         "gross": 1.4,
+         "dreh": 8,
+         "text": "Der Stadtanzeiger, jeden Tag einer, nie verkauft. Auf jedem steht oben mit Bleistift: „N.“"
+        },
+        {
+         "was": "tuch",
+         "x": 66,
+         "y": 56,
+         "gross": 1.5,
+         "farbe": "7a8a6a",
+         "lose": true,
+         "ueber": "nowak_handschuh",
+         "text": "Ein Handtuch, warm von der Heizung. Es wird jeden Morgen frisch hingelegt."
+        }
+       ],
+       "funde": [
+        {
+         "was": "handschuh",
+         "x": 66,
+         "y": 58,
+         "gross": 1.2,
+         "farbe": "b0302a",
+         "id": "nowak_handschuh",
+         "name": "Ein roter Handschuh",
+         "text": "Trocken, gebügelt und mit einer Wäscheklammer an einem Zettel: „Lag am neunten Oktober vor dem Fenster. Er tropft nicht mehr.“"
+        },
+        {
+         "was": "zettel",
+         "x": 30,
+         "y": 74,
+         "gross": 1.0,
+         "sicht": "lupe",
+         "id": "anhaenger",
+         "name": "Der Anhänger am Schirm",
+         "text": "Unter den fünfzig Tagen steht ganz klein ein Satz: „Ich könnte auch vor acht reden. Wenn es sein muss.“"
+        }
+       ],
+       "ende": "Du sagst Danke. Es ist sieben Uhr vierzig. Jakob Stein nickt, und dann sagt er: „Bitte.“ Danach muss er sich setzen."
+      }
+     }
     },
     {
      "frage": "Was stand auf der Hälfte, die Frau Nowak gelesen hat?",
@@ -1687,6 +2228,34 @@
      "erklaerung": "Um neun fährt ihr Bus. Um zehn legt die Fähre an. Sie hätten sich um eine Stunde verpasst."
     },
     {
+     "art": "reihe",
+     "titel": "Eine Stunde zu wenig",
+     "zeilen": [
+      "So würde es laufen, wenn Walter hierbliebe. Leg die Zettel nach der Zeit."
+     ],
+     "erklaerung": "Walter sieht sich die Reihe an. Dann nimmt er den ersten Zettel ab und steckt ihn ein. „Dann eben vorher“, sagt er.",
+     "daten": {
+      "id": "eine_stunde",
+      "art": "reihe",
+      "titel": "Eine Stunde zu wenig",
+      "text": [
+       "So würde es laufen, wenn Walter hierbliebe. Leg die Zettel nach der Zeit."
+      ],
+      "hilfen": [
+       "Freitag kommt vor allem anderen.",
+       "Der Bus ist eine Stunde schneller als die Fähre."
+      ],
+      "teile": [
+       "Am Freitag schließt das Reisebüro",
+       "Am dreiundzwanzigsten legt abends die Fähre ab",
+       "Um neun fährt der Bus ins Allgäu",
+       "Um zehn legt die Fähre an",
+       "Drei Leute klingeln, und niemand macht auf",
+       "Am Abend spielt jemand Blockflöte"
+      ]
+     }
+    },
+    {
      "frage": "Bis wann muss Walter bei ihr sein?",
      "punkte": [
       "Bis Silvester",
@@ -1847,6 +2416,27 @@
      "erklaerung": "Braun, klein, gut in Mathe. Seit August wohnt er am Bahnhof und hat die Fahrpläne im Griff."
     },
     {
+     "art": "schloss",
+     "titel": "Krümel kennt die Nummer",
+     "zeilen": [
+      "Am Tor vom Stationsvorsteher hängt ein Zahlenschloss. Krümel bellt dir vor: erst drei mal drei, dann zwei und zwei, dann sieben weniger eins."
+     ],
+     "erklaerung": "Das Tor geht auf. Krümel sieht dich an, als hättest du lange gebraucht. Dann riecht er an deiner Tasche, in der Belas Bild steckt, und wird ganz still.",
+     "daten": {
+      "id": "hundetor",
+      "art": "schloss",
+      "titel": "Krümel kennt die Nummer",
+      "text": [
+       "Am Tor vom Stationsvorsteher hängt ein Zahlenschloss. Krümel bellt dir vor: erst drei mal drei, dann zwei und zwei, dann sieben weniger eins."
+      ],
+      "hilfen": [
+       "Drei mal drei. Zähl mit, er bellt sehr deutlich.",
+       "Neun, vier und sechs."
+      ],
+      "loesung": "946"
+     }
+    },
+    {
      "frage": "Was wollte K. Roth den Eltern wirklich sagen?",
      "punkte": [
       "Dass Bela zu still geworden ist",
@@ -1995,6 +2585,40 @@
      "loesung": 2,
      "tipp": "Er hat die Reise noch am selben Tag abgesagt. Die Karte geht mit „ohne dich“ weiter.",
      "erklaerung": "Nie wieder Italien. Drei Worte. Da bricht einem mehr als der Fuß."
+    },
+    {
+     "art": "zuordnen",
+     "titel": "Horsts Hausaufgaben",
+     "zeilen": [
+      "Er hat nur gelernt, was er wirklich braucht. Verbinde die Wörter."
+     ],
+     "erklaerung": "Fünf Wörter, und damit kommt man durch ganz Italien. Hinter „insieme“ hat Horst ein kleines Ruderboot gemalt.",
+     "daten": {
+      "id": "vokabeln",
+      "art": "zuordnen",
+      "titel": "Horsts Hausaufgaben",
+      "text": [
+       "Er hat nur gelernt, was er wirklich braucht. Verbinde die Wörter."
+      ],
+      "hilfen": [
+       "Luigi stellt jeden Abend zwei „cucchiai“ hin.",
+       "„Insieme“ ist das, was die beiden gerade nicht sind."
+      ],
+      "links": [
+       "il lago",
+       "il cucchiaio",
+       "il tavolo",
+       "ancora",
+       "insieme"
+      ],
+      "rechts": [
+       "der See",
+       "der Löffel",
+       "der Tisch",
+       "noch einmal",
+       "zusammen"
+      ]
+     }
     },
     {
      "frage": "Warum hat auch Ursel wieder abgesagt?",
@@ -2149,6 +2773,34 @@
      "loesung": 1,
      "tipp": "Für so etwas haben die beiden eine Regel unterschrieben.",
      "erklaerung": "Ehrlich und in einem Satz. Genau so sah es aus. Also hat er die Regel geachtet und nicht nachgefragt."
+    },
+    {
+     "art": "reihe",
+     "titel": "Vierzehn Jahre in sechs Karten",
+     "zeilen": [
+      "Ein feuchter Fleck hat die Nummern verwischt. Häng die Karten wieder in die richtige Reihenfolge."
+     ],
+     "erklaerung": "Auf jeder Karte steht ein Zug und ein Satz. Das Schachspiel ist auf der linken Hälfte. Die Freundschaft steht rechts daneben.",
+     "daten": {
+      "id": "postkarten",
+      "art": "reihe",
+      "titel": "Vierzehn Jahre in sechs Karten",
+      "text": [
+       "Ein feuchter Fleck hat die Nummern verwischt. Häng die Karten wieder in die richtige Reihenfolge."
+      ],
+      "hilfen": [
+       "Wann hat Anna noch etwas gesagt?",
+       "Nach dem Aussetzen lernt er kochen."
+      ],
+      "teile": [
+       "Bauer vor. Mir geht es gut.",
+       "Läufer schräg. Anna sagt, du schummelst.",
+       "Springer zurück. Anna ist gestorben.",
+       "Ich setze diesmal aus. Du auch? Danke.",
+       "Dame bleibt stehen. Ich koche jetzt selbst. Es wird essbar.",
+       "Turm nach links. Hier ist es zu still."
+      ]
+     }
     },
     {
      "frage": "Wer hat am Bahnhof fünf Stunden gewartet?",
