@@ -425,21 +425,26 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         final akten = _akten;
         if (_aktenFehler) return _Fehler(text: l.detektei_akten_fehler, nochmal: _leseAkten);
         if (akten == null) return _Laedt(text: l.appLoading);
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var i = 0; i < akten.length; i++)
-              MouseRegion(
-                onEnter: (_) => _blicke(akten[i].id, true),
-                onExit: (_) => _blicke(akten[i].id, false),
-                child: Focus(
-                  canRequestFocus: false,
-                  skipTraversal: true,
-                  onFocusChange: (drauf) => _blicke(akten[i].id, drauf),
-                  child: _AkteWahl(akte: akten[i], nr: i + 1, gewaehlt: akten[i].id == _akteId, onTap: () => _waehleAkte(akten[i].id)),
-                ),
+        final wahl = [
+          for (var i = 0; i < akten.length; i++)
+            MouseRegion(
+              onEnter: (_) => _blicke(akten[i].id, true),
+              onExit: (_) => _blicke(akten[i].id, false),
+              child: Focus(
+                canRequestFocus: false,
+                skipTraversal: true,
+                onFocusChange: (drauf) => _blicke(akten[i].id, drauf),
+                child: _AkteWahl(akte: akten[i], nr: i + 1, gewaehlt: akten[i].id == _akteId, onTap: () => _waehleAkte(akten[i].id)),
               ),
-          ],
+            ),
+        ];
+        if (!MRahmen.doppelseite(context)) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: wahl);
+        // Am PC liegen die Mappen in zwei Spalten: So sind alle Akten auf einen Blick da.
+        return LayoutBuilder(
+          builder: (context, box) {
+            final breite = ((box.maxWidth - MMass.s20) / 2).floorToDouble();
+            return Wrap(spacing: MMass.s20, children: [for (final w in wahl) SizedBox(width: breite, child: w)]);
+          },
         );
       case _Schritt.spielweise:
         return Column(
