@@ -4340,6 +4340,18 @@
   "@rechner_vollbild_aus": {
     "description": "Schalter Vollbild, Bildschirmleser"
   },
+  "rechner_ruhig": "Weniger Bewegung",
+  "@rechner_ruhig": {
+    "description": "Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten"
+  },
+  "rechner_ruhig_an": "Weniger Bewegung ist an",
+  "@rechner_ruhig_an": {
+    "description": "Bildschirmleser, Schalter „Weniger Bewegung“ an"
+  },
+  "rechner_ruhig_aus": "Weniger Bewegung ist aus",
+  "@rechner_ruhig_aus": {
+    "description": "Bildschirmleser, Schalter „Weniger Bewegung“ aus"
+  },
   "rechner_groesse": "Größe der Schrift und Karten",
   "@rechner_groesse": {
     "description": "Regler für die Größe der Oberfläche"

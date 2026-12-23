@@ -8,7 +8,7 @@ import '../stil/eingabe.dart';
 import 'steuergeraet.dart';
 
 /// Die App als Programm am Rechner (Windows, Linux, macOS, Steam Deck):
-/// Vollbild, Größe der Oberfläche, Beenden.
+/// Vollbild, Größe der Oberfläche, weniger Bewegung, Beenden.
 ///
 /// Das Fenster steuert ein eigener, kleiner Kanal in den drei Startprogrammen
 /// (`windows/runner/flutter_window.cpp`, `linux/runner/my_application.cc`,
@@ -21,6 +21,7 @@ class Rechner {
   static const _kanal = MethodChannel('mordakte/fenster');
   static const _schluesselVollbild = 'mordakte.rechner.vollbild';
   static const _schluesselGroesse = 'mordakte.rechner.groesse';
+  static const _schluesselRuhig = 'mordakte.rechner.ruhig';
 
   /// Stufen für „Größe der Oberfläche“.
   static const groessen = [0.85, 1.0, 1.15, 1.3];
@@ -35,6 +36,9 @@ class Rechner {
   final ValueNotifier<bool> vollbild = ValueNotifier(false);
   final ValueNotifier<double> groesse = ValueNotifier(1);
 
+  /// „Weniger Bewegung“: gilt wie die gleichnamige Einstellung des Systems, auch wenn diese aus ist.
+  final ValueNotifier<bool> ruhig = ValueNotifier(false);
+
   /// Einmal beim Start: stellt Vollbild und Größe der letzten Sitzung wieder her.
   /// Beim ersten Start am Rechner beginnt das Spiel im Vollbild.
   Future<void> starten() async {
@@ -48,6 +52,7 @@ class Rechner {
       final p = await SharedPreferences.getInstance();
       final g = p.getDouble(_schluesselGroesse);
       if (g != null && groessen.contains(g)) groesse.value = g;
+      ruhig.value = p.getBool(_schluesselRuhig) ?? false;
       if (aktiv && (p.getBool(_schluesselVollbild) ?? true)) {
         await _fensterBereit();
         await setzeVollbild(true, merken: false);
@@ -94,6 +99,13 @@ class Rechner {
     groesse.value = wert;
     try {
       await (await SharedPreferences.getInstance()).setDouble(_schluesselGroesse, wert);
+    } catch (_) {}
+  }
+
+  Future<void> setzeRuhig(bool wert) async {
+    ruhig.value = wert;
+    try {
+      await (await SharedPreferences.getInstance()).setBool(_schluesselRuhig, wert);
     } catch (_) {}
   }
 
