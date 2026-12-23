@@ -66,6 +66,8 @@ flutter:
     # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_02/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_01/

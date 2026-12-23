@@ -183,11 +183,14 @@ def kapitel(repo, arbeit, *nur):
         if nur and k['id'] not in nur:
             continue
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
+        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör oder Ereignis anders.
+        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse') for x in k.get(art, ()) if x['id'] == name.split('@')[1]
+                     for _, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0]}
         t = {}
         for wo, wer, text in kapitelzeilen(k):
             if wer == 'ich' or not re.search(r'\w', text):
                 continue
-            rolle = besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
+            rolle = besonders.get((wer, text)) or besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
             if not rolle:
                 fehlt.setdefault(k['id'], set()).add(wer)
                 continue
@@ -543,6 +546,7 @@ HERKUNFT = {
     'band': 'highpass=f=150,lowpass=f=5600,equalizer=f=900:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,asoftclip=type=tanh',
     'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
     'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
+    'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
 }
 
 
@@ -551,7 +555,7 @@ def klangbild(x, halbtoene=None):
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
     Tonband), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
-    neben einem). 'alt' spricht langsamer und mit einem leichten Zittern."""
+    neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern."""
     import numpy as np
 
     halbtoene, *art = halbtoene if isinstance(halbtoene, tuple) else (halbtoene,)
@@ -568,8 +572,9 @@ def klangbild(x, halbtoene=None):
         # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
         kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
         kette = next((HERKUNFT[a] for a in art if a in HERKUNFT), kette)
-        if halbtoene or 'alt' in art:
-            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if "alt" in art else 1}:formant=shifted,' + kette
+        langsam = {'alt', 'leise', 'langsam'} & {*art}
+        if halbtoene or langsam:
+            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if langsam else 1}:formant=shifted,' + kette
         # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
         if 'band' in art:
             kette = 'vibrato=f=0.8:d=0.04,' + kette
@@ -577,7 +582,7 @@ def klangbild(x, halbtoene=None):
             kette = 'vibrato=f=5.2:d=0.05,tremolo=f=5.2:d=0.08,' + kette
     roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
     fertig = gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
-    return fertig * 0.8 if 'nah' in art else fertig
+    return fertig * (0.8 if 'nah' in art else 0.7 if 'leise' in art else 1)
 
 
 def gleichlaut(x):

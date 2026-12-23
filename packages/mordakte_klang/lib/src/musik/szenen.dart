@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import '../namen.dart';
 import '../zufall.dart';
 import 'grund.dart';
+import 'instrumente.dart' show filzklavier;
 import 'pult.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
@@ -39,6 +40,10 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_gesang': (_gesang, -22),
   'szene_gesang_hoch': (_gesangHoch, -21),
   'szene_tischglocke': (_tischglocke, -21),
+  'szene_lerche': (_lerche, -23),
+  'szene_geist': (_geist, -19),
+  'szene_handy': (_handy, -24),
+  'szene_piep': (_piep, -23),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -461,9 +466,26 @@ Bus _singt(KlangZufall z, List<(int, double, String)> noten, double schlag) {
   return _raum(p, raum: Raum.neu(2.6, vor: 0.03, dumpf: 0.62, samen: 946), hall: 0.85, nach: 2.2);
 }
 
-/// Nachts im Salon: vier Takte eines Liedes, wie man es auf der Straße pfeift.
+/// „Süße Lerche“, vier Takte eines Liedes, wie man es auf der Straße pfeift.
 /// D-Dur passt zu h-Moll, der Musik von Ravensmoor.
-Bus _gesang(KlangZufall z) => _singt(z, const [(66, 1, 'a'), (67, 1, 'o'), (69, 1, 'a'), (74, 2, 'o'), (73, 1, 'a'), (71, 2, 'e'), (67, 1, 'o'), (69, 3, 'u')], 0.5);
+const _suesseLerche = [(66, 1.0, 'a'), (67, 1.0, 'o'), (69, 1.0, 'a'), (74, 2.0, 'o'), (73, 1.0, 'a'), (71, 2.0, 'e'), (67, 1.0, 'o'), (69, 3.0, 'u')];
+
+/// Nachts im Salon singt jemand.
+Bus _gesang(KlangZufall z) => _singt(z, _suesseLerche, 0.5);
+
+/// Dieselben Töne auf dem Klavier, mit einem Finger und sehr langsam.
+Bus _lerche(KlangZufall z) {
+  const schlag = 0.62;
+  final b = Bus(_n(9.4), ring: false);
+  var t = 0.03;
+  for (final (i, (midi, schlaege, _)) in _suesseLerche.indexed) {
+    b.mische(filzklavier(440 * math.pow(2, (midi - 69) / 12).toDouble(), schlaege * schlag * 1.05, 0.5 + 0.12 * z.naechste() - (i == 7 ? 0.1 : 0), z), _n(t));
+    // Vor dem hohen Ton sucht der Finger kurz.
+    t += schlaege * schlag + (i == 2 ? 0.22 : 0.03 * z.naechste());
+  }
+  b.addiere(Raum.neu(1.6, vor: 0.015, dumpf: 0.6, samen: 948).hall(b), 0.4);
+  return b..blende(ein: 0.001, aus: 0.8);
+}
 
 /// Dasselbe Lied steigt auf den hohen Ton und bleibt dort.
 Bus _gesangHoch(KlangZufall z) => _singt(z, const [(69, 1, 'a'), (71, 1, 'o'), (73, 1, 'a'), (74, 2, 'o'), (76, 1, 'a'), (78, 7, 'a')], 0.46);
@@ -479,4 +501,49 @@ Bus _tischglocke(KlangZufall z) {
     t += 0.118 + 0.014 * z.naechste();
   }
   return _raum(p, raum: Raum.neu(1.5, vor: 0.012, dumpf: 0.5, samen: 947), hall: 0.32, nach: 1.2);
+}
+
+/// Ein Gespenst vom Band: Es heult hoch hinauf und sinkt zitternd zurück, und
+/// das Gewölbe heult mit. Wer genau hinhört, hört einen Mann mit viel Freude.
+Bus _geist(KlangZufall z) {
+  final p = Float64List(_n(2.7));
+  final fil = [Filter.band(620, q: 5), Filter.band(1080, q: 7), Filter.band(2700, q: 9)];
+  final wand = Wanderer(z, 4), luft = Filter.band(1500, q: 0.8);
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, x = s / 2.7;
+    final hoch = 24.0 * math.pow(math.sin(math.pi * math.pow(x, 0.62)), 1.2);
+    final f0 = 185 * math.pow(2, (hoch + (0.25 + 0.75 * x) * math.sin(zweiPi * (5.2 + 2 * x) * s) + 0.3 * wand.schritt()) / 12);
+    if (i % 64 == 0) {
+      final auf = math.sin(math.pi * x);
+      fil[0].stimme(Filter.band(math.max(380 + 460 * auf, f0.toDouble()), q: 5));
+      fil[1].stimme(Filter.band(760 + 620 * auf, q: 7));
+    }
+    ph += f0 / musikRate;
+    if (ph >= 1) ph -= 1;
+    final q = 1 - 2 * ph, h = weich(s / 0.12) * weich((2.7 - s) / 0.7) * (0.75 + 0.25 * math.sin(math.pi * x));
+    p[i] = h * (0.1 * q + fil[0].schritt(q) + 0.5 * fil[1].schritt(q) + 0.16 * fil[2].schritt(q) + 0.12 * luft.schritt(z.rauschen()));
+  }
+  // Aus einer kleinen Box in der Nische.
+  Filter.hoch(230).lauf(p);
+  return _raum(p, raum: Raum.neu(2.8, vor: 0.02, dumpf: 0.45, samen: 951), hall: 0.55, nach: 2.0);
+}
+
+/// Eine Nachricht kommt an: zwei weiche Töne.
+Bus _handy(KlangZufall z) {
+  final p = Float64List(_n(0.8));
+  _moden(p, z, 0.01, 0.3, const [(1318.5, 1, 0.32), (2637, 0.3, 0.16), (3955, 0.1, 0.08)]);
+  _moden(p, z, 0.13, 0.34, const [(1975.5, 1, 0.5), (3951, 0.24, 0.2), (5926, 0.06, 0.1)]);
+  return _raum(p, raum: Raum.neu(0.4, vor: 0.005, dumpf: 0.5, samen: 952), hall: 0.15, nach: 0.3);
+}
+
+/// Der Anrufbeantworter hört jetzt zu.
+Bus _piep(KlangZufall z) {
+  final p = Float64List(_n(0.75));
+  final hoerer = Filter.band(1500, q: 0.5);
+  for (var i = 0; i < _n(0.6); i++) {
+    final s = i / musikRate, w = zweiPi * 980 * s;
+    p[i] = hoerer.schritt((math.sin(w) + 0.22 * math.sin(3 * w) + 0.02 * z.rauschen()) * weich(s / 0.006) * weich((0.6 - s) / 0.01));
+  }
+  return _raum(p, raum: Raum.neu(0.3, vor: 0.004, dumpf: 0.5, samen: 953), hall: 0.1, nach: 0.2);
 }
