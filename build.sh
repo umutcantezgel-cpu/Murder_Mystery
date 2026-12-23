@@ -16,3 +16,4 @@ while IFS= read -r zeile; do
   if [ -n "$zeile" ]; then args+=("$zeile"); fi
 done < <(bash tool/ci/dart_defines.sh)
 flutter build web "${args[@]}"
+python3 tool/zeichenteil.py build/web
