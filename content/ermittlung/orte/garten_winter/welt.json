@@ -1,0 +1,17 @@
+{
+ "format": "welt/1",
+ "akte": "garten_winter",
+ "hinweis": "Die Kleingartenanlage zwischen den Jahren.",
+ "aussen": [
+  "torplatz",
+  "hauptweg",
+  "rosengarten",
+  "festwiese",
+  "nebenweg",
+  "heckengarten",
+  "kraeutergarten",
+  "liegewiese",
+  "teichgarten"
+ ],
+ "kulisse": "kleingarten"
+}

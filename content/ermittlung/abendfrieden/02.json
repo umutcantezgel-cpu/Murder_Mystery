@@ -1,0 +1,1848 @@
+{
+ "format": "ermittlung/1",
+ "id": "abendfrieden_02",
+ "akte": "abendfrieden",
+ "nr": 2,
+ "titel": "Keine Glocke",
+ "untertitel": "Neun Leute haben zehn Minuten lang geschwiegen. Einer von ihnen hört nicht mehr damit auf.",
+ "minuten": 55,
+ "start": [
+  25.5,
+  12.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "af_spaten",
+  "af_plaetze",
+  "af_rede",
+  "af_telefon"
+ ],
+ "nimmt": [
+  "af_vier_gesichter",
+  "af_umschlag"
+ ],
+ "ende": [
+  "ereignis:e_licht"
+ ],
+ "tot": [
+  "halm"
+ ],
+ "vorspann": [
+  "Vierzehn Minuten nach zehn. Gisela klopft an die Glastür. „Siegfried?“ Sie hat ihn noch nie beim Vornamen genannt. Es klingt wie ein Fremdwort.",
+  "Du bist schon auf den Beinen. Du nimmst deinen Hut vom Messgerät, denn die ersten Tropfen fallen. Dann gehst du über die Wiese, und die Stiefel quietschen bei jedem Schritt.",
+  "Halm sitzt in seinem Korbsessel zwischen den Tomaten. Der Zollstock steckt in seiner Brusttasche. Er sieht aus, als höre er noch zu. Aber er hört nichts mehr.",
+  "Du hattest elf Jahre lang auf diesen Tag gewartet. Der Garten war dein erster freier Samstag seit April.",
+  "Hinter dir fragt jemand sehr leise: „Dürfen wir jetzt reden?“"
+ ],
+ "abspann": [
+  "Mitternacht ist noch weit. Der Regen trommelt auf das Dach des Vereinsheims, und neun Stück Zucchinikuchen sehen dich an.",
+  "Neben der Tür steht ein kleiner Topf mit einem Schild. Halm hat ihn für dich fertig gemacht. Es war das Letzte, was er in seinem Leben getan hat.",
+  "Du nimmst dir vor, ihn zu gießen. Dann ruft jemand deinen Namen, und du vergisst es."
+ ],
+ "personen": {
+  "halm": "bei_halm",
+  "gisela": [
+   24.5,
+   12.5
+  ],
+  "jutta": "an_der_belegkiste",
+  "ruediger": "im_schuppen_mitte",
+  "walter": "vor_dem_gewaechshaus",
+  "hannes": "am_lehmofen",
+  "hilde": "am_korbstuhl",
+  "tarek": "an_den_bienenkaesten",
+  "swantje": "am_schreibtisch_swantje"
+ },
+ "fakten": [
+  {
+   "id": "af_halm",
+   "titel": "Halm hat nicht gestritten",
+   "text": "Er saß im Sessel, mit dem Rücken zur vorderen Glastür. Ein einziger Schlag. An seinen Händen klebt frische Blumenerde. Er hat bis zuletzt gearbeitet und niemanden kommen hören. Oder er hat sich nicht gewundert.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_schluessel",
+   "titel": "Der Torschlüssel",
+   "text": "Er hängt noch an der Schnur um Halms Hals. Es gibt nur diesen einen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_kasimir_weg",
+   "titel": "Kasimir ist fort",
+   "text": "Neben dem Pflanztisch ist ein runder, trockener Fleck auf den nassen Steinen. Dort stand der Zwerg. Er wiegt so viel wie ein Sack Kartoffeln, und jemand hat ihn trotzdem mitgenommen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_glocke",
+   "titel": "Die Glocke im Geschirrtuch",
+   "text": "Halms Glocke liegt unter dem Pflanztisch, dick in ein Geschirrtuch gewickelt. Von allein wickelt sich keine Glocke ein.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_topf",
+   "titel": "Die Tomate für Parzelle dreizehn",
+   "text": "Frisch umgetopft, die Erde ist noch feucht und locker. Das Schild steckt schief. Bei Halm steckte nie ein Schild schief.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_farbfleck",
+   "titel": "Ein roter Strich",
+   "text": "An der Kante des Pflanztischs ist rote Farbe verwischt. Sie passt zu Kasimirs Mütze. Er wurde über den Tisch gehoben und nicht getragen wie ein Kind.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "af_netz",
+   "titel": "Ein Netz ohne Riss",
+   "text": "Zwischen den Torflügeln hängt ein Spinnennetz, so groß wie ein Kuchenteller. Seit halb zehn ging hier niemand durch.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_streifen",
+   "titel": "Der Papierstreifen",
+   "text": "Zehn Minuten Stille, eine Handbreit für jede.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zehn Uhr: ein großer Ausschlag. Das war die Glocke.",
+    "Bis vier nach zehn: winzige Wellen, wie Atem",
+    "Vier Minuten nach zehn: ein einziger spitzer Zacken",
+    "Danach: glatt wie ein Strich mit dem Lineal, bis zum Ende"
+   ]
+  },
+  {
+   "id": "af_zacken",
+   "titel": "Vier Minuten nach zehn",
+   "text": "Nur ein einziger Laut steht auf dem Streifen. Um vier nach zehn ist es geschehen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_spaten_falsch",
+   "titel": "Der Goldene Spaten zwischen den Harken",
+   "text": "Er steht ordentlich im Spatenständer im Gewächshaus, sauber abgewischt. Er gehört aber in den Pokalschrank. Jemand hat selbst dabei noch aufgeräumt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_schrank_leer",
+   "titel": "Eine Lücke im Pokalschrank",
+   "text": "Zwischen den Bechern fehlt der Spaten. Der Schrank hat kein Schloss. Um Viertel nach acht hat Swantje ihn dort noch gesehen, denn da hat sie hineingeschaut und die Schrift abgeschrieben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_protokoll",
+   "titel": "Swantjes Protokoll",
+   "text": "Das Blatt steckt noch in der Schreibmaschine. Darunter liegt ein zweites, mit der Hand geschrieben.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Ruheprobe, die zweiundzwanzigste. Es ist sehr still.“",
+    "„Hinter mir rollt J. die Münzen. Es klingt wie Regen auf einem Puppenhaus.“",
+    "„Pling!“ Dieses Wort ist durchgestrichen.",
+    "„Es ist sehr still.“ Dieser Satz steht noch fünfmal da."
+   ]
+  },
+  {
+   "id": "af_ruecken",
+   "titel": "Rücken an Rücken",
+   "text": "Swantjes Stuhl steht mit der Lehne zum Zähltisch. Vor ihr ist nur das offene Fenster. In der dunklen Scheibe sieht man nichts als sich selbst.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_muenze",
+   "titel": "Eine Münze fiel",
+   "text": "Swantje hat hinter sich gehört, wie Jutta rollte. Dann fiel eine Münze. Wann, das weiß sie nicht. Umgedreht hat sie sich nicht. Gesehen hat sie Jutta also nicht, nur gehört.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_o_gisela",
+   "titel": "Gisela: „Ich habe gestrickt“",
+   "text": "Auf der Rosenbank, zehn Minuten lang. Zeuge ist Walter hinter der Hecke. Er sagt nur: „Sie war ruhig.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_o_hannes",
+   "titel": "Hannes: „Ich habe gerührt“",
+   "text": "Am Suppentopf. Zeugin ist Hilde im Korbstuhl. Sie sagt: „Ich habe so schlechte Augen, Kindchen.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_o_ruediger",
+   "titel": "Rüdiger: „Gelegen“",
+   "text": "In der Hängematte. Zeuge ist Tarek neben den Bienen. Er sagt: „Dazu möchte ich erst nachdenken.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_sturm",
+   "titel": "Als der Regen kam",
+   "text": "Zehn Minuten lang ist jeder woanders hingelaufen. Vier Verstecke, groß genug für einen Zwerg.",
+   "art": "gedanke",
+   "bleibt": true,
+   "zeilen": [
+    "Jutta und Rüdiger trugen Stühle in den Geräteschuppen. Sie blieben länger, als vier Stühle brauchen.",
+    "Gisela deckte ihre Rosen und den großen Kübel ab.",
+    "Hannes band die Klappe am Lehmofen zu, mit drei Knoten."
+   ]
+  },
+  {
+   "id": "af_jemand",
+   "titel": "Jemand von uns",
+   "text": "Das Tor war zu, das Netz ist ganz. Um vier nach zehn waren wir neun Leute und Halm. Er lebt nicht mehr. Einer von neun lügt. Mich ziehe ich ab.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_leise",
+   "titel": "Alle sollten still bleiben",
+   "text": "Solange die Glocke nicht läutet, steht in diesem Verein niemand auf. Wer sie eingewickelt hat, der kannte die Ruheprobe sehr gut.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_saege",
+   "titel": "Halms letzter Anruf",
+   "text": "Die Kurzwahl vom Abend führt zu „Krone und Stamm, Baumpflege“. Halm hat dort um zehn nach sechs angerufen. Montags kommen sie mit der großen Säge.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "halm2",
+   "ort": "korbsessel_halm",
+   "titel": "Halm",
+   "text": [
+    "Du kniest dich neben ihn. Es dauert nicht lange. Das ist leider dein Fach.",
+    "Er hat Erde an den Händen und einen roten Farbklecks am Zeigefinger. Du hast denselben. Vor sechs Stunden habt ihr beide die Hand versteckt und gelacht.",
+    {
+     "wer": "ich",
+     "text": "Schlaf gut, Siegfried."
+    }
+   ],
+   "gibt": [
+    "af_halm",
+    "af_schluessel"
+   ],
+   "handgriffe": [
+    {
+     "id": "tasche2",
+     "text": "In die Brusttasche sehen",
+     "zeilen": [
+      "Der Zollstock. Und dein Laufzettel, ganz klein gefaltet. Darunter hat er in seiner geraden Schrift etwas ergänzt: „Vollständig. Sehr erfreulich.“"
+     ],
+     "wenn": [
+      "af_halm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisch2",
+   "ort": "pflanztisch",
+   "titel": "Der Pflanztisch",
+   "text": [
+    "Blumenerde, Schnur, eine Gießkanne. Eine Lampe brennt noch, aber sie beleuchtet nur ein Schild: „Tomate Horst“. Daneben fehlt etwas Großes."
+   ],
+   "gibt": [
+    "af_kasimir_weg"
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen2",
+     "text": "Den Tisch gründlich absuchen",
+     "zeilen": [
+      "Du stellst den kleinen Topf vorsichtig zur Seite. Er kann ja nichts dafür."
+     ],
+     "raetsel": "r_tisch"
+    }
+   ]
+  },
+  {
+   "id": "staender2",
+   "ort": "spatenstaender",
+   "titel": "Der Spatenständer",
+   "text": [
+    "Fünf Harken, drei Spaten, eine Hacke, der Größe nach. Der dritte Spaten glänzt. Du ziehst einen Handschuh über und nimmst ihn heraus. Du brauchst beide Hände."
+   ],
+   "gibt": [
+    "af_spaten_falsch"
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": [
+    {
+     "id": "wischen2",
+     "text": "Den Griff genauer ansehen",
+     "zeilen": [
+      "Kein Abdruck, kein Fleck. Abgewischt und poliert, wie nach dem Abtrocknen in einer guten Küche."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tomaten2",
+   "ort": [
+    22.5,
+    12.5
+   ],
+   "titel": "Die Tomaten",
+   "text": [
+    "Harald, Heidi, Helga, Horst. Heute hat ihnen niemand gute Nacht gesagt. Du siehst dich um. Dann sagst du es, sehr schnell."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "tuer2",
+   "ort": [
+    24.5,
+    12.5
+   ],
+   "titel": "Die vordere Glastür",
+   "text": [
+    "Sie geht lautlos auf. Halm hat die Angeln jeden Sonntag geölt. Auf den Steinen glänzen viele nasse Schuhe durcheinander. Deine sind auch dabei."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "tor2",
+   "ort": "am_vereinstor",
+   "titel": "Das Tor",
+   "text": [
+    "Zu. Im Licht der Lampe hängt zwischen den beiden Flügeln ein Netz, und der Regen hat Perlen darauf gefädelt. In der Mitte sitzt die Besitzerin und ist mit allem einverstanden."
+   ],
+   "gibt": [
+    "af_netz"
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaun2",
+     "text": "Am Zaun entlangsehen",
+     "zeilen": [
+      "Zwei Meter hoch, oben eine Reihe Brombeeren. Halm hat sie selbst gepflanzt. „Freundlicher als Stacheldraht“, steht im Protokoll, „und man kann Marmelade daraus machen.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kasten2",
+   "ort": "messgeraet",
+   "titel": "Das Messgerät im Regen",
+   "text": [
+    "Die Feder zappelt wie verrückt. Jeder Tropfen ist jetzt ein Ereignis. Du ziehst den Streifen heraus und steckst ihn unter das Hemd."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen2",
+     "text": "Den Streifen unter der Lampe lesen",
+     "zeilen": [
+      "Zum ersten Mal in zweiundzwanzig Jahren haben alle durchgehalten. Bis auf einen Zacken. Du faltest den Streifen so, dass der Zacken in der Mitte liegt."
+     ],
+     "gibt": [
+      "af_streifen",
+      "af_zacken"
+     ],
+     "raetsel": "r_streifen"
+    }
+   ]
+  },
+  {
+   "id": "hut2",
+   "ort": "am_klappstuhl",
+   "titel": "Dein Klappstuhl",
+   "text": [
+    "Er ist umgefallen und nass. Dein Hut hat auch etwas abbekommen. Auf der Krempe ist ein feiner blauer Strich, den du heute Morgen nicht gekauft hast. Es gibt Wichtigeres."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schuppen2",
+   "ort": [
+    22.5,
+    4.5
+   ],
+   "titel": "Im Geräteschuppen",
+   "text": [
+    "Vier nasse Stühle, ordentlich gestapelt. Zwei Leute stehen daneben und sehen aus, als hätte man sie beim Reden erwischt. Dabei haben sie nur geschwiegen."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schrank2",
+   "ort": "am_pokalschrank",
+   "titel": "Der Pokalschrank",
+   "text": [
+    "Zwei Becher, eine Urkunde und dazwischen Luft. In der dünnen Staubschicht sieht man noch genau, wo der Spaten stand. Der Zähltisch ist drei Schritte entfernt, die Tür nach draußen fünf."
+   ],
+   "gibt": [
+    "af_schrank_leer"
+   ],
+   "wenn": [
+    "af_spaten_falsch"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "telefon2",
+   "ort": "kaffeemaschine",
+   "titel": "Das Telefon",
+   "text": [
+    "Grau, mit Schnur. Daneben hängt eine Liste, wer es wann und wie lange benutzt hat. Die letzte Zeile stammt von Halm: „Achtzehn Uhr zehn, dienstlich. Gewächshaus, Nebenapparat.“"
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "handgriffe": [
+    {
+     "id": "rufen2",
+     "text": "Die Nummer wählen, die du auswendig kannst",
+     "zeilen": [
+      "Es klingelt nur einmal. Sie schläft auch nie."
+     ],
+     "gibt": [
+      "m_ruf"
+     ]
+    },
+    {
+     "id": "kurz2",
+     "text": "Halms Kurzwahl vom Abend probieren",
+     "zeilen": [
+      "Eine Männerstimme vom Band: „Krone und Stamm, Baumpflege. Wir sägen montags bis freitags. Haben Sie es sich gut überlegt? Dann sprechen Sie nach dem Ton.“ Du legst auf, bevor der Ton kommt.",
+      "Alle vier, hat Halm gesagt. Für Montag. Hinter dir sieht Gisela sehr schnell in ihren Suppenteller."
+     ],
+     "gibt": [
+      "af_saege"
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ],
+     "raetsel": "r_kurz"
+    }
+   ]
+  },
+  {
+   "id": "zeugtisch2",
+   "ort": "schreibtisch_swantje",
+   "titel": "Swantjes Schreibtisch",
+   "text": [
+    "Drei Tassen, neun Bleistifte und eine Schreibmaschine. Der Stuhl steht so, dass man beim Schreiben hinaussieht. Den Raum hat man dann im Rücken."
+   ],
+   "gibt": [
+    "af_protokoll",
+    "af_ruecken"
+   ],
+   "wenn": [
+    "ereignis:e_chefin"
+   ],
+   "handgriffe": [
+    {
+     "id": "blatt2",
+     "text": "Das getippte Blatt lesen",
+     "zeilen": [
+      "„Bei der Ruheprobe wurden keine Verstöße festgestellt. Der Vorsitzende ist sehr zufrieden.“ Es war schon fertig, bevor es angefangen hatte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sofa2",
+   "ort": "heimsofa",
+   "titel": "Der Plan auf dem Sofa",
+   "text": [
+    "Halms Lageplan der ganzen Anlage, laminiert. Alle haben mit Kuchengabeln darauf gezeigt, wohin sie gelaufen sind. Leider reden sie dabei durcheinander."
+   ],
+   "wenn": [
+    "ereignis:e_chefin"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen2",
+     "text": "Ordnung hineinbringen",
+     "zeilen": [
+      "Vier Gabeln, vier Orte. Jeder davon ist groß genug für einen Gartenzwerg. Und keiner sagt, wie lange er dort war."
+     ],
+     "gibt": [
+      "af_sturm"
+     ],
+     "raetsel": "r_sturm"
+    }
+   ]
+  },
+  {
+   "id": "topf2",
+   "ort": [
+    9.5,
+    5.5
+   ],
+   "titel": "Der kleine Topf",
+   "text": [
+    "Du hast ihn mit hereingebracht. Er steht im Trockenen, zwischen zwei Gummistiefeln. Auf dem Schild steht der Name, den du ausgesucht hast."
+   ],
+   "wenn": [
+    "ereignis:e_chefin"
+   ],
+   "handgriffe": [
+    {
+     "id": "magda2",
+     "text": "Magda ansehen",
+     "zeilen": [
+      "Sie steht sehr gerade. Man könnte meinen, sie habe sich das bei jemandem abgeschaut."
+     ],
+     "wenn": [
+      "g_tomate_magda"
+     ]
+    },
+    {
+     "id": "moritz2",
+     "text": "Moritz ansehen",
+     "zeilen": [
+      "Er hängt ein wenig nach links. Das kann der Schreck sein."
+     ],
+     "wenn": [
+      "g_tomate_moritz"
+     ]
+    },
+    {
+     "id": "mensch2",
+     "text": "Mensch ansehen",
+     "zeilen": [
+      "„Mensch“, sagst du. Es passt gerade ziemlich gut."
+     ],
+     "wenn": [
+      "g_tomate_mensch"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "gisela",
+   "gruss": [
+    "Sie steht zwischen den Tomaten und hält ihr Strickzeug fest. Aus dem Beutel hängt ein halber Schal."
+   ],
+   "themen": [
+    {
+     "id": "gisela_fund2",
+     "frage": "Du hast ihn gefunden.",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Vier Minuten zu spät hat er noch nie geläutet. Noch nie. Da bin ich aufgestanden. Einer musste ja."
+      },
+      {
+       "wer": "gisela",
+       "text": "Ich habe ihn Siegfried genannt. Er hätte das gerügt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Bitte. Nicht hier. Nicht vor ihm."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Ich lasse keinen hinein. Du kannst dich auf mich verlassen. Ich habe auch Pakete bewacht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_regen2",
+     "frage": "Hast du etwas gesehen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Gesehen? Ich saß an der Hecke. Da sieht man Hecke."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Später. Jetzt stehe ich hier."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    "Jutta ist nass bis auf die Knochen. Sie drückt die Geldtasche an sich. Dabei ist die fast leer."
+   ],
+   "themen": [
+    {
+     "id": "jutta_tasche3",
+     "frage": "Was machst du hier?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Stühle. Die gehören dem Verein. Holz quillt. Jemand muss doch an die Stühle denken!"
+      },
+      "Dann sieht sie dein Gesicht. „Es stimmt also“, sagt sie. Sie setzt sich auf die Kiste mit den Belegen und steht lange nicht auf."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Ich kann jetzt nicht zählen. Entschuldige."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger steht vor dem Zwergenregal. Von seinem Hut tropft es auf die Schuhe."
+   ],
+   "themen": [
+    {
+     "id": "ruediger_zwerge2",
+     "frage": "Weißt du, was passiert ist?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Ja."
+      },
+      "Er nimmt den Hut ab. Dann setzt er ihn wieder auf, weil es hereinregnet."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Ich mach die Klappe zu. Da regnet es sonst rein. Der Lehm, weißt du? Der muss trocken bleiben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hannes_ofen2",
+     "frage": "Der Ofen ist seit Wochen kalt.",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Eben. Darum ja."
+      },
+      "Er zieht den dritten Knoten fest. Seine Hände zittern ein wenig."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Nicht jetzt. Es regnet in die Suppe."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Hat er schon geläutet, Kindchen? Ich habe nichts gehört."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_arm2",
+     "frage": "Komm, ich bringe dich ins Trockene.",
+     "zeilen": [
+      "Sie hakt sich bei dir ein. Ihre Hand ist leicht wie ein Blatt. „So ein ordentlicher Junge“, sagt sie. Sie weiß es also schon."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Es ist zu dunkel dafür."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Ich bleibe, bis sie ruhig sind. Bei Gewitter haben sie Angst. Ich auch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_bienen2",
+     "frage": "Komm danach bitte ins Vereinsheim.",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Ist es schlimm? Du musst nichts sagen. Man hört es an den Schritten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Später. Sie frieren."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Sie sitzt am offenen Fenster, und es regnet auf ihr Papier. Sie merkt es nicht."
+   ],
+   "themen": [
+    {
+     "id": "swantje_fenster2",
+     "frage": "Mach das Fenster zu, Swantje.",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Ja. Natürlich. Ich hatte schon den Schlusssatz."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Gleich. Ich muss erst wieder wissen, wie man Wörter liest."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vordach"
+   ]
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Frag ruhig. Ich sitze gerade."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gisela_wo2",
+     "frage": "Wo warst du in der Ruheprobe?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Auf meiner Bank. Ich habe gestrickt. Zehn Minuten sind elf Reihen. Zähl nach."
+      },
+      {
+       "wer": "gisela",
+       "text": "Walter saß hinter der Hecke. Der hört alles. Der hört, wenn eine Briefmarke klebt."
+      }
+     ],
+     "gibt": [
+      "m_gisela_wo"
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ]
+    },
+    {
+     "id": "gisela_baum2",
+     "frage": "Hattest du Streit mit Halm?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Man streitet nicht mit einem Mann, der einen Baum zweimal misst. Man wartet."
+      },
+      "Sie sieht dabei auf ihre Handschuhe. Sie sind immer noch weiß. Sogar jetzt."
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Das sagt mir nichts. Und ich sage dazu auch nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "gisela#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Setz dich, Dreizehn. Du bist ja ganz durchgeweicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_wo3",
+     "frage": "Hast du Gisela in der Ruheprobe gehört?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Sie war ruhig."
+      },
+      {
+       "wer": "ich",
+       "text": "Das waren alle. Hat sie gestrickt?"
+      },
+      {
+       "wer": "walter",
+       "text": "Sie war sehr ruhig."
+      },
+      "Er sieht dabei an dir vorbei zu Gisela. Vierzig Jahre Briefgeheimnis kann man nicht einfach ablegen."
+     ],
+     "gibt": [
+      "af_o_gisela"
+     ],
+     "wenn": [
+      "m_gisela_wo"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Adressiert ist das nicht an mich."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Hier. Teller. Erst essen, dann fragen. Ermitteln macht dünn."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hannes_wo4",
+     "frage": "Wo warst du in der Ruheprobe?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Am Topf. Gerührt. Immer links herum, damit der Löffel nicht klopft. Hilde saß daneben."
+      },
+      "Er sagt es zu dem Teller, nicht zu dir."
+     ],
+     "gibt": [
+      "m_hannes_wo"
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ]
+    },
+    {
+     "id": "hannes_leid3",
+     "frage": "Mochtest du ihn?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Er hat jeden Sonntag bei mir gegessen. Stand am Zaun, hielt den Teller hin und sagte: „Zur Kontrolle.“ Zwei Portionen. Zur Kontrolle."
+      },
+      {
+       "wer": "hannes",
+       "text": "Und dann hat er den Teller gespült, bevor er ihn zurückgab. Wer macht denn so was?"
+      }
+     ],
+     "wenn": [
+      "m_hannes_wo"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Davon verstehe ich nichts. Ich verstehe was von Linsen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "hannes#2"
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Du bist aber nass geworden, Kindchen. Hast du dich verlaufen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_wo5",
+     "frage": "Stand Hannes die ganze Zeit am Topf?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Ich habe so schlechte Augen, Kindchen."
+      },
+      {
+       "wer": "ich",
+       "text": "Du saßt einen Meter neben ihm."
+      },
+      {
+       "wer": "hilde",
+       "text": "Einen Meter! Das ist weit in meinem Alter. Magst du ein Bonbon?"
+      }
+     ],
+     "gibt": [
+      "af_o_hannes"
+     ],
+     "wenn": [
+      "m_hannes_wo"
+     ]
+    },
+    {
+     "id": "hilde_chef2",
+     "frage": "Du kanntest ihn am längsten.",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Als er kam, hatte er noch Haare. Er hat gefragt, ob er mir den Zaun streichen darf. Seitdem hat er jeden Frühling gefragt. Und ich habe jeden Frühling gesagt: „Na, wenn du unbedingt willst.“"
+      },
+      {
+       "wer": "hilde",
+       "text": "Er hatte ja sonst niemanden, der etwas von ihm wollte."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Schön. Ist das von dir?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "hilde#2"
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger steht an der Wand, als gehöre er zur Einrichtung."
+   ],
+   "themen": [
+    {
+     "id": "ruediger_wo6",
+     "frage": "Wo warst du in der Ruheprobe?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Hängematte."
+      },
+      {
+       "wer": "ich",
+       "text": "Zehn Minuten lang?"
+      },
+      {
+       "wer": "ruediger",
+       "text": "Gelegen."
+      },
+      "Es ist für seine Verhältnisse eine ausführliche Aussage."
+     ],
+     "gibt": [
+      "m_ruediger_wo"
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ]
+    },
+    {
+     "id": "ruediger_leid2",
+     "frage": "Tut es dir leid um ihn?",
+     "zeilen": [
+      "Er überlegt so lange, dass Hilde ihm inzwischen ein Bonbon in die Westentasche steckt.",
+      {
+       "wer": "ruediger",
+       "text": "Er hat mir im Winter den Weg gestreut. Jeden Morgen. Hat nie was gesagt. Ich auch nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "ruediger#2"
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Ich habe ihnen Halms Decke über die Kästen gelegt. War das falsch?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_wo7",
+     "frage": "Lag Rüdiger in der Hängematte?",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Dazu möchte ich erst nachdenken."
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist eine Frage mit zwei möglichen Antworten."
+      },
+      {
+       "wer": "tarek",
+       "text": "Nein. Mit dreien. Ja, nein, und warum willst du das wissen."
+      }
+     ],
+     "gibt": [
+      "af_o_ruediger"
+     ],
+     "wenn": [
+      "m_ruediger_wo"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Ich denke nach. Das dauert bei mir einen Satz lang. Einen langsamen Satz."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "tarek#2"
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    "Sie sitzt am Zähltisch. Vor ihr liegt ein Berg Kleingeld, daneben ein paar fertige Rollen. Sie räumt alles in die Kasse, als wäre es peinlich."
+   ],
+   "themen": [
+    {
+     "id": "jutta_wo8",
+     "frage": "Und du? Wo warst du?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Hier. Auf diesem Stuhl. Münzen gerollt. Swantje saß hinter mir und hat geschrieben."
+      },
+      {
+       "wer": "jutta",
+       "text": "Das macht man leise, wenn man es kann. Ich kann es."
+      }
+     ],
+     "gibt": [
+      "m_wo8"
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ]
+    },
+    {
+     "id": "jutta_finger2",
+     "frage": "Du suchst doch schon wieder etwas.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Meinen Fingerhut. Der taucht auf. Der taucht immer auf."
+      },
+      "Du lächelst ein bisschen und siehst auf ihren Daumen. Es ist einfach ein Daumen."
+     ],
+     "wenn": [
+      "ereignis:e_chefin"
+     ]
+    },
+    {
+     "id": "jutta_wo",
+     "frage": "Kann ich mich auf dich verlassen?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Frag Swantje. Dann musst du dich auf niemanden verlassen. Beleg ist Beleg."
+      }
+     ],
+     "wenn": [
+      "m_wo8"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Dafür gibt es bestimmt einen Beleg. Morgen. Ja? Morgen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "jutta#2"
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    {
+     "wer": "swantje",
+     "text": "Ich kann nicht aufhören zu schreiben. Wenn ich aufhöre, ist es passiert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "swantje_schrank3",
+     "frage": "Wann hast du den Spaten zuletzt gesehen?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Um Viertel nach acht. Ich wollte Giselas Namen zählen. Neunmal. Da stand er noch."
+      },
+      {
+       "wer": "swantje",
+       "text": "Danach waren alle einmal hier drin. Wirklich alle. Es gibt nur diese eine Toilette."
+      }
+     ],
+     "wenn": [
+      "af_schrank_leer"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Dazu fällt mir kein Satz ein. Das ist mir noch nie passiert."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "id": "swantje#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_swantje",
+   "person": "swantje",
+   "titel": "Swantje und die zehn Minuten",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "swantje",
+       "text": "Ein Verhör. Darf ich mitschreiben? Nein? Schade."
+      }
+     ],
+     "hilfe": "Sie war mit Jutta allein im Raum. Auf ihrem Protokoll ist ein Wort durchgestrichen.",
+     "behauptungen": [
+      {
+       "text": "Ich saß die ganze Zeit am Fenster.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Es war offen. Man hörte die Grillen. Und irgendwo ein Löffelchen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Hinter mir war überhaupt nichts zu hören.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Nichts Besonderes. Ich meine: nichts."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Pling!“ Das ist dein Wort, und du hast es durchgestrichen. Du streichst nie etwas durch."
+        },
+        {
+         "wer": "swantje",
+         "text": "Weil es kein guter Satz war. Und weil … ach, verflixt. Sie hat mir damals den Garten besorgt, verstehst du? Ich wollte erst sicher sein."
+        }
+       ],
+       "bricht": [
+        "af_protokoll"
+       ]
+      },
+      {
+       "text": "Jutta ist die ehrlichste Frau, die ich kenne.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Sie hat mir einmal einen Cent mit der Post geschickt. Das Porto war achtzig."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "swantje",
+       "text": "Gut. Eine Münze. Sie rollt, rollt, rollt, und dann fällt ihr eine herunter. Da haben wir beide die Luft angehalten."
+      }
+     ],
+     "hilfe": "Eine Münze ist gefallen. Aber hat sie Jutta auch gesehen? Sieh dir an, wie der Stuhl steht.",
+     "behauptungen": [
+      {
+       "text": "Wann das war, weiß ich nicht.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Irgendwo in der Mitte. Ich schreibe keine Uhrzeiten auf. Ich schreibe Sätze auf."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe sie am Tisch sitzen sehen.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Wo soll sie denn sonst gewesen sein?"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Mit dem Hinterkopf? Dein Stuhl steht zum Fenster. Hast du dich umgedreht?"
+        },
+        {
+         "wer": "swantje",
+         "text": "Nein. Paragraf sieben. Jeder bleibt auf seinem Platz. Ich habe sie gehört. Gesehen … nein. Gehört."
+        }
+       ],
+       "bricht": [
+        "af_ruecken"
+       ]
+      },
+      {
+       "text": "Danach war es wieder still.",
+       "mehr": [
+        {
+         "wer": "swantje",
+         "text": "Es war ja die Ruheprobe."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "thema:jutta_wo",
+    "af_protokoll"
+   ],
+   "gibt": [
+    "af_muenze"
+   ],
+   "falsch": [
+    {
+     "wer": "swantje",
+     "text": "Das hat damit nichts zu tun. Aber es wäre eine schöne Überleitung."
+    },
+    {
+     "wer": "swantje",
+     "text": "Streich das. Das glaubt dir kein Leser."
+    }
+   ],
+   "abbruch": [
+    "Swantje fängt an, dich zu interviewen. Nach drei Fragen weiß sie, wie deine Großmutter hieß. Du musst neu ansetzen."
+   ],
+   "ende": [
+    {
+     "wer": "swantje",
+     "text": "Schreibst du auf, dass ich es zuerst nicht sagen wollte?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ja."
+    },
+    {
+     "wer": "swantje",
+     "text": "Gut. Dann stimmt es wenigstens."
+    },
+    "Du machst hinter Juttas Namen einen Haken. Sie ist die Einzige im Raum, die jemand wirklich gehört hat."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_tisch",
+   "art": "handgriff",
+   "titel": "Halms Pflanztisch",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "af_glocke",
+    "af_topf"
+   ],
+   "szene": {
+    "titel": "Halms Pflanztisch",
+    "auftrag": "Leuchte den Tisch und den Boden darunter ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "erde",
+    "licht": "dunkel",
+    "streu": [
+     "kiesel",
+     "laub",
+     "zweig",
+     "bluete"
+    ],
+    "menge": 14,
+    "dinge": [
+     {
+      "was": "erdklumpen",
+      "x": 52,
+      "y": 24,
+      "gross": 1.1,
+      "lose": true
+     },
+     {
+      "was": "seil",
+      "x": 20,
+      "y": 22,
+      "gross": 0.9
+     },
+     {
+      "was": "laub",
+      "x": 74,
+      "y": 72,
+      "gross": 1.2,
+      "lose": true,
+      "ueber": "glocke"
+     }
+    ],
+    "funde": [
+     {
+      "was": "tuch",
+      "x": 74,
+      "y": 72,
+      "gross": 1.2,
+      "sicht": "offen",
+      "id": "glocke",
+      "name": "Ein dickes Geschirrtuch",
+      "text": "Darin steckt Halms Glocke. Kein Ton kommt heraus, auch wenn man sie schüttelt."
+     },
+     {
+      "was": "samen",
+      "x": 30,
+      "y": 66,
+      "gross": 0.9,
+      "sicht": "lampe",
+      "id": "topf",
+      "name": "Der kleine Topf",
+      "text": "Frische, nasse Erde bis zum Rand. Das Schild steckt schief."
+     },
+     {
+      "was": "fleck",
+      "x": 56,
+      "y": 48,
+      "gross": 0.9,
+      "farbe": "B3261E",
+      "sicht": "lampe",
+      "id": "farbe",
+      "name": "Rote Farbe an der Kante",
+      "text": "Noch ein wenig feucht. Kasimir ist hier entlanggekommen, und nicht freiwillig."
+     }
+    ],
+    "ende": "Eine stumme Glocke, ein schiefes Schild, ein roter Strich. Drei Kleinigkeiten, die es bei Halm nie gegeben hätte."
+   },
+   "funde": {
+    "farbe": [
+     "af_farbfleck"
+    ]
+   }
+  },
+  {
+   "id": "r_streifen",
+   "art": "zuordnen",
+   "titel": "Zehn Minuten auf Papier",
+   "text": [
+    "Vier Stellen auf dem Streifen. Was war was? Du warst dabei."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Viel Gekritzel, dann ein großer Bogen",
+    "Winzige Wellen, ganz gleichmäßig",
+    "Ein einziger spitzer Zacken",
+    "Eine Linie, glatt wie mit dem Lineal gezogen"
+   ],
+   "rechts": [
+    "Kurz vor zehn, dann läutet die Glocke",
+    "Die ersten vier Minuten",
+    "Vier Minuten nach zehn",
+    "Der ganze Rest, bis Gisela klopft"
+   ]
+  },
+  {
+   "id": "r_kurz",
+   "art": "schloss",
+   "titel": "Die Kurzwahl des Vorsitzenden",
+   "text": [
+    "Neben „Achtzehn Uhr zehn“ steht nur ein B. Darunter erklärt Halm: „B wie Baum. Kurzwahl siehe Gartenordnung: erlaubte Höhe in Metern, erlaubte Zwerge, Beginn der Ruheprobe. So liest sie wenigstens jemand.“ In der Gartenordnung steht unter Paragraf zwölf: „Obstbäume dürfen höchstens vier Meter hoch sein.“"
+   ],
+   "hilfen": [
+    "Bäume: vier. Und wie viele Zwerge dürfen es sein, bevor es eine Versammlung ist?",
+    "Vier Meter, zwei Zwerge, und um zehn beginnt die Ruhe.",
+    "Vier, zwei, eins, null."
+   ],
+   "geloest": [
+    "Es knackt in der Leitung. Dann ist eine Stimme da, die sehr nach Sägespänen klingt."
+   ],
+   "loesung": "4210"
+  },
+  {
+   "id": "r_sturm",
+   "art": "gitter",
+   "titel": "Wer hat was gerettet?",
+   "text": [
+    "Als das Gewitter losbrach, liefen vier Leute in vier Richtungen."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Gisela",
+    "Hannes",
+    "Jutta",
+    "Rüdiger"
+   ],
+   "rechts": [
+    "Rosen und Rosenkübel",
+    "Die Klappe am Lehmofen",
+    "Zwei Stühle und die Geldtasche",
+    "Zwei Stühle und das Zwergenregal"
+   ],
+   "hinweise": [
+    "Tarek hat vom Teichgarten aus drei Knoten gezählt. „Ein Koch bindet so etwas wie einen Braten“, sagt er.",
+    "Walter hat einen Regenschirm über die Hecke gereicht. Dahinter stand jemand und deckte zu, was von allein wächst.",
+    "Swantje hat zwei Leute mit Stühlen gesehen. Einer davon trug schon etwas Schweres über der Schulter.",
+    "Der andere sagt: „Die Zwerge standen im Zug. Ich habe sie nach hinten gerückt.“ Mehr sagt er nicht."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "af_zacken",
+    "af_netz"
+   ],
+   "zeilen": [
+    "Vier Minuten nach zehn, und das Tor war zu. Niemand kam herein, und niemand ging hinaus.",
+    "Dann war es jemand, der heute Abend mit dir Kuchen gegessen hat. Jemand, der deinen Laufzettel unterschrieben oder dir ein Bonbon gegeben hat."
+   ],
+   "gibt": [
+    "af_jemand"
+   ]
+  },
+  {
+   "aus": [
+    "af_glocke",
+    "af_plaetze"
+   ],
+   "zeilen": [
+    "Alle saßen auf ihren Plätzen, weil es Regel ist. Und sie wären sitzen geblieben, bis es läutet. Auch eine halbe Stunde.",
+    "Eine Glocke im Geschirrtuch fällt nicht laut vom Tisch. Und sie läutet auch nicht zu früh."
+   ],
+   "gibt": [
+    "af_leise"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_halm",
+   "text": "Sieh nach Halm. Du bist jetzt wieder im Dienst.",
+   "hilfen": [
+    "Er sitzt in seinem Korbsessel, gleich neben dem Pflanztisch."
+   ],
+   "fertig": [
+    "af_halm"
+   ]
+  },
+  {
+   "id": "z_tisch",
+   "text": "Such den Pflanztisch ab. Es ist dunkel, nimm die Lampe.",
+   "hilfen": [
+    "Der Pflanztisch steht direkt neben Halm. Leuchte langsam in alle Ecken."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "fertig": [
+    "raetsel:r_tisch"
+   ]
+  },
+  {
+   "id": "z_spaten",
+   "text": "Womit ist es geschehen? Sieh dich im Gewächshaus um.",
+   "hilfen": [
+    "Manches versteckt man am besten zwischen seinesgleichen.",
+    "Sieh dir den Spatenständer an der Wand an. Einer gehört nicht dazu."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "fertig": [
+    "af_spaten_falsch"
+   ]
+  },
+  {
+   "id": "z_tor",
+   "text": "Kann jemand von draußen gekommen sein? Prüfe das Tor.",
+   "hilfen": [
+    "Das Vereinstor ist ganz im Norden, hinter dem Geräteschuppen."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "fertig": [
+    "af_netz"
+   ]
+  },
+  {
+   "id": "z_streifen",
+   "text": "Rette den Papierstreifen aus dem Messgerät, bevor er nass wird.",
+   "hilfen": [
+    "Das Messgerät steht auf der Festwiese, wo du gesessen hast."
+   ],
+   "wenn": [
+    "af_halm"
+   ],
+   "fertig": [
+    "raetsel:r_streifen"
+   ]
+  },
+  {
+   "id": "z_anruf",
+   "text": "Ruf im Präsidium an. Das Telefon hängt im Vereinsheim.",
+   "hilfen": [
+    "Das Telefon ist an der Wand neben der Theke, bei der Kaffeemaschine."
+   ],
+   "wenn": [
+    "ereignis:e_vordach"
+   ],
+   "fertig": [
+    "ereignis:e_chefin"
+   ]
+  },
+  {
+   "id": "z_runde",
+   "text": "Frag alle, wo sie in der Ruheprobe waren. Und wer es bezeugen kann.",
+   "hilfen": [
+    "Sie sitzen alle im Vereinsheim. Zu jedem gibt es einen Nachbarn, der etwas gehört haben muss.",
+    "Frage Gisela, Hannes, Rüdiger und Jutta, danach Walter, Hilde und Tarek."
+   ],
+   "wenn": [
+    "ereignis:e_chefin"
+   ],
+   "fertig": [
+    "af_o_gisela",
+    "af_o_hannes",
+    "af_o_ruediger",
+    "thema:jutta_wo"
+   ]
+  },
+  {
+   "id": "z_wahl",
+   "text": "Mit wem hat Halm am Abend telefoniert?",
+   "hilfen": [
+    "Neben dem Telefon hängt eine Liste mit Kurzwahlen. Halm hat daraus natürlich eine Prüfung gemacht.",
+    "Du brauchst vier Ziffern aus der Gartenordnung: Bäume, Zwerge und die Uhrzeit der Ruheprobe."
+   ],
+   "wenn": [
+    "ereignis:e_chefin"
+   ],
+   "fertig": [
+    "af_saege"
+   ]
+  },
+  {
+   "id": "z_sturm",
+   "text": "Kasimir ist weg. Wer war beim Gewitter wo?",
+   "hilfen": [
+    "Schau dir den nassen Bodenplan auf dem Sofa im Vereinsheim an.",
+    "Die Hinweise reichen aus. Fang mit dem an, der Knoten kann."
+   ],
+   "wenn": [
+    "ereignis:e_chefin"
+   ],
+   "fertig": [
+    "raetsel:r_sturm"
+   ]
+  },
+  {
+   "id": "z_swantje",
+   "text": "Swantje saß mit Jutta in einem Raum. Was hat sie gehört?",
+   "hilfen": [
+    "Sieh dir zuerst ihren Schreibtisch an. Dort liegt mehr als ein Blatt.",
+    "Befrage dann Swantje. Halte ihr das Protokoll vor und danach, wie ihr Stuhl steht."
+   ],
+   "wenn": [
+    "thema:jutta_wo"
+   ],
+   "fertig": [
+    "af_muenze"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "vereinsuhr",
+   "zeilen": [
+    "Fünf nach elf, sagt sie. Also sechs vor elf. Selbst die Uhr weiß hier etwas und sagt es erst, wenn man fragt."
+   ]
+  },
+  {
+   "id": "waschbecken_1",
+   "zeilen": [
+    "Der Hahn tropft. Unter dem Becken steht eine Schüssel, und auf der Schüssel klebt ein Zettel: „Nicht wegschütten. Rosen. J. P.“"
+   ]
+  },
+  {
+   "id": "rasenmaeher",
+   "zeilen": [
+    "Auf dem Sitz liegt ein trockenes Kissen und darauf ein Waschbär. Er tut so, als sei er ein zweites Kissen."
+   ]
+  },
+  {
+   "id": "festtafel_2",
+   "zeilen": [
+    "Neun Teller im Regen. An einem Platz liegt noch eine Rede, drei Seiten lang. Die Tinte ist weg. Lesen kann man nur noch das letzte Wort: „Entschuldigung.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_vordach",
+   "zeilen": [
+    "Du schließt die Glastür und hängst das Schild davor, das Halm für Malerarbeiten benutzt hat: „Bitte nicht berühren. Danke.“ Dann holst du sie zusammen, einen nach dem anderen.",
+    "Im Vereinsheim riecht es nach nassem Hund, obwohl keiner einen hat. Jutta verteilt Handtücher und schreibt nicht auf, wer eins bekommt. Hannes hat den Suppentopf mitgebracht. Niemand hat ihn darum gebeten, und alle halten ihm einen Teller hin.",
+    "Neun Stühle, neun Leute. Der zehnte Stuhl steht am Kopfende. Den nimmt keiner."
+   ],
+   "wenn": [
+    "raetsel:r_tisch",
+    "af_spaten_falsch",
+    "af_netz",
+    "raetsel:r_streifen"
+   ],
+   "titel": "Alle ins Vereinsheim",
+   "zu": [
+    7.5,
+    4.5
+   ],
+   "personen": {
+    "gisela": [
+     5.5,
+     6.5
+    ],
+    "walter": [
+     3.5,
+     6.5
+    ],
+    "jutta": "am_zaehltisch",
+    "swantje": "am_schreibtisch_swantje",
+    "hannes": [
+     7.5,
+     6.5
+    ],
+    "hilde": [
+     9.5,
+     6.5
+    ],
+    "ruediger": [
+     2.5,
+     5.5
+    ],
+    "tarek": [
+     7.5,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "e_chefin",
+   "zeilen": [
+    "„Sie haben heute frei“, sagt deine Chefin. „Warum rufen Sie mich an, wenn Sie frei haben?“ Du erzählst es ihr. Danach ist es am anderen Ende kurz still.",
+    "„Die Unterführung steht unter Wasser“, sagt sie dann. „Bis über die Türgriffe. Vor morgen früh kommt da kein Wagen durch, und ein Boot haben wir nicht beantragt. Wie viele Leute sind bei Ihnen?“",
+    "„Acht“, sagst du. „Und morgen um neun wollen sie wählen.“",
+    "„Dann haben Sie bis neun Uhr Zeit“, sagt deine Chefin. „Es tut mir leid um Ihren Garten.“ Es knackt. Acht Leute tun so, als hätten sie nicht zugehört."
+   ],
+   "wenn": [
+    "m_ruf"
+   ],
+   "titel": "Deine Chefin",
+   "wahl": {
+    "frage": "Alle warten darauf, dass du etwas sagst.",
+    "optionen": [
+     {
+      "id": "offen",
+      "text": "Ich sage ihnen, was auf dem Streifen steht.",
+      "zeilen": [
+       "„Vier Minuten nach zehn“, sagst du. „Da ist es passiert.“ Sie sehen einander an, dann rechnen alle. Man kann es sehen. Nur eine Person rechnet nicht. Sie hält sich an ihrem Handtuch fest."
+      ],
+      "gibt": [
+       "g_af_zeit_offen"
+      ]
+     },
+     {
+      "id": "geheim",
+      "text": "Ich behalte die Uhrzeit für mich.",
+      "zeilen": [
+       "„Ich spreche mit jedem einzeln“, sagst du. Das finden alle vernünftig, und jeder sieht dabei jemand anderen an."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_licht",
+   "zeilen": [
+    "Um elf flackert das Licht, geht aus und nach einer Weile wieder an. In der Dunkelheit hat niemand geschrien. Alle haben nur nach einer Hand gegriffen. Als es hell wird, lassen sie sehr schnell wieder los.",
+    "Du sitzt vor deinem Notizbuch, und die Seiten sind nass. Da stellt dir jemand eine Tasse Tee hin und legt ein trockenes Heft daneben. Kariert, mit Rand.",
+    {
+     "wer": "jutta",
+     "text": "Du brauchst jemanden, der Ordnung hält. Ich habe ja als Einzige nichts zu tun. Mich hat man gehört."
+    }
+   ],
+   "wenn": [
+    "af_saege",
+    "af_muenze",
+    "af_sturm",
+    "af_jemand",
+    "af_leise",
+    "af_schrank_leer",
+    "af_o_gisela",
+    "af_o_hannes",
+    "af_o_ruediger"
+   ],
+   "titel": "Jemand muss mitschreiben",
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "ja",
+      "text": "Danke, Jutta. Das wäre gut.",
+      "zeilen": [
+       "Sie zieht drei Spalten. Name, Ort, Zeuge. „Und eine vierte für Sonstiges“, sagt sie. Ihre Hand ist ganz ruhig."
+      ],
+      "gibt": [
+       "g_af_jutta_hilft"
+      ]
+     },
+     {
+      "id": "nein",
+      "text": "Danke. Aber ich schreibe selbst.",
+      "zeilen": [
+       "„Natürlich“, sagt sie. „Das würde ich auch so machen.“ Das Heft lässt sie liegen. Drei Spalten sind schon gezogen."
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

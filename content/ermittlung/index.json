@@ -39,7 +39,16 @@
   "siegel_06",
   "siegel_07",
   "siegel_08",
-  "siegel_09"
+  "siegel_09",
+  "abendfrieden_01",
+  "abendfrieden_02",
+  "abendfrieden_03",
+  "abendfrieden_04",
+  "abendfrieden_05",
+  "abendfrieden_06",
+  "abendfrieden_07",
+  "abendfrieden_08",
+  "abendfrieden_09"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -481,6 +490,105 @@
     "en": "A camel, a letter and visiting hours until eleven. Somebody is already sitting on the bench outside the gate this morning."
    },
    "minuten": 70
+  },
+  "abendfrieden_01": {
+   "titel": {
+    "de": "Parzelle dreizehn",
+    "en": "Plot Thirteen"
+   },
+   "untertitel": {
+    "de": "Du hast elf Jahre auf einen Garten gewartet. Heute bekommst du ihn. Er besteht aus Brennnesseln.",
+    "en": "You have waited eleven years for a garden. Today you get it. It consists of stinging nettles."
+   },
+   "minuten": 60
+  },
+  "abendfrieden_02": {
+   "titel": {
+    "de": "Keine Glocke",
+    "en": "No Bell"
+   },
+   "untertitel": {
+    "de": "Neun Leute haben zehn Minuten lang geschwiegen. Einer von ihnen hört nicht mehr damit auf.",
+    "en": "Nine people kept quiet for ten minutes. One of them isn’t going to stop."
+   },
+   "minuten": 55
+  },
+  "abendfrieden_03": {
+   "titel": {
+    "de": "Gemüse und Unkraut",
+    "en": "Vegetables and Weeds"
+   },
+   "untertitel": {
+    "de": "Drei Zeugen haben gelogen, und keiner hat es gern getan. Im Regen findet man manchmal, was bei Sonne keiner zeigt.",
+    "en": "Three witnesses have lied, and none of them enjoyed it. In the rain you sometimes find what nobody shows you in the sun."
+   },
+   "minuten": 60
+  },
+  "abendfrieden_04": {
+   "titel": {
+    "de": "Was unter der Plane ist",
+    "en": "What’s under the Tarpaulin"
+   },
+   "untertitel": {
+    "de": "Vier Namen stehen noch auf der Liste. Drei davon haben etwas zu verbergen, und eine gibt es sofort zu.",
+    "en": "Four names are still on the list. Three of them have something to hide, and one admits it straight away."
+   },
+   "minuten": 60
+  },
+  "abendfrieden_05": {
+   "titel": {
+    "de": "Der dreizehnte Zwerg",
+    "en": "The Thirteenth Gnome"
+   },
+   "untertitel": {
+    "de": "Ein Geständnis ist das Beste, was einem Detektiv passieren kann. Dieses hier passt nirgends.",
+    "en": "A confession is the best thing that can happen to a detective. This one doesn’t fit anywhere."
+   },
+   "minuten": 60
+  },
+  "abendfrieden_06": {
+   "titel": {
+    "de": "Zwei Töne",
+    "en": "Two Sounds"
+   },
+   "untertitel": {
+    "de": "Acht Leute, acht Haken, und trotzdem ist jemand tot. Dann muss man den Menschen befragen, der die Haken gemacht hat.",
+    "en": "Eight people, eight ticks, and still somebody is dead. Then you have to question the person who made the ticks."
+   },
+   "minuten": 60
+  },
+  "abendfrieden_07": {
+   "titel": {
+    "de": "Gießen nicht vergessen",
+    "en": "Don’t Forget to Water"
+   },
+   "untertitel": {
+    "de": "Um neun ist Wahl. Du weißt, wer es war. Jetzt musst du es nur noch verstehen.",
+    "en": "The election is at nine. You know who did it. Now all you have to do is understand it."
+   },
+   "minuten": 65
+  },
+  "abendfrieden_08": {
+   "titel": {
+    "de": "Die Blattlaus",
+    "en": "The Greenfly"
+   },
+   "untertitel": {
+    "de": "Der Fall ist seit August gelöst. Heute fragst du zum ersten Mal, wer den Zettel abgeschnitten hat.",
+    "en": "The case was solved in August. Today, for the first time, you ask who cut the note."
+   },
+   "minuten": 65
+  },
+  "abendfrieden_09": {
+   "titel": {
+    "de": "Beleg vierhundertzwölf",
+    "en": "Receipt Four Hundred and Twelve"
+   },
+   "untertitel": {
+    "de": "Auskunft nur auf Nachfrage. Heute fragst du nach.",
+    "en": "Information on request only. Today you are requesting it."
+   },
+   "minuten": 65
   }
  },
  "bleibende": {
@@ -990,11 +1098,129 @@
   "riss_siegel": "siegel_09",
   "si_quittung": "siegel_09",
   "si_brandt_riss": "siegel_09",
-  "buch_brandt": "siegel_09"
+  "buch_brandt": "siegel_09",
+  "af_ordnung": "abendfrieden_01",
+  "af_belege": "abendfrieden_01",
+  "af_bild": "abendfrieden_01",
+  "af_zwei_cent": "abendfrieden_01",
+  "af_vorsitz": "abendfrieden_01",
+  "af_birnbaum": "abendfrieden_01",
+  "af_teich": "abendfrieden_01",
+  "af_imbiss": "abendfrieden_01",
+  "af_spaten": "abendfrieden_01",
+  "af_muetze": "abendfrieden_01",
+  "af_telefon": "abendfrieden_01",
+  "af_rede": "abendfrieden_01",
+  "af_vier_gesichter": "abendfrieden_01",
+  "af_plaetze": "abendfrieden_01",
+  "af_umschlag": "abendfrieden_01",
+  "af_warteliste": "abendfrieden_01",
+  "af_halm": "abendfrieden_02",
+  "af_schluessel": "abendfrieden_02",
+  "af_kasimir_weg": "abendfrieden_02",
+  "af_glocke": "abendfrieden_02",
+  "af_topf": "abendfrieden_02",
+  "af_farbfleck": "abendfrieden_02",
+  "af_netz": "abendfrieden_02",
+  "af_streifen": "abendfrieden_02",
+  "af_zacken": "abendfrieden_02",
+  "af_spaten_falsch": "abendfrieden_02",
+  "af_schrank_leer": "abendfrieden_02",
+  "af_protokoll": "abendfrieden_02",
+  "af_ruecken": "abendfrieden_02",
+  "af_muenze": "abendfrieden_02",
+  "af_o_gisela": "abendfrieden_02",
+  "af_o_hannes": "abendfrieden_02",
+  "af_o_ruediger": "abendfrieden_02",
+  "af_sturm": "abendfrieden_02",
+  "af_jemand": "abendfrieden_02",
+  "af_leise": "abendfrieden_02",
+  "af_saege": "abendfrieden_02",
+  "af_preisschild": "abendfrieden_03",
+  "af_absatz": "abendfrieden_03",
+  "af_plastik": "abendfrieden_03",
+  "af_schal": "abendfrieden_03",
+  "af_walter_wahr": "abendfrieden_03",
+  "af_rosen": "abendfrieden_03",
+  "af_frei_gw": "abendfrieden_03",
+  "af_glaeser": "abendfrieden_03",
+  "af_brief_hannes": "abendfrieden_03",
+  "af_raetselheft": "abendfrieden_03",
+  "af_topfboden": "abendfrieden_03",
+  "af_hilde_wahr": "abendfrieden_03",
+  "af_frei_hh": "abendfrieden_03",
+  "af_halm_brav": "abendfrieden_03",
+  "af_becken": "abendfrieden_04",
+  "af_wasserheft": "abendfrieden_04",
+  "af_nein": "abendfrieden_04",
+  "af_zweites_blatt": "abendfrieden_04",
+  "af_e_springt": "abendfrieden_04",
+  "af_blattlaus": "abendfrieden_04",
+  "af_vorsitz_jutta": "abendfrieden_04",
+  "af_jutta_frei": "abendfrieden_04",
+  "af_schrank_socken": "abendfrieden_04",
+  "af_rechnung": "abendfrieden_04",
+  "af_wohnt": "abendfrieden_04",
+  "af_vier_voelker": "abendfrieden_04",
+  "af_tarek_schweigt": "abendfrieden_04",
+  "af_ruediger_nah": "abendfrieden_04",
+  "af_fuenf_alibis": "abendfrieden_05",
+  "af_inventar": "abendfrieden_05",
+  "af_nicht_kasimir": "abendfrieden_05",
+  "af_schild": "abendfrieden_05",
+  "af_heinz_lebt": "abendfrieden_05",
+  "af_anderer_halm": "abendfrieden_05",
+  "af_falsch_gestanden": "abendfrieden_05",
+  "af_band": "abendfrieden_05",
+  "af_sieben": "abendfrieden_05",
+  "af_jutta_sicher": "abendfrieden_05",
+  "af_rueckseite": "abendfrieden_05",
+  "af_quittungen": "abendfrieden_05",
+  "af_taub": "abendfrieden_06",
+  "af_hut": "abendfrieden_06",
+  "af_versuch": "abendfrieden_06",
+  "af_liegt_noch": "abendfrieden_06",
+  "af_zwei_rollen": "abendfrieden_06",
+  "af_swantje_zwei": "abendfrieden_06",
+  "af_sieben_wahr": "abendfrieden_06",
+  "af_liegen_lassen": "abendfrieden_06",
+  "af_weg": "abendfrieden_06",
+  "af_kasimir_da": "abendfrieden_06",
+  "af_fingerhut": "abendfrieden_07",
+  "af_wortlaut": "abendfrieden_07",
+  "af_komma": "abendfrieden_07",
+  "af_saege_ab": "abendfrieden_07",
+  "af_gestanden": "abendfrieden_07",
+  "blatt_abendfrieden_halb": "abendfrieden_07",
+  "af_heft": "abendfrieden_07",
+  "af_letzte_seite": "abendfrieden_07",
+  "af_dreizehn": "abendfrieden_07",
+  "af_schnitt": "abendfrieden_08",
+  "af_hoererin": "abendfrieden_08",
+  "af_dame_kasten": "abendfrieden_08",
+  "af_pausenzeichen": "abendfrieden_08",
+  "af_neunundsiebzig": "abendfrieden_08",
+  "af_hilde_bote": "abendfrieden_08",
+  "af_weg_blatt": "abendfrieden_08",
+  "af_alle_geschwiegen": "abendfrieden_08",
+  "af_kopie": "abendfrieden_08",
+  "af_auf_nachfrage": "abendfrieden_08",
+  "af_paket": "abendfrieden_09",
+  "af_haus_am_hang": "abendfrieden_09",
+  "af_neunter_stuhl": "abendfrieden_09",
+  "riss_abendfrieden": "abendfrieden_09",
+  "af_unterschriften": "abendfrieden_09",
+  "af_zeile_frei": "abendfrieden_09",
+  "af_urkunde": "abendfrieden_09",
+  "af_gemeint": "abendfrieden_09",
+  "blatt_abendfrieden_ganz": "abendfrieden_09",
+  "af_frage_plan": "abendfrieden_09"
  },
  "orte": [
   "detektei",
+  "garten_winter",
   "gefaengnis",
+  "gefaengnis_heute",
   "gefaengnis_kairo"
  ]
 }

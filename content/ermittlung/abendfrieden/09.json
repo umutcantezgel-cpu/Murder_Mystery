@@ -1,0 +1,1371 @@
+{
+ "format": "ermittlung/1",
+ "id": "abendfrieden_09",
+ "akte": "gefaengnis_heute",
+ "nr": 9,
+ "titel": "Beleg vierhundertzwölf",
+ "untertitel": "Auskunft nur auf Nachfrage. Heute fragst du nach.",
+ "minuten": 65,
+ "start": "am_tor",
+ "zeit": "tag",
+ "braucht": [
+  "af_kopie",
+  "af_auf_nachfrage",
+  "af_weg_blatt",
+  "blatt_abendfrieden_halb",
+  "af_schnitt",
+  "af_komma"
+ ],
+ "nimmt": [
+  "af_hoererin",
+  "af_hilde_bote",
+  "af_alle_geschwiegen",
+  "af_dame_kasten",
+  "af_pausenzeichen",
+  "af_neunundsiebzig",
+  "a4_lieferung",
+  "a4_tannenhoehe",
+  "af_heft"
+ ],
+ "ende": [
+  "ereignis:e_schwer"
+ ],
+ "vorspann": [
+  "Fünf vor zwei. Das Gefängnis ist alt, und du warst noch nie hier. Trotzdem weißt du, wo die Pforte ist und wohin der Flur führt.",
+  "Vor über hundert Jahren stand Vale vor so einer Mauer, mit einem ganzen Brief in der Tasche. Drinnen saß einer mit einer Schere.",
+  "In deiner Tasche liegen ein brauner Umschlag, ein halber Zettel und eine sehr kleine Münze. Du hast sie heute früh in der Teeküche gesucht, vierzig Minuten lang.",
+  "Im Hof steht ein einziger Busch. Jemand hat ihm einen rosa Mantel gestrickt."
+ ],
+ "abspann": [
+  "Um Mitternacht sitzt du neben Marlies vor dem grünen Auge. Der schwarze Umschlag liegt zwischen euch auf dem Tisch. Keiner von euch macht ihn auf.",
+  "„Wissen Sie, was drinsteht?“, fragt sie. „Ja“, sagst du. „Dass noch ein Stuhl frei ist.“",
+  "Dann knackt es im Lautsprecher, und eine sehr freundliche Stimme sagt Guten Abend zu Parzelle dreizehn."
+ ],
+ "personen": {
+  "adeyemi": "hinter_dem_pult",
+  "bruno": "an_den_bottichen",
+  "jutta": "besuch_innen",
+  "swantje": null,
+  "walter": null
+ },
+ "fakten": [
+  {
+   "id": "f9_aushang",
+   "titel": "Aushang an der Pforte",
+   "text": "Er ist lang. Aber unter jeder Regel steht in anderer Schrift, warum es sie gibt.",
+   "art": "schrift",
+   "zeilen": [
+    "„Kein Geld über das Pult. Ausgenommen: Einzahlungen in die Küchenkasse.“",
+    "„Briefe bleiben zu. Aufmachen darf sie, wer darauf steht.“",
+    "„Suppe muss vorher probiert werden. Von mir. G. Adeyemi.“"
+   ]
+  },
+  {
+   "id": "af_paket",
+   "titel": "Die Papiere des Kontors",
+   "text": "Im November hast du Jutta alles geschickt, was nach Rechnung aussah: Lieferscheine, Frachtzettel, Quittungen von Blattgold. Mit Rückporto. Sie hat jedes Blatt gelocht und keines geknickt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_haus_am_hang",
+   "titel": "Zwei Cent, von Hand nachgetragen",
+   "text": "Auf jeder Frachtrechnung fehlen zwei Cent. Und jedes Mal hat sie jemand nachgezahlt, mit einer Briefmarke, damit die Summe stimmt. Daneben steht in feiner alter Schrift, wer.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Rest beglichen. H. S., Haus am Hang, Station drei.“"
+   ]
+  },
+  {
+   "id": "f9_letzte",
+   "titel": "Die letzte Rechnung",
+   "text": "Ausgestellt auf das Ausschnittbüro, Fernsehhaus Tannenhöhe. Alles im Voraus bezahlt, bis zum letzten Tag des Jahres.",
+   "art": "schrift",
+   "zeilen": [
+    "„Acht Umschläge, schwarz, mit Namen.“",
+    "„Neun Stühle, gepolstert.“",
+    "„Ein Mikrofon, neue Schnur.“",
+    "„Konto wird zum ersten Januar aufgelöst.“"
+   ],
+   "pruefung": {
+    "frage": "Welche Zahl passt nicht zu den anderen?",
+    "loesung": [
+     1
+    ],
+    "text": "Acht Umschläge und neun Stühle. Für wen ist der neunte? Jutta hat ein kleines Fragezeichen danebengesetzt. Mit Lineal.",
+    "gibt": [
+     "af_neunter_stuhl"
+    ]
+   }
+  },
+  {
+   "id": "af_neunter_stuhl",
+   "titel": "Der neunte Stuhl",
+   "text": "Marcy Ellison lädt acht Gäste auf die Tannenhöhe. Bestellt hat sie neun Stühle. Und am ersten Januar ist das Konto des Kontors leer.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "riss_abendfrieden",
+   "titel": "Halm in schwarzem Papier",
+   "text": "So gerade wie eine Bohnenstange, mit dem Zollstock in der Brusttasche. Am Kinn macht der Schnitt einen winzigen Hopser. Jutta hat ihn gelocht und abgeheftet.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "… and said nothing."
+   ]
+  },
+  {
+   "id": "af_unterschriften",
+   "titel": "Fünf Unterschriften",
+   "text": "Unter den letzten Worten stehen Namen, jeder in einer anderen Tinte. Der letzte ist schwarz und sehr gerade.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "A. Crane",
+    "T. Wren",
+    "Greta Falk",
+    "Hedda Seidel",
+    "M. Ellison"
+   ]
+  },
+  {
+   "id": "af_zeile_frei",
+   "titel": "Die sechste Zeile",
+   "text": "Unter „M. Ellison“ hat jemand noch einen Strich gezogen. Er ist frisch. Darauf steht kein Name.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_urkunde",
+   "titel": "Die ganze Urkunde",
+   "text": "Neun Stücke aus über hundert Jahren, und zum ersten Mal liegen sie nebeneinander.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Wir lügen nie. Wir schneiden nur.“",
+    "„Was wir weglassen, ist allein die Schuld derer, die nicht fragen.“",
+    "„Jede Leitung wählt die nächste unter denen, die es sahen und schwiegen.“"
+   ]
+  },
+  {
+   "id": "af_gemeint",
+   "titel": "Die Zeile ist für mich",
+   "text": "Ich habe im August eine gerade Kante gesehen und nichts gesagt. Marcy Ellison sucht keinen Gast. Sie sucht eine Nachfolge.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "blatt_abendfrieden_ganz",
+   "titel": "Halms ganzer Zettel",
+   "text": "Drei Wochen vor dem Fest geschrieben, auf die Rückseite eines alten Wahlzettels.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser.“",
+    "„Zwölfmal versprochen, zwölfmal gekniffen. Ich wusste nicht, wohin ich dann gehen soll.“",
+    "„Nach der Wahl frage ich sie, ob neben ihr noch ein Stuhl frei ist.“"
+   ]
+  },
+  {
+   "id": "af_frage_plan",
+   "titel": "Eine sehr harmlose Frage",
+   "text": "Swantje ruft heute um Mitternacht beim Nachtradio an und fragt, ob Jutta das Rätsel gelöst hat. Wer darauf antwortet, war dabei.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "pult9",
+   "ort": "pult",
+   "titel": "Der Aushang am Pult",
+   "text": [
+    "„Warum steht da überall, warum?“, fragst du. „Weil ich zwölf Jahre lang gefragt wurde“, sagt Frau Adeyemi. „Jetzt steht es da, und ich habe Zeit für Kreuzworträtsel.“"
+   ],
+   "gibt": [
+    "f9_aushang"
+   ],
+   "handgriffe": [
+    {
+     "id": "tasche9",
+     "text": "Die Taschen ausleeren",
+     "zeilen": [
+      "Sie stempelt jedes Ding einzeln, sogar die Suppe. „Zwei Cent, durchlaufend, zugunsten der Küche.“ Du bekommst eine Quittung. Sie ist größer als die Münze."
+     ],
+     "gibt": [
+      "m_durch"
+     ],
+     "wenn": [
+      "thema:adeyemi_regeln9"
+     ],
+     "raetsel": "r_tasche"
+    }
+   ]
+  },
+  {
+   "id": "buch9",
+   "ort": "kuechenpult",
+   "titel": "Das Küchenbuch",
+   "text": [
+    "Juttas Schrift, Zeile für Zeile. „Kartoffeln, vierhundertzwölf Stück. Zufall.“ Die Kasse stimmt seit Ende November auf den Cent."
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "handgriffe": [
+    {
+     "id": "einzahlen9",
+     "text": "Zwei Cent einzahlen",
+     "zeilen": [
+      "Die Münze fällt in die Büchse. Es klingt sehr klein. Bruno nimmt trotzdem die Mütze ab."
+     ],
+     "gibt": [
+      "m_eingezahlt"
+     ]
+    },
+    {
+     "id": "ordner9",
+     "text": "Den Ordner „Kontor“ aufschlagen",
+     "zeilen": [
+      "„H. S.“, liest du. Du kennst diese Buchstaben von einem Tonband. Du hast auch schon ein Besucherschild vom Haus am Hang gesehen. Es lag auf Marlies’ Schreibtisch."
+     ],
+     "gibt": [
+      "af_paket",
+      "af_haus_am_hang"
+     ],
+     "raetsel": "r_fracht"
+    },
+    {
+     "id": "letzte9",
+     "text": "Die letzte Rechnung herausnehmen",
+     "zeilen": [
+      "Jutta hat sie ganz nach hinten geheftet und einen Reiter darangeklebt. Er ist rot. Rot nimmt sie sonst nie."
+     ],
+     "gibt": [
+      "f9_letzte"
+     ],
+     "wenn": [
+      "af_haus_am_hang"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisch9",
+   "ort": "besuchstisch_a",
+   "titel": "Der Beleg in der Hülle",
+   "text": [
+    "Er steckt in einer Klarsichthülle, oben links gelocht. Daneben hat sie den Preis eingetragen: „Kosten: unbekannt.“"
+   ],
+   "wenn": [
+    "thema:jutta_beleg9"
+   ],
+   "handgriffe": [
+    {
+     "id": "beleg9",
+     "text": "Den Beleg untersuchen",
+     "zeilen": [
+      "Da steht er, ausgeschrieben, mit Punkt. Du hast den Namen hundertmal gehört. Gelesen hast du ihn noch nie."
+     ],
+     "gibt": [
+      "riss_abendfrieden",
+      "af_unterschriften",
+      "af_zeile_frei"
+     ],
+     "raetsel": "r_beleg"
+    },
+    {
+     "id": "urkunde9",
+     "text": "Alle neun Stücke auslegen",
+     "zeilen": [
+      "Du liest es laut vor, bis zum letzten Wort. Frau Adeyemi hat aufgehört zu rätseln. Im Flur ist es ganz still."
+     ],
+     "gibt": [
+      "af_urkunde"
+     ],
+     "wenn": [
+      "af_unterschriften"
+     ],
+     "raetsel": "r_urkunde"
+    },
+    {
+     "id": "ganz9",
+     "text": "Die beiden Hälften zusammenlegen",
+     "zeilen": [
+      "Jutta hat nicht geatmet, während du gelegt hast. Jetzt atmet sie."
+     ],
+     "gibt": [
+      "blatt_abendfrieden_ganz"
+     ],
+     "wenn": [
+      "thema:jutta_geben9"
+     ],
+     "raetsel": "r_ganz"
+    },
+    {
+     "id": "fragen9",
+     "text": "Vier Fragen auf einem Zettel",
+     "zeilen": [
+      "Jutta setzt einen Haken dahinter. „Das ist gemein“, sagt sie anerkennend. „Das könnte von mir sein.“"
+     ],
+     "gibt": [
+      "af_frage_plan"
+     ],
+     "wenn": [
+      "thema:jutta_marcy9"
+     ],
+     "raetsel": "r_frage"
+    }
+   ]
+  },
+  {
+   "id": "zimmer9",
+   "ort": "tisch_elf",
+   "titel": "Juttas Tisch",
+   "text": [
+    "Die Tür steht offen. Zwölf Ordner, alle leer bis auf einen. Darin sind vier Ansichtskarten vom Verein, jede mit Eingangsstempel."
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "handgriffe": [
+    {
+     "id": "stuhl9",
+     "text": "Der zweite Stuhl",
+     "zeilen": [
+      "Auf der Lehne liegt ein gefaltetes Handtuch. Unter dem Sitz steht mit Bleistift: „Frei. Seit September. J. P.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krimis9",
+   "ort": "krimiregal",
+   "titel": "Die Krimis",
+   "text": [
+    "In einem steckt ein Lesezeichen aus Papier, auf Seite vierhundertzwölf. „Der Autor hat sich verrechnet“, steht darauf. „Der Gärtner kann es nicht gewesen sein. Er hatte nur zehn Minuten.“ In einem anderen Band steckt als Lesezeichen ein Teelöffel. Er ist sehr sauber abgeleckt."
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "pudding9",
+   "ort": "kuehlschrank",
+   "titel": "Wer hat den Pudding gegessen?",
+   "text": [
+    "An der Kühlschranktür klebt eine Tabelle mit Uhrzeiten und Alibis. Es fehlt ein Vanillepudding. Es fehlt außerdem ein Löffel. „Ich habe einen Verdacht“, steht darunter. „Aber ich halte mich zurzeit zurück. J. P.“"
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "handgriffe": [
+    {
+     "id": "alibis9",
+     "text": "Die Tabelle ausfüllen",
+     "zeilen": [
+      "Du trägst die letzte Zeile ein. Bruno sieht dir über die Schulter. „Der Novak“, sagt er. „Der liest doch nur.“"
+     ],
+     "gibt": [
+      "m_pudding"
+     ],
+     "raetsel": "r_pudding"
+    }
+   ]
+  },
+  {
+   "id": "hof9",
+   "ort": "hofbusch",
+   "titel": "Der Busch im rosa Mantel",
+   "text": [
+    "Am untersten Knopf hängt ein Schildchen: „Für Jutta. Sie frieren leicht. G. D.“ Gisela hat sechs Stunden für die Ärmel gebraucht. Ein Busch hat keine Arme."
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "adeyemi",
+   "gruss": [
+    {
+     "wer": "adeyemi",
+     "text": "Guten Tag. Nummer dreizehn hat Besuchszeit, sagt mein Plan. Ist das eine Uhrzeit oder sind Sie das?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "adeyemi_regeln9",
+     "frage": "Darf ich zwei Cent mit hineinnehmen?",
+     "zeilen": [
+      {
+       "wer": "adeyemi",
+       "text": "Geld geht nicht über mein Pult. Außer … Lesen Sie ruhig, was da hängt. Ich habe es so geschrieben, dass man es zu Ende lesen kann."
+      }
+     ]
+    },
+    {
+     "id": "adeyemi_briefe9",
+     "frage": "Schneiden Sie hier Briefe auf?",
+     "zeilen": [
+      {
+       "wer": "adeyemi",
+       "text": "Aufschneiden? Nein. Ich habe einmal einen Brief gelesen, in dem ein Loch war. Da hatte jemand vor mir „zur Sicherheit“ etwas herausgeschnitten. Die Frau hat drei Jahre lang gedacht, ihr Sohn schreibt nicht, dass er sie vermisst."
+      },
+      {
+       "wer": "adeyemi",
+       "text": "Seitdem gibt es hier keine Schere mehr am Pult. Nur Stempel."
+      }
+     ]
+    },
+    {
+     "id": "adeyemi_jutta9",
+     "frage": "Wie geht es Jutta?",
+     "zeilen": [
+      {
+       "wer": "adeyemi",
+       "text": "Sie hat unser Inventar neu gemacht. Wir besitzen jetzt elf Löffel mehr als vorher. Und sonntags lässt sie im Speisesaal immer einen Stuhl neben sich frei. Ich habe nicht gefragt, für wen."
+      },
+      {
+       "wer": "ich",
+       "text": "Vielleicht sollte man."
+      }
+     ],
+     "wenn": [
+      "m_durch"
+     ]
+    },
+    {
+     "id": "adeyemi_pudding9",
+     "frage": "Herr Novak hat den Pudding genommen.",
+     "zeilen": [
+      {
+       "wer": "adeyemi",
+       "text": "Das weiß ich. Er hat ihn mir auf das Pult gestellt, mit einer Kerze darin. Ich hatte an dem Abend Geburtstag. Das wusste niemand, denn es steht nur in meinem Ausweis."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das hat er niemandem gesagt?"
+      },
+      {
+       "wer": "adeyemi",
+       "text": "Es hat ihn niemand gefragt. Alle hatten ja schon den Löffel."
+      }
+     ],
+     "gibt": [
+      "g_af_pudding"
+     ],
+     "wenn": [
+      "m_pudding"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_kopie"
+     ],
+     "zeilen": [
+      {
+       "wer": "adeyemi",
+       "text": "Zugeklebt und mit Namen. Sehr gut. Das ist ein Brief, der weiß, was er will."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_abendfrieden_ganz"
+     ],
+     "zeilen": [
+      "Sie liest nicht. Sie sieht nur nach, ob er ganz ist. Dann stempelt sie ihn: „Vollständig.“"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "adeyemi",
+     "text": "Dafür habe ich keinen Stempel."
+    }
+   ]
+  },
+  {
+   "person": "bruno",
+   "gruss": [
+    {
+     "wer": "bruno",
+     "text": "Du bist Dreizehn! Sie hat gesagt, du kommst um zwei. Und es ist zwei. Setz dich auf die Kartoffeln."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bruno_wer9",
+     "frage": "Und was hast du angestellt?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Fünfzig-Euro-Scheine gebacken. Aus Marzipan. Mein Fehler war, dass sie so gut waren. Eine Bank hat sie drei Wochen lang im Tresor gehabt. Dann kamen die Ameisen."
+      }
+     ]
+    },
+    {
+     "id": "bruno_kasse9",
+     "frage": "Stimmt die Küchenkasse?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Seit die Jutta da ist? Ich traue mich nicht mehr zu naschen. Neulich fehlte eine Rosine. Sie hat mich nur angesehen."
+      }
+     ]
+    },
+    {
+     "id": "bruno_nachts9",
+     "frage": "Hat sie lange an dem Ordner gesessen?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Vier Nächte. Und in der letzten hat sie gelacht. Das erste Mal. Sie hat gesagt: „Bruno, da draußen ist noch eine, die keine zwei Cent liegen lassen kann.“"
+      }
+     ],
+     "wenn": [
+      "af_haus_am_hang"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_neunter_stuhl"
+     ],
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Neun Stühle für acht Leute? In der Küche nennt man das: Es kommt noch wer."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "bruno",
+     "text": "Kann man das essen? Dann kenne ich mich nicht aus."
+    }
+   ]
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    "Durch die Scheibe siehst du Jutta am Tisch sitzen. Sie hebt die Hand und zeigt auf die Uhr. Sie zieht nichts mehr ab."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    "Sie schüttelt den Kopf und zeigt auf die Pforte. Erst der Stempel."
+   ],
+   "wenn": [
+    "!m_durch"
+   ]
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    "Jutta trägt eine graue Strickjacke mit zwölf Knöpfen. Ihr Daumen ist nackt. „Du bist pünktlich“, sagt sie, und es klingt wie „Du fehlst mir“."
+   ],
+   "themen": [
+    {
+     "id": "jutta_gehts9",
+     "frage": "Wie geht es dir?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Ordentlich. Ich schlafe. Ich zähle nicht mehr nachts. Weißt du, was komisch ist? Seit alles auf dem Tisch liegt, stimmt es."
+      }
+     ]
+    },
+    {
+     "id": "jutta_becken9",
+     "frage": "Dein Becken hat ein Loch im Eis.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Wer macht das?"
+      },
+      {
+       "wer": "ich",
+       "text": "Rüdiger. Jeden Morgen. Damit du siehst, dass es noch da ist."
+      },
+      "Sie sieht lange aus dem Fenster. Von hier sieht man nur eine Mauer. „Rund?“, fragt sie. „Kreisrund“, sagst du."
+     ]
+    },
+    {
+     "id": "jutta_beleg9",
+     "frage": "Zeigst du mir Beleg vierhundertzwölf?",
+     "zeilen": [
+      "Sie schiebt einen Ordner über den Tisch. Er war die ganze Zeit unter ihrer Hand.",
+      {
+       "wer": "jutta",
+       "text": "Danke für die Nachfrage. Er lag mit im Umschlag. Ein Bild ohne Rechnung. So etwas macht mich wahnsinnig. Da will jemand etwas quittieren und sagt nicht, was."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum hast du mir im August nichts von dem Zettel gesagt?"
+      },
+      {
+       "wer": "jutta",
+       "text": "Du hast mich nach dem Bild gefragt. Und ich habe dir das Bild gesagt. Seitdem weiß ich, wie das geht: nicht lügen und trotzdem lügen."
+      }
+     ]
+    },
+    {
+     "id": "jutta_geben9",
+     "frage": "Ich habe dir etwas mitgebracht. Es ist von Halm.",
+     "zeilen": [
+      "Du legst den braunen Umschlag hin. Daneben legst du den halben Zettel, den sie eine Nacht lang in der Brusttasche getragen hat.",
+      {
+       "wer": "jutta",
+       "text": "Ich kenne den Rest. Du hast ihn mir im August gezeigt. Aus dem grünen Heft."
+      },
+      {
+       "wer": "ich",
+       "text": "Das war die Seite vom Samstag. Das hier ist drei Wochen älter. Und es geht weiter."
+      },
+      "Ihre Hand liegt schon auf dem Klebestreifen. Sie zieht ihn nicht ab. „Zusammen“, sagt sie. „Bitte.“"
+     ],
+     "wenn": [
+      "af_gemeint"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_hilde_bote"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Hilde? Mit ihren schlechten Augen?"
+      },
+      "Sie denkt nach. Dann lächelt sie zum ersten Mal. „Sie hat im Juli meine Quittung über den Tisch hinweg gelesen. Auf dem Kopf.“"
+     ]
+    },
+    {
+     "fakt": [
+      "af_weg_blatt"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Fünf nette Leute und eine Schere. Das ist eine ordentliche Aufstellung. Ich würde nur noch jemanden eintragen. Mich. Ich hätte fragen können."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_haus_am_hang"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Wer ist H. S.? Die möchte ich kennenlernen. Sie klebt Briefmarken, damit eine Summe stimmt, die nicht einmal ihre ist. So jemand ist nicht böse. So jemand kann nur nicht aufhören."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_neunter_stuhl"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Acht und neun. Das ist kein Rechenfehler. Den Fehler macht sie nicht. Das ist eine Einladung ohne Umschlag."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_gemeint"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Aber du hast es gesagt. Am Imbiss, vor allen. Swantje hat es mir am Telefon vorgelesen, mit Datum und Uhrzeit. Dann passt du nicht mehr auf die Zeile."
+      }
+     ],
+     "wenn": [
+      "g_af_kante_gesagt"
+     ]
+    },
+    {
+     "fakt": [
+      "af_gemeint"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Dann sag es. Am besten laut. Solange es keiner weiß, steht dein Name da schon mit Bleistift."
+      }
+     ],
+     "wenn": [
+      "!g_af_kante_gesagt"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Das hefte ich unter „Sonstiges“."
+    }
+   ],
+   "wenn": [
+    "m_durch",
+    "!blatt_abendfrieden_ganz"
+   ],
+   "id": "jutta#2"
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    "Der Zettel liegt zwischen euch. Jutta hat ihn nicht gelocht. Sie hat eine leere Hülle geholt und ihn wieder weggelegt, weil er noch nicht abgeheftet werden soll."
+   ],
+   "themen": [
+    {
+     "id": "jutta_sonntag9",
+     "frage": "Hältst du sonntags einen Stuhl frei?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Seit September. Ich wusste nicht, warum. Es sah nur besser aus."
+      }
+     ]
+    },
+    {
+     "id": "jutta_marcy9",
+     "frage": "Heute Nacht sendet sie. Ich möchte ihr eine Frage stellen lassen.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Und sie schneidet sie heraus."
+      },
+      {
+       "wer": "ich",
+       "text": "Nur, wenn sie merkt, dass es eine ist."
+      },
+      "Jutta nimmt den Stift. Ihre Augen werden sehr schmal und sehr wach. So sah sie aus, wenn jemand die Quittung vergessen hatte. „Schreib vier auf“, sagt sie. „Dann streichen wir drei.“"
+     ],
+     "wenn": [
+      "ereignis:e_stuhl9"
+     ]
+    },
+    {
+     "id": "jutta_pudding8",
+     "frage": "Der Pudding war ein Geburtstagsgeschenk.",
+     "zeilen": [
+      "Sie nimmt den Stift und schreibt es sofort in ihr Heft. Dann streicht sie „Täter“ durch und schreibt „Gratulant“ darüber.",
+      {
+       "wer": "jutta",
+       "text": "Einen Löffel zu finden, ist leicht. Ich hätte nach der Kerze fragen sollen."
+      }
+     ],
+     "wenn": [
+      "g_af_pudding"
+     ]
+    },
+    {
+     "id": "jutta_komma9",
+     "frage": "Was machst du jetzt mit dem Zettel?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Ich schreibe ihm eine Antwort. Drei Buchstaben. Ohne Komma dahinter."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_alle_geschwiegen"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Sag ihnen, es ist geprüft. Und dass ich niemandem etwas berechne."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Heute nicht mehr. Heute habe ich schon genug gelesen."
+    }
+   ],
+   "wenn": [
+    "blatt_abendfrieden_ganz"
+   ],
+   "id": "jutta#3"
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Swantje hat ihren Block im Schnee liegen lassen. Sie hält ein Taschentuch in der Hand, und es ist nicht für sie."
+   ],
+   "themen": [
+    {
+     "id": "swantje_wie9",
+     "frage": "Wie war es?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Sie hat gesagt, ich soll mich setzen. Auf den freien Stuhl. Und dann hat sie gesagt: „Nur ausgeliehen.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Ohne Kommentar. Diesmal wirklich."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Er lag um vier in deiner neuen Klappe. Keine Marke. Kein Absender. Da bin ich gleich losgelaufen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Erst aufmachen. Und wenn, dann nicht allein."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_tasche",
+   "art": "zuordnen",
+   "titel": "Fünf Dinge auf einem Pult",
+   "text": [
+    "Frau Adeyemi sieht sich jedes Ding an. Was kommt wohin?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Das Handy",
+    "Die Lupe",
+    "Der zugeklebte Umschlag",
+    "Zwei Cent",
+    "Eine Schüssel Suppe von Hannes"
+   ],
+   "rechts": [
+    "Ins Schließfach, denn es klingelt immer im falschen Moment",
+    "Darf mit, sie gilt als Brille",
+    "Darf mit, aber nur Jutta macht ihn auf",
+    "In die Küchenkasse, gegen Quittung",
+    "Bleibt am Pult und wird gründlich probiert"
+   ]
+  },
+  {
+   "id": "r_fracht",
+   "art": "auswahl",
+   "titel": "Vier Rechnungen von Blattgold",
+   "text": [
+    "Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Bei welcher Rechnung?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "Miete für den Wagen, vier Wochen zu je neunzig Euro. Bezahlt: dreihundertsechzig Euro.",
+    "Schwarze Umschläge, hundert Stück zu je zwanzig Cent. Bezahlt: zwanzig Euro.",
+    "Fracht, elf Kisten zu je zwölf Euro und zwei Cent. Bezahlt: hundertzweiunddreißig Euro und zwanzig Cent.",
+    "Lilien, zwölf Stück zu je drei Euro. Bezahlt: sechsunddreißig Euro."
+   ]
+  },
+  {
+   "id": "r_pudding",
+   "art": "gitter",
+   "titel": "Vier Alibis und ein Löffel",
+   "text": [
+    "Der Pudding verschwand um zehn Uhr abends. Wer hat was getan?",
+    "Jutta hat notiert: Bruno hatte bis zu den Ellbogen Mandelteig. Kalle baut Vogelhäuser und friert nie. Frau Adeyemi hatte die Taschenlampe. Herr Novak verwaltet die Bücherstube."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Bruno",
+    "Frau Adeyemi",
+    "Kalle",
+    "Herr Novak"
+   ],
+   "rechts": [
+    "Hat geknetet, und am Kühlschrank klebt kein Krümel",
+    "Hat den Rundgang gemacht und jede Tür zweimal geprüft",
+    "Hat draußen im Hof ein Dach gestrichen",
+    "Hat etwas gebraucht, um eine Seite wiederzufinden"
+   ]
+  },
+  {
+   "id": "r_beleg",
+   "art": "handgriff",
+   "titel": "Ein Mann aus schwarzem Papier",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Ein Mann aus schwarzem Papier",
+    "auftrag": "Sieh ihn dir von beiden Seiten an.",
+    "handgriff": "nahaufnahme",
+    "grund": "schreibtisch",
+    "streu": [
+     "faden"
+    ],
+    "menge": 3,
+    "dinge": [
+     {
+      "was": "foto",
+      "x": 34,
+      "y": 42,
+      "gross": 1.7,
+      "farbe": "17171a"
+     }
+    ],
+    "funde": [
+     {
+      "was": "nadel",
+      "x": 36,
+      "y": 56,
+      "gross": 0.7,
+      "sicht": "lupe",
+      "id": "kinn",
+      "name": "Ein Hopser am Kinn",
+      "text": "Dieselbe Scharte wie auf der Kante. Der Zettel und das Gesicht kamen von derselben Schere."
+     },
+     {
+      "was": "papyrus",
+      "x": 66,
+      "y": 36,
+      "gross": 1.2,
+      "sicht": "offen",
+      "id": "rueck",
+      "name": "Das letzte Stück",
+      "text": "Auf der Rückseite klebt ein Streifen vom alten Bogen. „… and said nothing.“ Und schwiegen. Dahinter steht zum ersten Mal ein Punkt."
+     },
+     {
+      "was": "fuellfeder",
+      "x": 68,
+      "y": 62,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "namen",
+      "name": "Fünf Namen",
+      "text": "Winzig, untereinander, in fünf Tinten. Crane. Wren. Falk. Seidel. Und ganz unten, schwarz und gerade: M. Ellison."
+     },
+     {
+      "was": "faden",
+      "x": 62,
+      "y": 80,
+      "gross": 0.8,
+      "farbe": "15151a",
+      "sicht": "lampe",
+      "id": "strich",
+      "name": "Ein leerer Strich",
+      "text": "Unter dem letzten Namen ist noch eine Zeile gezogen. Sie glänzt im flachen Licht. Die Tinte ist jünger als alles andere hier."
+     }
+    ],
+    "ende": "„Das hat mich fünf Monate lang gestört“, sagt Jutta. „Eine leere Zeile. So etwas unterschreibt man doch nicht.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_urkunde",
+   "art": "reihe",
+   "titel": "Neun Stücke, ein Satz",
+   "text": [
+    "Acht Rückseiten hast du abgeschrieben, die neunte liegt vor dir. Bring sie in die richtige Reihenfolge."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Brandts Bild: „Wir …“",
+    "Schlosskeller: „… lügen nie. Wir …“",
+    "Gewölbe: „… schneiden nur. Was …“",
+    "Ravensmoor: „… wir weglassen, ist …“",
+    "Das rote Siegel: „… allein die Schuld derer …“",
+    "Nachtexpress: „… die nicht fragen. Jede …“",
+    "Sendeschluss: „… Leitung wählt die nächste …“",
+    "Blue Palm: „… unter denen, die es sahen …“",
+    "Abendfrieden: „… und schwiegen.“"
+   ]
+  },
+  {
+   "id": "r_ganz",
+   "art": "handgriff",
+   "titel": "Halms ganzer Zettel",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Halms ganzer Zettel",
+    "auftrag": "Jutta löst den Tesafilm ab. Leg die Stücke zusammen, damit sie alles auf einmal lesen kann.",
+    "handgriff": "brief",
+    "teile": 12,
+    "rand": "geschnitten",
+    "tinte": "2a3b2e",
+    "text": "Wahlzettel neu drucken.\nJutta: nein,\nnicht wieder Kasse.\nJutta: Vorsitz. Sie kann es besser.\nZwölfmal versprochen, zwölfmal gekniffen.\nIch wusste nicht, wohin ich dann gehen soll.\nNach der Wahl frage ich sie,\nob neben ihr noch ein Stuhl frei ist.",
+    "stellen": [
+     {
+      "id": "stuhl",
+      "name": "Was niemand vorgelesen hat",
+      "text": "Swantje hat diese Zeile zugeklebt, weil sie zu persönlich war. Marcy hat sie abgeschnitten. Und Halm hat sie nur aufgeschrieben, statt zu fragen.",
+      "worte": "ob neben ihr noch ein Stuhl frei ist."
+     }
+    ],
+    "frage": "Welche Zeile wollte er am liebsten selbst sagen?",
+    "ende": "Jutta liest. Dann liest sie noch einmal, und diesmal liest sie bis ganz unten."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_frage",
+   "art": "auswahl",
+   "titel": "Was fragt man jemanden, der nie lügt?",
+   "text": [
+    "Marcy schneidet alles heraus, was ihr gefährlich wird. Welche Frage lässt sie trotzdem durch?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1
+   ],
+   "optionen": [
+    "„Arbeiten Sie für das Kontor?“",
+    "„Hat Jutta das Rätsel eigentlich gelöst?“",
+    "„Warum haben Sie Halms Zettel zerschnitten?“",
+    "„Wo sind Sie an Silvester?“"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "af_urkunde",
+    "af_zeile_frei"
+   ],
+   "zeilen": [
+    "„Jede Leitung wählt die nächste unter denen, die es sahen und schwiegen.“ Crane wählte Tilly. Tilly wählte Greta. Jede von ihnen hatte einmal ein halbes Blatt gesehen und den Mund gehalten.",
+    "Im August hast du mit dem Finger über eine Kante gestrichen. Und dieses letzte Stück lag nicht irgendwo. Es lag in deinem Fall."
+   ],
+   "gibt": [
+    "af_gemeint"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_pforte",
+   "text": "Bring alles durch die Pforte. Auch die zwei Cent.",
+   "hilfen": [
+    "Frau Adeyemi sitzt am Pult. Sie erklärt dir jede Regel, wenn du fragst.",
+    "Lies den Aushang am Pult. Für jedes Ding gibt es einen erlaubten Weg."
+   ],
+   "fertig": [
+    "m_durch"
+   ]
+  },
+  {
+   "id": "z_cent9",
+   "text": "Zahl die zwei Cent in die Küchenkasse ein. Und sieh nach, was nicht stimmt.",
+   "hilfen": [
+    "Die Küche liegt hinten am Flur. Das Küchenbuch liegt auf dem Pult.",
+    "Neben dem Küchenbuch steht ein Ordner: „Kontor“. Rechne die Fracht nach.",
+    "Zur letzten Rechnung stellt dir dein Notizbuch eine Frage."
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "fertig": [
+    "af_haus_am_hang",
+    "af_neunter_stuhl"
+   ]
+  },
+  {
+   "id": "z_beleg9",
+   "text": "Frag Jutta nach Beleg vierhundertzwölf.",
+   "hilfen": [
+    "Sie sitzt im Besuchszimmer und wartet darauf, dass du fragst.",
+    "Danach liegt er auf dem Tisch. Dreh ihn um."
+   ],
+   "wenn": [
+    "m_durch"
+   ],
+   "fertig": [
+    "riss_abendfrieden",
+    "af_unterschriften"
+   ]
+  },
+  {
+   "id": "z_urkunde",
+   "text": "Das letzte Stück der Urkunde ist da. Leg alle nebeneinander.",
+   "hilfen": [
+    "Der Tisch im Besuchszimmer ist lang genug.",
+    "Lies den letzten Satz. Dann sieh dir im Notizbuch die leere Zeile dazu an."
+   ],
+   "wenn": [
+    "af_unterschriften"
+   ],
+   "fertig": [
+    "af_gemeint"
+   ]
+  },
+  {
+   "id": "z_ganz",
+   "text": "Gib Jutta den braunen Umschlag.",
+   "hilfen": [
+    "Er gehört ihr seit August.",
+    "Der halbe Zettel und die Kopie gehören nebeneinander, auf den langen Tisch."
+   ],
+   "wenn": [
+    "af_gemeint"
+   ],
+   "fertig": [
+    "blatt_abendfrieden_ganz"
+   ]
+  },
+  {
+   "id": "z_frage",
+   "text": "Marcy sendet heute Nacht. Was fragt man jemanden, der nie lügt?",
+   "hilfen": [
+    "Sprich mit Jutta. Sie kennt sich mit Leuten aus, die nur die Hälfte sagen.",
+    "Auf dem langen Tisch liegt ein Zettel mit vier Fragen."
+   ],
+   "wenn": [
+    "ereignis:e_stuhl9"
+   ],
+   "fertig": [
+    "af_frage_plan"
+   ]
+  },
+  {
+   "id": "z_nachtrag",
+   "text": "Dein Bericht vom August hat noch eine freie Zeile.",
+   "hilfen": [
+    "Alles, was du brauchst, steht in deinem Notizbuch."
+   ],
+   "wenn": [
+    "af_frage_plan",
+    "af_neunter_stuhl"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "suppenkessel",
+   "zeilen": [
+    "Es ist Linsensuppe. An der Wand hängt ein Rezept in gelber Schrift: „Mit Liebe von Hannes. Kurkuma: mehr. Nein, noch mehr.“"
+   ]
+  },
+  {
+   "id": "werkbank",
+   "zeilen": [
+    "Ein Vogelhaus in Form eines Gewächshauses. Auf dem Dach steht ein Zwerg, so groß wie ein Daumen."
+   ]
+  },
+  {
+   "id": "schliessfaecher",
+   "zeilen": [
+    "Fach dreizehn steht offen. „Das hebe ich Ihnen auf“, sagt Frau Adeyemi. „Das will sonst keiner.“"
+   ]
+  },
+  {
+   "id": "pfortenuhr",
+   "zeilen": [
+    "Sie geht genau. Darunter klebt ein Zettel in vertrauter Schrift: „Geprüft. J. P.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_stuhl9",
+   "zeilen": [
+    "„Neben mir war immer einer frei“, sagt Jutta. „Zweiundzwanzig Jahre lang. Ich habe meine Tasche daraufgestellt, damit es nicht so aussieht.“ Sie legt die Hand flach auf das Blatt. „Und er hat jedes Jahr gefragt, ob da besetzt ist. Und ich habe gesagt: Da steht meine Tasche.“"
+   ],
+   "wenn": [
+    "blatt_abendfrieden_ganz"
+   ],
+   "titel": "Ein Stuhl",
+   "wahl": {
+    "frage": "Was machst du?",
+    "optionen": [
+     {
+      "id": "fragen",
+      "text": "„Und wenn er richtig gefragt hätte?“",
+      "zeilen": [
+       "„Dann hätte ich die Tasche auf den Boden gestellt“, sagt sie sofort. Als hätte die Antwort seit Jahren bereitgelegen. Dann weint sie, sehr leise und sehr genau, und du bleibst sitzen, bis es stimmt."
+      ],
+      "gibt": [
+       "g_af_gefragt"
+      ]
+     },
+     {
+      "id": "setzen",
+      "text": "Ich gehe um den Tisch und setze mich neben sie.",
+      "zeilen": [
+       "Es gibt keine Leiste, und auf dem Schild steht, dass man es darf. Ihr seht beide geradeaus auf die Wand, wie bei einem Sommerfest. „Zehn Minuten“, sagt sie irgendwann. „Paragraf sieben.“ Es ist die dritte Ruheprobe. Danach geht es ein bisschen besser."
+      ],
+      "gibt": [
+       "g_af_gesetzt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_swantje9",
+   "zeilen": [
+    "Sie hat die ganze Zeit auf der Bank im Flur gesessen. Jetzt steht sie in der Tür. „Ich habe etwas weggelassen“, sagt sie. „Zweimal. Einmal für das Radio und einmal für mich.“",
+    "Jutta sieht sie an und rechnet. Dann schiebt sie mit dem Fuß einen Stuhl vor. „Setz dich“, sagt sie. „Und dann erzähl mir von der Kasse. Von Anfang an. Auch die Pausen.“"
+   ],
+   "wenn": [
+    "ereignis:e_stuhl9",
+    "g_af_swantje_mit"
+   ],
+   "titel": "Swantje kommt herein",
+   "personen": {
+    "swantje": "an_der_besuchstuer"
+   }
+  },
+  {
+   "id": "e_zettel9",
+   "zeilen": [
+    "Du gibst Jutta den Zettel, den Swantje dir mitgegeben hat. Er ist nicht zugeklebt. „Es tut mir leid. Punkt. Ich habe den unteren Teil nicht erwähnt, weil er schön war. Man erwähnt immer nur das Schlimme. Das höre ich jetzt auf. S.“",
+    "Jutta liest ihn bis zum letzten Punkt und dreht ihn dann um, falls hinten noch etwas steht. Hinten steht: „Sonntag um drei komme ich. S.“"
+   ],
+   "wenn": [
+    "ereignis:e_stuhl9",
+    "!g_af_swantje_mit"
+   ],
+   "titel": "Ein kleiner Zettel von Swantje"
+  },
+  {
+   "id": "e_schwer",
+   "zeilen": [
+    "Draußen wird es blau. An der Laterne vor dem Tor wartet Walter, mit Schnee auf der Dienstmütze. In der Hand hat er einen schwarzen Umschlag. „Der lag um vier in deiner neuen Klappe“, sagt er. „Keine Marke.“",
+    "Er legt ihn dir auf die flache Hand. Du wiegst ihn. Er drückt ein bisschen nach. „Ja“, sagt Walter. „Der ist ganz. Das macht mir mehr Angst als alle halben.“",
+    "Darauf steht in sehr gerader Schrift: „Parzelle dreizehn. Ein Stuhl ist noch frei.“"
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Schwer genug",
+   "personen": {
+    "walter": "an_der_torlaterne"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Nachtrag zum Bericht vom August",
+  "saetze": [
+   "Der Zettel war ganz, als er den Verein verließ. Die untere Hälfte nahm {wer} weg.",
+   "Auf der unteren Hälfte stand, dass Halm neben Jutta {was} wollte.",
+   "Alle im Verein haben etwas gesehen. Auch ich habe etwas gesehen, nämlich {ich}.",
+   "Der Fall ist gelöst. Gefehlt hat {fehlt}."
+  ],
+  "hilfen": [
+   "Auf dem Beleg stehen fünf Namen. Die letzte Tinte ist schwarz.",
+   "Du hast im August mit dem Finger darübergestrichen."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "leute",
+    "wort": 2
+   },
+   "was": {
+    "liste": "wuensche",
+    "wort": 1
+   },
+   "ich": {
+    "liste": "gesehen",
+    "wort": 1
+   },
+   "fehlt": {
+    "liste": "fehlte",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "leute": [
+    {
+     "text": "Swantje Federsen"
+    },
+    {
+     "text": "Hilde Morgenstern"
+    },
+    {
+     "text": "Marcy Ellison"
+    },
+    {
+     "text": "Walter Linde"
+    }
+   ],
+   "wuensche": [
+    {
+     "text": "die Kasse führen"
+    },
+    {
+     "text": "einen Stuhl"
+    },
+    {
+     "text": "eine Tomate pflanzen"
+    }
+   ],
+   "gesehen": [
+    {
+     "text": "eine Dame mit Handschuhen"
+    },
+    {
+     "text": "eine gerade Kante"
+    },
+    {
+     "text": "eine Brille"
+    }
+   ],
+   "fehlte": [
+    {
+     "text": "ein Beweis"
+    },
+    {
+     "text": "ein Geständnis"
+    },
+    {
+     "text": "eine Frage"
+    }
+   ]
+  },
+  "wenn": [
+   "af_frage_plan",
+   "af_neunter_stuhl"
+  ],
+  "gibt": [
+   "g_abendfrieden_ganz"
+  ]
+ }
+}

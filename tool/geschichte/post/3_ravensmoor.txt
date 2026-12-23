@@ -1,0 +1,700 @@
+// Zustellungen nach Akte 3.
+
+@post leiden nach=ravensmoor
+# In diesem Regen
+= In this rain
+* Vierter Karton, vom Rand eines Stadtanzeigers
+= Fourth box, from the margin of a local paper
+Bleistift, sehr klein, sehr schief. Hinten steht: „Aufgabe vierundachtzig. Steckte in einer Zeitung, die nicht für mich war.“
+= Pencil, very small, very crooked. On the back it says: “Challenge eighty-four. Was tucked into a newspaper that wasn’t meant for me.”
+Walter hält das Papier gegen das Licht. Es ist gewellt. „Das ist nass geworden“, sagt er. „Und danach auf einer Heizung getrocknet. Das kenne ich. Ich bin Briefträger.“
+= Walter holds the paper up to the light. It is wavy. “This got wet,” he says. “And then it was dried on a radiator. I know the look. I’m a postman.”
+- sehen in diesem Regen. Nehmen Sie bitte den Schirm.
+= getting soaked in this rain. Please take the umbrella.
+- Er steht hinter der Eistruhe. Ich brauche ihn nicht. Ich wohne oben drüber.
+= It is behind the ice-cream freezer. I don’t need it. I live upstairs.
++spur
+# Ein Schild am Kiosk
+= A sign at the kiosk
+* Haltestelle Lindenplatz, mit Klebestreifen befestigt
+= Lindenplatz stop, held up with sticky tape
+Der Kiosk hat ein Fenster, so groß wie ein Tablett. Darüber hängt das Schild, und zwar schon sehr lange.
+= The kiosk has a window the size of a tray. The sign hangs above it and has done for a very long time.
+- Guten Morgen. Ich rede erst ab acht.
+= Good morning. I don’t talk before eight.
+- Bis dahin lese ich, nicke ich, und Sie bekommen Ihr Wechselgeld.
+= Until then I read, I nod, and you get your change.
+- Wer etwas wissen will, findet einen Zettel in der Zeitung. J. Stein
+= Anyone who wants to know something will find a note in the paper. J. Stein
++spur
+# Was vor acht verkauft wird
+= What gets sold before eight
+* Aus dem Kassenheft von Jakob Stein
+= From Jakob Stein’s till book
+Eine ganz normale Regenwoche im Oktober. Er schreibt alles auf, auch das Wetter an den Leuten.
+= A perfectly normal rainy week in October. He writes everything down, including the weather on the people.
+- Sechs Uhr fünf: Herr Behrens, Stadtanzeiger. Trocken. Hat einen Hut wie ein Vordach.
+= Five past six: Mr. Behrens, local paper. Dry. Has a hat like a porch roof.
+- Sechs Uhr zehn: die Dame mit den roten Handschuhen, Stadtanzeiger. Tropft auf die Bonbons.
+= Ten past six: the lady with the red gloves, local paper. Drips on the sweets.
+- Sechs Uhr zwölf: zwei Schulkinder, saure Schlangen. Nass, aber absichtlich.
+= Twelve minutes past six: two schoolchildren, sour snakes. Wet, but on purpose.
+- Sechs Uhr fünfzehn: Frau Doktor Yilmaz, nur Kaugummi. Fährt Auto.
+= Quarter past six: Dr. Yilmaz, just chewing gum. Drives a car.
++spur
+# Aus dem Fahrtenbuch der Linie sechs
+= From the logbook of tram line six
+* Der Fahrer schreibt gern, wenn die Ampel rot ist
+= The driver likes to write when the lights are red
+- Neunter Oktober: Frau Nowak steigt am Lindenplatz ein, wie immer. Sie wringt ihre Handschuhe aus. Rote.
+= The ninth of October: Mrs. Nowak gets on at Lindenplatz, as always. She wrings out her gloves. Red ones.
+- Zehnter Oktober: Frau Nowak steigt an der Kirchgasse ein. Das sind elf Minuten zu Fuß, bergauf. Es gießt.
+= The tenth of October: Mrs. Nowak gets on at Kirchgasse. That is eleven minutes on foot, uphill. It is pouring.
+- Seitdem immer Kirchgasse. Ich habe gefragt. Sie sagt: „Dort ist man wenigstens freundlich.“ An der Kirchgasse steht nur ein Mülleimer.
+= Always Kirchgasse since then. I asked. She says: “At least people are friendly there.” There is only a litter bin at Kirchgasse.
++spur
+# Ein Leserbrief
+= A letter to the editor
+* Stadtanzeiger, fünfzehnter Oktober
+= Local paper, the fifteenth of October
+„Ich kaufe seit vier Jahren jeden Morgen dieselbe Zeitung bei demselben Herrn. Ich sage Guten Morgen. Er nickt.“
+= “For four years I have bought the same paper from the same gentleman every morning. I say good morning. He nods.”
+„Ich dachte, das ist seine Art. Jetzt habe ich es schriftlich. Man kann einem Menschen vieles sagen. Aber doch nicht vor der ersten Tasse Kaffee. Eine ehemalige Kundin.“
+= “I thought that was just his way. Now I have it in writing. There are many things you can say to a person. But surely not before the first cup of coffee. A former customer.”
++spur
+# Der Schirm
+= The umbrella
+* Von Walter vor Ort besichtigt
+= Inspected on site by Walter
+Dunkelgrün, mit einem Griff aus Holz. Er steht noch da. Am Griff hängt ein Anhänger mit einem einzigen Wort: „Dienstag?“ Das Wort ist durchgestrichen.
+= Dark green, with a wooden handle. It is still there. A tag hangs from the handle with a single word on it: “Tuesday?” The word is crossed out.
+Darunter steht „Mittwoch?“, auch durchgestrichen. So geht es weiter. Walter hat fünfzig Tage gezählt.
+= Below it says “Wednesday?”, also crossed out. And so on. Walter counted fifty days.
++schritt loesung=3
+# Warum schreibt Jakob Stein einen Zettel, statt etwas zu sagen?
+= Why does Jakob Stein write a note instead of saying something?
+- Weil er heiser ist
+= Because he has lost his voice
+- Weil er Frau Nowak nicht mag
+= Because he doesn’t like Mrs. Nowak
+- Weil es vor acht Uhr ist
+= Because it is before eight o’clock
+? Über seinem Fenster hängt die Hausordnung.
+= The house rules hang above his window.
+! Vor acht redet er mit niemandem. Der Zettel war für seine Verhältnisse eine lange Rede.
+= He doesn’t talk to anyone before eight. By his standards the note was a long speech.
++schritt loesung=2
+# Für wen war der Schirm?
+= Who was the umbrella for?
+- Für Herrn Behrens
+= For Mr. Behrens
+- Für Frau Nowak
+= For Mrs. Nowak
+- Für die Schulkinder
+= For the schoolchildren
+? Vergleiche das Kassenheft mit dem Fahrtenbuch. Beide schreiben über dieselben Handschuhe.
+= Compare the till book with the tram logbook. Both write about the same gloves.
+! Frau Nowak tropft auf die Bonbons, und Frau Nowak trägt die roten Handschuhe. Die Kinder waren mit Absicht nass.
+= Mrs. Nowak drips on the sweets, and Mrs. Nowak wears the red gloves. The children were wet on purpose.
++schritt loesung=1
+# Was stand auf der Hälfte, die Frau Nowak gelesen hat?
+= What did the half say that Mrs. Nowak read?
+- Ich kann Sie nicht leiden
+= I can’t stand you
+- Ich kann Sie nicht verstehen
+= I can’t understand you
+- Ich kann Sie nicht bedienen
+= I can’t serve you
+? Danach kommt das Wort „sehen“. Und trotzdem läuft sie seitdem elf Minuten durch den Regen.
+= The next words are about getting soaked. And yet she has been walking eleven minutes through the rain ever since.
+! Er konnte sie nicht leiden sehen. Ohne das letzte Wort kann er sie nur noch nicht leiden.
+= He couldn’t stand seeing her get soaked. Without the ending, he simply can’t stand her.
++schritt loesung=2
+# Seit wann wartet der Schirm?
+= How long has the umbrella been waiting?
+- Seit gestern
+= Since yesterday
+- Seit dem Tag, an dem sie zum ersten Mal an der Kirchgasse einstieg
+= Since the day she first got on at Kirchgasse
+- Seit vier Jahren
+= For four years
+? Walter hat die Tage am Griff gezählt. Rechne vom zehnten Oktober an.
+= Walter counted the days on the handle. Count from the tenth of October.
+! Fünfzig Morgen lang stand er griffbereit. Und fünfzig Morgen lang hat Jakob Stein einen Tag durchgestrichen.
+= For fifty mornings it stood ready. And for fifty mornings Jakob Stein crossed out a day.
++ganz
+- Ich kann Sie nicht leiden
+= I can’t stand you
+- sehen in diesem Regen. Nehmen Sie bitte den Schirm.
+= getting soaked in this rain. Please take the umbrella.
+- Er steht hinter der Eistruhe. Ich brauche ihn nicht. Ich wohne oben drüber.
+= It is behind the ice-cream freezer. I don’t need it. I live upstairs.
++antwort
+# Halina Nowak
+= Halina Nowak
+Sehr geehrte Detektei, Ihr Briefträger kam im strömenden Regen und hatte einen Schirm dabei. Er hat ihn nicht aufgespannt. Er hat gesagt, das sei nicht seiner.
+= Dear detectives, your postman came in the pouring rain and had an umbrella with him. He hadn’t put it up. He said it wasn’t his.
+Heute war ich wieder am Lindenplatz. Ich habe Guten Morgen gesagt. Herr Stein hat genickt. Dann hat er auf die Uhr gesehen. Es war zehn nach sechs. Und dann hat er gesagt: „Guten Morgen, Frau Nowak.“
+= Today I was back at Lindenplatz. I said good morning. Mr. Stein nodded. Then he looked at the clock. It was ten past six. And then he said: “Good morning, Mrs. Nowak.”
+Herr Behrens hat vor Schreck seinen Hut fallen lassen.
+= Mr. Behrens was so startled he dropped his hat.
+
+@post weihnachten nach=ravensmoor
+# Zwei Teller mehr
+= Two more plates
+* Vierter Karton, auf kariertem Papier mit Wellenrand
+= Fourth box, on squared paper with a wavy edge
+Der Zettel riecht nach Fisch und nach Winter. Hinten steht: „Aufgabe siebenundachtzig. Lag bei uns im falschen Briefkasten.“
+= The note smells of fish and of winter. On the back it says: “Challenge eighty-seven. Was in the wrong letterbox at our place.”
+Marlies liest ihn und sieht auf den Kalender. „Diesmal“, sagt sie, „kommen wir nicht zu spät. Wenn Walter jetzt den Mantel anzieht.“
+= Marlies reads it and looks at the calendar. “This time,” she says, “we won’t be too late. If Walter puts his coat on now.”
+- allein. Stell bitte zwei Teller mehr hin,
+= alone. Please set two more places,
+- einen davon ganz klein. Dein Henrik
+= one of them very small. Yours, Henrik
++spur
+# Ein Handschuh ohne Freund
+= A glove without a friend
+* Lag im selben Umschlag, rote Wolle
+= Was in the same envelope, red wool
+Er ist so klein, dass er auf Cans Daumen passt. Can hat es sofort ausprobiert und will ihn nicht mehr hergeben.
+= It is so small that it fits on Can’s thumb. Can tried it at once and doesn’t want to give it back.
+Innen ist ein Bändchen eingenäht. Darauf steht mit der Hand gestickt: „Martha“.
+= A little ribbon is sewn inside. Hand-stitched on it is: “Martha”.
++spur
+# Fahrschein von der Nordfähre
+= Ticket for the northern ferry
+* Durchschlag, noch nicht abgestempelt
+= Carbon copy, not yet stamped
+- Abfahrt: dreiundzwanzigster Dezember, abends
+= Departure: the twenty-third of December, evening
+- Ankunft: vierundzwanzigster Dezember, zehn Uhr vormittags
+= Arrival: the twenty-fourth of December, ten in the morning
+- Zwei Erwachsene, Name Jansen
+= Two adults, name of Jansen
+- Ein Kind unter zwei Jahren, fährt umsonst
+= One child under two, travels free
+- Bemerkung: Kinderwagen, sehr breit. Bitte keine Treppen.
+= Note: pram, very wide. No stairs, please.
++spur
+# Wochenplan vom Seniorentreff
+= Weekly plan of the senior citizens’ club
+* Mit Anmerkungen der Leiterin
+= With notes by the woman in charge
+Vier Frauen stehen auf der Liste für die Weihnachtsfeier. Die Leiterin fragt jedes Jahr, wer am Heiligen Abend allein ist. Dann setzt sie Leute zusammen.
+= Four women are on the list for the Christmas party. Every year the woman in charge asks who will be alone on Christmas Eve. Then she puts people together.
+- Frau Lorenz: kommt mit fünf Enkeln. Die Enkel sollen bitte nicht singen.
+= Mrs. Lorenz: coming with five grandchildren. The grandchildren are kindly asked not to sing.
+- Martha Jansen: hat abgesagt. Ihr Sohn komme nicht. Sie wolle lieber wegfahren, dahin, wo niemand fragt.
+= Martha Jansen: has cancelled. Says her son isn’t coming. Says she would rather go away, somewhere where nobody asks.
+- Frau Henrichs: hat keinen Sohn, aber einen Papagei.
+= Mrs. Henrichs: has no son, but does have a parrot.
+- Frau Thiele: ist jedes Jahr allein und findet das herrlich.
+= Mrs. Thiele: is alone every year and thinks it’s glorious.
++spur
+# Reisebüro Sonnig
+= Sunny Travel Agency
+* Anmeldung, mit Bleistift ausgefüllt
+= Booking form, filled in with pencil
+„Weihnachten für Alleinreisende. Busfahrt ins Allgäu mit Blockflötenkonzert.“ Eine Person, Einzelzimmer.
+= “Christmas for single travellers. Coach trip to the Alps with recorder concert.” One person, single room.
+- Abfahrt: vierundzwanzigster Dezember, neun Uhr
+= Departure: the twenty-fourth of December, nine o’clock
+- Bis Freitag kostenlos zu ändern
+= Can be changed free of charge until Friday
+- Besondere Wünsche: „Bitte nicht neben jemanden, der von seinen Kindern erzählt.“
+= Special requests: “Please not next to anyone who talks about their children.”
++spur
+# Ein Brief vom letzten Winter
+= A letter from last winter
+* Henrik an seinen alten Meister in der Radiowerkstatt
+= Henrik to his old boss at the radio repair shop
+„Ich wohne jetzt auf der Wetterstation, ganz oben. Der Postsack geht alle sechs Wochen. Ich habe meiner Mutter von Sina erzählt. Das andere erzähle ich ihr, wenn ich vor ihr stehe. So etwas schreibt man nicht. So etwas trägt man hinein.“
+= “I live at the weather station now, right at the top. The mailbag goes every six weeks. I have told my mother about Sina. The other thing I’ll tell her when I’m standing in front of her. You don’t write a thing like that. You carry it in.”
++schritt loesung=2
+# Wer hat die andere Hälfte dieses Zettels gelesen?
+= Who read the other half of this note?
+- Frau Henrichs
+= Mrs. Henrichs
+- Martha Jansen
+= Martha Jansen
+- Frau Lorenz
+= Mrs. Lorenz
+? Sie glaubt, dass ihr Sohn nicht kommt. Auf der Liste steht nur eine, die das gesagt hat.
+= She believes her son isn’t coming. Only one woman on the list has said so.
+! „Dieses Weihnachten komme ich nicht.“ Mehr hat sie nicht bekommen. Daraufhin hat sie die Feier abgesagt und einen Bus gebucht.
+= “This Christmas I’m not coming.” That was all she got. So she cancelled the party and booked a coach.
++schritt loesung=3
+# Wem gehört der rote Handschuh?
+= Whose is the red glove?
+- Martha Jansen, als sie noch klein war
+= Martha Jansen’s, from when she was little
+- Einer Puppe von Sina
+= A doll of Sina’s
+- Einem Kind, das so heißt wie seine Großmutter
+= A child named after its grandmother
+? Auf der Fähre reist jemand umsonst. Und der Name im Handschuh steht schon auf einer anderen Liste.
+= Someone is travelling free on the ferry. And the name in the glove is already on another list.
+! Henrik hat eine Tochter, und sie heißt Martha. Er wollte es nicht schreiben. Er wollte sie hineintragen.
+= Henrik has a daughter, and her name is Martha. He didn’t want to write it. He wanted to carry her in.
++schritt loesung=1
+# Was passiert, wenn der Zettel liegen bleibt?
+= What happens if the note is left lying about?
+- Henrik steht am Heiligen Abend mit seiner Familie vor einer verschlossenen Tür.
+= On Christmas Eve Henrik and his family will be standing at a locked door.
+- Die Fähre fährt ohne Henrik ab.
+= The ferry leaves without Henrik.
+- Frau Jansen muss für fünf Enkel kochen.
+= Mrs. Jansen has to cook for five grandchildren.
+? Leg den Fahrschein neben die Anmeldung und vergleiche die Uhrzeiten.
+= Put the ticket next to the booking form and compare the times.
+! Um neun fährt ihr Bus. Um zehn legt die Fähre an. Sie hätten sich um eine Stunde verpasst.
+= Her coach leaves at nine. The ferry docks at ten. They would have missed each other by an hour.
++schritt loesung=2
+# Bis wann muss Walter bei ihr sein?
+= When does Walter have to reach her by?
+- Bis Silvester
+= By New Year’s Eve
+- Bis Freitag
+= By Friday
+- Bis die Blockflöten kommen
+= By the time the recorders arrive
+? Das Kleingedruckte steht im Reisebüro.
+= The small print is at the travel agency.
+! Bis Freitag kostet das Umbuchen nichts. Danach kostet es ein Weihnachten.
+= Until Friday it costs nothing to change. After that it costs a Christmas.
++ganz
+- Liebe Mama, dieses Weihnachten komme ich nicht
+= Dear Mum, this Christmas I’m not coming
+- allein. Stell bitte zwei Teller mehr hin,
+= alone. Please set two more places,
+- einen davon ganz klein. Dein Henrik
+= one of them very small. Yours, Henrik
++antwort
+# Martha Jansen
+= Martha Jansen
+Liebe Detektei, ich habe den Bus umgebucht. Frau Thiele fährt jetzt an meiner Stelle. Sie sagt, Blockflöten machen ihr nichts aus. Sie hört ja nichts.
+= Dear detectives, I have changed the coach booking. Mrs. Thiele is going in my place. She says she doesn’t mind recorders. After all, she can’t hear.
+Ich habe zwei Teller herausgeholt. Dann habe ich den kleinen gegen einen noch kleineren getauscht. Dreimal. Zum Schluss stand da eine Untertasse.
+= I got out two plates. Then I swapped the small one for an even smaller one. Three times. In the end there was a saucer.
+Ihr junger Mann hat den Handschuh sehr ungern hergegeben. Sagen Sie ihm, ich stricke ihm einen Daumenwärmer.
+= Your young man was very reluctant to part with the glove. Tell him I’m knitting him a thumb warmer.
+
+@post stoert nach=ravensmoor
+# Bela stört
+= Bela disrupts
+* Vierter Karton, aus einem Mitteilungsheft der Grundschule
+= Fourth box, from a primary school message book
+Rote Tinte, sehr ordentlich. Hinten steht: „Aufgabe sechsundachtzig. Aus dem Ranzen meines Banknachbarn. Er hat nichts gemerkt. Er merkt gerade gar nichts.“
+= Red ink, very tidy. On the back it says: “Challenge eighty-six. From the satchel of the boy who sits next to me. He didn’t notice. He isn’t noticing anything just now.”
+Fatma liest es zweimal. Dann holt sie den großen Teller mit den Keksen, ohne zu sagen, warum.
+= Fatma reads it twice. Then she fetches the big plate of biscuits without saying why.
+- Liebe Familie Farkas,
+= Dear Mr. and Mrs. Farkas,
+- Ihr Sohn Bela stört meinen Unterricht
+= your son Bela disrupts my lessons
++spur
+# Klassenbuch der dritten Klasse
+= Class register, year three
+* Geführt von K. Roth
+= Kept by K. Roth
+Vor den Ferien ist die Seite voll. Nach den Ferien wird sie immer leerer.
+= Before the holidays the page is full. After the holidays it gets emptier and emptier.
+- Juni: Bela erzählt, sein Hund könne rechnen. Klasse lacht zwanzig Minuten.
+= June: Bela says his dog can do sums. Class laughs for twenty minutes.
+- Juli: Bela bellt bei der richtigen Lösung. Alle bellen mit.
+= July: Bela barks at the right answer. Everyone barks along.
+- September: Bela sieht aus dem Fenster.
+= September: Bela looks out of the window.
+- Oktober: Bela sieht aus dem Fenster. Er hat noch nicht einmal beim Einmaleins gebellt.
+= October: Bela looks out of the window. He hasn’t even barked at the times tables.
++spur
+# Regeln für Bela
+= Rules for Bela
+* Am Kühlschrank der Familie Farkas
+= On the Farkas family’s fridge
+Oben steht: „Wegen des Briefes aus der Schule.“ Die Eltern backen nachts Brot und schlafen tagsüber. Sie haben wenig Zeit und eine sehr klare Schrift.
+= At the top it says: “Because of the note from school.” The parents bake bread at night and sleep during the day. They have little time and very clear handwriting.
+- Kein Fernsehen, bis du im Unterricht still bist
+= No television until you are quiet in class
+- Kein Fußball, bis du im Unterricht still bist
+= No football until you are quiet in class
+- Darunter, in Kinderschrift: „Ich bin doch schon still.“
+= Below, in a child’s handwriting: “But I already am quiet.”
++spur
+# Ein Bild aus dem Kunstunterricht
+= A picture from art class
+* Thema: Mein schönstes Ferienerlebnis
+= Subject: my best holiday experience
+Bela hat einen Bahnsteig gemalt. Darauf stehen Koffer, ein Vater, eine Mutter und ein Kind. Das Kind hält eine Leine. Am Ende der Leine ist nichts.
+= Bela painted a railway platform. On it are suitcases, a father, a mother and a child. The child is holding a lead. There is nothing at the end of the lead.
+Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise sein, sonst hört man ihn nicht, wenn er bellt.“
+= On the back it says: “Crumb is afraid of loud trains. You have to be quiet or you won’t hear him when he barks.”
++spur
+# Fundbüro der Bahn
+= Railway lost property office
+* Monatsliste August, Seite zwei
+= Monthly list for August, page two
+- Vierundzwanzig Schirme
+= Twenty-four umbrellas
+- Ein Gebiss, vermutlich vermisst
+= One set of false teeth, presumably missed
+- Ein Hund, klein, braun, sieht aus wie heruntergefallen. Frisst nur Brotrinde. Hört auf keinen Namen, aber bellt genau viermal, wenn man fragt, was zwei und zwei ist.
+= One dog, small, brown, looks as if somebody dropped it. Eats nothing but bread crusts. Answers to no name, but barks exactly four times if you ask what two and two make.
+- Vermerk: Wohnt seitdem beim Stationsvorsteher. Der rechnet jetzt viel.
+= Note: Has been living with the stationmaster ever since. He does a lot of sums now.
++spur
+# Zettel an der Bäckerei Farkas
+= A notice at the Farkas bakery
+* Klebt innen an der Scheibe, von außen kaum zu lesen
+= Stuck to the inside of the window, hardly legible from the street
+„Hund entlaufen. Er heißt Krümel. Er ist gut in Mathe.“ Darunter steht keine Telefonnummer. Bela hat vergessen, dass man eine braucht.
+= “Dog lost. His name is Crumb. He is good at maths.” There is no telephone number underneath. Bela forgot that you need one.
++schritt loesung=1
+# Seit wann ist Bela still?
+= Since when has Bela been quiet?
+- Seit den Ferien
+= Since the holidays
+- Seit dem Brief aus der Schule
+= Since the note from school
+- Er war schon immer still.
+= He has always been quiet.
+? Im Klassenbuch wird vor einer bestimmten Zeit noch gebellt.
+= In the class register there is still barking up to a certain point.
+! Im Juli bellt noch die ganze Klasse. Im September sieht er nur noch aus dem Fenster.
+= In July the whole class is still barking. By September all he does is look out of the window.
++schritt loesung=3
+# Warum ist Bela still?
+= Why is Bela quiet?
+- Weil er kein Fernsehen bekommt
+= Because he isn’t allowed television
+- Weil er endlich brav sein will
+= Because he finally wants to be good
+- Weil er sonst nicht hört, wenn sein Hund bellt
+= Because otherwise he won’t hear his dog bark
+? Dreh sein Bild um.
+= Turn his picture over.
+! Er horcht. Seit dem Sommer horcht er, und alle halten es für gutes Benehmen oder schlechtes.
+= He is listening. He has been listening since summer, and everyone takes it for good behaviour or bad.
++schritt loesung=2
+# Wo ist Krümel?
+= Where is Crumb?
+- Noch auf dem Bahnsteig
+= Still on the platform
+- Beim Stationsvorsteher
+= With the stationmaster
+- In der Bäckerei
+= At the bakery
+? Welcher Hund kann rechnen und frisst nur Brotrinde? Seine Familie backt Brot.
+= Which dog can do sums and eats only crusts? His family bakes bread.
+! Braun, klein, gut in Mathe. Seit August wohnt er am Bahnhof und hat die Fahrpläne im Griff.
+= Brown, small, good at maths. He has been living at the station since August and has the timetables under control.
++schritt loesung=1
+# Was wollte K. Roth den Eltern wirklich sagen?
+= What did K. Roth really want to tell the parents?
+- Dass Bela zu still geworden ist
+= That Bela has become too quiet
+- Dass Bela strenger bestraft werden soll
+= That Bela should be punished more severely
+- Dass Bela die Klasse wechseln muss
+= That Bela has to change classes
+? Eine Lehrkraft, die das Bellen mitschreibt, vermisst es vielleicht auch.
+= A teacher who writes down the barking may well miss it too.
+! Auf der anderen Hälfte steht das Wichtigste. Die Eltern haben nur gelesen, dass er stört.
+= The most important thing is on the other half. All the parents read was that he is disruptive.
++ganz
+- Liebe Familie Farkas,
+= Dear Mr. and Mrs. Farkas,
+- Ihr Sohn Bela stört meinen Unterricht
+= your son Bela disrupts my lessons
+- immer weniger. Seit den Ferien hat er kein Wort gesagt.
+= less and less. He hasn’t said a word since the holidays.
+- Ich vermisse ihn. Bitte kommen Sie vorbei. K. Roth
+= I miss him. Please come and see me. K. Roth
++antwort
+# Klasse drei, alle zusammen
+= Year three, all of us together
+Liebe Detektei, am Montag ging die Tür auf. Da stand Walter mit einer Leine. Diesmal war etwas dran.
+= Dear detectives, on Monday the door opened. There stood Walter with a lead. This time there was something on it.
+Bela hat eine Minute lang nichts gesagt. Dann hat er gefragt: „Was ist sieben mal sieben?“ Krümel hat neunundvierzigmal gebellt. Wir haben alle mitgezählt. Es hat gedauert.
+= Bela said nothing for a minute. Then he asked: “What is seven times seven?” Crumb barked forty-nine times. We all counted along. It took a while.
+Der Unterricht ist jetzt wieder sehr gestört. Mit freundlichen Grüßen, auch von K. Roth.
+= Lessons are now very disrupted again. Yours sincerely, also from K. Roth.
+
+@post italien nach=ravensmoor
+# Der zweite Löffel
+= The second spoon
+* Vierter Karton, untere Hälfte einer Ansichtskarte
+= Fourth box, bottom half of a picture postcard
+Vorn sieht man einen halben See und ein ganzes Ruderboot. Hinten steht am Rand: „Aufgabe achtundsiebzig. Lag auf der Fußmatte meiner Nachbarn.“
+= The front shows half a lake and a whole rowing boat. Along the edge on the back it says: “Challenge seventy-eight. Was on my neighbours’ doormat.”
+„Eine Karte zerschneiden“, sagt Walter leise. Er setzt die Mütze ab. „Eine Karte!“
+= “Cutting up a postcard,” Walter says quietly. He takes off his cap. “A postcard!”
+- ohne dich. Luigi stellt jeden Abend zwei Löffel hin.
+= without you. Luigi puts out two spoons every evening.
+- Ich esse dann beide Eise. Deine Ursel
+= So I end up eating both ice creams. Yours, Ursel
++spur
+# Aus dem Tagebuch vom Reisebüro Sonnig
+= From the daybook of the Sunny Travel Agency
+* Mit wachsender Verzweiflung geführt
+= Kept with growing despair
+- Montag: Herr Brinkmann bucht Italien für zwei. Seine Frau darf nichts wissen. Es ist eine Überraschung.
+= Monday: Mr. Brinkmann books Italy for two. His wife mustn’t know. It’s a surprise.
+- Mittwoch: Herr Brinkmann storniert. Er hat Post bekommen. Er sieht aus wie Regen.
+= Wednesday: Mr. Brinkmann cancels. He has had some post. He looks like rain.
+- Freitag: Frau Brinkmann bucht Italien für zwei. Ihr Mann darf nichts wissen.
+= Friday: Mrs. Brinkmann books Italy for two. Her husband mustn’t know.
+- Samstag: Frau Brinkmann storniert. Sie sagt, zu Hause sei das Wort Italien verboten.
+= Saturday: Mrs. Brinkmann cancels. She says the word Italy is forbidden at home.
+- Ich trinke jetzt erst einmal einen Tee.
+= I am going to have a cup of tea now.
++spur
+# Volkshochschule, Raum vier
+= Adult education centre, room four
+* Teilnehmerliste: Italienisch für Anfänger
+= List of participants: Italian for beginners
+Die Lehrerin schreibt hinter jeden Namen, was er schon kann.
+= After every name the teacher writes down what the person can already say.
+- Frau Lorenz: kann singen
+= Mrs. Lorenz: can sing
+- Horst Brinkmann: übt seit August einen einzigen Satz. „Bitte noch einen Löffel, ich gehöre dazu.“
+= Horst Brinkmann: has been practising a single sentence since August. “Another spoon, please, I belong here.”
+- Seit Mittwoch: Horst Brinkmann fehlt.
+= Since Wednesday: Horst Brinkmann absent.
++spur
+# Ein Attest
+= A doctor’s note
+* Vom letzten Sommer, zwei Tage vor der Abreise
+= From last summer, two days before departure
+„Herr Brinkmann hat sich beim Kofferpacken den Fuß gebrochen. Er darf nicht reisen. Er besteht darauf, dass seine Frau trotzdem fährt. Er sagt, einer müsse ja nach dem See sehen.“
+= “Mr. Brinkmann broke his foot while packing. He may not travel. He insists that his wife should go anyway. He says somebody has to check on the lake.”
++spur
+# Brief von Luigi
+= Letter from Luigi
+* Aus dem Eiscafé am See, mit Hilfe seiner Tochter geschrieben
+= From the ice-cream parlour by the lake, written with his daughter’s help
+„Signora Ursel saß jeden Abend am Tisch am Wasser. Ich habe zwei Löffel gebracht, wie in all den Jahren. Am ersten Abend hat sie geweint. Am zweiten hat sie gelacht.“
+= “Signora Ursel sat at the table by the water every evening. I brought two spoons, as I have all these years. On the first evening she cried. On the second she laughed.”
+„Am letzten Abend hat sie gesagt: Der andere Löffel kommt nächstes Jahr selbst. Ich halte den Tisch frei.“
+= “On the last evening she said: Next year the other spoon is coming in person. I am keeping the table free.”
++spur
+# Stimmung im Hause Brinkmann
+= The mood in the Brinkmann household
+* Beobachtet von der Nachbarin, durch die Hecke
+= Observed by the woman next door, through the hedge
+- Er hat den Reiseführer in die Papiertonne geworfen.
+= He threw the guidebook in the paper bin.
+- Sie hat ihn wieder herausgeholt.
+= She took it out again.
+- Er kocht keine Nudeln mehr. Sie kocht keine Nudeln mehr. Beide sehen hungrig aus.
+= He has stopped cooking pasta. She has stopped cooking pasta. They both look hungry.
++schritt loesung=2
+# Warum war Ursel Brinkmann allein in Italien?
+= Why was Ursel Brinkmann in Italy on her own?
+- Weil sie sich gestritten hatten
+= Because they had quarrelled
+- Weil Horst sich beim Packen den Fuß gebrochen hatte
+= Because Horst had broken his foot while packing
+- Weil Horst keine Seen mag
+= Because Horst doesn’t like lakes
+? Es gibt dafür eine Bescheinigung.
+= There is a certificate for it.
+! Er wollte, dass sie fährt. Einer musste ja nach dem See sehen.
+= He wanted her to go. After all, somebody had to check on the lake.
++schritt loesung=3
+# Welche Worte hat Horst am Mittwoch gelesen?
+= What words did Horst read on Wednesday?
+- Ich bleibe in Italien
+= I’m staying in Italy
+- Luigi heißt jetzt mein Freund
+= Luigi is my friend now
+- Nie wieder Italien
+= Never again Italy
+? Er hat die Reise noch am selben Tag abgesagt. Die Karte geht mit „ohne dich“ weiter.
+= He cancelled the trip that same day. The card goes on with “without you”.
+! Nie wieder Italien. Drei Worte. Da bricht einem mehr als der Fuß.
+= Never again Italy. Three words. That breaks more than your foot.
++schritt loesung=1
+# Warum hat auch Ursel wieder abgesagt?
+= Why did Ursel cancel as well?
+- Weil Horst nichts mehr von Italien hören wollte
+= Because Horst didn’t want to hear another word about Italy
+- Weil das Reisebüro geschlossen war
+= Because the travel agency was closed
+- Weil Luigi keinen Tisch mehr hatte
+= Because Luigi had no table left
+? Lies, was sie am Samstag gesagt hat.
+= Read what she said on Saturday.
+! Er schwieg, weil sie nicht mehr hinwollte. Sie schwieg, weil er nicht mehr hinwollte. Und beide wollten hin.
+= He kept quiet because she didn’t want to go any more. She kept quiet because he didn’t want to go any more. And both of them wanted to go.
++schritt loesung=2
+# Was sollte Walter außer der Karte noch mitbringen?
+= What else should Walter bring besides the postcard?
+- Einen neuen Koffer
+= A new suitcase
+- Einen zweiten Löffel
+= A second spoon
+- Ein Ruderboot
+= A rowing boat
+? Denk an den Satz, den Horst seit August übt.
+= Think of the sentence Horst has been practising since August.
+! Fatma hat ihm einen mitgegeben, in eine Serviette gewickelt. Es ist der gute.
+= Fatma gave him one to take along, wrapped in a napkin. It’s one of the good ones.
++ganz
+- Lieber Horst, der See steht noch. Nie wieder Italien
+= Dear Horst, the lake is still here. Never again Italy
+- ohne dich. Luigi stellt jeden Abend zwei Löffel hin.
+= without you. Luigi puts out two spoons every evening.
+- Ich esse dann beide Eise. Deine Ursel
+= So I end up eating both ice creams. Yours, Ursel
++antwort
+# Ursel und Horst Brinkmann
+= Ursel and Horst Brinkmann
+Liebe Detektei, wir standen beide am Donnerstag im Reisebüro. Jeder wollte den anderen überraschen. Der Mann am Schalter hat sich hingesetzt und um ein Glas Wasser gebeten.
+= Dear detectives, on Thursday we were both standing in the travel agency. Each of us wanted to surprise the other. The man at the counter sat down and asked for a glass of water.
+Horst packt schon. Es ist noch ein halbes Jahr, aber er packt sehr langsam. Wegen des Fußes.
+= Horst is already packing. It’s another half a year, but he is packing very slowly. Because of his foot.
+Ihren Löffel haben wir behalten. Den bringen wir Luigi mit. Dann hat er drei, falls einmal jemand dazukommt.
+= We have kept your spoon. We’re taking it to Luigi. Then he’ll have three, in case somebody else ever joins us.
+
+@post selten nach=ravensmoor
+# So selten wie bisher
+= As rarely as we have
+* Vierter Karton, obere Hälfte einer Postkarte ohne Bild
+= Fourth box, top half of a plain postcard
+Eine sehr gerade Handschrift. Hinten steht: „Aufgabe sechzig. Hing bei meinem Vermieter am Kühlschrank, sehr einsam.“
+= Very upright handwriting. On the back it says: “Challenge sixty. Was hanging on my landlord’s fridge, looking very lonely.”
+In der Ecke steht ganz klein: „Zug einundvierzig.“ Can sucht im Fahrplan. Merle nimmt ihm den Fahrplan weg.
+= In the corner it says in tiny letters: “Move forty-one.” Can looks it up in the timetable. Merle takes the timetable away from him.
+- Lieber Kasimir, damit du es rechtzeitig weißt:
+= Dear Kasimir, so that you know in good time:
+- Wir sehen uns nie wieder
+= We shall never again see each other
++spur
+# Ein Schachbrett unter Glas
+= A chessboard under glass
+* In der Wohnung von Kasimir Blum
+= In Kasimir Blum’s flat
+Die Figuren stehen mitten im Spiel. An der Wand hängen vierzig Postkarten in einer Reihe. Auf jeder steht ein Zug und ein Satz.
+= The pieces are standing in the middle of a game. Forty postcards hang on the wall in a row. On each there is one move and one sentence.
+- Zug eins: Bauer vor. Mir geht es gut.
+= Move one: pawn forward. I’m well.
+- Zug zwölf: Springer zurück. Mir geht es nicht so gut. Anna ist gestorben.
+= Move twelve: knight back. I’m not so well. Anna has died.
+- Zug dreizehn: Ich setze diesmal aus. Du auch? Danke.
+= Move thirteen: I’ll sit this one out. You too? Thank you.
+- Zug vierzig: Turm nach links. Hier ist es zu still. Man hört die Treppe nicht einmal knarren.
+= Move forty: rook to the left. It is too quiet here. You can’t even hear the stairs creak.
++spur
+# Regeln der Fernpartie
+= Rules of the correspondence game
+* Zwei Unterschriften, vor vierzehn Jahren
+= Two signatures, fourteen years ago
+- Jeder hat für einen Zug so viel Zeit, wie die Post braucht, plus eine Suppe.
+= Each player has as much time for a move as the post takes, plus one bowl of soup.
+- Man trifft sich einmal im Jahr, genau in der Mitte, am Bahnhof von Hainstedt.
+= We meet once a year, exactly halfway, at Hainstedt station.
+- Wer nicht mehr spielen will, schreibt es ehrlich und in einem Satz.
+= Anyone who no longer wants to play says so honestly and in one sentence.
++spur
+# Klingelschilder in der Rosenstraße
+= Doorbells in Rose Street
+* Abgeschrieben von Walter, im Gehen
+= Copied down by Walter as he walked
+- Nummer sieben: K. Blum, dritter Stock
+= Number seven: K. Blum, third floor
+- Nummer acht: Familie Otto, bitte leise klingeln
+= Number eight: the Otto family, please ring quietly
+- Nummer neun: gestern noch leer. Heute klebt dort ein Streifen Papier: L. Winter.
+= Number nine: still empty yesterday. Today there’s a strip of paper: L. Winter.
+- Nummer zehn: Klavierunterricht, bitte laut klingeln
+= Number ten: piano lessons, please ring loudly
++spur
+# Umzugsfirma Hau und Ruck
+= Heave and Ho Removals
+* Ladeliste, mit einer Beschwerde
+= Loading list, with a complaint
+- Ein Bett, ein Topf, siebzehn Kisten Bücher
+= One bed, one saucepan, seventeen crates of books
+- Ein Schachtisch. Durfte nicht gekippt werden. Durfte nicht geschüttelt werden. Der Kunde ist vorausgegangen und hat die Figuren einzeln getragen.
+= One chess table. Not to be tilted. Not to be shaken. The customer walked ahead and carried the pieces one by one.
+- Ziel: Rosenstraße. Der Kunde wollte einen Balkon, von dem man die Sieben sehen kann.
+= Destination: Rose Street. The customer wanted a balcony with a view of number seven.
++spur
+# Der Mann am Bahnhof von Hainstedt
+= The man at Hainstedt station
+* Erzählt von der Frau am Zeitungsstand
+= As told by the woman at the news-stand
+„Im Mai kamen sonst immer zwei. Dieses Jahr kam nur einer, der Große. Er hatte ein kleines Brett dabei und hat fünf Stunden gewartet. Dann hat er gegen mich gespielt. Ich habe gewonnen. Ich kann gar kein Schach.“
+= “There were always two of them in May. This year only one came, the tall one. He had a little board with him and waited five hours. Then he played against me. I won. I can’t even play chess.”
++schritt loesung=2
+# Was dachte Kasimir Blum, als er die obere Hälfte las?
+= What did Kasimir Blum think when he read the top half?
+- Dass Leopold gestorben ist
+= That Leopold has died
+- Dass Leopold nicht mehr spielen will
+= That Leopold no longer wants to play
+- Dass die Post teurer wird
+= That postage is going up
+? Für so etwas haben die beiden eine Regel unterschrieben.
+= The two of them signed a rule for that very thing.
+! Ehrlich und in einem Satz. Genau so sah es aus. Also hat er die Regel geachtet und nicht nachgefragt.
+= Honestly and in one sentence. That is exactly what it looked like. So he respected the rule and didn’t ask.
++schritt loesung=1
+# Wer hat am Bahnhof fünf Stunden gewartet?
+= Who waited at the station for five hours?
+- Leopold Winter
+= Leopold Winter
+- Kasimir Blum
+= Kasimir Blum
+- Der Mann von der Umzugsfirma
+= The man from the removal firm
+? Einer von beiden glaubte, das Spiel sei vorbei. Der andere hatte nichts davon gehört.
+= One of them thought the game was over. The other had heard nothing of the kind.
+! Kasimir blieb zu Hause, weil er sich abgesagt fühlte. Leopold wartete und dachte, Kasimir sei beleidigt.
+= Kasimir stayed at home because he felt he’d been called off. Leopold waited and thought Kasimir was offended.
++schritt loesung=3
+# Wo wohnt Leopold Winter seit gestern?
+= Where has Leopold Winter been living since yesterday?
+- In Hainstedt, genau in der Mitte
+= In Hainstedt, exactly halfway
+- In der Rosenstraße sieben
+= At seven Rose Street
+- In der Rosenstraße neun
+= At nine Rose Street
+? Walter hat die Klingeln abgeschrieben. Eine war gestern noch leer.
+= Walter copied down the doorbells. One was still empty yesterday.
+! Zwei Türen weiter. Er ist sogar umgezogen, obwohl er dachte, Kasimir sei ihm böse.
+= Two doors down. He moved all the same, even though he thought Kasimir was cross with him.
++schritt loesung=2
+# Was hat Leopold in seiner alten Wohnung am meisten gefehlt?
+= What did Leopold miss most in his old flat?
+- Ein Balkon
+= A balcony
+- Jemand auf der Treppe
+= Somebody on the stairs
+- Ein größerer Topf
+= A bigger saucepan
+? Lies die vierzigste Karte. Es ist der Zug mit dem Turm.
+= Read card forty. It is the move with the rook.
+! Es war ihm zu still. Ein Umzug nur für ein Schachspiel wäre übertrieben. Für einen Freund ist er das nicht.
+= It was too quiet for him. Moving house just for a game of chess would be excessive. For a friend it isn’t.
++ganz
+- Lieber Kasimir, damit du es rechtzeitig weißt:
+= Dear Kasimir, so that you know in good time:
+- Wir sehen uns nie wieder
+= We shall never again see each other
+- so selten wie bisher. Ich ziehe in deine Straße, Nummer neun.
+= as rarely as we have. I am moving into your street, number nine.
+- Du bist am Zug. Leopold
+= Your move. Leopold
++antwort
+# Kasimir Blum
+= Kasimir Blum
+Sehr geehrte Detektei, ich bin sofort hinübergegangen. In Hausschuhen. Er hat aufgemacht, als hätte er hinter der Tür gestanden. Hat er auch.
+= Dear detectives, I went straight across. In my slippers. He opened the door as if he had been standing behind it. He had been.
+Wir haben die Partie zu Ende gespielt. Es ging sehr schnell, denn ohne die Post hat man ja kaum Zeit zum Nachdenken. Ich habe verloren und mich noch nie so gefreut.
+= We finished the game. It went very fast, because without the post you hardly have time to think. I lost and have never been so pleased about it.
+Heute Morgen lag trotzdem eine Karte im Kasten. Ohne Marke. „Neues Spiel. Bauer vor. Mir geht es gut.“
+= This morning there was a card in the letterbox all the same. No stamp. “New game. Pawn forward. I’m well.”
