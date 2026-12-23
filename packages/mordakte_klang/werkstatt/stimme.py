@@ -4,7 +4,7 @@
     python stimme.py texte    <repo> <arbeit>      Texte sammeln, in Abschnitte teilen
     python stimme.py sprechen <arbeit> [i/n]       Abschnitte sprechen (n Prozesse teilen sich die Arbeit)
     python stimme.py pruefen  <arbeit> [i/n]       zurückschreiben lassen und mit dem Text vergleichen
-    python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme
+    python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme (nur Neues, mit --neu alles)
 
 `sprechen` und `pruefen` wechseln sich ab, bis `pruefen` nichts mehr verwirft:
 Verworfene Abschnitte spricht der nächste Lauf mit neuer Saat. Fertige
@@ -38,6 +38,9 @@ KURZ = 'de'
 STIMME, SPRACHE = SPRACHEN[KURZ]
 BESETZUNG = json.loads((Path(__file__).parent / 'besetzung.json').read_text())
 
+# Wer in den Befragungen in der Ich-Form antwortet, spricht selbst. Beobachtungen stehen in der dritten Person, die liest der Erzähler.
+BEFRAGT = {'schlosskeller': ('ahmet', 'fatma', 'olli', 'can')}
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -64,7 +67,7 @@ ZEHNER = 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.spl
 def zahl(n):
     """Zahlwort bis 1999, Jahre als neunzehnhundert…; Ziffern allein liest die Stimme unsicher."""
     if n >= 100:
-        return zahl(n // 100) + 'hundert' + (zahl(n % 100) if n % 100 else '')
+        return (zahl(n // 100) if n > 199 else 'ein') + 'hundert' + (zahl(n % 100) if n % 100 else '')
     if n == 1:
         return 'eins'
     if n < 20:
@@ -74,7 +77,7 @@ def zahl(n):
 
 def gesprochen(text):
     """Der Text, wie ihn die Stimme bekommt."""
-    t = re.sub(r'[„“‚‘"]', '', text).replace(' – ', ', ').replace('–', ', ').replace('…', '.')
+    t = re.sub(r'[„“‚‘"]', '', text).replace(' – ', ', ').replace('–', ', ').replace('…', '.').replace(' €', ' Euro')
     if KURZ == 'de':
         t = re.sub(r'\b(\d\d?):(\d\d)\b', lambda m: zahl(int(m[1])) + ' Uhr' + (' ' + zahl(int(m[2])) if int(m[2]) else ''), t)
         t = re.sub(r'\b\d{1,4}\b', lambda m: zahl(int(m[0])), t)
@@ -108,6 +111,8 @@ def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
     erzaehler = (STIMME, 0)
     if m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
+        folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
+    elif (m := re.fullmatch(r'bf_(.+)_\d+', kennung)) and m[1] in BEFRAGT.get(akte, ()):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif m := re.match(r'gespraech\.([^.]+)\.', kennung):
         figur = tuple(BESETZUNG[akte][m[1]])
@@ -155,6 +160,13 @@ def texte(repo, arbeit):
             for e in json.loads(f.read_text())['eintraege']:
                 if e.get('text'):
                     t[e['id']] = e['text']
+        # Antworten der Befragungen, zusammengesetzt aus den Kurzfassungen ihrer Preisgaben wie in befragungsAntwort (mordakte_core).
+        kurz = index / 'befragung-kurz.json'
+        kurz = {e['quelle']: e['antwort'] for e in json.loads(kurz.read_text())['eintraege']} if kurz.exists() else {}
+        for f in sorted(index.glob('befragungen-*.json')) if kurz else ():
+            for e in json.loads(f.read_text())['eintraege']:
+                if e['preisgabe']:
+                    t[e['id']] = [z for q in e['preisgabe'] for z in kurz[q]]
         welt = repo / f'content/erzaehlung/{index.parent.name}/gespraeche.json'
         for g in json.loads(welt.read_text())['gespraeche'] if welt.exists() else ():
             for knoten, k in g['knoten'].items():
@@ -162,7 +174,8 @@ def texte(repo, arbeit):
         if KURZ != 'de':
             tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
             neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
-            t = {k: neu[x] for k, x in t.items() if x in neu}
+            t = {k: [neu[z] for z in x] if isinstance(x, list) else neu[x] for k, x in t.items() if all(z in neu for z in (x if isinstance(x, list) else [x]))}
+        t = {k: ' '.join(x) if isinstance(x, list) else x for k, x in t.items()}
         if t:
             alle[index.parent.name] = t
     arbeit.mkdir(parents=True, exist_ok=True)
@@ -309,6 +322,7 @@ def aufnahme(arbeit, fertig, folge, ziel):
 
 
 def packen(repo, arbeit):
+    """Packt nur, was neu ist oder einen neuen Text hat; mit `--neu` alles, etwa nach besseren Aufnahmen."""
     from concurrent.futures import ThreadPoolExecutor
 
     fertig = stand(arbeit)
@@ -320,19 +334,22 @@ def packen(repo, arbeit):
         akte = fall if KURZ == 'de' else f'{KURZ}/{fall}'
         ordner = ziel / akte
         ordner.mkdir(parents=True, exist_ok=True)
+        datei = {k: ordner / f'{k.replace(".", "-")}.ogg' for k in t}
+        gepackt = {k: s for k, s in alle.get(akte, {}).items() if '--neu' not in sys.argv and k in t and s == pruefsumme(t[k]) and datei[k].exists()}
+        offen = [k for k in t if k not in gepackt]
         with ThreadPoolExecutor(4) as werkbank:
-            dauern = dict(zip(t, werkbank.map(lambda e: aufnahme(arbeit, fertig, teile(fall, *e), ordner / f'{e[0].replace(".", "-")}.ogg'), t.items())))
-        alle[akte] = {k: pruefsumme(t[k]) for k, d in dauern.items() if d}
+            dauern = dict(zip(offen, werkbank.map(lambda k: aufnahme(arbeit, fertig, teile(fall, k, t[k]), datei[k]), offen)))
+        alle[akte] = gepackt | {k: pruefsumme(t[k]) for k, d in dauern.items() if d}
         print('ohne Aufnahme:', *(k for k, d in dauern.items() if not d))
         for f in ordner.glob('*.ogg'):
-            if f.stem not in {k.replace('.', '-') for k in alle[akte]}:
+            if f not in {datei[k] for k in alle[akte]}:
                 f.unlink()
-        print(akte, len(alle[akte]), 'von', len(t), 'Aufnahmen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten')
+        print(akte, len(alle[akte]), 'von', len(t), 'Aufnahmen, neu', len(dauern), 'mit', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten')
     verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
 
 
 if __name__ == '__main__':
-    befehl, *rest = sys.argv[1:]
+    befehl, *rest = (a for a in sys.argv[1:] if a != '--neu')
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]

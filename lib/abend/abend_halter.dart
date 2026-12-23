@@ -31,6 +31,7 @@ class AbendHalter extends ChangeNotifier {
   PartySitzung? _sitzung;
   AbendAbschluss? _abschluss;
   bool _abbruchBestaetigt = false;
+  bool _behaeltStand = false;
 
   /// Der laufende Abend, falls einer läuft.
   PartySitzung? get sitzung => _sitzung;
@@ -39,7 +40,13 @@ class AbendHalter extends ChangeNotifier {
   /// Der Abbruch des laufenden Abends ist schon bestätigt; das Verlassen der
   /// Abendseite fragt dann nicht noch einmal.
   bool get abbruchBestaetigt => _abbruchBestaetigt;
-  void bestaetigeAbbruch() => _abbruchBestaetigt = true;
+
+  /// Der Abend wird nur unterbrochen („Später weiterspielen“): Sein Stand bleibt auf dem Gerät liegen.
+  bool get behaeltStand => _behaeltStand;
+  void bestaetigeAbbruch({bool behalten = false}) {
+    _abbruchBestaetigt = true;
+    _behaeltStand = behalten;
+  }
 
   /// Der zuletzt beendete Abend, dessen Belohnung noch nicht abgeholt ist.
   AbendAbschluss? get abschluss => _abschluss;
@@ -63,6 +70,7 @@ class AbendHalter extends ChangeNotifier {
     _sitzung = s;
     _abschluss = null;
     _abbruchBestaetigt = false;
+    _behaeltStand = false;
     if (alt != null && !identical(alt, s)) alt.dispose();
     notifyListeners();
   }
@@ -74,6 +82,7 @@ class AbendHalter extends ChangeNotifier {
     if (!identical(_sitzung, s)) return;
     _sitzung = null;
     _abbruchBestaetigt = false;
+    _behaeltStand = false;
     s.dispose();
   }
 }

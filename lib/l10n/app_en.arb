@@ -1485,5 +1485,10 @@
   "ach_abende10": "Regular customer",
   "ach_abende10_desc": "Finish ten evenings.",
   "abend_belohnung_erfolge": "New achievements",
-  "abend_belohnung_garderobe": "New in your profile: {sachen}"
+  "abend_belohnung_garderobe": "New in your profile: {sachen}",
+  "abend_pause": "Pause",
+  "abend_pause_text": "The evening is saved. You can all stop at any time and carry on right here later.",
+  "abend_pause_text_solo": "The evening is saved. You can stop at any time and carry on right here later.",
+  "abend_pause_verlassen": "Carry on later",
+  "rechner_taste_pause": "Pause the evening"
 }

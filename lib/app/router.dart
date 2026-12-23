@@ -142,6 +142,8 @@ Widget _zurueckNach(String ziel, Widget seite) => Builder(
 GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, AbendHalter? abend, OnlineHalter? online}) => GoRouter(
   initialLocation: initialLocation,
   refreshListenable: app,
+  // Unbekannte Adresse (alter Link, Tippfehler im Browser): zur Startseite statt auf die Fehlerseite des Routers.
+  onException: (context, state, router) => router.go(Routes.start),
   redirect: (context, state) {
     final loc = state.matchedLocation;
     if ((loc == Routes.lobby || loc == Routes.game) && app.session == null) return Routes.start;

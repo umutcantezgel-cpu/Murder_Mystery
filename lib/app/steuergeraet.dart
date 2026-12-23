@@ -16,7 +16,8 @@ import 'schreibmaschine.dart';
 /// |---|---|---|
 /// | Kreuz, linker Stick | Pfeile | auswählen, laufen |
 /// | A | Eingabe | drücken, ansprechen, durchsuchen |
-/// | B, Start | Escape | zurück |
+/// | B | Escape | zurück |
+/// | Start | Pause | Pause des Abends, sonst zurück |
 /// | X, Y | L, N | Liste und Notizbuch auf der Karte |
 /// | rechter Stick, LB, RB | Bild auf und ab | lesen |
 ///
@@ -40,7 +41,7 @@ class Steuergeraet {
     (LogicalKeyboardKey.keyN, PhysicalKeyboardKey.keyN, null),
     (LogicalKeyboardKey.pageUp, PhysicalKeyboardKey.pageUp, null),
     (LogicalKeyboardKey.pageDown, PhysicalKeyboardKey.pageDown, null),
-    (LogicalKeyboardKey.escape, PhysicalKeyboardKey.escape, null),
+    (LogicalKeyboardKey.pause, PhysicalKeyboardKey.pause, null),
   ];
   static const _hoch = 0, _runter = 1, _links = 2, _rechts = 3, _eingabe = 4, _zurueck = 5, _liste = 6, _notizbuch = 7, _seiteHoch = 8, _seiteRunter = 9, _start = 10;
 

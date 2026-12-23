@@ -11,6 +11,12 @@ class MZurueckIntent extends Intent {
   const MZurueckIntent();
 }
 
+/// Pause mit Start am Controller oder der Pause-Taste. Der Abend fängt sie ab und zeigt seine
+/// Pausenkarte; überall sonst gilt sie als [MZurueckIntent].
+class MPauseIntent extends Intent {
+  const MPauseIntent();
+}
+
 /// Sucht in einem Bereich den Knopf, der ohne Wahl am nächsten liegt.
 abstract final class MFokus {
   static final _szenen = Expando<bool>('Szene');

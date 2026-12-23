@@ -2163,6 +2163,20 @@ class LEn extends L {
   String get abend_start => 'Begin the evening';
 
   @override
+  String get abend_pause => 'Pause';
+
+  @override
+  String get abend_pause_text =>
+      'The evening is saved. You can all stop at any time and carry on right here later.';
+
+  @override
+  String get abend_pause_text_solo =>
+      'The evening is saved. You can stop at any time and carry on right here later.';
+
+  @override
+  String get abend_pause_verlassen => 'Carry on later';
+
+  @override
   String get abend_abbrechen => 'Cancel the evening';
 
   @override
@@ -5074,6 +5088,9 @@ class LEn extends L {
 
   @override
   String get rechner_taste_zurueck => 'back';
+
+  @override
+  String get rechner_taste_pause => 'Pause the evening';
 
   @override
   String get rechner_taste_laufen => 'walk';

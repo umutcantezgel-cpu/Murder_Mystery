@@ -21,11 +21,11 @@ const ansichten = [
   ['05-detektei', '', 11000, []],
   ['06-akte-sendeschluss', '?screen=akte&akte=sendeschluss', 9000, []],
   ['07-karte-nachtexpress', abend('nachtexpress', 'entscheidungen'), 22000, karte],
-  ['08-streifzug-schlosskeller', '?party=schlosskeller&pfad=ahmet&n=6&bis=gespraeche&fassung=lang#/party', 16000, []],
-  ['09-wuerfel', abend('ravensmoor', 'entscheidungen'), 21000, []],
+  ['08-streifzug-schlosskeller', '?party=schlosskeller&pfad=ahmet&n=6&bis=gespraeche&fassung=lang&salz=steam#/party', 14000, ['Enter', 800, 'Enter', 4000, 'l', 800, 'Enter', 26000]],
+  ['09-wuerfel', abend('ravensmoor', 'entscheidungen'), 20000, ['Enter', 'Enter', 3500]],
   ['10-diashow', '?party=schlosskeller&pfad=ahmet&n=6&bis=intro#/party', 14000, []],
   ['11-karte-sendeschluss', abend('sendeschluss', 'entscheidungen'), 22000, karte],
-  ['12-rollen', abend('blue_palm', 'rollen'), 10000, []],
+  ['12-aktenwahl', '?screen=neu', 9000, ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowDown', 1500]],
 ];
 
 const nur = process.argv.slice(2);

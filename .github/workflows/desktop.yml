@@ -65,7 +65,8 @@ jobs:
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
-          flutter build windows "${args[@]}"
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build windows "${args[@]}" || { sleep 20; flutter build windows "${args[@]}"; }
       # Ohne die C++-Laufzeit startet das Programm auf einem frischen Windows nicht. Steam kann sie
       # auch selbst installieren; neben dem Programm liegend braucht es dafür keine Rückfrage.
       - name: C++-Laufzeit beilegen
@@ -129,7 +130,8 @@ jobs:
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
-          flutter build linux "${args[@]}"
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build linux "${args[@]}" || { sleep 20; flutter build linux "${args[@]}"; }
           # Das Archiv behält die Ausführrechte, ein Artefakt nicht.
           tar -C build/linux/x64/release/bundle -czf mordakte-linux.tar.gz .
       - uses: actions/upload-artifact@v4
@@ -161,7 +163,8 @@ jobs:
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
-          flutter build macos "${args[@]}"
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build macos "${args[@]}" || { sleep 20; flutter build macos "${args[@]}"; }
           ditto -c -k --keepParent build/macos/Build/Products/Release/Mordakte.app mordakte-macos.zip
       - uses: actions/upload-artifact@v4
         with:

@@ -989,7 +989,7 @@
   "ach_solo_desc": "Schließe einen Abend ganz allein ab.",
   "ach_lang": "Lange Nacht",
   "ach_lang_desc": "Spiele einen langen Abend bis zum Schluss.",
-  "ach_alle_enden": "Vier Wahrheiten",
+  "ach_alle_enden": "Jedes Ende einmal",
   "ach_alle_enden_desc": "Erreiche in einer Akte alle vier Enden.",
   "ach_karten25": "Dickes Sammelalbum",
   "ach_karten25_desc": "Sammle 25 verschiedene Karten.",
@@ -1280,6 +1280,22 @@
   "abend_start_personen": "Personen",
   "abend_start_dauer": "Rundendauer",
   "abend_start": "Abend beginnen",
+  "abend_pause": "Pause",
+  "@abend_pause": {
+    "description": "Knopf in der Leiste über dem Abend und Titel der Pausenkarte"
+  },
+  "abend_pause_text": "Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.",
+  "@abend_pause_text": {
+    "description": "Pausenkarte, reihum an einem Gerät"
+  },
+  "abend_pause_text_solo": "Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.",
+  "@abend_pause_text_solo": {
+    "description": "Pausenkarte, Solo-Abend"
+  },
+  "abend_pause_verlassen": "Später weiterspielen",
+  "@abend_pause_verlassen": {
+    "description": "Knopf der Pausenkarte: zurück zur Detektei, der Abend bleibt gespeichert"
+  },
   "abend_abbrechen": "Abend abbrechen",
   "abend_abbrechen_titel": "Abend abbrechen?",
   "abend_abbrechen_text": "Der Abend endet hier, es gibt keine Belohnung. Er lässt sich danach nicht fortsetzen.",
@@ -4412,6 +4428,10 @@
   "rechner_taste_zurueck": "zurück",
   "@rechner_taste_zurueck": {
     "description": "Tastenliste"
+  },
+  "rechner_taste_pause": "Pause im Abend",
+  "@rechner_taste_pause": {
+    "description": "Wirkung der Pause-Taste und von Start am Controller"
   },
   "rechner_taste_laufen": "laufen",
   "@rechner_taste_laufen": {
