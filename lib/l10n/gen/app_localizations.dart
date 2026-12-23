@@ -11658,6 +11658,204 @@ abstract class L {
   /// In de, this message translates to:
   /// **'selbst nachgesehen'**
   String get selbst_protokoll;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.'**
+  String get handgriff_band_hilfe;
+
+  /// Handgriff Tonband: goldener Knopf, hier wurde geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Schnitt'**
+  String get handgriff_band_schnitt;
+
+  /// Handgriff Tonband: an dieser Stelle ist kein Schnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier läuft die Uhr gleichmäßig. Such weiter.'**
+  String get handgriff_band_nichts;
+
+  /// Handgriff Tonband: Schnitt gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Ja. Hier hat jemand geschnitten.'**
+  String get handgriff_band_gefunden;
+
+  /// Handgriff Tonband: zweite Aufgabe
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Schnipsel passt? Hör auf die Uhr.'**
+  String get handgriff_band_schnipsel;
+
+  /// Handgriff Tonband: goldener Knopf, Schnipsel festkleben
+  ///
+  /// In de, this message translates to:
+  /// **'Einkleben'**
+  String get handgriff_band_kleben;
+
+  /// Handgriff Tonband: falscher Schnipsel
+  ///
+  /// In de, this message translates to:
+  /// **'Die Uhr stolpert noch immer. Es ist ein anderer.'**
+  String get handgriff_band_falsch;
+
+  /// Handgriff Tonband: halbes Tempo
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam'**
+  String get handgriff_band_langsam;
+
+  /// Handgriff Tonband: Tipp zur Schnittstelle
+  ///
+  /// In de, this message translates to:
+  /// **'Irgendwo in diesem hellen Stück.'**
+  String get handgriff_band_tipp;
+
+  /// Handgriff Tonband: Tipp zum richtigen Schnipsel
+  ///
+  /// In de, this message translates to:
+  /// **'Hör dir diesen noch einmal an.'**
+  String get handgriff_band_tipp_teil;
+
+  /// Handgriff Tonband: das vollständige Band läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt alles, ohne Lücke.'**
+  String get handgriff_band_ganz;
+
+  /// Handgriff Klavier: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.'**
+  String get handgriff_klavier_hilfe;
+
+  /// Handgriff Klavier: goldener Knopf, Melodie vorspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Anhören'**
+  String get handgriff_klavier_hoeren;
+
+  /// Handgriff Klavier: goldener Knopf, Melodie wieder vorspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get handgriff_klavier_nochmal;
+
+  /// Handgriff Klavier: man ist an der Reihe
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du.'**
+  String get handgriff_klavier_du;
+
+  /// Handgriff Klavier: falscher Ton
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp daneben. Hör noch einmal hin.'**
+  String get handgriff_klavier_falsch;
+
+  /// Handgriff Klavier: Runde geschafft
+  ///
+  /// In de, this message translates to:
+  /// **'Gut. Und weiter.'**
+  String get handgriff_klavier_weiter;
+
+  /// Handgriff Klavier: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Taste kommt als Nächste.'**
+  String get handgriff_klavier_tipp;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.'**
+  String get handgriff_stimme_hilfe;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Tempo'**
+  String get handgriff_stimme_tempo;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Rauschen'**
+  String get handgriff_stimme_rauschen;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Brummen'**
+  String get handgriff_stimme_brummen;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt ist die Stimme klar.'**
+  String get handgriff_stimme_klar;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleichen'**
+  String get handgriff_stimme_weiter;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist das am Telefon?'**
+  String get handgriff_stimme_frage;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.'**
+  String get handgriff_stimme_vergleich;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Anruf'**
+  String get handgriff_stimme_anruf;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Keine davon'**
+  String get handgriff_stimme_keine;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist die Stimme'**
+  String get handgriff_stimme_wahl;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. An der Naht passt nichts zusammen.'**
+  String get handgriff_stimme_falsch;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh am Tempo bis zu dem goldenen Punkt.'**
+  String get handgriff_stimme_tipp_tempo;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh diesen Knopf bis zu dem goldenen Punkt.'**
+  String get handgriff_stimme_tipp_regler;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stimme kannst du streichen.'**
+  String get handgriff_stimme_tipp_weg;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

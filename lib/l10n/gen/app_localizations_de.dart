@@ -6892,4 +6892,113 @@ class LDe extends L {
 
   @override
   String get selbst_protokoll => 'selbst nachgesehen';
+
+  @override
+  String get handgriff_band_hilfe =>
+      'Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.';
+
+  @override
+  String get handgriff_band_schnitt => 'Schnitt';
+
+  @override
+  String get handgriff_band_nichts =>
+      'Hier läuft die Uhr gleichmäßig. Such weiter.';
+
+  @override
+  String get handgriff_band_gefunden => 'Ja. Hier hat jemand geschnitten.';
+
+  @override
+  String get handgriff_band_schnipsel =>
+      'Welcher Schnipsel passt? Hör auf die Uhr.';
+
+  @override
+  String get handgriff_band_kleben => 'Einkleben';
+
+  @override
+  String get handgriff_band_falsch =>
+      'Die Uhr stolpert noch immer. Es ist ein anderer.';
+
+  @override
+  String get handgriff_band_langsam => 'Langsam';
+
+  @override
+  String get handgriff_band_tipp => 'Irgendwo in diesem hellen Stück.';
+
+  @override
+  String get handgriff_band_tipp_teil => 'Hör dir diesen noch einmal an.';
+
+  @override
+  String get handgriff_band_ganz => 'Und jetzt alles, ohne Lücke.';
+
+  @override
+  String get handgriff_klavier_hilfe =>
+      'Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.';
+
+  @override
+  String get handgriff_klavier_hoeren => 'Anhören';
+
+  @override
+  String get handgriff_klavier_nochmal => 'Noch einmal';
+
+  @override
+  String get handgriff_klavier_du => 'Jetzt du.';
+
+  @override
+  String get handgriff_klavier_falsch => 'Knapp daneben. Hör noch einmal hin.';
+
+  @override
+  String get handgriff_klavier_weiter => 'Gut. Und weiter.';
+
+  @override
+  String get handgriff_klavier_tipp => 'Diese Taste kommt als Nächste.';
+
+  @override
+  String get handgriff_stimme_hilfe =>
+      'Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.';
+
+  @override
+  String get handgriff_stimme_tempo => 'Tempo';
+
+  @override
+  String get handgriff_stimme_rauschen => 'Rauschen';
+
+  @override
+  String get handgriff_stimme_brummen => 'Brummen';
+
+  @override
+  String get handgriff_stimme_klar => 'Jetzt ist die Stimme klar.';
+
+  @override
+  String get handgriff_stimme_weiter => 'Vergleichen';
+
+  @override
+  String get handgriff_stimme_frage => 'Wer ist das am Telefon?';
+
+  @override
+  String get handgriff_stimme_vergleich =>
+      'Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.';
+
+  @override
+  String get handgriff_stimme_anruf => 'Anruf';
+
+  @override
+  String get handgriff_stimme_keine => 'Keine davon';
+
+  @override
+  String get handgriff_stimme_wahl => 'Das ist die Stimme';
+
+  @override
+  String get handgriff_stimme_falsch =>
+      'Nein. An der Naht passt nichts zusammen.';
+
+  @override
+  String get handgriff_stimme_tipp_tempo =>
+      'Dreh am Tempo bis zu dem goldenen Punkt.';
+
+  @override
+  String get handgriff_stimme_tipp_regler =>
+      'Dreh diesen Knopf bis zu dem goldenen Punkt.';
+
+  @override
+  String get handgriff_stimme_tipp_weg => 'Eine Stimme kannst du streichen.';
 }

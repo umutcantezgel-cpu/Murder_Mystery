@@ -6414,5 +6414,137 @@
   "selbst_protokoll": "selbst nachgesehen",
   "@selbst_protokoll": {
     "description": "Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)"
+  },
+  "handgriff_band_hilfe": "Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.",
+  "@handgriff_band_hilfe": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_band_schnitt": "Schnitt",
+  "@handgriff_band_schnitt": {
+    "description": "Handgriff Tonband: goldener Knopf, hier wurde geschnitten"
+  },
+  "handgriff_band_nichts": "Hier läuft die Uhr gleichmäßig. Such weiter.",
+  "@handgriff_band_nichts": {
+    "description": "Handgriff Tonband: an dieser Stelle ist kein Schnitt"
+  },
+  "handgriff_band_gefunden": "Ja. Hier hat jemand geschnitten.",
+  "@handgriff_band_gefunden": {
+    "description": "Handgriff Tonband: Schnitt gefunden"
+  },
+  "handgriff_band_schnipsel": "Welcher Schnipsel passt? Hör auf die Uhr.",
+  "@handgriff_band_schnipsel": {
+    "description": "Handgriff Tonband: zweite Aufgabe"
+  },
+  "handgriff_band_kleben": "Einkleben",
+  "@handgriff_band_kleben": {
+    "description": "Handgriff Tonband: goldener Knopf, Schnipsel festkleben"
+  },
+  "handgriff_band_falsch": "Die Uhr stolpert noch immer. Es ist ein anderer.",
+  "@handgriff_band_falsch": {
+    "description": "Handgriff Tonband: falscher Schnipsel"
+  },
+  "handgriff_band_langsam": "Langsam",
+  "@handgriff_band_langsam": {
+    "description": "Handgriff Tonband: halbes Tempo"
+  },
+  "handgriff_band_tipp": "Irgendwo in diesem hellen Stück.",
+  "@handgriff_band_tipp": {
+    "description": "Handgriff Tonband: Tipp zur Schnittstelle"
+  },
+  "handgriff_band_tipp_teil": "Hör dir diesen noch einmal an.",
+  "@handgriff_band_tipp_teil": {
+    "description": "Handgriff Tonband: Tipp zum richtigen Schnipsel"
+  },
+  "handgriff_band_ganz": "Und jetzt alles, ohne Lücke.",
+  "@handgriff_band_ganz": {
+    "description": "Handgriff Tonband: das vollständige Band läuft"
+  },
+  "handgriff_klavier_hilfe": "Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.",
+  "@handgriff_klavier_hilfe": {
+    "description": "Handgriff Klavier: erste Anleitung"
+  },
+  "handgriff_klavier_hoeren": "Anhören",
+  "@handgriff_klavier_hoeren": {
+    "description": "Handgriff Klavier: goldener Knopf, Melodie vorspielen"
+  },
+  "handgriff_klavier_nochmal": "Noch einmal",
+  "@handgriff_klavier_nochmal": {
+    "description": "Handgriff Klavier: goldener Knopf, Melodie wieder vorspielen"
+  },
+  "handgriff_klavier_du": "Jetzt du.",
+  "@handgriff_klavier_du": {
+    "description": "Handgriff Klavier: man ist an der Reihe"
+  },
+  "handgriff_klavier_falsch": "Knapp daneben. Hör noch einmal hin.",
+  "@handgriff_klavier_falsch": {
+    "description": "Handgriff Klavier: falscher Ton"
+  },
+  "handgriff_klavier_weiter": "Gut. Und weiter.",
+  "@handgriff_klavier_weiter": {
+    "description": "Handgriff Klavier: Runde geschafft"
+  },
+  "handgriff_klavier_tipp": "Diese Taste kommt als Nächste.",
+  "@handgriff_klavier_tipp": {
+    "description": "Handgriff Klavier: Tipp"
+  },
+  "handgriff_stimme_hilfe": "Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.",
+  "@handgriff_stimme_hilfe": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tempo": "Tempo",
+  "@handgriff_stimme_tempo": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_rauschen": "Rauschen",
+  "@handgriff_stimme_rauschen": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_brummen": "Brummen",
+  "@handgriff_stimme_brummen": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_klar": "Jetzt ist die Stimme klar.",
+  "@handgriff_stimme_klar": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_weiter": "Vergleichen",
+  "@handgriff_stimme_weiter": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_frage": "Wer ist das am Telefon?",
+  "@handgriff_stimme_frage": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_vergleich": "Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.",
+  "@handgriff_stimme_vergleich": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_anruf": "Anruf",
+  "@handgriff_stimme_anruf": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_keine": "Keine davon",
+  "@handgriff_stimme_keine": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_wahl": "Das ist die Stimme",
+  "@handgriff_stimme_wahl": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_falsch": "Nein. An der Naht passt nichts zusammen.",
+  "@handgriff_stimme_falsch": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tipp_tempo": "Dreh am Tempo bis zu dem goldenen Punkt.",
+  "@handgriff_stimme_tipp_tempo": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tipp_regler": "Dreh diesen Knopf bis zu dem goldenen Punkt.",
+  "@handgriff_stimme_tipp_regler": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tipp_weg": "Eine Stimme kannst du streichen.",
+  "@handgriff_stimme_tipp_weg": {
+    "description": "Handgriff Tonband: erste Anleitung"
   }
 }

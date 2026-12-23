@@ -6867,4 +6867,111 @@ class LEn extends L {
 
   @override
   String get selbst_protokoll => 'looked for yourself';
+
+  @override
+  String get handgriff_band_hilfe =>
+      'A clock is ticking in the background. Where it stumbles, a piece of tape is missing.';
+
+  @override
+  String get handgriff_band_schnitt => 'Cut here';
+
+  @override
+  String get handgriff_band_nichts =>
+      'The clock runs evenly here. Keep looking.';
+
+  @override
+  String get handgriff_band_gefunden => 'Yes. Someone made a cut here.';
+
+  @override
+  String get handgriff_band_schnipsel =>
+      'Which scrap fits? Listen to the clock.';
+
+  @override
+  String get handgriff_band_kleben => 'Splice it in';
+
+  @override
+  String get handgriff_band_falsch =>
+      'The clock still stumbles. It’s a different one.';
+
+  @override
+  String get handgriff_band_langsam => 'Slow';
+
+  @override
+  String get handgriff_band_tipp => 'Somewhere in this bright stretch.';
+
+  @override
+  String get handgriff_band_tipp_teil => 'Listen to this one again.';
+
+  @override
+  String get handgriff_band_ganz => 'And now all of it, with no gap.';
+
+  @override
+  String get handgriff_klavier_hilfe =>
+      'Listen, then play it back. It gets a little longer each time.';
+
+  @override
+  String get handgriff_klavier_hoeren => 'Listen';
+
+  @override
+  String get handgriff_klavier_nochmal => 'Once more';
+
+  @override
+  String get handgriff_klavier_du => 'Your turn.';
+
+  @override
+  String get handgriff_klavier_falsch => 'Just off. Listen again.';
+
+  @override
+  String get handgriff_klavier_weiter => 'Good. And on.';
+
+  @override
+  String get handgriff_klavier_tipp => 'This key comes next.';
+
+  @override
+  String get handgriff_stimme_hilfe =>
+      'Turn until all the lamps are green. For the speed, both waves must lie on top of each other.';
+
+  @override
+  String get handgriff_stimme_tempo => 'Speed';
+
+  @override
+  String get handgriff_stimme_rauschen => 'Hiss';
+
+  @override
+  String get handgriff_stimme_brummen => 'Hum';
+
+  @override
+  String get handgriff_stimme_klar => 'Now the voice is clear.';
+
+  @override
+  String get handgriff_stimme_weiter => 'Compare';
+
+  @override
+  String get handgriff_stimme_frage => 'Who is that on the phone?';
+
+  @override
+  String get handgriff_stimme_vergleich =>
+      'Pick a voice. If the lines run on across the seam, it’s the same person.';
+
+  @override
+  String get handgriff_stimme_anruf => 'Call';
+
+  @override
+  String get handgriff_stimme_keine => 'None of them';
+
+  @override
+  String get handgriff_stimme_wahl => 'That’s the voice';
+
+  @override
+  String get handgriff_stimme_falsch => 'No. Nothing lines up at the seam.';
+
+  @override
+  String get handgriff_stimme_tipp_tempo => 'Turn the speed to the golden dot.';
+
+  @override
+  String get handgriff_stimme_tipp_regler =>
+      'Turn this knob to the golden dot.';
+
+  @override
+  String get handgriff_stimme_tipp_weg => 'You can cross one voice off.';
 }

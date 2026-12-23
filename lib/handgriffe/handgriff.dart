@@ -39,7 +39,16 @@ enum HandgriffArt {
   dietrich,
 
   /// Einen Tresor nach Gehör öffnen.
-  tresor;
+  tresor,
+
+  /// Ein Tonband abhören, den Schnitt finden, das fehlende Stück einsetzen.
+  tonband,
+
+  /// Eine Melodie auf dem Klavier nachspielen.
+  klavier,
+
+  /// Eine verstellte Stimme klar machen und erkennen, wem sie gehört.
+  stimmprobe;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {
