@@ -18,6 +18,9 @@ abstract class Stimme {
   /// Kann sie Texte der [akte] vorlesen?
   bool verfuegbarFuer(String akte) => verfuegbar;
 
+  /// Kann sie gerade diesen Baustein vorlesen?
+  bool kann(String akte, String kennung, String text) => verfuegbar;
+
   /// Liest [text] vor. `true`, wenn der Vortrag zu Ende ging.
   Future<bool> sprich(String text);
 
@@ -70,6 +73,9 @@ class Erzaehlerstimme extends Stimme {
 
   @override
   bool verfuegbarFuer(String akte) => verfuegbar || Klang.instanz.bereit && Aufnahmen.instanz.gibtEs(akte);
+
+  @override
+  bool kann(String akte, String kennung, String text) => verfuegbar || Aufnahmen.instanz.datei(akte, kennung, text) != null;
 
   @override
   Future<bool> sprich(String text) => _nacheinander(() => _geraet.sprich(text));

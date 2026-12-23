@@ -9138,6 +9138,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Kleine Zettel erklären, was zum ersten Mal vorkommt.'**
   String get tipp_schalter_hinweis;
+
+  /// Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Kostprobe anhören'**
+  String get kostprobe_hoeren;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -5303,4 +5303,7 @@ class LEn extends L {
   @override
   String get tipp_schalter_hinweis =>
       'Small notes explain whatever comes up for the first time.';
+
+  @override
+  String get kostprobe_hoeren => 'Listen to a taster';
 }

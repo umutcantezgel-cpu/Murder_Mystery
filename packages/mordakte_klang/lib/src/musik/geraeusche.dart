@@ -42,6 +42,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'telefon': (_telefon, -17),
   'foto': (_foto, -20),
   'dia': (_dia, -21),
+  'nadel': (_nadel, -24),
   'ticken': (_ticken, -25),
   'wecker': (_wecker, -18.5),
   'erfolg': (_erfolg, -14.5),
@@ -569,6 +570,28 @@ Bus _dia(int v) {
     p[i] += wind.schritt(rosa.schritt()) * 0.09 * weich(x / 0.15) * weich((1 - x) / 0.5);
   }
   return _raum(p, raum: Raum.zimmer, hall: 0.12, nach: 0.25, ziel: 0.7);
+}
+
+/// Die Nadel setzt auf: ein weicher Stoß im Tonarm, dann knistert die leere
+/// Rille, bis die Musik beginnt.
+Bus _nadel(int v) {
+  final z = KlangZufall(3850 + v);
+  final p = Float64List(_n(2.4));
+  _koerper(p, z, 0.01, 0.16, const [(74, 1, 0.16), (131, 0.6, 0.1), (212, 0.3, 0.07)], streu: 0.05);
+  _stoss(p, z, 0.01, 0.2, 0.006, [Filter.band(1500, q: 0.7)]);
+  _koerper(p, z, 0.16 + 0.03 * z.naechste(), 0.07, const [(88, 1, 0.12), (160, 0.5, 0.08)], streu: 0.05);
+  // Staub in der Rille: dicht nach dem Aufsetzen, dann einzelne Knackser.
+  var t = 0.05;
+  while (t < 2.2) {
+    _stoss(p, z, t, 0.05 + 0.4 * math.pow(z.naechste(), 4), 0.0005, [Filter.band(2200 + 2600 * z.naechste(), q: 0.9)]);
+    t += 0.008 + 0.11 * z.naechste() * (0.5 + t);
+  }
+  final rille = Filter.band(3200, q: 0.5), rumpeln = Filter.tief(90), rosa = RosaRauschen(z);
+  for (var i = 0; i < p.length; i++) {
+    final x = i / p.length, r = rosa.schritt();
+    p[i] += (rille.schritt(r) * 0.05 + rumpeln.schritt(r) * 0.12) * weich(x / 0.04) * weich((1 - x) / 0.6);
+  }
+  return _raum(p, raum: Raum.zimmer, hall: 0.06, nach: 0.2, ziel: 0.7);
 }
 
 // --- Würfelproben -------------------------------------------------------------------------

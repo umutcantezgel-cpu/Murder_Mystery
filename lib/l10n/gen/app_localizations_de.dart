@@ -5318,4 +5318,7 @@ class LDe extends L {
   @override
   String get tipp_schalter_hinweis =>
       'Kleine Zettel erklären, was zum ersten Mal vorkommt.';
+
+  @override
+  String get kostprobe_hoeren => 'Kostprobe anhören';
 }

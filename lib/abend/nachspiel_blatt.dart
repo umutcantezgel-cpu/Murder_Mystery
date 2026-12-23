@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../party/blatt_stimme.dart';
 import '../stil/mappe/abend1_bausteine.dart' show MUmschlag;
 import '../stil/stil.dart';
 import 'nachspiel.dart';
@@ -21,7 +22,10 @@ Future<_Akte> _lade(String akte) async =>
 /// Ein Nachspiel als Blatt auf dem Schreibtisch. Die Art bestimmt Papier und Schrift: Zeitung mit
 /// Kopflinie und Schlagzeile, Aushang am Reißnagel, Amtliches in Schreibmaschine, sonst ein Brief.
 class NachspielBlatt extends StatelessWidget {
-  const NachspielBlatt({super.key, required this.nachspiel, this.samen = 61});
+  const NachspielBlatt({super.key, required this.akte, required this.nachspiel, this.samen = 61});
+
+  /// Kennung der Akte; zu ihr gehört die Aufnahme.
+  final String akte;
 
   final Nachspiel nachspiel;
   final int samen;
@@ -81,6 +85,7 @@ class NachspielBlatt extends StatelessWidget {
             n.satz,
             style: zeitung || amtlich ? MPapierSchrift.kursiv : MPapierSchrift.hand.copyWith(fontSize: 21, height: 1.25),
           ),
+          BlattStimme.nachspiel(akte: akte, pfad: n.pfad, titel: n.titel, zeilen: n.zeilen, satz: n.satz),
         ],
       ),
     );
@@ -194,7 +199,7 @@ class _WahrheitenBlattState extends State<WahrheitenBlatt> {
                   : Padding(
                       key: _blatt,
                       padding: const EdgeInsets.only(top: MMass.s24),
-                      child: NachspielBlatt(key: ValueKey('nachspiel-${offen.pfad}'), nachspiel: offen),
+                      child: NachspielBlatt(key: ValueKey('nachspiel-${offen.pfad}'), akte: widget.akte, nachspiel: offen),
                     ),
             ),
           ],
@@ -292,7 +297,7 @@ class _AbendNachspielState extends State<AbendNachspiel> {
               Text(l.nachspiel_marke.toUpperCase(), style: t.marke),
               const SizedBox(height: MMass.s16),
               if (widget.ergebnis.anklageRichtig)
-                NachspielBlatt(nachspiel: blatt)
+                NachspielBlatt(akte: widget.ergebnis.akte, nachspiel: blatt)
               else
                 Center(
                   child: SizedBox(width: 260, child: _Versiegelt(siegel: AkteStil.fuer(widget.ergebnis.akte).sigel, text: l.nachspiel_zu, tinte: MFarben.von(context).papier)),

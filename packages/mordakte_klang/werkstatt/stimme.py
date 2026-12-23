@@ -41,6 +41,20 @@ BESETZUNG = json.loads((Path(__file__).parent / 'besetzung.json').read_text())
 # Wer in den Befragungen in der Ich-Form antwortet, spricht selbst. Beobachtungen stehen in der dritten Person, die liest der Erzähler.
 BEFRAGT = {'schlosskeller': ('ahmet', 'fatma', 'olli', 'can')}
 
+# Nachspiele, die eine Figur schreibt: Der Erzähler nennt die Überschrift, dann liest sie selbst (Akte → Täter-Pfad → Stimme).
+SCHREIBT = {
+    'abendfrieden': {'gisela': 'swantje', 'jutta': 'swantje', 'ruediger': 'tarek'},
+    'blue_palm': {'viv': 'marcy', 'sol': 'toby'},
+    'nachtexpress': {'singer': 'conductor'},
+    'ravensmoor': {'witwe': 'zofe', 'neffe': 'neffe'},
+    'sendeschluss': {'voss': 'hedda', 'thea': 'marlies'},
+    'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
+}
+
+# Aus „Dein Moment“ liest der Erzähler nur diese Texte, und die Rollen der App rufen dazwischen (`bot`). Der Rest steht auf Karten oder verdeckt auf einem Gerät.
+EINFLUSS = (r'einfluss\.(wieder|fluestern\.still|(folgen\.start|auspacken|ablenken|ereignis|morgen|tischbonus)\.\w+|(leiste|epilog|bot)\.[\w.]+'
+            r'|geruecht\.\w+|preis\.(stern|spuernase|schlossgeist|treue_seele))')
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -112,8 +126,13 @@ def teile(akte, kennung, text):
     erzaehler = (STIMME, 0)
     if m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
+    elif m := re.match(r'einfluss\.bot\.([^.]+)\.', kennung):
+        folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif (m := re.fullmatch(r'bf_(.+)_\d+', kennung)) and m[1] in BEFRAGT.get(akte, ()):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
+    elif (m := re.fullmatch(r'nachspiel_(.+)', kennung)) and m[1] in SCHREIBT.get(akte, ()):
+        kopf, brief = re.split(r'(?<=[.!?]) ', text, maxsplit=1)
+        folge = [(kopf, erzaehler), (brief, tuple(BESETZUNG[akte][SCHREIBT[akte][m[1]]]))]
     elif m := re.match(r'gespraech\.([^.]+)\.', kennung):
         figur = tuple(BESETZUNG[akte][m[1]])
         # „In meinem Häuschen“, sagt er knapp: Figur, Erzähler, je ohne die Satzzeichen des anderen.
@@ -171,10 +190,34 @@ def texte(repo, arbeit):
         for g in json.loads(welt.read_text())['gespraeche'] if welt.exists() else ():
             for knoten, k in g['knoten'].items():
                 t[f"gespraech.{g['figur']}.{g['id']}.{knoten}"] = k['text']
+        # Nachspiele: ein Blatt je Täter, Überschrift, Absätze und Schlusssatz am Stück (wie `Nachspiel.vorlesetext` in der App).
+        nach = repo / f'content/party/zusatz/{index.parent.name}/nachspiel.json'
+        for w in json.loads(nach.read_text())['wahrheiten'] if nach.exists() else ():
+            t[f"nachspiel_{w['pfad']}"] = [w['titel'], *w['zeilen'], w['satz']]
+        # Geflüsterte Hinweise nach der Gruppenwahl.
+        bonus = index.parent / 'bonus.json'
+        for h in json.loads(bonus.read_text())['hinweise'] if bonus.exists() else ():
+            t[f"hinweis.{h['id']}"] = h['text']
+        # „Dein Moment“: was der Erzähler davon liest (`einflussFolgen` und `einflussAufloesung` in mordakte_core). `@figur` wird mit jedem Namen gesprochen.
+        moment = index / 'einfluss.json'
+        namen = {f['id']: f['name'] for f in json.loads((index.parent / 'figuren.json').read_text())['figuren']} if moment.exists() else {}
+        for e in json.loads(moment.read_text())['eintraege'] if moment.exists() else ():
+            if re.fullmatch(EINFLUSS, e['id']):
+                t |= {f"{e['id']}@{f}": e['text'] for f in namen} if '@figur' in e['text'] else {e['id']: e['text']}
+        # Vorspiel und Morgen des langen Abends, je Station ein Text, am Ende einer je Ausgang.
+        gang = repo / f'content/welt/{index.parent.name}/vorspiel_morgen.json'
+        for teil in json.loads(gang.read_text()).values() if gang.exists() else ():
+            for o in teil['stationen'] if isinstance(teil, dict) else ():
+                t |= {f"rundgang.{o['id']}": o['text']['vorlesen']} if 'text' in o else {f"rundgang.{o['id']}.{n}": x['vorlesen'] for n, x in o['jeEnde'].items()}
         if KURZ != 'de':
             tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
             neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
             t = {k: [neu[z] for z in x] if isinstance(x, list) else neu[x] for k, x in t.items() if all(z in neu for z in (x if isinstance(x, list) else [x]))}
+            namen = {f: neu.get(n, n) for f, n in namen.items()}
+        t = {k: x.replace('@figur', namen[k.split('@')[1]]) if '@' in k else x for k, x in t.items()}
+        for k, x in t.items():
+            if k.startswith('nachspiel_') and x[0][-1] not in '.!?…':
+                x[0] += '.'
         t = {k: ' '.join(x) if isinstance(x, list) else x for k, x in t.items()}
         if t:
             alle[index.parent.name] = t
@@ -334,7 +377,7 @@ def packen(repo, arbeit):
         akte = fall if KURZ == 'de' else f'{KURZ}/{fall}'
         ordner = ziel / akte
         ordner.mkdir(parents=True, exist_ok=True)
-        datei = {k: ordner / f'{k.replace(".", "-")}.ogg' for k in t}
+        datei = {k: ordner / f'{re.sub("[.@]", "-", k)}.ogg' for k in t}
         gepackt = {k: s for k, s in alle.get(akte, {}).items() if '--neu' not in sys.argv and k in t and s == pruefsumme(t[k]) and datei[k].exists()}
         offen = [k for k in t if k not in gepackt]
         with ThreadPoolExecutor(4) as werkbank:

@@ -4628,5 +4628,9 @@
   },
   "tipp_schalter_titel": "Zum ersten Mal dabei?",
   "tipp_schalter": "Hinweise für Neulinge",
-  "tipp_schalter_hinweis": "Kleine Zettel erklären, was zum ersten Mal vorkommt."
+  "tipp_schalter_hinweis": "Kleine Zettel erklären, was zum ersten Mal vorkommt.",
+  "kostprobe_hoeren": "Kostprobe anhören",
+  "@kostprobe_hoeren": {
+    "description": "Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends"
+  }
 }

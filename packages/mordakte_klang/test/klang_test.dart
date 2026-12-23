@@ -40,7 +40,7 @@ void main() {
     final da = {for (final f in Directory(_ordner).listSync(recursive: true).whereType<File>()) f.path.substring(_ordner.length + 1)}..removeWhere((d) => d.startsWith('stimme/'));
     final soll = {
       for (final n in geraeuschNamen.keys) ...[for (final d in geraeuschDateien(n)) '$d.ogg'],
-      for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys]) 'musik/$n.ogg',
+      for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys, ...klangQuellen.keys]) 'musik/$n.ogg',
       for (final n in musikKatalog.keys) 'musik/musik_$n.ogg',
       for (final n in musikMitSpannung) 'musik/musik_${n}_spannung.ogg',
     };
