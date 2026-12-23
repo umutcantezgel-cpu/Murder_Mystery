@@ -139,7 +139,15 @@ class MAktenmappe extends StatelessWidget {
     if (onTap != null) {
       mappe = Material(
         type: MaterialType.transparency,
-        child: InkWell(onTap: onTap, splashFactory: NoSplash.splashFactory, highlightColor: Colors.transparent, child: mappe),
+        child: InkWell(
+          onTap: onTap,
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          // Die Mappe deckt die Fläche ab, nur neben dem Reiter bliebe sonst ein grauer Streifen.
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
+          child: mappe,
+        ),
       );
     }
     mappe = RepaintBoundary(child: mappe);

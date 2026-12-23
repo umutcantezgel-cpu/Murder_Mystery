@@ -141,7 +141,7 @@ class MBlatt extends StatelessWidget {
     if (onTap != null) {
       blatt = Material(
         type: MaterialType.transparency,
-        child: InkWell(onTap: onTap, splashFactory: NoSplash.splashFactory, highlightColor: f.akzentSchwach, child: blatt),
+        child: InkWell(onTap: onTap, splashFactory: NoSplash.splashFactory, highlightColor: f.akzentSchwach, hoverColor: Colors.transparent, focusColor: Colors.transparent, child: blatt),
       );
     }
     blatt = RepaintBoundary(child: blatt);
