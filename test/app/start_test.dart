@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
@@ -11,6 +10,7 @@ import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
+import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/daten.dart';
@@ -36,7 +36,10 @@ Future<ByteData?> _testAsset(ByteData? nachricht) {
 void main() {
   // Die echten Schriften der App, damit Textbreiten wie auf dem Gerät gemessen werden.
   setUpAll(ladeSchriften);
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    DetekteiSeite.zuletzt = null;
+    SharedPreferences.setMockInitialValues({});
+  });
 
   AppState app() => AppState(meta: MetaStore.memory()..name = 'Test', scenarios: const {});
 
@@ -132,14 +135,12 @@ void main() {
   testWidgets('„Spielen“ öffnet den Assistenten mit der gewählten Akte, Wischen blättert', (tester) async {
     handy(tester, 390, 1);
     final state = await starte(tester);
-    await tester.tap(find.byType(Filmplakat).first);
-    await warten(tester);
     await tester.fling(find.byType(Plakatfiguren).first, const Offset(-200, 0), 900);
     await warten(tester);
     expect(find.text('Akte 02  ·  4 bis 20 Personen'), findsOneWidget);
     await tester.tap(find.text('Spielen'));
-    await warten(tester, find.text('Welche Akte spielt ihr?'));
-    expect(find.text('Welche Akte spielt ihr?'), findsOneWidget);
+    await warten(tester, find.text('Wie spielt ihr?'));
+    expect(find.text('Wie spielt ihr?'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
@@ -219,6 +220,8 @@ void main() {
     });
     final state = await starte(tester, ort: Routes.akteVon('schlosskeller'));
     await warten(tester, find.text('Diese Akte spielen'));
+    await tester.ensureVisible(find.text('PDFs zum Ausdrucken'));
+    await tester.pump();
     await tester.tap(find.text('PDFs zum Ausdrucken'));
     await warten(tester, find.text('Druckmappe vorbereiten'));
     await tester.tap(find.text('Zurück'));

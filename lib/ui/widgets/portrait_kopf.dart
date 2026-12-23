@@ -8,7 +8,7 @@ extension _PortraetKopf on PortraitPainter {
     final haut = a.haut;
     final warm = mix(shade(haut, -0.42), const Color(0xFF7A2E22), 0.28);
     // Dunkle Eigenkante, dann die Haut im Licht von links oben.
-    c.drawPath(form, _stift(shade(warm, -0.35), 1.0));
+    c.drawPath(form, _stift(shade(warm, -0.35), _fein ? 0.5 : 1.0));
     c.drawPath(
       form,
       Paint()
@@ -31,18 +31,25 @@ extension _PortraetKopf on PortraitPainter {
     _fleck(c, Offset(50 + m.b * 0.72, m.nasenY + 2.5), 5.0, 7.0, warm, a.weiblich ? 0.26 : 0.4);
     _fleck(c, Offset(50 - m.b * 0.86, m.nasenY + 3.5), 4.0, 6.0, warm, a.weiblich ? 0.14 : 0.24);
     // Kinn rundet nach unten weg.
-    _fleck(c, Offset(m.mitte + 1, m.kinn + 1.4), 9.5, 3.6, warm, 0.5);
+    _fleck(c, Offset(m.mitte + 1, m.kiefernrand + 1.4), 9.5, 3.6, warm, 0.5);
     // Licht auf Stirn, Wange und Kinn.
     _fleck(c, Offset(50 - m.b * 0.36, m.oben + 12.5), 7.5, 5.5, PortraitPainter._weiss, 0.17);
     _fleck(c, Offset(50 - m.b * 0.5, m.augenY + 6.2), 4.8, 3.2, PortraitPainter._weiss, 0.17);
-    _fleck(c, Offset(m.mitte - 1, m.kinn - 3.4), 3.0, 1.9, PortraitPainter._weiss, 0.13);
+    _fleck(c, Offset(m.mitte - 1, m.kiefernrand - 3.4), 3.0, 1.9, PortraitPainter._weiss, 0.13);
     // Durchblutung: Wangen und Nase.
     final rot = const Color(0xFFD0543F);
     _fleck(c, Offset(m.mitte - m.abstand * 1.25, m.nasenY - 1.2), 5.2, 3.6, rot, a.weiblich ? 0.24 : 0.15);
     _fleck(c, Offset(m.mitte + m.abstand * 1.2, m.nasenY - 1.2), 4.8, 3.6, rot, a.weiblich ? 0.2 : 0.12);
+    if (_m.roete > 0) {
+      for (final s in const [-1.0, 1.0]) {
+        _fleck(c, Offset(m.mitte + s * m.abstand * 1.2, m.nasenY - 0.8), 6.2, 4.2, rot, 0.16 * _m.roete);
+      }
+    }
+    _mienenfalten(c, a, m, warm);
     // Kantenlicht am rechten Rand.
     c.drawPath(form.shift(const Offset(-0.5, -0.2)), _stift(Color.lerp(accent, PortraitPainter._weiss, 0.5)!.withValues(alpha: 0.26), 1.0));
     if (m.falten) _falten(c, a, m, warm);
+    if (_fein) _hautstruktur(c, form);
     c.restore();
     _nase(c, a, m, warm);
     _augen(c, a, m, warm);
@@ -60,7 +67,7 @@ extension _PortraetKopf on PortraitPainter {
       final o = Offset(50 + s * (m.b + (fern ? -0.2 : 0.9)), m.augenY + 3.2);
       final r = Rect.fromCenter(center: o, width: fern ? 3.0 : 4.8, height: 9.6);
       final f = shade(a.haut, s > 0 ? -0.3 : -0.04);
-      c.drawOval(r, _stift(shade(a.haut, -0.6), 0.8));
+      c.drawOval(r, _stift(shade(a.haut, -0.6), _fein ? 0.45 : 0.8));
       c.drawOval(r, Paint()..color = f);
       if (fern) continue;
       final innen = shade(mix(a.haut, const Color(0xFFB04A38), 0.35), s > 0 ? -0.45 : -0.25);
@@ -94,6 +101,40 @@ extension _PortraetKopf on PortraitPainter {
     }
   }
 
+  /// Falten, die nur die Miene macht: Zornesfalten, Lachfalten, Stirn.
+  void _mienenfalten(Canvas c, FigurAussehen a, _Masse m, Color warm) {
+    final zorn = math.max(0.0, _m.innen) / 1.7, lachen = math.max(0.0, _m.winkel), stirn = (math.max(0.0, _m.hoch) / 1.9).clamp(0.0, 1.0), kummer = math.max(0.0, -_m.innen) / 1.7;
+    if (zorn > 0.1) {
+      for (final s in const [-1.0, 1.0]) {
+        _falte(c, Offset(m.mitte + s * 1.5, m.augenY - 6.6), Offset(m.mitte + s * 0.8, m.augenY - 4.6), Offset(m.mitte + s * 1.3, m.augenY - 2.4), 0.45, shade(warm, -0.2).withValues(alpha: 0.6 * zorn));
+      }
+      _fleck(c, Offset(m.mitte, m.augenY - 4), 3.4, 2.4, warm, 0.3 * zorn);
+    }
+    if (stirn > 0.3 || kummer > 0.3) {
+      final p = _stift(warm.withValues(alpha: 0.4 * math.max(stirn, kummer * 0.8)), 0.45);
+      for (var i = 0; i < 3; i++) {
+        final y = m.oben + 11.4 + i * 2.1, b = (kummer > stirn ? 3.4 : 6.4) - i * 0.5;
+        c.drawPath(
+          Path()
+            ..moveTo(m.mitte - b, y + 0.6)
+            ..quadraticBezierTo(m.mitte, y - 1.0, m.mitte + b, y + 0.5),
+          p,
+        );
+      }
+    }
+    if (lachen > 0.1) {
+      for (final s in const [-1.0, 1.0]) {
+        // Wangen schieben sich hoch, vom Nasenflügel läuft die Lachfalte.
+        _fleck(c, Offset(m.mitte + s * m.abstand * 1.15, m.nasenY - 2.4), 4.4, 2.6, PortraitPainter._weiss, 0.15 * lachen * (s < 0 ? 1.2 : 0.5));
+        _falte(c, Offset(m.mitte + s * 3.7, m.nasenY - 0.6), Offset(m.mitte + s * 6.6, m.nasenY + 0.8), Offset(m.mitte + s * 7.0, m.mundY + 0.6), 0.34, warm.withValues(alpha: 0.6 * lachen));
+        final x = m.mitte + s * (m.abstand + 4.2);
+        for (final d in const [-0.7, 0.5]) {
+          c.drawLine(Offset(x, m.augenY + d), Offset(x + s * 1.5, m.augenY + d * 2.0), _stift(warm.withValues(alpha: 0.32 * lachen), 0.35));
+        }
+      }
+    }
+  }
+
   void _augen(Canvas c, FigurAussehen a, _Masse m, Color warm) {
     final w = a.weiblich;
     final ay = m.augenY;
@@ -106,52 +147,65 @@ extension _PortraetKopf on PortraitPainter {
       _fleck(c, Offset(x - s * 1.2, ay - 1.7), 5.0, 3.5, warm, s > 0 ? 0.46 : 0.36);
       _fleck(c, Offset(x, ay + 2.6), 4.2, 1.9, warm, 0.2);
       Offset p(double dx, double dy) => Offset(x + s * dx, ay + dy);
+      // Das Oberlid senkt sich bis auf das Unterlid.
+      final u = 1 - _m.unterlid * 0.75, schmaler = _m.schief > 0 && !fern ? _m.weite + 0.3 * _m.schief : _m.weite;
+      double oben(double ruhe, double unten) => ay + ruhe * schmaler + (unten - ruhe * schmaler) * _zu;
+      final o1 = oben(-h * 0.95, h * 0.8 * u), o2 = oben(-h * 1.25, h * 0.7 * u);
       final auge = Path()
         ..moveTo(p(-b, 0.55).dx, p(-b, 0.55).dy)
-        ..cubicTo(p(-b * 0.5, -h * 0.9).dx, ay - h * 0.95, p(b * 0.45, -h).dx, ay - h * 1.25, p(b, -0.35).dx, ay - 0.35)
-        ..cubicTo(p(b * 0.5, h).dx, ay + h * 0.72, p(-b * 0.4, h).dx, ay + h * 0.85, p(-b, 0.55).dx, ay + 0.55)
+        ..cubicTo(p(-b * 0.5, 0).dx, o1, p(b * 0.45, 0).dx, o2, p(b, 0).dx, ay - 0.35)
+        ..cubicTo(p(b * 0.5, 0).dx, ay + h * 0.72 * u, p(-b * 0.4, 0).dx, ay + h * 0.85 * u, p(-b, 0.55).dx, ay + 0.55)
         ..close();
       c.drawPath(auge, Paint()..color = shade(const Color(0xFFEFE8E0), s > 0 ? -0.1 : 0));
       c.save();
       c.clipPath(auge);
-      final iris = Offset(x + m.dreh * 0.45, ay - 0.15);
+      final iris = Offset(x + m.dreh * (0.45 + _m.blick.dx), ay - 0.15 + _m.blick.dy);
       final r = 1.72 * q;
       final f = shade(a.augen, 0.12);
       c.drawCircle(iris, r, Paint()..shader = ui.Gradient.radial(iris.translate(0.4, 0.7), r * 1.25, [shade(f, 0.38), f, shade(f, -0.5)], const [0, 0.5, 1]));
       c.drawCircle(iris, r, _stift(shade(a.augen, -0.65), 0.32));
-      c.drawCircle(iris, r * 0.44, Paint()..color = const Color(0xFF0A080B));
+      if (_fein) {
+        // Fasern der Iris.
+        for (var n = 0; n < 26; n++) {
+          final w = n / 26 * 2 * math.pi, d = Offset(math.cos(w), math.sin(w));
+          c.drawLine(iris + d * r * 0.5, iris + d * r * (0.8 + (n * 7 % 5) * 0.03), _stift(shade(f, n.isEven ? 0.5 : -0.45).withValues(alpha: 0.4), 0.09));
+        }
+      }
+      c.drawCircle(iris, r * 0.44 * _m.pupille, Paint()..color = const Color(0xFF0A080B));
       // Das Oberlid wirft Schatten auf den Augapfel.
       c.drawRect(
         Rect.fromLTRB(x - 5, ay - 3, x + 5, ay + 0.4),
-        Paint()..shader = ui.Gradient.linear(Offset(x, ay - h), Offset(x, ay + 0.3), [PortraitPainter._tinte.withValues(alpha: 0.5), PortraitPainter._tinte.withValues(alpha: 0)]),
+        Paint()..shader = ui.Gradient.linear(Offset(x, o2 + h * 0.25), Offset(x, o2 + h * 0.25 + h + 0.3), [PortraitPainter._tinte.withValues(alpha: 0.5), PortraitPainter._tinte.withValues(alpha: 0)]),
       );
+      if (_fein) c.drawCircle(iris.translate(0.7, 0.75), 0.3 * q, Paint()..color = const Color(0x55FFFFFF));
+      if (_zu > 0.05) c.drawCircle(iris.translate(-0.62, -0.62), 0.46 * q, Paint()..color = const Color(0xF2FFFFFF));
       c.restore();
-      c.drawCircle(iris.translate(-0.62, -0.62), 0.46 * q, Paint()..color = const Color(0xF2FFFFFF));
+      if (_zu <= 0.05) c.drawCircle(iris.translate(-0.62, -0.62), 0.46 * q, Paint()..color = const Color(0xF2FFFFFF));
       // Tränenkarunkel innen.
       c.drawCircle(p(-b + 0.35, 0.45), 0.34, Paint()..color = mix(a.haut, const Color(0xFFC04A40), 0.5));
       // Lidkante: außen kräftiger, bei Frauen mit Wimpern.
       final lid = Path()
         ..moveTo(p(-b, 0.5).dx, ay + 0.5)
-        ..cubicTo(p(-b * 0.5, 0).dx, ay - h * 1.0, p(b * 0.45, 0).dx, ay - h * 1.3, p(b, 0).dx, ay - 0.35);
+        ..cubicTo(p(-b * 0.5, 0).dx, o1 - h * 0.05, p(b * 0.45, 0).dx, o2 - h * 0.05, p(b, 0).dx, ay - 0.35);
       final wimper = mix(PortraitPainter._tinte, shade(a.haar, -0.6), 0.35);
       c.drawPath(lid, _stift(wimper.withValues(alpha: 0.92), w ? 0.95 : 0.72));
       if (w) {
         for (final (t, l) in const [(0.0, 1.5), (0.16, 1.15), (0.34, 0.8)]) {
-          final o = p(b - t * b, -0.35 - t * h * 1.5);
-          c.drawLine(o, o.translate(s * l * 0.85, -l * 0.62), _stift(wimper, 0.5));
+          final o = p(b - t * b, -0.35 + t * (o2 - ay) * 1.2);
+          c.drawLine(o, o.translate(s * l * 0.85, l * (-0.62 + 1.0 * _zu)), _stift(wimper, _fein ? 0.36 : 0.5));
         }
       }
       // Lidfalte und Unterlid.
       c.drawPath(
         Path()
           ..moveTo(p(-b * 0.82, 0).dx, ay - h * 0.62)
-          ..cubicTo(p(-b * 0.4, 0).dx, ay - h * 1.62, p(b * 0.5, 0).dx, ay - h * 1.85, p(b * 1.06, 0).dx, ay - h * 0.72),
-        _stift(warm.withValues(alpha: 0.7), 0.5),
+          ..cubicTo(p(-b * 0.4, 0).dx, ay - h * (0.67 + 0.95 * schmaler), p(b * 0.5, 0).dx, ay - h * (0.6 + 1.25 * schmaler), p(b * 1.06, 0).dx, ay - h * 0.72),
+        _stift(warm.withValues(alpha: 0.7 - 0.35 * _zu), 0.5),
       );
       c.drawPath(
         Path()
-          ..moveTo(p(-b * 0.6, 0).dx, ay + h * 0.75)
-          ..quadraticBezierTo(x, ay + h * 1.0, p(b * 0.95, 0).dx, ay + 0.1),
+          ..moveTo(p(-b * 0.6, 0).dx, ay + h * 0.75 * u)
+          ..quadraticBezierTo(x, ay + h * 1.0 * u, p(b * 0.95, 0).dx, ay + 0.1),
         _stift(warm.withValues(alpha: 0.55), 0.42),
       );
       _braue(c, a, m, s, x, fern ? 0.93 : 1.0);
@@ -163,18 +217,24 @@ extension _PortraetKopf on PortraitPainter {
     final farbe = a.grau ? shade(a.haar, -0.35) : mix(shade(a.haar, -0.3), PortraitPainter._tinte, 0.22);
     final y = m.augenY - (w ? 4.9 : 4.5);
     final neig = m.braue * 0.35;
-    final i = Offset(x - s * 3.4 * q, y + 0.65 + neig), h = Offset(x + s * 1.4 * q, y - (w ? 1.35 : 1.0)), e = Offset(x + s * 4.6 * q, y + 0.85 - neig);
+    // Bei Zweifel geht nur eine Braue hoch, die andere drückt aufs Auge.
+    final hoch = _m.hoch + _m.schief * (s == m.dreh ? -0.7 : 1.5);
+    final innen = _m.innen * (_m.schief > 0 && s != m.dreh ? 1 - _m.schief : 1.0);
+    final i = Offset(x - s * (3.4 + math.max(0, innen) * 0.45) * q, y + 0.65 + neig + innen - hoch),
+        h = Offset(x + s * 1.4 * q, y - (w ? 1.35 : 1.0) + (innen + _m.aussen) * 0.25 - hoch),
+        e = Offset(x + s * 4.6 * q, y + 0.85 - neig + _m.aussen - hoch * 0.8);
     final d = w ? 0.75 : 1.2;
     final form = Path()
       ..moveTo(i.dx, i.dy - d * 0.6)
       ..quadraticBezierTo(h.dx, h.dy - d * 0.9, e.dx, e.dy)
       ..quadraticBezierTo(h.dx, h.dy + d * 0.75, i.dx + s * 0.2, i.dy + d * 0.65)
       ..close();
-    c.drawPath(form, Paint()..color = farbe.withValues(alpha: 0.86));
+    c.drawPath(form, Paint()..color = farbe.withValues(alpha: _fein ? 0.62 : 0.86));
     // Härchen in Wuchsrichtung, nur knapp über die Kante.
-    final haar = _stift(farbe.withValues(alpha: 0.75), 0.3);
-    for (var n = 0; n < 8; n++) {
-      final t = n / 8;
+    final haar = _stift(farbe.withValues(alpha: 0.75), _fein ? 0.17 : 0.3);
+    final zahl = _fein ? 26 : 8;
+    for (var n = 0; n < zahl; n++) {
+      final t = n / zahl;
       final o = _aufKurve(i, h, e, t), z = _aufKurve(i, h, e, math.min(1, t + 0.16));
       c.drawLine(o.translate(0, d * 0.3 * (1 - t)), z.translate(0, -d * 0.62 * (1 - t)), haar);
     }
@@ -198,7 +258,7 @@ extension _PortraetKopf on PortraitPainter {
     c.drawLine(Offset(x - 0.1, ay + 0.5), Offset(x - 0.1, y - 3.4), _stift(PortraitPainter._weiss.withValues(alpha: 0.13), 1.4));
     _fleck(c, Offset(x - 0.5, y - 1.5), 1.9 * n, 1.5, PortraitPainter._weiss, 0.34);
     // Flügel und Nasenlöcher.
-    final kante = _stift(shade(warm, -0.25).withValues(alpha: 0.72), 0.55);
+    final kante = _stift(shade(warm, -0.25).withValues(alpha: _fein ? 0.5 : 0.72), _fein ? 0.38 : 0.55);
     for (final s in const [-1.0, 1.0]) {
       final bx = x + s * 3.0 * n * (s == m.dreh ? 0.88 : 1.0);
       c.drawPath(
@@ -213,7 +273,7 @@ extension _PortraetKopf on PortraitPainter {
           ..quadraticBezierTo(x + s * 1.5 * n, y + 0.05, x + s * 2.3 * n, y + 0.6)
           ..quadraticBezierTo(x + s * 1.5 * n, y + 0.95, x + s * 0.7, y + 0.95)
           ..close(),
-        Paint()..color = shade(warm, -0.45).withValues(alpha: 0.85),
+        Paint()..color = shade(warm, -0.45).withValues(alpha: _fein ? 0.7 : 0.85),
       );
     }
     c.drawPath(
@@ -227,46 +287,80 @@ extension _PortraetKopf on PortraitPainter {
   void _mund(Canvas c, FigurAussehen a, _Masse m, Color warm) {
     final w = a.weiblich;
     final x = m.mitte + m.dreh * 0.2, y = m.mundY;
-    final b = 5.0 * m.mund;
+    final auf = _m.offen, tief = auf * 2.7;
+    final b = 5.0 * m.mund * _m.breite * (1 - 0.1 * auf);
     final rosig = mix(a.haut, const Color(0xFFA83A3E), w ? 0.55 : 0.3);
     final zug = 0.35 + ((a.variante >> 14) % 3) * 0.25;
-    final ecke = y - zug * 0.5;
+    // Lächeln hebt die Winkel, Ärger und Trauer senken sie.
+    final ecke = y - zug * 0.5 - _m.winkel * (_m.winkel > 0 ? 1.35 : 1.0) + auf * 0.5;
+    final bogen = 0.55 + _m.winkel * 0.55;
     // Rinne unter der Nase, Schatten unter der Unterlippe.
     _fleck(c, Offset(x + 0.5, y - 2.3), 1.2, 1.5, warm, 0.26);
-    _fleck(c, Offset(x + 0.4, y + 3.3), 4.6, 1.5, warm, 0.5);
-    final o = w ? 1.75 : 1.25, u = w ? 2.35 : 1.95;
+    _fleck(c, Offset(x + 0.4, y + 3.3 + tief), 4.6, 1.5, warm, 0.5);
+    final presse = 1 - 0.42 * _m.schmal;
+    final o = (w ? 1.75 : 1.25) * presse, u = (w ? 2.35 : 1.95) * presse * (1 - 0.12 * auf);
+    final hebt = y - auf * 0.55, senkt = y + tief;
+    if (auf > 0.02) {
+      // Mundhöhle mit oberer Zahnreihe und Zunge.
+      final hoehle = Path()
+        ..moveTo(x - b, ecke)
+        ..quadraticBezierTo(x - b * 0.4, hebt + bogen, x, hebt + 0.2)
+        ..quadraticBezierTo(x + b * 0.4, hebt + bogen, x + b, ecke)
+        ..cubicTo(x + b * 0.7, senkt + 0.5, x + b * 0.4, senkt + 0.7, x, senkt + 0.7)
+        ..cubicTo(x - b * 0.4, senkt + 0.7, x - b * 0.7, senkt + 0.5, x - b, ecke)
+        ..close();
+      c.drawPath(hoehle, Paint()..color = const Color(0xFF2A0D10));
+      c.save();
+      c.clipPath(hoehle);
+      c.drawPath(
+        Path()
+          ..moveTo(x - b, hebt - 1)
+          ..lineTo(x + b, hebt - 1)
+          ..lineTo(x + b * 0.86, hebt + 0.6)
+          ..quadraticBezierTo(x, hebt + 1.9, x - b * 0.86, hebt + 0.6)
+          ..close(),
+        Paint()..shader = ui.Gradient.linear(Offset(x - b, y), Offset(x + b, y), const [Color(0xFFE9E0D2), Color(0xFFD8CCBC), Color(0xFF9C8C80)], const [0, 0.5, 1]),
+      );
+      if (_fein) {
+        for (var n = -3; n <= 3; n++) {
+          c.drawLine(Offset(x + n * 1.05, hebt), Offset(x + n * 1.0, hebt + 1.7), _stift(const Color(0xFF6A4A44).withValues(alpha: 0.35), 0.1));
+        }
+      }
+      _fleck(c, Offset(x, senkt + 0.9), b * 0.7, 1.4, const Color(0xFFB4545A), 0.75);
+      c.restore();
+    }
     final oben = Path()
       ..moveTo(x - b, ecke)
-      ..cubicTo(x - b * 0.55, y - o * 0.8, x - b * 0.3, y - o * 1.15, x - 0.9, y - o)
-      ..quadraticBezierTo(x, y - o * 0.62, x + 0.9, y - o)
-      ..cubicTo(x + b * 0.3, y - o * 1.15, x + b * 0.55, y - o * 0.8, x + b, ecke)
-      ..quadraticBezierTo(x + b * 0.4, y + 0.55, x, y + 0.2)
-      ..quadraticBezierTo(x - b * 0.4, y + 0.55, x - b, ecke)
+      ..cubicTo(x - b * 0.55, hebt - o * 0.8, x - b * 0.3, hebt - o * 1.15, x - 0.9, hebt - o)
+      ..quadraticBezierTo(x, hebt - o * 0.62, x + 0.9, hebt - o)
+      ..cubicTo(x + b * 0.3, hebt - o * 1.15, x + b * 0.55, hebt - o * 0.8, x + b, ecke)
+      ..quadraticBezierTo(x + b * 0.4, hebt + bogen, x, hebt + 0.2)
+      ..quadraticBezierTo(x - b * 0.4, hebt + bogen, x - b, ecke)
       ..close();
     final unten = Path()
       ..moveTo(x - b * 0.92, ecke + 0.15)
-      ..quadraticBezierTo(x - b * 0.4, y + 0.6, x, y + 0.2)
-      ..quadraticBezierTo(x + b * 0.4, y + 0.6, x + b * 0.92, ecke + 0.15)
-      ..cubicTo(x + b * 0.55, y + u * 1.05, x + b * 0.25, y + u * 1.15, x, y + u * 1.12)
-      ..cubicTo(x - b * 0.25, y + u * 1.15, x - b * 0.55, y + u * 1.05, x - b * 0.92, ecke + 0.15)
+      ..quadraticBezierTo(x - b * 0.4, senkt + bogen + 0.05, x, senkt + 0.2)
+      ..quadraticBezierTo(x + b * 0.4, senkt + bogen + 0.05, x + b * 0.92, ecke + 0.15)
+      ..cubicTo(x + b * 0.55, senkt + u * 1.05, x + b * 0.25, senkt + u * 1.15, x, senkt + u * 1.12)
+      ..cubicTo(x - b * 0.25, senkt + u * 1.15, x - b * 0.55, senkt + u * 1.05, x - b * 0.92, ecke + 0.15)
       ..close();
     c.drawPath(oben, Paint()..color = shade(rosig, -0.24).withValues(alpha: w ? 1 : 0.8));
     c.drawPath(
       unten,
       Paint()
-        ..shader = ui.Gradient.linear(Offset(x - b, y), Offset(x + b, y + u), [
+        ..shader = ui.Gradient.linear(Offset(x - b, senkt), Offset(x + b, senkt + u), [
           shade(rosig, 0.12).withValues(alpha: w ? 1 : 0.7),
           shade(rosig, -0.16).withValues(alpha: w ? 1 : 0.7),
         ]),
     );
-    _fleck(c, Offset(x - 0.9, y + u * 0.55), 1.9, 0.6, PortraitPainter._weiss, w ? 0.42 : 0.22);
+    _fleck(c, Offset(x - 0.9, senkt + u * 0.6), 1.9, 0.6 * presse, PortraitPainter._weiss, (w ? 0.42 : 0.22) * presse);
     // Lippenspalt mit dunkleren Winkeln.
     c.drawPath(
       Path()
-        ..moveTo(x - b - 0.3, ecke - 0.1)
-        ..quadraticBezierTo(x - b * 0.4, y + 0.6, x, y + 0.2)
-        ..quadraticBezierTo(x + b * 0.4, y + 0.6, x + b + 0.3, ecke - 0.1),
-      _stift(shade(mix(a.haut, const Color(0xFF6A1E1E), 0.55), -0.5), 0.6),
+        ..moveTo(x - b - 0.3, ecke - 0.1 - math.max(0, _m.winkel) * 0.25)
+        ..quadraticBezierTo(x - b * 0.4, hebt + bogen + 0.05, x, hebt + 0.2)
+        ..quadraticBezierTo(x + b * 0.4, hebt + bogen + 0.05, x + b + 0.3, ecke - 0.1 - math.max(0, _m.winkel) * 0.25),
+      _stift(shade(mix(a.haut, const Color(0xFF6A1E1E), 0.55), -0.5), _fein ? 0.42 : 0.6),
     );
     for (final s in const [-1.0, 1.0]) {
       _fleck(c, Offset(x + s * (b + 0.5), ecke + 0.1), 1.2, 1.0, warm, 0.5);
@@ -281,7 +375,7 @@ extension _PortraetKopf on PortraitPainter {
     ], const [0, 0.5, 1]);
 
   void _vollbart(Canvas c, FigurAussehen a, _Masse m, Path form) {
-    final x = m.mitte, my = m.mundY, k = m.kinn, v = m.dreh * 0.9;
+    final x = m.mitte, my = m.mundY, k = m.kiefernrand, v = m.dreh * 0.9, tief = _m.offen * 2.7;
     final b = m.b;
     // Außenkante etwas unter dem Kiefer, innen vom Ohr über die Wange zum Mund.
     final bart = Path()
@@ -292,8 +386,8 @@ extension _PortraetKopf on PortraitPainter {
       ..cubicTo(50 + m.kiefer + 0.7 + v, k - 8, 50 + b + 0.1, k - 13, 50 + b + 0.2, m.augenY + 3)
       ..lineTo(50 + b - 1.6, m.augenY + 3.4)
       ..cubicTo(50 + b - 1.8, my - 4, x + 8.6, my - 3.4, x + 6.2, my - 2.4)
-      ..cubicTo(x + 5.8, my + 1.6, x + 3.6, my + 3.0, x, my + 2.9)
-      ..cubicTo(x - 3.6, my + 3.0, x - 5.8, my + 1.6, x - 6.2, my - 2.4)
+      ..cubicTo(x + 5.8, my + 1.6 + tief, x + 3.6, my + 3.0 + tief, x, my + 2.9 + tief)
+      ..cubicTo(x - 3.6, my + 3.0 + tief, x - 5.8, my + 1.6 + tief, x - 6.2, my - 2.4)
       ..cubicTo(x - 8.6, my - 3.4, 50 - b + 1.8, my - 4, 50 - b + 1.6, m.augenY + 3.4)
       ..close();
     c.drawPath(bart, _stift(shade(a.haar, -0.2).withValues(alpha: 0.35), 1.1));
@@ -302,10 +396,15 @@ extension _PortraetKopf on PortraitPainter {
     c.clipPath(bart);
     final hell = _stift(shade(a.haar, a.grau ? 0.3 : 0.24).withValues(alpha: 0.42), 0.36);
     final dunkel = _stift(shade(a.haar, -0.5).withValues(alpha: 0.42), 0.36);
-    for (var i = 0; i < 46; i++) {
-      final t = i / 45;
+    final zahl = _fein ? 220 : 46;
+    if (_fein) {
+      hell.strokeWidth = 0.2;
+      dunkel.strokeWidth = 0.2;
+    }
+    for (var i = 0; i < zahl; i++) {
+      final t = i / (zahl - 1);
       final w = math.pi * (0.02 + 0.96 * t);
-      final r = 0.86 + ((i * 37) % 11) / 60;
+      final r = (_fein ? 0.72 + ((i * 37) % 23) / 80 : 0.86 + ((i * 37) % 11) / 60);
       final o = Offset(50 + v - math.cos(w) * (b - 0.6) * r, m.nasenY - 1 + math.sin(w) * (k - m.nasenY + 1.2) * r);
       final aus = Offset(50 + v - math.cos(w) * (b + 0.6), m.nasenY + 1 + math.sin(w) * (k - m.nasenY + 2.6));
       final ri = (aus - o);
@@ -316,7 +415,8 @@ extension _PortraetKopf on PortraitPainter {
 
   void _schnurrbart(Canvas c, FigurAussehen a, _Masse m) {
     final x = m.mitte + m.dreh * 0.3, y = m.mundY;
-    final spitz = a.bart == 1 ? 1.2 : 0.4;
+    // Die Spitzen gehen mit den Mundwinkeln.
+    final spitz = (a.bart == 1 ? 1.2 : 0.4) + _m.winkel * 0.9;
     final form = Path()
       ..moveTo(x, y - 3.1)
       ..cubicTo(x + 2.0, y - 3.9, x + 5.0, y - 2.7, x + 6.6 + spitz, y - 0.2 - spitz * 0.5)

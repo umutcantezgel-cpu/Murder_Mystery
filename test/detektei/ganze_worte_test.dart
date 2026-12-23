@@ -12,6 +12,7 @@ import 'package:mordakte/abend/einrichtung/abschnitte.dart' show EinrichtungsTaf
 import 'package:mordakte/abend/online/lobby_besetzung.dart' show LobbyStand, zeigeLobbyWahl;
 import 'package:mordakte/abend/rollen_uebersicht.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/schreibtisch.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
@@ -131,7 +132,7 @@ void main() {
   });
 
   testWidgets('Detektei: 320 px, doppelte Schrift, kein Wort geteilt (auch „Sammlung“ auf der Karteikarte)', (tester) async {
-    final state = await oeffnen(tester, Routes.start, bereit: find.text('Blue Palm Motel'));
+    final state = await oeffnen(tester, Routes.start, bereit: find.text('Dein erster Fall'));
     expect(find.text('Sammlung'), findsOneWidget);
     keinWortGeteilt(tester, find.byType(RollFlaeche));
     await schliessen(tester, state);
@@ -170,7 +171,7 @@ void main() {
     keinWortGeteilt(tester, find.ancestor(of: find.text('Druckmappe vorbereiten'), matching: find.byType(MKnopf)));
     // Die Einstellungen des Kammerspiels darunter: Personen mit der Zeile, was die Zahl bedeutet, und wer ermittelt.
     for (final kopf in [_de.detektei_druck_personen, _de.detektei_druck_detektiv]) {
-      final tafel = find.ancestor(of: find.text(kopf.toUpperCase(), skipOffstage: false), matching: find.byType(EinrichtungsTafel));
+      final tafel = find.ancestor(of: find.text(kopf, skipOffstage: false), matching: find.byType(EinrichtungsTafel));
       expect(tafel, findsOneWidget, reason: kopf);
       keinWortGeteilt(tester, tafel);
     }
@@ -208,7 +209,7 @@ void main() {
     await schliessen(tester, state);
   });
 
-  testWidgets('Steckbriefe in der Android-App: 320 px, doppelte Schrift, „Charakterübersicht“ steht als Zeile über „Herunterladen“ und „Teilen“', (tester) async {
+  testWidgets('Steckbriefe in der Android-App: 320 px, doppelte Schrift, kein Wort geteilt', (tester) async {
     androidNachspielen();
     await tester.runAsync(() async {
       await PartyDaten.laden(rootBundle, fall: 'schlosskeller');
@@ -218,10 +219,6 @@ void main() {
     await tester.ensureVisible(find.text('Charakterübersicht'));
     await tester.tap(find.text('Charakterübersicht'));
     await warteBis(tester, find.bySemanticsLabel(_de.druck_datei_laden('Charakterübersicht')), lang: true);
-    // Der Name als Zeile, auf den Knöpfen nur der Weg; der Bildschirmleser hört beides zusammen.
-    expect(find.text('Charakterübersicht'), findsOneWidget);
-    expect(find.text(_de.druck_datei_laden_kurz), findsOneWidget);
-    expect(find.text(_de.druck_datei_teilen_kurz), findsOneWidget);
     expect(find.bySemanticsLabel(_de.druck_datei_teilen('Charakterübersicht')), findsOneWidget);
     keinWortGeteilt(tester, find.byType(RollFlaeche));
     await schliessen(tester, state);
@@ -251,10 +248,10 @@ void main() {
     await schliessen(tester, state);
   });
 
-  testWidgets('Assistent: die Aktenmappen teilen bei 320 px und doppelter Schrift kein Wort', (tester) async {
-    // Der Assistent zeigt die Akten als eigene Aktenmappen (Lane Assistent).
-    final state = await oeffnen(tester, Routes.abendNeu, bereit: find.byType(MAktenmappe));
-    keinWortGeteilt(tester, find.byType(MAktenmappe));
+  testWidgets('Assistent: die Plakate teilen bei 320 px und doppelter Schrift kein Wort', (tester) async {
+    // Der Assistent zeigt die Akten als Plakate.
+    final state = await oeffnen(tester, Routes.abendNeu, bereit: find.byType(Filmplakat));
+    keinWortGeteilt(tester, find.byType(Filmplakat));
     await schliessen(tester, state);
   });
 
@@ -357,15 +354,5 @@ void main() {
     keinWortGeteilt(tester, find.byType(Dialog));
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('Akte-Knopf der Kampagne: derselbe Name für den Bildschirmleser wie vor der Mappe, ohne Reiter', (tester) async {
-    final semantik = tester.ensureSemantics();
-    final state = await oeffnen(tester, Routes.start, bereit: find.text('Blue Palm Motel'), breite: 390, schrift: 1);
-    expect(find.text('Akte Nr. 01'), findsOneWidget, reason: 'Der Reiter ist sichtbar');
-    expect(find.bySemanticsLabel('Spuk im Schlosskeller\nDas Buffet hinter dicken Mauern\nSpuk\n4 bis 20 Personen'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('Akte Nr')), findsNothing);
-    await schliessen(tester, state);
-    semantik.dispose();
   });
 }

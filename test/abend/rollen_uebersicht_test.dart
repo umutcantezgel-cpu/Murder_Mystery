@@ -47,11 +47,14 @@ void main() {
           lessThan(tester.getTopLeft(find.byKey(const ValueKey('uebersicht-detektiv'))).dy));
       expect(find.text(l.aufgabe_erzaehler_intro), findsOneWidget, reason: 'Der eigene Sitz ist offen');
       expect(find.byKey(const ValueKey('uebersicht-assistenz')), findsOneWidget);
+      await tester.ensureVisible(find.text(l.uebersicht_weise_solo));
+      await tester.pump();
       await tester.tap(find.text(l.uebersicht_weise_solo));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('uebersicht-assistenz')), findsNothing);
       expect(find.byKey(const ValueKey('uebersicht-erzaehler')), findsNothing, reason: 'Solo ohne Erzähler');
       expect(tester.takeException(), isNull, reason: '$groesse');
+      await tester.pumpWidget(const SizedBox.shrink());
     }
   });
 

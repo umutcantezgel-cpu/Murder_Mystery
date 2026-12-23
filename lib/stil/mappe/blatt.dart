@@ -219,7 +219,7 @@ class MBlattKopf extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (zeile != null) ...[
-          Text(zeile!, style: s.zwischentitel.copyWith(color: f.akzent)),
+          MGanzeWorte(zeile!, stil: s.zwischentitel.copyWith(color: f.akzent)),
           const SizedBox(height: 6),
         ],
         if (titel != null) MGanzeWorte(titel!, stil: s.ueberschrift, minimum: 15),

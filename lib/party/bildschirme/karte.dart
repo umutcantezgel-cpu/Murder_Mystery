@@ -15,7 +15,9 @@ import '../../stil/stil.dart';
 import '../karte_session.dart';
 import '../karten_figur.dart';
 import '../ersthinweis.dart';
+import '../gespraechsbuehne.dart';
 import '../klasse_wirkung.dart';
+import '../party_stil.dart';
 import '../sitzung.dart';
 import '../szenen_tasten.dart';
 import 'abstecher.dart';
@@ -32,9 +34,8 @@ L get _de => oberflaeche;
 /// Frage oben, die Ziele der laufenden Entscheidung leuchten auf der Karte.
 /// Eine Handlung macht einen Vorschlag; erst „Das ist endgültig“ wählt.
 ///
-/// Über der Szene klemmt der Ermittlungsauftrag als Karteikarte; Rückfragen,
-/// Liste, Notizbuch und Karten liegen als Karteikarten auf dem Schreibtisch,
-/// der Weg steht auf einem Notizzettel, Funde hängen als Beweisanhänger.
+/// Der Ort füllt die ganze Seite. Der Auftrag steht darüber wie ein Untertitel;
+/// Rückfrage, Würfel, Funde und Abstecher sind Filmszenen über der Karte.
 class KartenBildschirm extends StatefulWidget {
   const KartenBildschirm({super.key, required this.sitzung});
 
@@ -60,10 +61,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   final _szene = FocusNode(debugLabel: 'MordakteScene');
 
   /// Breite der Papiere am linken Rand auf dem PC, samt Rand.
-  static const _dock = 372.0;
+  static const _dock = 440.0;
 
   /// Gemessene Höhe des Gesprächsprotokolls (Randgespräch), für die Kamera.
-  double _gespraechHoehe = 0;
 
   /// Eingesetzte Gründlich-Karte der Entscheidung, die gerade bestätigt wird.
   String? _gruendlichKarte;
@@ -148,8 +148,10 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           final f = MFarben.von(context);
           final rand = MediaQuery.paddingOf(context);
           final aktion = zug?.phase == RundenZugPhase.aktion;
-          // Auf dem PC liegen Auftrag, Weg und Gespräch links; die Szene bekommt die ganze Höhe.
+          // Auf dem PC liegen Auftrag und Weg links; die Szene bekommt die ganze Höhe.
           final breit = MRahmen.doppelseite(context);
+          // Eine Filmszene über der Karte: Der Ort steht dann in der oberen Hälfte, der Text darunter.
+          final szene = vorschlag != null || fund != null || _abstecher != null || (zug != null && !aktion) || s.folgenOffen || (s.abschnittFertig && e == null);
           return _tasten(aktiveFrage, LayoutBuilder(builder: (context, box) => Stack(
             children: [
               Positioned.fill(child: GameView(
@@ -159,18 +161,26 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 kameraPassend: true,
                 // Kopf oben, in der Aktion die Leiste unten; sonst Platz für Joystick und Knopf.
                 // Im Randgespräch ruht der Auftrag: die Szene bekommt den Platz oben.
-                sichtRand: breit ? SzenenRand(links: _dock + rand.left, oben: rand.top + 24, unten: rand.bottom + 40) : SzenenRand(
-                  oben: rand.top + (s.gespraech != null ? 12 : _kopfHoehe),
-                  unten: rand.bottom + (s.gespraech != null ? _gespraechHoehe + 12 : aktion ? _leisteHoehe + 12 : 56),
-                ),
+                sichtRand: szene
+                    ? SzenenRand(oben: rand.top + (breit ? 90 : 48), unten: rand.bottom + box.maxHeight * 0.45)
+                    : breit
+                        ? SzenenRand(links: (s.gespraech != null ? box.maxWidth * 0.4 : _dock) + rand.left, oben: rand.top + 24, unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.4 : 40))
+                        : SzenenRand(
+                            oben: rand.top + (s.gespraech != null ? 12 : _kopfHoehe),
+                            // Im Randgespräch liegt der Text über der unteren Hälfte.
+                            unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.45 : aktion ? _leisteHoehe + 12 : 56),
+                          ),
                 umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
               )),
-              if (breit) Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 120, child: const _DockSchatten()),
-              if (s.gespraech == null) Positioned(
-                left: breit ? 12 : 0,
+              // Der Auftrag steht wie ein Untertitel auf der Nacht der Akte: links am PC, sonst oben.
+              if (s.gespraech == null && !szene) breit
+                  ? Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 220, child: const _Nacht(von: Alignment.centerLeft, bis: Alignment.centerRight))
+                  : Positioned(left: 0, right: 0, top: 0, height: rand.top + _kopfHoehe + 56, child: const _Nacht(von: Alignment.topCenter, bis: Alignment.bottomCenter)),
+              if (s.gespraech == null && !szene) Positioned(
+                left: breit ? 20 : 0,
                 right: breit ? null : 0,
                 width: breit ? _dock : null,
-                top: breit ? 12 : 0,
+                top: breit ? 8 : 0,
                 child: SafeArea(
                   child: Center(
                     child: ConstrainedBox(
@@ -183,8 +193,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                             if (mounted && (g.height - _kopfHoehe).abs() > 0.5) setState(() => _kopfHoehe = g.height);
                           },
                           child: SingleChildScrollView(child: Padding(
-                            // Oben Platz für die Büroklammer, die über die Karte ragt.
-                            padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
+                            padding: EdgeInsets.fromLTRB(breit ? 12 : 20, breit ? 24 : 12, 12, 8),
                             // Ab 150 % wächst die Schrift hier nicht weiter, sonst rutschen Liste und Notizbuch aus dem Bild.
                             child: MediaQuery.withClampedTextScaling(
                               maxScaleFactor: 1.5,
@@ -197,25 +206,10 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 ),
               ),
-              // Randgespräch mit einem Zeugen: Protokoll unten, darüber die Szene.
-              if (s.gespraech != null) Positioned(
-                left: breit ? 24 : 12, right: breit ? null : 12, bottom: breit ? 24 : 12, top: breit ? 24 : null,
-                width: breit ? _dock - 12 : null,
-                child: SafeArea(top: false, child: Center(child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: 560, maxHeight: box.maxHeight * (breit ? 1 : 0.55)),
-                  child: _Misst(
-                    onSize: (g) {
-                      if (mounted && (g.height - _gespraechHoehe).abs() > 0.5) setState(() => _gespraechHoehe = g.height);
-                    },
-                    child: SingleChildScrollView(child: Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: MFokusFang(child: GespraechsSzene(sitzung: s)),
-                    )),
-                  ),
-                ))),
-              ),
-              if (vorschlag != null) _abgedeckt('vorschlag', _bestaetigung(vorschlag), onZurueck: _verwerfen),
-              if (_abstecher != null && zug == null && vorschlag == null && fund == null) _abgedeckt('abstecher', AbstecherBestaetigung(
+              // Randgespräch mit einem Zeugen: groß im Bild, dahinter der Ort.
+              if (s.gespraech != null) Positioned.fill(child: MFokusFang(child: GespraechsSzene(sitzung: s))),
+              if (vorschlag != null) _szeneDarueber('vorschlag', _bestaetigung(vorschlag), onZurueck: _verwerfen),
+              if (_abstecher != null && zug == null && vorschlag == null && fund == null) _szeneDarueber('abstecher', AbstecherBestaetigung(
                 key: ValueKey('abstecher-${_abstecher!.id}'),
                 sitzung: s,
                 ort: _abstecher!,
@@ -226,8 +220,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   s.starteAbstecher(ort.id, karte: karte);
                 },
               ), onZurueck: () => setState(() => _abstecher = null)),
-              if (zug?.phase == RundenZugPhase.aktion) Positioned(
-                left: breit ? 24 : 12, right: breit ? null : 12, bottom: breit ? 24 : 12,
+              if (aktion && !breit) Positioned(left: 0, right: 0, bottom: 0, height: rand.bottom + _leisteHoehe + 72, child: const _Nacht(von: Alignment.bottomCenter, bis: Alignment.topCenter)),
+              if (aktion) Positioned(
+                left: breit ? 32 : 20, right: breit ? null : 20, bottom: breit ? 28 : 16,
                 width: breit ? _dock - 12 : null,
                 child: SafeArea(top: false, child: _Misst(
                   onSize: (g) {
@@ -239,38 +234,16 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 )),
               ),
-              if (zug?.phase == RundenZugPhase.wurf) _abgedeckt('wurf', Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                ErstHinweis(Ersthinweis.wuerfel, solo: s.solo, rand: const EdgeInsets.only(top: 10, bottom: 14)),
-                WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s),
-              ])),
-              if (zug?.phase == RundenZugPhase.tischruf) _abgedeckt('tischruf', TischrufTafel(sitzung: s)),
-              if (fund != null) _abgedeckt('fund', Column(mainAxisSize: MainAxisSize.min, children: [
-                if (zug?.wurf case final wurf?) ...[
-                  WurfErgebnis(sitzung: s, wurf: wurf),
-                  const SizedBox(height: 12),
-                ],
-                FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen),
-              ])),
-              if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund) _abgedeckt('abstecher-fund', Column(
-                mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  WurfErgebnis(sitzung: s, wurf: zug!.wurf!),
-                  const SizedBox(height: 12),
-                  AbstecherFundKarte(sitzung: s, ort: s.abstecherLaufend!, text: zug.nebenfund ?? '', onGelesen: s.fundGelesen),
-                ],
-              )),
-              if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _abgedeckt('auftakt-fund', Column(
-                mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  WurfErgebnis(sitzung: s, wurf: zug!.wurf!),
-                  const SizedBox(height: 12),
-                  MKnopf(text: s.ui('ui.zug.auftakt_weiter'), onPressed: s.fundGelesen),
-                ],
-              )),
+              if (zug?.phase == RundenZugPhase.wurf) _szeneDarueber('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s), dunkel: 0.6),
+              if (zug?.phase == RundenZugPhase.tischruf) _szeneDarueber('tischruf', TischrufTafel(sitzung: s), dunkel: 0.6),
+              if (fund != null) _szeneDarueber('fund', FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen, wurf: zug?.wurf), dunkel: fund.ziel.person == null ? 0.12 : 0.45),
+              if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund)
+                _szeneDarueber('abstecher-fund', AbstecherFundKarte(sitzung: s, ort: s.abstecherLaufend!, text: zug!.nebenfund ?? '', onGelesen: s.fundGelesen, wurf: zug.wurf)),
+              if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _szeneDarueber('auftakt-fund', ProbewurfSzene(sitzung: s, wurf: zug!.wurf!, onWeiter: s.fundGelesen), dunkel: 0.6),
               // Online führt vielleicht ein anderes Gerät weiter: Fertig ist die Runde trotzdem.
-              if (s.abschnittFertig && e == null && fund == null && vorschlag == null && _abstecher == null) _abgedeckt('fertig', _fertig()),
+              if (s.abschnittFertig && e == null && fund == null && vorschlag == null && _abstecher == null) _szeneDarueber('fertig', _fertig()),
               // „Dein Moment“ (Finale §3.1): Zu Beginn der Ermittlung liest der Vorleser die Folgen.
-              if (s.folgenOffen) _abgedeckt('folgen', FolgenTafel(sitzung: s)),
+              if (s.folgenOffen) _szeneDarueber('folgen', FolgenTafel(sitzung: s), dunkel: 0.5),
             ],
           )));
         },
@@ -286,182 +259,121 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         child: kind,
       );
 
-  /// Der Weg zum Ziel als Notizzettel: Ziel, was gerade geschieht, ein Strich
-  /// für den Fortschritt und „Kurz“.
+  /// Der Weg zum Ziel: das Ziel groß, was gerade geschieht, der Fortschritt als
+  /// Signalstrich und „Kurz“.
   Widget _aktionsLeiste(double fortschritt) {
     final fehler = _session.aktionsFehler.value;
     final zug = s.zug!;
+    final t = context.schrift;
+    final breit = MRahmen.doppelseite(context);
     final beschreibung = fehler ? 'ui.zug.blockiert' : switch (_session.figurenPose) {
       SzenenPose.gehen => zug.ruf == Tischruf.umweg ? 'ui.zug.umweg' : 'ui.zug.weg',
       SzenenPose.befragen => 'ui.zug.befragen',
       _ => 'ui.zug.suchen',
     };
-    return Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: MMass.breite), child: MBlatt(
-      art: PapierArt.notiz,
-      linien: false,
-      neigung: 0.003,
-      samen: 77,
-      padding: const EdgeInsets.fromLTRB(40, 12, 16, 12),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        MGanzwortText(
-          zug.istAuftakt ? s.ui('ui.zug.auftakt') : zug.istAbstecher ? s.abstecherLaufend!.name : s.karte.ziele[zug.option]!.name,
-          style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20),
-        ),
-        const SizedBox(height: 4),
-        Text(s.ui(beschreibung), style: MPapierSchrift.maschine.copyWith(fontSize: 14)),
-        const SizedBox(height: 8),
-        // Eigene Ebene: Nur der Strich malt in jedem Bild neu, nicht das Papier.
-        RepaintBoundary(child: _Wegstrich(fortschritt: fortschritt, gestoert: fehler)),
-        const SizedBox(height: 10),
-        MKnopf(text: s.ui('ui.zug.kurz'), art: MKnopfArt.zweit, onPressed: fehler ? null : _session.aktionAbkuerzen),
-      ]),
-    )));
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      MGanzwortText(
+        zug.istAuftakt ? s.ui('ui.zug.auftakt') : zug.istAbstecher ? s.abstecherLaufend!.name : s.karte.ziele[zug.option]!.name,
+        style: t.ueberschrift.copyWith(fontSize: breit ? 34 : 25),
+      ),
+      const SizedBox(height: MMass.s4),
+      Text(s.ui(beschreibung), style: t.text.copyWith(color: context.farben.akzentHell)),
+      const SizedBox(height: MMass.s12),
+      // Eigene Ebene: Nur der Strich malt in jedem Bild neu.
+      RepaintBoundary(child: _Wegstrich(fortschritt: fortschritt, gestoert: fehler)),
+      const SizedBox(height: MMass.s12),
+      MKnopf(text: s.ui('ui.zug.kurz'), art: MKnopfArt.zweit, onPressed: fehler ? null : _session.aktionAbkuerzen),
+    ]);
   }
 
   /// Liegt unter dem Auftrag noch der Zettel für den ersten Abend? Dann darf der Kopf höher werden.
   bool get _hinweisDa => s.zug == null && (ErsthinweisBereich.von(context)?.hinweisOffen(Ersthinweis.karte.name) ?? false);
 
-  /// Der Ermittlungsauftrag: eine Karteikarte mit Büroklammer über der Szene.
-  /// Frage in Playfair, Uhrzeit und Stand getippt, der Hinweis auf Wunsch; die
-  /// Hand liegt darunter in der Kartenablage.
+  /// Der Ermittlungsauftrag: die Frage groß über der Szene, darunter Uhrzeit, Nachtminuten und
+  /// Marken, Liste und Notizbuch; der Hinweis auf Wunsch, die Hand darunter.
   Widget _kopf(Entscheidung? e) {
     if (e == null) return const SizedBox.shrink();
     final nr = (e.runde - 1) * 3 + e.nr;
     final entscheidung = s.zug == null;
-    // Kleines oder quer gehaltenes Handy: Liste und Notizbuch schrumpfen zu Symbolen,
-    // sonst schneidet die Höchsthöhe des Auftrags sie ab.
-    final platz = MediaQuery.sizeOf(context);
-    // Unter 380 Breite stehen die beiden Knöpfe untereinander und brauchen mehr Höhe.
-    final eng = platz.height < (platz.width < 380 ? 720 : 580) * MediaQuery.textScalerOf(context).scale(1);
+    final breit = MRahmen.doppelseite(context);
+    final t = context.schrift;
+    // Auf dem Handy stehen Liste und Notizbuch als Symbole neben der Nummer: Die Szene behält den Platz.
     final symbole = [
-      if (eng && entscheidung) ...[
+      if (!breit && entscheidung) ...[
         _Kopfsymbol(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),
         _Kopfsymbol(text: s.ui('ui.karte.notizbuch'), icon: Icons.menu_book_rounded, onPressed: _notizbuch),
       ],
     ];
-    final symboleOben = platz.width >= 480;
-    final stand = MPapierSchrift.maschine.copyWith(fontSize: 13, height: 1.35);
-    final blatt = MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      klammer: true,
-      samen: nr + 60,
-      padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Formularkopf, rechts der Pfeil für den Hinweis.
-          Row(
-            children: [
-              Expanded(
-                child: Text(s.ui('ui.karte.entscheidung', {'nr': '$nr'}), style: MPapierSchrift.zwischentitel.copyWith(fontSize: 14, color: MRoh.stempelRot)),
-              ),
-              if (symboleOben) ...symbole,
-              if (entscheidung) IconButton(
-                tooltip: _hinweisOffen ? oberflaeche.karte_hinweis_zu : oberflaeche.karte_hinweis_auf,
-                onPressed: () => setState(() => _hinweisOffen = !_hinweisOffen),
-                visualDensity: VisualDensity.compact,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints.tightFor(width: 40, height: 40),
-                icon: Icon(_hinweisOffen ? Icons.expand_less : Icons.expand_more, color: MRoh.tinteLeise),
-              ) else const SizedBox(height: 14),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(height: 2),
-                Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-                const SizedBox(height: 8),
-                MGanzwortText(e.frage, style: MPapierSchrift.ueberschrift.copyWith(fontSize: eng ? 18 : 20, height: 1.25)),
-                // Eine Zeile Stand: Uhrzeit, bei den Würfeln auch Nachtminuten und Marken.
-                SizedBox(height: eng ? 2 : 6),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Wrap(
-                        spacing: 12,
-                        runSpacing: 2,
-                        children: [
-                          Text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit}), style: stand),
-                          if (s.mitWuerfel) Text('${s.ui('ui.zug.nachtzeit', {'min': '${s.restMinuten}'})} · ${s.ui('ui.zug.marken', {'zahl': '${s.marken}'})}', style: stand.copyWith(color: MRoh.tinteLeise)),
-                        ],
-                      ),
-                    ),
-                    if (!symboleOben) ...symbole,
-                  ],
-                ),
-                if (_hinweisOffen && entscheidung) ...[
-                  const SizedBox(height: 8),
-                  Text(Rechner.aktiv ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: MPapierSchrift.leise),
-                ],
-                if (entscheidung && !eng) ...[
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      _Kopfknopf(text: s.ui('ui.karte.liste'), taste: 'L', pad: 'X', icon: Icons.list_rounded, onPressed: () => _liste(e)),
-                      _Kopfknopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', pad: 'Y', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
-                    ],
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-    // Die Formularzeile „Ermittlungsauftrag“ steht klein im Kopfstreifen neben
-    // der Büroklammer; sie wächst mit der Schrift nur wenig, damit sie dort bleibt.
-    final karte = Transform.rotate(
-      angle: -0.004,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          blatt,
-          Positioned(
-            top: 10,
-            right: 16,
-            left: 48,
-            child: MediaQuery.withClampedTextScaling(
-              maxScaleFactor: 1.2,
-              child: Text(
-                _de.abend2_auftrag,
-                textAlign: TextAlign.right,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: stand.copyWith(fontSize: 12, height: 1.2, letterSpacing: 1.4, color: MRoh.tinteLeise),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        karte,
+        Row(
+          children: [
+            Expanded(
+              child: Wrap(
+                spacing: MMass.s12,
+                runSpacing: MMass.s4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  const MSignalstrich(),
+                  Text(s.ui('ui.karte.entscheidung', {'nr': '$nr'}), style: t.marke),
+                ],
+              ),
+            ),
+            ...symbole,
+            if (entscheidung) IconButton(
+              tooltip: _hinweisOffen ? oberflaeche.karte_hinweis_zu : oberflaeche.karte_hinweis_auf,
+              onPressed: () => setState(() => _hinweisOffen = !_hinweisOffen),
+              visualDensity: VisualDensity.compact,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+              icon: Icon(_hinweisOffen ? Icons.expand_less : Icons.help_outline_rounded, size: 21, color: context.farben.papierLeise),
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: MMass.s4, right: 8),
+          child: MGanzwortText(e.frage, style: t.titel.copyWith(fontSize: breit ? 38 : 25, height: 1.06, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 12)])),
+        ),
+        const SizedBox(height: MMass.s8),
+        Wrap(
+          spacing: MMass.s16,
+          runSpacing: 2,
+          children: [
+            _Stand(icon: Icons.schedule_rounded, text: s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit})),
+            if (s.mitWuerfel) ...[
+              _Stand(icon: Icons.hourglass_bottom_rounded, text: s.ui('ui.zug.nachtzeit', {'min': '${s.restMinuten}'})),
+              _Stand(icon: Icons.toll_rounded, text: s.ui('ui.zug.marken', {'zahl': '${s.marken}'})),
+            ],
+          ],
+        ),
+        if (_hinweisOffen && entscheidung) ...[
+          const SizedBox(height: MMass.s8),
+          Text(Rechner.aktiv ? _de.rechner_karte_hinweis : s.ui('ui.karte.hinweis'), style: t.leise),
+        ],
+        if (breit && entscheidung) ...[
+          const SizedBox(height: MMass.s16),
+          Wrap(
+            spacing: MMass.s8,
+            runSpacing: MMass.s8,
+            children: [
+              _Kopfknopf(text: s.ui('ui.karte.liste'), taste: 'L', pad: 'X', icon: Icons.list_rounded, onPressed: () => _liste(e)),
+              _Kopfknopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', pad: 'Y', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
+            ],
+          ),
+        ],
         if (entscheidung) ErstHinweis(Ersthinweis.karte, solo: s.solo, rand: const EdgeInsets.only(top: 14), onVerstanden: () => setState(() {})),
         if (s.hatKarten && entscheidung) ...[
-          const SizedBox(height: 6),
-          // Die Ablage umschließt nur die Hand: Die Szene bleibt daneben sichtbar.
-          Center(
-            child: MKartenablage(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-              child: KartenHand(
-                vorrat: s.vorrat,
-                aktiv: {for (final k in s.vorrat.karten) if (_sofortSpielbar(k)) k.id},
-                kompakt: true,
-                figurVon: s.kartenFigur,
-                onTipp: _karteDialog,
-              ),
+          SizedBox(height: breit ? MMass.s16 : MMass.s4),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: KartenHand(
+              vorrat: s.vorrat,
+              aktiv: {for (final k in s.vorrat.karten) if (_sofortSpielbar(k)) k.id},
+              kompakt: true,
+              figurVon: s.kartenFigur,
+              onTipp: _karteDialog,
             ),
           ),
         ],
@@ -517,10 +429,9 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
       );
 
   /// Einträge „Erkunden: Name“ der offenen Abstecher (leer, wenn keiner offen ist).
-  /// Sie stehen immer auf Papier (Liste, Rundenabschluss).
   List<Widget> _erkunden({VoidCallback? vorher}) => [
         if (s.abstecherOffen.isNotEmpty) ...[
-          Text(KartenTexte.erkundenListe, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
+          Text(KartenTexte.erkundenListe, style: MSchrift.von(context).marke),
           const SizedBox(height: 8),
           for (final a in s.abstecherOffen)
             Padding(
@@ -539,53 +450,67 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ],
       ];
 
-  Widget _abgedeckt(String name, Widget kind, {VoidCallback? onZurueck}) => Positioned.fill(
-        // Jedes Fenster nimmt den Fokus für sich, auch wenn es das vorige ohne Pause ablöst.
+  /// Eine Filmszene über der Karte. [dunkel] legt die Farbe der Akte über den Ort: viel,
+  /// wo Würfel oder eine Person im Bild stehen, wenig, wo der Ort selbst das Bild ist.
+  Widget _szeneDarueber(String name, Widget kind, {VoidCallback? onZurueck, double dunkel = 0.18}) => Positioned.fill(
+        // Jede Szene nimmt den Fokus für sich, auch wenn sie die vorige ohne Pause ablöst.
         key: ValueKey('fenster-$name'),
-        child: ColoredBox(
-          color: const Color(0x99000000),
-          child: SafeArea(child: MFokusFang(onZurueck: onZurueck, child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Padding(padding: const EdgeInsets.all(16), child: SingleChildScrollView(child: kind)),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: dunkel),
+          duration: MBewegung.schnell(context) * 2,
+          builder: (context, wert, kind) => DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: const Alignment(0, -0.3),
+                radius: 1.1,
+                colors: [context.farben.grund.withValues(alpha: wert), context.farben.grund.withValues(alpha: (wert + 0.45).clamp(0, 0.94))],
+              ),
             ),
-          ))),
+            child: kind,
+          ),
+          // Tipps neben den Knöpfen gehen nicht auf die Karte dahinter.
+          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () {}, excludeFromSemantics: true, child: MFokusFang(onZurueck: onZurueck, child: kind)),
         ),
       );
 
-  /// Rückfrage vor der endgültigen Wahl als Karteikarte: die Stelle getippt,
-  /// die Handlung in Playfair, „gründlich“ als Tintenhaken, die Gründlich-Karten
-  /// in der Kartenablage.
+  /// Rückfrage vor der endgültigen Wahl: wer oder wo, die Handlung groß,
+  /// „gründlich“ als Haken und die Gründlich-Karten der Hand.
   Widget _bestaetigung(KartenZiel z) {
     final e = s.spiel.ermittlung.entscheidung(z.entscheidung);
     final o = e.option(z.option);
     final suche = istSuche(e);
-    return MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      neigung: 0.004,
-      samen: z.option.codeUnits.fold(11, (a, b) => (a * 31 + b) & 0xffff),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-      child: Column(
+    final t = context.schrift;
+    final breit = MRahmen.doppelseite(context);
+    final gruendlichKarten = kartenDerArt(s.vorrat, const {KartenArt.gruendlich});
+    return MFilmszene(
+      durchsichtig: true,
+      marke: z.name,
+      figuren: z.person == null ? null : Gespraechsbuehne(sprecher: s.figurAussehen(z.person!), farbe: s.figurFarbe(z.person!)),
+      aktionen: [
+        MKnopf(text: s.ui('ui.karte.ja'), onPressed: () {
+          final gruendlich = _gruendlich && istSuche(s.spiel.ermittlung.entscheidung(z.entscheidung));
+          final karte = gruendlich ? _gruendlichKarte : null;
+          _gruendlich = false;
+          _gruendlichKarte = null;
+          s.bestaetigen(gruendlich: gruendlich, karte: karte);
+        }),
+        MKnopf(text: s.ui('ui.karte.nein'), art: MKnopfArt.zweit, onPressed: _verwerfen),
+      ],
+      text: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(z.name, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: 10),
-          MGanzwortText(o.text, style: MPapierSchrift.ueberschrift),
+          MGanzwortText(o.text, style: t.titel.copyWith(fontSize: breit ? 42 : 27, height: 1.08)),
           // Tischwert der Option als Abzeichen (Finale §3.3).
-          if (s.tischwert(o.id) case final t? when t != 0) ...[
-            const SizedBox(height: 8),
-            Align(alignment: Alignment.centerLeft, child: TischAbzeichen(tisch: t, darstellung: EinflussDarstellung.sitzung(s))),
+          if (s.tischwert(o.id) case final wert? when wert != 0) ...[
+            const SizedBox(height: MMass.s8),
+            Align(alignment: Alignment.centerLeft, child: TischAbzeichen(tisch: wert, darstellung: EinflussDarstellung.sitzung(s))),
           ],
-          const SizedBox(height: 10),
-          Text(s.ui('ui.karte.endgueltig'), style: MPapierSchrift.text),
+          const SizedBox(height: MMass.s12),
+          Text(s.ui('ui.karte.endgueltig'), style: t.text),
           if (s.mitWuerfel) ...[
-            const SizedBox(height: 8),
-            Text(s.ui('ui.zug.wahl_bindung'), style: MPapierSchrift.leise),
+            const SizedBox(height: MMass.s4),
+            Text(s.ui('ui.zug.wahl_bindung'), style: t.leise),
           ],
           if (s.mitWuerfel && suche) MHaken(
             wert: _gruendlich,
@@ -596,40 +521,22 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
             }),
           ),
           if (s.hatKarten && suche) ...[
-            const SizedBox(height: 8),
-            MKartenablage(
-              child: KartenHand(
-                vorrat: s.vorrat,
-                aktiv: kartenDerArt(s.vorrat, const {KartenArt.gruendlich}),
-                gewaehlt: {?_gruendlichKarte},
-                hinweis: kartenDerArt(s.vorrat, const {KartenArt.gruendlich}).isEmpty ? null : KartenTexte.handGruendlich,
-                figurVon: s.kartenFigur,
-                onTipp: (k) {
-                  if (k.art != KartenArt.gruendlich || !s.vorrat.verfuegbar(k.id)) return;
-                  setState(() {
-                    _gruendlichKarte = _gruendlichKarte == k.id ? null : k.id;
-                    _gruendlich = _gruendlichKarte != null;
-                  });
-                },
-              ),
+            const SizedBox(height: MMass.s8),
+            KartenHand(
+              vorrat: s.vorrat,
+              aktiv: gruendlichKarten,
+              gewaehlt: {?_gruendlichKarte},
+              hinweis: gruendlichKarten.isEmpty ? null : KartenTexte.handGruendlich,
+              figurVon: s.kartenFigur,
+              onTipp: (k) {
+                if (k.art != KartenArt.gruendlich || !s.vorrat.verfuegbar(k.id)) return;
+                setState(() {
+                  _gruendlichKarte = _gruendlichKarte == k.id ? null : k.id;
+                  _gruendlich = _gruendlichKarte != null;
+                });
+              },
             ),
           ],
-          const SizedBox(height: 16),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 10,
-            runSpacing: 8,
-            children: [
-              MKnopf(text: s.ui('ui.karte.nein'), art: MKnopfArt.zweit, onPressed: _verwerfen),
-              MKnopf(text: s.ui('ui.karte.ja'), onPressed: () {
-                final gruendlich = _gruendlich && istSuche(s.spiel.ermittlung.entscheidung(z.entscheidung));
-                final karte = gruendlich ? _gruendlichKarte : null;
-                _gruendlich = false;
-                _gruendlichKarte = null;
-                s.bestaetigen(gruendlich: gruendlich, karte: karte);
-              }),
-            ],
-          ),
         ],
       ),
     );
@@ -641,44 +548,35 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     s.verwerfen();
   }
 
-  /// Runde abgeschlossen: ein geklammertes Aktenblatt mit den offenen
-  /// Abstechern und dem Messingschild zur Gruppenwahl.
-  Widget _fertig() => MBlatt(
-        klammer: true,
-        neigung: -0.004,
-        samen: 91 + s.runde,
-        padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            MGanzwortText(s.ui('ui.karte.fertig'), style: MPapierSchrift.ueberschrift),
-            const SizedBox(height: 16),
-            ..._erkunden(),
-            const SizedBox(height: 6),
-            // Online führt der Erzähler weiter, solange er da ist (Vorleser-Sitz, M3).
-            if (!s.leitet) ...[
-              MGanzwortText(_de.vorleser_fuehrt(s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim()), style: MPapierSchrift.leise),
-              const SizedBox(height: 6),
-            ],
-            // Mit „Dein Moment“ gibt es keine Gruppenwahl: Es geht zum Flüstern weiter.
-            Align(
-              alignment: Alignment.centerRight,
-              child: MKnopf(text: s.ui(s.einfluss ? 'ui.allgemein.weiter' : 'ui.karte.zur_gruppenwahl'), onPressed: s.kannWeiter ? s.weiter : null),
-            ),
-          ],
-        ),
-      );
+  /// Runde abgeschlossen: die offenen Abstecher und der Weg zur Gruppenwahl.
+  Widget _fertig() {
+    final t = context.schrift;
+    return MFilmszene(
+      durchsichtig: true,
+      aktionen: [
+        // Mit „Dein Moment“ gibt es keine Gruppenwahl: Es geht zum Flüstern weiter.
+        MKnopf(text: s.ui(s.einfluss ? 'ui.allgemein.weiter' : 'ui.karte.zur_gruppenwahl'), onPressed: s.kannWeiter ? s.weiter : null),
+      ],
+      text: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MGanzwortText(s.ui('ui.karte.fertig'), style: t.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 42 : 28, height: 1.08)),
+          const SizedBox(height: MMass.s16),
+          ..._erkunden(),
+          // Online führt der Erzähler weiter, solange er da ist (Vorleser-Sitz, M3).
+          if (!s.leitet) MGanzwortText(_de.vorleser_fuehrt(s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim()), style: t.leise),
+        ],
+      ),
+    );
+  }
 
-  /// Die Möglichkeiten der Entscheidung als Karteikarte mit nummerierten
-  /// Etiketten; darunter die offenen Abstecher.
+  /// Die Möglichkeiten der Entscheidung zum Antippen, jede mit Gesicht oder Ort;
+  /// darunter die offenen Abstecher.
   Future<void> _liste(Entscheidung e) => showDialog<void>(
         context: context,
         builder: (c) {
           final optionen = s.optionen(e.id);
-          // Bei großer Schrift entfällt die Nummernspalte: Die Etiketten bekommen
-          // die ganze Breite, und die Nummer bricht nicht vom Punkt.
-          final nummern = MediaQuery.textScalerOf(c).scale(10) <= 15;
           return MKarteiFenster(
             marke: s.ui('ui.karte.liste_titel'),
             titel: e.frage,
@@ -686,41 +584,19 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                for (var i = 0; i < optionen.length; i++)
+                for (final o in optionen)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      children: [
-                        if (nummern)
-                          ExcludeSemantics(
-                            child: SizedBox(
-                              width: 26,
-                              child: Text('${i + 1}.', style: MPapierSchrift.maschine.copyWith(color: MRoh.stempelRot)),
-                            ),
-                          ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              MKnopf(
-                                text: optionen[i].text,
-                                art: MKnopfArt.zweit,
-                                onPressed: () {
-                                  Navigator.of(c).pop();
-                                  s.schlageVor(optionen[i].id);
-                                },
-                              ),
-                              // Tischwert der Option als Abzeichen am Knopf (Finale §3.3).
-                              if (s.tischwert(optionen[i].id) case final t? when t != 0)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 4),
-                                  child: Align(alignment: Alignment.centerLeft, child: TischAbzeichen(tisch: t, darstellung: EinflussDarstellung.sitzung(s))),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
+                    padding: const EdgeInsets.only(bottom: MMass.s8),
+                    child: _Wahlzeile(
+                      text: o.text,
+                      look: switch (s.karte.ziele[o.id]?.person) { final p? => s.figurAussehen(p), null => null },
+                      farbe: switch (s.karte.ziele[o.id]?.person) { final p? => s.figurFarbe(p), null => null },
+                      // Tischwert der Option als Abzeichen (Finale §3.3).
+                      abzeichen: switch (s.tischwert(o.id)) { final wert? when wert != 0 => TischAbzeichen(tisch: wert, darstellung: EinflussDarstellung.sitzung(s)), _ => null },
+                      onTap: () {
+                        Navigator.of(c).pop();
+                        s.schlageVor(o.id);
+                      },
                     ),
                   ),
                 ..._erkunden(vorher: () => Navigator.of(c).pop()),
@@ -733,21 +609,132 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   Future<void> _notizbuch() => zeigeNotizbuch(context, s);
 }
 
-/// Weicher Schatten unter den Papieren am linken Rand (PC).
-class _DockSchatten extends StatelessWidget {
-  const _DockSchatten();
+/// Verlauf in die Farbe der Akte, auf dem der Auftrag und der Weg stehen.
+class _Nacht extends StatelessWidget {
+  const _Nacht({required this.von, required this.bis});
+
+  final Alignment von, bis;
 
   @override
-  Widget build(BuildContext context) => const IgnorePointer(
-        child: DecoratedBox(
-          decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0xCC0B0A0E), Color(0x990B0A0E), Color(0x000B0A0E)], stops: [0, 0.6, 1])),
+  Widget build(BuildContext context) {
+    final g = context.farben.grund;
+    return IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(begin: von, end: bis, colors: [g.withValues(alpha: 0.94), g.withValues(alpha: 0.82), g.withValues(alpha: 0)], stops: const [0, 0.58, 1]),
         ),
+      ),
+    );
+  }
+}
+
+/// Ein Wert des Abends mit seinem Zeichen: Uhrzeit, Nachtminuten, Marken.
+class _Stand extends StatelessWidget {
+  const _Stand({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 17, color: context.farben.akzent),
+          const SizedBox(width: 5),
+          Flexible(child: Text(text, style: context.schrift.maschine.copyWith(fontSize: 15))),
+        ],
       );
 }
 
-/// Kleiner Knopf im Ermittlungsauftrag: ein getipptes Etikett mit Tintenrahmen,
-/// schmaler als ein [MKnopf], damit über der Szene Platz bleibt. Die Tippfläche
-/// bleibt mindestens 48 Pixel hoch.
+/// Eine Möglichkeit der Liste: links das Gesicht oder eine Lupe, daneben die Handlung.
+class _Wahlzeile extends StatefulWidget {
+  const _Wahlzeile({required this.text, required this.look, required this.farbe, required this.abzeichen, required this.onTap});
+
+  final String text;
+  final LookDef? look;
+  final Color? farbe;
+  final Widget? abzeichen;
+  final VoidCallback onTap;
+
+  @override
+  State<_Wahlzeile> createState() => _WahlzeileState();
+}
+
+class _WahlzeileState extends State<_Wahlzeile> {
+  bool _nah = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = context.farben;
+    return Semantics(
+      container: true,
+      button: true,
+      label: widget.text,
+      onTap: widget.onTap,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: widget.onTap,
+          excludeFromSemantics: true,
+          onHover: (an) => setState(() => _nah = an),
+          onFocusChange: (an) => setState(() => _nah = an),
+          splashFactory: NoSplash.splashFactory,
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          child: AnimatedContainer(
+            duration: MBewegung.schnell(context),
+            constraints: const BoxConstraints(minHeight: 68),
+            clipBehavior: Clip.antiAlias,
+            decoration: ShapeDecoration(
+              color: _nah ? f.signal : f.flaecheHoch.withValues(alpha: 0.9),
+              shape: MSchraege(schraege: 18, side: BorderSide(color: _nah ? f.signal : Colors.white.withValues(alpha: 0.22))),
+            ),
+            child: Row(
+              children: [
+                ExcludeSemantics(
+                  child: SizedBox(
+                    width: 72,
+                    height: 68,
+                    child: widget.look == null
+                        ? Icon(Icons.search_rounded, size: 30, color: _nah ? f.signalAuf : f.akzent)
+                        : ClipRect(
+                            child: OverflowBox(
+                              minHeight: 0,
+                              minWidth: 0,
+                              maxHeight: 96,
+                              maxWidth: 96,
+                              alignment: Alignment.topCenter,
+                              child: MPortrait(look: widget.look!, groesse: 88, akzent: widget.farbe),
+                            ),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: MMass.s8),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(0, 8, 28, 9),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(widget.text, style: context.schrift.text.copyWith(fontSize: 18, height: 1.25, color: _nah ? f.signalAuf : f.papier)),
+                        if (widget.abzeichen case final a?) Padding(padding: const EdgeInsets.only(top: 4), child: a),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Kleiner Knopf am Ermittlungsauftrag, schmaler als ein [MKnopf], damit über der Szene Platz
+/// bleibt. Die Tippfläche bleibt mindestens 48 Pixel hoch.
 class _Kopfknopf extends StatelessWidget {
   const _Kopfknopf({required this.text, required this.taste, required this.pad, required this.icon, required this.onPressed});
 
@@ -765,18 +752,18 @@ class _Kopfknopf extends StatelessWidget {
   Widget build(BuildContext context) => OutlinedButton.icon(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: MRoh.tinte,
-          backgroundColor: MRoh.tinte.withValues(alpha: 0.04),
-          side: BorderSide(color: MRoh.tinte.withValues(alpha: 0.5)),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          foregroundColor: MRoh.papier,
+          backgroundColor: context.farben.flaeche.withValues(alpha: 0.86),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.28)),
+          shape: const MSchraege(schraege: 11),
+          padding: const EdgeInsets.fromLTRB(14, 12, 22, 12),
           visualDensity: VisualDensity.compact,
           tapTargetSize: MaterialTapTargetSize.padded,
-          textStyle: MRohSchrift.schreibmaschine.copyWith(fontSize: 13, letterSpacing: 0.1),
+          textStyle: MRohSchrift.schreibmaschine.copyWith(fontSize: 16),
         ),
         icon: Icon(icon, size: 17),
         label: Rechner.aktiv
-            ? Row(mainAxisSize: MainAxisSize.min, children: [Text(text), const SizedBox(width: 8), MTaste(taste, pad: pad)])
+            ? Row(mainAxisSize: MainAxisSize.min, children: [Text(text), const SizedBox(width: 8), MTaste(taste, pad: pad, hell: true)])
             : Text(text),
       );
 }
@@ -795,12 +782,12 @@ class _Kopfsymbol extends StatelessWidget {
         onPressed: onPressed,
         padding: EdgeInsets.zero,
         constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-        icon: Icon(icon, size: 24, color: MRoh.tinte),
+        icon: Icon(icon, size: 25, color: MRoh.papier),
       );
 }
 
-/// Fortschritt des Wegs: eine gestrichelte Bleistiftspur, die sich in Füllertinte
-/// füllt, vorn eine rote Stecknadel. Für den Bildschirmleser ein Prozentwert.
+/// Fortschritt des Wegs: ein schräger Balken, der sich im Signalton füllt.
+/// Für den Bildschirmleser ein Prozentwert.
 class _Wegstrich extends StatelessWidget {
   const _Wegstrich({required this.fortschritt, required this.gestoert});
 
@@ -810,41 +797,30 @@ class _Wegstrich extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         value: '${(fortschritt.clamp(0.0, 1.0) * 100).round()}%',
-        child: SizedBox(height: 16, child: CustomPaint(painter: _WegMaler(fortschritt.clamp(0.0, 1.0), gestoert))),
+        child: SizedBox(height: 10, child: CustomPaint(painter: _WegMaler(fortschritt.clamp(0.0, 1.0), gestoert ? context.farben.papierLeise : context.farben.signal))),
       );
 }
 
 class _WegMaler extends CustomPainter {
-  _WegMaler(this.wert, this.gestoert);
+  _WegMaler(this.wert, this.farbe);
 
   final double wert;
-  final bool gestoert;
+  final Color farbe;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final y = size.height / 2;
-    final spur = Paint()
-      ..color = MRoh.tinte.withValues(alpha: 0.3)
-      ..strokeWidth = 1.4
-      ..strokeCap = StrokeCap.round;
-    for (var x = 2.0; x < size.width - 2; x += 8) {
-      canvas.drawLine(Offset(x, y), Offset(x + 4, y), spur);
-    }
-    final ende = 2 + (size.width - 10) * wert;
-    canvas.drawLine(
-      Offset(2, y),
-      Offset(ende, y),
-      Paint()
-        ..color = gestoert ? MRoh.stempelRot : MRoh.tinteBlau
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawCircle(Offset(ende, y), 5.5, Paint()..color = MRoh.stempelRot);
-    canvas.drawCircle(Offset(ende - 1.5, y - 1.5), 1.8, Paint()..color = Colors.white.withValues(alpha: 0.6));
+    Path balken(double breite) => Path()
+      ..moveTo(size.height * 0.8, 0)
+      ..lineTo(breite, 0)
+      ..lineTo(breite - size.height * 0.8, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(balken(size.width), Paint()..color = Colors.white.withValues(alpha: 0.18));
+    if (wert > 0) canvas.drawPath(balken(size.height * 1.6 + (size.width - size.height * 1.6) * wert), Paint()..color = farbe);
   }
 
   @override
-  bool shouldRepaint(covariant _WegMaler alt) => alt.wert != wert || alt.gestoert != gestoert;
+  bool shouldRepaint(covariant _WegMaler alt) => alt.wert != wert || alt.farbe != farbe;
 }
 
 /// Meldet die Größe des Kindes nach jedem Layout, damit die Kamera den

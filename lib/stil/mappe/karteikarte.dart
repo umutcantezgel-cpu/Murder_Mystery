@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../klang/klang.dart';
 import '../kino.dart';
@@ -63,7 +66,7 @@ class MDialogTafel extends StatelessWidget {
   Widget build(BuildContext context) {
     final bild = MediaQuery.sizeOf(context);
     final schmal = bild.width < 400;
-    final eng = bild.height < 520 || MediaQuery.textScalerOf(context).scale(10) > 14;
+    final flach = bild.height < 520;
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final kopf = [
@@ -74,26 +77,25 @@ class MDialogTafel extends StatelessWidget {
       ),
       if (child != null) const SizedBox(height: 12),
     ];
-    final fuss = [
-      if (aktionen.isNotEmpty) ...[
-        const SizedBox(height: 22),
-        Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 10, children: aktionen),
-      ],
-    ];
-    final polster = EdgeInsets.fromLTRB(schmal ? 20 : 30, 26, schmal ? 20 : 30, 24);
-    final inhalt = eng
-        ? SingleChildScrollView(
-            padding: polster,
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [...kopf, ?child, ...fuss]),
-          )
-        : Padding(
-            padding: polster,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [...kopf, if (child != null) Flexible(child: SingleChildScrollView(child: child)), ...fuss],
-            ),
-          );
+    final inhalt = Padding(
+      padding: EdgeInsets.fromLTRB(schmal ? 20 : 30, 26, schmal ? 20 : 30, 24),
+      child: LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          child: _Kartenteile(
+            hoechstens: box.maxHeight,
+            children: [
+              Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: kopf),
+              child == null ? const SizedBox.shrink() : SingleChildScrollView(child: child),
+              if (aktionen.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 22),
+                  child: Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 10, children: aktionen),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
     return Semantics(
       scopesRoute: true,
       namesRoute: true,
@@ -105,7 +107,7 @@ class MDialogTafel extends StatelessWidget {
         shadowColor: Colors.transparent,
         shape: const RoundedRectangleBorder(),
         elevation: 0,
-        insetPadding: EdgeInsets.symmetric(horizontal: schmal ? 14 : 40, vertical: eng ? 12 : 24),
+        insetPadding: EdgeInsets.symmetric(horizontal: schmal ? 14 : 40, vertical: flach ? 12 : 24),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: hoechstBreite),
           child: DecoratedBox(
@@ -156,4 +158,63 @@ Future<bool> frageKarteikarte(
     ),
   );
   return antwort ?? false;
+}
+
+/// Kopf, rollende Mitte und Knöpfe einer Karte. Die Knöpfe bleiben im Bild, solange der Mitte
+/// mindestens [_mitte] Pixel bleiben; bei wenig Höhe oder großer Schrift wird die Karte höher
+/// als der Platz, und das Ganze rollt.
+class _Kartenteile extends MultiChildRenderObjectWidget {
+  const _Kartenteile({required this.hoechstens, required super.children});
+
+  final double hoechstens;
+
+  static const _mitte = 130.0;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _KartenteileRender(hoechstens);
+
+  @override
+  void updateRenderObject(BuildContext context, _KartenteileRender renderObject) => renderObject.hoechstens = hoechstens;
+}
+
+class _TeilPlatz extends ContainerBoxParentData<RenderBox> {}
+
+class _KartenteileRender extends RenderBox with ContainerRenderObjectMixin<RenderBox, _TeilPlatz>, RenderBoxContainerDefaultsMixin<RenderBox, _TeilPlatz> {
+  _KartenteileRender(this._hoechstens);
+
+  double _hoechstens;
+  set hoechstens(double wert) {
+    if (wert == _hoechstens) return;
+    _hoechstens = wert;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _TeilPlatz) child.parentData = _TeilPlatz();
+  }
+
+  @override
+  void performLayout() {
+    final breite = BoxConstraints.tightFor(width: constraints.maxWidth);
+    final [kopf, mitte, ...fuss] = getChildrenAsList();
+    var rest = _hoechstens;
+    for (final k in [kopf, ...fuss]) {
+      k.layout(breite, parentUsesSize: true);
+      rest -= k.size.height;
+    }
+    mitte.layout(breite.copyWith(maxHeight: math.max(rest, _Kartenteile._mitte)), parentUsesSize: true);
+    var y = 0.0;
+    for (final k in [kopf, mitte, ...fuss]) {
+      (k.parentData! as _TeilPlatz).offset = Offset(0, y);
+      y += k.size.height;
+    }
+    size = constraints.constrain(Size(constraints.maxWidth, y));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }

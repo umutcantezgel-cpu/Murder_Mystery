@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -98,14 +99,14 @@ void main() {
     final state = await oeffnen(t, Routes.druckmappeVon('schlosskeller'), bereit: vorbereiten);
     expect(vorbereiten, findsOneWidget);
     expect(find.text(_de.detektei_druck_titel), findsOneWidget);
-    expect(find.text(_de.detektei_druck_personen.toUpperCase()), findsOneWidget);
+    expect(find.text(_de.detektei_druck_personen), findsOneWidget);
     expect(find.text(_de.detektei_druck_personen_anzahl('10')), findsOneWidget, reason: 'Vorgabe ohne Gästeliste');
     expect(find.text(_de.detektei_druck_personen_rollen('8')), findsOneWidget);
-    expect(find.text(_de.detektei_druck_detektiv.toUpperCase()), findsOneWidget);
+    expect(find.text(_de.detektei_druck_detektiv), findsOneWidget);
     expect(find.text(_de.detektei_druck_detektiv_m), findsOneWidget);
     expect(find.text(_de.detektei_druck_detektiv_w), findsOneWidget);
     // Was es im Kammerspiel nicht gibt (der Fall ist fest): Texte der Einrichtung eines Abends.
-    for (final weg in ['DER FALL', 'Zufall', 'Code eingeben', 'WIE LANGE DAUERT EINE RUNDE?', 'Kurzer Abend', 'Langer Abend']) {
+    for (final weg in ['Der Fall', 'Zufall', 'Code eingeben', 'Wie lange dauert eine Runde?', 'Kurzer Abend', 'Langer Abend']) {
       expect(find.text(weg), findsNothing, reason: weg);
     }
     expect(find.textContaining('Minuten'), findsNothing);
@@ -219,8 +220,8 @@ void main() {
   testWidgets('„Zurück“ führt in die Detektei oder auf die Akte, woher man kam', (t) async {
     var state = await oeffnen(t, Routes.druckmappeVon('schlosskeller', ausDetektei: true), bereit: vorbereiten);
     await t.tap(find.text(_de.common_back));
-    await warten(t, find.text(_de.detektei_neuer_abend));
-    expect(find.text(_de.detektei_neuer_abend), findsOneWidget);
+    await warten(t, find.byType(DetekteiSeite));
+    expect(find.byType(DetekteiSeite), findsOneWidget);
     expect(find.text(_de.detektei_akte_spielen), findsNothing);
     await schliessen(t, state);
 

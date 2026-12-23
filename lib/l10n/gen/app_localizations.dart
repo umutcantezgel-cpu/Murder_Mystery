@@ -8095,6 +8095,54 @@ abstract class L {
   /// **'Nächstes Bild'**
   String get party_intro_naechstes;
 
+  /// No description provided for @fallwand.
+  ///
+  /// In de, this message translates to:
+  /// **'Fallwand'**
+  String get fallwand;
+
+  /// No description provided for @fallwand_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fallwand'**
+  String get fallwand_titel;
+
+  /// No description provided for @fallwand_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.'**
+  String get fallwand_tipp;
+
+  /// No description provided for @anklage_vortreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Verdächtigen ansehen'**
+  String get anklage_vortreten;
+
+  /// No description provided for @aufloesung_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle auf einen Blick'**
+  String get aufloesung_alle;
+
+  /// No description provided for @wand_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get wand_zurueck;
+
+  /// No description provided for @runde_an_den_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Tisch'**
+  String get runde_an_den_tisch;
+
+  /// No description provided for @runde_erzaehler_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzähler nochmal'**
+  String get runde_erzaehler_nochmal;
+
   /// Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen
   ///
   /// In de, this message translates to:
@@ -10614,6 +10662,288 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Eigenen Abend planen'**
   String get start_eigener_abend;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_hand;
+
+  /// Nahaufnahme: Werkzeug
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe'**
+  String get handgriff_lupe;
+
+  /// Nahaufnahme: Werkzeug, eine Taschenlampe
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe'**
+  String get handgriff_lampe;
+
+  /// Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht
+  ///
+  /// In de, this message translates to:
+  /// **'UV-Licht'**
+  String get handgriff_uv;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt
+  ///
+  /// In de, this message translates to:
+  /// **'Pinsel'**
+  String get handgriff_pinsel;
+
+  /// Handgriff: Knopf für eine kleine Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp'**
+  String get handgriff_tipp;
+
+  /// Handgriff: Szene verlassen, ohne sie zu lösen
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get handgriff_zurueck;
+
+  /// Handgriff: gefundene Spur einpacken
+  ///
+  /// In de, this message translates to:
+  /// **'Sichern'**
+  String get handgriff_sichern;
+
+  /// Handgriff: Szene ist geschafft
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get handgriff_weiter;
+
+  /// Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get handgriff_genug;
+
+  /// Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Alles gesichert'**
+  String get handgriff_alles;
+
+  /// Handgriff: Überschrift am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft'**
+  String get handgriff_geschafft;
+
+  /// Tipp der Nahaufnahme: Die Spur liegt offen da
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh hier genauer hin.'**
+  String get handgriff_tipp_offen;
+
+  /// Tipp der Nahaufnahme: Etwas verdeckt die Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt etwas darunter.'**
+  String get handgriff_tipp_unter;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist winzig. Nimm die Lupe.'**
+  String get handgriff_tipp_lupe;
+
+  /// Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Lampe schräg daneben.'**
+  String get handgriff_tipp_lampe;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.'**
+  String get handgriff_tipp_uv;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch hier vorsichtig frei.'**
+  String get handgriff_tipp_pinsel;
+
+  /// Hilfe beim zerrissenen Brief, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Stücke zusammen. Antippen dreht sie.'**
+  String get handgriff_brief_hilfe;
+
+  /// Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Stelle verrät etwas? Tippe sie an.'**
+  String get handgriff_brief_lesen;
+
+  /// Antwort auf eine falsche Stelle im Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Auffälliges.'**
+  String get handgriff_brief_nichts;
+
+  /// Tipp beim zerrissenen Brief: ein Stück wird angelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört hierher.'**
+  String get handgriff_tipp_lege;
+
+  /// Tipp beim Lesen des Briefs
+  ///
+  /// In de, this message translates to:
+  /// **'Lies diese Stelle noch einmal.'**
+  String get handgriff_tipp_lies;
+
+  /// Hilfe beim Fingerabdruck, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.'**
+  String get handgriff_abdruck_hilfe;
+
+  /// Antippen eines unbrauchbaren Fingerabdrucks
+  ///
+  /// In de, this message translates to:
+  /// **'Verwischt. Damit lässt sich nichts anfangen.'**
+  String get handgriff_abdruck_verwischt;
+
+  /// Auftrag beim Vergleich mit der Kartei
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.'**
+  String get handgriff_abdruck_vergleichen;
+
+  /// Falsche Karte gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Rillen laufen anders. Das ist ein anderer Finger.'**
+  String get handgriff_abdruck_falsch;
+
+  /// Zu früh gesagt, dass keine Karte passt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh genauer hin. Eine Karte passt.'**
+  String get handgriff_abdruck_doch;
+
+  /// Knopf: diese Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get handgriff_abdruck_passt;
+
+  /// Knopf: keine Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Keine passt'**
+  String get handgriff_abdruck_keiner;
+
+  /// Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht in der Kartei'**
+  String get handgriff_abdruck_fremd;
+
+  /// Beschriftung der Karte mit dem gefundenen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Tatort'**
+  String get handgriff_abdruck_tatort;
+
+  /// Knopf: vorige Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige'**
+  String get handgriff_vorige;
+
+  /// Knopf: nächste Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste'**
+  String get handgriff_naechste;
+
+  /// Tipp beim Fingerabdruck: hier ist einer
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube hier.'**
+  String get handgriff_tipp_staub;
+
+  /// Tipp beim Fingerabdruck: diesen abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser ist klar genug. Tippe ihn an.'**
+  String get handgriff_tipp_abziehen;
+
+  /// Tipp beim Vergleich: eine falsche Karte wird durchgestrichen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte scheidet aus.'**
+  String get handgriff_tipp_karte;
+
+  /// Hilfe beim Tathergang, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.'**
+  String get handgriff_tat_hilfe;
+
+  /// Knopf und Überschrift: was die Zeugen gesagt haben
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get handgriff_tat_aussagen;
+
+  /// Knopf: den Tathergang ablaufen lassen
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get handgriff_tat_los;
+
+  /// Einwand beim Abspielen, die Figur steht falsch
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war woanders.'**
+  String handgriff_tat_woanders(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur ist nicht aufgestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} fehlt noch.'**
+  String handgriff_tat_fehlt(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur gehört nicht in den Raum
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war gar nicht hier.'**
+  String handgriff_tat_nichthier(String zeit, String name);
+
+  /// Überschrift, wenn der Tathergang stimmt
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_tat_stimmt;
+
+  /// Tipp beim Tathergang: eine Figur wird richtig hingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gehört um diese Zeit hierher.'**
+  String handgriff_tipp_figur(String name);
+
+  /// Tipp beim Tathergang: eine Figur wird weggenommen
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war um diese Zeit nicht hier.'**
+  String handgriff_tipp_weg(String name);
+
+  /// Handgriff: so viele Spuren sind gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m}'**
+  String handgriff_stand(int n, int m);
 
   /// Fenster für heimliche Zettel und Zwischenrufe im Online-Abend.
   ///

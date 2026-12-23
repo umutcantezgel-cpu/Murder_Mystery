@@ -12,11 +12,14 @@ import 'stimme.dart';
 /// Mit [vonSelbst] beginnt sie an dieser Stelle der Reihe, sobald die Aussage zu sehen ist und die
 /// Erzählerstimme an ist. Ohne Aufnahme gibt es keinen Knopf.
 class AussageStimme extends StatefulWidget {
-  const AussageStimme({super.key, required this.sitzung, required this.kennung, required this.text, this.vonSelbst});
+  const AussageStimme({super.key, required this.sitzung, required this.kennung, required this.text, this.vonSelbst, this.onSpricht});
 
   final PartySitzung sitzung;
   final String kennung, text;
   final int? vonSelbst;
+
+  /// Beginnt oder endet die Aufnahme, damit die Büste den Mund bewegt.
+  final ValueChanged<bool>? onSpricht;
 
   @override
   State<AussageStimme> createState() => _AussageStimmeState();
@@ -56,8 +59,11 @@ class _AussageStimmeState extends State<AussageStimme> {
 
   Future<void> _sprich() async {
     setState(() => _spricht = true);
+    widget.onSpricht?.call(true);
     await _stimme.sprichAussage(s.daten.fall, widget.kennung, widget.text);
-    if (mounted) setState(() => _spricht = false);
+    if (!mounted) return;
+    setState(() => _spricht = false);
+    widget.onSpricht?.call(false);
   }
 
   void _halt() {

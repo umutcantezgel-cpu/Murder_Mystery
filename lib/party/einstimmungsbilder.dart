@@ -167,6 +167,14 @@ Diashow? _bauen(PartyDaten daten) {
   ], trocken: true);
 }
 
+/// Das Bild zum Baustein [kennung], ohne Rand für eine ganze Seite; `null` ohne Regie.
+Widget? einstimmungsbild(PartyDaten daten, String kennung, {String? detektiv, String? beschriftung}) {
+  final show = einstimmungsbilder(daten);
+  final nr = show?.nrFuer(kennung);
+  if (show == null || nr == null) return null;
+  return DiashowAnsicht(key: const ValueKey('einstimmung-bild'), daten: daten, show: show, nr: nr, abzug: false, detektiv: detektiv, beschriftung: beschriftung);
+}
+
 /// Bild und Text der Einstimmung auf einer breiten Seite: oben das Bild zum
 /// Baustein [kennung], das [blatt] liegt auf seinem unteren Rand. Das Bild
 /// bekommt die Höhe, die [textHoehe] übrig lässt. Ohne Bild steht das Blatt allein.

@@ -6,8 +6,8 @@ import '../tokens.dart';
 import 'material.dart';
 import 'zeichen.dart';
 
-/// Fotoabzug einer Person: weißer Rand, leicht schräg, Beschriftung in
-/// Handschrift. Das Bild ist die gezeichnete Büste der Figur ([Portrait]).
+/// Bild einer Person mit ihrem Namen darunter: die gezeichnete Büste ([Portrait]) vor der Farbe der
+/// Figur. Auf echtem Papier liegt es als Fotoabzug mit weißem Rand, leicht schräg.
 class MFotoabzug extends StatelessWidget {
   const MFotoabzug({
     super.key,
@@ -47,7 +47,61 @@ class MFotoabzug extends StatelessWidget {
   final String? semantik;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => MFlaeche.hellVon(context) ? _abzug(context) : _kachel(context);
+
+  /// Außenmaß wie beim Abzug: [groesse] und sein weißer Rand.
+  Widget _kachel(BuildContext context) {
+    final f = MFarben.von(context);
+    final ton = akzent ?? f.akzent;
+    final mass = groesse + 16;
+    return Semantics(
+      image: true,
+      label: semantik ?? beschriftung,
+      excludeSemantics: true,
+      child: RepaintBoundary(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: mass,
+              height: mass,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(MMass.r6),
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(f.nachtOben, ton, gedaempft ? 0.12 : 0.5)!, Color.lerp(f.grund, ton, gedaempft ? 0.05 : 0.16)!]),
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Opacity(opacity: gedaempft ? 0.55 : 1, child: Portrait(look: look, size: mass, dead: gedaempft, background: false)),
+                  if (stempel != null)
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Container(
+                        width: double.infinity,
+                        color: f.signal,
+                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(stempel!, style: MRohSchrift.knopf.copyWith(fontSize: 15, color: f.signalAuf))),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (beschriftung != null)
+              SizedBox(
+                width: mass,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 5),
+                  child: Text(beschriftung!, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: MRohSchrift.zwischentitel.copyWith(fontSize: (groesse * 0.17).clamp(14, 20), color: f.papier)),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _abzug(BuildContext context) {
     Widget bild = SizedBox.square(
       dimension: groesse,
       child: ClipRect(child: Portrait(look: look, size: groesse, dead: gedaempft, accent: akzent ?? MRoh.akzent)),

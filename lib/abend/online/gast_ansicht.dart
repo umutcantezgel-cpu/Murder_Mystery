@@ -1493,7 +1493,6 @@ List<Widget> _aufloesungsBlaetter(GastKontext c) {
                     name: c.personAmTisch(rolle),
                     unter: c.personAmTisch(rolle) == c.figurName(rolle) ? null : c.figurName(rolle),
                     urteil: AufloesungsUrteil.fuer(daten.kanon, rolle, pfad: pfad, richtig: richtig),
-                    nr: i,
                   ),
                   const SizedBox(height: 14),
                   satz,
