@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart' show OrdinalSortKey;
 
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
@@ -268,31 +267,21 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     final nur = widget.nur;
     final einzeln = nur != null && nur >= 0 && nur < widget.kennungen.length ? widget.kennungen[nur] : null;
     final inSpalten = widget.nebeneinander && nur == null && widget.verborgen.isEmpty && kennungen.length > 2 && MRahmen.doppelseite(context);
-    // Drei oder fünf Berichte füllen drei Spalten, zwei oder vier füllen zwei.
-    final spalten = kennungen.length - 1 == 3 || kennungen.length - 1 > 4 ? 3 : 2;
+    // Drei oder fünf kurze Berichte füllen drei Spalten, zwei oder vier füllen zwei. Lange Texte brauchen Breite.
+    final berichte = kennungen.length - 1;
+    final kurz = inSpalten && kennungen.skip(1).every((k) => s.text(k).length < 320);
+    final spalten = kurz && (berichte == 3 || berichte > 4) ? 3 : 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (!widget.kopfUnten) ...[_kopf(), const SizedBox(height: 16)],
         if (inSpalten) ...[
           _mitVorher(0, kennungen.first),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var spalte = 1; spalte <= spalten; spalte++) ...[
-                if (spalte > 1) const SizedBox(width: MMass.s12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Vorgelesen (auch vom Bildschirmleser) wird zeilenweise, nicht spaltenweise.
-                      for (var i = spalte; i < kennungen.length; i += spalten)
-                        Semantics(sortKey: OrdinalSortKey(i.toDouble()), child: _mitVorher(i, kennungen[i])),
-                    ],
-                  ),
-                ),
-              ],
-            ],
+          MSpalten(
+            spalten: spalten,
+            ab: 0,
+            abstand: MMass.s12,
+            kinder: [for (var i = 1; i < kennungen.length; i++) _mitVorher(i, kennungen[i])],
           ),
         ] else
           for (var i = 0; i < kennungen.length; i++)

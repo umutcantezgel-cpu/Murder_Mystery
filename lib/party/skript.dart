@@ -439,6 +439,12 @@ class PartySkript {
       }
       if (k.mensch) s.befragungErledigt(k.id);
     }
+    // Allein in den Akten ohne Streifzug stehen hier Gespräche, die gelesen sein wollen.
+    if (s.solo) {
+      for (final g in s.soloGespraeche) {
+        s.soloGespraechGelesen(g.id);
+      }
+    }
   }
 
   /// Wie [vorspielen], mit dem Randgespräch aus `gespraech=`: Es beginnt in den

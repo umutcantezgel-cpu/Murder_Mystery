@@ -1545,7 +1545,7 @@
   "pult_pause": "Break",
   "pult_tipp": "Guessing round",
   "pult_anklage": "Accusation",
-  "pult_aufloesung": "The solution",
+  "pult_aufloesung": "Solution",
   "pult_ausklang": "Winding down",
   "pult_lesen_beginn": "Read the opening",
   "pult_lesen_schluss": "Read the ending",
@@ -1567,8 +1567,11 @@
   "pult_g_streichholz": "Match",
   "pult_g_fund": "Evidence!",
   "pult_runde": "Round {nr}",
-  "pult_aufloesung": "Solution",
   "online_musik_an": "Play music here",
   "online_musik_aus": "Turn off music here",
-  "online_musik_hinweis": "The music is now playing here too. If you are all sitting at the same table, it is better to turn it off again."
+  "online_musik_hinweis": "The music is now playing here too. If you are all sitting at the same table, it is better to turn it off again.",
+  "detektei_druck_inhalt": "What’s in the folder",
+  "detektei_druck_hefte": "{anzahl, plural, one{1 booklet} other{{anzahl} booklets}}",
+  "ton_als_text": "Show sounds as text",
+  "klangtext": "{name, select, donner{Thunder rolls} klopfen{A knock at the door} telefon{The telephone rings} turmglocke{The tower clock strikes} streichholz{A match flares} wecker{The alarm clock rings} fern_kauz{An owl calls} fern_hund{A dog barks in the distance} fern_knarz{Wood creaks} fern_schritte{Footsteps on the floor above} fern_tuer{Somewhere a door falls shut} fern_kette{A chain rattles} fern_laden{A shutter bangs} fern_heizung{The radiator knocks} fern_auto{A car passes outside} fern_bahn{The tram rings its bell} fern_pfiff{The engine whistles} fern_weiche{The train rumbles over a set of points} fern_windspiel{Wind chimes ring} fern_kamel{A camel complains} other{}}"
 }

@@ -28,14 +28,16 @@ class ResuemeeBildschirm extends StatelessWidget {
   /// Rahmen und Hinweis aus dem Erzähler, ohne Angabe der Qualität.
   Widget _bonus(BuildContext context) => PartyRahmen(
         marke: _runde,
+        titel: MRahmen.doppelseite(context) ? sitzung.ui('ui.resuemee.bonus_titel') : null,
         aktionen: [PartyKnopf(text: sitzung.ui('ui.allgemein.weiter'), onPressed: sitzung.kannWeiter ? sitzung.weiter : null)],
         child: _mappe(
           context,
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
+              // Am PC steht der Titel schon links.
+              if (!MRahmen.doppelseite(context)) Padding(
+                padding: const EdgeInsets.fromLTRB(6, 0, 6, 16),
                 child: LayoutBuilder(
                   builder: (context, box) {
                     final titel = sitzung.ui('ui.resuemee.bonus_titel');
@@ -44,7 +46,6 @@ class ResuemeeBildschirm extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(height: 16),
               ErzaehlerFeld(sitzung: sitzung, kennungen: sitzung.erzaehler),
             ],
           ),

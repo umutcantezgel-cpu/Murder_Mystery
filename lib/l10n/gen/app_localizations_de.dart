@@ -2080,6 +2080,20 @@ class LDe extends L {
   String get detektei_druck_detektiv_w => 'Detektivin';
 
   @override
+  String get detektei_druck_inhalt => 'Das liegt in der Mappe';
+
+  @override
+  String detektei_druck_hefte(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Hefte',
+      one: '1 Heft',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get detektei_druck_keine => 'Zu dieser Akte gibt es keine Druckmappe.';
 
   @override

@@ -2067,6 +2067,20 @@ class LEn extends L {
   String get detektei_druck_detektiv_w => 'Detective (she)';
 
   @override
+  String get detektei_druck_inhalt => 'What’s in the folder';
+
+  @override
+  String detektei_druck_hefte(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl booklets',
+      one: '1 booklet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get detektei_druck_keine => 'There is no print folder for this case.';
 
   @override
@@ -3581,6 +3595,37 @@ class LEn extends L {
 
   @override
   String get ton_atmosphaere => 'Atmosphere';
+
+  @override
+  String get ton_als_text => 'Show sounds as text';
+
+  @override
+  String klangtext(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'donner': 'Thunder rolls',
+      'klopfen': 'A knock at the door',
+      'telefon': 'The telephone rings',
+      'turmglocke': 'The tower clock strikes',
+      'streichholz': 'A match flares',
+      'wecker': 'The alarm clock rings',
+      'fern_kauz': 'An owl calls',
+      'fern_hund': 'A dog barks in the distance',
+      'fern_knarz': 'Wood creaks',
+      'fern_schritte': 'Footsteps on the floor above',
+      'fern_tuer': 'Somewhere a door falls shut',
+      'fern_kette': 'A chain rattles',
+      'fern_laden': 'A shutter bangs',
+      'fern_heizung': 'The radiator knocks',
+      'fern_auto': 'A car passes outside',
+      'fern_bahn': 'The tram rings its bell',
+      'fern_pfiff': 'The engine whistles',
+      'fern_weiche': 'The train rumbles over a set of points',
+      'fern_windspiel': 'Wind chimes ring',
+      'fern_kamel': 'A camel complains',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get erzaehltiefe_titel => 'Conversations with witnesses';

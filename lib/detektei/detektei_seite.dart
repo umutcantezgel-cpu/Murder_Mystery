@@ -187,10 +187,11 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
           ];
           return LayoutBuilder(
             builder: (context, box) {
-              // Auf breiten Bildschirmen liegen die Mappen zu zweit nebeneinander.
+              // Auf breiten Bildschirmen liegen die Mappen zu zweit oder zu dritt nebeneinander.
               if (box.maxWidth < 640) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: mappen);
               const abstand = MMass.s20;
-              final breite = (box.maxWidth - abstand) / 2;
+              final spalten = box.maxWidth >= MRahmen.mehrSpaltenAb ? 3 : 2;
+              final breite = ((box.maxWidth - abstand * (spalten - 1)) / spalten).floorToDouble();
               return Wrap(spacing: abstand, children: [for (final m in mappen) SizedBox(width: breite, child: m)]);
             },
           );
@@ -242,6 +243,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       return Scaffold(
         backgroundColor: f.grund,
         body: MRahmen(
+          weit: true,
           linkeSpalte: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

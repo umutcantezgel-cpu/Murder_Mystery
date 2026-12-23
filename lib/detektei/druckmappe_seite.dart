@@ -183,6 +183,7 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
                 else ...[
                   _PersonenTafel(kontext: k, onPersonen: _setzePersonen),
                   _DetektivTafel(detektiv: _detektiv, onWahl: (w) => setState(() => _detektiv = w)),
+                  if (MRahmen.doppelseite(context)) _Inhalt(kontext: k),
                 ],
                 if (_mitKammerspiel && _grundlage != null) ...[
                   const SizedBox(height: MMass.s16),
@@ -268,6 +269,112 @@ class _DetektivTafel extends StatelessWidget {
           onWahl: onWahl,
         ),
       ],
+    );
+  }
+}
+
+/// Am PC: was gleich aus dem Drucker kommt, als kleine Blätter. Die Stapel der Hefte wachsen
+/// mit dem Regler für die Personen.
+class _Inhalt extends StatelessWidget {
+  const _Inhalt({required this.kontext});
+
+  final KammerKontext kontext;
+
+  static const _zeichen = {
+    '00': Icons.record_voice_over_outlined,
+    '01': Icons.person_search_outlined,
+    '02': Icons.map_outlined,
+    '10': Icons.menu_book_outlined,
+    '11': Icons.mail_lock_outlined,
+    '12': Icons.group_add_outlined,
+    '20': Icons.style_outlined,
+    '90': Icons.lock_outline,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final zusatz = kontext.besetzung.besetzt.where((p) => p.art == KammerArt.zusatz).length;
+    final hefte = {'10': kontext.besetzung.rollen - zusatz, '12': zusatz};
+    final teile = [for (final t in kammerDruckteile(kontext)) if (hefte[t.nr] != 0) t];
+    return Padding(
+      padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(header: true, child: Text(l.detektei_druck_inhalt.toUpperCase(), style: MSchrift.von(context).marke)),
+          const SizedBox(height: MMass.s16),
+          Wrap(
+            spacing: MMass.s24,
+            runSpacing: MMass.s24,
+            children: [
+              for (final (i, t) in teile.indexed)
+                _Heft(
+                  nr: i,
+                  zeichen: _zeichen[t.nr] ?? Icons.description_outlined,
+                  titel: kammerKlartext(t.titel),
+                  zusatz: hefte[t.nr] == null ? null : l.detektei_druck_hefte(hefte[t.nr]!),
+                  lagen: hefte[t.nr] ?? 1,
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Ein kleines Blatt mit Zeichen und Titel; ab zwei Heften liegen weitere Lagen darunter.
+class _Heft extends StatelessWidget {
+  const _Heft({required this.nr, required this.zeichen, required this.titel, required this.lagen, this.zusatz});
+
+  final int nr;
+  final IconData zeichen;
+  final String titel;
+  final String? zusatz;
+  final int lagen;
+
+  @override
+  Widget build(BuildContext context) {
+    final neigung = (nr.isEven ? -1 : 1) * (0.008 + nr % 3 * 0.006);
+    return SizedBox(
+      width: 156,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (var i = lagen - 1; i > 0; i--)
+            Positioned.fill(
+              child: Transform.translate(
+                offset: Offset(i * 2.4, i * 2.4),
+                child: Transform.rotate(
+                  angle: neigung + (i.isEven ? 0.012 : -0.008),
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(color: Color(0xFFE4D8BE), boxShadow: [BoxShadow(color: Color(0x59000000), blurRadius: 2, offset: Offset(1, 1))]),
+                  ),
+                ),
+              ),
+            ),
+          MBlatt(
+            samen: 80 + nr,
+            neigung: neigung,
+            padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 128),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(alignment: Alignment.centerLeft, child: Icon(zeichen, size: 34, color: MRoh.tinte)),
+                  const SizedBox(height: MMass.s8),
+                  Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
+                  const SizedBox(height: MMass.s8),
+                  MGanzeWorte(titel, stil: MPapierSchrift.maschine),
+                  if (zusatz case final z?) Text(z, style: MPapierSchrift.leise),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -211,7 +211,8 @@ class LobbyTisch extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         OnlineRegisterKopf('${l.online_tisch_titel} (${spieler.length})'),
-        for (var i = 0; i < spieler.length; i++) LobbyPlatz(stand: stand, spieler: spieler[i], nr: i, befehl: befehl),
+        // Steht der PC am Fernseher, sollen alle Gäste ohne Rollen im Bild sein.
+        MSpalten(mindestens: 4, kinder: [for (var i = 0; i < spieler.length; i++) LobbyPlatz(stand: stand, spieler: spieler[i], nr: i, befehl: befehl)]),
         const SizedBox(height: MMass.s4),
         ?fuss,
       ],

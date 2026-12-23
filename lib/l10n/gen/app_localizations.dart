@@ -3673,6 +3673,18 @@ abstract class L {
   /// **'Detektivin'**
   String get detektei_druck_detektiv_w;
 
+  /// Überschrift über den kleinen Blättern, die am PC zeigen, was gedruckt wird
+  ///
+  /// In de, this message translates to:
+  /// **'Das liegt in der Mappe'**
+  String get detektei_druck_inhalt;
+
+  /// Zahl der Rollenhefte oder Zusatzhefte auf dem kleinen Blatt
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, one{1 Heft} other{{anzahl} Hefte}}'**
+  String detektei_druck_hefte(int anzahl);
+
   /// Druckmappe einer Akte ohne Kammerspiel (nur über eine eingetippte Adresse erreichbar)
   ///
   /// In de, this message translates to:

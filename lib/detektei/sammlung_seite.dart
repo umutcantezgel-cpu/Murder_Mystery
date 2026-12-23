@@ -99,6 +99,7 @@ class _SammlungSeiteState extends State<SammlungSeite> {
             builder: (context) => Scaffold(
               backgroundColor: MFarben.von(context).grund,
               body: MRahmen(
+                weit: true,
                 // Breit steht der Titel in der linken Spalte.
                 titel: MRahmen.doppelseite(context) ? l.karten_sammlung_titel : null,
                 untertitel: MRahmen.doppelseite(context) ? l.karten_sammlung_text : null,
@@ -291,27 +292,29 @@ class _Akte extends StatelessWidget {
         LayoutBuilder(
           builder: (context, box) {
             const abstand = MMass.s12;
+            // Auf großen Monitoren liegen zwei Figuren nebeneinander, jede über ihren drei Karten.
+            final paare = box.maxWidth >= MRahmen.mehrSpaltenAb;
             // Breit steht die Figur links neben ihren drei Karten.
-            final quer = box.maxWidth >= 760;
-            final spalten = quer ? 3 : (box.maxWidth >= 640 ? 4 : (box.maxWidth >= 420 ? 3 : 2));
-            final platz = quer ? box.maxWidth - _Figur.kopfBreite - MMass.s20 : box.maxWidth;
+            final quer = !paare && box.maxWidth >= 760;
+            final spalten = quer || paare ? 3 : (box.maxWidth >= 640 ? 4 : (box.maxWidth >= 420 ? 3 : 2));
+            final spalte = paare ? ((box.maxWidth - MMass.s32) / 2).floorToDouble() : box.maxWidth;
+            final platz = quer ? box.maxWidth - _Figur.kopfBreite - MMass.s20 : spalte;
             final breite = (platz - abstand * (spalten - 1)) / spalten;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < reihenfolge.length; i++)
-                  _Figur(
-                    figurId: reihenfolge[i],
-                    figur: figuren[reihenfolge[i]],
-                    karten: gruppen[reihenfolge[i]]!,
-                    meta: meta,
-                    kartenBreite: breite,
-                    abstand: abstand,
-                    nr: i,
-                    quer: quer,
-                  ),
-              ],
-            );
+            final alle = [
+              for (var i = 0; i < reihenfolge.length; i++)
+                _Figur(
+                  figurId: reihenfolge[i],
+                  figur: figuren[reihenfolge[i]],
+                  karten: gruppen[reihenfolge[i]]!,
+                  meta: meta,
+                  kartenBreite: breite,
+                  abstand: abstand,
+                  nr: i,
+                  quer: quer,
+                ),
+            ];
+            if (paare) return Wrap(spacing: MMass.s32, children: [for (final f in alle) SizedBox(width: spalte, child: f)]);
+            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: alle);
           },
         ),
       ],

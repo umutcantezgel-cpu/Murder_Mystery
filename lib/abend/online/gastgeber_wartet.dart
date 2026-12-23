@@ -29,7 +29,20 @@ class GastgeberRollenWarten extends StatelessWidget {
           final menschen = [for (final g in s.dienst.gaeste) if (g.rolle != null) g];
           final gelesen = menschen.where((g) => s.gelesen.contains(g.rolle)).length;
           final alle = gelesen == menschen.length;
+          // Am PC steht der Zwischenstand links neben den Karten, sonst darüber.
+          final breit = MRahmen.doppelseite(context);
+          final stand = OnlineWarteNotiz(
+            text: menschen.isEmpty
+                ? l.online_rollen_ohne_gaeste
+                : alle
+                    ? l.online_rollen_alle
+                    : l.online_rollen_warten(gelesen, menschen.length),
+            textKey: const ValueKey('rollen-warten'),
+            gross: true,
+            uhr: !alle,
+          );
           return PartyRahmen(
+            linkeSpalte: breit ? stand : null,
             marke: s.ui('ui.rollen.marke'),
             titel: s.ui('ui.rollen.titel'),
             aktionen: [PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
@@ -48,28 +61,23 @@ class GastgeberRollenWarten extends StatelessWidget {
                   Align(alignment: Alignment.centerLeft, child: ErzaehlerakteKnopf(sitzung: s)),
                   const SizedBox(height: MMass.s16),
                 ],
-                OnlineWarteNotiz(
-                  text: menschen.isEmpty
-                      ? l.online_rollen_ohne_gaeste
-                      : alle
-                          ? l.online_rollen_alle
-                          : l.online_rollen_warten(gelesen, menschen.length),
-                  textKey: const ValueKey('rollen-warten'),
-                  gross: true,
-                  uhr: !alle,
+                if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
+                MSpalten(
+                  mindestens: 4,
+                  kinder: [
+                    for (var i = 0; i < menschen.length; i++)
+                      _GastZeile(
+                        nr: i,
+                        name: menschen[i].name,
+                        rolle: menschen[i].rolle!,
+                        sitzung: s,
+                        fertig: s.gelesen.contains(menschen[i].rolle),
+                        online: menschen[i].online,
+                        fertigText: l.online_rollen_gelesen,
+                        offenText: l.online_rollen_liest,
+                      ),
+                  ],
                 ),
-                const SizedBox(height: MMass.s24),
-                for (var i = 0; i < menschen.length; i++)
-                  _GastZeile(
-                    nr: i,
-                    name: menschen[i].name,
-                    rolle: menschen[i].rolle!,
-                    sitzung: s,
-                    fertig: s.gelesen.contains(menschen[i].rolle),
-                    online: menschen[i].online,
-                    fertigText: l.online_rollen_gelesen,
-                    offenText: l.online_rollen_liest,
-                  ),
                 _Bots(sitzung: s),
               ],
             ),
@@ -93,7 +101,20 @@ class GastgeberGruppenwahl extends StatelessWidget {
           final l = L.of(context);
           final menschen = [for (final g in s.dienst.gaeste) if (g.rolle != null) g];
           final fertig = menschen.where((g) => s.gestimmt.contains(g.rolle)).length;
+          // Am PC steht der Zwischenstand links neben den Karten, sonst darüber.
+          final breit = MRahmen.doppelseite(context);
+          final stand = OnlineWarteNotiz(
+            text: s.alleGestimmt
+                ? s.ui('ui.gruppenwahl.alle')
+                : menschen.isEmpty
+                    ? l.online_wahl_nur_bots
+                    : l.online_wahl_fortschritt(fertig, menschen.length),
+            textKey: const ValueKey('wahl-fortschritt'),
+            gross: true,
+            uhr: !s.alleGestimmt && menschen.isNotEmpty,
+          );
           return PartyRahmen(
+            linkeSpalte: breit ? stand : null,
             marke: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
             titel: s.ui('ui.gruppenwahl.titel'),
             untertitel: l.online_wahl_hinweis,
@@ -103,28 +124,23 @@ class GastgeberGruppenwahl extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                OnlineWarteNotiz(
-                  text: s.alleGestimmt
-                      ? s.ui('ui.gruppenwahl.alle')
-                      : menschen.isEmpty
-                          ? l.online_wahl_nur_bots
-                          : l.online_wahl_fortschritt(fertig, menschen.length),
-                  textKey: const ValueKey('wahl-fortschritt'),
-                  gross: true,
-                  uhr: !s.alleGestimmt && menschen.isNotEmpty,
+                if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
+                MSpalten(
+                  mindestens: 4,
+                  kinder: [
+                    for (var i = 0; i < menschen.length; i++)
+                      _GastZeile(
+                        nr: i,
+                        name: menschen[i].name,
+                        rolle: menschen[i].rolle!,
+                        sitzung: s,
+                        fertig: s.gestimmt.contains(menschen[i].rolle),
+                        online: menschen[i].online,
+                        fertigText: l.online_wahl_abgegeben_kurz,
+                        offenText: l.online_wahl_waehlt,
+                      ),
+                  ],
                 ),
-                const SizedBox(height: MMass.s24),
-                for (var i = 0; i < menschen.length; i++)
-                  _GastZeile(
-                    nr: i,
-                    name: menschen[i].name,
-                    rolle: menschen[i].rolle!,
-                    sitzung: s,
-                    fertig: s.gestimmt.contains(menschen[i].rolle),
-                    online: menschen[i].online,
-                    fertigText: l.online_wahl_abgegeben_kurz,
-                    offenText: l.online_wahl_waehlt,
-                  ),
                 _Bots(sitzung: s),
               ],
             ),

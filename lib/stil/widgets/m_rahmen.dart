@@ -62,6 +62,7 @@ class MRahmen extends StatelessWidget {
     this.linkeSpalte,
     this.einspaltig = false,
     this.buehne = false,
+    this.weit = false,
   });
 
   /// Schlüssel eines Satzes unter den [aktionen], der die Knöpfe erklärt.
@@ -90,6 +91,10 @@ class MRahmen extends StatelessWidget {
   /// für Szenen, die Platz brauchen.
   final bool buehne;
 
+  /// Auf großen Monitoren darf der Inhalt der Doppelseite breiter werden: für Übersichten aus
+  /// Karten, die dann mehr Spalten bekommen. Fließtext bleibt schmal, sonst werden die Zeilen zu lang.
+  final bool weit;
+
   /// Ab dieser Breite wird aus der Seite eine Doppelseite (PC, Steam Deck, großes Tablet quer).
   static const doppelseiteAb = 1100.0;
 
@@ -98,6 +103,10 @@ class MRahmen extends StatelessWidget {
 
   /// Größte Breite des Inhalts auf der Doppelseite.
   static const _inhaltBreit = 820.0;
+  static const _inhaltWeit = 1260.0;
+
+  /// Ab dieser Breite des Inhalts lohnt sich auf [weit]en Seiten eine Spalte mehr.
+  static const mehrSpaltenAb = 1050.0;
 
   /// Liegt die Seite als Doppelseite? Bildschirme mit eigenem breitem Aufbau fragen hier nach.
   static bool doppelseite(BuildContext context) => MediaQuery.sizeOf(context).width >= doppelseiteAb;
@@ -244,7 +253,7 @@ class MRahmen extends StatelessWidget {
     const polster = EdgeInsets.fromLTRB(MMass.s32, MMass.s32, MMass.s24, MMass.s32);
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _spalte + _inhaltBreit + 3 * MMass.s32),
+        constraints: BoxConstraints(maxWidth: _spalte + (weit ? _inhaltWeit : _inhaltBreit) + 3 * MMass.s32),
         child: Padding(
           padding: const EdgeInsets.only(left: MMass.s32),
           child: Row(

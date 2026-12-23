@@ -1238,6 +1238,19 @@
   "@detektei_druck_detektiv_w": {
     "description": "Druckmappe (Kammerspiel), Einstellungen: Ankreuzfeld"
   },
+  "detektei_druck_inhalt": "Das liegt in der Mappe",
+  "@detektei_druck_inhalt": {
+    "description": "Überschrift über den kleinen Blättern, die am PC zeigen, was gedruckt wird"
+  },
+  "detektei_druck_hefte": "{anzahl, plural, one{1 Heft} other{{anzahl} Hefte}}",
+  "@detektei_druck_hefte": {
+    "description": "Zahl der Rollenhefte oder Zusatzhefte auf dem kleinen Blatt",
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
   "detektei_druck_keine": "Zu dieser Akte gibt es keine Druckmappe.",
   "@detektei_druck_keine": {
     "description": "Druckmappe einer Akte ohne Kammerspiel (nur über eine eingetippte Adresse erreichbar)"

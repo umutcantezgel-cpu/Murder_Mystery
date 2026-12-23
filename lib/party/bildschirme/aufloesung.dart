@@ -46,6 +46,7 @@ class AufloesungBildschirm extends StatelessWidget {
             ErzaehlerFeld(
               sitzung: s,
               kennungen: s.erzaehler,
+              nebeneinander: true,
               vorher: (k) => switch (_rolle(k)) {
                 final r? => _Rolle(sitzung: s, rolle: r),
                 null => null,
