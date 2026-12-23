@@ -30,6 +30,6 @@ sich der Code, ändern sich diese Antworten mit.
   operating system“. Apple fragt dann, ob die App in Frankreich erscheint; dort kann eine Erklärung nötig sein.
 
 ## Berechtigungen
-- Android: Internet (Online-Abend) und Vibration (Rückmeldung beim Tippen). Keine Kamera, kein
+- Android: Internet (Online-Abend, Stimmen zum Nachladen) und Vibration (Rückmeldung beim Tippen). Keine Kamera, kein
   Mikrofon, kein Standort, keine Kontakte.
 - iOS: nur beim Sichern einer geteilten Karte in „Fotos“ fragt iOS nach (`NSPhotoLibraryAddUsageDescription`, nur Hinzufügen, kein Lesen der Mediathek); sonst keine Berechtigungsabfragen.

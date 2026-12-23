@@ -3303,6 +3303,78 @@ abstract class L {
   /// **'Lizenzen'**
   String get recht_lizenzen;
 
+  /// Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen der Geschichte'**
+  String get stimmen_titel;
+
+  /// No description provided for @stimmen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.'**
+  String get stimmen_hinweis;
+
+  /// Schalter in der Karte „Stimmen der Geschichte“
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen von selbst laden'**
+  String get stimmen_von_selbst;
+
+  /// Wie viel von den Stimmen auf dem Gerät liegt
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {gesamt} MB geladen'**
+  String stimmen_stand(double da, double gesamt);
+
+  /// Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen werden geladen: {da} von {gesamt} MB'**
+  String stimmen_laeuft(double da, double gesamt);
+
+  /// No description provided for @stimmen_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.'**
+  String get stimmen_fehlen;
+
+  /// No description provided for @stimmen_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade kein Netz. Die App versucht es gleich wieder.'**
+  String get stimmen_kein_netz;
+
+  /// No description provided for @stimmen_kein_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Gerät ist kein Platz mehr für die Stimmen.'**
+  String get stimmen_kein_platz;
+
+  /// No description provided for @stimmen_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Laden'**
+  String get stimmen_laden;
+
+  /// No description provided for @stimmen_alle_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle laden'**
+  String get stimmen_alle_laden;
+
+  /// No description provided for @stimmen_anhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get stimmen_anhalten;
+
+  /// No description provided for @stimmen_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Gerät löschen'**
+  String get stimmen_loeschen;
+
   /// No description provided for @detektei_beitreten_hinweis.
   ///
   /// In de, this message translates to:

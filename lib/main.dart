@@ -11,6 +11,7 @@ import 'app/app_state.dart';
 import 'app/router.dart';
 import 'klang/klang.dart';
 import 'karten/katalog_laden.dart';
+import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'ui/haptics.dart';
@@ -28,6 +29,9 @@ Future<void> main() async {
     final kurz = ansicht.physicalSize.shortestSide / ansicht.devicePixelRatio;
     if (kurz < 600) unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
   }
+
+  // Welche Stimmen auf dem Handy liegen, muss vor dem ersten Vorlesen feststehen.
+  await Stimmlager.instanz.laden();
 
   final meta = await MetaStore.load();
   try {

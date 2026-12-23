@@ -1886,6 +1886,76 @@ class LDe extends L {
   String get recht_lizenzen => 'Lizenzen';
 
   @override
+  String get stimmen_titel => 'Stimmen der Geschichte';
+
+  @override
+  String get stimmen_hinweis =>
+      'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.';
+
+  @override
+  String get stimmen_von_selbst => 'Stimmen von selbst laden';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString von $gesamtString MB geladen';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Stimmen werden geladen: $daString von $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen =>
+      'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'Gerade kein Netz. Die App versucht es gleich wieder.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'Auf dem Gerät ist kein Platz mehr für die Stimmen.';
+
+  @override
+  String get stimmen_laden => 'Laden';
+
+  @override
+  String get stimmen_alle_laden => 'Alle laden';
+
+  @override
+  String get stimmen_anhalten => 'Anhalten';
+
+  @override
+  String get stimmen_loeschen => 'Vom Gerät löschen';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Mit Raumcode oder QR-Code einem Abend beitreten.';
 
