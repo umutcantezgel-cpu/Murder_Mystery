@@ -286,7 +286,7 @@ pw.Widget _wahl(PaketKontext k, int r, WahlText w, double g) {
   );
 }
 
-/// Titel einer Heftseite: groß in Playfair, darunter eine Linie mit Akzent in der Figurenfarbe.
+/// Titel einer Heftseite: groß in der Plakatschrift, darunter eine Linie mit Akzent in der Figurenfarbe.
 pw.Widget _seitenTitel(PaketKontext k, String titel, String rolle) {
   final s = k.stil;
   return pw.Padding(
