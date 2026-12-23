@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -36,6 +37,19 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
   /// Was man sich merken muss, damit es nach einer Pause weitergeht.
   Object get stand;
 
+  /// Der Stand von außen, wie ihn die Seite zuletzt gegeben hat.
+  Object? get vorher;
+
+  /// Stellt alles so hin, wie es in [vorher] steht. Passt der Stand nicht zur
+  /// Aufgabe, bleibt alles, wie es ist.
+  void uebernimm();
+
+  /// Hält gerade jemand etwas fest? Dann wartet ein Stand von außen.
+  bool get beschaeftigt => false;
+
+  /// Kam ein Stand von außen, während hier jemand zog: wie es dabei stand.
+  Object? _dabei;
+
   /// Darf man prüfen?
   bool get bereit => true;
   bool get richtig;
@@ -56,6 +70,37 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
 
   bool get ruhig => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
+  /// Spielt jemand mit, kommt der Stand auch von dort. Wer hier gerade zieht,
+  /// zieht erst zu Ende; danach gilt, was zuletzt gesetzt wurde.
+  @override
+  void didUpdateWidget(T alt) {
+    super.didUpdateWidget(alt);
+    if (vorher case final v? when !ende && !_gleich(v, _zuletzt)) {
+      _zuletzt = v;
+      if (_gleich(v, stand)) return;
+      if (beschaeftigt) {
+        _dabei = stand;
+      } else {
+        _nimm();
+      }
+    }
+  }
+
+  Object? _zuletzt;
+  static bool _gleich(Object? a, Object? b) => a is List && b is List ? listEquals(a, b) : a == b;
+
+  void _nimm() {
+    _dabei = null;
+    uebernimm();
+    lebe();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _zuletzt = vorher;
+  }
+
   @override
   void dispose() {
     _meldungAus?.cancel();
@@ -68,6 +113,7 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
     final dt = ((t - _letzter).inMicroseconds / 1e6).clamp(0.0, 0.05);
     _letzter = t;
     stoss += dt;
+    if (_dabei != null && !beschaeftigt && !ende) _nimm();
     final wach = stoss < 1.6 || --_wach > 0;
     if (!takt(dt) && !wach) {
       _ticker.stop();
@@ -91,7 +137,12 @@ abstract class AufgabeZustand<T extends StatefulWidget> extends State<T> with Si
     if (t != null) _meldungAus = Timer(Duration(seconds: sekunden), () => mounted ? setState(() => meldung = null) : null);
   }
 
-  void merke() => onStand?.call(stand);
+  void merke() {
+    final d = _dabei;
+    _dabei = null;
+    if (d != null && _gleich(d, stand)) return _nimm();
+    onStand?.call(stand);
+  }
 
   /// Erst die geschriebenen Hilfen, dann legt der Tipp selbst Hand an.
   void tipp() {

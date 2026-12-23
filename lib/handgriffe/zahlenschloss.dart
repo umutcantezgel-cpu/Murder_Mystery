@@ -64,12 +64,30 @@ class _ZahlenschlossState extends AufgabeZustand<Zahlenschloss> {
   @override
   ValueChanged<Object>? get onStand => widget.onStand;
   @override
+  Object? get vorher => widget.vorher;
+  @override
   String anleitung(L l) => l.handgriff_raedchen_hilfe;
   int _steht(int i) => _ziel[i].round() % _zeichen.length;
   @override
   Object get stand => [for (var i = 0; i < _n; i++) _steht(i)];
   @override
   bool get richtig => [for (var i = 0; i < _n; i++) _zeichen[_steht(i)]].join() == _loesung;
+
+  @override
+  bool get beschaeftigt => _hand != null;
+
+  @override
+  void uebernimm() {
+    final neu = _vorher();
+    if (neu == null) return;
+    for (var i = 0; i < _n; i++) {
+      // Auf dem kürzeren Weg dorthin.
+      var um = (neu[i].round() - _steht(i)) % _zeichen.length;
+      if (um > _zeichen.length / 2) um -= _zeichen.length;
+      _ziel[i] = _ziel[i].roundToDouble() + um;
+      _fest[i] = _fest[i] && um == 0;
+    }
+  }
 
   @override
   void dispose() {

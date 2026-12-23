@@ -180,6 +180,9 @@ abstract class PinnwandZustand<T extends StatefulWidget> extends AufgabeZustand<
   }
 
   @override
+  bool get beschaeftigt => _amZug != null;
+
+  @override
   bool takt(double dt) {
     var lebt = false;
     for (final s in stuecke) {

@@ -120,6 +120,24 @@ void main() {
     });
   });
 
+  testWidgets('Rädchen und Scheibe drehen sich mit, wenn jemand anderes dreht', (t) async {
+    final fertig = <HandgriffErgebnis>[], staende = <Object>[];
+    await zeigeHandgriff(t, zahlenschlossSzene, onStand: staende.add);
+    await zeigeHandgriff(t, zahlenschlossSzene, stand: [0, 3, 6, 5], onStand: staende.add, onFertig: fertig.add);
+    await warte(t);
+    expect(staende, isEmpty);
+    await t.tap(find.byKey(_pruefen));
+    await warte(t, 45);
+    expect(fertig, hasLength(1));
+
+    await zeigeHandgriff(t, scheibeSzene, stand: [7]);
+    await zeigeHandgriff(t, scheibeSzene, stand: [25], onStand: staende.add);
+    await warte(t);
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await warte(t);
+    expect(staende.last, [0]);
+  });
+
   for (final s in [zahlenschlossSzene, scheibeSzene]) {
     testWidgets('${s['handgriff']}: doppelte Schrift, wenig Bewegung und breiter Schirm', (t) async {
       for (final g in const [Size(360, 640), Size(1280, 720), Size(2560, 1080)]) {

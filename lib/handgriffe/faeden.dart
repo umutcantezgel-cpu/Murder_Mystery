@@ -58,6 +58,8 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
   @override
   ValueChanged<Object>? get onStand => widget.onStand;
   @override
+  Object? get vorher => widget.vorher;
+  @override
   Object get stand => [..._wert];
   @override
   String anleitung(L l) => l.handgriff_faeden_hilfe;
@@ -73,6 +75,20 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
   int get goldAnzahl => _n;
   @override
   String? standText(L l) => l.handgriff_stand(_wert.where((w) => w >= 0).length, _n);
+
+  @override
+  void uebernimm() {
+    final neu = _vorher();
+    if (neu == null) return;
+    _wert.setAll(0, neu);
+    for (var i = 0; i < _n; i++) {
+      stuecke[i].fest = stuecke[i].fest && _wert[i] >= 0 && _rechts[_wert[i]] == _rechts[i];
+    }
+    for (var j = 0; j < _rechts.length; j++) {
+      final i = _wert.indexOf(j);
+      stuecke[_n + j].fest = i >= 0 && stuecke[i].fest;
+    }
+  }
 
   @override
   double get polsterLinks => 15;
