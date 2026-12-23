@@ -64,6 +64,11 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
    mit wenig Betrieb, dann findet kein Gerät mehr in einen Raum. Für den Launch braucht es einen bezahlten Tarif.
 
 ## Auf dem ersten echten Handy ausprobieren
+Aufs Android-Handy kommt das Spiel schon vor dem Play Store: Das Artefakt `android-testfassung` der Aktion
+„Store-Pakete“ enthält `mordakte-test.apk`. Datei auf dem Handy öffnen, dem Browser oder Dateimanager einmal das
+Installieren erlauben, fertig. Eine neuere Testfassung ersetzt die alte, der Spielstand bleibt. Vor dem Installieren
+aus dem Play Store muss sie herunter, denn der Store unterschreibt mit einem anderen Schlüssel.
+
 Das sieht oder hört man im Emulator und im Simulator nicht:
 - **iPhone auf stumm:** Lesen Erzähler und Figuren am Tisch vor, hört man sie trotzdem. Allein bleibt das Spiel stumm.
 - **Eigene Musik läuft:** Ist der Ton im Profil aus, spielt sie beim Öffnen der App weiter.

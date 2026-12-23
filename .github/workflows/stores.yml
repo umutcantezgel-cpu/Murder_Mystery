@@ -88,6 +88,16 @@ jobs:
           path: build/store/*
           if-no-files-found: error
           retention-days: 30
+      # Zum Aufspielen auf ein Handy, solange es das Spiel noch nicht im Play Store gibt.
+      - name: Testfassung bauen
+        run: bash tool/store/testfassung.sh
+      - name: Testfassung sichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-testfassung
+          path: build/store/mordakte-test.apk
+          if-no-files-found: error
+          retention-days: 14
       - uses: ruby/setup-ruby@v1
         if: ${{ inputs.hochladen }}
         with:

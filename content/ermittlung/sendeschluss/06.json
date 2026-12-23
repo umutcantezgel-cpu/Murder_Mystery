@@ -1,0 +1,2026 @@
+{
+ "format": "ermittlung/1",
+ "id": "sendeschluss_06",
+ "akte": "sendeschluss",
+ "nr": 6,
+ "titel": "Siebzehn Proben",
+ "untertitel": "Zwei Dinge sind bewiesen und können nicht beide wahr sein. Siebzehnmal wurde die dunkle Minute geprobt. Lenz setzt eine achtzehnte Probe an und ändert nur eine Kleinigkeit.",
+ "minuten": 60,
+ "start": "am_beraterstuhl",
+ "zeit": "nacht",
+ "braucht": [
+  "sd_stola",
+  "sd_vera_frei",
+  "sd_im_schrei",
+  "sd_wort",
+  "sd_fransen",
+  "sd_karl_frei",
+  "sd_zettel_birne",
+  "sd_tuer",
+  "sd_alibis",
+  "sd_getauscht",
+  "sd_drei",
+  "sd_haelften"
+ ],
+ "nimmt": [
+  "sd_kanaele",
+  "sd_faden",
+  "sd_rueckseite"
+ ],
+ "ende": [
+  "ereignis:e_zwei_tassen"
+ ],
+ "tot": [
+  "quast"
+ ],
+ "vorspann": [
+  "Zehn nach elf. Du sitzt wieder auf deinem Klappstuhl, in dem Rechteck aus Klebeband. Hier darfst du sein. Hier hast du den ganzen Abend gesessen und nichts gesehen.",
+  "Vera Sandows Stola war am Ohrensessel. Vera Sandows Stimme war am anderen Ende des Studios. Zwischen beiden liegen zwölf Meter.",
+  "Eine Stola kann man verleihen. Du hast darüber nachgedacht. Du hast auch darüber nachgedacht, ob man eine Stimme verleihen kann.",
+  "Und dann ist dir aufgefallen, dass du etwas nie gefragt hast. Es ist eine sehr einfache Frage. Du schämst dich ein wenig."
+ ],
+ "abspann": [
+  "Es ist fünf nach halb zwölf. Der Kaffee braucht vier Minuten. Man kann ihn nicht schneller machen, sagt Voss, er hat es versucht.",
+  "Du bist seit zwanzig Jahren bei der Polizei. Du hast nie jemanden angeschrien, und man hat dir das oft vorgeworfen. Heute wirst du es auch nicht tun. Es ist heute genug geschrien worden.",
+  "Du nimmst die beiden Tassen und gehst den Flur hinunter zur Maske. Du gehst langsam, damit nichts überschwappt."
+ ],
+ "neue": [
+  {
+   "id": "karl",
+   "name": "Karl Kessel",
+   "titel": "Brunos Bruder. Kein Gärtner",
+   "look": {
+    "coat": "#2f4a6b",
+    "skin": "#e0b999",
+    "hair": "#6b5a48",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "voss": "am_regiepult",
+  "hedda": "am_mischpult",
+  "enzo": "am_lichtpult",
+  "bruno": "an_kamera_2",
+  "poldi": "am_geraeuschetisch",
+  "vera": "am_papierfarn",
+  "thea": "am_schminktisch",
+  "marlies": "am_schwarzen_brett",
+  "karl": "am_kuehlschrank"
+ },
+ "fakten": [
+  {
+   "id": "sd_keiner_sah",
+   "titel": "Niemand hat Vera schreien gesehen",
+   "text": "Sie schreit immer im Dunkeln. Bei Proben schreit sie nie. Jeder im Haus glaubte, ein anderer hätte es gesehen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_knistert",
+   "titel": "Der Schrei knistert",
+   "text": "Die blinde Dame in Kassel hört ihn jeden Mittwoch. Er ist immer gleich, bis auf den Atem. In der dritten Sekunde knistert er, jedes Mal an derselben Stelle.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_fuenf_schreie",
+   "titel": "Dreimal derselbe Schrei",
+   "text": "Auf Heddas Papierstreifen ist der Schrei in jeder Folge gleich, bis auf das kleinste Knistern. So schreit kein Mensch. So schreit ein Tonband.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "sd_ohne_band",
+   "titel": "„Heute bitte ohne Band“",
+   "text": "Ein Zettel von Quast, in Poldis grauer Schachtel. Vera fand ihn um fünf. Sie verstand ihn so: Heute sollst du vor dem ganzen Land wirklich schreien.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Heute bitte ohne Band. Sie werden sehen, warum. L. Q."
+   ]
+  },
+  {
+   "id": "sd_schrei_band",
+   "titel": "Der Schrei kommt vom Band",
+   "text": "Seit Jahren trägt Veras Stimme ihn nicht mehr. Poldi spielt die Aufnahme aus ihrem ersten Film ein. Heute Abend war es genauso. Der Schrei beweist nicht mehr, wo sie stand.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_neunzehn",
+   "titel": "Vera, neunzehn Jahre alt",
+   "text": "Ein Filmstreifen von neunzehnhunderteinundvierzig. Einmal hat sie den Schrei wirklich geschrien, und einmal hat es jemand gesehen. Seitdem läuft er nur noch vom Band.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "sd_acht_uhr",
+   "titel": "Der Weg um acht Uhr",
+   "text": "Auf Heddas Band geht jemand mit kleinen Absätzen aus der Kulisse ins Studio. Dort klebt sie einen Zettel ans Lichtpult. Dann holt sie etwas Metallenes aus dem Autorenzimmer und geht denselben Weg zurück. Um diese Zeit saß in der Kulisse nur Vera.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_dolch_korb",
+   "titel": "Der Theaterdolch im Waschkorb",
+   "text": "Er lag unter der Zuschauerpost. Daneben ein Brief, aus dem Enzos Zettel gerissen wurde. An diesem Korb saß den ganzen Tag nur Vera.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "sd_behnke",
+   "titel": "Veras Antwort an Frau Behnke",
+   "text": "Geschrieben nach neun Uhr, neben dem Toten. Sie hätte ihn auch wegwerfen können.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Liebe Frau Behnke, danke für Ihren Brief. Nein, ich habe keine Angst im Dunkeln.",
+    "Ich antworte Ihnen leider nur auf die Hälfte. Die andere habe ich heute abgerissen. Ich brauchte Papier.",
+    "Das war nicht recht von mir, und es war nicht das Schlimmste. Ihre Vera Sandow"
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile gehört zu Enzos Zettel?",
+    "loesung": [
+     1
+    ],
+    "text": "Sie hat einer Fremden geschrieben, was sie getan hat. Nicht alles. Aber sie hat angefangen. Man schreibt so etwas nur, wenn man möchte, dass jemand es liest.",
+    "gibt": [
+     "sd_gestand"
+    ]
+   }
+  },
+  {
+   "id": "sd_gestand",
+   "titel": "Sie hat schon angefangen",
+   "text": "Vera will nicht davonkommen. Sie weiß nur nicht, wem sie es sagen kann.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "sd_minute",
+   "titel": "Die Minute ohne den Schrei",
+   "text": "Vera ging im Dunkeln an Karl vorbei zum Sessel und kam unter ihrem eigenen Schrei zurück. Als das Licht anging, stand sie auf ihrem Punkt und zog die Stola fest.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "sd_vera",
+   "titel": "Vera Sandow",
+   "text": "Sie hat Leopold Quast getötet. Sie hatte Angst, heute vor vierzehn Millionen Menschen wirklich schreien zu müssen. Den Umschlag mit seinem letzten Blatt muss sie noch haben.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "telefon",
+   "ort": "pfoertnertisch",
+   "titel": "Herrn Knopps Telefon",
+   "text": [
+    "Du wählst das Fernamt. „Kassel, ein Krankenhaus“, sagst du. „Eine Dame, die gut hört.“",
+    "„Sind Sie der Mensch, der durchs Bild gelaufen ist?“, fragt das Fernamt. „Bleiben Sie dran. Das mach ich gern.“"
+   ],
+   "wenn": [
+    "ereignis:e_keiner"
+   ],
+   "handgriffe": [
+    {
+     "id": "kassel",
+     "text": "Mit der Dame in Kassel sprechen",
+     "zeilen": [
+      "„Ich habe gewartet“, sagt die helle Stimme. „Ich dachte mir: Irgendwann fragt einer nach dem Schrei.“",
+      {
+       "wer": "ich",
+       "text": "Was ist mit dem Schrei?"
+      },
+      "„Er ist jede Woche gleich. Auf den Atem genau. In der dritten Sekunde knistert er ein bisschen, wie Papier im Ofen. Ich dachte, das muss so sein. Wie beim Glockenspiel am Rathaus.“",
+      "Du hörst eine Weile auf die Leitung. Zweihundertfünfzig Kilometer Draht im Frost.",
+      "„Wissen Sie“, sagt sie, „sonst sprechen Menschen nie zweimal gleich. Nicht einmal Guten Morgen.“"
+     ],
+     "gibt": [
+      "sd_knistert"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "streifen",
+   "ort": "tonbandmaschine",
+   "titel": "Drei Mittwoche auf Papier",
+   "text": [
+    "Dünnes Papier, eine zittrige Linie in blauer Tinte. Jeder Streifen ist eine Minute aus einer anderen Woche."
+   ],
+   "wenn": [
+    "m_streifen"
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleichen",
+     "text": "Die Streifen vergleichen",
+     "zeilen": [
+      "Du legst sie übereinander und hältst sie gegen die Lampe. Die Schritte passen nicht. Der Wind passt nicht. Der Schrei liegt auf dem Schrei, als hätte man ihn abgepaust."
+     ],
+     "gibt": [
+      "sd_fuenf_schreie"
+     ],
+     "raetsel": "r_streifen"
+    }
+   ]
+  },
+  {
+   "id": "punkt",
+   "ort": [
+    4.5,
+    14.5
+   ],
+   "titel": "Der weiße Punkt",
+   "text": [
+    "Ein Kreis aus Klebeband, so groß wie ein Teller. „Vera“ steht darin. Rundherum ist das Linoleum stumpf und zerkratzt. Im Kreis ist es fast neu."
+   ],
+   "wenn": [
+    "ereignis:e_keiner"
+   ],
+   "handgriffe": [
+    {
+     "id": "stehen",
+     "text": "Sich auf den Punkt stellen",
+     "zeilen": [
+      "Von hier sieht man alles. Poldis Hände, die Tasten, den Hebel, Enzos Rücken. Man sieht genau, wann die anderen wegschauen. Man hätte sehr viel Zeit, das zu lernen. Fünf Mittwoche lang."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ablauf",
+   "ort": "regiepult",
+   "titel": "Der Ablauf am Regiepult",
+   "text": [
+    "Sechs Streifen Papier. Voss hat sie heute Abend vor Wut abgerissen und danach geglättet und nach Größe geordnet."
+   ],
+   "wenn": [
+    "m_erlaubt"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Die Streifen in die richtige Reihe bringen",
+     "zeilen": [
+      "Voss liest es zweimal und nickt. „Sechzig Sekunden“, sagt er. „Diesmal ohne Husten.“"
+     ],
+     "gibt": [
+      "m_ablauf"
+     ],
+     "wenn": [
+      "!raetsel:r_ablauf"
+     ],
+     "raetsel": "r_ablauf"
+    }
+   ]
+  },
+  {
+   "id": "erster_film",
+   "ort": "schneidetisch",
+   "titel": "Der Schneidetisch im Archiv",
+   "text": [
+    "Jemand hat eine Dose herausgelegt und daneben eine Lupe. Auf dem Deckel steht: „Der letzte Zug. Neunzehnhunderteinundvierzig.“ Bruno hatte heute Abend offenbar denselben Gedanken wie du."
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen",
+     "text": "Den Filmstreifen gegen das Licht halten",
+     "zeilen": [
+      "Vier Sekunden sind sechsundneunzig kleine Bilder. Auf jedem ist dasselbe Mädchen in einem hellen Kleid. Zuerst ist ihr Mund zu. Dann geht er auf, Bild für Bild, und ihre Augen werden so groß, dass du die Lupe weglegst.",
+      "Am Rand läuft die Tonspur mit. In der dritten Sekunde ist ein Kratzer."
+     ],
+     "gibt": [
+      "sd_neunzehn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band8",
+   "ort": "mischpult",
+   "titel": "Das Band von acht Uhr",
+   "text": [
+    "Hedda hat es schon eingelegt. Sie hat drei Mikrofone übereinandergelegt: Flur, Studio und Kulisse. „Man hört das Haus von oben“, sagt sie. „Wie eine Katze auf dem Dach.“"
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Zuhören, wer da geht",
+     "zeilen": [
+      "Du nimmst den Bleistift aus dem Mund. Sie war keine vier Minuten fort. Als Herr Knopp sich verabschiedete, ging sie mit dem Brieföffner unter der Stola an allen vorbei. Marlies hat vermutlich „Guten Abend“ gesagt."
+     ],
+     "gibt": [
+      "sd_acht_uhr"
+     ],
+     "raetsel": "r_acht"
+    }
+   ]
+  },
+  {
+   "id": "korb",
+   "ort": "am_papierfarn",
+   "titel": "Veras Waschkorb",
+   "text": [
+    "Obenauf liegen vierzig fertige Antworten, keine davon zugeklebt. Du stehst eine Weile davor. Es ist etwas anderes, eine Schublade zu durchsuchen als das hier."
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Unter die Briefe greifen",
+     "zeilen": [
+      "Der Dolch aus Blech wiegt fast nichts. Du drückst auf die Spitze, und die Klinge rutscht brav in den Griff. Er hätte niemandem wehgetan. Dafür war er gebaut."
+     ],
+     "gibt": [
+      "sd_dolch_korb"
+     ],
+     "raetsel": "r_korb"
+    },
+    {
+     "id": "lesen",
+     "text": "Den obersten Brief lesen",
+     "zeilen": [
+      "„Liebe Frau Behnke“, steht darauf. Du liest ihn im Stehen. Beim zweiten Absatz setzt du dich hin."
+     ],
+     "gibt": [
+      "sd_behnke"
+     ],
+     "wenn": [
+      "griff:korb.suchen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stuhl",
+   "ort": "beraterstuhl",
+   "titel": "Dein Klappstuhl",
+   "text": [
+    "Du nimmst Salzstreuer aus der Kantine, einen Radiergummi und einen Knopf. Damit baust du das Studio auf dem Boden nach. Es ist die Methode, über die in Kriminalserien immer gelacht wird."
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen",
+     "text": "Die sechzig Sekunden nachstellen",
+     "zeilen": [
+      "Vor dem Schrei bleiben zehn Sekunden, in denen man nichts hört. So lange braucht man, um einen Umschlag aus einer Innentasche zu ziehen. Dann hat sie gewartet. Auf sich selbst, mit neunzehn."
+     ],
+     "gibt": [
+      "sd_minute"
+     ],
+     "raetsel": "r_minute6"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo poliert den großen Hebel. Er hat ihn heute schon viermal poliert."
+   ],
+   "themen": [
+    {
+     "id": "enzo_gesehen",
+     "frage": "Haben Sie Vera schon einmal schreien gesehen?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Jeden Mittwoch!"
+      },
+      {
+       "wer": "ich",
+       "text": "Gesehen."
+      },
+      "Er macht den Mund auf. Er sieht zum Hebel. Er macht den Mund wieder zu.",
+      {
+       "wer": "enzo",
+       "text": "Es ist dunkel. Ich mache es ja selbst dunkel. Aber Bruno! Bruno hat eine Kamera."
+      }
+     ],
+     "gibt": [
+      "m_s1"
+     ]
+    },
+    {
+     "id": "enzo_proben",
+     "frage": "Und bei den siebzehn Proben?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Da sagt Poldi immer: Und hier schreit Vera. Sie schont die Stimme. Der große Caruso hat bei Proben auch nur gesummt."
+      }
+     ]
+    },
+    {
+     "id": "enzo_licht",
+     "frage": "Können Sie etwas tun, das Sie noch nie getan haben?",
+     "zeilen": [
+      "Du sagst es ihm ins Ohr. Er hört zu. Dann nimmt er beide Handschuhe ab.",
+      {
+       "wer": "enzo",
+       "text": "Nicht herunterziehen? Siebzehnmal habe ich geübt, und beim achtzehnten Mal soll ich nicht herunterziehen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Können Sie das?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Es wird das Schwerste, was ich je gemacht habe."
+      }
+     ],
+     "gibt": [
+      "m_licht"
+     ],
+     "wenn": [
+      "verhoer:v_poldi"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Den Film gibt es noch nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "person": "bruno",
+   "gruss": [
+    "Bruno putzt eine Linse. Er sieht zum ersten Mal heute aus wie jemand, der danach schlafen kann."
+   ],
+   "themen": [
+    {
+     "id": "bruno_gesehen",
+     "frage": "Haben Sie Vera schreien gesehen?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Klappe zu. Wenn's dunkel ist, ist die Klappe zu."
+      },
+      "Er denkt nach. „Thea“, sagt er. „Thea sieht jedes Gesicht.“"
+     ],
+     "gibt": [
+      "m_s2"
+     ]
+    },
+    {
+     "id": "bruno_bruder",
+     "frage": "Wie geht es Karl?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Isst. Und hat dem Kühlschrank das Brummen abgewöhnt."
+      },
+      "Er überlegt und fügt noch etwas hinzu. „Mit einem Löffel“, sagt er."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bruno",
+     "text": "Zu weit weg."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "person": "thea",
+   "gruss": [
+    "Thea steckt Haarnadeln in ein Kissen. Es sieht aus wie ein Igel mit Sorgen."
+   ],
+   "themen": [
+    {
+     "id": "thea_gesehen",
+     "frage": "Haben Sie Vera schreien gesehen?",
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Ich? Ich bin doch hier drüben. Ich seh sie danach. Da ist nie was verschmiert. Kein Lippenstift, keine Träne, gar nix."
+      },
+      "Sie hält eine Nadel in der Luft.",
+      {
+       "wer": "thea",
+       "text": "Komisch, wenn man das so sagt. Fragen Sie mal Marlies. Die guckt immer auf den Bildschirm."
+      }
+     ],
+     "gibt": [
+      "m_s3"
+     ]
+    },
+    {
+     "id": "thea_puder",
+     "frage": "Was macht ein richtiger Schrei mit einem Gesicht?",
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Der macht zehn Minuten Arbeit."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thea",
+     "text": "Da muss ich passen. Und ich pass sonst nie."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies hat das Schwarze Brett aufgeräumt. Alle Zettel hängen gerade. Man kann jetzt keinen davon mehr finden."
+   ],
+   "themen": [
+    {
+     "id": "marlies_gesehen",
+     "frage": "Haben Sie Vera schreien gesehen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich halte mir immer die Augen zu. Es ist doch so schrecklich! Aber Herr Voss sieht alles. Er hat drei Uhren und zwei Bildschirme."
+      }
+     ],
+     "gibt": [
+      "m_s4"
+     ]
+    },
+    {
+     "id": "marlies_stimme",
+     "frage": "Kann man eine Stimme verlieren?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Oh ja. Meine Lehrerin hat sie verloren, von einem Tag auf den andern. Man hat ihr Blumen geschickt, wie bei einer Beerdigung. Danach hat sie Hüte verkauft."
+      },
+      "Sie fasst sich an den Hals. Du siehst, dass sie manchmal davon träumt."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Es folgt eine kurze Pause mit Musik."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "person": "voss",
+   "gruss": [
+    "Voss lässt den Ersatzfilm zum vierten Mal laufen. Er kennt inzwischen die Stellen, an denen er gut ist."
+   ],
+   "themen": [
+    {
+     "id": "voss_gesehen",
+     "frage": "Haben Sie Vera schreien gesehen?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Ich habe diesen Schrei fünfmal gesendet. Vier Sekunden, auf die Zehntel."
+      },
+      {
+       "wer": "ich",
+       "text": "Gesehen, Voss."
+      },
+      "Er dreht sich zum Bildschirm um. Dort ist gerade nichts zu sehen. „Nein“, sagt er langsam."
+     ],
+     "gibt": [
+      "m_s5"
+     ]
+    },
+    {
+     "id": "voss_zehntel",
+     "frage": "Auf die Zehntel genau? Jedes Mal?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Ich habe sie immer dafür bewundert. Enzo braucht mal sechzig, mal einundsechzig. Poldi ist nach dem Essen langsamer. Vera nie."
+      }
+     ],
+     "wenn": [
+      "m_s5"
+     ]
+    },
+    {
+     "id": "voss_probe",
+     "frage": "Ich möchte eine Probe. Die dunkle Minute, mit allen.",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Eine achtzehnte. Ohne Autor."
+      },
+      "Er nimmt die Stoppuhr, wischt sie am Ärmel ab und stellt sie auf null.",
+      {
+       "wer": "voss",
+       "text": "Der Ablauf hängt am Pult. Jemand hat ihn heruntergerissen, vor Wut. Ich weiß auch, wer."
+      }
+     ],
+     "gibt": [
+      "m_erlaubt"
+     ],
+     "wenn": [
+      "verhoer:v_poldi"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "voss",
+     "text": "Dafür habe ich keine Zeit im Plan."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "person": "vera",
+   "gruss": [
+    "Vera adressiert einen Umschlag. Ihre Schrift ist sehr schön und seit ein paar Zeilen ein wenig schief."
+   ],
+   "themen": [
+    {
+     "id": "vera_bitte",
+     "frage": "Schreien Sie einmal für mich.",
+     "zeilen": [
+      "Der Füller bleibt stehen. Ein Tropfen Tinte fällt auf „Kassel“ oder auf „Kiel“. Man kann es jetzt nicht mehr lesen.",
+      {
+       "wer": "vera",
+       "text": "Um diese Uhrzeit? Neben einem Toten? Das wäre doch sehr geschmacklos, Lenz."
+      },
+      "Es ist eine gute Antwort. Es ist keine Antwort auf deine Bitte."
+     ]
+    },
+    {
+     "id": "vera_neunzehn",
+     "frage": "Der erste Film. Wie war das damals?",
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Der Tonmeister hat geweint. Sie mussten es nur einmal drehen. Ich habe danach gelacht, stellen Sie sich das vor. Ich dachte, ich könnte das jetzt immer."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_keiner_sah"
+     ],
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Nein. Es ist ja dunkel."
+      },
+      "Sie sagt es wie etwas, wofür sie dankbar ist."
+     ]
+    },
+    {
+     "fakt": [
+      "sd_fransen"
+     ],
+     "zeilen": [
+      "Sie sieht an sich herunter und zählt die Fransen mit dem Daumen. Bei der neunten hört sie auf.",
+      {
+       "wer": "vera",
+       "text": "Man bleibt so leicht irgendwo hängen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "vera",
+     "text": "Heute bitte nur noch leichte Fragen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda hat die Kopfhörer um den Hals hängen. Sie sieht dich an, als wüsste sie, welche Schublade du gleich aufmachen willst."
+   ],
+   "themen": [
+    {
+     "id": "hedda_folgen",
+     "frage": "Haben Sie die Bänder der alten Folgen noch?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Ich habe etwas Besseres. Das Gerät dort schreibt mit. Laut ist breit, leise ist schmal. Man sieht jeden Mittwoch auf einem Streifen Papier."
+      },
+      "Sie legt drei Streifen auf die Bandmaschine, einen unter den anderen. Sie legt sie genau untereinander. Dann nimmt sie die Hände weg."
+     ],
+     "gibt": [
+      "m_streifen"
+     ],
+     "wenn": [
+      "sd_knistert"
+     ]
+    },
+    {
+     "id": "hedda_wusste",
+     "frage": "Seit wann wissen Sie es?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Seit dem ersten Mittwoch."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie haben nichts gesagt."
+      },
+      {
+       "wer": "hedda",
+       "text": "Sie haben mich gefragt, wo alle waren. Sie haben mich nicht gefragt, was ich höre."
+      },
+      "Es stimmt. Du siehst in deinem Dienstbuch nach, und es stimmt.",
+      {
+       "wer": "hedda",
+       "text": "Und es war nicht mein Geheimnis. Es ist übrigens ein sehr gutes Band."
+      }
+     ],
+     "wenn": [
+      "sd_fuenf_schreie"
+     ]
+    },
+    {
+     "id": "hedda_probe",
+     "frage": "Nehmen Sie die Probe auf?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Ich nehme alles auf."
+      }
+     ],
+     "wenn": [
+      "verhoer:v_poldi"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Da ist nur Grundrauschen."
+    }
+   ]
+  },
+  {
+   "person": "poldi",
+   "gruss": [
+    "Poldi hat alle Geräusche in einer Reihe aufgestellt. Nur die graue Schachtel steht für sich, mit dem Deckel nach unten."
+   ],
+   "themen": [
+    {
+     "id": "poldi_platz",
+     "frage": "Ihr Nachbarplatz. Der weiße Punkt.",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Da steht die Vera."
+      },
+      {
+       "wer": "ich",
+       "text": "Stand sie heute da?"
+      },
+      {
+       "wer": "poldi",
+       "text": "Beim ersten Schritt war es noch warm neben mir."
+      },
+      "Er sagt nicht, wie es beim zweiten war."
+     ]
+    },
+    {
+     "id": "poldi_wien",
+     "frage": "Was haben Sie in Wien gemacht?",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Theater. Donner, Regen, Pferde. Und eines Abends, da war eine junge Frau, die hat geschrien, dass im dritten Rang das Licht ausgegangen ist. So was hört man einmal im Leben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "poldi",
+     "text": "Das klingt mir zu dünn."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_poldi"
+   ]
+  },
+  {
+   "person": "poldi",
+   "gruss": [
+    "Poldi hat die graue Schachtel umgedreht. Jetzt kann man lesen, was auf dem Deckel steht: „Schrei Vera, laut.“"
+   ],
+   "themen": [
+    {
+     "id": "poldi_zettel",
+     "frage": "War heute noch etwas in der Schachtel?",
+     "zeilen": [
+      "Er dreht sich um, bevor er antwortet. So sagt er es wenigstens niemandem ins Gesicht.",
+      {
+       "wer": "poldi",
+       "text": "Ein Zettel vom Leopold. „Heute bitte ohne Band.“ Um fünf hat sie ihn gefunden. Sie hat ihn gelesen und die Schachtel wieder zugemacht, so leise, wie man eine Tür zumacht."
+      }
+     ],
+     "gibt": [
+      "sd_ohne_band"
+     ]
+    },
+    {
+     "id": "poldi_danach",
+     "frage": "Was hat sie gesagt?",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "„Dann muss ich es heute wohl selbst tun.“ Ich hab gedacht, sie meint das Schreien."
+      }
+     ],
+     "wenn": [
+      "sd_ohne_band"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "poldi",
+     "text": "Heut nicht mehr, bittschön."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_poldi"
+   ],
+   "id": "poldi#2"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hält noch immer den Hebel fest. Er hat vergessen, wie man loslässt."
+   ],
+   "themen": [
+    {
+     "id": "enzo_gut",
+     "frage": "Das war sehr hell.",
+     "zeilen": [
+      "Er lacht, und dann rutscht ihm das Lachen weg.",
+      {
+       "wer": "enzo",
+       "text": "Ich habe sie bewundert, wissen Sie. Jeden Mittwoch. Ich habe das Licht ausgemacht und gedacht: Jetzt hört ganz Deutschland, wie groß sie ist. Und sie stand daneben und war ganz klein."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Kein Film mehr heute."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "bruno",
+   "gruss": [
+    {
+     "wer": "bruno",
+     "text": "Hab's gesehen. Durch den Sucher."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bruno_mund",
+     "frage": "Was haben Sie gesehen?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Dass sie's mitgezählt hat. Eins, zwei, knister, vier."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bruno",
+     "text": "Film ist zu Ende."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "bruno#2"
+  },
+  {
+   "person": "voss",
+   "gruss": [
+    "Voss hat die Tür zur Tonkabine zugemacht. Er spricht leise.",
+    {
+     "wer": "voss",
+     "text": "Vier Sekunden Band. Dann hatte sie die ganze Minute frei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "voss_senden",
+     "frage": "Senden Sie es nicht.",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Ich sende um Mitternacht einen Schluss oder gar nichts. Was Sie mir bringen, das lese ich vor. Aber bringen Sie mir das Richtige, Lenz."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "voss",
+     "text": "Ich zähle gerade."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "voss#2"
+  },
+  {
+   "person": "thea",
+   "gruss": [
+    "Thea kämmt Vera die Haare. Sie macht das sehr langsam und ohne Grund."
+   ],
+   "themen": [
+    {
+     "id": "thea_trost",
+     "frage": "Wie geht es ihr?",
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Kalt ist ihr. Und wissen Sie, was sie gesagt hat? „Jetzt ist es auch schon egal.“ Wegen so einem Band! Ich hab ihr gesagt: Kindchen, ich mal seit zwanzig Jahren Leuten Gesichter auf. Das merkt auch keiner."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thea",
+     "text": "Lassen Sie sie noch einen Moment."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "thea#2"
+  },
+  {
+   "person": "vera",
+   "gruss": [
+    "Vera sitzt vor dem Spiegel mit den vielen Glühbirnen. Sie sieht nicht hinein."
+   ],
+   "themen": [
+    {
+     "id": "vera_jetzt",
+     "frage": "Ich komme gleich wieder zu Ihnen.",
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Ja. Das habe ich mir gedacht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "vera",
+     "text": "Gleich, Lenz."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "vera#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies putzt sich die Nase mit der Rückseite eines Dienstplans."
+   ],
+   "themen": [
+    {
+     "id": "marlies_mut",
+     "frage": "Warum weinen Sie?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Weil sie nicht einmal so getan hat, als ob. Sie hat einfach dagestanden. Ich könnte das nicht. Ich tue immer als ob."
+      },
+      "Sie sieht dich an und macht den Mund auf. Dann macht sie ihn wieder zu. Du denkst, es ist wegen Vera."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Wir melden uns gleich wieder."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "karl",
+   "gruss": [
+    "Karl hat den Kühlschrank auseinandergenommen und wieder zusammengesetzt. Eine Schraube ist übrig. Er hat sie auf ein Tellerchen gelegt, falls der Kühlschrank sie vermisst."
+   ],
+   "themen": [
+    {
+     "id": "karl_stola",
+     "frage": "Sie haben die Stola heute Abend gesehen.",
+     "zeilen": [
+      {
+       "wer": "karl",
+       "text": "Ja."
+      },
+      {
+       "wer": "ich",
+       "text": "Und nichts gesagt."
+      },
+      {
+       "wer": "karl",
+       "text": "Drei Jahre lang haben alle gewusst, dass ich es war. Ich zeig auf keinen mehr. Das müssen Sie allein machen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "karl",
+     "text": "Weiß ich nicht."
+    }
+   ]
+  },
+  {
+   "person": "poldi",
+   "gruss": [
+    "Poldi hat das Band aus der Maschine genommen. Er hält es in beiden Händen und weiß nicht, wohin damit."
+   ],
+   "themen": [
+    {
+     "id": "poldi_wort",
+     "frage": "Sie haben Ihr Wort gehalten.",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Hab ich. Kein Wort hab ich gesagt. Und jetzt schauen Sie, was es angerichtet hat, das Nichtssagen."
+      },
+      "Er setzt sich auf die Kieskiste. Es knirscht hell.",
+      {
+       "wer": "poldi",
+       "text": "Wenn ich ihr einmal gesagt hätt: Kind, die Leut lieben dich auch leise. Nur einmal. Das wär kein großer Satz gewesen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "poldi",
+     "text": "Lassen S' mich. Ich hör grad, wie's still ist."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "id": "poldi#3"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_poldi",
+   "person": "poldi",
+   "titel": "Ein Wort aus Wien",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "poldi",
+       "text": "Fragen Sie nur. Aber ich sag's Ihnen gleich: Ich hab ein Wort gegeben, und das ist älter als Sie."
+      }
+     ],
+     "hilfe": "Er sagt, dass sie jeden Mittwoch neben ihm schreit. Heddas Streifen sagen etwas anderes.",
+     "behauptungen": [
+      {
+       "text": "In der grauen Schachtel ist ein altes Geräusch.",
+       "mehr": [
+        {
+         "wer": "poldi",
+         "text": "Ein sehr altes. Von neunzehnhunderteinundvierzig."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Die Vera schreit jeden Mittwoch, gleich hier neben mir.",
+       "mehr": [
+        {
+         "wer": "poldi",
+         "text": "Vier Sekunden. Und jedes Mal steh ich im Kies und krieg eine Gänsehaut."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "poldi",
+         "text": "Dreimal gleich. Ja. Papier lügt schlecht. Ich übrigens auch, ich hab's nie gelernt."
+        }
+       ],
+       "bricht": [
+        "sd_fuenf_schreie"
+       ]
+      },
+      {
+       "text": "Ich mach nur Schritte und drück auf Tasten.",
+       "mehr": [
+        {
+         "wer": "poldi",
+         "text": "Tasten? Hab ich Tasten gesagt? Klinken. Ich hab Klinken gemeint."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "poldi",
+       "text": "Ich hab nichts gesagt. Merken Sie sich das. Sie haben es auf einem Papier gelesen."
+      }
+     ],
+     "hilfe": "Er schützt sie noch immer. Zeig ihm, was über Karls Hand gestrichen ist.",
+     "behauptungen": [
+      {
+       "text": "Einer Frau die Stimme zu lassen, das ist kein Verbrechen.",
+       "mehr": [
+        {
+         "wer": "poldi",
+         "text": "Nein. Das ist das Anständigste, was ich im Leben getan hab. Bis heut Abend hab ich das geglaubt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Heut war es genau wie immer. Sie ist hier gestanden.",
+       "mehr": [
+        {
+         "wer": "poldi",
+         "text": "Wo soll sie denn sonst gewesen sein?"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "poldi",
+         "text": "Die Fransen. Beim Sessel. Jesus. Und ich hab ihr das Band dazu gespielt."
+        }
+       ],
+       "bricht": [
+        "sd_stola"
+       ]
+      },
+      {
+       "text": "Ich kann Ihnen nicht sagen, was ich versprochen hab.",
+       "mehr": [
+        {
+         "wer": "poldi",
+         "text": "Nicht einmal, dass ich's nicht sagen kann. Das war jetzt schon zu viel."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "sd_fuenf_schreie",
+    "sd_keiner_sah"
+   ],
+   "gibt": [
+    "m_poldi_bereit"
+   ],
+   "falsch": [
+    {
+     "wer": "poldi",
+     "text": "Das ist ein schöner Zettel, aber er macht kein Geräusch."
+    },
+    {
+     "wer": "poldi",
+     "text": "Hören Sie auf mein altes Ohr: Das ist eine falsche Fährte."
+    }
+   ],
+   "abbruch": [
+    "Er tritt in den Kies, bis du dein eigenes Wort nicht mehr verstehst. Dann bleibt er stehen und ist außer Atem. „Noch einmal“, sagt er."
+   ],
+   "ende": [
+    "Er zieht beide Schuhe aus, den roten und den schwarzen, und stellt sie nebeneinander. Er sieht plötzlich aus wie ein alter Mann in Socken.",
+    {
+     "wer": "poldi",
+     "text": "Ich hab versprochen, dass ich's keinem sag. Das halt ich. Aber wenn hier eine Probe ist, mein Lieber, dann mach ich meine Arbeit. Wie jeden Mittwoch. Vom Arbeiten war nie die Rede."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_streifen",
+   "art": "handgriff",
+   "titel": "Dreimal derselbe Schrei",
+   "text": [],
+   "hilfen": [
+    "Die drei Stellen liegen genau untereinander."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Dreimal derselbe Schrei",
+    "auftrag": "Such die Stelle, an der es knistert.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "funde": [
+     {
+      "was": "kratzer",
+      "x": 68,
+      "y": 24,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "eins",
+      "name": "Folge drei",
+      "text": "Ein winziger Zacken in der dritten Sekunde."
+     },
+     {
+      "was": "kratzer",
+      "x": 68,
+      "y": 50,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "zwei",
+      "name": "Folge vier",
+      "text": "Derselbe Zacken. Dieselbe Sekunde."
+     },
+     {
+      "was": "kratzer",
+      "x": 68,
+      "y": 76,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "drei",
+      "name": "Folge fünf",
+      "text": "Noch einmal. Eine Kehle knistert nicht dreimal an derselben Stelle. Ein altes Band schon."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tassenrand",
+      "x": 26,
+      "y": 62,
+      "gross": 1.1,
+      "text": "Ein Kaffeerand. Laut Beschriftung stammt er vom vierten Januar, neun Uhr zwölf. Hedda schreibt alles auf."
+     },
+     {
+      "was": "bleistift",
+      "x": 30,
+      "y": 32,
+      "gross": 1.2,
+      "dreh": 30,
+      "text": "Ein sehr spitzer Bleistift."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_ablauf",
+   "art": "reihe",
+   "titel": "Die dunkle Minute, Sekunde für Sekunde",
+   "text": [
+    "In dieser Reihenfolge lief es siebzehnmal."
+   ],
+   "hilfen": [
+    "Erst geht jemand, dann öffnet jemand. Danach zieht es.",
+    "Der Schrei kommt kurz vor dem Licht."
+   ],
+   "geloest": [],
+   "teile": [
+    "Enzo zieht den Hebel herunter",
+    "Acht Schritte im Kies",
+    "Eine Tür geht auf",
+    "Wind vom Meer",
+    "Der Schrei, vier Sekunden",
+    "Enzo schiebt den Hebel hinauf"
+   ]
+  },
+  {
+   "id": "r_acht",
+   "art": "handgriff",
+   "titel": "Wer geht da um acht?",
+   "text": [],
+   "hilfen": [
+    "Papier raschelt im Studio. Dort klebte bald darauf ein Zettel am Lichtpult.",
+    "Es quietscht zweimal: einmal hinein und einmal heraus."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Wer geht da um acht?",
+    "auftrag": "Fang in der Kulisse an. Wohin ging sie?",
+    "handgriff": "schritte",
+    "hoerer": "halle",
+    "weg": [
+     "kulisse",
+     "studio",
+     "flur",
+     "autoren",
+     "flur",
+     "studio",
+     "kulisse"
+    ],
+    "gang": {
+     "takt": 0.5,
+     "schrittweite": 0.65
+    },
+    "raeume": [
+     {
+      "id": "studio",
+      "name": "Studio",
+      "boden": "teppich",
+      "x": 0,
+      "y": 0,
+      "b": 12,
+      "h": 6
+     },
+     {
+      "id": "kulisse",
+      "name": "Kulisse",
+      "boden": "holz",
+      "x": 12,
+      "y": 0,
+      "b": 6,
+      "h": 6
+     },
+     {
+      "id": "maske",
+      "name": "Maske",
+      "boden": "stein",
+      "x": 18,
+      "y": 0,
+      "b": 5,
+      "h": 6
+     },
+     {
+      "id": "flur",
+      "name": "Flur",
+      "boden": "teppich",
+      "x": 0,
+      "y": 6,
+      "b": 23,
+      "h": 2
+     },
+     {
+      "id": "autoren",
+      "name": "Autorenzimmer",
+      "boden": "holz",
+      "x": 0,
+      "y": 8,
+      "b": 6,
+      "h": 4
+     },
+     {
+      "id": "halle",
+      "name": "Halle",
+      "boden": "stein",
+      "x": 6,
+      "y": 8,
+      "b": 6,
+      "h": 4
+     },
+     {
+      "id": "kantine",
+      "name": "Kantine",
+      "boden": "stein",
+      "x": 12,
+      "y": 8,
+      "b": 6,
+      "h": 4
+     }
+    ],
+    "tueren": [
+     {
+      "von": "studio",
+      "nach": "kulisse",
+      "art": "offen"
+     },
+     {
+      "von": "kulisse",
+      "nach": "maske",
+      "art": "tuer"
+     },
+     {
+      "von": "maske",
+      "nach": "flur",
+      "art": "tuer"
+     },
+     {
+      "von": "studio",
+      "nach": "flur",
+      "art": "tuer"
+     },
+     {
+      "von": "flur",
+      "nach": "autoren",
+      "art": "schwelle"
+     },
+     {
+      "von": "flur",
+      "nach": "halle",
+      "art": "glas"
+     },
+     {
+      "von": "flur",
+      "nach": "kantine",
+      "art": "vorhang"
+     }
+    ],
+    "unterwegs": [
+     {
+      "klang": "blatt",
+      "text": "Papier raschelt",
+      "bei": 1
+     },
+     {
+      "klang": "schublade",
+      "text": "Metall auf Holz",
+      "bei": 3
+     }
+    ],
+    "notizen": [
+     "Im Studio und im Flur liegt Linoleum. Darauf klingt jeder Schritt weich.",
+     "Die Tür zum Autorenzimmer quietscht."
+    ],
+    "frage": "Was weißt du jetzt über diese Schritte?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Klein, leicht, mit Absatz"
+     },
+     {
+      "text": "Schwer, mit Gummisohlen",
+      "warum": "Gummi hört man kaum. Das hier klickt."
+     },
+     {
+      "text": "Jemand hat sich verlaufen",
+      "warum": "An keiner Tür blieb jemand stehen."
+     }
+    ],
+    "id": "r_acht"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_korb",
+   "art": "handgriff",
+   "titel": "Zwischen lauter Liebe",
+   "text": [],
+   "hilfen": [
+    "Schieb die Umschläge zur Seite. Papier wiegt nichts, Blech ein wenig."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwischen lauter Liebe",
+    "auftrag": "Vierhundert Briefe. Zwei Dinge gehören nicht hierher.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "theaterdolch",
+      "x": 58,
+      "y": 60,
+      "gross": 1.7,
+      "dreh": -24,
+      "sicht": "offen",
+      "id": "dolch",
+      "name": "Der Theaterdolch",
+      "text": "Ganz unten, in einen Unterrock aus dem Fundus gewickelt."
+     },
+     {
+      "was": "brief",
+      "x": 30,
+      "y": 34,
+      "gross": 1.4,
+      "dreh": 8,
+      "sicht": "offen",
+      "id": "riss",
+      "name": "Ein Brief, dem ein Stück fehlt",
+      "text": "Die Ecke ist herausgerissen. Enzos Zettel passt genau hinein."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "umschlag",
+      "x": 60,
+      "y": 58,
+      "gross": 1.7,
+      "lose": true,
+      "ueber": "dolch",
+      "text": "„An die Frau, die so schreien kann.“ Mehr stand nicht darauf. Die Post hat trotzdem hergefunden."
+     },
+     {
+      "was": "brief",
+      "x": 74,
+      "y": 28,
+      "gross": 1.2,
+      "dreh": -14,
+      "text": "Von einem Jungen aus Trier. Er übt den Schrei im Keller. Sein Vater bittet um ein Ende."
+     },
+     {
+      "was": "foto",
+      "x": 28,
+      "y": 72,
+      "gross": 1.1,
+      "text": "Eine Großmutter mit einem Pudel. Beide erschrocken. „So sehen wir mittwochs aus.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_minute6",
+   "art": "handgriff",
+   "titel": "Sechzig Sekunden im Dunkeln",
+   "text": [],
+   "hilfen": [
+    "Lies die Aussagen der Reihe nach. Sie stehen in der Reihenfolge der Minute."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Sechzig Sekunden im Dunkeln",
+    "auftrag": "Wer war wo, wenn man dem Schrei nicht glaubt?",
+    "handgriff": "tathergang",
+    "figuren": [
+     "vera",
+     "poldi",
+     "bruno"
+    ],
+    "tuer": "studio_tuer",
+    "plaetze": [
+     {
+      "ort": "am_geraeuschetisch",
+      "id": "tisch",
+      "name": "Weißer Punkt"
+     },
+     {
+      "ort": "an_der_kieskiste",
+      "id": "kies",
+      "name": "Kieskiste"
+     },
+     {
+      "x": 10.5,
+      "y": 11.5,
+      "id": "kamera",
+      "name": "Kamera zwei"
+     },
+     {
+      "x": 13.5,
+      "y": 8.5,
+      "id": "ecke",
+      "name": "Archivecke"
+     },
+     {
+      "ort": "am_ohrensessel",
+      "id": "sessel",
+      "name": "Ohrensessel"
+     }
+    ],
+    "aussagen": [
+     "Enzo: „Bruno saß die ganze Minute hinter der Kamera, still wie ein Mond.“",
+     "Poldi: „Beim ersten Schritt war es neben mir noch warm. Dann nicht mehr.“",
+     "Karl, in der Ecke am Archiv: „Es strich an mir vorbei, einmal hin und im Schrei zurück.“",
+     "Heddas Band: drei Schritte auf Holz, Stille, dann der Schrei.",
+     "Enzo: „Als das Licht anging, stand Vera auf ihrem Punkt.“"
+    ],
+    "momente": [
+     {
+      "zeit": "21:00:05",
+      "text": "Der erste Schritt im Kies.",
+      "loesung": {
+       "vera": "tisch",
+       "poldi": "kies",
+       "bruno": "kamera"
+      },
+      "einwaende": {
+       "vera": "Neben Poldi war es noch warm.",
+       "poldi": "Wer sonst soll im Kies gehen?",
+       "bruno": "Enzo sah sein Gesicht im Sucher."
+      }
+     },
+     {
+      "zeit": "21:00:25",
+      "text": "Etwas Weiches streift eine Hand.",
+      "loesung": {
+       "vera": "ecke",
+       "poldi": "kies",
+       "bruno": "kamera"
+      },
+      "einwaende": {
+       "vera": "Karl stand an der Archivtür. Dort spürte er die Fransen.",
+       "bruno": "Sein Gesicht blieb die ganze Minute im Sucher."
+      }
+     },
+     {
+      "zeit": "21:00:35",
+      "text": "Drei Schritte auf Holz.",
+      "loesung": {
+       "vera": "sessel",
+       "poldi": "kies",
+       "bruno": "kamera"
+      },
+      "einwaende": {
+       "vera": "Holz gibt es nur in der Kulisse.",
+       "poldi": "Er drehte gerade am Wind."
+      }
+     },
+     {
+      "zeit": "21:00:50",
+      "text": "Der Schrei. Niemand schreit.",
+      "loesung": {
+       "vera": "ecke",
+       "poldi": "kies",
+       "bruno": "kamera"
+      },
+      "einwaende": {
+       "vera": "Mitten im Schrei strich es noch einmal über Karls Hand."
+      }
+     },
+     {
+      "zeit": "21:01:00",
+      "text": "Das Licht geht an.",
+      "loesung": {
+       "vera": "tisch",
+       "poldi": "kies",
+       "bruno": "kamera"
+      },
+      "einwaende": {
+       "vera": "Alle sahen sie auf ihrem Punkt stehen."
+      }
+     }
+    ],
+    "id": "r_minute6"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "sd_schrei_band",
+    "sd_minute",
+    "sd_acht_uhr",
+    "sd_dolch_korb"
+   ],
+   "zeilen": [
+    "Der Zettel für Enzo. Der Brieföffner um acht. Drei Schritte hin, und unter ihrer eigenen Stimme drei zurück. Sie hat sich mit ihrem Schrei zugedeckt wie mit einer Decke. Du hast sie heute Abend entlastet, vor allen anderen, und du warst erleichtert dabei. Jetzt schreibst du ihren Namen auf."
+   ],
+   "gibt": [
+    "sd_vera"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_gesehen",
+   "text": "Wer hat Vera schreien gesehen? Nicht gehört. Gesehen.",
+   "hilfen": [
+    "Frag Enzo, Bruno, Thea, Marlies und Voss. Jeder schickt dich zum Nächsten."
+   ],
+   "fertig": [
+    "ereignis:e_keiner"
+   ]
+  },
+  {
+   "id": "z_kassel",
+   "text": "Eine Dame in Kassel hört besser als alle anderen. Ruf sie an.",
+   "hilfen": [
+    "Herrn Knopps Telefon steht in der Eingangshalle."
+   ],
+   "wenn": [
+    "ereignis:e_keiner"
+   ],
+   "fertig": [
+    "sd_knistert"
+   ]
+  },
+  {
+   "id": "z_streifen",
+   "text": "Jeden Mittwoch derselbe Schrei. Hedda hat Bänder von allen.",
+   "hilfen": [
+    "Frag sie in der Tonkabine nach den alten Folgen.",
+    "Die Papierstreifen liegen auf der Tonbandmaschine. Nimm die Lupe."
+   ],
+   "wenn": [
+    "sd_knistert"
+   ],
+   "fertig": [
+    "sd_fuenf_schreie"
+   ]
+  },
+  {
+   "id": "z_poldi",
+   "text": "Poldi hat ein Wort gegeben. Frag ihn so, dass er es nicht brechen muss.",
+   "hilfen": [
+    "Am Geräuschetisch. Die Streifen passen nicht zu dem, was er sagt."
+   ],
+   "wenn": [
+    "sd_fuenf_schreie"
+   ],
+   "fertig": [
+    "verhoer:v_poldi"
+   ]
+  },
+  {
+   "id": "z_probe",
+   "text": "Setz eine achtzehnte Probe an.",
+   "hilfen": [
+    "Voss muss sie erlauben. Und mit Enzo musst du über das Licht reden.",
+    "Der Ablauf hängt am Regiepult."
+   ],
+   "wenn": [
+    "verhoer:v_poldi"
+   ],
+   "fertig": [
+    "ereignis:e_achtzehn"
+   ]
+  },
+  {
+   "id": "z_acht",
+   "text": "Um acht hat jemand den Brieföffner geholt. Hedda hat auch das auf Band.",
+   "hilfen": [
+    "Jeder Boden im Haus klingt anders. Das Band liegt auf dem Mischpult."
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "fertig": [
+    "sd_acht_uhr"
+   ]
+  },
+  {
+   "id": "z_korb",
+   "text": "Neben dem Farn steht Veras Waschkorb mit der Post.",
+   "hilfen": [
+    "Der Dolch aus Blech muss irgendwo sein. Und der Zettel für Enzo kam aus einem Brief."
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "fertig": [
+    "sd_dolch_korb",
+    "sd_behnke"
+   ]
+  },
+  {
+   "id": "z_minute",
+   "text": "Leg die dunkle Minute noch einmal aus. Ohne den Schrei.",
+   "hilfen": [
+    "Setz dich auf deinen Klappstuhl."
+   ],
+   "wenn": [
+    "ereignis:e_achtzehn"
+   ],
+   "fertig": [
+    "sd_minute"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "geraeuschetisch_2",
+   "zeilen": [
+    "In der Windtrommel klebt ein Zettel: „Nordsee: langsam. Ehestreit: schnell.“"
+   ]
+  },
+  {
+   "id": "kabeltrommel",
+   "zeilen": [
+    "Die Maus hat sich aus Silberpapier ein Nest gebaut. Es glänzt. Enzo hat ihr eine kleine Lampe hingestellt."
+   ]
+  },
+  {
+   "id": "maskenbildschirm",
+   "zeilen": [
+    "Der Ersatzfilm läuft. Unten rechts hat Thea dem Bild mit Lippenstift einen Schnurrbart gemalt. Er passt fast jedem."
+   ]
+  },
+  {
+   "id": "perueckenregal",
+   "zeilen": [
+    "Acht Holzköpfe. Einer hat ein Pflaster auf der Stirn. Darauf steht: „Bitte nicht mehr mit mir proben. Euer Lord.“"
+   ]
+  },
+  {
+   "id": "monitor_studio",
+   "zeilen": [
+    "Auf dem Studiobild sieht man deinen leeren Klappstuhl. Jemand hat ein Kissen daraufgelegt."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_keiner",
+   "zeilen": [
+    "Du setzt dich auf die unterste Sprosse der Beleuchterleiter und streichst Namen durch. Enzo dachte, Bruno. Bruno dachte, Thea. Thea dachte, Marlies. Marlies dachte, Voss. Voss dachte, das sei doch selbstverständlich.",
+    "Vierzehn Millionen kennen diesen Schrei. Fünf Leute standen jede Woche ein paar Meter daneben. Und kein einziger Mensch hat ihn je gesehen."
+   ],
+   "wenn": [
+    "m_s1",
+    "m_s2",
+    "m_s3",
+    "m_s4",
+    "m_s5"
+   ],
+   "gibt": [
+    "sd_keiner_sah"
+   ],
+   "titel": "Fünfmal Nein"
+  },
+  {
+   "id": "e_ansage",
+   "zeilen": [
+    "Alles ist bereit. Voss hat die Uhr. Enzo hat die Hand am Hebel und Schweiß auf der Stirn. Poldi hat die Schuhe wieder an. Nur eine weiß noch nichts davon."
+   ],
+   "wenn": [
+    "m_licht",
+    "m_ablauf",
+    "m_poldi_bereit"
+   ],
+   "titel": "Auf die Plätze",
+   "zu": "an_kamera_2",
+   "wahl": {
+    "frage": "Sagst du es Vera vorher?",
+    "optionen": [
+     {
+      "id": "warnen",
+      "text": "Ja. Es bleibt hell. Sie soll es wissen.",
+      "zeilen": [
+       "Du gehst zu ihr und sagst es ihr. Sie steckt die Kappe auf den Füller.",
+       {
+        "wer": "vera",
+        "text": "Muss ich schreien?"
+       },
+       {
+        "wer": "ich",
+        "text": "Nein."
+       },
+       "Sie steht auf, streicht das Kleid glatt und geht an ihren Platz. Sie geht sehr gerade. So geht man nicht zu einer Probe. So geht man zu einer Premiere."
+      ],
+      "gibt": [
+       "g_sd_gewarnt"
+      ]
+     },
+     {
+      "id": "schweigen",
+      "text": "Nein. Ich bitte alle nur auf ihre Plätze.",
+      "zeilen": [
+       {
+        "wer": "vera",
+        "text": "Noch einmal? Ganz wie vorhin?"
+       },
+       {
+        "wer": "ich",
+        "text": "Ganz wie bei den Proben."
+       },
+       "Sie nickt. Eine Schauspielerin fragt nicht, warum. Sie geht an ihren weißen Punkt und stellt sich darauf, als stünde dort schon jemand, dem sie ausweichen muss."
+      ],
+      "gibt": [
+       "g_sd_ungewarnt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_achtzehn",
+   "zeilen": [
+    "Du setzt dich in den Ohrensessel. Jemand muss dort sitzen. Voss zählt herunter. Bei null sagt er: „Licht aus.“",
+    "Enzo zittert am ganzen Arm. Der Hebel bewegt sich nicht. Es bleibt hell.",
+    "Keiner weiß, wohin er schauen soll. Siebzehnmal haben sie das gemacht, und noch nie haben sie einander dabei gesehen.",
+    "„Weiter“, sagst du.",
+    "Poldi tritt in den Kies. Acht Schritte, abwechselnd rot und schwarz. Er macht das kleine Türchen auf. Er dreht die Trommel, und der Wind kommt vom Meer. Dann bleibt er stehen und sieht Vera an.",
+    "Sie nickt.",
+    "Er drückt eine Taste.",
+    "Und der Schrei ist da. Er füllt das ganze Studio, er kommt aus den Wänden und aus dem Boden. Er ist neunzehn Jahre alt und hat Todesangst. In der dritten Sekunde knistert er.",
+    "Vera Sandow steht im hellen Licht daneben. Ihre Hände hängen herunter. Ihr Mund ist zu.",
+    "Dann ist es vorbei. Man hört, wie die Spule weiterläuft.",
+    {
+     "wer": "vera",
+     "text": "Er ist sehr gut, nicht wahr? Ich war so stolz darauf."
+    },
+    "Marlies weint. Thea ist die Erste, die sich bewegt. Sie geht zu Vera und nimmt sie am Arm. „Und davor hast du Angst gehabt?“, sagt sie. „Dass wir das wissen? Komm. Du setzt dich jetzt zu mir.“",
+    "Alle sind sehr freundlich. Sie denken, das war es. Sie denken, das war ihr Geheimnis, und jetzt ist es heraus, und jetzt wird alles gut.",
+    "Nur Voss sieht dich an. Er kann rechnen."
+   ],
+   "wenn": [
+    "ereignis:e_ansage"
+   ],
+   "gibt": [
+    "sd_schrei_band"
+   ],
+   "titel": "Nummer Achtzehn",
+   "zu": "am_ohrensessel",
+   "personen": {
+    "vera": "am_frisierstuhl",
+    "thea": [
+     25.5,
+     11.5
+    ],
+    "marlies": "am_schwarzen_brett",
+    "enzo": "am_lichtpult",
+    "bruno": "an_kamera_2",
+    "voss": "am_regiepult",
+    "hedda": "am_mischpult",
+    "poldi": "am_geraeuschetisch",
+    "karl": "am_kuehlschrank"
+   }
+  },
+  {
+   "id": "e_zwei_tassen",
+   "zeilen": [
+    "Voss steht im Flur und hält dir den Regieschlüssel hin. „Holen Sie sie?“, fragt er. „Soll ich Bruno rufen? Oder den Briefträger?“",
+    {
+     "wer": "ich",
+     "text": "Haben wir noch Kaffee?"
+    },
+    "Er versteht es nicht. Er schaut auf die Uhr, macht den Mund auf und macht ihn zu. Dann geht er vor dir her in die Kantine und schaltet den Herd ein.",
+    "Du nimmst zwei Tassen vom Bord. Eine hat einen Sprung. Die nimmst du selbst."
+   ],
+   "wenn": [
+    "sd_vera",
+    "sd_behnke"
+   ],
+   "titel": "Zwei Tassen",
+   "zu": "in_der_kantine"
+  }
+ ]
+}

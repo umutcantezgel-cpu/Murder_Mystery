@@ -16,6 +16,7 @@ class LebendesPortrait extends StatefulWidget {
     this.accent = Noir.brass,
     this.kante,
     this.zucken = 0,
+    this.schaut,
   });
 
   final LookDef look;
@@ -27,6 +28,9 @@ class LebendesPortrait extends StatefulWidget {
 
   /// Jede neue Zahl ist ein nervöser Moment: Der Blick weicht aus, die Lider flattern.
   final int zucken;
+
+  /// Wohin die Augen gehen, je Achse etwa −1 bis 1; ohne Wert wandern sie von selbst.
+  final ValueListenable<Offset?>? schaut;
 
   @override
   State<LebendesPortrait> createState() => _LebendesPortraitState();
@@ -118,6 +122,10 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
     if (jetzt > _blickwechsel) {
       _blickZiel = _blickZiel == Offset.zero && _z.nextDouble() < 0.6 ? Offset(_z.nextDouble() * 1.1 - 0.55, _z.nextDouble() * 0.4 - 0.15) : Offset.zero;
       _blickwechsel = jetzt + (_blickZiel == Offset.zero ? 2.5 + _z.nextDouble() * 4 : 0.5 + _z.nextDouble() * 0.9);
+    }
+    if (widget.schaut?.value case final ziel?) {
+      _blickZiel = ziel;
+      _blickwechsel = jetzt + 0.4;
     }
     _blick += (_blickZiel - _blick) * (1 - math.exp(-dt * 30));
     if ((_blickZiel - _blick).distance < 0.01) _blick = _blickZiel;

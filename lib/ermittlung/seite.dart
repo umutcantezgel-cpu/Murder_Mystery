@@ -27,12 +27,14 @@ import '../party/erzaehler_szene.dart' show Titelkarte;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
+import 'entscheidung.dart';
 import 'fenster.dart';
 import 'gemeinsam/abgleich.dart' show Nachricht;
 import 'gemeinsam/runde.dart';
 import 'gemeinsam/szenen.dart';
 import 'gemeinsam/teile.dart';
 import 'kapitel.dart';
+import 'kapitelende.dart';
 import 'karte.dart';
 import 'laden.dart';
 import 'stand.dart';
@@ -367,7 +369,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Eine Entscheidung im Kapitel. Allein zählt der erste Tipp, in der Runde stimmen alle ab.
   void _waehle(Ereignis e) {
-    final look = _zuletzt == null ? null : _sprecher(_zuletzt!)?.look;
+    final wartet = e.zeilen.reversed.map((z) => z.wer).nonNulls.where((w) => _sprecher(w) != null).firstOrNull ?? _zuletzt;
+    final look = wartet == null ? null : _sprecher(wartet)?.look;
     final r = _runde;
     r?.frage(e);
     Kapitelton.wahl(e.id);
@@ -438,9 +441,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       final danach = widget.geladen.danach;
       final radio = _radio;
       final r = _runde;
-      Kapitelton.sterne(_stand.sterne);
+      final leute = <String>{for (final g in _k.gespraeche) g.person, for (final v in _k.verhoere) v.person};
       _oeffne(() => EndeFenster(
             stand: _stand,
+            leute: [for (final p in leute) ?_sprecher(p)],
+            kulisse: _LadenState._kulisse(_k.akte),
+            bild: 1 + _k.nr % 4,
             onZurueck: _raus,
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
@@ -782,7 +788,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
-  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig}) {
+  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig, bool Function(String fakt)? gezeigt}) {
     final zurueck = _fenster!;
     final (klang, druck, tut) = (_klang, _druck, _tut);
     void wieder() => _oeffne(zurueck, klang: klang, druck: druck, tut: tut);
@@ -796,6 +802,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         frage: frage,
         look: _sprecher(wer)?.look,
         stimmung: stimmung,
+        sprecher: _sprecher,
+        gezeigt: gezeigt,
         onErtrag: (_) {},
         onZu: wieder,
         onWahl: (f) {
@@ -806,7 +814,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     );
   }
 
-  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p);
+  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, gezeigt: (f) => _stand.gezeigt(p, f));
 
   void _verhoer(Verhoer v) {
     // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
