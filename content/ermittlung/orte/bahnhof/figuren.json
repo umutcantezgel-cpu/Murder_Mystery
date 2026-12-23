@@ -1,0 +1,181 @@
+{
+ "settingId": "bahnhof",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "bahnsteig",
+  "ermittlungsOrt": "unter_dem_vordach",
+  "coordinates": {
+   "x": 16.5,
+   "y": 17.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "achleitner",
+   "name": "Frau Achleitner",
+   "vollerName": "Resi Achleitner",
+   "age": 58,
+   "geschlecht": "w",
+   "roleTitle": "Die Fahrdienstleiterin",
+   "isPotentialKiller": false,
+   "colorCode": "#8C2F39",
+   "farbname": "Mützenrot",
+   "ermittlungsOrt": "dienstmitte",
+   "motiveAndConflict": "Leitet den Bahnhof seit fünfunddreißig Jahren. In all der Zeit ist kein Zug ihretwegen zu spät gekommen.",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#8a4a2f",
+    "kopf": "cap",
+    "statur": "normal",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "age": 89,
+   "geschlecht": "m",
+   "roleTitle": "Der Mann am Ofen",
+   "isPotentialKiller": false,
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "ermittlungsOrt": "am_ofen",
+   "motiveAndConflict": "Sitzt jeden Donnerstag hier und wartet. Worauf, hat ihn noch keiner gefragt.",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#ece8e1",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "zirngibl",
+   "name": "Herr Zirngibl",
+   "vollerName": "Alois Zirngibl",
+   "age": 47,
+   "geschlecht": "m",
+   "roleTitle": "Der Fahrgast mit dem großen Kasten",
+   "isPotentialKiller": false,
+   "colorCode": "#5E7F4E",
+   "farbname": "Moosgrün",
+   "ermittlungsOrt": "auf_der_bank",
+   "motiveAndConflict": "Reist mit einem Kontrabass, spielt ihn aber nicht. Darauf legt er großen Wert.",
+   "look": {
+    "haut": "#f0cfb4",
+    "haar": "#c08a4a",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Die Stimme am Telefon",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_mikrofon",
+   "motiveAndConflict": "War Ansagerin beim Fernsehen, dann sechzig Jahre lang hier. Liest noch immer alles vom Zettel ab.",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "aussprache": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "saalmitte"
+  },
+  {
+   "id": "can",
+   "name": "Can",
+   "aussprache": "Dschan",
+   "age": 25,
+   "geschlecht": "m",
+   "colorCode": "#F5C400",
+   "farbname": "Signalgelb",
+   "look": {
+    "haut": "#d9a983",
+    "haar": "#191412",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Friert mit Begeisterung",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "unter_dem_vordach"
+  },
+  {
+   "id": "merle",
+   "name": "Merle",
+   "vollerName": "Merle Hartwig",
+   "aussprache": "MER-le HART-wich",
+   "age": 28,
+   "geschlecht": "w",
+   "colorCode": "#1F5A3A",
+   "farbname": "Tannengrün",
+   "look": {
+    "haut": "#efd0b4",
+    "haar": "#8a6a45",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Alte Akten",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_streckenplan"
+  }
+ ]
+}

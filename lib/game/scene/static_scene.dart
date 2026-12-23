@@ -605,7 +605,7 @@ class StaticScene {
   }
 
   bool _istHecke(int x, int y) {
-    if (!scenario.theme.hausMitGarten || scenario.theme.backdrop == 'altstadt') return false;
+    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof'}.contains(scenario.theme.backdrop)) return false;
     var garten = false;
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {
