@@ -1,0 +1,1678 @@
+{
+ "format": "ermittlung/1",
+ "id": "sendeschluss_04",
+ "akte": "sendeschluss",
+ "nr": 4,
+ "titel": "Sieben leere Bügel",
+ "untertitel": "Jeder in diesem Haus hat eine Hälfte von etwas gelesen und die andere dazugedacht. Lenz sammelt Hälften. Und im Fundus fehlt eine Uniform.",
+ "minuten": 60,
+ "start": "am_monitor",
+ "zeit": "nacht",
+ "braucht": [
+  "sd_anruf",
+  "sd_mikrofone",
+  "sd_drei",
+  "sd_alibis",
+  "sd_im_schrei",
+  "sd_zettel_birne",
+  "sd_kanaele",
+  "sd_tuer"
+ ],
+ "nimmt": [
+  "sd_drohung"
+ ],
+ "ende": [
+  "ereignis:e_uniform"
+ ],
+ "tot": [
+  "quast"
+ ],
+ "vorspann": [
+  "Halb elf. Du stehst in der Regie, eine Armlänge hinter Voss. Er weiß noch nicht, dass du weißt.",
+  "Fünfhundert Mark für den Namen des Mörders. Und dann der Satz: Der erfährt nichts mehr davon. Zwei Stunden später war Quast tot.",
+  "Es passt so gut zusammen, dass es dir nicht gefällt. In deinem Beruf passt selten etwas gut zusammen. Meistens drückt man.",
+  "Außerdem hast du vorhin im Fundus acht leere Bügel gesehen und dann nur noch sieben. Du hast noch nie gehört, dass sich ein Bügel selbst aufräumt."
+ ],
+ "abspann": [
+  "Du läufst zur Hoftür. Draußen liegt Eis, glatt wie ein Teller, und kein Mensch ist zu sehen.",
+  "In deinem Dienstbuch stehen jetzt drei Leute mit gutem Grund und gutem Alibi. Jeder hatte die Hälfte von etwas gelesen. Jeder hatte die andere Hälfte selbst dazugeschrieben, und jedes Mal war sie schlimmer als die echte.",
+  "Du unterstreichst das. Du weißt nicht, warum.",
+  "Hinter dir im Flur ruft Bruno einen Namen. Er ruft ihn leise, und er ruft ihn hinaus in den Hof."
+ ],
+ "personen": {
+  "voss": "am_regiepult",
+  "hedda": "am_mischpult",
+  "thea": "im_fundus",
+  "bruno": "am_kamerakoffer",
+  "enzo": "am_lichtpult",
+  "poldi": "am_geraeuschetisch",
+  "vera": "am_papierfarn",
+  "marlies": "am_frisierstuhl"
+ },
+ "fakten": [
+  {
+   "id": "sd_handschrift",
+   "titel": "Die Folgen drei, vier und fünf",
+   "text": "Geschrieben mit Rotstift, jede Zeile mit Sekunden. Das ist die Schrift von Voss. Auf dem Deckel steht nur ein Name, und es ist nicht seiner.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "sd_entwurf",
+   "titel": "Der verworfene Abspann",
+   "text": "Quast hat den Namen Voss durchgestrichen. Ganz unten steht, warum: „Viel zu klein!“ Er wollte ihn größer schreiben. Jemand hat das Blatt vor dir gefunden und nur die Hälfte gelesen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_gestrichen",
+   "titel": "Voss, durchgestrichen",
+   "text": "Wer nur diese Zeile sieht, glaubt, Quast wollte ihn aus dem Abspann werfen.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "f_zu_klein",
+   "titel": "Zu klein, nicht zu viel",
+   "text": "Quast ärgerte sich über seine eigene Schrift und nicht über Voss.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "sd_kalender",
+   "titel": "Drei Kästchen für heute",
+   "text": "Quast wollte heute mit drei Leuten reden: mit Voss, mit Thea und mit einem Karl. Abgehakt hat er keinen. Dazu das Wort „Vordertür“.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "sd_voss_presse",
+   "titel": "Voss hat geraten",
+   "text": "Er schrieb die Folgen drei bis fünf. Er fand den Entwurf mit seinem durchgestrichenen Namen und verkaufte aus Wut einer Zeitung den Namen des Mörders. Er kennt ihn gar nicht. Er hat „der Gärtner“ gesagt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_voss_frei",
+   "titel": "Voss saß am Pult",
+   "text": "Sein Mikrofon hängt an anderthalb Metern Kabel. Er zählte ohne Pause bis sechzig. Er kann nicht am Sessel gewesen sein.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_quittung",
+   "titel": "Quittung vom Faschingsverein",
+   "text": "Sieben Kostüme, geliehen bis Aschermittwoch, gleich bezahlt. Unterschrieben hat Thea.",
+   "art": "schrift",
+   "zeilen": [
+    "Ein Pirat, ein Bischof, zwei Musketiere",
+    "Ein Koch, ein Froschkönig, ein Schornsteinfeger",
+    "Dankend erhalten. T. Winkel. Bitte keine Suppe auf den Bischof."
+   ]
+  },
+  {
+   "id": "sd_achter",
+   "titel": "Die Uniform des Briefträgers fehlt",
+   "text": "Sieben Kostüme sind verliehen, das achte hat jemand heute Abend genommen, samt Bügel: Mütze, Jacke, Tasche eines Briefträgers.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "sd_brief_t",
+   "titel": "Ein Brief an Quast, unterschrieben mit T.",
+   "text": "Eine Zeile ist mit blauer Tinte angestrichen. Lady Evelyn hat sie in Folge drei gesprochen, Wort für Wort.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Lieber Herr Quast, ich weiß nicht, warum ich Ihnen schreibe. Man sieht so viele Gesichter und erzählt keinem davon.",
+    "Man schreibt Briefe, damit einer sie nicht beantwortet.",
+    "Sie müssen auch nicht. Es ist schön, dass jemand da ist, der nicht antwortet. T."
+   ]
+  },
+  {
+   "id": "sd_thea_briefe",
+   "titel": "Theas Briefe",
+   "text": "Ein Jahr lang schrieb sie Quast jeden Sonntag. Er antwortete nie. Dafür sprach Lady Evelyn ihre Sätze im Fernsehen. Heute fürchtete sie den letzten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_karl",
+   "titel": "Brunos Bruder Karl",
+   "text": "Er saß drei Jahre unschuldig in Haft. Quast machte den Gärtner der Serie aus ihm, mit Namen und Gesicht. Seitdem hält ihn das halbe Land für einen Mörder.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_haelften",
+   "titel": "Drei halbe Blätter",
+   "text": "Voss, Thea und Bruno hatten Angst vor Quasts Ende. Keiner kannte es. Jeder hatte nur ein Stück gesehen und sich den Rest ausgedacht. Vielleicht gibt es noch ein viertes Stück.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "sd_fremder",
+   "titel": "Es ist noch jemand im Haus",
+   "text": "Jemand kam vor dem Eis und ist nie gegangen. Er trägt die Uniform eines Briefträgers.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "drehbuecher",
+   "ort": "drehbuchregal",
+   "titel": "Das Regal mit Drehbüchern",
+   "text": [
+    "Fünf dicke Ordner, einer für jede Folge. Auf jedem steht: „Von Leopold Quast.“ Der Name ist gestempelt. Der Stempel war vermutlich billiger als die Zeit."
+   ],
+   "handgriffe": [
+    {
+     "id": "zwei",
+     "text": "Folge zwei aufschlagen",
+     "zeilen": [
+      "Blaue Tinte, Tortenkrümel, Pfeile in alle Richtungen. Am Rand steht: „Hier vielleicht ein Gewitter? Oder Kuchen.“"
+     ]
+    },
+    {
+     "id": "vier",
+     "text": "Folge vier aufschlagen",
+     "zeilen": [
+      "Du blätterst weiter. Drei, vier und fünf sind alle so. Sehr sauber, sehr klug und ohne einen einzigen Krümel."
+     ],
+     "gibt": [
+      "sd_handschrift"
+     ],
+     "raetsel": "r_folge4"
+    }
+   ]
+  },
+  {
+   "id": "papiere",
+   "ort": "papiere_quast",
+   "titel": "Zerknülltes Papier",
+   "text": [
+    "Rund um den Papierkorb liegt alles, was Quast nicht gut genug fand. Es ist sehr viel, und es ist sehr rund. Eine Kugel hat jemand schon einmal geglättet und wieder zerknüllt."
+   ],
+   "handgriffe": [
+    {
+     "id": "glaetten",
+     "text": "Diese Kugel glätten",
+     "zeilen": [
+      "Du drehst das Blatt um. In der Ecke hat jemand mit Rotstift ein einziges Fragezeichen gemacht, so fest, dass das Papier gerissen ist."
+     ],
+     "gibt": [
+      "sd_entwurf"
+     ],
+     "raetsel": "r_entwurf"
+    }
+   ]
+  },
+  {
+   "id": "kalender",
+   "ort": "krimiregal",
+   "titel": "Der Wandkalender",
+   "text": [
+    "Zwischen zweihundert Krimis hängt ein Kalender von einer Bäckerei. Quast hat ihn sehr ernst genommen. Jeder Tag hat einen Kuchen."
+   ],
+   "handgriffe": [
+    {
+     "id": "heute",
+     "text": "Den heutigen Mittwoch lesen",
+     "zeilen": [
+      "„Pflaume. Voss sagen!! Thea fragen. Wie? Karl: Vordertür.“ Hinter jedem Namen steht ein Kästchen zum Abhaken. Alle drei sind leer."
+     ],
+     "gibt": [
+      "sd_kalender"
+     ]
+    },
+    {
+     "id": "morgen",
+     "text": "Den Donnerstag lesen",
+     "zeilen": [
+      "Dort klebt ein Stern aus Goldpapier. Darunter steht dein Name. Du hast morgen Geburtstag. Du hattest es vergessen, und er nicht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regal",
+   "ort": "krimiregal",
+   "titel": "Zweihundert Krimis",
+   "text": [
+    "In jedem steckt ein Lesezeichen, immer auf der vorletzten Seite. Weiter hat er sich nicht getraut. „Dann ist es ja vorbei“, hat er einmal zu dir gesagt."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kopfhoerer",
+   "ort": "regiepult",
+   "titel": "Sein Kopfhörer",
+   "text": [
+    "Er zählte über dieses Mikrofon. Wenn er dabei gegangen wäre, hätte er es mitnehmen müssen."
+   ],
+   "wenn": [
+    "verhoer:v_voss"
+   ],
+   "handgriffe": [
+    {
+     "id": "messen",
+     "text": "Das Kabel messen",
+     "zeilen": [
+      "Du ziehst. Nach anderthalb Metern ist Schluss, dann hebt sich das ganze Pult. Bis zum Ohrensessel sind es neunzehn. Hedda hat ihn ohne Pause gehört, laut und klar. Voss saß hier."
+     ],
+     "gibt": [
+      "sd_voss_frei"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stange",
+   "ort": "kleiderstange",
+   "titel": "Die Kleiderstange",
+   "text": [
+    "Sieben leere Bügel. An jedem hängt noch das Schildchen vom Kostüm. Ein achtes Schildchen liegt auf dem Boden, darunter ist kein Bügel mehr."
+   ],
+   "handgriffe": [
+    {
+     "id": "quittung",
+     "text": "In die Taschen daneben greifen",
+     "zeilen": [
+      "In einem Bademantel steckt eine Quittung mit einem lachenden Pilz darauf. „Faschingsverein Frohe Pilze.“"
+     ],
+     "gibt": [
+      "f_quittung"
+     ]
+    },
+    {
+     "id": "zaehlen",
+     "text": "Schildchen und Quittung vergleichen",
+     "zeilen": [
+      "Der Verein hat sieben Kostüme geliehen. Aber acht sind fort. Jemand hat sich heute Abend selbst bedient und den Bügel gleich mitgenommen."
+     ],
+     "gibt": [
+      "sd_achter"
+     ],
+     "wenn": [
+      "f_quittung",
+      "!raetsel:r_buegel"
+     ],
+     "raetsel": "r_buegel"
+    }
+   ]
+  },
+  {
+   "id": "maentel",
+   "ort": "kostuemschrank_2",
+   "titel": "Der Schrank mit den Mänteln",
+   "text": [
+    "Zwölf Mäntel aus sechs Jahrhunderten. Der Reisemantel von Lady Evelyn hängt ein wenig schwerer als die anderen."
+   ],
+   "wenn": [
+    "raetsel:r_buegel"
+   ],
+   "handgriffe": [
+    {
+     "id": "brief",
+     "text": "In den Reisemantel greifen",
+     "zeilen": [
+      "Ein Brief, viermal gefaltet. Er ist an Quast gerichtet. Eine Zeile ist mit blauer Tinte angestrichen, und du kennst sie. Vierzehn Millionen kennen sie."
+     ],
+     "gibt": [
+      "sd_brief_t"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "koffer",
+   "ort": "kamerakoffer",
+   "titel": "Brunos Kamerakoffer",
+   "text": [
+    "Schwarz, flach, zwei Schlösser. Das linke ist kaputt. Das rechte hat drei Rädchen."
+   ],
+   "wenn": [
+    "m_bruno_auf"
+   ],
+   "handgriffe": [
+    {
+     "id": "zahl",
+     "text": "Das Schloss einstellen",
+     "zeilen": [
+      "Es klickt. Bruno sieht weg, wie man wegsieht, wenn jemand anderes die eigenen Schubladen aufmacht."
+     ],
+     "raetsel": "r_koffer"
+    },
+    {
+     "id": "hinein",
+     "text": "In den Koffer sehen",
+     "zeilen": [
+      "Bruno nimmt das Foto. Er wischt mit dem Daumen über das Glas, obwohl keins darauf ist.",
+      {
+       "wer": "bruno",
+       "text": "Karl. Vier Jahre älter."
+      },
+      "Dann redet er. Du zählst nicht mit, aber es sind bestimmt mehr als zwölf Wörter.",
+      {
+       "wer": "bruno",
+       "text": "Er hat drei Jahre gesessen. Für eine Kinokasse, die er nie angefasst hat. Im Herbst haben sie den Richtigen gefunden. Entschuldigung, haben sie gesagt. Und ich Rindvieh erzähl's dem Quast, nachts in der Kantine."
+      },
+      {
+       "wer": "bruno",
+       "text": "Und dann heißt der Gärtner Karl. Und sieht aus wie er. Und beim Bäcker kriegt mein Bruder kein Brot, weil alle denken, er war's. Im Fernsehen. Verstehen Sie? Im Fernsehen!"
+      }
+     ],
+     "gibt": [
+      "sd_karl"
+     ],
+     "wenn": [
+      "raetsel:r_koffer"
+     ],
+     "raetsel": "r_inhalt"
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "ort": "flurbank",
+   "titel": "Die Flurbank",
+   "text": [
+    "Du setzt dich und schlägst dein Dienstbuch auf. Drei Gespräche, drei Seiten. Beim Schreiben merkst du, dass du dreimal dasselbe geschrieben hast."
+   ],
+   "wenn": [
+    "sd_voss_presse",
+    "sd_thea_briefe",
+    "sd_karl"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Die drei Seiten nebeneinanderlegen",
+     "zeilen": [
+      "Du siehst sie eine Weile an. Drei Leute haben den ganzen Abend Angst vor dem letzten Blatt gehabt. Keiner hatte es gelesen. Und er hatte sich für alle drei etwas Schönes ausgedacht."
+     ],
+     "gibt": [
+      "sd_haelften"
+     ],
+     "wenn": [
+      "!raetsel:r_haelften"
+     ],
+     "raetsel": "r_haelften"
+    }
+   ]
+  },
+  {
+   "id": "telefon",
+   "ort": "schwarzes_brett",
+   "titel": "Das Telefon im Flur",
+   "text": [
+    "Es klingelt. Voss ist nicht da. Du könntest es klingeln lassen. Andererseits hast du noch nie ein Telefon klingeln lassen."
+   ],
+   "handgriffe": [
+    {
+     "id": "abheben",
+     "text": "Abheben",
+     "zeilen": [
+      "„Hier ist die Bäckerei Pohl“, sagt eine Frau. „War es jetzt der Karl oder nicht? Ich muss es wissen. Der wohnt nämlich bei uns um die Ecke, und ich hab ihm gestern keine Brötchen gegeben.“",
+      "„Geben Sie ihm Brötchen“, sagst du. „Und eine Entschuldigung.“ Lange Pause. „Mit Mohn?“, fragt sie."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bild_hof",
+   "ort": "flurpflanze",
+   "titel": "Ein nasser Fleck im Flur",
+   "text": [
+    "Neben dem Gummibaum steht Schmelzwasser, in der Form einer Sohle. Darin liegt ein Brotkrümel. Der Abdruck zeigt zur Tür des Autorenzimmers."
+   ],
+   "wenn": [
+    "sd_fremder"
+   ],
+   "handgriffe": [
+    {
+     "id": "folgen",
+     "text": "Dem Abdruck nachsehen",
+     "zeilen": [
+      "Ein zweiter, ein dritter, dann werden sie blasser. Hier ist jemand gegangen, der geübt hat, leise zu sein. Oder dem man es beigebracht hat, drei Jahre lang."
+     ],
+     "gibt": [
+      "m_spur"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "voss",
+   "gruss": [
+    "Voss hat drei Uhren vor sich liegen und sieht auf keine davon.",
+    {
+     "wer": "voss",
+     "text": "Wenn Sie nicht den Umschlag haben, haben Sie dreißig Sekunden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "voss_umschlag",
+     "frage": "Warum brauchen Sie ihn so dringend?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Um Mitternacht ist Sendeschluss. Dann geht im ganzen Land das Bild aus. Ich möchte nicht, dass das Letzte, was sie sehen, das Wort Warten ist."
+      }
+     ]
+    },
+    {
+     "id": "voss_eins",
+     "frage": "Hat Quast eigentlich alles selbst geschrieben?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Jede Zeile. Steht auf dem Deckel."
+      },
+      "Er sagt es zu schnell. Er merkt es und sieht auf die Stoppuhr, als könnte er es zurückdrehen."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "voss",
+     "text": "Noch neunzehn Sekunden."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_voss"
+   ]
+  },
+  {
+   "person": "voss",
+   "gruss": [
+    "Er hat den glatt gestrichenen Zettel an den Bildschirm geklebt. Er deckt das Wort „Warten“ genau zu."
+   ],
+   "themen": [
+    {
+     "id": "voss_gaertner",
+     "frage": "Warum der Gärtner?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Weil jeder den Gärtner nimmt. Er heißt in der Serie Karl und sieht traurig aus. Das genügt den Leuten."
+      }
+     ]
+    },
+    {
+     "id": "voss_zweiter",
+     "frage": "Kommt Ihr Name jetzt in den Abspann?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Wenn es noch einen gibt. Bisher haben wir nur einen Anfang, einen Toten und eine Tafel."
+      }
+     ]
+    },
+    {
+     "id": "voss_anrufen",
+     "frage": "Rufen Sie die Zeitung an. Ziehen Sie es zurück.",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Habe ich eben. Sie haben gelacht. Es ist schon gedruckt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_kalender"
+     ],
+     "zeilen": [
+      "Er liest es zweimal. „Voss sagen“, liest er vor. „Mit zwei Ausrufezeichen.“",
+      {
+       "wer": "voss",
+       "text": "Eines hätte gereicht. Eines wäre schneller gewesen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "voss",
+     "text": "Ich habe heute keine Regie mehr."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_voss"
+   ],
+   "id": "voss#2"
+  },
+  {
+   "person": "thea",
+   "gruss": [
+    "Thea sitzt auf einer Hutkiste und isst ein Schnittchen, ohne hinzusehen. Es ist das erste Mal, dass du sie sitzen siehst.",
+    {
+     "wer": "thea",
+     "text": "Wenn Sie wieder zählen wollen: Ich weiß, wie viele es sind."
+    }
+   ],
+   "themen": [
+    {
+     "id": "thea_heute",
+     "frage": "Und heute Abend?",
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Heute sollte der letzte kommen. Der, wo ich geschrieben hab, dass ich aufhöre. Ich hab gedacht, wenn die Evelyn den sagt, dann geh ich raus und komm nicht wieder. Aber umgebracht hätt ich ihn nicht. Ich hätt ihn schlecht geschminkt."
+      }
+     ],
+     "wenn": [
+      "sd_thea_briefe"
+     ]
+    },
+    {
+     "id": "thea_weg",
+     "frage": "Aus der Maske sind es zehn Schritte. Auf dem Band sind es sechs.",
+     "zeilen": [
+      "Es dauert einen Moment. Dann atmet sie aus, und eine Wolke Puder steigt von ihrem Kittel auf.",
+      {
+       "wer": "thea",
+       "text": "Sagen Sie doch gleich, dass Sie wissen, dass ich es nicht war. Ich sitz hier seit einer Stunde und esse vor Angst Gurke."
+      }
+     ],
+     "wenn": [
+      "sd_thea_briefe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_quittung"
+     ],
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Na schön. Die Frohen Pilze. Siebzig Mark. Unsereins kriegt im Januar kein Weihnachtsgeld mehr, und die Kostüme hängen hier nur rum und denken nach."
+      }
+     ],
+     "gibt": [
+      "m_thea_kost"
+     ]
+    },
+    {
+     "fakt": [
+      "sd_achter"
+     ],
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Der Briefträger? Den hab ich nicht rausgegeben! Heute um sechs hing der noch. Wer nimmt denn einen Briefträger?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "sd_brief_t"
+     ],
+     "zeilen": [
+      "Sie hört auf zu kauen. Dann nimmt sie dir den Brief aus der Hand, sehr vorsichtig, an zwei Ecken.",
+      {
+       "wer": "thea",
+       "text": "Ein Jahr lang. Jeden Sonntag einen. Ich wollte gar nichts von ihm. Ich wollte nur mal was sagen, das keiner abpudert."
+      },
+      {
+       "wer": "thea",
+       "text": "Und dann sitz ich hier vor dem Kasten, und die Evelyn sagt es. Meinen Satz. Und beim Bäcker sprechen sie ihn nach und lachen."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie ihn gefragt?"
+      },
+      {
+       "wer": "thea",
+       "text": "Was hätt ich denn fragen sollen? „Verzeihung, sind Sie das in meinem Herzen?“"
+      }
+     ],
+     "gibt": [
+      "sd_thea_briefe"
+     ]
+    },
+    {
+     "fakt": [
+      "sd_kalender"
+     ],
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "„Thea fragen. Wie?“ Ja, wie denn wohl! Mit dem Mund, du alter …"
+      },
+      "Sie sucht ein Wort und findet keins, das jetzt noch passt. Dann putzt sie sich die Nase mit einem Musketierhandschuh."
+     ],
+     "gibt": [
+      "m_thea_wie"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "thea",
+     "text": "Das wäscht sich raus. Glauben Sie mir."
+    }
+   ]
+  },
+  {
+   "person": "bruno",
+   "gruss": [
+    "Bruno sitzt auf dem Koffer. Du setzt dich auf den Boden daneben. Du hast Kaffee dabei. Du sagst nichts.",
+    "Bruno sagt auch nichts. Er ist darin viel besser als du."
+   ],
+   "themen": [
+    {
+     "id": "bruno_schweigen",
+     "frage": "Weiter schweigen",
+     "zeilen": [
+      "Drei Minuten. Vier. Du hörst die Scheinwerfer abkühlen. Du hörst dein Knie. Nach fünf Minuten sagst du: „Na gut.“ Bruno nickt. Er hat das schon mit ganz anderen gemacht."
+     ]
+    },
+    {
+     "id": "bruno_enzo",
+     "frage": "Enzo hat mir von den Hochzeiten erzählt.",
+     "zeilen": [
+      "Bruno sieht zum Lichtpult. Enzo winkt ihm, sehr klein, mit einem Handschuh.",
+      {
+       "wer": "bruno",
+       "text": "Dann wissen Sie's ja."
+      },
+      "Er steht auf. Die Knie knacken, seine und die vom Koffer.",
+      {
+       "wer": "bruno",
+       "text": "Zahl steht am Ärmel."
+      },
+      "Am linken Ärmel kleben drei weiße Streifen. Auf jedem steht etwas."
+     ],
+     "gibt": [
+      "m_bruno_auf"
+     ]
+    },
+    {
+     "id": "bruno_bruder",
+     "frage": "Haben Sie Geschwister?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Nein."
+      },
+      "Es ist das schnellste Wort, das du je von ihm gehört hast."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bruno",
+     "text": "Kein Bild. Kein Ton."
+    }
+   ],
+   "wenn": [
+    "!griff:koffer.zahl"
+   ]
+  },
+  {
+   "person": "bruno",
+   "gruss": [
+    "Bruno hat den Koffer offen stehen lassen. Er sieht erleichtert aus und ein bisschen heiser."
+   ],
+   "themen": [
+    {
+     "id": "bruno_wo",
+     "frage": "Wo ist Karl heute Abend?",
+     "zeilen": [
+      "Pause. Eine sehr lange, auch für Bruno.",
+      {
+       "wer": "bruno",
+       "text": "Zu Hause. Denk ich."
+      }
+     ],
+     "gibt": [
+      "m_bruno_karl"
+     ]
+    },
+    {
+     "id": "bruno_mond",
+     "frage": "Enzo hat Ihr Gesicht im Sucher gesehen, die ganze Minute.",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Dann war ich's nicht."
+      },
+      "Er denkt nach. „Hätt ich aber verstanden“, sagt er."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_kalender"
+     ],
+     "zeilen": [
+      "Bruno sieht das Wort lange an. „Vordertür“, sagt er. „Was soll das heißen?“",
+      {
+       "wer": "ich",
+       "text": "Ich hatte gehofft, Sie wissen es."
+      },
+      "Er schüttelt den Kopf. Aber er sieht dabei zur Hoftür."
+     ]
+    },
+    {
+     "fakt": [
+      "sd_voss_presse"
+     ],
+     "zeilen": [
+      "Bruno liest es. Dann liest er es noch einmal. Der Gärtner. Morgen früh, auf der ersten Seite. Er sagt kein Wort. Es ist ein ganz anderes Schweigen als vorhin."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "bruno",
+     "text": "Akku leer."
+    }
+   ],
+   "wenn": [
+    "griff:koffer.hinein"
+   ],
+   "id": "bruno#2"
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    {
+     "wer": "hedda",
+     "text": "Sie waren gut zu Voss. Ich habe nicht zugehört. Man hört es ihm an."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hedda_geige",
+     "frage": "Was tun Sie, wenn das hier vorbei ist?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Schlafen. Dann sortieren. Alles nach Datum, und die schönen Stellen extra. Irgendwer wird einmal wissen wollen, wie wir geklungen haben."
+      }
+     ]
+    },
+    {
+     "id": "hedda_hof",
+     "frage": "Was ist mit dem Hof?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Still. Aber es ist nicht die Stille von einem leeren Hof. Es ist die von jemandem, der die Luft anhält."
+      }
+     ]
+    },
+    {
+     "id": "hedda_voss",
+     "frage": "Hat Voss mit Ihnen gesprochen?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Er stand in der Tür und sagte: „Gute Aufnahme.“ Dann ging er wieder. Ich glaube, das war eine Umarmung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_entwurf"
+     ],
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "„Musik: das Pausenzeichen.“ Er hat mein Pausenzeichen in den Abspann geschrieben? Vier Töne. Das ist noch nie jemandem eingefallen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Zwei Handbreit näher, bitte."
+    }
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hat die Lampe über dem Tischchen zum dritten Mal gewechselt."
+   ],
+   "themen": [
+    {
+     "id": "enzo_bruno",
+     "frage": "Soll ich Bruno etwas ausrichten?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Sagen Sie ihm, ich habe nichts gesagt. Nur den Reis. Den Reis habe ich gesagt."
+      }
+     ]
+    },
+    {
+     "id": "enzo_briefkorb",
+     "frage": "Der Zettel an Ihrem Pult. Wer kam da vorbei?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Alle. Um acht geht hier jeder vorbei, der ins Studio will. Sogar die Maus."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_kalender"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Karl! Das ist der Gärtner. Vielleicht wollte er eine Tür gießen."
+      },
+      "Er denkt ernsthaft darüber nach. „Nein“, sagt er dann."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "In welchem Film?"
+    }
+   ]
+  },
+  {
+   "person": "poldi",
+   "gruss": [
+    "Poldi ölt eine Türklinke und horcht daran."
+   ],
+   "themen": [
+    {
+     "id": "poldi_neun",
+     "frage": "Haben Sie im Dunkeln wirklich nichts gemerkt?",
+     "zeilen": [
+      "Er stellt die Klinke hin. Sie wippt noch ein paarmal nach.",
+      {
+       "wer": "poldi",
+       "text": "Neben mir war's kalt. Links. Sonst ist es da warm. Mehr sag ich nicht."
+      }
+     ]
+    },
+    {
+     "id": "poldi_klinke",
+     "frage": "Woher ist die?",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Bremen, Amtsgericht. Hören Sie? Die klingt nach drei Jahren auf Bewährung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_handschrift"
+     ],
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Das weiß doch jeder, der Ohren hat. Der Leopold schreibt „Es regnet“. Der Voss schreibt „Regen, vier Sekunden, mittelstark“. Für mich war's eine schöne Zeit."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "poldi",
+     "text": "Da fehlt der Hall."
+    }
+   ]
+  },
+  {
+   "person": "vera",
+   "gruss": [
+    "Vera hat drei Briefe fertig. Sie liegen in einer Reihe auf der Sofalehne, mit der Anschrift nach oben."
+   ],
+   "themen": [
+    {
+     "id": "vera_evelyn",
+     "frage": "Wussten Sie, dass Evelyns Sätze nicht von Quast sind?",
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Ich spreche seit zwanzig Jahren Sätze, die nicht von mir sind. Man fragt nicht, wem sie gehören. Man hofft, dass niemand sie zurückhaben will."
+      }
+     ]
+    },
+    {
+     "id": "vera_post",
+     "frage": "Der Waschkorb. Steht der den ganzen Tag im Studio?",
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Seit heute Mittag. Jeder darf hineinsehen. Es ist ja nur Liebe."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_haelften"
+     ],
+     "zeilen": [
+      "Sie liest langsam, mit den Lippen, wie eine Rolle. Bei der dritten Zeile hört sie auf.",
+      {
+       "wer": "vera",
+       "text": "Wie dumm von ihnen."
+      },
+      "Dann, sehr leise: „Er hätte es ihnen doch sagen können.“ Sie zieht die Stola fester. Du denkst, dass ihr kalt ist."
+     ],
+     "gibt": [
+      "m_vera_haelften"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "vera",
+     "text": "Ich habe gerade kein Gesicht dafür."
+    }
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt im Frisierstuhl und hat den Koffer neben sich stehen. Er ist klein und sehr ordentlich gepackt."
+   ],
+   "themen": [
+    {
+     "id": "marlies_koffer",
+     "frage": "Sie haben gepackt.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Heute Nachmittag schon. Da wusste ich noch nicht, was man für eine Beerdigung braucht."
+      }
+     ]
+    },
+    {
+     "id": "marlies_zug",
+     "frage": "Wann fährt Ihr Zug?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Morgen früh um sieben. Falls die Seilbahn bis dahin will."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wollen Sie?"
+      },
+      "Sie macht den Mund auf wie vor einer Durchsage. Dann macht sie ihn wieder zu."
+     ]
+    },
+    {
+     "id": "marlies_karl",
+     "frage": "Haben Sie heute einen Fremden im Haus gesehen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Den Mann vom Faschingsverein. Er trug drei Kisten hinaus. Er hatte einen Helfer dabei, groß, mit hängenden Schultern. Hinausgegangen ist nur der eine."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das sagen Sie jetzt?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Sie haben gefragt, wer in der Maske war."
+      }
+     ],
+     "wenn": [
+      "sd_karl"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Bitte bleiben Sie am Apparat."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_voss",
+   "person": "voss",
+   "titel": "Voss und die Wahrheit in Sekunden",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "voss",
+       "text": "Eine Befragung. Gut. Ich gebe Ihnen vier Minuten."
+      }
+     ],
+     "hilfe": "Er redet nicht mit der Presse. Hedda hat ein Band, auf dem er es tut.",
+     "behauptungen": [
+      {
+       "text": "Mit der Presse rede ich nicht. Grundsätzlich.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Das können Sie so aufschreiben. Mit Komma."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "voss",
+         "text": "Wer hat das aufgenommen? Nein. Sagen Sie es nicht. Ich habe ihr das Pult selbst gegeben."
+        }
+       ],
+       "bricht": [
+        "sd_anruf"
+       ]
+      },
+      {
+       "text": "Um Viertel vor sieben war ich in der Regie.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Das ist richtig. Ich bin fast immer in der Regie. Meine Wohnung kenne ich vom Hörensagen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe Quast den ganzen Tag um das letzte Blatt gebeten.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Vierzehnmal. Er suchte jedes Mal seine Brille."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "voss",
+       "text": "Fünfhundert Mark. Ja. Und wissen Sie, was ich ihnen verkauft habe? Geraten habe ich. Ich kenne den Mörder nicht. Ich habe „der Gärtner“ gesagt."
+      }
+     ],
+     "hilfe": "Jetzt geht es um die Folgen drei bis fünf. Wessen Schrift war das?",
+     "behauptungen": [
+      {
+       "text": "Ich wollte das Geld für neue Stiefel. Es ist Januar.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Ein Regisseur mit nassen Füßen verliert an Schärfe."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Quast hat jede Zeile dieser Serie selbst geschrieben.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Steht vorne drauf. Gestempelt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "voss",
+         "text": "Drei. Vier. Und fünf. Er saß vor dem leeren Blatt und weinte, und die Sendung war am Mittwoch. Irgendwer musste ja."
+        }
+       ],
+       "bricht": [
+        "sd_handschrift"
+       ]
+      },
+      {
+       "text": "„Der erfährt nichts mehr davon.“ Das hieß: vor morgen früh nicht.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Er schläft nach jeder Folge bis Mittag. Die Zeitung hätte ich vorher verschwinden lassen. Es klang auf dem Band schlimmer, als es war. Das tut es immer."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "voss",
+       "text": "Und dann wollte er meinen Namen dazusetzen. Hat er gesagt. Bleiben Sie bis zum letzten Wort auf Sendung, Voss, es lohnt sich."
+      }
+     ],
+     "hilfe": "Er glaubt, Quast habe ihn aus dem Abspann gestrichen. Du hast das ganze Blatt.",
+     "behauptungen": [
+      {
+       "text": "Heute Nachmittag war ich kurz in seinem Zimmer.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Die Tür stand offen. Der Papierkorb auch."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er hat meinen Namen durchgestrichen. Mehr stand da nicht.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Ich kann lesen. Es ist praktisch mein Beruf."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "voss",
+         "text": "Da steht noch etwas. „Viel zu klein.“ Zu klein. Das heißt …"
+        }
+       ],
+       "bricht": [
+        "sd_entwurf"
+       ]
+      },
+      {
+       "text": "Danach habe ich die Zeitung angerufen.",
+       "mehr": [
+        {
+         "wer": "voss",
+         "text": "Aus Rache. Es ist kein guter Satz, aber er ist kurz."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "sd_handschrift",
+    "sd_entwurf"
+   ],
+   "gibt": [
+    "sd_voss_presse"
+   ],
+   "falsch": [
+    {
+     "wer": "voss",
+     "text": "Das ist kein Beweis, das ist Beleuchtung."
+    },
+    {
+     "wer": "voss",
+     "text": "Schneiden. Das gehört nicht in diese Szene."
+    },
+    {
+     "wer": "voss",
+     "text": "Sie verlieren gerade den Faden, Lenz. Ich habe ihn noch."
+    }
+   ],
+   "abbruch": [
+    "Voss drückt auf die Stoppuhr. „Zeit“, sagt er. Dann stellt er sie auf null, und ihr fangt von vorn an."
+   ],
+   "ende": [
+    "Er liest die zwei Wörter noch einmal. Dann legt er das Blatt hin und streicht es glatt, von der Mitte nach außen. Er braucht dafür viel länger als elf Sekunden.",
+    {
+     "wer": "voss",
+     "text": "Ich habe ihn den ganzen Abend gehasst. Ich habe ihn gezählt, von eins bis sechzig, und bei vierzig habe ich mich verschluckt vor Wut. Und er hatte sich nur über seine Schrift geärgert."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_folge4",
+   "art": "handgriff",
+   "titel": "Folge vier, erste Fassung",
+   "text": [],
+   "hilfen": [
+    "Wer kaut in diesem Haus auf roten Stiften?"
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Folge vier, erste Fassung",
+    "auftrag": "Quast schreibt blau, krümelt und reißt. Und wer hat das hier geschrieben?",
+    "handgriff": "nahaufnahme",
+    "grund": "schreibtisch",
+    "funde": [
+     {
+      "was": "farbstrich",
+      "x": 36,
+      "y": 36,
+      "gross": 1.2,
+      "farbe": "b8322a",
+      "sicht": "offen",
+      "id": "strich",
+      "name": "Rotstift",
+      "text": "Jede Zeile, von der ersten bis zur letzten. Die Buchstaben stehen gerade wie Stühle."
+     },
+     {
+      "was": "zettel",
+      "x": 68,
+      "y": 30,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "zahl",
+      "name": "Zahlen am Rand",
+      "text": "Neben jedem Satz steht, wie lange er dauert. „Vier Sekunden. Sieben Sekunden. Weinen: elf.“"
+     },
+     {
+      "was": "stiftstummel",
+      "x": 60,
+      "y": 72,
+      "gross": 1.0,
+      "dreh": 40,
+      "sicht": "offen",
+      "id": "biss",
+      "name": "Ein Stummel als Lesezeichen",
+      "text": "Rot, sehr kurz und auf einer Seite bis zum Holz zerkaut."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "papiere",
+      "x": 44,
+      "y": 54,
+      "gross": 1.9,
+      "text": "Einundsiebzig Seiten. Auf der ersten hat jemand mit blauer Tinte einen Stempel gedrückt."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_entwurf",
+   "art": "handgriff",
+   "titel": "Der Abspann, dritter Entwurf",
+   "text": [],
+   "hilfen": [
+    "Die unterste Zeile steht auf einem Schnipsel ganz für sich."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Abspann, dritter Entwurf",
+    "auftrag": "Zerrissen, zerknüllt und verworfen. Setz ihn zusammen.",
+    "handgriff": "brief",
+    "schrift": "hand",
+    "teile": 9,
+    "kopf": "Dritter Entwurf",
+    "text": "Musik: das Pausenzeichen\nLicht: Enzo Rinaldi, der es siebzehnmal konnte\nGeräusche: der andere Leopold\nKamera: Bruno Kessel\nBuch: Leopold Quast\nund Henning Voss, durchgestrichen\nViel zu klein!",
+    "stellen": [
+     {
+      "id": "strich",
+      "name": "Der durchgestrichene Name",
+      "text": "Der Name stand schon da, neben seinem eigenen. Dann hat Quast ihn durchgestrichen. Wer nur das sieht, der erschrickt.",
+      "worte": "und Henning Voss, durchgestrichen"
+     },
+     {
+      "id": "klein",
+      "name": "Zwei Wörter am untersten Rand",
+      "text": "Damit meint er nicht den Mann. Er meint die Schrift. Der Name war ihm zu klein geschrieben, also fing er noch einmal an.",
+      "worte": "Viel zu klein!"
+     }
+    ]
+   },
+   "funde": {
+    "strich": [
+     "f_gestrichen"
+    ],
+    "klein": [
+     "f_zu_klein"
+    ]
+   }
+  },
+  {
+   "id": "r_buegel",
+   "art": "auswahl",
+   "titel": "Acht Schildchen, sieben Kostüme",
+   "text": [
+    "Welches Kostüm steht nicht auf der Quittung?"
+   ],
+   "hilfen": [
+    "Lies die Quittung noch einmal. Alle anderen stehen darauf."
+   ],
+   "geloest": [],
+   "loesung": [
+    3
+   ],
+   "optionen": [
+    "Schornsteinfeger",
+    "Froschkönig",
+    "Musketier",
+    "Briefträger",
+    "Bischof"
+   ]
+  },
+  {
+   "id": "r_koffer",
+   "art": "schloss",
+   "titel": "Drei Streifen am Ärmel",
+   "text": [
+    "„Kamera zwei“, „Meter vier“, „Blende acht“. Mehr steht da nicht. Es ist, für Bruno, schon fast ein Tagebuch."
+   ],
+   "hilfen": [
+    "Von oben nach unten, wie sie am Ärmel kleben."
+   ],
+   "geloest": [],
+   "loesung": "248"
+  },
+  {
+   "id": "r_inhalt",
+   "art": "handgriff",
+   "titel": "Keine Objektive",
+   "text": [],
+   "hilfen": [
+    "Das Wichtigste liegt nicht unter der Kamera, sondern daneben."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Keine Objektive",
+    "auftrag": "Was trägt ein Mann mit sich herum, der nie etwas erzählt?",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "2b2723",
+    "rahmen": "koffer",
+    "funde": [
+     {
+      "was": "filmkamera",
+      "x": 34,
+      "y": 42,
+      "gross": 1.7,
+      "sicht": "offen",
+      "id": "kamera",
+      "name": "Eine kleine Filmkamera",
+      "text": "„Eigentum der Tannenhöhe“. An der Kurbel klebt Zuckerguss."
+     },
+     {
+      "was": "foto",
+      "x": 68,
+      "y": 60,
+      "gross": 1.4,
+      "dreh": -8,
+      "sicht": "offen",
+      "id": "foto",
+      "name": "Ein Foto",
+      "text": "Ein Mann mit Brunos Schultern und einem Koffer in der Hand vor einem großen Tor. Hinten steht in Quasts Schrift: „Der Gärtner?“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "filmdose",
+      "x": 30,
+      "y": 74,
+      "gross": 1.2,
+      "text": "„Hochzeit Lüders. Tante fällt in Torte.“ Die Dose ist leer. Sie haben den Film offenbar oft bestellt."
+     },
+     {
+      "was": "brautstrauss",
+      "x": 74,
+      "y": 26,
+      "gross": 1.1,
+      "text": "Er hat ihn gefangen. Aus Versehen, vermutlich mit dem Stativ."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_haelften",
+   "art": "zuordnen",
+   "titel": "Was sie lasen und was dahinterstand",
+   "text": [
+    "Links steht, was jemand gesehen hat. Rechts steht, was Quast vermutlich vorhatte."
+   ],
+   "hilfen": [
+    "Ganz unten auf dem verworfenen Abspann steht etwas in sehr kleiner Schrift.",
+    "Der Kalender hängt im Autorenzimmer, über den Krimis."
+   ],
+   "geloest": [
+    "Dreimal ein halbes Blatt. Dreimal hat jemand die andere Hälfte selbst dazugeschrieben, und jedes Mal wurde sie böse."
+   ],
+   "links": [
+    "Voss sah seinen Namen, durchgestrichen",
+    "Thea hörte ihre Sätze im Fernsehen",
+    "Bruno sah seinen Bruder als Gärtner"
+   ],
+   "rechts": [
+    "Er wollte ihn größer schreiben",
+    "Er wollte fragen und wusste nicht, wie",
+    "Er schrieb auf seinen Kalender: Vordertür"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "sd_achter",
+    "sd_kanaele"
+   ],
+   "zeilen": [
+    "Im Hof isst jemand. Im Fundus fehlt eine Uniform. Niemand kam, niemand ging, das hast du vom Eis abgelesen. Aber das Eis weiß nur, was seit fünf Uhr geschah. Wer vorher kam, ist noch hier."
+   ],
+   "gibt": [
+    "sd_fremder"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_archiv",
+   "text": "Voss sagt, Quast habe jede Zeile selbst geschrieben. Sieh in die alten Drehbücher.",
+   "hilfen": [
+    "Das Regal mit den Drehbüchern steht im Filmarchiv.",
+    "Quast schreibt mit blauer Tinte. Wer schreibt mit Rot?"
+   ],
+   "fertig": [
+    "sd_handschrift"
+   ]
+  },
+  {
+   "id": "z_entwurf",
+   "text": "Im Autorenzimmer liegt zerknülltes Papier. Glätte es.",
+   "hilfen": [
+    "Es liegt auf dem Boden, unten links."
+   ],
+   "fertig": [
+    "sd_entwurf"
+   ]
+  },
+  {
+   "id": "z_voss",
+   "text": "Rede mit Voss. Über das Telefon und über die Folgen drei bis fünf.",
+   "hilfen": [
+    "Er sitzt am Regiepult. Leg ihm sein eigenes Telefongespräch hin."
+   ],
+   "wenn": [
+    "sd_handschrift",
+    "sd_entwurf"
+   ],
+   "fertig": [
+    "verhoer:v_voss"
+   ]
+  },
+  {
+   "id": "z_kabel",
+   "text": "Zählen kann man auch im Gehen. Oder?",
+   "hilfen": [
+    "Sein Kopfhörer hängt an einem Kabel. Miss es."
+   ],
+   "wenn": [
+    "verhoer:v_voss"
+   ],
+   "fertig": [
+    "sd_voss_frei"
+   ]
+  },
+  {
+   "id": "z_buegel",
+   "text": "Zähl die Bügel im Fundus.",
+   "hilfen": [
+    "Die Kleiderstange steht oben, zwischen den Schränken.",
+    "In der Tasche eines Mantels steckt eine Quittung."
+   ],
+   "fertig": [
+    "raetsel:r_buegel"
+   ]
+  },
+  {
+   "id": "z_thea",
+   "text": "Im Fundus hängt ein Mantel mit einem Brief darin. Frag Thea, wem er gehört.",
+   "hilfen": [
+    "Der Schrank mit den Mänteln. Lies erst, dann frag."
+   ],
+   "wenn": [
+    "raetsel:r_buegel"
+   ],
+   "fertig": [
+    "sd_thea_briefe"
+   ]
+  },
+  {
+   "id": "z_bruno",
+   "text": "Bruno sitzt auf seinem Koffer. Bring ihn dazu, aufzustehen.",
+   "hilfen": [
+    "Die Zahl für das Schloss trägt er am Ärmel.",
+    "Vielleicht hilft es, wenn du ihm von Enzo und den Hochzeiten erzählst."
+   ],
+   "fertig": [
+    "sd_karl"
+   ]
+  },
+  {
+   "id": "z_haelften",
+   "text": "Drei Leute, drei halbe Blätter. Leg sie auf der Flurbank nebeneinander.",
+   "hilfen": [
+    "Die Bank steht im Flur. Dein Dienstbuch ist groß genug dafür.",
+    "Jeder von ihnen hat etwas gelesen und etwas dazugedacht."
+   ],
+   "wenn": [
+    "sd_voss_presse",
+    "sd_thea_briefe",
+    "sd_karl"
+   ],
+   "fertig": [
+    "raetsel:r_haelften"
+   ]
+  },
+  {
+   "id": "z_spur",
+   "text": "Neben dem Gummibaum im Flur ist es nass.",
+   "hilfen": [
+    "Sieh nach, wohin der Abdruck zeigt."
+   ],
+   "wenn": [
+    "sd_fremder"
+   ],
+   "fertig": [
+    "m_spur"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "hutkiste",
+   "zeilen": [
+    "Ein Hut fehlt. An seiner Stelle liegt eine Mark in Groschen und ein Zettel: „Für die Mütze. Komme wieder.“"
+   ]
+  },
+  {
+   "id": "reisekoffer_fundus",
+   "zeilen": [
+    "Voller Steine. In Folge zwei sollte er schwer aussehen. Vera hat ihn damals getragen, ohne eine Miene zu verziehen."
+   ]
+  },
+  {
+   "id": "filmregal",
+   "zeilen": [
+    "Alle Dosen stehen nach dem Alphabet. Zwischen Känguru und Krokodil steht: „Karl, Probeaufnahme.“ Sie ist leer."
+   ]
+  },
+  {
+   "id": "kostuemschrank_3",
+   "zeilen": [
+    "Ballkleider. In einem steckt noch eine Tanzkarte. Alle zehn Tänze sind vergeben, und alle an denselben: „H. V.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_brief",
+   "zeilen": [
+    "Thea hält ihn noch immer an zwei Ecken. „Muss der in Ihre Akte?“, fragt sie. „Da lesen den ja noch mal welche.“"
+   ],
+   "wenn": [
+    "sd_thea_briefe"
+   ],
+   "titel": "Der Brief",
+   "wahl": {
+    "frage": "Was machst du mit dem Brief?",
+    "optionen": [
+     {
+      "id": "zurueck",
+      "text": "Ich brauche nur zu wissen, dass es ihn gibt.",
+      "zeilen": [
+       "Sie faltet ihn fünfmal, sechsmal, bis er in die Puderdose passt. Dann macht sie den Deckel zu und muss lachen, weil er klemmt."
+      ],
+      "gibt": [
+       "g_sd_brief_thea"
+      ]
+     },
+     {
+      "id": "akte",
+      "text": "Er muss in die Akte. Aber ich klebe den Umschlag zu.",
+      "zeilen": [
+       "Du klebst ihn zu, vor ihren Augen, und schreibst darauf: „Nicht angesehen.“ Es ist gelogen. Sie nickt trotzdem. „Schöne Schrift haben Sie nicht“, sagt sie. „Aber ein Gesicht.“"
+      ],
+      "gibt": [
+       "g_sd_brief_akte"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_uniform",
+   "zeilen": [
+    "Du richtest dich auf. Am anderen Ende des Flurs, unter dem Rotlicht, steht ein Briefträger.",
+    "Er hat die Tasche über der Schulter und die Mütze tief im Gesicht. Er sieht dich. Du siehst ihn. Es ist viertel vor elf in einem eingeschneiten Fernsehhaus, und einen Augenblick lang denkst du ernsthaft: So spät noch.",
+    "Dann geht das Rotlicht aus. Als es wieder angeht, schwingt nur noch die Hoftür."
+   ],
+   "wenn": [
+    "sd_fremder",
+    "m_spur",
+    "sd_haelften",
+    "sd_voss_frei",
+    "sd_thea_briefe",
+    "sd_karl"
+   ],
+   "titel": "Post",
+   "zu": "am_schwarzen_brett"
+  }
+ ]
+}

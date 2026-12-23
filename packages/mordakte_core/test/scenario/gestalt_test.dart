@@ -18,6 +18,17 @@ void main() {
     expect(g('party_brunnen', 'Brunnen'), isNull);
   });
 
+  test('Einrichtung des Bergbahnhofs', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('counter', 'Hebelbank mit acht Hebeln'), 'hebelbank');
+    expect(g('crate', 'Rollenbahn'), 'rollenbahn');
+    expect(g('table', 'Große Waage'), 'frachtwaage');
+    expect(g('luggage', 'Großer Instrumentenkasten'), 'basskasten');
+    expect(g('cabinet', 'Seilrad'), 'seilrad');
+    expect(g('crate', 'Gondel aus Blech'), 'gondel');
+    expect(g('desk', 'Pult mit dem Mikrofon'), 'mikrofonpult');
+  });
+
   test('Einrichtung der Detektei', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     expect(g('wardrobe', 'Der verschlossene Schrank'), 'siegelschrank');

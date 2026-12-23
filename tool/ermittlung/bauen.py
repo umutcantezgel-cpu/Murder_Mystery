@@ -398,6 +398,10 @@ def lies(d, id_):
             e['titel'] = t[0]
         if 'zeit' in b.werte:
             e['zeit'] = b.werte['zeit']
+        if 'wetter' in b.werte:
+            if b.werte['wetter'] not in ('an', 'aus'):
+                raise Fehler(f'Zeile {b.nr}: wetter=an oder wetter=aus')
+            e['wetter'] = b.werte['wetter'] == 'an'
         if 'zu' in b.werte:
             e['zu'] = platz(b.werte['zu'])
         for t in b.kinder:

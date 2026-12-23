@@ -8,6 +8,7 @@ import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'kulisse_alpen.dart';
 import 'kulisse_altstadt.dart';
+import 'kulisse_bergbahn.dart';
 import 'kulisse_burg.dart';
 import 'kulisse_fels.dart';
 import 'kulisse_hoehe.dart';
@@ -44,7 +45,7 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender, this.schloss);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender, this.bergbahn, this.schloss);
 
   final List<KulissenStueck> stuecke;
 
@@ -62,6 +63,9 @@ class Kulisse {
 
   /// Stadtlichter und Warnlichter am Mast (Kulisse `tannenhoehe`).
   final Sendehoehe? sender;
+
+  /// Lichter hoch über dem Bahnhof (Kulisse `bergbahnhof`).
+  final Bergbahn? bergbahn;
 
   /// Das Schloss hinter dem Parkplatz (Kulisse `schloss`, nur vor dem Tor).
   final Schloss? schloss;
@@ -119,7 +123,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
   }
 }
@@ -133,10 +137,10 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
@@ -155,6 +159,9 @@ class _Plan {
 
   /// Hang, Sendemast und Stadt um das Fernsehhaus.
   late final Sendehoehe? sender = art == 'tannenhoehe' ? Sendehoehe(w, h, pal, deckkraft) : null;
+
+  /// Gleise, Wald und Seilbahn um den Bergbahnhof.
+  late final Bergbahn? bergbahn = art == 'bergbahnhof' ? Bergbahn(w, h, pal) : null;
 
   /// Das Schloss hinter der Nordmauer des Parkplatzes. Die anderen Ebenen des
   /// langen Abends liegen selbst im Schloss und brauchen es nicht.
@@ -228,6 +235,7 @@ class _Plan {
         'altstadt' => 'kopfstein',
         'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
         'kleingarten' when schnee => 'schnee',
+        'bergbahnhof' => 'schnee',
         _ => 'rasen',
       };
     }
@@ -254,6 +262,8 @@ class _Plan {
         _tannenhoehe(Rng(0x74616e));
       case 'altstadt':
         _altstadt(Rng(0x616c74));
+      case 'bergbahnhof':
+        _bergbahnhof(Rng(0x626572));
     }
   }
 
@@ -321,12 +331,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
   /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
-  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber'};
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber', 'gueterwagen', 'lichtsignal'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -835,6 +845,46 @@ class _Plan {
     }
   }
 
+  /// Zwei Gleise vor dem Bahnsteig, dahinter der Wald mit der Schneise.
+  void _bergbahnhof(Rng rng) {
+    final b = bergbahn!, r = reichweite;
+    for (final yc in b.gleise) {
+      _flaeche('schotter', -r, yc.floor() - 1, w + r, yc.floor() + 1);
+    }
+    zeichen
+      ..add((c) {
+        for (final yc in b.gleise) {
+          _schienen(c, yc, -r.toDouble(), (w + r).toDouble());
+        }
+      })
+      ..add(b.male);
+    for (final (i, (y, _)) in Bergbahn.stuetzen.indexed) {
+      setze('seilstuetze', b.trasse, y, rng, farbe: '$i');
+    }
+    setze('seile', b.trasse, -2, rng);
+    setze('gueterwagen', 5, b.gleise.last.floor(), rng);
+    for (var x = 5; x < 11; x++) {
+      belegt.add(Pt(x, b.gleise.last.floor()));
+    }
+    for (final x in [-3, w + 3]) {
+      if (setze('lichtsignal', x, b.gleise.first.floor() + 2, rng)) lichter.add(GlowLight(x + 0.5, b.gleise.first.floor() + 2.6, 1.4, 2.0, const Color(0xFFFF5A46), 0.8));
+    }
+    // Vorplatz im Westen: zwei Laternen, ein eingeschneiter Wagen.
+    for (final y in [2, 10, 18]) {
+      setze('laterne', -3, y, rng);
+    }
+    setze('auto', -5, 7, rng, farbe: '#C9D3DC');
+    setze('auto', -5, 12, rng, farbe: '#3E5C74');
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!;
+      if (boden[t] != 'schnee' || b.inSchneise(t.x, t.y) || (t.x < 0 && t.x > -9 && t.y > -2 && t.y < h)) continue;
+      if (d >= 2 && rng.chance(t.y > h ? 0.3 : 0.62)) {
+        if (setze('tanne', t.x, t.y, rng, groesse: 0.85 + rng.nextDouble() * 0.6, rand: rng.chance(0.4) ? 1 : 0)) continue;
+      }
+      if (d >= 2 && rng.chance(0.05)) setze('fels', t.x, t.y, rng, groesse: 0.9 + rng.nextDouble() * 0.5);
+    }
+  }
+
   void _wueste(Rng rng) {
     final t0 = tal!;
     zeichen.add(t0.male);
@@ -946,7 +996,7 @@ class _Plan {
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
-    ], meer, moor, sender, schloss);
+    ], meer, moor, sender, bergbahn, schloss);
   }
 
   Picture _versetzt(Picture welt) {
@@ -1415,6 +1465,14 @@ class _Plan {
         sender!.technikhaus(pen, rng);
       case 'stange':
         sender!.stange(pen);
+      case 'seile':
+        bergbahn!.seile(pen, d.y);
+      case 'seilstuetze':
+        bergbahn!.stuetze(pen, int.parse(d.farbe!));
+      case 'gueterwagen':
+        bergbahn!.gueterwagen(pen, rng);
+      case 'lichtsignal':
+        bergbahn!.signal(pen);
       case 'stadthaus':
         final f = d.farbe!, ost = f.startsWith('o');
         stadt!.stadthaus(ost ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(f[1]), ecke: f.endsWith('e'));
