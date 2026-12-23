@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
+import '../stil/schonung.dart';
 import '../stil/eingabe.dart';
 import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
@@ -290,7 +291,12 @@ class _GameViewState extends State<GameView> {
               Positioned(
                 right: _buttonMargin + pad.right + _buttonSize + 6,
                 bottom: _buttonMargin + pad.bottom + _buttonSize / 2 - 12,
-                child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
+                // Im Browser ist der Knopf ohne Ziel nicht zu sehen, dann nennt auch niemand seine Taste.
+                child: ValueListenableBuilder(
+                  valueListenable: _game.target,
+                  child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
+                  builder: (_, ziel, taste) => Visibility(visible: ziel != null || !Schonung.an, child: taste!),
+                ),
               ),
           ],
         );

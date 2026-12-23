@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../stil/schonung.dart';
 import '../mordakte_game.dart';
 import '../scene/wahl_zeichen.dart';
 
@@ -39,7 +40,8 @@ class _ActionButtonState extends State<ActionButton> {
           onPointerCancel: (_) => setState(() => _pressed = false),
           // Ohne Ziel tritt der Knopf zurück; kommt eines in Reichweite, springt er vor.
           child: AnimatedOpacity(
-            opacity: enabled ? 1 : 0.45,
+            // Halb durchsichtig kostet im Browser eine zweite Ebene über den ganzen Schirm.
+            opacity: enabled ? 1 : (Schonung.an ? 0 : 0.45),
             duration: const Duration(milliseconds: 180),
             child: AnimatedScale(
               scale: _pressed

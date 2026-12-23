@@ -190,6 +190,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                         session: karte,
                         fokus: _fokus,
                         steuerung: _frei && !karte.sucher,
+                        verdeckt: !_frei,
                         sichtRand: quer
                             ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)
                             : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
