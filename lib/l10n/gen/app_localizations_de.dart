@@ -5759,4 +5759,98 @@ class LDe extends L {
   String gastkarte_betreff(String titel) {
     return 'Einladung: $titel';
   }
+
+  @override
+  String get tagesfall_titel => 'Fall des Tages';
+
+  @override
+  String get tagesfall_zettel => 'Zwei Minuten, drei Aussagen, eine Lüge.';
+
+  @override
+  String get tagesfall_loesen => 'Fall lösen';
+
+  @override
+  String get tagesfall_ansehen => 'Noch einmal ansehen';
+
+  @override
+  String get tagesfall_anleitung =>
+      'Lies genau und tippe auf eine Person. Du hast zwei Versuche.';
+
+  @override
+  String get tagesfall_waehlen => 'Wähle eine Person';
+
+  @override
+  String get tagesfall_ehrlich => 'Ehrlich';
+
+  @override
+  String get tagesfall_ueberfuehrt => 'Überführt';
+
+  @override
+  String get tagesfall_sofort => 'Sofort durchschaut!';
+
+  @override
+  String get tagesfall_mit_hinweis => 'Mit Hinweis gelöst.';
+
+  @override
+  String get tagesfall_entwischt => 'Diesmal entwischt.';
+
+  @override
+  String get tagesfall_morgen => 'Um Mitternacht kommt der nächste Fall.';
+
+  @override
+  String get tagesfall_rueckblick => 'Die letzten Tage';
+
+  @override
+  String get tagesfall_offen => 'noch offen';
+
+  @override
+  String get tagesfall_teilen => 'Fall weitergeben';
+
+  @override
+  String get tagesfall_kopieren => 'Fall als Text kopieren';
+
+  @override
+  String get tagesfall_kopiert =>
+      'Der Fall liegt in der Zwischenablage, ohne die Lösung.';
+
+  @override
+  String get tagesfall_teilen_sofort =>
+      'Ich habe es sofort durchschaut. Und du?';
+
+  @override
+  String get tagesfall_teilen_hinweis =>
+      'Ich habe einen Hinweis gebraucht. Und du?';
+
+  @override
+  String get tagesfall_teilen_entwischt =>
+      'Mir ist die Person entwischt. Kommst du drauf?';
+
+  @override
+  String get tagesfall_fehler => 'Der Fall lässt sich gerade nicht öffnen.';
+
+  @override
+  String tagesfall_zitat(String text) {
+    return '„$text“';
+  }
+
+  @override
+  String tagesfall_irrtum(String name) {
+    return '$name sagt die Wahrheit.';
+  }
+
+  @override
+  String tagesfall_anklagen(String name) {
+    return '$name beschuldigen';
+  }
+
+  @override
+  String tagesfall_serie(int tage) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tage,
+      locale: localeName,
+      other: '$tage Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0 in Folge gelöst';
+  }
 }

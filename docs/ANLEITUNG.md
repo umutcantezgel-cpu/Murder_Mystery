@@ -86,6 +86,11 @@ ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPh
 teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
 gibt sie in jeder Akte.
 
+**Fall des Tages** heißt der Zettel auf dem Schreibtisch, unter **Neuer Abend**. Dahinter liegt ein kurzer Fall für
+eine Person und zwei Minuten: Lies die drei Aussagen und beschuldige, wer lügt. Beim ersten Irrtum gibt es einen
+Hinweis und einen zweiten Versuch. Mit **Fall weitergeben** schickst du den Fall ohne Lösung an andere. Unter **Die
+letzten Tage** holst du bis zu sechs verpasste Fälle nach.
+
 **Ideen für euren Abend** heißt ein Zettel auf der Seite jeder Akte. Dahinter stehen Vorschläge für Essen, Deko,
 Kleidung, Licht und Klang, eine schnelle Fassung für alle mit wenig Zeit und ein Zeitplan ab zwei Wochen vorher. Was
 erledigt ist, hakst du ab; die App merkt es sich je Akte auf diesem Gerät. Unten gibt es alles als PDF. Der Zettel

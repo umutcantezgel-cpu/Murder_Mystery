@@ -62,6 +62,10 @@ danach je Gerät (in jeder Akte gleich):
 Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht**, bei jeder
 Akte.
 
+**Fall des Tages** auf dem Schreibtisch ist ein kurzer Fall für zwei Minuten: drei Aussagen, eine davon kann nicht
+stimmen. Jeder Tag hat seinen Fall, sechs verpasste Tage lassen sich nachholen. Die Fälle stehen in
+`content/tagesfall/faelle.json`, neue kommen hinten dran (Code: `lib/tagesfall/`).
+
 Der Zettel **Ideen für euren Abend** auf der Akte-Seite nennt passendes Essen, Deko, Kleidung, Licht und Klang, eine
 schnelle Fassung und einen Zeitplan zum Abhaken, auch als PDF. Die Texte stehen je Akte in
 `content/party/zusatz/<akte>/gastgeber.json`.

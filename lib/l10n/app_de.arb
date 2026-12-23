@@ -5178,5 +5178,125 @@
         "type": "String"
       }
     }
+  },
+  "tagesfall_titel": "Fall des Tages",
+  "@tagesfall_titel": {
+    "description": "Überschrift: ein kurzer Fall für jeden Tag"
+  },
+  "tagesfall_zettel": "Zwei Minuten, drei Aussagen, eine Lüge.",
+  "@tagesfall_zettel": {
+    "description": "Zettel auf dem Schreibtisch: was der Fall des Tages ist"
+  },
+  "tagesfall_loesen": "Fall lösen",
+  "@tagesfall_loesen": {
+    "description": "Knopf auf dem Schreibtisch, führt zum heutigen Fall"
+  },
+  "tagesfall_ansehen": "Noch einmal ansehen",
+  "@tagesfall_ansehen": {
+    "description": "Knopf auf dem Schreibtisch, wenn der heutige Fall schon gespielt ist"
+  },
+  "tagesfall_anleitung": "Lies genau und tippe auf eine Person. Du hast zwei Versuche.",
+  "@tagesfall_anleitung": {
+    "description": "Fall des Tages: Erklärung unter der Frage"
+  },
+  "tagesfall_waehlen": "Wähle eine Person",
+  "@tagesfall_waehlen": {
+    "description": "Fall des Tages: ausgegrauter Knopf, solange niemand gewählt ist"
+  },
+  "tagesfall_ehrlich": "Ehrlich",
+  "@tagesfall_ehrlich": {
+    "description": "Stempel auf der Person, die man zu Unrecht beschuldigt hat"
+  },
+  "tagesfall_ueberfuehrt": "Überführt",
+  "@tagesfall_ueberfuehrt": {
+    "description": "Stempel auf der gesuchten Person nach der Auflösung"
+  },
+  "tagesfall_sofort": "Sofort durchschaut!",
+  "@tagesfall_sofort": {
+    "description": "Ergebnis: im ersten Versuch gelöst"
+  },
+  "tagesfall_mit_hinweis": "Mit Hinweis gelöst.",
+  "@tagesfall_mit_hinweis": {
+    "description": "Ergebnis: im zweiten Versuch gelöst"
+  },
+  "tagesfall_entwischt": "Diesmal entwischt.",
+  "@tagesfall_entwischt": {
+    "description": "Ergebnis: zwei Mal falsch"
+  },
+  "tagesfall_morgen": "Um Mitternacht kommt der nächste Fall.",
+  "@tagesfall_morgen": {
+    "description": "Fall des Tages: nach der Auflösung"
+  },
+  "tagesfall_rueckblick": "Die letzten Tage",
+  "@tagesfall_rueckblick": {
+    "description": "Überschrift über den Fällen der letzten Tage"
+  },
+  "tagesfall_offen": "noch offen",
+  "@tagesfall_offen": {
+    "description": "Fall eines früheren Tages, der noch nicht gespielt ist"
+  },
+  "tagesfall_teilen": "Fall weitergeben",
+  "@tagesfall_teilen": {
+    "description": "Knopf: den Fall ohne Lösung als Nachricht teilen"
+  },
+  "tagesfall_kopieren": "Fall als Text kopieren",
+  "@tagesfall_kopieren": {
+    "description": "Knopf am Rechner: den Fall ohne Lösung in die Zwischenablage legen"
+  },
+  "tagesfall_kopiert": "Der Fall liegt in der Zwischenablage, ohne die Lösung.",
+  "@tagesfall_kopiert": {
+    "description": "Meldung nach dem Kopieren"
+  },
+  "tagesfall_teilen_sofort": "Ich habe es sofort durchschaut. Und du?",
+  "@tagesfall_teilen_sofort": {
+    "description": "Schluss der geteilten Nachricht"
+  },
+  "tagesfall_teilen_hinweis": "Ich habe einen Hinweis gebraucht. Und du?",
+  "@tagesfall_teilen_hinweis": {
+    "description": "Schluss der geteilten Nachricht"
+  },
+  "tagesfall_teilen_entwischt": "Mir ist die Person entwischt. Kommst du drauf?",
+  "@tagesfall_teilen_entwischt": {
+    "description": "Schluss der geteilten Nachricht"
+  },
+  "tagesfall_fehler": "Der Fall lässt sich gerade nicht öffnen.",
+  "@tagesfall_fehler": {
+    "description": "Fall des Tages: Fehler beim Laden"
+  },
+  "tagesfall_zitat": "„{text}“",
+  "@tagesfall_zitat": {
+    "description": "Aussage einer befragten Person in Anführungszeichen",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_irrtum": "{name} sagt die Wahrheit.",
+  "@tagesfall_irrtum": {
+    "description": "Fall des Tages: nach dem ersten falschen Verdacht, danach folgt der Hinweis",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_anklagen": "{name} beschuldigen",
+  "@tagesfall_anklagen": {
+    "description": "Fall des Tages: Knopf mit dem Namen der gewählten Person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_serie": "{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst",
+  "@tagesfall_serie": {
+    "description": "Fall des Tages: Serie gelöster Tage",
+    "placeholders": {
+      "tage": {
+        "type": "int"
+      }
+    }
   }
 }

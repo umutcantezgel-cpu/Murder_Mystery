@@ -9864,6 +9864,156 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Einladung: {titel}'**
   String gastkarte_betreff(String titel);
+
+  /// Überschrift: ein kurzer Fall für jeden Tag
+  ///
+  /// In de, this message translates to:
+  /// **'Fall des Tages'**
+  String get tagesfall_titel;
+
+  /// Zettel auf dem Schreibtisch: was der Fall des Tages ist
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Minuten, drei Aussagen, eine Lüge.'**
+  String get tagesfall_zettel;
+
+  /// Knopf auf dem Schreibtisch, führt zum heutigen Fall
+  ///
+  /// In de, this message translates to:
+  /// **'Fall lösen'**
+  String get tagesfall_loesen;
+
+  /// Knopf auf dem Schreibtisch, wenn der heutige Fall schon gespielt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal ansehen'**
+  String get tagesfall_ansehen;
+
+  /// Fall des Tages: Erklärung unter der Frage
+  ///
+  /// In de, this message translates to:
+  /// **'Lies genau und tippe auf eine Person. Du hast zwei Versuche.'**
+  String get tagesfall_anleitung;
+
+  /// Fall des Tages: ausgegrauter Knopf, solange niemand gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Person'**
+  String get tagesfall_waehlen;
+
+  /// Stempel auf der Person, die man zu Unrecht beschuldigt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Ehrlich'**
+  String get tagesfall_ehrlich;
+
+  /// Stempel auf der gesuchten Person nach der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'Überführt'**
+  String get tagesfall_ueberfuehrt;
+
+  /// Ergebnis: im ersten Versuch gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort durchschaut!'**
+  String get tagesfall_sofort;
+
+  /// Ergebnis: im zweiten Versuch gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Hinweis gelöst.'**
+  String get tagesfall_mit_hinweis;
+
+  /// Ergebnis: zwei Mal falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal entwischt.'**
+  String get tagesfall_entwischt;
+
+  /// Fall des Tages: nach der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'Um Mitternacht kommt der nächste Fall.'**
+  String get tagesfall_morgen;
+
+  /// Überschrift über den Fällen der letzten Tage
+  ///
+  /// In de, this message translates to:
+  /// **'Die letzten Tage'**
+  String get tagesfall_rueckblick;
+
+  /// Fall eines früheren Tages, der noch nicht gespielt ist
+  ///
+  /// In de, this message translates to:
+  /// **'noch offen'**
+  String get tagesfall_offen;
+
+  /// Knopf: den Fall ohne Lösung als Nachricht teilen
+  ///
+  /// In de, this message translates to:
+  /// **'Fall weitergeben'**
+  String get tagesfall_teilen;
+
+  /// Knopf am Rechner: den Fall ohne Lösung in die Zwischenablage legen
+  ///
+  /// In de, this message translates to:
+  /// **'Fall als Text kopieren'**
+  String get tagesfall_kopieren;
+
+  /// Meldung nach dem Kopieren
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall liegt in der Zwischenablage, ohne die Lösung.'**
+  String get tagesfall_kopiert;
+
+  /// Schluss der geteilten Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe es sofort durchschaut. Und du?'**
+  String get tagesfall_teilen_sofort;
+
+  /// Schluss der geteilten Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe einen Hinweis gebraucht. Und du?'**
+  String get tagesfall_teilen_hinweis;
+
+  /// Schluss der geteilten Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Mir ist die Person entwischt. Kommst du drauf?'**
+  String get tagesfall_teilen_entwischt;
+
+  /// Fall des Tages: Fehler beim Laden
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall lässt sich gerade nicht öffnen.'**
+  String get tagesfall_fehler;
+
+  /// Aussage einer befragten Person in Anführungszeichen
+  ///
+  /// In de, this message translates to:
+  /// **'„{text}“'**
+  String tagesfall_zitat(String text);
+
+  /// Fall des Tages: nach dem ersten falschen Verdacht, danach folgt der Hinweis
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sagt die Wahrheit.'**
+  String tagesfall_irrtum(String name);
+
+  /// Fall des Tages: Knopf mit dem Namen der gewählten Person
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beschuldigen'**
+  String tagesfall_anklagen(String name);
+
+  /// Fall des Tages: Serie gelöster Tage
+  ///
+  /// In de, this message translates to:
+  /// **'{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst'**
+  String tagesfall_serie(int tage);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
