@@ -676,7 +676,8 @@ def main():
         w, m = minuten(k, d.en)
         summe += m
         # Titel und Dauer stehen im Verzeichnis, damit die Startseite nicht jedes Kapitel lesen muss.
-        uebersicht[id_] = {x: {'de': k[x], 'en': d.en.get(k[x], k[x])} for x in ('titel', 'untertitel')} | {'minuten': k['minuten']}
+        # Die Dauer ist gerechnet, nicht aus dem Drehbuch: Vorn soll keine zu große Zahl stehen.
+        uebersicht[id_] = {x: {'de': k[x], 'en': d.en.get(k[x], k[x])} for x in ('titel', 'untertitel')} | {'minuten': max(5, round(m / 5) * 5)}
         if nur in (None, id_):
             print(f'{id_}: {w} Wörter, etwa {m} Minuten' + (f', {len(f)} Fehler' if f else ''))
             for x in f:
