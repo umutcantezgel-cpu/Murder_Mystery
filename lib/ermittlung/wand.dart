@@ -1,19 +1,16 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../geschichte/schattenriss.dart';
-import '../handgriffe/rahmen.dart' show FundBild;
 import '../klang/wandton.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart' show PortraitPainter;
 import 'bausteine.dart';
-import 'fundbilder.dart';
+import 'beweiskarte.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 
@@ -92,8 +89,7 @@ class _Gruppe {
   double hoehe = 0;
 }
 
-const _kartenBreite = 156.0, _spalt = 16.0, _gruppenBreite = 2 * _kartenBreite + _spalt, _rand = 28.0, _abstand = 44.0;
-const _papier = Color(0xFFF3ECDD), _tinte = Color(0xFF211B17), _tinteLeise = Color(0xFF5B5047);
+const _kartenBreite = Beweiskarte.breite, _spalt = 16.0, _gruppenBreite = 2 * _kartenBreite + _spalt, _rand = 28.0, _abstand = 44.0;
 
 /// Die Fallwand: Alles, was man in diesem Kapitel weiß, hängt als Foto, Zettel oder Gedanke an der Wand,
 /// geordnet nach den Leuten, von denen es stammt. Von Nadel zu Nadel spannt man rote Fäden; ergibt sich
@@ -187,7 +183,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
     for (final (i, f) in stand.notizbuch.indexed) {
       final h = herkunft[f.id];
       final wer = h?.person == null ? null : widget.sprecher(h!.person!);
-      final k = _karten[f.id] = _Karte(f, h?.stelle, wer, i + 1)..groesse = Size(_kartenBreite, _hoehe(f, h?.stelle, skala));
+      final k = _karten[f.id] = _Karte(f, h?.stelle, wer, i + 1)..groesse = Size(_kartenBreite, Beweiskarte.hoehe(f, h?.stelle, skala));
       if (f.art == FaktArt.gedanke) {
         gedanken.add(k);
       } else if (stand.mitgebracht(f.id)) {
@@ -245,27 +241,6 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
   }
 
   static const _fotoHoehe = 172.0;
-
-  double _hoehe(Fakt f, String? unter, TextScaler skala) {
-    double text(String t, TextStyle stil, double breite, int zeilen) {
-      final p = TextPainter(text: TextSpan(text: t, style: stil), textDirection: TextDirection.ltr, textScaler: skala, maxLines: zeilen, ellipsis: '…')..layout(maxWidth: breite);
-      final h = p.height;
-      p.dispose();
-      return h;
-    }
-
-    final innen = _kartenBreite - 24;
-    final titel = text(f.titel, _titelStil, f.art == FaktArt.gedanke ? innen - 12 : innen, 4);
-    if (f.id.startsWith('riss_') && schattenrisse.containsKey(f.id.substring(5))) return 150 + titel + 16;
-    return 24 +
-        titel +
-        switch (f.art) {
-          FaktArt.gedanke => 8,
-          FaktArt.ding => 104 + (unter == null ? 0 : text(unter, _unterStil, innen, 1)),
-          FaktArt.schrift => 62,
-          FaktArt.aussage => f.text.isEmpty ? 4 : 5 + text(f.text, _textStil, innen, 3),
-        };
-  }
 
   // --- Blick ---------------------------------------------------------------------
 
@@ -640,11 +615,6 @@ class _Foto extends StatelessWidget {
   }
 }
 
-// Ohne geerbte Abstände, damit die Karten genau so hoch werden wie vorher gemessen.
-TextStyle get _titelStil => TextStyle(inherit: false, textBaseline: TextBaseline.alphabetic, fontFamily: MSchriftFamilie.maschine, fontSize: 15.5, height: 1.16, fontWeight: FontWeight.w700, color: _tinte);
-TextStyle get _textStil => TextStyle(inherit: false, textBaseline: TextBaseline.alphabetic, fontFamily: MSchriftFamilie.maschine, fontSize: 13, height: 1.2, fontWeight: FontWeight.w500, color: _tinteLeise);
-TextStyle get _unterStil => _textStil.copyWith(fontSize: 12);
-
 /// Zettel, Foto, Schriftstück oder Gedanke, oben die Nadel, an der man den Faden zieht.
 class _KartenBild extends StatefulWidget {
   const _KartenBild(this.karte, {super.key, required this.neu, required this.gewaehlt, required this.onTap, required this.onFokus, required this.onNadel});
@@ -664,12 +634,7 @@ class _KartenBildState extends State<_KartenBild> {
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
     final k = widget.karte, x = k.fakt;
-    final gedanke = x.art == FaktArt.gedanke;
     final hell = widget.gewaehlt || _an;
-    final schatten = [
-      BoxShadow(color: Colors.black.withValues(alpha: hell ? 0.62 : 0.5), blurRadius: hell ? 18 : 8, offset: Offset(2, hell ? 9 : 5)),
-      if (hell) BoxShadow(color: f.signal, spreadRadius: 2.5),
-    ];
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -679,9 +644,9 @@ class _KartenBildState extends State<_KartenBild> {
             selected: widget.gewaehlt,
             label: [x.titel, if (k.look case final p?) p.name, ?k.unter].join(', '),
             excludeSemantics: true,
-            child: AnimatedContainer(
-              duration: MBewegung.schnell(context),
-              decoration: gedanke ? ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 10), shadows: schatten) : BoxDecoration(color: x.art == FaktArt.ding ? Colors.white : _papier, boxShadow: schatten),
+            child: Beweispapier(
+              art: x.art,
+              hell: hell,
               child: Material(
                 type: MaterialType.transparency,
                 child: InkWell(
@@ -693,7 +658,7 @@ class _KartenBildState extends State<_KartenBild> {
                   },
                   focusColor: Colors.transparent,
                   hoverColor: Colors.transparent,
-                  child: RepaintBoundary(child: _inhalt(context, x, k)),
+                  child: RepaintBoundary(child: Beweiskarte(x, unter: k.unter, wer: k.look, nummer: k.nummer)),
                 ),
               ),
             ),
@@ -729,104 +694,6 @@ class _KartenBildState extends State<_KartenBild> {
       ],
     );
   }
-
-  Widget _inhalt(BuildContext context, Fakt x, _Karte k) {
-    final riss = x.id.startsWith('riss_') ? x.id.substring(5) : null;
-    if (schattenrisse.containsKey(riss)) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(12, 14, 12, 8),
-        child: Column(children: [Schattenriss(wer: riss!, breite: 98), const SizedBox(height: 8), Text(x.titel, maxLines: 4, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: _titelStil)]),
-      );
-    }
-    return switch (x.art) {
-      FaktArt.gedanke => Padding(
-        padding: const EdgeInsets.fromLTRB(13, 10, 23, 18),
-        child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil.copyWith(color: MFarben.von(context).signalAuf)),
-      ),
-      FaktArt.aussage => Stack(
-        children: [
-          if (k.look case final p?) Positioned(left: 0, top: 0, bottom: 0, width: 5, child: ColoredBox(color: sprecherFarbe(p.look))),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 17, 10, 6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil),
-                if (x.text.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 5), child: Text(x.text, maxLines: 3, overflow: TextOverflow.ellipsis, style: _textStil)),
-              ],
-            ),
-          ),
-        ],
-      ),
-      FaktArt.schrift => Padding(
-        padding: const EdgeInsets.fromLTRB(12, 17, 12, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil),
-            const SizedBox(height: 7),
-            Expanded(
-              child: ClipRect(
-                child: ShaderMask(
-                  shaderCallback: (r) => const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.white, Colors.white, Colors.transparent], stops: [0, 0.5, 1]).createShader(r),
-                  child: Text((x.zeilen.isEmpty ? [x.text] : x.zeilen).join('\n'), overflow: TextOverflow.clip, textScaler: TextScaler.noScaling, style: MDruckSchrift.maschine.copyWith(fontSize: 8.5, height: 1.35, color: _tinteLeise)),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-      FaktArt.ding => Padding(
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: 96,
-              width: double.infinity,
-              child: ClipRect(
-                clipBehavior: Clip.antiAlias,
-                child: ColoredBox(
-                  color: const Color(0xFF1B1612),
-                  child: switch (fundbild(x.id)) {
-                    null => CustomPaint(painter: _Spurenschild(k.nummer)),
-                    final was => FundBild(was, x.id.length),
-                  },
-                ),
-              ),
-            ),
-            const SizedBox(height: 7),
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil)),
-            if (k.unter case final u?) Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(u, maxLines: 1, overflow: TextOverflow.ellipsis, style: _unterStil)),
-          ],
-        ),
-      ),
-    };
-  }
-}
-
-/// Wo es keine Zeichnung gibt: das gelbe Schild der Spurensicherung am Fundort.
-class _Spurenschild extends CustomPainter {
-  const _Spurenschild(this.nummer);
-  final int nummer;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final m = Offset(size.width / 2, size.height * 0.56);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = ui.Gradient.radial(m, size.width * 0.6, const [Color(0xFF6E5B45), Color(0xFF2C231B)]));
-    canvas.drawOval(Rect.fromCenter(center: m + const Offset(4, 29), width: 84, height: 13), Paint()..color = const Color(0x77000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4));
-    canvas.drawPath(Path()..addPolygon([m + const Offset(20, -31), m + const Offset(33, -27), m + const Offset(43, 28), m + const Offset(32, 30)], true), Paint()..color = const Color(0xFFB57F0B));
-    canvas.drawPath(Path()..addPolygon([m + const Offset(-22, -31), m + const Offset(21, -31), m + const Offset(32, 30), m + const Offset(-33, 30)], true), Paint()..color = const Color(0xFFF3BE1A));
-    final t = TextPainter(
-      text: TextSpan(text: '$nummer', style: const TextStyle(fontFamily: MSchriftFamilie.titel, fontWeight: FontWeight.w900, fontSize: 44, height: 1, color: Color(0xFF1B1204))),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    t.paint(canvas, m - Offset(t.width / 2, t.height / 2));
-    t.dispose();
-  }
-
-  @override
-  bool shouldRepaint(_Spurenschild alt) => alt.nummer != nummer;
 }
 
 /// Wollfäden und Nadeln. Ein Faden läuft hinter den Karten entlang und liegt nur auf den beiden, die er verbindet; was
@@ -880,7 +747,7 @@ class _Faeden extends CustomPainter {
     }
     if (w._von case final v?) _faden(canvas, nadel(v)!, w._ueber == null ? w._ende : nadel(w._ueber!)!);
     for (final k in karten.values) {
-      _stecke(canvas, k.nadel, k.fakt.art == FaktArt.gedanke ? _papier : farbe, k.fakt.id == w._von || k.fakt.id == w._ueber || k.fakt.id == w.widget.faden);
+      _stecke(canvas, k.nadel, k.fakt.art == FaktArt.gedanke ? kartenPapier : farbe, k.fakt.id == w._von || k.fakt.id == w._ueber || k.fakt.id == w.widget.faden);
     }
   }
 

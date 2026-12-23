@@ -79,9 +79,27 @@ class Gespraechsbuehne extends StatelessWidget {
 
 /// Mehrere Leute nebeneinander, groß im Bild. Wer nicht [hell] ist, steht im Dunkeln.
 class Personenreihe extends StatelessWidget {
-  const Personenreihe({super.key, required this.leute});
+  const Personenreihe({super.key, required this.leute, this.auslaufend = false});
 
   final List<({LookDef look, Color? farbe, bool hell})> leute;
+
+  /// Die Schultern verlieren sich nach unten, statt mit einer Kante zu enden. In der hinteren Reihe tun sie das immer.
+  final bool auslaufend;
+
+  static Widget _saum(Widget kind, {required bool an}) => !an
+      ? kind
+      // Ein Haar kürzer: Auf halben Bildpunkten bliebe von der untersten Zeile sonst ein Strich stehen.
+      : ClipRect(
+          child: Align(
+            alignment: Alignment.topCenter,
+            heightFactor: 0.98,
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (r) => const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.white, Colors.white, Colors.transparent], stops: [0, 0.7, 0.98]).createShader(r),
+              child: kind,
+            ),
+          ),
+        );
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -131,7 +149,7 @@ class Personenreihe extends StatelessWidget {
                   tween: Tween(end: leute[i].hell ? 1 : 0),
                   duration: MBewegung.normal(context),
                   builder: (context, t, kind) => ColorFiltered(colorFilter: ColorFilter.mode(Color.lerp(dunkel, Colors.white, t)!, BlendMode.modulate), child: kind),
-                  child: LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent),
+                  child: _saum(LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent), an: auslaufend || i < hinten),
                 ),
               ),
           ],

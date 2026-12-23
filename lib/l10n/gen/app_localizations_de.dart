@@ -7468,6 +7468,15 @@ class LDe extends L {
   String get ermittlung_womit => 'Was legst du vor?';
 
   @override
+  String get ermittlung_hand_zeigen => 'Vorlegen';
+
+  @override
+  String get ermittlung_hand_los => 'Loslassen';
+
+  @override
+  String get ermittlung_hand_gezeigt => 'Schon gezeigt';
+
+  @override
   String get ermittlung_alles => 'Alles';
 
   @override
@@ -7545,6 +7554,9 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ermittlung_so_entschieden => 'So hast du entschieden';
 
   @override
   String ermittlung_geschafft(String titel) {
@@ -8069,6 +8081,9 @@ class LDe extends L {
 
   @override
   String get ermittlung_leerer_platz => 'Notiz hierher';
+
+  @override
+  String get ermittlung_karten => 'Karten';
 
   @override
   String get ermittlung_liste => 'Liste';

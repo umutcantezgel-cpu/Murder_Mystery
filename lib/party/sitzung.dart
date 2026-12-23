@@ -1245,6 +1245,8 @@ class PartySitzung extends ChangeNotifier {
   ({String entscheidung, KartenZiel ziel, List<Aufdeckung> funde})? get letzterFund => _letzterFund;
 
   void fundGelesen() {
+    // Stockt das Bild, trifft ein zweiter Tipp noch die alte Karte: Dann ist der Fund schon gelesen.
+    if (mitWuerfel && zug?.phase != RundenZugPhase.fund) return;
     if (mitWuerfel) _partie.fundGelesen();
     _letzterFund = null;
     _merke('fund');
