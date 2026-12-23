@@ -48,7 +48,22 @@ enum HandgriffArt {
   klavier,
 
   /// Eine verstellte Stimme klar machen und erkennen, wem sie gehört.
-  stimmprobe;
+  stimmprobe,
+
+  /// Zettel an der Wand in die richtige Reihenfolge hängen.
+  reihe,
+
+  /// Wollfäden zwischen Karten spannen, die zusammengehören.
+  faeden,
+
+  /// Den Stempel auf die Aussagen drücken, die stimmen.
+  stempel,
+
+  /// Ein Schloss mit Rädchen aufdrehen.
+  zahlenschloss,
+
+  /// Eine Geheimschrift mit zwei Pappscheiben lesen.
+  scheibe;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

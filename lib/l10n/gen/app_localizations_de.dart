@@ -7638,4 +7638,85 @@ class LDe extends L {
   String gemeinsam_weiter_kapitel(String titel) {
     return 'Weiterspielen: $titel';
   }
+
+  @override
+  String get handgriff_reihe_hilfe =>
+      'Zieh die Zettel in die richtige Reihenfolge.';
+
+  @override
+  String get handgriff_faeden_hilfe =>
+      'Verbinde mit Fäden, was zusammengehört.';
+
+  @override
+  String handgriff_stempel_hilfe(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: 'Stemple die $anzahl Antworten, die passen.',
+      two: 'Stemple die zwei Antworten, die passen.',
+      one: 'Stemple die eine Antwort, die passt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_stempel_voll =>
+      'Nimm erst einen Abdruck weg. Tippe ihn dazu an.';
+
+  @override
+  String handgriff_stempel_an(String text) {
+    return '$text, gestempelt';
+  }
+
+  @override
+  String handgriff_faden_an(String karte, String andere) {
+    return '$karte, verbunden mit: $andere';
+  }
+
+  @override
+  String get handgriff_wand_pruefen => 'Prüfen';
+
+  @override
+  String get handgriff_wand_nicht => 'Da passt noch etwas nicht.';
+
+  @override
+  String get handgriff_tipp_reihe => 'Alles mit goldener Nadel stimmt.';
+
+  @override
+  String get handgriff_tipp_faden =>
+      'Der Faden mit den goldenen Nadeln stimmt.';
+
+  @override
+  String get handgriff_tipp_faellt => 'Ein falscher Zettel ist abgefallen.';
+
+  @override
+  String get handgriff_raedchen_hilfe =>
+      'Dreh die Rädchen und drück dann auf den Bügel.';
+
+  @override
+  String handgriff_raedchen(int n) {
+    return 'Rädchen $n';
+  }
+
+  @override
+  String get handgriff_oeffnen => 'Öffnen';
+
+  @override
+  String get handgriff_tipp_raedchen =>
+      'Das Rädchen mit dem goldenen Rand stimmt.';
+
+  @override
+  String get handgriff_scheibe_hilfe =>
+      'Dreh die innere Scheibe, bis man den Text lesen kann.';
+
+  @override
+  String get handgriff_scheibe => 'Geheimscheibe';
+
+  @override
+  String handgriff_tipp_scheibe(String buchstabe) {
+    return 'Das erste Wort beginnt mit $buchstabe.';
+  }
+
+  @override
+  String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 }

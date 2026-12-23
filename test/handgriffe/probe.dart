@@ -8,7 +8,7 @@ import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/thema.dart';
 
 /// Stellt einen Handgriff bildschirmfüllend auf.
-Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {PartyDaten? daten, ValueChanged<HandgriffErgebnis>? onFertig, VoidCallback? onZurueck, Size groesse = const Size(390, 844)}) async {
+Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {PartyDaten? daten, ValueChanged<HandgriffErgebnis>? onFertig, VoidCallback? onZurueck, Size groesse = const Size(390, 844), Object? stand, ValueChanged<Object>? onStand, double schrift = 1, bool ruhig = false, Key? schluessel}) async {
   t.view.physicalSize = groesse;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -17,7 +17,11 @@ Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {PartyDa
     locale: const Locale('de'),
     localizationsDelegates: L.localizationsDelegates,
     supportedLocales: L.supportedLocales,
-    home: Scaffold(body: HandgriffSzene(szene: szene, daten: daten, onFertig: onFertig ?? (_) {}, onZurueck: onZurueck ?? () {})),
+    builder: (context, kind) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(schrift), disableAnimations: ruhig),
+      child: kind!,
+    ),
+    home: Scaffold(body: HandgriffSzene(key: schluessel, szene: szene, daten: daten, stand: stand, onStand: onStand, onFertig: onFertig ?? (_) {}, onZurueck: onZurueck ?? () {})),
   ));
   await t.pump(const Duration(milliseconds: 50));
 }

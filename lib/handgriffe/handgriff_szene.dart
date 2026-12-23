@@ -4,13 +4,18 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'brief.dart';
 import 'dietrich.dart';
+import 'faeden.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
 import 'nahaufnahme.dart';
+import 'reihe.dart';
+import 'scheibe.dart';
+import 'stempel.dart';
 import 'stimmprobe.dart';
 import 'tathergang.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'zahlenschloss.dart';
 
 export 'handgriff.dart';
 
@@ -19,7 +24,7 @@ export 'handgriff.dart';
 /// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
 /// sich die Seite).
 class HandgriffSzene extends StatelessWidget {
-  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten});
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.stand, this.onStand});
 
   final Map<String, Object?> szene;
   final ValueChanged<HandgriffErgebnis> onFertig;
@@ -27,6 +32,12 @@ class HandgriffSzene extends StatelessWidget {
 
   /// Die Akte, in deren Räumen die Szene spielt; nur der Tathergang braucht sie.
   final PartyDaten? daten;
+
+  /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
+  /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
+  /// das Zahlenschloss und die Scheibe.
+  final Object? stand;
+  final ValueChanged<Object>? onStand;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +49,11 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dietrich => Dietrich(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.reihe => ReiheLegen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.faeden => FadenSpannen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.stempel => StempelDruecken(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.zahlenschloss => Zahlenschloss(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
+        HandgriffArt.scheibe => Geheimscheibe(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.tresor => Tresor(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tonband => Tonband(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klavier => Klavier(szene: szene, onFertig: onFertig, onZurueck: zurueck),
