@@ -1,0 +1,1023 @@
+{
+ "haus": {
+  "titel": "Vierzig linke Schuhe",
+  "text": "Ein Kind bekommt den falschen Koffer. Darin liegen vierzig Schuhe, und alle sind links. Drei Nächte in einem Zug, der im Schnee feststeckt."
+ },
+ "einsaetze": [
+  {
+   "titel": "Der falsche Koffer",
+   "untertitel": "Hol den Kopf von Herrn Direktor zurück",
+   "auftrag": [
+    "Ida ist acht und reist allein. Sie hat ihr Puppentheater dabei, am Sonntag soll es in Stambul spielen. Nur steckt im Koffer unter ihrem Bett kein Puppentheater. Es sind Schuhe.",
+    "Ihr eigener Koffer muss noch im Gepäckwagen stehen. Der Schaffner sagt: Beschwerden erst ab acht Uhr früh. Um sieben wird das Gepäck umgeladen."
+   ],
+   "start": [
+    2.5,
+    10.5
+   ],
+   "ausgang": "plattform_tuer",
+   "zeit": 270,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_schaffner",
+     "name": "Der Schaffner",
+     "look": {
+      "coat": "#1f2d4a",
+      "skin": "#e0b596",
+      "hair": "#3b3330",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Schaffneruniform mit Silberknöpfen, Schirmmütze",
+      "feature": "Schnurrbart, Umhängetasche"
+     },
+     "start": [
+      24.5,
+      2.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        2.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        26.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        17.5,
+        10.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        26.5,
+        3.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_post",
+     "name": "Der Postbeamte",
+     "look": {
+      "coat": "#6a5a3a",
+      "skin": "#e8c7a8",
+      "hair": "#b9b2a6",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Ockerfarbene Postjacke, Ärmelschoner",
+      "feature": "Runde Brille, Halbglatze"
+     },
+     "start": [
+      2.5,
+      2.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued"
+    },
+    {
+     "id": "w_kellner",
+     "name": "Der Kellner",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#c98f68",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kellnerjacke, schwarze Fliege",
+      "feature": "Schmaler Schnurrbart"
+     },
+     "start": [
+      24.5,
+      11.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "liste",
+     "titel": "Such den Koffer in der Gepäckliste",
+     "name": "Die Gepäckliste",
+     "ort": "schreibpult_post",
+     "art": "ansehen",
+     "was": "papiere",
+     "text": "„Nr. 214, brauner Kinderkoffer, Zahlenschloss.“ Daneben hat jemand geschrieben: „Schloss klemmt nicht, es ist dieselbe Nummer.“ Ordentliche Leute sind ein Geschenk."
+    },
+    {
+     "id": "koffer",
+     "titel": "Öffne Idas Koffer",
+     "name": "Ein brauner Kinderkoffer",
+     "ort": "luggage_10_4",
+     "art": "handgriff",
+     "nach": [
+      "liste"
+     ],
+     "szenen": [
+      {
+       "handgriff": "zahlenschloss",
+       "id": "ne1_koffer",
+       "titel": "Nummer 214",
+       "auftrag": "Dreh die Rädchen auf die Gepäcknummer.",
+       "loesung": "214",
+       "grund": "leinen",
+       "grundfarbe": "7A4E2C",
+       "text": [
+        "In der Liste stand: Das Schloss hat dieselbe Nummer wie der Koffer."
+       ],
+       "hilfen": [
+        "Die Gepäcknummer steht in der Liste des Postbeamten.",
+        "Zwei, eins, vier."
+       ]
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Das Puppentheater",
+       "auftrag": "Einer fehlt noch: Herr Direktor. Wo steckt er?",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "kopf",
+         "was": "holzkopf",
+         "x": 56,
+         "y": 60,
+         "name": "Der Kopf von Herrn Direktor",
+         "text": "Er sieht beleidigt aus. Er sieht immer beleidigt aus.",
+         "gross": 1.4,
+         "dreh": -20
+        },
+        {
+         "id": "fliege",
+         "was": "fliege",
+         "x": 24,
+         "y": 34,
+         "name": "Seine Fliege",
+         "text": "Rot mit Punkten, etwas zerdrückt.",
+         "farbe": "B8342E",
+         "gross": 1.2
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 58,
+         "y": 58,
+         "lose": true,
+         "ueber": "kopf",
+         "gross": 1.9,
+         "farbe": "2F5D62"
+        },
+        {
+         "was": "garnrolle",
+         "x": 82,
+         "y": 28
+        },
+        {
+         "was": "pailletten",
+         "x": 40,
+         "y": 82
+        },
+        {
+         "was": "schachtel",
+         "x": 80,
+         "y": 78,
+         "gross": 1.2
+        },
+        {
+         "was": "schere",
+         "x": 22,
+         "y": 72,
+         "dreh": 40
+        },
+        {
+         "was": "hutschleife",
+         "x": 26,
+         "y": 34,
+         "lose": true,
+         "ueber": "fliege",
+         "gross": 1.3
+        }
+       ],
+       "rahmen": "koffer",
+       "grundfarbe": "5B3A4A"
+      }
+     ],
+     "gibt": "kopf",
+     "was": "holzkopf",
+     "text": "Du steckst Herrn Direktor in die Manteltasche. Sein Blick ragt oben heraus. Jetzt hat der Gepäckwagen ein leeres Theater und einen Direktor weniger."
+    },
+    {
+     "id": "schild",
+     "titel": "Häng Idas Koffer das richtige Schild um",
+     "name": "Das Sortierpult",
+     "ort": "sortierpult_gepaeck",
+     "art": "nehmen",
+     "nach": [
+      "koffer"
+     ],
+     "was": "anhaenger",
+     "text": "„Bleibt im Zug, wird abgeholt, bitte freundlich behandeln.“ Du knotest das Schild an den Griff. Freundlich steht auf keinem anderen Schild im ganzen Wagen."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "luggage_20_4",
+     "was": "socken",
+     "name": "Ein Paar Reisesocken",
+     "text": "Eingestickt: „Montag“. Es ist Donnerstag. Der Zug hat wirklich Verspätung.",
+     "farbe": "8A3B3B"
+    },
+    {
+     "id": "f2",
+     "ort": "crate_12_4",
+     "was": "stroh",
+     "name": "Stroh und eine Rechnung",
+     "text": "„Ein Schwan, ausgestopft, einmal gebissen.“ Man fragt sich, von wem."
+    },
+    {
+     "id": "f3",
+     "ort": "cabinet_20_9",
+     "was": "schachfigur",
+     "name": "Ein weißer Läufer",
+     "text": "Er liegt hinter den Likörgläsern im Salon. Irgendwo in diesem Zug wird seit Wochen mit einem Salzstreuer gespielt.",
+     "farbe": "EDE6D6"
+    }
+   ],
+   "verstecke": {
+    "table_23_9": "Unter dem Tischtuch",
+    "sofa_salon": "Hinter dem Sofa"
+   },
+   "ende": {
+    "gut": "Ida setzt Herrn Direktor auf eine leere Limonadenflasche und stellt ihn ans Fenster. „Er bedankt sich nie“, erklärt sie. Dann zeigt sie auf den falschen Koffer. „Aber wem fehlen jetzt die ganzen Schuhe?“",
+    "gesehen": "Der Schaffner fragt am Morgen jeden, wer nachts durch seinen Zug läuft. „Ein Direktor“, sagt Ida wahrheitsgemäß. Dann zeigt sie auf den falschen Koffer. „Aber wem fehlen jetzt die ganzen Schuhe?“"
+   },
+   "id": "nachtexpress_1",
+   "nr": 1
+  },
+  {
+   "titel": "Alle links",
+   "untertitel": "Finde heraus, wem vierzig linke Schuhe gehören",
+   "auftrag": [
+    "Vierzig Schuhe, jeder einzeln in Seidenpapier, kein rechter dabei. Ida hat sie der Größe nach aufgestellt. Sie reichen vom Fenster bis zur Tür und halb wieder zurück.",
+    "Wer so etwas verliert, der meldet es nicht. Der schämt sich. Such nach jemandem, der eine Nachricht geschrieben und dann doch nicht abgeschickt hat."
+   ],
+   "start": [
+    2.5,
+    10.5
+   ],
+   "ausgang": "plattform_tuer",
+   "zeit": 330,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_schaffner",
+     "name": "Der Schaffner",
+     "look": {
+      "coat": "#1f2d4a",
+      "skin": "#e0b596",
+      "hair": "#3b3330",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Schaffneruniform mit Silberknöpfen, Schirmmütze",
+      "feature": "Schnurrbart, Umhängetasche"
+     },
+     "start": [
+      16.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        20.5,
+        2.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_kellner",
+     "name": "Der Kellner",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#c98f68",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kellnerjacke, schwarze Fliege",
+      "feature": "Schmaler Schnurrbart"
+     },
+     "start": [
+      23.5,
+      10.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord"
+    },
+    {
+     "id": "w_post",
+     "name": "Der Postbeamte",
+     "look": {
+      "coat": "#6a5a3a",
+      "skin": "#e8c7a8",
+      "hair": "#b9b2a6",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Ockerfarbene Postjacke, Ärmelschoner",
+      "feature": "Runde Brille, Halbglatze"
+     },
+     "start": [
+      6.5,
+      2.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        4.5,
+        3.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        2.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "papierkorb",
+     "titel": "Durchsuch den Schreibmaschinentisch",
+     "name": "Der Tisch mit der Reiseschreibmaschine",
+     "ort": "schreibmaschinentisch",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "ne2_telegramm",
+       "titel": "Ein zerrissenes Telegramm",
+       "auftrag": "Jemand hat es sich anders überlegt. Leg es zusammen.",
+       "schrift": "telegramm",
+       "format": "quer",
+       "teile": 8,
+       "text": "AN ALBERT PILZ STAMBUL\nALLE LINKEN WEG STOP\nSCHAFFNER GEFRAGT NEIN\nZU PEINLICH STOP\nSEI NICHT BOESE STOP\nDEIN BRUDER OTTO",
+       "stellen": [
+        {
+         "id": "otto",
+         "worte": "DEIN BRUDER OTTO",
+         "name": "Der Absender",
+         "text": "Otto Pilz also. Und sein Bruder Albert hat vermutlich die rechten."
+        }
+       ],
+       "frage": "Wer hat das geschrieben? Tippe die Stelle an."
+      }
+     ],
+     "was": "telegramm",
+     "text": "Zwei Brüder, ein Schuhgeschäft, zwei Züge. Wer nur linke Schuhe stiehlt, hat nichts davon. Es ist die klügste Idee der Welt, bis man den Koffer verliert."
+    },
+    {
+     "id": "bett",
+     "titel": "Finde heraus, in welchem Bett Otto Pilz schläft",
+     "name": "Der Bettenplan",
+     "ort": "klapptisch_brandli",
+     "art": "handgriff",
+     "nach": [
+      "papierkorb"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "ne2_bett",
+       "titel": "Welches Bett?",
+       "auftrag": "Drück den Stempel auf das richtige Bett.",
+       "text": [
+        "Pilz schläft nicht über dem Wasserrohr, das tropft auf Schuhe.",
+        "Er wollte ein Bett neben einem Kleiderschrank.",
+        "Er hat sich über das Schnarchen aus Bett zwei beschwert, das direkt neben ihm steht."
+       ],
+       "optionen": [
+        "Bett eins, über dem Wasserrohr",
+        "Bett drei, zwischen Bett zwei und dem Schrank",
+        "Bett vier, am Fenster",
+        "Bett sechs, neben dem Schrank"
+       ],
+       "loesung": [
+        1
+       ],
+       "hilfen": [
+        "Zwei Betten stehen neben einem Schrank.",
+        "Nur eins davon steht auch neben Bett zwei."
+       ]
+      }
+     ],
+     "was": "plan",
+     "text": "Bett drei. Neben der Nummer steht mit Bleistift: „Dieser Herr putzt nachts Schuhe. Nur linke. Nicht wecken.“"
+    },
+    {
+     "id": "zettel",
+     "titel": "Leg Otto eine Nachricht in den Schrank",
+     "name": "Der Koffer am Kleiderschrank",
+     "ort": "luggage_20_4",
+     "art": "legen",
+     "nach": [
+      "bett"
+     ],
+     "was": "zettel",
+     "text": "„Vierzig linke Schuhe wohlauf in Abteil 8. Sie stehen der Größe nach.“ Du legst ein Stück Seidenpapier dazu, damit er es glaubt.",
+     "wahl": {
+      "frage": "Und das Telegramm an seinen Bruder?",
+      "optionen": [
+       {
+        "id": "ne_telegramm",
+        "text": "Neu schreiben: „Alles in Ordnung“",
+        "folge": "„LINKE WOHLAUF STOP FREUE MICH STOP OTTO.“ Das ist nur ein kleines bisschen gelogen. Morgen früh wird es sogar stimmen."
+       },
+       {
+        "id": "ne_ehrlich",
+        "text": "Das muss Otto selbst entscheiden",
+        "folge": "Du legst die Schnipsel ordentlich daneben. Manche Sätze muss man selbst abschicken."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "counter_28_10",
+     "was": "loeffel",
+     "name": "Ein Löffel aus einem anderen Zug",
+     "text": "Graviert: „Eigentum der Konkurrenz“. Die Bordküche ist offenbar stolz darauf.",
+     "farbe": "C4C8CC"
+    },
+    {
+     "id": "f2",
+     "ort": "luggage_25_4",
+     "was": "theaterdolch",
+     "name": "Ein Dolch aus Pappe",
+     "text": "Daran ein Zettel: „Für die Rolle des Mörders. Bitte nicht dem Zoll zeigen.“"
+    },
+    {
+     "id": "f3",
+     "ort": "cabinet_20_9",
+     "was": "foto",
+     "name": "Ein Foto von zwei Jungen",
+     "text": "Jeder hebt stolz einen Fuß. Der eine den linken, der andere den rechten. Sie teilen sich ein einziges Paar neue Schuhe."
+    }
+   ],
+   "verstecke": {
+    "table_23_9": "Unter dem Tischtuch",
+    "sofa_salon": "Hinter dem Sofa"
+   },
+   "ende": {
+    "gut": "Um sechs steht ein kleiner Mann in Strümpfen vor Abteil 8. Er sieht die Reihe vom Fenster bis zur Tür und halb wieder zurück. Dann setzt er sich auf den Boden und zählt, bis vierzig, mit dem Finger. „Alle da“, sagt er. „Alle links.“",
+    "gesehen": "Der Schaffner hängt ein Schild auf: „Nachts bitte schlafen.“ Um sechs steht trotzdem ein kleiner Mann in Strümpfen vor Abteil 8, zählt mit dem Finger bis vierzig und sagt: „Alle da. Alle links.“"
+   },
+   "id": "nachtexpress_2",
+   "nr": 2
+  },
+  {
+   "titel": "Die andere Hälfte",
+   "untertitel": "Befrei vierzig rechte Schuhe aus dem Zollschrank",
+   "auftrag": [
+    "Mit dem Schneepflug ist die Post gekommen, und mit der Post eine Zöllnerin. Sie hat Alberts Koffer geöffnet: vierzig Schuhe, alle rechts. „Das ist keine Ware“, hat sie gesagt, „das ist ein Verdacht.“ Nun liegt der Koffer versiegelt im Postwagen.",
+    "Wenn die Paare bei Tagesanbruch beisammenstehen, ist es wieder Ware. Der Schlüssel zum Zollschrank hängt dort, wo Zöllner essen."
+   ],
+   "start": [
+    2.5,
+    10.5
+   ],
+   "ausgang": "plattform_tuer",
+   "zeit": 420,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_schaffner",
+     "name": "Der Schaffner",
+     "look": {
+      "coat": "#1f2d4a",
+      "skin": "#e0b596",
+      "hair": "#3b3330",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Schaffneruniform mit Silberknöpfen, Schirmmütze",
+      "feature": "Schnurrbart, Umhängetasche"
+     },
+     "start": [
+      18.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        21.5,
+        2.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        25.5,
+        10.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_zoll",
+     "name": "Die Zöllnerin",
+     "look": {
+      "coat": "#39463a",
+      "skin": "#d7a582",
+      "hair": "#22201e",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Graugrüne Zolluniform mit hohem Kragen, Schirmmütze",
+      "feature": "Strenger Zopf"
+     },
+     "start": [
+      12.5,
+      2.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        10.5,
+        2.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        3.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        3.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        16.5,
+        2.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.05,
+     "wenn": "!ne_telegramm"
+    },
+    {
+     "id": "w_zoll2",
+     "name": "Die Zöllnerin",
+     "look": {
+      "coat": "#39463a",
+      "skin": "#d7a582",
+      "hair": "#22201e",
+      "hat": "cap",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Graugrüne Zolluniform mit hohem Kragen, Schirmmütze",
+      "feature": "Strenger Zopf"
+     },
+     "start": [
+      16.5,
+      3.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        3.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        16.5,
+        2.5
+       ],
+       "pause": 7,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.85,
+     "wenn": "ne_telegramm"
+    },
+    {
+     "id": "w_kellner",
+     "name": "Der Kellner",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#c98f68",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kellnerjacke, schwarze Fliege",
+      "feature": "Schmaler Schnurrbart"
+     },
+     "start": [
+      24.5,
+      10.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "postwagen_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "ne3_post",
+      "titel": "Der Postwagen",
+      "auftrag": "Eine Eisentür. Die Kälte macht die Stifte störrisch.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Verschlossen. Durch den Spalt zieht es nach Siegellack."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Finde den Schlüssel der Zöllnerin",
+     "name": "Die Anrichte der Bordküche",
+     "ort": "counter_28_10",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Das Tablett der Zöllnerin",
+       "auftrag": "Sie hat hier gegessen. Was hat sie liegen lassen?",
+       "grund": "leinen",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 60,
+         "y": 56,
+         "name": "Der Zollschlüssel",
+         "text": "Unter dem Teller. Dort sieht jeder zuletzt nach, der abwaschen müsste.",
+         "gross": 1.4,
+         "dreh": -35,
+         "farbe": "B8963E"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "teller",
+         "x": 60,
+         "y": 56,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.6
+        },
+        {
+         "was": "brot",
+         "x": 28,
+         "y": 40
+        },
+        {
+         "was": "tasse",
+         "x": 82,
+         "y": 30
+        },
+        {
+         "was": "kruemel",
+         "x": 40,
+         "y": 70
+        },
+        {
+         "was": "kruemel",
+         "x": 48,
+         "y": 80
+        },
+        {
+         "was": "loeffel",
+         "x": 22,
+         "y": 70,
+         "dreh": 60
+        },
+        {
+         "was": "zeitung",
+         "x": 78,
+         "y": 82,
+         "dreh": 10,
+         "text": "Ein Artikel ist angestrichen: „Schmuggler im Schuh“."
+        }
+       ],
+       "grundfarbe": "E9E2D2"
+      }
+     ],
+     "gibt": "zollschluessel",
+     "gibtName": "Zollschlüssel",
+     "was": "schluessel",
+     "farbe": "B8963E",
+     "text": "Am Schlüssel hängt ein Schildchen: „Amtlich.“ Mehr steht nicht da. Es klingt trotzdem wie eine Drohung."
+    },
+    {
+     "id": "schrank",
+     "titel": "Öffne den Zollschrank im Postwagen",
+     "name": "Der Zollschrank",
+     "ort": "cabinet_2_1",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Alberts Koffer",
+       "auftrag": "Das Siegel muss ganz bleiben. Wo geht der Koffer auf?",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "naht",
+         "was": "schraube",
+         "x": 74,
+         "y": 62,
+         "name": "Eine lockere Schraube am Scharnier",
+         "text": "Ein Koffer hat zwei Seiten. Die Zöllnerin hat nur eine versiegelt.",
+         "sicht": "lupe",
+         "gross": 1.1
+        },
+        {
+         "id": "zweite",
+         "was": "schraube",
+         "x": 26,
+         "y": 64,
+         "name": "Noch eine",
+         "text": "Und schon klappt er nach hinten auf.",
+         "sicht": "lupe",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "siegel",
+         "x": 50,
+         "y": 26,
+         "gross": 1.5,
+         "text": "Unversehrt. So soll es bleiben."
+        },
+        {
+         "was": "anhaenger",
+         "x": 82,
+         "y": 26,
+         "dreh": 20
+        },
+        {
+         "was": "seil",
+         "x": 48,
+         "y": 48,
+         "gross": 1.6
+        },
+        {
+         "was": "zettel",
+         "x": 18,
+         "y": 24,
+         "dreh": -12,
+         "text": "„Verdacht auf rechts.“"
+        }
+       ],
+       "grundfarbe": "6B4A2E"
+      }
+     ],
+     "gibt": "rechte",
+     "was": "seidenpapier",
+     "text": "Vierzig rechte Schuhe, jeder einzeln in Seidenpapier. Du legst eine leere Kiste Seidenpapier hinein, klappst den Koffer zu und drehst die Schrauben fest. Das Siegel hat nichts gemerkt."
+    },
+    {
+     "id": "paare",
+     "titel": "Bring die Paare im Salonwagen zusammen",
+     "name": "Lindqvists Stammplatz",
+     "ort": "stammplatz_tisch",
+     "art": "handgriff",
+     "nach": [
+      "schrank"
+     ],
+     "szenen": [
+      {
+       "handgriff": "faeden",
+       "id": "ne3_paare",
+       "titel": "Links und rechts",
+       "auftrag": "Verbinde jeden linken Schuh mit seinem rechten.",
+       "text": [
+        "Albert hat zu jedem Schuh einen Zettel gelegt. Otto auch. Leider haben sie sich nicht abgesprochen."
+       ],
+       "links": [
+        "Der Silberne, der im Dunkeln glänzt",
+        "Der mit dem Schnee an der Sohle",
+        "Der, der beim Gehen quietscht",
+        "Der für den Zirkus, Größe 52",
+        "Der von der Braut"
+       ],
+       "rechts": [
+        "Tanzschuh, wie Mondlicht",
+        "Bergstiefel mit Nägeln",
+        "Neuer Lackschuh, noch steif",
+        "Clownsschuh, gelb",
+        "Weißer Atlas mit Schleife"
+       ],
+       "hinweise": [
+        "Bergstiefel waren zuletzt draußen.",
+        "Neues Leder ist laut."
+       ],
+       "hilfen": [
+        "Mondlicht ist silbern.",
+        "Niemand hat Größe 52, außer im Zirkus."
+       ]
+      }
+     ],
+     "was": "schachtel",
+     "text": "Zwanzig Paare auf dem Teppich, zwanzig unter den Sesseln. Der Salonwagen sieht aus, als hätte sich eine sehr höfliche Gesellschaft in Luft aufgelöst."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "crate_3_4",
+     "was": "glocke",
+     "name": "Eine Zugglocke in Holzwolle",
+     "text": "Adressiert an den Schaffner persönlich: „Zum Dienstjubiläum. Bitte nicht nachts ausprobieren.“",
+     "farbe": "C79A3F"
+    },
+    {
+     "id": "f2",
+     "ort": "crate_16_4",
+     "was": "stempel",
+     "name": "Ein Stempel mit einem Schuh",
+     "text": "„Pilz und Pilz, Stambul und Wien. Wir gehen getrennt, damit Sie zusammen gehen.“"
+    },
+    {
+     "id": "f3",
+     "ort": "counter_18_9",
+     "was": "pelz",
+     "name": "Ein vergessener Pelz",
+     "text": "In der Tasche stecken Kinderhandschuhe, so klein, dass sie auf zwei Finger passen. Jemand trägt sie seit Jahren mit sich herum."
+    }
+   ],
+   "verstecke": {
+    "table_23_9": "Unter dem Tischtuch",
+    "sofa_salon": "Hinter dem Sofa",
+    "barrel_15_4": "Hinter der Tonne"
+   },
+   "ende": {
+    "gut": "Am Morgen steht die Zöllnerin lange im Salonwagen. „Vierzig Paar“, sagt sie schließlich. „Das ist Ware.“ Sie stempelt. Ida bekommt ein Paar rote, drei Nummern zu groß. „Zum Hineinwachsen“, sagt Otto. Herr Direktor bekommt auch eins. Er bedankt sich nicht.",
+    "gesehen": "„Jemand war an meinem Schrank“, sagt die Zöllnerin. „Das Siegel ist heil, also war niemand an meinem Schrank.“ Sie stempelt die Paare und sieht dich dabei nicht an. Ida bekommt ein rotes Paar, drei Nummern zu groß, zum Hineinwachsen."
+   },
+   "id": "nachtexpress_3",
+   "nr": 3
+  }
+ ]
+}

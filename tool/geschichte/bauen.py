@@ -86,8 +86,9 @@ def main():
     for b in d.alle('teil'):
         teile.append({'id': b.id, 'bild': b.werte['bild'], 'kapitel': b.werte['kapitel'].split(',')} | ({'akte': b.werte['akte']} if 'akte' in b.werte else {})
                      | {'titel': titel(b), 'untertitel': eins(b, '*'), 'datum': eins(b, '-'), 'text': verbinde(d, b.worte_text(''))})
+    text = verbinde(d, kopf.worte_text(''))
     merke(d)
-    schreibe('geschichte.json', {'format': 'geschichte/1', 'titel': titel(kopf), 'untertitel': eins(kopf, '*'), 'text': verbinde(d, kopf.worte_text('')), 'teile': teile})
+    schreibe('geschichte.json', {'format': 'geschichte/1', 'titel': titel(kopf), 'untertitel': eins(kopf, '*'), 'text': text, 'teile': teile})
     namen = {t['id'] for t in teile}
 
     folgen = []

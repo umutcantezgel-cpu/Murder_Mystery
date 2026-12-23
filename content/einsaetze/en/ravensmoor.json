@@ -1,0 +1,993 @@
+{
+ "haus": {
+  "titel": "The letter that never arrived",
+  "text": "A letter ends up in the wrong house. Three nights about a village teacher, a stranger and a housekeeper who hardly sleeps."
+ },
+ "einsaetze": [
+  {
+   "titel": "One envelope too many",
+   "untertitel": "Fetch back a letter nobody was meant to read",
+   "auftrag": [
+    "The village teacher got the address wrong. Now her letter lies at Ravensmoor, in the middle of the master’s post. Tomorrow at breakfast it will be opened.",
+    "Get it out before the house wakes. And leave another envelope in its place: the housekeeper counts."
+   ],
+   "start": [
+    6.5,
+    17.5
+   ],
+   "ausgang": "tuer_salon_garden",
+   "zeit": 270,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_diener",
+     "name": "The night footman",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      15.5,
+      10.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        25.5,
+        13.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ]
+      },
+      {
+       "ort": [
+        8.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        10.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_knecht",
+     "name": "The stable hand",
+     "look": {
+      "coat": "#5b4a35",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      20.5,
+      5.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "tablett",
+     "titel": "Check the letter tray",
+     "name": "The letter tray",
+     "ort": "cabinet_27_8",
+     "art": "ansehen",
+     "was": "zettel",
+     "text": "The tray is empty but for a note: “Post already in the bureau. Because of the mice.” So there are mice here that eat letters. Or someone who likes to read before the others do."
+    },
+    {
+     "id": "sekretaer",
+     "titel": "Open the bureau",
+     "name": "The bureau",
+     "ort": "cabinet_10_2",
+     "art": "handgriff",
+     "nach": [
+      "tablett"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "rm1_sekretaer",
+       "titel": "The bureau",
+       "auftrag": "An old lock. Lift the pins until they click.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The post drawer",
+       "auftrag": "Pale blue paper, a round hand. Where is it?",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "brief",
+         "was": "umschlag",
+         "x": 58,
+         "y": 58,
+         "name": "The teacher’s letter",
+         "text": "Pale blue, just as she said. It smells of lavender.",
+         "farbe": "A9C3DC",
+         "gross": 1.5,
+         "dreh": -12
+        },
+        {
+         "id": "leim",
+         "was": "wachs",
+         "x": 34,
+         "y": 34,
+         "name": "Fresh glue",
+         "text": "Somebody sealed something here today.",
+         "sicht": "lampe",
+         "farbe": "E4D9B4",
+         "gross": 0.8
+        }
+       ],
+       "dinge": [
+        {
+         "was": "papiere",
+         "x": 60,
+         "y": 60,
+         "lose": true,
+         "ueber": "brief",
+         "gross": 1.7
+        },
+        {
+         "was": "umschlag",
+         "x": 24,
+         "y": 66,
+         "dreh": 20
+        },
+        {
+         "was": "umschlag",
+         "x": 80,
+         "y": 30,
+         "dreh": -30,
+         "farbe": "E9DFC6"
+        },
+        {
+         "was": "brieföffner",
+         "x": 40,
+         "y": 84,
+         "dreh": 70
+        },
+        {
+         "was": "siegellack",
+         "x": 82,
+         "y": 78
+        },
+        {
+         "was": "muenze",
+         "x": 16,
+         "y": 20
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "4A2E38"
+      }
+     ],
+     "was": "umschlag",
+     "farbe": "A9C3DC",
+     "gibt": "brief",
+     "text": "You hold the letter to the light. The flap has been open once and glued down again, very neatly. Someone in this house has already read it."
+    },
+    {
+     "id": "umschlag",
+     "titel": "Find another envelope",
+     "name": "The desk in the library",
+     "ort": "desk_8_5",
+     "art": "nehmen",
+     "nach": [
+      "tablett"
+     ],
+     "was": "umschlag",
+     "farbe": "D9E2E8",
+     "text": "An empty envelope, nearly the same shade. You slip in a sheet. “This letter is unfortunately empty,” you write on it. That is not a lie."
+    },
+    {
+     "id": "tausch",
+     "titel": "Put the envelope in the bureau",
+     "name": "The bureau",
+     "ort": "cabinet_10_2",
+     "art": "legen",
+     "nach": [
+      "sekretaer",
+      "umschlag"
+     ],
+     "was": "umschlag",
+     "farbe": "D9E2E8",
+     "text": "Eleven envelopes before, eleven envelopes after. The housekeeper will be content."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "cabinet_19_8",
+     "was": "loeffel",
+     "name": "A spoon with tooth marks",
+     "text": "Small teeth, long ago. Someone has polished it with the rest all these years.",
+     "farbe": "C4C8CC"
+    },
+    {
+     "id": "f2",
+     "ort": "cabinet_9_8",
+     "was": "kamm",
+     "name": "A comb for a beard",
+     "text": "It lies behind the sheet music. The night footman apparently smartens up when nobody is watching."
+    },
+    {
+     "id": "f3",
+     "ort": "bookshelf_5_1",
+     "was": "bluete",
+     "name": "A pressed violet",
+     "text": "It lies in a book about pumps. Nobody reads a book about pumps for pleasure. A good hiding place.",
+     "farbe": "6B4E9A"
+    }
+   ],
+   "verstecke": {
+    "bush_11_18": "Behind the bush"
+   },
+   "ende": {
+    "gut": "The teacher takes the letter as if it were glass. Then she sees the flap. “It has been opened,” she says. “And there is something inside that I did not put there.” It is a violet.",
+    "gesehen": "The teacher takes the letter as if it were glass. At Ravensmoor they talk next morning of a thief who stole nothing. But inside the envelope lies something she did not put there: a violet."
+   },
+   "id": "ravensmoor_1",
+   "nr": 1
+  },
+  {
+   "titel": "The handwriting",
+   "untertitel": "Find out who put the violet in the letter",
+   "auftrag": [
+    "A strip of paper is stuck to the violet, with three words on it: “Please write again.” The teacher has not put it down for a week.",
+    "Three people at Ravensmoor write something down every day. Get a sample from each and compare. But quietly: since the empty letter the housekeeper sleeps badly."
+   ],
+   "start": [
+    14.5,
+    17.5
+   ],
+   "ausgang": "tuer_hall_garden",
+   "zeit": 330,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_diener",
+     "name": "The night footman",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      13.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        5.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_haus",
+     "name": "The housekeeper",
+     "look": {
+      "coat": "#26232b",
+      "skin": "#e6c2a6",
+      "hair": "#8d8780",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Hochgeschlossenes schwarzes Kleid mit weißer Schürze",
+      "feature": "Schlüsselbund am Gürtel, kleine Brille"
+     },
+     "start": [
+      22.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        5.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        26.5,
+        13.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        13.5
+       ],
+       "pause": 1.5
+      }
+     ],
+     "tempo": 1.05
+    },
+    {
+     "id": "w_knecht",
+     "name": "The stable hand",
+     "look": {
+      "coat": "#5b4a35",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      24.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        15.5,
+        19.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 1.0
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "speiseplan",
+     "titel": "Get the menu",
+     "name": "The larder",
+     "ort": "cabinet_17_1",
+     "art": "nehmen",
+     "was": "zettel",
+     "text": "“Monday: mutton. Tuesday: leftover mutton. Wednesday: forget the mutton.” The cook writes narrow and sharp and puts a fat dot on every i."
+    },
+    {
+     "id": "samen",
+     "titel": "Get a seed packet",
+     "name": "The tool chest",
+     "ort": "crate_26_21",
+     "art": "nehmen",
+     "was": "umschlag",
+     "farbe": "B89B6A",
+     "text": "“Sweet peas, do not water, they can manage.” The gardener paints big capitals, and his i has no dot at all."
+    },
+    {
+     "id": "wachbuch",
+     "titel": "Look into the watch book",
+     "name": "The watch book",
+     "ort": [
+      14.5,
+      10.5
+     ],
+     "art": "ansehen",
+     "was": "notizbuch",
+     "text": "“Two o’clock: nothing. Three o’clock: nothing. Four o’clock: a hedgehog. Very handsome.” The night footman writes round and soft. A tiny circle floats over every i."
+    },
+    {
+     "id": "vergleich",
+     "titel": "Compare the hands in the library",
+     "name": "The reading table",
+     "ort": "table_4_3",
+     "art": "handgriff",
+     "nach": [
+      "speiseplan",
+      "samen",
+      "wachbuch"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "rm2_schrift",
+       "titel": "Whose hand is this?",
+       "auftrag": "Stamp the right name.",
+       "text": [
+        "The strip says: “Please write again.” The hand is round. Neither i has a dot, each wears a small circle."
+       ],
+       "optionen": [
+        "The cook",
+        "The gardener",
+        "The night footman",
+        "The housekeeper"
+       ],
+       "loesung": [
+        2
+       ],
+       "hilfen": [
+        "Look at the i. Who draws circles?",
+        "It is someone with a lot of time at night."
+       ]
+      }
+     ],
+     "was": "bluete",
+     "farbe": "6B4E9A",
+     "text": "No doubt. The man you have been hiding from for two nights pressed the violet. He reads other people’s letters, true. But this one he could not get out of his head.",
+     "wahl": {
+      "frage": "What do you do with that?",
+      "optionen": [
+       {
+        "id": "rm_bluete",
+        "text": "Leave a flower in the watch book",
+        "folge": "You break off a rosebud and lay it on page three. He will find it, between three o’clock nothing and four o’clock hedgehog."
+       },
+       {
+        "id": "rm_schweigen",
+        "text": "Touch nothing and say nothing",
+        "folge": "You leave everything as it is. This is between two people. You are not one of them."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "cabinet_25_5",
+     "was": "flaeschchen",
+     "name": "Cough syrup, vintage 1871",
+     "text": "Someone has chalked “good year” next to it.",
+     "farbe": "7A4A2A"
+    },
+    {
+     "id": "f2",
+     "ort": "fridge_22_1",
+     "was": "zettel",
+     "name": "A warning",
+     "text": "“The pudding has been counted.” You cannot count a pudding. It works all the same."
+    },
+    {
+     "id": "f3",
+     "ort": "desk_12_3",
+     "was": "krawattennadel",
+     "name": "A pin shaped like a pike",
+     "text": "On the back it says: “Caught, then lost, then bought this one.”",
+     "farbe": "C79A3F"
+    }
+   ],
+   "verschlossen": {
+    "tuer_kitchen_cellar": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "rm2_keller",
+      "titel": "The cellar",
+      "auftrag": "A cellar lock, heavy and rusty.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Locked. It smells of apples behind it."
+    }
+   },
+   "verstecke": {
+    "bush_11_18": "Behind the bush",
+    "bush_17_18": "Behind the bush"
+   },
+   "ende": {
+    "gut": "The teacher lays the three samples side by side and looks at the little circles for a long time. “A hedgehog,” she says at last. “He enters a hedgehog in the watch book.” You leave her alone with the hedgehog.",
+    "gesehen": "You were seen, and the watch book now says: “Two o’clock: somebody. Three o’clock: nobody any more. Pity.” The teacher reads it three times and smiles at the little circles."
+   },
+   "id": "ravensmoor_2",
+   "nr": 2
+  },
+  {
+   "titel": "On the stroke of midnight",
+   "untertitel": "Deliver an answer only one person may know about",
+   "auftrag": [
+    "The teacher has answered. An invitation to tea, Sunday at four. It cannot go by post, that passes through the housekeeper’s hands.",
+    "Every night the footman winds the tall clock in the hall. Put the card inside its case. And see whether he is even off on Sunday: the roster hangs in the cellar."
+   ],
+   "start": [
+    25.5,
+    17.5
+   ],
+   "ausgang": "tuer_dining_garden",
+   "zeit": 390,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_diener",
+     "name": "The night footman",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      14.5,
+      12.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        5.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        12.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "!rm_bluete"
+    },
+    {
+     "id": "w_traum",
+     "name": "The night footman",
+     "look": {
+      "coat": "#2c3242",
+      "skin": "#e2bb9b",
+      "hair": "#5a4632",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkelblaue Livree mit Messingknöpfen, schwarze Hose",
+      "feature": "Backenbart"
+     },
+     "start": [
+      3.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        18.5
+       ],
+       "pause": 9
+      },
+      {
+       "ort": [
+        8.5,
+        18.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "rm_bluete",
+     "tempo": 0.8
+    },
+    {
+     "id": "w_haus",
+     "name": "The housekeeper",
+     "look": {
+      "coat": "#26232b",
+      "skin": "#e6c2a6",
+      "hair": "#8d8780",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w",
+      "clothing": "Hochgeschlossenes schwarzes Kleid mit weißer Schürze",
+      "feature": "Schlüsselbund am Gürtel, kleine Brille"
+     },
+     "start": [
+      20.5,
+      5.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        16.5,
+        12.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        20.5,
+        5.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_knecht",
+     "name": "The stable hand",
+     "look": {
+      "coat": "#5b4a35",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      22.5,
+      13.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_knecht2",
+     "name": "The coachman",
+     "look": {
+      "coat": "#3d4a3a",
+      "skin": "#d8a985",
+      "hair": "#3a2a1c",
+      "hat": "bowler",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Braune Arbeitsjacke, Schal, hohe Stiefel",
+      "feature": "Stoppelbart"
+     },
+     "start": [
+      12.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "tuer_kitchen_cellar": {
+     "schluessel": "kellerschluessel",
+     "text": "Locked. The key must be somewhere in the kitchen."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Find the cellar key",
+     "name": "The crate beside the cupboard",
+     "ort": "crate_17_4",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The potato crate",
+       "auftrag": "Someone hid it here from the mice.",
+       "grund": "erde",
+       "funde": [
+        {
+         "id": "schluessel",
+         "was": "schluessel",
+         "x": 44,
+         "y": 62,
+         "name": "The cellar key",
+         "text": "Cold, heavy, a little earth on it.",
+         "sicht": "pinsel",
+         "gross": 1.5,
+         "dreh": 30,
+         "farbe": "8A8D92"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "kiesel",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "was": "kiesel",
+         "x": 70,
+         "y": 74,
+         "gross": 1.3
+        },
+        {
+         "was": "tuch",
+         "x": 48,
+         "y": 58,
+         "lose": true,
+         "ueber": "schluessel",
+         "gross": 1.5,
+         "farbe": "8A7A5A"
+        },
+        {
+         "was": "erdklumpen",
+         "x": 78,
+         "y": 30,
+         "gross": 1.4
+        },
+        {
+         "was": "erdklumpen",
+         "x": 24,
+         "y": 78,
+         "gross": 1.2
+        },
+        {
+         "was": "zweig",
+         "x": 60,
+         "y": 22
+        }
+       ],
+       "rahmen": "kiste",
+       "belag": "erde"
+      }
+     ],
+     "gibt": "kellerschluessel",
+     "gibtName": "Cellar key",
+     "was": "schluessel",
+     "farbe": "8A8D92",
+     "text": "Under the potatoes, wrapped in a kitchen cloth. A tag says: “Hands off, Alfred.”"
+    },
+    {
+     "id": "plan",
+     "titel": "Read the roster in the cellar",
+     "name": "The roster",
+     "ort": "cabinet_25_6",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "rm3_plan",
+       "titel": "The roster",
+       "auftrag": "Hang the slips so that he is off on Sunday.",
+       "text": [
+        "The footman needs Sunday. Nobody works the evening after wash day, and the hunt always comes right before the day off."
+       ],
+       "teile": [
+        "Thursday: wash day, everyone",
+        "Friday: nobody in the evening",
+        "Saturday: hunt, the stable hand",
+        "Sunday: the footman is off"
+       ],
+       "hilfen": [
+        "It starts with wash day.",
+        "The day off belongs at the end."
+       ]
+      }
+     ],
+     "was": "papiere",
+     "text": "His name was down for Sunday. Now it says “off”, and the housekeeper will believe she wrote it herself."
+    },
+    {
+     "id": "uhr",
+     "titel": "Put the card in the tall clock",
+     "name": "The clock case",
+     "ort": "clock_15_8",
+     "art": "handgriff",
+     "nach": [
+      "plan"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "rm3_uhr",
+       "titel": "The tall clock",
+       "auftrag": "A delicate clock lock. Very gently.",
+       "stifte": 4,
+       "schwer": "mittel",
+       "schloss": "silber"
+      }
+     ],
+     "was": "karte",
+     "farbe": "A9C3DC",
+     "text": "The card leans against the pendulum. It strikes twelve, and on the last stroke it trembles a little. Now get out, he will be here any moment."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "cabinet_19_8",
+     "was": "tasse",
+     "name": "Two cups with violets",
+     "text": "From a set nobody else uses. A tag hangs from one: “Reserved, A.”",
+     "farbe": "E9E4F2"
+    },
+    {
+     "id": "f2",
+     "ort": "crate_28_6",
+     "was": "buch",
+     "name": "A book of manners",
+     "text": "A dog-ear at “Afternoon tea”, one at “What not to talk about”. Hedgehogs are not listed.",
+     "farbe": "3F5E4A"
+    },
+    {
+     "id": "f3",
+     "ort": "cabinet_9_8",
+     "was": "kamm",
+     "name": "A second beard comb",
+     "text": "New, still in its paper. He is taking Sunday seriously."
+    }
+   ],
+   "verstecke": {
+    "bush_22_19": "Behind the hedge"
+   },
+   "ende": {
+    "gut": "On Sunday at four, two cups stand at the school window. The man who comes in has a very tidy beard. “I believe I know your footsteps,” he says to you in passing. “You walk very quietly.”",
+    "gesehen": "On Sunday at four, two cups stand at the school window. The man with the tidy beard sees you in the street and raises his hat. “Next time,” he says, “use the carpet. The parquet gives everyone away.”"
+   },
+   "id": "ravensmoor_3",
+   "nr": 3
+  }
+ ]
+}

@@ -1,0 +1,699 @@
+// Mord im Abendfrieden, Kapitel 4: halb eins bis zwei. Jutta und Swantje, Rüdiger und Tarek.
+@kapitel minuten=60 start=15.5/22.5 zeit=nacht tot=halm ende=ereignis:e_dreizehn braucht=af_belege,af_o_ruediger,af_muenze,af_zacken,af_teich,af_vorsitz,af_protokoll,af_saege,af_frei_gw,af_frei_hh,af_kasimir_weg,af_sturm nimmt=af_umschlag,af_bild,af_halm_brav
+# Was unter der Plane ist
+= What’s under the Tarpaulin
+* Vier Namen stehen noch auf der Liste. Drei davon haben etwas zu verbergen, und eine gibt es sofort zu.
+= Four names are still on the list. Three of them have something to hide, and one admits it straight away.
+
+@vorspann
+Der Regen hört auf, als hätte jemand den Hahn zugedreht. Nur die Bäume tropfen noch nach, und die Hecke von Walter tropft nicht.
+= The rain stops as if somebody had turned off a tap. Only the trees are still dripping, and Walter’s hedge isn’t.
+Auf der Liegewiese steht ein Schwimmbecken. Es ist himmelblau und so groß wie dein Wohnzimmer. Am Rand sind kleine Lampen, und unten auf dem Boden lächelt ein Delfin aus Mosaik.
+= On the sunbathing lawn there is a swimming pool. It is sky blue and as big as your living room. There are little lamps around the edge, and at the bottom a mosaic dolphin is smiling.
+Seit fünf Wochen ist Gießverbot. In dieser Anlage hat man Salat vertrocknen sehen und ihm dabei die Hand gehalten.
+= There has been a watering ban for five weeks. On these allotments people have watched lettuces dry up and held their hands while it happened.
+Neun Leute stehen am Fenster. Eine davon geht hinaus. Sie geht sehr aufrecht, wie zum Vorlesen an die Tafel.
+= Nine people are standing at the window. One of them goes outside. She walks very upright, like someone called to the front of the class to read aloud.
+
+@abspann
+Zwölf Zwerge. Du hast sie heute Nachmittag gezählt, weil du alles zählst, wenn du nervös bist. Zwölf.
+= Twelve gnomes. You counted them this afternoon, because you count everything when you’re nervous. Twelve.
+Jetzt zählst du noch einmal. Der letzte in der hinteren Reihe hat eine rote Mütze. Sie glänzt.
+= Now you count again. The last one in the back row has a red cap. It is gleaming.
+
+@personen halm=bei_halm gisela=5.5/6.5 walter=3.5/6.5 swantje=am_schreibtisch_swantje hannes=7.5/6.5 hilde=9.5/6.5 jutta=16.5/25.5 ruediger=16.5/24.5 tarek=an_den_bienenkaesten
+
+// ------------------------------------------------------------- Fakten
+@fakt af_becken ding bleibt
+# Das Schwimmbecken
+= The swimming pool
+Zwölfhundert Gießkannen Vereinswasser, mitten im Gießverbot. Jutta hat es sofort zugegeben und jede einzelne Kanne aufgeschrieben.
+= Twelve hundred watering cans of club water, in the middle of the watering ban. Jutta admitted it straight away, and she had written down every single can.
+@fakt af_wasserheft schrift bleibt
+# Rindenmulch, flüssig
+= Bark mulch, liquid
+Ein Heftchen unter dem Sitzkissen. Jutta hat das Wasser selbst bezahlt, jeden Monat, in Scheinen in die Kasse.
+= A little notebook under the seat cushion. Jutta paid for the water herself, every month, in cash, into the club funds.
+- „Rindenmulch, flüssig, zwölfhundert Kannen.“
+= “Bark mulch, liquid, twelve hundred cans.”
+- „Bezahlt von: J. P. Grund: Weil ich auch einmal etwas will.“
+= “Paid by: J. P. Reason: because I’d like to want something for once.”
+@fakt af_nein ding bleibt
+# Ein schwarzer Umschlag, und darin ein Wort
+= A black envelope, and one word inside
+Er lag unter dem Liegestuhl, leer und feucht. „An die Kasse.“ Innen hat Tinte abgefärbt, spiegelverkehrt und in gerader Schrift. Lesbar sind nur vier Buchstaben und ein Komma: „nein,“
+= It was lying under the deckchair, empty and damp. “To the Treasurer.” Ink has rubbed off on the inside, back to front and in straight handwriting. Only two letters and a comma can be read: “no,”
+@fakt af_zweites_blatt gedanke bleibt amRand
+# In dem Umschlag war noch etwas
+= There was something else in the envelope
+Jutta hat nur das schwarze Bild abgeheftet. Ein Bild färbt aber kein Wort ab. Es lag noch ein Blatt dabei. Davon hat sie mir nichts gesagt.
+= Jutta only filed the black picture. But a picture doesn’t leave a word behind. There was another sheet of paper with it. She didn’t tell me about that.
+@fakt af_e_springt ding bleibt
+# Das kleine e springt
+= The small e jumps
+Die „Blattlaus“ und das Protokoll kommen aus derselben Schreibmaschine. Das kleine e steht höher als alle anderen Buchstaben, als wolle es etwas sagen.
+= The “Greenfly” and the minutes come from the same typewriter. The small e stands higher than all the other letters, as if it wanted to say something.
+@fakt af_blattlaus aussage bleibt
+# Swantje schreibt die „Blattlaus“
+= Swantje writes the “Greenfly”
+Jede Ausgabe, jede Zeile. Über Juttas Becken hatte sie schon eine Überschrift. Sie hat sie wieder gestrichen, weil man über Freunde nicht mit Ausrufezeichen schreibt.
+= Every issue, every line. She already had a headline about Jutta’s pool. She crossed it out again, because you don’t write about friends with exclamation marks.
+@fakt af_vorsitz_jutta aussage bleibt
+# Die Überraschung
+= The surprise
+Halm wollte morgen Jutta als neue Vorsitzende vorschlagen. Auf den neu gedruckten Wahlzetteln steht ihr Name. Nur Halm und Swantje wussten davon. Jutta weiß es bis heute nicht.
+= Tomorrow Halm wanted to propose Jutta as the new chair. Her name is on the reprinted ballot papers. Only Halm and Swantje knew. Jutta doesn’t know to this day.
+@fakt af_jutta_frei gedanke bleibt
+# Jutta hatte keinen Grund
+= Jutta had no reason
+Swantje hat sie gehört. Und Halm wollte ihr genau das geben, was sie sich zwölfmal nicht zu wünschen traute. Wer so beschenkt wird, erschlägt niemanden.
+= Swantje heard her. And Halm wanted to give her the very thing she hadn’t dared to wish for twelve times. Nobody who is given a present like that kills anyone.
+@fakt af_schrank_socken ding bleibt
+# Zwölf Paar dicke Socken
+= Twelve pairs of thick socks
+In Rüdigers Laube hängen drei Wintermäntel. Daneben liegen zwölf Paar dicke Socken und ein Weihnachtsbaum aus Draht. Niemand braucht im August einen Weihnachtsbaum.
+= Three winter coats are hanging in Rüdiger’s summerhouse. Next to them are twelve pairs of thick socks and a Christmas tree made of wire. Nobody needs a Christmas tree in August.
+@fakt af_rechnung schrift bleibt
+# Die Rechnung über vier Fuhren Erde
+= The bill for four loads of soil
+Sie klebt innen an der Schranktür. Quer darüber steht in Halms Schrift: „Teich zu. Heinz ist weg.“
+= It is stuck to the inside of the wardrobe door. Across it is written in Halm’s handwriting: “Pond filled in. Heinz is gone.”
+@fakt af_wohnt aussage bleibt
+# Rüdiger wohnt hier
+= Rüdiger lives here
+Seit zwei Jahren, Sommer wie Winter. Eine andere Adresse hat er nicht. Vorige Woche stand Halm vor der Laube und maß die Tür. Rüdiger dachte: Jetzt bin ich dran.
+= For two years, summer and winter. He has no other address. Last week Halm stood in front of the summerhouse and measured the door. Rüdiger thought: now it’s my turn.
+@fakt af_vier_voelker ding bleibt amRand
+# Der Blumenkasten summt
+= The window box is humming
+Tarek hat vier Bienenvölker. Erlaubt sind drei. Das vierte wohnt unter den Geranien und hat eine eigene kleine Fahne.
+= Tarek has four colonies of bees. Three are allowed. The fourth lives under the geraniums and has a little flag of its own.
+@fakt af_tarek_schweigt aussage bleibt
+# Tarek weiß etwas
+= Tarek knows something
+Er will nicht sagen, ob Rüdiger in der Hängematte lag. „Wenn ich dir sage, was ich gehört habe, dann fragst du, warum er dort so gut schläft.“
+= He won’t say whether Rüdiger was lying in the hammock. “If I tell you what I heard, you’ll ask why he sleeps so well there.”
+@fakt af_ruediger_nah aussage bleibt
+# Zwei Stühle und das Zwergenregal
+= Two chairs and the shelf of gnomes
+Rüdiger war beim Gewitter lange im Geräteschuppen, ganz allein mit den Zwergen. „Hab sie zurechtgerückt“, sagt er. Mehr nicht.
+= During the storm Rüdiger was in the tool shed for a long time, all alone with the gnomes. “Straightened them up,” he says. Nothing more.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_becken fertig=af_becken
+# Sprich mit Jutta. Sie wartet am Becken.
+= Talk to Jutta. She is waiting by the pool.
+? Sie steht an ihrem Liegestuhl und hat schon einen Kugelschreiber in der Hand.
+= She is standing by her deckchair and already has a ballpoint in her hand.
+? Frag sie nach dem Becken und rechne dann mit ihr das Wasser aus.
+= Ask her about the pool and then work out the amount of water with her.
+@ziel z_liege wenn=af_becken fertig=raetsel:r_liege
+# Sieh dir die Stelle unter dem Liegestuhl an.
+= Take a look at the spot under the deckchair.
+? Der Wind hat dort alles Mögliche hingeweht. Nimm die Lampe mit dem blauen Licht.
+= The wind has blown all sorts of things there. Use the lamp with the blue light.
+@ziel z_folgen wenn=af_becken fertig=raetsel:l_ruediger
+# Rüdiger sieht ins Wasser. Gleich wird er gehen. Folge ihm.
+= Rüdiger is looking into the water. He’ll leave in a moment. Follow him.
+? Tippe Rüdigers Schuhe an, die am Beckenrand stehen, und halte Abstand.
+= Tap Rüdiger’s shoes by the edge of the pool, and keep your distance.
+? Wenn er stehen bleibt, bleib auch stehen. Er dreht sich um, bevor er eine Tür öffnet.
+= When he stops, you stop too. He looks round before he opens a door.
+@ziel z_laube wenn=raetsel:l_ruediger fertig=af_schrank_socken,af_rechnung
+# Rüdiger hat Hausschuhe angezogen. Sieh dich in der Laube um.
+= Rüdiger has put on slippers. Look around the summerhouse.
+? Ein so kleines Haus und ein so großer Schrank.
+= Such a small house and such a big wardrobe.
+? Öffne den Kleiderschrank. Sieh dir auch die Innenseite der Tür an.
+= Open the wardrobe. Look at the inside of the door as well.
+@ziel z_ruediger wenn=af_schrank_socken,af_rechnung fertig=af_wohnt
+# Befrage Rüdiger. Langsam.
+= Question Rüdiger. Slowly.
+? Halte ihm die Socken vor und danach die Rechnung.
+= Confront him with the socks and then with the bill.
+@ziel z_tarek wenn=af_wohnt fertig=af_tarek_schweigt
+# Rüdiger sagt, er habe geschlafen. Frag Tarek.
+= Rüdiger says he was asleep. Ask Tarek.
+? Tarek ist im Teichgarten bei seinen Bienen.
+= Tarek is in the pond garden with his bees.
+@ziel z_laus wenn=af_becken fertig=raetsel:r_schrift
+# Swantje wusste vom Becken. Woher weiß die „Blattlaus“ eigentlich immer alles?
+= Swantje knew about the pool. How does the “Greenfly” always know everything, anyway?
+? Im Schaukasten am Hauptweg hängt die neueste Ausgabe. Vergleiche die Schrift.
+= The latest issue is hanging in the noticeboard on the main path. Compare the type.
+@ziel z_swantje4 wenn=raetsel:r_schrift fertig=af_vorsitz_jutta
+# Das kleine e springt. Sprich mit Swantje.
+= The small e jumps. Talk to Swantje.
+? Sie sitzt im Vereinsheim an der Schreibmaschine. Zeig ihr die beiden Blätter.
+= She is sitting at the typewriter in the clubhouse. Show her the two sheets.
+? Danach frag sie nach den neuen Wahlzetteln. Sie platzt fast.
+= After that ask her about the new ballot papers. She’s nearly bursting.
+@ziel z_schuppen wenn=af_jutta_frei,af_tarek_schweigt fertig=ereignis:e_dreizehn
+# Rüdiger war beim Gewitter lange bei den Zwergen. Warum?
+= Rüdiger spent a long time with the gnomes during the storm. Why?
+? Geh in den Geräteschuppen und zähl nach.
+= Go to the tool shed and count.
+
+// ------------------------------------------------------------- Stellen
+@stelle rand4 ort=17.5/22.5
+# Der Beckenrand
+= The edge of the pool
+Die halbe Plane hängt noch fest. Auf dem Wasser schwimmen drei Rosenblätter, ein Maiskolben und eine gelbe Badeente. Der Maiskolben ist abgenagt.
+= Half the tarpaulin is still in place. Three rose petals, a corn cob and a yellow rubber duck are floating on the water. The cob has been gnawed clean.
++griff finger4
+# Die Hand hineinhalten
+= Put your hand in
+Warm. Du denkst an deine Brennnesseln und an den August. Dann ziehst du die Hand sehr dienstlich wieder heraus.
+= Warm. You think of your nettles and of August. Then you withdraw your hand in a very official manner.
++griff rechnen4 wenn=thema:jutta_pool raetsel=r_wasser gibt=af_becken
+# Das Wasser ausrechnen
+= Work out the amount of water
+jutta: Zwölfhundert. Auf die Kanne genau. Darf ich es selbst eintragen? Ich schreibe schöner als du.
+= Twelve hundred. To the exact can. May I enter it myself? My handwriting is nicer than yours.
+
+@stelle liege4 ort=liegestuhl wenn=af_becken gibt=af_wasserheft
+# Der Liegestuhl
+= The deckchair
+Neben dem Kissen steckt ein Heft über Kreuzfahrten. Norwegen, Madeira, einmal rund um alles. An jedem Preis steht mit Bleistift, wie viele Jahre Jutta dafür sparen müsste. Unter dem Kissen steckt noch ein Heft.
+= Tucked in next to the cushion is a brochure about cruises. Norway, Madeira, once around everything. Next to each price it says in pencil how many years Jutta would have to save up for it. There is another little book under the cushion.
++griff unten4 raetsel=r_liege gibt=af_nein
+# Unter den Liegestuhl leuchten
+= Shine a light under the deckchair
+Vier Buchstaben und ein Komma. Du wendest den Umschlag hin und her. Dann ruft dich jemand, und du steckst ihn ein.
+= Two letters and a comma. You turn the envelope this way and that. Then somebody calls you, and you put it in your pocket.
+
+@stelle zweistuhl4 ort=17.5/24.5
+# Ein zweiter Stuhl
+= A second chair
+Neben dem Liegestuhl steht ein Angelhocker. Er steht schon länger da, denn das Gras darunter ist gelb. Auf dem Sitz liegt ein Zettel: „Für R. Man muss ja nicht baden. J.“
+= Next to the deckchair is a fishing stool. It has been there for some time, because the grass underneath is yellow. On the seat is a note: “For R. You don’t have to swim. J.”
+
+@stelle schuhe4 ort=15.5/24.5 wenn=af_becken
+# Ein Paar nasse Schuhe
+= A pair of wet shoes
+Rüdiger hat sie ausgezogen und hält die Füße ins Wasser. Er sieht den Delfin an. Es ist das erste Mal seit März, dass er lächelt. Dann sieht er dich, und das Lächeln steigt aus.
+= Rüdiger has taken them off and is dangling his feet in the water. He is looking at the dolphin. It is the first time he has smiled since March. Then he sees you, and the smile gets out.
++griff nach4 raetsel=l_ruediger gibt=m_hausschuhe
+# Ihm folgen, als er geht
+= Follow him when he leaves
+Er öffnet die Laube mit einem Schlüssel, den er um den Hals trägt. Er zieht Hausschuhe an und hängt die Weste auf einen Bügel. So kommt niemand in ein Gartenhäuschen. So kommt man heim.
+= He opens the summerhouse with a key he wears around his neck. He puts on slippers and hangs his waistcoat on a hanger. Nobody walks into a garden shed like that. That’s how you come home.
+
+@stelle bett4 ort=laubenbett wenn=m_hausschuhe
+# Ein sehr ordentliches Bett
+= A very tidy bed
+Die Decke ist glatt gestrichen. Auf dem Nachttisch liegen eine Brille, ein Buch über Karpfen und ein Wecker. Er steht auf fünf, damit Rüdiger wach ist, bevor die anderen kommen.
+= The blanket has been smoothed flat. On the bedside table are a pair of glasses, a book about carp and an alarm clock. It is set for five, so that Rüdiger is awake before the others come.
+
+@stelle platte4 ort=laubenplatte wenn=m_hausschuhe
+# Die Kochplatte
+= The hotplate
+Ein Topf, ein Teller, eine Gabel. Und zwei Tassen. In der zweiten liegt Staub. Dann siehst du genauer hin: Es ist kein Staub. Es ist Fischfutter.
+= One pan, one plate, one fork. And two mugs. There is dust in the second one. Then you look more closely: it isn’t dust. It is fish food.
+
+@stelle schrank4 ort=am_kleiderschrank wenn=m_hausschuhe gibt=af_schrank_socken
+# Der Kleiderschrank
+= The wardrobe
+Er ist so groß, dass man die Laube darum herumgebaut haben muss. Drinnen riecht es nach Wolle und Dezember.
+= It is so big that the summerhouse must have been built around it. Inside it smells of wool and December.
++griff tuer4 gibt=af_rechnung
+# Die Innenseite der Tür ansehen
+= Look at the inside of the door
+Ein Foto von einem sehr großen Karpfen. Er blickt etwas streng. Darunter klebt eine Rechnung, mit viel zu viel Klebstoff, als sollte sie nie wieder jemand umdrehen.
+= A photo of a very large carp. He looks slightly stern. Below it a bill has been stuck on, with far too much glue, as if nobody was ever meant to turn it over again.
+
+@stelle blume4 ort=bienenkasten_3 gibt=af_vier_voelker
+# Die Bienenkästen
+= The beehives
+Gelb, blau, grün, zugedeckt mit Halms karierter Decke. Der Blumenkasten daneben hat seine eigene Decke. Sie ist kleiner und hat eine Schleife.
+= Yellow, blue, green, covered with Halm’s checked blanket. The window box next to them has a blanket of its own. It is smaller and has a bow.
++griff horchen4
+# Das Ohr an den gelben Kasten legen
+= Put your ear to the yellow hive
+Ein tiefes, gleichmäßiges Summen. Obendrauf steht das kleine Gerät mit der Socke. Ein rotes Lämpchen leuchtet. Es läuft immer noch.
+= A deep, even hum. On top stands the little machine with the sock on it. A small red light is glowing. It is still running.
+
+@stelle haengt4 ort=haengematte
+# Die Hängematte
+= The hammock
+Tropfnass. Sie hat eine Mulde, die genau so lang ist wie Rüdiger. So eine Mulde bekommt man nicht an einem Wochenende.
+= Dripping wet. It has a hollow exactly as long as Rüdiger. You don’t get a hollow like that in a single weekend.
+
+@stelle kasten4 ort=schaukasten wenn=af_becken
+# Der Schaukasten
+= The noticeboard
+Hinter der beschlagenen Scheibe hängt die „Blattlaus“. „Wer hat heimlich gegossen?“ Der Artikel ist fertig geschrieben und mit einem einzigen dicken Strich wieder gelöscht.
+= The “Greenfly” is hanging behind the misted glass. “Who has been watering in secret?” The article had been written to the end and then deleted again with one thick line.
++griff vergleich4 raetsel=r_schrift gibt=af_e_springt
+# Die Schrift mit dem Protokoll vergleichen
+= Compare the type with the minutes
+Du nimmst das Blatt mit. „Entnahme nur mit Formular“, steht auf der Scheibe. Du sagst leise Entschuldigung. Zu wem, weißt du auch nicht.
+= You take the sheet with you. “Removal only with the proper form,” it says on the glass. You quietly say sorry. You don’t know who to, either.
+
+@stelle zettel4 ort=9.5/3.5 wenn=thema:swantje_wahl
+# Ein Stapel Wahlzettel
+= A stack of ballot papers
+Dreißig Stück, noch mit einer Banderole. „Wahl des Vorsitzes. Zur Wahl steht: Jutta Pfennig.“ Darunter hat Swantje ein winziges Sternchen getippt, nur zum Spaß.
+= Thirty of them, still with a paper band around them. “Election of the chair. Candidate: Jutta Pfennig.” Underneath Swantje has typed a tiny star, just for fun.
+
+@stelle zwerg4 ort=am_zwergenregal wenn=af_jutta_frei,af_tarek_schweigt gibt=m_zwerg
+# Das Zwergenregal
+= The shelf of gnomes
+Der dritte Zwerg im Garten. Das unerlaubte Winken. Die ausgestreckte Zunge. Du leuchtest sie ab, einen nach dem anderen, und zählst dabei halblaut mit.
+= The third gnome in one garden. The unauthorised waving. The stuck-out tongue. You shine your torch along them, one by one, counting under your breath.
+
+@stelle bank4 ort=an_der_belegkiste wenn=af_becken
+# Die Kiste mit den Belegen
+= The crate of receipts
+Du hebst den Deckel an. Steuererklärungen, zehn Jahrgänge, obenauf eine frisch zerknitterte. Jutta war heute Nacht also schon wieder hier und hat nach Belegen für ihr Wasser gesucht. Du klappst den Deckel zu. Niemand sieht da freiwillig hinein.
+= You lift the lid. Tax returns, ten years of them, with a freshly crumpled one on top. So Jutta has already been here again tonight, looking for receipts for her water. You close the lid. Nobody looks in there by choice.
+
+// ------------------------------------------------------------- Kleinkram
+@ding imkerstuhl
+Auf der Lehne hängt eine Geige in einem Wachstuch. Sie ist trocken. Tarek ist es nicht.
+= A violin wrapped in oilcloth is hanging from the back. It is dry. Tarek isn’t.
+@ding regentonne
+Bis zum Rand voll, zum ersten Mal seit fünf Wochen. Jemand hat ein Schiffchen aus einem Formular gefaltet und schwimmen lassen.
+= Full to the brim for the first time in five weeks. Somebody has folded a little boat out of a form and set it afloat.
+@ding wegbank
+Auf der Lehne steht: „Gestiftet von einem Mitglied, das nicht genannt werden will.“ Die Schrift ist mit dem Lineal gezogen.
+= On the back it says: “Donated by a member who does not wish to be named.” The letters were drawn with a ruler.
+@ding stuhlstapel
+Vier nasse Stühle und obenauf ein Handtuch. Jutta hat sogar den Stühlen eins gegeben.
+= Four wet chairs with a towel on top. Jutta even gave one to the chairs.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_wasser art=schloss
+# Wie viel Rindenmulch ist das?
+= How much bark mulch is that?
+Vier Meter lang, zweieinhalb Meter breit und eins zwanzig tief. Eine Gießkanne fasst zehn Liter, und in einen Kubikmeter passen hundert davon. Wie viele Gießkannen sind im Becken?
+= Four metres long, two and a half metres wide and one metre twenty deep. A watering can holds ten litres, and a hundred of them go into a cubic metre. How many watering cans are in the pool?
+$ loesung: "1200"
+? Vier mal zweieinhalb sind zehn. Und das mal eins Komma zwei.
+= Four times two and a half is ten. And that times one point two.
+? Zwölf Kubikmeter, und jeder hat hundert Kannen.
+= Twelve cubic metres, and each has a hundred cans.
+? Zwölfhundert.
+= Twelve hundred.
+! Jutta schreibt die Zahl auf, unterstreicht sie zweimal und atmet aus. Sie sieht zehn Jahre jünger aus. Wer eine kleine Schuld loswird, kann eine große besser tragen. Den Gedanken schreibst du auf und weißt nicht, wohin damit.
+= Jutta writes the number down, underlines it twice and breathes out. She looks ten years younger. Getting rid of a small debt makes a big one easier to carry. You write the thought down and don’t know where to put it.
+
+@raetsel r_liege art=handgriff gibt=m_liege
+# Unter dem Liegestuhl
+= Under the deckchair
+Der Sturm hat hier einiges zusammengeschoben.
+= The storm has swept quite a few things together here.
+$ handgriff: "nahaufnahme"
+$ grund: "gras"
+$ licht: "dunkel"
+$ streu: ["laub", "zweig", "bluete"]
+$ menge: 16
++ding was=muschel x=20 y=30 gross=0.9
++ding was=laub x=60 y=44 gross=1.3 lose=ja ueber=umschlag
++fund umschlag was=umschlag x=60 y=44 gross=1.2 farbe=1E1E22 sicht=offen
+# Ein schwarzer Umschlag
+= A black envelope
+Leer. Vorn steht in hellen Druckbuchstaben: „An die Kasse.“
+= Empty. On the front it says in pale printed letters: “To the Treasurer.”
++fund abdruck was=fleck x=30 y=70 gross=0.8 sicht=uv
+# Abgefärbte Tinte
+= Ink that has rubbed off
+Du klappst den Umschlag auf und hältst ihn unter das blaue Licht. Spiegelverkehrt steht da: „nein,“ mit einem Komma.
+= You open up the envelope and hold it under the blue light. Back to front it says: “no,” with a comma.
++fund sterne was=muenze x=78 y=26 gross=0.6 sicht=lampe noetig=nein
+# Ein Zehncentstück
+= A ten-cent piece
+Es klebt auf einem Zettel: „Gefunden am Dienstag. Gehört wem?“ Jutta hebt sogar fremdes Geld auf und fragt danach.
+= It is stuck to a slip of paper: “Found on Tuesday. Whose is it?” Jutta even picks up other people’s money and then asks about it.
++ende
+Ein leerer Umschlag und ein Wort, das nicht zu dem schwarzen Bild gehört.
+= An empty envelope, and a word that doesn’t belong to the black picture.
+
+@raetsel l_ruediger art=schleichen
+# Wohin geht Rüdiger?
+= Where is Rüdiger going?
+Er geht langsam, und er hört gut. Wer jahrelang auf Fische gewartet hat, bemerkt jede Welle.
+= He walks slowly and his hearing is good. Anyone who has waited years for fish notices every ripple.
+$ art: "folgen"
+$ wer: "ruediger"
+$ start: "an_der_plane"
+$ schwer: "leicht"
+$ ich: [15.5, 22.5]
+$ weg: [{"ort": "liege_tor", "pause": 2}, [18.5, 18.5], {"ort": "lauben_tuer", "pause": 2, "umdrehen": true}, {"ort": "am_kleiderschrank", "pause": 3}]
++entdeckt
+ruediger: Nein.
+= No.
+Er setzt sich wieder ans Becken und hält die Füße hinein. Ihr schweigt eine Weile zusammen. Dann steht er noch einmal auf.
+= He sits down by the pool again and puts his feet in. The two of you say nothing together for a while. Then he gets up once more.
++verloren
+Der Nebenweg ist leer. Irgendwo quietscht eine Tür, und irgendwo quietscht eine Hecke. Du gehst zurück und wartest, bis er seine Schuhe holt.
+= The side path is empty. Somewhere a door squeaks, and somewhere a hedge squeaks. You go back and wait until he comes for his shoes.
+? Lass ihm viel Vorsprung. An der Laubentür dreht er sich um.
+= Give him a good head start. He looks round at the summerhouse door.
+
+@raetsel r_schrift art=auswahl
+# Zwei Blätter, eine Maschine
+= Two sheets, one typewriter
+Links die „Blattlaus“, rechts das Protokoll. Welche beiden Merkmale haben sie gemeinsam?
+= On the left the “Greenfly”, on the right the minutes. Which two features do they have in common?
+$ loesung: [2, 4]
++optionen
+Beide sind auf kariertem Papier getippt.
+= Both are typed on squared paper.
+Das kleine e steht ein Stück höher als alle anderen Buchstaben.
+= The small e stands a little higher than all the other letters.
+Der Rand ist bei beiden mit dem Lineal gezogen.
+= The margin of both was drawn with a ruler.
+Hinter jedem dritten Satz steht ein Punkt, der ein kleines Loch ins Papier schlägt.
+= After every third sentence there is a full stop that punches a tiny hole in the paper.
+Beide sind mit „Eine Freundin der Wahrheit“ unterschrieben.
+= Both are signed “A Friend of the Truth”.
+? Achte nicht auf den Inhalt. Achte auf die Buchstaben selbst.
+= Don’t look at the content. Look at the letters themselves.
+? Ein Buchstabe steht zu hoch. Und ein Satzzeichen schlägt zu fest zu.
+= One letter stands too high. And one punctuation mark hits too hard.
+! Dieselbe Maschine, dieselben Finger. Und hinter jedem dritten Satz jemand, der sich freut.
+= The same machine, the same fingers. And after every third sentence somebody who is enjoying it.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech jutta
+jutta: Schreib es auf. Zwölf Uhr einunddreißig, geständig.
+= Write it down. Twelve thirty-one, has confessed.
++thema pool
+# Das ist kein Rindenmulch, Jutta.
+= That isn’t bark mulch, Jutta.
+jutta: Nein. Das ist ein Schwimmbecken. Mit Vereinswasser. Mitten im Gießverbot. Ich habe es drei Wochen lang jede Nacht gefüllt, eine Stunde lang, ganz leise.
+= No. It’s a swimming pool. With club water. In the middle of the watering ban. I filled it every night for three weeks, an hour at a time, very quietly.
+Sie sagt es so schnell, dass du gar keine Frage dazu findest. So hat noch nie jemand vor dir gestanden.
+= She says it so fast that you can’t find a question to go with it. Nobody has ever stood in front of you like that.
+jutta: Und jetzt rechnen wir es aus. Ich will nicht, dass da „viel“ steht. „Viel“ ist keine Zahl.
+= And now let’s work it out. I don’t want it to say “a lot”. “A lot” isn’t a number.
++thema warum4 wenn=af_becken
+# Warum hast du es gebaut?
+= Why did you build it?
+jutta: Ich habe vierzehn Jahre lang für alle anderen gerechnet. Da wollte ich einmal etwas haben, das sich nicht rechnet.
+= For fourteen years I’ve been adding things up for everybody else. For once I wanted something that doesn’t add up.
+jutta: Morgens um fünf schwimme ich drei Bahnen. Da fragt mich keiner nach einem Beleg.
+= At five in the morning I swim three lengths. Nobody asks me for a receipt then.
++thema halm4 wenn=af_becken
+# Wusste Halm davon?
+= Did Halm know?
+jutta: Er hat die Plane vermessen. Zweimal. Und dann gesagt: „Rindenmulch. Soso.“
+= He measured the tarpaulin. Twice. And then he said: “Bark mulch. I see.”
+jutta: Ich dachte, er sagt es morgen. Vor allen. Mit dem Zwerg unterm Arm. Davor hatte ich Angst, das gebe ich zu. Das kannst du auch aufschreiben.
+= I thought he was going to say it tomorrow. In front of everybody. With the gnome under his arm. I was scared of that, I admit it. You can write that down too.
+Du schreibst es auf. Du bist fast dankbar. Endlich sagt hier jemand die Wahrheit, ohne dass man daran ziehen muss.
+= You write it down. You are almost grateful. At last there’s somebody here who tells the truth without having it dragged out of them.
++thema umschlag4 wenn=af_nein,af_belege
+# In dem schwarzen Umschlag war noch etwas, oder?
+= There was something else in the black envelope, wasn’t there?
+Sie sieht den Umschlag an und dann ihre Hände.
+= She looks at the envelope and then at her hands.
+jutta: Nur das Bild. Beleg vierhundertzwölf. Warum?
+= Only the picture. Receipt four hundred and twelve. Why?
+ich: Innen steht ein Wort.
+= There’s a word on the inside.
+jutta: Dann war der schon gebraucht. Die Leute sind so sparsam geworden.
+= Then it had been used before. People have become so thrifty.
+Es ist eine gute Antwort. Du schreibst sie auf und denkst nicht weiter darüber nach.
+= It is a good answer. You write it down and think no more about it.
++zeige af_nein,af_belege gibt=af_zweites_blatt
+jutta: Es ist spät. Können wir das morgen abheften?
+= It’s late. Can we file that tomorrow?
+Zum ersten Mal in dieser Nacht will sie etwas verschieben.
+= For the first time tonight she wants to put something off.
++zeige af_wasserheft
+jutta: Den letzten Satz musst du nicht vorlesen.
+= You don’t have to read out the last sentence.
++nichts
+jutta: Das gehört nicht zum Wasser.
+= That’s got nothing to do with the water.
+
+@gespraech swantje
+swantje: Es schwimmt eine Ente darin. Hast du die Ente gesehen? So etwas kann man nicht erfinden.
+= There’s a duck floating in it. Did you see the duck? You couldn’t make that up.
++thema wusste4 wenn=af_becken
+# Du wusstest von dem Becken.
+= You knew about the pool.
+swantje: Ich wusste, dass Mulch keine Wellen macht. Mehr nicht.
+= I knew that mulch doesn’t make waves. No more than that.
+Sie rückt die „Blattlaus“ von gestern unter eine Tasse. Zu spät.
+= She pushes yesterday’s “Greenfly” under a mug. Too late.
++thema laus4 wenn=af_e_springt gibt=af_blattlaus
+# Dein kleines e springt, Swantje.
+= Your small e jumps, Swantje.
+swantje: Das ist ein Skandal.
+= This is a scandal.
+ich: Swantje.
+= Swantje.
+swantje: Gut geschrieben, oder?
+= Well written, though, isn’t it?
+Sie zieht einen Kugelschreiber aus dem Haar und legt ihn vor dich hin wie eine Dienstwaffe. „Seit sechs Jahren“, sagt sie. „Einer musste ja schreiben, was hier alle wissen. Aber das Becken habe ich gestrichen. Die Überschrift war gut. Jutta ist besser.“
+= She pulls a ballpoint out of her hair and puts it down in front of you like a police officer handing in a gun. “For six years,” she says. “Somebody had to write down what everybody here knows. But I cut the pool. The headline was good. Jutta is better.”
++thema wahl wenn=af_blattlaus gibt=af_vorsitz_jutta
+# Und die neuen Wahlzettel? Was ist die Überraschung?
+= And the new ballot papers? What’s the surprise?
+Sie sieht sich um. Dann flüstert sie, und ihre Augen werden nass.
+= She looks around. Then she whispers, and her eyes fill with tears.
+swantje: Er wollte aufhören. Nach zweiundzwanzig Jahren. Auf dem Zettel steht nur noch ein Name, und es ist ihrer. Jutta. „Sie kann es besser“, hat er gesagt.
+= He wanted to stop. After twenty-two years. There’s only one name on the ballot now, and it’s hers. Jutta’s. “She can do it better,” he said.
+ich: Weiß sie das?
+= Does she know?
+swantje: Niemand weiß es. Nur er und ich. Es sollte morgen früh eine Überraschung sein.
+= Nobody knows. Only him and me. It was going to be a surprise tomorrow morning.
+Durch das Fenster sieht man Jutta am Becken stehen. Sie zieht mit einem Netz Rosenblätter aus dem Wasser, eines nach dem anderen.
+= Through the window you can see Jutta standing by the pool. She is fishing rose petals out of the water with a net, one after the other.
+swantje: Soll ich es ihr sagen?
+= Shall I tell her?
++thema raetsel4 wenn=af_vorsitz_jutta
+# Du hattest daraus ein Rätsel gemacht, hast du gesagt.
+= You said you’d made a puzzle out of it.
+swantje: Ach, das. Für ein Nachtradio, das wir beide hören, Jutta und ich. Da schickt man Rätsel ein, und sie lesen sie vor. Ich habe seinen Zettel hingeschickt. Damit sie es am Radio erraten kann, verstehst du? Es kam nie etwas zurück.
+= Oh, that. For a late-night radio programme that Jutta and I both listen to. You send in puzzles and they read them out. I sent them his note. So that she could guess it on the radio, you see? Nothing ever came of it.
+Du nickst. Es klingt nett. Radio ist nicht dein Fach.
+= You nod. It sounds nice. Radio isn’t your subject.
++zeige af_becken
+swantje: „Tiefe Wasser im Rindenmulch.“ Das war die Überschrift. Ich trauere ihr immer noch nach.
+= “Deep Waters in the Bark Mulch.” That was the headline. I’m still mourning it.
++nichts
+swantje: Dazu schreibt die „Blattlaus“ nichts.
+= The “Greenfly” has no comment on that.
+
+@gespraech ruediger
+ruediger: Wasser.
+= Water.
++thema wasser4
+# Du wusstest es auch?
+= You knew too?
+ruediger: Seit drei Wochen. Man riecht das. Ich habe nachts daneben gesessen. Dann stand da auf einmal ein Hocker.
+= For three weeks. You can smell it. I sat next to it at night. Then one day there was a stool.
+ruediger: Wir haben nie darüber geredet.
+= We never talked about it.
++thema schlaf4 wenn=af_wohnt
+# Und in der Ruheprobe?
+= And during the silence?
+ruediger: Geschlafen. Ich schlafe da gut. Besser als drinnen.
+= Asleep. I sleep well there. Better than indoors.
+ich: Kann das jemand bezeugen?
+= Can anyone vouch for that?
+ruediger: Tarek. Aber der sagt es nicht. Der ist ein Freund.
+= Tarek. But he won’t say. He’s a friend.
++thema zwerge4 wenn=af_wohnt gibt=af_ruediger_nah
+# Du warst beim Gewitter lange im Geräteschuppen.
+= You were in the tool shed for a long time during the storm.
+ruediger: Zwei Stühle. Und die Zwerge. Hab sie zurechtgerückt.
+= Two chairs. And the gnomes. Straightened them up.
+Er sieht dabei zur Seite. Bis jetzt hat er dir beim Schweigen immer in die Augen gesehen.
+= As he says it he looks away. Until now he has always looked you in the eye when he was saying nothing.
++zeige af_rechnung wenn=af_wohnt
+ruediger: Nicht umdrehen. Vorn reicht.
+= Don’t turn it over. The front’s enough.
++nichts
+ruediger: Hm.
+= Hm.
+
+@gespraech tarek
+tarek: Sie haben sich beruhigt. Hörst du? Sie summen wieder in einem Ton.
+= They’ve calmed down. Can you hear? They’re all humming the same note again.
++thema kasten4 wenn=af_vier_voelker
+# Der Blumenkasten hat eine eigene Decke.
+= The window box has a blanket of its own.
+tarek: Das vierte Volk. Ich konnte sie nicht wegschicken. Sie waren schon müde, als sie kamen.
+= The fourth colony. I couldn’t send them away. They were already tired when they came.
+tarek: Halm war einmal hier und hat gezählt. „Drei“, hat er gesagt und dabei genau auf den Blumenkasten gesehen. Ich verstehe das bis heute nicht.
+= Halm came once and counted. “Three,” he said, looking straight at the window box. I still don’t understand it.
++thema matte4 wenn=af_wohnt gibt=af_tarek_schweigt
+# Lag Rüdiger in der Ruheprobe hier?
+= Was Rüdiger lying here during the silence?
+tarek: Wenn ich dir sage, was ich gehört habe, dann fragst du, warum er dort so gut schläft. Und dann fragst du, wo er sonst schläft.
+= If I tell you what I heard, you’ll ask why he sleeps so well there. And then you’ll ask where else he sleeps.
+ich: Das weiß ich schon.
+= I already know that.
+tarek: Von ihm?
+= From him?
+ich: Von seinem Schrank.
+= From his wardrobe.
+Tarek schüttelt langsam den Kopf. „Dann sage ich es erst, wenn er es mir erlaubt“, sagt er. „Bienen verraten auch keinen.“
+= Tarek slowly shakes his head. “Then I’ll only tell you when he says I may,” he says. “Bees don’t give anyone away either.”
++nichts
+tarek: Leiser, bitte.
+= More quietly, please.
+
+@gespraech gisela
+gisela: Ein Becken! Und ich habe meine Petunien mit Spülwasser gegossen!
+= A pool! And I’ve been watering my petunias with dishwater!
++thema bad4
+# Bist du ihr böse?
+= Are you angry with her?
+gisela: Ja. Nein. Meinst du, man darf einmal hinein?
+= Yes. No. Do you think we could have a dip?
++nichts
+gisela: Morgen. Haltung geht nur bis Mitternacht.
+= Tomorrow. Composure only lasts until midnight.
+
+@gespraech walter
+walter: Ich habe ihr die Kacheln geliefert. Hundertzwölf Pakete. „Bücher“, stand darauf.
+= I delivered the tiles to her. A hundred and twelve parcels. They were marked “books”.
++thema ruf4
+# Und du hast nichts gesagt?
+= And you said nothing?
+walter: Es stand Bücher darauf.
+= They were marked “books”.
++nichts
+walter: Zurück an Absender.
+= Return to sender.
+
+@gespraech hannes
+hannes: Jetzt noch jemand einen Teller? Wasser macht hungrig.
+= Another plate, anyone? Water makes you hungry.
++thema fisch4
+# Was weißt du über Rüdiger?
+= What do you know about Rüdiger?
+hannes: Der isst jeden Abend bei mir. Auch im Januar. Ich habe mich nie gefragt, wo er im Januar herkommt. Komisch, oder?
+= He eats here every evening. In January too. I never asked myself where he comes from in January. Funny, isn’t it?
++nichts
+hannes: Erst mal eine Gurke.
+= Have a gherkin first.
+
+@gespraech hilde
+hilde: Ich habe es natürlich gesehen, Kindchen. Den Delfin auch. Er hat ein bisschen Ähnlichkeit mit meinem zweiten Mann.
+= Of course I saw it, dear. The dolphin too. He looks a bit like my second husband.
++thema licht4
+# Was siehst du nachts noch von deinem Fenster aus?
+= What else do you see from your window at night?
+hilde: Licht in der Laube vom Rüdiger. Jeden Abend. Und Halm, der auf dem Weg steht und wartet, bis es ausgeht. Dann ging er heim.
+= A light in Rüdiger’s summerhouse. Every evening. And Halm standing on the path, waiting until it goes out. Then he’d go home.
+Sie lutscht eine Weile. „Ich dachte immer, er überwacht ihn“, sagt sie. „Aber so sieht man niemanden an, den man überwacht.“
+= She sucks her sweet for a while. “I always thought he was spying on him,” she says. “But that’s not how you look at somebody you’re spying on.”
++nichts
+hilde: Das ist schön, Kindchen. Leg es zu den anderen.
+= That’s nice, dear. Put it with the others.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_ruediger person=ruediger wenn=af_schrank_socken,af_rechnung gibt=af_wohnt geduld=5
+# Rüdiger und das lange Schweigen
+= Rüdiger and the long silence
++runde
+? Er sagt, er sei nur am Wochenende hier. Was sagt der Schrank?
+= He says he is only here at weekends. What does the wardrobe say?
+ruediger: Hm.
+= Hm.
+Das war die Eröffnung.
+= Those were his opening remarks.
+++satz
+# Ich angle.
+= I fish.
+> ruediger: Früher. Jetzt sitze ich nur noch.
+= Used to. Now I just sit.
+++satz bricht=af_schrank_socken
+# Ich bin nur am Wochenende hier.
+= I’m only here at weekends.
+> ruediger: Und mittwochs. Und dazwischen.
+= And on Wednesdays. And in between.
+! ich: Drei Wintermäntel, zwölf Paar Socken. Und ein Weihnachtsbaum, Rüdiger.
+= Three winter coats, twelve pairs of socks. And a Christmas tree, Rüdiger.
+! Er sagt lange nichts. Dann sagt er: „Mit Beleuchtung.“ Und dann: „Zwei Jahre.“
+= He says nothing for a long time. Then he says: “With lights.” And then: “Two years.”
+++satz
+# Die Tür quietscht.
+= The door squeaks.
+> ruediger: Absichtlich. Dann hört man, wer kommt.
+= On purpose. That way you can hear who’s coming.
++runde
+? Er hat keine andere Adresse. Und Halm hat vorige Woche die Tür gemessen.
+= He has no other address. And last week Halm measured the door.
+ruediger: Meine Schwester hat das Haus verkauft. Ich hatte den Garten. Mehr war nicht.
+= My sister sold the house. I had the garden. There wasn’t anything else.
+++satz bricht=af_rechnung
+# Die Sache mit dem Teich ist vergessen.
+= That business with the pond is forgotten.
+> ruediger: Erde drauf.
+= Buried.
+! ich: Du hast die Rechnung in den Schrank geklebt. Du siehst sie jeden Morgen, bevor du die Socken nimmst.
+= You stuck the bill inside the wardrobe. You see it every morning before you take out your socks.
+! ruediger: „Heinz ist weg.“ Drei Wörter. Er hat ihn nicht einmal begraben lassen. Er hat einfach zugemacht.
+= “Heinz is gone.” Three words. He didn’t even let him be buried. He just closed it up.
+++satz
+# Halm stand vorige Woche an meiner Tür.
+= Halm was at my door last week.
+> ruediger: Mit dem Zollstock. Zweimal.
+= With his folding rule. Twice.
+++satz
+# Ich habe ihm Dünger gebracht.
+= I took him fertiliser.
+> ruediger: Hingestellt. Das habe ich schon gesagt.
+= Put it down. I’ve already said so.
++falsch
+Rüdiger sieht dich an, als hättest du einen Stein ins Wasser geworfen.
+= Rüdiger looks at you as if you had thrown a stone into the water.
+ruediger: Nein.
+= No.
++abbruch
+Er steht auf und bindet eine Angelfliege. Es dauert zwanzig Minuten. Danach setzt er sich wieder hin und nickt. Ihr dürft noch einmal.
+= He gets up and ties a fishing fly. It takes twenty minutes. Then he sits down again and nods. You may try once more.
++ende
+ruediger: Ich habe gedacht: Morgen sagt er es allen. Und dann stehe ich mit dem Schrank auf der Straße.
+= I thought: tomorrow he’ll tell everybody. And then I’ll be out on the street with my wardrobe.
+ich: Und dann?
+= And then?
+ruediger: Dann bin ich eingeschlafen.
+= Then I fell asleep.
+Es ist das schlechteste Alibi, das du je gehört hast. Du würdest es ihm gern glauben.
+= It is the worst alibi you have ever heard. You would like to believe him.
+
+// ------------------------------------------------------------- Schlüsse und Ereignisse
+@schluss af_vorsitz_jutta,af_muenze gibt=af_jutta_frei
+Jutta hat ein Alibi, das man hören konnte. Und Halm wollte ihr morgen den ganzen Verein schenken.
+= Jutta has an alibi that could be heard. And tomorrow Halm was going to make her a present of the whole club.
+Du siehst sie draußen am Becken stehen. Sie hat heute einen Freund verloren und weiß noch nicht einmal, was für einen. Du streichst ihren Namen durch. Du bist erleichtert, denn du magst sie.
+= You see her standing outside by the pool. She has lost a friend today and doesn’t even know what kind of friend he was. You cross out her name. You are relieved, because you like her.
+
+@ereignis e_sagen wenn=af_vorsitz_jutta
+# Soll sie es wissen?
+= Should she be told?
+Swantje hält dir einen Wahlzettel hin. Juttas Name steht in der Mitte, umrahmt wie ein Geburtstag.
+= Swantje holds out a ballot paper to you. Jutta’s name is in the middle, framed like a birthday.
++wahl
+# Was machst du?
+= What do you do?
+++option warten gibt=g_af_jutta_warten
+# Noch nicht. Nicht in dieser Nacht.
+= Not yet. Not tonight.
+„Du hast recht“, sagt Swantje. „Es würde ihr das Herz brechen.“ Sie legt den Stapel in die Schublade und schließt zweimal ab.
+= “You’re right,” says Swantje. “It would break her heart.” She puts the stack in the drawer and turns the key twice.
+++option selbst gibt=g_af_jutta_ahnt
+# Ich frage sie, ob sie den Vorsitz je gewollt hätte.
+= I’ll ask her whether she’d ever have wanted to be chair.
+Du gehst zu ihr ans Becken und fragst. Sie fischt weiter nach Rosenblättern. „Ich?“, sagt sie. „Nein. Das hat er schon richtig gesehen.“ Du wunderst dich über den Satz. Dann denkst du an Rüdiger.
+= You go to her by the pool and ask. She goes on fishing for rose petals. “Me?” she says. “No. He was quite right about that.” The sentence puzzles you. Then you think of Rüdiger.
+
+@ereignis e_dreizehn wenn=m_zwerg
+# Dreizehn
+= Thirteen
+Elf. Zwölf. Dreizehn.
+= Eleven. Twelve. Thirteen.
+Der letzte steht ganz hinten, halb hinter dem mit der Zunge. Er ist aus Ton, hat eine Laterne oder etwas Ähnliches in der Hand und eine Mütze in frischem Rot. Als du sie berührst, bleibt etwas an deinem Finger kleben.
+= The last one is right at the back, half hidden behind the one with the tongue. He is made of clay, has a lantern or something like it in his hand and a cap in fresh red. When you touch it, something sticks to your finger.
+Hinter dir knarrt die Tür. „Ich kann das erklären“, sagt Rüdiger. Es ist der längste Satz, den er heute freiwillig gesagt hat.
+= Behind you the door creaks. “I can explain that,” says Rüdiger. It is the longest sentence he has volunteered today.
++personen ruediger=19.5/5.5

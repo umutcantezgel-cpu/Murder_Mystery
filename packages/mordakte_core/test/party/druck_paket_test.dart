@@ -31,7 +31,7 @@ FestStil? _fest;
 FestStil get festStil => _fest ??= () {
       Uint8List f(String n) => File('$repoWurzel/assets/fonts/$n').readAsBytesSync();
       return FestStil(
-        titel: f('PlayfairDisplay-Variabel.ttf'),
+        titel: f('Plakat-Druck.ttf'),
         text: f('Lora-Variabel.ttf'),
         kursiv: f('Lora-Kursiv-Variabel.ttf'),
         hand: f('Caveat-Variabel.ttf'),

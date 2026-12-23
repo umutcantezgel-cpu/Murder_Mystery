@@ -1,0 +1,2314 @@
+{
+ "format": "ermittlung/1",
+ "id": "siegel_09",
+ "akte": "gefaengnis_kairo",
+ "nr": 9,
+ "titel": "„… und zwar meinen“",
+ "untertitel": "Ein Kamel, ein Brief und eine Besuchszeit bis elf. Auf der Bank vor dem Tor sitzt heute früh schon jemand.",
+ "minuten": 70,
+ "start": "am_tor",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "blatt_siegel_halb",
+  "si_brief_ganz",
+  "si_gestaendnis",
+  "si_zacken",
+  "si_formular",
+  "si_welcher",
+  "si_auftrag",
+  "si_hut_knie"
+ ],
+ "nimmt": [
+  "si_ravensmoor",
+  "si_schade",
+  "rm_foto",
+  "si_miss_wren"
+ ],
+ "ende": [
+  "ereignis:e_hof"
+ ],
+ "vorspann": [
+  "Vom Tal des Mondes nach Kairo braucht der Lastwagen einen halben Tag. Herr Doktor braucht anderthalb. Er hat unterwegs zwei Dörfer besucht und eine Hochzeit.",
+  "Montag, kurz nach acht. Vor dir steht eine helle Mauer, und in der Mauer ein Tor. Drinnen singt jemand beim Wischen.",
+  "Auf der Bank vor dem Tor sitzen zwei Frauen. Die eine hat ein Kissen auf den Knien. Die andere trägt einen Schleier gegen den Staub. „Haben Sie es eilig?“, fragt sie freundlich. Du nickst.",
+  "In deiner Brusttasche liegt der Brief. Du hast ihn unterwegs kein einziges Mal gelesen. Du hast ihn nur festgehalten.",
+  "Du kennst die andere Hälfte seit zwei Nächten. Clara kennt sie noch nicht. So schwer war Papier noch nie."
+ ],
+ "abspann": [
+  "Dritter November neunzehnhundertsiebenundzwanzig. In Leipzig erscheint ein Buch mit neunhundert Seiten. Auf dem Titelblatt steht ein einziger Name. Man kann ihn vom anderen Ende des Zimmers lesen.",
+  "Vier Seiten Korrekturen kamen aus einem Gefängnis in Kairo. Alle vier waren richtig. Die Widmung hat Clara selbst gesetzt: „Für Albrecht Morgenroth, der mir alles gesagt hätte, wenn ich gefragt hätte.“",
+  "In der Detektei hängt seitdem ein Schattenriss über einem Schreibtisch, mit einer Reißzwecke. „Damit ich weiß, wie ich aussehe, wenn mich jemand beobachtet“, sagst du, wenn einer fragt.",
+  "Vierzehn Tage Urlaub hattest du gebucht. Bekommen hast du sechs. Den nächsten planst du mit der Bahn. Im Schnee. Da kann ja nichts passieren."
+ ],
+ "neue": [
+  {
+   "id": "clara",
+   "name": "Clara",
+   "titel": "Zelle dreiundzwanzig",
+   "look": {
+    "coat": "#D9A441",
+    "skin": "#f0cbb0",
+    "hair": "#5a3322",
+    "hat": "bun",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "nadia",
+   "name": "Nadia",
+   "titel": "Begleitet einen Vorgang",
+   "look": {
+    "coat": "#3F7F6A",
+    "skin": "#c68f66",
+    "hair": "#1e1715",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "dame",
+   "name": "Dame mit Schleier",
+   "titel": "Wartet auch",
+   "look": {
+    "coat": "#6E6A78",
+    "skin": "#e9cdb8",
+    "hair": "#a9a4a0",
+    "hat": "kopftuch",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "harriet",
+   "name": "Harriet",
+   "titel": "Schreibt jetzt für die Konkurrenz",
+   "look": {
+    "coat": "#4C8DAE",
+    "skin": "#f1cbb4",
+    "hair": "#a8482a",
+    "hat": "beret",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "konrad",
+   "name": "Konrad",
+   "titel": "Hat einen Schacht",
+   "look": {
+    "coat": "#5C6B73",
+    "skin": "#eac0a0",
+    "hair": "#7a4a2a",
+    "hat": "none",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "adelheid",
+   "name": "Adelheid",
+   "titel": "Baronin und Knopfhändlerin",
+   "look": {
+    "coat": "#A3324A",
+    "skin": "#f3d3c0",
+    "hair": "#b9b2a8",
+    "hat": "cloche",
+    "build": "broad",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "yusuf",
+   "name": "Yusuf",
+   "titel": "Ist da",
+   "look": {
+    "coat": "#6B4FA0",
+    "skin": "#b07a52",
+    "hair": "#16110f",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "titel": "Fragt jetzt alles",
+   "look": {
+    "coat": "#C96F3B",
+    "skin": "#f4c7a6",
+    "hair": "#d9a35c",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "idris",
+   "name": "Idris",
+   "titel": "Hat abgelehnt. Bisher.",
+   "look": {
+    "coat": "#2E5FA3",
+    "skin": "#9a6a45",
+    "hair": "#2a221d",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "nadia": [
+   15.5,
+   20.5
+  ],
+  "dame": [
+   16.5,
+   20.5
+  ],
+  "hosni": "hinter_dem_pult",
+  "clara": "in_23",
+  "colette": "in_elf"
+ },
+ "fakten": [
+  {
+   "id": "f_nacht",
+   "titel": "Was Clara nachts fragt",
+   "text": "Sie sagt der Wand Guten Morgen. Dann fragt sie: „Und weiter?“ Und dann wartet sie.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_gesehen9",
+   "titel": "Heute früh auf der Bank",
+   "text": "Madame Colette hat die Frau auf der Zeichnung gesehen. Sie saß vor dem Tor, neben Nadia.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_gefragt",
+   "titel": "Clara kommt heraus",
+   "text": "Man musste sie nur dasselbe fragen, was sie jede Nacht fragt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_gelesen_eins",
+   "titel": "Ein Komma",
+   "text": "Hinter „Name streichen“ steht kein Punkt. Auf dem halben Zettel fehlte dem Komma nur der Schwanz.",
+   "art": "schrift"
+  },
+  {
+   "id": "blatt_siegel_ganz",
+   "titel": "Der ganze Zettel",
+   "text": "Der Professor wollte seinen eigenen Namen streichen. Das Buch sollte allein Clara gehören. Sie hat es selbst gelesen, laut.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Titelblatt: Name streichen, und zwar meinen.",
+    "Setzen Sie ihren Namen groß. Sie wird staunen."
+   ]
+  },
+  {
+   "id": "f_zeichnung",
+   "titel": "Claras Zeichnung",
+   "text": "Miss Wren aus dem Gedächtnis: ein kleines Ohr, ein gerades Kinn, eine helle Narbe in der linken Braue. Sie hält vollkommen still.",
+   "art": "ding"
+  },
+  {
+   "id": "f_deckel",
+   "titel": "„Siehe Dienstbuch, hinterer Deckel“",
+   "text": "Antwort der Detektei auf die Frage nach der Zofe von Ravensmoor.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_kammer9",
+   "titel": "Schlüssel und Staubwedel",
+   "text": "Für die Kleiderkammer hinter der Amtsstube.",
+   "art": "ding"
+  },
+  {
+   "id": "f_abzug",
+   "titel": "Das Foto im Deckel",
+   "text": "Die Dienerschaft von Ravensmoor, zweiter Abzug. Vale hat es in das Dienstbuch gesteckt, für alle, die nach ihm kommen.",
+   "art": "ding"
+  },
+  {
+   "id": "si_tilly",
+   "titel": "Miss Wren ist Tilly",
+   "text": "Sie war Zofe in Ravensmoor, neunzehn Jahre alt, und hat dort einen Schnitt gesehen. Vale hat sie nicht rechtzeitig gefragt. Heute hält sie selbst die Schere.",
+   "art": "gedanke",
+   "bleibt": true,
+   "zeilen": [
+    "Wer sie trifft: bitte fragen. Ich kam zu spät."
+   ]
+  },
+  {
+   "id": "f_hut9",
+   "titel": "Der Strohhut des Professors",
+   "text": "Clara möchte, dass er noch einmal schief liegt.",
+   "art": "ding"
+  },
+  {
+   "id": "riss_siegel",
+   "titel": "Der Professor in schwarzem Papier",
+   "text": "Miss Wren schob das Bild unter das Schweißband, bevor sie abreiste. Er lebte noch sechs Tage. Hinten klebt ein Streifen Papier.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "… one’s fault but theirs …"
+   ]
+  },
+  {
+   "id": "si_quittung",
+   "titel": "Eine Quittung im Hut",
+   "text": "Das Bild des Professors war fertig, bevor etwas geschehen war. Der Streifen dahinter stammt aus einem alten Vertrag.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_dame",
+   "titel": "Die Dame auf der Bank",
+   "text": "Sie saß heute früh neben Nadia, mit Schleier. „Haben Sie es eilig?“, hat sie gefragt. Um halb elf fuhr ihr Zug.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_brandt_riss",
+   "titel": "Brandt in schwarzem Papier",
+   "text": "Ein Schattenriss, mit Sonnenbrand. Miss Wren saß heute früh vor dem Tor und hat dich dabei angesehen.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "Sie haben gefragt. Das tut sonst niemand. T. W.",
+    "1891. We"
+   ]
+  },
+  {
+   "id": "f_h_idris",
+   "titel": "Ein sehr alter Zug",
+   "text": "Idris hat Clara eine Nachricht mitgebracht. Es ist keine Schachstellung.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_h_konrad",
+   "titel": "Achtzehn Balken",
+   "text": "Konrad zählt sie jeden Morgen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_h_adelheid",
+   "titel": "Baronin Kuntze",
+   "text": "Adelheid hat Clara einen Anwalt besorgt und sich einen neuen Namen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_h_harriet",
+   "titel": "Seite eins",
+   "text": "Harriets Artikel über den Professor. Darin kommt kein Fluch vor, dafür ein Rezept.",
+   "art": "schrift",
+   "amRand": true
+  },
+  {
+   "id": "f_h_yusuf",
+   "titel": "So groß",
+   "text": "Der Verlag setzt Claras Namen, so groß es geht. Sie liest die Korrekturen selbst.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_h_pip",
+   "titel": "Die beste Frage",
+   "text": "Pip hat Idris gefragt, ob er traurig ist.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "buch_brandt",
+   "titel": "Brandts Dienstbuch",
+   "text": "Die letzte Seite. Sie riecht nach Zwiebeln.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Jeder hat etwas gewusst. Keiner hat gefragt. Das nächste Mal frage ich früher.",
+    "Tilly Wren saß heute früh vor dem Tor und hat gewartet. Ich hatte es eilig.",
+    "Der Fall ist gelöst. Etwas fehlt.",
+    "Brandt, mit Sonnenbrand"
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "besuchszettel",
+   "ort": [
+    12.5,
+    13.5
+   ],
+   "titel": "Der Besuchszettel",
+   "text": [
+    "Er ist kurz. Oben steht: „Bitte nur, was stimmt.“ Jemand hat das „nur“ mit Rotstift unterstrichen."
+   ],
+   "wenn": [
+    "!raetsel:r_besuch"
+   ],
+   "handgriffe": [
+    {
+     "id": "ausfuellen",
+     "text": "Den Zettel ausfüllen",
+     "zeilen": [
+      "Frau Hosni liest. Sie wechselt die Brille und liest noch einmal.",
+      {
+       "wer": "hosni",
+       "text": "„Verhältnis zur Gefangenen: Ich habe ihr etwas versprochen.“ Zweiundzwanzig Jahre mache ich das. Das hat noch keiner hingeschrieben."
+      }
+     ],
+     "raetsel": "r_besuch"
+    }
+   ]
+  },
+  {
+   "id": "zellentuer",
+   "ort": "vor_23",
+   "titel": "Zelle dreiundzwanzig",
+   "text": [
+    "Eine eiserne Tür mit einer kleinen Klappe. Die Klappe ist offen, aber niemand sieht heraus."
+   ],
+   "wenn": [
+    "ereignis:e_eingelassen",
+    "!ereignis:e_offen"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen",
+     "text": "Anklopfen",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Danke. Ich brauche nichts."
+      },
+      {
+       "wer": "ich",
+       "text": "Clara, ich bin es. Brandt."
+      },
+      "Es bleibt sehr lange still.",
+      {
+       "wer": "clara",
+       "text": "Bitte gehen Sie. Wenn Sie es nicht gefunden haben, will ich nicht, dass Sie es sagen müssen. Und wenn Sie es gefunden haben, habe ich Angst."
+      }
+     ]
+    },
+    {
+     "id": "fragen",
+     "text": "„Und weiter, Clara?“",
+     "zeilen": [
+      "Drinnen fällt ein Bleistift auf den Boden. Er rollt bis zur Tür.",
+      {
+       "wer": "clara",
+       "text": "Das hat noch nie jemand geantwortet."
+      },
+      "Dann hörst du Schritte. Es sind nur vier. Mehr Platz ist da nicht.",
+      {
+       "wer": "clara",
+       "text": "Ich will es selbst lesen. Darf ich das?"
+      },
+      {
+       "wer": "ich",
+       "text": "So steht es sogar drauf."
+      }
+     ],
+     "gibt": [
+      "f_gefragt"
+     ],
+     "braucht": "f_nacht",
+     "fehlt": "Dir fehlt das richtige Wort. Vielleicht hat jemand gehört, was sie nachts sagt."
+    }
+   ]
+  },
+  {
+   "id": "besuchstisch_b",
+   "ort": [
+    23.5,
+    14.5
+   ],
+   "titel": "Der lange Tisch",
+   "text": [
+    "Auf ihrer Seite ein Glas Wasser. Auf deiner ein gefalteter Bogen mit einem Teefleck. In der Mitte ist eine Leiste. Frau Hosni sagt, sie sei im Winter für das Feuerholz eingeplant."
+   ],
+   "wenn": [
+    "ereignis:e_offen",
+    "!ereignis:e_nach_dem_brief"
+   ],
+   "handgriffe": [
+    {
+     "id": "geben",
+     "text": "Ihr den Brief über den Tisch schieben",
+     "zeilen": [
+      "Sie erkennt die Schrift, bevor sie den Bogen aufgefaltet hat. Sie streicht ihn glatt. Sie räuspert sich, wie jemand, der gleich vor vielen Leuten spricht.",
+      {
+       "wer": "clara",
+       "text": "„Lieber Lindner, das Buch ist fertig. Es ist wunderbar geworden. Neunhundert Seiten, und kein Fehler darin.“"
+      },
+      "Sie liest gut. Sie liest es fast so, wie er gesprochen hat.",
+      {
+       "wer": "clara",
+       "text": "„Nur eins ist noch zu ändern. Titelblatt: Name streichen“"
+      },
+      "Ihr Finger bleibt stehen.",
+      {
+       "wer": "clara",
+       "text": "Da ist kein Punkt. Da ist ein Komma."
+      },
+      "Sie sieht nicht auf. Sie holt Luft und hält sie an."
+     ],
+     "gibt": [
+      "f_gelesen_eins"
+     ]
+    },
+    {
+     "id": "weiter",
+     "text": "„Und weiter, Clara?“",
+     "zeilen": [
+      "Du sagst es so leise, dass du nicht weißt, ob sie es gehört hat.",
+      {
+       "wer": "clara",
+       "text": "„… und zwar meinen.“"
+      },
+      "Im Zimmer bewegt sich nichts. Draußen im Gang tropft ein Eimer, einmal, zweimal.",
+      {
+       "wer": "clara",
+       "text": "Meinen. Das habe ich auch gedacht. Meinen Namen. Ich habe dasselbe Wort gedacht wie er."
+      },
+      "Sie liest weiter. Ihre Stimme trägt sie noch ein Stück, dann noch eins.",
+      {
+       "wer": "clara",
+       "text": "„Gefunden habe ich das Grab. Das kann jeder, der lange genug im Sand steht. Gesehen hat es sie. Jede Zeichnung ist von ihr und jeder kluge Satz auch.“"
+      },
+      {
+       "wer": "clara",
+       "text": "„Setzen Sie ihren Namen groß, Lindner. Sie schreibt ihn immer so klein. Es soll eine Überraschung sein. Sie wird staunen. Ihr alter Morgenroth.“"
+      }
+     ],
+     "gibt": [
+      "blatt_siegel_ganz"
+     ],
+     "braucht": "f_gelesen_eins",
+     "fehlt": "Gib ihr zuerst den Brief."
+    }
+   ]
+  },
+  {
+   "id": "dienstbuch",
+   "ort": [
+    23.5,
+    14.5
+   ],
+   "titel": "Dein Dienstbuch",
+   "text": [
+    "Sand zwischen den Seiten, Sonnenöl auf dem Rücken. Hinten ist das Futter ein wenig dicker als vorn. Neun Jahre lang hast du gedacht, das sei gute Buchbinderei."
+   ],
+   "wenn": [
+    "ereignis:e_nach_dem_brief",
+    "!ereignis:e_bank"
+   ],
+   "handgriffe": [
+    {
+     "id": "deckel",
+     "text": "Das Futter vorsichtig ablösen",
+     "zeilen": [
+      "Dahinter steckt ein Foto, kleiner als eine Postkarte. Elf Leute vor einem großen Portal. Auf der Rückseite steht mit Bleistift: „Zweiter Abzug. Wer sie trifft: bitte fragen. Ich kam zu spät. Vale.“"
+     ],
+     "gibt": [
+      "f_abzug"
+     ],
+     "braucht": "f_deckel",
+     "fehlt": "Es ist nur ein Deckel. Warum solltest du ihn aufmachen?"
+    },
+    {
+     "id": "vergleichen",
+     "text": "Das Foto neben die Zeichnung legen",
+     "zeilen": [
+      "Du legst beide Bilder nebeneinander. Zwischen ihnen liegen sechsunddreißig Jahre und kein Zweifel."
+     ],
+     "gibt": [
+      "si_tilly"
+     ],
+     "braucht": "ereignis:e_beide",
+     "raetsel": "r_gesicht",
+     "fehlt": "Du brauchst beides: ein Foto und eine Zeichnung."
+    }
+   ]
+  },
+  {
+   "id": "kammertruhe",
+   "ort": [
+    7.5,
+    20.5
+   ],
+   "titel": "Die Kiste mit den Beweisen",
+   "text": [
+    "Nadia hat sie verschlossen, versiegelt, beschriftet und mit einer Schleife versehen. Am Schloss sind drei Rädchen."
+   ],
+   "wenn": [
+    "f_kammer9"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss",
+     "text": "Die Zahl einstellen",
+     "zeilen": [
+      "Darin liegen der Hammer, die Teedose und ein Hut aus hellem Stroh. Du nimmst den Hut heraus. Er riecht nach Sonne und Pfefferminz."
+     ],
+     "gibt": [
+      "f_hut9"
+     ],
+     "raetsel": "r_kiste"
+    }
+   ]
+  },
+  {
+   "id": "kammertisch",
+   "ort": "am_kammertisch",
+   "titel": "Der Hut auf dem Tisch",
+   "text": [
+    "Du legst ihn hin, wie Clara es wollte. Schief. Sofort sieht er aus, als käme gleich jemand zurück.",
+    "Innen sitzt ein breites Schweißband aus Leder. An einer Stelle steht es ein wenig ab."
+   ],
+   "wenn": [
+    "f_hut9"
+   ],
+   "handgriffe": [
+    {
+     "id": "band",
+     "text": "Unter das Band sehen",
+     "zeilen": [
+      "„Ihren bekommen Sie später, Herr Professor. Er ist schon fertig.“ Er hatte ihn da längst. Er trug ihn eine Woche lang auf dem Kopf und hat jeden damit gegrüßt."
+     ],
+     "gibt": [
+      "riss_siegel"
+     ],
+     "raetsel": "r_hut"
+    }
+   ]
+  },
+  {
+   "id": "torbank",
+   "ort": [
+    16.5,
+    20.5
+   ],
+   "titel": "Der Umschlag auf dem Kissen",
+   "text": [
+    "„Für Brandt“ steht darauf. Eine ruhige, gerade Schrift. Sie zittert an keiner Stelle."
+   ],
+   "wenn": [
+    "ereignis:e_bank"
+   ],
+   "handgriffe": [
+    {
+     "id": "oeffnen",
+     "text": "Den Umschlag öffnen",
+     "zeilen": [
+      "Du hältst dein eigenes Gesicht in der Hand. Es ist gut getroffen. Es sieht müde aus und hört zu.",
+      "Auf der Laterne sitzt etwas Kleines, Schwarzes. Du hältst es für einen Spatz, bis der Wind kommt. Es ist aus Papier."
+     ],
+     "gibt": [
+      "si_brandt_riss"
+     ],
+     "raetsel": "r_umschlag"
+    }
+   ]
+  },
+  {
+   "id": "hofbank",
+   "ort": [
+    19.5,
+    21.5
+   ],
+   "titel": "Die Bank im Hof",
+   "text": [
+    "Jemand hat dir einen Platz im Schatten frei gehalten. Daneben liegt ein Strohhut, ziemlich schief. Der Richter wird ihn hier abholen müssen."
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen",
+     "text": "Dich dazusetzen",
+     "zeilen": [
+      "Du isst Zwiebelbrot und musst weinen. Alle sagen, das sei das Rezept."
+     ],
+     "gibt": [
+      "buch_brandt"
+     ],
+     "braucht": "ereignis:e_alle",
+     "fehlt": "Erst willst du hören, was alle mitgebracht haben."
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "nadia",
+   "gruss": [
+    "Sie sitzt sehr gerade auf der Bank, das Kissen auf den Knien. Du hast den Verdacht, dass sie seit Sonntag dort sitzt.",
+    {
+     "wer": "nadia",
+     "text": "Sie kommen spät. Ich habe Ihr Kamel schon eine Stunde vor Ihnen gehört."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_clara",
+     "frage": "Wie geht es ihr?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Sie hat gestanden. Drei Sätze. Alle ganz. Unter „Grund“ hat sie einen Strich gemacht, sehr gerade."
+      },
+      {
+       "wer": "nadia",
+       "text": "Sie will keinen Anwalt und keinen Besuch. Sie hat mir gedankt. Es war furchtbar."
+      }
+     ]
+    },
+    {
+     "id": "nadia_mittag",
+     "frage": "Wie viel Zeit haben wir?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Um zwölf holt der Richter alle Beweise ab. Auch den Brief. Danach darf ihn drei Jahre lang niemand anfassen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Besuchszeit?"
+      },
+      {
+       "wer": "nadia",
+       "text": "Bis elf. Ich habe die Hausordnung gelesen. Ganz. Es ging schnell."
+      }
+     ]
+    },
+    {
+     "id": "nadia_stempel",
+     "frage": "Haben Sie einen neuen Stempel?",
+     "zeilen": [
+      "Sie holt ihn aus der Tasche. Er ist aus einer Kartoffel geschnitten, von Pip. „Gelesen“ steht darauf. Das zweite G ist verkehrt herum.",
+      {
+       "wer": "nadia",
+       "text": "Er hält noch etwa vier Tage. Dann schneiden wir einen neuen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_brief_ganz"
+     ],
+     "zeilen": [
+      "Sie streckt die Hand danach aus. Dann zieht sie sie zurück und setzt sich darauf.",
+      {
+       "wer": "nadia",
+       "text": "Nein. Erst sie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Einen Augenblick. Ich lese das erst zu Ende."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_offen"
+   ]
+  },
+  {
+   "person": "dame",
+   "gruss": [
+    "Sie sitzt sehr gerade, die Hände im Schoß. Der Schleier hält den Staub ab und auch sonst alles.",
+    {
+     "wer": "dame",
+     "text": "Guten Morgen. Ein schönes Kamel. Hat es einen Namen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Herr Doktor."
+    },
+    {
+     "wer": "dame",
+     "text": "Dann hört er sicher gut zu."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dame_warten",
+     "frage": "Warten Sie auch auf die Besuchszeit?",
+     "zeilen": [
+      {
+       "wer": "dame",
+       "text": "Ich warte schon eine Weile. Man gewöhnt sich daran. Fragen Sie ruhig, wenn Sie etwas wissen möchten."
+      },
+      {
+       "wer": "ich",
+       "text": "Später gern. Drinnen wartet jemand auf mich."
+      },
+      {
+       "wer": "dame",
+       "text": "Natürlich. Später."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_siegel_halb"
+     ],
+     "zeilen": [
+      "Sie sieht lange hin. Ihre Hände bleiben ganz ruhig.",
+      {
+       "wer": "dame",
+       "text": "Ein sehr sauberer Rand. Und das hat jemand bis zu Ende gelesen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Eben nicht. Deshalb bin ich hier."
+      },
+      {
+       "wer": "dame",
+       "text": "Dann will ich Sie nicht aufhalten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dame",
+     "text": "Gehen Sie nur hinein. Man soll niemanden warten lassen."
+    }
+   ]
+  },
+  {
+   "person": "hosni",
+   "gruss": [
+    "Frau Hosni ist breit, freundlich und nicht zu überhören. Auf ihrer Nase sitzt eine Lesebrille, auf ihrer Stirn eine zweite.",
+    {
+     "wer": "hosni",
+     "text": "Besuch auf einem Kamel! Das hatten wir noch nie. Hat es einen Ausweis?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "hosni_haus",
+     "frage": "Ist das ein strenges Haus?",
+     "zeilen": [
+      {
+       "wer": "hosni",
+       "text": "Sehr. Bei mir redet jede aus. Man glaubt nicht, wie viele hier sitzen, weil ihnen einmal keiner zugehört hat."
+      }
+     ]
+    },
+    {
+     "id": "hosni_briefe",
+     "frage": "Lesen Sie die Briefe der Gefangenen?",
+     "zeilen": [
+      {
+       "wer": "hosni",
+       "text": "Vor. Ich lese sie vor. Die Hälfte der Frauen kann nicht lesen. Und ich lese alles, auch das Unangenehme. Weglassen ist schlimmer. Dann denken sie es sich."
+      },
+      "Du siehst sie an. Du hättest sie gern vor vierzehn Tagen kennengelernt."
+     ]
+    },
+    {
+     "id": "hosni_nein",
+     "frage": "Clara will also niemanden sehen?",
+     "zeilen": [
+      {
+       "wer": "hosni",
+       "text": "Sie isst, sie sagt Danke, und sie redet mit der Wand. Ich zwinge keine. Aber anklopfen ist erlaubt. Und fragen Sie Madame Colette. Die hört Gras wachsen, und hier wächst gar keins."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_besuch"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hosni",
+     "text": "Reden Sie ruhig. Ich falte dabei."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_nach_dem_brief"
+   ]
+  },
+  {
+   "person": "colette",
+   "gruss": [
+    "Eine kleine alte Dame steht auf einem Hocker und zieht mit Kreide einen Goldrahmen um einen Riss in der Wand.",
+    {
+     "wer": "colette",
+     "text": "„Fluss im Winter“. Anonym. Ich habe nur den Rahmen gemacht. Bitte nicht anfassen, die Farbe lebt noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "colette_warum",
+     "frage": "Weshalb sind Sie hier?",
+     "zeilen": [
+      {
+       "wer": "colette",
+       "text": "Ich habe einem Museum in Paris ein Bild verkauft. Drei Wochen später habe ich ihm dasselbe Bild noch einmal verkauft. Es war ihnen nicht aufgefallen. Das fand ich unhöflich, also habe ich es gesagt."
+      }
+     ]
+    },
+    {
+     "id": "colette_nacht",
+     "frage": "Hören Sie Clara nachts?",
+     "zeilen": [
+      {
+       "wer": "colette",
+       "text": "Das Kind redet mit einem Professor. Sehr höflich. Erst sagt sie Guten Morgen, mitten in der Nacht. Dann erzählt sie ihm etwas, und dann fragt sie ihn immer dasselbe."
+      },
+      {
+       "wer": "ich",
+       "text": "Was fragt sie?"
+      },
+      {
+       "wer": "colette",
+       "text": "„Und weiter?“ Dann ist es lange still. Ich habe einmal „Bitte?“ gerufen. Da hat sie geweint. Seitdem halte ich den Mund."
+      }
+     ],
+     "gibt": [
+      "f_nacht"
+     ]
+    },
+    {
+     "id": "colette_platte",
+     "frage": "Hat sie ihre Schallplatte bekommen?",
+     "zeilen": [
+      {
+       "wer": "colette",
+       "text": "Frau Hosni hat ein Grammophon, von dem niemand weiß. Es bleibt immer an derselben Stelle hängen. Dann steht eine von uns auf und stößt es an. Wir haben einen Plan dafür gemacht. Ich bin mittwochs dran."
+      }
+     ],
+     "wenn": [
+      "g_si_clara_platte"
+     ]
+    },
+    {
+     "id": "colette_heft",
+     "frage": "Zeichnet sie?",
+     "zeilen": [
+      {
+       "wer": "colette",
+       "text": "Sie hat ein leeres Heft. Sie schlägt es auf, liest ihren Namen und klappt es wieder zu. Zwanzigmal am Tag. Ich habe ihr einen Rahmen darum angeboten."
+      }
+     ],
+     "wenn": [
+      "g_si_clara_heft"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "riss_siegel"
+     ],
+     "zeilen": [
+      {
+       "wer": "colette",
+       "text": "Oh, das ist gut. Das ist sehr gut. Eine einzige Linie, ohne abzusetzen. Und hinten? Das ist altes Vertragspapier, Chérie. Dreißig Jahre, eher vierzig. In Wellen geschnitten. Jemand hat einen Bogen zerlegt und bezahlt damit."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zeichnung"
+     ],
+     "zeilen": [
+      "Sie steigt vom Hocker. Sie hält die Zeichnung ans Fenster und kneift ein Auge zu.",
+      {
+       "wer": "colette",
+       "text": "Die habe ich gesehen. Heute früh, als ich die Laterne geputzt habe. Sie saß auf der Bank vor dem Tor, neben der Kleinen mit dem Kissen. So gerade sitzt sonst kein Mensch."
+      }
+     ],
+     "gibt": [
+      "f_gesehen9"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "colette",
+     "text": "Kommen Sie herein, wenn Sie einen Schatten mitbringen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eingelassen",
+    "!ereignis:e_bank"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie hat den Brief vor sich liegen und die Hand darauf, wie auf einer Katze, die gerade eingeschlafen ist."
+   ],
+   "themen": [
+    {
+     "id": "clara_wren",
+     "frage": "Wie sah Miss Wren aus?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Nett."
+      },
+      "Sie hört das Wort und schüttelt den Kopf.",
+      {
+       "wer": "clara",
+       "text": "Das sagen alle. Nett hat aber kein Gesicht. Geben Sie mir den Bleistift."
+      }
+     ]
+    },
+    {
+     "id": "clara_zeichnen",
+     "frage": "Ihr den Bleistift geben",
+     "zeilen": [
+      "Er ist drei Zentimeter lang. Sie braucht vier Minuten. Erst kommt das Ohr, dann das Kinn, dann eine kleine helle Narbe in der linken Braue.",
+      {
+       "wer": "clara",
+       "text": "Sie ist der einzige Mensch, den ich je gezeichnet habe, der wirklich stillhält. Alle wackeln. Sie nicht. Ich fand es angenehm. Jetzt finde ich es traurig. So still hält man nur, wenn man es üben musste."
+      }
+     ],
+     "gibt": [
+      "f_zeichnung"
+     ],
+     "wenn": [
+      "thema:clara_wren"
+     ]
+    },
+    {
+     "id": "clara_hut",
+     "frage": "Kann ich etwas für Sie tun?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Wo ist sein Hut?"
+      },
+      {
+       "wer": "ich",
+       "text": "Bei den Beweisen."
+      },
+      {
+       "wer": "clara",
+       "text": "Er hatte ihn immer schief auf. Ich habe ihn gerade hingelegt. Das hätte ich nicht tun sollen. Würden Sie ihn bitte einmal schief hinlegen? Nur so lange, bis der Richter kommt."
+      }
+     ]
+    },
+    {
+     "id": "clara_platte9",
+     "frage": "Bleibt die Platte noch hängen?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Jeden Abend. Dann höre ich, wie nebenan jemand aufsteht. Ich habe noch nie so gern auf einen Kratzer gewartet."
+      }
+     ],
+     "wenn": [
+      "g_si_clara_platte"
+     ]
+    },
+    {
+     "id": "clara_heft9",
+     "frage": "Haben Sie Heft acht schon angefangen?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Noch nicht. Aber jetzt weiß ich, wie die erste Seite geht. Ich schreibe meinen Namen darauf. In groß."
+      }
+     ],
+     "wenn": [
+      "g_si_clara_heft"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_tilly"
+     ],
+     "zeilen": [
+      "Sie sieht vom Foto zur Zeichnung und zurück. Sie prüft die Linien.",
+      {
+       "wer": "clara",
+       "text": "Neunzehn. Sie war einmal neunzehn und hat niemandem etwas getan."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "riss_siegel"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Das ist er. Die Nase stimmt. Sie hat ihn gut getroffen. Das ist ja das Schlimme."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Fragen Sie. Ich mag das inzwischen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_nach_dem_brief",
+    "!ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Ich habe nichts gehört. Ich habe alles gehört. Haben Sie ein Taschentuch?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_telegramm",
+     "frage": "Ist Post für mich gekommen?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Yusuf hat es durchgegeben. Von Ihrer Detektei. „Akte bleibt zu. Siehe Dienstbuch, hinterer Deckel. Gute Erholung.“"
+      },
+      "Du trägst dieses Dienstbuch seit neun Jahren mit dir herum."
+     ],
+     "gibt": [
+      "f_deckel"
+     ],
+     "wenn": [
+      "ereignis:e_nach_dem_brief"
+     ]
+    },
+    {
+     "id": "nadia_zahl",
+     "frage": "Sie haben die Beweise verschlossen?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Mit einem Zahlenschloss. Die Zahl kennt jeder, der mir einmal zugehört hat. Sie steht in jeder meiner Listen."
+      },
+      {
+       "wer": "ich",
+       "text": "Die Funde."
+      },
+      {
+       "wer": "nadia",
+       "text": "Vierhundertachtundzwanzig. Es sind wieder alle. Der Händler hat sie zurückgegeben. Adelheid war bei ihm. Sie hatte den grünen Hut auf."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_nach_dem_brief"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Das lese ich noch nach."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_offen",
+    "!ereignis:e_bank"
+   ],
+   "id": "nadia#2"
+  },
+  {
+   "person": "hosni",
+   "gruss": [
+    {
+     "wer": "hosni",
+     "text": "Ich habe zweiundzwanzig Jahre lang Briefe vorgelesen. Den hätte ich nicht geschafft."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hosni_kammer",
+     "frage": "Darf ich in die Kleiderkammer?",
+     "zeilen": [
+      {
+       "wer": "hosni",
+       "text": "Darf nur der Richter. Und wer dort Staub wischt."
+      },
+      "Sie drückt dir einen Schlüssel und einen Staubwedel in die Hand."
+     ],
+     "gibt": [
+      "f_kammer9"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hosni",
+     "text": "Das klingt nach einer langen Geschichte. Die langen sind mir die liebsten."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_nach_dem_brief",
+    "!ereignis:e_besuch"
+   ],
+   "id": "hosni#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    "Nadia sitzt auf der Bank. Neben ihr liegt das Kissen, und auf dem Kissen liegt ein Umschlag. Sonst ist da niemand.",
+    {
+     "wer": "nadia",
+     "text": "Sie wollen mich etwas fragen. Bitte fragen Sie. Ich darf es sonst nicht sagen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_dame",
+     "frage": "Wer saß heute früh neben Ihnen?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Endlich! Die Dame mit dem Schleier. Sie saß schon da, als Sie ankamen. Sie hat Sie sogar etwas gefragt."
+      },
+      "Dir wird kalt, bei fünfunddreißig Grad im Schatten.",
+      {
+       "wer": "nadia",
+       "text": "Sie hat gefragt, ob ich jetzt alles lese. Ich habe gesagt: Ja, alles. Da hat sie genickt und mir den Umschlag gegeben. „Geben Sie ihn Brandt, sobald Brandt nach mir fragt. Nicht vorher.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn ich nicht gefragt hätte?"
+      },
+      {
+       "wer": "nadia",
+       "text": "Dann sollte ich ihn behalten und es keinem sagen. Ich habe den ganzen Vormittag gehofft."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat sie noch etwas gesagt?"
+      },
+      {
+       "wer": "nadia",
+       "text": "„In London hat Brandt nach mir gefragt. Und in Berlin. Es ist lange her, dass jemand nach mir gefragt hat.“ Dann hat sie auf die Uhr gesehen. Um halb elf ging ihr Zug."
+      },
+      "Drinnen schlägt die Standuhr halb elf. Sie geht zwanzig Minuten nach."
+     ],
+     "gibt": [
+      "f_dame"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Ich habe neben ihr gesessen. Ich habe ihr von meinem Kissen erzählt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_bank",
+    "!ereignis:e_besuch"
+   ],
+   "id": "nadia#3"
+  },
+  {
+   "person": "colette",
+   "gruss": [
+    {
+     "wer": "colette",
+     "text": "Weg? Schade. Ich hätte sie gern gerahmt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "colette",
+     "text": "Hübsch. Aber es fehlt der Rahmen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_bank"
+   ],
+   "id": "colette#2"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Ich habe abgelehnt. Sechsmal. Das Dorf hat trotzdem schon ein Schild gemalt. Mein Name ist falsch geschrieben. Jetzt muss ich hingehen und es verbessern."
+    }
+   ],
+   "themen": [
+    {
+     "id": "idris_zug",
+     "frage": "Und Ihre Partie?",
+     "zeilen": [
+      "Er zieht ein Zettelchen unter dem Schal hervor und gibt es Clara. Sie liest es, denkt nach und wird langsam rot.",
+      {
+       "wer": "clara",
+       "text": "Das ist kein Schachzug. Da steht: Sie fehlen uns."
+      },
+      {
+       "wer": "idris",
+       "text": "Es ist ein sehr alter Zug. Man sieht ihn selten."
+      }
+     ],
+     "gibt": [
+      "f_h_idris"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Fragen Sie den Busch. Er hat vierundzwanzig Meinungen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Vanille. Vier Stunden Fahrt, und nichts ist geschmolzen. Ich habe einen neuen Kasten gebaut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_schacht",
+     "frage": "Hat der Schacht schon ein Schild?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "„Eisenmann-Schacht, achtzehn Balken.“ Ich gehe jeden Morgen hinein und zähle. Es sind immer achtzehn. Es ist das beste Gefühl, das ich kenne."
+      }
+     ],
+     "gibt": [
+      "f_h_konrad"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Kann ich reparieren. Wahrscheinlich."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Kindchen! Ich habe Clara einen Anwalt gekauft. Den besten in Kairo. Er wollte nicht. Dann habe ich ihm gezeigt, was ein richtiger Knopf ist."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adelheid_name",
+     "frage": "Wie soll ich Sie jetzt nennen?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Baronin Kuntze. Er hat gesagt, eine echtere gibt es nicht. Und er war Professor!"
+      }
+     ],
+     "gibt": [
+      "f_h_adelheid"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Halten Sie das mal. Und jetzt essen Sie es."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    "Unter ihrem Arm steckt eine Zeitung. Es ist eine andere als sonst.",
+    {
+     "wer": "harriet",
+     "text": "Die Konkurrenz! Sie zahlen schlechter und drucken alles. Lesen Sie die Überschrift."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_artikel",
+     "frage": "„Er war freundlich zu Scherben“",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Seite eins. Zweitausend Wörter, und jedes habe ich zweimal nachgeprüft. Unten steht das Rezept für das Brot. Lord Harcastle hat angerufen. Ich habe ihn ausreden lassen. Dann habe ich aufgelegt."
+      }
+     ],
+     "gibt": [
+      "f_h_harriet"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Darf ich mitschreiben? Nein? Gut. Ich merke es mir auch nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Ich habe Kairo zum ersten Mal gesehen. Ich dachte immer, es ist kleiner. Es klingt kleiner."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_leipzig",
+     "frage": "Gibt es Nachricht aus Leipzig?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Heute früh. „Setzen Namen groß. Wie groß?“ Und dann: „Wer liest letzte Korrekturen?“"
+      },
+      "Alle sehen Clara an. Clara sieht auf ihre Hände. Dann hält sie Zeigefinger und Daumen auseinander, so weit es geht.",
+      {
+       "wer": "clara",
+       "text": "So groß. Und die Korrekturen lese ich."
+      }
+     ],
+     "gibt": [
+      "f_h_yusuf"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Ich bin da. Ich wollte es nur einmal hier sagen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ich habe heute schon einundvierzig Sachen gefragt! Auf dreißig gab es eine Antwort! Und dreimal Eis!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "pip_frage",
+     "frage": "Was war die beste Frage?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Ich habe Idris gefragt, ob er traurig ist. Er hat Ja gesagt. Dann waren wir es zusammen. Das ging viel besser."
+      }
+     ],
+     "gibt": [
+      "f_h_pip"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Das weiß ich nicht. Aber ich frage jemanden!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ]
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Ich habe den Richter gebeten, erst um eins zu kommen. Auf dem Formular ist ein Feld für Gründe. Ich habe „Eis“ eingetragen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_besuch"
+   ],
+   "id": "nadia#4"
+  },
+  {
+   "person": "hosni",
+   "gruss": [
+    {
+     "wer": "hosni",
+     "text": "Vierundzwanzig Frauen, ein Busch und so ein Lärm. Ich müsste einschreiten. Reichen Sie mir bitte das Brot."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_besuch"
+   ],
+   "id": "hosni#3"
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    {
+     "wer": "clara",
+     "text": "Er hätte jetzt eine Rede gehalten."
+    },
+    {
+     "wer": "ich",
+     "text": "Die erste Hälfte davon."
+    },
+    {
+     "wer": "clara",
+     "text": "Ja. Und dann hätten alle gerufen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:e_besuch"
+   ],
+   "id": "clara#2"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_besuch",
+   "art": "auswahl",
+   "titel": "Bitte nur, was stimmt",
+   "text": [
+    "Welche drei Antworten sind ganz und gar wahr?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    -1,
+    1,
+    4
+   ],
+   "optionen": [
+    "Beruf: heute keiner. Ich habe Urlaub.",
+    "Grund: dienstlich.",
+    "Mitgebracht: einen Brief. Er ist ganz.",
+    "Mitgebracht: nichts.",
+    "Dauer: höchstens fünf Minuten.",
+    "Verhältnis: Ich habe ihr etwas versprochen."
+   ]
+  },
+  {
+   "id": "r_gesicht",
+   "art": "handgriff",
+   "titel": "Elf Leute vor einem Portal",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Elf Leute vor einem Portal",
+    "auftrag": "Alle sind ein wenig verwischt, bis auf eine. Suche, was Clara gezeichnet hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4a3a2a",
+    "funde": [
+     {
+      "was": "foto",
+      "x": 50,
+      "y": 44,
+      "gross": 2.4,
+      "dreh": -2,
+      "sicht": "offen",
+      "id": "scharf",
+      "name": "Das Mädchen ganz links",
+      "text": "Zehn Leute haben gewackelt. Nur sie steht da wie gestochen. Sie hat stillgehalten, wie es kein Mensch von selbst tut."
+     },
+     {
+      "was": "kratzer",
+      "x": 34,
+      "y": 36,
+      "gross": 0.7,
+      "sicht": "lupe",
+      "id": "narbe",
+      "name": "Die linke Braue",
+      "text": "Ein heller Strich, dünn wie ein Haar. Auf Claras Zeichnung sitzt er genau dort."
+     },
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 52,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "kinn",
+      "name": "Das Kinn",
+      "text": "Gerade wie eine Tischkante. Ohren altern und Haare auch. Dieses Kinn hat sich nur ein wenig müde gemacht."
+     },
+     {
+      "was": "blatt",
+      "x": 70,
+      "y": 78,
+      "gross": 1.2,
+      "dreh": 4,
+      "sicht": "lampe",
+      "id": "name",
+      "name": "Die Namen unter dem Bild",
+      "text": "Winzig, in Vales Schrift. Ganz links: „Tilly Wren, Zofe. Neunzehn. Hat alles gesehen.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "bleistift",
+      "x": 16,
+      "y": 82,
+      "dreh": 30,
+      "text": "Der letzte Zentimeter. Clara hat ihn dir geschenkt."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kiste",
+   "art": "schloss",
+   "titel": "Nadias Lieblingszahl",
+   "text": [
+    "Drei Rädchen. Welche Zahl steht in jeder ihrer Listen?"
+   ],
+   "hilfen": [
+    "Es ist die Zahl aller Funde. Nadia sagt sie dir gern noch einmal.",
+    "Vierhundertachtundzwanzig."
+   ],
+   "geloest": [],
+   "loesung": "428"
+  },
+  {
+   "id": "r_hut",
+   "art": "handgriff",
+   "titel": "Unter dem Schweißband",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Unter dem Schweißband",
+    "auftrag": "Schieb das Lederband beiseite und sieh nach.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "d9c48e",
+    "funde": [
+     {
+      "was": "schattenriss",
+      "x": 48,
+      "y": 44,
+      "gross": 2.0,
+      "dreh": -5,
+      "sicht": "offen",
+      "id": "profil",
+      "name": "Der Professor",
+      "text": "Die Nase, zwei Brillen auf der Stirn, ein Finger in der Luft. Der Mund steht ein wenig offen. Es kommt gleich noch etwas."
+     },
+     {
+      "was": "kratzer",
+      "x": 62,
+      "y": 58,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "zacken",
+      "name": "Der Zacken",
+      "text": "Er sitzt am Kragen. Du hast nichts anderes erwartet."
+     },
+     {
+      "was": "zettel",
+      "x": 78,
+      "y": 32,
+      "gross": 1.0,
+      "dreh": 7,
+      "sicht": "lampe",
+      "id": "streifen",
+      "name": "Auf der Rückseite",
+      "text": "Ein bräunlicher Streifen, in Wellen geschnitten: „one’s fault but theirs“. Jemandes Schuld, nur ihre. Oder: Niemandes Schuld, nur ihre. Es hängt davon ab, was davor steht."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "lose": true,
+      "ueber": "profil",
+      "farbe": "8a5a36",
+      "gross": 1.6,
+      "text": "Das Lederband. Er hat innen seinen Namen hineingeschrieben und die Adresse vergessen."
+     },
+     {
+      "was": "haar",
+      "x": 20,
+      "y": 76,
+      "text": "Weiß und ein bisschen lockig. Du legst es zurück."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_umschlag",
+   "art": "handgriff",
+   "titel": "Post von Miss Wren",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Post von Miss Wren",
+    "auftrag": "Sieh dir alles an, was in dem Umschlag steckt.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "funde": [
+     {
+      "was": "schattenriss",
+      "x": 40,
+      "y": 42,
+      "gross": 2.1,
+      "dreh": 3,
+      "sicht": "offen",
+      "id": "bild",
+      "name": "Ein Schattenriss",
+      "text": "Hut, Kragen, ein müder Mund. An der Nase hat die Schere lauter winzige Fransen gelassen. Das ist dein Sonnenbrand."
+     },
+     {
+      "was": "zettel",
+      "x": 66,
+      "y": 30,
+      "gross": 1.0,
+      "dreh": -6,
+      "sicht": "lampe",
+      "id": "rueckseite",
+      "name": "Der Streifen auf der Rückseite",
+      "text": "Dasselbe braune Papier wie beim Professor. Darauf stehen eine Jahreszahl und ein englisches Wort: „We“. Es sieht aus wie der Anfang von etwas."
+     },
+     {
+      "was": "blatt",
+      "x": 74,
+      "y": 64,
+      "gross": 1.5,
+      "dreh": 5,
+      "sicht": "offen",
+      "id": "zettel",
+      "name": "Ein kleiner Zettel",
+      "text": "„Sie haben gefragt. Das tut sonst niemand. T. W.“"
+     },
+     {
+      "was": "kratzer",
+      "x": 52,
+      "y": 70,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "rand",
+      "name": "Der Rand",
+      "text": "Zuerst suchst du den Zacken und findest ihn. Dann siehst du dir den unteren Rand des Zettels an. Er ist nicht geschnitten. Sie hat alles hineingeschrieben, was sie sagen wollte."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "splitter",
+      "x": 20,
+      "y": 80,
+      "farbe": "17130f",
+      "text": "Ein schwarzer Schnipsel. Sie hebt sonst jeden auf. Diesen muss sie übersehen haben. Oder auch nicht."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "riss_siegel",
+    "si_auftrag"
+   ],
+   "zeilen": [
+    "Vier Blätter waren bestellt, und vier hat Miss Wren geliefert. Dieses hier hat niemand bestellt. Es war fertig, bevor jemand den Hammer in der Hand hatte. Sie wusste, um wen es gehen würde. Clara wusste es nicht."
+   ],
+   "gibt": [
+    "si_quittung"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_zettel",
+   "text": "Fülle den Besuchszettel aus. Frau Hosni liest jedes Wort.",
+   "hilfen": [
+    "Sie sitzt hinter dem Pult an der Pforte.",
+    "Auf den Zettel gehört nur, was ganz stimmt. Du hast Urlaub. Du hast etwas dabei. Und du hast etwas versprochen."
+   ],
+   "fertig": [
+    "raetsel:r_besuch"
+   ]
+  },
+  {
+   "id": "z_tuer9",
+   "text": "Clara will niemanden sehen. Finde das richtige Wort.",
+   "hilfen": [
+    "Klopf an die Zellentür dreiundzwanzig. Dann hör dich um.",
+    "Madame Colette in Zelle elf schläft schlecht und hört gut.",
+    "Clara fragt nachts immer dasselbe. Frag sie es zurück."
+   ],
+   "wenn": [
+    "ereignis:e_eingelassen"
+   ],
+   "fertig": [
+    "ereignis:e_offen"
+   ]
+  },
+  {
+   "id": "z_brief9",
+   "text": "Gib Clara den Brief.",
+   "hilfen": [
+    "Sie sitzt im Besuchszimmer am langen Tisch.",
+    "Wenn sie stockt, dann hilf ihr mit den drei Wörtern, die der Professor sich gewünscht hat."
+   ],
+   "wenn": [
+    "ereignis:e_offen"
+   ],
+   "fertig": [
+    "blatt_siegel_ganz"
+   ]
+  },
+  {
+   "id": "z_gesicht",
+   "text": "Wie sah Miss Wren aus?",
+   "hilfen": [
+    "Alle sagen „nett“. Clara kann es dir zeichnen.",
+    "Nadia hat ein Telegramm aus der Detektei für dich.",
+    "Sieh hinter dem Deckel deines Dienstbuchs nach. Es liegt im Besuchszimmer auf dem Tisch."
+   ],
+   "wenn": [
+    "ereignis:e_nach_dem_brief"
+   ],
+   "fertig": [
+    "si_tilly"
+   ]
+  },
+  {
+   "id": "z_hut",
+   "text": "Clara fragt nach dem Hut des Professors. Hol ihn.",
+   "hilfen": [
+    "Er liegt bei den Beweisen in der Kleiderkammer. Frau Hosni hat den Schlüssel.",
+    "Nadia hat die Kiste mit ihrer Lieblingszahl verschlossen. Es ist die Zahl der Funde.",
+    "Sieh dir im Hut das Band an."
+   ],
+   "wenn": [
+    "ereignis:e_nach_dem_brief"
+   ],
+   "fertig": [
+    "riss_siegel"
+   ]
+  },
+  {
+   "id": "z_zeigen",
+   "text": "Zeig die Zeichnung herum. Vielleicht kennt sie hier jemand.",
+   "hilfen": [
+    "Madame Colette putzt jeden Morgen die Laterne am Tor. Von dort sieht man die Bank."
+   ],
+   "wenn": [
+    "si_tilly"
+   ],
+   "fertig": [
+    "ereignis:e_bank"
+   ]
+  },
+  {
+   "id": "z_post",
+   "text": "Auf der Bank liegt Post für dich.",
+   "hilfen": [
+    "Lauf zum Tor. Nadia sitzt daneben und hütet den Umschlag.",
+    "Sieh dir alles an, Vorderseite und Rückseite."
+   ],
+   "wenn": [
+    "ereignis:e_bank"
+   ],
+   "fertig": [
+    "raetsel:r_umschlag"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib die letzte Seite.",
+   "hilfen": [
+    "Oben auf dem Bild wartet dein Dienstbuch."
+   ],
+   "wenn": [
+    "riss_siegel",
+    "raetsel:r_umschlag"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_hof",
+   "text": "Im Hof wartet Besuch. Und Brot.",
+   "hilfen": [
+    "Alle sind da. Sprich mit jedem, der etwas mitgebracht hat.",
+    "Zum Schluss setzt du dich auf die Bank im Hof."
+   ],
+   "wenn": [
+    "ereignis:e_besuch"
+   ],
+   "fertig": [
+    "ereignis:e_hof"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torbusch",
+   "zeilen": [
+    "Herr Doktor hat ihn probiert. Er empfiehlt ihn nicht."
+   ]
+  },
+  {
+   "id": "torlaterne",
+   "zeilen": [
+    "Blitzblank. Jemand putzt sie jeden Morgen und lässt sich Zeit dabei."
+   ]
+  },
+  {
+   "id": "hausordnung",
+   "zeilen": [
+    "„Erstens: Hier redet man aus. Zweitens: Hier hört man zu. Drittens: Füße abtreten.“ Mehr steht nicht darauf."
+   ]
+  },
+  {
+   "id": "vorschriften",
+   "zeilen": [
+    "Lauter Liebesromane. Dazwischen steckt ein Band Vorschriften, und auch darin liegt ein Lesezeichen mit Rosen."
+   ]
+  },
+  {
+   "id": "pfortenuhr",
+   "zeilen": [
+    "Sie geht zwanzig Minuten nach. Darunter hängt ein Schild: „Sie weiß es.“"
+   ]
+  },
+  {
+   "id": "hofbusch",
+   "zeilen": [
+    "Um den Stamm hängen vierundzwanzig kleine Zettel. Jede hier hat dem Busch einen Namen gegeben. Er hört auf alle."
+   ]
+  },
+  {
+   "id": "tuer_gitter",
+   "zeilen": [
+    "Das Gitter schwingt auf und singt dabei einen hohen Ton. Frau Hosni singt ihn mit."
+   ],
+   "fehlt": [
+    "Verschlossen. Zuerst will Frau Hosni deinen Besuchszettel."
+   ],
+   "zu": [
+    "raetsel:r_besuch"
+   ]
+  },
+  {
+   "id": "tuer_kammer",
+   "zeilen": [
+    "Dahinter riecht es nach Seife und nach fremden Sommern."
+   ],
+   "fehlt": [
+    "Abgeschlossen. Frau Hosni hat den Schlüssel."
+   ],
+   "zu": [
+    "f_kammer9"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_eingelassen",
+   "zeilen": [
+    "Frau Hosni nimmt einen Schlüssel vom Brett. Er ist so lang wie ein Suppenlöffel.",
+    {
+     "wer": "hosni",
+     "text": "Ich lasse Sie in den Gang. Weiter kommt man hier nur, wenn von innen jemand will."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_besuch"
+   ],
+   "titel": "Erster Schlüssel"
+  },
+  {
+   "id": "e_offen",
+   "zeilen": [
+    "Frau Hosni bringt Clara nach nebenan. Sie rückt ihr den Stuhl zurecht und stellt ein Glas Wasser hin. Dann setzt sie sich auf den Hocker der Aufsicht und nimmt beide Brillen ab.",
+    {
+     "wer": "hosni",
+     "text": "Damit ich nichts sehe. Hören muss ich leider."
+    }
+   ],
+   "wenn": [
+    "f_gefragt"
+   ],
+   "titel": "Das Besuchszimmer",
+   "personen": {
+    "clara": "besuch_innen",
+    "hosni": "an_der_aufsicht",
+    "nadia": "an_der_besuchstuer",
+    "dame": null
+   }
+  },
+  {
+   "id": "e_drei_woerter",
+   "zeilen": [
+    "Clara legt den Brief hin. Sie legt ihn Kante auf Kante mit der Tischkante, sehr genau. Es dauert lange.",
+    {
+     "wer": "clara",
+     "text": "Dafür hat er Luft geholt."
+    },
+    "Nadia steht an der Tür und liest die Hausordnung, die gar nicht dort hängt. Frau Hosni sucht mit geschlossenen Augen ein Taschentuch."
+   ],
+   "wenn": [
+    "blatt_siegel_ganz"
+   ],
+   "titel": "Drei Wörter",
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "bleiben",
+      "text": "Sitzen bleiben. Nichts sagen. Da sein.",
+      "zeilen": [
+       "Du legst die Hand auf die Leiste, die man nicht berühren soll. Frau Hosni sieht es nicht. Sie hat ja keine Brille auf.",
+       "Nach einer Weile liegt Claras Hand daneben. Sie weint, ohne ein Geräusch zu machen, und irgendwann lacht sie einmal dazwischen.",
+       {
+        "wer": "clara",
+        "text": "Drei Jahre lang hat er mir jeden Tag gesagt, dass ich zu klein schreibe. Ich dachte, er sieht schlecht."
+       }
+      ],
+      "gibt": [
+       "g_mitleid_siegel"
+      ]
+     },
+     {
+      "id": "suchen",
+      "text": "Ich finde die Frau, die das geschnitten hat. Das verspreche ich Ihnen.",
+      "zeilen": [
+       {
+        "wer": "clara",
+        "text": "Ja. Tun Sie das. Aber Sie dürfen sie nicht nur festhalten."
+       },
+       {
+        "wer": "ich",
+        "text": "Sondern?"
+       },
+       {
+        "wer": "clara",
+        "text": "Fragen. Fragen Sie sie zuerst. Sonst machen Sie es wie wir alle."
+       }
+      ],
+      "gibt": [
+       "g_si_versprochen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_nach_dem_brief",
+   "zeilen": [
+    "Clara trinkt das Glas aus. Dann sieht sie dich an, und zum ersten Mal seit drei Tagen wartet sie auf nichts.",
+    {
+     "wer": "clara",
+     "text": "Den Hammer habe ich gehalten. Schreiben Sie das bitte auch auf. Nicht nur die Schere."
+    },
+    {
+     "wer": "ich",
+     "text": "Beides. Ich schreibe beides auf."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_drei_woerter"
+   ],
+   "titel": "Ein leeres Glas"
+  },
+  {
+   "id": "e_beide",
+   "zeilen": [
+    "Ein Foto von achtzehnhunderteinundneunzig und eine Zeichnung, auf der das Graphit noch glänzt."
+   ],
+   "wenn": [
+    "f_abzug",
+    "f_zeichnung"
+   ],
+   "titel": "Zwei Bilder"
+  },
+  {
+   "id": "e_bank",
+   "zeilen": [
+    "Du läufst. In Zelle elf fällt ein Stück Kreide herunter, die Taube fliegt auf, und Frau Hosni ruft dir etwas nach. Sie ruft es bis zu Ende.",
+    "Eine Frau, die sehr gerade sitzt. Auf der Bank, an der du vor zwei Stunden vorbeigelaufen bist. „Haben Sie es eilig?“, hat sie gefragt. Und du hast genickt."
+   ],
+   "wenn": [
+    "f_gesehen9",
+    "si_tilly"
+   ],
+   "titel": "Heute früh",
+   "zu": "an_der_hausordnung",
+   "personen": {
+    "nadia": [
+     15.5,
+     20.5
+    ]
+   }
+  },
+  {
+   "id": "e_besuch",
+   "zeilen": [
+    "Kurz vor elf hupt es vor dem Tor. Frau Hosni geht an die Standuhr und stellt sie eine Stunde zurück.",
+    {
+     "wer": "hosni",
+     "text": "Sie geht heute nach. Es steht ja auf dem Schild."
+    },
+    "Dann ist der Hof voll. Sechs Leute, ein Korb Zwiebelbrot, ein Eimer Eis und ein Hut, der für alle Schatten macht. Clara steht in der Tür und traut sich nicht hinaus.",
+    {
+     "wer": "pip",
+     "text": "Clara! Darf ich dich was fragen? Ich frage jetzt immer!"
+    },
+    "Da geht sie hinaus."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Bis elf",
+   "zu": "an_der_hofbank",
+   "personen": {
+    "clara": [
+     22.5,
+     20.5
+    ],
+    "nadia": [
+     24.5,
+     18.5
+    ],
+    "harriet": [
+     25.5,
+     19.5
+    ],
+    "konrad": [
+     26.5,
+     20.5
+    ],
+    "adelheid": [
+     24.5,
+     20.5
+    ],
+    "yusuf": [
+     20.5,
+     18.5
+    ],
+    "pip": [
+     23.5,
+     18.5
+    ],
+    "idris": [
+     21.5,
+     20.5
+    ],
+    "hosni": [
+     25.5,
+     17.5
+    ]
+   }
+  },
+  {
+   "id": "e_alle",
+   "zeilen": [
+    {
+     "wer": "clara",
+     "text": "Das nächste Grab liegt zwei Täler weiter. Idris kennt es seit Jahren. Er wollte es keinem sagen."
+    },
+    {
+     "wer": "idris",
+     "text": "Sie haben nicht gefragt."
+    },
+    "Alle rufen gleichzeitig: „Und weiter, Idris?“"
+   ],
+   "wenn": [
+    "f_h_idris",
+    "f_h_konrad",
+    "f_h_adelheid",
+    "f_h_harriet",
+    "f_h_yusuf",
+    "f_h_pip"
+   ],
+   "titel": "Zwei Täler weiter"
+  },
+  {
+   "id": "e_hof",
+   "zeilen": [
+    "Um eins kommt der Richter. Er ist jung und sehr korrekt und bekommt eine Schale Vanille in die Hand gedrückt.",
+    "Clara gibt ihm den Brief selbst. „Bitte lesen Sie ihn ganz“, sagt sie. Er setzt sich neben den Hut und liest ihn ganz."
+   ],
+   "wenn": [
+    "buch_brandt"
+   ],
+   "titel": "Mittag"
+  }
+ ],
+ "bericht": {
+  "titel": "Dienstbuch, letzte Seite",
+  "saetze": [
+   "Der Professor wollte einen Namen streichen, und zwar {name}. Gelesen hat Clara nur {haelfte}.",
+   "Geschnitten hat es Miss Wren. Früher hieß sie {tilly}. Heute früh saß sie {bank}.",
+   "Den Hammer hielt Clara. Die Schere hielt eine andere. Ins Gesetz passt davon nur {gesetz}."
+  ],
+  "hilfen": [
+   "Clara hat es selbst vorgelesen. Was stand hinter dem Komma?",
+   "Unter dem alten Foto stehen die Namen.",
+   "Du bist heute früh an ihr vorbeigegangen."
+  ],
+  "luecken": {
+   "name": {
+    "liste": "name",
+    "wort": 0
+   },
+   "haelfte": {
+    "liste": "haelfte",
+    "wort": 1
+   },
+   "tilly": {
+    "liste": "tilly",
+    "wort": 2
+   },
+   "bank": {
+    "liste": "bank",
+    "wort": 1
+   },
+   "gesetz": {
+    "liste": "gesetz",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "name": [
+    {
+     "text": "seinen eigenen"
+    },
+    {
+     "text": "den von Clara"
+    },
+    {
+     "text": "den des Kamels"
+    }
+   ],
+   "haelfte": [
+    {
+     "text": "die Rückseite"
+    },
+    {
+     "text": "die erste Hälfte"
+    },
+    {
+     "text": "die Unterschrift"
+    }
+   ],
+   "tilly": [
+    {
+     "text": "Lady Harcastle"
+    },
+    {
+     "text": "Fräulein Lindner"
+    },
+    {
+     "text": "Tilly aus Ravensmoor"
+    }
+   ],
+   "bank": [
+    {
+     "text": "im Zug nach Paris"
+    },
+    {
+     "text": "auf der Bank vor dem Tor"
+    },
+    {
+     "text": "in Zelle vierundzwanzig"
+    }
+   ],
+   "gesetz": [
+    {
+     "text": "der Hammer"
+    },
+    {
+     "text": "die Schere"
+    },
+    {
+     "text": "der Sonnenbrand"
+    }
+   ]
+  },
+  "wenn": [
+   "riss_siegel",
+   "raetsel:r_umschlag"
+  ]
+ }
+}

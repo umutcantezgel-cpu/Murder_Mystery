@@ -1,0 +1,1025 @@
+{
+ "haus": {
+  "titel": "The last line",
+  "text": "Hedwig is 91 and has forgotten how her cake goes. The recipe is in the castle cellar, and the last line is missing. Three nights with flour on your fingers."
+ },
+ "einsaetze": [
+  {
+   "titel": "Hedwig’s book",
+   "untertitel": "Copy a recipe that no longer belongs to her",
+   "auftrag": [
+    "For fifty years Hedwig cooked down here. Then the cellar was leased out, with its pots, its chairs and the recipe book. On Sunday she turns 92 and wants to bake her cake. She just cannot remember how.",
+    "The new landlord said: trade secret. Copying is not stealing, says Hedwig. She has given you a pencil."
+   ],
+   "start": [
+    14.5,
+    21.5
+   ],
+   "ausgang": [
+    15.5,
+    20.5
+   ],
+   "zeit": 140,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_wirt",
+     "name": "The landlord",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      14.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        8.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_putz",
+     "name": "The cleaner",
+     "look": {
+      "coat": "#8a4a6a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Kittel, Turnschuhe",
+      "feature": "Kopftuch, Kopfhörer"
+     },
+     "start": [
+      2.5,
+      17.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "kasse",
+     "titel": "Find out where the book is kept",
+     "name": "The notes at the bar",
+     "ort": "theke_16",
+     "art": "ansehen",
+     "was": "zettel",
+     "text": "“Put book in display case with the other old junk. Looks nice.” Hedwig will not hear that someone called her book junk."
+    },
+    {
+     "id": "vitrine",
+     "titel": "Copy the recipe",
+     "name": "The display case in the tower passage",
+     "ort": "vitrine",
+     "art": "handgriff",
+     "nach": [
+      "kasse"
+     ],
+     "szenen": [
+      {
+       "handgriff": "dietrich",
+       "id": "sk1_vitrine",
+       "titel": "The display case",
+       "auftrag": "A tiny lock for exhibits. Very carefully.",
+       "stifte": 3,
+       "schwer": "leicht",
+       "schloss": "messing"
+      },
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The cake page",
+       "auftrag": "Butter stains mark the best pages. Find the cake.",
+       "grund": "samt",
+       "funde": [
+        {
+         "id": "seite",
+         "was": "halbblatt",
+         "x": 56,
+         "y": 58,
+         "name": "“Midnight cake”",
+         "text": "Flour, butter, cherries, all there. But the bottom of the page has been cut off, cleanly, with scissors.",
+         "gross": 1.6,
+         "dreh": -6
+        }
+       ],
+       "dinge": [
+        {
+         "was": "buch",
+         "x": 54,
+         "y": 56,
+         "lose": true,
+         "ueber": "seite",
+         "gross": 2.0,
+         "farbe": "6A3A2E"
+        },
+        {
+         "was": "muenze",
+         "x": 20,
+         "y": 28
+        },
+        {
+         "was": "ring",
+         "x": 84,
+         "y": 30
+        },
+        {
+         "was": "loeffel",
+         "x": 26,
+         "y": 74,
+         "dreh": 50
+        },
+        {
+         "was": "fingerhut",
+         "x": 82,
+         "y": 76
+        },
+        {
+         "was": "kerze",
+         "x": 46,
+         "y": 24,
+         "dreh": 80
+        }
+       ],
+       "grundfarbe": "3E2A44"
+      }
+     ],
+     "was": "halbblatt",
+     "text": "You copy everything, line by line. After “And at the very end” the page stops. At the very end, what?"
+    },
+    {
+     "id": "tafel",
+     "titel": "Read the schedule in the east hall",
+     "name": "The wall board",
+     "ort": [
+      24.5,
+      10.5
+     ],
+     "art": "ansehen",
+     "nach": [
+      "vitrine"
+     ],
+     "was": "karte",
+     "text": "“Sunday: private party. Cake from the wholesaler, twelve slices, frozen.” Sunday is Hedwig’s birthday. In her cellar. With frozen cake."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "regal_mitte",
+     "was": "einmachglas",
+     "name": "Cherries from 1998",
+     "text": "The lid says: “For something important.” Apparently nothing has been important enough yet.",
+     "farbe": "8A2A3A"
+    },
+    {
+     "id": "f2",
+     "ort": "anrichte",
+     "was": "fingerhut",
+     "name": "A thimble in the candlestick",
+     "text": "Hedwig measured the sugar with it. The recipe says “three thimbles”. Now that makes sense."
+    },
+    {
+     "id": "f3",
+     "ort": "ost_tafel_22_15",
+     "was": "loeffel",
+     "name": "An engraved spoon",
+     "text": "“H and E, 1957.” It lies under the tablecloth, at a place nobody lays.",
+     "farbe": "C4C8CC"
+    }
+   ],
+   "verstecke": {
+    "getraenkekisten": "Behind the crates",
+    "ruestung": "Behind the armour",
+    "jackenstaender": "Among the coats",
+    "regal_ost": "Behind the shelf",
+    "linkes_buffet_15": "Under the buffet table",
+    "west_tafel_3_16": "Under the long table"
+   },
+   "geraete": {
+    "sicherungskasten": {
+     "tun": "Unscrew the fuse",
+     "weite": 4,
+     "strom": true,
+     "klang": "schalter"
+    }
+   },
+   "ende": {
+    "gut": "Hedwig reads the recipe with her finger. At “And at the very end” it stops. “Emil cut that off,” she says. “My husband. He said nobody gets that but me.” She thinks. “But he never said where he put it.”",
+    "gesehen": "The landlord now has a sign on the door: “Recipes not for sale.” Hedwig laughs about it until she reaches “And at the very end”. “Emil cut that off,” she says. “My husband. He never said where he put it.”"
+   },
+   "id": "schlosskeller_1",
+   "nr": 1
+  },
+  {
+   "titel": "Emil’s hiding place",
+   "untertitel": "Find the line only Hedwig is meant to read",
+   "auftrag": [
+    "Emil was a clockmaker and never simply put a thing down. Hedwig has shown you what he left her: two cardboard discs with letters and a sentence nobody understands.",
+    "She read it to you. “He said I would find the key where I first got him wet.” She blushed a little."
+   ],
+   "start": [
+    14.5,
+    21.5
+   ],
+   "ausgang": [
+    15.5,
+    20.5
+   ],
+   "zeit": 170,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_wirt",
+     "name": "The landlord",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        14.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_putz",
+     "name": "The cleaner",
+     "look": {
+      "coat": "#8a4a6a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Kittel, Turnschuhe",
+      "feature": "Kopftuch, Kopfhörer"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        18.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        1.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        1.5,
+        9.5
+       ],
+       "pause": 1.5,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_makler",
+     "name": "The man with the clipboard",
+     "look": {
+      "coat": "#4a5468",
+      "skin": "#edd0b4",
+      "hair": "#a8885a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grauer Anzug, gelbe Krawatte",
+      "feature": "Klemmbrett, Zollstock"
+     },
+     "start": [
+      2.5,
+      4.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "sued",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "spuele",
+     "titel": "Search where Emil got wet",
+     "name": "The old sink",
+     "ort": "spuele",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Under the sink",
+       "auftrag": "In 1957 he stood here and Hedwig had the hose.",
+       "grund": "fliesen",
+       "funde": [
+        {
+         "id": "zahl",
+         "was": "zahnrad",
+         "x": 64,
+         "y": 58,
+         "name": "A gear on the drainpipe",
+         "text": "It is soldered on. Seven teeth. Emil never soldered anything without a reason.",
+         "gross": 1.4,
+         "sicht": "lampe"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 26,
+         "y": 64,
+         "gross": 1.3,
+         "farbe": "9AB0B8"
+        },
+        {
+         "was": "topfdeckel",
+         "x": 80,
+         "y": 28,
+         "gross": 1.2
+        },
+        {
+         "was": "flaeschchen",
+         "x": 30,
+         "y": 28
+        },
+        {
+         "was": "schraube",
+         "x": 48,
+         "y": 80
+        },
+        {
+         "was": "spinnwebe",
+         "x": 86,
+         "y": 80
+        },
+        {
+         "was": "glassplitter",
+         "x": 48,
+         "y": 36
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "zahnrad",
+     "text": "Seven teeth. So the number is seven. You can picture them: a soaking wet clockmaker and a cook who is laughing."
+    },
+    {
+     "id": "scheibe",
+     "titel": "Decode Emil’s sentence by the fireplace",
+     "name": "The fireplace nook",
+     "ort": "kamin",
+     "art": "handgriff",
+     "nach": [
+      "spuele"
+     ],
+     "szenen": [
+      {
+       "handgriff": "scheibe",
+       "id": "sk2_scheibe",
+       "titel": "Emil’s discs",
+       "auftrag": "Turn the disc until the sentence can be read.",
+       "klartext": "LOOK UNDER THE COLLAR OF THE KNIGHT",
+       "schluessel": 7,
+       "text": [
+        "The gear under the sink had seven teeth."
+       ],
+       "hilfen": [
+        "Count the teeth.",
+        "Seven steps along."
+       ]
+      }
+     ],
+     "was": "plan",
+     "text": "The knight in the tower passage. For sixty years people have walked past him without knowing he is a letterbox."
+    },
+    {
+     "id": "ritter",
+     "titel": "Look under the knight’s collar",
+     "name": "The suit of armour",
+     "ort": "ruestung",
+     "art": "handgriff",
+     "nach": [
+      "scheibe"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "sk2_zeile",
+       "titel": "Emil’s line",
+       "auftrag": "The paper is brittle. Put it together gently.",
+       "schrift": "hand",
+       "format": "streifen",
+       "teile": 6,
+       "text": "And at the very end:\ntwo plates.\nIt does not taste good alone.\nYours, E.",
+       "stellen": [
+        {
+         "id": "teller",
+         "worte": "two plates",
+         "name": "The last ingredient",
+         "text": "No sugar, no spice. Two plates."
+        }
+       ],
+       "frage": "What is the last ingredient? Tap it."
+      }
+     ],
+     "was": "zettel",
+     "text": "You read it, and read it again. Then you fold the paper more carefully than you have ever folded anything.",
+     "wahl": {
+      "frage": "How does Hedwig get the line?",
+      "optionen": [
+       {
+        "id": "sk_hedwig",
+        "text": "I take it to her in the morning",
+        "folge": "She should be the first to read it. It was only ever for her. Afterwards she wants to know the landlord’s name, and whether he answers the phone at night."
+       },
+       {
+        "id": "sk_warten",
+        "text": "It waits under the cake on Sunday",
+        "folge": "Emil would have drawn it out too. You pocket it and tell Hedwig only: “Nearly.”"
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "anrichte_ost",
+     "was": "uhr",
+     "name": "An egg timer with too many hands",
+     "text": "Emil rebuilt it. It shows when the egg is done, when the bus leaves and when Hedwig finishes work."
+    },
+    {
+     "id": "f2",
+     "ort": "regal_torte",
+     "was": "schachtel",
+     "name": "The wholesaler’s cake",
+     "text": "List of ingredients: 41 words. Cherries are not among them."
+    },
+    {
+     "id": "f3",
+     "ort": "vitrine",
+     "was": "foto",
+     "name": "A picture of a wet man",
+     "text": "He stands at the sink, beaming. On the back: “1957. She looked at me.”"
+    }
+   ],
+   "verstecke": {
+    "getraenkekisten": "Behind the crates",
+    "jackenstaender": "Among the coats",
+    "regal_ost": "Behind the shelf",
+    "linkes_buffet_15": "Under the buffet table",
+    "west_tafel_3_16": "Under the long table"
+   },
+   "geraete": {
+    "sicherungskasten": {
+     "tun": "Unscrew the fuse",
+     "weite": 4,
+     "strom": true,
+     "klang": "schalter"
+    }
+   },
+   "ende": {
+    "gut": "Hedwig holds your list of ingredients. “For fifty years I made that cake for other people,” she says. “And he always waited until everyone had gone.” Then she gets up and looks for her apron.",
+    "gesehen": "The landlord asks all over town who takes an interest in old armour. Hedwig says: “I do.” He blushes, because she used to give him pudding. Then she gets up and looks for her apron."
+   },
+   "id": "schlosskeller_2",
+   "nr": 2
+  },
+  {
+   "titel": "Midnight cake",
+   "untertitel": "Bake the cake where it belongs",
+   "auftrag": [
+    "Saturday night. Hedwig is outside in the car, with a blanket and binoculars. She gives the orders, you do the baking. Her old oven is still there, and it knows only one temperature: hers.",
+    "When the party walks in tomorrow, her cake should be on the table and not the frozen one. With two plates."
+   ],
+   "start": [
+    14.5,
+    21.5
+   ],
+   "ausgang": [
+    15.5,
+    20.5
+   ],
+   "zeit": 210,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_wirt",
+     "name": "The landlord",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      14.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        16.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        8.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ]
+      },
+      {
+       "ort": [
+        9.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 1.1,
+     "wenn": "!sk_hedwig"
+    },
+    {
+     "id": "w_wirt2",
+     "name": "The landlord",
+     "look": {
+      "coat": "#3f4a3a",
+      "skin": "#e0b596",
+      "hair": "#4a3a30",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grüne Strickjacke, helle Schürze",
+      "feature": "Vollbart, hochgekrempelte Ärmel"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 10,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        18.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        10.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "sk_hedwig"
+    },
+    {
+     "id": "w_makler",
+     "name": "The man with the clipboard",
+     "look": {
+      "coat": "#4a5468",
+      "skin": "#edd0b4",
+      "hair": "#a8885a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Grauer Anzug, gelbe Krawatte",
+      "feature": "Klemmbrett, Zollstock"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        21.5,
+        17.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        21.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_putz",
+     "name": "The cleaner",
+     "look": {
+      "coat": "#8a4a6a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Kittel, Turnschuhe",
+      "feature": "Kopftuch, Kopfhörer"
+     },
+     "start": [
+      2.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        2.5,
+        9.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        2.5,
+        4.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.95
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "zutaten",
+     "titel": "Get the ingredients from the pantry",
+     "name": "The shelf of supplies",
+     "ort": "regal_mitte",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Three things needed",
+       "auftrag": "Cherries, cinnamon and the thimble for the sugar.",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "kirschen",
+         "was": "einmachglas",
+         "x": 26,
+         "y": 40,
+         "name": "The cherries from 1998",
+         "text": "“For something important.” Today.",
+         "farbe": "8A2A3A",
+         "gross": 1.2
+        },
+        {
+         "id": "zimt",
+         "was": "zimtstange",
+         "x": 74,
+         "y": 70,
+         "name": "Cinnamon",
+         "text": "One stick. Hedwig says: “Not two. It made Emil sneeze.”",
+         "gross": 1.1,
+         "dreh": 24
+        },
+        {
+         "id": "fingerhut",
+         "was": "fingerhut",
+         "x": 52,
+         "y": 62,
+         "name": "The thimble",
+         "text": "Three of these, level.",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "sack",
+         "x": 50,
+         "y": 60,
+         "lose": true,
+         "ueber": "fingerhut",
+         "gross": 1.5
+        },
+        {
+         "was": "teedose",
+         "x": 80,
+         "y": 30
+        },
+        {
+         "was": "einmachglas",
+         "x": 50,
+         "y": 26,
+         "farbe": "6A8A3A"
+        },
+        {
+         "was": "blechdose",
+         "x": 24,
+         "y": 80
+        },
+        {
+         "was": "kruemel",
+         "x": 62,
+         "y": 86
+        },
+        {
+         "was": "tuch",
+         "x": 76,
+         "y": 70,
+         "lose": true,
+         "ueber": "zimt",
+         "gross": 1.3,
+         "farbe": "C9B48A"
+        }
+       ]
+      }
+     ],
+     "gibt": "zutaten",
+     "was": "einmachglas",
+     "farbe": "8A2A3A",
+     "text": "You have brought flour, butter and eggs, the landlord should not miss anything. Except the frozen cake. But nobody is going to miss that."
+    },
+    {
+     "id": "backen",
+     "titel": "Bake the cake at the sideboard",
+     "name": "Hedwig’s old sideboard",
+     "ort": "anrichte",
+     "art": "handgriff",
+     "nach": [
+      "zutaten"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "sk3_torte",
+       "titel": "Midnight cake",
+       "auftrag": "Hedwig gives the orders. Put the steps in order.",
+       "text": [
+        "“Stirring comes after melting, child. And the cherries only when the dough has stopped sulking.”"
+       ],
+       "teile": [
+        "Melt butter until it smells of Sunday",
+        "Add sugar and eggs and stir",
+        "Add flour until the dough stops sulking",
+        "Let the cherries fall in, all of them",
+        "Into the oven, and no peeking",
+        "And at the very end: two plates"
+       ],
+       "hilfen": [
+        "It starts with the butter.",
+        "The cherries go in once the flour is in."
+       ]
+      }
+     ],
+     "was": "torte",
+     "text": "The whole cellar smells. Of butter, cherries and 1957. Up in the car someone winds down the window and breathes in."
+    },
+    {
+     "id": "tafel",
+     "titel": "Put the cake on the table in the east hall",
+     "name": "The long table",
+     "ort": "ost_tafel_22_12",
+     "art": "legen",
+     "nach": [
+      "backen"
+     ],
+     "was": "teller",
+     "text": "In the middle. In front of it two plates and the spoon marked “H and E, 1957”. You pull the second chair in a little, the way you do for someone who will be here any minute."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "getraenkekisten",
+     "was": "zettel",
+     "name": "A note from the landlord to himself",
+     "text": "“Invite Mrs Hedwig? I dare not. She will see that I burnt the good pot.”"
+    },
+    {
+     "id": "f2",
+     "ort": "teekocher",
+     "was": "topfdeckel",
+     "name": "The good pot",
+     "text": "Black up to the rim. He has hidden it behind the tea urn and covered it with a cloth like a parrot."
+    },
+    {
+     "id": "f3",
+     "ort": "vitrine",
+     "was": "pokal",
+     "name": "A cup: “Best cake, 1961”",
+     "text": "Below it in small letters: second place, crossed out. In Emil’s handwriting: “Nonsense.”"
+    }
+   ],
+   "verstecke": {
+    "ruestung": "Behind the armour",
+    "jackenstaender": "Among the coats",
+    "regal_ost": "Behind the shelf",
+    "linkes_buffet_15": "Under the buffet table",
+    "west_tafel_3_16": "Under the long table"
+   },
+   "geraete": {
+    "sicherungskasten": {
+     "tun": "Unscrew the fuse",
+     "weite": 4,
+     "strom": true,
+     "klang": "schalter"
+    }
+   },
+   "ende": {
+    "gut": "Sunday, two o’clock. The landlord opens the door, smells it and stops. Then he sees Hedwig sitting at the table in front of two plates. He takes off his cap. “The good pot,” he says quietly. “I know,” she says. “Sit down.”",
+    "gesehen": "The landlord saw someone in his kitchen that night and did not call the police. “Burglars do not bake,” he tells Hedwig on Sunday and looks at the two plates. “Sit down,” she says."
+   },
+   "id": "schlosskeller_3",
+   "nr": 3
+  }
+ ]
+}

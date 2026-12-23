@@ -1,0 +1,140 @@
+{
+ "settingId": "gefaengnis_heute",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "gefaengnis_pforte",
+  "ermittlungsOrt": "am_pult",
+  "coordinates": {
+   "x": 12.5,
+   "y": 13.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "adeyemi",
+   "name": "Frau Adeyemi",
+   "vollerName": "Grace Adeyemi",
+   "age": 51,
+   "geschlecht": "w",
+   "roleTitle": "Hat heute Dienst",
+   "colorCode": "#3E5C76",
+   "farbname": "Taubenblau",
+   "ermittlungsOrt": "hinter_dem_pult",
+   "look": {
+    "haut": "#7a4b32",
+    "haar": "#1d1512",
+    "kopf": "bun",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "isPotentialKiller": false
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "vollerName": "Bruno Zuckmantel",
+   "age": 63,
+   "geschlecht": "m",
+   "roleTitle": "Der Koch, noch elf Monate",
+   "colorCode": "#D9D2C0",
+   "farbname": "Mehlweiß",
+   "ermittlungsOrt": "an_den_bottichen",
+   "look": {
+    "haut": "#eac0a2",
+    "haar": "#cfcac0",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "isPotentialKiller": false
+  },
+  {
+   "id": "jutta",
+   "name": "Jutta",
+   "vollerName": "Jutta Pfennig",
+   "aussprache": "JUT-ta",
+   "age": 55,
+   "geschlecht": "w",
+   "colorCode": "#2F8C93",
+   "farbname": "Türkis",
+   "look": {
+    "haut": "#f1cdb4",
+    "haar": "#b9562e",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Führt das Küchenbuch",
+   "ermittlungsOrt": "in_elf",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "swantje",
+   "name": "Swantje",
+   "vollerName": "Swantje Federsen",
+   "aussprache": "SWANT-je",
+   "age": 38,
+   "geschlecht": "w",
+   "colorCode": "#3F6FB0",
+   "farbname": "Tintenblau",
+   "look": {
+    "haut": "#f0cdb6",
+    "haar": "#d8b56a",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Vorsitzende, vorläufig",
+   "ermittlungsOrt": "an_der_torbank",
+   "isPotentialKiller": false
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Briefträger im Ruhestand",
+   "ermittlungsOrt": "an_der_torlaterne",
+   "isPotentialKiller": false
+  }
+ ]
+}

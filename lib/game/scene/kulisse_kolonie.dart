@@ -18,13 +18,16 @@ class Parzelle {
 
 /// Kleingartenanlage (Kulisse `kleingarten`): ringsum liegen die Gärten der
 /// Nachbarn mit Lauben und Beeten, dahinter der Bahndamm mit der gefluteten
-/// Unterführung, dem einzigen Weg hinaus. Nur Darstellung.
+/// Unterführung, dem einzigen Weg hinaus. Mit [schnee] liegt sie im Winter:
+/// weiße Dächer, Hecken und Beete, auf dem Wasser Eis. Nur Darstellung.
 class Kolonie {
-  Kolonie(this.w, this.h, this.pal);
+  Kolonie(this.w, this.h, this.pal, {this.schnee = false});
 
   final int w, h;
   final ScenePalette pal;
+  final bool schnee;
 
+  static const _schnee = Color(0xFFEAF0F7), _schneeschatten = Color(0xFFB4C4DA);
   static const _schwarz = Color(0xFF000000), _weiss = Color(0xFFFFFFFF);
   static const _warm = Color(0xFFFFC777);
 
@@ -55,7 +58,7 @@ class Kolonie {
       ..color = const Color(0xAA2A221A)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.34);
-    c.drawPath(see, Paint()..shader = Gradient.linear(const Offset(0, dammY + 1.0), const Offset(0, dammY + 6.0), const [Color(0xFF16262E), Color(0xFF355661)]));
+    c.drawPath(see, Paint()..shader = Gradient.linear(const Offset(0, dammY + 1.0), const Offset(0, dammY + 6.0), schnee ? const [Color(0xFF5C7688), Color(0xFFA9C0CE)] : const [Color(0xFF16262E), Color(0xFF355661)]));
     c.save();
     c.clipPath(see);
     final rng = Rng(0x776173);
@@ -74,8 +77,17 @@ class Kolonie {
   void einfassung(IsoPen pen, String seiten, Rng rng, {required bool hecke}) {
     void stueck(double u0, double v0, double u1, double v1) {
       if (hecke) {
-        final f = mix(const Color(0xFF3E6B32), pal.fog, 0.1);
-        pen.box(u0, v0, u1, v1, 0, 0.5, f, top: shade(f, 0.22));
+        final f = mix(schnee ? const Color(0xFF35523A) : const Color(0xFF3E6B32), pal.fog, 0.1);
+        pen.box(u0, v0, u1, v1, 0, 0.5, f, top: schnee ? _schnee : shade(f, 0.22));
+        if (schnee) {
+          // Die Haube hängt über, mal mehr und mal weniger.
+          pen.box(u0, v0, u1, v1, 0.5, 0.6, _schneeschatten, top: _schnee);
+          for (var i = 0; i < 4; i++) {
+            final t = (i + rng.nextDouble()) / 4;
+            pen.c.drawOval(Rect.fromCenter(center: pen.p(u0 + (u1 - u0) * t, v1, 0.5), width: 7, height: 3 + rng.nextDouble() * 2), pen.fill(_schneeschatten));
+          }
+          return;
+        }
         for (var i = 0; i < 16; i++) {
           final t = rng.nextDouble(), s = rng.nextDouble();
           final o = i.isEven ? pen.p(u0 + (u1 - u0) * t, v0 + (v1 - v0) * s, 0.5) : pen.p(u0 + (u1 - u0) * t, v1, 0.5 * s);
@@ -97,6 +109,7 @@ class Kolonie {
           Path()..addPolygon([a.translate(-1.7, 0), o.translate(-1.7, 1.6), o.translate(0, -1), o.translate(1.7, 1.6), a.translate(1.7, 0)], true),
           pen.fill(shade(f, laengs ? 0.05 : -0.22)),
         );
+        if (schnee) pen.c.drawOval(Rect.fromCenter(center: o, width: 4.6, height: 2.6), pen.fill(_schnee));
       }
     }
 
@@ -112,7 +125,8 @@ class Kolonie {
   /// Gartenlaube, gut zwei Kacheln breit: Bretterwände, Satteldach, Vordach.
   void laube(IsoPen pen, Rng rng, {required bool licht}) {
     final c = pen.c;
-    final wand = mix(_anstriche[rng.nextInt(_anstriche.length)], pal.fog, 0.12), dach = mix(rng.chance(0.5) ? const Color(0xFF6A3A30) : const Color(0xFF4C4E55), pal.fog, 0.08);
+    final wand = mix(_anstriche[rng.nextInt(_anstriche.length)], pal.fog, 0.12), ziegel = mix(rng.chance(0.5) ? const Color(0xFF6A3A30) : const Color(0xFF4C4E55), pal.fog, 0.08);
+    final dach = schnee ? const Color(0xFFD3DEEA) : ziegel;
     const u0 = -1.05, u1 = 0.85, v0 = -0.85, v1 = 0.6, z = 0.98, first = 1.62;
     weicherFleck(c, pen.p(0.1, 0.2, 0), 86, 38, 0, _schwarz, 0.5);
     pen.box(u0, v0, u1, v1, 0, z, wand);
@@ -136,7 +150,8 @@ class Kolonie {
     pen.frontRect(-0.05, 0.51, 0.4, 0.76, v1, pen.fill(scheibe));
     c.drawLine(pen.p(0.23, v1, 0.4), pen.p(0.23, v1, 0.76), pen.stroke(rahmen, 1.6));
     pen.box(-0.08, v1, 0.54, v1 + 0.1, 0.26, 0.35, const Color(0xFF6B4A30));
-    for (var i = 0; i < 9; i++) {
+    if (schnee) pen.box(-0.08, v1, 0.54, v1 + 0.1, 0.35, 0.4, _schneeschatten, top: _schnee);
+    for (var i = 0; i < 9 && !schnee; i++) {
       c.drawCircle(pen.p(-0.05 + i * 0.07, v1 + 0.06, 0.4 + 0.05 * rng.nextDouble()), 1.9, pen.fill(const [Color(0xFFD8564E), Color(0xFFEBC05A), Color(0xFFE59AB4)][i % 3]));
     }
     pen.onSide(u1, () {
@@ -149,11 +164,18 @@ class Kolonie {
     pen.poly([pen.p(u0 - ue, m, first + 0.05), pen.p(u1 + ue, m, first + 0.05), pen.p(u1 + ue, v1 + ue, z - fall * ue + 0.05), pen.p(u0 - ue, v1 + ue, z - fall * ue + 0.05)], pen.fill(shade(dach, 0.12)));
     pen.poly([pen.p(u1 + ue, m, first + 0.05), pen.p(u1 + ue, v1 + ue, z - fall * ue + 0.05), pen.p(u1 + ue, v1 + ue, z - fall * ue - 0.02), pen.p(u1 + ue, m, first - 0.03)], pen.fill(shade(dach, -0.4)));
     pen.poly([pen.p(u1 + ue, m, first + 0.05), pen.p(u1 + ue, v0 - ue, z - fall * ue + 0.05), pen.p(u1 + ue, v0 - ue, z - fall * ue - 0.02), pen.p(u1 + ue, m, first - 0.03)], pen.fill(shade(dach, -0.5)));
-    for (var i = 1; i < 6; i++) {
+    for (var i = 1; i < 6 && !schnee; i++) {
       final t = i / 6, v = m + (v1 + ue - m) * t, zz = first + 0.05 - fall * (v - m);
       c.drawLine(pen.p(u0 - ue, v, zz), pen.p(u1 + ue, v, zz), pen.stroke(withAlpha(shade(dach, -0.6), 0.5), 0.9));
     }
     c.drawLine(pen.p(u0 - ue, m, first + 0.05), pen.p(u1 + ue, m, first + 0.05), pen.stroke(shade(dach, 0.4), 1.5));
+    if (schnee) {
+      // Eiszapfen an der Traufe.
+      for (var i = 0; i < 9; i++) {
+        final o = pen.p(u0 + (u1 - u0) * (i + rng.nextDouble()) / 9, v1 + ue, z - fall * ue);
+        c.drawLine(o, o.translate(0, 2 + rng.nextDouble() * 5), pen.stroke(const Color(0xD0DDEBF5), 1.1));
+      }
+    }
     if (licht) weicherFleck(c, pen.p(0.1, 1.1, 0), 46, 20, 0.2, _warm, 0.3);
   }
 
@@ -163,7 +185,17 @@ class Kolonie {
     const holz = Color(0xFF7A5636), erde = Color(0xFF3B2A1E);
     pen.oval(0.55, 0.58, 0, 0.5, pen.fill(withAlpha(_schwarz, 0.3)));
     pen.box(0.06, 0.14, 0.94, 0.86, 0, 0.16, holz);
-    pen.topRect(0.11, 0.19, 0.89, 0.81, 0.165, pen.fill(erde));
+    pen.topRect(0.11, 0.19, 0.89, 0.81, 0.165, pen.fill(schnee ? _schnee : erde));
+    if (schnee) {
+      // Nur die Stäbe und ein paar Strünke schauen heraus.
+      for (var i = 0; i < 5; i++) {
+        final o = pen.p(0.2 + rng.nextDouble() * 0.6, 0.28 + rng.nextDouble() * 0.44, 0.17);
+        final hoch = i < 2 ? 15.0 : 3 + rng.nextDouble() * 3;
+        c.drawLine(o, o.translate(0, -hoch), pen.stroke(i < 2 ? const Color(0xFFB79A66) : const Color(0xFF6B6A4A), 1.3));
+        c.drawCircle(o.translate(0, -hoch), 1.5, pen.fill(_schnee));
+      }
+      return;
+    }
     final sorte = rng.nextInt(4);
     for (var j = 0; j < 2; j++) {
       for (var i = 0; i < 4; i++) {
@@ -237,7 +269,7 @@ class Kolonie {
       Paint()..shader = Gradient.linear(o.centerLeft, o.centerRight, [shade(f, 0.2), f, shade(f, -0.45)], const [0, 0.4, 1]),
     );
     pen.c.drawOval(o, pen.fill(shade(f, 0.25)));
-    pen.c.drawOval(o.deflate(1.6), pen.fill(const Color(0xFF1C343E)));
+    pen.c.drawOval(o.deflate(1.6), pen.fill(schnee ? _schnee : const Color(0xFF1C343E)));
     pen.c.drawOval(Rect.fromCenter(center: o.center.translate(-2, -0.6), width: 7, height: 2), pen.fill(withAlpha(_weiss, 0.3)));
   }
 
@@ -246,7 +278,7 @@ class Kolonie {
   void damm(IsoPen pen, int x, Rng rng) {
     final c = pen.c;
     const kante = -0.7, hinten = -3.1, z = 1.5;
-    final gras = mix(const Color(0xFF3B5A2C), pal.fog, 0.12), schotter = mix(const Color(0xFF6A645C), pal.fog, 0.1);
+    final gras = mix(schnee ? const Color(0xFFB9C7D8) : const Color(0xFF3B5A2C), pal.fog, 0.12), schotter = mix(const Color(0xFF6A645C), pal.fog, 0.1);
     pen.poly([pen.p(-0.02, kante, z), pen.p(1.02, kante, z), pen.p(1.02, 1.05, 0), pen.p(-0.02, 1.05, 0)],
         Paint()..shader = Gradient.linear(pen.p(0, kante, z), pen.p(0.6, 1.05, 0), [shade(gras, 0.1), shade(gras, -0.35)]));
     for (var i = 0; i < 16; i++) {

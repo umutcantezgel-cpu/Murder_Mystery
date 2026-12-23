@@ -1,0 +1,10 @@
+{
+ "format": "welt/1",
+ "akte": "gefaengnis_kairo",
+ "hinweis": "Kleines Gefängnis am Rand von Kairo.",
+ "aussen": [
+  "vorplatz",
+  "hof"
+ ],
+ "kulisse": "wueste"
+}

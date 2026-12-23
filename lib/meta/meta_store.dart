@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -158,6 +159,18 @@ class KartenBesitz {
   KartenBesitz copyWith({int? n, bool? neu}) => KartenBesitz(n ?? this.n, neu: neu ?? this.neu);
 }
 
+/// Wie ein Nachteinsatz bisher ausging. [sterne]: 1 ungesehen, 2 unter der Zeit, 4 alle
+/// Kleinigkeiten, zusammengezählt über alle Versuche. [gesehen]: beim letzten Mal erkannt.
+class EinsatzStand {
+  const EinsatzStand({required this.sterne, required this.bestzeit, required this.gesehen});
+  final int sterne, bestzeit;
+  final bool gesehen;
+
+  static const ungesehen = 1, schnell = 2, gruendlich = 4;
+  bool hat(int stern) => sterne & stern != 0;
+  int get anzahl => [ungesehen, schnell, gruendlich].where(hat).length;
+}
+
 /// Stand einer Akte bei den Abenden dieses Geräts.
 class AkteStand {
   const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0, this.gesehen = const [], this.wahrheiten = const []});
@@ -303,6 +316,10 @@ class MetaStore extends ChangeNotifier {
   // Große Geschichte (lib/geschichte/): gehörte Folgen, bemerkte Lücken, zugestellte Hälften.
   final Set<String> _geschichte = {};
 
+  // Nachteinsätze (lib/einsatz): Sterne, Bestzeit und was sich die Häuser gemerkt haben.
+  final Map<String, EinsatzStand> _einsaetze = {};
+  final Set<String> _einsatzMerker = {};
+
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
 
@@ -369,6 +386,12 @@ class MetaStore extends ChangeNotifier {
 
   /// Wie der Fall des Tages [tag] (`2027-01-31`) ausging: 2 sofort gelöst, 1 mit Hinweis, 0 entwischt.
   ({String fall, int ergebnis})? tagesfall(String tag) => _tagesfaelle[tag];
+
+  /// Wie ein Nachteinsatz bisher ausging; `null`, solange er nicht gelungen ist.
+  EinsatzStand? einsatz(String id) => _einsaetze[id];
+
+  /// Antworten, die sich ein Haus aus früheren Nachteinsätzen gemerkt hat.
+  Set<String> get einsatzMerker => Set.unmodifiable(_einsatzMerker);
 
   /// Bestes Ergebnis eines abgeschlossenen Ermittlungskapitels (`ravensmoor_01`), `null` ohne Abschluss.
   ({int sterne, int minuten})? ermittlungFertig(String kapitel) => _ermittlungen[kapitel];
@@ -494,6 +517,29 @@ class MetaStore extends ChangeNotifier {
     _put('tagesfaelle', jsonEncode({for (final e in _tagesfaelle.entries) e.key: [e.value.fall, e.value.ergebnis]}));
     notifyListeners();
   }
+
+  /// Verbucht einen gelungenen Nachteinsatz: Sterne sammeln sich über alle Versuche, die beste Zeit
+  /// zählt, und ob man zuletzt erkannt wurde, weiß das Haus in der nächsten Nacht.
+  void bucheEinsatz(String id, {required int sterne, required int sekunden, required bool gesehen}) {
+    final alt = _einsaetze[id];
+    _einsaetze[id] = EinsatzStand(sterne: (alt?.sterne ?? 0) | sterne, bestzeit: math.min(alt?.bestzeit ?? sekunden, sekunden), gesehen: gesehen);
+    _sichereEinsaetze();
+    notifyListeners();
+  }
+
+  /// Merkt sich die Antwort [antwort]; die anderen aus [auswahl] gelten nicht mehr.
+  void merkeEinsatz(String antwort, Iterable<String> auswahl) {
+    _einsatzMerker
+      ..removeAll(auswahl)
+      ..add(antwort);
+    _sichereEinsaetze();
+    notifyListeners();
+  }
+
+  void _sichereEinsaetze() => _put('einsaetze', jsonEncode({
+        'stand': {for (final MapEntry(:key, :value) in _einsaetze.entries) key: [value.sterne, value.bestzeit, value.gesehen ? 1 : 0]},
+        'merker': [..._einsatzMerker],
+      }));
 
   /// Merkt sich den Zwischenstand eines Kapitels, ohne zu melden; `null` vergisst ihn.
   void merkeErmittlung(String kapitel, Map<String, Object?>? stand) => _put('ermittlung.$kapitel', stand == null ? '' : jsonEncode(stand));
@@ -839,7 +885,7 @@ class MetaStore extends ChangeNotifier {
     _lastDay = _dailyDone = null;
     _loadout = const Loadout();
     _loadoutChosen = _kartenAngelegt = false;
-    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle]) {
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle, _einsaetze]) {
       m.clear();
     }
     _storySolved.clear();
@@ -848,6 +894,7 @@ class MetaStore extends ChangeNotifier {
     _deck.clear();
     _abende.clear();
     _hinweise.clear();
+    _einsatzMerker.clear();
     _hinweiseAn = true;
     _read();
     notifyListeners();
@@ -861,6 +908,7 @@ class MetaStore extends ChangeNotifier {
     _leseVorbereitung();
     _leseEinladungen();
     _leseTagesfaelle();
+    _leseEinsaetze();
     _leseGeschichte();
     _leseErmittlungen();
     try {
@@ -1032,6 +1080,21 @@ class MetaStore extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Meta: Tagesfälle nicht lesbar ($e)');
+    }
+  }
+
+  void _leseEinsaetze() {
+    try {
+      final raw = _get('einsaetze');
+      if (raw == null || raw.isEmpty) return;
+      final j = jsonDecode(raw) as Map;
+      for (final e in (j['stand'] as Map).entries) {
+        final [sterne as int, zeit as int, gesehen as int] = e.value as List;
+        _einsaetze[e.key as String] = EinsatzStand(sterne: sterne, bestzeit: zeit, gesehen: gesehen == 1);
+      }
+      _einsatzMerker.addAll((j['merker'] as List).cast<String>());
+    } catch (e) {
+      debugPrint('Meta: Nachteinsätze nicht lesbar ($e)');
     }
   }
 

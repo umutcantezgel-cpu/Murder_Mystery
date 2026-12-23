@@ -148,7 +148,7 @@ class _Plan {
   late final Wuestental? tal = art == 'wueste' ? Wuestental(w, h, pal) : null;
 
   /// Nachbargärten und Bahndamm um die Kleingartenanlage.
-  late final Kolonie? kolonie = art == 'kleingarten' ? Kolonie(w, h, pal) : null;
+  late final Kolonie? kolonie = art == 'kleingarten' ? Kolonie(w, h, pal, schnee: schnee) : null;
 
   /// Häuserzeilen und Marktplatz der Kulisse `altstadt`.
   late final Altstadt? stadt = art == 'altstadt' ? Altstadt(w, h, pal) : null;
@@ -225,6 +225,7 @@ class _Plan {
         'hoehe' => 'tiefe',
         'altstadt' => 'kopfstein',
         'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
+        'kleingarten' when schnee => 'schnee',
         _ => 'rasen',
       };
     }
@@ -683,7 +684,7 @@ class _Plan {
           if (wahl < 0.42) {
             setze('beet', x, y, rng);
           } else if (wahl < 0.52) {
-            setze('sonnenblumen', x, y, rng);
+            if (!schnee) setze('sonnenblumen', x, y, rng);
           } else if (wahl < 0.6) {
             setze('tonne', x, y, rng);
           } else if (wahl < 0.72) {

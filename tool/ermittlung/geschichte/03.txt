@@ -1141,8 +1141,8 @@ walter: Die von Frau Doktor Yilmaz bring ich morgen. Und bei der mit den Noten w
 walter: Fünfundzwanzig Rappen drauf, das hätte für zwei Karten gereicht. Und keine Anschrift. Die wollte Brandt gar nicht abschicken. Die wollte Brandt nur schreiben.
 = Twenty-five centimes in stamps, that would have done for two postcards. And no address. Brandt never meant to post it. Brandt only meant to write it.
 +zeige a3_rat
-walter: „Nehmen Sie jemanden mit.“ Das hätte auch von meiner Hilde sein können. Den hängen wir auf.
-= “Take somebody with you.” That could have come from my Hilde. We’ll put that one up.
+walter: „Nehmen Sie jemanden mit.“ Das hätte auch von meiner Frau sein können. Den hängen wir auf.
+= “Take somebody with you.” That could have come from my wife. We’ll put that one up.
 +zeige a3_milo_ganz
 walter: Siehst du. Das bringst du ihm selbst. Manche Post trägt man nicht aus. Die gibt man.
 = There you are. You take it to him yourself. Some post you don’t deliver. You give it.
