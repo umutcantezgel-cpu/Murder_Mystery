@@ -746,7 +746,8 @@ Netz.
 Das Kammerspiel läuft auf Papier, die App kann aber den Ton dazu liefern. Öffne die **Druckmappe** und tippe auf
 **Klangpult öffnen**. Leg das Gerät laut gedreht auf den Tisch.
 
-- Tippe den Schritt an, bei dem ihr gerade seid. Die Musik passt sich an.
+- Tippe den Schritt an, bei dem ihr gerade seid. Die Musik passt sich an. In den drei Runden liegt eine Uhr mit
+  30 Minuten bereit.
 - Mit **Vorlesen** übernimmt die App den Text aus dem Erzählerheft. Den Tat-Moment spielt sie als kleines Hörspiel.
 - Zwölf **Geräusche** liegen als Knöpfe bereit, zum Beispiel Donner, Klopfen und Schritte im Stock darüber.
 - Die Auflösung liest die App nicht vor. Sie bleibt beim Erzähler.
