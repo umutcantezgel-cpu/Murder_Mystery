@@ -1,7 +1,8 @@
 {
  "kapitel": [
   "geschichte_01",
-  "schlosskeller_01"
+  "schlosskeller_01",
+  "schlosskeller_02"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -22,6 +23,26 @@
   "f_eule": "schlosskeller_01",
   "f_steckdose": "schlosskeller_01",
   "f_schneider_warm": "schlosskeller_01",
-  "f_essen": "schlosskeller_01"
+  "f_essen": "schlosskeller_01",
+  "f_tatort": "schlosskeller_02",
+  "f_wachs": "schlosskeller_02",
+  "f_guertel": "schlosskeller_02",
+  "f_gesicht": "schlosskeller_02",
+  "f_beule": "schlosskeller_02",
+  "f_tor": "schlosskeller_02",
+  "f_leuchtspur": "schlosskeller_02",
+  "f_marzipan": "schlosskeller_02",
+  "f_splitter": "schlosskeller_02",
+  "f_steckdose_tot": "schlosskeller_02",
+  "f_baran_kabel": "schlosskeller_02",
+  "f_dunkel": "schlosskeller_02",
+  "f_ohr_damir": "schlosskeller_02",
+  "f_ohr_emine": "schlosskeller_02",
+  "f_ohr_joanna": "schlosskeller_02",
+  "f_ablauf": "schlosskeller_02",
+  "f_zwei_leute": "schlosskeller_02",
+  "f_schluessel_hier": "schlosskeller_02",
+  "f_samt": "schlosskeller_02",
+  "f_kueche_luecke": "schlosskeller_02"
  }
 }
