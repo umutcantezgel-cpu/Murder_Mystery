@@ -13,7 +13,6 @@ import 'package:mordakte/ermittlung/gemeinsam/ablage.dart';
 import 'package:mordakte/ermittlung/gemeinsam/lobby.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/ermittlung/gemeinsam/teile.dart';
-import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';

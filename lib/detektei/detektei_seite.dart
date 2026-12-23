@@ -9,6 +9,7 @@ import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
+import '../geschichte/geschichte_seite.dart' show GeschichteEingang;
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -233,6 +234,8 @@ class _Leinwand extends StatelessWidget {
                               const SizedBox(height: MMass.s20),
                               const _Rueckkehr(),
                               ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
+                              const SizedBox(height: MMass.s20),
+                              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: const GeschichteEingang()),
                             ],
                           ],
                         ),
@@ -374,6 +377,8 @@ class _Handzettel extends StatelessWidget {
                         const SizedBox(height: MMass.s16),
                         const _Rueckkehr(),
                         ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film, breit: true)),
+                        const SizedBox(height: MMass.s24),
+                        const GeschichteEingang(),
                       ],
                     ],
                   ),

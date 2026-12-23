@@ -2113,11 +2113,11 @@ class LEn extends L {
       'This progress comes from a newer version. Update the app on this device.';
 
   @override
-  String get stimmen_titel => 'Voices of the story';
+  String get stimmen_titel => 'Voices';
 
   @override
   String get stimmen_hinweis =>
-      'When you open a chapter, the app downloads its voices and those of the next one. If one is missing, your device\'s voice reads instead.';
+      'When you open a case or a chapter, the app downloads its voices. If one is missing, your device\'s own voice reads instead.';
 
   @override
   String get stimmen_von_selbst => 'Download voices automatically';
@@ -2159,16 +2159,15 @@ class LEn extends L {
   }
 
   @override
-  String get stimmen_fehlen =>
-      'The voices of this chapter are not on your device yet.';
+  String get stimmen_fehlen => 'The voices are not on your device yet.';
 
   @override
   String get stimmen_kein_netz =>
-      'No network right now. The app will try again in a moment.';
+      'No connection right now. The app will try again shortly.';
 
   @override
   String get stimmen_kein_platz =>
-      'There is no room left on your device for the voices.';
+      'There is no space left on your device for the voices.';
 
   @override
   String get stimmen_laden => 'Download';
@@ -6245,8 +6244,8 @@ class LEn extends L {
     String _temp0 = intl.Intl.pluralLogic(
       abende,
       locale: localeName,
-      other: 'best $punkte of 9',
-      one: '$punkte of 9 points',
+      other: 'best $punkte out of 9',
+      one: '$punkte out of 9',
     );
     return '$_temp0';
   }
@@ -6302,10 +6301,10 @@ class LEn extends L {
   String get handgriff_hand => 'Hand';
 
   @override
-  String get handgriff_lupe => 'Lens';
+  String get handgriff_lupe => 'Magnifier';
 
   @override
-  String get handgriff_lampe => 'Torch';
+  String get handgriff_lampe => 'Lamp';
 
   @override
   String get handgriff_uv => 'UV light';
@@ -6320,7 +6319,7 @@ class LEn extends L {
   String get handgriff_zurueck => 'Back';
 
   @override
-  String get handgriff_sichern => 'Collect';
+  String get handgriff_sichern => 'Secure';
 
   @override
   String get handgriff_weiter => 'Continue';
@@ -6329,33 +6328,33 @@ class LEn extends L {
   String get handgriff_genug => 'Done';
 
   @override
-  String get handgriff_alles => 'Everything collected';
+  String get handgriff_alles => 'Everything secured';
 
   @override
-  String get handgriff_geschafft => 'Done';
+  String get handgriff_geschafft => 'Solved';
 
   @override
   String get handgriff_tipp_offen => 'Take a closer look here.';
 
   @override
-  String get handgriff_tipp_unter => 'Something is lying underneath.';
+  String get handgriff_tipp_unter => 'Something is hidden under this.';
 
   @override
-  String get handgriff_tipp_lupe => 'It is tiny. Use the lens.';
+  String get handgriff_tipp_lupe => 'That is tiny. Use the magnifier.';
 
   @override
-  String get handgriff_tipp_lampe => 'Hold the torch low beside it.';
+  String get handgriff_tipp_lampe => 'Hold the lamp beside it, at an angle.';
 
   @override
   String get handgriff_tipp_uv =>
-      'You cannot see anything here with the naked eye. Use the UV light.';
+      'You can\'t see anything here with the naked eye. Use the UV light.';
 
   @override
-  String get handgriff_tipp_pinsel => 'Brush this spot clean, gently.';
+  String get handgriff_tipp_pinsel => 'Gently brush this clear.';
 
   @override
   String get handgriff_brief_hilfe =>
-      'Drag the pieces together. Tap to turn one.';
+      'Drag the pieces together. Tap to turn them.';
 
   @override
   String get handgriff_brief_lesen =>
@@ -6368,32 +6367,31 @@ class LEn extends L {
   String get handgriff_tipp_lege => 'This piece belongs here.';
 
   @override
-  String get handgriff_tipp_lies => 'Read this passage again.';
+  String get handgriff_tipp_lies => 'Read this passage once more.';
 
   @override
   String get handgriff_abdruck_hilfe =>
       'Dust with the brush. Tap a clear print to lift it.';
 
   @override
-  String get handgriff_abdruck_verwischt =>
-      'Smudged. There is nothing to be done with it.';
+  String get handgriff_abdruck_verwischt => 'Smudged. That one is no use.';
 
   @override
   String get handgriff_abdruck_vergleichen =>
-      'Whose is it? Both lenses show the same spot.';
+      'Whose is it? Both magnifiers show the same spot.';
 
   @override
   String get handgriff_abdruck_falsch =>
       'The ridges run differently. That is another finger.';
 
   @override
-  String get handgriff_abdruck_doch => 'Look closer. One card does match.';
+  String get handgriff_abdruck_doch => 'Look closer. One card matches.';
 
   @override
-  String get handgriff_abdruck_passt => 'It matches';
+  String get handgriff_abdruck_passt => 'Match';
 
   @override
-  String get handgriff_abdruck_keiner => 'None matches';
+  String get handgriff_abdruck_keiner => 'No match';
 
   @override
   String get handgriff_abdruck_fremd => 'Not on file';
@@ -6418,13 +6416,13 @@ class LEn extends L {
 
   @override
   String get handgriff_tat_hilfe =>
-      'Drag each figure to its place, one time after another.';
+      'Drag every figure into place, one time after another.';
 
   @override
   String get handgriff_tat_aussagen => 'Statements';
 
   @override
-  String get handgriff_tat_los => 'Play it';
+  String get handgriff_tat_los => 'Play';
 
   @override
   String handgriff_tat_woanders(String zeit, String name) {
@@ -6438,11 +6436,11 @@ class LEn extends L {
 
   @override
   String handgriff_tat_nichthier(String zeit, String name) {
-    return '$zeit: $name was not here at all.';
+    return '$zeit: $name wasn\'t here at all.';
   }
 
   @override
-  String get handgriff_tat_stimmt => 'That is how it was';
+  String get handgriff_tat_stimmt => 'That\'s how it happened';
 
   @override
   String handgriff_tipp_figur(String name) {
@@ -6451,7 +6449,7 @@ class LEn extends L {
 
   @override
   String handgriff_tipp_weg(String name) {
-    return '$name was not here at this time.';
+    return '$name wasn\'t here at this time.';
   }
 
   @override
@@ -6746,12 +6744,11 @@ class LEn extends L {
   String get karten_blatt_naechste => 'Next card';
 
   @override
-  String get handgriff_dietrich_hilfe =>
-      'Press and hold a pin, then push it up slowly.';
+  String get handgriff_dietrich_hilfe => 'Hold a pin and push it up slowly.';
 
   @override
   String get handgriff_dietrich_locker =>
-      'This one is still loose. Another pin is stuck.';
+      'That one is still loose. Another pin is binding.';
 
   @override
   String get handgriff_dietrich_klick => 'Click. Let go now.';
@@ -6761,14 +6758,14 @@ class LEn extends L {
 
   @override
   String get handgriff_tipp_stift =>
-      'This pin is stuck. Push it up to the line.';
+      'This pin is binding. Push it up to the line.';
 
   @override
   String get handgriff_tresor_hilfe =>
       'Turn slowly and listen for the loud click.';
 
   @override
-  String get handgriff_tresor_code => 'Dial the numbers one after another.';
+  String get handgriff_tresor_code => 'Dial the numbers one after the other.';
 
   @override
   String get handgriff_tresor_rechts => 'Turn right';
@@ -6781,17 +6778,18 @@ class LEn extends L {
 
   @override
   String get handgriff_tresor_sitzt =>
-      'The number is set. Now turn the other way.';
+      'That number is set. Now the other way round.';
 
   @override
   String get handgriff_tresor_nichts => 'Nothing clicks here. Keep looking.';
 
   @override
   String get handgriff_tresor_falsch =>
-      'The handle will not move. Start again.';
+      'The handle won\'t move. Start again from the beginning.';
 
   @override
-  String get handgriff_tresor_schnell => 'Too fast. You cannot hear a thing.';
+  String get handgriff_tresor_schnell =>
+      'Too fast. You can\'t hear anything like that.';
 
   @override
   String get handgriff_notizen => 'Notes';
@@ -6808,7 +6806,7 @@ class LEn extends L {
 
   @override
   String get schleichen_lauschen_naeher =>
-      'Move closer, but stay out of the yellow lines of sight.';
+      'Get closer, but stay out of the yellow fields of view.';
 
   @override
   String get schleichen_lauschen_weiter =>
@@ -6818,10 +6816,11 @@ class LEn extends L {
   String get schleichen_gleich => 'Someone is about to turn round!';
 
   @override
-  String get schleichen_gesehen => 'Get out of sight, quickly!';
+  String get schleichen_gesehen => 'Get out of sight, quick!';
 
   @override
-  String get schleichen_folgen_weiter => 'Keep following, but not too close.';
+  String get schleichen_folgen_weiter =>
+      'Stay on their trail, but not too close.';
 
   @override
   String schleichen_folgen_naeher(String name) {
@@ -6834,7 +6833,7 @@ class LEn extends L {
   }
 
   @override
-  String get schleichen_belauscht => 'You heard everything.';
+  String get schleichen_belauscht => 'You heard it all.';
 
   @override
   String schleichen_gefolgt(String name) {
@@ -6842,7 +6841,7 @@ class LEn extends L {
   }
 
   @override
-  String get schleichen_entdeckt => 'You have been noticed.';
+  String get schleichen_entdeckt => 'You have been spotted.';
 
   @override
   String schleichen_verloren(String name) {
@@ -6850,7 +6849,7 @@ class LEn extends L {
   }
 
   @override
-  String get selbst_knopf => 'Take a look yourself';
+  String get selbst_knopf => 'Look for yourself';
 
   @override
   String get selbst_folge =>
@@ -6861,13 +6860,13 @@ class LEn extends L {
       'You are searching thoroughly: one hint is free.';
 
   @override
-  String get selbst_gefunden => 'Found by hand, with no help at all';
+  String get selbst_gefunden => 'Found it yourself, without any help';
 
   @override
-  String get selbst_mit_hilfe => 'Found by hand, with a little help';
+  String get selbst_mit_hilfe => 'Found it yourself, with a little help';
 
   @override
-  String get selbst_protokoll => 'searched by hand';
+  String get selbst_protokoll => 'looked for yourself';
 
   @override
   String get handgriff_band_hilfe =>

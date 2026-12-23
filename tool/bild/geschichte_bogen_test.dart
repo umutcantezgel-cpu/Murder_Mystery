@@ -13,13 +13,14 @@ import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/laden.dart';
-import 'package:mordakte/ermittlung/raetsel.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
@@ -169,11 +170,12 @@ void main() {
       for (final id in kapitel.keys) {
         for (final r in kapitel[id]!.kapitel.raetselVon.values) {
           if (r.art == RaetselArt.handgriff || r.art == RaetselArt.schleichen) continue;
-          await bild('raetsel_${r.art.name}_$id', vor(id, (_) => RaetselFenster(stand: stand(id, ganz: false), raetsel: r, onGeloest: () {}, onZu: () {})));
+          await bild('raetsel_${r.art.name}_$id', vor(id, (_) => HandgriffSzene(szene: raetselSzene(r.art.name, r.daten)!, daten: kapitel[id]!.daten, onZurueck: () {}, onFertig: (_) {})));
         }
       }
 
       // Die Seiten: erst ganz neu, dann mitten in der Geschichte.
+      await bild('eingang', (_) => const Scaffold(body: Center(child: Padding(padding: EdgeInsets.all(20), child: SizedBox(width: 560, child: GeschichteEingang())))));
       await bild('uebersicht_neu', (_) => const GeschichteSeite());
       await t.runAsync(() async {
         for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {
