@@ -530,6 +530,25 @@ class MetaStore extends ChangeNotifier {
     }
   }
 
+  /// Liest alles neu, nachdem ein anderer Spielstand in den Speicher kam
+  /// (`lib/geraet/spielstand.dart`).
+  void neuLesen() {
+    _xp = _streak = _bestStreak = 0;
+    _lastDay = _dailyDone = null;
+    _loadout = const Loadout();
+    _loadoutChosen = _kartenAngelegt = false;
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste]) {
+      m.clear();
+    }
+    _storySolved.clear();
+    _solvedScenarios.clear();
+    _achievements.clear();
+    _deck.clear();
+    _abende.clear();
+    _read();
+    notifyListeners();
+  }
+
   void _read() {
     _leseKarten();
     _leseGaeste();

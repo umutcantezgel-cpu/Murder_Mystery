@@ -70,6 +70,9 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 - **Bildschirm bleibt an,** solange ein Abend offen ist, und geht in der Detektei wieder normal aus.
 - **Anruf oder andere App mitten im Vorlesen:** Danach geht der Abend an derselben Stelle weiter, der Ton auch.
 - **Druckfassung teilen (iPhone):** Oben im Teilen-Fenster steht der Name der Datei, nicht nur „PDF“ und die Größe.
+- **Spielstand übertragen** (Profil): vom Handy auf ein zweites Gerät oder den PC und zurück.
+- **Neues Handy (Android):** Mit eingeschalteter Google-Sicherung und Displaysperre ist der Spielstand nach dem
+  Neuinstallieren wieder da. Die Sicherung läuft meist nachts, zum Ausprobieren `adb shell bmgr backupnow de.codayweb.mordakte`.
 - **Stimmen eines Kapitels:** Beim ersten Öffnen laden sie, danach klingen sie auch im Flugmodus.
 - **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum.
 - **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
