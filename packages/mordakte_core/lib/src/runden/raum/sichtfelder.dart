@@ -26,6 +26,8 @@ const raumOeffentlicheSchluessel = <String>{
   // Einfluss-Schicht „Dein Moment“ (Finale §3.12, `raum/einfluss_raum.dart`): wer schon gezogen hat (nie was),
   // Leisten, Ereignisse, Gerüchte als Bausteine, Tischwerte, Kennzeichen der Funde; nie Zählwerte oder Tipps.
   'einfluss',
+  // Zettel unter dem Tisch (`raum/zettel_modul.dart`): nur ihre Zahl und die Zwischenrufe; wer wem was schrieb, erst ab der Auflösung.
+  'zettel',
 };
 
 /// Schlüssel, die erst ab dem Finale dazukommen dürfen: die Auflösung und der
