@@ -11088,6 +11088,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Ton {n}'**
   String profil_ton(int n);
+
+  /// No description provided for @karten_blatt_vorige.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige Karte'**
+  String get karten_blatt_vorige;
+
+  /// No description provided for @karten_blatt_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Karte'**
+  String get karten_blatt_naechste;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

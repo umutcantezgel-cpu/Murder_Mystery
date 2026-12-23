@@ -1837,5 +1837,7 @@
   "profil_frisur_lang": "Long",
   "profil_frisur_zopf": "Ponytail",
   "profil_frisur_glatze": "Bald",
-  "profil_ton": "Shade {n}"
+  "profil_ton": "Shade {n}",
+  "karten_blatt_vorige": "Previous card",
+  "karten_blatt_naechste": "Next card"
 }

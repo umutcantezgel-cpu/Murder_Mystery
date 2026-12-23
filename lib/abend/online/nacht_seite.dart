@@ -228,9 +228,14 @@ class _OhneKante extends CustomClipper<Rect> {
 /// Eine bis drei Personen als große Büsten: die erste vorn in der Mitte, die übrigen halb dahinter
 /// im Dunkel. Füllt den Platz und steht unten auf.
 class Buesten extends StatelessWidget {
-  const Buesten(this.looks, {super.key, this.tiefe = false});
+  const Buesten(this.looks, {super.key, this.tiefe = false, this.verdeckt = const {}});
 
   final List<LookDef> looks;
+
+  /// Von diesen ist nur der Schattenriss zu sehen (in der Sammlung, bis die erste Karte da ist).
+  final Set<LookDef> verdeckt;
+
+  static const schatten = ColorFilter.mode(Color(0xFF0C0706), BlendMode.srcIn);
 
   /// Verschiebt die Ebenen beim Kippen des Geräts. Nur für Seiten, die nicht den ganzen Abend offen sind.
   final bool tiefe;
@@ -242,11 +247,14 @@ class Buesten extends StatelessWidget {
       final hinten = looks.skip(1).take(2).toList();
       final gross = h.clamp(0.0, w * (hinten.isEmpty ? 1.0 : 0.66));
       final klein = gross * 0.72;
-      Widget bueste(LookDef look, double g, double mitte) => Positioned(
-        left: mitte - g / 2,
-        bottom: 0,
-        child: Portrait(look: look, size: g, background: false),
-      );
+      Widget bueste(LookDef look, double g, double mitte) {
+        final person = Portrait(look: look, size: g, background: false);
+        return Positioned(
+          left: mitte - g / 2,
+          bottom: 0,
+          child: verdeckt.contains(look) ? ColorFiltered(colorFilter: schatten, child: person) : person,
+        );
+      }
       // Allein steht die Figur am Handy rechts von der Mitte: Links beginnt der Titel.
       final vorn = Stack(clipBehavior: Clip.none, children: [bueste(looks.first, gross, hinten.isEmpty ? w * 0.56 : w * 0.5)]);
       final dahinter = hinten.isEmpty

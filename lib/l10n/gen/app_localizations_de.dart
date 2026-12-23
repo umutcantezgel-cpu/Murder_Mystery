@@ -6564,4 +6564,10 @@ class LDe extends L {
   String profil_ton(int n) {
     return 'Ton $n';
   }
+
+  @override
+  String get karten_blatt_vorige => 'Vorige Karte';
+
+  @override
+  String get karten_blatt_naechste => 'Nächste Karte';
 }

@@ -6539,4 +6539,10 @@ class LEn extends L {
   String profil_ton(int n) {
     return 'Shade $n';
   }
+
+  @override
+  String get karten_blatt_vorige => 'Previous card';
+
+  @override
+  String get karten_blatt_naechste => 'Next card';
 }

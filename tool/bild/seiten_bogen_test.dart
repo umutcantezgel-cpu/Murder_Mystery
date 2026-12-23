@@ -2,6 +2,7 @@
 // Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   flutter test tool/bild/seiten_bogen_test.dart  →  build/bild/seiten/<gerät>_<seite>.png
 //   NUR=lobby,profil GERAET=handy flutter test …     nur diese Seiten, nur dieses Gerät
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -17,6 +18,8 @@ import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/sammlung_seite.dart';
 import 'package:mordakte/karten/deck_seite.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
+import 'package:mordakte/karten/widgets/karten_ansicht.dart';
+import 'package:mordakte/karten/widgets/karten_schau.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart' show RollFlaeche;
 import 'package:mordakte/ui/screens/profile_screen.dart';
@@ -46,12 +49,29 @@ void main() {
     if (geraet != null && !geraet.contains(name)) continue;
     testWidgets(name, (t) async {
       final rahmen = GlobalKey();
-      final meta = MetaStore.memory()..name = 'Ben';
-      meta.debugSetXp(2300);
+      late final MetaStore meta;
       await t.runAsync(() async {
         await AktenKatalog.laden();
+        final katalog = await ladeKartenKatalog();
+        // Eine angefangene Sammlung: von jeder Figur keine, eine, zwei oder alle Karten.
+        final besitz = <String, Object?>{};
+        final zahl = <String, int>{};
+        for (final (i, k) in katalog.alle.indexed) {
+          final nr = zahl.update('${k.akte}/${k.figur}', (n) => n + 1, ifAbsent: () => 0);
+          if (nr < (zahl.length * 7 + 2) % 4) besitz[k.id] = {'n': i % 9 == 0 ? 2 : 1, 'neu': i % 11 == 0};
+        }
+        final deck = <String>[];
+        final arten = <Object>{};
+        for (final k in katalog.alle) {
+          if (deck.length < 2 && besitz.containsKey(k.id) && k.art.spielbar && k.ladungen == 1 && arten.add(k.art)) deck.add(k.id);
+        }
+        SharedPreferences.setMockInitialValues({'mordakte.karten': jsonEncode({'v': 1, 'besitz': besitz, 'deck': deck})});
+        meta = await MetaStore.load();
         await kartenBereit(meta);
       });
+      meta
+        ..name = 'Ben'
+        ..debugSetXp(2300);
       final online = OnlineHalter(), abend = AbendHalter();
 
       Future<void> bild(String seite, WidgetBuilder bauer, {double rollen = 0, Future<void> Function()? vorher}) async {
@@ -178,9 +198,36 @@ void main() {
           await t.pump(const Duration(milliseconds: 500));
         });
       }
-      await bild('sammlung', (_) => const SammlungSeite());
-      await bild('sammlung-unten', (_) => const SammlungSeite(), rollen: 900);
-      await bild('deck', (_) => const DeckSeite());
+      Future<void> warteAuf(Finder f) async {
+        for (var i = 0; i < 80 && f.evaluate().isEmpty; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await t.pump(const Duration(milliseconds: 600));
+      }
+
+      final karte = find.byType(KartenBlick);
+      await bild('sammlung', (_) => const SammlungSeite(), vorher: () => warteAuf(karte));
+      await bild('sammlung-unten', (_) => const SammlungSeite(), rollen: 700, vorher: () => warteAuf(karte));
+      await bild('sammlung-klassen', (_) => const SammlungSeite(), vorher: () async {
+        await warteAuf(karte);
+        await t.ensureVisible(find.text('Detektivklassen'));
+        await t.tap(find.text('Detektivklassen'));
+        await t.pump(const Duration(seconds: 1));
+        await t.pump(const Duration(seconds: 1));
+      });
+      for (final (name, typ) in [('karte', KartenKarte), ('unbekannt', UnbekannteKarte)]) {
+        await bild('sammlung-$name', (_) => const SammlungSeite(), vorher: () async {
+          await warteAuf(karte);
+          final k = find.descendant(of: karte, matching: find.byType(typ)).at(typ == KartenKarte ? 1 : 0);
+          await t.ensureVisible(k);
+          await t.tap(k);
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+        });
+        await t.pumpWidget(const SizedBox());
+      }
+      await bild('deck', (_) => const DeckSeite(), vorher: () => warteAuf(karte));
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 2));
     });

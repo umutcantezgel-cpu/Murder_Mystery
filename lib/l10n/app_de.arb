@@ -6006,5 +6006,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "karten_blatt_vorige": "Vorige Karte",
+  "karten_blatt_naechste": "Nächste Karte"
 }
