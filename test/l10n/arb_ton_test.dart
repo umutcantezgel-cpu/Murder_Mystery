@@ -20,9 +20,16 @@ void main() {
     final neu = <String>[];
     for (final e in arb.entries) {
       if (e.key.startsWith('@') || e.value is! String) continue;
-      // Platzhalter wie {name} zählen als ein Wort.
-      final text = (e.value as String).replaceAll(RegExp(r'\{[^}]*\}'), 'X');
-      final befunde = pruefer.pruefe(TextQuelle(ort: e.key, text: text, vorlesen: false));
+      final roh = e.value as String;
+      // Von einer Auswahl erscheint immer nur ein Zweig: Jeder zählt für sich.
+      final zweige = RegExp(r'^\{\w+, select,').hasMatch(roh)
+          ? [for (final m in RegExp(r'\w+\{([^{}]*)\}').allMatches(roh)) m[1]!]
+          : [roh];
+      final befunde = [
+        // Platzhalter wie {name} zählen als ein Wort.
+        for (final z in zweige)
+          if (z.isNotEmpty) ...pruefer.pruefe(TextQuelle(ort: e.key, text: z.replaceAll(RegExp(r'\{[^}]*\}'), 'X'), vorlesen: false)),
+      ];
       if (befunde.isNotEmpty && !bestand.contains(e.key)) {
         neu.add('${e.key}: ${befunde.map((b) => '${b.regel} „${b.auszug}“').join('; ')}');
       }
