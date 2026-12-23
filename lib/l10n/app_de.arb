@@ -1672,8 +1672,12 @@
   "@online_einladung_text": {
     "description": "Nachricht, die der Gastgeber verschickt",
     "placeholders": {
-      "link": {"type": "String"},
-      "code": {"type": "String"}
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
     }
   },
   "online_kopiert": "Kopiert",
@@ -4311,9 +4315,23 @@
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
   },
   "common_nummer": "Nr. {nr}",
-  "@common_nummer": {"description": "Laufende Nummer auf Karten und Ausweisen", "placeholders": {"nr": {"type": "String"}}},
+  "@common_nummer": {
+    "description": "Laufende Nummer auf Karten und Ausweisen",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      }
+    }
+  },
   "common_zitat": "„{text}“",
-  "@common_zitat": {"description": "Wörtliche Rede in den Anführungszeichen der Sprache", "placeholders": {"text": {"type": "String"}}},
+  "@common_zitat": {
+    "description": "Wörtliche Rede in den Anführungszeichen der Sprache",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "rechner_titel": "Bildschirm",
   "@rechner_titel": {
     "description": "Profil am Rechner: Abschnitt mit Vollbild und Größe"
@@ -4432,12 +4450,104 @@
     }
   },
   "sprache_titel": "Sprache",
-  "@sprache_titel": {"description": "Profil: Abschnitt mit der Sprache des Spiels"},
+  "@sprache_titel": {
+    "description": "Profil: Abschnitt mit der Sprache des Spiels"
+  },
   "sprache_fehlt": "Noch auf Deutsch: {akten}",
-  "@sprache_fehlt": {"description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt", "placeholders": {"akten": {"type": "String"}}},
+  "@sprache_fehlt": {
+    "description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt",
+    "placeholders": {
+      "akten": {
+        "type": "String"
+      }
+    }
+  },
   "schreibmaschine_tippen": "Tippen",
   "schreibmaschine_leer": "Leerzeichen",
   "schreibmaschine_loeschen": "Löschen",
   "schreibmaschine_umschalten": "Umschalten",
-  "schreibmaschine_fertig": "Fertig"
+  "schreibmaschine_fertig": "Fertig",
+  "wahrheit_titel": "{n, select, 4{Vier Wahrheiten} other{{n} Wahrheiten}}",
+  "@wahrheit_titel": {
+    "description": "Seite einer Akte: Kopf über den Umschlägen, einer je möglichem Täter",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wahrheit_titel_eine": "Wie es weiterging",
+  "@wahrheit_titel_eine": {
+    "description": "Seite einer Akte mit nur einem Täter: Kopf über dem Umschlag"
+  },
+  "wahrheit_hinweis_start": "In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.",
+  "@wahrheit_hinweis_start": {
+    "description": "Noch keine Wahrheit gelöst",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wahrheit_hinweis_weiter": "Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.",
+  "@wahrheit_hinweis_weiter": {
+    "description": "Einige, aber nicht alle Wahrheiten gelöst"
+  },
+  "wahrheit_hinweis_alle": "Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.",
+  "@wahrheit_hinweis_alle": {
+    "description": "Alle Wahrheiten gelöst"
+  },
+  "wahrheit_hinweis_eine": "In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.",
+  "@wahrheit_hinweis_eine": {
+    "description": "Akte mit nur einem Täter, noch nicht gelöst"
+  },
+  "wahrheit_hinweis_eine_offen": "Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.",
+  "@wahrheit_hinweis_eine_offen": {
+    "description": "Akte mit nur einem Täter, gelöst"
+  },
+  "wahrheit_stand": "{geloest} von {n} gelöst",
+  "@wahrheit_stand": {
+    "description": "Gelöste Wahrheiten einer Akte",
+    "placeholders": {
+      "geloest": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wahrheit_versiegelt": "Versiegelt",
+  "@wahrheit_versiegelt": {
+    "description": "Umschlag, der noch zu ist"
+  },
+  "wahrheit_entwischt": "Entwischt",
+  "@wahrheit_entwischt": {
+    "description": "Umschlag eines Täters, der schon einmal dran war, aber nicht richtig angeklagt wurde"
+  },
+  "wahrheit_lesen": "Lesen",
+  "@wahrheit_lesen": {
+    "description": "Unter einem offenen Umschlag: Nachspiel lesen"
+  },
+  "wahrheit_weglegen": "Weglegen",
+  "@wahrheit_weglegen": {
+    "description": "Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt"
+  },
+  "wahrheit_umschlag_offen": "Offener Umschlag: {name}",
+  "@wahrheit_umschlag_offen": {
+    "description": "Für Bildschirmleser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nachspiel_marke": "Nachspiel",
+  "@nachspiel_marke": {
+    "description": "Belohnungsseite: Kopf über dem Nachspiel"
+  },
+  "nachspiel_zu": "Bleibt zu, bis die Anklage stimmt",
+  "@nachspiel_zu": {
+    "description": "Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag"
+  }
 }

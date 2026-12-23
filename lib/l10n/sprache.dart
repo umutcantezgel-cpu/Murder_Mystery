@@ -11,8 +11,8 @@ import 'gen/app_localizations.dart';
 
 /// Sprache der App: Oberfläche (`L`) und Inhalte (`content/sprachen/`).
 ///
-/// Voreingestellt ist Deutsch, bis eine andere Sprache vollständig ist. Zum Ausprobieren:
-/// `flutter run --dart-define=SPRACHE=en`.
+/// Beim Start setzt `Sprachwahl.starten` die gewählte Sprache oder die des Geräts; ohne diesen
+/// Aufruf (Tests, Werkzeuge) gilt Deutsch. Zum Ausprobieren: `flutter run --dart-define=SPRACHE=en`.
 final ValueNotifier<String> sprache = _sprache();
 
 /// Die klassischen Fälle tragen ihre Sprachen in [LText]; sie folgen der Sprache der App.

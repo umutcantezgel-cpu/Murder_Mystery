@@ -18,12 +18,14 @@ import '../stil/stil.dart';
 import '../ui/widgets/meters.dart' show RankBadge;
 import 'abend_halter.dart';
 import 'abend_speicher.dart';
+import 'nachspiel_blatt.dart';
 
 /// Belohnung nach dem Abend (Route `/abend/belohnung`): bucht den Abend im
 /// [MetaStore] (genau einmal, Schlüssel ist die Abendkennung) und zeigt ihn wie
 /// auf dem Schreibtisch: oben ein Extrablatt mit dem Ende des Abends, darunter
 /// die erhaltenen Karten (verdeckt hereingleitend und schräg hingelegt, Tipp
-/// dreht sie um, „NEU“ für erstmals besessene) und ein Telegramm mit der
+/// dreht sie um, „NEU“ für erstmals besessene), nach einer richtigen Anklage das
+/// Nachspiel ([AbendNachspiel]) und ein Telegramm mit der
 /// Erfahrung auf einer Messingskala und, bei einer Beförderung, dem Rangstempel.
 /// Mit „Bewegung reduzieren“ liegen alle Karten offen auf Karteikarten.
 class BelohnungSeite extends StatefulWidget {
@@ -182,6 +184,7 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
               setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i]));
             },
           ),
+        AbendNachspiel(ergebnis: _abschluss!.ergebnis),
         if (erfahrung) ...[const SizedBox(height: MMass.s32), _Erfahrung(belohnung: b)],
       ],
     );

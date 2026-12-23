@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "blue_palm",
+  "wahrheiten": [
+    {
+      "pfad": "viv",
+      "art": "sendung",
+      "datum": "Nachtradio Tampa, Sendung vom 15. August 1986",
+      "titel": "Wer singt da eigentlich?",
+      "zeilen": [
+        "Guten Abend, hier ist Marcy Ellison. Viele von euch haben gefragt, wer auf dem Hit von neunzehnhundertneunundsiebzig wirklich singt. Heute hat sie angerufen. Sie unterrichtet Klavier, zwei Stunden von hier, und sie hat sehr gelacht.",
+        "Sie wollte damals nur die Miete bezahlen. Der Ruhm sei ihr egal gewesen, sagt sie. Viv habe das Lied sieben Jahre lang jeden Freitag gesungen, vor vier Leuten und einem Ventilator. Wer so etwas tut, dem gehört es. Lucky hätte sie einfach nur anrufen müssen. Ihre Nummer stand auf dem Band.",
+        "Ich war gestern bei Viv. Sie singt jetzt im Speisesaal des Gefängnisses, ohne Mikrofon und ohne Band. Ich habe es aufgenommen, diesmal mit ihrer Erlaubnis. Sie ist gar nicht schlecht. Hört selbst."
+      ],
+      "satz": "Das Band läuft bis zum Schluss. Am Ende hört man genau zweihundert Leute klatschen."
+    },
+    {
+      "pfad": "dale",
+      "art": "brief",
+      "datum": "Golfstern Versicherung, Houston, am 4. August 1986",
+      "titel": "Ihre Anfrage zur Police Delgado",
+      "zeilen": [
+        "Sehr geehrter Herr Whitmore! Sie fragen aus dem Gefängnis, wann die Lebensversicherung von Ray Delgado ausgezahlt wird. Wir haben gründlich gesucht. Eine solche Police gibt es bei uns nicht.",
+        "Der Vertreter hat die Prämie nämlich nie an uns weitergeleitet, und den Antrag hat er auch nicht abgeschickt. Wir wollten uns über diesen Mann beschweren. Dann haben wir gesehen, dass Sie es sind.",
+        "Sie hätten also keinen Cent bekommen. Für Ihren Zellengenossen haben wir dagegen eine gute Nachricht. Sein Antrag kam ordentlich ausgefüllt bei uns an, mit Stempel und allen Unterschriften. Es ist der erste fehlerfreie Antrag, den Sie uns in elf Jahren geschickt haben."
+      ],
+      "satz": "Mit freundlichen Grüßen. Ihre Provision beträgt zwei Dollar und wird für Sie aufbewahrt."
+    },
+    {
+      "pfad": "sol",
+      "art": "postkarte",
+      "datum": "Postkarte aus Nashville, im September 1986",
+      "titel": "Grüße von Toby",
+      "zeilen": [
+        "Hallo, ihr! Ich bin wirklich gefahren. Die vierzig Dollar habe ich in die Trinkgeldkasse zurückgelegt, mit einem Zettel. Hier spielt jeder Gitarre, sogar der Mann, der die Pizza bringt.",
+        "Dottie hat mir geschrieben, was in Luckys Tresor lag. Unter dem falschen Pass steckte noch ein zweiter Vertrag, und der war unterschrieben. Nach dem Sturm sollte das Motel Sol gehören. Der Preis war ein Dollar. Lucky hatte ihn selbst schon dazugelegt.",
+        "Den Vertrag, den Sol gefunden hat, wollte er am Montag zerreißen. Jetzt führen Dottie und Gus das Blue Palm. Der eine Dollar hängt gerahmt über der Theke. Auf dem Neonschild fehlt ein Buchstabe, und keiner will ihn ersetzen. Sol hat immer gesagt, sie macht das selbst."
+      ],
+      "satz": "Mein erstes Lied heißt „Okay, sagt Sol“. Es ist traurig, aber man kann dazu klatschen."
+    },
+    {
+      "pfad": "frank",
+      "art": "zeitung",
+      "datum": "Golfküsten-Kurier, 30. Oktober 1986",
+      "titel": "Elf Umschläge, elf Anklagen",
+      "zeilen": [
+        "Das Notizbuch von Ray „Lucky“ Delgado hat die halbe Küste vor Gericht gebracht. Elf Beamte hatten Umschläge von ihm angenommen. Zehn von ihnen erinnern sich an nichts. Der elfte hat ausgesagt.",
+        "Frank Kowalski las die Seiten selbst vor, eine nach der anderen. Mit seinem eigenen Namen fing er an. Der Richter bot ihm eine Pause an. „Danke“, sagte Kowalski, „ich habe zwölf Jahre lang Pause gemacht.“ Danach nannte er jeden Betrag, jedes Datum und jeden Parkplatz.",
+        "Seine Strafe wird dadurch nicht kürzer. Er habe auch nicht danach gefragt, sagte er. Auf dem Weg hinaus blieb er vor einem jungen Polizisten stehen und rückte ihm die Marke gerade."
+      ],
+      "satz": "Der Messingflamingo steht wieder auf dem Fernseher. Zimmer sieben ist bis Weihnachten ausgebucht."
+    }
+  ]
+}

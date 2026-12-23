@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "siegel",
+  "wahrheiten": [
+    {
+      "pfad": "clara",
+      "art": "brief",
+      "datum": "Verlag Lindner und Sohn, Leipzig, am 3. November 1927",
+      "titel": "Das Titelblatt",
+      "zeilen": [
+        "Sehr geehrtes Fräulein Winterfeld! Anbei das erste gedruckte Exemplar. Auf dem Titelblatt steht ein einziger Name, und es ist Ihrer. Professor Morgenroth hatte das so bestellt. Wir fanden es ungewöhnlich und haben nachgefragt. Er schrieb zurück: „Nein. Es ist überfällig.“",
+        "Das Buch verkauft sich sehr gut. Besonders das Kapitel über das Zwiebelbrot wird gelobt. In drei Städten hat man es nachgebacken. Die Leute sagen, es schmecke dreitausend Jahre alt, und meinen das freundlich.",
+        "Sie haben uns aus dem Gefängnis vier Seiten mit Korrekturen geschickt. Wir haben alle übernommen. Nur einen Satz haben wir stehen gelassen, obwohl Sie ihn streichen wollten. Ganz vorn steht: „Für Albrecht Morgenroth, der mir alles gesagt hätte, wenn ich gefragt hätte.“"
+      ],
+      "satz": "Hochachtungsvoll. Auf der letzten Seite lächeln die Kamele."
+    },
+    {
+      "pfad": "konrad",
+      "art": "meldung",
+      "datum": "Grabungslager, Tal des Mondes, im Mai 1927",
+      "titel": "Bericht über den Südschacht",
+      "zeilen": [
+        "Der Südschacht wurde wieder geöffnet. Konrad Eisenmann hatte dafür Pläne gezeichnet, dreimal, und dreimal hatte niemand hineingesehen. Diesmal haben wir jeden Balken genau so gesetzt. Es hält. Man könnte ein Kamel hineinstellen. Wir haben es versucht, und das Kamel wollte nicht mehr heraus.",
+        "Unten fanden wir eine kleine Kammer. Kein Gold. Dafür dreißig Werkzeuge, ordentlich nach Größe sortiert. Vor dreitausend Jahren war hier also auch schon ein Ingenieur. Wir haben Konrad eine Zeichnung davon geschickt. Er hat sie verbessert.",
+        "Unter „Schuld“ steht im Bericht jetzt der ganze Satz. Konrad hat ihn abgeschrieben und in seinen Werkzeugkasten gelegt. Die Eismaschine läuft weiter. Freitags gibt es Vanille."
+      ],
+      "satz": "Philipp Sommer, genannt Pip. Mein Wecker geht noch immer rückwärts. Ich lasse ihn so."
+    },
+    {
+      "pfad": "idris",
+      "art": "brief",
+      "datum": "Museum im Dorf, Tal des Mondes, im Januar 1928",
+      "titel": "Die Stelle bleibt frei",
+      "zeilen": [
+        "Liebe Detektei! Gestern haben wir das Museum eröffnet. Es hat zwei Räume, ein Dach und eine Katze, die niemand bestellt hat. Alle Funde sind geblieben. Berlin hat protestiert. Nadia Fahmy hat zurückgeschrieben, auf sehr glattem Papier, und seitdem protestiert Berlin nicht mehr.",
+        "An der Tür zum Büro steht ein Schild: „Idris Mansur, Leiter“. Der Stuhl dahinter ist leer. Wir haben ihn gefragt, wer die Stelle bekommen soll. Er hat geantwortet, er lehne ab, genau wie der Professor es vorausgesagt hatte. Das Schild lassen wir hängen.",
+        "Er schickt uns Briefe mit Schachzügen. Das Brett steht im ersten Raum, und die Kinder aus dem Dorf spielen gegen ihn. Sie dürfen eine Woche lang nachdenken. Bisher hat er zweimal verloren. Er sagt, das seien die besten Briefe seines Lebens gewesen."
+      ],
+      "satz": "Yusuf Nasser, Kasse und Tanz. Sie sind übrigens am Zug. Der Springer sieht gut aus."
+    },
+    {
+      "pfad": "adelheid",
+      "art": "brief",
+      "datum": "Aus dem Gefängnis, an einem Dienstag",
+      "titel": "Zwei Löcher, vier Löcher",
+      "zeilen": [
+        "Liebe Detektei! Ich heiße Adelheid Kuntze und komme aus Wuppertal. Es tut gut, das einmal aufzuschreiben. Das Geld ist tatsächlich zurückgekommen, auf den Pfennig genau. Er hatte es heimlich überwiesen, damit ich nichts merke. Ich habe auch nichts gemerkt. Das war das Schlimmste daran.",
+        "Ich habe alles an die sechzig Arbeiter geschickt. Morgenroth hatte für ihren Lohn dreiundzwanzig Funde verkauft. Von meinem Geld hat Nadia Fahmy neunzehn davon zurückgekauft. Bei den übrigen vier verhandelt sie noch. Ich möchte im Augenblick nicht mit ihr verhandeln müssen.",
+        "Im Gefängnis nähe ich. Hier fehlen überall Knöpfe, das glauben Sie gar nicht. Nachts gehe ich im Kopf durch das Lager und zähle die Jacken. Sie sitzen alle fest."
+      ],
+      "satz": "Der Knopf im Umschlag ist für Sie. Er ist nicht zweitausend Jahre alt. Aber er hält."
+    }
+  ]
+}

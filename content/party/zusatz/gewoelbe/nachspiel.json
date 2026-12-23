@@ -1,0 +1,18 @@
+{
+  "format": "nachspiel/1",
+  "akte": "gewoelbe",
+  "wahrheiten": [
+    {
+      "pfad": "merle",
+      "art": "brief",
+      "datum": "Burg Schartenfels, im März",
+      "titel": "Kunibert lässt grüßen",
+      "zeilen": [
+        "Liebe Detektei! Die Eichentür schließt wieder. Merle und Adnan haben zwei Wochenenden daran gearbeitet, und Kamil hat zugesehen und geseufzt. Danach hat sich Merle bei Kunibert entschuldigt. Sie hat ihm den Handschuh gerade gebogen. Er zeigt jetzt freundlich in Richtung Ausgang.",
+        "Letzte Woche kam sie wieder, mit ihrer ganzen Schulklasse. Sie hat den Kindern die Geschichte vom Taler erzählt, und zwar die wahre. „Das Einstecken hat eine Sekunde gedauert“, hat sie gesagt, „und das Zurückgeben einen ganzen Abend.“ Danach war es still. Dann hat ein Junge mir einen Radiergummi zurückgegeben. Ich hatte ihn noch gar nicht vermisst.",
+        "Im Juni feiern Tomasz und Annika hier Hochzeit. Rojda macht die Musik und hat mir versprochen, dass es nicht knallt. Der Hauptschalter bekommt für diesen Tag eine Haube. Sicher ist sicher."
+      ],
+      "satz": "Der Burgwart. Der Taler liegt wieder in der Dose. Wer ihn sehen will, der fragt. Glück auf!"
+    }
+  ]
+}

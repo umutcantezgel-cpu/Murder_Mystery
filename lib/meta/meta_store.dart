@@ -80,7 +80,7 @@ class KartenBesitz {
 
 /// Stand einer Akte bei den Abenden dieses Geräts.
 class AkteStand {
-  const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0});
+  const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0, this.gesehen = const [], this.wahrheiten = const []});
 
   final int gespielt;
 
@@ -88,8 +88,20 @@ class AkteStand {
   final List<String> enden;
   final int bestPunkte;
 
-  AkteStand copyWith({int? gespielt, List<String>? enden, int? bestPunkte}) =>
-      AkteStand(gespielt: gespielt ?? this.gespielt, enden: enden ?? this.enden, bestPunkte: bestPunkte ?? this.bestPunkte);
+  /// Täter-Pfade, die hier schon zu Ende gespielt wurden, ob gelöst oder nicht (jeder einmal, ältester zuerst).
+  final List<String> gesehen;
+
+  /// Davon die Pfade, bei denen die Anklage stimmte: die gelösten Wahrheiten der Akte. Zu jeder
+  /// gehört ein Nachspiel (`lib/abend/nachspiel.dart`).
+  final List<String> wahrheiten;
+
+  AkteStand copyWith({int? gespielt, List<String>? enden, int? bestPunkte, List<String>? gesehen, List<String>? wahrheiten}) => AkteStand(
+        gespielt: gespielt ?? this.gespielt,
+        enden: enden ?? this.enden,
+        bestPunkte: bestPunkte ?? this.bestPunkte,
+        gesehen: gesehen ?? this.gesehen,
+        wahrheiten: wahrheiten ?? this.wahrheiten,
+      );
 }
 
 /// Was ein Abend dem Gerät bringt: Karten, Erfahrungspunkte, Rang.
@@ -392,6 +404,8 @@ class MetaStore extends ChangeNotifier {
       gespielt: alt.gespielt + 1,
       enden: alt.enden.contains(ergebnis.ende) ? alt.enden : [...alt.enden, ergebnis.ende],
       bestPunkte: punkte > alt.bestPunkte ? punkte : alt.bestPunkte,
+      gesehen: _mit(alt.gesehen, ergebnis.pfad),
+      wahrheiten: ergebnis.anklageRichtig ? _mit(alt.wahrheiten, ergebnis.pfad) : alt.wahrheiten,
     );
     _abende.add(abendId);
     while (_abende.length > abendeMerken) {
@@ -414,6 +428,8 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
     return b;
   }
+
+  static List<String> _mit(List<String> liste, String id) => liste.contains(id) ? liste : [...liste, id];
 
   /// Verbucht ein beendetes Spiel genau einmal.
   GameResult record({
@@ -578,7 +594,13 @@ class MetaStore extends ChangeNotifier {
         'akten',
         jsonEncode({
           for (final e in _akten.entries)
-            e.key: {'gespielt': e.value.gespielt, 'enden': e.value.enden, 'bestPunkte': e.value.bestPunkte},
+            e.key: {
+              'gespielt': e.value.gespielt,
+              'enden': e.value.enden,
+              'bestPunkte': e.value.bestPunkte,
+              'gesehen': e.value.gesehen,
+              'wahrheiten': e.value.wahrheiten,
+            },
         }),
       );
 
@@ -614,6 +636,8 @@ class MetaStore extends ChangeNotifier {
             gespielt: (v['gespielt'] as num? ?? 0).toInt(),
             enden: (v['enden'] as List? ?? const []).cast<String>(),
             bestPunkte: (v['bestPunkte'] as num? ?? 0).toInt(),
+            gesehen: (v['gesehen'] as List? ?? const []).cast<String>(),
+            wahrheiten: (v['wahrheiten'] as List? ?? const []).cast<String>(),
           );
         }
       }

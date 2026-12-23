@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "nachtexpress",
+  "wahrheiten": [
+    {
+      "pfad": "countess",
+      "art": "zeitung",
+      "datum": "Pariser Abendblatt, 9. Januar 1932",
+      "titel": "Niemand bietet auf die Krone der Gräfin",
+      "zeilen": [
+        "Gestern kamen die Juwelen der Gräfin Orlowa unter den Hammer. Der Stahlmagnat Viktor Lindqvist hatte sie als Pfand behalten. Alle Stühle waren besetzt, und trotzdem hob niemand die Hand.",
+        "Das lag an einer jungen Sängerin in der ersten Reihe. Ruby Lafleur drehte sich um und sah jeden Gast einzeln an. Danach war es sehr still. Für einen einzigen Franc ging die kleine Krone an einen Uhrmacher aus Biel. Er wickelte sie in ein sauberes Tuch und schickte sie ins Gefängnis.",
+        "Tragen darf die Gräfin sie dort nicht. Sie hat sie auf das Fensterbrett gestellt, neben einen Becher Tee. Die Wärterinnen klopfen seitdem an, bevor sie die Tür aufschließen. Niemand hat ihnen das befohlen."
+      ],
+      "satz": "Der Kellner Morel weiß, was in den verbrannten Briefen stand. Er sagt, er wisse es nicht."
+    },
+    {
+      "pfad": "singer",
+      "art": "meldung",
+      "datum": "An die Direktion der Schlafwagengesellschaft, im Februar 1932",
+      "titel": "Betrifft: Klavier im Salonwagen",
+      "zeilen": [
+        "Das Klavier wurde geprüft. Seit die Obligationen heraus sind, klingt es wieder. Nur das hohe C bleibt stumm. Ich bitte darum, es nicht zu reparieren. Die Fahrgäste fragen danach, und dann erzähle ich.",
+        "Fräulein Lafleur hat geschrieben. Den falschen Namen braucht sie nicht mehr. Auf ihrer Tür steht jetzt Ruth Kowalski, und sie sagt, das sehe gar nicht so schlimm aus. Im Gefängnis leitet sie den Chor. Vorher gab es dort keinen Chor.",
+        "Doktor Szabó besucht sie jeden Monat und fährt dafür zwei Tage mit uns. Sie hatte versprochen zu schweigen und hat ihr Wort gebrochen. Es war richtig, sagt sie, und es tut ihr leid. Beides passt in dasselbe Abteil."
+      ],
+      "satz": "Huber, Schaffner. Trinkgeld fürs Wegschauen nehme ich nicht mehr an. Nur noch fürs Hinschauen."
+    },
+    {
+      "pfad": "watchmaker",
+      "art": "meldung",
+      "datum": "Zollamt, Liste vom 21. Dezember 1931",
+      "titel": "Inhalt eines Musterkoffers",
+      "zeilen": [
+        "Im doppelten Boden lagen einundsechzig Uhrwerke. Alle gehen genau. Der Beamte hat es zwei Wochen lang geprüft und seitdem keinen Zug mehr verpasst. Außerdem: ein Tütchen Schlafpulver, angebrochen, und ein Foto von einem kleinen Laden mit leerem Schaufenster. Auf der Rückseite steht: „Nie wieder.“",
+        "Die Obligationen wurden der Bank vorgelegt. Sie sind echt und trotzdem nichts wert. Lindqvists Firma war seit dem Herbst am Ende, und nur er selbst wusste davon. Herr Brändli bat darum, das noch einmal nachzurechnen. Wir haben nachgerechnet. Es blieb dabei.",
+        "Der Finderlohn für die Uhrwerke ging an den Studenten Lukas Hartmann. Er hat davon eine Fahrkarte zweiter Klasse gekauft, mit eigenem Bett. In der ersten Nacht konnte er nicht schlafen. Es war ihm zu bequem."
+      ],
+      "satz": "Eine Uhr hat der Häftling behalten dürfen. Er stellt sie jeden Morgen, obwohl sie genau geht."
+    },
+    {
+      "pfad": "secretary",
+      "art": "zeitung",
+      "datum": "Alpenkurier, 20. Februar 1932",
+      "titel": "Neun Jahre Durchschläge",
+      "zeilen": [
+        "Neun Jahre lang tippte Greta Falk die Briefe von Viktor Lindqvist. Von jedem einzelnen machte sie heimlich einen Durchschlag. Zweitausend Blätter lagen in einem Schrank in Wien, nach Datum sortiert. Jetzt liegen sie bei Gericht.",
+        "Die Blätter beweisen, wen Lindqvist alles betrogen hat. Dreihundert Familien bekommen einen Teil ihres Geldes zurück. Auch der Name Falk steht auf der Liste. Greta Falk hat ihren Anteil an die Familie auf der Zeile darunter weitergegeben.",
+        "Der Richter fragte sie, warum sie mit den Papieren nicht zur Polizei gegangen sei. Es hätte gereicht, sagte er, schon im ersten Jahr. Greta Falk sah lange auf ihre Hände. Dann sagte sie: „Das weiß ich seit zwei Monaten.“"
+      ],
+      "satz": "In der Schreibstube des Gefängnisses tippt sie wieder. Mit Durchschlag."
+    }
+  ]
+}
