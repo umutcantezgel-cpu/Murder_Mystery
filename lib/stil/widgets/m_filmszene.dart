@@ -25,6 +25,7 @@ class MFilmszene extends StatelessWidget {
     this.aktionen = const [],
     this.onTippen,
     this.textBreite = 860,
+    this.figurenTippbar = false,
   });
 
   /// Füllt die ganze Seite an Stelle der Kulisse.
@@ -45,6 +46,9 @@ class MFilmszene extends StatelessWidget {
 
   /// Breiter wird der Text am PC nicht.
   final double textBreite;
+
+  /// Zwischen Kopf und Text gibt es etwas anzutippen; sonst gehen Tipps durch die [figuren] auf das Bild.
+  final bool figurenTippbar;
 
   /// So weit reichen die [figuren] hinter den Text.
   static const ueberlappung = 96.0;
@@ -109,7 +113,7 @@ class MFilmszene extends StatelessWidget {
                               alignment: Alignment.topCenter,
                               minHeight: frei.maxHeight + ueberlappung,
                               maxHeight: frei.maxHeight + ueberlappung,
-                              child: IgnorePointer(child: Padding(padding: EdgeInsets.symmetric(horizontal: rand), child: figuren)),
+                              child: IgnorePointer(ignoring: !figurenTippbar, child: Padding(padding: EdgeInsets.symmetric(horizontal: rand), child: figuren)),
                             ),
                           ),
                   ),

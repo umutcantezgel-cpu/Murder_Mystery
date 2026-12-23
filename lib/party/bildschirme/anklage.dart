@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
-import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
-import '../../stil/mappe/abend2_bausteine.dart';
+import '../../stil/mappe/abend2_bausteine.dart' show MKarteiFenster;
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart';
 import '../ersthinweis.dart';
-import '../erzaehler_ausgabe.dart';
+import '../erzaehler_szene.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
+import '../personenkachel.dart';
 import '../pinnwand.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show NachfrageTafel;
@@ -14,16 +17,15 @@ import 'ermittlungsbogen.dart';
 import 'moment.dart' show EinflussDarstellung;
 import 'notizbuch.dart';
 
-L get _de => oberflaeche;
-
 /// Anklage gegen eine der vier Kernpersonen (Master 7.6, Schritt 6).
-/// Antippen markiert eine Karte, „Anklagen“ fragt nach, ob es endgültig ist.
-/// Erst danach ist die Anklage fest und „Weiter“ wird frei.
 ///
-/// Die Verdächtigen hängen als Fahndungskarten mit Fotoabzug am Korkbrett,
-/// alle in derselben Gestalt (K-22): Nichts verrät vor der Wahl, wer es war.
-/// Die markierte Karte trägt einen roten Bleistiftkringel, die angeklagte den
-/// Stempel „Angeklagt“. Auf breiten Seiten hängen darunter die Funde ([Pinnwand]).
+/// Erst spricht der Erzähler, die vier stehen im Hintergrund. Dann treten sie
+/// vor: Antippen markiert eine Person, „Anklagen“ fragt nach, ob es endgültig
+/// ist. Erst danach ist die Anklage fest, die Person steht allein im Licht und
+/// „Weiter“ wird frei.
+///
+/// Alle vier haben dieselbe Gestalt (K-22): Nichts verrät vor der Wahl, wer es
+/// war. Funde, Notizbuch und Ermittlungsbogen sind von hier aus zu erreichen.
 class AnklageBildschirm extends StatefulWidget {
   const AnklageBildschirm({super.key, required this.sitzung});
 
@@ -33,109 +35,202 @@ class AnklageBildschirm extends StatefulWidget {
   State<AnklageBildschirm> createState() => _AnklageBildschirmState();
 }
 
+enum _Blick { erzaehler, reihe, wand, nachfragen }
+
 class _AnklageBildschirmState extends State<AnklageBildschirm> {
   /// Markierte Person, solange noch nichts angeklagt ist.
   String? _markiert;
+  _Blick _blick = _Blick.erzaehler;
 
   PartySitzung get s => widget.sitzung;
+
+  void _zeige(_Blick b) => setState(() => _blick = b);
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: s,
         builder: (context, _) {
-          final angeklagt = s.angeklagt;
-          final markiert = _markiert;
-          final hinweis = angeklagt == null ? s.ui('ui.anklage.hinweis') : s.ui('ui.anklage.angeklagt', {'name': s.figurName(angeklagt)});
-          final personen = s.kernverdaechtige;
-          final gross = MediaQuery.textScalerOf(context).scale(10) > 15;
-          return PartyRahmen(
-            marke: s.ui('ui.anklage.marke'),
-            titel: s.ui('ui.anklage.titel'),
-            aktionen: [
-              MKnopf(
-                text: s.ui('ui.anklage.anklagen'),
-                onPressed: angeklagt == null && markiert != null ? () => _fragen(markiert) : null,
-              ),
-              MKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null),
-            ],
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ErstHinweis(Ersthinweis.anklage, solo: s.solo, rand: const EdgeInsets.only(top: 8, bottom: 20)),
-                ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
-                // „Dein Moment“ (Finale §3.5): Nachfragen nach Runde drei, vor der Anklage.
-                if (s.einflussLage case final lage?)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: NachfrageTafel(
-                      offen: angeklagt == null ? s.nachfragenOffen : 0,
-                      optionen: s.nachfrageOptionen,
-                      nachgefragt: lage.nachgefragt,
-                      ermittlung: s.spiel.ermittlung,
-                      darstellung: EinflussDarstellung.sitzung(s),
-                      onNachfrage: s.detektivAmGeraet && angeklagt == null ? s.nachfrage : null,
-                    ),
-                  ),
-                const SizedBox(height: 8),
-                Text(hinweis, style: context.schrift.leise),
-                // Vor dem Festlegen noch einmal nachlesen, was gefunden und gesagt wurde.
-                if (angeklagt == null && s.detektivAmGeraet)
-                  Wrap(
-                    children: [
-                      MKnopf(text: s.ui('ui.karte.notizbuch'), art: MKnopfArt.leise, icon: Icons.menu_book_rounded, onPressed: () => zeigeNotizbuch(context, s)),
-                      ErmittlungsbogenKnopf(sitzung: s),
-                    ],
-                  ),
-                const SizedBox(height: 10),
-                Pinnwand(
-                  inhalt: PinnwandInhalt.ausSitzung(s),
-                  oben: (context, anker) => LayoutBuilder(
-                    builder: (context, box) {
-                      // Zwei Karten nebeneinander, auf breiten Bildschirmen vier; bei
-                      // großer Schrift eine je Zeile, damit Namen nicht zerbrechen.
-                      final spalten = box.maxWidth >= 640 && !gross ? 4 : (box.maxWidth >= 260 && !gross ? 2 : 1);
-                      const abstand = 14.0;
-                      final breite = (box.maxWidth - abstand * (spalten - 1)) / spalten;
-                      return Wrap(
-                        spacing: abstand,
-                        runSpacing: 18,
-                        children: [
-                          for (var i = 0; i < personen.length; i++)
-                            anker(
-                              personen[i],
-                              SizedBox(
-                                width: breite,
-                                child: _Karte(
-                                  sitzung: s,
-                                  person: personen[i],
-                                  nr: i,
-                                  markiert: personen[i] == (angeklagt ?? markiert),
-                                  angeklagt: personen[i] == angeklagt,
-                                  onTap: angeklagt == null ? () => setState(() => _markiert = personen[i]) : null,
-                                ),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          );
+          if (s.angeklagt case final wer?) return _angeklagt(context, wer);
+          return switch (_blick) {
+            _Blick.erzaehler => _erzaehler(),
+            _Blick.reihe => _reihe(context),
+            _Blick.wand => _wand(),
+            _Blick.nachfragen => _nachfragen(),
+          };
         },
       );
 
-  /// Bestätigung „Das ist endgültig“ als Karteikarte. Erst „Ja“ schließt die
-  /// Anklage; Wegtippen gilt als „Noch nicht“. Der Titel mit dem Namen bricht
-  /// um und bleibt auch bei großer Schrift ganz lesbar.
+  Widget _erzaehler() => ErzaehlerSzene(
+        sitzung: s,
+        kennungen: s.erzaehler,
+        kulisse: 4,
+        marke: s.ui('ui.anklage.marke'),
+        hinweis: ErstHinweis(Ersthinweis.anklage, solo: s.solo, rand: const EdgeInsets.only(bottom: MMass.s16)),
+        figuren: (context, nr) => Personenreihe(leute: [for (final p in s.kernverdaechtige) (look: s.figurAussehen(p), farbe: s.figurFarbe(p), hell: true)]),
+        danach: [PartyKnopf(key: const ValueKey('anklage-vortreten'), text: oberflaeche.anklage_vortreten, icon: Icons.arrow_forward_rounded, onPressed: () => _zeige(_Blick.reihe))],
+        onEnde: () => _zeige(_Blick.reihe),
+      );
+
+  Widget _reihe(BuildContext context) {
+    final markiert = _markiert;
+    final skala = MediaQuery.textScalerOf(context).scale(1);
+    final breit = MRahmen.doppelseite(context);
+    final aktionen = [
+      MKnopf(text: s.ui('ui.anklage.anklagen'), icon: Icons.gavel_rounded, onPressed: markiert == null ? null : () => _fragen(markiert)),
+    ];
+    final hinweis = Text(s.ui('ui.anklage.hinweis'), style: context.schrift.text);
+    final werkzeug = _werkzeug();
+    // Große Schrift oder wenig Höhe: Die Kacheln wachsen und rollen, statt sich zu drängen.
+    if (skala > 1.35 || MediaQuery.sizeOf(context).height < 640) {
+      return PartyRahmen(
+        weit: true,
+        marke: s.ui('ui.anklage.marke'),
+        titel: s.ui('ui.anklage.titel'),
+        aktionen: aktionen,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            hinweis,
+            const SizedBox(height: MMass.s16),
+            PersonenGitter(anzahl: s.kernverdaechtige.length, hoechstens: 4, wunsch: breit ? 230 : null, bauen: (context, i, breite) => _kachel(i, breite, 1.24)),
+            const SizedBox(height: MMass.s16),
+            werkzeug,
+          ],
+        ),
+      );
+    }
+    return PartySzene(
+      kulisse: 4,
+      offen: 0.75,
+      marke: s.ui('ui.anklage.marke'),
+      titel: s.ui('ui.anklage.titel'),
+      figurenTippbar: true,
+      figuren: Padding(
+        padding: const EdgeInsets.only(top: MMass.s16, bottom: MFilmszene.ueberlappung - 28),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final n = s.kernverdaechtige.length;
+            final spalten = breit ? n : 2, reihen = (n / spalten).ceil();
+            final abstand = breit ? MMass.s20 : MMass.s12;
+            final hoehe = (box.maxHeight - abstand * (reihen - 1)) / reihen;
+            final breite = ((box.maxWidth - abstand * (spalten - 1)) / spalten).clamp(0.0, hoehe * (breit ? 0.9 : 1.1)).floorToDouble();
+            return Center(
+              child: Wrap(
+                spacing: abstand,
+                runSpacing: abstand,
+                alignment: WrapAlignment.center,
+                children: [for (var i = 0; i < n; i++) _kachel(i, breite, (hoehe / breite).clamp(0.8, 1.6))],
+              ),
+            );
+          },
+        ),
+      ),
+      aktionen: aktionen,
+      text: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [hinweis, const SizedBox(height: MMass.s8), werkzeug]),
+    );
+  }
+
+  Widget _kachel(int i, double breite, double verhaeltnis) {
+    final p = s.kernverdaechtige[i];
+    final spieler = s.spielerName(p), figur = s.figurName(p);
+    return PersonenKachel(
+      key: ValueKey('anklage-$p'),
+      look: s.figurAussehen(p),
+      name: figur,
+      dazu: [
+        if (s.figurTitel(p).isNotEmpty) s.figurTitel(p),
+        if (!s.solo && spieler != figur) s.ui('ui.anklage.gespielt', {'name': spieler}),
+      ].join('\n'),
+      farbe: s.figurFarbe(p),
+      breite: breite,
+      verhaeltnis: verhaeltnis,
+      marke: oberflaeche.common_nummer((i + 1).toString().padLeft(2, '0')),
+      gewaehlt: _markiert == p,
+      gedimmt: _markiert != null && _markiert != p,
+      onTap: () => setState(() => _markiert = p),
+    );
+  }
+
+  /// Vor dem Festlegen noch einmal nachsehen, was gefunden und gesagt wurde.
+  Widget _werkzeug() {
+    final lage = s.einflussLage;
+    return Wrap(
+      spacing: MMass.s8,
+      runSpacing: MMass.s4,
+      children: [
+        // „Dein Moment“ (Finale §3.5): Nachfragen nach Runde drei, vor der Anklage.
+        if (lage != null && (s.nachfragenOffen > 0 || lage.nachgefragt.isNotEmpty))
+          MKnopf(key: const ValueKey('anklage-nachfragen'), text: EinflussDarstellung.sitzung(s).text('einfluss.nachfrage.titel'), art: MKnopfArt.leise, icon: Icons.contact_support_rounded, onPressed: () => _zeige(_Blick.nachfragen)),
+        if (PinnwandInhalt.ausSitzung(s).zettel.isNotEmpty) MKnopf(key: const ValueKey('zur-fallwand'), text: oberflaeche.fallwand, art: MKnopfArt.leise, icon: Icons.hub_rounded, onPressed: () => _zeige(_Blick.wand)),
+        if (s.detektivAmGeraet) ...[
+          MKnopf(text: s.ui('ui.karte.notizbuch'), art: MKnopfArt.leise, icon: Icons.menu_book_rounded, onPressed: () => zeigeNotizbuch(context, s)),
+          ErmittlungsbogenKnopf(sitzung: s),
+        ],
+      ],
+    );
+  }
+
+  Widget _nebenseite(String titel, Widget child) => PartyRahmen(
+        weit: true,
+        marke: s.ui('ui.anklage.marke'),
+        titel: titel,
+        aktionen: [PartyKnopf(key: const ValueKey('wand-zurueck'), text: oberflaeche.anklage_vortreten, icon: Icons.arrow_back_rounded, onPressed: () => _zeige(_Blick.reihe))],
+        child: child,
+      );
+
+  Widget _wand() => _nebenseite(oberflaeche.fallwand_titel, Pinnwand(inhalt: PinnwandInhalt.ausSitzung(s)));
+
+  Widget _nachfragen() {
+    final d = EinflussDarstellung.sitzung(s);
+    return _nebenseite(
+      d.text('einfluss.nachfrage.titel'),
+      NachfrageTafel(
+        offen: s.nachfragenOffen,
+        optionen: s.nachfrageOptionen,
+        nachgefragt: s.einflussLage?.nachgefragt ?? const [],
+        ermittlung: s.spiel.ermittlung,
+        darstellung: d,
+        onNachfrage: s.detektivAmGeraet ? s.nachfrage : null,
+      ),
+    );
+  }
+
+  /// Die Anklage steht: eine Person allein im Bild.
+  Widget _angeklagt(BuildContext context, String wer) => PartySzene(
+        kulisse: 4,
+        marke: s.ui('ui.anklage.marke'),
+        titel: oberflaeche.abend2_angeklagt,
+        figuren: Gespraechsbuehne(sprecher: s.figurAussehen(wer), farbe: s.figurFarbe(wer), stimmung: PortraitStimmung.erschrocken),
+        aktionen: [MKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
+        text: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Bauchbinde(name: s.figurName(wer), farbe: s.figurFarbe(wer), dazu: s.figurTitel(wer)),
+            const SizedBox(height: MMass.s12),
+            Text(s.ui('ui.anklage.angeklagt', {'name': s.figurName(wer)}), style: MRohSchrift.erzaehler.copyWith(fontSize: MRahmen.doppelseite(context) ? 25 : 18)),
+          ],
+        ),
+      );
+
+  /// Bestätigung „Das ist endgültig“. Erst „Ja“ schließt die Anklage; Wegtippen
+  /// gilt als „Noch nicht“. Der Titel mit dem Namen bricht um und bleibt auch
+  /// bei großer Schrift ganz lesbar.
   Future<void> _fragen(String person) async {
     final ja = await showDialog<bool>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
+      barrierColor: Colors.black.withValues(alpha: 0.78),
       builder: (c) => MKarteiFenster(
         titel: s.ui('ui.anklage.bestaetigen', {'name': s.figurName(person)}),
-        inhalt: Text(s.ui('ui.anklage.endgueltig'), style: MPapierSchrift.text),
+        inhalt: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _ImLicht(look: s.figurAussehen(person), farbe: s.figurFarbe(person)),
+            const SizedBox(height: MMass.s16),
+            Text(s.ui('ui.anklage.endgueltig'), style: MPapierSchrift.text),
+          ],
+        ),
         aktionen: [
           MKnopf(text: s.ui('ui.anklage.nein'), art: MKnopfArt.zweit, onPressed: () => Navigator.of(c).pop(false)),
           MKnopf(text: s.ui('ui.anklage.ja'), art: MKnopfArt.gefahr, onPressed: () => Navigator.of(c).pop(true)),
@@ -146,120 +241,24 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
   }
 }
 
-/// Fahndungskarte einer Kernperson: Fotoabzug mit Nummerntafel, Name, Rolle und
-/// Spielername. Jede Karte hat dieselbe Gestalt; die Neigung hängt nur an der
-/// festen Reihenfolge. Die markierte Karte ist angehoben und rot umkringelt;
-/// ohne [onTap] ist sie gesperrt.
-class _Karte extends StatelessWidget {
-  const _Karte({required this.sitzung, required this.person, required this.nr, required this.markiert, required this.angeklagt, this.onTap});
+/// Eine Büste im Scheinwerfer, breit wie das Fenster.
+class _ImLicht extends StatelessWidget {
+  const _ImLicht({required this.look, this.farbe});
 
-  final PartySitzung sitzung;
-  final String person;
-  final int nr;
-  final bool markiert;
-  final bool angeklagt;
-  final VoidCallback? onTap;
+  final LookDef look;
+  final Color? farbe;
 
   @override
   Widget build(BuildContext context) {
-    final farbe = sitzung.figurFarbe(person);
-    final titel = sitzung.figurTitel(person);
-    return LayoutBuilder(
-      builder: (context, box) {
-        // Am PC und am Fernseher füllen die Fotos ihre Karte.
-        final foto = (box.maxWidth - 64).clamp(64.0, MRahmen.doppelseite(context) ? 200.0 : 120.0);
-        return Semantics(
-          button: true,
-          selected: markiert,
-          enabled: onTap != null,
-          child: MBlatt(
-            art: PapierArt.karteikarte,
-            kopfLinie: 7,
-            linien: false,
-            reissnagel: true,
-            onTap: onTap,
-            hervorgehoben: markiert,
-            randFarbe: farbe,
-            neigung: nr.isEven ? -0.012 : 0.01,
-            samen: nr + 31,
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Der Name steht oben auf der Karte: Der Knopf heißt wie die Person.
-                MGanzwortText(sitzung.figurName(person), textAlign: TextAlign.center, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20, height: 1.2)),
-                if (titel.isNotEmpty) Text(titel, textAlign: TextAlign.center, style: MPapierSchrift.leise),
-                const SizedBox(height: 6),
-                // Foto, Nummerntafel und Kringel sind Zierde.
-                ExcludeSemantics(
-                  child: SizedBox(
-                    width: foto + 28,
-                    height: foto + 36,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      alignment: Alignment.center,
-                      children: [
-                        MFotoabzug(
-                          look: sitzung.figurAussehen(person),
-                          groesse: foto,
-                          neigung: nr.isEven ? 0.025 : -0.03,
-                          akzent: farbe,
-                        ),
-                        Positioned(
-                          bottom: 6,
-                          child: _Nummerntafel(text: oberflaeche.common_nummer((nr + 1).toString().padLeft(2, '0'))),
-                        ),
-                        if (markiert) const Positioned.fill(child: MKringel()),
-                        // Erst nach „Ja, ich klage an“: der Stempel schlägt quer über das Foto.
-                        if (angeklagt)
-                          RepaintBoundary(
-                            child: MStempel(text: _de.abend2_angeklagt, groesse: (foto * 0.16).clamp(12.0, 19.0), winkel: -0.22, aufschlagen: true),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                // Ohne eingetragenen Namen hieße es „gespielt von“ der Figur selbst:
-                // dann bleibt die Zeile leer, die Karten bleiben gleich hoch.
-                Visibility(
-                  visible: sitzung.solo || sitzung.spielerName(person) != sitzung.figurName(person),
-                  maintainSize: true,
-                  maintainAnimation: true,
-                  maintainState: true,
-                  child: Text(
-                    sitzung.solo ? sitzung.ui('ui.solo.gast') : sitzung.ui('ui.anklage.gespielt', {'name': sitzung.spielerName(person)}),
-                    textAlign: TextAlign.center,
-                    style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+    final f = context.farben, licht = farbe ?? f.akzent;
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: (MediaQuery.sizeOf(context).height * 0.28).clamp(110.0, 230.0),
+        child: DecoratedBox(
+          decoration: BoxDecoration(gradient: RadialGradient(center: const Alignment(0, -0.2), radius: 0.9, colors: [Color.lerp(f.flaecheHoch, licht, 0.62)!, f.grund])),
+          child: LayoutBuilder(builder: (context, box) => Align(alignment: Alignment.bottomCenter, child: LebendesPortrait(look: look, size: box.maxHeight * 0.96, stimmung: PortraitStimmung.misstrauisch, kante: farbe, accent: licht))),
+        ),
+      ),
     );
   }
-}
-
-/// Kleine schwarze Nummerntafel vor dem Fotoabzug, wie bei einer Polizeiaufnahme.
-class _Nummerntafel extends StatelessWidget {
-  const _Nummerntafel({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(8, 3, 8, 2),
-        decoration: BoxDecoration(
-          color: const Color(0xFF1B1714),
-          borderRadius: BorderRadius.circular(2),
-          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 1))],
-        ),
-        // Zierde auf dem Foto: wächst mit der Schrift nur wenig, damit das Gesicht frei bleibt.
-        child: MediaQuery.withClampedTextScaling(
-          maxScaleFactor: 1.2,
-          child: Text(text, style: MRohSchrift.schreibmaschine.copyWith(fontSize: 12, letterSpacing: 1.4, color: MRoh.blatt)),
-        ),
-      );
 }

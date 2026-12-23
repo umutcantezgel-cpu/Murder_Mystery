@@ -1,163 +1,151 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
-import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart';
+import '../aufloesungsblatt.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../rueckblende_ansicht.dart';
 import '../rueckblendebilder.dart';
 import '../sitzung.dart';
 
-L get _de => oberflaeche;
-
-/// Finale mit Rückblende (Master 7.6, Schritt 7): oben der Zeitraffer der Tat,
-/// darunter Finaltext und Rückblende aus dem Erzähler. Die Schlagzeile ist das
-/// Ende des Abends, das erst nach der Anklage feststeht.
-///
-/// Gestaltet als Titelseite: Zeitungskopf mit dem Namen der Akte, die
-/// Schlagzeile, der Urteilsstempel und die Rückblende als Pressefoto. Eine Akte
-/// ohne Simulation erzählt sie dazu als Erinnerung auf Sepiapapier.
-class FinaleBildschirm extends StatelessWidget {
+/// Finale mit Rückblende (Master 7.6, Schritt 7), ein Bild je Baustein des
+/// Erzählers: zuerst das Urteil mit dem Namen des Endes, das erst nach der
+/// Anklage feststeht, groß neben der angeklagten Person. Dann füllt die
+/// Rückblende die ganze Seite: der Zeitraffer der Tat, bei einer Akte ohne
+/// Simulation Bilder aus der Spielwelt ([RueckblendeBilder]).
+class FinaleBildschirm extends StatefulWidget {
   const FinaleBildschirm({super.key, required this.sitzung});
 
   final PartySitzung sitzung;
 
   @override
+  State<FinaleBildschirm> createState() => _FinaleBildschirmState();
+}
+
+class _FinaleBildschirmState extends State<FinaleBildschirm> {
+  int _nr = 0;
+
+  /// Dasselbe Feld in jedem Bild, damit die Stimme beim Wechsel nicht neu ansetzt.
+  final _feld = GlobalKey();
+
+  PartySitzung get s => widget.sitzung;
+
+  late final _bilder = rueckblendebilder(s.daten, s.pfad);
+
+  @override
   Widget build(BuildContext context) {
-    // Am PC eine Doppelseite: links der Abend, rechts die Zeitung über die ganze Breite.
-    final breit = MRahmen.doppelseite(context);
-    final marke = sitzung.ui('ui.finale.marke');
+    final kennungen = [for (final k in s.erzaehler) if (s.hatText(k)) k];
+    final nr = _nr.clamp(0, kennungen.isEmpty ? 0 : kennungen.length - 1);
+    final letzter = nr >= kennungen.length - 1;
+    void weiter() => setState(() => _nr = nr + 1);
+    final knopf = letzter
+        ? MKnopf(text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)
+        : PartyKnopf(key: const ValueKey('erzaehler-weiter'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: weiter);
+    // Ein Feld für alle Bausteine: Die Stimme liest durch und schaltet die Bilder weiter.
     final text = ErzaehlerFeld(
-      sitzung: sitzung,
-      kennungen: sitzung.erzaehler,
-      // Der Text der Rückblende steht oben schon; die Stimme liest ihn trotzdem vor.
-      verborgen: {if (!sitzung.hatRueckblende) 'rueckblende.${sitzung.pfad}'},
+      key: _feld,
+      sitzung: s,
+      kennungen: kennungen,
+      film: true,
+      nur: nr,
+      onBaustein: (i) => setState(() => _nr = i),
     );
-    // Akte ohne Simulation: die Rückblende wird erzählt, nicht gezeigt.
-    final erinnerung = sitzung.hatRueckblende ? null : RueckblendeText(sitzung: sitzung);
-    return PartyRahmen(
-      marke: breit ? null : marke,
-      titel: breit ? marke : null,
-      aktionen: [MKnopf(text: sitzung.ui('ui.allgemein.weiter'), onPressed: sitzung.kannWeiter ? sitzung.weiter : null)],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _Titelseite(sitzung: sitzung),
-          if (breit && erinnerung != null) ...[
-            const SizedBox(height: 24),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Expanded(child: text), const SizedBox(width: MMass.s20), Expanded(child: erinnerung)],
-            ),
-          ] else ...[
-            if (erinnerung != null) ...[const SizedBox(height: 26), erinnerung],
-            const SizedBox(height: 24),
-            text,
-          ],
-        ],
-      ),
+    if (kennungen.isNotEmpty && kennungen[nr] == 'rueckblende.${s.pfad}') {
+      Widget rahmen(BuildContext context, Widget? bild, Widget? bedienung) => PartySzene(
+            bild: bild,
+            kulisse: 4,
+            marke: s.ui('ui.finale.marke'),
+            titel: s.ui('ui.finale.rueckblende'),
+            figurenTippbar: true,
+            figuren: bedienung == null
+                ? null
+                : Align(alignment: Alignment.bottomCenter, child: Padding(padding: const EdgeInsets.only(bottom: MFilmszene.ueberlappung - 24), child: bedienung)),
+            textBreite: 980,
+            aktionen: [knopf],
+            text: text,
+          );
+      if (_bilder case final show?) return RueckblendeBilder(daten: s.daten, show: show, rahmen: rahmen);
+      if (s.hatRueckblende) return RueckblendeAnsicht(sitzung: s, rahmen: rahmen);
+      return rahmen(context, null, null);
+    }
+    return PartySzene(
+      kulisse: 4,
+      marke: s.ui('ui.finale.marke'),
+      figuren: _Urteil(sitzung: s),
+      onTippen: letzter ? null : weiter,
+      textBreite: 980,
+      aktionen: [knopf],
+      text: text,
     );
   }
 }
 
-/// Die Titelseite des Abends: Zeitungskopf, doppelte Linie, Schlagzeile (das
-/// Ende), Urteilsstempel und die Rückblende als Pressefoto mit Bildunterschrift:
-/// der Zeitraffer, bei einer Akte ohne Simulation Bilder ([RueckblendeBilder]).
-class _Titelseite extends StatelessWidget {
-  const _Titelseite({required this.sitzung});
+/// Die angeklagte Person im Licht, daneben der Name des Endes und das Urteil.
+class _Urteil extends StatelessWidget {
+  const _Urteil({required this.sitzung});
 
   final PartySitzung sitzung;
 
   @override
   Widget build(BuildContext context) {
-    final s = sitzung;
-    final ende = s.ende;
-    final schmal = MediaQuery.sizeOf(context).width < 400;
+    final s = sitzung, ende = s.ende;
     final breit = MRahmen.doppelseite(context);
-    // Die Schlagzeile bricht nur zwischen Wörtern; ein langes Wort wird kleiner gesetzt.
-    final schlagzeile = MGanzwortText(
-      ende.name,
-      textAlign: breit ? TextAlign.left : TextAlign.center,
-      style: MPapierSchrift.aufmacher.copyWith(fontSize: schmal ? 30 : (breit ? 46 : 40)),
+    final wer = s.angeklagt ?? s.pfad;
+    final titel = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: breit ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      children: [
+        Urteilsbalken(text: ende.richtig ? oberflaeche.verdict_stamp_solid : oberflaeche.verdict_stamp_wrong, gut: ende.richtig, groesse: breit ? 34 : 22),
+        SizedBox(height: breit ? MMass.s16 : MMass.s8),
+        MGanzeWorte(
+          ende.name,
+          textAlign: breit ? TextAlign.start : TextAlign.center,
+          minimum: 24,
+          stil: context.schrift.titel.copyWith(fontSize: breit ? 92 : 44, height: 0.98, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 22)]),
+        ),
+      ],
     );
-    final stempel = RepaintBoundary(
-      child: MStempel(
-        text: ende.richtig ? _de.verdict_stamp_solid : _de.verdict_stamp_wrong,
-        farbe: ende.richtig ? const Color(0xFF2F6B37) : MRoh.stempelRot,
-        groesse: breit ? 28 : 22,
-        winkel: -0.1,
-        aufschlagen: true,
-      ),
-    );
-    final kopf = s.kanon.fall['titel'] as String;
-    // Ohne Simulation erzählen Bilder aus der Spielwelt, was geschah.
-    final bilder = rueckblendebilder(s.daten, s.pfad);
-    return MBlatt(
-      samen: 57,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Zeitungskopf auf einer Zeile; wird es eng, schrumpft er, statt im Wort zu brechen.
-          Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                kopf,
-                maxLines: 1,
-                softWrap: false,
-                style: MPapierSchrift.aufmacher.copyWith(
-                  fontSize: 22,
-                  height: 1.1,
-                  letterSpacing: 0.8,
-                  fontWeight: FontWeight.w900,
-                  fontVariations: const [FontVariation('wght', 900)],
+    return LayoutBuilder(
+      builder: (context, box) {
+        Widget bueste(double g) => ExcludeSemantics(
+              child: LebendesPortrait(
+                look: s.figurAussehen(wer),
+                size: g,
+                stimmung: ende.richtig ? PortraitStimmung.erschrocken : PortraitStimmung.traurig,
+                kante: s.figurFarbe(wer),
+                accent: s.figurFarbe(wer),
+              ),
+            );
+        if (breit) {
+          final g = box.maxHeight.clamp(80.0, 640.0);
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              SizedBox(width: (g * 0.86).clamp(0.0, box.maxWidth * 0.42), height: g, child: OverflowBox(minWidth: 0, minHeight: 0, maxWidth: g, maxHeight: g, alignment: Alignment.bottomCenter, child: bueste(g))),
+              const SizedBox(width: MMass.s32),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: MMass.s16, bottom: MFilmszene.ueberlappung),
+                  child: Align(alignment: Alignment.centerLeft, child: LayoutBuilder(builder: (context, frei) => FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: SizedBox(width: frei.maxWidth, child: titel)))),
                 ),
               ),
+            ],
+          );
+        }
+        // Handy: oben der Titel, darunter die Büste, die hinter den Text reicht.
+        return Column(
+          children: [
+            const SizedBox(height: MMass.s8),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: box.maxHeight * 0.45),
+              child: FittedBox(fit: BoxFit.scaleDown, child: SizedBox(width: box.maxWidth, child: titel)),
             ),
-          ),
-          const SizedBox(height: 8),
-          const _Doppellinie(),
-          const SizedBox(height: 3),
-          const _Doppellinie(umgekehrt: true),
-          SizedBox(height: breit ? 14 : 18),
-          if (breit)
-            Row(children: [Expanded(child: schlagzeile), const SizedBox(width: MMass.s20), stempel, const SizedBox(width: MMass.s8)])
-          else ...[
-            schlagzeile,
-            const SizedBox(height: 12),
-            Center(child: stempel),
+            Expanded(child: LayoutBuilder(builder: (context, rest) => Align(alignment: Alignment.bottomCenter, child: bueste(rest.maxHeight.clamp(40.0, box.maxWidth))))),
           ],
-          if (s.hatRueckblende || bilder != null) ...[
-            const SizedBox(height: 18),
-            RueckblendeFoto(
-              unterschrift: s.ui('ui.finale.rueckblende'),
-              child: bilder == null ? RueckblendeAnsicht(sitzung: s) : RueckblendeBilder(daten: s.daten, show: bilder),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// Doppelte Zeitungslinie: dick und dünn (oder umgekehrt).
-class _Doppellinie extends StatelessWidget {
-  const _Doppellinie({this.umgekehrt = false});
-
-  final bool umgekehrt;
-
-  @override
-  Widget build(BuildContext context) {
-    final dick = Container(height: 2.4, color: MRoh.tinte.withValues(alpha: 0.85));
-    final duenn = Container(height: 0.8, color: MRoh.tinte.withValues(alpha: 0.7));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: umgekehrt ? [duenn, const SizedBox(height: 2), dick] : [dick, const SizedBox(height: 2), duenn],
+        );
+      },
     );
   }
 }

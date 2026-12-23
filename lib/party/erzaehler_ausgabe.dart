@@ -336,6 +336,9 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
 
   Widget _marke() => Text(s.ui('ui.erzaehler.rueckblick').toUpperCase(), style: context.schrift.marke);
 
+  /// Ein Satz steht groß da, ein langer Bericht so, dass vom Bild noch etwas bleibt.
+  static double _filmGroesse(int laenge, bool breit) => laenge > 520 ? (breit ? 20 : 16) : (laenge > 300 ? (breit ? 22 : 17) : (breit ? 25 : 18));
+
   bool get _schmal => MediaQuery.sizeOf(context).width < 380 && MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
   /// Ein Baustein. Der Erzähler spricht über dem Bild: Sein Text steht ohne Kasten auf der Seite.
@@ -343,7 +346,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   Widget _tafel(int i, String k, {Widget? kopf, bool inSpalten = false}) {
     final breit = MRahmen.doppelseite(context);
     final stil = widget.film
-        ? MRohSchrift.erzaehler.copyWith(fontSize: breit ? 25 : 18, height: 1.42, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)])
+        ? MRohSchrift.erzaehler.copyWith(fontSize: _filmGroesse(s.text(k).length, breit), height: 1.42, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)])
         : inSpalten
             ? MPapierSchrift.erzaehler.copyWith(fontSize: 18)
             : MPapierSchrift.erzaehler;

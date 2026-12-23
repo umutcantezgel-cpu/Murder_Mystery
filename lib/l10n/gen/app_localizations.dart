@@ -7765,6 +7765,42 @@ abstract class L {
   /// **'Nächstes Bild'**
   String get party_intro_naechstes;
 
+  /// No description provided for @fallwand.
+  ///
+  /// In de, this message translates to:
+  /// **'Fallwand'**
+  String get fallwand;
+
+  /// No description provided for @fallwand_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fallwand'**
+  String get fallwand_titel;
+
+  /// No description provided for @fallwand_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.'**
+  String get fallwand_tipp;
+
+  /// No description provided for @anklage_vortreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Verdächtigen ansehen'**
+  String get anklage_vortreten;
+
+  /// No description provided for @aufloesung_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle auf einen Blick'**
+  String get aufloesung_alle;
+
+  /// No description provided for @wand_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get wand_zurueck;
+
   /// Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen
   ///
   /// In de, this message translates to:

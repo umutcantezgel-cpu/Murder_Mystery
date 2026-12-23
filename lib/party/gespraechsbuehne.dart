@@ -66,6 +66,70 @@ class Gespraechsbuehne extends StatelessWidget {
       );
 }
 
+/// Mehrere Leute nebeneinander, groß im Bild. Wer nicht [hell] ist, steht im Dunkeln.
+class Personenreihe extends StatelessWidget {
+  const Personenreihe({super.key, required this.leute});
+
+  final List<({LookDef look, Color? farbe, bool hell})> leute;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final n = leute.length;
+            if (n == 0) return const SizedBox.shrink();
+            // Wo es hoch und schmal ist, stehen sie in zwei Reihen, die hintere höher.
+            final zwei = n > 3 && box.maxHeight > box.maxWidth * 0.8;
+            final hinten = zwei ? (n / 2).ceil() : 0;
+            final gross = <double>[];
+            final stellen = <Offset>[];
+            void reihe(int zahl, double hoehe, double unten) {
+              // Die Schultern überlappen sich um ein gutes Drittel.
+              final g = hoehe.clamp(40.0, box.maxWidth / (0.62 * (zahl - 1) + 1) * (zahl > 5 ? 1.25 : 1.08));
+              final schritt = zahl == 1 ? 0.0 : ((box.maxWidth - g) / (zahl - 1)).clamp(0.0, g * 0.74);
+              final links = (box.maxWidth - g - schritt * (zahl - 1)) / 2;
+              for (var i = 0; i < zahl; i++) {
+                gross.add(g);
+                stellen.add(Offset(links + schritt * i, unten + (i.isEven ? 0 : g * 0.05)));
+              }
+            }
+
+            if (zwei) {
+              reihe(hinten, box.maxHeight * 0.52, 0);
+              // Die vordere Reihe steht so tief, dass die Gesichter dahinter frei bleiben.
+              final g = gross.first;
+              for (var i = 0; i < hinten; i++) {
+                stellen[i] += Offset(0, g * 0.78);
+              }
+              reihe(n - hinten, box.maxHeight * 0.54, 0);
+            } else {
+              reihe(n, box.maxHeight * 0.92, 0);
+            }
+            // Erst die hintere Reihe, dann von außen nach innen: Die Mitte steht vorn.
+            double abstand(int i) => zwei ? (i < hinten ? (i - (hinten - 1) / 2).abs() + 100 : (i - hinten - (n - hinten - 1) / 2).abs()) : (i - (n - 1) / 2).abs();
+            final folge = [for (var i = 0; i < n; i++) i]..sort((a, b) => abstand(b).compareTo(abstand(a)));
+            final dunkel = Color.lerp(context.farben.grund, Colors.white, 0.2)!;
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                for (final i in folge)
+                  Positioned(
+                    left: stellen[i].dx,
+                    bottom: stellen[i].dy,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(end: leute[i].hell ? 1 : 0),
+                      duration: MBewegung.normal(context),
+                      builder: (context, t, kind) => ColorFiltered(colorFilter: ColorFilter.mode(Color.lerp(dunkel, Colors.white, t)!, BlendMode.modulate), child: kind),
+                      child: LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      );
+}
+
 /// Der Name wie eine Bauchbinde: schräger Balken mit der Farbe der Figur, daneben leise [dazu].
 class Bauchbinde extends StatelessWidget {
   const Bauchbinde({super.key, required this.name, this.farbe, this.dazu});

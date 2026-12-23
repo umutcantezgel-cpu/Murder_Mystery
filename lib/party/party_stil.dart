@@ -87,7 +87,7 @@ class PartyRahmen extends StatelessWidget {
 /// Eine Filmszene des Abends ([MFilmszene]): wie [PartyRahmen] mit dem Satz im Fuß, dazu oben der
 /// Verlauf der Nacht. [offen] lässt mehr oder weniger von der Kulisse sehen.
 class PartySzene extends StatelessWidget {
-  const PartySzene({super.key, this.bild, this.figuren, this.marke, this.titel, required this.text, this.aktionen = const [], this.onTippen, this.textBreite = 860, this.kulisse = 1, this.offen = 0.9});
+  const PartySzene({super.key, this.bild, this.figuren, this.marke, this.titel, required this.text, this.aktionen = const [], this.onTippen, this.textBreite = 860, this.kulisse = 1, this.offen = 0.9, this.figurenTippbar = false});
 
   final Widget? bild;
   final Widget? figuren;
@@ -101,6 +101,7 @@ class PartySzene extends StatelessWidget {
   /// Welche der vier Kulissen der Akte dahinter steht, solange es kein [bild] gibt.
   final int kulisse;
   final double offen;
+  final bool figurenTippbar;
 
   @override
   Widget build(BuildContext context) => MKulisse(
@@ -116,6 +117,7 @@ class PartySzene extends StatelessWidget {
           aktionen: _mitHinweis(context, aktionen),
           onTippen: onTippen,
           textBreite: textBreite,
+          figurenTippbar: figurenTippbar,
         ),
       );
 }

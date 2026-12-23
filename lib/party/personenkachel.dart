@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
@@ -83,7 +85,7 @@ class _PersonenKachelState extends State<PersonenKachel> {
                 child: AnimatedScale(
                   scale: _nah && w.onTap != null ? 1.05 : 1,
                   duration: MBewegung.schnell(context),
-                  child: Portrait(look: w.look, size: w.breite * 1.06, background: false, accent: farbe),
+                  child: Portrait(look: w.look, size: math.max(w.breite * 1.06, w.breite * w.verhaeltnis * 0.84), background: false, accent: farbe),
                 ),
               ),
             ),
@@ -111,6 +113,8 @@ class _PersonenKachelState extends State<PersonenKachel> {
               ),
             ),
           ),
+          // Zurückgenommen heißt dunkler, nicht durchsichtig: Dahinter steht oft ein Bild.
+          IgnorePointer(child: AnimatedOpacity(duration: MBewegung.schnell(context), opacity: w.gedimmt ? 0.62 : 0, child: ColoredBox(color: f.grund))),
           if (w.marke case final m?)
             Align(
               alignment: Alignment.topLeft,
@@ -134,10 +138,7 @@ class _PersonenKachelState extends State<PersonenKachel> {
       container: true,
       button: w.onTap != null,
       selected: w.gewaehlt ? true : null,
-      child: AnimatedOpacity(
-        duration: MBewegung.schnell(context),
-        opacity: w.gedimmt ? 0.45 : 1,
-        child: w.onTap == null
+      child: w.onTap == null
             ? kachel
             : Material(
                 type: MaterialType.transparency,
@@ -152,7 +153,6 @@ class _PersonenKachelState extends State<PersonenKachel> {
                   child: kachel,
                 ),
               ),
-      ),
     );
   }
 }

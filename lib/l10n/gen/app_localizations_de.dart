@@ -4527,6 +4527,25 @@ class LDe extends L {
   String get party_intro_naechstes => 'Nächstes Bild';
 
   @override
+  String get fallwand => 'Fallwand';
+
+  @override
+  String get fallwand_titel => 'Die Fallwand';
+
+  @override
+  String get fallwand_tipp =>
+      'Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.';
+
+  @override
+  String get anklage_vortreten => 'Die Verdächtigen ansehen';
+
+  @override
+  String get aufloesung_alle => 'Alle auf einen Blick';
+
+  @override
+  String get wand_zurueck => 'Zurück';
+
+  @override
   String get pinnwand_hinweis =>
       'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.';
 

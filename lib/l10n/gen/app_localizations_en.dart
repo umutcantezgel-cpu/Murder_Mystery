@@ -4512,6 +4512,25 @@ class LEn extends L {
   String get party_intro_naechstes => 'Next picture';
 
   @override
+  String get fallwand => 'Case wall';
+
+  @override
+  String get fallwand_titel => 'The case wall';
+
+  @override
+  String get fallwand_tipp =>
+      'Tap a person to light up only the findings about them.';
+
+  @override
+  String get anklage_vortreten => 'Face the suspects';
+
+  @override
+  String get aufloesung_alle => 'Everyone at a glance';
+
+  @override
+  String get wand_zurueck => 'Back';
+
+  @override
   String get pinnwand_hinweis =>
       'A thread leads to everyone named on the note. It is not a verdict.';
 

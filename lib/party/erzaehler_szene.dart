@@ -12,7 +12,7 @@ import 'sitzung.dart';
 ///
 /// Liegt der Text zugedeckt am Pult oder liest ein anderes Gerät vor, stehen sie sofort da.
 class ErzaehlerSzene extends StatefulWidget {
-  const ErzaehlerSzene({super.key, required this.sitzung, required this.kennungen, this.marke, this.titel, this.figuren, this.kulisse = 1, this.hinweis, required this.danach, this.immer = const [], this.onEnde});
+  const ErzaehlerSzene({super.key, required this.sitzung, required this.kennungen, this.marke, this.titel, this.figuren, this.kulisse = 1, this.hinweis, this.kopf, required this.danach, this.immer = const [], this.onEnde});
 
   final PartySitzung sitzung;
   final List<String> kennungen;
@@ -27,6 +27,9 @@ class ErzaehlerSzene extends StatefulWidget {
 
   /// Steht über dem ersten Baustein ([ErstHinweis]).
   final Widget? hinweis;
+
+  /// Steht direkt über dem Text eines Bausteins, etwa von wem er erzählt.
+  final Widget? Function(BuildContext context, int nr)? kopf;
 
   /// Knöpfe nach dem letzten Baustein.
   final List<Widget> danach;
@@ -77,6 +80,7 @@ class _ErzaehlerSzeneState extends State<ErzaehlerSzene> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (nr == 0) ?widget.hinweis,
+          if (offen) ?widget.kopf?.call(context, nr),
           ErzaehlerFeld(
             sitzung: s,
             kennungen: offen ? kennungen : widget.kennungen,
