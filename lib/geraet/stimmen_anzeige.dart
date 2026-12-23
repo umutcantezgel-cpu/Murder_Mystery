@@ -63,7 +63,7 @@ class StimmenKarte extends StatelessWidget {
           final s = MSchrift.von(context);
           final hindernis = _hindernis(l, stand);
           return Padding(
-            padding: const EdgeInsets.only(top: MMass.s16),
+            padding: const EdgeInsets.only(bottom: MMass.s16),
             child: MTafel(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

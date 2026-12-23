@@ -14,11 +14,11 @@ import '../../detektei/akten.dart';
 import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
-import '../../geraet/stimmen_anzeige.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../recht/recht_seite.dart';
+import '../../geraet/stimmen_anzeige.dart';
 import '../../meta/progression.dart';
 import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
 import '../../stil/stil.dart';
@@ -97,8 +97,8 @@ class ProfileScreen extends StatelessWidget {
             _Erfolge(meta: meta),
             const SizedBox(height: MMass.s32),
             const _Tonregler(),
-            StimmenKarte(),
             const SizedBox(height: MMass.s16),
+            StimmenKarte(),
             MKnopf(text: l.recht_titel, art: MKnopfArt.zweit, icon: Icons.gavel_rounded, breit: true, onPressed: () => RechtSeite.oeffnen(context)),
             const SizedBox(height: MMass.s16),
           ],
