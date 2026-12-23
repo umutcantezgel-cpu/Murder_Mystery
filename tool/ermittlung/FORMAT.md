@@ -172,7 +172,7 @@ Was geschieht.
 Was dann geschieht.
 = …
 ```
-Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` stellt den Detektiv dorthin.
+`wetter=an` oder `wetter=aus` lässt den Regen oder Schnee der Akte mitten im Kapitel beginnen oder aufhören (mit `trocken` im Kopf beginnt es ohne). Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` stellt den Detektiv dorthin.
 
 ```
 @bericht wenn=f_a,f_b gibt=g_ravensmoor

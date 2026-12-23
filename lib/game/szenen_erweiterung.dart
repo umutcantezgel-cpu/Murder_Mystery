@@ -317,7 +317,13 @@ class SzenenLicht {
   /// Wandlampen und Lichterketten brennen; bei Stromausfall aus.
   final bool wandlampen;
 
-  const SzenenLicht({required this.dunkel, this.punkte = const [], this.taschenlampe = true, this.helleRaeume = const {}, this.tag = false, this.wandlampen = true});
+  /// Das Wetter der Akte ruht: kein Regen, kein Schnee, kein Donner.
+  final bool windstill;
+
+  const SzenenLicht({required this.dunkel, this.punkte = const [], this.taschenlampe = true, this.helleRaeume = const {}, this.tag = false, this.wandlampen = true, this.windstill = false});
+
+  /// Dasselbe Licht ohne das Wetter der Akte.
+  SzenenLicht still() => SzenenLicht(dunkel: dunkel, punkte: punkte, taschenlampe: taschenlampe, helleRaeume: helleRaeume, tag: tag, wandlampen: wandlampen, windstill: true);
 }
 
 /// Szene mit mehreren Ebenen (langer Abend, M7a): Ihre Szenarien sind die

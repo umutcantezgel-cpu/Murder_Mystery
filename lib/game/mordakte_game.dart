@@ -1173,10 +1173,14 @@ class MordakteGame extends Game with KeyboardEvents {
   double _donnerIn = -1;
   int _letzterSchrittKlang = 0;
 
+  /// Das Wetter der Akte macht Pause ([SzenenLicht.windstill]).
+  bool get _windstill => _ext?.licht?.windstill ?? false;
+  bool _warWindstill = false;
+
   /// Atmosphäre der Akte nach Kulisse, sonst nach Wetter.
   String? get _atmosphaere {
     final t = _scene?.scenario.theme;
-    if (t == null) return null;
+    if (t == null || _windstill) return null;
     return switch (t.backdrop) {
       'keller' => 'atmo_keller',
       'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
@@ -2071,7 +2075,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     // Blitze
     final theme = _scene!.scenario.theme;
-    if (theme.lightning && _phase == Phase.night) {
+    if (theme.lightning && !_windstill && _phase == Phase.night) {
       _nextFlash -= dt;
       if (_nextFlash <= 0) {
         _flashT = 0;
@@ -2099,7 +2103,12 @@ class MordakteGame extends Game with KeyboardEvents {
     final room = _hasPos ? _grid?.roomAtPos(_px, _py) : null;
     final outdoor = room?.outdoor ?? false;
     final wk = _weather?.kind ?? 'none';
-    final want = wetterZiel(wk, draussen: outdoor, tag: _weather != null && (_ext?.licht?.tag ?? false));
+    final ruht = _windstill;
+    if (ruht != _warWindstill) {
+      _warWindstill = ruht;
+      if (_angemeldet) Klang.instanz.atmosphaereSpielen(_atmosphaere);
+    }
+    final want = ruht ? 0.0 : wetterZiel(wk, draussen: outdoor, tag: _weather != null && (_ext?.licht?.tag ?? false));
     final camBefore = _lastCamForWeather;
     _lastCamForWeather = _cam;
     final pan = camBefore == null ? Offset.zero : (_cam - camBefore) * _zoom;
@@ -2282,7 +2291,7 @@ class MordakteGame extends Game with KeyboardEvents {
   /// wenn das Wetter der Akte nicht vom Himmel fällt.
   Path? _wetterFlaeche(StaticScene scene) {
     final wetter = _weather;
-    if (wetter == null || !wetter.faellt || wetter.intensity >= 0.98) return null;
+    if (wetter == null || !wetter.faellt || _windstill || wetter.intensity >= 0.98) return null;
     return _freiluftWelt(scene).transform(Float64List.fromList([
       _zoom, 0, 0, 0, //
       0, _zoom, 0, 0, //
@@ -2328,7 +2337,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final b = _belebung;
     if (b == null) return;
     final map = scene.map;
-    final faellt = _weather?.faellt ?? false;
+    final faellt = !_windstill && (_weather?.faellt ?? false);
     scene.kulisse?.meer?.brandung(c, cull, t);
     scene.kulisse?.moor?.leben(c, cull, t);
     scene.kulisse?.sender?.leben(c, cull, t);
@@ -2373,7 +2382,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final scheibe = WallPainter.fensterFeld(d.wall!);
       final verdeckt = _tracks.values.any((p) => p.x + p.y > d.depth && Rect.fromLTWH(Iso.sx(p.x, p.y) - 16, Iso.sy(p.x, p.y) - 58, 32, 56).overlaps(scheibe)) ||
           (_hasPos && Rect.fromLTWH(Iso.sx(_px, _py) - 16, Iso.sy(_px, _py) - 58, 32, 56).overlaps(scheibe));
-      if (!verdeckt) scene.wallPainter.paintWindowWeather(c, d.wall!, scene.scenario.theme.weather, t, _flash);
+      if (!verdeckt) scene.wallPainter.paintWindowWeather(c, d.wall!, _windstill ? 'none' : scene.scenario.theme.weather, t, _flash);
     }
     if (nacht && (_ext?.licht?.wandlampen ?? false)) {
       for (final f in _wandLicht(scene, cull)) {

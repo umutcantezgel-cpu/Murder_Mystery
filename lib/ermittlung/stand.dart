@@ -241,6 +241,15 @@ class ErmittlungsStand extends ChangeNotifier {
     return z;
   }
 
+  /// Fällt gerade das Wetter der Akte? Ereignisse können es an- und abstellen.
+  bool get wetter {
+    var w = kapitel.wetter;
+    for (final e in kapitel.ereignisse) {
+      if (e.wetter != null && weiss('ereignis:${e.id}')) w = e.wetter!;
+    }
+    return w;
+  }
+
   // --- Gespräche ---------------------------------------------------------------
 
   /// Das Gespräch, das gerade mit der Person möglich ist: Von mehreren gilt das
