@@ -240,6 +240,9 @@ class GastKarteSession extends WeltSzene implements GefuehrteSzene {
   bool get detektivGeht => _aktion?.geht ?? false;
 
   @override
+  List<Offset> get laufWeg => [for (final (x, y) in _aktion?.restWeg ?? const <(double, double)>[]) Offset(x, y)];
+
+  @override
   ChannelView? get detektivKanal {
     final a = _aktion;
     if (a == null || a.geht) return null;

@@ -84,7 +84,7 @@ class StreifzugMarke {
 ///
 /// Wie die Abend-Karte ohne jede Wirkung auf den Abend: Marken und Figuren
 /// sind Darstellung, nichts geht an Partie, Würfel oder Nachtminuten.
-class StreifzugKarte extends AbendKarte implements SzenenWegzeichen {
+class StreifzugKarte extends AbendKarte {
   StreifzugKarte(
     super.daten,
     super.welt,

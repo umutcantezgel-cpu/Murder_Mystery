@@ -69,6 +69,11 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     super.initState();
     _session = PartyKartenSession(s, klasse: KlasseWirkung.diesesGeraets(context, s));
     _raster = TileGrid(s.daten.szenario.map);
+    // Ein Abstecher lässt sich auch auf der Karte antippen.
+    _session.onAbstecher = (id) {
+      final ort = s.abstecherOffen.where((a) => a.id == id).firstOrNull;
+      if (mounted && ort != null) setState(() => _abstecher = ort);
+    };
     s.detektivSetzen.addListener(_setzeDetektiv);
     s.detektivAn.addListener(_detektivAn);
     _detektivAn();

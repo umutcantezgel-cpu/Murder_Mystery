@@ -201,8 +201,13 @@ class _GastErmittlungState extends State<GastErmittlung> {
                   kameraPassend: true,
                   umgebung: onlineUmgebung(context),
                   onWahl: (id) {
+                    if (z != null) return;
+                    if (jMaps(c.v['abstecher']).any((a) => a['id'] == id)) {
+                      setState(() => _abstecher = id);
+                      return;
+                    }
                     final option = karte.optionZu(id);
-                    if (option == null || z != null) return;
+                    if (option == null) return;
                     setState(() {
                       _option = option;
                       karte.markiert = option;
