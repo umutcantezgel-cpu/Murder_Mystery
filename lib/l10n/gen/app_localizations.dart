@@ -15377,6 +15377,84 @@ abstract class L {
     int alleBilder,
   );
 
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf eine Stelle und leg ein Blatt hin. {name} schaut nur geradeaus.'**
+  String handgriff_locken_hilfe(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Das sieht {name} von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.'**
+  String handgriff_locken_blind(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Erdbeere! {name} hat alles andere vergessen. Du trägst ihn zurück.'**
+  String handgriff_locken_beere(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sitzt wieder am Anfang und tut, als wäre nichts gewesen.'**
+  String handgriff_locken_neu(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beeilt sich schon.'**
+  String handgriff_locken_eilt(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Das sieht er. Und Erdbeeren sieht {name} von dort keine.'**
+  String handgriff_locken_tipp(String name);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Von vorn'**
+  String get handgriff_locken_vorn;
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Blätter'**
+  String handgriff_locken_rest(int n);
+
+  /// Handgriff Locken (Schildkröte)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.'**
+  String handgriff_locken_feld(int reihe, int feld);
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.'**
+  String get handgriff_beet_hilfe;
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, Stelle {nummer}'**
+  String handgriff_beet_platz(String name, int nummer);
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  ///
+  /// In de, this message translates to:
+  /// **'Stelle {nummer} im Beet'**
+  String handgriff_beet_stelle(int nummer);
+
+  /// Beet bepflanzen (Handgriff Tischordnung mit art beet)
+  ///
+  /// In de, this message translates to:
+  /// **'{name}: Das ist die richtige Stelle.'**
+  String handgriff_beet_tipp(String name);
+
   /// Sitzordnung: wie man Leute setzt
   ///
   /// In de, this message translates to:

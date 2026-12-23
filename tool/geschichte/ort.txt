@@ -4084,3 +4084,206 @@ hinter der letzten Reihe
 = behind the last row
 an der Glastür zur Terrasse
 = at the glass door to the terrace
+
+// Der Kleingarten im Mai (content/ermittlung/orte/kleingarten)
+@ort kleingarten
+Telefon neben der Kaffeemaschine
+= Telephone next to the coffee machine
+Es riecht nach Kaffee und Bohnerwachs. An der Wand hängt die Satzung. Jemand hat einen neuen Paragrafen darunter geklebt.
+= It smells of coffee and floor polish. The rules hang on the wall. Somebody has stuck a new paragraph underneath.
+Seit März läuft das Wasser wieder. Die Seife ist neu, die Schnur ist es nicht.
+= The water has been back on since March. The soap is new, the string is not.
+Regal für Zwerge
+= Shelf for gnomes
+Werkzeugschrank
+= Tool cupboard
+Alles hat seinen Haken, und jeder Haken hat einen Namen. Nur die Haken für die Spaten sind heute leer.
+= Everything has its hook, and every hook has a name. Only the hooks for the spades are empty today.
+Ein altes Auto
+= An old car
+Vierzehn Briefkästen in einer Reihe. Am Tor hängt ein Schild: „Samstag Arbeitseinsatz. Sonntag Heinz.“
+= Fourteen letterboxes in a row. A sign hangs on the gate: “Saturday work party. Sunday Heinz.”
+Frisch geharkter Kies
+= Freshly raked gravel
+Der Kies ist geharkt, so gerade wie mit dem Lineal. Zwei Spuren führen quer darüber. Eine davon ist sehr klein.
+= The gravel has been raked as straight as a ruler. Two tracks run right across it. One of them is very small.
+Rosen mit dicken Knospen
+= Roses with fat buds
+Ein blühender Birnbaum
+= A pear tree in blossom
+Die Rosen haben Knospen, und jede hat einen Namen. Zwischen den Beeten wachsen Erdbeeren in einer schnurgeraden Reihe.
+= The roses are in bud, and every one has a name. Between the beds strawberries grow in a dead straight row.
+Das Gras ist zum ersten Mal gemäht. Mittendrin steht ein Zwerg mit roter Mütze und sieht zu.
+= The grass has had its first cut. In the middle of it stands a gnome in a red cap, watching.
+Kleine Tomaten
+= Small tomatoes
+Hier warten alle Tomaten auf die kalte Sophie. Vorher darf keine hinaus, da ist man streng.
+= All the tomatoes are waiting here for Cold Sophie. None of them may go out before that, people are strict about it.
+Aus jedem Garten riecht es anders. Man könnte hier mit geschlossenen Augen gehen und wüsste immer, wo man ist.
+= Every garden smells different. You could walk along here with your eyes shut and always know where you are.
+Eine Hecke wie mit dem Lineal
+= A hedge as straight as a ruler
+Die Hecke ist überall gleich hoch. In der Mitte ist eine Stelle, die Walter umschneidet. Dort brütet ein Rotkehlchen.
+= The hedge is the same height all along. In the middle is a spot that Walter clips around. A robin is nesting there.
+Kräuterbeete
+= Herb beds
+Minze, Thymian, Koriander. Der Lehmofen ist warm. Er ist eigentlich immer warm.
+= Mint, thyme, coriander. The clay oven is warm. It is always warm, really.
+Ein leerer Liegestuhl
+= An empty deckchair
+Juttas Garten. Der Liegestuhl steht gerade, das Wasser ist sauber. Jemand gießt hier, und es steht nicht dabei, wer.
+= Jutta’s garden. The deckchair stands straight, the water is clean. Somebody waters here, and nothing says who.
+An der Tür hängt eine Hausnummer: vier. Auf dem Tisch steht ein Kasten mit Angelfliegen, nach Farben sortiert.
+= A house number hangs on the door: four. On the table stands a box of fishing flies, sorted by colour.
+Ein neuer Teich
+= A new pond
+Bienenkästen
+= Beehives
+Hängematte
+= Hammock
+Wo im Winter eine Grube war, ist jetzt Wasser. Es ist noch niemand darin. Am Rand steht ein Schild: „Reserviert.“
+= Where there was a pit in winter, there is water now. Nobody is in it yet. A sign stands at the edge: “Reserved.”
+Parzelle dreizehn
+= Plot thirteen
+Brennnesseln
+= Nettles
+Flieder
+= Lilac
+Bänkchen
+= Little bench
+Links stehen Brennnesseln, so hoch wie du. Rechts auch, aber da sieht man schon Erde. In der Mitte ist ein Bänkchen, und hinten blüht ein Flieder, den niemand gegossen hat.
+= On the left are nettles as tall as you are. On the right too, but there you can already see soil. In the middle is a little bench, and at the back a lilac is in bloom that nobody has watered.
+Weg am Schuppen vorbei
+= Path past the shed
+Trittsteine
+= Stepping stones
+Ein Weg, so breit wie ein Mensch mit einem Eimer. Kommt einem hier jemand entgegen, muss einer von beiden sehr freundlich sein.
+= A path as wide as one person with a bucket. If somebody comes the other way, one of the two has to be very friendly.
+breite Holztür
+= broad wooden door
+weiße Tür mit Haken
+= white door with a hook
+offene Lücke in der Hecke
+= open gap in the hedge
+Bogen mit Kletterrosen
+= arch of climbing roses
+schmale Lücke in der Hecke
+= narrow gap in the hedge
+offenes Gartentor mit Girlande
+= open garden gate with a garland
+Glastür mit Haken
+= glass door with a hook
+offenes Gartentor
+= open garden gate
+grünes Gartentor
+= green garden gate
+Holztor mit Kochlöffel als Griff
+= wooden gate with a wooden spoon for a handle
+weißes Gartentor
+= white garden gate
+Holztür mit dickem Vorhang
+= wooden door with a thick curtain
+niedriges Gartentor
+= low garden gate
+schmale Seitentür
+= narrow side door
+Lücke in der Hecke
+= Gap in the hedge
+Gartentor Nummer dreizehn
+= Garden gate number thirteen
+schiefes Gartentor
+= crooked garden gate
+Regal mit eingezogenen Gartenzwergen
+= Shelf of confiscated garden gnomes
+Altes Auto
+= Old car
+Rosenbeet
+= Rose bed
+Hinterste Rosenreihe
+= Furthest row of roses
+Großer Rosenkübel
+= Big rose tub
+Tomaten „Harald“ bis „Horst“
+= Tomatoes “Harald” to “Horst”
+Tomaten „Ilse“ bis „Inge“
+= Tomatoes “Ilse” to “Inge”
+Tomaten „Karin“ bis „Kurt“
+= Tomatoes “Karin” to “Kurt”
+Tomaten „Lotte“ bis „Ludwig“
+= Tomatoes “Lotte” to “Ludwig”
+Pflanztisch voller Töpfchen
+= Potting table full of little pots
+Minze
+= Mint
+Thymian
+= Thyme
+Koriander
+= Coriander
+Liegestuhl
+= Deckchair
+Topfpalme
+= Potted palm
+Rüdigers Kochplatte
+= Rüdiger’s hotplate
+Blühender Birnbaum
+= Pear tree in blossom
+Reihe mit Erdbeeren
+= Row of strawberries
+Rüdigers neuer Gartenteich
+= Rüdiger’s new garden pond
+Schild am Teich
+= Sign by the pond
+Frisch gestrichenes Bänkchen
+= Freshly painted little bench
+Blühender Kirschbaum
+= Cherry tree in blossom
+Gusseiserne Pumpe
+= Cast-iron pump
+Kompostkiste
+= Compost box
+Umgegrabenes Beet
+= Dug-over bed
+am Zwergenregal
+= by the shelf of gnomes
+an der hintersten Rosenreihe
+= by the furthest row of roses
+am großen Rosenkübel
+= by the big rose tub
+auf der Festwiese
+= on the party lawn
+bei Halm
+= next to Halm
+an der Hängematte
+= by the hammock
+am Ordnerregal
+= by the shelf of files
+an den Erdbeeren
+= by the strawberries
+am Teich
+= by the pond
+auf dem Weg am Schuppen
+= on the path by the shed
+am Bänkchen
+= by the little bench
+am Flieder
+= by the lilac
+am Beet
+= by the bed
+am Gartentor
+= by the garden gate
+an den Brennnesseln
+= by the nettles
+mitten in den Brennnesseln
+= in the middle of the nettles
+an der Pumpe
+= by the pump
+am Kompost
+= by the compost
+unter dem Kirschbaum
+= under the cherry tree
+Vorsitzende, nicht mehr vorläufig
+= In the chair, no longer for the time being
+Briefträger, wieder im Dienst
+= Postman, back on duty
+Zwölf Jahre alt, mit gelber Schaufel
+= Twelve years old, with a yellow shovel

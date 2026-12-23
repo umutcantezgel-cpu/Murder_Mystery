@@ -84,7 +84,10 @@ enum HandgriffArt {
   tischordnung,
 
   /// Karten in die Hand nehmen, und darauf kommen, dass sie zwei Seiten haben.
-  wenden;
+  wenden,
+
+  /// Ein Tier mit etwas Leckerem ans Ziel locken.
+  locken;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

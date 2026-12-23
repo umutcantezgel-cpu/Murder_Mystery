@@ -9149,6 +9149,68 @@ class LEn extends L {
   }
 
   @override
+  String handgriff_locken_hilfe(String name) {
+    return 'Tap a spot to put down a leaf. $name only looks straight ahead.';
+  }
+
+  @override
+  String handgriff_locken_blind(String name) {
+    return '$name can’t see that from there. Tap the leaf to pick it up again.';
+  }
+
+  @override
+  String handgriff_locken_beere(String name) {
+    return 'A strawberry! $name has forgotten everything else. You carry him back.';
+  }
+
+  @override
+  String handgriff_locken_neu(String name) {
+    return '$name is back at the start, acting as if nothing had happened.';
+  }
+
+  @override
+  String handgriff_locken_eilt(String name) {
+    return '$name is already hurrying.';
+  }
+
+  @override
+  String handgriff_locken_tipp(String name) {
+    return 'He can see that. And $name can’t see any strawberries from there.';
+  }
+
+  @override
+  String get handgriff_locken_vorn => 'Start over';
+
+  @override
+  String handgriff_locken_rest(int n) {
+    return '$n leaves';
+  }
+
+  @override
+  String handgriff_locken_feld(int reihe, int feld) {
+    return 'Row $reihe, square $feld: he would see a leaf here.';
+  }
+
+  @override
+  String get handgriff_beet_hilfe =>
+      'Drag each plant to a spot. Or tap the plant first, then the spot.';
+
+  @override
+  String handgriff_beet_platz(String name, int nummer) {
+    return '$name, spot $nummer';
+  }
+
+  @override
+  String handgriff_beet_stelle(int nummer) {
+    return 'Spot $nummer in the bed';
+  }
+
+  @override
+  String handgriff_beet_tipp(String name) {
+    return '$name: that’s the right spot.';
+  }
+
+  @override
   String get handgriff_tisch_hilfe =>
       'Drag everyone to a chair. Or tap the person first, then the chair.';
 
