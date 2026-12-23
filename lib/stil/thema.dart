@@ -182,6 +182,18 @@ class AkteStil {
     sigel: 'DH',
   );
 
+  /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
+  static const nachteinsatz = AkteStil(
+    id: 'nacht',
+    akzent: Color(0xFFFFC65C),
+    akzentHell: Color(0xFFFFE3A6),
+    hintergrund: Color(0xFF18234F),
+    nacht: Color(0xFF070A18),
+    signal: Color(0xFFFFC24A),
+    signalAuf: _dunkleSchrift,
+    sigel: 'NE',
+  );
+
   /// Schlosskeller: Kerzen auf altem Stein.
   static const schlosskeller = AkteStil(
     id: 'schlosskeller',
@@ -289,6 +301,7 @@ class AkteStil {
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
         'haelfte' => haelfte,
+        'nacht' => nachteinsatz,
         _ => kerzenmessing,
       };
 

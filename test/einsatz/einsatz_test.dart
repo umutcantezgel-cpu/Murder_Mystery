@@ -3,11 +3,18 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/einsatz/einsatz.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 
 import 'roboter.dart';
 
 void main() {
+  // Die Startseite kennt die Nächte nur aus dem Verzeichnis und springt damit in die nächste offene.
+  test('Das Verzeichnis nennt genau die Nächte, die es gibt', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    expect(await Einsaetze.kennungen(), [for (final a in hausAkten) ...einsaetzeVon(a).map((e) => e.id)]);
+  });
+
   final nur = Platform.environment['EINSATZ'];
   for (final akte in hausAkten) {
     final alle = einsaetzeVon(akte), en = einsaetzeVon(akte, sprache: 'en');

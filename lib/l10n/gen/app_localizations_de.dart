@@ -7123,7 +7123,18 @@ class LDe extends L {
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 
   @override
-  String get einsatz_plakat => 'Schleich dich nachts durch die Häuser';
+  String get einsatz_plakat => 'Alle schlafen. Fast alle.';
+
+  @override
+  String einsatz_umfang(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Nächte',
+      one: 'Eine Nacht',
+    );
+    return '$_temp0 zum Schleichen, allein';
+  }
 
   @override
   String get einsatz_titel => 'Nachteinsätze';

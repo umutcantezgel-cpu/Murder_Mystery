@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/tastatur.dart';
+import 'package:mordakte/ermittlung/bausteine.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/stil/fokus_rahmen.dart';
 import 'package:mordakte/stil/stil.dart';
 
@@ -72,6 +74,41 @@ void main() {
     expect((nr.value, zuFrueh), (3, 0), reason: 'Zweimal Eingabe');
     await t.pump(const Duration(seconds: 1));
     expect(_gewaehlt(), 'Weiter 3');
+  });
+
+  testWidgets('Ein Gespräch beginnt mit Tasten bei der ersten Frage, nicht beim Schließen', (t) async {
+    final getan = <String>[];
+    Widget fenster(int nr) => Localizations.override(
+      context: t.element(find.byType(Scaffold)),
+      locale: const Locale('de'),
+      delegates: L.localizationsDelegates,
+      child: ErmittlungsFenster(
+        key: ValueKey(nr),
+        titel: 'Julian',
+        onZu: () => getan.add('zu'),
+        kinder: [for (final f in const ['Frage 1', 'Frage 2']) WahlZeile(f, onTap: () => getan.add(f))],
+        knoepfe: [MKnopf(text: 'Zeigen', art: MKnopfArt.zweit, onPressed: () => getan.add('Zeigen'))],
+      ),
+    );
+    final nr = ValueNotifier(0);
+    await _zeigen(t, ValueListenableBuilder(valueListenable: nr, builder: (_, n, _) => n == 0 ? const SizedBox() : fenster(n)));
+    // Mit der Maus geöffnet: Die erste Pfeiltaste wählt die erste Frage.
+    nr.value = 1;
+    await t.pump();
+    await t.pump();
+    await _taste(t, LogicalKeyboardKey.arrowDown);
+    expect(_gewaehlt(), 'Frage 1');
+    // Mit Tasten geöffnet: Sie steht schon im Rahmen, die Eingabe fragt, statt zu schließen.
+    nr.value = 2;
+    await t.pump();
+    await t.pump();
+    expect(_gewaehlt(), 'Frage 1');
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect(getan, ['Frage 1']);
+    // Schließen bleibt mit den Pfeilen erreichbar.
+    await _taste(t, LogicalKeyboardKey.arrowUp);
+    await _taste(t, LogicalKeyboardKey.enter);
+    expect(getan, ['Frage 1', 'zu']);
   });
 
   testWidgets('Verschwindet der gedrückte Knopf, rückt die Wahl zum nächsten an seiner Stelle', (t) async {

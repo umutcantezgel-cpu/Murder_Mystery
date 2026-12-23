@@ -209,6 +209,15 @@ abstract final class Einsaetze {
   /// Alle Einsätze in der Sprache der App, in der Reihenfolge der Häuser.
   static Future<List<Einsatz>> laden([AssetBundle? bundle]) async => [for (final h in await haeuser(bundle)) ...h.naechte];
 
+  /// Kennungen aller Nächte in Spielfolge, ohne die Häuser selbst zu laden: genug für die Startseite.
+  static Future<List<String>> kennungen([AssetBundle? bundle]) async {
+    final j = jsonDecode(await (bundle ?? rootBundle).loadString('$_ordner/index.json')) as Map;
+    return [
+      for (final a in j['akten'] as List)
+        for (var n = 1; n <= (j['naechte'] as int); n++) '${a}_$n',
+    ];
+  }
+
   static Future<List<EinsatzHaus>> haeuser([AssetBundle? bundle]) {
     final b = bundle ?? rootBundle, ordner = sprache.value == 'de' ? _ordner : '$_ordner/${sprache.value}';
     Future<List<EinsatzHaus>> lies() async {
