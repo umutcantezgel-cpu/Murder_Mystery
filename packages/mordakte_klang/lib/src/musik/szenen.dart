@@ -30,6 +30,12 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_klimpern': (_klimpern, -24),
   'szene_nadeln': (_nadeln, -28),
   'szene_kuckuck': (_kuckuck, -22),
+  'szene_klingel': (_klingel, -22),
+  'szene_gong': (_gong, -19),
+  'szene_glas': (_glas, -24),
+  'szene_schere': (_schere, -25),
+  'szene_klick': (_klick, -23),
+  'szene_klirren': (_klirren, -25),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -314,4 +320,85 @@ Bus _kuckuck(KlangZufall z) {
   _stoss(p, z, 1.22, 0.4, 0.004, Filter.band(1000, q: 0.8));
   _moden(p, z, 1.22, 0.18, const [(520, 1, 0.05), (980, 0.6, 0.03)]);
   return _raum(p, raum: Raum.neu(0.5, vor: 0.007, dumpf: 0.6, samen: 939), hall: 0.3, nach: 0.7);
+}
+
+/// Türklingel aus Messing, zweimal gedreht: Ein Klöppel rattert an der Schale.
+Bus _klingel(KlangZufall z) {
+  final p = Float64List(_n(2.0));
+  for (final (ab, dauer) in const [(0.02, 0.42), (0.78, 0.55)]) {
+    for (var t = ab; t < ab + dauer; t += 0.046 + 0.006 * z.naechste()) {
+      final a = 0.16 * (0.7 + 0.3 * z.naechste());
+      _stoss(p, z, t, a, 0.0012, Filter.band(4600, q: 0.8));
+      _moden(p, z, t, a, const [(1870, 0.5, 0.5), (2790, 1, 0.42), (4410, 0.6, 0.26), (6230, 0.35, 0.15), (8350, 0.2, 0.08)]);
+    }
+  }
+  return _raum(p, raum: Raum.neu(0.9, vor: 0.01, dumpf: 0.5, samen: 941), hall: 0.35, nach: 0.9);
+}
+
+/// Der Gong ruft zum Dinner: weicher Schlägel, die hohen Töne blühen erst auf.
+Bus _gong(KlangZufall z) {
+  final p = Float64List(_n(3.6));
+  _stoss(p, z, 0.01, 0.35, 0.012, Filter.tief(420));
+  _moden(p, z, 0.01, 0.34, const [(104, 0.9, 5.5), (156, 1, 5.2), (207, 0.7, 4.6), (283, 0.6, 4.0), (342, 0.45, 3.6)]);
+  for (final (f, g, t60) in const [(437.0, 0.4, 3.0), (551.0, 0.34, 2.6), (688.0, 0.26, 2.2), (873.0, 0.22, 1.9), (1108.0, 0.16, 1.6), (1490.0, 0.12, 1.2), (2060.0, 0.07, 0.9)]) {
+    final w = zweiPi * f * (0.99 + 0.02 * z.naechste()) / musikRate, auf = 0.05 + f / 9000;
+    for (var i = 0; i < p.length; i++) {
+      final s = i / musikRate;
+      p[i] += 0.3 * g * (1 - math.exp(-s / auf)) * math.pow(10, -3 * s / t60) * math.sin(w * i * (1 + 0.0004 * math.sin(5 * s)));
+    }
+  }
+  // Jemand legt die Hand daran, ehe er von selbst verklingt.
+  for (var i = 0; i < p.length; i++) {
+    p[i] *= weich((3.6 - i / musikRate) / 2.2);
+  }
+  return _raum(p, raum: Raum.saal(), hall: 0.25, nach: 1.2);
+}
+
+/// Eine Gabel klopft ans Wasserglas: Jemand möchte etwas sagen.
+Bus _glas(KlangZufall z) {
+  final p = Float64List(_n(1.5));
+  for (final (ab, a) in const [(0.02, 0.8), (0.24, 1.0), (0.46, 0.9)]) {
+    _stoss(p, z, ab, 0.12 * a, 0.001, Filter.hoch(5200));
+    _moden(p, z, ab, 0.26 * a, const [(1640, 1, 0.7), (3890, 0.45, 0.35), (6720, 0.28, 0.2), (9800, 0.14, 0.1)]);
+  }
+  return _raum(p, raum: Raum.neu(0.8, vor: 0.009, dumpf: 0.5, samen: 942), hall: 0.28, nach: 0.7);
+}
+
+/// Eine kleine Schere arbeitet: drei Schnitte durch Papier.
+Bus _schere(KlangZufall z) {
+  final p = Float64List(_n(1.2));
+  for (final (ab, dauer) in const [(0.02, 0.17), (0.34, 0.15), (0.64, 0.24)]) {
+    final papier = Filter.band(3400, q: 0.7), stahl = Filter.band(7600, q: 1.4);
+    for (var i = 0; i < _n(dauer); i++) {
+      final s = i / musikRate, h = weich(s / 0.03) * weich((dauer - s) / 0.012), w = z.rauschen();
+      // Fasern reißen einzeln, darum knistert es.
+      p[_n(ab) + i] += h * (0.20 * papier.schritt(w) * (z.naechste() < 0.05 ? 3.0 : 1) + 0.16 * stahl.schritt(w));
+    }
+    _stoss(p, z, ab + dauer, 0.5, 0.0012, Filter.band(5200, q: 0.9));
+    _moden(p, z, ab + dauer, 0.12, const [(3120, 1, 0.09), (5260, 0.7, 0.06), (8140, 0.4, 0.04)]);
+  }
+  return _raum(p, raum: Raum.neu(0.4, vor: 0.005, dumpf: 0.5, samen: 943), hall: 0.18, nach: 0.4);
+}
+
+/// Ein Zahlenschloss gibt nach, der Deckel springt auf.
+Bus _klick(KlangZufall z) {
+  final p = Float64List(_n(0.7));
+  _stoss(p, z, 0.02, 0.5, 0.0015, Filter.band(2900, q: 0.8));
+  _moden(p, z, 0.02, 0.22, const [(1480, 1, 0.06), (2870, 0.8, 0.04), (4930, 0.5, 0.03)]);
+  _stoss(p, z, 0.11, 0.7, 0.0022, Filter.band(1900, q: 0.8));
+  _moden(p, z, 0.11, 0.3, const [(940, 1, 0.09), (2210, 0.7, 0.06), (3650, 0.4, 0.04)]);
+  // Der Deckel schlägt an.
+  _stoss(p, z, 0.27, 0.35, 0.006, Filter.band(620, q: 0.8));
+  _moden(p, z, 0.27, 0.16, const [(310, 1, 0.09), (590, 0.7, 0.06), (1130, 0.4, 0.04)]);
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.006, dumpf: 0.55, samen: 944), hall: 0.22, nach: 0.5);
+}
+
+/// Glas oder Porzellan stößt leise an.
+Bus _klirren(KlangZufall z) {
+  final p = Float64List(_n(0.9));
+  for (final (ab, a, h) in const [(0.02, 1.0, 1.0), (0.13, 0.5, 1.07), (0.21, 0.28, 0.96)]) {
+    _stoss(p, z, ab, 0.14 * a, 0.0008, Filter.hoch(5600));
+    _moden(p, z, ab, 0.24 * a, [(2310 * h, 1, 0.26), (3740 * h, 0.7, 0.18), (5980 * h, 0.45, 0.11), (8640 * h, 0.22, 0.06)]);
+  }
+  return _raum(p, raum: Raum.neu(0.6, vor: 0.008, dumpf: 0.5, samen: 945), hall: 0.24, nach: 0.5);
 }

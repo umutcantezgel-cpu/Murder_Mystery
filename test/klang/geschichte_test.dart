@@ -13,7 +13,9 @@ void main() {
         final b = kapitelKlang(akte, s, druck: 1);
         expect(da('musik_${b.musik}'), isTrue, reason: '$akte $s');
         if (b.zweispurig) expect(da('musik_${b.musik}_spannung'), isTrue, reason: '$akte $s');
-        if (b.wechsel != null) expect(da('musik_${b.wechsel}'), isTrue, reason: '$akte $s');
+        for (final w in b.wechsel) {
+          expect(da('musik_$w'), isTrue, reason: '$akte $s');
+        }
         if (b.atmosphaere != null) expect(da(b.atmosphaere!), isTrue, reason: '$akte $s');
       }
     }

@@ -39,9 +39,10 @@ def schleife(x, laenge):
     return np.tile(x, (laenge // len(x) + 1, 1))[:laenge]
 
 
-def mische(akte, ziel, folge, rate='160k', sprache='de'):
-    """[folge]: Wörter wie in der Befehlszeile oder Pfade zu fertigen Aufnahmen."""
-    zeit, stimmen, effekte = AUFTAKT, [], []
+def mische(akte, ziel, folge, rate='160k', sprache='de', musik=None, atmo=None):
+    """[folge]: Wörter wie in der Befehlszeile oder Pfade zu fertigen Aufnahmen. Ohne eigene [musik] und
+    [atmo] klingt die Akte. Vor einem Einsatz (`stich_…`) schweigt die Musik, bis er vorbei ist."""
+    zeit, stimmen, effekte, einsaetze = AUFTAKT, [], [], []
     for wort in folge:
         if isinstance(wort, Path):
             x = lies(wort)
@@ -49,6 +50,11 @@ def mische(akte, ziel, folge, rate='160k', sprache='de'):
             zeit += len(x) / RATE
         elif wort.replace('.', '', 1).isdigit():
             zeit += float(wort)
+        elif wort.startswith('stich_'):
+            x = lies(KLANG / f'musik/{wort}.ogg')
+            zeit = zeit if stimmen or einsaetze else 0.2
+            einsaetze.append((zeit, x))
+            zeit += len(x) / RATE * 0.7
         elif (KLANG / f'{wort}.ogg').exists():
             effekte.append((zeit, lies(KLANG / f'{wort}.ogg')))
             zeit += 0.7
@@ -67,11 +73,17 @@ def mische(akte, ziel, folge, rate='160k', sprache='de'):
         a = int(t * RATE)
         x = x[:laenge - a]
         ton[a:a + len(x)] += x * db(-7)
+    schweigt = np.zeros(laenge)
+    for t, x in einsaetze:
+        a = int(t * RATE)
+        x = x[:laenge - a]
+        ton[a:a + len(x)] += x * db(-4)
+        schweigt[a:a + int(len(x) * 0.7)] = 1
     # Musik und Atmosphäre: unter der Stimme zurück, davor und danach voll da.
-    pegel = db(-3 - 10 * weich(spricht, 0.9))
+    pegel = db(-3 - 10 * weich(spricht, 0.9)) * (1 - weich(schweigt, 0.6))
     rand = np.clip(np.arange(laenge) / RATE / 0.8, 0, 1) * np.clip((laenge - np.arange(laenge)) / RATE / (AUSKLANG - 1), 0, 1)
-    ton += schleife(lies(KLANG / f'musik/musik_{akte}.ogg'), laenge) * (pegel * rand)[:, None]
-    ton += schleife(lies(KLANG / f'musik/atmo_{ATMO[akte]}.ogg'), laenge) * (db(-4 - 5 * weich(spricht, 0.9)) * rand)[:, None]
+    ton += schleife(lies(KLANG / f'musik/musik_{musik or akte}.ogg'), laenge) * (pegel * rand)[:, None]
+    ton += schleife(lies(KLANG / f'musik/atmo_{atmo or ATMO[akte]}.ogg'), laenge) * (db(-4 - 5 * weich(spricht, 0.9)) * rand)[:, None]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(RATE), '-b:a', rate, ziel],
                    input=ton.astype('f4').tobytes(), check=True)
     print(ziel, f'{laenge / RATE:.0f} s')

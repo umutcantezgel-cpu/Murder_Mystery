@@ -8,9 +8,10 @@ import 'klang.dart';
 
 /// Die Stimmen eines Ermittlungskapitels, Zeile für Zeile. Alle Aufnahmen eines
 /// Kapitels liegen in einer einzigen Datei, dem Band
-/// (`assets/klang/stimme/kapitel/<kapitel>.band`, gepackt von
+/// (`assets/klang/stimme/<kapitel>/zeilen.band`, gepackt von
 /// `werkstatt/stimme.py baender`): vier Byte Länge des Verzeichnisses, das
-/// Verzeichnis `{Prüfsumme: [Anfang, Länge, ms]}`, dahinter die Aufnahmen.
+/// Verzeichnis `{Prüfsumme: [Anfang, Länge, ms, Geräusche]}`, dahinter die
+/// Aufnahmen. Geräusche fallen wie in den Szenen der Akten ([Einsatz]).
 ///
 /// Eine Aufnahme gilt nur für ihre Person und ihren Wortlaut. Fehlt sie, bleibt
 /// die Zeile stumm, und wer spielt, liest selbst ([lesezeit]).
@@ -22,7 +23,7 @@ class Kapitelstimme extends ChangeNotifier {
 
   final String kapitel;
   final Uint8List _band;
-  final Map<int, (int ab, int laenge, int ms)> _zeilen;
+  final Map<int, (int ab, int laenge, int ms, List<Einsatz> klaenge)> _zeilen;
   final int _ab;
 
   int _auftrag = 0;
@@ -32,7 +33,7 @@ class Kapitelstimme extends ChangeNotifier {
   /// Datei des Bands in der Sprache der App.
   static String datei(String kapitel) {
     final sprache = Aufnahmen.instanz.sprache;
-    return 'assets/klang/stimme/${sprache == 'de' ? '' : '$sprache/'}kapitel/$kapitel.band';
+    return 'assets/klang/stimme/${sprache == 'de' ? '' : '$sprache/'}$kapitel/zeilen.band';
   }
 
   /// Holt das Band zu [kapitel] (`ravensmoor_01`).
@@ -51,7 +52,8 @@ class Kapitelstimme extends ChangeNotifier {
     final kopf = ByteData.sublistView(band).getUint32(0, Endian.little);
     final roh = jsonDecode(utf8.decode(Uint8List.sublistView(band, 4, 4 + kopf))) as Map<String, dynamic>;
     return Kapitelstimme._(kapitel, band, {
-      for (final MapEntry(:key, value: [int ab, int laenge, int ms]) in roh.entries) int.parse(key): (ab, laenge, ms),
+      for (final MapEntry(:key, value: [int ab, int laenge, int ms, ...rest]) in roh.entries)
+        int.parse(key): (ab, laenge, ms, [if (rest case [final List<Object?> klaenge]) ...klaenge.map(einsatzAus)]),
     }, 4 + kopf);
   }
 
@@ -70,7 +72,7 @@ class Kapitelstimme extends ChangeNotifier {
 
   /// So lange dauert die Zeile: die Aufnahme, sonst die Zeit zum Lesen.
   Duration dauer(String? wer, String text) => switch (_zeilen[_summe(wer, text)]) {
-        (_, _, final ms) => Duration(milliseconds: ms),
+        (_, _, final ms, final klaenge) => Duration(milliseconds: klaenge.fold(ms, (summe, e) => summe + e.halt)),
         null => lesezeit(text),
       };
 
@@ -88,11 +90,11 @@ class Kapitelstimme extends ChangeNotifier {
       _still();
       return false;
     }
-    final (ab, laenge, _) = zeile;
+    final (ab, laenge, _, klaenge) = zeile;
     _spricht = summe;
     notifyListeners();
     Klang.instanz.stimmeSpricht(true);
-    final fertig = await Klang.instanz.sprichDaten('$kapitel/$summe', Uint8List.sublistView(_band, _ab + ab, _ab + ab + laenge));
+    final fertig = await Klang.instanz.sprichDaten('$kapitel/$summe', Uint8List.sublistView(_band, _ab + ab, _ab + ab + laenge), einsaetze: klaenge);
     if (auftrag != _auftrag) return false;
     _spricht = null;
     Klang.instanz.stimmeSpricht(false);
