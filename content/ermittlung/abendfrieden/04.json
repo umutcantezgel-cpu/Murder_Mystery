@@ -1175,7 +1175,9 @@
    "text": [
     "Er geht langsam, und er hört gut. Wer jahrelang auf Fische gewartet hat, bemerkt jede Welle."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Lass ihm viel Vorsprung. An der Laubentür dreht er sich um."
+   ],
    "geloest": [],
    "gang": {
     "art": "folgen",
@@ -1225,8 +1227,13 @@
    "text": [
     "Links die „Blattlaus“, rechts das Protokoll. Welche beiden Merkmale haben sie gemeinsam?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Achte nicht auf den Inhalt. Achte auf die Buchstaben selbst.",
+    "Ein Buchstabe steht zu hoch. Und ein Satzzeichen schlägt zu fest zu."
+   ],
+   "geloest": [
+    "Dieselbe Maschine, dieselben Finger. Und hinter jedem dritten Satz jemand, der sich freut."
+   ],
    "loesung": [
     1,
     3

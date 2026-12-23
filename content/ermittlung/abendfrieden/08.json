@@ -1456,8 +1456,13 @@
    "text": [
     "Wie hat Halm seine Zettel kleiner gemacht? Zwei Beobachtungen stimmen."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fahr mit dem Finger darüber. So wie im August, aber diesmal mit Absicht.",
+    "Er hat angelegt und gerissen. Such nach dem Lineal und nach dem Pelz."
+   ],
+   "geloest": [
+    "Anlegen, Punkt machen, abreißen. Vierhundertmal. Er hatte nicht einmal eine Schere im Haus."
+   ],
    "loesung": [
     0,
     2
@@ -1559,8 +1564,14 @@
    "text": [
     "Hannes schiebt die Schüsseln zur Seite. Du legst sieben Zettel auf den Tisch. Bring sie in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Es fängt im Juli an, mit jemandem, der sehr gründlich liest.",
+    "Der Zettel muss erst fort sein, bevor ihn jemand schneiden kann.",
+    "Dame, Brief, Zettel, Schere, Hilde, Walter, Jutta."
+   ],
+   "geloest": [
+    "Sieben Zettel im Schnee, und niemand sagt etwas. Nur Kasimirs Laterne summt ein wenig."
+   ],
    "gibt": [
     "af_weg_blatt"
    ],

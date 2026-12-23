@@ -1470,7 +1470,9 @@
    "text": [
     "Vier Leute gehen durch den Zug. Welcher Schritt gehört wem?"
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Wer von den vieren hat immer ein Lied im Kopf?"
+   ],
    "geloest": [],
    "links": [
     "Gräfin Orlowa",
@@ -1496,7 +1498,9 @@
    "art": "handgriff",
    "titel": "Siebenundvierzig Firmen",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Das Kleingedruckte steht immer unten."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Siebenundvierzig Firmen",
@@ -1584,7 +1588,10 @@
    "text": [
     "Welche Uhr macht welchen Fehler?"
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Beginne mit der Uhr, die richtig geht.",
+    "Zu spät kommt, wessen Uhr nachgeht."
+   ],
    "geloest": [],
    "links": [
     "Die Uhr im Salonwagen",
@@ -1612,7 +1619,9 @@
     "Lindqvist und Ruby stehen am Klavier. Sie haben dich nicht bemerkt."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Er hat ihr eine gute Nachricht versprochen. Sie hat dabei ausgesehen wie jemand, der eine Rechnung bekommt."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "am_klavier",

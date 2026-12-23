@@ -1309,6 +1309,10 @@
      "auftakt": [
       {
        "wer": "secretary",
+       "text": "Die andere Hälfte habe ich gelesen."
+      },
+      {
+       "wer": "secretary",
        "text": "Fragen Sie nur. Ich antworte auf Fragen."
       }
      ],
@@ -1365,6 +1369,10 @@
    "falsch": [
     {
      "wer": "secretary",
+     "text": "Das ist kein Widerspruch."
+    },
+    {
+     "wer": "secretary",
      "text": "Danach haben Sie nicht gefragt."
     }
    ],
@@ -1387,7 +1395,9 @@
    "art": "handgriff",
    "titel": "Was hält er fest?",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Unter dem Lichtkegel glitzert es an zwei Stellen."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Was hält er fest?",
@@ -1448,7 +1458,9 @@
    "art": "handgriff",
    "titel": "Die Scheibe mit dem Sprung",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Der Splitter fehlt am Sprung, nicht am Boden."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Die Scheibe mit dem Sprung",
@@ -1497,7 +1509,9 @@
    "art": "handgriff",
    "titel": "Was stand auf dem Blatt darüber?",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Halt die Lampe flach über das Papier."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Was stand auf dem Blatt darüber?",
@@ -1563,7 +1577,9 @@
    "art": "handgriff",
    "titel": "Wer war heute Nacht hier draußen?",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Es sind zwei, und einer davon trägt keine Schuhe."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Wer war heute Nacht hier draußen?",
@@ -1613,7 +1629,9 @@
     "Doktor Szabó und Ruby stehen am Kleiderschrank. Bleib in Deckung."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Es gibt also einen Pass, über den man nicht spricht. Und vielleicht noch etwas."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "am_kleiderschrank_schlafwagen",
@@ -1657,7 +1675,10 @@
    "text": [
     "Bring deine Notizen in die richtige Reihenfolge."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Nagl fuhr um Mitternacht. Morel brachte den Tee um zwanzig nach zwölf.",
+    "Greta tippte bis halb eins. Erst danach klopfte jemand, und um fünf vor eins kam der Ruck."
+   ],
    "geloest": [],
    "teile": [
     "Skier klappern. Nagl fährt ins Tal.",
@@ -1674,7 +1695,9 @@
    "art": "handgriff",
    "titel": "Zu ordentlich",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Auf dem Papier ist eine Farbe, die nur eine Person an den Fingern hat."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Zu ordentlich",

@@ -1403,8 +1403,14 @@
    "text": [
     "Vier Beobachtungen, zwei Wachse. Ordne jeder Beobachtung zu, woher sie kommt."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Möbelwachs reibt man ein. Kerzenwachs tropft.",
+    "Die Dose heißt „Eiche dunkel“. Und an einem Handschuh reibt man, man tropft nicht.",
+    "Braun gehört zur Dose, rot zu den Kerzen, eingerieben zum Handschuh, getropft zum Boden."
+   ],
+   "geloest": [
+    "Du hältst den Handschuh hoch, damit ihn alle sehen. „Braun“, sagst du. Neunzehn Leute sehen auf ihre Schuhe."
+   ],
    "gibt": [
     "f_wachsprobe"
    ],
@@ -1428,8 +1434,14 @@
    "text": [
     "Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zuerst holte er Eis, danach wurde es dunkel.",
+    "Der Ruß zeigt: Auf der Bank saß er erst ganz zum Schluss.",
+    "Bogentür, Eiskübel, Buffettisch, Bank. In dieser Reihenfolge."
+   ],
+   "geloest": [
+    "Kein Strich deiner Zeichnung geht zur linken Seite der Theke."
+   ],
    "gibt": [
     "f_olli_weg"
    ],
@@ -1453,8 +1465,13 @@
    "text": [
     "Herr Schneider nimmt jedes Ding in die Faust und zieht daran. Er sagt: „Nicht rund. Nicht glatt. Nicht dünn. Breit wie drei Finger, und man spürt die Fäden.“ Was gibst du ihm noch einmal?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Nicht rund: also keine Kordel. Nicht glatt: also kein Leder.",
+    "Etwas Breites, Gewebtes, das man über der Schulter trägt."
+   ],
+   "geloest": [
+    "Er zieht. Dann hält er inne. „Das“, sagt er leise. „Das war es. So eins. Nur weicher. Und am anderen Ende hat jemand gezogen, der nicht loslassen konnte.“"
+   ],
    "loesung": [
     4
    ],
