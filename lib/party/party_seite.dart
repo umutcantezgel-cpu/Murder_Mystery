@@ -121,23 +121,22 @@ class PartyAblauf extends StatelessWidget {
   final VoidCallback? onEnde;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => AbendMusik(sitzung: sitzung, child: _abschnitte(context));
+
+  Widget _abschnitte(BuildContext context) {
     final s = sitzung;
     return AkteThema(
       akte: s.daten.fall,
-      child: AbendMusik(
-        sitzung: s,
-        child: ListenableBuilder(
-          listenable: s,
-          builder: (context, _) => MAbschnittswechsel(
-            child: KeyedSubtree(
-              // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
-              key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
-              // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
-              child: MRahmenBeilage(
-                beilage: FallBeilage(sitzung: s),
-                child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
-              ),
+      child: ListenableBuilder(
+        listenable: s,
+        builder: (context, _) => MAbschnittswechsel(
+          child: KeyedSubtree(
+            // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
+            key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
+            // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
+            child: MRahmenBeilage(
+              beilage: FallBeilage(sitzung: s),
+              child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
             ),
           ),
         ),

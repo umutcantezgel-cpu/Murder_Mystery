@@ -243,7 +243,7 @@ void main() {
   testWidgets('Profil: 320 px, doppelte Schrift, kein Wort geteilt (Klassen, Hüte, Erfolge)', (tester) async {
     // Mit Erfahrung, damit die Hüte ihre Namen tragen (gesperrte nennen den Rang).
     final state = await oeffnen(tester, Routes.profile, xp: 1450);
-    for (final text in ['Forensikerin', 'Melone', 'Meisterkombinierer']) {
+    for (final text in ['Forensikerin', 'Melone', 'Stammkundschaft']) {
       expect(find.text(text, skipOffstage: false), findsWidgets, reason: text);
     }
     keinWortGeteilt(tester, find.byType(RollFlaeche));

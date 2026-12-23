@@ -101,6 +101,14 @@ abstract final class GameIcons {
     'ghost_helper' => Icons.blur_circular_rounded,
     'online' => Icons.public_rounded,
     'combos10' => Icons.hub_rounded,
+    'geloest3' => Icons.gavel_rounded,
+    'justizirrtum' => Icons.balance_rounded,
+    'abstecher' => Icons.alt_route_rounded,
+    'solo' => Icons.person_rounded,
+    'lang' => Icons.nightlight_round,
+    'alle_enden' => Icons.grid_view_rounded,
+    'karten25' => Icons.style_rounded,
+    'abende10' => Icons.local_cafe_rounded,
     _ => Icons.emoji_events_rounded,
   };
 

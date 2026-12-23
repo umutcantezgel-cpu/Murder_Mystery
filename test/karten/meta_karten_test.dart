@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/meta/progression.dart';
 import 'package:mordakte_core/runden.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -194,5 +195,45 @@ void main() {
     expect(m.gebuchteAbende.first, 'abend-5');
     expect(m.gebuchteAbende.last, 'abend-54');
     expect(m.xp, 55 * 200);
+  });
+
+  test('Abende zählen für Dienstakte und Erfolge, jeder Erfolg kommt einmal', () async {
+    AbendErgebnis abend(String ende, {String akte = 'schlosskeller', Set<String> funde = const {}}) => AbendErgebnis(
+          akte: akte,
+          salz: 'salz-$akte-$ende',
+          spielerId: 'me',
+          rolle: null,
+          pfad: 'ahmet',
+          anklageRichtig: ende == 'ende_meister' || ende == 'ende_teilerfolg',
+          ende: ende,
+          abstecherFunde: funde,
+        );
+    SharedPreferences.setMockInitialValues({});
+    final m = await MetaStore.load();
+    const alle = {'schlosskeller', 'ravensmoor'};
+    AbendBelohnung buche(String id, AbendErgebnis e, [AbendUmstand u = const AbendUmstand()]) =>
+        m.verbucheAbend(abendId: id, ergebnis: e, katalog: katalog, umstand: u, alleAkten: alle);
+
+    expect(buche('1', abend('ende_justizirrtum'), const AbendUmstand(solo: true)).erfolge, ['first_case', 'justizirrtum', 'solo']);
+    expect(buche('2', abend('ende_meister', funde: {'x'}), const AbendUmstand(online: true, lang: true)).erfolge, ['perfect', 'abstecher', 'online', 'lang']);
+    expect(buche('2', abend('ende_meister')).erfolge, ['perfect', 'abstecher', 'online', 'lang'], reason: 'dieselbe Belohnung noch einmal gezeigt');
+    expect(buche('3', abend('ende_eskalation')).erfolge, isEmpty);
+    expect(buche('4', abend('ende_teilerfolg')).erfolge, ['alle_enden']);
+    expect(buche('5', abend('ende_teilerfolg', akte: 'ravensmoor')).erfolge, ['geloest3', 'all_scenarios']);
+    expect((m.stat('cases'), m.stat('solved'), m.stat('perfect'), m.gespielteAkten, m.erreichteEnden), (5, 3, 1, 2, 5));
+
+    final prefs = await SharedPreferences.getInstance();
+    SharedPreferences.setMockInitialValues({for (final k in prefs.getKeys()) k: prefs.get(k)!});
+    final n = await MetaStore.load();
+    expect(n.achievements, m.achievements);
+    expect(n.stat('cases'), 5);
+  });
+
+  test('Ein neuer Rang nennt, was er freischaltet', () {
+    final m = MetaStore.memory();
+    expect(m.verbucheAbend(abendId: '1', ergebnis: rollenAbend, katalog: katalog).freigeschaltet, isEmpty);
+    final b = m.verbucheAbend(abendId: '2', ergebnis: rollenAbend, katalog: katalog);
+    expect(b.rangAufstieg, isTrue);
+    expect([for (final u in b.freigeschaltet) '${u.kind}:${u.id}'], containsAll(['hat:bowler', 'coat:4']));
   });
 }

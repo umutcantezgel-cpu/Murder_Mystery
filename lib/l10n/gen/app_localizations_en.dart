@@ -1595,6 +1595,66 @@ class LEn extends L {
   String get stat_best_streak => 'Best streak';
 
   @override
+  String get stat_abende => 'Evenings';
+
+  @override
+  String get stat_akten => 'Cases';
+
+  @override
+  String get stat_enden => 'Endings';
+
+  @override
+  String get stat_karten => 'Cards';
+
+  @override
+  String get ach_geloest3 => 'Three for Three';
+
+  @override
+  String get ach_geloest3_desc => 'Accuse the right person on three evenings.';
+
+  @override
+  String get ach_justizirrtum => 'Even Inspectors Make Mistakes';
+
+  @override
+  String get ach_justizirrtum_desc => 'Accuse the wrong person.';
+
+  @override
+  String get ach_abstecher => 'Worth the Detour';
+
+  @override
+  String get ach_abstecher_desc => 'Bring something back from a side trip.';
+
+  @override
+  String get ach_solo => 'Lone Wolf';
+
+  @override
+  String get ach_solo_desc => 'Finish an evening all on your own.';
+
+  @override
+  String get ach_lang => 'Long Night';
+
+  @override
+  String get ach_lang_desc => 'Play a long evening to the very end.';
+
+  @override
+  String get ach_alle_enden => 'Every Which Way';
+
+  @override
+  String get ach_alle_enden_desc => 'Reach all four endings in one case.';
+
+  @override
+  String get ach_karten25 => 'Bulging Album';
+
+  @override
+  String get ach_karten25_desc => 'Collect 25 different cards.';
+
+  @override
+  String get ach_abende10 => 'Regular Customer';
+
+  @override
+  String get ach_abende10_desc => 'Finish ten evenings.';
+
+  @override
   String get ach_first_case => 'First file';
 
   @override
@@ -1628,7 +1688,7 @@ class LEn extends L {
   String get ach_all_scenarios => 'All files closed';
 
   @override
-  String get ach_all_scenarios_desc => 'Solve every scenario at least once.';
+  String get ach_all_scenarios_desc => 'Solve every case at least once.';
 
   @override
   String get ach_streak5 => 'A regular at headquarters';
@@ -2628,6 +2688,14 @@ class LEn extends L {
   @override
   String abend_belohnung_rang_semantik(String rang) {
     return 'New rank: $rang';
+  }
+
+  @override
+  String get abend_belohnung_erfolge => 'New Achievements';
+
+  @override
+  String abend_belohnung_garderobe(String sachen) {
+    return 'New in your profile: $sachen';
   }
 
   @override

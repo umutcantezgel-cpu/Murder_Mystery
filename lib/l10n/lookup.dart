@@ -288,6 +288,14 @@ extension LLookup on L {
     'ghost_helper' => ach_ghost_helper,
     'online' => ach_online,
     'combos10' => ach_combos10,
+    'geloest3' => ach_geloest3,
+    'justizirrtum' => ach_justizirrtum,
+    'abstecher' => ach_abstecher,
+    'solo' => ach_solo,
+    'lang' => ach_lang,
+    'alle_enden' => ach_alle_enden,
+    'karten25' => ach_karten25,
+    'abende10' => ach_abende10,
     _ => id,
   };
 
@@ -302,6 +310,14 @@ extension LLookup on L {
     'ghost_helper' => ach_ghost_helper_desc,
     'online' => ach_online_desc,
     'combos10' => ach_combos10_desc,
+    'geloest3' => ach_geloest3_desc,
+    'justizirrtum' => ach_justizirrtum_desc,
+    'abstecher' => ach_abstecher_desc,
+    'solo' => ach_solo_desc,
+    'lang' => ach_lang_desc,
+    'alle_enden' => ach_alle_enden_desc,
+    'karten25' => ach_karten25_desc,
+    'abende10' => ach_abende10_desc,
     _ => '',
   };
 }

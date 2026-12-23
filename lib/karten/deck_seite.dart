@@ -10,6 +10,7 @@ import '../stil/mappe/material.dart' show ManilaMaler;
 import '../stil/stil.dart';
 import 'katalog_laden.dart';
 import 'widgets/karten_ansicht.dart';
+import 'widgets/karten_schau.dart';
 
 /// Geladene Daten des Deck-Baus.
 class _Daten {
@@ -35,11 +36,35 @@ class _DeckSeiteState extends State<DeckSeite> {
   late final MetaStore _meta = context.read<MetaStore>();
   late Future<_Daten> _laden = _ladeDaten();
   String? _hinweis;
+  _Daten? _daten;
+
+  /// Karte unter dem Zeiger oder der Tastenwahl; sie liegt auf der Doppelseite links groß.
+  final _blick = ValueNotifier<String?>(null);
+
+  @override
+  void dispose() {
+    _blick.dispose();
+    super.dispose();
+  }
 
   Future<_Daten> _ladeDaten() async {
     final katalog = await kartenBereit(_meta);
-    return _Daten(katalog, await ladeAlleKartenFiguren(katalog));
+    final daten = _Daten(katalog, await ladeAlleKartenFiguren(katalog));
+    if (mounted) setState(() => _daten = daten);
+    return daten;
   }
+
+  /// Die angesehene Karte, sonst die erste im Deck.
+  Widget _schau(_Daten d) => ValueListenableBuilder<String?>(
+        valueListenable: _blick,
+        builder: (context, blick, _) {
+          final meta = context.watch<MetaStore>();
+          final def = (blick == null ? null : d.katalog[blick]) ?? [for (final id in meta.deck) ?d.katalog[id]].firstOrNull;
+          if (def == null) return const SizedBox.shrink();
+          final figur = kartenFigurVon(d.figuren, def);
+          return KartenSchau(def: def, figur: figur, figurName: kartenFigurName(L.of(context), def.figur, figur), anzahl: meta.kartenAnzahl(def.id));
+        },
+      );
 
   void _zurueck() {
     if (context.canPop()) {
@@ -86,6 +111,7 @@ class _DeckSeiteState extends State<DeckSeite> {
       body: MRahmen(
         titel: l.karten_deck_titel,
         untertitel: l.karten_deck_text,
+        linkeSpalte: _daten != null && MRahmen.doppelseite(context) ? _schau(_daten!) : null,
         aktionen: [MKnopf(text: l.karten_deck_fertig, icon: Icons.check_rounded, onPressed: _zurueck)],
         child: FutureBuilder<_Daten>(
           future: _laden,
@@ -114,7 +140,13 @@ class _DeckSeiteState extends State<DeckSeite> {
             if (d == null) {
               return Padding(padding: const EdgeInsets.symmetric(vertical: MMass.s32), child: Text(l.karten_laedt, textAlign: TextAlign.center, style: t.leise));
             }
-            return _Bau(daten: d, hinweis: _hinweis, onTipp: (k) => _tippe(d, k));
+            return NotificationListener<KartenBlickMeldung>(
+              onNotification: (m) {
+                _blick.value = m.nach(_blick.value);
+                return true;
+              },
+              child: _Bau(daten: d, hinweis: _hinweis, onTipp: (k) => _tippe(d, k)),
+            );
           },
         ),
       ),
@@ -197,12 +229,15 @@ class _Bau extends StatelessWidget {
                 for (final k in eigene)
                   SizedBox(
                     width: breite,
-                    child: _Auswahl(
-                      def: k,
-                      figur: kartenFigurVon(daten.figuren, k),
-                      imDeck: deck.any((d) => d.id == k.id),
-                      anzahl: meta.kartenAnzahl(k.id),
-                      onTipp: onTipp,
+                    child: KartenBlick(
+                      id: k.id,
+                      child: _Auswahl(
+                        def: k,
+                        figur: kartenFigurVon(daten.figuren, k),
+                        imDeck: deck.any((d) => d.id == k.id),
+                        anzahl: meta.kartenAnzahl(k.id),
+                        onTipp: onTipp,
+                      ),
                     ),
                   ),
               ],
@@ -377,10 +412,13 @@ class _Platz extends StatelessWidget {
       label: '$platz: ${l.karten_deck_entfernen(k.titel)}',
       onTap: () => onTipp(k),
       excludeSemantics: true,
-      child: MTipp(
-        key: ValueKey('deck-platz-${k.id}'),
-        onTap: () => onTipp(k),
-        child: KartenKarte(def: k, figur: kartenFigurVon(figuren, k)),
+      child: KartenBlick(
+        id: k.id,
+        child: MTipp(
+          key: ValueKey('deck-platz-${k.id}'),
+          onTap: () => onTipp(k),
+          child: KartenKarte(def: k, figur: kartenFigurVon(figuren, k)),
+        ),
       ),
     );
   }

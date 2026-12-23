@@ -2833,6 +2833,126 @@ abstract class L {
   /// **'Beste Serie'**
   String get stat_best_streak;
 
+  /// No description provided for @stat_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Abende'**
+  String get stat_abende;
+
+  /// No description provided for @stat_akten.
+  ///
+  /// In de, this message translates to:
+  /// **'Akten'**
+  String get stat_akten;
+
+  /// No description provided for @stat_enden.
+  ///
+  /// In de, this message translates to:
+  /// **'Enden'**
+  String get stat_enden;
+
+  /// No description provided for @stat_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten'**
+  String get stat_karten;
+
+  /// No description provided for @ach_geloest3.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Treffer'**
+  String get ach_geloest3;
+
+  /// No description provided for @ach_geloest3_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Überführe an drei Abenden die richtige Person.'**
+  String get ach_geloest3_desc;
+
+  /// No description provided for @ach_justizirrtum.
+  ///
+  /// In de, this message translates to:
+  /// **'Auch Kommissare irren'**
+  String get ach_justizirrtum;
+
+  /// No description provided for @ach_justizirrtum_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Klage die falsche Person an.'**
+  String get ach_justizirrtum_desc;
+
+  /// No description provided for @ach_abstecher.
+  ///
+  /// In de, this message translates to:
+  /// **'Umwege lohnen sich'**
+  String get ach_abstecher;
+
+  /// No description provided for @ach_abstecher_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring von einem Abstecher etwas mit.'**
+  String get ach_abstecher_desc;
+
+  /// No description provided for @ach_solo.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzelgänger'**
+  String get ach_solo;
+
+  /// No description provided for @ach_solo_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe einen Abend ganz allein ab.'**
+  String get ach_solo_desc;
+
+  /// No description provided for @ach_lang.
+  ///
+  /// In de, this message translates to:
+  /// **'Lange Nacht'**
+  String get ach_lang;
+
+  /// No description provided for @ach_lang_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiele einen langen Abend bis zum Schluss.'**
+  String get ach_lang_desc;
+
+  /// No description provided for @ach_alle_enden.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Wahrheiten'**
+  String get ach_alle_enden;
+
+  /// No description provided for @ach_alle_enden_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erreiche in einer Akte alle vier Enden.'**
+  String get ach_alle_enden_desc;
+
+  /// No description provided for @ach_karten25.
+  ///
+  /// In de, this message translates to:
+  /// **'Dickes Sammelalbum'**
+  String get ach_karten25;
+
+  /// No description provided for @ach_karten25_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Sammle 25 verschiedene Karten.'**
+  String get ach_karten25_desc;
+
+  /// No description provided for @ach_abende10.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammkundschaft'**
+  String get ach_abende10;
+
+  /// No description provided for @ach_abende10_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe zehn Abende ab.'**
+  String get ach_abende10_desc;
+
   /// No description provided for @ach_first_case.
   ///
   /// In de, this message translates to:
@@ -2902,7 +3022,7 @@ abstract class L {
   /// No description provided for @ach_all_scenarios_desc.
   ///
   /// In de, this message translates to:
-  /// **'Löse jedes Szenario mindestens einmal.'**
+  /// **'Löse jede Akte mindestens einmal.'**
   String get ach_all_scenarios_desc;
 
   /// No description provided for @ach_streak5.
@@ -4590,6 +4710,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Neuer Rang: {rang}'**
   String abend_belohnung_rang_semantik(String rang);
+
+  /// No description provided for @abend_belohnung_erfolge.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Erfolge'**
+  String get abend_belohnung_erfolge;
+
+  /// No description provided for @abend_belohnung_garderobe.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Profil: {sachen}'**
+  String abend_belohnung_garderobe(String sachen);
 
   /// No description provided for @abend_belohnung_bereits.
   ///
