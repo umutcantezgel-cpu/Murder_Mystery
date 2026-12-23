@@ -6655,6 +6655,16 @@ class LEn extends L {
   String get geschichte_weiterhoeren => 'Keep listening';
 
   @override
+  String get geschichte_einschalten => 'Turn on the radio';
+
+  @override
+  String get geschichte_lieber_lesen => 'Read it instead';
+
+  @override
+  String get geschichte_radio_bereit =>
+      'The radio is ready. The owl is waiting.';
+
+  @override
   String get geschichte_marlies_fragt => 'Marlies asks';
 
   @override

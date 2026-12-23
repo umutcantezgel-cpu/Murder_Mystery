@@ -11275,6 +11275,24 @@ abstract class L {
   /// **'Weiter zuhören'**
   String get geschichte_weiterhoeren;
 
+  /// Nachtradio: startet die Sendung
+  ///
+  /// In de, this message translates to:
+  /// **'Radio einschalten'**
+  String get geschichte_einschalten;
+
+  /// Nachtradio: zeigt die ganze Mitschrift, ohne zu hören
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber lesen'**
+  String get geschichte_lieber_lesen;
+
+  /// Nachtradio: steht im leeren Blatt, bevor die Sendung läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Das Radio steht bereit. Die Eule wartet.'**
+  String get geschichte_radio_bereit;
+
   /// Nachtradio: Zeile über der Frage, was gefehlt hat
   ///
   /// In de, this message translates to:

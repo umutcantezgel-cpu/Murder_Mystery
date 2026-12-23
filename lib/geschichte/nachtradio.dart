@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../klang/geschichte.dart';
+import '../klang/nachtradio.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
@@ -49,8 +50,8 @@ class Radiofolge {
   }
 }
 
-/// Eine Folge anhören (Route `/geschichte/radio/<nr>`): Die Sendung läuft Absatz für Absatz,
-/// danach fragt Marlies, was gefehlt hat.
+/// Eine Folge anhören (Route `/geschichte/radio/<nr>`): Die Sendung läuft, die Mitschrift wächst mit.
+/// Wer eine Zeile antippt, hört sie noch einmal. Danach fragt Marlies, was gefehlt hat.
 class NachtradioSeite extends StatefulWidget {
   const NachtradioSeite({super.key, required this.nr});
 
@@ -61,84 +62,143 @@ class NachtradioSeite extends StatefulWidget {
 }
 
 class _NachtradioSeiteState extends State<NachtradioSeite> {
-  late final Future<Radiofolge?> _folge = Radiofolge.laden().then((l) => l.where((f) => f.nr == widget.nr).firstOrNull);
-  int _bis = 1;
+  Radiofolge? _folge;
+  Nachtradio? _sendung;
+  bool _fertigGeladen = false;
+  final _aktuell = GlobalKey();
+  int _zuletzt = -1;
 
   @override
   void initState() {
     super.initState();
     // Der Folge zu Akte n fehlt der n-te Ton der Erkennungsmelodie.
     Kapitelton.nachtradio(widget.nr >= 1 && widget.nr <= 8 ? widget.nr : null);
+    _laden();
   }
 
-  void _weiter(Radiofolge f) {
-    setState(() => _bis++);
-    if (_bis >= f.zeilen.length) context.read<MetaStore>().setzeGeschichte(f.gehoert);
+  Future<void> _laden() async {
+    final folge = (await Radiofolge.laden()).where((f) => f.nr == widget.nr).firstOrNull;
+    final sendung = folge == null ? null : await Nachtradio.laden(folge.nr, zeilen: folge.zeilen);
+    if (!mounted) return sendung?.dispose();
+    sendung?.addListener(_weiter);
+    setState(() {
+      _folge = folge;
+      _sendung = sendung;
+      _fertigGeladen = true;
+    });
+  }
+
+  @override
+  void dispose() {
+    _sendung?.dispose();
+    super.dispose();
+  }
+
+  void _weiter() {
+    final s = _sendung!;
+    if (s.zuEnde) context.read<MetaStore>().setzeGeschichte(_folge!.gehoert);
+    if (s.zeile != _zuletzt) {
+      _zuletzt = s.zeile;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _zeigen());
+    }
+    setState(() {});
+  }
+
+  /// Hält die gesprochene Zeile im Bild.
+  void _zeigen() {
+    final hier = _aktuell.currentContext;
+    if (hier == null || !hier.mounted) return;
+    Scrollable.ensureVisible(
+      hier,
+      alignment: 0.6,
+      duration: MediaQuery.disableAnimationsOf(hier) ? Duration.zero : const Duration(milliseconds: 400),
+      curve: Curves.easeOut,
+    );
+  }
+
+  /// Lieber lesen: die ganze Mitschrift auf einmal.
+  void _lesen() {
+    _sendung!.anhalten();
+    context.read<MetaStore>().setzeGeschichte(_folge!.gehoert);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final meta = context.watch<MetaStore>();
+    final f = _folge, s = _sendung;
     return KapitelMusik(
       akte: null,
       szene: Kapitelszene.nachtradio,
       child: Scaffold(
-      backgroundColor: MFarben.von(context).grund,
-      body: FutureBuilder(
-        future: _folge,
-        builder: (context, snap) {
-          final f = snap.data;
-          if (f == null) {
-            return MRahmen(
-              aktionen: [_zurueck(l)],
-              child: Text(snap.connectionState == ConnectionState.done ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
-            );
-          }
-          final alles = meta.geschichteGetan(f.gehoert) || _bis >= f.zeilen.length;
-          final bis = alles ? f.zeilen.length : _bis;
-          final frage = f.frage;
-          return MRahmen(
-            aktionen: [
-              if (!alles) MKnopf(text: l.geschichte_weiterhoeren, icon: Icons.play_arrow_rounded, onPressed: () => _weiter(f)),
-              _zurueck(l),
-            ],
-            linkeSpalte: _geraet(l, f, laeuft: !alles),
+        backgroundColor: MFarben.von(context).grund,
+        body: f == null || s == null
+            ? MRahmen(
+                aktionen: [_zurueck(l)],
+                child: Text(_fertigGeladen ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
+              )
+            : _seite(l, meta, f, s),
+      ),
+    );
+  }
+
+  Widget _seite(L l, MetaStore meta, Radiofolge f, Nachtradio s) {
+    final gehoert = meta.geschichteGetan(f.gehoert);
+    final bis = gehoert ? f.zeilen.length : s.zeile + 1;
+    final frage = f.frage;
+    return MRahmen(
+      aktionen: [
+        MKnopf(
+          text: s.laeuft ? l.stimmen_anhalten : (s.stelle > Duration.zero && !s.zuEnde ? l.geschichte_weiterhoeren : l.geschichte_einschalten),
+          icon: s.laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded,
+          onPressed: s.laeuft ? s.anhalten : s.abspielen,
+        ),
+        if (!gehoert) MKnopf(text: l.geschichte_lieber_lesen, art: MKnopfArt.zweit, icon: Icons.notes_rounded, onPressed: _lesen),
+        _zurueck(l),
+      ],
+      linkeSpalte: _geraet(l, f, laeuft: s.laeuft),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MBlatt(
+            kopfLinie: 7,
+            samen: 90 + f.nr,
+            padding: const EdgeInsets.fromLTRB(20, 30, 20, 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                MBlatt(
-                  kopfLinie: 7,
-                  samen: 90 + f.nr,
-                  padding: const EdgeInsets.fromLTRB(20, 30, 20, 22),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l.geschichte_mitschrift, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 14)),
-                      for (final (i, z) in f.zeilen.take(bis).indexed)
-                        Padding(
-                          padding: const EdgeInsets.only(top: MMass.s12),
-                          child: Semantics(liveRegion: i == bis - 1 && !alles, child: Text(z, style: MPapierSchrift.text)),
-                        ),
-                    ],
-                  ),
-                ),
-                if (alles && frage != null) ...[
-                  const SizedBox(height: MMass.s24),
-                  FragenBlatt(
-                    frage: frage,
-                    marke: l.geschichte_marlies_fragt,
-                    geloest: meta.geschichteGetan(f.luecke),
-                    samen: 100 + f.nr,
-                    onRichtig: (_) => meta.setzeGeschichte(f.luecke),
-                  ),
-                ],
-                const SizedBox(height: MMass.s16),
+                Text(l.geschichte_mitschrift, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 14)),
+                if (bis == 0) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Text(l.geschichte_radio_bereit, style: MPapierSchrift.text)),
+                for (final (i, z) in f.zeilen.take(bis).indexed) _zeile(s, i, z),
               ],
             ),
-          );
-        },
+          ),
+          if (gehoert && frage != null) ...[
+            const SizedBox(height: MMass.s24),
+            FragenBlatt(
+              frage: frage,
+              marke: l.geschichte_marlies_fragt,
+              geloest: meta.geschichteGetan(f.luecke),
+              samen: 100 + f.nr,
+              onRichtig: (_) => meta.setzeGeschichte(f.luecke),
+            ),
+          ],
+          const SizedBox(height: MMass.s16),
+        ],
       ),
+    );
+  }
+
+  Widget _zeile(Nachtradio s, int i, String z) {
+    final dran = s.laeuft && i == s.zeile;
+    return InkWell(
+      key: dran ? _aktuell : null,
+      onTap: () => s.abZeile(i),
+      child: Container(
+        margin: const EdgeInsets.only(top: MMass.s8),
+        padding: const EdgeInsets.fromLTRB(10, 3, 4, 3),
+        decoration: BoxDecoration(border: Border(left: BorderSide(width: 3, color: dran ? MRoh.stempelRot : Colors.transparent))),
+        child: Text(z, style: MPapierSchrift.text),
       ),
     );
   }

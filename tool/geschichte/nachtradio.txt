@@ -3,6 +3,7 @@
 = Two minutes in the dark
 * Ein Schloss, eine Schatulle und ein Mann, der immer abschließt
 = A castle, a coin box and a man who always locks up
+$ zeiten: [8.5, 14.8, 21.1, 28.4, 39.3, 50.0, 56.3, 64.2, 73.0, 77.6, 81.1, 83.9, 87.7, 94.4, 104.1, 109.8, 119.4, 129.4, 137.7, 142.2, 150.5, 158.5, 169.8, 177.2, 187.4, 196.0, 205.4, 208.6, 216.3, 227.0]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Macht das Licht aus und die Ohren auf.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Turn the lights off and your ears on.
 Ich erzähle euch wahre Geschichten. Ich erfinde nichts dazu. Das habe ich versprochen, und daran halte ich mich.
@@ -84,6 +85,7 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = A ghost gives something back
 * Eine Burg im Eisnebel, ein Taler und sehr viele Dosen
 = A castle in the icy fog, a thaler and a great many tins
+$ zeiten: [8.5, 14.5, 25.6, 30.9, 35.0, 46.0, 56.4, 61.0, 67.5, 74.1, 75.5, 84.8, 95.3, 103.3, 110.9, 118.4, 121.4, 123.2, 129.4, 138.0, 148.4, 160.2, 172.3, 177.9, 186.9, 190.1, 202.3]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Rückt ein bisschen näher.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Come a little closer.
 Ihr habt geübt! Ich habe so viel Post von euch bekommen. Eine Hörerin hat ihrem Mann eine halbe Überschrift hingelegt: Millionengewinn geht nach. Er hat sofort im Büro angerufen und gekündigt.
@@ -151,14 +153,15 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = Where the note came from that Rojda had left there.
 ? Rojda ist am Telefon sehr aufgeregt. Einen ihrer Sätze hört man nicht bis zum Ende.
 = Rojda is very excited on the telephone. One of her sentences is not heard to the end.
-! „Das war doch die“, sagt Rojda, und dann macht es klick. Dir hat sie es ganz erzählt: Es war die Aufgabe der Nachteulen, Nummer neunzig. Sie sollte den Zettel nur hinlegen. Dass er abgeschnitten war, wusste sie nicht. Marlies legt den zweiten Zettel in die Schublade und schließt sie ab. Das macht sie sonst nie.
-= “That was the”, says Rojda, and then there is a click. She told you the whole thing: it was the Night Owl challenge, number ninety. She was only supposed to put the note there. She did not know that a piece had been cut off. Marlies puts the second slip into the drawer and locks it. She never does that.
+! „Das war doch die“, sagt Rojda, und dann macht es klick. Dir hat sie es ganz erzählt: Es war die Aufgabe der Nachteulen, Nummer neunzig. Sie sollte den Zettel nur hinlegen. Dass dahinter noch ein zweiter hing, hat sie gesehen. Gelesen hat sie ihn nicht. Marlies legt den zweiten Zettel in die Schublade und schließt sie ab. Das macht sie sonst nie.
+= “That was the”, says Rojda, and then there is a click. She told you the whole thing: it was the Night Owl challenge, number ninety. She was only supposed to put the note there. She saw that there was a second one behind it. She did not read it. Marlies puts the second slip into the drawer and locks it. She never does that.
 
 @folge 3 nach=ravensmoor_09
 # Zwölf Gabeln für jeden
 = Twelve forks each
 * Ein Haus am Moor, ein Gewitter und ein sehr gerader Rücken
 = A house by the moor, a thunderstorm and a very straight back
+$ zeiten: [8.5, 16.1, 21.0, 31.7, 41.1, 51.8, 59.8, 68.7, 78.5, 86.5, 92.5, 98.9, 114.2, 124.0, 136.0, 140.1, 151.9, 163.2, 166.3, 176.1, 181.8, 184.2, 188.6, 194.7]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute wird es alt. So alt, dass es noch kein Radio gab.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Tonight we are going back a long way. So long that there was no radio yet.
 Die Leute mussten sich ihre Geschichten damals selbst zu Ende erzählen. Furchtbar, oder?
@@ -228,6 +231,7 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = A week in the desert
 * Ein rotes Siegel, ein Fluch und ein verschwundener Kochlöffel
 = A red seal, a curse and a missing cooking spoon
+$ zeiten: [8.5, 15.7, 26.1, 39.1, 44.9, 54.0, 60.1, 66.4, 72.7, 78.6, 84.4, 91.6, 97.8, 102.3, 106.9, 111.0, 120.4, 127.3, 134.2, 140.4, 154.9, 158.3, 172.9, 175.2, 187.1, 193.8, 197.0, 206.7]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute braucht ihr eine Decke weniger. Wir fahren in die Wüste.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Tonight you will need one blanket less. We are going to the desert.
 Vorher die Nachtmeldungen. Aus Rücksicht auf die Eule hat man die Rathausuhr angehalten. Es ist also bis auf Weiteres zwanzig vor neun.
@@ -305,6 +309,7 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = A piano in the snow
 * Ein Zug, der nicht weiterfährt, und eine Frau, die weiterspielt
 = A train that will not go on, and a woman who plays on
+$ zeiten: [8.5, 14.8, 24.7, 36.2, 46.6, 53.2, 62.0, 66.1, 81.3, 92.5, 98.3, 101.7, 106.1, 108.0, 121.5, 132.2, 138.5, 141.2, 152.1, 158.0, 161.2, 170.1]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Holt die Decke wieder her. Heute schneit es.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Fetch your blankets again. Tonight it is snowing.
 Die Nachtmeldungen. Im Rathaus ist noch immer zwanzig vor neun. Die Angestellten warten seit einer Woche auf den Feierabend.
@@ -370,6 +375,7 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = Please stand by
 * Ein Fernsehabend, ein Schrei und ein Blatt Papier
 = An evening in front of the television, a scream and a sheet of paper
+$ zeiten: [8.5, 15.4, 26.5, 38.5, 45.3, 50.9, 60.4, 68.5, 81.5, 84.4, 91.4, 105.3, 118.5, 125.5, 131.8, 140.1, 141.5, 146.6, 148.6, 152.4, 154.4, 165.4, 168.5, 171.7, 180.8]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute besuchen wir die Konkurrenz. Das Fernsehen.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Tonight we are visiting the competition. Television.
 Die Nachtmeldungen. Die Eule ist aus der Rathausuhr ausgezogen, und die Uhr geht wieder. Der Bürgermeister hat eine Rede gehalten. Sie war vier Minuten zu lang.
@@ -441,6 +447,7 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = My old tape
 * Ein Motel, ein Hurrikan und eine junge Reporterin
 = A motel, a hurricane and a young reporter
+$ zeiten: [8.5, 17.2, 23.2, 36.6, 45.8, 50.3, 58.7, 67.6, 74.2, 79.0, 86.5, 94.7, 100.2, 105.2, 109.2, 115.2, 122.9, 137.7, 140.4, 147.3, 148.3, 156.6, 162.2, 165.4, 176.8]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute bin ich ein bisschen nervös. In dieser Geschichte komme ich nämlich selbst vor.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Tonight I am a little nervous. You see, I am in this story myself.
 Die Nachtmeldungen fallen deshalb aus. Heute bin ich die Meldung.
@@ -512,6 +519,7 @@ Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.
 = Ten minutes of silence
 * Eine Gartenordnung, neun Kuchen und jemand, der zuhört
 = A set of garden rules, nine cakes and somebody who is listening
+$ zeiten: [8.5, 17.3, 29.7, 45.4, 56.2, 68.3, 78.4, 84.8, 91.4, 97.3, 109.4, 117.7, 128.4, 144.5, 148.5, 161.5, 167.0, 174.5, 184.5, 195.7, 199.0]
 Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute erzähle ich von jemandem, der uns zuhört. Guten Abend, Parzelle dreizehn.
 = It is midnight. This is Night Radio, and I am Marcy Ellison. Tonight's story is about somebody who is listening. Good evening, plot thirteen.
 Die Nachtmeldungen, zum letzten Mal in diesem Jahr. Die Eule aus der Rathausuhr hat eine neue Wohnung. Sie sitzt jetzt bei uns auf dem Dach. Genau über dem Mikrofon.

@@ -6682,6 +6682,16 @@ class LDe extends L {
   String get geschichte_weiterhoeren => 'Weiter zuhören';
 
   @override
+  String get geschichte_einschalten => 'Radio einschalten';
+
+  @override
+  String get geschichte_lieber_lesen => 'Lieber lesen';
+
+  @override
+  String get geschichte_radio_bereit =>
+      'Das Radio steht bereit. Die Eule wartet.';
+
+  @override
   String get geschichte_marlies_fragt => 'Marlies fragt';
 
   @override
