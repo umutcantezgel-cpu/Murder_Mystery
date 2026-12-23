@@ -311,6 +311,7 @@ class ErmittlungsStand extends ChangeNotifier {
       return (ertrag: _gib(b.gibt, b.bruch, szene: 'bruch:${v.id}:${st.runde}:$satz'), gebrochen: true, fertig: false, abbruch: false);
     }
     fehler++;
+    _merkmale.add('daneben:${v.id}');
     final geduld = st.geduld - 1;
     if (geduld <= 0) {
       _verhoer[v.id] = (runde: st.runde, geduld: v.geduld, gehoert: st.gehoert);

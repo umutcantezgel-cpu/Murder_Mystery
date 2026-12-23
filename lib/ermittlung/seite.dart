@@ -12,6 +12,7 @@ import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
+import '../geschichte/abzeichen.dart';
 import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
@@ -464,6 +465,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       }
     }
     final schonGeloest = _meta.ermittlungFertig(_k.id) != null;
+    final vorher = verlieheneAbzeichen(_meta, widget.geladen.alle);
+    final (da, alle) = _stand.amRand;
     _fertig = true;
     _meta.schliesseErmittlung(
       _k.id,
@@ -474,7 +477,20 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       mitgenommen: [for (final f in _stand.bleibende) f.id],
     );
     if (_runde != null) _meta.merkeErmittlung(_platz, null);
+    for (final (tat, getan) in [
+      (Abzeichen.rand, alle > 0 && da == alle),
+      (Abzeichen.hilfe, _stand.hilfenGesamt == 0),
+      (Abzeichen.zusammen, _runde != null),
+      (Abzeichen.verhoer, _k.verhoere.any((v) => _stand.weiss('verhoer:${v.id}') && !_stand.weiss('daneben:${v.id}'))),
+      (Abzeichen.schleichen, _k.raetsel.any((r) => r.art == RaetselArt.schleichen && _stand.raetselGeloest(r.id) && !_stand.weiss('entdeckt:${r.id}'))),
+    ]) {
+      if (getan) _meta.setzeGeschichte(tat.tat);
+    }
+    _verliehen = verlieheneAbzeichen(_meta, widget.geladen.alle).difference(vorher);
   }
+
+  /// Was dieses Kapitel an Abzeichen gebracht hat.
+  Set<Abzeichen> _verliehen = const {};
 
   void _beende() {
     _abschliessen();
@@ -489,6 +505,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             kulisse: _LadenState._stil(_k),
             bild: 1 + _k.nr % 4,
             folgt: folgt,
+            abzeichen: _verliehen.toList(),
             onZurueck: _raus,
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),

@@ -6918,6 +6918,138 @@
   "ermittlung_rueck_weiter": "Weiter ermitteln",
   "ermittlung_rueck_ueberspringen": "Überspringen",
   "ermittlung_verhoer_hand": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.",
+  "abzeichen_seite": "Abzeichen",
+  "@abzeichen_seite": {
+    "description": "Überschrift und Knopf zu den Abzeichen der langen Geschichte"
+  },
+  "abzeichen_neu": "Neues Abzeichen",
+  "@abzeichen_neu": {
+    "description": "Am Ende eines Kapitels"
+  },
+  "abzeichen_verliehen": "Verliehen.",
+  "@abzeichen_verliehen": {
+    "description": "Für Bildschirmleser"
+  },
+  "abzeichen_offen": "Noch offen.",
+  "@abzeichen_offen": {
+    "description": "Für Bildschirmleser"
+  },
+  "abzeichen_schrank": "Der Schrank ist offen",
+  "@abzeichen_schrank": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_schrank_text": "Löse das erste Kapitel.",
+  "@abzeichen_schrank_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_akte": "Akte geschlossen",
+  "@abzeichen_akte": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_akte_text": "Löse alle Kapitel einer Akte.",
+  "@abzeichen_akte_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_haelfte": "Die erste Hälfte",
+  "@abzeichen_haelfte": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_haelfte_text": "Löse die Hälfte aller Kapitel.",
+  "@abzeichen_haelfte_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ganz": "Die andere Hälfte",
+  "@abzeichen_ganz": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ganz_text": "Löse alle Kapitel.",
+  "@abzeichen_ganz_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_sterne": "Sauberer Bericht",
+  "@abzeichen_sterne": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_sterne_text": "Schließe ein Kapitel mit drei Sternen ab.",
+  "@abzeichen_sterne_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_himmel": "Sternenhimmel",
+  "@abzeichen_himmel": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_himmel_text": "Sammle hundert Sterne.",
+  "@abzeichen_himmel_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_verhoer": "Keine Karte zu viel",
+  "@abzeichen_verhoer": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_verhoer_text": "Führe ein Verhör ohne einen falschen Beweis.",
+  "@abzeichen_verhoer_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_rand": "Auch am Rand gesucht",
+  "@abzeichen_rand": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_rand_text": "Finde in einem Kapitel alles, was am Rand liegt.",
+  "@abzeichen_rand_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_hilfe": "Umschläge zu",
+  "@abzeichen_hilfe": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_hilfe_text": "Löse ein Kapitel ganz ohne Hilfen.",
+  "@abzeichen_hilfe_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_schleichen": "Auf Socken",
+  "@abzeichen_schleichen": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_schleichen_text": "Schleich dich in einem Kapitel beim ersten Versuch durch.",
+  "@abzeichen_schleichen_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_zusammen": "Vier Augen",
+  "@abzeichen_zusammen": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_zusammen_text": "Löse ein Kapitel gemeinsam mit anderen.",
+  "@abzeichen_zusammen_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_post": "Walters rechte Hand",
+  "@abzeichen_post": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_post_text": "Stelle zehn halbe Blätter zu.",
+  "@abzeichen_post_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_radio": "Nachteule",
+  "@abzeichen_radio": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_radio_text": "Höre alle Folgen des Nachtradios.",
+  "@abzeichen_radio_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_zahl": "{n} von {alle} verliehen",
+  "@abzeichen_zahl": {
+    "description": "Wie viele Abzeichen es schon sind",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
   "ermittlung_wohin": "Wohin?",
   "ermittlung_entscheidung": "Deine Entscheidung",
   "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",

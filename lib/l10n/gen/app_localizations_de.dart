@@ -7560,6 +7560,106 @@ class LDe extends L {
       'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
 
   @override
+  String get abzeichen_seite => 'Abzeichen';
+
+  @override
+  String get abzeichen_neu => 'Neues Abzeichen';
+
+  @override
+  String get abzeichen_verliehen => 'Verliehen.';
+
+  @override
+  String get abzeichen_offen => 'Noch offen.';
+
+  @override
+  String get abzeichen_schrank => 'Der Schrank ist offen';
+
+  @override
+  String get abzeichen_schrank_text => 'Löse das erste Kapitel.';
+
+  @override
+  String get abzeichen_akte => 'Akte geschlossen';
+
+  @override
+  String get abzeichen_akte_text => 'Löse alle Kapitel einer Akte.';
+
+  @override
+  String get abzeichen_haelfte => 'Die erste Hälfte';
+
+  @override
+  String get abzeichen_haelfte_text => 'Löse die Hälfte aller Kapitel.';
+
+  @override
+  String get abzeichen_ganz => 'Die andere Hälfte';
+
+  @override
+  String get abzeichen_ganz_text => 'Löse alle Kapitel.';
+
+  @override
+  String get abzeichen_sterne => 'Sauberer Bericht';
+
+  @override
+  String get abzeichen_sterne_text =>
+      'Schließe ein Kapitel mit drei Sternen ab.';
+
+  @override
+  String get abzeichen_himmel => 'Sternenhimmel';
+
+  @override
+  String get abzeichen_himmel_text => 'Sammle hundert Sterne.';
+
+  @override
+  String get abzeichen_verhoer => 'Keine Karte zu viel';
+
+  @override
+  String get abzeichen_verhoer_text =>
+      'Führe ein Verhör ohne einen falschen Beweis.';
+
+  @override
+  String get abzeichen_rand => 'Auch am Rand gesucht';
+
+  @override
+  String get abzeichen_rand_text =>
+      'Finde in einem Kapitel alles, was am Rand liegt.';
+
+  @override
+  String get abzeichen_hilfe => 'Umschläge zu';
+
+  @override
+  String get abzeichen_hilfe_text => 'Löse ein Kapitel ganz ohne Hilfen.';
+
+  @override
+  String get abzeichen_schleichen => 'Auf Socken';
+
+  @override
+  String get abzeichen_schleichen_text =>
+      'Schleich dich in einem Kapitel beim ersten Versuch durch.';
+
+  @override
+  String get abzeichen_zusammen => 'Vier Augen';
+
+  @override
+  String get abzeichen_zusammen_text =>
+      'Löse ein Kapitel gemeinsam mit anderen.';
+
+  @override
+  String get abzeichen_post => 'Walters rechte Hand';
+
+  @override
+  String get abzeichen_post_text => 'Stelle zehn halbe Blätter zu.';
+
+  @override
+  String get abzeichen_radio => 'Nachteule';
+
+  @override
+  String get abzeichen_radio_text => 'Höre alle Folgen des Nachtradios.';
+
+  @override
+  String abzeichen_zahl(int n, int alle) {
+    return '$n von $alle verliehen';
+  }
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override

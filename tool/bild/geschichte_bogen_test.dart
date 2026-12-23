@@ -25,6 +25,7 @@ import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
+import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
@@ -336,7 +337,7 @@ void main() {
         await t.pump(const Duration(milliseconds: 460));
       });
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
-      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), onWeiter: () {}, onZurueck: () {})));
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
         final graph = kapitel[id]!.daten.kanon.graph;
         final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();
@@ -379,6 +380,11 @@ void main() {
           meta.schliesseErmittlung(k, sterne: 1 + k.codeUnits.last % 3, minuten: 48);
         }
       });
+      for (final a in [Abzeichen.verhoer, Abzeichen.hilfe, Abzeichen.schleichen]) {
+        meta.setzeGeschichte(a.tat);
+      }
+      await bild('abzeichen', (_) => const AbzeichenSeite());
+      await bild('abzeichen_unten', (_) => const AbzeichenSeite(), rollen: groesse.width < 600 ? 700 : 400);
       await bild('uebersicht_mitte', (_) => const GeschichteSeite());
       await bild('uebersicht_wand', (_) => const GeschichteSeite(), rollen: groesse.width < 600 ? 760 : 300);
       await bild('uebersicht_hand', (_) => const GeschichteSeite(teil: 'ravensmoor'), vorher: () async {

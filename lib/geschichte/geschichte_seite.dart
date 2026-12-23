@@ -150,6 +150,7 @@ class _Leinwand extends StatelessWidget {
                   child: Row(children: [
                     _zurueck(context),
                     const Spacer(),
+                    MKnopf(text: l.abzeichen_seite, art: MKnopfArt.leise, icon: Icons.military_tech_outlined, onPressed: () => context.go(Routes.geschichteAbzeichen)),
                     MKnopf(text: l.gemeinsam_titel, art: MKnopfArt.leise, icon: Icons.group_outlined, onPressed: () => context.go(Routes.gemeinsam)),
                     MTonSchalter(an: l.ton_an, aus: l.ton_aus),
                   ]),
@@ -243,7 +244,11 @@ class _Handzettel extends StatelessWidget {
                     left: rand - 16,
                     right: rand - 10,
                     top: oben + 4,
-                    child: Row(children: [_zurueck(context), const Spacer(), MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
+                    child: Row(children: [
+                      _zurueck(context),
+                      const Spacer(),
+                      IconButton(tooltip: l.abzeichen_seite, icon: Icon(Icons.military_tech_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAbzeichen)),
+                      MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
                   ),
                   Positioned(left: rand, right: rand, bottom: 0, child: _Titelblock(s, groesse: math.min(g.width * 0.135, 92), text: false)),
                 ],

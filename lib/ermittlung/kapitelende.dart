@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../geschichte/abzeichen.dart';
 import '../geschichte/kapitelwand.dart' show Fotoabzug;
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
@@ -13,7 +14,7 @@ import 'stand.dart';
 /// Das Kapitel ist geschafft: ein Filmplakat mit den Leuten, um die es ging. Erst gehen sie im
 /// Licht an, dann schlagen die Sterne auf, unten stehen Spielzeit und Entscheidungen im Abspann.
 class EndeFenster extends StatefulWidget {
-  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck, this.folgt, this.onRadio, this.hinweis, this.leute = const [], this.kulisse, this.bild = 1});
+  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck, this.folgt, this.abzeichen = const [], this.onRadio, this.hinweis, this.leute = const [], this.kulisse, this.bild = 1});
   final ErmittlungsStand stand;
 
   /// Wer auf dem Plakat steht.
@@ -28,6 +29,9 @@ class EndeFenster extends StatefulWidget {
 
   /// Kennung und Titel des nächsten Kapitels: Sein Foto entwickelt sich, während der Abspann läuft.
   final ({String id, String titel})? folgt;
+
+  /// Was dieses Kapitel an Abzeichen gebracht hat.
+  final List<Abzeichen> abzeichen;
 
   /// Nach einer Akte läuft erst das Nachtradio, dann geht es weiter.
   final VoidCallback? onRadio;
@@ -94,16 +98,21 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
 
   Widget _stern(int i, double groesse, MFarben f) {
     final da = i < widget.stand.sterne;
-    return AnimatedBuilder(
-      animation: _lauf,
-      child: Icon(da ? Icons.star_rounded : Icons.star_outline_rounded, size: groesse, color: da ? f.akzent : f.papierLeise.withValues(alpha: 0.55), shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 18)]),
-      // Wie ein Stempel: groß von oben, dann sitzt er.
-      builder: (context, kind) {
-        final t = 1 + ((_lauf.value * _dauer - _einsatz - _toene[i]) / 180).clamp(-1.0, 0.0);
-        return Opacity(opacity: t, child: Transform.rotate(angle: (1 - t) * 0.5, child: Transform.scale(scale: 1 + 1.6 * (1 - Curves.easeInQuad.transform(t)), child: kind)));
-      },
+    return _stempel(
+      _einsatz + _toene[i],
+      Icon(da ? Icons.star_rounded : Icons.star_outline_rounded, size: groesse, color: da ? f.akzent : f.papierLeise.withValues(alpha: 0.55), shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 18)]),
     );
   }
+
+  /// Schlägt auf wie ein Stempel: groß von oben, nach [ms] sitzt es.
+  Widget _stempel(num ms, Widget kind) => AnimatedBuilder(
+        animation: _lauf,
+        child: kind,
+        builder: (context, kind) {
+          final t = 1 + ((_lauf.value * _dauer - ms) / 180).clamp(-1.0, 0.0);
+          return Opacity(opacity: t, child: Transform.rotate(angle: (1 - t) * 0.5, child: Transform.scale(scale: 1 + 1.6 * (1 - Curves.easeInQuad.transform(t)), child: kind)));
+        },
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -152,6 +161,30 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
             const SizedBox(height: MMass.s12),
             Text(l.ermittlung_so_entschieden, style: s.marke),
             for (final w in wahlen) Text(w, textAlign: textlage, style: s.erzaehler.copyWith(fontSize: breit ? 21 : 17.5, height: 1.3)),
+          ],
+          if (widget.abzeichen.isNotEmpty) ...[
+            const SizedBox(height: MMass.s16),
+            Wrap(
+              spacing: MMass.s20,
+              runSpacing: MMass.s8,
+              alignment: breit ? WrapAlignment.start : WrapAlignment.center,
+              children: [
+                for (final (i, a) in widget.abzeichen.take(breit ? 4 : 2).indexed)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _stempel(math.min(_dauer, _einsatz + _toene.last + 450 + i * 260), Dienstmarke(a, da: true, groesse: breit ? 76 : 58)),
+                      const SizedBox(width: MMass.s12),
+                      Flexible(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                          Text(l.abzeichen_neu, style: s.marke.copyWith(fontSize: breit ? 17 : 14)),
+                          Text(a.titel(l), style: s.ueberschrift.copyWith(fontSize: breit ? 24 : 20, height: 1.1)),
+                        ]),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
           ],
           if (widget.hinweis case final h?) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Text(h, textAlign: textlage, style: s.erzaehler)),
         ],

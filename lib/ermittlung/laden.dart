@@ -8,7 +8,7 @@ import '../party/daten.dart';
 import 'kapitel.dart';
 
 /// Alles, was zum Spielen eines Kapitels nötig ist.
-typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, ({String id, String titel})? danach});
+typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, ({String id, String titel})? danach, List<String> alle});
 
 /// Die Kapitel des Spiels in Reihenfolge (`content/ermittlung/index.json`).
 class Ermittlungen {
@@ -54,7 +54,7 @@ class Ermittlungen {
       final quelle = _bleibende[f]!;
       mit[f] = (quellen[quelle] ??= await _lies(b, quelle)).faktVon[f]!;
     }
-    return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) });
+    return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel);
   }
 
   /// Schauplatz und Personen: eine Akte oder ein eigener Ort der Geschichte
