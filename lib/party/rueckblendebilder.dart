@@ -4,10 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
-import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import 'daten.dart';
 import 'diashow_ansicht.dart';
+import 'runden_texte.dart';
 
 /// Die Rückblende im Finale als Bilder, für Akten ohne Simulation (der
 /// Schlosskeller zeigt den Zeitraffer der Tat): je Täter drei bis sechs Bilder
@@ -296,10 +296,11 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context), dias = widget.show.dias;
+    final dias = widget.show.dias;
+    String ui(String kennung) => rundenTexte[kennung] ?? widget.daten.texte.baustein(kennung);
     final graph = widget.daten.kanon.graph;
     final raum = graph.raeume[graph.orte[dias[_nr].kamera.ort]?.raum]?.anzeigename ?? '';
-    final zaehler = l.party_intro_bild('${_nr + 1}', '${dias.length}');
+    final zaehler = ui('ui.intro.bild').replaceAll('{nr}', '${_nr + 1}').replaceAll('{anzahl}', '${dias.length}');
     return MFlaeche.dunkel(
       child: ColoredBox(
         color: const Color(0xFF0B0A0E),
@@ -324,7 +325,7 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
                   ),
                   IconButton(
                     key: const ValueKey('rueckblende-naechstes'),
-                    tooltip: _letztes ? widget.daten.texte.baustein('ui.rueckblende.nochmal') : l.party_intro_naechstes,
+                    tooltip: ui(_letztes ? 'ui.rueckblende.nochmal' : 'ui.intro.naechstes'),
                     onPressed: _weiter,
                     style: IconButton.styleFrom(
                       backgroundColor: MRoh.messingMitte,
