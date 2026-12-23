@@ -29,11 +29,11 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
    Datenschutz und Impressum). Ohne sie lädt der Ablauf nichts hoch.
 2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Die Seiten gehören zum
    Web-Build: `spiel.html` und `game.html` stellen das Spiel vor und enthalten die Hilfe, dazu kommen
-   `datenschutz.html` und `impressum.html`. Eine Netlify-Seite ist schon mit dem Repository verbunden, nach dem Zusammenführen liegen sie
-   dort. Eingetragen ist deshalb `https://jovial-paprenjak-25ca2e.netlify.app` als `webadresse` in
+   `datenschutz.html` und `impressum.html`. Vercel baut `main` nach jedem Zusammenführen neu, dort liegen sie.
+   Eingetragen ist deshalb `https://murder-mystery-b.vercel.app` als `webadresse` in
    `store/recht/betreiber.json`. **Vor der ersten Veröffentlichung endgültig festlegen:** Die Adresse steckt in der App,
    denn QR-Code und Einladung führen Gäste auf diese Seite. Ändert sie sich später, laufen Einladungen aus alten
-   App-Fassungen ins Leere. Der Name lässt sich bei Netlify unter Domain management ändern, eine eigene Domain geht auch.
+   App-Fassungen ins Leere. Der Name lässt sich bei Vercel unter Settings, Domains ändern, eine eigene Domain geht auch.
    Danach `webadresse` und den Anbieter als `webseite_hoster` eintragen (ohne Schrägstrich am Ende) und
    `python3 tool/store/rechtstexte.py` und `node tool/store/webseite.mjs` ausführen.
 3. **Google Play.**

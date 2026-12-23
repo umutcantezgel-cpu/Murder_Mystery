@@ -63,7 +63,9 @@
     "hat": "none",
     "build": "small",
     "outfit": "suit",
-    "gender": "m"
+    "gender": "m",
+    "clothing": "Kapuzenpulli",
+    "feature": "bartlos"
    }
   },
   {

@@ -82,8 +82,8 @@ Ein Pullover mit Rentier. Er ist sehr vorsichtig um etwas herumgewickelt.
 Drei Socken. Falls eine nass wird.
 = Three socks. In case one gets wet.
 ++ding was=stulle x=80 y=80 gross=1.0
-Ein Brot aus Holz, vom Kaufladen. Das echte hat jemand rechtzeitig gerettet.
-= A sandwich made of wood, from a toy shop. Somebody rescued the real one in time.
+Ein Käsebrot, auch vom Oktober. Es hat inzwischen eigene Pläne.
+= A cheese sandwich, also from October. By now it has plans of its own.
 ++fund oma_tasse was=tasse x=60 y=50 gross=1.3
 # Eine Tasse, selbst getöpfert
 = A cup, home-made

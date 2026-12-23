@@ -29,6 +29,12 @@ void main() {
     expect(g('desk', 'Pult mit dem Mikrofon'), 'mikrofonpult');
   });
 
+  test('Das Haus am Heiligabend', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('tree', 'Christbaum'), 'christbaum');
+    expect(g('statue', 'Skelett mit einem Schal'), 'skelett');
+  });
+
   test('Einrichtung der Detektei', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     expect(g('wardrobe', 'Der verschlossene Schrank'), 'siegelschrank');

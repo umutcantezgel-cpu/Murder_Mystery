@@ -228,13 +228,14 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
             fit: StackFit.expand,
             children: [
               IgnorePointer(child: ColoredBox(color: Color.lerp(f.grund, Colors.black, 0.3)!.withValues(alpha: 0.72))),
+              Verhoerlampe(x: x, gesicht: _gesicht.dy, weite: figur, unruhig: st.geduld * 3 <= v.geduld, teil: Lampenteil.schirm),
               Positioned.fromRect(
                 rect: platz,
                 child: ExcludeSemantics(
                   child: LebendesPortrait(look: look, size: figur, stimmung: verhoerStimmung(widget.stand, v), spricht: _klingt != null, zucken: _zucken, schaut: _blick, kante: farbe, accent: farbe),
                 ),
               ),
-              Verhoerlampe(x: x, gesicht: _gesicht.dy, weite: figur, unruhig: st.geduld * 3 <= v.geduld),
+              Verhoerlampe(x: x, gesicht: _gesicht.dy, weite: figur, unruhig: st.geduld * 3 <= v.geduld, teil: Lampenteil.licht),
               Positioned(
                 left: breit ? 56 : MMass.s20,
                 top: rand.top + (breit ? MMass.s32 : MMass.s16),

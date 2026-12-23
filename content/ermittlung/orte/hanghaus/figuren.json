@@ -1,0 +1,215 @@
+{
+ "settingId": "hanghaus",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "eingang",
+  "ermittlungsOrt": "an_der_haustuer",
+  "coordinates": {
+   "x": 29.5,
+   "y": 15.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "hedda",
+   "name": "Hedda",
+   "vollerName": "Hedda Seidel",
+   "age": 99,
+   "geschlecht": "w",
+   "roleTitle": "Bewohnerin, Station drei",
+   "isPotentialKiller": false,
+   "colorCode": "#D09A2C",
+   "farbname": "Senfgelb",
+   "ermittlungsOrt": "am_sessel",
+   "motiveAndConflict": "War Tonmeisterin im Fernsehhaus auf der Tannenhöhe. Hört durch drei Wände einen Schlüssel fallen und sagt, welcher.",
+   "look": {
+    "haut": "#ecd0ba",
+    "haar": "#f1ede6",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Senfgelbe Strickjacke über langem Kleid",
+    "accessories": [
+     "Brille an einer Kette"
+    ]
+   }
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "vollerName": "Sonja Brenner",
+   "age": 41,
+   "geschlecht": "w",
+   "roleTitle": "Die Nachtschwester",
+   "isPotentialKiller": false,
+   "colorCode": "#3F7D5A",
+   "farbname": "Klinikgrün",
+   "ermittlungsOrt": "am_dienstplan",
+   "motiveAndConflict": "Milos Mutter. Geht seit elf Jahren nachts über diesen Flur, und der Boden knarrt für sie nicht mehr.",
+   "look": {
+    "haut": "#e8bd9a",
+    "haar": "#6b3f26",
+    "kopf": "bun",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Grüner Kittel, weiße Turnschuhe",
+    "accessories": [
+     "Stift in der Brusttasche"
+    ]
+   }
+  },
+  {
+   "id": "wachsmuth",
+   "name": "Herr Wachsmuth",
+   "vollerName": "Detlef Wachsmuth",
+   "age": 62,
+   "geschlecht": "m",
+   "roleTitle": "Der Nachtpförtner",
+   "isPotentialKiller": false,
+   "colorCode": "#3B4F78",
+   "farbname": "Pförtnerblau",
+   "ermittlungsOrt": "hinter_der_pforte",
+   "motiveAndConflict": "Sitzt seit zwanzig Jahren an der Pforte und löst Kreuzworträtsel. Lässt niemanden hinein, der nicht im Gästebuch steht. Hinaus hat noch nie jemand gefragt.",
+   "look": {
+    "haut": "#e6b996",
+    "haar": "#8d8a84",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelblaue Uniformjacke",
+    "accessories": [
+     "Schnurrbart"
+    ]
+   }
+  },
+  {
+   "id": "habicht",
+   "name": "Herr Habicht",
+   "vollerName": "Quirin Habicht",
+   "age": 88,
+   "geschlecht": "m",
+   "roleTitle": "War Klavierstimmer",
+   "isPotentialKiller": false,
+   "colorCode": "#7B3F3A",
+   "farbname": "Rostrot",
+   "ermittlungsOrt": "am_klavier",
+   "motiveAndConflict": "Hat sechzig Jahre lang Klaviere gestimmt. Das hier darf er nicht anfassen, sonst merken die anderen, wie sie singen.",
+   "look": {
+    "haut": "#edc9ae",
+    "haar": "#e6e2da",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Rostrote Weste über weißem Hemd, Fliege"
+   }
+  },
+  {
+   "id": "nothnagel",
+   "name": "Frau Nothnagel",
+   "vollerName": "Adele Nothnagel",
+   "age": 93,
+   "geschlecht": "w",
+   "roleTitle": "War Landvermesserin",
+   "isPotentialKiller": false,
+   "colorCode": "#4F6F8F",
+   "farbname": "Kartenblau",
+   "ermittlungsOrt": "am_fernrohr",
+   "motiveAndConflict": "Hat die ganze Gegend zu Fuß vermessen. Weiß von jedem Fenster, was man daraus sieht, und wer das nicht wissen sollte.",
+   "look": {
+    "haut": "#e2b48f",
+    "haar": "#d8d3ca",
+    "kopf": "beret",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Blaue Strickjacke über dunklem Kleid",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "wenk",
+   "name": "Herr Wenk",
+   "vollerName": "Balthasar Wenk",
+   "age": 86,
+   "geschlecht": "m",
+   "roleTitle": "War bei der Rohrpost",
+   "isPotentialKiller": false,
+   "colorCode": "#8A6A2F",
+   "farbname": "Messinggelb",
+   "ermittlungsOrt": "an_den_karten",
+   "motiveAndConflict": "Hat vierzig Jahre lang Büchsen durch Rohre geschickt. Glaubt bis heute, dass Briefe zu Fuß nicht ankommen.",
+   "look": {
+    "haut": "#f0cfb8",
+    "haar": "#c9c4ba",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Brauner Pullover über hellem Hemd",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Zu Besuch",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_bett",
+   "motiveAndConflict": "War Ansagerin beim Fernsehen, dann sechzig Jahre lang hier. Liest noch immer alles vom Zettel ab.",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  }
+ ]
+}

@@ -740,7 +740,7 @@ Dir hat sie die Kassette ab Viertel vor sechs gegeben. Genau so hat sie es gesag
 Sieh dir die Kassette genau an. Nicht abspielen, nur ansehen.
 = Take a close look at the cassette. Don’t play it, just look.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 +ding was=tonkassette x=48 y=44 gross=2.6 dreh=-3
 +fund etikett was=zettel x=46 y=34 gross=0.9 dreh=-3 sicht=offen
 # Marcys Schrift

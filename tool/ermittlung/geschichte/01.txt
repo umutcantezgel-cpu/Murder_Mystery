@@ -36,7 +36,7 @@ Etwas fehlt.
 = Mrs. Sommerfeld
 * Klavierlehrerin aus dem zweiten Stock
 = Piano teacher from the second floor
-@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m
+@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m clothing=Kapuzenpulli feature=bartlos
 # Milo
 = Milo
 * Zwölf Jahre alt, dritter Stock, sehr gut informiert

@@ -942,6 +942,8 @@ Lampen
 = Lamps
 Aushang
 = Notice
+Pinnwand mit Aushang
+= Pinboard with a notice
 Ein langer Flur. An jeder Tür steht ein Name statt einer Nummer.
 = A long corridor. Every door has a name on it instead of a number.
 Dienstzimmer
@@ -1091,8 +1093,8 @@ Ein eisernes Tor, eine Laterne und eine Bank im Schatten. Der Schatten ist um el
 = An iron gate, a lantern and a bench in the shade. By eleven o’clock the shade is taken.
 Ein Rundweg im Sand. In der Mitte wächst ein einziger Busch, und alle gießen ihn.
 = A circular path in the sand. A single bush grows in the middle, and everybody waters it.
-Hausordnung, eine Seite
-= House rules, one page
+Pinnwand mit einer Seite Hausordnung
+= Pinboard with one page of house rules
 Regal mit Romanen
 = Shelf of novels
 Ofen mit Teekanne
@@ -1880,14 +1882,14 @@ Tür von Zelle neun
 = Door of cell nine
 Tresen mit Klingel
 = Counter with a bell
-Schubladen A bis H
-= Drawers A to H
-Schubladen I bis P
-= Drawers I to P
-Schubladen Q bis Z
-= Drawers Q to Z
-Hutablage
-= Hat stand
+Aktenschrank A bis H
+= Filing cabinet A to H
+Aktenschrank I bis P
+= Filing cabinet I to P
+Aktenschrank Q bis Z
+= Filing cabinet Q to Z
+Garderobe mit Hüten
+= Coat stand with hats
 Sessel am Fenster
 = Armchair by the window
 Teetischchen
@@ -1898,8 +1900,10 @@ Schaukasten mit schwarzen Bildern
 = Display case with black pictures
 Langer Tisch mit Linealen
 = Long table with rulers
-Brett mit Scheren
-= Rack of scissors
+Pinnwand mit Scheren
+= Pinboard with scissors
+Pinnwand mit Schlüsseln
+= Pinboard with keys
 Stapel Zeitungen
 = Stack of newspapers
 Korb mit Schnipseln
@@ -2557,8 +2561,8 @@ Ausgeräumter Aktenschrank
 = Steamer trunk with a label
 Umzugskiste
 = Packing case
-Brett mit Haken
-= Board with hooks
+Pinnwand mit Haken
+= Pinboard with hooks
 Regal mit Telefonbüchern
 = Shelf of telephone directories
 Vertrocknete Palme
@@ -2575,14 +2579,18 @@ Bank vor der Detektei
 = Bench outside the agency
 Telefonzelle
 = Telephone box
-Kahle Linde
-= Bare lime tree
+Alte Eibe
+= Old yew tree
 Säcke mit Briefen
 = Sacks of letters
 Sehr helle Lampe
 = Very bright lamp
-Vorhang am Fenster
-= Curtain at the window
+Alter Bühnenvorhang
+= Old stage curtain
+Pinnwand mit der Hausordnung
+= Pinboard with the house rules
+Aktenschrank mit den Schlüsseln
+= Filing cabinet with the keys
 Tisch mit Briefen
 = Table with letters
 Bank mit Tassen
@@ -2620,3 +2628,765 @@ am Schneidetisch
 // Morsezeichen in den Zustellungen: gleich in beiden Sprachen.
 ARVID
 = ARVID
+
+// Das Haus der Detektei am Heiligabend (content/ermittlung/orte/haus/raeume.json).
+@ort haus
+Herr Petersen
+= Mr. Petersen
+Hinrich Petersen
+= Hinrich Petersen
+Erster Stock links
+= First floor left
+Grüßt seit sechs Wochen wieder zurück. Er übt noch.
+= Has been returning greetings again for six weeks. He is still practising.
+Frau Sommerfeld
+= Mrs. Sommerfeld
+Adele Sommerfeld
+= Adele Sommerfeld
+Klavierlehrerin aus dem zweiten Stock
+= Piano teacher from the second floor
+Hat immer kalte Hände und spielt trotzdem jeden Abend.
+= Always has cold hands and plays every evening all the same.
+Herr Kubin
+= Mr. Kubin
+Alfons Kubin
+= Alfons Kubin
+Hausmeister
+= Caretaker
+Hält das Haus zusammen, notfalls mit Klebeband. Er redet am liebsten mit dem Heizkessel.
+= Holds the house together, with sticky tape if need be. He likes talking to the boiler best.
+Milo
+= Milo
+Milo Brenner
+= Milo Brenner
+Zwölf Jahre alt, dritter Stock
+= Twelve years old, third floor
+Hört alles und malt alles. Fünf Nächte in der Woche ist er allein.
+= Hears everything and draws everything. Five nights a week he is on his own.
+Frau Brenner
+= Mrs. Brenner
+Milos Mutter, Nachtschwester
+= Milo’s mother, night nurse
+Arbeitet nachts im Haus am Hang und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.
+= Works nights at Hillside House and sleeps by day, if people let her. Today she has laid out the green dress.
+Frau Doktor Yilmaz
+= Dr. Yilmaz
+Selin Yilmaz
+= Selin Yilmaz
+Ärztin, erster Stock rechts
+= Doctor, first floor right
+Sagt alles in einem Satz und malt den Gesunden ein lachendes Gesicht dazu.
+= Says everything in one sentence and draws a smiling face for those who are well.
+Herrn Petersens Wohnung
+= Mr. Petersen’s flat
+ein Gedeck
+= a single place setting
+Regal mit Reiseführern
+= Shelf of travel guides
+Ein Sessel, ein Teller, eine Tasse, ein Fenster. Alles ist einmal da, und alles steht gerade.
+= One armchair, one plate, one cup, one window. There is one of everything, and everything stands straight.
+die lange Tafel
+= the long table
+Christbaum
+= Christmas tree
+Beide Schreibtische sind an die Wand gerückt. Dazwischen steht eine lange Tafel mit einem weißen Tuch und sehr viel Platz.
+= Both desks have been pushed against the wall. Between them stands a long table with a white cloth and a great deal of room.
+Herd mit dem großen Topf
+= Stove with the big pot
+Tassen
+= Cups
+Klappe zum Büro
+= Hatch to the office
+Gelbe Fliesen, zwanzig Tassen und ein Topf, in dem man ein Kind baden könnte. Es riecht nach Lorbeer.
+= Yellow tiles, twenty cups and a pot you could bath a child in. It smells of bay leaves.
+Wohnung von Frau Doktor Yilmaz
+= Dr. Yilmaz’s flat
+Bücher
+= Books
+Akkordeon
+= Accordion
+gepackte Tasche
+= packed bag
+Bücher in Stapeln, ein Skelett mit Schal und ein Akkordeon, das jeden vorwurfsvoll ansieht.
+= Books in piles, a skeleton with a scarf and an accordion that looks at everyone reproachfully.
+Fahrstuhl
+= Lift
+Fußmatten
+= Doormats
+Schachbrettfliesen, neun Briefkästen und vor jeder Tür eine Fußmatte. Von oben und unten kommt Licht.
+= Chequered tiles, nine letterboxes and a doormat outside every door. Light comes from above and below.
+Frau Sommerfelds Wohnung
+= Mrs. Sommerfeld’s flat
+Klavier
+= Piano
+Metronom
+= Metronome
+Notenschrank
+= Music cabinet
+Ein Klavier und rundherum das Nötigste. Auf dem Klavier stehen die Gesichter von vierzig Jahren Schülern.
+= A piano and the bare essentials around it. On the piano stand the faces of forty years of pupils.
+Bei Milo
+= At Milo’s
+Dachfenster
+= Skylight
+Ganz oben unter der Schräge. Ein Tisch für zwei, ein Radio für einen und überall Zeichnungen.
+= Right at the top under the slope of the roof. A table for two, a radio for one and drawings everywhere.
+Herrn Kubins Reich
+= Mr. Kubin’s realm
+Erdgeschoss, hinten. Hier wohnt Herr Kubin, und daneben wohnt der Heizkessel. Sie teilen sich die Wärme.
+= Ground floor, at the back. Mr. Kubin lives here, and the boiler lives next to him. They share the warmth.
+Seit dem Nachmittag schneit es. Die Kastanie trägt einen weißen Mantel und ihr blaues Samtband.
+= It has been snowing since the afternoon. The chestnut tree is wearing a white coat and its blue velvet ribbon.
+Tür von Herrn Petersen
+= Mr. Petersen’s door
+Tür von Frau Doktor Yilmaz
+= Dr. Yilmaz’s door
+Treppe in den zweiten Stock
+= Stairs to the second floor
+Treppe in den dritten Stock
+= Stairs to the third floor
+Treppe ins Erdgeschoss
+= Stairs to the ground floor
+Haustür zum Hof
+= Front door to the courtyard
+Kleiner Tisch mit einem Gedeck
+= Small table laid for one
+Der einzige Stuhl
+= The only chair
+Herd mit Blechen voller Gebäck
+= Stove with trays full of biscuits
+Anrichte mit Dosen
+= Sideboard with tins
+Garderobe mit einem Mantel
+= Coat stand with one coat
+Vales Schrank
+= Vale’s cabinet
+Lange Tafel mit weißem Tuch
+= Long table with a white cloth
+Stuhl an der Tafel
+= Chair at the long table
+Herd mit dem Suppentopf
+= Stove with the soup pot
+Bord mit zwanzig Tassen
+= Shelf with twenty cups
+Kühlschrank mit lauter Zetteln
+= Fridge covered in notes
+Kleine Lampe
+= Small lamp
+Bücherwand
+= Wall of books
+Noch mehr Bücher
+= Even more books
+Schreibtisch mit Rezeptblock
+= Desk with a prescription pad
+Bürostuhl
+= Office chair
+Skelett mit einem Schal
+= Skeleton with a scarf
+Kiste mit dem Akkordeon
+= Case with the accordion
+Sofa unter Büchern
+= Sofa under a pile of books
+Koffer, fertig gepackt
+= Suitcase, packed and ready
+Bett, ungemacht
+= Bed, unmade
+Neun Briefkästen aus Messing
+= Nine brass letterboxes
+Büste von Vale mit Hut
+= Bust of Vale with a hat
+Schwarzes Brett
+= Notice board
+Eimer mit Schirmen
+= Bucket of umbrellas
+Klavierhocker
+= Piano stool
+Sofa mit Häkeldecke
+= Sofa with a crocheted blanket
+Rundes Tischchen
+= Small round table
+Hoher Sessel
+= High armchair
+Lampe mit Fransen
+= Lamp with a fringe
+Zimmerpflanze
+= House plant
+Bett
+= Bed
+Küchentisch für zwei
+= Kitchen table for two
+Milos Stuhl
+= Milo’s chair
+Stuhl der Mutter
+= His mother’s chair
+Milos Bett
+= Milo’s bed
+Pinnwand mit Zeichnungen
+= Pinboard with drawings
+Schrank
+= Wardrobe
+Leuchtglobus
+= Illuminated globe
+Kiste mit Werkzeug
+= Box of tools
+Bett, glatt wie ein Brett
+= Bed, smooth as a board
+Schrank mit Schlüsseln
+= Key cabinet
+Sicherungskasten
+= Fuse box
+Mülltonne
+= Dustbin
+am Fenster
+= by the window
+bei Herrn Petersen
+= with Mr. Petersen
+hinter der Tür
+= behind the door
+am Christbaum
+= by the Christmas tree
+am Kopfende der Tafel
+= at the head of the table
+am anderen Ende der Tafel
+= at the far end of the table
+vor der Tafel
+= in front of the table
+hinter der Tafel
+= behind the table
+an den Tassen
+= by the cups
+in der Küche
+= in the kitchen
+am Akkordeon
+= by the accordion
+an der Bücherwand
+= by the wall of books
+bei Frau Doktor Yilmaz
+= with Dr. Yilmaz
+vor Herrn Petersens Tür
+= outside Mr. Petersen’s door
+vor der Tür von Frau Doktor Yilmaz
+= outside Dr. Yilmaz’s door
+an der Treppe zu Frau Sommerfeld
+= by the stairs to Mrs. Sommerfeld
+an der Treppe zu Milo
+= by the stairs to Milo
+an der Treppe zu Herrn Kubin
+= by the stairs to Mr. Kubin
+an der Haustür
+= by the front door
+am Schwarzen Brett
+= by the notice board
+am Klavier
+= at the piano
+am Notenschrank
+= by the music cabinet
+bei Frau Sommerfeld
+= with Mrs. Sommerfeld
+am Dachfenster
+= by the skylight
+bei Milo
+= with Milo
+am Sicherungskasten
+= by the fuse box
+bei Herrn Kubin
+= with Mr. Kubin
+
+// Haus am Hang (content/ermittlung/orte/hanghaus)
+@ort hanghaus
+Das Haus am Hang
+= Hillside House
+Altes Altenheim über der Stadt.
+= An old care home above the town.
+Heddas Zimmer
+= Hedda’s room
+Sessel am Fenster
+= Armchair by the window
+neunundneunzig Kontobücher
+= ninety-nine account books
+altes Mischpult
+= old mixing desk
+Ein Bett, ein Sessel, ein Fenster. Der Sessel steht nicht zum Fernseher, denn es gibt keinen. Er steht zur Tannenhöhe.
+= A bed, an armchair, a window. The armchair doesn’t face the television, because there isn’t one. It faces Fir Hill.
+Schwesternzimmer
+= Nurses’ room
+Schreibtisch
+= Desk
+Pritsche
+= Plank bed
+Kinderzeichnungen
+= Children’s drawings
+Neonlicht, das niemand mag, und eine kleine Lampe, die alle mögen. Die kleine brennt.
+= A strip light that nobody likes, and a small lamp that everybody likes. The small one is on.
+Tagesraum
+= Day room
+Klavier
+= Piano
+langer Tisch
+= long table
+Hier ist immer Tag, sagt das Schild. Um diese Zeit gehört der Raum elf Fischen und einem angefangenen Kartenspiel.
+= It is always day in here, says the sign. At this hour the room belongs to eleven fish and an unfinished game of cards.
+Wintergarten
+= Conservatory
+Fernrohr
+= Telescope
+Korbsessel
+= Wicker chair
+Zimmerpalme
+= Potted palm
+Glas auf drei Seiten. Drinnen ist Süden, draußen Dezember. Dazwischen beschlägt die Scheibe.
+= Glass on three sides. Inside it is the south, outside it is December. In between, the pane steams up.
+Flur von Station drei
+= Ward three corridor
+Dienstplan
+= Duty roster
+Rufanlage
+= Call board
+Wagen
+= Trolleys
+Ein langer Flur mit einem Handlauf aus Holz. Das Haus steht am Hang, darum liegt Station drei zu ebener Erde. Eins und zwei hat nie jemand gefunden.
+= A long corridor with a wooden handrail. The house stands on a slope, so ward three is on the ground floor. Nobody has ever found one and two.
+Keller
+= Cellar
+Wäscherei
+= Laundry
+Rohrpost
+= Pneumatic post
+Heizkessel
+= Boiler
+Warm, feucht und voller Laken. An der Wand enden vier Messingrohre, die vor langer Zeit einmal wichtig waren.
+= Warm, damp, and full of sheets. Four brass pipes end at the wall. They were important once, a long time ago.
+Teeküche
+= Kitchenette
+Bord mit Tassen
+= Shelf of cups
+Kühlschrank mit Zetteln
+= Fridge with notes
+Kuchen
+= Cake
+Vierzig Tassen, vierzig Namen. In der Mitte steht ein halber Kuchen, den laut Liste niemand angeschnitten hat.
+= Forty cups, forty names. In the middle stands half a cake. According to the list, nobody has cut it.
+Eingang
+= Entrance hall
+Pforte aus dunklem Holz
+= dark-wood porter’s desk
+Gästebuch
+= Visitors’ book
+Christbaum
+= Christmas tree
+Eine Pforte aus dunklem Holz, ein Gästebuch und ein Christbaum mit Schnee aus Watte. An der Wand hängt die Hausordnung. Sie ist kürzer als die Liste der Ausnahmen.
+= A dark-wood porter’s desk, a visitors’ book, and a Christmas tree with cotton-wool snow. The house rules hang on the wall. They are shorter than the list of exceptions.
+Terrasse
+= Terrace
+Laternen
+= Lanterns
+Bank
+= Bench
+Blick über die Stadt
+= View over the town
+Schnee, so glatt wie ein frisches Laken. Unten liegt die Stadt mit allen Lichtern. Gegenüber blinkt der Mast, rot und geduldig.
+= Snow as smooth as a fresh sheet. The town lies below with all its lights. Across the way the mast is blinking, red and patient.
+Zimmertür mit Namensschild
+= Door with a name plate
+breite Tür mit Namensschild
+= wide door with a name plate
+Tür zum Schwesternzimmer
+= Door to the nurses’ room
+Tür mit Glasscheibe
+= door with a glass pane
+Tür zum Tagesraum
+= Door to the day room
+zweiflügelige Glastür
+= double glass door
+Tür zum Wintergarten
+= Door to the conservatory
+Glastür
+= glass door
+Kellertreppe
+= Cellar stairs
+schmale Tür zur Kellertreppe
+= narrow door to the cellar stairs
+Tür zur Teeküche
+= Door to the kitchenette
+Schwingtür
+= swing door
+Tür zum Eingang
+= Door to the entrance hall
+zweiflügelige Tür
+= double door
+Haustür
+= Front door
+schwere Haustür mit Klingel
+= heavy front door with a bell
+Gartentür
+= Garden door
+Glastür mit Riegel
+= glass door with a bolt
+Bett mit lila Decke
+= Bed with a purple blanket
+Nachttisch
+= Bedside table
+Regal mit neunundneunzig Kontobüchern
+= Shelves with ninety-nine account books
+Regal mit Tonbändern
+= Shelves of tapes
+Kommode mit dem Radio
+= Chest of drawers with the radio
+Stehlampe
+= Floor lamp
+Kleiderschrank
+= Wardrobe
+Altes Mischpult
+= Old mixing desk
+Hocker vor dem Mischpult
+= Stool at the mixing desk
+Tisch mit der Schreibmaschine
+= Table with the typewriter
+Stuhl an der Schreibmaschine
+= Chair at the typewriter
+Alpenveilchen
+= Cyclamen
+Teppich
+= Rug
+Aktenschrank mit Pflastern
+= Filing cabinet full of plasters
+Pinnwand mit Kinderzeichnungen
+= Noticeboard with children’s drawings
+Aktenschrank
+= Filing cabinet
+Spind von Frau Brenner
+= Mrs. Brenner’s locker
+Spind ohne Namen
+= Locker without a name
+Waschbecken
+= Washbasin
+Schreibtisch der Nachtschwester
+= Night nurse’s desk
+Drehstuhl
+= Swivel chair
+Kleine Lampe
+= Small lamp
+Pritsche für die Pause
+= Plank bed for breaks
+Gummibaum
+= Rubber plant
+Regal mit Büchern in großer Schrift
+= Shelves of large-print books
+Regal mit Spielen
+= Shelves of games
+Fernseher
+= Television
+Standuhr, geht nach
+= Grandfather clock, runs slow
+Klavierhocker
+= Piano stool
+Langer Tisch
+= Long table
+Langer Tisch mit Spielkarten
+= Long table with playing cards
+Langer Tisch mit dem Puzzle
+= Long table with the jigsaw
+Stuhl mit Armlehnen
+= Chair with armrests
+Grünes Sofa
+= Green sofa
+Ohrensessel
+= Wing chair
+Pflanztisch
+= Potting table
+Regal voller Blumentöpfe
+= Shelves full of flowerpots
+Zitronenbaum
+= Lemon tree
+Tischchen mit der Sternkarte
+= Little table with the star chart
+Kakteen
+= Cacti
+Farn
+= Fern
+Regal mit Hausschuhen
+= Shelves of slippers
+Bank im Flur
+= Bench in the corridor
+Fahrstuhl
+= Lift
+Wagen mit dem Wäschekorb
+= Trolley with the laundry basket
+Rufanlage mit zwölf Lämpchen
+= Call board with twelve little lamps
+Pinnwand mit dem Dienstplan
+= Noticeboard with the duty roster
+Nachtlicht
+= Night light
+Teewagen
+= Tea trolley
+Schaukasten mit den Bewohnern
+= Display case with the residents
+Korb mit Gehstöcken
+= Basket of walking sticks
+Grünlilie
+= Spider plant
+Waschmaschine
+= Washing machine
+Zweite Waschmaschine
+= Second washing machine
+Trockner
+= Dryer
+Alte Rohrpost
+= Old pneumatic post
+Regal mit Büchsen für die Rohrpost
+= Shelves of canisters for the pneumatic post
+Wäscheschrank
+= Linen cupboard
+Bügeltisch
+= Ironing table
+Wäschekorb
+= Laundry basket
+Wäschekorb mit einzelnen Socken
+= Laundry basket of single socks
+Werkbank des Hausmeisters
+= Caretaker’s workbench
+Pappkarton mit Fundsachen
+= Cardboard box of lost property
+Pappkarton ohne Aufschrift
+= Cardboard box without a label
+Ausgedientes Bett
+= Retired bed
+Kellerlampe
+= Cellar lamp
+Pfütze
+= Puddle
+Spüle
+= Sink
+Herd
+= Stove
+Bord mit vierzig Tassen
+= Shelf with forty cups
+Vorratsschrank
+= Store cupboard
+Tisch mit halbem Kuchen
+= Table with half a cake
+Küchenstuhl
+= Kitchen chair
+Schnittlauch
+= Chives
+Pforte mit dem Telefon
+= Porter’s desk with the telephone
+Pforte mit dem Kreuzworträtsel
+= Porter’s desk with the crossword
+Pforte mit der Klingel
+= Porter’s desk with the bell
+Stuhl hinter der Pforte
+= Chair behind the porter’s desk
+Pinnwand mit den Schlüsseln
+= Pinboard with the keys
+Lampe der Pforte
+= Lamp at the porter’s desk
+Pult mit dem Gästebuch
+= Stand with the visitors’ book
+Briefkästen der Bewohner
+= Residents’ letterboxes
+Garderobe
+= Coat stand
+Besuchersofa
+= Visitors’ sofa
+Tischchen mit Zeitschriften
+= Little table with magazines
+Christbaum mit Watteschnee
+= Christmas tree with cotton-wool snow
+Schaukasten mit der Hausordnung
+= Display case with the house rules
+Fußmatte
+= Doormat
+Laterne neben der Haustür
+= Lantern by the front door
+Laterne am Hang
+= Lantern on the slope
+Bank mit Aussicht
+= Bench with a view
+Vogelhaus
+= Bird house
+Liegestuhl mit Handtuch
+= Sunlounger with a towel
+Zweiter Liegestuhl mit Handtuch
+= Second sunlounger with a towel
+Wegweiser
+= Signpost
+Verschneite Tanne
+= Snow-covered fir
+Kleine Tanne
+= Small fir
+Verschneite Hecke
+= Snow-covered hedge
+Kiste mit Streusand
+= Box of grit
+Tor zur Straße
+= Gate to the road
+am Sessel
+= by the armchair
+am Fenster
+= by the window
+vor den Kontobüchern
+= in front of the account books
+am Radio
+= by the radio
+am Mischpult
+= at the mixing desk
+an der Schreibmaschine
+= at the typewriter
+am Bett
+= by the bed
+mitten im Zimmer
+= in the middle of the room
+am Schreibtisch
+= at the desk
+an den Kinderzeichnungen
+= by the children’s drawings
+an den Spinden
+= by the lockers
+an der Pritsche
+= by the plank bed
+im Schwesternzimmer
+= in the nurses’ room
+am Klavier
+= at the piano
+am Aquarium
+= by the aquarium
+an den Spielkarten
+= at the playing cards
+am Puzzle
+= at the jigsaw
+am grünen Sofa
+= by the green sofa
+am Ohrensessel
+= by the wing chair
+im Tagesraum
+= in the day room
+am Fernrohr
+= at the telescope
+am Korbsessel
+= by the wicker chair
+am Pflanztisch
+= at the potting table
+im Wintergarten
+= in the conservatory
+vor der Zimmertür
+= outside the room
+an der Rufanlage
+= at the call board
+am Dienstplan
+= by the duty roster
+am Teewagen
+= by the tea trolley
+am Schaukasten
+= by the display case
+am Fahrstuhl
+= by the lift
+an der Bank
+= by the bench
+am Ende des Flurs
+= at the end of the corridor
+mitten im Flur
+= in the middle of the corridor
+am Fuß der Kellertreppe
+= at the foot of the cellar stairs
+an der Rohrpost
+= at the pneumatic post
+an den Waschmaschinen
+= by the washing machines
+am Heizkessel
+= by the boiler
+am Bügeltisch
+= at the ironing table
+an den Fundsachen
+= by the lost property
+mitten im Keller
+= in the middle of the cellar
+am Kuchen
+= at the cake
+am Herd
+= at the stove
+am Kühlschrank
+= by the fridge
+an den Tassen
+= by the cups
+hinter der Pforte
+= behind the porter’s desk
+vor der Pforte
+= in front of the porter’s desk
+am Gästebuch
+= at the visitors’ book
+am Christbaum
+= by the Christmas tree
+am Besuchersofa
+= by the visitors’ sofa
+an den Briefkästen
+= by the letterboxes
+an der Garderobe
+= at the coat rack
+an der Haustür
+= by the front door
+mitten im Eingang
+= in the middle of the entrance hall
+vor der Haustür
+= outside the front door
+am Vogelhaus
+= by the bird house
+an den Liegestühlen
+= by the sunloungers
+am Wegweiser
+= at the signpost
+am Tor
+= at the gate
+mitten auf der Terrasse
+= in the middle of the terrace
+Nachtbeleuchtung
+= Night lighting
+Bewohnerin, Station drei
+= Resident, ward three
+Frau Brenner
+= Mrs. Brenner
+Die Nachtschwester
+= The night nurse
+Herr Wachsmuth
+= Mr. Wachsmuth
+Der Nachtpförtner
+= The night porter
+Herr Habicht
+= Mr. Habicht
+War Klavierstimmer
+= Used to tune pianos
+Frau Nothnagel
+= Mrs. Nothnagel
+War Landvermesserin
+= Used to be a land surveyor
+Herr Wenk
+= Mr. Wenk
+War bei der Rohrpost
+= Used to run the pneumatic post
+Zu Besuch
+= Visiting
+Aquarium
+= Aquarium
+Sonja Brenner
+= Sonja Brenner
+Detlef Wachsmuth
+= Detlef Wachsmuth
+Quirin Habicht
+= Quirin Habicht
+Adele Nothnagel
+= Adele Nothnagel
+Balthasar Wenk
+= Balthasar Wenk
+War Tonmeisterin im Fernsehhaus auf der Tannenhöhe. Hört durch drei Wände einen Schlüssel fallen und sagt, welcher.
+= Used to be a sound engineer at the television house on Fir Hill. Hears a key drop through three walls and tells you which one.
+Milos Mutter. Geht seit elf Jahren nachts über diesen Flur, und der Boden knarrt für sie nicht mehr.
+= Milo’s mother. Has walked this corridor at night for eleven years, and the floor no longer creaks for her.
+Sitzt seit zwanzig Jahren an der Pforte und löst Kreuzworträtsel. Lässt niemanden hinein, der nicht im Gästebuch steht. Hinaus hat noch nie jemand gefragt.
+= Has sat at the porter’s desk for twenty years, doing crosswords. Lets nobody in who isn’t in the visitors’ book. Nobody has ever asked about getting out.
+Hat sechzig Jahre lang Klaviere gestimmt. Das hier darf er nicht anfassen, sonst merken die anderen, wie sie singen.
+= Tuned pianos for sixty years. He isn’t allowed to touch this one, or the others would notice how they sing.
+Hat die ganze Gegend zu Fuß vermessen. Weiß von jedem Fenster, was man daraus sieht, und wer das nicht wissen sollte.
+= Surveyed the whole district on foot. Knows what you can see from every window, and who isn’t supposed to know.
+Hat vierzig Jahre lang Büchsen durch Rohre geschickt. Glaubt bis heute, dass Briefe zu Fuß nicht ankommen.
+= Sent canisters through pipes for forty years. Still believes that letters don’t arrive if they have to walk.
