@@ -256,67 +256,73 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
     print(teil, 'gut', sum(e['gut'] for e in fertig.values()), 'von', len(alle))
 
 
-def packen(repo, arbeit):
+def klangbild(x, halbtoene=None):
+    """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
+    ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage."""
+    import numpy as np
+
+    laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
+    x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
+    x[:240] *= np.linspace(0, 1, 240)
+    x[-1200:] *= np.linspace(1, 0, 1200)
+    # Alle Stimmen gleich laut, gemessen nur dort, wo gesprochen wird.
+    huelle = np.sqrt(np.mean(x[:len(x) // 600 * 600].reshape(-1, 600) ** 2, 1))
+    x *= 0.1 / np.sqrt(np.mean(huelle[huelle > 0.1 * huelle.max()] ** 2))
+    if halbtoene is None:
+        # Trittschall weg, etwas Wärme und Klarheit.
+        kette = 'highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5'
+    else:
+        # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
+        kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
+        if halbtoene:
+            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted,' + kette
+    roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4')
+
+
+def aufnahme(arbeit, fertig, folge, ziel):
+    """Setzt die Abschnitte eines Textes zu einer Datei zusammen. Gibt ihre
+    Dauer in Sekunden zurück, oder None, wenn ein Abschnitt noch fehlt."""
     import numpy as np
     import soundfile as sf
+
+    beste = [fertig.get(kennzahl(s, stimme), {}) for s, stimme, _ in folge]
+    if any(e.get('bester') is None or e['wert'] < 0.85 for e in beste):
+        return None
+    ton, zuvor = [np.zeros(int(0.12 * RATE))], None
+    for (s, stimme, halbtoene), e in zip(folge, beste):
+        x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s, stimme)}_{e["bester"]}.wav')
+        if zuvor:
+            ton.append(np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
+        ton.append(klangbild(x, None if stimme == STIMME else halbtoene))
+        zuvor = stimme
+    ton = np.concatenate([*ton, np.zeros(int(0.42 * RATE))])
+    # Sanft verdichtet, gleiche Lautheit. Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9',
+                    '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '20k', '-application', 'voip', ziel], input=ton.astype('f4').tobytes(), check=True)
+    return len(ton) / RATE
+
+
+def packen(repo, arbeit):
+    from concurrent.futures import ThreadPoolExecutor
 
     fertig = stand(arbeit)
     ziel = repo / 'assets/klang/stimme'
     ziel.mkdir(parents=True, exist_ok=True)
     verzeichnis = ziel / 'index.json'
     alle = json.loads(verzeichnis.read_text()) if verzeichnis.exists() else {}
-    for akte, t in lade(arbeit).items():
-        fall, akte = akte, akte if KURZ == 'de' else f'{KURZ}/{akte}'
-        (ziel / akte).mkdir(parents=True, exist_ok=True)
-        index, dauer = {}, 0.0
-        for kennung, text in t.items():
-            ton, zuvor = [np.zeros(int(0.12 * RATE))], None
-            for s, stimme, halbtoene in teile(fall, kennung, text):
-                k = kennzahl(s, stimme)
-                e = fertig.get(k, {})
-                if e.get('bester') is None or e['wert'] < 0.85:
-                    ton = None
-                    break
-                x, _ = sf.read(arbeit / 'roh' / f'{k}_{e["bester"]}.wav')
-                laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
-                x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
-                x[:240] *= np.linspace(0, 1, 240)
-                x[-1200:] *= np.linspace(1, 0, 1200)
-                # Alle Stimmen gleich laut, gemessen nur dort, wo gesprochen wird.
-                huelle = np.sqrt(np.mean(x[:len(x) // 600 * 600].reshape(-1, 600) ** 2, 1))
-                x *= 0.1 / np.sqrt(np.mean(huelle[huelle > 0.1 * huelle.max()] ** 2))
-                if stimme == STIMME:
-                    # Trittschall weg, etwas Wärme und Klarheit.
-                    kette = 'highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5'
-                else:
-                    # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
-                    kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
-                    if halbtoene:
-                        kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted,' + kette
-                x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', kette, '-f', 'f32le', '-ar', str(RATE), '-'],
-                                                 input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4')
-                if zuvor:
-                    ton.append(np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
-                ton.append(x)
-                zuvor = stimme
-            if ton is None:
-                print('ohne Aufnahme:', akte, kennung)
-                continue
-            ton.append(np.zeros(int(0.42 * RATE)))
-            datei = kennung.replace('.', '-')
-            wav = arbeit / f'packen_{fall}.wav'
-            sf.write(wav, np.concatenate(ton), RATE)
-            # Sanft verdichtet, gleiche Lautheit. Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
-            kette = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9'
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', kette, '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1',
-                            '-c:a', 'libopus', '-b:a', '20k', '-application', 'voip', ziel / akte / f'{datei}.ogg'], check=True)
-            index[kennung] = pruefsumme(text)
-            dauer += sum(map(len, ton)) / RATE
-        alle[akte] = index
-        for f in (ziel / akte).glob('*.ogg'):
-            if f.stem not in {k.replace('.', '-') for k in index}:
+    for fall, t in lade(arbeit).items():
+        akte = fall if KURZ == 'de' else f'{KURZ}/{fall}'
+        ordner = ziel / akte
+        ordner.mkdir(parents=True, exist_ok=True)
+        with ThreadPoolExecutor(4) as werkbank:
+            dauern = dict(zip(t, werkbank.map(lambda e: aufnahme(arbeit, fertig, teile(fall, *e), ordner / f'{e[0].replace(".", "-")}.ogg'), t.items())))
+        alle[akte] = {k: pruefsumme(t[k]) for k, d in dauern.items() if d}
+        print('ohne Aufnahme:', *(k for k, d in dauern.items() if not d))
+        for f in ordner.glob('*.ogg'):
+            if f.stem not in {k.replace('.', '-') for k in alle[akte]}:
                 f.unlink()
-        print(akte, len(index), 'von', len(t), 'Aufnahmen,', round(dauer / 60, 1), 'Minuten')
+        print(akte, len(alle[akte]), 'von', len(t), 'Aufnahmen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten')
     verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
 
 
