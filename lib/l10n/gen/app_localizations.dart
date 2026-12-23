@@ -9436,7 +9436,7 @@ abstract class L {
   /// Noch keine Wahrheit gelöst
   ///
   /// In de, this message translates to:
-  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.'**
+  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.'**
   String wahrheit_hinweis_start(String n);
 
   /// Einige, aber nicht alle Wahrheiten gelöst
@@ -9448,19 +9448,19 @@ abstract class L {
   /// Alle Wahrheiten gelöst
   ///
   /// In de, this message translates to:
-  /// **'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.'**
+  /// **'Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.'**
   String get wahrheit_hinweis_alle;
 
   /// Akte mit nur einem Täter, noch nicht gelöst
   ///
   /// In de, this message translates to:
-  /// **'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.'**
+  /// **'Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.'**
   String get wahrheit_hinweis_eine;
 
   /// Akte mit nur einem Täter, gelöst
   ///
   /// In de, this message translates to:
-  /// **'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.'**
+  /// **'Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.'**
   String get wahrheit_hinweis_eine_offen;
 
   /// Gelöste Wahrheiten einer Akte
@@ -9490,13 +9490,13 @@ abstract class L {
   /// Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt
   ///
   /// In de, this message translates to:
-  /// **'Weglegen'**
+  /// **'Schließen'**
   String get wahrheit_weglegen;
 
   /// Für Bildschirmleser
   ///
   /// In de, this message translates to:
-  /// **'Offener Umschlag: {name}'**
+  /// **'Nachspiel: {name}'**
   String wahrheit_umschlag_offen(String name);
 
   /// Belohnungsseite: Kopf über dem Nachspiel

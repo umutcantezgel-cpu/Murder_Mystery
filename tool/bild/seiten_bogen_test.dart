@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/belohnung_seite.dart';
+import 'package:mordakte/abend/nachspiel_blatt.dart';
 import 'package:mordakte/abend/online/beitreten_seite.dart';
 import 'package:mordakte/abend/online/gast_seite.dart';
 import 'package:mordakte/abend/online/gastgeber_lobby.dart';
@@ -20,6 +21,7 @@ import 'package:mordakte/abend/online/gastgeber_wartet.dart';
 import 'package:mordakte/abend/online/online_halter.dart';
 import 'package:mordakte/abend/online/qr_bild.dart';
 import 'package:mordakte/detektei/akten.dart';
+import 'package:mordakte/detektei/druckmappe_seite.dart';
 import 'package:mordakte/detektei/sammlung_seite.dart';
 import 'package:mordakte/karten/deck_seite.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
@@ -310,6 +312,39 @@ void main() {
         ),
       )));
 
+      if (will('druckmappe')) {
+        await bild('druckmappe', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'schlosskeller'));
+        await bild('druckmappe-unten', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'schlosskeller'), rollen: 620);
+        await bild('druckmappe-dateien', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'schlosskeller'), vorher: () async {
+          await t.tap(find.text('Druckmappe vorbereiten'));
+          for (var i = 0; i < 6; i++) {
+            await t.pump(const Duration(milliseconds: 200));
+          }
+        });
+        await bild('druckmappe-fall', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'blue_palm'), rollen: groesse.width < 1100 ? 620 : 0);
+        await t.pumpWidget(const SizedBox());
+      }
+      if (will('nachspiel')) {
+        AbendErgebnis abend(String pfad, bool richtig) =>
+            AbendErgebnis(akte: 'schlosskeller', salz: pfad, spielerId: 'me', rolle: 'klasse:forensic', pfad: pfad, anklageRichtig: richtig, ende: richtig ? 'ende_meister' : 'ende_falsch');
+        await t.runAsync(() async {
+          final katalog = await kartenBereit(meta);
+          for (final (pfad, richtig) in [('fatma', true), ('olli', true), ('ahmet', false)]) {
+            meta.verbucheAbend(abendId: 'n$pfad', ergebnis: abend(pfad, richtig), katalog: katalog);
+          }
+        });
+        Widget seite(Widget w) => Scaffold(body: MRahmen(child: w));
+        await bild('nachspiel', (_) => seite(WahrheitenBlatt(key: UniqueKey(), akte: 'schlosskeller')));
+        await bild('nachspiel-offen', (_) => seite(WahrheitenBlatt(key: UniqueKey(), akte: 'schlosskeller')), vorher: () async {
+          await t.tap(find.byKey(const ValueKey('wahrheit-fatma')));
+          for (var i = 0; i < 8; i++) {
+            await t.pump(const Duration(milliseconds: 200));
+          }
+        });
+        await bild('nachspiel-ende', (_) => seite(AbendNachspiel(key: UniqueKey(), ergebnis: abend('olli', true))));
+        await bild('nachspiel-zu', (_) => seite(AbendNachspiel(key: UniqueKey(), ergebnis: abend('ahmet', false))));
+        await t.pumpWidget(const SizedBox());
+      }
       if (will('tagesfall')) {
         Tagesfall.jetzt = () => DateTime(2027, 1, 10);
         Future<void> waehle(int i) async {

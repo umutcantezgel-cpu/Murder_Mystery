@@ -158,7 +158,7 @@ class _DateiKnopfState extends State<DateiKnopf> {
             mainAxisSize: MainAxisSize.min,
             children: [
               // Die Knöpfe nennen dem Bildschirmleser den Namen schon.
-              ExcludeSemantics(child: MGanzeWorte(_name, stil: MPapierSchrift.maschine.copyWith(color: schrift), minimum: 11)),
+              ExcludeSemantics(child: MGanzeWorte(_name, stil: MSchrift.von(context).leise.copyWith(color: schrift), minimum: 11)),
               const SizedBox(height: 6),
               knoepfe,
             ],
@@ -175,9 +175,9 @@ class _DateiKnopfState extends State<DateiKnopf> {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Ruhend, nie ein Ladekreis (siehe oben).
-          const Icon(Icons.hourglass_top_rounded, size: 22, color: MRoh.stempelRot),
+          Icon(Icons.hourglass_top_rounded, size: 22, color: MFarben.von(context).akzentHell),
           const SizedBox(width: 12),
-          Flexible(child: Text(_de.druck_datei_laedt, style: MPapierSchrift.maschine.copyWith(color: schrift))),
+          Flexible(child: Text(_de.druck_datei_laedt, style: MSchrift.von(context).leise.copyWith(color: schrift))),
         ],
       );
     }
@@ -194,7 +194,7 @@ class _DateiKnopfState extends State<DateiKnopf> {
           _wegKnoepfe(wege, schrift),
         if (_fehler) ...[
           const SizedBox(height: 6),
-          Text(_de.druck_datei_fehler, style: MPapierSchrift.hand.copyWith(fontSize: 19, color: schrift)),
+          Text(_de.druck_datei_fehler, style: MSchrift.von(context).text.copyWith(color: MFarben.von(context).signal)),
         ],
       ],
     );
