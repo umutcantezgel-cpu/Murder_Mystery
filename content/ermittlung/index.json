@@ -41,6 +41,7 @@
   "siegel_08",
   "siegel_09",
   "nachtexpress_01",
+  "nachtexpress_02",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -500,6 +501,17 @@
    "untertitel": {
     "de": "Brandt fährt in den Urlaub. Schon wieder. Diesmal mit Schnupfen und in einem Zug, den niemand verlassen kann.",
     "en": "Brandt is going on holiday. Again. This time with a cold, and on a train that nobody can leave."
+   },
+   "minuten": 65
+  },
+  "nachtexpress_02": {
+   "titel": {
+    "de": "Genau ein Ei",
+    "en": "Exactly One Egg"
+   },
+   "untertitel": {
+    "de": "Halb sieben, sechs Minuten, ein Löffel. Der Gast, der immer pünktlich ist, kommt nicht.",
+    "en": "Half past six, six minutes, one spoon. The guest who is always punctual does not come."
    },
    "minuten": 65
   },
@@ -1121,6 +1133,20 @@
   "ne_gute_nachricht": "nachtexpress_01",
   "ne_mittel": "nachtexpress_01",
   "ne_letztes": "nachtexpress_01",
+  "ne_schluessel": "nachtexpress_02",
+  "ne_messing": "nachtexpress_02",
+  "ne_bonds": "nachtexpress_02",
+  "ne_splitter": "nachtexpress_02",
+  "ne_liste": "nachtexpress_02",
+  "ne_wachs": "nachtexpress_02",
+  "ne_ein_schlag": "nachtexpress_02",
+  "ne_dunkel": "nachtexpress_02",
+  "ne_gast": "nachtexpress_02",
+  "ne_leuchter": "nachtexpress_02",
+  "ne_pfoten": "nachtexpress_02",
+  "ne_versprechen": "nachtexpress_02",
+  "ne_nacht": "nachtexpress_02",
+  "ne_seite": "nachtexpress_02",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",

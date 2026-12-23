@@ -974,8 +974,8 @@ Rubys Mittel gegen Schnupfen. Möglichst laut.
 Brändlis Mittel gegen Schnupfen: auf die Brust, zur Beruhigung.
 = Brändli's cure for a cold: on your chest, to calm you down.
 @fakt m_lindqvist aussage amRand
-# Genau ein Ei
-= Exactly one egg
+# Ein Ei, sechs Minuten
+= One egg, six minutes
 Lindqvists Mittel gegen Schnupfen. Sechs Minuten, jeden Morgen um halb sieben.
 = Lindqvist's cure for a cold. Six minutes, every morning at half past six.
 
