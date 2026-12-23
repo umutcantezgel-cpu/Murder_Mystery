@@ -1,5 +1,6 @@
 // Das Standbild (lib/game/scene/standbild.dart) spart nur Arbeit: Das Bild
-// muss aussehen, als wäre alles neu gezeichnet.
+// muss aussehen, als wäre alles neu gezeichnet. Das gilt auch für die fertig beleuchteten
+// Stücke im Browser (lib/game/welt_im_browser.dart).
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -8,6 +9,7 @@ import 'package:flame/game.dart' show Vector2;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/party/karte_session.dart';
+import 'package:mordakte/stil/schonung.dart';
 
 import 'klasse_hilfe.dart';
 
@@ -25,10 +27,14 @@ Future<ui.Image> _bild(MordakteGame game) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  tearDown(() => MordakteGame.mitStandbild = true);
+  tearDown(() {
+    MordakteGame.mitStandbild = true;
+    Schonung.an = false;
+  });
 
-  for (final fall in ['ravensmoor', 'gewoelbe', 'blue_palm']) {
-    test('$fall: gleiches Bild mit und ohne Standbild', () async {
+  for (final (fall, browser) in [('ravensmoor', false), ('gewoelbe', false), ('blue_palm', false), ('ravensmoor', true), ('blue_palm', true)]) {
+    test('$fall: gleiches Bild mit und ohne Standbild${browser ? ' im Browser' : ''}', () async {
+      Schonung.an = browser;
       final daten = klassenDaten(fall);
       final figuren = daten.karte.figuren;
       final karte = PartyKartenSession(klassenSitzung(fall: fall, n: 6, pfad: daten.kanon.pfade.first));
@@ -49,20 +55,22 @@ void main() {
         expect(gemalt, greaterThan(0));
         final mit = await _bild(game);
         expect(game.standbilderGemalt, gemalt, reason: 'In Ruhe wird nichts neu gemalt.');
-        MordakteGame.mitStandbild = false;
+        MordakteGame.mitStandbild = Schonung.an = false;
         final ohne = await _bild(game);
         MordakteGame.mitStandbild = true;
+        Schonung.an = browser;
         final a = (await mit.toByteData())!.buffer.asUint8List(), b = (await ohne.toByteData())!.buffer.asUint8List();
         final ordner = Platform.environment['STANDBILD_ORDNER'];
         if (ordner != null) {
           for (final (n, i) in [('mit', mit), ('ohne', ohne)]) {
-            File('$ordner/${fall}_${n}_${lauf.dx}.png').writeAsBytesSync((await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+            File('$ordner/$fall${browser ? '_browser' : ''}_${n}_${lauf.dx}.png').writeAsBytesSync((await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
           }
         }
         final (mittel, grob) = _abstand(a, b);
         printOnFailure('$fall $lauf: Abstand $mittel, grobe Bildpunkte $grob');
-        // Die Bildstücke sind einmal mehr abgetastet: feine Kanten weichen leicht ab.
-        expect(mittel, lessThan(1.2));
+        // Die Bildstücke sind einmal mehr abgetastet: feine Kanten weichen leicht ab, im Browser
+        // dazu das Licht, das dort kleiner gemalt und vergrößert wird.
+        expect(mittel, lessThan(browser ? 1.8 : 1.2));
         expect(grob, lessThan(_b * _h * 0.002));
         mit.dispose();
         ohne.dispose();

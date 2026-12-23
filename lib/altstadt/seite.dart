@@ -382,6 +382,7 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
                       session: k,
                       fokus: _fokus,
                       steuerung: _frei && !k.sucher,
+                      verdeckt: !_frei,
                       sichtRand: quer
                           ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)
                           : SzenenRand(oben: rand.top + 72, unten: rand.bottom + 200),
