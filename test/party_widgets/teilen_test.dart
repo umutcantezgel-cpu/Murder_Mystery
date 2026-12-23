@@ -84,4 +84,20 @@ void main() {
     expect(tester.takeException(), isNull);
     s.dispose();
   });
+
+  testWidgets('Am Rechner sagt ein Blatt, wo Bild und Text liegen', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1280, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final s = _beendet('ravensmoor', 'butler');
+    addTearDown(s.dispose);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: TeilBlatt(karte: teilKarteFuer(s), pfad: r'C:\Users\Robin\Downloads\mordakte-ravensmoor (2).png')),
+    ));
+    expect(find.textContaining('„Downloads“'), findsOneWidget);
+    expect(find.text('mordakte-ravensmoor (2).png'), findsOneWidget);
+    expect(find.text('Bild öffnen'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -62,6 +62,7 @@ jobs:
         run: |
           python tool/ci/check_server_url.py
           args=(--release --build-number "$GITHUB_RUN_NUMBER")
+          args+=(--dart-define="FASSUNG=$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)-$GITHUB_RUN_NUMBER-${GITHUB_SHA::7}")
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
@@ -127,6 +128,7 @@ jobs:
           source tool/flutter_env.sh
           python3 tool/ci/check_server_url.py
           args=(--release --build-number "$GITHUB_RUN_NUMBER")
+          args+=(--dart-define="FASSUNG=$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)-$GITHUB_RUN_NUMBER-${GITHUB_SHA::7}")
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
@@ -160,6 +162,7 @@ jobs:
           source tool/flutter_env.sh
           python3 tool/ci/check_server_url.py
           args=(--release --build-number "$GITHUB_RUN_NUMBER")
+          args+=(--dart-define="FASSUNG=$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)-$GITHUB_RUN_NUMBER-${GITHUB_SHA::7}")
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)

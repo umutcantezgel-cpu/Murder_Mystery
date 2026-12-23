@@ -4480,5 +4480,19 @@
     "description": "Schalter: schlichte, gut lesbare Schrift statt Schreibmaschine und Handschrift."
   },
   "klare_schrift_an": "Klare Schrift ist an",
-  "klare_schrift_aus": "Klare Schrift ist aus"
+  "klare_schrift_aus": "Klare Schrift ist aus",
+  "teilen_rechner_titel": "Euer Abschlussbericht",
+  "teilen_rechner_bild": "Das Bild liegt im Ordner „{ordner}“.",
+  "@teilen_rechner_bild": {
+    "placeholders": {
+      "ordner": {
+        "type": "String"
+      }
+    }
+  },
+  "teilen_rechner_text": "Der Text dazu ist kopiert. Füge ihn einfach in eure Gruppe ein.",
+  "teilen_rechner_oeffnen": "Bild öffnen",
+  "fehler_blatt": "Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.",
+  "protokoll_text": "Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.",
+  "protokoll_zeigen": "Protokoll zeigen"
 }

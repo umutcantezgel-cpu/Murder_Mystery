@@ -157,4 +157,16 @@ await foto('library_logo_1280x720', 1280, 720, `<div style="position:relative;wi
   const haengt = reihen(w, h, { spalten: 7, zeilen: 4, b: 205, namen: gemischt });
   await foto('seitenhintergrund_1438x810', w, h, wand({ w, h, haengt, faeden: [], licht: { x: 719, y: -80, rx: 1000, ry: 900 }, dunkel: `<div class="ebene" style="background:rgba(20,17,26,.72)"></div>` }), { jpg: true });
 }
+// Ankündigungen und Events: Titelbild 800 × 450 (Steam setzt den Namen selbst daneben) und Kopf 1920 × 622
+{
+  const w = 800, h = 450;
+  const haengt = reihen(w, h, { spalten: 5, zeilen: 2, b: 178, namen: gemischt, vonY: 6 });
+  await foto('ereignis_titelbild_800x450', w, h, wand({ w, h, haengt, faeden: [[0, -1], [-1, 3], [-1, 6], [6, 8]], lupenOrt: { x: 400, y: 214, g: 400 }, licht: { x: 400, y: 214, rx: 560, ry: 370 } }));
+}
+{
+  const w = 1920, h = 622;
+  const haengt = reihen(w, h, { spalten: 10, zeilen: 3, b: 200, namen: gemischt, vonY: -10 });
+  const html = wand({ w, h, haengt, faeden: [[2, -1], [-1, 7], [7, 18], [-1, 13], [-1, 26]], lupenOrt: { x: 940, y: 210, g: 430 }, licht: { x: 940, y: 220, rx: 1060, ry: 480 }, dunkel: boden(48, 88) });
+  await foto('ereignis_kopf_1920x622', w, h, `${html}<div class="titel" style="top:388px">${schriftzug(140)}</div>`);
+}
 await browser.close();

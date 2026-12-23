@@ -5143,4 +5143,30 @@ class LDe extends L {
 
   @override
   String get klare_schrift_aus => 'Klare Schrift ist aus';
+
+  @override
+  String get teilen_rechner_titel => 'Euer Abschlussbericht';
+
+  @override
+  String teilen_rechner_bild(String ordner) {
+    return 'Das Bild liegt im Ordner „$ordner“.';
+  }
+
+  @override
+  String get teilen_rechner_text =>
+      'Der Text dazu ist kopiert. Füge ihn einfach in eure Gruppe ein.';
+
+  @override
+  String get teilen_rechner_oeffnen => 'Bild öffnen';
+
+  @override
+  String get fehler_blatt =>
+      'Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.';
+
+  @override
+  String get protokoll_text =>
+      'Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.';
+
+  @override
+  String get protokoll_zeigen => 'Protokoll zeigen';
 }

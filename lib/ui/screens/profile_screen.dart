@@ -150,7 +150,7 @@ class _Bildschirm extends StatelessWidget {
         neigung: 0.003,
         samen: 97,
         padding: EdgeInsets.fromLTRB(18, 16, 18, 18),
-        child: BildschirmEinstellungen(),
+        child: BildschirmEinstellungen(protokoll: true),
       );
 }
 
