@@ -6,7 +6,7 @@
     python stimme.py pruefen  <arbeit> [i/n]       zurückschreiben lassen und mit dem Text vergleichen
     python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme (nur Neues, mit --neu alles)
     python stimme.py kapitel  <repo> <arbeit> [kennung…]   statt `texte`: die Zeilen der Ermittlungskapitel (content/ermittlung)
-    python stimme.py baender  <repo> <arbeit>      statt `packen`: je Kapitel ein Band nach assets/klang/stimme/kapitel
+    python stimme.py baender  <repo> <arbeit>      statt `packen`: je Kapitel ein Band nach assets/klang/stimme/<kapitel>
 
 `sprechen` und `pruefen` wechseln sich ab, bis `pruefen` nichts mehr verwirft:
 Verworfene Abschnitte spricht der nächste Lauf mit neuer Saat. Fertige
@@ -153,6 +153,25 @@ def besetzt(kapitel, akte, wer):
     return None
 
 
+# Geräusche in den Kapiteln: Nach dem Satz mit diesen Worten hält die Stimme `halt` Millisekunden inne, und `klang` ertönt.
+KAPITELKLANG = json.loads((Path(__file__).parent / 'kapitelklang.json').read_text())
+
+
+def klangstellen(plan, text):
+    """Teilt [text] hinter jedem Satz, in dem etwas zu hören ist: (Stück, Geräusch oder None)."""
+    schnitte = []
+    for g in plan:
+        if (a := text.find(g[KURZ])) >= 0:
+            ende = re.search(r'[.!?…]+[“”"]?(?=\s|$)', text[a + len(g[KURZ]) - 1:])
+            schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), g))
+    von = 0
+    for bis, g in sorted(schnitte, key=lambda x: x[0]):
+        yield text[von:bis].strip(), g
+        von = bis
+    if text[von:].strip():
+        yield text[von:].strip(), None
+
+
 def kapitel(repo, arbeit, *nur):
     alle, fehlt = {}, {}
     for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
@@ -253,7 +272,10 @@ def teile(akte, kennung, text):
         return tatmoment(text)
     if akte.startswith('kapitel/'):
         stimme, *lage = json.loads(kennung.split('|')[3])
-        return [(s, stimme, lage[0] if len(lage) == 1 else tuple(lage)) for s in abschnitte(text)]
+        folge = []
+        for stueck, klang in klangstellen(KAPITELKLANG.get(akte.split('/')[1], ()), text):
+            folge += [(s, stimme, lage[0] if len(lage) == 1 else tuple(lage)) for s in abschnitte(stueck)] + ([(klang, None, 0)] if klang else [])
+        return folge
     if kennung == 'einladung':
         gast = LAEDT.get(akte)
         brief, schluss = text.split('\n\n')
@@ -556,11 +578,12 @@ FEIN = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loud
 FEIN_ZEILE = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,volume=2.2dB,alimiter=limit=0.8:level=0'
 
 
-def aufnahme(arbeit, fertig, folge, ziel, knapp=False):
+def aufnahme(arbeit, fertig, folge, ziel, knapp=False, stellen=None):
     """Setzt die Abschnitte eines Textes zu einer Datei zusammen, mit den
     Geräuschen dazwischen, falls es welche gibt. Gibt ihre Dauer in Sekunden
     zurück, oder None, wenn ein Abschnitt noch fehlt. [knapp] lässt am Ende
-    weniger Stille stehen: In einem Gespräch folgt gleich die nächste Zeile."""
+    weniger Stille stehen: In einem Gespräch folgt gleich die nächste Zeile.
+    Geräusche, die erst die App spielt ([KAPITELKLANG]), kommen in [stellen]."""
     import numpy as np
     import soundfile as sf
 
@@ -569,6 +592,10 @@ def aufnahme(arbeit, fertig, folge, ziel, knapp=False):
         return None
     ton, zuvor, effekte = [np.zeros(int(0.12 * RATE))], None, []
     for (s, stimme, halbtoene), e in zip(folge, beste):
+        if isinstance(s, dict):
+            stellen.append([round(1000 * (sum(map(len, ton)) / RATE + 0.12)), s['klang'], s['laut'], s['halt'], s.get('mal', 1)])
+            ton.append(np.zeros(int(0.3 * RATE)))
+            continue
         if not stimme:
             effekte += [(sum(map(len, ton)) / RATE + ab, name, pegel) for name, ab, pegel in s[0]]
             ton.append(np.zeros(int(s[1] * RATE)))
@@ -636,26 +663,27 @@ def packen(repo, arbeit):
 
 
 def baender(repo, arbeit):
-    """Je Kapitel und Sprache eine Datei `kapitel/<kennung>.band` mit allen Zeilen: vier Byte Länge des Verzeichnisses,
-    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms]}` und dahinter die Aufnahmen."""
+    """Je Kapitel und Sprache eine Datei `<kapitel>/zeilen.band` mit allen Zeilen: vier Byte Länge des Verzeichnisses,
+    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms, Geräusche]}` und dahinter die Aufnahmen."""
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
 
     fertig = stand(arbeit)
-    ordner = repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / 'kapitel'
-    ordner.mkdir(parents=True, exist_ok=True)
     for platz, t in lade(arbeit).items():
+        ordner = repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / platz.split('/')[1]
+        ordner.mkdir(parents=True, exist_ok=True)
         zeilen = {pruefsumme(f"{k.split('|')[1]}: {x}"): (k, x) for k, x in t.items()}
+        stellen = {p: [] for p in zeilen}
         with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as werkbank:
-            dauern = dict(zip(zeilen, werkbank.map(lambda p: aufnahme(arbeit, fertig, teile(platz, *zeilen[p]), Path(tmp) / f'{p}.ogg', knapp=True), zeilen)))
+            dauern = dict(zip(zeilen, werkbank.map(lambda p: aufnahme(arbeit, fertig, teile(platz, *zeilen[p]), Path(tmp) / f'{p}.ogg', knapp=True, stellen=stellen[p]), zeilen)))
             verzeichnis, blob = {}, b''
             for p, d in dauern.items():
                 if d:
                     roh = (Path(tmp) / f'{p}.ogg').read_bytes()
-                    verzeichnis[str(p)] = [len(blob), len(roh), round(d * 1000)]
+                    verzeichnis[str(p)] = [len(blob), len(roh), round(d * 1000), *([stellen[p]] if stellen[p] else [])]
                     blob += roh
         kopf = json.dumps(verzeichnis, separators=(',', ':')).encode()
-        (ordner / f"{platz.split('/')[1]}.band").write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
+        (ordner / 'zeilen.band').write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
         print(platz, KURZ, len(verzeichnis), 'von', len(zeilen), 'Zeilen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
 
 

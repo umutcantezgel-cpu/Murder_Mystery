@@ -11,6 +11,7 @@ import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
+import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/trailer.dart';
 
@@ -34,6 +35,15 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_ruhig': sendeschlussRuhig,
   'abendfrieden_ruhig': abendfriedenRuhig,
   'siegel_ruhig': siegelRuhig,
+  // Musik zum Suchen in den langen Kapiteln
+  'schlosskeller_spur': schlosskellerSpur,
+  'gewoelbe_spur': gewoelbeSpur,
+  'ravensmoor_spur': ravensmoorSpur,
+  'nachtexpress_spur': nachtexpressSpur,
+  'blue_palm_spur': bluePalmSpur,
+  'sendeschluss_spur': sendeschlussSpur,
+  'abendfrieden_spur': abendfriedenSpur,
+  'siegel_spur': siegelSpur,
   // Die große Geschichte
   'geschichte': geschichte,
   'verhoer': verhoer,

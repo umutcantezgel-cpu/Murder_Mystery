@@ -11,7 +11,7 @@ import 'regie.dart';
 
 /// Eine Schallplatte: Stück, Titel und die Akte, die sie mitbringt.
 class Platte {
-  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende, this.rueckseite});
+  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende, this.rueckseite, this.zugabe});
 
   final String musik;
   final String titel;
@@ -26,14 +26,24 @@ class Platte {
   /// Titel der B-Seite: die ruhige Fassung aus den Gesprächsrunden.
   final String? rueckseite;
 
+  /// Titel der Zugabe auf der B-Seite: das Stück zum Suchen aus den langen Kapiteln.
+  final String? zugabe;
+
   /// Musik der B-Seite.
   String get rueckmusik => '${musik}_ruhig';
+  String get zugabemusik => '${musik}_spur';
+
+  /// Titel dessen, was von dieser Platte gerade läuft; sonst der der A-Seite.
+  String titelZu(String auf) => (auf == rueckmusik ? rueckseite : auf == zugabemusik ? zugabe : null) ?? titel;
+
+  bool liegtAuf(String auf) => auf == musik || auf == rueckmusik || auf == zugabemusik;
 
   /// Was der nächste Tipp auflegt, wenn gerade [auf] läuft: erst die A-Seite,
-  /// dann die B-Seite, dann wieder die Titelmusik (`null`).
+  /// dann die B-Seite und ihre Zugabe, dann wieder die Titelmusik (`null`).
   String? naechste(String auf) => switch (auf) {
         _ when auf == musik => rueckseite == null ? null : rueckmusik,
-        _ when auf == rueckmusik => null,
+        _ when auf == rueckmusik => zugabe == null ? null : zugabemusik,
+        _ when auf == zugabemusik => null,
         _ => musik == 'detektei' ? null : musik,
       };
 
@@ -48,14 +58,14 @@ class Platte {
 /// `packages/mordakte_klang/HERKUNFT.md`.
 const platten = [
   Platte('detektei', 'Nach Mitternacht', Color(0xFFE8A33D)),
-  Platte('schlosskeller', 'Geisterwalzer', Color(0xFFFF9329), akte: 'schlosskeller', rueckseite: 'Spieluhr im Dunkeln'),
-  Platte('gewoelbe', 'Passacaglia auf Schartenfels', Color(0xFF7FA7D9), akte: 'gewoelbe', rueckseite: 'Am erloschenen Kamin'),
-  Platte('ravensmoor', 'Die Standuhr', Color(0xFF6FC3C8), akte: 'ravensmoor', rueckseite: 'Das Haus schläft'),
-  Platte('nachtexpress', 'Schlafwagen-Swing', Color(0xFFC9A66B), akte: 'nachtexpress', rueckseite: 'Barwagen, drei Uhr'),
-  Platte('blue_palm', 'Zimmer 7', Color(0xFF3FD1C9), akte: 'blue_palm', rueckseite: 'Stromausfall'),
-  Platte('sendeschluss', 'Bitte warten', Color(0xFFE0574A), akte: 'sendeschluss', rueckseite: 'Leeres Studio'),
-  Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden', rueckseite: 'Letzte Lampions'),
-  Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel', rueckseite: 'Glut'),
+  Platte('schlosskeller', 'Geisterwalzer', Color(0xFFFF9329), akte: 'schlosskeller', rueckseite: 'Spieluhr im Dunkeln', zugabe: 'Auf Zehenspitzen'),
+  Platte('gewoelbe', 'Passacaglia auf Schartenfels', Color(0xFF7FA7D9), akte: 'gewoelbe', rueckseite: 'Am erloschenen Kamin', zugabe: 'Wendeltreppe'),
+  Platte('ravensmoor', 'Die Standuhr', Color(0xFF6FC3C8), akte: 'ravensmoor', rueckseite: 'Das Haus schläft', zugabe: 'Neun kalte Zimmer'),
+  Platte('nachtexpress', 'Schlafwagen-Swing', Color(0xFFC9A66B), akte: 'nachtexpress', rueckseite: 'Barwagen, drei Uhr', zugabe: 'Von Wagen zu Wagen'),
+  Platte('blue_palm', 'Zimmer 7', Color(0xFF3FD1C9), akte: 'blue_palm', rueckseite: 'Stromausfall', zugabe: 'Eismaschine'),
+  Platte('sendeschluss', 'Bitte warten', Color(0xFFE0574A), akte: 'sendeschluss', rueckseite: 'Leeres Studio', zugabe: 'Hinter den Kulissen'),
+  Platte('abendfrieden', 'Ruheprobe', Color(0xFF8FBF5A), akte: 'abendfrieden', rueckseite: 'Letzte Lampions', zugabe: 'Heckenhöhe'),
+  Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel', rueckseite: 'Glut', zugabe: 'Quadrat C, Fund vier'),
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
 ];
@@ -99,8 +109,8 @@ class Plattenkiste extends StatelessWidget {
                     _Huelle(
                       key: ValueKey('platte-${p.musik}'),
                       platte: p,
-                      laeuft: (p.musik == auf || p.rueckmusik == auf) && Klang.instanz.an.value,
-                      gewendet: p.rueckmusik == auf,
+                      laeuft: p.liegtAuf(auf) && Klang.instanz.an.value,
+                      titel: p.titelZu(auf),
                       onTap: () => regie.auflegen(p.naechste(auf)),
                     ),
                   if (da.length < platten.length) const _Huelle(key: ValueKey('platte-leer')),
@@ -116,13 +126,13 @@ class Plattenkiste extends StatelessWidget {
 
 /// Plattenhülle mit herausschauender Scheibe; liegt die Platte auf, dreht sie sich.
 class _Huelle extends StatefulWidget {
-  const _Huelle({super.key, this.platte, this.laeuft = false, this.gewendet = false, this.onTap});
+  const _Huelle({super.key, this.platte, this.titel, this.laeuft = false, this.onTap});
 
   final Platte? platte;
-  final bool laeuft;
 
-  /// Die B-Seite liegt oben.
-  final bool gewendet;
+  /// Titel der Seite, die oben liegt.
+  final String? titel;
+  final bool laeuft;
   final VoidCallback? onTap;
 
   @override
@@ -161,7 +171,7 @@ class _HuelleState extends State<_Huelle> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final p = widget.platte;
-    final titel = (widget.gewendet ? p?.rueckseite : p?.titel) ?? l.platten_leer;
+    final titel = widget.titel ?? l.platten_leer;
     return Semantics(
       button: p != null,
       selected: widget.laeuft,

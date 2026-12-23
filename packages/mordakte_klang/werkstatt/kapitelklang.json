@@ -1,0 +1,23 @@
+{
+ "geschichte_01": [
+  {"de": "Du läutest zweimal", "en": "You ring twice", "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "knallt unten eine Tür", "en": "a door slams downstairs", "klang": "fern_tuer", "laut": 1, "halt": 700},
+  {"de": "klingelt es am Empfang", "en": "the telephone at the front desk rings", "klang": "telefon", "laut": 0.6, "halt": 1700},
+  {"de": "Erst rauscht es", "en": "First there is a hiss", "klang": "szene_funk", "laut": 0.5, "halt": 1200},
+  {"de": "Es klickt", "en": "It clicks", "klang": "szene_klick", "laut": 0.9, "halt": 500},
+  {"de": "schwingen beide Flügel auf", "en": "both wings swing open", "klang": "szene_quietschen", "laut": 0.7, "halt": 900}
+ ],
+ "ravensmoor_01": [
+  {"de": "Ein Gong schlägt", "en": "A gong sounds", "klang": "szene_gong", "laut": 0.8, "halt": 2300},
+  {"de": "knarrt eine Diele", "en": "A floorboard creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},
+  {"de": "klopft mit der Gabel an sein Wasserglas", "en": "taps his water glass with a fork", "klang": "szene_glas", "laut": 0.7, "halt": 1100},
+  {"de": "hört man nur Löffel", "en": "nothing to be heard but spoons", "klang": "szene_klimpern", "laut": 0.5, "halt": 1000},
+  {"de": "hat seine Schere hervorgeholt", "en": "has taken out his scissors", "klang": "szene_schere", "laut": 0.8, "halt": 1000},
+  {"de": "Dann kommt ein Donner", "en": "Then comes thunder", "klang": "donner", "laut": 1, "halt": 1900},
+  {"de": "klirrt leise eine Tasse", "en": "a cup gives a soft clink", "klang": "szene_klirren", "laut": 0.6, "halt": 500},
+  {"de": "Eine Flasche klirrt", "en": "One bottle clinks", "klang": "szene_klirren", "laut": 0.9, "halt": 600},
+  {"de": "Die vierte Stufe knarrt", "en": "The fourth step creaks", "klang": "fern_knarz", "laut": 0.8, "halt": 700},
+  {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.9, "halt": 500},
+  {"de": "schwarzes Papier mit deinem Gesicht", "en": "black paper with your face on it", "klang": "donner", "laut": 0.5, "halt": 1300}
+ ]
+}

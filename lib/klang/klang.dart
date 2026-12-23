@@ -556,12 +556,12 @@ class Klang {
   /// Ende lief; `false` nach [aufnahmeStopp], ohne Ton und bei Fehlern.
   Future<bool> sprichAufnahme(String datei) {
     final ort = Aufnahmen.instanz.ort?.call(datei);
-    return _sprich(datei, (s) => ort == null ? s.loadAsset(datei, mode: LoadMode.disk) : s.loadFile(ort, mode: LoadMode.disk));
+    return _sprich(datei, Aufnahmen.instanz.einsaetze(datei), (s) => ort == null ? s.loadAsset(datei, mode: LoadMode.disk) : s.loadFile(ort, mode: LoadMode.disk));
   }
 
   /// Dasselbe für eine Aufnahme aus dem Speicher (Zeile eines Kapitelbands).
   /// [name] unterscheidet sie von anderen.
-  Future<bool> sprichDaten(String name, Uint8List daten) => _sprich(name, (s) => s.loadMem(name, daten, mode: LoadMode.disk));
+  Future<bool> sprichDaten(String name, Uint8List daten, {List<Einsatz> einsaetze = const []}) => _sprich(name, einsaetze, (s) => s.loadMem(name, daten, mode: LoadMode.disk));
 
   /// Inhalt einer Datei aus der App oder, wenn sie nachgeladen wurde, vom Gerät.
   Future<Uint8List> rohdaten(String datei) async {
@@ -569,7 +569,7 @@ class Klang {
     return ort == null ? Uint8List.sublistView(await rootBundle.load(datei)) : dateiLesen(ort);
   }
 
-  Future<bool> _sprich(String datei, Future<AudioSource> Function(SoLoud s) laden) async {
+  Future<bool> _sprich(String datei, List<Einsatz> einsaetze, Future<AudioSource> Function(SoLoud s) laden) async {
     if (!_bereit || !an.value) return false;
     aufnahmeStopp();
     final nummer = _aufnahmeNummer;
@@ -582,7 +582,7 @@ class Klang {
       final ende = quelle.allInstancesFinished.first;
       final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
       s.setProtectVoice(h, true);
-      _szeneBeginnen(h, Aufnahmen.instanz.einsaetze(datei));
+      _szeneBeginnen(h, einsaetze);
       await ende;
       if (nummer != _aufnahmeNummer) return false;
       _aufnahmeGriff = null;
