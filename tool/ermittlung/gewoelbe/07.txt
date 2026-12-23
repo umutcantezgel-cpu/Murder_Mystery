@@ -1,0 +1,899 @@
+@kapitel minuten=50 start=geburtstagsplatz zeit=nacht ende=ereignis:etwas_fehlt7 braucht=gw_merles_stiefel,gw_hergang,gw_laken,gw_taler_dose,gw_entwurf nimmt=gw_heft,gw_nur_einer,gw_name_merle,gw_nicht_ernst,gw_beamtin,gw_merle_blass,gw_gekniffen,gw_bund_gefunden,gw_zweiter_zettel,gw_stollen,gw_streifen
+# Der linke Stiefel
+= The Left Boot
+* Vier Uhr früh. Im Schnee fehlt an jedem zweiten Schritt dasselbe Stück.
+= Four in the morning. In the snow the same piece is missing from every other step.
+
+@vorspann
+Du bist eingenickt. Nur zehn Minuten, die Stirn auf dem Notizbuch. Auf deiner Wange steht jetzt spiegelverkehrt „Eisentür“.
+= You nodded off. Only ten minutes, your forehead on your notebook. Your cheek now says “iron door” in mirror writing.
+Es ist kalt geworden. Irgendwo stand gerade eine Tür offen.
+= It has turned cold. Somewhere a door has just been open.
+Du siehst zum Kamin. Lejla schläft. Neben ihr liegt eine Decke, sehr ordentlich gefaltet, Ecke auf Ecke. So faltet man eine Decke, wenn man sie zurückgibt.
+= You look over at the fireplace. Lejla is asleep. Next to her lies a blanket, very neatly folded, corner to corner. That is how you fold a blanket when you are giving it back.
+Merle ist weg. Und ihre Stiefel auch.
+= Merle is gone. And so are her boots.
+
+@abspann
+Der Fall ist gelöst. Etwas fehlt.
+= The case is solved. Something is missing.
+Diesmal ist es sehr klein. Es ist das kleinste Zeichen, das es gibt. Am Ende eines Satzes setzt man es hin, ohne hinzusehen.
+= This time it is very small. It is the smallest mark there is. You put it at the end of a sentence without even looking.
+Hier hat es niemand hingesetzt.
+= Here nobody has put it.
+
+@personen burgwart=3.5/16.5 diyar=4.5/14.5 jonas=9.5/20.5 paulina=11.5/14.5 selin=2.5/18.5 amar=8.5/20.5 elif=an_der_festtafel derya=platz_derya kamil=15.5/18.5 adnan=am_punschkessel tomasz=12.5/14.5 annika=11.5/16.5 rojda=an_der_nische emre=12.5/18.5 merle=5.5/2.5 lejla=4.5/18.5 henrik=6.5/13.5 zofia=am_brunnen berfin=10.5/12.5 dino=platz_dino azad=an_der_fotowand
+
+// ------------------------------------------------------------- Fakten
+@fakt gw_decke ding
+# Merles Platz am Feuer
+= Merle’s place by the fire
+Die Decke ist gefaltet. Obenauf liegt der Rotstift, und unter dem Rotstift klemmt ein Zettel: „Ich bringe etwas in Ordnung. Bitte Lejla schlafen lassen. M.“
+= The blanket is folded. On top lies the red pencil, and tucked under the red pencil is a note: “I’m putting something right. Please let Lejla sleep. M.”
+@fakt gw_schluessel_weg ding bleibt
+# Die Schlüssel sind fort
+= The keys are gone
+Merle hat sie geholt. Zurückgelassen hat sie einen Zettel: „Entschuldigung. Ich bringe sie zurück.“
+= Merle has fetched them. She left a note behind: “Sorry. I’ll bring them back.”
+@fakt gw_spur ding bleibt
+# Die Spur im Schnee
+= The trail in the snow
+Sie führt vom Kellerhals zum Burgtor und von dort zum Torhaus. Links fehlt bei jedem Schritt hinten ein Stollen. Am Tor hätte sie gehen können. Sie hatte den Schlüssel. Sie ist umgekehrt.
+= It leads from the cellar steps to the castle gate and from there to the gatehouse. At every left step a stud is missing at the back. At the gate she could have left. She had the key. She turned back.
+@fakt gw_rief_mich aussage bleibt
+# „Eckehard, bitte“
+= “Eckehard, please”
+Nach dem Schlag rief ihn jemand beim Namen, zweimal, ganz leise. Der Burgwart hat es gehört, er konnte nur nicht antworten.
+= After the blow somebody called him by his name, twice, very softly. The warden heard it. He just couldn’t answer.
+@fakt gw_band aussage bleibt
+# Eine Anzeige auf Band
+= A confession on tape
+Um vier Uhr früh hat Merle die Polizei angerufen und sich selbst angezeigt. Es meldete sich ein Anrufbeantworter. Er wird um acht Uhr abgehört.
+= At four in the morning Merle called the police and reported herself. She got an answering machine. Somebody will listen to it at eight o’clock.
+@fakt gw_dosenbuch schrift bleibt
+# Das Dosenbuch
+= The tin book
+Dreißig Jahre, sieben verschwundene Dinge. Alle sieben lagen am Ende in der Kaffeedose. Hinter jedem steht derselbe Satz: „Nicht gefragt.“ Das grüne Telefon kommt kein einziges Mal vor.
+= Thirty years, seven things gone missing. All seven ended up in the coffee tin. After each one stands the same sentence: “Didn’t ask.” The green telephone isn’t mentioned once.
+@fakt gw_bis_freitag schrift bleibt
+# „Bis Freitag“
+= “By Friday”
+Als Lehrling nahm Eckehard Geld aus der Kasse seines Steigers. Der stellte eine leere Dose hin und sagte: „Bis Freitag. Dann frag ich nicht, wer.“ Von ihm hat der Burgwart den Satz.
+= As an apprentice Eckehard took money from his foreman’s cash box. The foreman put out an empty tin and said: “By Friday. Then I won’t ask who.” That’s where the warden got it from.
+@fakt gw_gestaendnis aussage bleibt
+# Was Merle sagt
+= What Merle says
+Sie fand den Taler nach der Führung in ihrer Tasche. Kurz vor Mitternacht brachte sie ihn zurück, als Gespenst, weil sie sich als Merle nicht traute. Im Dunkeln packte sie eine Hand. Sie schlug zu, und dann rief sie seinen Namen.
+= She found the thaler in her pocket after the tour. Just before midnight she brought it back, as a ghost, because as Merle she didn’t dare. In the dark a hand grabbed her. She hit out, and then she called his name.
+@fakt gw_erster_zettel schrift bleibt
+# Der Zettel in Merles Heft
+= The slip in Merle’s notebook
+Um zwölf nach elf lag er zwischen den Seiten. Dicker Bleistift, die Schrift vom Burgwart.
+= At twelve minutes past eleven it was lying between the pages. Thick pencil, the warden’s handwriting.
+- Den Taler hat die Merle. Ich rufe die Polizei
+= Merle’s got the thaler. I ought to call the police
+@fakt gw_kein_punkt gedanke bleibt
+# Kein Punkt
+= No full stop
+In der Mitte ist ein Loch, wie von einem langen Nagel. Und hinter „Polizei“ steht nichts. Kein Punkt, kein Strich. Der Burgwart setzt sonst immer einen, so fest, dass er durchgeht.
+= There is a hole in the middle, as if from a long nail. And after “police” there is nothing. No full stop, no dash. Usually the warden always puts one, so hard that it goes right through.
+@fakt gw_ottokar ding bleibt amRand
+# Ein Handschuh für Ottokar
+= A mitten for Ottokar
+Der Fuchs hat Merles linken Handschuh gefunden und ihn quer über den Hof getragen. Am Brunnen hat er ihn abgelegt, neben Zofias Fladenbrot. Vielleicht wollte er tauschen.
+= The fox found Merle’s left mitten and carried it right across the yard. He put it down by the well, next to Zofia’s flatbread. Perhaps he wanted to swap.
+
+// ------------------------------------------------------------- Möbel
+@ding torhaus_tuer zu=ereignis:an_der_tuer
+! Abgeschlossen, und zwar von innen. Unter der Tür liegt ein dünner Streifen Kerzenlicht.
+= Locked, and from the inside at that. There is a thin strip of candlelight under the door.
+@ding vitrine
+Nur der Samt, mit einer runden Delle in der Mitte. An einer Ecke wirft er eine Falte. Das passt gar nicht zum Burgwart, der sonst alles glatt streicht.
+= Just the velvet, with a round dent in the middle. It is creased at one corner. That isn’t like the warden at all, who usually smooths everything down.
+@ding punschkessel
+Ein letzter Schluck, kalt. Darin schwimmt eine Orangenscheibe und sieht aus wie ein kleiner Mond.
+= One last sip, cold. A slice of orange is floating in it, looking like a small moon.
+@ding toilette
+Jemand hat mit Lippenstift an den Spiegel geschrieben: „Du siehst müde aus. Alles Gute zum Geburtstag.“ Es ist Deryas Farbe.
+= Somebody has written on the mirror in lipstick: “You look tired. Happy birthday.” It is Derya’s shade.
+@ding kartoffelkisten_2
+Eine Kartoffel hat ein Gesicht bekommen, mit zwei Nelken als Augen. Sie trägt eine Papierkrone. Dino war hier.
+= One potato has been given a face, with two cloves for eyes. It is wearing a paper crown. Dino was here.
+@ding brunnen
+Vom Rand hängt ein Eiszapfen, so lang wie dein Arm. Das Geleucht scheint hindurch und malt einen grünen Strich auf den Schnee.
+= An icicle as long as your arm is hanging from the rim. The miner’s lamp shines through it and paints a green line on the snow.
+
+// ------------------------------------------------------------- Stellen
+@stelle decke7 ort=5.5/18.5
+# Merles Decke
+= Merle’s blanket
+Sie ist noch ein bisschen warm. Weit kann sie nicht sein.
+= It is still a little warm. She can’t have got far.
++griff ansehen7 gibt=gw_decke
+# Den Zettel lesen
+= Read the note
+„Ich bringe etwas in Ordnung.“ Du kennst diesen Satz von ihr. Beim letzten Mal ging es um einen umgefallenen Kuchen.
+= “I’m putting something right.” You know that sentence of hers. Last time it was about a cake that had fallen over.
+
+@stelle mantel7 ort=10.5/17.5 wenn=g_bund_genommen
+# Dein Mantel
+= Your coat
+Er hängt über der Stuhllehne. Er hängt zu gerade.
+= It is hanging over the back of the chair. It is hanging too straight.
++griff tasche7 gibt=gw_schluessel_weg
+# In die Manteltasche greifen
+= Reach into the coat pocket
+Kein Bund. Nur ein gefalteter Zettel. „Entschuldigung. Ich bringe sie zurück.“
+= No keys. Just a folded note. “Sorry. I’ll bring them back.”
+Du hast auf den Schlüsseln geschlafen, mehr oder weniger. Und sie hat sie herausgezogen, ohne dass du es gemerkt hast. Aus ihr wäre eine großartige Diebin geworden. Sie wäre daran zugrunde gegangen.
+= You were more or less sleeping on those keys. And she pulled them out without your noticing. She would have made a magnificent thief. It would have been the end of her.
+
+@stelle helm7 ort=an_kunibert wenn=!g_bund_genommen
+# Kunibert
+= Kunibert
+Sein Visier steht offen. Er sieht aus, als hätte ihm gerade jemand etwas sehr Persönliches erzählt.
+= His visor is open. He looks as if somebody has just told him something very personal.
++griff leer7 gibt=gw_schluessel_weg
+# In den Helm sehen
+= Look into the helmet
+Leer. Nur ein gefalteter Zettel, dort, wo die Schlüssel waren. „Entschuldigung. Ich bringe sie zurück.“
+= Empty. Just a folded note where the keys used to be. “Sorry. I’ll bring them back.”
+Sie hat ihn an Kunibert geschrieben. Man merkt es daran, dass sie ihm vorher das Halstuch gerade gezogen hat. Er hat gar kein Halstuch gehabt. Es ist ihres.
+= She wrote it to Kunibert. You can tell because she straightened his scarf first. He never had a scarf. It is hers.
+
+@stelle spur7 ort=im_raureif wenn=ereignis:schnee7
+# Fußspuren im Hof
+= Footprints in the yard
+Es hat eine Stunde lang geschneit, sehr fein, wie durch ein Teesieb. Der Hof ist ein leeres Blatt. Fast leer.
+= It has snowed for an hour, very finely, as if through a tea strainer. The yard is a blank page. Almost blank.
++griff leuchten7 raetsel=r_spur7
+# Mit der Lampe darüberleuchten
+= Shine your torch across it
+Du bleibst am Rand stehen, damit du nichts zertrittst. Dein eigener Atem fällt als Nebel davor.
+= You stay at the edge so as not to trample anything. Your own breath hangs in front of it like fog.
++griff folgen7 braucht=raetsel:r_spur7 raetsel=r_weg7 gibt=gw_spur
+# Der Spur mit den Augen folgen
+= Follow the trail with your eyes
+Sie stand am offenen Himmel, den Schlüssel in der Hand, und vor ihr lag der ganze Wald. Und dann ist sie dorthin gegangen, wo das Telefon steht.
+= She stood under the open sky with the key in her hand and the whole forest in front of her. And then she went to where the telephone is.
+
+@stelle handschuh7 ort=5.5/8.5 wenn=raetsel:r_spur7
+# Ein grüner Handschuh
+= A green mitten
+Er liegt sauber neben einem Stück Fladenbrot. Es sieht aus wie der Stand auf einem sehr kleinen Flohmarkt.
+= It is lying neatly beside a piece of flatbread. It looks like a stall at a very small flea market.
++griff nehmen7 gibt=gw_ottokar
+# Ihn aufheben
+= Pick it up
+Am Rand der Mauer sitzt etwas Rotes und sieht dir zu. Es blinzelt langsam. Dann ist da nur noch Mauer.
+= Something red is sitting at the edge of the wall, watching you. It blinks slowly. Then there is only wall.
+
+@stelle tuer7 ort=vor_torhaus wenn=gw_spur
+# Licht unter der Tür
+= Light under the door
+Drinnen dreht jemand eine Wählscheibe. Man hört, wie sie zurückläuft, Ziffer für Ziffer. Sehr langsam, als könnte jede die letzte sein.
+= Inside somebody is turning a telephone dial. You can hear it running back, digit by digit. Very slowly, as if each of them might be the last.
++griff lauschen7 gibt=gw_band
+# Stehen bleiben und zuhören
+= Stand still and listen
+Es tutet. Dann knackt es, und eine Frauenstimme aus Blech spricht so laut, dass du jedes Wort verstehst.
+= It rings. Then there is a crackle, and a tinny woman’s voice speaks so loudly that you can make out every word.
+„Sie sind verbunden mit dem Polizeiposten Unterschartental. Unser Büro ist ab acht Uhr besetzt. In Notfällen wählen Sie bitte den Notruf. Sprechen Sie jetzt.“
+= “You have reached Unterschartental police station. Our office is open from eight o’clock. In an emergency please dial the emergency number. Please speak now.”
+Pieps.
+= Beep.
+merle: Oh. Guten Morgen. Hier ist … Also. Ich möchte etwas melden. Ich habe jemanden verletzt.
+= Oh. Good morning. This is … Well. I’d like to report something. I’ve hurt somebody.
+merle: Es geht ihm gut. Er hat um drei ein Fladenbrot gegessen. Es ist kein Notfall. Doch. Nein. Ich weiß nicht, wie man so etwas aufsagt.
+= He’s all right. He ate some flatbread at three. It isn’t an emergency. Yes, it is. No. I don’t know how you say this sort of thing.
+merle: Ich war es. Ich allein. Ich heiße Merle. Bitte schreiben Sie es auf, bevor er es tun muss. Er tut sich so schwer mit Telefonen.
+= It was me. Just me. My name is Merle. Please write it down before he has to do it. Telephones are so difficult for him.
+merle: Entschuldigen Sie die Störung. Einen schönen Sonntag noch.
+= I’m sorry to have bothered you. Have a nice Sunday.
+Der Hörer fällt ganz leise auf die Gabel. Danach hörst du nichts mehr. Das ist schlimmer.
+= The receiver drops very gently into its cradle. After that you hear nothing more. That is worse.
+
+@stelle bild7 ort=2.5/1.5 wenn=ereignis:an_der_tuer
+# Ein Bild über dem Bett
+= A picture over the bed
+Schwarzweiß, in einem Rahmen aus Grubenholz. Ein Junge mit einem viel zu großen Helm. Neben ihm ein alter Mann mit einer Lampe. Der Junge hat schon die Augenbrauen.
+= Black and white, in a frame made of pit timber. A boy in a helmet that is far too big for him. Next to him an old man with a lamp. The boy already has the eyebrows.
++griff rueckseite7 gibt=gw_bis_freitag
+# Das Bild umdrehen
+= Turn the picture over
+Auf der Rückseite steht, in steiler Schrift: „Eckehard, erstes Lehrjahr. Am Montag fehlten zwölf Mark in meiner Kasse. Ich hab eine leere Dose hingestellt und gesagt: Bis Freitag, dann frag ich nicht, wer.“
+= On the back, in steep handwriting, it says: “Eckehard, first year. On Monday twelve marks were missing from my cash box. I put out an empty tin and said: By Friday, then I won’t ask who.”
+„Am Freitag waren sie drin. Ich hab nicht gefragt. Seitdem putzt er mir jeden Morgen die Lampe. Glück auf, Wenzel, Steiger.“
+= “On Friday they were in there. I didn’t ask. Ever since he has polished my lamp every morning. Glück auf, Wenzel, foreman.”
+Du hängst es wieder hin. Es hing vorher ein bisschen schief. Du hängst es wieder ein bisschen schief.
+= You hang it up again. It was a little crooked before. You hang it a little crooked again.
+
+@stelle dosen7 ort=5.5/1.5 wenn=ereignis:an_der_tuer
+# Das Regal über dem Sofa
+= The shelf over the sofa
+Ersatzsicherungen in einer Zuckerdose. Ein Glas Honig, halb leer. Vier Lesebrillen. Und ein schwarzes Kassenbuch, auf dem nur ein Wort steht: „Dose.“
+= Spare fuses in a sugar bowl. A jar of honey, half empty. Four pairs of reading glasses. And a black ledger with a single word on it: “Tin.”
++griff lesen7 raetsel=r_dosenbuch gibt=gw_dosenbuch
+# Das Buch aufschlagen
+= Open the book
+Sieben Seiten sind beschrieben. Auf der achten steht erst seit heute etwas: „Der Taler.“ Dahinter ist Platz gelassen. Sehr viel Platz.
+= Seven pages have been filled in. On the eighth there has been something only since today: “The thaler.” Space has been left after it. A great deal of space.
+
+@stelle telefon7 ort=4.5/1.5 wenn=ereignis:an_der_tuer
+# Das grüne Telefon
+= The green telephone
+Es steht auf seinem Häkeldeckchen. Der Hörer ist noch warm. Neben der Wählscheibe klebt ein vergilbter Zettel mit drei Nummern: „Polizei“, „Doktor“ und „Mutti“.
+= It stands on its crocheted doily. The receiver is still warm. Next to the dial is a yellowed label with three numbers: “Police”, “Doctor” and “Mum”.
++griff wahl7
+# Den Hörer kurz ans Ohr halten
+= Hold the receiver to your ear for a moment
+Es tutet, freundlich und gleichmäßig. Es ist einem Telefon ganz gleich, was man ihm erzählt hat.
+= It hums, friendly and even. A telephone doesn’t care in the least what you have told it.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_spur7 art=handgriff
+# Was der Schnee aufgeschrieben hat
+= What the snow has written down
+Sieh dir die Spuren neben dem Kellerhals an.
+= Examine the tracks beside the cellar steps.
+$ handgriff: "nahaufnahme"
+$ grund: "schnee"
+$ licht: "dunkel"
++ding was=laub x=16 y=22 gross=0.7 dreh=30
++ding was=zweig x=82 y=80 gross=0.9 dreh=-20
++fund rechts7 was=schuhabdruck x=36 y=62 gross=1.1 dreh=-6 sicht=lampe
+# Ein rechter Stiefel
+= A right boot
+Tief und scharf. Alle Stollen sind da. Kleine Größe, kurzer Schritt.
+= Deep and sharp. All the studs are there. A small size, a short step.
++fund links7 was=absatzabdruck x=54 y=38 gross=1.0 dreh=-4 sicht=lampe
+# Ein linker Absatz
+= A left heel
+Hinten fehlt ein Stollen. An dieser Stelle ist der Schnee glatt und rund, wie ein kleiner Mond.
+= One stud is missing at the back. In that spot the snow is smooth and round, like a small moon.
++fund pfote7 was=pfotenabdruck x=57 y=44 gross=0.6 dreh=12 sicht=lupe
+# Eine Pfote, mitten im Absatz
+= A paw, right in the heel print
+Schmal, mit feinen Krallen. Sie steht auf dem Stiefelabdruck, nicht darunter. Wer das war, kam später und hatte es nicht eilig.
+= Narrow, with fine claws. It is on top of the boot print, not underneath. Whoever this was came later and was in no hurry.
++fund loch7 was=fleck x=26 y=34 gross=0.4 sicht=lupe
+# Ein winziges Loch
+= A tiny hole
+Rund, bis auf das Pflaster durchgeschmolzen. Vom Dach kann es nicht sein, das Dach ist drüben. Es war ein warmer Tropfen.
+= Round, melted right through to the cobbles. It can’t have come from the roof, the roof is over there. It was a warm drop.
++ende
+Links weich, rechts hart. So klingt ein Klavier mit einem kurzen Bein, wenn es im Schnee läuft.
+= Soft on the left, hard on the right. That is what a piano with one short leg sounds like when it walks in the snow.
+
+@raetsel r_weg7 art=auswahl
+# Der Weg über den Hof
+= The way across the yard
+Die Stiefel führen vom Kellerhals geradewegs zum Burgtor. Dort sind viele Abdrücke auf einem Fleck, alle übereinander. Dann gehen sie zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Torhaustür hören sie auf. Was ist damit bewiesen?
+= The boots lead from the cellar steps straight to the castle gate. There are a lot of prints in one spot there, all on top of each other. Then they go to the gatehouse, with small, even steps. They end at the gatehouse door. What does that prove?
+$ loesung: [2, 5]
++optionen
+Merle ist in den Wald gelaufen
+= Merle ran into the forest
+Merle stand lange am Tor und ist umgekehrt
+= Merle stood at the gate for a long time and turned back
+Jemand ist ihr gefolgt, der größere Füße hat
+= Somebody with bigger feet followed her
+Merle ist um ihr Leben gerannt
+= Merle was running for her life
+Merle ist noch im Torhaus
+= Merle is still in the gatehouse
+? Wer rennt, macht große Schritte.
+= Somebody who runs takes long strides.
+? Es gibt eine Spur hin. Such die Spur zurück.
+= There is a trail leading there. Look for the one leading back.
+? Viele Abdrücke auf einem Fleck heißt: Da stand jemand und trat von einem Fuß auf den anderen.
+= Many prints in one spot means somebody stood there shifting from one foot to the other.
+! Kein Schritt führt zurück. Sie ist da drin.
+= No step leads back. She is in there.
+
+@raetsel r_dosenbuch art=zuordnen
+# Was in der Dose lag
+= What was in the tin
+Links steht, was fehlte. Rechts steht, wie es zurückkam. Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst.
+= On the left is what went missing. On the right is how it came back. The warden wrote it on facing pages, and the binding has come loose.
++links
+Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte
+= A silver spoon, in the week when the cook was making plum jam
+Zwanzig Mark Eintritt, am Tag der Schulklasse
+= Twenty marks in entrance fees, on the day of the school trip
+Kuniberts Schnurrbart, bei der Hochzeit im Rittersaal
+= Kunibert’s moustache, during the wedding in the knights’ hall
+Das Geleucht vom Brunnen, in der Sturmnacht
+= The miner’s lamp from the well, on the night of the storm
++rechts
+Klebte noch. Daneben stand ein Glas. Nicht gefragt.
+= Still sticky. There was a jar next to it. Didn’t ask.
+Lauter Groschen, in ein Pausenbrotpapier gewickelt. Nicht gefragt.
+= All in ten pfennig pieces, wrapped in sandwich paper. Didn’t ask.
+Kam mit der Post aus Spanien, dazu ein Foto von zweien am Strand. Nicht gefragt.
+= Came by post from Spain, with a photo of two people on the beach. Didn’t ask.
+Stand am Morgen wieder da. Drum herum Pfotenabdrücke von einem Hund, der wohl weg gewesen war. Nicht gefragt.
+= Was back by morning. All around it the paw prints of a dog that must have been lost. Didn’t ask.
+? Womit rührt man Marmelade?
+= What do you stir jam with?
+? Wohin fährt man nach einer Hochzeit?
+= Where do people go after a wedding?
+? Löffel klebt, Schulklasse Groschen, Schnurrbart Spanien, Geleucht Hund.
+= Spoon sticky, school trip coins, moustache Spain, lamp dog.
+! Du blätterst weiter. Ein Gebetbuch. Ein Fernrohr. Ein Schuh, einzeln. Alles kam zurück. Hinter jedem steht: „Nicht gefragt.“
+= You read on. A prayer book. A telescope. A shoe, just the one. Everything came back. After each one it says: “Didn’t ask.”
+
+@raetsel r_zettel7 art=handgriff gibt=gw_kein_punkt
+# Merles Zettel
+= Merle’s slip
+Sieh dir das Papier genau an.
+= Take a close look at the paper.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ grundfarbe: "e9dfc6"
++fund nagel7 was=fleck x=50 y=22 gross=0.5 sicht=offen
+# Ein Loch
+= A hole
+Rund, mit einem Rand aus Rost. Der Zettel war auf einen langen Nagel gespießt. Oben ist er ein Stück eingerissen, als hätte ihn jemand in Eile abgezogen.
+= Round, with a rim of rust. The slip was spiked on a long nail. It is slightly torn at the top, as if somebody pulled it off in a hurry.
++fund daumen7 was=fingerabdruck x=24 y=66 gross=0.8 sicht=lupe
+# Ein Daumen aus Bleistift
+= A thumb in pencil
+Breit und grau. Er drückt beim Schreiben so fest, dass er sich selbst mit aufschreibt.
+= Broad and grey. He presses so hard when he writes that he writes himself down as well.
++fund ende7 was=kratzer x=80 y=58 gross=0.5 sicht=lupe
+# Hinter dem letzten Wort
+= After the last word
+Hier ist der Bleistift am Rand angestoßen. Danach war kein Platz mehr. Ein Punkt ist nicht da.
+= Here the pencil bumped against the edge. After that there was no more room. There is no full stop.
++ende
+Merle sieht dir über die Schulter. „Er ist alt“, sagt sie. „Alte Leute vergessen manchmal den Punkt.“
+= Merle is looking over your shoulder. “He’s old,” she says. “Old people sometimes forget the full stop.”
+
+// ------------------------------------------------------------- Gespräche
+@gespraech burgwart
+burgwart: Sie ist weg. Ich hab die Kellertür gehört. Ich hab gedacht, sie geht den Ottokar füttern.
+= She’s gone. I heard the cellar door. I thought she was off to feed Ottokar.
+ich: Du weißt von Ottokar?
+= You know about Ottokar?
+burgwart: Ich hab ihm seinen Namen gegeben.
+= I gave him his name.
++thema rief7 gibt=gw_rief_mich
+# Was weißt du noch von der Zeit auf dem Boden?
+= What else do you remember from when you were on the floor?
+burgwart: Dass es nach Pfirsichen gerochen hat. Und dass mich einer gerufen hat.
+= That it smelled of peaches. And that somebody was calling me.
+burgwart: „Eckehard“, hat sie gesagt. „Eckehard, bitte.“ Zweimal. Ich wollt noch sagen: Ist nicht schlimm. Aber der Mund hat nicht gemacht, was ich wollt.
+= “Eckehard,” she said. “Eckehard, please.” Twice. I wanted to say: It’s not that bad. But my mouth wouldn’t do what I wanted.
+Er reibt mit dem Daumen über die Lehne. „So hat mich seit meiner Mutter keiner mehr gerufen. So, dass man aufstehen will.“
+= He rubs his thumb along the armrest. “Nobody’s called me like that since my mother. So that you want to get up.”
++thema helfen7 wenn=gw_schluessel_weg
+# Sie hat die Schlüssel.
+= She’s got the keys.
+burgwart: Gut. Dann friert sie nicht. Im Torhaus ist ein Ofen, und unter dem Sofa liegen Wollsocken. Sag ihr das. Unter dem Sofa, links.
+= Good. Then she won’t freeze. There’s a stove in the gatehouse, and there are woollen socks under the sofa. Tell her that. Under the sofa, on the left.
++nichts
+burgwart: Erst sie. Dann das.
+= Her first. Then that.
+
+@gespraech diyar
+diyar: Wenn du sie findest: Decke um die Schultern, etwas Warmes, und nichts Kluges sagen. Das ist mein ganzer Beruf in einem Satz.
+= When you find her: blanket round her shoulders, something warm, and don’t say anything clever. That’s my whole job in one sentence.
++thema puls7 wenn=gw_band
+# Was sagt man jemandem, der sich selbst angezeigt hat?
+= What do you say to somebody who has reported herself?
+diyar: Dass der Patient über Fladenbrot klagt, nicht über sie. Auf einer Skala von eins bis zehn tut ihm der Kopf drei weh. Das andere acht.
+= That the patient’s complaining about the flatbread, not about her. On a scale from one to ten his head hurts three. The other thing, eight.
++nichts
+diyar: Geh. Ich halte hier die Stellung.
+= Go. I’ll hold the fort.
+
+@gespraech lejla
+Lejla schläft, die Hand auf der leeren Decke. „Bitte Lejla schlafen lassen“, hat Merle geschrieben. Du lässt sie.
+= Lejla is asleep, her hand on the empty blanket. “Please let Lejla sleep,” Merle wrote. You do.
++nichts
+lejla: Ameisen.
+= Ants.
+
+@gespraech rojda
+rojda: Tür, Kellertreppe, Schnee. Dann lange nichts. Dann wieder Schnee, nach links. Sie ist noch in der Burg.
+= Door, cellar steps, snow. Then nothing for a long time. Then snow again, to the left. She’s still in the castle.
+ich: Das hörst du alles von hier?
+= You can hear all that from here?
+rojda: Neuer Schnee ist das leiseste Geräusch, das es gibt. Man muss sich so anstrengen, dass man alles andere mithört.
+= Fresh snow is the quietest sound there is. You have to strain so hard that you hear everything else as well.
++nichts
+rojda: Hör lieber hin.
+= Better to listen.
+
+@gespraech henrik
+henrik: Sie hat Holz nachgelegt, bevor sie gegangen ist. Zwei Scheite, über Kreuz. So macht man das, wenn man will, dass es für die anderen reicht.
+= She put more wood on before she left. Two logs, crossed. That’s what you do when you want it to last for the others.
++nichts
+henrik: Nass. Brennt nicht.
+= Wet. Won’t burn.
+
+@gespraech zofia
+Zofia hockt am Brunnen und rührt sich nicht. Auf ihrer Mütze liegt schon Schnee.
+= Zofia is crouching by the well, not moving. There is already snow on her hat.
+zofia: Leise. Er ist gerade erst da.
+= Quiet. He’s only just come.
++thema gesehen7
+# Ist hier jemand vorbeigegangen?
+= Has anybody come past here?
+zofia: Vor einer Viertelstunde. Ich habe Hallo gesagt. Sie hat Hallo gesagt. Sie hat gefragt, ob Füchse sich entschuldigen.
+= A quarter of an hour ago. I said hello. She said hello. She asked me whether foxes apologise.
+ich: Und? Tun sie es?
+= And? Do they?
+zofia: Ja. Sie bringen etwas zurück und legen es hin. Dann gehen sie ein paar Schritte weg und tun so, als ob sie nichts damit zu tun hätten.
+= Yes. They bring something back and put it down. Then they walk a few steps away and pretend it’s nothing to do with them.
++thema tor7 wenn=gw_spur
+# Sie stand lange am Tor.
+= She stood at the gate for a long time.
+zofia: Bis ins Dorf sind es fünf Kilometer, alles Eis. Sie hätte es gemacht. Ich habe gesagt: Im Winter läuft man nicht allein los. Das sage ich zu allen. Sie hat genickt und ist umgekehrt.
+= It’s five kilometres to the village, all of it ice. She’d have done it. I said: In winter you don’t set off alone. I say that to everybody. She nodded and turned back.
++nichts
+zofia: Das riecht für ihn nach nichts.
+= To him that doesn’t smell of anything.
+
+@gespraech merle wenn=ereignis:an_der_tuer
+Merle sitzt auf dem Sofa des Burgwarts, ganz vorn auf der Kante. Der Schlüsselbund liegt vor ihr auf dem Tisch, nach Größe geordnet.
+= Merle is sitting on the warden’s sofa, right on the edge. The bunch of keys is lying on the table in front of her, sorted by size.
+merle: Ich hab nichts angefasst. Nur das Telefon.
+= I haven’t touched anything. Only the telephone.
++thema socken7 wenn=thema:burgwart_helfen7
+# Unter dem Sofa liegen Wollsocken. Links. Er lässt es dir ausrichten.
+= There are woollen socks under the sofa. On the left. He asked me to tell you.
+Sie sieht dich an, als hättest du ihr gerade etwas in einer fremden Sprache gesagt. Dann bückt sie sich. Es sind graue Socken, dick wie Brotlaibe.
+= She looks at you as if you had just said something in a foreign language. Then she bends down. They are grey socks, as thick as loaves of bread.
+merle: Er hat gesagt, ich soll Socken anziehen?
+= He told you I should put on socks?
+Sie zieht sie an. Sie braucht sehr lange dafür, und du siehst solange aus dem Fenster.
+= She puts them on. It takes her a very long time, and meanwhile you look out of the window.
++thema tor7
+# Warum bist du nicht einfach gegangen?
+= Why didn’t you just leave?
+merle: Weil dann alle eingesperrt gewesen wären. Oder ich hätte offen lassen müssen, und dann wäre es kalt geworden. Ich hab das eine Weile hin und her überlegt.
+= Because then everybody would have been locked in. Or I’d have had to leave it open, and then it would have got cold. I went back and forth about it for a while.
+ich: Du bist die rücksichtsvollste Flüchtige, die ich kenne.
+= You’re the most considerate fugitive I know.
+Fast lacht sie.
+= She almost laughs.
++thema band7
+# Ich habe dich am Telefon gehört.
+= I heard you on the telephone.
+merle: Ein Anrufbeantworter. Ich hab mich bei einem Anrufbeantworter angezeigt. Fun Fact: Man kann das nicht wieder löschen. Ich hab gefragt.
+= An answering machine. I turned myself in to an answering machine. Fun fact: you can’t delete it. I asked.
+ich: Wen denn?
+= Asked whom?
+merle: Den Anrufbeantworter.
+= The answering machine.
++zeige gw_ottokar
+Du legst den Handschuh auf den Tisch. Er hat vier kleine Zahnlöcher.
+= You put the mitten on the table. It has four tiny tooth holes.
+merle: Der war weg. Schon am Tor.
+= I’d lost that. Back at the gate.
+ich: Jemand hat ihn zurückgebracht und so getan, als hätte er nichts damit zu tun.
+= Somebody brought it back and pretended it was nothing to do with him.
++zeige gw_dosenbuch wenn=verhoer:v_merle7
+Sie blättert. Bei Kuniberts Schnurrbart muss sie lachen und erschrickt darüber.
+= She turns the pages. At Kunibert’s moustache she has to laugh, and it startles her.
++nichts
+merle: Ich weiß nicht. Ich weiß gerade gar nichts.
+= I don’t know. I don’t know anything just now.
+
+@gespraech berfin
+berfin: Vier Uhr ist die ehrlichste Stunde. Um drei lügt man noch, um fünf schon wieder.
+= Four o’clock is the most honest hour. At three you’re still lying, at five you’re at it again.
++nichts
+berfin: Schreib ich nicht auf.
+= I’m not writing that down.
+
+@gespraech elif
+elif: Du willst mich etwas fragen und darfst mir nicht sagen, worum es geht. Dafür habe ich studiert.
+= You want to ask me something and you can’t tell me what it’s about. That’s what I went to university for.
++thema band7 wenn=gw_band
+# Nur einmal angenommen: Jemand zeigt sich selbst an, auf einem Anrufbeantworter.
+= Just suppose somebody turns herself in, on an answering machine.
+elif: Nur einmal angenommen. Dann hört es um acht Uhr jemand ab und schreibt es auf. Bis dahin ist es nur eine Stimme auf einem Band. Und eine Verletzung zeigt meistens der an, der sie hat. Oder eben nicht.
+= Just suppose. Then somebody will listen to it at eight and write it down. Until then it’s only a voice on a tape. And an injury is usually reported by the person who has it. Or not, as the case may be.
+Sie sieht zum Sessel am Kamin. „Vier Stunden sind eine Menge Zeit. Ich habe schon Prozesse gesehen, die in vier Minuten verschwunden sind. Mit einem Handschlag.“
+= She looks over at the armchair by the fire. “Four hours is a lot of time. I’ve seen lawsuits vanish in four minutes. With a handshake.”
++nichts
+elif: Das habe ich nicht gesehen, und du hast es mir nicht gezeigt.
+= I didn’t see that, and you didn’t show it to me.
+
+@gespraech emre
+Emre ist im Sitzen eingeschlafen, eine Hand am Regler. Sogar im Schlaf dreht er den Bass ein bisschen heraus.
+= Emre has fallen asleep sitting up, one hand on the fader. Even in his sleep he is turning the bass down a little.
++nichts
+emre: Nachher. Im Mix.
+= Later. In the mix.
+
+@gespraech jonas
+Jonas schläft. Er hat seine Decke über Amar gelegt und friert jetzt nach Plan.
+= Jonas is asleep. He has put his blanket over Amar and is now freezing on schedule.
++nichts
+jonas: Bitte eine Nummer ziehen.
+= Please take a number.
+
+@gespraech paulina
+paulina: Ich bin wach. Ich mache die Augen nur aus Gründen der Ordnung zu.
+= I’m awake. I’m only closing my eyes for the sake of order.
++nichts
+paulina: Ohne Aktenzeichen sehe ich nichts.
+= Without a reference number I can’t see a thing.
+
+@gespraech selin
+selin: Wenn du raus gehst, nimm den Becher da mit. Ist nur heißes Wasser vom Kamin, mit Honig. Aber für jemanden, der draußen ist, ist das ein Café.
+= If you’re going out, take that cup with you. It’s only hot water from the fire, with honey. But to somebody who’s outside, that’s a café.
++nichts
+selin: Trink erst mal was.
+= Have something to drink first.
+
+@gespraech adnan
+adnan: Ich habe von der Sicherung geträumt. Sie hat mir vergeben.
+= I dreamt about the fuse. It forgave me.
++nichts
+adnan: Mit Licht, hab ich gesagt.
+= With light, I said.
+
+@gespraech azad
+azad: Draußen schneit es. Ich habe noch ein Bild auf der Rolle. Eins. Ich warte auf das richtige.
+= It’s snowing outside. I’ve got one picture left on the roll. One. I’m waiting for the right one.
++nichts
+azad: Dafür nicht.
+= Not for that.
+
+@gespraech kamil
+Kamil schläft vor der kaputten Eichentür wie ein sehr gutmütiger Wachhund.
+= Kamil is asleep in front of the broken oak door like a very good-natured guard dog.
++nichts
+kamil: Leim.
+= Glue.
+
+@gespraech tomasz
+tomasz: Die Zinnen. Es sind noch alle da, oder?
+= The battlements. They’re all still there, aren’t they?
+Er meint die Torte. Er schläft weiter, bevor du nicken kannst.
+= He means the cake. He is asleep again before you can nod.
++nichts
+tomasz: Nicht auf den Zuckerguss.
+= Not on the icing.
+
+@gespraech annika
+annika: Die Stille ist jetzt heller. Ein Stück davon fehlt. Ungefähr so groß wie Merle.
+= The silence is brighter now. A piece of it is missing. About the size of Merle.
++nichts
+annika: Im Dunkeln ist alles schwarz. Sogar das.
+= In the dark everything is black. Even that.
+
+@gespraech dino
+Dino schläft auf dem Rücken und hält sich an zwei Pflastersteinen fest. Man weiß ja nie.
+= Dino is asleep on his back, holding on to two flagstones. You never know.
++nichts
+dino: Statisch unbedenklich.
+= Structurally sound.
+
+@gespraech amar
+Amar schläft unter zwei Decken. Eine davon ist nicht seine. Er hat den Zipfel in der Faust wie einen Mietvertrag.
+= Amar is asleep under two blankets. One of them isn’t his. He is clutching the corner like a lease.
++nichts
+amar: Besichtigung ab neun.
+= Viewings from nine.
+
+@gespraech derya
+Deryas Mantelberg hebt und senkt sich. Von irgendwo darin leuchtet eine rosa Haarklammer.
+= Derya’s mountain of coats is rising and falling. A pink hairgrip is gleaming somewhere inside.
++nichts
+derya: Pack ein. Als Geschenk.
+= Wrap it up. As a present.
+
+// ------------------------------------------------------------- Verhör, rückwärts
+@verhoer v_merle7 person=merle wenn=gw_dosenbuch,gw_bis_freitag,gw_rief_mich gibt=gw_gestaendnis geduld=6
+# Merle klagt sich an
+= Merle accuses herself
++runde
+? Sie macht sich schlechter, als sie ist. Zwei Sätze stimmen. Einer nicht. Du kannst ihn widerlegen.
+= She is making herself out to be worse than she is. Two sentences are true. One isn’t. You can disprove it.
+? Wo lag der Taler zwei Minuten vor zwölf?
+= Where was the thaler at two minutes to twelve?
+merle: Hol dein Notizbuch. Ich sage es dir, und du schreibst mit. Dann muss es keiner herausfinden.
+= Get out your notebook. I’ll tell you, and you write it down. Then nobody has to find out.
+++satz bricht=gw_taler_dose,gw_entwurf
+# Ich habe den Taler gestohlen.
+= I stole the thaler.
+> merle: Er war in meiner Tasche. Also gestohlen. So einfach ist das, sage ich jedes Mal in der dritten Klasse.
+= It was in my pocket. So I stole it. It’s that simple, I tell my third graders every time.
+! ich: Nein. Alle haben gelacht, und deine Hand hat ihn eingesteckt, ohne dich zu fragen. Und du hast ihn in die Dose gelegt. Zwei Minuten vor der Zeit. Pünktlicher als Jonas.
+= No. Everybody was laughing, and your hand put it away without asking you. And you put it in the tin. Two minutes early. More punctual than Jonas.
+! merle: Das zählt?
+= Does that count?
+++satz
+# Ich habe ihn geschlagen.
+= I hit him.
+> merle: Mit dem Kerzenständer. Ich wusste gar nicht, was es ist. Es war einfach da. Ich habe zugeschlagen und dabei die Augen zugemacht.
+= With the candlestick. I didn’t even know what it was. It was just there. I hit out with my eyes shut.
+++satz
+# Ich habe die Schlüssel genommen, damit keiner telefonieren kann.
+= I took the keys so that nobody could use the telephone.
+> merle: Das ist das Schlimmste. Das andere war Angst. Das da habe ich mir überlegt. Fünf Sekunden lang.
+= That’s the worst part. The other thing was fear. That one I thought about. For five whole seconds.
++runde
+? Wieder sagt sie etwas Falsches über sich selbst. Jemand hat gehört, was sie nach dem Schlag getan hat.
+= Again she says something untrue about herself. Somebody heard what she did after the blow.
+? Der Burgwart lag am Boden, aber er war nicht taub.
+= The warden was lying on the floor, but he wasn’t deaf.
+merle: Schreibst du? Du schreibst gar nicht.
+= Are you writing? You’re not writing at all.
+++satz
+# Um zwölf stand ich neben Adnan, als wäre ich nie weg gewesen.
+= At twelve I was standing next to Adnan as if I’d never been away.
+> merle: Ich habe geschrien wie alle anderen. Mein Schrei war sogar echt. Er kam nur zwei Minuten zu spät.
+= I screamed like everybody else. My scream was even real. It just came two minutes late.
+++satz bricht=gw_rief_mich,gw_name_gefluestert
+# Ich habe ihn liegen lassen und keinen einzigen Augenblick nach ihm gesehen.
+= I left him lying there and didn’t check on him for a single moment.
+> merle: Einfach weg. So eine bin ich.
+= I just ran. That’s the kind of person I am.
+! ich: Du hast ihn gerufen. Zweimal. „Eckehard, bitte.“ Er hat es gehört. Er sagt, so hat ihn seit seiner Mutter keiner mehr gerufen.
+= You called him. Twice. “Eckehard, please.” He heard you. He says nobody’s called him like that since his mother.
+! Merle macht den Mund auf. Es kommt nichts heraus. Dann hält sie sich beide Ärmel vors Gesicht.
+= Merle opens her mouth. Nothing comes out. Then she holds both sleeves in front of her face.
+++satz
+# Ich habe zugesehen, wie ihr Jonas verdächtigt habt.
+= I watched you all suspecting Jonas.
+> merle: Eine halbe Stunde lang. Ich habe gedacht: Gleich sage ich es. Gleich. Dann hast du den Stiefel umgedreht, und ich war fast froh.
+= For half an hour. I thought: In a moment I’ll say it. In a moment. Then you turned the boot over, and I was almost glad.
++runde
+? Sie glaubt zu wissen, was der Burgwart getan hätte. Du hast zwei Dinge gefunden, die das Gegenteil sagen. Sie stehen beide in diesem Zimmer.
+= She thinks she knows what the warden would have done. You have found two things that say the opposite. They are both in this room.
+merle: Jetzt kommt der Teil, den du nicht wegreden kannst.
+= Now comes the part you can’t explain away.
+++satz
+# Noch acht Monate, dann wäre ich Lehrerin gewesen.
+= Another eight months and I’d have been a teacher.
+> merle: Ich habe mir schon überlegt, was ich am ersten Tag an die Tafel schreibe. Es ist albern. Es ist nur ein Hallo. Aber mit einem richtig schönen H.
+= I’ve already thought about what I’ll write on the board on the first day. It’s silly. It’s only a hello. But with a really beautiful H.
+++satz bricht=gw_dosenbuch,gw_bis_freitag
+# Er hätte mich angezeigt. Wer bestohlen wird, ruft die Polizei. Das war schon immer so.
+= He’d have reported me. If you get robbed, you call the police. That’s how it’s always been.
+> merle: Er hat es doch selbst gesagt. Vor allen.
+= He said so himself. In front of everybody.
+! ich: Sieben Dinge in dreißig Jahren. Sieben Mal hat er die Dose hingestellt. Das Telefon hat er dafür nie angefasst. Und einmal hat jemand die Dose für ihn hingestellt. Da war er fünfzehn.
+= Seven things in thirty years. Seven times he put out the tin. He never touched the telephone. And once somebody put out the tin for him. He was fifteen.
+! Sie sieht zum Bild über dem Bett. Der Junge mit dem großen Helm sieht zurück.
+= She looks at the picture over the bed. The boy in the big helmet looks back.
+++satz
+# Ich mochte ihn. Schon ab dem ersten Glück auf.
+= I liked him. From the very first Glück auf.
+> merle: Er hat mir seinen Namen gesagt. Für mein Heft. Er hat gesagt, den kennt sonst keiner mehr.
+= He told me his name. For my notebook. He said nobody else knows it any more.
++falsch
+merle: Nein. Das macht es nicht besser. Das ist nur noch eine Sache mehr.
+= No. That doesn’t make it any better. That’s just one more thing.
+merle: Du bist lieb. Aber das passt nicht.
+= You’re sweet. But that doesn’t fit.
++abbruch
+Sie dreht sich zum Fenster. Draußen schneit es wieder. Nach einer Weile sagt sie: „Noch mal. Von vorn.“
+= She turns to the window. It is snowing again outside. After a while she says: “Again. From the beginning.”
++ende
+Es ist still. Im Ofen knistert ein Scheit. Du legst den Stift hin.
+= It is quiet. A log is crackling in the stove. You put down your pen.
+ich: Du hast dich an einem Abend dreimal angezeigt. Bei der Polizei, bei Kunibert und bei mir. Der Einzige, der noch nichts davon weiß, ist der, den es angeht.
+= You’ve turned yourself in three times in one night. To the police, to Kunibert and to me. The only one who hasn’t heard about it is the one it concerns.
+merle: Der weiß es.
+= He knows.
+ich: Was?
+= What?
+merle: Er hat es schon um elf gewusst. Er hat es sogar aufgeschrieben.
+= He already knew at eleven. He even wrote it down.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_platz7 fertig=gw_decke,gw_schluessel_weg
+# Merle ist fort. Finde heraus, was sie mitgenommen hat.
+= Merle is gone. Find out what she took with her.
+? Sieh dir ihren Platz am Feuer an.
+= Have a look at her place by the fire.
+? Wo hattest du die Schlüssel zuletzt? Im Mantel über deinem Stuhl oder in Kuniberts Helm?
+= Where did you last have the keys? In the coat on your chair or in Kunibert’s helmet?
+@ziel z_alter7 fertig=gw_rief_mich
+# Der Burgwart hat etwas gehört. Frag ihn.
+= The warden heard something. Ask him.
+? Er sitzt im Sessel am Kamin. Frag nach der Zeit auf dem Boden.
+= He is in the armchair by the fire. Ask about the time on the floor.
+@ziel z_hof7 wenn=ereignis:schnee7 fertig=gw_spur
+# Draußen ist es weiß geworden. Lies den Schnee.
+= It has turned white outside. Read the snow.
+? Geh durch den Kellerhals in den Hof. Die Abdrücke fangen gleich dort an.
+= Go up the cellar steps into the yard. The prints start right there.
+@ziel z_tor7 wenn=gw_spur fertig=gw_band,ereignis:an_der_tuer
+# Die Spur endet am Torhaus.
+= The trail ends at the gatehouse.
+? Stell dich vor die Torhaustür und hör hin.
+= Stand outside the gatehouse door and listen.
+@ziel z_stube7 wenn=ereignis:an_der_tuer fertig=gw_dosenbuch,gw_bis_freitag
+# Merle schweigt. Sieh dich in der Stube um.
+= Merle isn’t talking. Look around the room.
+? Über dem Bett hängt ein Bild, und im Regal steht ein schwarzes Buch.
+= There is a picture over the bed, and a black book on the shelf.
+@ziel z_reden7 wenn=gw_dosenbuch,gw_bis_freitag,gw_rief_mich,ereignis:an_der_tuer fertig=gw_gestaendnis
+# Merle will sich anklagen. Verteidige sie.
+= Merle wants to accuse herself. Defend her.
+? Sprich mit ihr. Widerlege, was sie sich zu Unrecht vorwirft.
+= Talk to her. Disprove what she wrongly blames herself for.
+@ziel z_zettel7 wenn=gw_erster_zettel fertig=gw_kein_punkt
+# Sieh dir den Zettel genau an.
+= Take a close look at the slip.
+? Er liegt auf dem Tisch im Torhaus.
+= It is on the table in the gatehouse.
+@ziel z_bericht7 wenn=gw_kein_punkt,ereignis:bis_sieben fertig=bericht
+# Schreib deinen Bericht.
+= Write your report.
+? Alles, was du brauchst, steht in deinem Notizbuch. Auch das, was sie dir zuletzt gesagt hat.
+= Everything you need is in your notebook. Even the last thing she told you.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis schnee7 wenn=gw_decke,gw_schluessel_weg
+# Ein kalter Zug
+= A cold draught
+Vom Kellerhals her zieht es. Auf der obersten Stufe liegt ein weißes Dreieck. Schnee, hereingeweht durch eine Tür, die nicht ganz zu ist.
+= There is a draught from the cellar steps. On the top step lies a white triangle. Snow, blown in through a door that isn’t quite shut.
+Sie ist hinausgegangen. Mit allen Schlüsseln der Burg und ohne Schal.
+= She has gone outside. With all the keys to the castle and no scarf.
+
+@ereignis an_der_tuer wenn=gw_band zu=vor_torhaus
+# Eine Tür zwischen euch
+= A door between you
+Du stehst davor. In deiner Tasche liegt der kleine Stollen, den du gestern Nachmittag vom Eis aufgehoben hast. Er wiegt fast nichts.
+= You are standing in front of it. In your pocket is the little stud you picked up from the ice yesterday afternoon. It weighs almost nothing.
++wahl
+# Wie sagst du ihr, dass du es weißt?
+= How do you tell her that you know?
+++option schieben gibt=g_merle_selbst
+# Den Stollen unter der Tür durchschieben und warten.
+= Push the stud under the door and wait.
+Er rutscht über die Schwelle und klackert drinnen über die Dielen. Dann ist es still.
+= It slides over the threshold and rattles across the floorboards inside. Then it is quiet.
+Schritte. Links leiser als rechts. Jemand bückt sich. Jemand probiert etwas an einem Absatz an.
+= Footsteps. Softer on the left than on the right. Somebody bends down. Somebody tries something against a heel.
+Der Schlüssel dreht sich zweimal. Merle steht in der Tür, eine Kerze in der einen Hand, den Stollen in der anderen.
+= The key turns twice. Merle is standing in the doorway, a candle in one hand and the stud in the other.
+merle: Du hast ihn die ganze Zeit gehabt.
+= You had it the whole time.
+ich: Ich wusste nicht, dass es ein Beweis ist. Ich dachte, es ist deiner.
+= I didn’t know it was evidence. I just thought it was yours.
+++option klopfen gibt=g_merle_gefragt
+# Klopfen und ihren Namen sagen.
+= Knock and say her name.
+ich: Merle. Ich bin’s. Ich weiß es. Ich weiß es schon seit zwei Stunden.
+= Merle. It’s me. I know. I’ve known for two hours.
+Lange nichts. Dann, ganz dicht hinter dem Holz: „Und du hast nichts gesagt?“
+= Nothing for a long time. Then, very close behind the wood: “And you didn’t say anything?”
+ich: Ich wollte erst wissen, was es ist. Und mir ist kalt.
+= I wanted to know what it was first. And I’m cold.
+Der Schlüssel dreht sich zweimal. Merle steht in der Tür, eine Kerze in der Hand. Sie sieht aus wie jemand, der gerade einen sehr schweren Koffer abgestellt hat.
+= The key turns twice. Merle is standing in the doorway, a candle in her hand. She looks like somebody who has just put down a very heavy suitcase.
+
+@ereignis zettel7 wenn=gw_gestaendnis gibt=gw_erster_zettel
+# Aus dem Ärmel
+= Out of her sleeve
+Sie zieht etwas aus dem Ärmel ihrer Strickjacke. Ein kleines Stück Papier, so oft gefaltet, dass es weich ist wie Stoff.
+= She pulls something out of the sleeve of her cardigan. A small piece of paper, folded so often that it is as soft as cloth.
+merle: Um elf war noch alles gut. Ich hab den Taler in der Tasche gefunden und bin fast gestorben, und dann hat er das mit der Dose gesagt. Ich hätte ihn umarmen können.
+= At eleven everything was still fine. I’d found the thaler in my pocket and nearly died, and then he said that about the tin. I could have hugged him.
+merle: Und zwölf Minuten später mach ich mein Heft auf, um das aufzuschreiben. Und da liegt das.
+= And twelve minutes later I open my notebook to write that down. And there’s this.
+Sie legt den Zettel vor dich hin. Dicker Bleistift. Du kennst die Schrift. Sie hängt hier überall.
+= She puts the slip down in front of you. Thick pencil. You know the handwriting. It is hanging up all over this place.
+„Den Taler hat die Merle. Ich rufe die Polizei“
+= “Merle’s got the thaler. I ought to call the police”
+merle: Er hat gelogen. Er hat vor allen gesagt, er fragt nicht. Und dann hat er mir das da ins Heft gelegt. Damit ich es weiß. Damit ich Angst habe.
+= He lied. He told everybody he wouldn’t ask. And then he put that in my notebook. So that I’d know. So that I’d be afraid.
+Ihre Stimme wird ganz klein. „Und als er im Dunkeln nach mir gegriffen hat, dachte ich: Jetzt.“
+= Her voice becomes very small. “And when he grabbed me in the dark I thought: This is it.”
+
+@stelle zettel_tisch7 ort=3.5/2.5 wenn=gw_erster_zettel
+# Der Zettel auf dem Tisch
+= The slip on the table
+Er liegt zwischen dem Schlüsselbund und dem Becher. So klein. Man könnte ihn mit einem Hauch wegpusten, und er hat eine ganze Burg eingesperrt.
+= It is lying between the keys and the cup. So small. You could blow it away with one breath, and it has locked up a whole castle.
++griff lupe7 raetsel=r_zettel7
+# Die Lupe nehmen
+= Take out your magnifying glass
+Du legst ihn wieder hin. Irgendwo hast du heute schon ein Papier mit so einem Loch gesehen.
+= You put it down again. Somewhere tonight you have already seen a piece of paper with a hole like that.
+
+@ereignis bis_sieben wenn=gw_kein_punkt
+# Und jetzt?
+= And now?
+merle: Um acht hört das jemand ab. Dann kommen sie. Was mach ich bis dahin?
+= At eight somebody will listen to that. Then they’ll come. What do I do until then?
++wahl
+# Was rätst du ihr?
+= What do you advise her?
+++option warten gibt=g_merle_wartet
+# „Um sieben ist er ausgeschlafen. Dann sagst du es ihm selbst.“
+= “By seven he’ll have had some sleep. Then you’ll tell him yourself.”
+merle: Und wenn er mich nicht ansieht?
+= And if he won’t look at me?
+ich: Er hat dir Socken hingelegt, Merle. Unter das Sofa. Bevor er dich überhaupt kannte.
+= He put out socks for you, Merle. Under the sofa. Before he even knew you.
+Sie nickt. Sie wird hier sitzen bleiben, sagt sie, und auf das Feuer aufpassen. Irgendjemand muss es ja.
+= She nods. She’ll stay sitting here, she says, and look after the fire. Somebody has to, after all.
+++option gleich gibt=g_merle_gleich
+# „Komm. Wir gehen jetzt gleich zu ihm.“
+= “Come on. We’re going to him right now.”
+Ihr geht zusammen über den Hof. Zwei Spuren im Schnee, eine davon hinkt. Am Kamin bleibt Merle stehen.
+= You walk across the yard together. Two trails in the snow, one of them limping. At the fireplace Merle stops.
+Der Burgwart schläft. Zum ersten Mal in dieser Nacht schläft er wirklich, mit offenem Mund, und Diyar hat den Finger auf den Lippen.
+= The warden is asleep. For the first time tonight he is really asleep, his mouth open, and Diyar has a finger to his lips.
+merle: Um sieben. Lass ihn. Um sieben sag ich es ihm.
+= At seven. Let him sleep. I’ll tell him at seven.
+Ihr schleicht zurück. Sie will im Torhaus auf das Feuer aufpassen. Du verstehst das.
+= You creep back again. She wants to look after the fire in the gatehouse. You understand.
+
+@bericht wenn=gw_kein_punkt,ereignis:bis_sieben gibt=g_gewoelbe
+# Bericht, vier Uhr fünfzig
+= Report, ten to five
+{wer} steckte den Taler {wie} ein und legte ihn kurz vor Mitternacht in die Dose.
+= {wer} pocketed the thaler {wie} and put it in the tin just before midnight.
+Der Burgwart packte im Dunkeln zu, weil {warum}.
+= In the dark the warden grabbed hold, because {warum}.
+Nach dem Schlag verschwanden die Schlüssel, damit {damit}.
+= After the blow the keys disappeared, so that {damit}.
+Die Angst kam nicht vom Ultimatum. Sie kam erst, als {angst}.
+= The fear didn’t come from the ultimatum. It only came when {angst}.
+? Beim großen Gelächter vor Kunibert dachte niemand mehr an den Taler. Auch ihre Hand nicht.
+= During the great laugh in front of Kunibert nobody was thinking about the thaler any more. Not even her hand.
+? Der Burgwart hat dir selbst erzählt, was er eigentlich rufen wollte.
+= The warden told you himself what he really wanted to shout.
++liste leute wer=2
+- Jonas
+= Jonas
+- Merle
+= Merle
+- Rojda
+= Rojda
+- Lejla
+= Lejla
++liste arten wie=1
+- aus Versehen
+= by accident
+- aus Rache
+= out of revenge
+- für eine Wette
+= for a bet
++liste gruende warum=3
+- er Merle für Jonas hielt
+= he took Merle for Jonas
+- er den Taler für sich wollte
+= he wanted the thaler for himself
+- er sich freute und es ein Spaß sein sollte
+= he was pleased and it was meant as a joke
++liste zwecke damit=2
+- niemand nach Hause gehen konnte
+= nobody could go home
+- niemand die Polizei rufen konnte
+= nobody could call the police
+- Jonas verdächtigt wurde
+= Jonas would be suspected
++liste momente angst=3
+- das Licht ausging
+= the lights went out
+- Jonas den Burgwart anschrie
+= Jonas shouted at the warden
+- sie den Zettel in ihrem Heft fand
+= she found the slip in her notebook
+
+@ereignis etwas_fehlt7 wenn=bericht zu=vor_torhaus
+# Der Fall ist gelöst
+= The case is solved
+Du ziehst die Torhaustür hinter dir zu. Es hat aufgehört zu schneien. Der Himmel ist so klar, dass man das Gefühl hat, er hört zu.
+= You pull the gatehouse door shut behind you. It has stopped snowing. The sky is so clear that you feel as if it is listening.
+Du weißt, wer. Du weißt, wie, und du weißt, warum. Du könntest den Stift wegstecken.
+= You know who. You know how, and you know why. You could put away your pen.
+Aber du stehst im Hof und denkst an einen alten Mann. Er beendet seine Zettel mit so viel Druck, dass der Punkt durch das Papier geht.
+= But you stand in the yard thinking of an old man. He finishes his notes with such force that the full stop goes through the paper.
+Und an einen Zettel ohne Punkt.
+= And of a slip without a full stop.

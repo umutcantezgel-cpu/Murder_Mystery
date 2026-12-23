@@ -1,0 +1,1793 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_07",
+ "akte": "gewoelbe",
+ "nr": 7,
+ "titel": "Der linke Stiefel",
+ "untertitel": "Vier Uhr früh. Im Schnee fehlt an jedem zweiten Schritt dasselbe Stück.",
+ "minuten": 50,
+ "start": "geburtstagsplatz",
+ "zeit": "nacht",
+ "braucht": [
+  "gw_merles_stiefel",
+  "gw_hergang",
+  "gw_laken",
+  "gw_taler_dose",
+  "gw_entwurf"
+ ],
+ "nimmt": [
+  "gw_heft",
+  "gw_nur_einer",
+  "gw_name_merle",
+  "gw_nicht_ernst",
+  "gw_beamtin",
+  "gw_merle_blass",
+  "gw_gekniffen",
+  "gw_bund_gefunden",
+  "gw_zweiter_zettel",
+  "gw_stollen",
+  "gw_streifen"
+ ],
+ "ende": [
+  "ereignis:etwas_fehlt7"
+ ],
+ "vorspann": [
+  "Du bist eingenickt. Nur zehn Minuten, die Stirn auf dem Notizbuch. Auf deiner Wange steht jetzt spiegelverkehrt „Eisentür“.",
+  "Es ist kalt geworden. Irgendwo stand gerade eine Tür offen.",
+  "Du siehst zum Kamin. Lejla schläft. Neben ihr liegt eine Decke, sehr ordentlich gefaltet, Ecke auf Ecke. So faltet man eine Decke, wenn man sie zurückgibt.",
+  "Merle ist weg. Und ihre Stiefel auch."
+ ],
+ "abspann": [
+  "Der Fall ist gelöst. Etwas fehlt.",
+  "Diesmal ist es sehr klein. Es ist das kleinste Zeichen, das es gibt. Am Ende eines Satzes setzt man es hin, ohne hinzusehen.",
+  "Hier hat es niemand hingesetzt."
+ ],
+ "personen": {
+  "burgwart": [
+   3.5,
+   16.5
+  ],
+  "diyar": [
+   4.5,
+   14.5
+  ],
+  "jonas": [
+   9.5,
+   20.5
+  ],
+  "paulina": [
+   11.5,
+   14.5
+  ],
+  "selin": [
+   2.5,
+   18.5
+  ],
+  "amar": [
+   8.5,
+   20.5
+  ],
+  "elif": "an_der_festtafel",
+  "derya": "platz_derya",
+  "kamil": [
+   15.5,
+   18.5
+  ],
+  "adnan": "am_punschkessel",
+  "tomasz": [
+   12.5,
+   14.5
+  ],
+  "annika": [
+   11.5,
+   16.5
+  ],
+  "rojda": "an_der_nische",
+  "emre": [
+   12.5,
+   18.5
+  ],
+  "merle": [
+   5.5,
+   2.5
+  ],
+  "lejla": [
+   4.5,
+   18.5
+  ],
+  "henrik": [
+   6.5,
+   13.5
+  ],
+  "zofia": "am_brunnen",
+  "berfin": [
+   10.5,
+   12.5
+  ],
+  "dino": "platz_dino",
+  "azad": "an_der_fotowand"
+ },
+ "fakten": [
+  {
+   "id": "gw_decke",
+   "titel": "Merles Platz am Feuer",
+   "text": "Die Decke ist gefaltet. Obenauf liegt der Rotstift, und unter dem Rotstift klemmt ein Zettel: „Ich bringe etwas in Ordnung. Bitte Lejla schlafen lassen. M.“",
+   "art": "ding"
+  },
+  {
+   "id": "gw_schluessel_weg",
+   "titel": "Die Schlüssel sind fort",
+   "text": "Merle hat sie geholt. Zurückgelassen hat sie einen Zettel: „Entschuldigung. Ich bringe sie zurück.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_spur",
+   "titel": "Die Spur im Schnee",
+   "text": "Sie führt vom Kellerhals zum Burgtor und von dort zum Torhaus. Links fehlt bei jedem Schritt hinten ein Stollen. Am Tor hätte sie gehen können. Sie hatte den Schlüssel. Sie ist umgekehrt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_rief_mich",
+   "titel": "„Eckehard, bitte“",
+   "text": "Nach dem Schlag rief ihn jemand beim Namen, zweimal, ganz leise. Der Burgwart hat es gehört, er konnte nur nicht antworten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_band",
+   "titel": "Eine Anzeige auf Band",
+   "text": "Um vier Uhr früh hat Merle die Polizei angerufen und sich selbst angezeigt. Es meldete sich ein Anrufbeantworter. Er wird um acht Uhr abgehört.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_dosenbuch",
+   "titel": "Das Dosenbuch",
+   "text": "Dreißig Jahre, sieben verschwundene Dinge. Alle sieben lagen am Ende in der Kaffeedose. Hinter jedem steht derselbe Satz: „Nicht gefragt.“ Das grüne Telefon kommt kein einziges Mal vor.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_bis_freitag",
+   "titel": "„Bis Freitag“",
+   "text": "Als Lehrling nahm Eckehard Geld aus der Kasse seines Steigers. Der stellte eine leere Dose hin und sagte: „Bis Freitag. Dann frag ich nicht, wer.“ Von ihm hat der Burgwart den Satz.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_gestaendnis",
+   "titel": "Was Merle sagt",
+   "text": "Sie fand den Taler nach der Führung in ihrer Tasche. Kurz vor Mitternacht brachte sie ihn zurück, als Gespenst, weil sie sich als Merle nicht traute. Im Dunkeln packte sie eine Hand. Sie schlug zu, und dann rief sie seinen Namen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_erster_zettel",
+   "titel": "Der Zettel in Merles Heft",
+   "text": "Um zwölf nach elf lag er zwischen den Seiten. Dicker Bleistift, die Schrift vom Burgwart.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Den Taler hat die Merle. Ich rufe die Polizei"
+   ]
+  },
+  {
+   "id": "gw_kein_punkt",
+   "titel": "Kein Punkt",
+   "text": "In der Mitte ist ein Loch, wie von einem langen Nagel. Und hinter „Polizei“ steht nichts. Kein Punkt, kein Strich. Der Burgwart setzt sonst immer einen, so fest, dass er durchgeht.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_ottokar",
+   "titel": "Ein Handschuh für Ottokar",
+   "text": "Der Fuchs hat Merles linken Handschuh gefunden und ihn quer über den Hof getragen. Am Brunnen hat er ihn abgelegt, neben Zofias Fladenbrot. Vielleicht wollte er tauschen.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "decke7",
+   "ort": [
+    5.5,
+    18.5
+   ],
+   "titel": "Merles Decke",
+   "text": [
+    "Sie ist noch ein bisschen warm. Weit kann sie nicht sein."
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen7",
+     "text": "Den Zettel lesen",
+     "zeilen": [
+      "„Ich bringe etwas in Ordnung.“ Du kennst diesen Satz von ihr. Beim letzten Mal ging es um einen umgefallenen Kuchen."
+     ],
+     "gibt": [
+      "gw_decke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mantel7",
+   "ort": [
+    10.5,
+    17.5
+   ],
+   "titel": "Dein Mantel",
+   "text": [
+    "Er hängt über der Stuhllehne. Er hängt zu gerade."
+   ],
+   "wenn": [
+    "g_bund_genommen"
+   ],
+   "handgriffe": [
+    {
+     "id": "tasche7",
+     "text": "In die Manteltasche greifen",
+     "zeilen": [
+      "Kein Bund. Nur ein gefalteter Zettel. „Entschuldigung. Ich bringe sie zurück.“",
+      "Du hast auf den Schlüsseln geschlafen, mehr oder weniger. Und sie hat sie herausgezogen, ohne dass du es gemerkt hast. Aus ihr wäre eine großartige Diebin geworden. Sie wäre daran zugrunde gegangen."
+     ],
+     "gibt": [
+      "gw_schluessel_weg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "helm7",
+   "ort": "an_kunibert",
+   "titel": "Kunibert",
+   "text": [
+    "Sein Visier steht offen. Er sieht aus, als hätte ihm gerade jemand etwas sehr Persönliches erzählt."
+   ],
+   "wenn": [
+    "!g_bund_genommen"
+   ],
+   "handgriffe": [
+    {
+     "id": "leer7",
+     "text": "In den Helm sehen",
+     "zeilen": [
+      "Leer. Nur ein gefalteter Zettel, dort, wo die Schlüssel waren. „Entschuldigung. Ich bringe sie zurück.“",
+      "Sie hat ihn an Kunibert geschrieben. Man merkt es daran, dass sie ihm vorher das Halstuch gerade gezogen hat. Er hat gar kein Halstuch gehabt. Es ist ihres."
+     ],
+     "gibt": [
+      "gw_schluessel_weg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spur7",
+   "ort": "im_raureif",
+   "titel": "Fußspuren im Hof",
+   "text": [
+    "Es hat eine Stunde lang geschneit, sehr fein, wie durch ein Teesieb. Der Hof ist ein leeres Blatt. Fast leer."
+   ],
+   "wenn": [
+    "ereignis:schnee7"
+   ],
+   "handgriffe": [
+    {
+     "id": "leuchten7",
+     "text": "Mit der Lampe darüberleuchten",
+     "zeilen": [
+      "Du bleibst am Rand stehen, damit du nichts zertrittst. Dein eigener Atem fällt als Nebel davor."
+     ],
+     "raetsel": "r_spur7"
+    },
+    {
+     "id": "folgen7",
+     "text": "Der Spur mit den Augen folgen",
+     "zeilen": [
+      "Sie stand am offenen Himmel, den Schlüssel in der Hand, und vor ihr lag der ganze Wald. Und dann ist sie dorthin gegangen, wo das Telefon steht."
+     ],
+     "gibt": [
+      "gw_spur"
+     ],
+     "braucht": "raetsel:r_spur7",
+     "raetsel": "r_weg7"
+    }
+   ]
+  },
+  {
+   "id": "handschuh7",
+   "ort": [
+    5.5,
+    8.5
+   ],
+   "titel": "Ein grüner Handschuh",
+   "text": [
+    "Er liegt sauber neben einem Stück Fladenbrot. Es sieht aus wie der Stand auf einem sehr kleinen Flohmarkt."
+   ],
+   "wenn": [
+    "raetsel:r_spur7"
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen7",
+     "text": "Ihn aufheben",
+     "zeilen": [
+      "Am Rand der Mauer sitzt etwas Rotes und sieht dir zu. Es blinzelt langsam. Dann ist da nur noch Mauer."
+     ],
+     "gibt": [
+      "gw_ottokar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuer7",
+   "ort": "vor_torhaus",
+   "titel": "Licht unter der Tür",
+   "text": [
+    "Drinnen dreht jemand eine Wählscheibe. Man hört, wie sie zurückläuft, Ziffer für Ziffer. Sehr langsam, als könnte jede die letzte sein."
+   ],
+   "wenn": [
+    "gw_spur"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen7",
+     "text": "Stehen bleiben und zuhören",
+     "zeilen": [
+      "Es tutet. Dann knackt es, und eine Frauenstimme aus Blech spricht so laut, dass du jedes Wort verstehst.",
+      "„Sie sind verbunden mit dem Polizeiposten Unterschartental. Unser Büro ist ab acht Uhr besetzt. In Notfällen wählen Sie bitte den Notruf. Sprechen Sie jetzt.“",
+      "Pieps.",
+      {
+       "wer": "merle",
+       "text": "Oh. Guten Morgen. Hier ist … Also. Ich möchte etwas melden. Ich habe jemanden verletzt."
+      },
+      {
+       "wer": "merle",
+       "text": "Es geht ihm gut. Er hat um drei ein Fladenbrot gegessen. Es ist kein Notfall. Doch. Nein. Ich weiß nicht, wie man so etwas aufsagt."
+      },
+      {
+       "wer": "merle",
+       "text": "Ich war es. Ich allein. Ich heiße Merle. Bitte schreiben Sie es auf, bevor er es tun muss. Er tut sich so schwer mit Telefonen."
+      },
+      {
+       "wer": "merle",
+       "text": "Entschuldigen Sie die Störung. Einen schönen Sonntag noch."
+      },
+      "Der Hörer fällt ganz leise auf die Gabel. Danach hörst du nichts mehr. Das ist schlimmer."
+     ],
+     "gibt": [
+      "gw_band"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bild7",
+   "ort": [
+    2.5,
+    1.5
+   ],
+   "titel": "Ein Bild über dem Bett",
+   "text": [
+    "Schwarzweiß, in einem Rahmen aus Grubenholz. Ein Junge mit einem viel zu großen Helm. Neben ihm ein alter Mann mit einer Lampe. Der Junge hat schon die Augenbrauen."
+   ],
+   "wenn": [
+    "ereignis:an_der_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "rueckseite7",
+     "text": "Das Bild umdrehen",
+     "zeilen": [
+      "Auf der Rückseite steht, in steiler Schrift: „Eckehard, erstes Lehrjahr. Am Montag fehlten zwölf Mark in meiner Kasse. Ich hab eine leere Dose hingestellt und gesagt: Bis Freitag, dann frag ich nicht, wer.“",
+      "„Am Freitag waren sie drin. Ich hab nicht gefragt. Seitdem putzt er mir jeden Morgen die Lampe. Glück auf, Wenzel, Steiger.“",
+      "Du hängst es wieder hin. Es hing vorher ein bisschen schief. Du hängst es wieder ein bisschen schief."
+     ],
+     "gibt": [
+      "gw_bis_freitag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dosen7",
+   "ort": [
+    5.5,
+    1.5
+   ],
+   "titel": "Das Regal über dem Sofa",
+   "text": [
+    "Ersatzsicherungen in einer Zuckerdose. Ein Glas Honig, halb leer. Vier Lesebrillen. Und ein schwarzes Kassenbuch, auf dem nur ein Wort steht: „Dose.“"
+   ],
+   "wenn": [
+    "ereignis:an_der_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen7",
+     "text": "Das Buch aufschlagen",
+     "zeilen": [
+      "Sieben Seiten sind beschrieben. Auf der achten steht erst seit heute etwas: „Der Taler.“ Dahinter ist Platz gelassen. Sehr viel Platz."
+     ],
+     "gibt": [
+      "gw_dosenbuch"
+     ],
+     "raetsel": "r_dosenbuch"
+    }
+   ]
+  },
+  {
+   "id": "telefon7",
+   "ort": [
+    4.5,
+    1.5
+   ],
+   "titel": "Das grüne Telefon",
+   "text": [
+    "Es steht auf seinem Häkeldeckchen. Der Hörer ist noch warm. Neben der Wählscheibe klebt ein vergilbter Zettel mit drei Nummern: „Polizei“, „Doktor“ und „Mutti“."
+   ],
+   "wenn": [
+    "ereignis:an_der_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "wahl7",
+     "text": "Den Hörer kurz ans Ohr halten",
+     "zeilen": [
+      "Es tutet, freundlich und gleichmäßig. Es ist einem Telefon ganz gleich, was man ihm erzählt hat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zettel_tisch7",
+   "ort": [
+    3.5,
+    2.5
+   ],
+   "titel": "Der Zettel auf dem Tisch",
+   "text": [
+    "Er liegt zwischen dem Schlüsselbund und dem Becher. So klein. Man könnte ihn mit einem Hauch wegpusten, und er hat eine ganze Burg eingesperrt."
+   ],
+   "wenn": [
+    "gw_erster_zettel"
+   ],
+   "handgriffe": [
+    {
+     "id": "lupe7",
+     "text": "Die Lupe nehmen",
+     "zeilen": [
+      "Du legst ihn wieder hin. Irgendwo hast du heute schon ein Papier mit so einem Loch gesehen."
+     ],
+     "raetsel": "r_zettel7"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "burgwart",
+   "gruss": [
+    {
+     "wer": "burgwart",
+     "text": "Sie ist weg. Ich hab die Kellertür gehört. Ich hab gedacht, sie geht den Ottokar füttern."
+    },
+    {
+     "wer": "ich",
+     "text": "Du weißt von Ottokar?"
+    },
+    {
+     "wer": "burgwart",
+     "text": "Ich hab ihm seinen Namen gegeben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "burgwart_rief7",
+     "frage": "Was weißt du noch von der Zeit auf dem Boden?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Dass es nach Pfirsichen gerochen hat. Und dass mich einer gerufen hat."
+      },
+      {
+       "wer": "burgwart",
+       "text": "„Eckehard“, hat sie gesagt. „Eckehard, bitte.“ Zweimal. Ich wollt noch sagen: Ist nicht schlimm. Aber der Mund hat nicht gemacht, was ich wollt."
+      },
+      "Er reibt mit dem Daumen über die Lehne. „So hat mich seit meiner Mutter keiner mehr gerufen. So, dass man aufstehen will.“"
+     ],
+     "gibt": [
+      "gw_rief_mich"
+     ]
+    },
+    {
+     "id": "burgwart_helfen7",
+     "frage": "Sie hat die Schlüssel.",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Gut. Dann friert sie nicht. Im Torhaus ist ein Ofen, und unter dem Sofa liegen Wollsocken. Sag ihr das. Unter dem Sofa, links."
+      }
+     ],
+     "wenn": [
+      "gw_schluessel_weg"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Erst sie. Dann das."
+    }
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Wenn du sie findest: Decke um die Schultern, etwas Warmes, und nichts Kluges sagen. Das ist mein ganzer Beruf in einem Satz."
+    }
+   ],
+   "themen": [
+    {
+     "id": "diyar_puls7",
+     "frage": "Was sagt man jemandem, der sich selbst angezeigt hat?",
+     "zeilen": [
+      {
+       "wer": "diyar",
+       "text": "Dass der Patient über Fladenbrot klagt, nicht über sie. Auf einer Skala von eins bis zehn tut ihm der Kopf drei weh. Das andere acht."
+      }
+     ],
+     "wenn": [
+      "gw_band"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Geh. Ich halte hier die Stellung."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    "Lejla schläft, die Hand auf der leeren Decke. „Bitte Lejla schlafen lassen“, hat Merle geschrieben. Du lässt sie."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Ameisen."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Tür, Kellertreppe, Schnee. Dann lange nichts. Dann wieder Schnee, nach links. Sie ist noch in der Burg."
+    },
+    {
+     "wer": "ich",
+     "text": "Das hörst du alles von hier?"
+    },
+    {
+     "wer": "rojda",
+     "text": "Neuer Schnee ist das leiseste Geräusch, das es gibt. Man muss sich so anstrengen, dass man alles andere mithört."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Hör lieber hin."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Sie hat Holz nachgelegt, bevor sie gegangen ist. Zwei Scheite, über Kreuz. So macht man das, wenn man will, dass es für die anderen reicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Nass. Brennt nicht."
+    }
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    "Zofia hockt am Brunnen und rührt sich nicht. Auf ihrer Mütze liegt schon Schnee.",
+    {
+     "wer": "zofia",
+     "text": "Leise. Er ist gerade erst da."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofia_gesehen7",
+     "frage": "Ist hier jemand vorbeigegangen?",
+     "zeilen": [
+      {
+       "wer": "zofia",
+       "text": "Vor einer Viertelstunde. Ich habe Hallo gesagt. Sie hat Hallo gesagt. Sie hat gefragt, ob Füchse sich entschuldigen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und? Tun sie es?"
+      },
+      {
+       "wer": "zofia",
+       "text": "Ja. Sie bringen etwas zurück und legen es hin. Dann gehen sie ein paar Schritte weg und tun so, als ob sie nichts damit zu tun hätten."
+      }
+     ]
+    },
+    {
+     "id": "zofia_tor7",
+     "frage": "Sie stand lange am Tor.",
+     "zeilen": [
+      {
+       "wer": "zofia",
+       "text": "Bis ins Dorf sind es fünf Kilometer, alles Eis. Sie hätte es gemacht. Ich habe gesagt: Im Winter läuft man nicht allein los. Das sage ich zu allen. Sie hat genickt und ist umgekehrt."
+      }
+     ],
+     "wenn": [
+      "gw_spur"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Das riecht für ihn nach nichts."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle sitzt auf dem Sofa des Burgwarts, ganz vorn auf der Kante. Der Schlüsselbund liegt vor ihr auf dem Tisch, nach Größe geordnet.",
+    {
+     "wer": "merle",
+     "text": "Ich hab nichts angefasst. Nur das Telefon."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_socken7",
+     "frage": "Unter dem Sofa liegen Wollsocken. Links. Er lässt es dir ausrichten.",
+     "zeilen": [
+      "Sie sieht dich an, als hättest du ihr gerade etwas in einer fremden Sprache gesagt. Dann bückt sie sich. Es sind graue Socken, dick wie Brotlaibe.",
+      {
+       "wer": "merle",
+       "text": "Er hat gesagt, ich soll Socken anziehen?"
+      },
+      "Sie zieht sie an. Sie braucht sehr lange dafür, und du siehst solange aus dem Fenster."
+     ],
+     "wenn": [
+      "thema:burgwart_helfen7"
+     ]
+    },
+    {
+     "id": "merle_tor7",
+     "frage": "Warum bist du nicht einfach gegangen?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Weil dann alle eingesperrt gewesen wären. Oder ich hätte offen lassen müssen, und dann wäre es kalt geworden. Ich hab das eine Weile hin und her überlegt."
+      },
+      {
+       "wer": "ich",
+       "text": "Du bist die rücksichtsvollste Flüchtige, die ich kenne."
+      },
+      "Fast lacht sie."
+     ]
+    },
+    {
+     "id": "merle_band7",
+     "frage": "Ich habe dich am Telefon gehört.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Ein Anrufbeantworter. Ich hab mich bei einem Anrufbeantworter angezeigt. Fun Fact: Man kann das nicht wieder löschen. Ich hab gefragt."
+      },
+      {
+       "wer": "ich",
+       "text": "Wen denn?"
+      },
+      {
+       "wer": "merle",
+       "text": "Den Anrufbeantworter."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_ottokar"
+     ],
+     "zeilen": [
+      "Du legst den Handschuh auf den Tisch. Er hat vier kleine Zahnlöcher.",
+      {
+       "wer": "merle",
+       "text": "Der war weg. Schon am Tor."
+      },
+      {
+       "wer": "ich",
+       "text": "Jemand hat ihn zurückgebracht und so getan, als hätte er nichts damit zu tun."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "gw_dosenbuch"
+     ],
+     "zeilen": [
+      "Sie blättert. Bei Kuniberts Schnurrbart muss sie lachen und erschrickt darüber."
+     ],
+     "wenn": [
+      "verhoer:v_merle7"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Ich weiß nicht. Ich weiß gerade gar nichts."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    {
+     "wer": "berfin",
+     "text": "Vier Uhr ist die ehrlichste Stunde. Um drei lügt man noch, um fünf schon wieder."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Schreib ich nicht auf."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Du willst mich etwas fragen und darfst mir nicht sagen, worum es geht. Dafür habe ich studiert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "elif_band7",
+     "frage": "Nur einmal angenommen: Jemand zeigt sich selbst an, auf einem Anrufbeantworter.",
+     "zeilen": [
+      {
+       "wer": "elif",
+       "text": "Nur einmal angenommen. Dann hört es um acht Uhr jemand ab und schreibt es auf. Bis dahin ist es nur eine Stimme auf einem Band. Und eine Verletzung zeigt meistens der an, der sie hat. Oder eben nicht."
+      },
+      "Sie sieht zum Sessel am Kamin. „Vier Stunden sind eine Menge Zeit. Ich habe schon Prozesse gesehen, die in vier Minuten verschwunden sind. Mit einem Handschlag.“"
+     ],
+     "wenn": [
+      "gw_band"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Das habe ich nicht gesehen, und du hast es mir nicht gezeigt."
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    "Emre ist im Sitzen eingeschlafen, eine Hand am Regler. Sogar im Schlaf dreht er den Bass ein bisschen heraus."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Nachher. Im Mix."
+    }
+   ]
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    "Jonas schläft. Er hat seine Decke über Amar gelegt und friert jetzt nach Plan."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Bitte eine Nummer ziehen."
+    }
+   ]
+  },
+  {
+   "person": "paulina",
+   "gruss": [
+    {
+     "wer": "paulina",
+     "text": "Ich bin wach. Ich mache die Augen nur aus Gründen der Ordnung zu."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Ohne Aktenzeichen sehe ich nichts."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Wenn du raus gehst, nimm den Becher da mit. Ist nur heißes Wasser vom Kamin, mit Honig. Aber für jemanden, der draußen ist, ist das ein Café."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Trink erst mal was."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Ich habe von der Sicherung geträumt. Sie hat mir vergeben."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Mit Licht, hab ich gesagt."
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Draußen schneit es. Ich habe noch ein Bild auf der Rolle. Eins. Ich warte auf das richtige."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Dafür nicht."
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    "Kamil schläft vor der kaputten Eichentür wie ein sehr gutmütiger Wachhund."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Leim."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Die Zinnen. Es sind noch alle da, oder?"
+    },
+    "Er meint die Torte. Er schläft weiter, bevor du nicken kannst."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Nicht auf den Zuckerguss."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    {
+     "wer": "annika",
+     "text": "Die Stille ist jetzt heller. Ein Stück davon fehlt. Ungefähr so groß wie Merle."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Im Dunkeln ist alles schwarz. Sogar das."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    "Dino schläft auf dem Rücken und hält sich an zwei Pflastersteinen fest. Man weiß ja nie."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Statisch unbedenklich."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    "Amar schläft unter zwei Decken. Eine davon ist nicht seine. Er hat den Zipfel in der Faust wie einen Mietvertrag."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Besichtigung ab neun."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    "Deryas Mantelberg hebt und senkt sich. Von irgendwo darin leuchtet eine rosa Haarklammer."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Pack ein. Als Geschenk."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_merle7",
+   "person": "merle",
+   "titel": "Merle klagt sich an",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "merle",
+       "text": "Hol dein Notizbuch. Ich sage es dir, und du schreibst mit. Dann muss es keiner herausfinden."
+      }
+     ],
+     "hilfe": "Sie macht sich schlechter, als sie ist. Zwei Sätze stimmen. Einer nicht. Du kannst ihn widerlegen.",
+     "behauptungen": [
+      {
+       "text": "Ich habe den Taler gestohlen.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Er war in meiner Tasche. Also gestohlen. So einfach ist das, sage ich jedes Mal in der dritten Klasse."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Nein. Alle haben gelacht, und deine Hand hat ihn eingesteckt, ohne dich zu fragen. Und du hast ihn in die Dose gelegt. Zwei Minuten vor der Zeit. Pünktlicher als Jonas."
+        },
+        {
+         "wer": "merle",
+         "text": "Das zählt?"
+        }
+       ],
+       "bricht": [
+        "gw_taler_dose",
+        "gw_entwurf"
+       ]
+      },
+      {
+       "text": "Ich habe ihn geschlagen.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Mit dem Kerzenständer. Ich wusste gar nicht, was es ist. Es war einfach da. Ich habe zugeschlagen und dabei die Augen zugemacht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe die Schlüssel genommen, damit keiner telefonieren kann.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Das ist das Schlimmste. Das andere war Angst. Das da habe ich mir überlegt. Fünf Sekunden lang."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "merle",
+       "text": "Schreibst du? Du schreibst gar nicht."
+      }
+     ],
+     "hilfe": "Wieder sagt sie etwas Falsches über sich selbst. Jemand hat gehört, was sie nach dem Schlag getan hat.",
+     "behauptungen": [
+      {
+       "text": "Um zwölf stand ich neben Adnan, als wäre ich nie weg gewesen.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Ich habe geschrien wie alle anderen. Mein Schrei war sogar echt. Er kam nur zwei Minuten zu spät."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe ihn liegen lassen und keinen einzigen Augenblick nach ihm gesehen.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Einfach weg. So eine bin ich."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Du hast ihn gerufen. Zweimal. „Eckehard, bitte.“ Er hat es gehört. Er sagt, so hat ihn seit seiner Mutter keiner mehr gerufen."
+        },
+        "Merle macht den Mund auf. Es kommt nichts heraus. Dann hält sie sich beide Ärmel vors Gesicht."
+       ],
+       "bricht": [
+        "gw_rief_mich",
+        "gw_name_gefluestert"
+       ]
+      },
+      {
+       "text": "Ich habe zugesehen, wie ihr Jonas verdächtigt habt.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Eine halbe Stunde lang. Ich habe gedacht: Gleich sage ich es. Gleich. Dann hast du den Stiefel umgedreht, und ich war fast froh."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "merle",
+       "text": "Jetzt kommt der Teil, den du nicht wegreden kannst."
+      }
+     ],
+     "hilfe": "Sie glaubt zu wissen, was der Burgwart getan hätte. Du hast zwei Dinge gefunden, die das Gegenteil sagen. Sie stehen beide in diesem Zimmer.",
+     "behauptungen": [
+      {
+       "text": "Noch acht Monate, dann wäre ich Lehrerin gewesen.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Ich habe mir schon überlegt, was ich am ersten Tag an die Tafel schreibe. Es ist albern. Es ist nur ein Hallo. Aber mit einem richtig schönen H."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er hätte mich angezeigt. Wer bestohlen wird, ruft die Polizei. Das war schon immer so.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Er hat es doch selbst gesagt. Vor allen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Sieben Dinge in dreißig Jahren. Sieben Mal hat er die Dose hingestellt. Das Telefon hat er dafür nie angefasst. Und einmal hat jemand die Dose für ihn hingestellt. Da war er fünfzehn."
+        },
+        "Sie sieht zum Bild über dem Bett. Der Junge mit dem großen Helm sieht zurück."
+       ],
+       "bricht": [
+        "gw_dosenbuch",
+        "gw_bis_freitag"
+       ]
+      },
+      {
+       "text": "Ich mochte ihn. Schon ab dem ersten Glück auf.",
+       "mehr": [
+        {
+         "wer": "merle",
+         "text": "Er hat mir seinen Namen gesagt. Für mein Heft. Er hat gesagt, den kennt sonst keiner mehr."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "gw_dosenbuch",
+    "gw_bis_freitag",
+    "gw_rief_mich"
+   ],
+   "gibt": [
+    "gw_gestaendnis"
+   ],
+   "falsch": [
+    {
+     "wer": "merle",
+     "text": "Nein. Das macht es nicht besser. Das ist nur noch eine Sache mehr."
+    },
+    {
+     "wer": "merle",
+     "text": "Du bist lieb. Aber das passt nicht."
+    }
+   ],
+   "abbruch": [
+    "Sie dreht sich zum Fenster. Draußen schneit es wieder. Nach einer Weile sagt sie: „Noch mal. Von vorn.“"
+   ],
+   "ende": [
+    "Es ist still. Im Ofen knistert ein Scheit. Du legst den Stift hin.",
+    {
+     "wer": "ich",
+     "text": "Du hast dich an einem Abend dreimal angezeigt. Bei der Polizei, bei Kunibert und bei mir. Der Einzige, der noch nichts davon weiß, ist der, den es angeht."
+    },
+    {
+     "wer": "merle",
+     "text": "Der weiß es."
+    },
+    {
+     "wer": "ich",
+     "text": "Was?"
+    },
+    {
+     "wer": "merle",
+     "text": "Er hat es schon um elf gewusst. Er hat es sogar aufgeschrieben."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_spur7",
+   "art": "handgriff",
+   "titel": "Was der Schnee aufgeschrieben hat",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Was der Schnee aufgeschrieben hat",
+    "auftrag": "Sieh dir die Spuren neben dem Kellerhals an.",
+    "handgriff": "nahaufnahme",
+    "grund": "schnee",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "laub",
+      "x": 16,
+      "y": 22,
+      "gross": 0.7,
+      "dreh": 30
+     },
+     {
+      "was": "zweig",
+      "x": 82,
+      "y": 80,
+      "gross": 0.9,
+      "dreh": -20
+     }
+    ],
+    "funde": [
+     {
+      "was": "schuhabdruck",
+      "x": 36,
+      "y": 62,
+      "gross": 1.1,
+      "dreh": -6,
+      "sicht": "lampe",
+      "id": "rechts7",
+      "name": "Ein rechter Stiefel",
+      "text": "Tief und scharf. Alle Stollen sind da. Kleine Größe, kurzer Schritt."
+     },
+     {
+      "was": "absatzabdruck",
+      "x": 54,
+      "y": 38,
+      "gross": 1.0,
+      "dreh": -4,
+      "sicht": "lampe",
+      "id": "links7",
+      "name": "Ein linker Absatz",
+      "text": "Hinten fehlt ein Stollen. An dieser Stelle ist der Schnee glatt und rund, wie ein kleiner Mond."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 57,
+      "y": 44,
+      "gross": 0.6,
+      "dreh": 12,
+      "sicht": "lupe",
+      "id": "pfote7",
+      "name": "Eine Pfote, mitten im Absatz",
+      "text": "Schmal, mit feinen Krallen. Sie steht auf dem Stiefelabdruck, nicht darunter. Wer das war, kam später und hatte es nicht eilig."
+     },
+     {
+      "was": "fleck",
+      "x": 26,
+      "y": 34,
+      "gross": 0.4,
+      "sicht": "lupe",
+      "id": "loch7",
+      "name": "Ein winziges Loch",
+      "text": "Rund, bis auf das Pflaster durchgeschmolzen. Vom Dach kann es nicht sein, das Dach ist drüben. Es war ein warmer Tropfen."
+     }
+    ],
+    "ende": "Links weich, rechts hart. So klingt ein Klavier mit einem kurzen Bein, wenn es im Schnee läuft."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_weg7",
+   "art": "auswahl",
+   "titel": "Der Weg über den Hof",
+   "text": [
+    "Die Stiefel führen vom Kellerhals geradewegs zum Burgtor. Dort sind viele Abdrücke auf einem Fleck, alle übereinander. Dann gehen sie zum Torhaus, mit kleinen, gleichmäßigen Schritten. Vor der Torhaustür hören sie auf. Was ist damit bewiesen?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1,
+    4
+   ],
+   "optionen": [
+    "Merle ist in den Wald gelaufen",
+    "Merle stand lange am Tor und ist umgekehrt",
+    "Jemand ist ihr gefolgt, der größere Füße hat",
+    "Merle ist um ihr Leben gerannt",
+    "Merle ist noch im Torhaus"
+   ]
+  },
+  {
+   "id": "r_dosenbuch",
+   "art": "zuordnen",
+   "titel": "Was in der Dose lag",
+   "text": [
+    "Links steht, was fehlte. Rechts steht, wie es zurückkam. Der Burgwart hat es auf zwei Seiten geschrieben, und die Heftung hat sich gelöst."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Ein silberner Löffel, in der Woche, als die Köchin Pflaumen einkochte",
+    "Zwanzig Mark Eintritt, am Tag der Schulklasse",
+    "Kuniberts Schnurrbart, bei der Hochzeit im Rittersaal",
+    "Das Geleucht vom Brunnen, in der Sturmnacht"
+   ],
+   "rechts": [
+    "Klebte noch. Daneben stand ein Glas. Nicht gefragt.",
+    "Lauter Groschen, in ein Pausenbrotpapier gewickelt. Nicht gefragt.",
+    "Kam mit der Post aus Spanien, dazu ein Foto von zweien am Strand. Nicht gefragt.",
+    "Stand am Morgen wieder da. Drum herum Pfotenabdrücke von einem Hund, der wohl weg gewesen war. Nicht gefragt."
+   ]
+  },
+  {
+   "id": "r_zettel7",
+   "art": "handgriff",
+   "titel": "Merles Zettel",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "gw_kein_punkt"
+   ],
+   "szene": {
+    "titel": "Merles Zettel",
+    "auftrag": "Sieh dir das Papier genau an.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "e9dfc6",
+    "funde": [
+     {
+      "was": "fleck",
+      "x": 50,
+      "y": 22,
+      "gross": 0.5,
+      "sicht": "offen",
+      "id": "nagel7",
+      "name": "Ein Loch",
+      "text": "Rund, mit einem Rand aus Rost. Der Zettel war auf einen langen Nagel gespießt. Oben ist er ein Stück eingerissen, als hätte ihn jemand in Eile abgezogen."
+     },
+     {
+      "was": "fingerabdruck",
+      "x": 24,
+      "y": 66,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "daumen7",
+      "name": "Ein Daumen aus Bleistift",
+      "text": "Breit und grau. Er drückt beim Schreiben so fest, dass er sich selbst mit aufschreibt."
+     },
+     {
+      "was": "kratzer",
+      "x": 80,
+      "y": 58,
+      "gross": 0.5,
+      "sicht": "lupe",
+      "id": "ende7",
+      "name": "Hinter dem letzten Wort",
+      "text": "Hier ist der Bleistift am Rand angestoßen. Danach war kein Platz mehr. Ein Punkt ist nicht da."
+     }
+    ],
+    "ende": "Merle sieht dir über die Schulter. „Er ist alt“, sagt sie. „Alte Leute vergessen manchmal den Punkt.“"
+   },
+   "funde": {}
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_platz7",
+   "text": "Merle ist fort. Finde heraus, was sie mitgenommen hat.",
+   "hilfen": [
+    "Sieh dir ihren Platz am Feuer an.",
+    "Wo hattest du die Schlüssel zuletzt? Im Mantel über deinem Stuhl oder in Kuniberts Helm?"
+   ],
+   "fertig": [
+    "gw_decke",
+    "gw_schluessel_weg"
+   ]
+  },
+  {
+   "id": "z_alter7",
+   "text": "Der Burgwart hat etwas gehört. Frag ihn.",
+   "hilfen": [
+    "Er sitzt im Sessel am Kamin. Frag nach der Zeit auf dem Boden."
+   ],
+   "fertig": [
+    "gw_rief_mich"
+   ]
+  },
+  {
+   "id": "z_hof7",
+   "text": "Draußen ist es weiß geworden. Lies den Schnee.",
+   "hilfen": [
+    "Geh durch den Kellerhals in den Hof. Die Abdrücke fangen gleich dort an."
+   ],
+   "wenn": [
+    "ereignis:schnee7"
+   ],
+   "fertig": [
+    "gw_spur"
+   ]
+  },
+  {
+   "id": "z_tor7",
+   "text": "Die Spur endet am Torhaus.",
+   "hilfen": [
+    "Stell dich vor die Torhaustür und hör hin."
+   ],
+   "wenn": [
+    "gw_spur"
+   ],
+   "fertig": [
+    "gw_band",
+    "ereignis:an_der_tuer"
+   ]
+  },
+  {
+   "id": "z_stube7",
+   "text": "Merle schweigt. Sieh dich in der Stube um.",
+   "hilfen": [
+    "Über dem Bett hängt ein Bild, und im Regal steht ein schwarzes Buch."
+   ],
+   "wenn": [
+    "ereignis:an_der_tuer"
+   ],
+   "fertig": [
+    "gw_dosenbuch",
+    "gw_bis_freitag"
+   ]
+  },
+  {
+   "id": "z_reden7",
+   "text": "Merle will sich anklagen. Verteidige sie.",
+   "hilfen": [
+    "Sprich mit ihr. Widerlege, was sie sich zu Unrecht vorwirft."
+   ],
+   "wenn": [
+    "gw_dosenbuch",
+    "gw_bis_freitag",
+    "gw_rief_mich",
+    "ereignis:an_der_tuer"
+   ],
+   "fertig": [
+    "gw_gestaendnis"
+   ]
+  },
+  {
+   "id": "z_zettel7",
+   "text": "Sieh dir den Zettel genau an.",
+   "hilfen": [
+    "Er liegt auf dem Tisch im Torhaus."
+   ],
+   "wenn": [
+    "gw_erster_zettel"
+   ],
+   "fertig": [
+    "gw_kein_punkt"
+   ]
+  },
+  {
+   "id": "z_bericht7",
+   "text": "Schreib deinen Bericht.",
+   "hilfen": [
+    "Alles, was du brauchst, steht in deinem Notizbuch. Auch das, was sie dir zuletzt gesagt hat."
+   ],
+   "wenn": [
+    "gw_kein_punkt",
+    "ereignis:bis_sieben"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Abgeschlossen, und zwar von innen. Unter der Tür liegt ein dünner Streifen Kerzenlicht."
+   ],
+   "zu": [
+    "ereignis:an_der_tuer"
+   ]
+  },
+  {
+   "id": "vitrine",
+   "zeilen": [
+    "Nur der Samt, mit einer runden Delle in der Mitte. An einer Ecke wirft er eine Falte. Das passt gar nicht zum Burgwart, der sonst alles glatt streicht."
+   ]
+  },
+  {
+   "id": "punschkessel",
+   "zeilen": [
+    "Ein letzter Schluck, kalt. Darin schwimmt eine Orangenscheibe und sieht aus wie ein kleiner Mond."
+   ]
+  },
+  {
+   "id": "toilette",
+   "zeilen": [
+    "Jemand hat mit Lippenstift an den Spiegel geschrieben: „Du siehst müde aus. Alles Gute zum Geburtstag.“ Es ist Deryas Farbe."
+   ]
+  },
+  {
+   "id": "kartoffelkisten_2",
+   "zeilen": [
+    "Eine Kartoffel hat ein Gesicht bekommen, mit zwei Nelken als Augen. Sie trägt eine Papierkrone. Dino war hier."
+   ]
+  },
+  {
+   "id": "brunnen",
+   "zeilen": [
+    "Vom Rand hängt ein Eiszapfen, so lang wie dein Arm. Das Geleucht scheint hindurch und malt einen grünen Strich auf den Schnee."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "schnee7",
+   "zeilen": [
+    "Vom Kellerhals her zieht es. Auf der obersten Stufe liegt ein weißes Dreieck. Schnee, hereingeweht durch eine Tür, die nicht ganz zu ist.",
+    "Sie ist hinausgegangen. Mit allen Schlüsseln der Burg und ohne Schal."
+   ],
+   "wenn": [
+    "gw_decke",
+    "gw_schluessel_weg"
+   ],
+   "titel": "Ein kalter Zug"
+  },
+  {
+   "id": "an_der_tuer",
+   "zeilen": [
+    "Du stehst davor. In deiner Tasche liegt der kleine Stollen, den du gestern Nachmittag vom Eis aufgehoben hast. Er wiegt fast nichts."
+   ],
+   "wenn": [
+    "gw_band"
+   ],
+   "titel": "Eine Tür zwischen euch",
+   "zu": "vor_torhaus",
+   "wahl": {
+    "frage": "Wie sagst du ihr, dass du es weißt?",
+    "optionen": [
+     {
+      "id": "schieben",
+      "text": "Den Stollen unter der Tür durchschieben und warten.",
+      "zeilen": [
+       "Er rutscht über die Schwelle und klackert drinnen über die Dielen. Dann ist es still.",
+       "Schritte. Links leiser als rechts. Jemand bückt sich. Jemand probiert etwas an einem Absatz an.",
+       "Der Schlüssel dreht sich zweimal. Merle steht in der Tür, eine Kerze in der einen Hand, den Stollen in der anderen.",
+       {
+        "wer": "merle",
+        "text": "Du hast ihn die ganze Zeit gehabt."
+       },
+       {
+        "wer": "ich",
+        "text": "Ich wusste nicht, dass es ein Beweis ist. Ich dachte, es ist deiner."
+       }
+      ],
+      "gibt": [
+       "g_merle_selbst"
+      ]
+     },
+     {
+      "id": "klopfen",
+      "text": "Klopfen und ihren Namen sagen.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Merle. Ich bin’s. Ich weiß es. Ich weiß es schon seit zwei Stunden."
+       },
+       "Lange nichts. Dann, ganz dicht hinter dem Holz: „Und du hast nichts gesagt?“",
+       {
+        "wer": "ich",
+        "text": "Ich wollte erst wissen, was es ist. Und mir ist kalt."
+       },
+       "Der Schlüssel dreht sich zweimal. Merle steht in der Tür, eine Kerze in der Hand. Sie sieht aus wie jemand, der gerade einen sehr schweren Koffer abgestellt hat."
+      ],
+      "gibt": [
+       "g_merle_gefragt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "zettel7",
+   "zeilen": [
+    "Sie zieht etwas aus dem Ärmel ihrer Strickjacke. Ein kleines Stück Papier, so oft gefaltet, dass es weich ist wie Stoff.",
+    {
+     "wer": "merle",
+     "text": "Um elf war noch alles gut. Ich hab den Taler in der Tasche gefunden und bin fast gestorben, und dann hat er das mit der Dose gesagt. Ich hätte ihn umarmen können."
+    },
+    {
+     "wer": "merle",
+     "text": "Und zwölf Minuten später mach ich mein Heft auf, um das aufzuschreiben. Und da liegt das."
+    },
+    "Sie legt den Zettel vor dich hin. Dicker Bleistift. Du kennst die Schrift. Sie hängt hier überall.",
+    "„Den Taler hat die Merle. Ich rufe die Polizei“",
+    {
+     "wer": "merle",
+     "text": "Er hat gelogen. Er hat vor allen gesagt, er fragt nicht. Und dann hat er mir das da ins Heft gelegt. Damit ich es weiß. Damit ich Angst habe."
+    },
+    "Ihre Stimme wird ganz klein. „Und als er im Dunkeln nach mir gegriffen hat, dachte ich: Jetzt.“"
+   ],
+   "wenn": [
+    "gw_gestaendnis"
+   ],
+   "gibt": [
+    "gw_erster_zettel"
+   ],
+   "titel": "Aus dem Ärmel"
+  },
+  {
+   "id": "bis_sieben",
+   "zeilen": [
+    {
+     "wer": "merle",
+     "text": "Um acht hört das jemand ab. Dann kommen sie. Was mach ich bis dahin?"
+    }
+   ],
+   "wenn": [
+    "gw_kein_punkt"
+   ],
+   "titel": "Und jetzt?",
+   "wahl": {
+    "frage": "Was rätst du ihr?",
+    "optionen": [
+     {
+      "id": "warten",
+      "text": "„Um sieben ist er ausgeschlafen. Dann sagst du es ihm selbst.“",
+      "zeilen": [
+       {
+        "wer": "merle",
+        "text": "Und wenn er mich nicht ansieht?"
+       },
+       {
+        "wer": "ich",
+        "text": "Er hat dir Socken hingelegt, Merle. Unter das Sofa. Bevor er dich überhaupt kannte."
+       },
+       "Sie nickt. Sie wird hier sitzen bleiben, sagt sie, und auf das Feuer aufpassen. Irgendjemand muss es ja."
+      ],
+      "gibt": [
+       "g_merle_wartet"
+      ]
+     },
+     {
+      "id": "gleich",
+      "text": "„Komm. Wir gehen jetzt gleich zu ihm.“",
+      "zeilen": [
+       "Ihr geht zusammen über den Hof. Zwei Spuren im Schnee, eine davon hinkt. Am Kamin bleibt Merle stehen.",
+       "Der Burgwart schläft. Zum ersten Mal in dieser Nacht schläft er wirklich, mit offenem Mund, und Diyar hat den Finger auf den Lippen.",
+       {
+        "wer": "merle",
+        "text": "Um sieben. Lass ihn. Um sieben sag ich es ihm."
+       },
+       "Ihr schleicht zurück. Sie will im Torhaus auf das Feuer aufpassen. Du verstehst das."
+      ],
+      "gibt": [
+       "g_merle_gleich"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "etwas_fehlt7",
+   "zeilen": [
+    "Du ziehst die Torhaustür hinter dir zu. Es hat aufgehört zu schneien. Der Himmel ist so klar, dass man das Gefühl hat, er hört zu.",
+    "Du weißt, wer. Du weißt, wie, und du weißt, warum. Du könntest den Stift wegstecken.",
+    "Aber du stehst im Hof und denkst an einen alten Mann. Er beendet seine Zettel mit so viel Druck, dass der Punkt durch das Papier geht.",
+    "Und an einen Zettel ohne Punkt."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Der Fall ist gelöst",
+   "zu": "vor_torhaus"
+  }
+ ],
+ "bericht": {
+  "titel": "Bericht, vier Uhr fünfzig",
+  "saetze": [
+   "{wer} steckte den Taler {wie} ein und legte ihn kurz vor Mitternacht in die Dose.",
+   "Der Burgwart packte im Dunkeln zu, weil {warum}.",
+   "Nach dem Schlag verschwanden die Schlüssel, damit {damit}.",
+   "Die Angst kam nicht vom Ultimatum. Sie kam erst, als {angst}."
+  ],
+  "hilfen": [
+   "Beim großen Gelächter vor Kunibert dachte niemand mehr an den Taler. Auch ihre Hand nicht.",
+   "Der Burgwart hat dir selbst erzählt, was er eigentlich rufen wollte."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "wie": {
+    "liste": "arten",
+    "wort": 0
+   },
+   "warum": {
+    "liste": "gruende",
+    "wort": 2
+   },
+   "damit": {
+    "liste": "zwecke",
+    "wort": 1
+   },
+   "angst": {
+    "liste": "momente",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "leute": [
+    {
+     "text": "Jonas"
+    },
+    {
+     "text": "Merle"
+    },
+    {
+     "text": "Rojda"
+    },
+    {
+     "text": "Lejla"
+    }
+   ],
+   "arten": [
+    {
+     "text": "aus Versehen"
+    },
+    {
+     "text": "aus Rache"
+    },
+    {
+     "text": "für eine Wette"
+    }
+   ],
+   "gruende": [
+    {
+     "text": "er Merle für Jonas hielt"
+    },
+    {
+     "text": "er den Taler für sich wollte"
+    },
+    {
+     "text": "er sich freute und es ein Spaß sein sollte"
+    }
+   ],
+   "zwecke": [
+    {
+     "text": "niemand nach Hause gehen konnte"
+    },
+    {
+     "text": "niemand die Polizei rufen konnte"
+    },
+    {
+     "text": "Jonas verdächtigt wurde"
+    }
+   ],
+   "momente": [
+    {
+     "text": "das Licht ausging"
+    },
+    {
+     "text": "Jonas den Burgwart anschrie"
+    },
+    {
+     "text": "sie den Zettel in ihrem Heft fand"
+    }
+   ]
+  },
+  "wenn": [
+   "gw_kein_punkt",
+   "ereignis:bis_sieben"
+  ],
+  "gibt": [
+   "g_gewoelbe"
+  ]
+ }
+}
