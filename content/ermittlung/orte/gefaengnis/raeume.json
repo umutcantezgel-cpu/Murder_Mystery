@@ -82,7 +82,7 @@
    "beschreibung": "Zwei Bottiche, ein Ofen und zwölf Leinen voller grauer Hemden, alle mit Nummer."
   },
   {
-   "id": "gang",
+   "id": "zellengang",
    "name": "Zellengang",
    "anzeigename": "Zellengang",
    "widthMeters": 27,
@@ -120,7 +120,7 @@
    "beschreibung": "Ein Schreibtisch, an dem jeder Stift seinen Platz hat. An der Wand stehen elf Bände Vorschriften."
   },
   {
-   "id": "pforte",
+   "id": "gefaengnis_pforte",
    "name": "Pforte",
    "anzeigename": "Pforte",
    "widthMeters": 7,
@@ -139,7 +139,7 @@
    "beschreibung": "Hinter dem Pult hängen vierundzwanzig Schlüssel. Davor steht eine Bank, auf der man Geduld lernt."
   },
   {
-   "id": "besuch",
+   "id": "gefaengnis_besuch",
    "name": "Besuchszimmer",
    "anzeigename": "Besuchszimmer",
    "widthMeters": 10,
@@ -158,7 +158,7 @@
    "beschreibung": "Ein langer Tisch mit einer Leiste in der Mitte. Darüber darf keine Hand."
   },
   {
-   "id": "kammer",
+   "id": "gefaengnis_kammer",
    "name": "Kleiderkammer",
    "anzeigename": "Kleiderkammer",
    "widthMeters": 8,
@@ -220,7 +220,7 @@
    "id": "tuer_elf",
    "name": "Zellentür elf",
    "von": "zelle_elf",
-   "nach": "gang",
+   "nach": "zellengang",
    "kacheln": [
     [
      3,
@@ -235,7 +235,7 @@
    "id": "tuer_23",
    "name": "Zellentür dreiundzwanzig",
    "von": "zelle_23",
-   "nach": "gang",
+   "nach": "zellengang",
    "kacheln": [
     [
      9,
@@ -250,7 +250,7 @@
    "id": "tuer_24",
    "name": "Zellentür vierundzwanzig",
    "von": "zelle_24",
-   "nach": "gang",
+   "nach": "zellengang",
    "kacheln": [
     [
      15,
@@ -265,7 +265,7 @@
    "id": "tuer_wasch",
    "name": "Tür zur Waschküche",
    "von": "waschkueche",
-   "nach": "gang",
+   "nach": "zellengang",
    "kacheln": [
     [
      22,
@@ -279,8 +279,8 @@
   {
    "id": "tuer_gitter",
    "name": "Gittertür",
-   "von": "pforte",
-   "nach": "gang",
+   "von": "gefaengnis_pforte",
+   "nach": "zellengang",
    "kacheln": [
     [
      13,
@@ -294,8 +294,8 @@
   {
    "id": "tuer_besuch",
    "name": "Tür zum Besuchszimmer",
-   "von": "gang",
-   "nach": "besuch",
+   "von": "zellengang",
+   "nach": "gefaengnis_besuch",
    "kacheln": [
     [
      22,
@@ -310,7 +310,7 @@
    "id": "tuer_amt",
    "name": "Tür zur Amtsstube",
    "von": "amtsstube",
-   "nach": "pforte",
+   "nach": "gefaengnis_pforte",
    "kacheln": [
     [
      9,
@@ -325,7 +325,7 @@
    "id": "tuer_kammer",
    "name": "Tür zur Kleiderkammer",
    "von": "amtsstube",
-   "nach": "kammer",
+   "nach": "gefaengnis_kammer",
    "kacheln": [
     [
      4,
@@ -339,7 +339,7 @@
   {
    "id": "tuer_tor",
    "name": "Kleine Tür im großen Tor",
-   "von": "pforte",
+   "von": "gefaengnis_pforte",
    "nach": "vorplatz",
    "kacheln": [
     [
@@ -354,7 +354,7 @@
   {
    "id": "tuer_hof",
    "name": "Hoftür",
-   "von": "besuch",
+   "von": "gefaengnis_besuch",
    "nach": "hof",
    "kacheln": [
     [
@@ -499,7 +499,7 @@
   {
    "id": "gangbank",
    "name": "Bank im Gang",
-   "typ": "seat",
+   "typ": "party_bank",
    "x": 18,
    "y": 7,
    "blockiert": true
@@ -587,7 +587,7 @@
   {
    "id": "pult",
    "name": "Pult der Pforte",
-   "typ": "counter",
+   "typ": "desk",
    "x": 12,
    "y": 12,
    "blockiert": true
@@ -611,7 +611,7 @@
   {
    "id": "wartebank",
    "name": "Wartebank",
-   "typ": "seat",
+   "typ": "party_bank",
    "x": 16,
    "y": 14,
    "blockiert": true
@@ -796,28 +796,28 @@
  "orte": [
   {
    "id": "am_pult",
-   "raum": "pforte",
+   "raum": "gefaengnis_pforte",
    "x": 12.5,
    "y": 13.5,
    "name": "am Pult der Pforte"
   },
   {
    "id": "hinter_dem_pult",
-   "raum": "pforte",
+   "raum": "gefaengnis_pforte",
    "x": 11.5,
    "y": 11.5,
    "name": "hinter dem Pult"
   },
   {
    "id": "an_der_wartebank",
-   "raum": "pforte",
+   "raum": "gefaengnis_pforte",
    "x": 15.5,
    "y": 13.5,
    "name": "an der Wartebank"
   },
   {
    "id": "am_schluesselbrett",
-   "raum": "pforte",
+   "raum": "gefaengnis_pforte",
    "x": 10.5,
    "y": 12.5,
    "name": "am Schlüsselbrett"
@@ -873,56 +873,56 @@
   },
   {
    "id": "am_kammertisch",
-   "raum": "kammer",
+   "raum": "gefaengnis_kammer",
    "x": 4.5,
    "y": 20.5,
    "name": "am Tisch mit der Waage"
   },
   {
    "id": "am_regal",
-   "raum": "kammer",
+   "raum": "gefaengnis_kammer",
    "x": 6.5,
    "y": 18.5,
    "name": "vor dem Regal"
   },
   {
    "id": "am_regal_vorn",
-   "raum": "kammer",
+   "raum": "gefaengnis_kammer",
    "x": 2.5,
    "y": 18.5,
    "name": "vor dem vorderen Regal"
   },
   {
    "id": "im_gang_links",
-   "raum": "gang",
+   "raum": "zellengang",
    "x": 4.5,
    "y": 8.5,
    "name": "im Gang"
   },
   {
    "id": "vor_23",
-   "raum": "gang",
+   "raum": "zellengang",
    "x": 9.5,
    "y": 7.5,
    "name": "vor Zelle dreiundzwanzig"
   },
   {
    "id": "an_der_hausordnung",
-   "raum": "gang",
+   "raum": "zellengang",
    "x": 12.5,
    "y": 8.5,
    "name": "vor der Hausordnung"
   },
   {
    "id": "im_gang_rechts",
-   "raum": "gang",
+   "raum": "zellengang",
    "x": 24.5,
    "y": 8.5,
    "name": "am Ende des Gangs"
   },
   {
    "id": "an_der_gangbank",
-   "raum": "gang",
+   "raum": "zellengang",
    "x": 18.5,
    "y": 8.5,
    "name": "an der Bank im Gang"
@@ -978,28 +978,28 @@
   },
   {
    "id": "besuch_innen",
-   "raum": "besuch",
+   "raum": "gefaengnis_besuch",
    "x": 21.5,
    "y": 12.5,
    "name": "auf der einen Seite des Tisches"
   },
   {
    "id": "besuch_aussen",
-   "raum": "besuch",
+   "raum": "gefaengnis_besuch",
    "x": 21.5,
    "y": 14.5,
    "name": "auf der anderen Seite des Tisches"
   },
   {
    "id": "an_der_aufsicht",
-   "raum": "besuch",
+   "raum": "gefaengnis_besuch",
    "x": 25.5,
    "y": 12.5,
    "name": "auf dem Hocker der Aufsicht"
   },
   {
    "id": "an_der_besuchstuer",
-   "raum": "besuch",
+   "raum": "gefaengnis_besuch",
    "x": 22.5,
    "y": 11.5,
    "name": "an der Tür zum Besuchszimmer"
@@ -1036,11 +1036,11 @@
     "zelle_23",
     "zelle_24",
     "waschkueche",
-    "gang",
+    "zellengang",
     "amtsstube",
-    "pforte",
-    "besuch",
-    "kammer",
+    "gefaengnis_pforte",
+    "gefaengnis_besuch",
+    "gefaengnis_kammer",
     "vorplatz",
     "hof"
    ],
@@ -1058,42 +1058,42 @@
   "nachbarn": [
    [
     "zelle_elf",
-    "gang"
+    "zellengang"
    ],
    [
     "zelle_23",
-    "gang"
+    "zellengang"
    ],
    [
     "zelle_24",
-    "gang"
+    "zellengang"
    ],
    [
     "waschkueche",
-    "gang"
+    "zellengang"
    ],
    [
-    "pforte",
-    "gang"
+    "gefaengnis_pforte",
+    "zellengang"
    ],
    [
-    "gang",
-    "besuch"
-   ],
-   [
-    "amtsstube",
-    "pforte"
+    "zellengang",
+    "gefaengnis_besuch"
    ],
    [
     "amtsstube",
-    "kammer"
+    "gefaengnis_pforte"
    ],
    [
-    "pforte",
+    "amtsstube",
+    "gefaengnis_kammer"
+   ],
+   [
+    "gefaengnis_pforte",
     "vorplatz"
    ],
    [
-    "besuch",
+    "gefaengnis_besuch",
     "hof"
    ]
   ],

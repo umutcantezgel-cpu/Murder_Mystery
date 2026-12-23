@@ -20,7 +20,7 @@
   "blitze": false,
   "tagLicht": 0.72,
   "nachtLicht": 0.1,
-  "ratsraum": "besuch",
+  "ratsraum": "gefaengnis_besuch",
   "vorlage": "content/scenarios/ravensmoor.json"
  }
 }

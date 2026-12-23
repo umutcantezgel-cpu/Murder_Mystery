@@ -2,37 +2,37 @@
  "settingId": "gefaengnis",
  "detektiv": {
   "id": "detective",
-  "title": "Der Kommissar / Die Kommissarin",
+  "title": "Der Inspektor / Die Inspektorin",
   "selectableGenders": [
    "m",
    "w"
   ],
-  "colorCode": "#D8C27A",
-  "farbname": "Strohgelb",
-  "startRoom": "pforte",
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "gefaengnis_pforte",
   "ermittlungsOrt": "am_pult",
   "coordinates": {
    "x": 12.5,
    "y": 13.5
   },
   "visualSpecs": {
-   "silhouette": "Mittelgroß, müde Schultern, Hände voller Erde",
-   "baseOutfit": "Kurzärmeliges Hemd, helle Leinenhose, nagelneue Gummistiefel",
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Langer sandbeiger Reisemantel über dunklem Anzug, feste Stiefel",
    "accessories": [
-    "Strohhut mit breiter Krempe",
-    "Notizblock mit Blumensamen-Werbung",
-    "Preisschild am linken Stiefel"
+    "Schmale Brille",
+    "Braun karierte Schirmmütze",
+    "Ein ledernes Notizbuch"
    ],
-   "interactiveTool": "Taschenlampe",
-   "idleAnimation": "Nimmt den Strohhut ab, wischt sich die Stirn und schreibt eine Zeile auf"
+   "interactiveTool": "Taschenlaterne mit schmalem Lichtkegel",
+   "idleAnimation": "Blättert im Notizbuch und lauscht dem Regen"
   },
-  "tatnacht": "Du hast seit heute früh Parzelle dreizehn, nach elf Jahren auf der Warteliste. In der Ruheprobe sitzt du auf deinem Klappstuhl neben dem Messgerät. Du atmest so leise, wie du kannst.",
-  "auftrag": "Um zwanzig vor elf ruft deine Dienststelle an. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“",
+  "tatnacht": "Du lagst im Gästezimmer, als es um zehn nach elf donnerte. Die Gaslampen gingen aus. Kurz vor Mitternacht rief Pell durchs Haus: Lord Edmund ist tot.",
+  "auftrag": "Um halb eins bittet dich Pell: „Finden Sie heraus, wer das war. Bis das Wasser sinkt.“",
   "nieVerdaechtig": true,
   "look": {
-   "haut": "#dcae8b",
-   "haar": "#3b2a1e",
-   "kopf": "fedora",
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
    "statur": "normal",
    "schnitt": "suit"
   }
