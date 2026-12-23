@@ -1,0 +1,74 @@
+// Schonung im Browser: Dort malt jedes Bild die ganze Seite neu. Darum bestellt
+// das lebende Porträt keine Bilder auf Vorrat, die Spielwelt zeichnet im Stand
+// seltener, beim Laufen voll, und hinter einem Fenster gar nicht mehr.
+import 'package:flame/game.dart' show GameWidget;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/party/karte_session.dart';
+import 'package:mordakte/party/sitzung.dart';
+import 'package:mordakte/stil/schonung.dart';
+import 'package:mordakte/ui/widgets/portrait.dart';
+import 'package:mordakte_core/mordakte_core.dart';
+import 'package:mordakte_core/runden.dart';
+
+import 'hilfe.dart';
+
+const _bild = Duration(microseconds: 16667);
+
+void main() {
+  setUp(() => Schonung.an = true);
+  tearDown(() => Schonung.an = false);
+
+  testWidgets('Lebendes Porträt: kein Bild auf Vorrat, spricht aber weiter', (t) async {
+    const look = LookDef(coat: '#30406a', hat: 'none', hair: '#5a3a20');
+    await t.pumpWidget(const Center(child: LebendesPortrait(look: look, spricht: true)));
+    await t.pump();
+    var regungen = 0;
+    void zaehle() => regungen++;
+    final maler = t.widget<CustomPaint>(find.byType(CustomPaint)).painter!..addListener(zaehle);
+    for (var i = 0; i < 300; i++) {
+      await t.pump(_bild);
+      expect(t.hasRunningAnimations, isFalse, reason: 'kein Ticker');
+    }
+    expect(regungen, inInclusiveRange(20, 101), reason: 'der Mund bewegt sich, höchstens zwanzigmal in der Sekunde');
+    maler.removeListener(zaehle);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Spielwelt: Stand seltener, Laufen voll, verdeckt gar nicht', (t) async {
+    final s = PartySitzung(akteDaten('schlosskeller'), wuerfel: const FesterWuerfel.neutral());
+    s.einrichten(rollen: 7, detektiv: 'w', code: FallCode.fuerPfad(s.kanon.pfade.first, s.kanon.pfade).code);
+    spieleBis(s, PartyPhase.entscheidungen);
+    final karte = PartyKartenSession(s);
+    final game = MordakteGame(session: karte);
+    await t.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: GameWidget(game: game)));
+    Future<int> bilder(int n) async {
+      final vorher = game.gezeichnet;
+      for (var i = 0; i < n; i++) {
+        await t.pump(_bild);
+      }
+      return game.gezeichnet - vorher;
+    }
+
+    await bilder(300);
+    expect(await bilder(60), inInclusiveRange(12, 32));
+
+    final start = game.eigenePosition;
+    [
+      for (var x = 0; x < 30; x++)
+        for (var y = 0; y < 30; y++) Offset(x + 0.5, y + 0.5),
+    ].where((p) => (p - start).distance > 4).firstWhere((p) => game.tippen(game.worldToScreen(p.dx, p.dy)));
+    await bilder(6);
+    expect(await bilder(20), greaterThanOrEqualTo(18));
+    expect(game.eigenePosition, isNot(start));
+
+    game.verdeckt = true;
+    await bilder(400);
+    expect(await bilder(60), 0);
+    game.verdeckt = false;
+    expect(await bilder(60), greaterThan(8), reason: 'lebt wieder');
+    await t.pumpWidget(const SizedBox());
+    karte.dispose();
+  });
+}

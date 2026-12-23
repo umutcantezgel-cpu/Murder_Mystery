@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -9,6 +10,7 @@ import '../../app/theme.dart';
 import '../../game/scene/figur_rig.dart';
 import '../../game/scene/figure_painter.dart' show FigureLook, aussehenAus;
 import '../../game/scene/palette.dart' show luminance, mix, shade;
+import '../../stil/schonung.dart';
 
 part 'portrait_fein.dart';
 part 'portrait_haar.dart';
@@ -16,6 +18,7 @@ part 'portrait_kleidung.dart';
 part 'portrait_kopf.dart';
 part 'portrait_leben.dart';
 part 'portrait_miene.dart';
+part 'portrait_standfoto.dart';
 part 'portrait_zier.dart';
 
 /// Code-gezeichnete Büste einer Figur (Verdächtige, Detektive).
@@ -39,9 +42,10 @@ class Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final maler = PortraitPainter(look: look, background: background, accent: accent);
     Widget p = CustomPaint(
       size: Size.square(size),
-      painter: PortraitPainter(look: look, background: background, accent: accent),
+      painter: Schonung.an ? _Fotomaler(maler, MediaQuery.devicePixelRatioOf(context)) : maler,
     );
     if (dead) {
       p = ColorFiltered(

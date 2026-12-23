@@ -1053,6 +1053,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             session: _karte,
             fokus: _fokus,
             steuerung: frei,
+            verdeckt: _titelbild || _fenster != null,
             kameraPassend: true,
             sichtRand: _rand(context),
             umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
