@@ -195,7 +195,8 @@ class _Spieler {
       ('fund', () => _knopf(_text('ui.karte.gelesen')), null),
       ('karte-frage', () => _knopf(_text('ui.karte.ja')), null),
       ('karte-liste', () => find.byWidgetPredicate((w) => w is Text && _antworten.contains(w.data)), null),
-      ('karte', () => find.text(_text('ui.karte.liste')), null),
+      // Auf niedrigen Handys steht statt der Beschriftung nur das Symbol da.
+      ('karte', () => find.text(_text('ui.karte.liste')).evaluate().isEmpty ? find.byTooltip(_text('ui.karte.liste')) : find.text(_text('ui.karte.liste')), null),
       ('erkunden-los', () => _knopf(_l.karten_erkunden_los), null),
       ('erkunden', () => erkundet ? _nichts : find.byWidgetPredicate((w) => w is MKnopf && w.onPressed != null && w.text.startsWith(erkundenAnfang)), () async => erkundet = true),
       ('zur-gruppenwahl', () => _knopf(_text('ui.karte.zur_gruppenwahl')), null),

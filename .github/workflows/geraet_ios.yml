@@ -1,0 +1,77 @@
+name: Abend auf iPhone und iPad
+
+# Spielt im iOS-Simulator einen ganzen Abend und sichert Bilder davon. So fällt auf, wenn
+# die App zwar baut, aber auf einem Gerät nicht hochkommt oder unterwegs hängen bleibt. Ersetzt keine Probe auf
+# einem echten Handy.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/project-thread-rb3tgt']
+    paths:
+      - 'ios/**'
+      - 'pubspec.lock'
+      - 'tool/geraet/**'
+      - 'tool/ci/geraet_bilder.sh'
+      - 'tool/ci/ios_start.sh'
+      - '.github/workflows/geraet_ios.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geraet-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MORDAKTE_SERVER: ${{ vars.MORDAKTE_SERVER }}
+  MORDAKTE_RELAY_URL: ${{ vars.MORDAKTE_RELAY_URL }}
+  MORDAKTE_RELAY_KEY: ${{ vars.MORDAKTE_RELAY_KEY }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ios:
+    name: iOS-Simulator
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Offene Pull Requests dazunehmen
+        run: bash tool/ci/dazunehmen.sh 47 48 49
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-ios-${{ runner.os }}-${{ runner.arch }}
+      - name: Fassung für den Simulator bauen
+        run: |
+          source tool/flutter_env.sh
+          flutter config --enable-swift-package-manager || true
+          flutter pub get
+          args=(--simulator --debug -t tool/geraet/abend_spielen.dart)
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          flutter build ios "${args[@]}"
+      - name: Abend spielen und Bilder machen
+        timeout-minutes: 50
+        run: bash tool/ci/ios_start.sh build/ios/iphonesimulator/Runner.app build/geraetestart
+      - name: Bilder sichern
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-start
+          path: build/geraetestart
+          retention-days: 14

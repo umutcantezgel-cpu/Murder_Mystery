@@ -21,6 +21,7 @@ adb shell settings put secure show_ime_with_hard_keyboard 1
 adb install -r "$apk"
 adb forward tcp:8777 tcp:8777
 adb logcat -c
+adb logcat >"$ziel/protokoll.txt" 2>/dev/null &
 
 adb shell am start -W -n "$paket/.MainActivity" | tee "$ziel/startzeit.txt"
 gut=1
@@ -33,8 +34,13 @@ PAUSE_BEFEHL="adb shell input keyevent 3; sleep 5; adb shell am start -W -n $pak
     done
     exit 1' || gut=0
 
-adb shell dumpsys meminfo "$paket" | grep -E 'TOTAL|Graphics|Native Heap' >"$ziel/speicher.txt" || true
-adb logcat -d >"$ziel/protokoll.txt" || true
+timeout 20 adb shell dumpsys meminfo "$paket" | grep -E 'TOTAL|Graphics|Native Heap' >"$ziel/speicher.txt" || true
+{
+  timeout 10 adb devices || true
+  pgrep -a qemu | cut -c1-200 || echo "Der Emulator läuft nicht mehr."
+  free -m
+  sudo dmesg 2>/dev/null | tail -n 30 || true
+} >"$ziel/rechner.txt"
 if grep -E "FATAL EXCEPTION|ANR in $paket|Unhandled Exception" "$ziel/protokoll.txt"; then
   echo "Fehler im Protokoll, siehe protokoll.txt." >&2
   exit 1

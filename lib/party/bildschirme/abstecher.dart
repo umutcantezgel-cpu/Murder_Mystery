@@ -46,7 +46,8 @@ class _AbstecherBestaetigungState extends State<AbstecherBestaetigung> {
       klebestreifen: true,
       neigung: -0.005,
       samen: widget.ort.id.codeUnits.fold(5, (a, b) => (a * 31 + b) & 0xffff),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      // Am schmalen Handy passen so beide Knöpfe in eine Zeile.
+      padding: EdgeInsets.symmetric(horizontal: MediaQuery.sizeOf(context).width < 380 ? 14 : 20, vertical: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,

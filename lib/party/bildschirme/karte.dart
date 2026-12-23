@@ -293,7 +293,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     // Kleines oder quer gehaltenes Handy: Liste und Notizbuch schrumpfen zu Symbolen,
     // sonst schneidet die Höchsthöhe des Auftrags sie ab.
     final platz = MediaQuery.sizeOf(context);
-    final eng = platz.height < 580 * MediaQuery.textScalerOf(context).scale(1);
+    // Unter 380 Breite stehen die beiden Knöpfe untereinander und brauchen mehr Höhe.
+    final eng = platz.height < (platz.width < 380 ? 720 : 580) * MediaQuery.textScalerOf(context).scale(1);
     final symbole = [
       if (eng && entscheidung) ...[
         _Kopfsymbol(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),
