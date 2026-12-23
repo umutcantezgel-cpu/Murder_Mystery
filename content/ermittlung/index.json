@@ -33,7 +33,8 @@
   "geschichte_04",
   "siegel_01",
   "siegel_02",
-  "siegel_03"
+  "siegel_03",
+  "abendfrieden_01"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -493,7 +494,23 @@
   "si_lampe": "siegel_03",
   "si_blasen": "siegel_03",
   "si_bericht_halb": "siegel_03",
-  "si_satz_fehlt": "siegel_03"
+  "si_satz_fehlt": "siegel_03",
+  "af_ordnung": "abendfrieden_01",
+  "af_belege": "abendfrieden_01",
+  "af_bild": "abendfrieden_01",
+  "af_zwei_cent": "abendfrieden_01",
+  "af_vorsitz": "abendfrieden_01",
+  "af_birnbaum": "abendfrieden_01",
+  "af_teich": "abendfrieden_01",
+  "af_imbiss": "abendfrieden_01",
+  "af_spaten": "abendfrieden_01",
+  "af_muetze": "abendfrieden_01",
+  "af_telefon": "abendfrieden_01",
+  "af_rede": "abendfrieden_01",
+  "af_vier_gesichter": "abendfrieden_01",
+  "af_plaetze": "abendfrieden_01",
+  "af_umschlag": "abendfrieden_01",
+  "af_warteliste": "abendfrieden_01"
  },
  "orte": [
   "detektei",
