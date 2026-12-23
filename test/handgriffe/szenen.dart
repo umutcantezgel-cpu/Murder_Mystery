@@ -59,3 +59,41 @@ const grabungSzene = <String, Object?>{
     {'id': 'scherbe', 'was': 'tonscherbe', 'x': 30, 'y': 74, 'gross': 1.4, 'sicht': 'pinsel', 'name': 'Eine Scherbe', 'text': 'Sie passt zum Krug im Zelt.'},
   ],
 };
+
+/// Ein zerrissener Brief aus dem Papierkorb, zwei fremde Schnipsel dazwischen.
+const briefSzene = <String, Object?>{
+  'handgriff': 'brief',
+  'id': 'brief_ganz',
+  'titel': 'Aus dem Papierkorb',
+  'auftrag': 'Jemand hat diesen Brief zerrissen. Leg ihn wieder zusammen.',
+  'grund': 'schreibtisch',
+  'teile': 9,
+  'fremd': 2,
+  'schrift': 'hand',
+  'kopf': 'Montag, spät',
+  'text': 'Liebe Adele,\n\nich habe es mir anders überlegt. Komm nicht zum Ball, komm an die Gartenpforte. Um halb elf, wenn alle bei der Musik sind.\n\nBring den kleinen Schlüssel mit. Er weiß nicht, dass du ihn hast, und das soll so bleiben.\n\nVerbrenne diesen Brief.',
+  'gruss': 'Dein K.',
+  'stellen': [
+    {'id': 'gartenpforte', 'worte': 'komm an die Gartenpforte', 'name': 'Die Gartenpforte', 'text': 'Die beiden waren also verabredet, und zwar nicht im Ballsaal.'},
+    {'id': 'schluessel', 'worte': 'Bring den kleinen Schlüssel mit', 'name': 'Der kleine Schlüssel', 'text': 'Adele hatte einen Schlüssel, von dem niemand wissen sollte.'},
+  ],
+};
+
+/// Die linke Hälfte eines sauber zerschnittenen Blatts, mit Maschine geschrieben.
+const haelfteSzene = <String, Object?>{
+  'handgriff': 'brief',
+  'id': 'halbe_nachricht',
+  'titel': 'Die eine Hälfte',
+  'auftrag': 'Vier Streifen, sauber geschnitten. Was stand hier?',
+  'ende': 'Die rechte Hälfte fehlt. Jemand hat sie mitgenommen.',
+  'grund': 'samt',
+  'teile': 4,
+  'rand': 'geschnitten',
+  'haelfte': 'links',
+  'format': 'quer',
+  'schrift': 'maschine',
+  'text': 'WER BEIDE HÄLFTEN HAT, DER KENNT DEN NAMEN.\nSUCHE DEN VOGEL MIT DER SCHERE.\nER SITZT, WO DIE ZEIT STEHEN BLEIBT.',
+  'zier': [
+    {'was': 'siegel', 'x': 18, 'y': 84, 'gross': 0.8},
+  ],
+};

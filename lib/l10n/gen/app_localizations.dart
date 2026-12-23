@@ -8517,6 +8517,36 @@ abstract class L {
   /// **'Wisch hier vorsichtig frei.'**
   String get handgriff_tipp_pinsel;
 
+  /// Hilfe beim zerrissenen Brief, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Stücke zusammen. Antippen dreht sie.'**
+  String get handgriff_brief_hilfe;
+
+  /// Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Stelle verrät etwas? Tippe sie an.'**
+  String get handgriff_brief_lesen;
+
+  /// Antwort auf eine falsche Stelle im Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Auffälliges.'**
+  String get handgriff_brief_nichts;
+
+  /// Tipp beim zerrissenen Brief: ein Stück wird angelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört hierher.'**
+  String get handgriff_tipp_lege;
+
+  /// Tipp beim Lesen des Briefs
+  ///
+  /// In de, this message translates to:
+  /// **'Lies diese Stelle noch einmal.'**
+  String get handgriff_tipp_lies;
+
   /// Handgriff: so viele Spuren sind gefunden
   ///
   /// In de, this message translates to:

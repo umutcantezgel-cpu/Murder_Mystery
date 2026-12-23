@@ -120,4 +120,46 @@ void main() {
     await bild(t, 'grabung_2_frei');
     await g.up();
   });
+
+  szene('brief', (t) async {
+    await zeige(t, briefSzene);
+    await bild(t, 'brief_1');
+    final flaeche = find.byKey(const Key('brief-flaeche'));
+    final tipp = find.byKey(const Key('handgriff-tipp'));
+    for (var i = 0; i < 4; i++) {
+      await t.tap(tipp);
+      await ruhe(t, 3);
+    }
+    await ruhe(t, 30);
+    await bild(t, 'brief_2_halb');
+    for (var i = 0; i < 4; i++) {
+      await t.tap(tipp);
+      await ruhe(t, 3);
+    }
+    await ruhe(t, 40);
+    await t.tap(tipp);
+    await ruhe(t, 8);
+    await bild(t, 'brief_3_lesen');
+    final m = t.getCenter(flaeche);
+    for (var y = -160.0; y < 160; y += 14) {
+      if (find.byKey(const Key('handgriff-knopf')).evaluate().isNotEmpty) break;
+      await t.tapAt(m + Offset(10, y));
+      await ruhe(t, 3);
+    }
+    await ruhe(t);
+    await bild(t, 'brief_4_fund');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('haelfte', (t) async {
+    await zeige(t, haelfteSzene);
+    await bild(t, 'haelfte_1');
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await ruhe(t, 3);
+    }
+    await ruhe(t, 40);
+    await bild(t, 'haelfte_2_ganz');
+    await t.pumpWidget(const SizedBox());
+  });
 }

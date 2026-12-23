@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
-import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/handgriffe/handgriff.dart';
 import 'package:mordakte/handgriffe/nahaufnahme_spiel.dart';
-import 'package:mordakte/l10n/gen/app_localizations.dart';
-import 'package:mordakte/stil/thema.dart';
 
+import 'probe.dart';
 import 'szenen.dart';
 
 const _flaeche = Size(57, 124), _frei = Rect.fromLTRB(2, 15, 55, 107);
@@ -14,32 +13,6 @@ const _flaeche = Size(57, 124), _frei = Rect.fromLTRB(2, 15, 55, 107);
 NahaufnahmeSpiel spiel(Map<String, Object?> szene) => NahaufnahmeSpiel(szene)..vermesse(_flaeche, _frei);
 
 SuchDing fund(NahaufnahmeSpiel s, String id) => s.funde.firstWhere((f) => f.id == id);
-
-Future<void> zeige(WidgetTester t, Map<String, Object?> szene, {ValueChanged<HandgriffErgebnis>? onFertig, VoidCallback? onZurueck, Size groesse = const Size(390, 844)}) async {
-  t.view.physicalSize = groesse;
-  t.view.devicePixelRatio = 1;
-  addTearDown(t.view.reset);
-  await t.pumpWidget(MaterialApp(
-    theme: buildMordakteTheme(),
-    locale: const Locale('de'),
-    localizationsDelegates: L.localizationsDelegates,
-    supportedLocales: L.supportedLocales,
-    home: Scaffold(body: HandgriffSzene(szene: szene, onFertig: onFertig ?? (_) {}, onZurueck: onZurueck ?? () {})),
-  ));
-  await t.pump(const Duration(milliseconds: 50));
-}
-
-/// Punkt in Hundertsteln der freien Fläche.
-Offset stelle(WidgetTester t, double x, double y) {
-  final s = t.view.physicalSize;
-  return Offset(16 + (s.width - 32) * x / 100, 104 + (s.height - 104 - 112) * y / 100);
-}
-
-Future<void> warte(WidgetTester t) async {
-  for (var i = 0; i < 8; i++) {
-    await t.pump(const Duration(milliseconds: 100));
-  }
-}
 
 void main() {
   group('Regeln', () {
@@ -135,7 +108,7 @@ void main() {
 
   testWidgets('Mit dem Finger: Papiere weg, Blatt antippen, sichern', (t) async {
     HandgriffErgebnis? e;
-    await zeige(t, schreibtischSzene, onFertig: (r) => e = r);
+    await zeigeHandgriff(t, schreibtischSzene, onFertig: (r) => e = r);
     expect(find.text('0 von 4'), findsOneWidget);
     await t.dragFrom(stelle(t, 34, 40), const Offset(150, 60));
     await t.pump();
@@ -165,7 +138,7 @@ void main() {
 
   testWidgets('Nur mit Tasten: lenken, greifen, sichern, zurück', (t) async {
     var zurueck = false;
-    await zeige(t, const {
+    await zeigeHandgriff(t, const {
       'handgriff': 'nahaufnahme',
       'titel': 'Boden',
       'auftrag': 'Heb den Ring auf.',

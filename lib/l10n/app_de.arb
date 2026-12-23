@@ -4315,6 +4315,26 @@
   "@handgriff_tipp_pinsel": {
     "description": "Tipp der Nahaufnahme"
   },
+  "handgriff_brief_hilfe": "Zieh die Stücke zusammen. Antippen dreht sie.",
+  "@handgriff_brief_hilfe": {
+    "description": "Hilfe beim zerrissenen Brief, am Anfang"
+  },
+  "handgriff_brief_lesen": "Welche Stelle verrät etwas? Tippe sie an.",
+  "@handgriff_brief_lesen": {
+    "description": "Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden"
+  },
+  "handgriff_brief_nichts": "Daran ist nichts Auffälliges.",
+  "@handgriff_brief_nichts": {
+    "description": "Antwort auf eine falsche Stelle im Brief"
+  },
+  "handgriff_tipp_lege": "Dieses Stück gehört hierher.",
+  "@handgriff_tipp_lege": {
+    "description": "Tipp beim zerrissenen Brief: ein Stück wird angelegt"
+  },
+  "handgriff_tipp_lies": "Lies diese Stelle noch einmal.",
+  "@handgriff_tipp_lies": {
+    "description": "Tipp beim Lesen des Briefs"
+  },
   "handgriff_stand": "{n} von {m}",
   "@handgriff_stand": {
     "description": "Handgriff: so viele Spuren sind gefunden",

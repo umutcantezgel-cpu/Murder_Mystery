@@ -4940,6 +4940,23 @@ class LDe extends L {
   String get handgriff_tipp_pinsel => 'Wisch hier vorsichtig frei.';
 
   @override
+  String get handgriff_brief_hilfe =>
+      'Zieh die Stücke zusammen. Antippen dreht sie.';
+
+  @override
+  String get handgriff_brief_lesen =>
+      'Welche Stelle verrät etwas? Tippe sie an.';
+
+  @override
+  String get handgriff_brief_nichts => 'Daran ist nichts Auffälliges.';
+
+  @override
+  String get handgriff_tipp_lege => 'Dieses Stück gehört hierher.';
+
+  @override
+  String get handgriff_tipp_lies => 'Lies diese Stelle noch einmal.';
+
+  @override
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }

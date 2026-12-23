@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'brief.dart';
 import 'handgriff.dart';
 import 'nahaufnahme.dart';
 
@@ -21,7 +22,10 @@ class HandgriffSzene extends StatelessWidget {
     void zurueck() => onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
     return Material(
       type: MaterialType.transparency,
-      child: Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+      child: switch (HandgriffArt.von(szene['handgriff'])) {
+        HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+      },
     );
   }
 }
