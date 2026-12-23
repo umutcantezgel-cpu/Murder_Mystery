@@ -63,7 +63,7 @@ void main() {
         final ordner = Platform.environment['STANDBILD_ORDNER'];
         if (ordner != null) {
           for (final (n, i) in [('mit', mit), ('ohne', ohne)]) {
-            File('$ordner/${fall}${browser ? '_browser' : ''}_${n}_${lauf.dx}.png').writeAsBytesSync((await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
+            File('$ordner/$fall${browser ? '_browser' : ''}_${n}_${lauf.dx}.png').writeAsBytesSync((await i.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List());
           }
         }
         final (mittel, grob) = _abstand(a, b);
