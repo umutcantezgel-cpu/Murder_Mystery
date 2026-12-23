@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""Baut die Ermittlungskapitel aus ihren Drehbüchern.
+
+Drehbuch: tool/ermittlung/<akte>/<nr>.txt (Deutsch und Englisch nebeneinander, Format in
+tool/ermittlung/FORMAT.md). Ergebnis: content/ermittlung/<akte>/<nr>.json, die englische
+Tafel content/sprachen/en/ermittlung_<akte>.json und content/ermittlung/index.json.
+
+    python3 tool/ermittlung/bauen.py            alles bauen und prüfen
+    python3 tool/ermittlung/bauen.py siegel_02  nur dieses Kapitel ausführlich prüfen (gebaut wird alles)
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parents[2]
+QUELLEN = WURZEL / 'tool/ermittlung'
+ZIEL = WURZEL / 'content/ermittlung'
+TAFELN = WURZEL / 'content/sprachen/en'
+RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'handgriff'}
+
+
+class Fehler(Exception):
+    pass
+
+
+def liste(v):
+    return [x for x in (v or '').split(',') if x]
+
+
+class Block:
+    def __init__(self, kopf, nr):
+        teile = kopf.split()
+        self.typ, self.nr = teile[0], nr
+        self.worte = [t for t in teile[1:] if '=' not in t]
+        self.werte = dict(t.split('=', 1) for t in teile[1:] if '=' in t)
+        self.texte = []  # (zeichen, wer, deutsch)
+        self.kinder = []
+
+    @property
+    def id(self):
+        if not self.worte:
+            raise Fehler(f'Zeile {self.nr}: {self.typ} braucht eine Kennung')
+        return self.worte[0]
+
+    def nimm(self, ziel, *namen):
+        for n in namen:
+            if n in self.werte:
+                ziel[n] = liste(self.werte[n])
+        return ziel
+
+    def zeilen(self, zeichen=''):
+        return [t if wer is None else {'wer': wer, 'text': t} for z, wer, t in self.texte if z == zeichen]
+
+    def worte_text(self, zeichen):
+        return [t for z, _, t in self.texte if z == zeichen]
+
+
+class Drehbuch:
+    """Liest ein Drehbuch in Blöcke: `@block`, darin `+teil`, darin `++unterteil`."""
+
+    def __init__(self, pfad):
+        self.pfad = pfad
+        self.en = {}
+        self.bloecke = []
+        stapel = []
+        letzte = None
+        for nr, roh in enumerate(pfad.read_text(encoding='utf-8').splitlines(), 1):
+            z = roh.strip()
+            if not z or z.startswith('//'):
+                continue
+            if z[0] == '@' or z[0] == '+':
+                tiefe = 0 if z[0] == '@' else len(z) - len(z.lstrip('+'))
+                b = Block(z.lstrip('@+'), nr)
+                del stapel[tiefe:]
+                if tiefe and len(stapel) < tiefe:
+                    raise Fehler(f'{pfad.name}:{nr}: „{z}“ hängt in der Luft')
+                (stapel[-1].kinder if stapel else self.bloecke).append(b)
+                stapel.append(b)
+                letzte = None
+                continue
+            if z.startswith('= '):
+                if letzte is None:
+                    raise Fehler(f'{pfad.name}:{nr}: englische Zeile ohne deutsche')
+                if self.en.get(letzte, z[2:]) != z[2:]:
+                    raise Fehler(f'{pfad.name}:{nr}: zwei Übersetzungen für „{letzte}“')
+                self.en[letzte] = z[2:]
+                letzte = None
+                continue
+            if letzte is not None:
+                raise Fehler(f'{pfad.name}:{nr - 1}: ohne Englisch: „{letzte[:60]}“')
+            zeichen, wer = '', None
+            if z[0] in '#?!>-*$' and z[1:2] == ' ':
+                zeichen, z = z[0], z[2:]
+            if m := re.match(r'([a-z][a-z0-9_]*): (.+)', z):
+                wer, z = m[1], m[2]
+            if zeichen == '$':  # Wert eines Rätsels, ohne Übersetzung
+                stapel[-1].texte.append(('$', wer, z))
+                continue
+            stapel[-1].texte.append((zeichen, wer, z))
+            letzte = z
+        if letzte is not None:
+            raise Fehler(f'{pfad.name}: ohne Englisch: „{letzte[:60]}“')
+
+    def alle(self, typ):
+        return [b for b in self.bloecke if b.typ == typ]
+
+    def eins(self, typ):
+        b = self.alle(typ)
+        if len(b) > 1:
+            raise Fehler(f'{self.pfad.name}: @{typ} steht mehrfach da')
+        return b[0] if b else None
+
+
+def platz(v):
+    if v == '-':
+        return None
+    m = re.fullmatch(r'([\d.]+)/([\d.]+)', v)
+    return [float(m[1]), float(m[2])] if m else v
+
+
+def titel(b):
+    t = b.worte_text('#')
+    if len(t) != 1:
+        raise Fehler(f'Zeile {b.nr}: @{b.typ} braucht genau einen Titel („# “)')
+    return t[0]
+
+
+def lies(d, id_):
+    k = d.eins('kapitel')
+    akte, nr = id_.rsplit('_', 1)
+    aus = {'format': 'ermittlung/1', 'id': id_, 'akte': k.werte.get('akte', akte), 'nr': int(nr), 'titel': titel(k),
+           'untertitel': k.worte_text('*')[0], 'minuten': int(k.werte['minuten']), 'start': platz(k.werte['start'])}
+    if 'zeit' in k.werte:
+        aus['zeit'] = k.werte['zeit']
+    if 'trocken' in k.worte:
+        aus['wetter'] = False
+    k.nimm(aus, 'braucht', 'nimmt', 'ende')
+    for teil in ('vorspann', 'abspann'):
+        if b := d.eins(teil):
+            aus[teil] = b.zeilen()
+    aus['neue'] = [{'id': b.id, 'name': titel(b), 'titel': b.worte_text('*')[0], 'look': {x: y.replace('_', ' ') for x, y in b.werte.items()}} for b in d.alle('neu')]
+    aus['personen'] = {}
+    for b in d.alle('personen'):
+        aus['personen'] |= {n: platz(o) for n, o in b.werte.items()}
+    aus['fakten'] = []
+    for b in d.alle('fakt'):
+        f = {'id': b.id, 'titel': titel(b), 'text': ' '.join(b.worte_text(''))}
+        # Der Text eines Fakts ist ein Absatz: Zeilen werden verbunden, auch auf Englisch.
+        if len(b.worte_text('')) > 1:
+            d.en[f['text']] = ' '.join(d.en[t] for t in b.worte_text(''))
+        for w in b.worte[1:]:
+            if w in ('bleibt', 'amRand'):
+                f[w] = True
+            elif w in ('ding', 'aussage', 'schrift', 'gedanke'):
+                f['art'] = w
+            else:
+                raise Fehler(f'Zeile {b.nr}: unbekannt „{w}“')
+        if z := b.worte_text('-'):
+            f['zeilen'] = z
+        for p in b.kinder:
+            f['pruefung'] = p.nimm({'frage': titel(p), 'loesung': [int(x) - 1 for x in liste(p.werte['zeilen'])], 'text': ' '.join(p.worte_text(''))}, 'gibt', 'wenn')
+        aus['fakten'].append(f)
+    aus['stellen'] = []
+    for b in d.alle('stelle'):
+        s = b.nimm({'id': b.id, 'ort': platz(b.werte.get('ort', b.id)), 'titel': titel(b), 'text': b.zeilen()}, 'gibt', 'wenn')
+        s['handgriffe'] = []
+        for g in b.kinder:
+            h = g.nimm({'id': g.id, 'text': titel(g), 'zeilen': g.zeilen()}, 'gibt', 'wenn')
+            for n in ('braucht', 'raetsel'):
+                if n in g.werte:
+                    h[n] = g.werte[n]
+            if f := g.worte_text('!'):
+                h['fehlt'] = f[0]
+            s['handgriffe'].append(h)
+        aus['stellen'].append(s)
+    aus['gespraeche'] = []
+    for b in d.alle('gespraech'):
+        g = {'person': b.id, 'gruss': b.zeilen(), 'themen': [], 'reaktionen': [], 'nichts': []}
+        for t in b.kinder:
+            if t.typ == 'thema':
+                g['themen'].append(t.nimm({'id': f'{b.id}_{t.id}', 'frage': titel(t), 'zeilen': t.zeilen()}, 'gibt', 'wenn'))
+            elif t.typ == 'zeige':
+                g['reaktionen'].append(t.nimm({'fakt': liste(t.id), 'zeilen': t.zeilen()}, 'gibt', 'wenn'))
+            elif t.typ == 'nichts':
+                g['nichts'] = t.zeilen()
+            else:
+                raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
+        aus['gespraeche'].append(g)
+    aus['verhoere'] = []
+    for b in d.alle('verhoer'):
+        v = b.nimm({'id': b.id, 'person': b.werte['person'], 'titel': titel(b), 'geduld': int(b.werte.get('geduld', 5)), 'runden': []}, 'wenn', 'gibt')
+        for r in b.kinder:
+            if r.typ == 'runde':
+                v['runden'].append({'auftakt': r.zeilen(), 'hilfe': r.worte_text('?')[0], 'behauptungen': [
+                    s.nimm({'text': titel(s), 'mehr': s.zeilen('>'), 'bruch': s.zeilen('!')}, 'gibt', 'bricht') for s in r.kinder]})
+            elif r.typ in ('falsch', 'abbruch', 'ende'):
+                v[r.typ] = r.zeilen()
+            else:
+                raise Fehler(f'Zeile {r.nr}: unbekannt „+{r.typ}“')
+        aus['verhoere'].append(v)
+    aus['raetsel'] = []
+    for b in d.alle('raetsel'):
+        art = b.werte['art']
+        if art not in RAETSEL:
+            raise Fehler(f'Zeile {b.nr}: unbekanntes Rätsel „{art}“')
+        r = b.nimm({'id': b.id, 'art': art, 'titel': titel(b), 'text': b.zeilen(), 'hilfen': b.worte_text('?'), 'geloest': b.zeilen('!')}, 'gibt')
+        for z, wer, t in b.texte:
+            if z == '$':
+                r[wer] = json.loads(t)
+        for t in b.kinder:
+            r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
+        if art == 'auswahl':
+            r['loesung'] = [n - 1 for n in r['loesung']]
+        if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
+            raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')
+        aus['raetsel'].append(r)
+    aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
+    aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
+    aus['ereignisse'] = []
+    for b in d.alle('ereignis'):
+        e = b.nimm({'id': b.id, 'zeilen': b.zeilen()}, 'wenn', 'gibt')
+        if t := b.worte_text('#'):
+            e['titel'] = t[0]
+        if 'zeit' in b.werte:
+            e['zeit'] = b.werte['zeit']
+        if 'zu' in b.werte:
+            e['zu'] = platz(b.werte['zu'])
+        for t in b.kinder:
+            if t.typ == 'personen':
+                e['personen'] = {n: platz(o) for n, o in t.werte.items()}
+            elif t.typ == 'wahl':
+                e['wahl'] = {'frage': titel(t), 'optionen': [o.nimm({'id': o.id, 'text': titel(o), 'zeilen': o.zeilen()}, 'gibt') for o in t.kinder]}
+            else:
+                raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
+        aus['ereignisse'].append(e)
+    if b := d.eins('bericht'):
+        r = b.nimm({'titel': titel(b), 'saetze': b.worte_text(''), 'hilfen': b.worte_text('?'), 'luecken': {}, 'listen': {}}, 'wenn', 'gibt')
+        for l in b.kinder:
+            # Wörter der Liste: „- Wort“ (gleich da) oder „+wort wenn=…“; das richtige je Lücke steht im Kopf.
+            worte = [{'text': t} for t in l.worte_text('-')]
+            for w in l.kinder:
+                worte.append(w.nimm({'text': w.worte_text('')[0]}, 'wenn'))
+            r['listen'][l.id] = worte
+            for luecke, n in l.werte.items():
+                r['luecken'][luecke] = {'liste': l.id, 'wort': int(n) - 1}
+        aus['bericht'] = r
+    return {k: v for k, v in aus.items() if v not in ([], {}, None)}
+
+
+# --- Prüfen ---------------------------------------------------------------------
+
+
+def gilt(wenn, da):
+    return all(any((t[1:] not in da) if t[0] == '!' else (t in da) for t in w.split('|')) for w in wenn or [])
+
+
+def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
+    """Spielt das Kapitel in Gedanken durch: Ist alles erreichbar, geht es zu Ende?"""
+    f = []
+    fakten = {x['id']: x for x in k.get('fakten', [])}
+    raetsel = {r['id']: r for r in k.get('raetsel', [])}
+    neue = {n['id'] for n in k.get('neue', [])}
+    for ort in [k['start']] + [s['ort'] for s in k.get('stellen', [])] + list(k.get('personen', {}).values()) + [o for e in k.get('ereignisse', []) for o in list(e.get('personen', {}).values()) + [e.get('zu')]]:
+        if isinstance(ort, str) and ort not in orte:
+            f.append(f'Ort „{ort}“ gibt es nicht')
+    leute = set(k.get('personen', {})) | {p for e in k.get('ereignisse', []) for p in e.get('personen', {})}
+    for p in leute | {g['person'] for g in k.get('gespraeche', [])} | {v['person'] for v in k.get('verhoere', [])}:
+        if p not in figuren and p not in neue:
+            f.append(f'Person „{p}“ gibt es nicht')
+    for name in ('braucht', 'nimmt'):
+        for b in k.get(name, []):
+            if b not in bleibende:
+                f.append(f'„{b}“ bringt kein früheres Kapitel mit')
+
+    da = set(k.get('braucht', []))
+    getan = set()
+    plaetze = dict(k.get('personen', {}))
+    geaendert = True
+
+    def gib(merkmal, x):
+        nonlocal geaendert
+        for m in [merkmal] + list(x.get('gibt', [])):
+            if m not in da:
+                da.add(m)
+        if merkmal not in getan:
+            getan.add(merkmal)
+            geaendert = True
+
+    jeder_wert = set()
+
+    def sammle(o):
+        if isinstance(o, dict):
+            for a, b in o.items():
+                if a == 'gibt':
+                    jeder_wert.update(b)
+                else:
+                    sammle(b)
+        elif isinstance(o, list):
+            for x in o:
+                sammle(x)
+    sammle(k)
+    while geaendert:
+        geaendert = False
+        for s in k.get('stellen', []):
+            if f'stelle:{s["id"]}' not in getan and gilt(s.get('wenn'), da):
+                gib(f'stelle:{s["id"]}', s)
+            if f'stelle:{s["id"]}' in getan:
+                for h in s.get('handgriffe', []):
+                    m = f'griff:{s["id"]}.{h["id"]}'
+                    if m not in getan and gilt(h.get('wenn'), da) and ('braucht' not in h or h['braucht'] in da):
+                        if r := h.get('raetsel'):
+                            gib(f'raetsel:{r}', raetsel[r])
+                        gib(m, h)
+        for g in k.get('gespraeche', []):
+            if plaetze.get(g['person']) is None:
+                continue
+            if f'gruss:{g["person"]}' not in getan:
+                gib(f'gruss:{g["person"]}', {})
+            for t in g['themen']:
+                if f'thema:{t["id"]}' not in getan and gilt(t.get('wenn'), da):
+                    gib(f'thema:{t["id"]}', t)
+            for i, r in enumerate(g['reaktionen']):
+                m = f'reaktion:{g["person"]}.{i}'
+                if m not in getan and gilt(r.get('wenn'), da) and any(x in da for x in r['fakt']):
+                    gib(m, r)
+        for v in k.get('verhoere', []):
+            if f'verhoer:{v["id"]}' in getan or not gilt(v.get('wenn'), da) or plaetze.get(v['person']) is None:
+                continue
+            for i, r in enumerate(v['runden']):
+                gebrochen = False
+                for j, s in enumerate(r['behauptungen']):
+                    gib(f'satz:{v["id"]}.{i}.{j}', s)
+                    gebrochen |= any(x in da for x in s.get('bricht', []))
+                if not gebrochen:
+                    break
+            else:
+                gib(f'verhoer:{v["id"]}', v)
+        for x in list(fakten.values()):
+            if (p := x.get('pruefung')) and x['id'] in da and f'geprueft:{x["id"]}' not in getan and gilt(p.get('wenn'), da):
+                gib(f'geprueft:{x["id"]}', p)
+        for s in k.get('schluesse', []):
+            m = 'schluss:' + '+'.join(sorted(s['aus']))
+            if m not in getan and all(x in da for x in s['aus']):
+                gib(m, s)
+        for e in k.get('ereignisse', []):
+            if f'ereignis:{e["id"]}' not in getan and gilt(e.get('wenn'), da):
+                gib(f'ereignis:{e["id"]}', e)
+                plaetze.update(e.get('personen', {}))
+                for o in e.get('wahl', {}).get('optionen', []):
+                    gib(f'wahl:{e["id"]}={o["id"]}', o)
+        b = k.get('bericht')
+        if b and 'bericht' not in getan and gilt(b.get('wenn'), da):
+            offen = [l for l, x in b['luecken'].items() if not gilt(b['listen'][x['liste']][x['wort']].get('wenn'), da)]
+            if not offen:
+                gib('bericht', b)
+    for x in fakten:
+        if x not in da:
+            f.append(f'Fakt „{x}“ ist nicht zu finden')
+    for a, praefix in (('stellen', 'stelle'), ('verhoere', 'verhoer'), ('raetsel', 'raetsel'), ('ereignisse', 'ereignis')):
+        for x in k.get(a, []):
+            if f'{praefix}:{x["id"]}' not in getan:
+                f.append(f'{praefix} „{x["id"]}“ kommt nie dran')
+    for g in k.get('gespraeche', []):
+        for t in g['themen']:
+            if f'thema:{t["id"]}' not in getan:
+                f.append(f'Thema „{t["id"]}“ kommt nie dran')
+    for z in k.get('ziele', []):
+        if not gilt(z.get('fertig'), da):
+            f.append(f'Ziel „{z["id"]}“ ist nicht zu erreichen')
+        if not z.get('hilfen'):
+            f.append(f'Ziel „{z["id"]}“ hat keine Hilfe')
+    if not gilt(k.get('ende', ['bericht']), da):
+        f.append('Das Kapitel geht nicht zu Ende')
+    for s in k.get('schluesse', []):
+        for x in s['aus']:
+            if x not in fakten and x not in bleibende:
+                f.append(f'Schluss aus unbekanntem Fakt „{x}“')
+    for g in k.get('gespraeche', []):
+        for r in g['reaktionen']:
+            for x in r['fakt']:
+                if x not in fakten and x not in bleibende:
+                    f.append(f'{g["person"]} reagiert auf unbekannten Fakt „{x}“')
+    for b in [x for v in k.get('verhoere', []) for r in v['runden'] for s in r['behauptungen'] for x in s.get('bricht', [])]:
+        if b not in fakten and b not in bleibende:
+            f.append(f'Verhör bricht an unbekanntem Fakt „{b}“')
+    # Merkmale in Bedingungen, die niemand setzt, sind Tippfehler.
+    def bedingungen(o):
+        if isinstance(o, dict):
+            for a, b in o.items():
+                if a in ('wenn', 'fertig', 'ende') and isinstance(b, list) and all(isinstance(x, str) for x in b):
+                    for w in b:
+                        yield from (t.lstrip('!') for t in w.split('|'))
+                elif a == 'braucht' and isinstance(b, str):
+                    yield b
+                else:
+                    yield from bedingungen(b)
+        elif isinstance(o, list):
+            for x in o:
+                yield from bedingungen(x)
+    for t in sorted(set(bedingungen(k))):
+        if t not in da and t not in bleibende and not t.startswith('g_'):
+            f.append(f'Bedingung „{t}“ setzt niemand')
+    return f
+
+
+def texte(o, k=''):
+    """Alle lesbaren Texte eines Kapitels."""
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, list):
+        for x in o:
+            yield from texte(x, k)
+    elif isinstance(o, dict):
+        for a, b in o.items():
+            yield from texte(b, a)
+
+
+def minuten(k, en):
+    """Geschätzte Spielzeit: Lesen (170 Wörter je Minute) und Zeit für jeden Handgriff."""
+    woerter = sum(len(t.split()) for t in set(texte(k)) if t in en)
+    n = len
+    tun = (n(k.get('stellen', [])) * 0.5 + sum(n(s.get('handgriffe', [])) for s in k.get('stellen', [])) * 0.15
+           + sum(n(v['runden']) for v in k.get('verhoere', [])) * 1.2 + n(k.get('raetsel', [])) * 2.5 + n(k.get('schluesse', [])) * 0.8
+           + sum(1 for f in k.get('fakten', []) if 'pruefung' in f) * 1.2 + (3 if 'bericht' in k else 0))
+    return woerter, round(woerter / 170 + tun)
+
+
+def main():
+    nur = sys.argv[1] if len(sys.argv) > 1 else None
+    folge = json.loads((QUELLEN / 'reihenfolge.json').read_text(encoding='utf-8'))
+    da = {f'{p.parent.name}_{p.stem}': p for p in QUELLEN.glob('*/[0-9][0-9].txt')}
+    for id_ in da:
+        if id_.rsplit('_', 1)[0] not in folge:
+            raise Fehler(f'{id_}: Die Akte fehlt in reihenfolge.json')
+    kapitel = sorted(da, key=lambda i: (folge.index(i.rsplit('_', 1)[0]), i))
+    bleibende, tafeln, schlecht = {}, {}, 0
+    summe = 0
+    for id_ in kapitel:
+        d = Drehbuch(da[id_])
+        try:
+            k = lies(d, id_)
+        except (Fehler, KeyError, IndexError) as e:
+            raise Fehler(f'{id_}: {e!r}')
+        akte = k['akte']
+        r = json.loads((WURZEL / f'content/party/{akte}/raeume.json').read_text(encoding='utf-8'))
+        orte = {o['id'] for o in r['orte']} | {e['id'] for e in r['einrichtung']}
+        figuren = json.loads((WURZEL / f'content/party/{akte}/figuren.json').read_text(encoding='utf-8'))
+        kennungen = {x['id'] for x in alle_figuren(figuren)}
+        f = pruefe(k, orte, kennungen, bleibende, id_ == nur)
+        ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
+        f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
+        for x in k.get('fakten', []):
+            if x.get('bleibt'):
+                if x['id'] in bleibende:
+                    f.append(f'„{x["id"]}“ gibt es schon in {bleibende[x["id"]]}')
+                bleibende[x['id']] = id_
+        tafel = tafeln.setdefault(id_.rsplit('_', 1)[0], {})
+        for t, e in d.en.items():
+            if tafel.get(t, e) != e:
+                f.append(f'Zwei Übersetzungen in der Akte: „{t[:50]}“')
+            tafel[t] = e
+        w, m = minuten(k, d.en)
+        summe += m
+        if nur in (None, id_):
+            print(f'{id_}: {w} Wörter, etwa {m} Minuten' + (f', {len(f)} Fehler' if f else ''))
+            for x in f:
+                print('   ', x)
+        schlecht += len(f)
+        ziel = ZIEL / id_.rsplit('_', 1)[0] / f'{id_.rsplit("_", 1)[1]}.json'
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        ziel.write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    for a, t in tafeln.items():
+        (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'bleibende': bleibende}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
+    sys.exit(1 if schlecht else 0)
+
+
+def alle_figuren(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('id'), str) and ('name' in o or 'anzeigename' in o):
+            yield o
+        for v in o.values():
+            yield from alle_figuren(v)
+    elif isinstance(o, list):
+        for x in o:
+            yield from alle_figuren(x)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Fehler as e:
+        sys.exit(f'Fehler: {e}')

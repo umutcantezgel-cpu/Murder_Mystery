@@ -1,0 +1,50 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
+import '../l10n/sprache.dart';
+import '../party/daten.dart';
+import 'kapitel.dart';
+
+/// Alles, was zum Spielen eines Kapitels nötig ist.
+typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, String? danach});
+
+/// Die Kapitel des Spiels in Reihenfolge (`content/ermittlung/index.json`).
+class Ermittlungen {
+  Ermittlungen._(this.kapitel, this._bleibende);
+
+  /// Kennungen (`ravensmoor_01`) in der Reihenfolge der Geschichte.
+  final List<String> kapitel;
+
+  /// Fakt, der mitkommt → Kapitel, in dem er steht.
+  final Map<String, String> _bleibende;
+
+  static Future<Ermittlungen> verzeichnis([AssetBundle? bundle]) async {
+    final j = jsonDecode(await (bundle ?? rootBundle).loadString('content/ermittlung/index.json')) as Map;
+    return Ermittlungen._((j['kapitel'] as List).cast<String>(), (j['bleibende'] as Map).cast<String, String>());
+  }
+
+  String? danach(String id) {
+    final i = kapitel.indexOf(id);
+    return i < 0 || i + 1 >= kapitel.length ? null : kapitel[i + 1];
+  }
+
+  static Future<Kapitel> _lies(AssetBundle bundle, String id) async {
+    final schnitt = id.lastIndexOf('_');
+    return Kapitel(jsonDecode(await inhalte(bundle).loadString('content/ermittlung/${id.substring(0, schnitt)}/${id.substring(schnitt + 1)}.json')) as Json);
+  }
+
+  /// Lädt das Kapitel [id]. Was aus früheren Kapiteln immer im Notizbuch liegt
+  /// (`braucht`) und was davon gefunden wurde (`nimmt`, laut [mitgenommen]), kommt mit.
+  Future<GeladenesKapitel> lade(String id, {required Set<String> mitgenommen, AssetBundle? bundle}) async {
+    final b = bundle ?? rootBundle;
+    final k = await _lies(b, id);
+    final mit = <String, Fakt>{};
+    final quellen = <String, Kapitel>{};
+    for (final f in [...k.braucht, ...k.nimmt.where(mitgenommen.contains)]) {
+      final quelle = _bleibende[f]!;
+      mit[f] = (quellen[quelle] ??= await _lies(b, quelle)).faktVon[f]!;
+    }
+    return (kapitel: k, daten: await PartyDaten.laden(b, fall: k.akte), mitgebracht: mit, danach: danach(id));
+  }
+}

@@ -32,9 +32,9 @@ class Sprachfelder {
       {for (final e in (j as Map).entries) e.key as String: {...(e.value as List).cast<String>()}};
 
   /// Die Textfelder der Datei [pfad]; `null`: Jedes Feld kann Text tragen. So ist es im Kammerspiel,
-  /// dessen Beschriftungen ihren Schlüssel als Feldnamen haben.
+  /// dessen Beschriftungen ihren Schlüssel als Feldnamen haben, und in den Kapiteln der Ermittlungen.
   Set<String>? fuer(String pfad) {
-    if (pfad.startsWith('content/kammerspiel/')) return null;
+    if (pfad.startsWith('content/kammerspiel/') || pfad.startsWith('content/ermittlung/')) return null;
     final gesperrt = {for (final e in ausnahmen.entries) if (pfad.startsWith(e.key)) ...e.value};
     return gesperrt.isEmpty ? felder : felder.difference(gesperrt);
   }
@@ -93,6 +93,8 @@ class Sprachtafel {
   /// Die Tafel des Kammerspiels zum Ausdrucken der Akte [id].
   static String kammer(String id) => 'kammer_$id';
 
+  static final RegExp _ermittlung = RegExp(r'^content/ermittlung/([a-z0-9_]+)/');
+
   static final RegExp _kammer = RegExp(r'^content/kammerspiel/([a-z0-9_]+)/');
   static final RegExp _akte = RegExp(r'^content/(?:party/zusatz|party|welt|erzaehlung)/([a-z0-9_]+)/|^content/karten/([a-z0-9_]+)\.json$');
 
@@ -101,6 +103,7 @@ class Sprachtafel {
   static String? akteVon(String pfad) {
     if (pfad == 'content/party/akten.json' || pfad.startsWith('content/party/basis-ui/')) return gemeinsam;
     if (pfad.startsWith('content/tagesfall/')) return tagesfall;
+    if (_ermittlung.firstMatch(pfad) case final k?) return 'ermittlung_${k.group(1)!}';
     if (_kammer.firstMatch(pfad) case final k?) return kammer(k.group(1)!);
     final m = _akte.firstMatch(pfad);
     final id = m?.group(1) ?? m?.group(2);

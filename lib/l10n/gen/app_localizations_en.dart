@@ -6007,4 +6007,195 @@ class LEn extends L {
 
   @override
   String get solo_notiert => 'For the notebook';
+
+  @override
+  String get ermittlung_weiter => 'Continue';
+
+  @override
+  String get ermittlung_schliessen => 'Close';
+
+  @override
+  String get ermittlung_neu_notiert => 'New in your notebook';
+
+  @override
+  String get ermittlung_zeigen => 'Show something';
+
+  @override
+  String get ermittlung_sprechen => 'Talk';
+
+  @override
+  String get ermittlung_verhoer => 'Confront';
+
+  @override
+  String ermittlung_runde(int runde, int gesamt) {
+    return 'Round $runde of $gesamt';
+  }
+
+  @override
+  String ermittlung_geduld(int rest, int gesamt) {
+    return 'Patience: $rest of $gesamt';
+  }
+
+  @override
+  String get ermittlung_verhoer_anleitung =>
+      'One sentence isn\'t true. Choose it and disprove it.';
+
+  @override
+  String get ermittlung_hilfe => 'Hint';
+
+  @override
+  String get ermittlung_mehr_hilfe => 'Another hint';
+
+  @override
+  String get ermittlung_nachhaken => 'Press further';
+
+  @override
+  String get ermittlung_widersprechen => 'Contradict';
+
+  @override
+  String get ermittlung_passt_nicht =>
+      'That leads nowhere. Something else belongs together.';
+
+  @override
+  String get ermittlung_notizbuch => 'Notebook';
+
+  @override
+  String get ermittlung_verbinden_anleitung =>
+      'Which notes add up to something new?';
+
+  @override
+  String get ermittlung_womit => 'What do you show?';
+
+  @override
+  String get ermittlung_alles => 'Everything';
+
+  @override
+  String get ermittlung_dinge => 'Finds';
+
+  @override
+  String get ermittlung_aussagen => 'Statements';
+
+  @override
+  String get ermittlung_schriften => 'Papers';
+
+  @override
+  String get ermittlung_gedanken => 'Thoughts';
+
+  @override
+  String get ermittlung_notizbuch_leer =>
+      'Still empty. Look around and talk to people.';
+
+  @override
+  String get ermittlung_verbinden => 'Connect';
+
+  @override
+  String get ermittlung_abbrechen => 'Cancel';
+
+  @override
+  String get ermittlung_passt_zusammen => 'These belong together';
+
+  @override
+  String get ermittlung_anstreichen => 'This passage';
+
+  @override
+  String get ermittlung_nicht_die_stelle =>
+      'That\'s not the passage. Read it closely once more.';
+
+  @override
+  String get ermittlung_ziele => 'What to do now';
+
+  @override
+  String ermittlung_offene_schluesse(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'There are $n connections in your notebook you haven\'t made yet.',
+      one: 'Two things in your notebook belong together, and you haven\'t connected them yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_am_rand(int da, int alle) {
+    return 'Found along the way: $da of $alle';
+  }
+
+  @override
+  String get ermittlung_wohin => 'Where to?';
+
+  @override
+  String get ermittlung_entscheidung => 'Your decision';
+
+  @override
+  String get ermittlung_bericht_anleitung =>
+      'Tap a gap and choose what belongs in it.';
+
+  @override
+  String get ermittlung_einreichen => 'Finish the report';
+
+  @override
+  String ermittlung_bericht_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gaps aren\'t right yet.',
+      one: 'One gap isn\'t right yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_geschafft(String titel) {
+    return '“$titel” is complete';
+  }
+
+  @override
+  String ermittlung_sterne(int n) {
+    return '$n of three stars';
+  }
+
+  @override
+  String ermittlung_dauer(int minuten) {
+    return 'Time played: $minuten minutes';
+  }
+
+  @override
+  String get ermittlung_zur_uebersicht => 'To the case';
+
+  @override
+  String get ermittlung_naechstes => 'Next chapter';
+
+  @override
+  String get ermittlung_noch_nicht => 'It doesn\'t work out like this yet.';
+
+  @override
+  String get ermittlung_pruefen => 'Check';
+
+  @override
+  String get ermittlung_reihe_anleitung =>
+      'Tap a line, then the place where it belongs.';
+
+  @override
+  String get ermittlung_zuordnen_anleitung =>
+      'Tap a line, then the card that fits.';
+
+  @override
+  String get ermittlung_zurueckdrehen => 'Turn back';
+
+  @override
+  String get ermittlung_weiterdrehen => 'Turn on';
+
+  @override
+  String get ermittlung_fehler => 'This chapter can\'t be opened right now.';
+
+  @override
+  String ermittlung_vorlegen(String name) {
+    return 'What do you show $name?';
+  }
+
+  @override
+  String get ermittlung_du => 'You';
+
+  @override
+  String get ermittlung_bericht_schreiben => 'Write the report';
 }

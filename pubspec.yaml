@@ -68,6 +68,8 @@ flutter:
     - content/karten/
     - assets/recht/
     - content/tagesfall/
+    - content/ermittlung/
+    - content/ermittlung/ravensmoor/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/

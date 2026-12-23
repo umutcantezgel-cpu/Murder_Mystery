@@ -1,0 +1,15 @@
+{
+ "kapitel": [
+  "ravensmoor_01"
+ ],
+ "bleibende": {
+  "rm_loeschblatt": "ravensmoor_01",
+  "f_glaeser": "ravensmoor_01",
+  "f_uhrmacher": "ravensmoor_01",
+  "rm_schere": "ravensmoor_01",
+  "f_crane_mappe": "ravensmoor_01",
+  "f_chronik": "ravensmoor_01",
+  "f_sitzordnung": "ravensmoor_01",
+  "rm_scherenschnitt": "ravensmoor_01"
+ }
+}

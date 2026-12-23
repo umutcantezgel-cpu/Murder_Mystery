@@ -1,0 +1,203 @@
+# Drehbuch für ein Ermittlungskapitel
+
+Ein Kapitel ist eine Textdatei `tool/ermittlung/<akte>/<nr>.txt`, zum Beispiel `ravensmoor/01.txt`. Kennung im Spiel: `ravensmoor_01`. `python3 tool/ermittlung/bauen.py [kennung]` macht daraus `content/ermittlung/<akte>/<nr>.json` und die englische Tafel und spielt das Kapitel in Gedanken durch: Es meldet Fakten, die niemand finden kann, Ziele ohne Weg, falsche Orte, fehlendes Englisch, Wörter und geschätzte Minuten. Nur bauen, was ohne Fehler durchläuft.
+
+## Grundregeln
+- Jede lesbare Zeile steht auf Deutsch, direkt darunter mit `= ` auf Englisch.
+- `//` ist ein Kommentar, leere Zeilen zählen nicht.
+- `@block` beginnt einen Block, `+teil` einen Teil darin, `++unterteil` einen Teil darin. Angaben ohne Leerzeichen: `wenn=a,b`, Listen mit Komma.
+- `name: Text` spricht eine Person (`ich` ist der Detektiv). Ohne Namen erzählt das Spiel. Keine Anführungszeichen um gesprochene Zeilen.
+- Zeichen am Zeilenanfang: `# ` Titel, `* ` Untertitel, `? ` Hilfe, `- ` Zeile oder Wort einer Liste, `> ` Nachhaken, `! ` Bruch, Lösung oder „fehlt noch“, `$ name: json` Wert ohne Übersetzung.
+
+## Merkmale
+Alles, was man weiß oder getan hat, ist ein Merkmal. `wenn=` nennt, was gelten muss (`!x` nicht, `a|b` eins von beiden), `gibt=`, was danach gilt.
+- Fakten im Notizbuch: Kennung eines `@fakt`.
+- Freie Merker im Kapitel: `m_…`. Über alle Akten: `g_…` (muss man nirgends anmelden).
+- Vom Spiel gesetzt: `stelle:<id>`, `griff:<stelle>.<griff>`, `thema:<person>_<id>`, `gruss:<person>`, `verhoer:<id>`, `raetsel:<id>`, `ereignis:<id>`, `wahl:<ereignis>=<option>`, `geprueft:<fakt>`, `bericht`.
+- Gegenstände und Blätter für spätere Kapitel: `@fakt blatt_ravensmoor_halb schrift bleibt`. Die Kennung ist im ganzen Spiel einmalig. Ein späteres Kapitel holt sie mit `braucht=` (liegt immer im Notizbuch) oder `nimmt=` (nur, wenn man sie gefunden hat).
+
+## Blöcke
+```
+@kapitel minuten=50 start=vor_dem_portal zeit=abend braucht=blatt_a nimmt=buch_b
+# Titel
+= Title
+* Ein Satz, worum es geht.
+= One sentence on what it is about.
+```
+`start` ist ein Ort oder Möbelstück aus `content/party/<akte>/raeume.json` oder eine Kachel `12.5/4.5`. `zeit`: `tag`, `abend`, `nacht`. `trocken` schaltet Regen und Schnee ab. `ende=` nennt Merkmale, nach denen das Kapitel endet (Vorgabe: `bericht`). `akte=ravensmoor`, wenn ein Kapitel `geschichte_01` auf der Karte einer anderen Akte spielt.
+
+```
+@vorspann
+Text, eine Zeile je Absatz.
+= …
+@abspann
+…
+@personen butler=bei_butler zofe=am_salonkamin
+@neu miss_wren coat=#5b4a63 hair=#a9a4a0 hat=cloche build=small outfit=dress gender=w
+# Miss Wren
+= Miss Wren
+* Scherenschneiderin auf Reisen
+= travelling silhouette artist
+```
+Personen, die hier nicht stehen, sind nicht da.
+
+```
+@fakt f_quittung schrift bleibt
+# Eine Quittung über vierzig Pfund
+= A receipt for forty pounds
+Was im Notizbuch steht. Mehrere Zeilen werden ein Absatz.
+= …
+- Erste Zeile des Schriftstücks
+= …
+- Zweite Zeile
+= …
++pruefung zeilen=2 gibt=f_falsch
+# Welche Zeile kann nicht stimmen?
+= …
+Was man daran erkennt.
+= …
+```
+Arten: `ding`, `aussage`, `schrift`, `gedanke`. `amRand`: nicht nötig, zählt zur Gründlichkeit. `zeilen=` nennt die Nummern der richtigen Zeilen, ab eins.
+
+```
+@stelle schreibtisch ort=am_schreibtisch wenn=ereignis:tat gibt=f_x
+# Der Schreibtisch
+= …
+Was man sieht.
+= …
++griff schublade braucht=f_schluessel gibt=f_brief
+# Die Schublade öffnen
+= …
+! Sie ist verschlossen.
+= …
+Was dann geschieht.
+= …
++griff schloss raetsel=r_schloss
+…
+```
+Ohne `ort=` ist die Kennung der Stelle zugleich der Ort. Jedes Möbelstück der Akte kann eine Stelle sein.
+
+```
+@gespraech butler
+butler: Sie wünschen?
+= …
++thema abend wenn=f_x gibt=f_y
+# Wo waren Sie gestern Abend?
+= …
+butler: In der Küche.
+= …
++zeige f_brief,f_quittung gibt=f_z
+butler: Woher haben Sie das?
+= …
++nichts
+butler: Dazu fällt mir nichts ein.
+= …
+```
+Zuerst der Gruß, dann Fragen, dann Antworten auf vorgelegte Fakten. `nichts` geht reihum.
+
+```
+@verhoer v_butler person=butler wenn=f_a,f_b gibt=f_gestaendnis geduld=5
+# Pell und die Nacht
+= …
++runde
+? Hilfe für diese Runde.
+= …
+butler: Auftakt.
+= …
+++satz gibt=f_nebenbei bricht=f_quittung
+# Ich war die ganze Zeit in der Küche.
+= …
+> butler: Antwort aufs Nachhaken.
+= …
+! butler: Wenn der Fakt aus `bricht` den Satz widerlegt.
+= …
++falsch
+butler: Das beweist gar nichts.
+= …
++abbruch
+Die Geduld ist am Ende, die Runde beginnt von vorn.
+= …
++ende
+butler: Also gut.
+= …
+```
+Drei bis vier Sätze je Runde, einer lässt sich mit einem Fakt widerlegen.
+
+```
+@raetsel r_schloss art=schloss gibt=f_x
+# Titel
+= …
+Beschreibung.
+= …
+$ loesung: "1861"
+? erste Hilfe
+= …
+! Was nach der Lösung geschieht.
+= …
+```
+Arten und Angaben:
+- `schloss`: `$ loesung: "1861"`, dazu wahlweise `$ zeichen: "ABCDEF"` (Vorgabe Ziffern).
+- `reihe`: `+teile` mit `- `-losen Zeilen in der richtigen Reihenfolge (das Spiel mischt).
+- `zuordnen`: `+links` und `+rechts` mit gleich vielen Zeilen, Zeile zu Zeile richtig.
+- `gitter`: wie `zuordnen`, dazu `+hinweise` mit den Aussagen, aus denen man es schließt.
+- `scheibe`: Geheimschrift mit Drehscheibe: `$ schluessel: 7` und `+klartext` mit einer Zeile.
+- `auswahl`: `+optionen` und `$ loesung: [2]` (Nummern ab eins, mehrere möglich).
+- `handgriff`: `$ szene: {…}` ruft eine Szene aus `lib/handgriffe/` auf.
+
+```
+@schluss f_a,f_b gibt=f_c
+Was sich daraus ergibt.
+= …
+@ziel z_brief wenn=stelle:schreibtisch fertig=f_brief
+# Finde den Brief.
+= …
+? Von vage …
+= …
+? … bis deutlich.
+= …
+@ereignis tat wenn=f_a gibt=m_x zeit=nacht zu=bei_edmund
+# Ein Schrei
+= …
+Was geschieht.
+= …
++personen butler=bei_edmund zofe=-
++wahl
+# Was tust du?
+= …
+++option warten gibt=g_geduldig
+# Ich warte.
+= …
+Was dann geschieht.
+= …
+```
+Ein Ereignis kommt von selbst, sobald `wenn` gilt. `-` heißt: Die Person geht. `zu=` stellt den Detektiv dorthin.
+
+```
+@bericht wenn=f_a,f_b gibt=g_ravensmoor
+# Bericht
+= …
+{wer} nahm {was} aus dem Sekretär.
+= {wer} took {was} from the bureau.
+? Hilfe
+= …
++liste personen wer=2
+- Tilly
+= Tilly
+- Pell
+= Pell
++liste dinge was=3
+- den Brief
+= the letter
+- die Kerze
+= the candle
+++wort wenn=f_uhr
+die Uhr
+= the watch
+```
+`wer=2`: In die Lücke `{wer}` gehört das zweite Wort der Liste. Mehrere Lücken können dieselbe Liste nutzen.
+
+## Umfang und Ton
+Ziel sind 45 bis 60 Minuten: rund 4.500 Wörter, 15 bis 25 Stellen, drei bis vier Rätsel, ein bis zwei Verhöre, zwei bis vier Schlüsse, eine Entscheidung. Kein Fehler versperrt den Weg, jedes Ziel hat zwei bis drei Hilfen. Sätze kurz halten, sie werden später vorgelesen. Keine Gedankenstriche, kein Alkohol, nichts Gerauchtes, kein Blut.
+
+## Im Spiel
+Route `/ermittlung/<akte>/<nr>`. In `MetaStore`: `ermittlungFertig(kapitel)` gibt Sterne und Minuten oder `null`, `merker` die gesetzten `g_…`, `mitgenommen` die Kennungen der Fakten mit `bleibt`, `setzeMerker(...)` setzt weitere. `content/ermittlung/index.json` nennt die Reihenfolge aller Kapitel.

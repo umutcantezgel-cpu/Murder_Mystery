@@ -10248,6 +10248,312 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fürs Notizbuch'**
   String get solo_notiert;
+
+  /// No description provided for @ermittlung_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get ermittlung_weiter;
+
+  /// No description provided for @ermittlung_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get ermittlung_schliessen;
+
+  /// No description provided for @ermittlung_neu_notiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Notizbuch'**
+  String get ermittlung_neu_notiert;
+
+  /// No description provided for @ermittlung_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas zeigen'**
+  String get ermittlung_zeigen;
+
+  /// No description provided for @ermittlung_sprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ansprechen'**
+  String get ermittlung_sprechen;
+
+  /// No description provided for @ermittlung_verhoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Rede stellen'**
+  String get ermittlung_verhoer;
+
+  /// No description provided for @ermittlung_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {runde} von {gesamt}'**
+  String ermittlung_runde(int runde, int gesamt);
+
+  /// No description provided for @ermittlung_geduld.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduld: {rest} von {gesamt}'**
+  String ermittlung_geduld(int rest, int gesamt);
+
+  /// No description provided for @ermittlung_verhoer_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.'**
+  String get ermittlung_verhoer_anleitung;
+
+  /// No description provided for @ermittlung_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilfe'**
+  String get ermittlung_hilfe;
+
+  /// No description provided for @ermittlung_mehr_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Hilfe'**
+  String get ermittlung_mehr_hilfe;
+
+  /// No description provided for @ermittlung_nachhaken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachhaken'**
+  String get ermittlung_nachhaken;
+
+  /// No description provided for @ermittlung_widersprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Widersprechen'**
+  String get ermittlung_widersprechen;
+
+  /// No description provided for @ermittlung_passt_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Daraus ergibt sich nichts. Etwas anderes gehört zusammen.'**
+  String get ermittlung_passt_nicht;
+
+  /// No description provided for @ermittlung_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch'**
+  String get ermittlung_notizbuch;
+
+  /// No description provided for @ermittlung_verbinden_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Notizen ergeben zusammen etwas Neues?'**
+  String get ermittlung_verbinden_anleitung;
+
+  /// No description provided for @ermittlung_womit.
+  ///
+  /// In de, this message translates to:
+  /// **'Was legst du vor?'**
+  String get ermittlung_womit;
+
+  /// No description provided for @ermittlung_alles.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles'**
+  String get ermittlung_alles;
+
+  /// No description provided for @ermittlung_dinge.
+  ///
+  /// In de, this message translates to:
+  /// **'Funde'**
+  String get ermittlung_dinge;
+
+  /// No description provided for @ermittlung_aussagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get ermittlung_aussagen;
+
+  /// No description provided for @ermittlung_schriften.
+  ///
+  /// In de, this message translates to:
+  /// **'Schriftstücke'**
+  String get ermittlung_schriften;
+
+  /// No description provided for @ermittlung_gedanken.
+  ///
+  /// In de, this message translates to:
+  /// **'Gedanken'**
+  String get ermittlung_gedanken;
+
+  /// No description provided for @ermittlung_notizbuch_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer. Sieh dich um und sprich mit den Leuten.'**
+  String get ermittlung_notizbuch_leer;
+
+  /// No description provided for @ermittlung_verbinden.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get ermittlung_verbinden;
+
+  /// No description provided for @ermittlung_abbrechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get ermittlung_abbrechen;
+
+  /// No description provided for @ermittlung_passt_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört zusammen'**
+  String get ermittlung_passt_zusammen;
+
+  /// No description provided for @ermittlung_anstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Stelle'**
+  String get ermittlung_anstreichen;
+
+  /// No description provided for @ermittlung_nicht_die_stelle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nicht die Stelle. Lies noch einmal genau.'**
+  String get ermittlung_nicht_die_stelle;
+
+  /// No description provided for @ermittlung_ziele.
+  ///
+  /// In de, this message translates to:
+  /// **'Was gerade zu tun ist'**
+  String get ermittlung_ziele;
+
+  /// No description provided for @ermittlung_offene_schluesse.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}'**
+  String ermittlung_offene_schluesse(int n);
+
+  /// No description provided for @ermittlung_am_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rand gefunden: {da} von {alle}'**
+  String ermittlung_am_rand(int da, int alle);
+
+  /// No description provided for @ermittlung_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin?'**
+  String get ermittlung_wohin;
+
+  /// No description provided for @ermittlung_entscheidung.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Entscheidung'**
+  String get ermittlung_entscheidung;
+
+  /// No description provided for @ermittlung_bericht_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Lücke an und wähle, was hineingehört.'**
+  String get ermittlung_bericht_anleitung;
+
+  /// No description provided for @ermittlung_einreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht abschließen'**
+  String get ermittlung_einreichen;
+
+  /// No description provided for @ermittlung_bericht_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}'**
+  String ermittlung_bericht_falsch(int n);
+
+  /// No description provided for @ermittlung_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist geschafft'**
+  String ermittlung_geschafft(String titel);
+
+  /// No description provided for @ermittlung_sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von drei Sternen'**
+  String ermittlung_sterne(int n);
+
+  /// No description provided for @ermittlung_dauer.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespielt: {minuten} Minuten'**
+  String ermittlung_dauer(int minuten);
+
+  /// No description provided for @ermittlung_zur_uebersicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Akte'**
+  String get ermittlung_zur_uebersicht;
+
+  /// No description provided for @ermittlung_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Kapitel'**
+  String get ermittlung_naechstes;
+
+  /// No description provided for @ermittlung_noch_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht es noch nicht auf.'**
+  String get ermittlung_noch_nicht;
+
+  /// No description provided for @ermittlung_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get ermittlung_pruefen;
+
+  /// No description provided for @ermittlung_reihe_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Zeile an, dann die Stelle, an die sie gehört.'**
+  String get ermittlung_reihe_anleitung;
+
+  /// No description provided for @ermittlung_zuordnen_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Zeile an, dann das passende Kärtchen.'**
+  String get ermittlung_zuordnen_anleitung;
+
+  /// No description provided for @ermittlung_zurueckdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückdrehen'**
+  String get ermittlung_zurueckdrehen;
+
+  /// No description provided for @ermittlung_weiterdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterdrehen'**
+  String get ermittlung_weiterdrehen;
+
+  /// No description provided for @ermittlung_fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Kapitel lässt sich gerade nicht öffnen.'**
+  String get ermittlung_fehler;
+
+  /// No description provided for @ermittlung_vorlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Was zeigst du {name}?'**
+  String ermittlung_vorlegen(String name);
+
+  /// No description provided for @ermittlung_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get ermittlung_du;
+
+  /// No description provided for @ermittlung_bericht_schreiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht schreiben'**
+  String get ermittlung_bericht_schreiben;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

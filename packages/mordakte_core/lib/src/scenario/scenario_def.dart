@@ -52,13 +52,7 @@ class ScenarioDef {
   });
 
   /// Dieselbe Welt ohne Niederschlag und Blitz (Bilder von vor dem Unwetter).
-  ScenarioDef ohneWetter() => ScenarioDef(
-        id: id,
-        title: title,
-        tagline: tagline,
-        synopsis: synopsis,
-        difficulty: difficulty,
-        minutes: minutes,
+  ScenarioDef ohneWetter() => _kopie(
         theme: ThemeDef(
           palette: theme.palette,
           weather: 'none',
@@ -67,12 +61,25 @@ class ScenarioDef {
           dayAmbient: theme.dayAmbient,
           nightAmbient: theme.nightAmbient,
         ),
+      );
+
+  /// Dieselbe Welt mit anderen Untersuchungsstellen und Personen (Ermittlungskapitel).
+  ScenarioDef mit({required List<HotspotDef> hotspots, required List<SuspectDef> suspects}) => _kopie(hotspots: hotspots, suspects: suspects);
+
+  ScenarioDef _kopie({ThemeDef? theme, List<HotspotDef>? hotspots, List<SuspectDef>? suspects}) => ScenarioDef(
+        id: id,
+        title: title,
+        tagline: tagline,
+        synopsis: synopsis,
+        difficulty: difficulty,
+        minutes: minutes,
+        theme: theme ?? this.theme,
         map: map,
-        hotspots: hotspots,
+        hotspots: hotspots ?? this.hotspots,
         items: items,
         victim: victim,
         traits: traits,
-        suspects: suspects,
+        suspects: suspects ?? this.suspects,
         motives: motives,
         weapons: weapons,
         story: story,
