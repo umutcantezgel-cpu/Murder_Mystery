@@ -19,6 +19,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_studio': atmoStudio,
   'atmo_garten': atmoGarten,
   'atmo_wueste': atmoWueste,
+  'atmo_morgen': atmoMorgen,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
@@ -291,6 +292,93 @@ Bus atmoGarten() {
   b.mische(donnerGrollen(z, 8, fern: 2), _n(26), g: 0.12, lage: 0.35);
   b.addiere(Raum.saal().hall(rinne..addiere(glas, 0.2)), 0.35);
   return _fertig(b, -28);
+}
+
+/// Ein Ton des Rotkehlchens: gleitet von [f0] nach [f1], auf Wunsch getrillert.
+Probe _pfiff(double dauer, double f0, double f1, {double triller = 0, double hub = 0, double a = 1}) {
+  final p = Float64List(_n(dauer));
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final u = i / p.length, s = i / musikRate;
+    final f = f0 * math.pow(f1 / f0, u) * (1 + hub * math.sin(zweiPi * triller * s));
+    ph += zweiPi * f / musikRate;
+    p[i] = a * math.pow(math.sin(math.pi * u), 0.7) * (math.sin(ph) + 0.06 * math.sin(2 * ph));
+  }
+  return Probe.mono(p);
+}
+
+/// Der Ruf einer Dohle: kurz, hell, im Fallen rau.
+Probe _dohle(KlangZufall z) {
+  final p = Float64List(_n(0.17 + 0.05 * z.naechste()));
+  final f0 = 1050 + 180 * z.naechste();
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final u = i / p.length;
+    final f = f0 * (1 + 0.35 * math.sin(math.pi * math.min(1, u * 1.6)) - 0.3 * u);
+    ph += zweiPi * f * (1 + 0.03 * z.rauschen()) / musikRate;
+    final h = math.min(1, u * 14) * math.pow(1 - u, 1.4);
+    p[i] = h * (math.sin(ph) + 0.6 * math.sin(2 * ph) + 0.4 * math.sin(3 * ph) + 0.2 * math.sin(4 * ph) + 0.12 * z.rauschen());
+  }
+  return Probe.mono(p);
+}
+
+/// Novembermorgen am Schloss: kaum Wind, Raureif tropft von den Zinnen, ein
+/// Rotkehlchen singt in der Hecke, ein zweites antwortet, Dohlen am Turm.
+Bus atmoMorgen() {
+  final n = _n(41), z = KlangZufall(1361);
+  final hauch = RingKurve(z, n, 7);
+  final b = _bett(n, z, [() => Filter.tief(900), () => Filter.hoch(140)], gleich: 0.25, huelle: (i) => 0.10 * (0.4 + 0.9 * hauch.bei(i)));
+  final voegel = Bus(n);
+  // Strophen aus kurzen Motiven: hohe Pfiffe, Triller, ein perlender Fall.
+  void strophe(double ab, double g, double lage, double hoehe) {
+    var t = ab;
+    final motive = 4 + (3 * z.naechste()).floor();
+    for (var m = 0; m < motive; m++) {
+      final f = hoehe * (0.75 + 0.65 * z.naechste()), a = 0.5 + 0.5 * z.naechste();
+      switch ((4 * z.naechste()).floor()) {
+        case 0: // zwei lange, dünne Pfiffe
+          for (var k = 0; k < 2; k++) {
+            voegel.mische(_pfiff(0.19, f * 1.35, f * (k == 0 ? 1.3 : 1.42), a: 0.6 * a), _n(t), g: g, lage: lage);
+            t += 0.21;
+          }
+        case 1: // Triller
+          voegel.mische(_pfiff(0.30 + 0.2 * z.naechste(), f, f * 0.92, triller: 26 + 8 * z.naechste(), hub: 0.11, a: a), _n(t), g: g, lage: lage);
+          t += 0.46;
+        case 2: // perlender Fall
+          final zahl = 6 + (5 * z.naechste()).floor();
+          for (var k = 0; k < zahl; k++) {
+            final x = f * 1.3 * math.pow(0.93, k);
+            voegel.mische(_pfiff(0.055, x * 1.12, x * 0.94, a: a * (1 - 0.05 * k)), _n(t), g: g, lage: lage);
+            t += 0.062 + 0.012 * z.naechste();
+          }
+        default: // Schleifer nach oben und zurück
+          voegel.mische(_pfiff(0.11, f * 0.82, f * 1.2, a: a), _n(t), g: g, lage: lage);
+          voegel.mische(_pfiff(0.13, f * 1.25, f * 0.8, a: 0.8 * a), _n(t + 0.115), g: g, lage: lage);
+          t += 0.27;
+      }
+      t += 0.03 + 0.09 * z.naechste();
+    }
+  }
+
+  for (final (ab, nah) in const [(1.4, true), (6.2, false), (9.8, true), (15.1, true), (18.9, false), (24.0, true), (30.6, true), (34.4, false)]) {
+    strophe(ab + 0.6 * z.naechste(), nah ? 0.085 : 0.028, nah ? -0.55 : 0.7, nah ? 3900 : 4300);
+  }
+  // Dohlen ziehen um den Turm.
+  for (final (ab, lage) in const [(4.3, 0.2), (12.6, 0.55), (21.7, -0.15), (28.2, 0.35)]) {
+    var t = ab;
+    for (var k = 0; k < 3 + (3 * z.naechste()).floor(); k++) {
+      voegel.mische(_dohle(z), _n(t), g: 0.05 * (0.5 + 0.5 * z.naechste()), lage: lage + 0.2 * z.rauschen());
+      t += 0.22 + 0.5 * z.naechste();
+    }
+  }
+  b.addiere(voegel);
+  final tau = Bus(n);
+  for (var t = 0.9; t < 40.2; t += 1.3 + 2.4 * z.naechste()) {
+    tau.mische(_pfuetze(z), _n(t), g: 0.03 + 0.03 * z.naechste(), lage: 0.3 + 0.5 * z.rauschen());
+  }
+  b.addiere(tau);
+  b.addiere(Raum.saal().hall(voegel..addiere(tau, 0.5)), 0.5);
+  return _fertig(b, -29);
 }
 
 /// Nacht im Ausgrabungslager nach dem Sturm: Wind über den Dünen, Sand rieselt

@@ -9,6 +9,7 @@ import 'package:mordakte_core/runden.dart';
 import 'package:mordakte_netz/mordakte_netz.dart';
 
 import '../../karten/katalog_laden.dart';
+import '../../l10n/sprache.dart' show sprache;
 import '../../netz/relay_einstellung.dart';
 import '../../party/daten.dart';
 import '../../party/sitzung.dart' show PartySitzung;
@@ -138,6 +139,8 @@ class GastgeberDienst extends ChangeNotifier {
         diaAnzahl: daten.diashow?.dias.length ?? 0,
         // Fassung (M7b): lang nur aus der Meta und nur in Akten mit Langfassung.
         fassung: daten.hat('langfassung') ? Abendfassung.lesen(meta['fassung']) : Abendfassung.kurz,
+        // Die Akte ist eben in der Sprache der App geladen; der Raum behält sie, auch wenn jemand umschaltet.
+        sprache: sprache.value,
         // Streifzug (M7b): Erkundung und Treffpunkte nur im langen Abend.
         erkundung: erkundung,
         // Vorspiel und Morgen (M7b): der Rundgang der Akte; der Raum nimmt ihn nur im langen Abend.

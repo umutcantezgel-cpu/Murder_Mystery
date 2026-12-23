@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/regie.dart';
-import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
 import 'package:mordakte_klang/mordakte_klang.dart' show musikMitSpannung;
 
 void main() {
@@ -43,6 +43,17 @@ void main() {
     expect(klangbildFuer(bei(PartyPhase.aufloesung, 'ende_justizirrtum')).musik, 'aufloesung_dunkel');
     expect(stichFuer(bei(PartyPhase.finale), bei(PartyPhase.aufloesung, 'ende_eskalation')), 'ende_eskalation');
     expect(stichFuer(bei(PartyPhase.anklage), bei(PartyPhase.finale)), 'stich_enthuellung');
+  });
+
+  test('Langer Abend: Der Auftakt wartet auf die Einleitung, am Morgen singen Vögel', () {
+    AbendLage bei(PartyPhase p, {RundgangTeil? teil, String? ende}) => AbendLage(akte: 'schlosskeller', phase: p, runde: 3, teil: teil, ende: ende);
+    final vorspiel = bei(PartyPhase.intro, teil: RundgangTeil.vorspiel);
+    expect(stichFuer(bei(PartyPhase.rollen), vorspiel), isNull);
+    expect(stichFuer(vorspiel, bei(PartyPhase.intro)), 'stich_auftakt');
+    final morgen = klangbildFuer(bei(PartyPhase.ende, teil: RundgangTeil.morgen, ende: 'ende_eskalation'));
+    expect(morgen.musik, 'aufloesung_dunkel');
+    expect(File('assets/klang/musik/${morgen.atmosphaere}.ogg').existsSync(), isTrue);
+    expect(klangbildFuer(bei(PartyPhase.ende, ende: 'ende_eskalation')).atmosphaere, isNot(morgen.atmosphaere));
   });
 
   testWidgets('Wer eine Akte aufschlägt, hört ihre Musik; danach wieder die Titelmusik', (tester) async {

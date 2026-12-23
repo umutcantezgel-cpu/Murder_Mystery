@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/runden.dart' show KartenKatalog;
 import 'package:mordakte_netz/mordakte_netz.dart';
 
+import '../../app/sprachwahl.dart';
 import '../../karten/katalog_laden.dart';
 import '../../netz/ablage_prefs.dart';
 import '../../netz/relay_einstellung.dart';
@@ -22,6 +23,7 @@ class GastDienst extends ChangeNotifier {
     _status = VerbindungsStatus.verbunden;
     _hoererAnsicht = verb.ansichten.listen((v) {
       _ansicht = v;
+      Sprachwahl.alsGast(jText(v['sprache'], 'de'));
       _akteLaden(v);
       notifyListeners();
     });
@@ -31,7 +33,10 @@ class GastDienst extends ChangeNotifier {
       notifyListeners();
     });
     final v = _ansicht;
-    if (v != null) _akteLaden(v);
+    if (v != null) {
+      Sprachwahl.alsGast(jText(v['sprache'], 'de'));
+      _akteLaden(v);
+    }
   }
 
   /// Ablage der Gäste: im Web nur dieser Tab, damit zwei Tabs zwei Gäste sind.
@@ -184,6 +189,8 @@ class GastDienst extends ChangeNotifier {
   @override
   void dispose() {
     _entsorgt = true;
+    // Erst nach dem Abbau der Seite: Die andere Sprache baut die ganze Oberfläche neu.
+    scheduleMicrotask(Sprachwahl.zurueck);
     unawaited(_hoererAnsicht?.cancel());
     unawaited(_hoererStatus?.cancel());
     super.dispose();

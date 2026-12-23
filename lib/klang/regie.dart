@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
 
 import '../party/sitzung.dart';
 import 'klang.dart';
@@ -11,11 +11,14 @@ import 'klang.dart';
 /// Ende erst mit der Auflösung.
 @immutable
 class AbendLage {
-  const AbendLage({required this.akte, required this.phase, this.runde = 0, this.ende, this.allein = false});
+  const AbendLage({required this.akte, required this.phase, this.runde = 0, this.teil, this.ende, this.allein = false});
 
   final String akte;
   final PartyPhase phase;
   final int runde;
+
+  /// Langer Abend: Vorspiel (18 Uhr) oder Morgen (7 Uhr) läuft gerade.
+  final RundgangTeil? teil;
 
   /// Kennung des Endes (`ende_meister` …), erst ab der Auflösung.
   final String? ende;
@@ -25,19 +28,20 @@ class AbendLage {
 
   @override
   bool operator ==(Object other) =>
-      other is AbendLage && other.akte == akte && other.phase == phase && other.runde == runde && other.ende == ende && other.allein == allein;
+      other is AbendLage && other.akte == akte && other.phase == phase && other.runde == runde && other.teil == teil && other.ende == ende && other.allein == allein;
 
   @override
-  int get hashCode => Object.hash(akte, phase, runde, ende, allein);
+  int get hashCode => Object.hash(akte, phase, runde, teil, ende, allein);
 }
 
 /// Was sich zwischen zwei Meldungen des Abends ändern kann und dabei klingt.
 @immutable
 class Augenblick {
-  const Augenblick({required this.phase, required this.runde, this.befragung = false, this.dia, this.figur, this.notizen = 0, this.angeklagt = false, this.fund});
+  const Augenblick({required this.phase, required this.runde, this.teil, this.befragung = false, this.dia, this.figur, this.notizen = 0, this.angeklagt = false, this.fund});
 
   final PartyPhase phase;
   final int runde;
+  final RundgangTeil? teil;
 
   /// Der Abend führt Befragungen (Modell befragung).
   final bool befragung;
@@ -105,6 +109,15 @@ Klangbild klangbildFuer(AbendLage l) {
   Klangbild ruhig(double pegel, {bool pausen = false}) =>
       eigen == null ? akte(pegel, 0, pausen: pausen) : Klangbild(musik: '${l.akte}_ruhig', pegel: pegel, atmosphaere: atmo, pausen: pausen);
   Klangbild fest(String musik, double pegel) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmo);
+  final ende = _gutesEnde(l.ende) ? 'aufloesung' : 'aufloesung_dunkel';
+  switch (l.teil) {
+    case RundgangTeil.vorspiel:
+      return ruhig(0.6);
+    // Die Nacht ist vorbei: Vögel in der Hecke, die Musik klingt nur nach.
+    case RundgangTeil.morgen:
+      return Klangbild(musik: ende, pegel: 0.4, atmosphaere: 'atmo_morgen');
+    case null:
+  }
   return switch (l.phase) {
     PartyPhase.titel || PartyPhase.einrichtung => klangDetektei,
     PartyPhase.rollen => ruhig(0.6, pausen: true),
@@ -115,7 +128,7 @@ Klangbild klangbildFuer(AbendLage l) {
     PartyPhase.bonus || PartyPhase.resuemee => ruhig(0.65),
     PartyPhase.anklage => fest('anklage', 0.9),
     PartyPhase.finale => fest('finale', 0.8),
-    PartyPhase.aufloesung || PartyPhase.ende => fest(_gutesEnde(l.ende) ? 'aufloesung' : 'aufloesung_dunkel', 0.75),
+    PartyPhase.aufloesung || PartyPhase.ende => fest(ende, 0.75),
   };
 }
 
@@ -123,6 +136,9 @@ bool _gutesEnde(String? ende) => ende == null || ende == 'ende_meister' || ende 
 
 /// Der Einsatz beim Wechsel von [von] nach [nach], falls es einen gibt.
 String? stichFuer(AbendLage? von, AbendLage nach) {
+  // Im Vorspiel schlägt nur die Turmuhr; der Auftakt kommt mit der Einleitung danach.
+  if (nach.teil == RundgangTeil.vorspiel) return null;
+  if (von?.teil == RundgangTeil.vorspiel && nach.phase == PartyPhase.intro) return 'stich_auftakt';
   if (von == null || von.akte != nach.akte) return nach.phase == PartyPhase.intro ? 'stich_auftakt' : null;
   if (von.phase == nach.phase && von.runde == nach.runde) return null;
   return switch (nach.phase) {
@@ -201,6 +217,16 @@ class Musikregie {
     if (s != null) Klang.instanz.stich(s, nach: s == 'stich_auftakt' ? const Duration(milliseconds: 900) : Duration.zero);
   }
 
+  /// Ein Bildschirm stellt das Klangbild selbst (Klangpult), dazu auf Wunsch
+  /// ein Einsatz; [verlassen] gibt die Musik zurück.
+  void pult(Object besitzer, Klangbild b, {String? stich}) {
+    _blick?.cancel();
+    _besitzer = besitzer;
+    _lage = null;
+    if (b != _bild) _stelle(b);
+    if (stich != null) Klang.instanz.stich(stich);
+  }
+
   /// Geräusche zu dem, was sich im Abend von [von] nach [nach] getan hat.
   void augenblick(Augenblick? von, Augenblick nach) {
     final k = Klang.instanz;
@@ -209,8 +235,9 @@ class Musikregie {
       if (nach.phase == PartyPhase.rollen) k.spiele('telefon', laut: 0.6, streuung: 0);
       return;
     }
+    if (von.teil != nach.teil) _turmuhr(nach.teil);
     final neuePhase = von.phase != nach.phase || von.runde != nach.runde;
-    if (neuePhase && nach.phase == PartyPhase.intro) k.spiele('streichholz', laut: 0.8);
+    if ((neuePhase || von.teil == RundgangTeil.vorspiel) && nach.phase == PartyPhase.intro && nach.teil == null) k.spiele('streichholz', laut: 0.8);
     if (neuePhase && nach.phase == PartyPhase.gespraeche && nach.befragung) k.spiele('klopfen', laut: 0.8, nach: const Duration(milliseconds: 2600));
     // Die Diashow läuft über einen alten Projektor.
     if (nach.dia != null && von.dia != nach.dia) k.spiele('dia', laut: 0.6);
@@ -223,6 +250,20 @@ class Musikregie {
       k.stich('stich_fund', laut: 0.7, weichen: 0.55, nach: const Duration(milliseconds: 350));
     }
     if (nach.fund == null && von.fund != null) k.spiele('feder', laut: 0.7);
+  }
+
+  Timer? _turm;
+
+  /// Die Turmuhr schlägt zum Vorspiel sechs, am Morgen sieben. Ist der
+  /// Rundgang vorbei, verstummt sie.
+  void _turmuhr(RundgangTeil? teil) {
+    _turm?.cancel();
+    if (teil == null) return;
+    var offen = teil == RundgangTeil.vorspiel ? 6 : 7;
+    _turm = Timer.periodic(const Duration(milliseconds: 2100), (t) {
+      Klang.instanz.spiele('turmglocke', laut: 0.5, streuung: 0);
+      if (--offen == 0) t.cancel();
+    });
   }
 
   int _uhrSekunde = -1;
@@ -256,6 +297,7 @@ class Musikregie {
   void verlassen(Object besitzer) {
     if (!identical(_besitzer, besitzer)) return;
     _blick?.cancel();
+    _turm?.cancel();
     _besitzer = null;
     _lage = null;
     // Ein Gastgerät schweigt weiter.
@@ -370,10 +412,11 @@ class _AbendMusikState extends State<AbendMusik> {
     // Am Tisch liest der Erzähler für alle, allein gilt der Stummschalter.
     Klang.instanz.trotzStumm(this, s.stimmeAn && !s.solo);
     final offen = s.phase.index >= PartyPhase.aufloesung.index;
-    Musikregie.instanz.lage(this, AbendLage(akte: s.daten.fall, phase: s.phase, runde: s.runde, ende: offen ? s.spiel.ende.id : null, allein: s.solo));
+    Musikregie.instanz.lage(this, AbendLage(akte: s.daten.fall, phase: s.phase, runde: s.runde, teil: s.rundgang, ende: offen ? s.spiel.ende.id : null, allein: s.solo));
     final jetzt = Augenblick(
       phase: s.phase,
       runde: s.runde,
+      teil: s.rundgang,
       befragung: s.befragungsmodell,
       dia: s.phase == PartyPhase.intro && s.einstimmung == null && s.rundgang == null && s.diashow != null ? s.dia : null,
       figur: s.einstimmung?.figur,

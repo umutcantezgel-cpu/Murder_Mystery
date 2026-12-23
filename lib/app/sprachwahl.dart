@@ -39,7 +39,26 @@ abstract final class Sprachwahl {
   static String fuerGeraet(List<Locale> liste) =>
       liste.map((l) => l.languageCode).firstWhere(_bekannt, orElse: () => 'en');
 
+  /// Die eigene Sprache, solange dieses Gerät als Gast die des Gastgebers spricht.
+  static String? _eigene;
+
+  /// Am Online-Abend kommen Rollen, Fragen und Funde fertig vom Gastgeber. Der Gast liest darum auch
+  /// die Oberfläche und die Akte in dessen Sprache. Das wird nicht gespeichert; [zurueck] stellt am
+  /// Ende die eigene wieder her.
+  static void alsGast(String kuerzel) {
+    if (kuerzel == sprache.value || !_bekannt(kuerzel)) return;
+    _eigene ??= sprache.value;
+    sprache.value = kuerzel;
+  }
+
+  static void zurueck() {
+    final eigene = _eigene;
+    _eigene = null;
+    if (eigene != null) sprache.value = eigene;
+  }
+
   static Future<void> setze(String kuerzel) async {
+    _eigene = null;
     sprache.value = kuerzel;
     try {
       await (await SharedPreferences.getInstance()).setString(_schluessel, kuerzel);

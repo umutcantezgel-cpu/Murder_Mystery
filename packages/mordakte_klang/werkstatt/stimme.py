@@ -55,6 +55,39 @@ SCHREIBT = {
 EINFLUSS = (r'einfluss\.(wieder|fluestern\.still|(folgen\.start|auspacken|ablenken|ereignis|morgen|tischbonus)\.\w+|(leiste|epilog|bot)\.[\w.]+'
             r'|geruecht\.\w+|preis\.(stern|spuernase|schlossgeist|treue_seele))')
 
+# Das Kammerspiel auf Papier: Was der Erzähler aus seinem Heft vorliest, spricht auf Wunsch die App (Klangpult, lib/klang/klangpult.dart).
+def kammertexte(heft):
+    v, tippen, klage = heft['vorstellung'], heft['tippRunde'], heft['anklage']
+    t = {'ablauf': heft['soLaeuftDerAbend'], 'vorgeschichte': heft['vorgeschichte'], 'vorstellung.start': v['start'], 'vorstellung.schluss': v['abschluss'],
+         'tatmoment': heft['tatMoment'], 'auftrag.m': heft['auftrag'], 'auftrag.w': heft['auftrag'], 'tipp': tippen['vorlesen'], 'anklage': klage['vorlesen']}
+    t |= {f'lageplan.{i}': x['text'] for i, x in enumerate(heft['lageplanFuehrung']) if x['art'] == 'vorlesen'}
+    t |= {f"runde.{r['nr']}.{teil}": r[teil] for r in heft['runden'] for teil in ('start', 'schluss') if r[teil]}
+    return {f'kammer.{k}': x for k, x in t.items()}
+
+
+# Der Tat-Moment ist ein kleines Hörspiel: Wer die Sätze in Anführungszeichen ruft, der Reihe nach (Stimme, Halbtöne) …
+SCHNEIDER = ('paul', -3)
+RUFE = [SCHNEIDER, SCHNEIDER, SCHNEIDER, ('charles', 2), SCHNEIDER, SCHNEIDER, ('michael', 1), SCHNEIDER]
+# … und welche Geräusche nach welchem Stück (Absatz, Stück) klingen: (Name, Verzögerung, Dezibel) und die Pause der Stimme in Sekunden.
+GERAEUSCHE = {
+    (1, 0): ([('knall', 0.05, 2)], 2.9),
+    (3, 0): ([('scheppern', 0.1, 0)], 3.6),
+    (4, 0): ([('licht', 0.0, -4)] + [('turmglocke', 0.5 + 2.1 * i, -9 - i) for i in range(6)], 1.6),
+    (5, 0): ([('tuer1', 0.05, -2)], 0.8),
+}
+
+
+def tatmoment(text):
+    folge, rufe = [], iter(RUFE)
+    for a, absatz in enumerate(text.split('\n\n')):
+        stuecke = [(s, next(rufe) if i % 2 else (STIMME, 0)) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', absatz)) if re.search(r'\w', t) for s in ([t.strip()] if i % 2 else abschnitte(t, 1))]
+        for i, (s, wer) in enumerate(stuecke):
+            folge.append((s if s[-1] in '.!?…' else s.rstrip(',;:') + '.', *wer))
+            if (a, i) in GERAEUSCHE:
+                folge.append((GERAEUSCHE[a, i], None, 0))
+    return folge
+
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -124,6 +157,8 @@ def pruefsumme(text):
 def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
     erzaehler = (STIMME, 0)
+    if kennung == 'kammer.tatmoment':
+        return tatmoment(text)
     if m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif m := re.match(r'einfluss\.bot\.([^.]+)\.', kennung):
@@ -133,8 +168,8 @@ def teile(akte, kennung, text):
     elif (m := re.fullmatch(r'nachspiel_(.+)', kennung)) and m[1] in SCHREIBT.get(akte, ()):
         kopf, brief = re.split(r'(?<=[.!?]) ', text, maxsplit=1)
         folge = [(kopf, erzaehler), (brief, tuple(BESETZUNG[akte][SCHREIBT[akte][m[1]]]))]
-    elif m := re.match(r'gespraech\.([^.]+)\.', kennung):
-        figur = tuple(BESETZUNG[akte][m[1]])
+    elif m := re.match(r'gespraech\.([^.]+)\.|kammer\.auftrag', kennung):
+        figur = tuple(BESETZUNG[akte][m[1]]) if m[1] else SCHNEIDER
         # „In meinem Häuschen“, sagt er knapp: Figur, Erzähler, je ohne die Satzzeichen des anderen.
         folge = [(t.strip(' ,“”') if i % 2 == 0 else t, figur if i % 2 else erzaehler) for i, t in enumerate(re.split(r'[„“]([^“”]*)[“”]', text))]
     else:
@@ -156,7 +191,7 @@ def liste(arbeit):
 
 
 def _liste(arbeit):
-    return {kennzahl(s, v): (s, v) for akte, texte in lade(arbeit).items() for k, t in texte.items() for s, v, _ in teile(akte, k, t)}
+    return {kennzahl(s, v): (s, v) for akte, texte in lade(arbeit).items() for k, t in texte.items() for s, v, _ in teile(akte, k, t) if v}
 
 
 def stand(arbeit):
@@ -209,11 +244,14 @@ def texte(repo, arbeit):
         for teil in json.loads(gang.read_text()).values() if gang.exists() else ():
             for o in teil['stationen'] if isinstance(teil, dict) else ():
                 t |= {f"rundgang.{o['id']}": o['text']['vorlesen']} if 'text' in o else {f"rundgang.{o['id']}.{n}": x['vorlesen'] for n, x in o['jeEnde'].items()}
+        heft = repo / f'content/kammerspiel/{index.parent.name}/erzaehlerheft.json'
+        t |= kammertexte(json.loads(heft.read_text())) if heft.exists() else {}
         if KURZ != 'de':
-            tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
-            neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
+            tafeln = [repo / f'content/sprachen/{KURZ}/{art}{index.parent.name}.json' for art in ('kammer_', '')]
+            neu = {k: x for f in tafeln if f.exists() for k, x in json.loads(f.read_text())['texte'].items()}
             t = {k: [neu[z] for z in x] if isinstance(x, list) else neu[x] for k, x in t.items() if all(z in neu for z in (x if isinstance(x, list) else [x]))}
             namen = {f: neu.get(n, n) for f, n in namen.items()}
+        t = {k: re.sub(r'\{detektiv:([^|}]*)\|([^}]*)\}', r'\1' if k.endswith('.m') else r'\2', x) if k.startswith('kammer.') else x for k, x in t.items()}
         t = {k: x.replace('@figur', namen[k.split('@')[1]]) if '@' in k else x for k, x in t.items()}
         for k, x in t.items():
             if k.startswith('nachspiel_') and x[0][-1] not in '.!?…':
@@ -341,27 +379,58 @@ def klangbild(x, halbtoene=None):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4')
 
 
+# Sanft verdichtet, gleiche Lautheit für alle Stimmen.
+FEIN = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9'
+
+
 def aufnahme(arbeit, fertig, folge, ziel):
-    """Setzt die Abschnitte eines Textes zu einer Datei zusammen. Gibt ihre
-    Dauer in Sekunden zurück, oder None, wenn ein Abschnitt noch fehlt."""
+    """Setzt die Abschnitte eines Textes zu einer Datei zusammen, mit den
+    Geräuschen dazwischen, falls es welche gibt. Gibt ihre Dauer in Sekunden
+    zurück, oder None, wenn ein Abschnitt noch fehlt."""
     import numpy as np
     import soundfile as sf
 
-    beste = [fertig.get(kennzahl(s, stimme), {}) for s, stimme, _ in folge]
-    if any(e.get('bester') is None or e['wert'] < 0.85 for e in beste):
+    beste = [fertig.get(kennzahl(s, stimme), {}) if stimme else None for s, stimme, _ in folge]
+    if any(e is not None and (e.get('bester') is None or e['wert'] < 0.85) for e in beste):
         return None
-    ton, zuvor = [np.zeros(int(0.12 * RATE))], None
+    ton, zuvor, effekte = [np.zeros(int(0.12 * RATE))], None, []
     for (s, stimme, halbtoene), e in zip(folge, beste):
+        if not stimme:
+            effekte += [(sum(map(len, ton)) / RATE + ab, name, pegel) for name, ab, pegel in s[0]]
+            ton.append(np.zeros(int(s[1] * RATE)))
+            zuvor = None
+            continue
         x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s, stimme)}_{e["bester"]}.wav')
         if zuvor:
             ton.append(np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
         ton.append(klangbild(x, None if stimme == STIMME else halbtoene))
         zuvor = stimme
     ton = np.concatenate([*ton, np.zeros(int(0.42 * RATE))])
-    # Sanft verdichtet, gleiche Lautheit. Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9',
+    if effekte:
+        return hoerspiel(ton, effekte, ziel)
+    # Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FEIN,
                     '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '20k', '-application', 'voip', ziel], input=ton.astype('f4').tobytes(), check=True)
     return len(ton) / RATE
+
+
+def hoerspiel(ton, effekte, ziel):
+    """Mischt Geräusche aus assets/klang unter die Stimmen, in Stereo und mit mehr Bandbreite."""
+    import numpy as np
+
+    def lies(*quelle, **mehr):
+        roh = subprocess.run(['ffmpeg', '-v', 'error', *quelle, '-ar', '48000', '-ac', '2', '-f', 'f32le', '-'], capture_output=True, check=True, **mehr).stdout
+        return np.frombuffer(roh, 'f4').reshape(-1, 2).astype('f8')
+
+    aus = lies('-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FEIN, input=ton.astype('f4').tobytes())
+    aus = np.concatenate([aus, np.zeros((48000, 2))])
+    for ab, name, pegel in effekte:
+        x = lies('-i', Path(__file__).resolve().parents[3] / f'assets/klang/{name}.ogg', stdin=subprocess.DEVNULL) * 10 ** (pegel / 20)
+        a = int(ab * 48000)
+        aus[a:a + len(x)] += x[:len(aus) - a]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.89:level=0',
+                    '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '48k', ziel], input=aus.astype('f4').tobytes(), check=True)
+    return len(aus) / 48000
 
 
 def packen(repo, arbeit):

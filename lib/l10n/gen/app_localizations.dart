@@ -9288,6 +9288,222 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Gleich fällt die Anklage. Sag laut, wer es deiner Meinung nach war. Hast du etwas zu verbergen, lenk ruhig von dir ab. Danach erfahrt ihr die ganze Wahrheit.'**
   String get tipp_gast_anklage;
+
+  /// Überschrift der Seite mit Musik und Geräuschen zum Druckspiel
+  ///
+  /// In de, this message translates to:
+  /// **'Klangpult'**
+  String get pult_titel;
+
+  /// Knopf auf der Druckmappe: öffnet die Seite mit Musik, Erzähler und Geräuschen
+  ///
+  /// In de, this message translates to:
+  /// **'Klangpult öffnen'**
+  String get pult_oeffnen;
+
+  /// Satz über dem Knopf auf der Druckmappe
+  ///
+  /// In de, this message translates to:
+  /// **'Musik, Geräusche und auf Wunsch eine Erzählerstimme zu eurem Abend auf Papier.'**
+  String get pult_werbung;
+
+  /// Anleitung oben auf dem Klangpult
+  ///
+  /// In de, this message translates to:
+  /// **'Stellt das Gerät laut gedreht auf den Tisch und tippt an, wo ihr gerade seid. Die Musik folgt. Was der Erzähler vorlesen soll, liest auf Wunsch die App.'**
+  String get pult_hinweis;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Ankommen und Aufbau'**
+  String get pult_ankommen;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'So läuft der Abend'**
+  String get pult_ablauf;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Vorgeschichte'**
+  String get pult_vorgeschichte;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Vorstellungsrunde'**
+  String get pult_vorstellung;
+
+  /// Schritt des Abends auf Papier: das Licht geht aus
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tat-Moment'**
+  String get pult_tat;
+
+  /// Hinweis unter dem Schritt Tat-Moment
+  ///
+  /// In de, this message translates to:
+  /// **'Macht das Licht aus, bevor ihr das Hörspiel startet.'**
+  String get pult_tat_hinweis;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag und Lageplan'**
+  String get pult_auftrag;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get pult_pause;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp-Runde'**
+  String get pult_tipp;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Anklage'**
+  String get pult_anklage;
+
+  /// Schritt des Abends auf Papier
+  ///
+  /// In de, this message translates to:
+  /// **'Auflösung'**
+  String get pult_aufloesung;
+
+  /// Schritt des Abends auf Papier: ruhige Musik nach der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'Ausklang'**
+  String get pult_ausklang;
+
+  /// Knopf: Erzähler liest den Anfang des Schritts
+  ///
+  /// In de, this message translates to:
+  /// **'Beginn vorlesen'**
+  String get pult_lesen_beginn;
+
+  /// Knopf: Erzähler liest das Ende des Schritts
+  ///
+  /// In de, this message translates to:
+  /// **'Schluss vorlesen'**
+  String get pult_lesen_schluss;
+
+  /// Knopf: spielt den Tat-Moment mit Stimmen und Geräuschen
+  ///
+  /// In de, this message translates to:
+  /// **'Hörspiel starten'**
+  String get pult_lesen_hoerspiel;
+
+  /// Knopf: Erzähler erklärt den Lageplan
+  ///
+  /// In de, this message translates to:
+  /// **'Lageplan erklären'**
+  String get pult_lesen_lageplan;
+
+  /// Knopf: Erzähler lässt alle ihre Marker setzen
+  ///
+  /// In de, this message translates to:
+  /// **'Marker setzen lassen'**
+  String get pult_lesen_marker;
+
+  /// Knopf: Erzähler erklärt die Zeugenstreifen
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugenstreifen erklären'**
+  String get pult_lesen_streifen;
+
+  /// Überschrift über den Geräuschknöpfen
+  ///
+  /// In de, this message translates to:
+  /// **'Geräusche'**
+  String get pult_geraeusche;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Donner'**
+  String get pult_g_donner;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Klopfen'**
+  String get pult_g_klopfen;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Tür knarrt'**
+  String get pult_g_tuer;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Schritte oben'**
+  String get pult_g_schritte;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Kette'**
+  String get pult_g_kette;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Käuzchen'**
+  String get pult_g_kauz;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Knall'**
+  String get pult_g_knall;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Scheppern'**
+  String get pult_g_scheppern;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Turmuhr'**
+  String get pult_g_uhr;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Telefon'**
+  String get pult_g_telefon;
+
+  /// Geräuschknopf
+  ///
+  /// In de, this message translates to:
+  /// **'Streichholz'**
+  String get pult_g_streichholz;
+
+  /// Geräuschknopf: kurzer musikalischer Einsatz bei einem Fund
+  ///
+  /// In de, this message translates to:
+  /// **'Beweis!'**
+  String get pult_g_fund;
+
+  /// Schritt des Abends auf Papier: Runde 1 bis 3
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {nr}'**
+  String pult_runde(String nr);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

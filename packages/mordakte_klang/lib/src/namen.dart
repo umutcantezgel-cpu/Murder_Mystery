@@ -21,12 +21,16 @@ const Map<String, int> geraeuschNamen = {
   'tuer': 3,
   'klopfen': 2,
   'donner': 3,
+  'knall': 1,
+  'scheppern': 1,
+  'licht': 1,
   'wuerfel': 4,
   'streichholz': 1,
   'telefon': 1,
   'foto': 1,
   'dia': 3,
   'nadel': 2,
+  'turmglocke': 1,
   'ticken': 2,
   'wecker': 1,
   // Würfelproben (musikalisch, in D)
@@ -39,6 +43,25 @@ List<String> geraeuschDateien(String name) {
   final n = geraeuschNamen[name] ?? 0;
   return n == 1 ? [name] : [for (var i = 1; i <= n; i++) '$name$i'];
 }
+
+/// Laute aus der Ferne und die Zahl ihrer Fassungen, je Datei
+/// `musik/fern_<name><fassung>.ogg`.
+const Map<String, int> fernNamen = {
+  'kauz': 2,
+  'hund': 2,
+  'knarz': 3,
+  'schritte': 2,
+  'tuer': 2,
+  'kette': 1,
+  'laden': 2,
+  'heizung': 2,
+  'auto': 2,
+  'bahn': 1,
+  'pfiff': 2,
+  'weiche': 2,
+  'windspiel': 2,
+  'kamel': 2,
+};
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige

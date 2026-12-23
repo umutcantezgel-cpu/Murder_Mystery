@@ -132,6 +132,7 @@ class SchlosskellerRaum implements AbendRaum {
     this.rundenMinuten = 30,
     this.diaAnzahl = 0,
     this.fassung = Abendfassung.kurz,
+    this.sprache = 'de',
     Erkundung? erkundung,
     VorspielMorgen? rundgang,
     this.einstimmung,
@@ -175,6 +176,10 @@ class SchlosskellerRaum implements AbendRaum {
   /// Kurzer oder langer Abend (M7b). Lang lebt die Rundenuhr über Gespräche
   /// und Entscheidungen ([UhrModul.lang]); sonst ändert sie nichts am Abend.
   final Abendfassung fassung;
+
+  /// Kürzel der Sprache, in der [Texte] und Kanon vorliegen. Dossiers, Fragen und Funde gehen fertig
+  /// an die Geräte; die Gäste stellen ihre Oberfläche darauf ein, damit nicht zwei Sprachen gemischt stehen.
+  final String sprache;
 
   /// Einstimmung der Akte (Vorgeschichte und Vorstellung, A-063), wenn sie
   /// eingeschaltet ist; sonst `null` und der Abend wie bisher.
@@ -765,6 +770,7 @@ class SchlosskellerRaum implements AbendRaum {
       'spiel': akte, 'akte': akte, 'raum': raumCode, 'host': _host,
       // Nur der lange Abend trägt die Fassung; kurze Ansichten bleiben bytegleich.
       if (fassung.istLang) 'fassung': fassung.name,
+      if (sprache != 'de') 'sprache': sprache,
       'phase': p?.phase.name ?? 'lobby', 'runde': p?.runde ?? 0,
       'wuerfelZusage': wuerfelZusage,
       // Sitz, Figur (Lobby) und Wunsch sind am Tisch öffentlich, nie ein Dossier.
