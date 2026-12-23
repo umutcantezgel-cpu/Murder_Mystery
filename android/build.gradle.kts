@@ -1,5 +1,13 @@
+// Die Teile von Flutter gibt es nur dort. Ohne diese Angabe fragt Gradle zuerst bei Maven Central nach, und
+// der Bau bricht ab, sobald Maven Central wegen zu vieler Anfragen (429) ablehnt.
+val flutterAblage = (System.getenv("FLUTTER_STORAGE_BASE_URL") ?: "https://storage.googleapis.com") + "/download.flutter.io"
+
 allprojects {
     repositories {
+        exclusiveContent {
+            forRepository { maven { url = uri(flutterAblage) } }
+            filter { includeGroup("io.flutter") }
+        }
         google()
         mavenCentral()
     }
