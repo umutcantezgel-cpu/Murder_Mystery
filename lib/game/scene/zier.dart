@@ -44,7 +44,7 @@ enum Zier {
 }
 
 /// Was eine Figur in der herabhängenden Hand trägt.
-enum Last { koffer, arzttasche, laterne, taschenlampe }
+enum Last { koffer, arzttasche, laterne, taschenlampe, aktentasche, paket, umschlag, blumen, korb, buecher, geigenkasten, tuete, schirm, schirmzu }
 
 /// Merkmale, die der Text nennt. `null` heißt: Der Text sagt nichts dazu, dann
 /// bleibt es bei der Ableitung aus den Farben der Figur.

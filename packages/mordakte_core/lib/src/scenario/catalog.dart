@@ -13,6 +13,7 @@ abstract final class TileChar {
 
 /// Bodenstile für Räume (Renderer zeichnet sie prozedural).
 const floorStyles = <String>{
+  'gasse',
   'parquet', 'planks', 'carpet', 'checker', 'tiles', 'stone', 'metal',
   'linoleum', 'grass', 'gravel', 'asphalt', 'snow',
 };

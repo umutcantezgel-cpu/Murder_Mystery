@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'iso_pen.dart';
+import 'kulisse_altstadt.dart';
 import 'palette.dart';
 import 'schatten.dart';
 
@@ -70,6 +71,8 @@ class FloorPainter {
         return (mix(const Color(0xFF79736A), p.floor, 0.2), mix(const Color(0xFF55504A), p.floorAlt, 0.2));
       case 'asphalt':
         return (mix(const Color(0xFF2F3136), p.floor, 0.08), mix(const Color(0xFF222428), p.floorAlt, 0.08));
+      case 'gasse':
+        return (mix(const Color(0xFF6A6B70), p.fog, 0.12), mix(const Color(0xFF3F4047), p.fog, 0.12));
       case 'snow':
         return (mix(const Color(0xFFDCE4EE), p.floor, 0.05), mix(const Color(0xFFAEBDD0), p.floorAlt, 0.05));
       default:
@@ -121,6 +124,8 @@ class FloorPainter {
         }
       case 'gravel':
         _gravel(c, g, base, alt, rng);
+      case 'gasse':
+        _gasse(c, g, base, alt, isWall, rng);
       case 'asphalt':
         _asphalt(c, g, base, alt, rng);
       case 'snow':
@@ -171,6 +176,7 @@ class FloorPainter {
   void _raureif(Canvas c, FloorGroup g, bool Function(int, int) isWall, Rng rng) {
     const reif = Color(0xFFDCE7F5);
     final korn = Paint();
+    if (kulisse == 'altstadt') _schneedecke(c, g, rng);
     for (final t in g.tiles) {
       final x = t.x.toDouble(), y = t.y.toDouble();
       Offset ort() => Offset(x + rng.nextDouble(), y + rng.nextDouble());
@@ -198,6 +204,35 @@ class FloorPainter {
           final m = dx == 0 ? Offset(x + s, dy < 0 ? y : y + 1) : Offset(dx < 0 ? x : x + 1, y + s);
           final l = 0.3 + rng.nextDouble() * 0.25;
           weicherFleck(c, m, dx == 0 ? l : tief, dx == 0 ? tief : l, 0, const Color(0xFFE9F0FA), 0.85);
+        }
+      }
+    }
+  }
+
+  /// In der Altstadt bleibt er liegen: auf dem Rasen dick, auf dem Pflaster
+  /// dünn und zertreten, mit dunklen Stellen, wo viele gegangen sind.
+  void _schneedecke(Canvas c, FloorGroup g, Rng rng) {
+    final rasen = g.style == 'grass' || g.style == 'gravel', wasser = g.style == 'water';
+    if (wasser) return;
+    final decke = Paint()..color = withAlpha(const Color(0xFFDDE7F3), rasen ? 0.7 : 0.3);
+    for (final t in g.tiles) {
+      c.drawRect(Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1), decke);
+    }
+    for (final t in g.tiles) {
+      final x = t.x + 0.5, y = t.y + 0.5;
+      // Große, ruhige Flächen: Die Welle hängt am Ort, nicht an der Kachel.
+      final w = math.sin(x * 0.47 + y * 0.21) + math.sin(y * 0.39 - x * 0.17 + 2);
+      if (w > -0.5) weicherFleck(c, Offset(x + rng.nextDouble() * 0.4, y), 1.1, 0.8, -0.3, const Color(0xFFE8EFF9), (rasen ? 0.5 : 0.42) * ((w + 0.5) / 2).clamp(0.2, 1.0));
+      if (!rasen && rng.chance(0.3)) {
+        // Fußspuren, immer zu zweit.
+        final m = Offset(t.x + rng.nextDouble(), t.y + rng.nextDouble()), r = rng.nextDouble() * math.pi;
+        final spur = Paint()..color = const Color(0x4D44566C);
+        for (final s in const [-1.0, 1.0]) {
+          c.save();
+          c.translate(m.dx + math.cos(r) * 0.12 * s - math.sin(r) * 0.05 * s, m.dy + math.sin(r) * 0.12 * s + math.cos(r) * 0.05 * s);
+          c.rotate(r);
+          c.drawOval(Rect.fromCenter(center: Offset.zero, width: 0.16, height: 0.07), spur);
+          c.restore();
         }
       }
     }
@@ -452,6 +487,63 @@ class FloorPainter {
       }
     }
     _sheen(c, g, 0.1);
+  }
+
+  /// Gasse oder Markt: Kopfstein, an den Häusern entlang ein Gehweg mit Bordstein.
+  void _gasse(Canvas c, FloorGroup g, Color base, Color alt, bool Function(int, int) isWall, Rng rng) {
+    c.drawPath(_area(g.tiles), Paint()..color = shade(alt, -0.4));
+    final a = mix(const Color(0xFF7F7B74), pal.fog, 0.14), b = mix(const Color(0xFF5F5C58), pal.fog, 0.14);
+    bool weg(int x, int y) {
+      for (var dy = -1; dy <= 1; dy++) {
+        for (var dx = -1; dx <= 1; dx++) {
+          if (isWall(x + dx, y + dy)) return true;
+        }
+      }
+      return false;
+    }
+
+    for (final t in g.tiles) {
+      if (weg(t.x, t.y)) {
+        c.drawRect(Rect.fromLTWH(t.x.toDouble(), t.y.toDouble(), 1, 1), Paint()..color = b);
+        Altstadt.platten(c, t.x, t.y, rng, a, b);
+      } else {
+        Altstadt.kopfstein(c, t.x, t.y, rng, base, alt);
+      }
+    }
+    // Bordsteine dort, wo Gehweg und Pflaster aneinanderstoßen, davor die Rinne.
+    final stein = Paint()..color = mix(const Color(0xFF97938B), pal.fog, 0.12), rinne = Paint()..color = withAlpha(_black, 0.34);
+    for (final t in g.tiles) {
+      if (!weg(t.x, t.y)) continue;
+      final x = t.x.toDouble(), y = t.y.toDouble();
+      for (final (dx, dy) in const [(1, 0), (-1, 0), (0, 1), (0, -1)]) {
+        final nx = t.x + dx, ny = t.y + dy;
+        if (isWall(nx, ny) || weg(nx, ny)) continue;
+        final kante = switch ((dx, dy)) {
+          (1, 0) => Rect.fromLTRB(x + 0.88, y, x + 1, y + 1),
+          (-1, 0) => Rect.fromLTRB(x, y, x + 0.12, y + 1),
+          (0, 1) => Rect.fromLTRB(x, y + 0.88, x + 1, y + 1),
+          _ => Rect.fromLTRB(x, y, x + 1, y + 0.12),
+        };
+        c
+          ..drawRect(kante.shift(Offset(dx * 0.1, dy * 0.1)), rinne)
+          ..drawRect(kante, stein);
+      }
+    }
+    // Pfützen, wenn es regnet.
+    if (wetter != 'rain') return;
+    for (final t in g.tiles) {
+      if (weg(t.x, t.y) || !rng.chance(0.07)) continue;
+      final rx = 0.3 + rng.nextDouble() * 0.45, ry = rx * (0.4 + rng.nextDouble() * 0.3);
+      c.save();
+      c.translate(t.x + rng.nextDouble(), t.y + rng.nextDouble());
+      c.rotate(rng.nextDouble() * 0.9 - 0.45);
+      final rand = Rect.fromCenter(center: Offset.zero, width: rx * 2, height: ry * 2);
+      c
+        ..drawOval(rand.inflate(0.05), Paint()..color = withAlpha(_black, 0.2))
+        ..drawOval(rand, Paint()..shader = Gradient.linear(rand.topLeft, rand.bottomRight, const [Color(0xB3657C90), Color(0xA62E3A48)]))
+        ..drawOval(Rect.fromCenter(center: Offset(-rx * 0.25, -ry * 0.3), width: rx * 0.9, height: ry * 0.34), Paint()..color = const Color(0x66D3E1EC));
+      c.restore();
+    }
   }
 
   void _stone(Canvas c, FloorGroup g, Color base, Color alt, Rng rng) {
@@ -860,7 +952,7 @@ class FloorPainter {
         );
       }
       final prop = props[t];
-      if (prop != null && prop.spec.blocks) {
+      if (prop != null && prop.spec.blocks && !(prop.gestalt?.startsWith('stadt_') ?? false)) {
         // Weicher Kontaktschatten; mit Lampen kommt ihr Schlagschatten dazu.
         final h = prop.hoehe;
         final weit = gerichtet ? 0.03 : (0.05 + h * 0.09).clamp(0.05, 0.22);

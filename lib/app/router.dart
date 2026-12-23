@@ -24,6 +24,8 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
+import '../beschattung/beschattung_seite.dart';
+import '../beschattung/uebersicht.dart';
 import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
@@ -96,6 +98,11 @@ abstract final class Routes {
   static const einsaetze = '/einsaetze';
   static const einsatz = '/einsatz/:id';
   static String einsatzVon(String id) => '/einsatz/$id';
+
+  /// Beschattungen: Auswahl und ein einzelner Auftrag.
+  static const beschattungen = '/beschattungen';
+  static const beschattung = '/beschattung/:id';
+  static String beschattungVon(String id) => '/beschattung/$id';
 
   /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
   static const geschichte = '/geschichte';
@@ -217,6 +224,17 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.start, AkteSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.beschattungen,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, const BeschattungenSeite())),
+    ),
+    GoRoute(
+      path: Routes.beschattung,
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, BeschattungSeite(key: ValueKey(id), id: id));
       },
     ),
     GoRoute(

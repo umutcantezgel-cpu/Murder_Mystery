@@ -1,0 +1,26 @@
+{
+ "settingId": "altstadt",
+ "schauplatz": "Die Altstadt",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0a0e15",
+   "floor": "#6a5a4a",
+   "floorAlt": "#5a4c3f",
+   "wall": "#6d5a4c",
+   "wallTop": "#8a7360",
+   "trim": "#b79a63",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#1a222c"
+  },
+  "wetter": "rain",
+  "blitze": false,
+  "tagLicht": 0.72,
+  "nachtLicht": 0.24,
+  "ratsraum": "markt",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

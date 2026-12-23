@@ -198,6 +198,45 @@ Probe oud(double f0, double dauer, double v, KlangZufall z) {
   return q;
 }
 
+/// Zither: Stahl über flachem Holz, mit dem Ring angerissen; was klingt, klingt lange.
+Probe zither(double f0, double dauer, double v, KlangZufall z) {
+  final t = klemme(4.2 * math.pow(2, -(midiVon(f0) - 48) / 26), 0.9, 4.5);
+  final p = _saite(f0, math.min(dauer + 1.4, t), z, zupf: 0.09, hell: 0.92 - 0.3 * v, t60: t, daempf: 2700, dehnung: 6e-5, gleiten: 0.0012, a: 0.26 * (0.4 + 0.6 * v), fMax: 11000);
+  _geraeusch(p, z, 0.075 * v, 0.003, () => Filter.band(3900, q: 0.7));
+  for (final k in [Filter.glocke(210, 3, q: 1.5), Filter.glocke(480, 2, q: 1.8), Filter.glocke(3100, 2.5, q: 1)]) {
+    k.lauf(p);
+  }
+  final q = Probe.mono(p);
+  daempfe(q, dauer + 0.5, 0.4);
+  kanten(q, ein: 0.0008, aus: 0.04);
+  return q;
+}
+
+/// Mandoline: Kurze Töne sind einmal gezupft, lange zittern, weil die Saite
+/// sonst zu schnell verklänge. Das Zittern fängt ruhig an und wird dichter.
+Probe mandoline(double f0, double dauer, double v, KlangZufall z) {
+  final n = ((dauer + 0.5) * musikRate).ceil(), p = Float64List(n);
+  var t = 0.0, schlag = 0;
+  while (t < math.max(0.01, dauer - 0.05)) {
+    final s = _saite(f0 * math.pow(2, 4 * z.rauschen() / 1200), 0.45, z, zupf: 0.1 + 0.03 * z.naechste(), hell: 0.95 - 0.25 * v, t60: 0.75, daempf: 2900, a: 0.2 * (0.4 + 0.6 * v) * (schlag == 0 ? 1 : 0.62 + 0.2 * math.sin(math.pi * t / dauer) + 0.08 * z.rauschen()), fMax: 10500);
+    _geraeusch(s, z, 0.05 * v * (schlag == 0 ? 1 : 0.6), 0.0022, () => Filter.band(4200, q: 0.8));
+    final ab = (t * musikRate).round();
+    for (var i = 0; i < s.length && ab + i < n; i++) {
+      p[ab + i] += s[i];
+    }
+    if (dauer < 0.42) break;
+    schlag++;
+    t += (schlag == 1 ? 0.13 : 0.083) * (1 + 0.07 * z.rauschen());
+  }
+  for (final k in [Filter.glocke(330, 3, q: 1.5), Filter.glocke(720, 2.5, q: 1.7), Filter.hoch(150)]) {
+    k.lauf(p);
+  }
+  final q = Probe.mono(p);
+  daempfe(q, dauer, 0.12);
+  kanten(q, ein: 0.0008, aus: 0.04);
+  return q;
+}
+
 /// E-Gitarre mit weichem Hals-Tonabnehmer; Tremolo und Federhall kommen im Bus.
 Probe twanggitarre(double f0, double dauer, double v, KlangZufall z) {
   final p = _saite(f0, dauer + 0.9, z, zupf: 0.17, hell: 0.8 - 0.15 * v, t60: 5.5, daempf: 2100, dehnung: 1.2e-4, gleiten: 0.0045, a: 0.3 * (0.45 + 0.55 * v), fMax: 7500);
@@ -597,7 +636,7 @@ class LinienTon {
 }
 
 /// Spielweise einer einstimmigen, gebundenen Stimme.
-enum LinienArt { trompete, klarinette, cello, geige, theremin, altflote }
+enum LinienArt { trompete, klarinette, cello, geige, theremin, altflote, fagott }
 
 /// Rendert eine ganze Linie am Stück: Töne, die sich berühren, werden gebunden
 /// und die Tonhöhe gleitet; nach Pausen setzt der Ton neu an.
@@ -612,6 +651,7 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
     LinienArt.geige => (0.03, 0.09, 0.17, 5.9, 16.0, 0.22),
     LinienArt.theremin => (0.085, 0.16, 0.3, 5.8, 32.0, 0.2),
     LinienArt.altflote => (0.02, 0.07, 0.1, 4.6, 10.0, 0.35),
+    LinienArt.fagott => (0.014, 0.03, 0.06, 5.0, 8.0, 0.45),
   };
   // Teilton-Gerüst der Bläser.
   const hMax = 26;
@@ -630,6 +670,8 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
         LinienArt.klarinette => (k.isOdd ? 1.0 : 0.10 + 0.25 * weich((fk - 1500) / 2000)) * math.pow(k, -1.15) * math.pow(hell, (k - 1) * 0.16) * 0.62,
         LinienArt.altflote => (k == 1 ? 1.0 : k == 2 ? 0.34 : k == 3 ? 0.10 : 0.05 / k) * math.pow(hell, (k - 1) * 0.5) * 0.7,
         LinienArt.theremin => (k == 1 ? 1.0 : k == 2 ? 0.17 : k == 3 ? 0.05 : 0) * 0.6,
+        // Doppelrohr: Der Grundton ist schwach, die Nase sitzt bei 480 und 1150 Hz.
+        LinienArt.fagott => (0.1 * math.pow(k, -0.6) + 0.5 * g(480, 230) + 0.2 * g(1150, 380) * math.pow(hell, 0.6) + 0.06 * g(2100, 700) * hell) * 0.7,
         LinienArt.cello || LinienArt.geige => 0,
       };
     }
@@ -647,7 +689,7 @@ Probe linie(List<LinienTon> toene, LinienArt art, KlangZufall z) {
     LinienArt.altflote => Filter.band(1700, q: 0.7),
     _ => Filter.band(2100, q: 0.7),
   };
-  final atemA = switch (art) { LinienArt.trompete => 0.02, LinienArt.klarinette => 0.008, LinienArt.altflote => 0.055, LinienArt.cello => 0.03, LinienArt.geige => 0.022, LinienArt.theremin => 0.0 };
+  final atemA = switch (art) { LinienArt.trompete => 0.02, LinienArt.klarinette => 0.008, LinienArt.altflote => 0.055, LinienArt.fagott => 0.012, LinienArt.cello => 0.03, LinienArt.geige => 0.022, LinienArt.theremin => 0.0 };
   final drift = Wanderer(z, 2.2), druck = Wanderer(z, 3.1);
   var phase = 0.0, h = 0.0, fJetzt = toene.first.f, seit = 0.0, vJetzt = toene.first.v;
   var idx = -1;

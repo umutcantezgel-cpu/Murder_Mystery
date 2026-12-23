@@ -11,62 +11,10 @@ import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'kapitel.dart';
+import 'plan.dart';
 import 'stand.dart';
 import 'vorlegen.dart';
 import 'wand.dart';
-
-/// Eine Stelle nach dem ersten Blick: was sich dort noch tun lässt.
-class StellenFenster extends StatelessWidget {
-  const StellenFenster({super.key, required this.stand, required this.stelle, required this.onGriff, required this.onZu});
-  final ErmittlungsStand stand;
-  final Stelle stelle;
-  final void Function(Handgriff h) onGriff;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = MSchrift.von(context);
-    return ErmittlungsFenster(titel: stelle.titel, onZu: onZu, kinder: [
-      for (final z in stelle.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(z.text, style: s.text.copyWith(fontSize: MRahmen.doppelseite(context) ? 20 : 17))),
-      for (final h in stand.handgriffe(stelle))
-        WahlZeile(h.text, icon: h.raetsel == null ? Icons.pan_tool_alt_outlined : Icons.extension_outlined, erledigt: stand.griffGetan(stelle, h), onTap: () => onGriff(h)),
-    ]);
-  }
-}
-
-/// Gespräch mit einer Person: fragen, etwas zeigen, zur Rede stellen.
-class GespraechsFenster extends StatelessWidget {
-  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu});
-  final ErmittlungsStand stand;
-  final String person;
-  final Sprecher sprecher;
-  final void Function(Thema t) onThema;
-  final VoidCallback onZeigen;
-  final void Function(Verhoer v) onVerhoer;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final themen = stand.themen(person);
-    final verhoer = stand.verhoerMit(person);
-    return ErmittlungsFenster(
-      titel: sprecher.name,
-      unter: sprecher.rolle,
-      look: sprecher.look,
-      stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch,
-      onZu: onZu,
-      kinder: [
-        for (final t in themen.where((t) => !stand.gefragt(t))) WahlZeile(t.frage, icon: Icons.chat_bubble_outline_rounded, onTap: () => onThema(t)),
-        for (final t in themen.where(stand.gefragt)) WahlZeile(t.frage, erledigt: true, onTap: () => onThema(t)),
-      ],
-      knoepfe: [
-        if (stand.gespraechMit(person) != null) MKnopf(text: l.ermittlung_zeigen, art: MKnopfArt.zweit, icon: Icons.back_hand_outlined, onPressed: onZeigen),
-        if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => onVerhoer(verhoer)),
-      ],
-    );
-  }
-}
 
 /// Eine Hilfe: Glühbirne und Satz.
 class HilfeSatz extends StatelessWidget {
@@ -806,17 +754,36 @@ class ZieleFenster extends StatelessWidget {
   }
 }
 
-/// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt.
-class OrteFenster extends StatelessWidget {
-  const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu});
-  final List<({String id, String name, bool hier, List<Sprecher> leute, List<({String name, VoidCallback los})> wege, bool offen})> raeume;
+/// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt. Mit [plan] liegt
+/// der Grundriss auf dem Tisch, und die Liste ist der zweite Weg.
+class OrteFenster extends StatefulWidget {
+  const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu, this.plan});
+  final List<OrtEintrag> raeume;
   final void Function(String raum) onGeh;
   final VoidCallback onZu;
+  final PlanDaten? plan;
+
+  @override
+  State<OrteFenster> createState() => _OrteFensterState();
+}
+
+class _OrteFensterState extends State<OrteFenster> {
+  /// Gilt, bis man die App schließt.
+  static bool _liste = false;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    Widget raum(({String id, String name, bool hier, List<Sprecher> leute, List<({String name, VoidCallback los})> wege, bool offen}) r) => Column(
+    final OrteFenster(:raeume, :onGeh, :onZu, :plan) = widget;
+    final mitPlan = plan != null && !MediaQuery.accessibleNavigationOf(context) && MediaQuery.textScalerOf(context).scale(10) <= 15 && MediaQuery.sizeOf(context).height >= 520;
+    final wechsel = !mitPlan ? null : MKnopf(
+      text: _liste ? l.ermittlung_plan : l.ermittlung_liste,
+      art: MKnopfArt.leise,
+      icon: _liste ? Icons.map_outlined : Icons.format_list_bulleted_rounded,
+      onPressed: () => setState(() => _liste = !_liste),
+    );
+    if (mitPlan && !_liste) return PlanFenster(raeume: raeume, daten: plan, onGeh: onGeh, onZu: onZu, wechsel: wechsel);
+    Widget raum(OrtEintrag r) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -846,7 +813,7 @@ class OrteFenster extends StatelessWidget {
           ],
         );
     final breit = MRahmen.doppelseite(context) && raeume.length > 5;
-    return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, breite: breit ? 1000 : 620, kinder: [
+    return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, oben: wechsel == null ? null : Align(alignment: Alignment.centerLeft, child: wechsel), breite: breit ? 1000 : 620, kinder: [
       if (!breit)
         for (final r in raeume) raum(r)
       else

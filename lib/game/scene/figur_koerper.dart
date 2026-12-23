@@ -173,9 +173,11 @@ extension _Koerper on FigurRig {
     var unterarmRichtung = _armRichtung(p, oben + ellbogen, seite, unten: true);
     // Tätigkeiten im Stand: die Hand fährt zu einem Ziel vor dem Körper, der
     // Ellbogen folgt (zwei Glieder, Ellbogen nach außen bzw. hinten).
-    final ziel = p.grad > 0.001 ? _taetigkeitsHand(p, seite, gestenSeite) : null;
+    // Den Schirm hält die freie Hand vor der Brust, auch im Gehen.
+    final haelt = p.schirm && seite == -gestenSeite;
+    final ziel = haelt ? _schirmhand(p, seite) : (p.grad > 0.001 ? _taetigkeitsHand(p, seite, gestenSeite) : null);
     if (ziel != null) {
-      hand = Offset.lerp(hand, ziel, p.grad)!;
+      hand = Offset.lerp(hand, ziel, haelt ? 1 : p.grad)!;
       ell = _ellbogen(schulter, hand, lo, lu, p, seite);
       // Zum Mund gehoben zeigt der Oberarm nach vorn: Der Ellbogen bleibt unten.
       if (p.taetigkeit == Taetigkeit.tasse && seite == gestenSeite) {
@@ -238,8 +240,9 @@ extension _Koerper on FigurRig {
     c.drawLine(ell.translate(-dick * 0.3, 0.5), ell.translate(dick * 0.2, -0.4), _linie(withAlpha(shade(stoff, -0.5), 0.5), 0.55));
     _zierArm(c, p, seite, ell, hand, dick);
     if ((p.suchen || p.taetigkeit == Taetigkeit.jubel && p.grad > 0.4) && seite == gestenSeite && !hinten) _lupe(c, handPunkt, p);
-    if (g.last case final last? when seite == -gestenSeite && (ziel == null || p.grad < 0.15)) _last(c, p, last, handPunkt);
-    if (ziel != null && p.grad > 0.4) _requisit(c, p, seite, gestenSeite, handPunkt, hand - unterarmRichtung * 1.4);
+    final gibt = p.taetigkeit == Taetigkeit.geben && p.grad > 0.4;
+    if (p.traegt ?? g.last case final last? when seite == (gibt ? gestenSeite : -gestenSeite) && (ziel == null || gibt || p.grad < 0.15 || p.traegt != null && _taetigkeitsHand(p, seite, gestenSeite) == null)) _last(c, p, last, handPunkt);
+    if (ziel != null && !haelt && p.grad > 0.4) _requisit(c, p, seite, gestenSeite, handPunkt, hand - unterarmRichtung * 1.4);
   }
 
   void _hand(Canvas c, _Pose p, Offset o, Offset richtung, Color haut, double seite, bool offen) {
@@ -302,6 +305,19 @@ extension _Koerper on FigurRig {
         if (seite == halte) return Offset(seite * 2.6 + vor, brust + 2.6);
         final s = p.schluck;
         return Offset.lerp(Offset(seite * 1.4 + vor, brust + 1.6), Offset(seite * 0.6 + p.vorX * 3.4, p.kopfY + 6.4), s);
+      case Taetigkeit.zeitung:
+        // Beide Hände halten das Blatt an den Rändern.
+        return p.profil ? Offset(p.vorX * (8.5 + (seite == gestenSeite ? 0.6 : 0)), p.schulterY + (seite == gestenSeite ? 9.5 : 6.5)) : Offset(seite * 7.2 + p.vorX * 3, p.schulterY + 7.0);
+      case Taetigkeit.geben:
+        return seite == gestenSeite ? Offset(p.profil ? p.vorX * 12.0 : seite * 5.0 + p.vorX * 7, brust - 1.5 + math.max(0.0, p.vorY) * 2) : null;
+      case Taetigkeit.winken:
+        if (seite != gestenSeite) return null;
+        return Offset(p.profil ? p.vorX * 7.0 : seite * (p.schulterBreite + 4.5), p.kopfY - 3.0) + Offset(math.sin(p.tz * 8) * 2.4, math.cos(p.tz * 8).abs() * 0.8);
+      case Taetigkeit.tanz:
+        // Tanzhaltung: eine Hand oben in der des anderen, eine an dessen Schulter.
+        return Offset(p.profil ? p.vorX * (9.5 - (seite == gestenSeite ? 0 : 1.5)) : seite * 6.0 + p.vorX * 5, p.schulterY + (seite == gestenSeite ? 2.2 : 5.6));
+      case Taetigkeit.foto:
+        return Offset(p.profil ? p.vorX * 8.0 : seite * 3.6 + p.vorX * 3.5, p.kopfY + 3.4);
       case Taetigkeit.verschraenkt:
         // Unterarme kreuzen vor der Brust; im Profil liegen beide Hände vorn.
         return p.profil
@@ -309,6 +325,8 @@ extension _Koerper on FigurRig {
             : Offset(-seite * p.schulterBreite * 0.52, brust - 1.4 + (seite > 0 ? 0.9 : 0));
     }
   }
+
+  Offset _schirmhand(_Pose p, double seite) => Offset(p.profil ? p.vorX * 5.0 : seite * 4.2 + p.vorX * 2, p.schulterY + 8.5);
 
   /// Ellbogen über zwei Glieder: nach außen (frontal) bzw. nach hinten (Profil).
   Offset _ellbogen(Offset s, Offset h, double lo, double lu, _Pose p, double seite) {
@@ -340,7 +358,20 @@ extension _Koerper on FigurRig {
   void _requisit(Canvas c, _Pose p, double seite, double gestenSeite, Offset hand, Offset gelenk) {
     final halte = -gestenSeite;
     final kontur = _linie(withAlpha(FigurRig._tinte, 0.7), 0.6);
+    // Was beide Hände halten, kommt mit dem Arm, der zuletzt gezeichnet wird.
+    final zuletzt = seite == (p.profil ? p.nahSeite : 1.0);
     switch (p.taetigkeit) {
+      case Taetigkeit.zeitung when zuletzt:
+        _zeitung(c, p, kontur);
+      case Taetigkeit.foto when zuletzt && p.front > -0.2:
+        final m = Offset(p.vorX * (p.profil ? 7.6 : 4.0), p.kopfY + 1.8);
+        final r = Rect.fromCenter(center: m, width: p.profil ? 4.4 : 7.6, height: 5.0);
+        c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.9)), Paint()..color = const Color(0xFF2B2A30));
+        c.drawRect(Rect.fromLTRB(r.left, r.top, r.right, r.top + 1.3), Paint()..color = const Color(0xFFB9B4AA));
+        final glas = p.profil ? r.centerRight.translate(p.vorX < 0 ? -r.width - 0.6 : 0.6, 0.4) : m.translate(0, 0.5);
+        c.drawCircle(glas, 1.7, Paint()..color = const Color(0xFF14131A));
+        c.drawCircle(glas, 1.0, Paint()..color = const Color(0xFF6F93B5));
+        c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.9)), kontur);
       case Taetigkeit.uhr when seite == halte:
         c.drawCircle(gelenk, 1.35, Paint()..color = const Color(0xFFD9B45A));
         c.drawCircle(gelenk, 0.8, Paint()..color = const Color(0xFFF4EEE0));
@@ -369,6 +400,66 @@ extension _Koerper on FigurRig {
       default:
         break;
     }
+  }
+
+  /// Aufgeschlagene Zeitung vor der Brust; von hinten sieht man nur die Ränder.
+  void _zeitung(Canvas c, _Pose p, Paint kontur) {
+    const papier = Color(0xFFE9E2D0), druck = Color(0x885A5348);
+    final m = Offset(p.vorX * (p.profil ? 9.4 : 3.2), p.schulterY + 3.4);
+    if (p.front < -0.25 && !p.profil) {
+      for (final v in const [-1.0, 1.0]) {
+        final r = Rect.fromCenter(center: Offset(v * 8.6 + p.vorX * 2, p.schulterY + 3.6), width: 2.8, height: 11);
+        c.drawRect(r, Paint()..color = shade(papier, -0.12));
+        c.drawRect(r, kontur);
+      }
+      return;
+    }
+    // Zwei Hälften mit Knick, zum Betrachter hin leicht aufgeklappt.
+    final b = 9.4 * (0.34 + 0.66 * p.frontAbs), h = 12.6;
+    for (final v in const [-1.0, 1.0]) {
+      final form = Path()
+        ..moveTo(m.dx, m.dy - h / 2 + 0.9)
+        ..lineTo(m.dx + v * b, m.dy - h / 2 - (p.profil ? v * p.vorX * 1.2 : 0.4))
+        ..lineTo(m.dx + v * b, m.dy + h / 2 - (p.profil ? v * p.vorX * 1.2 : 0.4))
+        ..lineTo(m.dx, m.dy + h / 2 + 0.9)
+        ..close();
+      c.drawPath(form, Paint()..color = v < 0 ? papier : shade(papier, -0.08));
+      for (var i = 0; i < 7; i++) {
+        final y = m.dy - h / 2 + 2.2 + i * 1.5;
+        final dick = i == 0 ? 1.1 : 0.5;
+        c.drawLine(Offset(m.dx + v * b * 0.14, y + 0.4), Offset(m.dx + v * b * (i == 6 ? 0.5 : 0.86), y), _linie(druck, dick));
+      }
+      c.drawPath(form, kontur);
+    }
+  }
+
+  /// Aufgespannter Schirm über dem Kopf.
+  void _schirm(Canvas c, _Pose p) {
+    final gestenSeite = p.profil ? p.nahSeite : (p.seite >= 0 ? 1.0 : -1.0);
+    final hand = _schirmhand(p, -gestenSeite);
+    final farbe = const [Color(0xFF7C2F3A), Color(0xFF2F4B66), Color(0xFF3C5A46), Color(0xFF6A5638), Color(0xFF4C3F66)][p.a.variante % 5];
+    final spitze = Offset(hand.dx * 0.55, p.kopfY - 15.5);
+    c.drawLine(hand.translate(0, 2.2), spitze, _linie(const Color(0xFF1C171C), 1.3));
+    const w = 17.0, h = 9.5;
+    final rand = spitze.dy + h;
+    final dach = Path()
+      ..moveTo(spitze.dx - w, rand)
+      ..quadraticBezierTo(spitze.dx - w * 0.82, spitze.dy + 0.6, spitze.dx, spitze.dy)
+      ..quadraticBezierTo(spitze.dx + w * 0.82, spitze.dy + 0.6, spitze.dx + w, rand);
+    for (var i = 3; i >= -4; i--) {
+      final x = spitze.dx + i * w / 4;
+      dach.quadraticBezierTo(x + w / 8, rand - 2.0, x, rand + (i == -4 ? 0 : 0.6));
+    }
+    dach.close();
+    _umriss(c, dach, farbe, 1.4);
+    c.drawPath(dach, Paint()..shader = Gradient.linear(Offset(spitze.dx - w, spitze.dy), Offset(spitze.dx + w, rand), [shade(farbe, 0.22), farbe, shade(farbe, -0.34)], const [0, 0.45, 1]));
+    for (final k in const [-0.5, 0.0, 0.5]) {
+      final naht = Path()
+        ..moveTo(spitze.dx, spitze.dy)
+        ..quadraticBezierTo(spitze.dx + w * k * 0.9, spitze.dy + 1.6, spitze.dx + w * k, rand - 0.4);
+      c.drawPath(naht, _linie(withAlpha(shade(farbe, -0.5), 0.7), 0.6));
+    }
+    c.drawLine(spitze, spitze.translate(0, -2.2), _linie(const Color(0xFF1C171C), 1.2));
   }
 
   void _lupe(Canvas c, Offset hand, _Pose p) {

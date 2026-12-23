@@ -13,6 +13,7 @@ import 'package:mordakte/abend/abend_speicher.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/beschattung/auftrag.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/einsatz/einsatz.dart';
@@ -40,6 +41,7 @@ Future<AppState> _oeffnen(WidgetTester tester, MetaStore meta, {Map<String, Obje
     await AktenKatalog.laden();
     await Geschichte.laden();
     await Einsaetze.kennungen();
+    await Beschattungen.kennungen();
     await PartyDaten.laden(rootBundle, fall: 'schlosskeller');
     await ladeAbstecher('schlosskeller');
     await ladeKartenKatalog();

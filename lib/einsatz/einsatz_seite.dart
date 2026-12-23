@@ -412,7 +412,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _RundKnopf(icon: Icons.arrow_back_rounded, text: l.einsatz_abbrechen, onTap: () => _auf(() => _abbruch = true)),
+                RundKnopf(icon: Icons.arrow_back_rounded, text: l.einsatz_abbrechen, onTap: () => _auf(() => _abbruch = true)),
                 const SizedBox(width: MMass.s8),
                 Expanded(
                   child: Align(
@@ -431,9 +431,9 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
           Positioned(
             right: 24 + 10,
             bottom: 24 + 88 + MMass.s16,
-            child: _MitTaste(
+            child: MitTaste(
               taste: amPc ? const MTaste('C', pad: 'X', hell: true) : null,
-              child: _RundKnopf(
+              child: RundKnopf(
                 key: const ValueKey('ducken'),
                 bild: DuckBild(look: karte.detektivAussehen!),
                 text: karte.geduckt ? l.einsatz_aufrecht : l.einsatz_ducken,
@@ -446,9 +446,9 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
           Positioned(
             right: 24 + 88 + (amPc ? 44 : MMass.s16),
             bottom: 24 + 10,
-            child: _MitTaste(
+            child: MitTaste(
               taste: amPc ? const MTaste('F', pad: 'Y', hell: true) : null,
-              child: _RundKnopf(
+              child: RundKnopf(
                 key: const ValueKey('muenze'),
                 icon: Icons.toll_rounded,
                 text: '${l.einsatz_muenze}. ${l.einsatz_muenzen(karte.muenzen)}',
@@ -559,65 +559,6 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
       const SizedBox(height: MMass.s12),
       MKnopf(text: l.einsatz_abbrechen, art: MKnopfArt.zweit, breit: true, onPressed: widget.onRaus),
     ]);
-  }
-}
-
-class _MitTaste extends StatelessWidget {
-  const _MitTaste({required this.child, this.taste});
-  final Widget child;
-  final Widget? taste;
-
-  @override
-  Widget build(BuildContext context) => taste == null
-      ? child
-      : Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IgnorePointer(child: taste),
-            const SizedBox(width: MMass.s8),
-            child,
-          ],
-        );
-}
-
-/// Runder Knopf über der Szene. Er nimmt nie die Tasten an sich, die gehören dem Laufen.
-class _RundKnopf extends StatelessWidget {
-  const _RundKnopf({super.key, this.icon, this.bild, required this.text, required this.onTap, this.gross = false, this.an = false, this.zahl});
-  final IconData? icon;
-  final Widget? bild;
-  final String text;
-  final VoidCallback? onTap;
-  final bool gross, an;
-  final int? zahl;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    final g = gross ? 68.0 : MMass.tippflaeche;
-    return ExcludeFocus(
-      child: Badge(
-        isLabelVisible: zahl != null,
-        offset: const Offset(-6, 4),
-        label: Text('${zahl ?? ''}'),
-        backgroundColor: f.akzent,
-        textColor: f.akzentAuf,
-        child: IconButton.filled(
-          onPressed: onTap,
-          tooltip: text,
-          isSelected: gross && zahl == null ? an : null,
-          icon: bild ?? Icon(icon, size: gross ? 34 : 24),
-          padding: EdgeInsets.zero,
-          style: IconButton.styleFrom(
-            backgroundColor: an ? f.akzent : f.flaeche.withValues(alpha: 0.9),
-            foregroundColor: an ? f.akzentAuf : f.papier,
-            disabledBackgroundColor: f.flaeche.withValues(alpha: 0.45),
-            disabledForegroundColor: f.papierLeise.withValues(alpha: 0.6),
-            minimumSize: Size(g, g),
-            side: BorderSide(color: an ? f.akzentHell : f.linieStark),
-          ),
-        ),
-      ),
-    );
   }
 }
 

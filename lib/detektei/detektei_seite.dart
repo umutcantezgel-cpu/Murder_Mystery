@@ -9,6 +9,7 @@ import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
+import '../beschattung/auftrag.dart';
 import '../einsatz/einsatz.dart';
 import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
@@ -40,11 +41,11 @@ class DetekteiSeite extends StatefulWidget {
 }
 
 class _DetekteiSeiteState extends State<DetekteiSeite> {
-  late Future<(List<AkteInfo>, Geschichte?, List<String>)> _programm = _laden();
+  late Future<(List<AkteInfo>, Geschichte?, List<String>, List<String>)> _programm = _laden();
 
-  /// Alle Akten, die lange Geschichte und die Nachteinsätze. Was davon nicht zu lesen ist, fehlt im
+  /// Alle Akten, die lange Geschichte, die Nachteinsätze und die Beschattungen. Was davon nicht zu lesen ist, fehlt im
   /// Programm; nur ohne die Akten geht es nicht.
-  static Future<(List<AkteInfo>, Geschichte?, List<String>)> _laden() async {
+  static Future<(List<AkteInfo>, Geschichte?, List<String>, List<String>)> _laden() async {
     final geschichte = Geschichte.laden().then<Geschichte?>((g) => g).catchError((Object e) {
       debugPrint('DETEKTEI geschichte fehler $e');
       return null;
@@ -53,7 +54,11 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       debugPrint('DETEKTEI einsaetze fehler $e');
       return const <String>[];
     });
-    return (await AktenKatalog.laden(), await geschichte, await naechte);
+    final auftraege = Beschattungen.kennungen().catchError((Object e) {
+      debugPrint('DETEKTEI beschattungen fehler $e');
+      return const <String>[];
+    });
+    return (await AktenKatalog.laden(), await geschichte, await naechte, await auftraege);
   }
 
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
@@ -118,9 +123,28 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     );
   }
 
-  List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, MetaStore meta) => [
+  /// Die Beschattungen: gleich in den nächsten offenen Auftrag, alle auf ihrer Seite.
+  Filmtitel _beschattungen(L l, List<String> auftraege, MetaStore meta) {
+    final offen = auftraege.where((a) => !meta.beschattungErledigt(a)).firstOrNull;
+    final sterne = auftraege.fold(0, (n, a) => n + [1, 2, 4].where((s) => meta.beschattung(a) & s != 0).length);
+    return Filmtitel(
+      id: 'strasse',
+      titel: l.beschattung_titel,
+      zeile: l.beschattung_plakat,
+      marke: l.beschattung_umfang(auftraege.length),
+      spielen: () => context.go(offen == null ? Routes.beschattungen : Routes.beschattungVon(offen)),
+      spielenText: offen == null ? l.beschattung_nochmal : l.beschattung_annehmen,
+      ansehen: () => context.go(Routes.beschattungen),
+      ansehenText: l.beschattung_alle,
+      vermerk: auftraege.length == 1 || !auftraege.any(meta.beschattungErledigt) ? null : l.beschattung_sterne(auftraege.length * 3, sterne),
+      geloest: offen == null,
+    );
+  }
+
+  List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, List<String> naechte, List<String> auftraege, MetaStore meta) => [
     if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     if (naechte.isNotEmpty) _einsaetze(l, naechte, meta),
+    if (auftraege.isNotEmpty) _beschattungen(l, auftraege, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,
@@ -138,13 +162,13 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   ];
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?, List<String>)>(
+  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?, List<String>, List<String>)>(
     future: _programm,
     builder: (context, snap) {
       final l = L.of(context);
       final meta = context.watch<MetaStore>();
-      final (akten, geschichte, naechte) = snap.data ?? (const <AkteInfo>[], null, const <String>[]);
-      final filme = _filme(l, akten, geschichte, naechte, meta);
+      final (akten, geschichte, naechte, auftraege) = snap.data ?? (const <AkteInfo>[], null, const <String>[], const <String>[]);
+      final filme = _filme(l, akten, geschichte, naechte, auftraege, meta);
       final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
