@@ -15,7 +15,8 @@
   "ravensmoor_02",
   "ravensmoor_03",
   "ravensmoor_04",
-  "ravensmoor_05"
+  "ravensmoor_05",
+  "ravensmoor_06"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -240,7 +241,24 @@
   "rm_zwei_tassen": "ravensmoor_05",
   "rm_zettel_zwei": "ravensmoor_05",
   "rm_keller_zug": "ravensmoor_05",
-  "rm_crane_neun": "ravensmoor_05"
+  "rm_crane_neun": "ravensmoor_05",
+  "rm_silas_fenster": "ravensmoor_06",
+  "rm_silas_licht": "ravensmoor_06",
+  "rm_laterne": "ravensmoor_06",
+  "rm_ambrose": "ravensmoor_06",
+  "rm_lieber_a": "ravensmoor_06",
+  "rm_speisesaal": "ravensmoor_06",
+  "rm_putzbuch": "ravensmoor_06",
+  "rm_lampenweg": "ravensmoor_06",
+  "rm_sessel": "ravensmoor_06",
+  "rm_leise_tuer": "ravensmoor_06",
+  "rm_keine_passt": "ravensmoor_06",
+  "rm_umgebettet": "ravensmoor_06",
+  "rm_handschuhe": "ravensmoor_06",
+  "rm_zehn_minuten": "ravensmoor_06",
+  "rm_pell_kueche": "ravensmoor_06",
+  "rm_an_seinen_platz": "ravensmoor_06",
+  "rm_neues_paar": "ravensmoor_06"
  },
  "orte": [
   "detektei"

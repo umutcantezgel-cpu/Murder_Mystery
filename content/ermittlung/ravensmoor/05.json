@@ -8,6 +8,7 @@
  "minuten": 55,
  "start": "an_den_leuchtern",
  "zeit": "nacht",
+ "wetter": false,
  "braucht": [
   "rm_diplom",
   "rm_drohung",
@@ -69,7 +70,7 @@
    "wer": "gaertner",
    "text": "Jetzt ist es hell."
   },
-  "Er dreht den Hut in den Händen, einmal ganz herum.",
+  "Er dreht die Mütze in den Händen, einmal ganz herum.",
   {
    "wer": "gaertner",
    "text": "Ich hab gestern Nacht durchs Küchenfenster gesehen. Beim Donner und danach. Ich wollte zu ihm. Zu Pell."
@@ -78,7 +79,7 @@
    "wer": "ich",
    "text": "Und was haben Sie gesehen?"
   },
-  "Er setzt den Hut wieder auf. Er zieht ihn tief ins Gesicht.",
+  "Er setzt die Mütze wieder auf. Er zieht sie tief ins Gesicht.",
   {
    "wer": "gaertner",
    "text": "Nichts. Es war keiner da."

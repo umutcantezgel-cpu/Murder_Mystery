@@ -1,0 +1,1405 @@
+// Ravensmoor 1891, Kapitel 6: Morgen, sieben bis neun Uhr. Wer war wo, als das Haus dunkel war?
+@kapitel minuten=65 start=am_laeufer zeit=tag trocken tot=edmund braucht=f_ort_pell,rm_kerzen,rm_constance_wahr,rm_alibi_constance,rm_alibi_julian,rm_crane_neun,rm_seite_vier,f_tintenfinger,f_spitz nimmt=f_loeffel,f_silas_draussen,f_entwuerfe,f_leuchter,f_soldat_fehlt,rm_zwei_tassen
+# Das Haus im Dunkeln
+= The House in the Dark
+* Zehn Minuten lang sah in diesem Haus niemand etwas. Also muss man alle fragen, was fehlte.
+= For ten minutes nobody in this house saw anything. So you have to ask everyone what was missing.
+
+@vorspann
+Um halb sieben gab es Frühstück. Alle kamen, weil Pell geläutet hatte. Niemand wusste, wohin mit den Händen.
+= Breakfast was at half past six. Everyone came because Pell had rung the bell. Nobody knew what to do with their hands.
+Am Kopfende stand ein Gedeck für zwei. Das Ei hatte genau vier Minuten. Pell goss in beide Tassen Tee und trug sie nach einer Weile wieder hinaus.
+= There was breakfast for two at the head of the table. The egg had been boiled for exactly four minutes. Pell poured tea into both cups, and after a while he carried them out again.
+Jetzt ist es sieben. Vor den Fenstern liegt ein Morgen wie frisch gewaschen. Vier von sechs Kerben sind frei.
+= Now it is seven. Outside the windows lies a morning that looks freshly washed. Four of the six notches are clear.
+Silas steht noch immer in der Halle. Er hat dir die Hälfte gesagt. Man sieht ihm an, wie schwer die andere ist.
+= Silas is still standing in the hall. He has told you half of it. You can see from the look of him how heavy the other half is.
+
+@personen gaertner=vor_dem_portal zofe=bei_zofe witwe=bei_witwe neffe=am_kartentisch anwalt=am_lesesessel aerztin=bei_aerztin koechin=bei_koechin butler=an_der_anrichte edmund=bei_edmund
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_silas fertig=rm_silas_licht
+# Lass dir von Silas alles erzählen. Auch das Schwere.
+= Get Silas to tell you everything. Including the hard part.
+? Er steht am Portal. Gib ihm Zeit und frag zweimal.
+= He is by the front door. Give him time, and ask twice.
+@ziel z_silber wenn=rm_silas_fenster fertig=rm_putzbuch,f_loeffel_stumpf
+# Hat Pell um elf wirklich Silber poliert?
+= Was Pell really polishing silver at eleven?
+? Er sagt, er polierte in der Küche. Dann müsste das Silber glänzen.
+= He says he was polishing in the kitchen. In that case the silver should be gleaming.
+? Sieh dir die Löffel auf der Arbeitsfläche an. Und beim Schuhkasten hängt ein Buch über alles, was in diesem Haus geputzt wird.
+= Look at the spoons on the worktop. And beside the shoe box hangs a book about everything that gets polished in this house.
+@ziel z_lampen wenn=rm_silas_licht fertig=rm_lampenweg
+# In welcher Reihenfolge gingen die Lampen wieder an?
+= In what order did the lamps come back on?
+? Frag in jedem Raum, wann es dort hell wurde. Tilly sah die Halle, Julian den Salon, Doktor Marsh die Bibliothek und Mrs Hobbs die Küche.
+= Ask in every room when it got light there. Tilly saw the hall, Julian the drawing room, Doctor Marsh the library and Mrs Hobbs the kitchen.
+? Wenn du alle vier hast, geh zum Hallentisch und zeichne den Weg des Lichts.
+= Once you have all four, go to the hall table and draw the path of the light.
+@ziel z_crane wenn=rm_silas_licht fertig=rm_sessel,rm_leise_tuer
+# Mr Crane beantwortet jede genaue Frage. Also frag genau.
+= Mr Crane answers every precise question. So ask precisely.
+? Er war im Arbeitszimmer, gleich nach dem Donner. Frag, was er sah. Dann frag, was er hörte.
+= He was in the study straight after the thunder. Ask what he saw. Then ask what he heard.
+@ziel z_zimmer wenn=rm_sessel fertig=rm_umgebettet
+# Lord Edmund saß in seinem Sessel. Gefunden wurde er vor dem Kamin. Warum?
+= Lord Edmund was sitting in his armchair. He was found in front of the fireplace. Why?
+? Sieh dir im Arbeitszimmer den Teppich zwischen Sessel und Kamin an.
+= Look at the carpet between the armchair and the fireplace in the study.
+@ziel z_finger wenn=rm_silas_licht fertig=rm_keine_passt
+# Wem gehören die blauen Finger?
+= Whose are the blue fingers?
+? Doktor Marsh hat von einem Herrn in London gelesen, der Finger sammelt.
+= Doctor Marsh has read about a gentleman in London who collects fingers.
+? Bitte Lady Constance, Julian, Mr Crane und Tilly um einen Fingerabdruck. Dann nimm dir das Tintenfass auf Lord Edmunds Schreibtisch vor.
+= Ask Lady Constance, Julian, Mr Crane and Tilly for a fingerprint. Then turn to the inkwell on Lord Edmund's desk.
+@ziel z_folgen wenn=rm_silas_licht fertig=rm_laterne
+# Silas will jemanden besuchen. Folge ihm, ohne dass er es merkt.
+= Silas means to call on somebody. Follow him without letting him notice.
+? Er kniet am Rosenstrauch unter dem Salonfenster.
+= He is kneeling by the rose bush under the drawing room window.
+? Bleib weit genug hinter ihm. Und wenn er im Speisesaal ist, hör an der Flügeltür zu.
+= Stay far enough behind him. And once he is in the dining room, listen at the double door.
+@ziel z_blick wenn=rm_laterne fertig=rm_speisesaal
+# Pell hat die Laterne an der Gerätekiste gesehen. Von wo aus?
+= Pell saw the lantern by the tool chest. Where was he looking from?
+? Sieh aus dem Küchenfenster über der Spüle. Dann sieh durch die Gartentür im Speisesaal.
+= Look out of the kitchen window above the sink. Then look through the garden door in the dining room.
+? Verbinde im Notizbuch, was Pell gesagt hat, mit dem, was man von dort sieht.
+= In your notebook, connect what Pell said with what can be seen from there.
+@ziel z_dunkel wenn=rm_lampenweg,rm_speisesaal,rm_umgebettet,rm_keine_passt,rm_putzbuch,rm_leise_tuer fertig=ereignis:e_dunkel
+# Mach das Haus noch einmal dunkel. Lösche die Lampen.
+= Make the house dark once more. Put out the lamps.
+? Es sind vier Räume: Bibliothek, Arbeitszimmer, Salon und Speisesaal. In jedem steht eine Gaslampe.
+= There are four rooms: library, study, drawing room and dining room. There is a gas lamp in each of them.
+? In der Bibliothek ist es die Lampe neben der Tür zum Arbeitszimmer. Im Salon steht sie beim Klavier, im Speisesaal neben der Anrichte.
+= In the library it is the lamp beside the door to the study. In the drawing room it stands by the piano, in the dining room beside the sideboard.
+@ziel z_nach wenn=ereignis:e_dunkel fertig=rm_zehn_minuten
+# Stell die zehn Minuten nach.
+= Act out the ten minutes.
+? Der Plan liegt auf dem Hallentisch.
+= The plan is on the hall table.
+@ziel z_pell wenn=ereignis:e_licht fertig=verhoer:v_pell
+# Sprich mit Pell. Er steht nicht in der Küche.
+= Talk to Pell. He is not standing in the kitchen.
+? Er steht im Arbeitszimmer. Fang mit dem Fenster an, durch das Silas gesehen hat.
+= He is standing in the study. Start with the window Silas looked through.
+? Zu jedem falschen Satz gibt es etwas: das Küchenfenster, das Putzbuch, den Weg des Lichts und den Sessel.
+= There is something for each false sentence: the kitchen window, the polishing book, the path of the light and the armchair.
+@ziel z_bericht wenn=wahl:e_wahl=ganz|wahl:e_wahl=halb fertig=bericht
+# Schreib auf, wo in der Dunkelheit alle waren.
+= Write down where everyone was in the dark.
+? Das Dienstbuch wartet oben auf dem Bild.
+= The notebook is waiting at the top of the picture.
+
+// ---------------------------------------------------------------- Silas
+
+@gespraech gaertner
+gaertner: Hm.
+= Hm.
++thema fenster gibt=rm_silas_fenster
+# Erzählen Sie mir von dem Küchenfenster.
+= Tell me about the kitchen window.
+gaertner: Mittwochs trinken wir Tee, Pell und ich. Nach dem Silber. Seit dreißig Jahren. Ich klopfe ans Fenster, er macht auf.
+= Wednesdays we have tea, Pell and me. After the silver. Thirty years now. I knock at the window and he lets me in.
+gaertner: Dann der Donner. Alles schwarz. Es blitzt noch mal. Da seh ich die ganze Küche. Den Tisch. Die Löffel. Zwei Becher, schon hingestellt.
+= Then the thunder. All black. Another flash. And I see the whole kitchen. The table. The spoons. Two mugs, all laid out.
+ich: Aber keinen Pell.
+= But no Pell.
+gaertner: Hab geklopft. Wie immer. Zweimal kurz. Er kommt immer.
+= I knocked. Same as always. Two short ones. He always comes.
++thema licht wenn=thema:gaertner_fenster gibt=rm_silas_licht
+# Und danach?
+= And after that?
+Er sieht lange auf seine Stiefel. Ein Vogel fängt an zu singen und hört gleich wieder auf.
+= He looks at his boots for a long time. A bird starts to sing and stops again at once.
+gaertner: Bin zur Kiste gelaufen. Wegen der Erde. Stein drauf. Wie ich mich umdreh, brennt in der Halle schon wieder Licht.
+= Ran to the chest. Because of the soil. Put the stone on. When I turn round, there's light in the hall again.
+gaertner: Und im Speisesaal auch. Aber nur ein kleines. Ganz unten, am Schrank. Als ob einer die Hand davorhält.
+= And in the dining room too. But only a little one. Right down low, by the cupboard. As if somebody was holding a hand in front of it.
+ich: Konnten Sie sehen, wer es war?
+= Could you see who it was?
+gaertner: Ich hab die Handschuhe gesehen. Weiß.
+= I saw the gloves. White.
+Er setzt die Mütze auf.
+= He puts on his cap.
+gaertner: Ich frag ihn jetzt. Selber. Muss nur erst was holen.
+= I'll ask him now. Myself. Only I have to fetch something first.
++thema warum wenn=thema:gaertner_licht
+# Warum sagen Sie mir das erst jetzt?
+= Why are you only telling me this now?
+gaertner: Weil ich wollte, dass es nicht stimmt.
+= Because I wanted it not to be true.
++zeige f_silas_draussen
+gaertner: Ja. Das war die leichte Hälfte.
+= Yes. That was the easy half.
++zeige rm_laterne
+gaertner: Er hat mich gesehen. Und ich ihn. Und keiner hat was gesagt. Dreißig Jahre, und dann so was.
+= He saw me. And I saw him. And neither of us said a thing. Thirty years, and then this.
++zeige rm_ambrose
+gaertner: So heißt er. Steht auf keinem Schild. Hat ja nie einer gefragt.
+= That's his name. It isn't on any sign. Well, nobody ever asked.
++nichts
+gaertner: Hm.
+= Hm.
+gaertner: Lass mich mal. Muss nachdenken.
+= Leave me be. Got to think.
+
+@fakt rm_silas_fenster aussage bleibt
+# In der Küche war niemand
+= There was nobody in the kitchen
+Beim Donner stand Silas am Küchenfenster. Im Blitz sah er den Tisch, die Löffel und zwei Becher. Pell sah er nicht. Auf sein Klopfen kam niemand.
+= At the thunder Silas was standing at the kitchen window. In the flash he saw the table, the spoons and two mugs. He didn't see Pell. Nobody came when he knocked.
+@fakt rm_silas_licht aussage bleibt
+# Ein kleines Licht im Speisesaal
+= A little light in the dining room
+Als in der Halle schon wieder Licht brannte, sah Silas eine abgeschirmte Kerze am Geschirrschrank. Und weiße Handschuhe.
+= When there was already light in the hall again, Silas saw a shaded candle by the china cupboard. And white gloves.
+
+@ereignis e_rose wenn=rm_silas_licht
+Silas geht hinaus. Durch die offene Tür siehst du ihn am Haus entlangstapfen, bis zum letzten Rosenstrauch. Dort kniet er sich hin.
+= Silas goes outside. Through the open door you watch him trudge along the side of the house to the last rose bush. There he kneels down.
++personen gaertner=am_rosenbeet
+
+// ---------------------------------------------------------------- Folgen und Belauschen
+
+@stelle rosenstrauch ort=bush_7_16 wenn=rm_silas_licht
+# Der Rosenstrauch
+= The rose bush
+Silas schneidet eine einzige Rose ab. Er sucht lange aus. Dann wickelt er sie in sein Taschentuch und sieht sich um.
+= Silas cuts a single rose. He takes a long time choosing. Then he wraps it in his handkerchief and looks around.
++griff folgen raetsel=l_silas gibt=m_gefolgt
+# Ihm unauffällig folgen
+= Follow him inconspicuously
+Er geht nicht zu der Lady aus Stein. Er geht in den Speisesaal, mit der Rose in der Hand. Und er zieht an der Tür die Mütze ab.
+= He doesn't go to the lady made of stone. He goes into the dining room with the rose in his hand. And at the door he takes off his cap.
+@raetsel l_silas art=schleichen
+# Wohin geht Silas?
+= Where is Silas going?
+Er kennt jeden Schritt in diesem Garten, auch deinen. Halte Abstand und nutze die Büsche.
+= He knows every footstep in this garden, including yours. Keep your distance and use the bushes.
+$ art: "folgen"
+$ wer: "gaertner"
+$ start: "am_rosenbeet"
+$ schwer: "leicht"
+$ ich: [3.5, 18.5]
+$ weg: [[12.5, 17.5], {"ort": "tuer_hall_garden", "pause": 2, "umdrehen": true}, {"ort": "an_der_garderobe", "pause": 2}, {"ort": "tuer_hall_dining", "pause": 2, "umdrehen": true}, [20.5, 13.5]]
++entdeckt
+gaertner: Du atmest laut. Wie ein Igel.
+= You breathe loudly. Like a hedgehog.
+Er dreht um, geht zurück zum Strauch und tut so, als müsste er noch eine Rose aussuchen.
+= He turns round, goes back to the bush and pretends he has to choose another rose.
++verloren
+Du stehst im Garten und hast nur noch Fußspuren. Leider sind es alle seine, seit vierzig Jahren.
+= You are standing in the garden with nothing left but footprints. Unfortunately they are all his, going back forty years.
+? Warte, bis er stehen bleibt, und geh erst weiter, wenn er wieder nach vorn sieht.
+= Wait until he stops, and only move on when he is looking ahead again.
+
+@ereignis e_besuch wenn=m_gefolgt
+Durch den Türspalt siehst du die beiden. Pell hält eine Kuchengabel. Silas hält ihm die Rose hin wie einen Spaten.
+= You can see the two of them through the gap in the door. Pell is holding a cake fork. Silas is holding out the rose to him like a spade.
++personen gaertner=20.5/13.5 butler=19.5/12.5
+
+@stelle fluegeltuer ort=tuer_hall_dining wenn=m_gefolgt,!ereignis:e_dunkel
+# Die Flügeltür zum Speisesaal
+= The double door to the dining room
+Sie ist angelehnt. In der Halle knarrt genau eine Diele, und du weißt inzwischen, welche.
+= It is ajar. Exactly one board creaks in the hall, and by now you know which.
++griff lauschen raetsel=l_freunde gibt=rm_laterne,rm_ambrose
+# An der Tür zuhören
+= Listen at the door
+Silas geht an dir vorbei, ohne dich zu sehen. Er würde gerade auch kein Pferd sehen. Pell stellt die Rose in ein Wasserglas und rückt sie gerade.
+= Silas walks past without seeing you. Just now he wouldn't see a horse either. Pell puts the rose in a glass of water and straightens it.
+Ambrose. So heißt Pell also. Du hattest nie gefragt.
+= Ambrose. So that is Pell's first name. You had never asked.
+@raetsel l_freunde art=schleichen
+# Zwei alte Freunde
+= Two old friends
+Sie sprechen leise. Bleib neben der Tür und außer Sicht.
+= They are speaking quietly. Stay beside the door and out of sight.
+$ art: "belauschen"
+$ ort: [20.0, 12.9]
+$ leute: ["gaertner", "butler"]
+$ schwer: "leicht"
+$ ich: "an_der_standuhr"
++saetze
+gaertner: Für dich. Ist die letzte.
+= For you. It's the last one.
+butler: Danke, Silas. Sie tropft.
+= Thank you, Silas. It is dripping.
+gaertner: Ich hab geklopft gestern. Zweimal kurz.
+= I knocked last night. Two short ones.
+butler: Du hättest nicht im Regen stehen sollen. Der Stein lag gut auf der Kiste. Ich habe deine Laterne gesehen.
+= You shouldn't have been standing in the rain. The stone was sitting well on the chest. I saw your lantern.
+gaertner: Von der Küche sieht man die Kiste nicht.
+= You can't see the chest from the kitchen.
+butler: Nein. Von der Küche nicht.
+= No. Not from the kitchen.
+gaertner: Ambrose. Sag was.
+= Ambrose. Say something.
+butler: Dein Tee wird kalt, Silas.
+= Your tea is getting cold, Silas.
++entdeckt
+butler: Kann ich Ihnen etwas bringen?
+= May I bring you anything?
+Du bittest um ein Glas Wasser. Er bringt es sofort. Es hat genau die richtige Temperatur, und du schämst dich.
+= You ask for a glass of water. He brings it at once. It is exactly the right temperature, and you are ashamed of yourself.
+? Neben der Tür, dicht an der Wand, sieht dich niemand. Durch eine offene Tür hört man gut.
+= Nobody can see you beside the door, close to the wall. Voices carry well through an open door.
+@fakt rm_laterne aussage bleibt
+# Pell sah die Laterne
+= Pell saw the lantern
+Pell hat gesehen, wie Silas den Stein auf die Gerätekiste legte. Von der Küche aus kann man die Kiste nicht sehen. Das hat er selbst gesagt.
+= Pell saw Silas put the stone on the tool chest. You can't see the chest from the kitchen. He said so himself.
+@fakt rm_ambrose aussage amRand bleibt
+# Pells Vorname
+= Pell's first name
+Silas nennt ihn Ambrose. Sonst tut das niemand im Haus.
+= Silas calls him Ambrose. Nobody else in the house does.
+@schluss rm_ambrose,f_entwuerfe gibt=rm_lieber_a
+Lord Edmund hat vier Briefe angefangen und verbrannt. Zwei davon begannen mit „Lieber A.“
+= Lord Edmund started four letters and burned them. Two of them began with “Dear A.”
+Ambrose fängt mit A an. Du schreibst es auf. Dann hältst du die Hand darüber, obwohl niemand mitliest.
+= Ambrose begins with an A. You write it down. Then you put your hand over it, although nobody is reading along.
+@fakt rm_lieber_a gedanke amRand bleibt
+# „Lieber A.“
+= “Dear A.”
+Der wichtigste Brief in Lord Edmunds Leben war an jemanden mit A. Pell heißt Ambrose. Weiß er das?
+= The most important letter of Lord Edmund's life was to someone whose name begins with A. Pell's name is Ambrose. Does he know?
+
+@ereignis e_zurueck wenn=rm_laterne
+Pell geht zurück an seine Anrichte. Silas setzt sich in die Küche, auf den Platz, auf dem er mittwochs sitzt.
+= Pell goes back to his sideboard. Silas sits down in the kitchen, in the seat he always takes on Wednesdays.
++personen gaertner=bei_gaertner butler=an_der_anrichte
+
+// ---------------------------------------------------------------- Der Blick aus dem Fenster
+
+@stelle spuele ort=sink_19_1 wenn=rm_laterne gibt=f_blick_kueche
+# Das Küchenfenster
+= The kitchen window
+Du siehst den Hühnerstall, den Plattenweg und Silas' Häuschen mit dem berühmten Dach. Der Garten liegt auf der anderen Seite des Hauses.
+= You can see the henhouse, the flagstone path and Silas's cottage with its famous roof. The garden is on the other side of the house.
+Ein Huhn sieht zurück. Es wirkt gut informiert.
+= A hen looks back. It appears to be well informed.
+@stelle gartentuer ort=tuer_dining_garden wenn=rm_laterne gibt=f_blick_saal
+# Die Gartentür im Speisesaal
+= The garden door in the dining room
+Durch das Glas geht der Blick genau auf die Gerätekiste. Der Stein liegt noch darauf. Auf der Scheibe ist in Kopfhöhe ein beschlagener Fleck. Den hat Pell übersehen.
+= The view through the glass is straight on to the tool chest. The stone is still on top. At head height there is a misty patch on the pane. Pell has missed it.
+Pell übersieht nie einen Fleck.
+= Pell never misses a mark.
+@fakt f_blick_kueche ding
+# Der Blick aus der Küche
+= The view from the kitchen
+Man sieht Hühner und Silas' Häuschen. Die Gerätekiste sieht man nicht.
+= You can see hens and Silas's cottage. You can't see the tool chest.
+@fakt f_blick_saal ding
+# Der Blick aus dem Speisesaal
+= The view from the dining room
+Die Gartentür liegt der Gerätekiste genau gegenüber. An der Scheibe hat jemand gestanden und geatmet.
+= The garden door is directly opposite the tool chest. Somebody has been standing at the pane, breathing.
+@schluss rm_laterne,f_blick_saal gibt=rm_speisesaal
+Silas dreht sich an der Kiste um und sieht ein kleines Licht. Und das kleine Licht sieht seine Laterne.
+= By the chest Silas turns round and sees a little light. And the little light sees his lantern.
+Beide haben gewusst, wer der andere ist. Sie sind seit dreißig Jahren befreundet.
+= Each of them knew who the other was. They have been friends for thirty years.
+@fakt rm_speisesaal gedanke bleibt
+# Pell war am Geschirrschrank
+= Pell was at the china cupboard
+Das kleine Licht im Speisesaal war seins. Er stand dort, als in der Halle schon die Lampen brannten. Gesagt hat er davon nichts.
+= The little light in the dining room was his. He was standing there when the lamps in the hall were already lit. He has said nothing about it.
+
+// ---------------------------------------------------------------- Das Silber
+
+@stelle loeffel ort=counter_21_1 wenn=rm_silas_fenster
+# Zwölf Löffel auf der Arbeitsfläche
+= Twelve spoons on the worktop
+Sie liegen in einer Reihe auf einem Tuch. Daneben stehen zwei Becher und eine Dose Silberputz. Alles ist bereit. Es ist nur nie losgegangen.
+= They are lying in a row on a cloth. Beside them are two mugs and a tin of silver polish. Everything is ready. It just never got started.
++griff nah raetsel=r_loeffel gibt=f_loeffel_stumpf
+# Die Löffel genau ansehen
+= Take a close look at the spoons
+Um elf hat Pell hier alles hingelegt. Dann ist er fortgegangen, bevor er den ersten Löffel in die Hand nahm.
+= At eleven Pell laid everything out here. Then he went away before he had picked up the first spoon.
+@raetsel r_loeffel art=handgriff
+# Um elf die Löffel
+= Spoons at eleven
+Wurden diese Löffel gestern Nacht poliert? Suche drei Spuren.
+= Were these spoons polished last night? Find three traces.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
++fund daumen was=fingerabdruck x=30 y=36 gross=1.3 sicht=lupe
+# Ein Daumen aus Mehl
+= A thumb made of flour
+Mrs Hobbs hat die Löffel um halb elf aus dem Spülwasser geholt. Ihr Daumen ist noch darauf.
+= Mrs Hobbs took the spoons out of the washing-up water at half past ten. Her thumb is still on them.
++fund dose was=schachtel x=72 y=30 gross=1.4 dreh=8 sicht=offen
+# Die Dose mit dem Silberputz
+= The tin of silver polish
+Der Deckel klebt. Die weiße Paste hat eine Kruste. Sie wurde seit gestern früh nicht aufgemacht.
+= The lid is stuck. The white paste has a crust on it. It hasn't been opened since yesterday morning.
++fund lappen was=tuch x=58 y=70 gross=1.5 dreh=-6 sicht=offen
+# Der Lappen
+= The cloth
+Er ist gefaltet, sauber und trocken. Niemand faltet einen Lappen so schön, wenn er ihn schon benutzt hat. Nicht einmal Pell.
+= It is folded, clean and dry. Nobody folds a cloth so beautifully once they have used it. Not even Pell.
++ding was=loeffel x=16 y=52 dreh=80
+Man sieht sich darin. Aber nur ungefähr.
+= You can see yourself in it. But only roughly.
++ding was=loeffel x=26 y=62 dreh=84
++ding was=loeffel x=40 y=48 dreh=78
++ding was=tasse x=86 y=66
+Ein Becher mit einem S. Der andere hat gar keinen Buchstaben.
+= A mug with an S on it. The other has no letter at all.
+? Mit der Lupe siehst du mehr als mit dem guten Willen.
+= You will see more with the magnifying glass than with good intentions.
+! Drei Spuren, und alle erzählen dasselbe. Hier wurde nichts poliert.
+= Three traces, and they all tell the same story. Nothing was polished here.
+@fakt f_loeffel_stumpf ding
+# Die Löffel sind stumpf
+= The spoons are dull
+Auf den Löffeln ist noch Mehl von Mrs Hobbs. Der Putzlappen ist sauber, die Dose war zu. Um elf hat hier niemand poliert.
+= There is still flour from Mrs Hobbs on the spoons. The polishing cloth is clean, and the tin was shut. Nobody was polishing here at eleven.
+
+@stelle putzbuch ort=am_schuhkasten wenn=rm_silas_fenster gibt=rm_putzbuch
+# Das Putzbuch
+= The polishing book
+Es hängt an einem Nagel über dem Schuhkasten. Pell hat dreißig Jahre lang jeden Abend hineingeschrieben, was geputzt wurde. In dreißig Jahren fehlt kein einziger Haken.
+= It hangs from a nail above the shoe box. For thirty years Pell has written down every evening what was polished. In thirty years not a single tick is missing.
+Bis gestern.
+= Until yesterday.
+@fakt rm_putzbuch schrift bleibt
+# Pells Putzbuch
+= Pell's polishing book
+Die letzten vier Einträge.
+= The last four entries.
+- Sonntag: Kannen, Löffel, Türklinken. Erledigt.
+= Sunday: pots, spoons, door handles. Done.
+- Montag: Leuchter, Löffel, Glocke. Erledigt.
+= Monday: candlesticks, spoons, bell. Done.
+- Dienstag: Löffel, Türangeln, wie jeden Dienstag. Erledigt.
+= Tuesday: spoons, door hinges, as every Tuesday. Done.
+- Mittwoch: Löffel, nein. Leuchter, um ein Uhr nachts nachgeholt.
+= Wednesday: spoons, no. Candlesticks, made up for at one in the morning.
++pruefung zeilen=4 gibt=f_nein
+# Welche Zeile widerspricht dem, was Pell dir gesagt hat?
+= Which line contradicts what Pell told you?
+Dir hat er gesagt, er habe um elf poliert. In sein Buch hat er „nein“ geschrieben. Er kann dich anlügen. Das Buch nicht.
+= He told you he was polishing at eleven. In his book he wrote “no”. He can lie to you. He can't lie to the book.
+@fakt f_nein gedanke amRand
+# Er kann das Buch nicht anlügen
+= He can't lie to the book
+Pell hat aufgeschrieben, dass er am Mittwoch keine Löffel poliert hat. Vielleicht wollte er, dass es irgendwo steht.
+= Pell wrote down that he polished no spoons on Wednesday. Perhaps he wanted it to be written down somewhere.
+
+// ---------------------------------------------------------------- Küche
+
+@gespraech koechin
+Mrs Hobbs backt. Auf dem Tisch stehen schon drei Kuchen. Sie sieht aus, als wollte sie den Tag damit zumauern.
+= Mrs Hobbs is baking. There are three cakes on the table already. She looks as if she means to brick up the day with them.
+koechin: Einer ist für die Doktorin. Einer ist für die Polizei. Der dritte ist für mich, zum Draufhauen.
+= One's for the doctor. One's for the police. The third is for me, for hitting.
++thema licht wenn=rm_silas_licht gibt=f_lampe_kueche
+# Wann ging bei Ihnen das Licht wieder an?
+= When did your light come back on?
+koechin: Als Allerletztes! Ich hab in der Speisekammer gestanden und zwei Gebete und drei Rezepte aufgesagt.
+= Last of all! I stood in the pantry and said two prayers and three recipes.
+ich: Wie lange dauert ein Rezept?
+= How long does a recipe take?
+koechin: Kommt drauf an. Hefeteig dauert. Es war halb zwölf, wie Pell hereinkam. Aus dem Speisesaal kam er, mit einer Kerze. Und ganz außer Atem. Der Pell!
+= Depends. Yeast dough takes a while. It was half past eleven when Pell came in. From the dining room he came, with a candle. And all out of breath. Pell!
++thema daumen wenn=thema:aerztin_finger
+# Darf ich Ihren Daumen haben?
+= May I have your thumb?
+koechin: Da ist nichts mehr drauf. Zwanzig Jahre Herd. Glatt wie ein Löffel, sehen Sie?
+= There's nothing left on it. Twenty years at the stove. Smooth as a spoon, see?
+Es stimmt. Mrs Hobbs hat keine Fingerabdrücke mehr. Sie hat nur noch Hornhaut und Meinungen.
+= It's true. Mrs Hobbs has no fingerprints any more. All she has is hard skin and opinions.
+Wo keine Rillen sind, bleibt nur Mehl. Die blauen Finger hatten Rillen.
+= Where there are no ridges, only flour is left behind. The blue fingers had ridges.
++thema becher wenn=thema:gaertner_fenster
+# Für wen sind die zwei Becher?
+= Who are the two mugs for?
+koechin: Mittwochs trinken die beiden da hinten Tee. Reden tun sie nicht. Aber laut nicht reden, verstehen Sie? Man merkt, dass es ihnen Spaß macht.
+= Wednesdays the two of them have tea back there. They don't talk. But they not-talk loudly, if you see what I mean? You can tell they're enjoying it.
+Sie wischt über den Tisch. Um die Becher wischt sie herum.
+= She wipes the table. She wipes around the mugs.
++zeige rm_putzbuch
+koechin: „Löffel, nein.“ Das ist ja, als ob die Sonne schreibt: Heute nicht.
+= “Spoons, no.” That's like the sun writing: Not today.
++zeige f_loeffel_stumpf
+koechin: Mein Daumen! Den erkenn ich, das ist Weizen.
+= My thumb! I'd know it anywhere, that's wheat.
+Dann versteht sie, was es bedeutet. Sie setzt sich auf den Kohl.
+= Then she understands what it means. She sits down on the cabbage.
++zeige rm_silas_fenster
+koechin: Er war nicht da? Aber ich hab ihn doch gehört! Nein. Ich hab gedacht, dass ich ihn höre. Weil er immer da ist.
+= He wasn't there? But I heard him! No. I thought I heard him. Because he's always there.
++nichts
+koechin: Ich hab Teig an den Händen. Zeigen Sie das jemandem ohne Teig.
+= I've got dough on my hands. Show that to somebody without dough.
+koechin: Weiß ich nicht. Will ich auch nicht wissen.
+= I don't know. And I don't want to know.
+@fakt f_lampe_kueche aussage
+# Licht in der Küche
+= Light in the kitchen
+Mrs Hobbs sagt: Bei ihr wurde es ganz zuletzt hell, um halb zwölf. Pell kam aus dem Speisesaal und war außer Atem.
+= Mrs Hobbs says: her light came back on last of all, at half past eleven. Pell came in from the dining room and was out of breath.
+
+// ---------------------------------------------------------------- Halle
+
+@gespraech zofe
+Tilly klebt einen langen Papierstreifen an die stehen gebliebene Standuhr. Darauf steht: „Bitte nicht aufziehen. Sie braucht noch Zeit.“
+= Tilly is sticking a long strip of paper on the stopped longcase clock. It says: “Please do not wind. It needs more time.”
+zofe: Heute klingt das Haus anders. Als würde es die Luft anhalten.
+= The house sounds different today. As if it were holding its breath.
++thema licht wenn=rm_silas_licht gibt=f_lampe_halle
+# Welche Lampe ging gestern Nacht zuerst wieder an?
+= Which lamp came back on first last night?
+zofe: Die in der Halle. Ich saß oben an der Treppe und habe es von unten hell werden sehen. Genau um zwanzig nach elf.
+= The one in the hall. I was sitting at the top of the stairs and saw it getting light down below. At exactly twenty past eleven.
+ich: Haben Sie gehört, woher Mr Pell kam?
+= Did you hear where Mr Pell came from?
+Sie überlegt und macht dabei die Augen zu.
+= She thinks about it with her eyes shut.
+zofe: Aus der Küche hört man immer die Pendeltür. Sie macht wupp, wupp. Es hat nicht wupp gemacht. Er war einfach da.
+= If somebody comes from the kitchen, you always hear the swing door. It goes whup, whup. There was no whup. He was just there.
++thema tuer wenn=rm_leise_tuer gibt=f_klinke
+# Wer in diesem Haus schließt eine Tür so, dass man sie nicht hört?
+= Who in this house can shut a door so that you don't hear it?
+zofe: Nur Mr Pell. Erst die Klinke ganz nach unten. Dann die Tür. Dann die Klinke langsam nach oben. Als würde man ein Baby hinlegen.
+= Only Mr Pell. First the handle, all the way down. Then the door. Then the handle, slowly up. Like putting a baby to bed.
+zofe: Ich übe das seit zwei Jahren. Bei mir weint das Baby noch.
+= I've been practising for two years. With me the baby still cries.
++thema daumen wenn=thema:aerztin_finger gibt=m_daumen_zofe
+# Darf ich Ihren Daumen haben?
+= May I have your thumb?
+zofe: Den ganzen? Ach so. Nur das Muster. Nehmen Sie den hier, der hat eine Narbe. Dann verwechselt ihn keiner.
+= The whole thing? Oh. Only the pattern. Take this one, it's got a scar. Then nobody can mix it up.
++zeige rm_silas_licht
+zofe: Am Geschirrschrank? Aber da ist doch nur Geschirr.
+= By the china cupboard? But there's only china in there.
+Sie sieht dich nicht an. Sie faltet das Papier, das sie gerade festgeklebt hat.
+= She doesn't look at you. She folds the paper she has just stuck on.
++zeige rm_ambrose
+zofe: Ambrose. Das klingt wie jemand aus einem Buch. Wie jemand, dem am Ende etwas Schönes passiert.
+= Ambrose. That sounds like someone out of a book. Like someone who has something lovely happen to them at the end.
++zeige rm_putzbuch
+zofe: Er hat noch nie „nein“ geschrieben. Nicht einmal, als er die Grippe hatte.
+= He's never written “no” before. Not even when he had the flu.
++nichts
+zofe: Da habe ich gerade die Augen zugehabt. Entschuldigung.
+= I just happened to have my eyes shut. Sorry.
+zofe: Mr Crane sagt, man soll nur antworten, wenn man gefragt wird. Haben Sie gefragt?
+= Mr Crane says you should only answer if you're asked. Did you ask?
+@fakt f_lampe_halle aussage
+# Licht in der Halle
+= Light in the hall
+Tilly sagt: Die Halle war die erste, um zwanzig nach elf. Und die Pendeltür zur Küche hat sie vorher nicht gehört.
+= Tilly says: the hall came first, at twenty past eleven. And she hadn't heard the swing door to the kitchen before that.
+@fakt f_klinke aussage
+# Wie Pell Türen schließt
+= How Pell shuts doors
+Erst die Klinke nach unten, dann die Tür, dann die Klinke nach oben. In diesem Haus kann das nur er.
+= First the handle down, then the door, then the handle up. In this house only he can do it.
+
+@stelle hallentisch ort=table_14_10 wenn=rm_silas_licht
+# Der Hallentisch
+= The hall table
+Der alte Plan für die Feuerwehr liegt noch da. Tilly hat ihn mit vier Kuchengabeln beschwert.
+= The old plan for the fire brigade is still there. Tilly has weighed it down with four cake forks.
++griff licht wenn=f_lampe_halle,f_lampe_salon,f_lampe_biblio,f_lampe_kueche raetsel=r_lampen gibt=rm_lampenweg
+# Den Weg des Lichts einzeichnen
+= Draw the path of the light
+Von der Bibliothek zur Küche geht man eine Minute, wenn man alt ist und eine Kerze trägt. Pell hat sieben gebraucht.
+= From the library to the kitchen is a walk of one minute, if you are old and carrying a candle. Pell took seven.
++griff nachstellen wenn=ereignis:e_dunkel raetsel=r_zehn gibt=rm_zehn_minuten
+# Die zehn Minuten nachstellen
+= Act out the ten minutes
+Du legst die letzte Figur hin. Sehr lange nimmst du die Hand nicht weg.
+= You put down the last figure. For a very long time you don't take your hand away.
+@raetsel r_lampen art=gitter
+# Der Weg des Lichts
+= The path of the light
+Pell ging mit einer Kerze von Lampe zu Lampe. Wo wurde es wann hell?
+= Pell went from lamp to lamp with a candle. Where did it get light, and when?
++links
+Halle
+= Hall
+Salon
+= Drawing room
+Bibliothek
+= Library
+Speisesaal, nur ein kleines Licht
+= Dining room, only a little light
+Küche
+= Kitchen
++rechts
+zwanzig nach elf
+= twenty past eleven
+einundzwanzig nach elf
+= twenty-one minutes past eleven
+dreiundzwanzig nach elf
+= twenty-three minutes past eleven
+fünfundzwanzig nach elf
+= twenty-five past eleven
+halb zwölf
+= half past eleven
++hinweise
+Tilly: Zuerst wurde es in der Halle hell.
+= Tilly: The hall got light first.
+Julian: Eine Minute nach der Halle war ich dran.
+= Julian: My turn came a minute after the hall.
+Doktor Marsh: Im Salon brannte schon Licht, als Pell zu uns kam.
+= Doctor Marsh: The light was already on in the drawing room when Pell came to us.
+Silas: Das kleine Licht hab ich gesehen, da war's in der Küche noch finster.
+= Silas: When I saw the little light, it was still dark in the kitchen.
+Mrs Hobbs: Ich war die Allerletzte.
+= Mrs Hobbs: I was the very last.
+? Fang mit der Ersten und der Letzten an.
+= Start with the first and the last.
+? Halle, Salon, Bibliothek. Dann das kleine Licht. Dann die Küche.
+= Hall, drawing room, library. Then the little light. Then the kitchen.
+! Sieben Minuten zwischen Bibliothek und Küche. In der Mitte ein kleines Licht am Geschirrschrank.
+= Seven minutes between the library and the kitchen. In the middle, a little light by the china cupboard.
+@fakt rm_lampenweg gedanke bleibt
+# Der Weg des Lichts
+= The path of the light
+Pell zündete zuerst die Halle an, dann Salon und Bibliothek. Danach fehlen sieben Minuten. Im Arbeitszimmer machte er kein Licht.
+= Pell lit the hall first, then the drawing room and the library. After that, seven minutes are missing. In the study he lit no lamp.
+
+// ---------------------------------------------------------------- Salon
+
+@gespraech neffe
+Julian hat alle Karten in den Ofen gesteckt, bis auf den Herzbuben. Den hält er fest wie eine Fahrkarte.
+= Julian has put all his cards into the fire except the jack of hearts. That one he is clutching like a railway ticket.
+neffe: Ich spiele nicht mehr. Außer Schnapp, mit der Doktorin. Das zählt als Medizin.
+= I'm giving up cards. Except snap, with the doctor. That counts as medicine.
++thema licht wenn=rm_silas_licht gibt=f_lampe_salon
+# Wann wurde es im Salon wieder hell?
+= When did it get light in the drawing room again?
+neffe: Kurz nach der Halle. Eine Minute vielleicht. Pell kam herein und hat die Lampe am Klavier angezündet. Er hat gesagt: „Bitte um Verzeihung, Mr Julian.“
+= Just after the hall. A minute, perhaps. Pell came in and lit the lamp by the piano. He said: “I beg your pardon, Mr Julian.”
+ich: Wofür?
+= What for?
+neffe: Das habe ich mich auch gefragt. Für den Donner, dachte ich. Er entschuldigt sich auch für Schnee.
+= I wondered about that too. For the thunder, I thought. He apologises for snow as well.
++thema pell wenn=thema:neffe_licht
+# Kennen Sie Pell gut?
+= Do you know Pell well?
+neffe: Er hat mir das Schleifenbinden beigebracht. An seinen eigenen Schuhen. Ich habe sie aneinandergebunden, und er ist trotzdem losgegangen, damit ich lache.
+= He taught me to tie my laces. On his own shoes. I tied them together, and he set off all the same, to make me laugh.
+Er dreht den Herzbuben um. Und wieder zurück.
+= He turns the jack of hearts over. And back again.
+neffe: Warum fragen Sie?
+= Why do you ask?
++thema daumen wenn=thema:aerztin_finger gibt=m_daumen_neffe
+# Darf ich Ihren Daumen haben?
+= May I have your thumb?
+neffe: Sieht aus wie eine Rennbahn. Außen herum, dreimal. Morgenröte wäre trotzdem falsch abgebogen.
+= Looks like a racetrack. All the way round, three times. Rosy Dawn would still have taken a wrong turn.
++zeige rm_silas_fenster
+neffe: Er war nicht in der Küche? Dann war er woanders. Pell ist immer irgendwo.
+= He wasn't in the kitchen? Then he was somewhere else. Pell is always somewhere.
+Er lacht. Dann hört er damit auf.
+= He laughs. Then he stops.
++zeige rm_putzbuch
+neffe: Das ist nur ein Haken. Jeder vergisst mal einen Haken. Ich habe mein Leben lang nichts anderes getan.
+= It's only a tick. Everybody forgets a tick now and then. I've done nothing else all my life.
++nichts
+neffe: Ich möchte gerade lieber nichts wissen. Geht das?
+= I'd rather not know anything just now. Is that all right?
+neffe: Fragen Sie Pell. Der weiß so etwas.
+= Ask Pell. He knows that sort of thing.
+@fakt f_lampe_salon aussage
+# Licht im Salon
+= Light in the drawing room
+Julian sagt: Eine Minute nach der Halle wurde es bei ihm hell. Pell sagte dabei: „Bitte um Verzeihung.“
+= Julian says: it got light where he was a minute after the hall. As he did so, Pell said: “I beg your pardon.”
+
+@gespraech witwe
+Lady Constance hat den Klavierdeckel geöffnet. Sie spielt nicht. Aber er ist offen.
+= Lady Constance has opened the lid of the piano. She isn't playing. But it is open.
+witwe: Ich lüfte ihn nur. Das Klavier auch.
+= I am only airing him. And the piano.
++thema schluessel
+# Der Schlüsselring in der Halle. Wann genau haben Sie ihn gehört?
+= The key ring in the hall. When exactly did you hear it?
+witwe: Kurz nach elf. Danach eine Tür, die sich Mühe gab. Und dann acht Takte lang nichts. Dann der Donner.
+= Just after eleven. Then a door that was making an effort. And then nothing for eight bars. Then the thunder.
+ich: Acht Takte?
+= Eight bars?
+witwe: Ich zähle in Takten. Es waren langsame.
+= I count in bars. They were slow ones.
++thema gegangen wenn=thema:witwe_schluessel
+# Ging er in Richtung Küche?
+= Did he go towards the kitchen?
+Sie legt den Kopf schief und hört noch einmal hin, eine ganze Nacht zurück.
+= She tilts her head and listens once more, a whole night back.
+witwe: Nein. Zur anderen Seite.
+= No. The other way.
+Auf der anderen Seite liegt nur eine einzige Tür.
+= On the other side there is only one door.
++thema daumen wenn=thema:aerztin_finger gibt=m_daumen_witwe
+# Darf ich Ihren Daumen haben?
+= May I have your thumb?
+witwe: Früher wollten die Leute nur Autogramme.
+= People used to want autographs.
++zeige rm_silas_licht
+witwe: Weiße Handschuhe. In diesem Haus trägt nur einer weiße Handschuhe.
+= White gloves. Only one person in this house wears white gloves.
+Sie schlägt eine Taste an, ganz leise. Es ist eine schwarze.
+= She strikes a key, very softly. It is a black one.
++zeige rm_ambrose
+witwe: Ich wohne seit einem Jahr hier. Ich habe ihn nie danach gefragt. Er mich auch nicht. Aber er durfte ja nicht.
+= I have lived here for a year. I never asked him. He never asked me either. But then he wasn't allowed to.
++nichts
+witwe: Das höre ich nicht. Und ich höre fast alles.
+= I can't hear that. And I hear almost everything.
+witwe: Ein falscher Ton. Versuchen Sie einen anderen.
+= A wrong note. Try another.
+
+// ---------------------------------------------------------------- Bibliothek
+
+@gespraech aerztin
+Doktor Marsh hat ein neues Türschild gemalt. Es ist noch feucht. Darauf steht: „Dr. Helena Marsh.“ Sie hält es weit von sich weg, um es besser zu sehen.
+= Doctor Marsh has painted a new sign for her door. It is still wet. It says: “Dr Helena Marsh.” She is holding it at arm's length to see it better.
+aerztin: Der Schwung am H ist übertrieben. Ich lasse ihn so.
+= The flourish on the H is too much. I'm leaving it.
++thema licht wenn=rm_silas_licht gibt=f_lampe_biblio
+# Wann wurde es bei Ihnen hell?
+= When did it get light in here?
+aerztin: Um dreiundzwanzig nach elf. Pell kam aus dem Salon, zündete die Lampe an und entschuldigte sich bei der Pflanze, weil er sie gestreift hatte.
+= At twenty-three minutes past eleven. Pell came in from the drawing room, lit the lamp and apologised to the plant because he had brushed against it.
+ich: Ging er dann ins Arbeitszimmer?
+= Did he go into the study then?
+aerztin: Er stand vor der Tür. Die Hand schon an der Klinke. Dann nahm er sie wieder weg und ging hinaus, wie er gekommen war.
+= He stood outside the door. His hand was already on the handle. Then he took it away again and went out the way he had come.
++thema finger wenn=rm_silas_licht
+# Kann man herausfinden, wem ein Fingerabdruck gehört?
+= Can one find out whose fingerprint it is?
+aerztin: Seit Kurzem vielleicht. Ein Herr in London sammelt Finger wie andere Leute Schmetterlinge. Er sagt, es gibt keine zwei gleichen.
+= Perhaps, as of late. A gentleman in London collects fingers the way other people collect butterflies. He says no two are the same.
+Sie legt sechs Karten auf den Tisch. Auf zweien ist schon ein Abdruck.
+= She lays six cards on the table. There is already a print on two of them.
+aerztin: Meiner. Und seiner. Ich habe ihn heute früh genommen. Er hat nicht widersprochen. Das war neu.
+= Mine. And his. I took it early this morning. He didn't argue. That was new.
+aerztin: Bringen Sie mir die anderen. Für das Pulver nehmen Sie Mehl, das ganz feine. Und einen weichen Pinsel.
+= Bring me the others. For powder use flour, the very finest. And a soft brush.
++thema kissen wenn=rm_sessel
+# Lag das Kissen schon unter seinem Kopf, als Sie kamen?
+= Was the cushion already under his head when you arrived?
+aerztin: Ja. Ich dachte, Pell hätte es ihm untergeschoben, als er ihn fand.
+= Yes. I thought Pell had put it there when he found him.
+ich: Hat er das gesagt?
+= Did he say that?
+aerztin: Er sagte, er habe nur die Klinke berührt.
+= He said he had touched nothing but the door handle.
++zeige rm_umgebettet
+aerztin: Wer jemandem wehtun will, legt ihm hinterher kein Kissen unter den Kopf.
+= Someone who wants to hurt a person doesn't put a cushion under his head afterwards.
+Sie nimmt den Zeigefinger vom Türschild. Er hat eine Delle in der Farbe hinterlassen.
+= She takes her finger off the sign. It has left a dent in the paint.
+aerztin: Oder doch. In der Medizin nennen wir das Reue. Es gibt kein Mittel dagegen.
+= Or perhaps he does. In medicine we call that remorse. There is no cure for it.
++zeige rm_keine_passt
+aerztin: Sechs Karten, und keine passt. Dann haben Sie eine zu wenig.
+= Six cards, and none of them fits. Then you are one card short.
++nichts
+aerztin: Das kann ich nicht untersuchen. Ich warte, bis es trocken ist.
+= I can't examine that. I'm waiting until it is dry.
+aerztin: Keine Diagnose. Nur ein Schulterzucken.
+= No diagnosis. Just a shrug.
+@fakt f_lampe_biblio aussage
+# Licht in der Bibliothek
+= Light in the library
+Doktor Marsh sagt: Um dreiundzwanzig nach elf kam Pell aus dem Salon. Vor dem Arbeitszimmer blieb er stehen, die Hand an der Klinke. Dann ging er fort.
+= Doctor Marsh says: at twenty-three minutes past eleven Pell came in from the drawing room. He stopped outside the study, his hand on the handle. Then he went away.
+
+@gespraech anwalt
+Mr Crane sitzt in der Bibliothek im Lesesessel und hat die Beine übereinandergeschlagen. Zwischen ihm und allen anderen ist sehr viel Platz.
+= Mr Crane is sitting in the reading chair in the library with his legs crossed. There is a great deal of room between him and everyone else.
+anwalt: Guten Morgen. Bitte seien Sie heute genau. Ich bin müde und würde sonst abkürzen.
+= Good morning. Please be precise today. I am tired, and might otherwise take short cuts.
++thema sessel wenn=rm_silas_licht gibt=rm_sessel
+# Wo genau war Lord Edmund, als Sie ins Arbeitszimmer kamen?
+= Where exactly was Lord Edmund when you entered the study?
+anwalt: In seinem Sessel. Aufrecht, die Hände auf den Lehnen, das Gesicht zum Feuer.
+= In his armchair. Upright, his hands on the armrests, his face towards the fire.
+ich: Sie sind ganz sicher? Er saß?
+= Are you quite sure? He was sitting?
+anwalt: Es war zwölf nach elf, das Feuer brannte, und er saß. Drei Tatsachen. Ich berechne nur zwei.
+= It was twelve minutes past eleven, the fire was burning, and he was sitting. Three facts. I shall only charge for two.
++thema tuer wenn=thema:anwalt_sessel gibt=rm_leise_tuer
+# War noch jemand im Zimmer?
+= Was anyone else in the room?
+anwalt: Nein.
+= No.
+Er wartet. Du wartest auch. Du hast dazugelernt.
+= He waits. You wait too. You have learnt a thing or two.
+ich: Haben Sie jemanden gehört?
+= Did you hear anyone?
+anwalt: Ah. Ja. Als ich durch die eine Tür eintrat, schloss jemand die andere. Die zur Halle. Man hörte es kaum. Es war die höflichste Tür, die ich je gehört habe.
+= Ah. Yes. As I came in through one door, somebody closed the other. The one to the hall. One could barely hear it. It was the politest door I have ever heard.
++thema genommen wenn=thema:anwalt_tuer
+# Haben Sie etwas aus dem Zimmer mitgenommen?
+= Did you take anything from the room?
+Mr Crane sieht zum Fenster hinaus. Der Garten ist sehr grün.
+= Mr Crane looks out of the window. The garden is very green.
+anwalt: Diese Frage beantworte ich nicht.
+= I am not going to answer that question.
+ich: Das ist auch eine Antwort.
+= That is an answer too.
+anwalt: Nein. Es ist eine Lücke. Füllen Sie sie nicht zu früh.
+= No. It is a gap. Don't fill it too soon.
++thema gerufen wenn=thema:anwalt_sessel
+# Lord Edmund war tot, und Sie haben niemanden gerufen?
+= Lord Edmund was dead, and you called nobody?
+anwalt: Ich habe angenommen, dass man ihn finden wird. Man fand ihn. Achtundzwanzig Minuten später.
+= I assumed he would be found. He was found. Twenty-eight minutes later.
+Er sagt es ohne jede Scham. Du merkst dir, dass man so etwas so sagen kann.
+= He says it without any shame. You make a note that such a thing can be said in such a way.
++thema daumen wenn=thema:aerztin_finger gibt=m_daumen_anwalt
+# Darf ich Ihren Daumen haben?
+= May I have your thumb?
+anwalt: Selbstverständlich. Er war überall dort, wo ich es gesagt habe.
+= Of course. It has been everywhere I said it was.
++thema weste wenn=g_rm_crane_laut,gruss:anwalt
+# Tragen Sie heute das Taschentuch für Donnerstag?
+= Are you wearing Thursday's handkerchief today?
+anwalt: Sie haben gestern alle zum Lachen gebracht. Das war geschickt. Seitdem hört mir keiner mehr zu.
+= You made everyone laugh yesterday. That was skilful. Nobody has listened to me since.
++thema dank wenn=g_rm_crane_still,gruss:anwalt
+# Sie sehen zufrieden aus.
+= You look pleased.
+anwalt: Sie haben gestern eine Frage nicht gestellt. Ich habe es bemerkt. Das können nicht viele.
+= There was a question you didn't ask yesterday. I noticed. Not many people can do that.
+Es ist ein Lob. Es fühlt sich an wie ein nasser Kragen.
+= It is a compliment. It feels like a wet collar.
++zeige rm_silas_fenster
+anwalt: Sieh an. Dann fehlt jetzt jemand in der Küche. Ich hätte Ihnen sagen können, dass das Silber leise war.
+= Well, well. So now somebody is missing from the kitchen. I could have told you that the silver was very quiet.
++zeige rm_umgebettet
+anwalt: Er lag am Ende also woanders als am Anfang. Das ist bei Papieren auch oft so.
+= So he ended up somewhere other than where he began. The same thing often happens with papers.
++nichts
+anwalt: Das war keine Frage.
+= That was not a question.
+anwalt: Ungenau. Versuchen Sie es noch einmal.
+= Imprecise. Try again.
+@fakt rm_sessel aussage bleibt
+# Um zwölf nach elf saß er noch
+= At twelve minutes past eleven he was still sitting
+Mr Crane sagt: Lord Edmund saß aufrecht in seinem Sessel, das Gesicht zum Feuer. Gefunden wurde er auf dem Teppich vor dem Kamin.
+= Mr Crane says: Lord Edmund was sitting upright in his armchair, his face towards the fire. He was found on the carpet in front of the fireplace.
+@fakt rm_leise_tuer aussage bleibt
+# Die höflichste Tür
+= The politest door
+Als Mr Crane das Arbeitszimmer betrat, schloss jemand die Tür zur Halle. So leise, dass man es kaum hörte.
+= As Mr Crane entered the study, somebody closed the door to the hall. So quietly that one could barely hear it.
+
+@stelle lesetisch ort=table_4_3 wenn=thema:aerztin_finger
+# Die Karten von Doktor Marsh
+= Doctor Marsh's cards
+Sechs Karten, sechs Namen. In der Ecke hat Doktor Marsh Platz gelassen für „Besondere Merkmale“. Bei Julian steht schon etwas. Es ist ein Pferd.
+= Six cards, six names. Doctor Marsh has left room in the corner for “Distinguishing marks”. There is already something on Julian's. It is a horse.
+
+// ---------------------------------------------------------------- Arbeitszimmer
+
+@stelle schreibtisch ort=desk_12_3 wenn=thema:aerztin_finger
+# Lord Edmunds Schreibtisch
+= Lord Edmund's desk
+Das Tintenfass liegt noch auf der Seite. Es ist aus Glas und so schwer wie ein Bügeleisen. Rundherum ist die Tinte trocken geworden.
+= The inkwell is still lying on its side. It is made of glass and as heavy as a flat iron. The ink around it has dried.
++griff tintenfass wenn=m_daumen_zofe,m_daumen_neffe,m_daumen_witwe,m_daumen_anwalt raetsel=r_tinte gibt=rm_keine_passt
+# Das Tintenfass mit Mehl einstäuben
+= Dust the inkwell with flour
+Jemand hat das Tintenfass gepackt und aufrichten wollen. Mitten in so einer Nacht. Und dann hat er es doch liegen lassen.
+= Somebody took hold of the inkwell and tried to stand it up. In the middle of a night like that. And then he left it lying there after all.
+Wer kann an nichts Umgefallenem vorbeigehen? Dir fällt nur einer ein.
+= Who can't walk past anything that has fallen over? You can think of only one person.
+@raetsel r_tinte art=handgriff
+# Blaue Finger
+= Blue fingers
+Sichere die Abdrücke auf dem Glas und vergleiche sie.
+= Lift the prints from the glass and compare them.
+$ handgriff: "abdruck"
+$ ding: "tintenfass"
+$ pulver: "weiss"
+$ grund: "schreibtisch"
++abdruck eigner x=30 y=60 person=edmund
+# Zeigefinger, vorn am Glas
+= Index finger, on the front of the glass
+Lord Edmund. Er hat hundertmal hier eingetaucht.
+= Lord Edmund. He dipped his pen in here a hundred times.
++abdruck fremder x=68 y=38 person=butler
+# Daumen, oben am Rand
+= Thumb, up on the rim
+Kräftig und ruhig, mit blauer Tinte in jeder Rille. Er gehört zu niemandem auf diesen Karten.
+= Strong and steady, with blue ink in every ridge. It belongs to nobody on these cards.
++karte edmund
+# Lord Edmund
+= Lord Edmund
+Hat nicht widersprochen
+= Didn't argue
++karte witwe
+# Lady Constance
+= Lady Constance
+Früher nur Autogramme
+= Used to be autographs
++karte neffe
+# Julian
+= Julian
+Eine Rennbahn
+= A racetrack
++karte anwalt
+# Mr Crane
+= Mr Crane
+Sehr schmal
+= Very narrow
++karte aerztin
+# Doktor Marsh
+= Doctor Marsh
+Riecht nach Karbol
+= Smells of carbolic
++karte zofe
+# Tilly
+= Tilly
+Mit Narbe
+= With a scar
++frage
+Zu wem gehört dieser Abdruck?
+= Whose print is this?
++ende
+Einer ist von Lord Edmund. Der andere passt auf keine der sechs Karten.
+= One is Lord Edmund's. The other matches none of the six cards.
+? Vergleiche die Mitte des Musters: Schleife, Wirbel oder Bogen.
+= Compare the centre of the pattern: loop, whorl or arch.
+? Wenn wirklich keine Karte passt, ist auch das eine Antwort.
+= If none of the cards really fits, that is an answer too.
+@fakt rm_keine_passt gedanke bleibt
+# Keine Karte passt
+= None of the cards fits
+Die blauen Finger gehören zu keinem der sechs. Silas' Daumen ist breiter als die ganze Karte, und Mrs Hobbs hat keine Rillen mehr. Es fehlt nur einer.
+= The blue fingers belong to none of the six. Silas's thumb is wider than the whole card, and Mrs Hobbs has no ridges left. Only one person is missing.
+
+@stelle sessel ort=armchair_15_4 wenn=rm_sessel
+# Der leere Sessel
+= The empty armchair
+Hier saß er. In der Rückenlehne ist eine Mulde, die genau so groß ist wie er. Das Kissen fehlt.
+= This is where he was sitting. There is a hollow in the back of the chair, exactly his size. The cushion is missing.
++griff teppich raetsel=r_teppich gibt=rm_umgebettet
+# Den Teppich bis zum Kamin absuchen
+= Search the carpet as far as the fireplace
+Jemand hat ihn aus dem Sessel gehoben, bis vor das Feuer getragen und hingelegt. Nicht gezogen. Getragen, so gut es ging.
+= Somebody lifted him out of the armchair, carried him to the fire and laid him down. Didn't drag him. Carried him, as best they could.
+@raetsel r_teppich art=handgriff
+# Vom Sessel zum Kamin
+= From the armchair to the fireplace
+Was ist zwischen zwölf nach elf und zwanzig vor zwölf hier geschehen?
+= What happened here between twelve minutes past and twenty to twelve?
+$ handgriff: "nahaufnahme"
+$ grund: "teppich"
+$ licht: "dunkel"
++fund spur was=schleifspur x=40 y=44 gross=1.8 dreh=12 sicht=lampe
+# Zwei flache Streifen
+= Two faint stripes
+Nur die Fersen haben den Boden berührt. Wer ihn trug, hatte es nicht eilig. In der Mitte hat er einmal abgesetzt.
+= Only the heels touched the floor. Whoever carried him was in no hurry. Halfway, he put him down once.
++fund kissen was=kissen x=80 y=30 gross=1.6 dreh=6 sicht=offen
+# Das Kissen aus dem Sessel
+= The cushion from the armchair
+Es liegt unter seinem Kopf. Jemand hat es vorher aufgeschüttelt.
+= It is under his head. Somebody plumped it up first.
++fund knopf was=handabdruck x=62 y=72 gross=1.4 sicht=lampe
+# Ein Knie und eine Hand
+= A knee and a hand
+Hier hat jemand neben ihm gekniet. Eine ganze Weile, so tief ist der Abdruck.
+= Somebody was kneeling here beside him. For quite a while, the mark is so deep.
++ding was=buch x=14 y=20 dreh=-14
+„Hundert gute Gespräche mit dem eigenen Sohn.“ Das Lesezeichen steckt noch immer auf Seite drei.
+= “One Hundred Good Conversations with Your Own Son.” The bookmark is still at page three.
++ding was=fleck x=22 y=70 gross=1.1
+Tee. Er ist bis hierher getropft.
+= Tea. It dripped all the way over here.
+? Halte die Lampe flach. Der Teppich merkt sich jeden Schritt.
+= Hold the lamp low. The carpet remembers every step.
+! Zwei Streifen, ein Kissen, ein Knie. So räumt niemand etwas weg. So deckt man jemanden zu.
+= Two stripes, a cushion, a knee. That isn't how you clear something away. That is how you tuck somebody in.
+@fakt rm_umgebettet ding bleibt
+# Jemand hat ihn hingelegt
+= Somebody laid him down
+Jemand kam zurück, trug Lord Edmund vom Sessel vor das Feuer und schob ihm ein Kissen unter den Kopf. Danach kniete er lange neben ihm.
+= Somebody came back, carried Lord Edmund from the armchair to the fire and slipped a cushion under his head. Then he knelt beside him for a long time.
+
+@stelle edmund ort=bei_edmund wenn=rm_umgebettet
+# Lord Edmund
+= Lord Edmund
+Die Decke mit den Raben ist an den Seiten festgesteckt, wie man es bei Kindern macht. Gestern Nacht war sie das noch nicht.
+= The blanket with the ravens has been tucked in at the sides, the way it is done for children. It wasn't last night.
+Neben ihm steht auf einem Teller ein Ei. Vier Minuten, noch warm.
+= Beside him on a plate stands an egg. Four minutes, still warm.
+
+// ---------------------------------------------------------------- Pell vor der Dunkelheit
+
+@gespraech butler
+Pell räumt das Frühstück ab. Er tut es langsamer als sonst. Auf dem Tablett steht noch die zweite Tasse.
+= Pell is clearing away the breakfast. He is doing it more slowly than usual. The second cup is still on the tray.
+butler: Haben Sie gut geruht? Verzeihen Sie. Natürlich nicht.
+= Did you sleep well? Forgive me. Of course not.
++thema kueche wenn=rm_silas_fenster
+# Wo waren Sie beim Donner?
+= Where were you at the thunder?
+butler: In der Küche. Beim Silber.
+= In the kitchen. With the silver.
+Er hat es schon einmal gesagt, mit genau denselben Worten. Wie etwas, das man auswendig gelernt hat.
+= He has said it before, in exactly the same words. Like something learnt by heart.
++thema arbeitszimmer wenn=f_lampe_biblio
+# Warum haben Sie im Arbeitszimmer kein Licht gemacht?
+= Why did you not light the lamp in the study?
+Pell stellt einen Teller auf einen anderen. Man hört nicht das Geringste.
+= Pell puts one plate on top of another. You don't hear the slightest sound.
+butler: Es war kein Licht nötig.
+= No light was needed.
++thema daumen wenn=thema:aerztin_finger gibt=rm_handschuhe
+# Darf ich Ihren Daumen haben?
+= May I have your thumb?
+Er sieht auf seine Hände. Die Handschuhe sind sehr weiß. Sie sind so weiß wie neue.
+= He looks at his hands. The gloves are very white. They are as white as new ones.
+butler: Ich nehme sie im Dienst nicht ab. Wenn Sie erlauben.
+= I do not take them off on duty. If you will permit me.
++thema rose wenn=rm_laterne
+# Eine schöne Rose.
+= A beautiful rose.
+butler: Silas hat sie gebracht. Er behauptet, sie sei von selbst abgefallen.
+= Silas brought it. He claims it fell off by itself.
+Er dreht das Glas, bis sie zum Fenster sieht.
+= He turns the glass until the rose is facing the window.
++zeige rm_silas_fenster
+butler: Silas hat gute Augen.
+= Silas has good eyes.
+Mehr sagt er nicht. Es klingt nicht wie ein Widerspruch.
+= He says no more than that. It doesn't sound like a contradiction.
++zeige rm_putzbuch
+butler: Ein Buch muss stimmen. Sonst kann man es gleich lassen.
+= A book has to be right. Otherwise there is no point in keeping one.
++zeige rm_umgebettet
+Pell hört auf abzuräumen.
+= Pell stops clearing the table.
+butler: Der Boden vor dem Kamin ist der wärmste Platz im Haus.
+= The floor in front of the fireplace is the warmest spot in the house.
++nichts
+butler: Darf ich erst die Tassen hinaustragen?
+= May I take the cups out first?
+butler: Ich habe dazu nichts vorbereitet.
+= I have prepared nothing on that subject.
+@fakt rm_handschuhe aussage amRand bleibt
+# Sehr weiße Handschuhe
+= Very white gloves
+Pell will seine Handschuhe nicht ausziehen. Es ist ein ganz neues Paar.
+= Pell will not take off his gloves. They are a brand new pair.
+
+// ---------------------------------------------------------------- Lampen löschen
+
+@ding lamp_8_1 gibt=m_aus_biblio
+Die Lampe in der Bibliothek geht mit einem kleinen Seufzer aus. Doktor Marsh malt im Halbdunkel weiter.
+= The lamp in the library goes out with a little sigh. Doctor Marsh carries on painting in the half dark.
+@ding lamp_15_1 gibt=m_aus_arbeit
+Du löschst die Lampe im Arbeitszimmer. Jetzt ist da nur noch das Feuer. Du verstehst, warum Pell hier kein Licht machen wollte.
+= You put out the lamp in the study. Now there is only the fire. You understand why Pell didn't want to light a lamp in here.
+@ding lamp_1_8 gibt=m_aus_salon
+Die Lampe am Klavier wehrt sich ein bisschen. Dann nimmt sie sich zusammen und geht aus.
+= The lamp by the piano puts up a bit of a fight. Then it pulls itself together and goes out.
+@ding lamp_28_8 gibt=m_aus_saal
+Die große Lampe im Speisesaal verlischt. Auf der Tafel glänzt noch eine Weile das Silber.
+= The big lamp in the dining room goes out. For a while the silver goes on gleaming on the table.
+
+@ereignis e_dunkel wenn=rm_lampenweg,rm_speisesaal,rm_umgebettet,rm_keine_passt,rm_putzbuch,rm_leise_tuer,m_aus_biblio,m_aus_arbeit,m_aus_salon,m_aus_saal zeit=nacht zu=am_treppenaufgang
+# Noch einmal zehn nach elf
+= Ten past eleven once more
+Du bittest alle in die Halle. Silas und Tilly ziehen die Vorhänge zu, bis kein Streifen Morgen mehr hereinkommt.
+= You ask everyone into the hall. Silas and Tilly draw the curtains until not a strip of morning gets in.
+ich: Wir machen es noch einmal. Jeder geht genau dorthin, wo er beim Donner war. Und bleibt dort zehn Minuten.
+= We are going to do it again. Everyone goes exactly where they were at the thunder. And stays there for ten minutes.
+neffe: Und wer ist der Donner?
+= And who's going to be the thunder?
+Mrs Hobbs hält ein Backblech hoch. Es stellt sich heraus, dass sie sehr begabt ist.
+= Mrs Hobbs holds up a baking tray. It turns out that she is highly gifted.
+Dann ist es schwarz. Türen gehen, Dielen knarren. Oben zählt Lady Constance laut die Takte. Du stehst mit einer Kerze am Hallentisch und wartest, bis jeder an seinem Platz ist.
+= Then it is black. Doors open and close, boards creak. Upstairs Lady Constance is counting the bars out loud. You stand at the hall table with a candle and wait until everyone is in place.
++personen witwe=- zofe=- neffe=am_kartentisch aerztin=bei_aerztin anwalt=am_lesesessel koechin=am_speiseschrank gaertner=an_der_geraetekiste butler=-
+
+@raetsel r_zehn art=handgriff
+# Zehn Minuten Dunkelheit
+= Ten minutes of darkness
+Stell nach, wer wann wo war. Fang beim Donner an.
+= Act out who was where, and when. Begin with the thunder.
+$ handgriff: "tathergang"
+$ figuren: ["edmund", "butler", "anwalt"]
+$ tuer: "vor_dem_portal"
++platz sessel x=14.5 y=4.5
+# Sessel
+= Armchair
++platz kamin ort=bei_edmund
+# Kamin
+= Fireplace
++platz bibliothek ort=bei_aerztin
+# Bibliothek
+= Library
++platz halle ort=an_der_standuhr
+# Halle
+= Hall
++platz schrank ort=am_geschirrschrank
+# Geschirrschrank
+= China cupboard
++aussagen
+- Doktor Marsh: „Wer es war, stand vor ihm. Er blieb sitzen, bis zuletzt.“
+= Doctor Marsh: “Whoever it was stood in front of him. He stayed in his seat until the end.”
+- Der Kaminsims: Dort lag am Abend der silberne Brieföffner.
+= The mantelpiece: that is where the silver letter opener lay in the evening.
+- Mr Crane: „Als ich eintrat, saß er im Sessel. Jemand schloss gerade die Tür zur Halle.“
+= Mr Crane: “When I came in, he was sitting in the armchair. Somebody was just closing the door to the hall.”
+- Lady Constance: „Der Schlüsselring ging nicht zur Küche. Er ging zur anderen Seite.“
+= Lady Constance: “The key ring didn't go towards the kitchen. It went the other way.”
+- Silas: „Das kleine Licht war am Geschirrschrank. Da brannten in der Halle schon die Lampen.“
+= Silas: “The little light was by the china cupboard. By then the lamps in the hall were lit.”
+- Der Teppich: Jemand trug Lord Edmund vom Sessel vor den Kamin und kniete neben ihm.
+= The carpet: somebody carried Lord Edmund from the armchair to the fireplace and knelt beside him.
++moment 23:10 edmund=sessel anwalt=bibliothek butler=kamin
+Der Donner. Im ganzen Haus geht das Licht aus.
+= The thunder. The lights go out all over the house.
+! edmund: Doktor Marsh ist sicher: Er saß.
+= Doctor Marsh is certain: he was sitting.
+! anwalt: Doktor Marsh hörte seine Knie erst nach dem Donner.
+= Doctor Marsh didn't hear his knees until after the thunder.
+! butler: In der Küche war niemand. Am Geschirrschrank war es noch dunkel. Jemand stand vor Lord Edmund, dort, wo der Brieföffner lag.
+= There was nobody in the kitchen. It was still dark by the china cupboard. Somebody was standing in front of Lord Edmund, where the letter opener lay.
++moment 23:12 edmund=sessel anwalt=kamin butler=halle
+Mr Crane tritt ein. Eine Tür schließt sich.
+= Mr Crane enters. A door closes.
+! edmund: Mr Crane sah ihn im Sessel sitzen.
+= Mr Crane saw him sitting in the armchair.
+! anwalt: Er stand vor Lord Edmund und sprach ihn an.
+= He stood in front of Lord Edmund and spoke to him.
+! butler: Jemand schloss von außen die Tür zur Halle. Sehr leise.
+= Somebody closed the door to the hall from the outside. Very quietly.
++moment 23:20 edmund=sessel anwalt=bibliothek butler=halle
+Die erste Lampe geht wieder an.
+= The first lamp comes back on.
+! edmund: Noch hat ihn niemand hingelegt.
+= Nobody has laid him down yet.
+! anwalt: Neun Minuten, dann setzte er sich wieder.
+= Nine minutes, then he sat down again.
+! butler: Tilly sah, wo es zuerst hell wurde.
+= Tilly saw where it got light first.
++moment 23:25 edmund=sessel anwalt=bibliothek butler=schrank
+Silas dreht sich an der Gerätekiste um.
+= By the tool chest, Silas turns round.
+! butler: Silas sah das kleine Licht. Und das kleine Licht sah Silas.
+= Silas saw the little light. And the little light saw Silas.
++moment 23:35 edmund=kamin butler=kamin anwalt=bibliothek liegt=edmund geduckt=butler
+Das ganze Haus ist hell. Nur im Arbeitszimmer brennt keine Lampe.
+= The whole house is lit. Only in the study is no lamp burning.
+! edmund: Der Teppich erzählt, wohin er getragen wurde.
+= The carpet tells you where he was carried.
+! butler: Jemand hat lange neben ihm gekniet.
+= Somebody knelt beside him for a long time.
++ende
+Es gibt nur einen, der überall dort gewesen sein kann. Du hast es seit Stunden gewusst. Jetzt steht es da.
+= There is only one person who can have been in all those places. You have known it for hours. Now there it is.
+@fakt rm_zehn_minuten gedanke bleibt
+# Wer um zehn nach elf bei Lord Edmund war
+= Who was with Lord Edmund at ten past eleven
+Pell war nicht in der Küche. Er stand vor Lord Edmund, als es donnerte. Er ging durch die Halle, zündete die Lampen an und kam dann noch einmal zurück.
+= Pell was not in the kitchen. He was standing in front of Lord Edmund when it thundered. He went out through the hall, lit the lamps and then came back once more.
+
+@ereignis e_licht wenn=rm_zehn_minuten zeit=tag zu=am_treppenaufgang
+# Jeder an seinem Platz
+= Everyone in their place
+Oben ruft Lady Constance: Das waren zehn Minuten! Die Vorhänge gehen auf. Der Morgen fällt herein und stolpert über alle Möbel.
+= Upstairs Lady Constance calls out: That was ten minutes! The curtains open. The morning tumbles in and trips over all the furniture.
+Mrs Hobbs kommt aus der Küche gelaufen, mit dem Backblech unter dem Arm.
+= Mrs Hobbs comes running out of the kitchen with the baking tray under her arm.
+koechin: Er war nicht bei mir. Ich hab gewartet. Er ist gar nicht gekommen.
+= He wasn't with me. I waited. He never came.
+Die Tür zum Arbeitszimmer steht offen. Darin steht Pell, einen Schritt vor dem leeren Sessel, die Hände auf dem Rücken.
+= The door to the study is open. Pell is standing inside, one step in front of the empty armchair, his hands behind his back.
+Jeder geht genau dorthin, wo er beim Donner war. Das hast du gesagt. Und in dreißig Jahren hat Pell nicht eine Anweisung falsch ausgeführt.
+= Everyone goes exactly where they were at the thunder. That is what you said. And in thirty years Pell has never once carried out an order wrongly.
++personen butler=13.5/5.5 witwe=bei_witwe zofe=am_treppenaufgang neffe=am_laeufer koechin=an_der_garderobe gaertner=vor_dem_portal aerztin=bei_aerztin anwalt=am_lesesessel
+
+// ---------------------------------------------------------------- Verhör
+
+@verhoer v_pell person=butler wenn=ereignis:e_licht gibt=rm_pell_kueche,rm_an_seinen_platz geduld=6
+# Pell
+= Pell
++runde
+? Jemand hat durch das Küchenfenster gesehen.
+= Somebody looked through the kitchen window.
+Du schließt die Tür hinter dir. Erst die Klinke nach unten, dann die Tür. Sie weint ein bisschen.
+= You close the door behind you. First the handle down, then the door. It cries a little.
+ich: Pell. Wo waren Sie beim Donner?
+= Pell. Where were you at the thunder?
+++satz bricht=rm_silas_fenster,rm_laterne,rm_speisesaal
+# In der Küche. Beim Silber.
+= In the kitchen. With the silver.
+> butler: So steht es im Tagesplan. Elf Uhr: Silber polieren, Küche.
+= So it says in the schedule. Eleven o'clock: polish the silver, kitchen.
+! ich: Silas stand am Fenster. Er hat geklopft. Zweimal kurz.
+= Silas was at the window. He knocked. Two short ones.
+! butler: Er hat es auf der Brust. Er soll nicht im Regen stehen.
+= He has a weak chest. He ought not to stand in the rain.
+! ich: Sie stehen auch jetzt nicht in der Küche, Pell.
+= You aren't standing in the kitchen now either, Pell.
+! Er sieht sich um, als fiele es ihm erst jetzt auf.
+= He looks around as if he were only now noticing it.
+++satz
+# Seine Lordschaft wünschte um Mitternacht Mr Crane zu sehen.
+= His Lordship wished to see Mr Crane at midnight.
+> butler: Ich hätte ihn hereingeführt. Ich hatte mir den Satz schon zurechtgelegt.
+= I would have shown him in. I had already prepared the words.
+++satz
+# Das Licht ging aus. Der Donner war sehr laut.
+= The lights went out. The thunder was very loud.
+> butler: Man hörte nichts anderes. Gar nichts.
+= One heard nothing else. Nothing at all.
++runde
+? Er kann dich anlügen, aber nicht sein Buch.
+= He can lie to you, but not to his book.
+butler: Ich habe an diesem Abend alles erledigt, was zu erledigen war.
+= That evening I did everything there was to be done.
+++satz bricht=rm_putzbuch,f_loeffel_stumpf,f_nein
+# Um elf habe ich die Löffel poliert.
+= At eleven I polished the spoons.
+> butler: Zwölf Löffel. Man reibt immer in dieselbe Richtung.
+= Twelve spoons. One always rubs in the same direction.
+! ich: In Ihrem Buch steht: Löffel, nein.
+= Your book says: spoons, no.
+! butler: In das Buch schreibe ich nichts Falsches.
+= I write nothing false in the book.
+! ich: Und mir erzählen Sie es?
+= And yet you tell it to me?
+! butler: Sie sind kein Buch.
+= You are not a book.
+! Es ist keine Frechheit. Es klingt, als täte es ihm leid.
+= It isn't insolence. He sounds as if he were sorry.
+++satz gibt=rm_neues_paar
+# Ich trage im Dienst immer Handschuhe.
+= I always wear gloves on duty.
+> butler: Immer. Dieses Paar seit Mitternacht.
+= Always. This pair since midnight.
+++satz
+# Ich habe die Vorhänge zugezogen, wie jeden Abend.
+= I drew the curtains, as I do every evening.
+> butler: Zweiundzwanzig Paar. Man fängt im Osten an.
+= Twenty-two pairs. One begins in the east.
++runde
+? Zwischen Bibliothek und Küche fehlen sieben Minuten.
+= Seven minutes are missing between the library and the kitchen.
+ich: Dann haben Sie die Lampen angezündet.
+= Then you lit the lamps.
+++satz
+# Zuerst die Halle. Es war ja dunkel.
+= The hall first. It was dark, after all.
+> butler: Mit den ersten drei Streichhölzern ging es nicht. Meine Finger waren nass.
+= The first three matches were no good. My fingers were wet.
+++satz bricht=rm_lampenweg,rm_silas_licht,rm_speisesaal
+# Danach ging ich ohne Umweg von Lampe zu Lampe, bis in die Küche.
+= After that I went from lamp to lamp, straight to the kitchen, without a detour.
+> butler: Ein Butler macht keine Umwege.
+= A butler makes no detours.
+! ich: Um fünf vor halb zwölf brannte am Geschirrschrank eine Kerze. Jemand hielt die Hand davor.
+= At twenty-five past eleven a candle was burning by the china cupboard. Somebody was holding a hand in front of it.
+! butler: Ich habe etwas an seinen Platz gelegt.
+= I put something back in its place.
+! ich: Was?
+= What?
+! butler: Silber gehört zu Silber.
+= Silver belongs with silver.
+++satz
+# Vor dem Arbeitszimmer bin ich stehen geblieben.
+= I stopped outside the study.
+> butler: Ich wollte fragen, ob noch etwas gewünscht wird. Das frage ich immer.
+= I wanted to ask if anything further was required. I always ask that.
++runde
+? Lord Edmund saß im Sessel. Und dann nicht mehr.
+= Lord Edmund was sitting in the armchair. And then he wasn't.
+Das Feuer ist fast heruntergebrannt. Pell sieht hin. Man merkt, wie gern er nachlegen würde.
+= The fire has almost burned down. Pell looks at it. You can tell how much he would like to put on another log.
+++satz
+# Um zwanzig vor zwölf klopfte ich an diese Tür.
+= At twenty to twelve I knocked at this door.
+> butler: Zweimal. Es muss alles seine Ordnung haben.
+= Twice. Everything must be done properly.
+++satz bricht=rm_umgebettet,rm_sessel,rm_leise_tuer,f_klinke,rm_keine_passt
+# Da sah ich ihn zum ersten Mal, seit ich den Tee gebracht hatte.
+= That was the first time I had seen him since I brought the tea.
+> butler: Zehn Uhr. Ein Stück Zucker, keine Milch.
+= Ten o'clock. One lump of sugar, no milk.
+! ich: Um zwölf nach elf saß er noch in diesem Sessel. Jemand hat ihn später vor das Feuer gelegt. Mit einem Kissen. Er hat es vorher aufgeschüttelt.
+= At twelve minutes past eleven he was still sitting in this armchair. Later somebody laid him down in front of the fire. With a cushion. He plumped it up first.
+! Pell sagt nichts. Es ist nicht das Schweigen von jemandem, der etwas versteckt. Es ist das von jemandem, der ein volles Tablett trägt.
+= Pell says nothing. It isn't the silence of someone hiding something. It is the silence of someone carrying a full tray.
+! butler: Er saß so schief. Er mochte es nicht, wenn etwas schief saß.
+= He was sitting so crooked. He did not like things to be crooked.
+++satz
+# Er lag vor dem Kamin.
+= He was lying in front of the fireplace.
+> butler: Es ist der wärmste Platz im Haus.
+= It is the warmest spot in the house.
++falsch
+butler: Das ist richtig. Aber es ist nicht das, was Sie meinen.
+= That is correct. But it is not what you mean.
+butler: Verzeihen Sie. Ich glaube, Sie haben sich in der Schublade geirrt.
+= Forgive me. I believe you have opened the wrong drawer.
++abbruch
+Pell bittet um Erlaubnis, das Fenster zu öffnen. Er öffnet es, schließt es wieder und stellt sich genau an dieselbe Stelle. Du fängst noch einmal an.
+= Pell asks permission to open the window. He opens it, closes it again and goes back to exactly the same spot. You start again.
++ende
+ich: Sie waren nicht in der Küche.
+= You were not in the kitchen.
+butler: Nein.
+= No.
+Es ist nur ein Wort. Aber er sagt es, als stellte er etwas Schweres ab.
+= It is only one word. But he says it as if he were putting down something heavy.
+ich: Dann sagen Sie mir, was geschehen ist.
+= Then tell me what happened.
+butler: Es ist noch nicht abgeräumt. Ich habe noch nie einen Raum verlassen, in dem Geschirr stand. Wenn ich das zu Ende bringen dürfte.
+= The table has not been cleared. I have never left a room with dishes standing in it. If I might finish that.
+Du solltest nein sagen. Aber rundherum ist Wasser, und im ganzen Haus hört man die Tassen warten.
+= You ought to say no. But there is water on all sides, and all over the house you can hear the cups waiting.
+ich: Eine Stunde.
+= One hour.
+butler: Ich danke Ihnen. Die Tassen gehen schnell.
+= Thank you. The cups won't take long.
+@fakt rm_pell_kueche aussage bleibt
+# „Nein“
+= “No”
+Pell gibt zu, dass er beim Donner nicht in der Küche war. Mehr sagt er noch nicht. Er möchte erst das Geschirr abräumen.
+= Pell admits that he wasn't in the kitchen at the thunder. He won't say any more yet. He would like to clear the table first.
+@fakt rm_an_seinen_platz aussage bleibt
+# „Silber gehört zu Silber“
+= “Silver belongs with silver”
+Um fünf vor halb zwölf hat Pell im Speisesaal etwas an seinen Platz gelegt. Was, sagt er nicht.
+= At twenty-five past eleven Pell put something back in its place in the dining room. He won't say what.
+@fakt rm_neues_paar aussage amRand bleibt
+# Seit Mitternacht ein neues Paar
+= A new pair since midnight
+Pell hat um Mitternacht die Handschuhe gewechselt. Wo ist das alte Paar?
+= Pell changed his gloves at midnight. Where is the old pair?
+
+// ---------------------------------------------------------------- Die Wahl
+
+@ereignis e_wahl wenn=verhoer:v_pell
+# Julian in der Tür
+= Julian in the doorway
+Pell trägt ein leeres Tablett hinaus. In der Halle treten alle zur Seite, als käme etwas sehr Zerbrechliches vorbei.
+= Pell carries out an empty tray. In the hall everyone steps aside, as if something very fragile were passing.
+Nur Julian bleibt stehen. Er hat den Herzbuben noch in der Hand. Er sieht dich an wie jemand, der die Karte schon kennt und trotzdem hofft.
+= Only Julian stays where he is. He still has the jack of hearts in his hand. He looks at you like somebody who already knows the card and is hoping all the same.
+neffe: Sie wissen es. Oder? Sie wissen, wer es war.
+= You know. Don't you? You know who it was.
++wahl
+# Was sagst du ihm?
+= What do you tell him?
+++option ganz gibt=g_rm_julian_ganz
+# Die ganze Wahrheit, auch wenn sie wehtut.
+= The whole truth, even if it hurts.
+ich: Pell war bei ihm, als es donnerte. Ich weiß noch nicht, warum. Aber er war es, Julian.
+= Pell was with him when it thundered. I don't know why yet. But it was him, Julian.
+Julian nickt sehr oft. Dann bückt er sich und bindet sich die Schuhe, mit einer doppelten Schleife. Er braucht dafür lange.
+= Julian nods a great many times. Then he bends down and ties his shoelaces in a double bow. It takes him a long time.
+neffe: Danke, dass Sie nicht drum herumgeredet haben. Das machen hier sonst alle.
+= Thanks for not beating about the bush. Everyone else here does.
+++option halb gibt=g_rm_julian_halb
+# Nur die Hälfte. Er hat genug für heute.
+= Only half. He has had enough for one day.
+ich: Ich weiß, wer nicht dort war, wo er sagt. Mehr kann ich noch nicht beweisen.
+= I know who wasn't where he says he was. I can't prove more than that yet.
+Es ist wahr. Jedes Wort. Julian atmet auf und lächelt sogar ein wenig.
+= It is true. Every word. Julian breathes out and even smiles a little.
+Hinter ihm in der Bibliothek blättert Mr Crane eine Seite um. Er sieht nicht auf. Aber er nickt.
+= Behind him in the library Mr Crane turns a page. He doesn't look up. But he nods.
+
+@bericht wenn=wahl:e_wahl=ganz|wahl:e_wahl=halb
+# Dein Dienstbuch, sechster Eintrag
+= Your notebook, sixth entry
+Beim Donner sah Silas durch das Küchenfenster und fand dort {kueche}.
+= At the thunder Silas looked through the kitchen window and found {kueche} there.
+Das kleine Licht im Speisesaal brannte {schrank}.
+= The little light in the dining room was burning {schrank}.
+Der blaue Daumen auf dem Tintenfass passt auf {karte}.
+= The blue thumb on the inkwell matches {karte}.
+Lord Edmund saß zuerst {sessel}. Später lag er {kamin}.
+= At first Lord Edmund was sitting {sessel}. Later he was lying {kamin}.
+Hingelegt hat ihn jemand, der Türen {leise} schließt.
+= He was laid down by somebody who shuts doors {leise}.
+Als alle an ihren Platz gingen, stand Pell {platz}.
+= When everyone went to their place, Pell was standing {platz}.
+? Silas, der Geschirrschrank, die sechs Karten, der Sessel, der Kamin.
+= Silas, the china cupboard, the six cards, the armchair, the fireplace.
+? Pell hat deine Anweisung genau befolgt. Er stand dort, wo er beim Donner war.
+= Pell followed your order to the letter. He stood where he had been at the thunder.
++liste dinge kueche=2 karte=3
+- einen Pudding
+= a pudding
+- gar niemanden
+= nobody at all
+- keine der sechs Karten
+= none of the six cards
+- ein Huhn
+= a hen
++liste orte schrank=1 sessel=3 kamin=2 platz=4
+- am Geschirrschrank
+= by the china cupboard
+- vor dem Kamin
+= in front of the fireplace
+- im Sessel
+= in the armchair
+- bei Lord Edmund
+= beside Lord Edmund
+- im Hühnerstall
+= in the henhouse
++liste arten leise=1
+- so leise wie niemand sonst
+= more quietly than anyone else
+- mit dem Fuß
+= with a foot
+
+@ereignis e_ende wenn=bericht
+Im Speisesaal klirrt Geschirr. Dann klirrt es nicht mehr. Du hörst, wie Pell den Geschirrschrank öffnet und wieder schließt.
+= Dishes clink in the dining room. Then they stop clinking. You hear Pell open the china cupboard and close it again.
++personen butler=am_geschirrschrank
+
+@abspann
+Als du an der Flügeltür vorbeikommst, hat er dir ein Tablett hingestellt. Tee, ein weiches Ei, eine Scheibe Brot mit abgeschnittener Rinde.
+= As you pass the double door, you see that he has left a tray for you. Tea, a soft-boiled egg, a slice of bread with the crusts cut off.
+butler: Sie haben nichts gefrühstückt.
+= You haven't had any breakfast.
+Es ist die zweite Tasse. Die, die für niemanden war.
+= It is the second cup. The one that was for nobody.
+Pell geht zurück zum Schrank. Vor dem großen flachen Kasten bleibt er stehen, eine Hand auf dem Messinggriff. Er rückt ihn gerade. Dann rückt er ihn noch einmal gerade.
+= Pell goes back to the cupboard. He stops in front of the big flat box, one hand on the brass handle. He straightens it. Then he straightens it again.
+
+// ---------------------------------------------------------------- Möbel und Lampen
+
+@ding cabinet_9_8
+Zwischen den Tischdecken liegt ein Karton. Darauf steht: „Weihnachten. Nicht vorher öffnen. J., ich meine dich.“
+= Among the tablecloths is a cardboard box. It says: “Christmas. Do not open before. J., I mean you.”
+@ding cabinet_27_8
+Sechs Eierbecher, nach Größe geordnet. Im siebten liegt ein kleiner Zettel in Pells Schrift: „Vier Minuten. Er sagt fünf, er meint vier.“
+= Six egg cups, arranged by size. In the seventh is a little note in Pell's handwriting: “Four minutes. He says five, he means four.”
+@ding fridge_22_1
+Der Pudding ist jetzt ganz fort. Auf dem leeren Teller liegt ein Zettel in winziger Schrift: „Vollständig.“
+= The pudding is now entirely gone. On the empty plate is a note in tiny handwriting: “Complete.”
+@ding clock_15_8
+Im Gehäuse der Standuhr hängt an einem Haken ein Paar Kinderhandschuhe. Sie sind grau und oft gestopft. Niemand weiß, wem sie gehört haben.
+= Inside the case of the longcase clock a pair of children's gloves is hanging from a hook. They are grey and much darned. Nobody knows whose they were.
+@ding wardrobe_11_13
+Sieben Mäntel. An einem Haken ganz am Rand hängt nichts, nur ein Schild: „Pell“. Er hängt seinen Mantel in die Küche. Er wollte wohl nicht stören.
+= Seven coats. On a hook right at the edge there is nothing, only a label: “Pell”. He hangs his coat in the kitchen. I suppose he didn't want to be in the way.
+@ding bookshelf_10_1
+Hinter den Akten steht ein Karton mit Bauklötzen. Sie sind neu. Auf dem Deckel klebt noch das Preisschild, von achtzehnhunderteinundsechzig.
+= Behind the files is a box of building bricks. They are new. The price tag is still on the lid, from eighteen sixty-one.
