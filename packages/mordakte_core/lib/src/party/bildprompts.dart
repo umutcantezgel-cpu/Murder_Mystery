@@ -65,6 +65,7 @@ const Map<String, String> _statur = {
   'broad': 'broad build',
   'tall': 'tall build',
   'small': 'small build',
+  'child': 'child',
 };
 
 /// Englischer Farbname zu einem Hex-Wert: der Name mit dem kleinsten Abstand

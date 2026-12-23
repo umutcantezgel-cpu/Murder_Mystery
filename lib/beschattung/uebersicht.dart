@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../altstadt/stadt.dart';
+import '../altstadt/stand.dart';
 import '../app/router.dart';
 import '../einsatz/bausteine.dart';
 import '../l10n/lookup.dart';
@@ -59,6 +61,7 @@ class _BeschattungenSeiteState extends State<BeschattungenSeite> {
                           spacing: MMass.s20,
                           runSpacing: MMass.s20,
                           children: [
+                            SizedBox(width: m.maxWidth, child: _FreieStadt(meta: meta, quer: m.maxWidth >= 620)),
                             for (final a in alle)
                               SizedBox(
                                 width: breite,
@@ -74,6 +77,70 @@ class _BeschattungenSeiteState extends State<BeschattungenSeite> {
       },
     ),
   );
+}
+
+/// Ohne Auftrag durch die Stadt: die breite Karte über den Aufträgen.
+class _FreieStadt extends StatefulWidget {
+  const _FreieStadt({required this.meta, required this.quer});
+  final MetaStore meta;
+  final bool quer;
+
+  @override
+  State<_FreieStadt> createState() => _FreieStadtState();
+}
+
+class _FreieStadtState extends State<_FreieStadt> {
+  late final _stadt = Stadt.laden();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context);
+    final stand = Stadtstand.ausJson(widget.meta.altstadt ?? const {}), eigene = [for (final m in stand.motive.toList().reversed) ?widget.meta.altstadtbildVon(m)];
+    final bild = SizedBox(
+      height: widget.quer ? null : 170,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const Kulissenbild(akte: 'strasse', bild: 1),
+          for (final (i, b) in eigene.take(3).toList().reversed.indexed)
+            Align(alignment: Alignment((i - 1) * (widget.quer ? 0.5 : 0.62), 0.1), child: Transform.rotate(angle: (i - 1) * 0.07, child: _Albumbild(b))),
+        ],
+      ),
+    );
+    final text = Padding(
+      padding: const EdgeInsets.all(MMass.s16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FutureBuilder(
+            future: _stadt,
+            builder: (context, snap) => Text(switch (snap.data) { null => '', final s => l.altstadt_stand(stand.erledigt.length, s.gefallen.length, stand.motive.length, s.motive.length) }, style: t.marke),
+          ),
+          const SizedBox(height: MMass.s4),
+          Text(l.altstadt_titel, style: t.titel),
+          const SizedBox(height: MMass.s8),
+          Text(l.altstadt_einleitung, style: t.text),
+          const SizedBox(height: MMass.s16),
+          MKnopf(key: const ValueKey('altstadt'), text: l.altstadt_hinaus, icon: Icons.location_city_rounded, onPressed: () => context.push(Routes.altstadt)),
+        ],
+      ),
+    );
+    return Material(
+      color: f.flaeche,
+      clipBehavior: Clip.antiAlias,
+      borderRadius: BorderRadius.circular(MMass.r20),
+      child: widget.quer
+          // Der Text gibt die Höhe vor, das Bild füllt sie.
+          ? Stack(
+              children: [
+                Row(children: [const Spacer(flex: 5), Expanded(flex: 6, child: text)]),
+                Positioned.fill(child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: 5 / 11, child: bild)),
+              ],
+            )
+          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [bild, text]),
+    );
+  }
 }
 
 class _Auftrag extends StatelessWidget {

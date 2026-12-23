@@ -195,7 +195,7 @@ class PortraitPainter extends CustomPainter {
   /// Die Figur ohne Hintergrund, in Hundertsteln der Bildbreite.
   void _bueste(Canvas canvas, FigurAussehen a, _Masse m, Size size, [Set<_Teil> teile = const {..._Teil.values}]) {
     // Statur im Bild: Kleine stehen tiefer, Große höher; Hüte brauchen Luft.
-    final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
+    final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'child' => (0.94, 8.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
     final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
     // Als kleine Marke rückt die Kamera näher ans Gesicht.
     // Große Bilder rücken so nah, dass die Schultern den Rand erreichen.
@@ -349,11 +349,28 @@ class _Masse {
     required this.mund,
     required this.braue,
     required this.falten,
+    this.kind = false,
   });
 
   factory _Masse.fuer(FigurAussehen a) {
     final v = a.variante;
     double zug(int bit, int n) => ((v >> bit) % n) / (n - 1) * 2 - 1;
+    if (a.kind) {
+      return _Masse(
+        b: 14.6,
+        kiefer: 12.7 + zug(2, 5) * 0.3,
+        kinnBreite: 4.0 + zug(4, 4) * 0.3,
+        hals: 5.6,
+        schulter: 25,
+        dreh: v.isEven ? 1.0 : -1.0,
+        nase: 0.68 + zug(6, 5) * 0.06,
+        auge: 1.3 + zug(8, 4) * 0.05,
+        mund: 0.84 + zug(10, 5) * 0.06,
+        braue: zug(12, 5),
+        falten: false,
+        kind: true,
+      );
+    }
     final w = a.weiblich || a.kleid;
     final breit = switch (a.statur) { 'slim' => -1.0, 'broad' => 1.4, 'small' => 0.2, _ => 0.0 };
     final b = (w ? 13.7 : 14.4) + breit * 0.75;
@@ -378,17 +395,17 @@ class _Masse {
   /// Blickrichtung: +1 nach rechts im Bild, −1 nach links.
   final double dreh;
   final double nase, auge, mund, braue;
-  final bool falten;
+  final bool falten, kind;
 
   double get oben => 20;
-  double get kinn => 62;
+  double get kinn => kind ? 60.5 : 62;
 
   /// So weit sinkt der Unterkiefer beim Sprechen.
   double fall = 0;
   double get kiefernrand => kinn + fall;
-  double get augenY => 41.6;
-  double get nasenY => 50.6;
-  double get mundY => 55.0;
+  double get augenY => kind ? 43.8 : 41.6;
+  double get nasenY => kind ? 50.2 : 50.6;
+  double get mundY => kind ? 54.4 : 55.0;
 
   /// Große Bilder zeigen die Oberarme bis zum Rand.
   double arme = 0;

@@ -21,6 +21,7 @@ import 'scene/figure_painter.dart';
 import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
+import 'scene/kleintiere.dart';
 import 'scene/lighting.dart';
 import 'schleichen.dart';
 import 'szenen_erweiterung.dart';
@@ -402,7 +403,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _freistellen(grid);
     final ziel = _tippZiel(local);
     // Eigene Zeichen der Szene: Sie führt den Detektiv selbst hin.
-    if (_wegzeichen case final z? when ziel != null && z.wegzeichen.any((x) => x.id == ziel.$1)) return z.wegzeichenGewaehlt(ziel.$1);
+    if (_wegzeichen case final z? when ziel != null && z.wegzeichen.any((x) => x.id == ziel.$1 && !x.laufen)) return z.wegzeichenGewaehlt(ziel.$1);
     final w = ziel?.$2 ?? screenToWorld(local);
     final weg = _wegZu(grid, w, nah: ziel != null);
     if (weg == null) return false;
@@ -457,6 +458,14 @@ class MordakteGame extends Game with KeyboardEvents {
       if (d < 26 * _zoom + 10 && d < bestD) {
         bestD = d;
         best = (n.id, Offset(nx, ny));
+      }
+    }
+    for (final k in _kleines) {
+      if (k.aktion == null) continue;
+      final d = (local - bild(k.x, k.y, k.z + 0.25)).distance;
+      if (d < 20 * _zoom + 10 && d < bestD) {
+        bestD = d;
+        best = (k.id, Offset(k.x, k.y));
       }
     }
     for (final e in cv.hotspots.entries) {
@@ -1875,6 +1884,9 @@ class MordakteGame extends Game with KeyboardEvents {
         }
       }
     }
+    for (final k in _kleines) {
+      if (k.aktion case final aktion?) consider(ActionTarget(id: k.id, label: aktion, kind: 'kleines', x: k.x, y: k.y, z: k.z + 0.3, name: k.name), dist(_px, _py, k.x, k.y));
+    }
     // Freie Möbel und Türen nur, wenn sonst nichts in Reichweite ist.
     if (_dingSzene case final dinge? when best == null && me.life == LifeState.alive) {
       final gewollt = _bevorzugtesZiel == null ? null : _dingVon(_bevorzugtesZiel!);
@@ -2694,6 +2706,7 @@ class MordakteGame extends Game with KeyboardEvents {
   SchleichFigur? _heimlich(String id) => _schleichen?.figuren.where((f) => f.id == id).firstOrNull;
 
   /// Straßenszene: Leute mit Tätigkeiten, und der Weg von der Karte ins Bild.
+  List<Kleines> get _kleines => session is SzenenKleines ? (session as SzenenKleines).kleines : const [];
   SzenenStrasse? get _strasse => session is SzenenStrasse ? session as SzenenStrasse : null;
 
   /// Seit wann (Spielzeit) jemand auf der Straße etwas Bestimmtes tut.
@@ -2799,7 +2812,11 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     for (final z in _wegzeichen?.wegzeichen ?? const <Wegzeichen>[]) {
-      yield (id: z.id, bild: z.bild, ort: Offset(z.x, z.y), spitze: _ueberDing(scene, z.x, z.y), figur: false, wichtig: z.wichtig);
+      if (_tracks['n:${z.id}'] case final tr?) {
+        yield (id: z.id, bild: z.bild, ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true, wichtig: z.wichtig);
+      } else {
+        yield (id: z.id, bild: z.bild, ort: Offset(z.x, z.y), spitze: _ueberDing(scene, z.x, z.y), figur: false, wichtig: z.wichtig);
+      }
     }
   }
 
@@ -3668,6 +3685,21 @@ class MordakteGame extends Game with KeyboardEvents {
         feld: ghost ? figur(o).inflate(8) : figur(o),
         malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0)),
       ));
+    }
+    // Tiere und Kleinkram
+    for (final k in _kleines) {
+      final o = Iso.toScreen(k.x, k.y);
+      if (k.bis case (final bx, final by, _)) {
+        final feld = Kleintiere.feld(o, k);
+        if (cull.overlaps(feld)) items.add((tiefe: math.max(k.x + k.y, bx + by), rang: 2, feld: feld, malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+        continue;
+      }
+      if (!cull.contains(o)) continue;
+      if (k.art != 'stelle') items.add((tiefe: k.x + k.y, rang: 2, feld: Kleintiere.feld(o, k), malen: () => Kleintiere.male(c, o, k, _ruhigeZeichen ? 0 : _time)));
+      if (k.funkelt && !(_strasse?.nurBild ?? false)) {
+        final p = Iso.toScreen(k.x, k.y, k.z + 0.5);
+        items.add((tiefe: k.x + k.y + 0.02, rang: 1, feld: zeichen(p), malen: () => _markers!.hotspot(c, p, 'fresh', 'lab', _time, k.id.hashCode % 13)));
+      }
     }
     // Schatten
     final sh = w?.shadow;

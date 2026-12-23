@@ -1,0 +1,560 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
+import '../../handgriffe/bild/fundstuecke.dart';
+import '../iso_math.dart';
+import '../szenen_erweiterung.dart';
+import 'palette.dart';
+
+/// Tiere und kleine Dinge auf der Straße ([Kleines]). Alles ist in Pixeln um
+/// die Füße gezeichnet; eine erwachsene Figur ist etwa 58 hoch.
+abstract final class Kleintiere {
+  static const arten = {
+    'katze', 'dackel', 'gans', 'taube', 'moewe', 'reiher', 'eichhorn', 'igel', 'ente', 'entenfamilie', 'spatz', //
+    'hut', 'ball', 'ballon', 'papierboot', 'schneemann', 'drachen', 'laterne', 'blumentisch', 'buehne', 'lichterbaum', 'lichterkette',
+  };
+
+  /// Was gemalt wird, passt hier hinein.
+  static Rect feld(Offset o, Kleines k) {
+    final (b, h) = switch (k.art) { 'reiher' => (22.0, 44.0), 'schneemann' => (24.0, 54.0), 'ballon' || 'drachen' => (26.0, 60.0), 'entenfamilie' => (46.0, 26.0), 'blumentisch' => (36.0, 44.0), 'buehne' => (44.0, 104.0), 'lichterbaum' => (48.0, 132.0), _ => (22.0, 34.0) };
+    final fuss = o.translate(0, -k.z * Iso.unitZ);
+    if (k.bis case (final x, final y, final z)) return Rect.fromPoints(fuss, Iso.toScreen(x, y, z)).inflate(_durchhang + 8);
+    return Rect.fromLTRB(o.dx - b, fuss.dy - h, o.dx + b, o.dy + 10);
+  }
+
+  static void male(Canvas c, Offset o, Kleines k, double zeit) {
+    final r = Iso.facingToScreen(k.blick).dx >= 0 ? 1.0 : -1.0;
+    final t = zeit + k.id.hashCode % 17;
+    if (k.bis != null) return _lichterkette(c, o.translate(0, -k.z * Iso.unitZ), k, t);
+    if (k.art != 'papierboot' && k.art != 'ente' && k.art != 'entenfamilie') _schatten(c, o, switch (k.art) { 'dackel' || 'gans' => 13, 'schneemann' => 15, 'laterne' => 6, 'blumentisch' => 26, 'buehne' => 32, 'lichterbaum' => 22, 'taube' || 'spatz' => 5, _ => 9 }, k.z);
+    c.save();
+    c.translate(o.dx, o.dy - k.z * Iso.unitZ);
+    if (k.art.startsWith('ding:')) {
+      _ding(c, k);
+      return c.restore();
+    }
+    // Alle schauen gezeichnet nach rechts.
+    c.scale(r, 1);
+    switch (k.art) {
+      case 'katze':
+        _katze(c, k, t);
+      case 'dackel':
+        _dackel(c, k, t);
+      case 'gans':
+        _gans(c, k, t);
+      case 'taube':
+        _vogel(c, k, t, const Color(0xFF8C93A0), const Color(0xFF5E7E78), 1);
+      case 'spatz':
+        _vogel(c, k, t, const Color(0xFF9A7350), const Color(0xFF6B4A30), 0.72);
+      case 'moewe':
+        _vogel(c, k, t, const Color(0xFFF1F1EC), const Color(0xFFF1F1EC), 1.35, fluegel: const Color(0xFFA9B3BC), schnabel: const Color(0xFFE0A030));
+      case 'reiher':
+        _reiher(c, t);
+      case 'eichhorn':
+        _eichhorn(c, k, t);
+      case 'igel':
+        _igel(c, k, t);
+      case 'ente':
+        _ente(c, t, 1, const Color(0xFF2F6B4C));
+      case 'entenfamilie':
+        for (var i = 3; i >= 1; i--) {
+          c.save();
+          c.translate(-13.0 - i * 9, i.isEven ? 1.5 : -0.5);
+          _ente(c, t + i * 0.7, 0.5, const Color(0xFFE6C65A), koerper: const Color(0xFFEBCF6C));
+          c.restore();
+        }
+        _ente(c, t, 1, const Color(0xFF8A6A48));
+      case 'hut':
+        c.rotate(k.schritt * math.pi * 2 * 0.08 + math.sin(t * 5) * 0.12 * k.grad);
+        _hut(c, k.farbe ?? const Color(0xFF6B5240));
+      case 'ball':
+        _ball(c, k);
+      case 'ballon':
+        _ballon(c, k, t);
+      case 'drachen':
+        _drachen(c, k, t);
+      case 'papierboot':
+        c.rotate(math.sin(t * 1.3) * 0.07);
+        _boot(c);
+      case 'schneemann':
+        _schneemann(c);
+      case 'laterne':
+        _laterne(c, k, t);
+      case 'blumentisch':
+        _blumentisch(c);
+      case 'buehne':
+        _buehne(c, t);
+      case 'lichterbaum':
+        _lichterbaum(c, t);
+    }
+    c.restore();
+  }
+
+  static Paint _f(Color c) => Paint()..color = c;
+  static Paint _s(Color c, double b) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..strokeWidth = b;
+
+  static void _schatten(Canvas c, Offset o, double b, double hoch) =>
+      c.drawOval(Rect.fromCenter(center: o.translate(0, 0.5), width: b * 2 * (1 - hoch * 0.1).clamp(0.4, 1), height: b * 0.8), _f(Color.fromRGBO(8, 10, 16, (0.34 - hoch * 0.08).clamp(0.08, 0.34))));
+
+  /// Beinpaar: [x] vorn oder hinten, Phase [p].
+  static void _bein(Canvas c, double x, double oben, double p, double weit, Paint s) => c.drawLine(Offset(x, oben), Offset(x + math.sin(p) * weit, math.min(0, -math.max(0, math.cos(p)) * weit * 0.45)), s);
+
+  static void _katze(Canvas c, Kleines k, double t) {
+    final fell = k.farbe ?? const Color(0xFFC98A4A), dunkel = shade(fell, -0.3), hell = shade(fell, 0.28);
+    if (k.tut == 'schlaeft') {
+      final atem = math.sin(t * 1.4) * 0.5;
+      c
+        ..drawOval(Rect.fromLTRB(-10, -10 - atem, 10, 1), _f(fell))
+        ..drawPath(Path()..moveTo(-9, -3)..quadraticBezierTo(-2, 3.5, 8, -0.5), _s(dunkel, 3.4))
+        ..drawCircle(const Offset(6.5, -5.5), 4.6, _f(fell))
+        ..drawPath(Path()..moveTo(3.4, -8.4)..lineTo(4.4, -12)..lineTo(6.6, -9.6)..close(), _f(dunkel))
+        ..drawPath(Path()..moveTo(7.4, -9.6)..lineTo(9.8, -11.6)..lineTo(10, -8)..close(), _f(dunkel))
+        ..drawLine(const Offset(6.6, -5.2), const Offset(8.6, -5), _s(const Color(0xFF2A211B), 0.9));
+      return;
+    }
+    if (k.tut == 'laeuft') {
+      final p = k.schritt * math.pi * 2, bein = _s(dunkel, 2.6);
+      _bein(c, -6, -7, p, 4.4, bein);
+      _bein(c, 6, -7, p + math.pi, 4.4, bein);
+      c
+        ..drawPath(Path()..moveTo(-8, -10)..quadraticBezierTo(-15, -12, -14, -19 + math.sin(t * 3) * 1.6), _s(fell, 2.8))
+        ..drawRRect(RRect.fromLTRBR(-9.5, -13, 8.5, -5, const Radius.circular(4.4)), _f(fell));
+      _bein(c, -7, -7, p + math.pi, 4.4, _s(fell, 2.6));
+      _bein(c, 5, -7, p, 4.4, _s(fell, 2.6));
+      _katzenkopf(c, const Offset(10, -14), fell, dunkel, hell);
+      return;
+    }
+    // Sie sitzt; der Schwanz zuckt.
+    c
+      ..drawPath(Path()..moveTo(-5, -1)..quadraticBezierTo(-13, 0, -12 + math.sin(t * 2.1) * 1.6, -6 + math.sin(t * 2.1) * 1.4), _s(fell, 2.9))
+      ..drawPath(
+        Path()
+          ..moveTo(-6.6, 0)
+          ..quadraticBezierTo(-7.6, -9, -1, -13)
+          ..lineTo(4.4, -12)
+          ..quadraticBezierTo(5.6, -5, 5.4, 0)
+          ..close(),
+        _f(fell),
+      )
+      ..drawPath(Path()..moveTo(1.4, -11)..quadraticBezierTo(4, -6, 3.4, -0.6), _s(hell, 2.2))
+      ..drawLine(const Offset(3.8, -7), const Offset(4.2, -0.4), _s(dunkel, 1));
+    _katzenkopf(c, const Offset(2.4, -16.4), fell, dunkel, hell);
+  }
+
+  static void _katzenkopf(Canvas c, Offset o, Color fell, Color dunkel, Color hell) {
+    c
+      ..drawPath(Path()..moveTo(o.dx - 4.4, o.dy - 1.6)..lineTo(o.dx - 3.8, o.dy - 7.2)..lineTo(o.dx - 0.4, o.dy - 4)..close(), _f(dunkel))
+      ..drawPath(Path()..moveTo(o.dx + 0.9, o.dy - 4)..lineTo(o.dx + 3.9, o.dy - 7)..lineTo(o.dx + 4.6, o.dy - 1.6)..close(), _f(dunkel))
+      ..drawOval(Rect.fromCenter(center: o, width: 10, height: 8.6), _f(fell))
+      ..drawOval(Rect.fromCenter(center: o.translate(1.8, 1.8), width: 5, height: 3.4), _f(hell))
+      ..drawCircle(o.translate(-0.4, -0.5), 0.95, _f(const Color(0xFF1E2A1C)))
+      ..drawCircle(o.translate(3.4, -0.5), 0.95, _f(const Color(0xFF1E2A1C)))
+      ..drawCircle(o.translate(2.2, 0.9), 0.7, _f(const Color(0xFFC46A62)));
+  }
+
+  static void _dackel(Canvas c, Kleines k, double t) {
+    final fell = k.farbe ?? const Color(0xFF7A4526), dunkel = shade(fell, -0.32), brust = shade(fell, 0.3);
+    final p = k.schritt * math.pi * 2, geht = k.tut == 'laeuft', w = geht ? 3.2 : 0.0;
+    final wedel = math.sin(t * (geht ? 9 : 6)) * 3;
+    _bein(c, -9.5, -5, p, w, _s(dunkel, 3));
+    _bein(c, 7.5, -5, p + math.pi, w, _s(dunkel, 3));
+    c
+      ..drawPath(Path()..moveTo(-12, -9)..quadraticBezierTo(-17, -11, -18 + wedel * 0.5, -16 + wedel.abs() * 0.3), _s(fell, 2.4))
+      ..drawRRect(RRect.fromLTRBR(-13.5, -12, 11, -3.6, const Radius.circular(4.4)), _f(fell))
+      ..drawOval(const Rect.fromLTRB(5, -9.6, 12, -3), _f(brust));
+    _bein(c, -11, -5, p + math.pi, w, _s(fell, 3));
+    _bein(c, 6, -5, p, w, _s(fell, 3));
+    // Rotes Halsband.
+    c
+      ..drawPath(Path()..moveTo(9, -12)..lineTo(12.6, -16.6), _s(fell, 6))
+      ..drawLine(const Offset(8.4, -14.6), const Offset(13.2, -12.6), _s(const Color(0xFFB9402F), 1.8))
+      ..drawOval(const Rect.fromLTRB(9, -21.4, 17.4, -14.2), _f(fell))
+      ..drawPath(Path()..moveTo(15, -19.4)..quadraticBezierTo(22, -18.4, 21.8, -16.4)..quadraticBezierTo(18, -14.6, 14, -14.8)..close(), _f(fell))
+      ..drawCircle(const Offset(21.6, -17.2), 1.2, _f(const Color(0xFF17110D)))
+      ..drawCircle(const Offset(15.8, -18.6), 0.9, _f(const Color(0xFF17110D)))
+      ..drawPath(Path()..moveTo(11.4, -20.6)..quadraticBezierTo(7.4, -18, 9, -12.2)..quadraticBezierTo(12.6, -12.4, 13, -18)..close(), _f(dunkel));
+  }
+
+  static void _gans(Canvas c, Kleines k, double t) {
+    const weiss = Color(0xFFF3F0E6), grau = Color(0xFFC9C5B6), orange = Color(0xFFE08A2C);
+    final p = k.schritt * math.pi * 2, geht = k.tut == 'laeuft';
+    final wackel = geht ? math.sin(p) * 0.07 : 0.0;
+    for (final (x, ph) in [(-1.5, 0.0), (3.0, math.pi)]) {
+      _bein(c, x, -7, p + ph, geht ? 3.4 : 0, _s(orange, 1.8));
+    }
+    c.save();
+    c.rotate(wackel);
+    final hals = k.tut == 'frisst' ? 1.0 : 0.0, nick = math.sin(t * 2.4) * (geht ? 1.2 : 0.5);
+    c.drawPath(
+      Path()
+        ..moveTo(-13, -13)
+        ..quadraticBezierTo(-9, -4.6, 1, -5)
+        ..quadraticBezierTo(9.4, -5.6, 9, -12)
+        ..quadraticBezierTo(5, -17.6, -3, -16.4)
+        ..quadraticBezierTo(-8, -15.6, -13, -13)
+        ..close(),
+      _f(weiss),
+    );
+    c.drawPath(Path()..moveTo(-10, -12.6)..quadraticBezierTo(-3, -7.4, 4, -11)..quadraticBezierTo(-1, -15.4, -10, -12.6)..close(), _f(grau));
+    final kopf = Offset.lerp(Offset(11.4 + nick, -29), Offset(16 + nick, -5), hals)!;
+    c
+      ..drawPath(Path()..moveTo(6.6, -12.4)..quadraticBezierTo(11.6, hals > 0 ? -16 : -18, kopf.dx, kopf.dy), _s(weiss, 4.6))
+      ..drawOval(Rect.fromCenter(center: kopf, width: 7.4, height: 6), _f(weiss))
+      ..drawPath(Path()..moveTo(kopf.dx + 3, kopf.dy - 1.6)..lineTo(kopf.dx + 8.4, kopf.dy + 0.6 + hals * 2)..lineTo(kopf.dx + 3, kopf.dy + 1.9)..close(), _f(orange))
+      ..drawCircle(kopf.translate(1.4, -0.9), 0.8, _f(const Color(0xFF1B1B22)));
+    c.restore();
+  }
+
+  static void _vogel(Canvas c, Kleines k, double t, Color leib, Color hals, double g, {Color? fluegel, Color schnabel = const Color(0xFF5A4A40)}) {
+    c.save();
+    c.scale(g);
+    final dunkel = fluegel ?? shade(leib, -0.28);
+    if (k.tut == 'fliegt') {
+      final schlag = math.sin(t * 17);
+      c
+        ..drawOval(const Rect.fromLTRB(-6, -6.4, 5, -1.6), _f(leib))
+        ..drawPath(Path()..moveTo(-2, -4.6)..quadraticBezierTo(-6, -8 - schlag * 8, -9, -5 - schlag * 10)..quadraticBezierTo(-3, -5, 2, -3.6)..close(), _f(dunkel))
+        ..drawPath(Path()..moveTo(-1, -4.6)..quadraticBezierTo(2, -9 - schlag * 8, 1, -8 - schlag * 11)..quadraticBezierTo(4, -6, 3, -3.6)..close(), _f(shade(dunkel, 0.12)))
+        ..drawCircle(const Offset(5.6, -5.6), 2.2, _f(hals));
+      return c.restore();
+    }
+    final pickt = k.tut != 'laeuft' && math.sin(t * 0.9) > 0.35 && math.sin(t * 5.2) > -0.2;
+    final kopf = pickt ? const Offset(6.6, -2) : Offset(4.6 + (k.tut == 'laeuft' ? math.sin(k.schritt * math.pi * 4) * 0.9 : 0), -8.4);
+    c
+      ..drawLine(const Offset(-0.6, -2.4), const Offset(-0.6, 0), _s(const Color(0xFFC46A52), 0.9))
+      ..drawLine(const Offset(1.4, -2.4), const Offset(1.4, 0), _s(const Color(0xFFC46A52), 0.9))
+      ..drawPath(Path()..moveTo(-9, -3.4)..quadraticBezierTo(-3, -8.6, 3.6, -7)..quadraticBezierTo(5.4, -2, 0, -1.6)..quadraticBezierTo(-4, -1.6, -9, -3.4)..close(), _f(leib))
+      ..drawPath(Path()..moveTo(-8.4, -3.6)..quadraticBezierTo(-3, -7, 1, -5.6)..quadraticBezierTo(-1, -2.4, -8.4, -3.6)..close(), _f(dunkel))
+      ..drawLine(const Offset(3, -5), kopf, _s(hals, 3))
+      ..drawCircle(kopf, 2.1, _f(hals))
+      ..drawLine(kopf.translate(1.8, 0.2), kopf.translate(3.8, pickt ? 1.4 : 0.7), _s(schnabel, 1.1))
+      ..drawCircle(kopf.translate(0.7, -0.5), 0.55, _f(const Color(0xFF1B1B22)));
+    c.restore();
+  }
+
+  static void _reiher(Canvas c, double t) {
+    const grau = Color(0xFF97A5B0), hell = Color(0xFFE9ECEA), dunkel = Color(0xFF3B4652);
+    final n = math.sin(t * 0.5) * 1.2;
+    c
+      ..drawLine(const Offset(0, -15), const Offset(0.6, 0), _s(const Color(0xFFB79A54), 1.4))
+      ..drawPath(Path()..moveTo(-1, -15)..lineTo(-4.6, -9)..lineTo(-0.4, -7.4), _s(const Color(0xFFB79A54), 1.2))
+      ..drawPath(Path()..moveTo(-12, -14)..quadraticBezierTo(-6, -24, 4.4, -21.4)..quadraticBezierTo(6, -14.6, -2, -13.6)..close(), _f(grau))
+      ..drawPath(Path()..moveTo(-12.6, -13.4)..quadraticBezierTo(-6, -18, 0, -16), _s(dunkel, 1.8))
+      ..drawPath(Path()..moveTo(3.4, -20)..cubicTo(9, -24, 1 + n, -29, 5.4 + n, -35.4), _s(hell, 2.8))
+      ..drawCircle(Offset(6.4 + n, -36), 2.4, _f(hell))
+      ..drawPath(Path()..moveTo(8.2 + n, -36.8)..lineTo(16.4 + n, -34.6)..lineTo(8 + n, -34.8)..close(), _f(const Color(0xFFD9A23A)))
+      ..drawLine(Offset(5.6 + n, -37.8), Offset(-0.6 + n, -36.4), _s(dunkel, 1.4))
+      ..drawCircle(Offset(7.2 + n, -36.4), 0.7, _f(const Color(0xFF14181C)));
+  }
+
+  static void _eichhorn(Canvas c, Kleines k, double t) {
+    final fell = k.farbe ?? const Color(0xFFA8522A), hell = shade(fell, 0.4);
+    final huepf = k.tut == 'laeuft' ? -math.sin(k.schritt * math.pi * 4).abs() * 4 : 0.0;
+    c.save();
+    c.translate(0, huepf);
+    c
+      ..drawPath(Path()..moveTo(-3, -1.6)..cubicTo(-13, -1, -13, -15, -7.6, -16.6 + math.sin(t * 2.6))..cubicTo(-3.4, -16, -8, -8, -2.4, -5)..close(), _f(shade(fell, 0.1)))
+      ..drawOval(const Rect.fromLTRB(-4.6, -9.4, 4, 0), _f(fell))
+      ..drawOval(const Rect.fromLTRB(-0.6, -7.6, 4, -1), _f(hell))
+      ..drawPath(Path()..moveTo(1.6, -13.8)..lineTo(2.2, -17.6)..lineTo(4.4, -14)..close(), _f(fell))
+      ..drawCircle(const Offset(3.6, -11.6), 3.3, _f(fell))
+      ..drawCircle(const Offset(4.8, -12), 0.8, _f(const Color(0xFF17110D)))
+      ..drawCircle(const Offset(6.6, -10.8), 0.6, _f(const Color(0xFF17110D)));
+    if (k.tut != 'laeuft') {
+      c
+        ..drawCircle(const Offset(6, -6.8), 1.7, _f(const Color(0xFF7A5630)))
+        ..drawLine(const Offset(2.6, -7), const Offset(5.2, -6.6), _s(shade(fell, -0.2), 1.4));
+    }
+    c.restore();
+  }
+
+  static void _igel(Canvas c, Kleines k, double t) {
+    final w = k.tut == 'laeuft' ? math.sin(k.schritt * math.pi * 6) * 0.6 : 0.0;
+    c.save();
+    c.translate(0, w);
+    c
+      ..drawOval(const Rect.fromLTRB(2, -5.4, 10.4, 0), _f(const Color(0xFFC9A37A)))
+      ..drawPath(Path()..moveTo(-8.6, -0.4)..cubicTo(-10, -10.4, 5.4, -11.4, 6, -0.8)..close(), _f(const Color(0xFF6A5340)))
+      ..drawCircle(const Offset(10.4, -2.8), 1, _f(const Color(0xFF17110D)))
+      ..drawCircle(const Offset(7.6, -3.8), 0.65, _f(const Color(0xFF17110D)));
+    final stachel = _s(const Color(0xFFB79C78), 0.8);
+    for (var i = 0; i < 13; i++) {
+      final a = math.pi * (1.02 + i * 0.075), r = 5.4 + (i.isEven ? 0 : 1.8);
+      c.drawLine(Offset(-1.6 + math.cos(a) * r, -1 + math.sin(a) * r * 1.05), Offset(-2.4 + math.cos(a) * (r + 2.8), -1.2 + math.sin(a) * (r + 2.8)), stachel);
+    }
+    c.restore();
+  }
+
+  static void _ente(Canvas c, double t, double g, Color kopf, {Color koerper = const Color(0xFFB9AC98)}) {
+    c.save();
+    c.scale(g);
+    c.translate(0, math.sin(t * 1.6) * 0.5);
+    c
+      ..drawOval(Rect.fromCenter(center: const Offset(0, 1.4), width: 23 + math.sin(t * 1.6) * 2, height: 6.6), _f(const Color(0x40E6F3F4)))
+      ..drawPath(Path()..moveTo(-8.5, -4.4)..quadraticBezierTo(-5, 2.4, 1, 1.8)..quadraticBezierTo(7, 1.6, 6.4, -3)..quadraticBezierTo(1, -5.6, -8.5, -4.4)..close(), _f(koerper))
+      ..drawPath(Path()..moveTo(-6.4, -3.8)..quadraticBezierTo(-1, 0.4, 3.4, -2.4)..quadraticBezierTo(0, -4.8, -6.4, -3.8)..close(), _f(shade(koerper, -0.22)))
+      ..drawLine(const Offset(5, -3), const Offset(6.2, -7.4), _s(kopf, 3))
+      ..drawCircle(const Offset(6.6, -8.2), 2.8, _f(kopf))
+      ..drawLine(const Offset(9, -7.8), const Offset(11.4, -7.2), _s(const Color(0xFFE0A030), 1.7))
+      ..drawCircle(const Offset(7.4, -8.8), 0.6, _f(const Color(0xFF14181C)));
+    c.restore();
+  }
+
+  static void _hut(Canvas c, Color f) {
+    c
+      ..drawOval(const Rect.fromLTRB(-11, -4.4, 11, 1.4), _f(shade(f, -0.18)))
+      ..drawPath(Path()..moveTo(-6.6, -2)..quadraticBezierTo(-7, -11.6, -2.4, -11)..quadraticBezierTo(0, -9.4, 2.6, -11)..quadraticBezierTo(7, -11.4, 6.6, -2)..quadraticBezierTo(0, 0.6, -6.6, -2)..close(), _f(f))
+      ..drawPath(Path()..moveTo(-6.6, -3.2)..quadraticBezierTo(0, -0.6, 6.6, -3.2), _s(shade(f, -0.5), 2.2));
+  }
+
+  static void _ball(Canvas c, Kleines k) {
+    final f = k.farbe ?? const Color(0xFFC8452F), huepf = -(math.sin(k.schritt * math.pi * 2)).abs() * 7 * k.grad;
+    c.save();
+    c.translate(0, -5.6 + huepf);
+    c.rotate(k.schritt * math.pi * 2);
+    c
+      ..drawCircle(Offset.zero, 5.6, _f(f))
+      ..drawArc(const Rect.fromLTRB(-5.6, -5.6, 5.6, 5.6), 0.4, 1.2, true, _f(const Color(0xFFF3EBDD)))
+      ..drawArc(const Rect.fromLTRB(-5.6, -5.6, 5.6, 5.6), 3.5, 1.2, true, _f(const Color(0xFFF3EBDD)))
+      ..drawCircle(const Offset(-1.8, -2), 1.3, _f(const Color(0x66FFFFFF)));
+    c.restore();
+  }
+
+  static void _ballon(Canvas c, Kleines k, double t) {
+    final f = k.farbe ?? const Color(0xFFD8432F), w = math.sin(t * 0.9) * 3;
+    c
+      ..drawPath(Path()..moveTo(0, 0)..quadraticBezierTo(4 - w, -12, w, -26), _s(const Color(0xCCEDE6DA), 0.9))
+      ..drawOval(Rect.fromCenter(center: Offset(w, -38), width: 20, height: 24), _f(f))
+      ..drawPath(Path()..moveTo(w - 2.4, -24.6)..lineTo(w + 2.4, -24.6)..lineTo(w, -27.4)..close(), _f(shade(f, -0.2)))
+      ..drawOval(Rect.fromCenter(center: Offset(w - 4, -43), width: 5, height: 8), _f(const Color(0x66FFFFFF)));
+  }
+
+  static void _drachen(Canvas c, Kleines k, double t) {
+    final f = k.farbe ?? const Color(0xFFE0A030), w = math.sin(t * 1.4) * 0.16;
+    c.save();
+    c.translate(0, -34);
+    c.rotate(0.35 + w);
+    c
+      ..drawPath(Path()..moveTo(0, -15)..lineTo(10, -2)..lineTo(0, 16)..lineTo(-10, -2)..close(), _f(f))
+      ..drawPath(Path()..moveTo(0, -15)..lineTo(10, -2)..lineTo(0, -2)..close(), _f(const Color(0xFFB9402F)))
+      ..drawPath(Path()..moveTo(0, 16)..lineTo(-10, -2)..lineTo(0, -2)..close(), _f(const Color(0xFF34708A)))
+      ..drawPath(Path()..moveTo(0, 16)..cubicTo(6, 22, -6, 26, 2 + w * 14, 34), _s(const Color(0xFFEDE6DA), 1.2));
+    c.restore();
+  }
+
+  static void _boot(Canvas c) {
+    c
+      ..drawOval(const Rect.fromLTRB(-11, -2, 11, 3), _f(const Color(0x40E6F3F4)))
+      ..drawPath(Path()..moveTo(-10, -5)..lineTo(10, -5)..lineTo(6, 1)..lineTo(-6, 1)..close(), _f(const Color(0xFFF1ECDF)))
+      ..drawPath(Path()..moveTo(0, -5)..lineTo(6, 1)..lineTo(-6, 1)..close(), _f(const Color(0xFFD9D2C0)))
+      ..drawPath(Path()..moveTo(0, -14)..lineTo(5, -5)..lineTo(-5, -5)..close(), _f(const Color(0xFFFAF7EE)))
+      ..drawPath(Path()..moveTo(0, -14)..lineTo(5, -5)..lineTo(0, -5)..close(), _f(const Color(0xFFDDD6C6)));
+  }
+
+  static void _schneemann(Canvas c) {
+    const weiss = Color(0xFFF4F7FA), schatten = Color(0xFFC3CFDC);
+    for (final (y, r) in const [(-11.0, 12.0), (-27.0, 9.0), (-39.0, 6.6)]) {
+      c
+        ..drawCircle(Offset(0, y), r, _f(weiss))
+        ..drawArc(Rect.fromCircle(center: Offset(0, y), radius: r), 0.3, 2.2, false, _s(schatten, 2.4));
+    }
+    c
+      ..drawPath(Path()..moveTo(2, -39)..lineTo(12, -37.4)..lineTo(2, -36.6)..close(), _f(const Color(0xFFE07A2C)))
+      ..drawCircle(const Offset(-0.6, -41.4), 0.95, _f(const Color(0xFF20242A)))
+      ..drawCircle(const Offset(3.6, -41.4), 0.95, _f(const Color(0xFF20242A)))
+      ..drawCircle(const Offset(1.4, -29), 1, _f(const Color(0xFF20242A)))
+      ..drawCircle(const Offset(1.6, -24.6), 1, _f(const Color(0xFF20242A)))
+      ..drawPath(Path()..moveTo(-6, -33.6)..quadraticBezierTo(0, -30.8, 6, -33.6), _s(const Color(0xFFB9402F), 3))
+      ..drawLine(const Offset(-5, -33), const Offset(-6.6, -25), _s(const Color(0xFFB9402F), 3))
+      ..drawLine(const Offset(-8, -29), const Offset(-16, -36), _s(const Color(0xFF5A4230), 1.4))
+      ..drawLine(const Offset(8, -29), const Offset(15, -33), _s(const Color(0xFF5A4230), 1.4));
+    c.save();
+    c.translate(0, -43.6);
+    _hut(c, const Color(0xFF2E3238));
+    c.restore();
+  }
+
+  /// Eine kleine Handlaterne mit Kerze, wie sie am Brunnen stehen.
+  static void _laterne(Canvas c, Kleines k, double t) {
+    const blech = Color(0xFF3A332C), kante = Color(0xFF6A5C4A);
+    final glut = 0.86 + math.sin(t * 7.3) * 0.08 + math.sin(t * 11.9) * 0.06, licht = k.farbe ?? const Color(0xFFFFC066);
+    c
+      ..drawCircle(const Offset(0, -9), 17, Paint()..shader = Gradient.radial(const Offset(0, -9), 17, [licht.withValues(alpha: 0.42 * glut), licht.withValues(alpha: 0)]))
+      ..drawRect(const Rect.fromLTRB(-5, -15, 5, -2), _f(Color.lerp(licht, const Color(0xFFFFF4D6), 0.35)!.withValues(alpha: 0.92)))
+      ..drawOval(Rect.fromCenter(center: Offset(math.sin(t * 5) * 0.4, -8), width: 2.6, height: 6.4 * glut), _f(const Color(0xFFFFFDF2)))
+      ..drawRect(const Rect.fromLTRB(-1.4, -5.4, 1.4, -2), _f(const Color(0xFFF2E7CF)));
+    for (final x in const [-5.0, 0.0, 5.0]) {
+      c.drawLine(Offset(x, -15), Offset(x, -2), _s(blech, x == 0 ? 0.8 : 1.5));
+    }
+    c
+      ..drawRect(const Rect.fromLTRB(-6.4, -2.4, 6.4, 0), _f(blech))
+      ..drawPath(Path()..moveTo(-6.6, -14.6)..lineTo(0, -20)..lineTo(6.6, -14.6)..close(), _f(blech))
+      ..drawLine(const Offset(-6, -14.8), const Offset(0, -19.6), _s(kante, 0.9))
+      ..drawArc(const Rect.fromLTRB(-3.4, -25, 3.4, -18), math.pi, math.pi, false, _s(kante, 1.1));
+  }
+
+  /// Klapptisch mit Blumeneimern.
+  static void _blumentisch(Canvas c) {
+    const holz = Color(0xFF8A6440), dunkel = Color(0xFF5C4129);
+    for (final x in const [-22.0, 22.0]) {
+      c
+        ..drawLine(Offset(x - 4, 0), Offset(x + 3, -16), _s(dunkel, 2))
+        ..drawLine(Offset(x + 4, 0), Offset(x - 3, -16), _s(dunkel, 2));
+    }
+    c
+      ..drawRect(const Rect.fromLTRB(-29, -19, 29, -15.4), _f(holz))
+      ..drawRect(const Rect.fromLTRB(-29, -16.4, 29, -14.6), _f(dunkel));
+    const eimer = [(-20.0, Color(0xFFC8473A), 0.0), (-7.0, Color(0xFFE8B53C), 0.1), (7.0, Color(0xFFB77BC0), -0.14), (20.0, Color(0xFFF0E9DA), 0.0)];
+    for (final (i, (x, farbe, schief)) in eimer.indexed) {
+      c.save();
+      c.translate(x, -19);
+      c.rotate(schief);
+      for (var j = 0; j < 9; j++) {
+        final w = (j - 4) * 0.23, h = 9.5 + (j * 5 + i * 3) % 4 * 1.7, o = Offset(math.sin(w) * h, -8 - math.cos(w) * h * 0.75);
+        c.drawLine(Offset(math.sin(w) * 2.4, -7), o, _s(const Color(0xFF4F7A43), 1));
+        c
+          ..drawCircle(o, 2.5, _f(shade(farbe, j.isEven ? 0 : -0.14)))
+          ..drawCircle(o.translate(-0.4, -0.5), 0.9, _f(j % 3 == 0 ? const Color(0xFFF3D26A) : shade(farbe, 0.3)));
+      }
+      c
+        ..drawPath(Path()..moveTo(-5, -8.4)..lineTo(5, -8.4)..lineTo(3.8, 0)..lineTo(-3.8, 0)..close(), _f(const Color(0xFF8E9AA2)))
+        ..drawLine(const Offset(-5, -8.4), const Offset(5, -8.4), _s(const Color(0xFFC3CDD2), 1.3));
+      c.restore();
+    }
+  }
+
+  /// Viktors Kasperbühne: rot-weiß gestreift, oben schaut jemand heraus.
+  static void _buehne(Canvas c, double t) {
+    const rot = Color(0xFFB53A34), creme = Color(0xFFEFE3C8), gold = Color(0xFFD9A93C);
+    const b = 27.0;
+    c.drawRect(const Rect.fromLTRB(-b, -84, b, 0), _f(shade(rot, -0.2)));
+    for (var i = 0; i < 6; i++) {
+      final x = -b + i * 9;
+      c.drawRect(Rect.fromLTWH(x, -38, 9, 38), _f(i.isEven ? rot : creme));
+      c.drawRect(Rect.fromLTWH(x + 6.6, -38, 2.4, 38), _f(const Color(0x1A000000)));
+    }
+    // Der Guckkasten.
+    c
+      ..drawRect(const Rect.fromLTRB(-21, -76, 21, -40), _f(const Color(0xFF26384A)))
+      ..drawCircle(const Offset(11, -66), 4, _f(const Color(0xFFF1DC97)))
+      ..drawPath(Path()..moveTo(-21, -46)..quadraticBezierTo(-6, -56, 6, -47)..quadraticBezierTo(14, -51, 21, -47)..lineTo(21, -40)..lineTo(-21, -40)..close(), _f(const Color(0xFF3E6046)));
+    final hebt = math.sin(t * 3.1).abs() * 3, neigt = math.sin(t * 2.3) * 0.16;
+    c.save();
+    c.translate(-4, -40 - hebt * 0.6);
+    c.rotate(neigt);
+    c
+      ..drawPath(Path()..moveTo(-6, 2)..lineTo(-4, -9)..lineTo(4, -9)..lineTo(6, 2)..close(), _f(gold))
+      ..drawCircle(const Offset(0, -13), 5, _f(const Color(0xFFEBC3A0)))
+      ..drawPath(Path()..moveTo(-5, -15)..quadraticBezierTo(0, -20, 5, -15)..lineTo(10, -23)..quadraticBezierTo(0, -25, -5, -15)..close(), _f(rot))
+      ..drawCircle(const Offset(10, -23), 1.6, _f(gold))
+      ..drawCircle(const Offset(5, -12.6), 1.7, _f(const Color(0xFFD8584A)))
+      ..drawCircle(const Offset(1.6, -14), 0.8, _f(const Color(0xFF22180F)));
+    c.restore();
+    c.save();
+    c.translate(12, -40);
+    c.rotate(math.sin(t * 1.9) * 0.12);
+    c
+      ..drawPath(Path()..moveTo(6, 2)..lineTo(5, -8)..lineTo(-9, -7 - hebt * 0.5)..lineTo(-9, -4)..lineTo(-1, -2)..lineTo(0, 2)..close(), _f(const Color(0xFF6FA25A)))
+      ..drawCircle(const Offset(1.4, -8), 1.6, _f(const Color(0xFFF7F2E2)))
+      ..drawCircle(const Offset(1, -8), 0.7, _f(const Color(0xFF1C2417)));
+    c.restore();
+    // Vorhang, Leiste, Giebel.
+    for (final s in const [-1.0, 1.0]) {
+      c.drawPath(Path()..moveTo(21 * s, -76)..lineTo(9 * s, -76)..quadraticBezierTo(18 * s, -60, 15.5 * s, -40)..lineTo(21 * s, -40)..close(), _f(rot));
+      c.drawLine(Offset(16 * s, -75), Offset(18.6 * s, -42), _s(shade(rot, -0.25), 1.2));
+    }
+    c
+      ..drawRect(const Rect.fromLTRB(-b - 1.5, -41, b + 1.5, -36.4), _f(gold))
+      ..drawPath(Path()..moveTo(-b - 2, -76)..lineTo(-b - 2, -82)..quadraticBezierTo(0, -104, b + 2, -82)..lineTo(b + 2, -76)..close(), _f(creme))
+      ..drawPath(Path()..moveTo(-b - 2, -82)..quadraticBezierTo(0, -104, b + 2, -82), _s(gold, 1.8))
+      ..drawCircle(const Offset(0, -86), 4.2, _f(rot))
+      ..drawLine(const Offset(-b, -84), const Offset(-b, 0), _s(gold, 1.6))
+      ..drawLine(const Offset(b, -84), const Offset(b, 0), _s(gold, 1.6));
+  }
+
+  /// Der Baum vom Lichterfest: Tanne im Kübel, an jedem Zweig ein Licht.
+  static void _lichterbaum(Canvas c, double t) {
+    c
+      ..drawCircle(const Offset(0, -62), 66, Paint()..shader = Gradient.radial(const Offset(0, -62), 66, const [Color(0x3DFFC468), Color(0x00FFC468)]))
+      ..drawRect(const Rect.fromLTRB(-2.6, -20, 2.6, -8), _f(const Color(0xFF4A3323)))
+      ..drawPath(Path()..moveTo(-12, -13)..lineTo(12, -13)..lineTo(9, 0)..lineTo(-9, 0)..close(), _f(const Color(0xFF7A3F33)))
+      ..drawLine(const Offset(-12, -13), const Offset(12, -13), _s(const Color(0xFFA0594A), 2));
+    const stufen = [(-16.0, 36.0, 34.0), (-38.0, 30.0, 32.0), (-59.0, 23.0, 29.0), (-79.0, 15.0, 26.0)];
+    for (final (i, (y, b, h)) in stufen.indexed) {
+      final p = Path()..moveTo(0, y - h);
+      p.quadraticBezierTo(b * 0.4, y - h * 0.4, b, y);
+      for (var j = 5; j >= -5; j--) {
+        p.lineTo(b * j / 6, y + (j.isEven ? 3.4 : -1.6));
+      }
+      p
+        ..lineTo(-b, y)
+        ..quadraticBezierTo(-b * 0.4, y - h * 0.4, 0, y - h)
+        ..close();
+      c
+        ..drawPath(p, _f(Color.lerp(const Color(0xFF1F4636), const Color(0xFF356B4C), i / 3)!))
+        ..drawPath(Path()..moveTo(-b * 0.84, y - 3)..quadraticBezierTo(0, y + 5, b * 0.84, y - 3), _s(const Color(0x66E8C98A), 0.9));
+    }
+    const farben = [Color(0xFFFFD98A), Color(0xFFFFB45A), Color(0xFFFFE9BE), Color(0xFFF59B62)];
+    for (var i = 0; i < 26; i++) {
+      final y = -14.0 - i * 3.35, b = 33 * (1 - i / 29), x = math.sin(i * 2.4) * b, an = 0.72 + math.sin(t * 2.2 + i * 1.7) * 0.28, f = farben[i % 4];
+      c
+        ..drawCircle(Offset(x, y), 4.6, _f(f.withValues(alpha: 0.2 * an)))
+        ..drawCircle(Offset(x, y), 1.7, _f(f.withValues(alpha: 0.6 + 0.4 * an)));
+    }
+    final stern = Path();
+    for (var i = 0; i < 10; i++) {
+      final r = i.isEven ? 8.0 : 3.4, w = -math.pi / 2 + i * math.pi / 5, o = Offset(math.cos(w) * r, -108 + math.sin(w) * r);
+      i == 0 ? stern.moveTo(o.dx, o.dy) : stern.lineTo(o.dx, o.dy);
+    }
+    c.drawPath(stern..close(), _f(const Color(0xFFFFE6A8)));
+  }
+
+  static const _durchhang = 24.0;
+
+  /// Eine Kette aus kleinen Lampen, von Haken zu Haken. Ohne Strom (`aus`) sind
+  /// es graue Glasperlen am Draht.
+  static void _lichterkette(Canvas c, Offset a, Kleines k, double t) {
+    final (x, y, z) = k.bis!;
+    final b = Iso.toScreen(x, y, z), an = k.tut != 'aus';
+    final tief = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2 + _durchhang * 2);
+    Offset p(double s) => a * ((1 - s) * (1 - s)) + tief * (2 * s * (1 - s)) + b * (s * s);
+    c.drawPath(
+      Path()
+        ..moveTo(a.dx, a.dy)
+        ..quadraticBezierTo(tief.dx, tief.dy, b.dx, b.dy),
+      _s(const Color(0xFF17191C), 1),
+    );
+    const farben = [Color(0xFFFFD98A), Color(0xFFFFB45A), Color(0xFFFFE9BE), Color(0xFFF59B62)];
+    final zahl = math.max(4, (b - a).distance ~/ 15);
+    for (var i = 1; i < zahl; i++) {
+      final o = p(i / zahl).translate(0, 3.2);
+      c.drawLine(o.translate(0, -3.4), o.translate(0, -1.4), _s(const Color(0xFF17191C), 1.4));
+      if (!an) {
+        c.drawCircle(o, 2, _f(const Color(0xFF8E9498)));
+        continue;
+      }
+      final f = farben[(i + k.id.length) % 4], hell = 0.8 + math.sin(t * 1.9 + i * 2.1) * 0.2;
+      c
+        ..drawCircle(o, 11, Paint()..shader = Gradient.radial(o, 11, [f.withValues(alpha: 0.42 * hell), f.withValues(alpha: 0)]))
+        ..drawCircle(o, 2.5, _f(f))
+        ..drawCircle(o.translate(-0.5, -0.6), 1.2, _f(const Color(0xFFFFFBEF)));
+    }
+  }
+
+  /// Ein Fundstück, das auf dem Pflaster liegt.
+  static void _ding(Canvas c, Kleines k) {
+    final was = k.art.substring(5), d = fundstuecke[was];
+    if (d == null) return;
+    final g = 18 / math.max(d.breite, d.hoehe);
+    c
+      ..translate(0, -d.hoehe * g * 0.32)
+      ..scale(g, g * 0.8)
+      ..rotate((k.id.hashCode % 7 - 3) * 0.12);
+    maleFundstueck(c, was, k.id.length * 7, farbe: k.farbe);
+  }
+}

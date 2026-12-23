@@ -131,7 +131,7 @@ class FigurAussehen {
         variante = fnv32('${mantel.toARGB32()}|${haut.toARGB32()}|${haar.toARGB32()}|$hut|$statur|$kleid|${weiblich ?? kleid}') {
     final v = variante;
     final hell = haar.computeLuminance();
-    grau = hell > 0.38 && (haar.r - haar.b).abs() < 0.12;
+    grau = !kind && hell > 0.38 && (haar.r - haar.b).abs() < 0.12;
     frisur = switch (this.hut) {
       'bun' || 'haube' || 'haartuch' => Frisur.kurz,
       _ when merkmale.frisur != null => Frisur.values.byName(merkmale.frisur!),
@@ -140,7 +140,7 @@ class FigurAussehen {
       _ => const [Frisur.kurz, Frisur.seitenscheitel, Frisur.zurueck, Frisur.locken, Frisur.kurz, Frisur.seitenscheitel][v % 6],
     };
     brille = merkmale.brille ?? (v >> 3) % 5 == 0;
-    bart = merkmale.bart != null && !this.weiblich ? merkmale.bart! : kleid || this.weiblich ? 0 : const [0, 0, 1, 0, 2, 0, 0][(v >> 5) % 7];
+    bart = kind ? 0 : merkmale.bart != null && !this.weiblich ? merkmale.bart! : kleid || this.weiblich ? 0 : const [0, 0, 1, 0, 2, 0, 0][(v >> 5) % 7];
     schal = merkmale.schal ?? (v >> 7) % 6 == 0;
     final dunklerMantel = shade(mantel, -0.5);
     hose = kleid ? shade(haut, -0.42) : mix(dunklerMantel, const Color(0xFF1C1A20), 0.55);
@@ -169,6 +169,9 @@ class FigurAussehen {
   final Color hutFarbe;
   final String hut;
   final String statur;
+
+  /// Ein Kind: kurze Beine, ein rundes Gesicht, weder Bart noch Schminke.
+  bool get kind => statur == 'child';
   final bool kleid;
 
   /// Was der Kanon an Erkennungszeichen nennt.
@@ -244,6 +247,7 @@ class _Pose {
       'broad' => (1.22, 0.98),
       'tall' => (0.94, 1.12),
       'small' => (0.92, 0.86),
+      'child' => (0.84, 0.64),
       _ => (1.0, 1.0),
     };
     wm = w;

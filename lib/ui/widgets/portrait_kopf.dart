@@ -136,7 +136,7 @@ extension _PortraetKopf on PortraitPainter {
   }
 
   void _augen(Canvas c, FigurAussehen a, _Masse m, Color warm) {
-    final w = a.weiblich;
+    final w = a.weiblich && !a.kind;
     final ay = m.augenY;
     for (final s in const [-1.0, 1.0]) {
       final fern = s == m.dreh;
@@ -213,7 +213,7 @@ extension _PortraetKopf on PortraitPainter {
   }
 
   void _braue(Canvas c, FigurAussehen a, _Masse m, double s, double x, double q) {
-    final w = a.weiblich;
+    final w = a.weiblich && !a.kind;
     final farbe = a.grau ? shade(a.haar, -0.35) : mix(shade(a.haar, -0.3), PortraitPainter._tinte, 0.22);
     final y = m.augenY - (w ? 4.9 : 4.5);
     final neig = m.braue * 0.35;
@@ -285,7 +285,7 @@ extension _PortraetKopf on PortraitPainter {
   }
 
   void _mund(Canvas c, FigurAussehen a, _Masse m, Color warm) {
-    final w = a.weiblich;
+    final w = a.weiblich && !a.kind;
     final x = m.mitte + m.dreh * 0.2, y = m.mundY;
     final auf = _m.offen, tief = auf * 2.7;
     final b = 5.0 * m.mund * _m.breite * (1 - 0.1 * auf);
