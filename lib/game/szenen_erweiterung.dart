@@ -159,14 +159,18 @@ abstract interface class SzenenRegie {
 enum Handlungsbild { sprechen, suchen, umsehen, treppe }
 
 /// Zeichen an einer freien Stelle der Szene. Mit [wichtig] ein goldener Anstecker
-/// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein.
+/// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein. Ist [id] eine
+/// Figur, steht es über ihrem Kopf und geht mit.
 class Wegzeichen {
-  const Wegzeichen(this.id, this.x, this.y, this.bild, {this.wichtig = true});
+  const Wegzeichen(this.id, this.x, this.y, this.bild, {this.wichtig = true, this.laufen = false});
 
   final String id;
   final double x, y;
   final Handlungsbild bild;
   final bool wichtig;
+
+  /// Antippen führt einfach hin; sonst entscheidet [SzenenWegzeichen.wegzeichenGewaehlt].
+  final bool laufen;
 }
 
 /// Optional: Die Szene führt den Detektiv selbst zu ihren Zielen (Streifzug).
@@ -248,6 +252,32 @@ abstract interface class SzenenStrasse {
 
   /// Der Renderer legt hier ab, wo eine Stelle der Karte im Bild liegt.
   set zumBild(Offset Function(double x, double y, [double z])? umrechnung);
+}
+
+/// Ein Tier oder ein kleines Ding auf der Straße. [art] ist eine aus
+/// `Kleintiere.arten` oder `ding:<Fundstück>`. Mit [aktion] kann man es ansprechen
+/// oder nehmen; die Szene erfährt es als `Interact` mit der [id]. `stelle` malt
+/// nichts: eine Stelle, an der man etwas tun kann.
+class Kleines {
+  const Kleines(this.id, this.art, this.x, this.y, {this.z = 0, this.blick = 0, this.schritt = 0, this.grad = 1, this.tut = 'sitzt', this.farbe, this.name = '', this.aktion, this.funkelt = false, this.bis});
+  final String id, art, tut, name;
+  final double x, y, z, blick;
+
+  /// Weite des Schritts (läuft mit jedem Schritt um 1 weiter), und wie heftig.
+  final double schritt, grad;
+  final Color? farbe;
+  final String? aktion;
+
+  /// Ein leises Funkeln macht darauf aufmerksam.
+  final bool funkelt;
+
+  /// Das andere Ende, für alles, was zwischen zwei Haken hängt.
+  final (double x, double y, double z)? bis;
+}
+
+/// Optional: Tiere und kleine Dinge auf der Karte.
+abstract interface class SzenenKleines {
+  List<Kleines> get kleines;
 }
 
 /// Auf einer Stadtkarte: Wer auch hinter Häusern zu sehen sein soll, außer dem

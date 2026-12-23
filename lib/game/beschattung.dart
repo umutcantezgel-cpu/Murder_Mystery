@@ -39,7 +39,7 @@ class Station {
 
 /// Jemand auf der Straße, der seinen Stationen folgt.
 class Laeufer extends SchleichFigur {
-  Laeufer(String id, (double, double) start, this.stationen, {this.kreis = false, this.tempo = 1.35, double blick = math.pi / 4, this.erst, this.folgtBis})
+  Laeufer(String id, (double, double) start, this.stationen, {this.kreis = false, this.tempo = 1.35, double blick = math.pi / 4, this.erst, this.folgtBis, this.begleitet = false})
       : super(id, start.$1, start.$2, blick);
 
   final List<Station> stationen;
@@ -55,6 +55,9 @@ class Laeufer extends SchleichFigur {
   /// [stationen].
   final String? folgtBis;
   bool folgt = false;
+
+  /// Sie folgt nicht heimlich, sondern geht mit: zwei Schritte dahinter.
+  final bool begleitet;
   double _neuPlan = 0, _tutSo = 0;
 
   int station = 0;
@@ -255,6 +258,7 @@ class Beschattung extends Schleichen {
   /// Einer geht dem Detektiv nach: mit Abstand, und wenn der sich umdreht, liest
   /// er Zeitung.
   void _folge(Laeufer l, double dt, double x, double y) {
+    if (l.begleitet) return _begleite(l, dt, x, y);
     final d = dist(l.x, l.y, x, y), hin = math.atan2(l.y - y, l.x - x);
     final frei = _strahl(l.x, l.y, x, y, moebel: false) >= d - 0.05;
     schautHin = tarnung == null && frei && d < 9.5 && math.cos(hin - blickDetektiv) > 0.55;
@@ -303,6 +307,25 @@ class Beschattung extends Schleichen {
     }
     l.tut = null;
     _schreite(l, (d > 8 ? l.tempo * 1.7 : l.tempo) * dt, dt);
+  }
+
+  void _begleite(Laeufer l, double dt, double x, double y) {
+    final d = dist(l.x, l.y, x, y);
+    l._neuPlan -= dt;
+    if (d < 1.25) {
+      l
+        .._weg = const []
+        ..blick = Schleichen._dreh(l.blick, math.atan2(y - l.y, x - l.x), dt * 4);
+      return;
+    }
+    if (l._neuPlan <= 0 || l._punkt >= l._weg.length) {
+      l
+        .._neuPlan = 0.4
+        .._weg = _planen((l.x, l.y), (x, y))
+        .._punkt = 0;
+    }
+    l.tut = null;
+    _schreite(l, (d > 4 ? math.max(2.6, l.tempo * 1.8) : l.tempo * 1.25) * dt, dt);
   }
 
   void _schreite(Laeufer l, double rest, double dt) {

@@ -8526,6 +8526,233 @@ class LEn extends L {
   }
 
   @override
+  String get altstadt_ansehen => 'Look';
+
+  @override
+  String get altstadt_ansprechen => 'Talk';
+
+  @override
+  String get altstadt_aufheben => 'Pick up';
+
+  @override
+  String get altstadt_etwas => 'Something lies here';
+
+  @override
+  String get altstadt_nachsehen => 'Check here';
+
+  @override
+  String get altstadt_erledigen => 'Do it';
+
+  @override
+  String get altstadt_fangen => 'Catch';
+
+  @override
+  String get altstadt_detektei => 'Agency';
+
+  @override
+  String get altstadt_heim => 'Go in';
+
+  @override
+  String get altstadt_helfen => 'Can I help you?';
+
+  @override
+  String get altstadt_zeigen => 'Is this yours?';
+
+  @override
+  String get altstadt_gehen => 'Goodbye.';
+
+  @override
+  String get altstadt_annehmen => 'I would be glad to.';
+
+  @override
+  String get altstadt_spaeter => 'Not today. Perhaps later.';
+
+  @override
+  String get altstadt_gehoert_ihnen => 'I found something. Is it yours?';
+
+  @override
+  String get altstadt_keine_zeit => 'Good day. Another time, gladly.';
+
+  @override
+  String get altstadt_abwinken_1 => 'No, that is not mine.';
+
+  @override
+  String get altstadt_abwinken_2 =>
+      'I have never seen that before. Keep asking.';
+
+  @override
+  String get altstadt_abwinken_3 => 'I wish it were. But no.';
+
+  @override
+  String get altstadt_wem => 'I wonder whose it is.';
+
+  @override
+  String get altstadt_verlassen => 'Leave the old town';
+
+  @override
+  String get altstadt_gehen_frage =>
+      'Your walk will wait for you. Next time you start at the agency door again.';
+
+  @override
+  String get altstadt_weiterbummeln => 'Keep walking';
+
+  @override
+  String get altstadt_notizbuch => 'Notebook';
+
+  @override
+  String get altstadt_neu_motiv => 'New in the town album';
+
+  @override
+  String get altstadt_neu_gefallen => 'Favour done';
+
+  @override
+  String get altstadt_neu_sache => 'Returned';
+
+  @override
+  String get altstadt_neu_kleid => 'New in the wardrobe';
+
+  @override
+  String get altstadt_neu_bekannt => 'A good acquaintance';
+
+  @override
+  String get altstadt_willkommen =>
+      'There is no job today. Go wherever you like. Talk to people, look around and take the camera with you.';
+
+  @override
+  String get altstadt_es_daemmert =>
+      'The street lamps come on. Those who have finished work take the longer way home.';
+
+  @override
+  String get altstadt_es_wird_nacht =>
+      'It is evening. There is light behind the windows, and you can hear your own steps in the street.';
+
+  @override
+  String get altstadt_hinaus => 'Step outside';
+
+  @override
+  String get altstadt_aufstehen => 'Get up';
+
+  @override
+  String get altstadt_bis_daemmerung => 'Stay until dusk';
+
+  @override
+  String get altstadt_bis_abend => 'Stay until evening';
+
+  @override
+  String get altstadt_bis_morgen => 'That is all for today';
+
+  @override
+  String get altstadt_buero_text =>
+      'Marlies has made coffee and does not ask where you have been. The umbrella in the stand is still wet.';
+
+  @override
+  String get altstadt_garderobe => 'Wardrobe';
+
+  @override
+  String get altstadt_garderobe_leer =>
+      'Only your own coat hangs here. Do a favour, and now and then you are given something.';
+
+  @override
+  String get altstadt_eigener_mantel => 'Your own coat';
+
+  @override
+  String get altstadt_tag => 'Day';
+
+  @override
+  String get altstadt_daemmerung => 'Dusk';
+
+  @override
+  String get altstadt_abend => 'Evening';
+
+  @override
+  String get altstadt_gefallen => 'Favours';
+
+  @override
+  String get altstadt_leute => 'People';
+
+  @override
+  String get altstadt_album => 'Photos';
+
+  @override
+  String get altstadt_tasche => 'Bag';
+
+  @override
+  String get altstadt_keine_gefallen =>
+      'Nobody has asked you for anything at the moment. Whoever has something on their mind wears a small sign above their head.';
+
+  @override
+  String get altstadt_verfolgt => 'Shown on screen';
+
+  @override
+  String get altstadt_unbekannt => 'Not yet acquainted';
+
+  @override
+  String get altstadt_tasche_leer =>
+      'Your bag is empty. People are always losing things in this town. Keep your eyes open.';
+
+  @override
+  String altstadt_wieder(String wann) {
+    return 'Possible again: $wann';
+  }
+
+  @override
+  String altstadt_heute(String zeit) {
+    return 'today, $zeit';
+  }
+
+  @override
+  String altstadt_morgen(String zeit) {
+    return 'tomorrow, $zeit';
+  }
+
+  @override
+  String altstadt_am(String tag, int tage, String zeit) {
+    return '$tag (in $tage days), $zeit';
+  }
+
+  @override
+  String altstadt_tag_nr(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String altstadt_erledigt(int alle, int fertig) {
+    return 'Done: $fertig of $alle';
+  }
+
+  @override
+  String altstadt_geschichten(int alle, int gehoert) {
+    return '$gehoert of $alle stories heard';
+  }
+
+  @override
+  String altstadt_album_stand(int alle, int da) {
+    return '$da of $alle pictures';
+  }
+
+  @override
+  String altstadt_zurueckgebracht(int alle, int da) {
+    return 'Returned: $da of $alle lost things';
+  }
+
+  @override
+  String get altstadt_einleitung =>
+      'Walk through the town without a job. Get to know the people, do them favours, collect pictures.';
+
+  @override
+  String get altstadt_titel => 'The old town, just walking';
+
+  @override
+  String altstadt_stand(
+    int gefallen,
+    int alleGefallen,
+    int bilder,
+    int alleBilder,
+  ) {
+    return '$gefallen of $alleGefallen favours, $bilder of $alleBilder pictures';
+  }
+
+  @override
   String get handgriff_tisch_hilfe =>
       'Drag everyone to a chair. Or tap the person first, then the chair.';
 
