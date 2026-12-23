@@ -240,7 +240,7 @@ abstract class PinnwandZustand<T extends StatefulWidget> extends AufgabeZustand<
       if (gold >= goldAnzahl) return danach();
       setState(() => gold++);
       Haptics.light();
-      Klang.instanz.spiele('nadel', laut: 0.7);
+      Klang.instanz.spiele('nadelstich');
       _nadelUhr = Timer(Duration(milliseconds: ruhig ? 10 : 130), weiter);
     }
 

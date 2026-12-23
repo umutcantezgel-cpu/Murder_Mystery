@@ -10,6 +10,7 @@ import 'stuecke/museum.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
+import 'stuecke/reise.dart';
 import 'stuecke/schleichen.dart';
 import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
@@ -70,6 +71,10 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_treppe': verhoerTreppe,
   'verhoer_museum': verhoerMuseum,
   'museum': museum,
+  'verhoer_ruby': verhoerRuby,
+  'verhoer_greta': verhoerGreta,
+  'verhoer_wren': verhoerWren,
+  'paris': paris,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,

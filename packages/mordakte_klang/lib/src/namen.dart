@@ -71,7 +71,19 @@ const Map<String, int> geraeuschNamen = {
   'taste_spieluhr_75': 1,
   'taste_spieluhr_81': 1,
   'taste_spieluhr_87': 1,
+  // Gespannter Faden, dieselben Tonhöhen
+  'taste_faden_57': 1,
+  'taste_faden_63': 1,
+  'taste_faden_69': 1,
+  'taste_faden_75': 1,
+  'taste_faden_81': 1,
+  'taste_faden_87': 1,
   'taste_stumm': 1,
+  // Die Wand mit den roten Fäden
+  'nadelstich': 3,
+  'zettel': 3,
+  'faden_ab': 2,
+  'faden_reisst': 2,
   // Regungen im Verhör
   'regung_stuhl': 2,
   'regung_stoff': 2,
@@ -83,6 +95,7 @@ const Map<String, int> geraeuschNamen = {
   'regung_geschirr': 2,
   'regung_seide': 2,
   'regung_taste': 2,
+  'regung_schere': 2,
   // Bei Nacht im fremden Haus
   'muenze': 3,
   'aufhorchen': 2,
@@ -97,7 +110,7 @@ const Map<String, int> geraeuschNamen = {
   'pech': 1,
 };
 
-/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`).
+/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`, `taste_faden_<n>`).
 const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].
@@ -135,7 +148,7 @@ const Map<String, int> fernNamen = {
 const Set<String> gaesteNamen = {'atmo_fest', 'atmo_tafel'};
 
 /// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
-const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke', 'szene_lerche', 'szene_geist', 'szene_handy', 'szene_piep', 'szene_kuechenlied', 'szene_tropfen', 'szene_pausenzeichen', 'szene_pausenband', 'szene_kessel', 'szene_schwer', 'szene_tram', 'szene_ruder', 'szene_hufe', 'szene_ofen', 'szene_motor', 'szene_pfeifen', 'szene_schirm', 'szene_sand', 'szene_ruehren', 'szene_regen', 'szene_fluegel', 'szene_schneeschritte', 'szene_dosen', 'szene_grammophon', 'szene_haengt', 'szene_knoepfe', 'szene_feldtelefon', 'szene_sturmklingel', 'szene_motorstirbt', 'szene_niesen', 'szene_brunnen', 'szene_einschenken', 'szene_schreibmaschine', 'szene_tanzfunk', 'szene_spieluhr', 'szene_bleistift', 'szene_eiskasten', 'szene_kurbel', 'szene_seil', 'szene_abgelaufen', 'szene_ausgang', 'szene_oper', 'szene_mast', 'szene_hupe', 'szene_plopp', 'szene_sieb', 'szene_teppich', 'szene_schluessel', 'szene_taube', 'szene_kreide', 'szene_hecke', 'szene_stiefel', 'szene_waschbaer', 'szene_regenende', 'szene_plane', 'szene_schnarchen', 'szene_bienenband', 'szene_schwimmen', 'szene_muenze', 'szene_schaufel', 'szene_summt', 'szene_hupehoeflich', 'szene_uhrenchor', 'szene_kirche', 'szene_stechuhr', 'szene_zughalt', 'szene_lichtaus', 'szene_bellen', 'szene_hundeniesen', 'szene_winseln', 'szene_hundegaehnen', 'szene_klavierende', 'szene_klavierdunkel', 'szene_taschenuhren', 'szene_bettsinkt', 'szene_skier', 'szene_schneewehe', 'szene_schnarchkunst', 'szene_schnarchlied'};
+const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke', 'szene_lerche', 'szene_geist', 'szene_handy', 'szene_piep', 'szene_kuechenlied', 'szene_tropfen', 'szene_pausenzeichen', 'szene_pausenband', 'szene_kessel', 'szene_schwer', 'szene_tram', 'szene_ruder', 'szene_hufe', 'szene_ofen', 'szene_motor', 'szene_pfeifen', 'szene_schirm', 'szene_sand', 'szene_ruehren', 'szene_regen', 'szene_fluegel', 'szene_schneeschritte', 'szene_dosen', 'szene_grammophon', 'szene_haengt', 'szene_knoepfe', 'szene_feldtelefon', 'szene_sturmklingel', 'szene_motorstirbt', 'szene_niesen', 'szene_brunnen', 'szene_einschenken', 'szene_schreibmaschine', 'szene_tanzfunk', 'szene_spieluhr', 'szene_bleistift', 'szene_eiskasten', 'szene_kurbel', 'szene_seil', 'szene_abgelaufen', 'szene_ausgang', 'szene_oper', 'szene_mast', 'szene_hupe', 'szene_plopp', 'szene_sieb', 'szene_teppich', 'szene_schluessel', 'szene_taube', 'szene_kreide', 'szene_hecke', 'szene_stiefel', 'szene_waschbaer', 'szene_regenende', 'szene_plane', 'szene_schnarchen', 'szene_bienenband', 'szene_schwimmen', 'szene_muenze', 'szene_schaufel', 'szene_summt', 'szene_hupehoeflich', 'szene_uhrenchor', 'szene_kirche', 'szene_stechuhr', 'szene_zughalt', 'szene_lichtaus', 'szene_bellen', 'szene_hundeniesen', 'szene_winseln', 'szene_hundegaehnen', 'szene_klavierende', 'szene_klavierdunkel', 'szene_taschenuhren', 'szene_bettsinkt', 'szene_skier', 'szene_schneewehe', 'szene_schnarchkunst', 'szene_schnarchlied', 'szene_uhrensechs', 'szene_fraese', 'szene_anfahrt', 'szene_bergpfiff', 'szene_vorbei', 'szene_einfahrt', 'szene_ladentuer', 'szene_heizrohr', 'szene_schriftkratzen', 'szene_harmonium', 'szene_zweitestrophe', 'szene_strophefern', 'szene_strassenchor', 'szene_klatschen', 'szene_triebwagen', 'szene_triebwagenan', 'szene_bahnhofsgong', 'szene_lautsprecher', 'szene_gloeckchenfort', 'szene_seilrad', 'szene_seilhalt', 'szene_dreimal', 'szene_dreimalzurueck', 'szene_streckentelefon', 'szene_gansimkasten', 'szene_gans', 'szene_huehner', 'szene_scheit'};
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
@@ -143,12 +156,12 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'live', 'ohne_schnitt', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'live', 'ohne_schnitt', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
 /// Atmosphären.

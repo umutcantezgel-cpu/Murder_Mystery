@@ -815,3 +815,176 @@ Bus atmoGartenfrueh() {
   b.addiere(Raum.saal().hall(voegel), 0.30);
   return _fertig(b, -29);
 }
+
+/// Paris im Schnee, eine schmale Straße zwischen einem Gefängnis und einem
+/// Café. Der Schnee schluckt alles, was weiter weg ist als eine Laterne: Es
+/// bleiben eine Schaufel, Schritte, ein Zeitungsjunge und die Straßenbahn.
+/// [abend] ist dieselbe Straße um sechs. Es schneit nicht mehr, und niemand
+/// geht irgendwohin.
+Bus atmoParis({bool abend = false}) {
+  final n = _n(44), z = KlangZufall(abend ? 1481 : 1479);
+  final leben = RingKurve(z, n, 8), wind = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(210), () => Filter.hoch(45)], gleich: 0.45, huelle: (i) => (abend ? 0.16 : 0.24) * (0.6 + 0.5 * leben.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.band(520, q: 0.6), () => Filter.tief(1300)], gleich: 0.25, huelle: (i) => (abend ? 0.05 : 0.09) * (0.3 + wind.bei(i))));
+  final strasse = Bus(n), fern = Bus(n);
+  void schritte(double ab, int zahl, double takt, double von, double bis, double g) {
+    for (var k = 0; k < zahl; k++) {
+      final x = k / (zahl - 1), t = ab + takt * k + 0.02 * z.naechste();
+      // Schnee gibt erst nach und knirscht dann.
+      strasse.mische(_wisch(z, 0.26, Filter.band(k.isEven ? 1500 : 1700, q: 0.7), ein: 0.045, tau: 0.05), _n(t), g: g * math.sin(math.pi * (0.12 + 0.76 * x)), lage: von + (bis - von) * x);
+      strasse.mische(_schlag(0.12, const [(88, 0.6, 0.05), (160, 0.3, 0.04)]), _n(t + 0.03), g: 0.5 * g, lage: von + (bis - von) * x);
+    }
+  }
+
+  if (abend) {
+    // Die Laternen brennen mit Gas und haben etwas zu erzählen.
+    final gas = _bett(n, z, [() => Filter.band(2900, q: 1.1)], gleich: 0.1, rosa: false, huelle: (i) => 0.035 + 0.01 * wind.bei(i));
+    b.addiere(gas);
+    schritte(6.5, 9, 0.62, 0.5, 0.2, 0.09);
+    schritte(27.8, 7, 0.7, -0.6, -0.35, 0.07);
+    // Schnee rutscht von einem Sims.
+    for (final (ab, lage) in const [(15.2, -0.5), (36.4, 0.6)]) {
+      strasse.mische(_wisch(z, 1.1, Filter.band(620, q: 0.5), ein: 0.25, tau: 0.3), _n(ab), g: 0.12, lage: lage);
+      strasse.mische(_schlag(0.3, const [(62, 1, 0.12), (130, 0.4, 0.07)]), _n(ab + 0.55), g: 0.12, lage: lage);
+    }
+    // Eine Kirche schlägt, zwei Viertel weiter.
+    for (final ab in const [10.0, 12.6, 15.2, 17.8]) {
+      fern.mische(_schlag(4.5, const [(196, 0.7, 4.0), (392, 0.35, 2.6), (466, 0.3, 2.2), (588, 0.2, 1.6)]), _n(ab), g: 0.10, lage: 0.35);
+    }
+  } else {
+    // Jemand schaufelt sein Stück Gehweg frei: hinein, heben, weg damit.
+    for (final (ab, zahl) in const [(3.2, 5), (24.6, 4)]) {
+      for (var k = 0; k < zahl; k++) {
+        final t = ab + 2.15 * k + 0.2 * z.naechste();
+        strasse.mische(_wisch(z, 0.5, Filter.band(1900, q: 0.6), ein: 0.16, tau: 0.08), _n(t), g: 0.15, lage: -0.55);
+        strasse.mische(_schlag(0.25, const [(640, 0.4, 0.06), (1710, 0.4, 0.09), (3240, 0.2, 0.06)]), _n(t + 0.05), g: 0.045, lage: -0.55);
+        strasse.mische(_wisch(z, 0.45, Filter.band(700, q: 0.6), ein: 0.05, tau: 0.09), _n(t + 0.95), g: 0.09, lage: -0.7);
+      }
+    }
+    schritte(1.0, 15, 0.52, -0.7, 0.7, 0.13);
+    schritte(17.5, 13, 0.41, 0.8, -0.3, 0.10);
+    schritte(33.2, 16, 0.58, 0.2, -0.8, 0.12);
+    // Der Zeitungsjunge ruft drei Silben, und die letzte geht nach oben.
+    for (final (ab, um) in const [(12.4, 1.0), (14.3, 1.0), (30.8, 1.04), (39.0, 0.98)]) {
+      var t = ab;
+      final s = Schwinger(z.naechste()), f1 = Filter.band(760, q: 4), f2 = Filter.band(1650, q: 5);
+      for (final (midi, dauer) in const [(62, 0.17), (62, 0.2), (67, 0.62)]) {
+        final p = Float64List(_n(dauer)), f = frequenz(midi) * um;
+        for (var i = 0; i < p.length; i++) {
+          final u = i / musikRate, x = s.saege(f * (1 + 0.03 * weich(u / 0.3)));
+          p[i] = (f1.schritt(x) + 0.6 * f2.schritt(x)) * weich(u / 0.025) * weich((dauer - u) / 0.12);
+        }
+        fern.mische(Probe.mono(p), _n(t), g: 0.12, lage: 0.6);
+        t += dauer + 0.02;
+      }
+    }
+    // Ein Auto kriecht vorbei und hupt, weil es das immer tut.
+    for (final (ab, f) in const [(9.4, 392.0), (9.75, 392.0), (28.2, 330.0)]) {
+      final p = Float64List(_n(0.24)), s = Schwinger(0), rohr = Filter.band(f * 2, q: 1.5);
+      for (var i = 0; i < p.length; i++) {
+        final u = i / musikRate;
+        p[i] = rohr.schritt(s.saege(f * (1 - 0.06 * weich((u - 0.12) / 0.1)))) * weich(u / 0.02) * weich((0.24 - u) / 0.06);
+      }
+      fern.mische(Probe.mono(p), _n(ab), g: 0.16, lage: -0.3);
+    }
+  }
+  // Die Straßenbahn auf dem Boulevard.
+  for (final ab in abend ? const [31.0, 31.5] : const [20.4, 20.9, 21.7]) {
+    fern.mische(_schlag(1.6, const [(1010, 0.6, 1.1), (2420, 0.35, 0.6), (4210, 0.12, 0.3)]), _n(ab), g: 0.06, lage: -0.65);
+  }
+  fern.filtere([() => Filter.tief(1300)]);
+  b.addiere(strasse, 0.9);
+  b.addiere(fern, 0.8);
+  // Kaum Hall: Es liegt überall Watte.
+  b.addiere(Raum.neu(0.9, vor: 0.03, dumpf: 0.8, samen: 1482).hall(strasse..addiere(fern, 1.6)), 0.35);
+  return _fertig(b, abend ? -34 : -29);
+}
+
+/// Passage du Miroir: ein langer Gang mit Glasdach. Oben liegt der Schnee und
+/// rutscht, unten klingt jeder Schritt zweimal. Im Fenster mit den Puppen läuft
+/// eine Spieluhr aus. (Wer hinten im Archiv tippt, steht in `quelle_tippen`.)
+Bus atmoPassage() {
+  final n = _n(42), z = KlangZufall(1487);
+  final zug = RingKurve(z, n, 7);
+  final b = _bett(n, z, [() => Filter.tief(320), () => Filter.hoch(55), () => Filter.glocke(118, 4, q: 1.4)], gleich: 0.4, huelle: (i) => 0.24 + 0.08 * zug.bei(i));
+  // Es zieht durch die Scheiben, eine davon sitzt locker.
+  b.addiere(_bett(n, z, [() => Filter.band(760, q: 9)], gleich: 0.2, huelle: (i) => 0.22 * math.pow(zug.bei(i + n ~/ 4), 3)));
+  final nass = Bus(n);
+  for (final (ab, zahl, takt, von, bis, f) in const [(1.4, 14, 0.5, 0.8, -0.6, 1250.0), (19.2, 17, 0.36, -0.8, 0.8, 1720.0), (33.6, 10, 0.55, 0.3, 0.9, 1100.0)]) {
+    for (var k = 0; k < zahl; k++) {
+      final x = k / (zahl - 1), g = math.sin(math.pi * (0.1 + 0.8 * x));
+      nass.mische(_schlag(0.1, [(170 + 14 * z.naechste(), 0.5, 0.05), (f, 0.35, 0.022), (f * 2.3, 0.16, 0.012)]), _n(ab + takt * k + 0.012 * z.naechste()), g: 0.13 * g, lage: von + (bis - von) * x);
+    }
+  }
+  // Der Schnee rutscht über das Glas und fällt in den Hof.
+  for (final (ab, lage) in const [(10.6, -0.3), (29.8, 0.5)]) {
+    nass.mische(_wisch(z, 1.6, Filter.band(1500, q: 0.5), ein: 0.5, tau: 0.35), _n(ab), g: 0.10, lage: lage);
+    nass.mische(_schlag(0.4, const [(74, 1, 0.14), (420, 0.2, 0.08), (1190, 0.1, 0.1)]), _n(ab + 1.15), g: 0.09, lage: lage);
+  }
+  // Es taut an einer Stelle. Immer an derselben.
+  for (var t = 2.7; t < 41; t += 3.9 + 0.6 * z.naechste()) {
+    nass.mische(_schlag(0.5, const [(1460, 0.6, 0.1), (2930, 0.3, 0.06), (720, 0.3, 0.12)]), _n(t), g: 0.035, lage: 0.15);
+  }
+  final hinten = Bus(n);
+  // Hinter dem Fenster mit den Puppen läuft eine Spieluhr aus. Es ist der
+  // Walzer des Kontors, und jedes Mal kommt sie ein paar Töne weniger weit.
+  for (final (ab, zahl) in const [(6.4, 9), (24.6, 6)]) {
+    var t = ab;
+    for (final (k, midi) in const [74, 77, 85, 81, 73, 76, 81, 80, 77].take(zahl).indexed) {
+      hinten.mische(spieluhr(frequenz(midi + 12), 0.8, 0.5, z), _n(t), g: 0.11, lage: -0.45);
+      t += 0.42 * (1 + 0.1 * k + 0.03 * k * k);
+    }
+  }
+  hinten.filtere([() => Filter.tief(2600)]);
+  nass.addiere(hinten, 0.8);
+  b.addiere(nass, 0.7);
+  b.addiere(Raum.neu(2.4, vor: 0.022, dumpf: 0.4, samen: 1488).hall(nass), 0.7);
+  return _fertig(b, -30);
+}
+
+/// Ein kleines Café im Winter: Der Ofen bullert, Löffel klingeln, die
+/// Kaffeemaschine zischt, und drei Tische weiter ist jemand anderer Meinung.
+Bus atmoCafe() {
+  final n = _n(42), z = KlangZufall(1489);
+  final leben = RingKurve(z, n, 9);
+  final b = _bett(n, z, [() => Filter.tief(330), () => Filter.hoch(60)], gleich: 0.4, huelle: (i) => 0.22);
+  final innen = Bus(n);
+  for (var k = 0; k < 30; k++) {
+    final dauer = 2.4 + 3.4 * z.naechste(), ab = (41.4 - dauer) * z.naechste();
+    innen.mische(_murmeln(z, dauer, z.naechste() < 0.55 ? 104 + 38 * z.naechste() : 180 + 70 * z.naechste()), _n(ab), g: (0.05 + 0.05 * z.naechste()) * (0.6 + 0.6 * leben.bei(_n(ab))), lage: 0.9 * z.rauschen());
+  }
+  // Löffel und Tassen, meistens zu zweit.
+  for (var k = 0; k < 21; k++) {
+    final ab = 0.4 + 40.6 * z.naechste(), lage = 0.85 * z.rauschen(), f = 2500 + 1500 * z.naechste();
+    for (var i = 0; i < 1 + (3 * z.naechste()).floor(); i++) {
+      innen.mische(_schlag(0.4, [(f, 0.5, 0.16), (f * 1.83, 0.3, 0.1), (f * 0.42, 0.25, 0.05)]), _n(ab + 0.21 * i + 0.04 * z.naechste()), g: 0.035 + 0.03 * z.naechste(), lage: lage);
+    }
+  }
+  // Dampf für die Milch: ein Zischen, das in die Kanne hinuntergeht.
+  for (final ab in const [8.0, 28.6]) {
+    final p = Float64List(_n(3.4)), f = Filter.band(3300, q: 0.8), g = Filter.band(900, q: 2.2);
+    for (var i = 0; i < p.length; i++) {
+      final s = i / musikRate, x = z.rauschen();
+      if (i % 64 == 0) g.stimme(Filter.band(1300 - 190 * s, q: 2.2));
+      p[i] = (0.5 * f.schritt(x) + g.schritt(x)) * weich(s / 0.12) * weich((3.4 - s) / 0.2);
+    }
+    innen.mische(Probe.mono(p), _n(ab), g: 0.10, lage: 0.6);
+    innen.mische(_schlag(0.2, const [(210, 0.6, 0.06), (980, 0.4, 0.05)]), _n(ab + 3.7), g: 0.12, lage: 0.6);
+    innen.mische(_schlag(0.2, const [(200, 0.6, 0.06), (960, 0.4, 0.05)]), _n(ab + 3.95), g: 0.10, lage: 0.6);
+  }
+  // Der Ofen.
+  for (var t = 0.5; t < 41; t += 0.7 + 2.4 * z.naechste()) {
+    innen.mische(_schlag(0.06, [(900 + 1400 * z.naechste(), 0.5, 0.012), (320, 0.3, 0.02)]), _n(t), g: 0.05 + 0.05 * z.naechste(), lage: -0.75);
+  }
+  for (final (ab, l) in const [(4.8, 0.2), (18.7, -0.4), (35.1, 0.5)]) {
+    innen.mische(_knarren(z, 0.45, 310), _n(ab), g: 0.06, lage: l);
+  }
+  // Einmal geht die Tür: Glocke, ein kalter Atemzug, wieder zu.
+  innen.mische(_schlag(1.2, const [(2093, 0.5, 0.7), (4710, 0.3, 0.3), (7300, 0.1, 0.15)]), _n(22.4), g: 0.05, lage: -0.3);
+  innen.mische(_schlag(0.9, const [(2093, 0.5, 0.6), (4710, 0.3, 0.25)]), _n(22.62), g: 0.035, lage: -0.3);
+  innen.mische(_wisch(z, 1.7, Filter.band(620, q: 0.4), ein: 0.5, tau: 0.4), _n(22.4), g: 0.08, lage: -0.3);
+  innen.mische(_schlag(0.2, const [(110, 0.8, 0.08), (260, 0.4, 0.06)]), _n(24.2), g: 0.13, lage: -0.3);
+  b.addiere(innen, 0.85);
+  b.addiere(Raum.neu(0.9, vor: 0.01, dumpf: 0.5, samen: 1490).hall(innen), 0.5);
+  return _fertig(b, -29);
+}

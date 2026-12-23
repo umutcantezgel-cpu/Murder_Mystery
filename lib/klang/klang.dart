@@ -292,11 +292,11 @@ class Klang {
     });
   }
 
-  /// Eine Taste anschlagen: [midi] ist der Ton (69 ist A4), [art] `klavier`
-  /// oder `spieluhr`. Gut zwischen 54 und 90.
-  void taste(int midi, {String art = 'klavier', double laut = 1}) {
+  /// Eine Taste anschlagen: [midi] ist der Ton (69 ist A4), [art] `klavier`,
+  /// `spieluhr` oder `faden`. Gut zwischen 54 und 90. [nach] wartet.
+  void taste(int midi, {String art = 'klavier', double laut = 1, double lage = 0, Duration nach = Duration.zero}) {
     final mitte = tastenMitte.reduce((a, b) => (midi - a).abs() <= (midi - b).abs() ? a : b);
-    spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), spuerbar: false);
+    spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), lage: lage, nach: nach, spuerbar: false);
   }
 
   SoundHandle? _einmalGriff;

@@ -3866,6 +3866,7 @@ class LEn extends L {
       'regung_geschirr': 'Crockery rattles',
       'regung_seide': 'Silk rustles',
       'regung_taste': 'A typewriter key clacks',
+      'regung_schere': 'A small pair of scissors snaps shut',
       'regung_glas': 'A glass is nudged aside',
       'other': '',
     });
