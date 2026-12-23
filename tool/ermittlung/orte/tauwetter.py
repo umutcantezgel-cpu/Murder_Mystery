@@ -21,7 +21,7 @@ RAEUME = [
          'Eine Tür mit Milchglas und einem Namen darauf. Dahinter liegt die Post von vier Monaten. Sie liegt sehr geduldig.'),
     raum('detektei_buero', 'Büro der Detektei', 25, 1, 5, 5, 'parquet', ['Schreibtisch', 'Aktenschrank', 'Fenster zur Straße'],
          'Ein Schreibtisch, ein Ofen und ein Fenster, von dem aus man die ganze Straße sieht. Das ist vermutlich der Sinn.'),
-    raum('strasse_tau', 'Brückenstraße', 1, 7, 29, 4, 'asphalt', ['Pfützen', 'Dachrinnen', 'Bank'],
+    raum('strasse_tau', 'Brückenstraße', 1, 7, 29, 4, 'stone', ['Pfützen', 'Dachrinnen', 'Bank'],
          'Eine schmale Straße im März. Der Schnee ist grau geworden und geht. Aus jeder Dachrinne tropft es, jede in einem anderen Takt.'),
     raum('pforte_haft', 'Pforte', 1, 12, 5, 5, 'stone', ['Pult', 'Wartebank', 'Säcke mit Post'],
          'Ein Pult, eine Bank und vier Säcke mit Briefen. Drei davon sind für dieselbe Person.'),
@@ -50,12 +50,12 @@ TUEREN = [
 EINRICHTUNG = [
     # Ausschnittbüro
     ding('tresen_falk', 'Tresen', 'counter', 3, 2), ding('tresen_falk_b', 'Tresen mit Klingel', 'counter', 4, 2),
-    ding('schubladen_falk', 'Leere Schubladen', 'cabinet', 1, 1), ding('schubladen_falk_b', 'Leere Schubladen', 'cabinet', 6, 1),
+    ding('schubladen_falk', 'Ausgeräumter Aktenschrank', 'cabinet', 1, 1), ding('schubladen_falk_b', 'Ausgeräumter Aktenschrank', 'cabinet', 6, 1),
     ding('koffer_falk', 'Überseekoffer mit Schild', 'party_truhe', 6, 4), ding('umzugskiste_a', 'Umzugskiste', 'crate', 1, 4), ding('umzugskiste_b', 'Umzugskiste', 'crate', 1, 5),
     ding('sessel_falk', 'Sessel am Fenster', 'armchair', 7, 5), ding('stehlampe_falk', 'Stehlampe', 'lamp', 7, 1),
     # Schneideraum
-    ding('schneidetisch_falk_a', 'Langer Schneidetisch', 'table', 11, 3), ding('schneidetisch_falk_b', 'Langer Schneidetisch', 'table', 12, 3), ding('schneidetisch_falk_c', 'Langer Schneidetisch', 'table', 13, 3),
-    ding('hocker_falk', 'Hocker', 'chair', 12, 2), ding('scherenbrett_falk', 'Brett mit Haken', 'cabinet', 11, 1), ding('schnipselkorb_falk', 'Korb mit Schnipseln', 'barrel', 15, 5), ding('zeitungen_falk', 'Stapel Zeitungen', 'crate', 9, 5), ding('regal_falk', 'Leeres Regal', 'bookshelf', 14, 1),
+    ding('linealtisch_falk_a', 'Langer Tisch mit Linealen', 'desk', 11, 3), ding('linealtisch_falk_b', 'Langer Tisch mit Linealen', 'desk', 12, 3), ding('linealtisch_falk_c', 'Langer Tisch mit Linealen', 'desk', 13, 3),
+    ding('hocker_falk', 'Hocker', 'chair', 12, 2), ding('scherenbrett_falk', 'Brett mit Haken', 'cabinet', 11, 1), ding('schnipselkorb_falk', 'Korb mit Schnipseln', 'barrel', 15, 5), ding('zeitungen_falk', 'Stapel Zeitungen', 'crate', 9, 5), ding('regal_falk', 'Regal mit Telefonbüchern', 'bookshelf', 14, 1),
     # Detektei
     ding('empfang_tau', 'Empfang', 'desk', 19, 2), ding('wartebank_tau', 'Wartebank', 'party_bank', 22, 5), ding('garderobe_tau', 'Garderobe', 'jackenstaender', 23, 1, darstellung='wardrobe'), ding('palme_tau', 'Vertrocknete Palme', 'plant', 17, 5), ding('uhr_tau', 'Wanduhr', 'clock', 17, 1), ding('vitrine_tau', 'Vitrine mit drei Papierstreifen', 'cabinet', 21, 1),
     ding('schreibtisch_tau', 'Schreibtisch', 'desk', 27, 3), ding('stuhl_tau', 'Stuhl', 'chair', 27, 2), ding('stuhl_tau_gast', 'Stuhl für Gäste', 'chair', 27, 4), ding('aktenschrank_tau', 'Aktenschrank', 'cabinet', 25, 1), ding('dienstbuecher_tau', 'Regal mit Dienstbüchern', 'bookshelf', 28, 1), ding('ofen_tau', 'Ofen', 'fireplace', 29, 5), ding('kaffeetisch_tau', 'Anrichte mit Kaffeekanne', 'cabinet', 25, 5),
@@ -74,7 +74,7 @@ EINRICHTUNG = [
 
 ORTE = [
     ('hinter_dem_tresen_falk', 'bureau_falk', 4.5, 1.5, 'hinter dem Tresen'), ('am_tresen_falk', 'bureau_falk', 3.5, 3.5, 'am Tresen'), ('am_ueberseekoffer', 'bureau_falk', 5.5, 4.5, 'am Überseekoffer'),
-    ('am_schneidetisch_falk', 'schneideraum', 12.5, 4.5, 'am Schneidetisch'), ('am_schnipselkorb_falk', 'schneideraum', 14.5, 5.5, 'am Korb mit den Schnipseln'),
+    ('am_schneidetisch_falk', 'schneideraum', 12.5, 4.5, 'am langen Tisch'), ('am_schnipselkorb_falk', 'schneideraum', 14.5, 5.5, 'am Korb mit den Schnipseln'),
     ('am_empfang_tau', 'detektei_vorn', 19.5, 3.5, 'am Empfang'), ('vor_der_vitrine', 'detektei_vorn', 21.5, 2.5, 'vor der Vitrine'), ('an_der_wartebank_tau', 'detektei_vorn', 22.5, 4.5, 'an der Wartebank'),
     ('am_schreibtisch_tau', 'detektei_buero', 28.5, 3.5, 'am Schreibtisch'), ('auf_dem_gaestestuhl', 'detektei_buero', 26.5, 4.5, 'vor dem Schreibtisch'), ('vor_den_dienstbuechern', 'detektei_buero', 28.5, 2.5, 'vor den Dienstbüchern'),
     ('vor_dem_gefaengnis_tau', 'strasse_tau', 3.5, 9.5, 'vor dem Gefängnistor'), ('vor_dem_ausschnittbuero', 'strasse_tau', 4.5, 7.5, 'vor dem Ausschnittbüro'), ('strassenmitte_tau', 'strasse_tau', 13.5, 8.5, 'mitten auf der Straße'), ('vor_der_detektei', 'strasse_tau', 20.5, 7.5, 'vor der Detektei'), ('an_der_bank_tau', 'strasse_tau', 22.5, 8.5, 'an der Bank'), ('an_der_telefonzelle', 'strasse_tau', 17.5, 8.5, 'an der Telefonzelle'), ('vor_der_konditorei', 'strasse_tau', 26.5, 9.5, 'vor der Konditorei'),
@@ -136,6 +136,8 @@ def main():
         f = next(x for x in alle(j) if x['id'] == id_)
         figuren.append({k: f[k] for k in ('id', 'name', 'vollerName', 'aussprache', 'age', 'geschlecht', 'colorCode', 'farbname', 'look') if k in f}
                        | {'roleTitle': rolle, 'isPotentialKiller': False, 'ermittlungsOrt': platz})
+        if id_ == 'vera':  # Untersuchungshaft: Grau statt Abendkleid.
+            figuren[-1] |= {'colorCode': '#7C8288', 'farbname': 'Grau'}
     detektiv = {k: v for k, v in j['detektiv'].items() if k not in ('auftrag', 'tatnacht')} | {'startRoom': 'strasse_tau', 'ermittlungsOrt': 'strassenmitte_tau', 'coordinates': {'x': 13.5, 'y': 8.5}}
 
     ZIEL.mkdir(parents=True, exist_ok=True)

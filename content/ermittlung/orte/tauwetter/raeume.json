@@ -93,7 +93,7 @@
     "b": 29,
     "l": 4
    },
-   "boden": "asphalt",
+   "boden": "stone",
    "features": [
     "Pfützen",
     "Dachrinnen",
@@ -353,7 +353,7 @@
   },
   {
    "id": "schubladen_falk",
-   "name": "Leere Schubladen",
+   "name": "Ausgeräumter Aktenschrank",
    "typ": "cabinet",
    "x": 1,
    "y": 1,
@@ -361,7 +361,7 @@
   },
   {
    "id": "schubladen_falk_b",
-   "name": "Leere Schubladen",
+   "name": "Ausgeräumter Aktenschrank",
    "typ": "cabinet",
    "x": 6,
    "y": 1,
@@ -408,25 +408,25 @@
    "blockiert": true
   },
   {
-   "id": "schneidetisch_falk_a",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_falk_a",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 11,
    "y": 3,
    "blockiert": true
   },
   {
-   "id": "schneidetisch_falk_b",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_falk_b",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 12,
    "y": 3,
    "blockiert": true
   },
   {
-   "id": "schneidetisch_falk_c",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_falk_c",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 13,
    "y": 3,
    "blockiert": true
@@ -465,7 +465,7 @@
   },
   {
    "id": "regal_falk",
-   "name": "Leeres Regal",
+   "name": "Regal mit Telefonbüchern",
    "typ": "bookshelf",
    "x": 14,
    "y": 1,
@@ -884,7 +884,7 @@
    "raum": "schneideraum",
    "x": 12.5,
    "y": 4.5,
-   "name": "am Schneidetisch"
+   "name": "am langen Tisch"
   },
   {
    "id": "am_schnipselkorb_falk",

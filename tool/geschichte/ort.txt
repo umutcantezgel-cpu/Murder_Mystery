@@ -1896,8 +1896,8 @@ Sessel für Gäste
 = Armchair for visitors
 Schaukasten mit schwarzen Bildern
 = Display case with black pictures
-Langer Schneidetisch
-= Long cutting table
+Langer Tisch mit Linealen
+= Long table with rulers
 Brett mit Scheren
 = Rack of scissors
 Stapel Zeitungen
@@ -1966,8 +1966,8 @@ am Tresen
 = at the counter
 an den Sesseln
 = by the armchairs
-am Schneidetisch
-= at the cutting table
+am langen Tisch
+= at the long table
 vor dem Brett mit den Scheren
 = in front of the rack of scissors
 am Korb mit den Schnipseln
@@ -2161,16 +2161,16 @@ Tür von Zelle vier
 = Door of cell four
 Tür zur Konditorei
 = Door to the cake shop
-Leere Schubladen
-= Empty drawers
+Ausgeräumter Aktenschrank
+= Emptied filing cabinet
 Überseekoffer mit Schild
 = Steamer trunk with a label
 Umzugskiste
 = Packing case
 Brett mit Haken
 = Board with hooks
-Leeres Regal
-= Empty shelves
+Regal mit Telefonbüchern
+= Shelf of telephone directories
 Vertrocknete Palme
 = Dried-up palm
 Vitrine mit drei Papierstreifen
@@ -2225,3 +2225,5 @@ an der Kastanie
 = at the chestnut tree
 Brückenstraße
 = Bridge Street
+am Schneidetisch
+= at the cutting table

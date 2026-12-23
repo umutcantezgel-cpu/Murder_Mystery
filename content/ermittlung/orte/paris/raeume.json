@@ -454,41 +454,41 @@
    "blockiert": true
   },
   {
-   "id": "schneidetisch_1",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_1",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 12,
    "y": 3,
    "blockiert": true
   },
   {
-   "id": "schneidetisch_2",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_2",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 13,
    "y": 3,
    "blockiert": true
   },
   {
-   "id": "schneidetisch_3",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_3",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 14,
    "y": 3,
    "blockiert": true
   },
   {
-   "id": "schneidetisch_4",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_4",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 15,
    "y": 3,
    "blockiert": true
   },
   {
-   "id": "schneidetisch_5",
-   "name": "Langer Schneidetisch",
-   "typ": "table",
+   "id": "linealtisch_5",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
    "x": 16,
    "y": 3,
    "blockiert": true
