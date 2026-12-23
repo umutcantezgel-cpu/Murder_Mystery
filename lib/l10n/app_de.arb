@@ -6940,7 +6940,7 @@
       }
     }
   },
-  "ermittlung_sterne": "{n} von drei Sternen",
+  "ermittlung_sterne": "{n} von 3 Sternen",
   "@ermittlung_sterne": {
     "placeholders": {
       "n": {

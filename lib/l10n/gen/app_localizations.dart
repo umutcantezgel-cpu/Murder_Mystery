@@ -12778,7 +12778,7 @@ abstract class L {
   /// No description provided for @ermittlung_sterne.
   ///
   /// In de, this message translates to:
-  /// **'{n} von drei Sternen'**
+  /// **'{n} von 3 Sternen'**
   String ermittlung_sterne(int n);
 
   /// No description provided for @ermittlung_dauer.
