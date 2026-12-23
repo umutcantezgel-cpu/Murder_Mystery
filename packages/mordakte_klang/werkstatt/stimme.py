@@ -41,6 +41,16 @@ BESETZUNG = json.loads((Path(__file__).parent / 'besetzung.json').read_text())
 # Wer in den Befragungen in der Ich-Form antwortet, spricht selbst. Beobachtungen stehen in der dritten Person, die liest der Erzähler.
 BEFRAGT = {'schlosskeller': ('ahmet', 'fatma', 'olli', 'can')}
 
+# Nachspiele, die eine Figur schreibt: Der Erzähler nennt die Überschrift, dann liest sie selbst (Akte → Täter-Pfad → Stimme).
+SCHREIBT = {
+    'abendfrieden': {'gisela': 'swantje', 'jutta': 'swantje', 'ruediger': 'tarek'},
+    'blue_palm': {'viv': 'marcy', 'sol': 'toby'},
+    'nachtexpress': {'singer': 'conductor'},
+    'ravensmoor': {'witwe': 'zofe', 'neffe': 'neffe'},
+    'sendeschluss': {'voss': 'hedda', 'thea': 'marlies'},
+    'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
+}
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -114,6 +124,9 @@ def teile(akte, kennung, text):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif (m := re.fullmatch(r'bf_(.+)_\d+', kennung)) and m[1] in BEFRAGT.get(akte, ()):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
+    elif (m := re.fullmatch(r'nachspiel_(.+)', kennung)) and m[1] in SCHREIBT.get(akte, ()):
+        kopf, brief = re.split(r'(?<=[.!?]) ', text, maxsplit=1)
+        folge = [(kopf, erzaehler), (brief, tuple(BESETZUNG[akte][SCHREIBT[akte][m[1]]]))]
     elif m := re.match(r'gespraech\.([^.]+)\.', kennung):
         figur = tuple(BESETZUNG[akte][m[1]])
         # „In meinem Häuschen“, sagt er knapp: Figur, Erzähler, je ohne die Satzzeichen des anderen.
@@ -171,10 +184,17 @@ def texte(repo, arbeit):
         for g in json.loads(welt.read_text())['gespraeche'] if welt.exists() else ():
             for knoten, k in g['knoten'].items():
                 t[f"gespraech.{g['figur']}.{g['id']}.{knoten}"] = k['text']
+        # Nachspiele: ein Blatt je Täter, Überschrift, Absätze und Schlusssatz am Stück (wie `Nachspiel.vorlesetext` in der App).
+        nach = repo / f'content/party/zusatz/{index.parent.name}/nachspiel.json'
+        for w in json.loads(nach.read_text())['wahrheiten'] if nach.exists() else ():
+            t[f"nachspiel_{w['pfad']}"] = [w['titel'], *w['zeilen'], w['satz']]
         if KURZ != 'de':
             tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
             neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
             t = {k: [neu[z] for z in x] if isinstance(x, list) else neu[x] for k, x in t.items() if all(z in neu for z in (x if isinstance(x, list) else [x]))}
+        for k, x in t.items():
+            if k.startswith('nachspiel_') and x[0][-1] not in '.!?…':
+                x[0] += '.'
         t = {k: ' '.join(x) if isinstance(x, list) else x for k, x in t.items()}
         if t:
             alle[index.parent.name] = t
