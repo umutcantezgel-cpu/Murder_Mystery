@@ -50,6 +50,7 @@
   "nachtexpress_07",
   "nachtexpress_08",
   "nachtexpress_09",
+  "sendeschluss_01",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -610,6 +611,17 @@
     "en": "Three words were missing. Brandt delivers them, on foot, through the snow. And there is a light on in the Passage du Miroir."
    },
    "minuten": 70
+  },
+  "sendeschluss_01": {
+   "titel": {
+    "de": "Angst im Dunkeln",
+    "en": "Afraid of the Dark"
+   },
+   "untertitel": {
+    "de": "Lenz berät eine Krimiserie, und niemand hört zu. Heute läuft die letzte Folge, live. Vorher geht noch einmal das Licht aus, nur zur Probe.",
+    "en": "Lenz advises a crime series, and nobody listens. Tonight the last episode goes out, live. Before that, the lights go out once more, just to practise."
+   },
+   "minuten": 50
   },
   "abendfrieden_01": {
    "titel": {
@@ -1309,6 +1321,8 @@
   "ne_tilly_ganz": "nachtexpress_09",
   "ne_greta_tor": "nachtexpress_09",
   "buch_brandt_zwei": "nachtexpress_09",
+  "sd_liste": "sendeschluss_01",
+  "sd_oeffner": "sendeschluss_01",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
