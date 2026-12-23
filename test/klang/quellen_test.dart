@@ -68,7 +68,7 @@ void main() {
     for (final MapEntry(key: kapitel, value: liste) in kapitelGeraete.entries) {
       final [akte, nr] = kapitel.split('_');
       for (final merkmal in [for (final (m, _) in liste) ...?m?.split('+')]) {
-        expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"${merkmal.replaceFirst('ereignis:', '')}"'), reason: '$kapitel $merkmal');
+        expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"${merkmal.replaceFirst(RegExp('^(ereignis|raetsel):'), '')}"'), reason: '$kapitel $merkmal');
       }
     }
   });
