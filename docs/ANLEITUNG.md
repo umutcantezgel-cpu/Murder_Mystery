@@ -23,7 +23,16 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 
 ## 1. Was Mordakte ist
 
-Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus acht Akten**.
+Mordakte ist zweierlei: eine **lange Krimigeschichte** in rund 80 Kapiteln, allein oder zu viert, und ein
+**Krimiabend** für die ganze Runde. Beides spielt in denselben **acht Akten**.
+
+- **Die andere Hälfte** heißt die Geschichte. Du gehst selbst durch die Schauplätze, sprichst mit den Leuten, suchst,
+  knobelst und führst Verhöre (Abschnitt 3.1).
+- **Nachteinsätze** und **Beschattungen** sind eigene kleine Aufträge für zwischendurch (Abschnitt 3.2).
+- **Ein Abend** mit einer Akte dauert so lange wie ein Brettspiel. Davon handeln die Abschnitte 4 bis 10.
+
+Für die Abende gilt:
+
 Jede Akte ist ein eigener Fall mit eigenen Figuren. Alle Akten laufen nach **denselben Regeln**.
 
 - Eine Person ermittelt als Detektiv. Alle anderen spielen Gäste mit Rollen und Geheimnissen.
@@ -81,12 +90,12 @@ zwei Ziele aus „Dein Moment“. Zum Druckspiel gehört keine der beiden: Im Ka
 nicht und rätselt mit. Fehlt eine der Dateien im neuesten Release, liegt sie im vorigen auf der Seite der Releases
 (oben).
 
-Das Druckspiel, das **Kammerspiel** für 6 bis 20 Personen, erstellt die App: Detektei → **PDFs zum Ausdrucken**,
-ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPhone und im Browser speicherst oder
+Das Druckspiel, das **Kammerspiel** für 6 bis 20 Personen, erstellt die App: Startseite → **PDFs zum Ausdrucken**
+(Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPhone und im Browser speicherst oder
 teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
 gibt sie in jeder Akte.
 
-**Fall des Tages** heißt der Zettel auf dem Schreibtisch, unter **Neuer Abend**. Dahinter liegt ein kurzer Fall für
+**Fall des Tages** steht auf der Startseite. Dahinter liegt ein kurzer Fall für
 eine Person und zwei Minuten: Lies die drei Aussagen und beschuldige, wer lügt. Beim ersten Irrtum gibt es einen
 Hinweis und einen zweiten Versuch. Mit **Fall weitergeben** schickst du den Fall ohne Lösung an andere. Unter **Die
 letzten Tage** holst du bis zu sechs verpasste Fälle nach.
@@ -109,13 +118,21 @@ von Hand.
 
 Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach deinem Namen.
 
-- **Neuer Abend**: Der Assistent führt dich zu einem Abend (Abschnitt 4).
-- **Beitreten**: Du trittst mit einem Raumcode dem Abend eines anderen Geräts bei (Abschnitt 5.3).
-- **Kampagne**: Die acht Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
-- **PDFs zum Ausdrucken**: Der Knopf steht ganz oben, gleich unter dem Schriftzug **MORDAKTE** und vor deinem
-  Dienstausweis, also ohne Rollen im ersten Bildschirm. Er öffnet die **Druckmappe** des Schlosskellers mit dem
-  Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe des
-  Schlosskellers und unten auf der Seite jeder Akte. In der Druckmappe des Schlosskellers stellst du unter
+Die Startseite zeigt immer ein **Filmplakat**. Darunter liegt die Reihe aller Plakate, dort blätterst du weiter:
+
+- **Die andere Hälfte**, die lange Geschichte: **Geschichte beginnen** oder **Weiterspielen**, dazu **Alle Kapitel**.
+- **Nachteinsätze** und **Beschattungen**.
+- **Die acht Akten** für einen Abend: **Spielen** öffnet den Assistenten (Abschnitt 4), **Akte ansehen** die Seite der
+  Akte. Beim ersten Mal heißt der Knopf am Schlosskeller **Sofort ermitteln** und führt ohne Einstellungen hinein,
+  **Eigenen Abend planen** steht daneben.
+
+**Beitreten** bringt dich mit einem Raumcode in den Abend eines anderen Geräts (Abschnitt 5.3). Außerdem gibt es auf
+der Startseite, am Rechner in der Leiste oben, am Handy unter den Plakaten:
+
+- **Fall des Tages** (Abschnitt 2), **Sammlung** und **Profil**.
+- **PDFs zum Ausdrucken**, am Handy das Druckersymbol ganz oben. Der Knopf öffnet die **Druckmappe** des
+  Schlosskellers mit dem Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht unten auf der
+  Seite jeder Akte. In der Druckmappe des Schlosskellers stellst du unter
   **Personen am Tisch** die Zahl ein (Rollen, Detektiv und Erzähler zusammen) und unter **Wer ermittelt?**
   **Detektiv** oder **Detektivin**. Einen Fall wählst du nicht, das Kammerspiel hat einen festen Fall. Dann tippst du
   unten auf **Druckmappe vorbereiten**. Die Tafel **Kammerspiel** bietet **Alles in einer Datei**, einen Knopf je
@@ -147,13 +164,48 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
 Hast du noch einen Platz in einem Online-Abend, erscheint oben ein Banner **„Zurück in Raum …“** oder
 **„Zurück zum Abend …“**. Das ist der Weg zurück nach einem Abbruch (Abschnitt 10).
 
+### 3.1 Die lange Geschichte
+
+In der Detektei steht ein verschlossener Schrank mit der Hälfte einer Akte. Jemand hat sie zerrissen, und die andere
+Hälfte steckt in acht Fällen. Ein Kapitel dauert meist 40 bis 60 Minuten. Du kannst jederzeit aufhören: Beim nächsten
+Mal geht es an derselben Stelle weiter, nach einer längeren Pause mit einem kurzen Rückblick.
+
+- **Gehen:** Am Handy tippst du auf den Boden oder nimmst den Steuerkreis, am Rechner gehen auch Klick und
+  Pfeiltasten. **Wohin?** öffnet den Grundriss, dort tippst du einen Raum an und dann auf **Hingehen**.
+- **Reden und suchen:** Zeichen über Leuten und Dingen sagen, wo es etwas gibt. Manches machst du mit der Hand: Sand
+  wegpinseln, Schlösser öffnen, Briefe zusammensetzen, Tonbänder abhören.
+- **Notizbuch:** Alles, was du weißt, hängt an deiner **Fallwand**. Zieh einen Faden von Nadel zu Nadel, wenn zwei
+  Dinge zusammen etwas Neues ergeben.
+- **Zur Rede stellen:** Im Verhör stimmt immer ein Satz nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht. Dann
+  zieh den Beweis aus der Hand auf den falschen Satz. Danebenliegen kostet Geduld.
+- **Hilfe** gibt es überall in kleinen Schritten.
+- **Drei Sterne:** einer fürs Lösen, einer für wenige Fehler und Hilfen, einer für Gründlichkeit.
+- Funde und Entscheidungen bleiben bei dir. In späteren Kapiteln kommen sie wieder vor.
+- Zwischen den Kapiteln warten das **Nachtradio** und die **Zustellungen**: halbe Blätter aus dem Archiv, zu denen du
+  den Rest und den Empfänger findest.
+
+**Zu mehreren:** Unter **Gemeinsam ermitteln** eröffnet eine Person die Runde und gibt den Rundencode weiter. Bis zu
+vier Leute spielen mit, jeder am eigenen Gerät. Was einer findet, wissen alle. Ihr könnt euch aufteilen, einander
+etwas zurufen und bei Verhören dazukommen. Entscheidungen trefft ihr zusammen, und wenn ihr euch nicht einig seid,
+entscheiden die Würfel.
+
+### 3.2 Nachteinsätze und Beschattungen
+
+**Nachteinsätze:** In jedem der acht Häuser gibt es drei Nächte. Du schleichst hinein, erledigst deinen Auftrag und
+kommst ungesehen wieder hinaus. Geduckt hört dich niemand, im Dunkeln sehen Wachen nur halb so weit, und ein Radio
+oder eine geworfene Münze lockt sie fort. Erkannt? Lauf um die Ecke und versteck dich.
+
+**Beschattungen:** Du folgst jemandem am Tag durch die Altstadt, vier bis acht Schritte zurück. An Bänken und
+Litfaßsäulen tauchst du unter. Heb im richtigen Augenblick die Kamera, zwölf Bilder hast du. Am Ende hängst du sie an
+die Fotowand und sagst, was wirklich dahintersteckt.
+
 ---
 
 ## 4. Einen Abend vorbereiten
 
-Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
+Blättere auf der Startseite zur Akte und tippe auf **Spielen**. Der Assistent hat vier Schritte.
 
-1. **Akte.** Wähle, welchen Fall ihr spielt. Kommst du von der Seite einer Akte, steht sie schon fest.
+1. **Akte.** Die Akte vom Plakat ist schon gewählt. Du kannst hier noch wechseln.
 2. **Spielweise.** Wähle zuerst, *wie* ihr spielt:
    **Solo mit Bots**, **Ein Gerät reihum** oder **Jeder am eigenen Gerät**.
 3. **Einstellungen.** Die Abschnitte hängen von der Spielweise ab:
@@ -283,7 +335,7 @@ Du brauchst **keinen eigenen Server**. Der Abend läuft über ein Relais (Abschn
 
 **Als Gastgeber**
 
-1. Detektei → **Neuer Abend** → Akte wählen → **Jeder am eigenen Gerät**.
+1. Startseite → Plakat der Akte → **Spielen** → **Jeder am eigenen Gerät**.
 2. Stelle Detektiv, Fall, Rundendauer und Erzählerstimme ein. Prüfe dein Deck.
 3. Tippe auf **Raum öffnen**. Dein Gerät verbindet sich jetzt mit dem Relais.
 4. In der **Lobby** siehst du:
@@ -749,7 +801,7 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 - Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sechs anderen je 6).
 - Jede Akte lässt sich auch ganz auf Papier spielen (**PDFs zum Ausdrucken** auf der Seite der Akte, Abschnitt 3).
 - Der Schlosskeller hat dafür ein eigenes **Druckspiel**, das **Kammerspiel** für 6 bis 20 Personen mit festem
-  Fall: **PDFs zum Ausdrucken** ganz oben in der Detektei, unter seiner Mappe oder auf der Seite der Akte öffnet die
+  Fall: **PDFs zum Ausdrucken** ganz oben auf der Startseite oder auf der Seite der Akte öffnet die
   **Druckmappe** (Abschnitt 3, dort auch Herunterladen und Teilen je Gerät; siehe
   [Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)).
 

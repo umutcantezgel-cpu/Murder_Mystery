@@ -1,9 +1,10 @@
 # Mordakte
 
-Ein kooperativer Krimi-Abend im gemalten, isometrischen Look (Flutter und Flame). **Ein Spiel, acht Akten,
-ein Regelwerk.** Eine Person ermittelt, alle anderen spielen Gäste mit Geheimnissen. Du spielst solo mit Bots,
-reihum an einem Gerät oder online, jeder am eigenen Handy. Jeder Fall ist lösbar. Der Würfel ändert nie einen
-Fakt oder die Punkte.
+Eine lange Krimigeschichte in rund 80 Kapiteln und ein Krimiabend für 1 bis 20 Leute, im gemalten, isometrischen Look
+(Flutter und Flame). **Ein Spiel, acht Akten.** Die Geschichte „Die andere Hälfte“ spielst du allein oder zu viert:
+durch die Schauplätze gehen, suchen, knobeln, Lügen finden. Am Krimiabend gilt für alle Akten dasselbe Regelwerk: Eine
+Person ermittelt, alle anderen spielen Gäste mit Geheimnissen, solo mit Bots, reihum an einem Gerät oder online, jeder
+am eigenen Handy. Jeder Fall ist lösbar. Der Würfel ändert nie einen Fakt oder die Punkte.
 
 Die ganze Spielanleitung: **[docs/ANLEITUNG.md](docs/ANLEITUNG.md)**.
 
@@ -45,8 +46,7 @@ im vorigen Release auf der [Release-Seite](https://github.com/umutcantezgel-cpu/
 
 **Druckspiel zum Ausdrucken (Schlosskeller).** Das Druckspiel heißt **Kammerspiel**: ein Krimi auf Papier für 6 bis
 20 Personen (Rollen, Detektiv und Erzähler) mit festem Fall, am Tisch ohne App. Die PDFs erstellt die App:
-Detektei → **PDFs zum Ausdrucken** (ganz oben, gleich unter dem Schriftzug MORDAKTE; derselbe Knopf steht unter dem
-Schlosskeller und auf der Akte-Seite; im Abend-Assistenten führt **Zum Drucken** mit dem Knopf **Zur Druckmappe**
+Startseite → **PDFs zum Ausdrucken** (oben, am Handy das Druckersymbol; derselbe Knopf steht auf der Akte-Seite; im Abend-Assistenten führt **Zum Drucken** mit dem Knopf **Zur Druckmappe**
 ebenfalls dorthin, ohne einen Abend einzurichten). In der
 Druckmappe unter **Personen am Tisch** die Zahl und unter **Wer ermittelt?** Detektiv oder Detektivin wählen, unten
 **Druckmappe vorbereiten** tippen. Dann gibt es **Alles in einer Datei**, je Teil einen Knopf und unter **Rollenhefte
@@ -62,7 +62,7 @@ danach je Gerät (in jeder Akte gleich):
 Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht**, bei jeder
 Akte.
 
-**Fall des Tages** auf dem Schreibtisch ist ein kurzer Fall für zwei Minuten: drei Aussagen, eine davon kann nicht
+**Fall des Tages** auf der Startseite ist ein kurzer Fall für zwei Minuten: drei Aussagen, eine davon kann nicht
 stimmen. Jeder Tag hat seinen Fall, sechs verpasste Tage lassen sich nachholen. Die Fälle stehen in
 `content/tagesfall/faelle.json`, neue kommen hinten dran (Code: `lib/tagesfall/`).
 
@@ -75,9 +75,9 @@ Bild oder als Nachricht verschicken.
 
 ### 2. Starten
 
-Die App startet in der **Detektei**: **Neuer Abend**, **Beitreten**, die Kampagne aus acht Akten, die
-**Sammlung** und dein **Profil**. Der Assistent für einen neuen Abend hat vier Schritte: Akte, Spielweise,
-Einstellungen, Start.
+Die App startet in der **Detektei**. Dort blätterst du durch Filmplakate: die lange Geschichte, die Nachteinsätze, die
+Beschattungen und die acht Akten für einen Abend. Dazu kommen **Beitreten**, die **Sammlung** und dein **Profil**. Der
+Assistent für einen neuen Abend hat vier Schritte: Akte, Spielweise, Einstellungen, Start.
 
 ### 3. Die drei Spielweisen
 

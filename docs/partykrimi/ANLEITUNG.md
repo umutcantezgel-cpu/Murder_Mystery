@@ -54,10 +54,9 @@ Die Rollen werden in fester Reihenfolge besetzt. Wer Platz 7 spielt, hat die Pl�
 
 Es gibt zwei Wege.
 
-- **Über die Druckmappe der App:** In der Detektei steht ganz oben, gleich unter dem Schriftzug MORDAKTE, der Knopf
-  **PDFs zum Ausdrucken**; ihr findet ihn ohne Rollen. Derselbe Knopf steht unter der Mappe **Spuk im
-  Schlosskeller** und unten auf der Seite der Akte. Auch der Abend-Assistent führt dorthin: **Neuer Abend** →
-  Akte → **Ein Gerät reihum** → unter **Wie spielt ihr?** **Zum Drucken**. Dann verschwinden alle anderen
+- **Über die Druckmappe der App:** Auf der Startseite steht oben der Knopf **PDFs zum Ausdrucken**, am Handy das
+  Druckersymbol. Derselbe Knopf steht unten auf der Seite der Akte. Auch der Abend-Assistent führt dorthin: Plakat
+  **Spuk im Schlosskeller** → **Spielen** → **Ein Gerät reihum** → unter **Wie spielt ihr?** **Zum Drucken**. Dann verschwinden alle anderen
   Einstellungen, und der Startknopf heißt **Zur Druckmappe**. Dabei entsteht kein Abend.
   1. Unter **Personen am Tisch** stellt ihr die Zahl ein, 6 bis 20: mit dem Regler oder den Knöpfen daneben
      („Eine Person weniger“, „Eine Person mehr“). Darunter steht, was sie bedeutet, etwa „8 Rollen, Detektiv und
