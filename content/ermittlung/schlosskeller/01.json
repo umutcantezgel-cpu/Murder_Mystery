@@ -187,7 +187,7 @@
   {
    "id": "f_essen",
    "titel": "Zu viel Essen",
-   "text": "Lejla hat das Buffet für zwanzig Leute geplant. Ahmet hat für vierzig bestellt. Er sagt, das sei ein Missverständnis zwischen ihm und einer Null gewesen.",
+   "text": "Lejla hat das Buffet für zwanzig Leute geplant. Ahmet hat für vierzig bestellt. Er sagt, das sei ein Missverständnis zwischen ihm und einer Vier gewesen.",
    "art": "aussage",
    "bleibt": true,
    "amRand": true
@@ -900,7 +900,7 @@
      "zeilen": [
       {
        "wer": "ahmet",
-       "text": "Es war eine Null. Eine einzige Null! Niemand redet davon, wie viele Zahlen ich richtig getippt habe."
+       "text": "Es war eine Vier. Eine einzige Vier! Niemand redet davon, wie viele Zahlen ich richtig getippt habe."
       }
      ]
     }

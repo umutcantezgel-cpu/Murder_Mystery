@@ -3,7 +3,8 @@
   "geschichte_01",
   "schlosskeller_01",
   "schlosskeller_02",
-  "schlosskeller_03"
+  "schlosskeller_03",
+  "schlosskeller_04"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -57,6 +58,20 @@
   "f_rechenzettel": "schlosskeller_03",
   "f_wojtek_schuld": "schlosskeller_03",
   "f_wojtek_wahr": "schlosskeller_03",
-  "f_olli_satz": "schlosskeller_03"
+  "f_olli_satz": "schlosskeller_03",
+  "f_umschlag": "schlosskeller_04",
+  "f_rad": "schlosskeller_04",
+  "f_lejla_umschlag": "schlosskeller_04",
+  "f_foto": "schlosskeller_04",
+  "f_drohung": "schlosskeller_04",
+  "f_liste": "schlosskeller_04",
+  "f_fatma_frei": "schlosskeller_04",
+  "f_rechnung": "schlosskeller_04",
+  "f_summe": "schlosskeller_04",
+  "f_namen": "schlosskeller_04",
+  "f_ahmet_alibi": "schlosskeller_04",
+  "f_ahmet_wahr": "schlosskeller_04",
+  "f_ahmet_frei": "schlosskeller_04",
+  "f_zwei_nachrichten": "schlosskeller_04"
  }
 }

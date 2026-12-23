@@ -124,8 +124,8 @@ Schlüssel, Waage, Feder, Schere. Vier Zünfte haben die Schatulle einst bezahlt
 @fakt f_essen aussage bleibt amRand
 # Zu viel Essen
 = Too much food
-Lejla hat das Buffet für zwanzig Leute geplant. Ahmet hat für vierzig bestellt. Er sagt, das sei ein Missverständnis zwischen ihm und einer Null gewesen.
-= Lejla planned the buffet for twenty people. Ahmet ordered for forty. He says it was a misunderstanding between him and a digit.
+Lejla hat das Buffet für zwanzig Leute geplant. Ahmet hat für vierzig bestellt. Er sagt, das sei ein Missverständnis zwischen ihm und einer Vier gewesen.
+= Lejla planned the buffet for twenty people. Ahmet ordered for forty. He says it was a misunderstanding between him and a four.
 
 // ------------------------------------------------------------- Stellen
 @stelle ruestung ort=an_der_ruestung
@@ -513,8 +513,8 @@ Er dreht an seinem blauen Armband, einmal ganz herum.
 ahmet: Null Euro? Das ist, also, das ist eine Abkürzung. Kannst du das bitte kurz wegstecken? Bis morgen? Danke.
 = Zero euros? That is, well, that’s an abbreviation. Could you put that away for now? Until tomorrow? Thank you.
 +zeige f_essen
-ahmet: Es war eine Null. Eine einzige Null! Niemand redet davon, wie viele Zahlen ich richtig getippt habe.
-= It was one zero. A single zero! Nobody ever mentions how many digits I typed correctly.
+ahmet: Es war eine Vier. Eine einzige Vier! Niemand redet davon, wie viele Zahlen ich richtig getippt habe.
+= It was one four. A single four! Nobody ever mentions how many digits I typed correctly.
 +nichts
 ahmet: Interessant! Hast du schon die gefüllten Blätter probiert?
 = Interesting! Have you tried the stuffed leaves yet?
