@@ -1,0 +1,894 @@
+// Blue Palm 1986, Kapitel 5: fünf nach drei bis Viertel vor vier. Alles spricht gegen Dale. Es spricht nur alles ein bisschen zu laut.
+@kapitel minuten=50 start=24.5/11.5 zeit=nacht ende=bericht braucht=bp_kaffee,bp_drei,bp_absatz,bp_ring,bp_vermittlung,bp_zimmer_drei,bp_toby_stiefel
+# Pfefferminz
+= Peppermint
+* Er hat gelogen, er hat Stiefel, und er wollte weg. Es fehlt nur noch, dass er es war.
+= He lied, he has boots, and he tried to leave. The only thing missing is that he did it.
+
+@vorspann
+Fünf nach drei. Dale Whitmore steht mit dem Rücken an der Tür und hält dir die Hand hin. Niemand nimmt sie.
+= Five past three. Dale Whitmore is standing with his back to the door, holding out his hand. Nobody takes it.
+Aus seinem Koffer schaut ein Stiefel. Schwarz, mit einem schrägen Absatz. Alle sehen ihn gleichzeitig.
+= A boot is sticking out of his suitcase. Black, with a slanted heel. Everybody sees it at the same time.
+„Ach, die“, sagt Dale. „Die sind neu.“ Es ist der erste wahre Satz, den du von ihm hörst. Leider merkst du es nicht.
+= “Oh, those,” says Dale. “Those are new.” It is the first true sentence you have heard from him. Unfortunately you don’t notice.
+
+@personen dale=22.5/13.5 sol=24.5/10.5 gus=23.5/11.5 viv=an_der_buehne toby=25.5/11.5 marcy=am_kassettenregal frank=26.5/10.5 dottie=26.5/8.5
+@neu mama_whitmore coat=#B9A4D6 skin=#f0d6c0 hair=#efece6 hat=none build=slim outfit=dress gender=w
+# Mrs. Whitmore
+= Mrs. Whitmore
+* Am Telefon, in Houston
+= On the phone, in Houston
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_wohin fertig=ereignis:e_wohin
+# Alle reden durcheinander. Sag, was mit Dale geschieht.
+= Everybody is talking at once. Say what is to happen to Dale.
+? Geh zu Dale hinüber und nimm ihm den Koffer ab.
+= Go over to Dale and take the suitcase from him.
+@ziel z_koffer wenn=ereignis:e_wohin fertig=bp_preisschild
+# Sieh dir die Stiefel an. Von unten.
+= Take a look at the boots. From below.
+? Der Koffer steht jetzt auf dem Tisch in der Lounge.
+= The suitcase is on the table in the lounge now.
+? Für die Sohle brauchst du die Lupe.
+= You need the magnifying glass for the sole.
+@ziel z_akten wenn=bp_geburtstag fertig=bp_dale_papiere
+# Der Aktenkoffer hat ein Schloss mit drei Ziffern.
+= The briefcase has a lock with three digits.
+? Dale hat nur ein einziges Datum rot aufgeschrieben. Es steht auf der Karte im Koffer.
+= Dale has written down only one date in red. It is on the card in the suitcase.
+? In Amerika steht der Monat vorn. Der Juli ist die Sieben.
+= In America the month comes first. July is seven.
+@ziel z_band5 wenn=ereignis:e_wohin fertig=bp_halb_dale
+# Marcy hält eine Kassette in der Hand und gibt sie dir nicht. Noch nicht.
+= Marcy is holding a cassette and isn’t giving it to you. Not yet.
+? Setz dich zu ihr. Der Kaffee hilft diesmal nicht.
+= Sit down with her. This time coffee won’t help.
+? Auf dem Band ist zu viel Wind. Dreh an den Reglern, bis die Stimme gerade klingt.
+= There is too much wind on the tape. Turn the dials until the voice sounds straight.
+@ziel z_dale wenn=bp_preisschild,bp_dale_papiere,bp_halb_dale fertig=verhoer:v_dale
+# Jetzt Dale. Gib ihm die Hand, dann hat er es hinter sich.
+= Dale’s turn. Shake his hand, then he has got it over with.
+? Drei Lügen, drei Beweise: die Zettel der Vermittlung, das Bett in Zimmer drei, die Sohle.
+= Three lies, three pieces of evidence: the switchboard slips, the bed in room three, the sole.
+? Beim vierten Mal lügt er nicht mehr. Da hört er nur auf zu reden.
+= The fourth time he doesn’t lie any more. He just stops talking.
+@ziel z_houston wenn=verhoer:v_dale fertig=ereignis:e_aufgelegt
+# Es klingelt. Um diese Zeit, bei diesem Wetter.
+= The phone is ringing. At this hour, in this weather.
+? Die Vermittlung steht in der Rezeption. Toby rennt schon.
+= The switchboard is in the lobby. Toby is already running.
+@ziel z_waage wenn=ereignis:e_aufgelegt,bp_frank_satz fertig=bp_dale_frei
+# Schreib auf, was gegen Dale spricht. Und dann, was danebenliegt.
+= Write down what speaks against Dale. And then what lies beside it.
+? Die Servietten liegen auf der Theke, neben der Kanne.
+= The napkins are on the counter, beside the pot.
+@ziel z_frank5 wenn=ereignis:e_aufgelegt fertig=bp_frank_satz
+# Frank hat die ganze Zeit etwas sagen wollen. Hör es dir an.
+= Frank has been wanting to say something all this time. Listen to it.
+? Er sitzt an der Theke, wo er immer sitzt.
+= He is sitting at the counter, where he always sits.
+@ziel z_hocker wenn=ereignis:e_leer fertig=bp_hocker
+# Frank ist hinausgegangen. Unter seinem Hocker glänzt etwas.
+= Frank has gone out. Something is shining under his stool.
+? Es ist der erste Hocker an der Theke, von links.
+= It is the first stool at the counter, from the left.
+? Nasses sieht man, wenn man die Lampe schräg hält. Fäden sieht man mit der Lupe.
+= You can see wet things if you hold the lamp at an angle. You can see threads with the magnifying glass.
+@ziel z_bericht wenn=bp_hocker fertig=bericht
+# Schreib Seite vier.
+= Write page four.
+? Oben auf dem Bild liegt dein Notizbuch.
+= Your notebook is at the top of the picture.
+
+// ---------------------------------------------------------------- Türen und Möbel
+
+@ding room7_pool zu=bericht
+! Abgeschlossen. Der Wind drückt dagegen, als hätte er dort noch etwas liegen lassen.
+= Locked. The wind is pushing at it as if it had left something in there.
+@ding room6_pool zu=bericht
+! Zimmer sechs ist abgeschlossen. Unter der Tür ist es nass. Das ist heute nichts Besonderes.
+= Room six is locked. It is wet under the door. That is nothing special tonight.
+@ding jukebox
+Helena liefert gerade so viel Strom, dass die Jukebox summt. Sie summt nur den Anfang.
+= Helena is supplying just enough power for the jukebox to hum. It hums only the beginning.
+@ding stove_23_7
+Rührei. Kalt, für neun. Jemand hat mit der Gabel ein Gesicht hineingezeichnet, und jemand anders hat es wieder glatt gestrichen.
+= Scrambled eggs. Cold, for nine. Somebody drew a face in it with a fork, and somebody else smoothed it out again.
+@ding plant_7_7
+An der Zimmerpflanze hängt ein neues Schild: „Bitte nicht festhalten. Ich halte mich selbst fest.“
+= There is a new sign on the potted plant: “Please don’t hold on to me. I’m holding on to myself.”
+@ding telefonzelle
+Der Hörer baumelt. Er macht ein Geräusch wie das Meer. Diesmal ist es wirklich das Meer.
+= The receiver is dangling. It is making a sound like the sea. This time it really is the sea.
+
+// ---------------------------------------------------------------- Wohin mit Dale
+
+@gespraech dale wenn=!ereignis:e_wohin
+Dale lächelt in alle Richtungen. Es sind zu viele Richtungen.
+= Dale is smiling in all directions. There are too many directions.
++thema nehmen gibt=f_koffer_da
+# Du nimmst ihm den Koffer ab.
+= You take the suitcase from him.
+dale: Vorsicht, der ist nicht versichert! Also, ich bin … es ist nichts versichert.
+= Careful, it isn’t insured! I mean, I am … nothing is insured.
++nichts
+dale: Zweimal die Hand geben, einmal zur Sicherheit! Nein? Gar nicht? Auch gut!
+= Two handshakes, one to be on the safe side! No? None at all? That’s fine too!
+dale: Ich wollte wirklich nur nach der Brücke sehen.
+= I really was just going to check on the bridge.
+@fakt f_koffer_da ding amRand
+# Dales Koffer
+= Dale’s suitcase
+Darin stecken schwarze Cowboystiefel. Dale wollte damit hinaus in den Sturm.
+= There are black cowboy boots in it. Dale was about to take it out into the storm.
+
+@gespraech sol wenn=!ereignis:e_wohin
+sol: Ich habe ihm sieben Kaffee eingeschenkt. Sieben! Und er hat jedes Mal Danke gesagt.
+= I poured him seven coffees. Seven! And he said thank you every time.
++nichts
+sol: Frag ihn. Nicht mich. Ach so. Du fragst ja nicht.
+= Ask him. Not me. Oh, right. You don’t ask.
+@gespraech gus wenn=!ereignis:e_wohin
+gus: Der kommt mir hier nicht raus! Außer durchs Fenster. Das klemmt.
+= He’s not getting out of here! Except through the window. That one sticks.
++nichts
+gus: Halt mich fest. Nein, wirklich, ich glaube, ich falle um.
+= Hold me back. No, really, I think I’m going to fall over.
+
+@ereignis e_wohin wenn=f_koffer_da
+# Neun Leute und ein Stuhl
+= Nine people and one chair
+gus: In den Kühlraum mit ihm!
+= Into the cold room with him!
+viv: Gus, wir haben keinen Kühlraum.
+= Gus, we haven’t got a cold room.
+gus: Dann bauen wir einen!
+= Then we’ll build one!
+Alle sehen dich an. Frank sieht dich nicht an. Er sieht auf den Stiefel.
+= Everybody is looking at you. Frank isn’t looking at you. He is looking at the boot.
++wahl
+# Dale steht noch immer an der Tür, mit ausgestreckter Hand.
+= Dale is still standing at the door with his hand held out.
+++option neben gibt=g_bp_dale_neben
+# Du gibst ihm die Hand. Dann setzt du dich mit ihm an einen Tisch, mitten im Raum.
+= You shake his hand. Then you sit down at a table with him, in the middle of the room.
+Seine Hand ist eiskalt. Er hält deine einen Augenblick zu lange fest. „Danke“, sagt er. Er sagt es nur einmal.
+= His hand is ice cold. He holds on to yours a moment too long. “Thank you,” he says. He says it only once.
+++option allein gibt=g_bp_dale_allein
+# Dale setzt sich allein an den Tisch vor der Bühne. Alle anderen bleiben an der Theke.
+= Dale sits down alone at the table in front of the stage. Everybody else stays at the counter.
+Er setzt sich sehr gerade hin, wie jemand, der oft in Wartezimmern gesessen hat. Den Stuhl neben sich zieht er ein Stück heran. Falls doch jemand kommt.
+= He sits up very straight, like somebody who has spent a lot of time in waiting rooms. He pulls the chair beside him a little closer. In case somebody comes after all.
++personen dale=am_lounge_tisch sol=hinter_der_theke gus=22.5/10.5 frank=23.5/10.5 toby=an_der_vermittlung dottie=26.5/8.5 viv=an_der_buehne marcy=am_kassettenregal
+
+// ---------------------------------------------------------------- Der Koffer
+
+@stelle koffer5 ort=lounge_sessel wenn=ereignis:e_wohin
+# Dales Koffer
+= Dale’s suitcase
+Vier Hemden, alle in der Farbe von Zahncreme. Ein Reisebügeleisen. Und die Stiefel, in Seidenpapier.
+= Four shirts, all the colour of toothpaste. A travel iron. And the boots, in tissue paper.
++griff sohle raetsel=r_sohle gibt=bp_preisschild
+# Die Sohle ansehen
+= Look at the sole
++griff karte gibt=bp_geburtstag
+# Die Karte zwischen den Hemden ansehen
+= Look at the card between the shirts
+Eine Glückwunschkarte mit einem Elefanten. Innen steht: „Für Mama. Alles Gute zum Fünfundsiebzigsten.“ Dahinter hat er dreimal angesetzt und dreimal durchgestrichen.
+= A birthday card with an elephant. Inside it says: “For Mom. Happy seventy-fifth birthday.” After that he has started three times and crossed it out three times.
+Auf dem Umschlag steht mit Rotstift: „Einundzwanzigster Juli! Montag! NICHT VERGESSEN!“
+= On the envelope it says in red pencil: “July twenty-first! Monday! DON’T FORGET!”
+@fakt bp_geburtstag schrift bleibt
+# Eine Karte für Mama
+= A card for Mom
+Dales Mutter wird am Montag fünfundsiebzig. Die Karte ist noch nicht fertig.
+= Dale’s mother turns seventy-five on Monday. The card isn’t finished yet.
+- Einundzwanzigster Juli, Montag.
+= July twenty-first, Monday.
+@raetsel r_sohle art=handgriff
+# Ein Stiefel von unten
+= A boot from below
+Such auf der Sohle, was der Stiefel erlebt hat.
+= Search the sole for what this boot has been through.
+$ handgriff: "nahaufnahme"
+$ grund: "kork"
+$ grundfarbe: "8c5a34"
++fund schild was=preisschild x=60 y=62 gross=1.3 dreh=-10 sicht=offen
+# Ein Preisschild
+= A price tag
+„Sonderpreis, neunundzwanzig Dollar. Umtausch nur ungetragen.“ Es klebt noch. Es klebt sogar sehr gut.
+= “Special offer, twenty-nine dollars. Exchange only if unworn.” It is still stuck on. Stuck on very well, in fact.
++fund glatt was=fleck x=36 y=34 gross=1.2 dreh=0 sicht=lupe
+# Eine sehr glatte Stelle
+= A very smooth spot
+Kein Kratzer. Kein Sand, keine Muschel, kein violetter Faden. Diese Sohle hat noch nie einen Boden gesehen.
+= Not a scratch. No sand, no shell, no violet thread. This sole has never seen a floor.
++ding was=seidenpapier x=78 y=30 gross=1.1 dreh=20
+Seidenpapier. Er hat es jeden Abend wieder glatt gestrichen und eingeschlagen.
+= Tissue paper. He has smoothed it out every evening and wrapped them up again.
++ding was=zettel x=22 y=72 gross=0.9 dreh=-20
+Ein Zettel aus dem Laden: „Einlaufen dauert zwei Wochen und tut weh.“ Daneben in Dales Schrift: „Nächstes Jahr.“
+= A note from the store: “Breaking in takes two weeks and hurts.” Next to it, in Dale’s handwriting: “Next year.”
+? Etwas klebt unten auf der Sohle. Man sieht es ohne Lupe.
+= Something is stuck to the lower part of the sole. You can see it without a glass.
+? Nimm die Lupe für die Stelle links oben, wo der Fuß auftritt.
+= Use the magnifying glass for the spot at the top left, where the foot comes down.
+! Die Stiefel in Zimmer sieben waren nass und standen im Pulver. Diese hier waren noch nie irgendwo.
+= The boots in room seven were wet and stood in the powder. These have never been anywhere.
+@fakt bp_preisschild ding bleibt
+# Ein Preisschild an der Sohle
+= A price tag on the sole
+Dales Cowboystiefel sind neu. Er hat sie noch nie getragen. Kein Sand, kein Pulver, kein violetter Faden.
+= Dale’s cowboy boots are new. He has never worn them. No sand, no powder, no violet thread.
+
+@stelle akten5 ort=24.5/14.5 wenn=ereignis:e_wohin
+# Der Aktenkoffer
+= The briefcase
+Er steht unter dem Tisch. Dale hat einen Fuß daraufgestellt, ganz leicht, wie auf einen Hund.
+= It is under the table. Dale has put one foot on it, very lightly, as if it were a dog.
++griff oeffnen wenn=bp_geburtstag raetsel=r_aktenkoffer gibt=bp_dale_papiere
+# Das Schloss einstellen
+= Set the lock
+Dale nimmt den Fuß weg. Er sieht nicht hin. „Es ist nicht so, wie es aussieht“, sagt er. „Es ist viel schlimmer.“
+= Dale takes his foot away. He doesn’t look. “It isn’t the way it looks,” he says. “It’s much worse.”
+Obenauf liegt Luckys Police, ohne Stempel. Darunter ein Brief von der Gesellschaft, vom April: „Wir stellen den Betrieb ein. Bitte senden Sie Ihren Kugelschreiber zurück.“
+= On top is Lucky’s policy, with no stamp. Under it a letter from the company, dated April: “We are closing down. Please return your ballpoint pen.”
+Ganz unten liegen Quittungen, sauber gelocht. Haus Abendsonne, Houston, Pflegeplatz, bezahlt. Jeden Monat. In Scheinen.
+= Right at the bottom are receipts, neatly punched. Sunset House, Houston, nursing care, paid. Every month. In bills.
+@raetsel r_aktenkoffer art=schloss
+# Drei Ziffern
+= Three digits
+Auf dem Koffer klebt ein Aufkleber: „Das Wichtigste nie vergessen!“ Dale vergisst nur eines nie.
+= There is a sticker on the case: “Never forget what matters most!” There is only one thing Dale never forgets.
+$ loesung: "721"
+? Es ist ein Datum. Es steht auf dem Umschlag von der Karte.
+= It is a date. It is on the envelope of the card.
+? Amerikaner schreiben zuerst den Monat, dann den Tag.
+= Americans write the month first, then the day.
+! Es klickt. Dale zuckt zusammen, als hätte jemand seinen Namen gerufen.
+= It clicks. Dale flinches as if somebody had called his name.
+@fakt bp_dale_papiere schrift bleibt
+# Dales Papiere
+= Dale’s papers
+Die Gesellschaft gibt es seit April nicht mehr. Dale verkauft trotzdem weiter. Das Geld geht an ein Pflegeheim in Houston.
+= The company hasn’t existed since April. Dale goes on selling anyway. The money goes to a nursing home in Houston.
+- Police auf Ray Delgado, ohne Stempel. Sie ist nichts wert.
+= Policy on Ray Delgado, no stamp. It is worth nothing.
+- Wir stellen den Betrieb ein.
+= We are closing down.
+- Haus Abendsonne, bezahlt.
+= Sunset House, paid.
+
+// ---------------------------------------------------------------- Marcys Band
+
+@gespraech marcy wenn=ereignis:e_wohin
+Marcy dreht eine Kassette zwischen den Fingern. Sie hat sie beschriftet: „Freitag, Pool, ab Viertel vor sechs.“
+= Marcy is turning a cassette over in her fingers. She has labelled it: “Friday, pool, from a quarter to six.”
++thema tasse5
+# Du stellst ihr eine Tasse hin.
+= You put a cup down for her.
+marcy: Ich trinke doch keinen Kaffee.
+= But I don’t drink coffee.
+Du hattest es vergessen. Es ist das erste Mal heute Nacht, dass die Tasse einfach nur dasteht.
+= You had forgotten. It is the first time tonight that the cup simply stands there.
++thema band5 wenn=thema:marcy_tasse5 gibt=f_marcy_band
+# Du nimmst die Tasse wieder weg.
+= You take the cup away again.
+marcy: Ich gebe sie Ihnen auch so. Mein Rekorder lief. Gestern, den ganzen Nachmittag. Ich habe es niemandem gesagt.
+= I’ll give it to you without. My recorder was running. Yesterday, all afternoon. I haven’t told anybody.
+Sie atmet ein. „Das ist die Kassette ab Viertel vor sechs“, sagt sie. Es ist ein sehr genauer Satz. Er passt haargenau auf das, was sie dir in die Hand legt.
+= She breathes in. “This is the cassette from a quarter to six on,” she says. It is a very precise sentence. It fits exactly what she is putting into your hand.
++thema wie5 wenn=bp_halb_dale
+# Sie haben ihn erkannt.
+= You recognised him.
+marcy: Am Lächeln. Man hört, wenn jemand beim Reden lächelt. Und man hört, wenn es wehtut.
+= By his smile. You can hear when somebody smiles while they’re talking. And you can hear when it hurts.
++nichts
+marcy: Dazu weiß ich noch nicht genug.
+= I don’t know enough about that yet.
+marcy: Ich habe Sie gehört. Ich antworte nur später.
+= I heard you. I’ll just answer later.
+@fakt f_marcy_band ding amRand
+# Marcys Kassette
+= Marcy’s cassette
+„Freitag, Pool, ab Viertel vor sechs.“ Ihr Rekorder lief den ganzen Nachmittag.
+= “Friday, pool, from a quarter to six.” Her recorder was running all afternoon.
+
+@stelle rekorder5 ort=kassettenregal wenn=f_marcy_band
+# Der Rekorder am Regal
+= The recorder by the shelf
+Marcy hat einen Kopfhörer angeschlossen. Der Wind auf dem Band klingt wie der Wind draußen, nur jünger.
+= Marcy has plugged in a pair of headphones. The wind on the tape sounds like the wind outside, only younger.
++griff hoeren raetsel=r_pool gibt=bp_halb_dale
+# Die Kassette anhören
+= Listen to the cassette
+@raetsel r_pool art=handgriff
+# Zwei Männer am Pool
+= Two men by the pool
+Hol die Stimme aus dem Wind. Lucky erkennt man sofort. Wer ist der andere?
+= Get the voice out of the wind. Lucky you can recognise at once. Who is the other one?
+$ handgriff: "stimmprobe"
+$ tempo: 0.74
++anruf dale
+# Der Mann neben Lucky
+= The man beside Lucky
+Das bleibt doch unter uns? Bis Ende des Monats ist alles in Ordnung. Ich habe es im Griff. Wirklich. Ganz bestimmt.
+= This stays between us, doesn’t it? By the end of the month everything will be fine. I’ve got it under control. Really. Absolutely.
++person gus
+# Gus
+= Gus
+Alles in Ordnung! Das kann ich reparieren.
+= Everything’s fine! I can fix that.
+! Gus sagt „in Ordnung“, als wäre etwas gerade heruntergefallen. Der hier sagt es, als könnte gleich etwas fallen.
+= Gus says “fine” as if something had just fallen down. This one says it as if something were about to.
++person toby
+# Toby
+= Toby
+Ich war hier. Wirklich. Keine Sekunde weg.
+= I was here. Really. Not gone for a second.
+! Tobys Stimme geht am Ende immer ein bisschen in die Höhe. Diese hier geht hinunter.
+= Toby’s voice always goes up a little at the end. This one goes down.
++person dale
+# Dale
+= Dale
+Das zahlt sich aus! Einmal zur Begrüßung, einmal zur Sicherheit!
+= It pays off! Once to say hello, once to be on the safe side!
++person frank
+# Frank
+= Frank
+Kann sein.
+= Could be.
+! Viel zu viele Wörter für Frank.
+= Far too many words for Frank.
++frage
+Wer redet da mit Lucky?
+= Who is talking to Lucky?
++ende
+Dann kommt Luckys Stimme, ganz nah und sehr vergnügt: „Dale, mein Freund! Ich weiß, was mit meiner Prämie ist. Montag rufe ich in Houston an.“ Eine Pause. Wind. Jemand läuft weg, mit schnellen, weichen Schuhen.
+= Then comes Lucky’s voice, very close and very cheerful: “Dale, my friend! I know what’s going on with my premium. Monday I’m calling Houston.” A pause. Wind. Somebody runs off, in quick, soft shoes.
+? Erst das Tempo. Das Band lief zu langsam.
+= The speed first. The tape was running too slowly.
+? Hör auf das „Wirklich“. Wer sagt so etwas zweimal, zur Sicherheit?
+= Listen to the “really”. Who says a thing like that twice, to be on the safe side?
+@fakt bp_halb_dale aussage bleibt
+# Was Lucky zu Dale sagte
+= What Lucky said to Dale
+„Ich weiß, was mit meiner Prämie ist. Montag rufe ich in Houston an.“ Dann eine Pause. Dale ist weggelaufen. Es ist auf Marcys Band.
+= “I know what’s going on with my premium. Monday I’m calling Houston.” Then a pause. Dale ran off. It is on Marcy’s tape.
+
+// ---------------------------------------------------------------- Dale
+
+@gespraech dale wenn=ereignis:e_wohin,!verhoer:v_dale
+Dale hat die Hände auf dem Tisch gefaltet. Es sind weiche Hände. An keinem Finger steckt ein Ring.
+= Dale has folded his hands on the table. They are soft hands. There is no ring on any of the fingers.
++thema schuhe gibt=f_wildleder
+# Du siehst unter den Tisch.
+= You look under the table.
+Er trägt Wildlederschuhe, hell wie Sand. Kein Rand, kein Fleck. Er zieht sie unter den Stuhl, als wäre es ihm peinlich, dass sie sauber sind.
+= He is wearing suede shoes, as pale as sand. No tide mark, no stain. He pulls them under his chair as if he were embarrassed that they are clean.
++nichts
+dale: Muss ich dazu etwas sagen? Ich habe da eine Klausel!
+= Do I have to say something about that? I have a clause for that!
+dale: Ein Kunde in Amarillo … Ich war noch nie in Amarillo.
+= A client in Amarillo … I’ve never been to Amarillo.
+@fakt f_wildleder ding
+# Trockenes Wildleder
+= Dry suede
+Dale trägt seit gestern dieselben hellen Schuhe. Sie haben nicht einen einzigen Wasserfleck.
+= Dale has been wearing the same pale shoes since yesterday. There isn’t a single water stain on them.
+
+@verhoer v_dale person=dale wenn=bp_preisschild,bp_dale_papiere,bp_halb_dale gibt=bp_dale_wahr geduld=7
+# Einmal zur Begrüßung
+= Once to say hello
++runde
+? Die Vermittlung hat mitgeschrieben, wie lange die Leitung stand.
+= The switchboard recorded how long the line held.
+Dale rückt die Zuckerdose gerade. Dann die Schale mit den Büroklammern. Dann dich.
+= Dale straightens the sugar bowl. Then the dish with the paper clips. Then you.
+++satz
+# Ich war von zwanzig vor zwölf an in Zimmer drei.
+= I was in room three from twenty to twelve.
+> dale: Allein! Also, allein ist auch blöd. Das klingt blöd.
+= Alone! Well, alone is no good either. That sounds bad.
+++satz bricht=bp_vermittlung
+# Mein Chef in Houston hat fast eine Stunde geredet.
+= My boss in Houston talked for almost an hour.
+> dale: Er redet gern! Sehr gern! Über Zahlen!
+= He likes to talk! Very much! About figures!
+! Du legst zwei Zettel hin. Neunzehn vor zwölf. Siebzehn vor zwölf. Dale liest beide. Er liest sie sehr gründlich, es sind ja nur vier Wörter.
+= You put down two slips. Nineteen to twelve. Seventeen to twelve. Dale reads both. He reads them very thoroughly, although there are only a few words.
+! dale: Zwei Minuten. Mir kam es länger vor. Mit ihr kommt es mir immer länger … ich meine, mit ihm.
+= Two minutes. It felt longer. With her it always feels … I mean, with him.
+++satz
+# Danach habe ich es noch einmal versucht.
+= After that I tried again.
+> dale: Dreimal. Einmal hat gar niemand abgehoben. Um acht nach zwölf.
+= Three times. Once nobody answered at all. At eight past twelve.
++falsch
+dale: Dagegen bin ich versichert. War ich. Bis April.
+= I’m insured against that. I was. Until April.
++abbruch
+Dale gibt dir die Hand und dankt dir für das Gespräch. Dann merkt er, dass er gar nicht gehen darf, und setzt sich wieder.
+= Dale shakes your hand and thanks you for the conversation. Then he realises that he isn’t allowed to leave, and sits down again.
++ende
+dale: Gut. Die Leitung war tot. Aber sonst stimmt alles! Fast alles! Das Wetter stimmt!
+= All right. The line was dead. But everything else is true! Almost everything! The weather is true!
++runde
+? Dottie klopft immer. Außer um zehn.
+= Dottie always knocks. Except at ten.
+++satz bricht=bp_zimmer_drei
+# Luckys Prämie liegt längst bei der Gesellschaft.
+= Lucky’s premium has long since gone to the company.
+> dale: Auf Heller und Pfennig! Mit Quittung! In dreifacher Ausfertigung!
+= To the last penny! With a receipt! In triplicate!
+! ich: Auf Ihrem Bett lagen eine Police ohne Stempel und ein Bündel Scheine.
+= There was a policy without a stamp on your bed, and a bundle of money.
+! dale: Sie hat nicht geklopft. Ich wusste es. Ich habe noch gedacht: Da stehen vier Schwäne in der Tür.
+= She didn’t knock. I knew it. I remember thinking: there are four swans standing in the doorway.
+++satz
+# Lucky hat jeden Monat bezahlt. In Scheinen.
+= Lucky paid every month. In bills.
+> dale: Er hat nie nach einer Quittung gefragt. Ich fand das schrecklich. Leute ohne Quittung machen mir Angst.
+= He never asked for a receipt. I found it terrible. People without receipts frighten me.
+++satz
+# Von Luckys Tod habe ich keinen Vorteil.
+= I gain nothing from Lucky’s death.
+> dale: Keinen Cent! Das können Sie nachrechnen! Bitte nicht!
+= Not a cent! You can check the figures! Please don’t!
++falsch
+dale: Dazu müsste ich erst meinen Chef fragen. Wenn ich einen hätte.
+= I’d have to ask my boss about that. If I had one.
++ende
+dale: Es gibt keine Gesellschaft mehr. Seit April. Ich bin der Einzige, der noch zur Arbeit geht. Die Police ist nichts wert. Von dieser Police bekommt niemand etwas. Ich auch nicht.
+= There is no company any more. Not since April. I’m the only one still going to work. The policy is worth nothing. Nobody gets anything out of that policy. Me neither.
++runde
+? Was klebt unter seinen Stiefeln?
+= What is stuck under his boots?
+dale: Ich bin eine ehrliche Haut! Bei uns in Texas gibt man sich die Hand, und dann gilt das!
+= I’m an honest soul! Where I come from in Texas you shake hands, and that’s that!
+++satz bricht=bp_preisschild
+# Ich trage Cowboystiefel, seit ich laufen kann.
+= I’ve been wearing cowboy boots since I could walk.
+> dale: Damit bin ich geboren! Fast!
+= I was born in them! Almost!
+! Du drehst einen Stiefel um. Neunundzwanzig Dollar. Umtausch nur ungetragen.
+= You turn a boot over. Twenty-nine dollars. Exchange only if unworn.
+! dale: New Jersey. Ich bin aus New Jersey. In Trenton trägt niemand so etwas. Man bekommt darin Blasen, sobald man sie nur ansieht.
+= New Jersey. I’m from New Jersey. Nobody wears those in Trenton. You get blisters just from looking at them.
+++satz
+# Der Kunde mit dem Rasenmäher lebt in Beaumont.
+= The client with the lawnmower lives in Beaumont.
+> dale: Das hat mir jemand erzählt. Jemand, der es wissen muss.
+= Somebody told me that. Somebody who ought to know.
+++satz
+# Ich wollte vorhin nur nach der Brücke sehen.
+= I was only going to check on the bridge earlier.
+> dale: Und dann hinüber. Schwimmend. Ich kann nicht schwimmen.
+= And then across. Swimming. I can’t swim.
++falsch
+dale: Das ist ja noch das Harmlose!
+= But that’s the harmless part!
++ende
+dale: Die Kunden mögen Texaner. Einem aus New Jersey glaubt man nicht einmal das Wetter.
+= Customers like Texans. If you’re from New Jersey they don’t even believe you about the weather.
++runde
+? Er lügt nicht mehr. Er hört nur auf.
+= He isn’t lying any more. He just stops.
+Dale hat aufgehört zu lächeln. Darunter ist ein ganz anderes Gesicht. Es ist müde und viel netter.
+= Dale has stopped smiling. Underneath is a completely different face. It is tired, and much nicer.
+++satz
+# Das Heim kostet mehr, als ich verdiene.
+= The home costs more than I earn.
+> dale: Sie hat ein Zimmer mit Balkon. Ich habe gesagt, das zahlt die Firma.
+= She’s got a room with a balcony. I told her the company pays for it.
+++satz
+# Ich habe Luckys Geld genommen, weil ich keinen anderen Kunden mehr habe.
+= I took Lucky’s money because I haven’t got any other customers left.
+> dale: Er war mein letzter. Ich glaube, er hat es gewusst. Er hat immer aufgerundet.
+= He was my last one. I think he knew. He always rounded up.
+++satz bricht=bp_kaffee
+# Und in Houston, da sitzt eben kein Chef, da sitzt …
+= And in Houston there isn’t a boss, there’s …
+> dale: Da sitzt niemand. Da sitzt gar niemand.
+= There’s nobody. There’s nobody at all.
+! Du schiebst ihm die Tasse hin. Er greift mit beiden Händen danach. Sein Löffel klirrt. Dann klirrt er nicht mehr.
+= You push the cup towards him. He takes hold of it with both hands. His spoon rattles. Then it stops rattling.
+! dale: Meine Mutter. Ich rufe jeden Abend meine Mutter an. Die Geschichten mit den Rasenmähern sind von ihr. Sie hat die besten Nachbarn der Welt.
+= My mother. I call my mother every night. The lawnmower stories are hers. She’s got the best neighbours in the world.
++falsch
+dale: Ach, das. Das weiß inzwischen sogar die Möwe.
+= Oh, that. Even the gull knows that by now.
++ende
+dale: Und Lucky will in Houston anrufen. Am Montag. An ihrem Geburtstag! Er hätte ihr alles gesagt. Dass ich ein Betrüger bin. Dass es den Balkon gar nicht gibt, jedenfalls nicht bezahlt.
+= And Lucky wants to call Houston. On Monday. On her birthday! He’d have told her everything. That I’m a fraud. That there isn’t really a balcony, not one that’s paid for.
+ich: Hat er bis drei gezählt?
+= Did he count to three?
+Es rutscht dir so heraus. Es ist die erste Frage, die du heute Nacht gestellt hast. Dale sieht dich an.
+= It slips out. It is the first question you have asked all night. Dale looks at you.
+dale: Das weiß ich nicht. Bei zwei war ich schon weg.
+= I don’t know. At two I was already gone.
+@fakt bp_dale_wahr aussage bleibt
+# Dales Chef ist seine Mutter
+= Dale’s boss is his mother
+Er kommt aus New Jersey, seine Firma ist pleite, und er ruft jeden Abend im Pflegeheim an. Als Lucky zu zählen anfing, war er bei zwei schon weg.
+= He comes from New Jersey, his company is bankrupt, and he calls the nursing home every night. When Lucky started counting, he was gone by two.
+
+// ---------------------------------------------------------------- Es klingelt
+
+@ereignis e_klingelt wenn=verhoer:v_dale
+# Es klingelt
+= The phone is ringing
+Aus der Rezeption kommt ein Geräusch, das seit drei Stunden niemand mehr gehört hat. Ein Telefon.
+= From the lobby comes a sound nobody has heard for three hours. A telephone.
+toby: Houston! Die Leitung steht! Ich weiß nicht, warum! Schnell, bevor sie es merkt!
+= Houston! The line’s up! I don’t know why! Quick, before it notices!
+Dale steht auf. Er setzt sich wieder. „Ich kann nicht“, sagt er. „Gehen Sie. Bitte. Sagen Sie irgendetwas mit Zahlen.“
+= Dale gets up. He sits down again. “I can’t,” he says. “You go. Please. Say something with figures in it.”
++personen toby=an_der_vermittlung
+
+@stelle apparat5 ort=4.5/8.5 wenn=ereignis:e_klingelt,!ereignis:e_aufgelegt
+# Der Apparat an der Vermittlung
+= The telephone at the switchboard
+Toby hält die Kabel mit beiden Händen fest, als würden sie sonst davonfliegen. Er nickt dir zu.
+= Toby is holding on to the cables with both hands as if they might fly away. He nods to you.
++griff abheben gibt=f_mama
+# Abheben
+= Pick up
+mama_whitmore: Dale? Bist du das, mein Junge? Du warst auf einmal weg. Ich war doch noch gar nicht fertig mit dem Rasenmäher.
+= Dale? Is that you, my boy? You were suddenly gone. I hadn’t even finished about the lawnmower.
+Eine sehr alte, sehr wache Stimme. Im Hintergrund tickt ein Wecker. Sie hat dreieinhalb Stunden neben dem Telefon gesessen.
+= A very old, very wide-awake voice. An alarm clock is ticking in the background. She has been sitting by the phone for three and a half hours.
+ich: Lenz. Ich bin ein Kollege.
+= Lenz. I’m a colleague.
+mama_whitmore: Oh! Von der Direktion! Ist er in einer Sitzung? Er ist immer in einer Sitzung. Isst er denn genug?
+= Oh! From the head office! Is he in a meeting? He’s always in a meeting. Is he eating enough?
+@fakt f_mama aussage
+# Mrs. Whitmore ist wach
+= Mrs. Whitmore is awake
+Sie hat seit der abgebrochenen Verbindung neben dem Telefon gewartet.
+= She has been waiting beside the phone ever since the line went dead.
+@ereignis e_aufgelegt wenn=f_mama
+# Eine Sitzung
+= A meeting
+mama_whitmore: Wissen Sie, ich weiß ja, dass die Firma zugemacht hat. Es stand in der Zeitung. Ich sage es ihm nur nicht. Er ist so stolz auf den Balkon.
+= You know, I do know that the company closed down. It was in the newspaper. I just don’t tell him. He’s so proud of the balcony.
+Es knistert in der Leitung. Viel Zeit ist nicht mehr.
+= The line is crackling. There isn’t much time left.
++wahl
+# In der Glastür steht Dale. Er hat die Hände in den Taschen und sieht auf seine trockenen Schuhe.
+= Dale is standing in the glass door. He has his hands in his pockets and is looking at his dry shoes.
+++option hoerer gibt=g_bp_mama_dale
+# Du hältst Dale den Hörer hin.
+= You hold out the receiver to Dale.
+Er nimmt ihn mit beiden Händen. „Mama“, sagt er. „Ich muss dir etwas sagen. Zwei Dinge. Eins davon ist: Alles Gute.“ Dann ist die Leitung wieder tot. Er hält den Hörer noch lange fest.
+= He takes it with both hands. “Mom,” he says. “I have to tell you something. Two things. One of them is: happy birthday.” Then the line is dead again. He goes on holding the receiver for a long time.
+++option gruss gibt=g_bp_mama_gruss
+# „Er gibt jedem zweimal die Hand“, sagst du.
+= “He shakes everybody’s hand twice,” you say.
+„Das hat er von mir“, sagt sie. „Einmal zur Begrüßung.“ Es knackt. Die Leitung ist wieder tot. Dale sagt leise: „Einmal zur Sicherheit.“
+= “He gets that from me,” she says. “Once to say hello.” There is a click. The line is dead again. Dale says softly: “Once to be on the safe side.”
++personen dale=im_foyer
+
+@gespraech dale wenn=ereignis:e_aufgelegt
+Dale sitzt in der Rezeption auf dem Sofa. Die Badekappe hat er sich auf das Knie gelegt.
+= Dale is sitting on the sofa in the lobby. He has put the bathing cap on his knee.
++thema weiss5
+# „Sie weiß es“, sagst du. „Aus der Zeitung.“
+= “She knows,” you say. “From the newspaper.”
+dale: Seit April?
+= Since April?
+Er rechnet. Man sieht, wie er hundert Telefonate noch einmal hört, diesmal mit beiden Hälften.
+= He is counting. You can see him listening to a hundred phone calls all over again, this time with both halves.
+dale: Sie hat mich jeden Abend gefragt, wie es im Büro war. Und ich habe es ihr erzählt. Und sie hat gesagt: „Erzähl weiter.“
+= Every night she asked me how things were at the office. And I told her. And she said: “Go on.”
++nichts
+dale: Lassen Sie mich noch einen Augenblick hier sitzen. Das ist ein gutes Sofa.
+= Let me sit here a moment longer. It’s a good sofa.
+dale: Dafür gibt es keine Police.
+= There’s no policy for that.
+
+// ---------------------------------------------------------------- Frank
+
+@gespraech frank wenn=!ereignis:e_aufgelegt
+Frank sitzt an der Theke. Er hat seinen Kaffee nicht angerührt. Er sieht zu Dale hinüber.
+= Frank is sitting at the counter. He hasn’t touched his coffee. He is looking across at Dale.
++thema texaner wenn=ereignis:e_wohin
+# Du setzt dich neben ihn.
+= You sit down beside him.
+frank: Ein Texaner, der dreimal am Tag die Schuhe putzt.
+= A Texan who polishes his shoes three times a day.
+Er schüttelt den Kopf. Er sieht aus wie jemand, der zusieht, wie ein Kind für ein anderes den Kopf hinhält.
+= He shakes his head. He looks like somebody watching one child take the blame for another.
++nichts
+frank: Lassen Sie sich Zeit mit ihm.
+= Take your time with him.
+frank: Der tut niemandem was.
+= He wouldn’t hurt anybody.
+
+@gespraech frank wenn=ereignis:e_aufgelegt
+Frank dreht sich zu dir um, bevor du sitzt. Das hat er noch nie getan.
+= Frank turns round to you before you have sat down. He has never done that before.
++thema satz5 gibt=bp_frank_satz
+# Du sagst nichts. Er schon.
+= You say nothing. He does.
+frank: Er war es nicht. Lassen Sie den Mann in Ruhe.
+= It wasn’t him. Leave the man alone.
+frank: Wildleder vergisst keinen Regen. Wer um zehn nach zwölf da draußen vor der Tür stand, der hatte Wasser bis in die Socken. Sehen Sie sich seine Schuhe an.
+= Suede doesn’t forget rain. Anybody who was standing outside that door at ten past twelve had water in his socks. Look at his shoes.
+Es ist der längste Satz, den du je von ihm gehört hast. Du schreibst ihn auf, Wort für Wort. Er ist gut. Er ist sogar sehr gut.
+= It is the longest sentence you have ever heard from him. You write it down, word for word. It is good. It is very good, in fact.
+frank: Ein Unschuldiger soll nicht … Das geht nicht.
+= An innocent man shouldn’t … That’s not right.
++thema frage5 wenn=thema:frank_satz5
+# Er schiebt dir seine Tasse hin. Du hast ihm noch nie leid getan. Jetzt schon.
+= He pushes his cup towards you. He has never felt sorry for you before. He does now.
+frank: Sie haben heute Nacht jeden etwas gefragt, Lenz. Auf Ihre Art. Einen nicht.
+= You’ve asked everybody something tonight, Lenz. In your own way. All but one.
+Hinter euch klappert ein Teller. Du drehst dich um. Als du zurückschaust, trinkt er seinen Kaffee.
+= A plate rattles behind you. You turn round. When you look back he is drinking his coffee.
++nichts
+frank: Schreiben Sie erst Ihre Seite.
+= Write your page first.
+frank: Ich bin hier.
+= I’m here.
+@fakt bp_frank_satz aussage bleibt
+# Frank nimmt Dale in Schutz
+= Frank stands up for Dale
+Wort für Wort: „Wer um zehn nach zwölf da draußen vor der Tür stand, der hatte Wasser bis in die Socken.“
+= Word for word: “Anybody who was standing outside that door at ten past twelve had water in his socks.”
+
+// ---------------------------------------------------------------- Die Waage
+
+@stelle serviette5 ort=diner_theke_2 wenn=ereignis:e_aufgelegt,bp_frank_satz
+# Eine neue Serviette
+= A fresh napkin
+Du ziehst in der Mitte einen Strich. Links schreibst du alles auf, was gegen Dale spricht. Es ist eine lange Liste.
+= You draw a line down the middle. On the left you write everything that speaks against Dale. It is a long list.
++griff schreiben raetsel=r_waage gibt=bp_dale_frei
+# Die rechte Seite ausfüllen
+= Fill in the right side
+@raetsel r_waage art=zuordnen
+# Gegen Dale, für Dale
+= Against Dale, for Dale
+Zu jeder Zeile links gibt es rechts etwas, das sie aufhebt.
+= For every line on the left there is something on the right that cancels it out.
++links
+Er besitzt Cowboystiefel.
+= He owns cowboy boots.
+Er hat wegen Houston gelogen.
+= He lied about Houston.
+Er hat Luckys Leben versichert.
+= He insured Lucky’s life.
+Am Vorhang ist eine Hand mit einem breiten Ring.
+= There is a hand with a broad ring on the curtain.
+Er war um zehn nach zwölf allein.
+= He was alone at ten past twelve.
++rechts
+Das Preisschild klebt noch an der Sohle.
+= The price tag is still stuck to the sole.
+Sein Chef wird am Montag fünfundsiebzig.
+= His boss is turning seventy-five on Monday.
+Ohne Stempel zahlt niemand einen Cent.
+= Without a stamp nobody pays a cent.
+An seinen Fingern steckt gar nichts.
+= There is nothing at all on his fingers.
+Seine Schuhe waren nie im Regen.
+= His shoes have never been in the rain.
+? Fang mit den Stiefeln an, dann mit den Fingern.
+= Start with the boots, then with the fingers.
+? „Allein“ heißt nicht „draußen“. Woran sieht man, dass er nicht draußen war?
+= “Alone” doesn’t mean “outside”. How can you tell that he wasn’t outside?
+! Du liest die rechte Seite. Sie ist kürzer, aber sie stimmt. Dann liest du die linke noch einmal und streichst Dales Namen durch.
+= You read the right side. It is shorter, but it is true. Then you read the left side again and cross out Dale’s name.
+! Übrig bleibt eine Beschreibung ohne Namen. Getragene Cowboystiefel. Ein breiter Ring. Eine große Hand. Nass bis in die Socken.
+= What is left is a description without a name. Worn cowboy boots. A broad ring. A large hand. Water in his socks.
+@fakt bp_dale_frei schrift bleibt
+# Dale war es nicht
+= It wasn’t Dale
+Alles, was gegen ihn sprach, hatte eine zweite Hälfte.
+= Everything that spoke against him had a second half.
+- Gesucht: getragene Cowboystiefel, ein breiter Ring, eine große Hand.
+= Wanted: worn cowboy boots, a broad ring, a large hand.
+
+@ereignis e_leer wenn=bp_dale_frei
+# Ein leerer Hocker
+= An empty stool
+Du siehst auf. Frank ist gegangen. Du hast die Tür nicht gehört. Bei diesem Wind hört man keine Tür.
+= You look up. Frank has left. You didn’t hear the door. In this wind you can’t hear any door.
+sol: Er wollte nach dem Wagen sehen. Er hat bezahlt. In Münzen, genau abgezählt. Mitten in der Nacht, bei einem Hurrikan.
+= He went to check on his car. He paid. In coins, counted out exactly. In the middle of the night, in a hurricane.
+So bezahlt jemand, der nicht weiß, ob er noch einmal wiederkommt.
+= That is how somebody pays who doesn’t know whether they’ll be back.
++personen frank=-
+
+@stelle hocker5 ort=hocker_1 wenn=ereignis:e_leer
+# Franks Hocker
+= Frank’s stool
+Vier Vierteldollar, zwei Zehner, eine leere Tasse. Unter dem Hocker steht eine kleine Pfütze.
+= Four quarters, two dimes, an empty cup. There is a small puddle under the stool.
++griff boden raetsel=r_hocker gibt=bp_hocker
+# Den Boden unter dem Hocker ansehen
+= Look at the floor under the stool
+@raetsel r_hocker art=handgriff
+# Wo er immer sitzt
+= Where he always sits
+Sieh nach, was er mit hereingebracht hat.
+= See what he brought in with him.
+$ handgriff: "nahaufnahme"
+$ grund: "fliesen"
+$ grundfarbe: "cfd8d2"
+$ licht: "dunkel"
++fund absatz was=absatzabdruck x=44 y=58 gross=1.4 dreh=-12 sicht=lampe
+# Ein schräger Absatz
+= A slanted heel
+Schmal und nach hinten abgeschrägt. An der Außenkante ist er rund gelaufen. Diese Stiefel haben schon viele Böden gesehen.
+= Narrow, sloping away at the back. It is worn round at the outer edge. These boots have seen a great many floors.
++fund faden was=faden x=64 y=40 gross=0.9 dreh=24 farbe=8A4FC0 sicht=lupe
+# Ein violetter Faden
+= A violet thread
+Er klebt in der Pfütze. Frank stand vorhin mit dir in Zimmer sieben. Das wäre eine Erklärung. Du hättest sie sehr gern.
+= It is stuck in the puddle. Frank was in room seven with you earlier. That would be an explanation. You would very much like it to be.
++ding was=zettel x=26 y=30 gross=0.8 dreh=15 farbe=cfe3d4
+Ein Kaugummipapier, zu einem winzigen Boot gefaltet.
+= A chewing gum wrapper, folded into a tiny boat.
++ding was=kruemel x=78 y=72 gross=1.0 dreh=0
+Krümel von einem Sandwich. Mit Rand.
+= Crumbs from a sandwich. With the crusts on.
+? Halt die Lampe über die Pfütze. Der Abdruck liegt etwas links.
+= Hold the lamp over the puddle. The print is a little to the left.
+? Der Faden ist sehr dünn. Nimm die Lupe, rechts oben.
+= The thread is very thin. Use the magnifying glass, top right.
+! Derselbe Absatz wie im Pulver vor dem Fenster. Nur steht er hier, wo du seit gestern Abend neben ihm sitzt.
+= The same heel as in the powder by the window. Only this one is here, where you have been sitting beside it since last night.
+@fakt bp_hocker ding bleibt
+# Unter Franks Hocker
+= Under Frank’s stool
+Ein schräger Absatz, außen rund gelaufen. Daneben ein violetter Faden.
+= A slanted heel, worn round at the outer edge. Beside it a violet thread.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech viv wenn=ereignis:e_wohin
+Viv sitzt am Bühnenrand und lässt die Beine baumeln. Sie trägt zwei Paar Socken von Dottie.
+= Viv is sitting on the edge of the stage, dangling her legs. She is wearing two pairs of Dottie’s socks.
++thema dale5
+# Dale sitzt da drüben.
+= Dale is sitting over there.
+viv: Der Kleine? Der hat nach meinem Auftritt geweint, Schätzchen. Beim Refrain. Er hat gesagt, das ist der Ventilator.
+= Him? He cried after my show, darling. At the chorus. He said it was the fan.
++nichts
+viv: Ich singe nur. Beweise machen andere.
+= I only sing. Evidence is for other people.
+viv: Frag mich nicht. Und wenn doch, dann in F-Dur.
+= Don’t ask me. Or if you must, in F major.
+
+@gespraech gus wenn=ereignis:e_wohin
+Gus steht vor der Tür, die er bewacht. Es ist die falsche Tür.
+= Gus is standing in front of the door he is guarding. It is the wrong door.
++thema tuer5
+# Da ist der Besenschrank.
+= That’s the broom closet.
+gus: Ich weiß! Falls er da rauskommt!
+= I know! In case he comes out of there!
++thema stiefel5 wenn=bp_preisschild
+# Du siehst auf seine Füße.
+= You look at his feet.
+gus: Sandalen. Immer. Die Stiefel sind für Hochzeiten. Einmal im Jahr heiratet jemand am Pool, dann tut mir eine Woche lang alles weh. Aber es sieht gut aus.
+= Sandals. Always. The boots are for weddings. Once a year somebody gets married by the pool, and then everything hurts for a week. But it looks good.
++nichts
+gus: Nicht jetzt. Ich bewache.
+= Not now. I’m on guard.
+gus: Kommt ein Ziegenhirt ins Gefängnis … nein, das ist auch keiner.
+= A goatherd goes to jail … no, that’s not a good one either.
+
+@gespraech sol wenn=ereignis:e_wohin
+Sol hat Dale einen Teller hingestellt. Es ist der neunte.
+= Sol has put a plate in front of Dale. It is the ninth one.
++thema teller5
+# Du siehst den Teller an.
+= You look at the plate.
+sol: Auch wer es war, muss essen. Und wer es nicht war, erst recht.
+= Even if you did it, you’ve got to eat. And if you didn’t, all the more so.
++thema frank5 wenn=bp_frank_satz
+# Frank hat gerade zwanzig Wörter am Stück gesagt.
+= Frank just said twenty words in a row.
+sol: Dann ist etwas. Der spart die sonst auf.
+= Then something’s up. He usually saves them.
++nichts
+sol: Keine Ausrede. Ich weiß es einfach nicht.
+= No excuse. I just don’t know.
+
+@gespraech dottie wenn=ereignis:e_wohin
+Dottie hat die Schwäne zum Trocknen auf die Theke gestellt. Vierzig Hälse zeigen auf Dale.
+= Dottie has put the swans on the counter to dry. Forty necks are pointing at Dale.
++thema bett5
+# Zimmer drei.
+= Room three.
+dottie: Er macht sein Bett selbst, Kindchen. Jeden Morgen, mit Ecken. Das macht nur jemand, der eine gute Mutter hat. Oder in der Armee war.
+= He makes his own bed, Kindchen. Every morning, with corners. Only somebody with a good mother does that. Or who was in the army.
++thema frank_bett wenn=thema:dottie_bett5
+# Und Zimmer sechs?
+= And room six?
+dottie: Mister Kowalski? Seit gestern hängt „Bitte nicht stören“ draußen. Das hatte er noch nie. Ich habe zwei Schwäne davorgestellt, und jetzt sind sie weg.
+= Mister Kowalski? There’s been a “Do not disturb” sign outside since yesterday. He’s never done that before. I put two swans in front of the door, and now they’re gone.
++nichts
+dottie: Ich klopfe jetzt immer. Ich habe es mir gerade vorgenommen.
+= I always knock now. I’ve just made up my mind.
+
+@gespraech toby wenn=ereignis:e_wohin
+Toby horcht in die Leitungen. „Manchmal atmet eine“, sagt er. „Dann bin ich ganz leise.“
+= Toby is listening to the lines. “Sometimes one of them breathes,” he says. “Then I keep very quiet.”
++thema mama5 wenn=ereignis:e_aufgelegt
+# Das war gute Arbeit.
+= That was good work.
+toby: Ich habe nur festgehalten. Haben Sie das gehört? „Erzähl weiter“, sagt sie zu ihm. Das wäre ein Refrain.
+= All I did was hold on. Did you hear that? “Go on,” she says to him. That would make a chorus.
++nichts
+toby: Dafür brauche ich noch einen Reim.
+= I still need a rhyme for that.
+
+// ---------------------------------------------------------------- Seite vier
+
+@bericht wenn=bp_hocker
+# Seite vier
+= Page four
+Dale hat gelogen, weil er sich vor {scham} schämt. An der Police verdient {verdient}.
+= Dale lied because he is ashamed in front of {scham}. The one who profits from the policy is {verdient}.
+Wer in Zimmer sieben war, trug {schuhe} und kam {weg}.
+= Whoever was in room seven was wearing {schuhe} and came {weg}.
+Auf der Liste steht noch einer, den ich nicht richtig gefragt habe. Er heißt {name}.
+= There is still one person on the list I haven’t properly asked. The name is {name}.
+? Fast jeder hier hat schon eine durchgestrichene Zeile. Einer nicht.
+= Almost everybody here has a crossed-out line by now. One hasn’t.
+? Er hat es dir viermal angeboten.
+= He has offered you four times.
+? Wer trägt Stiefel, jeden Tag, und einen breiten Ring?
+= Who wears boots, every day, and a broad ring?
++liste scham5 scham=2
+- seinem Chef
+= his boss
+- seiner Mutter
+= his mother
+- den Texanern
+= the Texans
++liste verdient5 verdient=3
+- Dale selbst
+= Dale himself
+- die Gesellschaft
+= the company
+- kein Mensch
+= nobody at all
++liste schuhe5 schuhe=1
+- getragene Cowboystiefel
+= worn cowboy boots
+- helles Wildleder
+= pale suede
+- zwei Paar Socken
+= two pairs of socks
++liste weg5 weg=2
+- durch den Schrank
+= through the closet
+- durch den Regen
+= through the rain
+- mit dem Bus
+= by bus
++liste name5 name=3
+- Gus
+= Gus
+- Marcy Ellison
+= Marcy Ellison
+- Frank Kowalski
+= Frank Kowalski
+
+@abspann
+Viertel vor vier. Du hältst den Stift über dem letzten Wort. Du hast es selbst geschrieben, und du siehst es an, als hätte es jemand anders getan.
+= A quarter to four. You hold your pen above the last word. You wrote it yourself, and you look at it as if somebody else had.
+Wer um zehn nach zwölf da draußen stand. Zehn nach zwölf. Toby hat es dir gesagt, unter vier Augen, bei einer Tasse Milch. Du hast es niemandem weitererzählt.
+= Anybody who was standing out there at ten past twelve. Ten past twelve. Toby told you that, in private, over a cup of milk. You haven’t told anybody.
+Der Hocker neben dir ist leer. Die Pfütze darunter wird langsam kleiner.
+= The stool beside you is empty. The puddle under it is slowly getting smaller.
+Und dann, mitten in einer Bö, hört der Wind auf. Einfach so. Man hört einen Tropfen fallen. Man hört ihn landen. Das Auge steht über dem Blue Palm.
+= And then, in the middle of a gust, the wind stops. Just like that. You can hear a drop falling. You can hear it land. The eye is standing over the Blue Palm.

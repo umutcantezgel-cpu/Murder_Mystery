@@ -7,6 +7,7 @@ import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/game/schleich_plan.dart';
+import 'package:mordakte/handgriffe/schritte_spiel.dart';
 
 /// Spielt ein Kapitel mit den echten Regeln durch: Alles untersuchen, alles
 /// fragen, jeden Widerspruch finden. [wahl] ist die Nummer der Option.
@@ -137,6 +138,19 @@ void main() {
         s.dispose();
       }
       mitgenommen.addAll(bleibt);
+    }
+  });
+
+  test('Schritte in der Nacht: nur ein Weg klingt so', () async {
+    final alle = await Ermittlungen.verzeichnis();
+    for (final id in alle.kapitel) {
+      final j = jsonDecode(await rootBundle.loadString('content/ermittlung/${id.replaceFirst(RegExp(r'_(?=[^_]*$)'), '/')}.json')) as Map;
+      for (final r in (j['raetsel'] as List? ?? const []).cast<Map>()) {
+        final szene = (r['szene'] as Map?)?.cast<String, Object?>();
+        if (szene?['handgriff'] != 'schritte') continue;
+        final s = SchritteSpiel(szene!);
+        expect(s.gleiche(), [s.weg], reason: '$id ${r['id']}');
+      }
     }
   });
 

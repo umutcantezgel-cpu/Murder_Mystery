@@ -121,13 +121,42 @@ void main() {
     final p = kapitelKlang('paris', Kapitelszene.erkunden, kapitel: 'nachtexpress_09', tag: true);
     expect((p.musik, p.zweispurig), ('paris', false));
     for (final MapEntry(key: kapitel, value: musik) in kapitelVerhoer.entries) {
-      final v = kapitelKlang(kapitel.split('_').first, Kapitelszene.verhoer, kapitel: kapitel);
+      final [k, ...v0] = kapitel.split('/');
+      final v = kapitelKlang(k.split('_').first, Kapitelszene.verhoer, kapitel: k, verhoer: v0.firstOrNull);
       expect((v.musik, v.zweispurig), (musik, true));
       for (final spur in [musik, '${musik}_spannung']) {
         expect(File('assets/klang/nacht/musik_$spur.ogg').existsSync(), isTrue, reason: spur);
       }
     }
     debugDefaultTargetPlatformOverride = null;
+  });
+
+  test('Auf dem Bergbahnhof summt es durch die Wand, und im Kasten sitzt jemand, bis er aufgeht', () async {
+    final b = _Dateien(), v = await Ermittlungen.verzeichnis(b);
+    final karte = TileGrid((await v.lade('geschichte_06', mitgenommen: const {}, bundle: b)).daten.szenario.map);
+    Set<String> laeuft(Set<String> weiss) => {for (final (name, _, _) in Klangquellen.orte(karte, geraeteStand('geschichte_06', weiss.contains))) name};
+    expect(laeuft({}), containsAll(['quelle_seilrad', 'quelle_gans', 'quelle_bahnhofsuhr', 'quelle_kamin']));
+    expect(laeuft({'verhoer:v_zirngibl'}), isNot(contains('quelle_gans')));
+    // Am Ofen im Wartesaal kommt das Summen noch an, aber leise.
+    final hier = Klangquellen.anStelle(karte, Klangquellen.orte(karte, geraeteStand('geschichte_06', (_) => false)), 20.5, 11.5);
+    expect(hier['quelle_seilrad']!.laut, inExclusiveRange(0.02, 0.5));
+  });
+
+  test('Im Fernsehstudio wird erst genagelt, dann wartet das ganze Haus auf vier Töne', () async {
+    String? ort(String kapitel, Set<String> weiss) => kapitelKlang('sendeschluss', Kapitelszene.erkunden, kapitel: kapitel, wende: wendeOrt(kapitel, weiss.contains)).atmosphaere;
+    expect(ort('sendeschluss_01', {}), 'atmo_probe');
+    expect(ort('sendeschluss_01', {'ereignis:e_umschlag'}), 'atmo_studio');
+    expect(ort('sendeschluss_02', {}), 'atmo_studio');
+    expect(ort('sendeschluss_02', {'ereignis:e_tot'}), 'atmo_sendepause');
+    expect(ort('sendeschluss_02', {'ereignis:e_tot', 'ereignis:e_film'}), 'atmo_studio');
+
+    final b = _Dateien(), v = await Ermittlungen.verzeichnis(b);
+    final karte = TileGrid((await v.lade('sendeschluss_01', mitgenommen: const {}, bundle: b)).daten.szenario.map);
+    Set<String> laeuft(Set<String> weiss) => {for (final (name, _, _) in Klangquellen.orte(karte, geraeteStand('sendeschluss_01', weiss.contains))) name};
+    // Die Dame in der Eingangshalle tippt, bis sie geht. Die Seilbahn fährt, bis sie vereist.
+    expect(laeuft({}), containsAll(['quelle_tippen', 'quelle_seilrad']));
+    expect(laeuft({'ereignis:e_dame_geht'}), isNot(contains('quelle_tippen')));
+    expect(laeuft({'ereignis:e_dame_geht', 'ereignis:e_umschlag'}), isNot(contains('quelle_seilrad')));
   });
 
   test('In der Passage hört man Greta hinten tippen, bis man laut vorliest', () async {

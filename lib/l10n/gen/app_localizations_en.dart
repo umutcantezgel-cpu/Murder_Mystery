@@ -3868,6 +3868,9 @@ class LEn extends L {
       'regung_taste': 'A typewriter key clacks',
       'regung_schere': 'A small pair of scissors snaps shut',
       'regung_glas': 'A glass is nudged aside',
+      'regung_gans': 'Something honks inside the case',
+      'regung_summen': 'Somebody hums two notes',
+      'regung_stoppuhr': 'A stopwatch clicks',
       'other': '',
     });
     return '$_temp0';
@@ -7439,6 +7442,15 @@ class LEn extends L {
   String get ermittlung_womit => 'What do you show?';
 
   @override
+  String get ermittlung_hand_zeigen => 'Show this';
+
+  @override
+  String get ermittlung_hand_los => 'Let go';
+
+  @override
+  String get ermittlung_hand_gezeigt => 'Already shown';
+
+  @override
   String get ermittlung_alles => 'Everything';
 
   @override
@@ -7493,6 +7505,15 @@ class LEn extends L {
   }
 
   @override
+  String get ermittlung_plan => 'Floor plan';
+
+  @override
+  String get ermittlung_plan_hier => 'You are here';
+
+  @override
+  String get ermittlung_plan_geh => 'Go there';
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override
@@ -7515,6 +7536,9 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ermittlung_so_entschieden => 'What you decided';
 
   @override
   String ermittlung_geschafft(String titel) {
@@ -8034,6 +8058,9 @@ class LEn extends L {
 
   @override
   String get ermittlung_leerer_platz => 'Drop a note here';
+
+  @override
+  String get ermittlung_karten => 'Cards';
 
   @override
   String get ermittlung_liste => 'List';

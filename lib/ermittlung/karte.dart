@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
+import '../game/iso_math.dart';
 import '../game/scene/ding_oeffnung.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
@@ -45,11 +46,13 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   /// Solange ein Fenster offen ist, steht der Detektiv still.
   bool _still = false;
   String? _spricht;
+  Stelle? _nah;
 
-  void halte({required bool still, String? spricht}) {
-    if (_still == still && _spricht == spricht) return;
+  void halte({required bool still, String? spricht, Stelle? stelle}) {
+    if (_still == still && _spricht == spricht && _nah == stelle) return;
     _still = still;
     _spricht = spricht;
+    _nah = stelle;
     zeigeWelt();
   }
 
@@ -101,6 +104,37 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     final z = platz(p);
     return z == null ? null : daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
   }
+
+  /// Worum es an einer Stelle geht: Oft ist ihr Platz nur der Punkt davor. Dann zählt das Möbel
+  /// daneben, am liebsten eines, das im Titel vorkommt.
+  Offset? _mitteVon(Stelle s) {
+    final p = _punkt(s.platz);
+    if (p == null) return null;
+    final g = daten.kanon.graph, titel = s.titel.toLowerCase(), raum = g.raumAn(p.$1, p.$2)?.id;
+    if (g.einrichtung.containsKey(s.platz.ort) || g.tueren.containsKey(s.platz.ort)) return Offset(p.$1, p.$2);
+    Offset? best;
+    var wert = 1.7;
+    for (final e in g.einrichtung.values) {
+      final x = e.x + 0.5, y = e.y + 0.5, d = dist(x, y, p.$1, p.$2);
+      final genannt = e.name.toLowerCase().split(RegExp('[^a-zäöüß]+')).any((w) => w.length > 3 && titel.contains(w));
+      final w = genannt ? d - 1.6 : d;
+      if (w < wert && g.raumAn(x, y)?.id == raum) (best, wert) = (Offset(x, y), w);
+    }
+    return best ?? Offset(p.$1, p.$2);
+  }
+
+  /// Wo eine Stelle in einem Fenster dieser Größe liegt, wenn die Kamera auf sie und den Detektiv
+  /// herangefahren ist: Der Renderer stellt die Mitte zwischen beiden in den freien Bildteil.
+  Offset imBild(Stelle s, Size fenster, SzenenRand rand) {
+    final frei = Rect.fromLTRB(rand.links + 8, rand.oben + 8, fenster.width - rand.rechts - 8, fenster.height - rand.unten - 8);
+    final ziel = _mitteVon(s);
+    if (ziel == null) return frei.center;
+    final zoom = math.min((fenster.shortestSide / (7.2 * Iso.tileW)).clamp(0.42, 2.6) * 1.75, 2.6);
+    return frei.center + (Iso.toScreen(ziel.dx, ziel.dy, 0.5) - (Iso.toScreen(ziel.dx, ziel.dy, 0.9) + Iso.toScreen(detektivX, detektivY, 0.9)) / 2) * zoom;
+  }
+
+  /// Wo man steht, in Kacheln: für den Grundriss.
+  Offset get wo => Offset(detektivX, detektivY);
 
   String? get raumHier => daten.kanon.graph.raumAn(detektivX, detektivY)?.id;
 
@@ -331,7 +365,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   @override
   Offset? get handlungsZiel => switch (_spricht) {
-        null => null,
+        null => switch (_nah) { null => null, final s => _mitteVon(s) },
         final p => switch (stand.personen[p]) {
             null => null,
             final o => switch (platz(o)) { (final x, final y) => Offset(x, y), null => null },

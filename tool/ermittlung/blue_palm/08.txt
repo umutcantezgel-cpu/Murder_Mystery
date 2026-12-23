@@ -1,0 +1,1064 @@
+// Blue Palm 1986, Kapitel 8: halb sechs bis sieben. Das Notizbuch wird trocken, und jeder bekommt die zweite Hälfte seines Satzes. Fast jeder.
+@kapitel minuten=60 start=am_schreibtisch zeit=nacht ende=ereignis:e_sieben braucht=bp_buch_nass,bp_kleines_e,bp_gestaendnis,bp_drei,bp_halb_sol,bp_halb_viv,bp_halb_toby,bp_halb_gus,bp_halb_dale,bp_ganz_dottie,bp_halb_marcy,bp_halb_ich,bp_farbband,bp_prospekt,bp_handtuch,blatt_blue_palm_halb,bp_schuldschein,bp_umschlag,bp_sieben_zu,ne_streifen
+# Und jetzt kommt das Beste
+= And Here Comes the Best Part
+* Acht Leute hast du heute Nacht zum Reden gebracht. Jetzt bist du an der Reihe.
+= Tonight you got eight people to talk. Now it is your turn.
+
+@vorspann
+Halb sechs. Der Sturm hat die ganze Nacht geschrien. Jetzt ist er heiser und flüstert nur noch um die Ecken.
+= Half past five. The storm has been screaming all night. Now it is hoarse and only whispers round the corners.
+Vor dir liegt dein Bericht. Er ist ordentlich, er ist vollständig, und jedes kleine e fehlt.
+= In front of you lies your report. It is neat, it is complete, and every small e is missing.
+Dann klopft es. Dottie steht in der Tür. Sie hält ein schwarzes Buch vor sich wie ein Kind, das gerade gebadet hat. „Das trocknen wir jetzt“, sagt sie.
+= Then there is a knock. Dottie is standing in the doorway. She is holding a black book in front of her like a child that has just had a bath. “We’re going to get this dry now,” she says.
+
+@personen dottie=am_buegeltisch gus=24.5/3.5 toby=an_der_vermittlung sol=hinter_der_theke viv=an_der_buehne dale=am_lounge_tisch marcy=am_kassettenregal frank=23.5/10.5
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_buch fertig=bp_liste
+# Dottie will das Notizbuch bügeln. Lass sie.
+= Dottie wants to iron the notebook. Let her.
+? Sie steht in der Waschküche. Man kommt nur durch die Lounge hinein.
+= She is in the laundry room. The only way in is through the lounge.
+? Red erst mit ihr. Dann geh an den Bügeltisch.
+= Talk to her first. Then go to the ironing table.
+@ziel z_orte wenn=bp_liste fertig=f_schenkung,f_studio,f_wagen8,f_angeln,f_torte8,f_karte8
+# „Für Montag.“ Sieh an jedem Ort auf Luckys Liste nach.
+= “For Monday.” Look in every place on Lucky’s list.
+? Tresor im Büro, Faxgerät in der Lobby, Kühlschrank hinter der Theke, Trockner in der Waschküche.
+= Safe in the office, fax machine in the lobby, refrigerator behind the counter, dryer in the laundry room.
+? Vorn links auf dem Parkplatz steht der blaue Wagen mit der Schleife. Daneben ist die Telefonzelle.
+= At the front left of the parking lot is the blue car with the bow. The phone booth is nearby.
+@ziel z_ganz wenn=f_schenkung,f_studio,f_wagen8,f_angeln,f_karte8 fertig=bp_ganze_saetze
+# Setz die zweiten Hälften an die ersten. In deinem Notizbuch.
+= Put the second halves to the first. In your notebook.
+? Es liegt auf dem Tisch in der Lounge.
+= It is on the table in the lounge.
+@ziel z_sagen wenn=ereignis:e_vorlesen fertig=f_sol_liest,thema:viv_eigene8,thema:toby_fahren8,thema:gus_woche8,thema:dale_karte8
+# Sag es ihnen. Jedem seine Hälfte.
+= Tell them. Each of them their own half.
+? Sol, Viv, Toby, Gus und Dale. Es dauert nicht lange, und es ist sehr schwer.
+= Sol, Viv, Toby, Gus and Dale. It doesn’t take long, and it is very hard.
+@ziel z_band fertig=bp_schnitt
+# Marcy will die Kassette aus Franks Wagen noch einmal hören.
+= Marcy wants to listen to the cassette from Frank’s car again.
+? Ihr Rekorder steht am Kassettenregal in der Lounge.
+= Her recorder is by the cassette shelf in the lounge.
+? Achte nicht auf Lucky. Achte auf den Wecker hinter ihm.
+= Don’t listen to Lucky. Listen to the alarm clock behind him.
+@ziel z_frank8 wenn=bp_schnitt,bp_liste fertig=riss_blue_palm,thema:frank_lesen8
+# Frank muss wissen, dass dieser Satz nicht so aufgehört hat.
+= Frank has to know that that sentence didn’t end there.
+? Er sitzt noch immer auf seinem Hocker, in Socken.
+= He is still sitting on his stool in his socks.
+@ziel z_vier wenn=ereignis:e_marcy_weg fertig=bp_vier_minuten
+# Marcy ist hinausgegangen. Ihr Rekorder läuft noch.
+= Marcy has gone outside. Her recorder is still running.
+? Schalte ihn aus, bevor das Band reißt. Dann sieh dir an, was darin liegt.
+= Turn it off before the tape breaks. Then look at what is inside.
+@ziel z_marcy8 wenn=bp_vier_minuten,bp_ganze_saetze,riss_blue_palm fertig=thema:marcy_sechsundzwanzig
+# Marcy sitzt noch immer am Wasser. Sag ihr, was du gesehen hast.
+= Marcy is still sitting by the water. Tell her what you saw.
+? Am unteren Rand vom Becken. Setz dich daneben.
+= At the lower edge of the pool. Sit down beside her.
+@ziel z_koffer8 wenn=ereignis:e_koffer fertig=bp_brief_greta
+# Eine Zeile ist noch übrig: „Der Gast: Bügeltisch.“
+= There is one line left: “The guest: ironing table.”
+? Der Gast bist du. Dottie bügelt seit April auf einem sehr stabilen Tisch.
+= The guest is you. Since April Dottie has been ironing on a very solid table.
+? Das Schloss will ein Jahr. In dem Jahr blieb ein Zug im Schnee stecken.
+= The lock wants a year. In that year a train got stuck in the snow.
+@ziel z_streifen wenn=bp_brief_greta fertig=bp_seite_ganz
+# „Falls Sie den Streifen noch haben, bringen Sie ihn mit.“ Du hast ihn mit.
+= “If you still have the strip, bring it with you.” You have brought it.
+? Miss Falk hat ein gefaltetes Blatt in ihrer Bibel gelassen. Dottie hat die Bibel in Sicherheit gebracht.
+= Miss Falk left a folded sheet in her Bible. Dottie has put the Bible somewhere safe.
+
+// ---------------------------------------------------------------- Türen und Möbel
+
+@ding room7_pool zu=ereignis:e_sieben
+! Dottie hat Lucky zugedeckt, mit dem besten Laken, das sie hat. Dann hat sie abgeschlossen und den Fernseher ausgemacht. Sie war die Einzige, die sich getraut hat.
+= Dottie has covered Lucky with the best sheet she owns. Then she locked up and turned off the television. She was the only one who dared.
+@ding room6_pool
+Die zwei Schwäne sitzen noch auf dem Kopfkissen. Daneben liegt der Koffer mit dem weißen Hemd. „Montag.“
+= The two swans are still sitting on the pillow. Beside them is the suitcase with the white shirt. “Monday.”
+@ding kleiderschrank_6
+Unter der Wolldecke ist jetzt nur noch Wolldecke.
+= Under the woollen blanket there is only woollen blanket now.
+@ding standuhr_buero
+Sie geht vor. Lucky hat sie immer vorgestellt, damit der Montag schneller kommt.
+= It is fast. Lucky always set it fast, so that Monday would come sooner.
+@ding limoautomat
+Er hat die Nacht überstanden. Er brummt, obwohl er keinen Strom hat. Du fragst lieber nicht.
+= It has survived the night. It is humming, although it has no power. You had better not ask.
+@ding waescheschrank
+Laken, Handtücher, ein sehr vorsichtiger Turm aus Waschlappen. Dottie lässt nichts liegen.
+= Sheets, towels, a very careful tower of washcloths. Dottie doesn’t leave anything lying around.
+@ding neon_sign_7_16
+„Blue Pa.“ Das m und das l hängen noch dran. Sie leuchten nur nicht. Sie warten auf Gus.
+= “Blue Pa.” The l and the m are still up there. They just aren’t lit. They are waiting for Gus.
+@ding car_9_19
+Auf der Haube sitzt eine Möwe und tut so, als wäre nichts gewesen.
+= A gull is sitting on the hood, acting as if nothing had happened.
+
+// ---------------------------------------------------------------- Das Buch
+
+@gespraech dottie wenn=!bp_liste
+Das Bügeleisen zischt schon. Helena brummt draußen im Schuppen. „Eine Stunde macht sie noch“, sagt Dottie. „Danach braucht sie Urlaub.“
+= The iron is already hissing. Helena is humming out in the shed. “She’s good for another hour,” says Dottie. “After that she needs a vacation.”
++thema beweis8 gibt=f_darf
+# Das ist ein Beweisstück.
+= That is a piece of evidence.
+dottie: Das ist ein nasses Buch. Nasse Bücher bügelt man, Kindchen. Lauwarm, ein Tuch dazwischen. Und man redet nicht dabei.
+= That’s a wet book. You iron wet books, Kindchen. Lukewarm, with a cloth in between. And you don’t talk while you’re doing it.
+Du siehst ihr zu. Sie bügelt die erste Seite wie einen Kragen. Darunter kommt Schrift hervor, blau und sehr groß.
+= You watch her. She irons the first page like a collar. Writing appears underneath, blue and very large.
++nichts
+dottie: Erst die Ecken. Immer erst die Ecken.
+= The corners first. Always the corners first.
+dottie: Nicht pusten! Pusten hilft nie.
+= Don’t blow! Blowing never helps.
+@fakt f_darf gedanke amRand
+# Lauwarm, mit Tuch
+= Lukewarm, with a cloth
+So trocknet Dottie Bücher.
+= That is how Dottie dries books.
+
+@stelle buegeln8 ort=buegeltisch wenn=f_darf,!bp_liste
+# Luckys Notizbuch, frisch gebügelt
+= Lucky’s notebook, freshly ironed
+Es liegt offen auf dem weißen Tuch und duftet nach Wäschestärke. Zwölf Jahre Versprechen.
+= It lies open on the white cloth and smells of starch. Twelve years of promises.
++griff blaettern raetsel=r_buegeln gibt=bp_liste,bp_jede_seite
+# Seite für Seite umblättern
+= Turn it page by page
+@raetsel r_buegeln art=handgriff
+# Von der ersten bis zur letzten Seite
+= From the first page to the last
+Nimm die Tücher weg und lies, was trocken ist.
+= Take away the cloths and read what is dry.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "e9e4d6"
++fund kuh was=zettel x=27 y=32 gross=1.3 dreh=-5 sicht=offen
+# Die erste Seite
+= The first page
+„Kuh vom Highway geholt. Kowalski hält sie fest, bis es hell wird. Er singt ihr etwas vor!“
+= “Got cow off highway. Kowalski holds on to her till daybreak. He’s singing to her!”
++fund graben was=zettel x=72 y=30 gross=1.3 dreh=4 sicht=offen
+# Eine Seite aus der Mitte
+= A page from the middle
+„Vier Kinder, Wohnanhänger, Graben. Kowalski schiebt. Ich lenke. Er sagt, das ist die leichtere Arbeit.“
+= “Four kids, trailer, ditch. Kowalski pushes. I steer. He says that’s the easier job.”
++fund dach was=zettel x=26 y=72 gross=1.3 dreh=6 sicht=offen
+# Noch eine
+= Another one
+„Dach dicht. Kowalski, drei Tage, eine Leiter. Will kein Geld. Muss mir etwas einfallen lassen.“
+= “Roof’s tight. Kowalski, three days, one ladder. Won’t take money. Must think of something.”
++fund kanten was=halbblatt x=78 y=74 gross=1.0 dreh=-8 sicht=lupe
+# Sechs schmale Ränder
+= Six narrow edges
+Ganz vorn fehlen Seiten. Jemand hat sie herausgetrennt, sehr ordentlich, am Lineal. Es sind sechs.
+= Right at the front there are pages missing. Somebody has taken them out, very neatly, along a ruler. There are six.
++fund montag was=zettel x=50 y=54 gross=1.6 dreh=-2 sicht=offen
+# Die letzte Seite
+= The last page
+„Für Montag.“ Doppelt unterstrichen. Darunter stehen neun Zeilen. Die letzte beginnt mit „Kowalski“.
+= “For Monday.” Underlined twice. Below it are nine lines. The last one begins with “Kowalski”.
++ding was=tuch x=28 y=34 gross=1.7 lose=ja ueber=kuh farbe=f6f3ea
++ding was=tuch x=50 y=54 gross=2.0 dreh=14 lose=ja ueber=montag farbe=f1ede0
++ding was=taschentuch x=74 y=34 gross=1.6 dreh=-12 lose=ja ueber=graben
+? Die Tücher lassen sich wegziehen. Darunter ist es noch warm.
+= The cloths can be pulled away. It is still warm underneath.
+? Unten rechts sieht man etwas nur mit der Lupe.
+= At the bottom right there is something you can only see with the magnifying glass.
+! Kowalski steht auf der ersten Seite. Er steht auf der letzten. Er steht auf jeder Seite dazwischen. Es stimmt also wirklich, Wort für Wort.
+= Kowalski is on the first page. He is on the last. He is on every page in between. So it really is true, word for word.
+! Es ist nur kein Buch über Geheimnisse. Es ist ein Buch über Leute, denen geholfen wurde. Und immer hält einer die Leiter.
+= Only it isn’t a book of secrets. It is a book about people who were helped. And there is always somebody holding the ladder.
+@fakt bp_jede_seite schrift bleibt
+# Auf jeder Seite Kowalski
+= Kowalski on every page
+Lucky hat aufgeschrieben, wem er geholfen hat. Frank war jedes Mal dabei. Darum steht er im Buch, von der ersten bis zur letzten Seite. Vorn sind sechs Seiten herausgetrennt.
+= Lucky wrote down who he helped. Frank was there every time. That is why he is in the book, from the first page to the last. Six pages have been taken out at the front.
+@fakt bp_liste schrift bleibt
+# Für Montag
+= For Monday
+Die letzte Seite in Luckys Notizbuch. Neun Zeilen, neun Leute.
+= The last page of Lucky’s notebook. Nine lines, nine people.
+- Sol: Tresor.
+= Sol: safe.
+- Viv: Fax.
+= Viv: fax.
+- Toby: vorn links.
+= Toby: front left.
+- Gus: hinter dem Trockner.
+= Gus: behind the dryer.
+- Dottie: Kühlschrank.
+= Dottie: refrigerator.
+- Dale: Telefon.
+= Dale: telephone.
+- Die Kleine aus Tampa: Briefkasten.
+= The kid from Tampa: mailbox.
+- Der Gast: Bügeltisch.
+= The guest: ironing table.
+- Kowalski: siehe Umschlag. Das Beste zum Schluss.
+= Kowalski: see envelope. Best part last.
+
+@gespraech dottie wenn=bp_liste,!ereignis:e_koffer
+Dottie faltet das Bügeltuch zusammen, einmal, zweimal. Sie sieht die letzte Seite nicht an. „Mein Name steht da auch“, sagt sie. „Sagen Sie nichts.“
+= Dottie folds the ironing cloth, once, twice. She isn’t looking at the last page. “My name is on there too,” she says. “Don’t say anything.”
++thema briefkasten8
+# Der Briefkasten. Wo ist der?
+= The mailbox. Where is it?
+Es ist dir herausgerutscht. Sie merkt es und strahlt.
+= It slipped out. She notices and beams.
+dottie: Eine Frage! Na bitte, Kindchen! Der steht oben an der Straße, vor der Brücke. Da kommt keiner hin, bevor das Wasser weg ist.
+= A question! There you go, Kindchen! It’s up on the road, before the bridge. Nobody’s getting there till the water’s gone.
+„Die Kleine aus Tampa.“ Du siehst durch die Tür zu Marcy hinüber. Wenn das Wasser weg ist, denkst du. Später.
+= “The kid from Tampa.” You look through the door towards Marcy. When the water has gone, you think. Later.
++nichts
+dottie: Gehen Sie nur. Ich halte hier den Tisch fest.
+= Off you go. I’ll keep hold of the table.
+dottie: Neuntausendneunhundertsechsundneunzig. Ich habe es nicht vergessen.
+= Nine thousand nine hundred and ninety-six. I haven’t forgotten.
+
+// ---------------------------------------------------------------- Sol: Tresor
+
+@stelle tresor8 ort=wandtresor wenn=bp_liste,!f_schenkung
+# Der Wandtresor
+= The wall safe
+Neben der Kuh klebt ein kleiner Zettel: „Wer bis drei zählen kann, kommt hinein. Frankie, das gilt auch für dich.“
+= There is a little note beside the cow: “Anybody who can count to three gets in. Frankie, that means you too.”
++griff drehen raetsel=r_tresor8 gibt=f_schenkung,bp_paket
+# Am Rad drehen
+= Turn the dial
+@raetsel r_tresor8 art=handgriff
+# Luckys Zahlen
+= Lucky’s numbers
+Stell ein, was immer kam, bevor das Beste kam.
+= Dial what always came before the best part came.
+$ handgriff: "tresor"
+$ folge: [1, 2, 3]
+$ gehoer: false
+$ farbe: "5a6b78"
++notizen
+- Er klappt vor dem Ende jedes Satzes drei Finger ein.
+= Before the end of every sentence he folds down three fingers.
+- Frank hat bis zwei gewartet.
+= Frank waited till two.
+- Es ist wirklich so einfach.
+= It really is that simple.
++inhalt was=papiere x=36 y=52 gross=1.3 dreh=-6
++inhalt was=schachtel x=66 y=50 gross=1.3 dreh=8 farbe=7b5aa6
++inhalt was=kuvert x=50 y=78 gross=1.0 dreh=3
++ende
+Bei eins geschieht nichts. Bei zwei geschieht auch nichts. Du hältst einen Augenblick lang die Luft an. Dann drehst du noch einen Strich weiter.
+= Nothing happens at one. Nothing happens at two either. For a moment you hold your breath. Then you turn it one more notch.
+! Drei. Es klickt, und die Tür kommt dir entgegen, als hätte sie die ganze Nacht darauf gewartet.
+= Three. It clicks, and the door comes towards you as if it had been waiting for this all night.
+! Eine Urkunde. Ein Kuvert mit dreihundert Dollar: „Für das Studio, von Sol. Sie weiß es noch nicht!“ Und ein flaches Paket mit einer violetten Schleife: „Für Frankie. Montag!“
+= A deed. An envelope with three hundred dollars: “For the studio, from Sol. She doesn’t know it yet!” And a flat parcel with a violet ribbon: “For Frankie. Monday!”
+@fakt f_schenkung schrift
+# Die Urkunde im Tresor
+= The deed in the safe
+Montag, elf Uhr, Notariat. Nur die Unterschrift fehlt.
+= Monday, eleven o’clock, notary’s office. Only the signature is missing.
+- Hiermit geht das Blue Palm an meine Partnerin Sol Rivera. Als Geschenk.
+= The Blue Palm hereby goes to my partner Sol Rivera. As a gift.
+- Sie bezahlt dafür keinen Cent.
+= She won’t pay a cent for it.
+- Dach, Pool, Palme und Dottie inbegriffen.
+= Roof, pool, palm tree and Dottie included.
+@fakt bp_paket ding bleibt
+# Ein Paket für Frankie
+= A parcel for Frankie
+Flach und rund, mit einer violetten Schleife. Es wiegt so viel wie eine Spule. „Die zwei ist schon eingepackt.“
+= Flat and round, with a violet ribbon. It weighs as much as a reel. “Number two is already wrapped.”
+
+// ---------------------------------------------------------------- Viv: Fax
+
+@gespraech toby wenn=!ereignis:e_vorlesen
+Toby hat das Faxgerät mit einem sehr langen Kabel an Helena angeschlossen. Er hat Klebeband im Haar.
+= Toby has hooked the fax machine up to Helena with a very long cable. There is tape in his hair.
++thema fax8
+# Das Fax lebt.
+= The fax is alive.
+toby: Seit zehn Minuten! Zuerst kam ein Rezept für Bohnen. Dann etwas für Viv. Ich habe nicht hingesehen. Onkel Ray hat gesagt, Hinsehen ist Vertrauenssache.
+= For the last ten minutes! First there was a recipe for beans. Then something for Viv. I didn’t look. Uncle Ray said looking is a matter of trust.
++thema zeile8 wenn=bp_liste
+# Du zeigst ihm die Zeile „vorn links“.
+= You show him the line “front left”.
+Er liest sie dreimal. Dann sieht er durch die Scheibe zum Parkplatz und schnell wieder weg.
+= He reads it three times. Then he looks through the window at the parking lot and quickly away again.
+toby: Da steht „Nicht nachsehen“. Ich habe sechs Wochen lang nicht nachgesehen. Machen Sie das bitte?
+= It says “Don’t look” on it. For six weeks I haven’t looked. Would you do it, please?
++nichts
+toby: Helena mag mich. Ich habe ihr etwas vorgesungen.
+= Helena likes me. I sang to her.
+toby: Auf „Fax“ reimt sich gar nichts. Außer „Lachs“.
+= Nothing rhymes with “fax”. Except “snacks”.
+
+@stelle fax8 ort=faxgeraet wenn=bp_liste,!f_studio
+# Das Faxgerät
+= The fax machine
+Unter dem Bohnenrezept liegt ein zweites Blatt. Es ist trocken und noch ein bisschen gerollt.
+= Under the bean recipe lies a second sheet. It is dry and still a little curled.
++griff lesen gibt=f_studio
+# Das Blatt glatt streichen
+= Smooth out the sheet
+Du liest es zweimal. Beim zweiten Mal hörst du dazu eine Stimme aus der Lounge. Viv summt. Es ist keins von den alten Liedern.
+= You read it twice. The second time there is a voice from the lounge to go with it. Viv is humming. It isn’t one of the old songs.
+@fakt f_studio schrift
+# Ein Fax aus Tampa
+= A fax from Tampa
+Das Tonstudio bestätigt Luckys Bestellung.
+= The recording studio confirms Lucky’s order.
+- Drei Tage ab Montag, zwölf Uhr. Künstlerin: Viv.
+= Three days from Monday, twelve o’clock. Artist: Viv.
+- Nur eigene Lieder. Das alte bitte nicht, darauf besteht der Auftraggeber.
+= Her own songs only. Not the old one, please, the client insists.
+- Zahlbar bei Ankunft, dreihundert Dollar.
+= Payable on arrival, three hundred dollars.
+
+// ---------------------------------------------------------------- Toby: vorn links
+
+@stelle wagen8 ort=car_3_18 wenn=bp_liste,!f_wagen8
+# Der blaue Wagen
+= The blue car
+Der Sturm hat die Plane geholt und die Schleife dagelassen. Sie klebt an der Scheibe wie ein nasser rosa Kohlkopf. „Nicht nachsehen! L.“
+= The storm took the cover and left the bow. It is sticking to the windshield like a wet pink cabbage. “Don’t look! L.”
++griff nachsehen gibt=f_wagen8
+# Nachsehen
+= Look
+Die Tür ist offen. Auf dem Fahrersitz liegt der Schlüssel, auf dem Beifahrersitz ein dickes Buch: „Reime für jede Gelegenheit.“ Darin steckt eine Karte.
+= The door is open. The key is on the driver’s seat, and on the passenger seat is a thick book: “Rhymes for Every Occasion.” There is a card in it.
+Du wischst die Schleife trocken, so gut es geht. Sie wird davon nicht schöner. Aber größer.
+= You wipe the bow dry as best you can. It doesn’t get any prettier. But it gets bigger.
+@fakt f_wagen8 schrift
+# Die Karte im blauen Wagen
+= The card in the blue car
+Der Tank ist voll. Im Handschuhfach liegen zwei Dosen Pfirsiche für unterwegs.
+= The tank is full. There are two cans of peaches in the glove box for the road.
+- Toby! Der Bus hält überall, und immer da, wo es dir nicht passt.
+= Toby! The bus stops everywhere, and always where it doesn’t suit you.
+- Der hier hält, wo du willst. Und er kann auch umdrehen.
+= This one stops where you want. And it knows how to turn around, too.
+
+// ---------------------------------------------------------------- Gus: hinter dem Trockner
+
+@gespraech gus wenn=!ereignis:e_vorlesen
+Gus sitzt vor dem Trockner und trocknet Schrauben, eine nach der anderen. Er spricht leise mit ihnen.
+= Gus is sitting in front of the dryer, drying screws, one after another. He is talking to them quietly.
++thema schrauben8
+# Du setzt dich vor den Trockner.
+= You sit down in front of the dryer.
+gus: „Keinen Hausmeister.“ Weißt du, was mir daran gefällt? Nichts. Ich sage das nur, weil Lucky immer wollte, dass man etwas Gutes findet.
+= “Won’t need a janitor.” You know what I like about that? Nothing. I’m only saying it because Lucky always wanted you to find something good.
++thema hinten8 wenn=bp_liste
+# „Hinter dem Trockner“, steht hier.
+= “Behind the dryer,” it says here.
+gus: Da ist nichts. Da ist nur der Staub und die Wand und … Ich habe da seit Mai nicht mehr geputzt. Sag das nicht Dottie.
+= There’s nothing there. Just the dust and the wall and … I haven’t cleaned back there since May. Don’t tell Dottie.
++nichts
+gus: Treffen sich zwei Schrauben. Sagt die eine … nein. Heute nicht.
+= Two screws meet. One of them says … no. Not today.
+gus: Die hier heißt Beatrice. Die ist empfindlich.
+= This one’s called Beatrice. She’s sensitive.
+
+@stelle trockner8 ort=trockner wenn=bp_liste,!f_angeln
+# Hinter dem Trockner
+= Behind the dryer
+Zwischen der Rückwand und der Mauer steckt etwas Langes, in Zeitung gewickelt. Es ist seit Mai niemandem aufgefallen.
+= Between the back of it and the wall is something long, wrapped in newspaper. Nobody has noticed it since May.
++griff ziehen gibt=f_angeln
+# Es herausziehen
+= Pull it out
+Zwei Angeln, nagelneu. Dazu ein Strohhut, so groß wie ein Wagenrad, und ein Umschlag mit einem Wochenlohn.
+= Two fishing rods, brand new. With them a straw hat as big as a cartwheel, and an envelope with a week’s pay.
+Gus hat dir den Rücken zugedreht. Er zählt laut Schrauben, damit er nichts hört.
+= Gus has turned his back to you. He is counting screws out loud so that he can’t hear anything.
+@fakt f_angeln schrift
+# Der Zettel an den Angeln
+= The note on the fishing rods
+Er hing an der längeren.
+= It was tied to the longer one.
+- Gus! Eine Woche Urlaub. Bezahlt. Danach brauche ich dich mehr als vorher, die Palme wackelt.
+= Gus! One week’s vacation. Paid. After that I’ll need you more than before, the palm tree’s wobbling.
+- Die zweite Angel ist für einen, der dir zuhört.
+= The second rod is for somebody who’ll listen to you.
+
+// ---------------------------------------------------------------- Dottie: Kühlschrank
+
+@stelle kuehl8 ort=fridge_22_7 wenn=bp_liste,!f_torte8
+# Der Kühlschrank
+= The refrigerator
+Er ist seit Mitternacht aus. Die große weiße Schachtel steht noch darin. „Finger weg! Montag! L.“
+= It has been off since midnight. The big white box is still in there. “Hands off! Monday! L.”
++griff heben gibt=f_torte8
+# Den Deckel einen Finger breit anheben
+= Lift the lid the width of a finger
+Drei Stockwerke Sahne. Ganz oben sitzt ein Schwan aus Marzipan. Er hat eine Badekappe auf. Darunter steht in Zuckerguss: „Zehntausend!“
+= Three storeys of cream. On the very top sits a marzipan swan. It is wearing a bathing cap. Underneath, in icing, it says: “Ten thousand!”
+Du machst den Deckel wieder zu. Das ist kein Weglassen, denkst du. Das ist eine Überraschung. Der Unterschied ist, dass man es am Ende sagt.
+= You close the lid again. That isn’t leaving something out, you think. That is a surprise. The difference is that you say it in the end.
+Dann fällt dir ein, dass Lucky das auch gedacht hat.
+= Then it occurs to you that Lucky thought so too.
+@fakt f_torte8 ding
+# Eine Torte mit Badekappe
+= A cake with a bathing cap
+Für den zehntausendsten Schwan. Dottie hat noch vier zu falten. Die Sahne hält bis zum Vormittag.
+= For the ten-thousandth swan. Dottie has four more to fold. The cream will last until mid-morning.
+
+// ---------------------------------------------------------------- Dale: Telefon
+
+@stelle zelle8 ort=telefonzelle wenn=bp_liste,!f_karte8
+# Die Telefonzelle
+= The phone booth
+Sie steht jetzt schräg zum Meer, aber sie steht. Unter dem Brett klebt eine Papiertüte. Sie klappert.
+= It is standing at an angle to the sea now, but it is standing. A paper bag is taped under the shelf. It rattles.
++griff tuete gibt=f_karte8
+# Die Tüte losmachen
+= Unstick the bag
+Vierteldollar, abgezählt für eine Stunde Houston. Und eine Geburtstagskarte mit einer Katze. Lucky hat hineingeschrieben, was er am Montag sagen wollte. Er hat es geübt. Zwei Zeilen sind durchgestrichen.
+= Quarters, counted out for an hour of Houston. And a birthday card with a cat on it. Lucky has written down in it what he wanted to say on Monday. He had been practising. Two lines are crossed out.
+@fakt f_karte8 schrift
+# Eine Karte für Mrs. Whitmore
+= A card for Mrs. Whitmore
+Luckys Anruf für Montag, Wort für Wort aufgeschrieben.
+= Lucky’s call for Monday, written out word for word.
+- Alles Gute zum Fünfundsiebzigsten! Hier ist ein Kunde von Ihrem Sohn.
+= Happy seventy-fifth! This is a customer of your son’s.
+- Seine Policen taugen nichts, und das weiß ich, seit er da ist.
+= His policies are worthless, and I’ve known that since the day he got here.
+- Er hat Dotties Wagen über den Kies geschoben und sich danach bei dem Wagen bedankt.
+= He pushed Dottie’s cart across the gravel and then said thank you to the cart.
+- Auf so einen wäre ich stolz.
+= I’d be proud of a man like that.
+
+// ---------------------------------------------------------------- Ganze Sätze
+
+@stelle heft8 ort=lounge_tisch wenn=f_schenkung,f_studio,f_wagen8,f_angeln,f_karte8,!bp_ganze_saetze
+# Dein Notizbuch
+= Your notebook
+Fünf halbe Sätze, alle in deiner Schrift. Unter jeden hast du gestern einen Strich gemacht. Als wäre er fertig.
+= Five half sentences, all in your handwriting. Yesterday you drew a line under each of them. As if it were finished.
++griff ergaenzen raetsel=r_haelften gibt=bp_ganze_saetze
+# Die zweiten Hälften dazuschreiben
+= Add the second halves
+@raetsel r_haelften art=zuordnen
+# Nach der Pause
+= After the pause
+Eins. Zwei. Drei. Was kam danach?
+= One. Two. Three. What came next?
++links
+„Sol bekommt keinen Cent …“
+= “Sol won’t get a cent …”
+„Mit dem Lied ist Schluss …“
+= “That song is finished …”
+„Den Bus nach Nashville kannst du vergessen …“
+= “You can forget about that bus to Nashville …”
+„Nächste Woche brauche ich keinen Hausmeister …“
+= “Next week I won’t need a janitor …”
+„Montag rufe ich in Houston an …“
+= “Monday I’m calling Houston …”
++rechts
+„… sie bekommt das ganze Haus.“
+= “… she’s getting the whole house.”
+„… ab jetzt singt sie ihre eigenen.“
+= “… from now on she’s singing her own.”
+„… vorn links steht etwas Besseres.“
+= “… there’s something better out front on the left.”
+„… du gehst nämlich angeln.“
+= “… because you’re going fishing.”
+„… und sage ihr, was für einen Sohn sie hat.“
+= “… to tell her what kind of son she’s got.”
+? Fang mit dem Tresor an. „Sie bezahlt dafür keinen Cent.“
+= Start with the safe. “She won’t pay a cent for it.”
+? Der Bus und der blaue Wagen gehören zusammen. Die Angeln standen hinter dem Trockner.
+= The bus and the blue car go together. The fishing rods were behind the dryer.
+! Fünf Leute haben ihn gestern gehasst, jeder wegen einer Pause. In jeder Pause steckte ein Geschenk.
+= Five people hated him yesterday, each because of a pause. There was a present inside every pause.
+! Nachgefragt hat keiner. Du liest es noch einmal. Du zählst dich mit. Sechs.
+= None of them asked. You read it again. You count yourself in. Six.
+@fakt bp_ganze_saetze gedanke bleibt
+# Was nach der Pause kam
+= What came after the pause
+Sol bekommt das Haus. Viv bekommt ein Studio. Toby bekommt einen Wagen, Gus eine Woche am Wasser. Und Dales Mutter bekommt einen Anruf. Lucky wollte alle am Montag überraschen.
+= Sol gets the house. Viv gets a studio. Toby gets a car, Gus a week by the water. And Dale’s mother gets a call. Lucky wanted to surprise them all on Monday.
+
+@ereignis e_vorlesen wenn=bp_ganze_saetze
+# Jetzt du
+= Your turn
+Sie sehen alle zu dir herüber. Du hast es ihnen angesehen, die ganze Nacht: Sie haben geredet, und du hast genickt. Nun hast du etwas, und sie warten.
+= They are all looking over at you. All night long you watched them: they talked and you nodded. Now you have something, and they are waiting.
++wahl
+# Wie sagt man so etwas?
+= How do you say a thing like that?
+++option laut gibt=g_bp_laut
+# Du stellst dich auf die Bühne und liest es vor.
+= You get up on stage and read it out.
+Das Mikrofon hat keinen Strom. Du liest trotzdem hinein. Deine Stimme ist nach jedem Namen ein bisschen kleiner. Am Ende sagst du: „Das war alles. Diesmal wirklich.“
+= The microphone has no power. You read into it anyway. After every name your voice gets a little smaller. At the end you say: “That’s all. This time it really is.”
+++option leise gibt=g_bp_leise
+# Du gehst von Platz zu Platz und legst jedem seine Hälfte hin.
+= You go from seat to seat and put each half in front of the person it belongs to.
+Kein Kaffee diesmal. Nur Papier. Du hättest nie gedacht, dass Papier so laut sein kann.
+= No coffee this time. Only paper. You would never have thought paper could be so loud.
++personen gus=22.5/13.5 toby=25.5/11.5 dale=am_lounge_tisch viv=an_der_buehne sol=hinter_der_theke
+
+@gespraech sol wenn=!ereignis:e_vorlesen
+Sol hat die Gabel weggelegt. Sie putzt jetzt den Löffel, der daneben lag. Er kann nichts dafür.
+= Sol has put the fork away. She is now polishing the spoon that was next to it. It’s not the spoon’s fault.
++thema suchen8 wenn=bp_liste
+# „Sol: Tresor.“
+= “Sol: safe.”
+sol: Den Tresor kriegt keiner auf. Ich habe es mit seinem Geburtstag probiert, mit meinem und mit dem von der Kuh.
+= Nobody can open that safe. I’ve tried his birthday, mine and the cow’s.
++nichts
+sol: Frag mich etwas Leichtes. Wie viele Löffel wir haben.
+= Ask me something easy. How many spoons we’ve got.
+sol: Einundsechzig.
+= Sixty-one.
+@gespraech sol wenn=ereignis:e_vorlesen
+Die Urkunde liegt auf der Theke. Sol hat einen Kreis darum gewischt, ohne sie zu berühren.
+= The deed is lying on the counter. Sol has wiped a circle round it without touching it.
++thema haus8 wenn=g_bp_sol_weiss gibt=f_sol_liest
+# „Das war die halbe Ausrede. Hier ist der Rest.“
+= “That was half an excuse. Here’s the rest.”
+sol: Keinen Cent. Weil man für ein Geschenk nichts bezahlt. Du dummer, alter …
+= Not a cent. Because you don’t pay for a present. You stupid old …
+Sie dreht sich um und zählt Löffel. Man hört, dass sie nicht zählt.
+= She turns round and counts spoons. You can hear that she isn’t counting.
+sol: Weißt du, was ich zu ihm gesagt habe, als Letztes? „Behalt es.“ Und er hat gelacht, als hätte ich ihm die Pointe verdorben.
+= You know the last thing I said to him? “Keep it.” And he laughed, as if I’d spoiled the punchline.
++thema aufheben8 wenn=!g_bp_sol_weiss gibt=f_sol_liest
+# „Ich sollte ihn aufheben, bis er ganz ist. Er ist jetzt ganz.“
+= “I was to look after it until it was whole. It’s whole now.”
+Sie liest. Ihre Lippen bewegen sich dabei. Beim Wort „Geschenk“ hören sie damit auf.
+= She reads. Her lips move as she does. At the word “gift” they stop.
+sol: Ich habe gesagt: „Behalt es.“ Und er wollte es mir gerade geben.
+= I said: “Keep it.” And he was just about to give it to me.
+Sie schlägt das Heft mit den Ausreden auf, ganz hinten, und schreibt lange. Dann streicht sie die ganze Seite durch.
+= She opens the book of excuses, right at the back, and writes for a long time. Then she crosses out the whole page.
++nichts
+sol: Die Dreihundert waren für Viv. Er hat mich ein Geschenk bezahlen lassen und es mir nicht gesagt. Typisch.
+= The three hundred was for Viv. He let me pay for a present and didn’t tell me. Typical.
+sol: Tausendfach, hat er geschrieben. Ich habe es nachgerechnet. Das Haus ist mehr wert.
+= A thousand times over, he wrote. I’ve done the sum. The house is worth more.
+
+@fakt f_sol_liest gedanke amRand
+# Sols ganzer Satz
+= Sol’s whole sentence
+Sie weiß jetzt, was nach der Pause kam.
+= She knows now what came after the pause.
+
+@gespraech viv wenn=!ereignis:e_vorlesen
+Viv summt etwas, hört auf, streicht auf einer Serviette ein Wort durch und summt es noch einmal.
+= Viv is humming something, stops, crosses out a word on a napkin and hums it again.
++nichts
+viv: Es soll gar nicht traurig werden. Es wird nur dauernd traurig.
+= It’s not supposed to be sad. It just keeps turning out sad.
+viv: Gleich, Schätzchen. Ich habe da einen Reim am Wickel.
+= In a minute, darling. I’ve got a rhyme by the tail.
+@gespraech viv wenn=ereignis:e_vorlesen
+Viv hält das Fax mit beiden Händen fest, obwohl hier drinnen gar kein Wind geht.
+= Viv is holding the fax with both hands, although there is no wind at all in here.
++thema eigene8
+# „Nur eigene Lieder. Darauf besteht der Auftraggeber.“
+= “Her own songs only. The client insists.”
+viv: „Mit dem Lied ist Schluss.“ Und ich habe mir die Ohren zugehalten! Ich, Schätzchen! Mit diesem Gehör!
+= “That song is finished.” And I covered my ears! Me, darling! With hearing like mine!
+viv: Dabei wollte er seit Mai meine hören. „Später“, habe ich gesagt. Ich dachte, sie sind noch nicht gut genug.
+= And he’d been wanting to hear mine since May. “Later,” I said. I thought they weren’t good enough yet.
+Sie legt die vierzehn Servietten nebeneinander auf den Bühnenrand. Dann nimmt sie eine fünfzehnte.
+= She lays out the fourteen napkins side by side along the edge of the stage. Then she takes a fifteenth.
++nichts
+viv: Die hier heißt „Montag“.
+= This one’s called “Monday”.
+viv: Drei Tage Studio. Was zieht man da an? Frag mich nicht. Ich frage mich selbst.
+= Three days in a studio. What do you wear? Don’t ask me. I’m asking myself.
+
+@gespraech toby wenn=ereignis:e_vorlesen
+Toby hält den Autoschlüssel in der flachen Hand, als könnte er wegfliegen.
+= Toby is holding the car key on his open palm as if it might fly away.
++thema fahren8
+# „Und er kann auch umdrehen.“
+= “And it knows how to turn around, too.”
+toby: Ich dachte, er glaubt nicht daran. An mich und Nashville. Ich war so böse auf ihn, dass ich vierzig Dollar versteckt habe. Mein eigenes Geld! Im eigenen Gepäck!
+= I thought he didn’t believe in it. In me and Nashville. I was so mad at him that I hid forty dollars. My own money! In my own bag!
+toby: Er wollte, dass ich losfahre. Und er wollte, dass ich wiederkomme. Beides in einem Wagen.
+= He wanted me to go. And he wanted me to come back. Both in one car.
+Er wischt sich mit dem zu langen Ärmel über das Gesicht. Der Ärmel ist dafür genau richtig.
+= He wipes his face with the sleeve that is too long for him. It is exactly the right length for that.
++nichts
+toby: „Er gab mir einen Wagen und keinen Rat. Er hat gesagt, was er zu sagen hat.“ Das ist gut, oder?
+= “He gave me a car and no advice at all. He said what he had to say, that’s all.” That’s good, isn’t it?
+toby: Ich fahre am Montag. Es muss Montag sein.
+= I’m leaving on Monday. It has to be Monday.
+
+@gespraech gus wenn=ereignis:e_vorlesen
+Gus hat den Strohhut auf. Er passt. Es ist wahrscheinlich der einzige Hut in Florida, der ihm passt.
+= Gus is wearing the straw hat. It fits. It is probably the only hat in Florida that does.
++thema woche8
+# „Danach brauche ich dich mehr als vorher.“
+= “After that I’ll need you more than before.”
+gus: Der hätte doch einfach sagen können: „Gus, geh angeln!“ Drei Wörter!
+= He could have just said: “Gus, go fishing!” Three words!
+gus: Nein. Hätte er nicht. Dann wäre er nicht Lucky gewesen. Dann wäre er einer von denen gewesen, die einfach alles sagen.
+= No. He couldn’t. Then he wouldn’t have been Lucky. He’d have been one of those people who just say everything.
+Er hält dir die zweite Angel hin. Du weißt nicht, wie man eine hält. Du nimmst sie trotzdem.
+= He holds out the second rod to you. You don’t know how to hold one. You take it anyway.
++nichts
+gus: Man muss dabei nichts sagen. Das liegt dir.
+= You don’t have to say anything. You’ll be good at it.
+gus: Theodora kommt mit. Die war noch nie am Wasser.
+= Theodora’s coming along. She’s never been to the water.
+
+@gespraech dale wenn=!ereignis:e_vorlesen
+Dale hat einen Stapel Formulare vor sich und faltet aus dem obersten einen Schwan. Es wird eher eine Ente.
+= Dale has a pile of forms in front of him and is folding the top one into a swan. It is turning out more like a duck.
++nichts
+dale: Zum ersten Mal ist eins davon zu etwas gut.
+= First time one of these has been good for something.
+dale: Nehmen Sie eine Ente. Ohne Unterschrift!
+= Take a duck. No signature required!
+@gespraech dale wenn=ereignis:e_vorlesen
+Die Karte mit der Katze steht aufgeklappt vor ihm. Er liest immer wieder dieselbe Zeile.
+= The card with the cat is standing open in front of him. He keeps reading the same line.
++thema karte8
+# „Seine Policen taugen nichts, und das weiß ich.“
+= “His policies are worthless, and I know it.”
+dale: Er hat es gewusst. Er hat eine gekauft, und er hat es gewusst. Und dann hat er noch aufgerundet!
+= He knew. He bought one, and he knew. And then he rounded up on top of that!
+dale: Bei zwei war ich schon weg. Ich laufe immer bei zwei weg. Wissen Sie, wie viele Leute bei drei vielleicht etwas Nettes sagen wollten?
+= I was gone by two. I always run at two. Do you know how many people might have been about to say something nice at three?
+Er steckt die Karte in die Brusttasche, zu den Stiften. „Die liest ihr einer vor“, sagt er. „Ich.“
+= He puts the card in his breast pocket, with the pens. “Somebody’s going to read that to her,” he says. “Me.”
++nichts
+dale: Er hat gesehen, dass ich mich bei dem Wagen bedankt habe! Ich dachte, da war niemand!
+= He saw me say thank you to the cart! I thought there was nobody there!
+dale: Eine Stunde Houston. In Vierteldollar.
+= An hour of Houston. In quarters.
+
+// ---------------------------------------------------------------- Marcy und der Schnitt
+
+@gespraech marcy wenn=!bp_schnitt
+Marcy hat den Kopfhörer um den Hals. Das rote Licht ist noch immer aus. „Welche Kassette?“, sagt sie, bevor du etwas sagen kannst. „Das hat er gesagt. Ich muss sie hören. Bitte.“
+= Marcy has the headphones round her neck. The red light is still off. “What cassette?” she says, before you can say anything. “That’s what he said. I have to hear it. Please.”
++thema dame8
+# Du legst sie ihr hin.
+= You put it down in front of her.
+marcy: Wer schneidet, soll auf das hören, was keiner sagt. Das hat mir jemand beigebracht. Hier.
+= Whoever does the cutting should listen for what nobody is saying. Somebody taught me that. Here.
+Sie gibt dir die eine Hälfte vom Kopfhörer. Die andere hält sie an ihr eigenes Ohr. Ihre Hand ist eiskalt.
+= She gives you one half of the headphones. She holds the other to her own ear. Her hand is ice-cold.
++nichts
+marcy: Nicht auf ihn. Hinter ihm.
+= Not him. Behind him.
+marcy: Hören Sie den Wecker? Der steht in Zimmer sieben.
+= Can you hear the alarm clock? It’s in room seven.
+
+@stelle rekorder8 ort=kassettenregal wenn=thema:marcy_dame8,!bp_schnitt
+# Marcys Rekorder
+= Marcy’s recorder
+Sie hat alles hintereinandergelegt: drei Sätze von Lucky aus ihren eigenen Aufnahmen und dahinter die Kassette aus Franks Wagen. „Damit man weiß, wie er klingt, wenn er echt ist“, sagt sie.
+= She has put everything one after another: three sentences of Lucky’s from her own recordings, and after them the cassette from Frank’s car. “So you know what he sounds like when he’s real,” she says.
++griff hoeren raetsel=r_schnitt8 gibt=bp_schnitt
+# Zu zweit hören
+= Listen together
+@raetsel r_schnitt8 art=handgriff
+# Was keiner sagt
+= What nobody is saying
+Hinter ihm tickt ein Wecker. Wo stolpert er?
+= An alarm clock is ticking behind him. Where does it stumble?
+$ handgriff: "tonband"
+$ farbe: "2d3a4a"
++satz lucky pause=1
+# Lucky, Freitag am Pool
+= Lucky, Friday by the pool
+Heute Abend singt Viv. Und jetzt kommt das Beste …
+= Viv’s singing tonight. And here comes the best part …
++satz lucky knackt=ja pause=1
+# Lucky, Freitag in der Lounge
+= Lucky, Friday in the lounge
+Das Schild ist so gut wie repariert. Montag!
+= The sign’s as good as fixed. Monday!
++satz lucky schnitt=ja
+# Lucky, Kassette aus dem Wagen
+= Lucky, cassette from the car
+Kowalski steht im Buch, von der ersten bis zur letzten Seite.
+= Kowalski is in the book, from the first page to the last.
++satz lucky
+# Lucky, gleich danach
+= Lucky, straight afterwards
+Montag gebe ich es ab.
+= On Monday I’m handing it in.
++ende
+Hinter „Seite“ macht der Wecker einen Hopser. Nur einen, so kurz wie ein Wimpernschlag. Dazwischen fehlt ein Stück Nachmittag.
+= After “last” the alarm clock gives a hop. Just one, as short as the blink of an eye. In between, a piece of the afternoon is missing.
+? Beim Schild knackt nur der Strom. Der Wecker tickt dort weiter.
+= With the sign it is only the power crackling. The clock ticks on.
+? Lucky macht vor dem Ende immer eine Pause. An einer Stelle macht er keine.
+= Lucky always pauses before the end. In one place he doesn’t.
+! „Er holt Luft“, sagt Marcy. „Hören Sie? Er holt Luft für das Wichtigste. Und dann ist es weg.“
+= “He’s breathing in,” says Marcy. “Can you hear it? He’s breathing in for the most important bit. And then it’s gone.”
+! Der Schnitt ist schräg und sehr sauber. Man lernt das nicht in einem Motel.
+= The cut is slanted and very clean. You don’t learn that in a motel.
+@fakt bp_schnitt ding bleibt
+# Ein Satz ohne Pause
+= A sentence with no pause
+Zwischen den beiden Sätzen auf Franks Kassette fehlt etwas. Lucky holt Luft, dann stolpert der Wecker. Jemand hat das Ende herausgeschnitten.
+= Something is missing between the two sentences on Frank’s cassette. Lucky breathes in, then the alarm clock stumbles. Somebody has cut out the end.
+
+@ereignis e_marcy_weg wenn=bp_schnitt
+# Vor dem letzten Wort atmen
+= Breathe before the last word
+marcy: „Vor dem letzten Wort atmen.“ Sie hat mich das stundenlang üben lassen. Ich dachte, für das Radio.
+= “Breathe before the last word.” She had me practise it for hours. I thought it was for the radio.
+Marcy ist so weiß wie Dotties Laken. Sie zieht den Kopfhörer ab und legt ihn sehr vorsichtig hin. „Ich muss einmal kurz ans Wasser“, sagt sie.
+= Marcy is as white as Dottie’s sheets. She takes off the headphones and puts them down very carefully. “I just have to go to the water for a moment,” she says.
+Sie lässt die Tasche stehen. Sie hat sie noch nie irgendwo stehen gelassen.
+= She leaves her bag behind. She has never left it behind anywhere.
++personen marcy=am_beckenrand_sued
+
+@stelle kassette8 ort=kassettenregal wenn=ereignis:e_marcy_weg,!bp_vier_minuten
+# Der Rekorder läuft leer
+= The recorder is running on empty
+Das Band ist durch, und die Spule flattert. Du drückst auf Stopp. Dahinter liegt noch eine Kassette, die du nicht kennst: „Freitag, Pool, bis Viertel vor sechs.“
+= The tape has run out and the spool is flapping. You press stop. Behind it lies another cassette, one you don’t know: “Friday, pool, until a quarter to six.”
+Dir hat sie die Kassette ab Viertel vor sechs gegeben. Genau so hat sie es gesagt.
+= She gave you the cassette from a quarter to six on. That is exactly how she put it.
++griff ansehen raetsel=r_kassette8 gibt=bp_vier_minuten
+# Sie ins Licht halten
+= Hold it up to the light
+@raetsel r_kassette8 art=handgriff
+# Bis Viertel vor sechs
+= Until a quarter to six
+Sieh dir die Kassette genau an. Nicht abspielen, nur ansehen.
+= Take a close look at the cassette. Don’t play it, just look.
+$ handgriff: "nahaufnahme"
+$ grund: "holz"
++ding was=tonkassette x=48 y=44 gross=2.6 dreh=-3
++fund etikett was=zettel x=46 y=34 gross=0.9 dreh=-3 sicht=offen
+# Marcys Schrift
+= Marcy’s handwriting
+„Freitag, Pool, bis Viertel vor sechs. Dreißig Minuten.“ Die Dreißig ist durchgestrichen. Daneben steht: „Sechsundzwanzig.“
+= “Friday, pool, until a quarter to six. Thirty minutes.” The thirty is crossed out. Next to it is written: “Twenty-six.”
++fund klebestelle was=klebeband x=60 y=62 gross=0.7 dreh=40 sicht=lupe
+# Eine Klebestelle
+= A splice
+Mitten im Band, schräg, kaum zu sehen. Derselbe Winkel wie bei Franks Kassette. Dieselbe Schule.
+= In the middle of the tape, slanted, hardly visible. The same angle as on Frank’s cassette. The same school.
++fund schraube was=schraube x=24 y=66 gross=0.8 sicht=lupe
+# Eine frische Schraube
+= A fresh screw
+Am Rand glänzt ein Kratzer. Jemand hat das Gehäuse gestern Nacht aufgemacht. So gegen elf, als sie sagte, sie müsse noch etwas abhören.
+= There is a shiny scratch at the edge. Somebody opened the case last night. Around eleven, when she said she had to listen to something.
++ding was=bleistift x=80 y=30 gross=1.2 dreh=60
++ding was=schere x=80 y=74 gross=1.1 dreh=-20
+? Zuerst das Etikett. Dann mit der Lupe an den Rand und auf das Band.
+= The label first. Then use the magnifying glass on the edge and on the tape.
+? Rechne nach: Dreißig weniger sechsundzwanzig.
+= Do the sum: thirty minus twenty-six.
+! Vier Minuten. Ihr Rekorder stand am Freitag unter der Liege, ein paar Schritte vor dem Fenster von Zimmer sieben. Was in diesen vier Minuten war, hat nur eine gehört.
+= Four minutes. On Friday her recorder was under the lounger, a few steps from the window of room seven. Only one person has heard what was in those four minutes.
+! Sie hat nicht gelogen. Sie hat gesagt: Das ist die Kassette ab Viertel vor sechs. Und du hast genickt.
+= She didn’t lie. She said: this is the cassette from a quarter to six on. And you nodded.
+@fakt bp_vier_minuten ding bleibt
+# Vier Minuten
+= Four minutes
+Auf Marcys erster Kassette fehlen vier Minuten vom Freitagnachmittag. Sie hat sie selbst herausgeschnitten. Gesagt hat sie es dir nicht. Gefragt hast du auch nicht.
+= Four minutes of Friday afternoon are missing from Marcy’s first cassette. She cut them out herself. She didn’t tell you. Nor did you ask.
+
+@gespraech marcy wenn=ereignis:e_marcy_weg
+Marcy sitzt am Beckenrand, die Füße im Wasser, mit Schuhen. Im Becken schwimmen zwei Kokosnüsse und ein Hocker.
+= Marcy is sitting on the edge of the pool with her feet in the water, shoes and all. Two coconuts and a bar stool are floating in the pool.
++thema wasser8
+# Du setzt dich daneben.
+= You sit down beside her.
+marcy: Man müsste das alles erzählen. Den Leuten. Damit sie nachts daran denken, dass man fragen muss. Das wäre eine Sendung.
+= Somebody ought to tell all this. To people. So that at night they’d remember you have to ask. That would be a show.
+Sie sieht dich nicht an. Sie sieht zu, wie ihre Schnürsenkel im Wasser aufgehen.
+= She isn’t looking at you. She is watching her shoelaces come undone in the water.
++thema sechsundzwanzig wenn=bp_vier_minuten,bp_ganze_saetze,riss_blue_palm
+# „Sechsundzwanzig Minuten“, sagst du.
+= “Twenty-six minutes,” you say.
+marcy: Ja.
+= Yes.
+Sie wartet. Du wartest auch. Zwischen euch liegt genug Platz für eine ganze Frage.
+= She waits. So do you. There is enough room between you for a whole question.
+Dann ruft Dottie nach dir, quer über das Deck, sehr laut. „Der Tisch!“, ruft sie. „Kindchen, der Tisch!“ Du stehst auf. „Später“, sagst du.
+= Then Dottie calls for you, right across the deck, very loudly. “The table!” she shouts. “Kindchen, the table!” You get up. “Later,” you say.
++nichts
+marcy: Ich bin noch eine Weile hier.
+= I’ll be here for a while.
+marcy: Nehmen Sie sich ruhig Zeit.
+= Take your time.
+
+// ---------------------------------------------------------------- Frank
+
+@gespraech frank wenn=!bp_schnitt
+Er sitzt auf seinem Hocker. Jemand hat ihm Socken hingelegt, trockene, gelb, mit Enten. Er hat sie angezogen.
+= He is sitting on his stool. Somebody has left him some socks, dry ones, yellow, with ducks. He has put them on.
++nichts
+frank: Von Gus. Er redet nicht mit mir. Er hat sie nur hingelegt.
+= From Gus. He isn’t speaking to me. He just put them there.
+frank: Hm.
+= Hm.
+@gespraech frank wenn=bp_schnitt
+Er sieht erst dich an und dann das Buch unter deinem Arm. Es ist trocken. Es ist doppelt so dick wie vorher.
+= He looks at you first and then at the book under your arm. It is dry. It is twice as thick as before.
++thema schnitt8 gibt=riss_blue_palm
+# Das Etikett ist nicht von ihm. Und der Satz ist nicht ganz.
+= The label isn’t his. And the sentence isn’t whole.
+Du erzählst es ihm. Vom kleinen e, vom Wecker, vom Luftholen. Du redest länger als in den letzten drei Jahren zusammen.
+= You tell him. About the small e, about the alarm clock, about the breath. You talk for longer than in the last three years put together.
+frank: „Welche Kassette?“, hat er gesagt.
+= “What cassette?” he said.
+ich: Er wusste es wirklich nicht.
+= He really didn’t know.
+Frank greift in die Hemdtasche. Es ist die Hülle der Kassette. „Da war noch etwas drin“, sagt er. „Ich dachte, das hat er für mich gemacht.“
+= Frank reaches into his shirt pocket. It is the case of the cassette. “There was something else in it,” he says. “I thought he’d made it for me.”
++thema lesen8 wenn=riss_blue_palm,bp_jede_seite
+# Du schlägst ihm das Buch auf. Seite eins.
+= You open the book for him. Page one.
+Er liest langsam. „Er singt ihr etwas vor“, liest er. Er wird rot. Dann blättert er um. Und wieder um.
+= He reads slowly. “He’s singing to her,” he reads. He goes red. Then he turns the page. And the next.
+frank: Von der ersten bis zur letzten Seite.
+= From the first page to the last.
+ich: Ja.
+= Yes.
+frank: Ich habe gedacht, das ist eine Liste.
+= I thought it was a list.
+Auf der letzten Seite legt er den Finger auf seine Zeile. „Siehe Umschlag“, sagt er. „Es sind sieben. Welcher?“ Du weißt es nicht. Ihr seht beide zur Tür, hinaus zum Wagen.
+= On the last page he puts his finger on his own line. “See envelope,” he says. “There are seven. Which one?” You don’t know. You both look at the door, out towards the car.
++nichts
+frank: Nicht jetzt. Ich bin erst beim Dach.
+= Not now. I’ve only got as far as the roof.
+frank: Machen Sie erst Ihres fertig. Die Umschläge laufen nicht weg.
+= Finish yours first. The envelopes aren’t going anywhere.
+
+@fakt riss_blue_palm ding bleibt
+# Lucky in schwarzem Papier
+= Lucky in black paper
+Sein Schattenriss, kaum größer als eine Streichholzschachtel. Haartolle, Kragen, eine Hand in der Luft. An der Hand stehen zwei Finger. Hinten klebt ein Streifen altes Papier.
+= His silhouette, hardly bigger than a matchbox. Quiff, collar, one hand in the air. Two fingers of the hand are up. A strip of old paper is pasted on the back.
+- … from those who saw …
+= … from those who saw …
+@schluss riss_blue_palm,bp_drei gibt=bp_zwei_finger_oben
+Er hätte drei hochgehalten. Er hat immer bis drei gezählt. Auf diesem Bild ist er bei zwei. Es lag schon in der Hülle, als er noch auf der Bühne stand. Jemand wusste, wie weit er kommen würde.
+= He would have held up three. He always counted to three. In this picture he is at two. It was already in the case while he was still standing on stage. Somebody knew how far he would get.
+@fakt bp_zwei_finger_oben gedanke bleibt amRand
+# Bei zwei
+= At two
+Der Schattenriss war fertig, bevor etwas geschehen war. Wer ihn geschnitten hat, wusste, dass Frank nicht bis drei wartet.
+= The silhouette was finished before anything had happened. Whoever cut it knew that Frank wouldn’t wait for three.
+
+// ---------------------------------------------------------------- Der Koffer
+
+@ereignis e_koffer wenn=bp_ganze_saetze,riss_blue_palm,bp_vier_minuten,thema:marcy_sechsundzwanzig
+# Der Gast: Bügeltisch
+= The guest: ironing table
+Dottie steht neben ihrem Bügeltisch. Sie hat das Tuch heruntergenommen, zum ersten Mal seit April. „Er hat gesagt, das ist ein praktischer Tisch“, sagt sie.
+= Dottie is standing beside her ironing table. She has taken off the cloth, for the first time since April. “He said it was a practical table,” she says.
+Es ist kein Tisch. Es ist ein Überseekoffer, schwarz, mit Messingecken. Auf dem Deckel kleben alte Schilder: Göteborg, Paris, Bremerhaven. Und ein Zug.
+= It isn’t a table. It is a steamer trunk, black, with brass corners. There are old stickers on the lid: Gothenburg, Paris, Bremerhaven. And a train.
+„G. F.“, steht darauf. Das F ist mit der Hand übermalt. Darunter war es einmal ein L.
+= “G. F.”, it says. The F has been painted over by hand. Underneath, it was once an L.
++personen dottie=26.5/3.5
+
+@gespraech dottie wenn=ereignis:e_koffer,!bp_brief_greta
+Dottie hält das Bügeleisen im Arm wie eine Katze. „Drei Monate habe ich darauf gebügelt!“, sagt sie. „Auf Miss Falk!“
+= Dottie is holding the iron in her arms like a cat. “Three months I’ve been ironing on that!” she says. “On Miss Falk!”
++nichts
+dottie: Vier kleine Rädchen mit Zahlen. Mister Ray hat gesagt, das ist ein Jahr. Mehr wusste er auch nicht.
+= Four little wheels with numbers. Mister Ray said it was a year. That’s all he knew, too.
+dottie: Machen Sie schon, Kindchen! Ich sehe hin. In unserer Familie sieht man hin.
+= Get on with it, Kindchen! I’m looking. In our family we look.
+
+@stelle koffer8 ort=buegeltisch wenn=ereignis:e_koffer,!bp_brief_greta
+# Der Überseekoffer
+= The steamer trunk
+Vier Rädchen aus Messing. Daneben klebt ein getipptes Schild: „Das Jahr, in dem ich zum ersten Mal etwas weggelassen habe.“
+= Four little brass wheels. Beside them is a typed label: “The year I first left something out.”
++griff schloss raetsel=r_jahr
+# Das Jahr einstellen
+= Set the year
++griff kramen braucht=raetsel:r_jahr raetsel=r_koffer8 gibt=bp_archiv,f_durchschlag
+# Hineinsehen
+= Look inside
+! Erst muss das Schloss auf.
+= First the lock has to open.
++griff brief braucht=f_durchschlag raetsel=r_brief8 gibt=bp_brief_greta
+# Den Durchschlag zusammenlegen
+= Piece the carbon copy together
+! Der Brief liegt noch irgendwo im Koffer.
+= The letter is still somewhere in the trunk.
+@raetsel r_jahr art=schloss
+# Vier Rädchen
+= Four wheels
+Greta saß in einem Zug, und draußen schneite es. Brandt hatte Schnupfen. In welchem Jahr war das?
+= Greta was on a train, and it was snowing outside. Brandt had a cold. What year was that?
+$ loesung: "1931"
+? In Brandts Dienstbuch steht es auf der ersten Seite. Du liest es im Urlaub statt eines Romans.
+= It is on the first page of Brandt’s logbook. You are reading it on holiday instead of a novel.
+? Es ist fünfundfünfzig Jahre her. Heute ist Sommer sechsundachtzig.
+= It is fifty-five years ago. Today it is summer eighty-six.
+! Der Deckel geht auf, und es riecht nach Farbband und nach Lavendel. Der Koffer ist bis oben hin voll. Papier, dünn wie Zwiebelhaut.
+= The lid opens, and it smells of typewriter ribbon and lavender. The trunk is full to the brim. Paper, thin as onion skin.
+@raetsel r_koffer8 art=handgriff
+# „In meinem Koffer liegt alles.“
+= “Everything is in my trunk.”
+Heb die Bündel vorsichtig heraus. Es ist mehr als ein Leben.
+= Lift the bundles out carefully. It is more than one lifetime.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "5b2f3a"
+$ rahmen: "koffer"
++fund listen was=papiere x=28 y=36 gross=1.5 dreh=-5 sicht=offen
+# Durchschläge, Jahr für Jahr
+= Carbon copies, year by year
+„Bestellt: vier Blätter. Geliefert: vier.“ Darunter ein Ort und ein Name. Tal der Könige. Der Zug. Immer so weiter, bis neunzehnhunderteinundsechzig: „Tannenhöhe. Bestellt: eins.“
+= “Ordered: four sheets. Delivered: four.” Below that, a place and a name. The Valley of the Kings. The train. On and on, up to nineteen sixty-one: “Fir Hill. Ordered: one.”
++fund tuch8 was=tuch x=74 y=34 gross=1.5 dreh=8 farbe=eef1f4 sicht=offen
+# Ein Handtuch
+= A towel
+Darin war eine Schere eingewickelt. In der Ecke steht mit blauem Garn: „T. H.“ So eines hängt seit gestern über einer Liege am Pool.
+= A pair of scissors was wrapped in it. In the corner, in blue thread, it says: “T. H.” One just like it has been hanging over a lounger by the pool since yesterday.
++fund schnabel was=schere x=72 y=68 gross=1.4 dreh=-25 sicht=lupe
+# Eine Schere wie ein Vogel
+= A pair of scissors like a bird
+Die Griffe sind Flügel. Auf der Klinge steht: „T. W. für G. L.“ Sie ist vollkommen stumpf. Jemand hat sie an einem Stein stumpf geschliffen, mit Absicht.
+= The handles are wings. On the blade it says: “T. W. for G. L.” It is completely blunt. Somebody ground it blunt on a stone, on purpose.
++fund brief8 was=brief x=36 y=72 gross=1.2 dreh=6 sicht=offen
+# Ganz obenauf, vom März
+= Right on top, from March
+Ein Durchschlag, zerbröselt wie Blätterteig. Die erste Zeile kennst du. Sie steht auf deinem Prospekt.
+= A carbon copy, crumbling like puff pastry. You know the first line. It is on your brochure.
++ding was=papiere x=36 y=70 gross=1.7 dreh=9 lose=ja ueber=brief8
++ding was=papiere x=70 y=66 gross=1.7 dreh=-12 lose=ja ueber=schnabel
++ding was=seidenpapier x=30 y=38 gross=1.7 dreh=-10 lose=ja ueber=listen
+? Die Bündel lassen sich zur Seite legen. Unter jedem liegt etwas.
+= The bundles can be put to one side. There is something under each of them.
+? Unter dem rechten Bündel brauchst du die Lupe.
+= You need the magnifying glass under the bundle on the right.
+! Dreißig Jahre lang hat Greta weggelassen, was andere bestellten. Und von allem hat sie einen Durchschlag behalten. Von jedem ganzen Satz.
+= For thirty years Greta left things out to order. And of everything she kept a carbon copy. Of every whole sentence.
+@fakt f_durchschlag ding
+# Ein Durchschlag vom März
+= A carbon copy from March
+Er beginnt mit dem Satz aus dem Prospekt. Er geht noch weiter. Er ist nur sehr zerbröselt.
+= It begins with the sentence from the brochure. It goes on. Only it is badly crumbled.
+@fakt bp_archiv ding bleibt
+# Gretas Koffer
+= Greta’s trunk
+Durchschläge aus dreißig Jahren: was bestellt wurde, was weggelassen wurde, und jeder Satz noch einmal ganz. Eingewickelt in ein Handtuch mit „T. H.“, wie das am Pool.
+= Carbon copies from thirty years: what was ordered, what was left out, and every sentence once more in full. Wrapped in a towel marked “T. H.”, like the one by the pool.
+@raetsel r_brief8 art=handgriff
+# Der Brief, der im März kam
+= The letter that came in March
+Leg die Stücke zusammen. Dein Prospekt war nur die erste Zeile.
+= Put the pieces together. Your brochure was only the first line.
+$ handgriff: "brief"
+$ teile: 12
+$ rand: "gerissen"
+$ schrift: "maschine"
+$ tinte: "2b2f6b"
++text
+Zimmer sieben hat den schönsten Blick.
+= Room seven has the finest view.
+Man sieht von dort einen Mann, dem ich etwas schulde.
+= From there you can see a man to whom I owe something.
+Er ist Rubys Sohn. Er weiß nicht, wer da singt.
+= He is Ruby’s son. He doesn’t know who is singing.
+Ich sitze jeden Freitag zwei Tische weiter und finde den Anfang nicht.
+= Every Friday I sit two tables away and can’t find the beginning.
+Ich bin dreiundneunzig, und in meinem Koffer liegt alles.
+= I am ninety-three, and everything is in my trunk.
+Kommen Sie bald und fragen Sie mich.
+= Come soon and ask me.
+Falls Sie den Streifen noch haben, bringen Sie ihn mit.
+= If you still have the strip, bring it with you.
++gruss
+G. Lundin
+= G. Lundin
++stelle fragen
+# Ein Satz, der nie ankam
+= A sentence that never arrived
+Im März hast du einen Prospekt bekommen. Jemand hat diesen Brief zur Post gebracht und vorher eine Zeile übrig gelassen.
+= In March you received a brochure. Somebody took this letter to the post and left just one line of it.
+- Kommen Sie bald und fragen Sie mich.
+= Come soon and ask me.
++frage
+Was hätte sie von dir gebraucht?
+= What would she have needed from you?
++ende
+Sie ist im April gestorben. Du bist im Juli gekommen, zur Erholung. Du hast nach Zimmer sieben nicht einmal gefragt.
+= She died in April. You came in July, for a rest. You didn’t even ask about room seven.
+@fakt bp_brief_greta schrift bleibt
+# Gretas Brief, ganz
+= Greta’s letter, whole
+Der Durchschlag vom März. Bei dir kam nur der erste Satz an.
+= The carbon copy from March. Only the first sentence reached you.
+- Man sieht von dort einen Mann, dem ich etwas schulde. Er ist Rubys Sohn.
+= From there you can see a man to whom I owe something. He is Ruby’s son.
+- Kommen Sie bald und fragen Sie mich.
+= Come soon and ask me.
+- Falls Sie den Streifen noch haben, bringen Sie ihn mit. G. Lundin.
+= If you still have the strip, bring it with you. G. Lundin.
+
+// ---------------------------------------------------------------- Der Streifen
+
+@gespraech dottie wenn=bp_brief_greta
+Dottie hat das Bügeleisen ausgemacht. Sie drückt dir eine Bibel in die Hand, mit einem sehr dünnen Rücken. „Die habe ich mitgenommen, als ich Mister Ray zugedeckt habe“, sagt sie. „Die ist ja nicht von ihm.“
+= Dottie has turned off the iron. She presses a Bible into your hand, with a very thin spine. “I took that with me when I covered Mister Ray,” she says. “It isn’t his, after all.”
++nichts
+dottie: Da liegt etwas drin. Ich habe es gesehen. Gelesen habe ich es nicht.
+= There’s something in it. I saw it. I didn’t read it.
+dottie: Vier noch, Kindchen. Ich fange jetzt an.
+= Four more, Kindchen. I’m starting now.
+
+@stelle bibel8 ort=crate_22_4 wenn=bp_brief_greta,!bp_seite_ganz
+# Miss Falks Bibel
+= Miss Falk’s Bible
+Du setzt dich damit auf die Fundkiste. Hinten liegt das gefaltete Blatt. Gestern hast du es liegen lassen, aus Höflichkeit.
+= You sit down with it on the lost-and-found crate. The folded sheet is at the back. Yesterday you left it there, out of politeness.
++griff anlegen gibt=bp_seite_ganz
+# Den Streifen aus Brandts Dienstbuch darunterlegen
+= Lay the strip from Brandt’s logbook underneath
+Das Blatt ist an den Falten ganz weich. Sie muss es tausendmal aufgemacht haben. Es hört auf mit: „Für Sie habe ich nichts gefunden.“
+= The sheet has gone quite soft along the folds. She must have opened it a thousand times. It ends with: “For you I have found nothing.”
+Du nimmst den Streifen aus dem Dienstbuch. Er ist so lang wie dein Zeigefinger. Du schiebst ihn an die Kante. Er passt auf ein Haar.
+= You take the strip out of the logbook. It is as long as your index finger. You push it up against the edge. It fits to a hair.
+„Für Sie habe ich nichts gefunden, was groß genug wäre. Ich wollte Sie fragen, was es sein könnte.“
+= “For you I have found nothing that would be big enough. I wanted to ask you what it might be.”
+Fünfundfünfzig Jahre hat sie gewusst, wie der Satz weitergeht. Sie hat ihn ja selbst abgetippt. Sie wollte ihn nur noch einmal sehen.
+= For fifty-five years she knew how the sentence went on. She had typed it herself, after all. She only wanted to see it one more time.
+Du klebst ihn mit Dotties Bügelband fest und legst das Blatt zurück. Jetzt ist es ganz. Es liest nur keiner mehr.
+= You fix it in place with Dottie’s hem tape and put the sheet back. It is whole now. There just isn’t anybody left to read it.
+@fakt bp_seite_ganz schrift bleibt
+# Die dreiundzwanzigste Seite, ganz
+= Page twenty-three, whole
+Lindqvists letzte Seite für Greta. Sie lag in ihrer Bibel, der Streifen lag bei Brandt. Du hast beides zusammengebracht, drei Monate zu spät.
+= Lindqvist’s last page for Greta. It was in her Bible, the strip was with Brandt. You brought the two together, three months too late.
+- Für Sie habe ich nichts gefunden, was groß genug wäre.
+= For you I have found nothing that would be big enough.
+- Ich wollte Sie fragen, was es sein könnte. V. L.
+= I wanted to ask you what it might be. V. L.
+
+@ereignis e_sieben wenn=bp_seite_ganz,f_sol_liest,thema:viv_eigene8,thema:toby_fahren8,thema:gus_woche8,thema:dale_karte8,thema:frank_lesen8 zeit=tag wetter=aus
+# Sieben Uhr
+= Seven o’clock
+Auf einmal ist es still, und diesmal bleibt es so. Durch das Fenster der Waschküche fällt ein Streifen Sonne. Er ist genau so breit wie der in deiner Hand.
+= Suddenly it is quiet, and this time it stays that way. A strip of sunlight falls through the laundry room window. It is exactly as wide as the one in your hand.
+Dann heult weit weg eine Sirene, zweimal kurz. Toby reißt die Tür auf. „Die Brücke!“, ruft er. „Die Brücke geht herunter!“
+= Then a siren sounds far away, two short blasts. Toby tears open the door. “The bridge!” he shouts. “They’re lowering the bridge!”
+
+@abspann
+Alle haben jetzt ihre zweite Hälfte. Alle bis auf drei.
+= Everybody has their second half now. Everybody but three.
+Eine liegt in einem Briefkasten, eine in einem Handschuhfach. Und eine hört gerade am Beckenrand, wie die Brücke kommt, und wartet.
+= One is in a mailbox, one in a glove box. And one is sitting by the pool, listening to the bridge come down, and waiting.

@@ -6604,7 +6604,7 @@ abstract class L {
   /// Untertitel für Geräusche, kurz, ohne Punkt
   ///
   /// In de, this message translates to:
-  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} other{}}'**
+  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} regung_gans{Im Kasten schnattert es} regung_summen{Zwei Töne lang wird gesummt} regung_stoppuhr{Eine Stoppuhr klickt} other{}}'**
   String klangtext(String name);
 
   /// Einrichtung: Abschnitt Erzähltiefe
@@ -12583,6 +12583,24 @@ abstract class L {
   /// **'Was legst du vor?'**
   String get ermittlung_womit;
 
+  /// Knopf: legt der Person die vorderste Karte aus der Hand vor. Dasselbe geschieht, wenn man die Karte nach oben zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlegen'**
+  String get ermittlung_hand_zeigen;
+
+  /// Steht auf dem Tisch, solange man eine Karte über die Person hält: Finger loslassen, dann ist sie vorgelegt.
+  ///
+  /// In de, this message translates to:
+  /// **'Loslassen'**
+  String get ermittlung_hand_los;
+
+  /// Über einer Karte, die diese Person schon gesehen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gezeigt'**
+  String get ermittlung_hand_gezeigt;
+
   /// No description provided for @ermittlung_alles.
   ///
   /// In de, this message translates to:
@@ -12667,6 +12685,24 @@ abstract class L {
   /// **'Am Rand gefunden: {da} von {alle}'**
   String ermittlung_am_rand(int da, int alle);
 
+  /// No description provided for @ermittlung_plan.
+  ///
+  /// In de, this message translates to:
+  /// **'Grundriss'**
+  String get ermittlung_plan;
+
+  /// No description provided for @ermittlung_plan_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist hier'**
+  String get ermittlung_plan_hier;
+
+  /// No description provided for @ermittlung_plan_geh.
+  ///
+  /// In de, this message translates to:
+  /// **'Hingehen'**
+  String get ermittlung_plan_geh;
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:
@@ -12696,6 +12732,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}'**
   String ermittlung_bericht_falsch(int n);
+
+  /// Am Ende eines Kapitels; darunter stehen die Antworten, die man gewählt hat.
+  ///
+  /// In de, this message translates to:
+  /// **'So hast du entschieden'**
+  String get ermittlung_so_entschieden;
 
   /// No description provided for @ermittlung_geschafft.
   ///
@@ -13554,6 +13596,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Notiz hierher'**
   String get ermittlung_leerer_platz;
+
+  /// No description provided for @ermittlung_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten'**
+  String get ermittlung_karten;
 
   /// No description provided for @ermittlung_liste.
   ///

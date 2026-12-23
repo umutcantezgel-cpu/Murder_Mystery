@@ -207,7 +207,7 @@ void main() {
       await bild('ereignis');
       await weg();
       await bild('wahl');
-      await t.tap(find.byType(WahlZeile).last, warnIfMissed: false);
+      await t.tap(find.byKey(ValueKey('entscheidung-${e.wahl!.optionen.last.id}')));
       await warte(3);
       await bild('wahl_fehlt');
       o.stimme(e, e.wahl!.optionen.last);

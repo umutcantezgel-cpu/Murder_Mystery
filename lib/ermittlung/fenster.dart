@@ -7,66 +7,14 @@ import '../geschichte/schattenriss.dart';
 import '../klang/geschichte.dart' show Kapitelton;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
-import '../party/gespraechsbuehne.dart' show Gespraechsbuehne;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'kapitel.dart';
+import 'plan.dart';
 import 'stand.dart';
+import 'vorlegen.dart';
 import 'wand.dart';
-
-/// Eine Stelle nach dem ersten Blick: was sich dort noch tun lässt.
-class StellenFenster extends StatelessWidget {
-  const StellenFenster({super.key, required this.stand, required this.stelle, required this.onGriff, required this.onZu});
-  final ErmittlungsStand stand;
-  final Stelle stelle;
-  final void Function(Handgriff h) onGriff;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = MSchrift.von(context);
-    return ErmittlungsFenster(titel: stelle.titel, onZu: onZu, kinder: [
-      for (final z in stelle.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(z.text, style: s.text.copyWith(fontSize: MRahmen.doppelseite(context) ? 20 : 17))),
-      for (final h in stand.handgriffe(stelle))
-        WahlZeile(h.text, icon: h.raetsel == null ? Icons.pan_tool_alt_outlined : Icons.extension_outlined, erledigt: stand.griffGetan(stelle, h), onTap: () => onGriff(h)),
-    ]);
-  }
-}
-
-/// Gespräch mit einer Person: fragen, etwas zeigen, zur Rede stellen.
-class GespraechsFenster extends StatelessWidget {
-  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu});
-  final ErmittlungsStand stand;
-  final String person;
-  final Sprecher sprecher;
-  final void Function(Thema t) onThema;
-  final VoidCallback onZeigen;
-  final void Function(Verhoer v) onVerhoer;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final themen = stand.themen(person);
-    final verhoer = stand.verhoerMit(person);
-    return ErmittlungsFenster(
-      titel: sprecher.name,
-      unter: sprecher.rolle,
-      look: sprecher.look,
-      stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch,
-      onZu: onZu,
-      kinder: [
-        for (final t in themen.where((t) => !stand.gefragt(t))) WahlZeile(t.frage, icon: Icons.chat_bubble_outline_rounded, onTap: () => onThema(t)),
-        for (final t in themen.where(stand.gefragt)) WahlZeile(t.frage, erledigt: true, onTap: () => onThema(t)),
-      ],
-      knoepfe: [
-        if (stand.gespraechMit(person) != null) MKnopf(text: l.ermittlung_zeigen, art: MKnopfArt.zweit, icon: Icons.back_hand_outlined, onPressed: onZeigen),
-        if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => onVerhoer(verhoer)),
-      ],
-    );
-  }
-}
 
 /// Eine Hilfe: Glühbirne und Satz.
 class HilfeSatz extends StatelessWidget {
@@ -113,7 +61,7 @@ class Meldung extends StatelessWidget {
 /// Am PC liegt links die Liste, rechts das aufgeschlagene Blatt, darunter die Plätze zum Verbinden.
 /// Auf dem Handy ist jedes davon eine eigene Seite. Notizen lassen sich überall aufeinander ziehen.
 class NotizbuchFenster extends StatefulWidget {
-  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.sprecher, this.merk});
+  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.gezeigt, this.sprecher, this.merk});
   final ErmittlungsStand stand;
   final VoidCallback onZu;
   final void Function(Ertrag e) onErtrag;
@@ -123,6 +71,9 @@ class NotizbuchFenster extends StatefulWidget {
   final String? frage;
   final LookDef? look;
   final PortraitStimmung stimmung;
+
+  /// Hat die Person das schon gesehen?
+  final bool Function(String fakt)? gezeigt;
 
   /// Mit beiden hängt alles an der Fallwand, und die Liste ist der zweite Weg.
   final Sprecher? Function(String wer)? sprecher;
@@ -135,6 +86,9 @@ class NotizbuchFenster extends StatefulWidget {
 class _NotizbuchFensterState extends State<NotizbuchFenster> {
   FaktArt? _art;
   String? _offen;
+
+  /// Beim Vorlegen lieber die Liste statt der Karten in der Hand.
+  bool _alsListe = false;
 
   /// Was gerade verbunden werden soll; auf dem Handy `null`, solange man nur liest.
   Set<String>? _verbinden;
@@ -178,13 +132,37 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     if (widget.onWahl case final w?) {
+      final sprecher = widget.sprecher, look = widget.look;
+      // Der Bildschirmleser und sehr große Schrift bekommen die Liste, alle anderen die Karten.
+      final karten = sprecher != null && look != null && _sicht.isNotEmpty && !MediaQuery.accessibleNavigationOf(context) && MediaQuery.textScalerOf(context).scale(10) <= 15 && MediaQuery.sizeOf(context).height >= 520;
+      final knopf = !karten ? null : MKnopf(
+        text: _alsListe ? l.ermittlung_karten : l.ermittlung_liste,
+        art: MKnopfArt.leise,
+        icon: _alsListe ? Icons.style_outlined : Icons.format_list_bulleted_rounded,
+        onPressed: () => setState(() => _alsListe = !_alsListe),
+      );
+      if (karten && !_alsListe) {
+        return VorlegenFenster(
+          stand: stand,
+          fakten: _sicht,
+          frage: widget.frage ?? l.ermittlung_womit,
+          look: look,
+          stimmung: widget.stimmung,
+          sprecher: sprecher,
+          gezeigt: widget.gezeigt,
+          filter: stand.notizbuch.length > 8 ? _filter(l) : null,
+          wechsel: stand.notizbuch.length > 8 ? knopf : null,
+          onWahl: w,
+          onZu: widget.onZu,
+        );
+      }
       return ErmittlungsFenster(
         titel: widget.frage ?? l.ermittlung_womit,
         unter: l.ermittlung_womit,
         look: widget.look,
         stimmung: widget.stimmung,
         onZu: widget.onZu,
-        oben: _filter(l),
+        oben: Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: MMass.s8, children: [_filter(l), ?knopf]),
         kinder: [
           if (stand.notizbuch.isEmpty) Text(l.ermittlung_notizbuch_leer, style: MSchrift.von(context).text),
           for (final x in _sicht) WahlZeile(x.titel, key: ValueKey('fakt-${x.id}'), icon: faktZeichen(x.art), unter: x.text.isEmpty ? null : x.text, onTap: () => w(x.id)),
@@ -776,17 +754,36 @@ class ZieleFenster extends StatelessWidget {
   }
 }
 
-/// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt.
-class OrteFenster extends StatelessWidget {
-  const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu});
-  final List<({String id, String name, bool hier, List<Sprecher> leute, List<({String name, VoidCallback los})> wege, bool offen})> raeume;
+/// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt. Mit [plan] liegt
+/// der Grundriss auf dem Tisch, und die Liste ist der zweite Weg.
+class OrteFenster extends StatefulWidget {
+  const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu, this.plan});
+  final List<OrtEintrag> raeume;
   final void Function(String raum) onGeh;
   final VoidCallback onZu;
+  final PlanDaten? plan;
+
+  @override
+  State<OrteFenster> createState() => _OrteFensterState();
+}
+
+class _OrteFensterState extends State<OrteFenster> {
+  /// Gilt, bis man die App schließt.
+  static bool _liste = false;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    Widget raum(({String id, String name, bool hier, List<Sprecher> leute, List<({String name, VoidCallback los})> wege, bool offen}) r) => Column(
+    final OrteFenster(:raeume, :onGeh, :onZu, :plan) = widget;
+    final mitPlan = plan != null && !MediaQuery.accessibleNavigationOf(context) && MediaQuery.textScalerOf(context).scale(10) <= 15 && MediaQuery.sizeOf(context).height >= 520;
+    final wechsel = !mitPlan ? null : MKnopf(
+      text: _liste ? l.ermittlung_plan : l.ermittlung_liste,
+      art: MKnopfArt.leise,
+      icon: _liste ? Icons.map_outlined : Icons.format_list_bulleted_rounded,
+      onPressed: () => setState(() => _liste = !_liste),
+    );
+    if (mitPlan && !_liste) return PlanFenster(raeume: raeume, daten: plan, onGeh: onGeh, onZu: onZu, wechsel: wechsel);
+    Widget raum(OrtEintrag r) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -816,7 +813,7 @@ class OrteFenster extends StatelessWidget {
           ],
         );
     final breit = MRahmen.doppelseite(context) && raeume.length > 5;
-    return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, breite: breit ? 1000 : 620, kinder: [
+    return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, oben: wechsel == null ? null : Align(alignment: Alignment.centerLeft, child: wechsel), breite: breit ? 1000 : 620, kinder: [
       if (!breit)
         for (final r in raeume) raum(r)
       else
@@ -827,52 +824,6 @@ class OrteFenster extends StatelessWidget {
           ],
         ]),
     ]);
-  }
-}
-
-/// Eine Entscheidung. Schließen gibt es nicht: Die Geschichte wartet.
-class WahlFenster extends StatelessWidget {
-  const WahlFenster({super.key, required this.wahl, required this.onWahl, this.marke, this.look, this.gewaehlt, this.hinten, this.unten = const [], this.aktionen = const []});
-  final Wahl wahl;
-
-  /// Kleine Zeile über der Frage; ohne Angabe „Deine Entscheidung“.
-  final String? marke;
-
-  /// Wer auf die Antwort wartet.
-  final LookDef? look;
-  final void Function(WahlOption o) onWahl;
-
-  /// Wofür man selbst gestimmt hat, wenn eine Runde entscheidet, und wer noch dafür ist.
-  final String? gewaehlt;
-  final Widget? Function(WahlOption o)? hinten;
-  final List<Widget> unten;
-  final List<Widget> aktionen;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    final breit = MRahmen.doppelseite(context);
-    return MFokusFang(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: 0.62))),
-          MFilmszene(
-            durchsichtig: true,
-            marke: marke ?? L.of(context).ermittlung_entscheidung,
-            titel: wahl.frage,
-            textBreite: 1100,
-            aktionen: aktionen,
-            figuren: look == null ? null : Gespraechsbuehne(sprecher: look!, farbe: sprecherFarbe(look!), stimmung: PortraitStimmung.misstrauisch),
-            text: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-              for (final o in wahl.optionen)
-                WahlZeile(o.text, icon: Icons.call_split_rounded, gewaehlt: gewaehlt == o.id, hinten: hinten?.call(o), stil: MSchrift.von(context).erzaehler.copyWith(fontSize: breit ? 24 : 19), onTap: () => onWahl(o)),
-              ...unten,
-            ]),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -1019,89 +970,6 @@ class _BerichtFensterState extends State<BerichtFenster> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Das Kapitel ist geschafft: Titel wie am Ende eines Films, darunter gehen die Sterne auf.
-class EndeFenster extends StatelessWidget {
-  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck, this.onRadio, this.hinweis});
-  final ErmittlungsStand stand;
-
-  /// Nächstes Kapitel; `null`, wenn es keines gibt.
-  final VoidCallback? onWeiter;
-
-  /// Nach einer Akte läuft erst das Nachtradio, dann geht es weiter.
-  final VoidCallback? onRadio;
-  final VoidCallback onZurueck;
-
-  /// Was die Runde gerade abwartet.
-  final String? hinweis;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final f = MFarben.von(context);
-    final s = MSchrift.von(context);
-    final breit = MRahmen.doppelseite(context);
-    final (da, alle) = stand.amRand;
-    const schatten = [Shadow(color: Color(0xCC000000), blurRadius: 18)];
-    Widget stern(int i) => TweenAnimationBuilder<double>(
-          tween: Tween(begin: MBewegung.ruhig(context) ? 1 : 0, end: 1),
-          duration: Duration(milliseconds: 700 + 350 * i),
-          curve: Interval(0.35 + 0.12 * i, 1, curve: Curves.elasticOut),
-          builder: (context, t, kind) => Transform.scale(scale: t.clamp(0, 1.3), child: kind),
-          child: Icon(i < stand.sterne ? Icons.star_rounded : Icons.star_outline_rounded, size: breit ? 96 : 68, color: i < stand.sterne ? f.akzent : f.papierLeise.withValues(alpha: 0.5), shadows: schatten),
-        );
-    return MFokusFang(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: 0.74))),
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, box) => SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: breit ? 80 : MMass.s20, vertical: MMass.s24),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: box.maxHeight - 2 * MMass.s24),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 1000),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const MSignalstrich(breite: 70, hoehe: 9),
-                          const SizedBox(height: MMass.s16),
-                          Semantics(header: true, child: MGanzeWorte(l.ermittlung_geschafft(stand.kapitel.titel), textAlign: TextAlign.center, minimum: 24, stil: s.titel.copyWith(fontSize: breit ? 84 : 44, height: 1, shadows: schatten))),
-                          const SizedBox(height: MMass.s20),
-                          Semantics(label: l.ermittlung_sterne(stand.sterne), child: Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < 3; i++) stern(i)])),
-                          const SizedBox(height: MMass.s16),
-                          Text(l.ermittlung_dauer((stand.sekunden / 60).round()), textAlign: TextAlign.center, style: s.text.copyWith(fontSize: 19)),
-                          if (alle > 0) Text(l.ermittlung_am_rand(da, alle), textAlign: TextAlign.center, style: s.text.copyWith(fontSize: 19)),
-                          if (hinweis case final h?) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Text(h, textAlign: TextAlign.center, style: s.erzaehler)),
-                          const SizedBox(height: MMass.s32),
-                          Wrap(
-                            spacing: MMass.s16,
-                            runSpacing: MMass.s12,
-                            alignment: WrapAlignment.center,
-                            children: [
-                              MKnopf(text: l.ermittlung_zur_uebersicht, art: onWeiter == null && onRadio == null ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: onZurueck),
-                              if (onRadio != null)
-                                MKnopf(text: l.geschichte_einschalten, icon: Icons.radio_rounded, onPressed: onRadio)
-                              else if (onWeiter != null)
-                                MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: onWeiter),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

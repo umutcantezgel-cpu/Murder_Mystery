@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/fundstelle.dart';
+import 'package:mordakte/ermittlung/gespraech.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../abend/online_hilfe.dart' show zeigeImThema;
+
+void main() {
+  final kapitel = Kapitel({
+    'format': 'ermittlung/1', 'id': 'k', 'akte': 'siegel', 'nr': 1, 'titel': 'T', 'untertitel': '', 'minuten': 1,
+    'start': 'a',
+    'fakten': [for (var i = 0; i < 3; i++) {'id': 'f$i', 'titel': 'Fakt $i', 'text': 'Text $i.', 'art': 'ding'}],
+    'gespraeche': [
+      {
+        'person': 'p', 'ort': 'a', 'gruss': ['Guten Tag.'],
+        'themen': [for (var i = 0; i < 8; i++) {'id': 't$i', 'frage': 'Eine ziemlich lange Frage mit der Nummer $i, die sicher umbricht?', 'zeilen': ['Antwort $i.']}],
+      },
+    ],
+    'stellen': [
+      {
+        'id': 's', 'ort': 'a', 'titel': 'Der Kamin', 'text': ['Es brennt.'],
+        'handgriffe': [for (var i = 0; i < 6; i++) {'id': 'g$i', 'text': 'Den Zettel Nummer $i ansehen', 'zeilen': ['Da steht $i.']}],
+      },
+    ],
+  });
+  ErmittlungsStand stand() {
+    final s = ErmittlungsStand(kapitel, gemeinsam: const {}, mitgebracht: const {});
+    for (var i = 0; i < 3; i++) {
+      s.merke('f$i');
+    }
+    return s;
+  }
+
+  Future<void> warte(WidgetTester t, [int mal = 20]) async {
+    for (var i = 0; i < mal; i++) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  for (final groesse in const [Size(360, 640), Size(1600, 900)]) {
+    testWidgets('Auf ${groesse.width.round()} Punkten Breite ist jede von acht Fragen erreichbar und wird einmal gestellt', (t) async {
+      final gestellt = <String>[];
+      var gezeigt = 0;
+      await zeigeImThema(
+        t,
+        (_) => Scaffold(body: GespraechsFenster(stand: stand(), person: 'p', sprecher: (name: 'Pell', rolle: 'Der Butler', look: LookDef.fromJson(const {})), onThema: (x) => gestellt.add(x.id), onZeigen: () => gezeigt++, onVerhoer: (_) {}, onZu: () {})),
+        groesse: groesse,
+      );
+      await warte(t);
+      await t.tap(find.text('Etwas zeigen'));
+      expect(gezeigt, 1);
+      final letzte = find.byKey(const ValueKey('frage-t7'));
+      await t.ensureVisible(letzte);
+      await warte(t);
+      await t.tap(letzte);
+      await t.tap(letzte, warnIfMissed: false);
+      await warte(t);
+      expect(gestellt, ['t7']);
+    });
+
+    testWidgets('Auf ${groesse.width.round()} Punkten Breite hängen alle Handgriffe an der Stelle', (t) async {
+      final gegriffen = <String>[];
+      await zeigeImThema(t, (_) => Scaffold(body: StellenFenster(stand: stand(), stelle: kapitel.stellen.first, onGriff: (h) => gegriffen.add(h.id), onZu: () {})), groesse: groesse);
+      await warte(t);
+      final letzter = find.byKey(const ValueKey('griff-g5'));
+      await t.ensureVisible(letzter);
+      await warte(t);
+      await t.tap(letzter);
+      await warte(t);
+      expect(gegriffen, ['g5']);
+    });
+  }
+
+  test('Das Zeichen am Anhänger passt zum Handgriff, auf Deutsch und Englisch', () {
+    expect(griffZeichen('Den obersten Zettel lesen'), griffZeichen('Read the top note'));
+    expect(griffZeichen('Daran riechen'), griffZeichen('Smell it'));
+    expect(griffZeichen('„Hast du Marcy gesehen?“'), Icons.chat_bubble_outline_rounded);
+  });
+}

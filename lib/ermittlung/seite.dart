@@ -27,12 +27,16 @@ import '../party/erzaehler_szene.dart' show Titelkarte;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
+import 'entscheidung.dart';
 import 'fenster.dart';
+import 'fundstelle.dart';
 import 'gemeinsam/abgleich.dart' show Nachricht;
 import 'gemeinsam/runde.dart';
 import 'gemeinsam/szenen.dart';
 import 'gemeinsam/teile.dart';
+import 'gespraech.dart';
 import 'kapitel.dart';
+import 'kapitelende.dart';
 import 'karte.dart';
 import 'laden.dart';
 import 'stand.dart';
@@ -107,8 +111,12 @@ class _LadenState extends State<_Laden> {
     return (await Ermittlungen.verzeichnis()).lade(widget.kapitel, mitgenommen: mitgenommen);
   }();
 
-  /// Nur Akten haben eigene Bilder; die Orte der Geschichte bekommen die Bibliothek.
-  static String _kulisse(String akte) => AkteStil.fuer(akte).id == akte ? akte : '';
+  /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
+  static String _stil(Kapitel k) {
+    if (AkteStil.fuer(k.akte).id == k.akte) return k.akte;
+    final reihe = k.id.substring(0, k.id.lastIndexOf('_'));
+    return reihe == 'geschichte' ? 'haelfte' : reihe;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +126,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: g.kapitel.akte, child: MKulisse(akte: _kulisse(g.kapitel.akte), bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: _stil(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
           null => MRahmen(
             aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
             child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
@@ -313,8 +321,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   // --- Ablauf ------------------------------------------------------------------
 
+  /// Die Stelle, die man gerade untersucht: So lange bleibt die Kamera nah dran.
+  Stelle? _nah;
+
   void _halte() {
-    _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht);
+    if (_fenster == null && _szene == null) _nah = null;
+    _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht, stelle: _nah);
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
   }
 
@@ -342,7 +354,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
-      if (umzug) _schliesse();
+      if (umzug) {
+        _nah = null;
+        _schliesse();
+      }
       if (e.zeit != null) Kapitelton.zeit();
       return _zeige(
         _stand.geschieht(e),
@@ -367,7 +382,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Eine Entscheidung im Kapitel. Allein zählt der erste Tipp, in der Runde stimmen alle ab.
   void _waehle(Ereignis e) {
-    final look = _zuletzt == null ? null : _sprecher(_zuletzt!)?.look;
+    final wartet = e.zeilen.reversed.map((z) => z.wer).nonNulls.where((w) => _sprecher(w) != null).firstOrNull ?? _zuletzt;
+    final look = wartet == null ? null : _sprecher(wartet)?.look;
     final r = _runde;
     r?.frage(e);
     Kapitelton.wahl(e.id);
@@ -438,9 +454,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       final danach = widget.geladen.danach;
       final radio = _radio;
       final r = _runde;
-      Kapitelton.sterne(_stand.sterne);
+      final leute = <String>{for (final g in _k.gespraeche) g.person, for (final v in _k.verhoere) v.person};
       _oeffne(() => EndeFenster(
             stand: _stand,
+            leute: [for (final p in leute) ?_sprecher(p)],
+            kulisse: _LadenState._stil(_k),
+            bild: 1 + _k.nr % 4,
             onZurueck: _raus,
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
@@ -687,9 +706,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   void _stelle(Stelle s) {
+    _nah = s;
     void fenster() {
       if (_stand.handgriffe(s).isEmpty) return;
-      _oeffne(() => StellenFenster(stand: _stand, stelle: s, onZu: _zu, onGriff: (h) => _griff(s, h)));
+      _oeffne(() => StellenFenster(stand: _stand, stelle: s, onZu: _zu, onGriff: (h) => _griff(s, h), punkt: (g) => _karte.imBild(s, g, _rand(context))));
     }
 
     if (_stand.weiss('stelle:${s.id}')) {
@@ -782,7 +802,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
-  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig}) {
+  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig, bool Function(String fakt)? gezeigt}) {
     final zurueck = _fenster!;
     final (klang, druck, tut) = (_klang, _druck, _tut);
     void wieder() => _oeffne(zurueck, klang: klang, druck: druck, tut: tut);
@@ -796,6 +816,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         frage: frage,
         look: _sprecher(wer)?.look,
         stimmung: stimmung,
+        sprecher: _sprecher,
+        gezeigt: gezeigt,
         onErtrag: (_) {},
         onZu: wieder,
         onWahl: (f) {
@@ -806,7 +828,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     );
   }
 
-  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p);
+  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p, gezeigt: (f) => _stand.gezeigt(p, f));
 
   void _verhoer(Verhoer v) {
     // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
@@ -872,10 +894,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final hier = _karte.raumHier;
     final leute = <String, List<Sprecher>>{};
     final offen = <String>{};
+    final orte = <({Sprecher wer, Offset ort})>[];
     _stand.personen.forEach((p, o) {
       final r = _karte.raumVon(o);
       if (r == null) return;
-      if (_sprecher(p) case final wer? when !_k.tot.contains(p)) (leute[r] ??= []).add(wer);
+      if (_sprecher(p) case final wer? when !_k.tot.contains(p)) {
+        (leute[r] ??= []).add(wer);
+        if (_karte.platz(o) case (final x, final y)?) orte.add((wer: wer, ort: Offset(x, y)));
+      }
       if (_stand.hatNeues(p)) offen.add(r);
     });
     // Wer nicht auf die Karte tippen kann, erreicht hier alles; sonst führt ein
@@ -908,6 +934,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         _karte.geheIn(r);
         _zu();
       },
+      plan: (
+        graph: _daten.kanon.graph,
+        ich: (look: _karte.detektivAussehen ?? const LookDef(), ort: _karte.wo),
+        leute: orte,
+        freunde: [
+          for (final m in _runde?.anwesend ?? const <Mitspieler>[])
+            if (m.wo case (final x, final y, _)?) (name: m.name, look: m.look, farbe: rundenFarbe(m.farbe), ort: Offset(x, y)),
+        ],
+      ),
       raeume: [
         // Der Raum, in dem man steht, kommt zuerst.
         for (final r in [..._daten.kanon.graph.raeume.values.where((r) => r.id == hier), ..._daten.kanon.graph.raeume.values.where((r) => r.id != hier)])
@@ -934,7 +969,19 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Bild --------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, child: _bild(context));
+  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, tut: _tut, child: _bild(context));
+
+  /// Was von der Karte neben Fenster und Szene frei bleibt.
+  SzenenRand _rand(BuildContext context) {
+    final breit = MRahmen.doppelseite(context);
+    final rand = MediaQuery.paddingOf(context);
+    final frei = _fenster == null && _szene == null && !_titelbild;
+    return SzenenRand(
+      oben: rand.top + 72,
+      unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
+      rechts: breit && _fenster != null && _szene == null ? StellenFenster.tafelBreit : 0,
+    );
+  }
 
   Widget _bild(BuildContext context) {
     final f = MFarben.von(context);
@@ -963,11 +1010,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             fokus: _fokus,
             steuerung: frei,
             kameraPassend: true,
-            sichtRand: SzenenRand(
-              oben: rand.top + 72,
-              unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
-              rechts: breit && _fenster != null && szene == null ? 620 : 0,
-            ),
+            sichtRand: _rand(context),
             umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
           ),
           if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),

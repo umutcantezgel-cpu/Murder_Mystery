@@ -11,8 +11,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
+import 'package:mordakte/ermittlung/entscheidung.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
+import 'package:mordakte/ermittlung/fundstelle.dart';
+import 'package:mordakte/ermittlung/gespraech.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
@@ -90,7 +94,7 @@ void main() {
       final kapitel = <String, GeladenesKapitel>{};
       await t.runAsync(() async {
         v = await Ermittlungen.verzeichnis();
-        for (final id in ['siegel_03', 'ravensmoor_01', 'schlosskeller_03', 'schlosskeller_06', 'geschichte_03', 'ravensmoor_04']) {
+        for (final id in ['siegel_03', 'ravensmoor_01', 'schlosskeller_03', 'schlosskeller_06', 'geschichte_03', 'ravensmoor_04', 'ravensmoor_09']) {
           kapitel[id] = await v.lade(id, mitgenommen: const {});
         }
       });
@@ -145,7 +149,28 @@ void main() {
       await bild('lesung1', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(1));
       await bild('lesung2', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(2));
       await bild('funde', vor('siegel_03', (_) => lesung('siegel_03', const [], neu: voll.notizbuch.take(3).toList())));
-      await bild('gespraech', vor('siegel_03', (_) => GespraechsFenster(stand: voll, person: gespraech.person, sprecher: sprecher('siegel_03', gespraech.person)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+      for (final (i, id) in ['siegel_03', 'ravensmoor_01', 'ravensmoor_09', 'schlosskeller_03'].indexed) {
+        final k = kapitel[id]!.kapitel;
+        // Einmal ganz am Anfang, sonst mit allem, was man wissen kann.
+        final s = ErmittlungsStand(k, gemeinsam: const {}, mitgebracht: kapitel[id]!.mitgebracht);
+        for (final x in [for (final g in k.gespraeche) for (final t in g.themen) ...t.wenn, if (i > 0) for (final v in k.verhoere) ...v.wenn]) {
+          s.merke(x);
+        }
+        for (final x in k.fakten.take(4)) {
+          s.merke(x.id);
+        }
+        final leute = {for (final g in k.gespraeche) g.person}.where((p) => sprecher(id, p) != null).toList()..sort((a, b) => s.themen(b).length.compareTo(s.themen(a).length));
+        final wer = i == 1 ? leute.firstWhere((p) => s.verhoerMit(p) != null, orElse: () => leute.first) : leute.first;
+        if (i == 2) s.frage(s.themen(wer).first);
+        await bild('gespraech_$i', vor(id, (_) => GespraechsFenster(stand: s, person: wer, sprecher: sprecher(id, wer)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+        final stellen = k.stellen.toList()..sort((a, b) => b.handgriffe.length.compareTo(a.handgriffe.length));
+        final stelle = stellen[i == 0 ? 0 : i * 2];
+        for (final h in stelle.handgriffe) {
+          h.wenn.forEach(s.merke);
+        }
+        if (i == 0) s.greife(stelle, stelle.handgriffe.first);
+        await bild('stelle_$i', vor(id, (_) => StellenFenster(stand: s, stelle: stelle, onGriff: (_) {}, onZu: () {})));
+      }
       for (final id in kapitel.keys) {
         final v = kapitel[id]!.kapitel.verhoere.firstOrNull;
         if (v == null) continue;
@@ -164,7 +189,7 @@ void main() {
             'widerlegt_${id}_$ms',
             vor(id, (_) => ValueListenableBuilder(
                   valueListenable: los,
-                  builder: (_, an, _) => an ? WiderlegtMoment(satz: b.text, beleg: kapitel[id]!.kapitel.fakten.firstWhere((f) => f.id == b.bricht.first), sprecher: sprecher(id, v.person)!, onFertig: () {}) : const SizedBox.shrink(),
+                  builder: (_, an, _) => an ? WiderlegtMoment(satz: b.text, beleg: kapitel[id]!.kapitel.faktVon[b.bricht.first] ?? kapitel[id]!.mitgebracht[b.bricht.first]!, sprecher: sprecher(id, v.person)!, onFertig: () {}) : const SizedBox.shrink(),
                 )),
             vorher: () async {
               los.value = true;
@@ -193,16 +218,72 @@ void main() {
         if (s != null) await t.tap(find.byKey(ValueKey('fakt-${s.id}')), warnIfMissed: false);
         await t.pump(const Duration(milliseconds: 300));
       });
-      await bild('vorlegen', vor('siegel_03', (_) => NotizbuchFenster(stand: voll, frage: 'Was zeigst du ${sprecher('siegel_03', gespraech.person)!.name}?', look: sprecher('siegel_03', gespraech.person)!.look, onWahl: (_) {}, onZu: () {}, onErtrag: (_) {})));
+      final gast = sprecher('siegel_03', gespraech.person)!;
+      Widget zeigen(BuildContext _) => NotizbuchFenster(stand: voll, frage: 'Was zeigst du ${gast.name}?', look: gast.look, sprecher: (w) => sprecher('siegel_03', w), gezeigt: (f) => f == voll.notizbuch.reversed.elementAt(3).id, onWahl: (_) {}, onZu: () {}, onErtrag: (_) {});
+      await bild('vorlegen', vor('siegel_03', zeigen));
+      await bild('vorlegen_liste', vor('siegel_03', zeigen), vorher: () async {
+        await t.tap(find.byIcon(Icons.format_list_bulleted_rounded));
+        await t.pump(const Duration(milliseconds: 300));
+      });
+      await bild('vorlegen_gezogen', vor('siegel_03', zeigen), vorher: () async {
+        final karte = find.byKey(ValueKey('fakt-${voll.notizbuch.reversed.elementAt(2).id}'));
+        await t.tap(karte);
+        for (var i = 0; i < 12; i++) {
+          await t.pump(const Duration(milliseconds: 60));
+        }
+        final finger = await t.startGesture(t.getTopLeft(karte) + const Offset(80, 60));
+        for (var i = 0; i < 9; i++) {
+          await finger.moveBy(Offset(groesse.width > 900 ? 6 : 4, -groesse.height * 0.045));
+          await t.pump(const Duration(milliseconds: 40));
+        }
+        for (var i = 0; i < 6; i++) {
+          await t.pump(const Duration(milliseconds: 80));
+        }
+      });
       await bild('ziele', vor('siegel_03', (_) => ZieleFenster(stand: stand('siegel_03', ganz: false)..merke('m_vorspann'), onZu: () {})));
-      final wahl = kapitel.values.expand((g) => g.kapitel.ereignisse.map((e) => (g.kapitel.id, e.wahl))).where((e) => e.$2 != null).firstOrNull;
-      if (wahl != null) await bild('wahl', vor(wahl.$1, (_) => WahlFenster(wahl: wahl.$2!, onWahl: (_) {})));
+      // Eine kurze Wahl, eine lange und eine mit drei Antworten.
+      final wahlen = [for (final g in kapitel.values) for (final e in g.kapitel.ereignisse) if (e.wahl != null) (id: g.kapitel.id, wahl: e.wahl!)];
+      int laenge(Wahl w) => w.optionen.map((o) => o.text.length).reduce((a, b) => a > b ? a : b);
+      wahlen.sort((a, b) => laenge(a.wahl).compareTo(laenge(b.wahl)));
+      for (final (i, w) in [wahlen.first, wahlen.last, ?wahlen.where((w) => w.wahl.optionen.length > 2).firstOrNull].indexed) {
+        final wer = kapitel[w.id]!.kapitel.gespraeche.first.person;
+        await bild('wahl_$i', vor(w.id, (_) => WahlFenster(wahl: w.wahl, look: sprecher(w.id, wer)?.look, onWahl: (_) {})), vorher: i != 1 ? null : () async {
+          await (await t.startGesture(t.getCenter(find.byKey(ValueKey('entscheidung-${w.wahl.optionen.last.id}'))))).up();
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 180));
+        });
+      }
       await bild('bericht', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})));
-      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll, onWeiter: () {}, onZurueck: () {})));
-      await bild('orte', vor('siegel_03', (_) => OrteFenster(onZu: () {}, onGeh: (_) {}, raeume: [
-            for (final (i, r) in kapitel['siegel_03']!.daten.kanon.graph.raeume.values.indexed)
-              (id: r.id, name: r.anzeigename, hier: i == 0, leute: [if (i.isEven) for (final g in siegel.gespraeche.skip(i ~/ 2).take(1)) sprecher('siegel_03', g.person)!], wege: const [], offen: i % 3 == 1),
-          ])));
+      final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, onWeiter: () {}, onZurueck: () {})));
+      for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
+        final graph = kapitel[id]!.daten.kanon.graph;
+        final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();
+        final orte = graph.orte.values.where((o) => graph.raeume[o.raum] != null).toList();
+        final leute = [for (final (i, w) in wer.take(7).indexed) (wer: w, raum: orte[(i * 5) % orte.length].raum, ort: Offset(orte[(i * 5) % orte.length].x, orte[(i * 5) % orte.length].y))];
+        final hier = orte.first;
+        await bild('orte_$n', vor(id, (_) => OrteFenster(onZu: () {}, onGeh: (_) {},
+              plan: (
+                graph: graph,
+                ich: (look: wer.last.look, ort: Offset(hier.x, hier.y)),
+                leute: [for (final p in leute) (wer: p.wer, ort: p.ort)],
+                freunde: const [],
+              ),
+              raeume: [
+                for (final (i, r) in graph.raeume.values.indexed)
+                  if (i % 5 != 4 || r.id == hier.raum)
+                    (id: r.id, name: r.anzeigename, hier: r.id == hier.raum, leute: [for (final p in leute) if (p.raum == r.id) p.wer], wege: [for (final p in leute) if (p.raum == r.id) (name: p.wer.name, los: () {})], offen: i % 3 == 1),
+              ],
+            )), vorher: n != 1 ? null : () async {
+          final ziel = graph.raeume.values.where((r) => r.id != hier.raum && leute.any((p) => p.raum == r.id)).first;
+          await t.tap(find.byKey(ValueKey('plan-${ziel.id}')), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 600));
+          await t.tap(find.byKey(const ValueKey('plan-geh')), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 380));
+        });
+      }
       for (final id in kapitel.keys) {
         for (final r in kapitel[id]!.kapitel.raetselVon.values) {
           if (r.art == RaetselArt.handgriff || r.art == RaetselArt.schleichen) continue;

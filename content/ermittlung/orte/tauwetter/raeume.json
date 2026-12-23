@@ -1,0 +1,1154 @@
+{
+ "settingId": "tauwetter",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 31,
+  "hoehe": 23
+ },
+ "rooms": [
+  {
+   "id": "bureau_falk",
+   "name": "Ausschnittbüro Falk",
+   "anzeigename": "Ausschnittbüro Falk",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Tresen",
+    "Umzugskisten",
+    "Überseekoffer"
+   ],
+   "beschreibung": "Ein Laden, der gerade aufhört, einer zu sein. Die Schubladen stehen offen und sind leer. Nur der Tresen wird noch abgewischt."
+  },
+  {
+   "id": "schneideraum",
+   "name": "Schneideraum",
+   "anzeigename": "Schneideraum",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 9,
+    "y": 1,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "langer Tisch",
+    "leere Regale",
+    "Korb mit Schnipseln"
+   ],
+   "beschreibung": "Ein langer Tisch unter einem Fenster zum Hof. Auf dem Holz sieht man dreißig Jahre gerade Schnitte."
+  },
+  {
+   "id": "detektei_vorn",
+   "name": "Detektei",
+   "anzeigename": "Detektei",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 17,
+    "y": 1,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "parquet",
+   "features": [
+    "Empfang",
+    "Wartebank",
+    "Briefe auf dem Boden"
+   ],
+   "beschreibung": "Eine Tür mit Milchglas und einem Namen darauf. Dahinter liegt die Post von vier Monaten. Sie liegt sehr geduldig."
+  },
+  {
+   "id": "detektei_buero",
+   "name": "Büro der Detektei",
+   "anzeigename": "Büro der Detektei",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 25,
+    "y": 1,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "parquet",
+   "features": [
+    "Schreibtisch",
+    "Aktenschrank",
+    "Fenster zur Straße"
+   ],
+   "beschreibung": "Ein Schreibtisch, ein Ofen und ein Fenster, von dem aus man die ganze Straße sieht. Das ist vermutlich der Sinn."
+  },
+  {
+   "id": "strasse_tau",
+   "name": "Brückenstraße",
+   "anzeigename": "Brückenstraße",
+   "widthMeters": 29,
+   "rechteck": {
+    "x": 1,
+    "y": 7,
+    "b": 29,
+    "l": 4
+   },
+   "boden": "stone",
+   "features": [
+    "Pfützen",
+    "Dachrinnen",
+    "Bank"
+   ],
+   "beschreibung": "Eine schmale Straße im März. Der Schnee ist grau geworden und geht. Aus jeder Dachrinne tropft es, jede in einem anderen Takt."
+  },
+  {
+   "id": "pforte_haft",
+   "name": "Pforte",
+   "anzeigename": "Pforte",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 1,
+    "y": 12,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pult",
+    "Wartebank",
+    "Säcke mit Post"
+   ],
+   "beschreibung": "Ein Pult, eine Bank und vier Säcke mit Briefen. Drei davon sind für dieselbe Person."
+  },
+  {
+   "id": "besuch_haft",
+   "name": "Besuchszimmer",
+   "anzeigename": "Besuchszimmer",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 7,
+    "y": 12,
+    "b": 6,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Tisch",
+    "zwei Stühle",
+    "Vorhang"
+   ],
+   "beschreibung": "Ein Tisch, zwei Stühle und eine sehr helle Lampe. Vor dem Fenster hängt ein Vorhang, den noch nie jemand gebraucht hat."
+  },
+  {
+   "id": "zelle_haft",
+   "name": "Zelle vier",
+   "anzeigename": "Zelle vier",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 14,
+    "y": 12,
+    "b": 4,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pritsche",
+    "kleiner Tisch",
+    "Briefe"
+   ],
+   "beschreibung": "Eine Pritsche, ein Tisch und sehr viele Briefe. Sie sind nach Städten sortiert."
+  },
+  {
+   "id": "konditorei",
+   "name": "Konditorei",
+   "anzeigename": "Konditorei",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 22,
+    "y": 12,
+    "b": 8,
+    "l": 5
+   },
+   "boden": "checker",
+   "features": [
+    "Theke mit Kuchen",
+    "runde Tische",
+    "Fernsehgerät"
+   ],
+   "beschreibung": "Sechs Sorten Kuchen und ein Fernsehgerät, das auf einem Regal thront. Seit dem Winter ist hier mittwochs kein Platz mehr frei."
+  },
+  {
+   "id": "hinterhof_tau",
+   "name": "Hinterhof",
+   "anzeigename": "Hinterhof",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 22,
+    "y": 18,
+    "b": 8,
+    "l": 4
+   },
+   "boden": "gravel",
+   "features": [
+    "Regentonne",
+    "Dachrinne",
+    "Kastanie"
+   ],
+   "beschreibung": "Ein kleiner Hof hinter der Konditorei. Hier tropft es am schönsten. Das sagt jedenfalls Poldi."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "tuer_falk",
+   "name": "Ladentür mit Glocke",
+   "von": "strasse_tau",
+   "nach": "bureau_falk",
+   "kacheln": [
+    [
+     4,
+     6
+    ]
+   ],
+   "art": "Glastür mit einer kleinen Glocke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_schneideraum",
+   "name": "Tür hinter dem Tresen",
+   "von": "bureau_falk",
+   "nach": "schneideraum",
+   "kacheln": [
+    [
+     8,
+     3
+    ]
+   ],
+   "art": "schmale Tür mit Vorhang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_detektei",
+   "name": "Tür mit Milchglas",
+   "von": "strasse_tau",
+   "nach": "detektei_vorn",
+   "kacheln": [
+    [
+     20,
+     6
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_buero_tau",
+   "name": "Tür zum Büro",
+   "von": "detektei_vorn",
+   "nach": "detektei_buero",
+   "kacheln": [
+    [
+     24,
+     3
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_haft",
+   "name": "Kleine Tür im Gefängnistor",
+   "von": "strasse_tau",
+   "nach": "pforte_haft",
+   "kacheln": [
+    [
+     3,
+     11
+    ]
+   ],
+   "art": "schwere Tür mit Klappe",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_besuch_haft",
+   "name": "Tür zum Besuchszimmer",
+   "von": "pforte_haft",
+   "nach": "besuch_haft",
+   "kacheln": [
+    [
+     6,
+     14
+    ]
+   ],
+   "art": "Eichentür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_zelle_haft",
+   "name": "Tür von Zelle vier",
+   "von": "besuch_haft",
+   "nach": "zelle_haft",
+   "kacheln": [
+    [
+     13,
+     14
+    ]
+   ],
+   "art": "Eisentür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_konditorei",
+   "name": "Tür zur Konditorei",
+   "von": "strasse_tau",
+   "nach": "konditorei",
+   "kacheln": [
+    [
+     25,
+     11
+    ]
+   ],
+   "art": "Glastür mit beschlagener Scheibe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_hinterhof",
+   "name": "Hintertür",
+   "von": "konditorei",
+   "nach": "hinterhof_tau",
+   "kacheln": [
+    [
+     27,
+     17
+    ]
+   ],
+   "art": "Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "tresen_falk",
+   "name": "Tresen",
+   "typ": "counter",
+   "x": 3,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "tresen_falk_b",
+   "name": "Tresen mit Klingel",
+   "typ": "counter",
+   "x": 4,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "schubladen_falk",
+   "name": "Ausgeräumter Aktenschrank",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schubladen_falk_b",
+   "name": "Ausgeräumter Aktenschrank",
+   "typ": "cabinet",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "koffer_falk",
+   "name": "Überseekoffer mit Schild",
+   "typ": "party_truhe",
+   "x": 6,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "umzugskiste_a",
+   "name": "Umzugskiste",
+   "typ": "crate",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "umzugskiste_b",
+   "name": "Umzugskiste",
+   "typ": "crate",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_falk",
+   "name": "Sessel am Fenster",
+   "typ": "armchair",
+   "x": 7,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "stehlampe_falk",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 7,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "linealtisch_falk_a",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
+   "x": 11,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "linealtisch_falk_b",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
+   "x": 12,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "linealtisch_falk_c",
+   "name": "Langer Tisch mit Linealen",
+   "typ": "desk",
+   "x": 13,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_falk",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 12,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "scherenbrett_falk",
+   "name": "Brett mit Haken",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schnipselkorb_falk",
+   "name": "Korb mit Schnipseln",
+   "typ": "barrel",
+   "x": 15,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "zeitungen_falk",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
+   "x": 9,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "regal_falk",
+   "name": "Regal mit Telefonbüchern",
+   "typ": "bookshelf",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "empfang_tau",
+   "name": "Empfang",
+   "typ": "desk",
+   "x": 19,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "wartebank_tau",
+   "name": "Wartebank",
+   "typ": "party_bank",
+   "x": 22,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "garderobe_tau",
+   "name": "Garderobe",
+   "typ": "jackenstaender",
+   "x": 23,
+   "y": 1,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "palme_tau",
+   "name": "Vertrocknete Palme",
+   "typ": "plant",
+   "x": 17,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_tau",
+   "name": "Wanduhr",
+   "typ": "clock",
+   "x": 17,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "vitrine_tau",
+   "name": "Vitrine mit drei Papierstreifen",
+   "typ": "cabinet",
+   "x": 21,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schreibtisch_tau",
+   "name": "Schreibtisch",
+   "typ": "desk",
+   "x": 27,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_tau",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 27,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_tau_gast",
+   "name": "Stuhl für Gäste",
+   "typ": "chair",
+   "x": 27,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "aktenschrank_tau",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "dienstbuecher_tau",
+   "name": "Regal mit Dienstbüchern",
+   "typ": "bookshelf",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ofen_tau",
+   "name": "Ofen",
+   "typ": "fireplace",
+   "x": 29,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "kaffeetisch_tau",
+   "name": "Anrichte mit Kaffeekanne",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_tau_a",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 9,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_tau_b",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 28,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "bank_tau",
+   "name": "Bank vor der Detektei",
+   "typ": "party_bank",
+   "x": 22,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "zeitungen_tau",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
+   "x": 12,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "telefonzelle_tau",
+   "name": "Telefonzelle",
+   "typ": "cabinet",
+   "x": 16,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "baum_tau",
+   "name": "Kahle Linde",
+   "typ": "tree",
+   "x": 8,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "baum_tau_b",
+   "name": "Kahle Linde",
+   "typ": "tree",
+   "x": 15,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "pfuetze_tau_a",
+   "name": "Pfütze",
+   "typ": "puddle",
+   "x": 11,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "pfuetze_tau_b",
+   "name": "Pfütze",
+   "typ": "puddle",
+   "x": 23,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "pult_haft",
+   "name": "Pult",
+   "typ": "desk",
+   "x": 3,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "schluessel_haft",
+   "name": "Schlüsselbrett",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "postsaecke",
+   "name": "Säcke mit Briefen",
+   "typ": "crate",
+   "x": 1,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "postsaecke_b",
+   "name": "Säcke mit Briefen",
+   "typ": "crate",
+   "x": 1,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "bank_haft",
+   "name": "Wartebank",
+   "typ": "party_bank",
+   "x": 5,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "hausordnung_haft",
+   "name": "Hausordnung",
+   "typ": "bookshelf",
+   "x": 5,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_haft",
+   "name": "Tisch",
+   "typ": "table",
+   "x": 10,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_vera",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 10,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_lenz",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 10,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "lampe_haft",
+   "name": "Sehr helle Lampe",
+   "typ": "lamp",
+   "x": 7,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "vorhang_haft",
+   "name": "Vorhang am Fenster",
+   "typ": "wardrobe",
+   "x": 9,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "pritsche_vier",
+   "name": "Pritsche",
+   "typ": "bed",
+   "x": 17,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_vier",
+   "name": "Tisch mit Briefen",
+   "typ": "table",
+   "x": 15,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "schuessel_vier",
+   "name": "Waschschüssel",
+   "typ": "sink",
+   "x": 14,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "theke_tau_a",
+   "name": "Theke mit Kuchen",
+   "typ": "counter",
+   "x": 23,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "theke_tau_b",
+   "name": "Theke",
+   "typ": "counter",
+   "x": 24,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "fernseher_tau",
+   "name": "Fernsehgerät",
+   "typ": "tv",
+   "x": 29,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentisch_a",
+   "name": "Runder Tisch",
+   "typ": "table",
+   "x": 27,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_a",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 28,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_b",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 27,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentisch_b",
+   "name": "Tisch am Fenster",
+   "typ": "table",
+   "x": 23,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kuchenstuhl_c",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "regentonne",
+   "name": "Regentonne",
+   "typ": "barrel",
+   "x": 23,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "kastanie_tau",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 28,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "tassenbank",
+   "name": "Bank mit Tassen",
+   "typ": "party_bank",
+   "x": 25,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "hofkiste_tau",
+   "name": "Leere Obstkiste",
+   "typ": "crate",
+   "x": 22,
+   "y": 21,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "hinter_dem_tresen_falk",
+   "raum": "bureau_falk",
+   "x": 4.5,
+   "y": 1.5,
+   "name": "hinter dem Tresen"
+  },
+  {
+   "id": "am_tresen_falk",
+   "raum": "bureau_falk",
+   "x": 3.5,
+   "y": 3.5,
+   "name": "am Tresen"
+  },
+  {
+   "id": "am_ueberseekoffer",
+   "raum": "bureau_falk",
+   "x": 5.5,
+   "y": 4.5,
+   "name": "am Überseekoffer"
+  },
+  {
+   "id": "am_schneidetisch_falk",
+   "raum": "schneideraum",
+   "x": 12.5,
+   "y": 4.5,
+   "name": "am langen Tisch"
+  },
+  {
+   "id": "am_schnipselkorb_falk",
+   "raum": "schneideraum",
+   "x": 14.5,
+   "y": 5.5,
+   "name": "am Korb mit den Schnipseln"
+  },
+  {
+   "id": "am_empfang_tau",
+   "raum": "detektei_vorn",
+   "x": 19.5,
+   "y": 3.5,
+   "name": "am Empfang"
+  },
+  {
+   "id": "vor_der_vitrine",
+   "raum": "detektei_vorn",
+   "x": 21.5,
+   "y": 2.5,
+   "name": "vor der Vitrine"
+  },
+  {
+   "id": "an_der_wartebank_tau",
+   "raum": "detektei_vorn",
+   "x": 22.5,
+   "y": 4.5,
+   "name": "an der Wartebank"
+  },
+  {
+   "id": "am_schreibtisch_tau",
+   "raum": "detektei_buero",
+   "x": 28.5,
+   "y": 3.5,
+   "name": "am Schreibtisch"
+  },
+  {
+   "id": "auf_dem_gaestestuhl",
+   "raum": "detektei_buero",
+   "x": 26.5,
+   "y": 4.5,
+   "name": "vor dem Schreibtisch"
+  },
+  {
+   "id": "vor_den_dienstbuechern",
+   "raum": "detektei_buero",
+   "x": 28.5,
+   "y": 2.5,
+   "name": "vor den Dienstbüchern"
+  },
+  {
+   "id": "vor_dem_gefaengnis_tau",
+   "raum": "strasse_tau",
+   "x": 3.5,
+   "y": 9.5,
+   "name": "vor dem Gefängnistor"
+  },
+  {
+   "id": "vor_dem_ausschnittbuero",
+   "raum": "strasse_tau",
+   "x": 4.5,
+   "y": 7.5,
+   "name": "vor dem Ausschnittbüro"
+  },
+  {
+   "id": "strassenmitte_tau",
+   "raum": "strasse_tau",
+   "x": 13.5,
+   "y": 8.5,
+   "name": "mitten auf der Straße"
+  },
+  {
+   "id": "vor_der_detektei",
+   "raum": "strasse_tau",
+   "x": 20.5,
+   "y": 7.5,
+   "name": "vor der Detektei"
+  },
+  {
+   "id": "an_der_bank_tau",
+   "raum": "strasse_tau",
+   "x": 22.5,
+   "y": 8.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "an_der_telefonzelle",
+   "raum": "strasse_tau",
+   "x": 17.5,
+   "y": 8.5,
+   "name": "an der Telefonzelle"
+  },
+  {
+   "id": "vor_der_konditorei",
+   "raum": "strasse_tau",
+   "x": 26.5,
+   "y": 9.5,
+   "name": "vor der Konditorei"
+  },
+  {
+   "id": "am_pult_haft",
+   "raum": "pforte_haft",
+   "x": 3.5,
+   "y": 14.5,
+   "name": "am Pult"
+  },
+  {
+   "id": "hinter_dem_pult_haft",
+   "raum": "pforte_haft",
+   "x": 3.5,
+   "y": 12.5,
+   "name": "hinter dem Pult"
+  },
+  {
+   "id": "an_den_postsaecken",
+   "raum": "pforte_haft",
+   "x": 2.5,
+   "y": 15.5,
+   "name": "bei den Säcken mit der Post"
+  },
+  {
+   "id": "veras_platz",
+   "raum": "besuch_haft",
+   "x": 11.5,
+   "y": 13.5,
+   "name": "auf der einen Seite des Tisches"
+  },
+  {
+   "id": "lenz_platz",
+   "raum": "besuch_haft",
+   "x": 11.5,
+   "y": 15.5,
+   "name": "auf der anderen Seite des Tisches"
+  },
+  {
+   "id": "am_vorhang_haft",
+   "raum": "besuch_haft",
+   "x": 9.5,
+   "y": 13.5,
+   "name": "am Vorhang"
+  },
+  {
+   "id": "in_zelle_vier",
+   "raum": "zelle_haft",
+   "x": 15.5,
+   "y": 14.5,
+   "name": "in Zelle vier"
+  },
+  {
+   "id": "an_der_kuchentheke",
+   "raum": "konditorei",
+   "x": 24.5,
+   "y": 13.5,
+   "name": "an der Theke"
+  },
+  {
+   "id": "am_kuchentisch",
+   "raum": "konditorei",
+   "x": 26.5,
+   "y": 14.5,
+   "name": "am runden Tisch"
+  },
+  {
+   "id": "am_fenstertisch_tau",
+   "raum": "konditorei",
+   "x": 24.5,
+   "y": 15.5,
+   "name": "am Tisch am Fenster"
+  },
+  {
+   "id": "am_fernseher_tau",
+   "raum": "konditorei",
+   "x": 28.5,
+   "y": 12.5,
+   "name": "vor dem Fernsehgerät"
+  },
+  {
+   "id": "am_stuhl_tau",
+   "raum": "konditorei",
+   "x": 28.5,
+   "y": 15.5,
+   "name": "hinten am runden Tisch"
+  },
+  {
+   "id": "an_der_dachrinne",
+   "raum": "hinterhof_tau",
+   "x": 25.5,
+   "y": 19.5,
+   "name": "unter der Dachrinne"
+  },
+  {
+   "id": "an_der_kastanie",
+   "raum": "hinterhof_tau",
+   "x": 27.5,
+   "y": 20.5,
+   "name": "an der Kastanie"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_tau",
+   "art": "elektrisch",
+   "name": "Lampen und Laternen",
+   "raeume": [
+    "bureau_falk",
+    "schneideraum",
+    "detektei_vorn",
+    "detektei_buero",
+    "strasse_tau",
+    "pforte_haft",
+    "besuch_haft",
+    "zelle_haft",
+    "konditorei",
+    "hinterhof_tau"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "strasse_tau",
+    "bureau_falk"
+   ],
+   [
+    "bureau_falk",
+    "schneideraum"
+   ],
+   [
+    "strasse_tau",
+    "detektei_vorn"
+   ],
+   [
+    "detektei_vorn",
+    "detektei_buero"
+   ],
+   [
+    "strasse_tau",
+    "pforte_haft"
+   ],
+   [
+    "pforte_haft",
+    "besuch_haft"
+   ],
+   [
+    "besuch_haft",
+    "zelle_haft"
+   ],
+   [
+    "strasse_tau",
+    "konditorei"
+   ],
+   [
+    "konditorei",
+    "hinterhof_tau"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

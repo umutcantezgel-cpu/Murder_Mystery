@@ -1,0 +1,1758 @@
+{
+ "format": "ermittlung/1",
+ "id": "blue_palm_05",
+ "akte": "blue_palm",
+ "nr": 5,
+ "titel": "Pfefferminz",
+ "untertitel": "Er hat gelogen, er hat Stiefel, und er wollte weg. Es fehlt nur noch, dass er es war.",
+ "minuten": 50,
+ "start": [
+  24.5,
+  11.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "bp_kaffee",
+  "bp_drei",
+  "bp_absatz",
+  "bp_ring",
+  "bp_vermittlung",
+  "bp_zimmer_drei",
+  "bp_toby_stiefel"
+ ],
+ "ende": [
+  "bericht"
+ ],
+ "vorspann": [
+  "Fünf nach drei. Dale Whitmore steht mit dem Rücken an der Tür und hält dir die Hand hin. Niemand nimmt sie.",
+  "Aus seinem Koffer schaut ein Stiefel. Schwarz, mit einem schrägen Absatz. Alle sehen ihn gleichzeitig.",
+  "„Ach, die“, sagt Dale. „Die sind neu.“ Es ist der erste wahre Satz, den du von ihm hörst. Leider merkst du es nicht."
+ ],
+ "abspann": [
+  "Viertel vor vier. Du hältst den Stift über dem letzten Wort. Du hast es selbst geschrieben, und du siehst es an, als hätte es jemand anders getan.",
+  "Wer um zehn nach zwölf da draußen stand. Zehn nach zwölf. Toby hat es dir gesagt, unter vier Augen, bei einer Tasse Milch. Du hast es niemandem weitererzählt.",
+  "Der Hocker neben dir ist leer. Die Pfütze darunter wird langsam kleiner.",
+  "Und dann, mitten in einer Bö, hört der Wind auf. Einfach so. Man hört einen Tropfen fallen. Man hört ihn landen. Das Auge steht über dem Blue Palm."
+ ],
+ "neue": [
+  {
+   "id": "mama_whitmore",
+   "name": "Mrs. Whitmore",
+   "titel": "Am Telefon, in Houston",
+   "look": {
+    "coat": "#B9A4D6",
+    "skin": "#f0d6c0",
+    "hair": "#efece6",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "dale": [
+   22.5,
+   13.5
+  ],
+  "sol": [
+   24.5,
+   10.5
+  ],
+  "gus": [
+   23.5,
+   11.5
+  ],
+  "viv": "an_der_buehne",
+  "toby": [
+   25.5,
+   11.5
+  ],
+  "marcy": "am_kassettenregal",
+  "frank": [
+   26.5,
+   10.5
+  ],
+  "dottie": [
+   26.5,
+   8.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_koffer_da",
+   "titel": "Dales Koffer",
+   "text": "Darin stecken schwarze Cowboystiefel. Dale wollte damit hinaus in den Sturm.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "bp_geburtstag",
+   "titel": "Eine Karte für Mama",
+   "text": "Dales Mutter wird am Montag fünfundsiebzig. Die Karte ist noch nicht fertig.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Einundzwanzigster Juli, Montag."
+   ]
+  },
+  {
+   "id": "bp_preisschild",
+   "titel": "Ein Preisschild an der Sohle",
+   "text": "Dales Cowboystiefel sind neu. Er hat sie noch nie getragen. Kein Sand, kein Pulver, kein violetter Faden.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_dale_papiere",
+   "titel": "Dales Papiere",
+   "text": "Die Gesellschaft gibt es seit April nicht mehr. Dale verkauft trotzdem weiter. Das Geld geht an ein Pflegeheim in Houston.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Police auf Ray Delgado, ohne Stempel. Sie ist nichts wert.",
+    "Wir stellen den Betrieb ein.",
+    "Haus Abendsonne, bezahlt."
+   ]
+  },
+  {
+   "id": "f_marcy_band",
+   "titel": "Marcys Kassette",
+   "text": "„Freitag, Pool, ab Viertel vor sechs.“ Ihr Rekorder lief den ganzen Nachmittag.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "bp_halb_dale",
+   "titel": "Was Lucky zu Dale sagte",
+   "text": "„Ich weiß, was mit meiner Prämie ist. Montag rufe ich in Houston an.“ Dann eine Pause. Dale ist weggelaufen. Es ist auf Marcys Band.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_wildleder",
+   "titel": "Trockenes Wildleder",
+   "text": "Dale trägt seit gestern dieselben hellen Schuhe. Sie haben nicht einen einzigen Wasserfleck.",
+   "art": "ding"
+  },
+  {
+   "id": "bp_dale_wahr",
+   "titel": "Dales Chef ist seine Mutter",
+   "text": "Er kommt aus New Jersey, seine Firma ist pleite, und er ruft jeden Abend im Pflegeheim an. Als Lucky zu zählen anfing, war er bei zwei schon weg.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_mama",
+   "titel": "Mrs. Whitmore ist wach",
+   "text": "Sie hat seit der abgebrochenen Verbindung neben dem Telefon gewartet.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_frank_satz",
+   "titel": "Frank nimmt Dale in Schutz",
+   "text": "Wort für Wort: „Wer um zehn nach zwölf da draußen vor der Tür stand, der hatte Wasser bis in die Socken.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "bp_dale_frei",
+   "titel": "Dale war es nicht",
+   "text": "Alles, was gegen ihn sprach, hatte eine zweite Hälfte.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Gesucht: getragene Cowboystiefel, ein breiter Ring, eine große Hand."
+   ]
+  },
+  {
+   "id": "bp_hocker",
+   "titel": "Unter Franks Hocker",
+   "text": "Ein schräger Absatz, außen rund gelaufen. Daneben ein violetter Faden.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "koffer5",
+   "ort": "lounge_sessel",
+   "titel": "Dales Koffer",
+   "text": [
+    "Vier Hemden, alle in der Farbe von Zahncreme. Ein Reisebügeleisen. Und die Stiefel, in Seidenpapier."
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ],
+   "handgriffe": [
+    {
+     "id": "sohle",
+     "text": "Die Sohle ansehen",
+     "zeilen": [],
+     "gibt": [
+      "bp_preisschild"
+     ],
+     "raetsel": "r_sohle"
+    },
+    {
+     "id": "karte",
+     "text": "Die Karte zwischen den Hemden ansehen",
+     "zeilen": [
+      "Eine Glückwunschkarte mit einem Elefanten. Innen steht: „Für Mama. Alles Gute zum Fünfundsiebzigsten.“ Dahinter hat er dreimal angesetzt und dreimal durchgestrichen.",
+      "Auf dem Umschlag steht mit Rotstift: „Einundzwanzigster Juli! Montag! NICHT VERGESSEN!“"
+     ],
+     "gibt": [
+      "bp_geburtstag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "akten5",
+   "ort": [
+    24.5,
+    14.5
+   ],
+   "titel": "Der Aktenkoffer",
+   "text": [
+    "Er steht unter dem Tisch. Dale hat einen Fuß daraufgestellt, ganz leicht, wie auf einen Hund."
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ],
+   "handgriffe": [
+    {
+     "id": "oeffnen",
+     "text": "Das Schloss einstellen",
+     "zeilen": [
+      "Dale nimmt den Fuß weg. Er sieht nicht hin. „Es ist nicht so, wie es aussieht“, sagt er. „Es ist viel schlimmer.“",
+      "Obenauf liegt Luckys Police, ohne Stempel. Darunter ein Brief von der Gesellschaft, vom April: „Wir stellen den Betrieb ein. Bitte senden Sie Ihren Kugelschreiber zurück.“",
+      "Ganz unten liegen Quittungen, sauber gelocht. Haus Abendsonne, Houston, Pflegeplatz, bezahlt. Jeden Monat. In Scheinen."
+     ],
+     "gibt": [
+      "bp_dale_papiere"
+     ],
+     "wenn": [
+      "bp_geburtstag"
+     ],
+     "raetsel": "r_aktenkoffer"
+    }
+   ]
+  },
+  {
+   "id": "rekorder5",
+   "ort": "kassettenregal",
+   "titel": "Der Rekorder am Regal",
+   "text": [
+    "Marcy hat einen Kopfhörer angeschlossen. Der Wind auf dem Band klingt wie der Wind draußen, nur jünger."
+   ],
+   "wenn": [
+    "f_marcy_band"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Die Kassette anhören",
+     "zeilen": [],
+     "gibt": [
+      "bp_halb_dale"
+     ],
+     "raetsel": "r_pool"
+    }
+   ]
+  },
+  {
+   "id": "apparat5",
+   "ort": [
+    4.5,
+    8.5
+   ],
+   "titel": "Der Apparat an der Vermittlung",
+   "text": [
+    "Toby hält die Kabel mit beiden Händen fest, als würden sie sonst davonfliegen. Er nickt dir zu."
+   ],
+   "wenn": [
+    "ereignis:e_klingelt",
+    "!ereignis:e_aufgelegt"
+   ],
+   "handgriffe": [
+    {
+     "id": "abheben",
+     "text": "Abheben",
+     "zeilen": [
+      {
+       "wer": "mama_whitmore",
+       "text": "Dale? Bist du das, mein Junge? Du warst auf einmal weg. Ich war doch noch gar nicht fertig mit dem Rasenmäher."
+      },
+      "Eine sehr alte, sehr wache Stimme. Im Hintergrund tickt ein Wecker. Sie hat dreieinhalb Stunden neben dem Telefon gesessen.",
+      {
+       "wer": "ich",
+       "text": "Lenz. Ich bin ein Kollege."
+      },
+      {
+       "wer": "mama_whitmore",
+       "text": "Oh! Von der Direktion! Ist er in einer Sitzung? Er ist immer in einer Sitzung. Isst er denn genug?"
+      }
+     ],
+     "gibt": [
+      "f_mama"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "serviette5",
+   "ort": "diner_theke_2",
+   "titel": "Eine neue Serviette",
+   "text": [
+    "Du ziehst in der Mitte einen Strich. Links schreibst du alles auf, was gegen Dale spricht. Es ist eine lange Liste."
+   ],
+   "wenn": [
+    "ereignis:e_aufgelegt",
+    "bp_frank_satz"
+   ],
+   "handgriffe": [
+    {
+     "id": "schreiben",
+     "text": "Die rechte Seite ausfüllen",
+     "zeilen": [],
+     "gibt": [
+      "bp_dale_frei"
+     ],
+     "raetsel": "r_waage"
+    }
+   ]
+  },
+  {
+   "id": "hocker5",
+   "ort": "hocker_1",
+   "titel": "Franks Hocker",
+   "text": [
+    "Vier Vierteldollar, zwei Zehner, eine leere Tasse. Unter dem Hocker steht eine kleine Pfütze."
+   ],
+   "wenn": [
+    "ereignis:e_leer"
+   ],
+   "handgriffe": [
+    {
+     "id": "boden",
+     "text": "Den Boden unter dem Hocker ansehen",
+     "zeilen": [],
+     "gibt": [
+      "bp_hocker"
+     ],
+     "raetsel": "r_hocker"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale lächelt in alle Richtungen. Es sind zu viele Richtungen."
+   ],
+   "themen": [
+    {
+     "id": "dale_nehmen",
+     "frage": "Du nimmst ihm den Koffer ab.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Vorsicht, der ist nicht versichert! Also, ich bin … es ist nichts versichert."
+      }
+     ],
+     "gibt": [
+      "f_koffer_da"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Zweimal die Hand geben, einmal zur Sicherheit! Nein? Gar nicht? Auch gut!"
+    },
+    {
+     "wer": "dale",
+     "text": "Ich wollte wirklich nur nach der Brücke sehen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_wohin"
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    {
+     "wer": "sol",
+     "text": "Ich habe ihm sieben Kaffee eingeschenkt. Sieben! Und er hat jedes Mal Danke gesagt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Frag ihn. Nicht mich. Ach so. Du fragst ja nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_wohin"
+   ]
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    {
+     "wer": "gus",
+     "text": "Der kommt mir hier nicht raus! Außer durchs Fenster. Das klemmt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Halt mich fest. Nein, wirklich, ich glaube, ich falle um."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_wohin"
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy dreht eine Kassette zwischen den Fingern. Sie hat sie beschriftet: „Freitag, Pool, ab Viertel vor sechs.“"
+   ],
+   "themen": [
+    {
+     "id": "marcy_tasse5",
+     "frage": "Du stellst ihr eine Tasse hin.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ich trinke doch keinen Kaffee."
+      },
+      "Du hattest es vergessen. Es ist das erste Mal heute Nacht, dass die Tasse einfach nur dasteht."
+     ]
+    },
+    {
+     "id": "marcy_band5",
+     "frage": "Du nimmst die Tasse wieder weg.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ich gebe sie Ihnen auch so. Mein Rekorder lief. Gestern, den ganzen Nachmittag. Ich habe es niemandem gesagt."
+      },
+      "Sie atmet ein. „Das ist die Kassette ab Viertel vor sechs“, sagt sie. Es ist ein sehr genauer Satz. Er passt haargenau auf das, was sie dir in die Hand legt."
+     ],
+     "gibt": [
+      "f_marcy_band"
+     ],
+     "wenn": [
+      "thema:marcy_tasse5"
+     ]
+    },
+    {
+     "id": "marcy_wie5",
+     "frage": "Sie haben ihn erkannt.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Am Lächeln. Man hört, wenn jemand beim Reden lächelt. Und man hört, wenn es wehtut."
+      }
+     ],
+     "wenn": [
+      "bp_halb_dale"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Dazu weiß ich noch nicht genug."
+    },
+    {
+     "wer": "marcy",
+     "text": "Ich habe Sie gehört. Ich antworte nur später."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ]
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale hat die Hände auf dem Tisch gefaltet. Es sind weiche Hände. An keinem Finger steckt ein Ring."
+   ],
+   "themen": [
+    {
+     "id": "dale_schuhe",
+     "frage": "Du siehst unter den Tisch.",
+     "zeilen": [
+      "Er trägt Wildlederschuhe, hell wie Sand. Kein Rand, kein Fleck. Er zieht sie unter den Stuhl, als wäre es ihm peinlich, dass sie sauber sind."
+     ],
+     "gibt": [
+      "f_wildleder"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Muss ich dazu etwas sagen? Ich habe da eine Klausel!"
+    },
+    {
+     "wer": "dale",
+     "text": "Ein Kunde in Amarillo … Ich war noch nie in Amarillo."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin",
+    "!verhoer:v_dale"
+   ],
+   "id": "dale#2"
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale sitzt in der Rezeption auf dem Sofa. Die Badekappe hat er sich auf das Knie gelegt."
+   ],
+   "themen": [
+    {
+     "id": "dale_weiss5",
+     "frage": "„Sie weiß es“, sagst du. „Aus der Zeitung.“",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Seit April?"
+      },
+      "Er rechnet. Man sieht, wie er hundert Telefonate noch einmal hört, diesmal mit beiden Hälften.",
+      {
+       "wer": "dale",
+       "text": "Sie hat mich jeden Abend gefragt, wie es im Büro war. Und ich habe es ihr erzählt. Und sie hat gesagt: „Erzähl weiter.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Lassen Sie mich noch einen Augenblick hier sitzen. Das ist ein gutes Sofa."
+    },
+    {
+     "wer": "dale",
+     "text": "Dafür gibt es keine Police."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_aufgelegt"
+   ],
+   "id": "dale#3"
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank sitzt an der Theke. Er hat seinen Kaffee nicht angerührt. Er sieht zu Dale hinüber."
+   ],
+   "themen": [
+    {
+     "id": "frank_texaner",
+     "frage": "Du setzt dich neben ihn.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Ein Texaner, der dreimal am Tag die Schuhe putzt."
+      },
+      "Er schüttelt den Kopf. Er sieht aus wie jemand, der zusieht, wie ein Kind für ein anderes den Kopf hinhält."
+     ],
+     "wenn": [
+      "ereignis:e_wohin"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Lassen Sie sich Zeit mit ihm."
+    },
+    {
+     "wer": "frank",
+     "text": "Der tut niemandem was."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_aufgelegt"
+   ]
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank dreht sich zu dir um, bevor du sitzt. Das hat er noch nie getan."
+   ],
+   "themen": [
+    {
+     "id": "frank_satz5",
+     "frage": "Du sagst nichts. Er schon.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Er war es nicht. Lassen Sie den Mann in Ruhe."
+      },
+      {
+       "wer": "frank",
+       "text": "Wildleder vergisst keinen Regen. Wer um zehn nach zwölf da draußen vor der Tür stand, der hatte Wasser bis in die Socken. Sehen Sie sich seine Schuhe an."
+      },
+      "Es ist der längste Satz, den du je von ihm gehört hast. Du schreibst ihn auf, Wort für Wort. Er ist gut. Er ist sogar sehr gut.",
+      {
+       "wer": "frank",
+       "text": "Ein Unschuldiger soll nicht … Das geht nicht."
+      }
+     ],
+     "gibt": [
+      "bp_frank_satz"
+     ]
+    },
+    {
+     "id": "frank_frage5",
+     "frage": "Er schiebt dir seine Tasse hin. Du hast ihm noch nie leid getan. Jetzt schon.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Sie haben heute Nacht jeden etwas gefragt, Lenz. Auf Ihre Art. Einen nicht."
+      },
+      "Hinter euch klappert ein Teller. Du drehst dich um. Als du zurückschaust, trinkt er seinen Kaffee."
+     ],
+     "wenn": [
+      "thema:frank_satz5"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Schreiben Sie erst Ihre Seite."
+    },
+    {
+     "wer": "frank",
+     "text": "Ich bin hier."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_aufgelegt"
+   ],
+   "id": "frank#2"
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv sitzt am Bühnenrand und lässt die Beine baumeln. Sie trägt zwei Paar Socken von Dottie."
+   ],
+   "themen": [
+    {
+     "id": "viv_dale5",
+     "frage": "Dale sitzt da drüben.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Der Kleine? Der hat nach meinem Auftritt geweint, Schätzchen. Beim Refrain. Er hat gesagt, das ist der Ventilator."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Ich singe nur. Beweise machen andere."
+    },
+    {
+     "wer": "viv",
+     "text": "Frag mich nicht. Und wenn doch, dann in F-Dur."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ]
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus steht vor der Tür, die er bewacht. Es ist die falsche Tür."
+   ],
+   "themen": [
+    {
+     "id": "gus_tuer5",
+     "frage": "Da ist der Besenschrank.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Ich weiß! Falls er da rauskommt!"
+      }
+     ]
+    },
+    {
+     "id": "gus_stiefel5",
+     "frage": "Du siehst auf seine Füße.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Sandalen. Immer. Die Stiefel sind für Hochzeiten. Einmal im Jahr heiratet jemand am Pool, dann tut mir eine Woche lang alles weh. Aber es sieht gut aus."
+      }
+     ],
+     "wenn": [
+      "bp_preisschild"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Nicht jetzt. Ich bewache."
+    },
+    {
+     "wer": "gus",
+     "text": "Kommt ein Ziegenhirt ins Gefängnis … nein, das ist auch keiner."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ],
+   "id": "gus#2"
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Sol hat Dale einen Teller hingestellt. Es ist der neunte."
+   ],
+   "themen": [
+    {
+     "id": "sol_teller5",
+     "frage": "Du siehst den Teller an.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Auch wer es war, muss essen. Und wer es nicht war, erst recht."
+      }
+     ]
+    },
+    {
+     "id": "sol_frank5",
+     "frage": "Frank hat gerade zwanzig Wörter am Stück gesagt.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Dann ist etwas. Der spart die sonst auf."
+      }
+     ],
+     "wenn": [
+      "bp_frank_satz"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Keine Ausrede. Ich weiß es einfach nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ],
+   "id": "sol#2"
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie hat die Schwäne zum Trocknen auf die Theke gestellt. Vierzig Hälse zeigen auf Dale."
+   ],
+   "themen": [
+    {
+     "id": "dottie_bett5",
+     "frage": "Zimmer drei.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Er macht sein Bett selbst, Kindchen. Jeden Morgen, mit Ecken. Das macht nur jemand, der eine gute Mutter hat. Oder in der Armee war."
+      }
+     ]
+    },
+    {
+     "id": "dottie_frank_bett",
+     "frage": "Und Zimmer sechs?",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Mister Kowalski? Seit gestern hängt „Bitte nicht stören“ draußen. Das hatte er noch nie. Ich habe zwei Schwäne davorgestellt, und jetzt sind sie weg."
+      }
+     ],
+     "wenn": [
+      "thema:dottie_bett5"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Ich klopfe jetzt immer. Ich habe es mir gerade vorgenommen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ]
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby horcht in die Leitungen. „Manchmal atmet eine“, sagt er. „Dann bin ich ganz leise.“"
+   ],
+   "themen": [
+    {
+     "id": "toby_mama5",
+     "frage": "Das war gute Arbeit.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Ich habe nur festgehalten. Haben Sie das gehört? „Erzähl weiter“, sagt sie zu ihm. Das wäre ein Refrain."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_aufgelegt"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Dafür brauche ich noch einen Reim."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_dale",
+   "person": "dale",
+   "titel": "Einmal zur Begrüßung",
+   "geduld": 7,
+   "runden": [
+    {
+     "auftakt": [
+      "Dale rückt die Zuckerdose gerade. Dann die Schale mit den Büroklammern. Dann dich."
+     ],
+     "hilfe": "Die Vermittlung hat mitgeschrieben, wie lange die Leitung stand.",
+     "behauptungen": [
+      {
+       "text": "Ich war von zwanzig vor zwölf an in Zimmer drei.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Allein! Also, allein ist auch blöd. Das klingt blöd."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Mein Chef in Houston hat fast eine Stunde geredet.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Er redet gern! Sehr gern! Über Zahlen!"
+        }
+       ],
+       "bruch": [
+        "Du legst zwei Zettel hin. Neunzehn vor zwölf. Siebzehn vor zwölf. Dale liest beide. Er liest sie sehr gründlich, es sind ja nur vier Wörter.",
+        {
+         "wer": "dale",
+         "text": "Zwei Minuten. Mir kam es länger vor. Mit ihr kommt es mir immer länger … ich meine, mit ihm."
+        }
+       ],
+       "bricht": [
+        "bp_vermittlung"
+       ]
+      },
+      {
+       "text": "Danach habe ich es noch einmal versucht.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Dreimal. Einmal hat gar niemand abgehoben. Um acht nach zwölf."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "dale",
+       "text": "Gut. Die Leitung war tot. Aber sonst stimmt alles! Fast alles! Das Wetter stimmt!"
+      }
+     ],
+     "hilfe": "Dottie klopft immer. Außer um zehn.",
+     "behauptungen": [
+      {
+       "text": "Luckys Prämie liegt längst bei der Gesellschaft.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Auf Heller und Pfennig! Mit Quittung! In dreifacher Ausfertigung!"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Auf Ihrem Bett lagen eine Police ohne Stempel und ein Bündel Scheine."
+        },
+        {
+         "wer": "dale",
+         "text": "Sie hat nicht geklopft. Ich wusste es. Ich habe noch gedacht: Da stehen vier Schwäne in der Tür."
+        }
+       ],
+       "bricht": [
+        "bp_zimmer_drei"
+       ]
+      },
+      {
+       "text": "Lucky hat jeden Monat bezahlt. In Scheinen.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Er hat nie nach einer Quittung gefragt. Ich fand das schrecklich. Leute ohne Quittung machen mir Angst."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Von Luckys Tod habe ich keinen Vorteil.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Keinen Cent! Das können Sie nachrechnen! Bitte nicht!"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "dale",
+       "text": "Es gibt keine Gesellschaft mehr. Seit April. Ich bin der Einzige, der noch zur Arbeit geht. Die Police ist nichts wert. Von dieser Police bekommt niemand etwas. Ich auch nicht."
+      },
+      {
+       "wer": "dale",
+       "text": "Ich bin eine ehrliche Haut! Bei uns in Texas gibt man sich die Hand, und dann gilt das!"
+      }
+     ],
+     "hilfe": "Was klebt unter seinen Stiefeln?",
+     "behauptungen": [
+      {
+       "text": "Ich trage Cowboystiefel, seit ich laufen kann.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Damit bin ich geboren! Fast!"
+        }
+       ],
+       "bruch": [
+        "Du drehst einen Stiefel um. Neunundzwanzig Dollar. Umtausch nur ungetragen.",
+        {
+         "wer": "dale",
+         "text": "New Jersey. Ich bin aus New Jersey. In Trenton trägt niemand so etwas. Man bekommt darin Blasen, sobald man sie nur ansieht."
+        }
+       ],
+       "bricht": [
+        "bp_preisschild"
+       ]
+      },
+      {
+       "text": "Der Kunde mit dem Rasenmäher lebt in Beaumont.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Das hat mir jemand erzählt. Jemand, der es wissen muss."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich wollte vorhin nur nach der Brücke sehen.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Und dann hinüber. Schwimmend. Ich kann nicht schwimmen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "dale",
+       "text": "Die Kunden mögen Texaner. Einem aus New Jersey glaubt man nicht einmal das Wetter."
+      },
+      "Dale hat aufgehört zu lächeln. Darunter ist ein ganz anderes Gesicht. Es ist müde und viel netter."
+     ],
+     "hilfe": "Er lügt nicht mehr. Er hört nur auf.",
+     "behauptungen": [
+      {
+       "text": "Das Heim kostet mehr, als ich verdiene.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Sie hat ein Zimmer mit Balkon. Ich habe gesagt, das zahlt die Firma."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe Luckys Geld genommen, weil ich keinen anderen Kunden mehr habe.",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Er war mein letzter. Ich glaube, er hat es gewusst. Er hat immer aufgerundet."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und in Houston, da sitzt eben kein Chef, da sitzt …",
+       "mehr": [
+        {
+         "wer": "dale",
+         "text": "Da sitzt niemand. Da sitzt gar niemand."
+        }
+       ],
+       "bruch": [
+        "Du schiebst ihm die Tasse hin. Er greift mit beiden Händen danach. Sein Löffel klirrt. Dann klirrt er nicht mehr.",
+        {
+         "wer": "dale",
+         "text": "Meine Mutter. Ich rufe jeden Abend meine Mutter an. Die Geschichten mit den Rasenmähern sind von ihr. Sie hat die besten Nachbarn der Welt."
+        }
+       ],
+       "bricht": [
+        "bp_kaffee"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "bp_preisschild",
+    "bp_dale_papiere",
+    "bp_halb_dale"
+   ],
+   "gibt": [
+    "bp_dale_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "dale",
+     "text": "Dagegen bin ich versichert. War ich. Bis April."
+    },
+    {
+     "wer": "dale",
+     "text": "Dazu müsste ich erst meinen Chef fragen. Wenn ich einen hätte."
+    },
+    {
+     "wer": "dale",
+     "text": "Das ist ja noch das Harmlose!"
+    },
+    {
+     "wer": "dale",
+     "text": "Ach, das. Das weiß inzwischen sogar die Möwe."
+    }
+   ],
+   "abbruch": [
+    "Dale gibt dir die Hand und dankt dir für das Gespräch. Dann merkt er, dass er gar nicht gehen darf, und setzt sich wieder."
+   ],
+   "ende": [
+    {
+     "wer": "dale",
+     "text": "Und Lucky will in Houston anrufen. Am Montag. An ihrem Geburtstag! Er hätte ihr alles gesagt. Dass ich ein Betrüger bin. Dass es den Balkon gar nicht gibt, jedenfalls nicht bezahlt."
+    },
+    {
+     "wer": "ich",
+     "text": "Hat er bis drei gezählt?"
+    },
+    "Es rutscht dir so heraus. Es ist die erste Frage, die du heute Nacht gestellt hast. Dale sieht dich an.",
+    {
+     "wer": "dale",
+     "text": "Das weiß ich nicht. Bei zwei war ich schon weg."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_sohle",
+   "art": "handgriff",
+   "titel": "Ein Stiefel von unten",
+   "text": [],
+   "hilfen": [
+    "Etwas klebt unten auf der Sohle. Man sieht es ohne Lupe.",
+    "Nimm die Lupe für die Stelle links oben, wo der Fuß auftritt."
+   ],
+   "geloest": [
+    "Die Stiefel in Zimmer sieben waren nass und standen im Pulver. Diese hier waren noch nie irgendwo."
+   ],
+   "szene": {
+    "titel": "Ein Stiefel von unten",
+    "auftrag": "Such auf der Sohle, was der Stiefel erlebt hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "kork",
+    "grundfarbe": "8c5a34",
+    "funde": [
+     {
+      "was": "preisschild",
+      "x": 60,
+      "y": 62,
+      "gross": 1.3,
+      "dreh": -10,
+      "sicht": "offen",
+      "id": "schild",
+      "name": "Ein Preisschild",
+      "text": "„Sonderpreis, neunundzwanzig Dollar. Umtausch nur ungetragen.“ Es klebt noch. Es klebt sogar sehr gut."
+     },
+     {
+      "was": "fleck",
+      "x": 36,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": 0,
+      "sicht": "lupe",
+      "id": "glatt",
+      "name": "Eine sehr glatte Stelle",
+      "text": "Kein Kratzer. Kein Sand, keine Muschel, kein violetter Faden. Diese Sohle hat noch nie einen Boden gesehen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "seidenpapier",
+      "x": 78,
+      "y": 30,
+      "gross": 1.1,
+      "dreh": 20,
+      "text": "Seidenpapier. Er hat es jeden Abend wieder glatt gestrichen und eingeschlagen."
+     },
+     {
+      "was": "zettel",
+      "x": 22,
+      "y": 72,
+      "gross": 0.9,
+      "dreh": -20,
+      "text": "Ein Zettel aus dem Laden: „Einlaufen dauert zwei Wochen und tut weh.“ Daneben in Dales Schrift: „Nächstes Jahr.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_aktenkoffer",
+   "art": "schloss",
+   "titel": "Drei Ziffern",
+   "text": [
+    "Auf dem Koffer klebt ein Aufkleber: „Das Wichtigste nie vergessen!“ Dale vergisst nur eines nie."
+   ],
+   "hilfen": [
+    "Es ist ein Datum. Es steht auf dem Umschlag von der Karte.",
+    "Amerikaner schreiben zuerst den Monat, dann den Tag."
+   ],
+   "geloest": [
+    "Es klickt. Dale zuckt zusammen, als hätte jemand seinen Namen gerufen."
+   ],
+   "loesung": "721"
+  },
+  {
+   "id": "r_pool",
+   "art": "handgriff",
+   "titel": "Zwei Männer am Pool",
+   "text": [],
+   "hilfen": [
+    "Erst das Tempo. Das Band lief zu langsam.",
+    "Hör auf das „Wirklich“. Wer sagt so etwas zweimal, zur Sicherheit?"
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwei Männer am Pool",
+    "auftrag": "Hol die Stimme aus dem Wind. Lucky erkennt man sofort. Wer ist der andere?",
+    "handgriff": "stimmprobe",
+    "tempo": 0.74,
+    "anruf": {
+     "name": "Der Mann neben Lucky",
+     "text": "Das bleibt doch unter uns? Bis Ende des Monats ist alles in Ordnung. Ich habe es im Griff. Wirklich. Ganz bestimmt.",
+     "wer": "dale"
+    },
+    "personen": [
+     {
+      "name": "Gus",
+      "text": "Alles in Ordnung! Das kann ich reparieren.",
+      "id": "gus",
+      "warum": "Gus sagt „in Ordnung“, als wäre etwas gerade heruntergefallen. Der hier sagt es, als könnte gleich etwas fallen."
+     },
+     {
+      "name": "Toby",
+      "text": "Ich war hier. Wirklich. Keine Sekunde weg.",
+      "id": "toby",
+      "warum": "Tobys Stimme geht am Ende immer ein bisschen in die Höhe. Diese hier geht hinunter."
+     },
+     {
+      "name": "Dale",
+      "text": "Das zahlt sich aus! Einmal zur Begrüßung, einmal zur Sicherheit!",
+      "id": "dale"
+     },
+     {
+      "name": "Frank",
+      "text": "Kann sein.",
+      "id": "frank",
+      "warum": "Viel zu viele Wörter für Frank."
+     }
+    ],
+    "frage": "Wer redet da mit Lucky?",
+    "ende": "Dann kommt Luckys Stimme, ganz nah und sehr vergnügt: „Dale, mein Freund! Ich weiß, was mit meiner Prämie ist. Montag rufe ich in Houston an.“ Eine Pause. Wind. Jemand läuft weg, mit schnellen, weichen Schuhen.",
+    "id": "r_pool",
+    "kapitel": "blue_palm_05"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_waage",
+   "art": "zuordnen",
+   "titel": "Gegen Dale, für Dale",
+   "text": [
+    "Zu jeder Zeile links gibt es rechts etwas, das sie aufhebt."
+   ],
+   "hilfen": [
+    "Fang mit den Stiefeln an, dann mit den Fingern.",
+    "„Allein“ heißt nicht „draußen“. Woran sieht man, dass er nicht draußen war?"
+   ],
+   "geloest": [
+    "Du liest die rechte Seite. Sie ist kürzer, aber sie stimmt. Dann liest du die linke noch einmal und streichst Dales Namen durch.",
+    "Übrig bleibt eine Beschreibung ohne Namen. Getragene Cowboystiefel. Ein breiter Ring. Eine große Hand. Nass bis in die Socken."
+   ],
+   "links": [
+    "Er besitzt Cowboystiefel.",
+    "Er hat wegen Houston gelogen.",
+    "Er hat Luckys Leben versichert.",
+    "Am Vorhang ist eine Hand mit einem breiten Ring.",
+    "Er war um zehn nach zwölf allein."
+   ],
+   "rechts": [
+    "Das Preisschild klebt noch an der Sohle.",
+    "Sein Chef wird am Montag fünfundsiebzig.",
+    "Ohne Stempel zahlt niemand einen Cent.",
+    "An seinen Fingern steckt gar nichts.",
+    "Seine Schuhe waren nie im Regen."
+   ]
+  },
+  {
+   "id": "r_hocker",
+   "art": "handgriff",
+   "titel": "Wo er immer sitzt",
+   "text": [],
+   "hilfen": [
+    "Halt die Lampe über die Pfütze. Der Abdruck liegt etwas links.",
+    "Der Faden ist sehr dünn. Nimm die Lupe, rechts oben."
+   ],
+   "geloest": [
+    "Derselbe Absatz wie im Pulver vor dem Fenster. Nur steht er hier, wo du seit gestern Abend neben ihm sitzt."
+   ],
+   "szene": {
+    "titel": "Wo er immer sitzt",
+    "auftrag": "Sieh nach, was er mit hereingebracht hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "fliesen",
+    "grundfarbe": "cfd8d2",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "absatzabdruck",
+      "x": 44,
+      "y": 58,
+      "gross": 1.4,
+      "dreh": -12,
+      "sicht": "lampe",
+      "id": "absatz",
+      "name": "Ein schräger Absatz",
+      "text": "Schmal und nach hinten abgeschrägt. An der Außenkante ist er rund gelaufen. Diese Stiefel haben schon viele Böden gesehen."
+     },
+     {
+      "was": "faden",
+      "x": 64,
+      "y": 40,
+      "gross": 0.9,
+      "dreh": 24,
+      "farbe": "8A4FC0",
+      "sicht": "lupe",
+      "id": "faden",
+      "name": "Ein violetter Faden",
+      "text": "Er klebt in der Pfütze. Frank stand vorhin mit dir in Zimmer sieben. Das wäre eine Erklärung. Du hättest sie sehr gern."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "zettel",
+      "x": 26,
+      "y": 30,
+      "gross": 0.8,
+      "dreh": 15,
+      "farbe": "cfe3d4",
+      "text": "Ein Kaugummipapier, zu einem winzigen Boot gefaltet."
+     },
+     {
+      "was": "kruemel",
+      "x": 78,
+      "y": 72,
+      "gross": 1.0,
+      "dreh": 0,
+      "text": "Krümel von einem Sandwich. Mit Rand."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wohin",
+   "text": "Alle reden durcheinander. Sag, was mit Dale geschieht.",
+   "hilfen": [
+    "Geh zu Dale hinüber und nimm ihm den Koffer ab."
+   ],
+   "fertig": [
+    "ereignis:e_wohin"
+   ]
+  },
+  {
+   "id": "z_koffer",
+   "text": "Sieh dir die Stiefel an. Von unten.",
+   "hilfen": [
+    "Der Koffer steht jetzt auf dem Tisch in der Lounge.",
+    "Für die Sohle brauchst du die Lupe."
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ],
+   "fertig": [
+    "bp_preisschild"
+   ]
+  },
+  {
+   "id": "z_akten",
+   "text": "Der Aktenkoffer hat ein Schloss mit drei Ziffern.",
+   "hilfen": [
+    "Dale hat nur ein einziges Datum rot aufgeschrieben. Es steht auf der Karte im Koffer.",
+    "In Amerika steht der Monat vorn. Der Juli ist die Sieben."
+   ],
+   "wenn": [
+    "bp_geburtstag"
+   ],
+   "fertig": [
+    "bp_dale_papiere"
+   ]
+  },
+  {
+   "id": "z_band5",
+   "text": "Marcy hält eine Kassette in der Hand und gibt sie dir nicht. Noch nicht.",
+   "hilfen": [
+    "Setz dich zu ihr. Der Kaffee hilft diesmal nicht.",
+    "Auf dem Band ist zu viel Wind. Dreh an den Reglern, bis die Stimme gerade klingt."
+   ],
+   "wenn": [
+    "ereignis:e_wohin"
+   ],
+   "fertig": [
+    "bp_halb_dale"
+   ]
+  },
+  {
+   "id": "z_dale",
+   "text": "Jetzt Dale. Gib ihm die Hand, dann hat er es hinter sich.",
+   "hilfen": [
+    "Drei Lügen, drei Beweise: die Zettel der Vermittlung, das Bett in Zimmer drei, die Sohle.",
+    "Beim vierten Mal lügt er nicht mehr. Da hört er nur auf zu reden."
+   ],
+   "wenn": [
+    "bp_preisschild",
+    "bp_dale_papiere",
+    "bp_halb_dale"
+   ],
+   "fertig": [
+    "verhoer:v_dale"
+   ]
+  },
+  {
+   "id": "z_houston",
+   "text": "Es klingelt. Um diese Zeit, bei diesem Wetter.",
+   "hilfen": [
+    "Die Vermittlung steht in der Rezeption. Toby rennt schon."
+   ],
+   "wenn": [
+    "verhoer:v_dale"
+   ],
+   "fertig": [
+    "ereignis:e_aufgelegt"
+   ]
+  },
+  {
+   "id": "z_waage",
+   "text": "Schreib auf, was gegen Dale spricht. Und dann, was danebenliegt.",
+   "hilfen": [
+    "Die Servietten liegen auf der Theke, neben der Kanne."
+   ],
+   "wenn": [
+    "ereignis:e_aufgelegt",
+    "bp_frank_satz"
+   ],
+   "fertig": [
+    "bp_dale_frei"
+   ]
+  },
+  {
+   "id": "z_frank5",
+   "text": "Frank hat die ganze Zeit etwas sagen wollen. Hör es dir an.",
+   "hilfen": [
+    "Er sitzt an der Theke, wo er immer sitzt."
+   ],
+   "wenn": [
+    "ereignis:e_aufgelegt"
+   ],
+   "fertig": [
+    "bp_frank_satz"
+   ]
+  },
+  {
+   "id": "z_hocker",
+   "text": "Frank ist hinausgegangen. Unter seinem Hocker glänzt etwas.",
+   "hilfen": [
+    "Es ist der erste Hocker an der Theke, von links.",
+    "Nasses sieht man, wenn man die Lampe schräg hält. Fäden sieht man mit der Lupe."
+   ],
+   "wenn": [
+    "ereignis:e_leer"
+   ],
+   "fertig": [
+    "bp_hocker"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib Seite vier.",
+   "hilfen": [
+    "Oben auf dem Bild liegt dein Notizbuch."
+   ],
+   "wenn": [
+    "bp_hocker"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "room7_pool",
+   "fehlt": [
+    "Abgeschlossen. Der Wind drückt dagegen, als hätte er dort noch etwas liegen lassen."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "room6_pool",
+   "fehlt": [
+    "Zimmer sechs ist abgeschlossen. Unter der Tür ist es nass. Das ist heute nichts Besonderes."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "jukebox",
+   "zeilen": [
+    "Helena liefert gerade so viel Strom, dass die Jukebox summt. Sie summt nur den Anfang."
+   ]
+  },
+  {
+   "id": "stove_23_7",
+   "zeilen": [
+    "Rührei. Kalt, für neun. Jemand hat mit der Gabel ein Gesicht hineingezeichnet, und jemand anders hat es wieder glatt gestrichen."
+   ]
+  },
+  {
+   "id": "plant_7_7",
+   "zeilen": [
+    "An der Zimmerpflanze hängt ein neues Schild: „Bitte nicht festhalten. Ich halte mich selbst fest.“"
+   ]
+  },
+  {
+   "id": "telefonzelle",
+   "zeilen": [
+    "Der Hörer baumelt. Er macht ein Geräusch wie das Meer. Diesmal ist es wirklich das Meer."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_wohin",
+   "zeilen": [
+    {
+     "wer": "gus",
+     "text": "In den Kühlraum mit ihm!"
+    },
+    {
+     "wer": "viv",
+     "text": "Gus, wir haben keinen Kühlraum."
+    },
+    {
+     "wer": "gus",
+     "text": "Dann bauen wir einen!"
+    },
+    "Alle sehen dich an. Frank sieht dich nicht an. Er sieht auf den Stiefel."
+   ],
+   "wenn": [
+    "f_koffer_da"
+   ],
+   "titel": "Neun Leute und ein Stuhl",
+   "wahl": {
+    "frage": "Dale steht noch immer an der Tür, mit ausgestreckter Hand.",
+    "optionen": [
+     {
+      "id": "neben",
+      "text": "Du gibst ihm die Hand. Dann setzt du dich mit ihm an einen Tisch, mitten im Raum.",
+      "zeilen": [
+       "Seine Hand ist eiskalt. Er hält deine einen Augenblick zu lange fest. „Danke“, sagt er. Er sagt es nur einmal."
+      ],
+      "gibt": [
+       "g_bp_dale_neben"
+      ]
+     },
+     {
+      "id": "allein",
+      "text": "Dale setzt sich allein an den Tisch vor der Bühne. Alle anderen bleiben an der Theke.",
+      "zeilen": [
+       "Er setzt sich sehr gerade hin, wie jemand, der oft in Wartezimmern gesessen hat. Den Stuhl neben sich zieht er ein Stück heran. Falls doch jemand kommt."
+      ],
+      "gibt": [
+       "g_bp_dale_allein"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "dale": "am_lounge_tisch",
+    "sol": "hinter_der_theke",
+    "gus": [
+     22.5,
+     10.5
+    ],
+    "frank": [
+     23.5,
+     10.5
+    ],
+    "toby": "an_der_vermittlung",
+    "dottie": [
+     26.5,
+     8.5
+    ],
+    "viv": "an_der_buehne",
+    "marcy": "am_kassettenregal"
+   }
+  },
+  {
+   "id": "e_klingelt",
+   "zeilen": [
+    "Aus der Rezeption kommt ein Geräusch, das seit drei Stunden niemand mehr gehört hat. Ein Telefon.",
+    {
+     "wer": "toby",
+     "text": "Houston! Die Leitung steht! Ich weiß nicht, warum! Schnell, bevor sie es merkt!"
+    },
+    "Dale steht auf. Er setzt sich wieder. „Ich kann nicht“, sagt er. „Gehen Sie. Bitte. Sagen Sie irgendetwas mit Zahlen.“"
+   ],
+   "wenn": [
+    "verhoer:v_dale"
+   ],
+   "titel": "Es klingelt",
+   "personen": {
+    "toby": "an_der_vermittlung"
+   }
+  },
+  {
+   "id": "e_aufgelegt",
+   "zeilen": [
+    {
+     "wer": "mama_whitmore",
+     "text": "Wissen Sie, ich weiß ja, dass die Firma zugemacht hat. Es stand in der Zeitung. Ich sage es ihm nur nicht. Er ist so stolz auf den Balkon."
+    },
+    "Es knistert in der Leitung. Viel Zeit ist nicht mehr."
+   ],
+   "wenn": [
+    "f_mama"
+   ],
+   "titel": "Eine Sitzung",
+   "wahl": {
+    "frage": "In der Glastür steht Dale. Er hat die Hände in den Taschen und sieht auf seine trockenen Schuhe.",
+    "optionen": [
+     {
+      "id": "hoerer",
+      "text": "Du hältst Dale den Hörer hin.",
+      "zeilen": [
+       "Er nimmt ihn mit beiden Händen. „Mama“, sagt er. „Ich muss dir etwas sagen. Zwei Dinge. Eins davon ist: Alles Gute.“ Dann ist die Leitung wieder tot. Er hält den Hörer noch lange fest."
+      ],
+      "gibt": [
+       "g_bp_mama_dale"
+      ]
+     },
+     {
+      "id": "gruss",
+      "text": "„Er gibt jedem zweimal die Hand“, sagst du.",
+      "zeilen": [
+       "„Das hat er von mir“, sagt sie. „Einmal zur Begrüßung.“ Es knackt. Die Leitung ist wieder tot. Dale sagt leise: „Einmal zur Sicherheit.“"
+      ],
+      "gibt": [
+       "g_bp_mama_gruss"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "dale": "im_foyer"
+   }
+  },
+  {
+   "id": "e_leer",
+   "zeilen": [
+    "Du siehst auf. Frank ist gegangen. Du hast die Tür nicht gehört. Bei diesem Wind hört man keine Tür.",
+    {
+     "wer": "sol",
+     "text": "Er wollte nach dem Wagen sehen. Er hat bezahlt. In Münzen, genau abgezählt. Mitten in der Nacht, bei einem Hurrikan."
+    },
+    "So bezahlt jemand, der nicht weiß, ob er noch einmal wiederkommt."
+   ],
+   "wenn": [
+    "bp_dale_frei"
+   ],
+   "titel": "Ein leerer Hocker",
+   "personen": {
+    "frank": null
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Seite vier",
+  "saetze": [
+   "Dale hat gelogen, weil er sich vor {scham} schämt. An der Police verdient {verdient}.",
+   "Wer in Zimmer sieben war, trug {schuhe} und kam {weg}.",
+   "Auf der Liste steht noch einer, den ich nicht richtig gefragt habe. Er heißt {name}."
+  ],
+  "hilfen": [
+   "Fast jeder hier hat schon eine durchgestrichene Zeile. Einer nicht.",
+   "Er hat es dir viermal angeboten.",
+   "Wer trägt Stiefel, jeden Tag, und einen breiten Ring?"
+  ],
+  "luecken": {
+   "scham": {
+    "liste": "scham5",
+    "wort": 1
+   },
+   "verdient": {
+    "liste": "verdient5",
+    "wort": 2
+   },
+   "schuhe": {
+    "liste": "schuhe5",
+    "wort": 0
+   },
+   "weg": {
+    "liste": "weg5",
+    "wort": 1
+   },
+   "name": {
+    "liste": "name5",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "scham5": [
+    {
+     "text": "seinem Chef"
+    },
+    {
+     "text": "seiner Mutter"
+    },
+    {
+     "text": "den Texanern"
+    }
+   ],
+   "verdient5": [
+    {
+     "text": "Dale selbst"
+    },
+    {
+     "text": "die Gesellschaft"
+    },
+    {
+     "text": "kein Mensch"
+    }
+   ],
+   "schuhe5": [
+    {
+     "text": "getragene Cowboystiefel"
+    },
+    {
+     "text": "helles Wildleder"
+    },
+    {
+     "text": "zwei Paar Socken"
+    }
+   ],
+   "weg5": [
+    {
+     "text": "durch den Schrank"
+    },
+    {
+     "text": "durch den Regen"
+    },
+    {
+     "text": "mit dem Bus"
+    }
+   ],
+   "name5": [
+    {
+     "text": "Gus"
+    },
+    {
+     "text": "Marcy Ellison"
+    },
+    {
+     "text": "Frank Kowalski"
+    }
+   ]
+  },
+  "wenn": [
+   "bp_hocker"
+  ]
+ }
+}

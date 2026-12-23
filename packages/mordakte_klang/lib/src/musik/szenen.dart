@@ -10,6 +10,7 @@ import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
 part 'szenen_reise.dart';
+part 'szenen_studio.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -151,6 +152,45 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_gans': (_gans, -20),
   'szene_huehner': (_huehner, -24),
   'szene_scheit': (_scheit, -26),
+  'szene_finster': (_finster, -21),
+  'szene_lichtan': (_lichtan, -23),
+  'szene_uhrruck': (_uhrruck, -24),
+  'szene_schneuzen': (_schneuzen, -23),
+  'szene_studioaus': (_studioaus, -19),
+  'szene_studioan': (_studioan, -20),
+  'szene_kiesacht': (_kiesacht, -21),
+  'szene_schrei': (_schrei, -15),
+  'szene_schreischritte': (_schreischritte, -19),
+  'szene_rotlicht': (_rotlicht, -20),
+  'szene_eisregen': (_eisregen, -26),
+  'szene_spikes': (_spikes, -24),
+  'szene_dolchklick': (_dolchklick, -24),
+  'szene_dolchstumm': (_dolchstumm, -23),
+  'szene_rueckspulen': (_rueckspulen, -24),
+  'szene_scherbe': (_scherbe, -25),
+  'szene_absatzfuenf': ((z) => _absatz(z, 5), -22),
+  'szene_absatzdrei': ((z) => _absatz(z, 3), -22),
+  'szene_blechpst': (_blechpst, -24),
+  'szene_buegel': (_buegel, -26),
+  'szene_teller': (_teller, -20),
+  'szene_zweimalquietsch': (_zweimalquietsch, -23),
+  'szene_gleichtippen': (_gleichtippen, -25),
+  'szene_haselmaus': (_haselmaus, -28),
+  'szene_nassekapelle': (_nassekapelle, -23),
+  'szene_glockevondover': (_glockevondover, -23),
+  'szene_kuehlschrank': (_kuehlschrank, -26),
+  'szene_pulthebt': (_pulthebt, -20),
+  'szene_klinke': (_klinke, -25),
+  'szene_stoppuhr': (_stoppuhr, -26),
+  'szene_reis': (_reis, -27),
+  'szene_tuerwind': (_tuerwind, -23),
+  'szene_husten': (_husten, -26),
+  'szene_abkuehlung': (_abkuehlung, -26),
+  'szene_knie': (_knie, -25),
+  'szene_aufgelegt': (_aufgelegt, -23),
+  'szene_halbschlag': (_halbschlag, -23),
+  'szene_kiesteller': (_kiesteller, -21),
+  'szene_parkettleise': (_parkettleise, -27),
 };
 
 int _n(double s) => (s * musikRate).round();

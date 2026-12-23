@@ -159,6 +159,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/siegel_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_abendfrieden/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_blue_palm/
@@ -194,8 +212,10 @@ flutter:
     - content/ermittlung/orte/museum/
     - content/ermittlung/orte/bahnhof/
     - content/ermittlung/orte/paris/
+    - content/ermittlung/orte/tauwetter/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/abendfrieden/
+    - content/ermittlung/blue_palm/
     - content/ermittlung/schlosskeller/
     - content/ermittlung/siegel/
     - content/ermittlung/nachtexpress/

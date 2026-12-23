@@ -80,16 +80,21 @@ String _verhoer(String? akte) => switch (akte) {
 /// im Treppenhaus, und ihre Sendung steht mit da. Herr Nachtweih kann nicht
 /// lügen, und vierzig Uhren hören zu. Am Ende des Nachtexpress reden drei
 /// Frauen: Ruby im Keller ihres Klaviers, Greta an der Maschine, Miss Wren.
+/// Hat ein Kapitel zwei Verhöre, steht die Kennung des Verhörs dahinter.
 const Map<String, String> kapitelVerhoer = {
   'geschichte_04': 'verhoer_treppe',
   'geschichte_05': 'verhoer_museum',
   'nachtexpress_07': 'verhoer_ruby',
   'nachtexpress_08': 'verhoer_greta',
   'nachtexpress_09': 'verhoer_wren',
+  'geschichte_06/v_enzo': 'verhoer_enzo',
+  'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
+  'sendeschluss_03': 'verhoer_hedda',
+  'sendeschluss_04': 'verhoer_voss',
 };
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -120,6 +125,8 @@ const Map<String, String> kapitelOrt = {
   'abendfrieden_06': 'atmo_gartennacht',
   // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
   'nachtexpress_01': 'atmo_zug',
+  // Am Nachmittag wird noch genagelt und gepfiffen. Der Eisregen kommt um fünf.
+  'sendeschluss_01': 'atmo_probe',
   'nachtexpress_08': 'atmo_zug',
 };
 
@@ -138,6 +145,9 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'nachtexpress_08': [('ereignis:e_paris', 'atmo_bahnsteig')],
   // Um sechs gehen die Laternen an, und es schneit nicht mehr.
   'nachtexpress_09': [('ereignis:e_abend', 'atmo_parisabend')],
+  'sendeschluss_01': [('ereignis:e_umschlag', 'atmo_studio')],
+  // „Bitte warten“: vier Töne aus jedem Lautsprecher, bis ein Tierfilm läuft.
+  'sendeschluss_02': [('ereignis:e_tot', 'atmo_sendepause'), ('ereignis:e_film', null)],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -203,6 +213,25 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     (null, {'archiv_paris': 'quelle_tippen'}),
     ('ereignis:e_tuer', {'archiv_paris': null}),
   ],
+  // Hinter der Tür „Nicht fragen“ summt etwas, und es ist nicht der Strom. In der
+  // Küche redet jemand mit einem Kontrabass, und der Kontrabass antwortet.
+  'geschichte_06': [
+    (null, {'seilrad': 'quelle_seilrad', 'basskasten': 'quelle_gans', 'clock': 'quelle_bahnhofsuhr'}),
+    ('verhoer:v_zirngibl', {'basskasten': null}),
+    ('ereignis:mitternacht6', {'seilrad': null}),
+  ],
+  // In der Eingangshalle tippt eine Dame, bis es halb vier schlägt. Draußen
+  // summt die Seilbahn, bis sie vereist.
+  'sendeschluss_01': [
+    (null, {'eingangshalle': 'quelle_tippen', 'innenhof': 'quelle_seilrad', 'tonkabine': 'quelle_band'}),
+    ('ereignis:e_dame_geht', {'eingangshalle': null}),
+    ('ereignis:e_umschlag', {'innenhof': null}),
+  ],
+  // „Einer der Schwäne ist dicker als die anderen. Außerdem summt er.“
+  'sendeschluss_03': [
+    (null, {'kantine': 'quelle_brummen', 'tonkabine': 'quelle_band'}),
+    ('raetsel:r_schwan', {'kantine': null}),
+  ],
 };
 
 /// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.
@@ -227,6 +256,7 @@ const Map<String, String> schauplatz = {
   'garten_winter': 'atmo_schnee',
   'museum': 'atmo_museum',
   'paris': 'atmo_paris',
+  'bahnhof': 'atmo_bahnhof',
 };
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
@@ -234,10 +264,11 @@ const Map<String, String> schauplatz = {
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
 /// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt], und
 /// [tag] die Tageszeit, siehe [tagOrt]. [wende] geht allem vor, siehe [kapitelWende].
+/// [verhoer] nennt das Verhör, wenn ein Kapitel mehrere hat.
 ///
 /// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
 /// Musik bei der Akte, zu der es gehört.
-Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende}) {
+Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende, String? verhoer}) {
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
   final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
   final hier = _handy ? null : ortMusik[akte];
@@ -254,7 +285,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
             ? Klangbild(musik: hier, pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', hier])
             : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
-    Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
+    Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer['$kapitel/$verhoer'] ?? kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),
@@ -326,7 +357,7 @@ abstract final class Kapitelton {
 /// Regungen, die zur Figur passen. Wer hier fehlt, bekommt eine zugeteilt.
 const Map<String, String> regungen = {
   // Geschichte
-  'sommerfeld': 'regung_glas', 'marlies': 'regung_ring', 'nachtweih': 'regung_stoff',
+  'sommerfeld': 'regung_glas', 'marlies': 'regung_ring', 'nachtweih': 'regung_stoff', 'enzo': 'regung_geschirr', 'zirngibl': 'regung_gans',
   // Schlosskeller
   'tim': 'regung_finger', 'can': 'regung_fuss', 'kaan': 'regung_stuhl', 'ahmet': 'regung_glas', 'dilara': 'regung_stoff', 'olli': 'regung_finger', 'emine': 'regung_glas', 'fatma': 'regung_ring', 'ebert': 'regung_stoff',
   // Gewölbe
@@ -339,11 +370,13 @@ const Map<String, String> regungen = {
   'swantje': 'regung_finger', 'walter': 'regung_stuhl', 'hilde': 'regung_stoff', 'ruediger': 'regung_fuss', 'jutta': 'regung_glas',
   // Nachtexpress
   'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
-  // Die Gegenseite
-  'wren': 'regung_schere',
+  // Sendeschluss: Hedda hört auf zu summen, und Voss stoppt eine Zeit, die niemand läuft.
+  'hedda': 'regung_summen', 'voss': 'regung_stoppuhr',
+  // Die Gegenseite. Die Dame im Studio schneidet auch gern Fäden ab.
+  'wren': 'regung_schere', 'falk': 'regung_schere',
 };
 
-// Uhr, Geschirr, Seide, Schreibmaschine und Schere gehören fest zu ihrer Figur.
+// Uhr, Geschirr, Seide, Schreibmaschine, Schere, Gans, Summen und Stoppuhr gehören fest zu ihrer Figur.
 const _regungen = ['regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas'];
 
 /// Das Geräusch, mit dem sich [person] verrät, immer dasselbe.
@@ -364,7 +397,7 @@ const nachtradioToene = [0, 326, 652, 1304, 1957, 2283, 2609, 3261];
 /// sich Szene oder [druck], wandert die Musik mit. Liegt ein zweites Kapitelton-
 /// Feld darüber (etwa ein Rätsel im Kapitel), gibt es sie danach zurück.
 class KapitelMusik extends StatefulWidget {
-  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, this.weiss, required this.child});
+  const KapitelMusik({super.key, required this.akte, required this.szene, this.kapitel, this.tag = false, this.druck = 0, this.tut, this.weiss, required this.child});
 
   final String? akte;
   final Kapitelszene szene;
@@ -377,6 +410,9 @@ class KapitelMusik extends StatefulWidget {
 
   /// Wie eng es wird, 0 bis 1.
   final double druck;
+
+  /// Woran der Spieler gerade sitzt, etwa `verhoer:v_enzo`.
+  final String? tut;
 
   /// Was der Spieler schon erreicht hat, für Orte, die sich unterwegs ändern.
   final bool Function(String merkmal)? weiss;
@@ -395,7 +431,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
   void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
 
   void _stellen() {
-    Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
+    Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, verhoer: widget.tut?.split(':').last, druck: widget.druck.clamp(0.0, 1.0)));
     _puls(widget.szene == Kapitelszene.verhoer || widget.szene == Kapitelszene.schleichen ? pulsBei(widget.druck) : null);
   }
 
@@ -420,7 +456,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
     final vorher = _wende;
     _wende = wendeOrt(widget.kapitel, widget.weiss);
     if (identical(_offen.last, this)) _geraeteStellen();
-    if (vorher == _wende && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
+    if (vorher == _wende && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck && alt.tut == widget.tut) return;
     if (identical(_offen.last, this)) _stellen();
   }
 

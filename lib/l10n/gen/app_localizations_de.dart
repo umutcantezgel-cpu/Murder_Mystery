@@ -3887,6 +3887,9 @@ class LDe extends L {
       'regung_taste': 'Eine Schreibmaschine klackt',
       'regung_schere': 'Eine kleine Schere klappt zu',
       'regung_glas': 'Ein Glas wird verschoben',
+      'regung_gans': 'Im Kasten schnattert es',
+      'regung_summen': 'Zwei Töne lang wird gesummt',
+      'regung_stoppuhr': 'Eine Stoppuhr klickt',
       'other': '',
     });
     return '$_temp0';
@@ -7468,6 +7471,15 @@ class LDe extends L {
   String get ermittlung_womit => 'Was legst du vor?';
 
   @override
+  String get ermittlung_hand_zeigen => 'Vorlegen';
+
+  @override
+  String get ermittlung_hand_los => 'Loslassen';
+
+  @override
+  String get ermittlung_hand_gezeigt => 'Schon gezeigt';
+
+  @override
   String get ermittlung_alles => 'Alles';
 
   @override
@@ -7523,6 +7535,15 @@ class LDe extends L {
   }
 
   @override
+  String get ermittlung_plan => 'Grundriss';
+
+  @override
+  String get ermittlung_plan_hier => 'Du bist hier';
+
+  @override
+  String get ermittlung_plan_geh => 'Hingehen';
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override
@@ -7545,6 +7566,9 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ermittlung_so_entschieden => 'So hast du entschieden';
 
   @override
   String ermittlung_geschafft(String titel) {
@@ -8069,6 +8093,9 @@ class LDe extends L {
 
   @override
   String get ermittlung_leerer_platz => 'Notiz hierher';
+
+  @override
+  String get ermittlung_karten => 'Karten';
 
   @override
   String get ermittlung_liste => 'Liste';

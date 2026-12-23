@@ -105,6 +105,10 @@ class Klangquellen {
     'pforte_paris': 'atmo_gefaengnis',
     'besuch_paris': 'atmo_gefaengnis',
     'zelle_neun': 'atmo_gefaengnis',
+    // Der Bergbahnhof: draußen Schnee, und in der Seilkammer steht das Tor zur Nacht.
+    'bahnsteig': 'atmo_schnee',
+    'rampe': 'atmo_schnee',
+    'seilkammer': 'atmo_schnee',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -113,7 +117,8 @@ class Klangquellen {
   /// Schleifen, die man im ganzen Haus hört, und wie weit. Ruby spielt im
   /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt. Wer in der
   /// Passage steht, hört hinten jemanden tippen und kann dem Geräusch nachgehen.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0};
+  /// Auf dem Bergbahnhof summt es durch die Wand, und in der Küche schnattert es.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0};
 
   /// Was hinter einer Wand noch ankommt.
   static const hinterWand = 0.28;

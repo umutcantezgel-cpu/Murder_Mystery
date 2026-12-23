@@ -1,0 +1,260 @@
+{
+ "settingId": "tauwetter",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Kommissar / Die Kommissarin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#C2AD86",
+  "farbname": "Trenchcoat-Beige",
+  "startRoom": "strasse_tau",
+  "ermittlungsOrt": "strassenmitte_tau",
+  "coordinates": {
+   "x": 13.5,
+   "y": 8.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, ruhige Haltung, Hände in den Manteltaschen",
+   "baseOutfit": "Beiger Trenchcoat über einem grauen Anzug, Schuhe mit Gummisohlen",
+   "accessories": [
+    "Hut mit schmaler Krempe",
+    "Notizbuch mit Gummiband",
+    "Bleistift aus der Requisite"
+   ],
+   "interactiveTool": "Taschenlampe",
+   "idleAnimation": "Klappt das Notizbuch auf, liest eine Zeile und schüttelt den Kopf"
+  },
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#dcae8b",
+   "haar": "#3b2a1e",
+   "kopf": "fedora",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "falk",
+   "name": "Frau Falk",
+   "vollerName": "Greta Falk",
+   "age": 68,
+   "geschlecht": "w",
+   "roleTitle": "Ausschnittbüro, noch bis heute Abend",
+   "isPotentialKiller": false,
+   "colorCode": "#5B6470",
+   "farbname": "Schiefergrau",
+   "ermittlungsOrt": "hinter_dem_tresen_falk",
+   "motiveAndConflict": "Sehr feine Schuhe, sehr gerade Haltung. Beantwortet jede Frage, wenn man sie nur stellt.",
+   "look": {
+    "haut": "#ead0bd",
+    "haar": "#d9d6d0",
+    "kopf": "cloche",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "oschmann",
+   "name": "Frau Oschmann",
+   "vollerName": "Irmgard Oschmann",
+   "age": 53,
+   "geschlecht": "w",
+   "roleTitle": "Hat an der Pforte Dienst",
+   "isPotentialKiller": false,
+   "colorCode": "#3E5C4A",
+   "farbname": "Dienstgrün",
+   "ermittlungsOrt": "hinter_dem_pult_haft",
+   "motiveAndConflict": "Kennt die Hausordnung auswendig und jede Folge von „Nebel über Dover“ noch besser.",
+   "look": {
+    "haut": "#eac2a6",
+    "haar": "#8a5a3c",
+    "kopf": "bun",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "karl",
+   "name": "Karl",
+   "vollerName": "Karl Kessel",
+   "age": 40,
+   "geschlecht": "m",
+   "roleTitle": "Brunos Bruder. Hat jetzt eine Rolle",
+   "isPotentialKiller": false,
+   "colorCode": "#2F4A6B",
+   "farbname": "Postblau",
+   "ermittlungsOrt": "am_stuhl_tau",
+   "motiveAndConflict": "Vierzig, breit und leise. Kauft jeden Morgen Brötchen, auch wenn noch welche da sind.",
+   "look": {
+    "haut": "#e0b999",
+    "haar": "#6b5a48",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "vera",
+   "name": "Vera",
+   "vollerName": "Vera Sandow",
+   "aussprache": "WE-ra",
+   "age": 39,
+   "geschlecht": "w",
+   "colorCode": "#7C8288",
+   "farbname": "Grau",
+   "look": {
+    "haut": "#f3d8c6",
+    "haar": "#d9b46a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Zelle vier",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "in_zelle_vier"
+  },
+  {
+   "id": "thea",
+   "name": "Thea",
+   "vollerName": "Thea Winkel",
+   "aussprache": "TE-a",
+   "age": 44,
+   "geschlecht": "w",
+   "colorCode": "#ECE7DB",
+   "farbname": "Kittelweiß",
+   "look": {
+    "haut": "#f0cfb6",
+    "haar": "#7b4a2b",
+    "kopf": "bun",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Bringt Creme und Trost",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "vor_dem_gefaengnis_tau"
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "aussprache": "MAR-lies",
+   "age": 27,
+   "geschlecht": "w",
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#c9853f",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Wartet auf nichts Bestimmtes",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_bank_tau"
+  },
+  {
+   "id": "hedda",
+   "name": "Hedda",
+   "vollerName": "Hedda Seidel",
+   "aussprache": "HED-da",
+   "age": 34,
+   "geschlecht": "w",
+   "colorCode": "#D09A2C",
+   "farbname": "Senfgelb",
+   "look": {
+    "haut": "#e8c0a0",
+    "haar": "#2a201b",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Telefoniert",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_telefonzelle"
+  },
+  {
+   "id": "voss",
+   "name": "Voss",
+   "vollerName": "Henning Voss",
+   "aussprache": "FOSS",
+   "age": 48,
+   "geschlecht": "m",
+   "colorCode": "#2E343D",
+   "farbname": "Anthrazit",
+   "look": {
+    "haut": "#e9c5a9",
+    "haar": "#6f6a66",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Schreibt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_fenstertisch_tau"
+  },
+  {
+   "id": "bruno",
+   "name": "Bruno",
+   "vollerName": "Bruno Kessel",
+   "aussprache": "BRU-no",
+   "age": 36,
+   "geschlecht": "m",
+   "colorCode": "#8A6536",
+   "farbname": "Kamelbraun",
+   "look": {
+    "haut": "#e2b893",
+    "haar": "#5a4630",
+    "kopf": "cap",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Isst Kuchen",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_kuchentisch"
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "aussprache": "EN-zo",
+   "age": 24,
+   "geschlecht": "m",
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#1f1a17",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Holt noch Sahne",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_kuchentheke"
+  },
+  {
+   "id": "poldi",
+   "name": "Poldi",
+   "vollerName": "Leopold „Poldi“ Navratil",
+   "aussprache": "POL-di",
+   "age": 61,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Tannengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#dcdcdc",
+    "kopf": "beret",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Hört Dachrinnen zu",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_dachrinne"
+  }
+ ]
+}

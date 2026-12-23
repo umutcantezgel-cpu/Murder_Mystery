@@ -198,6 +198,18 @@ def handgriff(d, b, felder, kapitel):
             # Schlussfrage bei `funk`, `wand` und `geraeusche`: `+antwort richtig=ja`, sonst sagt `! `, warum nicht.
             szene.setdefault('antworten', []).append({k: wert(v) for k, v in t.werte.items()} | {'text': zeilen[0]} | {'warum': w for w in t.worte_text('!')})
             continue
+        if t.typ == 'raum':
+            # `schritte`: `+raum flur boden=teppich x=0 y=13 b=23 h=2` mit `# Name`
+            szene.setdefault('raeume', []).append({'id': t.id, 'name': titel(t)} | {k: wert(v) for k, v in t.werte.items()})
+            continue
+        if t.typ == 'tuer':
+            # `schritte`: `+tuer flur nach=studio art=tuer`
+            szene.setdefault('tueren', []).append({'von': t.id} | {k: wert(v) for k, v in t.werte.items()})
+            continue
+        if t.typ == 'unterwegs':
+            # `schritte`: `+unterwegs papier2 bei=1` mit höchstens drei Wörtern
+            szene.setdefault('unterwegs', []).append({'klang': t.id, 'text': zeilen[0]} | {k: wert(v) for k, v in t.werte.items()})
+            continue
         if t.typ == 'band':
             szene.setdefault('band', []).append({'klang': t.id, 'text': zeilen[0]} | {k: wert(v) for k, v in t.werte.items()})
             continue
@@ -242,7 +254,7 @@ def handgriff(d, b, felder, kapitel):
         if 'was' in e and e['was'] not in BILDER | GERAEUSCHE:
             raise Fehler(f'Zeile {t.nr}: „was={e["was"]}“ kann keine Szene zeichnen')
         szene.setdefault(listen[t.typ], []).append(e)
-    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor', 'tonband', 'klavier', 'stimmprobe', 'funk', 'wand', 'geraeusche'):
+    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor', 'tonband', 'klavier', 'stimmprobe', 'funk', 'wand', 'geraeusche', 'schritte'):
         szene.setdefault('id', b.id)
     if szene['handgriff'] in ('tonband', 'stimmprobe', 'funk', 'wand'):
         szene['kapitel'] = kapitel

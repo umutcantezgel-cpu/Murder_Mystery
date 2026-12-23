@@ -1,0 +1,26 @@
+{
+ "settingId": "tauwetter",
+ "schauplatz": "Brückenstraße",
+ "datum": "Montag, 6. März 1961",
+ "darstellung": {
+  "palette": {
+   "background": "#0b0f12",
+   "floor": "#6a6f70",
+   "floorAlt": "#5e6364",
+   "wall": "#3d4a4e",
+   "wallTop": "#647379",
+   "trim": "#c8bfa2",
+   "accent": "#e0a64a",
+   "light": "#ffeec4",
+   "danger": "#b3263a",
+   "text": "#f3efe2",
+   "fog": "#19222a"
+  },
+  "wetter": "rain",
+  "blitze": false,
+  "tagLicht": 0.78,
+  "nachtLicht": 0.12,
+  "ratsraum": "konditorei",
+  "vorlage": "content/scenarios/nachtexpress.json"
+ }
+}
