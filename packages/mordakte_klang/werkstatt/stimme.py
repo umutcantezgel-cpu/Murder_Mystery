@@ -72,7 +72,7 @@ RUFE = [SCHNEIDER, SCHNEIDER, SCHNEIDER, ('charles', 2), SCHNEIDER, SCHNEIDER, (
 GERAEUSCHE = {
     (1, 0): ([('knall', 0.05, 2)], 2.9),
     (3, 0): ([('scheppern', 0.1, 0)], 3.6),
-    (4, 0): ([('licht', 0.0, -4)] + [('turmglocke', 0.5 + 2.1 * i, -9 - i) for i in range(6)], 1.6),
+    (4, 0): ([('licht', 0.0, -4)] + [('turmglocke', 0.5 + 2.1 * i, -9 - i) for i in range(12)], 1.6),
     (5, 0): ([('tuer1', 0.05, -2)], 0.8),
 }
 
