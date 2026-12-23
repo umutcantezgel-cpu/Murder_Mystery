@@ -710,55 +710,6 @@ class _Textmarker extends CustomPainter {
   bool shouldRepaint(_Textmarker alt) => false;
 }
 
-/// Ziele des Kapitels mit Hilfen von vage bis deutlich.
-class ZieleFenster extends StatelessWidget {
-  const ZieleFenster({super.key, required this.stand, required this.onZu, this.onRueckblick});
-  final ErmittlungsStand stand;
-  final VoidCallback onZu;
-
-  /// „Was bisher geschah“ noch einmal ansehen.
-  final VoidCallback? onRueckblick;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final f = MFarben.von(context);
-    final s = MSchrift.von(context);
-    final breit = MRahmen.doppelseite(context);
-    final (da, alle) = stand.amRand;
-    // Was offen ist, steht oben.
-    final ziele = [...stand.ziele.where((z) => !stand.erreicht(z)), ...stand.ziele.where(stand.erreicht)];
-    return ErmittlungsFenster(titel: stand.kapitel.titel, unter: l.ermittlung_ziele, onZu: onZu, breite: 720, knoepfe: [if (onRueckblick case final r?) MKnopf(text: l.ermittlung_rueck, art: MKnopfArt.zweit, icon: Icons.movie_outlined, onPressed: r)], kinder: [
-      for (final z in ziele)
-        Padding(
-          padding: const EdgeInsets.only(top: MMass.s16),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: DecoratedBox(
-                decoration: ShapeDecoration(color: stand.erreicht(z) ? Colors.transparent : f.signal, shape: const MSchraege(schraege: 6)),
-                child: SizedBox.square(dimension: 24, child: stand.erreicht(z) ? Icon(Icons.check_rounded, size: 22, color: f.papierLeise) : null),
-              ),
-            ),
-            const SizedBox(width: MMass.s16),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(z.text, style: s.text.copyWith(fontSize: stand.erreicht(z) ? 17 : (breit ? 22 : 19), height: 1.25, color: stand.erreicht(z) ? f.papierLeise : f.papier)),
-                if (!stand.erreicht(z)) ...[
-                  for (final h in stand.hilfen(z)) HilfeSatz(h),
-                  if (stand.mehrHilfe(z))
-                    MKnopf(text: stand.hilfen(z).isEmpty ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe, art: MKnopfArt.leise, icon: Icons.lightbulb_outline_rounded, onPressed: () => stand.hilf(z)),
-                ],
-              ]),
-            ),
-          ]),
-        ),
-      if (stand.offeneSchluesse > 0) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: Text(l.ermittlung_offene_schluesse(stand.offeneSchluesse), style: s.leise.copyWith(fontSize: 17))),
-      if (alle > 0) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.ermittlung_am_rand(da, alle), style: s.leise.copyWith(fontSize: 17))),
-    ]);
-  }
-}
-
 /// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt. Mit [plan] liegt
 /// der Grundriss auf dem Tisch, und die Liste ist der zweite Weg.
 class OrteFenster extends StatefulWidget {

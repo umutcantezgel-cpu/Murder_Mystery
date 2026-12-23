@@ -14,6 +14,7 @@ import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Bauchbinde, stimmungZu;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
+import 'funde.dart';
 import 'kapitel.dart';
 
 /// Wer im Kapitel spricht: Name, Rolle und Bild.
@@ -313,7 +314,7 @@ class _WahlZeileState extends State<WahlZeile> {
 /// zuhört, im Halbdunkel daneben; die Plätze bleiben das ganze Gespräch über gleich. Unten steht
 /// der Satz. Am Ende zeigt die Szene, was neu im Notizbuch steht.
 class Lesung extends StatefulWidget {
-  const Lesung({super.key, this.titel, this.marke, this.bild, required this.zeilen, this.neu = const [], this.davor, this.stimme, this.kopf, required this.sprecher, required this.ich, required this.onFertig});
+  const Lesung({super.key, this.titel, this.marke, this.bild, required this.zeilen, this.neu = const [], this.davor, this.stimme, this.kopf, this.quelle, required this.sprecher, required this.ich, required this.onFertig});
 
   final String? titel;
 
@@ -330,6 +331,9 @@ class Lesung extends StatefulWidget {
   final Widget? kopf;
   final List<Zeile> zeilen;
   final List<Fakt> neu;
+
+  /// Wer etwas gesagt hat oder wo es lag.
+  final FundQuelle Function(Fakt f)? quelle;
 
   /// Was man selbst gerade gesagt hat und worauf die erste Zeile antwortet.
   final Zeile? davor;
@@ -522,7 +526,10 @@ class _LesungState extends State<Lesung> {
         fit: StackFit.expand,
         children: [
           if (widget.bild == null) IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: links == null && rechts == null ? 0.18 : 0.4))),
-          st == null ? szene(false) : ListenableBuilder(listenable: st, builder: (_, _) => szene(jetzt?.wer != null && st.klingt(jetzt!.wer, jetzt.text))),
+          if (_funde && FundeTisch.passt(context))
+            FundeTisch(neu: widget.neu, quelle: widget.quelle ?? (_) => (wer: null, wo: null), onFertig: _weiter)
+          else
+            st == null ? szene(false) : ListenableBuilder(listenable: st, builder: (_, _) => szene(jetzt?.wer != null && st.klingt(jetzt!.wer, jetzt.text))),
         ],
       ),
     );

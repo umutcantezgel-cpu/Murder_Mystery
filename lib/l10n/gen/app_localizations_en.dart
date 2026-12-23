@@ -7526,6 +7526,10 @@ class LEn extends L {
   String get ermittlung_rueck_ueberspringen => 'Skip';
 
   @override
+  String get ermittlung_verhoer_hand =>
+      'One sentence isn’t true. Listen, watch the face, and drag your proof onto the false one.';
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override

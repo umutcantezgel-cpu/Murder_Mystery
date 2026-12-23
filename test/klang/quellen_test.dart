@@ -66,7 +66,7 @@ void main() {
     expect(klingt('siegel_06', {'ereignis:e_sturm2', 'ereignis:e_wind', 'ereignis:e_ruhe'}), isNot(contains('quelle_grammophon')));
     // Jedes Merkmal gibt es im Kapitel.
     for (final MapEntry(key: kapitel, value: liste) in kapitelGeraete.entries) {
-      final [akte, nr] = kapitel.split('_');
+      final trenner = kapitel.lastIndexOf('_'), akte = kapitel.substring(0, trenner), nr = kapitel.substring(trenner + 1);
       for (final merkmal in [for (final (m, _) in liste) ...?m?.split('+')]) {
         expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"${merkmal.replaceFirst(RegExp('^(ereignis|raetsel):'), '')}"'), reason: '$kapitel $merkmal');
       }

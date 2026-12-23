@@ -109,6 +109,16 @@ class Klangquellen {
     'bahnsteig': 'atmo_schnee',
     'rampe': 'atmo_schnee',
     'seilkammer': 'atmo_schnee',
+    // Die Brückenstraße im Tauwetter. Ins Besuchszimmer kommt nur, was draußen tropft.
+    'strasse_tau': 'atmo_tauwetter',
+    'hinterhof_tau': 'atmo_tauwetter',
+    'bureau_falk': 'atmo_depot',
+    'schneideraum': 'atmo_depot',
+    'detektei_vorn': 'atmo_buero',
+    'detektei_buero': 'atmo_buero',
+    'pforte_haft': 'atmo_gefaengnis',
+    'zelle_haft': 'atmo_gefaengnis',
+    'konditorei': 'atmo_cafe',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.

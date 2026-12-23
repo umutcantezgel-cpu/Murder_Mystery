@@ -79,6 +79,24 @@ flutter:
     - path: assets/klang/stimme/en/tagesfall/
       platforms: [web, windows, linux, macos]
     # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.
+    - path: assets/klang/stimme/abendfrieden_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/abendfrieden_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/

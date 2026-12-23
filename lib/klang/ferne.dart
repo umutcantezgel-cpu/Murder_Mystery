@@ -38,6 +38,10 @@ class FerneLaute {
     'atmo_regie': ['schritte', 'tuer', 'heizung'],
     'atmo_pool': ['auto', 'brandung', 'palme'],
     'atmo_hurrikan': ['palme', 'laden', 'knarz'],
+    // Im Auge ist es so still, dass man das Meer hört.
+    'atmo_auge': ['brandung'],
+    'atmo_wagen': ['palme'],
+    'atmo_nachsturm': ['brandung', 'palme', 'auto'],
     'atmo_sonntag': ['gueterzug', 'hund', 'windspiel'],
     'atmo_sandsturm': ['kamel', 'knarz'],
     'atmo_kairo': ['tuer', 'schritte', 'kette'],
@@ -53,6 +57,12 @@ class FerneLaute {
     'atmo_parisabend': ['hund'],
     'atmo_passage': ['tuer', 'schritte'],
     'atmo_cafe': ['tuer'],
+    'atmo_tauwetter': ['hund', 'bahn', 'auto'],
+    'atmo_blech': ['schritte', 'kette'],
+    'atmo_spiegel': ['heizung', 'tuer', 'eis'],
+    'atmo_dunkelmaske': ['heizung', 'eis'],
+    // Vor vierzehn Millionen darf höchstens die Heizung etwas sagen.
+    'atmo_lautlos': ['heizung'],
     'atmo_bahnhof': ['laden', 'knarz', 'kauz'],
   };
 

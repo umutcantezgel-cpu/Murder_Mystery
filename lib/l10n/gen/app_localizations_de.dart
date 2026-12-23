@@ -7556,6 +7556,10 @@ class LDe extends L {
   String get ermittlung_rueck_ueberspringen => 'Überspringen';
 
   @override
+  String get ermittlung_verhoer_hand =>
+      'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override
