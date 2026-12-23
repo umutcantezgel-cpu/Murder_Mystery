@@ -120,8 +120,9 @@ class Drehbuch:
     @staticmethod
     def _ziel(stapel, zeichen, wer):
         """Hilfen und der Schluss eines Rätsels dürfen auch hinter dem letzten Teil stehen: Sie gehören trotzdem zum Rätsel."""
-        b, teil = stapel[0], stapel[-1]
-        if len(stapel) != 2 or b.typ not in ('raetsel', 'bericht') or zeichen not in ('?', '!'):
+        teil = stapel[-1]
+        b = stapel[-2] if len(stapel) > 1 else teil
+        if b is teil or b.typ not in ('raetsel', 'bericht') or zeichen not in ('?', '!'):
             return teil
         if zeichen == '!' and not teil.worte_text('!') and (
                 teil.typ in ('schnipsel', 'person', 'antwort') or teil.typ == 'moment' and wer
@@ -259,6 +260,42 @@ def handgriff(d, b, felder, kapitel):
     return szene, funde
 
 
+def raetsel(d, b, id_):
+    """Ein Rätsel aus seinem Block; auch die Zustellungen (tool/geschichte/bauen.py) nehmen es."""
+    art = b.werte['art']
+    if art not in RAETSEL:
+        raise Fehler(f'Zeile {b.nr}: unbekanntes Rätsel „{art}“')
+    r = b.nimm({'id': b.id, 'art': art, 'titel': titel(b), 'text': b.zeilen(), 'hilfen': b.worte_text('?'), 'geloest': b.zeilen('!')}, 'gibt')
+    for z, wer, t in b.texte:
+        if z == '$':
+            r[wer] = json.loads(t)
+    if art == 'handgriff':
+        r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}, id_)
+        r['text'] = []
+        return r
+    if art == 'schleichen':
+        # Ein Gang für lib/game/schleich_plan.dart: `$`-Werte, `+saetze`, dazu was geschieht, wenn es misslingt.
+        r['gang'] = {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}
+        r['art'] = art
+        for t in b.kinder:
+            if t.typ == 'saetze':
+                r['gang']['saetze'] = [x for x in t.zeilen() if isinstance(x, dict)]
+            elif t.typ in ('entdeckt', 'verloren'):
+                r[t.typ] = t.zeilen()
+            else:
+                raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
+        if 'entdeckt' not in r or (r['gang']['art'] == 'folgen') != ('verloren' in r):
+            raise Fehler(f'Zeile {b.nr}: was geschieht, wenn man entdeckt wird (und beim Folgen: die Spur verliert)?')
+        return r
+    for t in b.kinder:
+        r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
+    if art == 'auswahl':
+        r['loesung'] = [n - 1 for n in r['loesung']]
+    if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
+        raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')
+    return r
+
+
 def lies(d, id_):
     k = d.eins('kapitel')
     akte, nr = id_.rsplit('_', 1)
@@ -343,40 +380,7 @@ def lies(d, id_):
         aus['verhoere'].append(v)
     aus['raetsel'] = []
     for b in d.alle('raetsel'):
-        art = b.werte['art']
-        if art not in RAETSEL:
-            raise Fehler(f'Zeile {b.nr}: unbekanntes Rätsel „{art}“')
-        r = b.nimm({'id': b.id, 'art': art, 'titel': titel(b), 'text': b.zeilen(), 'hilfen': b.worte_text('?'), 'geloest': b.zeilen('!')}, 'gibt')
-        for z, wer, t in b.texte:
-            if z == '$':
-                r[wer] = json.loads(t)
-        if art == 'handgriff':
-            r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}, id_)
-            r['text'] = []
-            aus['raetsel'].append(r)
-            continue
-        if art == 'schleichen':
-            # Ein Gang für lib/game/schleich_plan.dart: `$`-Werte, `+saetze`, dazu was geschieht, wenn es misslingt.
-            r['gang'] = {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}
-            r['art'] = art
-            for t in b.kinder:
-                if t.typ == 'saetze':
-                    r['gang']['saetze'] = [x for x in t.zeilen() if isinstance(x, dict)]
-                elif t.typ in ('entdeckt', 'verloren'):
-                    r[t.typ] = t.zeilen()
-                else:
-                    raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
-            if 'entdeckt' not in r or (r['gang']['art'] == 'folgen') != ('verloren' in r):
-                raise Fehler(f'Zeile {b.nr}: was geschieht, wenn man entdeckt wird (und beim Folgen: die Spur verliert)?')
-            aus['raetsel'].append(r)
-            continue
-        for t in b.kinder:
-            r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
-        if art == 'auswahl':
-            r['loesung'] = [n - 1 for n in r['loesung']]
-        if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
-            raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')
-        aus['raetsel'].append(r)
+        aus['raetsel'].append(raetsel(d, b, id_))
     aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
     aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
     aus['dinge'] = []

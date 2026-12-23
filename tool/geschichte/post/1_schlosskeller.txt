@@ -91,6 +91,37 @@ Darunter hat jemand geschrieben: „Sehr gut gestimmt. Aber er hat dabei das tra
 = At the music shop somebody only clapped. What happened then?
 ! Theo bekommt Schluckauf, sobald ihn jemand ansieht. Darum wollte sie ihn dort heiraten, wo außer dem Nebel niemand zusieht.
 = Theo gets hiccups as soon as anyone looks at him. So she wanted to marry him where nobody was watching but the fog.
++raetsel vorderdeck art=handgriff
+# Auf dem Vorderdeck der Möwe
+= On the foredeck of the Gull
+Hier hat sie gewartet. Der Schnee war noch nicht weg.
+= This is where she waited. The snow is still here.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ belag: "schnee"
+++ding was=seil x=20 y=76 gross=1.4
+Eine Leine, sauber aufgerollt. Hier arbeitet jemand mit Knotenverstand.
+= A rope, neatly coiled. Somebody who knows their knots works here.
+++fund karte_ihre was=fahrkarte x=34 y=30 gross=1.1 dreh=-12 sicht=pinsel
+# Eine Fahrkarte, gelocht
+= A ticket, punched
+Einmal über den See und zurück. Freitag, sieben Uhr.
+= Once across the lake and back. Friday, seven o’clock.
+++fund karte_seine was=fahrkarte x=66 y=46 gross=1.1 dreh=9 sicht=pinsel
+# Noch eine, nicht gelocht
+= Another one, not punched
+Auf der Rückseite steht: „Für T. Falls er rennt.“ Sie lag die ganze Fahrt neben ihr auf der Bank.
+= On the back it says: “For T. In case he comes running.” It lay on the bench beside her all the way across.
+++fund knopf_blau was=knopf x=48 y=74 gross=0.9 farbe=3f6fa8 sicht=pinsel
+# Ein blauer Knopf
+= A blue button
+Von einem Kleid. An so einem Knopf dreht man, wenn man elf Minuten lang ans Ufer sieht.
+= From a dress. It’s the kind of button you twist while you watch the shore for eleven minutes.
+++ende
+Die Kapitänin steckt die zweite Fahrkarte ein. „Die gilt noch“, sagt sie. „Bei mir gelten die immer.“
+= The captain puts the second ticket in her pocket. “That’s still valid,” she says. “With me they always are.”
+! Zwei Fahrkarten, eine gelocht. Hier war alles bereit, nur kein Bräutigam.
+= Two tickets, one punched. Everything here was ready, except for the groom.
 +schritt loesung=1
 # Wo hat Ingrid gewartet, und wann?
 = Where did Ingrid wait, and when?
@@ -203,21 +234,41 @@ So sieht die Seite heute aus. Darunter klebt noch ein leerer Rand, weiß und sau
 = Whose cake took two glasses of water? And who signs with F. O.?
 ! Fritz hat jede Zeile befolgt, die er hatte. Die wichtigste hatte er nicht.
 = Fritz followed every line he had. He didn’t have the most important one.
-+schritt loesung=2
-# Was ist beim Backen schiefgegangen?
-= What went wrong with the baking?
-- Die Reibe war stumpf
-= The grater was blunt
-- Zwölf Orangen Schale statt weniger als ein Löffel
-= The peel of twelve oranges instead of less than a spoonful
-- Er hat Zucker und Salz verwechselt
-= He mixed up sugar and salt
-- Er trug die falsche Schürze
-= He wore the wrong apron
-? Zähl die Orangen auf dem Einkaufszettel. Und jetzt lies die Hälfte noch einmal.
-= Count the oranges on the shopping list. And now read the half again.
-! Er wollte es besonders gut machen. Darum hat er alles hineingerieben, was er hatte. Bis zur zwölften Orange.
-= He wanted to do it especially well. So he grated in everything he had. Right down to the twelfth orange.
++raetsel erster_entwurf art=handgriff
+# Der Brief vor dem Brief
+= The letter before the letter
+Fritz hat erst etwas anderes geschrieben. Leg es zusammen.
+= Fritz wrote something else first. Put it together.
+$ handgriff: "brief"
+$ teile: 9
+$ rand: "gerissen"
+$ format: "quer"
+++text
+Liebe Kummerecke, ich habe mir solche Mühe gegeben.
+= Dear agony column, I tried so very hard.
+Eine neue Reibe habe ich gekauft, und eine Schürze.
+= I bought a new grater, and an apron.
+Von zwölf Orangen habe ich die ganze Schale genommen,
+= I used all the peel of twelve oranges,
+denn sie sollte stolz auf mich sein.
+= because I wanted her to be proud of me.
+Gesungen habe ich nicht. Mir war nicht danach.
+= I didn’t sing. I didn’t feel like it.
+++gruss
+Ihr Fritz O.
+= Yours, Fritz O.
+++stelle zwoelf_orangen
+# Eine sehr große Mühe
+= A great deal of effort
+Zwölf Orangen. In einen Kuchen. Can zieht hörbar die Luft ein.
+= Twelve oranges. In one cake. You can hear Can suck in his breath.
+- die ganze Schale
+= all the peel
+++frage
+Woran lag es? Tippe die Stelle an.
+= What went wrong? Tap the spot.
+! Er hat das Blatt zerrissen und danach einen Brief geschrieben, in dem er sich selbst die Schuld gibt. Dabei stand die Lösung schon in seinem ersten.
+= He tore up the sheet and then wrote a letter in which he took all the blame. And yet the answer was already in his first one.
 +schritt loesung=1
 # Was wusste Hanne über ihren Bruder?
 = What did Hanne know about her brother?
@@ -315,6 +366,53 @@ Darunter, in fünf verschiedenen Schriften: „Was für ein neues Bild?“ „Ha
 = Five faces, six shadows. Which instrument has been missing since November?
 ! Fünf Westen, sechs Schatten und eine Hand, die übrig ist. Man kann jemanden aus einem Bild schneiden. Sein Schatten bleibt stehen.
 = Five waistcoats, six shadows and one hand left over. You can cut somebody out of a picture. Their shadow stays behind.
++raetsel glasplatte art=handgriff
+# Geputzt, aber nicht gründlich
+= Polished, but not thoroughly
+Wer hat das Bild zuletzt aus dem Rahmen genommen?
+= Who was the last to take the picture out of its frame?
+$ handgriff: "abdruck"
+$ ding: "foto"
+$ grund: "dielen"
+$ pulver: "schwarz"
+++abdruck glas_enkel x=30 y=62 person=eintracht_enkel
+# Daumen, unten am Rand
+= Thumb, down by the edge
+Er klebt ein bisschen. Lakritz.
+= It’s a bit sticky. Liquorice.
+++abdruck glas_wisch x=68 y=34 person=eintracht_posaune verwischt=ja noetig=nein
+# Handballen, mitten im Bild
+= Ball of a hand, right in the middle
+Verwischt. Da hat jemand oft über das Glas gestrichen, genau über das Ende rechts.
+= Smudged. Somebody has often run a hand across the glass, right where it ends.
+++karte eintracht_trompete
+# Der Mann mit der Trompete
+= The man with the trumpet
+Hat das Bild aufgehängt
+= Hung the picture
+++karte eintracht_posaune
+# Die Frau mit der Posaune
+= The woman with the trombone
+Probt am längsten
+= Practises the longest
+++karte eintracht_enkel
+# Der Enkel der Trompete
+= The trumpeter’s grandson
+Vierzehn, bastelt gern
+= Fourteen, likes making things
+++karte eintracht_trommel
+# Der Mann mit der Trommel
+= The man with the drum
+Fasst angeblich nie etwas an
+= Claims he never touches anything
+++frage
+Zu wem gehört der Daumen?
+= Whose thumb is it?
+++ende
+Im Werkraum des Jungen liegt noch ein schmaler Streifen Rahmen. Und ein schwarzer Umschlag mit einer Eule.
+= There’s a narrow strip of frame in the boy’s workshop. And a black envelope with an owl on it.
+! Kein Beschluss, keine Versammlung. Nur ein Junge, der eine Aufgabe bekommen hat und sehr sorgfältig sägt.
+= No decision, no meeting. Just a boy who was set a challenge and saws very carefully.
 +schritt loesung=3
 # Was glaubt Wilma seit November?
 = What has Wilma believed since November?
@@ -453,6 +551,29 @@ Er lehnt an einer Uhr und ist oft gefaltet worden.
 = Compare the numbers on the list. And find her name on the floor plan.
 ! Vierundsechzig passt durch zweiundsiebzig, und acht bleiben für die Finger. Die Erwachsenen haben nur über das Zimmer im ersten Stock geredet. Niemand hat Emmi gefragt.
 = Sixty-four fits through seventy-two, and there are eight left over for fingers. The grown-ups only talked about the room upstairs. Nobody asked Emmi.
++raetsel tuer_emmi art=auswahl
+# Was passt durch Emmis Tür?
+= What will fit through Emmi’s door?
+Die Tür ist zweiundsiebzig Zentimeter breit. Links und rechts müssen noch acht für die Finger bleiben, zusammen. Welche drei Sachen kommen mit?
+= The door is seventy-two centimetres wide. There have to be eight left for fingers, both sides together. Which three things can come along?
+$ loesung: [1,3,4]
+++optionen
+Opas Stuhl mit Rädern: vierundsechzig
+= Grandpa’s chair with wheels: sixty-four
+Der Ohrensessel aus dem Heim: siebzig
+= The wing chair from the home: seventy
+Der Koffer: fünfundvierzig
+= The suitcase: forty-five
+Die Uhr vom Nachttisch: zwölf
+= The clock from the bedside table: twelve
+Der Schrank mit den Sonntagsanzügen: neunzig
+= The wardrobe with the Sunday suits: ninety
+? Zweiundsiebzig weniger acht sind vierundsechzig.
+= Seventy-two minus eight is sixty-four.
+? Der Sessel passt nur ohne Finger. Das will keiner.
+= The armchair only fits without fingers. Nobody wants that.
+! Der Stuhl, der Koffer und die Uhr. Der Sonntagsanzug kommt auf einen Bügel. Emmi hat das alles schon vor einem halben Jahr ausgerechnet.
+= The chair, the suitcase, and the clock. The Sunday suit can go on a hanger. Emmi worked all this out half a year ago.
 +schritt loesung=4
 # Wie kam die Hälfte in den Karton?
 = How did this half get into the box?

@@ -35,9 +35,10 @@ class Sprachfelder {
       {for (final e in (j as Map).entries) e.key as String: {...(e.value as List).cast<String>()}};
 
   /// Die Textfelder der Datei [pfad]; `null`: Jedes Feld kann Text tragen. So ist es im Kammerspiel,
-  /// dessen Beschriftungen ihren Schlüssel als Feldnamen haben, und in den Kapiteln der Ermittlungen.
+  /// dessen Beschriftungen ihren Schlüssel als Feldnamen haben, in den Kapiteln der Ermittlungen und
+  /// in der großen Geschichte, deren Zustellungen dieselben Rätsel tragen.
   Set<String>? fuer(String pfad) {
-    if (pfad.startsWith('content/kammerspiel/') || pfad.startsWith('content/ermittlung/') && !pfad.startsWith(_orte)) return null;
+    if (pfad.startsWith('content/kammerspiel/') || pfad.startsWith('content/geschichte/') || pfad.startsWith('content/ermittlung/') && !pfad.startsWith(_orte)) return null;
     final gesperrt = {for (final e in ausnahmen.entries) if (pfad.startsWith(e.key)) ...e.value};
     return gesperrt.isEmpty ? felder : felder.difference(gesperrt);
   }

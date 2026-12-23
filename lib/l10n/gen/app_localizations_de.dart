@@ -7685,8 +7685,11 @@ class LDe extends L {
 
   @override
   String geschichte_schritt(int nr, int alle) {
-    return 'Frage $nr von $alle';
+    return 'Schritt $nr von $alle';
   }
+
+  @override
+  String get geschichte_anfassen => 'Selbst Hand anlegen';
 
   @override
   String get geschichte_zustellen => 'Walter losschicken';

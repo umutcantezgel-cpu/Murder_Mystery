@@ -12,6 +12,8 @@ nachtradio.txt:  @folge <nr> nach=<teil>, `# ` Titel, `* ` Untertitel, Zeilen de
                  +frage loesung=<nr> mit `# ` Frage, `- ` Antworten, `? ` Tipp, `! ` Auflösung.
 post/*.txt:      @post <id> nach=<teil>, `# ` Titel, `* ` Fundort, Einleitung, `- ` Zeilen des halben Blatts,
                  +spur (`# ` Titel, `* ` was es ist, Text, `- ` Zeilen), +schritt loesung=<nr> (wie +frage),
+                 +raetsel <id> art=<art> als Schritt zum Anfassen: Felder wie bei @raetsel in den Kapiteln,
+                 die Teile eine Stufe tiefer (`++fund …`), `! ` steht nachher auf der Seite,
                  +ganz (`- ` Zeilen des ganzen Blatts), +antwort (`# ` Absender, Text).
 """
 import json
@@ -21,7 +23,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / 'tool/ermittlung'))
-from bauen import Drehbuch, Fehler, titel  # noqa: E402
+from bauen import Drehbuch, Fehler, raetsel, titel  # noqa: E402
 
 QUELLEN = WURZEL / 'tool/geschichte'
 ZIEL = WURZEL / 'content/geschichte'
@@ -41,6 +43,15 @@ def frage(b):
     if not 1 <= n <= len(antworten) or len(antworten) < 3:
         raise Fehler(f'Zeile {b.nr}: Antworten oder Lösung stimmen nicht')
     return {'frage': titel(b), 'punkte': antworten, 'loesung': n - 1, 'tipp': eins(b, '?'), 'erklaerung': ' '.join(b.worte_text('!'))}
+
+
+def aufgabe(d, b, post):
+    """Ein Schritt zum Anfassen: dasselbe Rätsel wie in den Kapiteln, dazu der Satz, der danach auf der Seite steht."""
+    if not b.worte_text('!') or not b.worte_text(''):
+        raise Fehler(f'Zeile {b.nr}: +raetsel braucht eine Aufgabe und eine Auflösung („! “)')
+    r = raetsel(d, b, f'post_{post}')
+    r.pop('geloest', None)
+    return {'art': r['art'], 'titel': r['titel'], 'zeilen': b.worte_text(''), 'erklaerung': ' '.join(b.worte_text('!')), 'daten': {k: v for k, v in r.items() if k != 'funde' and v != []}}
 
 
 def verbinde(d, zeilen):
@@ -73,9 +84,11 @@ def schreibe(name, j):
 
 def woerter(o):
     if isinstance(o, str):
-        return len(o.split())
+        return len(o.split()) if ' ' in o or o[:1].isupper() else 0
     if isinstance(o, dict):
-        return sum(woerter(v) for k, v in o.items() if k not in ('id', 'nach'))
+        # `daten` sagt Titel und Aufgabe eines Rätsels noch einmal.
+        return sum(woerter({x: y for x, y in v.items() if x not in ('titel', 'text', 'szene')} | {'szene': {x: y for x, y in v.get('szene', {}).items() if x not in ('titel', 'auftrag')}}) if k == 'daten' else woerter(v)
+                   for k, v in o.items() if k not in ('id', 'nach', 'art'))
     return sum(map(woerter, o)) if isinstance(o, list) else 0
 
 
@@ -112,14 +125,15 @@ def main():
     for p in sorted((QUELLEN / 'post').glob('*.txt')):
         d = lies(p)
         for b in d.alle('post'):
-            teil = {t: [k for k in b.kinder if k.typ == t] for t in ('spur', 'schritt', 'ganz', 'antwort')}
-            if len(teil['spur']) < 3 or len(teil['schritt']) < 2 or len(teil['ganz']) != 1 or len(teil['antwort']) != 1:
+            teil = {t: [k for k in b.kinder if k.typ == t] for t in ('spur', 'ganz', 'antwort')}
+            schritte = [k for k in b.kinder if k.typ in ('schritt', 'raetsel')]
+            if len(teil['spur']) < 3 or len(schritte) < 2 or len(teil['ganz']) != 1 or len(teil['antwort']) != 1:
                 raise Fehler(f'{p.name}, Zeile {b.nr}: Es fehlen Teile')
             a = teil['antwort'][0]
             post.append({
                 'id': b.id, 'nach': b.werte['nach'], 'titel': titel(b), 'untertitel': eins(b, '*'), 'zeilen': b.worte_text(''), 'halb': [{'text': t} for t in b.worte_text('-')],
                 'spuren': [{'titel': titel(s), 'untertitel': eins(s, '*'), 'zeilen': s.worte_text(''), 'liste': [{'text': t} for t in s.worte_text('-')]} for s in teil['spur']],
-                'schritte': [frage(s) for s in teil['schritt']],
+                'schritte': [frage(s) if s.typ == 'schritt' else aufgabe(d, s, b.id) for s in schritte],
                 'ganz': [{'text': t} for t in teil['ganz'][0].worte_text('-')],
                 'antwort': {'wer': titel(a), 'zeilen': a.worte_text('')},
             })
