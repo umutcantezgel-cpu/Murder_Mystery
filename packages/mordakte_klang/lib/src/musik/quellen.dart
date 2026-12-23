@@ -6,6 +6,7 @@ import 'atmosphaeren.dart' show RingKurve;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
+import 'rubylied.dart';
 import 'szenen.dart' show grammophonSeite;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
@@ -16,6 +17,10 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_standuhr': quelleStanduhr,
   'quelle_uhren': quelleUhren,
   'quelle_nachtradio': quelleNachtradio,
+  'quelle_klavier': () => _rubysKlavier(tempo: 132, hell: true, hart: 0.62, pegel: -24),
+  'quelle_klaviertief': () => _rubysKlavier(tempo: 60, hell: false, hart: 0.46, pegel: -27),
+  'quelle_klavierdunkel': () => _rubysKlavier(tempo: 60, hell: false, hart: 0.8, pegel: -21),
+  'quelle_taschenuhren': quelleTaschenuhren,
   'quelle_fernseher': quelleFernseher,
   'quelle_neon': quelleNeon,
   'quelle_kuehlung': quelleKuehlung,
@@ -124,6 +129,36 @@ Bus quelleStanduhr() {
     b.mische(q, _n(s + um));
   }
   return b..pegele(-29, decke: 0.8);
+}
+
+/// Das Klavier im Salonwagen. Es spielt immer dasselbe Lied, siehe
+/// [rubyspiel]: am ersten Abend wild und hell, nach der Tat tief und langsam,
+/// und als sie die Nacht noch einmal spielen, so laut, dass es keiner überhört.
+Bus _rubysKlavier({required double tempo, required bool hell, required double hart, required double pegel}) {
+  final b = Bus(_n(rubyTakte * 4 * 60 / tempo));
+  rubyspiel(b, KlangZufall(5181), hell: hell, tempo: tempo, hart: hart);
+  for (var i = 0; i < b.n; i++) {
+    b.l[i] = b.r[i] = 0.5 * (b.l[i] + b.r[i]);
+  }
+  return b..pegele(pegel, decke: 0.8);
+}
+
+/// Achtundvierzig Taschenuhren in einem Postsack. Jede tickt fünfmal in der
+/// Sekunde, keine wie die andere. Von weitem klingt es wie Regen, von nahem
+/// wie ein Uhrmacher, der etwas verschweigt.
+Bus quelleTaschenuhren() {
+  const dauer = 8.0;
+  final n = _n(dauer), z = KlangZufall(5183), b = Bus(n);
+  for (var u = 0; u < 48; u++) {
+    final f = 1500 * math.pow(2.3, z.naechste()).toDouble(), ab = z.naechste() / 2.5, g = 0.5 * (0.35 + 0.65 * z.naechste()), hinkt = 0.012 * z.naechste();
+    final tick = uhrtick(f, 0.08, 0.7, z), tack = uhrtick(f * 0.88, 0.08, 0.6, z);
+    for (var i = 0; i < 40; i++) {
+      b.mische(i.isEven ? tick : tack, _n(ab + i / 5 + (i.isOdd ? hinkt : 0)), g: g);
+    }
+  }
+  // Der Sack und der schwarze Kasten schlucken den Glanz.
+  b.filtere([() => Filter.tief(4200), () => Filter.glocke(620, 5, q: 1.1)]);
+  return b..pegele(-27, decke: 0.8);
 }
 
 /// Der Saal der vierzig Uhren: erst hört man eine, dann alle und nach einer

@@ -29,6 +29,8 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_grab': atmoGrab,
   'atmo_bahnsteig': atmoBahnsteig,
   'atmo_schneezug': atmoSchneezug,
+  // Fünf vor eins, zum zweiten Mal: kein Licht, keine Heizung, und alle halten die Luft an.
+  'atmo_zugdunkel': () => atmoSchneezug(dunkel: true),
   'atmo_regie': atmoRegie,
   'atmo_pool': atmoPool,
   'atmo_hurrikan': atmoHurrikan,

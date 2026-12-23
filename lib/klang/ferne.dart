@@ -46,6 +46,7 @@ class FerneLaute {
     'atmo_tafel': ['knarz', 'schritte', 'tuer'],
     'atmo_museum': ['heizung', 'knarz', 'schritte'],
     'atmo_depot': ['heizung', 'knarz'],
+    'atmo_zugdunkel': ['knarz'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.

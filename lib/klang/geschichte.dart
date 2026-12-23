@@ -121,7 +121,15 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'siegel_06': [('ereignis:e_wind', 'atmo_sandsturm'), ('ereignis:e_ruhe', null)],
   // Fünf Uhr, der Himmel ist rosa.
   'abendfrieden_06': [('ereignis:e_bahnen', 'atmo_gartenfrueh')],
+  // Der Zug fährt in die Wehe.
+  'nachtexpress_01': [('ereignis:e_schnee', 'atmo_schneezug')],
+  // Zehn Minuten Dunkelheit, zum zweiten Mal.
+  'nachtexpress_06': [('ereignis:e_ruck', 'atmo_zugdunkel'), ('ereignis:e_licht', null)],
 };
+
+/// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
+/// redet. Im dunklen Zug ist wichtig, was man wirklich hört.
+const Set<String> ohneMusik = {'atmo_zugdunkel'};
 
 /// Der Ort nach der letzten Wende, die [weiss] kennt.
 String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
@@ -134,8 +142,8 @@ String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
 }
 
 /// Geräte auf der Karte, die in einem Kapitel anders laufen als am Spieleabend:
-/// Merkmal (`null` gilt von Anfang an) und was dann aus Gestalt oder Raum
-/// klingt, siehe [Klangquellen.geraete]. Spätere Einträge gehen vor.
+/// Merkmal (`null` gilt von Anfang an, `a+b` erst mit beiden) und was dann aus
+/// Gestalt oder Raum klingt, siehe [Klangquellen.geraete]. Spätere Einträge gehen vor.
 const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
   'siegel_01': [
     ('ereignis:e_sturm', {'grammophon': 'quelle_grammophon', 'generatorzelt': 'quelle_kurbel'}),
@@ -155,12 +163,29 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
   ],
   'siegel_07': [(null, {'generatorzelt': null})],
   'siegel_08': [(null, {'generatorzelt': null})],
+  // Ruby spielt den ganzen Abend, bis Lindqvist sie sprechen will.
+  'nachtexpress_01': [
+    ('ereignis:e_hut', {'salon': 'quelle_klavier'}),
+    ('ne_einschreiben+ne_uhr+ne_schritte', {'salon': null}),
+  ],
+  // Seit der Nacht spielt sie nur noch tief und langsam. Am Abend sitzen alle beim Essen.
+  'nachtexpress_03': [
+    (null, {'salon': 'quelle_klaviertief'}),
+    ('ereignis:e_abend', {'salon': null}),
+  ],
+  // Es tickt aus einem Postsack, durch den ganzen Wagen.
+  'nachtexpress_04': [(null, {'post': 'quelle_taschenuhren'})],
+  // So laut war es in der Tatnacht nicht. Da war es still.
+  'nachtexpress_06': [
+    ('ereignis:e_ruck', {'salon': 'quelle_klavierdunkel'}),
+    ('ereignis:e_licht', {'salon': null}),
+  ],
 };
 
 /// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.
 Map<String, String?> geraeteStand(String? kapitel, bool Function(String merkmal)? weiss) => {
       for (final (merkmal, geraete) in kapitelGeraete[kapitel] ?? const <(String?, Map<String, String?>)>[])
-        if (merkmal == null || (weiss?.call(merkmal) ?? false)) ...geraete,
+        if (merkmal == null || weiss != null && merkmal.split('+').every(weiss)) ...geraete,
     };
 
 /// Akten, deren Kapitel meistens anders klingen als ihr Abend.
@@ -197,6 +222,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
   final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
   Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort, ortGilt: gilt && atmosphaere == null);
   return switch (s) {
+    Kapitelszene.erkunden || Kapitelszene.gespraech when ohneMusik.contains(ort) => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
         ? Klangbild(musik: hier ?? 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['detektei_abend', hier ?? 'detektei_spur', if (hier != null) 'detektei_spur'])

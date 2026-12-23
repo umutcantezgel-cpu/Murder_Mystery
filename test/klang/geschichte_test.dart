@@ -5,8 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/geschichte.dart';
 import 'package:mordakte/klang/klangtext.dart';
+import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte/klang/regie.dart';
+import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei;
+
+import '../party_widgets/hilfe.dart';
 
 void main() {
   test('Zu jeder Szene eines Kapitels gibt es Musik und Atmosphäre, in jeder Akte und ohne', () {
@@ -97,5 +101,26 @@ void main() {
     expect(regungVon('jemand'), regungVon('jemand'));
     expect(pulsBei(0.3), isNull);
     expect(pulsBei(1)!.tonhoehe, greaterThan(pulsBei(0.5)!.tonhoehe));
+  });
+
+  test('Im dunklen Zug hört man nur Rubys Klavier, und zwar überall', () {
+    final erreicht = {'ereignis:e_ruck'};
+    Klangbild bild(Kapitelszene s) => kapitelKlang('nachtexpress', s, kapitel: 'nachtexpress_06', wende: wendeOrt('nachtexpress_06', erreicht.contains));
+    String? klavier() => geraeteStand('nachtexpress_06', erreicht.contains)['salon'];
+    expect((bild(Kapitelszene.erkunden).musik, bild(Kapitelszene.gespraech).musik, klavier()), (null, null, 'quelle_klavierdunkel'));
+
+    final karte = TileGrid(akteDaten('nachtexpress').szenario.map);
+    final orte = Klangquellen.orte(karte, geraeteStand('nachtexpress_06', erreicht.contains));
+    double laut(String raum) {
+      final r = karte.map.rooms.firstWhere((r) => r.id == raum);
+      return Klangquellen.anStelle(karte, orte, r.x + r.w / 2, r.y + r.h / 2)['quelle_klavierdunkel']?.laut ?? 0;
+    }
+
+    expect(laut('salon'), greaterThan(0.8));
+    expect(laut('cabin8'), inInclusiveRange(0.2, laut('salon')));
+    expect(laut('baggage'), greaterThan(0.15));
+
+    erreicht.add('ereignis:e_licht');
+    expect((bild(Kapitelszene.erkunden).musik, klavier()), ('nachtexpress', null));
   });
 }

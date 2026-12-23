@@ -223,8 +223,9 @@ Bus atmoBahnsteig() {
 
 /// Der Nachtexpress steht in der Schneewehe. Kein Schienenstoß mehr, nur Wind
 /// an den Scheiben, die Heizung klopft, und zwei Abteile weiter schnarcht
-/// jemand, dem das alles recht ist.
-Bus atmoSchneezug() {
+/// jemand, dem das alles recht ist. [dunkel] ist derselbe Zug ohne Strom: Die
+/// Rohre sind kalt, und niemand schläft.
+Bus atmoSchneezug({bool dunkel = false}) {
   final n = _n(43), z = KlangZufall(1429);
   final boe = RingKurve(z, n, 8), fein = RingKurve(z, n, 26);
   double zug(int i) => math.pow(boe.bei(i), 1.7).toDouble();
@@ -244,6 +245,7 @@ Bus atmoSchneezug() {
   final innen = Bus(n);
   // Dampfheizung: Das Rohr klopft, wird schneller, seufzt.
   for (final (ab, zahl, lage) in const [(5.6, 6, -0.6), (18.9, 4, -0.5), (33.7, 8, -0.65)]) {
+    if (dunkel) break;
     var t = ab;
     for (var k = 0; k < zahl; k++) {
       innen.mische(_schlag(0.5, [(412, 0.5, 0.28), (1034, 0.35, 0.2), (1890, 0.18, 0.12), (3020, 0.08, 0.08)]), _n(t), g: 0.07 * (0.5 + 0.5 * z.naechste()), lage: lage);
@@ -255,7 +257,7 @@ Bus atmoSchneezug() {
     innen.mische(_knarren(z, d, f), _n(ab), g: 0.07, lage: l);
   }
   // Schnarchen: ein Zug ein, ein Seufzer aus.
-  for (var t = 1.4; t < 38; t += 4.6 + 0.3 * z.naechste()) {
+  for (var t = 1.4; t < 38 && !dunkel; t += 4.6 + 0.3 * z.naechste()) {
     if (t > 21 && t < 27) continue;
     final p = Float64List(_n(2.9)), f = Filter.band(330, q: 1.6), g = Filter.band(760, q: 2), aus = Filter.band(620, q: 0.8);
     var ph = 0.0;
@@ -270,7 +272,7 @@ Bus atmoSchneezug() {
   innen.filtere([() => Filter.tief(3200)]);
   b.addiere(innen);
   b.addiere(Raum.zimmer().hall(innen), 0.5);
-  return _fertig(b, -30);
+  return _fertig(b, dunkel ? -34 : -30);
 }
 
 /// Regie und Tonkabine: Röhren brummen, Lüfter drehen, eine Bandspule eiert.

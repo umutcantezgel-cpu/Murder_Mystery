@@ -222,8 +222,8 @@ def kapitel(repo, arbeit, *nur):
         if nur and k['id'] not in nur:
             continue
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
-        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, in diesem Ereignis oder an dieser Stelle anders.
-        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen') for x in k.get(art, ()) if x['id'] == name.split('@')[1]
+        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders.
+        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1]
                      for _, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0]}
         t = {}
         for wo, wer, text, partner, davor in mit_umfeld(k):
@@ -281,6 +281,7 @@ AUSSPRACHE = {
     'Lounge': 'Laundsch', 'Hotellounge': 'Hotellaundsch', 'Jukebox': 'Dschuhkbox',
     # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
     'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
+    'Curie': 'Küri', 'Mademoiselle': 'Madmoasell', 'Claudine': 'Klodine', 'Jazz': 'Dschäss', 'Doc': 'Dock',
     'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
 # Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.

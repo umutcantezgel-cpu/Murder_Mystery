@@ -56,7 +56,7 @@ class Klangquellen {
 
   /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
   /// Filmmusik, siehe [Klang.ortsklaenge].
-  static const musik = {'quelle_jukebox', 'quelle_grammophon'};
+  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel'};
 
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
@@ -99,6 +99,10 @@ class Klangquellen {
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
   static const reichweite = 7.5;
+
+  /// Schleifen, die man im ganzen Haus hört, und wie weit. Ruby spielt im
+  /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt.
+  static const weit = {'quelle_klavierdunkel': 40.0};
 
   /// Was hinter einer Wand noch ankommt.
   static const hinterWand = 0.28;
@@ -162,12 +166,12 @@ class Klangquellen {
   static Map<String, Ortsklang> anStelle(TileGrid karte, List<(String, double, double)> orte, double x, double y) {
     final erg = <String, Ortsklang>{};
     for (final (name, qx, qy) in orte) {
-      final dx = qx - x, dy = qy - y, weg = math.sqrt(dx * dx + dy * dy);
+      final dx = qx - x, dy = qy - y, bis = weit[name], weg = math.sqrt(dx * dx + dy * dy) * (bis == null ? 1 : reichweite / bis);
       if (weg >= reichweite) continue;
       // Nah fast gleich laut, danach fällt es wie im Raum ab und endet weich.
       final rest = 1 - weg / reichweite;
       var laut = rest * math.min(1, 2.2 / (0.9 + weg));
-      if (!karte.lineOfSight(x, y, qx, qy)) laut *= hinterWand;
+      if (!karte.lineOfSight(x, y, qx, qy)) laut *= bis == null ? hinterWand : 0.6;
       if (laut < 0.02 || laut <= (erg[name]?.laut ?? 0)) continue;
       // Rechts auf dem Schirm liegt, was nach x wächst und nach y fällt.
       erg[name] = (laut: laut, lage: ((dx - dy) / 7).clamp(-0.7, 0.7));
