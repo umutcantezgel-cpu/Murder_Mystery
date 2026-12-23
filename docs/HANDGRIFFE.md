@@ -282,6 +282,40 @@ in Frage kommen: Bei derselben Person laufen die Linien über die Naht weiter.
 | `keine` | `true`: „Keine davon“ steht zur Wahl. Kommt von selbst, wenn die Stimme nicht in der Reihe ist |
 | `loesung` | sonst `anruf.wer`; `-` heißt, keine davon stimmt |
 
+## `tischordnung`: wer sitzt neben wem
+
+Eine Tafel von oben, die Gäste stehen darunter. Man zieht jeden auf einen Stuhl oder tippt
+erst den Gast an, dann den Stuhl. Auf dem Blatt daneben bekommt jeder erfüllte Wunsch
+sofort einen Haken. Stimmt alles, gehen die Kerzen an.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `grund` | wie oben |
+| `oben`, `unten`, `links`, `rechts` | Stühle je Seite, links und rechts höchstens einer. Gezählt wird im Uhrzeigersinn, oben links ist 0 |
+| `gaeste` | `id`, dazu `name`, wenn es keine Person des Kapitels ist (`du` ist die Detektivin oder der Detektiv) |
+| `marken` | Schilder am Tisch: `id`, `name`, `bei` (Stühle, zu denen sie gehören) |
+| `regeln` | `text` und `art` mit `wer`: `neben`, `nicht` (nicht nebeneinander), `gegenueber`, `zwischen` (der erste zwischen den beiden anderen), `bei` und `nichtbei` (Gast, Marke) |
+| `loesung` | Stuhl je Gast. Im Drehbuch rechnet `bauen.py` sie aus und meldet, wenn es mehr als eine gibt |
+
+Im Drehbuch: `+gast petersen`, `+gast teller` mit `# Der freie Teller`, `+marke tuer bei=5,6`
+mit `# Tür`, `+regel neben=petersen,marlies` und darunter der Wunsch in einem Satz.
+
+## `wenden`: Karten in die Hand nehmen und umdrehen
+
+Karten liegen auf dem Tisch, zu lesen ist nur die Vorderseite. Antippen nimmt eine in die
+Hand, Ziehen dreht sie. Dass es eine Rückseite gibt, sagt das Spiel nicht: Wer zögert, sieht
+nach einer Weile die Kante zucken. Fertig ist man, wenn jede Rückseite gelesen ist.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `grund` | wie oben |
+| `karten` | `vorn` und `hinten` (Zeilen mit Umbruch), `name` (wem sie gehört), `dazu` (Bemerkung, solange man die Vorderseite sieht), `farbe` |
+| `karten.hand` | so viele letzte Zeilen der Rückseite sind mit der Hand geschrieben, `-1`: die ganze Karte, dann auch liniert |
+| `karten.tinte`, `karten.gesicht` | Farbe der Handschrift; unten auf der Rückseite lacht ein gemaltes Gesicht |
+
+Im Drehbuch: `+karte farbe=b9d6ea hand=1` mit `# Name`, den Zeilen der Vorderseite,
+`! ` für jede Zeile der Rückseite und `> ` für die Bemerkung.
+
 ## `funk`: am Funkgerät suchen und mitschreiben
 
 Im Rauschen liegen Stimmen und Morsezeichen. Je näher man einem Sender kommt, desto

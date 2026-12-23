@@ -70,6 +70,7 @@
   "blue_palm_07",
   "blue_palm_08",
   "blue_palm_09",
+  "geschichte_08",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -850,6 +851,17 @@
     "en": "The bridge is down, the sky has been washed, and somebody is waiting by the pool. She has said until when."
    },
    "minuten": 50
+  },
+  "geschichte_08": {
+   "titel": {
+    "de": "Ein Teller mehr",
+    "en": "One More Plate"
+   },
+   "untertitel": {
+    "de": "Heiligabend, sechs Uhr. Die Suppe ist fertig, und im ganzen Haus geht keine Tür auf.",
+    "en": "Christmas Eve, six o’clock. The soup is ready, and not a single door in the building opens."
+   },
+   "minuten": 125
   },
   "abendfrieden_01": {
    "titel": {
@@ -1729,6 +1741,14 @@
   "bp_koffer_weg": "blue_palm_09",
   "bp_seite_marcy": "blue_palm_09",
   "buch_lenz_zwei": "blue_palm_09",
+  "a8_zehnte": "geschichte_08",
+  "a8_umgedreht": "geschichte_08",
+  "a8_station": "geschichte_08",
+  "a8_teller": "geschichte_08",
+  "a8_frank_bild": "geschichte_08",
+  "a8_live": "geschichte_08",
+  "a8_versprochen": "geschichte_08",
+  "a8_ich_schon": "geschichte_08",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
@@ -1853,6 +1873,8 @@
   "gefaengnis",
   "gefaengnis_heute",
   "gefaengnis_kairo",
+  "hanghaus",
+  "haus",
   "museum",
   "paris",
   "tauwetter",

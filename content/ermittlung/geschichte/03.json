@@ -85,7 +85,9 @@
     "hat": "none",
     "build": "small",
     "outfit": "suit",
-    "gender": "m"
+    "gender": "m",
+    "clothing": "Kapuzenpulli",
+    "feature": "bartlos"
    }
   },
   {
@@ -2395,7 +2397,7 @@
     "licht": "dunkel",
     "dinge": [
      {
-      "was": "blatt",
+      "was": "brief",
       "x": 50,
       "y": 50,
       "gross": 2.2
