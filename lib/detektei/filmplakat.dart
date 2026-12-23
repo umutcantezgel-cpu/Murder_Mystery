@@ -92,15 +92,17 @@ class Plakatfiguren extends StatelessWidget {
   final String akte;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/plakate/$akte.webp',
-    fit: BoxFit.contain,
-    alignment: Alignment.bottomCenter,
-    gaplessPlayback: true,
-    excludeFromSemantics: true,
-    filterQuality: FilterQuality.medium,
-    errorBuilder: (_, _, _) => const SizedBox.shrink(),
-  );
+  Widget build(BuildContext context) => akte.isEmpty
+      ? const SizedBox.shrink()
+      : Image.asset(
+          'assets/plakate/$akte.webp',
+          fit: BoxFit.contain,
+          alignment: Alignment.bottomCenter,
+          gaplessPlayback: true,
+          excludeFromSemantics: true,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        );
 }
 
 /// Die Bilder, die ein Plakat braucht: Wer es abseits des Bildschirms zeichnet, lädt sie vorher.
@@ -284,7 +286,5 @@ String aktenmarke(L l, AkteInfo a, int index) =>
     [l.start_akte_nummer(akteNummer(index)), if (a.minRollen != null && a.maxRollen != null) l.detektei_personen(a.minRollen!, a.maxRollen!)].join('  ·  ');
 
 /// Ton und Besetzung einer Akte („Noir  ·  4 bis 8 Personen“).
-String aktenAngaben(L l, AkteInfo a) => [
-      if (a.ton.isNotEmpty) akteTonText(l, a.ton),
-      if (a.minRollen != null && a.maxRollen != null) l.detektei_personen(a.minRollen!, a.maxRollen!),
-    ].join('  ·  ');
+String aktenAngaben(L l, AkteInfo a) =>
+    [if (a.ton.isNotEmpty) akteTonText(l, a.ton), if (a.minRollen != null && a.maxRollen != null) l.detektei_personen(a.minRollen!, a.maxRollen!)].join('  ·  ');
