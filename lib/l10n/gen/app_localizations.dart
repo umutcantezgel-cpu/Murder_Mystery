@@ -6351,6 +6351,12 @@ abstract class L {
   /// **'Anhalten'**
   String get aussage_halt;
 
+  /// Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Kostprobe anhören'**
+  String get kostprobe_hoeren;
+
   /// Karte: ein anderes Gerät liest vor
   ///
   /// In de, this message translates to:

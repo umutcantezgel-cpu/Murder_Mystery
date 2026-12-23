@@ -3679,6 +3679,9 @@ class LDe extends L {
   String get aussage_halt => 'Anhalten';
 
   @override
+  String get kostprobe_hoeren => 'Kostprobe anhören';
+
+  @override
   String get vorleser_titel => 'Vorlesen';
 
   @override

@@ -2514,6 +2514,10 @@
   "@aussage_halt": {
     "description": "Knopf am Vernehmungsprotokoll, während die Figur spricht"
   },
+  "kostprobe_hoeren": "Kostprobe anhören",
+  "@kostprobe_hoeren": {
+    "description": "Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends"
+  },
   "vorleser_titel": "Vorlesen",
   "@vorleser_titel": {
     "description": "Karte: ein anderes Gerät liest vor"

@@ -45,6 +45,11 @@ class Aufnahmen {
   String? datei(String akte, String kennung, String text) =>
       _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? '$_ordner/${_platz(akte)}/${kennung.replaceAll('.', '-')}.ogg' : null;
 
+  /// Aufnahme des Bausteins [kennung], gleich zu welchem Wortlaut. Nur für
+  /// Stellen, die keinen Text dazu zeigen (Kostprobe).
+  String? vorhanden(String akte, String kennung) =>
+      _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? '$_ordner/${_platz(akte)}/${kennung.replaceAll('.', '-')}.ogg' : null;
+
   /// Prüfsumme eines Textes. Bleibt unter 2^53 und rechnet damit auch im
   /// Browser genau; dieselbe Rechnung steht in der Werkstatt.
   static int pruefsumme(String text) {

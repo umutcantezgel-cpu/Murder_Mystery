@@ -93,6 +93,15 @@ class Klang {
     }
   }
 
+  /// Wartet kurz auf die Tonausgabe: Im Web startet sie erst mit der ersten
+  /// Berührung, und die kann schon der Tipp auf einen Hörknopf sein.
+  Future<bool> wirdBereit() async {
+    for (var i = 0; _gestartet && !_bereit && i < 30; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    return _bereit;
+  }
+
   Future<void> _hochfahren() async {
     try {
       final s = SoLoud.instance;
