@@ -85,6 +85,9 @@ class _Spieler {
 
   String _text(String schluessel) => _ui[schluessel] ?? (throw StateError('Unbekannter Text $schluessel'));
 
+  /// Am schmalen Handy steht statt der Beschriftung nur das Symbol da.
+  Finder _pauseKnopf() => _knopf(_l.abend_pause).evaluate().isEmpty ? find.byTooltip(_l.abend_pause) : _knopf(_l.abend_pause);
+
   Finder _knopf(String text) => find.byWidgetPredicate((w) => w is MKnopf && w.text == text && w.onPressed != null, description: 'Knopf $text');
 
   Finder _kennung(String anfang, [String ende = '']) => find.byWidgetPredicate(
@@ -171,9 +174,10 @@ class _Spieler {
     final verdaechtige = [
       for (final f in (jsonDecode(await inhalte(rootBundle).loadString('$_akte/figuren.json')) as Map)['figuren'] as List) (f as Map)['name'] as String,
     ];
-    const nurEinmal = {'name', 'detektei', 'rollen', 'einleitung', 'zur-ermittlung', 'folgen', 'zur-gruppenwahl', 'wurf', 'karte-frage', 'naechste-runde', 'zur-anklage', 'anklage-sicher', 'weiter'};
+    const nurEinmal = {'name', 'pause', 'pause-oeffnen', 'detektei', 'rollen', 'einleitung', 'zur-ermittlung', 'folgen', 'zur-gruppenwahl', 'wurf', 'karte-frage', 'naechste-runde', 'zur-anklage', 'anklage-sicher', 'weiter'};
     final erkundenAnfang = _l.karten_erkunden('').trimRight();
     var erkundet = false;
+    var pausiert = false;
     var fertig = false;
     // Name fürs Bild, was zu sehen sein muss, was dann geschieht.
     final schritte = <(String, Finder Function(), Future<void> Function()?)>[
@@ -187,6 +191,9 @@ class _Spieler {
       ('diashow', () => _knopf(_l.party_intro_naechstes), null),
       ('einleitung', () => _knopf(_text('ui.intro.weiter')), null),
       ('zur-ermittlung', () => _knopf(_text('ui.runde.weiter')), null),
+      // Einmal in die Pause und zurück, wie jemand, der kurz zur Tür muss. Sie steht über allem, darum zuerst suchen.
+      ('pause', () => _knopf(_l.abend_abbrechen_nein), null),
+      ('pause-oeffnen', () => pausiert || _knopf(_l.party_zug_werfen).evaluate().isEmpty ? _nichts : _pauseKnopf(), () async => pausiert = true),
       ('befragung', () => _kennung('befragung-frage-', '-0'), null),
       ('befragung-wahl', () => _kennung('befragung-waehlen-'), null),
       ('folgen', () => _knopf(_l.einfluss_folgen_weiter), null),
