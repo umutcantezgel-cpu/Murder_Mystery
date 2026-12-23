@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/belohnung_seite.dart';
+import 'package:mordakte/abend/nachspiel_blatt.dart';
 import 'package:mordakte/abend/online/beitreten_seite.dart';
 import 'package:mordakte/abend/online/gast_seite.dart';
 import 'package:mordakte/abend/online/gastgeber_lobby.dart';
@@ -20,20 +21,38 @@ import 'package:mordakte/abend/online/gastgeber_wartet.dart';
 import 'package:mordakte/abend/online/online_halter.dart';
 import 'package:mordakte/abend/online/qr_bild.dart';
 import 'package:mordakte/detektei/akten.dart';
+import 'package:mordakte/detektei/druckmappe_seite.dart';
 import 'package:mordakte/detektei/sammlung_seite.dart';
 import 'package:mordakte/karten/deck_seite.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/karten/widgets/karten_ansicht.dart';
 import 'package:mordakte/karten/widgets/karten_schau.dart';
 import 'package:mordakte/meta/meta_store.dart';
-import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
+import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/tagesfall/tagesfall.dart';
+import 'package:mordakte/tagesfall/tagesfall_seite.dart';
+import 'package:mordakte/tagesfall/tagesfall_zettel.dart';
+import 'package:mordakte/abend/online/online_teile.dart' show CodeKacheln;
+import 'package:mordakte/abend/pause.dart' show PauseBild;
+import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
+import 'package:mordakte/geraet/umzug_bild.dart';
+import 'package:mordakte/geraet/umzug_seite.dart';
+import 'package:mordakte/klang/aufnahmen.dart';
+import 'package:mordakte/klang/klangpult.dart';
+import 'package:mordakte/party/bildschirme/ermittlungsbogen.dart' show zeigeErmittlungsbogen;
+import 'package:mordakte/party/bildschirme/notizbuch.dart';
+import 'package:mordakte/party/kammer_laden.dart' show kammerInhaltLaden;
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
+import 'package:mordakte/recht/recht_seite.dart';
 import 'package:mordakte/ui/screens/profile_screen.dart';
+import 'package:mordakte_netz/io.dart' show PhoenixAttrappe;
+import 'package:mordakte_netz/mordakte_netz.dart' show RelayParameter;
 import 'package:mordakte_core/runden.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/abend/online_hilfe.dart';
-import '../../test/party_widgets/hilfe.dart' show akteDaten;
+import '../../test/party_widgets/hilfe.dart' show akteDaten, neueSitzung, spieleBis;
 import '../../test/schriften.dart';
 
 const _geraete = {'handy': Size(390, 844), 'tablet': Size(820, 1180), 'pc': Size(1600, 900)};
@@ -243,6 +262,173 @@ void main() {
           await t.pump(const Duration(milliseconds: 50));
         }
         await t.pump(const Duration(milliseconds: 600));
+      }
+
+      // „Spielstand übertragen“ gegen ein Relais auf diesem Rechner.
+      if (will('umzug')) {
+        HttpOverrides.global = null;
+        final attrappe = (await t.runAsync(PhoenixAttrappe.starten))!;
+        final relay = RelayParameter(url: attrappe.url, schluessel: attrappe.schluessel);
+        Future<void> tippe(String text) async {
+          await t.ensureVisible(find.text(text));
+          await t.runAsync(() => t.tap(find.text(text)));
+          await t.pump();
+        }
+
+        await bild('umzug', (_) => UmzugSeite(relay: relay));
+        await bild('umzug-code', (_) => UmzugSeite(relay: relay), vorher: () async {
+          await tippe('Code zeigen');
+          await warteAuf(find.byType(CodeKacheln));
+        });
+        await bild('umzug-tippen', (_) => UmzugSeite(key: UniqueKey(), relay: relay), vorher: () async {
+          await tippe('Code eingeben');
+          await t.enterText(find.byKey(const ValueKey('umzug-code')), 'k7r');
+          await t.pump(const Duration(milliseconds: 400));
+        });
+        Widget geraete(double anteil) => Builder(builder: (context) => Scaffold(body: UmzugBild(alt: detektivAussehen(meta), neu: detektivAussehen(meta), anteil: anteil, unterwegs: true)));
+        await bild('umzug-bild', (_) => geraete(0.55));
+        await t.pumpWidget(const SizedBox());
+        await t.runAsync(attrappe.schliessen);
+        await t.pump(const Duration(seconds: 30));
+      }
+      await bild('recht', (_) => const RechtSeite());
+      Widget ueber(Widget oben) => AkteThema(
+        akte: 'schlosskeller',
+        child: Scaffold(
+          body: Stack(
+            fit: StackFit.expand,
+            children: [const Kulissenbild(akte: 'schlosskeller', bild: 2), oben],
+          ),
+        ),
+      );
+      await bild('pause', (_) => ueber(const PauseBild(solo: true)));
+      await bild('pause-unten', (_) => ueber(const PauseBild(solo: true)), rollen: 700);
+      await bild('dialog', (_) => ueber(ColoredBox(
+        color: const Color(0xC7000000),
+        child: MKarteikartenDialog(
+          titel: 'Abend abbrechen?',
+          text: 'Der Abend endet hier, es gibt keine Belohnung. Er lässt sich danach nicht fortsetzen.',
+          aktionen: [MKnopf(text: 'Weiterspielen', art: MKnopfArt.zweit, onPressed: () {}), MKnopf(text: 'Abend abbrechen', art: MKnopfArt.gefahr, onPressed: () {})],
+        ),
+      )));
+
+      if (will('druckmappe')) {
+        await bild('druckmappe', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'schlosskeller'));
+        await bild('druckmappe-unten', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'schlosskeller'), rollen: 620);
+        await bild('druckmappe-dateien', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'schlosskeller'), vorher: () async {
+          await t.tap(find.text('Druckmappe vorbereiten'));
+          for (var i = 0; i < 6; i++) {
+            await t.pump(const Duration(milliseconds: 200));
+          }
+        });
+        await bild('druckmappe-fall', (_) => DruckmappeSeite(key: UniqueKey(), akteId: 'blue_palm'), rollen: groesse.width < 1100 ? 620 : 0);
+        await t.pumpWidget(const SizedBox());
+      }
+      if (will('nachspiel')) {
+        AbendErgebnis abend(String pfad, bool richtig) =>
+            AbendErgebnis(akte: 'schlosskeller', salz: pfad, spielerId: 'me', rolle: 'klasse:forensic', pfad: pfad, anklageRichtig: richtig, ende: richtig ? 'ende_meister' : 'ende_falsch');
+        await t.runAsync(() async {
+          final katalog = await kartenBereit(meta);
+          for (final (pfad, richtig) in [('fatma', true), ('olli', true), ('ahmet', false)]) {
+            meta.verbucheAbend(abendId: 'n$pfad', ergebnis: abend(pfad, richtig), katalog: katalog);
+          }
+        });
+        Widget seite(Widget w) => Scaffold(body: MRahmen(child: w));
+        await bild('nachspiel', (_) => seite(WahrheitenBlatt(key: UniqueKey(), akte: 'schlosskeller')));
+        await bild('nachspiel-offen', (_) => seite(WahrheitenBlatt(key: UniqueKey(), akte: 'schlosskeller')), vorher: () async {
+          await t.tap(find.byKey(const ValueKey('wahrheit-fatma')));
+          for (var i = 0; i < 8; i++) {
+            await t.pump(const Duration(milliseconds: 200));
+          }
+        });
+        await bild('nachspiel-ende', (_) => seite(AbendNachspiel(key: UniqueKey(), ergebnis: abend('olli', true))));
+        await bild('nachspiel-zu', (_) => seite(AbendNachspiel(key: UniqueKey(), ergebnis: abend('ahmet', false))));
+        await t.pumpWidget(const SizedBox());
+      }
+      if (will('tagesfall')) {
+        Tagesfall.jetzt = () => DateTime(2027, 1, 10);
+        Future<void> waehle(int i) async {
+          final z = find.byKey(ValueKey('zeuge-$i'));
+          await t.ensureVisible(z);
+          await t.pump();
+          await t.tap(z);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 600));
+        }
+
+        final alle = (await t.runAsync(Tagesfall.laden))!;
+        final heute = Tagesfall.fuer(alle, Tagesfall.heute);
+        void woche() {
+          for (final (i, e) in [2, 1, 0, 2].indexed) {
+            meta.setzeTagesfall(Tagesfall.kennung(Tagesfall.vor(i + 1)), Tagesfall.fuer(alle, Tagesfall.vor(i + 1)).id, e);
+          }
+        }
+
+        woche();
+        await bild('tagesfall-zettel', (_) => const Scaffold(body: Center(child: SizedBox(width: 390, child: SingleChildScrollView(child: TagesfallZettel())))));
+        await bild('tagesfall', (_) => TagesfallSeite(key: UniqueKey()));
+        await bild('tagesfall-wahl', (_) => TagesfallSeite(key: UniqueKey()), vorher: () => waehle((heute.loesung + 1) % 3));
+        await bild('tagesfall-hinweis', (_) => TagesfallSeite(key: UniqueKey()), vorher: () async {
+          final falsch = (heute.loesung + 1) % 3;
+          await waehle(falsch);
+          await t.tap(find.text('${heute.personen[falsch].name} beschuldigen'));
+          await t.pump();
+          await waehle(heute.loesung);
+        });
+        await t.pumpWidget(const SizedBox());
+        meta.setzeTagesfall(Tagesfall.kennung(Tagesfall.heute), heute.id, 1);
+        await bild('tagesfall-geloest', (_) => TagesfallSeite(key: UniqueKey()), vorher: () async {
+          await t.ensureVisible(find.byKey(const ValueKey('tagesfall-aufloesung')));
+          await t.pump();
+        });
+        await t.pumpWidget(const SizedBox());
+      }
+      if (will('notizbuch') || will('bogen')) {
+        final s = neueSitzung(rollen: 6, solo: true);
+        spieleBis(s, PartyPhase.anklage);
+        Widget seite(Widget w) => AkteThema(akte: 'schlosskeller', child: w);
+        Future<void> tippe(Finder f) async {
+          await t.ensureVisible(f);
+          await t.pump();
+          await t.tap(f);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 600));
+        }
+
+        await bild('notizbuch', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)));
+        await bild('notizbuch-person', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)), vorher: () => tippe(find.byKey(ValueKey('notiz-person-${s.kernverdaechtige[1]}'))));
+        if (groesse.width < 1100) {
+          await bild('notizbuch-funde', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)), vorher: () => tippe(find.text('Funde')));
+          await bild('notizbuch-wuerfe', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)), vorher: () => tippe(find.text('Würfe')));
+        }
+        await bild('bogen', (_) => seite(Builder(builder: (c) => Center(child: MKnopf(text: 'auf', onPressed: () => zeigeErmittlungsbogen(c, s))))), vorher: () async {
+          await tippe(find.text('auf'));
+          if (s.bogenGestrichen.isEmpty) await tippe(find.byKey(ValueKey('bogen-name-${s.kernverdaechtige[2]}')));
+        });
+        await t.pumpWidget(const SizedBox());
+      }
+      if (will('klangpult')) {
+        final heft = (await t.runAsync(kammerInhaltLaden))!.erzaehlerheft;
+        await t.runAsync(Aufnahmen.instanz.laden);
+        Widget pult(BuildContext _) => AkteThema(akte: 'schlosskeller', child: KlangpultSeite(key: UniqueKey(), akte: 'schlosskeller', heft: heft, detektiv: 'w'));
+        Future<void> tippe(Finder f) async {
+          await t.ensureVisible(f);
+          await t.pump();
+          await t.tap(f);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 500));
+        }
+
+        await bild('klangpult', pult);
+        await bild('klangpult-tat', pult, vorher: () => tippe(find.byKey(const ValueKey('pult-schritt-2'))));
+        await bild('klangpult-runde', pult, vorher: () => tippe(find.byKey(const ValueKey('pult-schritt-6'))));
+        await bild('klangpult-tasten', pult, vorher: () async {
+          await tippe(find.byKey(const ValueKey('pult-schritt-4')));
+          final r = find.text('Geräusche');
+          if (r.evaluate().length == 1) await tippe(r);
+          await tippe(find.text('Donner'));
+        });
+        await t.pumpWidget(const SizedBox());
       }
 
       final karte = find.byType(KartenBlick);

@@ -221,6 +221,8 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text(l.online_verlassen_titel), findsOneWidget);
     expect(find.text(l.online_verlassen_ja), findsOneWidget);
+    await tester.ensureVisible(find.text(l.online_verlassen_nein));
+    await tester.pump();
     await tester.tap(find.text(l.online_verlassen_nein));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));

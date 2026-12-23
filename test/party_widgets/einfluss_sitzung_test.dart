@@ -467,7 +467,8 @@ void main() {
     expect(s.momentGezogen('ahmet'), isTrue);
     expect(s.verdeckt, isNull);
     expect(find.byType(MomentBildschirm), findsNothing);
-    expect(find.text(momentTexte(t.element(find.byType(RundeBildschirm))).moment_zeile('fertig')), findsOneWidget);
+    final fertig = momentTexte(t.element(find.byType(RundeBildschirm))).moment_fertig;
+    expect(find.descendant(of: find.byKey(const ValueKey('moment-ahmet')), matching: find.text(fertig)), findsOneWidget);
   });
 
   group('Einrichtung', () {

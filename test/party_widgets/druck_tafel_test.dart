@@ -141,6 +141,12 @@ Future<void> _tippeUndWarte(WidgetTester t, Finder knopf, bool Function() fertig
 
 const _teile = ['spielleitung', 'detektivbogen', 'rollenhefte', 'fassungen', 'stimmkarten', 'indizkarten', 'umschlaege', 'aufloesung'];
 
+/// Steht [a] vor [b]: links daneben oder, wenn beide nicht in eine Zeile passen, darüber?
+bool _vorn(WidgetTester t, Finder a, Finder b) {
+  final x = t.getRect(a), y = t.getRect(b);
+  return x.bottom <= y.top || (x.right <= y.left && x.top < y.bottom);
+}
+
 void main() {
   testWidgets('ohne Druck und ohne Druckspiel-Akte gibt es keine Druckfassung', (t) async {
     final s = _sitzung(druck: false);
@@ -222,8 +228,7 @@ void main() {
     expect(browser.angeboten, isEmpty);
     expect(laden, findsOneWidget);
     expect(teilen, findsOneWidget);
-    final a = t.getTopLeft(laden), b = t.getTopLeft(teilen);
-    expect(a.dy < b.dy || (a.dy == b.dy && a.dx < b.dx), isTrue, reason: 'Herunterladen steht vor Teilen');
+    expect(_vorn(t, laden, teilen), isTrue, reason: 'Herunterladen steht vorn');
 
     await t.tap(teilen);
     await t.pump();
@@ -265,8 +270,7 @@ void main() {
     expect(android.angeboten, isEmpty);
     expect(laden, findsOneWidget);
     expect(teilen, findsOneWidget);
-    final a = t.getTopLeft(laden), b = t.getTopLeft(teilen);
-    expect(a.dy < b.dy || (a.dy == b.dy && a.dx < b.dx), isTrue, reason: 'Herunterladen steht vor Teilen');
+    expect(_vorn(t, laden, teilen), isTrue, reason: 'Herunterladen steht vorn');
 
     await t.tap(laden);
     await t.pump();

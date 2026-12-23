@@ -8,7 +8,7 @@ import '../meta/meta_store.dart';
 import '../meta/progression.dart';
 
 /// Kurzfassung eines Spielstands zum Vergleichen.
-typedef SpielstandInfo = ({String? name, int rang, int abende});
+typedef SpielstandInfo = ({String? name, int rang, int abende, Loadout ausruestung});
 
 /// Der ganze Spielstand als ein Text, um ihn auf ein anderes Gerät zu bringen
 /// (umzug_seite.dart).
@@ -64,7 +64,7 @@ abstract final class Spielstand {
     throw const FormatException('kein Spielstand');
   }
 
-  /// Name, Rang und Zahl der Abende in [text].
+  /// Name, Rang, Zahl der Abende und Aussehen in [text].
   static SpielstandInfo info(String text) {
     final werte = _lies(text);
     Map<String, dynamic> karte(String k) => switch (werte['$_praefix$k']) {
@@ -76,6 +76,7 @@ abstract final class Spielstand {
       name: name == null || name.isEmpty ? null : name,
       rang: rankForXp((karte('progress')['xp'] as num? ?? 0).toInt()),
       abende: karte('akten').values.fold(0, (a, s) => a + ((s as Map)['gespielt'] as num? ?? 0).toInt()),
+      ausruestung: Loadout.fromJson(karte('loadout')),
     );
   }
 

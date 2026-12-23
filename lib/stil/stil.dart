@@ -12,6 +12,7 @@ export 'mappe/blatt.dart';
 export 'mappe/foto.dart';
 export 'mappe/karteikarte.dart';
 export 'mappe/material.dart' show PapierArt;
+export 'mappe/regler.dart';
 export 'mappe/schalter.dart';
 export 'mappe/schreibmaschine.dart';
 export 'mappe/zeichen.dart';

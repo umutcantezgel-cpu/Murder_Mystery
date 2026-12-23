@@ -42,6 +42,7 @@ ThemeData buildMordakteTheme({AkteStil? akte}) {
     textTheme: base.textTheme.apply(fontFamily: MRohSchrift.text, bodyColor: f.papier, displayColor: f.papier),
     dividerTheme: DividerThemeData(color: f.linie, space: 1, thickness: 1),
     dialogTheme: DialogThemeData(
+      barrierColor: Colors.black.withValues(alpha: 0.78),
       backgroundColor: f.flaeche,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MMass.r14), side: BorderSide(color: f.linie)),
     ),

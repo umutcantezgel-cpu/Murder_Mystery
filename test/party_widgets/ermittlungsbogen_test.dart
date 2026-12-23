@@ -22,6 +22,12 @@ PartySitzung _abend(PartyPhase ziel, {bool kombinieren = false, int? runde}) {
   return s;
 }
 
+/// Die Kulisse atmet immer weiter: auf das Fenster warten, nicht auf Stillstand.
+Future<void> ruhe(WidgetTester t) async {
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 700));
+}
+
 void main() {
   test('Die Kreuze sind genau die Funde, wie auf den gedruckten Indizkarten', () {
     final s = _abend(PartyPhase.anklage);
@@ -69,18 +75,18 @@ void main() {
     expect(find.textContaining(_de.resuemee_selbst('nein')), findsOneWidget);
     await t.ensureVisible(find.byType(ErmittlungsbogenKnopf));
     await t.tap(find.byType(ErmittlungsbogenKnopf));
-    await t.pumpAndSettle();
+    await ruhe(t);
     final p = s.kernverdaechtige.first, name = s.figurName(p);
     expect(find.text(_de.bogen_hinweis_selbst('nein')), findsOneWidget);
     final feld = find.bySemanticsLabel(_de.bogen_feld(name, s.ui('ui.druck.bogen.typ.motiv')));
     await t.ensureVisible(feld);
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.tap(feld);
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.ensureVisible(find.byKey(ValueKey('bogen-name-$p')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.tap(find.byKey(ValueKey('bogen-name-$p')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(s.bogenKreuze[p], {'motiv'});
     expect(s.bogenGestrichen, {p});
     expect(find.bySemanticsLabel(_de.bogen_gestrichen(name)), findsOneWidget);
@@ -98,7 +104,7 @@ void main() {
         child: Scaffold(body: Builder(builder: (c) => MKnopf(text: 'auf', onPressed: () => zeigeErmittlungsbogen(c, s)))),
       )));
       await t.tap(find.text('auf'));
-      await t.pumpAndSettle();
+      await ruhe(t);
       expect(find.byType(ErmittlungsbogenTafel), findsOneWidget);
       expect(t.takeException(), isNull);
     });

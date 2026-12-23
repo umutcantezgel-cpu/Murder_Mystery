@@ -9460,7 +9460,7 @@ abstract class L {
   /// Noch keine Wahrheit gelöst
   ///
   /// In de, this message translates to:
-  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.'**
+  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.'**
   String wahrheit_hinweis_start(String n);
 
   /// Einige, aber nicht alle Wahrheiten gelöst
@@ -9472,19 +9472,19 @@ abstract class L {
   /// Alle Wahrheiten gelöst
   ///
   /// In de, this message translates to:
-  /// **'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.'**
+  /// **'Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.'**
   String get wahrheit_hinweis_alle;
 
   /// Akte mit nur einem Täter, noch nicht gelöst
   ///
   /// In de, this message translates to:
-  /// **'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.'**
+  /// **'Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.'**
   String get wahrheit_hinweis_eine;
 
   /// Akte mit nur einem Täter, gelöst
   ///
   /// In de, this message translates to:
-  /// **'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.'**
+  /// **'Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.'**
   String get wahrheit_hinweis_eine_offen;
 
   /// Gelöste Wahrheiten einer Akte
@@ -9514,13 +9514,13 @@ abstract class L {
   /// Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt
   ///
   /// In de, this message translates to:
-  /// **'Weglegen'**
+  /// **'Schließen'**
   String get wahrheit_weglegen;
 
   /// Für Bildschirmleser
   ///
   /// In de, this message translates to:
-  /// **'Offener Umschlag: {name}'**
+  /// **'Nachspiel: {name}'**
   String wahrheit_umschlag_offen(String name);
 
   /// Belohnungsseite: Kopf über dem Nachspiel
@@ -11856,6 +11856,60 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Eine Stimme kannst du streichen.'**
   String get handgriff_stimme_tipp_weg;
+
+  /// Klangpult: Reiter mit den Schritten des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Ablauf'**
+  String get pult_reiter_ablauf;
+
+  /// Klangpult: Knopf, der zum nächsten Schritt des Abends springt
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Schritt'**
+  String get pult_naechster;
+
+  /// Notizbuch: Filter über alle Personen
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get notizbuch_alle;
+
+  /// Notizbuch: Reiter mit den Antworten und Aussagen
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get notizbuch_aussagen;
+
+  /// Notizbuch: Reiter mit den Funden
+  ///
+  /// In de, this message translates to:
+  /// **'Funde'**
+  String get notizbuch_funde;
+
+  /// Notizbuch: Reiter mit dem Würfelprotokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Würfe'**
+  String get notizbuch_wuerfe;
+
+  /// Notizbuch: Hinweis über den Gesichtern zum Filtern
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.'**
+  String get notizbuch_filter;
+
+  /// Notizbuch: Mit gewählter Person gibt es in diesem Teil keinen Eintrag
+  ///
+  /// In de, this message translates to:
+  /// **'Zu {name} steht hier noch nichts.'**
+  String notizbuch_nichts(String name);
+
+  /// Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf einen Satz, um ihn anzustreichen.'**
+  String get tagesfall_markieren;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

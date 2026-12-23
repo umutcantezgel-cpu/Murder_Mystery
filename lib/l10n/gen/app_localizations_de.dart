@@ -5539,7 +5539,7 @@ class LDe extends L {
       '4': 'vier Leute',
       'other': '$n Leute',
     });
-    return 'In dieser Akte könnten es $_temp0 gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.';
+    return 'In dieser Akte könnten es $_temp0 gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.';
   }
 
   @override
@@ -5548,15 +5548,15 @@ class LDe extends L {
 
   @override
   String get wahrheit_hinweis_alle =>
-      'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.';
+      'Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.';
 
   @override
   String get wahrheit_hinweis_eine =>
-      'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.';
+      'Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.';
 
   @override
   String get wahrheit_hinweis_eine_offen =>
-      'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.';
+      'Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.';
 
   @override
   String wahrheit_stand(int geloest, int n) {
@@ -5573,11 +5573,11 @@ class LDe extends L {
   String get wahrheit_lesen => 'Lesen';
 
   @override
-  String get wahrheit_weglegen => 'Weglegen';
+  String get wahrheit_weglegen => 'Schließen';
 
   @override
   String wahrheit_umschlag_offen(String name) {
-    return 'Offener Umschlag: $name';
+    return 'Nachspiel: $name';
   }
 
   @override
@@ -7001,4 +7001,35 @@ class LDe extends L {
 
   @override
   String get handgriff_stimme_tipp_weg => 'Eine Stimme kannst du streichen.';
+
+  @override
+  String get pult_reiter_ablauf => 'Ablauf';
+
+  @override
+  String get pult_naechster => 'Nächster Schritt';
+
+  @override
+  String get notizbuch_alle => 'Alle';
+
+  @override
+  String get notizbuch_aussagen => 'Aussagen';
+
+  @override
+  String get notizbuch_funde => 'Funde';
+
+  @override
+  String get notizbuch_wuerfe => 'Würfe';
+
+  @override
+  String get notizbuch_filter =>
+      'Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.';
+
+  @override
+  String notizbuch_nichts(String name) {
+    return 'Zu $name steht hier noch nichts.';
+  }
+
+  @override
+  String get tagesfall_markieren =>
+      'Tippe auf einen Satz, um ihn anzustreichen.';
 }

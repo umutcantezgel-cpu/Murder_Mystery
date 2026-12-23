@@ -54,6 +54,14 @@ void main() {
 
   final vorbereiten = find.text(_de.detektei_druck_vorbereiten);
 
+  /// Jeder Schritt der Anleitung steht einmal da, die Nummer daneben.
+  void schritte(String anleitung) {
+    for (final z in anleitung.split('\n').where((z) => z.startsWith(RegExp(r'\d\. ')))) {
+      expect(find.text(z.substring(3)), findsOneWidget, reason: z);
+    }
+  }
+
+
   /// Die Tafel nach „Druckmappe vorbereiten“.
   KammerTafel tafel(WidgetTester t) => t.widget<KammerTafel>(find.byType(KammerTafel));
 
@@ -114,7 +122,7 @@ void main() {
     expect(find.textContaining('Moment'), findsNothing);
     expect(find.byType(TextField), findsNothing, reason: 'Keine Namensfelder und kein Code');
     // Der Deckel nennt die Schritte des neuen Ablaufs.
-    expect(find.text(_de.detektei_druck_hinweis), findsOneWidget);
+    schritte(_de.detektei_druck_hinweis);
     expect(_de.detektei_druck_hinweis, isNot(contains('Fall')));
     await schliessen(t, state);
   });
@@ -243,7 +251,7 @@ void main() {
     });
     final state = await oeffnen(t, Routes.druckmappeVon('blue_palm'), bereit: find.byType(DruckTafel), gaeste: gaeste, akte: 'blue_palm');
     DruckTafel tafel() => t.widget<DruckTafel>(find.byType(DruckTafel));
-    expect(find.text(_de.druckspiel_hinweis), findsOneWidget, reason: 'Der Deckel nennt die Schritte dieser Mappe');
+    schritte(_de.druckspiel_hinweis);
     expect(vorbereiten, findsNothing);
     expect(find.byType(KammerTafel), findsNothing);
 

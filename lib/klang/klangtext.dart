@@ -106,17 +106,13 @@ class KlangtextSchalter extends StatelessWidget {
     final k = Klang.instanz;
     return ValueListenableBuilder(
       valueListenable: k.alsText,
-      builder: (context, an, _) => Row(
-        children: [
-          Expanded(child: ExcludeSemantics(child: Text(l.ton_als_text, style: MPapierSchrift.text))),
-          MSchalter(
-            wert: an,
-            onChanged: (w) => unawaited(k.setzeAlsText(w)),
-            semantik: l.ton_als_text,
-            symbolAn: Icons.closed_caption_rounded,
-            symbolAus: Icons.closed_caption_disabled_rounded,
-          ),
-        ],
+      builder: (context, an, _) => MSchalterZeile(
+        text: l.ton_als_text,
+        wert: an,
+        onChanged: (w) => unawaited(k.setzeAlsText(w)),
+        semantik: l.ton_als_text,
+        symbolAn: Icons.closed_caption_rounded,
+        symbolAus: Icons.closed_caption_disabled_rounded,
       ),
     );
   }

@@ -63,7 +63,7 @@ class _ResuemeeBildschirmState extends State<ResuemeeBildschirm> {
       ('ui.resuemee.fach_gruppe', _bausteinVon('resuemee.gruppe.')),
       ('ui.resuemee.fach_rest', rest),
       ('ui.resuemee.fach_lage', _bausteinVon('resuemee.lage.')),
-    ].where((f) => f.$2.isNotEmpty).toList();
+    ].where((f) => f.$2.isNotEmpty || s.kombinieren && f.$1 == 'ui.resuemee.fach_rest').toList();
     // „Dein Moment“ (Finale „Änderungen“ 7): Kommen wartende Funde jetzt dazu, steht `einfluss.wieder` vorn.
     final wieder = [for (final k in s.erzaehler) if (k == 'einfluss.wieder') k];
     final kennungen = [...wieder, for (final (_, k) in faecher) ...k];

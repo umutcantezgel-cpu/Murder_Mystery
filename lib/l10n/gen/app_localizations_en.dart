@@ -5524,7 +5524,7 @@ class LEn extends L {
       '4': 'four people',
       'other': '$n people',
     });
-    return 'In this case it could have been any of $_temp0. Who did it changes from evening to evening. There is an envelope here for each of them, with the epilogue inside. It opens as soon as you accuse the right person.';
+    return 'In this case it could have been $_temp0. Who it was changes from evening to evening. Each of them has an epilogue here. It opens as soon as you accuse the right person.';
   }
 
   @override
@@ -5533,15 +5533,15 @@ class LEn extends L {
 
   @override
   String get wahrheit_hinweis_alle =>
-      'All the envelopes are open. Nobody knows more about this case than you do.';
+      'All the epilogues are open. Nobody knows more about this case.';
 
   @override
   String get wahrheit_hinweis_eine =>
-      'This envelope tells you what happened next. It opens as soon as you accuse the right person.';
+      'This is what happened afterwards. The epilogue opens as soon as you accuse the right person.';
 
   @override
   String get wahrheit_hinweis_eine_offen =>
-      'The envelope is open. Tap it to put the letter on the table.';
+      'The epilogue is open. Tap the picture to read it.';
 
   @override
   String wahrheit_stand(int geloest, int n) {
@@ -5558,11 +5558,11 @@ class LEn extends L {
   String get wahrheit_lesen => 'Read';
 
   @override
-  String get wahrheit_weglegen => 'Put away';
+  String get wahrheit_weglegen => 'Close';
 
   @override
   String wahrheit_umschlag_offen(String name) {
-    return 'Open envelope: $name';
+    return 'Epilogue: $name';
   }
 
   @override
@@ -6974,4 +6974,34 @@ class LEn extends L {
 
   @override
   String get handgriff_stimme_tipp_weg => 'You can cross one voice off.';
+
+  @override
+  String get pult_reiter_ablauf => 'Evening';
+
+  @override
+  String get pult_naechster => 'Next step';
+
+  @override
+  String get notizbuch_alle => 'All';
+
+  @override
+  String get notizbuch_aussagen => 'Statements';
+
+  @override
+  String get notizbuch_funde => 'Finds';
+
+  @override
+  String get notizbuch_wuerfe => 'Rolls';
+
+  @override
+  String get notizbuch_filter =>
+      'Tap a face to read only what that person says or what concerns them.';
+
+  @override
+  String notizbuch_nichts(String name) {
+    return 'Nothing about $name here yet.';
+  }
+
+  @override
+  String get tagesfall_markieren => 'Tap a sentence to highlight it.';
 }

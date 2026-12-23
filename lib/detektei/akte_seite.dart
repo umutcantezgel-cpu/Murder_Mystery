@@ -23,7 +23,7 @@ import 'schreibtisch.dart' show GanzeWorte;
 /// - Oben (am PC links) Schriftzug, Untertitel, Angaben und das bisherige Ergebnis.
 /// - „Personen“: das Opfer und die Besetzung wie im Vorspann.
 /// - „Die Lage“: Stimmung, Schauplatz, Anlass, Zeitpunkt.
-/// - „Vier Wahrheiten“: ein Umschlag je möglichem Täter, offen nur für gelöste ([WahrheitenBlatt]).
+/// - „Vier Wahrheiten“: ein Ende je möglichem Täter, offen nur für gelöste ([WahrheitenBlatt]).
 ///
 /// Alles andere stammt aus öffentlichen Feldern ([AkteAuszug]); kein Blatt verrät,
 /// wer als Täter in Frage kommt. Unten führt der Weg in den Assistenten, bei
@@ -129,7 +129,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                                 if (a.personen.isNotEmpty || a.opfer != null) ...[SizedBox(height: breit ? MMass.s4 : MMass.s32), _PersonenBlatt(auszug: a)],
                                 if (lage != null) ...[const SizedBox(height: 44), _LageBlatt(lage: lage)],
                                 ?vorher,
-                                WahrheitenBlatt(akte: akte.id, siegel: akteSigel(akte)),
+                                WahrheitenBlatt(akte: akte.id),
                                 GastgeberZettel(akte: akte.id),
                               ],
                             );

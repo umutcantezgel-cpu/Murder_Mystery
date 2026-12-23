@@ -195,7 +195,6 @@ class _Leiste extends StatelessWidget {
 Future<void> zeigeGastgeberMenue(BuildContext context, GastgeberSitzung sitzung) async {
   final beenden = await showDialog<bool>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) => _Menue(sitzung: sitzung),
   );
   if (beenden != true || !context.mounted) return;
@@ -334,7 +333,6 @@ Future<void> zeigeDetektivWahl(BuildContext context, GastgeberSitzung sitzung) a
   final weg = sitzung.dienst.nameVon(sitzung.detektivGeraet);
   final ziel = await showDialog<SpielerInfo>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) => MKarteikartenDialog(
       titel: l.online_detektiv_wer,
       inhalt: Column(

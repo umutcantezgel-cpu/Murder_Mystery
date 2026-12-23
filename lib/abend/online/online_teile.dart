@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, renderLook;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
@@ -319,7 +320,10 @@ class PlatzReihe extends StatelessWidget {
 
 /// Der Raumcode als sechs große Kacheln mit Trennstrich. Nur Bild; vorgelesen wird, was drumherum steht.
 class CodeKacheln extends StatelessWidget {
-  const CodeKacheln({super.key, required this.zeichen, this.dran, this.groesste = 84});
+  const CodeKacheln({super.key, required this.zeichen, this.dran, this.groesste = 84, this.anzahl = 6});
+
+  /// So viele Kacheln; bei sechs steht der Trennstrich in der Mitte.
+  final int anzahl;
 
   /// Bis zu sechs Zeichen ohne Trennstrich.
   final String zeichen;
@@ -342,8 +346,8 @@ class CodeKacheln extends StatelessWidget {
           return ExcludeSemantics(
             child: Row(
               children: [
-                for (var i = 0; i < 6; i++) ...[
-                  if (i == 3)
+                for (var i = 0; i < anzahl; i++) ...[
+                  if (i == 3 && anzahl == 6)
                     SizedBox(width: _strich, child: Center(child: Container(width: 10, height: 3, color: MFarben.von(context).papierLeise)))
                   else if (i > 0)
                     const SizedBox(width: _luecke),
@@ -382,6 +386,116 @@ class _CodeKachel extends StatelessWidget {
           child: Text(zeichen, style: MRohSchrift.titel.copyWith(fontSize: breite * 0.82, height: 1, color: f.akzentAuf)),
         ),
       ),
+    );
+  }
+}
+
+/// Der Raumcode als sechs große Kacheln, dazwischen der Trennstrich. Darüber liegt ein
+/// gewöhnliches Textfeld ohne eigene Schrift: Tippen, Einfügen und Bildschirmleser gehen wie überall.
+class CodeFeld extends StatefulWidget {
+  const CodeFeld({super.key, this.feldKey, required this.controller, this.enabled = true, required this.semantik, required this.onVoll, this.autofocus = false, this.groesste = 84});
+
+  /// Schlüssel des Textfelds selbst.
+  final Key? feldKey;
+  final bool autofocus;
+
+  /// Größte Breite einer Kachel.
+  final double groesste;
+
+  final TextEditingController controller;
+  final bool enabled;
+  final String semantik;
+
+  /// Das sechste Zeichen ist getippt.
+  final VoidCallback onVoll;
+
+  @override
+  State<CodeFeld> createState() => _CodeFeldZustand();
+}
+
+class _CodeFeldZustand extends State<CodeFeld> {
+  final _fokus = FocusNode();
+
+  @override
+  void dispose() {
+    _fokus.dispose();
+    super.dispose();
+  }
+
+  void _getippt(String text) {
+    if (text.length < 7) return;
+    HapticFeedback.lightImpact();
+    widget.onVoll();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          return SizedBox(
+            height: CodeKacheln.hoeheBei(box.maxWidth, groesste: widget.groesste),
+            child: Stack(
+              children: [
+                ListenableBuilder(
+                  listenable: Listenable.merge([widget.controller, _fokus]),
+                  builder: (context, _) {
+                    final zeichen = widget.controller.text.replaceAll('-', '');
+                    return CodeKacheln(zeichen: zeichen, groesste: widget.groesste, dran: _fokus.hasFocus ? zeichen.length.clamp(0, 5) : null);
+                  },
+                ),
+                Positioned.fill(
+                  child: Semantics(
+                    label: widget.semantik,
+                    child: TextField(
+                      key: widget.feldKey,
+                      autofocus: widget.autofocus,
+                      controller: widget.controller,
+                      focusNode: _fokus,
+                      enabled: widget.enabled,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      showCursor: false,
+                      expands: true,
+                      maxLines: null,
+                      keyboardType: TextInputType.visiblePassword,
+                      textCapitalization: TextCapitalization.characters,
+                      textInputAction: widget.autofocus ? TextInputAction.done : TextInputAction.next,
+                      onSubmitted: widget.autofocus ? (_) => widget.onVoll() : null,
+                      onChanged: _getippt,
+                      inputFormatters: const [RaumCodeFormat()],
+                      style: const TextStyle(color: Colors.transparent, fontSize: 1),
+                      decoration: const InputDecoration(border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, disabledBorder: InputBorder.none, filled: false),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+}
+
+/// Raumcode so, wie er angezeigt wird (`ABC-DEF`); alles Ungültige fällt weg.
+String raumCodeSchoen(String eingabe) {
+  final roh = eingabe.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
+  final gekuerzt = roh.length > 6 ? roh.substring(0, 6) : roh;
+  return gekuerzt.length > 3
+      ? '${gekuerzt.substring(0, 3)}-${gekuerzt.substring(3)}'
+      : gekuerzt;
+}
+
+/// Beim Tippen: Großbuchstaben, Trennstrich nach drei Zeichen, höchstens sechs Zeichen.
+class RaumCodeFormat extends TextInputFormatter {
+  const RaumCodeFormat();
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue alt,
+    TextEditingValue neu,
+  ) {
+    final text = raumCodeSchoen(neu.text);
+    return TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
     );
   }
 }
@@ -543,7 +657,6 @@ Future<bool> onlineRueckfrage(
 }) async {
   final antwort = await showDialog<bool>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (context) => MKarteikartenDialog(
       titel: titel,
       // Der Text rollt in der Karteikarte, die Knöpfe stehen fest darunter.

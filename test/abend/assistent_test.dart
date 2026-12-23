@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/abend_seite.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
+import 'package:mordakte/abend/pause.dart' show PauseBild;
 import 'package:mordakte/abend/einrichtung/abend_neu_seite.dart';
 import 'package:mordakte/abend/einrichtung/abschnitte.dart';
 import 'package:mordakte/abend/einrichtung/klasse_zeile.dart';
@@ -779,12 +780,12 @@ void main() {
     expect(halter.laeuft, isTrue);
 
     await tester.tap(find.byKey(const ValueKey('abend-pause')));
-    await warten(tester, bis: find.byType(MKarteikartenDialog));
-    expect(find.text('Später weiterspielen'), findsOneWidget, reason: 'Die Pausenkarte');
+    await warten(tester, bis: find.byType(PauseBild));
+    expect(find.text('Später weiterspielen'), findsOneWidget, reason: 'Die Pause');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Vor der Antwort bleibt der Abend stehen');
 
     await tippen(tester, 'Weiterspielen');
-    expect(find.byType(MKarteikartenDialog), findsNothing);
+    expect(find.byType(PauseBild), findsNothing);
     expect(find.byType(AbendSeite), findsOneWidget);
     expect(halter.laeuft, isTrue, reason: 'Weiterspielen lässt den Abend unberührt');
     expect(
@@ -794,7 +795,7 @@ void main() {
     );
 
     await tester.tap(find.byKey(const ValueKey('abend-pause')));
-    await warten(tester, bis: find.byType(MKarteikartenDialog));
+    await warten(tester, bis: find.byType(PauseBild));
     await tester.tap(find.text('Abend abbrechen'));
     await warten(tester, bis: find.text('Abend abbrechen?'));
     await tester.tap(find.text('Abend abbrechen').last);
@@ -834,7 +835,7 @@ void main() {
     await bisZumStart(tester, 'Solo mit Bots');
     await tippen(tester, 'Abend beginnen');
     await tester.binding.handlePopRoute();
-    await warten(tester, bis: find.byType(MKarteikartenDialog));
+    await warten(tester, bis: find.byType(PauseBild));
     expect(find.text('Später weiterspielen'), findsOneWidget);
     await tippen(tester, 'Weiterspielen');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Die App bleibt auf dem Abend');

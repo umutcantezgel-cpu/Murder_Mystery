@@ -219,7 +219,6 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
   Future<void> _fragen(String person) async {
     final ja = await showDialog<bool>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.78),
       builder: (c) => MKarteiFenster(
         titel: s.ui('ui.anklage.bestaetigen', {'name': s.figurName(person)}),
         inhalt: Column(

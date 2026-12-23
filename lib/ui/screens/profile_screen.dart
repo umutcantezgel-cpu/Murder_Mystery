@@ -189,18 +189,58 @@ class _Einstellungen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Sprachkarte(),
-        const SizedBox(height: MMass.s16),
-        MBlatt(padding: const EdgeInsets.fromLTRB(18, 16, 18, 8), child: Rechner.skaliert ? const TonEinstellungen() : const HandyEinstellungen()),
+        const SizedBox(height: MMass.s24),
+        Rechner.skaliert ? const TonEinstellungen() : const HandyEinstellungen(),
         if (Rechner.skaliert) ...[
-          const SizedBox(height: MMass.s16),
-          const MBlatt(padding: EdgeInsets.fromLTRB(18, 16, 18, 18), child: BildschirmEinstellungen(protokoll: true)),
+          const SizedBox(height: MMass.s24),
+          const BildschirmEinstellungen(protokoll: true),
         ],
-        const SizedBox(height: MMass.s16),
+        const SizedBox(height: MMass.s24),
         StimmenKarte(),
-        MKnopf(text: l.umzug_titel, art: MKnopfArt.zweit, icon: Icons.phonelink_rounded, breit: true, onPressed: () => UmzugSeite.oeffnen(context)),
+        _Weg(symbol: Icons.phonelink_rounded, text: l.umzug_titel, onTap: () => UmzugSeite.oeffnen(context)),
         const SizedBox(height: MMass.s12),
-        MKnopf(text: l.recht_titel, art: MKnopfArt.zweit, icon: Icons.gavel_rounded, breit: true, onPressed: () => RechtSeite.oeffnen(context)),
+        _Weg(symbol: Icons.gavel_rounded, text: l.recht_titel, onTap: () => RechtSeite.oeffnen(context)),
       ],
+    );
+  }
+}
+
+/// Der Weg zu einer eigenen Seite: eine breite schräge Zeile mit Symbol und Pfeil.
+class _Weg extends StatelessWidget {
+  const _Weg({required this.symbol, required this.text, required this.onTap});
+
+  final IconData symbol;
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return Semantics(
+      button: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Ink(
+          decoration: ShapeDecoration(color: f.papier.withValues(alpha: 0.07), shape: MSchraege(side: BorderSide(color: f.linie))),
+          child: InkWell(
+            customBorder: const MSchraege(),
+            onTap: onTap,
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: f.akzentSchwach,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 16, 30, 16),
+              child: Row(
+                children: [
+                  Icon(symbol, size: 26, color: f.akzent),
+                  const SizedBox(width: MMass.s16),
+                  Expanded(child: Text(text, style: MSchrift.von(context).zwischentitel)),
+                  Icon(Icons.arrow_forward_rounded, size: 22, color: f.papierLeise),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

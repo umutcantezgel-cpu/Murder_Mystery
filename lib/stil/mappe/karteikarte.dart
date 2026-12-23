@@ -8,7 +8,7 @@ import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_ganze_worte.dart';
 import '../widgets/m_knopf.dart';
-import 'blatt.dart';
+import 'zeichen.dart';
 
 /// Rückfrage als Tafel über der abgedunkelten Seite. Knöpfe unten rechts.
 /// Der Bildschirmleser liest Titel und Text als Dialog.
@@ -29,8 +29,73 @@ class MKarteikartenDialog extends StatelessWidget {
   final double hoechstBreite;
 
   @override
+  Widget build(BuildContext context) => MDialogTafel(
+        titel: titel,
+        hoechstBreite: hoechstBreite,
+        stempel: stempel,
+        aktionen: aktionen,
+        child: text == null && inhalt == null
+            ? null
+            : Builder(
+                builder: (context) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (text != null) Text(text!, style: MSchrift.von(context).text),
+                    if (inhalt != null) ...[const SizedBox(height: 12), inhalt!],
+                  ],
+                ),
+              ),
+      );
+}
+
+/// Die Tafel hinter jedem Dialog: deckend, oben eine Kante im Signalton, darunter Marke, Titel,
+/// rollender Inhalt und die Knöpfe. Reicht die Höhe nicht (kleines Handy, große Schrift, quer),
+/// rollt alles zusammen, statt überzulaufen.
+class MDialogTafel extends StatelessWidget {
+  const MDialogTafel({super.key, required this.titel, this.marke, this.child, this.aktionen = const [], this.hoechstBreite = 520, this.stempel});
+
+  final String titel;
+  final String? marke;
+  final Widget? child;
+  final List<Widget> aktionen;
+  final double hoechstBreite;
+  final String? stempel;
+
+  @override
   Widget build(BuildContext context) {
-    final breite = MediaQuery.sizeOf(context).width;
+    final bild = MediaQuery.sizeOf(context);
+    final schmal = bild.width < 400;
+    final flach = bild.height < 520;
+    final f = MFarben.von(context);
+    final s = MSchrift.von(context);
+    final kopf = [
+      if (marke != null) ...[Text(marke!, style: s.marke), const SizedBox(height: 4)],
+      Padding(
+        padding: EdgeInsets.only(right: stempel == null ? 0 : 90),
+        child: Semantics(header: true, child: MGanzeWorte(titel, stil: s.ueberschrift.copyWith(fontSize: 34), minimum: 18)),
+      ),
+      if (child != null) const SizedBox(height: 12),
+    ];
+    final inhalt = Padding(
+      padding: EdgeInsets.fromLTRB(schmal ? 20 : 30, 26, schmal ? 20 : 30, 24),
+      child: LayoutBuilder(
+        builder: (context, box) => SingleChildScrollView(
+          child: _Kartenteile(
+            hoechstens: box.maxHeight,
+            children: [
+              Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: kopf),
+              child == null ? const SizedBox.shrink() : SingleChildScrollView(child: child),
+              if (aktionen.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 22),
+                  child: Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 10, children: aktionen),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
     return Semantics(
       scopesRoute: true,
       namesRoute: true,
@@ -42,50 +107,26 @@ class MKarteikartenDialog extends StatelessWidget {
         shadowColor: Colors.transparent,
         shape: const RoundedRectangleBorder(),
         elevation: 0,
-        insetPadding: EdgeInsets.symmetric(horizontal: breite < 400 ? 14 : 40, vertical: 24),
+        insetPadding: EdgeInsets.symmetric(horizontal: schmal ? 14 : 40, vertical: flach ? 12 : 24),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: hoechstBreite),
-          child: MBlatt(
-            stempel: stempel,
-            padding: const EdgeInsets.fromLTRB(26, 24, 26, 22),
-            child: Builder(
-              builder: (context) {
-                final s = MSchrift.von(context);
-                return LayoutBuilder(
-                  builder: (context, box) => SingleChildScrollView(
-                    child: _Kartenteile(
-                      hoechstens: box.maxHeight,
-                      children: [
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
-                            const SizedBox(height: 12),
-                            MGanzeWorte(titel, stil: s.ueberschrift.copyWith(fontSize: 32), minimum: 18),
-                            const SizedBox(height: 12),
-                          ],
-                        ),
-                        SingleChildScrollView(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (text != null) Text(text!, style: s.text),
-                              if (inhalt != null) ...[const SizedBox(height: 12), inhalt!],
-                            ],
-                          ),
-                        ),
-                        if (aktionen.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 20),
-                            child: Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 8, children: aktionen),
-                          ),
-                      ],
-                    ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.flaecheHoch, f.flaeche]),
+              border: Border.all(color: f.linieStark),
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.6), blurRadius: 40, offset: const Offset(0, 16))],
+            ),
+            child: Stack(
+              children: [
+                MFlaeche.dunkel(
+                  child: DefaultTextStyle.merge(
+                    style: s.text,
+                    child: IconTheme.merge(data: IconThemeData(color: f.papier), child: inhalt),
                   ),
-                );
-              },
+                ),
+                const Positioned(left: 0, top: 0, child: MSignalstrich(breite: 96, hoehe: 8)),
+                if (stempel != null) Positioned(top: 18, right: 16, child: MStempel(text: stempel!, groesse: 14)),
+              ],
             ),
           ),
         ),
@@ -107,7 +148,6 @@ Future<bool> frageKarteikarte(
   Klang.instanz.spiele('blatt', laut: 0.7);
   final antwort = await showDialog<bool>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.74),
     builder: (context) => MKarteikartenDialog(
       titel: titel,
       text: text,
