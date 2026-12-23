@@ -50,7 +50,7 @@ Er wollte den mit der Maske erwischen. Da kam aus dem Dunkeln noch jemand auf ih
 = An unfinished letter
 Er steckte in Fatmas Skizzenbuch. „Guten Abend, Herr Schneider, dürfte ich vielleicht“, viermal hingeschrieben und dreimal durchgestrichen. Das Datum ist von Donnerstag.
 = It was tucked in Fatma’s sketchbook. “Good evening, Mr. Schneider, might I perhaps”, written four times and crossed out three times. The date is Thursday’s.
-@fakt f_bildschirm schrift bleibt
+@fakt blatt_schlosskeller_halb schrift bleibt
 # Das Bildschirmfoto
 = The screenshot
 Es kam am Freitagabend, von einer unbekannten Nummer. Eine graue Sprechblase aus der Gruppe „Adventsmarkt“, darüber der Name: Schneider, Verwaltung.
@@ -151,7 +151,7 @@ Von Emines Stuhl bis zur Anrichte sind es zehn Schritte. Du gehst sie einmal ab.
 Jetzt kennst du jeden davon. Du wünschst dir, der achte wäre anders gewesen.
 = Now you know every one of them. You wish the eighth had been different.
 
-@stelle handy7 ort=wendeltreppe_fuss wenn=f_fatma_wahr gibt=f_bildschirm
+@stelle handy7 ort=wendeltreppe_fuss wenn=f_fatma_wahr gibt=blatt_schlosskeller_halb
 # Fatmas Handy
 = Fatma’s phone
 Ein Bild, fünfmal gespeichert. Sie hat es seit Freitag vierzigmal angesehen, sagt sie. Immer nur kurz.
@@ -275,7 +275,7 @@ ich: Gleich. Geben Sie mir noch eine Stunde.
 = Soon. Give me one more hour.
 schneider: Wenn es jemand Nettes war, dann sagen Sie es mir langsam.
 = If it was somebody nice, then tell me slowly.
-+zeige f_bildschirm
++zeige blatt_schlosskeller_halb
 Du hältst das Handy schon in der Hand. Dann steckst du es wieder ein. Er hat geschlafen. Er friert. Und du willst zuerst wissen, wer hier geschnitten hat.
 = You already have the phone in your hand. Then you put it away again. He has been asleep. He is cold. And first you want to know who did the cutting here.
 +nichts

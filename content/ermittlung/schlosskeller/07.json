@@ -113,7 +113,7 @@
    "bleibt": true
   },
   {
-   "id": "f_bildschirm",
+   "id": "blatt_schlosskeller_halb",
    "titel": "Das Bildschirmfoto",
    "text": "Es kam am Freitagabend, von einer unbekannten Nummer. Eine graue Sprechblase aus der Gruppe „Adventsmarkt“, darüber der Name: Schneider, Verwaltung.",
    "art": "schrift",
@@ -307,7 +307,7 @@
     "Ein Bild, fünfmal gespeichert. Sie hat es seit Freitag vierzigmal angesehen, sagt sie. Immer nur kurz."
    ],
    "gibt": [
-    "f_bildschirm"
+    "blatt_schlosskeller_halb"
    ],
    "wenn": [
     "f_fatma_wahr"
@@ -504,7 +504,7 @@
    "reaktionen": [
     {
      "fakt": [
-      "f_bildschirm"
+      "blatt_schlosskeller_halb"
      ],
      "zeilen": [
       "Du hältst das Handy schon in der Hand. Dann steckst du es wieder ein. Er hat geschlafen. Er friert. Und du willst zuerst wissen, wer hier geschnitten hat."

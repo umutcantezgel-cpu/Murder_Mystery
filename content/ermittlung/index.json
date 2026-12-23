@@ -7,7 +7,9 @@
   "schlosskeller_04",
   "schlosskeller_05",
   "schlosskeller_06",
-  "schlosskeller_07"
+  "schlosskeller_07",
+  "schlosskeller_08",
+  "schlosskeller_09"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -109,9 +111,28 @@
   "f_gurt_riss": "schlosskeller_07",
   "f_schneider_klappe": "schlosskeller_07",
   "f_brief": "schlosskeller_07",
-  "f_bildschirm": "schlosskeller_07",
+  "blatt_schlosskeller_halb": "schlosskeller_07",
   "f_fatma_wahr": "schlosskeller_07",
   "f_grauer_rand": "schlosskeller_07",
-  "f_keine_absicht": "schlosskeller_07"
+  "f_keine_absicht": "schlosskeller_07",
+  "f_bild_genau": "schlosskeller_08",
+  "f_gruppe": "schlosskeller_08",
+  "f_wer_schnitt": "schlosskeller_08",
+  "f_sonderaufgabe": "schlosskeller_08",
+  "f_can_gesteht": "schlosskeller_08",
+  "f_wird_gesendet": "schlosskeller_08",
+  "riss_schlosskeller": "schlosskeller_08",
+  "f_rueckseite": "schlosskeller_08",
+  "f_vorher": "schlosskeller_08",
+  "f_schnitt_gut": "schlosskeller_08",
+  "f_schere_tisch": "schlosskeller_08",
+  "blatt_schlosskeller_ganz": "schlosskeller_09",
+  "f_weisse_handschuhe": "schlosskeller_09",
+  "f_ebert_antwort": "schlosskeller_09",
+  "f_ebert_ja": "schlosskeller_09",
+  "f_frage_gestellt": "schlosskeller_09",
+  "f_schneider_antwort": "schlosskeller_09",
+  "f_we_never_lie": "schlosskeller_09",
+  "f_marcy_wusste": "schlosskeller_09"
  }
 }

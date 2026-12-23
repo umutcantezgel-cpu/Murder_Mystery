@@ -255,7 +255,7 @@ def gilt(wenn, da):
     return all(any((t[1:] not in da) if t[0] == '!' else (t in da) for t in w.split('|')) for w in wenn or [])
 
 
-def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
+def pruefe(k, orte, figuren, bleibende, merker, ausfuehrlich):
     """Spielt das Kapitel in Gedanken durch: Ist alles erreichbar, geht es zu Ende?"""
     f = []
     fakten = {x['id']: x for x in k.get('fakten', [])}
@@ -273,7 +273,8 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
             if b not in bleibende:
                 f.append(f'„{b}“ bringt kein früheres Kapitel mit')
 
-    da = set(k.get('braucht', []))
+    # Merker (g_…) gelten über alle Akten: Was ein früheres Kapitel setzen kann, ist möglich.
+    da = set(k.get('braucht', [])) | merker
     getan = set()
     plaetze = dict(k.get('personen', {}))
     geaendert = True
@@ -397,8 +398,9 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
             for x in o:
                 yield from bedingungen(x)
     for t in sorted(set(bedingungen(k))):
-        if t not in da and t not in bleibende and not t.startswith('g_'):
+        if t not in da and t not in bleibende:
             f.append(f'Bedingung „{t}“ setzt niemand')
+    merker |= {m for m in da if m.startswith('g_')}
     return f
 
 
@@ -437,6 +439,7 @@ def main():
         raise Fehler(f'{i}: Die Akte fehlt in reihenfolge.json')
     kapitel = sorted(da, key=rang)
     bleibende, tafeln, schlecht = {}, {}, 0
+    merker = set()
     summe = 0
     for id_ in kapitel:
         d = Drehbuch(da[id_])
@@ -451,7 +454,7 @@ def main():
         orte = {o['id'] for o in r['orte']} | {e['id'] for e in r['einrichtung']}
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
-        f = pruefe(k, orte, kennungen, bleibende, id_ == nur)
+        f = pruefe(k, orte, kennungen, bleibende, merker, id_ == nur)
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
         for x in k.get('fakten', []):
