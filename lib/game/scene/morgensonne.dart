@@ -18,6 +18,11 @@ class Morgensonne {
 
   final StaticScene scene;
 
+  /// Zwischen hellen Hauswänden reicht weniger Licht, und bei Nebel, Regen und
+  /// Schnee kommt die Sonne in der Stadt gar nicht durch.
+  late final bool _stadt = scene.map.bauten.isNotEmpty;
+  late final bool _truebe = _stadt && const {'fog', 'rain', 'snow'}.contains(scene.scenario.theme.weather);
+
   /// Schattenfläche in Bodenkoordinaten (Kacheln), alles in einem Stück.
   final Path _schatten;
   final Path _innen;
@@ -107,7 +112,7 @@ class Morgensonne {
       Paint()
         ..blendMode = BlendMode.multiply
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.05)
-        ..color = const Color(0xFF6C7596),
+        ..color = _truebe ? const Color(0xFFBAC0CE) : const Color(0xFF6C7596),
     );
     c.restore();
   }
@@ -147,13 +152,18 @@ class Morgensonne {
       view,
       Paint()
         ..blendMode = BlendMode.colorDodge
-        ..color = const Color(0xFF685D47),
+        ..color = _truebe
+            ? const Color(0xFF2E3033)
+            : _stadt
+            ? const Color(0xFF453C2B)
+            : const Color(0xFF685D47),
     );
     c.restore();
   }
 
   /// Schräge Lichtbahnen im Dunst; sie atmen langsam mit der Zeit [t].
   void bahnen(Canvas c, Rect view, double t) {
+    if (_truebe) return;
     const abstand = 300.0, neigung = 0.62;
     final p = Paint()..blendMode = BlendMode.plus;
     // Jede Bahn läuft von links oben nach rechts unten und liegt fest in der Welt.
