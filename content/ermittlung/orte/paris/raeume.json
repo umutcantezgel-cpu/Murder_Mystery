@@ -1,0 +1,1328 @@
+{
+ "settingId": "paris",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 30,
+  "hoehe": 22
+ },
+ "rooms": [
+  {
+   "id": "bureau",
+   "name": "Ausschnittbüro",
+   "anzeigename": "Ausschnittbüro",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 8,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Tresen",
+    "Schränke mit kleinen Schubladen",
+    "zwei Sessel am Fenster"
+   ],
+   "beschreibung": "Ein heller Laden mit sehr vielen kleinen Schubladen. Am Fenster stehen zwei Sessel. Man möchte sofort bleiben."
+  },
+  {
+   "id": "schneidezimmer",
+   "name": "Schneidezimmer",
+   "anzeigename": "Schneidezimmer",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 10,
+    "y": 1,
+    "b": 9,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "langer Tisch",
+    "fünf Hocker",
+    "Stapel von Zeitungen"
+   ],
+   "beschreibung": "Ein langer Tisch, fünf Hocker und Zeitungen aus elf Ländern. Der Boden ist weiß von Papier."
+  },
+  {
+   "id": "archiv_paris",
+   "name": "Archiv",
+   "anzeigename": "Archiv",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 20,
+    "y": 1,
+    "b": 9,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "fünf Regale",
+    "Schreibtisch",
+    "Ofen"
+   ],
+   "beschreibung": "Fünf Regale bis unter die Decke. Auf jedem Kasten stehen ein Ort und eine Jahreszahl. Auf manchen steht noch nichts."
+  },
+  {
+   "id": "passage",
+   "name": "Passage du Miroir",
+   "anzeigename": "Passage du Miroir",
+   "widthMeters": 28,
+   "rechteck": {
+    "x": 1,
+    "y": 7,
+    "b": 28,
+    "l": 3
+   },
+   "boden": "tiles",
+   "features": [
+    "Glasdach",
+    "Schaufenster",
+    "Spiegel"
+   ],
+   "beschreibung": "Eine lange Halle unter einem Dach aus Glas. Oben liegt der Schnee, unten gehen Leute spazieren, die nichts kaufen."
+  },
+  {
+   "id": "pforte_paris",
+   "name": "Pforte",
+   "anzeigename": "Pforte",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 1,
+    "y": 11,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pult",
+    "Wartebank",
+    "Schlüsselbrett"
+   ],
+   "beschreibung": "Ein Pult, eine Bank und ein Ofen, der nur aus Höflichkeit warm ist. An der Wand hängt ein Bild vom Meer."
+  },
+  {
+   "id": "besuch_paris",
+   "name": "Besuchszimmer",
+   "anzeigename": "Besuchszimmer",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 7,
+    "y": 11,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Tisch",
+    "zwei Stühle",
+    "altes Harmonium"
+   ],
+   "beschreibung": "Ein Tisch, zwei Stühle und ein altes Harmonium, das der Kapelle zu traurig war. Der Boden steht still."
+  },
+  {
+   "id": "zelle_neun",
+   "name": "Zelle neun",
+   "anzeigename": "Zelle neun",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 15,
+    "y": 11,
+    "b": 4,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pritsche",
+    "Waschschüssel",
+    "kleines Fenster"
+   ],
+   "beschreibung": "Eine Pritsche, eine Schüssel und ein Fenster, durch das man genau einen Schornstein sieht."
+  },
+  {
+   "id": "torbogen",
+   "name": "Torbogen",
+   "anzeigename": "Torbogen",
+   "widthMeters": 2,
+   "rechteck": {
+    "x": 20,
+    "y": 11,
+    "b": 2,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Laterne",
+    "Schild zur Passage"
+   ],
+   "beschreibung": "Ein schmaler Gang von der Straße in die Passage. Der Wind geht hier immer zuerst."
+  },
+  {
+   "id": "cafe",
+   "name": "Café zur halben Tasse",
+   "anzeigename": "Café zur halben Tasse",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 23,
+    "y": 11,
+    "b": 6,
+    "l": 5
+   },
+   "boden": "checker",
+   "features": [
+    "Theke",
+    "zwei Tische",
+    "Garderobe"
+   ],
+   "beschreibung": "Ein kleines Café mit beschlagenen Scheiben. Der Wirt füllt jede Tasse nur halb, damit man noch einmal bestellt."
+  },
+  {
+   "id": "strasse_paris",
+   "name": "Rue de la Lune",
+   "anzeigename": "Rue de la Lune",
+   "widthMeters": 28,
+   "rechteck": {
+    "x": 1,
+    "y": 17,
+    "b": 28,
+    "l": 4
+   },
+   "boden": "snow",
+   "features": [
+    "Laternen",
+    "Zeitungsstand",
+    "Bank"
+   ],
+   "beschreibung": "Eine schmale Straße im Schnee. Auf der einen Seite das Gefängnis, auf der anderen das Café. Dazwischen liegen dreißig Schritte."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "tuer_laden",
+   "name": "Ladentür mit Glocke",
+   "von": "passage",
+   "nach": "bureau",
+   "kacheln": [
+    [
+     5,
+     6
+    ]
+   ],
+   "art": "Glastür mit einer kleinen Glocke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_schneide",
+   "name": "Tür hinter dem Tresen",
+   "von": "bureau",
+   "nach": "schneidezimmer",
+   "kacheln": [
+    [
+     9,
+     3
+    ]
+   ],
+   "art": "schmale Tür mit Vorhang",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_archiv",
+   "name": "Tür zum Archiv",
+   "von": "schneidezimmer",
+   "nach": "archiv_paris",
+   "kacheln": [
+    [
+     19,
+     3
+    ]
+   ],
+   "art": "schwere Eichentür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_hinten",
+   "name": "Hintertür des Archivs",
+   "von": "archiv_paris",
+   "nach": "passage",
+   "kacheln": [
+    [
+     25,
+     6
+    ]
+   ],
+   "art": "unauffällige Tür ohne Schild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_passage",
+   "name": "Eingang der Passage",
+   "von": "torbogen",
+   "nach": "passage",
+   "kacheln": [
+    [
+     20,
+     10
+    ]
+   ],
+   "art": "offener Bogen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_bogen",
+   "name": "Torbogen zur Straße",
+   "von": "strasse_paris",
+   "nach": "torbogen",
+   "kacheln": [
+    [
+     21,
+     16
+    ]
+   ],
+   "art": "offener Bogen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_cafe_hinten",
+   "name": "Tür vom Café zur Passage",
+   "von": "cafe",
+   "nach": "passage",
+   "kacheln": [
+    [
+     26,
+     10
+    ]
+   ],
+   "art": "Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_cafe",
+   "name": "Tür zum Café",
+   "von": "strasse_paris",
+   "nach": "cafe",
+   "kacheln": [
+    [
+     25,
+     16
+    ]
+   ],
+   "art": "Glastür mit beschlagener Scheibe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_tor",
+   "name": "Kleine Tür im Gefängnistor",
+   "von": "strasse_paris",
+   "nach": "pforte_paris",
+   "kacheln": [
+    [
+     3,
+     16
+    ]
+   ],
+   "art": "schwere Tür mit Klappe",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_besuch",
+   "name": "Tür zum Besuchszimmer",
+   "von": "pforte_paris",
+   "nach": "besuch_paris",
+   "kacheln": [
+    [
+     6,
+     13
+    ]
+   ],
+   "art": "Eichentür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_zelle",
+   "name": "Tür von Zelle neun",
+   "von": "besuch_paris",
+   "nach": "zelle_neun",
+   "kacheln": [
+    [
+     14,
+     13
+    ]
+   ],
+   "art": "Eisentür",
+   "zustand": "offen",
+   "quietscht": true
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "tresen",
+   "name": "Tresen",
+   "typ": "counter",
+   "x": 3,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "tresen_b",
+   "name": "Tresen mit Klingel",
+   "typ": "counter",
+   "x": 4,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "schubladen_a",
+   "name": "Schubladen A bis H",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schubladen_b",
+   "name": "Schubladen I bis P",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schubladen_c",
+   "name": "Schubladen Q bis Z",
+   "typ": "cabinet",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "hutablage",
+   "name": "Hutablage",
+   "typ": "jackenstaender",
+   "x": 8,
+   "y": 1,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "sessel_wirtin",
+   "name": "Sessel am Fenster",
+   "typ": "armchair",
+   "x": 7,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "teetischchen",
+   "name": "Teetischchen",
+   "typ": "table",
+   "x": 7,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_gast",
+   "name": "Sessel für Gäste",
+   "typ": "armchair",
+   "x": 7,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "schaufenster_bureau",
+   "name": "Schaukasten mit schwarzen Bildern",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "stehlampe_bureau",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "schneidetisch_1",
+   "name": "Langer Schneidetisch",
+   "typ": "table",
+   "x": 12,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schneidetisch_2",
+   "name": "Langer Schneidetisch",
+   "typ": "table",
+   "x": 13,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schneidetisch_3",
+   "name": "Langer Schneidetisch",
+   "typ": "table",
+   "x": 14,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schneidetisch_4",
+   "name": "Langer Schneidetisch",
+   "typ": "table",
+   "x": 15,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schneidetisch_5",
+   "name": "Langer Schneidetisch",
+   "typ": "table",
+   "x": 16,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_1",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 12,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_2",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 14,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_3",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 16,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_4",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 13,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_5",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 15,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "scherenbrett",
+   "name": "Brett mit Scheren",
+   "typ": "cabinet",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "zeitungen_a",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
+   "x": 10,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "zeitungen_b",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
+   "x": 11,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "schnipselkorb",
+   "name": "Korb mit Schnipseln",
+   "typ": "barrel",
+   "x": 18,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "schneidelampe_a",
+   "name": "Lampe",
+   "typ": "lamp",
+   "x": 10,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "schneidelampe_b",
+   "name": "Lampe",
+   "typ": "lamp",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kaesten_a",
+   "name": "Kästen bis 1899",
+   "typ": "bookshelf",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kaesten_b",
+   "name": "Kästen bis 1910",
+   "typ": "bookshelf",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kaesten_c",
+   "name": "Kästen bis 1920",
+   "typ": "bookshelf",
+   "x": 24,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kaesten_d",
+   "name": "Kästen bis 1931",
+   "typ": "bookshelf",
+   "x": 26,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kaesten_leer",
+   "name": "Kästen ohne Jahr",
+   "typ": "bookshelf",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "archivschreibtisch",
+   "name": "Schreibtisch mit Reiseschreibmaschine",
+   "typ": "desk",
+   "x": 23,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "archivhocker",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "archivofen",
+   "name": "Ofen",
+   "typ": "fireplace",
+   "x": 28,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "koffer_greta",
+   "name": "Überseekoffer ohne Schild",
+   "typ": "party_truhe",
+   "x": 27,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "archivkiste",
+   "name": "Kiste mit leeren Umschlägen",
+   "typ": "crate",
+   "x": 20,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "archivlampe",
+   "name": "Lampe",
+   "typ": "lamp",
+   "x": 22,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "fenster_puppen",
+   "name": "Schaukasten mit Puppen",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "fenster_huete",
+   "name": "Schaukasten mit Hüten",
+   "typ": "cabinet",
+   "x": 12,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "fenster_schirme",
+   "name": "Schaukasten mit Schirmen",
+   "typ": "cabinet",
+   "x": 15,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "passagenuhr",
+   "name": "Uhr der Passage",
+   "typ": "clock",
+   "x": 18,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "spiegelwand",
+   "name": "Der große Standspiegel",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "passagenbank",
+   "name": "Bank unter dem Glasdach",
+   "typ": "party_bank",
+   "x": 11,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "palme_a",
+   "name": "Zimmerpalme",
+   "typ": "plant",
+   "x": 1,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "palme_b",
+   "name": "Zimmerpalme",
+   "typ": "plant",
+   "x": 16,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "passagenlaterne_a",
+   "name": "Gaslaterne",
+   "typ": "party_laterne",
+   "x": 3,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "passagenlaterne_b",
+   "name": "Gaslaterne",
+   "typ": "party_laterne",
+   "x": 23,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "pult_paris",
+   "name": "Pult",
+   "typ": "desk",
+   "x": 3,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "schluessel_paris",
+   "name": "Schlüsselbrett",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_paris",
+   "name": "Wanduhr",
+   "typ": "clock",
+   "x": 5,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "bank_paris",
+   "name": "Wartebank",
+   "typ": "party_bank",
+   "x": 1,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "ofen_paris",
+   "name": "Kleiner Ofen",
+   "typ": "fireplace",
+   "x": 1,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "besuchstisch",
+   "name": "Tisch",
+   "typ": "table",
+   "x": 10,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_ruth",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 10,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_gast",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 10,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "harmonium",
+   "name": "Altes Harmonium",
+   "typ": "piano",
+   "x": 8,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "besuchslampe",
+   "name": "Lampe",
+   "typ": "lamp",
+   "x": 13,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "strickkorb",
+   "name": "Korb mit Strickzeug",
+   "typ": "crate",
+   "x": 7,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "pritsche_neun",
+   "name": "Pritsche",
+   "typ": "bed",
+   "x": 18,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "schuessel_neun",
+   "name": "Waschschüssel",
+   "typ": "sink",
+   "x": 15,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_neun",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 17,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "bogenlaterne",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 21,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "theke_a",
+   "name": "Theke",
+   "typ": "counter",
+   "x": 23,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "theke_b",
+   "name": "Theke mit Kuchen",
+   "typ": "counter",
+   "x": 24,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "garderobe_cafe",
+   "name": "Garderobe",
+   "typ": "jackenstaender",
+   "x": 28,
+   "y": 11,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "cafetisch_a",
+   "name": "Runder Tisch",
+   "typ": "table",
+   "x": 27,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "cafestuhl_a",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 28,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "cafestuhl_b",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 27,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "cafetisch_b",
+   "name": "Tisch am Fenster",
+   "typ": "table",
+   "x": 23,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "cafestuhl_c",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "cafeofen",
+   "name": "Kohleofen",
+   "typ": "fireplace",
+   "x": 28,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_a",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 6,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_b",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 15,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_c",
+   "name": "Straßenlaterne",
+   "typ": "party_laterne",
+   "x": 28,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "bank_strasse",
+   "name": "Bank im Schnee",
+   "typ": "party_bank",
+   "x": 10,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "zeitungsstand",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
+   "x": 18,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "denkmal",
+   "name": "Verschneites Denkmal",
+   "typ": "statue",
+   "x": 13,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "baum_a",
+   "name": "Verschneite Platane",
+   "typ": "tree",
+   "x": 1,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "baum_b",
+   "name": "Verschneite Platane",
+   "typ": "tree",
+   "x": 20,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "busch_a",
+   "name": "Verschneiter Busch",
+   "typ": "bush",
+   "x": 8,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "busch_b",
+   "name": "Verschneiter Busch",
+   "typ": "bush",
+   "x": 28,
+   "y": 20,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "hinter_dem_tresen",
+   "raum": "bureau",
+   "x": 3.5,
+   "y": 1.5,
+   "name": "hinter dem Tresen"
+  },
+  {
+   "id": "am_tresen",
+   "raum": "bureau",
+   "x": 4.5,
+   "y": 3.5,
+   "name": "am Tresen"
+  },
+  {
+   "id": "am_ladenfenster",
+   "raum": "bureau",
+   "x": 6.5,
+   "y": 4.5,
+   "name": "an den Sesseln"
+  },
+  {
+   "id": "am_schneidetisch",
+   "raum": "schneidezimmer",
+   "x": 14.5,
+   "y": 4.5,
+   "name": "am Schneidetisch"
+  },
+  {
+   "id": "vor_den_scheren",
+   "raum": "schneidezimmer",
+   "x": 13.5,
+   "y": 1.5,
+   "name": "vor dem Brett mit den Scheren"
+  },
+  {
+   "id": "am_schnipselkorb",
+   "raum": "schneidezimmer",
+   "x": 17.5,
+   "y": 4.5,
+   "name": "am Korb mit den Schnipseln"
+  },
+  {
+   "id": "am_archivschreibtisch",
+   "raum": "archiv_paris",
+   "x": 24.5,
+   "y": 3.5,
+   "name": "am Schreibtisch im Archiv"
+  },
+  {
+   "id": "vor_den_kaesten",
+   "raum": "archiv_paris",
+   "x": 22.5,
+   "y": 2.5,
+   "name": "vor den Kästen"
+  },
+  {
+   "id": "am_koffer",
+   "raum": "archiv_paris",
+   "x": 26.5,
+   "y": 3.5,
+   "name": "am Überseekoffer"
+  },
+  {
+   "id": "an_der_hintertuer",
+   "raum": "archiv_paris",
+   "x": 25.5,
+   "y": 5.5,
+   "name": "an der Hintertür"
+  },
+  {
+   "id": "vor_dem_bureau",
+   "raum": "passage",
+   "x": 5.5,
+   "y": 8.5,
+   "name": "vor dem Ausschnittbüro"
+  },
+  {
+   "id": "passagenmitte",
+   "raum": "passage",
+   "x": 14.5,
+   "y": 8.5,
+   "name": "mitten in der Passage"
+  },
+  {
+   "id": "am_puppenfenster",
+   "raum": "passage",
+   "x": 9.5,
+   "y": 8.5,
+   "name": "vor den Puppen"
+  },
+  {
+   "id": "am_spiegel",
+   "raum": "passage",
+   "x": 27.5,
+   "y": 8.5,
+   "name": "vor dem großen Spiegel"
+  },
+  {
+   "id": "am_passageneingang",
+   "raum": "passage",
+   "x": 20.5,
+   "y": 8.5,
+   "name": "am Eingang der Passage"
+  },
+  {
+   "id": "am_pult_paris",
+   "raum": "pforte_paris",
+   "x": 3.5,
+   "y": 13.5,
+   "name": "am Pult"
+  },
+  {
+   "id": "hinter_dem_pult",
+   "raum": "pforte_paris",
+   "x": 3.5,
+   "y": 11.5,
+   "name": "hinter dem Pult"
+  },
+  {
+   "id": "ruths_platz",
+   "raum": "besuch_paris",
+   "x": 11.5,
+   "y": 12.5,
+   "name": "auf der einen Seite des Tisches"
+  },
+  {
+   "id": "brandts_platz",
+   "raum": "besuch_paris",
+   "x": 11.5,
+   "y": 14.5,
+   "name": "auf der anderen Seite des Tisches"
+  },
+  {
+   "id": "am_harmonium",
+   "raum": "besuch_paris",
+   "x": 8.5,
+   "y": 14.5,
+   "name": "am Harmonium"
+  },
+  {
+   "id": "am_strickkorb",
+   "raum": "besuch_paris",
+   "x": 7.5,
+   "y": 12.5,
+   "name": "neben dem Strickkorb"
+  },
+  {
+   "id": "in_zelle_neun",
+   "raum": "zelle_neun",
+   "x": 16.5,
+   "y": 13.5,
+   "name": "in Zelle neun"
+  },
+  {
+   "id": "im_torbogen",
+   "raum": "torbogen",
+   "x": 20.5,
+   "y": 13.5,
+   "name": "im Torbogen"
+  },
+  {
+   "id": "an_der_theke",
+   "raum": "cafe",
+   "x": 24.5,
+   "y": 12.5,
+   "name": "an der Theke"
+  },
+  {
+   "id": "am_runden_tisch",
+   "raum": "cafe",
+   "x": 26.5,
+   "y": 13.5,
+   "name": "am runden Tisch"
+  },
+  {
+   "id": "am_fenstertisch",
+   "raum": "cafe",
+   "x": 24.5,
+   "y": 14.5,
+   "name": "am Tisch am Fenster"
+  },
+  {
+   "id": "cafemitte",
+   "raum": "cafe",
+   "x": 25.5,
+   "y": 13.5,
+   "name": "mitten im Café"
+  },
+  {
+   "id": "vor_dem_gefaengnis",
+   "raum": "strasse_paris",
+   "x": 3.5,
+   "y": 18.5,
+   "name": "vor dem Gefängnistor"
+  },
+  {
+   "id": "an_der_schneebank",
+   "raum": "strasse_paris",
+   "x": 10.5,
+   "y": 18.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "strassenmitte",
+   "raum": "strasse_paris",
+   "x": 14.5,
+   "y": 18.5,
+   "name": "mitten auf der Straße"
+  },
+  {
+   "id": "am_zeitungsstand",
+   "raum": "strasse_paris",
+   "x": 18.5,
+   "y": 18.5,
+   "name": "am Zeitungsstand"
+  },
+  {
+   "id": "vor_dem_cafe",
+   "raum": "strasse_paris",
+   "x": 25.5,
+   "y": 18.5,
+   "name": "vor dem Café"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_paris",
+   "art": "elektrisch",
+   "name": "Lampen und Laternen",
+   "raeume": [
+    "bureau",
+    "schneidezimmer",
+    "archiv_paris",
+    "passage",
+    "pforte_paris",
+    "besuch_paris",
+    "zelle_neun",
+    "torbogen",
+    "cafe",
+    "strasse_paris"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "passage",
+    "bureau"
+   ],
+   [
+    "bureau",
+    "schneidezimmer"
+   ],
+   [
+    "schneidezimmer",
+    "archiv_paris"
+   ],
+   [
+    "archiv_paris",
+    "passage"
+   ],
+   [
+    "torbogen",
+    "passage"
+   ],
+   [
+    "strasse_paris",
+    "torbogen"
+   ],
+   [
+    "cafe",
+    "passage"
+   ],
+   [
+    "strasse_paris",
+    "cafe"
+   ],
+   [
+    "strasse_paris",
+    "pforte_paris"
+   ],
+   [
+    "pforte_paris",
+    "besuch_paris"
+   ],
+   [
+    "besuch_paris",
+    "zelle_neun"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

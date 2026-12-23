@@ -1,0 +1,9 @@
+{
+ "format": "welt/1",
+ "akte": "paris",
+ "hinweis": "Eine schmale Straße in Paris, im Dezember.",
+ "aussen": [
+  "strasse_paris"
+ ],
+ "kulisse": "altstadt"
+}
