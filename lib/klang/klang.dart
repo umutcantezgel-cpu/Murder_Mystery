@@ -297,6 +297,35 @@ class Klang {
     spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), spuerbar: false);
   }
 
+  SoundHandle? _einmalGriff;
+  int _einmalNr = 0;
+
+  /// Spielt genau diese Datei (`donner2`, `szene_hufe`, `fern_bahn1`), jedes Mal
+  /// gleich: für Rätsel, in denen man Geräusche vergleicht. Was vorher so klang,
+  /// hört auf.
+  void einmal(String datei, {double laut = 1, double tonhoehe = 1}) {
+    einmalStopp();
+    if (!_bereit || !an.value) return;
+    final nr = _einmalNr;
+    void los(AudioSource? q) {
+      if (q == null || nr != _einmalNr || !an.value) return;
+      _versuche((s) {
+        final h = _einmalGriff = s.play(q, volume: (laut * effekte * (datei.startsWith('fern_') ? 2.2 : 1)).clamp(0.0, 1.6));
+        if (tonhoehe != 1) s.setRelativePlaySpeed(h, tonhoehe);
+      });
+    }
+
+    if (datei.startsWith('fern_') || datei.startsWith('szene_')) return unawaited(_hole(datei).then(los));
+    final m = RegExp(r'^(.*?)(\d*)$').firstMatch(datei)!, fassungen = _geraeusche[m[1]];
+    if (fassungen != null && fassungen.isNotEmpty) los(fassungen[((int.tryParse(m[2]!) ?? 1) - 1).clamp(0, fassungen.length - 1)]);
+  }
+
+  void einmalStopp() {
+    _einmalNr++;
+    if (_einmalGriff case final h?) _ausblenden(h, const Duration(milliseconds: 90));
+    _einmalGriff = null;
+  }
+
   // --- Atmosphäre --------------------------------------------------------------------
 
   SoundHandle? _atmoGriff;

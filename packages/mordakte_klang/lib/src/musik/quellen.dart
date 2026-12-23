@@ -24,6 +24,9 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_umspulen': quelleUmspulen,
   'quelle_generator': quelleGenerator,
   'quelle_funk': quelleFunk,
+  'quelle_rauschen': quelleRauschen,
+  'quelle_pfeifton': quellePfeifton,
+  'quelle_glas': quelleGlas,
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -410,5 +413,41 @@ Bus quelleFunk() {
     b.mische(Probe.mono(p), _n(t + 8.1), g: 0.03);
     t += d + 0.08;
   }
+  return b..pegele(-30, decke: 0.8);
+}
+
+/// Kurzwelle zwischen den Sendern: Rauschen, das atmet, mit Knistern von
+/// fernen Gewittern. Ohne Töne, denn wer sucht, soll jeden Ton für eine Spur halten.
+Bus quelleRauschen() {
+  final n = _n(9), b = Bus(n, ring: true), z = KlangZufall(8871);
+  final schwund = RingKurve(z, n, 7), krabbeln = RingKurve(z, n, 70);
+  _bett(b, z, [() => Filter.band(1700, q: 0.45), () => Filter.tief(3400), () => Filter.hoch(280)], (i) => 0.3 * (0.6 + 0.4 * schwund.bei(i)) * (0.75 + 0.4 * krabbeln.bei(i)));
+  for (var k = 0; k < 46; k++) {
+    b.mische(_knack(z, 0.05 + 0.2 * math.pow(z.naechste(), 3), f: 1400 + 1500 * z.naechste(), t60: 0.02), (z.naechste() * n).floor());
+  }
+  return b..pegele(-26, decke: 0.8);
+}
+
+/// Der Überlagerungston, wenn man neben einem Sender steht. Die Tonhöhe stellt
+/// die App: Je näher, desto tiefer.
+Bus quellePfeifton() {
+  final n = _n(2), b = Bus(n, ring: true), z = KlangZufall(8872);
+  final zittern = RingKurve(z, n, 24);
+  for (var i = 0; i < n; i++) {
+    // 2000 volle Schwingungen, dazu ein leiser Oberton: nahtlos.
+    final w = zweiPi * 2000 * i / n, x = (0.3 * math.sin(w) + 0.05 * math.sin(2 * w)) * (0.86 + 0.14 * zittern.bei(i));
+    b.l[i] = x;
+    b.r[i] = x;
+  }
+  return b..pegele(-26, decke: 0.8);
+}
+
+/// Ein Glas am Ohr: Es rauscht wie eine Muschel, und das Haus brummt darin mit.
+Bus quelleGlas() {
+  final n = _n(8), b = Bus(n, ring: true), z = KlangZufall(8873);
+  final atem = RingKurve(z, n, 5);
+  _bett(b, z, [() => Filter.band(620, q: 3.2)], (i) => 0.5 * (0.7 + 0.3 * atem.bei(i)));
+  _bett(b, z, [() => Filter.band(1480, q: 3.6)], (i) => 0.22 * (0.7 + 0.3 * atem.bei(i)));
+  _bett(b, z, [() => Filter.tief(140)], (i) => 0.5);
   return b..pegele(-30, decke: 0.8);
 }

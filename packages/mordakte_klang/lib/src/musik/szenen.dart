@@ -59,6 +59,9 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_schirm': (_schirm, -20),
   'szene_sand': (_sand, -29),
   'szene_ruehren': (_ruehren, -25),
+  'szene_regen': (_regen, -25),
+  'szene_fluegel': (_fluegel, -23),
+  'szene_schneeschritte': (_schneeschritte, -23),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -853,4 +856,55 @@ Bus _piep(KlangZufall z) {
     p[i] = hoerer.schritt((math.sin(w) + 0.22 * math.sin(3 * w) + 0.02 * z.rauschen()) * weich(s / 0.006) * weich((0.6 - s) / 0.01));
   }
   return _raum(p, raum: Raum.neu(0.3, vor: 0.004, dumpf: 0.5, samen: 953), hall: 0.1, nach: 0.2);
+}
+
+/// Regen gegen ein Fenster, oder trockene Erbsen in einem Sieb. Wer das eine
+/// hören will, hört es.
+Bus _regen(KlangZufall z) {
+  const ende = 3.8;
+  final p = Float64List(_n(ende));
+  final rausch = Filter.band(3600, q: 0.5), wand = Wanderer(z, 3);
+  // Das Sieb kippt langsam hin und her: Der Schauer schwillt an und ab.
+  double guss(double s) => weich(s / 0.5) * weich((ende - s) / 0.7) * (0.62 + 0.38 * math.sin(zweiPi * s / 1.9 - 1));
+  for (var i = 0; i < p.length; i++) {
+    p[i] = 0.09 * guss(i / musikRate) * (0.8 + 0.2 * wand.schritt()) * rausch.schritt(z.rauschen());
+  }
+  for (var k = 0; k < 620; k++) {
+    final t = (ende - 0.2) * z.naechste(), f = 1500 + 3300 * z.naechste();
+    _moden(p, z, t, 0.16 * guss(t) * math.pow(z.naechste(), 2.2), [(f, 1, 0.007), (f * 0.42, 0.7, 0.012), (f * 1.9, 0.3, 0.004)]);
+  }
+  return _raum(p, raum: Raum.neu(0.6, vor: 0.006, dumpf: 0.5, samen: 972), hall: 0.18, nach: 0.4);
+}
+
+/// Ein Vogel fliegt auf: acht Flügelschläge, erst schwer, dann schnell und fort.
+/// Zwei Lederhandschuhe können das auch.
+Bus _fluegel(KlangZufall z) {
+  final p = Float64List(_n(1.9));
+  final luft = Filter.band(520, q: 0.7), feder = Filter.band(2100, q: 0.6);
+  var t = 0.05;
+  for (var k = 0; k < 11; k++) {
+    final a = (k == 0 ? 1.0 : 0.85) * math.exp(-math.max(0, k - 4) / 3.2), i0 = _n(t), m = _n(0.075);
+    for (var i = 0; i < m && i0 + i < p.length; i++) {
+      final x = i / m, n = z.rauschen(), h = math.pow(math.sin(math.pi * math.pow(x, 0.6)), 2);
+      p[i0 + i] += a * h * (luft.schritt(n) * 0.9 + feder.schritt(n) * 0.35);
+    }
+    _moden(p, z, t + 0.03, 0.12 * a, const [(118, 1, 0.03), (240, 0.6, 0.02)]);
+    t += 0.17 - 0.007 * math.min(k, 9) + 0.012 * z.naechste();
+  }
+  return _raum(p, raum: Raum.neu(1.1, vor: 0.012, dumpf: 0.55, samen: 973), hall: 0.3, nach: 0.9);
+}
+
+/// Schritte im tiefen Schnee, oder ein Beutel Stärkemehl in der Faust.
+Bus _schneeschritte(KlangZufall z) {
+  final p = Float64List(_n(3.4));
+  for (var k = 0; k < 5; k++) {
+    final ab = 0.08 + 0.63 * k + 0.02 * z.naechste();
+    for (var j = 0; j < 70; j++) {
+      final x = math.pow(z.naechste(), 0.8).toDouble(), t = ab + 0.3 * x, f = 900 + 2300 * z.naechste();
+      _moden(p, z, t, 0.1 * math.sin(math.pi * x) * (0.3 + 0.7 * z.naechste()), [(f, 1, 0.006), (f * 1.7, 0.5, 0.004)]);
+    }
+    _stoss(p, z, ab, 0.16, 0.05, Filter.band(420, q: 0.8));
+    _stoss(p, z, ab + 0.17, 0.12, 0.04, Filter.band(700, q: 0.8));
+  }
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.008, dumpf: 0.7, samen: 974), hall: 0.12, nach: 0.4);
 }

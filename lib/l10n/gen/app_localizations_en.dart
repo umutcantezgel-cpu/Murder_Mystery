@@ -7004,4 +7004,88 @@ class LEn extends L {
 
   @override
   String get tagesfall_markieren => 'Tap a sentence to highlight it.';
+
+  @override
+  String get handgriff_funk_hilfe =>
+      'Turn the dial. When the green eye closes, someone is there.';
+
+  @override
+  String get handgriff_funk_steht => 'That\'s in the log now.';
+
+  @override
+  String get handgriff_funk_andere => 'Not the one you want. Keep looking.';
+
+  @override
+  String get handgriff_funk_morse => 'Morse code. Write it down.';
+
+  @override
+  String get handgriff_funk_mitschreiben => 'Write it down';
+
+  @override
+  String get handgriff_funk_tafel =>
+      'The paper strip shows the letter. Find it on the chart.';
+
+  @override
+  String get handgriff_funk_tipp => 'Someone is sending where it glows.';
+
+  @override
+  String get handgriff_funk_tipp_tafel => 'It\'s one of these.';
+
+  @override
+  String get handgriff_funk_fertig => 'Read the log';
+
+  @override
+  String get handgriff_wand_hilfe =>
+      'Slide the glass across the wall and follow the voice. If it fades, you miss the words.';
+
+  @override
+  String get handgriff_wand_beginn => 'Listen';
+
+  @override
+  String get handgriff_wand_wieder => 'Keep listening';
+
+  @override
+  String get handgriff_wand_luecke =>
+      'You missed something important. They\'re about to bring it up again.';
+
+  @override
+  String get handgriff_wand_tipp =>
+      'For one round you can see where the voice is.';
+
+  @override
+  String get handgriff_wand_leise =>
+      'They\'re whispering now. Get right up close.';
+
+  @override
+  String get handgriff_geraeusch_hilfe =>
+      'Tap a spot on the tape, then try the things on the table.';
+
+  @override
+  String get handgriff_geraeusch_legen => 'Place it';
+
+  @override
+  String get handgriff_geraeusch_vergleich => 'Compare everything';
+
+  @override
+  String get handgriff_geraeusch_echt => 'This one is real';
+
+  @override
+  String handgriff_geraeusch_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n spots sound different.',
+      one: 'One spot sounds different.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_geraeusch_tipp => 'One spot is now filled correctly.';
+
+  @override
+  String get handgriff_geraeusch_band => 'Tape';
+
+  @override
+  String get handgriff_geraeusch_tisch => 'Table';
 }

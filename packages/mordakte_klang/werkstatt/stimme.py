@@ -149,6 +149,8 @@ def kapitelzeilen(k):
         yield from zeilen('band', h.get('schnipsel'))
         yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
         yield from zeilen('probe', [{'wer': x['id'], 'text': x['text']} for x in h.get('personen', ()) if h.get('anruf')])
+        yield from zeilen('funkruf', [x for x in h.get('sender', ()) if x.get('text')])
+        yield from zeilen('wand', h.get('gespraech'))
         yield from zeilen('raetsel', r.get('geloest'))
     for x in k.get('schluesse', ()):
         yield from zeilen('schluss', x.get('zeilen'))
@@ -197,7 +199,7 @@ def klangstellen(plan, text):
 
 
 # Woraus eine Zeile kommt, wenn man sie in einem Handgriff hört.
-TECHNIK = {'band': 'band', 'anruf': 'telefon', 'probe': 'telefon'}
+TECHNIK = {'band': 'band', 'anruf': 'telefon', 'probe': 'telefon', 'funkruf': 'funk', 'wand': 'wand'}
 # Dieses Wort haben die Bearbeiter aus einer anderen Aufnahme geholt. Man hört es: Drum herum ist ein anderes Zimmer.
 FREMDES_WORT = {'de': 'Donnerstag', 'en': 'Thursdays'}
 
@@ -614,6 +616,7 @@ HERKUNFT = {
     'band': 'highpass=f=150,lowpass=f=5600,equalizer=f=900:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,asoftclip=type=tanh',
     'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
     'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
+    'wand': 'highpass=f=130,lowpass=f=1250:p=1,lowpass=f=2100,equalizer=f=430:t=q:w=1.1:g=4,aecho=0.8:0.7:19|31|47:0.24|0.17|0.1',
     'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
 }
 
@@ -622,7 +625,7 @@ def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
-    Tonband), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
+    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
     neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern. 'geklebt' ist ein
     Satz aus Stücken: zu langsam, und niemand holt Luft; 'teppich' ist das Stück aus dem kleineren Zimmer."""
     import numpy as np

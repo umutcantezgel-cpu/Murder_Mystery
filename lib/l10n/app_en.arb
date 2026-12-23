@@ -1976,5 +1976,102 @@
   "notizbuch_wuerfe": "Rolls",
   "notizbuch_filter": "Tap a face to read only what that person says or what concerns them.",
   "notizbuch_nichts": "Nothing about {name} here yet.",
-  "tagesfall_markieren": "Tap a sentence to highlight it."
+  "tagesfall_markieren": "Tap a sentence to highlight it.",
+  "handgriff_funk_hilfe": "Turn the dial. When the green eye closes, someone is there.",
+  "@handgriff_funk_hilfe": {
+    "description": "Funkgerät: erste Hilfe"
+  },
+  "handgriff_funk_steht": "That's in the log now.",
+  "@handgriff_funk_steht": {
+    "description": "Funkgerät: eine Meldung ist vollständig mitgeschrieben"
+  },
+  "handgriff_funk_andere": "Not the one you want. Keep looking.",
+  "@handgriff_funk_andere": {
+    "description": "Funkgerät: ein Sender, der nur ablenkt"
+  },
+  "handgriff_funk_morse": "Morse code. Write it down.",
+  "@handgriff_funk_morse": {
+    "description": "Funkgerät: ein Sender morst"
+  },
+  "handgriff_funk_mitschreiben": "Write it down",
+  "@handgriff_funk_mitschreiben": {
+    "description": "Funkgerät: Knopf, öffnet die Morsetafel"
+  },
+  "handgriff_funk_tafel": "The paper strip shows the letter. Find it on the chart.",
+  "@handgriff_funk_tafel": {
+    "description": "Funkgerät: Hilfe zur Morsetafel"
+  },
+  "handgriff_funk_tipp": "Someone is sending where it glows.",
+  "@handgriff_funk_tipp": {
+    "description": "Funkgerät: Tipp auf der Skala"
+  },
+  "handgriff_funk_tipp_tafel": "It's one of these.",
+  "@handgriff_funk_tipp_tafel": {
+    "description": "Funkgerät: Tipp auf der Morsetafel"
+  },
+  "handgriff_funk_fertig": "Read the log",
+  "@handgriff_funk_fertig": {
+    "description": "Funkgerät: Knopf, stellt die Schlussfrage"
+  },
+  "handgriff_wand_hilfe": "Slide the glass across the wall and follow the voice. If it fades, you miss the words.",
+  "@handgriff_wand_hilfe": {
+    "description": "An der Wand lauschen: Hilfe"
+  },
+  "handgriff_wand_beginn": "Listen",
+  "@handgriff_wand_beginn": {
+    "description": "An der Wand lauschen: Knopf"
+  },
+  "handgriff_wand_wieder": "Keep listening",
+  "@handgriff_wand_wieder": {
+    "description": "An der Wand lauschen: Knopf nach einer Runde mit Lücken"
+  },
+  "handgriff_wand_luecke": "You missed something important. They're about to bring it up again.",
+  "@handgriff_wand_luecke": {
+    "description": "An der Wand lauschen: nach einer Runde mit Lücken"
+  },
+  "handgriff_wand_tipp": "For one round you can see where the voice is.",
+  "@handgriff_wand_tipp": {
+    "description": "An der Wand lauschen: Tipp"
+  },
+  "handgriff_wand_leise": "They're whispering now. Get right up close.",
+  "@handgriff_wand_leise": {
+    "description": "An der Wand lauschen: ein leiser Satz beginnt"
+  },
+  "handgriff_geraeusch_hilfe": "Tap a spot on the tape, then try the things on the table.",
+  "@handgriff_geraeusch_hilfe": {
+    "description": "Geräusche entlarven: Hilfe"
+  },
+  "handgriff_geraeusch_legen": "Place it",
+  "@handgriff_geraeusch_legen": {
+    "description": "Geräusche entlarven: Knopf, legt den Gegenstand an die Bandstelle"
+  },
+  "handgriff_geraeusch_vergleich": "Compare everything",
+  "@handgriff_geraeusch_vergleich": {
+    "description": "Geräusche entlarven: Knopf"
+  },
+  "handgriff_geraeusch_echt": "This one is real",
+  "@handgriff_geraeusch_echt": {
+    "description": "Geräusche entlarven: Kärtchen für ein Geräusch, das niemand gemacht hat"
+  },
+  "handgriff_geraeusch_falsch": "{n, plural, =1{One spot sounds different.} other{{n} spots sound different.}}",
+  "@handgriff_geraeusch_falsch": {
+    "description": "Geräusche entlarven: so viele Stellen passen nicht",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_geraeusch_tipp": "One spot is now filled correctly.",
+  "@handgriff_geraeusch_tipp": {
+    "description": "Geräusche entlarven: Tipp"
+  },
+  "handgriff_geraeusch_band": "Tape",
+  "@handgriff_geraeusch_band": {
+    "description": "Geräusche entlarven: Beschriftung der oberen Welle"
+  },
+  "handgriff_geraeusch_tisch": "Table",
+  "@handgriff_geraeusch_tisch": {
+    "description": "Geräusche entlarven: Beschriftung der unteren Welle"
+  }
 }

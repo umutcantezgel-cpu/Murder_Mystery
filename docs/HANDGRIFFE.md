@@ -202,6 +202,61 @@ in Frage kommen: Bei derselben Person laufen die Linien über die Naht weiter.
 | `keine` | `true`: „Keine davon“ steht zur Wahl. Kommt von selbst, wenn die Stimme nicht in der Reihe ist |
 | `loesung` | sonst `anruf.wer`; `-` heißt, keine davon stimmt |
 
+## `funk`: am Funkgerät suchen und mitschreiben
+
+Im Rauschen liegen Stimmen und Morsezeichen. Je näher man einem Sender kommt, desto
+weiter schließt sich das grüne Auge. Eine Stimme muss man bis zu Ende halten, Morsezeichen
+schreibt man mit der Tafel Buchstabe für Buchstabe auf. Am Ende steht eine Frage.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen`, `kapitel`, `grund`, `farbe` | wie oben |
+| `von`, `bis`, `mass` | Beschriftung der Skala, sonst 3 bis 8 MHz |
+| `sender` | 2 bis 5: `bei` (Platz auf der Skala, 0 bis 100, mindestens 8 auseinander), `name`, `wer` und `text` für eine Stimme oder `morse` für Morsezeichen (höchstens zwölf Buchstaben, dazu auf Wunsch `text`: was es bedeutet) |
+| `sender.wandert` | so weit läuft der Sender hin und her (1 bis 4), man muss mitdrehen |
+| `sender.pflicht` | `false`: lenkt nur ab |
+| `frage`, `antworten` | 2 bis 4 Antworten: `text`, `richtig` bei der einen, bei den anderen `warum` (warum sie nicht stimmt). Ohne Antworten ist die Szene fertig, wenn alles im Buch steht |
+
+## `wand`: mit dem Glas an der Wand lauschen
+
+Nebenan reden zwei und gehen dabei umher. Man führt das Glas über die Tapete und versteht
+nur die Wörter, bei denen man nah genug war. Fehlt etwas Wichtiges, fangen sie noch einmal
+davon an.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen`, `kapitel` | wie oben |
+| `farbe`, `holz` | Tapete und Täfelung, sechs Ziffern |
+| `gespraech` | 3 bis 8 Sätze: `wer`, `name` (was auf dem Block steht, etwa „Frau“), `text`, `wichtig` (muss verstanden sein, 2 bis 4 davon) |
+| `gespraech.wo`, `gespraech.bis` | Platz an der Wand am Anfang und am Ende des Satzes, `[quer, hoch]` je 0 bis 1. Ohne Angabe gehen die Leute von selbst ein wenig umher |
+| `gespraech.laut` | unter 0.75 wird geflüstert, man muss näher heran (nicht unter 0.5) |
+| `gespraech.stoerung` | Geräusch darüber, etwa `fern_bahn1` oder `scheppern1` |
+| `frage`, `antworten` | wie bei `funk` |
+
+## `geraeusche`: ein Band als Hörspiel entlarven
+
+Auf dem Band donnert es und eine Kutsche fährt vor. Auf dem Tisch liegen ein Blech und zwei
+Kokosnüsse. Man probiert die Sachen aus und legt sie zu den Stellen. Was niemand nachmachen
+kann, ist echt.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen`, `grund`, `farbe` | wie oben |
+| `band` | 3 bis 6 Stellen: `klang`, `text` (was man zu hören glaubt, höchstens fünf Wörter), `echt` (kein Ding gehört hierher) |
+| `dinge` | 3 bis 8: `id`, `was` (Bild, ein Fundstück), `name`, `klang`, auf Wunsch `warum` (Satz, wenn es falsch liegt) |
+| `tonhoehe` | an Stelle und Ding: höher oder tiefer als sonst (0.6 bis 1.6), macht aus einem Klang zwei |
+| `frage`, `antworten` | wie bei `funk` |
+
+`klang` ist ein Name aus `lib/klang/huellen.dart`, bei Geräuschen mit mehreren Fassungen samt
+Nummer (`donner2`). Ein Ding passt, wenn `klang` und `tonhoehe` dieselben sind wie auf dem Band.
+Eigene Bilder für den Tisch: `kokosnuss` (`szene_hufe`), `donnerblech` (`donner1` bis `donner3`),
+`erbsensieb` (`szene_regen`), `windmaschine` (`szene_wind`), `zellophan` (`szene_ofen`),
+`handschuh` (`szene_fluegel`), `staerkebeutel` (`szene_schneeschritte`), `tuerchen` (`tuer1`),
+`kieskiste` (`schritt_kies1`), `lineal` (`knall1`), `wasserschuessel` (`szene_tropfen`).
+
+Alle drei gehen auch ohne Ton: Auge und Papierstreifen, das Wort über dem Glas und die beiden
+Wellen auf dem Schirm zeigen, was zu hören ist.
+
 ## „Selbst nachsehen“: Suchen im Krimiabend
 
 Statt zu würfeln, kann der Tisch eine Suche selbst machen. Die Szenen dafür stehen
