@@ -33,11 +33,11 @@ bool akteGeloest(AkteStand? stand) => stand != null && stand.enden.any(_geloeste
 
 /// „Gelöst“ in Grün oder „Ungelöst“ in Rot, schräg auf Foto oder Deckblatt gestempelt.
 class AkteStempel extends StatelessWidget {
-  const AkteStempel({super.key, required this.stand, this.groesse = 20, this.winkel = -0.16, this.aufschlagen = false});
+  const AkteStempel({super.key, required this.stand, this.groesse = 20, this.winkel = -0.16, this.aufschlagen = false, this.etikett = false});
 
   final AkteStand? stand;
   final double groesse, winkel;
-  final bool aufschlagen;
+  final bool aufschlagen, etikett;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +49,7 @@ class AkteStempel extends StatelessWidget {
       groesse: groesse,
       winkel: winkel,
       aufschlagen: aufschlagen,
+      etikett: etikett,
     );
   }
 }
@@ -391,7 +392,7 @@ class _AuswahlInhalt extends StatelessWidget {
           final l = L.of(context);
           final fotoBreite = schmal ? 52.0 : 66.0;
           final foto = AkteTatortfoto(akte: akte, breite: fotoBreite, neigung: -0.03);
-          final stempel = IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, groesse: 12, winkel: -0.16, aufschlagen: true));
+          final stempel = IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 12, winkel: -0.16, aufschlagen: true));
           final kreuz = Padding(padding: const EdgeInsets.only(top: 4), child: AnkreuzFeld(an: gewaehlt));
           final text = Column(
             crossAxisAlignment: CrossAxisAlignment.start,

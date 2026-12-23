@@ -357,7 +357,7 @@ class _ClassRow extends StatelessWidget {
               Positioned(
                 top: -8,
                 right: 12,
-                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, groesse: 12, winkel: 0.1, aufschlagen: true)),
+                child: IgnorePointer(child: MStempel(text: l.profil_klasse_gewaehlt, etikett: true, groesse: 12, winkel: 0.1, aufschlagen: true)),
               ),
           ],
         ),
