@@ -247,6 +247,7 @@ class Klang {
   /// Hält die Erzählerstimme in der Pause des Abends an und lässt sie danach weiterlesen.
   /// Musik und Atmosphäre laufen weiter, damit man an ihren Reglern hört, was man tut.
   void stimmeAnhalten(bool ja) {
+    angehalten = ja;
     final h = _aufnahmeGriff;
     if (h != null && _bereit && !_verborgen) _versuche((s) => s.setPause(h, ja));
   }

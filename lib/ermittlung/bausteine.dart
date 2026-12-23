@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 
+import '../geschichte/schattenriss.dart';
+import '../klang/geschichte.dart';
+import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'kapitel.dart';
@@ -148,9 +151,15 @@ class WahlZeile extends StatelessWidget {
 /// Erzählung und Gespräch: Zeile um Zeile, die sprechende Person groß im Bild.
 /// Am Ende zeigt die Szene, was neu im Notizbuch steht.
 class Lesung extends StatefulWidget {
-  const Lesung({super.key, this.titel, required this.zeilen, this.neu = const [], required this.sprecher, required this.ich, required this.onFertig});
+  const Lesung({super.key, this.titel, required this.zeilen, this.neu = const [], this.stimme, this.kopf, required this.sprecher, required this.ich, required this.onFertig});
 
   final String? titel;
+
+  /// Liest die Zeilen vor, soweit es Aufnahmen gibt.
+  final Kapitelstimme? stimme;
+
+  /// Steht zwischen Titel und Text, etwa der Stand der Stimmen.
+  final Widget? kopf;
   final List<Zeile> zeilen;
   final List<Fakt> neu;
   final Sprecher? Function(String wer) sprecher;
@@ -167,9 +176,32 @@ class _LesungState extends State<Lesung> {
 
   bool get _ende => _da >= widget.zeilen.length + (widget.neu.isEmpty || widget.zeilen.isEmpty ? 0 : 1);
 
+  @override
+  void initState() {
+    super.initState();
+    _klinge();
+  }
+
+  /// Spricht die neueste Zeile; kommen Funde dazu, klingen sie an.
+  void _klinge() {
+    if (_da <= widget.zeilen.length) {
+      final z = widget.zeilen[_da - 1];
+      widget.stimme?.sprich(z.wer, z.text);
+      return;
+    }
+    widget.stimme?.stopp();
+    if (widget.neu.isEmpty) return;
+    if (widget.neu.any((f) => f.id.startsWith('blatt_') && f.id.endsWith('_ganz'))) return Kapitelton.haelfte();
+    widget.neu.any((f) => f.id.startsWith('riss_')) ? Kapitelton.riss() : Kapitelton.fund();
+  }
+
   void _weiter() {
-    if (_ende) return widget.onFertig();
+    if (_ende) {
+      widget.stimme?.stopp();
+      return widget.onFertig();
+    }
     setState(() => _da++);
+    _klinge();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_roll.hasClients) return;
       final ziel = _roll.position.maxScrollExtent;
@@ -225,10 +257,20 @@ class _LesungState extends State<Lesung> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             if (widget.titel case final t?) ...[Semantics(header: true, child: MGanzeWorte(t, stil: s.titel)), const SizedBox(height: MMass.s8)],
+                            ?widget.kopf,
                             if (wer != null)
                               Padding(
                                 padding: EdgeInsets.only(left: breit ? 0 : bild + MMass.s4, bottom: breit ? MMass.s4 : MMass.s20),
-                                child: Text(wer.name, style: s.ueberschrift.copyWith(color: f.akzentHell), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                child: Row(children: [
+                                  Flexible(child: Text(wer.name, style: s.ueberschrift.copyWith(color: f.akzentHell), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                                  if (widget.stimme case final st?)
+                                    ListenableBuilder(
+                                      listenable: st,
+                                      builder: (_, _) => st.klingt(jetzt?.wer, jetzt?.text ?? '')
+                                          ? Padding(padding: const EdgeInsets.only(left: MMass.s8), child: Icon(Icons.graphic_eq_rounded, size: 20, color: f.akzentHell))
+                                          : const SizedBox.shrink(),
+                                    ),
+                                ]),
                               ),
                             Flexible(
                               child: SingleChildScrollView(
@@ -305,6 +347,7 @@ class FaktKarte extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
+    final riss = fakt.id.startsWith('riss_') ? fakt.id.substring(5) : null;
     return Padding(
       padding: const EdgeInsets.only(top: MMass.s8),
       child: MTafel(
@@ -313,7 +356,7 @@ class FaktKarte extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(faktZeichen(fakt.art), color: f.akzentHell),
+            schattenrisse.containsKey(riss) ? Schattenriss(wer: riss!, breite: 84) : Icon(faktZeichen(fakt.art), color: f.akzentHell),
             const SizedBox(width: MMass.s12),
             Expanded(
               child: Column(

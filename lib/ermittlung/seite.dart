@@ -10,7 +10,10 @@ import '../app/router.dart';
 import '../game/detektiv_look.dart';
 import '../game/game_view.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
-import '../klang/regie.dart';
+import '../geraet/stimmen_anzeige.dart';
+import '../geraet/stimmlager.dart';
+import '../klang/geschichte.dart';
+import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -48,7 +51,7 @@ class _ErmittlungSeiteState extends State<ErmittlungSeite> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AktenMusik(akte: g.kapitel.akte, child: _Spiel(g)),
+          final g? => _Spiel(g),
           null => MRahmen(
               aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
               child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
@@ -83,6 +86,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Offenes Fenster (über der Welt) und die laufende Szene (über dem Fenster).
   Widget Function()? _fenster;
+  Kapitelszene _klang = Kapitelszene.erkunden;
+  double _druck = 0;
+
+  /// Die Stimmen des Kapitels; auf dem Handy kommen sie vielleicht erst nach.
+  Kapitelstimme? _stimme;
   _Szene? _szene;
   int _szenenNr = 0;
   String? _spricht;
@@ -96,11 +104,31 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _uhr = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    Stimmlager.instanz
+      ..vorbereiten(_k.id, danach: widget.geladen.danach)
+      ..addListener(_holeStimme);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _holeStimme();
       if (!mounted) return;
       if (_stand.weiss('m_vorspann')) return _weiter();
+      Kapitelton.kapitel();
       _zeige((zeilen: _k.vorspann, neu: const []), titel: _k.titel, danach: () => _stand.merke('m_vorspann'));
     });
+  }
+
+  bool _holt = false;
+
+  /// Lädt die Stimmen, sobald sie da sind.
+  Future<void> _holeStimme() async {
+    if (_holt || (_stimme?.gibtEs ?? false)) return;
+    _holt = true;
+    final neu = await Kapitelstimme.laden(_k.id);
+    _holt = false;
+    if (!mounted) return neu.dispose();
+    if (_stimme != null && !neu.gibtEs) return neu.dispose();
+    final alt = _stimme;
+    setState(() => _stimme = neu);
+    alt?.dispose();
   }
 
   @override
@@ -125,6 +153,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _karte.dispose();
     _fokus.dispose();
     _stand.dispose();
+    Stimmlager.instanz.removeListener(_holeStimme);
+    _stimme?.dispose();
     super.dispose();
   }
 
@@ -201,8 +231,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _halte();
   }
 
-  void _oeffne(Widget Function() f) {
-    setState(() => _fenster = f);
+  void _oeffne(Widget Function() f, {Kapitelszene klang = Kapitelszene.erkunden, double druck = 0}) {
+    setState(() {
+      _fenster = f;
+      _klang = klang;
+      _druck = druck;
+    });
     _halte();
   }
 
@@ -211,6 +245,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     setState(() {
       _fenster = null;
       _spricht = null;
+      _klang = Kapitelszene.erkunden;
+      _druck = 0;
     });
     _halte();
   }
@@ -248,7 +284,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (r == null || !frei || _stand.raetselGeloest(r)) return _zeige(_stand.greife(s, h));
     final raetsel = _k.raetselVon[r]!;
     final zurueck = _fenster;
-    _oeffne(() => RaetselFenster(
+    _oeffne(klang: Kapitelszene.raetsel, () => RaetselFenster(
           key: ValueKey('raetsel-$r'),
           stand: _stand,
           raetsel: raetsel,
@@ -264,7 +300,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _person(String p) {
     _spricht = p;
-    void fenster() => _oeffne(() => GespraechsFenster(
+    void fenster() => _oeffne(klang: Kapitelszene.gespraech, () => GespraechsFenster(
           stand: _stand,
           person: p,
           sprecher: _sprecher(p)!,
@@ -280,14 +316,16 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
   void _waehleFakt(String frage, void Function(String fakt) dann) {
     final zurueck = _fenster!;
-    _oeffne(() => NotizbuchFenster(
+    final (klang, druck) = (_klang, _druck);
+    void wieder() => _oeffne(zurueck, klang: klang, druck: druck);
+    _oeffne(klang: klang, druck: druck, () => NotizbuchFenster(
           key: const ValueKey('vorlegen'),
           stand: _stand,
           frage: frage,
           onErtrag: (_) {},
-          onZu: () => _oeffne(zurueck),
+          onZu: wieder,
           onWahl: (f) {
-            _oeffne(zurueck);
+            wieder();
             dann(f);
           },
         ));
@@ -296,7 +334,13 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)));
 
   void _verhoer(Verhoer v) {
-    void fenster() => _oeffne(() => VerhoerFenster(
+    // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
+    double druck() {
+      final st = _stand.verhoerStand(v);
+      return (0.15 + 0.5 * st.runde / v.runden.length + 0.4 * (1 - st.geduld / v.geduld)).clamp(0, 1);
+    }
+
+    void fenster() => _oeffne(klang: Kapitelszene.verhoer, druck: druck(), () => VerhoerFenster(
           key: ValueKey('verhoer-${v.id}-${_stand.verhoerStand(v).runde}'),
           stand: _stand,
           verhoer: v,
@@ -305,6 +349,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           onNachhaken: (i) => _zeige(_stand.nachhaken(v, i)),
           onWidersprechen: (i) => _waehleFakt(v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text, (f) {
             final e = _stand.widersprich(v, i, f);
+            if (e.gebrochen) Kapitelton.treffer();
+            if (!e.fertig) setState(() => _druck = druck());
             if (e.fertig) _person(v.person);
             _zeige(e.ertrag, danach: () {
               if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
@@ -363,7 +409,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Bild --------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, child: _bild(context));
+
+  Widget _bild(BuildContext context) {
     final f = MFarben.von(context);
     final l = L.of(context);
     final breit = MRahmen.doppelseite(context);
@@ -425,7 +473,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         if (_fenster case final w? when szene == null) Positioned.fill(child: w()),
         if (szene != null)
           Positioned.fill(
-            child: Lesung(key: ValueKey('szene-$_szenenNr'), titel: szene.titel, zeilen: szene.zeilen, neu: szene.neu, sprecher: _sprecher, ich: _ich, onFertig: _szeneFertig),
+            child: Lesung(key: ValueKey('szene-$_szenenNr'), titel: szene.titel, zeilen: szene.zeilen, neu: szene.neu, stimme: _stimme, kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id), sprecher: _sprecher, ich: _ich, onFertig: _szeneFertig),
           ),
       ]),
     );
