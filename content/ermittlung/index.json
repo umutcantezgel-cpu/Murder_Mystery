@@ -6,7 +6,8 @@
   "schlosskeller_03",
   "schlosskeller_04",
   "schlosskeller_05",
-  "schlosskeller_06"
+  "schlosskeller_06",
+  "schlosskeller_07"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -102,6 +103,15 @@
   "f_tasche": "schlosskeller_06",
   "f_alibis": "schlosskeller_06",
   "f_emine_wahr": "schlosskeller_06",
-  "f_freitag": "schlosskeller_06"
+  "f_freitag": "schlosskeller_06",
+  "f_ring": "schlosskeller_07",
+  "f_schatulle_rot": "schlosskeller_07",
+  "f_gurt_riss": "schlosskeller_07",
+  "f_schneider_klappe": "schlosskeller_07",
+  "f_brief": "schlosskeller_07",
+  "f_bildschirm": "schlosskeller_07",
+  "f_fatma_wahr": "schlosskeller_07",
+  "f_grauer_rand": "schlosskeller_07",
+  "f_keine_absicht": "schlosskeller_07"
  }
 }
