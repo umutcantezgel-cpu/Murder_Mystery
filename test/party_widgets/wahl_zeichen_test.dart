@@ -1,0 +1,82 @@
+// Zeichen der laufenden Wahl auf der Karte: Personen und Orte der Entscheidung
+// tragen einen Anstecker, ein gelesener Fund und Pech melden je genau einen
+// Ausgang, und nichts davon hängt vom Täter-Pfad ab.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/scene/wahl_zeichen.dart';
+import 'package:mordakte/party/karte_session.dart';
+import 'package:mordakte/party/sitzung.dart';
+import 'package:mordakte_core/mordakte_core.dart';
+import 'package:mordakte_core/runden.dart';
+
+import 'hilfe.dart';
+
+void _bisZugphaseEndet(PartySitzung s, PartyKartenSession k) {
+  for (var i = 0; i < 900 && s.zug?.phase == RundenZugPhase.aktion; i++) {
+    k.szenenSchritt(1 / 60);
+  }
+}
+
+void main() {
+  test('Zur Wahl steht genau, was die Entscheidung anbietet, in jedem Pfad gleich', () {
+    Map<String, ZielArt>? erste;
+    for (final pfad in akteDaten('gewoelbe').kanon.pfade) {
+      final s = PartySitzung(akteDaten('gewoelbe'), wuerfel: const FesterWuerfel.neutral());
+      s.einrichten(rollen: 6, detektiv: 'w', code: FallCode.fuerPfad(pfad, s.kanon.pfade).code);
+      spieleBis(s, PartyPhase.entscheidungen);
+      final k = PartyKartenSession(s);
+      addTearDown(k.dispose);
+      final z = k.kartenZustand;
+      expect(k.wahl, hasLength(z.offen.length + z.ansprechbar.length));
+      expect(k.wahl.keys, containsAll(z.offen.keys));
+      expect(k.ausgang, isNull);
+      expect(k.wahl, erste ??= k.wahl, reason: pfad);
+    }
+  });
+
+  test('Ein gelesener Fund meldet einen Ausgang am Ort, während des Zugs steht nichts zur Wahl', () {
+    final s = neueSitzung(rollen: 4);
+    spieleBis(s, PartyPhase.entscheidungen, runde: 2);
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    final option = s.laufendeEntscheidung!.richtig[s.spiel.pfad]!;
+    final ziel = s.karte.ziele[option]!;
+    s.schlageVor(option);
+    s.bestaetigen();
+    expect(k.wahl, isEmpty);
+    _bisZugphaseEndet(s, k);
+    s.wuerfeln();
+    expect(k.ausgang, isNull, reason: 'Die Fundkarte liegt noch vor der Szene');
+    s.fundGelesen();
+    final a = k.ausgang!;
+    expect((a.nummer, a.gelungen, a.person), (1, true, false));
+    expect(a.ort, Offset(ziel.x! + 0.5, ziel.y! + 0.5));
+    k.zeigeFall();
+    expect(k.ausgang!.nummer, 1, reason: 'derselbe Fund zählt nur einmal');
+    expect(k.caseView.value!.hotspots[ziel.hotspot], HotspotState.searched);
+  });
+
+  test('Pech zeigt den Spuk erst, wenn der Tisch weitermacht', () {
+    final s = neueSitzung(rollen: 4, wuerfel: const FesterWuerfel.pech());
+    spieleBis(s, PartyPhase.entscheidungen, runde: 2);
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    s.schlageVor(s.laufendeEntscheidung!.richtig[s.spiel.pfad]!);
+    s.bestaetigen();
+    _bisZugphaseEndet(s, k);
+    s.wuerfeln();
+    expect(k.ausgang, isNull);
+    s.tischruf(Tischruf.umweg);
+    expect((k.ausgang!.nummer, k.ausgang!.gelungen), (1, false));
+  });
+
+  test('Die Punktspur liegt fest auf dem Weg: Beim Laufen verschwinden nur Punkte am Anfang', () {
+    const weg = [Offset(3, 1), Offset(3, 4)];
+    final vorher = WahlZeichen.spurPunkte(const Offset(1, 1), weg);
+    final nachher = WahlZeichen.spurPunkte(const Offset(2, 1), weg);
+    expect(nachher.length, lessThan(vorher.length));
+    for (var i = 0; i < nachher.length; i++) {
+      expect((nachher[i] - vorher[i]).distance, lessThan(1e-9));
+    }
+    expect(WahlZeichen.spurPunkte(const Offset(1, 1), const []), isEmpty);
+  });
+}

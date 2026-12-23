@@ -20,7 +20,7 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
@@ -133,6 +133,8 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     vorDemZeigen();
     final hotspots = <String, String>{};
     final ziele = <Offset>[];
+    final wahl = <String, ZielArt>{};
+    _merkeAusgang();
     if (zeigtErmittlung && mitKellerFall) {
       final z = kartenZustand;
       for (final h in z.erledigt) {
@@ -141,6 +143,10 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
       if (quelle.laufendeEntscheidung != null) {
         for (final h in z.offen.keys) { hotspots[h] = HotspotState.open; }
         if (quelle.zug == null) {
+          wahl.addAll(z.offen);
+          for (final a in z.ansprechbar.entries) {
+            if (daten.npcKennung[a.key] case final id?) wahl[id] = a.value;
+          }
           // Die Ziele der laufenden Entscheidung bleiben im Bild.
           for (final h in z.offen.keys) {
             if (daten.szenario.hotspotById[h] case final d?) ziele.add(Offset(d.x + 0.5, d.y + 0.5));
@@ -161,6 +167,7 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     }
     hotspots.addAll(zusatzHotspots);
     _kameraZiele = ziele;
+    _wahl = wahl;
     _case.value = CaseView(
       version: ++_version,
       roomCode: 'PARTY',
@@ -192,6 +199,43 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
       ending: null,
     );
     zeigeWelt();
+  }
+
+  // ---------------------------------------------------------------------------
+  // SzenenWahl: was zur Wahl steht und wie die letzte Handlung ausging
+
+  Map<String, ZielArt> _wahl = const {};
+  RundenZug? _letzterZug;
+  SzenenAusgang? _ausgang;
+
+  @override
+  Map<String, ZielArt> get wahl => _wahl;
+
+  @override
+  SzenenAusgang? get ausgang => _ausgang;
+
+  /// Ein Fund zählt, wenn seine Karte gelesen ist; Pech, wenn der Tisch
+  /// weitermacht. Vorher liegt die Karte vor der Szene.
+  void _merkeAusgang() {
+    final alt = _letzterZug, neu = quelle.zug;
+    _letzterZug = neu;
+    if (alt == null || !zeigtErmittlung || !mitKellerFall) return;
+    final gelungen = alt.phase == RundenZugPhase.fund && alt.aktion != neu?.aktion;
+    final pech = alt.phase == RundenZugPhase.tischruf && neu?.phase == RundenZugPhase.aktion;
+    if (!gelungen && !pech) return;
+    final ziel = daten.karte.ziele[alt.option];
+    Offset? ort;
+    if (ziel?.person case final person?) {
+      for (final f in daten.karte.figuren) {
+        if (f.id == person) ort = Offset(f.x, f.y);
+      }
+    } else if (ziel != null) {
+      ort = Offset(ziel.x! + 0.5, ziel.y! + 0.5);
+    } else if (alt.istAbstecher) {
+      ort = laufZiel;
+    }
+    if (ort == null) return;
+    _ausgang = (nummer: (_ausgang?.nummer ?? 0) + 1, ort: ort, person: ziel?.person != null, gelungen: gelungen);
   }
 
   /// Figuren der Szene und wer von ihnen gerade geht. Vorgabe: alle Personen

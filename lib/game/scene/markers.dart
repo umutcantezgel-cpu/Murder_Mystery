@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle, Fo
 
 import '../iso_math.dart';
 import 'palette.dart';
+import 'wahl_zeichen.dart';
 
 /// Gecachte Textlayouts (Namensschilder, Sprechblasen).
 class TextCache {
@@ -459,30 +460,6 @@ class MarkerPainter {
     c.restore();
   }
 
-  /// Fortschrittsring (Bildschirm-Pixel).
-  void channelRing(Canvas c, Offset center, double progress, Color col) {
-    c.drawCircle(center, 11, Paint()..color = withAlpha(_black, 0.55));
-    c.drawCircle(
-      center,
-      9,
-      Paint()
-        ..color = withAlpha(_white, 0.15)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3,
-    );
-    c.drawArc(
-      Rect.fromCircle(center: center, radius: 9),
-      -math.pi / 2,
-      math.pi * 2 * progress.clamp(0.0, 1.0),
-      false,
-      Paint()
-        ..color = col
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
   /// Namensschild (Bildschirm-Pixel, [anchor] = Unterkante Mitte).
   void nameTag(Canvas c, Offset anchor, String name, Color dot, {double alpha = 1}) {
     final tp = text.get(name, 11, withAlpha(pal.text, alpha));
@@ -494,16 +471,16 @@ class MarkerPainter {
   }
 
   /// Bildschirmfläche der Zielbeschriftung (inkl. Spitze), zum Entzerren anderer Schilder.
-  Rect targetLabelRect(Offset anchor, String name) {
+  Rect targetLabelRect(Offset anchor, String name, {Handlungsbild? bild}) {
     final tp = text.get(name, 12, pal.text, weight: FontWeight.w700);
-    final w = tp.width + 16, h = tp.height + 7;
+    final w = tp.width + (bild == null ? 16 : 32), h = tp.height + 7;
     return Rect.fromLTWH(anchor.dx - w / 2, anchor.dy - h - 6, w, h + 6);
   }
 
-  /// Beschriftung am Aktionsziel.
-  void targetLabel(Canvas c, Offset anchor, String name, double alpha) {
+  /// Beschriftung am Aktionsziel, auf Wunsch mit dem Bildzeichen der Handlung.
+  void targetLabel(Canvas c, Offset anchor, String name, double alpha, {Handlungsbild? bild}) {
     final tp = text.get(name, 12, withAlpha(pal.text, alpha), weight: FontWeight.w700);
-    final w = tp.width + 16, h = tp.height + 7;
+    final w = tp.width + (bild == null ? 16 : 32), h = tp.height + 7;
     final r = RRect.fromRectAndRadius(
       Rect.fromLTWH(anchor.dx - w / 2, anchor.dy - h - 6, w, h),
       const Radius.circular(6),
@@ -522,7 +499,8 @@ class MarkerPainter {
       ..lineTo(anchor.dx, r.bottom + 5)
       ..close();
     c.drawPath(tri, Paint()..color = withAlpha(const Color(0xFF0C0A10), 0.75 * alpha));
-    tp.paint(c, Offset(r.left + 8, r.top + 3.5));
+    if (bild != null) WahlZeichen.handlungsbild(c, Offset(r.left + 14, r.center.dy), bild, withAlpha(mix(pal.accent, _white, 0.35), alpha));
+    tp.paint(c, Offset(r.left + (bild == null ? 8 : 24), r.top + 3.5));
   }
 
   /// Sprechblase mit Emote oder Schnellchat-Symbol (Bildschirm-Pixel).
