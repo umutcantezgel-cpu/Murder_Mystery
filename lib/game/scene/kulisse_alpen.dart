@@ -68,31 +68,26 @@ class Alpen {
   }();
 
   late final Vertices _netz = () {
-    const n = 0.3;
+    const n = 0.4;
     final r = reichweite - 0.6;
     final pos = <double>[], farben = <int>[];
-    final hell = const Offset(-0.75, 0.35); // Licht von links vorn
     final hoehen = <(int, int), double>{};
     double ho(int i, int j) => hoehen[(i, j)] ??= hoehe(i * n, j * n);
-    int farbe(int i, int j) {
-      final x = i * n, y = j * n;
-      final dx = (ho(i + 1, j) - ho(i - 1, j)) / (2 * n), dy = (ho(i, j + 1) - ho(i, j - 1)) / (2 * n);
-      final laenge = math.sqrt(dx * dx + dy * dy + 1);
-      final licht = ((-dx * hell.dx - dy * hell.dy) * 0.55 + 0.75) / laenge;
+
+    /// Farbe einer Dreiecksfläche mit der Neigung [dx], [dy]. Jede Fläche hat
+    /// ihre eigene, so entstehen klare Felskanten statt weicher Schlieren.
+    Color flaeche(double x, double y, double dx, double dy, double z) {
       final steil = math.sqrt(dx * dx + dy * dy);
-      final korn = _rausch(x * 2.3 + 70, y * 2.3 + 11);
-      final ader = _rausch(x * 4.1 + 13, y * 4.1 + 29);
-      final schnee = 1 - ((steil + (korn - 0.5) * 1.3 + (ader - 0.5) * 0.9 - 1.25) / 0.34).clamp(0.0, 1.0);
-      final f = mix(shade(_fels, (korn - 0.5) * 0.4 + (ader - 0.5) * 0.5), _weiss, schnee);
-      final beleuchtet = shade(mix(f, const Color(0xFF6F86B4), schnee * 0.28 * (1 - licht).clamp(0.0, 1.0)), ((licht - 0.5) * 1.1).clamp(-0.5, 0.14));
-      // In die Nacht: unten sichtbar, nach hinten und oben dunkler.
-      // Am Fuß geht er weich in den Schnee davor über.
-      final d = deckkraft(math.max(0, _abstand(x, y) - 4.5));
-      return withAlpha(mix(mix(pal.background, _schwarz, 0.3), beleuchtet, d * (1 - 0.05 * ho(i, j))), (ho(i, j) * 2.2).clamp(0.0, 1.0)).toARGB32();
+      // Licht von links vorn: Osthänge liegen im Schatten, Südhänge sind hell.
+      final licht = (0.62 + 0.3 * dx - 0.3 * dy) / math.sqrt(steil * steil + 1);
+      final korn = _rausch(x * 1.7 + 70, y * 1.7 + 11);
+      final schnee = 1 - ((steil + (korn - 0.5) * 1.2 - 1.55) / 0.3).clamp(0.0, 1.0);
+      final fels = shade(_fels, (korn - 0.5) * 0.35);
+      final f = mix(fels, mix(const Color(0xFF8FA3CC), _weiss, ((licht - 0.25) * 2.2).clamp(0.0, 1.0)), schnee);
+      final beleuchtet = shade(f, ((licht - 0.5) * 0.8).clamp(-0.4, 0.12));
+      return mix(mix(pal.background, _schwarz, 0.3), beleuchtet, deckkraft(math.max(0, _abstand(x, y) - 4.5)) * (1 - 0.05 * z));
     }
 
-    final farbig = <(int, int), int>{};
-    int fa(int i, int j) => farbig[(i, j)] ??= farbe(i, j);
     final i0 = (-r / n).ceil(), i1 = ((w + r) / n).floor(), j0 = (-r / n).ceil(), j1 = ((h + r) / n).floor();
     // Von hinten nach vorn: Vordere Hänge verdecken hintere.
     for (var s = i0 + j0; s < i1 + j1; s++) {
@@ -101,20 +96,20 @@ class Alpen {
         if (j >= j1) continue;
         final a = ho(i, j), b = ho(i + 1, j), d = ho(i + 1, j + 1), e = ho(i, j + 1);
         if (a + b + d + e == 0) continue;
-        void ecke(int k, int l, double z) {
-          final p = Iso.toScreen(k * n, l * n, z);
-          pos
-            ..add(p.dx)
-            ..add(p.dy);
-          farben.add(fa(k, l));
+        void dreieck(List<(int, int, double)> ecken, double dx, double dy) {
+          final f = flaeche((i + 0.5) * n, (j + 0.5) * n, dx / n, dy / n, (a + d) / 2);
+          for (final (k, l, z) in ecken) {
+            final p = Iso.toScreen(k * n, l * n, z);
+            pos
+              ..add(p.dx)
+              ..add(p.dy);
+            // Am Fuß geht der Hang weich in den Schnee davor über.
+            farben.add(withAlpha(f, (z * 2.2).clamp(0.0, 1.0)).toARGB32());
+          }
         }
 
-        ecke(i, j, a);
-        ecke(i + 1, j, b);
-        ecke(i + 1, j + 1, d);
-        ecke(i, j, a);
-        ecke(i + 1, j + 1, d);
-        ecke(i, j + 1, e);
+        dreieck([(i, j, a), (i + 1, j, b), (i + 1, j + 1, d)], b - a, d - b);
+        dreieck([(i, j, a), (i + 1, j + 1, d), (i, j + 1, e)], d - e, e - a);
       }
     }
     return Vertices.raw(VertexMode.triangles, Float32List.fromList(pos), colors: Int32List.fromList(farben));
