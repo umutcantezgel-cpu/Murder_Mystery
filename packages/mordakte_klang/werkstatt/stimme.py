@@ -141,6 +141,12 @@ def kapitelzeilen(k):
         # Belauschte Gespräche: jeder Satz einzeln, dazu die Szene, wenn man erwischt wird.
         yield from zeilen('gang', (r.get('gang') or {}).get('saetze'))
         yield from zeilen('gang', r.get('entdeckt'))
+        # Handgriffe zum Hören: ein Tonband mit Schnipseln, ein Anruf und die Stimmen zum Vergleich.
+        h = r.get('szene') or {}
+        yield from zeilen('band', h.get('saetze'))
+        yield from zeilen('band', h.get('schnipsel'))
+        yield from zeilen('anruf', [h['anruf']] if h.get('anruf') else ())
+        yield from zeilen('probe', [{'wer': x['id'], 'text': x['text']} for x in h.get('personen', ()) if h.get('anruf')])
         yield from zeilen('raetsel', r.get('geloest'))
     for x in k.get('schluesse', ()):
         yield from zeilen('schluss', x.get('zeilen'))
@@ -176,6 +182,10 @@ def klangstellen(plan, text):
         yield text[von:].strip(), None
 
 
+# Woraus eine Zeile kommt, wenn man sie in einem Handgriff hört.
+TECHNIK = {'band': 'band', 'anruf': 'telefon', 'probe': 'telefon'}
+
+
 def kapitel(repo, arbeit, *nur):
     alle, fehlt = {}, {}
     for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
@@ -194,6 +204,8 @@ def kapitel(repo, arbeit, *nur):
             if not rolle:
                 fehlt.setdefault(k['id'], set()).add(wer)
                 continue
+            if wo in TECHNIK:
+                rolle = [*rolle[:2], TECHNIK[wo]]
             text = tafel.get(text) if tafel else text
             if text:
                 # Kennung: Stelle, Person, Nummer und die Rolle, damit `teile` sie nicht noch einmal suchen muss.
@@ -709,9 +721,32 @@ def baender(repo, arbeit):
         print(platz, KURZ, len(verzeichnis), 'von', len(zeilen), 'Zeilen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
 
 
+# Mittlere Stimmlage der Sprecherinnen und Sprecher in Hertz, gemessen an ihren Aufnahmen.
+STIMMLAGE = {'charles': 74, 'michael': 93, 'paul': 111, 'george': 116, 'eponine': 161, 'eve': 175, 'vera': 180, 'mary': 188, 'anna': 201, 'fantine': 204, 'jane': 207, 'azelma': 219, 'estelle': 238}
+
+
+def hoehen(repo):
+    """Schreibt lib/klang/stimmlage.dart: wie hoch jede Figur spricht, für gezeichnete Stimmbilder."""
+    def hz(rollen):
+        return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r[0], str) and r[0] in STIMMLAGE)
+
+    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall')}
+    zeilen = [f"  '{a}': {{{hz({**akten.get(a, {}), **kapitel.get(a, {})})}}}," for a in [*akten, *(k for k in kapitel if k not in akten)]]
+    (repo / 'lib/klang/stimmlage.dart').write_text('''// Erzeugt mit `werkstatt/stimme.py hoehen <repo>` aus der Besetzung. Nicht von Hand ändern.
+
+/// Mittlere Stimmlage je Akte und Figur in Hertz; `*` gilt überall.
+const Map<String, Map<String, int>> stimmlagen = {
+''' + '\n'.join(zeilen) + '''
+};
+
+/// Wie hoch [wer] im Kapitel [kapitel] (`ravensmoor_03`) spricht, oder `null`.
+int? stimmlage(String kapitel, String? wer) => stimmlagen[kapitel]?[wer] ?? stimmlagen[kapitel.split('_').take(kapitel.split('_').length - 1).join('_')]?[wer] ?? stimmlagen['*']?[wer];
+''')
+
+
 if __name__ == '__main__':
     befehl, *rest = (a for a in sys.argv[1:] if a != '--neu')
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, sprechen, pruefen, packen, baender)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, sprechen, pruefen, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
