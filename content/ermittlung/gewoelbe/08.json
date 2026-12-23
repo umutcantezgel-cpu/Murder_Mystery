@@ -1,0 +1,1538 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_08",
+ "akte": "gewoelbe",
+ "nr": 8,
+ "titel": "Der zweite Zettel",
+ "untertitel": "Du suchst eine Schere. Du findest einen Nagel.",
+ "minuten": 50,
+ "start": "vor_torhaus",
+ "zeit": "nacht",
+ "braucht": [
+  "gw_erster_zettel",
+  "gw_kein_punkt",
+  "gw_zweiter_zettel",
+  "gw_nagelbrett"
+ ],
+ "nimmt": [
+  "gw_rojda_aufgabe",
+  "gw_rojda_erledigt",
+  "gw_dosenbuch",
+  "gw_band",
+  "gw_gestaendnis",
+  "riss_schlosskeller",
+  "f_rueckseite",
+  "f_we_never_lie",
+  "gw_ottokar"
+ ],
+ "ende": [
+  "ereignis:zehn_minuten"
+ ],
+ "vorspann": [
+  "Halb sechs. Der Schnee im Hof hat jetzt sieben Spuren, und eine davon gehört einem Fuchs.",
+  "Seit einer Stunde liegt ein Bericht in deiner Tasche. Er stimmt. Beim letzten Mal hat er auch gestimmt.",
+  "Ein Loch, wie von einem langen Nagel. Ein Satz, der am Rand anstößt und keinen Punkt hat.",
+  "Es gibt hier genau einen langen Nagel. Er hängt drei Schritte neben der Kellertreppe, und du bist diese Nacht mindestens zehnmal daran vorbeigelaufen."
+ ],
+ "abspann": [
+  "Zehn vor sieben. Hinter dem Wald wird der Himmel dünner.",
+  "In deiner Tasche liegen jetzt zwei Zettel übereinander, so wie sie einmal gehangen haben. Zusammen haben sie einen Punkt.",
+  "Es sind nur elf Wörter mehr. Damit hätte man sich eine ganze Nacht sparen können."
+ ],
+ "neue": [
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "titel": "Papier, Schnitt und Schrift. Seit einer Woche in der Detektei",
+   "look": {
+    "coat": "#6B1D2F",
+    "skin": "#e6be9e",
+    "hair": "#2b1d14",
+    "hat": "kopftuch",
+    "headColor": "#9A8C98",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "burgwart": [
+   3.5,
+   16.5
+  ],
+  "diyar": [
+   4.5,
+   14.5
+  ],
+  "jonas": [
+   9.5,
+   20.5
+  ],
+  "paulina": [
+   11.5,
+   14.5
+  ],
+  "selin": [
+   2.5,
+   18.5
+  ],
+  "amar": [
+   8.5,
+   20.5
+  ],
+  "elif": "an_der_festtafel",
+  "derya": "platz_derya",
+  "kamil": [
+   14.5,
+   18.5
+  ],
+  "adnan": "am_sicherungskasten",
+  "tomasz": [
+   17.5,
+   19.5
+  ],
+  "annika": [
+   11.5,
+   16.5
+  ],
+  "rojda": "an_der_nische",
+  "emre": [
+   12.5,
+   18.5
+  ],
+  "merle": [
+   5.5,
+   2.5
+  ],
+  "lejla": [
+   4.5,
+   18.5
+  ],
+  "henrik": [
+   6.5,
+   13.5
+  ],
+  "zofia": [
+   9.5,
+   8.5
+  ],
+  "berfin": [
+   22.5,
+   1.5
+  ],
+  "dino": [
+   17.5,
+   2.5
+  ],
+  "azad": "an_der_fotowand"
+ },
+ "fakten": [
+  {
+   "id": "gw_durchdruck",
+   "titel": "Was der Bleistift durchgedrückt hat",
+   "text": "Der Burgwart schreibt so fest, dass jeder Zettel sich auf dem nächsten abdrückt. Auf dem zweiten steht, ganz ohne Farbe: „Den Taler hat die Merle. Ich rufe die Polizei“.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "blatt_gewoelbe_ganz",
+   "titel": "Die ganze Notiz",
+   "text": "Zwei Zettel, ein Satz. Der Burgwart hat ihn um zwei Minuten vor elf geschrieben, eine Viertelstunde nach dem Ultimatum.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Den Taler hat die Merle. Ich rufe die Polizei",
+    "nicht. Die bringt ihn von selbst zurück, die ist in Ordnung."
+   ]
+  },
+  {
+   "id": "gw_ritsch",
+   "titel": "Ritsch",
+   "text": "Rojdas Mikrofon hing die ganze Nacht am Kellerhals. Um zehn nach elf kommen leichte Schritte, jemand kichert, und ein Zettel verlässt den Nagel. Nur einer.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_aufgabe_neunzig",
+   "titel": "Aufgabe Nummer neunzig",
+   "text": "Schwarzes Papier, silberne Schrift, unten die Eule. Er kam am Mittwoch mit der Post.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Liebe Rojda, Nachteule Nummer zweihundertsieben! Nur für dich:",
+    "Am Kellerhals der Burg hängt ein Brett mit einem Nagel. Nach elf hängt dort etwas Neues.",
+    "Nimm den obersten. Nur den obersten.",
+    "Leg ihn der Person hin, die darin steht. Den nächsten lies nicht, das verdirbt den Spaß.",
+    "Den grauen Umschlag bring dorthin, wo der Taler wohnt, unter den Samt. Lass ihn zu.",
+    "Es passiert nichts Schlimmes. Es stimmt ja alles."
+   ]
+  },
+  {
+   "id": "riss_gewoelbe",
+   "titel": "Der zweite Schattenriss",
+   "text": "Schwarzes Papier, ein einziger Schnitt. Eine Nase wie ein Felsvorsprung, darüber zwei kleine Besen. Es ist der Burgwart. Er lag unter dem Samt der leeren Vitrine.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_only_cut",
+   "titel": "„only cut. What“",
+   "text": "Auf der Rückseite klebt ein Stück vom selben alten Bogen. Mit dem ersten Stück zusammen heißt es: „We never lie. We only cut. What …“ Wir lügen nie. Wir schneiden nur. Was …",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_kanzlei",
+   "titel": "Merle liest die Tinte",
+   "text": "Eisengallustinte, Stahlfeder, die Hand eines gelernten Schreibers, Papier mit Wasserzeichen. Eine Kanzlei in England, vor mehr als hundert Jahren. „Das ist ein Vertrag“, sagt Merle. „Oder ein Schwur.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_glueckwunsch",
+   "titel": "Eine Karte in der Detektei",
+   "text": "Sie lag gestern Abend im Briefkasten, schwarz, ohne Marke. Das kleine e hängt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Alles Gute zum zweiten Geburtstag. Sehen Sie nach, wo der Taler wohnt."
+   ]
+  },
+  {
+   "id": "gw_mass",
+   "titel": "Zu klein, mit Absicht",
+   "text": "Fatma hat den Zettel gemessen. Am oberen Rand ein Nagelloch, kein Schnitt. Aber die anderen drei Kanten sind mit einer Schere geschnitten, tausend Stück, eines wie das andere. „So kleines Papier kauft man nicht“, sagt sie. „Das macht man.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_karte_stiftung",
+   "titel": "Mit Gruß von der Stiftung",
+   "text": "Die Karte klebte innen am Karton mit den Zetteln. Getippt. Das kleine e hängt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Tausend Zettel, Fehldruck, zur freien Verwendung. Sie schreiben doch so gern. Ihre Stiftung."
+   ]
+  },
+  {
+   "id": "gw_plakat",
+   "titel": "Die Rückseiten",
+   "text": "Zwölf Zettel vom Nagelbrett, umgedreht und zusammengelegt, ergeben die Ecke eines großen Plakats. Jemand hat es zerschnitten und dem Burgwart geschenkt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Am letzten Abend des Jahres. Wieder Licht im großen Saal.",
+    "Fernsehhaus Tannenhöhe"
+   ]
+  },
+  {
+   "id": "gw_schere_post",
+   "titel": "Die Schere kam mit der Post",
+   "text": "Niemand hat den Satz des Burgwarts zerschnitten. Man hat ihm Papier geschenkt, auf das kein ganzer Satz passt, und dann ein halbes Jahr gewartet.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "brett8",
+   "ort": "am_kellerhals",
+   "titel": "Das Nagelbrett",
+   "text": [
+    "Es hat hier die ganze Nacht gehangen. Ein Brett, ein Nagel, ein Stapel. Ganz oben: „nicht. Die bringt ihn von selbst zurück, die ist in Ordnung.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen8",
+     "text": "Den Zettel schräg gegen das Licht halten",
+     "zeilen": [
+      "Du hast ihn in dieser Nacht schon einmal gelesen. Du hast gedacht, es geht um Honig."
+     ],
+     "gibt": [
+      "gw_durchdruck"
+     ],
+     "raetsel": "r_brett8"
+    },
+    {
+     "id": "stapel8",
+     "text": "Den ganzen Stapel umdrehen",
+     "zeilen": [
+      "„Er hat jeden Tag darauf geschrieben“, sagt Fatma. „Auf der Rückseite von etwas, das ihn angeht. Und er hat gedacht, es ist ein Fehldruck.“"
+     ],
+     "gibt": [
+      "gw_plakat"
+     ],
+     "braucht": "ereignis:fatma_da",
+     "raetsel": "r_plakat"
+    }
+   ]
+  },
+  {
+   "id": "vitrine8",
+   "ort": "an_der_vitrine",
+   "titel": "Die leere Vitrine",
+   "text": [
+    "Merle steckt den kleinsten Schlüssel ins Schloss. Er klemmt kurz. Dann schwingt die Scheibe auf, und es riecht nach Staub und altem Samt."
+   ],
+   "wenn": [
+    "ereignis:merle_kommt"
+   ],
+   "handgriffe": [
+    {
+     "id": "samt8",
+     "text": "Den Samt anheben",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Das ist er. Das ist Eckehard. Sogar die Augenbrauen."
+      },
+      "Sie nimmt die Hand weg, als wäre das Papier heiß. „Wer macht so etwas? Und warum legt man es hierhin?“"
+     ],
+     "gibt": [
+      "riss_gewoelbe"
+     ],
+     "raetsel": "r_samt8"
+    },
+    {
+     "id": "rueck8",
+     "text": "Den Schattenriss umdrehen",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Only cut.“ Nur geschnitten. Und dann ein großes What. Was. Da fängt ein neuer Satz an, und er reißt sofort ab."
+      },
+      {
+       "wer": "ich",
+       "text": "Vor einer Woche habe ich das Stück davor gefunden. „Never lie. We.“"
+      },
+      "Merle schiebt in Gedanken beide aneinander. Du siehst ihr an, wann sie passen. „Wir lügen nie“, sagt sie langsam. „Wir schneiden nur.“"
+     ],
+     "gibt": [
+      "gw_only_cut",
+      "gw_kanzlei"
+     ],
+     "braucht": "riss_gewoelbe",
+     "raetsel": "r_kanzlei"
+    }
+   ]
+  },
+  {
+   "id": "handy8",
+   "ort": "an_der_dritten_zinne",
+   "titel": "Die dritte Zinne",
+   "text": [
+    "Der einzige Ort der Burg mit Empfang. Du hältst dein Handy hoch wie eine Fackel."
+   ],
+   "wenn": [
+    "gw_only_cut"
+   ],
+   "handgriffe": [
+    {
+     "id": "empfang8",
+     "text": "Warten, bis die Balken kommen",
+     "zeilen": [
+      "Einer. Zwei. Dann kommen sieben Nachrichten auf einmal, alle von Fatma.",
+      "Neun Uhr: „Viel Spaß beim Nachfeiern! Iss ein Stück Torte für mich mit.“ Elf Uhr: „Hier ist Post gekommen. Schwarz. An dich.“ Fünf nach elf: „Ich habe sie nicht aufgemacht. Doch. Entschuldigung.“",
+      "Mitternacht: „Geh ans Telefon.“ Zehn nach zwölf: „Bitte.“ Zwei Uhr: „Walter fährt mich. Er sagt, die Straße ist zu, und er sagt, das macht nichts.“",
+      "Die letzte ist von vor vier Minuten. „Ich stehe vor einem sehr großen Tor.“"
+     ],
+     "gibt": [
+      "gw_glueckwunsch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "karton8",
+   "ort": [
+    1.5,
+    2.5
+   ],
+   "titel": "Der Karton mit den Zetteln",
+   "text": [
+    "Er steht neben dem Sofa im Torhaus und ist noch halb voll. Fünfhundert kleine, leere, freundliche Zettel."
+   ],
+   "wenn": [
+    "ereignis:fatma_da"
+   ],
+   "handgriffe": [
+    {
+     "id": "deckel8",
+     "text": "Den Deckel von innen ansehen",
+     "zeilen": [
+      "Fatma sieht dir über die Schulter. „Da ist sie wieder“, sagt sie. „Die Schwester.“"
+     ],
+     "gibt": [
+      "gw_karte_stiftung"
+     ],
+     "raetsel": "r_deckel"
+    }
+   ]
+  },
+  {
+   "id": "hoerer8",
+   "ort": [
+    13.5,
+    18.5
+   ],
+   "titel": "Rojdas Rekorder",
+   "text": [
+    "Sechs Schnipsel. Sie heißen „Wind“, „Wind zwei“ und „Wind mit Burgwart“."
+   ],
+   "wenn": [
+    "m_rojda_hoert",
+    "!gw_ritsch"
+   ],
+   "handgriffe": [
+    {
+     "id": "sortieren8",
+     "text": "Die Schnipsel in die richtige Reihenfolge bringen",
+     "zeilen": [
+      "Rojda hört mit. Beim letzten Schnipsel hört sie auf zu atmen."
+     ],
+     "raetsel": "r_band8"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "burgwart",
+   "gruss": [
+    "Der Burgwart schläft. Der Beutel mit den Erbsen ist ihm auf die Brust gerutscht, und er hält ihn fest wie ein Kind seinen Bären."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    "Um sieben. Lass ihn."
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Er schläft richtig. Siebzehn Atemzüge in der Minute. Ich könnte vor Glück umfallen. Ich falle vielleicht auch aus anderen Gründen um."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Zeig es mir, wenn ich wieder sehen kann."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Du siehst mich so an. So sieht mich sonst nur mein Steuerberater an."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rojda_mikro8",
+     "frage": "Hattest du ein Mikrofon am Kellerhals?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Klar. Seit zehn. Der Wind pfeift da ein tiefes G, das kriegst du in keinem Studio. Warum?"
+      },
+      {
+       "wer": "ich",
+       "text": "Hast du die Zeit nach elf noch?"
+      },
+      {
+       "wer": "rojda",
+       "text": "Ich habe alles. Ich habe es nur nicht mehr angehört. Hier. Es sind lauter Schnipsel, die Uhr war kaputt."
+      }
+     ],
+     "gibt": [
+      "m_mikro8"
+     ],
+     "wenn": [
+      "blatt_gewoelbe_ganz"
+     ]
+    },
+    {
+     "id": "rojda_band8",
+     "frage": "Spiel es mir vor.",
+     "zeilen": [
+      "Sie setzt dir den Kopfhörer auf. Einen Hörer behält sie selbst. Du musst ganz nah neben ihr sitzen."
+     ],
+     "gibt": [
+      "m_rojda_hoert"
+     ],
+     "wenn": [
+      "m_mikro8",
+      "!gw_ritsch"
+     ]
+    },
+    {
+     "id": "rojda_kichern8",
+     "frage": "Dieses Kichern, Rojda.",
+     "zeilen": [
+      "Sie zieht den Kopfhörer ab. Sie wird erst rot und dann weiß, wie ein Regler, den jemand herunterzieht.",
+      {
+       "wer": "rojda",
+       "text": "Das war nur ein Spiel. Das war die kleine Aufgabe. Ein Stück Papier vom Nagel nehmen und jemandem ins Heft legen. Ich habe es nicht einmal gelesen. Nur den Namen."
+      },
+      {
+       "wer": "ich",
+       "text": "Es war der Anfang von einem Satz."
+      },
+      {
+       "wer": "rojda",
+       "text": "Da hing noch einer dahinter. Ich habe ihn gesehen. Aber da stand, das verdirbt den Spaß."
+      },
+      "Sie holt einen schwarzen Bogen aus der Hülle ihres Rekorders. Silberne Schrift. Unten sitzt eine Eule und zwinkert.",
+      "Seit einer Woche weißt du, dass es eine Nummer neunzig geben wird. Bezahlt im Voraus. Jetzt weißt du, wer sie bekommen hat."
+     ],
+     "gibt": [
+      "gw_aufgabe_neunzig"
+     ],
+     "wenn": [
+      "gw_ritsch"
+     ]
+    },
+    {
+     "id": "rojda_gelesen8",
+     "frage": "Hast du den Umschlag aufgemacht?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Nein! Lass ihn zu, stand da. Ich habe ihn unter den Samt geschoben, als ihr alle beim Punsch wart. Um kurz nach elf. Ich war so stolz. Ich dachte, ich bin Teil von etwas."
+      },
+      {
+       "wer": "ich",
+       "text": "Das warst du."
+      }
+     ],
+     "wenn": [
+      "gw_aufgabe_neunzig"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_gewoelbe_ganz"
+     ],
+     "zeilen": [
+      "Du legst beide Zettel vor sie hin. Sie liest. Sie liest noch einmal, und ihre Lippen bewegen sich dabei.",
+      {
+       "wer": "rojda",
+       "text": "Ich habe Marcy geliebt. Ich habe mir ihre Stimme als Wecker eingestellt. Und ich habe den Satz zerrissen, für einen Aufkleber mit einer Eule."
+      }
+     ],
+     "wenn": [
+      "gw_aufgabe_neunzig"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Ich höre gerade nur dieses Ritsch."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle passt auf das Feuer im Ofen auf, als hätte es Prüfungsangst.",
+    {
+     "wer": "merle",
+     "text": "Noch eineinhalb Stunden. Fun Fact: Das ist genau eine Doppelstunde. Ohne Pause."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_schluessel8",
+     "frage": "Welcher Schlüssel gehört zur Vitrine?",
+     "zeilen": [
+      "Sie sieht auf den Bund, den sie nach Größe geordnet hat. „Der kleinste. Ich habe sie alle durchgezählt. Dreiundzwanzig. Einer gehört zu nichts.“",
+      {
+       "wer": "ich",
+       "text": "Komm mit. Ich brauche jemanden, der alte Schriften lesen kann."
+      },
+      {
+       "wer": "merle",
+       "text": "Mich?"
+      },
+      "Sie sagt es so, als hättest du nach jemand Berühmtem gefragt."
+     ],
+     "gibt": [
+      "m_vitrine8"
+     ],
+     "wenn": [
+      "gw_aufgabe_neunzig"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_gewoelbe_ganz"
+     ],
+     "zeilen": [
+      "Du hast die Hand schon in der Tasche. Dann lässt du sie dort. Dieser Satz gehört nicht dir. Er muss ihn ihr sagen."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Später. Wenn er wach ist."
+    }
+   ],
+   "wenn": [
+    "!ereignis:merle_kommt"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Weißt du, was komisch ist? Ich habe solche Angst vor sieben Uhr. Und gleichzeitig will ich unbedingt wissen, wie dieser Satz weitergeht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_neugier8",
+     "frage": "Das nennt man Beruf.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Mein Beruf ist seit vier Uhr früh auf einem Anrufbeantworter."
+      },
+      "Aber sie hat das kleine Stück Papier dabei nicht losgelassen."
+     ],
+     "wenn": [
+      "gw_only_cut"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_gewoelbe_ganz"
+     ],
+     "zeilen": [
+      "Nein. Um sieben."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Das ist nicht alt genug für mich."
+    }
+   ],
+   "wenn": [
+    "ereignis:merle_kommt"
+   ],
+   "id": "merle#2"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Du riechst nach Kamin. Und nach Kleber. Ist das Kleber?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_zettel8",
+     "frage": "Sieh dir das an. Ist das ein Schnitt?",
+     "zeilen": [
+      "Sie zieht die Handschuhe aus. Sie nimmt Merles Zettel zwischen zwei Finger, dann den zweiten. Sie hält beide gegen das Geleucht.",
+      {
+       "wer": "fatma",
+       "text": "Hier oben? Nein. Das ist nur gerissen, am Nagel. Diesmal war die Schere ein Satz. „Nur den obersten.“"
+      },
+      "Dann wird sie still. Sie misst mit dem Daumen. Sie misst noch einmal.",
+      {
+       "wer": "fatma",
+       "text": "Aber die Seiten. Die Seiten sind geschnitten. Mit der Hand, mit einer sehr guten Schere. So kleines Papier kauft man nicht. Das macht man. Woher hat er das?"
+      },
+      {
+       "wer": "ich",
+       "text": "Geschenkt bekommen. Tausend Stück. Von der Stiftung."
+      },
+      {
+       "wer": "fatma",
+       "text": "Dann dreh sie mal um."
+      }
+     ],
+     "gibt": [
+      "gw_mass"
+     ]
+    },
+    {
+     "id": "fatma_merle8",
+     "frage": "Das ist Merle. Ihr habt etwas gemeinsam.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Hallo. Ich bin die mit dem halben Satz von letzter Woche."
+      },
+      {
+       "wer": "merle",
+       "text": "Die Studentin aus dem Radio?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Ich hatte auch so eine Nacht. Ich habe die Schatulle bis sechs Uhr früh auf den Knien gehabt."
+      },
+      "Mehr sagt sie nicht. Sie gibt Merle ihren zweiten Handschuh. Es ist die beste Vernehmung, die du je gesehen hast."
+     ]
+    },
+    {
+     "id": "fatma_walter8",
+     "frage": "Wo ist Walter?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Unten im Wagen. Er löst ein Kreuzworträtsel. Er sagt, er kennt jede Burg, die einen Briefkasten hat."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "riss_gewoelbe"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Dieselbe Hand. Ein Zug, kein Absetzen. Und sie hat die Augenbrauen gemocht. Siehst du? Da ist sie langsamer geworden."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "gw_glueckwunsch"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Der zweite Geburtstag. Das stand nirgends. Das wussten nur deine Freunde. Und die Leute, denen deine Freunde schreiben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "gw_aufgabe_neunzig"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "„Es passiert nichts Schlimmes. Es stimmt ja alles.“ Wort für Wort. Wie bei Can. Sie geben sich nicht einmal Mühe mit einem neuen Schluss."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Das ist Papier. Ich mag es. Aber es sagt mir nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:fatma_da"
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Vorhin ist ein Postauto den Berg heraufgekommen. Bei dem Eis! Es hat nicht einmal gerutscht. Ottokar war beeindruckt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Frag den Wald. Der sagt auch nichts."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    "Dino steht oben auf dem Wehrgang, den Rücken an der Mauer. Er hat die Augen zu.",
+    {
+     "wer": "dino",
+     "text": "Sag nichts. Ich stehe seit zehn Minuten hier. Statisch gesehen ist alles in Ordnung. Nur meine Knie haben ein eigenes Gutachten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dino_hoehe8",
+     "frage": "Warum bist du dann hier oben?",
+     "zeilen": [
+      {
+       "wer": "dino",
+       "text": "Weil der Diyar heute Nacht einen Ritter aufgemacht hat. Da dachte ich: Dann schaffe ich drei Meter Mauer. Einen habe ich schon."
+      },
+      "Er macht einen winzigen Schritt zur Seite. „Eins Komma zwei“, sagt er, ohne die Augen zu öffnen."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Ich kann gerade nichts halten. Ich halte schon die Mauer."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    "Berfin sitzt an der fünften Zinne, in eine Decke gewickelt. Hier hing gestern ihr Gedicht. Jetzt schreibt sie die Rückseite voll.",
+    {
+     "wer": "berfin",
+     "text": "Rückseiten sind besser. Vorn will man etwas sagen. Hinten sagt man es."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Dreh es um, dann vielleicht."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Im Torhaus liegen die richtigen Sicherungen, sagt der Burgwart. In einer Zuckerdose. Um sieben mache ich hier Licht. Richtiges Licht. Mit Ansage."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Hat das einen Stecker? Dann nein."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Ich backe Brötchen. In einem Topf. Im Kamin. Die Torte ist beleidigt, aber die Leute haben Hunger."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Nicht, wenn Mehl offen ist."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    {
+     "wer": "annika",
+     "text": "Es wird gerade hell. Man sieht es noch nicht, man hört es nur. Ein ganz dünnes Gelb."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Das passt farblich noch nicht."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    "Lejla ist wach. Sie hält Merles Rotstift in beiden Händen.",
+    {
+     "wer": "lejla",
+     "text": "Ist sie noch da?"
+    },
+    {
+     "wer": "ich",
+     "text": "Sie sitzt im Torhaus. Sie hat Wollsocken an."
+    },
+    "Lejla nickt sehr lange. „Dann ist gut“, sagt sie. „Dann ist noch nichts schlimm.“"
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Sag es mir um sieben."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Noch eine rein theoretische Frage, bevor die Sonne aufgeht?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "elif_satz8",
+     "frage": "Ist ein halber Satz eine Lüge?",
+     "zeilen": [
+      {
+       "wer": "elif",
+       "text": "Vor Gericht? Schwierig. Man schwört, die Wahrheit zu sagen, die ganze und nichts als die. Alle merken sich „nichts als“. Das Wichtige ist „die ganze“."
+      }
+     ],
+     "wenn": [
+      "blatt_gewoelbe_ganz"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Theoretisch interessant."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Der Alte bekommt im Frühling ein Bienenvolk von mir. Ich habe es beschlossen. Er weiß es noch nicht. Die Bienen auch nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Summt nicht."
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Ich mache eine Liste für nachher. Nur leise Sachen. Das erste Stück heißt „Guten Morgen, wir leben alle noch“."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Kein Takt drin."
+    }
+   ]
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    {
+     "wer": "jonas",
+     "text": "Sieben Uhr: Aufstehen. Sieben Uhr fünf: Frühstück. Sieben Uhr zehn: Niemand schreit. Ich habe den letzten Punkt fett gemacht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Steht nicht im Plan."
+    }
+   ]
+  },
+  {
+   "person": "paulina",
+   "gruss": [
+    {
+     "wer": "paulina",
+     "text": "Ich habe im Schlaf eine Ablage entwickelt. Drei Stapel: Wichtig, Unwichtig und Leute, die man umarmen muss."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Stapel zwei."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Elf Becher. Ich habe sie alle abgespült, mit Schnee. Für ein Café würde es schon reichen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Kein Tablett frei."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    {
+     "wer": "amar",
+     "text": "Eine Burg, zwanzig Zimmer, kein Bad, Heizung im Winter ohne Gewähr. Ich würde sie nehmen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Kein Balkon."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    {
+     "wer": "derya",
+     "text": "Wer hat um sechs Uhr früh schon Lippenstift? Ich. Einer muss hier Haltung zeigen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Gibt es das auch in Schön?"
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Dreihundert Jahre alt, das Holz, und nirgends ein Wurm. Wenn man die Füllung herausnimmt und neu verleimt, hält sie noch einmal so lang."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Schraube fehlt."
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Eins ist noch auf der Rolle. Gleich kommt das Licht. Wenn es um sieben durch die Kellertür fällt, dann will ich hier stehen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Falsche Blende."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_brett8",
+   "art": "handgriff",
+   "titel": "Ein Zettel ohne Anfang",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Ein Zettel ohne Anfang",
+    "auftrag": "Halt ihn schräg ins Licht des Geleuchts.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "e9dfc6",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "fleck",
+      "x": 50,
+      "y": 20,
+      "gross": 0.5,
+      "sicht": "offen",
+      "id": "loch8",
+      "name": "Dasselbe Loch",
+      "text": "An derselben Stelle, vom selben Nagel. Legt man Merles Zettel darüber, sieht man durch beide hindurch bis zum Brunnen."
+     },
+     {
+      "was": "kratzer",
+      "x": 82,
+      "y": 66,
+      "gross": 0.6,
+      "sicht": "offen",
+      "id": "punkt8",
+      "name": "Ein Punkt",
+      "text": "Hinter „Ordnung“. So fest, dass er ein kleines Loch gemacht hat. Hier war der Satz zu Ende. Hier erst."
+     },
+     {
+      "was": "durchdruck",
+      "x": 42,
+      "y": 48,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "druck8",
+      "name": "Rillen ohne Farbe",
+      "text": "Zwischen den Zeilen steht noch etwas, ganz ohne Bleistift, nur eingedrückt. „Den Taler hat die Merle. Ich rufe die Polizei.“"
+     }
+    ],
+    "ende": "Er hat den zweiten auf dem ersten geschrieben. Sie gehören zusammen. Sie haben immer zusammengehört."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_band8",
+   "art": "reihe",
+   "titel": "Fünfzehn Minuten Kellerhals",
+   "text": [
+    "Rojda spielt dir Schnipsel vor. In welcher Reihenfolge hat ihr Mikrofon sie gehört?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "gw_ritsch"
+   ],
+   "teile": [
+    "Schlurfende Schritte, ein Seufzer. Jemand leckt an einem Bleistift.",
+    "Der Bleistift kratzt, stößt am Rand an und hört auf, ohne zu klopfen.",
+    "Ein neues Blatt. Er kratzt weiter. Am Ende klopft es einmal, laut wie ein Specht.",
+    "Zweimal macht Papier auf einem Nagel leise Plopp. Der Burgwart summt und geht.",
+    "Leichte Schritte. Ein Kichern.",
+    "Ritsch. Dann läuft jemand schnell davon."
+   ]
+  },
+  {
+   "id": "r_samt8",
+   "art": "handgriff",
+   "titel": "Wo der Taler wohnt",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Wo der Taler wohnt",
+    "auftrag": "Hier stimmt eine Falte nicht.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 62,
+      "y": 60,
+      "gross": 1.6,
+      "dreh": 8,
+      "lose": true,
+      "ueber": "umschlag8"
+     }
+    ],
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 34,
+      "y": 38,
+      "gross": 1.1,
+      "sicht": "lampe",
+      "id": "delle8",
+      "name": "Eine runde Delle",
+      "text": "So groß wie der Taler. Der Samt hat sich gemerkt, wer hier hingehört."
+     },
+     {
+      "was": "haar",
+      "x": 80,
+      "y": 34,
+      "gross": 0.9,
+      "sicht": "lupe",
+      "id": "haar8",
+      "name": "Eine lange dunkle Locke",
+      "text": "Sie ist beim Bücken in der Naht hängen geblieben. Rojda hat es nicht bemerkt. Sie war damit beschäftigt, stolz zu sein."
+     },
+     {
+      "was": "umschlag",
+      "x": 62,
+      "y": 60,
+      "gross": 1.1,
+      "dreh": -4,
+      "sicht": "offen",
+      "id": "umschlag8",
+      "name": "Ein grauer Umschlag",
+      "text": "Unter dem Samt, ganz flach. Er ist zugeklebt. Er ist so leicht, dass man meint, er sei leer."
+     }
+    ],
+    "ende": "Er ist nicht leer. Etwas Schwarzes gleitet heraus und dreht dir seine Nase zu."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kanzlei",
+   "art": "zuordnen",
+   "titel": "Merles schönstes Fach",
+   "text": [
+    "Vier Dinge sieht man an dem Fetzen. Merle weiß, was jedes davon bedeutet. Hilf ihr beim Sortieren."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Die Tinte ist braun, und an den dicken Stellen hat sie das Papier angefressen",
+    "Beim Hinabziehen ist der Strich dick, beim Hinaufziehen haarfein",
+    "Alle Buchstaben sind gleich hoch, als hätte sie jemand gemessen",
+    "Gegen das Licht sieht man eine halbe Krone im Papier"
+   ],
+   "rechts": [
+    "Eisengallus. Frisch ist sie schwarz, nach hundert Jahren nicht mehr",
+    "Eine spitze Feder aus Stahl, die sich beim Drücken spreizt",
+    "Ein Schreiber, der das von Beruf gemacht hat, acht Stunden am Tag",
+    "Teures Papier mit Wasserzeichen, für Verträge gemacht"
+   ]
+  },
+  {
+   "id": "r_deckel",
+   "art": "auswahl",
+   "titel": "Eine Karte unter dem Deckel",
+   "text": [
+    "„Tausend Zettel, Fehldruck, zur freien Verwendung. Sie schreiben doch so gern. Ihre Stiftung.“ Getippt. Was verrät diese Karte?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    0,
+    3
+   ],
+   "optionen": [
+    "Das kleine e hängt, genau wie auf den schwarzen Umschlägen",
+    "Die Stiftung hat zu viel Geld",
+    "Der Burgwart hat die Karte selbst getippt",
+    "Der Absender wusste vorher, dass der Burgwart alles aufschreibt",
+    "Der Drucker hat sich geirrt"
+   ]
+  },
+  {
+   "id": "r_plakat",
+   "art": "handgriff",
+   "titel": "Zwölf Rückseiten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwölf Rückseiten",
+    "auftrag": "Leg die bedruckten Rückseiten aneinander.",
+    "handgriff": "brief",
+    "teile": 12,
+    "rand": "geschnitten",
+    "schrift": "druck",
+    "format": "quer",
+    "tinte": "7a2233",
+    "kopf": "Am letzten Abend des Jahres",
+    "text": "Wieder Licht im großen Saal.\nDie Jahresschau.\nLive, bis nach Mitternacht.\nWir lassen nichts weg.",
+    "gruss": "Fernsehhaus Tannenhöhe",
+    "stellen": [
+     {
+      "id": "live",
+      "name": "Live",
+      "text": "Live kann man nicht schneiden. Warum wirbt jemand, der alles schneidet, ausgerechnet damit?",
+      "worte": "Live"
+     },
+     {
+      "id": "nichts",
+      "name": "„Wir lassen nichts weg“",
+      "text": "Gedruckt, zerschnitten und verschenkt, an einen Mann, dem man damit die halben Sätze gestohlen hat.",
+      "worte": "nichts weg"
+     }
+    ],
+    "ende": "Am letzten Abend des Jahres. Das ist in fünf Wochen.",
+    "frage": "Welche Worte klingen, als wüsste jemand genau, was er tut?"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "gw_durchdruck",
+    "gw_erster_zettel"
+   ],
+   "zeilen": [
+    "Du legst den einen Zettel über den anderen und liest, ohne abzusetzen. „Ich rufe die Polizei nicht.“ Er hat es gewusst, und er hat sie in Ruhe gelassen, und er war sich ganz sicher."
+   ],
+   "gibt": [
+    "blatt_gewoelbe_ganz"
+   ]
+  },
+  {
+   "aus": [
+    "gw_mass",
+    "gw_karte_stiftung",
+    "gw_plakat"
+   ],
+   "zeilen": [
+    "Man musste gar nichts mehr schneiden. Man musste nur wissen, dass dieser Mann alles aufschreibt. Der Rest kam von allein. Es brauchte bloß jemanden, der im richtigen Augenblick den obersten Zettel nimmt."
+   ],
+   "gibt": [
+    "gw_schere_post"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_brett8",
+   "text": "Ein Loch, wie von einem langen Nagel. Du weißt, wo der hängt.",
+   "hilfen": [
+    "Das Nagelbrett hängt am Kellerhals, im Gewölbe oben an der Treppe zum Hof.",
+    "Verbinde im Notizbuch Merles Zettel mit dem, was sich durchgedrückt hat."
+   ],
+   "fertig": [
+    "gw_durchdruck",
+    "blatt_gewoelbe_ganz"
+   ]
+  },
+  {
+   "id": "z_rojda8",
+   "text": "Wer hat den obersten Zettel genommen?",
+   "hilfen": [
+    "In dieser Burg gibt es jemanden, der alles aufnimmt. Sogar den Wind am Kellerhals.",
+    "Hör dir die Schnipsel bei Rojda an. Danach frag nach dem Kichern."
+   ],
+   "wenn": [
+    "blatt_gewoelbe_ganz"
+   ],
+   "fertig": [
+    "gw_ritsch",
+    "gw_aufgabe_neunzig"
+   ]
+  },
+  {
+   "id": "z_vitrine8",
+   "text": "Sieh nach, wo der Taler wohnt.",
+   "hilfen": [
+    "Die Vitrine ist abgeschlossen. Merle hat den Bund im Torhaus.",
+    "Heb den Samt an, und dreh dann um, was du findest."
+   ],
+   "wenn": [
+    "gw_aufgabe_neunzig"
+   ],
+   "fertig": [
+    "riss_gewoelbe",
+    "gw_only_cut"
+   ]
+  },
+  {
+   "id": "z_fatma8",
+   "text": "Fatma muss das sehen. Aber hier unten gibt es keinen Empfang.",
+   "hilfen": [
+    "Die dritte Zinne auf dem Wehrgang."
+   ],
+   "wenn": [
+    "gw_only_cut"
+   ],
+   "fertig": [
+    "gw_glueckwunsch",
+    "ereignis:fatma_da"
+   ]
+  },
+  {
+   "id": "z_papier8",
+   "text": "Woher kommt dieses Papier?",
+   "hilfen": [
+    "Zeig Fatma die beiden Zettel.",
+    "Im Torhaus steht noch der Karton. Und am Nagelbrett hängen genug Rückseiten für ein Bild.",
+    "Verbinde im Notizbuch das Maß, die Karte und die Rückseiten."
+   ],
+   "wenn": [
+    "ereignis:fatma_da"
+   ],
+   "fertig": [
+    "gw_mass",
+    "gw_karte_stiftung",
+    "gw_plakat",
+    "gw_schere_post"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "waeschekorb",
+   "zeilen": [
+    "Jemand hat das Laken Nummer sieben hineingelegt, gefaltet, Ecke auf Ecke. An der Wimper klebt ein Zettel: „Entschuldigung an das Laken.“"
+   ]
+  },
+  {
+   "id": "regal_rechts",
+   "zeilen": [
+    "Zwischen den Pfirsichen steht eine Dose ohne Etikett. Dino hat daraufgeschrieben: „Überraschung. Vermutlich auch Pfirsich.“"
+   ]
+  },
+  {
+   "id": "ruestung",
+   "zeilen": [
+    "Kunibert trägt jetzt einen dunkelgrünen Schal. Er steht ihm. Er weiß es."
+   ]
+  },
+  {
+   "id": "kamin",
+   "zeilen": [
+    "In der Glut liegen drei Kartoffeln in Silberpapier. Daneben steckt ein Schild an einem Zweig: „Frühstück. Finger weg. Tomasz.“"
+   ]
+  },
+  {
+   "id": "kartoffelkisten_1",
+   "zeilen": [
+    "Unter den Kartoffeln liegt eine sehr alte Schulfibel. Auf der ersten Seite steht in krummen Buchstaben: „Eckehard. Erste Klasse. Mäßig.“"
+   ]
+  },
+  {
+   "id": "sicherungskasten",
+   "zeilen": [
+    "Adnan hat an jede Sicherung ein Schild gehängt. „Licht.“ „Punsch.“ „Kühltruhe.“ Und ganz unten: „Finger weg, Rojda.“ Darunter hat jemand geschrieben: „Versprochen.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "merle_kommt",
+   "zeilen": [
+    "Merle geht neben dir durch den Schnee. Links hört man sie leiser als rechts. Unterwegs zählt sie Stufen, aber diesmal zählt sie laut.",
+    {
+     "wer": "merle",
+     "text": "Achtundachtzig hat der Turm. Ich hab es überprüft. Bei der Führung hat er siebenundachtzig gesagt. Ich wollte ihn nicht verbessern."
+    }
+   ],
+   "wenn": [
+    "m_vitrine8"
+   ],
+   "titel": "Ein Weg über den Hof",
+   "personen": {
+    "merle": [
+     19.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "fatma_da",
+   "zeilen": [
+    "Merle nimmt den größten Schlüssel vom Bund. Sie braucht beide Hände dafür. Vor zwei Stunden hat sie hier gestanden und ihn nicht umgedreht.",
+    "Jetzt dreht sie ihn um. Das Tor geht auf, und draußen steht Fatma, im roten Mantel, mit Schnee auf den Schultern und einer Thermoskanne unter dem Arm.",
+    {
+     "wer": "fatma",
+     "text": "Du gehst nicht ans Telefon."
+    },
+    {
+     "wer": "ich",
+     "text": "Es gibt hier nur an einer Zinne Empfang."
+    },
+    {
+     "wer": "fatma",
+     "text": "Natürlich. Und mein letzter Fall war in einem Keller. Wir brauchen dringend einmal ein Verbrechen in einem Café."
+    },
+    "Sie sieht Merle an, die immer noch den Schlüssel hält. Dann sieht sie auf Merles Socken. Dann gießt sie, ohne etwas zu fragen, einen Becher Tee ein."
+   ],
+   "wenn": [
+    "gw_glueckwunsch"
+   ],
+   "titel": "Der größte Schlüssel",
+   "zu": "am_burgtor",
+   "personen": {
+    "fatma": [
+     9.5,
+     6.5
+    ],
+    "merle": [
+     8.5,
+     6.5
+    ]
+   }
+  },
+  {
+   "id": "zehn_minuten",
+   "zeilen": [
+    "In der Küche des Himmels macht jemand langsam Licht. Aus dem Kellerhals riecht es nach Brötchen und nach Jonas’ Zeitplan.",
+    "Du hast beide Zettel. Du hast einen Namen aus Papier, zwei halbe Sätze auf Englisch und ein Datum.",
+    "Merle steht am Brunnen. Ihr Atem kommt in kleinen Wolken. Es sind zu viele Wolken für jemanden, der still steht."
+   ],
+   "wenn": [
+    "gw_schere_post",
+    "gw_kanzlei"
+   ],
+   "titel": "Zehn vor sieben",
+   "wahl": {
+    "frage": "Zehn Minuten bleiben noch. Was machst du damit?",
+    "optionen": [
+     {
+      "id": "daneben",
+      "text": "Dich neben Merle stellen und gar nichts sagen.",
+      "zeilen": [
+       "Ihr steht nebeneinander und seht dem Geleucht zu. Nach fünf Minuten sind es nur noch halb so viele Wolken.",
+       {
+        "wer": "merle",
+        "text": "Du sagst ja gar nichts."
+       },
+       {
+        "wer": "ich",
+        "text": "Diyar hat mir verboten, etwas Kluges zu sagen."
+       }
+      ],
+      "gibt": [
+       "g_merle_daneben"
+      ]
+     },
+     {
+      "id": "decken",
+      "text": "Hineingehen und den Tisch decken. Für alle, auch für Merle.",
+      "zeilen": [
+       "Zwanzig Teller, elf Becher, und für den Rest nimmst du Marmeladengläser. Du stellst Merles Teller nicht an den Rand. Du stellst ihn neben den Sessel.",
+       "Als du aufblickst, steht Fatma daneben und faltet Servietten. Es werden Schwäne. „Was denn“, sagt sie. „Papier kann auch nett sein.“"
+      ],
+      "gibt": [
+       "g_tisch_gedeckt"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

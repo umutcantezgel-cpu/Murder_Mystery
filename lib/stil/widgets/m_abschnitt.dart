@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../fokus_rahmen.dart';
+import '../kino.dart';
 import '../tokens.dart';
 import 'm_fokus_fang.dart';
 
@@ -20,10 +21,11 @@ class MAbschnittswechsel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
-        duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 350),
-        transitionBuilder: (kind, blende) => _Abschnitt(key: ValueKey<Key?>(kind.key), blende: blende, child: kind),
-        child: child,
-      );
+    duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 350),
+    layoutBuilder: mBlendstapel,
+    transitionBuilder: (kind, blende) => _Abschnitt(key: ValueKey<Key?>(kind.key), blende: blende, child: kind),
+    child: child,
+  );
 }
 
 class _Abschnitt extends StatefulWidget {
@@ -90,11 +92,11 @@ class _AbschnittState extends State<_Abschnitt> {
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
-        ignoring: _ruht,
-        child: Focus(
-          focusNode: _bereich,
-          descendantsAreFocusable: !_geht,
-          child: FadeTransition(opacity: widget.blende, child: widget.child),
-        ),
-      );
+    ignoring: _ruht,
+    child: Focus(
+      focusNode: _bereich,
+      descendantsAreFocusable: !_geht,
+      child: FadeTransition(opacity: widget.blende, child: widget.child),
+    ),
+  );
 }

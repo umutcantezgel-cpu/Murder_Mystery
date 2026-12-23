@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../geschichte/haelfte_bild.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'akte_bausteine.dart' show akteTonText;
@@ -9,7 +10,18 @@ import 'akten.dart';
 /// Plakat, Bild und Knöpfe zu zeigen; jede Akte wird mit [Filmtitel.akte] einer.
 @immutable
 class Filmtitel {
-  const Filmtitel({required this.id, required this.titel, required this.zeile, required this.marke, required this.spielen, this.ansehen, this.vermerk, this.geloest = false});
+  const Filmtitel({
+    required this.id,
+    required this.titel,
+    required this.zeile,
+    required this.marke,
+    required this.spielen,
+    this.ansehen,
+    this.vermerk,
+    this.geloest = false,
+    this.spielenText,
+    this.ansehenText,
+  });
 
   /// Kennung, zugleich Name der Bilder (`assets/kulissen/`, `assets/plakate/`) und des Stils ([AkteStil]).
   final String id;
@@ -28,6 +40,10 @@ class Filmtitel {
   /// Bisheriges Ergebnis („am besten 8 von 9“); leer, solange niemand gespielt hat.
   final String? vermerk;
   final bool geloest;
+
+  /// Eigene Wörter auf den beiden Knöpfen, sonst „Spielen“ und „Akte ansehen“.
+  final String? spielenText;
+  final String? ansehenText;
 }
 
 /// Der Schriftzug einer Akte. Jeder Film hat seine eigene Schrift; lange Wörter brechen an der
@@ -52,7 +68,14 @@ class MAktentitel extends StatelessWidget {
     'blue_palm': (1.2, 0.92), 'sendeschluss': (0.98, 0.98), 'abendfrieden': (0.74, 1.02), 'siegel': (0.88, 1.02),
   };
 
-  static const _wortfugen = {'Schlosskeller': 'Schloss\nkeller', 'Nachtexpress': 'Nacht\nexpress', 'Sendeschluss': 'Sende\nschluss', 'Abendfrieden': 'Abend\nfrieden'};
+  static const _wortfugen = {
+    'Schlosskeller': 'Schloss\nkeller',
+    'Nachtexpress': 'Nacht\nexpress',
+    'Sendeschluss': 'Sende\nschluss',
+    'Abendfrieden': 'Abend\nfrieden',
+    'Die andere Hälfte': 'DIE ANDERE\nHÄLFTE',
+    'The Other Half': 'THE OTHER\nHALF',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -92,17 +115,20 @@ class Plakatfiguren extends StatelessWidget {
   final String akte;
 
   @override
-  Widget build(BuildContext context) => akte.isEmpty
-      ? const SizedBox.shrink()
-      : Image.asset(
-          'assets/plakate/$akte.webp',
-          fit: BoxFit.contain,
-          alignment: Alignment.bottomCenter,
-          gaplessPlayback: true,
-          excludeFromSemantics: true,
-          filterQuality: FilterQuality.medium,
-          errorBuilder: (_, _, _) => const SizedBox.shrink(),
-        );
+  Widget build(BuildContext context) => switch (akte) {
+    '' => const SizedBox.shrink(),
+    // Die lange Geschichte hat keine Leute auf dem Plakat, nur einen halben Schattenriss.
+    'haelfte' => const HaelfteBild(),
+    _ => Image.asset(
+      'assets/plakate/$akte.webp',
+      fit: BoxFit.contain,
+      alignment: Alignment.bottomCenter,
+      gaplessPlayback: true,
+      excludeFromSemantics: true,
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    ),
+  };
 }
 
 /// Die Bilder, die ein Plakat braucht: Wer es abseits des Bildschirms zeichnet, lädt sie vorher.
@@ -154,7 +180,8 @@ class Filmplakat extends StatelessWidget {
               left: -breite * 0.34,
               right: -breite * 0.34,
               bottom: -2,
-              height: breite * 1.12,
+              // Der halbe Schattenriss steht frei, damit der Hut nicht in den Titel ragt.
+              height: breite * (akte == 'haelfte' ? 0.9 : 1.12),
               child: Plakatfiguren(akte: akte),
             ),
             Positioned(

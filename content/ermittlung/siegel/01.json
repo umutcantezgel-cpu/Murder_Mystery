@@ -1,0 +1,3225 @@
+{
+ "format": "ermittlung/1",
+ "id": "siegel_01",
+ "akte": "siegel",
+ "nr": 1,
+ "titel": "Guten Morgen, Scherbe",
+ "untertitel": "April 1927. Du hast Urlaub und siebst Sand. Dann bittet dich ein Professor, einen Eimer umzurühren.",
+ "minuten": 60,
+ "start": "am_sieb",
+ "zeit": "tag",
+ "wetter": false,
+ "ende": [
+  "ereignis:e_sturm"
+ ],
+ "vorspann": [
+  "April neunzehnhundertsiebenundzwanzig, Ägypten, Tal des Mondes. Es ist drei Uhr nachmittags, und die Eidechsen gehen auf Zehenspitzen.",
+  "Du heißt Brandt. In Berlin klärst du Verbrechen auf, seit neun Jahren, ohne einen einzigen freien Tag. Dann lag ein Prospekt auf deinem Schreibtisch.",
+  "„Buddeln unter Sternen“, stand darauf. „Vierzehn Tage Ruhe. Tee inbegriffen.“",
+  "Heute ist der sechste Tag. Du hast sechs Tonnen Sand gesiebt. Gefunden hast du einen Knopf, und zwar am Dienstag.",
+  "Deine Nase hat Sonnenbrand, deine Stiefel quietschen, und seit Montag hast du an keinen einzigen Dieb gedacht. Es könnte nicht schöner sein.",
+  "Morgen früh soll im Fels eine Tür geöffnet werden, die seit dreitausend Jahren zu ist. Das ganze Lager redet davon. Du nicht. Du hast Urlaub."
+ ],
+ "abspann": [
+  "Zwanzig Minuten lang gibt es kein Lager, keine Sterne und kein Du. Es gibt nur ein Tischbein.",
+  "Einmal glaubst du, durch das Brausen eine Klingel zu hören. Einmal, ganz kurz. Dann denkst du, es war dein Ohr.",
+  "Deine Karte ist fort. Irgendwo über der Wüste fliegt sie dahin und behauptet, der Urlaub sei sehr erholsam."
+ ],
+ "personen": {
+  "morgenroth": [
+   11.5,
+   14.5
+  ],
+  "idris": "vor_dem_grab",
+  "clara": "am_zeichentisch",
+  "konrad": "an_der_kurbel",
+  "adelheid": "am_teetisch",
+  "nadia": "am_amtstisch",
+  "pip": "an_den_scherben",
+  "yusuf": "am_funkgeraet",
+  "harriet": "an_der_schreibmaschine"
+ },
+ "fakten": [
+  {
+   "id": "f_scherbe",
+   "titel": "Eine Scherbe mit blauem Strich",
+   "text": "Heute im Sieb gefunden. Nach sechs Tagen und sechs Tonnen.",
+   "art": "ding"
+  },
+  {
+   "id": "si_masse",
+   "titel": "Ein Eimer frische Siegelmasse",
+   "text": "Der Professor hat sie am Donnerstagnachmittag angerührt. Für die Kisten, sagt er. Sie soll bis zum Abend weich bleiben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "si_glatt",
+   "titel": "Ein Siegel ohne Staub",
+   "text": "Dreitausend Jahre soll das rote Siegel alt sein. Es glänzt, und kein Körnchen liegt darauf. Vor der Tür ist der Boden gefegt.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_fluch",
+   "titel": "Der Fluch der Königin",
+   "text": "Er steht in jeder Zeitung. Übersetzt hat ihn Clara Winterfeld.",
+   "art": "schrift",
+   "zeilen": [
+    "Wer diese Tür öffnet, dem geht das Licht aus.",
+    "Wer sie zweimal öffnet, den findet der Sand.",
+    "Wer sie dreimal öffnet, der soll weinen."
+   ]
+  },
+  {
+   "id": "si_zwiebel",
+   "titel": "Dreimal dasselbe Zeichen",
+   "text": "Im Text an der Wand steht dreimal ein rundes Zeichen mit einem Büschel. Es sieht aus wie eine Zwiebel. In der Übersetzung kommt keine vor.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "f_liste",
+   "titel": "Nadias Zählung der letzten Woche",
+   "text": "Sie zählt die Funde im Magazin jeden Abend und jeden Morgen.",
+   "art": "schrift",
+   "zeilen": [
+    "Montag: am Abend vierhundertzwei, am Morgen danach vierhundertzwei.",
+    "Dienstag: am Abend vierhundertneun, am Morgen danach vierhundertneun.",
+    "Mittwoch: am Abend vierhundertelf, am Morgen danach vierhundertelf.",
+    "Donnerstag: am Abend vierhundertzwanzig, am Morgen danach vierhundertsiebzehn.",
+    "Freitag: am Abend vierhundertsiebzehn, am Morgen danach vierhundertsiebzehn."
+   ],
+   "pruefung": {
+    "frage": "In welcher Nacht verschwindet etwas?",
+    "loesung": [
+     3
+    ],
+    "text": "Donnerstag auf Freitag, drei Stück. Du sagst dir, dass du Urlaub hast. Es ist das vierte Mal heute.",
+    "gibt": [
+     "f_donnerstag"
+    ]
+   }
+  },
+  {
+   "id": "f_donnerstag",
+   "titel": "Immer in der Nacht auf Freitag",
+   "text": "In dieser Nacht verschwinden Funde aus dem Magazin. Heute ist Donnerstag.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_zahltag",
+   "titel": "Freitag ist Zahltag",
+   "text": "Freitags fährt der Lastwagen nach Kairo und kommt mit dem Lohn für sechzig Arbeiter zurück.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_zahltag",
+   "titel": "Funde gehen, Lohn kommt",
+   "text": "Seit acht Wochen verschwinden vor jedem Zahltag Funde. Es sind dreiundzwanzig. Der Lohn war nie zu spät.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_portraet",
+   "titel": "Ein Bild von dir, lächelnd",
+   "text": "Clara hat dich am Sieb gezeichnet. Auf ihren Bildern sehen alle ein wenig freundlicher aus, als sie sind.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "si_kratzer",
+   "titel": "Ein Kratzer auf der Platte",
+   "text": "Claras Schallplatte bleibt manchmal hängen. Dann muss jemand sie anstoßen.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_schluessel",
+   "titel": "Der Schraubenschlüssel im Tee",
+   "text": "Alle haben gesucht. Konrad hat damit umgerührt.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_zettel_konrad",
+   "titel": "Konrad hat einen Bericht gelesen",
+   "text": "Am Montag, über den Südschacht. Am Ende steht ein Name. Er trägt das Papier in der Brusttasche und hat niemanden gefragt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zettel_clara",
+   "titel": "Clara hat einen Zettel gelesen",
+   "text": "Heute Morgen. „Nur ein Zettel“, sagt sie. Dann wollte sie dich lieber zeichnen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zettel_idris",
+   "titel": "Idris hat ein Blatt gelesen",
+   "text": "Heute Mittag. Viele lange Wörter und ein kurzer Satz. Er wartet, dass jemand zum Tee kommt und es erklärt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zettel_adelheid",
+   "titel": "Adelheid hat ein Telegramm gelesen",
+   "text": "Heute Vormittag. Es ist verwischt und nicht an sie. Seitdem steht der Fächer still.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_vier_zettel",
+   "titel": "Vier Zettel, keine Frage",
+   "text": "Konrad, Clara, Idris und Adelheid haben jeder etwas Geschriebenes gefunden. Alle sind still geworden. Keiner hat den Professor gefragt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "si_vier_freuden",
+   "titel": "Vier Überraschungen",
+   "text": "Der Professor hat für morgen vier schöne Überraschungen, für vier Leute. „Mir rutscht immer die Hälfte heraus“, sagt er.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "si_harcastle",
+   "titel": "Lord Harcastle, Verleger in London",
+   "text": "Harriets Verleger. „Ein Grab ist ein Loch. Ein Fluch ist eine Auflage.“ Seit dem Fluch verkauft sich seine Zeitung doppelt.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "si_schuldsatz",
+   "titel": "„Die Schuld liegt allein bei mir“",
+   "text": "Der Professor am Funkgerät, Donnerstag, zehn nach sechs. Wofür er sich die Schuld gibt, hat er nicht gesagt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "si_wren",
+   "titel": "Die Bilder von Miss Wren",
+   "text": "Eine reisende Scherenschneiderin hat im Lager acht Schattenrisse gemacht. Sie blieb eine Woche. Am Freitag fuhr sie mit dem Lastwagen fort, der dich am Abend brachte. Das Bild des Professors „kommt noch“.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "si_loeffel_rot",
+   "titel": "Der Kochlöffel mit dem roten Rand",
+   "text": "Er war seit Montag verschwunden. Am Rand klebt harte rote Siegelmasse. Also wurde schon am Montag welche angerührt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_hut",
+   "titel": "Der Hut der Baronin",
+   "text": "Er war aus Stroh, mit Schleife. Herr Doktor fand ihn etwas trocken.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "si_morgen",
+   "titel": "„Und weiter, Albrecht?“",
+   "text": "Der Professor sagt immer nur die Hälfte. Er hat dich gebeten, morgen nach dem Rest zu fragen, laut, wie früher seine Frau.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "si_dose",
+   "titel": "Die rote Teedose",
+   "text": "Rotes Blech, ein goldenes Kamel auf dem Deckel. Darin liegt, was der Professor morgen vorlesen will.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "sandsieb",
+   "ort": "am_sieb",
+   "titel": "Das große Sieb",
+   "text": [
+    "Ein Holzrahmen, ein Drahtnetz, daneben eine Schubkarre voll Wüste. Man schüttet oben etwas hinein. Unten kommt dasselbe wieder heraus, nur ohne Hoffnung."
+   ],
+   "handgriffe": [
+    {
+     "id": "sieben",
+     "text": "Die Ladung von heute sieben",
+     "zeilen": [
+      "Kiesel, Kiesel, ein sehr beleidigter Käfer. Und eine Scherbe mit einem blauen Strich."
+     ],
+     "gibt": [
+      "f_scherbe"
+     ],
+     "raetsel": "r_sieb"
+    }
+   ]
+  },
+  {
+   "id": "siegeleimer",
+   "ort": "am_werkzeugkorb",
+   "titel": "Der Eimer mit der roten Masse",
+   "text": [
+    "Ein Blecheimer, ein Klumpen Harz, eine Tüte rotes Pulver. Am Henkel hängt ein Rezept in der Schrift des Professors. Die Zeilen sind durcheinandergeraten, wie immer bei ihm."
+   ],
+   "wenn": [
+    "ereignis:e_vorkammer"
+   ],
+   "handgriffe": [
+    {
+     "id": "ruehren",
+     "text": "Nach dem Rezept rühren",
+     "zeilen": [
+      "Du rührst. Es wird zäh, dann glänzend, dann rot wie ein Briefkasten. Idris stellt schweigend einen Krug Wasser daneben.",
+      {
+       "wer": "idris",
+       "text": "Wofür ist das, Professor? Morgen brechen wir ein Siegel auf. Wir machen keines zu."
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Für die Kisten, mein Lieber. Für die Kisten."
+      },
+      "Idris sieht zu den Kisten. Die sind zugenagelt."
+     ],
+     "gibt": [
+      "si_masse"
+     ],
+     "raetsel": "r_masse"
+    }
+   ]
+  },
+  {
+   "id": "steintuer",
+   "ort": "am_siegel",
+   "titel": "Die Tür mit dem roten Siegel",
+   "text": [
+    "Eine Steinplatte, so hoch wie ein Mensch. Quer über den Spalt klebt ein rotes Siegel, so groß wie deine Hand. Es glänzt.",
+    "Du suchst nach Staub. Überall liegt hier Staub, sogar auf dem Staub. Auf dem Siegel liegt keiner."
+   ],
+   "gibt": [
+    "si_glatt"
+   ],
+   "wenn": [
+    "ereignis:e_vorkammer"
+   ],
+   "handgriffe": [
+    {
+     "id": "ohr",
+     "text": "Das Ohr an den Stein legen",
+     "zeilen": [
+      "Nichts. Es ist ein sehr altes, sehr gut gelauntes Nichts."
+     ]
+    },
+    {
+     "id": "licht",
+     "text": "Durch den Spalt am Boden sehen",
+     "zeilen": [
+      "Dunkel. Vor dem Spalt ist der rote Staub weggewischt, in einem ordentlichen Bogen. Wie vor einer Haustür, die oft aufgeht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fluchwand",
+   "ort": [
+    10.5,
+    3.5
+   ],
+   "titel": "Die Wand mit dem Fluch",
+   "text": [
+    "Zeile um Zeile Vögel, Augen, Schilfrohr. Daneben klebt ein Schild mit der Übersetzung, in Claras sauberer Schrift."
+   ],
+   "gibt": [
+    "f_fluch"
+   ],
+   "wenn": [
+    "ereignis:e_vorkammer"
+   ],
+   "handgriffe": [
+    {
+     "id": "zeichen",
+     "text": "Die Zeichen genauer ansehen",
+     "zeilen": [
+      "Ein Zeichen kommt dreimal vor: rund, mit einem Büschel oben. Du hättest geschworen, es sei eine Zwiebel. Aber du verstehst auch nichts davon."
+     ],
+     "gibt": [
+      "si_zwiebel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "werkzeugkorb",
+   "ort": [
+    9.5,
+    6.5
+   ],
+   "titel": "Der Korb mit den Pinseln",
+   "text": [
+    "Dicke Pinsel, dünne Pinsel und einer mit drei Haaren, der „der Chirurg“ heißt. Ein großer ist rot bis zum Stiel."
+   ],
+   "wenn": [
+    "ereignis:e_vorkammer"
+   ],
+   "handgriffe": [
+    {
+     "id": "rot",
+     "text": "Den roten Pinsel drehen",
+     "zeilen": [
+      "Die unteren Borsten sind hart, die oberen noch biegsam. Jemand hat ihn mehr als einmal benutzt und jedes Mal vergessen, ihn auszuwaschen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feldtelefon_grab",
+   "ort": "am_grabtelefon",
+   "titel": "Das Feldtelefon",
+   "text": [
+    "Ein Kasten mit einer Kurbel. Man dreht, und im Funkzelt klingelt es. Darüber hängt ein Schild: „Nur im Notfall. Datteln sind kein Notfall.“"
+   ],
+   "wenn": [
+    "ereignis:e_vorkammer"
+   ],
+   "handgriffe": [
+    {
+     "id": "kurbeln",
+     "text": "Einmal kurbeln",
+     "zeilen": [
+      "Es klingelt. Du hörst Yusufs Stimme, ganz klein: „Hier Funkzelt. Falls es um Datteln geht: Ich bin nicht da.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "krugregal",
+   "ort": "am_krugregal",
+   "titel": "Das Regal mit den Krügen",
+   "text": [
+    "Zehn Krüge, zehn Nummern, dreitausend Jahre. Nur die Nummer vier riecht nach Frühstück."
+   ],
+   "wenn": [
+    "raetsel:r_masse"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen",
+     "text": "An den Krug Nummer vier klopfen",
+     "zeilen": [
+      "Die anderen klingen wie Glocken. Dieser klingt wie ein Teller Haferbrei. Von draußen hört man, wie jemand sehr schnell sehr weit weggeht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hefttisch",
+   "ort": "an_claras_heften",
+   "titel": "Claras Hefte",
+   "text": [
+    "Sieben Hefte mit rotem Rücken. Auf jedem steht: „Bitte nicht lesen!“, mit drei Ausrufezeichen. Man bekommt sofort große Lust."
+   ],
+   "wenn": [
+    "raetsel:r_masse"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "grammophon",
+   "ort": "am_grammophon",
+   "titel": "Das Grammophon",
+   "text": [
+    "Ein Koffer mit einem Trichter. Auf der Platte steht: „Der Mond zieht seine Runde“. Das Stück dauert drei Minuten."
+   ],
+   "wenn": [
+    "raetsel:r_masse"
+   ],
+   "handgriffe": [
+    {
+     "id": "kratzer",
+     "text": "Die Platte ins Licht halten",
+     "zeilen": [
+      "Ein Kratzer läuft quer über die Rillen. „Da bleibt sie manchmal hängen“, sagt Clara. „Man muss ihr einen Schubs geben. Wie Pip.“"
+     ],
+     "gibt": [
+      "si_kratzer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "generator",
+   "ort": "an_der_kurbel",
+   "titel": "Der Motor",
+   "text": [
+    "Er klopft und hustet und riecht nach Werkstatt. Am Tankdeckel klebt ein Daumenabdruck, pechschwarz und noch nass."
+   ],
+   "gibt": [
+    "m_daumen_motor"
+   ],
+   "wenn": [
+    "ereignis:e_schluessel"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "mast_3",
+   "ort": [
+    11.5,
+    15.5
+   ],
+   "titel": "Der Laternenmast",
+   "text": [
+    "Hier wurde eine Schraube nachgezogen, die schon fest war. Daneben ein Daumen, dunkelgrau, am Rand schon blass."
+   ],
+   "gibt": [
+    "m_daumen_mast"
+   ],
+   "wenn": [
+    "ereignis:e_schluessel"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "wasserfass",
+   "ort": [
+    13.5,
+    15.5
+   ],
+   "titel": "Die Wassertonne",
+   "text": [
+    "Der Hahn tropft nicht mehr. Auf dem Deckel ein Daumen, mittelgrau, und der nasse Ring von einem Teeglas."
+   ],
+   "gibt": [
+    "m_daumen_wasser"
+   ],
+   "wenn": [
+    "ereignis:e_schluessel"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "pipsbett",
+   "ort": [
+    19.5,
+    25.5
+   ],
+   "titel": "Pips Feldbett",
+   "text": [
+    "Auf der Kiste daneben steht ein Wecker, frisch repariert. Er geht jetzt rückwärts. Auf der Glocke sitzt ein Daumen, so hell, dass man ihn fast nicht sieht."
+   ],
+   "gibt": [
+    "m_daumen_wecker"
+   ],
+   "wenn": [
+    "ereignis:e_schluessel"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "werkbank",
+   "ort": [
+    15.5,
+    24.5
+   ],
+   "titel": "Konrads Werkbank",
+   "text": [
+    "Alles hat seinen Platz, mit Bleistift umrandet: Hammer, Zange, Feile. Eine Kontur ist leer. Daneben steht Konrad und rührt."
+   ],
+   "wenn": [
+    "ereignis:e_schluessel"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Den Daumen durch das Lager folgen",
+     "zeilen": [
+      "Du gehst Konrads Nachmittag noch einmal nach, Daumen für Daumen. Der letzte ist fast durchsichtig. Er sitzt auf einem Teeglas.",
+      "Alle sehen auf das Glas. Alle sehen auf den Löffel darin. Der Löffel ist dreißig Zentimeter lang und aus Stahl.",
+      {
+       "wer": "konrad",
+       "text": "Ach. Darum schmeckt der Tee heute so solide."
+      }
+     ],
+     "gibt": [
+      "f_schluessel"
+     ],
+     "wenn": [
+      "m_daumen_motor",
+      "m_daumen_mast",
+      "m_daumen_wasser",
+      "m_daumen_wecker"
+     ],
+     "raetsel": "r_daumen",
+     "fehlt": "Dir fehlen noch Daumen. Sieh dir Motor, Laternenmast, Wassertonne und Pips Feldbett an."
+    }
+   ]
+  },
+  {
+   "id": "lauschen",
+   "ort": [
+    10.5,
+    22.5
+   ],
+   "titel": "Hinter dem Batterieschrank",
+   "text": [
+    "Der Professor steht am Funkgerät und spricht sehr laut. Er glaubt, Kairo sei weit weg."
+   ],
+   "wenn": [
+    "ereignis:e_abend",
+    "!ereignis:e_zepter"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Zuhören, ohne es zu wollen",
+     "zeilen": [
+      "Du hattest wirklich nur nach der Uhrzeit fragen wollen."
+     ],
+     "raetsel": "l_funk"
+    }
+   ]
+  },
+  {
+   "id": "waeschemast",
+   "ort": [
+    11.5,
+    19.5
+   ],
+   "titel": "Die Wäscheleine",
+   "text": [
+    "Acht Bilder aus schwarzem Papier, vom Wind in den Sand gelegt. Lauter Gesichter von der Seite. Du hast sie seit Freitag jeden Tag gesehen, ohne hinzusehen.",
+    "„Von Miss Wren“, sagt Harriet aus ihrem Zelt. „Eine reisende Scherenschneiderin. Sie fuhr am Freitag früh mit dem Lastwagen fort. Am Abend saßen Sie darin. Alle mochten sie!“"
+   ],
+   "gibt": [
+    "m_leine"
+   ],
+   "wenn": [
+    "ereignis:e_abend"
+   ],
+   "handgriffe": [
+    {
+     "id": "haengen",
+     "text": "Die Bilder wieder aufhängen",
+     "zeilen": [
+      "Acht Gesichter schaukeln im Abendwind. Man erkennt jeden sofort, und keinem fehlt etwas. Es ist fast ein bisschen unheimlich.",
+      "Dann zählst du noch einmal. Acht Leute, acht Bilder. Und der Professor?",
+      "„Seins kommt noch“, ruft Harriet. „Sie hat gesagt: ‚Ihren bekommen Sie später, Herr Professor. Er ist schon fertig.‘“"
+     ],
+     "gibt": [
+      "si_wren"
+     ],
+     "raetsel": "r_profile"
+    }
+   ]
+  },
+  {
+   "id": "scherbentisch",
+   "ort": "an_den_scherben",
+   "titel": "Das Zepter auf dem Scherbentisch",
+   "text": [
+    "Es liegt auf einem sauberen Taschentuch. Pip hat drei Lampen darumgestellt und atmet in die andere Richtung."
+   ],
+   "wenn": [
+    "ereignis:e_zepter"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen",
+     "text": "Das Zepter untersuchen",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Und? Welche Dynastie?"
+      },
+      "Du siehst durch die Lupe. Dann siehst du Pip an. Dann siehst du noch einmal durch die Lupe, um Zeit zu gewinnen."
+     ],
+     "gibt": [
+      "si_loeffel_rot"
+     ],
+     "raetsel": "r_zepter"
+    }
+   ]
+  },
+  {
+   "id": "lagertor",
+   "ort": "am_drahttor",
+   "titel": "Der Draht mit den Blechdosen",
+   "text": [
+    "Hundert leere Dosen an einem Draht, einmal um das ganze Lager. Um neun hängt der Professor ihn ein. Danach kommt niemand herein, ohne dass es scheppert."
+   ],
+   "wenn": [
+    "ereignis:e_abend"
+   ],
+   "handgriffe": [
+    {
+     "id": "dosen",
+     "text": "Die Aufschriften lesen",
+     "zeilen": [
+      "Pfirsiche, Pfirsiche, Pfirsiche. Und eine Dose Hundefutter. Es gibt keinen Hund. Du beschließt, nie danach zu fragen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "futtertrog",
+   "ort": "bei_den_kamelen",
+   "titel": "Herr Doktor und Fräulein Schulze",
+   "text": [
+    "Zwei große Kamele und ein kleines, vier Tage alt, das nur aus Beinen besteht. Herr Doktor kaut etwas mit einer Schleife daran."
+   ],
+   "wenn": [
+    "ereignis:e_abend"
+   ],
+   "handgriffe": [
+    {
+     "id": "schleife",
+     "text": "Die Schleife ansehen",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Mein Hut!"
+      },
+      "Der Schrei kommt aus dem Salonzelt. Herr Doktor schluckt und schaut sehr gebildet in die Ferne."
+     ],
+     "gibt": [
+      "f_hut"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "morgenroth",
+   "gruss": [
+    {
+     "wer": "morgenroth",
+     "text": "Guten Morgen, Brandt!"
+    },
+    "Es ist drei Uhr nachmittags. Er ist groß, schmal und immer ein wenig nach vorn gebeugt. Auf seiner Stirn sitzen zwei Brillen."
+   ],
+   "themen": [
+    {
+     "id": "morgenroth_morgen",
+     "frage": "Warum sagen Sie zu allem „Guten Morgen“?",
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Stellen Sie sich vor, Sie liegen dreitausend Jahre im Dunkeln. Dann macht jemand Licht. Was möchten Sie hören?"
+      },
+      {
+       "wer": "ich",
+       "text": "„Weiterschlafen“."
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Sie brauchen wirklich Urlaub."
+      }
+     ]
+    },
+    {
+     "id": "morgenroth_knopf",
+     "frage": "Was ist eigentlich aus meinem Knopf geworden?",
+     "zeilen": [
+      "Er sieht sehr interessiert zum Himmel.",
+      {
+       "wer": "morgenroth",
+       "text": "Der vom Dienstag? Ach ja. Den habe ich mir ausgeliehen. Ich sage Ihnen morgen etwas dazu."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum nicht heute?"
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Weil Sie dann vielleicht aufhören zu sieben."
+      }
+     ]
+    },
+    {
+     "id": "morgenroth_bitte",
+     "frage": "Ich habe eine Scherbe. Brauchen Sie sonst noch etwas?",
+     "zeilen": [
+      "Er nimmt sie mit zwei Fingern, bläst den Sand fort und beugt sich ganz nah heran.",
+      {
+       "wer": "morgenroth",
+       "text": "Guten Morgen, Scherbe. Gut geschlafen?"
+      },
+      "Er wartet. Er wartet wirklich. Dann steckt er sie in die Westentasche.",
+      {
+       "wer": "morgenroth",
+       "text": "Können Sie rühren, Brandt? Gleichmäßig, ohne zu fragen, warum?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich habe Urlaub. Das ist das Einzige, was ich gerade kann."
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Dann kommen Sie in die Vorkammer. Es ist nur ein Eimer."
+      }
+     ],
+     "wenn": [
+      "f_scherbe"
+     ]
+    },
+    {
+     "id": "morgenroth_tuer",
+     "frage": "Freuen Sie sich auf morgen?",
+     "zeilen": [
+      "Er putzt eine der beiden Brillen und setzt danach die andere auf.",
+      {
+       "wer": "morgenroth",
+       "text": "Dreißig Jahre lang habe ich gesagt, hier sei etwas Großes. Dreißig Jahre lang haben die Kollegen gelächelt."
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Morgen werde ich berühmt oder ausgelacht. Heute bin ich noch beides nicht. Schön ist das."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "morgenroth_dose",
+     "frage": "Was ist in der roten Teedose?",
+     "zeilen": [
+      "Sie klemmt unter seinem Arm. Auf dem Deckel ist ein goldenes Kamel, und das Kamel ist fast weggerieben.",
+      {
+       "wer": "morgenroth",
+       "text": "Zuerst war Tee darin. Dann Bonbons. Jetzt ist darin, was ich morgen vorlesen will. Papier ist leichter als Tee und viel schwerer zu tragen."
+      }
+     ],
+     "gibt": [
+      "si_dose"
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "morgenroth_frau",
+     "frage": "Sie sprechen Ihre Sätze oft nicht zu Ende.",
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Tue ich das? Ja. Das hat Emilie auch gesagt. Meine Frau. Sie hat immer gefragt: Und weiter, Albrecht?"
+      },
+      "Er dreht die Dose ein kleines Stück.",
+      {
+       "wer": "morgenroth",
+       "text": "Vierzig Jahre lang. Seit dem Winter fragt niemand mehr. Man gewöhnt sich an, die Hälfte zu sagen, und wundert sich, dass keiner die andere vermisst."
+      }
+     ],
+     "wenn": [
+      "thema:morgenroth_dose"
+     ]
+    },
+    {
+     "id": "morgenroth_vier",
+     "frage": "Vier Leute im Lager sind heute sehr still. Wissen Sie, warum?",
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Still? Sie ahnen doch nichts? Das wäre jammerschade!"
+      },
+      {
+       "wer": "ich",
+       "text": "Ahnen? Was denn?"
+      },
+      {
+       "wer": "morgenroth",
+       "text": "Ich habe morgen vier Überraschungen, für vier Leute. Schöne! Ich kann nur so schlecht schweigen. Mir rutscht immer die Hälfte heraus."
+      },
+      "Er strahlt dich an, über zwei Brillen hinweg. Du strahlst zurück. Man kann gar nicht anders."
+     ],
+     "gibt": [
+      "si_vier_freuden"
+     ],
+     "wenn": [
+      "si_vier_zettel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_masse"
+     ],
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Für die Kisten, Brandt. Habe ich doch gesagt."
+      },
+      "Er sieht dabei nicht zu den Kisten. Er sieht zur Tür."
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Eine reizende Person! Drei Nachmittage saß sie an meinem Tisch und schnitt. Ich habe geredet und geredet, und sie hat zugehört. Das kann heute kaum noch jemand."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_donnerstag"
+     ],
+     "zeilen": [
+      "Er wird auf einmal ganz ruhig.",
+      {
+       "wer": "morgenroth",
+       "text": "Ja. Immer donnerstags. Sie sind sehr gut, Brandt. Leider."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "morgenroth",
+     "text": "Haben Sie zufällig meine Brille gesehen? Nicht diese. Die andere andere."
+    },
+    {
+     "wer": "morgenroth",
+     "text": "Guten Morgen! Ach, das hatten wir schon."
+    },
+    {
+     "wer": "morgenroth",
+     "text": "Dazu fällt mir etwas ein. Nein. Jetzt ist es wieder weg."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Setzen Sie sich. Der Tee ist gleich fertig."
+    },
+    "Weit und breit gibt es weder einen Stuhl noch Tee. Trotzdem fühlst du dich sofort, als säßest du."
+   ],
+   "themen": [
+    {
+     "id": "idris_tal",
+     "frage": "Wie lange kennen Sie das Tal?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Ich kenne jeden Stein. Die meisten kennen mich auch. Manche schulden mir noch einen Gefallen."
+      }
+     ]
+    },
+    {
+     "id": "idris_grab",
+     "frage": "Hätten Sie gedacht, dass hier ein Grab ist?",
+     "zeilen": [
+      "Er sieht auf seine Hände. Es sind sehr ruhige Hände.",
+      {
+       "wer": "idris",
+       "text": "Von dem Grab wusste ich nichts, bis wir es gefunden haben."
+      },
+      "Ein Satz, so glatt wie ein Kiesel. Du hebst ihn auf und steckst ihn ein."
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "idris_ist",
+     "frage": "Sie sind heute still. Ist etwas?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Ich habe heute Mittag etwas gelesen. Ein Blatt mit vielen langen Wörtern und einem kurzen Satz."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie den Professor danach gefragt?"
+      },
+      {
+       "wer": "idris",
+       "text": "Wenn ein Mann mir etwas sagen will, weiß er, wo mein Tee steht."
+      }
+     ],
+     "gibt": [
+      "f_zettel_idris"
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "idris_sturm",
+     "frage": "Wie wird das Wetter?",
+     "zeilen": [
+      "Er hebt die Nase, ganz leicht, wie jemand, der an einem Brief riecht.",
+      {
+       "wer": "idris",
+       "text": "Es gibt eine Sturmregel. Sie ist von mir. Wenn der Sand kommt, bleibt jeder in dem Zelt, in dem er ist. Niemand geht hinaus. Auch nicht für einen Hut."
+      },
+      {
+       "wer": "ich",
+       "text": "Kommt denn einer?"
+      },
+      {
+       "wer": "idris",
+       "text": "Fragen Sie mich, wenn der Himmel gelb ist."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_glatt"
+     ],
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Alte Dinge können glänzen. Alte Leute auch."
+      },
+      "Er hat dabei nicht zur Tür gesehen. Das fällt dir auf, weil sonst jeder hinsieht."
+     ]
+    },
+    {
+     "fakt": [
+      "si_loeffel_rot"
+     ],
+     "zeilen": [
+      "Einer seiner Mundwinkel bewegt sich.",
+      {
+       "wer": "idris",
+       "text": "Seit Montag essen wir Linsen mit dem Spaten. Danke."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Sie bat mich um ein Glas Tee und um meine Geduld. Mein Bild ist gut. Nur die Quasten hat sie gezählt. Laut."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Dazu müsste ich drei Gläser Tee trinken."
+    },
+    {
+     "wer": "idris",
+     "text": "Und was denken Sie?"
+    },
+    {
+     "wer": "idris",
+     "text": "Das ist eine gute Frage. Behalten Sie sie noch ein wenig."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Guten Tag. Ihren Reisepass bitte."
+    },
+    "Ihre Bluse ist gebügelt. Mitten in der Wüste. An einer Kette trägt sie einen Stempel, so groß wie eine Taschenuhr."
+   ],
+   "themen": [
+    {
+     "id": "nadia_pass",
+     "frage": "Sie haben ihn schon am Freitag gestempelt.",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Das war die Einreise in das Land. Dies ist die Einreise in das Lager."
+      },
+      "Sie haucht den Stempel an und setzt ihn auf, mitten ins Papier. Du fühlst dich ein bisschen echter als vorher."
+     ]
+    },
+    {
+     "id": "nadia_beruf",
+     "frage": "Was stempeln Sie sonst noch?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Jede Scherbe. Ohne meine Unterschrift verlässt nichts das Tal. Heute stemple ich außerdem die Pässe der Gäste, für die Öffnung."
+      },
+      {
+       "wer": "ich",
+       "text": "Und? Alles in Ordnung?"
+      },
+      "Sie rückt den Stapel gerade. Der oberste Pass gehört der Baronin.",
+      {
+       "wer": "nadia",
+       "text": "Es ist alles gestempelt."
+      }
+     ],
+     "wenn": [
+      "thema:nadia_pass"
+     ]
+    },
+    {
+     "id": "nadia_listen",
+     "frage": "Sie zählen etwas. Und es gefällt Ihnen nicht.",
+     "zeilen": [
+      "Sie sieht dich an, wie man einen Koffer ansieht, von dem man nicht weiß, wem er gehört.",
+      {
+       "wer": "nadia",
+       "text": "Sie sind bei der Polizei. Im Ausland. Im Urlaub. Es gibt dafür kein Formular."
+      },
+      "Dann schiebt sie dir ein Blatt hin.",
+      {
+       "wer": "nadia",
+       "text": "Ich zähle abends und morgens. Das ist die letzte Woche. Lesen Sie selbst."
+      }
+     ],
+     "gibt": [
+      "f_liste"
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "nadia_dieb",
+     "frage": "Immer in derselben Nacht?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Seit acht Wochen. Immer in der Nacht auf Freitag. Zusammen sind es dreiundzwanzig Stück."
+      },
+      {
+       "wer": "ich",
+       "text": "Was ist freitags?"
+      },
+      {
+       "wer": "nadia",
+       "text": "Freitags fährt der Lastwagen nach Kairo, mit der Post. Freitags kommt er zurück, mit Zwiebeln und Geld. Dann bekommen die Arbeiter ihren Lohn."
+      },
+      "Sie sagt es wie eine Liste. Erst danach sieht sie es an."
+     ],
+     "gibt": [
+      "f_zahltag"
+     ],
+     "wenn": [
+      "f_donnerstag"
+     ]
+    },
+    {
+     "id": "nadia_seil",
+     "frage": "Haben Sie jemanden im Verdacht?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Ich verdächtige nicht. Ich zähle. Wer lange genug zählt, muss am Ende nur noch hinsehen."
+      }
+     ],
+     "wenn": [
+      "thema:nadia_dieb"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_loeffel_rot"
+     ],
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Fundnummer?"
+      },
+      {
+       "wer": "ich",
+       "text": "Es ist ein Kochlöffel."
+      },
+      {
+       "wer": "nadia",
+       "text": "Das hat mit der Nummer nichts zu tun."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Eine höfliche Dame. Ihr Pass war in Ordnung. Beruf: Schneiderin. Ich habe gefragt, ob für Kleider. Sie sagte: „Nein.“"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_schuldsatz"
+     ],
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Den habe ich auch gehört, im Vorbeigehen. Man soll einen halben Satz nicht stempeln."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Das nehme ich zu den Akten."
+    },
+    {
+     "wer": "nadia",
+     "text": "Bitte schriftlich. In zweifacher Ausführung."
+    },
+    {
+     "wer": "nadia",
+     "text": "Dafür bin ich nicht zuständig. Leider. Es klingt interessant."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    {
+     "wer": "clara",
+     "text": "Nicht bewegen!"
+    },
+    "Sie kneift ein Auge zu, misst dich mit dem Stift und nickt. Zwischen ihren Zähnen klemmt ein zweiter. Der helle Kittel hat weite Ärmel, und auf keinem ist ein Fleck."
+   ],
+   "themen": [
+    {
+     "id": "clara_bild",
+     "frage": "Darf ich mich wieder bewegen?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Gleich. Ihre Nase wird gerade fertig. Sie ist sehr rot. Ich habe ein Grau, das genauso aussieht."
+      },
+      "Sie dreht das Blatt um. Du stehst am Sieb, bis zu den Knien im Sand, und lächelst. Du kannst dich nicht erinnern, gelächelt zu haben.",
+      {
+       "wer": "clara",
+       "text": "Doch. Als der Käfer sich beschwert hat."
+      }
+     ],
+     "gibt": [
+      "f_portraet"
+     ]
+    },
+    {
+     "id": "clara_arbeit",
+     "frage": "Was machen Sie hier genau?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich zeichne jede Wand ab, bis man die Zeichnung für die Wand hält. Und ich lese, was darauf steht. Drei Jahre, sieben Hefte."
+      },
+      {
+       "wer": "ich",
+       "text": "Und daraus wird ein Buch?"
+      },
+      {
+       "wer": "clara",
+       "text": "Ja. Im Herbst."
+      },
+      "Sie spitzt den Stift. Er war schon spitz."
+     ]
+    },
+    {
+     "id": "clara_plan",
+     "frage": "Woher wissen Sie, wann Sie fertig sind?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich übersetze vier Seiten am Tag. Genau vier. Sonst wird man schlampig oder berühmt."
+      },
+      {
+       "wer": "clara",
+       "text": "Sie können mich danach stellen. Miss Wren hat auch gestaunt."
+      }
+     ],
+     "wenn": [
+      "thema:clara_arbeit"
+     ]
+    },
+    {
+     "id": "clara_ist",
+     "frage": "Sie sind heute still. Ist etwas?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich habe schlecht geschlafen. Und heute Morgen habe ich einen Zettel gelesen. Es war nur ein Zettel."
+      },
+      {
+       "wer": "ich",
+       "text": "Möchten Sie darüber reden?"
+      },
+      {
+       "wer": "clara",
+       "text": "Möchten Sie noch ein Bild? Von der Seite sind Sie auch nicht schlecht."
+      }
+     ],
+     "gibt": [
+      "f_zettel_clara"
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "clara_fluch",
+     "frage": "Der Fluch klingt ja furchtbar.",
+     "zeilen": [
+      "Sie wird ein klein wenig rosa.",
+      {
+       "wer": "clara",
+       "text": "Nicht wahr? Ganz furchtbar. Kaum auszuhalten. Fragen Sie bitte nicht nach der dritten Zeile."
+      }
+     ],
+     "wenn": [
+      "f_fluch"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_zwiebel"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Das ist eine Sonne. Eine alte Sonne. Mit Haaren."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Sie konnte es mit der Schere so schnell wie ich mit dem Stift. Sie sagte: „Sie zeichnen, was da ist. Ich schneide weg, was nicht dazugehört.“"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_scherbe"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ein einziger Strich, und er sitzt. Der Mensch hieß bestimmt nicht mehr, als dass er gut war. Auf dem Topf stand sein Name nie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Halten Sie das mal ins Licht. Nein, nur Ihr Gesicht."
+    },
+    {
+     "wer": "clara",
+     "text": "Darüber habe ich keine Linie im Kopf."
+    },
+    {
+     "wer": "clara",
+     "text": "Hm. Links ist Ihr Hut schiefer."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    "Er klopft zweimal gegen den Zeltpfosten, lauscht und nickt. Dann klopft er dir auf die Schulter und lauscht wieder.",
+    {
+     "wer": "konrad",
+     "text": "Solide. Eisenmann, Technik. Alles, was hier brennt, dreht oder brummt, ist von mir."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_licht",
+     "frage": "Womit läuft das Licht im Lager?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Benzinmotor. Fällt er aus, gibt es die Handkurbel. Ein Mann, zwanzig Minuten, eine Lampe. Danach braucht man einen neuen Mann."
+      }
+     ]
+    },
+    {
+     "id": "konrad_kasten",
+     "frage": "Was brummt da unter dem Tuch?",
+     "zeilen": [
+      "Er stellt sich davor. Er ist breit genug.",
+      {
+       "wer": "konrad",
+       "text": "In dem grauen Kasten sind nur Ersatzteile."
+      },
+      {
+       "wer": "ich",
+       "text": "Ersatzteile brummen?"
+      },
+      {
+       "wer": "konrad",
+       "text": "Diese ja. Es sind sehr gute."
+      }
+     ]
+    },
+    {
+     "id": "konrad_ist",
+     "frage": "Sie sind heute still. Ist etwas?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Ich bin nicht still. Ich rechne."
+      },
+      "Seine Hand liegt auf der Brusttasche. Darin knistert Papier.",
+      {
+       "wer": "konrad",
+       "text": "Am Montag habe ich einen Bericht gelesen. Über den Südschacht. Da steht am Ende ein Name."
+      },
+      {
+       "wer": "ich",
+       "text": "Welcher?"
+      },
+      {
+       "wer": "konrad",
+       "text": "Ein kurzer Bericht. Reden wir über Pumpen."
+      }
+     ],
+     "gibt": [
+      "f_zettel_konrad"
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "konrad_schluessel",
+     "frage": "Wann haben Sie den Schraubenschlüssel zuletzt gehabt?",
+     "zeilen": [
+      "Er rührt nachdenklich in seinem Teeglas. Es klirrt sehr schwer.",
+      {
+       "wer": "konrad",
+       "text": "Am Motor. Dann war ich hier und da. Ich bin immer hier und da. Folgen Sie den Daumen, die lügen nicht."
+      },
+      "Er hält sie hoch. Beide sind schwarz."
+     ],
+     "wenn": [
+      "ereignis:e_schluessel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_schuldsatz"
+     ],
+     "zeilen": [
+      "Du liest ihm den Satz vor. Er hört auf zu klopfen.",
+      {
+       "wer": "konrad",
+       "text": "So. Bei ihm. Das hat er gesagt?"
+      },
+      "Er greift nach der Brusttasche und lässt die Hand wieder sinken.",
+      {
+       "wer": "konrad",
+       "text": "Auf meinem Papier steht es anders."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_loeffel_rot"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Vernünftiges Werkzeug. Guter Stahl. Damit könnte man Tee umrühren."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Sie hat zwölf Minuten gebraucht. Ich habe mitgezählt. Die Schere hatte einen kleinen Fehler in der Schneide. Ich wollte sie schleifen. Sie sagte: „Bloß nicht.“"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Kann man das reparieren? Dann interessiert es mich."
+    },
+    {
+     "wer": "konrad",
+     "text": "Das hält nicht. Das sehe ich von hier."
+    },
+    {
+     "wer": "konrad",
+     "text": "Fragen Sie mich etwas mit Zahnrädern."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Näher treten. Nicht so nah. Da ist es recht."
+    },
+    "Granatrotes Kleid, Schleier, Spitzenhandschuhe. Ihr Fächer kennt drei Geschwindigkeiten, und gerade läuft die mittlere. Hinter ihr stehen vierzehn Koffer."
+   ],
+   "themen": [
+    {
+     "id": "adelheid_baronin",
+     "frage": "Sie bezahlen das alles hier?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Jeden Spaten und jede Zwiebel. Geld spielt bei mir keine Rolle."
+      },
+      "Sie sagt es so leicht, als hätte sie es vor dem Spiegel geübt."
+     ]
+    },
+    {
+     "id": "adelheid_knopf",
+     "frage": "An meiner Jacke war heute Morgen ein loser Knopf wieder fest.",
+     "zeilen": [
+      "Der Fächer springt eine Geschwindigkeit höher.",
+      {
+       "wer": "adelheid",
+       "text": "Das machen die Kamele."
+      },
+      {
+       "wer": "ich",
+       "text": "Mit Nadel und Faden?"
+      },
+      {
+       "wer": "adelheid",
+       "text": "Es sind sehr begabte Tiere."
+      }
+     ]
+    },
+    {
+     "id": "adelheid_ist",
+     "frage": "Sie sind heute still. Ist etwas?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Eine Dame ist nicht still. Eine Dame schweigt."
+      },
+      "Neben ihr auf dem Sofa liegt ein Kissen. Unter dem Kissen sieht die Ecke eines Telegramms hervor, blau und verwischt.",
+      {
+       "wer": "ich",
+       "text": "Schlechte Nachrichten?"
+      },
+      {
+       "wer": "adelheid",
+       "text": "Ich habe es heute Vormittag gefunden. Es ist nicht einmal an mich."
+      },
+      "Der Fächer steht still. Das hast du noch nie gesehen."
+     ],
+     "gibt": [
+      "f_zettel_adelheid"
+     ],
+     "wenn": [
+      "raetsel:r_masse"
+     ]
+    },
+    {
+     "id": "adelheid_professor",
+     "frage": "Mögen Sie den Professor?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Er sagt „liebe Baronin“ zu mir. Neunmal hat er um „nur noch einmal“ gebeten. Man möchte es ihm glauben."
+      }
+     ],
+     "wenn": [
+      "thema:adelheid_ist"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Sie hat meinen Hut in einem Zug geschnitten. Sie sagte, von der Seite sähe man, was ein Mensch zählt, wenn er nicht schlafen kann. Ich habe gelacht."
+      },
+      "Sie lacht nicht."
+     ]
+    },
+    {
+     "fakt": [
+      "f_scherbe"
+     ],
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Vier Löcher hätte es gebraucht, dann wäre es ein Knopf."
+      },
+      "Sie räuspert sich.",
+      {
+       "wer": "adelheid",
+       "text": "So etwas hört man. In besseren Kreisen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Das überlasse ich der Dienerschaft."
+    },
+    {
+     "wer": "adelheid",
+     "text": "Junger Mensch, es ist Mittag. Um Mittag denkt man nicht."
+    },
+    {
+     "wer": "adelheid",
+     "text": "Fragen Sie Herrn Doktor. Den mit den Höckern."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "Name, Beruf, Meinung zu Flüchen? Ich tippe mit."
+    },
+    "Bleistift im Hutband, Tinte bis zum Ellenbogen. Bevor du antworten kannst, hat sie drei Fragen mehr."
+   ],
+   "themen": [
+    {
+     "id": "harriet_zeitung",
+     "frage": "Was schreiben Sie über morgen?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Über die Öffnung schreibe ich erst, wenn sie war. Ehrenwort."
+      },
+      "Sie schiebt mit dem Fuß einen Stapel Zeitungen unter das Bett."
+     ]
+    },
+    {
+     "id": "harriet_fluch",
+     "frage": "Ihr Artikel hat den Fluch berühmt gemacht.",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Eine Dame aus Bremen fragt, ob man die Königin besuchen kann. Ein Herr in Brighton schläft nur noch mit Licht. Meine Zeitung verkauft sich doppelt."
+      },
+      {
+       "wer": "harriet",
+       "text": "Mein Verleger schickt mir Pralinen. Bei Kriegen schickt er nur Karten."
+      }
+     ],
+     "wenn": [
+      "f_fluch"
+     ]
+    },
+    {
+     "id": "harriet_verleger",
+     "frage": "Wer ist Ihr Verleger?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Lord Harcastle. Zwei Zeitungen, drei Schlösser, kein Humor. Er sagt: „Ein Grab ist ein Loch. Ein Fluch ist eine Auflage.“"
+      }
+     ],
+     "gibt": [
+      "si_harcastle"
+     ],
+     "wenn": [
+      "thema:harriet_fluch"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Die hatte Geschichten! Sie war überall. In Kairo, in Paris, einmal in einem Haus im Moor. Fragen Sie mich nicht, was sie erzählt hat. Ich glaube, geredet habe nur ich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_loeffel_rot"
+     ],
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "„Königliches Zepter gefunden“. Vier Spalten. Ist es ein Kochlöffel? Dann zwei."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Kann ich das drucken? Nein? Dann reden Sie bitte lauter."
+    },
+    {
+     "wer": "harriet",
+     "text": "Ich habe schon Könige befragt und einen Papagei. Der Papagei war offener als Sie."
+    },
+    {
+     "wer": "harriet",
+     "text": "Wie schreibt man das?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Funkzelt Tal des Mondes. Fassen Sie sich kurz. Tun Sie gemütlich."
+    },
+    "Ein Kopfhörer, nur auf einem Ohr. Blanke Schuhe. Sein Fuß wippt zu etwas, das man nicht hört."
+   ],
+   "themen": [
+    {
+     "id": "yusuf_welt",
+     "frage": "Mit wem reden Sie den ganzen Tag?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Mit Kairo, mit drei Schiffen und mit einem Leuchtturm. Der Leuchtturm ist einsam."
+      }
+     ]
+    },
+    {
+     "id": "yusuf_nacht",
+     "frage": "Und nachts?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Nachts ist im Funk nur Rauschen."
+      },
+      "Sein Fuß wippt schneller."
+     ]
+    },
+    {
+     "id": "yusuf_telefon",
+     "frage": "Und das Telefon vom Grab?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Es klingelt hier bei mir. Der Professor ruft jeden Abend an und sagt Gute Nacht. Er weiß nicht, dass man danach auflegen muss."
+      }
+     ],
+     "wenn": [
+      "stelle:feldtelefon_grab"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_schuldsatz"
+     ],
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Was im Funk war, bleibt im Funk. Aber fragen Sie ihn nach dem Rest."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Sie wollte wissen, wie lange eine Nachricht nach London braucht. Vier Stunden, sage ich. Sie sagt: „Das ist reichlich Zeit.“"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Rauschen. Bitte wiederholen."
+    },
+    {
+     "wer": "yusuf",
+     "text": "Zehn Wörter genügen. Sie hatten elf."
+    },
+    {
+     "wer": "yusuf",
+     "text": "Verstanden. Nein, eigentlich nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Guten Tag! Vorsicht, Zeltschnur! Oh. Entschuldigung. Das war meine."
+    },
+    "Neunzehn Jahre, zu lange Arme, ein Pflaster auf der Nase. An seinen Fingern klebt etwas, das nach Haferbrei aussieht."
+   ],
+   "themen": [
+    {
+     "id": "pip_lager",
+     "frage": "Gefällt es Ihnen hier?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Es ist das Beste, was mir je passiert ist! Ich schreibe meiner Mutter jeden Tag eine Karte. Dass es gar nicht heiß ist."
+      }
+     ]
+    },
+    {
+     "id": "pip_professor",
+     "frage": "Wie ist der Professor?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Er nennt mich „meine Hoffnung“. Mich! Ich habe einmal vor Aufregung das Magazin verkehrt herum eingeräumt. Er sagte, so habe er die Rückseiten endlich auch gesehen."
+      }
+     ]
+    },
+    {
+     "id": "pip_krug",
+     "frage": "Der Krug Nummer vier riecht nach Frühstück.",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Mir ist hier noch nie etwas heruntergefallen."
+      },
+      {
+       "wer": "ich",
+       "text": "Das habe ich gar nicht gefragt."
+      },
+      "Er sieht auf seine Finger und steckt sie in die Hosentaschen. Dort kleben sie fest."
+     ],
+     "wenn": [
+      "griff:krugregal.klopfen"
+     ]
+    },
+    {
+     "id": "pip_schach",
+     "frage": "Spielen Sie Schach mit Idris?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Jeden Tag! Ich habe extra Arabisch gelernt, damit ich mit ihm über Springer streiten kann. Er hat einen ganz kühlen Platz. Ich meine, einen kühlen Kopf!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Sie hat gesagt, von mir müsse man fast gar nichts wegschneiden. Ist das ein Kompliment?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_scherbe"
+     ],
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Ein blauer Strich! Darf ich sie halten? Nein, besser nicht. Halten Sie sie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Das ist ja großartig! Was ist es?"
+    },
+    {
+     "wer": "pip",
+     "text": "Das schreibe ich meiner Mutter!"
+    },
+    {
+     "wer": "pip",
+     "text": "Oh. Das weiß ich nicht. Aber ich wüsste es gern!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_rede"
+   ]
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Das Glas war locker. Ich meine, die Hand."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_tisch_rede",
+     "frage": "Was halten Sie von der Rede?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Vorlesen. Vor allen. Mit Namen vermutlich."
+      },
+      "Er klopft auf die Brusttasche. Nicht zweimal, wie sonst. Nur einmal."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Jetzt nicht. Ich zähle Linsen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "konrad#2"
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie zeichnet auf der Serviette. Neun Leute an einer Tafel, und alle lächeln."
+   ],
+   "themen": [
+    {
+     "id": "clara_tisch_bild",
+     "frage": "Der Professor sieht darauf glücklich aus.",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich zeichne, was da ist."
+      },
+      "Sie setzt den Stift an, um ihren Namen darunter zu schreiben. Dann lässt sie es."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Nicht wackeln. Sie sind gerade die ganze linke Seite."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "clara#2"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    "Er schenkt dir Tee ein, aus großer Höhe, und verschüttet keinen Tropfen."
+   ],
+   "themen": [
+    {
+     "id": "idris_tisch_himmel",
+     "frage": "Ist der Himmel dort hinten gelb?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Ein wenig. Noch zwei Gläser, dann ist er sehr gelb."
+      },
+      {
+       "wer": "idris",
+       "text": "Wenn es losgeht, laufen Sie nicht zu Ihrem Zelt. Es ist das neue. Es kennt den Wind noch nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Trinken Sie. Dann fragen Sie noch einmal."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "idris#2"
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Setzen Sie sich gerade hin. Es wird geredet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adelheid_tisch_dieb",
+     "frage": "Wer, glauben Sie, stiehlt hier?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Man bestiehlt nur Leute, die es nicht merken."
+      },
+      "Sie sagt es zu ihren Pfirsichen. Dann sieht sie zum Professor hinüber, und der winkt ihr mit der Gabel zu."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Nicht beim Nachtisch."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "adelheid#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Er weiß es also. Und er hat es mir nicht gemeldet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_tisch_nacht",
+     "frage": "Zählen Sie heute Nacht?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Es ist Donnerstag. Ich habe mir Kaffee gekocht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Morgen um acht. Mit Formular."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "nadia#2"
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ist das nicht aufregend? Ich habe Bauchweh! Vor Freude! Glaube ich!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "pip_tisch_morgen",
+     "frage": "Was wird hinter der Tür sein?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Gold! Oder Töpfe! Hoffentlich nichts, was leicht zerbricht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Mit vollem Mund darf ich nichts sagen. Mutter sagt das."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "pip#2"
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Kurzmeldung: Pfirsiche gut. Stimmung schwankend."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_tisch_wetter",
+     "frage": "Gibt es eine Wetterwarnung?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Noch nicht. Aber das Schiff vor Alexandria hat aufgehört zu plaudern. Das tut es sonst nie."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Ende der Durchsage."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "yusuf#2"
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "„Dann wissen alle, wer hier stiehlt.“ Was für ein letzter Satz!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_tisch_satz",
+     "frage": "Es war nicht sein letzter Satz. Es fehlte noch etwas.",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "In der Zeitung nicht. Der Rest passt nie in die Spalte."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Schreiben Sie es mir auf. Leserlich."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "harriet#2"
+  },
+  {
+   "person": "morgenroth",
+   "gruss": [
+    {
+     "wer": "morgenroth",
+     "text": "War es zu kurz?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "morgenroth_halb",
+     "frage": "Es fehlte die zweite Hälfte.",
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Ja. Ich hatte sie. Dann haben alle so laut geschaut."
+      },
+      "Er schiebt dir seine Pfirsiche hin. Er mag sie nicht, er sagt es nur nie, weil Adelheid sie bezahlt hat."
+     ]
+    },
+    {
+     "id": "morgenroth_schlaf",
+     "frage": "Gehen Sie schlafen, Professor. Morgen ist ein langer Tag.",
+     "zeilen": [
+      {
+       "wer": "morgenroth",
+       "text": "Gleich. Ich hänge nur die Dosen ein. Und dann sitze ich noch ein wenig bei meiner Tür. Es ist unser letzter Abend."
+      },
+      "Er klemmt die Teedose unter den Arm. Nach drei Schritten dreht er sich um.",
+      {
+       "wer": "morgenroth",
+       "text": "Gute Nacht, Brandt. Schön, dass Sie weitergesiebt haben."
+      },
+      "Es ist das erste Mal, dass er nicht „Guten Morgen“ sagt."
+     ],
+     "wenn": [
+      "thema:morgenroth_halb"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "morgenroth",
+     "text": "Morgen, Brandt. Morgen erzähle ich alles."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "id": "morgenroth#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_professor",
+   "person": "morgenroth",
+   "titel": "Drei Fragen an den Professor",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "morgenroth",
+       "text": "Sie machen ein Gesicht wie Emilie, wenn der Kohlenmann zweimal geklingelt hat. Fragen Sie."
+      }
+     ],
+     "hilfe": "Er sagt, die Siegelmasse sei neu und für die Kisten. Du kennst einen Löffel, der das anders sieht.",
+     "behauptungen": [
+      {
+       "text": "Ich rühre gern. Es beruhigt mich.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Andere Leute stricken. Ich habe es versucht. Es wurde ein Schal für eine Säule."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Heute habe ich zum ersten Mal Siegelmasse angerührt.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Zum allerersten Mal. Man merkt es am Rezept."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "morgenroth",
+         "text": "Der Kochlöffel! Da ist er ja! Ich habe ihn am Montag nur kurz ausgeliehen. Zum Üben."
+        }
+       ],
+       "bricht": [
+        "si_loeffel_rot"
+       ]
+      },
+      {
+       "text": "Die Masse ist für die Kisten.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Für Kisten braucht man auch etwas. Das ist ganz allgemein wahr."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "morgenroth",
+       "text": "War das alles?"
+      }
+     ],
+     "hilfe": "Er tut, als wüsste er nicht, wann im Magazin etwas fehlt. Nadia hat es aufgeschrieben.",
+     "behauptungen": [
+      {
+       "text": "Nadia zählt sehr gründlich.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Sie ist das Gewissen des Lagers. Jeder sollte eines haben, das bügelt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es fehlen dreiundzwanzig Stück.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Ein Krug, neun Perlen, eine kleine Katze aus Stein. Ich kann sie Ihnen alle aufzählen. Ich habe zu jedem Guten Morgen gesagt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das kann an jedem Tag passieren.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Diebe haben keine festen Zeiten. Nehme ich an."
+        }
+       ],
+       "bruch": [
+        "Er sieht auf die Liste, sehr lange. Dann setzt er die Brille ab. Darunter sitzt noch eine."
+       ],
+       "bricht": [
+        "f_donnerstag"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "morgenroth",
+       "text": "Noch eine? Sie wollten doch Urlaub machen."
+      }
+     ],
+     "hilfe": "Er behauptet, es gehe ihm gut. Vorhin am Funkgerät klang das anders.",
+     "behauptungen": [
+      {
+       "text": "Ich bin nur ein bisschen müde.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Dreißig Jahre Sand. Man wird davon nicht jünger, nur glatter."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Niemand muss sich hier etwas vorwerfen. Ich am wenigsten.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Am allerwenigsten. Schönes Kamel, nicht wahr?"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "morgenroth",
+         "text": "Das haben Sie gehört? Ich dachte, Funk sei leise."
+        }
+       ],
+       "bricht": [
+        "si_schuldsatz"
+       ]
+      },
+      {
+       "text": "Morgen wird ein schöner Tag.",
+       "mehr": [
+        {
+         "wer": "morgenroth",
+         "text": "Für vier Leute bestimmt. Für die übrigen wenigstens ein interessanter."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "si_loeffel_rot",
+    "si_schuldsatz",
+    "f_donnerstag"
+   ],
+   "gibt": [
+    "si_morgen"
+   ],
+   "falsch": [
+    {
+     "wer": "morgenroth",
+     "text": "Das ist richtig. Aber es ist nicht, was Sie fragen wollten."
+    }
+   ],
+   "abbruch": [
+    "Fräulein Schulze legt dir den Kopf auf die Schulter. Es ist schwer, dabei streng zu bleiben."
+   ],
+   "ende": [
+    "Eine Weile sieht er dem kleinen Kamel zu, wie es aufsteht. Es braucht vier Versuche.",
+    {
+     "wer": "morgenroth",
+     "text": "Brandt, ich bitte Sie um etwas. Sie sind vom Fach."
+    },
+    {
+     "wer": "morgenroth",
+     "text": "Wenn ich morgen vorlese und die Leute schon nach der ersten Hälfte losreden, dann rufen Sie bitte: Und weiter, Albrecht?"
+    },
+    {
+     "wer": "ich",
+     "text": "Und weiter, Albrecht?"
+    },
+    {
+     "wer": "morgenroth",
+     "text": "Genau so. Sie machen das sehr gut. Fast wie sie."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_sieb",
+   "art": "handgriff",
+   "titel": "Ladung Nummer vierhundertzwölf",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Ladung Nummer vierhundertzwölf",
+    "auftrag": "Was liegt im Sand? Nimm den Pinsel. Dreitausend Jahre haben es nicht eilig.",
+    "handgriff": "nahaufnahme",
+    "grund": "sand",
+    "belag": "sand",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "tonscherbe",
+      "x": 66,
+      "y": 38,
+      "gross": 1.5,
+      "dreh": -14,
+      "sicht": "pinsel",
+      "id": "scherbe",
+      "name": "Eine Scherbe mit einem blauen Strich",
+      "text": "Gebrannter Ton, so groß wie dein Daumen. Der Strich ist mit einem einzigen Zug gemalt."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 30,
+      "y": 66,
+      "gross": 1.4,
+      "sicht": "offen",
+      "id": "spur",
+      "name": "Der Abdruck einer Pfote",
+      "text": "Nicht alt. Jemand hat heute Nacht dein Sieb besucht und nichts gefunden. Ihr versteht euch."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "kiesel",
+      "x": 46,
+      "y": 22,
+      "text": "Ein Kiesel. Er sieht aus wie eine Nase. Das sagst du seit Sonntag über jeden."
+     },
+     {
+      "was": "kiesel",
+      "x": 80,
+      "y": 74,
+      "dreh": 40,
+      "text": "Noch ein Kiesel. Dieser sieht aus wie ein Kiesel."
+     },
+     {
+      "was": "skarabaeus",
+      "x": 18,
+      "y": 30,
+      "gross": 0.9,
+      "text": "Kein Schmuckstück, sondern ein Käfer. Er lebt, und er hätte gern seine Ruhe."
+     }
+    ],
+    "griff": "Voll. Als du heute Morgen fertig warst, war sie leer. Die Wüste gibt nicht so schnell auf wie du."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_masse",
+   "art": "reihe",
+   "titel": "Rote Siegelmasse",
+   "text": [
+    "Fünf Zeilen, bunt gemischt. In welcher Reihenfolge wird daraus Siegelmasse?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Den Klumpen Harz auf die warme Platte stellen, bis er schmilzt.",
+    "Rotes Pulver in das flüssige Harz rieseln lassen.",
+    "Rühren, bis im Rot keine Klümpchen mehr schwimmen.",
+    "In die glatte Masse einen Löffel Öl, damit sie bis zum Abend weich bleibt.",
+    "Eimer vom Herd, nasses Tuch darüber, Tür zu."
+   ]
+  },
+  {
+   "id": "r_daumen",
+   "art": "reihe",
+   "titel": "Fünf Daumen",
+   "text": [
+    "Mit jedem Griff wird Konrads Daumen sauberer. Wo war er zuerst, wo zuletzt?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Am Tankdeckel: pechschwarz und noch nass.",
+    "Am Laternenmast: dunkelgrau, am Rand schon blass.",
+    "Auf der Wassertonne: mittelgrau, daneben der Ring von einem Teeglas.",
+    "Auf Pips Wecker: hellgrau, fast nicht zu sehen.",
+    "Am Teeglas: nur noch ein Schatten."
+   ]
+  },
+  {
+   "id": "l_funk",
+   "titel": "Ein Gespräch mit Kairo",
+   "text": [
+    "Der Professor spricht über Funk, und der Funk spricht zurück. Sie haben dich nicht gehört."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "si_schuldsatz"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "am_funkgeraet",
+    "leute": [
+     "morgenroth",
+     "yusuf"
+    ],
+    "schwer": "leicht",
+    "ich": "10.5/25.5",
+    "saetze": [
+     {
+      "wer": "morgenroth",
+      "text": "Hallo, Kairo? Hier Morgenroth. Nein, nicht morgen früh. Morgenroth!"
+     },
+     {
+      "wer": "yusuf",
+      "text": "Etwas näher ans Mikrofon, Herr Professor. Und etwas weiter weg vom Verstärker."
+     },
+     {
+      "wer": "morgenroth",
+      "text": "Schreiben Sie bitte: Die Schuld liegt allein bei mir. Haben Sie das? Allein bei mir."
+     },
+     {
+      "wer": "morgenroth",
+      "text": "Ja. Und das andere auch. Nein, er weiß noch nichts davon."
+     },
+     {
+      "wer": "morgenroth",
+      "text": "Morgen. Ich sage es ihnen morgen allen auf einmal."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "morgenroth",
+     "text": "Brandt? Guten Morgen! Suchen Sie auch Kairo?"
+    }
+   ]
+  },
+  {
+   "id": "r_profile",
+   "art": "zuordnen",
+   "titel": "Acht Gesichter im Sand",
+   "text": [
+    "Wer ist wer? Sieh dir an, was jeder auf seinem Bild bei sich hat."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Kinn hoch, Hut mit Schleier, ein aufgeklappter Fächer.",
+    "Ein Stift quer zwischen den Zähnen.",
+    "Ein Schal mit sieben Quasten. Der Kopf ist ein wenig geneigt, als hörte er zu.",
+    "Kräftiger Nacken, Schutzbrille auf der Stirn, ein Bleistift hinter dem Ohr.",
+    "Ein Tuch um das Haar, die Nase sehr gerade.",
+    "Zu langer Hals, Pflaster auf der Nase, der Mund steht offen.",
+    "Ein Kopfhörer auf einem Ohr, das Kinn wippt sogar auf dem Papier.",
+    "Ein Bleistift im Hutband, der ganze Kopf ein Fragezeichen."
+   ],
+   "rechts": [
+    "Adelheid",
+    "Clara",
+    "Idris",
+    "Konrad",
+    "Nadia",
+    "Pip",
+    "Yusuf",
+    "Harriet"
+   ]
+  },
+  {
+   "id": "r_zepter",
+   "art": "handgriff",
+   "titel": "Das Zepter eines kleinen Königs",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Das Zepter eines kleinen Königs",
+    "auftrag": "Was für ein König war das? Wische den Sand ab und nimm die Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "belag": "sand",
+    "funde": [
+     {
+      "was": "loeffel",
+      "x": 48,
+      "y": 46,
+      "gross": 2.6,
+      "dreh": -30,
+      "sicht": "pinsel",
+      "id": "loeffel",
+      "name": "Ein langer Stiel mit einer runden Schale",
+      "text": "Sehr königlich. Man könnte damit regieren. Man könnte damit auch Linsen umrühren."
+     },
+     {
+      "was": "kratzer",
+      "x": 72,
+      "y": 24,
+      "gross": 0.9,
+      "sicht": "lupe",
+      "id": "stempel",
+      "name": "Ein kleiner Stempel im Stiel",
+      "text": "„Rostfrei. Größe vier. Solingen.“ Das alte Ägypten hatte erstaunlich gute Beziehungen."
+     },
+     {
+      "was": "wachs",
+      "x": 26,
+      "y": 70,
+      "gross": 1,
+      "farbe": "a83224",
+      "sicht": "lupe",
+      "id": "rot",
+      "name": "Etwas Rotes am Rand der Schale",
+      "text": "Hart, glatt und rot wie ein Briefkasten. Davon hast du heute einen ganzen Eimer gerührt. Dieses hier ist aber älter."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "samen",
+      "x": 84,
+      "y": 66,
+      "text": "Eine Linse. Vom Montag."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_donnerstag",
+    "f_zahltag"
+   ],
+   "zeilen": [
+    "Erst verschwinden die Funde. Dann fährt der Lastwagen. Dann ist Geld da. Du legst beides nebeneinander und nimmst schnell die Hand wieder weg. Du hast Urlaub."
+   ],
+   "gibt": [
+    "si_zahltag"
+   ]
+  },
+  {
+   "aus": [
+    "f_zettel_konrad",
+    "f_zettel_clara"
+   ],
+   "zeilen": [
+    "Vier Leute haben in vier Tagen etwas gelesen, das nicht für sie bestimmt war. Alle vier tragen es mit sich herum. Und keiner hat gefragt."
+   ],
+   "gibt": [
+    "si_vier_zettel"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_sieb",
+   "text": "Siebe die Ladung von heute.",
+   "hilfen": [
+    "Das große Sieb steht direkt vor dir.",
+    "Tippe das Sieb an und wische den Sand beiseite, bis nichts Rundes mehr darunter liegt."
+   ],
+   "fertig": [
+    "raetsel:r_sieb"
+   ]
+  },
+  {
+   "id": "z_bitte",
+   "text": "Zeig dem Professor, was du gefunden hast.",
+   "hilfen": [
+    "Er steht neben dem Sieb und tut so, als sähe er nicht hin.",
+    "Sprich mit Professor Morgenroth und frage, ob er etwas braucht."
+   ],
+   "wenn": [
+    "raetsel:r_sieb"
+   ],
+   "fertig": [
+    "thema:morgenroth_bitte"
+   ]
+  },
+  {
+   "id": "z_masse",
+   "text": "Hilf dem Professor in der Vorkammer beim Rühren.",
+   "hilfen": [
+    "Die Vorkammer liegt im Fels, ganz oben auf der Karte. Dort ist es kühl.",
+    "Der Eimer steht gleich neben der Steintür. Das Rezept hängt daran."
+   ],
+   "wenn": [
+    "thema:morgenroth_bitte"
+   ],
+   "fertig": [
+    "raetsel:r_masse"
+   ]
+  },
+  {
+   "id": "z_pass",
+   "text": "Nadia Fahmy möchte deinen Reisepass stempeln. Und sie zählt etwas.",
+   "hilfen": [
+    "Das Amtszelt liegt rechts vom Magazin.",
+    "Frage sie nach den Listen. Lies dann die Liste im Notizbuch und streiche die Nacht an, in der etwas verschwindet.",
+    "Am Donnerstagabend sind es vierhundertzwanzig, am Morgen danach nur noch vierhundertsiebzehn."
+   ],
+   "wenn": [
+    "raetsel:r_masse"
+   ],
+   "fertig": [
+    "f_donnerstag"
+   ]
+  },
+  {
+   "id": "z_zettel",
+   "text": "Vier Leute sind heute seltsam still. Finde heraus, was sie gemeinsam haben.",
+   "hilfen": [
+    "Konrad, Clara, Idris und Adelheid. Frage jeden, ob etwas ist.",
+    "Jeder von ihnen hat einen Zettel gelesen und niemandem etwas gesagt. Lege im Notizbuch zwei davon zusammen."
+   ],
+   "wenn": [
+    "raetsel:r_masse"
+   ],
+   "fertig": [
+    "si_vier_zettel"
+   ]
+  },
+  {
+   "id": "z_schluessel",
+   "text": "Konrad hat seinen Schraubenschlüssel verloren. Folge den öligen Daumen.",
+   "hilfen": [
+    "Konrads Daumen hinterlassen Spuren. Sieh dich an Motor, Laternenmast, Wassertonne und Pips Feldbett um.",
+    "Hast du alle vier gesehen, geh zurück zu Konrads Werkbank und ordne sie. Der schwärzeste Daumen war der erste."
+   ],
+   "wenn": [
+    "ereignis:e_schluessel"
+   ],
+   "fertig": [
+    "raetsel:r_daumen"
+   ]
+  },
+  {
+   "id": "z_funk",
+   "text": "Der Professor ist im Funkzelt und spricht mit Kairo.",
+   "hilfen": [
+    "Das Funkzelt liegt an der Zeltgasse, links vom Generatorzelt.",
+    "Tippe den Schrank mit den Batterien an. Dahinter hört man gut."
+   ],
+   "wenn": [
+    "ereignis:e_abend"
+   ],
+   "fertig": [
+    "raetsel:l_funk"
+   ]
+  },
+  {
+   "id": "z_bilder",
+   "text": "Der Wind hat Miss Wrens Bilder von der Leine geholt. Hänge sie wieder auf.",
+   "hilfen": [
+    "Die Wäscheleine hängt auf der Zeltgasse, zwischen Funkzelt und Generatorzelt.",
+    "Achte auf das, was jeder immer bei sich trägt: Fächer, Kopfhörer, Pflaster, Stift."
+   ],
+   "wenn": [
+    "ereignis:e_abend"
+   ],
+   "fertig": [
+    "raetsel:r_profile"
+   ]
+  },
+  {
+   "id": "z_zepter",
+   "text": "Pip hat ein Zepter ausgegraben. Sieh es dir an.",
+   "hilfen": [
+    "Pip steht am Scherbentisch im Vorratszelt und weint vor Glück.",
+    "Nimm die Lupe. Könige lassen selten eine Größe in ihr Zepter stempeln."
+   ],
+   "wenn": [
+    "ereignis:e_zepter"
+   ],
+   "fertig": [
+    "wahl:e_wahl=sanft|wahl:e_wahl=traum"
+   ]
+  },
+  {
+   "id": "z_professor",
+   "text": "Der Professor schuldet dir ein paar Antworten.",
+   "hilfen": [
+    "Er steht am Brunnen und sieht den Kamelen beim Kauen zu.",
+    "Sprich ihn an und wähle „Zur Rede stellen“. Lege ihm vor, was du heute gefunden hast."
+   ],
+   "wenn": [
+    "wahl:e_wahl=sanft|wahl:e_wahl=traum"
+   ],
+   "fertig": [
+    "verhoer:v_professor"
+   ]
+  },
+  {
+   "id": "z_karte",
+   "text": "Schreib eine Urlaubskarte.",
+   "hilfen": [
+    "Oben auf dem Bild wartet die Karte.",
+    "Tippe eine Lücke an, dann ein Wort. Verschwunden ist immer nachts etwas, wenn am nächsten Tag Freitag ist."
+   ],
+   "wenn": [
+    "verhoer:v_professor"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_essen",
+   "text": "Bleib noch einen Augenblick sitzen.",
+   "hilfen": [
+    "Alle reden durcheinander. Hör dich an der langen Tafel um.",
+    "Wenn du genug gehört hast, sprich mit dem Professor."
+   ],
+   "wenn": [
+    "ereignis:e_rede"
+   ],
+   "fertig": [
+    "thema:morgenroth_schlaf"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "siegeltuer",
+   "fehlt": [
+    "Die Steintür rührt sich nicht. Morgen früh darf sie. Vorher braucht man dafür einen Silberhammer und eine Rede."
+   ],
+   "zu": [
+    "ereignis:e_sturm"
+   ]
+  },
+  {
+   "id": "fundschrank",
+   "zeilen": [
+    "Perlen, ein Löffelchen, ein sehr alter Schuh. Auf dem Schild steht: „Linker Schuh. Der rechte lief davon.“ Das ist die Schrift des Professors."
+   ]
+  },
+  {
+   "id": "listenschrank",
+   "zeilen": [
+    "Ordner, nach Farben sortiert. Hinten auf einem Blatt steht mit Bleistift: „Der Kapitän trat näher.“ Es ist vermutlich eine sehr moderne Fundliste."
+   ]
+  },
+  {
+   "id": "spiegel",
+   "zeilen": [
+    "Zwei Kleider. Dahinter Zeitungspapier, sehr ordentlich auf Bügel gehängt. Für vierzehn Koffer ist das eine bescheidene Garderobe."
+   ]
+  },
+  {
+   "id": "funkschrank",
+   "zeilen": [
+    "Batterien, nach Größe geordnet. Ganz unten ein Paar Tanzschuhe, in Seidenpapier. Ersatz, falls der Sand einmal gewinnt."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_vorkammer",
+   "zeilen": [
+    "Er geht voraus, quer über den Lagerplatz, die Teedose unter dem Arm. Unterwegs grüßt er einen Pfosten, einen Eimer und Idris.",
+    "Der Eingang zum Grab ist nur eine Öffnung im Fels. Dahinter wird es dunkel und so kühl, dass deine Nase aufhört wehzutun."
+   ],
+   "wenn": [
+    "thema:morgenroth_bitte"
+   ],
+   "titel": "Ein Schatten im Fels",
+   "personen": {
+    "morgenroth": "am_werkzeugkorb",
+    "idris": [
+     10.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "e_hefte",
+   "zeilen": [
+    "Hinter dir kommt jemand ins Zelt, die Ohren zuerst. Es ist Harriet Pennington von der Zeitung.",
+    {
+     "wer": "harriet",
+     "text": "Oh, die Hefte! Nur einen Blick, Clara. Eine Zeile. Ein Wort!"
+    },
+    "Clara klappt zu, was offen ist, legt den Stapel auf den Hocker und setzt sich darauf. Es sind sieben Hefte. Sie sitzt jetzt sehr hoch.",
+    {
+     "wer": "clara",
+     "text": "Am Freitag, Harriet."
+    },
+    {
+     "wer": "harriet",
+     "text": "Das ist morgen!"
+    },
+    {
+     "wer": "clara",
+     "text": "Dann musst du ja nicht lange warten."
+    },
+    "Beide lachen. Clara hört einen Augenblick früher auf."
+   ],
+   "wenn": [
+    "stelle:hefttisch"
+   ],
+   "titel": "Eine Frage der Presse",
+   "personen": {
+    "harriet": [
+     4.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "e_schluessel",
+   "zeilen": [
+    {
+     "wer": "konrad",
+     "text": "Mein Schraubenschlüssel! Wer hat meinen Schraubenschlüssel?"
+    },
+    "Zehn Leute kommen aus acht Zelten. Man sieht unter Tücher, in Töpfe und einem Kamel ins Maul. Das Kamel sagt nichts, aber es hat so einen Blick.",
+    "Du sagst laut, dass du Urlaub hast. Niemand hört es. Also fängst du an zu suchen."
+   ],
+   "wenn": [
+    "f_donnerstag",
+    "si_vier_zettel"
+   ],
+   "titel": "Ein Schrei aus dem Generatorzelt"
+  },
+  {
+   "id": "e_abend",
+   "zeilen": [
+    "Die Hitze lässt los, wie eine Hand, die müde geworden ist. Irgendwo brät jemand Auberginen. Konrad hat seinen Schraubenschlüssel wieder und repariert vor Freude eine Bank.",
+    "Der Professor ist im Funkzelt verschwunden. Und auf der Zeltgasse hat der Wind etwas von der Leine geholt."
+   ],
+   "wenn": [
+    "raetsel:r_daumen"
+   ],
+   "titel": "Zehn nach sechs",
+   "zeit": "abend",
+   "personen": {
+    "morgenroth": "am_funkgeraet",
+    "yusuf": [
+     8.5,
+     22.5
+    ],
+    "nadia": [
+     16.5,
+     19.5
+    ],
+    "idris": "an_der_langen_tafel",
+    "harriet": "an_der_schreibmaschine"
+   }
+  },
+  {
+   "id": "e_zepter",
+   "zeilen": [
+    {
+     "wer": "pip",
+     "text": "Ein Zepter! Ich habe ein Zepter! Ein echtes! Von einem König! Von einem kleinen!"
+    },
+    "Pip stolpert über eine Zeltschnur, fällt, hält dabei beide Arme hoch und weint vor Glück. Dann läuft er ins Vorratszelt, um es zu putzen."
+   ],
+   "wenn": [
+    "raetsel:l_funk",
+    "raetsel:r_profile"
+   ],
+   "titel": "Ein König im Sand",
+   "personen": {
+    "pip": "an_den_scherben",
+    "morgenroth": "am_brunnen",
+    "idris": "am_schachbrett",
+    "nadia": "am_amtstisch",
+    "yusuf": "am_funkgeraet"
+   }
+  },
+  {
+   "id": "e_wahl",
+   "zeilen": [
+    "Pip hält die Luft an. Er hat schon zwei Karten an seine Mutter geschrieben, in einer Viertelstunde."
+   ],
+   "wenn": [
+    "raetsel:r_zepter"
+   ],
+   "titel": "Pips Zepter",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "sanft",
+      "text": "Es ist der Kochlöffel, Pip. Aber gefunden haben Sie ihn trotzdem.",
+      "zeilen": [
+       "Er wird sehr rot. Dann sieht er den Löffel an, und langsam kommt das Strahlen zurück.",
+       {
+        "wer": "pip",
+        "text": "Vier Tage im Sand, und kein bisschen Rost. In dreitausend Jahren wäre er eine Sensation!"
+       },
+       "Er trägt ihn in die Küche, mit beiden Händen. Zum Abendessen gibt es Linsen ohne Spaten."
+      ],
+      "gibt": [
+       "g_si_pip_loeffel"
+      ]
+     },
+     {
+      "id": "traum",
+      "text": "Zeigen Sie es heute Abend dem Professor. Er wird wissen, was es ist.",
+      "zeilen": [
+       "Pip nickt ernst und wickelt das Zepter in sein zweites Hemd.",
+       "Beim Essen nimmt der Professor es in beide Hände und sagt sehr leise „Guten Morgen“. Dann rührt er damit die Linsen um. „Ein Löffel, Pip. In dreitausend Jahren wird jemand vor Glück weinen, wenn er ihn findet. Sie waren nur etwas früh dran.“",
+       "Pip lacht, bis ihm das Pflaster von der Nase fällt."
+      ],
+      "gibt": [
+       "g_si_pip_zepter"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_rede",
+   "zeilen": [
+    "Linsen, Fladenbrot, Datteln. Zum Nachtisch gibt es Pfirsiche aus der Dose. Es knirscht alles ein wenig, aber die Laternen brennen, und die Hemden sind fast sauber.",
+    "Am Ende der Tafel liegt ein Kissen aus Samt. Darauf ein kleiner Hammer aus Silber, für morgen. Jeder, der vorbeigeht, streicht einmal mit dem Finger darüber.",
+    "Dann steht der Professor auf. Er hält die rote Teedose hoch, so hoch er kann.",
+    {
+     "wer": "morgenroth",
+     "text": "Morgen brechen wir das Siegel. Und dann lese ich vor, was in dieser Dose liegt. Dann wissen alle, wer hier stiehlt."
+    },
+    "Es wird still. Du wartest auf die zweite Hälfte. Man sieht ihm an, dass es eine gibt.",
+    "Aber Harriet ruft eine Frage, Konrad stößt sein Glas um, und jemand fängt an zu klatschen, aus Verlegenheit. Der Professor lächelt, nickt und setzt sich wieder.",
+    "Du hättest rufen sollen. Aber er hat ja „morgen“ gesagt."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Die lange Tafel",
+   "zeit": "nacht",
+   "zu": [
+    16.5,
+    15.5
+   ],
+   "personen": {
+    "morgenroth": [
+     14.5,
+     14.5
+    ],
+    "idris": [
+     15.5,
+     12.5
+    ],
+    "clara": [
+     16.5,
+     12.5
+    ],
+    "konrad": [
+     17.5,
+     12.5
+    ],
+    "adelheid": [
+     18.5,
+     14.5
+    ],
+    "nadia": [
+     14.5,
+     12.5
+    ],
+    "pip": [
+     17.5,
+     15.5
+    ],
+    "yusuf": [
+     18.5,
+     12.5
+    ],
+    "harriet": [
+     15.5,
+     15.5
+    ]
+   }
+  },
+  {
+   "id": "e_sturm",
+   "zeilen": [
+    "Um neun scheppern die Dosen, als er den Draht einhängt. Du sitzt noch an der Tafel und schreibst deine Karte ins Reine.",
+    "Um zwanzig nach neun kommt Yusuf gerannt, in blanken Schuhen. „Sturm!“, ruft er. „In zehn Minuten! Jeder in sein Zelt!“",
+    "Idris stellt das Schachbrett auf. Drüben setzt ein Grammophon ein. Nadia spannt ein Seil. Der Motor hustet zweimal und geht aus.",
+    "Du läufst zu deinem Zelt. Es kommt dir entgegen. Es fliegt über dich hinweg, sehr ruhig, mit allen vier Ecken, und verschwindet Richtung Kairo.",
+    "Also kriechst du unter die lange Tafel und hältst dich an einem Tischbein fest. Dann ist die Wüste da, die ganze auf einmal."
+   ],
+   "wenn": [
+    "thema:morgenroth_schlaf"
+   ],
+   "titel": "Halb zehn",
+   "zu": [
+    16.5,
+    15.5
+   ],
+   "personen": {
+    "morgenroth": null,
+    "idris": null,
+    "clara": null,
+    "konrad": null,
+    "adelheid": null,
+    "nadia": null,
+    "pip": null,
+    "yusuf": null,
+    "harriet": null
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Eine Karte an das Büro",
+  "saetze": [
+   "Liebe Kollegen, mein Urlaub ist {wie}.",
+   "Aus dem Magazin verschwinden {zahl}, und zwar immer in der Nacht auf {tag}.",
+   "Der Student hat ein Zepter gefunden. Es ist {ding}, und daran klebt {rest}.",
+   "Ich denke natürlich überhaupt nicht darüber nach."
+  ],
+  "hilfen": [
+   "Nadia nennt die Zahl und den Tag. Freitags fährt der Lastwagen.",
+   "Am Kochlöffel klebt dasselbe, was du heute gerührt hast."
+  ],
+  "luecken": {
+   "wie": {
+    "liste": "wie",
+    "wort": 0
+   },
+   "zahl": {
+    "liste": "zahl",
+    "wort": 1
+   },
+   "tag": {
+    "liste": "tag",
+    "wort": 2
+   },
+   "ding": {
+    "liste": "ding",
+    "wort": 0
+   },
+   "rest": {
+    "liste": "rest",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "wie": [
+    {
+     "text": "sehr erholsam"
+    },
+    {
+     "text": "fast vorbei"
+    }
+   ],
+   "zahl": [
+    {
+     "text": "vierzehn Koffer"
+    },
+    {
+     "text": "dreiundzwanzig Funde"
+    },
+    {
+     "text": "sechzig Zwiebeln"
+    }
+   ],
+   "tag": [
+    {
+     "text": "Montag"
+    },
+    {
+     "text": "Mittwoch"
+    },
+    {
+     "text": "Freitag"
+    }
+   ],
+   "ding": [
+    {
+     "text": "der Kochlöffel"
+    },
+    {
+     "text": "ein Schraubenschlüssel"
+    },
+    {
+     "text": "eine Kurbel"
+    }
+   ],
+   "rest": [
+    {
+     "text": "Haferbrei"
+    },
+    {
+     "text": "rote Siegelmasse"
+    },
+    {
+     "text": "ein Stück Hut"
+    }
+   ]
+  },
+  "wenn": [
+   "verhoer:v_professor"
+  ]
+ }
+}

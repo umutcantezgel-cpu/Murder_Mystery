@@ -6,6 +6,7 @@ import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/kapitel.dart';
 import 'stuecke/gewoelbe.dart';
+import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
 import 'stuecke/ruhig.dart';
@@ -46,6 +47,17 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_spur': sendeschlussSpur,
   'abendfrieden_spur': abendfriedenSpur,
   'siegel_spur': siegelSpur,
+  // Vierte Stücke, mit viel Platz dazwischen
+  'detektei_abend': detekteiAbend,
+  'detektei_spur': detekteiSpur,
+  'schlosskeller_nacht': schlosskellerNacht,
+  'gewoelbe_nacht': gewoelbeNacht,
+  'ravensmoor_nacht': ravensmoorNacht,
+  'nachtexpress_nacht': nachtexpressNacht,
+  'blue_palm_nacht': bluePalmNacht,
+  'sendeschluss_nacht': sendeschlussNacht,
+  'abendfrieden_nacht': abendfriedenNacht,
+  'siegel_nacht': siegelNacht,
   // Die große Geschichte
   'geschichte': geschichte,
   'verhoer': verhoer,
@@ -53,6 +65,7 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_nacht': verhoerNacht,
   'verhoer_garten': verhoerGarten,
   'verhoer_siegel': verhoerSiegel,
+  'verhoer_treppe': verhoerTreppe,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,

@@ -1,0 +1,1217 @@
+// Das rote Siegel 1927, Kapitel 5: Der Verdacht gegen Idris, der Fluch und drei Zwiebeln.
+@kapitel minuten=65 start=26.5/5.5 zeit=tag trocken tot=morgenroth ende=ereignis:e_faden braucht=si_abende,si_alibis,si_telegramm_halb,si_vier_zettel nimmt=si_vier_kreise,si_zwiebel,si_glatt,si_schatten,si_donnerstagshut,si_harcastle,si_wren
+# Der Fluch
+= The Curse
+* Freitagmittag. Ein Mann kannte das Grab, bevor es gefunden wurde. Und eine Wand sagt etwas anderes, als in der Zeitung steht.
+= Friday noon. One man knew the tomb before it was found. And a wall says something different from what is in the newspaper.
+
+@vorspann
+Schon im letzten Sommer, hat Hassan gesagt. Er ist längst auf dem Heimweg, mit drei Knöpfen in der Tasche. Sein Satz ist dageblieben.
+= Even last summer, Hassan said. He is long since on his way home with three buttons in his pocket. His sentence has stayed behind.
+Idris gießt dir am Brunnen ein Glas Tee ein. Seine Hand ist ganz ruhig.
+= By the well Idris pours you a glass of tea. His hand is quite steady.
+„Sie werden fragen“, sagt er. „Fragen Sie nach dem Essen. Auf leeren Magen klingt alles wie ein Geständnis.“
+= “You will ask,” he says. “Ask after lunch. On an empty stomach everything sounds like a confession.”
+Hinter dir klappern Tasten. Harriet hat die Schreibmaschine mitgebracht und tippt im Stehen.
+= Behind you, keys are clattering. Harriet has brought her typewriter along and is typing standing up.
+
+@personen idris=24.5/4.5 nadia=26.5/6.5 harriet=27.5/6.5 konrad=an_der_kurbel clara=am_zeichentisch adelheid=an_den_koffern pip=an_den_scherben yusuf=am_funkgeraet
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_nadia fertig=ereignis:e_wort
+# Nadia will Idris festhalten. Rede mit ihr.
+= Nadia wants to detain Idris. Talk to her.
+? Sie steht am Brunnen und hat ein Formular in der Hand.
+= She is standing by the well with a form in her hand.
+@ziel z_brett wenn=ereignis:e_wort fertig=raetsel:r_figuren
+# Sieh dir Idris’ Schachbrett an.
+= Take a look at Idris's chessboard.
+? Es steht im Teezelt, unten rechts auf der Karte.
+= It is in the tea tent, at the bottom right of the map.
+? Nimm die Lupe. Im Tal ist der Sand gelb.
+= Use the magnifying glass. In the valley the sand is yellow.
+@ziel z_kiste wenn=ereignis:e_wort fertig=raetsel:r_teekiste
+# In der Teekiste ist mehr als Tee.
+= There is more than tea in the tea chest.
+? Sie steht hinten im Teezelt.
+= It is at the back of the tea tent.
+? Heb die Dosen beiseite. Zwei Dinge sind kein Tee.
+= Lift the tins out of the way. Two things aren't tea.
+@ziel z_idris wenn=raetsel:r_figuren,raetsel:r_teekiste fertig=verhoer:v_idris
+# Stelle Idris zur Rede.
+= Confront Idris.
+? Drei Dinge brauchst du: den roten Staub, sein Heft und den Bogen mit den langen Wörtern.
+= You need three things: the red dust, his notebook and the sheet with the long words.
+? Erst geht es um das Heft, dann um den Staub, dann um den Vertrag.
+= First it is about the notebook, then the dust, then the contract.
+@ziel z_zug wenn=verhoer:v_idris fertig=ereignis:e_zug
+# Der Professor hat am Donnerstag nicht gezogen. Oder doch?
+= The Professor didn't make his move on Thursday. Or did he?
+? Wo saß er zuletzt, bevor er in die Kammer ging?
+= Where was he sitting last, before he went into the chamber?
+? Sein Klappstuhl steht in der Vorkammer. Sieh unter das Polster.
+= His folding chair is in the antechamber. Look under the cushion.
+? Bring die Serviette zu Idris und zeige sie ihm.
+= Take the napkin to Idris and show it to him.
+@ziel z_wand wenn=verhoer:v_idris fertig=raetsel:r_zeichen
+# Lies die Wand mit dem Fluch. Diesmal richtig.
+= Read the wall with the curse. Properly this time.
+? Clara führt ein Heft mit allen Zeichen. Es liegt auf dem Tisch mit ihren Heften.
+= Clara keeps a notebook of all the signs. It is on the table with her notebooks.
+? Geh mit dem Heft zur Wand in der Vorkammer.
+= Take the notebook to the wall in the antechamber.
+@ziel z_clara wenn=raetsel:r_zeichen fertig=verhoer:v_clara
+# Frage Clara nach den Zwiebeln.
+= Ask Clara about the onions.
+? Wähle „Zur Rede stellen“. Sie sagt, es sei eine Sonne.
+= Choose “Confront”. She says it is a sun.
+@ziel z_presse wenn=verhoer:v_idris fertig=raetsel:l_presse
+# Harriet ist im Funkzelt und redet leise. Das tut sie sonst nie.
+= Harriet is in the radio tent, talking quietly. She never does that.
+? Hinter dem Batterieschrank hört man gut.
+= You can hear well from behind the battery cabinet.
+@ziel z_brot wenn=ereignis:e_hunger fertig=raetsel:r_brot
+# Sammle, was das Rezept verlangt: Mehl, Wasser, Zwiebeln und eine heiße Platte.
+= Collect what the recipe calls for: flour, water, onions and a hot plate.
+? Mehl steht im Vorratszelt bei den Konserven. Wasser gibt es am Brunnen.
+= The flour is in the supply tent with the tinned food. There is water at the well.
+? Die letzten drei Zwiebeln hat Adelheid. Die heiße Platte hat Konrad.
+= Adelheid has the last three onions. Konrad has the hot plate.
+? Dann geh zur Feuerstelle im Teezelt.
+= Then go to the fireplace in the tea tent.
+@ziel z_bericht wenn=ereignis:e_essen fertig=bericht
+# Trage ein, was der Freitagnachmittag gebracht hat.
+= Write down what Friday afternoon has brought.
+? Oben auf dem Bild wartet dein Dienstbuch.
+= Your notebook is waiting at the top of the screen.
+? Idris kannte das Grab, aber im Sturm saß er am Brett. Der Fluch ist ein Rezept.
+= Idris knew the tomb, but he was at his chessboard during the storm. The curse is a recipe.
+
+// ---------------------------------------------------------------- Der Verdacht
+
+@gespraech nadia wenn=!ereignis:e_wort
+Das Formular ist rosa. Du hast in diesem Lager noch nie ein rosa Formular gesehen.
+= The form is pink. You have never seen a pink form in this camp before.
+nadia: Vorläufige Festsetzung. Ich habe nur eines davon. Ich habe gehofft, dass es verfällt.
+= Provisional detention. I only have one of these. I was hoping it would expire.
++thema grund
+# Weil er das Grab schon kannte?
+= Because he already knew the tomb?
+nadia: Weil er es nicht gemeldet hat. Und weil in der Kammer jemand war, der sie kannte.
+= Because he didn't report it. And because there was somebody in the chamber who knew their way around it.
+harriet: „Vorarbeiter hütete Fluch“! Vier Spalten! Oh, sehen Sie mich nicht so an. Es ist nur ein Entwurf.
+= “Foreman Guarded Curse”! Four columns! Oh, don't look at me like that. It's only a draft.
++thema festhalten wenn=thema:nadia_grund
+# Und wo wollen Sie ihn festhalten?
+= And where do you intend to detain him?
+nadia: Im Magazin. Bei den Krügen. Dort ist es kühl, und die Tür hat einen Haken.
+= In the store. With the jugs. It is cool in there, and the door has a hook.
+idris: Ich gehe gern dorthin. Es ist nur schade um den Tee.
+= I shall go gladly. It is only a pity about the tea.
+@ereignis e_wort wenn=thema:nadia_festhalten
+# Ein rosa Formular
+= A Pink Form
+Nadia hält dir den Stift hin. Ohne die Unterschrift der Ermittlung gilt das Blatt nicht. Sie hat das selbst nachgeschlagen. Zweimal.
+= Nadia holds out the pen to you. Without the signature of whoever is investigating, the sheet isn't valid. She looked it up herself. Twice.
++wahl
+# Was schreibst du auf die Linie?
+= What do you write on the line?
+++option frei gibt=g_si_idris_frei
+# Er bleibt frei. Ich bürge für ihn.
+= He stays free. I vouch for him.
+Nadia liest es, haucht den Stempel an und stempelt über ihr eigenes Formular. „Ungültig“, sagt sie, und es klingt wie ein Aufatmen.
+= Nadia reads it, breathes on her stamp and stamps right across her own form. “Void,” she says, and it sounds like a sigh of relief.
+Idris sagt nichts. Aber er gießt dein Glas noch einmal voll, bis zum Rand. Du hast gelernt, dass das hier viel heißt.
+= Idris says nothing. But he fills your glass again, right to the brim. You have learnt that this means a great deal here.
+++option fest gibt=g_si_idris_fest
+# Bis heute Abend. Es ist auch zu seinem Schutz.
+= Until this evening. It is for his own protection too.
+Nadia stempelt. Es ist der leiseste Stempel, den du je von ihr gehört hast.
+= Nadia stamps it. It is the quietest stamp you have ever heard from her.
+Idris nimmt sein Kissen und die Teekanne und geht voraus. Den Haken an der Tür legt er selbst vor, von innen, so gut es geht.
+= Idris takes his cushion and the teapot and leads the way. He fastens the hook on the door himself, from the inside, as best he can.
+
+@ereignis e_weg_frei wenn=g_si_idris_frei,ereignis:e_wort
+# Zurück an die Arbeit
+= Back to Work
+Idris geht zum Teezelt. Er geht langsam, wie jemand, der weiß, dass man ihm nachsieht.
+= Idris walks to the tea tent. He walks slowly, like someone who knows that he is being watched.
++personen idris=24.5/22.5 nadia=am_amtstisch harriet=an_der_schreibmaschine
+@ereignis e_weg_fest wenn=g_si_idris_fest,ereignis:e_wort
+# Bei den Krügen
+= With the Jugs
+Im Magazin räumt Pip einen Hocker frei und stellt sich dann daneben, als wäre er mit eingesperrt. Niemand schickt ihn weg.
+= In the store Pip clears a stool and then stands beside it as if he had been locked up too. Nobody sends him away.
++personen idris=im_magazin_mitte pip=17.5/5.5 nadia=am_amtstisch harriet=an_der_schreibmaschine
+
+@gespraech idris wenn=ereignis:e_wort,!verhoer:v_idris
+idris: Sie laufen viel. Sehen Sie nach, was Sie nachsehen müssen. Ich laufe nicht weg. Ich wohne hier.
+= You are walking about a lot. Look into whatever you have to look into. I shan't run away. I live here.
++thema wo_sturm
+# Waren Sie im Sturm wirklich am Schachbrett?
+= Were you really at your chessboard during the storm?
+idris: Ja. Ich habe gegen mich gespielt und verloren. Sie sehen mich an, als ginge das nicht. Es geht jeden Tag.
+= Yes. I played against myself and lost. You look at me as if that were impossible. It is possible every day.
++thema sommer
+# Was meinte Hassan mit dem letzten Sommer?
+= What did Hassan mean by last summer?
+idris: Hassan ist alt. Alte Leute verwechseln die Jahre. Leider nie die Sommer.
+= Hassan is old. Old people mix up the years. Unfortunately, never the summers.
++zeige si_vier_kreise
+idris: Ein kleiner Tisch. Ja. Vielleicht hatte die Königin Besuch.
+= A small table. Yes. Perhaps the queen had visitors.
++zeige si_glatt
+idris: Alte Dinge können glänzen. Das habe ich schon gesagt. Ich habe nicht gesagt, wie alt.
+= Old things can shine. I have already said that. I didn't say how old.
++zeige si_donnerstagshut
+Er stellt das Glas ab. Zum ersten Mal stellt er es ein wenig zu laut ab.
+= He puts his glass down. For the first time he puts it down a little too loudly.
+idris: Donnerstag, sagen Sie.
+= Thursday, you say.
++nichts
+idris: Fragen Sie mich, wenn Sie es schon wissen. Dann geht es schneller.
+= Ask me when you know it already. It is quicker that way.
+idris: Trinken Sie. Es ist heiß, und Sie sind rot.
+= Drink. It is hot, and you are red.
+
+// ---------------------------------------------------------------- Teezelt
+
+@stelle schachtisch ort=am_schachbrett wenn=ereignis:e_wort
+# Das Schachbrett auf dem Messingtisch
+= The chessboard on the brass table
+Zweiunddreißig Figuren aus dunklem und hellem Holz. Die weiße Dame hat einen winzigen Sprung am Fuß. Der schwarze König liegt auf der Seite.
+= Thirty-two pieces of dark and light wood. The white queen has a tiny crack at her base. The black king is lying on his side.
++griff lupe raetsel=r_figuren gibt=f_rotstaub
+# Die Figuren unter die Lupe nehmen
+= Examine the pieces under the magnifying glass
+Du hast in sechs Tagen sehr viel Sand kennengelernt. Dieser hier ist nicht von draußen.
+= In six days you have got to know a great deal of sand. This isn't from outside.
+@raetsel r_figuren art=handgriff
+# Drei Figuren, zwei Farben Sand
+= Three pieces, two colours of sand
+Woher kommt der Staub an den Figuren? Nimm Lampe und Lupe.
+= Where does the dust on the pieces come from? Use the lamp and the magnifying glass.
+$ handgriff: "nahaufnahme"
+$ grund: "holz"
++fund rot was=staubrand x=30 y=36 gross=1.3 farbe=a8452f sicht=lupe
+# Roter Staub im Filz
+= Red dust in the felt
+Unten am Filz der Figuren sitzt feiner roter Staub, tief in den Fasern. So etwas kommt nicht an einem Tag dorthin.
+= Fine red dust sits in the felt under the pieces, deep in the fibres. That doesn't get there in a day.
++fund gelb was=staubrand x=68 y=62 gross=1.1 farbe=d9b45a sicht=lupe
+# Gelber Sand obenauf
+= Yellow sand on top
+Der gelbe liegt nur obenauf. Er ist von gestern Nacht. Das Brett stand im Sturm genau hier.
+= The yellow sand is only on top. It is from last night. During the storm the board was standing right here.
++fund dame was=siegelring x=52 y=24 gross=1.2 farbe=b3261e sicht=lampe
+# Rot am Fuß der weißen Dame
+= Red at the foot of the white queen
+Eine Spur trockener roter Masse, rundherum, ganz gleichmäßig. Als hätte jemand die Dame irgendwo hineingedrückt.
+= A trace of dry red paste, all the way round, quite even. As if somebody had pressed the queen into something.
++ding was=samen x=84 y=30 gross=1.2 farbe=4a2f1c
+Eine Kaffeebohne. Sie ersetzt den dritten schwarzen Bauern.
+= A coffee bean. It is standing in for the third black pawn.
+? Mit der Lupe siehst du die Farbe. Mit der Lampe siehst du, was klebt.
+= The magnifying glass shows you the colour. The lamp shows you what is sticking.
+! Im ganzen Tal ist der Sand gelb. Rot ist er nur an einem einzigen Ort. Dorthin geht man eine Treppe hinunter und durch eine Tür mit einem Siegel.
+= In the whole valley the sand is yellow. There is only one place where it is red. You get there down a flight of steps and through a door with a seal.
+@fakt f_rotstaub ding
+# Rote Schachfiguren
+= Red chess pieces
+Der Sand im Tal ist gelb, der im Grab ist rot. Idris’ Schachfiguren standen lange im Grab.
+= The sand in the valley is yellow, the sand in the tomb is red. Idris's chess pieces spent a long time in the tomb.
+
+@stelle teekiste ort=an_der_teekiste wenn=ereignis:e_wort
+# Die große Teekiste
+= The big tea chest
+Sieben Dosen, für jeden Wochentag eine. „Freitag“ ist offen, sie duftet nach Orange. Darunter klingt das Holz ein wenig hohl.
+= Seven tins, one for each day of the week. “Friday” is open and smells of oranges. Beneath them the wood sounds a little hollow.
++griff heben raetsel=r_teekiste gibt=f_heft,f_vertrag
+# Die Dosen herausheben
+= Lift out the tins
+Unter dem Samstag liegt ein Heft. In der Dose „Donnerstag“ steckt ein gefalteter Bogen.
+= Under Saturday there is a notebook. Inside the tin marked “Thursday” is a folded sheet of paper.
+@raetsel r_teekiste art=handgriff
+# Sieben Tage Tee
+= Seven days of tea
+Was hebt ein Mann unter seinem Tee auf? Räum die Dosen beiseite.
+= What does a man keep underneath his tea? Move the tins out of the way.
+$ handgriff: "nahaufnahme"
+$ grund: "holz"
+$ rahmen: "schublade"
++fund heft was=buch x=30 y=58 gross=1.8 farbe=2f4a5a sicht=offen
+# Ein Heft mit blauem Rücken
+= A notebook with a blue spine
+Auf der ersten Seite steht in schöner, ruhiger Schrift: „Partie eins. Vorkammer. Angenehm kühl.“
+= On the first page, in beautiful, calm handwriting, it says: “Game one. Antechamber. Pleasantly cool.”
++fund bogen was=brief x=70 y=40 gross=1.5 dreh=8 sicht=offen
+# Ein Bogen, unten gerade abgeschnitten
+= A sheet, cut straight across the bottom
+Oben ein Wappen aus Berlin. Darunter Wörter, so lang, dass man zwischendurch Luft holen muss.
+= A Berlin coat of arms at the top. Below it, words so long that you have to stop for breath on the way.
++ding was=schachtel lose=ja ueber=heft gross=1.5 farbe=3f6b52
++ding was=schachtel lose=ja ueber=bogen gross=1.5 farbe=8a5a2e
++ding was=schachtel x=50 y=78 gross=1.2 farbe=b0492e
+„Sonntag“. Darin ist Minze, und ein sehr kleiner Löffel.
+= “Sunday”. It contains mint and a very small spoon.
++ding was=brief x=88 y=78 gross=0.8 dreh=-12
+Ein Brief von seiner Tochter. Sie fragt, wer beim Schach gewinnt. Du liest nicht weiter.
+= A letter from his daughter. She asks who is winning at chess. You don't read any further.
+? Zwei Dosen lassen sich verschieben.
+= Two of the tins can be moved.
+! Montag Nelken, Dienstag schwarz, Mittwoch Kardamom. Wer so lebt, bei dem weiß man auf den Tag genau, wann er welche Dose öffnet.
+= Cloves on Monday, black on Tuesday, cardamom on Wednesday. With someone who lives like that, you know to the very day when he will open which tin.
+@fakt f_heft schrift
+# Idris’ Heft mit den Schachpartien
+= Idris's notebook of chess games
+Jede Partie hat eine Nummer, einen Ort und ein Wort zum Wetter.
+= Every game has a number, a place and a word about the weather.
+- Partie eins. Vorkammer. Angenehm kühl.
+= Game one. Antechamber. Pleasantly cool.
+- Partie vierzig. Kammer. Noch kühler. Die Tür rollt leicht.
+= Game forty. Chamber. Even cooler. The door rolls easily.
+- Partie zweihundert. Vorkammer. Der Professor hat heute die Stufe gefunden. Schade.
+= Game two hundred. Antechamber. Today the Professor found the step. A pity.
+- Partie zweihundertzwölf. Teezelt. Sturm. Vierunddreißig Züge. Verloren.
+= Game two hundred and twelve. Tea tent. Storm. Thirty-four moves. Lost.
++pruefung zeilen=1 gibt=f_erste
+# Welche Zeile ist genau ein Jahr alt?
+= Which line is exactly one year old?
+Die erste, mit einem Datum vom letzten April. Ein ganzes Jahr, bevor der Professor die Stufe fand.
+= The first one, dated last April. A whole year before the Professor found the step.
+@fakt f_erste gedanke
+# Partie eins war vor einem Jahr
+= Game one was a year ago
+Idris kannte das Grab lange vor dem Professor. Er hat dort Schach gespielt und nichts gesagt.
+= Idris knew the tomb long before the Professor did. He played chess there and said nothing.
+@fakt f_vertrag schrift
+# Der Bogen mit den langen Wörtern
+= The sheet with the long words
+Ein Vertrag mit einem Museum in Berlin. Unten ist er gerade abgeschnitten. Er lag in der Dose „Donnerstag“.
+= A contract with a museum in Berlin. It has been cut straight across the bottom. It was in the tin marked “Thursday”.
+- Ausgrabungsfundüberführungsvereinbarung
+= Agreement Pertaining to the Transfer of Excavated Finds
+- Alle Funde, vierhundertachtundzwanzig an der Zahl, gehen nach Berlin
+= All finds, four hundred and twenty-eight in number, go to Berlin
+- Morgen unterschreibe ich.
+= Tomorrow I shall sign.
+
+@stelle tee_rand ort=an_der_teekiste wenn=raetsel:r_teekiste
+# Der abgeschnittene Bogen
+= The sheet that has been cut
+Du hältst ihn gegen die Zeltwand, dort scheint die Sonne durch. Das Wappen, die langen Wörter, der kurze Satz. Dann eine schnurgerade Kante.
+= You hold it against the tent wall, where the sun shines through. The coat of arms, the long words, the short sentence. Then an edge as straight as a ruler.
++griff rand gibt=si_vertrag_halb
+# Die Schnittkante ansehen
+= Look at the cut edge
+Der letzte Satz endet mit einem Punkt. Aber der Punkt sitzt zu tief, und er ist blauer als die Schrift. Es war einmal ein Strich nach unten. Hier ging es weiter.
+= The last sentence ends with a full stop. But the full stop sits too low, and it is bluer than the writing. It was once a downward stroke. The text went on from here.
+@fakt si_vertrag_halb schrift bleibt
+# Der halbe Vertrag
+= Half a contract
+Er lag am Donnerstag in Idris’ Teedose. Der Schluss fehlt, sauber abgeschnitten.
+= On Thursday it was in Idris's tea tin. The end is missing, neatly cut off.
+- Alle Funde gehen nach Berlin. Morgen unterschreibe ich.
+= All finds go to Berlin. Tomorrow I shall sign.
+@schluss si_vertrag_halb,si_telegramm_halb gibt=si_fallen
+Ein Hut für den Donnerstag. Ein Tee für den Donnerstag. Wer so etwas auslegt, muss am Donnerstag gar nicht mehr da sein.
+= A hat for Thursdays. A tea for Thursdays. Whoever lays out something like that doesn't even need to be there on Thursday.
+@fakt si_fallen gedanke bleibt
+# Fallen, die auf einen Tag warten
+= Traps that wait for a certain day
+Jeder halbe Zettel lag dort, wo ihn genau eine Person finden musste, und zwar kurz vor der Öffnung. Wer sie auslegte, kannte alle Gewohnheiten im Lager.
+= Each half note was placed where exactly one person was bound to find it, and just before the opening. Whoever laid them out knew everybody's habits in the camp.
+
+// ---------------------------------------------------------------- Pip
+
+@gespraech pip wenn=ereignis:e_wort,!ereignis:e_essen
+pip: Er war es nicht! Ich weiß, das sagt man immer. Aber ich sage es jetzt trotzdem, und zwar laut!
+= It wasn't him! I know people always say that. But I'm saying it anyway, and I'm saying it loudly!
++thema wissen wenn=raetsel:r_teekiste
+# Sie wussten von dem kühlen Platz, Pip.
+= You knew about the cool spot, Pip.
+Er wird rot, dann weiß, dann wieder rot. Bei dieser Hitze ist das eine Leistung.
+= He turns red, then white, then red again. In this heat that is quite an achievement.
+pip: Seit Weihnachten. Er hat mich mitgenommen, weil mir schlecht war von der Sonne. Es war der schönste Ort der Welt. Und ich habe versprochen, nichts zu sagen.
+= Since Christmas. He took me along because the sun had made me ill. It was the most beautiful place in the world. And I promised not to say anything.
+pip: Dafür klopft er nie an den Krug Nummer vier. Das war auch versprochen.
+= In return he never knocks on jug number four. That was a promise too.
++thema schatten gibt=f_zuege
+# Was haben Sie im Sturm genau gesehen?
+= What exactly did you see during the storm?
+pip: Seinen Schatten. Er hat eine Öllampe, die geht auch ohne Konrad. Er zieht, er schüttelt den Kopf, er trinkt. Vierunddreißigmal! Dann ist er umgefallen. Also, der König.
+= His shadow. He has an oil lamp, that works even without Konrad. He moves, he shakes his head, he drinks. Thirty-four times! Then he fell over. The king, I mean.
++zeige f_vertrag
+pip: Nach Berlin? Alles? Auch Nummer vier? Die hält doch keine Seereise aus!
+= To Berlin? Everything? Even number four? It would never survive a sea voyage!
++nichts
+pip: Ich weiß es nicht. Aber ich denke ganz stark darüber nach!
+= I don't know. But I'm thinking about it very hard!
+pip: Darf ich etwas tragen? Ich trage gern, wenn ich Angst habe.
+= Can I carry something? I like carrying things when I'm scared.
+@fakt f_zuege aussage
+# Pip hat vierunddreißig Züge gezählt
+= Pip counted thirty-four moves
+Er sah Idris’ Schatten an der Zeltwand, vom ersten bis zum letzten Zug. Er hat Idris’ Heft nie gelesen.
+= He saw Idris's shadow on the tent wall from the first move to the last. He has never read Idris's notebook.
+@schluss f_heft,f_zuege gibt=si_idris_frei
+Vierunddreißig, sagt der Schatten. Vierunddreißig, sagt das Heft. Zwei Leute, die sich nicht abgesprochen haben, und dieselbe Zahl.
+= Thirty-four, says the shadow. Thirty-four, says the notebook. Two people who haven't compared notes, and the same number.
+@fakt si_idris_frei gedanke bleibt
+# Idris saß im Sturm am Schachbrett
+= Idris was at his chessboard during the storm
+Pip zählte vierunddreißig Züge, im Heft stehen vierunddreißig. Idris kannte die Kammer. In der Tatzeit war er nicht dort.
+= Pip counted thirty-four moves, and there are thirty-four in the notebook. Idris knew the chamber. He wasn't there when it happened.
+
+// ---------------------------------------------------------------- Verhör Idris
+
+@verhoer v_idris person=idris wenn=f_rotstaub,f_erste,f_vertrag gibt=si_idris_jahr geduld=5
+# Zweihundertzwölf Partien
+= Two Hundred and Twelve Games
++runde
+? Er sagt, er habe das Grab mit allen anderen zusammen gefunden. Sein Heft fängt früher an.
+= He says he found the tomb together with everybody else. His notebook starts earlier.
+Er sieht das Heft in deiner Hand und rückt dir ein Kissen zurecht. Dann setzt er sich gegenüber, als läge ein Brett zwischen euch.
+= He sees the notebook in your hand and straightens a cushion for you. Then he sits down opposite you, as if there were a board between you.
+++satz bricht=f_erste
+# Der Professor hat die Stufe vor zwei Wochen gefunden. Wir waren alle überrascht.
+= The Professor found the step two weeks ago. We were all surprised.
+> idris: Er rief „Guten Morgen!“, und es kam ein Echo. Es war ein sehr schönes Echo.
+= He shouted “Good morning!” and there was an echo. It was a very beautiful echo.
+! ich: „Partie eins. Vorkammer. Angenehm kühl.“ Vom letzten April.
+= “Game one. Antechamber. Pleasantly cool.” From last April.
+++satz
+# Ich spiele jeden Tag eine Partie.
+= I play one game every day.
+> idris: Fast jeden. Es sind zweihundertzwölf. Rechnen Sie nach, es gab auch Regentage. Nein, das war ein Scherz.
+= Almost every day. There are two hundred and twelve. Do the sum, there were rainy days as well. No, that was a joke.
+++satz
+# Ich habe gegen mich selbst verloren.
+= I lost against myself.
+> idris: Das ist die Wahrheit. Man gewöhnt sich nicht daran.
+= That is the truth. You never get used to it.
++falsch
+idris: Dieser Zug ist möglich. Er führt nur nirgends hin.
+= That move is possible. It just doesn't lead anywhere.
++abbruch
+Er gießt Tee nach, sehr langsam. Bis das Glas voll ist, ist dein Schwung dahin. Du fängst neu an.
+= He pours more tea, very slowly. By the time the glass is full, your momentum has gone. You start again.
++ende
+idris: Ein Jahr. Ja. Ich suchte eine Ziege und fand eine Treppe.
+= A year. Yes. I was looking for a goat and found a staircase.
++runde
+? Er sagt, die Tür sei immer versiegelt gewesen. An der weißen Dame klebt etwas Rotes.
+= He says the door was always sealed. There is something red sticking to the white queen.
+ich: Warum haben Sie es dem Professor nicht gesagt?
+= Why didn't you tell the Professor?
+++satz
+# Weil es dort kühl war.
+= Because it was cool there.
+> idris: Das ist der kleine Grund. Man fängt immer mit dem kleinen an.
+= That is the small reason. You always start with the small one.
+++satz bricht=f_rotstaub
+# Hinter die Tür habe ich nie gesehen. Da war ja das Siegel.
+= I never looked behind the door. The seal was on it, after all.
+> idris: Rot und rund und dreitausend Jahre alt. So stand es in der Zeitung.
+= Red and round and three thousand years old. That is what it said in the newspaper.
+! Du stellst die weiße Dame vor ihn hin. Rot ist sie am Fuß, rundherum, wie ein Stempel. Er sieht sie lange an. Dann lächelt er wie ein Junge, den man auf dem Baum erwischt hat.
+= You put the white queen down in front of him. She is red round the base, like a stamp. He looks at her for a long time. Then he smiles like a boy who has been caught up a tree.
+++satz
+# Der Professor war glücklich, als er sie fand.
+= The Professor was happy when he found it.
+> idris: Er hat getanzt. Mit dem Klappstuhl. Ich möchte das nicht vergessen.
+= He danced. With the folding chair. I don't want to forget that.
++falsch
+idris: Sie sind müde. Setzen Sie noch einmal neu auf.
+= You are tired. Set the pieces up again.
++abbruch
+Er erzählt dir von der Ziege. Es ist eine lange Geschichte, und die Ziege gewinnt. Dann fragst du noch einmal.
+= He tells you about the goat. It is a long story, and the goat wins. Then you ask again.
++ende
+idris: Es gab kein Siegel. Es lag in Stücken am Boden, seit dreitausend Jahren. Die Kammer war leer.
+= There was no seal. It was lying on the floor in pieces, and had been for three thousand years. The chamber was empty.
+idris: Und dann kam er meinem Hügel jeden Tag einen Meter näher. Dreißig Jahre hatte er gesucht. Einem solchen Mann zeigt man keine offene Tür.
+= And then every day he came a yard closer to my hill. He had been searching for thirty years. You don't show a man like that an open door.
+ich: Sie haben sie zugemacht.
+= You closed it.
+idris: Mit rotem Lehm. Und weil ein Siegel ein Bild braucht, habe ich meine Dame hineingedrückt. Er sagte, es sei die schönste Königin, die er je gesehen habe.
+= With red clay. And because a seal needs a picture, I pressed my queen into it. He said she was the most beautiful queen he had ever seen.
++runde
+? Er sagt, er habe dem Professor nichts vorzuwerfen. In der Dose „Donnerstag“ lag etwas anderes.
+= He says he has nothing to reproach the Professor with. There was something else in the tin marked “Thursday”.
+++satz
+# Elf Jahre habe ich mit ihm gearbeitet.
+= I worked with him for eleven years.
+> idris: Er zeigte mit dem Stock, und ich sagte: „Dort nicht, Professor.“ Er war der Einzige, der auf mich gehört hat. Das ist mir unangenehm.
+= He pointed with his stick, and I said: “Not there, Professor.” He was the only one who listened to me. I am uncomfortable about that.
+++satz bricht=f_vertrag
+# Zwischen uns war alles klar.
+= Everything was clear between us.
+> idris: Wir haben nicht viel geredet. Es war nicht nötig.
+= We didn't talk much. There was no need.
+! Du faltest den Bogen auseinander. Er sieht nicht hin. Er kennt ihn auswendig, auch die langen Wörter.
+= You unfold the sheet. He doesn't look at it. He knows it by heart, even the long words.
+++satz
+# Meine Großmutter hat aus so einem Krug getrunken.
+= My grandmother drank from a jug like that.
+> idris: Nicht aus einem ähnlichen. Aus einem solchen. Für Sie ist es ein Fund. Für uns ist es Geschirr.
+= Not from a similar one. From one of those. To you it is a find. To us it is crockery.
++falsch
+idris: Nein. Das tut nicht weh. Suchen Sie das, was wehtut.
+= No. That doesn't hurt. Look for the thing that hurts.
++abbruch
+Eine Weile sagt ihr beide nichts. Es ist kein schlechtes Schweigen. Dann fragst du noch einmal.
+= For a while neither of you says anything. It isn't a bad silence. Then you ask again.
++ende
+idris: Ich fand ihn am Donnerstag, als ich die Dose öffnete. „Alle Funde.“ Alles, was dieses Dorf je hatte. Und er saß beim Mittagessen neben mir und bat um das Salz.
+= I found it on Thursday, when I opened the tin. “All finds.” Everything this village ever had. And he sat next to me at lunch and asked for the salt.
+ich: Haben Sie etwas gesagt?
+= Did you say anything?
+idris: Ich habe ihm das Salz gegeben.
+= I passed him the salt.
+@fakt si_idris_jahr aussage bleibt
+# Idris kannte das Grab seit einem Jahr
+= Idris had known the tomb for a year
+Die Kammer war leer, das alte Siegel zerbrochen. Idris hat sie neu versiegelt, damit der Professor sie öffnen konnte. Das Bild auf dem Siegel war seine Schachdame.
+= The chamber was empty and the old seal broken. Idris sealed it again so that the Professor could open it. The picture on the seal was his chess queen.
+
+@gespraech idris wenn=verhoer:v_idris,!ereignis:e_essen
+idris: Jetzt wissen Sie es. Es ist seltsam. Der Tee schmeckt besser.
+= Now you know. It is strange. The tea tastes better.
++thema gegner gibt=f_gegner
+# Haben Sie wirklich immer gegen sich selbst gespielt?
+= Did you really always play against yourself?
+Er schlägt das Heft weiter hinten auf. Zwölf Partien, seit das Brett im Teezelt steht. Die Züge von Weiß sind mit Bleistift geschrieben. Es ist nicht seine Schrift.
+= He opens the notebook further back. Twelve games, since the board has been in the tea tent. White's moves are written in pencil. It isn't his handwriting.
+idris: Jeden Morgen stand eine Figur anders. Zuerst dachte ich, es sei Pip. Aber Pip opfert keine Türme.
+= Every morning one of the pieces had moved. At first I thought it was Pip. But Pip doesn't sacrifice rooks.
+ich: Der Professor.
+= The Professor.
+idris: Er kam jeden Abend vorbei, mit seiner Lampe. Er wusste es also. Von Anfang an. Er hat es nicht gesagt. Er hat gezogen.
+= He came past every evening with his lamp. So he knew. Right from the start. He didn't say so. He made a move.
++thema donnerstag wenn=thema:idris_gegner
+# Und am Donnerstag?
+= And on Thursday?
+idris: Am Donnerstag kam der Sturm. Ich habe auf seinen Zug gewartet. Dann habe ich ihn selbst gemacht.
+= On Thursday the storm came. I waited for his move. Then I made it myself.
+Er sieht auf den liegenden König.
+= He looks at the king lying on his side.
+idris: Er hätte besser gespielt.
+= He would have played better.
++thema wand
+# Was denken Sie über den Fluch?
+= What do you think about the curse?
+idris: Ich kann die alten Zeichen nicht lesen. Aber ich habe ein Jahr lang davorgesessen, und ich koche. Das da ist eine Zwiebel.
+= I can't read the old signs. But I sat in front of them for a year, and I cook. That thing there is an onion.
++zeige f_serviette gibt=f_matt
+Er liest es einmal. Dann steht er auf, geht zum Brett und stellt den König wieder hin.
+= He reads it once. Then he gets up, goes to the board and stands the king up again.
++nichts
+idris: Das ist nicht mein Zug.
+= That isn't my move.
+idris: Setzen Sie sich. Heute darf jeder auf dem Kissen sitzen.
+= Sit down. Today anybody may sit on the cushion.
+@fakt f_gegner aussage
+# Ein Gegner mit Bleistift
+= An opponent with a pencil
+Seit zwei Wochen zog jeden Abend jemand für Weiß. Der Professor wusste also, dass Idris das Grab kannte. Er hat nie gefragt.
+= For two weeks somebody made White's moves every evening. So the Professor knew that Idris had known about the tomb. He never asked.
+
+@stelle klappstuhl_professor ort=11.5/4.5 wenn=ereignis:e_wort
+# Der Klappstuhl des Professors
+= The Professor's folding chair
+Er steht noch genau so da. Jemand hat das Teeglas weggeräumt und stattdessen einen trockenen Zweig hineingestellt, in einem anderen Glas.
+= It is still standing exactly where it was. Somebody has cleared away the tea glass and put a different one there instead, with a dry twig in it.
++griff polster wenn=thema:idris_donnerstag gibt=f_serviette
+# Unter das Polster greifen
+= Reach under the cushion
+Zwei Bonbons, ein Bleistiftstummel und eine Serviette vom Abendessen, viermal gefaltet. Darauf steht etwas.
+= Two boiled sweets, the stub of a pencil and a napkin from dinner, folded four times. Something is written on it.
+@fakt f_serviette schrift
+# Eine Serviette vom Donnerstag
+= A napkin from Thursday
+Vom Professor, mit Bleistift, beim Abendessen geschrieben.
+= By the Professor, in pencil, written at dinner.
+- Der Springer springt vor den König. Schach, mein Lieber.
+= The knight jumps in front of the king. Check, my dear fellow.
+- Morgen nach der Öffnung reden wir. Über alles. Bringen Sie Tee mit.
+= Tomorrow after the opening we shall talk. About everything. Bring tea.
+- Ihre Königin war die schönste, die ich je gefunden habe.
+= Your queen was the most beautiful I ever found.
+@fakt f_matt gedanke amRand
+# Schach vom Professor
+= Check from the Professor
+Idris hat den Zug von der Serviette gelesen. Er stellt den König wieder hin.
+= Idris has read the move on the napkin. He is standing the king up again.
+@ereignis e_zug wenn=f_matt
+# Partie zweihundertdreizehn
+= Game Two Hundred and Thirteen
+Idris hält die Serviette an einer Ecke, wie man einen Schmetterling hält.
+= Idris holds the napkin by one corner, the way you hold a butterfly.
+Dann führt er den Zug aus. Der Springer springt vor den König. Er denkt lange nach. Man sieht ihm an, wie er alle Wege abgeht und vor jedem umkehrt.
+= Then he makes the move. The knight jumps in front of the king. He thinks for a long time. You can see him walking down every path and turning back at the end of each.
+idris: In vier Zügen bin ich matt. Er hat mich gestern Abend besiegt und ist dann in die Kammer gegangen und hat sich gefreut.
+= I am mated in four moves. Last night he beat me and then went into the chamber and was pleased about it.
+ich: Es stand die ganze Zeit unter dem Kissen.
+= It was under the cushion the whole time.
+idris: Ja. So war er. Er hat es aufgeschrieben und dann vergessen, es jemandem zu geben.
+= Yes. That was him. He wrote it down and then forgot to give it to anybody.
+
+// ---------------------------------------------------------------- Der Fluch
+
+@stelle hefttisch ort=an_claras_heften wenn=verhoer:v_idris
+# Sieben Hefte, bitte nicht lesen
+= Seven notebooks, please do not read
+Das siebte ist aufgeklappt. Links stehen die Zeichen, rechts ihre Bedeutung, alles in Claras sauberer Schrift. Clara sieht vom Zeichentisch herüber und sagt nichts.
+= The seventh lies open. On the left are the signs, on the right their meanings, all in Clara's neat handwriting. Clara looks across from the drawing table and says nothing.
++griff mitnehmen gibt=f_zeichenheft
+# Das Zeichenheft ausleihen
+= Borrow the notebook of signs
+clara: Das ist nur für mich. Nehmen Sie lieber eines der anderen. Bitte.
+= That one is only for me. Take one of the others instead. Please.
+Du nimmst es mit. Du sagst danke, und sie spitzt einen Bleistift, der schon spitz ist.
+= You take it with you. You say thank you, and she sharpens a pencil that is already sharp.
+@fakt f_zeichenheft schrift
+# Claras Zeichenheft
+= Clara's notebook of signs
+Alle Zeichen von der Wand, mit Bedeutung. Sie ist sehr gründlich.
+= All the signs on the wall, with their meanings. She is very thorough.
+- Eine Welle: Wasser. Eine Ähre: Mehl.
+= A wave: water. An ear of corn: flour.
+- Ein Bogen mit einer Flamme: Ofen.
+= An arch with a flame in it: oven.
+- Ein Auge mit Tropfen: weinen.
+= An eye with drops: to weep.
+- Ein Kreis mit Büschel: siehe letzte Seite.
+= A circle with a tuft: see last page.
+
+@stelle fluchwand ort=10.5/3.5 wenn=ereignis:e_wort
+# Die Wand mit dem Fluch
+= The wall with the curse
+Vier Reihen Zeichen, sauber in den Stein geschnitten. Ganz oben fehlt ein Stück Putz. Dort hat sicher auch einmal etwas gestanden, eine Überschrift vielleicht.
+= Four rows of signs, neatly cut into the stone. At the very top a piece of plaster is missing. There must have been something there once too, a heading perhaps.
++griff lesen braucht=f_zeichenheft raetsel=r_zeichen gibt=si_fluch_rezept
+# Mit Claras Heft lesen
+= Read it with Clara's notebook
+! Vögel, Augen, Schilf. Ohne ein Verzeichnis der Zeichen ist es nur eine sehr hübsche Wand.
+= Birds, eyes, reeds. Without a list of the signs it is just a very pretty wall.
+@raetsel r_zeichen art=zuordnen
+# Was wirklich an der Wand steht
+= What the wall really says
+Ordne jeder Zeile an der Wand ihre Bedeutung zu.
+= Match each line on the wall with its meaning.
++links
+Drei Kreise mit Büschel, daneben ein Messer
+= Three circles with a tuft, beside them a knife
+Ein Auge mit drei Tropfen
+= An eye with three drops
+Eine Ähre über einer Welle, zwei Hände
+= An ear of corn above a wave, two hands
+Ein Bogen mit Flamme, eine Tür, ein Strich
+= An arch with a flame, a door, one stroke
+Derselbe Bogen, zwei Striche, ein Haufen Punkte
+= The same arch, two strokes, a heap of dots
++rechts
+Nimm drei Zwiebeln und schneide sie klein.
+= Take three onions and chop them up small.
+Dabei wirst du weinen.
+= You will weep as you do so.
+Knete Mehl und Wasser.
+= Knead flour and water.
+Wer die Ofentür einmal öffnet, dem geht das Feuer aus.
+= Whoever opens the oven door once, their fire shall go out.
+Wer sie zweimal öffnet, dem wird das Brot wie Sand.
+= Whoever opens it twice, their bread shall be like sand.
+? Weinen kommt gleich nach den Zwiebeln. Das weiß jeder, der kocht.
+= The weeping comes right after the onions. Anybody who cooks knows that.
+? Ein Bogen mit Flamme ist ein Ofen. Die Striche zählen, wie oft jemand die Tür aufmacht.
+= An arch with a flame is an oven. The strokes count how often somebody opens the door.
+? Ähre und Welle sind Mehl und Wasser. Ein Haufen Punkte ist Sand.
+= Corn and wave are flour and water. A heap of dots is sand.
+! Du liest es zweimal. Dann musst du dich auf den Boden setzen, weil man im Stehen nicht so lachen kann. Der schrecklichste Fluch der Welt ist ein Zwiebelbrot.
+= You read it twice. Then you have to sit down on the floor, because you can't laugh like that standing up. The most terrible curse in the world is an onion loaf.
+@fakt si_fluch_rezept schrift bleibt
+# Der Fluch ist ein Rezept
+= The curse is a recipe
+An der Wand steht, wie man Zwiebelbrot backt. „Tür“ heißt Ofentür. Geweint wird wegen der Zwiebeln.
+= The wall tells you how to bake onion bread. “Door” means oven door. The weeping is because of the onions.
+- Nimm drei Zwiebeln und schneide sie klein. Dabei wirst du weinen.
+= Take three onions and chop them up small. You will weep as you do so.
+- Knete Mehl und Wasser.
+= Knead flour and water.
+- Wer die Ofentür zweimal öffnet, dem wird das Brot wie Sand.
+= Whoever opens the oven door twice, their bread shall be like sand.
+
+@gespraech clara wenn=ereignis:e_wort,!ereignis:e_essen
+Vor ihr liegt eine Zeichnung von einem Schachbrett. Sie hat es nie gesehen, sagt sie. Sie hat es sich vorgestellt.
+= In front of her is a drawing of a chessboard. She has never seen it, she says. She imagined it.
+clara: Es tut mir leid um Idris. Wirklich. Er wäre nie im Leben zu so etwas fähig.
+= I feel sorry for Idris. Really I do. He would never in his life be capable of such a thing.
++thema sicher
+# Sie sind da sehr sicher.
+= You seem very sure of that.
+clara: Man sieht es an den Händen. Seine sind ganz ruhig.
+= You can tell by the hands. His are quite steady.
+Sie legt ihre eigenen unter den Tisch.
+= She puts her own under the table.
++thema heft wenn=f_zeichenheft
+# Was steht auf der letzten Seite?
+= What is on the last page?
+clara: Eine Sonne. Eine alte Sonne. Mit Haaren. Das habe ich schon gesagt.
+= A sun. An old sun. With hair. I have already told you that.
++zeige si_vertrag_halb
+clara: Nach Berlin? Aber Idris wollte doch
+= To Berlin? But Idris wanted
+Sie stockt.
+= She falters.
+clara: Der Professor hat ihm nichts davon gesagt? Kein Wort? Er hat es keinem von uns gesagt. Was stimmt denn überhaupt?
+= The Professor told him nothing about it? Not a word? He told none of us. What is true at all?
++nichts
+clara: Ich sehe es nicht vor mir. Tut mir leid.
+= I can't picture it. I'm sorry.
+clara: Vorsicht, die Tusche ist noch nass.
+= Careful, the ink is still wet.
+
+@verhoer v_clara person=clara wenn=si_fluch_rezept gibt=f_fluch_erfunden geduld=5
+# Eine alte Sonne mit Haaren
+= An Old Sun With Hair
++runde
+? Sie sagt, an der Wand stehe ein Fluch. Du hast sie gelesen.
+= She says there is a curse on the wall. You have read it.
+++satz
+# Ich habe Tag und Nacht daran gearbeitet.
+= I worked on it day and night.
+> clara: Genau vier Seiten am Tag. Und nachts die Fehler.
+= Exactly four pages a day. And at night, the mistakes.
+++satz bricht=si_fluch_rezept
+# Es ist der furchtbarste Text, den ich je übersetzt habe.
+= It is the most dreadful text I have ever translated.
+> clara: Licht, Sand, Tränen. Man bekommt ihn nicht mehr aus dem Kopf.
+= Light, sand, tears. You can't get it out of your head.
+! ich: „Nimm drei Zwiebeln und schneide sie klein.“
+= “Take three onions and chop them up small.”
+++satz
+# Alte Schriften kann man so oder so lesen.
+= Old writing can be read in more than one way.
+> clara: Es kommt sehr auf den Leser an. Und auf das Wetter.
+= It depends a great deal on the reader. And on the weather.
++falsch
+clara: Das ist nur Schraffur.
+= That is only shading.
++abbruch
+Sie zeichnet dich, wie du fragst. Auf dem Bild siehst du sehr ungeduldig aus. Du atmest durch und fängst noch einmal an.
+= She draws you asking questions. In the picture you look very impatient. You take a deep breath and start again.
++ende
+Sie legt den Bleistift hin. Und dann, ganz kurz, lacht sie. Es ist ein richtiges Lachen, und es erschreckt sie selbst.
+= She puts down her pencil. And then, very briefly, she laughs. It is a proper laugh, and it startles even her.
+clara: Drei Jahre lang habe ich Listen übersetzt. Fünf Gänse, zwölf Krüge. Niemand hat gefragt. Dann saß Harriet da, an einem heißen Nachmittag, und fragte: „Steht dort wenigstens ein Fluch?“
+= For three years I translated lists. Five geese, twelve jugs. Nobody asked. Then Harriet was sitting there one hot afternoon, and she asked: “Is there at least a curse?”
+clara: Für Zwiebeln interessiert sich doch kein Mensch.
+= Nobody on earth is interested in onions.
++runde
+? Sie glaubt, der Professor habe nichts gemerkt. Aber er las ihre Übersetzungen jeden Abend vor.
+= She believes the Professor never noticed. But he read her translations aloud every evening.
+ich: Und der Professor?
+= And the Professor?
+++satz
+# Er war stolz auf den Fluch.
+= He was proud of the curse.
+> clara: Er las ihn jeden Abend vor. „Hören Sie, wie schön“, sagte er. Von wem, sagte er nie.
+= He read it aloud every evening. “Listen, how beautiful,” he said. He never said whose it was.
+++satz bricht=si_abende
+# Er hat nie gemerkt, dass er falsch war.
+= He never noticed that it was wrong.
+> clara: Er hat mir einfach geglaubt.
+= He simply believed me.
+! ich: Er saß jeden Abend allein vor dieser Wand. Seit wann konnte er die Zeichen lesen?
+= He sat in front of that wall alone every evening. How long had he been able to read the signs?
+++satz
+# Ich wollte es am Tag der Öffnung richtigstellen.
+= I was going to put it right on the day of the opening.
+> clara: Heute. Es wäre heute gewesen.
+= Today. It would have been today.
++falsch
+clara: Das gehört in ein anderes Heft.
+= That belongs in a different notebook.
++abbruch
+Sie sucht lange nach dem Radiergummi. Er liegt vor ihr. Nach einer Weile hört sie auf zu suchen.
+= She spends a long time looking for her eraser. It is lying in front of her. After a while she stops looking.
++ende
+Es wird sehr still am Zeichentisch.
+= It goes very quiet at the drawing table.
+clara: Dreißig Jahre. Er hat mir das Alphabet geschenkt, als ich hier anfing. Sein eigenes. Von Hand gemalt.
+= Thirty years. He gave me the alphabet when I started here. His own. Painted by hand.
+clara: Dann hat er es gewusst. Jeden Abend. Und er hat es vorgelesen, damit
+= Then he knew. Every evening. And he read it aloud so that
+Der Satz hört auf. Sie sieht auf ihre Hände, und dann sieht sie sehr schnell weg.
+= The sentence stops. She looks at her hands, and then she very quickly looks away.
+@fakt f_fluch_erfunden aussage
+# Clara hat den Fluch erfunden
+= Clara made up the curse
+An einem heißen Nachmittag, weil sich niemand für Zwiebeln interessiert. Der Professor konnte die Wand lesen. Er wusste es und hat sie nicht verraten.
+= One hot afternoon, because nobody is interested in onions. The Professor could read the wall. He knew, and he didn't give her away.
+@schluss f_fluch_erfunden,f_gegner gibt=si_wusste_alles
+Er wusste von der Schachdame. Er wusste von den Zwiebeln. Er saß jeden Abend zwischen lauter Leuten mit einem Geheimnis und kannte sie alle. Gesagt hat er: „Guten Morgen.“
+= He knew about the chess queen. He knew about the onions. Every evening he sat among people who all had a secret, and he knew every one of them. What he said was: “Good morning.”
+@fakt si_wusste_alles gedanke bleibt
+# Der Professor wusste mehr, als er sagte
+= The Professor knew more than he said
+Er wusste, dass Idris das Grab kannte. Er wusste, dass Claras Fluch erfunden war. Er hat beide beschützt und keinem von beiden etwas gesagt.
+= He knew that Idris had known the tomb. He knew that Clara's curse was made up. He protected them both and told neither of them.
+
+// ---------------------------------------------------------------- Presse
+
+@ereignis e_leise wenn=verhoer:v_idris
+# Etwas stimmt nicht
+= Something Is Wrong
+Aus dem Pressezelt kommt kein Geräusch. Keine Tasten, kein Fluchen, keine Glocke am Zeilenende. Es ist unheimlicher als jede Wand.
+= There isn't a sound from the press tent. No keys, no swearing, no bell at the end of the line. It is eerier than any wall.
++personen harriet=8.5/25.5
+@stelle lauschen5 ort=10.5/22.5 wenn=ereignis:e_leise,!ereignis:e_monat
+# Hinter dem Batterieschrank
+= Behind the battery cabinet
+Diesmal willst du es, das darfst du ruhig zugeben. Harriet steht bei Yusuf und flüstert. Man erkennt sie kaum wieder.
+= This time you mean to do it, you may as well admit it. Harriet is standing next to Yusuf, whispering. You would hardly recognise her.
++griff hoeren raetsel=l_presse gibt=f_montag
+# Zuhören und nicht husten
+= Listen and don't cough
+Du hältst dir die Nase zu. Sie ist rot, sie juckt, und sie sucht sich immer den falschen Augenblick aus.
+= You hold your nose. It is red, it itches, and it always picks the wrong moment.
+@raetsel l_presse art=schleichen
+# Eine Reporterin flüstert
+= A reporter whispers
+Harriet zeigt Yusuf ein altes Telegramm. Sie haben dich nicht gehört.
+= Harriet is showing Yusuf an old telegram. They haven't heard you.
+$ art: "belauschen"
+$ ort: "am_funkgeraet"
+$ leute: ["harriet", "yusuf"]
+$ schwer: "leicht"
+$ ich: "10.5/21.5"
++saetze
+harriet: Sehen Sie einmal auf das Datum. Bitte. Ich will nur wissen, ob ich verrückt bin.
+= Take a look at the date. Please. I just want to know whether I'm mad.
+yusuf: Montag, der elfte April, vormittags. Das habe ich selbst aufgenommen.
+= Monday, the eleventh of April, in the morning. I took it down myself.
+harriet: „Halte Seite eins frei ab Freitag. Fluch wird Opfer fordern. Harcastle.“
+= “Holding page one from Friday. Curse will claim a victim. Harcastle.”
+yusuf: So reden doch Verleger.
+= But that's how publishers talk.
+harriet: Das dachte ich auch. Am Montag. Aber am Donnerstag war der Professor tot.
+= That's what I thought too. On Monday. But on Thursday the Professor was dead.
+harriet: Woher wusste er das, Yusuf? Drei Tage vorher?
+= How did he know, Yusuf? Three days before?
++entdeckt
+harriet: Oh! Sie! Ich habe nur nach der Uhrzeit gefragt!
+= Oh! It's you! I was only asking the time!
+! Du kommst hinter dem Schrank hervor. Harriet erschrickt nicht. Sie hält dir das Telegramm hin, als wäre sie froh, es loszuwerden.
+= You come out from behind the cabinet. Harriet isn't startled. She holds out the telegram to you as if she were glad to be rid of it.
+@fakt f_montag schrift
+# Ein Telegramm vom Montag
+= A telegram from Monday
+Von Lord Harcastle an Harriet, vier Tage vor der Öffnung.
+= From Lord Harcastle to Harriet, four days before the opening.
+- Halte Seite eins frei ab Freitag.
+= Holding page one from Friday.
+- Fluch wird Opfer fordern.
+= Curse will claim a victim.
+@ereignis e_monat wenn=raetsel:l_presse
+# Drei Tage vorher
+= Three Days Before
+harriet: Ich habe gelacht, als es kam. Ich dachte, er meint die Auflage.
+= I laughed when it came. I thought he was talking about sales.
+Sie setzt sich auf Yusufs Feldbett. Der Hut rutscht ihr in die Stirn, und sie lässt ihn dort.
+= She sits down on Yusuf's camp bed. Her hat slips down over her forehead, and she leaves it there.
+harriet: Er hat auch Miss Wren empfohlen. „Nette Person, macht Porträts, seien Sie freundlich.“ Ich war freundlich. Ich bin immer freundlich, wenn man mir zuhört.
+= He recommended Miss Wren too. “Nice person, does portraits, be friendly.” I was friendly. I'm always friendly when somebody listens to me.
+ich: Schreiben Sie mir das auf? Mit Datum?
+= Will you write that down for me? With the dates?
+harriet: Das ist das erste Mal, dass mich jemand um etwas Geschriebenes bittet und nicht um weniger davon.
+= That's the first time anybody has asked me for something in writing rather than for less of it.
++personen harriet=an_der_schreibmaschine
+@stelle zeitungsstapel ort=5.5/22.5 wenn=ereignis:e_monat gibt=si_seite_eins
+# Der Stapel unter dem Bett
+= The pile under the bed
+Kein Stapel mehr, ein Geständnis. Harriet hat die Bögen nebeneinandergelegt. „Königin mit goldener Krone gefunden“ steht da, fertig getippt, mit dem Datum vom Dienstag.
+= No longer a pile but a confession. Harriet has laid the sheets out side by side. “Queen With Golden Crown Discovered”, it says, all typed up and dated Tuesday.
++griff lesen
+# Den Artikel lesen
+= Read the article
+Es ist ein guter Artikel. Es gibt eine Krone, einen Seufzer und einen Sonnenaufgang. Nichts davon ist je geschehen. Am Rand steht mit Tinte: „Harcastle will alles vorab.“
+= It is a good article. There is a crown, a sigh and a sunrise. None of it ever happened. In the margin it says in ink: “Harcastle wants everything in advance.”
+@fakt si_seite_eins schrift bleibt
+# Seite eins war schon frei
+= Page one was already waiting
+Lord Harcastle hielt ab Freitag die Titelseite frei, weil der Fluch ein Opfer fordern werde. Das Telegramm kam am Montag. Der Professor starb am Donnerstag. Miss Wren hat er selbst empfohlen.
+= Lord Harcastle was holding the front page from Friday because the curse would claim a victim. The telegram came on Monday. The Professor died on Thursday. It was he who recommended Miss Wren.
+
+@gespraech harriet wenn=ereignis:e_monat,!ereignis:e_essen
+harriet: Fragen Sie. Ich antworte sogar. Das ist ganz neu für mich.
+= Go ahead and ask. I'll even answer. That is quite new for me.
++thema versprochen wenn=g_si_harriet_wahr
+# Schreiben Sie noch an der Wahrheit?
+= Are you still writing the truth?
+harriet: Zwei Seiten. Es geht viel langsamer als Lügen. Man muss dauernd aufstehen und nachsehen.
+= Two pages. It is much slower than lying. You keep having to get up and check.
++thema stiefel wenn=g_si_harriet_wartet
+# Haben Sie den Bogen noch im Stiefel?
+= Do you still have that sheet in your boot?
+harriet: Ja. Er drückt. Ich glaube, das ist mein Gewissen.
+= Yes. It's rubbing. I think it's my conscience.
++thema fluch_wahr wenn=si_fluch_rezept
+# Wussten Sie, dass der Fluch erfunden war?
+= Did you know the curse was made up?
+harriet: Clara hat gelacht, als sie ihn erzählt hat. Ich habe das Lachen weggelassen.
+= Clara laughed when she told me. I left the laughing out.
+Sie hört ihren eigenen Satz und wird blass.
+= She hears her own sentence and turns pale.
+harriet: So einfach geht das. Man lässt nur etwas weg.
+= It's that easy. You just leave something out.
++zeige f_vertrag
+harriet: Das ist doch nur die Hälfte. So hört kein Mensch auf zu schreiben.
+= But that's only half of it. Nobody stops writing like that.
++nichts
+harriet: Dazu weiß ich wirklich nichts. Und es ärgert mich nicht einmal.
+= I really don't know anything about that. And it doesn't even annoy me.
+harriet: Setzen Sie sich auf die Krone. Ich meine, auf den Stapel.
+= Sit on the crown. I mean, on the pile.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech konrad wenn=ereignis:e_wort,!ereignis:e_essen
+konrad: Idris hat mir im Februar die Hand gehalten, als wir sie herausgezogen haben. Wenn der etwas getan hat, dann baue ich nie wieder etwas.
+= In February Idris held my hand while we were pulling them out. If he has done something, I'll never build anything again.
++thema tuer
+# Wusste noch jemand, dass die Tür so leicht rollt?
+= Did anybody else know that the door rolls so easily?
+konrad: Ich habe es beim Tee erzählt. Am Dienstag, glaube ich. Mit einer Orange als Kugel. Alle haben zugesehen. Clara hat es gezeichnet.
+= I told everybody over tea. On Tuesday, I think. With an orange for the ball. They were all watching. Clara drew it.
++zeige si_idris_frei
+Er setzt das Zahnrad ein. Es passt beim ersten Mal.
+= He fits the cog. It goes in the first time.
++zeige si_vertrag_halb
+konrad: Bei mir ein Bericht. Bei der Dame ein Telegramm. Bei ihm ein Vertrag. Das ist kein Zufall. Das ist Serienfertigung.
+= A report for me. A telegram for the lady. A contract for him. That's no coincidence. That's mass production.
++nichts
+konrad: Das prüfe ich, wenn der Motor läuft.
+= I'll look at that when the engine is running.
+konrad: Reden Sie. Ich schraube leiser.
+= Go on. I'll work more quietly.
+
+@gespraech adelheid wenn=ereignis:e_wort,!ereignis:e_essen
+adelheid: Idris? Unsinn. Ein Mann, der seine Quasten zählt, zählt auch bis zehn, bevor er etwas Dummes tut.
+= Idris? Nonsense. A man who counts his tassels will also count to ten before he does anything stupid.
++thema quasten
+# Zählt er sie oft?
+= Does he count them often?
+adelheid: Jeden Abend. Es sind vierundzwanzig, und es bleiben vierundzwanzig. Sie sind alle da, ich habe nachgesehen. Berufskrankheit.
+= Every evening. There are twenty-four, and twenty-four there remain. They are all there, I checked. Occupational hazard.
++zeige si_vertrag_halb
+adelheid: Bei mir war es der Hut. Bei ihm der Tee. Diese Dame hat uns angesehen wie ich einen Mantel. Wo geht er auf?
+= With me it was the hat. With him it was the tea. That lady looked at us the way I look at a coat. Where does it come undone?
++nichts
+adelheid: Passt nicht. Aber heben Sie es auf. Irgendwann passt alles einmal.
+= Doesn't fit. But keep it. Everything fits something in the end.
+adelheid: Kommen Sie herein, Kindchen. Vorsicht, Perlmutt.
+= Come in, my dear. Mind the mother-of-pearl.
+
+@gespraech yusuf wenn=ereignis:e_wort,!ereignis:e_leise
+yusuf: Kairo fragt, ob wir den Täter schon haben. Ich habe gesagt, wir haben Linsen.
+= Cairo is asking whether we have the culprit yet. I told them we have lentils.
++thema idris
+# Was sagen Sie zu Idris?
+= What do you say about Idris?
+yusuf: Er hat mir beigebracht, wie man bei Sturm schläft. Man denkt an etwas, das sich nicht bewegt. Ich denke immer an Idris.
+= He taught me how to sleep in a storm. You think of something that doesn't move. I always think of Idris.
++nichts
+yusuf: Schwacher Empfang.
+= Weak signal.
+yusuf: Moment. Ich bin gleich bei Ihnen. Oder bei Kairo.
+= One moment. I'll be with you directly. Or with Cairo.
+@gespraech yusuf wenn=ereignis:e_monat,!ereignis:e_essen
+yusuf: Ich habe es aufgenommen und mir nichts dabei gedacht. Ich nehme alles auf und denke mir nichts dabei. Vielleicht ist das der Fehler.
+= I took it down and thought nothing of it. I take everything down and think nothing of it. Perhaps that's the mistake.
++thema auch_wren gibt=f_vier_stunden
+# Hat Miss Wren auch Telegramme geschickt?
+= Did Miss Wren send any telegrams too?
+yusuf: Eins. Am Tag vor der Abreise. An Lord Harcastle, London. Ich habe das Buch nachgeschlagen, seit Harriet hier war. „Vier sind fertig.“ Mehr nicht.
+= One. On the day before she left. To Lord Harcastle, London. I have looked it up in the log since Harriet was here. “Four are finished.” Nothing else.
+ich: Haben Sie gefragt, was damit gemeint ist?
+= Did you ask what it meant?
+yusuf: Sie macht doch Porträts. Ich dachte, vier Porträts.
+= She does portraits. I thought she meant four portraits.
++nichts
+yusuf: Dazu kommt nichts herein.
+= Nothing is coming in on that.
+yusuf: Die Leitung ist frei. Ausnahmsweise.
+= The line is clear. For once.
+@fakt f_vier_stunden schrift
+# „Vier sind fertig“
+= “Four are finished”
+Miss Wrens einziges Telegramm, am Tag vor ihrer Abreise, an Lord Harcastle in London. Yusuf dachte an vier Porträts.
+= Miss Wren's only telegram, on the day before she left, to Lord Harcastle in London. Yusuf thought it was about four portraits.
+- Vier sind fertig.
+= Four are finished.
+@schluss f_vier_stunden,si_seite_eins gibt=si_bestellt
+Vier sind fertig, telegrafiert sie am Donnerstag. Seite eins ist frei, antwortet er am Montag. Vier Zettel und eine leere Titelseite. Jemand hat hier etwas bestellt, und jemand hat geliefert.
+= Four are finished, she cables on the Thursday. Page one is free, he replies on the Monday. Four notes and an empty front page. Somebody placed an order here, and somebody delivered.
+@fakt si_bestellt gedanke bleibt
+# Bestellt und geliefert
+= Ordered and delivered
+Miss Wren meldete Lord Harcastle vier fertige Stücke. Danach hielt er die Titelseite frei. Gemeint waren keine Porträts.
+= Miss Wren reported four finished pieces to Lord Harcastle. After that he held the front page. She didn't mean portraits.
+
+@gespraech nadia wenn=ereignis:e_wort,!ereignis:e_essen
+nadia: Bitte berichten Sie. Mündlich genügt. Ich bin heute großzügig.
+= Please report. Orally will do. I am being generous today.
++thema jahr wenn=si_idris_jahr
+# Idris kannte das Grab. Er hat es selbst versiegelt.
+= Idris knew the tomb. He sealed it himself.
+Sie nimmt die Akte vom Schrank, auf der „Königliches Siegel, unversehrt“ steht, und liest sie von vorn bis hinten. Dann legt sie das Gesicht in beide Hände. Ihre Schultern zucken. Es dauert, bis du begreifst, dass sie lacht.
+= She takes the file marked “Royal Seal, Intact” from the cabinet and reads it from beginning to end. Then she buries her face in her hands. Her shoulders are shaking. It takes you a moment to realise that she is laughing.
+nadia: Ich habe ein Gutachten darüber. Drei Seiten. „Eine Königin von strenger Schönheit.“
+= I have an expert opinion on it. Three pages. “A queen of austere beauty.”
++zeige si_idris_frei
+nadia: Vierunddreißig und vierunddreißig. Das stimmt überein. Ich ziehe das rosa Formular zurück.
+= Thirty-four and thirty-four. That tallies. I withdraw the pink form.
++zeige si_vertrag_halb
+nadia: Dieser Vertrag müsste bei mir in Abschrift liegen. Ich suche ihn. Es gibt hier vierhundert Blätter mit langen Wörtern.
+= I ought to have a copy of this contract. I shall look for it. There are four hundred sheets with long words here.
++nichts
+nadia: Das ist nicht aktenkundig.
+= That isn't on file.
+nadia: Treten Sie näher. Füße abtreten.
+= Step closer. Wipe your feet.
+
+// ---------------------------------------------------------------- Das Brot
+
+@ereignis e_hunger wenn=verhoer:v_clara,ereignis:e_zug,ereignis:e_monat zu=an_der_langen_tafel
+# Linsen
+= Lentils
+Es ist vier Uhr nachmittags. Auf der langen Tafel steht ein Topf Linsen. Um den Topf sitzen acht Leute und sehen einander nicht an.
+= It is four in the afternoon. On the long table is a pot of lentils. Round the pot sit eight people, not looking at one another.
+harriet: Ich möchte etwas sagen. Ich habe einen Fluch gedruckt, den es nicht gibt.
+= I'd like to say something. I printed a curse that doesn't exist.
+clara: Und ich habe ihn erfunden. An der Wand steht ein Rezept.
+= And I made it up. The writing on the wall is a recipe.
+Sehr lange sagt niemand etwas. Dann hebt Pip die Hand.
+= For a very long time nobody says anything. Then Pip puts up his hand.
+pip: Wofür?
+= What for?
++personen idris=14.5/14.5 clara=14.5/12.5 konrad=15.5/12.5 adelheid=16.5/12.5 nadia=17.5/12.5 pip=15.5/15.5 yusuf=17.5/15.5 harriet=18.5/12.5
+@stelle konserven ort=18.5/22.5 wenn=ereignis:e_hunger gibt=f_mehl
+# Das Regal im Vorratszelt
+= The shelf in the supply tent
+Linsen, Linsen, Pfirsiche, Linsen. Ganz hinten steht ein halber Sack Mehl. Daran klebt ein Zettel in Pips Schrift: „Nicht für Krüge!“
+= Lentils, lentils, peaches, lentils. Right at the back is half a sack of flour. There is a note on it in Pip's handwriting: “Not for jugs!”
+@fakt f_mehl ding
+# Ein halber Sack Mehl
+= Half a sack of flour
+Aus dem Vorratszelt. Ausdrücklich nicht für Krüge.
+= From the supply tent. Expressly not for jugs.
+@stelle brunnen ort=25.5/6.5 wenn=ereignis:e_hunger gibt=f_wasser
+# Der alte Brunnen
+= The old well
+Du lässt den Eimer hinunter und zählst. Bei siebzehn platscht es. Ein Kamel sieht dir zu. Es ist Herr Doktor, und er hat Zeit.
+= You let down the bucket and count. At seventeen there is a splash. A camel is watching you. It is Herr Doktor, and he is in no hurry.
+@fakt f_wasser ding
+# Ein Eimer Wasser
+= A bucket of water
+Vom alten Brunnen. Kühl und ein wenig sandig.
+= From the old well. Cool and a little sandy.
+@stelle hutschachtel ort=an_der_hutschachtel wenn=ereignis:e_hunger gibt=f_zwiebeln
+# Die Hutschachtel mit den drei Knoten
+= The hatbox with the three knots
+Adelheid hat gesagt, du darfst. Es dauert lange, bis die Knoten offen sind. In Seidenpapier liegen dort, wo einmal der Hut war, drei Zwiebeln.
+= Adelheid said you could. It takes a long time to undo the knots. In tissue paper, where the hat used to be, lie three onions.
+„Für den Notfall“, hat sie gesagt. „Wer Zwiebeln hat, ist nicht arm.“
+= “For emergencies,” she said. “If you have onions, you aren't poor.”
+@fakt f_zwiebeln ding
+# Drei Zwiebeln
+= Three onions
+Adelheids Vorrat für den Notfall, in Seidenpapier. Genau drei.
+= Adelheid's emergency supply, in tissue paper. Exactly three.
+@stelle werkbank ort=16.5/24.5 wenn=ereignis:e_hunger gibt=f_platte
+# Konrads Werkbank
+= Konrad's workbench
+Hier liegt eine blanke Eisenplatte, so groß wie ein Tablett. Mit Kreide steht darauf: „Reserve Südschacht“. Du drehst sie um und klemmst sie unter den Arm.
+= Here is a polished iron plate the size of a tray. On it, in chalk, it says: “Spare, south shaft”. You turn it over and tuck it under your arm.
+@fakt f_platte ding
+# Eine Eisenplatte
+= An iron plate
+Von Konrads Werkbank. Sie wird auf dem Feuer sehr heiß und kommt so noch einmal zu einer guten Aufgabe.
+= From Konrad's workbench. It gets very hot on the fire, and so it finds a good use after all.
+
+@ereignis e_zutaten wenn=f_mehl,f_wasser,f_zwiebeln,f_platte
+# Alles beisammen
+= Everything Together
+Ein halber Sack, ein Eimer, drei Zwiebeln und eine Eisenplatte. Du trägst das alles auf einmal, weil du nicht zweimal gehen willst. Pip läuft neben dir her und hält die Luft an.
+= Half a sack, a bucket, three onions and an iron plate. You carry it all at once because you don't want to walk twice. Pip runs along beside you, holding his breath.
+
+@stelle teestelle ort=23.5/22.5 wenn=ereignis:e_hunger
+# Die Feuerstelle im Teezelt
+= The fireplace in the tea tent
+Idris hat Glut gemacht und rückt zur Seite. Zum ersten Mal lässt er jemand anderen an sein Feuer.
+= Idris has got the embers glowing and moves aside. It is the first time he has let anybody else near his fire.
++griff backen braucht=ereignis:e_zutaten raetsel=r_brot
+# Nach der Wand backen
+= Bake according to the wall
+! Noch fehlt etwas. An der Wand stehen Zwiebeln, Mehl, Wasser und ein Ofen.
+= Something is still missing. The wall mentions onions, flour, water and an oven.
+@raetsel r_brot art=reihe
+# Das Brot der Königin
+= The queen's bread
+Dreitausend Jahre altes Zwiebelbrot. In welcher Reihenfolge wird es etwas?
+= Three-thousand-year-old onion bread. In what order will it turn out well?
++teile
+Drei Zwiebeln schneiden und dabei weinen.
+= Chop three onions and weep.
+Mehl und Wasser zu den Zwiebeln geben.
+= Add flour and water to the onions.
+Mit beiden Händen kneten, bis nichts mehr klebt.
+= Knead with both hands until nothing sticks any more.
+Acht flache Fladen formen und auf die heiße Platte legen.
+= Shape eight flat loaves and place them on the hot plate.
+Den Deckel daraufsetzen und auf keinen Fall nachsehen.
+= Put the lid on and on no account look inside.
+? Zuerst kommen die Tränen. Zuletzt kommt die Geduld.
+= First come the tears. Last comes the patience.
+? Kneten kann man erst, wenn alles in der Schüssel ist. Formen kann man erst nach dem Kneten.
+= You can only knead once everything is in the bowl. You can only shape the loaves after kneading.
+! Alle wollen kneten. Also bekommt jeder ein Stück Teig, und jeder drückt am Ende ein Zeichen in seinen Fladen. Pip einen Kiesel. Adelheid einen Knopf. Konrad eine Schraube.
+= Everybody wants to knead. So everyone gets a piece of dough, and in the end each presses a mark into their loaf. Pip a pebble. Adelheid a button. Konrad a screw.
+
+@ereignis e_essen wenn=raetsel:r_brot zu=an_der_langen_tafel
+# Zwiebelbrot
+= Onion Bread
+Niemand hat nachgesehen. Es war knapp, Harriet hatte die Hand schon am Deckel.
+= Nobody looked inside. It was a close thing, Harriet already had her hand on the lid.
+Das Brot ist flach und braun und riecht wie ein Sonntag. Eine Weile hört man nur Kauen. Dann lacht Yusuf, und dann lacht Konrad. Adelheid muss sich die Augen wischen und sagt, das seien die Zwiebeln.
+= The bread is flat and brown and smells like a Sunday. For a while the only sound is chewing. Then Yusuf laughs, and then Konrad laughs. Adelheid has to wipe her eyes and says it's the onions.
+idris: Dreitausend Jahre. Und es fehlt nur Salz.
+= Three thousand years. And all it needs is salt.
+Er sagt es und wird still. Dann nimmt er das Salzfass und stellt es vor den leeren Stuhl.
+= He says it and falls silent. Then he takes the salt cellar and puts it down in front of the empty chair.
+nadia: Fund vierhundertneunundzwanzig. Ein Rezept. Zustand: warm.
+= Find four hundred and twenty-nine. A recipe. Condition: warm.
++personen idris=14.5/14.5 clara=14.5/12.5 konrad=15.5/12.5 adelheid=16.5/12.5 nadia=17.5/12.5 pip=15.5/15.5 yusuf=17.5/15.5 harriet=18.5/12.5
+
+@gespraech idris wenn=ereignis:e_essen
+idris: Ein Museum hätte er hier bauen können. Zwischen Ziege und Hügel. Das habe ich mir manchmal ausgedacht. Gesagt habe ich es nie.
+= He could have built a museum here. Between the goat and the hill. I used to imagine it sometimes. I never said so.
++nichts
+idris: Heute nur noch Brot.
+= Only bread from now on today.
+@gespraech clara wenn=ereignis:e_essen
+Sie hat ihren Fladen kaum angerührt.
+= She has hardly touched her loaf.
+clara: Es schmeckt so, wie es dasteht. Ich habe es richtig gelesen. Ich hätte es nur richtig sagen müssen.
+= It tastes just as it is written. I read it correctly. I only had to say it correctly.
++nichts
+clara: Ich bin müde. Es sind die Zwiebeln.
+= I'm tired. It's the onions.
+@gespraech pip wenn=ereignis:e_essen
+pip: Das ist das älteste Brot der Welt, und ich habe es geknetet! Mit gewaschenen Händen! Nadia hat nachgesehen!
+= This is the oldest bread in the world, and I kneaded it! With clean hands! Nadia checked!
++nichts
+pip: Mmpf.
+= Mmpf.
+@gespraech adelheid wenn=ereignis:e_essen
+adelheid: Wissen Sie, was das kostet, so ein Brot? Elf Pfennig. Und so ein Nachmittag? Dafür hat kein Mensch Kleingeld.
+= Do you know what a loaf like this costs? Eleven pfennigs. And an afternoon like this? Nobody has the change for that.
++nichts
+adelheid: Essen Sie, Kindchen.
+= Eat, my dear.
+@gespraech konrad wenn=ereignis:e_essen
+konrad: Die Platte war für den Südschacht. Jetzt trägt sie Brot. Ich glaube, das war ihr lieber.
+= That plate was meant for the south shaft. Now it's carrying bread. I think it prefers that.
++nichts
+konrad: Mit vollem Mund bin ich noch schlechter im Reden.
+= I'm even worse at talking with my mouth full.
+@gespraech nadia wenn=ereignis:e_essen
+nadia: Ich habe drei Stück gegessen. Bitte nehmen Sie das nicht zu Protokoll.
+= I have eaten three pieces. Please don't put that on record.
++nichts
+nadia: Nach Tisch.
+= After the meal.
+@gespraech yusuf wenn=ereignis:e_essen
+yusuf: Kairo fragt, warum es bei uns so laut ist. Ich habe gesagt, wir haben den Fluch gegessen.
+= Cairo is asking why it's so noisy here. I said we've eaten the curse.
++nichts
+yusuf: Pause. Auch der Funk hat Pause.
+= Break. Even the radio is on a break.
+@gespraech harriet wenn=ereignis:e_essen
+harriet: „Furchtbarer Fluch entpuppt sich als Abendbrot.“ Das druckt mir keiner. Und es ist das Beste, was ich je geschrieben habe.
+= “Dreadful Curse Turns Out to Be Supper.” Nobody will print it. And it's the best thing I've ever written.
++nichts
+harriet: Später. Ich kaue gerade an einer Quelle.
+= Later. I'm just chewing on a source.
+
+@bericht wenn=ereignis:e_essen
+# Dienstbuch, Freitag, fünf Uhr
+= Notebook, Friday, five o'clock
+Idris kannte das Grab seit {jahr}. Im Sturm war er {ort}.
+= Idris had known the tomb for {jahr}. During the storm he was {ort}.
+Das Siegel der Königin zeigte {bild}.
+= The queen's seal showed {bild}.
+Der Fluch an der Wand ist {fluch}.
+= The curse on the wall is {fluch}.
+In London hielt man die erste Seite schon frei, bevor {wann}.
+= In London the front page was already being held before {wann}.
+? Im Heft steht, wann Partie eins war. Und wie viele Züge die letzte hatte.
+= The notebook says when game one was played. And how many moves the last one had.
+? Das Telegramm kam am Montag. Der Professor starb am Donnerstag.
+= The telegram came on Monday. The Professor died on Thursday.
++liste jahr jahr=2
+- zwei Wochen
+= two weeks
+- einem Jahr
+= a year
+- seiner Kindheit
+= his childhood
++liste ort ort=3
+- in der Kammer
+= in the chamber
+- bei den Kamelen
+= with the camels
+- an seinem Schachbrett
+= at his chessboard
++liste bild bild=1
+- eine Schachdame
+= a chess queen
+- einen Adler
+= an eagle
+- das Profil des Professors
+= the Professor's profile
++liste fluch fluch=3
+- eine Drohung der Königin
+= a threat from the queen
+- eine Liste mit Gänsen
+= a list of geese
+- ein Rezept für Zwiebelbrot
+= a recipe for onion bread
++liste wann wann=2
+- die Kammer gefunden wurde
+= the chamber was found
+- der Professor tot war
+= the Professor was dead
+- der Sturm vorbei war
+= the storm was over
+
+@ereignis e_faden wenn=bericht
+# Der achte Fladen
+= The Eighth Loaf
+Die Sonne steht tief, und alle tragen ihre Teller weg. Einer nach dem anderen bedankt sich bei der Wand.
+= The sun is low, and everyone is carrying their plates away. One after another they say thank you to the wall.
+Du räumst die Krümel zusammen. Auf dem Brett liegt noch ein halber Fladen. Du willst schon hineinbeißen. Dann hältst du ihn gegen das Licht.
+= You clear away the crumbs. Half a loaf is still lying on the board. You are about to bite into it. Then you hold it up to the light.
+Mitten im Teig läuft ein Faden. Er ist so dünn wie ein Haar und rosa wie dein Nacken.
+= There is a thread running through the middle of the dough. It is as thin as a hair and as pink as the back of your neck.
+
+@abspann
+Mehl, Wasser, Zwiebeln. Nichts davon ist rosa. Du reibst mit dem Finger darüber, und es wird glatt und ein wenig klebrig.
+= Flour, water, onions. None of that is pink. You rub your finger over it, and it turns smooth and a little sticky.
+Siegelmasse. Sie muss in einer Falte gesessen haben, an einem Ärmel vielleicht, und beim Kneten ist sie warm geworden.
+= Sealing paste. It must have been sitting in a crease, in somebody's sleeve perhaps, and the kneading warmed it up.
+In sieben Fladen war ein Zeichen gedrückt. Du drehst den achten um, von allen Seiten. In diesem ist keins.
+= Seven of the loaves had a mark pressed into them. You turn the eighth over and look at every side. There is no mark on this one.

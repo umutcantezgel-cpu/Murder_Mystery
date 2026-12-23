@@ -47,6 +47,20 @@ class MSchraege extends OutlinedBorder {
   int get hashCode => Object.hash(side, schraege, links);
 }
 
+/// Was in einem [AnimatedSwitcher] noch ausblendet, ohne das, was gerade wiederkommt: Wechselt
+/// ein Bild schneller hin und zurück als die Blende dauert, stünde es sonst zweimal mit demselben
+/// Schlüssel im Baum.
+List<Widget> mVorher(Widget? jetzt, List<Widget> frueher) {
+  final schon = {?jetzt?.key};
+  return [
+    for (final x in frueher.reversed)
+      if (x.key == null || schon.add(x.key!)) x,
+  ].reversed.toList();
+}
+
+/// Der übliche Stapel eines [AnimatedSwitcher] mit [mVorher].
+Widget mBlendstapel(Widget? jetzt, List<Widget> frueher) => Stack(alignment: Alignment.center, children: [...mVorher(jetzt, frueher), ?jetzt]);
+
 /// Wählt für alles darunter das Bild hinter der Seite: welche der vier Kulissen einer Akte
 /// (1 bis 4), wie hell sie steht und, falls nötig, aus welcher Akte sie kommt.
 class MKulisse extends InheritedWidget {
@@ -118,7 +132,7 @@ class _KulissenbildState extends State<Kulissenbild> with SingleTickerProviderSt
     return ClipRect(
       child: AnimatedSwitcher(
         duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 700),
-        layoutBuilder: (jetzt, frueher) => Stack(fit: StackFit.expand, children: [...frueher, ?jetzt]),
+        layoutBuilder: (jetzt, frueher) => Stack(fit: StackFit.expand, children: [...mVorher(jetzt, frueher), ?jetzt]),
         child: AnimatedBuilder(
           key: ValueKey('${widget.akte}${widget.bild}'),
           animation: _c,
@@ -157,7 +171,10 @@ class MTafelGrund extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color.lerp(grund, Colors.white, 0.05)!.withValues(alpha: staerke), grund.withValues(alpha: staerke)],
+          colors: [
+            Color.lerp(grund, Colors.white, 0.05)!.withValues(alpha: staerke),
+            grund.withValues(alpha: staerke),
+          ],
         ),
         borderRadius: BorderRadius.circular(MMass.r6),
         border: Border.all(color: gewaehlt ? f.akzent : rand ?? Colors.white.withValues(alpha: 0.09), width: gewaehlt ? 2 : 1),
@@ -178,7 +195,10 @@ class MSignalstrich extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: ShapeDecoration(color: farbe ?? MFarben.von(context).signal, shape: MSchraege(schraege: hoehe * 0.9)),
-        child: SizedBox(width: breite, height: hoehe),
-      );
+    decoration: ShapeDecoration(
+      color: farbe ?? MFarben.von(context).signal,
+      shape: MSchraege(schraege: hoehe * 0.9),
+    ),
+    child: SizedBox(width: breite, height: hoehe),
+  );
 }

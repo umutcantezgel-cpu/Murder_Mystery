@@ -10,30 +10,30 @@ export 'schriften.dart';
 /// Jede Akte ist ein Film mit eigener Farbe (siehe `AkteStil`); diese Werte gelten ohne Akte.
 abstract final class MRoh {
   // Der Saal.
-  static const grund = Color(0xFF0B0C16);
-  static const grund2 = Color(0xFF141624);
-  static const flaeche = Color(0xFF1D2032);
-  static const flaecheHoch = Color(0xFF2C3047);
+  static const grund = Color(0xFF140806);
+  static const grund2 = Color(0xFF20100B);
+  static const flaeche = Color(0xFF2E1912);
+  static const flaecheHoch = Color(0xFF452A20);
   static const linie = Color(0x2EFFFFFF);
   static const linieStark = Color(0x73FFFFFF);
 
   /// Schrift auf dunklem Grund.
   static const papier = Color(0xFFF7F2E8);
-  static const papierLeise = Color(0xFFC3BECB);
+  static const papierLeise = Color(0xFFCFC0B6);
 
   /// Leiser Text mit „Klare Schrift“.
-  static const papierLeiseKlar = Color(0xFFE2DEE6);
+  static const papierLeiseKlar = Color(0xFFEAE0DA);
 
   /// Licht des Projektors: Marken, Hervorhebungen, Links.
-  static const akzent = Color(0xFFFFB94A);
-  static const akzentHell = Color(0xFFFFD58C);
-  static const akzentSchwach = Color(0x33FFB94A);
+  static const akzent = Color(0xFFFFA24A);
+  static const akzentHell = Color(0xFFFFC98C);
+  static const akzentSchwach = Color(0x33FFA24A);
 
   /// Schriftfarbe auf einer Akzentfläche.
   static const akzentAuf = Color(0xFF1A1006);
 
   /// Signalton der Hauptknöpfe und seine Schrift.
-  static const signal = Color(0xFFDD3A2B);
+  static const signal = Color(0xFFD94A12);
   static const signalAuf = Color(0xFFFFFFFF);
 
   static const gefahr = Color(0xFFE2465A);
@@ -46,8 +46,8 @@ abstract final class MRoh {
   static const messing = Color(0xFFE2BC45);
   static const blutgold = Color(0xFFE89B3C);
 
-  static const nachtOben = Color(0xFF171A2E);
-  static const schwarz = Color(0xFF05060B);
+  static const nachtOben = Color(0xFF3A1B10);
+  static const schwarz = Color(0xFF0A0403);
 
   // Schrift und Töne auf Tafeln ([MBlatt]). Im Kino ist die Tafel dunkel, die Schrift hell.
   static const tinte = papier;
@@ -56,10 +56,10 @@ abstract final class MRoh {
   static const stempelRot = Color(0xFFFF7463);
   static const blatt = flaeche;
   static const blattSchatten = grund2;
-  static const karteikarte = Color(0xFF242840);
+  static const karteikarte = Color(0xFF38211A);
   static const manila = flaecheHoch;
   static const manilaDunkel = grund2;
-  static const kork = Color(0xFF171A2A);
+  static const kork = Color(0xFF26140E);
   static const korkDunkel = grund;
 
   /// Metall an Uhr, Schild und Pokal.
@@ -198,14 +198,7 @@ abstract final class MRohSchrift {
   );
 
   /// Beschriftung der Knöpfe.
-  static const knopf = TextStyle(
-    fontFamily: anzeige,
-    fontSize: 21,
-    height: 1.1,
-    fontWeight: FontWeight.w800,
-    fontVariations: [FontVariation('wght', 800)],
-    letterSpacing: 0.7,
-  );
+  static const knopf = TextStyle(fontFamily: anzeige, fontSize: 21, height: 1.1, fontWeight: FontWeight.w800, fontVariations: [FontVariation('wght', 800)], letterSpacing: 0.7);
 
   // Die Rollen, die „Klare Schrift“ ändert.
   static TextStyle get fliesstext => MKlareSchrift.an ? _klar(_fliesstext, 17) : _fliesstext;
@@ -217,15 +210,8 @@ abstract final class MRohSchrift {
   static TextStyle get handschrift => MKlareSchrift.an ? _klar(_handschrift, 17) : _handschrift;
   static TextStyle get leise => MKlareSchrift.an ? _klar(_leise, 14).copyWith(color: MRoh.papierLeiseKlar) : _leise;
 
-  static TextStyle _klar(TextStyle s, double groesse, [FontWeight gewicht = FontWeight.w400]) => s.copyWith(
-        fontFamily: MSchriftFamilie.klar,
-        fontSize: groesse,
-        height: 1.45,
-        fontWeight: gewicht,
-        fontStyle: FontStyle.normal,
-        letterSpacing: 0,
-        fontVariations: const [],
-      );
+  static TextStyle _klar(TextStyle s, double groesse, [FontWeight gewicht = FontWeight.w400]) =>
+      s.copyWith(fontFamily: MSchriftFamilie.klar, fontSize: groesse, height: 1.45, fontWeight: gewicht, fontStyle: FontStyle.normal, letterSpacing: 0, fontVariations: const []);
 }
 
 /// Die Schriftrollen für Inhalte auf Tafeln ([MBlatt]), als Konstanten.
@@ -371,10 +357,10 @@ class MFarben extends ThemeExtension<MFarben> {
 
   /// Farbe einer Seltenheit (zinn, messing, blutgold).
   Color seltenheit(int stufe) => switch (stufe) {
-        0 => zinn,
-        1 => messing,
-        _ => blutgold,
-      };
+    0 => zinn,
+    1 => messing,
+    _ => blutgold,
+  };
 
   @override
   MFarben copyWith({
@@ -404,35 +390,34 @@ class MFarben extends ThemeExtension<MFarben> {
     Color? signal,
     Color? signalAuf,
     String? akte,
-  }) =>
-      MFarben(
-        grund: grund ?? this.grund,
-        grund2: grund2 ?? this.grund2,
-        flaeche: flaeche ?? this.flaeche,
-        flaecheHoch: flaecheHoch ?? this.flaecheHoch,
-        linie: linie ?? this.linie,
-        linieStark: linieStark ?? this.linieStark,
-        papier: papier ?? this.papier,
-        papierLeise: papierLeise ?? this.papierLeise,
-        tinte: tinte ?? this.tinte,
-        akzent: akzent ?? this.akzent,
-        akzentHell: akzentHell ?? this.akzentHell,
-        akzentSchwach: akzentSchwach ?? this.akzentSchwach,
-        akzentAuf: akzentAuf ?? this.akzentAuf,
-        akzent2: akzent2 ?? this.akzent2,
-        gefahr: gefahr ?? this.gefahr,
-        erfolg: erfolg ?? this.erfolg,
-        warnung: warnung ?? this.warnung,
-        geist: geist ?? this.geist,
-        zinn: zinn ?? this.zinn,
-        messing: messing ?? this.messing,
-        blutgold: blutgold ?? this.blutgold,
-        nachtOben: nachtOben ?? this.nachtOben,
-        schein: schein ?? this.schein,
-        signal: signal ?? this.signal,
-        signalAuf: signalAuf ?? this.signalAuf,
-        akte: akte ?? this.akte,
-      );
+  }) => MFarben(
+    grund: grund ?? this.grund,
+    grund2: grund2 ?? this.grund2,
+    flaeche: flaeche ?? this.flaeche,
+    flaecheHoch: flaecheHoch ?? this.flaecheHoch,
+    linie: linie ?? this.linie,
+    linieStark: linieStark ?? this.linieStark,
+    papier: papier ?? this.papier,
+    papierLeise: papierLeise ?? this.papierLeise,
+    tinte: tinte ?? this.tinte,
+    akzent: akzent ?? this.akzent,
+    akzentHell: akzentHell ?? this.akzentHell,
+    akzentSchwach: akzentSchwach ?? this.akzentSchwach,
+    akzentAuf: akzentAuf ?? this.akzentAuf,
+    akzent2: akzent2 ?? this.akzent2,
+    gefahr: gefahr ?? this.gefahr,
+    erfolg: erfolg ?? this.erfolg,
+    warnung: warnung ?? this.warnung,
+    geist: geist ?? this.geist,
+    zinn: zinn ?? this.zinn,
+    messing: messing ?? this.messing,
+    blutgold: blutgold ?? this.blutgold,
+    nachtOben: nachtOben ?? this.nachtOben,
+    schein: schein ?? this.schein,
+    signal: signal ?? this.signal,
+    signalAuf: signalAuf ?? this.signalAuf,
+    akte: akte ?? this.akte,
+  );
 
   @override
   MFarben lerp(ThemeExtension<MFarben>? other, double t) {
@@ -493,26 +478,26 @@ class MSchrift extends ThemeExtension<MSchrift> {
 
   /// Schriften mit den Farben von [f] (eine Akte färbt Titel und Marke um).
   factory MSchrift.fuer(MFarben f) => MSchrift(
-        titel: MRohSchrift.titel.copyWith(color: f.papier),
-        ueberschrift: MRohSchrift.ueberschrift.copyWith(color: f.papier),
-        text: MRohSchrift.fliesstext.copyWith(color: f.papier),
-        leise: MRohSchrift.leise.copyWith(color: _leise(f)),
-        marke: MRohSchrift.marke.copyWith(color: f.akzent),
-        erzaehler: MRohSchrift.erzaehler.copyWith(color: f.papier),
-        aufmacher: MRohSchrift.aufmacher.copyWith(color: f.papier),
-        zwischentitel: MRohSchrift.zwischentitel.copyWith(color: f.papier),
-        kursiv: MRohSchrift.kursiv.copyWith(color: f.papier),
-        maschine: MRohSchrift.schreibmaschine.copyWith(color: f.papier),
-        telegramm: MRohSchrift.telegramm.copyWith(color: f.papier),
-        hand: f.papier == MDruck.tinte ? MDruckSchrift.hand : MRohSchrift.handschrift.copyWith(color: f.akzentHell),
-        knopf: MRohSchrift.knopf,
-      );
+    titel: MRohSchrift.titel.copyWith(color: f.papier),
+    ueberschrift: MRohSchrift.ueberschrift.copyWith(color: f.papier),
+    text: MRohSchrift.fliesstext.copyWith(color: f.papier),
+    leise: MRohSchrift.leise.copyWith(color: _leise(f)),
+    marke: MRohSchrift.marke.copyWith(color: f.akzent),
+    erzaehler: MRohSchrift.erzaehler.copyWith(color: f.papier),
+    aufmacher: MRohSchrift.aufmacher.copyWith(color: f.papier),
+    zwischentitel: MRohSchrift.zwischentitel.copyWith(color: f.papier),
+    kursiv: MRohSchrift.kursiv.copyWith(color: f.papier),
+    maschine: MRohSchrift.schreibmaschine.copyWith(color: f.papier),
+    telegramm: MRohSchrift.telegramm.copyWith(color: f.papier),
+    hand: f.papier == MDruck.tinte ? MDruckSchrift.hand : MRohSchrift.handschrift.copyWith(color: f.akzentHell),
+    knopf: MRohSchrift.knopf,
+  );
 
   static Color _leise(MFarben f) => switch (f.papierLeise) {
-        final c when !MKlareSchrift.an => c,
-        MDruck.tinteLeise => MDruck.tinteLeiseKlar,
-        _ => MRoh.papierLeiseKlar,
-      };
+    final c when !MKlareSchrift.an => c,
+    MDruck.tinteLeise => MDruck.tinteLeiseKlar,
+    _ => MRoh.papierLeiseKlar,
+  };
 
   /// Titel einer Seite.
   final TextStyle titel;
@@ -574,22 +559,21 @@ class MSchrift extends ThemeExtension<MSchrift> {
     TextStyle? telegramm,
     TextStyle? hand,
     TextStyle? knopf,
-  }) =>
-      MSchrift(
-        titel: titel ?? this.titel,
-        ueberschrift: ueberschrift ?? this.ueberschrift,
-        text: text ?? this.text,
-        leise: leise ?? this.leise,
-        marke: marke ?? this.marke,
-        erzaehler: erzaehler ?? this.erzaehler,
-        aufmacher: aufmacher ?? this.aufmacher,
-        zwischentitel: zwischentitel ?? this.zwischentitel,
-        kursiv: kursiv ?? this.kursiv,
-        maschine: maschine ?? this.maschine,
-        telegramm: telegramm ?? this.telegramm,
-        hand: hand ?? this.hand,
-        knopf: knopf ?? this.knopf,
-      );
+  }) => MSchrift(
+    titel: titel ?? this.titel,
+    ueberschrift: ueberschrift ?? this.ueberschrift,
+    text: text ?? this.text,
+    leise: leise ?? this.leise,
+    marke: marke ?? this.marke,
+    erzaehler: erzaehler ?? this.erzaehler,
+    aufmacher: aufmacher ?? this.aufmacher,
+    zwischentitel: zwischentitel ?? this.zwischentitel,
+    kursiv: kursiv ?? this.kursiv,
+    maschine: maschine ?? this.maschine,
+    telegramm: telegramm ?? this.telegramm,
+    hand: hand ?? this.hand,
+    knopf: knopf ?? this.knopf,
+  );
 
   @override
   MSchrift lerp(ThemeExtension<MSchrift>? other, double t) {
@@ -692,11 +676,11 @@ class MBewegung extends ThemeExtension<MBewegung> {
 
   @override
   MBewegung copyWith({Duration? dauerSchnell, Duration? dauerNormal, Duration? dauerLangsam, Curve? kurve}) => MBewegung(
-        dauerSchnell: dauerSchnell ?? this.dauerSchnell,
-        dauerNormal: dauerNormal ?? this.dauerNormal,
-        dauerLangsam: dauerLangsam ?? this.dauerLangsam,
-        kurve: kurve ?? this.kurve,
-      );
+    dauerSchnell: dauerSchnell ?? this.dauerSchnell,
+    dauerNormal: dauerNormal ?? this.dauerNormal,
+    dauerLangsam: dauerLangsam ?? this.dauerLangsam,
+    kurve: kurve ?? this.kurve,
+  );
 
   @override
   MBewegung lerp(ThemeExtension<MBewegung>? other, double t) => other is MBewegung ? other : this;

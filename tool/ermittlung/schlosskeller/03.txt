@@ -1,0 +1,883 @@
+@kapitel minuten=50 start=ost_eingang zeit=nacht ende=ereignis:hana braucht=f_leuchtspur,f_ablauf,f_zwei_leute,f_gesicht,f_tatort nimmt=f_marzipan,f_tuer_schaden,f_streit_olli,f_can_helm,f_eule,f_wachs,f_splitter,f_guertel,f_schluessel_hier
+# Leuchtfarbe und Möbelwachs
+= Glow Paint and Furniture Wax
+* Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.
+= Two secrets, four friends and a ghost in trainers.
+
+@vorspann
+Ein Uhr nachts. Damir hat eine Runde Tee gemacht, damit alle etwas in der Hand haben. Es hilft. Mit einer Tasse in der Hand kann man schlecht mit dem Finger auf jemanden zeigen.
+= One o’clock in the morning. Damir has made a round of tea so that everyone has something in their hands. It helps. It is hard to point a finger at somebody when you are holding a cup.
+Can sitzt auf der Bank im Ostsaal. Neben ihm sitzt Zeynep, mit verschränkten Armen, wie vor einem Elfmeter.
+= Can is sitting on the bench in the east hall. Next to him sits Zeynep, arms folded, as if facing a penalty.
+Aus Cans Bauchtasche schaut ein Stück Gummiband. Er legt die Hand darauf. Er lächelt. Es ist das schlechteste Lächeln, das du je gesehen hast.
+= A bit of elastic is sticking out of Can’s front pocket. He puts his hand over it. He smiles. It is the worst smile you have ever seen.
+
+@abspann
+Ein Gespenst weniger. Und eine Tür, die jetzt wenigstens weiß, wem sie ihre Schramme verdankt.
+= One ghost fewer. And a door that at least now knows whom to thank for its scratch.
+Beides hat mit dem Schlag nichts zu tun. So ist das mit Geheimnissen. Man sucht eines und findet erst einmal alle anderen.
+= Neither has anything to do with the blow. That is how it is with secrets. You look for one, and first you find all the others.
+Am Kamin wartet Hana. Sie hat Ruß an der Nase und etwas auf dem Herzen.
+= Hana is waiting by the fireplace. She has soot on her nose and something on her mind.
+
+@personen can=ost_bank zeynep=ost_tafel_ost schneider=hinter_theke_west serkan=11.5/10.5 enes=hinter_theke_mitte murat=theke_ostende selin=16.5/15.5 olli=west_bank_sued kaan=west_tafel_sued ahmet=am_rechten_buffet meryem=am_kamin johanna=ost_tafel_west tim=am_sicherungskasten tugba=an_der_wandtafel fatma=13.5/14.5 emine=13.5/15.5 leyla=16.5/12.5 dilara=13.5/16.5
+
+// ------------------------------------------------------------- Fakten
+@fakt f_maske ding bleibt
+# Die Leuchtmaske
+= The glow-in-the-dark mask
+Pappe, weiß bemalt, mit nachleuchtender Farbe. Zwei Löcher für die Augen, ein sehr trauriger Mund. Can hat sie am Freitag gebastelt. Kein Tropfen Wachs klebt daran.
+= Cardboard, painted white, with glow-in-the-dark paint. Two holes for the eyes, a very sad mouth. Can made it on Friday. There is not one drop of wax on it.
+@fakt f_farbtopf ding
+# Ein Töpfchen Nachtleuchtfarbe
+= A little pot of glow paint
+Es steckt in Cans Jacke am Jackenständer. Der Deckel ist offen. Cans Jacke wird noch jahrelang leuchten, und die von Aylin auch.
+= It is in Can’s jacket on the coat stand. The lid is off. Can’s jacket will glow for years to come, and so will Aylin’s.
+@fakt f_taktik schrift bleibt
+# Zeyneps Taktikzettel
+= Zeynep’s tactics sheet
+Eine Serviette mit Kreisen, Kreuzen und Pfeilen. So zeichnet nur, wer eine Fußballmannschaft trainiert.
+= A napkin with circles, crosses and arrows. Only somebody who coaches a football team draws like this.
+- Spielzug: Gespenst
+= Move: Ghost
+- C wartet hinten im Strafraum, Licht aus
+= C waits at the back of the penalty area, lights off
+- Z sichert am Bogen, pfeift, wenn der Hut kommt
+= Z covers the arch, whistles when the hat comes
+- Hut öffnet Tür, C: Buh!
+= Hat opens door, C: Boo!
+- Danach alle lachen
+= Then everyone laughs
+@fakt f_marek_gesicht aussage bleibt
+# Was an Marek vorbeirannte
+= What ran past Marek
+Ein leuchtendes Gesicht flog an ihm vorbei, durch den Durchgang, Richtung Kaminsaal. Erst danach schepperte es an der Theke. Er ist sich sicher: Vor Schreck hat er da gerade eine Platte festgehalten.
+= A glowing face flew past him, through the passage, towards the fireplace hall. Only then did it clatter by the counter. He is certain: he had such a fright that he was hanging on to a platter at the time.
+@fakt f_schleifspur ding
+# Ein heller Streifen im Durchgang
+= A pale streak in the passage
+An der Wand hinter den Getränkekisten leuchtet ein Wischer, wenn man die Hand davorhält. Jemand mit frischer Farbe ist hier um die Ecke gerannt. Schnell.
+= On the wall behind the drinks crates a smear glows when you shade it with your hand. Somebody with fresh paint on them ran round the corner here. Fast.
+@fakt f_aufstellung gedanke bleibt
+# Wer stand wo im Kaminsaal
+= Who stood where in the fireplace hall
+Zeynep am Bogen, Wojtek an der Bogentür, Hana am Kamin, Sibel auf der Bank. Alle vier haben etwas an sich vorbeilaufen spüren. Das Gespenst kam von der Theke und lief in den Turm.
+= Zeynep by the arch, Wojtek by the arched door, Hana by the fire, Sibel on the bench. All four felt something run past them. The ghost came from the counter and ran into the tower.
+@fakt f_can_wahr aussage bleibt
+# Cans Geschichte
+= Can’s story
+Er wollte dich erschrecken. Es kam aber Herr Schneider. Der packte ihn an der Kapuze und rief: „Hab ich dich!“ Can riss sich los und rannte in den Turm. Geschlagen hat er niemanden.
+= He wanted to scare you. But it was Mr. Schneider who came. He grabbed him by the hood and shouted: “Got you!” Can tore himself free and ran into the tower. He didn’t hit anybody.
+@fakt f_can_frei gedanke bleibt
+# Can war zu weit weg
+= Can was too far away
+Beim Scheppern war das leuchtende Gesicht schon durch den Durchgang. Der Versuch hat es bestätigt: Zwanzig Sekunden reichen bis zum Turm. Can hat nicht zugeschlagen.
+= When it clattered, the glowing face was already through the passage. The test confirmed it: twenty seconds is enough to reach the tower. Can did not strike the blow.
+@fakt f_weich aussage bleibt
+# Etwas Weiches an der Klappe
+= Something soft by the flap
+Als Can an der Klappe vorbeirannte, stieß er mit jemandem zusammen. Die Person stand ganz still, trug etwas Schweres und roch nach Mandel. Sie sagte: „Entschuldigung.“
+= As Can ran past the flap, he bumped into somebody. The person was standing quite still, carrying something heavy and smelling of almond. The person said: “Sorry.”
+@fakt f_can_mehr aussage bleibt amRand
+# Nur das mit dem Gespenst
+= Only the bit with the ghost
+Can sagt: „Das mit dem Gespenst war meine Idee. Nur das mit dem Gespenst.“ Dann wechselt er sehr schnell das Thema.
+= Can says: “The bit with the ghost was my idea. Only the bit with the ghost.” Then he changes the subject very quickly.
+@fakt f_handschuh ding bleibt
+# Der linke Arbeitshandschuh
+= The left work glove
+Er lag am Kamin. Größe elf, innen steht ein O. An den Fingern klebt nichts. Der rechte fehlt.
+= It was lying by the fireplace. Size eleven, with an O inside. There is nothing on the fingers. The right one is missing.
+@fakt f_wachsdose ding bleibt
+# Eine Dose Möbelwachs, Eiche dunkel
+= A tin of furniture wax, dark oak
+Sie lag in Wojteks Werkzeugtasche. Der Farbton passt genau zu dem Wachs in der Bogentür. Halb leer ist sie auch.
+= It was in Wojtek’s tool bag. The shade is an exact match for the wax in the arched door. It is half empty too.
+@fakt f_rechenzettel schrift bleibt
+# Wojteks Rechenzettel
+= Wojtek’s calculations
+Kariertes Papier, sehr ordentliche Zahlen. Das Datum ist von heute, achtzehn Uhr zwanzig. Also von vor dem Unfall.
+= Squared paper, very neat figures. The date is today’s, twenty past six in the evening. So it is from before the accident.
+- Bogentür, lichte Höhe: 204
+= Arched door, clear height: 204
+- Kiste mit Griffen: 206
+= Crate with handles: 206
+- Differenz: 2
+= Difference: 2
+- Olli sagen: passt locker
+= Tell Olli: fits easily
++pruefung zeilen=4 gibt=f_wojtek_schuld
+# Welche Zeile kann nicht stimmen?
+= Which line cannot be right?
+Die Kiste war höher als die Tür. Wojtek hat es gewusst, bevor sie losgingen.
+= The crate was taller than the door. Wojtek knew it before they set off.
+@fakt f_wojtek_schuld gedanke bleibt
+# „Passt locker“
+= “Fits easily”
+Wojtek hat sich verrechnet und Olli in die Tür laufen lassen. Seitdem steht Olli allein für zweitausend Euro gerade.
+= Wojtek got his sums wrong and let Olli walk into the door. Since then Olli has been answering for two thousand euros on his own.
+@fakt f_wojtek_wahr aussage bleibt
+# Was Wojtek zugibt
+= What Wojtek admits
+Er hat Olli gesagt, die Kiste passe durch. Danach gab er ihm das Wachs. Und als Herr Schneider brüllte, stand Wojtek hinter Olli und schwieg. Olli hat ihn nie verraten.
+= He told Olli the crate would fit through. Afterwards he gave him the wax. And when Mr. Schneider was roaring, Wojtek stood behind Olli and said nothing. Olli never gave him away.
+@fakt f_olli_satz aussage bleibt
+# Acht Minuten vor zwölf
+= Eight minutes to twelve
+Wojtek hatte sich an der Bogentür den Finger geklemmt. Olli sagte: „Ich hol dir Eis. Und dann red ich mit Schneider.“ Danach hat Wojtek ihn bis zum Licht nicht mehr gesehen.
+= Wojtek had caught his finger in the arched door. Olli said: “I’ll get you some ice. And then I’ll talk to Schneider.” After that Wojtek did not see him again until the lights came on.
+@fakt f_beschlag ding amRand
+# Der eiserne Beschlag
+= The iron fitting
+Eine Weinranke aus Eisen, so lang wie ein Finger. Sie gehört an die Bogentür, unter den geschnitzten Vogel.
+= An iron vine, as long as a finger. It belongs on the arched door, below the carved bird.
+
+// ------------------------------------------------------------- Stellen
+@stelle jacken ort=am_jackenstaender
+# Der Jackenständer
+= The coat stand
+Zwanzig Jacken. Die dritte von links leuchtet, wenn man sich davorstellt. Sie ist violett und gehört Can.
+= Twenty coats. The third from the left glows when you stand in front of it. It is purple and belongs to Can.
++griff tasche gibt=f_farbtopf
+# In die leuchtende Jacke sehen
+= Look in the glowing jacket
+Du greifst hinein und ziehst die Hand schnell wieder heraus. Jetzt hast du einen leuchtenden Daumen. Er wird dir heute noch nützen.
+= You reach in and quickly pull your hand out again. Now you have a glowing thumb. It will come in useful tonight.
++griff schwarz
+# Die schwarze Jacke daneben
+= The black jacket next to it
+Ahmets Jacke. In der Innentasche ist eine Beule, wo etwas Dickes steckte. Jetzt steckt dort nichts mehr.
+= Ahmet’s jacket. There is a bulge in the inside pocket where something thick used to be. Now there is nothing there.
+
+@stelle bank_nord ort=west_bank_nord
+# Die Bank unter den Lichtschächten
+= The bench below the light shafts
+Von hier sieht man durch den Bogen genau auf die Theke. Auf dem Stein liegen Krümel und eine zerknüllte Serviette. Jemand hat lange gewartet.
+= From here you can look through the arch straight at the counter. There are crumbs and a crumpled napkin on the stone. Somebody waited for a long time.
++griff serviette gibt=f_taktik
+# Die Serviette glatt streichen
+= Smooth out the napkin
+Kreise, Kreuze, Pfeile. Oben steht: Spielzug Gespenst. Darunter, sehr klein: Bitte vernichten.
+= Circles, crosses, arrows. At the top it says: Move, Ghost. Below, very small: Please destroy.
+
+@stelle kisten ort=bei_den_kisten
+# Die Getränkekisten im Durchgang
+= The drinks crates in the passage
+Orangensaft, Wasser, Holunder. Eine Kiste steht schief, als wäre jemand dagegengelaufen.
+= Orange juice, water, elderflower. One crate is standing askew, as if somebody had run into it.
++griff schatten gibt=f_schleifspur
+# Die Hand vor die Wand halten
+= Shade the wall with your hand
+In deinem Schatten leuchtet ein Streifen auf, blassgrün, einen Meter lang. Dein Daumen leuchtet solidarisch mit.
+= In your shadow a streak lights up, pale green, a metre long. Your thumb glows along in solidarity.
++griff saft
+# Die schiefe Kiste gerade rücken
+= Straighten the crooked crate
+Marek ruft von nebenan: „Danke!“ Du weißt nicht, wie er das gehört hat.
+= Marek calls from next door: “Thanks!” You have no idea how he heard that.
+
+@stelle kamin3 ort=am_kamin
+# Die Kamin-Nische
+= The fireplace
+Die Asche ist noch lauwarm. Auf dem Sims liegt noch immer der einzelne Arbeitshandschuh.
+= The ashes are still lukewarm. The single work glove is still lying on the mantelpiece.
++griff handschuh gibt=f_handschuh
+# Den Handschuh umdrehen
+= Turn the glove over
+Er ist riesig. Du könntest darin übernachten. Innen steht mit Filzstift ein O.
+= It is enormous. You could spend the night in it. Inside, in felt pen, is an O.
+
+@stelle bogentuer3 ort=vor_bogentuer
+# Die Bogentür
+= The arched door
+Der geschnitzte Vogel sieht beleidigt aus. Die Schramme sitzt ganz oben, knapp unter dem Türsturz. Wer dort anstößt, trägt etwas sehr Hohes.
+= The carved bird looks offended. The scratch is right at the top, just below the lintel. Anyone who bumps into that is carrying something very tall.
++griff messen gibt=m_gemessen
+# Die Tür mit Wojteks Zollstock messen
+= Measure the door with Wojtek’s folding rule
+Er lehnt noch neben dem Rahmen. Vom Boden bis zum Bogen sind es zweihundertvier Zentimeter. Du misst zweimal. Die Tür bleibt dabei.
+= It is still leaning next to the frame. From the floor to the arch it is two hundred and four centimetres. You measure twice. The door sticks to its story.
++griff beschlag3 gibt=f_beschlag
+# Hinter der Fußleiste suchen
+= Search behind the skirting board
+Da liegt etwas aus Eisen. Oder lag es auf dem Fensterbrett? Jedenfalls hast du es jetzt in der Hand: eine kleine Ranke mit zwei Nagellöchern.
+= There is something made of iron. Or was it on the windowsill? In any case you have it in your hand now: a little vine with two nail holes.
+
+@stelle werkzeug ort=5.5/16.5
+# Wojteks Werkzeugtasche
+= Wojtek’s tool bag
+Eine Tasche aus grauem Filz mit einem kleinen Zahlenschloss. Drei Ziffern. Auf dem Anhänger steht: „Code ist das Maß der Dinge.“
+= A grey felt bag with a small combination lock. Three digits. The tag says: “The code is the measure of all things.”
++griff schloss3 raetsel=r_tasche gibt=f_wachsdose,f_rechenzettel
+# Das Zahlenschloss öffnen
+= Open the combination lock
+Klick. Darin liegen Wasserwaage, Bleistifte, eine Dose und ein gefalteter Zettel. Alles ist nach Größe sortiert.
+= Click. Inside are a spirit level, pencils, a tin and a folded piece of paper. Everything is arranged by size.
+
+@stelle treppe ort=wendeltreppe_fuss
+# Der Fuß der Wendeltreppe
+= The foot of the spiral staircase
+Die Stufen drehen sich nach oben ins Dunkle. Irgendwo dort ist die Toilette. Am Geländer leuchtet ein Fingerabdruck.
+= The steps twist upwards into the dark. Somewhere up there is the toilet. A fingerprint is glowing on the railing.
++griff hinauf
+# Drei Stufen hinaufgehen
+= Go up three steps
+Es zieht. Im Fensterchen siehst du die Stadt, ganz klein und voller Lichter. Eines davon gehört zur Detektei. Marlies ist also noch wach.
+= There is a draught. In the little window you can see the city, tiny and full of lights. One of them belongs to the agency. So Marlies is still awake.
+
+@stelle ruestung3 ort=an_der_ruestung
+# Die Ritterrüstung
+= The suit of armour
+Du hältst deinen leuchtenden Daumen vor das Visier. Drinnen schimmert für einen Moment etwas Helles. Papier? Oder nur dein Daumen?
+= You hold your glowing thumb in front of the visor. For a moment something pale shimmers inside. Paper? Or only your thumb?
++griff visier3
+# Das Visier öffnen
+= Open the visor
+Es klemmt noch immer. Der Verschluss ist hinten am Hals, mit einem Riemen und einer sehr alten Schnalle. Dafür braucht man Ruhe und beide Hände. Heute Nacht hast du beides noch nicht.
+= It is still stuck. The fastening is at the back of the neck, a strap with a very old buckle. That takes patience and both hands. Tonight you have neither yet.
+
+@stelle vorrat3 ort=vorrat_mitte
+# Das Regal mit der Torte
+= The shelf with the cake
+Die Torte wartet. Die kleine Figur mit dem Hut trägt noch immer ihre Augenbinde. Du verstehst sie besser als alle anderen.
+= The cake is waiting. The little figure in the hat is still wearing its blindfold. You understand it better than anyone.
++griff ecke
+# Dich in die dunkle Ecke stellen
+= Stand in the dark corner
+Hier hat er gewartet, vier Minuten lang. Man hört alles: den Teekocher, die Schritte hinter der Theke, das eigene Herz.
+= This is where he waited, for four minutes. You can hear everything: the tea urn, the footsteps behind the counter, your own heart.
+
+@stelle wandtafel3 ort=25.5/10.5
+# Die Wandtafel
+= The notice board
+Tugba hat ein neues Blatt aufgehängt. Darauf steht: Neuer Plan. Darunter steht nichts.
+= Tugba has pinned up a new sheet. It says: New schedule. Below that it says nothing.
+
+@stelle grundriss ort=4.5/9.5 wenn=f_taktik,f_marek_gesicht
+# Kreide auf dem Steinboden
+= Chalk on the stone floor
+Du malst den Kaminsaal auf den Boden des Kaminsaals. Es fehlen nur noch die Leute.
+= You draw the fireplace hall on the floor of the fireplace hall. Now all you need is the people.
++griff stellen raetsel=r_aufstellung
+# Die vier aufstellen
+= Place the four people
+Vier Kreuze, vier Leute, ein Pfeil. Er kommt von der Theke und endet im Turm.
+= Four crosses, four people, one arrow. It comes from the counter and ends in the tower.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_tasche art=schloss
+# Das Maß der Dinge
+= The measure of all things
+Drei Ziffern. Wojtek ist Architekt. Er würde nie seinen Geburtstag nehmen. Er würde etwas nehmen, das ihm heute den ganzen Tag verdorben hat.
+= Three digits. Wojtek is an architect. He would never use his birthday. He would use something that has ruined his whole day.
+$ loesung: "204"
+? Was hat Wojtek heute gemessen, und zwar zu spät?
+= What did Wojtek measure today, and too late?
+? Es ist die Höhe der Bogentür. Neben der Tür lehnt ein Zollstock.
+= It is the height of the arched door. A folding rule is leaning beside it.
+? Zwei, null, vier.
+= Two, zero, four.
+! Das Schloss springt auf. Auf der anderen Seite des Saals zuckt Wojtek zusammen.
+= The lock springs open. On the other side of the hall Wojtek flinches.
+
+@raetsel r_aufstellung art=gitter gibt=f_aufstellung
+# Die Aufstellung
+= The line-up
+Vier Leute standen im Kaminsaal, als das Licht ausging. Wer stand wo?
+= Four people were in the fireplace hall when the light went out. Who stood where?
++links
+Zeynep
+= Zeynep
+Wojtek
+= Wojtek
+Hana
+= Hana
+Sibel
+= Sibel
++rechts
+Am Bogen zum Durchgang
+= By the arch to the passage
+An der Bogentür zum Turm
+= By the arched door to the tower
+An der Kamin-Nische
+= By the fireplace
+Auf der Bank an der Westwand
+= On the bench along the west wall
++hinweise
+Zeynep hatte die Theke im Blick.
+= Zeynep had a view of the counter.
+Hana hatte schwarze Hände und roch nach Asche.
+= Hana had black hands and smelled of ashes.
+Wojtek spürte, wie jemand an ihm vorbei in den Turm drängte.
+= Wojtek felt somebody push past him into the tower.
+Sibel weigerte sich zu stehen, solange das Gespenst nicht gefunden ist.
+= Sibel refused to stand up until the ghost had been found.
+? Zeynep sollte pfeifen, wenn du kommst. Das ging nur von einer Stelle aus.
+= Zeynep was supposed to whistle when you came. That was only possible from one spot.
+? Wer in den Turm will, muss durch die Bogentür. Also stand Wojtek dort.
+= Anyone going into the tower has to pass through the arched door. So that is where Wojtek was.
+? Zeynep am Bogen, Wojtek an der Tür, Hana am Kamin, Sibel auf der Bank.
+= Zeynep by the arch, Wojtek by the door, Hana by the fire, Sibel on the bench.
+! Zeynep sieht sich dein Kreidebild an. „Saubere Raumaufteilung“, sagt sie. Dann merkt sie, was sie gerade zugegeben hat.
+= Zeynep looks at your chalk drawing. “Nice use of space,” she says. Then she realises what she has just admitted.
+
+@raetsel r_beschlag art=reihe gibt=m_tuer_heil
+# Eine Tür wird verarztet
+= Treating a door
+Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Bring die Schritte in die richtige Reihenfolge.
+= Wojtek has the right tools, Azra knows how it should be done. Put the steps in the right order.
++teile
+Das falsche Wachs vorsichtig herauskratzen
+= Carefully scrape out the wrong wax
+Den Staub mit einem trockenen Pinsel entfernen
+= Brush away the dust with a dry brush
+Die Schramme mit einem Tropfen Leinöl beruhigen
+= Soothe the scratch with a drop of linseed oil
+Den eisernen Beschlag anlegen
+= Put the iron fitting in place
+Zwei alte Nägel in die alten Löcher drücken
+= Press two old nails into the old holes
+? Erst muss alles Falsche heraus, bevor das Richtige hineindarf.
+= Everything wrong has to come out before anything right may go in.
+? Der Beschlag kommt fast zum Schluss. Nur die Nägel kommen noch danach.
+= The fitting comes almost last. Only the nails come after it.
+? Wachs, Staub, Leinöl, Beschlag, Nägel.
+= Wax, dust, linseed oil, fitting, nails.
+! Der Vogel sieht gleich viel weniger beleidigt aus.
+= The bird looks a lot less offended already.
+
+@stelle tuer_heilen ort=2.5/9.5 wenn=f_beschlag,f_wojtek_wahr
+# Verbandskasten für eine Tür
+= A first-aid kit for a door
+Azra hat ein Fläschchen Leinöl aus ihrer Tasche geholt. Niemand fragt, warum jemand mit Leinöl auf ein Fest geht.
+= Azra has produced a small bottle of linseed oil from her bag. Nobody asks why anyone would bring linseed oil to a party.
++griff verarzten raetsel=r_beschlag
+# Die Tür gemeinsam verarzten
+= Treat the door together
+Olli hält die Lampe. Wojtek hält die Luft an. Am Ende ist noch ein feiner Strich zu sehen. „Den lassen wir“, sagt Azra. „Der gehört jetzt dazu.“
+= Olli holds the lamp. Wojtek holds his breath. In the end a fine line is still visible. “We’ll leave that,” says Azra. “It’s part of the story now.”
+
+// ------------------------------------------------------------- Gespräche
+@gespraech can
+can: Okay. Ich weiß, wie das aussieht. Es sieht grün aus.
+= Okay. I know what this looks like. It looks green.
++thema klo
+# Du hast gesagt, du warst auf der Toilette.
+= You said you were in the toilet.
+can: War ich auch! Oben im Turm! Frag Zeynep!
+= I was! Up in the tower! Ask Zeynep!
++thema tasche
+# Zeigst du mir, was in deiner Tasche leuchtet?
+= Will you show me what’s glowing in your pocket?
+can: Das ist, äh, mein Handy. Das hat so ein Nachtlicht. Sehr teuer. Sehr flach. Mit Gummiband.
+= That’s, er, my phone. It’s got a night light. Very expensive. Very thin. With elastic.
++thema mehr wenn=verhoer:v_can gibt=f_can_mehr
+# Ist das jetzt wirklich alles?
+= Is that really everything now?
+can: Ja! Alles! Das mit dem Gespenst war meine Idee. Nur das mit dem Gespenst.
+= Yes! Everything! The bit with the ghost was my idea. Only the bit with the ghost.
+ich: Nur das?
+= Only that?
+can: Der Tee ist gut, oder? Damir macht echt guten Tee.
+= The tea’s good, isn’t it? Damir makes really good tea.
++zeige f_farbtopf
+can: Das ist nicht meine Jacke. Doch, das ist meine Jacke. Leuchtet Aylins auch? Oh nein.
+= That’s not my jacket. Yes, it is my jacket. Is Aylin’s glowing too? Oh no.
++zeige f_eule
+can: Die Nachteulen? Das hat damit nichts zu tun. Das ist geheim. Also, nicht geheim geheim. Nur geheim.
+= The night owls? That’s got nothing to do with this. It’s secret. I mean, not secret secret. Just secret.
++zeige f_can_helm
+can: Der Helm? Ich hab ihm nur Hallo gesagt. Können wir über das Gespenst reden? Beim Gespenst kenn ich mich aus.
+= The helmet? I only said hello to it. Can we talk about the ghost? I know my way around the ghost.
++nichts
+can: Leuchtet das? Nein? Dann war ich das nicht.
+= Does it glow? No? Then it wasn’t me.
+can: Ich sag erst mal gar nichts. Das kann ich nur sehr kurz, also beeil dich.
+= I’m not saying anything for now. I can only do that for a very short time, so hurry up.
+
+@gespraech zeynep
+zeynep: Mein Mandant war auf dem Klo.
+= My client was in the toilet.
++thema mandant
+# Seit wann bist du seine Anwältin?
+= Since when have you been his lawyer?
+zeynep: Seit der U zwölf. Er hat im Tor gestanden. Er hat keinen einzigen Ball gehalten, aber er ist bei jedem Spiel gekommen.
+= Since the under-twelves. He was our goalkeeper. He never saved a single ball, but he turned up for every match.
++zeige f_taktik gibt=m_zeynep_weich
+zeynep: Da steht doch: bitte vernichten!
+= It says right there: please destroy!
+Sie setzt sich hin. Zum ersten Mal heute sieht sie nicht aus wie jemand, der gleich eingewechselt wird.
+= She sits down. For the first time tonight she does not look like somebody about to be sent on.
+zeynep: Es sollte lustig sein. Du machst die Tür auf, er macht Buh, alle lachen. Ich stand am Bogen und sollte pfeifen. Dann ging das Licht aus, und dann ist er an mir vorbeigerannt. Ich hab nicht gepfiffen. Ich hab gar nichts gemacht.
+= It was supposed to be funny. You open the door, he goes boo, everyone laughs. I was by the arch and was meant to whistle. Then the light went out, and then he ran past me. I didn’t whistle. I didn’t do anything at all.
++zeige f_marek_gesicht
+zeynep: Stimmt. Erst ist er an mir vorbei, dann hat es gescheppert. Das ist doch gut für ihn? Sag, dass das gut für ihn ist.
+= That’s right. First he went past me, then it clattered. That’s good for him, isn’t it? Tell me that’s good for him.
++nichts
+zeynep: Kein Kommentar. Das sagen wir auch nach jeder Niederlage.
+= No comment. That’s what we say after every defeat, too.
+
+@gespraech murat
+murat: Suppe ist in zehn Minuten fertig. Fragen gern vorher, dann habe ich die Hände frei.
+= Soup’s ready in ten minutes. Questions before that, please, while my hands are free.
++thema dunkel gibt=f_marek_gesicht
+# Hast du im Dunkeln etwas gesehen?
+= Did you see anything in the dark?
+murat: Du lachst mich aus. Ein Gesicht. Es kam von der Theke, an mir vorbei, und weg durch den Durchgang. Ohne Körper. Mit traurigem Mund. Ich dachte, das ist mein Gewissen, wegen dem Parkplatz.
+= You’ll laugh at me. A face. It came from the counter, went past me and off through the passage. Without a body. With a sad mouth. I thought it was my conscience, because of the parking space.
+ich: War das vor dem Scheppern oder danach?
+= Was that before the clatter or after?
+murat: Davor. Ich hatte die Käseplatte im Arm und dachte: Wenn jetzt noch etwas kommt, lasse ich sie fallen. Dann kam das Scheppern. Und ich habe sie gehalten.
+= Before. I had the cheese platter in my arms and thought: if anything else happens now, I’ll drop it. Then came the clatter. And I held on to it.
+Er ist immer noch stolz darauf.
+= He is still proud of it.
++nichts
+murat: Das gehört nicht auf meine Rechnung.
+= That doesn’t go on my bill.
+
+@gespraech selin
+selin: Hast du es gefangen? Sag, dass du es gefangen hast.
+= Have you caught it? Tell me you’ve caught it.
++thema gespenst
+# Wo warst du, als es dunkel war?
+= Where were you when it was dark?
+selin: Auf der Bank, an der Westwand. Mit beiden Beinen oben. Und dann huscht dieses Gesicht vorbei. Es hat Entschuldigung gesagt! Ein höfliches Gespenst!
+= On the bench, along the west wall. With both legs up. And then this face darts past. It said sorry! A polite ghost!
++zeige f_maske
+selin: Pappe. Ich habe wegen Pappe geschrien. Gib her. Ich will sie einmal aufsetzen. Nur kurz. Zur Rache.
+= Cardboard. I screamed because of cardboard. Give it here. I want to put it on once. Just for a second. For revenge.
++nichts
+selin: Ist das echt oder ist das wieder Pappe?
+= Is that real or is it cardboard again?
+
+@gespraech meryem
+meryem: Ich habe gefegt. Ich habe noch nie so gründlich gefegt.
+= I’ve been sweeping. I’ve never swept so thoroughly.
++thema wo
+# Warst du die ganze Zeit hier?
+= Were you here the whole time?
+meryem: Hier am Kamin, auf den Knien. Meine Hände sehen aus wie zwei Maulwürfe. Etwas ist hinter mir vorbeigerannt. Turnschuhe. Die quietschen auf Stein.
+= Here by the fire, on my knees. My hands look like two moles. Something ran past behind me. Trainers. They squeak on stone.
++zeige f_handschuh
+meryem: Der gehört Olli. Er hat sich um halb acht hier die Hände gewärmt. Am kalten Kamin. Ich habe nichts gesagt, er sah so zufrieden aus.
+= That’s Olli’s. He was warming his hands here at half past seven. By the cold fireplace. I didn’t say anything, he looked so content.
++nichts
+meryem: Das brennt nicht. Mehr weiß ich nicht darüber.
+= It won’t burn. That’s all I know about it.
+
+@gespraech olli
+olli: Kann ich was tragen? Ich würde gern was tragen.
+= Can I carry something? I’d really like to carry something.
++thema tuer
+# Erzähl mir von der Bogentür.
+= Tell me about the arched door.
+olli: War ich. Hab nicht aufgepasst. Ich bin halt so breit.
+= That was me. Wasn’t paying attention. I’m just so wide.
+ich: Die Schramme ist ganz oben. Nicht an der Seite.
+= The scratch is right at the top. Not at the side.
+Er sieht kurz zu Wojtek hinüber. Dann wieder auf seine Schuhe.
+= He glances briefly at Wojtek. Then back at his shoes.
+olli: War trotzdem ich.
+= Still me, though.
++zeige f_handschuh
+olli: Oh, den hab ich gesucht. Danke. Den anderen hab ich, glaub ich, in der Weste.
+= Oh, I’ve been looking for that. Thanks. The other one’s in my waistcoat, I think.
+Er klopft auf die Westentasche. Dann hört er auf zu klopfen und lächelt nicht mehr.
+= He pats his waistcoat pocket. Then he stops patting and is no longer smiling.
++zeige f_rechenzettel
+olli: Wo hast du das her? Leg das zurück. Bitte. Der hat nächste Woche eine wichtige Prüfung. Statik. Wenn das rauskommt, lachen die ihn aus.
+= Where did you get that? Put it back. Please. He’s got an important exam next week. Structural engineering. If that gets out, they’ll laugh at him.
++nichts
+olli: Sieht schwer aus. Soll ich?
+= Looks heavy. Shall I?
+
+@gespraech kaan
+kaan: Weißt du, dass ein Gewölbe nur hält, weil jeder Stein fällt? Alle fallen gleichzeitig, und darum fällt keiner. Entschuldigung. Ich rede, wenn ich nicht reden will.
+= Did you know that a vault only holds because every stone is falling? They all fall at once, and that’s why none of them falls. Sorry. I talk when I don’t want to talk.
++thema vorbei
+# Du standst an der Bogentür. Ist jemand vorbeigekommen?
+= You were by the arched door. Did anyone come past?
+kaan: Ja. Im Dunkeln. Jemand hat sich an mir vorbeigedrückt, in den Turm. Schnell. Er hat ein bisschen geleuchtet, aber ich dachte, das ist der Schmerz.
+= Yes. In the dark. Somebody squeezed past me, into the tower. Fast. He was glowing a bit, but I thought that was the pain.
++thema finger
+# Warum stehst du um Mitternacht an der kaputten Tür?
+= Why were you standing by the broken door at midnight?
+kaan: Ich wollte, also, ich habe nur geschaut, ob man etwas sieht. Und dann ist sie zugefallen. Auf den Finger. Türen haben ein Gedächtnis.
+= I wanted, well, I was only checking whether you could see anything. And then it swung shut. On my finger. Doors have memories.
++zeige f_wachsdose
+kaan: Eiche dunkel. Ja. Gut. Es war als Geste gemeint.
+= Dark oak. Yes. All right. It was meant as a gesture.
++nichts
+kaan: Das ist nicht maßstabsgetreu.
+= That’s not to scale.
+
+@gespraech schneider
+schneider: Haben Sie das Gesicht?
+= Have you got the face?
++thema kopf
+# Fällt Ihnen inzwischen mehr ein?
+= Has anything else come back to you?
+schneider: Eine Kapuze. Ich hatte eine Kapuze in der Hand. Dann war sie weg, und meine Hand war leer. Und dann hatte ich wieder etwas in der Hand. Aber keine Kapuze mehr.
+= A hood. I had a hood in my hand. Then it was gone, and my hand was empty. And then I had something in my hand again. But not a hood any more.
+ich: Was war es?
+= What was it?
+Er macht eine Faust und öffnet sie wieder. Er sieht hinein, als läge es noch darin.
+= He makes a fist and opens it again. He looks into it as if it were still lying there.
+schneider: Weiß ich nicht. Etwas, das man nicht loslässt.
+= I don’t know. Something you don’t let go of.
++zeige f_maske
+schneider: Das ist es! Das ist das Gesicht! Aus Pappe! Ich habe mich vor Pappe erschrocken!
+= That’s it! That’s the face! Made of cardboard! I was frightened by cardboard!
+schneider: Wer hat das gemacht? Die Farbe ist gut. Sehr gleichmäßig.
+= Who made that? The paint’s good. Very even.
++zeige f_rechenzettel wenn=wahl:wojtek=selbst
+schneider: Er hat es mir schon gesagt. Mit rotem Kopf, aber er hat es gesagt. Zwei Zentimeter. So etwas passiert auch Leuten mit Diplom.
+= He’s already told me. Red as a beetroot, but he told me. Two centimetres. It happens to people with degrees, too.
++nichts
+schneider: Was soll ich damit? Ich bin krank.
+= What am I supposed to do with that? I’m unwell.
+
+@gespraech serkan
+serkan: Er hat schon zweimal gefragt, ob jemand die Heizung herunterdreht. Er erholt sich.
+= He’s asked twice whether somebody could turn down the heating. He’s recovering.
++nichts
+serkan: Das heilt von allein.
+= That’ll heal by itself.
+
+@gespraech johanna
+johanna: Wenn du noch einmal das Licht ausmachst, sag vorher Bescheid. Ich will das fotografieren.
+= If you turn the light off again, let me know first. I want to photograph it.
++thema helfen wenn=f_can_wahr
+# Kannst du für mich zählen? Ganz genau?
+= Can you count for me? Precisely?
+johanna: Ich zähle genauer als eine Kirchenuhr.
+= I count more precisely than a church clock.
++nichts
+johanna: Dafür brauche ich ein Stativ.
+= I’d need a tripod for that.
+
+@gespraech enes
+enes: Neuer Tee. Er heißt „Nach dem Schreck“. Das ist derselbe wie vorher, aber stärker.
+= New tea. It’s called “After the Fright”. It’s the same as before, only stronger.
++zeige f_marzipan
+enes: Can hat Marzipan am Ärmel. Ich sage es nur. Ich erkenne Marzipan auf drei Meter.
+= Can’s got marzipan on his sleeve. I’m just saying. I can spot marzipan at three metres.
++nichts
+enes: Nicht so laut, der Tee zieht.
+= Not so loud, the tea is brewing.
+
+@gespraech tim
+tim: Licht läuft stabil. Ich habe der Sicherung einen Namen gegeben. Sie heißt Hoffnung.
+= The lights are stable. I’ve given the fuse a name. It’s called Hope.
++nichts
+tim: Kann ich dir ein Verlängerungskabel anbieten? Nein? Verstehe ich.
+= Can I offer you an extension lead? No? I understand.
+
+@gespraech tugba
+tugba: Ich mache einen neuen Plan. Drei Punkte. Mir fällt keiner ein.
+= I’m making a new schedule. Three points. I can’t think of any.
++zeige f_taktik
+tugba: Das war ein eigener Programmpunkt?! Ohne Magnet?! Zeynep! Can!
+= That was a separate item on the programme?! Without a magnet?! Zeynep! Can!
++nichts
+tugba: Schreib es unter Punkt eins. Der ist noch frei.
+= Put it under point one. It’s still free.
+
+@gespraech fatma
+fatma: War es Can?
+= Was it Can?
+Sie fragt es sehr leise. Du kannst nicht sagen, ob sie hofft oder fürchtet, dass du Ja sagst.
+= She asks it very quietly. You cannot tell whether she is hoping or dreading that you will say yes.
++thema nein wenn=f_can_frei
+# Nein. Can war es nicht.
+= No. It wasn’t Can.
+fatma: Gut. Das ist gut. Er macht nur Quatsch. Er würde nie jemandem wehtun.
+= Good. That’s good. He just messes about. He would never hurt anybody.
+ich: Und du?
+= And you?
+fatma: Ich zeichne nur.
+= I only draw.
++nichts
+fatma: Zeigst du mir das morgen? Heute kann ich nicht mehr gut hinsehen.
+= Will you show me that tomorrow? I can’t look properly any more tonight.
+
+@gespraech emine
+emine: Kinder, die Unsinn machen, sehen einem in die Augen. Wer etwas Schlimmes getan hat, sieht auf seine Schuhe. Das ist meine Erfahrung mit der dritten Klasse.
+= Children who’ve been up to mischief look you in the eye. Anyone who’s done something bad looks at their shoes. That’s my experience with year three.
++nichts
+emine: Das klären wir nach der Pause.
+= We’ll sort that out after break.
+
+@gespraech ahmet
+ahmet: Es war Can? Mit einer Maske? Ha! Dann ist ja alles geklärt! Ist alles geklärt?
+= It was Can? In a mask? Ha! Then it’s all cleared up! Is it all cleared up?
++thema nein2 wenn=f_can_frei
+# Leider nein. Er hat nicht zugeschlagen.
+= I’m afraid not. He didn’t strike the blow.
+ahmet: Oh. Schade. Ich meine: gut für Can.
+= Oh. Pity. I mean: good for Can.
++nichts
+ahmet: Kann das bis nach der Suppe warten?
+= Can that wait until after the soup?
+
+@gespraech leyla
+leyla: In zehn Minuten Linsensuppe. Wer nicht isst, macht sich verdächtig.
+= Lentil soup in ten minutes. Anyone who doesn’t eat makes themselves suspicious.
++nichts
+leyla: Umrühren hilft.
+= Stirring helps.
+
+@gespraech dilara
+dilara: Die Maske? Pappe, Acryl, Freitag dieser Woche. Sammlerwert: ein Lächeln.
+= The mask? Cardboard, acrylic, Friday of this week. Collector’s value: one smile.
++zeige f_beschlag
+dilara: Gib mal. Handgeschmiedet, und die Löcher sind noch sauber. Das kann man wieder anbringen. Aber richtig, nicht mit Möbelwachs. Hol mich, wenn ihr so weit seid.
+= Give it here. Hand-forged, and the holes are still clean. That can go back on. But properly, not with furniture wax. Fetch me when you’re ready.
++nichts
+dilara: Hübsch. Ich würde es unter Glas legen.
+= Pretty. I’d put it under glass.
+Sie sieht kurz zum Turm hinüber und runzelt die Stirn.
+= She glances over at the tower and frowns.
+
+// ------------------------------------------------------------- Verhöre
+@verhoer v_can person=can wenn=f_taktik,f_marek_gesicht gibt=f_can_wahr,f_maske,f_weich geduld=5
+# Can und das Gespenst
+= Can and the ghost
++runde
+? Er behauptet, er sei auf der Toilette gewesen. Seine Hand hat etwas anderes hinterlassen.
+= He claims he was in the toilet. His hand left something that says otherwise.
+can: Verhör! Krass. Muss ich einen Anruf machen? Ach nein, geht ja nicht.
+= An interrogation! Wild. Do I get to make a phone call? Oh no, there’s no signal.
+++satz bricht=f_leuchtspur,f_marzipan
+# Um Mitternacht war ich auf dem Klo. Ich war nie im Vorratsraum.
+= At midnight I was in the toilet. I was never in the storeroom.
+> can: Oben im Turm. Zwei Treppen hoch. Da hört man nichts. Und riechen tut es nach Zitrone.
+= Up in the tower. Two flights up. You can’t hear a thing. And it smells of lemon.
+! ich: Innen an der Vorratstür leuchtet eine linke Hand. Halt deine mal daneben.
+= There’s a left hand glowing on the inside of the storeroom door. Hold yours up next to it.
+! can: Muss ich nicht. Ich weiß, wie groß die ist.
+= Don’t need to. I know how big it is.
+++satz
+# Ich mag Herrn Schneider. Echt.
+= I like Mr. Schneider. Honestly.
+> can: Wir machen zusammen den Adventsmarkt. Er hat zu meinem Plakat gesagt: Kann man lassen. Ich hab das eingerahmt!
+= We’re doing the Christmas market together. He said about my poster: It’ll do. I had that framed!
+++satz
+# Das in meiner Tasche ist nur ein Spielzeug.
+= The thing in my pocket is just a toy.
+> can: Es ist aus Pappe. Pappe hat noch nie jemandem wehgetan. Außer beim Schneiden.
+= It’s made of cardboard. Cardboard never hurt anybody. Except when you cut it.
++runde
+? Er will niemanden mit hineinziehen. Aber es gibt einen Zettel mit einem Z darauf.
+= He doesn’t want to drag anyone else into it. But there is a sheet of paper with a Z on it.
+can: Okay. Ich war drin. Ich wollte dich erschrecken. Buh und so. Nur dich! Mit Hut! Das wäre so gut gewesen!
+= Okay. I was in there. I wanted to scare you. Boo and all that. Only you! In a hat! It would have been so good!
+++satz bricht=f_taktik
+# Das habe ich ganz allein geplant.
+= I planned it all by myself.
+> can: Total allein. Niemand wusste davon. Schon gar nicht Zeynep. Habe ich Zeynep gesagt? Ich meine niemand.
+= Completely alone. Nobody knew about it. Least of all Zeynep. Did I say Zeynep? I mean nobody.
+! ich: Spielzug Gespenst. Z sichert am Bogen. Bitte vernichten.
+= Move, Ghost. Z covers the arch. Please destroy.
+! can: Zeynep! Du solltest ihn doch essen!
+= Zeynep! You were supposed to eat it!
+++satz
+# Dann ging das Licht aus, und ich dachte: perfekt.
+= Then the light went out and I thought: perfect.
+> can: Besser als geplant! Ich dachte, das ist von Tugba! Und dann geht die Tür auf, ich springe raus, ich mache Buh. Und dann war es nicht der Hut.
+= Better than planned! I thought it was Tugba’s doing! And then the door opens, I jump out, I go boo. And then it wasn’t the hat.
+++satz
+# Er hat mich an der Kapuze gepackt.
+= He grabbed me by the hood.
+> can: Hab ich dich! Hat er gerufen. Und er hat gelacht dabei. Kurz. Ich glaube, er fand es lustig, eine Sekunde lang.
+= Got you! That’s what he shouted. And he laughed. Just briefly. I think he thought it was funny, for a second.
++runde
+? Die wichtigste Frage: Wo war er, als es schepperte? Jemand mit einer Käseplatte weiß es.
+= The most important question: where was he when it clattered? Somebody with a cheese platter knows.
+can: Ich hab mich losgerissen und bin gerannt. Und jetzt denken alle, ich hab ihn umgehauen.
+= I tore myself loose and ran. And now everybody thinks I knocked him down.
+++satz bricht=f_marek_gesicht
+# Ich kann nicht beweisen, dass ich da schon weg war.
+= I can’t prove that I was already gone by then.
+> can: Es war ja dunkel. Wer soll mich denn gesehen haben? Mich sieht doch keiner. Oh. Warte.
+= It was dark. Who could have seen me? Nobody can see me. Oh. Wait.
+! ich: Doch. Du warst der Einzige, den man sehen konnte. Marek sah dich im Durchgang, und erst danach hat es gescheppert.
+= Yes, they could. You were the only one anybody could see. Marek saw you in the passage, and only then did it clatter.
+! can: Die Maske hat mich gerettet? Die Maske hat mich gerettet!
+= The mask saved me? The mask saved me!
+++satz
+# An der Klappe bin ich in jemanden reingerannt.
+= By the flap I ran into somebody.
+> can: Voll rein. Weich. Mit etwas Schwerem dabei. Und es hat nach Mandel gerochen. Die Person hat Entschuldigung gesagt. Dabei war ich es ja.
+= Full on. Soft. Carrying something heavy. And there was a smell of almond. The person said sorry. Even though it was my fault.
+++satz
+# Danach hab ich mich im Turm versteckt.
+= After that I hid in the tower.
+> can: Auf dem Klo! Das war also gar nicht gelogen! Nur zu früh gesagt!
+= In the toilet! So it wasn’t even a lie! I just said it too early!
++falsch
+can: Das leuchtet mir nicht ein. Ha. Entschuldigung. Aber wirklich, das passt nicht.
+= I don’t see the light there. Ha. Sorry. But seriously, that doesn’t fit.
+can: Versteh ich nicht. Und ich verstehe sonst alles falsch, also ist das neu.
+= I don’t get it. And I usually get everything wrong, so that’s new.
++abbruch
+Can redet jetzt über Fußball. Zeynep redet über Can. Du wartest, bis beide Luft holen, und fängst von vorn an.
+= Can is talking about football now. Zeynep is talking about Can. You wait until both of them breathe in and start again.
++ende
+Can legt die Maske auf den Tisch. Sie sieht traurig zu ihm hoch.
+= Can puts the mask on the table. It looks up at him sadly.
+can: Ich wollte sofort zurück und gucken, wie es ihm geht. Aber ich hatte Angst. Und dann war Licht. Und alle standen da.
+= I wanted to go straight back and see how he was. But I was scared. And then the light was on. And everyone was standing there.
+
+@verhoer v_wojtek person=kaan wenn=f_wachsdose,f_wojtek_schuld gibt=f_wojtek_wahr,f_olli_satz geduld=5
+# Wojtek und die zwei Zentimeter
+= Wojtek and the two centimetres
++runde
+? Er sagt, das Wachs sei nicht von ihm. Du hast seine Tasche geöffnet.
+= He says the wax isn’t his. You have opened his bag.
+kaan: Ich dachte, es geht um den Schlag. Es geht doch um den Schlag?
+= I thought this was about the blow. It is about the blow, isn’t it?
+++satz
+# Ein Unfall beim Tragen. So etwas passiert auf jeder Baustelle.
+= An accident while carrying. It happens on every building site.
+> kaan: Man sagt dann Entschuldigung und ruft den Tischler.
+= You say sorry and call the joiner.
+++satz bricht=f_wachsdose
+# Mit dem Möbelwachs habe ich nichts zu tun.
+= I had nothing to do with the furniture wax.
+> kaan: Vielleicht hatte Olli welches dabei. Leute haben Wachs dabei. Bestimmt.
+= Maybe Olli had some on him. People carry wax. I’m sure they do.
+! ich: Eiche dunkel, halb leer, in deiner Tasche. Zwischen Wasserwaage und Bleistiften.
+= Dark oak, half empty, in your bag. Between the spirit level and the pencils.
+! kaan: Nach Größe sortiert. Ja. Das bin ich.
+= Arranged by size. Yes. That’s me.
+++satz
+# Olli hat gesagt, er war es. Das muss man doch respektieren.
+= Olli said it was him. You have to respect that.
+> kaan: Er hat es sofort gesagt. Bevor ich den Mund aufmachen konnte. Also, fast bevor.
+= He said it straight away. Before I could open my mouth. Well, almost before.
++runde
+? Auf einem karierten Zettel steht eine falsche Zeile.
+= There is a wrong line on a sheet of squared paper.
+kaan: Es ist eine Tür. Es sind zweitausend Euro. Und ich habe am Donnerstag Prüfung.
+= It’s a door. It’s two thousand euros. And I’ve got an exam on Thursday.
+++satz bricht=f_wojtek_schuld,f_rechenzettel
+# Niemand konnte vorher wissen, dass die Kiste nicht passt.
+= Nobody could have known beforehand that the crate wouldn’t fit.
+> kaan: Türen sind alt. Kisten sind neu. Da treffen zwei Welten aufeinander.
+= Doors are old. Crates are new. It’s a clash of two worlds.
+! ich: Zweihundertvier und zweihundertsechs. Du hast es ausgerechnet. Und dann hast du geschrieben: Passt locker.
+= Two hundred and four and two hundred and six. You worked it out. And then you wrote: fits easily.
+! kaan: Ich habe die Zahlen vertauscht. Im Kopf. Ich dachte, die Tür ist die größere. Und als es gekracht hat, wusste ich es sofort.
+= I swapped the numbers. In my head. I thought the door was the bigger one. And when it crunched, I knew at once.
+++satz
+# Olli hat mich nie verraten.
+= Olli never gave me away.
+> kaan: Ich stand hinter ihm. Schneider brüllt, und Olli sagt: War ich. Und ich denke: Jetzt. Sag es jetzt. Und dann war jetzt vorbei.
+= I was standing behind him. Schneider’s roaring, and Olli says: It was me. And I think: Now. Say it now. And then now was over.
+++satz
+# Und dann holt er mir auch noch Eis.
+= And then he even goes and gets me some ice.
+> kaan: Acht Minuten vor zwölf. Mein Finger war in der Tür. Er sagt: Ich hol dir Eis. Und dann red ich mit Schneider. Dann ist er los. Ich habe ihn erst wieder gesehen, als das Licht an war.
+= Eight minutes to twelve. My finger was in the door. He says: I’ll get you some ice. And then I’ll talk to Schneider. Then off he went. I didn’t see him again until the light was on.
++falsch
+kaan: Das trägt nicht. Rein statisch.
+= That won’t hold. Structurally speaking.
+kaan: Hm. Nein. Miss noch mal nach.
+= Hm. No. Measure again.
++abbruch
+Wojtek steht auf und misst die Tischplatte aus. Danach geht es ihm besser, und ihr beginnt von vorn.
+= Wojtek gets up and measures the tabletop. After that he feels better, and you start again.
++ende
+kaan: Zwei Zentimeter. Es sind nur zwei Zentimeter. Und ich lasse ihn dafür den ganzen Abend allein auf dieser Bank sitzen.
+= Two centimetres. It’s only two centimetres. And because of that I’ve let him sit alone on that bench all evening.
+
+// ------------------------------------------------------------- Schlüsse
+@schluss f_weich,f_zwei_leute gibt=m_zweite_person
+Can stieß an der Klappe mit jemandem zusammen. Dort beginnt auch das Wachs. Die zweite Person stand also schon da, bevor Herr Schneider das zweite Mal rief. Sie hatte etwas Schweres bei sich. Und sie sagte Entschuldigung, obwohl sie gar nichts getan hatte. Noch nicht.
+= Can bumped into somebody by the flap. That is also where the wax begins. So the second person was already standing there before Mr. Schneider shouted the second time. That person was carrying something heavy. And said sorry without having done anything. Not yet.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_gespenst fertig=f_can_wahr
+# Finde heraus, was Can um Mitternacht getan hat.
+= Find out what Can did at midnight.
+? Rede mit Can und Zeynep im Ostsaal. Danach brauchst du Beweise.
+= Talk to Can and Zeynep in the east hall. Then you need evidence.
+? Zeynep hat von der Bank unter den Lichtschächten aus aufgepasst. Sieh nach, was dort liegt. Marek hat im Dunkeln etwas gesehen.
+= Zeynep kept watch from the bench below the light shafts. See what is lying there. Marek saw something in the dark.
+? Mit dem Taktikzettel und Mareks Aussage kannst du Can verhören.
+= With the tactics sheet and Marek’s statement you can question Can.
+@ziel z_versuch wenn=f_can_wahr fertig=f_can_frei
+# Prüfe, ob Can die Wahrheit sagt.
+= Check whether Can is telling the truth.
+? Zeichne im Kaminsaal auf, wer wo stand. Die Kreide liegt bereit.
+= Map out who stood where in the fireplace hall. The chalk is ready.
+? Bitte danach Joanna im Ostsaal, für dich zu zählen.
+= Then ask Joanna in the east hall to count for you.
+@ziel z_tuer fertig=f_wojtek_wahr
+# Wer hat die Bogentür wirklich auf dem Gewissen?
+= Who is really to blame for the arched door?
+? Miss die Tür. Und sieh dir Wojteks Werkzeugtasche im Kaminsaal an.
+= Measure the door. And look at Wojtek’s tool bag in the fireplace hall.
+? Der Code der Tasche ist die Höhe der Tür. Prüfe danach im Notizbuch den Rechenzettel.
+= The code for the bag is the height of the door. Then check the sheet of calculations in your notebook.
+? Auf dem Rechenzettel ist die letzte Zeile falsch. Danach kannst du Wojtek verhören.
+= The last line on the calculations is wrong. After that you can question Wojtek.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis versuch wenn=f_can_wahr,f_aufstellung,thema:johanna_helfen gibt=f_can_frei
+# Der Versuch
+= The test
+Tim hat die Hand am Schalter. Can steht im Vorratsraum und trägt die Maske. Joanna steht an der Theke und hebt einen Finger.
+= Tim has his hand on the switch. Can is standing in the storeroom wearing the mask. Joanna is standing by the counter and raises a finger.
+johanna: Eins. Zwei. Drei.
+= One. Two. Three.
+Licht aus. Ein trauriges Gesicht fliegt durch die Dunkelheit. Es stolpert einmal, sagt „Aua“ und biegt in den Durchgang.
+= Lights out. A sad face flies through the darkness. It stumbles once, says “Ouch” and turns into the passage.
+johanna: Neun. Zehn. Elf.
+= Nine. Ten. Eleven.
+Aus dem Turm ruft Can: „Bin da!“ Joanna senkt den Finger.
+= From the tower Can calls: “I’m here!” Joanna lowers her finger.
+johanna: Vierzehn. Zum Scheppern hat er noch sechs Sekunden übrig. Und er war schon hinter der Bogentür.
+= Fourteen. He’d still have six seconds to spare before the clatter. And he was already on the other side of the arched door.
+Zeynep klatscht einmal in die Hände. Dann wischt sie sich über die Augen und behauptet, das sei Staub.
+= Zeynep claps her hands once. Then she wipes her eyes and claims it is dust.
+
+@ereignis wojtek wenn=f_wojtek_wahr
+# Zwei Zentimeter Mut
+= Two centimetres of courage
+Wojtek hält den Rechenzettel in der Hand. Er sieht zu Olli hinüber, der allein auf seiner Bank sitzt. Dann sieht er dich an.
+= Wojtek is holding the sheet of calculations. He looks over at Olli, who is sitting alone on his bench. Then he looks at you.
+kaan: Muss Herr Schneider das erfahren?
+= Does Mr. Schneider have to find out?
++wahl
+# Was sagst du ihm?
+= What do you tell him?
+++option selbst gibt=g_wojtek_selbst
+# „Ja. Aber nicht von mir. Von dir.“
+= “Yes. But not from me. From you.”
+Er geht. Zehn Schritte bis zum Durchgang, er zählt sie laut. Dann hörst du ihn reden, sehr schnell. Dann hörst du Herrn Schneider, sehr laut. Und dann hörst du lange nichts.
+= He goes. Ten steps to the passage, he counts them aloud. Then you hear him talking, very fast. Then you hear Mr. Schneider, very loud. And then for a long time you hear nothing.
+Als Wojtek zurückkommt, setzt er sich neben Olli auf die Bank. Die Bank knarrt. Olli rückt ein Stück, obwohl genug Platz ist.
+= When Wojtek comes back, he sits down next to Olli on the bench. The bench creaks. Olli moves over a little, although there is plenty of room.
+++option morgen gibt=g_wojtek_spaeter
+# „Sag es zuerst Olli. Der Rest hat bis morgen Zeit.“
+= “Tell Olli first. The rest can wait until tomorrow.”
+Wojtek setzt sich neben Olli. Du hörst nicht, was er sagt. Du siehst nur, wie Olli ihm mit einer riesigen Hand auf den Rücken klopft, bis Wojtek husten muss.
+= Wojtek sits down next to Olli. You cannot hear what he says. You only see Olli patting him on the back with an enormous hand until Wojtek has to cough.
+olli: Hab ich doch gewusst. Seit der Tür. Alles gut.
+= I knew that already. Since the door. It’s all good.
+
+@ereignis hana wenn=f_can_frei,f_wojtek_wahr,ereignis:wojtek,m_zweite_person
+# Etwas in der Asche
+= Something in the ashes
+Hana zupft dich am Ärmel. Jetzt hast du auch Ruß dort. Sie sieht sich um, ob jemand zuhört.
+= Hana tugs at your sleeve. Now you have soot there too. She looks around to see whether anyone is listening.
+meryem: Ich wollte nichts sagen. Er ist so nett. Aber um zwölf nach zwölf, als alle bei Herrn Schneider standen, war Ahmet hier am Kamin. Er hat etwas in den Ascheneimer geworfen. Und dann hat er Asche darüber geschaufelt. Mit den Händen.
+= I didn’t want to say anything. He’s so nice. But at twelve minutes past twelve, when everyone was with Mr. Schneider, Ahmet was here by the fireplace. He threw something in the ash bucket. And then he shovelled ashes over it. With his hands.
+ich: Was war es?
+= What was it?
+meryem: Papier. Es hat nicht gebrannt. Der Kamin war ja aus. Das war übrigens meine Schuld.
+= Paper. It didn’t burn. The fire was out, after all. Which was my fault, by the way.
+Am anderen Ende des Saals teilt Ahmet Suppenteller aus. Er lacht sehr laut. Er sieht dabei die ganze Zeit zum Ascheneimer.
+= At the other end of the hall Ahmet is handing out bowls of soup. He is laughing very loudly. The whole time he keeps looking at the ash bucket.

@@ -8,8 +8,7 @@ import 'karten_ansicht.dart';
 import 'karten_neigung.dart';
 
 /// Name einer Figur oder Detektivklasse.
-String kartenFigurName(L l, String id, KartenFigur? figur) =>
-    figur?.name ?? (id.startsWith('klasse:') ? l.className(id.substring('klasse:'.length)) : id);
+String kartenFigurName(L l, String id, KartenFigur? figur) => figur?.name ?? (id.startsWith('klasse:') ? l.className(id.substring('klasse:'.length)) : id);
 
 /// Über welcher Karte der Zeiger oder die Wahl der Tasten steht. Steigt im Baum
 /// auf bis zur Seite, die links die große Karte zeigt ([KartenSchau]).
@@ -61,10 +60,13 @@ class KartenSchau extends StatelessWidget {
     final bekannt = anzahl > 0;
     final f = MFarben.von(context);
     final t = MSchrift.von(context);
-    final wege = [for (final q in def.quellen) if (KartenTexte.quelle(q).isNotEmpty) KartenTexte.quelle(q)];
+    final wege = [
+      for (final q in def.quellen)
+        if (KartenTexte.quelle(q).isNotEmpty) KartenTexte.quelle(q),
+    ];
     return AnimatedSwitcher(
       duration: MBewegung.schnell(context),
-      layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...vorher, ?aktuell]),
+      layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...mVorher(aktuell, vorher), ?aktuell]),
       child: Column(
         key: ValueKey((def.id, bekannt)),
         crossAxisAlignment: CrossAxisAlignment.stretch,

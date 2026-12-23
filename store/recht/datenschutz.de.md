@@ -3,7 +3,7 @@
 Stand: {{stand}}
 
 ## Kurz gesagt
-Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr einen Abend online spielt („Jeder am eigenen Gerät“) oder du deinen Spielstand auf ein anderes Gerät überträgst, laufen Daten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten von unserer Webseite.
+Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr online zusammen spielt („Jeder am eigenen Gerät“ oder „Gemeinsam ermitteln“) oder du deinen Spielstand auf ein anderes Gerät überträgst, laufen Daten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten von unserer Webseite.
 
 ## Wer verantwortlich ist
 {{anschrift}}
@@ -19,7 +19,7 @@ E-Mail: {{email}}
 Diese Daten liegen im Speicher der App, im Browser im lokalen Speicher der Seite. Die App überträgt sie nicht an uns. Du löschst sie, indem du die App deinstallierst oder die Websitedaten im Browser löschst. Hast du auf deinem Gerät die Sicherung von Google (Android) oder Apple (iCloud) eingeschaltet, sind sie Teil deiner eigenen Sicherung. Unter Android gilt das nur, wenn dein Gerät die Sicherung selbst verschlüsselt, zum Beispiel mit deiner Displaysperre. Wir haben auf diese Sicherungen keinen Zugriff.
 
 ## Online-Abend
-Spielt ihr jeder am eigenen Gerät, tauschen die Geräte ihre Nachrichten über einen Weiterleitungsdienst aus.
+Spielt ihr einen Abend jeder am eigenen Gerät oder ermittelt ihr gemeinsam in einem Kapitel, tauschen die Geräte ihre Nachrichten über einen Weiterleitungsdienst aus.
 
 - **Inhalt:** Namen am Tisch, Rollen und Spielzüge sind Ende-zu-Ende verschlüsselt. Lesen können sie nur die Geräte am Tisch.
 - **Verbindungsdaten:** Für die Weiterleitung verarbeitet der Dienst die IP-Adresse deines Geräts, den Zeitpunkt und eine Kanalkennung, die aus dem Raumcode berechnet wird. Wir werten diese Daten nicht aus und führen sie nicht mit anderen zusammen.
@@ -28,7 +28,7 @@ Spielt ihr jeder am eigenen Gerät, tauschen die Geräte ihre Nachrichten über 
 
 Überträgst du deinen Spielstand mit einem Code auf ein anderes Gerät („Spielstand übertragen“ im Profil), läuft das über denselben Dienst und ebenso Ende-zu-Ende verschlüsselt. Der Dienst speichert den Spielstand nicht.
 
-Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen.
+Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen. Ermittelt ihr gemeinsam in einem Kapitel, behält jedes Gerät euren Stand und den Rundencode, damit ihr später weiterspielen könnt.
 
 ## Stimmen zum Nachladen
 Lange Geschichten haben mehr Sprachaufnahmen, als in die App für Handys und Tablets passen. Öffnest du ein Kapitel, lädt die App seine Aufnahmen und die des nächsten Kapitels von unserer Webseite und behält sie auf dem Gerät.

@@ -13,7 +13,6 @@ on:
       - 'tool/geraet/**'
       - 'tool/ci/geraet_bilder.sh'
       - 'tool/ci/ios_start.sh'
-      - 'tool/ci/dazunehmen.sh'
       - 'lib/geraet/**'
       - '.github/workflows/geraet_ios.yml'
 
@@ -50,8 +49,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Offene Pull Requests dazunehmen
-        run: bash tool/ci/dazunehmen.sh 47 48 49
       - name: Pub-Cache wiederherstellen
         uses: actions/cache@v4
         with:

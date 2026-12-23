@@ -78,9 +78,9 @@ class _MordakteAppState extends State<MordakteApp> {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          routerConfig: _router,
           // Beendet das Handy die App im Hintergrund, öffnet sie danach wieder dieselbe Seite.
           restorationScopeId: 'mordakte',
+          routerConfig: _router,
           builder: (context, child) => SymbolMenue(
             child: AnzeigeSkala(
               child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),

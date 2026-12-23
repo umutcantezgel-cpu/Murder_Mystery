@@ -1,0 +1,479 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui';
+
+import 'package:mordakte_core/mordakte_core.dart';
+import 'package:mordakte_core/runden.dart' hide KartenQuelle;
+
+import '../game/scene/ding_oeffnung.dart';
+import '../game/szenen_erweiterung.dart';
+import '../game/welt_szene.dart';
+import '../l10n/sprache.dart';
+import '../party/daten.dart';
+import '../party/karten_quelle.dart';
+import 'gemeinsam/runde.dart';
+import 'kapitel.dart';
+import 'stand.dart';
+
+/// Die Spielwelt eines Ermittlungskapitels: frei begehbar, mit den Stellen und
+/// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
+/// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
+class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
+  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
+    _welt = _baue();
+    final (x, y) = stand.stelle ?? platz(stand.kapitel.start) ?? (detektivX, detektivY);
+    stelleDetektiv(x, y);
+    stand.addListener(_neu);
+    zeigeFall();
+    _timer = Timer.periodic(const Duration(milliseconds: 250), (_) => zeigeWelt());
+  }
+
+  final ErmittlungsStand stand;
+
+  /// Andere, die dasselbe Kapitel gerade mitspielen.
+  final Ermittlungsrunde? runde;
+
+  /// Eine Stelle oder Person ist erreicht (Kennung im Kapitel).
+  final void Function({Stelle? stelle, String? person}) onZiel;
+
+  /// Ein Möbel, eine Lampe oder eine Tür wurde benutzt und hat etwas zu sagen.
+  final void Function(Ertrag e)? onDing;
+
+  late final Timer _timer;
+  late final ScenarioDef _welt;
+
+  /// Solange ein Fenster offen ist, steht der Detektiv still.
+  bool _still = false;
+  String? _spricht;
+
+  void halte({required bool still, String? spricht}) {
+    if (_still == still && _spricht == spricht) return;
+    _still = still;
+    _spricht = spricht;
+    zeigeWelt();
+  }
+
+  // --- Plätze ------------------------------------------------------------------
+
+  /// Freie Kachel zu einem Platz: ein Ort liegt schon frei, vor ein Möbelstück
+  /// stellt man sich.
+  (double, double)? platz(Platz p) {
+    if (daten.kanon.graph.tueren[p.ort] case final t?) return _vorTuer(t);
+    final z = _punkt(p);
+    if (z == null || raster.canStand(z.$1, z.$2, Tuning.playerRadius)) return z;
+    (double, double)? best;
+    var weit = double.infinity;
+    for (var dy = -2; dy <= 2; dy++) {
+      for (var dx = -2; dx <= 2; dx++) {
+        final x = z.$1.floor() + dx + 0.5, y = z.$2.floor() + dy + 0.5;
+        // Vorn (Süden und Osten) steht man im Bild am besten.
+        final w = dist(x, y, z.$1, z.$2) - (dx + dy) * 0.05;
+        if (w < weit && raster.canStand(x, y, Tuning.playerRadius)) {
+          weit = w;
+          best = (x, y);
+        }
+      }
+    }
+    return best;
+  }
+
+  /// Vor einer Tür: auf der Seite, auf der man schon ist, sonst dort, von wo sie aufgeht.
+  (double, double)? _vorTuer(Tuer t) {
+    final hier = raumHier, seite = hier == t.nach ? t.nach : t.von;
+    final k = t.kacheln.first;
+    for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)]) {
+      final x = k.x + dx + 0.5, y = k.y + dy + 0.5;
+      if (daten.kanon.graph.raumAn(x, y)?.id == seite && raster.canStand(x, y, Tuning.playerRadius)) return (x, y);
+    }
+    return null;
+  }
+
+  (double, double)? _punkt(Platz p) {
+    final ort = p.ort;
+    if (ort == null) return (p.x, p.y);
+    if (daten.kanon.graph.orte[ort] case final o?) return (o.x, o.y);
+    if (daten.kanon.graph.tueren[ort] case final t?) return (t.kacheln.first.x + 0.5, t.kacheln.first.y + 0.5);
+    return switch (daten.kanon.graph.einrichtung[ort]) { null => null, final e => (e.x + 0.5, e.y + 0.5) };
+  }
+
+  /// Raum einer Stelle oder Person, für „Wohin?“.
+  String? raumVon(Platz p) {
+    final z = platz(p);
+    return z == null ? null : daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
+  }
+
+  String? get raumHier => daten.kanon.graph.raumAn(detektivX, detektivY)?.id;
+
+  /// Kommt man hinein? Nicht, solange alle Türen dorthin verschlossen sind.
+  bool betretbar(String raum) {
+    final tueren = daten.kanon.graph.tueren.values.where((t) => t.von == raum || t.nach == raum);
+    return raum == raumHier || tueren.isEmpty || tueren.any((t) => !stand.verschlossen(t.id));
+  }
+
+  /// Geht ohne Weg in einen Raum: an den ersten Ort darin.
+  void geheIn(String raum) {
+    for (final o in daten.kanon.graph.orte.values) {
+      if (o.raum == raum && raster.canStand(o.x, o.y, Tuning.playerRadius)) return versetze(Platz.kachel(o.x, o.y));
+    }
+  }
+
+  /// Zeigt den anderen in der Runde, wo man steht, ohne auf den ersten Schritt zu warten.
+  void meldePlatz() => runde?.bewegt(detektivX, detektivY, detektivBlick, raumHier);
+
+  void versetze(Platz p) {
+    final z = platz(p);
+    if (z == null) return;
+    final frei = _daneben(z);
+    stelleDetektiv(frei.$1, frei.$2);
+    stand.stelle = frei;
+    runde?.bewegt(frei.$1, frei.$2, detektivBlick, raumHier);
+  }
+
+  /// Steht dort schon jemand, stellt man sich davor statt darauf.
+  (double, double) _daneben((double, double) z) {
+    final leute = [
+      for (final o in stand.personen.values) ?platz(o),
+    ];
+    bool besetzt(double x, double y) => leute.any((p) => dist(x, y, p.$1, p.$2) < 0.8);
+    if (!besetzt(z.$1, z.$2)) return z;
+    final raum = daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
+    for (final (dx, dy) in const [(0.0, 1.1), (1.1, 0.0), (0.8, 0.8), (-0.8, 0.8), (0.8, -0.8), (-1.1, 0.0), (0.0, -1.1), (-0.8, -0.8), (0.0, 1.8), (1.8, 0.0)]) {
+      final x = z.$1 + dx, y = z.$2 + dy;
+      if (raster.canStand(x, y, Tuning.playerRadius) && !besetzt(x, y) && daten.kanon.graph.raumAn(x, y)?.id == raum) return (x, y);
+    }
+    return z;
+  }
+
+  // --- Welt --------------------------------------------------------------------
+
+  static LText _fest(String s) => LText.fromJson({'de': s, 'en': s});
+
+  ScenarioDef _baue() {
+    final k = stand.kapitel;
+    final w = k.wetter ? daten.szenario : daten.szenario.ohneWetter();
+    return w.mit(
+      hotspots: [
+        for (final s in k.stellen)
+          if (_punkt(s.platz) case (final x, final y))
+            HotspotDef(id: s.id, name: _fest(s.titel), x: x.floor(), y: y.floor(), kind: HotspotKind.search, searchMs: null, requires: Requirement.fromJson(null), fromChapter: 1, ghost: false),
+      ],
+      suspects: [
+        ...w.suspects,
+        for (final n in k.neue)
+          SuspectDef(id: n.id, name: _fest(n.name), role: _fest(n.titel), bio: _fest(''), look: LookDef.fromJson(n.look), x: 0, y: 0, traits: const {}, candidate: false, motives: const [], witness: false, lines: const {}),
+      ],
+    );
+  }
+
+  @override
+  Map<String, ScenarioDef> get scenarios => {_welt.id: _welt};
+
+  @override
+  ScenarioDef? get scenario => _welt;
+
+  void _neu() {
+    if (!entsorgt) zeigeFall();
+  }
+
+  /// Kennung der Person im Renderer.
+  String _kennung(String person) => daten.npcKennung[person] ?? person;
+  String _person(String kennung) => daten.kanonKennung[kennung] ?? kennung;
+
+  @override
+  ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
+        npcs: [
+          for (final e in stand.personen.entries)
+            if (platz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key ? 'me' : null),
+        ],
+        gehend: const {},
+      );
+
+  @override
+  bool get mitKellerFall => false;
+
+  @override
+  Map<String, String> get zusatzHotspots => {for (final s in stand.stellen) s.id: stand.offen(s) ? HotspotState.open : HotspotState.searched};
+
+  /// Anstecker tragen nur Ziele in Sicht, sonst wäre die Karte eine Einkaufsliste.
+  @override
+  Map<String, ZielArt> get wahl {
+    if (_still || schleichen != null) return const {};
+    final sicht = sichtbareRaeume(detektivX, detektivY);
+    bool da(Platz p) => sicht == null || sicht.contains(raumVon(p));
+    return {
+      for (final s in stand.stellen)
+        if (stand.offen(s) && da(s.platz)) s.id: ZielArt.gegenstand,
+      for (final e in stand.personen.entries)
+        if (stand.hatNeues(e.key) && da(e.value)) _kennung(e.key): ZielArt.person,
+    };
+  }
+
+  @override
+  String get detektivName => '';
+
+  @override
+  SzenenLicht? get licht => switch (stand.zeit) {
+        Tageszeit.nacht => super.licht,
+        Tageszeit.tag => const SzenenLicht(dunkel: 0, tag: true, taschenlampe: false),
+        Tageszeit.abend => SzenenLicht(
+            dunkel: 0.4,
+            taschenlampe: false,
+            punkte: [
+              ...dekoKerzen,
+              for (final r in daten.kanon.graph.raeume.values)
+                SzenenLichtpunkt(r.x + r.b / 2, r.y + r.l / 2, z: 2.2, radius: math.max(r.b, r.l) * 0.62, farbe: const Color(0xFF6A5030)),
+            ],
+          ),
+      };
+
+  @override
+  List<Offset> get kameraZiele => const [];
+
+  // --- Möbel, Lampen, Türen ----------------------------------------------------
+
+  static const _lichter = {'lamp', 'candles', 'fireplace', 'tv', 'radio'};
+
+  /// Womit man nichts öffnet, sondern nur nachsieht.
+  static const _weich = {'sofa', 'armchair', 'seat', 'bed', 'bookshelf'};
+
+  /// Kachel → Kennung und Art aller Dinge, die sich benutzen lassen.
+  late final Map<(int, int), ({String id, String name, PropDef? moebel})> _dinge = () {
+    final g = daten.kanon.graph;
+    final moebel = {for (final p in _welt.map.props) (p.x, p.y): p};
+    return {
+      for (final e in g.einrichtung.values)
+        if (moebel[(e.x, e.y)] case final p? when DingOeffnung.kann(p) || _lichter.contains(p.type)) (e.x, e.y): (id: e.id, name: e.name, moebel: p),
+      for (final t in g.tueren.values)
+        if (stand.kapitel.dinge.containsKey(t.id))
+          for (final k in t.kacheln) (k.x, k.y): (id: t.id, name: t.name, moebel: null),
+    };
+  }();
+
+  /// Möbel, an denen etwas untersucht wurde, bleiben offen stehen.
+  bool _untersucht(String id) => stand.kapitel.stellen.any((s) => s.platz.ort == id && stand.weiss('stelle:${s.id}'));
+
+  DingStand? _dingStand(({String id, String name, PropDef? moebel}) d) {
+    if (stand.verschlossen(d.id)) return DingStand.verschlossen;
+    final anders = stand.umgelegt(d.id);
+    final p = d.moebel;
+    if (p == null) return (stand.kapitel.dinge[d.id]?.stand == 'offen') != anders ? DingStand.offen : null;
+    if (DingOeffnung.kann(p)) return (stand.kapitel.dinge[d.id]?.stand == 'offen' || _untersucht(d.id)) != anders ? DingStand.offen : null;
+    return (stand.kapitel.dinge[d.id]?.stand == 'aus') != anders ? DingStand.aus : null;
+  }
+
+  @override
+  Map<(int, int), DingStand> get dinge => entsorgt ? const {} : {for (final MapEntry(:key, :value) in _dinge.entries) key: ?_dingStand(value)};
+
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) {
+    final d = _still ? null : _dinge[(x, y)];
+    if (d == null) return null;
+    final s = _dingStand(d), l = oberflaeche, p = d.moebel;
+    return (
+      name: d.name,
+      aktion: switch (s) {
+        DingStand.verschlossen => l.ermittlung_ding_probieren,
+        _ when p != null && !DingOeffnung.kann(p) => s == DingStand.aus ? l.ermittlung_ding_licht_an : l.ermittlung_ding_licht_aus,
+        DingStand.offen => p != null && _weich.contains(p.type) ? l.ermittlung_ding_aufraeumen : l.ermittlung_ding_schliessen,
+        _ => p != null && _weich.contains(p.type) ? l.ermittlung_ding_nachsehen : l.ermittlung_ding_oeffnen,
+      },
+    );
+  }
+
+  @override
+  void benutzeDing(int x, int y) {
+    final d = _still || entsorgt ? null : _dinge[(x, y)];
+    if (d == null) return;
+    final e = stand.benutze(d.id);
+    if (e.zeilen.isNotEmpty || e.neu.isNotEmpty) onDing?.call(e);
+  }
+
+  // --- Eingabe -----------------------------------------------------------------
+
+  @override
+  void move(double x, double y, double facing) {
+    if (_still || entsorgt || !x.isFinite || !y.isFinite || !facing.isFinite) return;
+    detektivX = x;
+    detektivY = y;
+    detektivBlick = facing;
+    stand.stelle = (x, y);
+    runde?.bewegt(x, y, facing, raumHier);
+  }
+
+  @override
+  void send(Command command) {
+    if (command case Signal(kind: 'ping', :final x?, :final y?)) return runde?.zeige(x, y);
+    if (_still || entsorgt || schleichen != null || command is! Interact) return;
+    if (stand.stellen.where((s) => s.id == command.target).firstOrNull case final s?) return onZiel(stelle: s);
+    final person = _person(command.target);
+    if (stand.personen.containsKey(person)) onZiel(person: person);
+  }
+
+  @override
+  String? npcAktion(String npcId) => schleichen != null ? null : stand.gespraechMit(_person(npcId)) != null || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
+
+  @override
+  bool npcUntersuchen(String npcId) => false;
+
+  @override
+  String? hotspotAktion(String hotspotId) => schleichen == null ? oberflaeche.ziel_untersuchen : null;
+
+  @override
+  bool get eingabeGesperrt => _still;
+
+  @override
+  SzenenPose? get figurenPose => null;
+
+  @override
+  double get posenFortschritt => 0;
+
+  @override
+  Offset? get handlungsZiel => switch (_spricht) {
+        null => null,
+        final p => switch (stand.personen[p]) {
+            null => null,
+            final o => switch (platz(o)) { (final x, final y) => Offset(x, y), null => null },
+          },
+      };
+
+  /// Die anderen laufen zwischen zwei Meldungen flüssig weiter. Sie melden sich
+  /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
+  @override
+  void szenenSchritt(double sekunden) {
+    if (runde == null || entsorgt) return;
+    var bewegt = false;
+    for (final m in runde!.anwesend) {
+      final wo = m.kapitel == null || m.kapitel == stand.kapitel.id ? m.wo : null;
+      if (wo == null) {
+        bewegt |= _gaenge.remove(m.id) != null;
+        continue;
+      }
+      final g = _gaenge[m.id];
+      if (g == null) {
+        _gaenge[m.id] = _Gang(wo.$1, wo.$2, wo.$3);
+        bewegt = true;
+        continue;
+      }
+      final weit = dist(g.x, g.y, wo.$1, wo.$2), ging = g.geht;
+      g.geht = weit > 0.03;
+      if (weit > 7) {
+        g
+          ..x = wo.$1
+          ..y = wo.$2;
+      } else if (g.geht) {
+        final schritt = math.min(1, sekunden * math.max(3.2, weit / 0.6) / weit);
+        g
+          ..x += (wo.$1 - g.x) * schritt
+          ..y += (wo.$2 - g.y) * schritt
+          ..blick = math.atan2(wo.$2 - g.y, wo.$1 - g.x);
+      } else {
+        g.blick = wo.$3;
+      }
+      bewegt |= g.geht || ging;
+    }
+    _seitBild += sekunden;
+    if (bewegt && _seitBild >= 0.08) {
+      _seitBild = 0;
+      zeigeWelt();
+    }
+  }
+
+  final Map<String, _Gang> _gaenge = {};
+  double _seitBild = 0;
+
+  @override
+  List<DetectiveView> get mitDetektive => [
+        for (final m in runde?.anwesend ?? const <Mitspieler>[])
+          if (_gaenge[m.id] case final g?)
+            DetectiveView(
+              id: m.id, name: m.name, cls: 'forensic', coat: m.farbe, hat: m.look.hat, bot: false, connected: true,
+              x: g.x, y: g.y, facing: g.blick, life: LifeState.alive, hp: 3, maxHp: 3, nerves: 100, hidden: false,
+              moving: g.geht,
+              channel: switch (m.tut) {
+                final t? when t.startsWith('verhoer:') || t.startsWith('gespraech:') => const ChannelView(kind: 'talk', target: '', progress: 1),
+                final t? when t.startsWith('raetsel:') || t == 'liest' => const ChannelView(kind: 'search', target: '', progress: 1),
+                _ => null,
+              },
+              effects: const [], downedLeftMs: 0,
+            ),
+      ];
+
+  @override
+  LookDef? aussehenVon(String detektiv) => runde?.wer(detektiv)?.look;
+
+  @override
+  LookDef? get detektivAussehen => runde?.ichLook ?? super.detektivAussehen;
+
+  @override
+  int get detektivFarbe => runde?.farbe ?? 0;
+
+  @override
+  bool get darfZeigen => runde != null;
+
+  static const _zurufBild = {Zuruf.schau: 'danger', Zuruf.komm: 'come_here', Zuruf.gefunden: 'found_clue', Zuruf.luegt: 'suspect', Zuruf.warte: 'stay_together', Zuruf.gut: 'thanks'};
+
+  @override
+  List<SignalView> get zeichen {
+    final r = runde;
+    if (r == null) return const [];
+    final jetzt = DateTime.now();
+    int alter(DateTime t) => jetzt.difference(t).inMilliseconds;
+    return [
+      for (final z in r.gezeigt)
+        if (alter(z.seit) < Tuning.signalLifetimeMs) SignalView(by: z.von == r.ich ? 'me' : z.von, kind: 'ping', value: 'look', x: z.x, y: z.y, ageMs: alter(z.seit)),
+      for (final m in r.anwesend)
+        if (m.zuruf case final z? when alter(m.zurufSeit) < Tuning.signalLifetimeMs) SignalView(by: m.id, kind: 'quick', value: _zurufBild[z]!, ageMs: alter(m.zurufSeit)),
+      if (r.eigenerZuruf case final z? when alter(r.eigenerZurufSeit) < Tuning.signalLifetimeMs) SignalView(by: 'me', kind: 'quick', value: _zurufBild[z]!, ageMs: alter(r.eigenerZurufSeit)),
+    ];
+  }
+
+  /// Stellt sich neben jemanden aus der Runde.
+  void geheZu(Mitspieler m) {
+    if (m.wo case (final x, final y, _)?) versetze(_neben(x, y));
+  }
+
+  Platz _neben(double x, double y) {
+    for (final (dx, dy) in const [(0.9, 0.0), (0.0, 0.9), (-0.9, 0.0), (0.0, -0.9), (0.7, 0.7)]) {
+      if (raster.canStand(x + dx, y + dy, Tuning.playerRadius)) return Platz.kachel(x + dx, y + dy);
+    }
+    return Platz.kachel(x, y);
+  }
+
+  @override
+  Future<void> dispose() async {
+    if (entsorgt) return;
+    _timer.cancel();
+    stand.removeListener(_neu);
+    await super.dispose();
+  }
+}
+
+/// Wo jemand aus der Runde gerade gezeichnet wird.
+class _Gang {
+  _Gang(this.x, this.y, this.blick);
+  double x, y, blick;
+  bool geht = false;
+}
+
+/// Kein Abend: keine Runde, keine Entscheidung, kein Zug.
+class _KeinAbend implements KartenQuelle {
+  const _KeinAbend();
+
+  @override
+  PartyPhase get phase => PartyPhase.intro;
+
+  @override
+  int get runde => 1;
+
+  @override
+  Entscheidung? get laufendeEntscheidung => null;
+
+  @override
+  Map<String, String> get gewaehlt => const {};
+
+  @override
+  RundenZug? get zug => null;
+
+  @override
+  List<AbstecherOrt> get abstecherOffen => const [];
+}

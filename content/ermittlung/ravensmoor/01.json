@@ -1,0 +1,2729 @@
+{
+ "format": "ermittlung/1",
+ "id": "ravensmoor_01",
+ "akte": "ravensmoor",
+ "nr": 1,
+ "titel": "Ein Platz am langen Tisch",
+ "untertitel": "Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.",
+ "minuten": 50,
+ "start": "vor_dem_portal",
+ "zeit": "abend",
+ "ende": [
+  "ereignis:donner"
+ ],
+ "vorspann": [
+  "Oktober achtzehnhunderteinundneunzig. Du sitzt in einer Kutsche, und die Kutsche sitzt im Schlamm.",
+  "Der Kutscher sagt, das Moor lasse einen immer wieder los. Man müsse es nur höflich bitten.",
+  "Du heißt Vale. In London klärst du Dinge auf, die andere Leute lieber im Dunkeln lassen. Diese Woche klärst du gar nichts auf. Diese Woche hast du frei.",
+  "In deiner Tasche steckt eine Einladung. „Dinner auf Ravensmoor. Kommen Sie früh. Kommen Sie neugierig. Edmund Ravensmoor.“",
+  "Du kennst keinen Edmund Ravensmoor. Aber es gibt Pudding, das stand auf der Rückseite.",
+  "Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schornsteinen. Über neun davon flimmert warme Luft. Die übrigen sehen zu.",
+  "Hinter dir steigt der Fluss über die Brücke, ganz ohne Eile. Du bist als Letztes hinübergekommen. Zurück geht es heute nicht mehr."
+ ],
+ "abspann": [
+  "Du ziehst den Mantel über das Nachthemd und nimmst dein Notizbuch. Nur aus Gewohnheit.",
+  "Auf dem Nachttisch liegt ein kleines schwarzes Papier mit deinem Gesicht. Im Licht des nächsten Blitzes sieht es aus, als würde es zuhören."
+ ],
+ "personen": {
+  "butler": "bei_butler",
+  "zofe": "am_treppenaufgang",
+  "edmund": "am_schreibtisch",
+  "witwe": "bei_witwe",
+  "neffe": "am_kartentisch",
+  "aerztin": "am_chemiekasten",
+  "anwalt": "bei_anwalt",
+  "koechin": "bei_koechin",
+  "gaertner": "an_der_statue"
+ },
+ "fakten": [
+  {
+   "id": "f_tagesplan",
+   "titel": "Pells Tagesplan",
+   "text": "Er hängt an der Garderobe. Das Haus lebt danach.",
+   "art": "schrift",
+   "zeilen": [
+    "Vier Uhr: Silber zählen.",
+    "Fünf Uhr: Kamine anfeuern, erst Salon, dann Bibliothek.",
+    "Sechs Uhr: Seine Lordschaft stellt die Standuhr nach der Taschenuhr.",
+    "Halb sieben: Gäste. Mäntel abnehmen. Nichts über das Wetter sagen.",
+    "Acht Uhr: Dinner.",
+    "Zehn Uhr: Tee ins Arbeitszimmer. Kerzen im Speisesaal löschen.",
+    "Elf Uhr: Silber polieren, Küche.",
+    "Mitternacht: Mr Crane ins Arbeitszimmer führen."
+   ],
+   "pruefung": {
+    "frage": "Was ist heute offenbar ausgefallen?",
+    "loesung": [
+     2
+    ],
+    "text": "Heute hat niemand die Standuhr gestellt. Also hatte Lord Edmund um sechs keine Taschenuhr mehr.",
+    "gibt": [
+     "f_vor_sechs"
+    ],
+    "wenn": [
+     "f_uhr_nach"
+    ]
+   }
+  },
+  {
+   "id": "f_uhr_nach",
+   "titel": "Die Standuhr geht nach",
+   "text": "Vier Minuten. In einem Haus mit so einem Tagesplan ist das fast ein Skandal.",
+   "art": "ding"
+  },
+  {
+   "id": "f_vor_sechs",
+   "titel": "Vor sechs verschwunden",
+   "text": "Um sechs stellt Lord Edmund die Standuhr nach der Taschenuhr. Heute nicht. Die Uhr war da schon fort.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_rennzeitung",
+   "titel": "Eine Rennzeitung",
+   "text": "Sie steckte in Julians Mantel. Am Rand hat er gerechnet, und das Ergebnis gefiel ihm nicht.",
+   "art": "schrift",
+   "amRand": true,
+   "zeilen": [
+    "Drittes Rennen: Morgenröte. Sicher! Ganz sicher!",
+    "Morgenröte: Letzter.",
+    "Schneider zwölf Pfund. Stall sechs. Dem kleinen Tom ein Paar Schuhe versprochen.",
+    "Onkel nicht fragen. NICHT fragen."
+   ]
+  },
+  {
+   "id": "f_ahnen",
+   "titel": "Der leere Rahmen",
+   "text": "In der Reihe der Lords hängt ein leerer Rahmen. Er war für einen Sohn gedacht. Lord Edmund hat keinen, sagt man.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_kopfweh",
+   "titel": "Kopfweh um sechs",
+   "text": "Pell sagt, Lord Edmund habe um sechs Kopfweh gehabt. Zum ersten Mal in dreißig Jahren.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_tilly_nachmittag",
+   "titel": "Wer im Arbeitszimmer war",
+   "text": "Tilly sagt: Zwischen zwei und drei war Julian im Arbeitszimmer und kam pfeifend heraus. Gegen fünf war Mr Crane dort, mit einer Mappe.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_auftrag",
+   "titel": "Lord Edmunds Taschenuhr",
+   "text": "Seit heute Mittag fehlt die goldene Taschenuhr aus der Kassette im Arbeitszimmer. Lord Edmund will wissen, wer sie hat. Leise und vor dem Dinner.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_herzbube",
+   "titel": "Der Herzbube",
+   "text": "Er lag in der Kassette, genau dort, wo die Uhr liegen sollte. Als Pfand vielleicht. Oder als Entschuldigung.",
+   "art": "ding"
+  },
+  {
+   "id": "f_rose",
+   "titel": "Eine frische gepresste Rose",
+   "text": "Lord Edmund hat die Rosen seiner ersten Frau ausreißen lassen, das weiß das ganze Haus. Diese hier blühte im letzten Sommer.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "rm_loeschblatt",
+   "titel": "Worte auf dem Löschblatt",
+   "text": "Lord Edmunds Brief, spiegelverkehrt. Das meiste ist verwischt.",
+   "art": "schrift",
+   "amRand": true,
+   "bleibt": true,
+   "zeilen": [
+    "… dreißig Jahre lang habe ich gesagt …",
+    "… hier ist alles verwischt …",
+    "… war gelogen …"
+   ]
+  },
+  {
+   "id": "f_soldaten",
+   "titel": "Ein Zinnsoldat für A.",
+   "text": "Unter einem der Soldaten auf dem Kaminsims klebt ein alter Zettel: „Für A.“ Niemand im Haus, den du kennst, heißt mit A.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_sockel",
+   "titel": "Der Sockel der Statue",
+   "text": "Im Garten, am Ende des Weges.",
+   "art": "schrift",
+   "zeilen": [
+    "Eleanor, Lady Ravensmoor",
+    "1854 kam sie ins Haus.",
+    "1861 kamen die Rosen.",
+    "1879 ging sie fort."
+   ]
+  },
+  {
+   "id": "f_strauch",
+   "titel": "Der heimliche Rosenstrauch",
+   "text": "Alle Rosen wurden ausgerissen. Fast alle. Einer der letzten Sträucher ist mit einem seidenen Halstuch angebunden, wie es nur Lord Edmund trägt.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_rosenjahr",
+   "titel": "Das Rosenjahr",
+   "text": "Silas sagt: Das beste Jahr war das Jahr der Rosen. Damals hat Lord Edmund noch laut gelacht. Und im selben Frühjahr kam Pell ins Haus.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wagen",
+   "titel": "Der Ponywagen war fort",
+   "text": "Silas sagt: Der Wagen fuhr um drei fort und war um halb sechs zurück. Wer gefahren ist, will er nicht sagen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_senf",
+   "titel": "Die Sache mit dem Senf",
+   "text": "Mrs Hobbs sagt, Julian habe ihr heute Nachmittag Senf aus der Stadt geholt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_stiefel",
+   "titel": "Stiefel mit Kreidestaub",
+   "text": "Ein Paar elegante Stiefel im Schuhkasten ist weiß vom Kreidestaub. Kreide liegt nur auf der Straße in die Stadt, auf der anderen Seite der Brücke.",
+   "art": "ding"
+  },
+  {
+   "id": "f_senftoepfe",
+   "titel": "Drei volle Töpfe Senf",
+   "text": "Mrs Hobbs hat Senf bis zum nächsten Sommer. Niemand musste heute welchen holen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_glaeser",
+   "titel": "Eine Lücke hinter dem Pflaumenmus",
+   "text": "Im Vorratskeller hat jemand etwas zwischen die hintersten Gläser geschoben oder dort herausgeholt. Der Staub ist verwischt.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "f_noten",
+   "titel": "Ein Notenheft ohne Namen",
+   "text": "Unter dem Klavierhocker klemmt ein Heft mit Liedern aus London. Der Name auf dem Umschlag ist übermalt. Der erste Buchstabe könnte ein C sein.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_patience",
+   "titel": "Die Patience geht nicht auf",
+   "text": "Auf Julians Kartentisch liegen einundfünfzig Karten. Bei den Herzen fehlt der Bube.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_mahnung",
+   "titel": "Der Brief von Barlow",
+   "text": "Er lag zerrissen neben dem Kamin im Salon. Julian schuldet einem Buchmacher Geld, und die Frist läuft am Freitag ab.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Morgenröte war leider wieder Letzter.",
+    "Vierzig Pfund bis Freitag.",
+    "Sonst trinke ich Tee mit Ihrem Onkel."
+   ]
+  },
+  {
+   "id": "f_julian_kassette",
+   "titel": "Julian war an der Kassette",
+   "text": "Der Herzbube aus der Kassette fehlt in Julians Kartenspiel. Er hat die Uhr genommen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_julian_stadt",
+   "titel": "Julian war in der Stadt",
+   "text": "Zwischen drei und halb sechs ist Julian mit dem Ponywagen in die Stadt gefahren.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_uhrmacher",
+   "titel": "„Nur zum Uhrmacher“",
+   "text": "Julian gibt zu, dass er die goldene Taschenuhr genommen hat. Er habe sie zum Uhrmacher gebracht, bis Montag sei sie zurück. Er hat dich dabei nicht angesehen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_schere",
+   "titel": "Cranes kleine Schere",
+   "text": "Mr Crane schneidet zum Zeitvertreib Schattenrisse. Seine Schere ist ein Kranich, und der Schnabel schneidet.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "f_crane_mappe",
+   "titel": "Crane am Sekretär",
+   "text": "Gegen fünf hat Mr Crane Unterlagen in den Sekretär gelegt, während Lord Edmund daneben schrieb. Bemerkt hat ihn niemand, sagt er selbst.",
+   "art": "aussage",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "f_buch",
+   "titel": "Hundert gute Gespräche",
+   "text": "Lord Edmund liest einen Ratgeber für Väter. Er ist bis Seite drei gekommen. Dabei hat er keinen Sohn, sagt man.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_chronik",
+   "titel": "Eine halbe Seite fehlt",
+   "text": "In der Chronik von Ravensmoor hat jemand beim Jahr achtzehnhundertsiebenundvierzig eine halbe Seite sauber herausgeschnitten.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "f_sitzordnung",
+   "titel": "Die Sitzordnung beim Dinner",
+   "text": "Lord Edmund am Kopfende, Lady Constance und Julian am Fenster, Mr Crane und Doktor Marsh am Kamin, du am Fußende.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_crane_spaet",
+   "titel": "Crane kam als Letzter zu Tisch",
+   "text": "Er hatte vor dem Dinner noch Papiere abgelegt. An seinem Ärmel hing ein schmaler weißer Papierstreifen.",
+   "art": "aussage",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_scherenschnitt",
+   "titel": "Zwei Schattenrisse",
+   "text": "Mr Crane hat beim Dinner alle Gäste aus schwarzem Papier geschnitten, auch dich und Tilly. Sie sind sehr gut. Fast zu gut.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "standuhr",
+   "ort": "an_der_standuhr",
+   "titel": "Die Standuhr",
+   "text": [
+    "Sie ist größer als du und benimmt sich auch so. Das Pendel schwingt, als hätte es alle Zeit der Welt.",
+    "Du hältst deine eigene Uhr daneben. Die Standuhr geht vier Minuten nach."
+   ],
+   "gibt": [
+    "f_uhr_nach"
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "pendel",
+     "text": "Hinter das Pendel sehen",
+     "zeilen": [
+      "Staub, eine tote Motte und ein kleiner Schlüssel an einem Haken. „Vorratskeller“ steht auf dem Schildchen.",
+      "Das ganze Haus weiß offenbar, wo der Schlüssel hängt. Nur der Keller weiß es nicht."
+     ]
+    },
+    {
+     "id": "horchen",
+     "text": "Das Ohr an das Gehäuse legen",
+     "zeilen": [
+      "Tick. Lange nichts. Tack. Es klingt, als würde sie jedes Mal überlegen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garderobe",
+   "ort": "an_der_garderobe",
+   "titel": "Die Garderobe",
+   "text": [
+    "Nasse Mäntel in einer Reihe. An der Wand hängt Pells Tagesplan, mit einem Lineal geschrieben."
+   ],
+   "gibt": [
+    "f_tagesplan"
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "mantel_julian",
+     "text": "In den karierten Mantel sehen",
+     "zeilen": [
+      "Er gehört dem Neffen. Der Saum ist nass bis zum Knie. In der Tasche steckt eine Rennzeitung."
+     ],
+     "gibt": [
+      "f_rennzeitung"
+     ]
+    },
+    {
+     "id": "mantel_crane",
+     "text": "In den grauen Mantel sehen",
+     "zeilen": [
+      "Vier Taschen, vier Paar Handschuhe, und an jedem hängt ein Zettel: Montag bis Donnerstag. Das muss der Anwalt sein.",
+      "Dazwischen klebt ein Schnipsel schwarzes Papier, geformt wie eine winzige Nase."
+     ]
+    },
+    {
+     "id": "tasche_marsh",
+     "text": "Die Ledertasche ansehen",
+     "zeilen": [
+      "Sie ist alt und oft geflickt. Auf dem Bügel stehen zwei Buchstaben: H. M."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "treppe",
+   "ort": "am_treppenaufgang",
+   "titel": "Der Treppenaufgang",
+   "text": [
+    "Die vierte Stufe knarrt. Die siebte auch. Wer hier leise hinauf will, muss gut zählen können."
+   ],
+   "wenn": [
+    "gruss:zofe"
+   ],
+   "handgriffe": [
+    {
+     "id": "bilder",
+     "text": "Die Bilder an der Wand ansehen",
+     "zeilen": [
+      "Elf Lords von Ravensmoor, und alle haben dasselbe Kinn. Es ist ein Kinn, das nie zugegeben hat, sich geirrt zu haben.",
+      "Unter dem letzten Bild hängt ein leerer Rahmen. Der Staub darin ist sehr ordentlich."
+     ],
+     "gibt": [
+      "f_ahnen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schreibtisch",
+   "ort": "desk_12_3",
+   "titel": "Die eiserne Kassette",
+   "text": [
+    "Klein, schwer und mit vier Rädchen verschlossen. Auf dem Deckel ist eine Rose eingeritzt, nicht besonders gut. Jemand hat das selbst gemacht."
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "kassette",
+     "text": "Die Kassette öffnen",
+     "zeilen": [
+      "Das Samtbett für die Uhr ist leer. An ihrer Stelle liegt eine Spielkarte: der Herzbube.",
+      "Darunter liegt eine gepresste Rose. Sie ist dunkelrot und noch nicht einmal spröde."
+     ],
+     "gibt": [
+      "f_herzbube",
+      "f_rose"
+     ],
+     "raetsel": "r_kassette"
+    },
+    {
+     "id": "loeschblatt",
+     "text": "Das Löschblatt ansehen, während Lord Edmund aus dem Fenster schaut",
+     "zeilen": [
+      "Tinte drückt durch, spiegelverkehrt. Du liest rückwärts. Das kannst du gut, du hast es in Verhören gelernt.",
+      "Ein paar Wörter kannst du erkennen. Dann dreht er sich um, und du siehst sehr interessiert an die Decke."
+     ],
+     "gibt": [
+      "rm_loeschblatt"
+     ],
+     "wenn": [
+      "thema:edmund_schreiben"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uhrenfenster",
+   "ort": "am_arbeitskamin",
+   "titel": "Der Kamin im Arbeitszimmer",
+   "text": [
+    "Darüber hängt ein Hirsch, der ein wenig beleidigt aussieht. Auf dem Sims steht eine Reihe von Zinnsoldaten."
+   ],
+   "handgriffe": [
+    {
+     "id": "soldaten",
+     "text": "Die Zinnsoldaten zählen",
+     "zeilen": [
+      "Es sind dreiundzwanzig. Einer steht einen Finger breit vor den anderen. Auf seiner Unterseite klebt ein Zettel: „Für A.“"
+     ],
+     "gibt": [
+      "f_soldaten"
+     ]
+    },
+    {
+     "id": "brieftasche",
+     "text": "Den silbernen Brieföffner ansehen",
+     "zeilen": [
+      "Er liegt auf dem Sims, blank und schwer. In den Griff ist das Wappen der Ravensmoors geschlagen: ein Rabe, der sich den Rücken kratzt. Oder etwas Edleres."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "statue",
+   "ort": "statue_1_18",
+   "titel": "Die Statue der ersten Lady",
+   "text": [
+    "Der Regen läuft ihr über das steinerne Gesicht. Trotzdem lächelt sie. Sie ist die Erste in diesem Haus, die das tut.",
+    "Im Sockel stehen ein Name und drei Jahre."
+   ],
+   "gibt": [
+    "f_sockel"
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "moos",
+     "text": "Das Moos vom Sockel kratzen",
+     "zeilen": [
+      "Unter dem Moos steht noch eine Zeile, viel kleiner: „Sie hat immer beide Seiten gelesen.“"
+     ]
+    },
+    {
+     "id": "fuesse",
+     "text": "Hinter die Statue sehen",
+     "zeilen": [
+      "Dort ist das Gras niedergetreten. Jemand steht hier oft. Jemand mit großen Schuhen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rosenbeet",
+   "ort": "am_rosenbeet",
+   "titel": "Das Rosenbeet",
+   "text": [
+    "Wo früher Rosen standen, wächst Petersilie. Sie wächst sehr ordentlich und sehr traurig."
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "strauch",
+     "text": "Unter den Rosenstrauch am Rand sehen",
+     "zeilen": [
+      "Zwei Sträucher haben überlebt. Um den einen ist frische Erde gehäufelt, und jemand hat ihn mit einem seidenen Halstuch angebunden."
+     ],
+     "gibt": [
+      "f_strauch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geraetekiste",
+   "ort": "an_der_geraetekiste",
+   "titel": "Die Gerätekiste",
+   "text": [
+    "Spaten, Säcke mit Rosenerde und eine Ente. Die Ente ist aus Holz. Hoffst du."
+   ],
+   "wenn": [
+    "gruss:gaertner"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schuhkasten",
+   "ort": "am_schuhkasten",
+   "titel": "Der Schuhkasten",
+   "text": [
+    "Hier warten nasse Schuhe auf Pell. An den meisten klebt braunes Moor. An einem Paar eleganter Stiefel klebt etwas anderes: weißer Staub."
+   ],
+   "gibt": [
+    "f_stiefel"
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "innen",
+     "text": "In die Stiefel hineinsehen",
+     "zeilen": [
+      "Größe acht, gutes Leder, und innen eine Einlage aus Zeitung. „Drittes Rennen“ steht darauf."
+     ]
+    },
+    {
+     "id": "riechen",
+     "text": "An den Stiefeln riechen",
+     "zeilen": [
+      "Pferdesalbe. Du bereust es sofort."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speiseschrank",
+   "ort": "am_speiseschrank",
+   "titel": "Der Speiseschrank",
+   "text": [
+    "Mrs Hobbs dreht sich zum Herd. Du hast zwölf Sekunden.",
+    "Drei Töpfe Senf, alle voll, alle vom Sommer. Der Staub auf den Deckeln ist unberührt."
+   ],
+   "gibt": [
+    "f_senftoepfe"
+   ],
+   "wenn": [
+    "f_senf"
+   ],
+   "handgriffe": [
+    {
+     "id": "pudding",
+     "text": "Den Pudding ansehen. Nur ansehen.",
+     "zeilen": [
+      "Er steht in einer Schüssel aus Kristall und zittert ein wenig, als hätte er etwas zu verbergen. In diesem Haus wäre er damit nicht allein."
+     ],
+     "gibt": [
+      "m_pudding"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keller",
+   "ort": "am_kellerregal",
+   "titel": "Der Vorratskeller",
+   "text": [
+    "Kühl, dunkel und voller Pflaumenmus. Neunundvierzig Gläser, jedes mit Datum. Dahinter ist die Wand feucht."
+   ],
+   "wenn": [
+    "griff:standuhr.pendel"
+   ],
+   "handgriffe": [
+    {
+     "id": "glaeser",
+     "text": "Die Gläser zählen",
+     "zeilen": [
+      "Die Gläser stehen in Reih und Glied. Nur in der hintersten Reihe ist eine Lücke, und der Staub davor ist verwischt."
+     ],
+     "gibt": [
+      "f_glaeser"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klavier",
+   "ort": "piano_2_8",
+   "titel": "Das Klavier",
+   "text": [
+    "Frisch gestimmt. Für ein Klavier, das nie jemand spielt, ist das bemerkenswert."
+   ],
+   "wenn": [
+    "thema:witwe_klavier"
+   ],
+   "handgriffe": [
+    {
+     "id": "noten",
+     "text": "Unter den Hocker sehen",
+     "zeilen": [
+      "Dort klemmt ein Notenheft. Auf dem Umschlag hat jemand einen Namen mit Tinte übermalt, sehr gründlich, dreimal."
+     ],
+     "gibt": [
+      "f_noten"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kartentisch",
+   "ort": "table_2_13",
+   "titel": "Der Kartentisch",
+   "text": [
+    "Eine Patience, halb gelegt. Alles liegt in schönen Reihen, nur die Herzen hören bei der Zehn auf."
+   ],
+   "gibt": [
+    "f_patience"
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen",
+     "text": "Die Karten zählen",
+     "zeilen": [
+      "Einundfünfzig. Du zählst noch einmal, weil Julian dich so freundlich ansieht. Einundfünfzig."
+     ],
+     "wenn": [
+      "f_patience"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "salonkamin",
+   "ort": "am_salonkamin",
+   "titel": "Der Kamin im Salon",
+   "text": [
+    "Hier ist es warm. Drei Sessel stehen im Halbkreis, und jeder zeigt genau an den anderen vorbei."
+   ],
+   "handgriffe": [
+    {
+     "id": "schnipsel",
+     "text": "Die Papierschnipsel neben dem Rost aufheben",
+     "zeilen": [
+      "Jemand wollte das hier verbrennen und hat danebengeworfen. Es passt zu ihm."
+     ],
+     "gibt": [
+      "rm_mahnung"
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ],
+     "raetsel": "r_mahnung"
+    }
+   ]
+  },
+  {
+   "id": "lesesessel",
+   "ort": "am_lesesessel",
+   "titel": "Der Lesesessel",
+   "text": [
+    "Er ist in der Form eines sehr breiten Mannes eingesessen. Auf der Lehne liegt ein aufgeschlagenes Buch, mit dem Gesicht nach unten."
+   ],
+   "handgriffe": [
+    {
+     "id": "buch",
+     "text": "Das Buch umdrehen",
+     "zeilen": [
+      "Ein Ratgeber: „Der Vater und sein Sohn. Hundert gute Gespräche.“ Bei Seite drei steckt ein Lesezeichen. Es steckt dort offenbar schon lange."
+     ],
+     "gibt": [
+      "f_buch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regale",
+   "ort": "bookshelf_4_1",
+   "titel": "Die Bücherwand",
+   "text": [
+    "Dreitausend Bücher. Die unteren zwei Reihen sind gelesen, die oberen sind nur sehr schön."
+   ],
+   "handgriffe": [
+    {
+     "id": "chronik",
+     "text": "Die Chronik des Hauses herausziehen",
+     "zeilen": [
+      "Du blätterst zum Jahr achtzehnhundertsiebenundvierzig. Dort hat jemand eine halbe Seite herausgeschnitten. Nicht gerissen. Geschnitten, ganz gerade."
+     ],
+     "gibt": [
+      "f_chronik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anrichte",
+   "ort": "an_der_anrichte",
+   "titel": "Die Anrichte",
+   "text": [
+    "Sechs Tischkarten in einem traurigen Häufchen. Daneben Pells Regeln, in seiner geraden Schrift."
+   ],
+   "wenn": [
+    "thema:witwe_tisch"
+   ],
+   "handgriffe": [
+    {
+     "id": "karten",
+     "text": "Die Tischkarten verteilen",
+     "zeilen": [
+      "Du stellst die letzte Karte auf. Zwischen je zwei Stühlen könnte man bequem eine Kuh abstellen, aber jetzt steht jede Kuh am richtigen Platz."
+     ],
+     "gibt": [
+      "f_sitzordnung"
+     ],
+     "raetsel": "r_tisch"
+    },
+    {
+     "id": "silber",
+     "text": "Das Silber bewundern",
+     "zeilen": [
+      "Du kannst dich in jedem Löffel sehen, kopfüber und mit großer Nase. Es riecht nach Bienenwachs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leuchter",
+   "ort": "an_den_leuchtern",
+   "titel": "Die lange Tafel",
+   "text": [
+    "Zwölf Gabeln je Gedeck. Du zählst nach, weil du es nicht glaubst. Es sind zwölf."
+   ],
+   "wenn": [
+    "!ereignis:e_dinner"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "geschirrschrank",
+   "ort": "am_geschirrschrank",
+   "titel": "Der Geschirrschrank",
+   "text": [
+    "Hinter Glas steht das gute Service. Auf jedem Teller sitzt ein Rabe und sieht dich an. Darunter ein flacher Kasten mit rotem Futter: das Silber für besondere Tage."
+   ],
+   "wenn": [
+    "griff:anrichte.silber"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "butler",
+   "gruss": [
+    {
+     "wer": "butler",
+     "text": "Willkommen auf Ravensmoor. Darf ich Ihren Mantel nehmen? Und das Moor, das daran hängt?"
+    },
+    "Er ist groß, grau an den Schläfen und so gerade, dass die Tür daneben schief aussieht. An einer Kette trägt er ein silbernes Medaillon."
+   ],
+   "themen": [
+    {
+     "id": "butler_ankunft",
+     "frage": "Ich bin Vale. Wohin darf ich gehen?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Seine Lordschaft erwartet Sie im Arbeitszimmer. Er sagte: sofort. Er sagt immer sofort."
+      },
+      {
+       "wer": "butler",
+       "text": "Das Dinner ist um acht. Bis dahin stehen Ihnen alle Räume offen. Außer der Küche."
+      },
+      {
+       "wer": "ich",
+       "text": "Was ist mit der Küche?"
+      },
+      {
+       "wer": "butler",
+       "text": "Dort steht Mrs Hobbs."
+      }
+     ]
+    },
+    {
+     "id": "butler_zimmer",
+     "frage": "Die Brücke steht unter Wasser. Gibt es hier ein Gasthaus?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Das nächste Gasthaus liegt auf der anderen Seite. Es liegt immer auf der anderen Seite."
+      },
+      {
+       "wer": "butler",
+       "text": "Ich habe mir erlaubt, Ihnen das Gästezimmer herzurichten. Es ist etwas frisch. Die Aussicht ist dafür nicht vorhanden."
+      }
+     ],
+     "wenn": [
+      "thema:butler_ankunft"
+     ]
+    },
+    {
+     "id": "butler_haus",
+     "frage": "Wie lange sind Sie schon im Haus?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Dreißig Jahre im Frühling. Ich kam als Junge mit einem Koffer und einem Brief."
+      },
+      {
+       "wer": "ich",
+       "text": "Was stand in dem Brief?"
+      },
+      "Seine Hand geht zum Medaillon und gleich wieder fort.",
+      {
+       "wer": "butler",
+       "text": "Dass ich fleißig sei. Das hat sich bestätigt."
+      }
+     ],
+     "wenn": [
+      "thema:butler_ankunft"
+     ]
+    },
+    {
+     "id": "butler_uhr",
+     "frage": "Hat Lord Edmund heute die Standuhr gestellt?",
+     "zeilen": [
+      "Pell sieht zur Uhr. Er tut es so, wie andere Leute zu einem kranken Verwandten sehen.",
+      {
+       "wer": "butler",
+       "text": "Seine Lordschaft hatte um sechs Kopfweh. Das kommt vor."
+      },
+      {
+       "wer": "ich",
+       "text": "Wie oft ist es in dreißig Jahren vorgekommen?"
+      },
+      {
+       "wer": "butler",
+       "text": "Heute."
+      }
+     ],
+     "gibt": [
+      "f_kopfweh"
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    },
+    {
+     "id": "butler_gaeste",
+     "frage": "Wer kommt heute zum Dinner?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Lady Constance, Mr Julian, Doktor Marsh, Mr Crane und Sie. Mit Seiner Lordschaft sind es sechs. Ich habe zwölf Gabeln je Person aufgelegt. Man soll sich wehren können."
+      }
+     ],
+     "wenn": [
+      "thema:butler_ankunft"
+     ]
+    },
+    {
+     "id": "butler_sekretaer",
+     "frage": "Wer hat Schlüssel zu den Möbeln im Haus?",
+     "zeilen": [
+      "Er zieht einen Ring mit Schlüsseln hervor, groß wie ein Hufeisen.",
+      {
+       "wer": "butler",
+       "text": "Zu jedem Schrank einen, zu jeder Lade einen. Ich trage sie, ich benutze sie nicht. Das ist der ganze Beruf."
+      }
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    },
+    {
+     "id": "butler_medaillon",
+     "frage": "Das ist ein schönes Medaillon.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Ein Andenken an meine Mutter. Sie war in Dublin Wäscherin und sagte immer, ich hätte die Hände meines Vaters."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wessen Hände sind das?"
+      },
+      {
+       "wer": "butler",
+       "text": "Saubere."
+      }
+     ],
+     "wenn": [
+      "thema:butler_haus"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_tagesplan"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Er stimmt auf die Minute. Bitte hängen Sie ihn danach wieder gerade."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_herzbube"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Mr Julian verliert öfter etwas. Karten, Handschuhe, Wetten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_ahnen"
+     ],
+     "zeilen": [
+      "Er rückt den leeren Rahmen gerade, obwohl der gar nicht schief hängt.",
+      {
+       "wer": "butler",
+       "text": "Ich staube ihn jeden Freitag ab. Es ist nicht viel darin. Aber Staub fragt nicht danach."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "butler",
+     "text": "Dazu habe ich eine Meinung. Sie ist im Dienst nicht enthalten."
+    },
+    {
+     "wer": "butler",
+     "text": "Ich habe das gesehen und werde es gleich wieder nicht gesehen haben."
+    },
+    {
+     "wer": "butler",
+     "text": "Wie Sie meinen."
+    }
+   ]
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Etwas saust die Treppe hinunter, zwei Stufen auf einmal, mit drei Tabletts. Es bremst vor dir und strahlt.",
+    {
+     "wer": "zofe",
+     "text": "Sie sind aus London! Man sieht es an den Schuhen. Ich bin Tilly. Ist es wahr, dass dort nachts Licht brennt? Überall?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_london",
+     "frage": "Möchten Sie einmal nach London?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Und wie! Hier gibt es dreizehn Häuser und ein Schaf. In London gibt es alles, und das zweimal."
+      },
+      {
+       "wer": "zofe",
+       "text": "Mr Crane sagt, ein Mädchen mit scharfen Augen könne es dort weit bringen. Er sucht manchmal jemanden für Papiersachen."
+      },
+      {
+       "wer": "ich",
+       "text": "Was sind Papiersachen?"
+      },
+      {
+       "wer": "zofe",
+       "text": "Das hat er nicht gesagt. Er hat mir gezeigt, wie man mit der Schere eine Nase macht. Nasen sind das Schwerste."
+      }
+     ]
+    },
+    {
+     "id": "zofe_haus",
+     "frage": "Wie geht es Lady Constance?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Gut. Sehr gut. Sie summt nie."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich habe nicht nach Summen gefragt."
+      },
+      {
+       "wer": "zofe",
+       "text": "Genau. Und Sie hat auch nie jemand singen hören. Ich muss die Handtücher zählen."
+      }
+     ]
+    },
+    {
+     "id": "zofe_nachmittag",
+     "frage": "Wer war heute Nachmittag im Arbeitszimmer?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Lord Edmund bis zwei. Dann ging er zu den Rosen, das macht er jeden Tag, und keiner darf es sagen. Um drei war er zurück."
+      },
+      {
+       "wer": "zofe",
+       "text": "Dazwischen war die Tür offen. Mr Julian ging hinein und kam pfeifend heraus. Er pfeift immer, wenn er etwas angestellt hat."
+      },
+      {
+       "wer": "zofe",
+       "text": "Und gegen fünf war Mr Crane drin, mit einer Mappe. Er pfiff nicht. Er pfeift nie."
+      }
+     ],
+     "gibt": [
+      "f_tilly_nachmittag"
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_herzbube"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Der gehört Mr Julian. Er benutzt seine Karten als Lesezeichen. Und als Fächer. Und einmal als Untersetzer für ein Pferd."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_scherenschnitt"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Das bin ich! Er hat gesagt, mein Kinn hätte Zukunft."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Das kenne ich nicht. Aber ich finde es sehr spannend."
+    },
+    {
+     "wer": "zofe",
+     "text": "Darf ich das weitererzählen? Nein? Dann haben Sie es mir nie gezeigt."
+    }
+   ]
+  },
+  {
+   "person": "edmund",
+   "gruss": [
+    "Lord Edmund sitzt hinter einem Schreibtisch, der größer ist als deine Wohnung. Er schreibt. Als du eintrittst, legt er ein Löschblatt über den Bogen.",
+    {
+     "wer": "edmund",
+     "text": "Vale. Sie sind pünktlich. Das spricht gegen Sie, man merkt es sich. Setzen Sie sich. Nicht dort, der Stuhl hat Meinungen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "edmund_gefallen",
+     "frage": "Warum haben Sie mich eingeladen, Mylord?",
+     "zeilen": [
+      "Er sieht zur Tür. Dann schiebt er dir eine kleine Kassette aus Eisen hin.",
+      {
+       "wer": "edmund",
+       "text": "Darin lag bis heute Mittag eine goldene Taschenuhr. Sie gehörte meinem Vater, und sie geht richtig. Beides ist in dieser Familie selten."
+      },
+      {
+       "wer": "edmund",
+       "text": "Jetzt ist sie fort. Finden Sie heraus, wer sie hat. Leise. Vor dem Dinner."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie einen Verdacht?"
+      },
+      {
+       "wer": "edmund",
+       "text": "Ja."
+      },
+      "Er sagt nichts weiter. Er sieht dabei aus wie ein Mann, der hofft, dass er sich irrt."
+     ],
+     "gibt": [
+      "f_auftrag"
+     ]
+    },
+    {
+     "id": "edmund_schloss",
+     "frage": "Wie öffnet man die Kassette?",
+     "zeilen": [
+      {
+       "wer": "edmund",
+       "text": "Vier Zahlen. Wenn Sie so gut sind, wie man sagt, brauchen Sie mich dafür nicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn ich nur halb so gut bin?"
+      },
+      {
+       "wer": "edmund",
+       "text": "Dann fragen Sie meine Frau. Die erste."
+      },
+      "Er sieht aus dem Fenster in den Garten, und für einen Augenblick ist er sehr weit weg."
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    },
+    {
+     "id": "edmund_schreiben",
+     "frage": "Sie haben Tinte am Finger. Ein wichtiger Brief?",
+     "zeilen": [
+      "Er deckt den Bogen fester zu.",
+      {
+       "wer": "edmund",
+       "text": "Der wichtigste. Ich habe dreißig Jahre dafür gebraucht und bin noch bei der ersten Zeile."
+      },
+      {
+       "wer": "edmund",
+       "text": "Um Mitternacht soll Crane ein neues Testament siegeln. Vorher muss ein Mensch diesen Brief lesen. Ein einziger. Und er muss ihn ganz lesen, verstehen Sie? Bis zum Schluss."
+      }
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    },
+    {
+     "id": "edmund_testament",
+     "frage": "Ein neues Testament? Weiß Ihre Familie davon?",
+     "zeilen": [
+      {
+       "wer": "edmund",
+       "text": "Seit dem Frühstück. Seitdem sind alle sehr freundlich zu mir. Es ist kaum auszuhalten."
+      }
+     ],
+     "wenn": [
+      "thema:edmund_schreiben"
+     ]
+    },
+    {
+     "id": "edmund_dinner",
+     "frage": "Es war ein schöner Abend, Mylord.",
+     "zeilen": [
+      {
+       "wer": "edmund",
+       "text": "Es war ein lauter Abend. Das ist nicht dasselbe, aber man verwechselt es leicht."
+      },
+      "Er steht auf. Am Tisch wird es still.",
+      {
+       "wer": "edmund",
+       "text": "Vale, Sie haben heute etwas für mich getan. Morgen beim Frühstück möchte ich Ihnen jemanden vorstellen. Sie kennen ihn schon. Alle kennen ihn. Und keiner weiß, wer er ist."
+      },
+      "Hinter dir klirrt leise eine Tasse. Pell steht an der Anrichte und stellt sie gerade."
+     ],
+     "gibt": [
+      "m_satt"
+     ],
+     "wenn": [
+      "ereignis:e_dinner"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_herzbube"
+     ],
+     "zeilen": [
+      "Er nimmt die Karte und sieht sie lange an.",
+      {
+       "wer": "edmund",
+       "text": "Den Herzbuben. Mit neun Jahren hat er mir den aus dem Ärmel gezogen und geglaubt, ich hätte es nicht gesehen."
+      },
+      {
+       "wer": "edmund",
+       "text": "Machen Sie weiter, Vale. Ich will es nicht raten. Ich will es wissen."
+      }
+     ],
+     "wenn": [
+      "!wahl:e_wahl=sagen"
+     ]
+    },
+    {
+     "fakt": [
+      "f_rose"
+     ],
+     "zeilen": [
+      {
+       "wer": "edmund",
+       "text": "Legen Sie die wieder hin. Bitte."
+      },
+      "Es ist das erste Bitte, das du von ihm hörst. Er scheint selbst überrascht."
+     ]
+    },
+    {
+     "fakt": [
+      "f_uhr_nach"
+     ],
+     "zeilen": [
+      {
+       "wer": "edmund",
+       "text": "Vier Minuten, ich weiß. Ich höre sie falsch gehen. Die ganze Nacht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_ahnen"
+     ],
+     "zeilen": [
+      {
+       "wer": "edmund",
+       "text": "Der Rahmen bleibt leer. Vorerst."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "edmund",
+     "text": "Das ist nicht meine Uhr."
+    },
+    {
+     "wer": "edmund",
+     "text": "Fragen Sie jemanden mit mehr Geduld."
+    },
+    {
+     "wer": "edmund",
+     "text": "Hm."
+    }
+   ]
+  },
+  {
+   "person": "gaertner",
+   "gruss": [
+    "Ein alter Mann mit weißem Bart steht im Regen, als wäre er dort gewachsen. Er nimmt die Mütze ab. Darunter ist es auch nass.",
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    },
+    "Eine lange Pause.",
+    {
+     "wer": "gaertner",
+     "text": "Silas."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gaertner_statue",
+     "frage": "Drei Jahre stehen auf dem Sockel. Welches war das beste?",
+     "zeilen": [
+      "Er brummt. Dann kommt eine Pause, in der man eine Rose pflanzen könnte. Dann brummt er wieder.",
+      {
+       "wer": "gaertner",
+       "text": "Das Rosenjahr. Zweihundert Stöcke, alle rot. Seine Lordschaft hat jeden Tag zugesehen. Damals hat er noch gelacht. Laut. Die Krähen sind weggeflogen."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Im selben Frühjahr kam Pell. Ein Junge mit einem Koffer. Es war ein gutes Jahr."
+      }
+     ],
+     "gibt": [
+      "f_rosenjahr"
+     ],
+     "wenn": [
+      "f_sockel"
+     ]
+    },
+    {
+     "id": "gaertner_rosen",
+     "frage": "Was ist mit den Rosen geschehen?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Er hat sie ausreißen lassen, als sie fort war. Alle. An einem Tag."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Ich hab es ihm nie gesagt, was ich davon halte."
+      },
+      {
+       "wer": "ich",
+       "text": "Nie?"
+      },
+      {
+       "wer": "gaertner",
+       "text": "Ich hab Petersilie gepflanzt."
+      }
+     ]
+    },
+    {
+     "id": "gaertner_wagen",
+     "frage": "War heute jemand mit dem Wagen unterwegs?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Der Ponywagen. Um drei fort, um halb sechs zurück. Ich hab das Pony trocken gerieben. Es war beleidigt."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ist gefahren?"
+      },
+      "Er sieht zum Haus, dann auf seine Hände.",
+      {
+       "wer": "gaertner",
+       "text": "Das Pony sagt nichts. Ich auch nicht."
+      }
+     ],
+     "gibt": [
+      "f_wagen"
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    },
+    {
+     "id": "gaertner_fluss",
+     "frage": "Wann ist die Brücke wieder frei?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Morgen früh."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Der Fluss holt sie sich alle paar Jahre. Danach gibt er sie zurück. Er meint es nicht böse."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_strauch"
+     ],
+     "zeilen": [
+      "Zum ersten Mal sieht er dich richtig an.",
+      {
+       "wer": "gaertner",
+       "text": "Der Strauch war im Frühjahr halb tot. Ich hab ihn nicht gerettet. Ich dachte, Sie wissen, wer."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Ein seidenes Halstuch. Hm."
+      },
+      "Er brummt danach sehr lange. Es klingt anders als vorher."
+     ]
+    },
+    {
+     "fakt": [
+      "f_rose"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Das ist Eleanors Rote. Die gibt es nicht mehr."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Hm. Gab es nicht mehr."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_stiefel"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Kreide. Die gibt es hier nicht. Hier gibt es Moor."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    },
+    {
+     "wer": "gaertner",
+     "text": "Kenn mich mit Rosen aus. Damit nicht."
+    }
+   ]
+  },
+  {
+   "person": "koechin",
+   "gruss": [
+    "Neun Töpfe brodeln. Dazwischen steht eine Frau mit einem Holzlöffel, so wie ein Kapitän am Steuer steht.",
+    {
+     "wer": "koechin",
+     "text": "Hände!"
+    },
+    "Du zeigst deine Hände. Sie werden geprüft und für ausreichend befunden."
+   ],
+   "themen": [
+    {
+     "id": "koechin_essen",
+     "frage": "Was gibt es heute Abend?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Suppe, Fisch, Braten und den Pudding. Der Pudding muss wackeln, aber mit Würde. Wer vorher nascht, bekommt den Löffel."
+      },
+      {
+       "wer": "ich",
+       "text": "Zum Probieren?"
+      },
+      {
+       "wer": "koechin",
+       "text": "Nein."
+      }
+     ]
+    },
+    {
+     "id": "koechin_julian",
+     "frage": "Sie kennen Julian gut?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Ich hab ihn großgezogen, seit er so hoch war wie der Herd. Sein Vater war fort, seine Mutter war krank, und sein Onkel war sein Onkel."
+      },
+      {
+       "wer": "koechin",
+       "text": "Er ist ein guter Junge. Er kann nur nicht rechnen. Was er hat, gibt er her, und was er nicht hat, leider auch."
+      }
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    },
+    {
+     "id": "koechin_senf",
+     "frage": "Hat heute jemand das Haus verlassen?",
+     "zeilen": [
+      "Der Holzlöffel hält kurz an.",
+      {
+       "wer": "koechin",
+       "text": "Julian war so lieb und hat mir Senf geholt. Aus der Stadt. Ich hab ihn darum gebeten."
+      },
+      {
+       "wer": "ich",
+       "text": "Darf ich den Senf sehen?"
+      },
+      {
+       "wer": "koechin",
+       "text": "Er ist schon in der Soße."
+      },
+      "Auf dem Regal hinter ihr stehen drei volle Töpfe Senf. Sie stellt sich davor."
+     ],
+     "gibt": [
+      "f_senf"
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_stiefel"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Dann waren sie eben in der Stadt, die Stiefel. Zum Senfholen. Das sagte ich doch."
+      },
+      "Sie sagt es zu einem der Töpfe."
+     ],
+     "wenn": [
+      "f_senf"
+     ]
+    },
+    {
+     "fakt": [
+      "f_senftoepfe"
+     ],
+     "zeilen": [
+      "Sie seufzt so tief, dass eine Kerze ausgeht.",
+      {
+       "wer": "koechin",
+       "text": "Also gut. Er hat gesagt: „Hobbsy, wenn jemand fragt, war es Senf.“ Mehr weiß ich nicht. Und mehr will ich nicht wissen."
+      },
+      {
+       "wer": "koechin",
+       "text": "Seien Sie nicht hart zu ihm. Hart sind hier schon die Betten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "koechin",
+     "text": "Nicht auf die saubere Arbeitsfläche!"
+    },
+    {
+     "wer": "koechin",
+     "text": "Das kann man nicht essen. Also geht es mich nichts an."
+    }
+   ]
+  },
+  {
+   "person": "witwe",
+   "gruss": [
+    "Eine junge Frau in dunklem Samt steht am Klavier. Der Deckel ist geschlossen. Ihre Finger spielen trotzdem darauf.",
+    {
+     "wer": "witwe",
+     "text": "Ein Gast! Ein echter! Sagen Sie etwas Lustiges. Hier hat seit August niemand etwas Lustiges gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "witwe_klavier",
+     "frage": "Spielen Sie, Mylady?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Nein. Ich habe nie gespielt. Und gesungen auch nicht. Warum fragen Sie?"
+      },
+      {
+       "wer": "ich",
+       "text": "Weil Sie am Klavier stehen."
+      },
+      {
+       "wer": "witwe",
+       "text": "Ach so. Ja. Es steht hier so allein."
+      }
+     ]
+    },
+    {
+     "id": "witwe_tisch",
+     "frage": "Kann ich Ihnen bei etwas helfen?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Ja! Die Tischkarten sind mir heruntergefallen. Alle auf einmal. Und Edmund hat für jeden Platz einen Grund, den er niemandem verrät."
+      },
+      {
+       "wer": "witwe",
+       "text": "Pell hat mir ein paar Regeln aufgeschrieben. Sie liegen auf der Anrichte. Ich habe sie gelesen und danach laut gelacht. Dann habe ich ein bisschen geweint."
+      }
+     ]
+    },
+    {
+     "id": "witwe_edmund",
+     "frage": "Was für ein Mensch ist Lord Edmund?",
+     "zeilen": [
+      "Sie überlegt länger, als höflich wäre.",
+      {
+       "wer": "witwe",
+       "text": "Er hat mir im März einen Schirm geschenkt. Er sagte: „Es regnet.“ Ich glaube, das war eine Liebeserklärung."
+      },
+      {
+       "wer": "witwe",
+       "text": "Manchmal steht er hinter der Tür, wenn ich summe. Er glaubt, ich höre ihn nicht atmen."
+      },
+      {
+       "wer": "witwe",
+       "text": "Ich meine, wenn ich summen würde."
+      }
+     ],
+     "wenn": [
+      "gruss:edmund"
+     ]
+    },
+    {
+     "id": "witwe_testament",
+     "frage": "Das neue Testament macht Ihnen Sorgen?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Mir? Ich habe drei Kleider und einen Schirm. Damit kommt man weit, solange es regnet."
+      },
+      "Sie lacht. Es klingt einen halben Ton zu hoch."
+     ],
+     "wenn": [
+      "thema:edmund_testament"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_herzbube"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Julian! Seine Patience geht seit heute Mittag nicht auf. Er hat schon die Karten beschimpft und den Tisch."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_strauch"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Oh."
+      },
+      "Sie sieht zum Fenster. Dann lächelt sie, zum ersten Mal ohne Mühe.",
+      {
+       "wer": "witwe",
+       "text": "Sagen Sie ihm nicht, dass Sie es wissen. Er würde den Strauch sofort ins Haus holen und behaupten, es sei ein Schirmständer."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "witwe",
+     "text": "Ist das ein Rätsel? Ich liebe Rätsel. Ich löse nur nie eins."
+    },
+    {
+     "wer": "witwe",
+     "text": "Wie aufregend. Was ist es?"
+    }
+   ]
+  },
+  {
+   "person": "neffe",
+   "gruss": [
+    {
+     "wer": "neffe",
+     "text": "Ah, ein neues Gesicht! Spielen Sie? Ich setze auf den Regentropfen links. Nein, den da. Er hat Charakter."
+    },
+    "Der Tropfen bleibt auf halber Höhe hängen. Julian nimmt es gefasst. Er hat Übung."
+   ],
+   "themen": [
+    {
+     "id": "neffe_onkel",
+     "frage": "Sie verstehen sich gut mit Ihrem Onkel?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Prächtig! Er redet nicht mit mir, und ich höre ihm nicht zu. Wir haben uns noch nie gestritten. Außer jeden Sonntag."
+      },
+      "Dann sieht er auf seine Karten.",
+      {
+       "wer": "neffe",
+       "text": "Er hat mir das Schwimmen beigebracht, wissen Sie. Er hat mich in den Teich geworfen und ist sofort hinterhergesprungen. In Stiefeln."
+      }
+     ]
+    },
+    {
+     "id": "neffe_wetten",
+     "frage": "Wie laufen die Wetten?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Hervorragend. Die Pferde gewinnen fast immer. Nur nie das, auf das ich gesetzt habe."
+      }
+     ]
+    },
+    {
+     "id": "neffe_heute",
+     "frage": "Was haben Sie heute gemacht?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Nichts! Den ganzen Tag. Ich saß hier und habe mit großem Fleiß nichts gemacht. Fragen Sie die Karten."
+      }
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rennzeitung"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Oh. Die Zahlen am Rand sind Kunst. Moderne Kunst."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ist der kleine Tom?"
+      },
+      {
+       "wer": "neffe",
+       "text": "Der Stalljunge. Er läuft barfuß. Im Oktober! Das kann man doch nicht mit ansehen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_mahnung"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Ach, der gute Barlow. Er schreibt so warmherzig. Ich habe eine ganze Schublade voll."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was sagen Sie ihm am Freitag?"
+      },
+      {
+       "wer": "neffe",
+       "text": "Dass am Samstag auch ein Rennen ist."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Darauf würde ich nicht setzen. Und ich setze auf alles."
+    },
+    {
+     "wer": "neffe",
+     "text": "Reizend. Haben Sie so etwas auch in Gold?"
+    },
+    {
+     "wer": "neffe",
+     "text": "Sie sollten Karten spielen. Mit diesem Gesicht gewinnt man."
+    }
+   ]
+  },
+  {
+   "person": "aerztin",
+   "gruss": [
+    "Eine Frau mit rotbraunem Knoten beugt sich über einen Holzkasten voller Fläschchen. Sie sieht nicht auf.",
+    {
+     "wer": "aerztin",
+     "text": "Sie haben den linken Fuß nass und einen beginnenden Schnupfen. Doktor Marsh. Guten Abend."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aerztin_kasten",
+     "frage": "Was ist in dem Kasten?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Alles, was ein Dorf braucht. Kamille gegen Bauchweh, Karbol gegen Dreck und Lakritz gegen Kinder."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Wer mich nicht bezahlen kann, bringt Eier. Ich habe diese Woche zweiunddreißig Eier verdient."
+      }
+     ]
+    },
+    {
+     "id": "aerztin_edmund",
+     "frage": "Ist Lord Edmund gesund?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Ein schwaches Herz und ein sehr starker Dickkopf. Ich habe ihm Ruhe verordnet. Er hat mir das Rezept zurückgegeben, mit Verbesserungen. Er wird achtzig, falls ihn vorher niemand erschlägt."
+      },
+      "Sie hört, was sie gesagt hat, und räuspert sich.",
+      {
+       "wer": "aerztin",
+       "text": "Das war ein Scherz. Schreiben Sie das nicht auf."
+      }
+     ],
+     "wenn": [
+      "gruss:edmund"
+     ]
+    },
+    {
+     "id": "aerztin_spital",
+     "frage": "Man sagt, Sie führen ein Krankenhaus?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Sechs Betten für Leute, die sich keins leisten können. Lord Edmund zahlt das Dach. Bisher."
+      },
+      {
+       "wer": "ich",
+       "text": "Bisher?"
+      },
+      "Eine Flasche klirrt gegen die andere.",
+      {
+       "wer": "aerztin",
+       "text": "Er hat heute Morgen beim Frühstück gesagt, er müsse mit mir reden. Über Papiere. Ich hasse Papiere."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rose"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Keine zwei Jahre alt. Getrocknet, nicht verwelkt. Jemand hat sie gepflückt, als sie am schönsten war. Das ist beinahe medizinisch."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_stiefel"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Kreidestaub reizt die Lunge. Der Träger hat aber nur einen Reiz: schöne Stiefel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aerztin",
+     "text": "Ansteckend ist es nicht. Mehr sage ich nicht."
+    },
+    {
+     "wer": "aerztin",
+     "text": "Damit gehen Sie bitte zu jemandem, der Rätsel mag."
+    }
+   ]
+  },
+  {
+   "person": "anwalt",
+   "gruss": [
+    "Ein schmaler Herr mit Kneifer steht am Fenster und schneidet mit einer winzigen Schere in schwarzes Papier. Er legt beides sofort fort.",
+    {
+     "wer": "anwalt",
+     "text": "Crane. Anwalt der Familie, streng genommen. Sie sind unter Vorbehalt willkommen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "anwalt_schere",
+     "frage": "Was schneiden Sie da?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ein Zeitvertreib. Man sieht einen Menschen an und lässt alles weg, was nicht nötig ist. Übrig bleibt die Wahrheit, vorbehaltlich der Beleuchtung."
+      },
+      "Die Schere hat Griffe in Form eines Vogels. Die Klingen sind der Schnabel.",
+      {
+       "wer": "anwalt",
+       "text": "Ein Kranich. Mein Name, verstehen Sie. Ein kleiner Scherz. Mein einziger."
+      }
+     ],
+     "gibt": [
+      "rm_schere"
+     ]
+    },
+    {
+     "id": "anwalt_testament",
+     "frage": "Sie siegeln heute Nacht ein neues Testament?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Es spricht einiges dafür. Um Mitternacht, wenn Seine Lordschaft es dann noch wünscht."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum sollte er nicht?"
+      },
+      "Er rückt den Kneifer zurecht. Zweimal.",
+      {
+       "wer": "anwalt",
+       "text": "Menschen lesen etwas und ändern ihre Meinung. Das ist, streng genommen, mein ganzer Beruf."
+      }
+     ],
+     "wenn": [
+      "thema:edmund_testament"
+     ]
+    },
+    {
+     "id": "anwalt_arbeitszimmer",
+     "frage": "Sie waren gegen fünf im Arbeitszimmer?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ich habe Unterlagen abgelegt. In den Sekretär. Seine Lordschaft saß daneben und schrieb. Er hat mich vermutlich nicht bemerkt. Das geht vielen so."
+      }
+     ],
+     "gibt": [
+      "f_crane_mappe"
+     ],
+     "wenn": [
+      "f_tilly_nachmittag"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_loeschblatt"
+     ],
+     "zeilen": [
+      "Der Kneifer rutscht ihm von der Nase. Er fängt ihn auf, sehr schnell für einen Mann seines Alters.",
+      {
+       "wer": "anwalt",
+       "text": "Ein Löschblatt. Unvollständig. Aus etwas Unvollständigem darf man niemals Schlüsse ziehen."
+      },
+      "Er sagt es freundlich. Er sagt es sogar sehr freundlich."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "anwalt",
+     "text": "Dazu äußere ich mich nicht. Dazu äußere ich mich ausdrücklich nicht."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Es könnte so sein. Es könnte auch anders sein. Das macht dann zehn Schilling."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_julian",
+   "person": "neffe",
+   "titel": "Julian und die Uhr",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Julian, legen Sie die Karten einen Augenblick weg."
+      },
+      {
+       "wer": "neffe",
+       "text": "So ernst? Dann ist es entweder die Suppe oder mein Onkel."
+      }
+     ],
+     "hilfe": "Er behauptet, er sei im Haus geblieben. Seine Stiefel sehen das anders.",
+     "behauptungen": [
+      {
+       "text": "Mein Onkel und ich sind die besten Freunde.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Na ja. Freunde, die sich nicht grüßen. Das gibt es in jedem Club."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich war heute keinen Schritt vor der Tür.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Bei dem Wetter? Meine Stiefel sind aus Italien. Die weinen, wenn es regnet."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ihre Stiefel stehen in der Küche und sind weiß vom Kreidestaub."
+        },
+        {
+         "wer": "neffe",
+         "text": "Die Stiefel! Ich wusste, dass sie mich eines Tages verraten."
+        }
+       ],
+       "bricht": [
+        "f_stiefel",
+        "f_wagen",
+        "f_julian_stadt",
+        "f_senf"
+       ]
+      },
+      {
+       "text": "Um drei habe ich gerade eine Herzdame gezogen.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Oder um vier. Die Uhr in der Halle geht ja nach, habe ich gehört."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "neffe",
+       "text": "Gut, gut. Ich war in der Stadt. Ein Mann darf doch einmal in die Stadt fahren."
+      }
+     ],
+     "hilfe": "Senf also. Wer Senf holt, braucht welchen.",
+     "behauptungen": [
+      {
+       "text": "Ich habe für Mrs Hobbs Senf geholt. Sie hatte keinen mehr.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Keinen Löffel mehr! Es war ein Notfall. Man hört ja so viel über Braten ohne Senf."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Im Speiseschrank stehen drei volle Töpfe. Der Staub darauf ist vom Sommer."
+        },
+        {
+         "wer": "neffe",
+         "text": "Hobbsy hebt immer alles auf. Auch das, was mir schadet."
+        }
+       ],
+       "bricht": [
+        "f_senftoepfe"
+       ]
+      },
+      {
+       "text": "Das Pony hat gelenkt. Ich saß nur dabei.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Es kennt den Weg. Es kennt auch den Bäcker. Wir waren zweimal beim Bäcker."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Vor dem Regen war ich zurück. Fast.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Um halb sechs. Silas hat mich angesehen, als hätte ich das Pony eigenhändig gewaschen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Er mischt die Karten. Er mischt sie sehr lange.",
+      {
+       "wer": "neffe",
+       "text": "Und was hat meine kleine Ausfahrt mit Ihnen zu tun?"
+      }
+     ],
+     "hilfe": "Er tut, als kenne er die Kassette nicht. Aber er hat etwas darin vergessen. Oder hingelegt.",
+     "behauptungen": [
+      {
+       "text": "Mein Onkel hat Sie geschickt. Das macht er sonst nie.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Er fragt sonst selbst. Er stellt sich hin und schweigt, bis man gesteht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Eine Kassette? Ich wusste gar nicht, dass er eine hat.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Ist sie groß? Aus Holz? Sehen Sie, ich habe keine Ahnung."
+        }
+       ],
+       "bruch": [
+        "Du legst den Herzbuben auf den Tisch, genau in die Lücke der Patience.",
+        "Es ist lange still. Dann legt Julian mit einem Finger die Dame daneben und den König. Das Spiel geht auf."
+       ],
+       "bricht": [
+        "f_herzbube",
+        "f_julian_kassette"
+       ]
+      },
+      {
+       "text": "Ich habe in meinem Leben noch nie etwas genommen.",
+       "mehr": [
+        {
+         "wer": "neffe",
+         "text": "Außer Rat. Nein, warten Sie, den auch nie."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_julian_kassette",
+    "f_julian_stadt"
+   ],
+   "gibt": [
+    "f_uhrmacher"
+   ],
+   "falsch": [
+    {
+     "wer": "neffe",
+     "text": "Damit hätten Sie nicht einmal gegen das Pony gewonnen."
+    },
+    {
+     "wer": "neffe",
+     "text": "Schöne Karte. Falsches Spiel."
+    },
+    {
+     "wer": "neffe",
+     "text": "Ich sehe den Zusammenhang nicht. Aber ich sehe selten Zusammenhänge."
+    }
+   ],
+   "abbruch": [
+    {
+     "wer": "neffe",
+     "text": "Wissen Sie was? Wir mischen neu. Fangen Sie noch einmal von vorn an, ich mag Ihre Stimme."
+    }
+   ],
+   "ende": [
+    {
+     "wer": "neffe",
+     "text": "Er hat mir die Zahl selbst verraten. Ich war zehn. „Das Rosenjahr“, hat er gesagt, „falls mir etwas zustößt.“ So etwas sagt er, wenn er jemanden mag."
+    },
+    {
+     "wer": "ich",
+     "text": "Wo ist die Uhr jetzt?"
+    },
+    {
+     "wer": "neffe",
+     "text": "Die Taschenuhr? Die hab ich nur zum Uhrmacher gebracht."
+    },
+    "Er sagt es sehr schnell, und er sieht dabei auf den Herzbuben.",
+    {
+     "wer": "neffe",
+     "text": "Als Überraschung. Für meinen Onkel. Bis Montag ist sie wieder da. Ehrenwort."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_kassette",
+   "art": "schloss",
+   "titel": "Vier Rädchen",
+   "text": [
+    "Die Rädchen sind blank gegriffen. Lord Edmund öffnet die Kassette oft. Es muss eine Zahl sein, die er nicht vergessen kann."
+   ],
+   "hilfen": [
+    "Die Statue der ersten Lady steht im Garten. Auf ihrem Sockel sind Jahre eingemeißelt.",
+    "Nicht die Hochzeit und nicht der Abschied. Silas erzählt, welches Jahr das schönste war.",
+    "Eins, acht, sechs, eins."
+   ],
+   "geloest": [
+    "Klick. Der Deckel springt auf, so leicht, als hätte er nur auf die richtige Frage gewartet."
+   ],
+   "loesung": "1861"
+  },
+  {
+   "id": "r_mahnung",
+   "art": "handgriff",
+   "titel": "Der zerrissene Brief",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der zerrissene Brief",
+    "auftrag": "Lege die Schnipsel zusammen und finde heraus, warum es eilt.",
+    "handgriff": "brief",
+    "schrift": "hand",
+    "format": "quer",
+    "teile": 8,
+    "kopf": "Barlow und Söhne, Rennwetten",
+    "text": "Lieber Mr Julian,\nMorgenröte war leider wieder Letzter.\nIch bekomme vierzig Pfund bis Freitag.\nSonst trinke ich Tee mit Ihrem Onkel.",
+    "gruss": "Ihr sehr geduldiger Barlow",
+    "stellen": [
+     {
+      "id": "frist",
+      "name": "Eine Frist",
+      "text": "Heute ist Mittwoch. Wer bis Freitag vierzig Pfund braucht, fährt auch durch den Regen.",
+      "worte": "vierzig Pfund bis Freitag"
+     },
+     {
+      "id": "onkel",
+      "name": "Eine Drohung mit Tee",
+      "text": "Julian fürchtet diese Tasse Tee offenbar mehr als das Gefängnis.",
+      "worte": "Tee mit Ihrem Onkel"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tisch",
+   "art": "gitter",
+   "titel": "Wer sitzt wo?",
+   "text": [
+    "Sechs Plätze am langen Tisch. An jedem Ende einer, an jeder Längsseite zwei. Die Fensterseite liegt der Kaminseite gegenüber, Platz eins dem Platz eins und Platz zwei dem Platz zwei."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Lord Edmund",
+    "Lady Constance",
+    "Julian",
+    "Doktor Marsh",
+    "Mr Crane",
+    "Vale"
+   ],
+   "rechts": [
+    "Kopfende",
+    "Fensterseite, Platz eins",
+    "Fensterseite, Platz zwei",
+    "Kaminseite, Platz zwei",
+    "Kaminseite, Platz eins",
+    "Fußende"
+   ],
+   "hinweise": [
+    "Platz eins ist jeweils der Platz neben dem Kopfende.",
+    "Seine Lordschaft sitzt am Kopfende, wo sonst.",
+    "Der neue Gast sitzt so weit weg von ihm wie möglich, damit er alle sieht.",
+    "Lady Constance friert leicht, darf aber nicht am Kamin sitzen. Sie sitzt neben ihrem Mann.",
+    "Mr Crane sitzt der Lady gegenüber. Er sieht gern ihr Profil.",
+    "Doktor Marsh und Julian sitzen einander gegenüber. Sie untersucht ihn dann ohne Rechnung.",
+    "Julian sitzt auf derselben Seite wie Lady Constance. Er bringt sie zum Lachen."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_herzbube",
+    "f_patience"
+   ],
+   "zeilen": [
+    "Julians Patience fehlt der Herzbube. Der Herzbube lag in der Kassette.",
+    "Er hat sie geöffnet, die Uhr genommen und eine Karte hineingelegt. Ein Dieb lässt nichts zurück. Wer eine Karte zurücklässt, will wiederkommen."
+   ],
+   "gibt": [
+    "f_julian_kassette"
+   ]
+  },
+  {
+   "aus": [
+    "f_stiefel",
+    "f_wagen"
+   ],
+   "zeilen": [
+    "Um drei fuhr der Wagen fort, um halb sechs kam er zurück. Kreidestaub gibt es nur auf der Straße in die Stadt.",
+    "Die Stiefel riechen nach Pferdesalbe und sind mit einer Rennzeitung gefüttert. Mehr Unterschrift geht kaum."
+   ],
+   "gibt": [
+    "f_julian_stadt"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_pell",
+   "text": "Melde dich bei Pell, dem Butler.",
+   "hilfen": [
+    "Er steht gleich an der Tür und wartet darauf, dass jemand etwas Nasses auszieht.",
+    "Tippe Pell an und frage, wohin du gehen sollst."
+   ],
+   "fertig": [
+    "thema:butler_ankunft"
+   ]
+  },
+  {
+   "id": "z_edmund",
+   "text": "Lord Edmund erwartet dich im Arbeitszimmer.",
+   "hilfen": [
+    "Das Arbeitszimmer liegt nördlich der Halle, hinter der Standuhr.",
+    "Über die Karte oben rechts kommst du schnell in jeden Raum. Frage Lord Edmund, worum es geht."
+   ],
+   "wenn": [
+    "thema:butler_ankunft"
+   ],
+   "fertig": [
+    "thema:edmund_gefallen"
+   ]
+  },
+  {
+   "id": "z_kassette",
+   "text": "Öffne die leere Kassette auf Lord Edmunds Schreibtisch.",
+   "hilfen": [
+    "„Fragen Sie meine Frau“, hat er gesagt. „Die erste.“ Sie steht im Garten.",
+    "Auf dem Sockel der Statue stehen Jahreszahlen. Eine davon hat ihm mehr bedeutet als die anderen. Silas weiß, welche.",
+    "Die Rosen kamen im Jahr achtzehnhunderteinundsechzig. Stelle eins, acht, sechs, eins ein."
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "fertig": [
+    "raetsel:r_kassette"
+   ]
+  },
+  {
+   "id": "z_wann",
+   "text": "Finde heraus, seit wann die Taschenuhr fehlt.",
+   "hilfen": [
+    "Eine Uhr stellt man nach einer anderen Uhr. In der Halle steht eine sehr große.",
+    "Die Standuhr geht nach. Pells Tagesplan hängt an der Garderobe. Lies ihn im Notizbuch und streiche an, was heute ausgefallen ist.",
+    "Um sechs stellt Lord Edmund die Standuhr nach seiner Taschenuhr. Das ist die dritte Zeile."
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "fertig": [
+    "f_vor_sechs"
+   ]
+  },
+  {
+   "id": "z_wer",
+   "text": "Finde heraus, wer an der Kassette war.",
+   "hilfen": [
+    "In der Kassette lag etwas, das nicht hineingehört. Wem fehlt es?",
+    "Julian legt im Salon eine Patience, die nicht aufgeht. Sieh dir den Kartentisch an.",
+    "Verbinde im Notizbuch den Herzbuben mit der Patience."
+   ],
+   "wenn": [
+    "thema:edmund_gefallen"
+   ],
+   "fertig": [
+    "f_julian_kassette"
+   ]
+  },
+  {
+   "id": "z_stadt",
+   "text": "Wohin ist die Uhr verschwunden? Prüfe, ob heute jemand das Haus verlassen hat.",
+   "hilfen": [
+    "Wer durch den Regen fährt, bringt den Weg an den Schuhen mit nach Hause.",
+    "Der Schuhkasten steht in der Küche. Silas weiß, wann der Wagen fort war.",
+    "Verbinde die Stiefel mit dem Kreidestaub mit dem, was Silas über den Ponywagen sagt."
+   ],
+   "wenn": [
+    "f_julian_kassette"
+   ],
+   "fertig": [
+    "f_julian_stadt"
+   ]
+  },
+  {
+   "id": "z_tisch",
+   "text": "Hilf Lady Constance mit den Tischkarten.",
+   "hilfen": [
+    "Die Karten liegen im Speisesaal auf der Anrichte.",
+    "Fang mit dem Kopfende an. Dann weißt du, wo Lady Constance nicht sitzt."
+   ],
+   "wenn": [
+    "thema:witwe_tisch"
+   ],
+   "fertig": [
+    "raetsel:r_tisch"
+   ]
+  },
+  {
+   "id": "z_julian",
+   "text": "Sprich mit Julian, ehe es zum Essen läutet.",
+   "hilfen": [
+    "Er wird es dir nicht leicht machen. Er macht es auch sich selbst nicht leicht.",
+    "Sprich ihn an und wähle „Zur Rede stellen“. Lege ihm vor, was seinen Sätzen widerspricht."
+   ],
+   "wenn": [
+    "f_julian_stadt"
+   ],
+   "fertig": [
+    "verhoer:v_julian"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib dir auf, was du herausgefunden hast.",
+   "hilfen": [
+    "Oben auf dem Bild wartet dein Dienstbuch.",
+    "Tippe eine Lücke an, dann ein Wort. Am Nachmittag fuhr der Wagen."
+   ],
+   "wenn": [
+    "wahl:e_wahl=selbst|wahl:e_wahl=sagen"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_tafel",
+   "text": "Geh zu Tisch.",
+   "hilfen": [
+    "Der Speisesaal liegt östlich der Halle. Alle warten schon.",
+    "Rede mit den Leuten am Tisch. Wenn du genug hast, sprich mit Lord Edmund."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "thema:edmund_dinner"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_wahl",
+   "zeilen": [
+    "Julian begleitet dich zur Tür. Er ist auf einmal sehr jung.",
+    {
+     "wer": "neffe",
+     "text": "Sagen Sie es ihm?"
+    }
+   ],
+   "wenn": [
+    "verhoer:v_julian"
+   ],
+   "wahl": {
+    "frage": "Was tust du mit dem, was du weißt?",
+    "optionen": [
+     {
+      "id": "selbst",
+      "text": "Du lässt Julian Zeit, es seinem Onkel selbst zu sagen.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Nein. Das machen Sie. Vor Mitternacht."
+       },
+       "Er sieht dich an, als hättest du ihm Geld geliehen. Nein, als hättest du ihm etwas geschenkt.",
+       {
+        "wer": "neffe",
+        "text": "Vor Mitternacht. Nach dem Pudding. Mit Pudding im Bauch bin ich mutiger."
+       },
+       "Lord Edmund fragt nicht, als du an seiner Tür vorbeigehst. Er sieht nur dein Gesicht und nickt. Zweimal."
+      ],
+      "gibt": [
+       "g_julian_zeit",
+       "m_antwort"
+      ]
+     },
+     {
+      "id": "sagen",
+      "text": "Du sagst Lord Edmund, was du herausgefunden hast.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Er hat mich darum gebeten. Ich werde es ihm sagen."
+       },
+       "Julian nickt und mischt die Karten. Seine Hände sind nicht ganz ruhig.",
+       "Lord Edmund hört dir zu, ohne dich zu unterbrechen. Am Ende dreht er den Herzbuben um, als stünde auf der Rückseite noch etwas.",
+       {
+        "wer": "edmund",
+        "text": "Beim Uhrmacher. Aha. Der Junge kann alles, nur nicht lügen. Danke, Vale. Jetzt weiß ich es. Ich dachte, es würde sich besser anfühlen."
+       }
+      ],
+      "gibt": [
+       "g_julian_verraten",
+       "m_antwort"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_dinner",
+   "zeilen": [
+    "Ein Gong schlägt. Pell öffnet die Flügeltür, als würde er einen Vorhang heben.",
+    "Mr Crane kommt als Letzter. Er habe noch Papiere abgelegt, streng genommen. An seinem Ärmel hängt ein winziger weißer Papierstreifen. Er pflückt ihn ab und steckt ihn ein.",
+    "Die Suppe kommt, der Fisch kommt, und zwischen den Gängen kommt nichts als das Ticken der Uhr. Dann sagt Lady Constance: „Edmund, unser Gast ist aus London.“",
+    {
+     "wer": "edmund",
+     "text": "Dafür kann niemand etwas."
+    },
+    "Es dauert einen Augenblick, bis alle merken, dass er einen Witz gemacht hat. Julian lacht zuerst. Dann lacht sogar der Hirsch im Arbeitszimmer, jedenfalls klappert dort etwas.",
+    "Es ist, für die Dauer eines Bratens, ein glücklicher Tisch."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "gibt": [
+    "rm_crane_spaet"
+   ],
+   "titel": "Dinner auf Ravensmoor",
+   "zu": "an_den_leuchtern",
+   "personen": {
+    "edmund": "chair_27_11",
+    "witwe": "chair_25_10",
+    "neffe": "chair_23_10",
+    "anwalt": "chair_25_12",
+    "aerztin": "chair_23_12",
+    "butler": "an_der_anrichte",
+    "koechin": "bei_koechin",
+    "zofe": "am_treppenaufgang",
+    "gaertner": "bei_gaertner"
+   }
+  },
+  {
+   "id": "e_testament",
+   "zeilen": [
+    "Lord Edmund klopft mit der Gabel an sein Wasserglas. Nummer sieben von zwölf, die für Ansprachen.",
+    {
+     "wer": "edmund",
+     "text": "Ich ändere heute Nacht mein Testament. Um Mitternacht. Crane siegelt es. Mehr ist dazu nicht zu sagen."
+    },
+    "Niemand sagt etwas dazu. Alle sagen es sehr laut nicht.",
+    "Lady Constance faltet ihre Serviette zu einem kleinen Schiff. Doktor Marsh legt das Messer genau neben den Teller. Mr Crane sieht auf seine Fingerspitzen.",
+    "Und Julian steht auf.",
+    {
+     "wer": "neffe",
+     "text": "Onkel, ich muss mit dir reden. Über Geld. Und über noch etwas."
+    },
+    {
+     "wer": "edmund",
+     "text": "Nicht vor den Gästen."
+    },
+    {
+     "wer": "neffe",
+     "text": "Du sagst immer nicht vor den Gästen. Es sind immer Gäste da! Du lädst sie extra ein!"
+    },
+    "Es wird laut. Es geht um Pfund und Schilling und um einen Teich. Am Ende sagt Lord Edmund, der Zuschuss sei gestrichen, und Julian sagt, das sei ihm gleich. Beides stimmt nicht.",
+    "Hinter der Küchentür knarrt eine Diele. Pell ist nicht mehr an der Anrichte. Du bemerkst es und denkst dir nichts dabei. Das wirst du dir noch lange vorwerfen."
+   ],
+   "wenn": [
+    "ereignis:e_dinner",
+    "m_satt"
+   ],
+   "personen": {
+    "butler": null
+   }
+  },
+  {
+   "id": "e_pudding",
+   "zeilen": [
+    "Der Pudding kommt. Er wackelt mit Würde. Eine Weile hört man nur Löffel.",
+    "Mr Crane hat seine Schere hervorgeholt. Er schneidet, ohne hinzusehen, und legt jedem sein Gesicht neben den Teller, schwarz auf weiß. Lady Constance klatscht in die Hände.",
+    "Auch Lord Edmund bekommt eins. Es ist sehr ähnlich: die Stirn, das Kinn, die Brille.",
+    {
+     "wer": "edmund",
+     "text": "Hm. Sie haben etwas weggelassen, Crane."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Das ist die Kunst daran, Mylord."
+    },
+    "Du bekommst zwei Stück: dich selbst und eins von Tilly. „Bringen Sie es ihr“, sagt Crane. „Das Mädchen hat ein gutes Auge.“"
+   ],
+   "wenn": [
+    "ereignis:e_testament"
+   ],
+   "gibt": [
+    "rm_scherenschnitt"
+   ],
+   "titel": "Der Pudding",
+   "personen": {
+    "butler": "an_der_anrichte"
+   }
+  },
+  {
+   "id": "donner",
+   "zeilen": [
+    "Um zehn sagst du Gute Nacht. Dein Zimmer gehört zu einem der fünf Schornsteine, die nur zusehen. Der Regen erzählt etwas an der Scheibe, und du schläfst ein, ehe er zum Ende kommt.",
+    "Dann kommt ein Donner, wie du noch keinen gehört hast. Das Bett springt. Alle Lampen gehen aus, und unten in der Halle hört ein Ticken auf.",
+    "Du liegst im Dunkeln und zählst. Zwanzig Minuten. Dreißig. Dann ruft jemand durch das Haus, und es ist Pell, und seine Stimme ist zum ersten Mal nicht gerade."
+   ],
+   "wenn": [
+    "ereignis:e_pudding"
+   ],
+   "titel": "Zehn nach elf",
+   "zeit": "nacht",
+   "zu": "vor_dem_portal",
+   "personen": {
+    "butler": null,
+    "zofe": null,
+    "edmund": null,
+    "witwe": null,
+    "neffe": null,
+    "aerztin": null,
+    "anwalt": null,
+    "koechin": null,
+    "gaertner": null
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, erster Eintrag",
+  "saetze": [
+   "Gesucht war {was} von Lord Edmund. Sie lag in {wo} und war schon vor {wann} verschwunden.",
+   "Genommen hat sie {wer}. Zurück blieb {pfand}.",
+   "Am Nachmittag fuhr der Ponywagen {ziel}. Den Beweis liefern {beweis}.",
+   "Mrs Hobbs sprach von {ausrede}. Davon stehen noch drei Töpfe im Schrank."
+  ],
+  "hilfen": [
+   "Die Lücken folgen dem Weg der Uhr: woraus, wann, durch wen, wohin.",
+   "Die Standuhr wird um sechs gestellt. Heute wurde sie es nicht."
+  ],
+  "luecken": {
+   "was": {
+    "liste": "dinge",
+    "wort": 1
+   },
+   "pfand": {
+    "liste": "dinge",
+    "wort": 3
+   },
+   "beweis": {
+    "liste": "dinge",
+    "wort": 2
+   },
+   "ausrede": {
+    "liste": "dinge",
+    "wort": 4
+   },
+   "wo": {
+    "liste": "orte",
+    "wort": 0
+   },
+   "ziel": {
+    "liste": "orte",
+    "wort": 2
+   },
+   "wann": {
+    "liste": "zeiten",
+    "wort": 1
+   },
+   "wer": {
+    "liste": "leute",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "dinge": [
+    {
+     "text": "der silberne Brieföffner"
+    },
+    {
+     "text": "die goldene Taschenuhr"
+    },
+    {
+     "text": "weiße Stiefel"
+    },
+    {
+     "text": "der Herzbube"
+    },
+    {
+     "text": "Senf"
+    },
+    {
+     "text": "Petersilie"
+    }
+   ],
+   "orte": [
+    {
+     "text": "der Kassette"
+    },
+    {
+     "text": "der Standuhr"
+    },
+    {
+     "text": "in die Stadt"
+    },
+    {
+     "text": "ins Moor"
+    }
+   ],
+   "zeiten": [
+    {
+     "text": "drei Uhr"
+    },
+    {
+     "text": "sechs Uhr"
+    },
+    {
+     "text": "acht Uhr"
+    }
+   ],
+   "leute": [
+    {
+     "text": "Julian"
+    },
+    {
+     "text": "Tilly"
+    },
+    {
+     "text": "Mr Crane"
+    },
+    {
+     "text": "Mrs Hobbs"
+    }
+   ]
+  },
+  "wenn": [
+   "m_antwort"
+  ]
+ }
+}

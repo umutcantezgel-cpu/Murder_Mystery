@@ -1,0 +1,726 @@
+// Zustellungen nach Akte 2.
+
+@post befund nach=gewoelbe
+# Das Schlimmste daran
+= The worst of it
+* Zweiter Karton, auf einem Rezeptblock
+= Second box, on a prescription pad
+Diese Hälfte lag lange auf eurer Wartebank. Der Stempel gehört Frau Doktor Yilmaz aus dem ersten Stock rechts. Den Namen des Kranken hat jemand mit abgeschnitten.
+= This half lay on your waiting bench for a long time. The stamp belongs to Dr. Yilmaz from the first floor right. The patient’s name was cut off along with the rest.
+„Ich darf Ihnen nicht sagen, für wen das war“, sagt sie. „Aber ich darf Ihnen sagen, dass ich mich seit Monaten frage, warum er mir sein Akkordeon geschenkt hat.“
+= “I’m not allowed to tell you who it was for,” she says. “But I am allowed to tell you that for months I’ve been wondering why he gave me his accordion.”
+- und das ist auch schon das Schlimmste daran.
+= and that is really the worst of it.
+- Alles Gute! Bis in zwei Jahren.
+= All the best! See you in two years.
++spur
+# Die obere Hälfte, aus dem Gedächtnis
+= The top half, from memory
+* Von einem Kegelbruder aufgeschrieben
+= Written down by a friend from the skittles club
+„Er hat uns den Zettel gezeigt. Den ganzen Abend lang. Wir haben alle nichts gesagt. Was soll man da auch sagen?“
+= “He showed us the note. All evening long. None of us said anything. What is there to say?”
+- Ihre Werte sind da.
+= Your results are in.
+- Sie müssen sich leider von etwas verabschieden,
+= I’m afraid you will have to say goodbye to something,
+- das Sie sehr lieben:
+= that you love very much:
++spur
+# Kleinanzeigen
+= Classified ads
+* Aus dem Stadtanzeiger, vier Wochen hintereinander
+= From the local paper, four weeks running
+Vier Anzeigen, eine Telefonnummer. Die Texte werden von Woche zu Woche kürzer.
+= Four ads, one telephone number. The texts get shorter from week to week.
+- Zu verschenken: Angel, wenig benutzt, viel geliebt
+= To give away: fishing rod, little used, much loved
+- Zu verschenken: Kegelkugel, sie rollt immer nach links
+= To give away: bowling ball, always rolls to the left
+- Zu verschenken: Akkordeon an musikalische Ärztin
+= To give away: accordion, to a musical doctor
+- Zu verschenken: der Rest
+= To give away: the rest
++spur
+# Der Speisezettel vom Kegelabend
+= The menu from skittles night
+* Mit Anmerkungen vom Wirt
+= With notes by the landlord
+Jeden Donnerstag dasselbe. Der Wirt schreibt dazu, wer was nimmt, damit er nicht fragen muss.
+= The same thing every Thursday. The landlord writes down who has what so that he doesn’t have to ask.
+- Hagedorn: Zwiebelsuppe, Zwiebelkuchen, danach Bauchweh
+= Hagedorn: onion soup, onion tart, stomach ache afterwards
+- Stiller: Kartoffelsalat, zweimal
+= Stiller: potato salad, twice
+- Bruns: nur Wasser, macht Diät, isst bei Stiller mit
+= Bruns: only water, on a diet, eats off Stiller’s plate
+- Seit April: Hagedorn kommt nicht mehr. Suppe wird schlecht.
+= Since April: Hagedorn has stopped coming. The soup goes off.
++spur
+# Der Aushang im Wartezimmer
+= The notice in the waiting room
+* Von Frau Doktor Yilmaz, mit einem gezeichneten Gemüse
+= By Dr. Yilmaz, with a drawing of a vegetable
+„Bauchweh nach dem Essen? Oft ist es nur eine einzige Zutat. Man lässt sie weg und wird damit hundert Jahre alt.“
+= “Stomach ache after meals? Often it is just a single ingredient. You leave it out and live to be a hundred.”
+Das gezeichnete Gemüse ist rund, hat viele Schichten und weint selbst ein bisschen.
+= The vegetable in the drawing is round, has many layers and is crying a little itself.
++schritt loesung=1
+# Wem gehört dieser Befund?
+= Whose results are these?
+- Herrn Hagedorn
+= Mr. Hagedorn’s
+- Herrn Stiller
+= Mr. Stiller’s
+- Herrn Bruns
+= Mr. Bruns’s
+- Dem Wirt
+= The landlord’s
+? Wer kommt seit April nicht mehr zum Kegeln? Und wer hatte danach immer Bauchweh?
+= Who stopped coming to skittles in April? And who always had a stomach ache afterwards?
+! Herr Hagedorn hat gelesen, dass er Abschied nehmen muss. Also hat er Abschied genommen. Von allem, der Reihe nach.
+= Mr. Hagedorn read that he would have to say goodbye. So he said goodbye. To everything, one thing after another.
++schritt loesung=4
+# Wovon sollte er sich wirklich verabschieden?
+= What was he really meant to say goodbye to?
+- Von seinem Akkordeon
+= His accordion
+- Vom Angeln
+= Fishing
+- Von seinen Freunden
+= His friends
+- Von Zwiebeln
+= Onions
+? Sieh dir das gezeichnete Gemüse an. Es hat viele Schichten.
+= Look at the vegetable in the drawing. It has many layers.
+! Zwiebelsuppe, Zwiebelkuchen, danach Bauchweh. Das war die ganze Krankheit.
+= Onion soup, onion tart, stomach ache afterwards. That was the whole illness.
++schritt loesung=2
+# Was soll Walter außer dem Blatt noch mitbringen?
+= What else should Walter take along with the sheet?
+- Eine Zwiebel, zum Abschied
+= An onion, as a farewell
+- Das Akkordeon von Frau Doktor Yilmaz
+= The accordion from Dr. Yilmaz
+- Eine Rechnung vom Stadtanzeiger
+= A bill from the local paper
+- Einen neuen Termin für nächste Woche
+= A new appointment for next week
+? Ein Mann hat alles verschenkt, was er liebt. Ein Stück davon wohnt bei euch im Haus.
+= A man gave away everything he loves. One piece of it lives in your building.
+! Frau Doktor Yilmaz hat es nie gespielt. Sie sagt, es habe sie immer so vorwurfsvoll angesehen.
+= Dr. Yilmaz never played it. She says it always looked at her so reproachfully.
++ganz
+- Ihre Werte sind da.
+= Your results are in.
+- Sie müssen sich leider von etwas verabschieden,
+= I’m afraid you will have to say goodbye to something,
+- das Sie sehr lieben: Zwiebeln,
+= that you love very much: onions,
+- und das ist auch schon das Schlimmste daran.
+= and that is really the worst of it.
+- Alles Gute! Bis in zwei Jahren.
+= All the best! See you in two years.
++antwort
+# Hans Hagedorn
+= Hans Hagedorn
+An die Detektei. Zwiebeln! Ich habe mein Testament gemacht, mein Boot verschenkt und mich bei meinem Schwager entschuldigt. Wegen Zwiebeln!
+= To the agency. Onions! I made my will, gave away my boat and apologized to my brother-in-law. Because of onions!
+Die Entschuldigung nehme ich nicht zurück, die war fällig. Die Angel hat mir der Junge von nebenan wiedergebracht. Er will nur mitkommen dürfen.
+= I’m not taking back the apology, that was overdue. The boy next door brought the fishing rod back. All he wants is to be allowed to come along.
+Am Donnerstag war ich wieder beim Kegeln. Es gab eine Suppe ohne. Alle haben sie gegessen. Keiner hat etwas gesagt. Aber diesmal war es ein gutes Nichts.
+= On Thursday I was back at skittles. There was a soup without. Everybody ate it. Nobody said anything. But this time it was a good kind of nothing.
+
+
+@post adam nach=gewoelbe
+# Frau Adam muss raus
+= Mrs. Adam has to go
+* Zweiter Karton, ein Aushang mit vier Löchern von Reißzwecken
+= Second box, a notice with four drawing-pin holes
+Der Zettel hing im Treppenhaus der Lindenstraße sieben. Neun Leute haben unterschrieben, quer am Rand. Darum sind die Unterschriften noch da.
+= The notice hung in the stairwell of seven Linden Street. Nine people signed it, sideways along the margin. That is why the signatures are still there.
+Auf der Rückseite steht: „Aufgabe achtundzwanzig. Hing bei uns neben den Briefkästen.“ Neben zwei Namen sind kleine Herzen gemalt. Fatma findet das besonders gemein.
+= On the back it says: “Challenge twenty-eight. Was up next to our letterboxes.” Little hearts are drawn next to two of the names. Fatma finds that particularly mean.
+- An alle im Haus:
+= To everyone in the building:
+- Frau Adam aus dem vierten Stock muss raus
+= Mrs. Adam on the fourth floor has to get out
++spur
+# Elf Kartons vor einer Wohnungstür
+= Eleven boxes outside a front door
+* Vierter Stock, gesehen von Walter
+= Fourth floor, seen by Walter
+Sie stehen ordentlich an der Wand, nach Größe. Auf jedem klebt ein Zettel, wohin er soll.
+= They are lined up neatly along the wall, by size. Each has a label saying where it is to go.
+- Nichte, vielleicht
+= Niece, perhaps
+- Nichte, falls sie Platz hat
+= Niece, if she has room
+- Keine Ahnung
+= No idea
++spur
+# Wer wohnt wo?
+= Who lives where?
+* Tafel neben der Haustür, Lindenstraße sieben
+= Board next to the front door, seven Linden Street
+Ein schmales altes Haus. Die Tafel ist liebevoll beschriftet. Nur ganz unten hat jemand mit Kugelschreiber etwas ergänzt.
+= A narrow old building. The board has been lettered with love. Only at the very bottom has somebody added something in ballpoint.
+- Erster Stock: Familie Okafor, vier Kinder
+= First floor: the Okafor family, four children
+- Zweiter Stock: Herr Blum, Krankengymnastik
+= Second floor: Mr. Blum, physiotherapy
+- Dritter Stock: zwei Studentinnen, ein Cello
+= Third floor: two students, one cello
+- Vierter Stock: Irmgard Adam, zweiundachtzig Stufen
+= Fourth floor: Irmgard Adam, eighty-two steps
+- Fahrstuhl: wäre schön
+= Lift: would be nice
++spur
+# Der Wochenplan von Herrn Blum
+= Mr. Blum’s weekly plan
+* Hängt innen an seiner Tür
+= Hangs on the inside of his door
+Er schreibt mit sehr weichem Bleistift. Man sieht, wo er lange überlegt hat.
+= He writes with a very soft pencil. You can see where he paused to think.
+- Montag: bei Frau Adam geläutet, Treppe üben. Nicht geöffnet.
+= Monday: rang Mrs. Adam’s bell, stair practice. No answer.
+- Dienstag: noch einmal geläutet. Nicht geöffnet.
+= Tuesday: rang again. No answer.
+- Mittwoch: Kuchen vor die Tür gestellt.
+= Wednesday: left a cake outside her door.
+- Donnerstag: Kuchen steht noch da. Vielleicht mag sie uns nicht.
+= Thursday: cake still there. Perhaps she doesn’t like us.
++spur
+# Ein Brief an eine Nichte
+= A letter to a niece
+* Nie abgeschickt, lag auf dem obersten Karton
+= Never posted, was on the top box
+„Liebe Nora, die Leute im Haus möchten, dass ich gehe. Alle neun haben unterschrieben. Ich nehme es ihnen nicht übel. Seit der Sache mit dem Knie höre ich ja nur noch das Cello durch die Decke.“
+= “Dear Nora, the people in the building want me to leave. All nine of them have signed. I don’t hold it against them. Since that business with my knee all I ever hear of them is the cello through the ceiling.”
+„Nur die Herzen neben den Namen finde ich ein bisschen frech.“
+= “But I do find the hearts next to the names a little cheeky.”
++schritt loesung=2
+# Warum packt Frau Adam ihre Sachen?
+= Why is Mrs. Adam packing her things?
+- Weil ihre Nichte sie eingeladen hat
+= Because her niece has invited her
+- Weil sie nur zwei Zeilen und neun Unterschriften kennt
+= Because all she knows is two lines and nine signatures
+- Weil ihr das Cello zu laut ist
+= Because the cello is too loud for her
+? Was genau hing da noch im Treppenhaus, als sie es gelesen hat?
+= What exactly was still up in the stairwell when she read it?
+! Sie hat den Aushang gesehen, als der untere Teil schon fehlte. Neun Nachbarn, zwei Zeilen und kein Wort dazu, warum.
+= She saw the notice when the bottom was already missing. Nine neighbours, two lines, and not a word about why.
++schritt loesung=3
+# Was wollten die neun wirklich?
+= What did the nine really want?
+- Dass sie ihre Wohnung an das Cello abgibt
+= For her to give up her flat to the cello
+- Dass sie zu ihrer Nichte zieht
+= For her to move in with her niece
+- Dass sie nicht mehr allein da oben sitzt
+= For her not to be sitting up there alone any more
+? Herr Blum hat jeden Tag geläutet. Was wollte er mit ihr üben?
+= Mr. Blum rang every day. What did he want to practise with her?
+! Zweiundachtzig Stufen, ein krankes Knie und kein Fahrstuhl. Herr Blum wollte mit ihr die Treppe üben. Die anderen wollten mitgehen.
+= Eighty-two steps, a bad knee and no lift. Mr. Blum wanted to practise the stairs with her. The others wanted to walk along.
++schritt loesung=1
+# Wer malt Herzen neben seinen Namen?
+= Who draws hearts next to their names?
+- Die Kinder aus dem ersten Stock
+= The children from the first floor
+- Herr Blum
+= Mr. Blum
+- Jemand, der sich über sie lustig macht
+= Somebody making fun of her
+? Zähl nach, wer im Haus wohnt. Bei neun Unterschriften müssen auch kleine Leute dabei sein.
+= Count who lives in the building. With nine signatures there must be some small people among them.
+! Sechs Erwachsene bekommt man in diesem Haus nicht zusammen, wenn Frau Adam nicht mitzählt. Der Rest hat Buntstifte.
+= You can’t get nine grown-ups together in this building, not counting Mrs. Adam. The rest have crayons.
++ganz
+- An alle im Haus:
+= To everyone in the building:
+- Frau Adam aus dem vierten Stock muss raus
+= Mrs. Adam on the fourth floor has to get out
+- an die frische Luft! Allein schafft sie die Treppe nicht.
+= into the fresh air! She can’t manage the stairs on her own.
+- Wer geht mit? Bitte eintragen, jeden Tag einer.
+= Who will go with her? Please sign up, one a day.
++antwort
+# Irmgard Adam
+= Irmgard Adam
+Sehr geehrte Detektei, Ihr Briefträger hat den Zettel im Treppenhaus laut vorgelesen, vom ersten Stock bis zum vierten. In jedem Stock ging eine Tür auf. Meine war die letzte.
+= Dear agency, your postman read the notice out loud in the stairwell, from the first floor to the fourth. On every floor a door opened. Mine was the last.
+Heute war ich auf der Straße. Zweiundachtzig Stufen, vor mir ein Cello und hinter mir vier Kinder. Herr Blum hat mitgezählt. Er hat den Kuchen noch einmal gebacken.
+= Today I was out in the street. Eighty-two steps, with a cello in front of me and four children behind. Mr. Blum counted. He has baked the cake again.
+Die Kartons haben die Kinder bekommen. Sie haben eine Burg daraus gebaut. Über dem Tor steht noch: Keine Ahnung.
+= The children got the boxes. They built a castle out of them. Above the gate it still says: No idea.
+
+@post tandem nach=gewoelbe
+# Nie mein Freund
+= Never my friend
+* Zweiter Karton, auf der Rückseite einer Startnummer
+= Second box, on the back of a race number
+Startnummer vierzehn, mit Löchern von Sicherheitsnadeln. Hinten steht: „Aufgabe dreiunddreißig. Lag im Vereinsheim, in einem Fahrradhelm.“
+= Race number fourteen, with holes from safety pins. On the back it says: “Challenge thirty-three. Was in the clubhouse, inside a cycle helmet.”
+Walter hat den Helm gleich mitgebracht. Er passt niemandem. „Das ist ein sehr dicker Kopf gewesen“, sagt Can. „Oder ein sehr sturer.“
+= Walter brought the helmet along. It doesn’t fit anybody. “That must have been a very thick head,” says Can. “Or a very stubborn one.”
+- Nach einunddreißig Jahren sage ich es dir jetzt, Rolf:
+= After thirty-one years I am telling you now, Rolf:
+- Du warst nie mein Freund.
+= You were never my friend.
++spur
+# Aus der Vereinschronik
+= From the club chronicle
+* Radfreunde Rückenwind, Abteilung Tandem
+= Tailwind Cycling Club, tandem section
+Die Abteilung Tandem besteht aus genau einem Tandem. Die Chronik ist trotzdem vierzig Seiten lang.
+= The tandem section consists of exactly one tandem. The chronicle is forty pages long all the same.
+- Vorn: Rolf Kessler. Hinten: Egon Pütz.
+= Front: Rolf Kessler. Back: Egon Pütz.
+- Siebenmal dritter Platz, vierundzwanzigmal vierter Platz
+= Seven third places, twenty-four fourth places
+- Egon Pütz hat in einunddreißig Jahren kein einziges Ziel gesehen. Nur Rolfs Rücken.
+= In thirty-one years Egon Pütz has not seen a single finishing line. Only Rolf’s back.
++spur
+# Zwei auf einem Rad
+= Two on one bicycle
+* Zeitungsausschnitt, das Foto zeigt nur Rolf
+= Newspaper cutting, the photograph only shows Rolf
+Kessler: „Ich war immer ein Einzelkind. Darum sitze ich vorn.“
+= Kessler: “I was always an only child. That’s why I sit in front.”
+Pütz: „Rolf redet beim Fahren. Ich verstehe kein Wort, wegen dem Wind. Ich sage immer Ja.“
+= Pütz: “Rolf talks while we’re riding. I can’t understand a word because of the wind. I always say yes.”
++spur
+# Eine Anzeige am Schwarzen Brett
+= An ad on the notice board
+* Im Vereinsheim, seit dem Frühjahr
+= In the clubhouse, since the spring
+„Tandem zu verkaufen. Vorn abgenutzt, hinten auch. Anrufe bitte nur von Fremden. R. Kessler.“
+= “Tandem for sale. Worn at the front, worn at the back too. Calls from strangers only, please. R. Kessler.”
+Daneben hängt noch Platz für eine zweite Anzeige. Jemand hat dorthin geschrieben: „Ihr spinnt doch beide.“
+= There is room for a second ad next to it. Somebody has written there: “You’re both mad.”
++spur
+# Eine Karte vom Meer
+= A card from the seaside
+* An die Radfreunde, von Egon Pütz
+= To the cycling club, from Egon Pütz
+„Ich wohne jetzt bei meiner Tochter, direkt am Strand. Sehr flach hier. Rolf hat auf meinen Zettel nicht geantwortet. Das verstehe ich. So etwas muss man erst einmal verdauen. Mir kamen beim Schreiben auch die Tränen.“
+= “I’m living with my daughter now, right on the beach. Very flat here. Rolf hasn’t replied to my note. I understand that. You have to digest that kind of thing first. I was in tears myself when I wrote it.”
++schritt loesung=3
+# Wie ging der Zettel wohl weiter?
+= How did the note probably go on?
+- Du warst mein Gegner.
+= You were my opponent.
+- Du warst mir viel zu langsam.
+= You were far too slow for me.
+- Du warst etwas, das Rolf nie hatte.
+= You were something Rolf never had.
+? Rolf sagt in der Zeitung etwas über sich als Kind. Was fehlte ihm?
+= Rolf tells the newspaper something about himself as a child. What was he missing?
+! Rolf war ein Einzelkind. Ein Freund wäre schön gewesen. Egon hatte ein besseres Wort dafür.
+= Rolf was an only child. A friend would have been nice. Egon had a better word for it.
++schritt loesung=1
+# Warum hat Egon nie nachgefragt?
+= Why did Egon never ask?
+- Er dachte, Rolf ist zu gerührt, um zu antworten.
+= He thought Rolf was too moved to reply.
+- Er war beleidigt wegen der Anzeige.
+= He was offended by the ad.
+- Er hat das Schreiben ganz vergessen.
+= He forgot all about the note.
+? Lies die Karte vom Meer noch einmal. Was muss man erst verdauen?
+= Read the card from the seaside again. What do you have to digest first?
+! Der eine wartete auf eine Antwort, der andere auf eine Entschuldigung. Dazwischen lagen zweihundert Kilometer und eine Schere.
+= One was waiting for an answer, the other for an apology. In between lay two hundred kilometres and a pair of scissors.
++schritt loesung=2
+# Wem bringt Walter das ganze Blatt?
+= Who does Walter take the whole sheet to?
+- Egon, ans Meer
+= Egon, at the seaside
+- Rolf, zusammen mit dem Helm
+= Rolf, together with the helmet
+- Dem Schwarzen Brett
+= The notice board
+? Einer von beiden kennt den ganzen Satz schon. Er hat ihn ja geschrieben.
+= One of the two knows the whole sentence already. He wrote it, after all.
+! Rolf bekommt das Blatt. Und den Helm gleich dazu. Er passt genau.
+= Rolf gets the sheet. And the helmet along with it. It fits perfectly.
++ganz
+- Nach einunddreißig Jahren sage ich es dir jetzt, Rolf:
+= After thirty-one years I am telling you now, Rolf:
+- Du warst nie mein Freund.
+= You were never my friend.
+- Du warst mein Bruder. Ich habe es nur nie gesagt,
+= You were my brother. I just never said so,
+- weil ich immer hinter dir saß. Egon
+= because I was always sitting behind you. Egon
++antwort
+# Rolf Kessler
+= Rolf Kessler
+Ich habe das Tandem vom Speicher geholt und bin losgefahren. Allein. Hinten fehlt einer, der immer Ja sagt. Man merkt das besonders bergauf.
+= I got the tandem down from the attic and set off. Alone. There’s nobody at the back who always says yes. You notice it most going uphill.
+Bis zum Meer sind es zwei Tage. In jedem Dorf hat mir jemand nachgerufen: „Sie haben unterwegs einen verloren!“ Ich habe gesagt: „Ich hole ihn gerade ab.“
+= It’s two days to the sea. In every village somebody shouted after me: “You’ve lost one on the way!” I said: “I’m just going to fetch him.”
+Egon sitzt jetzt vorn. Er sagt, das mit der Aussicht hätte ich ihm ruhig früher erzählen können.
+= Egon sits in front now. He says I might have told him about the view a bit sooner.
+
+@post fussball nach=gewoelbe
+# Weniger als Fußball
+= Less than football
+* Zweiter Karton, vom Rand einer Stadionzeitung
+= Second box, from the margin of a match programme
+Geschrieben mit einem Kugelschreiber, der am Ende war. Hinten steht: „Aufgabe vierundvierzig. Klebte bei meinem Nachbarn am Badezimmerspiegel.“
+= Written with a ballpoint on its last legs. On the back it says: “Challenge forty-four. Was stuck to my neighbour’s bathroom mirror.”
+Can liest es und setzt sich. „Das schreibt man doch nicht auf eine Stadionzeitung“, sagt er. Dann liest er, wer gespielt hat, und versteht es ein bisschen.
+= Can reads it and sits down. “You don’t write that on a match programme,” he says. Then he reads who was playing and understands it a little.
+- Liebe Petra, ich muss dir etwas gestehen.
+= Dear Petra, I have something to confess.
+- Ich liebe dich nicht
+= I don’t love you
++spur
+# Eine Dauerkarte und noch eine
+= A season ticket, and another one
+* Block C, Reihe neun
+= Block C, row nine
+Zwei Karten, vom selben Mann bezahlt, seit sechs Jahren. Der Kartenverkauf hat sich eine Notiz gemacht.
+= Two tickets, paid for by the same man, for six years. The ticket office has made a note.
+- Platz elf: Uwe Petersmann, war immer da
+= Seat eleven: Uwe Petersmann, always there
+- Platz zwölf: Uwe Petersmann, war nie jemand da
+= Seat twelve: Uwe Petersmann, never anybody there
+- Auf Nachfrage: „Der ist für den Fall, dass sie mal möchte.“
+= When asked: “It’s in case she ever wants to come.”
++spur
+# Petras Kalender
+= Petra’s calendar
+* Küchenwand bei ihrer Schwester
+= Kitchen wall at her sister’s
+Er ist erst seit drei Wochen aufgehängt. Vorher hing hier ein Bild von einem Huhn.
+= It has only been up for three weeks. Before that there was a picture of a hen.
+- Sonntag: Uwe beim Spiel
+= Sunday: Uwe at the match
+- Montag: Uwe erzählt vom Spiel
+= Monday: Uwe talks about the match
+- Dienstag: Zettel am Spiegel
+= Tuesday: note on the mirror
+- Seit Mittwoch: Schwester, Sofa
+= Since Wednesday: sister, sofa
++spur
+# Protokoll vom Fanklub
+= Minutes of the fan club
+* Treue Socken, Sitzung nach dem Spiel
+= The Loyal Socks, meeting after the match
+„Drei Tore für uns. Uwe hat bei keinem gejubelt. In der Halbzeit hat er sich eine Stadionzeitung gekauft und nur den Rand gelesen. Auf die Frage, ob er krank sei, sagte er: Nein, ich denke nach. Der Klub macht sich Sorgen.“
+= “Three goals for us. Uwe didn’t cheer for any of them. At half-time he bought a programme and only looked at the margins. Asked whether he was ill, he said: No, I’m thinking. The club is worried.”
++spur
+# Eine Tabelle an Uwes Kühlschrank
+= A league table on Uwe’s fridge
+* Mit Lineal gezogen, sehr ernst
+= Drawn with a ruler, very serious
+Oben steht: „Was mir wichtig ist.“ Es spielen nur zwei Mannschaften.
+= The heading says: “What matters to me.” There are only two teams in it.
+- Fußball: einundsiebzig Punkte
+= Football: seventy-one points
+- Petra: einundsiebzig Punkte
+= Petra: seventy-one points
+- Petra lacht über meine Witze: Tordifferenz spricht für Petra
+= Petra laughs at my jokes: goal difference in Petra’s favour
+- Rolltreppe, Regen, Rest: abgestiegen
+= Escalators, rain, everything else: relegated
++schritt loesung=2
+# Für wen ist Platz zwölf?
+= Who is seat twelve for?
+- Für Uwes Jacke
+= For Uwe’s jacket
+- Für Petra, falls sie einmal möchte
+= For Petra, in case she ever wants to come
+- Für den Fanklub
+= For the fan club
+? Der Kartenverkauf hat nachgefragt. Lies die letzte Zeile.
+= The ticket office asked. Read the last line.
+! Sechs Jahre lang hat er einen Platz bezahlt, auf dem niemand saß. Er hat ihr nur nie davon erzählt.
+= For six years he paid for a seat nobody sat in. He just never told her about it.
++schritt loesung=3
+# Worüber hat Uwe in der Halbzeit nachgedacht?
+= What was Uwe thinking about at half-time?
+- Über die Aufstellung
+= The line-up
+- Über eine andere Frau
+= Another woman
+- Über den Abstand zwischen Petra und Fußball
+= The gap between Petra and football
+? An seinem Kühlschrank hängt das Ergebnis.
+= The result is on his fridge.
+! Er hat gerechnet, eine ganze Halbzeit lang. Am Ende stand es unentschieden.
+= He did the sums, for the whole of half-time. In the end it was a draw.
++schritt loesung=1
+# Wer steht in Uwes Tabelle vorn?
+= Who is top of Uwe’s table?
+- Petra, wegen der Tordifferenz
+= Petra, on goal difference
+- Der Fußball, wegen der Heimspiele
+= Football, because of the home games
+- Die Rolltreppe
+= The escalator
+? Bei gleicher Punktzahl entscheidet etwas anderes. Es hat mit seinen Witzen zu tun.
+= When points are level, something else decides. It has to do with his jokes.
+! Petra lacht über seine Witze. Das hat der Fußball in all den Jahren nicht ein einziges Mal getan.
+= Petra laughs at his jokes. In all these years football hasn’t done that even once.
++ganz
+- Liebe Petra, ich muss dir etwas gestehen.
+= Dear Petra, I have something to confess.
+- Ich liebe dich nicht
+= I don’t love you
+- weniger als Fußball. Ich habe am Sonntag nachgerechnet.
+= any less than football. I did the sums on Sunday.
+- Kommst du nächstes Mal mit? Dein Uwe
+= Will you come along next time? Yours, Uwe
++antwort
+# Petra
+= Petra
+Liebe Detektei, ich habe den ganzen Zettel jetzt viermal gelesen. Er ist immer noch furchtbar. Aber Uwe hat bisher nur Einkaufslisten geschrieben. Verglichen damit ist es ein Gedicht.
+= Dear agency, I have now read the whole note four times. It is still dreadful. But until now Uwe has only ever written shopping lists. Compared with those it’s a poem.
+Am Sonntag saß ich auf Platz zwölf. Es war kalt, es war laut, und wir haben verloren. Ich habe gefragt, was Abseits ist. Er hat es elf Minuten lang erklärt und hatte dabei Tränen in den Augen.
+= On Sunday I sat in seat twelve. It was cold, it was loud, and we lost. I asked what offside means. He explained it for eleven minutes with tears in his eyes.
+Im Januar kommt er mit mir zum Töpfern. Dann steht es unentschieden.
+= In January he’s coming to pottery with me. Then it’ll be a draw.
+
+@post wegwerfen nach=gewoelbe
+# Alles wegwerfen
+= Throw everything away
+* Dritter Karton, auf braunem Packpapier
+= Third box, on brown wrapping paper
+Eine zittrige, sehr genaue Schrift. Hinten steht: „Aufgabe fünfundfünfzig. Hing in der Werkstatt von meinem Großonkel. Der braucht sie ja nicht mehr.“
+= A shaky, very precise hand. On the back it says: “Challenge fifty-five. Was up in my great-uncle’s workshop. He won’t be needing it any more.”
+Marlies hält das Papier ans Ohr. Fragen Sie nicht, warum. Sie sagt, es riecht nach Uhrenöl, und das müsse man auch hören können.
+= Marlies holds the paper to her ear. Don’t ask why. She says it smells of clock oil, and that you ought to be able to hear that too.
+- Für den Tag, an dem ich nicht mehr in die Werkstatt komme:
+= For the day when I no longer come to the workshop:
+- Alles wegwerfen
+= Throw everything away
++spur
+# Ein Lieferschein
+= A delivery note
+* Entrümpelung Ruck, Abholung im Frühjahr
+= Ruck House Clearance, collected in the spring
+Herr Ruck hat unten etwas dazugeschrieben. Das macht er sonst nie.
+= Mr. Ruck has added something at the bottom. He never normally does.
+- Vierzig Uhren, verschiedene Größen
+= Forty clocks, various sizes
+- Eine Kiste Federn, eine Kiste Zahnräder
+= One box of springs, one box of cogs
+- Zustand der Uhren: alle gehen
+= Condition of clocks: all working
+- Soll das wirklich weg? Bitte noch einmal bestätigen!
+= Is this really to be thrown out? Please confirm once more!
++spur
+# Ein Brief der Familie
+= A letter from the family
+* An eine Tante, die nicht kommen konnte
+= To an aunt who couldn’t come
+„Wir haben alles genau so gemacht, wie Onkel Anton es wollte. Lene hat geweint. Sie hat gefragt, ob sie nicht wenigstens eine behalten darf, die kleine mit dem Vogel. Aber da stand nun einmal: alles.“
+= “We did everything exactly as Uncle Anton wanted. Lene cried. She asked whether she couldn’t at least keep one, the little one with the bird. But there it was in black and white: everything.”
+„Übrigens hat Peter gefragt, was die Uhren wert waren. Und Klaus auch. Und ich, das gebe ich zu.“
+= “By the way, Peter asked what the clocks were worth. So did Klaus. And so did I, I admit.”
++spur
+# Lob von einem Fahrgast
+= Praise from a passenger
+* Verkehrsbetriebe, Beschwerdestelle
+= Transport company, complaints office
+„Ich möchte mich über niemanden beschweren. Aber die Fahrerin der Linie neun, Lene Vogt, hält auf die Sekunde. Ich stelle meine Armbanduhr nach ihr. Hat sie das irgendwo gelernt?“
+= “I don’t want to complain about anyone. But the driver on route nine, Lene Vogt, stops to the second. I set my watch by her. Did she learn that somewhere?”
+Antwort der Beschwerdestelle: „Bei ihrem Onkel. Sie saß als Kind jeden Samstag bei ihm unter der Werkbank.“
+= Reply from the complaints office: “From her uncle. As a child she sat under his workbench every Saturday.”
++spur
+# Eine Postkarte aus dem Hotel
+= A postcard from the hotel
+* Von Frau Ruck an ihren Mann
+= From Mrs. Ruck to her husband
+„Lieber Dieter, ich habe dich gern. Aber ich komme erst wieder nach Hause, wenn es aus unserer Garage nicht mehr zu jeder vollen Stunde vierzigmal schlägt. Du bist Entrümpler. Du sollst wegwerfen, nicht aufziehen.“
+= “Dear Dieter, I’m very fond of you. But I’m not coming home until our garage stops striking the hour forty times over. You clear houses. You’re supposed to throw things away, not wind them up.”
++schritt loesung=2
+# Was wollte Anton wirklich wegwerfen lassen?
+= What did Anton really want thrown away?
+- Alle vierzig Uhren
+= All forty clocks
+- Nur, was nicht mehr geht
+= Only what no longer works
+- Die Werkbank
+= The workbench
+? Wie viele der Uhren waren kaputt? Der Lieferschein sagt es dir.
+= How many of the clocks were broken? The delivery note will tell you.
+! Keine einzige war kaputt. Er hatte sie alle repariert. Es gab nichts wegzuwerfen.
+= Not one of them was broken. He had repaired them all. There was nothing to throw away.
++schritt loesung=4
+# Wer sollte bekommen, was noch tickt?
+= Who was supposed to get whatever still ticks?
+- Peter
+= Peter
+- Klaus
+= Klaus
+- Die Tante, die nicht kommen konnte
+= The aunt who couldn’t come
+- Lene
+= Lene
+? Drei Leute haben gefragt, was die Uhren wert sind. Wer hat etwas anderes gefragt?
+= Three people asked what the clocks were worth. Who asked something else?
+! Lene wollte nur eine behalten. Die kleine mit dem Vogel. Auf der Straße hält sie seitdem auf die Sekunde.
+= Lene only wanted to keep one. The little one with the bird. Out on the road she stops to the second.
++schritt loesung=1
+# Wo sind die vierzig Uhren jetzt?
+= Where are the forty clocks now?
+- In der Garage von Herrn Ruck
+= In Mr. Ruck’s garage
+- Auf der Müllkippe
+= On the rubbish tip
+- Im Hotel bei Frau Ruck
+= At the hotel with Mrs. Ruck
+? Eine Frau kommt erst nach Hause, wenn etwas aufhört zu schlagen.
+= A wife won’t come home until something stops striking.
+! Herr Ruck wirft beruflich weg. Aber vierzig Stück, und alle haben getickt. Das hat er nicht übers Herz gebracht.
+= Mr. Ruck throws things away for a living. But there were forty of them, and they were all ticking. He didn’t have the heart.
++ganz
+- Für den Tag, an dem ich nicht mehr in die Werkstatt komme:
+= For the day when I no longer come to the workshop:
+- Alles wegwerfen
+= Throw everything away
+- was nicht mehr geht. Was noch tickt, bekommt Lene.
+= that no longer works. Whatever still ticks goes to Lene.
+- Sie hat nie gefragt, was es wert ist. Anton
+= She never asked what it was worth. Anton
++antwort
+# Lene Vogt
+= Lene Vogt
+Vierzig Uhren stehen jetzt in meiner Wohnung. Keine geht wie die andere. Zwölf Uhr dauert bei mir zwanzig Minuten.
+= There are forty clocks in my flat now. No two of them agree. At my place twelve o’clock lasts twenty minutes.
+Am Montag bin ich mit der Linie neun zum ersten Mal zu spät losgefahren. Ich stand im Flur und habe zugehört. Drei Fahrgäste haben ihre Armbanduhren umgestellt.
+= On Monday, for the first time ever, route nine set off late. I was standing in the hall, listening. Three passengers reset their watches.
+Herr Ruck kommt sonntags zum Aufziehen. Seine Frau ist wieder zu Hause. Jetzt kann sie nicht schlafen, weil es so still ist. Wir haben ihnen zwei geliehen.
+= Mr. Ruck comes round on Sundays to wind them. His wife is back home. Now she can’t sleep because it’s so quiet. We’ve lent them two.
+
+@post traudl nach=gewoelbe
+# Komm auf keinen Fall
+= Whatever you do, don’t come
+* Dritter Karton, ganz unten, auf Büttenpapier
+= Third box, right at the bottom, on handmade paper
+Marlies hat die Schrift schon von der Tür aus erkannt. Sie ist in die Küche gegangen und hat Wasser aufgesetzt. Das ist zwei Stunden her. Es kocht noch immer.
+= Marlies recognised the writing from the doorway. She went into the kitchen and put the kettle on. That was two hours ago. It is still boiling.
+Hinten steht: „Aufgabe einundsiebzig. Aus der Seniorenresidenz, in der ich Nachtdienst habe. Die alten Damen schreiben sich dauernd.“
+= On the back it says: “Challenge seventy-one. From the retirement home where I work nights. The old ladies are always writing to each other.”
+- Liebe Marlies, im Mai werde ich neunzig.
+= Dear Marlies, in May I shall be ninety.
+- Bitte komm auf keinen Fall
+= Whatever you do, please don’t come
++spur
+# Das Foto aus der Schreibmaschine
+= The photograph from the typewriter
+* Silvester neunzehnhundertsechzig, Schreibzimmer
+= New Year’s Eve, nineteen sixty, typing room
+Sieben Frauen an sieben Maschinen, Luftschlangen im Haar. Eine ist ausgeschnitten. Hinten steht in blauer Tinte, wer wer ist.
+= Seven women at seven typewriters, paper streamers in their hair. One has been cut out. On the back it says in blue ink who is who.
+- Von links: Gerda, Ilse, ich, Traudl
+= From left: Gerda, Ilse, me, Traudl
+- Dann ein Loch
+= Then a hole
+- Dann Rosi und Annegret
+= Then Rosi and Annegret
++spur
+# Ein Bestellzettel
+= An order form
+* Konditorei Wendelin, im Mai
+= Wendelin’s cake shop, in May
+Der Konditor hat das Blatt aufgehoben. Er sagt, so eine traurige Torte habe er noch nie gegessen.
+= The confectioner kept the sheet. He says he has never eaten such a sad cake.
+- Eine Torte, sieben Stücke
+= One cake, seven slices
+- Aufschrift: „Wir sind auf Sendung“
+= Lettering: “We are on the air”
+- Geliefert in die Seniorenresidenz, Zimmer elf
+= Delivered to the retirement home, room eleven
+- Abends zurückgeholt. Es war keiner da außer ihr.
+= Fetched back in the evening. Nobody was there but her.
++spur
+# Ein himmelblauer Zettel
+= A sky-blue note
+* An eurem Kühlschrank, ganz hinten, unter „Milch“
+= On your fridge, right at the back, under “Milk”
+„Traudl, neunzig. Nicht hingehen. Sie möchte es nicht. Sie hat jedes Recht dazu.“
+= “Traudl, ninety. Don’t go. She doesn’t want me to. She has every right.”
+Das Wort „jedes“ ist zweimal unterstrichen. Darunter hat jemand sehr viel später geschrieben: „Blumen?“ Und dann durchgestrichen.
+= The word “every” is underlined twice. Much later somebody wrote below it: “Flowers?” And then crossed it out.
++spur
+# Was aus den anderen wurde
+= What became of the others
+* Von Walter in zwei Tagen herausgefunden
+= Found out by Walter in two days
+Walter kennt an jedem Ort jemanden, der jemanden kennt. Alle vier wohnen weniger als eine Stunde von Traudl entfernt.
+= Wherever you go, Walter knows somebody who knows somebody. All four live less than an hour from Traudl.
+- Gerda: hört schlecht, sagt es aber nicht
+= Gerda: hard of hearing, doesn’t admit it
+- Ilse: hört gut, sagt aber alles
+= Ilse: hears well, but repeats everything
+- Rosi: besitzt zwei Telefone und geht an keines
+= Rosi: owns two telephones and answers neither
+- Annegret: fährt noch selbst, leider
+= Annegret: still drives, unfortunately
+- Alle vier sagen: „Marlies wollte uns doch Bescheid geben.“
+= All four say: “But Marlies was supposed to let us know.”
++schritt loesung=2
+# Warum war an Traudls Geburtstag niemand da?
+= Why was nobody there on Traudl’s birthday?
+- Weil sich die Frauen gestritten haben
+= Because the women had quarrelled
+- Weil Marlies die anderen mitbringen sollte und es nicht wusste
+= Because Marlies was meant to bring the others and didn’t know
+- Weil Traudl ihre Ruhe haben wollte
+= Because Traudl wanted some peace and quiet
+? Die vier anderen haben gewartet, dass jemand anruft. Wer?
+= The other four were waiting for somebody to ring. Who?
+! Traudl hat nur einen Brief geschrieben, an die Zuverlässigste von allen. Die Zuverlässigste hat gehorcht und ist zu Hause geblieben.
+= Traudl only wrote one letter, to the most reliable of them all. The most reliable of them all did as she was told and stayed at home.
++schritt loesung=3
+# Wie viele Frauen sollten an diesem Tisch sitzen?
+= How many women were supposed to sit at that table?
+- Vier
+= Four
+- Fünf
+= Five
+- Sechs, aber es gab sieben Stücke Torte
+= Six, but there were seven slices of cake
+? Zähl die Namen auf dem Foto. Und dann zähl die Tortenstücke.
+= Count the names on the photograph. And then count the slices of cake.
+! Gerda, Ilse, Marlies, Traudl, Rosi, Annegret. Das sind sechs. Eine Konditorei verrechnet sich nicht. Traudl auch nicht.
+= Gerda, Ilse, Marlies, Traudl, Rosi, Annegret. That makes six. A cake shop doesn’t miscount. Nor does Traudl.
++schritt loesung=1
+# Für wen war das siebte Stück?
+= Who was the seventh slice for?
+- Für die Frau an Maschine fünf
+= For the woman at typewriter five
+- Für den Konditor
+= For the confectioner
+- Für Lenz
+= For Lenz
+? Zwischen Traudl und Rosi sitzt auf dem Foto ein Loch.
+= In the photograph there is a hole between Traudl and Rosi.
+! Jemand hat sie aus dem Bild geschnitten. Traudl hat ihr trotzdem ein Stück Torte bestellt.
+= Somebody cut her out of the picture. Traudl ordered her a slice of cake all the same.
++ganz
+- Liebe Marlies, im Mai werde ich neunzig.
+= Dear Marlies, in May I shall be ninety.
+- Bitte komm auf keinen Fall
+= Whatever you do, please don’t come
+- ohne die anderen. Du weißt doch, wo sie alle sind.
+= without the others. After all, you know where they all are.
+- Ich habe sieben Stühle bestellt. Deine Traudl
+= I have ordered seven chairs. Yours, Traudl
++antwort
+# Traudl
+= Traudl
+Liebe Marlies, du schickst also einen Briefträger, statt selbst zu kommen. Das sieht dir ähnlich. Und dann stehst du hinter ihm und weinst. Das auch.
+= Dear Marlies, so you send a postman instead of coming yourself. That’s just like you. And then you stand behind him and cry. So is that.
+Annegret hat alle abgeholt. Sie fährt wie früher, also laut. Wir haben die Torte nachbestellt und im Chor angesagt, wer welches Stück bekommt. Gerda hat kein Wort verstanden und sehr gelacht.
+= Annegret picked everyone up. She drives just as she used to, loudly. We reordered the cake and announced in chorus who was getting which slice. Gerda didn’t understand a word and laughed a great deal.
+Der siebte Stuhl blieb leer. Keine hat gefragt. Erst an der Tür hast du es gesagt, so leise wie eine Störung: „Ich weiß, wo sie ist.“ Da haben wir uns alle noch einmal hingesetzt.
+= The seventh chair stayed empty. Nobody asked. It was only at the door that you said it, as quietly as a fault on the line: “I know where she is.” So we all sat down again.

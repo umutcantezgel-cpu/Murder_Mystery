@@ -23,7 +23,7 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge, SzenenSchleichen {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspieler, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge, SzenenSchleichen {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
@@ -128,13 +128,34 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   bool get detektivVersteckt => false;
 
   /// So oft darf man noch auf eine Stelle der Karte zeigen (langes Drücken);
-  /// die Szene bekommt sie als [Signal]. Vorgabe: nie.
+  /// die Szene bekommt sie als [Signal]. Vorgabe: einmal, wenn [darfZeigen].
   @protected
-  int get zeigenUebrig => 0;
+  int get zeigenUebrig => darfZeigen ? 1 : 0;
 
   /// Offene Türkacheln für den Renderer (`[x, y]`); Vorgabe: keine.
   @protected
   List<List<int>> get offeneTuerKacheln => const [];
+
+  // Haken für gemeinsames Ermitteln: weitere Detektive auf derselben Karte.
+
+  /// Detektive der anderen Geräte; Vorgabe: keine.
+  @protected
+  List<DetectiveView> get mitDetektive => const [];
+
+  /// Zurufe und gezeigte Stellen.
+  @protected
+  List<SignalView> get zeichen => const [];
+
+  /// Farbe des eigenen Namensschilds und der eigenen Zeichen (Nummer in `detectiveCoats`).
+  @protected
+  int get detektivFarbe => 0;
+
+  /// Darf man mit langem Druck eine Stelle zeigen?
+  @protected
+  bool get darfZeigen => false;
+
+  @override
+  LookDef? aussehenVon(String detektiv) => null;
 
   /// Kartenzustand der Ermittlung aus der Quelle (Phase, Runde, Wahl).
   KartenZustand get kartenZustand => daten.karte.zustandBei(quelle.phase, quelle.runde, quelle.gewaehlt);
@@ -305,16 +326,17 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
       phaseTotalMs: 0,
       detectives: [
         DetectiveView(
-          id: 'me', name: detektivName, cls: 'forensic', coat: 0, hat: 'fedora', bot: false, connected: true,
+          id: 'me', name: detektivName, cls: 'forensic', coat: detektivFarbe, hat: 'fedora', bot: false, connected: true,
           x: detektivX, y: detektivY, facing: detektivBlick, life: LifeState.alive, hp: 3, maxHp: 3, nerves: 100, hidden: detektivVersteckt,
           moving: detektivGeht,
           channel: detektivKanal,
           effects: const [], downedLeftMs: 0,
         ),
+        ...mitDetektive,
       ],
       npcs: npcs,
       shadow: null,
-      signals: const [],
+      signals: zeichen,
       ackSeq: 0,
       correctX: _korrekturX,
       correctY: _korrekturY,

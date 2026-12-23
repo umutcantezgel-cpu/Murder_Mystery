@@ -2,6 +2,7 @@
 // Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   flutter test tool/bild/seiten_bogen_test.dart  →  build/bild/seiten/<gerät>_<seite>.png
 //   NUR=lobby,profil GERAET=handy flutter test …     nur diese Seiten, nur dieses Gerät
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

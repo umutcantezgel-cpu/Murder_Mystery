@@ -254,16 +254,25 @@ class LEn extends L {
   String get name_prompt_text => 'From now on it will be on your badge.';
 
   @override
-  String get name_prompt_hint => 'Name';
+  String get name_prompt_hint => 'Your name';
 
   @override
-  String get name_prompt_title_du => 'What\'s your name, detective?';
+  String get name_prompt_title_du => 'Who’s on the case?';
 
   @override
-  String get name_prompt_text_du => 'From now on your name is on your badge.';
+  String get name_prompt_text_du =>
+      'Pick a face. Hat, coat and everything else can be changed later in your profile.';
 
   @override
-  String get name_prompt_confirm => 'Issue badge';
+  String get name_prompt_confirm => 'Let’s go';
+
+  @override
+  String get name_prompt_marke => 'Your first night';
+
+  @override
+  String name_prompt_gesicht(int nummer) {
+    return 'Face $nummer';
+  }
 
   @override
   String get name_edit => 'Change name';
@@ -7324,4 +7333,688 @@ class LEn extends L {
 
   @override
   String get einsatz_status_versteckt => 'Hidden';
+
+  @override
+  String get ermittlung_weiter => 'Continue';
+
+  @override
+  String get ermittlung_schliessen => 'Close';
+
+  @override
+  String get ermittlung_neu_notiert => 'New in your notebook';
+
+  @override
+  String get ermittlung_zeigen => 'Show something';
+
+  @override
+  String get ermittlung_sprechen => 'Talk';
+
+  @override
+  String get ermittlung_ding_oeffnen => 'Open';
+
+  @override
+  String get ermittlung_ding_schliessen => 'Close';
+
+  @override
+  String get ermittlung_ding_nachsehen => 'Look inside';
+
+  @override
+  String get ermittlung_ding_aufraeumen => 'Tidy up';
+
+  @override
+  String get ermittlung_ding_licht_aus => 'Light out';
+
+  @override
+  String get ermittlung_ding_licht_an => 'Light on';
+
+  @override
+  String get ermittlung_ding_probieren => 'Rattle it';
+
+  @override
+  String get ermittlung_verhoer => 'Confront';
+
+  @override
+  String ermittlung_runde(int runde, int gesamt) {
+    return 'Round $runde of $gesamt';
+  }
+
+  @override
+  String ermittlung_geduld(int rest, int gesamt) {
+    return 'Patience: $rest of $gesamt';
+  }
+
+  @override
+  String get ermittlung_verhoer_anleitung =>
+      'One sentence isn’t true. Tap them, listen, and watch the face.';
+
+  @override
+  String get ermittlung_hilfe => 'Hint';
+
+  @override
+  String get ermittlung_mehr_hilfe => 'Another hint';
+
+  @override
+  String get ermittlung_nachhaken => 'Press further';
+
+  @override
+  String get ermittlung_widersprechen => 'Contradict';
+
+  @override
+  String get ermittlung_passt_nicht =>
+      'That leads nowhere. Something else belongs together.';
+
+  @override
+  String get ermittlung_notizbuch => 'Notebook';
+
+  @override
+  String get ermittlung_verbinden_anleitung =>
+      'Which notes add up to something new?';
+
+  @override
+  String get ermittlung_womit => 'What do you show?';
+
+  @override
+  String get ermittlung_alles => 'Everything';
+
+  @override
+  String get ermittlung_dinge => 'Finds';
+
+  @override
+  String get ermittlung_aussagen => 'Statements';
+
+  @override
+  String get ermittlung_schriften => 'Papers';
+
+  @override
+  String get ermittlung_gedanken => 'Thoughts';
+
+  @override
+  String get ermittlung_notizbuch_leer =>
+      'Still empty. Look around and talk to people.';
+
+  @override
+  String get ermittlung_verbinden => 'Connect';
+
+  @override
+  String get ermittlung_abbrechen => 'Cancel';
+
+  @override
+  String get ermittlung_passt_zusammen => 'These belong together';
+
+  @override
+  String get ermittlung_anstreichen => 'This passage';
+
+  @override
+  String get ermittlung_nicht_die_stelle =>
+      'That\'s not the passage. Read it closely once more.';
+
+  @override
+  String get ermittlung_ziele => 'What to do now';
+
+  @override
+  String ermittlung_offene_schluesse(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'There are $n connections in your notebook you haven\'t made yet.',
+      one: 'Two things in your notebook belong together, and you haven\'t connected them yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_am_rand(int da, int alle) {
+    return 'Found along the way: $da of $alle';
+  }
+
+  @override
+  String get ermittlung_wohin => 'Where to?';
+
+  @override
+  String get ermittlung_entscheidung => 'Your decision';
+
+  @override
+  String get ermittlung_bericht_anleitung =>
+      'Tap a gap and choose what belongs in it.';
+
+  @override
+  String get ermittlung_einreichen => 'Finish the report';
+
+  @override
+  String ermittlung_bericht_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gaps aren\'t right yet.',
+      one: 'One gap isn\'t right yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_geschafft(String titel) {
+    return '“$titel” is complete';
+  }
+
+  @override
+  String ermittlung_sterne(int n) {
+    return '$n of three stars';
+  }
+
+  @override
+  String ermittlung_dauer(int minuten) {
+    return 'Time played: $minuten minutes';
+  }
+
+  @override
+  String get ermittlung_zur_uebersicht => 'To the case';
+
+  @override
+  String get ermittlung_naechstes => 'Next chapter';
+
+  @override
+  String get ermittlung_fehler => 'This chapter can\'t be opened right now.';
+
+  @override
+  String ermittlung_vorlegen(String name) {
+    return 'What do you show $name?';
+  }
+
+  @override
+  String get ermittlung_du => 'You';
+
+  @override
+  String get ermittlung_bericht_schreiben => 'Write the report';
+
+  @override
+  String get ermittlung_luecke => 'Gap';
+
+  @override
+  String get geschichte_plakat => 'The case is solved. Something is missing.';
+
+  @override
+  String geschichte_plakat_weiter(String titel) {
+    return 'Next up: “$titel”.';
+  }
+
+  @override
+  String geschichte_umfang(int kapitel, int stunden) {
+    return 'Story in $kapitel chapters, about $stunden hours';
+  }
+
+  @override
+  String get geschichte_alle_kapitel => 'All chapters';
+
+  @override
+  String get geschichte_beginnen => 'Begin the story';
+
+  @override
+  String get geschichte_weiter => 'Continue';
+
+  @override
+  String get geschichte_als_naechstes => 'Up next';
+
+  @override
+  String geschichte_fortschritt(int fertig, int alle) {
+    return '$fertig of $alle chapters solved';
+  }
+
+  @override
+  String get geschichte_geloest => 'Solved';
+
+  @override
+  String get geschichte_offen => 'Open';
+
+  @override
+  String get geschichte_versiegelt => 'Still sealed';
+
+  @override
+  String get geschichte_kommt_noch => 'This file is still at the bookbinder’s.';
+
+  @override
+  String geschichte_kapitel(int nr, String titel) {
+    return 'Chapter $nr: $titel';
+  }
+
+  @override
+  String geschichte_kapitel_zu(int nr) {
+    return 'Chapter $nr';
+  }
+
+  @override
+  String geschichte_minuten(int minuten) {
+    return 'About $minuten minutes.';
+  }
+
+  @override
+  String get geschichte_fehler => 'This sheet cannot be opened right now.';
+
+  @override
+  String get geschichte_nachtradio => 'Night Radio';
+
+  @override
+  String geschichte_folge(int nr) {
+    return 'Episode $nr';
+  }
+
+  @override
+  String get geschichte_mitschrift => 'Transcript of the show';
+
+  @override
+  String get geschichte_weiterhoeren => 'Keep listening';
+
+  @override
+  String get geschichte_einschalten => 'Turn on the radio';
+
+  @override
+  String get geschichte_lieber_lesen => 'Read it instead';
+
+  @override
+  String get geschichte_radio_bereit =>
+      'The radio is ready. The owl is waiting.';
+
+  @override
+  String get geschichte_marlies_fragt => 'Marlies asks';
+
+  @override
+  String get geschichte_radio_neu => 'Marcy Ellison tells the story so far.';
+
+  @override
+  String get geschichte_luecke_bemerkt => 'You noticed what was missing.';
+
+  @override
+  String get geschichte_antwort_waehlen => 'Choose an answer';
+
+  @override
+  String get geschichte_antwort_pruefen => 'That must be it';
+
+  @override
+  String get geschichte_richtig => 'Correct';
+
+  @override
+  String get geschichte_falsch => 'Cannot be';
+
+  @override
+  String get geschichte_zustellung => 'Delivery';
+
+  @override
+  String get geschichte_zustellungen => 'Deliveries';
+
+  @override
+  String get geschichte_zustellungen_text =>
+      'Half sheets from the archive. Find out what is missing and who misses it. Walter will deliver it.';
+
+  @override
+  String get geschichte_erst_lesen => 'Open every item first.';
+
+  @override
+  String geschichte_schritt(int nr, int alle) {
+    return 'Question $nr of $alle';
+  }
+
+  @override
+  String get geschichte_zustellen => 'Send Walter off';
+
+  @override
+  String get geschichte_zugestellt => 'Delivered';
+
+  @override
+  String geschichte_antwort_von(String name) {
+    return 'Reply from $name';
+  }
+
+  @override
+  String get handgriff_funk_hilfe =>
+      'Turn the dial. When the green eye closes, someone is there.';
+
+  @override
+  String get handgriff_funk_steht => 'That\'s in the log now.';
+
+  @override
+  String get handgriff_funk_andere => 'Not the one you want. Keep looking.';
+
+  @override
+  String get handgriff_funk_morse => 'Morse code. Write it down.';
+
+  @override
+  String get handgriff_funk_mitschreiben => 'Write it down';
+
+  @override
+  String get handgriff_funk_tafel =>
+      'The paper strip shows the letter. Find it on the chart.';
+
+  @override
+  String get handgriff_funk_tipp => 'Someone is sending where it glows.';
+
+  @override
+  String get handgriff_funk_tipp_tafel => 'It\'s one of these.';
+
+  @override
+  String get handgriff_funk_fertig => 'Read the log';
+
+  @override
+  String get handgriff_glas_hilfe =>
+      'Slide the glass across the wall and follow the voice. If it fades, you miss the words.';
+
+  @override
+  String get handgriff_glas_beginn => 'Listen';
+
+  @override
+  String get handgriff_glas_wieder => 'Keep listening';
+
+  @override
+  String get handgriff_glas_luecke =>
+      'You missed something important. They\'re about to bring it up again.';
+
+  @override
+  String get handgriff_glas_tipp =>
+      'For one round you can see where the voice is.';
+
+  @override
+  String get handgriff_glas_leise =>
+      'They\'re whispering now. Get right up close.';
+
+  @override
+  String get handgriff_geraeusch_hilfe =>
+      'Tap a spot on the tape, then try the things on the table.';
+
+  @override
+  String get handgriff_geraeusch_legen => 'Place it';
+
+  @override
+  String get handgriff_geraeusch_vergleich => 'Compare everything';
+
+  @override
+  String get handgriff_geraeusch_echt => 'This one is real';
+
+  @override
+  String handgriff_geraeusch_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n spots sound different.',
+      one: 'One spot sounds different.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_geraeusch_tipp => 'One spot is now filled correctly.';
+
+  @override
+  String get handgriff_geraeusch_band => 'Tape';
+
+  @override
+  String get handgriff_geraeusch_tisch => 'Table';
+
+  @override
+  String get ermittlung_blick => 'The eyes flick away for a moment.';
+
+  @override
+  String get ermittlung_widerlegt => 'Disproved';
+
+  @override
+  String get gemeinsam_titel => 'Investigate together';
+
+  @override
+  String get gemeinsam_text =>
+      'Play the story with one, two or three friends, everyone on their own device. What one finds, everyone knows.';
+
+  @override
+  String get gemeinsam_oeffnen => 'Open a group';
+
+  @override
+  String get gemeinsam_wieder_oeffnen => 'Reopen your group';
+
+  @override
+  String get gemeinsam_beitreten => 'Join with a code';
+
+  @override
+  String get gemeinsam_code => 'Your group code';
+
+  @override
+  String get gemeinsam_code_hinweis =>
+      'Pass it on to the others. It stays the same next time.';
+
+  @override
+  String gemeinsam_moechte_rein(String name) {
+    return '$name wants to join the investigation.';
+  }
+
+  @override
+  String get gemeinsam_reinlassen => 'Let them in';
+
+  @override
+  String get gemeinsam_abweisen => 'Not now';
+
+  @override
+  String get gemeinsam_klopft => 'You are knocking …';
+
+  @override
+  String get gemeinsam_klopft_text =>
+      'Nobody has opened yet. Is the group open and the code correct?';
+
+  @override
+  String get gemeinsam_wartet => 'The door is about to open';
+
+  @override
+  String get gemeinsam_wartet_text =>
+      'Whoever opened the group still has to let you in.';
+
+  @override
+  String get gemeinsam_abgelehnt =>
+      'The door stays closed this time. Ask again whether you can join.';
+
+  @override
+  String get gemeinsam_voll =>
+      'The group is full. A chapter has room for four people at most.';
+
+  @override
+  String gemeinsam_warte_kapitel(String name) {
+    return '$name is about to open a chapter.';
+  }
+
+  @override
+  String get gemeinsam_kapitel => 'Which chapter?';
+
+  @override
+  String get gemeinsam_aufschlagen => 'Open the chapter';
+
+  @override
+  String get gemeinsam_wieder => 'You carry on where you left off.';
+
+  @override
+  String get gemeinsam_allein =>
+      'You are still alone. Feel free to start, the others can join at any time.';
+
+  @override
+  String get gemeinsam_verlassen => 'Leave the group';
+
+  @override
+  String get gemeinsam_runde => 'Your group';
+
+  @override
+  String get gemeinsam_du => 'You';
+
+  @override
+  String get gemeinsam_weg => 'away right now';
+
+  @override
+  String gemeinsam_tut_verhoer(String person) {
+    return 'is interrogating $person';
+  }
+
+  @override
+  String gemeinsam_tut_gespraech(String person) {
+    return 'is talking to $person';
+  }
+
+  @override
+  String get gemeinsam_tut_raetsel => 'is working on a puzzle';
+
+  @override
+  String get gemeinsam_tut_bericht => 'is writing the report';
+
+  @override
+  String get gemeinsam_tut_notizbuch => 'is reading the notebook';
+
+  @override
+  String get gemeinsam_tut_wahl => 'is thinking it over';
+
+  @override
+  String get gemeinsam_hingehen => 'Go there';
+
+  @override
+  String get gemeinsam_dazukommen => 'Join in';
+
+  @override
+  String get gemeinsam_mitlesen => 'Read up';
+
+  @override
+  String get gemeinsam_mitlesen_titel => 'What you missed';
+
+  @override
+  String get gemeinsam_mitlesen_alles => 'Read everything';
+
+  @override
+  String get gemeinsam_mitlesen_leer =>
+      'Nothing missed. Whatever the others experience while you are elsewhere will be listed here.';
+
+  @override
+  String gemeinsam_fragt(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String gemeinsam_zeigt(String name, String text) {
+    return '$name shows: $text';
+  }
+
+  @override
+  String gemeinsam_hakt_nach(String name) {
+    return '$name presses the point';
+  }
+
+  @override
+  String gemeinsam_widerspricht(String name) {
+    return '$name objects';
+  }
+
+  @override
+  String get gemeinsam_zuruf_schau => 'Look here!';
+
+  @override
+  String get gemeinsam_zuruf_komm => 'Come to me!';
+
+  @override
+  String get gemeinsam_zuruf_gefunden => 'I found something!';
+
+  @override
+  String get gemeinsam_zuruf_luegt => 'Someone is lying.';
+
+  @override
+  String get gemeinsam_zuruf_warte => 'Wait a moment.';
+
+  @override
+  String get gemeinsam_zuruf_gut => 'Well done!';
+
+  @override
+  String get gemeinsam_rufen => 'Call out to the others';
+
+  @override
+  String get gemeinsam_zeigen_hinweis =>
+      'Press and hold on the floor to point out a spot to the others.';
+
+  @override
+  String get gemeinsam_wahl => 'Decide together';
+
+  @override
+  String gemeinsam_fehlt(String namen) {
+    return 'Still missing: $namen';
+  }
+
+  @override
+  String get gemeinsam_uneinig =>
+      'You do not agree. Talk it over, or let the dice decide.';
+
+  @override
+  String get gemeinsam_wuerfeln => 'Roll the dice';
+
+  @override
+  String get gemeinsam_ohne => 'Stop waiting';
+
+  @override
+  String get gemeinsam_wurf => 'The highest number decides.';
+
+  @override
+  String gemeinsam_entschieden(String text) {
+    return 'Your decision: $text';
+  }
+
+  @override
+  String gemeinsam_geloest(String name) {
+    return '$name solved it.';
+  }
+
+  @override
+  String gemeinsam_da(String name) {
+    return '$name has joined.';
+  }
+
+  @override
+  String gemeinsam_gegangen(String name) {
+    return '$name is away.';
+  }
+
+  @override
+  String get gemeinsam_getrennt =>
+      'No connection. You can keep playing, everything syncs up later.';
+
+  @override
+  String gemeinsam_naechstes(String name) {
+    return '$name opens the next chapter.';
+  }
+
+  @override
+  String gemeinsam_einladung(String link, String code) {
+    return 'Will you investigate with me in Mordakte? $link\nGroup code: $code';
+  }
+
+  @override
+  String gemeinsam_neu_fakt(String name, String text) {
+    return '$name found: $text';
+  }
+
+  @override
+  String gemeinsam_neu_mehr(String name, int zahl) {
+    return '$name found $zahl things';
+  }
+
+  @override
+  String get ermittlung_fehlt_noch =>
+      'These belong together, but something is still missing.';
+
+  @override
+  String get ermittlung_ziehen =>
+      'Drag one note onto another if together they tell you something new.';
+
+  @override
+  String get ermittlung_dazu => 'Use for connecting';
+
+  @override
+  String get ermittlung_faden => 'What belongs together?';
+
+  @override
+  String get ermittlung_leerer_platz => 'Drop a note here';
+
+  @override
+  String get gemeinsam_tut_liest => 'is listening';
+
+  @override
+  String get gemeinsam_weghoeren => 'Stop listening';
+
+  @override
+  String gemeinsam_weiter_kapitel(String titel) {
+    return 'Continue: $titel';
+  }
 }

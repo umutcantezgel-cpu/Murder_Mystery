@@ -14,6 +14,8 @@ import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
+import 'package:mordakte/detektei/detektei_seite.dart';
+import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/daten.dart';
@@ -26,6 +28,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../party_widgets/hilfe.dart';
 
 Future<AppState> _oeffnen(WidgetTester tester, MetaStore meta, {Map<String, Object> ablage = const {}}) async {
+  DetekteiSeite.zuletzt = 'schlosskeller';
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -34,6 +37,7 @@ Future<AppState> _oeffnen(WidgetTester tester, MetaStore meta, {Map<String, Obje
   final state = AppState(meta: meta, scenarios: const {});
   await tester.runAsync(() async {
     await AktenKatalog.laden();
+    await Geschichte.laden();
     await PartyDaten.laden(rootBundle, fall: 'schlosskeller');
     await ladeAbstecher('schlosskeller');
     await ladeKartenKatalog();
