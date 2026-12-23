@@ -53,6 +53,12 @@ spielen() {
   BIS="$bis" PAUSE_BEI=zur-ermittlung \
   PAUSE_BEFEHL="xcrun simctl launch $id com.apple.Preferences; sleep 8; xcrun simctl launch $id $paket; sleep 5" \
     bash "$hier/geraet_bilder.sh" "$ziel/$art" "xcrun simctl io $id screenshot \"\$BILD\"" || ergebnis=1
+  # Eine Einladung aus dem Browser (lib/geraet/schnellstart.dart). Der Simulator fragt vorher, ob er die App öffnen soll.
+  if [ "$art" != iPad ]; then
+    xcrun simctl openurl "$id" "mordakte://app/beitreten?raum=ABC-DEF" || true
+    sleep 6
+    xcrun simctl io "$id" screenshot "$ziel/$art/40-einladung.png" || true
+  fi
   xcrun simctl terminate "$id" "$paket" || true
   xcrun simctl shutdown "$id" || true
   return "$ergebnis"

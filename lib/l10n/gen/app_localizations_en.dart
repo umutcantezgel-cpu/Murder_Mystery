@@ -1969,6 +1969,18 @@ class LEn extends L {
   String get recht_lizenzen => 'Licences';
 
   @override
+  String get app_oeffnen => 'Open in the app';
+
+  @override
+  String get app_oeffnen_frage => 'Is Mordakte already on this device?';
+
+  @override
+  String get sprung_mitspielen => 'Join in';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Join with a room code';
+
+  @override
   String get umzug_titel => 'Transfer progress';
 
   @override

@@ -1819,5 +1819,9 @@
   "handgriff_brief_nichts": "Nothing unusual about that.",
   "handgriff_tipp_lege": "This piece belongs here.",
   "handgriff_tipp_lies": "Read this passage again.",
-  "handgriff_stand": "{n} of {m}"
+  "handgriff_stand": "{n} of {m}",
+  "app_oeffnen": "Open in the app",
+  "app_oeffnen_frage": "Is Mordakte already on this device?",
+  "sprung_mitspielen": "Join in",
+  "sprung_mitspielen_dazu": "Join with a room code"
 }

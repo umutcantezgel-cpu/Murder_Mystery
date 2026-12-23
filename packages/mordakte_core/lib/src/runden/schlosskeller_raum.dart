@@ -31,6 +31,7 @@ import 'raum/rundgang_modul.dart';
 import 'raum/sichtfelder.dart';
 import 'raum/sitze_modul.dart';
 import 'raum/streifzug_modul.dart';
+import 'raum/zettel_modul.dart';
 import 'raum/uhr_modul.dart';
 import 'runden_uhr.dart' show RundenUhr, abendZeitFeld;
 import 'sitze.dart';
@@ -140,6 +141,7 @@ class SchlosskellerRaum implements AbendRaum {
     this.einstimmung,
     this.einfluss,
     this.kombinieren = false,
+    this.zettel = false,
     List<RaumModul> module = const [],
   }) : _module = List.unmodifiable(() {
          // Einstimmung (A-063) nur, wenn eingeschaltet; das Vorspiel wartet auf sie.
@@ -157,6 +159,8 @@ class SchlosskellerRaum implements AbendRaum {
            ?einstimmungModul,
            // Vorspiel und Morgen (M7b) nur im langen Abend und nur mit Inhalt der Akte.
            if (fassung.istLang && rundgang != null) RundgangModul(rundgang, wartet: einstimmungModul?.laeuft),
+           // Zettel unter dem Tisch und Zwischenrufe, nur unter Menschen.
+           if (zettel) ZettelModul(),
            ...module,
          ];
        }()), _katalog = katalog ?? KartenKatalog(const []), _abstecher = abstecher, _kanon = kanon, _texte = texte, _fallCode = fallCode, _salz = salz,
@@ -199,6 +203,8 @@ class SchlosskellerRaum implements AbendRaum {
   /// Zieht der Tisch die Schlüsse selbst? Dann lässt das Resümee Restverdächtige und Lage
   /// weg ([resuemeeOhneHilfe]), und der Detektiv bekommt keine Kreuze für seinen Bogen.
   final bool kombinieren;
+  /// Dürfen sich die Plätze Zettel zustecken und dazwischenrufen ([ZettelModul])? Ohne bleibt jede Ansicht bytegleich.
+  final bool zettel;
 
   /// Raumseite der Schicht (letzter Aufruf, Bots je Runde, Ansichten); `null` ohne Schicht.
   late final EinflussRaum? _moment = einfluss == null ? null : EinflussRaum(einfluss!);

@@ -1158,6 +1158,22 @@
   "@recht_lizenzen": {
     "description": "Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen"
   },
+  "app_oeffnen": "In der App öffnen",
+  "@app_oeffnen": {
+    "description": "Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet"
+  },
+  "app_oeffnen_frage": "Mordakte ist schon auf diesem Gerät?",
+  "@app_oeffnen_frage": {
+    "description": "Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“"
+  },
+  "sprung_mitspielen": "Mitspielen",
+  "@sprung_mitspielen": {
+    "description": "Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen"
+  },
+  "sprung_mitspielen_dazu": "Mit Raumcode beitreten",
+  "@sprung_mitspielen_dazu": {
+    "description": "Menü am App-Symbol: Zeile unter „Mitspielen“"
+  },
   "umzug_titel": "Spielstand übertragen",
   "@umzug_titel": {
     "description": "Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin"

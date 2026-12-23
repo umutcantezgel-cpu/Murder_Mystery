@@ -212,7 +212,10 @@ class Stimmlager extends ChangeNotifier {
 
   /// Name auf dem Gerät. Die Prüfsumme steht darin, darum gilt eine alte
   /// Aufnahme nach einem Update der App nicht mehr.
-  String _ablage(String kurz) => '${kurz.substring(0, kurz.length - 4)}.${_angabe(kurz).summe.toRadixString(16)}.ogg';
+  String _ablage(String kurz) {
+    final punkt = kurz.lastIndexOf('.');
+    return '${kurz.substring(0, punkt)}.${_angabe(kurz).summe.toRadixString(16)}${kurz.substring(punkt)}';
+  }
 
   void _einreihen(Iterable<String> ordner, {bool vorn = false}) {
     if (_platz == null) return;

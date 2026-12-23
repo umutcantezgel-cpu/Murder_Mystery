@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zeichen im Menü am App-Symbol: Runde Fläche in MRoh.grund, Zeichen in MRoh.creme. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/grund"
+        android:pathData="M24,2a22,22 0,1 0,0 44a22,22 0,1 0,0 -44z"/>
+    <path
+        android:fillColor="#F2E8D0"
+        android:pathData="M18,23a4.5,4.5 0,1 0,0 -9a4.5,4.5 0,1 0,0 9z M30,23a4.5,4.5 0,1 0,0 -9a4.5,4.5 0,1 0,0 9z M10,33c0,-5 3.6,-8 8,-8s8,3 8,8z M28,33c0,-3 -1,-5.4 -2.6,-7.2c1.3,-0.5 2.9,-0.8 4.6,-0.8c4.4,0 8,3 8,8z"/>
+</vector>

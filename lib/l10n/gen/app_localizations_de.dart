@@ -1982,6 +1982,18 @@ class LDe extends L {
   String get recht_lizenzen => 'Lizenzen';
 
   @override
+  String get app_oeffnen => 'In der App öffnen';
+
+  @override
+  String get app_oeffnen_frage => 'Mordakte ist schon auf diesem Gerät?';
+
+  @override
+  String get sprung_mitspielen => 'Mitspielen';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Mit Raumcode beitreten';
+
+  @override
   String get umzug_titel => 'Spielstand übertragen';
 
   @override
