@@ -5,7 +5,7 @@
     python album.py <wav> <ziel> [titelbild.jpg]
 
 Ein Stück läuft zweimal: erst ruhig, beim zweiten Mal kommt die Spannungsspur
-dazu, wie im Lauf eines Abends. Am Anfang und am Ende hört man den Ort der Akte.
+dazu, wie im Lauf eines Abends. Die ruhigen Fassungen laufen einmal. Am Anfang und am Ende hört man den Ort der Akte.
 Heraus kommen MP3 (für Steam Pflicht) und FLAC, mit Tags und Titelbild.
 """
 import subprocess
@@ -34,6 +34,14 @@ LISTE = [
     ('aufloesung', 'Der Regen lässt nach', 'atmo_regen'),
     ('aufloesung_dunkel', 'Zu spät', 'atmo_regen'),
     ('trailer', 'Der Fall beginnt', None),
+    ('schlosskeller_ruhig', 'Spieluhr im Dunkeln', 'atmo_keller'),
+    ('gewoelbe_ruhig', 'Am erloschenen Kamin', 'atmo_wind'),
+    ('ravensmoor_ruhig', 'Das Haus schläft', 'atmo_salon'),
+    ('nachtexpress_ruhig', 'Barwagen, drei Uhr', 'atmo_zug'),
+    ('blue_palm_ruhig', 'Stromausfall', 'atmo_neon'),
+    ('sendeschluss_ruhig', 'Leeres Studio', 'atmo_studio'),
+    ('abendfrieden_ruhig', 'Letzte Lampions', 'atmo_garten'),
+    ('siegel_ruhig', 'Glut', 'atmo_wueste'),
 ]
 AUFTAKT, AUSKLANG = 5.0, 14.0
 
@@ -53,7 +61,7 @@ def stueck(ordner, name, atmo):
     if name == 'trailer':
         return x, rate
     n, aus = len(x), int(AUSKLANG * rate)
-    musik = np.concatenate([x, x, x[:aus] * blende(aus, 1, 0)])
+    musik = np.concatenate([*[x] * (1 if name.endswith('_ruhig') else 2), x[:aus] * blende(aus, 1, 0)])
     datei = ordner / f'musik_{name}_spannung.wav'
     if datei.exists():
         s, _ = lies(ordner, f'musik_{name}_spannung')

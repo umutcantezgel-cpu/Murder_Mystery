@@ -159,8 +159,10 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
    - *Zeitschätzung* (Schlosskeller, nicht solo): Unter der Rundendauer steht **Ganzer Abend: ca. … Min.**,
      neben jeder Länge des Abends ebenso. Ist die Einstimmung an, rechnet die Schätzung sie mit. Beispiel: kurzer
      Abend mit 15 Minuten und 12 Rollen, ohne Einstimmung ca. 100 Minuten, mit Einstimmung ca. 110.
-   - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus. Gibt es auf dem Gerät keine
-     deutsche Stimme, bleibt der Text auf dem Bildschirm.
+   - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus, bei „Solo mit Bots“ anfangs an.
+     Solo sprechen auch die Verdächtigen ihre Aussagen, und in den Gesprächen auf der Karte wechseln sich
+     Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
+     auch die nicht, bleibt der Text auf dem Bildschirm.
 4. **Start.** Eine Zusammenfassung zeigt Akte, Spielweise, Personen und Rundendauer, im Schlosskeller auch Länge,
    Einstimmung und „Dein Moment“. Darunter siehst du dein **Deck** für diesen Abend. Mit **Deck ändern** passt du
    es an. Dann tippst du auf **Abend beginnen** (bei „Jeder am eigenen Gerät“ auf **Raum öffnen**).
@@ -713,5 +715,6 @@ debug-signierte APK, deinstalliere die alte einmal.
 **Die iOS-App startet nach einer Woche nicht mehr.** Das ist die Grenze einer kostenlosen Apple-ID.
 Signiere die IPA mit AltStore oder Sideloadly neu.
 
-**Keine Stimme.** Gibt es auf dem Gerät keine deutsche Stimme, steht der Text trotzdem auf dem Bildschirm.
+**Keine Stimme.** Ist im Profil unter „Ton“ der Regler **Erzähler** auf null, bleibt es still. Der Text steht
+immer auch auf dem Bildschirm.
 Mit **Noch einmal vorlesen** liest der Erzähler erneut.

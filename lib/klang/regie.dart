@@ -101,16 +101,18 @@ Klangbild klangbildFuer(AbendLage l) {
         atmosphaere: atmo,
         pausen: pausen,
       );
+  // Am Tisch wird geredet: die ruhige Fassung des Stücks, leise, mit Pausen.
+  Klangbild ruhig(double pegel, {bool pausen = false}) =>
+      eigen == null ? akte(pegel, 0, pausen: pausen) : Klangbild(musik: '${l.akte}_ruhig', pegel: pegel, atmosphaere: atmo, pausen: pausen);
   Klangbild fest(String musik, double pegel) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmo);
   return switch (l.phase) {
     PartyPhase.titel || PartyPhase.einrichtung => klangDetektei,
-    PartyPhase.rollen => akte(0.6, 0, pausen: true),
+    PartyPhase.rollen => ruhig(0.6, pausen: true),
     PartyPhase.intro => akte(0.8, 0.15),
-    // Am Tisch wird geredet: leise, mit Pausen.
-    PartyPhase.gespraeche => akte(l.allein ? 0.7 : 0.5, 0.1 * r, pausen: true),
+    PartyPhase.gespraeche => ruhig(l.allein ? 0.75 : 0.55, pausen: true),
     PartyPhase.entscheidungen => akte(0.85, 0.15 + 0.2 * r),
     PartyPhase.gruppenwahl => akte(0.8, 0.35 + 0.2 * r),
-    PartyPhase.bonus || PartyPhase.resuemee => akte(0.6, 0.1 * r),
+    PartyPhase.bonus || PartyPhase.resuemee => ruhig(0.65),
     PartyPhase.anklage => fest('anklage', 0.9),
     PartyPhase.finale => fest('finale', 0.8),
     PartyPhase.aufloesung || PartyPhase.ende => fest(_gutesEnde(l.ende) ? 'aufloesung' : 'aufloesung_dunkel', 0.75),
@@ -265,7 +267,7 @@ class Musikregie {
     _pause = null;
     final k = Klang.instanz;
     // Titelmusik, Anklage, Finale und Auflösung stehen in D.
-    k.tonart = akteKlang[b.musik]?.halbtoene ?? 0;
+    k.tonart = akteKlang[b.musik?.replaceFirst('_ruhig', '')]?.halbtoene ?? 0;
     k.grundAtmosphaere(b.atmosphaere);
     k.musikSpielen(b.musik, zweispurig: b.zweispurig, pegel: b.pegel, spannung: b.spannung);
     if (b.pausen && k.bereit) _pausenplan(true);
