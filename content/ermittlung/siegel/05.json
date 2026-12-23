@@ -1790,7 +1790,7 @@
     "titel": "Drei Figuren, zwei Farben Sand",
     "auftrag": "Woher kommt der Staub an den Figuren? Nimm Lampe und Lupe.",
     "handgriff": "nahaufnahme",
-    "grund": "holz",
+    "grund": "dielen",
     "funde": [
      {
       "was": "staubrand",
@@ -1828,6 +1828,28 @@
     ],
     "dinge": [
      {
+      "was": "schachfigur",
+      "x": 40,
+      "y": 46,
+      "gross": 1.5,
+      "farbe": "f2e8d2"
+     },
+     {
+      "was": "schachfigur",
+      "x": 78,
+      "y": 72,
+      "gross": 1.5,
+      "farbe": "4a342a"
+     },
+     {
+      "was": "schachfigur",
+      "x": 60,
+      "y": 30,
+      "gross": 1.5,
+      "farbe": "f2e8d2",
+      "dreh": -70
+     },
+     {
       "was": "samen",
       "x": 84,
       "y": 30,
@@ -1854,7 +1876,7 @@
     "titel": "Sieben Tage Tee",
     "auftrag": "Was hebt ein Mann unter seinem Tee auf? Räum die Dosen beiseite.",
     "handgriff": "nahaufnahme",
-    "grund": "holz",
+    "grund": "dielen",
     "rahmen": "schublade",
     "funde": [
      {

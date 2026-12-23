@@ -6913,6 +6913,11 @@
   "ermittlung_plan": "Grundriss",
   "ermittlung_plan_hier": "Du bist hier",
   "ermittlung_plan_geh": "Hingehen",
+  "ermittlung_rueck": "Was bisher geschah",
+  "ermittlung_rueck_jetzt": "Und jetzt",
+  "ermittlung_rueck_weiter": "Weiter ermitteln",
+  "ermittlung_rueck_ueberspringen": "Überspringen",
+  "ermittlung_verhoer_hand": "Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.",
   "ermittlung_wohin": "Wohin?",
   "ermittlung_entscheidung": "Deine Entscheidung",
   "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",
@@ -6935,7 +6940,7 @@
       }
     }
   },
-  "ermittlung_sterne": "{n} von drei Sternen",
+  "ermittlung_sterne": "{n} von 3 Sternen",
   "@ermittlung_sterne": {
     "placeholders": {
       "n": {
@@ -7682,7 +7687,7 @@
   "@beschattung_lage_umgedreht": {"description": "Lage beim Führen: Man schaut zu ihm hin."},
   "beschattung_lage_verliert": "Er verliert dich",
   "@beschattung_lage_verliert": {"description": "Lage beim Führen: zu weit weg."},
-  "handgriff_schritte_hilfe": "Er beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er geht.",
+  "handgriff_schritte_hilfe": "Der Weg beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er führt.",
   "@handgriff_schritte_hilfe": {
     "description": "Schritte in der Nacht: Hilfe am Anfang",
     "placeholders": {
@@ -7707,7 +7712,7 @@
   "@handgriff_schritte_mitschrift": {
     "description": "Schritte in der Nacht: Knopf, zeigt Böden und Türen als Bild und Text"
   },
-  "handgriff_schritte_vergleich": "Das war sein Weg",
+  "handgriff_schritte_vergleich": "Das war der Weg",
   "@handgriff_schritte_vergleich": {
     "description": "Schritte in der Nacht: Knopf, wenn der Weg vollständig ist"
   },

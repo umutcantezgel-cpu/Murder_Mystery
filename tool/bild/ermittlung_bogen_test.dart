@@ -1,6 +1,7 @@
 // Bildwerkstatt: ein Kapitel der langen Geschichte in der echten Spielwelt: Stellen aus der Nähe,
 // Gespräche und der Grundriss. Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   KAPITEL=ravensmoor_01 GERAET=handy flutter test tool/bild/ermittlung_bogen_test.dart  →  build/bild/ermittlung/
+// Mit VERHOER=1 spielt es stattdessen das erste Verhör von vorn bis hinten.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -9,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/beweishand.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/game/game_view.dart';
@@ -94,6 +96,62 @@ void main() {
       }
 
       final k = karte.stand.kapitel;
+      if (Platform.environment['VERHOER'] != null) {
+        final v = k.verhoere.first, stand = karte.stand;
+        for (final f in k.fakten) {
+          stand.merke(f.id);
+        }
+        v.wenn.where((w) => !w.startsWith('!')).forEach(stand.merke);
+        await warte(4);
+        await lies();
+        karte.versetze(stand.personen[v.person]!);
+        karte.onZiel(person: v.person);
+        await warte(6);
+        await lies();
+        await bild('verhoer_vorher');
+        await t.tap(find.byIcon(Icons.gavel_rounded).first, warnIfMissed: false);
+        await warte(4);
+        Future<void> ziehe(int satz, String fakt, [String? name]) async {
+          final karte = find.byKey(ValueKey('karte-$fakt'));
+          final hand = find.descendant(of: find.byType(Beweishand), matching: find.byType(Scrollable)).first;
+          t.state<ScrollableState>(hand).position.jumpTo(0);
+          await t.pump();
+          await t.scrollUntilVisible(karte, 120, scrollable: hand);
+          await warte(1);
+          final von = t.getTopLeft(karte) + const Offset(40, 30), nach = t.getCenter(find.byKey(ValueKey('satz-$satz')));
+          final zug = await t.startGesture(von);
+          for (var i = 1; i <= 12; i++) {
+            await zug.moveTo(Offset.lerp(von, nach, i / 12)!);
+            await t.pump(const Duration(milliseconds: 25));
+          }
+          await t.pump(const Duration(milliseconds: 200));
+          if (name != null) await bild(name);
+          await zug.up();
+          await warte(3);
+        }
+
+        for (final (r, runde) in v.runden.indexed) {
+          await lies();
+          await warte(3);
+          await bild('verhoer_$r');
+          final satz = runde.behauptungen.indexWhere((b) => b.bricht.isNotEmpty);
+          final richtig = runde.behauptungen[satz].bricht.firstWhere((f) => stand.weiss(f));
+          if (r == 0) {
+            await ziehe(satz, stand.notizbuch.firstWhere((f) => !runde.behauptungen[satz].bricht.contains(f.id)).id);
+            await bild('verhoer_${r}_daneben');
+            await lies();
+            await warte(3);
+            await bild('verhoer_${r}_danach');
+          }
+          await ziehe(satz, richtig, 'verhoer_${r}_zug');
+          await bild('verhoer_${r}_treffer');
+          debugPrint('Runde $r: jetzt ${stand.verhoerStand(v)}, fertig ${stand.weiss('verhoer:${v.id}')}');
+        }
+        await lies();
+        await warte(3);
+        await bild('verhoer_ende');
+        return;
+      }
       var nr = 0;
       for (final s in k.stellen.where((s) => s.wenn.isEmpty && s.handgriffe.any((h) => h.wenn.isEmpty)).take(4)) {
         karte.versetze(s.platz);
@@ -112,7 +170,18 @@ void main() {
         await warte(2);
         await lies();
         await warte(6);
-        await bild('gespraech_${nr++}');
+        await bild('gespraech_$nr');
+        // Und was darauf folgt: erst die Frage, dann die Antwort.
+        final frage = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('frage-'));
+        if (frage.evaluate().isNotEmpty) {
+          await t.tap(frage.first, warnIfMissed: false);
+          await warte(3);
+          await bild('gespraech_${nr}_a');
+          await t.tap(tippen.last, warnIfMissed: false);
+          await warte(4);
+          await bild('gespraech_${nr}_b');
+        }
+        nr++;
         await hinaus();
       }
       await t.tap(find.byIcon(Icons.map_outlined).first, warnIfMissed: false);

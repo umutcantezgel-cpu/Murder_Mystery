@@ -310,6 +310,7 @@ class MetaStore extends ChangeNotifier {
   final Map<String, Map<String, String>> _einladungen = {};
   final Map<String, ({String fall, int ergebnis})> _tagesfaelle = {};
   final Map<String, ({int sterne, int minuten})> _ermittlungen = {};
+  DateTime? _ermittlungZuletzt;
   final Set<String> _merker = {};
   final Set<String> _mitgenommen = {};
 
@@ -422,6 +423,9 @@ class MetaStore extends ChangeNotifier {
 
   /// Bestes Ergebnis eines abgeschlossenen Ermittlungskapitels (`ravensmoor_01`), `null` ohne Abschluss.
   ({int sterne, int minuten})? ermittlungFertig(String kapitel) => _ermittlungen[kapitel];
+
+  /// Wann zuletzt ein Kapitel zu Ende ging.
+  DateTime? get ermittlungZuletzt => _ermittlungZuletzt;
 
   /// Merker der Ermittlungen, die über alle Akten gelten (`g_…`).
   Set<String> get merker => Set.unmodifiable(_merker);
@@ -611,6 +615,7 @@ class MetaStore extends ChangeNotifier {
     if (alt == null || sterne >= alt.sterne) _ermittlungen[kapitel] = (sterne: sterne, minuten: minuten);
     _merker.addAll(merker);
     _mitgenommen.addAll(mitgenommen);
+    _ermittlungZuletzt = DateTime.now();
     merkeErmittlung(kapitel, null);
     _speichereErmittlungen();
   }
@@ -627,6 +632,7 @@ class MetaStore extends ChangeNotifier {
       'fertig': {for (final e in _ermittlungen.entries) e.key: [e.value.sterne, e.value.minuten]},
       'merker': _merker.toList(),
       'mitgenommen': _mitgenommen.toList(),
+      if (_ermittlungZuletzt case final z?) 'zuletzt': z.millisecondsSinceEpoch,
     }));
     notifyListeners();
   }
@@ -1129,6 +1135,7 @@ class MetaStore extends ChangeNotifier {
       }
       _merker.addAll((j['merker'] as List).cast<String>());
       _mitgenommen.addAll((j['mitgenommen'] as List).cast<String>());
+      if (j['zuletzt'] case final int z) _ermittlungZuletzt = DateTime.fromMillisecondsSinceEpoch(z);
     } catch (e) {
       debugPrint('Meta: Ermittlungen nicht lesbar ($e)');
     }

@@ -1,0 +1,4569 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_07",
+ "akte": "theater",
+ "nr": 7,
+ "titel": "Zwanzig Minuten Pause",
+ "untertitel": "Marlies will es sagen, vor hundertelf Leuten. Jemand hat ihr den Satz gekürzt.",
+ "minuten": 105,
+ "start": "am_eingang",
+ "zeit": "abend",
+ "braucht": [
+  "sd_verzeihung",
+  "sd_falk_ja",
+  "buch_lenz",
+  "riss_sendeschluss",
+  "a3_nicht_live",
+  "a5_vom_band",
+  "a6_dame"
+ ],
+ "ende": [
+  "ereignis:mappe7"
+ ],
+ "vorspann": [
+  "Du hast das Dienstbuch von Lenz zugeklappt, Kaffee gekocht und zwei Tassen hingestellt. Dann hast du gefragt. So war es abgemacht.",
+  "Marlies hat lange in ihre Tasse gesehen. Dann hat sie dir eine Eintrittskarte über den Tisch geschoben. Reihe zwei, Mitte.",
+  "„Zu einem einzigen Menschen kann ich das nicht sagen“, hat sie erklärt. „Der sieht einen ja an. Ich brauche mindestens hundert.“",
+  "Jetzt ist es Donnerstag, der siebzehnte Dezember, zwanzig nach sieben. Auf dem Marktplatz fällt Schnee. Vor den Kammerspielen steht eine Schlange, und im Schaukasten hängt ein Plakat: „Bitte bleiben Sie am Apparat. Ein Abend mit Marlies Engel.“",
+  "Darunter steht, etwas kleiner: „Bühnenbild: Frau Holle. Es ging leider nicht anders.“"
+ ],
+ "abspann": [
+  "Zu Hause legst du die Mappe auf den Schreibtisch. „Blue Palm“, steht darauf. Sie riecht nach Sonnencreme, nach all den Jahren.",
+  "Innen klebt eine Rechnung über ein Ferngespräch. Vier Minuten, zwölf Dollar. Lenz hat daneben geschrieben: „Davon zwei Minuten Schweigen. Sechs Dollar. Wofür?“",
+  "Jetzt weißt du es. Lenz hat es nie erfahren.",
+  "Du machst das Fenster auf, weil es dir plötzlich zu warm ist. Dann liest du: „Freitag, achtzehnter Juli. Golfküste von Florida. Nicht arbeiten, nicht fragen, viel Wasser.“"
+ ],
+ "neue": [
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "titel": "Hausmeister, im guten Anzug, mit Werkzeugtasche",
+   "look": {
+    "coat": "#5a6470",
+    "hair": "#8d8a86",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "titel": "Zwölf Jahre alt, darf heute den Schnee machen",
+   "look": {
+    "coat": "#c8782e",
+    "hair": "#5b3a22",
+    "hat": "none",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "hopf",
+   "name": "Frau Hopf",
+   "titel": "Reihe drei, Abonnement seit dreißig Jahren",
+   "look": {
+    "coat": "#7b4b6a",
+    "skin": "#f0cdb2",
+    "hair": "#c9b08a",
+    "hat": "beret",
+    "build": "broad",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme aus dem Radio",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "band",
+   "name": "Marcy vom Band",
+   "titel": "Dieselbe Stimme, nur von gestern",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "rosi",
+   "name": "Rosi Sacht",
+   "titel": "Besitzt zwei Telefone",
+   "look": {
+    "coat": "#9a8fb0",
+    "hair": "#ece8e1",
+    "hat": "none",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "am_spiegel",
+  "sacht": "am_kasten",
+  "pfannstiel": "foyermitte",
+  "krall": "an_der_schneemaschine",
+  "milo": [
+   26.5,
+   3.5
+  ],
+  "pia": "am_naehtisch",
+  "enzo": "am_lichtpult",
+  "fatma": "an_der_bilderwand",
+  "can": "am_kuchen",
+  "merle": "an_der_garderobe",
+  "walter": "am_foyersofa",
+  "kubin": [
+   9.5,
+   20.5
+  ],
+  "hopf": "an_der_kasse"
+ },
+ "fakten": [
+  {
+   "id": "f_mantel",
+   "titel": "Ein Mantel zu viel",
+   "text": "Hundertelf Plätze, hundertzwölf Mäntel. Der letzte ist schwarz, hängt ganz außen und trägt keine Nummer.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "a7_halb",
+   "titel": "Karte sieben",
+   "text": "Himmelblau, von Marlies mit der Hand geschrieben. Hinter dem Komma ist die Karte zu Ende. Statt der Karten acht bis zwölf lagen fünf leere darunter.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Am fünfundzwanzigsten Januar habe ich einen Umschlag in Veras Garderobe gelegt. Ich wusste,"
+   ]
+  },
+  {
+   "id": "f_bisse",
+   "titel": "Drei kleine Bisse",
+   "text": "Die Karte wurde nicht mit einem Zug geschnitten. Die Schere hat dreimal angesetzt, und jedes Mal war sie zu kurz. Das Kontor schneidet anders. Das war eine Nagelschere, und die Hand hat gezittert.",
+   "art": "ding"
+  },
+  {
+   "id": "f_gruen",
+   "titel": "Grünes Licht aus dem Kasten",
+   "text": "Herr Krall hat den Vorhang nicht von sich aus fallen lassen. Er bekam ein Zeichen, grün und einmal lang. Der Knopf dafür sitzt im Souffleurkasten.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_dach",
+   "titel": "Ein Dach hinter Karte sieben",
+   "text": "Im Buch der Souffleuse steht hinter Karte sieben das Zeichen für den Vorhang. Mit Tinte, vom Nachmittag. Sie wusste vier Stunden vorher, dass der Abend dort zerreißt.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_schere",
+   "titel": "Pias Nagelschere",
+   "text": "Pia hat sie um halb sieben verliehen, zum Fädenschneiden. Sie kam mit himmelblauem Staub an den Klingen zurück. Geliehen hat sie Frau Sacht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_blau",
+   "titel": "Himmelblauer Schnee",
+   "text": "Ein Entwurf aus dem Papierkorb, durch die Schneemaschine gedreht. Marlies hat an Karte sieben tagelang geschrieben. Und auf einmal steht da ein Name: Rosi.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_karton",
+   "titel": "Karton wird kein Schnee",
+   "text": "Die Karten acht bis zwölf sind aus dicker Pappe. Damit streikt die Maschine sofort. Zerschreddert hat sie also niemand.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_nein",
+   "titel": "Zwei Wörter",
+   "text": "Unter dem Brunnen hat Marlies nur die zwei Wörter verraten, die sie damals zu der Dame gesagt hat. Worauf sie geantwortet hat, sagt sie noch nicht.",
+   "art": "aussage",
+   "zeilen": [
+    "Nein, danke."
+   ]
+  },
+  {
+   "id": "f_druck",
+   "titel": "Was der Block noch weiß",
+   "text": "Marlies drückt beim Schreiben so fest, dass es auf dem nächsten Blatt noch einmal steht. Im Licht von der Seite kann man es lesen.",
+   "art": "schrift",
+   "zeilen": [
+    "Ich wusste, dass er offen war."
+   ]
+  },
+  {
+   "id": "f_satz_hopf",
+   "titel": "Frau Hopf weiß es",
+   "text": "„Ich wusste, was drin war.“ So geht der Satz weiter, sagt sie. Das sehe man der Frau doch an. Sie sage aber nichts.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_can",
+   "titel": "Can weiß es auch",
+   "text": "„Ich wusste nicht, dass da was Schlimmes drin ist.“ Das ist doch Marlies, sagt er. Sie entschuldigt sich bei Besen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_pia",
+   "titel": "Pia weiß es zweimal",
+   "text": "Von links: „Ich wusste gar nichts.“ Von rechts: „Ich wusste alles.“ Beide sind sich völlig sicher.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_walter",
+   "titel": "Walter denkt an die Post",
+   "text": "„Ich wusste, dass keine Marke darauf klebt.“ Ein Umschlag ohne Marke ist für ihn schon ein halbes Verbrechen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_milo",
+   "titel": "Milo kennt das",
+   "text": "„Ich wusste, dass man so was nicht macht.“ Das sagt man hinterher immer, meint er. Vorher weiß man es auch, aber da ist es leiser.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_sacht",
+   "titel": "Die Souffleuse ergänzt",
+   "text": "„Dass er offen war.“ Sie hat es geflüstert, ohne aufzusehen. So wie andere Leute „Gesundheit“ sagen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_ende",
+   "titel": "Nur eine kannte das Ende",
+   "text": "Alle haben geraten, jeder etwas anderes. Nur eine hat nicht geraten. Wer weiß, dass der Umschlag offen war, hat Karte sieben ganz gesehen. Und das konnte man nur, bevor sie geschnitten wurde.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a7_auftrag",
+   "titel": "Aufgabe fünfundneunzig",
+   "text": "Ein schwarzer Umschlag, am Montag in ihrem Briefkasten. Darin die Aufgabe und ein Stück von einem himmelblauen Entwurf, unten sehr gerade geschnitten.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Für alle Nachteulen: eine Souffleuse, die einmal nicht flüstert.",
+    "Rosi war es nicht. Das wusste ich die ganze Zeit"
+   ]
+  },
+  {
+   "id": "a7_zeugnis",
+   "titel": "Ein Satz im Zeugnis",
+   "text": "Das Zeugnis von Rosi Sacht, Fernsehhaus Tannenhöhe, einunddreißigster März neunzehnhunderteinundsechzig. Danach hat ihr niemand mehr ein Blatt Papier anvertraut. Der untere Rand ist sehr gerade, und das kleine e hängt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Fräulein Sacht hat vier Jahre lang mit dem Papier des Hauses gearbeitet."
+   ]
+  },
+  {
+   "id": "a7_rosi",
+   "titel": "Rosi, Maschine sechs",
+   "text": "Man suchte damals jemanden, der Quasts letztes Blatt aus dem Haus gegeben hatte. Man nahm Rosi. Marlies saß da schon bei Lenz und sah nur einen leeren Stuhl. Gefragt hat sie erst in diesem November.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Ich habe gedacht, sie heiratet. Das denkt man, wenn man nicht fragen will."
+   ]
+  },
+  {
+   "id": "f_zwoelf",
+   "titel": "Karte zwölf",
+   "text": "Es war nie als Beichte gedacht. Es war als Anruf gedacht.",
+   "art": "schrift",
+   "zeilen": [
+    "Jetzt rufe ich jemanden an. Bitte bleiben Sie sitzen, bis jemand abhebt."
+   ]
+  },
+  {
+   "id": "a7_offen",
+   "titel": "Der Umschlag war offen",
+   "text": "Die Dame hat Marlies gefragt, ob sie nicht wissen möchte, was darin ist. Marlies hat Nein, danke gesagt. Sie hatte die Fahrkarte schon in der Hand.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a7_zeugen",
+   "titel": "Hundertelf Zeugen",
+   "text": "Alle im Saal haben den ganzen Satz gehört, bis zum Punkt. Den kann niemand mehr kürzen. Zum Schneiden braucht man Leute, die nur die Hälfte kennen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a7_luecke",
+   "titel": "Eine Lücke im Band",
+   "text": "Donnerstags läuft das Nachtradio vom Band. Nur um zwanzig nach elf ist eine Lücke, drei Minuten, für einen Anruf. Wer dann in der Leitung ist, der ist wirklich da.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a7_im_haus",
+   "titel": "Sie ist hier",
+   "text": "Du hast es im Theater donnern lassen. Fünf Sekunden später hat es im Radio gedonnert. Marcy Ellison steht im Foyer am Münztelefon.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a7_kassette",
+   "titel": "Eine Kassette: „Ganz“",
+   "text": "Der ganze Abend auf Band, beide Hälften, kein einziger Schnitt. Es ist das erste Ganze, das Marcy je aus der Hand gegeben hat.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a7_finger",
+   "titel": "Derselbe Finger",
+   "text": "Der Abdruck am Hörer passt zu dem vom schwarzen Umschlag aus dem November. Jetzt hat der Unbekannte einen Namen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a7_hedda",
+   "titel": "Das andere Ende der Leitung",
+   "text": "Am achtzehnten Juli neunzehnhundertsechsundachtzig hat Lenz vier Töne ins Telefon gesummt. Seitdem wusste Marlies, wo Hedda ist. Sie hat es Lenz nie gesagt.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Passen Sie auf sich auf."
+   ]
+  },
+  {
+   "id": "f_satz_pfann",
+   "titel": "Der Intendant schließt groß",
+   "text": "„Ich wusste, dieser Tag würde kommen!“ So würde er es sagen. Mit Vorhang. Er hat selbst gemerkt, dass es nicht stimmt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_kubin",
+   "titel": "Kubin sagt das jeden Montag",
+   "text": "„Ich wusste, das hält nicht.“ Er sprach vom Geheimnis. Vielleicht auch vom Vorhang.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_satz_krall",
+   "titel": "Krall rechnet mit Ärger",
+   "text": "„Ich wusste, das gibt Ärger.“ Er sprach dabei von Karton.",
+   "art": "aussage"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "pult_licht7",
+   "ort": "lichtpult",
+   "titel": "Das Lichtpult",
+   "text": [
+    "Zwölf Regler ohne Schilder. Fünf davon sind blank gerieben, die anderen haben Staub. Auf einem Zettel stehen ein paar Regeln, in sehr ordentlicher Schrift."
+   ],
+   "wenn": [
+    "thema:enzo_ehrlich7"
+   ],
+   "handgriffe": [
+    {
+     "id": "regler7",
+     "text": "Herausfinden, welcher Regler was beleuchtet",
+     "zeilen": [],
+     "raetsel": "r_licht7"
+    }
+   ]
+  },
+  {
+   "id": "bilderwand7",
+   "ort": "bilderwand",
+   "titel": "Die Theaterfotos",
+   "text": [
+    "Vierzig Jahre Weihnachtsmärchen. Goldmarie wird auf jedem Bild jünger, und der Intendant wird auf jedem Bild größer."
+   ],
+   "handgriffe": [
+    {
+     "id": "luecke7",
+     "text": "Den Leihschein lesen",
+     "zeilen": [
+      "„Schattenriss, der Autor mit der Kuchengabel. Stück sechs von acht. Leihgabe bis Neujahr. Ich bringe es zurück, ganz. M. E.“ Darunter steht mit Bleistift: „Nummer fünf hing in einem Speisewagen. Sehr nette Leute.“"
+     ]
+    },
+    {
+     "id": "hand7",
+     "text": "Das Foto mit der Hand suchen",
+     "zeilen": [
+      "Aschenputtel, ein Prinz und ein Kürbis. Ganz unten am Bildrand ragt aus dem Souffleurkasten eine Hand. Sie zeigt auf das Wort, das gerade fehlt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gong7",
+   "ort": "gong",
+   "titel": "Der Pausengong",
+   "text": [
+    "Eine Scheibe aus Bronze, so groß wie ein Wagenrad. Daneben hängt ein Schild: „Dreimal für den Anfang. Einmal für den Schluss. Nie zum Spaß.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "dreimal7",
+     "text": "Dreimal schlagen",
+     "zeilen": [
+      "Beim ersten Schlag wird es im Foyer leise. Beim zweiten stellt Can den Teller ab. Beim dritten nimmt Frau Hopf ihren Hut herunter und sagt, sie habe es ja gleich gewusst."
+     ],
+     "gibt": [
+      "m_gong"
+     ],
+     "wenn": [
+      "raetsel:r_licht7",
+      "f_mantel",
+      "thema:sacht_beruf7",
+      "!ereignis:akt1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pult7",
+   "ort": "lesepult",
+   "titel": "Auf dem Pult",
+   "text": [
+    "Sechs gelesene Karten liegen mit dem Gesicht nach unten. Obenauf liegt Karte sieben, kürzer als die anderen. Darunter liegen fünf himmelblaue Karten, auf denen gar nichts steht."
+   ],
+   "gibt": [
+    "a7_halb"
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "handgriffe": [
+    {
+     "id": "rand7",
+     "text": "Den Rand unter die Lupe nehmen",
+     "zeilen": [],
+     "raetsel": "r_rand7"
+    },
+    {
+     "id": "leer7",
+     "text": "Die leeren Karten umdrehen",
+     "zeilen": [
+      "Vorn nichts, hinten nichts. Aber es sind Marlies’ eigene Karten, dieselbe feste Pappe. Jemand hat sie dazugelegt, damit das Päckchen nicht zu dünn wird."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maschine7",
+   "ort": "schneemaschine",
+   "titel": "Die Schneemaschine",
+   "text": [
+    "Eine Trommel, eine Kurbel und ein Trichter. Auf dem Blech steht mit Kreide: „Schnee ist, was man daraus macht.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "fetzen7",
+     "text": "Milos blaue Fetzen zusammenlegen",
+     "zeilen": [],
+     "wenn": [
+      "m_fetzen7"
+     ],
+     "raetsel": "r_blau7"
+    }
+   ]
+  },
+  {
+   "id": "block7",
+   "ort": "schreibplatz",
+   "titel": "Der himmelblaue Block",
+   "text": [
+    "Hier hat sie wochenlang geschrieben. Der Bleistift ist nur noch so lang wie ein Fingerglied. Daneben liegt ein Päckchen leere Karten, frisch angebrochen. Es fehlen fünf."
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "handgriffe": [
+    {
+     "id": "schraeg7",
+     "text": "Das oberste Blatt schräg ins Licht halten",
+     "zeilen": [],
+     "raetsel": "r_block7"
+    }
+   ]
+  },
+  {
+   "id": "hoeren7",
+   "ort": "am_spiegel",
+   "titel": "Cans Aufnahme",
+   "text": [
+    "In der leeren Garderobe ist es still genug. Du stellst das Gerät auf den Schminktisch und drückst auf den Knopf mit dem Dinosaurier."
+   ],
+   "wenn": [
+    "m_band7",
+    "!raetsel:r_schritte7"
+   ],
+   "handgriffe": [
+    {
+     "id": "los7",
+     "text": "Den Schritten zuhören",
+     "zeilen": [],
+     "raetsel": "r_schritte7"
+    }
+   ]
+  },
+  {
+   "id": "buch7",
+   "ort": "souffleurbord",
+   "titel": "Das Brett unter dem Kasten",
+   "text": [
+    "Ein Kissen, ein Hustenbonbon, ein Löffel. Und ein dickes graues Buch, in dem heute Abend steht. Jede Seite ist voller kleiner Zeichen."
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "handgriffe": [
+    {
+     "id": "zeichen7",
+     "text": "Die Zeichen entziffern",
+     "zeilen": [],
+     "raetsel": "r_zeichen7"
+    }
+   ]
+  },
+  {
+   "id": "kasten7",
+   "ort": "souffleurkasten",
+   "titel": "Im Souffleurkasten",
+   "text": [
+    "Innen ist er mit grauem Filz ausgeschlagen. An der Wand kleben zwei Fotos: eine Frau mit einem Fisch und dieselbe Frau, viel jünger, an einer Schreibmaschine."
+   ],
+   "wenn": [
+    "verhoer:v_sacht"
+   ],
+   "handgriffe": [
+    {
+     "id": "zeugnis7",
+     "text": "Das Zeugnis unter dem Kissen ansehen",
+     "zeilen": [
+      "„Fräulein Sacht hat vier Jahre lang mit dem Papier des Hauses gearbeitet.“ Du liest es noch einmal. Es wird nicht mehr."
+     ],
+     "raetsel": "r_zeugnis7"
+    }
+   ]
+  },
+  {
+   "id": "requisiten7",
+   "ort": "requisiten",
+   "titel": "Der Requisitentisch",
+   "text": [
+    "Jedes Ding hat einen Umriss aus Klebeband. Ein Kamm, ein goldener Apfel, ein Pfannkuchen aus Filz. Und ein rotes Telefon mit Wählscheibe."
+   ],
+   "handgriffe": [
+    {
+     "id": "telefon7",
+     "text": "Das rote Telefon nehmen",
+     "zeilen": [
+      "Es ist erstaunlich schwer. Unten klebt ein Schild: „Echt. Aus dem Rathaus. Bitte nicht den Bürgermeister anrufen.“ Zurück bleibt ein Umriss, der aussieht, als würde er warten."
+     ],
+     "gibt": [
+      "m_telefon7"
+     ],
+     "wenn": [
+      "thema:marlies_kasten7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anschluss7",
+   "ort": "am_kasten",
+   "titel": "Neben dem Kasten",
+   "text": [
+    "Im Bühnenboden sitzt eine kleine Klappe. Darunter kommt gerade ein Kabel an, wie eine sehr schüchterne Schlange."
+   ],
+   "wenn": [
+    "thema:marlies_kasten7",
+    "!m_leitung7"
+   ],
+   "handgriffe": [
+    {
+     "id": "stecken7",
+     "text": "Das Telefon anschließen",
+     "zeilen": [
+      "Rot auf Rot. Du hebst den Hörer ab. Es tutet, tief und geduldig, als hätte es seit Jahren auf diese Bühne gewartet."
+     ],
+     "gibt": [
+      "m_leitung7"
+     ],
+     "wenn": [
+      "m_telefon7",
+      "m_kabel7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gong8",
+   "ort": "am_gong",
+   "titel": "Zwanzig Minuten sind um",
+   "text": [
+    "Herr Pfannstiel hält dir den Schlägel hin. Er sagt keine Regieanweisung dazu. So ernst ist es."
+   ],
+   "wenn": [
+    "m_leitung7",
+    "!ereignis:akt2"
+   ],
+   "handgriffe": [
+    {
+     "id": "nochmal7",
+     "text": "Dreimal schlagen, langsamer",
+     "zeilen": [
+      "Diesmal redet schon beim ersten Schlag niemand mehr. Frau Hopf stellt ihren Kuchen ab, obwohl noch etwas Glasur daran ist."
+     ],
+     "gibt": [
+      "m_gong8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warten7",
+   "ort": "souffleurkasten",
+   "titel": "Im Kasten",
+   "text": [
+    "Du hast das Kissen, die Lampe und ein passendes Wort. Marlies sieht zu dir herunter."
+   ],
+   "wenn": [
+    "ereignis:anruf7",
+    "!raetsel:r_warten7"
+   ],
+   "handgriffe": [
+    {
+     "id": "still7",
+     "text": "Nichts flüstern",
+     "zeilen": [],
+     "raetsel": "r_warten7"
+    }
+   ]
+  },
+  {
+   "id": "truhe7",
+   "ort": "unterkiste_1",
+   "titel": "Donner, gebraucht",
+   "text": [
+    "Ein Blech, so groß wie eine Tür, mit zwei Griffen. Auf dem Zettel steht: „Vor Gebrauch das Haus warnen.“ Dafür ist jetzt keine Zeit."
+   ],
+   "wenn": [
+    "ereignis:radio7",
+    "!ereignis:donner7"
+   ],
+   "handgriffe": [
+    {
+     "id": "ruetteln7",
+     "text": "Kräftig rütteln",
+     "zeilen": [
+      "Das ganze Haus donnert. Oben lässt jemand eine Tasse fallen. Von irgendwoher ruft Herr Kubin: „Das ist kein Rohr!“"
+     ],
+     "gibt": [
+      "m_donner7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hoerer7",
+   "ort": "telefon",
+   "titel": "Das Münztelefon",
+   "text": [
+    "Der Hörer pendelt noch. Die Eingangstür fällt gerade ins Schloss, und auf den Fliesen liegt ein wenig frischer Schnee. Auf dem Apparat steht eine Kassette. Auf dem Etikett steht ein einziges Wort: „Ganz.“"
+   ],
+   "gibt": [
+    "a7_kassette"
+   ],
+   "wenn": [
+    "ereignis:donner7"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren8",
+     "text": "Den Hörer ans Ohr halten",
+     "zeilen": [
+      "Du hörst deinen eigenen Atem, fünf Sekunden später."
+     ]
+    },
+    {
+     "id": "finger7",
+     "text": "Den Hörer einstäuben",
+     "zeilen": [],
+     "raetsel": "r_finger7"
+    }
+   ]
+  },
+  {
+   "id": "mantel7",
+   "ort": "foyergarderobe",
+   "titel": "Der Haken ganz außen",
+   "text": [
+    "Der schwarze Mantel ist fort. Am Haken hängt nur noch der Handschuh. Einer. Merle kommt außer Atem dazu und zählt nach. „Jetzt stimmt es“, sagt sie. Es klingt nicht erleichtert."
+   ],
+   "wenn": [
+    "ereignis:donner7"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kanne7",
+   "ort": "backofen",
+   "titel": "Die zweite Kanne",
+   "text": [
+    "Der Kaffee ist noch heiß. Neben der Kanne stehen zwei himmelblaue Tassen, und Marlies sieht nur die Tassen an."
+   ],
+   "wenn": [
+    "ereignis:allein7"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen7",
+     "text": "Dich zu ihr setzen",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "So hat nur eine gepfiffen. Hedda, immer am Ende der Zeile. Lenz hatte sie fünfundzwanzig Jahre lang gesucht. Und ich wusste auf einmal, wo sie ist. Hinter einem Fenster in Florida, ein paar Schritte vom Telefon."
+      }
+     ],
+     "raetsel": "r_kanne7"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    {
+     "wer": "pfannstiel",
+     "text": "Der Intendant tritt auf. Er breitet die Arme aus. Willkommen!"
+    },
+    "Er redet immer so. Er spricht die Regieanweisungen einfach mit. Seine Frau hat sich daran gewöhnt, sagt er. Dann seufzt er, und zwar mit Ansage."
+   ],
+   "themen": [
+    {
+     "id": "pfannstiel_weg7",
+     "frage": "Wo finde ich Marlies?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er zeigt nach links. Durch den Saal, über die Bühne, die Tür mit dem roten Licht. Sie sitzt seit einer Stunde vor dem Spiegel und hat noch nicht hineingesehen."
+      }
+     ]
+    },
+    {
+     "id": "pfannstiel_saal7",
+     "frage": "Ist es ausverkauft?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er zählt an den Fingern. Hundertelf! Zum letzten Mal war das beim „Räuber Hotzenplotz“. Er wischt sich eine Träne ab. Sie ist echt, aber er zeigt sie von der guten Seite."
+      }
+     ]
+    },
+    {
+     "id": "pfannstiel_radio7",
+     "frage": "Hinten im Lichtraum hängt ein Mikrofon.",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er strahlt. Das Nachtradio schneidet mit! Sie haben uns dafür die Heizung bezahlt, bis Februar. Er zögert. Finden Sie das Wort „schneidet“ auch so ungemütlich?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er schaut auf die Uhr. Er schaut noch einmal, aber dramatischer."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Pause. Er weiß nicht, was er sagen soll. Er sagt es trotzdem."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt vor elf Glühbirnen, von denen neun brennen. Sie trägt das himmelblaue Kleid. Vor ihr liegt ein Päckchen Karten, mit einem Band verschnürt.",
+    {
+     "wer": "marlies",
+     "text": "Nicht in den Spiegel schauen! Da sitzt eine alte Frau, und die ist furchtbar aufgeregt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_karten7",
+     "frage": "Ist das alles auf den Karten?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Zwölf Stück. Sechs zum Lachen, sechs nicht. Bei Karte sieben wird es ernst. Frau Sacht hat sie noch einmal mit ihrem Buch verglichen. Dann hat sie alles verschnürt, damit ich nicht dauernd nachsehe."
+      }
+     ]
+    },
+    {
+     "id": "marlies_kaffee7",
+     "frage": "Sie hatten mir Kaffee versprochen.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Danach. Mitten auf der Bühne, wenn alle fort sind. Ich habe zwei Kannen dabei. Eine für das, was ich sage. Und eine für das, was mir danach noch einfällt."
+      }
+     ]
+    },
+    {
+     "id": "marlies_besuch7",
+     "frage": "Sie besuchen jemanden, hatten Sie gesagt.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ja. Und Sie haben gefragt, und ich habe gesagt, dass ich etwas weglasse. Das war das Anständigste, was ich in diesem Jahr fertiggebracht habe. Bis heute Abend, hoffe ich."
+      }
+     ],
+     "wenn": [
+      "g_marlies_gefragt"
+     ]
+    },
+    {
+     "id": "marlies_schild7",
+     "frage": "Ich habe an dem Abend nichts gesagt. Das Schild an Ihrem Kragen.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich weiß. Sie waren sehr höflich. Ich habe danach die halbe Nacht wach gelegen und gedacht: Jetzt fragt wieder keiner. Fragen Sie mich morgen, ja? Auch wenn ich ein Gesicht mache."
+      }
+     ],
+     "wenn": [
+      "g_marlies_gelassen"
+     ]
+    },
+    {
+     "id": "marlies_bitten7",
+     "frage": "Was brauchen Sie noch?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Drei Kleinigkeiten. Sehen Sie nach, ob jemand im Souffleurkasten sitzt. Fragen Sie Enzo, ob er das Licht bitte nicht so ehrlich macht. Und zählen Sie die Leute."
+      },
+      {
+       "wer": "ich",
+       "text": "Alle?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Bei vierzehn Millionen hat mir damals keiner gesagt, wie viele das sind. Ich habe es erst am nächsten Tag gelesen und bin in Ohnmacht gefallen."
+      }
+     ],
+     "wenn": [
+      "thema:marlies_karten7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Ich übe. Ich übe! Das sagt man so, wenn man Angst hat und dabei die Lippen bewegt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Fragen Sie mich danach. Ich habe es aufgeschrieben. Wirklich!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "sacht",
+   "gruss": [
+    "Eine schmale Frau in Grau steht am Souffleurkasten. Sie spricht so leise, dass du dich vorbeugst. Alle beugen sich zu ihr vor. Man sieht es am Teppich.",
+    {
+     "wer": "sacht",
+     "text": "Hannelore Sacht. Ich sitze da drin."
+    }
+   ],
+   "themen": [
+    {
+     "id": "sacht_beruf7",
+     "frage": "Und wenn heute jemand seinen Text …",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "… vergisst. Dann bin ich da."
+      },
+      "Sie hat es gesagt, bevor du es sagen konntest. Sie merkt es nicht einmal.",
+      {
+       "wer": "sacht",
+       "text": "Achtunddreißig Jahre. Davor saß meine Mutter hier. Sie hat mir beigebracht, dass man einen Satz nie …"
+      },
+      {
+       "wer": "ich",
+       "text": "… liegen lässt?"
+      },
+      "Sie sieht dich an, zum ersten Mal richtig.",
+      {
+       "wer": "sacht",
+       "text": "Sie wären gar nicht schlecht."
+      }
+     ]
+    },
+    {
+     "id": "sacht_buch7",
+     "frage": "Was steht in dem Buch?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Der Abend. Alles, was sie sagt, und alles, was sie dazwischen nicht sagt. Das schreibe ich mit Zeichen. Sonst käme ich mit dem Schweigen …"
+      },
+      "Sie wartet einen Augenblick, ob du es weißt.",
+      {
+       "wer": "sacht",
+       "text": "… nicht hinterher."
+      }
+     ]
+    },
+    {
+     "id": "sacht_mutter7",
+     "frage": "Hängt Ihre Mutter auch bei den Fotos im Foyer?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Souffleusen sind nie auf dem Foto. Auf einem sieht man eine Hand. Das ist sie."
+      }
+     ]
+    },
+    {
+     "id": "sacht_marlies7",
+     "frage": "Kennen Sie Marlies schon lange?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Aus Erzählungen."
+      },
+      "Sie klappt das Buch zu. Es war ein sehr kurzer Satz. Und doch hattest du das Gefühl, dass die Hälfte fehlt."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sacht",
+     "text": "Psst. Ich höre gerade zu, wie es noch still ist."
+    },
+    {
+     "wer": "sacht",
+     "text": "Um acht. Ich bin die, die man nicht hört."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hat ein sauberes Hemd an und die abgesägten Handschuhe darüber. Er streicht mit dem Daumen über die Regler, wie man einen Hund begrüßt.",
+    {
+     "wer": "enzo",
+     "text": "Zwölf Stück. Damals hatte ich vierzig. Aber es kommt nicht auf die Menge an. Es kommt darauf an, wen man anmacht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enzo_ehrlich7",
+     "frage": "Marlies möchte das Licht nicht so ehrlich.",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Ich weiß. Sie möchte es wie Samstagnachmittag. Das kann ich. Bloß hat hier jemand die Schilder von den Reglern gezupft. Frag das Pult, ich hab die Brille daheim."
+      }
+     ]
+    },
+    {
+     "id": "enzo_fahrkarte7",
+     "frage": "Haben Sie die Fahrkarte dabei?",
+     "zeilen": [
+      "Er klopft auf seine Brusttasche. Es raschelt.",
+      {
+       "wer": "enzo",
+       "text": "Seit über sechzig Jahren gültig. Ich geb sie ihr danach. Vorher zittert sie nur, und dann fällt sie ihr herunter."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Licht macht man nicht mit den Augen. Man macht es mit den Leuten."
+    },
+    {
+     "wer": "enzo",
+     "text": "Setz dich nicht auf den Stuhl. Der dreht sich, wenn man ihn nicht kennt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle steht vor der Garderobe und bewegt die Lippen. Sie hat einen Finger in der Luft und lässt sich nicht stören.",
+    {
+     "wer": "merle",
+     "text": "Hundertzehn. Hundertelf. Hundertzwölf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_zaehlen7",
+     "frage": "Es gibt nur hundertelf Plätze.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Weiß ich. Darum zähle ich zum dritten Mal. Fünf davon sind unsere, die Schauspieler hängen hinten. Einer ist zu viel. Der da ganz außen. Schwarz, gutes Tuch, keine Nummer. In der Tasche steckt ein Handschuh. Nur einer."
+      },
+      {
+       "wer": "ich",
+       "text": "Vielleicht hat jemand zwei mitgebracht."
+      },
+      {
+       "wer": "merle",
+       "text": "Vielleicht. Ich schreib es trotzdem auf. In Gewölben lernt man, dass das Überzählige meistens das Wichtige ist."
+      }
+     ],
+     "gibt": [
+      "f_mantel"
+     ],
+     "wenn": [
+      "thema:marlies_bitten7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Ich bin so nervös, als müsste ich selbst da hinauf."
+    },
+    {
+     "wer": "merle",
+     "text": "Reihe zwei, wir alle nebeneinander. Can hat Taschentücher für jeden. Und für sich zwei."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    "Can hat ein Stück Kuchen in der einen Hand und sein Aufnahmegerät in der anderen. Er sieht nicht aus, als müsste er sich entscheiden."
+   ],
+   "themen": [
+    {
+     "id": "can_geraet7",
+     "frage": "Nimmst du auf?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Natürlich! Alles, von vorn bis hinten. Ich lege es an den Bühnenrand und lasse es laufen. Die vom Radio haben da hinten auch ein Mikro. Aber meins hat Aufkleber."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Der Kuchen ist vom Förderverein. Man soll geben, was er einem wert ist. Ich hab jetzt keine Busfahrkarte mehr."
+    },
+    {
+     "wer": "can",
+     "text": "Ich hab ihr gesagt, sie soll an mich denken, wenn sie Angst kriegt. Da hat sie noch mehr gekriegt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Schau dir das an. Hier hing bis vor Kurzem etwas. Die Tapete ist an der Stelle noch rot."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Ein Rechteck, so groß wie ein Buch. Und darunter klebt ein Leihschein."
+    },
+    {
+     "wer": "fatma",
+     "text": "Ich zeichne sie heute Abend. Mit beiden Hälften vom Gesicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter sitzt auf dem roten Sofa und hält seine Eintrittskarte mit zwei Fingern, damit sie nicht knickt.",
+    {
+     "wer": "walter",
+     "text": "Ich war noch nie im Theater. Ich hab immer nur die Plakate gebracht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Reihe zwei. Da sieht sie mich. Soll ich nicken? Ich glaube, ich nicke einfach."
+    },
+    {
+     "wer": "walter",
+     "text": "Achtet ihr auf sie. Ich achte auf die Tür."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Ich bin privat hier. Die Tasche ist nur für den Notfall. In dem Haus tropft es. Ich höre das."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Ich hab der Frau Engel gesagt, sie soll nicht so viel Wasser trinken vorher. Alte Leitungen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "hopf",
+   "gruss": [
+    {
+     "wer": "hopf",
+     "text": "Reihe drei, seit dreißig Jahren. Ich kenne hier jedes Stück. Und ich sage Ihnen gleich, wie es ausgeht. Aber ich sage ja nichts."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hopf",
+     "text": "Die Frau hat etwas auf dem Gewissen. Das sieht man an den Ohrringen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    {
+     "wer": "krall",
+     "text": "Nicht atmen. Nummer vier. Fällt langsam und sieht teuer aus."
+    },
+    "Er lässt eine Handvoll Schnee von der einen Hand in die andere rieseln. Es ist Papier, so fein geschnitten, dass es beinahe kalt wirkt."
+   ],
+   "themen": [
+    {
+     "id": "krall_schnee7",
+     "frage": "Woraus machen Sie den?",
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Aus allem, was hier weggeworfen wird. Textbücher, Rechnungen, Kritiken. Kritiken geben den besten. Die sind so leicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Heute gibt es keinen Schnee. Das ist ein Redeabend. Ich hab ihn trotzdem geladen. Man weiß nie."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich darf kurbeln! Aber nur, wenn es grün wird. Wenn es rot wird, muss ich mich hinter den Sack stellen und still sein."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Mama hat heute frei. Sie sitzt in Reihe vier. Sie hat das grüne Kleid an, das mit den Knöpfen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "pia",
+   "gruss": [
+    "Eine junge Frau dreht sich am Nähtisch zu dir um. Ihre linke Hälfte ist golden, bis in die Haarspitzen.",
+    {
+     "wer": "pia",
+     "text": "Guten Abend! Ich bin die Goldmarie. Kann ich Ihnen helfen?"
+    },
+    "Sie dreht sich um. Die rechte Hälfte ist pechschwarz.",
+    {
+     "wer": "pia",
+     "text": "Ich bin die andere. Kann ich nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pia_beide7",
+     "frage": "Du spielst beide?",
+     "zeilen": [
+      {
+       "wer": "pia",
+       "text": "Wir haben kein Geld für zwei. Am Ende muss ich mich mit mir selbst streiten. Da dreh ich mich so schnell, dass mir schlecht wird. Das ist die beste Szene."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pia",
+     "text": "Von links hab ich Sie sehr gern. Von rechts lass ich es offen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:akt1"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Hier fasst niemand etwas an. Ich habe das einmal gelernt, auf die harte Tour."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_satz7",
+     "frage": "Wie würdest du den Satz beenden?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Gar nicht. Ich zeichne, was da ist. Und da ist ein Komma. Ein Komma ist kein Punkt, der sich nicht traut. Es ist eine Tür."
+      }
+     ],
+     "wenn": [
+      "a7_halb"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Drei kleine Bisse. Siehst du? Wer das war, hat nicht geübt."
+    },
+    {
+     "wer": "fatma",
+     "text": "Ich bleibe hier. Falls sie wiederkommt, soll jemand am Pult stehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "hopf",
+   "gruss": [
+    {
+     "wer": "hopf",
+     "text": "Ich habe es gewusst. Gleich beim ersten Satz. Aber mich fragt ja keiner."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "hopf",
+       "text": "„Ich wusste, was drin war.“ Natürlich! Das sieht man der Frau doch an. Einundneunzig, und kann kein Wässerchen trüben. Ich sage ja nichts."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben gerade sehr viel gesagt."
+      },
+      {
+       "wer": "hopf",
+       "text": "Ich habe nur den Satz fertig gemacht. Das ist Ordnung, nicht Klatsch."
+      }
+     ],
+     "gibt": [
+      "f_satz_hopf"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hopf",
+     "text": "In der Pause erfährt man immer das meiste. Ich komme eigentlich nur deswegen."
+    },
+    {
+     "wer": "hopf",
+     "text": "Der Kuchen ist trocken. Das ist jetzt die Wahrheit."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "hopf#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Hier ist sie nicht heraus. Ich sitze genau vor der Tür."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      "Walter liest es zweimal, mit dem Finger unter der Zeile.",
+      {
+       "wer": "walter",
+       "text": "„Ich wusste, dass keine Marke darauf klebt.“ So muss das weitergehen. Bei einem Umschlag ohne Marke hätte ich auch gleich gewusst, dass etwas nicht stimmt."
+      }
+     ],
+     "gibt": [
+      "f_satz_walter"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Ich habe mit dem Nicken aufgehört. Es kam mir unhöflich vor, ohne sie."
+    },
+    {
+     "wer": "walter",
+     "text": "Sagen Sie ihr, ich halte ihren Platz frei. Also, die Bühne."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er läuft auf und ab. Er rauft sich die Haare. Es sind Kleinkunsthaare, sie halten viel aus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pfannstiel_vorhang7",
+     "frage": "Haben Sie den Vorhang bestellt?",
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "Er schüttelt den Kopf. Vorhang bestellt bei uns nur das Buch. Und das Buch, er senkt die Stimme, das ist Hannelore."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "pfannstiel",
+       "text": "„Ich wusste, dieser Tag würde kommen!“ Vorhang. Er verbeugt sich. Er merkt, dass es nicht stimmt. Er verbeugt sich noch einmal, kleiner."
+      }
+     ],
+     "gibt": [
+      "f_satz_pfann"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Er rechnet nach, wie viel Kuchen in zwanzig Minuten passt."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Im Foyer verbreitet er Ruhe. Es ist sehr laut, wie er das macht."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "pfannstiel#2"
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Sie ist einfach weg! Ich war als Erster hinten. Der Stuhl hat sich noch gedreht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_geraet7b",
+     "frage": "Dein Gerät lag am Bühnenrand.",
+     "zeilen": [
+      "Can hört auf zu kauen.",
+      {
+       "wer": "can",
+       "text": "Das lief weiter! Als der Vorhang unten war, hab ich nur an sie gedacht und nicht an den Knopf. Da müssten ihre Schritte drauf sein. Hier. Ich hab eine Skizze von der Bühne gemacht, für den Aufbau."
+      },
+      "Er drückt dir das Gerät in die Hand und behält das Tuch, in das es gewickelt war. Beide Taschentücher sind schon nass."
+     ],
+     "gibt": [
+      "m_band7"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "„Ich wusste nicht, dass da was Schlimmes drin ist.“ Ist doch klar. Das ist Marlies! Die entschuldigt sich, wenn sie einen Besen umwirft."
+      },
+      {
+       "wer": "ich",
+       "text": "Da steht aber „Ich wusste“."
+      },
+      {
+       "wer": "can",
+       "text": "Ja. Ich hab das „nicht“ dazugetan. Ich glaub, ich hab es ganz schnell dazugetan."
+      }
+     ],
+     "gibt": [
+      "f_satz_can"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Finde sie. Bitte. Ich kann hier nur Kuchen essen, und das hilft gar nicht so viel, wie man denkt."
+    },
+    {
+     "wer": "can",
+     "text": "Ich hab ihr geschrieben. Ihr Telefon hat in Fatmas Tasche geklingelt."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "can#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Hundertzehn. Es fehlt eine. Ich weiß, welche. Ich zähle trotzdem weiter."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Nein. Ich mache keine Sätze mehr fertig. Einmal hab ich das getan, da saß ich hinterher unter einer Burg."
+      },
+      "Sie steckt die Hände in die Taschen, als könnten die sonst losreden."
+     ],
+     "gibt": [
+      "thema:merle_keinsatz7"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Hört ihr das? Alle reden darüber, was sie gewusst hat. Keiner redet darüber, dass sie weg ist."
+    },
+    {
+     "wer": "merle",
+     "text": "Der schwarze Mantel hängt noch. Ich habe nachgesehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "merle#2"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Jetzt tropft es nicht mehr. Es klopft. Unter der Bühne. Ganz leise. Ein Rohr ist das nicht, das klopft regelmäßig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kubin_tuer7",
+     "frage": "Kommt man unter die Bühne?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "In der Künstlergarderobe, die schmale Tür unten in der Ecke. Die klemmt aber. Die muss man anheben und dabei wollen. Mit Unentschlossenen macht die nichts."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "„Ich wusste, das hält nicht.“ So sagt man das. Bei uns im Haus sag ich es jeden Montag."
+      }
+     ],
+     "gibt": [
+      "f_satz_kubin"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Ich hab eine Verlängerung dabei. Neun Meter. Ich sag es nur."
+    },
+    {
+     "wer": "kubin",
+     "text": "Frau Engel hat meinen Aufzug nie benutzt, ohne ihm Danke zu sagen."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "kubin#2"
+  },
+  {
+   "person": "pia",
+   "gruss": [
+    "Pia sitzt zwischen den Kostümen. Die goldene Hälfte zupft an einem Faden, die schwarze sieht dabei zu."
+   ],
+   "themen": [
+    {
+     "id": "pia_schere7",
+     "frage": "Haben Sie eine kleine Schere?",
+     "zeilen": [
+      {
+       "wer": "pia",
+       "text": "Eine Nagelschere, für die Goldfäden. Gern! Oh. Sehen Sie sich das an. Die ist ja ganz staubig."
+      },
+      "Auf den Klingen liegt himmelblauer Staub, fein wie Puder.",
+      {
+       "wer": "pia",
+       "text": "Ich habe sie um halb sieben verliehen. An Hannelore. Sie wollte Fäden abschneiden."
+      },
+      "Die schwarze Hälfte dreht sich zu dir.",
+      {
+       "wer": "pia",
+       "text": "Hannelore trägt Grau. Da hängen nie Fäden."
+      }
+     ],
+     "gibt": [
+      "f_schere"
+     ],
+     "wenn": [
+      "f_bisse"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "pia",
+       "text": "Die Arme! „Ich wusste gar nichts“, wollte sie sagen. Ganz bestimmt."
+      },
+      "Sie dreht sich um.",
+      {
+       "wer": "pia",
+       "text": "Quatsch. „Ich wusste alles.“ So gucken doch nur Leute, die alles wussten."
+      }
+     ],
+     "gibt": [
+      "f_satz_pia"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pia",
+     "text": "Ich helfe suchen! Ich fange gleich unter den Röcken an."
+    },
+    {
+     "wer": "pia",
+     "text": "Ich helfe nicht suchen. Wer weg will, will weg."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "pia#2"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hat den Nachmittag angelassen. Auf dem Vorhang liegt immer noch warmes Licht, und niemand steht darin.",
+    {
+     "wer": "enzo",
+     "text": "Ich lass das an. Wenn man das Licht ausmacht, denken die Leute, es ist vorbei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enzo_gesehen7",
+     "frage": "Hast du vom Pult aus etwas gesehen?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Grün. Drüben an der Seite, kurz bevor der Vorhang kam. Das ist nicht meins. Das ist die alte Leitung vom Kasten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Mich darfst du das nicht fragen. Ich hab sie an dem Morgen gesehen, mit dem Koffer. Ich weiß, wie der Satz weitergeht. Aber es ist ihrer."
+      },
+      {
+       "wer": "ich",
+       "text": "Woher wissen Sie es?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Ich weiß nicht, was sie gewusst hat. Ich weiß, wie sie dabei ausgesehen hat. Das reicht mir."
+      }
+     ],
+     "gibt": [
+      "thema:enzo_nixsatz7"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Such sie. Ich halt solange den Nachmittag."
+    },
+    {
+     "wer": "enzo",
+     "text": "Zwanzig Minuten. Ich hab mal vier Stunden gehalten, da war ich aber jünger."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "krall",
+   "gruss": [
+    {
+     "wer": "krall",
+     "text": "Ich habe nichts verbockt. Ich falle keinen Vorhang aus Laune."
+    }
+   ],
+   "themen": [
+    {
+     "id": "krall_vorhang7",
+     "frage": "Warum ist er dann gefallen?",
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Weil es grün war. Einmal lang. Das kommt aus dem Souffleurkasten, seit fünfzig Jahren. Und danach zweimal kurz. Das ist Schnee."
+      },
+      "Er zeigt auf eine kleine Lampe über den Hebeln. Sie ist aus. Er sieht sie an wie einen Hund, der gebissen hat."
+     ],
+     "gibt": [
+      "f_gruen"
+     ]
+    },
+    {
+     "id": "krall_karton7",
+     "frage": "Können die fehlenden Karten im Schnee gelandet sein?",
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "Karton? In meiner Maschine? Da geht nur Dünnes durch. Bei einer Einladung zur Hochzeit stand sie drei Tage. Aber blau war heute was dabei. Frag den Jungen."
+      }
+     ],
+     "gibt": [
+      "f_karton"
+     ],
+     "wenn": [
+      "a7_halb"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "krall",
+       "text": "„Ich wusste, das gibt Ärger.“ Bei Karton weiß man das nämlich immer."
+      }
+     ],
+     "gibt": [
+      "f_satz_krall"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "krall",
+     "text": "Schnee fegt sich nicht von allein. Außer Nummer sieben, aber die ist verboten."
+    },
+    {
+     "wer": "krall",
+     "text": "Er lag schön. Das darf man trotzdem sagen."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "krall#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Es war grün! Ich hab es genau gesehen. Hab ich was falsch gemacht?"
+    },
+    {
+     "wer": "ich",
+     "text": "Nein. Der Schnee war sehr schön."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_blau7",
+     "frage": "Herr Krall sagt, es war etwas Blaues dabei.",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Dünnes Papier, aus dem Papierkorb in der Garderobe. Die großen Fetzen nimmt sie nicht, die hab ich aufgehoben. Sie liegen auf der Maschine. Da steht ein Name drauf."
+      }
+     ],
+     "gibt": [
+      "m_fetzen7"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "„Ich wusste, dass man so was nicht macht.“ Das sagt man immer hinterher. Vorher weiß man es auch schon, nur leiser."
+      }
+     ],
+     "gibt": [
+      "f_satz_milo"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Mama sagt, wenn einer mittendrin aufhört, muss man warten und nicht gleich klatschen."
+    },
+    {
+     "wer": "milo",
+     "text": "Beim Konzert hab ich auch aufgehört. Da hat Frau Sommerfeld einfach umgeblättert, als wär nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Unter dem Brunnen liegt eine Matratze, damit Goldmarie weich fällt. Marlies sitzt darauf, die Schuhe ordentlich nebeneinander. Mit dem Knöchel klopft sie an ein Rohr. Drei Mal, Pause, drei Mal.",
+    {
+     "wer": "marlies",
+     "text": "Ich wollte, dass mich jemand findet. Aber nicht gleich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_weg7",
+     "frage": "Was ist da oben passiert?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Da war ein Komma. Und dahinter war nichts. Ich habe mein ganzes Leben vom Zettel gelesen, und auf einmal hört der Zettel auf, und ich stehe da mit offenem Mund."
+      },
+      {
+       "wer": "marlies",
+       "text": "Das Schlimme war gar nicht, dass ich es nicht wusste. Ich wusste es ja. Ich habe nur gemerkt, dass ich es noch nie gesagt habe. Nicht einmal zu Hause. Nicht einmal zum Besen."
+      }
+     ]
+    },
+    {
+     "id": "marlies_wie7",
+     "frage": "Wie geht der Satz weiter?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Fragen Sie nicht. Bitte. Wenn ich ihn jetzt zu Ihnen allein sage, dann sind Sie so nett zu mir. Und dann gehe ich nie wieder hinauf."
+      }
+     ],
+     "wenn": [
+      "thema:marlies_weg7"
+     ]
+    },
+    {
+     "id": "marlies_zwei7",
+     "frage": "Dann sagen Sie mir etwas anderes.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Zwei Wörter. Mehr habe ich damals nicht zu ihr gesagt, zu der Dame. „Nein, danke.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Was hatte sie gefragt?"
+      },
+      "Marlies zieht den linken Schuh an, sieht ihn an und zieht ihn wieder aus.",
+      {
+       "wer": "marlies",
+       "text": "Das steht auf Karte acht."
+      }
+     ],
+     "gibt": [
+      "f_nein"
+     ],
+     "wenn": [
+      "thema:marlies_wie7"
+     ]
+    },
+    {
+     "id": "marlies_wer7",
+     "frage": "Wer ist Rosi?",
+     "zeilen": [
+      "Sie erschrickt so, dass oben im Brunnen etwas Wasser schwappt.",
+      {
+       "wer": "marlies",
+       "text": "Wo haben Sie den Namen her? Nein. Das steht auf Karte neun. Erst muss acht kommen, sonst versteht man neun nicht. Ich habe mir das sehr gut überlegt!"
+      }
+     ],
+     "wenn": [
+      "f_blau"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Es ist gemütlich hier unten. Man hört alle reden und versteht keinen."
+    },
+    {
+     "wer": "marlies",
+     "text": "Suchen Sie meine Karten. Ich bitte Sie. Ohne die gehe ich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:unten7"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "sacht",
+   "gruss": [
+    "Frau Sacht hat den Kasten nicht verlassen. Sie poliert die kleine Lampe mit dem Ärmel, obwohl sie längst glänzt."
+   ],
+   "themen": [
+    {
+     "id": "sacht_stumm7",
+     "frage": "Warum haben Sie nicht geflüstert?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Ich habe meinen Einsatz verpasst. In achtunddreißig Jahren darf das einmal …"
+      },
+      "Du wartest. Sie wartet auch. Dann sagt sie es doch selbst.",
+      {
+       "wer": "sacht",
+       "text": "… vorkommen."
+      }
+     ]
+    },
+    {
+     "id": "sacht_rosi7",
+     "frage": "Kennen Sie eine Rosi?",
+     "zeilen": [
+      "Die Lampe rutscht ihr aus der Hand.",
+      {
+       "wer": "sacht",
+       "text": "Das ist ein sehr häufiger Name."
+      },
+      "Es war der erste Satz des Abends, den sie nicht geflüstert hat."
+     ],
+     "wenn": [
+      "f_blau"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a7_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "„Ich habe einen Umschlag in Veras Garderobe gelegt. Ich wusste, …“"
+      },
+      {
+       "wer": "sacht",
+       "text": "… dass er offen war."
+      },
+      "Sie sagt es leise, ohne aufzusehen. So wie andere Leute „Gesundheit“ sagen. Dann poliert sie weiter. Sie hat es nicht einmal bemerkt."
+     ],
+     "gibt": [
+      "f_satz_sacht"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "sacht",
+     "text": "Sie wird schon wiederkommen. Sie kommen alle wieder. Irgendwann muss man ja den Satz …"
+    },
+    {
+     "wer": "sacht",
+     "text": "Psst."
+    }
+   ],
+   "wenn": [
+    "ereignis:karte7",
+    "!verhoer:v_sacht"
+   ],
+   "id": "sacht#2"
+  },
+  {
+   "person": "sacht",
+   "gruss": [
+    {
+     "wer": "sacht",
+     "text": "Fragen Sie. Ich höre auf zu ergänzen. Ich versuche es …"
+    },
+    "Ihr wartet beide sehr höflich auf das letzte Wort. Es kommt nicht. Es geht auch so."
+   ],
+   "themen": [
+    {
+     "id": "sacht_mama7",
+     "frage": "Was ist mit Ihrer Mutter passiert?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Maschine sechs. Vier Jahre. Dann ist ein Blatt aus dem Haus gekommen, und man hat jemanden gebraucht. Sie wurde ins große Studio gerufen. Alle haben zugesehen, wie sie ihre Tasche gepackt hat."
+      },
+      {
+       "wer": "sacht",
+       "text": "Danach hat sie Fisch verkauft. Und hier souffliert. Umsonst, im Dunkeln, wo man sie nicht sieht. Sie konnte alle Stücke auswendig."
+      }
+     ]
+    },
+    {
+     "id": "sacht_warum7",
+     "frage": "Warum haben Sie die Karte abgeschnitten?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Zuerst wollte ich, dass sie sich schämt. Dann habe ich Karte sieben gelesen und gemerkt, dass sie das schon tut. Seit sehr langer Zeit."
+      },
+      {
+       "wer": "sacht",
+       "text": "Dann wollte ich nur noch, dass sie es sagt, ohne abzulesen. Meiner Mutter hat man damals auch etwas vorgelesen."
+      }
+     ]
+    },
+    {
+     "id": "sacht_telefone7",
+     "frage": "Ihre Mutter hat ein Telefon?",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Zwei. Das erste klingelt, und sie geht nicht hin. Das zweite hat noch nie geklingelt. Es steht auf einem Deckchen. „Für den Fall, dass sich jemand entschuldigt“, sagt sie."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat Marlies die Nummer?"
+      },
+      {
+       "wer": "sacht",
+       "text": "Es gibt nur eine Handvoll Leute, die sie haben. Meine Mutter hat sie im November verteilt, auf einem Geburtstag. Nur so. Falls es jemand braucht."
+      }
+     ],
+     "wenn": [
+      "ereignis:dose7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sacht",
+     "text": "Zehn Minuten sind lang, wenn man schweigt. Ich weiß das. Ich mache es beruflich."
+    },
+    {
+     "wer": "sacht",
+     "text": "Bitte sagen Sie ihr nicht, dass es mir leidtut. Das sage ich selbst. Ich muss nur noch üben, wie laut."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_sacht",
+    "!ereignis:akt2"
+   ],
+   "id": "sacht#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies hat beide Schuhe an. Das ist mehr, als du erwartet hast."
+   ],
+   "themen": [
+    {
+     "id": "marlies_karten8",
+     "frage": "Ich habe Ihre Karten.",
+     "zeilen": [
+      "Sie streckt die Hand aus. Dann zieht sie sie wieder zurück.",
+      {
+       "wer": "marlies",
+       "text": "Wer hatte sie?"
+      },
+      {
+       "wer": "ich",
+       "text": "Rosis Tochter."
+      },
+      "Sie sitzt sehr lange still. Oben gehen Leute über die Bühne, und es rieselt ein wenig Sand.",
+      {
+       "wer": "marlies",
+       "text": "Die Leise. Natürlich. Sie hat Rosis Hände. Ich habe den ganzen Nachmittag gedacht: Die Hände kenne ich."
+      },
+      {
+       "wer": "marlies",
+       "text": "Behalten Sie die Karten. Wenn ich sie nehme, lese ich sie vor. Und dann wird es ein schöner Vortrag."
+      }
+     ]
+    },
+    {
+     "id": "marlies_kasten7",
+     "frage": "Und wenn Sie stecken bleiben?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Dann muss mir jemand helfen. Frau Sacht setze ich in die erste Reihe. Sie hat lange genug im Dunkeln gesessen."
+      },
+      "Sie sieht dich an.",
+      {
+       "wer": "ich",
+       "text": "Nein."
+      },
+      {
+       "wer": "marlies",
+       "text": "Doch. Sie haben eine sehr gute Flüsterstimme. Ich habe sie oft gehört, wenn Sie dachten, ich telefoniere."
+      },
+      {
+       "wer": "marlies",
+       "text": "Und ein Telefon brauche ich. Eins, das man von Reihe sieben aus sieht. Mit einer Leitung, die wirklich hinausgeht."
+      }
+     ],
+     "wenn": [
+      "thema:marlies_karten8"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Ich atme. Hedda hat mir das beigebracht. Vor dem letzten Wort, nicht danach."
+    },
+    {
+     "wer": "marlies",
+     "text": "Sagen Sie Enzo, er soll das Licht nicht weicher machen. Es darf jetzt ehrlich sein."
+    }
+   ],
+   "wenn": [
+    "ereignis:zwoelf7"
+   ],
+   "id": "marlies#3"
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Es klopft nicht mehr. Dann ist sie wohl gefunden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kubin_kabel7",
+     "frage": "Wir brauchen eine Telefonleitung auf der Bühne.",
+     "zeilen": [
+      "Herr Kubin macht seine Tasche auf. Er tut es sehr langsam. Es ist der Augenblick, für den er sie mitgenommen hat.",
+      {
+       "wer": "kubin",
+       "text": "Neun Meter. Der Anschluss sitzt unter dem Münztelefon, zweite Dose. Ich leg das durch den Saal, unter dem Läufer. Sie stecken vorn ein. Rot auf Rot. Den Rest macht die Post."
+      }
+     ],
+     "gibt": [
+      "m_kabel7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Wenn das hält, geb ich einen Kuchen aus. Wenn nicht, auch."
+    },
+    {
+     "wer": "kubin",
+     "text": "Eine Leitung ist auch nur ein Rohr, durch das man redet."
+    }
+   ],
+   "wenn": [
+    "thema:marlies_kasten7"
+   ],
+   "id": "kubin#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies steht am Pult und hält sich nicht fest."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Einen Augenblick, bitte. Ich atme."
+    },
+    {
+     "wer": "marlies",
+     "text": "Ich bin noch da."
+    }
+   ],
+   "wenn": [
+    "ereignis:akt2"
+   ],
+   "id": "marlies#4"
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Das Radio hinkt übrigens fünf Sekunden hinterher. Ich hab es mal mit Silvester probiert. Da war ich fünf Sekunden zu spät im neuen Jahr."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_radio8",
+     "frage": "Mach es an.",
+     "zeilen": [
+      "Can dreht am Knopf. Es knistert. Dann ist sie da, ganz nah, wie immer."
+     ],
+     "gibt": [
+      "m_radio7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Ich hab den ganzen Abend auf Band. Beide Hälften! Ich klebe da nie wieder etwas drüber."
+    },
+    {
+     "wer": "can",
+     "text": "Sie hat mir über den Kopf gestreichelt. Auf der Bühne. Vor Leuten."
+    }
+   ],
+   "wenn": [
+    "ereignis:kaffee7"
+   ],
+   "id": "can#3"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    {
+     "wer": "enzo",
+     "text": "Früher hab ich eine Minute dunkel gemacht, weil etwas kaputt war. Heute, weil etwas ganz war."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Hamburg. Ich bin noch nie bergab gefahren, ohne wieder hinaufzufahren."
+    },
+    {
+     "wer": "enzo",
+     "text": "Sie hat gesagt: Es darf ehrlich sein, das Licht. Da hab ich gar nichts gemacht. Nur Lampe an."
+    }
+   ],
+   "wenn": [
+    "ereignis:kaffee7"
+   ],
+   "id": "enzo#3"
+  },
+  {
+   "person": "sacht",
+   "gruss": [
+    {
+     "wer": "sacht",
+     "text": "Ich fahre morgen zu ihr. Sie hat eben noch einmal angerufen. Auf meinem Telefon! Sie hat gefragt, ob sie zu schnell aufgelegt hat."
+    }
+   ],
+   "themen": [
+    {
+     "id": "sacht_heiser7",
+     "frage": "Sie sind ja ganz heiser.",
+     "zeilen": [
+      {
+       "wer": "sacht",
+       "text": "Das ist mein erster Satz seit achtunddreißig Jahren. Der muss sich erst …"
+      },
+      "Sie macht eine Pause. Sie sieht dich an. Sie wartet, und man sieht, dass es ihr Spaß macht.",
+      {
+       "wer": "ich",
+       "text": "… einlaufen?"
+      },
+      {
+       "wer": "sacht",
+       "text": "Sie sind wirklich nicht schlecht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sacht",
+     "text": "Das Kissen bleibt heute im Kasten. Wer möchte, darf sich hineinsetzen."
+    },
+    {
+     "wer": "sacht",
+     "text": "Ihre Kollegin mit den Mänteln hat mir die Hand gegeben. Sehr lange. Sie hat nichts dazu gesagt. Das fand ich gut."
+    }
+   ],
+   "wenn": [
+    "ereignis:kaffee7"
+   ],
+   "id": "sacht#4"
+  },
+  {
+   "person": "pfannstiel",
+   "gruss": [
+    "Herr Pfannstiel sitzt auf dem Goldeimer und sagt nichts. Nicht einmal, dass er nichts sagt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pfannstiel",
+     "text": "Ich spiele das ab Januar. Jeden Donnerstag. Ohne sie geht es nicht, also spiele ich es gar nicht. Aber ich sage, dass ich es könnte."
+    },
+    {
+     "wer": "pfannstiel",
+     "text": "Er nimmt sich noch ein Stück Kuchen. Er sagt es niemandem."
+    }
+   ],
+   "wenn": [
+    "ereignis:kaffee7"
+   ],
+   "id": "pfannstiel#3"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Einer ist nicht gegangen. Ich hab an der Tür gezählt. Hundertelf sind hinein. Hundertzehn heraus, ohne uns gerechnet. Und der schwarze Mantel hängt noch."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Vielleicht schläft jemand auf Platz dreizehn. Ich hab nachgesehen. Da schläft keiner."
+    },
+    {
+     "wer": "merle",
+     "text": "Ich trinke meinen Kaffee mit dem Rücken zur Wand. Alte Gewohnheit. Seit November."
+    }
+   ],
+   "wenn": [
+    "ereignis:kaffee7"
+   ],
+   "id": "merle#3"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies hat die zweite Kanne geholt. Sie schenkt dir ein und dann sich selbst. Dann stellt sie die Kanne auf den Backofen, mit dem Henkel zu dir."
+   ],
+   "themen": [
+    {
+     "id": "marlies_gesagt7",
+     "frage": "Was haben Sie zu Lenz gesagt?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nichts. Zwei Minuten lang. Und dann: „Passen Sie auf sich auf.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Warum?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Weil Hedda damals am Mischpult gesessen hat. Die hört alles. Die wusste, wer mit dem Umschlag über den Flur gegangen ist. Und wenn Lenz sie gefragt hätte, dann hätte sie es gesagt."
+      },
+      "Sie dreht die Tasse, bis der Henkel genau zur Wand zeigt.",
+      {
+       "wer": "marlies",
+       "text": "Lenz hat danach nie wieder gefragt. Und ich habe jeden Morgen Kaffee gekocht und gedacht: Heute sage ich es. Das waren sehr viele Morgen. Dann waren es auf einmal keine mehr."
+      },
+      {
+       "wer": "marlies",
+       "text": "Heute sagen alle, ich sei mutig. Hundertelf Leute! Darum sage ich es Ihnen, solange die Kanne warm ist. Ich bin auch das andere."
+      }
+     ],
+     "gibt": [
+      "a7_hedda"
+     ],
+     "wenn": [
+      "raetsel:r_kanne7"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Trinken Sie. Er wird nicht besser, wenn man wartet. Das habe ich ausprobiert."
+    },
+    {
+     "wer": "marlies",
+     "text": "Es ist komisch. Vor hundertelf Leuten war es leichter."
+    }
+   ],
+   "wenn": [
+    "ereignis:allein7"
+   ],
+   "id": "marlies#5"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_sacht",
+   "person": "sacht",
+   "titel": "Die Frau, die Sätze zu Ende flüstert",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Frau Sacht, warum war es im Kasten so still?"
+      }
+     ],
+     "hilfe": "Einen Einsatz verpasst man in dem Augenblick, in dem er kommt. Nicht Stunden vorher.",
+     "behauptungen": [
+      {
+       "text": "Man hört mich nie. Darum fällt es auf, wenn ich schweige.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Das ist das Schöne an meinem Beruf. Und das andere auch."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe meinen Einsatz verpasst. Einfach verpasst.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Ich war kurz woanders. Mit den Gedanken. Das kann jedem …"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Hinter Karte sieben steht ein Dach. Eingerichtet um sechzehn Uhr."
+        },
+        "Sie streicht über den grauen Einband, als müsste sie das Buch trösten.",
+        {
+         "wer": "sacht",
+         "text": "Man schreibt sich so etwas auf. Sonst vergisst man es. Vor Aufregung."
+        }
+       ],
+       "bricht": [
+        "f_dach"
+       ]
+      },
+      {
+       "text": "Den Vorhang bedient Herr Krall, nicht ich.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Ich habe nur einen Knopf. Einen kleinen. Er ist grün."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [],
+     "hilfe": "Ein Zeichen macht noch keinen Schnitt. Dafür braucht man etwas aus dem Nähkorb.",
+     "behauptungen": [
+      {
+       "text": "Das Zeichen war nur für den Fall, dass sie den Faden verliert.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Dann ist ein Vorhang freundlicher als ein Loch."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Karte sieben war schon so, als ich sie bekam.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Ich habe sie nur mit dem Buch verglichen. Und dann das Band darum gemacht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Pias Nagelschere hat himmelblauen Staub an den Klingen. Seit halb sieben."
+        },
+        {
+         "wer": "sacht",
+         "text": "Ich wollte einen Faden …"
+        },
+        "Sie sieht an ihrem grauen Kleid hinunter. Es hat keinen einzigen."
+       ],
+       "bricht": [
+        "f_schere"
+       ]
+      },
+      {
+       "text": "Ich habe in meinem Leben noch kein Papier zerschnitten.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Bei uns zu Hause gab es keine Schere. Meine Mutter mochte keine im Haus."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [],
+     "hilfe": "Sie hat dir den Satz schon einmal vorgesagt. Leg ihr das vor, was daraus folgt.",
+     "behauptungen": [
+      {
+       "text": "Frau Engel und ich hatten gar keinen Streit.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Sie war sehr freundlich zu mir. Sie hat mir eine Kanne Kaffee mitgebracht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es sind ihre Karten. Sie wird schon wissen, wo sie geblieben sind.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Ich würde an ihrer Stelle unten anfangen zu suchen. Mit Hunger."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Was hinter dem Komma stand, weiß ich so wenig wie Sie.",
+       "mehr": [
+        {
+         "wer": "sacht",
+         "text": "Ich höre nur zu. Ich ergänze …"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Vorhin habe ich Ihnen den Satz vorgelesen. Und Sie haben …"
+        },
+        {
+         "wer": "sacht",
+         "text": "… ihn beendet."
+        },
+        "Sie hält sich die Hand vor den Mund. Zu spät. Es war das beste Stichwort des Abends."
+       ],
+       "bricht": [
+        "f_ende"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_ende",
+    "f_dach",
+    "f_schere"
+   ],
+   "gibt": [
+    "a7_auftrag"
+   ],
+   "falsch": [
+    {
+     "wer": "sacht",
+     "text": "Das steht nicht in meinem Buch."
+    },
+    "Sie bewegt nur die Lippen. Du verstehst: „Falsche Seite.“"
+   ],
+   "abbruch": [
+    "Sie macht die kleine Lampe aus. Man sieht sie jetzt wirklich nicht mehr. Dann geht die Lampe wieder an. „Von vorn“, flüstert sie. „Das kenne ich ja.“"
+   ],
+   "ende": [
+    {
+     "wer": "ich",
+     "text": "Frau Sacht, Sie haben Karte sieben …"
+    },
+    {
+     "wer": "sacht",
+     "text": "… abgeschnitten. Ja."
+    },
+    "Sie holt einen schwarzen Umschlag unter dem Kissen hervor.",
+    {
+     "wer": "sacht",
+     "text": "Der lag am Montag im Kasten. „Eine Souffleuse, die einmal nicht flüstert.“ Ich habe gelacht. Dann habe ich das andere gelesen. Himmelblau, ihre Schrift. „Rosi war es nicht. Das wusste ich die ganze Zeit“."
+    },
+    {
+     "wer": "sacht",
+     "text": "Die ganze Zeit. Verstehen Sie? Meine Mutter heißt Rosi."
+    }
+   ]
+  },
+  {
+   "id": "v_buehne",
+   "person": "marlies",
+   "titel": "Flüstern",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "marlies",
+       "text": "Am fünfundzwanzigsten Januar habe ich einen Umschlag in Veras Garderobe gelegt."
+      }
+     ],
+     "hilfe": "Das Ende dieses Satzes hast du auf dem himmelblauen Block gelesen.",
+     "behauptungen": [
+      {
+       "text": "Es war kurz nach zwei. Auf dem Flur roch es nach Haarspray.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Das weiß ich noch. Das Unwichtige weiß man immer noch."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe angeklopft, obwohl ich wusste, dass niemand da war.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Man klopft trotzdem. So bin ich erzogen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und ich wusste,",
+       "mehr": [
+        "Sie sieht zu dir hinunter. Ihre Lippen machen das nächste Wort, aber es kommt kein Ton."
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "… dass er offen war."
+        },
+        {
+         "wer": "marlies",
+         "text": "Ich wusste, dass er offen war."
+        },
+        "Es ist derselbe Satz wie auf dem Block. Er klingt nur vollkommen anders, wenn ihn jemand sagt."
+       ],
+       "bricht": [
+        "f_druck"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "marlies",
+       "text": "Eine Dame hatte ihn mir gegeben. Sie war um die siebzig und trug sehr feine Schuhe."
+      }
+     ],
+     "hilfe": "Zwei Wörter. Sie hat sie dir unter dem Brunnen verraten.",
+     "behauptungen": [
+      {
+       "text": "Die Lasche war nur eingesteckt. Ein Finger hätte gereicht.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Ich habe sehr kleine Finger. Es hätte wirklich niemand gemerkt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Sie fragte: „Möchten Sie nicht wissen, was darin ist?“ Und ich sagte,",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Ich sagte, sehr höflich, ich war ja immer höflich, ich sagte,"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Nein, danke."
+        },
+        {
+         "wer": "marlies",
+         "text": "„Nein, danke.“ So, wie man es bei Keksen sagt."
+        },
+        "Im Saal lacht jemand und hört sofort wieder auf."
+       ],
+       "bricht": [
+        "f_nein"
+       ]
+      },
+      {
+       "text": "In der anderen Hand hielt sie eine Fahrkarte nach Hamburg.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Einfache Fahrt, bis fast ans Meer. Ich hatte das Meer bis dahin immer nur angesagt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "marlies",
+       "text": "Danach suchte man jemanden, der schuld war. Von dem Umschlag wusste keiner. Es ging um ein Blatt Papier."
+      }
+     ],
+     "hilfe": "Ihr Stuhl war leer. Sie saß an Maschine sechs.",
+     "behauptungen": [
+      {
+       "text": "Ich hätte sagen können: Fragen Sie auch mich.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Das habe ich nicht gesagt. Ich habe an dem Tag gesagt, dass es am Abend schneit."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Man fand ein Fräulein aus dem Schreibzimmer. Das ging sehr schnell.",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Zu schnell. Wenn etwas so schnell geht, hat niemand gefragt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Sie hatte die flinksten Hände im Haus. Sie hieß,",
+       "mehr": [
+        {
+         "wer": "marlies",
+         "text": "Ich habe den Namen dreimal auf Papier geschrieben und weggeworfen. Sie hieß,"
+        }
+       ],
+       "bruch": [
+        "Du flüsterst nur vier Buchstaben. In Reihe eins atmet jemand ein.",
+        {
+         "wer": "marlies",
+         "text": "Rosi. Rosi Sacht."
+        }
+       ],
+       "bricht": [
+        "a7_rosi"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:akt2"
+   ],
+   "gibt": [
+    "a7_offen"
+   ],
+   "falsch": [
+    "Marlies hört genau hin. Dann schüttelt sie ganz leicht den Kopf. Falsches Stichwort.",
+    {
+     "wer": "marlies",
+     "text": "Wie bitte? Entschuldigen Sie, meine Souffleuse ist neu."
+    }
+   ],
+   "abbruch": [
+    "Jetzt lacht der ganze Saal, und zwar über dich. Es ist ein warmes Lachen. „Noch einmal“, sagt Marlies. „Wir haben ja Zeit.“"
+   ],
+   "ende": [
+    {
+     "wer": "marlies",
+     "text": "Ihr Stuhl war leer, und ich habe gedacht, sie heiratet. Das denkt man, wenn man nicht fragen will."
+    },
+    {
+     "wer": "marlies",
+     "text": "Und jetzt rufe ich jemanden an. Bitte bleiben Sie sitzen, bis jemand abhebt."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_licht7",
+   "art": "gitter",
+   "titel": "Fünf blanke Regler",
+   "text": [
+    "Fünf Regler von links nach rechts. Welcher macht welches Licht?"
+   ],
+   "hilfen": [
+    "Fang in der Mitte an. Am Pult spricht nur eine.",
+    "Der Backofen ist Regler zwei, der Brunnen Regler vier."
+   ],
+   "geloest": [
+    "Enzo schiebt den mittleren Regler hoch, ganz langsam, und hält kurz vor dem Ende an. Auf dem leeren Pult liegt jetzt ein Nachmittag im September. „So“, sagt er. „Darin kann man alles sagen.“"
+   ],
+   "links": [
+    "Regler eins, ganz links",
+    "Regler zwei",
+    "Regler drei, in der Mitte",
+    "Regler vier",
+    "Regler fünf, ganz rechts"
+   ],
+   "rechts": [
+    "Der Apfelbaum",
+    "Der Backofen",
+    "Marlies am Pult",
+    "Der Brunnen",
+    "Das Federbett"
+   ],
+   "hinweise": [
+    "Wer spricht, gehört in die Mitte.",
+    "Links und rechts neben der Mitte liegen das Heiße und das Nasse. Das Heiße zuerst.",
+    "Was wächst, steht nicht neben dem, was schläft.",
+    "Wer schläft, kommt zuletzt."
+   ]
+  },
+  {
+   "id": "r_rand7",
+   "art": "handgriff",
+   "titel": "Der Rand hinter dem Komma",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_bisse"
+   ],
+   "szene": {
+    "titel": "Der Rand hinter dem Komma",
+    "auftrag": "Such den unteren Rand der Karte ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "8fb6cf",
+    "licht": "hell",
+    "dinge": [
+     {
+      "was": "brille",
+      "x": 12,
+      "y": 24,
+      "gross": 1.1,
+      "dreh": -14,
+      "text": "Die Ersatzbrille von Marlies. Sie trägt die richtige auf dem Kopf. Immer."
+     },
+     {
+      "was": "kruemel",
+      "x": 86,
+      "y": 80,
+      "gross": 0.9,
+      "text": "Kuchen vom Förderverein. Can war hier, wenn auch nur ganz kurz."
+     }
+    ],
+    "funde": [
+     {
+      "was": "kratzer",
+      "x": 34,
+      "y": 44,
+      "gross": 1.3,
+      "dreh": 4,
+      "sicht": "lupe",
+      "id": "biss7",
+      "name": "Dreimal angesetzt",
+      "text": "Der Schnitt läuft nicht gerade. Er macht drei kleine Bögen, jeder so lang wie ein Fingernagel."
+     },
+     {
+      "was": "faden",
+      "x": 60,
+      "y": 62,
+      "gross": 1.1,
+      "dreh": 20,
+      "sicht": "lupe",
+      "id": "flaum7",
+      "name": "Ein Fädchen, golden",
+      "text": "Es hat sich im letzten Bogen verhakt. Wer mit dieser Schere sonst arbeitet, schneidet Garn."
+     },
+     {
+      "was": "fleck",
+      "x": 74,
+      "y": 30,
+      "gross": 0.9,
+      "sicht": "lupe",
+      "id": "tropfen7",
+      "name": "Ein nasser Punkt",
+      "text": "Die Tinte ist an einer Stelle verlaufen, gleich neben dem Schnitt. Tränen von Marlies sind es nicht. Die waren hinter der Brille."
+     }
+    ],
+    "ende": "Das Kontor schneidet in einem Zug, seit über hundert Jahren. Hier hat jemand dreimal angesetzt und dabei nicht aufgehört zu weinen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_blau7",
+   "art": "handgriff",
+   "titel": "Ein Entwurf aus dem Papierkorb",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_blau"
+   ],
+   "szene": {
+    "titel": "Ein Entwurf aus dem Papierkorb",
+    "auftrag": "Leg die blauen Fetzen aneinander.",
+    "handgriff": "brief",
+    "teile": 9,
+    "rand": "gerissen",
+    "papier": "bcd9ea",
+    "tinte": "2c3f6e",
+    "fremd": 2,
+    "fremdpapier": "efe6d2",
+    "format": "quer",
+    "text": "Karte sieben, noch einmal von vorn.\nRosi, es tut mir leid. Nein, zu klein.\nRosi, ich hätte fragen müssen, damals schon.\nDas klingt wie vom Amt.",
+    "gruss": "Morgen wieder.",
+    "stellen": [
+     {
+      "id": "name7",
+      "name": "Ein Name",
+      "text": "Er steht auf keiner der sechs Karten, die sie vorgelesen hat.",
+      "worte": "Rosi, ich hätte fragen müssen"
+     }
+    ],
+    "ende": "Zwei Fetzen gehören nicht dazu. Sie stammen aus einer alten Kritik und sagen „hölzern“ und „aber mutig“.",
+    "frage": "An wen hat Marlies hier geschrieben?"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_block7",
+   "art": "handgriff",
+   "titel": "Das leere Blatt",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_druck"
+   ],
+   "szene": {
+    "titel": "Das leere Blatt",
+    "auftrag": "Sie drückt fest auf. Leuchte flach über das Papier.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "bcd9ea",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "bleistift",
+      "x": 88,
+      "y": 22,
+      "gross": 1.1,
+      "dreh": 50,
+      "text": "Marlies hat daran gekaut. Man sieht, bei welchem Wort."
+     },
+     {
+      "was": "tasse",
+      "x": 12,
+      "y": 78,
+      "gross": 1.2,
+      "text": "Kaffee, kalt. Unter der Tasse klebt ein Zettel: „Dieser Kaffee ist für die Aufregung. Nicht trinken.“"
+     }
+    ],
+    "funde": [
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 26,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "oben7",
+      "name": "Die erste Zeile",
+      "text": "„Am fünfundzwanzigsten Januar habe ich einen Umschlag in Veras Garderobe gelegt.“ Das kennst du schon."
+     },
+     {
+      "was": "durchdruck",
+      "x": 60,
+      "y": 48,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "mitte7",
+      "name": "Die zweite Zeile",
+      "text": "„Ich wusste, dass er offen war.“ Der Punkt am Ende ist so fest gesetzt, dass er ein Loch gemacht hat."
+     },
+     {
+      "was": "durchdruck",
+      "x": 38,
+      "y": 72,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "unten7",
+      "name": "Darunter, viel zarter",
+      "text": "Eine Telefonnummer, dreimal hintereinander geschrieben. So schreibt man, wenn man sich eine Nummer merken und gleichzeitig vor ihr weglaufen will."
+     }
+    ],
+    "ende": "Sie hat nicht hineingesehen. Oder doch? Das steht hier nicht. Hier steht nur, dass sie es gekonnt hätte."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schritte7",
+   "art": "handgriff",
+   "titel": "Als der Vorhang unten war",
+   "text": [],
+   "hilfen": [
+    "Erst Holz, dann Schnee, dann eine Tür und etwas Weiches.",
+    "Can war sofort in der Garderobe, und der Stuhl hat sich noch gedreht. Dort gibt es eine zweite Tür."
+   ],
+   "geloest": [],
+   "gibt": [
+    "m_unten7"
+   ],
+   "szene": {
+    "titel": "Als der Vorhang unten war",
+    "auftrag": "Hör zu und zeichne ihren Weg ein.",
+    "handgriff": "schritte",
+    "hoerer": "pult",
+    "weg": [
+     "pult",
+     "schnee",
+     "garderobe",
+     "treppe",
+     "unten"
+    ],
+    "gang": {
+     "takt": 0.62,
+     "schrittweite": 0.45
+    },
+    "raeume": [
+     {
+      "id": "garderobe",
+      "name": "Garderobe",
+      "boden": "teppich",
+      "x": 0,
+      "y": 0,
+      "b": 6,
+      "h": 6
+     },
+     {
+      "id": "schnee",
+      "name": "Papierschnee",
+      "boden": "schnee",
+      "x": 6,
+      "y": 0,
+      "b": 10,
+      "h": 3
+     },
+     {
+      "id": "pult",
+      "name": "Pult",
+      "boden": "holz",
+      "x": 6,
+      "y": 3,
+      "b": 10,
+      "h": 3
+     },
+     {
+      "id": "seite",
+      "name": "Seitenbühne",
+      "boden": "holz",
+      "x": 16,
+      "y": 0,
+      "b": 5,
+      "h": 6
+     },
+     {
+      "id": "hof",
+      "name": "Hof",
+      "boden": "stein",
+      "x": 21,
+      "y": 0,
+      "b": 4,
+      "h": 6
+     },
+     {
+      "id": "treppe",
+      "name": "Stiege",
+      "boden": "stein",
+      "x": 0,
+      "y": 6,
+      "b": 4,
+      "h": 3
+     },
+     {
+      "id": "unten",
+      "name": "Unterbühne",
+      "boden": "sand",
+      "x": 0,
+      "y": 9,
+      "b": 8,
+      "h": 4
+     }
+    ],
+    "tueren": [
+     {
+      "von": "pult",
+      "nach": "schnee",
+      "art": "offen"
+     },
+     {
+      "von": "schnee",
+      "nach": "garderobe",
+      "art": "tuer"
+     },
+     {
+      "von": "schnee",
+      "nach": "seite",
+      "art": "vorhang"
+     },
+     {
+      "von": "seite",
+      "nach": "hof",
+      "art": "tuer"
+     },
+     {
+      "von": "garderobe",
+      "nach": "treppe",
+      "art": "schwelle"
+     },
+     {
+      "von": "treppe",
+      "nach": "unten",
+      "art": "treppe"
+     }
+    ],
+    "unterwegs": [
+     {
+      "klang": "blatt",
+      "text": "Papier raschelt",
+      "bei": 1
+     }
+    ],
+    "notizen": [
+     "Der Papierschnee liegt nur hinten, vor dem gemalten Himmel. Er knirscht fast wie echter.",
+     "Zur Seitenbühne kommt man durch einen schweren Vorhang, in die Garderobe durch eine Tür.",
+     "Unter der Bühne liegt Sand, gegen das Knarren."
+    ],
+    "frage": "Wo ist Marlies jetzt?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Unter der Bühne, im Sand"
+     },
+     {
+      "text": "Draußen im Hof",
+      "warum": "Dann hätte vorher der schwere Vorhang geraschelt."
+     },
+     {
+      "text": "Noch in ihrer Garderobe",
+      "warum": "Nach dem Teppich kommen noch Stein und eine Treppe. Und zum Schluss Sand."
+     }
+    ],
+    "id": "r_schritte7"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zeichen7",
+   "art": "zuordnen",
+   "titel": "Geschrieben, damit man schweigen kann",
+   "text": [
+    "Fünf Zeichen. Wo sie stehen, verrät, was sie bedeuten."
+   ],
+   "hilfen": [
+    "Fang mit den Scherzen an. Danach braucht man vor allem Zeit.",
+    "Vor „unterdessen“ fürchtet sich Marlies. Da hilft ihr jemand."
+   ],
+   "geloest": [
+    "Du blätterst zu Karte sieben. Hinter „Ich wusste,“ stehen ein Dach und drei Sternchen, mit Tinte. Darunter steht, wie auf jeder Seite, wann sie eingerichtet wurde: „Donnerstag, sechzehn Uhr.“ Die Tinte ist längst trocken."
+   ],
+   "gibt": [
+    "f_dach"
+   ],
+   "links": [
+    "Ein Bogen, nach jedem sehr langen Satz",
+    "Zwei Punkte, hinter jedem Scherz",
+    "Ein Kringel, vor dem Wort „unterdessen“",
+    "Ein Dach, am Ende jeder Vorstellung",
+    "Drei Sternchen, überall bei Frau Holle"
+   ],
+   "rechts": [
+    "Luft holen",
+    "Warten, bis alle ausgelacht haben",
+    "Leise vorsagen",
+    "Vorhang",
+    "Schnee"
+   ]
+  },
+  {
+   "id": "r_zeugnis7",
+   "art": "handgriff",
+   "titel": "Ein Zeugnis in Klarsichtfolie",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a7_zeugnis"
+   ],
+   "szene": {
+    "titel": "Ein Zeugnis in Klarsichtfolie",
+    "auftrag": "Nur ein einziger Satz. Sieh genau hin.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "licht": "hell",
+    "dinge": [
+     {
+      "was": "umschlag",
+      "x": 86,
+      "y": 20,
+      "gross": 1.0,
+      "text": "Ein Umschlag ohne Marke. Man hat es ihr in die Hand gegeben, vor allen Leuten."
+     },
+     {
+      "was": "perle",
+      "x": 14,
+      "y": 78,
+      "gross": 0.7,
+      "farbe": "c9d6dc",
+      "text": "Eine Fischschuppe. Sie hat es also auch später noch oft gelesen."
+     }
+    ],
+    "funde": [
+     {
+      "was": "schleifspur",
+      "x": 50,
+      "y": 74,
+      "gross": 1.4,
+      "dreh": 0,
+      "sicht": "lupe",
+      "id": "rand8",
+      "name": "Ein Zug, sehr gerade",
+      "text": "Das war keine Nagelschere. Jemand hat das Blatt in einem Zug gekürzt, und zwar unter dem ersten Satz."
+     },
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 36,
+      "gross": 1.2,
+      "sicht": "lupe",
+      "id": "eee7",
+      "name": "Das kleine e hängt",
+      "text": "Du kennst dieses e. Es saß an Maschine fünf, am Fenster. Dort saß Hedda Seidel."
+     },
+     {
+      "was": "durchdruck",
+      "x": 64,
+      "y": 56,
+      "gross": 1.1,
+      "sicht": "lupe",
+      "id": "strich7",
+      "name": "Was darunter anfing",
+      "text": "Am Rand sieht man noch die Spitzen einer zweiten Zeile. Man kann sie nicht lesen. Man sieht nur, dass es eine gab."
+     }
+    ],
+    "ende": "Mit dem Papier gearbeitet. So klingt es wie ein Verdacht. Wie der Satz weiterging, weiß heute nur noch, wer ihn abgeschnitten hat."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_warten7",
+   "art": "handgriff",
+   "titel": "Eine Souffleuse, die nicht flüstert",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Souffleuse, die nicht flüstert",
+    "auftrag": "Marlies stockt. Halte es aus.",
+    "handgriff": "befragen",
+    "person": "marlies",
+    "schritte": [
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 9,
+      "text": "Rosi, ich rufe an, weil …",
+      "zeilen": [
+       "Also. Weil …",
+       "Aus dem Telefon: „Sind Sie noch da?“",
+       "Ihre Lippen machen ein lautloses „Bitte“."
+      ],
+      "antwort": "Du holst Luft, und hundertelf Leute hören es. Marlies schüttelt ganz leicht den Kopf. Sie will es doch selbst sagen.",
+      "satz": "… weil Ihr Stuhl leer war."
+     }
+    ],
+    "satz": "Und weil ich niemanden gefragt habe, warum."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_finger7",
+   "art": "handgriff",
+   "titel": "Wer hat hier telefoniert?",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a7_finger"
+   ],
+   "szene": {
+    "titel": "Wer hat hier telefoniert?",
+    "auftrag": "Sichere die Abdrücke und vergleiche sie.",
+    "handgriff": "abdruck",
+    "ding": "telefon",
+    "farbe": "2b2a2e",
+    "pulver": "weiss",
+    "grund": "dielen",
+    "abdruecke": [
+     {
+      "x": 28,
+      "y": 66,
+      "person": "pfannstiel",
+      "id": "glasur7",
+      "name": "Ein Daumen mit Zuckerguss",
+      "text": "Herr Pfannstiel. In der Pause hat er seine Frau angerufen. „Er ruft an“, wird er gesagt haben. „Sie freut sich.“"
+     },
+     {
+      "x": 70,
+      "y": 34,
+      "person": "nachtradio",
+      "id": "ruhig7",
+      "name": "Ein Zeigefinger, sehr ruhig",
+      "text": "Schmal, aufrecht, ohne jede Eile. So einen hast du schon einmal gesehen. Im November, an einer Klebekante."
+     }
+    ],
+    "kartei": [
+     {
+      "id": "pfannstiel",
+      "name": "Pfannstiel",
+      "text": "Hatte Marmorkuchen"
+     },
+     {
+      "id": "can",
+      "name": "Can",
+      "text": "Hat Aufkleber"
+     },
+     {
+      "id": "sacht",
+      "name": "Hannelore Sacht",
+      "text": "Fasst nichts an, was tönt"
+     },
+     {
+      "id": "nachtradio",
+      "name": "Unbekannt",
+      "text": "Schwarzer Umschlag, November"
+     }
+    ],
+    "frage": "Zu wem gehört dieser Abdruck?",
+    "ende": "Fatma nimmt die Karte aus dem November und streicht „Unbekannt“ durch. Darunter schreibt sie: „Marcy Ellison.“ Dann sieht sie den Finger noch eine Weile an. „Ganz ruhig“, sagt sie. „Nur auf dem Etikett der Kassette hat ihr Stift gezittert.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kanne7",
+   "art": "handgriff",
+   "titel": "Fragen. Und dann warten.",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Fragen. Und dann warten.",
+    "auftrag": "So steht es bei Lenz auf der letzten Seite.",
+    "handgriff": "befragen",
+    "person": "marlies",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Sie hat ein Datum gesagt. Und jetzt wollen Sie wissen, was da war.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "traurig",
+        "text": "„Was war am achtzehnten Juli, Marlies?“",
+        "antwort": "„Danke“, sagt sie. „Sie haben wirklich gefragt.“ Sie stellt die Tasse ab, damit sie nicht klappert."
+       },
+       {
+        "gut": 1,
+        "miene": "freundlich",
+        "text": "„Sie müssen es mir nicht sagen.“",
+        "antwort": "„Doch“, sagt sie. „Genau das hat Lenz auch immer gesagt. Mit den Augen. Und dann musste ich nicht.“"
+       },
+       {
+        "gut": 0,
+        "miene": "erschrocken",
+        "text": "„Da ist also noch eine Lüge.“",
+        "antwort": "Sie zuckt zusammen. „Eine Lüge hat Wörter“, sagt sie. „Ich hatte gar keine.“"
+       }
+      ]
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Lenz war in Florida. Es war mitten in der Nacht, und auf einmal …",
+      "zeilen": [
+       "Der Kaffee ist aber stark geworden. Finden Sie nicht?",
+       "Can ist so laut mit den Tellern. Soll ich mal nachsehen?",
+       "Sagen Sie doch etwas. Bitte."
+      ],
+      "antwort": "„Ja, genau“, sagt sie sofort und erzählt dir vom Wetter in Florida. Es ist dort sehr feucht. Du kennst diesen Trick. Es ist deiner.",
+      "satz": "… und auf einmal summt Lenz mir etwas vor. Vier Töne. „Kennen Sie das, Marlies? Hier pfeift das jemand.“"
+     }
+    ],
+    "satz": "Das andere Ende der Leitung, das bin ich."
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_druck",
+    "f_satz_sacht"
+   ],
+   "zeilen": [],
+   "gibt": [
+    "f_ende"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_marlies7",
+   "text": "Marlies fragt nach dir. Geh in ihre Garderobe.",
+   "hilfen": [
+    "Herr Pfannstiel im Foyer weiß, wo es langgeht. Er weiß es sogar sehr ausführlich.",
+    "Die Künstlergarderobe liegt links hinter der Bühne. Du kannst durch den Saal gehen oder durch den Fundus."
+   ],
+   "wenn": [],
+   "fertig": [
+    "thema:marlies_bitten7"
+   ]
+  },
+  {
+   "id": "z_kasten7",
+   "text": "Sieh nach, ob jemand im Souffleurkasten sitzt.",
+   "hilfen": [
+    "Der Kasten steht vorn am Bühnenrand, genau in der Mitte. Hinter ihm brennt eine kleine Lampe."
+   ],
+   "wenn": [
+    "thema:marlies_bitten7"
+   ],
+   "fertig": [
+    "thema:sacht_beruf7"
+   ]
+  },
+  {
+   "id": "z_licht7",
+   "text": "Bitte Enzo um ein Licht, das nicht so ehrlich ist.",
+   "hilfen": [
+    "Der Lichtraum liegt rechts neben dem Saal. Enzo ist zum ersten Mal seit vierzig Jahren wieder an einem Pult.",
+    "Sprich mit Enzo und sieh dir dann das Lichtpult an."
+   ],
+   "wenn": [
+    "thema:marlies_bitten7"
+   ],
+   "fertig": [
+    "raetsel:r_licht7"
+   ]
+  },
+  {
+   "id": "z_zaehlen7",
+   "text": "Zähl die Leute.",
+   "hilfen": [
+    "Leute laufen herum. Etwas anderes hängt still. Merle steht schon davor."
+   ],
+   "wenn": [
+    "thema:marlies_bitten7"
+   ],
+   "fertig": [
+    "f_mantel"
+   ]
+  },
+  {
+   "id": "z_gong7",
+   "text": "Der Kasten ist besetzt, das Licht ist weich, und es sind hundertelf. Schlag den Pausengong.",
+   "hilfen": [
+    "Der Gong steht im Foyer, gleich neben der Saaltür. Er ist aus Bronze und hat schlechte Laune."
+   ],
+   "wenn": [
+    "raetsel:r_licht7",
+    "f_mantel",
+    "thema:sacht_beruf7"
+   ],
+   "fertig": [
+    "ereignis:akt1"
+   ]
+  },
+  {
+   "id": "z_karte7",
+   "text": "Sieh dir Karte sieben an. Sie liegt noch auf dem Pult.",
+   "hilfen": [
+    "Fatma steht schon davor und lässt niemanden heran. Dich schon.",
+    "Interessant ist nicht, was darauf steht. Interessant ist der Rand."
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "fertig": [
+    "a7_halb",
+    "f_bisse"
+   ]
+  },
+  {
+   "id": "z_weg7",
+   "text": "Marlies ist verschwunden. Finde sie, bevor die Pause um ist.",
+   "hilfen": [
+    "In ihrer Garderobe ist sie nicht, und an Walter kommt niemand ungesehen vorbei.",
+    "Cans Gerät lag am Bühnenrand und lief weiter, als der Vorhang fiel. Frag Can am Kuchen.",
+    "Hör dir die Schritte an. Danach geht die Tür zur Unterbühne auf."
+   ],
+   "wenn": [
+    "ereignis:karte7"
+   ],
+   "fertig": [
+    "f_nein"
+   ]
+  },
+  {
+   "id": "z_ende7",
+   "text": "Alle beenden den Satz anders. Wer kennt das richtige Ende?",
+   "hilfen": [
+    "Halt den Leuten Karte sieben hin und hör, was sie daraus machen. Vergiss niemanden, der sehr leise spricht.",
+    "Marlies drückt beim Schreiben fest auf. In ihrer Garderobe liegt noch der Block.",
+    "Wenn du zwei Mal dasselbe Ende hast, leg beides im Notizbuch zusammen."
+   ],
+   "wenn": [
+    "a7_halb"
+   ],
+   "fertig": [
+    "f_ende"
+   ]
+  },
+  {
+   "id": "z_hand7",
+   "text": "Wer hat geschnitten, und wer ließ den Vorhang fallen?",
+   "hilfen": [
+    "Herr Krall steht an den Hebeln. Er fällt keinen Vorhang, ohne dass es jemand will.",
+    "Kleine Schere, drei Bisse. Im Fundus wird genäht.",
+    "Das Buch der Souffleuse liegt unter der Bühne, auf dem Brett unter dem Kasten."
+   ],
+   "wenn": [
+    "a7_halb"
+   ],
+   "fertig": [
+    "f_schere",
+    "f_dach",
+    "f_gruen"
+   ]
+  },
+  {
+   "id": "z_sacht7",
+   "text": "Stell Hannelore Sacht zur Rede.",
+   "hilfen": [
+    "Sie sagt, sie habe ihren Einsatz verpasst. Du brauchst das Buch, die Schere und das Ende des Satzes.",
+    "Das Buch liegt auf dem Brett unter dem Kasten, die Schere hat Pia."
+   ],
+   "wenn": [
+    "f_ende"
+   ],
+   "fertig": [
+    "verhoer:v_sacht"
+   ]
+  },
+  {
+   "id": "z_rosi7",
+   "text": "Hannelore hat noch etwas in ihrem Kasten. Sieh es dir an.",
+   "hilfen": [
+    "Der Kasten selbst, vorn am Bühnenrand. Sie hat dir das Kissen hochgehoben."
+   ],
+   "wenn": [
+    "verhoer:v_sacht"
+   ],
+   "fertig": [
+    "ereignis:dose7"
+   ]
+  },
+  {
+   "id": "z_zurueck7",
+   "text": "Bring Marlies zurück auf die Bühne.",
+   "hilfen": [
+    "Sie sitzt noch auf der Matratze unter dem Brunnen."
+   ],
+   "wenn": [
+    "ereignis:zwoelf7"
+   ],
+   "fertig": [
+    "thema:marlies_kasten7"
+   ]
+  },
+  {
+   "id": "z_telefon7",
+   "text": "Stell ein rotes Telefon neben den Souffleurkasten und schließ es an.",
+   "hilfen": [
+    "Requisiten liegen auf der Seitenbühne, auf dem langen Tisch.",
+    "Herr Kubin hat neun Meter Verlängerung dabei. Er hat es extra erwähnt.",
+    "Wenn du beides hast, geh zum Souffleurkasten."
+   ],
+   "wenn": [
+    "thema:marlies_kasten7"
+   ],
+   "fertig": [
+    "m_leitung7"
+   ]
+  },
+  {
+   "id": "z_gong8",
+   "text": "Die Leitung steht. Schlag den Gong für den zweiten Teil.",
+   "hilfen": [
+    "Der Gong steht im Foyer. Dreimal, wie vorhin."
+   ],
+   "wenn": [
+    "m_leitung7"
+   ],
+   "fertig": [
+    "ereignis:akt2"
+   ]
+  },
+  {
+   "id": "z_fluestern7",
+   "text": "Du bist die Souffleuse. Flüstere Marlies das nächste Wort.",
+   "hilfen": [
+    "Sprich Marlies an und hör zu. Nur an einer Stelle je Runde kommt sie nicht weiter.",
+    "Was sie braucht, steht in deinem Notizbuch: was der Block noch weiß, zwei Wörter und ein Name."
+   ],
+   "wenn": [
+    "ereignis:akt2"
+   ],
+   "fertig": [
+    "verhoer:v_buehne"
+   ]
+  },
+  {
+   "id": "z_warten7",
+   "text": "Sie sucht nach einem Wort. Du hättest eins. Behalte es.",
+   "hilfen": [
+    "Steig in den Souffleurkasten und tu das Schwerste, was man dort tun kann."
+   ],
+   "wenn": [
+    "ereignis:anruf7"
+   ],
+   "fertig": [
+    "raetsel:r_warten7"
+   ]
+  },
+  {
+   "id": "z_radio7",
+   "text": "Trink Kaffee. Und hör, was das Nachtradio sagt.",
+   "hilfen": [
+    "Can steht mitten auf der Bühne neben dem kleinen Radio."
+   ],
+   "wenn": [
+    "ereignis:kaffee7"
+   ],
+   "fertig": [
+    "ereignis:radio7"
+   ]
+  },
+  {
+   "id": "z_donner7",
+   "text": "Ist sie im Haus? Finde es heraus, bevor die Lücke zu Ende ist.",
+   "hilfen": [
+    "Das Radio hinkt fünf Sekunden hinterher. Was hier laut ist, müsste man dort auch hören, wenn sie nah genug ist.",
+    "Unter der Bühne steht eine Truhe. Was darin liegt, hört man bis zum Bäcker.",
+    "Geh durch die Garderobe hinunter und mach die Truhe mit dem gebrauchten Donner auf."
+   ],
+   "wenn": [
+    "ereignis:radio7"
+   ],
+   "fertig": [
+    "ereignis:donner7"
+   ]
+  },
+  {
+   "id": "z_foyer7",
+   "text": "Schnell, ins Foyer! Das Münztelefon!",
+   "hilfen": [
+    "Das Münztelefon hängt links im Foyer, neben der Garderobe.",
+    "Sie hat etwas dagelassen. Und zum Wählen zieht man einen Handschuh aus."
+   ],
+   "wenn": [
+    "ereignis:donner7"
+   ],
+   "fertig": [
+    "a7_finger"
+   ]
+  },
+  {
+   "id": "z_kanne7",
+   "text": "Marlies hat noch eine zweite Kanne.",
+   "hilfen": [
+    "Sie sitzt allein auf der Bühne, am Backofen. Die anderen waschen im Foyer ab. Sehr gründlich.",
+    "Setz dich zu ihr an den Backofen. Frag, und dann warte. Danach gibt es noch eine Frage."
+   ],
+   "wenn": [
+    "a7_finger"
+   ],
+   "fertig": [
+    "a7_hedda"
+   ]
+  },
+  {
+   "id": "z_bericht7",
+   "text": "Schreib den Abend ins Dienstbuch.",
+   "hilfen": [
+    "Du hast alle Antworten im Notizbuch: wer geschnitten hat, womit, und wie der Satz wirklich zu Ende geht."
+   ],
+   "wenn": [
+    "wahl:hedda7=verziehen7|wahl:hedda7=bleibtoffen7"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "kasse",
+   "zeilen": [
+    "Hinter dem Fenster sitzt niemand. Es liegt nur ein Teller da und ein Schild: „Bitte ehrlich sein. Wir sind es auch, meistens.“"
+   ]
+  },
+  {
+   "id": "hollebett",
+   "zeilen": [
+    "Du klopfst auf die Decke. Es fliegen sofort Federn. Irgendwo in der Seitenbühne ruft jemand: „Hand weg, das ist mein Winter!“"
+   ]
+  },
+  {
+   "id": "backofen",
+   "zeilen": [
+    "Das Brot ist aus Holz. Trotzdem hat jemand hineingebissen. Es muss eine sehr gute Vorstellung gewesen sein."
+   ]
+  },
+  {
+   "id": "goldeimer",
+   "zeilen": [
+    "Ein Eimer Goldflitter, ein Eimer schwarze Watte. Auf dem goldenen steht: „Sparsam!“ Auf dem schwarzen steht: „Bitte.“"
+   ]
+  },
+  {
+   "id": "kulissenkiste",
+   "zeilen": [
+    "Ein Mond, zwei Gewitter und ein Regenbogen, bei dem das Blau fehlt. Auf dem Zettel steht: „Blau ist alle. Blau ist immer alle.“"
+   ]
+  },
+  {
+   "id": "unterkiste_1",
+   "zeilen": [
+    "Eine Truhe voll Blech. „Donner, gebraucht“, steht darauf. „Klingt wie neu. Bitte nur auf Zeichen, man hört ihn bis zum Bäcker.“"
+   ]
+  },
+  {
+   "id": "fundustruhe",
+   "zeilen": [
+    "Neunzehn Bärte, nach Charakter sortiert. Zwischen „gütig“ und „verschlagen“ liegt nur ein Kamm."
+   ]
+  },
+  {
+   "id": "stange_2",
+   "zeilen": [
+    "Räuberkostüme in vier Größen. In einer Tasche steckt eine Fahrkarte, Kinderermäßigung."
+   ]
+  },
+  {
+   "id": "foyeruhr",
+   "zeilen": [
+    "Sie geht genau. Herr Pfannstiel hat trotzdem ein Schild daran gehängt: „Diese Uhr ist keine Kritik an der Länge der Stücke.“"
+   ]
+  },
+  {
+   "id": "marktbank",
+   "zeilen": [
+    "Du wischst den Schnee von der Lehne. Darunter ist eingeritzt: „Hier hat Romeo auf den Bus gewartet.“"
+   ]
+  },
+  {
+   "id": "filterregal",
+   "zeilen": [
+    "Farbige Folien, alle beschriftet. „Morgenrot“, „Mondnacht“, „Verdacht“. Verdacht ist grün."
+   ]
+  },
+  {
+   "id": "unter_tuer",
+   "zeilen": [
+    "Die Tür zur Unterbühne. Sie klemmt noch immer, aber sie hat jetzt Respekt."
+   ],
+   "fehlt": [
+    "Die Tür zur Unterbühne klemmt. Man muss sie anheben und dabei wirklich hineinwollen. So sehr willst du gerade noch nicht."
+   ],
+   "zu": [
+    "raetsel:r_schritte7"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "akt1",
+   "zeilen": [
+    "Das Licht im Saal geht aus. Vor dem gemalten Himmel steht ein Pult im Nachmittag. Marlies kommt herein, mit sehr kleinen Schritten. Sie legt ihre Karten auf das Pult und macht das Band ab.",
+    {
+     "wer": "marlies",
+     "text": "Guten Abend. Mein Name ist Marlies Engel. Ich bin einundneunzig, und ich lese alles vom Zettel ab. Bitte erschrecken Sie nicht, wenn ich umblättere."
+    },
+    "Sie blättert um. Hundertelf Leute erschrecken. Dann lachen sie.",
+    {
+     "wer": "marlies",
+     "text": "Meine erste Ansage hat neun Sekunden gedauert. Sieben davon habe ich gelächelt. In den anderen zwei habe ich das Programm von Dienstag vorgelesen. Es war Mittwoch."
+    },
+    "Sie erzählt von dem Wort „unterdessen“, vor dem sie sich fürchtet. Von einem Herrn aus Kassel, der jeden Sonntag schrieb, ihre Haare seien schön. Und von einem Besen, vor dem sie geübt hat, weil er nie lachte.",
+    "Einmal bleibt sie hängen. Aus dem Kasten kommt ein Flüstern, nicht lauter als ein Blatt. Marlies nickt nach unten und findet ihr Wort.",
+    "Neben dir sagt Can leise: „Sie ist gut. Sie ist richtig gut!“ Walter nickt. Er nickt seit einer halben Stunde."
+   ],
+   "wenn": [
+    "m_gong"
+   ],
+   "titel": "Erster Teil",
+   "zu": [
+    13.5,
+    10.5
+   ],
+   "personen": {
+    "marlies": "am_lesepult",
+    "sacht": [
+     17.5,
+     5.5
+    ],
+    "fatma": [
+     12.5,
+     10.5
+    ],
+    "can": [
+     14.5,
+     10.5
+    ],
+    "merle": [
+     11.5,
+     10.5
+    ],
+    "walter": [
+     10.5,
+     10.5
+    ],
+    "kubin": [
+     19.5,
+     10.5
+    ],
+    "hopf": [
+     17.5,
+     12.5
+    ],
+    "pfannstiel": "an_der_saaltuer",
+    "milo": [
+     26.5,
+     2.5
+    ],
+    "pia": [
+     22.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "karte7",
+   "zeilen": [
+    {
+     "wer": "marlies",
+     "text": "Am fünfundzwanzigsten Januar neunzehnhunderteinundsechzig habe ich am Abend vor vierzehn Millionen Menschen gesprochen, ganz ohne Zettel. Davon stand viel in der Zeitung. Heute möchte ich Ihnen erzählen, was ich an dem Nachmittag gemacht habe."
+    },
+    "Es ist sehr still. Sogar Platz dreizehn quietscht nicht. Marlies legt Karte sechs zur Seite.",
+    {
+     "wer": "marlies",
+     "text": "Am fünfundzwanzigsten Januar habe ich einen Umschlag in Veras Garderobe gelegt. Ich wusste,"
+    },
+    "Sie hört auf. Sie dreht die Karte um. Hinten steht nichts. Sie greift nach der nächsten. Die ist himmelblau und leer. Die übernächste auch.",
+    "Sie sieht zum Souffleurkasten hinunter. Hundertelf Leute sehen zum Souffleurkasten hinunter. Dort brennt die kleine Lampe. Und niemand flüstert.",
+    {
+     "wer": "marlies",
+     "text": "Ich wusste,"
+    },
+    "Eins. Zwei. Drei. Dann fällt der Vorhang, und davor fängt es an zu schneien.",
+    {
+     "wer": "pfannstiel",
+     "text": "Der Intendant springt auf! Er fasst sich ans Herz. Meine Damen und Herren: zwanzig Minuten Pause! Es gibt Kuchen!"
+    },
+    "Um dich herum fangen alle gleichzeitig an zu reden. Und jeder beendet den Satz. Man kann gar nicht anders."
+   ],
+   "wenn": [
+    "ereignis:akt1"
+   ],
+   "titel": "Karte sieben",
+   "zu": [
+    13.5,
+    10.5
+   ],
+   "wahl": {
+    "frage": "„Ich wusste,“ Wie geht der Satz in deinem Kopf weiter?",
+    "optionen": [
+     {
+      "id": "schlimm7",
+      "text": "„… was darin war.“",
+      "zeilen": [
+       "Du erschrickst über dich selbst. Es hat nicht einmal eine Sekunde gedauert. Du kennst sie seit Wochen, du magst sie, und trotzdem hat dein Kopf sofort das Schlimmste genommen. Es passte am besten."
+      ],
+      "gibt": [
+       "g_th_schlimm"
+      ]
+     },
+     {
+      "id": "gut7",
+      "text": "„… nicht, was darin war.“",
+      "zeilen": [
+       "Das wird es sein. Es muss so sein. Dann fällt dir auf, dass sie so nicht angefangen hat. Du hast ihr den Satz gerade umgeschrieben, aus lauter Freundlichkeit."
+      ],
+      "gibt": [
+       "g_th_gut"
+      ]
+     },
+     {
+      "id": "offen7",
+      "text": "Gar nicht. Du lässt ihn offen.",
+      "zeilen": [
+       "Das ist schwerer, als es klingt. Der Satz steht in deinem Kopf wie eine Tür im Winter. Es zieht. Aber du machst sie nicht zu."
+      ],
+      "gibt": [
+       "g_th_offen"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "marlies": null,
+    "sacht": "am_kasten",
+    "fatma": "am_lesepult",
+    "can": "am_kuchen",
+    "merle": "im_mittelgang",
+    "walter": "am_foyersofa",
+    "kubin": [
+     9.5,
+     20.5
+    ],
+    "hopf": "am_stehtisch",
+    "pfannstiel": "foyermitte",
+    "krall": "an_den_hebeln",
+    "milo": "seitenmitte",
+    "pia": "fundusmitte",
+    "enzo": "am_lichtpult"
+   }
+  },
+  {
+   "id": "unten7",
+   "zeilen": [
+    "Du spulst zurück und hörst es noch einmal. Holz, Schnee, Teppich, Stein, eine Stiege. Und zum Schluss Sand, sehr langsam, und dann ein Seufzer. Du sitzt genau darüber.",
+    "Im Foyer ruft Herr Pfannstiel: „Er sieht auf die Uhr! Noch zehn Minuten!“ Jemand fragt, ob es noch Marmorkuchen gibt."
+   ],
+   "wenn": [
+    "raetsel:r_schritte7"
+   ],
+   "titel": "Sand am Ende",
+   "personen": {
+    "marlies": "unter_dem_brunnen"
+   }
+  },
+  {
+   "id": "dose7",
+   "zeilen": [
+    "Frau Sacht stellt eine Brotdose auf den Rand des Kastens. Darin liegen ein halbes Käsebrot und fünf himmelblaue Karten, mit Küchengarn verschnürt.",
+    {
+     "wer": "sacht",
+     "text": "Ungelesen. Ich wollte es nicht wissen. Nein. Ich wollte es so sehr wissen, dass ich sie verschnürt habe."
+    },
+    "Karte acht liegt obenauf. Du legst sie mit dem Gesicht nach unten daneben. Die ist nicht für euch."
+   ],
+   "wenn": [
+    "a7_zeugnis"
+   ],
+   "gibt": [
+    "a7_rosi",
+    "f_zwoelf"
+   ],
+   "titel": "Eine Brotdose",
+   "wahl": {
+    "frage": "Wer liest Karte neun?",
+    "optionen": [
+     {
+      "id": "sieliest7",
+      "text": "Hannelore soll sie selbst lesen",
+      "zeilen": [
+       "Sie liest mit den Lippen, ohne Ton. Erst beim zweiten Satz kommt ihre Stimme dazu. „Ihr Stuhl war leer, und ich habe gedacht, sie heiratet. Das denkt man, wenn man nicht fragen will. Sie hieß Rosi Sacht.“ Sie legt den Finger auf den Namen. „Sie hat ihn richtig geschrieben“, sagt sie. „Das macht sonst keiner.“"
+      ],
+      "gibt": [
+       "g_th_sie_liest"
+      ]
+     },
+     {
+      "id": "ichlese7",
+      "text": "Du liest sie ihr vor, leise",
+      "zeilen": [
+       "Zum ersten Mal in achtunddreißig Jahren flüstert jemand Hannelore Sacht etwas zu. „Ihr Stuhl war leer, und ich habe gedacht, sie heiratet. Das denkt man, wenn man nicht fragen will. Sie hieß Rosi Sacht.“ Sie hört zu, mit geschlossenen Augen. „Danke“, sagt sie. „So ist das also. Von der anderen Seite.“"
+      ],
+      "gibt": [
+       "g_th_ich_lese"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "zwoelf7",
+   "zeilen": [
+    "Ganz unten liegt Karte zwölf. Es stehen nur zwei Zeilen darauf und eine Telefonnummer, dreimal unterstrichen.",
+    {
+     "wer": "sacht",
+     "text": "„Jetzt rufe ich jemanden an. Bitte bleiben Sie sitzen, bis jemand abhebt.“"
+    },
+    "Sie dreht die Karte um. Hinten steht, ganz klein: „Vor allen. So wie damals.“",
+    {
+     "wer": "sacht",
+     "text": "Das ist unsere Nummer. Vom zweiten Telefon."
+    },
+    "Vom Foyer her ruft Herr Pfannstiel, es seien noch fünf Minuten, aber gefühlte zwei."
+   ],
+   "wenn": [
+    "wahl:dose7=sieliest7|wahl:dose7=ichlese7"
+   ],
+   "titel": "Karte zwölf"
+  },
+  {
+   "id": "akt2",
+   "zeilen": [
+    "Der Vorhang geht auf. Der Papierschnee liegt noch da, niemand hat gefegt. Marlies kommt herein, mit etwas größeren Schritten als vorhin. Sie zeigt dem Saal ihre leeren Hände.",
+    {
+     "wer": "marlies",
+     "text": "Guten Abend, noch einmal. Ich habe keine Karten mehr. Ab jetzt ist also alles nicht geübt."
+    },
+    "In Reihe eins sitzt Hannelore Sacht im hellen Licht. Ihre Hände liegen im Schoß und wissen nicht, was sie dort sollen.",
+    "Im Kasten sitzt du. Das Kissen ist noch warm. Von hier unten sieht man vor allem Schuhe. Die von Marlies zittern ein bisschen."
+   ],
+   "wenn": [
+    "m_gong8"
+   ],
+   "titel": "Zweiter Teil",
+   "zu": "am_kasten",
+   "personen": {
+    "marlies": "am_lesepult",
+    "sacht": "vor_reihe_eins",
+    "fatma": [
+     12.5,
+     10.5
+    ],
+    "can": [
+     14.5,
+     10.5
+    ],
+    "merle": [
+     11.5,
+     10.5
+    ],
+    "walter": [
+     10.5,
+     10.5
+    ],
+    "kubin": [
+     19.5,
+     10.5
+    ],
+    "hopf": [
+     17.5,
+     12.5
+    ],
+    "pfannstiel": "an_der_saaltuer",
+    "milo": [
+     26.5,
+     2.5
+    ],
+    "pia": [
+     22.5,
+     4.5
+    ],
+    "krall": "an_den_hebeln"
+   }
+  },
+  {
+   "id": "anruf7",
+   "zeilen": [
+    "Die Wählscheibe schnurrt. Bei jeder Ziffer zählt der Saal leise mit. Dann tutet es, einmal. Weiter kommt es nicht.",
+    {
+     "wer": "rosi",
+     "text": "Das ist das zweite Telefon."
+    },
+    {
+     "wer": "marlies",
+     "text": "Ich weiß. Hier ist Marlies Engel. Ich war die Ansagerin."
+    },
+    {
+     "wer": "rosi",
+     "text": "Die mit den Haaren."
+    },
+    "Hundertelf Leute halten sich die Hand vor den Mund.",
+    {
+     "wer": "marlies",
+     "text": "Ja. Rosi, ich rufe an, weil …"
+    },
+    "Sie bleibt hängen. Diesmal gibt es dafür kein Papier, nirgends."
+   ],
+   "wenn": [
+    "verhoer:v_buehne"
+   ],
+   "titel": "Das zweite Telefon"
+  },
+  {
+   "id": "rosi7",
+   "zeilen": [
+    "In Reihe eins presst Hannelore die Lippen zusammen, dass sie weiß werden. Sie hat auch nichts gesagt. Es war die schwerste Stille ihres Lebens.",
+    "Es rauscht in der Leitung. Irgendwo tickt eine Küchenuhr.",
+    {
+     "wer": "rosi",
+     "text": "Ich hätte es Ihnen gesagt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Ja. Das ist ja das Schlimme."
+    },
+    {
+     "wer": "rosi",
+     "text": "Sind da Leute?"
+    },
+    {
+     "wer": "marlies",
+     "text": "Hundertelf."
+    },
+    {
+     "wer": "rosi",
+     "text": "So viele waren es bei mir auch. Im großen Studio. Sie haben zugesehen, wie ich meine Tasche packe."
+    },
+    {
+     "wer": "marlies",
+     "text": "Dann sollen sie jetzt zuhören. Meine Damen und Herren: Rosi Sacht hat kein Blatt aus dem Haus getragen. Niemand hat sie gefragt. Ich auch nicht. Es tut mir leid, Rosi."
+    },
+    "In Reihe eins steht jemand auf. Zum ersten Mal an diesem Abend muss sich niemand vorbeugen.",
+    {
+     "wer": "sacht",
+     "text": "Mama! Ich habe ihr den Satz abgeschnitten! Mit einer Nagelschere!"
+    },
+    {
+     "wer": "rosi",
+     "text": "Hannelore? Kind, du bist ja laut!"
+    },
+    "Der Saal lacht und weint durcheinander. Walter nickt. Er hat gar nicht mehr aufgehört.",
+    {
+     "wer": "rosi",
+     "text": "Ich lege jetzt auf. Sonst tropft es, und das Telefon ist noch neu."
+    },
+    "Enzo zieht den mittleren Regler herunter. Es wird dunkel, eine ganze Minute lang. Niemand klatscht. Man hört hundertelf Leute atmen und irgendwo ein Tuch. Dann kommt der Nachmittag zurück, und sie stehen alle."
+   ],
+   "wenn": [
+    "raetsel:r_warten7"
+   ],
+   "gibt": [
+    "a7_zeugen"
+   ],
+   "titel": "Bis jemand abhebt",
+   "wahl": {
+    "frage": "Hannelore hält den schwarzen Umschlag hoch. „Was melden wir denen?“",
+    "optionen": [
+     {
+      "id": "erfuellt7",
+      "text": "„Erfüllt. Sie haben nicht geflüstert.“",
+      "zeilen": [
+       "Sie überlegt. „Nein“, sagt sie dann, und zwar so, dass man es noch in Reihe sieben hört. „Das habe ich wirklich nicht.“ Sie schreibt es auf die Karte und setzt einen Punkt dahinter. Es ist ein sehr großer Punkt."
+      ],
+      "gibt": [
+       "g_th_erfuellt"
+      ]
+     },
+     {
+      "id": "nichterfuellt7",
+      "text": "„Nicht erfüllt. Heute hat jemand den ganzen Satz gehört.“",
+      "zeilen": [
+       "Hannelore dreht die Karte um. „Dann schreibe ich hinten drauf, wie er weitergeht“, sagt sie. „Damit die es auch einmal erfahren.“ Sie schreibt lange. Die Karte reicht gerade so."
+      ],
+      "gibt": [
+       "g_th_nicht_erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kaffee7",
+   "zeilen": [
+    "Der Saal ist leer. Fast leer: Eure Leute sitzen zwischen Apfelbaum und Federbett auf umgedrehten Eimern. Marlies schenkt Kaffee ein. Aus der ersten Kanne, darauf achtet sie.",
+    "Enzo steht vor ihr und zieht etwas aus der Brusttasche. Eine Fahrkarte aus fester Pappe, einfache Fahrt nach Hamburg.",
+    {
+     "wer": "enzo",
+     "text": "Sie gilt noch. Ich hab beim Bahnhof angerufen. Die haben gelacht, und dann haben sie Ja gesagt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Fahren wir im Frühling? Im Winter sieht das Meer nur aus wie eine Ansage."
+    },
+    {
+     "wer": "enzo",
+     "text": "Ich nehm die Lampe mit."
+    },
+    "Can stellt das kleine Radio auf den Backofen. „Donnerstag“, sagt er. „Die Dame vom Nachtradio. Mal hören, was sie zu uns sagt.“"
+   ],
+   "wenn": [
+    "wahl:rosi7=erfuellt7|wahl:rosi7=nichterfuellt7"
+   ],
+   "titel": "Elf Uhr, auf der Bühne",
+   "zeit": "nacht",
+   "zu": "buehnenmitte",
+   "personen": {
+    "marlies": "am_ofen",
+    "enzo": [
+     19.5,
+     3.5
+    ],
+    "sacht": [
+     14.5,
+     3.5
+    ],
+    "can": "buehnenmitte",
+    "fatma": "am_brunnen",
+    "merle": "am_apfelbaum",
+    "walter": [
+     11.5,
+     3.5
+    ],
+    "kubin": "am_hollebett",
+    "pfannstiel": "am_lesepult",
+    "krall": "an_den_hebeln",
+    "pia": "an_den_requisiten",
+    "milo": null,
+    "hopf": null
+   }
+  },
+  {
+   "id": "radio7",
+   "zeilen": [
+    {
+     "wer": "band",
+     "text": "Guten Abend, ihr Nachteulen. Bei euch ist Donnerstag. Bei mir ist noch Mittwoch, und ich trinke Tee."
+    },
+    {
+     "wer": "band",
+     "text": "Aufgabe fünfundneunzig ist unterwegs. Ob jemand sie erfüllt, weiß ich nicht. Ihr wisst es schon. Ihr seid mir immer einen Tag voraus."
+    },
+    {
+     "wer": "band",
+     "text": "Um zwanzig nach elf bin ich drei Minuten still. Wer etwas sagen möchte, ruft an. Ich höre zu. Nur eben später."
+    },
+    "Die Uhr im Foyer schlägt nicht, sie hüstelt nur. Zwanzig nach elf. Es klickt.",
+    {
+     "wer": "nachtradio",
+     "text": "Guten Abend. Bin ich drin? Ich rufe hier zum ersten Mal an."
+    },
+    "Marlies stellt die Kanne ab. Can macht den Mund auf und lässt ihn so.",
+    {
+     "wer": "can",
+     "text": "Das ist sie. Sie ruft bei sich selbst an!"
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Ich war heute im Theater. Jemand hat einen Satz gesagt, bis zum Punkt. Ich sammle Sätze. So einen hatte ich noch nicht."
+    },
+    "Es ist kein Studio. Man hört einen großen, leeren Raum. Und eine Uhr, die leise hüstelt."
+   ],
+   "wenn": [
+    "m_radio7"
+   ],
+   "titel": "Nachtradio, vom Band"
+  },
+  {
+   "id": "donner7",
+   "zeilen": [
+    "Du bist schon wieder oben, als es still wird. Alle sehen das kleine Radio an. Eins. Zwei. Drei. Vier. Fünf.",
+    "Im Radio donnert es.",
+    {
+     "wer": "nachtradio",
+     "text": "Oh."
+    },
+    "Dann lacht sie. Du hast sie noch nie lachen hören. Es klingt viel jünger als der Rest.",
+    {
+     "wer": "nachtradio",
+     "text": "Das hat noch niemand gemacht. Dann muss ich mich jetzt beeilen. Ich habe etwas dagelassen. Es ist ganz. Ich habe das noch nie getan, und mir ist ein wenig schwindlig."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Und etwas für die Dame in Himmelblau. Am achtzehnten Juli neunzehnhundertsechsundachtzig hat jemand vier Töne in ein Telefon gesummt. Ich habe nur das eine Ende gehört."
+    },
+    "Es klackt. Aufgelegt hat sie nicht. Man hört, wie ein Hörer an einer Wand schwingt, langsam und immer langsamer. Dann ist wieder Mittwoch, und die Stimme vom Band sagt freundlich: „Danke. Das war schön. Glaube ich.“",
+    "Marlies hat ihre Tasse abstellen wollen. Sie hat die Untertasse verfehlt."
+   ],
+   "wenn": [
+    "m_donner7"
+   ],
+   "gibt": [
+    "a7_luecke",
+    "a7_im_haus"
+   ],
+   "titel": "Fünf Sekunden",
+   "zu": "buehnenmitte"
+  },
+  {
+   "id": "allein7",
+   "zeilen": [
+    "Enzo sieht zur Bühne, dann zu den anderen. „Im Foyer steht noch Geschirr“, sagt er. Es sind zwei Teller. Sechs Leute gehen sie abwaschen."
+   ],
+   "wenn": [
+    "a7_finger"
+   ],
+   "titel": "Sie lassen euch allein",
+   "personen": {
+    "marlies": "am_ofen",
+    "enzo": "am_kuchen",
+    "can": "am_stehtisch",
+    "fatma": "am_telefon",
+    "merle": "an_der_garderobe",
+    "walter": "am_foyersofa",
+    "kubin": [
+     20.5,
+     20.5
+    ],
+    "sacht": "foyermitte",
+    "pfannstiel": "an_der_kasse"
+   }
+  },
+  {
+   "id": "hedda7",
+   "zeilen": [
+    "Es ist so still, dass man den Papierschnee hört. Er rutscht vom Dach des Brunnens.",
+    {
+     "wer": "marlies",
+     "text": "Ich besuche sie. Donnerstags, im Haus am Hang. Sie fragt nie, warum ich so spät gekommen bin. Sie fragt nur, ob ich den Kaffee mitgebracht habe."
+    },
+    {
+     "wer": "marlies",
+     "text": "Wir fahren hin, Sie und ich. Aber nicht heute. Erst Lenz. Sie müssen erst wissen, was Lenz dort gesehen hat. Sonst fragen Sie das Falsche."
+    },
+    "Sie wartet. Sie hat die Hände auf dem Tisch, mit den Handflächen nach oben."
+   ],
+   "wenn": [
+    "a7_hedda"
+   ],
+   "titel": "Das letzte Licht",
+   "wahl": {
+    "frage": "Was sagst du zu ihr?",
+    "optionen": [
+     {
+      "id": "verziehen7",
+      "text": "„Danke, dass Sie es mir gesagt haben.“",
+      "zeilen": [
+       "Sie nickt, sehr oft und sehr klein. „Lenz hätte jetzt gesagt: Der Kaffee ist gut“, sagt sie. „Mehr nicht. Und dann hätten wir beide gewusst, dass es schlimm war. So ist es besser. So weiß man, woran man ist.“"
+      ],
+      "gibt": [
+       "g_marlies_verziehen"
+      ]
+     },
+     {
+      "id": "bleibtoffen7",
+      "text": "„Darüber muss ich noch nachdenken.“",
+      "zeilen": [
+       "„Ja“, sagt Marlies. „Bitte. Tun Sie das.“ Sie gießt dir nach. „Das ist das Freundlichste, was mir heute jemand gesagt hat. Die anderen waren alle gleich fertig damit.“"
+      ],
+      "gibt": [
+       "g_marlies_offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mappe7",
+   "zeilen": [
+    "Marlies spült die Tassen im Brunnen. Das Wasser ist echt, darauf hat Herr Krall bestanden. Dann holt sie eine Mappe aus ihrer Handtasche. Sie ist gelb und ein bisschen wellig, als wäre sie einmal nass geworden.",
+    {
+     "wer": "marlies",
+     "text": "„Blue Palm.“ Die letzte von Lenz. Ich habe sie heute mitgenommen, damit ich nicht kneifen kann. Wenn Sie fertig sind, kochen wir wieder Kaffee."
+    },
+    "Am Rand der Bühne bleibt sie stehen. Der Saal ist dunkel. Hundertelf leere Stühle sehen sie an.",
+    {
+     "wer": "marlies",
+     "text": "Das war das Programm für heute."
+    },
+    "Aus dem Souffleurkasten flüstert jemand: „Gute …“ Sie wartet einen Augenblick.",
+    {
+     "wer": "marlies",
+     "text": "Nacht."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Die nächste Mappe",
+   "zu": "buehnenmitte"
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, Donnerstag",
+  "saetze": [
+   "Karte sieben wurde gekürzt mit {womit}. Geschnitten hat {wer}.",
+   "Den Vorhang ließ {vorhang} fallen, auf ein Zeichen aus dem Kasten.",
+   "Hinter dem Komma stand: {satz}.",
+   "Um zwanzig nach elf stand Marcy Ellison {wo}."
+  ],
+  "hilfen": [
+   "Drei kleine Bisse und goldenes Garn.",
+   "Wer an den Hebeln steht, lässt auch den Vorhang fallen.",
+   "Fünf Sekunden später hat es im Radio gedonnert."
+  ],
+  "luecken": {
+   "womit": {
+    "liste": "werkzeuge",
+    "wort": 1
+   },
+   "wer": {
+    "liste": "taeter",
+    "wort": 2
+   },
+   "vorhang": {
+    "liste": "hebel",
+    "wort": 0
+   },
+   "satz": {
+    "liste": "enden",
+    "wort": 1
+   },
+   "wo": {
+    "liste": "orte7",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "werkzeuge": [
+    {
+     "text": "der Kontorschere"
+    },
+    {
+     "text": "einer Nagelschere"
+    },
+    {
+     "text": "der Schneemaschine"
+    }
+   ],
+   "taeter": [
+    {
+     "text": "Frau Hopf"
+    },
+    {
+     "text": "Pechmarie"
+    },
+    {
+     "text": "Hannelore Sacht"
+    }
+   ],
+   "hebel": [
+    {
+     "text": "Herr Krall"
+    },
+    {
+     "text": "der Wind"
+    },
+    {
+     "text": "Marlies Engel"
+    }
+   ],
+   "enden": [
+    {
+     "text": "was darin war"
+    },
+    {
+     "text": "dass er offen war"
+    },
+    {
+     "text": "gar nichts davon"
+    }
+   ],
+   "orte7": [
+    {
+     "text": "im Studio auf der Tannenhöhe"
+    },
+    {
+     "text": "in Florida"
+    },
+    {
+     "text": "im Foyer am Münztelefon"
+    }
+   ]
+  },
+  "wenn": [
+   "wahl:hedda7=verziehen7|wahl:hedda7=bleibtoffen7"
+  ]
+ }
+}

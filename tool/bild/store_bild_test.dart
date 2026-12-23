@@ -69,9 +69,12 @@ void main() {
     });
     motiv('geschichte', (w) => w.geschichte('gewoelbe', bis: 'gewoelbe_05'));
     motiv('verhoer', (w) async {
-      final dauer = await w.verhoer('ravensmoor_01');
-      await w.t.tap(w.gelogen, warnIfMissed: false);
-      await w.laufe(dauer * 0.5);
+      await w.verhoer('ravensmoor_01', hand: verhoerHand);
+      for (var i = 0; i <= 12; i++) {
+        await w.zieheBeweis('f_stiefel', i / 12);
+        await w.laufe(const Duration(milliseconds: 25));
+      }
+      await w.laufe(const Duration(milliseconds: 300));
     });
     motiv('wand', (w) => w.wand('nachtexpress_02', 'f_bett', 'f_holz', mitte: 'ne_schluessel', blick: geraet == 'handy' ? 0.74 : 1.05, ohne: const {'ne_leuchter', 'f_laterne', 'f_gong', 'f_gewicht', 'f_passt_nicht', 'f_mappe', 'f_strom'}));
     motiv('scheibe', (w) => w.raetsel('ravensmoor_04', RaetselArt.scheibe));

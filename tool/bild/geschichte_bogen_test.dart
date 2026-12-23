@@ -12,12 +12,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/entscheidung.dart';
+import 'package:mordakte/ermittlung/block.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
 import 'package:mordakte/ermittlung/fundstelle.dart';
 import 'package:mordakte/ermittlung/gespraech.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/ermittlung/rueckblick.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
@@ -59,6 +61,17 @@ void main() {
       final rahmen = GlobalKey();
       final meta = MetaStore.memory()..name = 'Ben';
 
+      Future<void> bildJetzt(String seite) async {
+        await t.runAsync(() async {
+          final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+          final png = await b.toByteData(format: ui.ImageByteFormat.png);
+          File('build/bild/geschichte/${name}_$seite.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
+          b.dispose();
+        });
+      }
+
       Future<void> bild(String seite, WidgetBuilder bauer, {double rollen = 0, Future<void> Function()? vorher}) async {
         if (!will(seite)) return;
         await t.pumpWidget(const SizedBox.shrink());
@@ -77,14 +90,7 @@ void main() {
           await t.drag(find.byType(RollFlaeche).last, Offset(0, -rollen), warnIfMissed: false);
         }
         await t.pump(const Duration(milliseconds: 400));
-        await t.runAsync(() async {
-          final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
-          final png = await b.toByteData(format: ui.ImageByteFormat.png);
-          File('build/bild/geschichte/${name}_$seite.png')
-            ..createSync(recursive: true)
-            ..writeAsBytesSync(png!.buffer.asUint8List());
-          b.dispose();
-        });
+        await bildJetzt(seite);
         for (Object? f = t.takeException(); f != null; f = t.takeException()) {
           debugPrint('$name $seite: $f');
         }
@@ -131,7 +137,7 @@ void main() {
           );
 
       Widget lesung(String id, List<Zeile> zeilen, {String? titel, List<Fakt> neu = const []}) =>
-          Lesung(titel: titel, zeilen: zeilen, neu: neu, sprecher: (w) => sprecher(id, w), ich: ich(id), onFertig: () {});
+          Lesung(titel: titel, zeilen: zeilen, neu: neu, sprecher: (w) => sprecher(id, w), ich: ich(id), onFertig: () {}, quelle: (f) => (wer: switch (herkunftVon(kapitel[id]!.kapitel)[f.id]?.person) { null => null, final p => sprecher(id, p) }, wo: herkunftVon(kapitel[id]!.kapitel)[f.id]?.stelle));
 
       Future<void> tippe(int mal) async {
         for (var i = 0; i < mal; i++) {
@@ -148,7 +154,22 @@ void main() {
       await bild('vorspann', vor('siegel_03', (_) => lesung('siegel_03', siegel.vorspann, titel: siegel.titel)));
       await bild('lesung1', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(1));
       await bild('lesung2', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(2));
-      await bild('funde', vor('siegel_03', (_) => lesung('siegel_03', const [], neu: voll.notizbuch.take(3).toList())));
+      {
+        final notizen = stand('ravensmoor_01').notizbuch;
+        Fakt von(FaktArt a, [bool blatt = false]) => notizen.firstWhere((f) => f.art == a && f.zeilen.isNotEmpty == blatt);
+        final funde = [von(FaktArt.ding), von(FaktArt.aussage), von(FaktArt.schrift, true), von(FaktArt.gedanke)];
+        for (final (i, f) in funde.indexed) {
+          await bild('funde_$i', vor('ravensmoor_01', (_) => lesung('ravensmoor_01', const [], neu: [f, if (i == 0) ...funde.skip(1)])));
+        }
+        await bild('funde_flug', vor('ravensmoor_01', (_) => lesung('ravensmoor_01', const [], neu: funde)), vorher: () async {
+          await t.tap(find.text('Weiter'));
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 120));
+          await bildJetzt('funde_flug_a');
+          await t.pump(const Duration(milliseconds: 100));
+          await bildJetzt('funde_flug_b');
+        });
+      }
       for (final (i, id) in ['siegel_03', 'ravensmoor_01', 'ravensmoor_09', 'schlosskeller_03'].indexed) {
         final k = kapitel[id]!.kapitel;
         // Einmal ganz am Anfang, sonst mit allem, was man wissen kann.
@@ -174,9 +195,23 @@ void main() {
       for (final id in kapitel.keys) {
         final v = kapitel[id]!.kapitel.verhoere.firstOrNull;
         if (v == null) continue;
-        await bild('verhoer_$id', vor(id, (_) => VerhoerFenster(stand: stand(id, ganz: false), verhoer: v, sprecher: sprecher(id, v.person)!, onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {})), vorher: () async {
+        await bild('verhoer_$id', vor(id, (_) => VerhoerFenster(stand: stand(id), leute: (w) => sprecher(id, w), onBeleg: (_, _) {}, verhoer: v, sprecher: sprecher(id, v.person)!, onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {})), vorher: () async {
           final b = v.runden.first.behauptungen, i = b.indexWhere((x) => x.bricht.isNotEmpty);
-          await t.tap(find.byType(WahlZeile).at(i), warnIfMissed: false);
+          final erste = find.byKey(ValueKey('karte-${stand(id).notizbuch.reversed.elementAt(1).id}'));
+          final zug = await t.startGesture(t.getTopLeft(erste) + const Offset(40, 30));
+          final ziel = t.getCenter(find.byKey(ValueKey('satz-$i')));
+          for (var n = 0; n < 12; n++) {
+            await zug.moveTo(Offset.lerp(t.getTopLeft(erste) + const Offset(40, 30), ziel, n / 11)!);
+            await t.pump(const Duration(milliseconds: 30));
+          }
+          await t.pump(const Duration(milliseconds: 200));
+          await bildJetzt('verhoer_zug_$id');
+          await zug.moveTo(const Offset(10, 300));
+          await zug.up();
+          for (var n = 0; n < 12; n++) {
+            await t.pump(const Duration(milliseconds: 30));
+          }
+          await t.tap(find.byKey(ValueKey('satz-$i')), warnIfMissed: false);
           final dauer = Kapitelstimme.lesezeit(b[i].text) * 0.55;
           for (var ms = 0; ms < dauer.inMilliseconds; ms += 40) {
             await t.pump(const Duration(milliseconds: 40));
@@ -240,7 +275,48 @@ void main() {
           await t.pump(const Duration(milliseconds: 80));
         }
       });
-      await bild('ziele', vor('siegel_03', (_) => ZieleFenster(stand: stand('siegel_03', ganz: false)..merke('m_vorspann'), onZu: () {})));
+      for (final (i, id) in ['ravensmoor_01', 'geschichte_03'].indexed) {
+        final alt = stand(id);
+        await bild('rueckblick_$i', vor(id, (_) => RueckblickFenster(titel: kapitel[id]!.kapitel.titel, bilder: rueckblickAus(alt.notizbuch, kapitel: kapitel[id]!.kapitel, sprecher: (w) => sprecher(id, w)), kulisse: i == 0 ? 'ravensmoor' : '', ziel: kapitel[id]!.kapitel.ziele.first.text, ich: ich(id), onFertig: () {})), vorher: () async {
+          await t.tap(find.byKey(const ValueKey('rueckblick-tippen')));
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 300));
+          if (i == 0) return bildJetzt('rueckblick_lauf');
+          for (var n = 0; n < 5; n++) {
+            if (n < 4) await bildJetzt('rueckblick_s$n');
+            await t.tapAt(const Offset(30, 400));
+            await t.pump(const Duration(milliseconds: 16));
+            await t.pump(const Duration(milliseconds: 700));
+          }
+        });
+      }
+      ErmittlungsStand mitten(String id, int fertig) {
+        final s = stand(id, ganz: false)..merke('m_vorspann');
+        final ziele = s.kapitel.ziele;
+        for (final z in ziele.take(fertig + 1)) {
+          [...z.wenn, if (ziele.indexOf(z) < fertig) ...z.fertig].map((m) => m.split('|').first).where((m) => !m.startsWith('!')).forEach(s.merke);
+        }
+        return s;
+      }
+
+      for (final (i, id) in ['ravensmoor_01', 'ravensmoor_09'].indexed) {
+        final s = mitten(id, 3);
+        await bild('ziele_$i', vor(id, (_) => ZieleFenster(stand: s, onZu: () {}, onRueckblick: () {}, onNotizbuch: () {})), vorher: () async {
+          final u = find.byType(Umschlag);
+          if (i == 1 || u.evaluate().isEmpty) return;
+          await t.tap(u.first);
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 300));
+          await bildJetzt('ziele_umschlag');
+          for (var n = 0; n < 6; n++) {
+            await t.pump(const Duration(milliseconds: 200));
+          }
+        });
+      }
+      {
+        final s = mitten('ravensmoor_01', 1), merk = ZielMerk()..zettel = mitten('ravensmoor_01', 0).kapitel.ziele.first;
+        await bild('zettel', vor('ravensmoor_01', (_) => Align(alignment: const Alignment(-0.6, -0.8), child: SizedBox(width: 330, child: ZielZettel(ziel: s.ziele.where((z) => !s.erreicht(z)).firstOrNull, stand: s, merk: merk, onTap: () {})))));
+      }
       // Eine kurze Wahl, eine lange und eine mit drei Antworten.
       final wahlen = [for (final g in kapitel.values) for (final e in g.kapitel.ereignisse) if (e.wahl != null) (id: g.kapitel.id, wahl: e.wahl!)];
       int laenge(Wahl w) => w.optionen.map((o) => o.text.length).reduce((a, b) => a > b ? a : b);
@@ -254,6 +330,11 @@ void main() {
         });
       }
       await bild('bericht', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})));
+      await bild('bericht_stempel', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})), vorher: () async {
+        await t.tap(find.byIcon(Icons.task_alt_rounded), warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 60));
+        await t.pump(const Duration(milliseconds: 460));
+      });
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
       await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {

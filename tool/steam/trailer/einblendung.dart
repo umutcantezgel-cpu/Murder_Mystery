@@ -4,7 +4,7 @@ import 'package:mordakte/stil/stil.dart';
 /// Eine Zeile des Trailers, die über dem Spiel steht: (von, bis) in Sekunden der Szene.
 /// Was hinter | steht, liegt auf dem schrägen Balken in der Farbe der Akte.
 class Zeile {
-  const Zeile(this.de, this.en, {this.von = 0.4, this.bis = 99, this.oben = false});
+  const Zeile(this.de, this.en, {this.von = 0.4, this.bis = 99, this.oben = false, this.rechts = false});
 
   final String de;
 
@@ -16,6 +16,9 @@ class Zeile {
 
   /// Oben, wenn unten etwas zu lesen ist.
   final bool oben;
+
+  /// Rechts über der Hand mit den Karten, ohne Verlauf.
+  final bool rechts;
 }
 
 /// Wohin die Kamera zur Sekunde [t] schaut: Punkt des Bildes (1920 × 1080) und Vergrößerung.
@@ -121,29 +124,31 @@ class Einblendung extends StatelessWidget {
       opacity: (auf * ab).clamp(0.0, 1.0),
       child: Stack(
         children: [
-          Align(
-            alignment: z.oben ? Alignment.topCenter : Alignment.bottomCenter,
-            child: Container(
-              height: 460,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: z.oben ? Alignment.bottomCenter : Alignment.topCenter,
-                  end: z.oben ? Alignment.topCenter : Alignment.bottomCenter,
-                  colors: [f.nacht.withValues(alpha: 0), f.nacht.withValues(alpha: 0.82), f.nacht],
-                  stops: const [0, 0.55, 1],
+          if (!z.rechts)
+            Align(
+              alignment: z.oben ? Alignment.topCenter : Alignment.bottomCenter,
+              child: Container(
+                height: 460,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: z.oben ? Alignment.bottomCenter : Alignment.topCenter,
+                    end: z.oben ? Alignment.topCenter : Alignment.bottomCenter,
+                    colors: [f.nacht.withValues(alpha: 0), f.nacht.withValues(alpha: 0.82), f.nacht],
+                    stops: const [0, 0.55, 1],
+                  ),
                 ),
               ),
             ),
-          ),
           Positioned(
-            left: 110 - 90 * (1 - auf),
+            left: z.rechts ? null : 110 - 90 * (1 - auf),
+            right: z.rechts ? 90 - 90 * (1 - auf) : null,
             top: z.oben ? 78 : null,
-            bottom: z.oben ? null : 84,
+            bottom: z.oben ? null : (z.rechts ? 262 : 84),
             // Lange Zeilen werden kleiner, statt am Rand abzureißen.
             width: 1700,
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              alignment: Alignment.bottomLeft,
+              alignment: z.rechts ? Alignment.bottomRight : Alignment.bottomLeft,
               child: Row(
                 children: [
                   if (vorn.trim().isNotEmpty) Text(vorn.trim().toUpperCase(), style: schrift(const Color(0xFFF6EEDC), schatten: true)),
@@ -249,7 +254,7 @@ class Schlussbild extends StatelessWidget {
                             padding: const EdgeInsets.fromLTRB(38, 12, 46, 9),
                             decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 18, links: true)),
                             child: Text(
-                              sprache == 'en' ? 'THE CRIME EVENING FOR 1 TO 20 PEOPLE' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
+                              sprache == 'en' ? 'A MURDER MYSTERY NIGHT FOR 1 TO 20' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
                               maxLines: 1,
                               softWrap: false,
                               style: TextStyle(

@@ -898,7 +898,7 @@ $ grundfarbe: "1f2026"
 = A violet finger
 Unten rechts auf jeder Seite, immer an derselben Stelle. Tinte von einem Farbband.
 = Bottom right on every page, always in the same spot. Ink from a typewriter ribbon.
-+fund liste was=blatt x=34 y=60 gross=1.4 dreh=-5 sicht=offen
++fund liste was=brief x=34 y=60 gross=0.9 dreh=-5 sicht=offen
 # Eine Inhaltsliste
 = A list of contents
 „Erklärung an die Staatsanwaltschaft, dreiundzwanzig Seiten.“ Daneben mit Bleistift eine Frage: „Zweiundzwanzig?“

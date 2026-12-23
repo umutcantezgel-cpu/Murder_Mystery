@@ -768,13 +768,13 @@ Du nimmst den Kopfhörer ab. Deine Hände sind kalt. Es ist etwas anderes, ob ma
 Leg zu jedem Geräusch, was es gemacht hat. Etwas bleibt übrig.
 = Match each sound with what made it. Something is left over.
 $ handgriff: "geraeusche"
-+band schritt_kies2
++band szene_kiesteller
 Schritte im Kies, mit hellem Nachklang
 = Footsteps on gravel, ringing
 +band tuer1
 Eine Tür
 = A door
-+band schritt_holz2 echt=ja
++band szene_parkettleise echt=ja
 Leise Schritte auf Holz
 = Soft footsteps on wood
 +band szene_wind
@@ -783,7 +783,7 @@ Wind vom Meer
 +band fern_heizung1 echt=ja
 Ein tiefes Klopfen
 = A low knocking
-+ding kies was=kieskiste klang=schritt_kies2
++ding kies was=kieskiste klang=szene_kiesteller
 # Die Kieskiste, mit zwölf Tellern darin
 = The gravel box, with twelve plates in it
 +ding tuer was=tuerchen klang=tuer1

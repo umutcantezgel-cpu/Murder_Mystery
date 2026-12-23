@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import '../klang/geschichte.dart' show Kapitelton;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'kapitel.dart';
@@ -708,52 +710,6 @@ class _Textmarker extends CustomPainter {
   bool shouldRepaint(_Textmarker alt) => false;
 }
 
-/// Ziele des Kapitels mit Hilfen von vage bis deutlich.
-class ZieleFenster extends StatelessWidget {
-  const ZieleFenster({super.key, required this.stand, required this.onZu});
-  final ErmittlungsStand stand;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final f = MFarben.von(context);
-    final s = MSchrift.von(context);
-    final breit = MRahmen.doppelseite(context);
-    final (da, alle) = stand.amRand;
-    // Was offen ist, steht oben.
-    final ziele = [...stand.ziele.where((z) => !stand.erreicht(z)), ...stand.ziele.where(stand.erreicht)];
-    return ErmittlungsFenster(titel: stand.kapitel.titel, unter: l.ermittlung_ziele, onZu: onZu, breite: 720, kinder: [
-      for (final z in ziele)
-        Padding(
-          padding: const EdgeInsets.only(top: MMass.s16),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: DecoratedBox(
-                decoration: ShapeDecoration(color: stand.erreicht(z) ? Colors.transparent : f.signal, shape: const MSchraege(schraege: 6)),
-                child: SizedBox.square(dimension: 24, child: stand.erreicht(z) ? Icon(Icons.check_rounded, size: 22, color: f.papierLeise) : null),
-              ),
-            ),
-            const SizedBox(width: MMass.s16),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(z.text, style: s.text.copyWith(fontSize: stand.erreicht(z) ? 17 : (breit ? 22 : 19), height: 1.25, color: stand.erreicht(z) ? f.papierLeise : f.papier)),
-                if (!stand.erreicht(z)) ...[
-                  for (final h in stand.hilfen(z)) HilfeSatz(h),
-                  if (stand.mehrHilfe(z))
-                    MKnopf(text: stand.hilfen(z).isEmpty ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe, art: MKnopfArt.leise, icon: Icons.lightbulb_outline_rounded, onPressed: () => stand.hilf(z)),
-                ],
-              ]),
-            ),
-          ]),
-        ),
-      if (stand.offeneSchluesse > 0) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: Text(l.ermittlung_offene_schluesse(stand.offeneSchluesse), style: s.leise.copyWith(fontSize: 17))),
-      if (alle > 0) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.ermittlung_am_rand(da, alle), style: s.leise.copyWith(fontSize: 17))),
-    ]);
-  }
-}
-
 /// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt. Mit [plan] liegt
 /// der Grundriss auf dem Tisch, und die Liste ist der zweite Weg.
 class OrteFenster extends StatefulWidget {
@@ -838,9 +794,39 @@ class BerichtFenster extends StatefulWidget {
   State<BerichtFenster> createState() => _BerichtFensterState();
 }
 
-class _BerichtFensterState extends State<BerichtFenster> {
+class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProviderStateMixin {
   late String? _luecke = _ersteFreie;
   String? _meldung;
+
+  /// Falsch ausgefüllt: Das Blatt schüttelt den Kopf.
+  late final _nein = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+
+  /// Alles richtig: Der Stempel sitzt, und erst dann geht es weiter.
+  Timer? _gestempelt;
+
+  @override
+  void dispose() {
+    _gestempelt?.cancel();
+    _nein.dispose();
+    super.dispose();
+  }
+
+  void _reicheEin() {
+    final l = L.of(context);
+    final falsch = widget.stand.reicheEin();
+    if (falsch == 0) {
+      Kapitelton.bericht();
+      if (MBewegung.ruhig(context)) return widget.onRichtig();
+      Haptics.medium();
+      return setState(() {
+        _luecke = _meldung = null;
+        _gestempelt = Timer(const Duration(milliseconds: 1700), widget.onRichtig);
+      });
+    }
+    Kapitelton.daneben();
+    if (!MBewegung.ruhig(context)) _nein.forward(from: 0);
+    setState(() => _meldung = l.ermittlung_bericht_falsch(falsch));
+  }
 
   static final _marke = RegExp(r'\{([a-z0-9_]+)\}');
 
@@ -869,24 +855,34 @@ class _BerichtFensterState extends State<BerichtFenster> {
       onZu: widget.onZu,
       kinder: [
         const SizedBox(height: MMass.s8),
-        MBlatt(
-          echt: true,
-          klammer: true,
-          samen: b.titel.length,
-          padding: EdgeInsets.fromLTRB(breit ? 40 : 18, 34, breit ? 40 : 18, 26),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            for (final satz in b.saetze)
-              Padding(
-                padding: const EdgeInsets.only(bottom: MMass.s12),
-                child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-                  for (final (i, teil) in _teile(satz).indexed)
-                    if (i.isEven)
-                      for (final w in teil.split(' ').where((w) => w.isNotEmpty)) Text('$w ', style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17))
-                    else
-                      _feld(teil, b, breit),
+        AnimatedBuilder(
+          animation: _nein,
+          builder: (context, blatt) => Transform.translate(offset: Offset(math.sin(_nein.value * math.pi * 6) * 10 * (1 - _nein.value), 0), child: blatt),
+          child: Stack(
+            alignment: const Alignment(0.55, 0.5),
+            children: [
+              MBlatt(
+                echt: true,
+                klammer: true,
+                samen: b.titel.length,
+                padding: EdgeInsets.fromLTRB(breit ? 40 : 18, 34, breit ? 40 : 18, 26),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (final satz in b.saetze)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: MMass.s12),
+                      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        for (final (i, teil) in _teile(satz).indexed)
+                          if (i.isEven)
+                            for (final w in teil.split(' ').where((w) => w.isNotEmpty)) Text('$w ', style: MDruckSchrift.text.copyWith(fontSize: breit ? 20 : 17))
+                          else
+                            _feld(teil, b, breit),
+                      ]),
+                    ),
                 ]),
               ),
-          ]),
+              if (_gestempelt != null) IgnorePointer(child: MStempel(text: l.verdict_stamp_solid.toUpperCase(), farbe: MDruck.rot, semantik: l.verdict_stamp_solid, groesse: breit ? 74 : 46, winkel: -0.16, aufschlagen: true)),
+            ],
+          ),
         ),
         if (_meldung case final m?) Meldung(m),
         for (final h in b.hilfen.take(hilfen)) HilfeSatz(h),
@@ -897,17 +893,7 @@ class _BerichtFensterState extends State<BerichtFenster> {
         MKnopf(
           text: l.ermittlung_einreichen,
           icon: Icons.task_alt_rounded,
-          onPressed: !stand.berichtVoll
-              ? null
-              : () {
-                  final falsch = stand.reicheEin();
-                  if (falsch == 0) {
-                    Kapitelton.bericht();
-                    return widget.onRichtig();
-                  }
-                  Kapitelton.daneben();
-                  setState(() => _meldung = l.ermittlung_bericht_falsch(falsch));
-                },
+          onPressed: !stand.berichtVoll || _gestempelt != null ? null : _reicheEin,
         ),
       ],
     );

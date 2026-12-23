@@ -14,6 +14,7 @@ import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/stil/thema.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef, renderLook;
 
 import '../../test/handgriffe/szenen.dart';
 import '../../test/party_widgets/hilfe.dart';
@@ -46,6 +47,16 @@ List<Map<String, Object?>> _szenen() {
   ];
 }
 
+/// Mit wem man beim Befragen spricht: die Person aus der Karte des Kapitels.
+({String name, String rolle, LookDef look})? _wer(Map<String, Object?> szene) {
+  final person = szene['person'];
+  if (person == null) return null;
+  final akte = (jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['akte'];
+  final leute = (jsonDecode(File('content/ermittlung/orte/$akte/figuren.json').readAsStringSync()) as Map)['figuren'] as List;
+  final f = leute.cast<Map<String, Object?>>().firstWhere((f) => f['id'] == person);
+  return (name: f['name']! as String, rolle: f['roleTitle']! as String, look: LookDef.fromJson(renderLook(f)));
+}
+
 void main() {
   setUpAll(() async {
     await echteSchriften();
@@ -70,11 +81,21 @@ void main() {
             data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(double.parse(_umgebung['SCHRIFT'] ?? '1'))),
             child: kind!,
           ),
-          home: Scaffold(body: HandgriffSzene(szene: s, onFertig: (_) {}, onZurueck: () {})),
+          home: Scaffold(body: HandgriffSzene(szene: s, wer: _wer(s), onFertig: (_) {}, onZurueck: () {})),
         ),
       ));
       await _ruhe(t);
       await _bild(t, '${id}_1');
+      if (s['handgriff'] == 'befragen') {
+        // Den Knopf halten: das Schweigen auf halbem Weg.
+        if (find.byKey(const Key('befragen-halten')).evaluate().isNotEmpty) {
+          final g = await t.startGesture(t.getCenter(find.byKey(const Key('befragen-halten'))));
+          await _ruhe(t, 100);
+          await _bild(t, '${id}_2');
+          await g.up();
+        }
+        await _ruhe(t);
+      }
 
       // Aufgaben zum Anfassen: nur ansehen, gespielt werden sie in ihren eigenen Bögen.
       if (!const {'reihe', 'faeden', 'stempel', 'zahlenschloss', 'scheibe'}.contains(s['handgriff'])) return t.pump(const Duration(seconds: 20));

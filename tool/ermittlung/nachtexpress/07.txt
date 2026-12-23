@@ -309,7 +309,7 @@ Ein Glassplitter, klein wie ein Reiskorn. Er hat genau die Form, die in der Sche
 = A golden streak
 Quer über die Handfläche. Das kommt von Messing, wenn man es sehr fest hält.
 = Right across the palm. That comes from brass, when you hold it very tightly.
-+ding was=handschuh x=48 y=44 gross=2.2
++ding was=handschuh x=48 y=44 gross=2.2 farbe=efebe0
 Riecht vermutlich nach Veilchen. Fragt nicht dich.
 = Probably smells of violets. Don't ask your nose.
 ? Klein wie ein Reiskorn, also mit der Lupe. Gold glänzt unter der Lampe.

@@ -1615,10 +1615,10 @@
       "text": "Er ist sauber. Er ist sogar poliert. Er liegt da, als wäre er krank."
      },
      {
-      "was": "blatt",
-      "x": 30,
-      "y": 36,
-      "gross": 1.8,
+      "was": "papiere",
+      "x": 28,
+      "y": 42,
+      "gross": 0.9,
       "dreh": 350,
       "sicht": "offen",
       "id": "bild",

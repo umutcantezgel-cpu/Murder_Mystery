@@ -99,6 +99,27 @@ Future<Ablauf> _karte(Werkbank w, String kapitel, List<(double, List<LogicalKeyb
   return _laufe(w.t, strecken);
 }
 
+/// Satz anhören, die Karte mit den Stiefeln darauf ziehen, und die Lüge kippt.
+Future<Ablauf> _ueberfuehren(Werkbank w) async {
+  await w.verhoerSpiel('ravensmoor_01', const ['f_rennzeitung', 'f_herzbube', 'f_stiefel', 'f_uhr_nach', 'f_tagesplan', 'f_rose']);
+  final t = w.t;
+  final karte = t.getCenter(find.byKey(const ValueKey('karte-f_stiefel')));
+  final satz = t.getCenter(w.gelogen);
+  TestGesture? hand;
+  final tippen = _dann([(0.7, () => t.tap(w.gelogen, warnIfMissed: false))]);
+  return (s) async {
+    await tippen(s);
+    if (s >= 1.9 && s < 3.2) {
+      hand ??= await t.startGesture(karte, kind: PointerDeviceKind.mouse);
+      final weg = Curves.easeInOutCubic.transform(((s - 1.95) / 1.05).clamp(0.0, 1.0));
+      await hand!.moveTo(Offset.lerp(karte, satz + const Offset(30, 46), weg)! + Offset(0, -40 * math.sin(weg * math.pi)));
+    } else if (s >= 3.2 && hand != null) {
+      await hand!.up();
+      hand = null;
+    }
+  };
+}
+
 /// Der Pinsel wischt den Sand in Schlangenlinien weg.
 Future<Ablauf> _pinseln(Werkbank w) async {
   await w.raetsel('siegel_01', RaetselArt.handgriff);
@@ -125,15 +146,11 @@ final szenen = {
         zeilen: const [Zeile('Ein|Herrenhaus.', 'A|manor house.', von: 0.15)], tun: (w) => _karte(w, 'ravensmoor_01', [(0, [_rauf, _rechts])], stelle: (14.5, 15.5))),
     Szene('03_toter', akte: 'ravensmoor', dauer: 2.5,
         zeilen: const [Zeile('Ein|Toter.', 'A|dead man.', von: 0.1)],
-        fahrt: const [Blick(0, 960, 520, 1), Blick(2.9, 960, 500, 1.25)],
-        tun: (w) => _karte(w, 'ravensmoor_02', [(0, [_links]), (0.5, [])], stelle: (13.5, 5.5), zoom: 1.5)),
+        fahrt: const [Blick(0, 1060, 620, 1.18), Blick(2.9, 1130, 690, 1.4)],
+        tun: (w) => _karte(w, 'ravensmoor_02', [(0.3, [_rechts]), (0.42, [])], stelle: (10.9, 6.9), zoom: 1.6)),
     Szene('04_verhoer', akte: 'ravensmoor', dauer: 6, faktor: 1.5,
-        zeilen: const [Zeile('Finde|die Lüge.', 'Find|the lie.', von: 0.4)],
-        fahrt: const [Blick(0, 960, 540, 1), Blick(6.4, 1080, 520, 1.12)],
-        tun: (w) async {
-          await w.verhoer('ravensmoor_01');
-          return _dann([(1.0, () => w.t.tap(w.gelogen, warnIfMissed: false))]);
-        }),
+        zeilen: const [Zeile('Finde|die Lüge.', 'Find|the lie.', von: 0.4, bis: 3.35, rechts: true)],
+        tun: _ueberfuehren),
     Szene('05_spuren', akte: 'siegel', dauer: 5, faktor: 1.5,
         zeilen: const [Zeile('Such|mit eigenen Händen.', 'Search|with your own hands.', von: 0.4)], tun: _pinseln),
     Szene('06_fallwand', akte: 'nachtexpress', dauer: 5, faktor: 1.5,

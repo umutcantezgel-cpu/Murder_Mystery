@@ -102,13 +102,21 @@ try {
       throw new Error('Kein erlaubter nächster Bedienknopf');
     };
     // Erzählszenen haben je Absatz ein „Weiter“. Blättert, bis der Knopf [key] da ist, und tippt ihn.
+    // Am Ende der Auflösung führt der Weg über „Alle auf einen Blick“.
     const blaettern = async (key, tippen = true) => {
-      const ende = Date.now() + 120000;
-      const weiter = button('ui.allgemein.weiter');
+      const ende = Date.now() + 180000;
       while (await button(key).count() !== 1) {
         assert(Date.now() < ende, `„${text(key)}“ kommt nicht`);
-        if (await weiter.count() === 1 && await weiter.isEnabled()) await tap(weiter);
-        else await page.waitForTimeout(200);
+        let getippt = false;
+        for (const naechster of ['ui.allgemein.weiter', 'aufloesung_alle']) {
+          const b = button(naechster);
+          if (getippt || await b.count() !== 1 || !await b.isEnabled()) continue;
+          // Läuft gerade der Seitenwechsel, verschwindet der alte Knopf mitten im Messen. Dann noch einmal hinsehen.
+          await tap(b).catch(fehler => { if (!/Timeout|eindeutig/.test(fehler.message)) throw fehler; });
+          getippt = true;
+        }
+        // Nach dem Tippen steht der alte Knopf noch einen Augenblick da; ein zweiter Tipp träfe schon den nächsten.
+        await page.waitForTimeout(getippt ? 900 : 200);
       }
       if (tippen) await click(key);
     };

@@ -2018,6 +2018,396 @@ Stapel Zeitungen
 = Stack of newspapers
 Lampen und Laternen
 = Lamps and lanterns
+@ort theater
+Flüstert seit achtunddreißig Jahren anderen Leuten ihre Sätze zu. Sie hat noch nie einen vergessen.
+= Has whispered other people their lines for thirty-eight years. She has never forgotten one.
+Gero Pfannstiel
+= Gero Pfannstiel
+Leitet das Theater seit zwanzig Jahren und spricht auch die Regieanweisungen mit.
+= Has run the theatre for twenty years and says the stage directions as well.
+Uwe Krall
+= Uwe Krall
+Macht den Schnee selbst. Er unterscheidet elf Sorten.
+= Makes the snow himself. He can tell eleven kinds apart.
+Pia
+= Pia
+Pia Lorch
+= Pia Lorch
+Spielt beide Schwestern gleichzeitig. Von links ist sie fleißig.
+= Plays both sisters at once. From the left she is hard-working.
+Die Kammerspiele am Markt
+= The Little Playhouse on the Market
+Kleines Theater am Markt.
+= Small theatre on the market square.
+Künstlergarderobe
+= Dressing room
+Schminktisch mit Glühbirnen
+= Dressing table with light bulbs
+Sofa
+= Sofa
+Papierkorb
+= Waste-paper basket
+Ein Spiegel mit elf Glühbirnen, von denen neun wollen. An der Wand hängen die Fotos aller, die hier schon Lampenfieber hatten.
+= A mirror with eleven light bulbs, nine of which are willing. On the wall hang photos of everyone who has ever had stage fright in here.
+Bühne
+= Stage
+Brunnen
+= Well
+Backofen
+= Oven
+Bett der Frau Holle
+= Mother Holle’s bed
+Ein Brunnen, ein Backofen, ein Apfelbaum und ein Bett voller Federn. Davor steht ein Lesepult und wundert sich.
+= A well, an oven, an apple tree and a bed full of feathers. In front of them stands a lectern, looking puzzled.
+Seitenbühne
+= Wings
+Schneemaschine
+= Snow machine
+Säcke voll Schnee
+= Sacks full of snow
+Requisitentisch
+= Props table
+Hier wohnt der Schnee, in Säcken. Hier wohnen auch der Mond, zwei Gewitter und ein Apfel aus Gips.
+= This is where the snow lives, in sacks. The moon lives here too, along with two thunderstorms and a plaster apple.
+Unterbühne
+= Under the stage
+Matratze unter dem Brunnen
+= Mattress under the well
+Treppe zum Souffleurkasten
+= Steps to the prompter’s box
+Kisten
+= Crates
+Niedrige Balken, eine Matratze und eine schmale Stiege. Man hört jeden Schritt von oben und niemanden von unten.
+= Low beams, a mattress and a narrow set of steps. You can hear every footstep from above and nobody from below.
+Zuschauerraum
+= Auditorium
+vier Reihen Samtsitze
+= four rows of velvet seats
+Mittelgang
+= Centre aisle
+Hundertelf Plätze, roter Samt. Der Platz dreizehn quietscht, und alle Stammgäste wissen das.
+= A hundred and eleven seats, red velvet. Seat thirteen squeaks, and all the regulars know it.
+Lichtraum
+= Lighting booth
+Lichtpult
+= Lighting desk
+Fenster zum Saal
+= Window onto the auditorium
+Tonbandgerät
+= Tape recorder
+Eine Kammer mit einem Fenster zum Saal. Von hier aus macht man Morgen, Abend und das, was dazwischen liegt.
+= A small room with a window onto the auditorium. From here you make morning, evening and whatever lies in between.
+Kostümfundus
+= Costume store
+Kleiderstangen
+= Clothes rails
+Perücken
+= Wigs
+Nähtisch
+= Sewing table
+Vierzig Jahre Prinzessinnen auf drei Stangen. Es riecht nach Mottenpulver und Applaus.
+= Forty years of princesses on three rails. It smells of moth powder and applause.
+Foyer
+= Foyer
+Kassenhäuschen
+= Ticket booth
+Pausengong
+= Interval gong
+Münztelefon
+= Payphone
+Schachbrettboden, ein Kassenhäuschen und ein Münztelefon, das noch geht. Es weiß nur keiner mehr, wie.
+= A chequered floor, a ticket booth and a payphone that still works. It’s just that nobody remembers how.
+Marktplatz
+= Market square
+Laternen
+= Lanterns
+Bank
+= Bench
+Schaukasten
+= Display case
+Frischer Schnee und zwei Laternen. Im Schaukasten hängt ein Plakat, auf dem Marlies sehr überrascht aussieht.
+= Fresh snow and two street lamps. In the display case hangs a poster on which Marlies looks very surprised.
+Tür zur Bühne
+= Door to the stage
+Tür mit rotem Licht
+= door with a red light
+Gasse zur Seitenbühne
+= Passage to the wings
+offene Gasse
+= open passage
+Treppe unter die Bühne
+= Stairs under the stage
+schmale Treppe
+= narrow staircase
+Tür zum Fundus
+= Door to the costume store
+niedrige Tür
+= low door
+Tür „Nur für Personal“
+= “Staff only” door
+Tür mit Schild
+= door with a sign
+Saaltür
+= Auditorium door
+gepolsterte Flügeltür
+= padded double door
+Tür zum Lichtraum
+= Door to the lighting booth
+schmale Tür
+= narrow door
+Leiter zur Seitenbühne
+= Ladder to the wings
+Eingang vom Markt
+= Entrance from the market square
+Glastür mit Messinggriff
+= glass door with a brass handle
+Stuhl vor dem Spiegel
+= Chair in front of the mirror
+Zweiter Schminktisch
+= Second dressing table
+Durchgesessenes Sofa
+= Worn-out sofa
+Kleiner Tisch mit Schreibblock
+= Small table with a writing pad
+Klappriger Stuhl
+= Rickety chair
+Korb für Papier
+= Basket for paper
+Blumen vom Intendanten
+= Flowers from the manager
+Standspiegel
+= Full-length mirror
+Stehlampe
+= Floor lamp
+Gemalter Himmel
+= Painted sky
+Alter Brunnen
+= Old well
+Backofen aus dem Märchen
+= Oven from the fairy tale
+Apfelbaum
+= Apple tree
+Lesepult
+= Lectern
+Scheinwerfer links
+= Spotlight, left
+Scheinwerfer rechts
+= Spotlight, right
+Bühnenvorhang
+= Stage curtain
+Souffleurkasten
+= Prompter’s box
+Zwei Säcke voll Papierschnee
+= Two sacks full of paper snow
+Drei Säcke voll Papierschnee
+= Three sacks full of paper snow
+Tisch mit Requisiten
+= Table with props
+Hebelbank für die Vorhänge
+= Levers for the curtains
+Werkbank
+= Workbench
+Zwei Eimer mit Gold und Pech
+= Two buckets of gold and pitch
+Kiste mit Mond und Gewitter
+= Crate with moon and thunderstorm
+Arbeitslampe
+= Work lamp
+Matratzenlager unter dem Brunnen
+= Mattress under the well
+Kiste mit Geräten für die Bühne
+= Crate with tools for the stage
+Hocker der Souffleuse
+= The prompter’s stool
+Kleines Bord mit Leselampe
+= Little shelf with a reading lamp
+Truhe mit altem Donner
+= Chest of old thunder
+Stapel leerer Kisten
+= Stack of empty crates
+Kabeltrommel
+= Cable drum
+Kellerlampe
+= Cellar lamp
+Reihe eins, rote Samtsitze
+= Row one, red velvet seats
+Reihe zwei, rote Samtsitze
+= Row two, red velvet seats
+Reihe drei, rote Samtsitze
+= Row three, red velvet seats
+Reihe vier, rote Samtsitze
+= Row four, red velvet seats
+Wandlampe
+= Wall lamp
+Lichtpult mit zwölf Reglern
+= Lighting desk with twelve faders
+Drehstuhl
+= Swivel chair
+Tisch mit dem Tonbandgerät
+= Table with the tape recorder
+Regal mit Filmfolien
+= Shelf of colour filters
+Kiste mit Ersatzlampen
+= Crate of spare lamps
+Schwache Lampe
+= Dim lamp
+Kleiderstange mit Prinzessinnen
+= Rail of princesses
+Schrank mit Räuberkostümen
+= Cupboard of robber costumes
+Schrank mit Königskostümen
+= Cupboard of royal costumes
+Kleiderstange mit Hexen
+= Rail of witches
+Regal mit Perücken
+= Shelf of wigs
+Nähstuhl
+= Sewing chair
+Schneiderpuppe
+= Dressmaker’s dummy
+Truhe mit Bärten
+= Chest of beards
+Lampe am Nähtisch
+= Lamp at the sewing table
+Telefonzelle mit Münztelefon
+= Phone box with a payphone
+Garderobe
+= Coat stand
+Tisch mit Schnittchen und Kuchen
+= Table with sandwiches and cake
+Pinnwand mit Theaterfotos
+= Pinboard with theatre photos
+Rotes Sofa
+= Red sofa
+Roter Sessel
+= Red armchair
+Farn
+= Fern
+Runder Tisch
+= Round table
+Standuhr
+= Grandfather clock
+Messinglampe
+= Brass lamp
+Laterne
+= Lamp
+Schaukasten mit dem Plakat
+= Display case with the poster
+Verschneite Tanne
+= Snow-covered fir
+Verschneiter Buchsbaum
+= Snow-covered box bush
+am Spiegel
+= at the mirror
+am kleinen Tisch
+= at the small table
+in der Garderobe
+= in the dressing room
+am Papierkorb
+= at the waste-paper basket
+am Lesepult
+= at the lectern
+am Brunnen
+= at the well
+am Souffleurkasten
+= at the prompter’s box
+mitten auf der Bühne
+= in the middle of the stage
+am Backofen
+= at the oven
+am Bett der Frau Holle
+= at Mother Holle’s bed
+am Apfelbaum
+= at the apple tree
+an der Schneemaschine
+= at the snow machine
+an den Vorhanghebeln
+= at the curtain levers
+am Requisitentisch
+= at the props table
+auf der Seitenbühne
+= in the wings
+unter dem Brunnen
+= under the well
+unter dem Souffleurkasten
+= under the prompter’s box
+unter der Bühne
+= under the stage
+vor der ersten Reihe
+= in front of the first row
+im Mittelgang
+= in the centre aisle
+vor Reihe drei
+= in front of row three
+vor Reihe zwei
+= in front of row two
+vor Reihe vier
+= in front of row four
+an der Saaltür
+= at the auditorium door
+am Lichtpult
+= at the lighting desk
+am Tonbandgerät
+= by the tape recorder
+am Fenster zum Saal
+= at the window onto the auditorium
+an den Kleiderstangen
+= at the clothes rails
+am Nähtisch
+= at the sewing table
+im Fundus
+= in the costume store
+an der Kasse
+= by the till
+am Pausengong
+= at the interval gong
+am Münztelefon
+= at the payphone
+an der Garderobe
+= at the coat rack
+am Kuchen
+= at the cake
+am roten Sofa
+= at the red sofa
+mitten im Foyer
+= in the middle of the foyer
+am runden Tisch
+= at the round table
+an den Theaterfotos
+= at the theatre photos
+am Eingang
+= by the entrance
+auf dem Marktplatz
+= on the market square
+am Schaukasten
+= by the display case
+vor dem Theater
+= outside the theatre
+Lampen und Scheinwerfer
+= Lamps and spotlights
+Hannelore Sacht
+= Hannelore Sacht
+Herr Pfannstiel
+= Mr. Pfannstiel
+Herr Krall
+= Mr. Krall
+Die Souffleuse
+= The prompter
+Der Intendant
+= The theatre manager
+Der Bühnentechniker
+= The stagehand
+Goldmarie und Pechmarie
+= Gold Marie and Pitch Marie
+Heute Abend auf der Bühne
+= On stage tonight
+Macht das Licht
+= Does the lights
+Nimmt alles auf
+= Records everything
+Der Zusteller
+= The delivery man
+
 
 // Tauwetter (content/ermittlung/orte/tauwetter)
 @ort tauwetter
@@ -2227,3 +2617,6 @@ Brückenstraße
 = Bridge Street
 am Schneidetisch
 = at the cutting table
+// Morsezeichen in den Zustellungen: gleich in beiden Sprachen.
+ARVID
+= ARVID

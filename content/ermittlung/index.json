@@ -60,6 +60,7 @@
   "sendeschluss_07",
   "sendeschluss_08",
   "sendeschluss_09",
+  "geschichte_07",
   "blue_palm_01",
   "blue_palm_02",
   "blue_palm_03",
@@ -739,6 +740,17 @@
     "en": "“Come when it thaws,” Vera said. Now every roof is dripping. In your pocket is a whole page, and on the other side of the street somebody is packing up their scissors."
    },
    "minuten": 50
+  },
+  "geschichte_07": {
+   "titel": {
+    "de": "Zwanzig Minuten Pause",
+    "en": "Twenty-Minute Interval"
+   },
+   "untertitel": {
+    "de": "Marlies will es sagen, vor hundertelf Leuten. Jemand hat ihr den Satz gekürzt.",
+    "en": "Marlies is going to say it, in front of a hundred and eleven people. Somebody has cut her sentence short."
+   },
+   "minuten": 110
   },
   "blue_palm_01": {
    "titel": {
@@ -1623,6 +1635,16 @@
   "sd_falk_ja": "sendeschluss_09",
   "sd_verzeihung": "sendeschluss_09",
   "buch_lenz": "sendeschluss_09",
+  "a7_halb": "geschichte_07",
+  "a7_auftrag": "geschichte_07",
+  "a7_zeugnis": "geschichte_07",
+  "a7_rosi": "geschichte_07",
+  "a7_offen": "geschichte_07",
+  "a7_zeugen": "geschichte_07",
+  "a7_luecke": "geschichte_07",
+  "a7_kassette": "geschichte_07",
+  "a7_finger": "geschichte_07",
+  "a7_hedda": "geschichte_07",
   "bp_prospekt": "blue_palm_01",
   "bp_halb_ich": "blue_palm_01",
   "bp_halb_toby": "blue_palm_01",
@@ -1833,6 +1855,7 @@
   "gefaengnis_kairo",
   "museum",
   "paris",
-  "tauwetter"
+  "tauwetter",
+  "theater"
  ]
 }

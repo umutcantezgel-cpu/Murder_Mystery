@@ -12703,6 +12703,36 @@ abstract class L {
   /// **'Hingehen'**
   String get ermittlung_plan_geh;
 
+  /// No description provided for @ermittlung_rueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Was bisher geschah'**
+  String get ermittlung_rueck;
+
+  /// No description provided for @ermittlung_rueck_jetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt'**
+  String get ermittlung_rueck_jetzt;
+
+  /// No description provided for @ermittlung_rueck_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter ermitteln'**
+  String get ermittlung_rueck_weiter;
+
+  /// No description provided for @ermittlung_rueck_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get ermittlung_rueck_ueberspringen;
+
+  /// No description provided for @ermittlung_verhoer_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.'**
+  String get ermittlung_verhoer_hand;
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:
@@ -12748,7 +12778,7 @@ abstract class L {
   /// No description provided for @ermittlung_sterne.
   ///
   /// In de, this message translates to:
-  /// **'{n} von drei Sternen'**
+  /// **'{n} von 3 Sternen'**
   String ermittlung_sterne(int n);
 
   /// No description provided for @ermittlung_dauer.
@@ -14230,7 +14260,7 @@ abstract class L {
   /// Schritte in der Nacht: Hilfe am Anfang
   ///
   /// In de, this message translates to:
-  /// **'Er beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er geht.'**
+  /// **'Der Weg beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er führt.'**
   String handgriff_schritte_hilfe(String raum);
 
   /// Schritte in der Nacht: Knopf, spielt den Gang ab
@@ -14260,7 +14290,7 @@ abstract class L {
   /// Schritte in der Nacht: Knopf, wenn der Weg vollständig ist
   ///
   /// In de, this message translates to:
-  /// **'Das war sein Weg'**
+  /// **'Das war der Weg'**
   String get handgriff_schritte_vergleich;
 
   /// Schritte in der Nacht: falscher Raum angetippt

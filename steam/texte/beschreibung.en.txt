@@ -1,42 +1,52 @@
-[b]Please note: Mordakte is in German only.[/b] All text and dialogue is in German. It suits German speakers and groups who enjoy practising the language together.
-
-Mordakte turns your evening into a murder mystery. You play the guests, one of you did it, and the detective has until morning to find out who.
+The case is solved, but something is missing. There is a locked cabinet at the agency, and inside it lies half a case file. To find the other half, you have to go through eight cases.
 
 [img]{STEAM_APP_IMAGE}/extras/tatort.gif[/img]
 
-[h2]Six cases[/h2]
+[h2]One big story[/h2]
+“The Other Half” tells the story of a case that somebody tore in two, in about 80 chapters. Walk through manor houses, trains and television studios, talk to people who are not telling you everything, and pick up what they overlooked. What you find or decide in one chapter stays with you and matters again later. Play alone or with up to four people.
+
+[h2]Find the lie[/h2]
+[img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
+Listen, watch their face and press on. One sentence is not true. Put the right piece of evidence on the table and the conversation turns.
+
+[h2]Search with your own hands[/h2]
+[img]{STEAM_APP_IMAGE}/extras/haende.gif[/img]
+Brush the sand off a shard, open locks, piece torn letters back together and listen to an old tape. At night you sneak past guards, by day you follow someone through the old town without being seen.
+
+[h2]Pull the threads together[/h2]
+[img]{STEAM_APP_IMAGE}/extras/fallwand.gif[/img]
+Everything you know hangs on your case wall. Connect two finds that belong together and something new comes out of it.
+
+[h2]Eight cases[/h2]
 [img]{STEAM_APP_IMAGE}/extras/akten.gif[/img]
 [list]
-[*][b]Spuk im Schlosskeller[/b]: a party behind thick castle walls, a bang, then darkness
-[*][b]Spuk im Gewölbe[/b]: a birthday at Schartenfels Castle
+[*][b]Spooks in the Castle Cellar[/b]: a party behind thick castle walls, a bang, then darkness
+[*][b]Spooks in the Vault[/b]: a birthday at Schartenfels Castle
 [*][b]Ravensmoor[/b]: a thunderstorm, a manor house, a dead man who knew too many secrets
-[*][b]Nachtexpress 1931[/b]: a body in the sleeping car of a train nobody can leave
+[*][b]Night Express 1931[/b]: a dead man in the sleeping car of a train nobody can leave
 [*][b]Blue Palm Motel[/b]: neon light, a hurricane warning and a dead man in room 7
-[*][b]Sendeschluss 1961[/b]: the whole country saw the dead man on live television, and nobody noticed he was real
+[*][b]Sign-Off 1961[/b]: the whole country saw the dead man on live television, and nobody noticed he was real
+[*][b]Murder at Evenrest Gardens[/b]: ten minutes of perfect silence on the allotments, and the chairman never rings the bell again
+[*][b]The Red Seal[/b]: a tomb nobody has opened, and the professor is sitting in it
 [/list]
 
-[h2]Investigate like in a film[/h2]
-[img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
-Every case lies on your desk as a file, with dossiers, reports, evidence, stamps and seals. Walk through the scene, question suspects, search rooms and roll the dice to see whether your search succeeds. Talk to witnesses in a friendly way, press them or bluff. What you say decides what becomes of them in the end.
-
-[h2]How you play[/h2]
-[list]
-[*][b]Solo:[/b] you investigate alone and bots play the guests.
-[*][b]One device:[/b] everyone reads their role in secret and passes it on.
-[*][b]Everyone on their own device:[/b] Put the PC on your TV, let everyone scan the QR code and play along in their phone's browser. Only one person needs the game. Friends further away join with the room code.
-[*][b]On paper:[/b] for Schlosskeller you can print a complete mystery game with role booklets for 6 to 20 people.
-[/list]
-
-[h2]Fair to the end[/h2]
+[h2]A murder mystery night for 1 to 20 people[/h2]
 [img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
-Every case can be solved. In most cases the culprit changes with the case code, and the clues stay fair. At the end you make your accusation, and the solution shows who it was and why. Share the case code and friends play the same case without spoilers.
+Every case is also an evening for the whole group. You play the guests, one of you did it, and it has to come out before morning. In most cases the culprit changes from evening to evening, and the clues stay fair.
+[list]
+[*][b]Solo:[/b] you investigate and bots play the guests.
+[*][b]One device:[/b] everyone reads their role in secret and passes it on.
+[*][b]Everyone on their own device:[/b] put the PC on your TV, let everyone scan the QR code and play along in their phone's browser. Only one person needs the game. Friends further away join with the room code.
+[*][b]On paper:[/b] print any case and play it at the table without a screen, from 6 people up. The Castle Cellar also comes as a parlour game with role booklets for up to 20.
+[/list]
 
 [h2]For every evening[/h2]
 [list]
-[*]Pick up an interrupted evening exactly where you left off
+[*]Stop whenever you like and carry on later exactly where you left off
+[*]A short case every day: three statements, and one of them cannot be true
 [*]Trading cards, detective classes and ranks as rewards
-[*]A narrator leads you through the evening, the suspects speak in solo play, and every case has its own music
+[*]A narrator leads you through the evening, and every case has its own music
 [*]Suspense without gory scenes
 [*]Play with mouse, keyboard or controller
-[*]No ads, no purchases, no account. Solo and one-device evenings also work offline
+[*]No ads, no purchases, no account. The story, solo and one-device evenings also work offline
 [/list]

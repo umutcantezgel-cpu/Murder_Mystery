@@ -7544,6 +7544,22 @@ class LDe extends L {
   String get ermittlung_plan_geh => 'Hingehen';
 
   @override
+  String get ermittlung_rueck => 'Was bisher geschah';
+
+  @override
+  String get ermittlung_rueck_jetzt => 'Und jetzt';
+
+  @override
+  String get ermittlung_rueck_weiter => 'Weiter ermitteln';
+
+  @override
+  String get ermittlung_rueck_ueberspringen => 'Überspringen';
+
+  @override
+  String get ermittlung_verhoer_hand =>
+      'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override
@@ -7577,7 +7593,7 @@ class LDe extends L {
 
   @override
   String ermittlung_sterne(int n) {
-    return '$n von drei Sternen';
+    return '$n von 3 Sternen';
   }
 
   @override
@@ -8465,7 +8481,7 @@ class LDe extends L {
 
   @override
   String handgriff_schritte_hilfe(String raum) {
-    return 'Er beginnt hier: $raum. Hör zu und tippe dann die Räume an, durch die er geht.';
+    return 'Der Weg beginnt hier: $raum. Hör zu und tippe dann die Räume an, durch die er führt.';
   }
 
   @override
@@ -8481,7 +8497,7 @@ class LDe extends L {
   String get handgriff_schritte_mitschrift => 'Mitschrift';
 
   @override
-  String get handgriff_schritte_vergleich => 'Das war sein Weg';
+  String get handgriff_schritte_vergleich => 'Das war der Weg';
 
   @override
   String get handgriff_schritte_kein_weg => 'Von hier führt keine Tür dorthin.';

@@ -7514,6 +7514,22 @@ class LEn extends L {
   String get ermittlung_plan_geh => 'Go there';
 
   @override
+  String get ermittlung_rueck => 'Previously';
+
+  @override
+  String get ermittlung_rueck_jetzt => 'And now';
+
+  @override
+  String get ermittlung_rueck_weiter => 'Back to the case';
+
+  @override
+  String get ermittlung_rueck_ueberspringen => 'Skip';
+
+  @override
+  String get ermittlung_verhoer_hand =>
+      'One sentence isn’t true. Listen, watch the face, and drag your proof onto the false one.';
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override
@@ -7547,7 +7563,7 @@ class LEn extends L {
 
   @override
   String ermittlung_sterne(int n) {
-    return '$n of three stars';
+    return '$n of 3 stars';
   }
 
   @override
@@ -8427,7 +8443,7 @@ class LEn extends L {
 
   @override
   String handgriff_schritte_hilfe(String raum) {
-    return 'He starts here: $raum. Listen, then tap the rooms he walks through.';
+    return 'The footsteps start here: $raum. Listen, then tap the rooms they pass through.';
   }
 
   @override

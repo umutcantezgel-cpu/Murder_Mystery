@@ -62,4 +62,17 @@ void main() {
     expect(p.spec.blocks, isTrue);
     expect(p.hoehe, gestaltHoehen['sonnenliege']);
   });
+
+  test('Einrichtung des Theaters', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('seat', 'Reihe drei, rote Samtsitze'), 'theatersitze');
+    expect(g('cabinet', 'Bühnenvorhang'), 'theatervorhang');
+    expect(g('cabinet', 'Gemalter Himmel'), 'himmelwand');
+    expect(g('crate', 'Souffleurkasten'), 'souffleurkasten');
+    expect(g('cabinet', 'Schneemaschine'), 'schneemaschine');
+    expect(g('cabinet', 'Pausengong'), 'pausengong');
+    expect(g('counter', 'Kassenhäuschen'), 'kassenhaus');
+    expect(g('bed', 'Bett der Frau Holle'), 'hollebett');
+    expect(g('desk', 'Lesepult'), 'lesepult');
+  });
 }
