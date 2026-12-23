@@ -5426,5 +5426,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "titel_taste": "Drück eine Taste",
+  "@titel_taste": {
+    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  },
+  "titel_wer": "Wer?",
+  "titel_warum": "Warum?",
+  "titel_womit": "Womit?"
 }

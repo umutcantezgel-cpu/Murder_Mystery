@@ -5998,4 +5998,16 @@ class LDe extends L {
     );
     return '$_temp0 in Folge gelöst';
   }
+
+  @override
+  String get titel_taste => 'Drück eine Taste';
+
+  @override
+  String get titel_wer => 'Wer?';
+
+  @override
+  String get titel_warum => 'Warum?';
+
+  @override
+  String get titel_womit => 'Womit?';
 }

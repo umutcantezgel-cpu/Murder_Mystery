@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart' show AkteStand;
 import '../stil/mappe/material.dart' show MaterialZufall, PapierMaler;
 import '../stil/stil.dart';
 import 'akten.dart';
@@ -23,6 +24,12 @@ String akteSigel(AkteInfo akte) {
   final stil = AkteStil.fuer(akte.id);
   return stil.id.isEmpty ? akte.kuerzel : stil.sigel;
 }
+
+/// Enden, nach denen eine Akte als gelöst gilt.
+const _geloesteEnden = {'ende_meister', 'ende_teilerfolg'};
+
+/// Trägt die Akte den Stempel „Gelöst“?
+bool akteGeloest(AkteStand? stand) => stand != null && stand.enden.any(_geloesteEnden.contains);
 
 /// Samen aus den Zeichen einer Kennung (nie `String.hashCode`, das wechselt je Lauf).
 int akteSamen(String id) => id.codeUnits.fold(11, (a, b) => (a * 31 + b) & 0xffffff);

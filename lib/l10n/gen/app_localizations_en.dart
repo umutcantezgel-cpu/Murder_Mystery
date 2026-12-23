@@ -5974,4 +5974,16 @@ class LEn extends L {
     );
     return 'Solved $_temp0 in a row';
   }
+
+  @override
+  String get titel_taste => 'Press any key';
+
+  @override
+  String get titel_wer => 'Who?';
+
+  @override
+  String get titel_warum => 'Why?';
+
+  @override
+  String get titel_womit => 'How?';
 }

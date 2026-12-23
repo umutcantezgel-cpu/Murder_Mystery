@@ -29,11 +29,12 @@ Jeder Fall liegt als Akte auf deinem Schreibtisch, mit Dossiers, Protokollen, Fu
 
 [h2]Fair bis zum Schluss[/h2]
 [img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
-Jeder Fall ist lösbar. In den meisten Akten wechselt der Täter mit dem Fall-Code, und die Spuren bleiben fair. Am Ende klagst du an, und die Auflösung zeigt, wer es war und warum. Für jede Wahrheit liegt ein versiegelter Umschlag mit einem eigenen Nachspiel in der Akte. Mit dem Fall-Code spielen Freunde denselben Fall, ohne dass jemand den Täter erfährt.
+Jeder Fall ist lösbar. Eure Funde hängen an einer Pinnwand, und rote Fäden führen zu allen, die darin vorkommen. In den meisten Akten wechselt der Täter mit dem Fall-Code, und die Spuren bleiben fair. Am Ende klagst du an, und eine Rückblende zeigt, was in der Nacht wirklich geschah. Für jede Wahrheit liegt ein versiegelter Umschlag mit einem eigenen Nachspiel in der Akte. Mit dem Fall-Code spielen Freunde denselben Fall, ohne dass jemand den Täter erfährt.
 
 [h2]Für jeden Abend[/h2]
 [list]
 [*]Ein unterbrochener Abend geht später genau dort weiter
+[*]Jeden Tag ein kurzer Fall: drei Aussagen, und eine davon kann nicht stimmen
 [*]Sammelkarten, Detektivklassen und Ränge als Belohnung
 [*]Ein Erzähler führt durch den Abend, im Solo-Spiel sprechen auch die Verdächtigen, und jede Akte hat ihre eigene Musik
 [*]Spannung ohne blutige Szenen

@@ -1684,5 +1684,9 @@
   "tagesfall_zitat": "“{text}”",
   "tagesfall_irrtum": "{name} is telling the truth.",
   "tagesfall_anklagen": "Accuse {name}",
-  "tagesfall_serie": "Solved {tage, plural, one{1 day} other{{tage} days}} in a row"
+  "tagesfall_serie": "Solved {tage, plural, one{1 day} other{{tage} days}} in a row",
+  "titel_taste": "Press any key",
+  "titel_wer": "Who?",
+  "titel_warum": "Why?",
+  "titel_womit": "How?"
 }
