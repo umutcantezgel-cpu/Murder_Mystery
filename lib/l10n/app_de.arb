@@ -1158,6 +1158,67 @@
   "@recht_lizenzen": {
     "description": "Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen"
   },
+  "umzug_titel": "Spielstand übertragen",
+  "@umzug_titel": {
+    "description": "Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin"
+  },
+  "umzug_senden_titel": "Von diesem Gerät mitnehmen",
+  "umzug_senden_hinweis": "Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.",
+  "umzug_senden_knopf": "Code zeigen",
+  "umzug_holen_titel": "Auf dieses Gerät holen",
+  "umzug_holen_hinweis": "Das andere Gerät zeigt einen Code. Tippe ihn hier ein.",
+  "umzug_holen_knopf": "Code eingeben",
+  "umzug_vorher_titel": "Vorheriger Spielstand",
+  "umzug_vorher_knopf": "Zurückholen",
+  "umzug_info": "{name}, {rang}, {abende, plural, =0{noch kein Abend} =1{1 Abend} other{{abende} Abende}}",
+  "@umzug_info": {
+    "description": "Kurzfassung eines Spielstands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rang": {
+        "type": "String"
+      },
+      "abende": {
+        "type": "int"
+      }
+    }
+  },
+  "umzug_ohne_name": "Ohne Namen",
+  "umzug_verbinde": "Verbindung wird aufgebaut",
+  "umzug_code_zeigen": "Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.",
+  "umzug_code_wartet": "Diese Seite wartet, bis sich das andere Gerät meldet.",
+  "umzug_zahl_frage": "Zeigt das andere Gerät dieselbe Zahl?",
+  "umzug_zahl_hinweis": "Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.",
+  "umzug_zahl_stimmt": "Ja, senden",
+  "umzug_zahl_falsch": "Andere Zahl",
+  "umzug_sendet": "Der Spielstand wird gesendet",
+  "umzug_gesendet_titel": "Angekommen",
+  "umzug_gesendet": "Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.",
+  "umzug_code_eingeben": "Welchen Code zeigt das andere Gerät?",
+  "umzug_code_los": "Verbinden",
+  "umzug_zahl_zeigen": "Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.",
+  "umzug_holt": "Der Spielstand kommt an",
+  "umzug_angekommen": "Dieser Spielstand ist da",
+  "umzug_ersetzt": "Er ersetzt den Spielstand auf diesem Gerät: {stand}. Du kannst ihn auf dieser Seite wieder zurückholen.",
+  "@umzug_ersetzt": {
+    "description": "Warnung vor dem Übernehmen; stand ist umzug_info",
+    "placeholders": {
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "umzug_uebernehmen": "Übernehmen",
+  "umzug_uebernommen_titel": "Übernommen",
+  "umzug_uebernommen": "Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.",
+  "umzug_fertig": "Fertig",
+  "umzug_kein_netz": "Keine Verbindung. Prüfe das Internet und versuche es noch einmal.",
+  "umzug_niemand": "Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.",
+  "umzug_code_falsch": "Diesen Code gibt es nicht. Er hat sechs Zeichen.",
+  "umzug_abgebrochen": "Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.",
+  "umzug_unlesbar": "Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.",
   "stimmen_titel": "Stimmen der Geschichte",
   "@stimmen_titel": {
     "description": "Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden"

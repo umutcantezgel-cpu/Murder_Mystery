@@ -3,7 +3,7 @@
 Stand: {{stand}}
 
 ## Kurz gesagt
-Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr einen Abend online spielt („Jeder am eigenen Gerät“), laufen Nachrichten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten von unserer Webseite.
+Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr einen Abend online spielt („Jeder am eigenen Gerät“) oder du deinen Spielstand auf ein anderes Gerät überträgst, laufen Daten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen. Auf Handys und Tablets lädt die App außerdem Sprachaufnahmen zu langen Geschichten von unserer Webseite.
 
 ## Wer verantwortlich ist
 {{anschrift}}
@@ -16,7 +16,7 @@ E-Mail: {{email}}
 - Gästelisten, die du für Steckbriefe anlegst.
 - Ein laufender Abend, damit er nach einem Neustart weitergehen kann: Akte, Einstellungen, eingetragene Spielernamen und die bisherigen Schritte. Er wird gelöscht, sobald der Abend endet, abgebrochen oder verworfen wird.
 
-Diese Daten liegen im Speicher der App, im Browser im lokalen Speicher der Seite. Die App überträgt sie nicht an uns. Du löschst sie, indem du die App deinstallierst oder die Websitedaten im Browser löschst. Unter Android nehmen wir sie von der Cloud-Sicherung aus; beim Wechsel auf ein neues Gerät können sie direkt mit umziehen. Sicherst du dein iPhone oder iPad mit iCloud oder einem Computer, sind sie Teil deiner eigenen Sicherung.
+Diese Daten liegen im Speicher der App, im Browser im lokalen Speicher der Seite. Die App überträgt sie nicht an uns. Du löschst sie, indem du die App deinstallierst oder die Websitedaten im Browser löschst. Hast du auf deinem Gerät die Sicherung von Google (Android) oder Apple (iCloud) eingeschaltet, sind sie Teil deiner eigenen Sicherung. Unter Android gilt das nur, wenn dein Gerät die Sicherung selbst verschlüsselt, zum Beispiel mit deiner Displaysperre. Wir haben auf diese Sicherungen keinen Zugriff.
 
 ## Online-Abend
 Spielt ihr jeder am eigenen Gerät, tauschen die Geräte ihre Nachrichten über einen Weiterleitungsdienst aus.
@@ -25,6 +25,8 @@ Spielt ihr jeder am eigenen Gerät, tauschen die Geräte ihre Nachrichten über 
 - **Verbindungsdaten:** Für die Weiterleitung verarbeitet der Dienst die IP-Adresse deines Geräts, den Zeitpunkt und eine Kanalkennung, die aus dem Raumcode berechnet wird. Wir werten diese Daten nicht aus und führen sie nicht mit anderen zusammen.
 - **Dienst:** Supabase, Serverstandort Frankfurt am Main (Region eu-central-1). Supabase verarbeitet die Daten in unserem Auftrag. Technische Protokolle löscht der Dienst nach den Fristen seines Tarifs.
 - **Rechtsgrundlage:** Art. 6 Abs. 1 Buchst. b DSGVO, weil der Online-Abend ohne diese Verbindung nicht möglich ist.
+
+Überträgst du deinen Spielstand mit einem Code auf ein anderes Gerät („Spielstand übertragen“ im Profil), läuft das über denselben Dienst und ebenso Ende-zu-Ende verschlüsselt. Der Dienst speichert den Spielstand nicht.
 
 Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen.
 

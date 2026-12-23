@@ -22,6 +22,7 @@ import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../recht/recht_seite.dart';
 import '../../geraet/stimmen_anzeige.dart';
+import '../../geraet/umzug_seite.dart';
 import '../../meta/progression.dart';
 import '../../stil/stil.dart';
 import '../icons.dart';
@@ -120,6 +121,8 @@ class ProfileScreen extends StatelessWidget {
             if (!breit) ...[const SizedBox(height: MMass.s32), const Sprachkarte(), const SizedBox(height: MMass.s24), const _Tonregler(child: HandyEinstellungen())],
             const SizedBox(height: MMass.s16),
             StimmenKarte(),
+            MKnopf(text: l.umzug_titel, art: MKnopfArt.zweit, icon: Icons.phonelink_rounded, breit: true, onPressed: () => UmzugSeite.oeffnen(context)),
+            const SizedBox(height: MMass.s12),
             MKnopf(text: l.recht_titel, art: MKnopfArt.zweit, icon: Icons.gavel_rounded, breit: true, onPressed: () => RechtSeite.oeffnen(context)),
             const SizedBox(height: MMass.s16),
           ],
