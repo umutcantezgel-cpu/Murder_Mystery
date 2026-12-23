@@ -303,6 +303,7 @@ class Klang {
   String? _atmoName;
   String? _atmoKarte;
   String? _atmoGrund;
+  bool _grundGilt = false;
 
   /// Atmosphäre der Karte (`atmo_regen` …), solange sie zu sehen ist; `null`
   /// gibt an [grundAtmosphaere] zurück. Blendet in 1,5 s über.
@@ -317,8 +318,10 @@ class Klang {
   }
 
   /// Atmosphäre des Abends oder der Detektei, wenn keine Karte eine eigene hat.
-  void grundAtmosphaere(String? name) {
+  /// Mit [gilt] behält sie auch auf der Karte recht.
+  void grundAtmosphaere(String? name, {bool gilt = false}) {
     _atmoGrund = name;
+    _grundGilt = gilt && name != null;
     _atmoStellen();
   }
 
@@ -327,14 +330,14 @@ class Klang {
   static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen'};
 
   /// Was von draußen kommt und im Haus leiser wird.
-  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen'};
+  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee'};
 
   double _imHaus = 1;
   double get _atmoLaut => atmosphaere * _unterStimme * (_vonDraussen.contains(_atmoName) ? _imHaus : 1);
 
   void _atmoStellen() {
     if (!_bereit) return;
-    final wunsch = !an.value ? null : (_eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
+    final wunsch = !an.value ? null : (_grundGilt || _eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
     if (!an.value) _orteStellen(const Duration(milliseconds: 300));
     if (wunsch == _atmoName) return;
     final alt = _atmoGriff;

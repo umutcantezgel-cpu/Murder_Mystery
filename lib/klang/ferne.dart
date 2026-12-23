@@ -26,6 +26,10 @@ class FerneLaute {
     'atmo_garten': ['windspiel', 'hund', 'gueterzug'],
     'atmo_wueste': ['kamel'],
     'atmo_morgen': ['hund'],
+    'atmo_moor': ['laden', 'knarz'],
+    'atmo_schnee': ['kauz', 'kette', 'laden'],
+    'atmo_fest': ['tuer', 'schritte'],
+    'atmo_tafel': ['knarz', 'schritte', 'tuer'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.

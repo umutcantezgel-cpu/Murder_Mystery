@@ -11,6 +11,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | --- | --- | --- |
 | Geräusche | `*.ogg` | `packages/mordakte_klang/lib/src/musik/geraeusche.dart` |
 | Atmosphären | `musik/atmo_*.ogg` | `…/musik/atmosphaeren.dart` |
+| Stimmengewirr | `musik/atmo_fest.ogg`, `musik/atmo_tafel.ogg` | gemischt mit `werkstatt/gaeste.py` aus eigenen Kapitelstimmen (siehe Stimmen) und Geräuschen von oben |
 | Klänge mit Ort auf der Karte | `musik/quelle_*.ogg` | `…/musik/quellen.dart` |
 | Laute aus der Ferne | `musik/fern_*.ogg` | `…/musik/ferne.dart` |
 | Geräusche in vorgelesenen Szenen | `musik/szene_*.ogg` | `…/musik/szenen.dart` |

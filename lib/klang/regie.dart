@@ -63,12 +63,16 @@ class Augenblick {
 /// Musik, Spannung und Atmosphäre zu einer Lage.
 @immutable
 class Klangbild {
-  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const [], this.reihum = false});
+  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const [], this.reihum = false, this.ortGilt = false});
 
   final String? musik;
   final bool zweispurig;
   final double pegel, spannung;
   final String? atmosphaere;
+
+  /// Die Atmosphäre gilt auch dort, wo die Karte aus Kulisse und Wetter eine
+  /// andere wählen würde: Auf dem Fest reden die Leute, auch wenn es regnet.
+  final bool ortGilt;
 
   /// Lange Abschnitte: Die Musik setzt zwischendurch aus.
   final bool pausen;
@@ -403,7 +407,7 @@ class Musikregie {
   void kapitel(Object besitzer, Klangbild b) {
     if (identical(_bild, klangGast)) return;
     _blick?.cancel();
-    final weiter = identical(_besitzer, besitzer) && _pause != null && b.pausen && b.musik == _bild.musik && b.atmosphaere == _bild.atmosphaere;
+    final weiter = identical(_besitzer, besitzer) && _pause != null && b.pausen && b.musik == _bild.musik && b.atmosphaere == _bild.atmosphaere && b.ortGilt == _bild.ortGilt;
     _besitzer = besitzer;
     _lage = null;
     if (!weiter) return _stelle(b);
@@ -430,7 +434,7 @@ class Musikregie {
     final k = Klang.instanz;
     // Titelmusik, Anklage, Finale und Auflösung stehen in D.
     k.tonart = akteKlang[b.musik?.replaceFirst(RegExp(r'_(ruhig|spur)$'), '')]?.halbtoene ?? 0;
-    k.grundAtmosphaere(b.atmosphaere);
+    k.grundAtmosphaere(b.atmosphaere, gilt: b.ortGilt);
     if (b.reihum) _reihe[b.musik] = (_reihe[b.musik] ?? -1) + 1;
     final stueck = _stueck(b);
     k.musikSpielen(stueck, zweispurig: stueck == b.musik && b.zweispurig, pegel: b.pegel, spannung: b.spannung);

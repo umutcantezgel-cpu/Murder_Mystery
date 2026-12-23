@@ -107,6 +107,10 @@ const Map<String, int> fernNamen = {
   'eis': 2,
 };
 
+/// Atmosphären aus Stimmen, gemischt mit `werkstatt/gaeste.py`, je Datei
+/// `musik/<name>.ogg`.
+const Set<String> gaesteNamen = {'atmo_fest', 'atmo_tafel'};
+
 /// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
 const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke', 'szene_lerche', 'szene_geist', 'szene_handy', 'szene_piep', 'szene_kuechenlied', 'szene_tropfen'};
 
