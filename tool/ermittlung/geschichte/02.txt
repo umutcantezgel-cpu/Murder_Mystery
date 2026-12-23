@@ -61,8 +61,8 @@ Du hast Marlies den Schattenriss mit der schwarzen Seite nach oben gegeben. Sie 
 @fakt f_marcy_sagt aussage bleibt
 # Marcy Ellisons Auskunft
 = Marcy Ellison’s statement
-„Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige.“ Die Eule auf den Briefen sei ihre, Schnabel für Schnabel. Aber die Briefe seien es nicht.
-= “My programme has never sent out a challenge. Not a single one.” The owl on the letters is hers, she says, beak and all. But the letters are not.
+„Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige.“ Sie lese nur vor, was mittwochs auf ihrem Tisch liegt. Die Eule darauf sei ihre, Schnabel für Schnabel.
+= “My programme has never sent out a challenge. Not a single one.” She only reads out what is on her desk on Wednesdays, she says. The owl on it is hers, beak and all.
 @fakt f_kiste ding bleibt
 # Drei Kartons voller Hälften
 = Three boxes full of halves
@@ -139,13 +139,13 @@ Er klebte noch an der Schnur. Kubin wirft nichts weg, was man noch einmal verkno
 = Only to the addresses on the list
 - Auftraggeber: Das Kontor
 = Client: The Counting House
-- Im Voraus bezahlt bis Nummer fünfundneunzig, Silvester
-= Paid in advance up to number ninety-five, New Year’s Eve
+- Im Voraus bezahlt bis Nummer siebenundneunzig, Silvester
+= Paid in advance up to number ninety-seven, New Year’s Eve
 +pruefung zeilen=4 gibt=f_silvester
 # Welche Zeile sagt dir, wie viel Zeit du noch hast?
 = Which line tells you how much time you have left?
-Sechs Briefe noch. Dann ist Schluss. Was passiert an Silvester, dass man danach keine Aufgaben mehr braucht?
-= Six more letters. Then it stops. What happens on New Year’s Eve that makes further challenges unnecessary?
+Acht Briefe noch. Dann ist Schluss. Was passiert an Silvester, dass man danach keine Aufgaben mehr braucht?
+= Eight more letters. Then it stops. What happens on New Year’s Eve that makes further challenges unnecessary?
 @fakt f_silvester gedanke bleibt
 # Bis Silvester
 = Until New Year’s Eve
@@ -267,6 +267,17 @@ Sie hat sie zwischen die Fahrpläne und das Buch über Knoten gestellt. Schwarz,
 Du siehst zuerst die Waage. Dann den Daumen. Dann merkst du, dass du seit einer Minute lächelst.
 = First you see the scales. Then the thumb. Then you notice that you have been smiling for a minute.
 
+@stelle lupe2 ort=am_lesetisch wenn=f_umschlag2
+# Fatmas neuer Arbeitsplatz
+= Fatma’s new workplace
+Der Lesetisch im Archiv. Lampe, Lupe, Pinsel, zwei Dosen Pulver. Sie hat alles nach Größe geordnet und dann nach Farbe und dann aufgegeben.
+= The reading table in the archive. Lamp, magnifying glass, brush, two tins of powder. She sorted everything by size, then by colour, and then gave up.
++griff pudern raetsel=r_abdruck
+# Den schwarzen Umschlag einstäuben
+= Dust the black envelope
+fatma: Weißes Pulver auf schwarzem Papier. Wie Schnee von gestern Nacht. Nicht pusten.
+= White powder on black paper. Like last night’s snow. Don’t blow.
+
 @stelle kuehlschrank2 ort=am_kuehlschrank
 # Der Kühlschrank mit den Zetteln
 = The fridge with the notes
@@ -361,28 +372,88 @@ Frau Doktor Yilmaz, Ärztin
 ! Auf der himmelblauen Hälfte steht hinten: „Aus unserem Treppenhaus.“ Jemand hier wartet auf den Anfang. Oder jemand hat nur den Anfang und wartet auf gar nichts mehr.
 = On the back of the sky-blue half it says: “From our stairwell.” Somebody here is waiting for the beginning. Or somebody has only the beginning and is no longer waiting for anything.
 
-@raetsel r_petersen art=reihe gibt=f_petersen_ganz
+@raetsel r_petersen art=handgriff gibt=f_petersen_ganz
 # Ein Zettel von vor einem Jahr
 = A note from a year ago
-Vier Zeilen, zwei Blätter, eine Handschrift. Leg sie so, wie Marlies sie geschrieben hat.
-= Four lines, two pieces of paper, one hand. Lay them out the way Marlies wrote them.
-+teile
+Setz beide Hälften wieder zusammen.
+= Put the two halves back together.
+$ handgriff: "brief"
+$ teile: 8
+$ rand: "geschnitten"
+$ tinte: "3f7fae"
+$ format: "quer"
++text
 Lieber Herr Petersen,
 = Dear Mr. Petersen,
 bitte grüßen Sie mich nicht mehr
 = please stop greeting me
 im Vorbeigehen. Kommen Sie lieber einmal herein.
 = in passing. Come in some time instead.
-Donnerstags gibt es Kuchen. Marlies Engel.
-= There is cake on Thursdays. Marlies Engel.
-? Die Anrede steht immer oben.
-= The salutation always comes first.
-? Die ersten beiden Zeilen hatte er in der Brieftasche. Sie enden mitten im Satz.
-= The first two lines were in his wallet. They end in the middle of a sentence.
-? Anrede, nicht mehr, im Vorbeigehen, Kuchen.
-= Salutation, stop greeting, in passing, cake.
-! Die Ränder passen aneinander, bis auf sechs kleine Stufen. Ein ganzes Jahr hat dazwischen gelegen.
+Donnerstags gibt es Kuchen.
+= There is cake on Thursdays.
++gruss
+Marlies Engel
+= Marlies Engel
++stelle umbruch
+# Der Zeilenumbruch
+= The line break
+Genau hier lief die Schere entlang. Ein Jahr lang endete der Brief genau vor diesen beiden Wörtern.
+= This is exactly where the scissors went. For a year the letter ended before these two words.
+- im Vorbeigehen
+= in passing
++ende
+Die Ränder passen aneinander, bis auf sechs kleine Stufen. Ein ganzes Jahr hat dazwischen gelegen.
 = The edges fit together, except for six tiny steps. A whole year has lain between them.
++frage
+Welche Wörter haben Herrn Petersen gefehlt?
+= Which words was Mr. Petersen missing?
+
+@raetsel r_abdruck art=handgriff gibt=f_fremder_abdruck
+# Wer hat den Umschlag angefasst?
+= Who touched the envelope?
+Sichere die Abdrücke und vergleiche sie.
+= Lift the prints and compare them.
+$ handgriff: "abdruck"
+$ ding: "umschlag"
+$ farbe: "26242a"
+$ pulver: "weiss"
+$ grund: "schreibtisch"
++abdruck can_daumen x=30 y=62 person=can
+# Daumen, vorn
+= Thumb, front
+Can, eindeutig. Mit einem Rest Nachtleuchtfarbe.
+= Can, no doubt about it. With a trace of glow paint.
++abdruck fremd x=70 y=34 person=nachtradio
+# Zeigefinger, an der Klebekante
+= Index finger, on the gummed edge
+Schmal und sehr ruhig aufgesetzt. Wer hier zugeklebt hat, hatte keine Eile und keine Handschuhe.
+= Narrow and very steadily placed. Whoever sealed this was in no hurry and wore no gloves.
++karte can
+# Can
+= Can
+Hat ihn geöffnet
+= Opened it
++karte walter
+# Walter
+= Walter
+Hat daran gerochen
+= Sniffed it
++karte fatma
+# Fatma
+= Fatma
+Hat ihn betrachtet
+= Looked at it
++karte marlies
+# Marlies
+= Marlies
+Sagt, sie kenne ihn nicht
+= Says she has never seen it
++frage
+Zu wem gehört dieser Abdruck?
+= Whose print is this?
++ende
+Einer ist von Can. Der andere passt zu niemandem, den ihr kennt. Fatma klebt ihn auf eine Karte und schreibt darunter: Unbekannt.
+= One is Can’s. The other matches nobody you know. Fatma sticks it on a card and writes below it: Unknown.
 
 // ------------------------------------------------------------- Gespräche
 @gespraech marlies
@@ -524,6 +595,9 @@ walter: Dreiundzwanzig Stufen bis zu euch. Ich habe sie gezählt. Früher hätte
 = What does Jutta write?
 walter: Dass die Küchenkasse jetzt stimmt. Und dass sie sich langweilt. Wenn du mal Bücher hast, bei denen etwas nicht aufgeht, sollst du sie ihr schicken. Mit Rückporto.
 = That the kitchen accounts balance now. And that she’s bored. If you ever have any books that don’t add up, you’re to send them to her. With return postage.
++zeige f_fremder_abdruck
+walter: Klebekante. Da fasst nur einer hin: der, der zuklebt. Der Absender hat also einen Finger. Das ist mehr, als wir gestern hatten.
+= The gummed edge. Only one person touches that: whoever seals it. So the sender has a finger. That’s more than we had yesterday.
 +zeige f_umschlag2 gibt=f_kein_stempel
 Walter setzt die Brille auf. Er hält den Umschlag ans Fenster, dreht ihn und riecht daran wie an einer Melone.
 = Walter puts on his glasses. He holds the envelope up to the window, turns it and sniffs it as if it were a melon.
@@ -583,8 +657,8 @@ milo: In der Zeitung. Immer mittwochs, zwischen Sport und Wetter. Man schreibt e
 milo: An die Sendung. Die Adresse kennt jeder, die sagt sie doch jede Nacht am Schluss. „Schreiben Sie mir. Ich hebe alles auf.“
 = To the programme. Everyone knows the address, she says it every night at the end. “Write to me. I keep everything.”
 +zeige f_marcy_sagt
-milo: Die Aufgaben sind gar nicht von ihr? Aber da ist doch ihre Eule drauf. Und sie hat noch nie gesagt, dass wir damit aufhören sollen.
-= The challenges aren’t from her? But they’ve got her owl on them. And she’s never told us to stop.
+milo: Sie liest nur vor? Und wer schreibt es dann? Ich hab noch nie darüber nachgedacht. Man denkt eben, sie weiß das.
+= She only reads them out? Then who writes them? I never thought about it. You just sort of assume she knows.
 +zeige f_lieferschein
 milo: Kontor. Das klingt wie ein Endgegner.
 = Counting House. Sounds like a final boss.
@@ -634,8 +708,8 @@ Er schüttelt den Kopf, sehr höflich, und tritt einen Schritt zur Seite, damit 
 = He shakes his head, very politely, and steps aside so that you can get past him.
 
 @gespraech nachtradio
-Sie ist kleiner, als ihre Stimme klingt. Graues Kostüm, silberne Haarnadel, ein schwarzer Schirm. Sie steht im Vorzimmer, als hätte man die Lampen für sie so gehängt.
-= She is smaller than her voice. Grey suit, silver hairpin, a black umbrella. She is standing in the waiting room as if the lamps had been hung there for her.
+Sie ist kleiner, als ihre Stimme klingt. Graues Kostüm, graue Handschuhe, silberne Haarnadel, ein schwarzer Schirm. Sie steht im Vorzimmer, als hätte man die Lampen für sie so gehängt.
+= She is smaller than her voice. Grey suit, grey gloves, silver hairpin, a black umbrella. She is standing in the waiting room as if the lamps had been hung there for her.
 nachtradio: Marcy Ellison. Wir kennen uns schon, bis hierher.
 = Marcy Ellison. We’ve already met, as far as here.
 Sie zeigt auf ihr Ohr und lächelt. Man lächelt zurück, ob man will oder nicht.
@@ -645,10 +719,17 @@ Sie zeigt auf ihr Ohr und lächelt. Man lächelt zurück, ob man will oder nicht
 = Why do you send out challenges that get people hurt?
 nachtradio: Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige. Fragen Sie meine Redaktion. Fragen Sie, wen Sie wollen.
 = My programme has never sent out a challenge. Not a single one. Ask my editors. Ask anyone you like.
-ich: Auf den Briefen ist Ihre Eule.
-= Your owl is on the letters.
-nachtradio: Ja. Schnabel für Schnabel. Da hat sich jemand wirklich Mühe gegeben.
-= Yes. Beak and all. Somebody really went to a lot of trouble.
+ich: Aber Sie lesen sie doch vor. Jede Woche.
+= But you read them out. Every week.
+nachtradio: Ich lese vor, was auf dem Blatt steht. Es liegt mittwochs auf meinem Tisch, silbern auf schwarz, mit meiner Eule darauf. Es ist die beliebteste Minute der Sendung.
+= I read out what is on the sheet. It is on my desk on Wednesdays, silver on black, with my owl on it. It is the most popular minute of the programme.
++thema aufhoeren wenn=f_marcy_sagt
+# Dann hören Sie doch auf, sie vorzulesen.
+= Then stop reading them out.
+nachtradio: Das könnte ich. Und dann? Dann weiß die Person, die dahintersteckt, dass Sie nach ihr suchen. Möchten Sie das?
+= I could. And then? Then the person behind it knows that you are looking for them. Is that what you want?
+Darauf fällt dir keine gute Antwort ein. Das ärgert dich noch auf dem Heimweg.
+= You can’t think of a good answer to that. It still annoys you on the way home.
 +thema kartons2 gibt=m_kartons
 # Was ist in den drei Kartons?
 = What is in the three boxes?
@@ -814,11 +895,11 @@ Mehr sagt sie nicht. Aber sie nimmt das Deckchen vom Radio.
 = Who in the building never says hello back? Show him the sky-blue half.
 ? Setz den Zettel bei den Briefkästen zusammen und lies ihn Herrn Petersen vor.
 = Put the note together at the letterboxes and read it to Mr. Petersen.
-@ziel z_absender wenn=ereignis:abgang fertig=f_kontor
+@ziel z_absender wenn=ereignis:abgang fertig=f_kontor,f_fremder_abdruck
 # Finde heraus, wer die Aufgaben verschickt.
 = Find out who is sending the challenges.
-? Frag Can nach dem Umschlag und zeig ihn Walter.
-= Ask Can for the envelope and show it to Walter.
+? Frag Can nach dem Umschlag. Zeig ihn Walter und stäub ihn auf dem Lesetisch im Archiv ein.
+= Ask Can for the envelope. Show it to Walter and dust it on the reading table in the archive.
 ? Milo weiß, wie die Briefe kommen. Kubin hebt die Schnüre der Bündel auf.
 = Milo knows how the letters arrive. Kubin keeps the string from the bundles.
 ? Verbinde im Notizbuch den Streifen vom Bündel mit Marcy Ellisons Auskunft.
@@ -844,6 +925,11 @@ Neben den Briefkästen ist ein Fensterbrett, gerade breit genug für zwei halbe 
 Herr Petersen schaut nicht hin. Er schaut so sehr nicht hin, dass man es hört.
 = Mr. Petersen isn’t looking. He is not looking so hard that you can hear it.
 
+@fakt f_fremder_abdruck ding bleibt
+# Ein Abdruck ohne Namen
+= A print without a name
+Ein Zeigefinger, an der Klebekante des schwarzen Umschlags. Er passt nicht zu Can, nicht zu Walter, nicht zu Fatma und nicht zu Marlies. Die Karte kommt in den Kasten und wartet.
+= An index finger, on the gummed edge of the black envelope. It doesn’t match Can, Walter, Fatma or Marlies. The card goes into the box and waits.
 @fakt f_umschlag2 ding
 # Der schwarze Umschlag
 = The black envelope
@@ -894,7 +980,7 @@ Walter steht in der Küchentür und hakt etwas auf einem Zettel ab. „Neununddr
 = Walter is standing in the kitchen doorway, ticking something off a list. “Thirty-nine,” he says. “Whose is the next one?”
 +personen petersen=20.5/5.5
 
-@ereignis angebot wenn=f_kontor,f_sechs,ereignis:kaffee,f_silvester zu=vorzimmer_mitte
+@ereignis angebot wenn=f_kontor,f_sechs,ereignis:kaffee,f_silvester,f_fremder_abdruck zu=vorzimmer_mitte
 # Der vergessene Schirm
 = The forgotten umbrella
 Es ist fast dunkel, als es wieder zweimal läutet.

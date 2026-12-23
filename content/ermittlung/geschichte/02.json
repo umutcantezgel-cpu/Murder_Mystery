@@ -120,7 +120,7 @@
   {
    "id": "f_marcy_sagt",
    "titel": "Marcy Ellisons Auskunft",
-   "text": "„Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige.“ Die Eule auf den Briefen sei ihre, Schnabel für Schnabel. Aber die Briefe seien es nicht.",
+   "text": "„Meine Sendung hat noch nie eine Aufgabe verschickt. Nicht eine einzige.“ Sie lese nur vor, was mittwochs auf ihrem Tisch liegt. Die Eule darauf sei ihre, Schnabel für Schnabel.",
    "art": "aussage",
    "bleibt": true
   },
@@ -221,14 +221,14 @@
     "Beilage Nummer neunundachtzig, schwarzer Umschlag",
     "Nur an die Anschriften der Liste",
     "Auftraggeber: Das Kontor",
-    "Im Voraus bezahlt bis Nummer fünfundneunzig, Silvester"
+    "Im Voraus bezahlt bis Nummer siebenundneunzig, Silvester"
    ],
    "pruefung": {
     "frage": "Welche Zeile sagt dir, wie viel Zeit du noch hast?",
     "loesung": [
      3
     ],
-    "text": "Sechs Briefe noch. Dann ist Schluss. Was passiert an Silvester, dass man danach keine Aufgaben mehr braucht?",
+    "text": "Acht Briefe noch. Dann ist Schluss. Was passiert an Silvester, dass man danach keine Aufgaben mehr braucht?",
     "gibt": [
      "f_silvester"
     ]
@@ -273,6 +273,13 @@
    "titel": "Eine Einladung, ein Jahr alt",
    "text": "„Lieber Herr Petersen, bitte grüßen Sie mich nicht mehr im Vorbeigehen. Kommen Sie lieber einmal herein. Donnerstags gibt es Kuchen. Marlies Engel.“",
    "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_fremder_abdruck",
+   "titel": "Ein Abdruck ohne Namen",
+   "text": "Ein Zeigefinger, an der Klebekante des schwarzen Umschlags. Er passt nicht zu Can, nicht zu Walter, nicht zu Fatma und nicht zu Marlies. Die Karte kommt in den Kasten und wartet.",
+   "art": "ding",
    "bleibt": true
   },
   {
@@ -453,6 +460,30 @@
      "gibt": [
       "f_zeichnung"
      ]
+    }
+   ]
+  },
+  {
+   "id": "lupe2",
+   "ort": "am_lesetisch",
+   "titel": "Fatmas neuer Arbeitsplatz",
+   "text": [
+    "Der Lesetisch im Archiv. Lampe, Lupe, Pinsel, zwei Dosen Pulver. Sie hat alles nach Größe geordnet und dann nach Farbe und dann aufgegeben."
+   ],
+   "wenn": [
+    "f_umschlag2"
+   ],
+   "handgriffe": [
+    {
+     "id": "pudern",
+     "text": "Den schwarzen Umschlag einstäuben",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Weißes Pulver auf schwarzem Papier. Wie Schnee von gestern Nacht. Nicht pusten."
+      }
+     ],
+     "raetsel": "r_abdruck"
     }
    ]
   },
@@ -912,6 +943,17 @@
    "reaktionen": [
     {
      "fakt": [
+      "f_fremder_abdruck"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Klebekante. Da fasst nur einer hin: der, der zuklebt. Der Absender hat also einen Finger. Das ist mehr, als wir gestern hatten."
+      }
+     ]
+    },
+    {
+     "fakt": [
       "f_umschlag2"
      ],
      "zeilen": [
@@ -1077,7 +1119,7 @@
      "zeilen": [
       {
        "wer": "milo",
-       "text": "Die Aufgaben sind gar nicht von ihr? Aber da ist doch ihre Eule drauf. Und sie hat noch nie gesagt, dass wir damit aufhören sollen."
+       "text": "Sie liest nur vor? Und wer schreibt es dann? Ich hab noch nie darüber nachgedacht. Man denkt eben, sie weiß das."
       }
      ]
     },
@@ -1188,7 +1230,7 @@
   {
    "person": "nachtradio",
    "gruss": [
-    "Sie ist kleiner, als ihre Stimme klingt. Graues Kostüm, silberne Haarnadel, ein schwarzer Schirm. Sie steht im Vorzimmer, als hätte man die Lampen für sie so gehängt.",
+    "Sie ist kleiner, als ihre Stimme klingt. Graues Kostüm, graue Handschuhe, silberne Haarnadel, ein schwarzer Schirm. Sie steht im Vorzimmer, als hätte man die Lampen für sie so gehängt.",
     {
      "wer": "nachtradio",
      "text": "Marcy Ellison. Wir kennen uns schon, bis hierher."
@@ -1206,14 +1248,28 @@
       },
       {
        "wer": "ich",
-       "text": "Auf den Briefen ist Ihre Eule."
+       "text": "Aber Sie lesen sie doch vor. Jede Woche."
       },
       {
        "wer": "nachtradio",
-       "text": "Ja. Schnabel für Schnabel. Da hat sich jemand wirklich Mühe gegeben."
+       "text": "Ich lese vor, was auf dem Blatt steht. Es liegt mittwochs auf meinem Tisch, silbern auf schwarz, mit meiner Eule darauf. Es ist die beliebteste Minute der Sendung."
       }
      ],
      "gibt": [
+      "f_marcy_sagt"
+     ]
+    },
+    {
+     "id": "nachtradio_aufhoeren",
+     "frage": "Dann hören Sie doch auf, sie vorzulesen.",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Das könnte ich. Und dann? Dann weiß die Person, die dahintersteckt, dass Sie nach ihr suchen. Möchten Sie das?"
+      },
+      "Darauf fällt dir keine gute Antwort ein. Das ärgert dich noch auf dem Heimweg."
+     ],
+     "wenn": [
       "f_marcy_sagt"
      ]
     },
@@ -1579,22 +1635,99 @@
   },
   {
    "id": "r_petersen",
-   "art": "reihe",
+   "art": "handgriff",
    "titel": "Ein Zettel von vor einem Jahr",
-   "text": [
-    "Vier Zeilen, zwei Blätter, eine Handschrift. Leg sie so, wie Marlies sie geschrieben hat."
-   ],
+   "text": [],
    "hilfen": [],
    "geloest": [],
    "gibt": [
     "f_petersen_ganz"
    ],
-   "teile": [
-    "Lieber Herr Petersen,",
-    "bitte grüßen Sie mich nicht mehr",
-    "im Vorbeigehen. Kommen Sie lieber einmal herein.",
-    "Donnerstags gibt es Kuchen. Marlies Engel."
-   ]
+   "szene": {
+    "titel": "Ein Zettel von vor einem Jahr",
+    "auftrag": "Setz beide Hälften wieder zusammen.",
+    "handgriff": "brief",
+    "teile": 8,
+    "rand": "geschnitten",
+    "tinte": "3f7fae",
+    "format": "quer",
+    "text": "Lieber Herr Petersen,\nbitte grüßen Sie mich nicht mehr\nim Vorbeigehen. Kommen Sie lieber einmal herein.\nDonnerstags gibt es Kuchen.",
+    "gruss": "Marlies Engel",
+    "stellen": [
+     {
+      "id": "umbruch",
+      "name": "Der Zeilenumbruch",
+      "text": "Genau hier lief die Schere entlang. Ein Jahr lang endete der Brief genau vor diesen beiden Wörtern.",
+      "worte": "im Vorbeigehen"
+     }
+    ],
+    "ende": "Die Ränder passen aneinander, bis auf sechs kleine Stufen. Ein ganzes Jahr hat dazwischen gelegen.",
+    "frage": "Welche Wörter haben Herrn Petersen gefehlt?"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_abdruck",
+   "art": "handgriff",
+   "titel": "Wer hat den Umschlag angefasst?",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_fremder_abdruck"
+   ],
+   "szene": {
+    "titel": "Wer hat den Umschlag angefasst?",
+    "auftrag": "Sichere die Abdrücke und vergleiche sie.",
+    "handgriff": "abdruck",
+    "ding": "umschlag",
+    "farbe": "26242a",
+    "pulver": "weiss",
+    "grund": "schreibtisch",
+    "abdruecke": [
+     {
+      "x": 30,
+      "y": 62,
+      "person": "can",
+      "id": "can_daumen",
+      "name": "Daumen, vorn",
+      "text": "Can, eindeutig. Mit einem Rest Nachtleuchtfarbe."
+     },
+     {
+      "x": 70,
+      "y": 34,
+      "person": "nachtradio",
+      "id": "fremd",
+      "name": "Zeigefinger, an der Klebekante",
+      "text": "Schmal und sehr ruhig aufgesetzt. Wer hier zugeklebt hat, hatte keine Eile und keine Handschuhe."
+     }
+    ],
+    "kartei": [
+     {
+      "id": "can",
+      "name": "Can",
+      "text": "Hat ihn geöffnet"
+     },
+     {
+      "id": "walter",
+      "name": "Walter",
+      "text": "Hat daran gerochen"
+     },
+     {
+      "id": "fatma",
+      "name": "Fatma",
+      "text": "Hat ihn betrachtet"
+     },
+     {
+      "id": "marlies",
+      "name": "Marlies",
+      "text": "Sagt, sie kenne ihn nicht"
+     }
+    ],
+    "frage": "Zu wem gehört dieser Abdruck?",
+    "ende": "Einer ist von Can. Der andere passt zu niemandem, den ihr kennt. Fatma klebt ihn auf eine Karte und schreibt darunter: Unbekannt."
+   },
+   "funde": {}
   }
  ],
  "schluesse": [
@@ -1668,7 +1801,7 @@
    "id": "z_absender",
    "text": "Finde heraus, wer die Aufgaben verschickt.",
    "hilfen": [
-    "Frag Can nach dem Umschlag und zeig ihn Walter.",
+    "Frag Can nach dem Umschlag. Zeig ihn Walter und stäub ihn auf dem Lesetisch im Archiv ein.",
     "Milo weiß, wie die Briefe kommen. Kubin hebt die Schnüre der Bündel auf.",
     "Verbinde im Notizbuch den Streifen vom Bündel mit Marcy Ellisons Auskunft."
    ],
@@ -1676,7 +1809,8 @@
     "ereignis:abgang"
    ],
    "fertig": [
-    "f_kontor"
+    "f_kontor",
+    "f_fremder_abdruck"
    ]
   },
   {
@@ -1796,7 +1930,8 @@
     "f_kontor",
     "f_sechs",
     "ereignis:kaffee",
-    "f_silvester"
+    "f_silvester",
+    "f_fremder_abdruck"
    ],
    "titel": "Der vergessene Schirm",
    "zu": "vorzimmer_mitte",
