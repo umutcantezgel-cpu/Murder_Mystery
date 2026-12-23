@@ -17,6 +17,7 @@ import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
+import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
@@ -175,6 +176,17 @@ void main() {
         }
       }
       await bild('notizbuch', vor('ravensmoor_01', (_) => NotizbuchFenster(stand: stand('ravensmoor_01'), onZu: () {}, onErtrag: (_) {})));
+      for (final id in kapitel.keys) {
+        Widget wand(BuildContext _) => NotizbuchFenster(stand: stand(id), sprecher: (w) => sprecher(id, w), merk: WandMerk(), onZu: () {}, onErtrag: (_) {});
+        await bild('wand_$id', vor(id, wand));
+        final f = stand(id).notizbuch.where((f) => f.zeilen.isNotEmpty).firstOrNull ?? stand(id).notizbuch.last;
+        await bild('wand_blatt_$id', vor(id, wand), vorher: () async {
+          t.state<FallwandState>(find.byType(Fallwand)).widget.onKarte(f.id);
+          await t.pump(const Duration(milliseconds: 100));
+          t.state<FallwandState>(find.byType(Fallwand)).zeige(f.id);
+          await t.pump(const Duration(milliseconds: 700));
+        });
+      }
       await bild('blatt', vor('ravensmoor_01', (_) => NotizbuchFenster(stand: stand('ravensmoor_01'), onZu: () {}, onErtrag: (_) {})), vorher: () async {
         final s = stand('ravensmoor_01').notizbuch.where((f) => f.zeilen.isNotEmpty).firstOrNull;
         if (s != null) await t.ensureVisible(find.byKey(ValueKey('fakt-${s.id}')));

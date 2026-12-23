@@ -37,6 +37,7 @@ import 'karte.dart';
 import 'laden.dart';
 import 'stand.dart';
 import 'verhoer.dart';
+import 'wand.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
 class ErmittlungSeite extends StatefulWidget {
@@ -855,7 +856,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, danach: fenster);
 
-  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, onZu: _zu, onErtrag: _zeige));
+  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
+
+  final _wandMerk = WandMerk();
   void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 

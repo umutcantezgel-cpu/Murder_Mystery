@@ -241,9 +241,10 @@ class _Spieler {
       ('naechste-runde', () => _knopf(_text('ui.resuemee.naechste_runde')), null),
       ('zur-anklage', () => _knopf(_text('ui.resuemee.zur_anklage')), null),
       ('anklage-sicher', () => _knopf(_text('ui.anklage.ja')), null),
+      ('vortreten', () => _knopf(_l.anklage_vortreten), null),
       ('anklage', () => _knopf(_text('ui.anklage.anklagen')), null),
       ('weiter', () => _knopf(_text('ui.allgemein.weiter')), null),
-      ('verdaechtige', () => find.text(_text('ui.anklage.hinweis')).evaluate().isEmpty ? _nichts : find.textContaining(verdaechtige.first), null),
+      ('verdaechtige', () => find.text(_text('ui.anklage.hinweis')).evaluate().isEmpty ? _nichts : find.byWidgetPredicate((w) => w is PersonenKachel && w.name == verdaechtige.first && !w.gewaehlt), null),
     ];
     var ruhe = Stopwatch()..start();
     while (!fertig || find.byType(MKnopf).evaluate().isEmpty) {

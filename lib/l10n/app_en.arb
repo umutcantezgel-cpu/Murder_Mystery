@@ -2324,6 +2324,13 @@
   "ermittlung_dazu": "Use for connecting",
   "ermittlung_faden": "What belongs together?",
   "ermittlung_leerer_platz": "Drop a note here",
+  "ermittlung_liste": "List",
+  "ermittlung_wand_gedanken": "What it adds up to",
+  "ermittlung_wand_funde": "Found",
+  "ermittlung_wand_frueher": "From earlier chapters",
+  "ermittlung_wand_hilfe": "Pull a thread from pin to pin when two things together tell you something new.",
+  "ermittlung_faden_spannen": "Pull a thread",
+  "ermittlung_faden_wohin": "Where does the thread lead? Tap the second card.",
   "gemeinsam_tut_liest": "is listening",
   "gemeinsam_weghoeren": "Stop listening",
   "gemeinsam_weiter_kapitel": "Continue: {titel}"

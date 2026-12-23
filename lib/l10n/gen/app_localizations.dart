@@ -13543,6 +13543,48 @@ abstract class L {
   /// **'Notiz hierher'**
   String get ermittlung_leerer_platz;
 
+  /// No description provided for @ermittlung_liste.
+  ///
+  /// In de, this message translates to:
+  /// **'Liste'**
+  String get ermittlung_liste;
+
+  /// No description provided for @ermittlung_wand_gedanken.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du daraus schließt'**
+  String get ermittlung_wand_gedanken;
+
+  /// No description provided for @ermittlung_wand_funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden'**
+  String get ermittlung_wand_funde;
+
+  /// No description provided for @ermittlung_wand_frueher.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus früheren Kapiteln'**
+  String get ermittlung_wand_frueher;
+
+  /// No description provided for @ermittlung_wand_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh einen Faden von Nadel zu Nadel, wenn zwei Dinge zusammen etwas Neues ergeben.'**
+  String get ermittlung_wand_hilfe;
+
+  /// No description provided for @ermittlung_faden_spannen.
+  ///
+  /// In de, this message translates to:
+  /// **'Faden spannen'**
+  String get ermittlung_faden_spannen;
+
+  /// No description provided for @ermittlung_faden_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin führt der Faden? Tipp die zweite Karte an.'**
+  String get ermittlung_faden_wohin;
+
   /// Gemeinsam ermitteln
   ///
   /// In de, this message translates to:
