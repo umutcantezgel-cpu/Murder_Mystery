@@ -223,7 +223,7 @@ class _Handzettel extends StatelessWidget {
     final f = MFarben.von(context);
     final oben = MediaQuery.paddingOf(context).top;
     final rand = g.width >= 600 ? 36.0 : 20.0;
-    final buehne = math.min(g.height * 0.5, g.width * 1.05);
+    final buehne = math.min(g.height * 0.5, g.width * 1.05).roundToDouble();
     return ColoredBox(
       color: f.grund,
       child: RollFlaeche(
