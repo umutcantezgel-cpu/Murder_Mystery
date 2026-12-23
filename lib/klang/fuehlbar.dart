@@ -19,6 +19,8 @@ const Map<String, List<(int, Druck)>> fuehlbar = {
   'foto': [(0, Druck.mittel)],
   'erfolg': [(0, Druck.leicht), (120, Druck.mittel)],
   'pech': [(10, Druck.schwer), (870, Druck.mittel)],
+  'knall': [(0, Druck.schwer), (90, Druck.schwer)],
+  'scheppern': [(0, Druck.schwer), (260, Druck.leicht), (520, Druck.leicht)],
   'ticken': [(0, Druck.leicht)],
   'wecker': [(0, Druck.schwer), (300, Druck.schwer), (600, Druck.schwer)],
   'stich_auftakt': [(0, Druck.mittel)],

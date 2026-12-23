@@ -256,14 +256,15 @@ class Klang {
   /// Spielt einen kurzen Klang. Gibt es mehrere Fassungen, wechselt er
   /// zwischen ihnen und nimmt nie zweimal dieselbe; [streuung] verändert die
   /// Tonhöhe leicht, damit Wiederholungen lebendig klingen. [nach] wartet.
-  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, Duration nach = Duration.zero}) {
+  /// Ohne [spuerbar] tippt das Telefon nicht mit.
+  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, Duration nach = Duration.zero, bool spuerbar = true}) {
     if (!_gestartet || _verborgen) return;
     if (nach > Duration.zero) {
-      Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe));
+      Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe, spuerbar: spuerbar));
       return;
     }
     // Zu spüren und zu lesen ist der Augenblick auch bei ausgeschaltetem Ton.
-    fuehle(name);
+    if (spuerbar) fuehle(name);
     _schreibe(name);
     if (!_bereit || !an.value) return;
     // Wo jemand spricht, tippt niemand mit, und der Rest tritt zurück.
@@ -626,6 +627,12 @@ class Klang {
         });
       });
     }));
+  }
+
+  /// Die Musik weicht auf [anteil] zurück und bleibt dort, bis er wieder 1 ist.
+  void musikWeichen(double anteil, Duration dauer) {
+    _musikWeicht = anteil;
+    _musikPegeln(dauer);
   }
 
   void _stichStoppen() {

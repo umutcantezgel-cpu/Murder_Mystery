@@ -740,6 +740,7 @@ Netz.
 - **Gäste einladen:** Auf dem Deckblatt jeder Akte liegt eine gesprochene Einladung. Hör sie an und verschick sie als
   Hörnachricht. Wann und wo ihr euch trefft, schreibst du dazu.
 - **Auf der Karte:** Kamin, Standuhr, Fernseher und andere Dinge klingen umso lauter, je näher du ihnen kommst.
+- **Finale im Schlosskeller:** Die Rückblende läuft mit Ton. Eine Uhr tickt immer lauter, bis es knallt.
 - **Plattenkiste:** Jede gespielte Akte legt ihre Musik ins Profil. Tippe eine Platte an, dann läuft sie in der
   Detektei.
 - **Lautstärke:** Im Profil unter **Ton** stellst du Musik, Erzähler, Geräusche und Atmosphäre einzeln ein. Der
