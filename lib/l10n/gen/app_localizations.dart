@@ -5613,6 +5613,24 @@ abstract class L {
   /// **'Fall-Code'**
   String get online_aufloesung_code;
 
+  /// Gast im Online-Abend: Knopf, der die Musik des Abends auch auf dem eigenen Gerät spielt
+  ///
+  /// In de, this message translates to:
+  /// **'Musik hier abspielen'**
+  String get online_musik_an;
+
+  /// Gast im Online-Abend: Knopf, der die Musik auf dem eigenen Gerät wieder ausschaltet
+  ///
+  /// In de, this message translates to:
+  /// **'Musik hier ausschalten'**
+  String get online_musik_aus;
+
+  /// Gast im Online-Abend: Meldung nach dem Einschalten der Musik auf dem eigenen Gerät
+  ///
+  /// In de, this message translates to:
+  /// **'Die Musik läuft jetzt auch hier. Sitzt ihr am selben Tisch, schaltet sie besser wieder aus.'**
+  String get online_musik_hinweis;
+
   /// No description provided for @online_verlassen.
   ///
   /// In de, this message translates to:

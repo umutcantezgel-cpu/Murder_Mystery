@@ -729,6 +729,8 @@ Netz.
 
 - **Am Tisch:** Es klingt nur das Gerät, das den Abend führt. Dreh es laut oder verbinde es mit einem Lautsprecher.
   Die Musik wird von Runde zu Runde gespannter und verrät nie, wer es war.
+- **Aus der Ferne:** Trefft ihr euch per Telefon oder Video, tippst du als Gast unten auf **Musik hier abspielen**.
+  Dann begleitet die Musik den Abend auch auf deinem Gerät.
 - **Vorlesen:** Eine Erzählerstimme liest alle Erzähltexte. Allein gespielt antworten die Verdächtigen mit eigener
   Stimme, wenn du bei einer Aussage auf **Aussage anhören** tippst. Auf dem iPhone ist das Vorlesen am Tisch auch bei
   stumm geschaltetem Telefon zu hören.

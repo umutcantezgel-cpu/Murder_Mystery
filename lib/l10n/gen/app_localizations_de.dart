@@ -3253,6 +3253,16 @@ class LDe extends L {
   String get online_aufloesung_code => 'Fall-Code';
 
   @override
+  String get online_musik_an => 'Musik hier abspielen';
+
+  @override
+  String get online_musik_aus => 'Musik hier ausschalten';
+
+  @override
+  String get online_musik_hinweis =>
+      'Die Musik läuft jetzt auch hier. Sitzt ihr am selben Tisch, schaltet sie besser wieder aus.';
+
+  @override
   String get online_verlassen => 'Abend verlassen';
 
   @override
