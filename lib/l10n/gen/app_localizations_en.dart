@@ -5371,4 +5371,117 @@ class LEn extends L {
   @override
   String get tipp_gast_anklage =>
       'The accusation is about to be made. Say aloud who you think it was. If you have something to hide, feel free to point elsewhere. After that you will all learn the whole truth.';
+
+  @override
+  String get pult_titel => 'Sound desk';
+
+  @override
+  String get pult_oeffnen => 'Open the sound desk';
+
+  @override
+  String get pult_werbung =>
+      'Music, sound effects and, if you like, a narrator’s voice for your evening on paper.';
+
+  @override
+  String get pult_hinweis =>
+      'Turn the volume up, put the device on the table and tap where you are in the evening. The music follows. If you like, the app reads out what the narrator would read.';
+
+  @override
+  String get pult_ankommen => 'Arriving and setting up';
+
+  @override
+  String get pult_ablauf => 'How the evening goes';
+
+  @override
+  String get pult_vorgeschichte => 'Backstory';
+
+  @override
+  String get pult_vorstellung => 'Round of introductions';
+
+  @override
+  String get pult_tat => 'Moment of the crime';
+
+  @override
+  String get pult_tat_hinweis =>
+      'Switch off the lights before you start the audio scene.';
+
+  @override
+  String get pult_auftrag => 'The task and the floor plan';
+
+  @override
+  String get pult_pause => 'Break';
+
+  @override
+  String get pult_tipp => 'Guessing round';
+
+  @override
+  String get pult_anklage => 'Accusation';
+
+  @override
+  String get pult_aufloesung => 'Solution';
+
+  @override
+  String get pult_ausklang => 'Winding down';
+
+  @override
+  String get pult_lesen_beginn => 'Read the opening';
+
+  @override
+  String get pult_lesen_schluss => 'Read the ending';
+
+  @override
+  String get pult_lesen_hoerspiel => 'Start the audio scene';
+
+  @override
+  String get pult_lesen_lageplan => 'Explain the floor plan';
+
+  @override
+  String get pult_lesen_marker => 'Have the markers placed';
+
+  @override
+  String get pult_lesen_streifen => 'Explain the witness strips';
+
+  @override
+  String get pult_geraeusche => 'Sound effects';
+
+  @override
+  String get pult_g_donner => 'Thunder';
+
+  @override
+  String get pult_g_klopfen => 'Knocking';
+
+  @override
+  String get pult_g_tuer => 'Creaky door';
+
+  @override
+  String get pult_g_schritte => 'Steps upstairs';
+
+  @override
+  String get pult_g_kette => 'Chain';
+
+  @override
+  String get pult_g_kauz => 'Owl';
+
+  @override
+  String get pult_g_knall => 'Bang';
+
+  @override
+  String get pult_g_scheppern => 'Clatter';
+
+  @override
+  String get pult_g_uhr => 'Tower clock';
+
+  @override
+  String get pult_g_telefon => 'Telephone';
+
+  @override
+  String get pult_g_streichholz => 'Match';
+
+  @override
+  String get pult_g_fund => 'Evidence!';
+
+  @override
+  String pult_runde(String nr) {
+    return 'Round $nr';
+  }
 }

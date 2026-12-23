@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../abend/einrichtung/abschnitte.dart' show EinrichtungsTafel;
 import '../app/router.dart';
+import '../klang/klangpult.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/kammer_laden.dart';
@@ -182,6 +183,10 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
                 else ...[
                   _PersonenTafel(kontext: k, onPersonen: _setzePersonen),
                   _DetektivTafel(detektiv: _detektiv, onWahl: (w) => setState(() => _detektiv = w)),
+                ],
+                if (_mitKammerspiel && _grundlage != null) ...[
+                  const SizedBox(height: MMass.s16),
+                  KlangpultBlatt(akte: widget.akteId, heft: _grundlage!.inhalt.erzaehlerheft, detektiv: _detektiv),
                 ],
               ],
             ),

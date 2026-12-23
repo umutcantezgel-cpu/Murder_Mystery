@@ -4,6 +4,7 @@
 library;
 
 export 'src/musik/atmosphaeren.dart';
+export 'src/musik/ferne.dart';
 export 'src/musik/geraeusche.dart';
 export 'src/musik/grund.dart';
 export 'src/musik/instrumente.dart';

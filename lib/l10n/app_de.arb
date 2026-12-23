@@ -4708,5 +4708,154 @@
   "tipp_gast_anklage": "Gleich fällt die Anklage. Sag laut, wer es deiner Meinung nach war. Hast du etwas zu verbergen, lenk ruhig von dir ab. Danach erfahrt ihr die ganze Wahrheit.",
   "@tipp_gast_anklage": {
     "description": "Online-Gast mit Rolle, Anklage. Für alle Rollen gleich"
+  },
+  "pult_titel": "Klangpult",
+  "@pult_titel": {
+    "description": "Überschrift der Seite mit Musik und Geräuschen zum Druckspiel"
+  },
+  "pult_oeffnen": "Klangpult öffnen",
+  "@pult_oeffnen": {
+    "description": "Knopf auf der Druckmappe: öffnet die Seite mit Musik, Erzähler und Geräuschen"
+  },
+  "pult_werbung": "Musik, Geräusche und auf Wunsch eine Erzählerstimme zu eurem Abend auf Papier.",
+  "@pult_werbung": {
+    "description": "Satz über dem Knopf auf der Druckmappe"
+  },
+  "pult_hinweis": "Stellt das Gerät laut gedreht auf den Tisch und tippt an, wo ihr gerade seid. Die Musik folgt. Was der Erzähler vorlesen soll, liest auf Wunsch die App.",
+  "@pult_hinweis": {
+    "description": "Anleitung oben auf dem Klangpult"
+  },
+  "pult_ankommen": "Ankommen und Aufbau",
+  "@pult_ankommen": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_ablauf": "So läuft der Abend",
+  "@pult_ablauf": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_vorgeschichte": "Vorgeschichte",
+  "@pult_vorgeschichte": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_vorstellung": "Vorstellungsrunde",
+  "@pult_vorstellung": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_tat": "Der Tat-Moment",
+  "@pult_tat": {
+    "description": "Schritt des Abends auf Papier: das Licht geht aus"
+  },
+  "pult_tat_hinweis": "Macht das Licht aus, bevor ihr das Hörspiel startet.",
+  "@pult_tat_hinweis": {
+    "description": "Hinweis unter dem Schritt Tat-Moment"
+  },
+  "pult_auftrag": "Auftrag und Lageplan",
+  "@pult_auftrag": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_pause": "Pause",
+  "@pult_pause": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_tipp": "Tipp-Runde",
+  "@pult_tipp": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_anklage": "Anklage",
+  "@pult_anklage": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_aufloesung": "Auflösung",
+  "@pult_aufloesung": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_ausklang": "Ausklang",
+  "@pult_ausklang": {
+    "description": "Schritt des Abends auf Papier: ruhige Musik nach der Auflösung"
+  },
+  "pult_lesen_beginn": "Beginn vorlesen",
+  "@pult_lesen_beginn": {
+    "description": "Knopf: Erzähler liest den Anfang des Schritts"
+  },
+  "pult_lesen_schluss": "Schluss vorlesen",
+  "@pult_lesen_schluss": {
+    "description": "Knopf: Erzähler liest das Ende des Schritts"
+  },
+  "pult_lesen_hoerspiel": "Hörspiel starten",
+  "@pult_lesen_hoerspiel": {
+    "description": "Knopf: spielt den Tat-Moment mit Stimmen und Geräuschen"
+  },
+  "pult_lesen_lageplan": "Lageplan erklären",
+  "@pult_lesen_lageplan": {
+    "description": "Knopf: Erzähler erklärt den Lageplan"
+  },
+  "pult_lesen_marker": "Marker setzen lassen",
+  "@pult_lesen_marker": {
+    "description": "Knopf: Erzähler lässt alle ihre Marker setzen"
+  },
+  "pult_lesen_streifen": "Zeugenstreifen erklären",
+  "@pult_lesen_streifen": {
+    "description": "Knopf: Erzähler erklärt die Zeugenstreifen"
+  },
+  "pult_geraeusche": "Geräusche",
+  "@pult_geraeusche": {
+    "description": "Überschrift über den Geräuschknöpfen"
+  },
+  "pult_g_donner": "Donner",
+  "@pult_g_donner": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_klopfen": "Klopfen",
+  "@pult_g_klopfen": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_tuer": "Tür knarrt",
+  "@pult_g_tuer": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_schritte": "Schritte oben",
+  "@pult_g_schritte": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_kette": "Kette",
+  "@pult_g_kette": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_kauz": "Käuzchen",
+  "@pult_g_kauz": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_knall": "Knall",
+  "@pult_g_knall": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_scheppern": "Scheppern",
+  "@pult_g_scheppern": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_uhr": "Turmuhr",
+  "@pult_g_uhr": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_telefon": "Telefon",
+  "@pult_g_telefon": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_streichholz": "Streichholz",
+  "@pult_g_streichholz": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_fund": "Beweis!",
+  "@pult_g_fund": {
+    "description": "Geräuschknopf: kurzer musikalischer Einsatz bei einem Fund"
+  },
+  "pult_runde": "Runde {nr}",
+  "@pult_runde": {
+    "description": "Schritt des Abends auf Papier: Runde 1 bis 3",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      }
+    }
   }
 }

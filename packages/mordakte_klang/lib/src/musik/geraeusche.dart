@@ -37,12 +37,16 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'tuer': (_tuer, -19),
   'klopfen': (_klopfen, -20),
   'donner': (_donnerschlag, -15.5),
+  'knall': (_knall, -15.5),
+  'scheppern': (_scheppern, -17),
+  'licht': (_licht, -22),
   'wuerfel': (_wuerfel, -21),
   'streichholz': (_streichholz, -20),
   'telefon': (_telefon, -17),
   'foto': (_foto, -20),
   'dia': (_dia, -21),
   'nadel': (_nadel, -24),
+  'turmglocke': (_turmglocke, -20),
   'ticken': (_ticken, -25),
   'wecker': (_wecker, -18.5),
   'erfolg': (_erfolg, -14.5),
@@ -203,6 +207,23 @@ Bus _glocke(int v) {
     mode(p, 2349.3 * r, a * 0.4, t, ab: _n(0.001));
   }
   return _raum(p, raum: Raum.zimmer, hall: 0.2, nach: 0.4, ziel: 0.55);
+}
+
+/// Ein Schlag der Turmuhr, über den Hof gehört. Die Teiltöne einer
+/// Kirchenglocke: Unterton, Prime, kleine Terz, Quinte, Oktave und darüber.
+Bus _turmglocke(int v) {
+  final z = KlangZufall(1650 + v);
+  final p = Float64List(_n(5.5));
+  _stoss(p, z, 0.002, 0.5, 0.004, [Filter.band(1500, q: 0.7)]);
+  for (final (r, a, t) in const [(0.5, 0.55, 7.0), (1.0, 0.7, 4.6), (1.003, 0.35, 4.2), (1.19, 0.8, 3.6), (1.5, 0.3, 2.4), (2.0, 1.0, 2.6), (2.006, 0.4, 2.3), (2.52, 0.3, 1.3), (3.0, 0.42, 1.2), (4.02, 0.3, 0.8), (5.4, 0.14, 0.5)]) {
+    mode(p, 392 * r, a * 0.3, t, phase: 6.28 * z.naechste(), ab: _n(0.002));
+  }
+  // Die Entfernung nimmt den Glanz.
+  final fern = Filter.tief(2300, q: 0.5);
+  for (var i = 0; i < p.length; i++) {
+    p[i] = fern.schritt(p[i]) * weich((p.length - i) / _n(1.8));
+  }
+  return _raum(p, raum: Raum.saal, hall: 0.55, nach: 0.8, ziel: 0.6);
 }
 
 /// Siegellack bricht, der Umschlag geht auf.
@@ -379,6 +400,83 @@ Bus _tuer(int v) {
   _stoss(p, z, an, 0.5, 0.012, [Filter.tief(500)], an: 0.003);
   _koerper(p, z, an, 0.4, const [(74, 1, 0.16), (131, 0.8, 0.12), (224, 0.5, 0.08), (410, 0.2, 0.05)]);
   return _raum(p, raum: _gang, hall: 0.22, nach: 0.7, ziel: 0.62);
+}
+
+/// Drückt die Spitzen weich zusammen: Der Körper trägt, nicht der erste Knacks.
+void _saettige(Float64List p, double grad) {
+  var hoechst = 1e-9;
+  for (final x in p) {
+    hoechst = math.max(hoechst, x.abs());
+  }
+  for (var i = 0; i < p.length; i++) {
+    final x = p[i] / hoechst * grad * 1.6;
+    p[i] = x / (1 + x.abs());
+  }
+}
+
+/// Die Sicherung fliegt heraus: ein Schlag, ein Funkenregen, dann sinkt das
+/// Brummen aller Geräte in sich zusammen.
+Bus _knall(int v) {
+  final z = KlangZufall(3150 + v);
+  final p = Float64List(_n(2.3));
+  _stoss(p, z, 0.002, 1.6, 0.006, [Filter.hoch(500)]);
+  _stoss(p, z, 0.003, 1.5, 0.045, [Filter.tief(900)]);
+  _koerper(p, z, 0.003, 0.9, const [(52, 1, 0.5), (83, 0.8, 0.34), (139, 0.5, 0.2), (610, 0.25, 0.08), (1340, 0.16, 0.06)]);
+  for (var t = 0.03; t < 0.7; t += 0.008 + 0.05 * z.naechste()) {
+    _korn(p, z, t, 0.5 * math.exp(-t / 0.22) * z.naechste(), 1800, 9000, 0.006);
+  }
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, fall = math.exp(-math.max(0, s - 0.12) / 0.45);
+    ph += zweiPi * 100 * (0.25 + 0.75 * fall) / musikRate;
+    p[i] += 0.16 * weich(s / 0.02) * fall * (math.sin(ph) + 0.5 * math.sin(2 * ph) + 0.35 * math.sin(3 * ph) + 0.2 * math.sin(5 * ph));
+  }
+  _saettige(p, 2.6);
+  return _raum(p, raum: Raum.gewoelbe, hall: 0.28, nach: 1.6, ziel: 0.85);
+}
+
+/// An der Theke: ein dumpfer Schlag, Poltern, dann springt der
+/// Messingleuchter über den Steinboden und rollt aus.
+Bus _scheppern(int v) {
+  final z = KlangZufall(3170 + v);
+  final p = Float64List(_n(3.1));
+  _stoss(p, z, 0.003, 1.1, 0.014, [Filter.tief(420)]);
+  _koerper(p, z, 0.003, 0.9, const [(66, 1, 0.22), (112, 0.8, 0.16), (190, 0.4, 0.1)]);
+  for (final t in const [0.24, 0.37, 0.46]) {
+    _stoss(p, z, t, 0.5, 0.01, [Filter.band(380, q: 0.6)]);
+    _koerper(p, z, t, 0.45, const [(96, 1, 0.14), (174, 0.7, 0.1), (330, 0.5, 0.07), (720, 0.2, 0.04)], streu: 0.1);
+  }
+  // Der Leuchter springt: Die Abstände schrumpfen, zuletzt rasselt er.
+  const messing = [(742.0, 0.8, 0.55), (1183.0, 0.7, 0.42), (1968.0, 0.6, 0.32), (2874.0, 0.5, 0.22), (4130.0, 0.35, 0.15), (5920.0, 0.2, 0.09)];
+  var t = 0.58, d = 0.36, a = 1.0;
+  while (t < 2.5 && a > 0.03) {
+    _stoss(p, z, t, 0.35 * a, 0.0016, [Filter.hoch(1800)]);
+    _koerper(p, z, t, 0.42 * a, messing, streu: 0.035);
+    t += d;
+    d = math.max(0.035, d * 0.80);
+    a *= d > 0.05 ? 0.84 : 0.90;
+  }
+  _saettige(p, 1.8);
+  return _raum(p, raum: Raum.gewoelbe, hall: 0.2, nach: 1.8, ziel: 0.8);
+}
+
+/// Das Licht geht wieder an: Der Hauptschalter rastet ein, Röhren flackern.
+Bus _licht(int v) {
+  final z = KlangZufall(3190 + v);
+  final p = Float64List(_n(2.4));
+  _stoss(p, z, 0.003, 0.9, 0.004, [Filter.band(1500, q: 0.6)]);
+  _koerper(p, z, 0.003, 0.7, const [(148, 1, 0.09), (312, 0.8, 0.07), (690, 0.5, 0.05), (1520, 0.3, 0.03)]);
+  for (final t in const [0.34, 0.47, 0.71, 0.92, 1.0]) {
+    _korn(p, z, t, 0.35, 3000, 5200, 0.05);
+    _stoss(p, z, t, 0.12, 0.012, [Filter.band(3600, q: 1.5)]);
+  }
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate;
+    final an = s > 1.0 ? 1.0 : ((s > 0.34 && s < 0.40) || (s > 0.47 && s < 0.55) || (s > 0.71 && s < 0.84) ? 0.8 : 0.0);
+    final h = an * 0.05 * weich((2.4 - s) / 1.0);
+    p[i] += h * (math.sin(zweiPi * 100 * s) + 0.7 * math.sin(zweiPi * 200 * s + 0.5) + 0.4 * math.sin(zweiPi * 400 * s) + 0.25 * math.sin(zweiPi * 700 * s));
+  }
+  return _raum(p, raum: _gang, hall: 0.2, nach: 0.7, ziel: 0.6);
 }
 
 /// Es klopft an der Tür.
