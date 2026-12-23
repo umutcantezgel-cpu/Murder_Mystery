@@ -7,6 +7,7 @@ import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/ermittlung/rueckblick.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/geschichte/kapitelwand.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
@@ -67,6 +68,16 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 600));
     expect(find.byType(Fotoabzug), findsOneWidget);
+    // Gelöste Kapitel laufen auf Wunsch noch einmal als Filmstreifen durch.
+    await t.ensureVisible(find.text('Was bisher geschah'));
+    await t.tap(find.text('Was bisher geschah'));
+    await warte();
+    expect(find.byType(RueckblickFenster), findsOneWidget);
+    await t.tap(find.text('Überspringen'));
+    await warte();
+    expect(find.byType(RueckblickFenster), findsNothing);
+    expect(find.byType(Fotoabzug), findsOneWidget, reason: 'Danach liegt wieder das Foto da');
+    await t.ensureVisible(find.text('Noch einmal ermitteln'));
     await t.tap(find.text('Noch einmal ermitteln'));
     await warte();
     expect(GoRouter.of(t.element(find.byType(Navigator).first)).state.uri.toString(), Routes.ermittlungVon(kapitel[1]));
@@ -80,7 +91,10 @@ void main() {
       sprache.value = kuerzel;
       addTearDown(t.view.reset);
       addTearDown(() => sprache.value = 'de');
-      final meta = MetaStore.memory()..name = 'Test';
+      // Am Handy stehen die Fächer im Blatt, sobald ein Kapitel gelöst ist.
+      final meta = MetaStore.memory()
+        ..name = 'Test'
+        ..schliesseErmittlung('geschichte_01', sterne: 2, minuten: 60);
       await t.pumpWidget(MordakteApp(app: AppState(meta: meta, scenarios: const {}), initialLocation: Routes.geschichte));
       for (final breite in const [360.0, 900.0, 1000.0, 1080.0, 1120.0, 1280.0, 1920.0]) {
         t.view.physicalSize = Size(breite, breite < 600 ? 760 : breite * 0.6);

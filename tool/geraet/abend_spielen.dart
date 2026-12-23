@@ -414,8 +414,9 @@ class _Spieler {
       for (final h in s.handgriffe) {
         final r = k.raetselVon[h.raetsel];
         final dafuer = [...s.wenn, ...h.wenn, ?h.braucht];
-        // Was erst nach dem Verhör offen steht, würde es überspringen.
-        if (r == null || stand.raetselGeloest(r.id) || dafuer.any((w) => w.startsWith('verhoer:')) || !arten.add(r.art)) continue;
+        // Was erst nach einem Verhör oder Ereignis offen steht, würde es überspringen.
+        final spaeter = dafuer.any((w) => !stand.weiss(w) && const ['verhoer:', 'ereignis:', 'wahl:'].any(w.startsWith));
+        if (r == null || stand.raetselGeloest(r.id) || spaeter || !arten.add(r.art)) continue;
         dafuer.where((w) => !w.startsWith('!')).forEach(stand.merke);
         await _liesAus();
         karte.versetze(s.platz);
@@ -448,6 +449,13 @@ class _Spieler {
   Future<void> _verhoer(ErmittlungsKarte karte, Verhoer v) async {
     final stand = karte.stand;
     [...v.wenn.where((w) => !w.startsWith('!')), for (final r in v.runden) for (final b in r.behauptungen) ...b.bricht].forEach(stand.merke);
+    // Was dadurch geschieht, soll vorbei sein, bevor das Verhör beginnt.
+    for (var i = 0; i < 6 && stand.anstehend != null; i++) {
+      karte.versetze(stand.personen[v.person]!);
+      karte.onZiel(person: v.person);
+      await _warten(1500);
+      await _liesAus();
+    }
     await _liesAus();
     karte.versetze(stand.personen[v.person]!);
     karte.onZiel(person: v.person);
@@ -458,6 +466,10 @@ class _Spieler {
       await _liesAus(schliessen: false);
       final satz = r.behauptungen.indexWhere((b) => b.bricht.isNotEmpty), beweis = r.behauptungen[satz].bricht.firstWhere(stand.weiss);
       final hand = find.descendant(of: find.byType(Beweishand), matching: find.byType(Scrollable));
+      // Auf langsamen Geräten kommt die Szene davor erst, wenn das Lesen schon vorbei schien.
+      for (var i = 0; i < 40 && hand.evaluate().isEmpty; i++) {
+        await _liesAus(schliessen: false);
+      }
       await _bis(hand, 'Die Hand im Verhör');
       final blatt = _hand.state<ScrollableState>(hand.first).position;
       final ziel = find.byKey(ValueKey('karte-$beweis'));

@@ -12913,6 +12913,366 @@ abstract class L {
   /// **'Höre alle Folgen des Nachtradios.'**
   String get abzeichen_radio_text;
 
+  /// Auswahl auf der Titelseite eines Kapitels: freiwillig schwerer
+  ///
+  /// In de, this message translates to:
+  /// **'Unter goldenem Siegel lösen'**
+  String get siegel_wahl;
+
+  /// Die Auswahl ist getroffen
+  ///
+  /// In de, this message translates to:
+  /// **'Unter goldenem Siegel'**
+  String get siegel_an;
+
+  /// Regel des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Hilfe, beim {n}. Fehler bricht es. Hält es, klebt es für immer auf dem Foto.'**
+  String siegel_regel(int n);
+
+  /// Knopf und Umschlag, solange das goldene Siegel hält
+  ///
+  /// In de, this message translates to:
+  /// **'Hilfe (bricht das Siegel)'**
+  String get siegel_hilfe;
+
+  /// Zustand des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Das Siegel hält noch {n, plural, =1{einen Fehler} other{{n} Fehler}} aus.'**
+  String siegel_haelt(int n);
+
+  /// Zustand des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ein Fehler, dann bricht das Siegel.'**
+  String get siegel_letzter;
+
+  /// Zustand des goldenen Siegels
+  ///
+  /// In de, this message translates to:
+  /// **'Das Siegel ist gebrochen. Der Fall geht trotzdem weiter.'**
+  String get siegel_gebrochen;
+
+  /// Abspann eines Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Das goldene Siegel hat gehalten'**
+  String get siegel_geschafft;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Netz'**
+  String get abzeichen_siegel;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse ein Kapitel unter goldenem Siegel.'**
+  String get abzeichen_siegel_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Siegelbewahrer'**
+  String get abzeichen_siegelkranz;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse zwanzig Kapitel unter goldenem Siegel.'**
+  String get abzeichen_siegelkranz_text;
+
+  /// Sammlung aller Fundstücke der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Asservatenkammer'**
+  String get asservate_titel;
+
+  /// Fortschritt der Sammlung
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} Stücken gefunden'**
+  String asservate_zahl(int n, int alle);
+
+  /// Leere Sammlung
+  ///
+  /// In de, this message translates to:
+  /// **'Noch steht hier nichts. Was du aus einem Kapitel mitbringst, landet in diesem Regal.'**
+  String get asservate_leer;
+
+  /// Schild eines leeren Kastens
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer'**
+  String get asservate_unbekannt;
+
+  /// Herkunft eines Fundstücks
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}: {titel}'**
+  String asservate_kapitel(int nr, String titel);
+
+  /// Platzhalter für ein nicht gefundenes Stück
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt noch etwas'**
+  String get asservate_fehlt;
+
+  /// Fundort
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden: {wo}'**
+  String asservate_ort(String wo);
+
+  /// Wer es gesagt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Von {wer}'**
+  String asservate_person(String wer);
+
+  /// Sortierspiel mit Fundstücken
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ablage'**
+  String get ablage_titel;
+
+  /// Aufforderung im Sortierspiel
+  ///
+  /// In de, this message translates to:
+  /// **'Alles durcheinander. Wohin gehört das?'**
+  String get ablage_text;
+
+  /// Knopf in der Asservatenkammer
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Akten sortieren'**
+  String get ablage_akten;
+
+  /// Knopf in der Asservatenkammer
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Kapiteln sortieren'**
+  String get ablage_kapitel;
+
+  /// Nach einem falschen Wurf
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört zu: {kasten}'**
+  String ablage_gehoert(String kasten);
+
+  /// Richtige hintereinander
+  ///
+  /// In de, this message translates to:
+  /// **'{n} in Folge'**
+  String ablage_serie(int n);
+
+  /// Zu wenig zu sortieren
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür brauchst du mehr Fundstücke.'**
+  String get ablage_leer;
+
+  /// Ergebnis einer Runde
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} richtig'**
+  String ablage_ergebnis(int n, int alle);
+
+  /// Ergebnis ohne Fehler
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Stück liegt, wo es hingehört.'**
+  String get ablage_gut;
+
+  /// Ergebnis mit wenigen Fehlern
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Der Rest findet sich wieder.'**
+  String get ablage_mittel;
+
+  /// Ergebnis mit vielen Fehlern
+  ///
+  /// In de, this message translates to:
+  /// **'Es ist lange her. Schau ruhig noch einmal in die Kästen.'**
+  String get ablage_schlecht;
+
+  /// Bestwert
+  ///
+  /// In de, this message translates to:
+  /// **'Längste Serie: {n}.'**
+  String ablage_beste(int n);
+
+  /// Überschrift über den Fehlern
+  ///
+  /// In de, this message translates to:
+  /// **'Im falschen Kasten gelandet'**
+  String get ablage_daneben;
+
+  /// Noch eine Runde
+  ///
+  /// In de, this message translates to:
+  /// **'Neu mischen'**
+  String get ablage_nochmal;
+
+  /// Ablage verlassen
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück ans Regal'**
+  String get ablage_regal;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Volle Regale'**
+  String get abzeichen_kammer;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Bringe dreihundert Stücke in die Asservatenkammer.'**
+  String get abzeichen_kammer_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Ordnung im Kopf'**
+  String get abzeichen_ablage;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Sortiere zwölf Fundstücke ohne Fehler ein.'**
+  String get abzeichen_ablage_text;
+
+  /// Gelöstes Kapitel als Bild verschicken
+  ///
+  /// In de, this message translates to:
+  /// **'Als Bild teilen'**
+  String get postkarte_teilen;
+
+  /// Aufschrift auf dem Bild
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr} gelöst'**
+  String postkarte_geloest(int nr);
+
+  /// Seite mit allen Entscheidungen der Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Weggabelungen'**
+  String get wege_titel;
+
+  /// No description provided for @wege_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Sobald du ein Kapitel gelöst hast, siehst du hier, wie du dich entschieden hast.'**
+  String get wege_leer;
+
+  /// No description provided for @wege_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Wegen gegangen'**
+  String wege_zahl(int da, int alle);
+
+  /// Steht an der Antwort, die gilt
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Weg'**
+  String get wege_deiner;
+
+  /// Steht an einer Antwort aus einem früheren Durchgang
+  ///
+  /// In de, this message translates to:
+  /// **'Auch schon gegangen'**
+  String get wege_frueher;
+
+  /// No description provided for @wege_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gegangen'**
+  String get wege_nie;
+
+  /// Knopf: das Kapitel ab dieser Entscheidung neu spielen
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Weg gehen'**
+  String get wege_abbiegen;
+
+  /// No description provided for @wege_nachlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachlesen, was dann geschah'**
+  String get wege_nachlesen;
+
+  /// Die Entscheidung kommt in einem späteren Kapitel wieder vor
+  ///
+  /// In de, this message translates to:
+  /// **'Das wirkt noch nach.'**
+  String get wege_wirkt;
+
+  /// Eine oder mehrere Nummern
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder aufgetaucht in Kapitel {kapitel}.'**
+  String wege_kam_wieder(String kapitel);
+
+  /// No description provided for @wege_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt noch eine Weggabelung. Auf deinem Weg bist du nicht an ihr vorbeigekommen.'**
+  String get wege_dunkel;
+
+  /// Name vor einer eigenen Zeile
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get wege_du;
+
+  /// No description provided for @wege_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier noch einmal abbiegen?'**
+  String get wege_frage;
+
+  /// No description provided for @wege_frage_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kapitel geht ab dieser Entscheidung weiter. Sterne, Siegel und Fundstücke behältst du. Für die weitere Geschichte zählt, wie du dich jetzt entscheidest.'**
+  String get wege_frage_text;
+
+  /// No description provided for @wege_frage_angefangen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast dieses Kapitel gerade noch einmal angefangen. Dieser Durchgang geht dabei verloren.'**
+  String get wege_frage_angefangen;
+
+  /// No description provided for @wege_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbiegen'**
+  String get wege_ja;
+
+  /// Knopf unter dem Foto eines gelösten Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Wege'**
+  String get wege_knopf;
+
+  /// No description provided for @abzeichen_kreuzung.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Wege'**
+  String get abzeichen_kreuzung;
+
+  /// No description provided for @abzeichen_kreuzung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh an zehn Weggabelungen mehr als einen Weg.'**
+  String get abzeichen_kreuzung_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

@@ -65,11 +65,7 @@ abstract final class Kartei {
       final daten = await (orte[k.akte] ??= Ermittlungen.ort(k.akte));
       final stand = m.ermittlungFertig(id) != null ? null : ((m.ermittlungsStand(id)?['merkmale'] as List?) ?? const []).cast<String>().toSet();
       final mit = stand == null ? m.protokoll(id) : mitschrift(k, stand.contains);
-      Sprecher? sprecher(String wer) {
-        if (k.neue.where((n) => n.id == wer).firstOrNull case final n?) return sprecherAus(n);
-        final s = daten.szenario.suspectById[daten.npcKennung[wer] ?? wer];
-        return s == null ? null : (name: s.name.resolve(), rolle: s.role.resolve(), look: s.look);
-      }
+      Sprecher? sprecher(String wer) => sprecherIn(k, daten, wer);
 
       for (final p in {for (final g in k.gespraeche) g.person}) {
         if ((person != null && p != person) || !(mit?.contains('@$p') ?? true)) continue;
@@ -155,7 +151,7 @@ class _KarteiSeiteState extends State<KarteiSeite> {
                             child: Wrap(
                               spacing: MMass.s8,
                               runSpacing: MMass.s8,
-                              children: [for (final r in reihen) _Reiter(key: ValueKey('reihe-${r.$1}'), text: name(r), an: r.$1 == reihe, onTap: () => setState(() => _reihe = r.$1))],
+                              children: [for (final r in reihen) Kastenreiter(key: ValueKey('reihe-${r.$1}'), text: name(r), an: r.$1 == reihe, onTap: () => setState(() => _reihe = r.$1))],
                             ),
                           ),
                     child: !fertig
@@ -191,8 +187,8 @@ class _KarteiSeiteState extends State<KarteiSeite> {
 }
 
 /// Ein Reiter im Kasten.
-class _Reiter extends StatelessWidget {
-  const _Reiter({super.key, required this.text, required this.an, required this.onTap});
+class Kastenreiter extends StatelessWidget {
+  const Kastenreiter({super.key, required this.text, required this.an, required this.onTap});
 
   final String text;
   final bool an;
@@ -392,7 +388,7 @@ class _KarteiAuszugState extends State<KarteiAuszug> {
     );
     final blaetter = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final (i, p) in widget.karte.protokolle.indexed) _blatt(i, p)]);
     return Material(
-      color: f.grund.withValues(alpha: 0.92),
+      color: f.grund.withValues(alpha: 0.98),
       child: MFokusFang(
       onZurueck: widget.onZu,
       child: LayoutBuilder(

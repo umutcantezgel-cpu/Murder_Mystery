@@ -7624,6 +7624,228 @@ class LEn extends L {
       'Listen to every episode of the night radio.';
 
   @override
+  String get siegel_wahl => 'Solve under the golden seal';
+
+  @override
+  String get siegel_an => 'Under the golden seal';
+
+  @override
+  String siegel_regel(int n) {
+    return 'No hints, and mistake number $n breaks it. If it holds, it stays on the photo forever.';
+  }
+
+  @override
+  String get siegel_hilfe => 'Hint (breaks the seal)';
+
+  @override
+  String siegel_haelt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more mistakes',
+      one: 'one more mistake',
+    );
+    return 'The seal can take $_temp0.';
+  }
+
+  @override
+  String get siegel_letzter => 'One more mistake and the seal breaks.';
+
+  @override
+  String get siegel_gebrochen =>
+      'The seal is broken. The case goes on all the same.';
+
+  @override
+  String get siegel_geschafft => 'The golden seal held';
+
+  @override
+  String get abzeichen_siegel => 'No Safety Net';
+
+  @override
+  String get abzeichen_siegel_text => 'Solve a chapter under the golden seal.';
+
+  @override
+  String get abzeichen_siegelkranz => 'Keeper of the Seals';
+
+  @override
+  String get abzeichen_siegelkranz_text =>
+      'Solve twenty chapters under the golden seal.';
+
+  @override
+  String get asservate_titel => 'Evidence Room';
+
+  @override
+  String asservate_zahl(int n, int alle) {
+    return '$n of $alle pieces found';
+  }
+
+  @override
+  String get asservate_leer =>
+      'Nothing here yet. Whatever you bring back from a chapter ends up on these shelves.';
+
+  @override
+  String get asservate_unbekannt => 'Still empty';
+
+  @override
+  String asservate_kapitel(int nr, String titel) {
+    return 'Chapter $nr: $titel';
+  }
+
+  @override
+  String get asservate_fehlt => 'Something is still missing here';
+
+  @override
+  String asservate_ort(String wo) {
+    return 'Found: $wo';
+  }
+
+  @override
+  String asservate_person(String wer) {
+    return 'From $wer';
+  }
+
+  @override
+  String get ablage_titel => 'Filing';
+
+  @override
+  String get ablage_text => 'Everything is mixed up. Where does this belong?';
+
+  @override
+  String get ablage_akten => 'Sort by case';
+
+  @override
+  String get ablage_kapitel => 'Sort by chapter';
+
+  @override
+  String ablage_gehoert(String kasten) {
+    return 'That belongs to: $kasten';
+  }
+
+  @override
+  String ablage_serie(int n) {
+    return '$n in a row';
+  }
+
+  @override
+  String get ablage_leer => 'You need more pieces for that.';
+
+  @override
+  String ablage_ergebnis(int n, int alle) {
+    return '$n of $alle correct';
+  }
+
+  @override
+  String get ablage_gut => 'Every piece is where it belongs.';
+
+  @override
+  String get ablage_mittel => 'Nearly. The rest will turn up.';
+
+  @override
+  String get ablage_schlecht =>
+      'It has been a while. Have another look in the boxes.';
+
+  @override
+  String ablage_beste(int n) {
+    return 'Longest streak: $n.';
+  }
+
+  @override
+  String get ablage_daneben => 'Ended up in the wrong box';
+
+  @override
+  String get ablage_nochmal => 'Shuffle again';
+
+  @override
+  String get ablage_regal => 'Back to the shelves';
+
+  @override
+  String get abzeichen_kammer => 'Full Shelves';
+
+  @override
+  String get abzeichen_kammer_text =>
+      'Bring three hundred pieces to the evidence room.';
+
+  @override
+  String get abzeichen_ablage => 'A Tidy Mind';
+
+  @override
+  String get abzeichen_ablage_text => 'File twelve pieces without a mistake.';
+
+  @override
+  String get postkarte_teilen => 'Share as a picture';
+
+  @override
+  String postkarte_geloest(int nr) {
+    return 'Chapter $nr solved';
+  }
+
+  @override
+  String get wege_titel => 'Forks in the road';
+
+  @override
+  String get wege_leer =>
+      'Once you have solved a chapter, you can see your decisions here.';
+
+  @override
+  String wege_zahl(int da, int alle) {
+    return '$da of $alle paths taken';
+  }
+
+  @override
+  String get wege_deiner => 'Your path';
+
+  @override
+  String get wege_frueher => 'Taken before';
+
+  @override
+  String get wege_nie => 'Not taken';
+
+  @override
+  String get wege_abbiegen => 'Take this path';
+
+  @override
+  String get wege_nachlesen => 'Read what happened next';
+
+  @override
+  String get wege_wirkt => 'This will come up again.';
+
+  @override
+  String wege_kam_wieder(String kapitel) {
+    return 'Came up again in chapter $kapitel.';
+  }
+
+  @override
+  String get wege_dunkel =>
+      'There is another fork here. Your path has not led past it yet.';
+
+  @override
+  String get wege_du => 'You';
+
+  @override
+  String get wege_frage => 'Turn off here this time?';
+
+  @override
+  String get wege_frage_text =>
+      'The chapter carries on from this decision. You keep your stars, your seal and your finds. For the rest of the story, what you decide now is what counts.';
+
+  @override
+  String get wege_frage_angefangen =>
+      'You are in the middle of playing this chapter again. That run will be lost.';
+
+  @override
+  String get wege_ja => 'Turn off here';
+
+  @override
+  String get wege_knopf => 'Your paths';
+
+  @override
+  String get abzeichen_kreuzung => 'Both roads';
+
+  @override
+  String get abzeichen_kreuzung_text =>
+      'Take more than one path at ten forks in the road.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

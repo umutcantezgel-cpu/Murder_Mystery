@@ -4,6 +4,7 @@
 //   NUR=verhoer,wahl GERAET=handy SPRACHE=en flutter test …
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -21,19 +22,25 @@ import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/rueckblick.dart';
 import 'package:mordakte/ermittlung/seite.dart';
+import 'package:mordakte/ermittlung/siegel.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
+import 'package:mordakte/geschichte/ablage.dart';
 import 'package:mordakte/geschichte/abzeichen.dart';
+import 'package:mordakte/geschichte/asservate.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
+import 'package:mordakte/geschichte/postkarte.dart';
+import 'package:mordakte/geschichte/wege.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/party/erzaehler_szene.dart' show Titelkarte;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
@@ -337,8 +344,26 @@ void main() {
         await t.pump(const Duration(milliseconds: 60));
         await t.pump(const Duration(milliseconds: 460));
       });
+      // Das goldene Siegel: heil, mit Rissen, gebrochen; auf der Titelseite; im Umschlag.
+      await bild('siegel', vor('ravensmoor_01', (context) => Center(child: Wrap(spacing: 28, runSpacing: 28, alignment: WrapAlignment.center, children: [const Goldsiegel(blass: true, groesse: 150), for (var i = 0; i <= ErmittlungsStand.siegelFehler; i++) Goldsiegel(risse: i, groesse: 150), for (var i = 0; i <= ErmittlungsStand.siegelFehler; i++) Goldsiegel(risse: i, groesse: 46)]))));
+      for (final an in const [false, true]) {
+        await bild('siegel_wahl_${an ? 1 : 0}', vor('ravensmoor_01', (context) => MFilmszene(figuren: Titelkarte(oben: 'Kapitel 1', titel: Titelkarte.schrift(context, 'Die Nacht davor'), unten: 'Ein Hof im Schnee'), text: SiegelWahl(an: an, onWahl: (_) {}), aktionen: [MKnopf(text: 'Weiter', onPressed: () {})])));
+      }
+      {
+        final s = mitten('ravensmoor_01', 3)..merke(ErmittlungsStand.siegelMerkmal);
+        await bild('siegel_wacht', vor('ravensmoor_01', (_) => Stack(fit: StackFit.expand, children: [ZieleFenster(stand: s, onZu: () {}, onNotizbuch: () {}), SiegelWacht(stand: s)])), vorher: () async {
+          for (var n = 0; n < 3; n++) {
+            s.entdeckt('probe');
+            await t.pump(const Duration(milliseconds: 16));
+            await t.pump(const Duration(milliseconds: 700));
+            await t.pump(const Duration(milliseconds: 500));
+            await bildJetzt('siegel_wacht_$n');
+            await t.pump(const Duration(seconds: 3));
+          }
+        });
+      }
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
-      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke(ErmittlungsStand.siegelMerkmal)..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
         final graph = kapitel[id]!.daten.kanon.graph;
         final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();
@@ -379,11 +404,77 @@ void main() {
       await t.runAsync(() async {
         for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {
           meta.schliesseErmittlung(k, sterne: 1 + k.codeUnits.last % 3, minuten: 48);
+          if (k.codeUnits.last % 3 == 2) meta.setzeGeschichte(siegelTat(k));
         }
       });
       for (final a in [Abzeichen.verhoer, Abzeichen.hilfe, Abzeichen.schleichen]) {
         meta.setzeGeschichte(a.tat);
       }
+      for (final (i, id) in ['ravensmoor_02', 'geschichte_01', 'schlosskeller_08'].indexed) {
+        await bild('postkarte_$i', (_) => Center(child: FittedBox(child: Kapitelkarte(id: id, nr: int.parse(id.split('_').last), titel: v.titel(id), sterne: 3 - i, siegel: i != 1))));
+      }
+      // Asservatenkammer: aus den gelösten Kapiteln fehlt hier und da ein Stück.
+      Future<void> bis(Finder f) async {
+        for (var i = 0; i < 60 && f.evaluate().isEmpty; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 60));
+        }
+        await t.pump(const Duration(seconds: 1));
+      }
+
+      // Weggabelungen: zwei Kapitel mit Mitschrift, eines aus der Zeit davor.
+      const wege = ['blue_palm_01', 'blue_palm_02', 'blue_palm_03'];
+      await t.runAsync(() async {
+        for (final id in wege) {
+          final g = await v.lade(id, mitgenommen: const {});
+          final s = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht);
+          spiele(s);
+          meta.schliesseErmittlung(id, sterne: 3, minuten: 60, merker: s.neueMerker, verlauf: id.endsWith('3') ? null : s.verlauf,
+              wege: {for (final m in s.merkmale) if (m.startsWith('wahl:')) m.substring(5), if (id.endsWith('2')) for (final e in g.kapitel.wahlen.take(1)) '${e.id}=${e.wahl!.optionen.last.id}'});
+        }
+        await Wege.laden(meta, wege);
+      });
+      Finder zettel() => find.byWidgetPredicate((w) => w is Icon && w.icon == Icons.expand_more_rounded);
+      await bild('wege', (_) => const WegeSeite(reihe: 'blue_palm'), vorher: () async {
+        await bis(zettel());
+        await t.ensureVisible(zettel().first);
+        await t.tap(zettel().first);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 800));
+      });
+      await bild('wege_ziel', (_) => const WegeSeite(kapitel: 'blue_palm_02'), vorher: () => bis(zettel()));
+
+      final bestand = Asservate.bestand(v);
+      meta.schliesseErmittlung('schlosskeller_01', sterne: 2, minuten: 50, mitgenommen: [for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null || k == 'schlosskeller_01') for (final (i, x) in bestand[k]!.indexed) if (i % 5 != 3) x]);
+      await t.runAsync(() => Asservate.laden([for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null) k]));
+      await bild('asservate', (_) => const AsservatenSeite(), vorher: () => bis(find.byType(Archivkasten)));
+      await bild('asservate_kasten', (_) => const AsservatenSeite(reihe: 'schlosskeller'), vorher: () => bis(find.byType(Stueckbild)));
+      for (final akten in const [true, false]) {
+        final name = akten ? 'ablage_akten' : 'ablage_kapitel';
+        await bild(name, (_) => AblageSeite(meta: meta, nachAkten: akten, zufall: math.Random(7), onZu: () {}), vorher: () async {
+          await bis(find.byKey(const ValueKey('ablage-karte')));
+          if (akten) return;
+          await bildJetzt('${name}_ruhe');
+          for (var i = 0; i < 4; i++) {
+            await t.tap(find.byKey(const ValueKey('ablage-1')));
+            await t.pump(const Duration(milliseconds: 16));
+            await t.pump(const Duration(milliseconds: 700));
+            if (i == 1) await bildJetzt('${name}_wurf');
+            await t.pump(const Duration(seconds: 1));
+            await t.pump(const Duration(milliseconds: 100));
+          }
+        });
+      }
+      await bild('ablage_ende', (_) => AblageSeite(meta: meta, nachAkten: false, zufall: math.Random(7), onZu: () {}), vorher: () async {
+        await bis(find.byKey(const ValueKey('ablage-karte')));
+        for (var i = 0; i < Sortierspiel.laenge; i++) {
+          await t.tap(find.byKey(ValueKey('ablage-${i % 3}')));
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(seconds: 2));
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        await t.pump(const Duration(seconds: 1));
+      });
       await bild('abzeichen', (_) => const AbzeichenSeite());
       await bild('abzeichen_unten', (_) => const AbzeichenSeite(), rollen: groesse.width < 600 ? 700 : 400);
       // Vor der Seite laden: Was die Uhr des Tests einmal holt, kommt außerhalb nicht mehr an.

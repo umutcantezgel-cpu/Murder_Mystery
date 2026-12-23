@@ -14,6 +14,7 @@ import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geschichte/abzeichen.dart';
 import '../geschichte/kartei.dart';
+import '../geschichte/wege.dart';
 import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
@@ -44,6 +45,7 @@ import 'karte.dart';
 import 'laden.dart';
 import 'lampe.dart';
 import 'rueckblick.dart';
+import 'siegel.dart';
 import 'stand.dart';
 import 'verhoer.dart';
 import 'wand.dart';
@@ -117,12 +119,6 @@ class _LadenState extends State<_Laden> {
   }();
 
   /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
-  static String _stil(Kapitel k) {
-    if (AkteStil.fuer(k.akte).id == k.akte) return k.akte;
-    final reihe = k.id.substring(0, k.id.lastIndexOf('_'));
-    return reihe == 'geschichte' ? 'haelfte' : reihe;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -131,7 +127,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: _stil(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
           null => MRahmen(
             aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
             child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
@@ -172,7 +168,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final j = _meta.ermittlungsStand(_platz);
     return _runde == null || (j?['runde'] as Map?)?['lauf'] == _lauf!.lauf ? j : null;
   }();
-  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _meta.merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
+
+  /// Beim zweiten Mal zählt nicht mehr, wie man sich in diesem Kapitel damals entschieden hat.
+  Set<String> get _merker => _meta.ermittlungFertig(_k.id) == null ? _meta.merker : _meta.merker.difference(_k.wahlMerker);
+  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
   late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
   });
@@ -250,11 +249,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Das Kapitel beginnt mit seinem Titel, groß wie im Kino; danach der Vorspann.
   late bool _titelbild = !_stand.weiss('m_vorspann');
 
+  /// Will man das Kapitel unter Siegel lösen? Das gibt es nur allein.
+  late bool _siegel = _stand.mitSiegel;
+
   /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
   late final Future<void> _ersteStimme = _holeStimme();
   Future<void> _beginne() async {
     await _ersteStimme;
     if (!mounted || !_titelbild) return;
+    if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
     void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
     final lief = _rueckblick(danach: () {
@@ -276,7 +279,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _oeffne(() => RueckblickFenster(
           titel: _k.titel,
           bilder: bilder,
-          kulisse: _LadenState._stil(_k),
+          kulisse: kulisseZu(_k),
           ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
           ich: _ich,
           onFertig: danach,
@@ -424,7 +427,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           look: look,
           onWahl: (o) {
             _schliesse();
-            _zeige(_stand.waehle(e, o));
+            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
           },
         );
       }
@@ -469,12 +472,18 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final vorher = verlieheneAbzeichen(_meta, widget.geladen.alle);
     final (da, alle) = _stand.amRand;
     _fertig = true;
+    // Wer als Gast mitspielt und das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
+    final gast = _runde != null && !_runde!.gastgeber && schonGeloest;
+    final genommen = {for (final m in _stand.merkmale) if (m.startsWith('wahl:')) m.substring(5)};
+    final frueher = Wege.gegangen(_k, _meta);
     _meta.schliesseErmittlung(
       _k.id,
       sterne: _stand.sterne,
       minuten: (_stand.sekunden / 60).round(),
-      // Wer das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
-      merker: _runde != null && !_runde!.gastgeber && schonGeloest ? const {} : _stand.neueMerker,
+      merker: gast ? const {} : _stand.neueMerker,
+      verworfen: gast ? const {} : _k.wahlMerker.difference(_stand.neueMerker),
+      verlauf: gast ? null : _stand.verlauf,
+      wege: {...frueher, ...genommen},
       mitgenommen: [for (final f in _stand.bleibende) f.id],
       protokoll: Kartei.mitschrift(_k, _stand.weiss),
     );
@@ -488,6 +497,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     ]) {
       if (getan) _meta.setzeGeschichte(tat.tat);
     }
+    if (_stand.siegelHeil) _meta.setzeGeschichte(siegelTat(_k.id));
     _verliehen = verlieheneAbzeichen(_meta, widget.geladen.alle).difference(vorher);
   }
 
@@ -504,7 +514,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       _oeffne(() => EndeFenster(
             stand: _stand,
             leute: [for (final p in leute) ?_sprecher(p)],
-            kulisse: _LadenState._stil(_k),
+            kulisse: kulisseZu(_k),
             bild: 1 + _k.nr % 4,
             folgt: folgt,
             abzeichen: _verliehen.toList(),
@@ -1112,6 +1122,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             if (szene.weg case final weg?)
               Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: weg, text: l.gemeinsam_weghoeren)),
           ],
+          if (_stand.mitSiegel) SiegelWacht(stand: _stand),
           if (_runde != null && (gast != null || zettel != null))
             Positioned(
               left: breit ? 28 : MMass.s12,
@@ -1145,7 +1156,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       child: MFilmszene(
         onTippen: _beginne,
         figuren: Titelkarte(oben: l.geschichte_kapitel_zu(_k.nr), titel: Titelkarte.schrift(context, _k.titel), unten: _k.untertitel),
-        text: StimmenZeile(kapitel: _k.id),
+        text: _runde != null
+            ? StimmenZeile(kapitel: _k.id)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
+                  StimmenZeile(kapitel: _k.id),
+                ],
+              ),
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
           MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _beginne),
@@ -1200,6 +1219,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                     _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, taste: breit ? 'O' : null, onTap: ruhig ? _orte : null),
                   ],
                 ),
+                if (_stand.mitSiegel && _gang == null) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: SiegelMarke(stand: _stand)),
                 if (r != null && _gang == null)
                   Padding(
                     padding: const EdgeInsets.only(top: MMass.s8),

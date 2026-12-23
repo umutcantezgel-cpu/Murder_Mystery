@@ -10,9 +10,13 @@ import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
+import 'asservate.dart';
 import 'geschichte.dart';
 import 'nachtradio.dart';
 import 'zustellung.dart';
+
+/// Unter diesem Namen steht im Spielstand, dass [kapitel] mit heilem Siegel gelöst ist.
+String siegelTat(String kapitel) => 'siegel_$kapitel';
 
 /// Die Abzeichen der langen Geschichte. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
 /// gelungen ist, merkt sich das Kapitel als Tat.
@@ -29,7 +33,12 @@ enum Abzeichen {
   schleichen(Icons.do_not_step_rounded),
   zusammen(Icons.group_rounded),
   post(Icons.local_post_office_rounded),
-  radio(Icons.radio_rounded);
+  radio(Icons.radio_rounded),
+  siegel(Icons.verified_rounded),
+  siegelkranz(Icons.workspace_premium_rounded),
+  kammer(Icons.inventory_2_rounded),
+  ablage(Icons.all_inbox_rounded),
+  kreuzung(Icons.alt_route_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -52,6 +61,11 @@ enum Abzeichen {
         zusammen => l.abzeichen_zusammen,
         post => l.abzeichen_post,
         radio => l.abzeichen_radio,
+        siegel => l.abzeichen_siegel,
+        siegelkranz => l.abzeichen_siegelkranz,
+        kammer => l.abzeichen_kammer,
+        ablage => l.abzeichen_ablage,
+        kreuzung => l.abzeichen_kreuzung,
       };
 
   String text(L l) => switch (this) {
@@ -68,6 +82,11 @@ enum Abzeichen {
         zusammen => l.abzeichen_zusammen_text,
         post => l.abzeichen_post_text,
         radio => l.abzeichen_radio_text,
+        siegel => l.abzeichen_siegel_text,
+        siegelkranz => l.abzeichen_siegelkranz_text,
+        kammer => l.abzeichen_kammer_text,
+        ablage => l.abzeichen_ablage_text,
+        kreuzung => l.abzeichen_kreuzung_text,
       };
 }
 
@@ -86,6 +105,7 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
     final da = ids.where((k) => m.ermittlungFertig(k) != null).length;
     if (da * beste.von > beste.da * ids.length) beste = (da: da, von: ids.length);
   }
+  final gesiegelt = kapitel.where((k) => m.geschichteGetan(siegelTat(k))).length;
   final halb = (kapitel.length / 2).ceil();
   ({int da, int von}) tat(Abzeichen a) => (da: m.geschichteGetan(a.tat) ? 1 : 0, von: 1);
   ({int da, int von}) zahl(int da, int von) => (da: math.min(da, von), von: von);
@@ -100,6 +120,10 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.himmel => zahl(sterne.fold(0, (x, s) => x + s), 100),
         Abzeichen.post => zahl(post.where(m.geschichteGetan).length, 10),
         Abzeichen.radio => zahl(folgen.where(m.geschichteGetan).length, math.max(1, folgen.length)),
+        Abzeichen.siegel => zahl(gesiegelt, 1),
+        Abzeichen.siegelkranz => zahl(gesiegelt, 20),
+        Abzeichen.kammer => zahl(Asservate.gefunden(m), 300),
+        Abzeichen.kreuzung => zahl(m.doppelteWege, 10),
         _ => tat(a),
       },
   };

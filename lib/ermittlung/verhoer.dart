@@ -333,7 +333,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
                             children: [
                               if (satz != null) MKnopf(text: l.ermittlung_widersprechen, onPressed: () => karte == null ? _dann(widget.onWidersprechen, satz) : _spiele(karte.id, satz)),
                               if (satz != null && r.behauptungen[satz].mehr.isNotEmpty) MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: () => _dann(widget.onNachhaken, satz)),
-                              if (!hilfe) MKnopf(text: l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
+                              if (!hilfe) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
                             ],
                           ),
                         ],
@@ -472,7 +472,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProvid
         if (widget.stand.hilfenGelesen(hilfeId) > 0) HilfeSatz(r.hilfe),
       ],
       knoepfe: [
-        if (widget.stand.hilfenGelesen(hilfeId) == 0) MKnopf(text: l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
+        if (widget.stand.hilfenGelesen(hilfeId) == 0) MKnopf(text: widget.stand.siegelHeil ? l.siegel_hilfe : l.ermittlung_hilfe, art: MKnopfArt.leise, onPressed: () => widget.stand.hilfGelesen(hilfeId)),
         MKnopf(text: l.ermittlung_nachhaken, art: MKnopfArt.zweit, onPressed: satz == null || r.behauptungen[satz].mehr.isEmpty ? null : () => _dann(widget.onNachhaken, satz)),
         MKnopf(text: l.ermittlung_widersprechen, icon: Icons.gavel_rounded, onPressed: satz == null ? null : () => _dann(widget.onWidersprechen, satz)),
       ],

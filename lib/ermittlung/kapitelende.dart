@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 
 import '../geschichte/abzeichen.dart';
 import '../geschichte/kapitelwand.dart' show Fotoabzug;
+import '../geschichte/postkarte.dart';
 import '../klang/geschichte.dart';
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Personenreihe;
 import '../stil/stil.dart';
 import 'bausteine.dart';
+import 'siegel.dart';
 import 'stand.dart';
 
 /// Das Kapitel ist geschafft: ein Filmplakat mit den Leuten, um die es ging. Erst gehen sie im
@@ -52,8 +55,19 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
   /// Der Einsatz der Musik und wann darin die drei Sterne klingen (Partitur `stichSterne`).
   static const _einsatz = 1300;
   static const _toene = [300, 625, 950];
-  bool _klingt = false;
+
+  /// Danach kommt das Siegel, wenn es gehalten hat.
+  static const _siegel = 1420;
+  bool _klingt = false, _gesiegelt = false;
   var _hell = 0;
+
+  /// Höhe des Textes unten, sobald sie feststeht.
+  final _unten = GlobalKey();
+  double _text = 0;
+  void _miss(_) {
+    final h = _unten.currentContext?.size?.height ?? 0;
+    if (mounted && (h - _text).abs() > 1) setState(() => _text = h);
+  }
 
   late final _reihe = widget.leute.take(7).toList();
 
@@ -75,6 +89,10 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
   void _takt() {
     final n = (_lauf.value / 0.42 * _reihe.length).ceil().clamp(0, _reihe.length);
     if (n != _hell) setState(() => _hell = n);
+    if (!_gesiegelt && widget.stand.siegelHeil && _lauf.value * _dauer >= _einsatz + _siegel - 60) {
+      _gesiegelt = true;
+      Klang.instanz.spiele('siegel', laut: 0.8);
+    }
     if (!_klingt && _lauf.value * _dauer >= _einsatz) {
       _klingt = true;
       Kapitelton.sterne(widget.stand.sterne);
@@ -116,6 +134,7 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback(_miss);
     final l = L.of(context);
     final f = MFarben.von(context), s = MSchrift.von(context);
     final k = widget.stand.kapitel;
@@ -149,13 +168,17 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
         ],
       ),
     );
-    final sterne = Semantics(label: l.ermittlung_sterne(widget.stand.sterne), child: Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < 3; i++) _stern(i, breit ? 74 : 58, f)]));
+    final sterne = Semantics(label: l.ermittlung_sterne(widget.stand.sterne), child: Row(mainAxisSize: MainAxisSize.min, children: [
+      for (var i = 0; i < 3; i++) _stern(i, breit ? 74 : 58, f),
+      if (widget.stand.siegelHeil) Padding(padding: const EdgeInsets.only(left: MMass.s16), child: _stempel(_einsatz + _siegel, Goldsiegel(groesse: breit ? 92 : 70))),
+    ]));
     final abspann = _spaeter(
       0.78,
       Column(
         crossAxisAlignment: ausrichtung,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (widget.stand.siegelHeil) Text(l.siegel_geschafft, textAlign: textlage, style: s.marke.copyWith(color: const Color(0xFFFFE3A0))),
           Text([l.ermittlung_dauer((widget.stand.sekunden / 60).round()), if (alle > 0) l.ermittlung_am_rand(da, alle)].join('  ·  '), textAlign: textlage, style: leise),
           if (wahlen.isNotEmpty) ...[
             const SizedBox(height: MMass.s12),
@@ -229,7 +252,8 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
         builder: (context, box) {
           final h = box.maxHeight, w = box.maxWidth;
           final mitLeuten = _reihe.isNotEmpty && h >= 520 && MediaQuery.textScalerOf(context).scale(10) <= 15;
-          final buehne = h * (breit ? 0.68 : 0.56);
+          // Am Handy stehen die Leute über dem Text, so hoch er auch wird.
+          final buehne = breit ? h * 0.68 : (_text == 0 ? h * 0.56 : (h - _text - rand.top - rand.bottom - 26).clamp(h * 0.26, h * 0.56));
           return Stack(
             fit: StackFit.expand,
             children: [
@@ -302,8 +326,21 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                               Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [if (h >= 700) if (foto(300) case final b?) ...[b, const SizedBox(height: MMass.s32)], sterne, const SizedBox(height: MMass.s20), ConstrainedBox(constraints: BoxConstraints(maxWidth: math.min(w * 0.36, 520)), child: knoepfe)]),
                             ],
                           )
-                        : Column(mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s8), sterne, const SizedBox(height: MMass.s8), abspann, const SizedBox(height: MMass.s20),
+                        : Column(key: _unten, mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s8), sterne, const SizedBox(height: MMass.s8), abspann, const SizedBox(height: MMass.s20),
                             if (h >= 700 && widget.folgt != null && widget.onRadio == null) Row(children: [foto(w * 0.4) ?? const SizedBox.shrink(), const SizedBox(width: MMass.s16), Expanded(child: knoepfe)]) else knoepfe]),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: rand.right + (breit ? MMass.s20 : MMass.s8),
+                top: rand.top + (breit ? MMass.s20 : 62),
+                child: _spaeter(
+                  0.8,
+                  IconButton(
+                    key: const ValueKey('ende-teilen'),
+                    tooltip: l.postkarte_teilen,
+                    icon: Icon(Icons.ios_share_rounded, color: f.papier, shadows: schatten),
+                    onPressed: () => zeigePostkarte(context, id: k.id, nr: k.nr, titel: k.titel, sterne: widget.stand.sterne, siegel: widget.stand.siegelHeil),
                   ),
                 ),
               ),

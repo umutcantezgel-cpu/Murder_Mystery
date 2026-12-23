@@ -11,6 +11,7 @@ import '../geschichte/schattenriss.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
+import '../party/daten.dart';
 import '../party/gespraechsbuehne.dart' show Bauchbinde, stimmungZu;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
@@ -21,6 +22,13 @@ import 'kapitel.dart';
 typedef Sprecher = ({String name, String rolle, LookDef look});
 
 Sprecher sprecherAus(NeuePerson n) => (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look));
+
+/// Wer im Kapitel [k] unter der Kennung [wer] auftritt.
+Sprecher? sprecherIn(Kapitel k, PartyDaten daten, String wer) {
+  if (k.neue.where((n) => n.id == wer).firstOrNull case final n?) return sprecherAus(n);
+  final s = daten.szenario.suspectById[daten.npcKennung[wer] ?? wer];
+  return s == null ? null : (name: s.name.resolve(), rolle: s.role.resolve(), look: s.look);
+}
 
 /// Die Farbe, an der man eine Person wiedererkennt: die ihres Mantels, hell genug für den dunklen Grund.
 Color sprecherFarbe(LookDef look) {

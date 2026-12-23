@@ -7038,6 +7038,292 @@
   "@abzeichen_radio_text": {
     "description": "Abzeichen der langen Geschichte"
   },
+  "siegel_wahl": "Unter goldenem Siegel lösen",
+  "@siegel_wahl": {
+    "description": "Auswahl auf der Titelseite eines Kapitels: freiwillig schwerer"
+  },
+  "siegel_an": "Unter goldenem Siegel",
+  "@siegel_an": {
+    "description": "Die Auswahl ist getroffen"
+  },
+  "siegel_regel": "Keine Hilfe, beim {n}. Fehler bricht es. Hält es, klebt es für immer auf dem Foto.",
+  "@siegel_regel": {
+    "description": "Regel des goldenen Siegels",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "siegel_hilfe": "Hilfe (bricht das Siegel)",
+  "@siegel_hilfe": {
+    "description": "Knopf und Umschlag, solange das goldene Siegel hält"
+  },
+  "siegel_haelt": "Das Siegel hält noch {n, plural, =1{einen Fehler} other{{n} Fehler}} aus.",
+  "@siegel_haelt": {
+    "description": "Zustand des goldenen Siegels",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "siegel_letzter": "Noch ein Fehler, dann bricht das Siegel.",
+  "@siegel_letzter": {
+    "description": "Zustand des goldenen Siegels"
+  },
+  "siegel_gebrochen": "Das Siegel ist gebrochen. Der Fall geht trotzdem weiter.",
+  "@siegel_gebrochen": {
+    "description": "Zustand des goldenen Siegels"
+  },
+  "siegel_geschafft": "Das goldene Siegel hat gehalten",
+  "@siegel_geschafft": {
+    "description": "Abspann eines Kapitels"
+  },
+  "abzeichen_siegel": "Ohne Netz",
+  "@abzeichen_siegel": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_siegel_text": "Löse ein Kapitel unter goldenem Siegel.",
+  "@abzeichen_siegel_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_siegelkranz": "Siegelbewahrer",
+  "@abzeichen_siegelkranz": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_siegelkranz_text": "Löse zwanzig Kapitel unter goldenem Siegel.",
+  "@abzeichen_siegelkranz_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "asservate_titel": "Asservatenkammer",
+  "@asservate_titel": {
+    "description": "Sammlung aller Fundstücke der langen Geschichte"
+  },
+  "asservate_zahl": "{n} von {alle} Stücken gefunden",
+  "@asservate_zahl": {
+    "description": "Fortschritt der Sammlung",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "asservate_leer": "Noch steht hier nichts. Was du aus einem Kapitel mitbringst, landet in diesem Regal.",
+  "@asservate_leer": {
+    "description": "Leere Sammlung"
+  },
+  "asservate_unbekannt": "Noch leer",
+  "@asservate_unbekannt": {
+    "description": "Schild eines leeren Kastens"
+  },
+  "asservate_kapitel": "Kapitel {nr}: {titel}",
+  "@asservate_kapitel": {
+    "description": "Herkunft eines Fundstücks",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "asservate_fehlt": "Hier fehlt noch etwas",
+  "@asservate_fehlt": {
+    "description": "Platzhalter für ein nicht gefundenes Stück"
+  },
+  "asservate_ort": "Gefunden: {wo}",
+  "@asservate_ort": {
+    "description": "Fundort",
+    "placeholders": {
+      "wo": {
+        "type": "String"
+      }
+    }
+  },
+  "asservate_person": "Von {wer}",
+  "@asservate_person": {
+    "description": "Wer es gesagt hat",
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ablage_titel": "Die Ablage",
+  "@ablage_titel": {
+    "description": "Sortierspiel mit Fundstücken"
+  },
+  "ablage_text": "Alles durcheinander. Wohin gehört das?",
+  "@ablage_text": {
+    "description": "Aufforderung im Sortierspiel"
+  },
+  "ablage_akten": "Nach Akten sortieren",
+  "@ablage_akten": {
+    "description": "Knopf in der Asservatenkammer"
+  },
+  "ablage_kapitel": "Nach Kapiteln sortieren",
+  "@ablage_kapitel": {
+    "description": "Knopf in der Asservatenkammer"
+  },
+  "ablage_gehoert": "Das gehört zu: {kasten}",
+  "@ablage_gehoert": {
+    "description": "Nach einem falschen Wurf",
+    "placeholders": {
+      "kasten": {
+        "type": "String"
+      }
+    }
+  },
+  "ablage_serie": "{n} in Folge",
+  "@ablage_serie": {
+    "description": "Richtige hintereinander",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ablage_leer": "Dafür brauchst du mehr Fundstücke.",
+  "@ablage_leer": {
+    "description": "Zu wenig zu sortieren"
+  },
+  "ablage_ergebnis": "{n} von {alle} richtig",
+  "@ablage_ergebnis": {
+    "description": "Ergebnis einer Runde",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "ablage_gut": "Jedes Stück liegt, wo es hingehört.",
+  "@ablage_gut": {
+    "description": "Ergebnis ohne Fehler"
+  },
+  "ablage_mittel": "Fast. Der Rest findet sich wieder.",
+  "@ablage_mittel": {
+    "description": "Ergebnis mit wenigen Fehlern"
+  },
+  "ablage_schlecht": "Es ist lange her. Schau ruhig noch einmal in die Kästen.",
+  "@ablage_schlecht": {
+    "description": "Ergebnis mit vielen Fehlern"
+  },
+  "ablage_beste": "Längste Serie: {n}.",
+  "@ablage_beste": {
+    "description": "Bestwert",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ablage_daneben": "Im falschen Kasten gelandet",
+  "@ablage_daneben": {
+    "description": "Überschrift über den Fehlern"
+  },
+  "ablage_nochmal": "Neu mischen",
+  "@ablage_nochmal": {
+    "description": "Noch eine Runde"
+  },
+  "ablage_regal": "Zurück ans Regal",
+  "@ablage_regal": {
+    "description": "Ablage verlassen"
+  },
+  "abzeichen_kammer": "Volle Regale",
+  "@abzeichen_kammer": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_kammer_text": "Bringe dreihundert Stücke in die Asservatenkammer.",
+  "@abzeichen_kammer_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ablage": "Ordnung im Kopf",
+  "@abzeichen_ablage": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ablage_text": "Sortiere zwölf Fundstücke ohne Fehler ein.",
+  "@abzeichen_ablage_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "postkarte_teilen": "Als Bild teilen",
+  "@postkarte_teilen": {
+    "description": "Gelöstes Kapitel als Bild verschicken"
+  },
+  "postkarte_geloest": "Kapitel {nr} gelöst",
+  "@postkarte_geloest": {
+    "description": "Aufschrift auf dem Bild",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "wege_titel": "Weggabelungen",
+  "@wege_titel": {
+    "description": "Seite mit allen Entscheidungen der Geschichte"
+  },
+  "wege_leer": "Sobald du ein Kapitel gelöst hast, siehst du hier, wie du dich entschieden hast.",
+  "wege_zahl": "{da} von {alle} Wegen gegangen",
+  "@wege_zahl": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "wege_deiner": "Dein Weg",
+  "@wege_deiner": {
+    "description": "Steht an der Antwort, die gilt"
+  },
+  "wege_frueher": "Auch schon gegangen",
+  "@wege_frueher": {
+    "description": "Steht an einer Antwort aus einem früheren Durchgang"
+  },
+  "wege_nie": "Nicht gegangen",
+  "wege_abbiegen": "Diesen Weg gehen",
+  "@wege_abbiegen": {
+    "description": "Knopf: das Kapitel ab dieser Entscheidung neu spielen"
+  },
+  "wege_nachlesen": "Nachlesen, was dann geschah",
+  "wege_wirkt": "Das wirkt noch nach.",
+  "@wege_wirkt": {
+    "description": "Die Entscheidung kommt in einem späteren Kapitel wieder vor"
+  },
+  "wege_kam_wieder": "Wieder aufgetaucht in Kapitel {kapitel}.",
+  "@wege_kam_wieder": {
+    "description": "Eine oder mehrere Nummern",
+    "placeholders": {
+      "kapitel": {
+        "type": "String"
+      }
+    }
+  },
+  "wege_dunkel": "Hier liegt noch eine Weggabelung. Auf deinem Weg bist du nicht an ihr vorbeigekommen.",
+  "wege_du": "Du",
+  "@wege_du": {
+    "description": "Name vor einer eigenen Zeile"
+  },
+  "wege_frage": "Hier noch einmal abbiegen?",
+  "wege_frage_text": "Das Kapitel geht ab dieser Entscheidung weiter. Sterne, Siegel und Fundstücke behältst du. Für die weitere Geschichte zählt, wie du dich jetzt entscheidest.",
+  "wege_frage_angefangen": "Du hast dieses Kapitel gerade noch einmal angefangen. Dieser Durchgang geht dabei verloren.",
+  "wege_ja": "Abbiegen",
+  "wege_knopf": "Deine Wege",
+  "@wege_knopf": {
+    "description": "Knopf unter dem Foto eines gelösten Kapitels"
+  },
+  "abzeichen_kreuzung": "Beide Wege",
+  "abzeichen_kreuzung_text": "Geh an zehn Weggabelungen mehr als einen Weg.",
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

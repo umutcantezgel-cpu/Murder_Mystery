@@ -1,12 +1,17 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../ermittlung/rueckblick.dart' show zeigeRueckblick;
+import '../ermittlung/siegel.dart' show Goldsiegel;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
+import 'postkarte.dart';
 import 'schattenriss.dart' show EulenZeichen;
 
 /// Ein Sofortbild an der Wand: ein Kapitel oder eine Folge des Nachtradios.
@@ -25,7 +30,7 @@ sealed class Wandbild {
 }
 
 class Kapitelbild extends Wandbild {
-  const Kapitelbild({required super.schluessel, required super.titel, required super.text, required super.onTap, required this.id, required this.nr, required this.offen, required this.naechstes, this.frisch = false, this.sterne});
+  const Kapitelbild({required super.schluessel, required super.titel, required super.text, required super.onTap, required this.id, required this.nr, required this.offen, required this.naechstes, this.frisch = false, this.sterne, this.siegel = false});
 
   /// Kennung des Kapitels, zugleich der Name seines Fotos.
   final String id;
@@ -37,6 +42,9 @@ class Kapitelbild extends Wandbild {
 
   /// Sterne aus dem Bericht, wenn das Kapitel gelöst ist.
   final int? sterne;
+
+  /// Unter goldenem Siegel gelöst.
+  final bool siegel;
 
   static String pfad(String id) => 'assets/kapitel/$id.webp';
 
@@ -256,6 +264,7 @@ class _SofortbildState extends State<_Sofortbild> {
           ),
         ),
         if (k.sterne case final n?) Positioned(right: 5, bottom: 4, child: Sternreihe(n, groesse: 21)),
+        if (k.siegel) const Positioned(right: 4, top: 4, child: Goldsiegel(groesse: 38)),
         if (k.naechstes)
           Positioned(
             left: 0,
@@ -340,12 +349,12 @@ class Kapitelfoto extends StatelessWidget {
 
 /// Ein Sofortbild für sich allein, mit dem Titel des Kapitels auf dem Rand.
 class Fotoabzug extends StatelessWidget {
-  const Fotoabzug(this.id, {super.key, required this.titel, required this.breite, this.sterne, this.frisch = false, this.winkel = -0.018});
+  const Fotoabzug(this.id, {super.key, required this.titel, required this.breite, this.sterne, this.siegel = false, this.frisch = false, this.winkel = -0.018});
 
   final String id, titel;
   final double breite, winkel;
   final int? sterne;
-  final bool frisch;
+  final bool frisch, siegel;
 
   @override
   Widget build(BuildContext context) {
@@ -363,6 +372,7 @@ class Fotoabzug extends StatelessWidget {
             child: Stack(fit: StackFit.expand, children: [
               Kapitelfoto(id, frisch: frisch),
               if (sterne case final n?) Positioned(right: 10, bottom: 8, child: Sternreihe(n, groesse: 34)),
+              if (siegel) Positioned(right: 10, top: 10, child: Goldsiegel(groesse: breite * 0.17)),
             ]),
           ),
           Padding(
@@ -422,7 +432,7 @@ class _InDerHand extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Fotoabzug(bild.id, titel: bild.titel, breite: breite, sterne: bild.sterne),
+                    Fotoabzug(bild.id, titel: bild.titel, breite: breite, sterne: bild.sterne, siegel: bild.siegel),
                     const SizedBox(height: MMass.s32),
                     Text('${l.geschichte_kapitel_zu(bild.nr)}  ·  $dauer', style: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
                     const SizedBox(height: MMass.s8),
@@ -438,6 +448,22 @@ class _InDerHand extends StatelessWidget {
                         onLos();
                       },
                     ),
+                    if (bild.sterne case final sterne?) ...[
+                      const SizedBox(height: MMass.s16),
+                      _Werkzeugleiste([
+                        (l.ermittlung_rueck, Icons.theaters_rounded, () => zeigeRueckblick(Navigator.of(context), bild.id)),
+                        (
+                          l.wege_knopf,
+                          Icons.alt_route_rounded,
+                          () {
+                            final weg = GoRouter.of(context);
+                            zu();
+                            weg.go('${Routes.geschichteWege}?kapitel=${bild.id}');
+                          },
+                        ),
+                        (l.postkarte_teilen, Icons.ios_share_rounded, () => zeigePostkarte(context, id: bild.id, nr: bild.nr, titel: bild.titel, sterne: sterne, siegel: bild.siegel)),
+                      ]),
+                    ],
                   ],
                 ),
               ),
@@ -445,6 +471,55 @@ class _InDerHand extends StatelessWidget {
           ),
           Positioned(top: MMass.s8, right: MMass.s8, child: ZuKnopf(onZu: zu)),
         ]),
+      ),
+    );
+  }
+}
+
+/// Was man mit einem gelösten Kapitel sonst noch tun kann: Zeichen über Wort, nebeneinander. Bei großer
+/// Schrift stehen die Knöpfe untereinander.
+class _Werkzeugleiste extends StatelessWidget {
+  const _Werkzeugleiste(this.knoepfe);
+  final List<(String, IconData, VoidCallback)> knoepfe;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (text, zeichen, tut) in knoepfe) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: MKnopf(text: text, icon: zeichen, art: MKnopfArt.zweit, breit: true, onPressed: tut)),
+        ],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, (text, zeichen, tut)) in knoepfe.indexed) ...[
+            if (i > 0) const SizedBox(width: MMass.s8),
+            Expanded(
+              child: Semantics(
+                button: true,
+                child: Material(
+                  color: f.flaecheHoch.withValues(alpha: 0.9),
+                  child: InkWell(
+                    onTap: tut,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
+                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Icon(zeichen, color: f.akzentHell, size: 26),
+                        const SizedBox(height: 6),
+                        Text(text, textAlign: TextAlign.center, style: MSchrift.von(context).text.copyWith(fontSize: 14.5, height: 1.15, color: f.papier)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

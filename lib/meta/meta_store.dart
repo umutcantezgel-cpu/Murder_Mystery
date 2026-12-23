@@ -310,6 +310,7 @@ class MetaStore extends ChangeNotifier {
   final Map<String, Map<String, String>> _einladungen = {};
   final Map<String, ({String fall, int ergebnis})> _tagesfaelle = {};
   final Map<String, ({int sterne, int minuten})> _ermittlungen = {};
+  final Map<String, Set<String>> _wege = {};
   DateTime? _ermittlungZuletzt;
   final Set<String> _merker = {};
   final Set<String> _mitgenommen = {};
@@ -430,6 +431,32 @@ class MetaStore extends ChangeNotifier {
         final p => p.split(' ').toSet(),
       };
 
+  /// Der letzte Weg durch ein gelöstes Kapitel (`ErmittlungsStand.verlauf`).
+  Map<String, Object?>? verlauf(String kapitel) {
+    try {
+      return switch (_get('verlauf.$kapitel')) { null || '' => null, final v => (jsonDecode(v) as Map).cast() };
+    } catch (e) {
+      debugPrint('Meta: Verlauf von $kapitel nicht lesbar ($e)');
+      return null;
+    }
+  }
+
+  /// Alle Abzweigungen, die man in einem Kapitel schon genommen hat (`e_brief=lesen`).
+  Set<String> wege(String kapitel) => _wege[kapitel] ?? const {};
+
+  /// An wie vielen Weggabelungen man schon mehr als einen Weg gegangen ist.
+  int get doppelteWege {
+    var n = 0;
+    for (final w in _wege.values) {
+      final je = <String, int>{};
+      for (final x in w) {
+        je.update(x.split('=').first, (z) => z + 1, ifAbsent: () => 1);
+      }
+      n += je.values.where((z) => z > 1).length;
+    }
+    return n;
+  }
+
   /// Wann zuletzt ein Kapitel zu Ende ging.
   DateTime? get ermittlungZuletzt => _ermittlungZuletzt;
 
@@ -541,6 +568,12 @@ class MetaStore extends ChangeNotifier {
   bool geschichteGetan(String was) => _geschichte.contains(was);
   Set<String> get geschichte => Set.unmodifiable(_geschichte);
 
+  /// Längste fehlerfreie Serie in der Ablage der Asservatenkammer.
+  int get ablageSerie => int.tryParse(_get('ablage') ?? '') ?? 0;
+  void merkeAblage({required int serie}) {
+    if (serie > ablageSerie) _put('ablage', '$serie');
+  }
+
   void setzeGeschichte(String was) {
     if (!_geschichte.add(was)) return;
     _put('geschichte', jsonEncode(_geschichte.toList()));
@@ -616,11 +649,30 @@ class MetaStore extends ChangeNotifier {
   void merkeErmittlung(String kapitel, Map<String, Object?>? stand) => _put('ermittlung.$kapitel', stand == null ? '' : jsonEncode(stand));
 
   /// Schließt ein Kapitel ab. Das beste Ergebnis bleibt, Merker und mitgenommene Fakten kommen dazu.
-  void schliesseErmittlung(String kapitel, {required int sterne, required int minuten, Set<String> merker = const {}, Iterable<String> mitgenommen = const [], Set<String> protokoll = const {}}) {
+  /// [verworfen] sind Merker früherer Durchgänge, gegen die man sich nun entschieden hat, [verlauf] und
+  /// [wege] der Weg dahin und alle Abzweigungen, die man je genommen hat (`e_brief=lesen`).
+  void schliesseErmittlung(
+    String kapitel, {
+    required int sterne,
+    required int minuten,
+    Set<String> merker = const {},
+    Set<String> verworfen = const {},
+    Iterable<String> mitgenommen = const [],
+    Set<String> protokoll = const {},
+    Map<String, Object?>? verlauf,
+    Set<String> wege = const {},
+  }) {
+    if (verlauf != null) _put('verlauf.$kapitel', jsonEncode(verlauf));
+    if (!this.wege(kapitel).containsAll(wege)) {
+      (_wege[kapitel] ??= {}).addAll(wege);
+      _put('wege', jsonEncode({for (final e in _wege.entries) e.key: [...e.value]}));
+    }
     if (protokoll.isNotEmpty) _put('protokoll.$kapitel', {...?this.protokoll(kapitel), ...protokoll}.join(' '));
     final alt = _ermittlungen[kapitel];
     if (alt == null || sterne >= alt.sterne) _ermittlungen[kapitel] = (sterne: sterne, minuten: minuten);
-    _merker.addAll(merker);
+    _merker
+      ..removeAll(verworfen)
+      ..addAll(merker);
     _mitgenommen.addAll(mitgenommen);
     _ermittlungZuletzt = DateTime.now();
     merkeErmittlung(kapitel, null);
@@ -959,7 +1011,7 @@ class MetaStore extends ChangeNotifier {
     _lastDay = _dailyDone = null;
     _loadout = const Loadout();
     _loadoutChosen = _kartenAngelegt = false;
-    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle, _einsaetze, _beschattungen]) {
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle, _einsaetze, _beschattungen, _ermittlungen, _wege]) {
       m.clear();
     }
     _storySolved.clear();
@@ -970,6 +1022,10 @@ class MetaStore extends ChangeNotifier {
     _hinweise.clear();
     _einsatzMerker.clear();
     _beschattungMerker.clear();
+    _merker.clear();
+    _mitgenommen.clear();
+    _geschichte.clear();
+    _ermittlungZuletzt = null;
     _altstadt = null;
     _hinweiseAn = true;
     _read();
@@ -1145,6 +1201,15 @@ class MetaStore extends ChangeNotifier {
       if (j['zuletzt'] case final int z) _ermittlungZuletzt = DateTime.fromMillisecondsSinceEpoch(z);
     } catch (e) {
       debugPrint('Meta: Ermittlungen nicht lesbar ($e)');
+    }
+    try {
+      final raw = _get('wege');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        _wege[e.key as String] = {...(e.value as List).cast<String>()};
+      }
+    } catch (e) {
+      debugPrint('Meta: Wege nicht lesbar ($e)');
     }
   }
 

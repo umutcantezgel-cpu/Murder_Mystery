@@ -83,6 +83,11 @@ void main() {
         ),
       ));
       await warte(12);
+      if (Platform.environment['SIEGEL'] != null) {
+        await t.tap(find.byKey(const ValueKey('siegel-wahl')));
+        await warte(6);
+        await bild('titel');
+      }
       await lies();
       await warte(24);
       final karte = t.widget<GameView>(find.byType(GameView)).session as ErmittlungsKarte;
