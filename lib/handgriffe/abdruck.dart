@@ -494,7 +494,7 @@ class _AbdruckMaler extends CustomPainter {
     final platz = r.right - d.right - 3.4;
     if (platz < 6) return;
     var y = d.top + 1;
-    for (final (t, stil, g) in [(titel, MPapierSchrift.ueberschrift, 3.1), (text, MPapierSchrift.hand, 3.0)]) {
+    for (final (t, stil, g) in [(titel, MDruckSchrift.ueberschrift, 3.1), (text, MDruckSchrift.hand, 3.0)]) {
       if (t.isEmpty) continue;
       final tp = TextPainter(text: TextSpan(text: t, style: stil.copyWith(fontSize: g * 10, height: 1.15)), textDirection: TextDirection.ltr, maxLines: 6, ellipsis: '…')..layout(maxWidth: platz * 10);
       c

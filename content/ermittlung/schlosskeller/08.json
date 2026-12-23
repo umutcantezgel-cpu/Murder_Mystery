@@ -1,0 +1,1355 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_08",
+ "akte": "schlosskeller",
+ "nr": 8,
+ "titel": "Etwas fehlt",
+ "untertitel": "Wer hat geschnitten, und wohin gehört der Rest?",
+ "minuten": 50,
+ "start": "an_der_vitrine",
+ "zeit": "nacht",
+ "braucht": [
+  "blatt_schlosskeller_halb",
+  "f_grauer_rand",
+  "f_fatma_wahr",
+  "f_freitag",
+  "aufgabe_nachteulen",
+  "f_bund"
+ ],
+ "nimmt": [
+  "f_zwei_nachrichten",
+  "f_radio_dame",
+  "f_can_helm",
+  "f_eule",
+  "f_can_mehr",
+  "f_gaestebuch",
+  "blatt_prolog_halb",
+  "blatt_prolog_ganz",
+  "f_fatma_frei"
+ ],
+ "ende": [
+  "ereignis:tor"
+ ],
+ "vorspann": [
+  "Sechs Uhr. Draußen knirscht der Streuwagen vorbei. Man hört ihn durch die Lichtschächte, und jemand im Schlaf sagt: „Endlich.“",
+  "Du hast seit einer Stunde einen Bericht in der Tasche. Er stimmt. Du könntest ihn abgeben.",
+  "Dann denkst du an einen Zettel an neun Briefkästen. Auch der hat gestimmt. Bis man die andere Hälfte fand.",
+  "Fatma hält ihr Handy mit beiden Händen. „Der Rand ist ganz gerade“, sagt sie leise. „Das hat jemand sorgfältig gemacht.“"
+ ],
+ "abspann": [
+  "Es gibt ein Geräusch, das man nur hört, wenn ein Handy sieben Stunden lang keinen Empfang hatte. Es ist kein Ton. Es ist ein kleiner Wasserfall.",
+  "Neunzehn Handys klingeln, brummen und singen durcheinander. Dann wird es still.",
+  "Und dann, ganz zum Schluss, macht eines noch einmal: Pling."
+ ],
+ "personen": {
+  "fatma": [
+   1.5,
+   2.5
+  ],
+  "emine": "vor_bogentuer",
+  "schneider": "hinter_theke_west",
+  "serkan": [
+   11.5,
+   10.5
+  ],
+  "can": "bei_den_kisten",
+  "zeynep": "west_bogen",
+  "ahmet": "vor_theke",
+  "enes": "hinter_theke_mitte",
+  "dilara": "an_der_ruestung",
+  "leyla": "am_linken_buffet",
+  "olli": "west_tafel_sued",
+  "tim": "am_sicherungskasten",
+  "tugba": "an_der_wandtafel",
+  "johanna": "ost_tafel_kopf",
+  "selin": "west_bank_west",
+  "aylin": "ost_tafel_west"
+ },
+ "fakten": [
+  {
+   "id": "f_bild_genau",
+   "titel": "Was ein Bildschirmfoto verrät",
+   "text": "Uhrzeit vierzehn nach elf, drei Prozent Akku, dunkler Hintergrund und oben links ein winziger grüner Punkt. Es stammt aus der Gruppe selbst. Wer es gemacht hat, ist dort Mitglied.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_gruppe",
+   "titel": "Die Gruppe „Adventsmarkt“",
+   "text": "Vier Mitglieder, ein Gruppenbild mit einem Lebkuchen. Ahmet hat dir die Liste gezeigt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Schneider, Verwaltung",
+    "Frau Ebert, Stiftung",
+    "Ahmet",
+    "Can, mit drei Tannenbäumen"
+   ]
+  },
+  {
+   "id": "f_wer_schnitt",
+   "titel": "Cans Handy",
+   "text": "Dunkler Hintergrund, grüner Punkt, drei Prozent Akku. Ahmets Handy ist immer geladen, Frau Ebert schreibt mit großer Schrift, Herr Schneider hat eines mit Tasten. Das Bild kam von Can.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_sonderaufgabe",
+   "titel": "Aufgabe Nummer neunundachtzig",
+   "text": "Schwarzes Papier, silberne Schrift, unten die Eule. Der Brief kam am Mittwoch mit der Post. Ein Umschlag lag dabei. Die letzte Zeile ist verschlüsselt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Lieber Can, Nachteule Nummer dreihundertfünf! Nur für dich:",
+    "Such eine Nachricht aus zwei Teilen. Nimm den ersten.",
+    "Schick ihn der Person, die er meint. Ohne Namen. Dann schau zu.",
+    "Den zweiten Teil schick uns.",
+    "Es passiert nichts Schlimmes. Es stimmt ja alles."
+   ]
+  },
+  {
+   "id": "f_quittung_eule",
+   "titel": "Die Quittung im Kopf des ältesten Gastes",
+   "text": "Entschlüsselt heißt die letzte Zeile: Leg den Umschlag in den Kopf des ältesten Gastes, und öffne ihn nicht. Der älteste Gast ist dreihundert Jahre alt und trägt Rüstung.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_can_gesteht",
+   "titel": "Cans zweites Geständnis",
+   "text": "Er hielt es für ein Spiel. Er dachte, Fatma lacht, sobald die Auflösung kommt. Kurz vor Mitternacht sah er ihr Gesicht und schickte ihr den Rest. Aber im Keller gab es keinen Empfang.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_wird_gesendet",
+   "titel": "Eine kleine Uhr",
+   "text": "Unter Cans letzter Nachricht an Fatma steht ein Symbol: eine winzige Uhr. Wird gesendet. Seit sechs Minuten vor zwölf.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "riss_schlosskeller",
+   "titel": "Ein Schattenriss",
+   "text": "Schwarzes Papier, in einem einzigen Zug geschnitten. Eine Nase, eine Brille, ein beleidigtes Kinn. Es ist Herr Schneider. Er lag im Helm der Ritterrüstung.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_rueckseite",
+   "titel": "Die Rückseite des Schattenrisses",
+   "text": "Dort klebt ein kleines Stück eines sehr alten Bogens. Braune Tinte, englische Wörter, eine gezackte Kante. Man kann drei Wörter lesen: „never lie. We“. Es ist ein Teil von etwas Größerem.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_vorher",
+   "titel": "Fertig, bevor etwas geschah",
+   "text": "Der Umschlag kam am Mittwoch. Herr Schneider bekam den Schlag am Samstag. Jemand hat sein Bild geschnitten, als noch gar nichts passiert war. So bestellt man keine Erinnerung. So bestellt man ein Ergebnis.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_schnitt_gut",
+   "titel": "Fatma über den Schnitt",
+   "text": "Keine Vorzeichnung, keine zweite Bewegung. Wer so schneidet, schneidet seit Jahrzehnten. Fatma sagt: „Das ist die beste Arbeit, die ich je gesehen habe. Ich möchte sie nicht kennenlernen.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_schere_tisch",
+   "titel": "Die Schere auf Schneiders Tisch",
+   "text": "Die Dame vom Radio bat ihn, einfach zu erzählen. Dabei schnitt sie an einem schwarzen Papier herum. Herr Schneider dachte, sie sei nervös.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "stufe",
+   "ort": "wendeltreppe_fuss",
+   "titel": "Die unterste Stufe",
+   "text": [
+    "Fatma hat Platz gemacht. Zwischen euch liegt ihr Handy. Sie dreht es so, dass ihr beide etwas seht. Es ist das erste Mal, dass sie jemandem das Bild zeigt."
+   ],
+   "handgriffe": [
+    {
+     "id": "untersuchen",
+     "text": "Das Bild zusammen untersuchen",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Oben ist ein Rest von der Leiste. Uhrzeit. Akku. Und siehst du das? Der Hintergrund ist nicht schwarz, er ist sehr dunkelgrün. Das stellt man extra ein."
+      },
+      "Sie hat sich aufgesetzt. Ihre Stimme ist eine andere."
+     ],
+     "gibt": [
+      "f_bild_genau"
+     ]
+    },
+    {
+     "id": "geraet",
+     "text": "Überlegen, wessen Handy es war",
+     "zeilen": [
+      "Fatma legt das Handy hin, mit dem Bild nach unten. „Can“, sagt sie. Sie sagt es nicht wütend. Das macht es nicht leichter."
+     ],
+     "wenn": [
+      "f_bild_genau",
+      "f_gruppe"
+     ],
+     "raetsel": "r_handy"
+    }
+   ]
+  },
+  {
+   "id": "jacken8",
+   "ort": "am_jackenstaender",
+   "titel": "Die leuchtende Jacke",
+   "text": [
+    "Sie leuchtet nur noch ein wenig. In der Innentasche knistert etwas, das du um eins übersehen hast. Du hattest damals nur Augen für den Farbtopf."
+   ],
+   "handgriffe": [
+    {
+     "id": "innen",
+     "text": "In die Innentasche greifen",
+     "zeilen": [
+      "Ein schwarzer Bogen, zweimal gefaltet, mit silberner Schrift. Er ist schwer und fühlt sich teuer an. Unten breitet eine Eule die Flügel aus."
+     ],
+     "gibt": [
+      "f_sonderaufgabe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silberzeile",
+   "ort": "ost_bank",
+   "titel": "Die letzte Zeile",
+   "text": [
+    "Du setzt dich auf Cans Bank und hältst den schwarzen Bogen unter die Lampe. Neben der letzten Zeile steht klein: „Dreh so weit, wie wir senden.“"
+   ],
+   "wenn": [
+    "f_sonderaufgabe"
+   ],
+   "handgriffe": [
+    {
+     "id": "entschluesseln",
+     "text": "Die Zeile entschlüsseln",
+     "zeilen": [
+      "Der älteste Gast. Du überlegst kurz. Herr Schneider ist einundsechzig. Aber im Turm steht jemand, der ist älter."
+     ],
+     "raetsel": "r_zeile"
+    }
+   ]
+  },
+  {
+   "id": "ruestung8",
+   "ort": [
+    1.5,
+    6.5
+   ],
+   "titel": "Der Kopf des ältesten Gastes",
+   "text": [
+    "Die Ritterrüstung von hinten. Ein geölter Riemen, eine alte Schnalle, ein Aufkleber mit einer halben Eule."
+   ],
+   "handgriffe": [
+    {
+     "id": "helm8",
+     "text": "Den Helm abnehmen",
+     "zeilen": [
+      "Azra hält die Lampe. Es klickt, es knarrt, und der Ritter verliert den Kopf. Er nimmt es gefasst. Innen klebt ein grauer Umschlag, mit einem Streifen Klebeband. Darin ist etwas Schwarzes, dünn wie ein Blatt."
+     ],
+     "gibt": [
+      "riss_schlosskeller"
+     ],
+     "wenn": [
+      "f_quittung_eule"
+     ],
+     "raetsel": "r_helm"
+    },
+    {
+     "id": "umdrehen",
+     "text": "Den Schattenriss umdrehen",
+     "zeilen": [
+      "Altes Papier, fest aufgeklebt. Es riecht nach Staub und ein wenig nach Lavendel."
+     ],
+     "gibt": [
+      "f_rueckseite"
+     ],
+     "wenn": [
+      "riss_schlosskeller"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine8",
+   "ort": [
+    2.5,
+    4.5
+   ],
+   "titel": "Die Vitrine",
+   "text": [
+    "Azra hat das Brot herausgenommen und auf eine Serviette gelegt. „Es hat seinen Dienst getan“, sagt sie. Der blaue Samt wartet."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kalender",
+   "ort": "an_der_wandtafel",
+   "titel": "Tugbas Tafel, noch einmal",
+   "text": [
+    "Du bittest um die Magnete. Tugba gibt sie dir, ohne zu fragen, ob es auf dem Plan steht."
+   ],
+   "wenn": [
+    "riss_schlosskeller",
+    "f_sonderaufgabe"
+   ],
+   "handgriffe": [
+    {
+     "id": "tage",
+     "text": "Die Woche aufhängen",
+     "zeilen": [
+      "Mittwoch steht ganz links. Samstag steht ganz rechts. Das Bild des Verletzten hängt bei Mittwoch."
+     ],
+     "gibt": [
+      "m_tage"
+     ],
+     "raetsel": "r_tage"
+    }
+   ]
+  },
+  {
+   "id": "lichtschacht",
+   "ort": "west_bank_nord",
+   "titel": "Die Lichtschächte",
+   "text": [
+    "Der Himmel ist nicht mehr schwarz, nur noch sehr dunkelblau. Man hört eine Amsel. Oder ein Handy, das so tut."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "gaestebuch8",
+   "ort": [
+    15.5,
+    18.5
+   ],
+   "titel": "Das Gästebuch",
+   "text": [
+    "„Ein Haus mit Profil. Und sein Verwalter erst recht. M. E.“ Du legst das Buch neben deinen Dienstausweis. Dort steht auch ein Name mit diesen Buchstaben. In himmelblauer Tinte."
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleichen8",
+     "text": "Die beiden Schriften vergleichen",
+     "zeilen": [
+      "Hier steht alles aufrecht wie ein Zaun. Marlies schreibt rund, mit Schleifen. Es ist nicht dieselbe Hand. Du merkst, dass du die Luft angehalten hast."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio8",
+   "ort": [
+    17.5,
+    8.5
+   ],
+   "titel": "Damirs kleines Küchenradio",
+   "text": [
+    "Es rauscht nur, hier unten. Auf dem Gehäuse klebt ein Aufkleber: eine Eule mit weit offenem Schnabel. Du siehst zum ersten Mal genau hin. Es ist kein Schnabel. Es ist eine Schere."
+   ],
+   "handgriffe": [
+    {
+     "id": "schere8",
+     "text": "Den Aufkleber abzeichnen",
+     "zeilen": [
+      "Zwei Klingen, ein Niet, zwei Griffe als Augen. Jetzt, wo du es weißt, kannst du es nicht mehr anders sehen."
+     ],
+     "gibt": [
+      "m_schnabel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaffee8",
+   "ort": [
+    16.5,
+    10.5
+   ],
+   "titel": "Kaffee",
+   "text": [
+    "Tim hat die Kaffeemaschine an einer anderen Steckdose angeschlossen. Er steht daneben und hält einen Eimer Sand bereit. Der Kaffee ist sehr gut."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Ich weiß, dass es nichts ändert. Ich habe es trotzdem getan. Aber ich will es wissen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_schnitt",
+     "frage": "Was siehst du, wenn du das Bild ansiehst?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Seit Freitag nur den Satz. Aber wenn ich so tue, als wäre es ein fremdes Bild? Dann sehe ich, dass es unten zu knapp ist. Oben ist Luft. Unten ist keine. So schneidet niemand zu, dem es egal ist."
+      }
+     ]
+    },
+    {
+     "id": "fatma_papier",
+     "frage": "Sieh dir diesen Schattenriss an. Mit deinen Augen.",
+     "zeilen": [
+      "Sie wischt sich die Hände am Mantel ab, bevor sie ihn nimmt. Sie hält ihn gegen die Lampe. Sie atmet nicht.",
+      {
+       "wer": "fatma",
+       "text": "Keine Linie. Kein Bleistift. Eine einzige Bewegung, einmal ganz herum. Das kann man nicht lernen, das muss man vierzig Jahre lang tun."
+      },
+      {
+       "wer": "fatma",
+       "text": "Und hinten das Papier ist alt. Hadern, handgeschöpft. Hier ist eine Kante, die passt an eine andere Kante. Es gibt noch mehr davon."
+      },
+      {
+       "wer": "ich",
+       "text": "Du solltest so etwas beruflich machen."
+      },
+      "Sie lacht, einmal, erschrocken. Dann gibt sie dir das Papier zurück."
+     ],
+     "gibt": [
+      "f_schnitt_gut"
+     ],
+     "wenn": [
+      "f_rueckseite"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zwei_nachrichten"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Immer zwei? Er schreibt immer zwei?"
+      },
+      "Sie nimmt das Handy und sieht wieder auf den grauen Rand. Diesmal, als wäre er ein Fenster."
+     ]
+    },
+    {
+     "fakt": [
+      "f_wird_gesendet"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Seit sechs vor zwölf. Da saß ich noch. Da habe ich gerade überlegt, ob ich hingehe."
+      },
+      "Mehr sagt sie nicht. Es gibt dazu auch nichts zu sagen."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Das ist nicht geschnitten. Nur gerissen."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    "Er hat die Ärmel hochgekrempelt und spült mit Damir. Er sieht zehn Jahre jünger aus als gestern Abend."
+   ],
+   "themen": [
+    {
+     "id": "ahmet_gruppe8",
+     "frage": "Wer ist alles in eurer Gruppe für den Adventsmarkt?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Vier Leute. Herr Schneider, Frau Ebert von der Stiftung, Can und ich. Warum?"
+      },
+      {
+       "wer": "ich",
+       "text": "Hat Herr Schneider dort etwas über Fatma geschrieben?"
+      },
+      {
+       "wer": "ahmet",
+       "text": "Über die Studentin, ja. Am Donnerstag. Ich habe es nur halb gelesen, ich war mit den Gedanken bei der Torte. Irgendetwas mit Handschuhen."
+      },
+      {
+       "wer": "ich",
+       "text": "Zeig es mir."
+      },
+      {
+       "wer": "ahmet",
+       "text": "Gern. Sobald wir Netz haben. Die alten Nachrichten lädt es nur mit Empfang. Neunundneunzig Prozent Akku, und es nützt nichts."
+      }
+     ],
+     "gibt": [
+      "f_gruppe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_schlosskeller_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Das ist aus unserer Gruppe! Aber da kam doch noch, warte, da kam noch etwas. Es kommt immer noch etwas!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Heute verstecke ich nichts mehr. Aber davon weiß ich wirklich nichts."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    "Er sitzt zwischen den Getränkekisten, die Knie bis zum Kinn. Als er dich sieht, nimmt er die Kapuze ab.",
+    {
+     "wer": "can",
+     "text": "Ich hab auf dich gewartet. Seit Stunden. Du hast dir echt Zeit gelassen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_eule8",
+     "frage": "Was sind die Nachteulen für dich?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Das Beste an der Woche. Du liegst wach, es ist zwei, und dann redet da eine, als ob sie nur für dich redet. Und die Aufgaben sind immer so klein. Man tut was, und irgendwo passiert was. Man ist nicht nur der Lustige. Man ist geheim."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "aufgabe_nachteulen"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Die Achtundachtzig! Die war für alle. Meine war nur für mich. Mit Umschlag. Ich hab gedacht: Can, jetzt bist du wer."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_prolog_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ein Baum? Bei dir im Haus ging es um einen Baum? Und keiner hat danach gelacht?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Ich hab keine Witze mehr. Ich hab nachgesehen."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Er hat mir nichts gesagt. Mir! Ich hab für ihn Schmiere gestanden! Das heißt, es ist etwas Echtes."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zeynep_netz8",
+     "frage": "Was hat Can kurz vor Mitternacht gemacht?",
+     "zeilen": [
+      {
+       "wer": "zeynep",
+       "text": "Er ist noch mal stehen geblieben, da am Bogen. Er hat zu Fatma rübergesehen. Dann hat er was getippt, ganz schnell, und das Handy hochgehalten. So. Wie einen Pokal. Und dann hat er geflucht, weil kein Netz war. Dann musste es in den Korb."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Frag den Trainer. Ach so. Ich bin der Trainer."
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    {
+     "wer": "schneider",
+     "text": "Es wird hell. Ich spüre das im Knie."
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_dame8",
+     "frage": "Erzählen Sie mir von der Dame vom Radio.",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Höflich. Graue Haare, schöne Stimme. Hat mich reden lassen, eine ganze Stunde. Und dabei hat sie mit meiner Schere an so einem schwarzen Papier herumgeschnippelt. Ich dachte: Die Arme, die ist nervös."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat sie gesagt, wie sie heißt?"
+      },
+      {
+       "wer": "schneider",
+       "text": "Bestimmt. Ich habe zu viel über Dachrinnen geredet, um mir das zu merken."
+      }
+     ],
+     "gibt": [
+      "f_schere_tisch"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "riss_schlosskeller"
+     ],
+     "zeilen": [
+      "Er hält das schwarze Papier weit von sich weg. Dann setzt er die Brille auf. Dann nimmt er sie wieder ab.",
+      {
+       "wer": "schneider",
+       "text": "Das bin ja ich. Mit Brille. Sehe ich so beleidigt aus?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nur von der Seite."
+      },
+      {
+       "wer": "schneider",
+       "text": "Das ist gut gemacht. Sehr gut. Warum macht mir das eine Gänsehaut?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_schlosskeller_halb"
+     ],
+     "zeilen": [
+      "Diesmal zeigst du es ihm. Er liest es. Er liest es noch einmal. Dann sieht er hoch.",
+      {
+       "wer": "schneider",
+       "text": "Das habe ich geschrieben. Und wo ist der Rest?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Mein Kopf ist noch nicht im Dienst."
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Endlich darf ich den Ritter anfassen. Ich warte darauf seit neun Uhr abends."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rueckseite"
+     ],
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Englisch, neunzehntes Jahrhundert, spätes. Kanzleipapier. Jemand hat ein ganzes Dokument in Stücke geschnitten. Wer macht denn so etwas? Das ist, als würde man eine Vase verteilen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Kein Stempel, keine Punze. Weiter."
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    {
+     "wer": "emine",
+     "text": "Sie redet wieder. Hast du gehört? Sie hat gesagt: Unten ist es zu knapp. So redet sie, wenn es ihr besser geht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Das verstehe ich nicht. Aber ich habe ja auch nicht geschlafen."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Straße ist gestreut. Ich habe jetzt eine Liste mit Fahrzeiten und eine mit Leuten, die nicht heimwollen, bevor sie wissen, wie es ausgeht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Kein Puls. Also, ist ja auch Papier."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Hier. Der letzte Tee der Nacht. Er heißt „Gleich“."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enes_radio8",
+     "frage": "Hörst du das Nachtradio?",
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Beim Spülen. Die Stimme ist wie Honig. Neulich hat sie eine Geschichte erzählt, und ich dachte die ganze Zeit: schön, schön, schön. Und am Ende dachte ich: Moment. Da war doch noch einer. Aber ich hab nicht rausgefunden, wer."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Zu trocken. Tunk es mal ein."
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Brötchen in zehn Minuten. Ich habe eins extra gemacht, für die, die jetzt da drin sitzt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Nicht vor dem Frühstück."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Ich hab die Stühle weggeräumt. Alle. Keine Halbkreise mehr."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Kann warten. Ich trag erst die Bank zurück."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Neue Steckdose, neue Leitung, ein Gerät. Eins! Ich bin ein anderer Mensch."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Das ist jenseits meiner Leistung."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Der letzte Punkt auf meinem Plan heißt „Sonnenaufgang, alle umarmen sich“. Ich habe das am Montag geschrieben. Ich wusste nicht, wie nötig das wird."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Kein Magnet, kein Punkt."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Blaue Stunde. Wenn das Tor aufgeht, will ich das Licht haben."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "riss_schlosskeller"
+     ],
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Das ist ein Foto ohne Kamera. Und jemand hat genau gewusst, von welcher Seite."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Verwackelt."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ihr habt dem Ritter den Kopf abgenommen, und da war wirklich etwas drin?! Ich habe es rascheln hören! Um neun! Ich habe es gesagt!"
+    },
+    {
+     "wer": "ich",
+     "text": "Ja. Du hattest die ganze Zeit recht."
+    },
+    "Sibel setzt sich kerzengerade hin. Das hat ihr heute noch niemand gesagt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Raschelt das? Nein? Dann ist es harmlos."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    {
+     "wer": "aylin",
+     "text": "Ich habe nachgerechnet. Der einzige Mensch, der an diesem Abend etwas bekommen hat, ohne zu bezahlen, war nicht hier."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Das gehört in einen anderen Ordner."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_can8",
+   "person": "can",
+   "titel": "Can und die andere Hälfte",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "can",
+       "text": "Diesmal ohne Witze. Versprochen. Frag."
+      }
+     ],
+     "hilfe": "Er tut, als wüsste er nicht, wovon du sprichst. Das Bild kam aber von seinem Handy.",
+     "behauptungen": [
+      {
+       "text": "Ich weiß nicht, wer ihr das Bild geschickt hat.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Irgendwer. Leute schicken dauernd Bilder. Das kann jeder gewesen sein, mit so einem Handy."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Dunkelgrüner Hintergrund. Drei Prozent Akku. Can."
+        },
+        {
+         "wer": "can",
+         "text": "Ja. Ich war es. Ich wollte es die ganze Nacht sagen. Aber dann war immer gerade jemand anderes dran."
+        }
+       ],
+       "bricht": [
+        "f_wer_schnitt",
+        "f_bild_genau"
+       ]
+      },
+      {
+       "text": "Fatma ist meine Freundin. Ich würde ihr nie etwas tun.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Sie hat mir das Logo gezeichnet, für die Plakate. Umsonst. Ich hab gesagt, ich schulde dir was."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es stand doch nichts Falsches drauf.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Er hat das ja wirklich geschrieben! Wort für Wort! Ich hab nichts erfunden! Ich hab nur, also, ich hab aufgehört."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "can",
+       "text": "Ich hab nach der ersten Nachricht abgeschnitten. Das war alles. Ein Wisch."
+      }
+     ],
+     "hilfe": "Er sagt, es sei seine Idee gewesen. In seiner Jacke steckte ein Brief.",
+     "behauptungen": [
+      {
+       "text": "Das war einfach so eine Idee von mir.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Ich hab dauernd Ideen. Schlechte vor allem. Das wissen alle."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Es passiert nichts Schlimmes. Es stimmt ja alles.“ Das hast nicht du geschrieben. Das hat dir jemand geschrieben."
+        },
+        {
+         "wer": "can",
+         "text": "Ich darf darüber nicht reden. Nachteulen reden nicht. Oh Mann. Hörst du, wie blöd das klingt?"
+        }
+       ],
+       "bricht": [
+        "f_sonderaufgabe"
+       ]
+      },
+      {
+       "text": "Ich dachte, es ist wie immer. Man lacht, und dann kommt die Auflösung.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Letzten Monat sollte man ein Foto so schneiden, dass einer fehlt. Da haben alle gelacht. Glaube ich. Einer nicht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Umschlag habe ich nicht aufgemacht. Ehrenwort.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Es stand drauf: nicht öffnen. Ich hab ihn geschüttelt. Es hat geraschelt. Dann hab ich ihn dem Ritter in den Kopf gesteckt und Hallo gesagt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "can",
+       "text": "Ich hab gemerkt, dass es nicht lustig ist. Ich hab es gemerkt. Aber da war es schon spät."
+      }
+     ],
+     "hilfe": "Kurz vor Mitternacht hat er noch etwas getan. Zeynep hat gesehen, wie er das Handy hochhielt. Was fehlte ihm hier unten?",
+     "behauptungen": [
+      {
+       "text": "Sie hat den ganzen Abend nicht gelacht.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Fatma lacht über meine schlechtesten Witze. Über die, bei denen Zeynep geht. Und gestern hat sie auf eine Serviette gestarrt. Und ich dachte: Das bist du. Das hast du gemacht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Mehr stand da nicht.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Doch. Ich weiß es. Ich sag es nur nicht gern. Frag mich noch mal richtig."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Unter dem Punkt ist ein grauer Rand. Er schreibt immer zwei Nachrichten. Wo ist die zweite?"
+        },
+        {
+         "wer": "can",
+         "text": "Hier. In meinem Handy. Ich hab sie ihr geschickt. Um sechs vor zwölf, bevor ich in den Vorratsraum bin. Guck."
+        },
+        "Er hält dir das Handy hin. Zwei Prozent Akku. Unter der letzten Nachricht dreht sich eine winzige Uhr.",
+        {
+         "wer": "can",
+         "text": "Kein Netz. Es ist nie angekommen. Die ganze Nacht steht da: wird gesendet."
+        }
+       ],
+       "bricht": [
+        "f_grauer_rand",
+        "f_zwei_nachrichten"
+       ]
+      },
+      {
+       "text": "Wenn hier Netz gewesen wäre.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Vier Minuten. Sie hätte vier Minuten gehabt, um es zu lesen. Dann wäre sie hingegangen und hätte gelacht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_wer_schnitt",
+    "f_sonderaufgabe",
+    "riss_schlosskeller"
+   ],
+   "gibt": [
+    "f_can_gesteht",
+    "f_wird_gesendet"
+   ],
+   "falsch": [
+    {
+     "wer": "can",
+     "text": "Das ist es nicht. Und ich würde es dir sagen. Jetzt würde ich dir alles sagen."
+    },
+    {
+     "wer": "can",
+     "text": "Nein. Glaub mir, ich wünschte, es wäre das."
+    }
+   ],
+   "abbruch": [
+    "Can steckt den Kopf zwischen die Knie. Zeynep setzt sich neben ihn auf eine Saftkiste und sagt nichts. Es hilft. Ihr fangt noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "can",
+     "text": "Das sind die ganzen zwei Minuten, oder? Ich hab sie gebaut. Tim hat nur das Licht ausgemacht."
+    },
+    {
+     "wer": "ich",
+     "text": "Du hast eine Seite abgeschnitten. Aber jemand hat dir die Schere in die Hand gegeben."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_handy",
+   "art": "auswahl",
+   "titel": "Wessen Handy?",
+   "text": [
+    "Dunkelgrüner Hintergrund, drei Prozent Akku, vierzehn nach elf in der Nacht. Vier Leute sind in der Gruppe. Wer hat das Bild gemacht?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_wer_schnitt"
+   ],
+   "loesung": [
+    3
+   ],
+   "optionen": [
+    "Herr Schneider, sein Handy hat noch Tasten",
+    "Frau Ebert, sie geht um neun ins Bett und schreibt in Großbuchstaben",
+    "Ahmet, er lädt sein Handy, sobald es unter neunzig fällt",
+    "Can, sein Akku ist seit der Schulzeit leer"
+   ]
+  },
+  {
+   "id": "r_zeile",
+   "art": "scheibe",
+   "titel": "Dreh so weit, wie wir senden",
+   "text": [
+    "Das Nachtradio sendet jede Nacht zur selben Stunde. Um so viele Buchstaben ist die Zeile verschoben."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_quittung_eule"
+   ],
+   "schluessel": 12,
+   "klartext": "IN DEN KOPF DES AELTESTEN GASTES NICHT OEFFNEN"
+  },
+  {
+   "id": "r_helm",
+   "art": "reihe",
+   "titel": "Einem Ritter den Kopf abnehmen",
+   "text": [
+    "Azra weiß, wie man alte Rüstungen öffnet, ohne dass Herr Schneider weint. Bring die Handgriffe in die richtige Reihenfolge."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Um Erlaubnis fragen",
+    "Den Riemen aus der Schlaufe ziehen",
+    "Die Schnalle öffnen",
+    "Den Helm eine Vierteldrehung nach links drehen",
+    "Den Helm mit beiden Händen anheben"
+   ]
+  },
+  {
+   "id": "r_tage",
+   "art": "zuordnen",
+   "titel": "Mittwoch bis Samstag",
+   "text": [
+    "Vier Tage, vier Ereignisse. Häng jedes an den richtigen Tag."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Mittwoch",
+    "Donnerstag",
+    "Freitag",
+    "Samstag"
+   ],
+   "rechts": [
+    "Der schwarze Brief kommt, mit dem fertigen Schattenriss",
+    "Herr Schneider schreibt zwei Nachrichten in die Gruppe",
+    "Fatma bekommt nur die erste",
+    "Herr Schneider bekommt eine Beule"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "riss_schlosskeller",
+    "f_sonderaufgabe"
+   ],
+   "zeilen": [
+    "Der Schattenriss war im Umschlag, und der Umschlag kam am Mittwoch. Erst am Samstag brach der Streit los. Wer immer ihn geschnitten hat, wusste vorher, wem etwas geschieht. Nur nicht, was. Vielleicht war ihr das egal."
+   ],
+   "gibt": [
+    "f_vorher"
+   ]
+  },
+  {
+   "aus": [
+    "f_schere_tisch",
+    "f_schnitt_gut"
+   ],
+   "zeilen": [
+    "Schwarzes Papier, eine geliehene Schere, eine Stunde Dachrinnen. Die Dame vom Radio hat Herrn Schneider nicht aufgenommen. Sie hat ihn abgenommen, wie man ein Maß abnimmt."
+   ],
+   "gibt": [
+    "m_dame"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_schnitt",
+   "text": "Finde heraus, wer das Bild geschickt hat.",
+   "hilfen": [
+    "Sieh dir das Bild mit Fatma an, auf der untersten Stufe im Turmgang.",
+    "Frag Ahmet an der Theke, wer in der Gruppe ist.",
+    "Geh mit beidem zurück zu Fatma und überlegt gemeinsam."
+   ],
+   "fertig": [
+    "f_wer_schnitt"
+   ]
+  },
+  {
+   "id": "z_brief8",
+   "text": "Finde heraus, wer Can darauf gebracht hat.",
+   "hilfen": [
+    "In Cans Jacke am Jackenständer knistert etwas.",
+    "Entschlüssle auf Cans Bank im Ostsaal die letzte Zeile. Das Nachtradio beginnt um Mitternacht.",
+    "Der älteste Gast steht im Turmgang. Geh hinter ihn. Und dreh um, was du findest."
+   ],
+   "wenn": [
+    "f_wer_schnitt"
+   ],
+   "fertig": [
+    "f_sonderaufgabe",
+    "f_quittung_eule",
+    "riss_schlosskeller",
+    "f_rueckseite"
+   ]
+  },
+  {
+   "id": "z_can8",
+   "text": "Sprich mit Can.",
+   "hilfen": [
+    "Er sitzt im Durchgang zwischen den Getränkekisten. Verhöre ihn."
+   ],
+   "wenn": [
+    "riss_schlosskeller",
+    "f_sonderaufgabe",
+    "f_wer_schnitt"
+   ],
+   "fertig": [
+    "f_can_gesteht"
+   ]
+  },
+  {
+   "id": "z_dame",
+   "text": "Wer hat den Schattenriss geschnitten, und wann?",
+   "hilfen": [
+    "Zeig ihn Fatma, sie versteht etwas von Papier. Frag Herrn Schneider nach der Dame vom Radio.",
+    "Häng die Woche an Tugbas Tafel im Ostsaal auf.",
+    "Verbinde im Notizbuch den Schattenriss mit dem schwarzen Brief. Verbinde dann die Schere auf Schneiders Tisch mit Fatmas Urteil über den Schnitt."
+   ],
+   "wenn": [
+    "riss_schlosskeller"
+   ],
+   "fertig": [
+    "f_vorher",
+    "f_schnitt_gut",
+    "f_schere_tisch",
+    "m_dame",
+    "m_tage"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "can_fatma",
+   "zeilen": [
+    "Can steht auf. Er hat ein Muster aus Flaschenböden auf der Hose.",
+    {
+     "wer": "can",
+     "text": "Weiß sie es schon?"
+    }
+   ],
+   "wenn": [
+    "f_can_gesteht"
+   ],
+   "titel": "Zwischen den Kisten",
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "geh8",
+      "text": "„Ja. Geh trotzdem hin.“",
+      "zeilen": [
+       "Er geht durch den Kaminsaal, durch die Bogentür und bleibt drei Schritte vor ihr stehen. Er hat die Hände aus der Tasche genommen, beide.",
+       {
+        "wer": "can",
+        "text": "Ich war das. Ich hab nach dem ersten Satz abgeschnitten. Es ist die schlechteste Idee, die ich je hatte, und ich hatte viele."
+       },
+       "Fatma sieht ihn lange an.",
+       {
+        "wer": "fatma",
+        "text": "Ich habe jemanden mit einem Kerzenständer geschlagen, Can. Setz dich."
+       },
+       "Er setzt sich. Eine Stufe tiefer. Sie rücken nicht auseinander."
+      ],
+      "gibt": [
+       "g_can_selbst"
+      ]
+     },
+     {
+      "id": "warte8",
+      "text": "„Warte, bis die Nachricht da ist. Dann geht ihr sie zusammen lesen.“",
+      "zeilen": [
+       "Er nickt. Er hält das Handy mit beiden Händen, als könnte die kleine Uhr herausfallen.",
+       {
+        "wer": "can",
+        "text": "Zwei Prozent. Das schafft es. Das muss es schaffen."
+       },
+       "Aus der Küchenzeile kommt Tim mit einem Ladekabel gelaufen. Er sagt kein Wort. Er steckt es ein und bleibt daneben stehen, wie eine Leibwache."
+      ],
+      "gibt": [
+       "g_can_wartet"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tor",
+   "zeilen": [
+    "Es klopft. Nicht laut. Es ist das Klopfen von jemandem, der einen Schlüssel hat und trotzdem höflich ist.",
+    "Das Außentor schwingt auf. Kalte Luft rollt in den Keller, und mit ihr ein Licht, das niemand eingeschaltet hat. Im Tor steht eine kleine Frau mit einer sehr großen Thermoskanne.",
+    "„Guten Morgen“, sagt sie. „Schneider? Warum tragen Sie Rentiere?“",
+    "Dann gehen alle hinaus, einer nach dem anderen, bis zur Straße hinunter, die Handys in der Hand. Zuletzt kommt Fatma. Sie hält die Schatulle im Arm, in einen Schal gewickelt."
+   ],
+   "wenn": [
+    "f_can_gesteht",
+    "f_vorher",
+    "m_dame",
+    "m_tage",
+    "ereignis:can_fatma",
+    "f_rueckseite"
+   ],
+   "titel": "Sieben Uhr",
+   "zeit": "tag"
+  }
+ ]
+}

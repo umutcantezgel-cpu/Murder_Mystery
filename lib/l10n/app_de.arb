@@ -6590,5 +6590,424 @@
   "tagesfall_markieren": "Tippe auf einen Satz, um ihn anzustreichen.",
   "@tagesfall_markieren": {
     "description": "Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen."
+  },
+  "handgriff_reihe_hilfe": "Zieh die Zettel in die richtige Reihenfolge.",
+  "@handgriff_reihe_hilfe": {
+    "description": "Reihe legen: Auftrag"
+  },
+  "handgriff_faeden_hilfe": "Verbinde mit Fäden, was zusammengehört.",
+  "@handgriff_faeden_hilfe": {
+    "description": "Fäden spannen: Auftrag"
+  },
+  "handgriff_stempel_hilfe": "{anzahl, plural, =1{Stemple die eine Antwort, die passt.} =2{Stemple die zwei Antworten, die passen.} other{Stemple die {anzahl} Antworten, die passen.}}",
+  "@handgriff_stempel_hilfe": {
+    "description": "Stempeln: Auftrag",
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_stempel_voll": "Nimm erst einen Abdruck weg. Tippe ihn dazu an.",
+  "@handgriff_stempel_voll": {
+    "description": "Stempeln: Es sind schon alle Abdrücke vergeben"
+  },
+  "handgriff_stempel_an": "{text}, gestempelt",
+  "@handgriff_stempel_an": {
+    "description": "Stempeln: Vorlesetext für einen Zettel mit Abdruck",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_faden_an": "{karte}, verbunden mit: {andere}",
+  "@handgriff_faden_an": {
+    "description": "Fäden spannen: Vorlesetext für eine verbundene Karte",
+    "placeholders": {
+      "karte": {
+        "type": "String"
+      },
+      "andere": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_wand_pruefen": "Prüfen",
+  "@handgriff_wand_pruefen": {
+    "description": "Pinnwand: Knopf, wenn alles hängt"
+  },
+  "handgriff_wand_nicht": "Da passt noch etwas nicht.",
+  "@handgriff_wand_nicht": {
+    "description": "Pinnwand: Die Lösung stimmt noch nicht"
+  },
+  "handgriff_tipp_reihe": "Alles mit goldener Nadel stimmt.",
+  "@handgriff_tipp_reihe": {
+    "description": "Reihe legen: Tipp"
+  },
+  "handgriff_tipp_faden": "Der Faden mit den goldenen Nadeln stimmt.",
+  "@handgriff_tipp_faden": {
+    "description": "Fäden spannen: Tipp"
+  },
+  "handgriff_tipp_faellt": "Ein falscher Zettel ist abgefallen.",
+  "@handgriff_tipp_faellt": {
+    "description": "Stempeln: Tipp"
+  },
+  "handgriff_raedchen_hilfe": "Dreh die Rädchen und drück dann auf den Bügel.",
+  "@handgriff_raedchen_hilfe": {
+    "description": "Zahlenschloss: Auftrag"
+  },
+  "handgriff_raedchen": "Rädchen {n}",
+  "@handgriff_raedchen": {
+    "description": "Zahlenschloss: Vorlesetext für ein Rädchen",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_oeffnen": "Öffnen",
+  "@handgriff_oeffnen": {
+    "description": "Zahlenschloss: Knopf"
+  },
+  "handgriff_tipp_raedchen": "Das Rädchen mit dem goldenen Rand stimmt.",
+  "@handgriff_tipp_raedchen": {
+    "description": "Zahlenschloss: Tipp"
+  },
+  "handgriff_scheibe_hilfe": "Dreh die innere Scheibe, bis man den Text lesen kann.",
+  "@handgriff_scheibe_hilfe": {
+    "description": "Geheimscheibe: Auftrag"
+  },
+  "handgriff_scheibe": "Geheimscheibe",
+  "@handgriff_scheibe": {
+    "description": "Geheimscheibe: Vorlesetext, der Wert ist der entzifferte Text"
+  },
+  "handgriff_tipp_scheibe": "Das erste Wort beginnt mit {buchstabe}.",
+  "@handgriff_tipp_scheibe": {
+    "description": "Geheimscheibe: erster Tipp",
+    "placeholders": {
+      "buchstabe": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_tipp_scheibe_da": "So lässt es sich lesen.",
+  "@handgriff_tipp_scheibe_da": {
+    "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
+  },
+  "ermittlung_weiter": "Weiter",
+  "ermittlung_schliessen": "Schließen",
+  "ermittlung_neu_notiert": "Neu im Notizbuch",
+  "ermittlung_zeigen": "Etwas zeigen",
+  "ermittlung_sprechen": "Ansprechen",
+  "ermittlung_ding_oeffnen": "Öffnen",
+  "ermittlung_ding_schliessen": "Schließen",
+  "ermittlung_ding_nachsehen": "Nachsehen",
+  "ermittlung_ding_aufraeumen": "Aufräumen",
+  "ermittlung_ding_licht_aus": "Licht aus",
+  "ermittlung_ding_licht_an": "Licht an",
+  "ermittlung_ding_probieren": "Rütteln",
+  "ermittlung_verhoer": "Zur Rede stellen",
+  "ermittlung_runde": "Runde {runde} von {gesamt}",
+  "@ermittlung_runde": {
+    "placeholders": {
+      "runde": {
+        "type": "int"
+      },
+      "gesamt": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_geduld": "Geduld: {rest} von {gesamt}",
+  "@ermittlung_geduld": {
+    "placeholders": {
+      "rest": {
+        "type": "int"
+      },
+      "gesamt": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.",
+  "ermittlung_hilfe": "Hilfe",
+  "ermittlung_mehr_hilfe": "Noch eine Hilfe",
+  "ermittlung_nachhaken": "Nachhaken",
+  "ermittlung_widersprechen": "Widersprechen",
+  "ermittlung_passt_nicht": "Daraus ergibt sich nichts. Etwas anderes gehört zusammen.",
+  "ermittlung_notizbuch": "Notizbuch",
+  "ermittlung_verbinden_anleitung": "Welche Notizen ergeben zusammen etwas Neues?",
+  "ermittlung_womit": "Was legst du vor?",
+  "ermittlung_alles": "Alles",
+  "ermittlung_dinge": "Funde",
+  "ermittlung_aussagen": "Aussagen",
+  "ermittlung_schriften": "Schriftstücke",
+  "ermittlung_gedanken": "Gedanken",
+  "ermittlung_notizbuch_leer": "Noch leer. Sieh dich um und sprich mit den Leuten.",
+  "ermittlung_verbinden": "Verbinden",
+  "ermittlung_abbrechen": "Abbrechen",
+  "ermittlung_passt_zusammen": "Das gehört zusammen",
+  "ermittlung_anstreichen": "Diese Stelle",
+  "ermittlung_nicht_die_stelle": "Das ist nicht die Stelle. Lies noch einmal genau.",
+  "ermittlung_ziele": "Was gerade zu tun ist",
+  "ermittlung_offene_schluesse": "{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}",
+  "@ermittlung_offene_schluesse": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_am_rand": "Am Rand gefunden: {da} von {alle}",
+  "@ermittlung_am_rand": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_wohin": "Wohin?",
+  "ermittlung_entscheidung": "Deine Entscheidung",
+  "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",
+  "ermittlung_einreichen": "Bericht abschließen",
+  "ermittlung_bericht_falsch": "{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}",
+  "@ermittlung_bericht_falsch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_geschafft": "„{titel}“ ist geschafft",
+  "@ermittlung_geschafft": {
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_sterne": "{n} von drei Sternen",
+  "@ermittlung_sterne": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_dauer": "Gespielt: {minuten} Minuten",
+  "@ermittlung_dauer": {
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_zur_uebersicht": "Zur Akte",
+  "ermittlung_naechstes": "Nächstes Kapitel",
+  "ermittlung_noch_nicht": "So geht es noch nicht auf.",
+  "ermittlung_pruefen": "Prüfen",
+  "ermittlung_reihe_anleitung": "Tippe eine Zeile an, dann die Stelle, an die sie gehört.",
+  "ermittlung_zuordnen_anleitung": "Tippe eine Zeile an und wähle darunter das passende Kärtchen.",
+  "ermittlung_zurueckdrehen": "Zurückdrehen",
+  "ermittlung_weiterdrehen": "Weiterdrehen",
+  "ermittlung_fehler": "Dieses Kapitel lässt sich gerade nicht öffnen.",
+  "ermittlung_vorlegen": "Was zeigst du {name}?",
+  "@ermittlung_vorlegen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittlung_du": "Du",
+  "ermittlung_bericht_schreiben": "Bericht schreiben",
+  "ermittlung_luecke": "Lücke",
+  "geschichte_eingang": "Die lange Geschichte",
+  "@geschichte_eingang": {
+    "description": "Startseite am PC: Knopf zu den langen Kapiteln"
+  },
+  "geschichte_beginnen": "Geschichte beginnen",
+  "@geschichte_beginnen": {
+    "description": "Große Geschichte: Knopf vor dem ersten Kapitel"
+  },
+  "geschichte_weiter": "Weiterspielen",
+  "@geschichte_weiter": {
+    "description": "Große Geschichte: Knopf zum nächsten Kapitel"
+  },
+  "geschichte_als_naechstes": "Als Nächstes",
+  "@geschichte_als_naechstes": {
+    "description": "Große Geschichte: Zeile über dem nächsten Kapitel"
+  },
+  "geschichte_fortschritt": "{fertig} von {alle} Kapiteln gelöst",
+  "@geschichte_fortschritt": {
+    "description": "Große Geschichte: Fortschritt",
+    "placeholders": {
+      "fertig": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_geloest": "Gelöst",
+  "@geschichte_geloest": {
+    "description": "Große Geschichte: Stempel auf einem fertigen Teil"
+  },
+  "geschichte_offen": "Offen",
+  "@geschichte_offen": {
+    "description": "Große Geschichte: Teil ist spielbar"
+  },
+  "geschichte_versiegelt": "Noch versiegelt",
+  "@geschichte_versiegelt": {
+    "description": "Große Geschichte: Teil oder Kapitel ist noch nicht dran"
+  },
+  "geschichte_kommt_noch": "Diese Akte liegt noch beim Buchbinder.",
+  "@geschichte_kommt_noch": {
+    "description": "Große Geschichte: zu diesem Teil gibt es noch keine Kapitel"
+  },
+  "geschichte_kapitel": "Kapitel {nr}: {titel}",
+  "@geschichte_kapitel": {
+    "description": "Große Geschichte: Kapitel in der Liste",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "geschichte_kapitel_zu": "Kapitel {nr}",
+  "@geschichte_kapitel_zu": {
+    "description": "Große Geschichte: versiegeltes Kapitel, ohne Titel",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_minuten": "Etwa {minuten} Minuten.",
+  "@geschichte_minuten": {
+    "description": "Große Geschichte: Spielzeit eines Kapitels",
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_fehler": "Dieses Blatt lässt sich gerade nicht öffnen.",
+  "@geschichte_fehler": {
+    "description": "Große Geschichte: Inhalt fehlt oder ist nicht lesbar"
+  },
+  "geschichte_nachtradio": "Nachtradio",
+  "@geschichte_nachtradio": {
+    "description": "Name der Sendung von Marcy Ellison"
+  },
+  "geschichte_folge": "Folge {nr}",
+  "@geschichte_folge": {
+    "description": "Nachtradio: Nummer der Folge",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_mitschrift": "Mitschrift der Sendung",
+  "@geschichte_mitschrift": {
+    "description": "Nachtradio: Kopf der Mitschrift"
+  },
+  "geschichte_weiterhoeren": "Weiter zuhören",
+  "@geschichte_weiterhoeren": {
+    "description": "Nachtradio: zeigt den nächsten Absatz der Sendung"
+  },
+  "geschichte_einschalten": "Radio einschalten",
+  "@geschichte_einschalten": {
+    "description": "Nachtradio: startet die Sendung"
+  },
+  "geschichte_lieber_lesen": "Lieber lesen",
+  "@geschichte_lieber_lesen": {
+    "description": "Nachtradio: zeigt die ganze Mitschrift, ohne zu hören"
+  },
+  "geschichte_radio_bereit": "Das Radio steht bereit. Die Eule wartet.",
+  "@geschichte_radio_bereit": {
+    "description": "Nachtradio: steht im leeren Blatt, bevor die Sendung läuft"
+  },
+  "geschichte_marlies_fragt": "Marlies fragt",
+  "@geschichte_marlies_fragt": {
+    "description": "Nachtradio: Zeile über der Frage, was gefehlt hat"
+  },
+  "geschichte_radio_neu": "Marcy Ellison erzählt, was bisher geschah.",
+  "@geschichte_radio_neu": {
+    "description": "Übersicht: Hinweis auf eine neue Folge"
+  },
+  "geschichte_luecke_bemerkt": "Du hast bemerkt, was gefehlt hat.",
+  "@geschichte_luecke_bemerkt": {
+    "description": "Übersicht: Frage zur Folge richtig beantwortet"
+  },
+  "geschichte_antwort_waehlen": "Wähle eine Antwort",
+  "@geschichte_antwort_waehlen": {
+    "description": "Frage: Knopf, solange nichts gewählt ist"
+  },
+  "geschichte_antwort_pruefen": "So muss es sein",
+  "@geschichte_antwort_pruefen": {
+    "description": "Frage: Knopf, prüft die gewählte Antwort"
+  },
+  "geschichte_richtig": "Richtig",
+  "@geschichte_richtig": {
+    "description": "Frage: Vorlesetext der richtigen Antwort"
+  },
+  "geschichte_falsch": "Kann nicht sein",
+  "@geschichte_falsch": {
+    "description": "Frage: Vorlesetext einer falschen Antwort"
+  },
+  "geschichte_zustellung": "Zustellung",
+  "@geschichte_zustellung": {
+    "description": "Nebenfall: ein halbes Blatt, das jemandem fehlt"
+  },
+  "geschichte_zustellungen": "Zustellungen",
+  "@geschichte_zustellungen": {
+    "description": "Übersicht: Überschrift über den Nebenfällen"
+  },
+  "geschichte_zustellungen_text": "Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.",
+  "@geschichte_zustellungen_text": {
+    "description": "Übersicht: Erklärung der Nebenfälle"
+  },
+  "geschichte_erst_lesen": "Öffne zuerst alle Fundstücke.",
+  "@geschichte_erst_lesen": {
+    "description": "Zustellung: Fragen erscheinen erst nach dem Lesen"
+  },
+  "geschichte_schritt": "Frage {nr} von {alle}",
+  "@geschichte_schritt": {
+    "description": "Zustellung: Zähler über der Frage",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_zustellen": "Walter losschicken",
+  "@geschichte_zustellen": {
+    "description": "Zustellung: Knopf, das ganze Blatt wird zugestellt"
+  },
+  "geschichte_zugestellt": "Zugestellt",
+  "@geschichte_zugestellt": {
+    "description": "Zustellung: Stempel und Zeile, wenn sie erledigt ist"
+  },
+  "geschichte_antwort_von": "Antwort von {name}",
+  "@geschichte_antwort_von": {
+    "description": "Zustellung: Kopf des Antwortbriefs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

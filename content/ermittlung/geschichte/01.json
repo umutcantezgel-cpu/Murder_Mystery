@@ -1,0 +1,2037 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_01",
+ "akte": "detektei",
+ "nr": 1,
+ "titel": "Der verschlossene Schrank",
+ "untertitel": "Dein erster Tag in der Detektei beginnt mit einem Baum.",
+ "minuten": 50,
+ "start": "vorzimmer_mitte",
+ "zeit": "tag",
+ "vorspann": [
+  "Es regnet auf eine Straße, in der jede Laterne ein wenig schief steht. Du hältst einen Pappkarton im Arm. Darin sind deine Tasse, dein Notizbuch und ein Kaktus.",
+  "Im August hast du auf Parzelle dreizehn einen Fall gelöst, obwohl du nur Tomaten ernten wolltest. Drei Wochen später kam ein Brief. Handgeschrieben, himmelblaue Tinte, ein einziger Satz.",
+  "„Ich habe Ihren Bericht gelesen und möchte Ihnen gern meine Detektei geben. Marlies Engel.“",
+  "Neben der Tür im ersten Stock hängt ein Messingschild. Man soll zweimal läuten. Du läutest zweimal. Eine Stimme wie ein frisch gebügeltes Tischtuch sagt: „Es ist offen. Es war immer offen.“"
+ ],
+ "abspann": [
+  "Am Abend ist das Haus still. Der Regen hat aufgehört, und die Kastanie steht im Licht der Hoflaterne. Ihr fehlen drei tote Äste. Sonst fehlt ihr nichts.",
+  "Im Radio läuft leise eine Sendung. Eine warme Stimme erzählt von einem Hof, einem Schlüssel und einem Baum. Sie erzählt es gut. Sie erzählt es fast ganz.",
+  "Du schlägst dein neues Dienstbuch auf und schreibst: Der Fall ist gelöst. Dann hältst du den Stift noch einen Moment über das Papier.",
+  "Etwas fehlt."
+ ],
+ "neue": [
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "titel": "Hausmeister, seit vierzig Jahren schlecht gelaunt",
+   "look": {
+    "coat": "#5a6470",
+    "hair": "#8d8a86",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "sommerfeld",
+   "name": "Frau Sommerfeld",
+   "titel": "Klavierlehrerin aus dem zweiten Stock",
+   "look": {
+    "coat": "#4a5f8a",
+    "hair": "#d8d4cc",
+    "hat": "bun",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "titel": "Zwölf Jahre alt, dritter Stock, sehr gut informiert",
+   "look": {
+    "coat": "#c8782e",
+    "hair": "#5b3a22",
+    "hat": "none",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme des Nachtradios",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "an_marlies_tisch",
+  "walter": "am_kuechentisch"
+ },
+ "fakten": [
+  {
+   "id": "f_schild",
+   "titel": "Das Messingschild",
+   "text": "Es hängt innen und außen, damit man es auch beim Gehen liest.",
+   "art": "schrift",
+   "zeilen": [
+    "Detektei Vale und Nachfolger",
+    "Gegründet 1891",
+    "Bitte zweimal läuten"
+   ]
+  },
+  {
+   "id": "f_ausweis",
+   "titel": "Dein Dienstausweis",
+   "text": "Dein Name steht schon darauf, in himmelblauer Tinte. Die Tinte ist drei Wochen alt. Marlies war sich sehr sicher.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_schrank",
+   "titel": "Vales Schrank",
+   "text": "Ein alter Schrank ohne Schlüsselloch. Über der Türkante kleben fünf Siegel. Auf jedem steht ein Name: Vale, Brandt, Brandt, Lenz, Lenz. Marlies will ihn erst öffnen, wenn du zweimal dasselbe findest.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_haken",
+   "titel": "Ein leerer Haken",
+   "text": "Am Schlüsselbrett neben dem Empfang fehlt der Schlüssel zum Hoftor. Das Brett hängt innen. Die Tür der Detektei war am Morgen abgeschlossen, und nichts ist aufgebrochen.",
+   "art": "ding"
+  },
+  {
+   "id": "blatt_prolog_halb",
+   "titel": "Der Zettel an den Briefkästen",
+   "text": "Herr Kubin schreibt mit Lineal. Unter der zweiten Zeile ist das Papier zu Ende.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "An alle im Haus!",
+    "Am Montag um zwölf kommt die Säge an die Kastanie."
+   ]
+  },
+  {
+   "id": "f_kante",
+   "titel": "Eine junge Kante",
+   "text": "Drei Ränder des Zettels sind leicht vergilbt. Der untere ist weiß und schnurgerade. Jemand hat ein Stück abgeschnitten, mit einer kleinen Schere, in vier Schnitten.",
+   "art": "ding"
+  },
+  {
+   "id": "f_saege",
+   "titel": "Die Säge in der Regentonne",
+   "text": "Sie hängt an einem Draht über dem Wasser, eingewickelt in ein Wachstuch. Das Tuch ist mit kleinen Noten bedruckt. Das Sägeblatt ist frisch geölt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_schleife",
+   "titel": "Eine blaue Schleife",
+   "text": "Um den Stamm der Kastanie ist ein Band aus blauem Samt gebunden. Der Knoten ist sehr ordentlich. So bindet man etwas zu, das man nicht hergeben will.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_tasse",
+   "titel": "Tasse Nummer sieben",
+   "text": "Siebzehn Tassen, siebzehn Haken. Nummer sieben hängt an Haken elf. Innen riecht sie nach Fenchel und Honig. Marlies trinkt nur Kaffee.",
+   "art": "ding"
+  },
+  {
+   "id": "f_schluesselbuch",
+   "titel": "Das Schlüsselbuch",
+   "text": "Jeder Schlüssel, der das Haus verlässt, steht hier drin. Marlies hat es sechzig Jahre lang geführt, ohne eine Lücke.",
+   "art": "schrift",
+   "zeilen": [
+    "Kellerschlüssel: Herr Kubin, montags, wegen des Heizkessels",
+    "Briefkasten: Marlies Engel, immer",
+    "Wohnungstür, zweiter Schlüssel: Frau Sommerfeld, zum Gießen des Gummibaums",
+    "Hoftor: niemand, der Schlüssel bleibt am Haken"
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile erklärt, wie jemand nachts hereinkam, ohne etwas aufzubrechen?",
+    "loesung": [
+     2
+    ],
+    "text": "Der Gummibaum hat eine eigene Betreuerin. Und sie hat einen eigenen Schlüssel.",
+    "gibt": [
+     "f_zweitschluessel"
+    ]
+   }
+  },
+  {
+   "id": "f_zweitschluessel",
+   "titel": "Der zweite Schlüssel",
+   "text": "Frau Sommerfeld gießt den Gummibaum und kann die Detektei jederzeit aufschließen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_programm",
+   "titel": "Ein Konzertprogramm im Altpapier",
+   "text": "Es liegt ganz oben und ist noch feucht vom Regen. Auf dem Rand steht mit Bleistift: zu schnell, zu schnell, schön.",
+   "art": "schrift",
+   "zeilen": [
+    "Lieder zum November, Chor im Gemeindehaus",
+    "Sonntag, Beginn um acht",
+    "Ende gegen halb zehn, danach Tee"
+   ]
+  },
+  {
+   "id": "f_klavier",
+   "titel": "Ein Klavier um halb zwölf",
+   "text": "Milo hat am Sonntag um halb zwölf Klavier gehört, ganz leise, aus dem zweiten Stock. Es war ein Schlaflied.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kubin",
+   "titel": "Was Herr Kubin sagt",
+   "text": "Er hat den Zettel am Sonntag um sechs aufgehängt. Um zwölf kommen zwei Leute mit einer Leiter. Ist das Tor zu, fahren sie wieder, und der nächste Termin ist im März.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zeugen",
+   "titel": "Vier Leute am Sonntagabend",
+   "text": "Nach sechs Uhr kamen vier Leute an den Briefkästen vorbei, zu jeder vollen Stunde einer. Walter hat beim Kaffee alle danach gefragt. Er nennt das Plaudern.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_nur_halb",
+   "titel": "Sie hat nur die Hälfte gelesen",
+   "text": "Frau Sommerfeld kam um zehn nach Hause. Auf dem Zettel standen da nur noch zwei Zeilen. Für sie war der Baum so gut wie tot.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_um_acht",
+   "titel": "Geschnitten um acht",
+   "text": "Um sieben war der Zettel noch ganz, um neun schon kurz. Dazwischen stand nur einer vor den Briefkästen: Milo.",
+   "art": "gedanke"
+  },
+  {
+   "id": "aufgabe_nachteulen",
+   "titel": "Aufgabe der Nachteulen, Nummer achtundachtzig",
+   "text": "Milo hat sie in sein Heft geklebt. Auf dem Umschlag ist ein runder Aufkleber: eine Eule mit weit offenem Schnabel.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Guten Abend, ihr Nachteulen!",
+    "Sucht in eurem Haus eine Nachricht. Schneidet sie so ab, dass sie noch stimmt.",
+    "Schaut zu, was passiert. Verratet niemandem etwas.",
+    "Die andere Hälfte schickt ihr uns. Die schönste gewinnt eine Tasse."
+   ]
+  },
+  {
+   "id": "blatt_prolog_ganz",
+   "titel": "Der ganze Zettel",
+   "text": "Beide Stücke passen aneinander, bis auf vier winzige Stufen von der Schere.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "An alle im Haus!",
+    "Am Montag um zwölf kommt die Säge an die Kastanie.",
+    "Es sind nur drei tote Äste. Danach steht sie noch hundert Jahre.",
+    "Bitte das Hoftor offen lassen. Kubin."
+   ]
+  },
+  {
+   "id": "f_torschluessel",
+   "titel": "Der Schlüssel zum Hoftor",
+   "text": "Er steckte im Topf des Gummibaums, in einem Briefumschlag, damit er nicht rostet.",
+   "art": "ding"
+  },
+  {
+   "id": "f_bueste",
+   "titel": "Die Büste von Vale",
+   "text": "Hut, hoher Kragen, abgegriffene Nase. Auf dem Sockel steht kein Geburtsjahr und kein Vorname. Darunter hat jemand eingeritzt: Fragen kostet nichts.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_gummibaum",
+   "titel": "Der Gummibaum",
+   "text": "Er heißt Kommissar und ist älter als der Fahrstuhl. Seine Erde ist an einer Stelle frisch glatt gestrichen.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_heft_leer",
+   "titel": "Dein Dienstbuch",
+   "text": "Es ist neu, leer und schwer. Auf der ersten Seite steht in himmelblauer Tinte: Schreiben Sie auf, was war. Und dann, was nicht da war.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_satz",
+   "titel": "Derselbe Satz",
+   "text": "Unter deinem Bericht vom August steht: Der Fall ist gelöst. Etwas fehlt. Du hast ihn einfach hingeschrieben. Genau diesen Satz kannte Marlies schon.",
+   "art": "gedanke"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tuerschild",
+   "ort": [
+    14.5,
+    6.5
+   ],
+   "titel": "Das Schild an der Tür",
+   "text": [
+    "Messing, frisch poliert. Von innen liest man es genauso gut wie von außen. Vielleicht, damit man beim Gehen noch einmal nachdenkt."
+   ],
+   "gibt": [
+    "f_schild"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "wartebank",
+   "ort": "wartebank",
+   "titel": "Die Wartebank",
+   "text": [
+    "Hart wie eine Kirchenbank. In die Lehne sind Namen geritzt, Daten, ein Herz. Und sehr klein: Es war dann doch der Gärtner."
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen",
+     "text": "Kurz hinsetzen",
+     "zeilen": [
+      "Du hältst es vierzig Sekunden aus. Wer hier sitzen bleibt, meint es ernst."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "garderobe",
+   "ort": "garderobe",
+   "titel": "Die Garderobe",
+   "text": [
+    "Ein himmelblauer Mantel, ein Regenschirm mit Entenkopf und ein Hut, der niemandem mehr gehört. Marlies stellt ihn jedes Frühjahr an die Luft."
+   ],
+   "handgriffe": [
+    {
+     "id": "hut",
+     "text": "Den alten Hut aufsetzen",
+     "zeilen": [
+      "Er passt. Das ist dir ein wenig unheimlich, also hängst du ihn schnell zurück."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schluesselbrett",
+   "ort": "am_empfang",
+   "titel": "Das Schlüsselbrett am Empfang",
+   "text": [
+    "Acht Haken, sieben Schlüssel. Unter jedem klebt ein Schildchen in himmelblauer Tinte. Das letzte sagt: Hoftor. Der Haken schaukelt nicht mehr. Der Schlüssel ist schon eine Weile weg."
+   ],
+   "gibt": [
+    "f_haken"
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss",
+     "text": "Das Türschloss ansehen",
+     "zeilen": [
+      "Kein Kratzer, kein Splitter. Wer hier war, hat aufgeschlossen wie ein höflicher Mensch."
+     ],
+     "gibt": [
+      "m_kein_einbruch"
+     ]
+    },
+    {
+     "id": "buch",
+     "text": "Im Schlüsselbuch blättern",
+     "zeilen": [
+      "Es liegt unter dem Telefon. Vorn steht: Sechzig Jahre, keine Lücke. Du liest die letzte beschriebene Seite."
+     ],
+     "gibt": [
+      "f_schluesselbuch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dein_schreibtisch",
+   "ort": "vor_deinem_tisch",
+   "titel": "Dein Schreibtisch",
+   "text": [
+    "Eiche, tiefe Kerben, ein grüner Schreibbelag. Drei Schubladen. Auf der obersten sitzt ein Schloss mit vier Zahlenrädchen."
+   ],
+   "handgriffe": [
+    {
+     "id": "lade",
+     "text": "Die oberste Schublade öffnen",
+     "zeilen": [
+      "In der Schublade liegen ein Dienstausweis, ein neues Buch und ein Bonbon. Auf dem Bonbon steht: Für den Fall."
+     ],
+     "gibt": [
+      "f_ausweis"
+     ],
+     "raetsel": "r_lade"
+    },
+    {
+     "id": "buch",
+     "text": "Das neue Buch aufschlagen",
+     "zeilen": [
+      "Der Rücken knackt wie ein Knie am Morgen. Alle Seiten sind leer, bis auf die erste."
+     ],
+     "gibt": [
+      "f_heft_leer"
+     ],
+     "wenn": [
+      "f_ausweis"
+     ]
+    },
+    {
+     "id": "mitte",
+     "text": "Die mittlere Schublade öffnen",
+     "zeilen": [
+      "Büroklammern, ein Kompass und siebenundzwanzig Radiergummis. Hier hat sich jemand oft geirrt und es immer wieder gutgemacht."
+     ]
+    },
+    {
+     "id": "kaktus",
+     "text": "Den Kaktus auspacken",
+     "zeilen": [
+      "Du stellst ihn ans Fenster. Der Gummibaum neben der Tür wirkt sofort etwas strenger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vales_schrank",
+   "ort": "am_schrank",
+   "titel": "Der verschlossene Schrank",
+   "text": [
+    "Dunkles Holz, höher als du. Es gibt keine Klinke und kein Schlüsselloch. Über dem Spalt der Tür kleben fünf Siegel aus rotem Lack, eines unter dem anderen.",
+    "Der erste Name ist fast verblasst. Vale. Dann zweimal Brandt. Dann zweimal Lenz. Unter dem letzten ist noch Platz."
+   ],
+   "gibt": [
+    "f_schrank"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen",
+     "text": "Das Ohr an die Tür legen",
+     "zeilen": [
+      "Nichts. Papier macht kein Geräusch, wenn es wartet."
+     ]
+    },
+    {
+     "id": "siegel",
+     "text": "Ein Siegel anfassen",
+     "zeilen": [
+      "Der Lack ist kühl. Marlies räuspert sich, ohne aufzusehen. Du ziehst die Hand zurück."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "ort": "am_radio",
+   "titel": "Das Radio",
+   "text": [
+    "Ein Holzkasten mit grünem Auge. Es ist so eingestellt, dass man beim Einschalten sofort eine warme Frauenstimme hört. Gerade läuft nur Musik."
+   ],
+   "handgriffe": [
+    {
+     "id": "einschalten",
+     "text": "Lauter drehen",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Und heute um Mitternacht wieder das Nachtradio. Mit Marcy Ellison. Bleiben Sie wach, dann verpassen Sie nichts."
+      },
+      "Marlies dreht es wieder leise.",
+      {
+       "wer": "marlies",
+       "text": "Die höre ich jeden Tag. Man muss ja wissen, wie die anderen sprechen."
+      }
+     ],
+     "gibt": [
+      "m_radio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buecherregal",
+   "ort": "am_buecherregal",
+   "titel": "Das Regal mit den Nachschlagewerken",
+   "text": [
+    "Fahrpläne von neunzehnhundertzehn. Ein Buch über Knoten. Eines über Gifte, in das jemand Kuchenrezepte gelegt hat. Du merkst dir, die beiden nie zu verwechseln."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "gummibaum",
+   "ort": [
+    9.5,
+    6.5
+   ],
+   "titel": "Der Gummibaum",
+   "text": [
+    "Er reicht fast bis zur Decke. An einem Blatt hängt ein Schildchen mit seinem Namen: Kommissar. Jemand gießt ihn sehr gewissenhaft."
+   ],
+   "gibt": [
+    "f_gummibaum"
+   ],
+   "handgriffe": [
+    {
+     "id": "graben",
+     "text": "In der Erde nachsehen",
+     "zeilen": [
+      "Zwei Finger tief liegt ein Briefumschlag. Darin steckt der Schlüssel zum Hoftor. Er hat das Haus nie verlassen."
+     ],
+     "gibt": [
+      "f_torschluessel"
+     ],
+     "wenn": [
+      "m_wo_schluessel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tassen",
+   "ort": [
+    20.5,
+    2.5
+   ],
+   "titel": "Das Bord mit den siebzehn Tassen",
+   "text": [
+    "Jede Tasse hat eine Nummer auf dem Boden, jeder Haken eine Nummer an der Wand. Marlies überlässt nichts dem Zufall. Darum fällt es auf: Nummer sieben hängt an Haken elf."
+   ],
+   "gibt": [
+    "f_tasse"
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": [
+    {
+     "id": "riechen",
+     "text": "An der Tasse riechen",
+     "zeilen": [
+      "Fenchel und ein Löffel Honig. Ausgespült, abgetrocknet, falsch aufgehängt. Hier war nachts jemand sehr ordentlich und sehr aufgeregt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuehlschrank",
+   "ort": "am_kuehlschrank",
+   "titel": "Der Kühlschrank mit den Zetteln",
+   "text": [
+    "Marlies schreibt alles auf. Milch kaufen. Atmen. Herrn Petersen grüßen, obwohl er nie zurückgrüßt. Und ganz unten: Heute kommt die neue Leitung. Freundlich schauen."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "briefkaesten",
+   "ort": "an_den_briefkaesten",
+   "titel": "Der Zettel an den Briefkästen",
+   "text": [
+    "Neun Briefkästen aus Messing. In der Mitte klebt ein Zettel, mit vier Streifen, so gerade wie mit der Wasserwaage. Darauf stehen nur zwei Zeilen."
+   ],
+   "gibt": [
+    "blatt_prolog_halb"
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": [
+    {
+     "id": "rand",
+     "text": "Den unteren Rand befühlen",
+     "zeilen": [
+      "Drei Ränder sind weich und gelblich. Der untere ist hart und weiß. Du zählst vier kleine Stufen."
+     ],
+     "gibt": [
+      "f_kante"
+     ]
+    },
+    {
+     "id": "eigener",
+     "text": "Deinen Briefkasten ansehen",
+     "zeilen": [
+      "Auf dem Schildchen steht noch: Engel. Darunter klebt schon ein Streifen mit deinem Namen. Himmelblaue Tinte, natürlich."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bueste",
+   "ort": "an_der_bueste",
+   "titel": "Die Büste im Treppenhaus",
+   "text": [
+    "Jeder, der vorbeigeht, reibt der Büste die Nase. Das soll Glück bringen. Die Nase ist inzwischen eher eine Vermutung."
+   ],
+   "gibt": [
+    "f_bueste"
+   ],
+   "handgriffe": [
+    {
+     "id": "nase",
+     "text": "Die Nase reiben",
+     "zeilen": [
+      "Kühl und glatt. Schaden kann es nicht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fahrstuhl",
+   "ort": [
+    21.5,
+    9.5
+   ],
+   "titel": "Der Fahrstuhl",
+   "text": [
+    "Außer Betrieb, steht auf dem Schild. Auch das Schild sieht aus, als wäre es außer Betrieb. Jemand hat dahinter einen Schlitten abgestellt."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kastanie",
+   "ort": "unter_der_kastanie",
+   "titel": "Die Kastanie",
+   "text": [
+    "Sie ist älter als das Haus, sagt Marlies. Drei Äste sind kahl und grau, einer davon hängt genau über der Bank. Um den Stamm läuft ein blaues Band."
+   ],
+   "gibt": [
+    "f_schleife"
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": [
+    {
+     "id": "ast",
+     "text": "Den Ast über der Bank ansehen",
+     "zeilen": [
+      "Trocken wie Zwieback. Beim nächsten Sturm kommt er herunter. Auf der Bank liegen Kreidereste. Hier spielen Kinder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regentonne",
+   "ort": [
+    22.5,
+    16.5
+   ],
+   "titel": "Die Regentonne",
+   "text": [
+    "Der Deckel liegt schief. Darunter glänzt Wasser, und knapp darüber hängt ein längliches Paket an einem Draht."
+   ],
+   "gibt": [
+    "f_saege"
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": [
+    {
+     "id": "auspacken",
+     "text": "Das Paket auswickeln",
+     "zeilen": [
+      "Ein Wachstuch mit kleinen Noten. Darin die Säge von Herrn Kubin, frisch geölt und ohne einen Tropfen Wasser. Wer versteckt eine Säge und pflegt sie vorher?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "altpapier",
+   "ort": [
+    22.5,
+    14.5
+   ],
+   "titel": "Das Altpapier",
+   "text": [
+    "Zeitungen, ein Karton für Schuhe und obenauf ein Konzertprogramm. Vom fehlenden Stück des Zettels keine Spur. Wer es abgeschnitten hat, hat es behalten."
+   ],
+   "gibt": [
+    "f_programm"
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "hoftor",
+   "ort": "am_hoftor",
+   "titel": "Das Hoftor",
+   "text": [
+    "Eisen, zwei Flügel, ein Schloss so groß wie eine Untertasse. Ohne Schlüssel kommt hier keine Leiter durch."
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufschliessen",
+     "text": "Das Tor aufschließen",
+     "zeilen": [
+      "Das Schloss knirscht, dann schwingen beide Flügel auf. Draußen wartet ein grüner Lieferwagen. Zwei Leute mit einer Leiter winken. Es ist zwei Minuten vor zwölf."
+     ],
+     "gibt": [
+      "m_tor_offen"
+     ],
+     "braucht": "f_torschluessel",
+     "fehlt": "Der Schlüssel fehlt. Rütteln hilft nicht, das hat Herr Kubin heute schon versucht."
+    }
+   ]
+  },
+  {
+   "id": "lesetisch",
+   "ort": "am_lesetisch",
+   "titel": "Der Lesetisch im Archiv",
+   "text": [
+    "Eine Lampe, ein Sessel, eine Lupe an einer Kette. Hier unten ist es warm und still. Auf dem Tisch liegt eine einzige Mappe."
+   ],
+   "handgriffe": [
+    {
+     "id": "mappe",
+     "text": "Die Mappe aufschlagen",
+     "zeilen": [
+      "Es ist dein eigener Bericht vom Sommer. Mord im Abendfrieden, Parzelle dreizehn. Marlies hat nur die letzten zwei Sätze angestrichen."
+     ],
+     "gibt": [
+      "f_satz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regal_1891",
+   "ort": [
+    1.5,
+    9.5
+   ],
+   "titel": "Das älteste Regal",
+   "text": [
+    "Leder, Staub und eine Jahreszahl aus Messing. Hier standen einmal Akten. Jetzt stehen da nur Buchstützen und ein Zettel: siehe Schrank."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "heizkessel",
+   "ort": "am_heizkessel",
+   "titel": "Der Heizkessel",
+   "text": [
+    "Er seufzt alle zwei Minuten. Herr Kubin hat ihm ein Schild umgehängt: Nicht ansprechen, er arbeitet."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "walters_liste",
+   "ort": [
+    20.5,
+    5.5
+   ],
+   "titel": "Walters Liste",
+   "text": [
+    "Ein Briefumschlag, dicht beschrieben. Walter hat jedem eine Briefmarke daneben gemalt. Sie gucken alle ein wenig streng."
+   ],
+   "wenn": [
+    "f_zeugen"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Die vier Leute ordnen",
+     "zeilen": [
+      "Jetzt weißt du, wer um acht vor den Briefkästen stand. Und dass er dir vorhin sehr viel über Papier erzählt hat, nur nicht das."
+     ],
+     "raetsel": "r_zeugen"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Da sind Sie. Drei Minuten zu früh. In diesem Beruf nennt man das pünktlich."
+    },
+    {
+     "wer": "marlies",
+     "text": "Stellen Sie den Karton ab. Der linke Schreibtisch gehört Ihnen. Der Ausweis liegt in der obersten Schublade."
+    },
+    {
+     "wer": "marlies",
+     "text": "Ich sage Ihnen nicht, wie man sie öffnet. Ich möchte ja sehen, ob ich mich geirrt habe."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_warum",
+     "frage": "Warum geben Sie die Detektei ausgerechnet mir?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich bin einundneunzig. Ich lese noch ohne Brille, aber die Treppe liest inzwischen mich."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich habe über zweihundert Bewerbungen bekommen. Alle schrieben, was sie können. Keiner schrieb, was ihm gefehlt hat."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ihr Bericht vom August liegt unten im Archiv, auf dem Lesetisch. Lesen Sie einmal Ihren eigenen letzten Satz."
+      }
+     ]
+    },
+    {
+     "id": "marlies_satz",
+     "frage": "Was ist so besonders an meinem letzten Satz?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Sie haben geschrieben: Der Fall ist gelöst. Etwas fehlt. Hat Ihnen das jemand vorgesagt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Es fühlte sich nur so an."
+      },
+      {
+       "wer": "marlies",
+       "text": "So. Es fühlte sich so an. Dann sind Sie Nummer vier."
+      },
+      "Sie faltet die Hände und lächelt genau drei Sekunden lang. Mehr sagt sie dazu nicht."
+     ],
+     "wenn": [
+      "f_satz"
+     ]
+    },
+    {
+     "id": "marlies_schrank",
+     "frage": "Was ist in dem verschlossenen Schrank?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Fünf Akten. Alle gelöst. Drei Leute haben sie geschrieben, und jeder hat danach ein Siegel darauf geklebt."
+      },
+      {
+       "wer": "ich",
+       "text": "Wenn sie gelöst sind, warum sind sie dann versiegelt?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Das ist eine sehr gute Frage. Stellen Sie sie mir noch einmal, wenn Sie zweimal dasselbe gefunden haben."
+      },
+      {
+       "wer": "ich",
+       "text": "Zweimal was?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Dann wissen Sie es."
+      }
+     ],
+     "wenn": [
+      "f_schrank"
+     ]
+    },
+    {
+     "id": "marlies_zettel",
+     "frage": "Lesen Sie da gerade von einem Zettel ab?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Selbstverständlich. Ich war Ansagerin beim Fernsehen. Ein ganzes Land hat geglaubt, ich könne das auswendig."
+      },
+      "Sie dreht das Papier um. Darauf steht: Freundlich sein, aber nicht zu sehr. Dann eine Pause. Dann: Bonbon anbieten.",
+      {
+       "wer": "marlies",
+       "text": "Möchten Sie ein Bonbon?"
+      }
+     ]
+    },
+    {
+     "id": "marlies_nacht",
+     "frage": "War heute Nacht jemand in der Detektei?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich wohne nebenan und schlafe wie ein Sendeschluss. Um elf ist bei mir das Bild weg."
+      },
+      {
+       "wer": "marlies",
+       "text": "Aber heute früh stimmte etwas in der Teeküche nicht. Ich habe es gespürt und nicht gefunden. Das ärgert mich seit drei Stunden."
+      }
+     ],
+     "wenn": [
+      "f_haken"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_tasse"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nummer sieben an Haken elf! Das war es. Danke. Jetzt kann ich wieder denken."
+      },
+      {
+       "wer": "marlies",
+       "text": "Fenchel mit Honig? In diesem Haus trinkt das nur eine Person. Aber raten sollen Sie, nicht ich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_zweitschluessel"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Adele gießt den Kommissar seit neunzehn Jahren. Sie hat den Schlüssel noch nie für etwas anderes benutzt. Bis heute Nacht, wollen Sie sagen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_prolog_halb",
+      "f_kante"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Zeigen Sie mal her. Abgeschnitten, nicht abgerissen."
+      },
+      "Sie hält das Blatt länger als nötig. Dann legt sie es weg, sehr vorsichtig, als wäre es heiß.",
+      {
+       "wer": "marlies",
+       "text": "Finden Sie den Rest. Man soll nie nach einem halben Satz handeln. Nie."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "aufgabe_nachteulen"
+     ],
+     "zeilen": [
+      "Marlies liest die Aufgabe einmal. Dann noch einmal. Ihre Hände liegen plötzlich nicht mehr gefaltet auf dem Tisch.",
+      {
+       "wer": "marlies",
+       "text": "Schneidet sie so ab, dass sie noch stimmt. Steht das da? Genau so?"
+      },
+      {
+       "wer": "ich",
+       "text": "Genau so. Kennen Sie den Satz?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Nein. Ich bin alt. Mir kommt vieles bekannt vor."
+      },
+      "Das ist der erste Satz heute, den sie nicht abgelesen hat."
+     ],
+     "gibt": [
+      "m_marlies_blass"
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_prolog_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nur drei tote Äste. Und dafür hat Adele die halbe Nacht gefroren. Lesen Sie es ihr vor. Vorlesen hilft mehr als zeigen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_schrank"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Der Schrank läuft nicht weg. Er steht seit über hundert Jahren da und hat noch nie jemanden enttäuscht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Dazu steht nichts auf meinem Zettel."
+    },
+    {
+     "wer": "marlies",
+     "text": "Das sieht wichtig aus. Fragen Sie jemanden, der heute Nacht wach war."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Na endlich! Ich habe dir den Rest aus der Laube mitgebracht. Zwei Kisten, eine Gießkanne und den Zollstock."
+    },
+    {
+     "wer": "walter",
+     "text": "Jetzt sitze ich hier und trinke Kaffee. Einer muss ja schauen, ob das hier etwas Ordentliches ist."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_garten",
+     "frage": "Wie geht es dem Garten?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Friedlich. Deine Tomaten sind im Glas, meine Hecke ist auf Maß, und Hilde fragt jeden Tag, wann du wiederkommst."
+      },
+      {
+       "wer": "walter",
+       "text": "Und Jutta schreibt aus der Haft. Sie rechnet dort jetzt die Küchenkasse nach. Zwei Cent fehlen. Sie sagt, das lässt ihr keine Ruhe."
+      }
+     ]
+    },
+    {
+     "id": "walter_post",
+     "frage": "Du warst vierzig Jahre lang Briefträger. Vermisst du es?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Jeden Morgen um sechs. Weißt du, was das Schönste war? Nicht das Austragen. Das Gesicht danach."
+      },
+      {
+       "wer": "walter",
+       "text": "Und das Schlimmste war ein Brief, der nie ankam. Den vergisst man nicht, auch wenn man ihn nicht geschrieben hat."
+      }
+     ]
+    },
+    {
+     "id": "walter_haus",
+     "frage": "Hast du im Haus schon mit jemandem geredet?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Mit allen. Ich bin seit halb acht hier. Vierzig Jahre Treppenhaus, da redet man eben."
+      },
+      {
+       "wer": "walter",
+       "text": "Am Sonntagabend kamen vier Leute an dem Zettel vorbei. Einer um sieben, einer um acht, einer um neun, einer um zehn. Ich habe dir aufgeschrieben, was sie erzählen."
+      },
+      {
+       "wer": "walter",
+       "text": "Du musst nur noch herausfinden, wer wann. Ich will dir ja nicht die ganze Arbeit wegnehmen."
+      }
+     ],
+     "gibt": [
+      "f_zeugen"
+     ],
+     "wenn": [
+      "ereignis:streit"
+     ]
+    },
+    {
+     "id": "walter_schnitt",
+     "frage": "Was hältst du von dieser Kante?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ein Blatt hat vier Ecken, die sind gleich alt. Dieses hier hat zwei alte und zwei junge. Da war einer mit einer Kinderschere dran. Vorn rund, darum die kleinen Stufen."
+      }
+     ],
+     "wenn": [
+      "f_kante"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_prolog_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Den habe ich heute früh auch gelesen. Mir tat der Baum gleich leid. Dabei stand da ja gar nicht, dass er wegkommt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_programm"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Auf dem Altpapier obenauf? Dann hat es jemand spät hineingelegt, nach dem Regen. Kein Brief liegt jemals zufällig oben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "aufgabe_nachteulen"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Die andere Hälfte schickt ihr uns. Mit der Post, ja? Ich habe schon viel ausgetragen. So etwas zum Glück nicht. Hoffe ich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_prolog_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Siehst du. Zwei Zeilen mehr, und alle hätten geschlafen. Man sollte ganze Briefe zustellen oder gar keine."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Keine Ahnung. Aber es ist nicht ausreichend frankiert."
+    },
+    {
+     "wer": "walter",
+     "text": "Zeig das mal der Frau Engel. Die schaut so, als wüsste sie mehr als ihr Zettel."
+    }
+   ]
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Sie sind also die neue Detektei. Gut. Dann detektieren Sie mal. Und Füße abtreten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kubin_was",
+     "frage": "Was genau ist passiert?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Ich hänge gestern um sechs meinen Zettel auf. Heute um sieben will ich die Säge holen. Weg. Dann will ich das Tor aufschließen. Schlüssel weg."
+      },
+      {
+       "wer": "kubin",
+       "text": "Um zwölf kommen zwei Leute mit einer Leiter. Wenn das Tor zu ist, fahren sie wieder. Nächster Termin im März. Bis dahin liegt der Ast auf der Bank, und hoffentlich nur auf der Bank."
+      }
+     ],
+     "gibt": [
+      "f_kubin"
+     ]
+    },
+    {
+     "id": "kubin_baum",
+     "frage": "Mögen Sie den Baum nicht?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Der wirft mir seit vierzig Jahren jeden Herbst neun Säcke Laub vor die Tür. Neun!"
+      },
+      "Er schaut kurz zum Hof, und sein Gesicht vergisst einen Moment lang, schlecht gelaunt zu sein.",
+      {
+       "wer": "kubin",
+       "text": "Meine Tochter hat darunter laufen gelernt. Aber das haben Sie nicht von mir."
+      }
+     ]
+    },
+    {
+     "id": "kubin_zettel",
+     "frage": "Ihr Zettel ist unten abgeschnitten. Was stand da noch?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Abgeschnitten? Was heißt abgeschnitten? Ich habe ihn gestern aufgehängt, und seitdem gehe ich hinten herum. Das Wichtige steht ja drauf."
+      },
+      {
+       "wer": "kubin",
+       "text": "Was noch? Alles Mögliche. Ich schreibe die Zettel einmal und dann nie wieder. Suchen Sie das Stück, dann wissen Sie es."
+      }
+     ],
+     "wenn": [
+      "f_kante"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_saege"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Meine Säge! In der Regentonne! Und geölt! Mit gutem Öl! Wer macht denn so etwas?"
+      },
+      {
+       "wer": "kubin",
+       "text": "Das war keiner, der etwas kaputt machen will. Das war einer mit schlechtem Gewissen und einem Sinn für Werkzeug."
+      }
+     ],
+     "gibt": [
+      "m_saege_zurueck"
+     ]
+    },
+    {
+     "fakt": [
+      "f_schleife"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Samt! Um einen Baum! Der ist nass bis auf die Knochen und hat eine Schleife um. Wie ein Geschenk, das keiner bestellt hat."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_torschluessel",
+      "blatt_prolog_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Na also. Geht doch. Schließen Sie auf, ich hole die Leute mit der Leiter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Dafür bin ich nicht zuständig. Ich bin für das Haus zuständig, und das ist schlimm genug."
+    },
+    {
+     "wer": "kubin",
+     "text": "Hängen Sie es sich an die Wand. Aber mit Wasserwaage."
+    }
+   ]
+  },
+  {
+   "person": "sommerfeld",
+   "gruss": [
+    {
+     "wer": "sommerfeld",
+     "text": "Guten Morgen. Adele Sommerfeld, zweiter Stock. Entschuldigen Sie meine kalten Hände."
+    }
+   ],
+   "themen": [
+    {
+     "id": "sommerfeld_baum",
+     "frage": "Sie haben eben sehr laut für den Baum gesprochen.",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Ich unterrichte seit einundfünfzig Jahren am offenen Fenster. Der Baum hat jeden falschen Ton gehört und nie etwas gesagt. Das können Sie von keinem Menschen behaupten."
+      },
+      {
+       "wer": "sommerfeld",
+       "text": "Und dann liest man, dass er weg soll. In einem einzigen Satz. Am Briefkasten."
+      }
+     ]
+    },
+    {
+     "id": "sommerfeld_abend",
+     "frage": "Wo waren Sie gestern Abend?",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Im Gemeindehaus. Mein alter Chor hat gesungen. Zu schnell, aber schön. Danach bin ich nach Hause und gleich ins Bett."
+      }
+     ]
+    },
+    {
+     "id": "sommerfeld_giessen",
+     "frage": "Gießen Sie den Gummibaum?",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Den Kommissar? Jeden zweiten Tag, wenn Marlies verreist ist. Sie ist seit neun Jahren nicht verreist. Ich gieße trotzdem. Man gewöhnt sich aneinander."
+      }
+     ],
+     "wenn": [
+      "f_gummibaum"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schleife"
+     ],
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Ein hübsches Band. Es stammt vielleicht von einem Notenheft. So etwas liegt ja überall herum."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_saege"
+     ],
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Oh. Ist sie trocken geblieben? Ich meine: Wie gut, dass sie trocken geblieben ist."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_prolog_ganz"
+     ],
+     "zeilen": [
+      "Du liest ihr den Zettel vor, Zeile für Zeile. Bei der dritten setzt sie sich auf die unterste Stufe.",
+      {
+       "wer": "sommerfeld",
+       "text": "Nur drei tote Äste. Danach steht sie noch hundert Jahre. Das stand da? Die ganze Zeit?"
+      },
+      {
+       "wer": "ich",
+       "text": "Bis acht Uhr am Abend. Sie kamen um zehn."
+      },
+      {
+       "wer": "sommerfeld",
+       "text": "Zwei Stunden. Wegen zwei Stunden habe ich im Regen eine Säge geölt."
+      },
+      {
+       "wer": "sommerfeld",
+       "text": "Der Schlüssel steckt im Topf vom Kommissar. Ich wollte ja nichts stehlen. Ich wollte ihn nur sehr gut verlegen."
+      }
+     ],
+     "gibt": [
+      "m_wo_schluessel",
+      "g_mitleid_prolog"
+     ],
+     "wenn": [
+      "verhoer:v_sommerfeld"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "sommerfeld",
+     "text": "Dazu fällt mir keine Melodie ein."
+    },
+    {
+     "wer": "sommerfeld",
+     "text": "Zeigen Sie das lieber Herrn Kubin. Der hat zu allem eine Meinung und zu nichts ein Lied."
+    }
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich hab erst zur dritten Stunde. Darum bin ich noch hier. Falls Sie das fragen wollten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_nacht",
+     "frage": "Hast du heute Nacht etwas gehört?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ich bin immer wach. Offiziell nicht. Um halb zwölf hat Frau Sommerfeld Klavier gespielt. Ganz leise. Das mit dem Mond, das man kleinen Kindern vorspielt."
+      },
+      {
+       "wer": "milo",
+       "text": "Das macht sie nur, wenn sie traurig ist. Oder wenn sie sich selbst ins Bett bringen will."
+      }
+     ],
+     "gibt": [
+      "f_klavier"
+     ]
+    },
+    {
+     "id": "milo_wach",
+     "frage": "Warum bist du nachts immer wach?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Nachtradio. Mit Kopfhörern, unter der Decke. Ich bin eine Nachteule, Nummer viertausendzwölf. Es gibt sogar Aufgaben."
+      },
+      {
+       "wer": "ich",
+       "text": "Was für Aufgaben?"
+      },
+      {
+       "wer": "milo",
+       "text": "Verschiedene. Darf man nicht sagen. Sonst zählt es nicht."
+      }
+     ]
+    },
+    {
+     "id": "milo_muell",
+     "frage": "Warst du gestern an den Briefkästen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ich hab den Müll runtergebracht. Freiwillig! Meine Mutter hat gleich Fieber gemessen."
+      }
+     ],
+     "wenn": [
+      "ereignis:streit"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_kante"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Kann doch sein, dass das von allein passiert ist. Papier macht das manchmal."
+      },
+      "Er hält seinen Rucksack fester. An der Seitentasche klemmt ein Mäppchen, aus dem eine kleine runde Schere schaut."
+     ]
+    },
+    {
+     "fakt": [
+      "f_um_acht"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Um acht. Okay. Ja. Um acht war ich da."
+      },
+      {
+       "wer": "milo",
+       "text": "Es war eine Aufgabe! Man soll eine Nachricht so abschneiden, dass sie noch stimmt. Und sie stimmt doch noch! Die Säge kommt doch an die Kastanie!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und was ist passiert, als du zugeschaut hast?"
+      },
+      "Milo sieht zu Frau Sommerfeld hinüber. Sie reibt sich die Hände, weil sie nicht warm werden. Er wird ganz leise.",
+      {
+       "wer": "milo",
+       "text": "Sie hat geweint. Im Treppenhaus. Ich dachte, das wird lustig."
+      },
+      "Er zieht ein Heft aus dem Rucksack. Auf dem Umschlag klebt eine runde Eule mit offenem Schnabel. Darin liegt ein schmaler Streifen Papier mit zwei Zeilen in Linealschrift.",
+      {
+       "wer": "milo",
+       "text": "Ich habe sie noch nicht abgeschickt. Hier. Und die Aufgabe können Sie auch haben. Ich will die Tasse nicht mehr."
+      }
+     ],
+     "gibt": [
+      "blatt_prolog_ganz",
+      "aufgabe_nachteulen"
+     ]
+    },
+    {
+     "fakt": [
+      "aufgabe_nachteulen"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Letzten Monat war es schwerer. Da sollte man ein Foto so zuschneiden, dass jemand fehlt. Es machen echt viele mit."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Voll interessant. Darf man das behalten?"
+    },
+    {
+     "wer": "milo",
+     "text": "Keine Ahnung. Ich bin zwölf."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_sommerfeld",
+   "person": "sommerfeld",
+   "titel": "Frau Sommerfeld und die Nacht zum Montag",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "sommerfeld",
+       "text": "Ein Verhör? Im Treppenhaus? Wie im Fernsehen. Fragen Sie nur."
+      }
+     ],
+     "hilfe": "Sie sagt, dass sie geschlafen hat. Wer war um diese Zeit wach und hat etwas gehört?",
+     "behauptungen": [
+      {
+       "text": "Ich mag diesen Baum. Das weiß jeder im Haus.",
+       "mehr": [
+        {
+         "wer": "sommerfeld",
+         "text": "Er steht länger hier als wir alle. Man grüßt ihn doch. Oder grüßen Sie ihn nicht?"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Um zehn lag ich im Bett, und dann habe ich geschlafen bis zum Morgen.",
+       "mehr": [
+        {
+         "wer": "sommerfeld",
+         "text": "Wie ein Stein. In meinem Alter ist das ein Geschenk."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Um halb zwölf hat jemand in Ihrer Wohnung ein Schlaflied gespielt."
+        },
+        {
+         "wer": "sommerfeld",
+         "text": "Ach. Hat man das gehört? Ich habe doch das Pedal mit der Socke gedämpft."
+        }
+       ],
+       "bricht": [
+        "f_klavier"
+       ]
+      },
+      {
+       "text": "Den Zettel habe ich gelesen, als ich nach Hause kam. Es war eindeutig.",
+       "mehr": [
+        {
+         "wer": "sommerfeld",
+         "text": "Am Montag um zwölf kommt die Säge an die Kastanie. Punkt. Mehr stand da nicht. Kein Warum, kein Es tut mir leid."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "sommerfeld",
+       "text": "Nun gut. Ich war wach. Eine alte Frau darf nachts Klavier spielen."
+      }
+     ],
+     "hilfe": "In der Teeküche hat jemand Spuren hinterlassen, die nach Fenchel und Honig riechen.",
+     "behauptungen": [
+      {
+       "text": "Aber ich war die ganze Zeit oben in meiner Wohnung.",
+       "mehr": [
+        {
+         "wer": "sommerfeld",
+         "text": "Mit einer Decke und einem Tee. Wo sonst?"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Den Tee haben Sie unten getrunken. Fenchel mit Honig, aus Tasse sieben. Sie hängt jetzt an Haken elf."
+        },
+        {
+         "wer": "sommerfeld",
+         "text": "Haken elf. Und ich dachte noch: Adele, da stimmt etwas nicht."
+        }
+       ],
+       "bricht": [
+        "f_tasse"
+       ]
+      },
+      {
+       "text": "In die Detektei kommt nachts ohnehin niemand hinein.",
+       "mehr": [
+        {
+         "wer": "sommerfeld",
+         "text": "Da ist abgeschlossen. Marlies ist sehr genau."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Es gibt einen zweiten Schlüssel. Er steht im Schlüsselbuch, mit Ihrem Namen dahinter."
+        },
+        {
+         "wer": "sommerfeld",
+         "text": "Für den Gummibaum. Ja. Der Gummibaum kann bezeugen, dass ich sehr leise war."
+        }
+       ],
+       "bricht": [
+        "f_zweitschluessel",
+        "f_schluesselbuch"
+       ]
+      },
+      {
+       "text": "Und eine Säge fasse ich nicht an. Ich brauche meine Hände noch.",
+       "mehr": [
+        {
+         "wer": "sommerfeld",
+         "text": "Zehn Finger. Für manche Stücke sind das jetzt schon zu wenige."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_klavier",
+    "f_zweitschluessel",
+    "f_tasse",
+    "f_saege"
+   ],
+   "gibt": [
+    "f_nur_halb"
+   ],
+   "falsch": [
+    {
+     "wer": "sommerfeld",
+     "text": "Das klingt interessant. Aber es passt nicht zu dem, was ich gesagt habe."
+    },
+    {
+     "wer": "sommerfeld",
+     "text": "Falscher Einsatz. Noch einmal ab Takt eins, bitte."
+    }
+   ],
+   "abbruch": [
+    {
+     "wer": "sommerfeld",
+     "text": "Jetzt brauche ich eine Pause. Danach fangen wir von vorn an. Das sage ich auch immer zu meinen Schülern."
+    }
+   ],
+   "ende": [
+    {
+     "wer": "sommerfeld",
+     "text": "Ich habe den Zettel gelesen und bin im Hof gestanden, bis ich nass war. Dann habe ich die Säge gesucht. Sie war so schmutzig, da habe ich sie geölt. Ich weiß auch nicht, warum."
+    },
+    {
+     "wer": "sommerfeld",
+     "text": "Dann war mir kalt. Ich habe unten einen Tee getrunken und den Schlüssel genommen. Ich dachte: Wenn das Tor zubleibt, gehen sie wieder."
+    },
+    {
+     "wer": "ich",
+     "text": "Wo ist er jetzt?"
+    },
+    {
+     "wer": "sommerfeld",
+     "text": "Das sage ich Ihnen erst, wenn der Baum stehen bleibt. Es tut mir leid. Ich bin nicht mutig. Nur stur."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_lade",
+   "art": "schloss",
+   "titel": "Die oberste Schublade",
+   "text": [
+    "Vier Zahlenrädchen. Daneben klebt ein himmelblauer Zettel: Der Anfang von allem."
+   ],
+   "hilfen": [
+    "Gesucht ist ein Jahr. In welchem Jahr hat hier alles angefangen?",
+    "Das Jahr steht auf einem Schild, an dem du heute schon vorbeigekommen bist.",
+    "Auf dem Messingschild an der Tür steht: Gegründet achtzehnhunderteinundneunzig."
+   ],
+   "geloest": [
+    "Es klickt. Marlies sagt, ohne aufzusehen: „Mein Vorgänger hat drei Tage gebraucht. Er hat das Schild für Reklame gehalten.“"
+   ],
+   "loesung": "1891"
+  },
+  {
+   "id": "r_zeugen",
+   "art": "gitter",
+   "titel": "Wer las den Zettel wann?",
+   "text": [
+    "Vier Leute, vier volle Stunden. Wenn du weißt, wer wann kam, weißt du auch, wann die Schere kam."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_um_acht"
+   ],
+   "links": [
+    "Frau Doktor Yilmaz",
+    "Milo aus dem dritten Stock",
+    "Herr Petersen",
+    "Frau Sommerfeld nach dem Konzert"
+   ],
+   "rechts": [
+    "Um sieben",
+    "Um acht",
+    "Um neun",
+    "Um zehn"
+   ],
+   "hinweise": [
+    "Frau Doktor Yilmaz las den ganzen Zettel und freute sich für den Baum.",
+    "Milo brachte den Müll hinunter, eine Stunde nach Frau Doktor Yilmaz.",
+    "Als Herr Petersen kam, hatte der Zettel nur noch zwei Zeilen.",
+    "Frau Sommerfeld kam als Letzte, das Konzert war um halb zehn zu Ende."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_kante",
+    "f_nur_halb"
+   ],
+   "zeilen": [
+    "Frau Sommerfeld hat nicht gelogen, was den Zettel angeht. Um zehn stand da wirklich nicht mehr. Aber Herr Kubin hat ihn um sechs aufgehängt, und da war er länger.",
+    "Zwischen sechs und zehn hat jemand die wichtigste Zeile abgeschnitten. Nicht zerrissen, nicht gestohlen. Nur gekürzt."
+   ],
+   "gibt": [
+    "m_haelfte_suchen"
+   ]
+  },
+  {
+   "aus": [
+    "f_zeugen",
+    "f_kante"
+   ],
+   "zeilen": [
+    "Vier Leute kamen vorbei. Einer davon hatte eine Schere. Wenn du ihre Uhrzeiten sortierst, bleibt nur einer übrig."
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_ausweis",
+   "text": "Hol deinen Dienstausweis aus dem Schreibtisch.",
+   "hilfen": [
+    "Der linke Schreibtisch im Büro ist deiner. Die oberste Schublade hat ein Zahlenschloss.",
+    "Gesucht ist das Jahr, in dem die Detektei gegründet wurde. Sieh dir das Schild an der Eingangstür an."
+   ],
+   "fertig": [
+    "f_ausweis"
+   ]
+  },
+  {
+   "id": "z_schluessel",
+   "text": "Finde heraus, wer den Schlüssel zum Hoftor genommen hat.",
+   "hilfen": [
+    "Sieh dir an, wo der Schlüssel hing, und suche im Hof und in der Teeküche nach Spuren der Nacht.",
+    "Im Schlüsselbuch am Empfang steht, wer die Detektei aufschließen kann. Streiche die richtige Zeile an.",
+    "Frag Milo, was er in der Nacht gehört hat. Dann stell Frau Sommerfeld zur Rede."
+   ],
+   "wenn": [
+    "ereignis:streit"
+   ],
+   "fertig": [
+    "verhoer:v_sommerfeld"
+   ]
+  },
+  {
+   "id": "z_haelfte",
+   "text": "Finde die andere Hälfte des Zettels.",
+   "hilfen": [
+    "Jemand hat den Zettel zwischen sechs und zehn gekürzt. Walter in der Teeküche hat sich umgehört.",
+    "Walters Liste liegt auf dem Küchentisch. Finde heraus, wer um acht Uhr da war.",
+    "Zeig Milo, dass du weißt, wann der Zettel geschnitten wurde."
+   ],
+   "wenn": [
+    "verhoer:v_sommerfeld"
+   ],
+   "fertig": [
+    "blatt_prolog_ganz"
+   ]
+  },
+  {
+   "id": "z_tor",
+   "text": "Öffne das Hoftor, bevor es zwölf schlägt.",
+   "hilfen": [
+    "Frau Sommerfeld verrät das Versteck, wenn der Baum stehen bleibt. Lies ihr den ganzen Zettel vor.",
+    "Zeig Frau Sommerfeld den ganzen Zettel, dann sieh im Topf des Gummibaums nach.",
+    "Mit dem Schlüssel gehst du durch das Treppenhaus in den Hof und schließt das Tor auf."
+   ],
+   "wenn": [
+    "blatt_prolog_ganz"
+   ],
+   "fertig": [
+    "m_tor_offen"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib deinen ersten Bericht.",
+   "hilfen": [
+    "Wer nahm den Schlüssel, und was glaubte diese Person?",
+    "Geschnitten hat jemand anderes. Und die Idee kam noch einmal von woanders."
+   ],
+   "wenn": [
+    "ereignis:anruf"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "streit",
+   "zeilen": [
+    "Kaum hast du den Ausweis in der Hand, knallt unten eine Tür. Dann eine zweite. Dann reden zwei Menschen gleichzeitig, und keiner hört zu.",
+    {
+     "wer": "kubin",
+     "text": "Weg! Die Säge weg, der Schlüssel weg! In diesem Haus ist man von Verbrechern umgeben!"
+    },
+    {
+     "wer": "sommerfeld",
+     "text": "Verbrecher sägen Bäume um, Herr Kubin! Alte Bäume! An einem Montag!"
+    },
+    "Marlies legt den Stift hin. Sie sieht dich an und dann die Standuhr. Es ist kurz nach neun.",
+    {
+     "wer": "marlies",
+     "text": "Um zwölf muss das Hoftor offen sein. Der Schlüssel hing bis gestern an unserem Brett. Ich würde sagen, das ist ein Fall."
+    },
+    {
+     "wer": "marlies",
+     "text": "Ihr erster. Ich habe gehofft, es wäre etwas Größeres. Aber man sucht sich die Bäume nicht aus."
+    }
+   ],
+   "wenn": [
+    "f_ausweis"
+   ],
+   "titel": "Lärm im Treppenhaus",
+   "zu": "vorzimmer_mitte",
+   "personen": {
+    "kubin": "an_den_briefkaesten",
+    "sommerfeld": "an_der_bueste",
+    "milo": "treppenhaus_ende"
+   }
+  },
+  {
+   "id": "geschafft",
+   "zeilen": [
+    "Es dauert zwanzig Minuten. Drei graue Äste fallen in den Kies, einer davon genau dort, wo die Bank stand. Herr Kubin hat sie rechtzeitig weggezogen.",
+    {
+     "wer": "kubin",
+     "text": "Hundert Jahre. Mindestens. Und ich fege."
+    },
+    "Frau Sommerfeld bindet das blaue Band neu, eine Handbreit höher. Milo hält ihr die Leiter. Keiner von beiden sagt etwas. Es ist ein gutes Schweigen."
+   ],
+   "wenn": [
+    "m_tor_offen"
+   ],
+   "titel": "Drei Äste",
+   "personen": {
+    "kubin": "am_hoftor",
+    "sommerfeld": "unter_der_kastanie",
+    "milo": "hof_mitte"
+   },
+   "wahl": {
+    "frage": "Milo steht neben dir und schaut auf seine Schuhe. Was sagst du zu ihm?",
+    "optionen": [
+     {
+      "id": "streng",
+      "text": "Ein halber Satz kann einen ganzen Menschen treffen.",
+      "zeilen": [
+       {
+        "wer": "milo",
+        "text": "Ich weiß. Ich hab es gesehen. Ich schneide nichts mehr ab. Nicht mal Brotrinde."
+       }
+      ],
+      "gibt": [
+       "g_milo_streng"
+      ]
+     },
+     {
+      "id": "milde",
+      "text": "Du hast die andere Hälfte aufgehoben. Das war klug.",
+      "zeilen": [
+       {
+        "wer": "milo",
+        "text": "Echt? Dann hebe ich ab jetzt immer alles auf. Wenn Sie mal eine Nachteule brauchen: dritter Stock, zweimal klopfen."
+       }
+      ],
+      "gibt": [
+       "g_milo_milde"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "anruf",
+   "zeilen": [
+    "Als du wieder oben bist, klingelt es am Empfang. Marlies hebt nicht ab. Sie sieht den Apparat an, als hätte er etwas gesagt.",
+    "Du nimmst den Hörer. Erst rauscht es. Dann kommt eine Stimme, so warm, dass man sich unwillkürlich hinsetzen möchte.",
+    {
+     "wer": "nachtradio",
+     "text": "Guten Tag. Hier ist Marcy Ellison vom Nachtradio. Ich höre, die älteste Detektei der Stadt hat ein neues Gesicht."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Ich erzähle abends wahre Geschichten. Alte Fälle, neue Fälle. Ich würde so gern Ihre begleiten. Von Anfang an."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Sie müssen mir gar nicht alles sagen. Die Hälfte genügt mir. Den Rest denken sich die Leute."
+    }
+   ],
+   "wenn": [
+    "m_tor_offen",
+    "ereignis:geschafft"
+   ],
+   "titel": "Das Telefon",
+   "zu": "am_empfang",
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "offen",
+      "text": "Gern. Heute ging es um einen Baum.",
+      "zeilen": [
+       {
+        "wer": "nachtradio",
+        "text": "Ein Baum! Herrlich. Damit fange ich heute Nacht an."
+       },
+       {
+        "wer": "nachtradio",
+        "text": "Sie haben eine gute Stimme. Man glaubt Ihnen sofort. Passen Sie darauf auf."
+       }
+      ],
+      "gibt": [
+       "g_marcy_vertraut"
+      ]
+     },
+     {
+      "id": "vorsichtig",
+      "text": "Woher wissen Sie, dass ich heute angefangen habe?",
+      "zeilen": [
+       "Eine ganz kleine Pause. Man hört nur das Rauschen der Leitung.",
+       {
+        "wer": "nachtradio",
+        "text": "Ach, wissen Sie, mir schreiben so viele Leute. Nachteulen hören alles."
+       },
+       {
+        "wer": "nachtradio",
+        "text": "Gute Frage übrigens. Ich melde mich wieder."
+       }
+      ],
+      "gibt": [
+       "g_marcy_vorsicht"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dein erster Bericht",
+  "saetze": [
+   "{wer} nahm in der Nacht den Schlüssel zum Hoftor und versteckte ihn {wo}.",
+   "Sie glaubte, {glaube}. Auf dem Zettel fehlte nämlich der Schluss.",
+   "Abgeschnitten hatte ihn {schere}. Die Idee dazu kam {idee}."
+  ],
+  "hilfen": [
+   "Im Topf mit der glatt gestrichenen Erde lag ein Umschlag.",
+   "Die Aufgabe klebt in Milos Heft. Lies noch einmal, wer sie gestellt hat."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "schere": {
+    "liste": "leute",
+    "wort": 3
+   },
+   "wo": {
+    "liste": "orte",
+    "wort": 2
+   },
+   "glaube": {
+    "liste": "gruende",
+    "wort": 0
+   },
+   "idee": {
+    "liste": "quellen",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "leute": [
+    {
+     "text": "Herr Kubin"
+    },
+    {
+     "text": "Frau Sommerfeld"
+    },
+    {
+     "text": "Walter"
+    },
+    {
+     "text": "Milo"
+    }
+   ],
+   "orte": [
+    {
+     "text": "in der Regentonne"
+    },
+    {
+     "text": "im Altpapier"
+    },
+    {
+     "text": "im Topf des Gummibaums"
+    },
+    {
+     "text": "im verschlossenen Schrank"
+    }
+   ],
+   "gruende": [
+    {
+     "text": "der ganze Baum solle fallen"
+    },
+    {
+     "text": "Herr Kubin wolle die Säge verkaufen"
+    },
+    {
+     "text": "Marlies wolle ausziehen"
+    }
+   ],
+   "quellen": [
+    {
+     "text": "aus einem Buch über Knoten"
+    },
+    {
+     "text": "aus dem Nachtradio"
+    },
+    {
+     "text": "von seiner Mutter"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:anruf"
+  ],
+  "gibt": [
+   "g_prolog"
+  ]
+ }
+}

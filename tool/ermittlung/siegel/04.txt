@@ -1,0 +1,1196 @@
+// Das rote Siegel 1927, Kapitel 4: Adelheid, Nadia, Pip. Sechzig Leute warten auf Lohn.
+@kapitel minuten=60 start=22.5/14.5 zeit=tag trocken tot=morgenroth ende=ereignis:e_brunnen braucht=si_hammer_weg,si_alibis,si_schuldsatz,si_nichts_fehlt,si_wren nimmt=si_zahltag
+# Knöpfe aller Art
+= Buttons of Every Kind
+* Freitag früh. Vierzehn Koffer sind umgefallen, und vor dem Tor warten sechzig Leute auf ihren Lohn.
+= Friday morning. Fourteen suitcases have fallen over, and sixty people are waiting at the gate for their wages.
+
+@vorspann
+Es ist ein ganz gewöhnlicher Knopf. Vier Löcher, braun, ein wenig abgewetzt. Er liegt vor deinem Stiefel und sieht dich an.
+= It is a perfectly ordinary button. Four holes, brown, a little worn. It is lying in front of your boot, looking at you.
+Du hebst ihn auf. Darunter liegt noch einer. Und dahinter noch einer. Es ist eine Spur, und sie führt zu einem Koffer mit goldenen Buchstaben.
+= You pick it up. There is another one underneath. And another one behind that. It is a trail, and it leads to a suitcase with golden letters.
+„A. v. S.“ steht darauf. Aus dem Koffer rieselt es wie aus einem kaputten Sack. Rote, blaue, gläserne, hölzerne. Tausende.
+= “A. v. S.”, it says. They are trickling out of the suitcase as if out of a torn sack. Red ones, blue ones, glass ones, wooden ones. Thousands.
+Davor kniet die Baronin von Stetten und versucht, sie mit beiden Händen aufzuhalten.
+= In front of it kneels Baroness von Stetten, trying to hold them back with both hands.
+
+@personen adelheid=an_den_koffern nadia=am_amtstisch pip=an_den_scherben yusuf=am_funkgeraet konrad=an_der_kurbel idris=vor_dem_grab clara=am_zeichentisch harriet=an_der_schreibmaschine
+@neu hassan coat=#8a7a5c skin=#8a5a38 hair=#c9c4ba hat=kopftuch build=tall outfit=suit gender=m
+# Hassan
+= Hassan
+* Ältester der Gräber
+= the oldest of the diggers
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_koffer fertig=raetsel:r_koffer
+# Vierzehn Koffer, und keiner klingt nach Garderobe. Sieh hinein.
+= Fourteen suitcases, and none of them sounds like clothes. Look inside.
+? Der offene Koffer liegt links im Salonzelt.
+= The open suitcase is on the left of the salon tent.
+? Schiebe das Zeitungspapier beiseite. Darunter ist ein Schild.
+= Push the newspaper aside. There is a label underneath.
+@ziel z_uhr wenn=raetsel:r_koffer fertig=raetsel:r_spieluhr
+# In einem Koffer liegt eine Spieluhr. Ein Ton fehlt.
+= There is a musical box in one of the suitcases. One note is missing.
+? Sieh dir den kleinen Koffer beim Sofa an.
+= Take a look at the small suitcase by the sofa.
+? Höre zu und spiele nach. Jede Runde wird das Lied länger.
+= Listen and play it back. The song gets longer each round.
+@ziel z_seite wenn=ereignis:e_arbeiter fertig=raetsel:r_seite
+# Pip hat Papierschnipsel gesiebt. Setze sie zusammen.
+= Pip has sifted out some scraps of paper. Put them together.
+? Sie liegen auf dem Scherbentisch im Vorratszelt.
+= They are on the table with the potsherds in the supply tent.
+? Drei Schnipsel gehören nicht dazu. Sie sind aus einer Zeitung.
+= Three of the scraps don't belong. They are from a newspaper.
+@ziel z_nadia wenn=raetsel:r_seite fertig=verhoer:v_nadia
+# Eine Drohung mit einem N darunter. Rede mit Nadia.
+= A threat, signed with an N. Talk to Nadia.
+? Wähle „Zur Rede stellen“. Ihre Listen haben zwei Seiten.
+= Choose “Confront”. Her lists have two sides.
+? Sieh zuerst im Schrank mit den Fundlisten nach. Dreh ein Blatt um.
+= First look in the cabinet with the lists of finds. Turn a sheet over.
+@ziel z_krug wenn=ereignis:e_arbeiter fertig=si_krug
+# Der Krug Nummer vier steht wieder im Regal. Er riecht stärker als vorher.
+= Jug number four is back on the shelf. It smells stronger than before.
+? Er steht im Magazin, zwischen Nummer drei und Nummer fünf.
+= It is in the store, between number three and number five.
+? Sieh ihn dir an und frage dann Pip, ob ihm hier schon einmal etwas heruntergefallen ist.
+= Take a look at it and then ask Pip whether he has ever dropped anything here.
+@ziel z_adelheid wenn=raetsel:r_spieluhr,f_scheckheft fertig=verhoer:v_adelheid
+# Rede mit der Baronin, die keine ist.
+= Talk to the baroness who isn't one.
+? Wähle „Zur Rede stellen“. Erst geht es um die Koffer, dann um das Geld, dann um ein Telegramm.
+= Choose “Confront”. First it is about the suitcases, then the money, then a telegram.
+? Du brauchst das Schild aus dem Koffer, ihr Scheckheft und die Ecke Papier unter dem Kissen.
+= You need the label from the suitcase, her cheque book and the corner of paper under the cushion.
+@ziel z_telegramm wenn=verhoer:v_adelheid fertig=raetsel:r_telegramm
+# Untersuche die Kopie des Telegramms.
+= Examine the copy of the telegram.
+? Sie liegt auf dem Teetisch im Salonzelt.
+= It is on the tea table in the salon tent.
+? Halte sie gegen das Licht. Zwei Flecken sind dicker als der Rest.
+= Hold it up to the light. Two of the smudges are thicker than the rest.
+@ziel z_lohn wenn=raetsel:r_telegramm fertig=raetsel:r_lohn
+# Sechzig Leute warten. Die Baronin hat eine Idee.
+= Sixty people are waiting. The baroness has an idea.
+? Auf der langen Tafel stehen die Koffer mit den Knöpfen. Daneben liegt Idris’ Liste.
+= The suitcases of buttons are on the long table. Idris's list is beside them.
+? Zwanzig Gräber zu je drei Knöpfen, dreißig Träger zu je zwei, zehn Jungen zu je einem.
+= Twenty diggers at three buttons each, thirty carriers at two, ten boys at one.
+? Sechzig und sechzig und zehn. Zusammen einhundertdreißig: eins, drei, null.
+= Sixty and sixty and ten. That makes one hundred and thirty: one, three, zero.
+@ziel z_bericht wenn=ereignis:e_lohn fertig=bericht
+# Trage ein, was der Freitagmorgen gebracht hat.
+= Write down what Friday morning has brought.
+? Oben auf dem Bild wartet dein Dienstbuch.
+= Your notebook is waiting at the top of the screen.
+? Die Baronin hat einen Laden, Nadia eine zweite Seite und Pip einen Topf Haferbrei.
+= The baroness has a shop, Nadia has a second page, and Pip has a pot of porridge.
+
+// ---------------------------------------------------------------- Salonzelt
+
+@stelle koffer_3 ort=an_den_koffern
+# Der aufgesprungene Koffer
+= The suitcase that burst open
+Obenauf liegt ein einzelner Seidenhandschuh, als Tarnung. Darunter Zeitungspapier. Darunter klappert es.
+= On top lies a single silk glove, as camouflage. Beneath it, newspaper. Beneath that, something rattles.
++griff wuehlen raetsel=r_koffer gibt=f_schild
+# Unter das Zeitungspapier sehen
+= Look under the newspaper
+adelheid: Das ist Reisegeld! In manchen Ländern!
+= That's travelling money! In some countries!
+Du hältst das Schild hoch. Sie klappt den Fächer auf und ist dahinter verschwunden.
+= You hold up the label. She opens her fan and disappears behind it.
+@raetsel r_koffer art=handgriff
+# Garderobe, vierzehnmal
+= Clothes, fourteen times over
+Was liegt wirklich in diesem Koffer? Räum das Papier beiseite.
+= What is really in this suitcase? Clear away the paper.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "5b2430"
+$ rahmen: "koffer"
++fund knopf_holz was=knopf x=26 y=34 gross=1.8 farbe=8a5a2e sicht=offen
+# Knöpfe, nach Größe geordnet
+= Buttons, sorted by size
+Holz, Horn, Perlmutt, Glas. Jede Sorte in einem eigenen Beutel, jeder Beutel mit einer Schleife. Das hat jemand mit Liebe gepackt.
+= Wood, horn, mother-of-pearl, glass. Each kind in its own bag, each bag tied with a bow. Somebody packed this with love.
++fund schild was=karton x=66 y=60 gross=1.6 dreh=-7 farbe=e8d9b0 sicht=offen
+# Ein Ladenschild aus Pappe
+= A shop sign made of card
+„Knopf-Kuntze. Knöpfe aller Art. Wuppertal, am Markt. Inhaberin: Adele Kuntze.“
+= “Kuntze's Buttons. Buttons of Every Kind. Market Square, Wuppertal. Proprietor: Adele Kuntze.”
++ding was=zeitung lose=ja ueber=knopf_holz gross=1.6
++ding was=zeitung lose=ja ueber=schild gross=1.8 dreh=14
++ding was=garnrolle x=84 y=24 farbe=a83224
+Rotes Garn. Genau das Rot, mit dem an deiner Jacke ein Knopf wieder fest ist.
+= Red thread. The very red that is now holding a button firmly on your jacket.
++ding was=nadel x=48 y=82
+Eine Nähnadel, blank vom Gebrauch. Kamele haben selten so eine.
+= A sewing needle, shiny with use. Camels seldom have one of these.
+? Zwei Dinge liegen unter dem Papier.
+= There are two things under the paper.
+! Vierzehn Koffer mit Zeitung und Knöpfen. Garderobe hat sie zweimal. Einen Laden hat sie ganz.
+= Fourteen suitcases of newspaper and buttons. She has two sets of clothes. And a whole shop.
+@fakt f_schild schrift
+# Ein Ladenschild
+= A shop sign
+Es lag unter den Knöpfen in einem Koffer der Baronin von Stetten.
+= It was underneath the buttons in one of Baroness von Stetten's suitcases.
+- Knopf-Kuntze. Knöpfe aller Art.
+= Kuntze's Buttons. Buttons of Every Kind.
+- Wuppertal, am Markt.
+= Market Square, Wuppertal.
+- Inhaberin: Adele Kuntze.
+= Proprietor: Adele Kuntze.
+
+@stelle koffer_4 ort=23.5/14.5 wenn=raetsel:r_koffer
+# Der kleine Koffer am Sofa
+= The small suitcase by the sofa
+Der einzige ohne goldene Buchstaben. Darin liegt nur eins: eine Spieluhr aus dunklem Holz, in einen Schal gewickelt.
+= The only one without golden letters. There is just one thing in it: a musical box of dark wood, wrapped in a shawl.
++griff spielen raetsel=r_spieluhr gibt=f_laden
+# Die Spieluhr aufziehen
+= Wind up the musical box
+adelheid: Vorsicht damit. Sie stand auf dem Ladentisch. Wenn jemand traurig aussah, habe ich sie aufgezogen, statt zu fragen.
+= Be careful with that. It used to stand on the counter. When anybody looked sad, I wound it up instead of asking.
+@raetsel r_spieluhr art=handgriff
+# Eine Spieluhr, der ein Ton fehlt
+= A musical box with a note missing
+„Alle Vögel sind schon da“. Spiel nach, was sie dir vorspielt.
+= “All the Birds Are Here Again”. Play back what it plays to you.
+$ handgriff: "klavier"
+$ instrument: "spieluhr"
+$ melodie: ["C5","E5","G5","C6","A5","C6","A5","G5:2"]
+$ tempo: 92
+$ schwer: "leicht"
+$ stumm: ["B5"]
++versteck foto was=foto gibt=f_foto_laden
+# Ein kleines Foto unter dem Kamm
+= A small photograph under the comb
+Ein Ladentisch, tausend Schubladen, dahinter eine junge Frau mit hochgekrempelten Ärmeln. Sie lacht über das ganze Gesicht. Kein Schleier weit und breit.
+= A counter, a thousand little drawers, and behind it a young woman with her sleeves rolled up. She is laughing all over her face. Not a veil in sight.
++ende
+adelheid: Eröffnung. Achtzehnhundertfünfundneunzig. Ich war sechsundzwanzig und hatte Angst, dass keiner kommt. Es kamen drei. Einer wollte nur nach dem Weg fragen.
+= Opening day. Eighteen ninety-five. I was twenty-six and afraid that nobody would come. Three people did. One of them only wanted to ask the way.
+@fakt f_laden ding
+# Eine Spieluhr vom Ladentisch
+= A musical box from the counter
+Sie gehörte in den Knopfladen. Adelheid zog sie auf, wenn jemand traurig aussah.
+= It belonged in the button shop. Adelheid used to wind it up when somebody looked sad.
+@fakt f_foto_laden ding amRand
+# Adele Kuntze, sechsundzwanzig
+= Adele Kuntze, twenty-six
+Ein Foto von der Eröffnung des Ladens. Sie sieht darauf nicht aus wie eine Baronin. Sie sieht glücklich aus.
+= A photograph of the opening of the shop. She doesn't look like a baroness in it. She looks happy.
+
+@stelle salonsofa ort=26.5/12.5 wenn=raetsel:r_koffer gibt=f_ecke
+# Das Sofa
+= The sofa
+Darauf ein Kissen mit Fransen. Unter dem Kissen steckt noch immer die blaue Ecke eines Telegramms. Sie ist heute früh ein wenig weiter hineingeschoben.
+= There is a cushion with a fringe on it. The blue corner of a telegram is still poking out from under it. This morning it has been pushed in a little further.
++griff ritze gibt=f_scheckheft
+# In die Ritze greifen
+= Reach into the crack
+Ein Kamm, zwei Pfirsichkerne und ein schmales Heft in einer Hülle aus Samt. Ein Scheckheft.
+= A comb, two peach stones and a slim booklet in a velvet cover. A cheque book.
+@fakt f_ecke ding
+# Eine blaue Ecke unter dem Kissen
+= A blue corner under the cushion
+Adelheid versteckt die Kopie eines Telegramms. Sie hat sie seit Donnerstagvormittag.
+= Adelheid is hiding the copy of a telegram. She has had it since Thursday morning.
+@fakt f_scheckheft schrift
+# Adelheids Scheckheft
+= Adelheid's cheque book
+Es ist fast leer. Auf den Abschnitten steht jedes Mal dasselbe Wort.
+= It is almost empty. The same word is on every stub.
+- Morgenroth, fünfhundert Mark. Rest: viertausend.
+= Morgenroth, five hundred marks. Balance: four thousand.
+- Morgenroth, tausend Mark. Rest: dreitausend.
+= Morgenroth, one thousand marks. Balance: three thousand.
+- Morgenroth, „nur noch einmal“, tausend Mark. Rest: zweitausend.
+= Morgenroth, “just once more”, one thousand marks. Balance: two thousand.
+- Laden verpfändet. Rest: elf Mark vierzig.
+= Shop mortgaged. Balance: eleven marks forty.
++pruefung zeilen=4 gibt=f_elf_mark
+# Welche Zeile hat sie niemandem gesagt?
+= Which line has she told nobody about?
+Der Laden gehört schon fast der Bank. Und in ihrem Scheckheft sind noch elf Mark vierzig.
+= The shop very nearly belongs to the bank. And she has eleven marks forty left in her cheque book.
+@fakt f_elf_mark gedanke
+# Elf Mark vierzig
+= Eleven marks forty
+Adelheid hat alles gegeben, was sie hatte. Es war kein Reichtum. Es war ein Knopfladen.
+= Adelheid gave everything she had. It wasn't a fortune. It was a button shop.
+
+@ding spiegel
+Hinter den Zeitungen auf den Bügeln hängt eine graue Schürze mit großen Taschen. Sie ist frisch gestärkt. Man nimmt so etwas nur mit, wenn man Heimweh hat.
+= Behind the newspapers on their hangers is a grey apron with big pockets. It is freshly starched. You only bring something like that along if you are homesick.
+
+@gespraech adelheid wenn=!ereignis:e_lohn
+adelheid: Es ist nicht, wonach es aussieht.
+= It isn't what it looks like.
+ich: Es sieht nach Knöpfen aus.
+= It looks like buttons.
+adelheid: Dann ist es, wonach es aussieht.
+= Then it is what it looks like.
++thema geldgeberin
+# Warum packt man Zeitungspapier in vierzehn Koffer?
+= Why would you pack fourteen suitcases with newspaper?
+adelheid: Weil eine Baronin mit einem einzigen Koffer beim Zoll warten muss. Mit vierzehn trägt man ihr einen Stuhl nach.
+= Because a baroness with one suitcase has to wait at customs. With fourteen, they carry a chair along behind her.
++thema hammer gibt=si_hammer_zeit
+# Wann haben Sie den Silberhammer zuletzt gesehen?
+= When did you last see the silver hammer?
+adelheid: Um Viertel nach acht, als ich in mein Zelt ging. Er lag auf dem Kissen. Ich habe darübergewischt, da war ein Fingerabdruck. Von Pip, wenn Sie mich fragen. Haferbrei.
+= At a quarter past eight, when I went to my tent. It was lying on its cushion. I gave it a wipe, there was a fingerprint on it. Pip's, if you ask me. Porridge.
++thema lohn wenn=ereignis:e_arbeiter
+# Vor dem Tor stehen sechzig Leute. Heute ist Zahltag.
+= There are sixty people outside the gate. Today is payday.
+Sie sieht auf ihre Hände. Ohne Handschuhe sind es breite, geschickte Hände.
+= She looks at her hands. Without gloves they are broad, skilful hands.
+adelheid: Ich weiß. Ich habe sie gezählt. Ich zähle immer, wenn ich nicht zahlen kann.
+= I know. I counted them. I always count when I can't pay.
++thema donnerstagshut wenn=verhoer:v_adelheid gibt=si_donnerstagshut
+# Wo genau haben Sie das Telegramm gefunden?
+= Where exactly did you find the telegram?
+adelheid: In meinem Donnerstagshut. Im Futter.
+= In my Thursday hat. In the lining.
+ich: Sie haben einen Donnerstagshut?
+= You have a Thursday hat?
+adelheid: Eine Dame trägt jeden Tag einen anderen. Ich habe zwei. Donnerstags ist der mit der Schleife dran. War.
+= A lady wears a different one every day. I have two. Thursday is the turn of the one with the ribbon. Was.
+adelheid: Miss Wren fand das entzückend. Sie hat sich alles genau aufzählen lassen.
+= Miss Wren thought it was delightful. She had me list it all for her in detail.
++zeige si_alibis
+adelheid: Fragen Sie Frau Fahmy. Sie hat jeden Zug am Seil aufgeschrieben. Sie schreibt alles auf. Sogar meinen Husten.
+= Ask Miss Fahmy. She wrote down every pull on the rope. She writes everything down. Even my cough.
++zeige si_wren
+adelheid: Von der Seite sah man an meinem Bild eine Lücke. Da, wo sonst die Leute einen Ring tragen. Sie hat sie geschnitten und nichts gesagt.
+= From the side you could see a gap in my picture. There, where other people wear a ring. She cut it out and said nothing.
++zeige si_krug
+adelheid: Haferbrei hält nicht bei Regen. Hier regnet es alle dreißig Jahre. Der Junge hat noch Zeit.
+= Porridge doesn't hold in the rain. Here it rains once every thirty years. The boy still has time.
++nichts
+adelheid: Vier Löcher oder zwei? Dann kann ich Ihnen helfen.
+= Four holes or two? Then I can help you.
+adelheid: Setzen Sie sich, wenn Sie einen Platz ohne Knöpfe finden.
+= Sit down, if you can find a place without buttons.
+@fakt si_hammer_zeit aussage bleibt
+# Viertel nach acht lag der Hammer noch da
+= At a quarter past eight the hammer was still there
+Adelheid hat ihn im Vorbeigehen abgewischt. Danach hat ihn niemand mehr auf dem Kissen gesehen.
+= Adelheid gave it a wipe as she passed. After that nobody saw it on its cushion again.
+@fakt si_donnerstagshut aussage bleibt amRand
+# Der Donnerstagshut
+= The Thursday hat
+Das Telegramm steckte im Futter eines Huts, den Adelheid nur donnerstags trägt. Miss Wren kannte die Reihenfolge ihrer Hüte.
+= The telegram was in the lining of a hat Adelheid only wears on Thursdays. Miss Wren knew the order of her hats.
+
+// ---------------------------------------------------------------- Die Arbeiter
+
+@ereignis e_arbeiter wenn=raetsel:r_koffer
+# Sechzig
+= Sixty
+Draußen ist es still geworden. Es ist die Art Stille, die viele Leute zusammen machen.
+= It has gone quiet outside. It is the kind of quiet that many people make together.
+Vor dem Lagertor sitzen sechzig Arbeiter in der Morgensonne, in sechs geraden Reihen. Niemand ruft, niemand droht. Sie haben die Hüte auf den Knien und warten.
+= Outside the camp gate sixty workers are sitting in the morning sun, in six straight rows. Nobody shouts, nobody threatens. They have their hats on their knees and are waiting.
+idris: Sie wissen von dem Professor. Sie sind gekommen, um ihm Lebewohl zu sagen. Und es ist Freitag.
+= They know about the Professor. They have come to say goodbye to him. And it is Friday.
+ich: Der Lastwagen mit dem Lohn steckt im Sand.
+= The lorry with the wages is stuck in the sand.
+idris: Ja. Das wissen sie auch.
+= Yes. They know that too.
++personen idris=25.5/4.5 hassan=26.5/4.5
+
+@gespraech hassan wenn=!ereignis:e_lohn
+Er ist der Älteste, siebzig vielleicht, und hält sich gerader als alle anderen. Er sieht dich an und dann deine Stiefel.
+= He is the oldest, seventy perhaps, and holds himself straighter than any of the others. He looks at you and then at your boots.
+hassan: Neu.
+= New.
+ich: Die Stiefel oder ich?
+= The boots or me?
+hassan: Beide.
+= Both.
++thema professor
+# Haben Sie lange für den Professor gearbeitet?
+= Did you work for the Professor for a long time?
+hassan: Elf Jahre. Er sagt Guten Morgen zu den Steinen. Dann hat er es auch zu uns gesagt. Vor ihm hat es keiner gesagt.
+= Eleven years. He says good morning to the stones. Then he said it to us too. Before him, nobody did.
++thema lohn_hassan gibt=f_puenktlich
+# War der Lohn immer pünktlich?
+= Were the wages always on time?
+hassan: Sieben Jahre pünktlich. Im Winter zu spät, drei Wochen. Er kam selbst und hat sich entschuldigt. Danach wieder jeden Freitag, auf die Stunde.
+= Seven years, on time. In the winter, late, three weeks. He came himself and apologised. After that, every Friday again, to the hour.
+ich: Seit wann?
+= Since when?
+hassan: Acht Wochen.
+= Eight weeks.
++zeige f_puenktlich,si_zahltag
+hassan: Ich habe nicht gefragt, woher das Geld kam. Man fragt nicht, wenn die Kinder essen.
+= I didn't ask where the money came from. You don't ask when the children are eating.
++nichts
+Er denkt lange nach. Dann nickt er. Es ist kein Ja. Es heißt, dass er nachgedacht hat.
+= He thinks for a long time. Then he nods. It isn't a yes. It means that he has thought about it.
+@fakt f_puenktlich aussage
+# Acht Wochen pünktlich
+= On time for eight weeks
+Im Winter kam der Lohn drei Wochen zu spät. Seit acht Wochen kommt er wieder auf die Stunde genau.
+= In the winter the wages were three weeks late. For eight weeks now they have come on the dot again.
+@schluss f_puenktlich,si_nichts_fehlt gibt=si_dieb_ahnung
+Acht Wochen fehlen Funde. Acht Wochen stimmt der Lohn. Und in der Nacht, in der der Professor tot ist, fehlt nichts. Du setzt dich auf einen Stein. Es ist nicht einmal eine schwere Rechnung.
+= For eight weeks finds have gone missing. For eight weeks the wages have been right. And on the night the Professor is dead, nothing is missing. You sit down on a stone. It isn't even a difficult sum.
+@fakt si_dieb_ahnung gedanke bleibt
+# Wer der Dieb war
+= Who the thief was
+Der Professor hat die Funde selbst genommen und verkauft, um den Lohn zu zahlen. Beweisen kannst du es nicht. Es stand wohl in der Teedose.
+= The Professor took the finds himself and sold them to pay the wages. You can't prove it. It was probably in the tea tin.
+
+@stelle lagertor ort=27.5/3.5 wenn=ereignis:e_arbeiter
+# Sechs Reihen
+= Six rows
+Sechzig Leute, sechzig Paar Hände. Ein Junge in der letzten Reihe hält einen Strauß trockener Zweige. Er will sie dem Professor geben.
+= Sixty people, sixty pairs of hands. A boy in the last row is holding a bunch of dry twigs. He wants to give them to the Professor.
++griff junge
+# Mit dem Jungen gehen
+= Go with the boy
+Du führst ihn zum Grab. Er legt die Zweige vor die Tür, sehr ordentlich. Dann sagt er auf Deutsch, was er vom Professor gelernt hat: „Guten Morgen.“
+= You take him to the tomb. He lays the twigs outside the door, very neatly. Then he says, in German, what he learnt from the Professor: “Guten Morgen.”
+Nadia, die Wache steht, dreht sich weg und prüft lange einen Stempel.
+= Nadia, who is standing guard, turns away and examines a stamp for a long time.
+
+@gespraech idris wenn=ereignis:e_arbeiter,!ereignis:e_lohn
+idris: Sie werden sitzen bleiben. Wenn man zu viert aufsteht, ist es ein Streik. Wenn alle sitzen, ist es ein Besuch.
+= They will stay sitting. If four stand up, it is a strike. If everyone sits, it is a visit.
++thema was_tun
+# Was brauchen sie?
+= What do they need?
+idris: Etwas in die Hand. Es muss kein Geld sein. Es muss nur etwas sein, das jemand einlöst.
+= Something in their hands. It doesn't have to be money. It only has to be something that somebody will honour.
++zeige f_schild
+Zum ersten Mal seit gestern lächelt er richtig.
+= For the first time since yesterday he really smiles.
+idris: Ein Knopfladen. Dann war sie es also. Meine Weste hatte einen losen Knopf, drei Jahre lang. Und eines Morgens nicht mehr.
+= A button shop. So it was her. My waistcoat had a loose button for three years. And then one morning it didn't.
++zeige si_dieb_ahnung
+idris: Er war kein Dieb. Er hat sich nur in der Tür geirrt.
+= He was no thief. He only chose the wrong door.
++nichts
+idris: Fragen Sie mich, wenn die Leute satt sind.
+= Ask me when people have been fed.
+
+// ---------------------------------------------------------------- Vorratszelt, Magazin
+
+@stelle scherbentisch ort=an_den_scherben wenn=ereignis:e_arbeiter
+# Was im Sieb hängen blieb
+= What was left in the sieve
+Pip hat die ganze Nacht gesiebt. Neben sieben Kieseln liegt ein Häufchen Papierschnipsel, mit blauer Tinte beschrieben. Der Sturm hat sie über den Lagerplatz geweht.
+= Pip has been sifting all night. Beside seven pebbles lies a little heap of paper scraps covered in blue ink. The storm blew them across the camp square.
++griff schnipsel raetsel=r_seite gibt=f_drohung
+# Die Schnipsel zusammensetzen
+= Put the scraps together
+pip: „Heute Nacht, wenn der Sand kommt.“ Oh nein. Oh nein, oh nein.
+= “Tonight, when the sand comes.” Oh no. Oh no, oh no.
+@raetsel r_seite art=handgriff
+# Eine zerrissene Seite
+= A torn page
+Blaue Tinte, schöne Schrift. Was stand auf diesem Blatt?
+= Blue ink, beautiful handwriting. What was written on this sheet?
+$ handgriff: "brief"
+$ teile: 9
+$ fremd: 3
+$ schrift: "hand"
+$ tinte: "2b4a8a"
++text
+Heute Nacht, wenn der Sand kommt,
+= Tonight, when the sand comes,
+ist alles vorbei, Albert.
+= it will all be over, Albert.
+Du hast mich zu lange warten lassen.
+= You have kept me waiting too long.
+Ich komme zu dir, und diesmal
+= I shall come to you, and this time
+bringe ich den Hammer mit.
+= I shall bring the hammer.
+N.
+= N.
++stelle hammer gibt=f_hammer_satz
+# Der Hammer
+= The hammer
+Ein Satz, der seit gestern Abend anders klingt.
+= A sentence that has sounded different since yesterday evening.
+- bringe ich den Hammer mit
+= I shall bring the hammer
++stelle name gibt=f_albert
+# Albert
+= Albert
+Nicht Albrecht. Fast. Wer so sauber schreibt, vertut sich nicht bei einem Namen.
+= Not Albrecht. Almost. Nobody who writes so neatly gets a name wrong.
+- ist alles vorbei, Albert
+= it will all be over, Albert
++ende
+Unten steht ein N. Du kennst im ganzen Lager nur eine Person, deren Name so anfängt. Und ihre Tinte ist blau.
+= It is signed with an N. You only know one person in the camp whose name starts like that. And her ink is blue.
+@fakt f_drohung schrift
+# „Diesmal bringe ich den Hammer mit“
+= “This time I shall bring the hammer”
+Eine zerrissene Seite in blauer Tinte, vom Sturm über den Lagerplatz geweht. Unterschrieben mit N.
+= A torn page in blue ink, blown across the camp square by the storm. Signed N.
+- Heute Nacht, wenn der Sand kommt, ist alles vorbei, Albert.
+= Tonight, when the sand comes, it will all be over, Albert.
+- Ich komme zu dir, und diesmal bringe ich den Hammer mit.
+= I shall come to you, and this time I shall bring the hammer.
+- N.
+= N.
+@fakt f_hammer_satz gedanke amRand
+# Ein Satz über einen Hammer
+= A sentence about a hammer
+Geschrieben, bevor der Silberhammer verschwand. Oder danach?
+= Written before the silver hammer vanished. Or after?
+@fakt f_albert gedanke amRand
+# Albert, nicht Albrecht
+= Albert, not Albrecht
+Wer jeden Tag Listen führt, schreibt Namen richtig. Vielleicht ist wirklich ein Albert gemeint.
+= Someone who keeps lists every day spells names correctly. Perhaps it really does mean an Albert.
+
+@stelle krugregal ort=am_krugregal wenn=ereignis:e_arbeiter gibt=f_haferbrei
+# Der Krug Nummer vier
+= Jug number four
+Er steht ein wenig schief. Quer über den Bauch läuft eine helle Naht, und an der Naht sitzt eine sehr zufriedene Fliege.
+= It is standing a little crooked. A pale seam runs across its belly, and on the seam sits a very contented fly.
++griff riechen
+# Am Krug riechen
+= Smell the jug
+Haferbrei, mit einer Spur Honig. Dreitausend Jahre alter Ton, zusammengehalten von einem Frühstück.
+= Porridge, with a hint of honey. Three-thousand-year-old clay, held together by a breakfast.
+@fakt f_haferbrei ding
+# Ein Krug mit Naht
+= A jug with a seam
+Der Krug Nummer vier war zerbrochen. Jemand hat ihn mit Haferbrei geklebt. Er hält erstaunlich gut.
+= Jug number four was broken. Somebody glued it with porridge. It is holding surprisingly well.
+
+@gespraech pip wenn=ereignis:e_arbeiter,!ereignis:e_lohn
+pip: Ich habe nicht geschlafen. Aber ich habe sieben Kiesel. Einer sieht aus wie Herr Eisenmann.
+= I haven't slept. But I have seven pebbles. One of them looks like Mr Eisenmann.
++thema gestehen wenn=f_haferbrei gibt=si_krug
+# Ihnen ist hier schon einmal etwas heruntergefallen, Pip.
+= You have dropped something here, Pip.
+Er macht den Mund auf, macht ihn zu und wird bis zu den Ohren rot.
+= He opens his mouth, shuts it again and turns red to the tips of his ears.
+pip: Im März. Ich wollte ihn nur abstauben! Er war dreitausend Jahre lang ganz, und dann kam ich!
+= In March. I only wanted to dust it! It had been in one piece for three thousand years, and then I came along!
+pip: Ich wollte es dem Professor am Freitag sagen. Heute. Nach der Öffnung, wenn er gute Laune hat.
+= I was going to tell the Professor on Friday. Today. After the opening, when he'd be in a good mood.
+ich: Er hätte sich beim Krug entschuldigt. Und dann bei Ihnen.
+= He would have apologised to the jug. And then to you.
+Pip nickt und lacht und weint, alles auf einmal. Das Pflaster hält zum Glück.
+= Pip nods and laughs and cries, all at the same time. Luckily the plaster holds.
++thema schnipsel_pip wenn=raetsel:r_seite
+# Trauen Sie Frau Fahmy so etwas zu?
+= Do you think Miss Fahmy could do such a thing?
+pip: Nein! Sie stempelt sogar meine Pflaster! So jemand erschlägt keinen!
+= No! She even stamps my plasters! Somebody like that doesn't kill people!
++thema sturm_pip wenn=si_krug gibt=si_schatten
+# Sie haben Idris im Sturm gesehen?
+= You saw Idris during the storm?
+pip: Seinen Schatten. An der Zeltwand. Er spielt gegen sich selbst und schüttelt nach jedem Zug den Kopf. Vierunddreißigmal. Ich zähle immer mit.
+= His shadow. On the tent wall. He plays against himself and shakes his head after every move. Thirty-four times. I always count.
++zeige f_schild
+pip: Eine Baronin mit einem Laden? Das ist ja noch viel besser als eine ohne!
+= A baroness with a shop? That's even better than one without!
++zeige si_loeffel_rot
+pip: Damit habe ich den Brei gerührt! Im März! Und er dann die Siegelmasse! Wir hatten denselben Löffel!
+= I stirred the porridge with that! In March! And then he stirred the sealing paste! We used the same spoon!
++nichts
+pip: Ich weiß es nicht. Aber ich sage Ihnen ab jetzt immer alles. Sofort. Auch nachts.
+= I don't know. But from now on I'll always tell you everything. Straight away. Even at night.
+pip: Vorsicht, die Zeltschnur! Oh. Zu spät.
+= Mind the guy rope! Oh. Too late.
+@fakt si_krug aussage bleibt amRand
+# Pip hat den Krug zerbrochen
+= Pip broke the jug
+Im März, beim Abstauben. Seitdem hält ihn Haferbrei. Er wollte es dem Professor heute sagen.
+= In March, while dusting. Porridge has held it together ever since. He was going to tell the Professor today.
+@fakt si_schatten aussage bleibt
+# Ein Schatten an der Zeltwand
+= A shadow on the tent wall
+Pip hat im Sturm Idris’ Schatten gesehen, die ganze Zeit. Er spielte Schach und schüttelte vierunddreißigmal den Kopf.
+= During the storm Pip saw Idris's shadow, the whole time. He was playing chess and shook his head thirty-four times.
+
+// ---------------------------------------------------------------- Amtszelt
+
+@stelle listenschrank ort=21.5/3.5 wenn=raetsel:r_seite
+# Der Schrank mit den Fundlisten
+= The cabinet with the lists of finds
+Zweihundert Blätter, nach Datum. Vorn Zahlen, sauber wie Zinnsoldaten.
+= Two hundred sheets, in order of date. Numbers on the front, as neat as tin soldiers.
++griff umdrehen gibt=f_rueckseite
+# Ein Blatt umdrehen
+= Turn over a sheet
+Hinten ist blaue Tinte. „Siebzehntes Kapitel. Der Kapitän trat näher. Nora hielt die Laterne hoch, damit er ihre Tränen nicht sah.“
+= On the back there is blue ink. “Chapter seventeen. The captain stepped closer. Nora held up the lantern so that he wouldn't see her tears.”
+Du liest drei Blätter. Dann noch fünf. Dann merkst du, dass du dich hingesetzt hast.
+= You read three sheets. Then another five. Then you notice that you have sat down.
+@fakt f_rueckseite schrift
+# Auf der Rückseite der Fundlisten
+= On the backs of the lists of finds
+Blaue Tinte, schöne Schrift. Jede amtliche Liste hat hinten ein Kapitel.
+= Blue ink, beautiful handwriting. Every official list has a chapter on the back.
+- Vorn: Fund dreihundertachtundachtzig, Kamm, Bein, zwei Zähne fehlen.
+= Front: find three hundred and eighty-eight, comb, bone, two teeth missing.
+- Hinten: Nora hielt die Laterne hoch, damit der Kapitän ihre Tränen nicht sah.
+= Back: Nora held up the lantern so that the captain wouldn't see her tears.
+
+@gespraech nadia wenn=!ereignis:e_lohn
+nadia: Freitag, acht Uhr. Vierhundertachtundzwanzig Funde. Eine Leiche. Kein Lastwagen.
+= Friday, eight o'clock. Four hundred and twenty-eight finds. One body. No lorry.
+Sie stempelt das Datum. Dann stempelt sie es noch einmal, weil es beim ersten Mal nicht geholfen hat.
+= She stamps the date. Then she stamps it again, because it didn't help the first time.
++thema baronin_pass wenn=f_schild
+# Sie haben den Pass der Baronin gesehen.
+= You have seen the baroness's passport.
+nadia: Ich habe ihn gestempelt. Darin steht ein anderer Name. Es ist ein guter Name.
+= I stamped it. There is a different name in it. It is a good name.
+ich: Sie haben nichts gesagt.
+= You didn't say anything.
+nadia: Sie hat mir den Mantelknopf angenäht und nicht gefragt, warum ich nachts so lange Licht habe.
+= She sewed my coat button on and didn't ask why my light is on so late at night.
++thema striche gibt=si_striche
+# Was ist das für ein Zettel mit Strichen?
+= What is that slip of paper with the strokes on it?
+nadia: Das Seil. Jede Minute ein Zug, jeder Zug ein Strich. Es sind zwanzig. Der neunte war etwas schwach. Ich nehme an, da hatte sie den Mund voll.
+= The rope. One pull every minute, one stroke for every pull. There are twenty. The ninth was rather weak. I assume her mouth was full.
++thema lohn_amt wenn=ereignis:e_arbeiter
+# Kann das Amt den Lohn auslegen?
+= Can your office advance the wages?
+nadia: Das Amt kann vier Piaster für Briefmarken auslegen. Ich habe nachgesehen. Zweimal.
+= My office can advance four piastres for stamps. I checked. Twice.
++zeige si_dieb_ahnung
+Sie setzt sich. Das macht sie im Dienst sonst nie.
+= She sits down. She never does that on duty.
+nadia: Dreiundzwanzig. Ich habe acht Wochen lang nach einem Dieb gesucht. Und er hat mir jeden Morgen den Stuhl zurechtgerückt.
+= Twenty-three. For eight weeks I have been looking for a thief. And every morning he pulled out my chair for me.
++zeige si_krug
+nadia: Ich weiß. Er steht auf der Liste. „Nummer vier: repariert. Material: landwirtschaftlich.“
+= I know. It is on the list. “Number four: repaired. Material: agricultural.”
++nichts
+nadia: Auf welcher Seite?
+= On which side?
+nadia: Das prüfe ich nach. Zweimal.
+= I shall check that. Twice.
+@fakt si_striche schrift bleibt
+# Zwanzig Striche
+= Twenty strokes
+Nadias Zettel aus dem Sturm. Adelheid hat jede Minute einmal am Seil gezogen, zwanzigmal, ohne Lücke.
+= Nadia's slip of paper from the storm. Adelheid pulled the rope once a minute, twenty times, without a gap.
+
+@verhoer v_nadia person=nadia wenn=f_drohung,f_rueckseite gibt=f_roman geduld=5
+# Ein N in blauer Tinte
+= An N in Blue Ink
++runde
+? Sie sagt, sie schreibe nur Listen. Dreh eine um.
+= She says she only writes lists. Turn one over.
+Du legst die zusammengesetzte Seite auf den Schreibtisch. Sie sieht sie an und wird sehr, sehr gerade.
+= You put the reassembled page on the desk. She looks at it and becomes very, very upright.
+++satz
+# Das ist nicht an den Professor gerichtet.
+= That isn't addressed to the Professor.
+> nadia: Er hieß Albrecht. Dort steht Albert. Das ist aktenkundig.
+= His name was Albrecht. That says Albert. It is a matter of record.
+++satz bricht=f_rueckseite
+# Ich schreibe nur Listen. Sie sind vollständig und sehr langweilig.
+= I only write lists. They are complete and very dull.
+> nadia: Zahl, Gegenstand, Zustand. Mehr steht dort nicht.
+= Number, object, condition. That is all they say.
+! ich: „Zurzeit küsst ein Kapitän eine Archäologin.“ Auf der Rückseite von Fund dreihundertachtundachtzig.
+= “At present a captain is kissing an archaeologist.” On the back of find three hundred and eighty-eight.
+++satz
+# Blaue Tinte haben viele.
+= Lots of people have blue ink.
+> nadia: Das ist richtig. Im Umkreis von vierhundert Kilometern bin das ich.
+= That is correct. Within a radius of two hundred and fifty miles, that is me.
++falsch
+nadia: Abgelehnt. Bitte in anderer Form einreichen.
+= Rejected. Please submit it in a different form.
++abbruch
+Sie erklärt dir den Unterschied zwischen einem Antrag und einem Gesuch. Danach weißt du nicht mehr, was du wolltest.
+= She explains to you the difference between an application and a petition. Afterwards you no longer know what you wanted.
++ende
+Es dauert eine Weile. Dann haucht sie den Stempel an, aus reiner Gewohnheit, und legt ihn weg.
+= It takes a while. Then she breathes on her stamp, purely out of habit, and puts it down.
+nadia: Es ist ein Roman.
+= It is a novel.
++runde
+? Sie sagt, niemand wisse davon. Aber einer hat etwas auf den Rand geschrieben.
+= She says nobody knows about it. But somebody has written something in the margin.
+nadia: Kapitel achtzehn. Sie wirft ihm den Hammer vor die Füße, damit er endlich das Schiff repariert. Dann küssen sie sich.
+= Chapter eighteen. She throws the hammer down at his feet so that he'll finally repair the ship. Then they kiss.
+++satz
+# In Kairo merkt es niemand.
+= Nobody notices in Cairo.
+> nadia: Das Archiv wird seit Monaten auffallend gern gelesen. Ich nehme an, es liegt an den Krügen.
+= For months the archive has been read with remarkable enthusiasm. I assume it's because of the jugs.
+++satz bricht=f_albert
+# Albert habe ich mir einfach ausgedacht.
+= I simply made Albert up.
+> nadia: Ein häufiger Name. Er lag nahe.
+= A common name. It was the obvious choice.
+! nadia: Fast Albrecht. Ja. Er sprach zu Scherben. Man bekommt das nicht mehr aus dem Kopf. Der Kapitän spricht jetzt zu Muscheln.
+= Almost Albrecht. Yes. He talked to potsherds. You can't get that out of your head. The captain now talks to seashells.
+++satz
+# Ich habe die Seite zerrissen, weil sie schlecht war.
+= I tore the page up because it was bad.
+> nadia: „Zu lange warten lassen.“ Das ist kein Satz. Das ist ein Bahnhof.
+= “Kept me waiting too long.” That isn't a sentence. That's a railway station.
++falsch
+nadia: Das betrifft die Vorderseite.
+= That concerns the front of the page.
++abbruch
+Sie liest dir zur Beruhigung zwölf Fundnummern vor. Bei der elften fallen dir die Augen zu.
+= To calm you down, she reads you twelve find numbers. At the eleventh your eyes fall shut.
++ende
+nadia: Werden Sie es melden?
+= Are you going to report it?
+ich: Nur, wenn ich nicht erfahre, wie es ausgeht.
+= Only if I don't find out how it ends.
+Sie sieht dich an wie jemand, dem man zum ersten Mal einen Stuhl anbietet. Dann schiebt sie dir Kapitel eins über den Tisch. Es ist gestempelt.
+= She looks at you like someone being offered a chair for the first time. Then she pushes chapter one across the table. It has been stamped.
+@fakt f_roman aussage
+# Nadias Roman
+= Nadia's novel
+Auf den Rückseiten der Fundlisten steht eine Liebesgeschichte. Die zerrissene Seite war Kapitel achtzehn. Keine Drohung, nur ein Entwurf.
+= There is a love story on the backs of the lists of finds. The torn page was chapter eighteen. Not a threat, only a draft.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech yusuf wenn=!ereignis:e_lohn
+yusuf: Kairo sagt, der Lastwagen steckt bis zu den Achsen. Der Fahrer sitzt daneben und spielt Karten. Er gewinnt gegen den Wind.
+= Cairo says the lorry is stuck up to its axles. The driver is sitting beside it playing cards. He is beating the wind.
++thema mast gibt=f_mast
+# Ist der Mast wieder gerade?
+= Is the mast straight again?
+yusuf: Fast. Kairo ja, London nein. Für London muss er stehen wie eine Eins. Im Moment steht er wie eine Sieben.
+= Almost. Cairo yes, London no. For London it has to stand up like a number one. At the moment it is more of a seven.
++thema durchschlag wenn=f_ecke gibt=f_durchschlag
+# Wer kommt an die Durchschläge der Telegramme?
+= Who can get at the carbon copies of the telegrams?
+yusuf: Jeder, der mir einen Kaffee bringt. Dann muss ich nämlich beide Hände frei haben.
+= Anybody who brings me a coffee. Because then I need both hands free.
+ich: Und wer hat Ihnen in den letzten zwei Wochen einen gebracht?
+= And who has brought you one in the last two weeks?
+Er denkt nach und zählt an den Fingern. Es dauert nicht lange.
+= He thinks and counts on his fingers. It doesn't take long.
+yusuf: Pip, der ihn verschüttet hat. Und Miss Wren. Jeden Tag. Sie macht guten Kaffee. Sie hat gefragt, ob ich nie Heimweh habe.
+= Pip, who spilt it. And Miss Wren. Every day. She makes good coffee. She asked whether I never get homesick.
++zeige f_schild
+yusuf: Knopf-Kuntze! Das ist kein Name, das ist eine Sendekennung!
+= Kuntze's Buttons! That isn't a name, that's a call sign!
++zeige f_puenktlich
+yusuf: Jeden Freitag eine Anweisung aus Kairo. Von einem Händler, den ich nicht kannte. Ich dachte, der Professor hat eben Freunde.
+= Every Friday a transfer from Cairo. From a dealer I didn't know. I thought, well, the Professor has friends.
++nichts
+yusuf: Dazu habe ich nur Rauschen.
+= All I have on that is static.
+yusuf: Moment, Kairo. Ja. Nein. Bitte wiederholen. Nein, nicht das Lied!
+= One moment, Cairo. Yes. No. Please repeat. No, not the song!
+@fakt f_mast aussage amRand
+# Der Mast ist noch krumm
+= The mast is still crooked
+Kairo erreicht man, London nicht. Der Sturm hat ihn verbogen.
+= Cairo can be reached, London can't. The storm bent it.
+@fakt f_durchschlag aussage
+# Kaffee für Yusuf
+= Coffee for Yusuf
+Miss Wren hat Yusuf jeden Tag einen Kaffee ins Funkzelt gebracht. Dabei lagen die Durchschläge offen da.
+= Miss Wren brought Yusuf a coffee in the radio tent every day. The carbon copies were lying there in the open.
+
+@gespraech konrad wenn=!ereignis:e_lohn
+konrad: Ich habe gestern Nacht viermal Vanille gemacht. Heute früh hat niemand gefragt, was das für ein Kasten ist. Sie haben nur ihre Löffel geholt.
+= Last night I made vanilla four times. This morning nobody asked what the box is for. They just fetched their spoons.
++thema koffer wenn=raetsel:r_koffer
+# Haben Sie die Koffer der Baronin getragen?
+= Did you carry the baroness's suitcases?
+konrad: Alle vierzehn. Seide wiegt anders. Aber ich habe einen Kasten, in dem es klirrt. Da fragt man nicht nach Koffern, in denen es klappert.
+= All fourteen. Silk doesn't weigh that much. But I have a box that clinks. So you don't ask about suitcases that rattle.
++thema seil gibt=si_seil_fest
+# Hätte jemand das Seil im Sturm anders festmachen können?
+= Could somebody have tied the rope to something else during the storm?
+konrad: Damit es von allein zieht? Nein. Ich habe es selbst gespannt. Wind reißt. Eine Hand zieht. Das ist ein Unterschied wie zwischen Husten und Reden.
+= So that it pulls by itself? No. I rigged it myself. Wind tears. A hand pulls. The difference is like the one between coughing and talking.
++zeige si_bericht_halb
+konrad: Es fehlt ein Satz. Ich habe heute Nacht dreimal versucht, ihn mir auszudenken. Es ist jedes Mal ein freundlicher geworden. Das beunruhigt mich.
+= There is a sentence missing. Last night I tried three times to imagine it. It came out friendly every time. That worries me.
++zeige f_schild
+konrad: Knöpfe. Die Dame hat meine Westentasche repariert. Mit Doppelnaht. So näht kein Adel.
+= Buttons. The lady mended my waistcoat pocket. With a double seam. The nobility don't sew like that.
++nichts
+konrad: Dafür habe ich kein Werkzeug.
+= I don't have a tool for that.
+konrad: Reden Sie ruhig. Ich drehe dabei.
+= Go ahead and talk. I'll keep cranking.
+@fakt si_seil_fest aussage bleibt
+# Am Seil zog eine Hand
+= There was a hand on the rope
+Konrad sagt, kein Trick hätte so gleichmäßig ziehen können. Am Ende des Seils saß zwanzig Minuten lang ein Mensch.
+= Konrad says no trick could have pulled so evenly. For twenty minutes there was a person at the end of the rope.
+
+@gespraech clara wenn=!ereignis:e_lohn
+Ihr Tee ist kalt. Das Blatt vor ihr ist zum dritten Mal gespitzt worden, oder vielmehr der Bleistift darüber.
+= Her tea is cold. The sheet in front of her has been sharpened for the third time, or rather the pencil above it.
+clara: Haben Sie geschlafen? Nein. Niemand hat geschlafen. Fragen Sie nur, ich kann dabei zeichnen.
+= Did you sleep? No. Nobody slept. Do ask, I can draw at the same time.
++thema zeichnen
+# Was zeichnen Sie da?
+= What is that you're drawing?
+clara: Den Lagerplatz, wie er vor dem Sturm war. Damit man weiß, wo alles hingehört. Der Wind räumt so schlecht auf.
+= The camp square as it was before the storm. So that we know where everything belongs. The wind is so bad at tidying up.
+Auf der Zeichnung steht jede Kiste an ihrem Platz. Vor dem Grab hat sie jemanden mit Hut gezeichnet. Dann wieder wegradiert. Man sieht es noch.
+= Every crate in the drawing is in its place. Outside the tomb she has drawn someone in a hat. Then rubbed them out again. You can still see it.
++thema knoepfe wenn=raetsel:r_koffer
+# Haben Sie von den Knöpfen gewusst?
+= Did you know about the buttons?
+clara: Ich zeichne die Leute doch. Ihre Hände sind an den Fingerspitzen ganz glatt. Das kommt vom Zählen kleiner Dinge. Ich dachte an Münzen.
+= But I draw people. Her hands are quite smooth at the fingertips. That comes from counting small things. I thought of coins.
+ich: Sie haben niemandem etwas gesagt?
+= Didn't you tell anybody?
+clara: Es fragt mich ja keiner.
+= Well, nobody asks me.
++zeige si_alibis
+clara: Ich war hier und habe die Platte umgedreht. Alle drei Minuten, bis ich das Lied nicht mehr hören konnte. Das sagte ich schon. Oder nicht?
+= I was here, turning the record over. Every three minutes, until I couldn't stand the song any more. I've already told you that. Haven't I?
++zeige si_abende
+Ihr Bleistift bricht ab. Sie holt einen neuen, und es dauert etwas zu lange, bis sie ihn gefunden hat.
+= Her pencil breaks. She fetches a new one, and it takes her a little too long to find it.
+clara: Er ist jeden Abend spazieren gegangen. Er sagte, dabei redet es sich leiser.
+= He went for a walk every evening. He said you talk more quietly that way.
++nichts
+clara: Das weiß ich nicht. Dafür müsste ich nachsehen.
+= I don't know. I'd have to look that up.
+clara: Nehmen Sie den Hocker. Nicht den. Der gehört dem Professor.
+= Take the stool. Not that one. That's the Professor's.
+
+@gespraech harriet wenn=!ereignis:e_lohn
+harriet: „Knopf und Kragen.“ Nein. „Baronin zugeknöpft.“ Auch nicht. Sagen Sie nichts, ich habe es gleich.
+= “Fastened Lips.” No. “Baroness Buttoned Up.” Not that either. Don't say anything, I've nearly got it.
++thema schlagzeile wenn=raetsel:r_koffer
+# Sie wollen das doch nicht drucken?
+= You aren't really going to print that?
+harriet: Über den Professor drucke ich alles. Über eine Frau mit Knöpfen drucke ich nichts. Irgendwo muss selbst ich aufhören.
+= About the Professor, I'll print everything. About a woman with buttons, I'll print nothing. Even I have to stop somewhere.
+Sie zieht das Blatt aus der Maschine, zerknüllt es und trifft den Papierkorb nicht. Es sind schon sieben Kugeln daneben.
+= She pulls the sheet out of the typewriter, crumples it up and misses the waste-paper basket. There are already seven balls of paper beside it.
++thema wette gibt=f_wette
+# Seit wann wissen Sie von den Knöpfen?
+= How long have you known about the buttons?
+harriet: Seit dem zweiten Tag. Ich habe fünf Pfund darauf gewettet, dass sie eine Schauspielerin ist. Gegen Miss Wren. Sie sagte: „Eine Händlerin. Sie sieht jedem zuerst auf den Kragen.“
+= Since the second day. I bet five pounds that she was an actress. Against Miss Wren. She said: “A shopkeeper. She looks at everybody's collar first.”
+ich: Haben Sie bezahlt?
+= Did you pay up?
+harriet: Sie wollte kein Geld. Sie wollte wissen, wovor die Baronin Angst hat.
+= She didn't want money. She wanted to know what the baroness was afraid of.
+Sie hört auf zu tippen. Zum ersten Mal, seit du sie kennst, hört sie auch auf zu reden.
+= She stops typing. For the first time since you met her, she stops talking too.
+harriet: Ich habe es ihr gesagt. Dass man sie auslacht, wenn es herauskommt. Es war doch nur Geplauder.
+= I told her. That people would laugh at her if it came out. It was only small talk.
++zeige f_drohung
+harriet: „Diesmal bringe ich den Hammer mit“! Wer das geschrieben hat, den stelle ich sofort ein!
+= “This time I shall bring the hammer”! Whoever wrote that, I'll hire them on the spot!
++zeige si_wren
+harriet: Sie wusste von allen etwas und hat von sich nichts erzählt. In meinem Beruf nennt man das ein gutes Interview. Nur war ich diesmal die Falsche am Tisch.
+= She knew something about everybody and told us nothing about herself. In my profession we call that a good interview. Only this time I was on the wrong side of the table.
++nichts
+harriet: Kein Kommentar. Das sage sonst nie ich.
+= No comment. I'm never usually the one who says that.
+harriet: Schnell, bevor mir etwas einfällt.
+= Quick, before I think of something.
+@fakt f_wette aussage
+# Eine Wette ohne Geld
+= A bet without money
+Miss Wren wusste am zweiten Tag, dass Adelheid keine Baronin ist. Als Gewinn wollte sie nur wissen, wovor sie Angst hat.
+= On the second day Miss Wren knew that Adelheid was no baroness. All she wanted as her winnings was to know what she was afraid of.
+@schluss f_wette,f_durchschlag gibt=si_ausgehorcht
+Kaffee für den Funker. Eine Wette mit der Reporterin. Ein Lob für einen Donnerstagshut. Miss Wren hat nie nach dem Telegramm gefragt. Sie hat sich nur erklären lassen, wo es am meisten wehtut.
+= Coffee for the radio operator. A bet with the reporter. A compliment on a Thursday hat. Miss Wren never asked about the telegram. She only had people explain to her where it would hurt most.
+@fakt si_ausgehorcht gedanke bleibt
+# Miss Wren hat zugehört
+= Miss Wren was listening
+Sie kam an die Durchschläge und kannte Adelheids größte Angst. Sie hat beides zusammengelegt.
+= She could get at the carbon copies and knew Adelheid's greatest fear. She put the two together.
+
+// ---------------------------------------------------------------- Verhör Adelheid
+
+@verhoer v_adelheid person=adelheid wenn=f_schild,f_elf_mark,f_ecke gibt=f_telegramm geduld=5
+# Zwei Löcher, vier Löcher
+= Two Holes, Four Holes
++runde
+? Sie bleibt dabei, eine Baronin zu sein. In ihrem Koffer lag ein Schild mit einem anderen Namen.
+= She insists that she is a baroness. There was a sign in her suitcase with a different name on it.
+adelheid: Von Stetten. Mit „von“. Sie dürfen dabei sitzen bleiben.
+= Von Stetten. With a “von”. You may remain seated.
+++satz
+# In meinen Koffern ist, was eine Dame braucht.
+= My suitcases contain what a lady needs.
+> adelheid: Man braucht viel, wenn man eine ist. Und noch mehr, wenn man keine
+= One needs a great deal if one is a lady. And even more if one isn't
+Sie hustet.
+= She coughs.
+++satz bricht=f_schild
+# Ich habe in meinem Leben noch nie hinter einem Ladentisch gestanden.
+= I have never stood behind a counter in my life.
+> adelheid: Davor vielleicht. Mit einem Diener, der zahlt.
+= In front of one, perhaps. With a servant to pay.
+! Du liest das Schild vor, Zeile für Zeile. Bei „Knöpfe aller Art“ nimmt sie den Schleier ab.
+= You read out the sign, line by line. At “Buttons of Every Kind” she takes off her veil.
+++satz
+# Meine Familie ist sehr alt.
+= My family is very old.
+> adelheid: Alle Familien sind alt. Sonst wären sie nicht da.
+= All families are old. Otherwise they wouldn't be here.
++falsch
+adelheid: Zu groß für dieses Knopfloch.
+= Too big for this buttonhole.
++abbruch
+Sie fächelt so heftig, dass zwei Zettel aus deinem Notizbuch fliegen. Du sammelst sie ein und beginnst von vorn.
+= She fans herself so hard that two slips of paper fly out of your notebook. You gather them up and start again.
++ende
+adelheid: Kuntze. Adele Kuntze. Wuppertal, am Markt. Zweiunddreißig Jahre lang habe ich anderen Leuten die Jacken geschlossen.
+= Kuntze. Adele Kuntze. Market Square, Wuppertal. For thirty-two years I did up other people's jackets.
++runde
+? Sie tut, als hätte sie Geld wie Sand. Ihr Scheckheft kennt eine andere Zahl.
+= She acts as if she had money like sand. Her cheque book knows a different figure.
+ich: Warum eine Ausgrabung?
+= Why an excavation?
+adelheid: Weil in der Zeitung ein Mann stand, der seit dreißig Jahren sucht. Und ich dachte: Ich habe dreißig Jahre lang nicht einmal gesucht.
+= Because there was a man in the newspaper who had been searching for thirty years. And I thought: for thirty years I haven't even searched.
+++satz
+# Ich habe es gern gegeben.
+= I gave it gladly.
+> adelheid: Jede Mark. Er hat sich bei jeder bedankt, als wäre sie ein Fund.
+= Every mark. He thanked me for each of them as if it were a find.
+++satz bricht=f_elf_mark
+# Geld spielt bei mir keine Rolle.
+= Money is no object to me.
+> adelheid: Man spricht nicht darüber. Das ist der ganze Unterschied zwischen Reichen und mir.
+= One doesn't talk about it. That is the whole difference between rich people and me.
+! adelheid: Elf Mark vierzig. Ja. Damit komme ich bis Triest. Von dort kann man laufen.
+= Eleven marks forty. Yes. That will get me as far as Trieste. You can walk from there.
+++satz
+# Der Laden läuft auch ohne mich.
+= The shop runs perfectly well without me.
+> adelheid: Er läuft. Zur Bank.
+= It runs. To the bank.
++falsch
+adelheid: Das passt farblich nicht.
+= The colour doesn't match.
++abbruch
+Sie näht dir einen Knopf an, der gar nicht lose war. Danach sprichst du leiser und fragst noch einmal.
+= She sews on a button of yours that wasn't even loose. After that you speak more softly and ask again.
++ende
+Eine Weile sortiert sie Knöpfe, ohne hinzusehen. Vier Löcher links, zwei Löcher rechts.
+= For a while she sorts buttons without looking. Four holes to the left, two holes to the right.
++runde
+? Sie behauptet, es gebe keinen Grund, dem Professor böse zu sein. Unter dem Kissen liegt einer.
+= She claims there is no reason to be cross with the Professor. There is one under the cushion.
+ich: Und gestern? Was war gestern Vormittag?
+= And yesterday? What happened yesterday morning?
+++satz
+# Ich habe ihm vertraut.
+= I trusted him.
+> adelheid: Er sagte „liebe Baronin“. Ich habe mich jedes Mal geschämt und jedes Mal gefreut.
+= He called me “my dear baroness”. Every time I was ashamed, and every time I was pleased.
+++satz bricht=f_ecke
+# Es gab nichts, was ich ihm hätte vorwerfen können.
+= There was nothing I could have held against him.
+> adelheid: Nichts. Bis auf die Linsen.
+= Nothing. Except the lentils.
+! Du siehst zum Kissen. Sie sieht auch zum Kissen. Dann zieht sie langsam ein blaues Blatt hervor.
+= You look at the cushion. She looks at the cushion too. Then slowly she pulls out a blue sheet of paper.
+++satz
+# Ich saß im Sturm auf diesem Sofa.
+= During the storm I was sitting on this sofa.
+> adelheid: Und zog. Jede Minute. Man zieht, und jemand am anderen Ende weiß, dass es einen gibt. Es war gar nicht so schlecht.
+= And pulling. Every minute. You pull, and somebody at the other end knows that you exist. It wasn't so bad at all.
++falsch
+adelheid: Das ist ein Knopf ohne Faden.
+= That is a button without a thread.
++abbruch
+Eine Weile reicht sie dir Pfirsiche. Dann bist du satt und fragst noch einmal.
+= For a while she hands you peaches. Then you are full and ask again.
++ende
+adelheid: Es ist an meine Bank. Von ihm. „Alles“ steht da. „Sie merkt nichts.“ Ich habe es gelesen, bis es von allein verschwamm.
+= It is to my bank. From him. It says “everything”. “She won't notice.” I read it until it blurred all by itself.
+ich: Haben Sie ihn gefragt?
+= Did you ask him?
+adelheid: Eine Dame fragt nicht. Und Adele Kuntze hat sich nicht getraut.
+= A lady doesn't ask. And Adele Kuntze didn't dare.
+@fakt f_telegramm schrift
+# Kopie eines Telegramms
+= Copy of a telegram
+An die Bank in Wuppertal, vom Professor. Zwei Stellen sind unleserlich, wie verwischt.
+= To the bank in Wuppertal, from the Professor. Two places are illegible, as if smudged.
+- Frau von Stetten
+= Mrs von Stetten
+- hier ein Fleck, dann „alles“
+= a smudge here, then “everything”
+- noch ein Fleck
+= another smudge
+- Sie merkt nichts
+= She won't notice
+
+@stelle teetisch ort=am_teetisch wenn=verhoer:v_adelheid
+# Das blaue Blatt
+= The blue sheet
+Ein Durchschlag aus dem Funkzelt. Zwei Flecken, beide länglich, beide genau so breit wie ein Wort. Verwischte Tinte ist sonst nicht so ordentlich.
+= A carbon copy from the radio tent. Two smudges, both oblong, both exactly as wide as a word. Smudged ink isn't usually so tidy.
++griff licht raetsel=r_telegramm gibt=si_telegramm_halb
+# Das Blatt gegen das Licht halten
+= Hold the sheet up to the light
+adelheid: Da sind ja Löcher! Zugeklebt! Wer macht denn so etwas?
+= But there are holes! Pasted over! Who would do a thing like that?
+@raetsel r_telegramm art=handgriff
+# Zwei Flecken
+= Two smudges
+Sind das wirklich Flecken? Nimm die Lampe und die Lupe.
+= Are those really smudges? Use the lamp and the magnifying glass.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ grundfarbe: "9db4c8"
++fund fleck_a was=fleck x=32 y=40 gross=1.4 farbe=5f7a94 sicht=lampe
+# Der erste Fleck
+= The first smudge
+Darunter ist das Blatt doppelt. Jemand hat ein Wort herausgeschnitten und von hinten ein Stück Durchschlagpapier dagegengeklebt.
+= The sheet is double underneath it. Somebody has cut out a word and pasted a piece of carbon copy paper behind the hole.
++fund fleck_b was=fleck x=68 y=58 gross=1.4 farbe=5f7a94 sicht=lampe
+# Der zweite Fleck
+= The second smudge
+Genauso. Ein langes Wort. Es fehlt sauber, mit vier geraden Kanten.
+= The same. A long word. It has been neatly removed, with four straight edges.
++fund kante was=kratzer x=76 y=30 gross=0.8 sicht=lupe gibt=f_zacken noetig=nein
+# Ein winziger Zacken
+= A tiny jag
+An einer Kante macht der Schnitt einen Hopser, kleiner als ein Sandkorn.
+= At one edge the cut makes a little hop, smaller than a grain of sand.
++ding was=stempel x=20 y=80
+„Funkzelt Tal des Mondes, vierter April.“ Vier Tage, bevor Miss Wren fuhr.
+= “Radio tent, Valley of the Moon, fourth of April.” Four days before Miss Wren left.
+? Gegen das Licht siehst du, wo das Papier doppelt liegt.
+= Against the light you can see where the paper is double.
+! Das ist kein verwischtes Telegramm. Das ist ein zerschnittenes. Jemand wollte, dass Adelheid den Rest selbst ergänzt.
+= This isn't a smudged telegram. It is a telegram that has been cut. Somebody wanted Adelheid to fill in the rest herself.
+@fakt si_telegramm_halb schrift bleibt
+# Das zerschnittene Telegramm
+= The cut telegram
+Vom Professor an Adelheids Bank. Zwei Wörter wurden herausgeschnitten und überklebt, damit es verwischt aussieht.
+= From the Professor to Adelheid's bank. Two words were cut out and pasted over to make it look smudged.
+- Frau von Stetten … alles … Sie merkt nichts.
+= Mrs von Stetten … everything … She won't notice.
+@fakt f_zacken ding amRand
+# Ein Zacken im Schnitt
+= A jag in the cut
+Die Schere, mit der die Wörter herausgeschnitten wurden, hat einen winzigen Fehler.
+= The scissors used to cut out the words have a tiny flaw.
+
+// ---------------------------------------------------------------- Lohn
+
+@ereignis e_idee wenn=raetsel:r_telegramm
+# Eine Baronin steht auf
+= A Baroness Gets Up
+Sie sitzt noch eine Weile da, das blaue Blatt auf den Knien. Draußen hustet jemand in der zweiten Reihe.
+= She goes on sitting there for a while, the blue sheet on her knees. Outside, somebody in the second row coughs.
+adelheid: Vier Löcher sind drei Tage Lohn. Nein. Warten Sie. Perlmutt ist mehr als Holz. Tragen Sie die Koffer hinaus.
+= Four holes are three days' wages. No. Wait. Mother-of-pearl is worth more than wood. Carry the suitcases outside.
+ich: Welche?
+= Which ones?
+adelheid: Alle!
+= All of them!
++wahl
+# Vorher fragt sie dich leise: „Sagen Sie ihnen, wer ich bin?“
+= First she asks you quietly: “Are you going to tell them who I am?”
+++option geheim gibt=g_si_adelheid_baronin
+# Für das ganze Lager bleiben Sie die Baronin.
+= For the whole camp, you are still the baroness.
+Sie richtet den Schleier. Dann nimmt sie ihn wieder ab und steckt ihn in die Tasche. „Bei der Arbeit stört er“, sagt sie.
+= She straightens her veil. Then she takes it off again and puts it in her pocket. “It gets in the way when I'm working,” she says.
+++option selbst gibt=g_si_adelheid_kuntze
+# Sagen Sie es selbst. Der Name ist gut.
+= Tell them yourself. It's a good name.
+Sie steigt auf einen Koffer. „Adele Kuntze!“, ruft sie über den Platz. „Knöpfe aller Art!“ Es ist die lauteste Vorstellung, die dieses Tal je gehört hat.
+= She climbs onto a suitcase. “Adele Kuntze!” she shouts across the square. “Buttons of every kind!” It is the loudest introduction this valley has ever heard.
+Es wird still. Dann hebt Hassan seinen Ärmel und zeigt ihr einen Knopf. Er ist mit rotem Garn angenäht.
+= It goes quiet. Then Hassan raises his sleeve and shows her a button. It has been sewn on with red thread.
+
+@stelle tafel_1 ort=15.5/14.5 wenn=ereignis:e_idee
+# Die lange Tafel, voller Knöpfe
+= The long table, full of buttons
+Vierzehn Koffer, aufgeklappt in einer Reihe. Es glitzert wie eine Schatzkammer. Es ist wohl auch eine.
+= Fourteen suitcases, open in a row. It glitters like a treasure chamber. It probably is one.
++griff zaehlen raetsel=r_lohn
+# Den Lohn ausrechnen
+= Work out the wages
+idris: Zwanzig Gräber, dreißig Träger, zehn Jungen.
+= Twenty diggers, thirty carriers, ten boys.
+adelheid: Ein Gräber drei Knöpfe, ein Träger zwei, ein Junge einen. Und jeder Knopf gilt. Darauf gebe ich mein Wort und meinen Laden.
+= Three buttons for a digger, two for a carrier, one for a boy. And every button counts. I give my word on it, and my shop.
+@raetsel r_lohn art=schloss
+# Knopfgeld
+= Button money
+Wie viele Knöpfe braucht ihr für sechzig Leute?
+= How many buttons do you need for sixty people?
+$ loesung: "130"
+? Zwanzig mal drei. Dreißig mal zwei. Zehn mal eins.
+= Twenty times three. Thirty times two. Ten times one.
+? Sechzig und sechzig und zehn.
+= Sixty and sixty and ten.
+! Nadia prüft die Rechnung und nickt. Dann holt sie ihren Stempel. „Ohne Stempel ist es kein Geld“, sagt sie.
+= Nadia checks the sum and nods. Then she fetches her stamp. “Without a stamp it isn't money,” she says.
+
+@ereignis e_lohn wenn=raetsel:r_lohn
+# Zahltag
+= Payday
+Es dauert zwei Stunden. Jeder tritt einzeln an die Tafel. Adelheid sucht aus, Nadia stempelt eine Karte dazu, und Yusuf verspricht über Funk einer Bank etwas, das er selbst nicht ganz versteht.
+= It takes two hours. They step up to the table one by one. Adelheid chooses, Nadia stamps a card to go with it, and Yusuf promises a bank something over the radio that he doesn't quite understand himself.
+„Ein Knopf, ein Tag. Eingelöst in Wuppertal oder hier, sobald der Lastwagen kommt.“ So steht es auf den Karten. Darunter ein Stempel, der Kairo gehört, und ein Name, der niemandem gehört hat und jetzt doch.
+= “One button, one day. To be redeemed in Wuppertal, or here as soon as the lorry arrives.” That is what it says on the cards. Below it is a stamp that belongs to Cairo, and a name that belonged to nobody and now does after all.
+Der letzte Junge bekommt den schönsten: blaues Glas mit einem goldenen Punkt. Er hält ihn gegen die Sonne und vergisst weiterzugehen.
+= The last boy gets the most beautiful one: blue glass with a golden dot. He holds it up to the sun and forgets to move on.
++personen adelheid=16.5/12.5 nadia=17.5/12.5 pip=15.5/15.5 idris=14.5/14.5 hassan=18.5/14.5 yusuf=am_funkgeraet
+
+@gespraech adelheid wenn=ereignis:e_lohn
+Ihre Ärmel sind hochgekrempelt. In ihrem Haar steckt eine Nadel, und sie summt.
+= Her sleeves are rolled up. There is a needle in her hair, and she is humming.
+adelheid: Der Nächste! Ach, Sie. Sie haben schon alle Knöpfe.
+= Next! Oh, it's you. You have all your buttons already.
++nichts
+adelheid: Später. Ich habe Kundschaft.
+= Later. I have customers.
+@gespraech nadia wenn=ereignis:e_lohn
+nadia: Einhundertdreißig Knöpfe, einhundertdreißig Stempel. Es ist die ehrlichste Währung, die ich je gestempelt habe.
+= One hundred and thirty buttons, one hundred and thirty stamps. It is the most honest currency I have ever stamped.
++nichts
+nadia: Kapitel neunzehn schreibt sich gerade von selbst.
+= Chapter nineteen is writing itself at the moment.
+@gespraech pip wenn=ereignis:e_lohn
+pip: Ich habe auch einen bekommen! Einen halben! Er war schon zerbrochen, sagt sie, da kann nichts mehr passieren!
+= I got one too! Half of one! It was broken already, she says, so nothing more can happen to it!
++nichts
+pip: Ich muss Karten tragen!
+= I have to carry cards!
+@gespraech idris wenn=ereignis:e_lohn
+idris: Heute gehen sechzig Leute nach Hause und erzählen von einer Königin. Sie war also doch hier.
+= Today sixty people will go home and tell stories about a queen. So she was here after all.
++nichts
+idris: Gleich. Erst die Jungen.
+= In a moment. The boys first.
+@gespraech hassan wenn=ereignis:e_lohn
+Er hält drei Knöpfe in der flachen Hand und sieht sehr zufrieden aus.
+= He is holding three buttons on the palm of his hand and looks very pleased.
+hassan: Gut.
+= Good.
+ich: Die Knöpfe oder der Tag?
+= The buttons or the day?
+hassan: Beide.
+= Both.
++nichts
+hassan: Später. Jetzt freue ich mich.
+= Later. Now I am being happy.
+
+@gespraech konrad wenn=ereignis:e_lohn
+konrad: Ich habe auch einen genommen. Ich weiß, ich werde anders bezahlt. Aber es ist ein sehr guter Knopf.
+= I took one too. I know I'm paid differently. But it is a very good button.
++nichts
+konrad: Nach der Schicht.
+= After my shift.
+@gespraech clara wenn=ereignis:e_lohn
+clara: Ich habe es gezeichnet. Alle sechzig. Er hätte sich so gefreut. Er hätte jedem Knopf Guten Tag gesagt.
+= I drew it. All sixty of them. He would have been so pleased. He would have said good day to every single button.
+Dann sieht sie auf das Blatt und legt schnell ein anderes darüber.
+= Then she looks at the sheet and quickly puts another one on top.
++nichts
+clara: Bitte nicht jetzt.
+= Please, not now.
+@gespraech harriet wenn=ereignis:e_lohn
+harriet: „Sechzig Mann, einhundertdreißig Knöpfe, ein Wort.“ Das ist die beste Zeile meines Lebens. Und ich habe versprochen, sie nicht zu drucken. Wem eigentlich?
+= “Sixty men, one hundred and thirty buttons, one promise.” That's the best line of my life. And I promised not to print it. Who did I promise, exactly?
++nichts
+harriet: Mir selbst. Furchtbar.
+= Myself. How awful.
+@gespraech yusuf wenn=ereignis:e_lohn
+yusuf: Die Bank fragt, was ein Knopf in Mark ist. Ich habe gesagt, das kommt auf den Mantel an.
+= The bank is asking what a button is worth in marks. I said that depends on the coat.
++nichts
+yusuf: Später, die Bank lacht noch.
+= Later, the bank is still laughing.
+
+@bericht wenn=ereignis:e_lohn
+# Dienstbuch, Freitag, zwölf Uhr
+= Notebook, Friday, twelve o'clock
+Die Baronin ist {wer}. Sie besitzt {geld}.
+= The baroness is {wer}. She owns {geld}.
+Nadias Drohung ist {drohung}. Der Krug Nummer vier wird von {brei} gehalten.
+= Nadia's threat is {drohung}. Jug number four is held together by {brei}.
+Das Telegramm an die Bank ist nicht verwischt. Es {telegramm}.
+= The telegram to the bank isn't smudged. It {telegramm}.
+? Auf dem Schild im Koffer steht ihr Beruf. Im Scheckheft steht ihr Vermögen.
+= Her profession is on the sign in the suitcase. Her fortune is in the cheque book.
+? Zwei Wörter fehlen im Telegramm, mit geraden Kanten.
+= Two words are missing from the telegram, with straight edges.
++liste wer wer=3
+- eine Spionin
+= a spy
+- die Schwester der Königin
+= the queen's sister
+- die Inhaberin eines Knopfladens
+= the owner of a button shop
++liste geld geld=1
+- elf Mark vierzig
+= eleven marks forty
+- drei Schlösser
+= three castles
+- eine Goldmine
+= a gold mine
++liste drohung drohung=2
+- ein Geständnis
+= a confession
+- ein Kapitel aus einem Roman
+= a chapter from a novel
+- ein altes Rezept
+= an old recipe
++liste brei brei=1
+- Haferbrei
+= porridge
+- roter Siegelmasse
+= red sealing paste
+- einem Fluch
+= a curse
++liste telegramm telegramm=3
+- stammt gar nicht vom Professor
+= isn't from the Professor at all
+- ist in Geheimschrift geschrieben
+= is written in code
+- wurde mit einer Schere zerschnitten
+= was cut up with a pair of scissors
+
+@ereignis e_brunnen wenn=bericht zu=am_brunnen
+# Was Hassan sagt
+= What Hassan says
+Die Reihen lösen sich auf. Am Brunnen trinken die Letzten, ehe sie ins Dorf gehen. Hassan steht bei Idris und zeigt zum Felsen hinüber. Er sagt etwas auf Arabisch, freundlich, wie man an einen gemeinsamen Ausflug erinnert.
+= The rows break up. At the well the last of them are drinking before they walk to the village. Hassan is standing with Idris, pointing across to the rock. He says something in Arabic, in a friendly way, as if recalling a trip they once took together.
+Idris legt ihm die Hand auf den Arm. Ein wenig zu schnell.
+= Idris lays a hand on his arm. A little too quickly.
+ich: Was hat er gesagt?
+= What did he say?
+Nadia ist neben dir stehen geblieben. Der Stempel an ihrer Kette dreht sich langsam.
+= Nadia has stopped beside you. The stamp on its chain is turning slowly.
+nadia: Er sagt, es sei traurig. Es sei so ein schöner kühler Platz gewesen. Schon im letzten Sommer.
+= He says it is sad. It was such a nice, cool place. Even last summer.
++personen idris=24.5/4.5 hassan=26.5/5.5 nadia=26.5/6.5
+
+@abspann
+Im letzten Sommer. Gefunden wurde das Grab vor zwei Wochen.
+= Last summer. The tomb was found two weeks ago.
+Du siehst zu Idris hinüber. Er sieht zurück, ruhig, mit den Händen auf dem Rücken. Dann nimmt er seinen Schal und zählt die Quasten, eine nach der anderen, als hätte er alle Zeit der Welt.
+= You look across at Idris. He looks back, calmly, his hands behind his back. Then he takes his scarf and counts the tassels, one after another, as if he had all the time in the world.

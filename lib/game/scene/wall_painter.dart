@@ -57,7 +57,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (r.floor == 'tiles' || r.floor == 'linoleum') return WandStil.kacheln;
   if (kulisse == 'motel') return WandStil.neon;
   if (kulisse == 'wueste' && r.floor != 'stone') return WandStil.zelt;
-  // Im Haus mit Garten ist nur der Keller gemauert; eine Halle mit Steinboden
+  // Im Haus mit Garten sind nur Keller und Zellen gemauert; eine Halle mit Steinboden
   // ist tapeziert wie die anderen Zimmer.
   if (const {'garten', 'moor', 'kleingarten', 'tannenhoehe'}.contains(kulisse) && !_keller.hasMatch(r.id)) return WandStil.tapete;
   if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || kulisse == 'hoehe' || r.floor == 'stone') return WandStil.stein;
@@ -65,7 +65,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
 }
 
 final _glashaus = RegExp('gew(ae|ä)chshaus|glashaus|wintergarten|greenhouse|conservatory');
-final _keller = RegExp('keller|cellar|gruft|crypt|gew(oe|ö)lbe');
+final _keller = RegExp('keller|cellar|gruft|crypt|gew(oe|ö)lbe|zelle|gefaengnis');
 
 /// Eine Wandkachel (`#` oder `W`).
 class WallInfo {

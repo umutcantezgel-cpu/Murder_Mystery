@@ -1,0 +1,1596 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_04",
+ "akte": "schlosskeller",
+ "nr": 4,
+ "titel": "Miete: null Euro",
+ "untertitel": "Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.",
+ "minuten": 50,
+ "start": "west_bogen",
+ "zeit": "nacht",
+ "braucht": [
+  "f_can_frei",
+  "f_ablauf",
+  "f_tatort",
+  "f_wachs"
+ ],
+ "nimmt": [
+  "f_quittung",
+  "f_essen",
+  "f_plan",
+  "f_streit_olli",
+  "f_splitter",
+  "f_samt",
+  "f_weich",
+  "f_schluessel_hier",
+  "f_handschuh",
+  "f_olli_satz"
+ ],
+ "ende": [
+  "ereignis:handschuh"
+ ],
+ "vorspann": [
+  "Zwei Uhr nachts. Es gibt Linsensuppe. Neunzehn Löffel klappern, und für ein paar Minuten klingt der Keller wieder wie ein Fest.",
+  "Nur Ahmet isst nicht. Er füllt nach, er wischt ab, er lobt die Suppe, die er nicht probiert hat.",
+  "Immer wenn jemand Richtung Kamin geht, geht er mit."
+ ],
+ "abspann": [
+  "Achtzehn Leute haben für diesen Abend zu viel bezahlt, und der neunzehnte am meisten.",
+  "Du streichst Ahmet von deiner Liste. Dann streichst du Can noch einmal durch, weil es so ein gutes Gefühl war.",
+  "Hinter dir wird es laut. Es ist die Sorte laut, bei der niemand mehr zuhört."
+ ],
+ "personen": {
+  "ahmet": [
+   3.5,
+   10.5
+  ],
+  "meryem": "am_kamin",
+  "leyla": "am_rechten_buffet",
+  "murat": "theke_ostende",
+  "aylin": "ost_tafel_west",
+  "johanna": "ost_tafel_ost",
+  "enes": "hinter_theke_mitte",
+  "schneider": "hinter_theke_west",
+  "serkan": [
+   11.5,
+   10.5
+  ],
+  "tugba": "an_der_wandtafel",
+  "fatma": [
+   13.5,
+   14.5
+  ],
+  "emine": [
+   13.5,
+   15.5
+  ],
+  "can": "ost_bank",
+  "zeynep": [
+   24.5,
+   14.5
+  ],
+  "olli": "west_bank_sued",
+  "kaan": [
+   4.5,
+   18.5
+  ],
+  "tim": "am_sicherungskasten",
+  "baran": "unter_notausgang",
+  "hakan": "saalmitte",
+  "selin": [
+   16.5,
+   15.5
+  ],
+  "dilara": [
+   13.5,
+   16.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_umschlag",
+   "titel": "Ein brauner Umschlag",
+   "text": "Er lag im Ascheneimer, unter drei Händen Asche. In runder Schrift steht darauf: Miete Schlosskeller. Er ist leer. Auf der Rückseite ist nur ein langer Knick. Kein Wachs, kein Fleck.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_geheimzettel",
+   "titel": "Ein Zettel in Geheimschrift",
+   "text": "Er klebte innen im Umschlag. Buchstabensalat, aber ordentlicher Buchstabensalat. Jemand hat darunter ein kleines Fahrrad gemalt.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_kinderschrift",
+   "titel": "Die Geheimschrift der Sieben",
+   "text": "Lejla und Ahmet haben sie als Kinder erfunden. Man verschiebt jeden Buchstaben. Um wie viele, das war leicht zu merken: so viele, wie sie damals alt waren.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_rad",
+   "titel": "Ahmet hat sein Fahrrad verkauft",
+   "text": "Der Zettel sagt es: Am Freitag hat er sein Rennrad verkauft, und das Geld reicht genau. Er ist heute mit dem Bus gekommen. Lejla hat sich schon gewundert.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_lejla_umschlag",
+   "titel": "Drei Minuten vor zwölf",
+   "text": "Lejla sah, wie Ahmet mit einem dicken Umschlag hinter die Theke schlüpfte. Servietten waren das nicht. Die lagen vor ihm auf dem Buffet.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_foto",
+   "titel": "Joannas Foto von neun vor zwölf",
+   "text": "Vorn streiten Herr Schneider und Ahmet. Ahmet hält einen dicken Umschlag vor der Brust. Im Hintergrund kommt Fatma aus dem Durchgang. Ihre Tasche hängt schwer, und auf ihrem Mantel glitzert etwas.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_drohung",
+   "titel": "„Um zwölf sag ich es allen“",
+   "text": "Herr Schneider hatte erfahren, dass die Gäste Miete gezahlt haben. Er gab Ahmet Zeit bis Mitternacht. Dann wollte er selbst sagen, was der Keller gekostet hat: nichts.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_liste",
+   "titel": "Aylins Liste",
+   "text": "Achtzehn Namen, achtzehn Häkchen, je hundertfünfzig Euro. Hinter einem Namen steht das Häkchen in anderer Schrift.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Tugba, Sibel, Lejla, Emine: bezahlt",
+    "Olli, Wojtek, Can, Zeynep: bezahlt",
+    "Tim, Baran, Damir, Hana, Pawel: bezahlt",
+    "Joanna, Serkan, Azra, Aylin: bezahlt",
+    "Fatma: bezahlt, in Ahmets Schrift"
+   ]
+  },
+  {
+   "id": "f_fatma_frei",
+   "titel": "Ahmet zahlte für Fatma",
+   "text": "Fatma hatte das Geld nicht. Ahmet hat gesagt, bei ihr sei das ein Versehen. Dann hat er ihren Anteil selbst dazugelegt und ein Häkchen gemacht.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_rechnung",
+   "titel": "Mareks Rechnung",
+   "text": "Auf dem Klemmbrett, mit Fettfleck. Marek hat an zwei Stellen ein Ausrufezeichen gemacht.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Bestellt am Montag, zwei Uhr siebzehn nachts!",
+    "Vierzig Gedecke statt zwanzig: achtzehnhundert Euro mehr",
+    "Torte mit drei Stockwerken statt einem: neunhundert Euro mehr!",
+    "Zahlbar am Montag, in Scheinen"
+   ]
+  },
+  {
+   "id": "f_summe",
+   "titel": "Zweitausendsiebenhundert",
+   "text": "Achtzehn mal hundertfünfzig Euro sind genau so viel, wie der Tippfehler gekostet hat. Die Miete war nie Miete. Sie war ein Tippfehler.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_namen",
+   "titel": "Achtzehn kleine Umschläge",
+   "text": "In der Geldkassette liegen achtzehn Briefumschläge mit Namen. In jedem stecken hundertfünfzig Euro und ein Zettel: „Tut mir leid. Erklärung folgt. Vielleicht.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_ahmet_alibi",
+   "titel": "Damirs Arm",
+   "text": "Beim Knall duckte sich Ahmet neben Damir hinter die Theke. Er hielt Damirs Arm fest, bis das Licht anging. Damir hat noch den Abdruck.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ahmet_wahr",
+   "titel": "Ahmets Geständnis",
+   "text": "Er hatte sich vertippt und schämte sich. Darum erfand er eine Miete. Dann verkaufte er sein Fahrrad, um alles zurückzugeben. Er wollte Herrn Schneider nur um einen Tag Aufschub bitten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ahmet_frei",
+   "titel": "Ahmet hat nicht zugeschlagen",
+   "text": "Er hockte bei Damir, als es schepperte, und auf seinem Umschlag ist kein Tropfen Wachs. Er hatte einen Grund, aber keine freie Hand.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_zwei_nachrichten",
+   "titel": "Erst die Keule, dann das Pflaster",
+   "text": "Herr Schneider schreibt in der Gruppe zum Adventsmarkt immer zwei Nachrichten hintereinander. Die erste ist schrecklich, die zweite ist nett. Ahmet sagt: „Man muss immer auf die zweite warten.“",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_block",
+   "titel": "Der Quittungsblock",
+   "text": "Auf dem obersten Blatt hat sich eine Zeile durchgedrückt: Vitrine, eine Scheibe, zahle ich selbst. Darunter ist ein Strich, so fest gezogen, dass das Papier fast gerissen ist.",
+   "art": "ding",
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "asche",
+   "ort": [
+    2.5,
+    14.5
+   ],
+   "titel": "Der Ascheneimer",
+   "text": [
+    "Ein Blecheimer, randvoll. Oben ist die Asche glatt gestrichen, mit fünf Fingern. Ahmet steht plötzlich neben dir und fragt, ob du noch Suppe möchtest."
+   ],
+   "handgriffe": [
+    {
+     "id": "wuehlen",
+     "text": "Mit der Kohlenzange hineingreifen",
+     "zeilen": [
+      "Ahmet sagt sehr leise „Ach“. Du ziehst einen braunen Umschlag heraus und klopfst ihn ab. Danach seht ihr beide aus wie Schornsteinfeger."
+     ],
+     "gibt": [
+      "f_umschlag",
+      "f_geheimzettel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geheim",
+   "ort": "west_tafel_sued",
+   "titel": "Ein freier Platz an der Tafel",
+   "text": [
+    "Du legst den Zettel neben deinen Suppenteller. Buchstaben gibt es heute auch in der Suppe, aber die hier haben ein System."
+   ],
+   "wenn": [
+    "f_geheimzettel"
+   ],
+   "handgriffe": [
+    {
+     "id": "entziffern",
+     "text": "Den Zettel entziffern",
+     "zeilen": [
+      "Sechs Wörter und ein kleines Fahrrad. Du siehst zu Ahmet hinüber. Er trägt Turnschuhe mit abgeschabten Kappen, wie jemand, der viel Rad fährt."
+     ],
+     "raetsel": "r_geheim"
+    }
+   ]
+  },
+  {
+   "id": "kassette",
+   "ort": "hinter_rechtem_buffet",
+   "titel": "Eine Geldkassette unter dem Tisch",
+   "text": [
+    "Sie steht hinter dem Tischtuch, zwischen zwei Suppentöpfen. Grün, verbeult, mit vier Zahlenrädchen. Daran klebt ein Zettel in runder Schrift: „Die Summe, die mich nachts weckt.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "oeffnen",
+     "text": "Die vier Rädchen einstellen",
+     "zeilen": [
+      "Der Deckel springt auf. Du hast mit Geldbündeln gerechnet. Du findest Briefumschläge mit Blümchen."
+     ],
+     "gibt": [
+      "f_namen"
+     ],
+     "raetsel": "r_kassette"
+    }
+   ]
+  },
+  {
+   "id": "klemmbrett",
+   "ort": [
+    18.5,
+    10.5
+   ],
+   "titel": "Mareks Klemmbrett",
+   "text": [
+    "Es hängt an einem Haken neben der Theke. Marek schreibt alles auf, auch die Uhrzeit, zu der Leute bestellen."
+   ],
+   "gibt": [
+    "f_rechnung"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "torte4",
+   "ort": "vorrat_mitte",
+   "titel": "Die Mitternachtstorte",
+   "text": [
+    "Drei Stockwerke. Jetzt, wo du es weißt, siehst du es: Die unteren zwei sind nur mit Zuckerguss angeklebt, als hätte jemand sehr spät dazu Ja gesagt."
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen4",
+     "text": "Die Stücke im Kopf zählen",
+     "zeilen": [
+      "Siebzig, vielleicht achtzig Stücke. Für einundzwanzig Leute. Du beschließt, der Sache persönlich nachzugehen, sobald der Fall gelöst ist."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quittungsblock",
+   "ort": [
+    12.5,
+    8.5
+   ],
+   "titel": "Herrn Schneiders Quittungsblock",
+   "text": [
+    "Er liegt neben der Spüle, mit einem Bleistiftstummel an einer Schnur. Das oberste Blatt ist leer, aber nicht ganz."
+   ],
+   "gibt": [
+    "f_block"
+   ],
+   "handgriffe": [
+    {
+     "id": "schraffieren",
+     "text": "Mit dem Bleistift vorsichtig darüberreiben",
+     "zeilen": [
+      "Weiße Buchstaben tauchen auf. Herr Schneider sieht dir zu und sagt nichts. Seine Ohren werden rot."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kerzen4",
+   "ort": "an_anrichte",
+   "titel": "Der Griff des Kerzenständers",
+   "text": [
+    "Du hältst den braunen Umschlag neben das rote Wachs. Wer den Ständer gepackt hat, bekam Tropfen auf alles, was er in der Hand hielt. Der Umschlag ist sauber."
+   ],
+   "handgriffe": [
+    {
+     "id": "tropfen",
+     "text": "Selbst einmal ausholen, ganz langsam",
+     "zeilen": [
+      "Du hebst den Ständer über die Schulter. Etwas Rotes rieselt dir auf den Ärmel. Es sind Krümel, aber jetzt weißt du, wo es hinfällt: auf den eigenen Arm und auf alles darunter."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teekocher4",
+   "ort": [
+    16.5,
+    8.5
+   ],
+   "titel": "Hinter der Theke, auf Kniehöhe",
+   "text": [
+    "Hier haben zwei Leute gehockt. Man sieht es am Staub: ein breiter Abdruck, ein schmaler, ganz dicht nebeneinander."
+   ],
+   "handgriffe": [
+    {
+     "id": "hocken",
+     "text": "Dich dazuhocken",
+     "zeilen": [
+      "Von hier sieht man nur Knie. Aber man hört jeden Schritt vor der Anrichte. Wer hier saß, konnte nicht zugleich dort stehen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bus",
+   "ort": "im_windfang",
+   "titel": "Der Windfang",
+   "text": [
+    "Am Haken neben Serkans Liste mit den Fahrzeiten hängt ein Fahrradhelm. Daran klebt ein Zettel: „Zu verschenken.“ Die Schrift ist rund."
+   ],
+   "handgriffe": [
+    {
+     "id": "helm",
+     "text": "Den Helm ansehen",
+     "zeilen": [
+      "Gut gepflegt, neue Riemen, innen ein Name: Ahmet. Niemand verschenkt so einen Helm, wenn er das Rad noch hat."
+     ],
+     "gibt": [
+      "m_radhelm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mappe",
+   "ort": [
+    21.5,
+    14.5
+   ],
+   "titel": "Aylins Ledermappe",
+   "text": [
+    "Sie liegt offen neben dem Suppenteller. Aylin hat die Belege nach Datum sortiert und nach Traurigkeit."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "wandtafel4",
+   "ort": [
+    25.5,
+    10.5
+   ],
+   "titel": "Tugbas neuer Plan",
+   "text": [
+    "Punkt eins: Suppe. Punkt zwei: nicht streiten. Punkt drei ist durchgestrichen. Darunter steht: Doch streiten, aber leise."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "vitrine4",
+   "ort": "an_der_vitrine",
+   "titel": "Die Schauvitrine",
+   "text": [
+    "Das Samttuch liegt noch immer glatt über der Schatulle. Azra war vorhin hier und hat lange davorgestanden. „Komisch“, hat sie gesagt. „Ich hatte sie höher in Erinnerung.“"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "foto",
+   "ort": "ost_tafel_kopf",
+   "titel": "Joannas Handy auf der Tafel",
+   "text": [
+    "Das Bild ist ein wenig schief und sehr lebendig. Man hört Herrn Schneider fast."
+   ],
+   "wenn": [
+    "f_foto"
+   ],
+   "handgriffe": [
+    {
+     "id": "vergroessern",
+     "text": "Das Bild vergrößern",
+     "zeilen": [
+      "Je näher man kommt, desto weniger geht es um Ahmet."
+     ],
+     "raetsel": "r_foto"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Suppe? Nein? Brot? Ein Kissen? Ich kann auch einfach weggehen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ahmet_asche",
+     "frage": "Hast du etwas in den Ascheneimer geworfen?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Ich? Asche. In den Eimer gehört ja Asche. Dafür ist er da."
+      }
+     ]
+    },
+    {
+     "id": "ahmet_gruppe",
+     "frage": "Wie ist Herr Schneider sonst so, wenn ihr zusammenarbeitet?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Streng! Aber gut. In unserer Gruppe schreibt er immer zwei Nachrichten. Erst die Keule. Und wenn man gerade kündigen will, kommt das Pflaster."
+      },
+      {
+       "wer": "ahmet",
+       "text": "„Das Plakat ist zu bunt.“ Pause. „Lasst es so, die Leute brauchen Farbe.“ Man muss immer auf die zweite warten."
+      },
+      "Für einen Moment ist er wieder der Ahmet von neun Uhr."
+     ],
+     "gibt": [
+      "f_zwei_nachrichten"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_umschlag"
+     ],
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Das ist Altpapier. Das ist ganz altes Papier. Können wir das vielleicht im Sitzen besprechen?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Sehe ich so aus, wenn ich mich verteidige? Ich sehe aus wie ein Hähnchen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Dazu fällt mir gerade gar nichts ein. Wirklich, mein Kopf ist leer wie, also, sehr leer."
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Ich habe ihm nichts gesagt. Er lächelt mich trotzdem so an."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Das hat nicht in der Asche gelegen."
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Iss. Dann frag."
+    }
+   ],
+   "themen": [
+    {
+     "id": "leyla_theke",
+     "frage": "Hast du kurz vor zwölf etwas gesehen, hier am Buffet?",
+     "zeilen": [
+      "Sie rührt länger, als die Suppe es braucht.",
+      {
+       "wer": "leyla",
+       "text": "Ahmet. Er ist hinter die Theke gehuscht, mit einem dicken Umschlag. Ich habe gefragt, was er sucht. Servietten, hat er gesagt. Die Servietten lagen vor ihm."
+      },
+      {
+       "wer": "leyla",
+       "text": "Er ist mein Cousin. Ich sage dir das nicht, weil ich ihm nicht traue. Ich sage es dir, weil er mir nicht traut."
+      }
+     ],
+     "gibt": [
+      "f_lejla_umschlag"
+     ]
+    },
+    {
+     "id": "leyla_rad",
+     "frage": "Wie ist Ahmet heute hergekommen?",
+     "zeilen": [
+      {
+       "wer": "leyla",
+       "text": "Mit dem Bus! Ahmet fährt bei Schnee Rad. Er ist mit dem Rad zu seiner eigenen Abschlussfeier gefahren. Ich habe gedacht, es ist kaputt."
+      }
+     ],
+     "wenn": [
+      "f_geheimzettel|m_radhelm"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_geheimzettel"
+     ],
+     "zeilen": [
+      "Sie legt den Löffel weg. Dann lacht sie, und dann lacht sie nicht mehr.",
+      {
+       "wer": "leyla",
+       "text": "Unsere Geheimschrift. Die haben wir erfunden, damit meine Mutter nicht liest, wo die Kekse sind. Man verschiebt die Buchstaben. Um so viele, wie wir alt waren. Wir waren sieben."
+      },
+      {
+       "wer": "leyla",
+       "text": "Lies es mir nicht vor. Er soll es mir selbst sagen."
+      }
+     ],
+     "gibt": [
+      "f_kinderschrift"
+     ]
+    },
+    {
+     "fakt": [
+      "f_rechnung"
+     ],
+     "zeilen": [
+      {
+       "wer": "leyla",
+       "text": "Drei Stockwerke. Ich habe mich schon gefragt, wer hier heiratet."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Das kommt mir nicht in die Suppe."
+    }
+   ]
+  },
+  {
+   "person": "murat",
+   "gruss": [
+    {
+     "wer": "murat",
+     "text": "Die Suppe geht aufs Haus. Alles andere geht auf eine sehr lange Rechnung."
+    }
+   ],
+   "themen": [
+    {
+     "id": "murat_bestellung",
+     "frage": "Wer hat bei dir bestellt?",
+     "zeilen": [
+      {
+       "wer": "murat",
+       "text": "Eine Nachricht, nachts um kurz nach zwei. Vierzig Gedecke, drei Stockwerke, danke, Zwinkersmiley. Ich habe noch gefragt: Sicher? Da kam ein Daumen."
+      },
+      {
+       "wer": "murat",
+       "text": "Am nächsten Tag hat er angerufen und wollte ändern. Da waren die Linsen schon im Wasser. Linsen kann man nicht zurückrufen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_summe"
+     ],
+     "zeilen": [
+      {
+       "wer": "murat",
+       "text": "Das passt genau. Er hat es mir für Montag versprochen, in Scheinen. Ich habe gesagt: Junge, lass dir Zeit. Er hat gesagt: Zeit ist das Einzige, was ich nicht habe."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "murat",
+     "text": "Dafür kenne ich kein Rezept."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    "Sie hat ihren Löffel genau parallel zum Teller gelegt.",
+    {
+     "wer": "aylin",
+     "text": "Ich möchte nicht, dass Sie denken, ich hätte Freude daran."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aylin_liste",
+     "frage": "Sie haben mitgeschrieben, wer Miete gezahlt hat?",
+     "zeilen": [
+      {
+       "wer": "aylin",
+       "text": "Achtzehn Personen, je hundertfünfzig Euro. Marek ist Dienstleister, und Ahmet hat kassiert. Ich prüfe Kassen, seit ich vierzehn bin. Beim Schulkiosk fing es an."
+      }
+     ],
+     "gibt": [
+      "f_liste"
+     ]
+    },
+    {
+     "id": "aylin_haekchen",
+     "frage": "Bei Fatma ist das Häkchen anders.",
+     "zeilen": [
+      {
+       "wer": "aylin",
+       "text": "Das ist Ahmets Schrift. Fatma hatte das Geld nicht. Er hat ihr gesagt, bei ihr sei es ein Versehen. Dann hat er ihren Anteil in den Umschlag gelegt, aus seiner eigenen Tasche. Er dachte, ich sehe es nicht."
+      },
+      {
+       "wer": "aylin",
+       "text": "So sieht kein Betrüger aus. Das ist es ja. Ich verstehe die Buchung nicht."
+      }
+     ],
+     "gibt": [
+      "f_fatma_frei"
+     ],
+     "wenn": [
+      "f_liste"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_quittung"
+     ],
+     "zeilen": [
+      {
+       "wer": "aylin",
+       "text": "Null Euro. Ich hätte ihn gern unter vier Augen gefragt. Aber er weicht mir aus, seit halb elf."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_summe"
+     ],
+     "zeilen": [
+      {
+       "wer": "aylin",
+       "text": "Zweitausendsiebenhundert. Auf den Euro. Dann ist es keine Unterschlagung. Es ist eine sehr schlechte Idee mit sehr sauberer Buchführung."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Dafür habe ich keine Spalte."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Ich habe den ganzen Abend durchgesehen. Vierhundert Bilder. Auf dreihundert davon isst jemand."
+    }
+   ],
+   "themen": [
+    {
+     "id": "johanna_bild",
+     "frage": "Ist auf einem davon Herr Schneider?",
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Das letzte, bevor mein Handy in den Korb musste. Neun vor zwölf. Er und Ahmet an der Theke. Ich fand die Hände so gut."
+      },
+      "Sie legt das Handy auf die Tafel, damit du es in Ruhe ansehen kannst."
+     ],
+     "gibt": [
+      "f_foto"
+     ]
+    },
+    {
+     "id": "johanna_gehoert4",
+     "frage": "Hast du auch gehört, worum es ging?",
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Er hat gesagt: Um zwölf sag ich allen, was der Keller gekostet hat. Und Ahmet hat gesagt: Bitte nicht heute. Zweimal."
+      }
+     ],
+     "gibt": [
+      "f_drohung"
+     ],
+     "wenn": [
+      "f_foto"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Da ist nichts drauf. Ich meine: nichts, was man sieht."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Schau mal. Mein Arm. Vier Finger und ein Daumen. Das wird noch blau."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enes_arm",
+     "frage": "Wer hat dich da festgehalten?",
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Ahmet! Es knallt, ich ducke mich, er duckt sich, und dann hat er meinen Arm. Und er lässt nicht los. Es schreit, es scheppert, er lässt nicht los. Erst beim Licht. Da hat er gesagt: Entschuldigung, ich dachte, du bist die Theke."
+      }
+     ],
+     "gibt": [
+      "f_ahmet_alibi"
+     ]
+    },
+    {
+     "id": "enes_andere_hand",
+     "frage": "Und seine andere Hand?",
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Da war etwas Raschelndes drin. Papier. Er hat es an sich gedrückt wie ein Baby."
+      }
+     ],
+     "wenn": [
+      "thema:enes_arm"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Soll ich dir das in Tee einweichen?"
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    {
+     "wer": "schneider",
+     "text": "Die Suppe ist gut. Sagen Sie das keinem."
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_miete4",
+     "frage": "Was hat der Keller wirklich gekostet?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Nichts! Null! Das habe ich doch aufgeschrieben! Die jungen Leute machen den Adventsmarkt, umsonst, jedes Wochenende. Da nehme ich doch keine Miete!"
+      },
+      {
+       "wer": "schneider",
+       "text": "Und dann höre ich, dass sie welche bezahlt haben. An meinem Namen vorbei! Ich habe ihm gesagt: Bis zwölf sagst du es ihnen. Sonst mache ich es."
+      }
+     ]
+    },
+    {
+     "id": "schneider_warum4",
+     "frage": "Er hat sich vertippt und sich geschämt.",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Vertippt. Das ist alles? Warum sagt der Junge das nicht?"
+      },
+      {
+       "wer": "ich",
+       "text": "Vielleicht hat er auf Ihre zweite Nachricht gewartet."
+      },
+      "Herr Schneider sieht dich lange an. Dann sieht er in seine Suppe."
+     ],
+     "wenn": [
+      "thema:schneider_miete4",
+      "f_summe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_block"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Das ist privat. Eine Scheibe kostet nicht die Welt. Die kleine Sibel hat geweint."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Fragen Sie jemanden mit weniger Kopf. Mit weniger Kopfschmerzen, meine ich."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Er hat zwei Teller gegessen. Damit ist er offiziell gesund."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rad"
+     ],
+     "zeilen": [
+      {
+       "wer": "serkan",
+       "text": "Darum hat er mich gefragt, ob ich ihn morgen mitnehme. Ich habe noch gelacht. Mensch."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Kein Fall für den Rettungswagen."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Vor ihr steht ein voller Teller. Sie hat mit dem Löffel ein Muster in die Suppe gezeichnet."
+   ],
+   "themen": [
+    {
+     "id": "fatma_geld",
+     "frage": "Ahmet hat deine Miete bezahlt.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Er hat gesagt, das war ein Versehen. Dass ich nicht zahlen muss."
+      },
+      "Sie legt den Löffel hin.",
+      {
+       "wer": "fatma",
+       "text": "Alle sind so nett zu mir. Das macht es viel schlimmer."
+      },
+      {
+       "wer": "ich",
+       "text": "Was macht es schlimmer?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Nichts. Dass ich keinen Hunger habe."
+      }
+     ],
+     "wenn": [
+      "f_fatma_frei"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_foto"
+     ],
+     "zeilen": [
+      "Sie sieht das Bild an. Dann streicht sie ihren Mantel glatt, ganz langsam, von oben nach unten.",
+      {
+       "wer": "fatma",
+       "text": "Ich war auf der Toilette. Es ist kalt da oben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Ich weiß nicht. Entschuldigung."
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    {
+     "wer": "emine",
+     "text": "Weißt du, was ich meinen Kindern sage? Ein Fehler wird nicht größer, wenn man ihn zeigt. Er wird nur sichtbar."
+    },
+    "Sie sagt es zu dir. Aber sie sieht dabei Fatma an."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Das schaue ich mir morgen an. Mit einem Rotstift."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Ich bin frei! Unschuldig! Darf ich das auf ein Plakat drucken?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_zwei_nachrichten"
+     ],
+     "zeilen": [
+      "Er will lachen. Es kommt keins.",
+      {
+       "wer": "can",
+       "text": "Die zweite Nachricht. Ja. Stimmt. Die kommt immer. Ich geh mal, äh, Zeynep braucht mich."
+      },
+      "Zeynep sitzt einen Meter weiter und schläft fast."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Da bin ich raus. Offiziell."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Halbzeit. Trink was."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Nicht mein Spielfeld."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Wojtek schläft an meiner Schulter. Ich darf mich nicht bewegen. Frag leise."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rad"
+     ],
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Das blaue? Das hat er seit der Schule. Er hat dem einen Namen gegeben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Pssst."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Hoffnung hält. Also die Sicherung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Das ist analog. Da bin ich raus."
+    }
+   ]
+  },
+  {
+   "person": "baran",
+   "gruss": [
+    {
+     "wer": "baran",
+     "text": "Ich spiele jetzt Suppenmusik. Ganz sanft. Mit viel Karotte."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "baran",
+     "text": "Klingt nach Problemen in Moll."
+    }
+   ]
+  },
+  {
+   "person": "hakan",
+   "gruss": [
+    {
+     "wer": "hakan",
+     "text": "Ich habe Aylin und Ahmet nebeneinandergesetzt. Es war ein Fehler. Sie haben beide sehr höflich geschwiegen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hakan",
+     "text": "Das hat zwei Seiten. Vielleicht drei."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ich esse mit dem Rücken zur Wand. Reine Vorsicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Solange es nicht leuchtet, ist es mir recht."
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Ich war kurz im Turm. Irgendetwas ist anders an der Vitrine. Ich komme noch darauf."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_samt"
+     ],
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Das Tuch! Natürlich. Man legt Messing doch nicht unter Samt. Das zieht Feuchtigkeit. Herr Schneider würde das nie tun."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Gebrauchsspuren. Mehr sehe ich nicht."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Alle essen, keiner schreit. Das war Punkt eins. Ich mache ein Häkchen. Endlich ein Häkchen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Ist das dringend oder nur wichtig?"
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_ahmet",
+   "person": "ahmet",
+   "titel": "Ahmet und die Vier",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ahmet",
+       "text": "Ich sage gleich zu Anfang: Ich bin sehr schlecht in so etwas. Ich schwitze auch, wenn ich unschuldig bin."
+      }
+     ],
+     "hilfe": "Er sagt, er habe Servietten gesucht. Seine Cousine hat etwas anderes gesehen.",
+     "behauptungen": [
+      {
+       "text": "Ich habe hinter der Theke nur Servietten gesucht.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Man kann nie genug Servietten haben. Das ist mein Motto. Seit heute."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Du hattest einen dicken Umschlag dabei. Und die Servietten lagen vor dir auf dem Buffet."
+        },
+        {
+         "wer": "ahmet",
+         "text": "Lejla. Sie sieht alles. Sie hat auch damals die Kekse gesehen."
+        }
+       ],
+       "bricht": [
+        "f_lejla_umschlag",
+        "f_foto"
+       ]
+      },
+      {
+       "text": "Herr Schneider und ich verstehen uns gut.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Er brüllt, und ich nicke. Das ist eine sehr stabile Beziehung."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Im Dunkeln habe ich mich an Damir festgehalten.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Ich habe Angst im Dunkeln. Schreib das bitte klein."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ahmet",
+       "text": "Gut. Es war ein Umschlag. Mit der Miete. Es ist nichts dabei."
+      }
+     ],
+     "hilfe": "Er sagt, die Miete sei für die Stiftung. Aylin hat einen Zettel dazu, und eine Rechnung gibt es auch.",
+     "behauptungen": [
+      {
+       "text": "Das Geld war die Miete für die Stiftung.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "So ein Schloss ist teuer. Die Heizung. Also, die nicht vorhandene Heizung."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Der Keller hat null Euro gekostet. Zweitausendsiebenhundert Euro, das ist Mareks Rechnung. Zwanzig Gedecke und zwei Stockwerke Torte zu viel."
+        },
+        {
+         "wer": "ahmet",
+         "text": "Es war zwei Uhr nachts. Ich war so müde. Ich habe eine Vier getippt statt einer Zwei. Und dann war da ein Smiley, und ich dachte, der meint die Torte."
+        }
+       ],
+       "bricht": [
+        "f_quittung",
+        "f_summe"
+       ]
+      },
+      {
+       "text": "Ich wollte es allen erklären. Wirklich.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Am Mittwoch. Dann am Donnerstag. Dann haben alle gesagt: Ahmet, du hast das so toll organisiert. Und dann ging es nicht mehr."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Aylin schaut mich seit Stunden so traurig an.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Wenn sie wütend wäre, könnte ich mich verteidigen. Aber sie ist enttäuscht. Und sie hat recht, auf zwei Stellen hinter dem Komma."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ahmet",
+       "text": "Jetzt weißt du es. Ich habe meine Freunde bestohlen. Für Suppe."
+      }
+     ],
+     "hilfe": "Er hält sich für einen Betrüger. In der Kassette liegt der Gegenbeweis.",
+     "behauptungen": [
+      {
+       "text": "Ich bin ein Dieb.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Man darf es ruhig aussprechen. Dieb. Es klingt furchtbar. Es ist so kurz."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Diebe schreiben keine achtzehn Umschläge mit Blümchen. Und Diebe verkaufen nicht ihr Fahrrad."
+        },
+        {
+         "wer": "ahmet",
+         "text": "Du hast Blitz gefunden? Also, den Zettel? Blitz ist jetzt bei einem Zahnarzt. Er fährt ihn nur sonntags. Ich darf nicht daran denken."
+        }
+       ],
+       "bricht": [
+        "f_namen",
+        "f_rad"
+       ]
+      },
+      {
+       "text": "Ich wollte Herrn Schneider nur um einen Tag bitten.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Morgen hätte jeder seinen Umschlag bekommen. Einen Tag! Ich stand schon hinter der Theke. Ich hatte den Satz fertig. Und dann war es dunkel."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Umschlag habe ich versteckt, weil ich dachte, jetzt glaubt mir keiner mehr.",
+       "mehr": [
+        {
+         "wer": "ahmet",
+         "text": "Er liegt da, alle stehen herum, und ich habe zweitausendsiebenhundert Euro in der Hand. Wie sieht das denn aus? Es sieht aus wie ein Film."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_umschlag",
+    "f_lejla_umschlag",
+    "f_namen",
+    "f_rad"
+   ],
+   "gibt": [
+    "f_ahmet_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "ahmet",
+     "text": "Das verstehe ich nicht, aber ich fühle mich trotzdem schuldig."
+    },
+    {
+     "wer": "ahmet",
+     "text": "Nein, das war ausnahmsweise nicht ich."
+    }
+   ],
+   "abbruch": [
+    "Ahmet hat sich verschluckt. Lejla klopft ihm auf den Rücken, etwas fester als nötig. Dann beginnt ihr noch einmal."
+   ],
+   "ende": [
+    "Ahmet atmet aus, als hätte er seit Mittwoch die Luft angehalten.",
+    {
+     "wer": "ahmet",
+     "text": "Was mache ich denn jetzt?"
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_geheim",
+   "art": "scheibe",
+   "titel": "Buchstabensalat mit System",
+   "text": [
+    "Jeder Buchstabe ist um gleich viele Plätze verschoben. Um wie viele, das wissen nur zwei Kinder von damals."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_rad"
+   ],
+   "schluessel": 7,
+   "klartext": "FAHRRAD VERKAUFT ES REICHT GENAU"
+  },
+  {
+   "id": "r_kassette",
+   "art": "schloss",
+   "titel": "Die Summe, die mich nachts weckt",
+   "text": [
+    "Vier Ziffern. Auf Aylins Liste stehen achtzehn Leute, auf Mareks Rechnung zwei Ausrufezeichen. Vielleicht kommt beides auf dasselbe heraus."
+   ],
+   "hilfen": [
+    "Wie viel Geld hat Ahmet eingesammelt? Aylin hat eine Liste.",
+    "Achtzehn mal hundertfünfzig. Oder: achtzehnhundert und neunhundert.",
+    "Zwei, sieben, null, null."
+   ],
+   "geloest": [
+    "Beide Rechnungen ergeben dasselbe. Auf den Euro genau. So genau rechnet nur jemand mit schlechtem Gewissen."
+   ],
+   "gibt": [
+    "f_summe"
+   ],
+   "loesung": "2700"
+  },
+  {
+   "id": "r_foto",
+   "art": "auswahl",
+   "titel": "Neun Minuten vor zwölf",
+   "text": [
+    "Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin. Welche zwei Dinge auf dem Bild gehören nicht zu einem Streit über Miete?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "m_foto_gelesen"
+   ],
+   "loesung": [
+    2,
+    3
+   ],
+   "optionen": [
+    "Ahmets dicker Umschlag",
+    "Herr Schneiders erhobener Zeigefinger",
+    "Eine schwere Tasche im Hintergrund",
+    "Ein Glitzern auf einem beerenroten Mantel"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_ahmet_alibi",
+    "f_umschlag"
+   ],
+   "zeilen": [
+    "Mit der einen Hand hielt er Damirs Arm, mit der anderen den Umschlag. Für einen Kerzenständer bräuchte man eine dritte. Und auf dem Papier ist kein einziger Tropfen Rot."
+   ],
+   "gibt": [
+    "f_ahmet_frei"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_asche",
+   "text": "Finde heraus, was Ahmet verschwinden ließ.",
+   "hilfen": [
+    "Der Ascheneimer steht neben dem Kamin, im Kaminsaal.",
+    "Zeig Lejla den Zettel in Geheimschrift. Sie kennt Ahmet, seit sie sieben waren.",
+    "Setz dich an die lange Tafel im Kaminsaal und verschiebe die Buchstaben um sieben."
+   ],
+   "fertig": [
+    "f_umschlag",
+    "f_rad"
+   ]
+  },
+  {
+   "id": "z_geld",
+   "text": "Wohin ist die Miete verschwunden?",
+   "hilfen": [
+    "Frag Aylin nach ihrer Liste, und lies Mareks Klemmbrett.",
+    "Hinter dem rechten Buffettisch steht eine Geldkassette. Rechne aus, wie viel Ahmet eingesammelt hat."
+   ],
+   "fertig": [
+    "f_summe",
+    "f_namen"
+   ]
+  },
+  {
+   "id": "z_wo",
+   "text": "Wo war Ahmet um Mitternacht?",
+   "hilfen": [
+    "Lejla hat ihn kurz vorher gesehen, Joanna hat ihn fotografiert, und Damir hat einen blauen Arm.",
+    "Sieh dir Joannas Foto auf der Tafel im Ostsaal genau an. Auch den Hintergrund."
+   ],
+   "fertig": [
+    "f_lejla_umschlag",
+    "f_ahmet_alibi",
+    "f_foto",
+    "m_foto_gelesen"
+   ]
+  },
+  {
+   "id": "z_ahmet",
+   "text": "Sprich mit Ahmet, und urteile gerecht.",
+   "hilfen": [
+    "Verhöre Ahmet im Kaminsaal.",
+    "Verbinde im Notizbuch Damirs Arm mit dem braunen Umschlag."
+   ],
+   "wenn": [
+    "f_umschlag",
+    "f_lejla_umschlag",
+    "f_namen",
+    "f_rad"
+   ],
+   "fertig": [
+    "f_ahmet_wahr",
+    "f_ahmet_frei"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "geben",
+   "zeilen": [
+    "Ahmet steht auf. Er hält die grüne Kassette vor sich wie eine Torte. Im Buffetsaal wird noch gegessen.",
+    {
+     "wer": "ahmet",
+     "text": "Soll ich es ihnen sagen? Alles? Oder teile ich einfach aus und renne?"
+    }
+   ],
+   "wenn": [
+    "f_ahmet_wahr"
+   ],
+   "titel": "Achtzehn Umschläge",
+   "wahl": {
+    "frage": "Was rätst du ihm?",
+    "optionen": [
+     {
+      "id": "alles",
+      "text": "„Sag es ihnen. Mit der Vier und dem Smiley.“",
+      "zeilen": [
+       "Er klettert auf eine Bank. Er redet schnell und viel zu leise. Als er beim Smiley ankommt, fängt Damir an zu lachen. Dann lacht Lejla. Dann lachen alle, sogar Aylin, mit einer Hand vor dem Mund.",
+       {
+        "wer": "leyla",
+        "text": "Du Esel. Du hättest nur etwas sagen müssen. Wir hätten eben alle mehr gegessen."
+       },
+       "Am Ende legen achtzehn Leute ihre Umschläge auf einen Haufen und beschließen etwas über ein blaues Fahrrad. Ahmet darf nicht zuhören. Er hält sich die Ohren zu und weint ein bisschen."
+      ],
+      "gibt": [
+       "g_ahmet_offen"
+      ]
+     },
+     {
+      "id": "leise",
+      "text": "„Fang mit Aylin an. Sie wartet schon lange.“",
+      "zeilen": [
+       "Er setzt sich neben sie. Du siehst, wie sie seine Zahlen prüft, Zeile für Zeile. Dann nimmt sie ihren Füller und schreibt etwas darunter.",
+       {
+        "wer": "aylin",
+        "text": "Geprüft und für richtig befunden. Nur die Überschrift stimmt nicht. Das war keine Miete. Das war Angst."
+       },
+       "Danach teilen sie die Umschläge zu zweit aus. Es dauert lange, weil jeder Zweite ihn umarmt."
+      ],
+      "gibt": [
+       "g_ahmet_leise"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "handschuh",
+   "zeilen": [
+    "Olli will aufstehen, um Ahmet auf die Schulter zu klopfen. Dabei fällt etwas aus seiner Westentasche. Ein Arbeitshandschuh. Der rechte.",
+    "Baran hebt ihn auf. Er hört auf zu summen.",
+    {
+     "wer": "baran",
+     "text": "Leute. Da ist Wachs dran."
+    },
+    "Es wird so still, dass man die Suppe hört. Alle sehen zur Anrichte, wo der Kerzenständer liegt. Dann sehen alle Olli an.",
+    "Olli sieht auf seine Hände."
+   ],
+   "wenn": [
+    "f_ahmet_frei",
+    "ereignis:geben",
+    "m_foto_gelesen",
+    "f_drohung"
+   ],
+   "titel": "Der zweite Handschuh"
+  }
+ ]
+}

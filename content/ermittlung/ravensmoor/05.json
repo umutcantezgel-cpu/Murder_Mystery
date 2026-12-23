@@ -1,0 +1,2173 @@
+{
+ "format": "ermittlung/1",
+ "id": "ravensmoor_05",
+ "akte": "ravensmoor",
+ "nr": 5,
+ "titel": "Halb leer",
+ "untertitel": "Mr Crane behauptet nichts. Er hält nur eine Flasche hoch. Mehr braucht es manchmal nicht.",
+ "minuten": 55,
+ "start": "an_den_leuchtern",
+ "zeit": "nacht",
+ "wetter": false,
+ "braucht": [
+  "rm_diplom",
+  "rm_drohung",
+  "rm_marsh_wahr",
+  "rm_bericht_luecke",
+  "rm_crane_tuer",
+  "rm_marsh_tuer",
+  "f_zeit"
+ ],
+ "nimmt": [
+  "f_mappe",
+  "f_pell_zettel",
+  "rm_fingerhut",
+  "rm_herz",
+  "f_spitz",
+  "f_taschentuch",
+  "rm_crane_knapp",
+  "rm_schere",
+  "f_silas_draussen",
+  "rm_patienten",
+  "f_haushalt"
+ ],
+ "tot": [
+  "edmund"
+ ],
+ "vorspann": [
+  "Alle sind gekommen. Lady Constance trägt einen Morgenmantel wie eine Rüstung. Julian hat noch die Kreuzsieben an der Wange.",
+  {
+   "wer": "anwalt",
+   "text": "Diese Flasche stand in der Tasche von Doktor Marsh. Darin sind Herztropfen. Ein paar davon helfen. Zu viele halten ein Herz an. Fragen Sie jeden Apotheker."
+  },
+  {
+   "wer": "anwalt",
+   "text": "Lord Edmund hatte ein schwaches Herz. Woran er starb, hat uns nur eine Person gesagt. Dieselbe, der die Tasche gehört."
+  },
+  "Er stellt die Flasche auf den Tisch. Sie ist halb leer. Alle sehen sie an, als könnte sie selbst antworten.",
+  {
+   "wer": "neffe",
+   "text": "Moment. Das heißt, sie hat ihn …"
+  },
+  {
+   "wer": "anwalt",
+   "text": "Das haben Sie gesagt, Mr Julian. Ich habe nur eine Flasche hingestellt."
+  },
+  "Mrs Hobbs greift nach der Suppenkelle. Lady Constance steht auf.",
+  {
+   "wer": "witwe",
+   "text": "Der Vorratskeller hat ein gutes Schloss. Bis das Wasser sinkt."
+  },
+  "Doktor Marsh setzt ihren Hut auf. Sehr gerade.",
+  {
+   "wer": "aerztin",
+   "text": "Bemühen Sie sich nicht. Ich finde den Weg."
+  }
+ ],
+ "abspann": [
+  "Silas steht am Wasser. Man sieht vier Kerben. Er wartet, bis du neben ihm stehst.",
+  {
+   "wer": "gaertner",
+   "text": "Jetzt ist es hell."
+  },
+  "Er dreht die Mütze in den Händen, einmal ganz herum.",
+  {
+   "wer": "gaertner",
+   "text": "Ich hab gestern Nacht durchs Küchenfenster gesehen. Beim Donner und danach. Ich wollte zu ihm. Zu Pell."
+  },
+  {
+   "wer": "ich",
+   "text": "Und was haben Sie gesehen?"
+  },
+  "Er setzt die Mütze wieder auf. Er zieht sie tief ins Gesicht.",
+  {
+   "wer": "gaertner",
+   "text": "Nichts. Es war keiner da."
+  }
+ ],
+ "personen": {
+  "aerztin": "am_kellerregal",
+  "witwe": [
+   22.5,
+   9.5
+  ],
+  "neffe": [
+   23.4,
+   4.6
+  ],
+  "anwalt": "bei_anwalt",
+  "koechin": "bei_koechin",
+  "gaertner": "vor_dem_portal",
+  "zofe": "bei_zofe",
+  "butler": "an_der_anrichte",
+  "edmund": "bei_edmund"
+ },
+ "fakten": [
+  {
+   "id": "f_rezept",
+   "titel": "Die Teeprobe",
+   "text": "So hat Doktor Marsh es durch das Schlüsselloch diktiert.",
+   "art": "schrift",
+   "zeilen": [
+    "Erst der Tee, dann die Flamme. Nie umgekehrt.",
+    "Warm muss er sein, bevor der braune Tropfen fällt.",
+    "Zählen Sie bis zwanzig. Langsam. Nicht wie Julian.",
+    "Ganz zuletzt das blaue Papier. Wird es grün, waren Herztropfen darin."
+   ]
+  },
+  {
+   "id": "f_teeprobe",
+   "titel": "Ein Gläschen Tee",
+   "text": "Aus der Kanne auf Lord Edmunds Schreibtisch. Schwarz, kalt und furchtbar süß.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_kein_gift",
+   "titel": "Kein Gift im Tee",
+   "text": "Die Probe blieb blau. Im Tee waren keine Herztropfen, nur sehr viel Zucker. Lord Edmund starb so, wie Doktor Marsh es gesagt hat.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_rechnung",
+   "titel": "Halb voll",
+   "text": "Hundert Tage lang drei Tropfen: Die Flasche muss halb leer sein. Pell hat jeden Morgen einen Strich gemacht.",
+   "art": "gedanke"
+  },
+  {
+   "id": "rm_halber_satz",
+   "titel": "Der Satz mit dem Komma",
+   "text": "So steht es im Entwurf des neuen Testaments.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Das Krankenhaus im Dorf erhält nichts,",
+    "bis ich mit Doktor Marsh gesprochen habe."
+   ]
+  },
+  {
+   "id": "rm_wald",
+   "titel": "„Zurück in den Wald“",
+   "text": "Mr Crane sagt über die fehlende Seite nur: Papier ist aus Holz und will zurück in den Wald.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_schnipsel",
+   "titel": "Papierkrümel am Sessel",
+   "text": "Unter dem Sessel am Fenster liegen feine Papierschnitzel. An einem klebt schwarze Eisentinte, wie Doktor Marsh sie benutzt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_buchidee",
+   "titel": "Ein Buch über Wälder",
+   "text": "Mr Crane lügt nicht. Wenn er Wald sagt, meint er Wald. In der Bibliothek stehen tausend Bücher.",
+   "art": "gedanke"
+  },
+  {
+   "id": "rm_seite_vier",
+   "titel": "Seite vier des Berichts",
+   "text": "Im Dunkeln geschrieben, während das Haus schwarz war. Die Zeilen laufen übereinander.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zehn nach elf. Donner. Ich schreibe weiter.",
+    "Mr Crane steht auf. Erst die Knie, dann die Tür.",
+    "Neun Minuten. Er setzt sich. Etwas knistert."
+   ]
+  },
+  {
+   "id": "rm_knistern",
+   "titel": "Unter Mr Cranes Weste",
+   "text": "Als Mr Crane im Dunkeln zurückkam, knisterte etwas unter seiner Weste. Papier knistert so.",
+   "art": "gedanke",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_belauscht",
+   "titel": "„Dann haben Sie auch nicht gelogen“",
+   "text": "Tilly Wren hat am Nachmittag gesehen, wie Mr Crane etwas mit der kleinen Schere schnitt. Er riet ihr, nur zu antworten, wenn jemand fragt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_kellerschluessel",
+   "titel": "Der Kellerschlüssel",
+   "text": "Lady Constance hat ihn dir gegeben. Der Grund war ganz.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_zwei_tassen",
+   "titel": "Ein Frühstück für zwei",
+   "text": "Lord Edmund wollte heute nicht allein frühstücken. Für wen die zweite Tasse war, sagte er Pell nicht. „Das sehen Sie dann schon.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_zettel_zwei",
+   "titel": "Lord Edmunds zweiter Zettel",
+   "text": "Er lag unter Doktor Marshs Serviette, zusammen mit einem Brief aus Dublin.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Seite zwei, weil auf die erste nicht alles passte:",
+    "nämlich, dass dieses Haus eine richtige Ärztin hat.",
+    "Das Kollegium in Dublin prüft jetzt auch Damen. Alles ist bezahlt.",
+    "Ich habe Ihren Namen eingetragen. Den richtigen. Helena.",
+    "Und das Krankenhaus schenke ich Ihnen gleich. Auf meinen Tod zu warten, ist unpraktisch."
+   ]
+  },
+  {
+   "id": "rm_keller_zug",
+   "titel": "Kalte Luft hinter dem Pflaumenmus",
+   "text": "Hinter dem Kellerregal zieht es. Dort muss ein Spalt sein.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_crane_neun",
+   "titel": "Mr Crane war im Arbeitszimmer",
+   "text": "Gleich nach dem Donner ging er im Dunkeln zu Lord Edmund. Er sagt, Lord Edmund habe nicht mehr geantwortet. Gemeldet hat er es niemandem.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "kellertuer",
+   "ort": "tuer_kitchen_cellar",
+   "titel": "Die Kellertür",
+   "text": [
+    "Schwere Eiche und ein Schloss wie an einem Gefängnis. Durch das Schlüsselloch siehst du ein Auge. Es sieht dich an."
+   ],
+   "handgriffe": [
+    {
+     "id": "reden",
+     "text": "Durch das Schlüsselloch sprechen",
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "Geht es Ihnen gut?"
+      },
+      {
+       "wer": "aerztin",
+       "text": "Es ist kühl, trocken und ruhig. Ich hatte schon schlechtere Zimmer. Hat jemand nach den vier Kindern im Dorf geschickt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Das Wasser steht noch."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Dann beeilen Sie sich. Nicht meinetwegen."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Es gibt vier Dinge, die Crane nicht gesagt hat. Was im Tee war. Warum die Flasche halb leer ist. Was auf Seite vier steht. Und wie sein Satz über das Krankenhaus weitergeht."
+      }
+     ]
+    },
+    {
+     "id": "probe",
+     "text": "Nach einer Probe für den Tee fragen",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Ja, die gibt es. Schreiben Sie mit. Und halten Sie sich an die Reihenfolge. Die Chemie verzeiht nichts. Darin ist sie wie meine Mutter."
+      }
+     ],
+     "gibt": [
+      "f_rezept"
+     ],
+     "wenn": [
+      "f_teeprobe"
+     ]
+    },
+    {
+     "id": "seite",
+     "text": "Seite vier unter der Tür durchschieben",
+     "zeilen": [
+      "Eine Weile hörst du nur Papier.",
+      {
+       "wer": "aerztin",
+       "text": "Er hat sie zerschnitten. Und Sie haben sie wieder zusammengesetzt. Sie sollten Chirurgie versuchen."
+      }
+     ],
+     "wenn": [
+      "rm_seite_vier"
+     ]
+    },
+    {
+     "id": "luft",
+     "text": "Fragen, was da drin so zieht",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Das frage ich mich auch. Hinter dem Regal mit dem Pflaumenmus kommt kalte Luft durch. In einem Keller ohne Fenster. Interessant, nicht wahr?"
+      }
+     ],
+     "wenn": [
+      "griff:kellertuer.probe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schreibtisch",
+   "ort": "desk_12_3",
+   "titel": "Der Schreibtisch im Arbeitszimmer",
+   "text": [
+    "Die Kanne steht noch da, wo sie um zehn hingestellt wurde. Der Tee ist kalt und schwarz. Jemand hat eine Decke über Lord Edmund gelegt. Sie hat ein Muster aus kleinen Raben."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "handgriffe": [
+    {
+     "id": "kanne",
+     "text": "Etwas Tee in ein Gläschen gießen",
+     "zeilen": [
+      "Am Boden der Kanne liegt etwas Weißes. Du hältst den Atem an. Dann probierst du es mit dem kleinen Finger. Es ist Zucker. Es ist unfassbar viel Zucker.",
+      "Pell sagte, ein Stück. Offenbar hat Lord Edmund nachgeholfen, sobald Pell aus dem Zimmer war."
+     ],
+     "gibt": [
+      "f_teeprobe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chemiekasten",
+   "ort": "am_chemiekasten",
+   "titel": "Der Chemiekasten",
+   "text": [
+    "Der Kasten steht offen. Du hast ein Gläschen Tee, eine Kerze, ein braunes Fläschchen und einen Streifen blaues Papier. Jetzt nur nichts verschütten."
+   ],
+   "wenn": [
+    "f_rezept"
+   ],
+   "handgriffe": [
+    {
+     "id": "probe",
+     "text": "Die Probe machen",
+     "zeilen": [
+      "Lord Edmund wurde nicht vergiftet. Nur sein Tee hätte jeden Zahnarzt zum Weinen gebracht."
+     ],
+     "gibt": [
+      "rm_kein_gift"
+     ],
+     "raetsel": "r_probe"
+    }
+   ]
+  },
+  {
+   "id": "speiseschrank",
+   "ort": "am_speiseschrank",
+   "titel": "Der Speiseschrank",
+   "text": [
+    "Innen an der Tür hängt ein Blatt, mit dem Lineal gezogen. Überschrift: „Tropfen Seiner Lordschaft“. Darunter stehen Striche in Zehnerreihen, jeder genau so lang wie der andere."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "handgriffe": [
+    {
+     "id": "striche",
+     "text": "Die Striche zählen und rechnen",
+     "zeilen": [
+      "Neben dem letzten Strich steht in Pells kleiner Schrift: „Heute ohne Widerrede.“"
+     ],
+     "gibt": [
+      "f_rechnung"
+     ],
+     "raetsel": "r_tropfen"
+    }
+   ]
+  },
+  {
+   "id": "sekretaer",
+   "ort": "am_sekretaer",
+   "titel": "Der Sekretär",
+   "text": [
+    "Der Entwurf liegt noch in Cranes Mappe. Du suchst die Zeile über das Krankenhaus und liest sie laut, bis zum Punkt.",
+    "Mr Crane hat aufgehört, wo das Komma steht."
+   ],
+   "gibt": [
+    "rm_halber_satz"
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "fenstersessel",
+   "ort": "armchair_1_5",
+   "titel": "Der Sessel am Fenster",
+   "text": [
+    "Hier saß Mr Crane, als das Licht ausging. Auf dem Teppich liegen helle Krümel, fein wie Schnee. Du hebst einen mit dem nassen Finger auf. Es ist Papier. An einer Kante ist schwarze Tinte."
+   ],
+   "gibt": [
+    "f_schnipsel"
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "regal",
+   "ort": "bookshelf_4_1",
+   "titel": "Das große Regal",
+   "text": [
+    "Leder, Gold und Staub. Auf einem Brett fehlt der Staub vor genau einem Buch."
+   ],
+   "wenn": [
+    "f_buchidee"
+   ],
+   "handgriffe": [
+    {
+     "id": "buch",
+     "text": "Das richtige Buch herausziehen",
+     "zeilen": [
+      "Zwischen den Seiten stecken schmale Streifen, jeder als Lesezeichen in einem anderen Baum. Eiche, Buche, Erle, Esche."
+     ],
+     "raetsel": "r_buch"
+    },
+    {
+     "id": "streifen",
+     "text": "Die Streifen zusammenlegen",
+     "zeilen": [
+      "Du liest die Seite zweimal. Dann hörst du es selbst: die Knie, die Tür, neun Minuten Puls."
+     ],
+     "gibt": [
+      "rm_seite_vier"
+     ],
+     "wenn": [
+      "griff:regal.buch"
+     ],
+     "raetsel": "r_seite"
+    }
+   ]
+  },
+  {
+   "id": "fluegeltuer",
+   "ort": "tuer_salon_hall",
+   "titel": "Die Flügeltür zum Salon",
+   "text": [
+    "Sie steht einen Spalt offen. Dahinter flackert der Kamin, und jemand spricht sehr leise."
+   ],
+   "wenn": [
+    "f_schnipsel"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen",
+     "text": "Hineinschleichen und zuhören",
+     "zeilen": [
+      "Du wartest hinter dem Sessel, bis beide fort sind. Miss Wren. So heißt sie also mit Nachnamen. Du hattest nie gefragt."
+     ],
+     "gibt": [
+      "rm_belauscht"
+     ],
+     "raetsel": "l_salon"
+    }
+   ]
+  },
+  {
+   "id": "tabletts",
+   "ort": "cabinet_27_8",
+   "titel": "Sechs Frühstückstabletts",
+   "text": [
+    "Sie stehen in einer Reihe auf der Anrichte, jedes ein wenig anders. Es steht kein Name dabei. Pell braucht keine Namen."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "handgriffe": [
+    {
+     "id": "zuordnen",
+     "text": "Herausfinden, wem welches Tablett gehört",
+     "zeilen": [
+      "Der Kaffee gehört also Doktor Marsh. Ihre Serviette steht höher als die anderen. Es liegt etwas darunter."
+     ],
+     "raetsel": "r_tabletts"
+    },
+    {
+     "id": "serviette",
+     "text": "Unter die Serviette sehen",
+     "zeilen": [
+      "Ein Umschlag, dick und schwer, mit einem Poststempel aus Dublin. Daran steckt ein Zettel mit einer Nadel. Die Tinte ist jetzt trocken.",
+      "Du liest ihn. Dann setzt du dich erst einmal hin."
+     ],
+     "gibt": [
+      "rm_zettel_zwei"
+     ],
+     "wenn": [
+      "griff:tabletts.zuordnen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keller",
+   "ort": "cabinet_25_5",
+   "titel": "Das Kellerregal",
+   "text": [
+    "Pflaumenmus, saure Gurken, Pflaumenmus. Dahinter ist die Wand kalt, und die Kerze flackert zur Seite."
+   ],
+   "wenn": [
+    "f_kellerschluessel"
+   ],
+   "handgriffe": [
+    {
+     "id": "luft",
+     "text": "Die Hand hinter die Gläser halten",
+     "zeilen": [
+      "Ein dünner kalter Luftzug, wie aus einem Briefschlitz. Mehr siehst du nicht. Das Regal ist schwerer als Mrs Hobbs, und du willst beides jetzt nicht verschieben."
+     ],
+     "gibt": [
+      "rm_keller_zug"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "neffe",
+   "gruss": [
+    "Julian sitzt auf einem Hocker vor der Kellertür. Er hat eine Pfanne auf dem Schoß und versucht, gefährlich auszusehen.",
+    {
+     "wer": "neffe",
+     "text": "Ich halte Wache. Bis jetzt ist nur die Katze gekommen. Ich habe sie durchgelassen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "neffe_wache",
+     "frage": "Glauben Sie, dass sie es war?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Nein. Doch. Ich weiß es nicht. Crane hat so ruhig geredet. Wenn jemand so ruhig redet, denke ich immer, ich hätte etwas nicht verstanden."
+      },
+      {
+       "wer": "ich",
+       "text": "Was hat er denn behauptet?"
+      },
+      "Julian öffnet den Mund. Er macht ihn wieder zu.",
+      {
+       "wer": "neffe",
+       "text": "Eigentlich nichts."
+      }
+     ]
+    },
+    {
+     "id": "neffe_arm",
+     "frage": "Kennen Sie Doktor Marsh schon lange?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Seit ich dreizehn war. Ich bin vom Stalldach gefallen, weil jemand gewettet hatte, dass ich es nicht tue. Ich."
+      },
+      {
+       "wer": "neffe",
+       "text": "Sie hat mir den Arm gerichtet und dabei die Namen aller Knochen aufgesagt. Ich kann sie noch. Elle, Speiche, Dummkopf."
+      }
+     ],
+     "wenn": [
+      "thema:neffe_wache"
+     ]
+    },
+    {
+     "id": "neffe_karten",
+     "frage": "Was schieben Sie da unter der Tür durch?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Karten. Sie langweilt sich. Wir spielen Schnippschnapp. Sie führt mit neunzehn Runden."
+      },
+      {
+       "wer": "ich",
+       "text": "Durch eine geschlossene Tür?"
+      },
+      {
+       "wer": "neffe",
+       "text": "Sie sagt, sie höre an meinem Atem, was ich habe."
+      }
+     ],
+     "wenn": [
+      "thema:neffe_wache"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_kein_gift"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Dann war es gar nicht … Dann sitze ich hier mit einer Pfanne vor einer völlig unschuldigen …"
+      },
+      "Er schiebt die Pfanne mit dem Fuß unter den Tisch."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Das hat er für sie gemacht? Einfach so? Warum hat er nie einem von uns gesagt, dass er nett ist?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_diplom"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Das zeigen Sie besser nicht Crane. Oh. Er weiß es schon? Er sieht aus, als wüsste er es schon."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Ich bin heute Wache. Fürs Denken ist jemand anderes da."
+    },
+    {
+     "wer": "neffe",
+     "text": "Schnapp! Verzeihung. Das war nicht für Sie."
+    }
+   ]
+  },
+  {
+   "person": "anwalt",
+   "gruss": [
+    "Mr Crane sitzt wieder am Fenster. Neben ihm steht der leere Puddingteller. Er sieht aus wie ein Mann, der seine Arbeit getan hat.",
+    {
+     "wer": "anwalt",
+     "text": "Sie sind verärgert. Das verstehe ich. Halbe Dinge ärgern jeden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "anwalt_flasche",
+     "frage": "Sie waren an der Arzttasche.",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Sie stand offen in der Halle. Ich habe hineingesehen, wie Sie. Der Unterschied ist nur, dass ich es sage."
+      }
+     ]
+    },
+    {
+     "id": "anwalt_beschuldigt",
+     "frage": "Sie haben eine Unschuldige einsperren lassen.",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ich habe niemanden beschuldigt. Prüfen Sie meine Sätze. Jeder einzelne ist wahr. Darauf lege ich Wert."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was fehlt darin?"
+      },
+      "Er sieht dich an, zum ersten Mal wirklich interessiert.",
+      {
+       "wer": "anwalt",
+       "text": "Das ist eine sehr gute Frage. Die stellt sonst nie jemand."
+      }
+     ]
+    },
+    {
+     "id": "anwalt_seite",
+     "frage": "Wo ist die letzte Seite des Berichts?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Papier ist aus Holz. Es will immer zurück in den Wald. Mehr sage ich dazu nicht."
+      }
+     ],
+     "gibt": [
+      "rm_wald"
+     ],
+     "wenn": [
+      "griff:kellertuer.reden"
+     ]
+    },
+    {
+     "id": "anwalt_neun",
+     "frage": "Sie waren neun Minuten lang nicht in der Bibliothek.",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Heben Sie sich das für später auf. Vor Publikum haben Sie mehr davon."
+      }
+     ],
+     "wenn": [
+      "rm_seite_vier"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_rechnung"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Dreihundert Tropfen. Ja. Das kommt genau hin."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie wussten das?"
+      },
+      {
+       "wer": "anwalt",
+       "text": "Ich kann rechnen. Es hat mich nur niemand darum gebeten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_halber_satz"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ein hübsches Komma. Sehr viele Leute hören es nicht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_schnipsel"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ich schneide. Das wissen Sie doch. Es beruhigt mich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_belauscht"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Sie haben gelauscht. In einem fremden Haus, mitten in der Nacht. Darf ich das so aufschreiben? Es wäre wahr."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "anwalt",
+     "text": "Das ist vollständig. Es interessiert mich daher nicht."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Fragen Sie genauer. Ich beantworte jede genaue Frage."
+    }
+   ]
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Tilly sitzt auf der untersten Stufe und faltet ein Blatt schwarzes Papier immer kleiner.",
+    {
+     "wer": "zofe",
+     "text": "Hoffentlich hat sie eine Decke. Es ist kalt da unten. Ich habe ihr meine gegeben, aber sagen Sie es nicht Mylady."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_abstimmung",
+     "frage": "Haben Sie auch die Hand gehoben?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Ich habe gar nichts gehoben. Ich habe aber auch nichts gesagt."
+      },
+      "Sie faltet das Papier noch einmal. Es geht nicht mehr kleiner."
+     ]
+    },
+    {
+     "id": "zofe_gesehen",
+     "frage": "Was haben Sie heute Nachmittag gesehen?",
+     "zeilen": [
+      "Sie wird erst rot und dann weiß.",
+      {
+       "wer": "zofe",
+       "text": "Wie Mr Crane Papier geschnitten hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Das tut er doch immer."
+      },
+      {
+       "wer": "zofe",
+       "text": "Ja. Das tut er immer."
+      },
+      "Sie sieht dich an, als würde sie auf eine zweite Frage warten. Dann ruft Mrs Hobbs nach ihr, und der Augenblick ist vorbei."
+     ],
+     "wenn": [
+      "rm_belauscht"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Das ist das Schönste, was ich je gelesen habe. Und ich habe wirklich viel gelesen, was mich nichts angeht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_kein_gift"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Dann muss sie sofort raus! Oder nach dem Frühstück? Nein, sofort!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Fragen Sie mich lieber etwas anderes. Bitte."
+    },
+    {
+     "wer": "zofe",
+     "text": "Ich falte gerade. Da kann ich nicht denken."
+    }
+   ]
+  },
+  {
+   "person": "gaertner",
+   "gruss": [
+    "Die Tür nach draußen steht offen. Silas sitzt auf der Schwelle und sieht dem Wasser zu, als wäre es ein Beet.",
+    {
+     "wer": "gaertner",
+     "text": "Sinkt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gaertner_wasser",
+     "frage": "Wie lange noch, bis die Straße frei ist?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Da ist ein Pfosten. Sechs Kerben. Drei sieht man schon."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn man alle sechs sieht?"
+      },
+      {
+       "wer": "gaertner",
+       "text": "Kommt der Kahn mit der Polizei."
+      },
+      "Es klingt nicht, als würde er sich darauf freuen."
+     ]
+    },
+    {
+     "id": "gaertner_marsh",
+     "frage": "Sie haben vorhin nicht die Hand gehoben.",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Wer sechs Nächte bei einem Fuß sitzt, sticht keinen alten Mann."
+      },
+      "Es ist der längste Satz, den du je von ihm gehört hast. Er sieht selbst überrascht aus."
+     ]
+    },
+    {
+     "id": "gaertner_hell",
+     "frage": "Sie wollten mir etwas sagen, wenn es hell ist.",
+     "zeilen": [
+      "Er zeigt mit dem Daumen auf den Himmel. Hinter dem Moor liegt ein schmaler grauer Strich.",
+      {
+       "wer": "gaertner",
+       "text": "Noch nicht hell."
+      }
+     ],
+     "wenn": [
+      "thema:gaertner_wasser"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_seite_vier"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Neun Minuten."
+      },
+      "Er zählt etwas an den Fingern ab. Es sind mehr Finger, als dir lieb ist.",
+      {
+       "wer": "gaertner",
+       "text": "Waren viele unterwegs im Dunkeln."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Hab ihm gesagt, er soll beide Seiten auf einen Bogen schreiben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    },
+    {
+     "wer": "gaertner",
+     "text": "Frag das Wasser."
+    }
+   ]
+  },
+  {
+   "person": "koechin",
+   "gruss": [
+    "Mrs Hobbs schneidet Butterbrote und schiebt sie einzeln unter der Kellertür durch.",
+    {
+     "wer": "koechin",
+     "text": "Eingesperrt ist eingesperrt. Aber verhungert wird bei mir nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "koechin_kelle",
+     "frage": "Sie hatten vorhin schon die Kelle in der Hand.",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Ich hatte Angst. Wenn ich Angst habe, greif ich zur Kelle. Das heißt noch lange nicht, dass ich recht hab."
+      }
+     ]
+    },
+    {
+     "id": "koechin_zucker",
+     "frage": "Wie viel Zucker nahm Lord Edmund in den Tee?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Eins. Sagt Pell. Und jede Woche ist die Zuckerdose leer, und ich soll glauben, das sind Mäuse."
+      },
+      {
+       "wer": "koechin",
+       "text": "Die Doktorin hat es ihm verboten. Er hat gesagt: Selbstverständlich, Doktor. Und mir zugezwinkert."
+      },
+      "Sie schneidet eine Weile kein Brot."
+     ],
+     "wenn": [
+      "f_teeprobe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_kein_gift"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Und ich hab ihr Brot mit Rinde gegeben. Ich geh sofort Kuchen holen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Zufrieden sah er aus. Hab ich doch gesagt. Wie wenn er einem ein Paket hinstellt."
+      },
+      "Sie putzt sich die Nase an der Schürze. Dann bindet sie eine frische um."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_wald"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Wald? Hier gibt es sieben Bäume. Zwei davon sind umgefallen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "koechin",
+     "text": "Davon wird keiner satt."
+    },
+    {
+     "wer": "koechin",
+     "text": "Das gehört nicht in die Küche. Weiter hinten links, da ist der Speisesaal."
+    }
+   ]
+  },
+  {
+   "person": "witwe",
+   "gruss": [
+    "Lady Constance sitzt am Kopf der Tafel. An einer Kette um ihren Hals hängt der Kellerschlüssel. Er passt nicht zu ihren Perlen.",
+    {
+     "wer": "witwe",
+     "text": "Ich weiß, was Sie sagen wollen. Sagen Sie es trotzdem."
+    }
+   ],
+   "themen": [
+    {
+     "id": "witwe_schluessel",
+     "frage": "Geben Sie mir den Kellerschlüssel.",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Bringen Sie mir einen Grund. Es darf auch ein kleiner sein. Nur muss er ganz sein."
+      }
+     ]
+    },
+    {
+     "id": "witwe_angst",
+     "frage": "Haben Sie Angst vor ihr?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Sie hat mir einen Tee gebracht, der nach Wiese schmeckte. Danach habe ich zum ersten Mal seit einem Jahr geschlafen, ohne zuzuhören, wer kommt."
+      },
+      {
+       "wer": "witwe",
+       "text": "Nein. Ich habe keine Angst vor ihr. Ich habe Angst, dass es jemand anderes war."
+      }
+     ],
+     "wenn": [
+      "thema:witwe_schluessel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_kein_gift"
+     ],
+     "zeilen": [
+      "Sie hält das blaue Papier gegen das Licht. Dann nimmt sie die Kette vom Hals.",
+      {
+       "wer": "witwe",
+       "text": "Das ist ein Grund. Und er ist ganz."
+      },
+      "Der Schlüssel ist warm in deiner Hand."
+     ],
+     "gibt": [
+      "f_kellerschluessel"
+     ]
+    },
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      "Sie liest beide Seiten. Dann legt sie die Hand auf das Papier, flach, wie auf eine Klaviertaste, die nicht klingen soll.",
+      {
+       "wer": "witwe",
+       "text": "Er konnte nie etwas Schönes sagen, ohne vorher zu knurren."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_halber_satz"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "„Bis ich mit Doktor Marsh gesprochen habe.“ Das hat Mr Crane vorhin weggelassen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_seite_vier"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Neun Minuten. Ich brauche neun Minuten von meinem Zimmer bis zum Klavier und zurück. Im Dunkeln."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "witwe",
+     "text": "Das ist die Hälfte eines Grundes."
+    },
+    {
+     "wer": "witwe",
+     "text": "Ich höre. Aber ich höre nichts."
+    }
+   ]
+  },
+  {
+   "person": "butler",
+   "gruss": [
+    "Pell richtet die Frühstückstabletts. Er misst die Abstände zwischen den Löffeln mit den Augen und ist nicht zufrieden.",
+    {
+     "wer": "butler",
+     "text": "Um halb sieben wird serviert. Auch heute. Gerade heute."
+    }
+   ],
+   "themen": [
+    {
+     "id": "butler_tropfen",
+     "frage": "Sie haben jeden Tropfen gezählt?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Dreihundert. Ich habe es Mr Crane vorhin gesagt. Er meinte, das sei sehr aufschlussreich."
+      },
+      {
+       "wer": "ich",
+       "text": "Er hat es den anderen nicht erzählt."
+      },
+      {
+       "wer": "butler",
+       "text": "Nein. Das ist mir aufgefallen."
+      }
+     ],
+     "wenn": [
+      "f_rechnung"
+     ]
+    },
+    {
+     "id": "butler_tasse",
+     "frage": "Auf Lord Edmunds Tablett stehen zwei Tassen.",
+     "zeilen": [
+      "Er rückt die zweite Tasse gerade. Sie stand schon gerade.",
+      {
+       "wer": "butler",
+       "text": "Seine Lordschaft hat es gestern Abend so angeordnet. Ein Gedeck für zwei. Ich fragte, wen er erwarte."
+      },
+      {
+       "wer": "ich",
+       "text": "Was hat er gesagt?"
+      },
+      {
+       "wer": "butler",
+       "text": "„Das sehen Sie dann schon.“"
+      },
+      "Pell nimmt die Tasse vom Tablett. Er sieht sie an. Dann stellt er sie zurück, genau an dieselbe Stelle.",
+      {
+       "wer": "butler",
+       "text": "Ich habe sie trotzdem aufgedeckt. Es war sein letzter Auftrag."
+      }
+     ],
+     "gibt": [
+      "rm_zwei_tassen"
+     ],
+     "wenn": [
+      "griff:tabletts.zuordnen"
+     ]
+    },
+    {
+     "id": "butler_silber",
+     "frage": "Sie arbeiten die ganze Nacht.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Solange die Löffel gerade liegen, ist es noch gestern."
+      }
+     ],
+     "wenn": [
+      "gruss:butler"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Das ist seine Schrift. Er hat lange daran geschrieben. Er brach zweimal die Feder ab."
+      },
+      "Er liest nicht weiter als bis zur Hälfte. Er gibt dir das Blatt zurück und sieht dabei auf seine Hände.",
+      {
+       "wer": "butler",
+       "text": "Man muss wohl beide Seiten lesen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_kein_gift"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Ich hätte es auch nicht geglaubt. Drei Tropfen. Es waren immer drei."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_seite_vier"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Mr Crane war im Dunkeln unterwegs?"
+      },
+      "Es ist das erste Mal, dass Pell erschrickt. Er fängt sich sofort. Aber der Löffel in seiner Hand zittert noch."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "butler",
+     "text": "Ich bedaure. Ich habe gerade nur Löffel im Kopf."
+    },
+    {
+     "wer": "butler",
+     "text": "Darf ich das später beantworten? Oder gar nicht?"
+    }
+   ]
+  },
+  {
+   "person": "aerztin",
+   "gruss": [
+    "Doktor Marsh sitzt auf einer Kiste und hat die Gurkengläser nach dem Alphabet geordnet.",
+    {
+     "wer": "aerztin",
+     "text": "Sie haben also bis zwanzig gezählt. Danke."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aerztin_frei",
+     "frage": "Kommen Sie. Sie sind frei.",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Noch nicht. Ich gehe hinauf, wenn alle vier Dinge auf dem Tisch liegen. Halb unschuldig ist nicht genug."
+      },
+      "Sie streckt dir ein Gurkenglas hin. Du nimmst eine Gurke. Es ist die beste Gurke deines Lebens."
+     ],
+     "wenn": [
+      "f_kellerschluessel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_zettel_zwei"
+     ],
+     "zeilen": [
+      "Du gibst ihr das Blatt. Sie hält es sehr nah an die Kerze. Diesmal zündet sie nichts an.",
+      "Sie liest es bis zum Ende. Dann faltet sie es, und dann faltet sie es wieder auf.",
+      {
+       "wer": "aerztin",
+       "text": "Er hat Helena geschrieben. Mit einem H, das bis an den Rand geht."
+      },
+      "Sie dreht sich zum Regal. Sie ordnet die Gurken noch einmal. Es dauert eine Weile."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_keller_zug"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Alte Häuser haben alte Löcher. Dieses hier ist an den Kanten ganz blank. Jemand hat es öfter benutzt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aerztin",
+     "text": "Geben Sie mir eine Minute. Oder ein Butterbrot."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_crane",
+   "person": "anwalt",
+   "titel": "Vier halbe Sätze",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Es ist sehr still im Speisesaal. Pell gießt Tee ein, als hinge alles davon ab.",
+      {
+       "wer": "ich",
+       "text": "Fangen wir mit der Flasche an."
+      }
+     ],
+     "hilfe": "Die Flasche ist halb leer, und das ist genau richtig so.",
+     "behauptungen": [
+      {
+       "text": "Diese Flasche stand in der Tasche von Doktor Marsh.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Zwischen dem Verbandszeug und einer Stoffpuppe. Ich nenne gern alles."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Die Flasche ist halb leer. Zu viele Tropfen halten ein Herz an.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Zwei wahre Sätze. Ich habe sie nur nebeneinandergestellt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Und so geht es weiter: Hundert Morgen, drei Tropfen. Die Flasche muss halb leer sein. Und im Tee war nichts als Zucker."
+        },
+        {
+         "wer": "koechin",
+         "text": "Mäuse. Dass ich nicht lache."
+        },
+        "Doktor Marsh sieht zur Decke hinauf. Man hört sie denken: ein einziges Stück, Edmund."
+       ],
+       "bricht": [
+        "f_rechnung",
+        "rm_kein_gift"
+       ]
+      },
+      {
+       "text": "Woran er starb, hat uns nur eine Person gesagt.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Die einzige im Haus, die es beurteilen kann. Das hätte ich hinzufügen können."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Weiter. Das Krankenhaus."
+      }
+     ],
+     "hilfe": "Im Testament kommt nach dem Komma noch etwas.",
+     "behauptungen": [
+      {
+       "text": "Im alten Testament bekommt das Krankenhaus fünfhundert Pfund.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Ich habe es selbst aufgesetzt. In meiner schönsten Schrift."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Im neuen Testament bekommt das Krankenhaus nichts.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "So beginnt der Satz."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„… bis ich mit Doktor Marsh gesprochen habe.“ So hört er auf."
+        },
+        {
+         "wer": "neffe",
+         "text": "Da war ein Komma! Er hat uns ein Komma verschwiegen!"
+        }
+       ],
+       "bricht": [
+        "rm_halber_satz"
+       ]
+      },
+      {
+       "text": "Ich habe niemanden beschuldigt.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Mr Julian hat das übernommen. Ich habe ihn sogar darauf hingewiesen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Mr Crane legt die Fingerspitzen aneinander.",
+      {
+       "wer": "anwalt",
+       "text": "Dann frage ich jetzt etwas. Doktor Marsh, wie lautet Ihr Vorname?"
+      },
+      "Niemand atmet. Sie könnte Henry sagen. Alle würden es glauben.",
+      {
+       "wer": "aerztin",
+       "text": "Helena. Das Diplom gehörte meinem Bruder. Er ist tot. Ich habe die Tür aufgemacht, als es klopfte, und seitdem habe ich sie nicht wieder zugemacht."
+      },
+      "Mrs Hobbs stellt ihr ein Stück Kuchen hin. Tilly hält einen Finger hoch, den mit der Narbe. Julian bewegt den linken Arm. Silas hebt langsam einen Fuß."
+     ],
+     "hilfe": "Zu dem ersten Zettel gehört ein zweiter.",
+     "behauptungen": [
+      {
+       "text": "Das Diplom trägt den Namen Henry.",
+       "mehr": [
+        {
+         "wer": "koechin",
+         "text": "Das wissen wir jetzt. Und mein Kuchen trägt den Namen Napf. Weiter."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Lord Edmund schrieb ihr: „Morgen beim Frühstück sage ich es allen.“",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Es liest sich wie eine Drohung. Aber das ist Geschmackssache."
+        }
+       ],
+       "bruch": [
+        "Du liest Seite zwei vor. Du liest sie langsam, bis zum letzten Wort.",
+        "Niemand sagt etwas. Pell stellt die Teekanne ab. Lady Constance steht auf, geht um den Tisch und setzt sich neben Doktor Marsh.",
+        {
+         "wer": "witwe",
+         "text": "Es ist Frühstück. Dann wissen es jetzt alle."
+        }
+       ],
+       "bricht": [
+        "rm_zettel_zwei"
+       ]
+      },
+      {
+       "text": "Bis heute steht ihr Name auf keiner ärztlichen Urkunde.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Bis heute. Ich wähle meine Worte genau."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Bleibt noch die Tür."
+      }
+     ],
+     "hilfe": "Seite vier wurde im Dunkeln geschrieben.",
+     "behauptungen": [
+      {
+       "text": "Ich saß am Fenster, als es donnerte.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Und ich saß am Fenster, als das Licht wieder anging. Beides ist wahr."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Zwei Personen waren im Raum. Danach ging eine Tür.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Rechnen Sie selbst, habe ich gesagt. Sie haben sich verrechnet. Das ist nicht meine Schuld."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Seite vier. Im Dunkeln geschrieben und bei Licht zerschnitten. „Mr Crane steht auf. Erst die Knie, dann die Tür.“"
+        },
+        "Alle sehen auf Mr Cranes Knie."
+       ],
+       "bricht": [
+        "rm_seite_vier"
+       ]
+      },
+      {
+       "text": "Doktor Marsh kann im Dunkeln schreiben. Das ist ungewöhnlich.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Üben Sie es. Es hilft, wenn man oft geweckt wird."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sammlung"
+   ],
+   "gibt": [
+    "rm_crane_neun"
+   ],
+   "falsch": [
+    {
+     "wer": "anwalt",
+     "text": "Das ist wahr. Aber es ist nicht die Fortsetzung."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Ein anderer Satz. Ebenfalls hübsch."
+    }
+   ],
+   "abbruch": [
+    "Lady Constance klopft mit dem Löffel an die Tasse. Alle setzen sich wieder. Mr Crane fängt höflich von vorn an."
+   ],
+   "ende": [
+    {
+     "wer": "anwalt",
+     "text": "Vollständig. Wie lästig."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie waren neun Minuten fort. Warum haben Sie das nie gesagt?"
+    },
+    {
+     "wer": "anwalt",
+     "text": "Alle haben gefragt, wo ich beim Donner war. Niemand hat gefragt, wo ich danach war."
+    },
+    {
+     "wer": "ich",
+     "text": "Dann frage ich jetzt."
+    },
+    "Er nimmt den Kneifer ab. Ohne ihn sieht er aus wie jemand, den man auf der Straße übersehen würde.",
+    {
+     "wer": "anwalt",
+     "text": "Im Arbeitszimmer. Lord Edmund saß in seinem Sessel. Ich sprach ihn an. Er antwortete nicht mehr."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_probe",
+   "art": "reihe",
+   "titel": "Die Probe",
+   "text": [
+    "Halte dich an die Reihenfolge. Die Chemie verzeiht nichts."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Tee in das saubere Glas gießen",
+    "Das Glas über die Kerze halten, bis es warm ist",
+    "Einen Tropfen aus dem braunen Fläschchen hineingeben",
+    "Bis zwanzig zählen",
+    "Das blaue Papier eintauchen"
+   ]
+  },
+  {
+   "id": "r_tropfen",
+   "art": "auswahl",
+   "titel": "Wie voll müsste die Flasche sein?",
+   "text": [
+    "Auf der Flasche steht: sechshundert Tropfen. Lord Edmund bekam jeden Morgen drei. Auf der Liste sind zehn Reihen mit je zehn Strichen, einer für jeden Tag."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "Leer bis auf den letzten Tropfen",
+    "Noch fast ganz voll",
+    "Genau halb voll",
+    "Nur noch ein Viertel voll"
+   ]
+  },
+  {
+   "id": "r_buch",
+   "art": "auswahl",
+   "titel": "Tausend Bücher",
+   "text": [
+    "Welches Buch meinte Mr Crane?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    3
+   ],
+   "optionen": [
+    "„Recht und Ordnung“, neun Bände",
+    "„Husten und wie man ihn loswird“",
+    "„Vögel, die im Moor nicht singen“",
+    "„Unsere alten Wälder“",
+    "„Pudding für jeden Anlass“"
+   ]
+  },
+  {
+   "id": "r_seite",
+   "art": "handgriff",
+   "titel": "Die letzte Seite",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Die letzte Seite",
+    "auftrag": "Im Dunkeln geschrieben, bei Licht zerschnitten. Lege die Streifen zusammen.",
+    "handgriff": "brief",
+    "schrift": "hand",
+    "format": "hoch",
+    "teile": 9,
+    "text": "eigenes Haus für die Kinder.\nZehn nach elf. Donner. Das Licht ist aus. Ich schreibe weiter.\nMr Crane steht auf. Erst die Knie, dann die Tür.\nIch zähle meinen Puls. Eine andere Uhr habe ich nicht.\nNeun Minuten. Die Tür. Er setzt sich.\nEtwas knistert unter seiner Weste.",
+    "stellen": [
+     {
+      "id": "tuer",
+      "name": "Er war fort",
+      "text": "Mr Crane verließ die Bibliothek gleich nach dem Donner. Doktor Marsh blieb.",
+      "worte": "Erst die Knie, dann die Tür."
+     },
+     {
+      "id": "puls",
+      "name": "Neun Minuten",
+      "text": "So lange war das Haus dunkel. Und so lange war er unterwegs.",
+      "worte": "Neun Minuten."
+     },
+     {
+      "id": "weste",
+      "name": "Es knistert",
+      "text": "Er kam mit etwas zurück, das er vorher nicht hatte.",
+      "worte": "Etwas knistert unter seiner Weste."
+     }
+    ]
+   },
+   "funde": {
+    "weste": [
+     "rm_knistern"
+    ]
+   }
+  },
+  {
+   "id": "l_salon",
+   "titel": "Stimmen am Kamin",
+   "text": [
+    "Mr Crane und Tilly stehen am Kamin, mit dem Rücken zur Tür. Du duckst dich hinter die Polster."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "belauschen",
+    "ort": "am_salonkamin",
+    "leute": [
+     "anwalt",
+     "zofe"
+    ],
+    "schwer": "leicht",
+    "ich": [
+     8.6,
+     12.6
+    ],
+    "saetze": [
+     {
+      "wer": "zofe",
+      "text": "Ich habe es gesehen, Mr Crane. Heute Nachmittag. Mit der kleinen Schere."
+     },
+     {
+      "wer": "anwalt",
+      "text": "Dann haben Sie sehr gute Augen, Miss Wren."
+     },
+     {
+      "wer": "zofe",
+      "text": "Muss ich das jemandem sagen?"
+     },
+     {
+      "wer": "anwalt",
+      "text": "Hat Sie denn jemand danach gefragt?"
+     },
+     {
+      "wer": "zofe",
+      "text": "Nein."
+     },
+     {
+      "wer": "anwalt",
+      "text": "Dann haben Sie auch nicht gelogen. Merken Sie sich den Unterschied. In London kann man davon leben."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "anwalt",
+     "text": "Kommen Sie ruhig näher. Der Kamin ist für alle da."
+    },
+    "Tilly sieht auf ihre Schuhe. Du sagst, du hättest dein Notizbuch gesucht. Es steckt gut sichtbar in deiner Brusttasche."
+   ]
+  },
+  {
+   "id": "r_tabletts",
+   "art": "zuordnen",
+   "titel": "Wer frühstückt was?",
+   "text": [
+    "Pell kennt jeden in diesem Haus. Du inzwischen auch."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Ein Ei, vier Minuten. Und zwei Tassen.",
+    "Drei Scheiben trockenes Brot, nach der Größe geordnet",
+    "Heller Tee und ein Veilchen in einem Eierbecher",
+    "Zwei weiche Eier. Unter dem Teller klemmt eine Rennzeitung.",
+    "Schwarzer Kaffee und ein Apfel, den man im Gehen essen kann",
+    "Ein Becher so groß wie ein Eimer. Kein Löffel."
+   ],
+   "rechts": [
+    "Lord Edmund",
+    "Mr Crane",
+    "Lady Constance",
+    "Julian",
+    "Doktor Marsh",
+    "Silas"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_schnipsel",
+    "rm_wald"
+   ],
+   "zeilen": [
+    "Papierkrümel. Und Papier, das in den Wald zurückwill. Er hat dir geantwortet. Er hat dir sogar ganz genau geantwortet.",
+    "Seite vier ist zerschnitten. Und sie steckt in einem Buch über Wälder."
+   ],
+   "gibt": [
+    "f_buchidee"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_tuer",
+   "text": "Sprich mit Doktor Marsh. Durch die Kellertür, wenn es sein muss.",
+   "hilfen": [
+    "Die Kellertür ist in der Küche. Julian hält davor Wache."
+   ],
+   "fertig": [
+    "griff:kellertuer.reden"
+   ]
+  },
+  {
+   "id": "z_tee",
+   "text": "Beweise, dass im Tee keine Herztropfen waren.",
+   "hilfen": [
+    "Die Teekanne steht noch im Arbeitszimmer. Niemand hat sie angerührt.",
+    "Doktor Marsh kennt eine Probe. Frag sie durch das Schlüsselloch, sobald du den Tee hast.",
+    "Der Chemiekasten in der Bibliothek ist noch offen. Das Rezept steht in deinem Notizbuch."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "fertig": [
+    "rm_kein_gift"
+   ]
+  },
+  {
+   "id": "z_flasche",
+   "text": "Warum ist die Flasche halb leer?",
+   "hilfen": [
+    "Lord Edmund bekam die Tropfen jeden Morgen in den Tee. Jemand in diesem Haus zählt alles.",
+    "Im Speiseschrank in der Küche hängt eine Liste."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "fertig": [
+    "f_rechnung"
+   ]
+  },
+  {
+   "id": "z_seite",
+   "text": "Finde Seite vier.",
+   "hilfen": [
+    "Mr Crane sagt niemals etwas Falsches. Hör ihm genau zu, wenn du ihn nach der Seite fragst.",
+    "„Zurück in den Wald.“ Es gibt in der Bibliothek ein Buch über Wälder.",
+    "Auf dem Boden neben seinem Sessel liegen Papierkrümel. Er hat sie also zerschnitten."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "fertig": [
+    "rm_seite_vier"
+   ]
+  },
+  {
+   "id": "z_zwei",
+   "text": "Lord Edmund schrieb Doktor Marsh zwei Zettel. Wo ist der zweite?",
+   "hilfen": [
+    "Die Tinte war noch nicht trocken. Wann hätte Pell ihn wohl überbracht?",
+    "Pell hat in der Nacht schon die Frühstückstabletts gerichtet. Sie stehen im Speisesaal."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "fertig": [
+    "rm_zettel_zwei"
+   ]
+  },
+  {
+   "id": "z_satz",
+   "text": "Bekommt das Krankenhaus im neuen Testament wirklich nichts?",
+   "hilfen": [
+    "Lies den Entwurf noch einmal selbst. Er liegt im Sekretär im Arbeitszimmer."
+   ],
+   "wenn": [
+    "griff:kellertuer.reden"
+   ],
+   "fertig": [
+    "rm_halber_satz"
+   ]
+  },
+  {
+   "id": "z_lauschen",
+   "text": "Mr Crane redet im Salon mit jemandem. Hör zu.",
+   "hilfen": [
+    "Die Flügeltür zwischen Halle und Salon steht einen Spalt offen.",
+    "Bleib hinter den Sesseln und warte, bis sie sich wieder dem Kamin zuwenden."
+   ],
+   "wenn": [
+    "f_schnipsel"
+   ],
+   "fertig": [
+    "rm_belauscht"
+   ]
+  },
+  {
+   "id": "z_verhandlung",
+   "text": "Lies Mr Cranes halbe Sätze zu Ende.",
+   "hilfen": [
+    "Er lügt nicht. Er hört nur zu früh auf. Zu jedem Satz hast du die andere Hälfte gefunden."
+   ],
+   "wenn": [
+    "ereignis:e_sammlung"
+   ],
+   "fertig": [
+    "verhoer:v_crane"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib auf, was die ganze Wahrheit war.",
+   "hilfen": [
+    "Das Dienstbuch wartet. Diesmal schreibst du auf beide Seiten."
+   ],
+   "wenn": [
+    "wahl:e_wahl=laut|wahl:e_wahl=still"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "tuer_kitchen_cellar",
+   "fehlt": [
+    "Abgeschlossen. Den Schlüssel trägt Lady Constance um den Hals."
+   ],
+   "zu": [
+    "f_kellerschluessel"
+   ]
+  },
+  {
+   "id": "fridge_22_1",
+   "zeilen": [
+    "Der halbe Pudding ist weg. Auf dem Zettel steht jetzt in anderer Schrift: „Vorbehaltlich.“"
+   ]
+  },
+  {
+   "id": "cabinet_19_8",
+   "zeilen": [
+    "Teller, Teller, Teller. Dahinter steht ein großer flacher Kasten mit Messinggriffen. Er ist so blank, dass du dich darin siehst. Du siehst müde aus."
+   ]
+  },
+  {
+   "id": "sofa_5_11",
+   "zeilen": [
+    "Unter dem Polster steckt ein Notenblatt. Oben steht: „Für C., sobald ich mich traue.“ Es ist ein einziger Takt, siebenmal durchgestrichen."
+   ]
+  },
+  {
+   "id": "bookshelf_1_3",
+   "zeilen": [
+    "Ein Buch über Anstand fällt heraus. Jemand hat alle Stellen unterstrichen, an denen man lachen darf. Es sind zwei."
+   ]
+  },
+  {
+   "id": "cabinet_17_1",
+   "zeilen": [
+    "Hinter den Bohnen steht ein Schälchen Milch. Daneben liegt ein Schild: „Katze. Kein Gast.“ Jemand hat „kein“ durchgestrichen."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_sammlung",
+   "zeilen": [
+    "Du läutest die Tischglocke. Einmal genügt. Es hat ohnehin niemand geschlafen.",
+    "Alle kommen in den Speisesaal. Lady Constance holt Doktor Marsh selbst aus dem Keller. Sie gehen nebeneinander, und keine von beiden sagt ein Wort.",
+    {
+     "wer": "ich",
+     "text": "Mr Crane, würden Sie Ihre Sätze von vorhin bitte wiederholen? Einen nach dem anderen."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Mit Vergnügen. Sie sind alle wahr."
+    },
+    {
+     "wer": "ich",
+     "text": "Das weiß ich. Ich möchte sie nur zu Ende lesen."
+    }
+   ],
+   "wenn": [
+    "rm_kein_gift",
+    "f_rechnung",
+    "rm_halber_satz",
+    "rm_seite_vier",
+    "rm_zettel_zwei",
+    "rm_belauscht"
+   ],
+   "titel": "Frühstück im Dunkeln",
+   "zu": "an_den_leuchtern",
+   "personen": {
+    "aerztin": "an_den_leuchtern",
+    "witwe": "am_geschirrschrank",
+    "neffe": "bei_neffe",
+    "anwalt": [
+     23.5,
+     9.5
+    ],
+    "koechin": [
+     20.5,
+     12.8
+    ],
+    "gaertner": [
+     27.5,
+     12.8
+    ],
+    "zofe": [
+     19.5,
+     9.6
+    ],
+    "butler": "an_der_anrichte"
+   }
+  },
+  {
+   "id": "e_wahl",
+   "zeilen": [
+    "Alle reden durcheinander. Mrs Hobbs hat wieder die Kelle in der Hand, diesmal in die andere Richtung.",
+    "Mr Crane streicht seine Weste glatt. Er tut es sehr vorsichtig, wie bei etwas, das nicht knicken darf."
+   ],
+   "wenn": [
+    "verhoer:v_crane"
+   ],
+   "titel": "Neun Minuten",
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "laut",
+      "text": "Du fragst vor allen: Was tragen Sie unter der Weste?",
+      "zeilen": [
+       "Er zieht ein Taschentuch heraus. „Donnerstag“ ist darauf gestickt.",
+       {
+        "wer": "anwalt",
+        "text": "Es ist nach Mitternacht. Ich habe gewechselt."
+       },
+       "Alle lachen, sogar Doktor Marsh. Nur du hast gesehen, dass er zuerst in die andere Tasche greifen wollte."
+      ],
+      "gibt": [
+       "g_rm_crane_laut"
+      ]
+     },
+     {
+      "id": "still",
+      "text": "Du sagst nichts und merkst dir die Weste.",
+      "zeilen": [
+       "Er sieht dich an. Du siehst in deinen Tee.",
+       "Lass ihn glauben, du hättest es nicht bemerkt. Wer sich sicher fühlt, holt irgendwann hervor, was er versteckt."
+      ],
+      "gibt": [
+       "g_rm_crane_still"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_tag",
+   "zeilen": [
+    "Du klappst das Dienstbuch zu und gehst vor die Tür. Hinter dem Moor liegt ein gelber Streifen. Der Nebel hebt sich wie ein Vorhang, der es nicht eilig hat."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "zeit": "tag",
+   "zu": "vor_dem_portal",
+   "personen": {
+    "gaertner": "vor_dem_portal"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, fünfter Eintrag",
+  "saetze": [
+   "Die Flasche war halb leer, weil {zahl} nötig waren.",
+   "Im Tee war nur {tee}.",
+   "Lord Edmund wollte Doktor Marsh nicht verraten. Er wollte ihr {geschenk} schenken.",
+   "Beim Donner schrieb sie Seite vier, und {crane} ging hinaus.",
+   "Er war neun Minuten fort, und zwar im {raum}.",
+   "Jeder seiner Sätze war {wahr}. Es fehlte nur jedes Mal {haelfte}."
+  ],
+  "hilfen": [
+   "Pells Striche, das blaue Papier, die Serviette, Seite vier.",
+   "Mr Crane lügt nicht. Er hört nur zu früh auf."
+  ],
+  "luecken": {
+   "zahl": {
+    "liste": "mengen",
+    "wort": 1
+   },
+   "tee": {
+    "liste": "mengen",
+    "wort": 2
+   },
+   "geschenk": {
+    "liste": "mengen",
+    "wort": 3
+   },
+   "crane": {
+    "liste": "personen",
+    "wort": 0
+   },
+   "raum": {
+    "liste": "orte",
+    "wort": 2
+   },
+   "wahr": {
+    "liste": "worte",
+    "wort": 1
+   },
+   "haelfte": {
+    "liste": "worte",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "mengen": [
+    {
+     "text": "sechs Butterbrote"
+    },
+    {
+     "text": "dreihundert Tropfen"
+    },
+    {
+     "text": "viel zu viel Zucker"
+    },
+    {
+     "text": "ihren eigenen Namen"
+    }
+   ],
+   "personen": [
+    {
+     "text": "Mr Crane"
+    },
+    {
+     "text": "die Katze"
+    },
+    {
+     "text": "Mrs Hobbs"
+    }
+   ],
+   "orte": [
+    {
+     "text": "alten Wald"
+    },
+    {
+     "text": "dunklen Keller"
+    },
+    {
+     "text": "stillen Arbeitszimmer"
+    }
+   ],
+   "worte": [
+    {
+     "text": "frei erfunden"
+    },
+    {
+     "text": "buchstäblich wahr"
+    },
+    {
+     "text": "die andere Hälfte"
+    }
+   ]
+  },
+  "wenn": [
+   "wahl:e_wahl=laut|wahl:e_wahl=still"
+  ]
+ }
+}

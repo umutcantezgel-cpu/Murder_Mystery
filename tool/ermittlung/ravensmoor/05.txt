@@ -1,0 +1,1164 @@
+// Ravensmoor 1891, Kapitel 5: halb fünf bis Tagesanbruch. Alles zeigt auf Doktor Marsh.
+@kapitel minuten=55 start=an_den_leuchtern zeit=nacht trocken tot=edmund braucht=rm_diplom,rm_drohung,rm_marsh_wahr,rm_bericht_luecke,rm_crane_tuer,rm_marsh_tuer,f_zeit nimmt=f_mappe,f_pell_zettel,rm_fingerhut,rm_herz,f_spitz,f_taschentuch,rm_crane_knapp,rm_schere,f_silas_draussen,rm_patienten,f_haushalt
+# Halb leer
+= Half Empty
+* Mr Crane behauptet nichts. Er hält nur eine Flasche hoch. Mehr braucht es manchmal nicht.
+= Mr Crane claims nothing. He merely holds up a bottle. Sometimes that is all it takes.
+
+@vorspann
+Alle sind gekommen. Lady Constance trägt einen Morgenmantel wie eine Rüstung. Julian hat noch die Kreuzsieben an der Wange.
+= Everyone has come. Lady Constance is wearing a dressing gown like a suit of armour. Julian still has the seven of clubs on his cheek.
+anwalt: Diese Flasche stand in der Tasche von Doktor Marsh. Darin sind Herztropfen. Ein paar davon helfen. Zu viele halten ein Herz an. Fragen Sie jeden Apotheker.
+= This bottle was in Doctor Marsh's bag. It contains heart drops. A few of them help. Too many stop a heart. Ask any chemist.
+anwalt: Lord Edmund hatte ein schwaches Herz. Woran er starb, hat uns nur eine Person gesagt. Dieselbe, der die Tasche gehört.
+= Lord Edmund had a weak heart. Only one person has told us what he died of. The same person who owns the bag.
+Er stellt die Flasche auf den Tisch. Sie ist halb leer. Alle sehen sie an, als könnte sie selbst antworten.
+= He sets the bottle on the table. It is half empty. Everyone looks at it as if it could answer for itself.
+neffe: Moment. Das heißt, sie hat ihn …
+= Wait. That means she …
+anwalt: Das haben Sie gesagt, Mr Julian. Ich habe nur eine Flasche hingestellt.
+= You said that, Mr Julian. I merely put down a bottle.
+Mrs Hobbs greift nach der Suppenkelle. Lady Constance steht auf.
+= Mrs Hobbs reaches for the soup ladle. Lady Constance rises.
+witwe: Der Vorratskeller hat ein gutes Schloss. Bis das Wasser sinkt.
+= The storage cellar has a good lock. Until the water goes down.
+Doktor Marsh setzt ihren Hut auf. Sehr gerade.
+= Doctor Marsh puts on her hat. Very straight.
+aerztin: Bemühen Sie sich nicht. Ich finde den Weg.
+= Don't trouble yourselves. I know the way.
+
+@personen aerztin=am_kellerregal witwe=22.5/9.5 neffe=23.4/4.6 anwalt=bei_anwalt koechin=bei_koechin gaertner=vor_dem_portal zofe=bei_zofe butler=an_der_anrichte edmund=bei_edmund
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_tuer fertig=griff:kellertuer.reden
+# Sprich mit Doktor Marsh. Durch die Kellertür, wenn es sein muss.
+= Talk to Doctor Marsh. Through the cellar door, if need be.
+? Die Kellertür ist in der Küche. Julian hält davor Wache.
+= The cellar door is in the kitchen. Julian is standing guard outside it.
+@ziel z_tee wenn=griff:kellertuer.reden fertig=rm_kein_gift
+# Beweise, dass im Tee keine Herztropfen waren.
+= Prove that there were no heart drops in the tea.
+? Die Teekanne steht noch im Arbeitszimmer. Niemand hat sie angerührt.
+= The teapot is still in the study. Nobody has touched it.
+? Doktor Marsh kennt eine Probe. Frag sie durch das Schlüsselloch, sobald du den Tee hast.
+= Doctor Marsh knows a test. Ask her through the keyhole once you have the tea.
+? Der Chemiekasten in der Bibliothek ist noch offen. Das Rezept steht in deinem Notizbuch.
+= The chemistry case in the library is still open. The recipe is in your notebook.
+@ziel z_flasche wenn=griff:kellertuer.reden fertig=f_rechnung
+# Warum ist die Flasche halb leer?
+= Why is the bottle half empty?
+? Lord Edmund bekam die Tropfen jeden Morgen in den Tee. Jemand in diesem Haus zählt alles.
+= Lord Edmund had the drops in his tea every morning. Somebody in this house counts everything.
+? Im Speiseschrank in der Küche hängt eine Liste.
+= There is a list hanging in the larder in the kitchen.
+@ziel z_seite wenn=griff:kellertuer.reden fertig=rm_seite_vier
+# Finde Seite vier.
+= Find page four.
+? Mr Crane sagt niemals etwas Falsches. Hör ihm genau zu, wenn du ihn nach der Seite fragst.
+= Mr Crane never says anything untrue. Listen to him carefully when you ask him about the page.
+? „Zurück in den Wald.“ Es gibt in der Bibliothek ein Buch über Wälder.
+= “Back to the forest.” There is a book about forests in the library.
+? Auf dem Boden neben seinem Sessel liegen Papierkrümel. Er hat sie also zerschnitten.
+= There are crumbs of paper on the floor beside his armchair. So he cut it up.
+@ziel z_zwei wenn=griff:kellertuer.reden fertig=rm_zettel_zwei
+# Lord Edmund schrieb Doktor Marsh zwei Zettel. Wo ist der zweite?
+= Lord Edmund wrote Doctor Marsh two notes. Where is the second?
+? Die Tinte war noch nicht trocken. Wann hätte Pell ihn wohl überbracht?
+= The ink was not yet dry. When do you suppose Pell would have delivered it?
+? Pell hat in der Nacht schon die Frühstückstabletts gerichtet. Sie stehen im Speisesaal.
+= Pell has already laid the breakfast trays during the night. They are in the dining room.
+@ziel z_satz wenn=griff:kellertuer.reden fertig=rm_halber_satz
+# Bekommt das Krankenhaus im neuen Testament wirklich nichts?
+= Does the hospital really get nothing in the new will?
+? Lies den Entwurf noch einmal selbst. Er liegt im Sekretär im Arbeitszimmer.
+= Read the draft again for yourself. It is in the bureau in the study.
+@ziel z_lauschen wenn=f_schnipsel fertig=rm_belauscht
+# Mr Crane redet im Salon mit jemandem. Hör zu.
+= Mr Crane is talking to someone in the drawing room. Listen in.
+? Die Flügeltür zwischen Halle und Salon steht einen Spalt offen.
+= The double door between the hall and the drawing room is open a crack.
+? Bleib hinter den Sesseln und warte, bis sie sich wieder dem Kamin zuwenden.
+= Stay behind the armchairs, and wait until they turn back to the fire.
+@ziel z_verhandlung wenn=ereignis:e_sammlung fertig=verhoer:v_crane
+# Lies Mr Cranes halbe Sätze zu Ende.
+= Read Mr Crane's half sentences to the end.
+? Er lügt nicht. Er hört nur zu früh auf. Zu jedem Satz hast du die andere Hälfte gefunden.
+= He isn't lying. He just stops too soon. You have found the other half of every sentence.
+@ziel z_bericht wenn=wahl:e_wahl=laut|wahl:e_wahl=still fertig=bericht
+# Schreib auf, was die ganze Wahrheit war.
+= Write down what the whole truth was.
+? Das Dienstbuch wartet. Diesmal schreibst du auf beide Seiten.
+= The notebook is waiting. This time you write on both sides.
+
+// ---------------------------------------------------------------- Kellertür und Julian
+
+@gespraech neffe
+Julian sitzt auf einem Hocker vor der Kellertür. Er hat eine Pfanne auf dem Schoß und versucht, gefährlich auszusehen.
+= Julian is sitting on a stool outside the cellar door. He has a frying pan on his lap and is trying to look dangerous.
+neffe: Ich halte Wache. Bis jetzt ist nur die Katze gekommen. Ich habe sie durchgelassen.
+= I'm on guard. So far only the cat has come. I let her through.
++thema wache
+# Glauben Sie, dass sie es war?
+= Do you believe she did it?
+neffe: Nein. Doch. Ich weiß es nicht. Crane hat so ruhig geredet. Wenn jemand so ruhig redet, denke ich immer, ich hätte etwas nicht verstanden.
+= No. Yes. I don't know. Crane talked so calmly. When somebody talks that calmly, I always think there's something I haven't understood.
+ich: Was hat er denn behauptet?
+= And what exactly did he claim?
+Julian öffnet den Mund. Er macht ihn wieder zu.
+= Julian opens his mouth. He shuts it again.
+neffe: Eigentlich nichts.
+= Nothing, actually.
++thema arm wenn=thema:neffe_wache
+# Kennen Sie Doktor Marsh schon lange?
+= Have you known Doctor Marsh for long?
+neffe: Seit ich dreizehn war. Ich bin vom Stalldach gefallen, weil jemand gewettet hatte, dass ich es nicht tue. Ich.
+= Since I was thirteen. I fell off the stable roof because somebody had bet I wouldn't. Me.
+neffe: Sie hat mir den Arm gerichtet und dabei die Namen aller Knochen aufgesagt. Ich kann sie noch. Elle, Speiche, Dummkopf.
+= She set my arm and recited the names of all the bones while she did it. I still know them. Ulna, radius, nincompoop.
++thema karten wenn=thema:neffe_wache
+# Was schieben Sie da unter der Tür durch?
+= What are you pushing under the door?
+neffe: Karten. Sie langweilt sich. Wir spielen Schnippschnapp. Sie führt mit neunzehn Runden.
+= Cards. She's bored. We're playing snap. She's nineteen rounds ahead.
+ich: Durch eine geschlossene Tür?
+= Through a closed door?
+neffe: Sie sagt, sie höre an meinem Atem, was ich habe.
+= She says she can tell what I've got by the way I breathe.
++zeige rm_kein_gift
+neffe: Dann war es gar nicht … Dann sitze ich hier mit einer Pfanne vor einer völlig unschuldigen …
+= Then it wasn't … Then I'm sitting here with a frying pan outside a completely innocent …
+Er schiebt die Pfanne mit dem Fuß unter den Tisch.
+= He pushes the frying pan under the table with his foot.
++zeige rm_zettel_zwei
+neffe: Das hat er für sie gemacht? Einfach so? Warum hat er nie einem von uns gesagt, dass er nett ist?
+= He did that for her? Just like that? Why did he never tell any of us that he was nice?
++zeige rm_diplom
+neffe: Das zeigen Sie besser nicht Crane. Oh. Er weiß es schon? Er sieht aus, als wüsste er es schon.
+= Better not show that to Crane. Oh. Does he know already? He looks as if he knows already.
++nichts
+neffe: Ich bin heute Wache. Fürs Denken ist jemand anderes da.
+= I'm the guard today. Thinking is somebody else's job.
+neffe: Schnapp! Verzeihung. Das war nicht für Sie.
+= Snap! Sorry. That wasn't meant for you.
+
+@stelle kellertuer ort=tuer_kitchen_cellar
+# Die Kellertür
+= The cellar door
+Schwere Eiche und ein Schloss wie an einem Gefängnis. Durch das Schlüsselloch siehst du ein Auge. Es sieht dich an.
+= Heavy oak, and a lock like the one on a prison. Through the keyhole you see an eye. It is looking at you.
++griff reden
+# Durch das Schlüsselloch sprechen
+= Speak through the keyhole
+ich: Geht es Ihnen gut?
+= Are you all right?
+aerztin: Es ist kühl, trocken und ruhig. Ich hatte schon schlechtere Zimmer. Hat jemand nach den vier Kindern im Dorf geschickt?
+= It is cool, dry and quiet. I have had worse rooms. Has anyone sent word to the four children in the village?
+ich: Das Wasser steht noch.
+= The water is still up.
+aerztin: Dann beeilen Sie sich. Nicht meinetwegen.
+= Then hurry. Not on my account.
+aerztin: Es gibt vier Dinge, die Crane nicht gesagt hat. Was im Tee war. Warum die Flasche halb leer ist. Was auf Seite vier steht. Und wie sein Satz über das Krankenhaus weitergeht.
+= There are four things that Crane didn't say. What was in the tea. Why the bottle is half empty. What is on page four. And how his sentence about the hospital goes on.
++griff probe wenn=f_teeprobe gibt=f_rezept
+# Nach einer Probe für den Tee fragen
+= Ask about a test for the tea
+aerztin: Ja, die gibt es. Schreiben Sie mit. Und halten Sie sich an die Reihenfolge. Die Chemie verzeiht nichts. Darin ist sie wie meine Mutter.
+= Yes, there is one. Write this down. And stick to the order. Chemistry forgives nothing. In that respect it is like my mother.
++griff seite wenn=rm_seite_vier
+# Seite vier unter der Tür durchschieben
+= Slide page four under the door
+Eine Weile hörst du nur Papier.
+= For a while you hear nothing but paper.
+aerztin: Er hat sie zerschnitten. Und Sie haben sie wieder zusammengesetzt. Sie sollten Chirurgie versuchen.
+= He cut it up. And you put it back together. You should try surgery.
++griff luft wenn=griff:kellertuer.probe
+# Fragen, was da drin so zieht
+= Ask where the draught is coming from
+aerztin: Das frage ich mich auch. Hinter dem Regal mit dem Pflaumenmus kommt kalte Luft durch. In einem Keller ohne Fenster. Interessant, nicht wahr?
+= I was wondering that myself. There is cold air coming from behind the shelf with the plum jam. In a cellar without windows. Interesting, isn't it?
+
+@ding tuer_kitchen_cellar zu=f_kellerschluessel
+! Abgeschlossen. Den Schlüssel trägt Lady Constance um den Hals.
+= Locked. Lady Constance is wearing the key round her neck.
+
+@fakt f_rezept schrift
+# Die Teeprobe
+= The tea test
+So hat Doktor Marsh es durch das Schlüsselloch diktiert.
+= This is how Doctor Marsh dictated it through the keyhole.
+- Erst der Tee, dann die Flamme. Nie umgekehrt.
+= First the tea, then the flame. Never the other way round.
+- Warm muss er sein, bevor der braune Tropfen fällt.
+= It must be warm before the brown drop falls.
+- Zählen Sie bis zwanzig. Langsam. Nicht wie Julian.
+= Count to twenty. Slowly. Not like Julian.
+- Ganz zuletzt das blaue Papier. Wird es grün, waren Herztropfen darin.
+= The blue paper comes last of all. If it turns green, there were heart drops in it.
+
+// ---------------------------------------------------------------- Der Tee
+
+@stelle schreibtisch ort=desk_12_3 wenn=griff:kellertuer.reden
+# Der Schreibtisch im Arbeitszimmer
+= The desk in the study
+Die Kanne steht noch da, wo sie um zehn hingestellt wurde. Der Tee ist kalt und schwarz. Jemand hat eine Decke über Lord Edmund gelegt. Sie hat ein Muster aus kleinen Raben.
+= The pot is still where it was put down at ten. The tea is cold and black. Somebody has laid a blanket over Lord Edmund. It has a pattern of little ravens.
++griff kanne gibt=f_teeprobe
+# Etwas Tee in ein Gläschen gießen
+= Pour some tea into a little glass jar
+Am Boden der Kanne liegt etwas Weißes. Du hältst den Atem an. Dann probierst du es mit dem kleinen Finger. Es ist Zucker. Es ist unfassbar viel Zucker.
+= There is something white at the bottom of the pot. You hold your breath. Then you try it with your little finger. It is sugar. It is an unbelievable amount of sugar.
+Pell sagte, ein Stück. Offenbar hat Lord Edmund nachgeholfen, sobald Pell aus dem Zimmer war.
+= One lump, Pell said. Evidently Lord Edmund helped things along as soon as Pell had left the room.
+@fakt f_teeprobe ding
+# Ein Gläschen Tee
+= A little jar of tea
+Aus der Kanne auf Lord Edmunds Schreibtisch. Schwarz, kalt und furchtbar süß.
+= From the pot on Lord Edmund's desk. Black, cold and terribly sweet.
+
+@stelle chemiekasten ort=am_chemiekasten wenn=f_rezept
+# Der Chemiekasten
+= The chemistry case
+Der Kasten steht offen. Du hast ein Gläschen Tee, eine Kerze, ein braunes Fläschchen und einen Streifen blaues Papier. Jetzt nur nichts verschütten.
+= The case is open. You have a little jar of tea, a candle, a small brown bottle and a strip of blue paper. Now just don't spill anything.
++griff probe raetsel=r_probe gibt=rm_kein_gift
+# Die Probe machen
+= Carry out the test
+Lord Edmund wurde nicht vergiftet. Nur sein Tee hätte jeden Zahnarzt zum Weinen gebracht.
+= Lord Edmund wasn't poisoned. But his tea would have made any dentist weep.
+@raetsel r_probe art=reihe
+# Die Probe
+= The test
+Halte dich an die Reihenfolge. Die Chemie verzeiht nichts.
+= Stick to the order. Chemistry forgives nothing.
++teile
+Tee in das saubere Glas gießen
+= Pour tea into the clean glass
+Das Glas über die Kerze halten, bis es warm ist
+= Hold the glass over the candle until it is warm
+Einen Tropfen aus dem braunen Fläschchen hineingeben
+= Add one drop from the small brown bottle
+Bis zwanzig zählen
+= Count to twenty
+Das blaue Papier eintauchen
+= Dip in the blue paper
+? Lies das Rezept im Notizbuch. Jede Zeile verrät eine Nachbarschaft.
+= Read the recipe in your notebook. Every line tells you what comes next to what.
+? Tee, Flamme, Tropfen, Zählen, Papier.
+= Tea, flame, drop, counting, paper.
+! Du zählst bis zwanzig. Du zählst langsamer als je zuvor in deinem Leben.
+= You count to twenty. You count more slowly than ever before in your life.
+! Du ziehst das Papier heraus. Es ist blau. Du siehst noch einmal hin. Es bleibt blau.
+= You pull out the paper. It is blue. You look again. It stays blue.
+@fakt rm_kein_gift gedanke bleibt
+# Kein Gift im Tee
+= No poison in the tea
+Die Probe blieb blau. Im Tee waren keine Herztropfen, nur sehr viel Zucker. Lord Edmund starb so, wie Doktor Marsh es gesagt hat.
+= The test stayed blue. There were no heart drops in the tea, only a great deal of sugar. Lord Edmund died the way Doctor Marsh said he did.
+
+// ---------------------------------------------------------------- Die Flasche
+
+@stelle speiseschrank ort=am_speiseschrank wenn=griff:kellertuer.reden
+# Der Speiseschrank
+= The larder
+Innen an der Tür hängt ein Blatt, mit dem Lineal gezogen. Überschrift: „Tropfen Seiner Lordschaft“. Darunter stehen Striche in Zehnerreihen, jeder genau so lang wie der andere.
+= Inside the door hangs a sheet of paper, ruled in straight lines. It is headed: “His Lordship's drops”. Beneath it are strokes in rows of ten, each exactly as long as the next.
++griff striche raetsel=r_tropfen gibt=f_rechnung
+# Die Striche zählen und rechnen
+= Count the strokes and do the sum
+Neben dem letzten Strich steht in Pells kleiner Schrift: „Heute ohne Widerrede.“
+= Beside the last stroke, in Pell's small handwriting, it says: “Today without protest.”
+@raetsel r_tropfen art=auswahl
+# Wie voll müsste die Flasche sein?
+= How full should the bottle be?
+Auf der Flasche steht: sechshundert Tropfen. Lord Edmund bekam jeden Morgen drei. Auf der Liste sind zehn Reihen mit je zehn Strichen, einer für jeden Tag.
+= The bottle says: six hundred drops. Lord Edmund was given three every morning. On the list there are ten rows of ten strokes, one for each day.
+$ loesung: [3]
++optionen
+Leer bis auf den letzten Tropfen
+= Empty to the last drop
+Noch fast ganz voll
+= Still almost completely full
+Genau halb voll
+= Exactly half full
+Nur noch ein Viertel voll
+= Only a quarter full
+? Zehn mal zehn sind hundert Tage.
+= Ten times ten is a hundred days.
+? Hundert Tage zu drei Tropfen sind dreihundert Tropfen.
+= A hundred days at three drops a day makes three hundred drops.
+! Dreihundert von sechshundert. Kein Tropfen zu viel, kein Tropfen zu wenig.
+= Three hundred out of six hundred. Not a drop too many, not a drop too few.
+@fakt f_rechnung gedanke
+# Halb voll
+= Half full
+Hundert Tage lang drei Tropfen: Die Flasche muss halb leer sein. Pell hat jeden Morgen einen Strich gemacht.
+= Three drops for a hundred days: the bottle is bound to be half empty. Pell made a stroke every morning.
+
+// ---------------------------------------------------------------- Der Satz
+
+@stelle sekretaer ort=am_sekretaer wenn=griff:kellertuer.reden gibt=rm_halber_satz
+# Der Sekretär
+= The bureau
+Der Entwurf liegt noch in Cranes Mappe. Du suchst die Zeile über das Krankenhaus und liest sie laut, bis zum Punkt.
+= The draft is still in Crane's folder. You look for the line about the hospital and read it aloud, as far as the full stop.
+Mr Crane hat aufgehört, wo das Komma steht.
+= Mr Crane stopped at the comma.
+@fakt rm_halber_satz schrift bleibt
+# Der Satz mit dem Komma
+= The sentence with the comma
+So steht es im Entwurf des neuen Testaments.
+= This is what it says in the draft of the new will.
+- Das Krankenhaus im Dorf erhält nichts,
+= The village hospital shall receive nothing,
+- bis ich mit Doktor Marsh gesprochen habe.
+= until I have spoken to Doctor Marsh.
+
+// ---------------------------------------------------------------- Seite vier
+
+@gespraech anwalt
+Mr Crane sitzt wieder am Fenster. Neben ihm steht der leere Puddingteller. Er sieht aus wie ein Mann, der seine Arbeit getan hat.
+= Mr Crane is sitting at the window again. Beside him stands the empty pudding plate. He looks like a man who has done his work.
+anwalt: Sie sind verärgert. Das verstehe ich. Halbe Dinge ärgern jeden.
+= You are annoyed. I understand that. Half of a thing annoys everybody.
++thema flasche
+# Sie waren an der Arzttasche.
+= You have been in the doctor's bag.
+anwalt: Sie stand offen in der Halle. Ich habe hineingesehen, wie Sie. Der Unterschied ist nur, dass ich es sage.
+= It was standing open in the hall. I looked inside, as you did. The only difference is that I say so.
++thema beschuldigt
+# Sie haben eine Unschuldige einsperren lassen.
+= You have had an innocent woman locked up.
+anwalt: Ich habe niemanden beschuldigt. Prüfen Sie meine Sätze. Jeder einzelne ist wahr. Darauf lege ich Wert.
+= I have accused nobody. Check my sentences. Every single one of them is true. That matters to me.
+ich: Und was fehlt darin?
+= And what is missing from them?
+Er sieht dich an, zum ersten Mal wirklich interessiert.
+= He looks at you, genuinely interested for the first time.
+anwalt: Das ist eine sehr gute Frage. Die stellt sonst nie jemand.
+= That is a very good question. Nobody ever asks it.
++thema seite wenn=griff:kellertuer.reden gibt=rm_wald
+# Wo ist die letzte Seite des Berichts?
+= Where is the last page of the report?
+anwalt: Papier ist aus Holz. Es will immer zurück in den Wald. Mehr sage ich dazu nicht.
+= Paper is made of wood. It always wants to go back to the forest. That is all I shall say.
++thema neun wenn=rm_seite_vier
+# Sie waren neun Minuten lang nicht in der Bibliothek.
+= You were out of the library for nine minutes.
+anwalt: Heben Sie sich das für später auf. Vor Publikum haben Sie mehr davon.
+= Save that for later. It will be worth more to you in front of an audience.
++zeige f_rechnung
+anwalt: Dreihundert Tropfen. Ja. Das kommt genau hin.
+= Three hundred drops. Yes. That works out exactly.
+ich: Sie wussten das?
+= You knew that?
+anwalt: Ich kann rechnen. Es hat mich nur niemand darum gebeten.
+= I can do sums. It's just that nobody asked me to.
++zeige rm_halber_satz
+anwalt: Ein hübsches Komma. Sehr viele Leute hören es nicht.
+= A pretty comma. A great many people don't hear it.
++zeige f_schnipsel
+anwalt: Ich schneide. Das wissen Sie doch. Es beruhigt mich.
+= I cut things. You know that. It calms me.
++zeige rm_belauscht
+anwalt: Sie haben gelauscht. In einem fremden Haus, mitten in der Nacht. Darf ich das so aufschreiben? Es wäre wahr.
+= You were eavesdropping. In somebody else's house, in the middle of the night. May I write that down? It would be true.
++nichts
+anwalt: Das ist vollständig. Es interessiert mich daher nicht.
+= That is complete. It therefore doesn't interest me.
+anwalt: Fragen Sie genauer. Ich beantworte jede genaue Frage.
+= Ask more precisely. I answer every precise question.
+@fakt rm_wald aussage bleibt
+# „Zurück in den Wald“
+= “Back to the forest”
+Mr Crane sagt über die fehlende Seite nur: Papier ist aus Holz und will zurück in den Wald.
+= All Mr Crane says about the missing page is: paper is made of wood and wants to go back to the forest.
+
+@stelle fenstersessel ort=armchair_1_5 wenn=griff:kellertuer.reden gibt=f_schnipsel
+# Der Sessel am Fenster
+= The armchair by the window
+Hier saß Mr Crane, als das Licht ausging. Auf dem Teppich liegen helle Krümel, fein wie Schnee. Du hebst einen mit dem nassen Finger auf. Es ist Papier. An einer Kante ist schwarze Tinte.
+= This is where Mr Crane was sitting when the lights went out. There are pale crumbs on the carpet, as fine as snow. You pick one up with a wet finger. It is paper. There is black ink along one edge.
+@fakt f_schnipsel ding
+# Papierkrümel am Sessel
+= Paper crumbs by the armchair
+Unter dem Sessel am Fenster liegen feine Papierschnitzel. An einem klebt schwarze Eisentinte, wie Doktor Marsh sie benutzt.
+= There are fine snippets of paper beneath the armchair by the window. One of them has black iron ink on it, the kind Doctor Marsh uses.
+@schluss f_schnipsel,rm_wald gibt=f_buchidee
+Papierkrümel. Und Papier, das in den Wald zurückwill. Er hat dir geantwortet. Er hat dir sogar ganz genau geantwortet.
+= Paper crumbs. And paper that wants to go back to the forest. He did answer you. In fact, he answered you very precisely.
+Seite vier ist zerschnitten. Und sie steckt in einem Buch über Wälder.
+= Page four has been cut up. And it is tucked inside a book about forests.
+@fakt f_buchidee gedanke
+# Ein Buch über Wälder
+= A book about forests
+Mr Crane lügt nicht. Wenn er Wald sagt, meint er Wald. In der Bibliothek stehen tausend Bücher.
+= Mr Crane doesn't lie. When he says forest, he means forest. There are a thousand books in the library.
+
+@stelle regal ort=bookshelf_4_1 wenn=f_buchidee
+# Das große Regal
+= The big bookcase
+Leder, Gold und Staub. Auf einem Brett fehlt der Staub vor genau einem Buch.
+= Leather, gold and dust. On one shelf the dust is missing in front of exactly one book.
++griff buch raetsel=r_buch
+# Das richtige Buch herausziehen
+= Pull out the right book
+Zwischen den Seiten stecken schmale Streifen, jeder als Lesezeichen in einem anderen Baum. Eiche, Buche, Erle, Esche.
+= Narrow strips are tucked between the pages, each one a bookmark in a different tree. Oak, beech, alder, ash.
++griff streifen wenn=griff:regal.buch raetsel=r_seite gibt=rm_seite_vier
+# Die Streifen zusammenlegen
+= Piece the strips together
+Du liest die Seite zweimal. Dann hörst du es selbst: die Knie, die Tür, neun Minuten Puls.
+= You read the page twice. Then you can hear it yourself: the knees, the door, nine minutes of pulse.
+@raetsel r_buch art=auswahl
+# Tausend Bücher
+= A thousand books
+Welches Buch meinte Mr Crane?
+= Which book did Mr Crane mean?
+$ loesung: [4]
++optionen
+„Recht und Ordnung“, neun Bände
+= “Law and Order”, in nine volumes
+„Husten und wie man ihn loswird“
+= “Coughs and How to Be Rid of Them”
+„Vögel, die im Moor nicht singen“
+= “Birds That Do Not Sing on the Moor”
+„Unsere alten Wälder“
+= “Our Ancient Forests”
+„Pudding für jeden Anlass“
+= “Puddings for Every Occasion”
+? Er sagte nicht Moor. Er sagte nicht Pudding.
+= He didn't say moor. He didn't say pudding.
+! Das Buch klemmt. Dann gibt es nach, und ein schmaler Papierstreifen segelt dir auf den Schuh.
+= The book sticks. Then it gives, and a narrow strip of paper comes sailing down on to your shoe.
+@raetsel r_seite art=handgriff
+# Die letzte Seite
+= The last page
+Im Dunkeln geschrieben, bei Licht zerschnitten. Lege die Streifen zusammen.
+= Written in the dark, cut up in the light. Piece the strips together.
+$ handgriff: "brief"
+$ schrift: "hand"
+$ format: "hoch"
+$ teile: 9
++text
+eigenes Haus für die Kinder.
+= house of their own for the children.
+Zehn nach elf. Donner. Das Licht ist aus. Ich schreibe weiter.
+= Ten past eleven. Thunder. The light has gone out. I shall go on writing.
+Mr Crane steht auf. Erst die Knie, dann die Tür.
+= Mr Crane gets up. First the knees, then the door.
+Ich zähle meinen Puls. Eine andere Uhr habe ich nicht.
+= I am counting my pulse. I have no other clock.
+Neun Minuten. Die Tür. Er setzt sich.
+= Nine minutes. The door. He sits down.
+Etwas knistert unter seiner Weste.
+= Something crackles beneath his waistcoat.
++stelle tuer
+# Er war fort
+= He was gone
+Mr Crane verließ die Bibliothek gleich nach dem Donner. Doktor Marsh blieb.
+= Mr Crane left the library straight after the thunder. Doctor Marsh stayed.
+- Erst die Knie, dann die Tür.
+= First the knees, then the door.
++stelle puls
+# Neun Minuten
+= Nine minutes
+So lange war das Haus dunkel. Und so lange war er unterwegs.
+= That is how long the house was dark. And that is how long he was out and about.
+- Neun Minuten.
+= Nine minutes.
++stelle weste gibt=rm_knistern
+# Es knistert
+= A crackle
+Er kam mit etwas zurück, das er vorher nicht hatte.
+= He came back with something he hadn't had before.
+- Etwas knistert unter seiner Weste.
+= Something crackles beneath his waistcoat.
+? Die gerade Schrift gehört nach oben. Je dunkler es wird, desto schiefer werden die Zeilen.
+= The straight writing belongs at the top. The darker it gets, the more crooked the lines become.
+! Vor allem ein eigenes Haus für die Kinder. So also geht der Satz zu Ende.
+= Above all a house of their own for the children. So that is how the sentence ends.
+@fakt rm_seite_vier schrift bleibt
+# Seite vier des Berichts
+= Page four of the report
+Im Dunkeln geschrieben, während das Haus schwarz war. Die Zeilen laufen übereinander.
+= Written in the dark, while the house was black. The lines run into one another.
+- Zehn nach elf. Donner. Ich schreibe weiter.
+= Ten past eleven. Thunder. I shall go on writing.
+- Mr Crane steht auf. Erst die Knie, dann die Tür.
+= Mr Crane gets up. First the knees, then the door.
+- Neun Minuten. Er setzt sich. Etwas knistert.
+= Nine minutes. He sits down. Something crackles.
+@fakt rm_knistern gedanke amRand bleibt
+# Unter Mr Cranes Weste
+= Beneath Mr Crane's waistcoat
+Als Mr Crane im Dunkeln zurückkam, knisterte etwas unter seiner Weste. Papier knistert so.
+= When Mr Crane came back in the dark, something crackled beneath his waistcoat. Paper crackles like that.
+
+// ---------------------------------------------------------------- Belauschen
+
+@stelle fluegeltuer ort=tuer_salon_hall wenn=f_schnipsel
+# Die Flügeltür zum Salon
+= The double door to the drawing room
+Sie steht einen Spalt offen. Dahinter flackert der Kamin, und jemand spricht sehr leise.
+= It is open a crack. Beyond it the fire is flickering, and somebody is speaking very quietly.
++griff lauschen raetsel=l_salon gibt=rm_belauscht
+# Hineinschleichen und zuhören
+= Creep in and listen
+Du wartest hinter dem Sessel, bis beide fort sind. Miss Wren. So heißt sie also mit Nachnamen. Du hattest nie gefragt.
+= You wait behind the armchair until they have both gone. Miss Wren. So that is her surname. You had never asked.
+@raetsel l_salon art=schleichen
+# Stimmen am Kamin
+= Voices by the fire
+Mr Crane und Tilly stehen am Kamin, mit dem Rücken zur Tür. Du duckst dich hinter die Polster.
+= Mr Crane and Tilly are standing by the fire with their backs to the door. You duck down behind the upholstery.
+$ art: "belauschen"
+$ ort: "am_salonkamin"
+$ leute: ["anwalt", "zofe"]
+$ schwer: "leicht"
+$ ich: [8.6, 12.6]
++saetze
+zofe: Ich habe es gesehen, Mr Crane. Heute Nachmittag. Mit der kleinen Schere.
+= I saw it, Mr Crane. This afternoon. With the little scissors.
+anwalt: Dann haben Sie sehr gute Augen, Miss Wren.
+= Then you have very good eyes, Miss Wren.
+zofe: Muss ich das jemandem sagen?
+= Do I have to tell anyone?
+anwalt: Hat Sie denn jemand danach gefragt?
+= Has anyone asked you about it?
+zofe: Nein.
+= No.
+anwalt: Dann haben Sie auch nicht gelogen. Merken Sie sich den Unterschied. In London kann man davon leben.
+= Then you haven't lied either. Remember the difference. In London one can make a living from it.
++entdeckt
+anwalt: Kommen Sie ruhig näher. Der Kamin ist für alle da.
+= Do come closer. The fire is for everyone.
+Tilly sieht auf ihre Schuhe. Du sagst, du hättest dein Notizbuch gesucht. Es steckt gut sichtbar in deiner Brusttasche.
+= Tilly looks at her shoes. You say you were looking for your notebook. It is clearly visible in your breast pocket.
+? Beide sehen nur in eine Richtung. Bleib hinter den Sesseln.
+= Both of them look in one direction only. Stay behind the armchairs.
+@fakt rm_belauscht aussage bleibt
+# „Dann haben Sie auch nicht gelogen“
+= “Then you haven't lied either”
+Tilly Wren hat am Nachmittag gesehen, wie Mr Crane etwas mit der kleinen Schere schnitt. Er riet ihr, nur zu antworten, wenn jemand fragt.
+= That afternoon Tilly Wren saw Mr Crane cutting something with the little scissors. He advised her only to answer if somebody asks.
+
+// ---------------------------------------------------------------- Halle
+
+@gespraech zofe
+Tilly sitzt auf der untersten Stufe und faltet ein Blatt schwarzes Papier immer kleiner.
+= Tilly is sitting on the bottom stair, folding a sheet of black paper smaller and smaller.
+zofe: Hoffentlich hat sie eine Decke. Es ist kalt da unten. Ich habe ihr meine gegeben, aber sagen Sie es nicht Mylady.
+= I hope she's got a blanket. It's cold down there. I gave her mine, but don't tell her ladyship.
++thema abstimmung
+# Haben Sie auch die Hand gehoben?
+= Did you raise your hand too?
+zofe: Ich habe gar nichts gehoben. Ich habe aber auch nichts gesagt.
+= I didn't raise anything. But I didn't say anything either.
+Sie faltet das Papier noch einmal. Es geht nicht mehr kleiner.
+= She folds the paper once more. It won't go any smaller.
++thema gesehen wenn=rm_belauscht
+# Was haben Sie heute Nachmittag gesehen?
+= What did you see this afternoon?
+Sie wird erst rot und dann weiß.
+= She turns red first, and then white.
+zofe: Wie Mr Crane Papier geschnitten hat.
+= Mr Crane cutting paper.
+ich: Das tut er doch immer.
+= But he does that all the time.
+zofe: Ja. Das tut er immer.
+= Yes. He does that all the time.
+Sie sieht dich an, als würde sie auf eine zweite Frage warten. Dann ruft Mrs Hobbs nach ihr, und der Augenblick ist vorbei.
+= She looks at you as if she were waiting for a second question. Then Mrs Hobbs calls for her, and the moment is gone.
++zeige rm_zettel_zwei
+zofe: Das ist das Schönste, was ich je gelesen habe. Und ich habe wirklich viel gelesen, was mich nichts angeht.
+= That's the loveliest thing I've ever read. And I've read an awful lot that's none of my business.
++zeige rm_kein_gift
+zofe: Dann muss sie sofort raus! Oder nach dem Frühstück? Nein, sofort!
+= Then she's got to come out at once! Or after breakfast? No, at once!
++nichts
+zofe: Fragen Sie mich lieber etwas anderes. Bitte.
+= Please ask me something else instead. Please.
+zofe: Ich falte gerade. Da kann ich nicht denken.
+= I'm folding. I can't think when I'm folding.
+
+@gespraech gaertner
+Die Tür nach draußen steht offen. Silas sitzt auf der Schwelle und sieht dem Wasser zu, als wäre es ein Beet.
+= The front door is open. Silas is sitting on the threshold, watching the water as if it were a flower bed.
+gaertner: Sinkt.
+= Going down.
++thema wasser
+# Wie lange noch, bis die Straße frei ist?
+= How long until the road is clear?
+gaertner: Da ist ein Pfosten. Sechs Kerben. Drei sieht man schon.
+= There's a post. Six notches. You can see three already.
+ich: Und wenn man alle sechs sieht?
+= And when you can see all six?
+gaertner: Kommt der Kahn mit der Polizei.
+= The boat comes, with the police.
+Es klingt nicht, als würde er sich darauf freuen.
+= He doesn't sound as if he is looking forward to it.
++thema marsh
+# Sie haben vorhin nicht die Hand gehoben.
+= You didn't raise your hand earlier.
+gaertner: Wer sechs Nächte bei einem Fuß sitzt, sticht keinen alten Mann.
+= Somebody who sits up six nights with a foot doesn't stab an old man.
+Es ist der längste Satz, den du je von ihm gehört hast. Er sieht selbst überrascht aus.
+= It is the longest sentence you have ever heard him say. He looks surprised himself.
++thema hell wenn=thema:gaertner_wasser
+# Sie wollten mir etwas sagen, wenn es hell ist.
+= You were going to tell me something when it got light.
+Er zeigt mit dem Daumen auf den Himmel. Hinter dem Moor liegt ein schmaler grauer Strich.
+= He points at the sky with his thumb. Beyond the moor lies a thin grey line.
+gaertner: Noch nicht hell.
+= Not light yet.
++zeige rm_seite_vier
+gaertner: Neun Minuten.
+= Nine minutes.
+Er zählt etwas an den Fingern ab. Es sind mehr Finger, als dir lieb ist.
+= He counts something off on his fingers. It is more fingers than you would like.
+gaertner: Waren viele unterwegs im Dunkeln.
+= A lot of people out and about in the dark.
++zeige rm_zettel_zwei
+gaertner: Hab ihm gesagt, er soll beide Seiten auf einen Bogen schreiben.
+= I told him to put both sides on one sheet.
++nichts
+gaertner: Hm.
+= Hm.
+gaertner: Frag das Wasser.
+= Ask the water.
+
+// ---------------------------------------------------------------- Küche
+
+@gespraech koechin
+Mrs Hobbs schneidet Butterbrote und schiebt sie einzeln unter der Kellertür durch.
+= Mrs Hobbs is cutting sandwiches and pushing them one by one under the cellar door.
+koechin: Eingesperrt ist eingesperrt. Aber verhungert wird bei mir nicht.
+= Locked up is locked up. But nobody starves in my kitchen.
++thema kelle
+# Sie hatten vorhin schon die Kelle in der Hand.
+= You already had the ladle in your hand earlier.
+koechin: Ich hatte Angst. Wenn ich Angst habe, greif ich zur Kelle. Das heißt noch lange nicht, dass ich recht hab.
+= I was frightened. When I'm frightened I reach for the ladle. That doesn't mean I'm right. Not by a long way.
++thema zucker wenn=f_teeprobe
+# Wie viel Zucker nahm Lord Edmund in den Tee?
+= How much sugar did Lord Edmund take in his tea?
+koechin: Eins. Sagt Pell. Und jede Woche ist die Zuckerdose leer, und ich soll glauben, das sind Mäuse.
+= One. Says Pell. And every week the sugar bowl's empty, and I'm supposed to believe it's mice.
+koechin: Die Doktorin hat es ihm verboten. Er hat gesagt: Selbstverständlich, Doktor. Und mir zugezwinkert.
+= The doctor told him not to. He said: But of course, Doctor. And winked at me.
+Sie schneidet eine Weile kein Brot.
+= For a while she doesn't cut any bread.
++zeige rm_kein_gift
+koechin: Und ich hab ihr Brot mit Rinde gegeben. Ich geh sofort Kuchen holen.
+= And I gave her bread with the crusts on. I'm going to fetch some cake this minute.
++zeige rm_zettel_zwei
+koechin: Zufrieden sah er aus. Hab ich doch gesagt. Wie wenn er einem ein Paket hinstellt.
+= Pleased, he looked. I told you so. As if he was putting a parcel down in front of someone.
+Sie putzt sich die Nase an der Schürze. Dann bindet sie eine frische um.
+= She blows her nose on her apron. Then she ties on a fresh one.
++zeige rm_wald
+koechin: Wald? Hier gibt es sieben Bäume. Zwei davon sind umgefallen.
+= Forest? There are seven trees here. Two of them have fallen over.
++nichts
+koechin: Davon wird keiner satt.
+= Nobody ever got full on that.
+koechin: Das gehört nicht in die Küche. Weiter hinten links, da ist der Speisesaal.
+= That doesn't belong in the kitchen. The dining room's back there, on the left.
+
+// ---------------------------------------------------------------- Speisesaal
+
+@gespraech witwe
+Lady Constance sitzt am Kopf der Tafel. An einer Kette um ihren Hals hängt der Kellerschlüssel. Er passt nicht zu ihren Perlen.
+= Lady Constance is sitting at the head of the table. The cellar key is hanging from a chain round her neck. It doesn't go with her pearls.
+witwe: Ich weiß, was Sie sagen wollen. Sagen Sie es trotzdem.
+= I know what you are going to say. Say it anyway.
++thema schluessel
+# Geben Sie mir den Kellerschlüssel.
+= Give me the key to the cellar.
+witwe: Bringen Sie mir einen Grund. Es darf auch ein kleiner sein. Nur muss er ganz sein.
+= Bring me a reason. It may be a small one. But it must be a whole one.
++thema angst wenn=thema:witwe_schluessel
+# Haben Sie Angst vor ihr?
+= Are you afraid of her?
+witwe: Sie hat mir einen Tee gebracht, der nach Wiese schmeckte. Danach habe ich zum ersten Mal seit einem Jahr geschlafen, ohne zuzuhören, wer kommt.
+= She brought me a tea that tasted of meadows. And then, for the first time in a year, I slept without listening for who might be coming.
+witwe: Nein. Ich habe keine Angst vor ihr. Ich habe Angst, dass es jemand anderes war.
+= No. I am not afraid of her. I am afraid that it was somebody else.
++zeige rm_kein_gift gibt=f_kellerschluessel
+Sie hält das blaue Papier gegen das Licht. Dann nimmt sie die Kette vom Hals.
+= She holds the blue paper up to the light. Then she takes the chain from her neck.
+witwe: Das ist ein Grund. Und er ist ganz.
+= That is a reason. And it is a whole one.
+Der Schlüssel ist warm in deiner Hand.
+= The key is warm in your hand.
++zeige rm_zettel_zwei
+Sie liest beide Seiten. Dann legt sie die Hand auf das Papier, flach, wie auf eine Klaviertaste, die nicht klingen soll.
+= She reads both sides. Then she lays her hand on the paper, flat, as if on a piano key that mustn't sound.
+witwe: Er konnte nie etwas Schönes sagen, ohne vorher zu knurren.
+= He never could say anything nice without growling first.
++zeige rm_halber_satz
+witwe: „Bis ich mit Doktor Marsh gesprochen habe.“ Das hat Mr Crane vorhin weggelassen.
+= “Until I have spoken to Doctor Marsh.” Mr Crane left that out earlier.
++zeige rm_seite_vier
+witwe: Neun Minuten. Ich brauche neun Minuten von meinem Zimmer bis zum Klavier und zurück. Im Dunkeln.
+= Nine minutes. It takes me nine minutes to get from my room to the piano and back. In the dark.
++nichts
+witwe: Das ist die Hälfte eines Grundes.
+= That is half a reason.
+witwe: Ich höre. Aber ich höre nichts.
+= I am listening. But I hear nothing.
+@fakt f_kellerschluessel ding
+# Der Kellerschlüssel
+= The cellar key
+Lady Constance hat ihn dir gegeben. Der Grund war ganz.
+= Lady Constance gave it to you. The reason was a whole one.
+
+@gespraech butler
+Pell richtet die Frühstückstabletts. Er misst die Abstände zwischen den Löffeln mit den Augen und ist nicht zufrieden.
+= Pell is laying the breakfast trays. He measures the gaps between the spoons with his eyes and is not satisfied.
+butler: Um halb sieben wird serviert. Auch heute. Gerade heute.
+= Breakfast is at half past six. Today as well. Today of all days.
++thema tropfen wenn=f_rechnung
+# Sie haben jeden Tropfen gezählt?
+= You counted every drop?
+butler: Dreihundert. Ich habe es Mr Crane vorhin gesagt. Er meinte, das sei sehr aufschlussreich.
+= Three hundred. I told Mr Crane so earlier. He said it was most illuminating.
+ich: Er hat es den anderen nicht erzählt.
+= He didn't tell the others.
+butler: Nein. Das ist mir aufgefallen.
+= No. I noticed that.
++thema tasse wenn=griff:tabletts.zuordnen gibt=rm_zwei_tassen
+# Auf Lord Edmunds Tablett stehen zwei Tassen.
+= There are two cups on Lord Edmund's tray.
+Er rückt die zweite Tasse gerade. Sie stand schon gerade.
+= He straightens the second cup. It was straight already.
+butler: Seine Lordschaft hat es gestern Abend so angeordnet. Ein Gedeck für zwei. Ich fragte, wen er erwarte.
+= His Lordship ordered it yesterday evening. Breakfast for two. I asked whom he was expecting.
+ich: Was hat er gesagt?
+= What did he say?
+butler: „Das sehen Sie dann schon.“
+= “You will see when the time comes.”
+Pell nimmt die Tasse vom Tablett. Er sieht sie an. Dann stellt er sie zurück, genau an dieselbe Stelle.
+= Pell takes the cup off the tray. He looks at it. Then he puts it back in exactly the same place.
+butler: Ich habe sie trotzdem aufgedeckt. Es war sein letzter Auftrag.
+= I laid it all the same. It was his last order.
++thema silber wenn=gruss:butler
+# Sie arbeiten die ganze Nacht.
+= You have been working all night.
+butler: Solange die Löffel gerade liegen, ist es noch gestern.
+= As long as the spoons are straight, it is still yesterday.
++zeige rm_zettel_zwei
+butler: Das ist seine Schrift. Er hat lange daran geschrieben. Er brach zweimal die Feder ab.
+= That is his handwriting. He spent a long time on it. He broke the nib twice.
+Er liest nicht weiter als bis zur Hälfte. Er gibt dir das Blatt zurück und sieht dabei auf seine Hände.
+= He reads no further than halfway. He hands the sheet back to you, looking at his hands as he does so.
+butler: Man muss wohl beide Seiten lesen.
+= I suppose one has to read both sides.
++zeige rm_kein_gift
+butler: Ich hätte es auch nicht geglaubt. Drei Tropfen. Es waren immer drei.
+= I would not have believed it either. Three drops. It was always three.
++zeige rm_seite_vier
+butler: Mr Crane war im Dunkeln unterwegs?
+= Mr Crane was out and about in the dark?
+Es ist das erste Mal, dass Pell erschrickt. Er fängt sich sofort. Aber der Löffel in seiner Hand zittert noch.
+= It is the first time you have seen Pell take fright. He recovers at once. But the spoon in his hand is still trembling.
++nichts
+butler: Ich bedaure. Ich habe gerade nur Löffel im Kopf.
+= I regret it. I have nothing but spoons in my head just now.
+butler: Darf ich das später beantworten? Oder gar nicht?
+= May I answer that later? Or not at all?
+@fakt rm_zwei_tassen aussage bleibt
+# Ein Frühstück für zwei
+= Breakfast for two
+Lord Edmund wollte heute nicht allein frühstücken. Für wen die zweite Tasse war, sagte er Pell nicht. „Das sehen Sie dann schon.“
+= Lord Edmund didn't mean to have breakfast alone today. He didn't tell Pell who the second cup was for. “You will see when the time comes.”
+
+@stelle tabletts ort=cabinet_27_8 wenn=griff:kellertuer.reden
+# Sechs Frühstückstabletts
+= Six breakfast trays
+Sie stehen in einer Reihe auf der Anrichte, jedes ein wenig anders. Es steht kein Name dabei. Pell braucht keine Namen.
+= They are standing in a row on the sideboard, each slightly different. There are no names. Pell doesn't need names.
++griff zuordnen raetsel=r_tabletts
+# Herausfinden, wem welches Tablett gehört
+= Work out which tray is whose
+Der Kaffee gehört also Doktor Marsh. Ihre Serviette steht höher als die anderen. Es liegt etwas darunter.
+= So the coffee belongs to Doctor Marsh. Her napkin is standing higher than the others. There is something beneath it.
++griff serviette wenn=griff:tabletts.zuordnen gibt=rm_zettel_zwei
+# Unter die Serviette sehen
+= Look beneath the napkin
+Ein Umschlag, dick und schwer, mit einem Poststempel aus Dublin. Daran steckt ein Zettel mit einer Nadel. Die Tinte ist jetzt trocken.
+= An envelope, thick and heavy, postmarked Dublin. A note is fastened to it with a pin. The ink is dry now.
+Du liest ihn. Dann setzt du dich erst einmal hin.
+= You read it. Then you have to sit down for a moment.
+@raetsel r_tabletts art=zuordnen
+# Wer frühstückt was?
+= Who has what for breakfast?
+Pell kennt jeden in diesem Haus. Du inzwischen auch.
+= Pell knows everyone in this house. By now, so do you.
++links
+Ein Ei, vier Minuten. Und zwei Tassen.
+= One egg, four minutes. And two cups.
+Drei Scheiben trockenes Brot, nach der Größe geordnet
+= Three slices of dry bread, arranged by size
+Heller Tee und ein Veilchen in einem Eierbecher
+= Pale tea, and a violet in an egg cup
+Zwei weiche Eier. Unter dem Teller klemmt eine Rennzeitung.
+= Two soft-boiled eggs. A racing paper is tucked under the plate.
+Schwarzer Kaffee und ein Apfel, den man im Gehen essen kann
+= Black coffee, and an apple that can be eaten on the move
+Ein Becher so groß wie ein Eimer. Kein Löffel.
+= A mug the size of a bucket. No spoon.
++rechts
+Lord Edmund
+= Lord Edmund
+Mr Crane
+= Mr Crane
+Lady Constance
+= Lady Constance
+Julian
+= Julian
+Doktor Marsh
+= Doctor Marsh
+Silas
+= Silas
+? Wer riecht nach Veilchen? Wer wettet? Wer läuft immer zum nächsten Patienten?
+= Who smells of violets? Who bets? Who is always hurrying to the next patient?
+? Silas rührt mit dem Finger.
+= Silas stirs with his finger.
+! Sechs Tabletts. Eins davon wird niemand mehr anrühren. Pell hat es trotzdem gedeckt.
+= Six trays. One of them nobody will ever touch. Pell has laid it all the same.
+@fakt rm_zettel_zwei schrift bleibt
+# Lord Edmunds zweiter Zettel
+= Lord Edmund's second note
+Er lag unter Doktor Marshs Serviette, zusammen mit einem Brief aus Dublin.
+= It was under Doctor Marsh's napkin, together with a letter from Dublin.
+- Seite zwei, weil auf die erste nicht alles passte:
+= Page two, because it wouldn't all fit on the first:
+- nämlich, dass dieses Haus eine richtige Ärztin hat.
+= namely, that this house has a proper doctor.
+- Das Kollegium in Dublin prüft jetzt auch Damen. Alles ist bezahlt.
+= The college in Dublin now examines ladies too. Everything is paid for.
+- Ich habe Ihren Namen eingetragen. Den richtigen. Helena.
+= I have entered your name. The right one. Helena.
+- Und das Krankenhaus schenke ich Ihnen gleich. Auf meinen Tod zu warten, ist unpraktisch.
+= And I am giving you the hospital now. Waiting for me to die is impractical.
+
+// ---------------------------------------------------------------- Der Keller
+
+@stelle keller ort=cabinet_25_5 wenn=f_kellerschluessel
+# Das Kellerregal
+= The cellar shelves
+Pflaumenmus, saure Gurken, Pflaumenmus. Dahinter ist die Wand kalt, und die Kerze flackert zur Seite.
+= Plum jam, pickled gherkins, plum jam. The wall behind is cold, and the candle flickers sideways.
++griff luft gibt=rm_keller_zug
+# Die Hand hinter die Gläser halten
+= Hold your hand behind the jars
+Ein dünner kalter Luftzug, wie aus einem Briefschlitz. Mehr siehst du nicht. Das Regal ist schwerer als Mrs Hobbs, und du willst beides jetzt nicht verschieben.
+= A thin, cold draught, as if from a letter box. You can't see any more than that. The shelf is heavier than Mrs Hobbs, and you don't want to shift either of them just now.
+@fakt rm_keller_zug ding amRand bleibt
+# Kalte Luft hinter dem Pflaumenmus
+= Cold air behind the plum jam
+Hinter dem Kellerregal zieht es. Dort muss ein Spalt sein.
+= There is a draught behind the cellar shelves. There must be a gap there.
+
+@gespraech aerztin
+Doktor Marsh sitzt auf einer Kiste und hat die Gurkengläser nach dem Alphabet geordnet.
+= Doctor Marsh is sitting on a crate. She has arranged the jars of gherkins in alphabetical order.
+aerztin: Sie haben also bis zwanzig gezählt. Danke.
+= So you counted to twenty. Thank you.
++thema frei wenn=f_kellerschluessel
+# Kommen Sie. Sie sind frei.
+= Come along. You are free.
+aerztin: Noch nicht. Ich gehe hinauf, wenn alle vier Dinge auf dem Tisch liegen. Halb unschuldig ist nicht genug.
+= Not yet. I shall come up when all four things are on the table. Half innocent is not enough.
+Sie streckt dir ein Gurkenglas hin. Du nimmst eine Gurke. Es ist die beste Gurke deines Lebens.
+= She holds out a jar of gherkins. You take one. It is the best gherkin of your life.
++zeige rm_zettel_zwei
+Du gibst ihr das Blatt. Sie hält es sehr nah an die Kerze. Diesmal zündet sie nichts an.
+= You give her the sheet. She holds it very close to the candle. This time she isn't trying to burn anything.
+Sie liest es bis zum Ende. Dann faltet sie es, und dann faltet sie es wieder auf.
+= She reads it to the end. Then she folds it, and then she unfolds it again.
+aerztin: Er hat Helena geschrieben. Mit einem H, das bis an den Rand geht.
+= He wrote Helena. With an H that goes right to the edge of the page.
+Sie dreht sich zum Regal. Sie ordnet die Gurken noch einmal. Es dauert eine Weile.
+= She turns to the shelves. She arranges the gherkins again. It takes a while.
++zeige rm_keller_zug
+aerztin: Alte Häuser haben alte Löcher. Dieses hier ist an den Kanten ganz blank. Jemand hat es öfter benutzt.
+= Old houses have old holes. The edges of this one are quite smooth. Somebody has been using it.
++nichts
+aerztin: Geben Sie mir eine Minute. Oder ein Butterbrot.
+= Give me a minute. Or a sandwich.
+
+// ---------------------------------------------------------------- Versammlung
+
+@ereignis e_sammlung wenn=rm_kein_gift,f_rechnung,rm_halber_satz,rm_seite_vier,rm_zettel_zwei,rm_belauscht zu=an_den_leuchtern
+# Frühstück im Dunkeln
+= Breakfast in the dark
+Du läutest die Tischglocke. Einmal genügt. Es hat ohnehin niemand geschlafen.
+= You ring the dinner bell. Once is enough. Nobody was asleep anyway.
+Alle kommen in den Speisesaal. Lady Constance holt Doktor Marsh selbst aus dem Keller. Sie gehen nebeneinander, und keine von beiden sagt ein Wort.
+= Everyone comes into the dining room. Lady Constance fetches Doctor Marsh from the cellar herself. They walk side by side, and neither of them says a word.
+ich: Mr Crane, würden Sie Ihre Sätze von vorhin bitte wiederholen? Einen nach dem anderen.
+= Mr Crane, would you kindly repeat your sentences from earlier? One after another.
+anwalt: Mit Vergnügen. Sie sind alle wahr.
+= With pleasure. They are all true.
+ich: Das weiß ich. Ich möchte sie nur zu Ende lesen.
+= I know they are. I would just like to read them to the end.
++personen aerztin=an_den_leuchtern witwe=am_geschirrschrank neffe=bei_neffe anwalt=23.5/9.5 koechin=20.5/12.8 gaertner=27.5/12.8 zofe=19.5/9.6 butler=an_der_anrichte
+
+@verhoer v_crane person=anwalt wenn=ereignis:e_sammlung gibt=rm_crane_neun geduld=6
+# Vier halbe Sätze
+= Four half sentences
++runde
+? Die Flasche ist halb leer, und das ist genau richtig so.
+= The bottle is half empty, and that is exactly as it should be.
+Es ist sehr still im Speisesaal. Pell gießt Tee ein, als hinge alles davon ab.
+= It is very quiet in the dining room. Pell is pouring tea as if everything depended on it.
+ich: Fangen wir mit der Flasche an.
+= Let us begin with the bottle.
+++satz
+# Diese Flasche stand in der Tasche von Doktor Marsh.
+= This bottle was in Doctor Marsh's bag.
+> anwalt: Zwischen dem Verbandszeug und einer Stoffpuppe. Ich nenne gern alles.
+= Between the bandages and a rag doll. I like to mention everything.
+++satz bricht=f_rechnung,rm_kein_gift
+# Die Flasche ist halb leer. Zu viele Tropfen halten ein Herz an.
+= The bottle is half empty. Too many drops stop a heart.
+> anwalt: Zwei wahre Sätze. Ich habe sie nur nebeneinandergestellt.
+= Two true sentences. I merely placed them side by side.
+! ich: Und so geht es weiter: Hundert Morgen, drei Tropfen. Die Flasche muss halb leer sein. Und im Tee war nichts als Zucker.
+= And this is how it goes on: a hundred mornings, three drops. The bottle has to be half empty. And there was nothing in the tea but sugar.
+! koechin: Mäuse. Dass ich nicht lache.
+= Mice. Don't make me laugh.
+! Doktor Marsh sieht zur Decke hinauf. Man hört sie denken: ein einziges Stück, Edmund.
+= Doctor Marsh looks up at the ceiling. You can hear her thinking: a single lump, Edmund.
+++satz
+# Woran er starb, hat uns nur eine Person gesagt.
+= Only one person has told us what he died of.
+> anwalt: Die einzige im Haus, die es beurteilen kann. Das hätte ich hinzufügen können.
+= The only one in the house who is able to judge. I could have added that.
++runde
+? Im Testament kommt nach dem Komma noch etwas.
+= In the will, something comes after the comma.
+ich: Weiter. Das Krankenhaus.
+= Go on. The hospital.
+++satz
+# Im alten Testament bekommt das Krankenhaus fünfhundert Pfund.
+= In the old will the hospital gets five hundred pounds.
+> anwalt: Ich habe es selbst aufgesetzt. In meiner schönsten Schrift.
+= I drew it up myself. In my best handwriting.
+++satz bricht=rm_halber_satz
+# Im neuen Testament bekommt das Krankenhaus nichts.
+= In the new will the hospital gets nothing.
+> anwalt: So beginnt der Satz.
+= That is how the sentence begins.
+! ich: „… bis ich mit Doktor Marsh gesprochen habe.“ So hört er auf.
+= “… until I have spoken to Doctor Marsh.” That is how it ends.
+! neffe: Da war ein Komma! Er hat uns ein Komma verschwiegen!
+= There was a comma! He kept a comma from us!
+++satz
+# Ich habe niemanden beschuldigt.
+= I have accused nobody.
+> anwalt: Mr Julian hat das übernommen. Ich habe ihn sogar darauf hingewiesen.
+= Mr Julian saw to that. I even pointed it out to him.
++runde
+? Zu dem ersten Zettel gehört ein zweiter.
+= There is a second note that goes with the first.
+Mr Crane legt die Fingerspitzen aneinander.
+= Mr Crane puts his fingertips together.
+anwalt: Dann frage ich jetzt etwas. Doktor Marsh, wie lautet Ihr Vorname?
+= Then I shall ask something now. Doctor Marsh, what is your first name?
+Niemand atmet. Sie könnte Henry sagen. Alle würden es glauben.
+= Nobody breathes. She could say Henry. Everyone would believe it.
+aerztin: Helena. Das Diplom gehörte meinem Bruder. Er ist tot. Ich habe die Tür aufgemacht, als es klopfte, und seitdem habe ich sie nicht wieder zugemacht.
+= Helena. The diploma belonged to my brother. He is dead. I opened the door when somebody knocked, and I haven't closed it since.
+Mrs Hobbs stellt ihr ein Stück Kuchen hin. Tilly hält einen Finger hoch, den mit der Narbe. Julian bewegt den linken Arm. Silas hebt langsam einen Fuß.
+= Mrs Hobbs puts a piece of cake in front of her. Tilly holds up a finger, the one with the scar. Julian moves his left arm. Silas slowly raises a foot.
+++satz
+# Das Diplom trägt den Namen Henry.
+= The diploma bears the name Henry.
+> koechin: Das wissen wir jetzt. Und mein Kuchen trägt den Namen Napf. Weiter.
+= We know that now. And my cake bears the name Bundt. Get on with it.
+++satz bricht=rm_zettel_zwei
+# Lord Edmund schrieb ihr: „Morgen beim Frühstück sage ich es allen.“
+= Lord Edmund wrote to her: “Tomorrow at breakfast I shall tell everyone.”
+> anwalt: Es liest sich wie eine Drohung. Aber das ist Geschmackssache.
+= It reads like a threat. But that is a matter of taste.
+! Du liest Seite zwei vor. Du liest sie langsam, bis zum letzten Wort.
+= You read page two aloud. You read it slowly, to the very last word.
+! Niemand sagt etwas. Pell stellt die Teekanne ab. Lady Constance steht auf, geht um den Tisch und setzt sich neben Doktor Marsh.
+= Nobody speaks. Pell puts down the teapot. Lady Constance rises, walks round the table and sits down beside Doctor Marsh.
+! witwe: Es ist Frühstück. Dann wissen es jetzt alle.
+= It is breakfast. So now everyone knows.
+++satz
+# Bis heute steht ihr Name auf keiner ärztlichen Urkunde.
+= To this day her name is on no medical certificate.
+> anwalt: Bis heute. Ich wähle meine Worte genau.
+= To this day. I choose my words precisely.
++runde
+? Seite vier wurde im Dunkeln geschrieben.
+= Page four was written in the dark.
+ich: Bleibt noch die Tür.
+= That leaves the door.
+++satz
+# Ich saß am Fenster, als es donnerte.
+= I was sitting at the window when it thundered.
+> anwalt: Und ich saß am Fenster, als das Licht wieder anging. Beides ist wahr.
+= And I was sitting at the window when the lights came back on. Both are true.
+++satz bricht=rm_seite_vier
+# Zwei Personen waren im Raum. Danach ging eine Tür.
+= There were two people in the room. Then a door opened.
+> anwalt: Rechnen Sie selbst, habe ich gesagt. Sie haben sich verrechnet. Das ist nicht meine Schuld.
+= Do the sum yourself, I said. You got it wrong. That is no fault of mine.
+! ich: Seite vier. Im Dunkeln geschrieben und bei Licht zerschnitten. „Mr Crane steht auf. Erst die Knie, dann die Tür.“
+= Page four. Written in the dark and cut up in the light. “Mr Crane gets up. First the knees, then the door.”
+! Alle sehen auf Mr Cranes Knie.
+= Everyone looks at Mr Crane's knees.
+++satz
+# Doktor Marsh kann im Dunkeln schreiben. Das ist ungewöhnlich.
+= Doctor Marsh can write in the dark. That is unusual.
+> aerztin: Üben Sie es. Es hilft, wenn man oft geweckt wird.
+= Practise it. It helps if one is woken often.
++falsch
+anwalt: Das ist wahr. Aber es ist nicht die Fortsetzung.
+= That is true. But it isn't how it goes on.
+anwalt: Ein anderer Satz. Ebenfalls hübsch.
+= A different sentence. Also pretty.
++abbruch
+Lady Constance klopft mit dem Löffel an die Tasse. Alle setzen sich wieder. Mr Crane fängt höflich von vorn an.
+= Lady Constance taps her cup with her spoon. Everyone sits down again. Politely, Mr Crane starts again from the beginning.
++ende
+anwalt: Vollständig. Wie lästig.
+= Complete. How tiresome.
+ich: Sie waren neun Minuten fort. Warum haben Sie das nie gesagt?
+= You were gone for nine minutes. Why did you never say so?
+anwalt: Alle haben gefragt, wo ich beim Donner war. Niemand hat gefragt, wo ich danach war.
+= Everyone asked where I was at the thunder. Nobody asked where I was afterwards.
+ich: Dann frage ich jetzt.
+= Then I am asking now.
+Er nimmt den Kneifer ab. Ohne ihn sieht er aus wie jemand, den man auf der Straße übersehen würde.
+= He takes off his pince-nez. Without it he looks like somebody you would overlook in the street.
+anwalt: Im Arbeitszimmer. Lord Edmund saß in seinem Sessel. Ich sprach ihn an. Er antwortete nicht mehr.
+= In the study. Lord Edmund was sitting in his armchair. I spoke to him. He no longer answered.
+@fakt rm_crane_neun aussage bleibt
+# Mr Crane war im Arbeitszimmer
+= Mr Crane was in the study
+Gleich nach dem Donner ging er im Dunkeln zu Lord Edmund. Er sagt, Lord Edmund habe nicht mehr geantwortet. Gemeldet hat er es niemandem.
+= Straight after the thunder he went to Lord Edmund in the dark. He says Lord Edmund no longer answered. He reported it to nobody.
+
+@ereignis e_wahl wenn=verhoer:v_crane
+# Neun Minuten
+= Nine minutes
+Alle reden durcheinander. Mrs Hobbs hat wieder die Kelle in der Hand, diesmal in die andere Richtung.
+= Everyone is talking at once. Mrs Hobbs has the ladle in her hand again, pointing the other way this time.
+Mr Crane streicht seine Weste glatt. Er tut es sehr vorsichtig, wie bei etwas, das nicht knicken darf.
+= Mr Crane smooths his waistcoat. He does it very carefully, as if there were something that mustn't be creased.
++wahl
+# Was tust du?
+= What do you do?
+++option laut gibt=g_rm_crane_laut
+# Du fragst vor allen: Was tragen Sie unter der Weste?
+= You ask in front of everyone: What are you carrying under your waistcoat?
+Er zieht ein Taschentuch heraus. „Donnerstag“ ist darauf gestickt.
+= He pulls out a handkerchief. It has “Thursday” embroidered on it.
+anwalt: Es ist nach Mitternacht. Ich habe gewechselt.
+= It is past midnight. I have changed over.
+Alle lachen, sogar Doktor Marsh. Nur du hast gesehen, dass er zuerst in die andere Tasche greifen wollte.
+= Everyone laughs, even Doctor Marsh. Only you saw that he had reached for the other pocket first.
+++option still gibt=g_rm_crane_still
+# Du sagst nichts und merkst dir die Weste.
+= You say nothing and remember the waistcoat.
+Er sieht dich an. Du siehst in deinen Tee.
+= He looks at you. You look into your tea.
+Lass ihn glauben, du hättest es nicht bemerkt. Wer sich sicher fühlt, holt irgendwann hervor, was er versteckt.
+= Let him believe you haven't noticed. Anyone who feels safe brings out what he is hiding sooner or later.
+
+@bericht wenn=wahl:e_wahl=laut|wahl:e_wahl=still
+# Dein Dienstbuch, fünfter Eintrag
+= Your notebook, fifth entry
+Die Flasche war halb leer, weil {zahl} nötig waren.
+= The bottle was half empty because {zahl} were needed.
+Im Tee war nur {tee}.
+= There was nothing in the tea but {tee}.
+Lord Edmund wollte Doktor Marsh nicht verraten. Er wollte ihr {geschenk} schenken.
+= Lord Edmund didn't mean to give Doctor Marsh away. He meant to give her {geschenk}.
+Beim Donner schrieb sie Seite vier, und {crane} ging hinaus.
+= At the thunder she was writing page four, and {crane} went out.
+Er war neun Minuten fort, und zwar im {raum}.
+= He was gone for nine minutes, and he was in the {raum}.
+Jeder seiner Sätze war {wahr}. Es fehlte nur jedes Mal {haelfte}.
+= Every one of his sentences was {wahr}. It was just that {haelfte} was missing each time.
+? Pells Striche, das blaue Papier, die Serviette, Seite vier.
+= Pell's strokes, the blue paper, the napkin, page four.
+? Mr Crane lügt nicht. Er hört nur zu früh auf.
+= Mr Crane doesn't lie. He just stops too soon.
++liste mengen zahl=2 tee=3 geschenk=4
+- sechs Butterbrote
+= six sandwiches
+- dreihundert Tropfen
+= three hundred drops
+- viel zu viel Zucker
+= far too much sugar
+- ihren eigenen Namen
+= her own name
++liste personen crane=1
+- Mr Crane
+= Mr Crane
+- die Katze
+= the cat
+- Mrs Hobbs
+= Mrs Hobbs
++liste orte raum=3
+- alten Wald
+= ancient forest
+- dunklen Keller
+= dark cellar
+- stillen Arbeitszimmer
+= silent study
++liste worte wahr=2 haelfte=3
+- frei erfunden
+= pure invention
+- buchstäblich wahr
+= literally true
+- die andere Hälfte
+= the other half
+
+@ereignis e_tag wenn=bericht zeit=tag zu=vor_dem_portal
+Du klappst das Dienstbuch zu und gehst vor die Tür. Hinter dem Moor liegt ein gelber Streifen. Der Nebel hebt sich wie ein Vorhang, der es nicht eilig hat.
+= You close the notebook and go out of the front door. There is a yellow strip beyond the moor. The mist is lifting like a curtain that is in no hurry.
++personen gaertner=vor_dem_portal
+
+@abspann
+Silas steht am Wasser. Man sieht vier Kerben. Er wartet, bis du neben ihm stehst.
+= Silas is standing by the water. Four notches are showing. He waits until you are beside him.
+gaertner: Jetzt ist es hell.
+= Now it's light.
+Er dreht die Mütze in den Händen, einmal ganz herum.
+= He turns his cap in his hands, once all the way round.
+gaertner: Ich hab gestern Nacht durchs Küchenfenster gesehen. Beim Donner und danach. Ich wollte zu ihm. Zu Pell.
+= I looked through the kitchen window last night. At the thunder and after. I was coming to see him. Pell.
+ich: Und was haben Sie gesehen?
+= And what did you see?
+Er setzt die Mütze wieder auf. Er zieht sie tief ins Gesicht.
+= He puts his cap back on. He pulls it down low over his face.
+gaertner: Nichts. Es war keiner da.
+= Nothing. There was nobody there.
+
+// ---------------------------------------------------------------- Möbel und Lampen
+
+@ding fridge_22_1
+Der halbe Pudding ist weg. Auf dem Zettel steht jetzt in anderer Schrift: „Vorbehaltlich.“
+= The half pudding has gone. Under the note somebody has added in a different hand: “With reservations.”
+@ding cabinet_19_8
+Teller, Teller, Teller. Dahinter steht ein großer flacher Kasten mit Messinggriffen. Er ist so blank, dass du dich darin siehst. Du siehst müde aus.
+= Plates, plates, plates. Behind them stands a big flat box with brass handles. It is so highly polished that you can see yourself in it. You look tired.
+@ding sofa_5_11
+Unter dem Polster steckt ein Notenblatt. Oben steht: „Für C., sobald ich mich traue.“ Es ist ein einziger Takt, siebenmal durchgestrichen.
+= There is a sheet of music tucked under the cushion. At the top it says: “For C., once I dare.” It is a single bar, crossed out seven times.
+@ding bookshelf_1_3
+Ein Buch über Anstand fällt heraus. Jemand hat alle Stellen unterstrichen, an denen man lachen darf. Es sind zwei.
+= A book of etiquette falls out. Somebody has underlined every passage where laughing is allowed. There are two.
+@ding cabinet_17_1
+Hinter den Bohnen steht ein Schälchen Milch. Daneben liegt ein Schild: „Katze. Kein Gast.“ Jemand hat „kein“ durchgestrichen.
+= Behind the beans is a saucer of milk. Beside it is a sign: “Cat. Not a guest.” Somebody has crossed out the “not”.

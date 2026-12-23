@@ -1,0 +1,1429 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_09",
+ "akte": "schlosskeller",
+ "nr": 9,
+ "titel": "Die andere Hälfte",
+ "untertitel": "Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.",
+ "minuten": 50,
+ "start": "im_windfang",
+ "zeit": "tag",
+ "braucht": [
+  "blatt_schlosskeller_halb",
+  "riss_schlosskeller",
+  "f_rueckseite",
+  "f_can_gesteht",
+  "f_fatma_wahr",
+  "f_brief",
+  "f_bund",
+  "f_daumen",
+  "f_vorher"
+ ],
+ "nimmt": [
+  "f_schneider_warm",
+  "f_zwei_nachrichten",
+  "f_brot",
+  "f_serviette",
+  "f_gaestebuch",
+  "f_schnitt_gut",
+  "f_radio_dame",
+  "f_wojtek_wahr",
+  "f_ausweis",
+  "f_schrank"
+ ],
+ "ende": [
+  "ereignis:torte"
+ ],
+ "vorspann": [
+  "Viertel nach sieben. Der Himmel über dem Schloss ist rosa wie der Zuckerguss auf der Torte, die noch immer niemand angeschnitten hat.",
+  "Unten an der Straße stehen neunzehn Leute im Kreis und lesen, was die Welt ihnen seit gestern geschrieben hat. Zwölf Geburtstagsgrüße, vier Rabatte und eine Mutter, die wissen will, ob jemand warm angezogen ist.",
+  "Pling. Fatma sieht auf ihr Handy. Dann hält sie es dir hin, mit ausgestrecktem Arm.",
+  "„Lies du“, sagt sie. „Ich habe schon einmal nur die Hälfte gelesen.“"
+ ],
+ "abspann": [
+  "Serkan fährt viermal. Beim letzten Mal sitzt du vorn, mit einem Teller Torte auf den Knien, und siehst das Schloss im Spiegel kleiner werden.",
+  "In deinem Dienstbuch steht jetzt der erste ganze Bericht. Wer, womit, wo, warum. Darunter hast du geschrieben: Der Fall ist gelöst.",
+  "Zwischen den Seiten liegt ein Stück schwarzes Papier. Es hat eine Nase, eine Brille und ein beleidigtes Kinn.",
+  "Du setzt den Stift noch einmal an. Etwas fehlt. Diesmal weißt du auch, wer es hat."
+ ],
+ "neue": [
+  {
+   "id": "ebert",
+   "name": "Frau Ebert",
+   "titel": "Von der Stiftung, steht seit fünf Uhr früh",
+   "look": {
+    "coat": "#4c5a4a",
+    "hair": "#c9c4bb",
+    "hat": "none",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "fatma": [
+   15.5,
+   20.5
+  ],
+  "can": [
+   15.5,
+   18.5
+  ],
+  "schneider": "an_anrichte",
+  "ebert": "vor_theke",
+  "serkan": "am_aussentor",
+  "enes": "hinter_theke_mitte",
+  "leyla": "am_linken_buffet",
+  "emine": [
+   13.5,
+   15.5
+  ],
+  "ahmet": "am_rechten_buffet",
+  "aylin": [
+   16.5,
+   12.5
+  ],
+  "olli": "vor_bogentuer",
+  "kaan": [
+   3.5,
+   9.5
+  ],
+  "dilara": "an_der_vitrine",
+  "selin": "an_der_ruestung",
+  "tim": "hinter_theke_ost",
+  "baran": "ost_bank",
+  "tugba": "an_der_wandtafel",
+  "hakan": "ost_tafel_west",
+  "johanna": "saalmitte",
+  "murat": "theke_ostende",
+  "meryem": "am_kamin",
+  "zeynep": "west_bank_nord"
+ },
+ "fakten": [
+  {
+   "id": "f_zweite_haelfte",
+   "titel": "Was um sieben ankam",
+   "text": "Drei graue Sprechblasen, in der falschen Reihenfolge. Das Netz hatte es eilig. Darunter ein Satz von Can: „es tut mir leid. ruf mich an. can“",
+   "art": "schrift",
+   "zeilen": [
+    "Gebt ihr welche und lasst sie zeichnen, so lange sie will.",
+    "Endlich mal eine, die hinsieht.",
+    "Nicht ohne Handschuhe."
+   ]
+  },
+  {
+   "id": "blatt_schlosskeller_ganz",
+   "titel": "Die ganze Nachricht",
+   "text": "So hat Herr Schneider es geschrieben, am Donnerstag um acht Minuten nach elf. Erst die Keule, dann das Pflaster.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Die Studentin fasst mir die Schatulle nicht an.",
+    "Nicht ohne Handschuhe.",
+    "Gebt ihr welche und lasst sie zeichnen, so lange sie will.",
+    "Endlich mal eine, die hinsieht."
+   ]
+  },
+  {
+   "id": "f_weisse_handschuhe",
+   "titel": "Ein Paar weiße Handschuhe",
+   "text": "Baumwolle, neu, noch mit Pappstreifen. Sie lagen seit Donnerstag im Schlüsselkasten. Auf dem Zettel steht in brummiger Schrift: „Für die Studentin.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_ebert_antwort",
+   "titel": "Frau Eberts Antwort in der Gruppe",
+   "text": "Am Freitag um sechs Uhr früh schrieb sie: „EINVERSTANDEN. HANDSCHUHE LIEGEN BEREIT. EBERT.“ Die Erlaubnis gab es also. Nur eine Person wusste nichts davon.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ebert_ja",
+   "titel": "Kein Fall für die Polizei",
+   "text": "Frau Ebert hat die Schatulle geprüft: unversehrt, drei Tropfen Wachs. In ihr Formular schreibt sie: „Ausleihe ohne Quittung. Quittung wird nachgereicht.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_frage_gestellt",
+   "titel": "Die Frage, endlich",
+   "text": "„Guten Morgen, Herr Schneider. Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?“ Sie hatte sie schon in der Hand, als sie fragte. Aber sie hat gefragt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_schneider_antwort",
+   "titel": "Was Herr Schneider sagte",
+   "text": "Erst: „Sie haben mir eine Beule gemacht!“ Dann eine Pause. Dann: „Montag. Zehn Uhr. Bringen Sie einen weichen Bleistift mit.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_we_never_lie",
+   "titel": "Drei Wörter Englisch",
+   "text": "„never lie. We“. Davor stand vermutlich ein „We“. Wir lügen nie. Wir. Und dann? Der Satz geht weiter, auf einem anderen Stück Papier. Jemand hat sogar den eigenen Wahlspruch zerschnitten.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_marcy_wusste",
+   "titel": "Woher wusste sie das?",
+   "text": "Um zwanzig nach acht rief Marcy Ellison an und fragte nach der Beule. Da hatte noch niemand den Keller verlassen, der davon erzählt haben könnte.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_mailbox",
+   "titel": "Drei Nachrichten von Marlies",
+   "text": "Um elf: „Tragen Sie flache Schuhe?“ Um eins: „Ich bleibe noch ein wenig wach.“ Um fünf: „Sie haben sicher einen guten Grund.“",
+   "art": "aussage",
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "netz",
+   "ort": "am_aussentor",
+   "titel": "Zwei Balken Empfang",
+   "text": [
+    "Wenn man genau in der Mitte des Tores steht und den Arm hebt, geht es auch hier. Dein Handy zittert dreimal."
+   ],
+   "handgriffe": [
+    {
+     "id": "mailbox",
+     "text": "Marlies’ Nachrichten abhören",
+     "zeilen": [
+      "Drei Nachrichten, jede mit Datum, Uhrzeit und vollem Namen. Du sagst laut: „Mir geht es gut.“ Niemand hört es, aber es hilft."
+     ],
+     "gibt": [
+      "f_mailbox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisch9",
+   "ort": "am_rechten_buffet",
+   "titel": "Ein freier Fleck auf dem Buffet",
+   "text": [
+    "Lejla hat einen Teller zur Seite geschoben und den Tisch abgewischt. Hier kann man zwei Hälften nebeneinanderlegen."
+   ],
+   "handgriffe": [
+    {
+     "id": "legen",
+     "text": "Die Nachricht zusammensetzen",
+     "zeilen": [
+      "Fatma liest es. Sie liest es noch einmal, von oben. Dann legt sie das Handy hin und hält sich mit beiden Händen am Tisch fest.",
+      {
+       "wer": "fatma",
+       "text": "Endlich mal eine, die hinsieht."
+      },
+      {
+       "wer": "fatma",
+       "text": "Das stand da. Am Donnerstag schon."
+      }
+     ],
+     "raetsel": "r_haelften"
+    }
+   ]
+  },
+  {
+   "id": "schluesselkasten9",
+   "ort": [
+    2.5,
+    6.5
+   ],
+   "titel": "Der graue Schlüsselkasten",
+   "text": [
+    "„Handschuhe liegen bereit“, hat Frau Ebert geschrieben. Du hast den Bund noch in der Tasche. Neun Schlüssel, und einer davon ist winzig."
+   ],
+   "handgriffe": [
+    {
+     "id": "aufschliessen",
+     "text": "Den Kasten aufschließen",
+     "zeilen": [
+      "Haken, Haken, Haken. Und ganz unten, auf einem gefalteten Taschentuch, etwas Weißes."
+     ],
+     "gibt": [
+      "f_weisse_handschuhe"
+     ],
+     "raetsel": "r_schluessel"
+    }
+   ]
+  },
+  {
+   "id": "briefplatz",
+   "ort": [
+    13.5,
+    16.5
+   ],
+   "titel": "Emines Tisch",
+   "text": [
+    "Fatma hat den angefangenen Brief vor sich hingelegt. Viermal „dürfte ich vielleicht“. Weiter ist sie nie gekommen."
+   ],
+   "wenn": [
+    "blatt_schlosskeller_ganz"
+   ],
+   "handgriffe": [
+    {
+     "id": "satz",
+     "text": "Den Satz gemeinsam zu Ende bringen",
+     "zeilen": [
+      "Emine liest mit rotem Stift in der Hand mit. Sie streicht nichts an."
+     ],
+     "gibt": [
+      "m_satz"
+     ],
+     "raetsel": "r_frage"
+    }
+   ]
+  },
+  {
+   "id": "vitrine9",
+   "ort": [
+    2.5,
+    4.5
+   ],
+   "titel": "Die Vitrine",
+   "text": [
+    "Der blaue Samt ist glatt gebürstet. Azra hat einen Zettel danebengestellt: „Kommt gleich wieder.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "zurueck",
+     "text": "Die Schatulle zurücklegen",
+     "zeilen": [
+      "Ihr macht es zu dritt. Herr Schneider hält die Scheibe, du hältst das Tuch, und Fatma hält die Schatulle, in weißen Handschuhen. Sie passt genau in ihren Abdruck. Es klingt wie ein leises Seufzen."
+     ],
+     "gibt": [
+      "m_zurueck"
+     ],
+     "wenn": [
+      "ereignis:frage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bogen9",
+   "ort": "ost_tafel_kopf",
+   "titel": "Der alte Papierfetzen",
+   "text": [
+    "Du legst den Schattenriss auf die Tafel, mit der Rückseite nach oben. Die Morgensonne fällt durch die braune Tinte."
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen9",
+     "text": "Die drei Wörter ergänzen",
+     "zeilen": [
+      "Du schreibst es in dein Buch, auf Deutsch und auf Englisch. In beiden Sprachen klingt es wie ein Versprechen. Und wie eine Ausrede."
+     ],
+     "raetsel": "r_wahlspruch"
+    }
+   ]
+  },
+  {
+   "id": "ruestung9",
+   "ort": [
+    1.5,
+    6.5
+   ],
+   "titel": "Der Ritter",
+   "text": [
+    "Sibel hat ihm den Kopf wieder aufgesetzt, ganz allein. Sie hat ihm dabei etwas zugeflüstert. Das Visier steht jetzt ein bisschen offen."
+   ],
+   "handgriffe": [
+    {
+     "id": "gruss9",
+     "text": "Dem Ritter die Hand geben",
+     "zeilen": [
+      "Kalt, aber höflich. Ihr habt eine Nacht zusammen gearbeitet. Das verbindet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaestebuch9",
+   "ort": [
+    15.5,
+    18.5
+   ],
+   "titel": "Das Gästebuch",
+   "text": [
+    "Heute haben viele etwas hineingeschrieben. „Sehr kalt, aber schön.“ „Braun ist eine tolle Farbe.“ „Danke für das Eis.“ Und ein Daumen, winzig klein, mit Fingernagel."
+   ],
+   "wenn": [
+    "ereignis:frage"
+   ],
+   "handgriffe": [
+    {
+     "id": "eintragen",
+     "text": "Dich eintragen",
+     "zeilen": [
+      "Du überlegst lange. Dann schreibst du: „Alles heil. Fast.“ Und deinen Namen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamin9",
+   "ort": [
+    2.5,
+    14.5
+   ],
+   "titel": "Der Kamin",
+   "text": [
+    "Hana hat ihn gefegt. Man könnte daraus essen. Damir hat es bereits versucht."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "torte9",
+   "ort": "vorrat_mitte",
+   "titel": "Die Mitternachtstorte",
+   "text": [
+    "Drei Stockwerke, sieben Stunden zu spät. Jemand hat das fehlende Stück Zuckerguss mit Puderzucker geflickt. Die kleine Figur mit dem Hut hat jetzt keine Augenbinde mehr. Jemand hat ihr zwei Punkte als Augen gemalt."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "fatma",
+   "gruss": [
+    "Sie steht im Windfang, halb drinnen und halb draußen. Das Morgenlicht liegt auf ihrem Mantel."
+   ],
+   "themen": [
+    {
+     "id": "fatma_lies",
+     "frage": "Soll ich es dir vorlesen?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Nicht hier. Drinnen. Am Tisch. Und leg es richtig hin, nicht so durcheinander. Ich will es sehen, wie er es gemeint hat."
+      }
+     ],
+     "gibt": [
+      "f_zweite_haelfte"
+     ]
+    },
+    {
+     "id": "fatma_angst9",
+     "frage": "Hast du Angst, zu ihm zu gehen?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Mehr als gestern. Gestern dachte ich, er mag mich nicht. Heute weiß ich, dass er mich mochte. Und dann habe ich ihn geschlagen."
+      }
+     ],
+     "wenn": [
+      "blatt_schlosskeller_ganz"
+     ]
+    },
+    {
+     "id": "fatma_detektei",
+     "frage": "Was machst du nach deiner Abschlussarbeit?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Ich weiß nicht. Logos. Speisekarten. Warum?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich kenne eine Detektei mit einem freien Schreibtisch. Da liegt viel altes Papier herum. Und jemand müsste mir sagen, wo etwas zu knapp geschnitten ist."
+      },
+      "Sie sieht dich an, ob du Spaß machst. Dann sieht sie auf ihren Ring.",
+      {
+       "wer": "fatma",
+       "text": "Du willst mich? Nach heute?"
+      },
+      {
+       "wer": "ich",
+       "text": "Wegen heute."
+      }
+     ],
+     "wenn": [
+      "ereignis:frage"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_weisse_handschuhe"
+     ],
+     "zeilen": [
+      "Sie liest den Zettel. „Für die Studentin.“ Sie zieht einen Handschuh an, ganz langsam, Finger für Finger. Er passt.",
+      {
+       "wer": "fatma",
+       "text": "Er hat meine Größe geschätzt. Durch das Glas hat er sie geschätzt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Zeig es mir nachher. Mir ist gerade alles zu hell."
+    }
+   ]
+  },
+  {
+   "person": "ebert",
+   "gruss": [
+    "Sie hat die Thermoskanne abgestellt, einen Klemmblock ausgepackt und drei Formulare geordnet. Das alles hat keine Minute gedauert.",
+    {
+     "wer": "ebert",
+     "text": "Ebert, Stiftung. Mir wurde ein Verletzter gemeldet, eine kaputte Tür, eine kaputte Scheibe und ein Brot. Ich brauche von allem eine Unterschrift."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ebert_gruppe9",
+     "frage": "Sie sind doch auch in der Gruppe zum Adventsmarkt?",
+     "zeilen": [
+      {
+       "wer": "ebert",
+       "text": "Selbstverständlich. Ich lese alles, ich antworte einmal täglich, um sechs. Am Freitag schrieb ich: Einverstanden, Handschuhe liegen bereit, Ebert. Hat die junge Dame sie nicht bekommen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Sie hat etwas anderes bekommen."
+      }
+     ],
+     "gibt": [
+      "f_ebert_antwort"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ebert",
+     "text": "Dafür gibt es ein anderes Formular."
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    "Er sitzt an der Anrichte, die Rentierdecke um die Schultern. Vor ihm steht der verbogene Kerzenständer. Er sieht ihn an, als wollte er sich mit ihm vertragen.",
+    {
+     "wer": "schneider",
+     "text": "So. Es ist hell. Sie haben gesagt, dann sagen Sie es mir. Langsam."
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_nachricht9",
+     "frage": "Erinnern Sie sich an Donnerstag, kurz nach elf?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Da habe ich in die Gruppe geschrieben. Wegen der Studentin. Die mit dem roten Mantel, die immer eine halbe Stunde davorsteht. Ich habe gedacht: Gebt ihr doch Handschuhe, Herrgott. Man kann doch nicht durch Glas zeichnen."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie hat nur den ersten Satz bekommen."
+      },
+      "Er sagt den ersten Satz leise vor sich hin. Du siehst, wie er ihn zum ersten Mal selbst hört.",
+      {
+       "wer": "schneider",
+       "text": "Oh."
+      }
+     ],
+     "wenn": [
+      "blatt_schlosskeller_ganz"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_fatma_wahr"
+     ],
+     "zeilen": [
+      "Du sagst es ihm. Langsam, wie versprochen. Er unterbricht dich nicht ein einziges Mal. Das macht dir mehr Sorgen als die Beule.",
+      {
+       "wer": "schneider",
+       "text": "Die mit der halben Stunde. Ausgerechnet."
+      },
+      {
+       "wer": "schneider",
+       "text": "Sie soll herkommen. Nein. Sagen Sie ihr, sie soll herkommen, wenn sie so weit ist. Ich habe Zeit. Ich habe einen Eisbeutel."
+      }
+     ],
+     "gibt": [
+      "m_schneider_bereit"
+     ],
+     "wenn": [
+      "thema:schneider_nachricht9"
+     ]
+    },
+    {
+     "fakt": [
+      "f_wojtek_wahr"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Der Dünne? Der war um sechs schon hier. Er wollte die Tür von seinem Taschengeld bezahlen. Ich habe gesagt: Bestehen Sie erst Ihre Prüfung."
+      }
+     ],
+     "wenn": [
+      "g_wojtek_spaeter"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Schön. Aber darum geht es jetzt nicht."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Es ist angekommen. Sieben Stunden, elf Minuten. Ich hab es gesehen. Aus der Uhr wurde ein Häkchen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_und_nun",
+     "frage": "Was machst du jetzt?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ich hab die Eule abgezogen. Siehst du? Da ist jetzt ein Kleberand. Und ich geh Montag mit, wenn sie zeichnet. Ich trag ihr die Stifte. Falls sie will. Falls nicht, trag ich sie bis vor die Tür."
+      }
+     ]
+    },
+    {
+     "id": "can_brief9",
+     "frage": "Darf ich den schwarzen Brief behalten?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Nimm ihn. Nimm alles. Und wenn du die findest, die das schreibt, sag ihr, dass Nachteule dreihundertfünf jetzt früh schlafen geht."
+      }
+     ],
+     "gibt": [
+      "m_brief_can"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Ich sag nichts mehr, was nur halb stimmt. Also sag ich: keine Ahnung."
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    {
+     "wer": "emine",
+     "text": "Sie hat ein Brötchen gegessen. Ein halbes. Ich habe die andere Hälfte aufgehoben. Man weiß ja jetzt, wozu das gut ist."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Eins mit Sternchen. Aber gehört nicht hierher."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Schau, die Tür. Man sieht es noch, wenn man es weiß. Ich finde sie jetzt schöner."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olli_geld9",
+     "frage": "Und die zweitausend Euro?",
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Er hat den Zettel zerrissen. Er hat gesagt, ich soll ihm dafür im Frühling die Bänke streichen. Alle. Ich freu mich schon."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Behalt das. Du siehst aus, als ob du es brauchst."
+    }
+   ]
+  },
+  {
+   "person": "kaan",
+   "gruss": [
+    {
+     "wer": "kaan",
+     "text": "Er hat gesagt, ich darf im Sommer das Gewölbe vermessen. Für die Stiftung. Mit richtigem Auftrag! Ich messe dreimal. Mindestens."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaan",
+     "text": "Maßstab eins zu eins. Mehr kann ich dazu nicht sagen."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Es ist Sonntag, und ich habe nichts mehr zu verbergen. Ich weiß gar nicht, was ich mit meinen Händen machen soll."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ahmet_rad9",
+     "frage": "Was haben die anderen über dein Fahrrad beschlossen?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Sie haben den Zahnarzt angerufen. Um acht. An einem Sonntag! Blitz kommt am Dienstag zurück. Aylin hat verhandelt. Der Mann hat sogar noch einen Sattel dazugelegt."
+      }
+     ],
+     "wenn": [
+      "g_ahmet_offen"
+     ]
+    },
+    {
+     "id": "ahmet_rad9b",
+     "frage": "Und dein Fahrrad?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Aylin will mit dem Zahnarzt reden. Sie sagt, der Preis war unter Wert, das könne sie so nicht stehen lassen. Der arme Mann."
+      }
+     ],
+     "wenn": [
+      "g_ahmet_leise"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Ich sage dazu ehrlich: Ich weiß es nicht. Das fühlt sich toll an."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    {
+     "wer": "aylin",
+     "text": "Abgeschlossen. Alle Posten geklärt. Ich habe sogar das Brot verbucht, unter „Vertretung“."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Nächstes Quartal."
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Das zwölfte Brot haben wir angeschnitten. Es hat gut geschmeckt. Ein bisschen nach Museum."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Mit Butter. Alles geht mit Butter."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Frau Ebert trinkt ihren Tee ohne alles. Ohne Zucker, ohne Zitrone, ohne Lächeln. Ich arbeite dran."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Nachher. Der Tee heißt „Endlich“."
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Sie kommt zurück. Ich habe schon mal den Samt gebürstet. Gegen den Strich, dann mit dem Strich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_we_never_lie"
+     ],
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Irgendwo gibt es noch mehr Stücke davon. Wer so etwas zerschneidet, der verteilt es. Und wer es verteilt, führt eine Liste."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Heb es auf. In hundert Jahren ist es antik."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ich habe ihm gesagt, dass ich ihm glaube. Dem Ritter. Er hatte die ganze Zeit etwas im Kopf und konnte es keinem sagen. Ich kenne das."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Davor habe ich keine Angst. Guck. Gar keine!"
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Herr Schneider hat mir ein Buch geschenkt. „Elektrik für jedermann“. Von neunzehnhundertachtundfünfzig. Da ist meine Steckdose drin! Als Warnung!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Seite vierzig: Finger weg."
+    }
+   ]
+  },
+  {
+   "person": "baran",
+   "gruss": [
+    {
+     "wer": "baran",
+     "text": "„Braun“ ist fertig. Drei Strophen. Olli hat geweint. Ich glaube, vor Freude. Er hat sich dabei die Ohren zugehalten."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "baran",
+     "text": "Das ist der falsche Takt."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Es fehlt noch ein einziger Punkt auf meinem Plan. Weißt du, welcher?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "tugba_punkt9",
+     "frage": "Die Torte?",
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Die Torte! Und zwar richtig! Mit Augenbinde! Drei Punkte: Du setzt dich, du siehst nichts, du freust dich. Komm wieder, wenn alles geklärt ist."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Erst Torte. Dann Fragen."
+    }
+   ]
+  },
+  {
+   "person": "hakan",
+   "gruss": [
+    {
+     "wer": "hakan",
+     "text": "Ich habe heute Nacht gelernt, dass man manchmal keine Mitte finden darf. Manchmal muss man sich danebenstellen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hakan",
+     "text": "Das kläre ich gern. Nächste Woche."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Stell dich mal ins Tor. Nicht lächeln. Doch. Ein bisschen. So. Das ist das Titelbild."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Im Album ist kein Platz mehr. Aber ich mache einen."
+    }
+   ]
+  },
+  {
+   "person": "murat",
+   "gruss": [
+    {
+     "wer": "murat",
+     "text": "Der Wagen steht noch da. Auf dem Zettel an der Scheibe steht: „Ausnahmsweise. Schneider.“ Ich rahme das ein."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "murat",
+     "text": "Nimm eine Dose mit. Nimm zwei. Ich habe noch vierzig."
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Ich darf im Winter wiederkommen und den Kamin anmachen. Herr Schneider hat gesagt: Aber ich halte die Klappe. Ich glaube, er hat es nicht gemerkt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Kompost. Auch das hat seinen Wert."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Schlusspfiff. Kein Sieger. Aber alle stehen noch."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Rückspiel. Irgendwann."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Fahrt eins: die, die Montag arbeiten. Fahrt vier: die, die nicht gehen wollen. Du stehst auf vier."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Gesund. Müde, aber gesund."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_ebert",
+   "person": "ebert",
+   "titel": "Frau Ebert und das Formular",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ebert",
+       "text": "Ich höre, Sie vertreten die junge Dame. Gut. Ich vertrete die Schatulle."
+      }
+     ],
+     "hilfe": "Sie will Anzeige erstatten, weil niemand die Erlaubnis hatte. Doch, es gab eine. Von ihr selbst.",
+     "behauptungen": [
+      {
+       "text": "Ein Gegenstand von unschätzbarem Wert wurde aus der Vitrine entfernt.",
+       "mehr": [
+        {
+         "wer": "ebert",
+         "text": "Das ist eine Tatsache. Ich habe ein Kästchen dafür angekreuzt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und zwar ohne jede Erlaubnis.",
+       "mehr": [
+        {
+         "wer": "ebert",
+         "text": "Erlaubnisse sind bei uns grün. Ich sehe hier nichts Grünes."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Einverstanden. Handschuhe liegen bereit. Ebert. Freitag, sechs Uhr früh. Die Handschuhe lagen im Schlüsselkasten. Sie waren noch verpackt."
+        },
+        {
+         "wer": "ebert",
+         "text": "Dann hatte sie die Erlaubnis. Sie hat sie nur nicht zugestellt bekommen. Das ist ein Zustellfehler."
+        }
+       ],
+       "bricht": [
+        "f_ebert_antwort",
+        "blatt_schlosskeller_ganz",
+        "f_weisse_handschuhe"
+       ]
+      },
+      {
+       "text": "Ich bin nicht herzlos. Ich bin gründlich.",
+       "mehr": [
+        {
+         "wer": "ebert",
+         "text": "Das wird oft verwechselt. Meistens von Leuten, die ihre Formulare nicht ausfüllen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ebert",
+       "text": "Es bleibt der Verletzte. Und es bleibt die Scheibe. Und die Tür."
+      }
+     ],
+     "hilfe": "Jeder Schaden muss gemeldet werden, sagt sie. Pawel hat im Sommer die Bücher gesehen. Und auf Schneiders Block stand auch etwas. Sonst hilft die Schatulle selbst.",
+     "behauptungen": [
+      {
+       "text": "In fünfundzwanzig Jahren wurde hier kein einziger Schaden gemeldet. Und jetzt vier an einem Abend!",
+       "mehr": [
+        {
+         "wer": "ebert",
+         "text": "Ich habe das immer bewundert. Kein Kratzer in fünfundzwanzig Jahren. Man fragt sich, wie er das macht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Er liebt dieses Haus. Er kennt sogar den Daumen auf der Waage. Und was kaputtging, hat er immer selbst bezahlt, ohne ein Wort."
+        },
+        "Frau Ebert sieht zu Herrn Schneider hinüber. Er sieht sehr konzentriert auf ein Rentier.",
+        {
+         "wer": "ebert",
+         "text": "Dafür gibt es kein Formular. Das ist ärgerlich. Dafür sollte es eines geben."
+        }
+       ],
+       "bricht": [
+        "f_schneider_warm",
+        "f_daumen"
+       ]
+      },
+      {
+       "text": "Ich muss etwas in diese Zeile schreiben.",
+       "mehr": [
+        {
+         "wer": "ebert",
+         "text": "Sie darf nicht leer bleiben. Eine leere Zeile ist wie ein offenes Fenster."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und die Schatulle? Ist sie heil?",
+       "mehr": [
+        {
+         "wer": "ebert",
+         "text": "Bitte sagen Sie Ja. Ich habe sie als Kind gesehen, bei einem Schulausflug. Ich stand auch eine halbe Stunde davor."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_ebert_antwort",
+    "blatt_schlosskeller_ganz",
+    "f_weisse_handschuhe"
+   ],
+   "gibt": [
+    "f_ebert_ja"
+   ],
+   "falsch": [
+    {
+     "wer": "ebert",
+     "text": "Das ist nicht einschlägig."
+    },
+    {
+     "wer": "ebert",
+     "text": "Bitte im passenden Feld eintragen."
+    }
+   ],
+   "abbruch": [
+    "Frau Ebert schlägt eine neue Seite auf und spitzt den Bleistift. Der Vorgang beginnt von vorn."
+   ],
+   "ende": [
+    {
+     "wer": "ebert",
+     "text": "Ausleihe ohne Quittung. Quittung wird nachgereicht. So. Die Zeile ist voll."
+    },
+    "Damir stellt ihr ein Stück Zucker neben die Tasse. Sie nimmt es."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_haelften",
+   "art": "reihe",
+   "titel": "Zwei Hälften",
+   "text": [
+    "Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "blatt_schlosskeller_ganz"
+   ],
+   "teile": [
+    "Die Studentin fasst mir die Schatulle nicht an.",
+    "Nicht ohne Handschuhe.",
+    "Gebt ihr welche und lasst sie zeichnen, so lange sie will.",
+    "Endlich mal eine, die hinsieht."
+   ]
+  },
+  {
+   "id": "r_schluessel",
+   "art": "zuordnen",
+   "titel": "Neun Schlüssel, vier Schlösser",
+   "text": [
+    "Fünf der Schlüssel passen zu Schränken, die es nicht mehr gibt. Vier brauchst du. Welcher gehört wohin?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Lang wie eine Hand, schwer, mit Rost",
+    "Mittelgroß, der Bart ist blank vom vielen Drehen",
+    "Zierlich, aus Messing, frisch poliert",
+    "Flach und grau, wie von einem Briefkasten"
+   ],
+   "rechts": [
+    "Das alte Außentor",
+    "Die Hoftür im Turm, jeden Tag benutzt",
+    "Die Vitrine",
+    "Der graue Schlüsselkasten"
+   ]
+  },
+  {
+   "id": "r_frage",
+   "art": "reihe",
+   "titel": "Dürfte ich vielleicht",
+   "text": [
+    "Der Satz liegt in Stücken da. Hilf Fatma, ihn zu Ende zu schreiben."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Guten Morgen, Herr Schneider.",
+    "Ich habe etwas, das Ihnen gehört,",
+    "und ich habe Ihnen wehgetan. Es tut mir leid.",
+    "Und dann habe ich noch eine Frage:",
+    "Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?"
+   ]
+  },
+  {
+   "id": "r_wahlspruch",
+   "art": "auswahl",
+   "titel": "Ein halber Wahlspruch",
+   "text": [
+    "Auf dem Fetzen steht: „never lie. We“. Danach reißt es ab. Was sagt dir dieses Stück mit Sicherheit?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_we_never_lie"
+   ],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "Dass jemand nie gelogen hat",
+    "Dass der Satz auf Deutsch geschrieben wurde",
+    "Dass der Satz weitergeht und das Ende fehlt",
+    "Dass Herr Schneider Engländer ist"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_lesen",
+   "text": "Lies die ganze Nachricht.",
+   "hilfen": [
+    "Sprich mit Fatma im Windfang.",
+    "Setz die Zeilen am rechten Buffet in die richtige Reihenfolge."
+   ],
+   "fertig": [
+    "blatt_schlosskeller_ganz"
+   ]
+  },
+  {
+   "id": "z_ebert",
+   "text": "Überzeuge Frau Ebert.",
+   "hilfen": [
+    "Frag sie an der Theke nach der Gruppe. Sie antwortet einmal täglich.",
+    "Sieh im grauen Schlüsselkasten im Turmgang nach. Du hast den Bund.",
+    "Verhöre Frau Ebert, oder besser: Lass sie dich verhören."
+   ],
+   "fertig": [
+    "f_weisse_handschuhe",
+    "f_ebert_ja"
+   ]
+  },
+  {
+   "id": "z_satz",
+   "text": "Bring die beiden zusammen.",
+   "hilfen": [
+    "Hilf Fatma an Emines Tisch, ihren Satz zu Ende zu schreiben.",
+    "Erzähl Herrn Schneider an der Anrichte von der Nachricht. Leg ihm dann Fatmas Geständnis vor."
+   ],
+   "wenn": [
+    "blatt_schlosskeller_ganz"
+   ],
+   "fertig": [
+    "m_satz",
+    "m_schneider_bereit"
+   ]
+  },
+  {
+   "id": "z_zurueck",
+   "text": "Bring zu Ende, was noch offen ist.",
+   "hilfen": [
+    "Legt die Schatulle zurück in die Vitrine.",
+    "Sieh dir im Ostsaal die Rückseite des Schattenrisses im Morgenlicht an."
+   ],
+   "wenn": [
+    "ereignis:frage"
+   ],
+   "fertig": [
+    "m_zurueck",
+    "f_we_never_lie"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "frage",
+   "zeilen": [
+    "Fatma geht durch den Buffetsaal. Es sind mehr als zehn Schritte diesmal. Alle sehen woandershin, sehr auffällig.",
+    "Sie stellt die Schatulle vor Herrn Schneider auf die Anrichte. Neben den Kerzenständer. Ihre Hände zittern. Ihre Stimme nicht.",
+    {
+     "wer": "fatma",
+     "text": "Guten Morgen, Herr Schneider. Ich habe etwas, das Ihnen gehört, und ich habe Ihnen wehgetan. Es tut mir leid. Und dann habe ich noch eine Frage: Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?"
+    },
+    {
+     "wer": "schneider",
+     "text": "Sie haben mir eine Beule gemacht! Mit meinem eigenen Kerzenständer! Den habe ich drei Stunden poliert!"
+    },
+    "Fatma nickt. Niemand im Saal atmet.",
+    "Dann wartet er. Und alle anderen warten auch. Du denkst: Jetzt. Jetzt kommt die zweite Nachricht.",
+    {
+     "wer": "schneider",
+     "text": "Montag. Zehn Uhr. Und bringen Sie einen weichen Bleistift mit, der harte kratzt."
+    },
+    "Er schiebt ihr die Schatulle hin, mit einem Finger, bis das Licht richtig auf die Waage fällt.",
+    {
+     "wer": "schneider",
+     "text": "Haben Sie den Daumen gesehen?"
+    },
+    {
+     "wer": "fatma",
+     "text": "Ja."
+    },
+    {
+     "wer": "schneider",
+     "text": "Fünf Jahre habe ich gebraucht. Und Sie?"
+    },
+    {
+     "wer": "fatma",
+     "text": "Zwanzig Minuten."
+    },
+    "Er brummt. Dann rutscht er auf der Kiste ein Stück zur Seite, damit sie sich setzen kann."
+   ],
+   "wenn": [
+    "m_satz",
+    "m_schneider_bereit",
+    "f_weisse_handschuhe",
+    "f_ebert_ja"
+   ],
+   "gibt": [
+    "f_frage_gestellt",
+    "f_schneider_antwort"
+   ],
+   "titel": "Dürfte ich vielleicht",
+   "personen": {
+    "fatma": [
+     12.5,
+     8.5
+    ],
+    "schneider": "an_anrichte",
+    "emine": "vor_theke_west"
+   }
+  },
+  {
+   "id": "anruf",
+   "zeilen": [
+    "Dein Handy klingelt. Du stehst zufällig gerade dort, wo zwei Balken sind.",
+    {
+     "wer": "nachtradio",
+     "text": "Guten Morgen. Marcy Ellison. Ich hoffe, ich wecke Sie nicht. Ich hörte, Sie hatten eine lange Nacht. Und der arme Herr Schneider eine Beule."
+    },
+    {
+     "wer": "ich",
+     "text": "Wer hat Ihnen das erzählt?"
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Ach. Nachteulen hören gut. Es ist eine wunderbare Geschichte, wissen Sie. Der Keller, die Dunkelheit, ein Brot in einer Vitrine. Ich würde sie so gern erzählen."
+    },
+    "Du siehst auf die Uhr. Zwanzig nach acht. Serkan ist noch kein einziges Mal gefahren."
+   ],
+   "wenn": [
+    "m_zurueck",
+    "f_we_never_lie"
+   ],
+   "gibt": [
+    "f_marcy_wusste"
+   ],
+   "titel": "Eine warme Stimme",
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "erzaehlen",
+      "text": "„Erzählen Sie. Aber erzählen Sie alles.“",
+      "zeilen": [
+       {
+        "wer": "nachtradio",
+        "text": "Alles? Natürlich. Ich erzähle nie etwas Falsches. Das können Sie nachprüfen."
+       },
+       "Sie lacht warm. Dann legt sie auf. Du merkst erst später, dass sie auf das Wort „alles“ gar nicht geantwortet hat."
+      ],
+      "gibt": [
+       "g_marcy_erzaehlt"
+      ]
+     },
+     {
+      "id": "schweigen",
+      "text": "„Woher wissen Sie von dem Brot?“",
+      "zeilen": [
+       "Zum ersten Mal ist es still in der Leitung. Man hört etwas, sehr leise. Ein kurzes, trockenes Klappern, wie von einer Schere.",
+       {
+        "wer": "nachtradio",
+        "text": "Schlafen Sie sich aus. Wir hören uns. Um Mitternacht."
+       }
+      ],
+      "gibt": [
+       "g_marcy_schweigt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "torte",
+   "zeilen": [
+    "Tugba steht vor dir, mit der Augenbinde in der Hand und Tränen in den Augen, weil alles nach Plan läuft.",
+    {
+     "wer": "tugba",
+     "text": "Setzen. Nichts sehen. Freuen."
+    },
+    "Es wird schwarz. Diesmal ohne Kopfhörer. Du hörst alles: das Kichern, das Pssst, Ollis vorsichtige Schritte, die drei Töne der Vorratstür. Eine Hand nimmt deine linke, eine andere deine rechte. Die rechte trägt einen weißen Handschuh.",
+    {
+     "wer": "fatma",
+     "text": "Zehn Schritte. Ich zähle mit."
+    },
+    "Dann ruft jemand: „Überraschung!“ Alle rufen es. Sogar der Bass ist wieder da.",
+    "Du nimmst die Binde ab. Drei Stockwerke Torte, einundzwanzig Teller. Drei rote Kerzen brennen, eine davon steht schief. Und dahinter steht Herr Schneider mit einem Messer und tut so, als habe er es nur zufällig in der Hand.",
+    {
+     "wer": "schneider",
+     "text": "Wer pustet, fliegt."
+    },
+    "Alle pusten."
+   ],
+   "wenn": [
+    "ereignis:anruf",
+    "ereignis:frage"
+   ],
+   "titel": "Punkt neun: Torte"
+  }
+ ]
+}

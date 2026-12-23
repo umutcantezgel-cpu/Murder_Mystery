@@ -33,13 +33,18 @@ def dateien(akte):
                 *sorted((WURZEL / 'content/party/basis-ui').rglob('*.json'))]
     if akte == 'tagesfall':
         return [WURZEL / 'content/tagesfall/faelle.json']
+    if akte == 'geschichte':
+        return [*sorted((WURZEL / 'content/geschichte').glob('*.json')),
+                *(d for d in sorted((WURZEL / 'content/ermittlung/orte').rglob('*.json')) if d.name in ('raeume.json', 'figuren.json'))]
     if akte.startswith('klassik_'):
         return [WURZEL / f'content/scenarios/{akte.removeprefix("klassik_")}.json']
     if akte.startswith('kammer_'):
         return [d for d in sorted((WURZEL / f'content/kammerspiel/{akte.removeprefix("kammer_")}').rglob('*.json')) if d.name != 'textregeln.json']
     ordner = [f'content/party/{akte}', f'content/party/zusatz/{akte}', f'content/welt/{akte}', f'content/erzaehlung/{akte}']
     liste = [d for o in ordner for d in sorted((WURZEL / o).rglob('*.json')) if '_autor' not in d.parts and d.name not in OHNE_TEXT]
-    return liste + [WURZEL / f'content/karten/{akte}.json']
+    liste.append(WURZEL / f'content/karten/{akte}.json')
+    haende = WURZEL / f'content/handgriffe/{akte}.json'
+    return liste + ([haende] if haende.exists() else [])
 
 
 def texte(akte):
@@ -132,6 +137,8 @@ def pruefe():
     befunde = len(fremd)
     for p in sorted((WURZEL / 'content/sprachen').glob('*/*.json')):
         sprache, akte = p.parent.name, p.stem
+        if akte.startswith('ermittlung_'):
+            continue  # entsteht aus dem Drehbuch und wird dort geprüft (tool/ermittlung/bauen.py)
         quelle, da = texte(akte), tafel(sprache, akte)
         luecken = offen(sprache, akte)
         meldungen = [f'fehlt: {s}: {t[:60]}' for t, s in luecken] + [f'veraltet: {t[:60]}' for t in da if t not in quelle]

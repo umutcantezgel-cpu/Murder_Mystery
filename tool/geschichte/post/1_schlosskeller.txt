@@ -1,0 +1,492 @@
+// Zustellungen nach Akte 1. Die ersten zwei Hälften kennt man schon aus „Die Stimme im Vorzimmer“.
+
+@post schluckauf nach=schlosskeller
+# Und darum heirate ich dich nicht
+= And that is why I will not marry you
+* Erster Karton, ganz oben, in Seidenpapier
+= First box, right at the top, in tissue paper
+Walter hat diese Hälfte als Erste herausgenommen und gleich wieder hingelegt. „Die“, hat er gesagt, „trage ich nur mit einem frischen Hemd aus.“
+= Walter took this half out first and put it straight back again. “That one,” he said, “I’ll only deliver in a clean shirt.”
+Auf der Rückseite steht mit Bleistift: „Aufgabe siebenunddreißig. Lag im Salon der Möwe.“ Marlies hat zwei Tassen Kaffee gebraucht, bis sie weiterlesen konnte.
+= On the back it says in pencil: “Challenge thirty-seven. Found in the saloon of the Seagull.” It took Marlies two cups of coffee before she could read on.
+- und darum heirate ich dich nicht
+= and that is why I will not marry you
+- wie alle anderen am Samstag um elf,
+= on Saturday at eleven like everybody else,
+- sondern morgen früh. Deine Ingrid
+= but tomorrow morning. Yours, Ingrid
++spur
+# Der Fahrplan der Möwe
+= The timetable of the Seagull
+* Aushang vom Anleger, letzter Winter
+= Notice from the landing stage, last winter
+Ein weißes Schiff mit vierzig Plätzen. Es fährt über den See und wieder zurück, und meistens weiß niemand genau, warum.
+= A white boat with forty seats. It crosses the lake and comes back again, and most of the time nobody quite knows why.
+- Montag bis Freitag: sieben Uhr, elf Uhr, fünfzehn Uhr
+= Monday to Friday: seven o’clock, eleven o’clock, three o’clock
+- Samstag: geschlossene Gesellschaften
+= Saturday: private parties
+- Trauungen an Bord nimmt Kapitänin Petra Holm vor
+= Weddings on board are conducted by Captain Petra Holm
+- Hunde und Akkordeons nur nach Rücksprache
+= Dogs and accordions by arrangement only
++spur
+# Das Logbuch, eine Seite
+= The logbook, one page
+* Abschrift, von der Kapitänin selbst
+= A copy, made by the captain herself
+„Freitag, sieben Uhr. Drei Grad, Nebel. Ein Fahrgast. Blaues Kleid, darüber eine Rettungsweste, in der Hand zwei Fahrkarten.“
+= “Friday, seven o’clock. Three degrees, fog. One passenger. Blue dress with a life jacket over it, two tickets in her hand.”
+„Wir haben mit dem Ablegen elf Minuten gewartet. Sie hat gesagt: Er kommt bestimmt, er hat nur Schluckauf. Dann sind wir gefahren. Auf der Rückfahrt hat sie das Steuer gehalten. Sie kann es gut.“
+= “We waited eleven minutes before casting off. She said: He’s sure to come, he’s only got hiccups. Then we left. On the way back she held the wheel. She is good at it.”
++spur
+# Eine Karte vom Standesamt
+= A card from the registry office
+* Kopie, Sachgebiet Eheschließungen
+= Copy, marriages department
+Wir bestätigen den Termin am Samstag um elf Uhr. Bitte bringen Sie Ausweise, Ringe und nicht mehr als sechzig Gäste mit.
+= We confirm your appointment on Saturday at eleven o’clock. Please bring identification, rings and no more than sixty guests.
+Am Rand steht in anderer Schrift: „Am Samstag war niemand da. Auch keine sechzig Gäste. Die Torte haben wir im Büro gegessen. Sie war sehr gut.“
+= In the margin, in a different hand: “Nobody came on Saturday. Not even sixty guests. We ate the cake at the office. It was very good.”
+- Braut: Ingrid Tewes, Bootsbauerin
+= Bride: Ingrid Tewes, boatbuilder
+- Bräutigam: Theo Lamprecht, Klavierstimmer
+= Groom: Theo Lamprecht, piano tuner
++spur
+# Ein Aushang im Musikhaus
+= A notice in the music shop
+* Schwarzes Brett, seit elf Monaten
+= Notice board, up for eleven months
+„Klavierstimmer nimmt wieder Aufträge an. Auch abends, auch sonntags, auch an Feiertagen. Ich habe Zeit. T. Lamprecht.“
+= “Piano tuner taking bookings again. Evenings too, Sundays too, holidays too. I have time. T. Lamprecht.”
+Darunter hat jemand geschrieben: „Sehr gut gestimmt. Aber er hat dabei das traurigste Lied der Welt gespielt. Und als ich geklatscht habe, bekam er Schluckauf.“
+= Below it somebody has written: “Very well tuned. But he played the saddest song in the world while he did it. And when I clapped, he got hiccups.”
++schritt loesung=2
+# Wer hat diesen Brief nur zur Hälfte bekommen?
+= Who received only half of this letter?
+- Die Kapitänin
+= The captain
+- Theo Lamprecht, der Klavierstimmer
+= Theo Lamprecht, the piano tuner
+- Die Beamtin vom Standesamt
+= The clerk at the registry office
+- Ingrid Tewes, die Bootsbauerin
+= Ingrid Tewes, the boatbuilder
+? Ingrid hat unterschrieben. Wem schreibt eine Braut am Abend vor der Hochzeit?
+= Ingrid signed it. Who does a bride write to on the evening before the wedding?
+! Theo hat nur den oberen Teil gelesen. Seitdem stimmt er Klaviere, auch an Feiertagen.
+= Theo only read the top part. Since then he has been tuning pianos, holidays included.
++schritt loesung=3
+# Was wollte Ingrid ihm ersparen?
+= What did Ingrid want to spare him?
+- Die Fahrt über den kalten See
+= The trip across the cold lake
+- Die Kosten für die Torte
+= The cost of the cake
+- Sechzig Gäste, die ihm beim Schluckauf zusehen
+= Sixty guests watching him hiccup
+- Ein Leben mit einer Bootsbauerin
+= A life with a boatbuilder
+? Im Musikhaus hat jemand nur geklatscht. Was ist dann passiert?
+= At the music shop somebody only clapped. What happened then?
+! Theo bekommt Schluckauf, sobald ihn jemand ansieht. Darum wollte sie ihn dort heiraten, wo außer dem Nebel niemand zusieht.
+= Theo gets hiccups as soon as anyone looks at him. So she wanted to marry him where nobody was watching but the fog.
++schritt loesung=1
+# Wo hat Ingrid gewartet, und wann?
+= Where did Ingrid wait, and when?
+- Am Freitag um sieben auf der Möwe
+= On Friday at seven on the Seagull
+- Am Freitag um elf vor dem Standesamt
+= On Friday at eleven outside the registry office
+- Am Samstag um elf auf der Möwe
+= On Saturday at eleven on the Seagull
+- Am Samstag um sieben im Musikhaus
+= On Saturday at seven at the music shop
+? „Morgen früh“ steht da. Und am Samstag nimmt die Möwe keine einzelnen Gäste.
+= It says “tomorrow morning”. And on Saturdays the Seagull doesn’t take single guests.
+! Zwei Fahrkarten, ein blaues Kleid und elf Minuten Geduld. Der obere Teil des Briefes lag im Salon. Der untere war schon auf dem Weg zu einer Eule.
+= Two tickets, a blue dress and eleven minutes of patience. The top part of the letter was lying in the saloon. The bottom was already on its way to an owl.
++ganz
+- Lieber Theo,
+= Dear Theo,
+- auf Ämtern bekommst du Schluckauf,
+= in offices you get hiccups,
+- vor Publikum auch,
+= in front of an audience too,
+- und darum heirate ich dich nicht
+= and that is why I will not marry you
+- wie alle anderen am Samstag um elf,
+= on Saturday at eleven like everybody else,
+- sondern morgen früh. Deine Ingrid
+= but tomorrow morning. Yours, Ingrid
++antwort
+# Theo und Ingrid
+= Theo and Ingrid
+Liebe Detektei, Ihr Briefträger stand in einem sehr weißen Hemd vor meiner Tür. Ich habe gelesen, mich hingesetzt und bin dann ohne Mantel zum Anleger gelaufen.
+= Dear agency, your postman was standing at my door in a very white shirt. I read it, sat down and then ran to the landing stage without a coat.
+Ingrid arbeitet jetzt auf der Möwe. Sie stand am Steuer. Ich habe gesagt: „Ich habe nur die Hälfte gelesen.“ Sie hat gesagt: „Elf Minuten, Theo.“ Dann hat sie noch einmal elf Minuten nichts gesagt.
+= Ingrid works on the Seagull now. She was at the wheel. I said: “I only read half of it.” She said: “Eleven minutes, Theo.” Then for another eleven minutes she said nothing at all.
+Am Freitag um sieben haben wir geheiratet. Außer der Kapitänin war niemand da. Ich hatte trotzdem Schluckauf. Diesmal vor Lachen.
+= On Friday at seven we got married. Nobody was there but the captain. I had hiccups all the same. This time from laughing.
+
+@post bitter nach=schlosskeller
+# Weniger als ein Löffel
+= Less than a spoonful
+* Erster Karton, mit einem Fettfleck in der Form von Italien
+= First box, with a grease stain in the shape of Italy
+Ein Stück Rezept, in runder, geduldiger Schrift. Can hat daran gerochen und dann den ganzen Nachmittag von Kuchen gesprochen.
+= A piece of a recipe in round, patient handwriting. Can sniffed it and then talked about cake for the whole afternoon.
+Hinten steht: „Aufgabe zweiundfünfzig. Aus dem Backbuch meiner Tante. Die merkt das nie.“
+= On the back it says: “Challenge fifty-two. From my aunt’s baking book. She’ll never notice.”
+- weniger als ein Löffel, sonst wird er bitter.
+= less than a spoonful, or it will turn bitter.
+- Und sing dabei. Er merkt das.
+= And sing while you do it. It can tell.
++spur
+# Das Gemeindeblatt
+= The parish newsletter
+* Seite vier, „Vom Sommerfest“
+= Page four, “From the summer party”
+Drei Kuchen standen auf dem Tisch der Jury. Der erste war ein Traum aus Kirschen. Der zweite war ordentlich. Beim dritten bat der Pfarrer um ein Glas Wasser und kurz darauf um ein zweites.
+= There were three cakes on the judges’ table. The first was a dream of cherries. The second was decent. At the third the vicar asked for a glass of water and shortly afterwards for another one.
+- Kirschkuchen: Frau Abels
+= Cherry cake: Mrs. Abels
+- Marmorkuchen: Familie Demir
+= Marble cake: the Demir family
+- Orangenkuchen nach altem Hausrezept: Herr Fritz Oltmann
+= Orange cake from an old family recipe: Mr. Fritz Oltmann
++spur
+# Ein Einkaufszettel
+= A shopping list
+* Lag im Backbuch, bei der Seite mit den Orangen
+= Found in the baking book, at the page with the oranges
+Die Schrift ist eckig und ein wenig aufgeregt. Hinter jeder Zeile sitzt ein Haken.
+= The handwriting is angular and a little excited. There is a tick after every line.
+- Zwölf Orangen, und zwar mit schöner Schale
+= Twelve oranges, with nice peel
+- Eine zweite Reibe, die erste ist stumpf
+= A second grater, the first one is blunt
+- Eine Schürze, sie hat immer eine getragen
+= An apron, she always wore one
++spur
+# Ein Brief an die Kummerecke
+= A letter to the advice column
+* Gemeindeblatt, eine Ausgabe später
+= Parish newsletter, one issue later
+„Meine Schwester Hanne hat vierzig Jahre lang gebacken und ich vierzig Jahre lang gegessen. Als sie starb, habe ich mir ihr Buch genommen und mich nicht getraut. Ein Jahr lang.“
+= “My sister Hanne baked for forty years, and for forty years I ate. When she died I took her book and didn’t dare. For a whole year.”
+„Dann habe ich es doch versucht. Ich habe alles getan, was da stand. Er schmeckte wie eine Strafe. Ich glaube, sie wollte nicht, dass ich es kann. F. O.“
+= “Then I tried after all. I did everything it said. It tasted like a punishment. I think she didn’t want me to be able to do it. F. O.”
++spur
+# Die obere Hälfte
+= The top half
+* Eingeklebt im Backbuch, unten schnurgerade
+= Pasted into the baking book, dead straight at the bottom
+So sieht die Seite heute aus. Darunter klebt noch ein leerer Rand, weiß und sauber.
+= This is what the page looks like today. Below it there is an empty margin, white and clean.
+- Orangenkuchen für Fritz, wenn er mal muss
+= Orange cake for Fritz, if he ever has to
+- Die Schale reiben, aber nur das Orange,
+= Grate the peel, but only the orange part,
++schritt loesung=3
+# Wem fehlt diese Hälfte?
+= Who is missing this half?
+- Dem Pfarrer mit den zwei Gläsern Wasser
+= The vicar with the two glasses of water
+- Frau Abels mit den Kirschen
+= Mrs. Abels with the cherries
+- Fritz Oltmann, dem Bruder von Hanne
+= Fritz Oltmann, Hanne’s brother
+- Der Familie Demir
+= The Demir family
+? Wessen Kuchen brauchte zwei Gläser Wasser? Und wer unterschreibt mit F. O.?
+= Whose cake took two glasses of water? And who signs with F. O.?
+! Fritz hat jede Zeile befolgt, die er hatte. Die wichtigste hatte er nicht.
+= Fritz followed every line he had. He didn’t have the most important one.
++schritt loesung=2
+# Was ist beim Backen schiefgegangen?
+= What went wrong with the baking?
+- Die Reibe war stumpf
+= The grater was blunt
+- Zwölf Orangen Schale statt weniger als ein Löffel
+= The peel of twelve oranges instead of less than a spoonful
+- Er hat Zucker und Salz verwechselt
+= He mixed up sugar and salt
+- Er trug die falsche Schürze
+= He wore the wrong apron
+? Zähl die Orangen auf dem Einkaufszettel. Und jetzt lies die Hälfte noch einmal.
+= Count the oranges on the shopping list. And now read the half again.
+! Er wollte es besonders gut machen. Darum hat er alles hineingerieben, was er hatte. Bis zur zwölften Orange.
+= He wanted to do it especially well. So he grated in everything he had. Right down to the twelfth orange.
++schritt loesung=1
+# Was wusste Hanne über ihren Bruder?
+= What did Hanne know about her brother?
+- Dass er es eines Tages selbst versuchen würde
+= That one day he would try it himself
+- Dass er lieber Marmorkuchen mag
+= That he prefers marble cake
+- Dass er nicht singen kann
+= That he can’t sing
+- Dass er ihr Buch weggeben würde
+= That he would give her book away
+? Lies die Überschrift auf der oberen Hälfte.
+= Read the heading on the top half.
+! „Für Fritz, wenn er mal muss.“ Sie hat das Rezept für ihn aufgeschrieben, lange bevor er es brauchte. Von einer Strafe steht da kein Wort.
+= “For Fritz, if he ever has to.” She wrote the recipe down for him long before he needed it. There isn’t a word about punishment.
++ganz
+- Orangenkuchen für Fritz, wenn er mal muss
+= Orange cake for Fritz, if he ever has to
+- Die Schale reiben, aber nur das Orange,
+= Grate the peel, but only the orange part,
+- weniger als ein Löffel, sonst wird er bitter.
+= less than a spoonful, or it will turn bitter.
+- Und sing dabei. Er merkt das.
+= And sing while you do it. It can tell.
++antwort
+# Fritz Oltmann
+= Fritz Oltmann
+Sehr geehrte Detektei, weniger als ein Löffel. Ich habe es drei Mal gelesen und dann sehr laut gelacht. Mein Nachbar hat geklingelt, ob alles in Ordnung ist.
+= Dear agency, less than a spoonful. I read it three times and then laughed very loudly. My neighbour rang the bell to ask whether everything was all right.
+Meine Nichte hat gestanden, dass sie es war. Sie dachte, es sei ein Spiel. Sie kommt jetzt jeden Sonntag. Sie reibt, und ich singe. Hanne hätte uns beide aus der Küche geworfen.
+= My niece has confessed that it was her. She thought it was a game. She comes every Sunday now. She grates and I sing. Hanne would have thrown the pair of us out of the kitchen.
+Ein Stück liegt bei. Der Pfarrer hat zwei gegessen, ganz ohne Wasser.
+= A slice is enclosed. The vicar ate two, without any water at all.
+
+@post gruppenbild nach=schlosskeller
+# Eine Hand zu viel
+= One hand too many
+* Dritter Karton, kein Brief, sondern ein Streifen Foto
+= Third box, not a letter but a strip of photograph
+Ein schmales Stück von einem Gruppenbild. Darauf steht eine Frau mit einer Tuba, die fast größer ist als sie selbst. Sie lacht mit geschlossenen Augen. Am linken Rand fehlt ihr eine Hand.
+= A narrow piece of a group photo. It shows a woman with a tuba that is nearly bigger than she is. She is laughing with her eyes shut. At the left edge one of her hands is missing.
+Auf der Rückseite steht: „Aufgabe fünfundachtzig, das Foto. Jemand soll fehlen. Es war gar nicht so leicht.“ Daneben läuft ein halber Satz.
+= On the back it says: “Challenge eighty-five, the photo. Somebody has to be missing. It wasn’t all that easy.” Half a sentence runs alongside.
+- und ohne Wilma wären wir nur laut.
+= and without Wilma we would only be loud.
++spur
+# Das Bild im Vereinsheim
+= The picture in the clubhouse
+* Blaskapelle Eintracht, Rahmen neu, Glas geputzt
+= Harmony Brass Band, new frame, clean glass
+Fünf Leute in roten Westen stehen vor einer Scheune. Rechts endet das Bild ein bisschen früh. Wer es aufgehängt hat, hat den Rahmen dafür extra schmaler gesägt.
+= Five people in red waistcoats are standing in front of a barn. On the right the picture ends a little early. Whoever hung it sawed the frame narrower on purpose.
+- Fünf Gesichter
+= Five faces
+- Sechs Schatten auf dem Scheunentor
+= Six shadows on the barn door
+- Auf der Schulter der Posaune liegt eine Hand, die niemandem gehört
+= On the trombonist’s shoulder lies a hand that belongs to nobody
+- Hinten steht: „Wir sind die Eintracht,“
+= On the back it says: “We are Harmony,”
++spur
+# Der Probenplan
+= The rehearsal schedule
+* Hängt neben dem Bild, seit November
+= Hanging next to the picture since November
+Dienstags um acht. Es wird um pünktliches Erscheinen gebeten. Die unterste Zeile ist mit Kugelschreiber dazugekommen.
+= Tuesdays at eight. Please be on time. The bottom line was added in ballpoint pen.
+- Klarinette, Trompete, Horn, Posaune, Trommel: anwesend
+= Clarinet, trumpet, horn, trombone, drum: present
+- Tuba: entschuldigt, dann unentschuldigt, dann Fragezeichen
+= Tuba: excused, then unexcused, then a question mark
+- Wer spielt eigentlich jetzt das Tiefe? Es klingt alles so dünn.
+= Who is playing the low notes now? Everything sounds so thin.
++spur
+# Ein Zettel an die Kapelle
+= A note to the band
+* Unter der Tür durchgeschoben, nie besprochen
+= Pushed under the door, never discussed
+„Ich habe das neue Bild gesehen. Ich habe verstanden. Ihr müsst nichts erklären. Die Tuba bringe ich nächste Woche zurück, sie gehört ja dem Verein. Alles Gute. W.“
+= “I have seen the new picture. I understand. You don’t have to explain anything. I’ll bring back the tuba next week, it belongs to the club after all. All the best. W.”
+Darunter, in fünf verschiedenen Schriften: „Was für ein neues Bild?“ „Hat jemand das Bild angefasst?“ „Ich nicht.“ „Ich auch nicht.“ „Fragt mal euren Enkel, Herr Trompete.“
+= Below, in five different hands: “What new picture?” “Did anybody touch the picture?” “Not me.” “Nor me.” “Ask your grandson, Mr. Trumpet.”
++schritt loesung=2
+# Wen hat die Schere aus dem Bild genommen?
+= Who did the scissors take out of the picture?
+- Den Mann an der Trommel
+= The man on the drum
+- Wilma mit der Tuba
+= Wilma with the tuba
+- Den Enkel der Trompete
+= The trumpet player’s grandson
+- Die Fotografin
+= The photographer
+? Fünf Gesichter, sechs Schatten. Welches Instrument fehlt seit November?
+= Five faces, six shadows. Which instrument has been missing since November?
+! Fünf Westen, sechs Schatten und eine Hand, die übrig ist. Man kann jemanden aus einem Bild schneiden. Sein Schatten bleibt stehen.
+= Five waistcoats, six shadows and one hand left over. You can cut somebody out of a picture. Their shadow stays behind.
++schritt loesung=3
+# Was glaubt Wilma seit November?
+= What has Wilma believed since November?
+- Dass die Tuba kaputt ist
+= That the tuba is broken
+- Dass die Proben verlegt wurden
+= That rehearsals have been moved
+- Dass die anderen sie nicht mehr dabeihaben wollen
+= That the others no longer want her there
+- Dass sie auf dem Bild hässlich aussieht
+= That she looks ugly in the picture
+? Sie hat das neue Bild gesehen und „verstanden“.
+= She saw the new picture and “understood”.
+! Ein schmalerer Rahmen, frisch geputztes Glas. Es sah aus wie ein Beschluss. Dabei war es ein Vierzehnjähriger mit einer Laubsäge und einem schwarzen Brief.
+= A narrower frame, freshly cleaned glass. It looked like a decision. In fact it was a fourteen-year-old with a fretsaw and a black letter.
++schritt loesung=4
+# Wem bringt Walter das Stück Foto?
+= Who does Walter take the strip of photo to?
+- Nur Wilma, damit sie es wegwerfen kann
+= Only Wilma, so that she can throw it away
+- Der Zeitung
+= The newspaper
+- Dem Enkel, als Strafe
+= The grandson, as a punishment
+- Der ganzen Kapelle, am Dienstag um acht, mit Wilma an der Tür
+= The whole band, on Tuesday at eight, with Wilma at the door
+? Die Hand auf der Schulter gehört zu ihr. Wo wird das Bild wieder ganz?
+= The hand on the shoulder belongs to her. Where does the picture become whole again?
+! Ein Bild wird dort geklebt, wo es hängt. Walter hat die Uhr gestellt. Und einen Hocker für die Tuba mitgenommen.
+= You mend a picture where it hangs. Walter set his watch. And took along a stool for the tuba.
++ganz
+- Wir sind die Eintracht,
+= We are Harmony,
+- und ohne Wilma wären wir nur laut.
+= and without Wilma we would only be loud.
++antwort
+# Blaskapelle Eintracht, alle sechs
+= Harmony Brass Band, all six of us
+Liebe Detektei, am Dienstag um acht ging die Tür auf. Da stand Ihr Briefträger, und hinter ihm stand eine Tuba, und hinter der Tuba stand Wilma.
+= Dear agency, on Tuesday at eight the door opened. There stood your postman, and behind him stood a tuba, and behind the tuba stood Wilma.
+Wir haben das Bild geklebt. Man sieht den Strich. Wilma sagt, der bleibt so. Dann weiß man, dass da etwas war und wieder gut ist.
+= We mended the picture. You can see the line. Wilma says it stays that way. Then people will know that something happened and is all right again.
+Mein Enkel muss jetzt immer den Notenständer tragen. Er lernt übrigens Tuba. Freiwillig. Wir haben alle schon Watte gekauft.
+= My grandson has to carry the music stand from now on. He is learning the tuba, by the way. Of his own free will. We have all bought cotton wool.
+
+@post treppe nach=schlosskeller
+# Zweiundsiebzig Zentimeter
+= Seventy-two centimetres
+* Dritter Karton, dicker Filzstift
+= Third box, thick felt pen
+Die Buchstaben sind groß und fallen nach rechts um. Das zweite n in „kannst“ steht auf dem Kopf. Marlies hat das Blatt ans Fenster geklebt und gesagt, sie habe nur etwas im Auge.
+= The letters are big and topple over to the right. The second n in “can” is upside down. Marlies taped the sheet to the window and said she only had something in her eye.
+Hinten steht in Erwachsenenschrift: „Aufgabe vierundsiebzig. Lag im Pflegeheim am Empfang herum. Süß, oder?“
+= On the back it says in a grown-up’s handwriting: “Challenge seventy-four. Was lying around at the reception desk of the care home. Sweet, isn’t it?”
+- Aber mein Zimmer ist unten. Ich hab gemessen.
+= But my room is downstairs. I measured it.
+- Und wenn du willst, kannst du bei mir wohnen.
+= And if you want, you can live with me.
+- Ich nehm das obere Bett.
+= I’ll take the top bunk.
++spur
+# Eine Liste in Buntstift
+= A list in crayon
+* Hing in einem Kinderzimmer an der Tür
+= Was hanging on a child’s bedroom door
+Jede Zahl ist zweimal gemessen und dreimal unterstrichen. Das Lineal war offenbar zu kurz und wurde immer wieder angelegt.
+= Every number was measured twice and underlined three times. The ruler was evidently too short and was moved along again and again.
+- Tür: zweiundsiebzig
+= Door: seventy-two
+- Opas Stuhl mit Rädern: vierundsechzig
+= Grandpa’s chair with wheels: sixty-four
+- Platz für die Finger: acht. Passt!!!
+= Room for fingers: eight. It fits!!!
++spur
+# Ein Grundriss vom Umzug
+= A floor plan from the move
+* Von der Mutter gezeichnet, mit Kaffeefleck
+= Drawn by the mother, with a coffee stain
+Ein schmales Haus mit zwei Stockwerken. Im Erdgeschoss liegen die Küche, das Bad und ein kleines Zimmer. Daneben steht mit Bleistift: „Papas Zimmer? Nein. Oben. Geht nicht. Treppe, siebzehn Stufen.“
+= A narrow house with two storeys. On the ground floor there are the kitchen, the bathroom and a small room. Next to it, in pencil: “Dad’s room? No. Upstairs. Won’t work. Stairs, seventeen steps.”
+Im kleinen Zimmer unten steht: „Emmi“.
+= In the small room downstairs it says: “Emmi”.
++spur
+# Das Übergabebuch im Heim
+= The handover book at the care home
+* Station zwei, mehrere Hände
+= Ward two, several hands
+Kurze Einträge, einer nach jeder Schicht.
+= Short entries, one after every shift.
+- Herr Kröger, Zimmer neun: spricht wenig. Schaut zur Tür.
+= Mr. Kröger, room nine: says little. Watches the door.
+- Hat heute einen Brief von der Enkelin bekommen. Seitdem spricht er gar nicht mehr.
+= Received a letter from his granddaughter today. Since then he hasn’t spoken at all.
+- Den Koffer unter dem Bett haben wir auf seinen Wunsch ausgepackt.
+= At his request we unpacked the suitcase under the bed.
++spur
+# Der Brief auf dem Nachttisch
+= The letter on the bedside table
+* Zimmer neun, unten gerade abgeschnitten
+= Room nine, cut straight at the bottom
+Er lehnt an einer Uhr und ist oft gefaltet worden.
+= It is leaning against a clock and has been folded many times.
+- Lieber Opa,
+= Dear Grandpa,
+- Mama sagt, du kannst nicht nach Hause kommen,
+= Mum says you can’t come home,
+- weil die Treppe zu viele Stufen hat.
+= because the stairs have too many steps.
++schritt loesung=3
+# Wer hat den Brief geschrieben, und an wen?
+= Who wrote the letter, and to whom?
+- Die Mutter an das Pflegeheim
+= The mother, to the care home
+- Herr Kröger an seine Tochter
+= Mr. Kröger, to his daughter
+- Emmi an ihren Großvater
+= Emmi, to her grandfather
+- Eine Pflegerin an die Familie
+= A nurse, to the family
+? Wer misst eine Tür mit einem Lineal, das zu kurz ist?
+= Who measures a door with a ruler that is too short?
+! Ihr Opa hat nur die Treppe bekommen. Danach hat er den Koffer auspacken lassen.
+= All her grandpa got was the stairs. After that he had them unpack his suitcase.
++schritt loesung=1
+# Was hat Emmi bemerkt, das die Erwachsenen übersehen haben?
+= What did Emmi notice that the grown-ups had missed?
+- Der Stuhl passt durch die Tür von ihrem Zimmer, und das liegt unten
+= The chair fits through the door of her room, and it is downstairs
+- Die Treppe hat nur zehn Stufen
+= The stairs only have ten steps
+- Der Opa kann wieder laufen
+= Grandpa can walk again
+- Das Haus hat einen Fahrstuhl
+= The house has a lift
+? Vergleich die Zahlen auf der Liste. Und such ihren Namen auf dem Grundriss.
+= Compare the numbers on the list. And find her name on the floor plan.
+! Vierundsechzig passt durch zweiundsiebzig, und acht bleiben für die Finger. Die Erwachsenen haben nur über das Zimmer im ersten Stock geredet. Niemand hat Emmi gefragt.
+= Sixty-four fits through seventy-two, and there are eight left over for fingers. The grown-ups only talked about the room upstairs. Nobody asked Emmi.
++schritt loesung=4
+# Wie kam die Hälfte in den Karton?
+= How did this half get into the box?
+- Emmi hat sie selbst abgeschnitten
+= Emmi cut it off herself
+- Der Opa hat sie weggeworfen
+= Grandpa threw it away
+- Die Post hat sie verloren
+= The post lost it
+- Jemand am Empfang fand sie „süß“ und schickte sie an die Eule
+= Somebody at reception thought it was “sweet” and sent it to the owl
+? Lies noch einmal, was in Erwachsenenschrift auf der Rückseite steht.
+= Read again what it says on the back in a grown-up’s handwriting.
+! Niemand wollte hier jemandem wehtun. Das ist das Unheimliche an diesen Aufgaben. Es braucht nur jemanden, der es niedlich findet.
+= Nobody here meant to hurt anyone. That is the uncanny thing about these challenges. All it takes is somebody who thinks it’s cute.
++ganz
+- Lieber Opa,
+= Dear Grandpa,
+- Mama sagt, du kannst nicht nach Hause kommen,
+= Mum says you can’t come home,
+- weil die Treppe zu viele Stufen hat.
+= because the stairs have too many steps.
+- Aber mein Zimmer ist unten. Ich hab gemessen.
+= But my room is downstairs. I measured it.
+- Und wenn du willst, kannst du bei mir wohnen.
+= And if you want, you can live with me.
+- Ich nehm das obere Bett.
+= I’ll take the top bunk.
++antwort
+# Emmi, acht Jahre
+= Emmi, aged eight
+Liebe Detektiwe, der Mann mit der Mütze hat Opa den Brief gebracht. Opa hat ihn gelesen und dann hat er gesprochen. Er hat gesagt: Hol den Koffer.
+= Dear detectifs, the man with the cap brought Grandpa the letter. Grandpa read it and then he talked. He said: Get the suitcase.
+Mama hat geweint und Papa hat die Tür noch mal nachgemessen. Es sind dreiundsiebzig. Ich hatte mich vermessen, aber zum Guten.
+= Mum cried and Dad measured the door again. It’s seventy-three. I got it wrong, but in a good way.
+Opa schnarcht. Ich hab ihm gesagt, dass man das bis zum Mond hört. Er hat gesagt, dann wissen die da oben wenigstens, dass er zu Hause ist.
+= Grandpa snores. I told him you can hear it all the way to the moon. He said, then at least they know up there that he’s home.

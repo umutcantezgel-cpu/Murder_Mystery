@@ -9,6 +9,7 @@ import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
+import '../geschichte/geschichte_seite.dart' show GeschichteEingang;
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -176,10 +177,21 @@ class _Leinwand extends StatelessWidget {
             child: MordakteWortmarke(groesse: (g.height * 0.038).clamp(28.0, 44.0)),
           ),
         ),
-        if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
-        MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
-        MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
-        MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, onPressed: () => context.go(Routes.profile)),
+        // Mit sehr großer Schrift brechen die Knöpfe in eine zweite Zeile um.
+        Flexible(
+          flex: 5,
+          child: Wrap(
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              MKnopf(text: l.geschichte_eingang, art: MKnopfArt.zweit, icon: Icons.menu_book_rounded, onPressed: () => context.go(Routes.geschichte)),
+              if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
+              MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
+              MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
+              MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, onPressed: () => context.go(Routes.profile)),
+            ],
+          ),
+        ),
         MTonSchalter(an: l.ton_an, aus: l.ton_aus),
         if (s.beenden != null) IconButton(tooltip: l.rechner_beenden, color: f.papier, icon: const Icon(Icons.power_settings_new_rounded), onPressed: s.beenden),
       ],
@@ -233,6 +245,11 @@ class _Leinwand extends StatelessWidget {
                               const SizedBox(height: MMass.s20),
                               const _Rueckkehr(),
                               ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
+                              // Auf niedrigen Bildschirmen führt der Knopf in der Leiste oben dorthin.
+                              if (g.height >= 980) ...[
+                                const SizedBox(height: MMass.s24),
+                                ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: const GeschichteEingang()),
+                              ],
                             ],
                           ],
                         ),
@@ -381,6 +398,8 @@ class _Handzettel extends StatelessWidget {
                         const SizedBox(height: MMass.s16),
                         const _Rueckkehr(),
                         ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film, breit: true)),
+                        const SizedBox(height: MMass.s24),
+                        const GeschichteEingang(),
                       ],
                     ],
                   ),

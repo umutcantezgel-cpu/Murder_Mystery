@@ -1,0 +1,1346 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_07",
+ "akte": "schlosskeller",
+ "nr": 7,
+ "titel": "Zehn Schritte",
+ "untertitel": "Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.",
+ "minuten": 50,
+ "start": "west_bogen",
+ "zeit": "nacht",
+ "braucht": [
+  "f_in_der_hand",
+  "f_bund",
+  "f_gurt",
+  "f_tasche",
+  "f_tatort",
+  "f_wachs",
+  "f_foto",
+  "f_emine_wahr",
+  "f_freitag",
+  "f_ablauf",
+  "f_dunkel"
+ ],
+ "nimmt": [
+  "f_kante",
+  "f_splitter",
+  "f_serviette",
+  "f_daumen",
+  "f_brot",
+  "f_weich",
+  "f_fatma_vitrine",
+  "f_beule",
+  "f_fatma_olli"
+ ],
+ "ende": [
+  "bericht"
+ ],
+ "vorspann": [
+  "Fünf Uhr. Um diese Zeit sind Keller am ehrlichsten. Niemand hat mehr die Kraft, etwas darzustellen.",
+  "Vor dem Kamin schlafen elf Leute auf einem Berg aus Jacken. Damir spült Gläser, ganz leise, eins nach dem anderen. Herr Schneider sitzt auf seiner Kiste und schläft mit offenen Augen, sagt Serkan.",
+  "Hinter der Bogentür brennt Licht. Man hört einen Bleistift. Dann hört man ihn nicht mehr."
+ ],
+ "abspann": [
+  "Der Fall ist gelöst.",
+  "Du weißt, wer, womit, wo und warum. Du könntest den Hut aufsetzen und nach Hause gehen.",
+  "Aber auf dem Handy, das zwischen euch liegt, steht ein Satz. Er endet mit einem Punkt. Und darunter, ganz am Rand, ist ein schmaler grauer Streifen.",
+  "Dort fing noch eine Zeile an."
+ ],
+ "personen": {
+  "fatma": "an_der_vitrine",
+  "emine": "vor_bogentuer",
+  "schneider": "hinter_theke_west",
+  "serkan": [
+   11.5,
+   10.5
+  ],
+  "enes": "hinter_theke_mitte",
+  "olli": "west_tafel_sued",
+  "kaan": [
+   4.5,
+   18.5
+  ],
+  "meryem": "am_kamin",
+  "selin": "west_bank_west",
+  "can": "west_bogen",
+  "zeynep": "west_bank_nord",
+  "leyla": "am_linken_buffet",
+  "hakan": "saalmitte",
+  "aylin": "ost_tafel_west",
+  "tugba": "an_der_wandtafel",
+  "dilara": "am_rechten_buffet",
+  "johanna": "ost_tafel_kopf",
+  "ahmet": [
+   16.5,
+   15.5
+  ],
+  "tim": "am_sicherungskasten"
+ },
+ "fakten": [
+  {
+   "id": "f_ring",
+   "titel": "Der breite Silberring",
+   "text": "Fatma trägt ihn an der rechten Hand. Auf der Innenseite, dort, wo man zugreift, glänzt ein goldener Strich. Silber wird nicht von selbst golden. Es hat an Messing gerieben, und zwar fest.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_schatulle_rot",
+   "titel": "Drei rote Tropfen auf der Schatulle",
+   "text": "Die Schatulle ist unversehrt. Auf dem Deckel, genau neben dem Schlüssel der Schlosser, sitzen drei Tropfen Kerzenwachs. Sie war also in der Tasche, und die Tasche war offen, als der Kerzenständer durch die Luft ging.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_gurt_riss",
+   "titel": "Die aufgerissene Naht",
+   "text": "Der Gurt hängt nur noch an ein paar Fäden. Jemand hat sehr stark daran gezogen. Und jemand hat sehr stark dagegengehalten.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_schneider_klappe",
+   "titel": "Schneiders letzte Lücke",
+   "text": "Er wollte den mit der Maske erwischen. Da kam aus dem Dunkeln noch jemand auf ihn zu. Er dachte: „Der Zweite.“ Er rief und griff zu. Er wusste nicht, wen er festhielt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_brief",
+   "titel": "Ein angefangener Brief",
+   "text": "Er steckte in Fatmas Skizzenbuch. „Guten Abend, Herr Schneider, dürfte ich vielleicht“, viermal hingeschrieben und dreimal durchgestrichen. Das Datum ist von Donnerstag.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "blatt_schlosskeller_halb",
+   "titel": "Das Bildschirmfoto",
+   "text": "Es kam am Freitagabend, von einer unbekannten Nummer. Eine graue Sprechblase aus der Gruppe „Adventsmarkt“, darüber der Name: Schneider, Verwaltung.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Die Studentin fasst mir die Schatulle nicht an."
+   ]
+  },
+  {
+   "id": "f_fatma_wahr",
+   "titel": "Fatmas Geständnis",
+   "text": "Sie nahm die Schatulle, weil sie dachte, sie dürfe nie fragen. Sie wollte sie zurückgeben, weil sie es nicht aushielt. Im Dunkeln packte Herr Schneider ihre Tasche. Sie dachte an den Satz auf dem Handy und schlug zu.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_grauer_rand",
+   "titel": "Ein grauer Streifen",
+   "text": "Ganz unten auf dem Bildschirmfoto, unter dem Punkt, ist ein Streifen Grau. So sieht der obere Rand einer zweiten Sprechblase aus. Jemand hat das Bild genau dort abgeschnitten.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_keine_absicht",
+   "titel": "Kein Plan, nur zwei Minuten",
+   "text": "Niemand konnte wissen, dass das Licht ausgeht. Der Kerzenständer stand zufällig da. Fatma wollte nicht schlagen. Sie wollte, dass etwas aufhört.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "feuer",
+   "ort": [
+    2.5,
+    14.5
+   ],
+   "titel": "Elf Schlafende",
+   "text": [
+    "Pawel redet im Schlaf und schlägt einen Kompromiss vor. Sibel schläft mit der Notlaterne im Arm. Oben auf dem Jackenberg liegt Baran und atmet im Takt."
+   ],
+   "handgriffe": [
+    {
+     "id": "decke",
+     "text": "Sibel zudecken",
+     "zeilen": [
+      "Du legst ihr eine Jacke über die Füße. Sie murmelt: „Danke, Ritter.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bogentuer7",
+   "ort": [
+    2.5,
+    9.5
+   ],
+   "titel": "Die offene Bogentür",
+   "text": [
+    "Der geschnitzte Vogel sieht in den Gang hinein. Auf der Schwelle liegt ein Bleistiftspan, fein wie eine Locke."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "vitrine7",
+   "ort": [
+    2.5,
+    4.5
+   ],
+   "titel": "Die Vitrine",
+   "text": [
+    "Das Kastenbrot liegt noch darin. Jemand hat das blaue Tuch wieder darübergelegt. Man kann nicht sagen, warum. Vielleicht aus Höflichkeit."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "skizzen",
+   "ort": [
+    2.5,
+    2.5
+   ],
+   "titel": "Ein Skizzenbuch auf der untersten Stufe",
+   "text": [
+    "Es liegt offen da. Fatma schiebt es dir mit dem Fuß hin. „Du findest es sowieso“, sagt sie."
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern",
+     "text": "Darin blättern",
+     "zeilen": [
+      "Münzen, Hände, die Theke, der schlafende Olli, Herr Schneider beim Polieren. Auf diesem Bild lächelt er. Zwischen zwei Seiten steckt ein gefaltetes Blatt."
+     ],
+     "gibt": [
+      "f_brief"
+     ]
+    },
+    {
+     "id": "letzte",
+     "text": "Die letzte Seite ansehen",
+     "zeilen": [
+      "Eine Hand, die einen Kerzenständer hält. Sie ist nicht fertig. Der Bleistift ist an der Stelle abgebrochen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tasche7",
+   "ort": [
+    1.5,
+    3.5
+   ],
+   "titel": "Die Tasche",
+   "text": [
+    "Fatma hat sie zwischen euch gestellt. Sie hält sie nicht mehr fest. Sie sieht an die Wand, während du sie öffnest."
+   ],
+   "wenn": [
+    "thema:fatma_tasche7"
+   ],
+   "handgriffe": [
+    {
+     "id": "oeffnen7",
+     "text": "Die Schatulle herausheben",
+     "zeilen": [
+      "Sie ist in einen Schal gewickelt, zweimal herum. Schwer und kalt und wunderschön. Du kippst sie ins Licht. Da ist er, winzig klein: ein Daumen auf der Waage."
+     ],
+     "gibt": [
+      "f_schatulle_rot"
+     ]
+    },
+    {
+     "id": "naht",
+     "text": "Den Gurt ansehen",
+     "zeilen": [
+      "Drei Fäden halten noch. Du machst einen Knoten hinein, damit sie nicht auch noch reißen."
+     ],
+     "gibt": [
+      "f_gurt_riss"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "versuch7",
+   "ort": "an_anrichte",
+   "titel": "Der Kerzenständer",
+   "text": [
+    "Er liegt noch immer da, wo er lag. Alle haben die ganze Nacht einen Bogen darum gemacht."
+   ],
+   "handgriffe": [
+    {
+     "id": "silber",
+     "text": "Mit einem Silberlöffel darüberreiben",
+     "zeilen": [
+      "Du nimmst einen von den guten Löffeln, drückst ihn fest an den Schaft und drehst. Auf dem Silber bleibt ein goldener Strich zurück. Derselbe Farbton wie am Ring. Damir hat zugesehen. Er sagt nichts und stellt Wasser auf."
+     ],
+     "gibt": [
+      "m_messing_probe"
+     ],
+     "wenn": [
+      "f_ring"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weg7",
+   "ort": "theke_klappe",
+   "titel": "Der Weg durch die Klappe",
+   "text": [
+    "Von Emines Stuhl bis zur Anrichte sind es zehn Schritte. Du gehst sie einmal ab. Bei Schritt sieben kommst du durch die Klappe. Bei Schritt zehn stehst du vor den Kerzen."
+   ],
+   "handgriffe": [
+    {
+     "id": "rekonstruieren",
+     "text": "Die zehn Schritte nachstellen",
+     "zeilen": [
+      "Jetzt kennst du jeden davon. Du wünschst dir, der achte wäre anders gewesen."
+     ],
+     "wenn": [
+      "f_fatma_wahr"
+     ],
+     "raetsel": "r_zehn"
+    }
+   ]
+  },
+  {
+   "id": "handy7",
+   "ort": "wendeltreppe_fuss",
+   "titel": "Fatmas Handy",
+   "text": [
+    "Ein Bild, fünfmal gespeichert. Sie hat es seit Freitag vierzigmal angesehen, sagt sie. Immer nur kurz."
+   ],
+   "gibt": [
+    "blatt_schlosskeller_halb"
+   ],
+   "wenn": [
+    "f_fatma_wahr"
+   ],
+   "handgriffe": [
+    {
+     "id": "zoomen",
+     "text": "Den unteren Rand vergrößern",
+     "zeilen": [
+      "Du ziehst das Bild größer. Punkt. Weißer Rand. Und dann, eine Haaresbreite breit, noch einmal Grau."
+     ],
+     "gibt": [
+      "f_grauer_rand"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "emine",
+   "gruss": [
+    "Sie sitzt vor der Bogentür auf dem Boden, mit dem Rücken zur Wand. Sie bewacht niemanden. Sie ist nur da.",
+    {
+     "wer": "emine",
+     "text": "Ich bin nicht hineingegangen. Sie hat mich nicht gerufen. Vielleicht ruft sie dich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "emine_rat",
+     "frage": "Hast du einen Rat für mich?",
+     "zeilen": [
+      {
+       "wer": "emine",
+       "text": "Frag sie nicht zuerst nach dem Schlag. Frag sie nach der Zeichnung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Nicht jetzt. Sie wartet."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Sie sitzt auf dem Steinboden vor der Vitrine, die Knie angezogen, die Tasche im Arm. Sie sieht nicht auf.",
+    {
+     "wer": "fatma",
+     "text": "Von hier unten spiegelt es nicht. Das habe ich nie gemerkt. Man hätte sich nur hinsetzen müssen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_daumen7",
+     "frage": "Es ist ein Daumen.",
+     "zeilen": [
+      "Sie lacht, bevor sie es verhindern kann. Es ist ein kleines, müdes Lachen.",
+      {
+       "wer": "fatma",
+       "text": "Vor vierhundert Jahren hat sich jemand geärgert. Und dann hat er sich hingesetzt und einen Daumen gemacht, so groß wie ein Reiskorn. Und keiner hat es je gemerkt. Ich musste so lachen. Ich habe mitten im Ruß gestanden und gelacht."
+      }
+     ]
+    },
+    {
+     "id": "fatma_tasche7",
+     "frage": "Darf ich in die Tasche sehen?",
+     "zeilen": [
+      "Es dauert lange. Dann stellt sie die Tasche zwischen euch auf den Boden.",
+      {
+       "wer": "fatma",
+       "text": "Pass auf. Sie ist schwerer, als sie aussieht."
+      }
+     ],
+     "wenn": [
+      "thema:fatma_daumen7"
+     ]
+    },
+    {
+     "id": "fatma_hand7",
+     "frage": "Zeigst du mir deine rechte Hand?",
+     "zeilen": [
+      "Sie dreht sie langsam um. Quer über den Silberring läuft ein goldener Strich.",
+      {
+       "wer": "fatma",
+       "text": "Ich habe versucht, es wegzureiben. Die ganze Nacht. Es geht nicht weg."
+      }
+     ],
+     "gibt": [
+      "f_ring"
+     ],
+     "wenn": [
+      "thema:fatma_tasche7"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_brief"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das ist von Donnerstag. Ich hatte ihn fast fertig. Ich wollte ihn am Samstag einfach geben. Dann muss man nicht reden."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann kam der Freitag."
+      },
+      {
+       "wer": "fatma",
+       "text": "Und dann kam der Freitag."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_grauer_rand"
+     ],
+     "zeilen": [
+      "Sie nimmt dir das Handy aus der Hand. Sie hält es so nah vor die Augen, dass es ihre Nase beleuchtet.",
+      {
+       "wer": "fatma",
+       "text": "Da ist noch etwas. Darunter. Das ist, das habe ich nie. Ich habe immer nur den Satz gelesen."
+      },
+      {
+       "wer": "fatma",
+       "text": "Was steht da?"
+      },
+      {
+       "wer": "ich",
+       "text": "Das finde ich heraus."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Das bin ich nicht. Aber der Rest bin alles ich."
+    },
+    {
+     "wer": "fatma",
+     "text": "Ist egal. Frag einfach."
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    "Er sitzt auf der Kiste, die Augen offen. Serkan hat ihm eine Decke umgelegt. Sie hat ein Muster aus Rentieren.",
+    {
+     "wer": "schneider",
+     "text": "Ich schlafe nicht. Ich denke mit geschlossenem Kopf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_luecke7",
+     "frage": "Was war zwischen der Maske und dem Schlag?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Ich hatte den mit der Kapuze. Er ist mir entwischt, der kleine Aal. Und dann höre ich Schritte von der Klappe her. Ich denke: Aha, der Zweite. Die sind zu zweit! Ich rufe, ich greife zu, ich habe den Gurt."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie wussten nicht, wer es war?"
+      },
+      {
+       "wer": "schneider",
+       "text": "Es war doch dunkel! Ich dachte an Gespenster und dumme Jungen. Wer war es denn?"
+      },
+      {
+       "wer": "ich",
+       "text": "Gleich. Geben Sie mir noch eine Stunde."
+      },
+      {
+       "wer": "schneider",
+       "text": "Wenn es jemand Nettes war, dann sagen Sie es mir langsam."
+      }
+     ],
+     "gibt": [
+      "f_schneider_klappe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_schlosskeller_halb"
+     ],
+     "zeilen": [
+      "Du hältst das Handy schon in der Hand. Dann steckst du es wieder ein. Er hat geschlafen. Er friert. Und du willst zuerst wissen, wer hier geschnitten hat."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Später. Wenn es hell ist."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Leise. Der halbe Keller schläft. Die andere Hälfte tut so."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Nichts, was ein Pflaster heilt."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Ich mache zwei Tee. Einen für dich. Einen für da drin. Frag nicht, woher ich das weiß. Ich koche Tee, ich sehe alles."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ring"
+     ],
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Ja. Ich hab dir mit dem Löffel zugesehen. Ich sag keinem was. Nimm Zucker mit."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Pssst. Das Wasser hört zu."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Ich weiß, wer es war. Ich glaube, ich weiß es seit dem Halbkreis. So laut wird keiner für einen anderen, wenn er nicht selbst da stehen müsste."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olli_boese",
+     "frage": "Bist du ihr böse?",
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Nein. Mir haben ja alle geholfen. Ihr hat keiner geholfen. Sie hat ja nichts gesagt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Lass mal. Heute nicht mehr."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    "Er steht am Bogen, die Kapuze auf. Er tritt von einem Fuß auf den anderen.",
+    {
+     "wer": "can",
+     "text": "Ist Fatma da drin? Geht es ihr gut? Ist es wegen, also, hat sie etwas gesagt? Wegen Freitag?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_freitag7",
+     "frage": "Was weißt du über Freitag?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Nichts! Freitag! Ein ganz normaler Tag! Er kommt jede Woche!"
+      },
+      "Er ist bleich. Diesmal leuchtet nichts an ihm."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Ich muss mal kurz an die Luft. Geht ja nicht. Okay."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Verlängerung. Und danach kommt immer das Schlimmste: Elfmeter."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Ich bin zu müde für Metaphern."
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Ich backe die Brötchen auf. Um sieben haben alle Hunger, auch die Traurigen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Der Ofen piept gleich."
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Ich habe ihr von der Schatulle erzählt. Vor einem Jahr. Ich habe gesagt: Die musst du sehen."
+    },
+    {
+     "wer": "ich",
+     "text": "Das war ein guter Rat."
+    },
+    {
+     "wer": "dilara",
+     "text": "Ja. Hoffentlich bleibt es einer."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Ich mag heute nichts mehr schätzen."
+    }
+   ]
+  },
+  {
+   "person": "hakan",
+   "gruss": [
+    {
+     "wer": "hakan",
+     "text": "Darf ich etwas vorschlagen? Diesmal kein Halbkreis. Diesmal gar keine Stühle."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hakan",
+     "text": "Einverstanden. Womit auch immer."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    {
+     "wer": "aylin",
+     "text": "Ich habe alle Ausgaben dieser Nacht zusammengestellt. Am Ende steht eine Zeile „Sonstiges“. Sie ist sehr lang geworden."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Das verbuche ich nicht mehr heute."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Sonnenaufgang ist um halb acht. Das habe ich aufgeschrieben. Es ist der einzige Punkt, auf den ich mich verlassen kann."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Streich es. Oder nein. Lass es stehen."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Auf keinem Bild sieht sie böse aus. Ich habe extra nachgesehen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Kein Licht mehr."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Ich habe ihr doch gesagt, das mit der Miete ist ein Versehen. Vielleicht hätte ich öfter etwas sagen sollen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Heute sage ich zu allem Ja."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Soll ich das Licht im Turm ein bisschen dimmen? Ich kann das jetzt. Glaube ich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Aus. Leer. Akku."
+    }
+   ]
+  },
+  {
+   "person": "kaan",
+   "gruss": [
+    {
+     "wer": "kaan",
+     "text": "Zwischen dem Kaminsaal und der Vitrine sind es vierzehn Meter. Ich habe es nachgemessen. Es kam mir viel weiter vor."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaan",
+     "text": "Morgen. Mit Lineal."
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Ich halte das Feuer an. Einer muss ja wach bleiben. Bäume machen das auch so, da wacht immer einer."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Pssst, die Glut."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    "Sie schläft. Die Notlaterne in ihrem Arm brennt.",
+    {
+     "wer": "selin",
+     "text": "Mmh. Kein Gespenst. Nur Brot."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Zzz."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_fatma",
+   "person": "fatma",
+   "titel": "Fatma",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "fatma",
+       "text": "Du musst nicht leise reden. Ich weiß ja, warum du hier bist."
+      }
+     ],
+     "hilfe": "Sie sagt, sie sei am Buffet geblieben. Ihr Ring war woanders.",
+     "behauptungen": [
+      {
+       "text": "Ich habe sie genommen. Die Schatulle. Das gebe ich zu.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Alle haben gehustet. Die Scheibe war lose. Es hat keine Minute gedauert. Ich wollte sie am Montag zurückbringen. Ich hatte sogar das Brot. Damit er sich nicht erschreckt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Aber als er geschlagen wurde, war ich am Buffet.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Beim Gebäck. Das habe ich dir doch gesagt. Ich habe es allen gesagt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Der Strich auf deinem Ring ist Messing. Ich habe es mit einem Löffel ausprobiert. Man muss sehr fest zugreifen."
+        },
+        {
+         "wer": "fatma",
+         "text": "Ich habe ihn heute zwanzigmal gewaschen."
+        }
+       ],
+       "bricht": [
+        "f_ring",
+        "f_wachs"
+       ]
+      },
+      {
+       "text": "Emine hat damit nichts zu tun.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Sie hat gesagt, ich soll hingehen. Sie hat das Richtige gesagt. Ich habe es nur falsch gemacht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "fatma",
+       "text": "Er hat gerufen: „Stehen bleiben.“ Er hat meine Tasche gepackt. Er hat genau gewusst, was darin ist."
+      }
+     ],
+     "hilfe": "Sie will schuldiger sein, als sie ist. Herr Schneider hat dir etwas über das Dunkel erzählt.",
+     "behauptungen": [
+      {
+       "text": "Er wusste, dass ich es bin. Darum hat er so gezogen.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Er hat mich gehasst. Man konnte es hören. So ruft man nur, wenn man jemanden hasst."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Er dachte, er hätte ein zweites Gespenst. Er wusste nicht, wer es war. Er weiß es bis jetzt nicht."
+        },
+        {
+         "wer": "fatma",
+         "text": "Er weiß es nicht? Er hat gar nicht mich gemeint?"
+        }
+       ],
+       "bricht": [
+        "f_schneider_klappe"
+       ]
+      },
+      {
+       "text": "Ich habe nach irgendetwas gegriffen. Es war schwer. Es war heiß.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Ich habe nicht gezielt. Ich habe nur gedacht: Lass los. Lass los, lass los. Und dann hat er losgelassen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Dann lag er da, und ich hatte seine Schlüssel in der Hand.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Ich weiß nicht, warum. Ich dachte, ich muss hier raus. Drei Schritte lang. Und dann dachte ich: Er liegt da. Und bin trotzdem nicht zurückgegangen. Das ist das Schlimmste. Nicht der Schlag. Dass ich mich hingesetzt habe."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "fatma",
+       "text": "Jetzt weißt du alles. Reicht das nicht?"
+      }
+     ],
+     "hilfe": "Eine Frage ist noch offen: Warum hat sie nie gefragt? In ihrem Skizzenbuch steckt ein Brief.",
+     "behauptungen": [
+      {
+       "text": "Ich hätte ihn sowieso nie gefragt.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Ich bin so. Ich frage nicht. Ich zeichne."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Du hast am Donnerstag einen Brief angefangen. Viermal. Bis Freitag wolltest du fragen. Was kam am Freitag?"
+        },
+        {
+         "wer": "fatma",
+         "text": "Ein Bild. Auf mein Handy. Ohne Namen. Damit ich Bescheid weiß, stand da."
+        }
+       ],
+       "bricht": [
+        "f_brief",
+        "f_freitag"
+       ]
+      },
+      {
+       "text": "Er ist ein guter Mensch. Zu allen anderen.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Er hat Sibel nicht mal angeschrien. Er bezahlt die Scheibe selbst. Ich habe die ganze Nacht zugehört, wie nett er ist. Zu allen. Nur ich bin die Studentin, die nichts anfassen soll."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Wenn man so etwas über sich liest, wird man so.",
+       "mehr": [
+        {
+         "wer": "fatma",
+         "text": "Er hat geschrieben, ich darf sie nicht anfassen. Also war ich jemand, der sie heimlich anfasst. Es hat sich angefühlt, als hätte er es schon vorher gewusst."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_ring",
+    "f_schatulle_rot",
+    "f_gurt_riss",
+    "f_brief",
+    "f_schneider_klappe",
+    "m_messing_probe"
+   ],
+   "gibt": [
+    "f_fatma_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "fatma",
+     "text": "Das ist es nicht. Such weiter. Ich laufe nicht weg."
+    },
+    {
+     "wer": "fatma",
+     "text": "Du bist auch müde, oder?"
+    }
+   ],
+   "abbruch": [
+    "Fatma legt die Stirn auf die Knie. Damir stellt zwei Gläser Tee neben euch und geht auf Zehenspitzen wieder hinaus. Ihr trinkt. Dann fangt ihr noch einmal an."
+   ],
+   "ende": [
+    "Sie zieht ihr Handy aus dem Mantel, entsperrt es und legt es auf die unterste Stufe, mit dem Bild nach oben.",
+    {
+     "wer": "fatma",
+     "text": "Lies es selbst. Ich kann es auswendig."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_zehn",
+   "art": "reihe",
+   "titel": "Was zwischen Stuhl und Anrichte geschah",
+   "text": [
+    "Bring Fatmas Weg in die richtige Reihenfolge."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "m_zehn"
+   ],
+   "teile": [
+    "Emine sagt: „Geh hin. Jetzt.“",
+    "An der Klappe wird es dunkel",
+    "Can rennt gegen sie, sie sagt Entschuldigung",
+    "Sie geht auf das Kerzenlicht zu",
+    "Herr Schneider ruft und packt den Gurt",
+    "Sie greift nach dem Nächstbesten",
+    "Sie reißt den Schlüsselbund ab und läuft",
+    "Sie steckt die Schlüssel ins Brot und nimmt Emines Hand"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_dunkel",
+    "f_fatma_wahr"
+   ],
+   "zeilen": [
+    "Tim wusste nichts vom Verstärker, Fatma wusste nichts von Tim, Herr Schneider wusste nichts von Fatma. Drei Zufälle und ein Satz. Man kann dafür verantwortlich sein, ohne es gewollt zu haben. Genau so wird es im Bericht stehen."
+   ],
+   "gibt": [
+    "f_keine_absicht"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_fatma",
+   "text": "Geh zu Fatma.",
+   "hilfen": [
+    "Sie sitzt im Turmgang, vor der Vitrine.",
+    "Frag zuerst nach der Zeichnung, dann nach der Tasche, dann nach ihrer Hand.",
+    "Sieh dir danach die Tasche und das Skizzenbuch auf der untersten Stufe genau an."
+   ],
+   "fertig": [
+    "f_ring",
+    "f_schatulle_rot",
+    "f_gurt_riss",
+    "f_brief"
+   ]
+  },
+  {
+   "id": "z_probe",
+   "text": "Prüfe zwei Dinge, bevor du sie befragst.",
+   "hilfen": [
+    "Woher kommt der goldene Strich? Nimm an der Anrichte einen Silberlöffel und probiere es aus.",
+    "Frag Herrn Schneider, was zwischen der Maske und dem Schlag geschah."
+   ],
+   "wenn": [
+    "f_ring"
+   ],
+   "fertig": [
+    "m_messing_probe",
+    "f_schneider_klappe"
+   ]
+  },
+  {
+   "id": "z_verhoer",
+   "text": "Lass Fatma erzählen.",
+   "hilfen": [
+    "Verhöre sie im Turmgang. Nimm dir Zeit."
+   ],
+   "wenn": [
+    "f_ring",
+    "m_messing_probe",
+    "f_schneider_klappe"
+   ],
+   "fertig": [
+    "f_fatma_wahr"
+   ]
+  },
+  {
+   "id": "z_ende7",
+   "text": "Versteh, wie es dazu kam.",
+   "hilfen": [
+    "Lies das Bild auf Fatmas Handy. Lies es bis ganz unten.",
+    "Geh an der Theken-Klappe die zehn Schritte nach.",
+    "Verbinde im Notizbuch Fatmas Geständnis mit der Dunkelheit, die ein Zufall war. Schreib danach deinen Bericht."
+   ],
+   "wenn": [
+    "f_fatma_wahr"
+   ],
+   "fertig": [
+    "f_grauer_rand",
+    "f_keine_absicht",
+    "m_zehn"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "sagen7",
+   "zeilen": [
+    "Fatma steht auf. Ihre Knie sind steif vom kalten Boden. Sie hält die Schatulle in beiden Händen.",
+    {
+     "wer": "fatma",
+     "text": "Ich muss es ihm sagen. Oder machst du das? In Filmen macht das immer der Hut."
+    }
+   ],
+   "wenn": [
+    "f_fatma_wahr",
+    "f_grauer_rand"
+   ],
+   "titel": "Wer sagt es ihm?",
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "selbst7",
+      "text": "„Du sagst es. Ich stehe daneben. Aber erst, wenn ich weiß, was da noch stand.“",
+      "zeilen": [
+       "Sie nickt. Dann wickelt sie die Schatulle wieder in den Schal, zweimal herum. „Damit sie nicht friert“, sagt sie. Es soll ein Witz sein. Es ist fast einer."
+      ],
+      "gibt": [
+       "g_mitleid_schlosskeller",
+       "g_fatma_selbst"
+      ]
+     },
+     {
+      "id": "bericht7",
+      "text": "„Ich schreibe den Bericht. Darin steht alles. Auch das, was für dich spricht.“",
+      "zeilen": [
+       {
+        "wer": "fatma",
+        "text": "Was spricht denn für mich?"
+       },
+       {
+        "wer": "ich",
+        "text": "Ein Brot. Zehn Schritte. Ein Kissen, das du ihm hingelegt hast. Und dass du als Einzige für Olli aufgestanden bist."
+       },
+       "Sie sieht dich an, als hättest du in einer fremden Sprache gesprochen. Dann setzt sie sich noch einmal hin und weint, diesmal richtig."
+      ],
+      "gibt": [
+       "g_fatma_bericht"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Bericht an die Detektei",
+  "saetze": [
+   "Schreib auf, was in den zwei Minuten geschah. Kurz, wahr und so, dass man es auch in fünfzig Jahren noch versteht.",
+   "{wer} nahm die Schatulle aus der Vitrine und legte {was} an ihre Stelle.",
+   "Kurz vor Mitternacht wollte sie sie {plan}. Dann wurde es dunkel, weil {grund}.",
+   "Herr Schneider hielt sie für {irrtum} und packte {griff}. In Panik schlug sie mit {womit} zu.",
+   "Danach steckte sie den Schlüsselbund {wohin}."
+  ],
+  "hilfen": [
+   "Es war kein Plan. Prüfe, was Zufall war und was nicht.",
+   "Dunkel wurde es wegen einer Steckdose. Und die Schlüssel riechen nach Roggen."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "personen",
+    "wort": 2
+   },
+   "was": {
+    "liste": "ersatz",
+    "wort": 1
+   },
+   "plan": {
+    "liste": "plaene",
+    "wort": 0
+   },
+   "grund": {
+    "liste": "gruende",
+    "wort": 2
+   },
+   "irrtum": {
+    "liste": "irrtuemer",
+    "wort": 1
+   },
+   "griff": {
+    "liste": "griffe",
+    "wort": 0
+   },
+   "womit": {
+    "liste": "waffen",
+    "wort": 1
+   },
+   "wohin": {
+    "liste": "orte",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "personen": [
+    {
+     "text": "Azra"
+    },
+    {
+     "text": "Emine"
+    },
+    {
+     "text": "Fatma"
+    },
+    {
+     "text": "Sibel"
+    }
+   ],
+   "ersatz": [
+    {
+     "text": "einen Stein"
+    },
+    {
+     "text": "ein Brot"
+    },
+    {
+     "text": "eine Handtasche"
+    }
+   ],
+   "plaene": [
+    {
+     "text": "wieder zurückgeben"
+    },
+    {
+     "text": "heimlich verkaufen"
+    },
+    {
+     "text": "besser verstecken"
+    }
+   ],
+   "gruende": [
+    {
+     "text": "Can den Schalter umlegte"
+    },
+    {
+     "text": "jemand die Sicherung herausdrehte"
+    },
+    {
+     "text": "eine Steckdose überlastet war"
+    }
+   ],
+   "irrtuemer": [
+    {
+     "text": "Olli"
+    },
+    {
+     "text": "ein zweites Gespenst"
+    },
+    {
+     "text": "eine Einbrecherin"
+    }
+   ],
+   "griffe": [
+    {
+     "text": "den Gurt ihrer Tasche"
+    },
+    {
+     "text": "ihren Ärmel"
+    },
+    {
+     "text": "ihre Kapuze"
+    }
+   ],
+   "waffen": [
+    {
+     "text": "der Teekanne"
+    },
+    {
+     "text": "dem Kerzenständer"
+    },
+    {
+     "text": "der Bank"
+    }
+   ],
+   "orte": [
+    {
+     "text": "in die Rüstung"
+    },
+    {
+     "text": "in den Ascheneimer"
+    },
+    {
+     "text": "in den Brotbeutel"
+    }
+   ]
+  },
+  "wenn": [
+   "f_fatma_wahr",
+   "f_grauer_rand",
+   "f_keine_absicht",
+   "m_zehn",
+   "ereignis:sagen7"
+  ],
+  "gibt": [
+   "g_schlosskeller"
+  ]
+ }
+}

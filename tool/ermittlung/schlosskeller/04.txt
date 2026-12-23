@@ -1,0 +1,769 @@
+@kapitel minuten=50 start=west_bogen zeit=nacht ende=ereignis:handschuh braucht=f_can_frei,f_ablauf,f_tatort,f_wachs nimmt=f_quittung,f_essen,f_plan,f_streit_olli,f_splitter,f_samt,f_weich,f_schluessel_hier,f_handschuh,f_olli_satz
+# Miete: null Euro
+= Rent: Zero Euros
+* Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.
+= One four too many, one zero on a receipt and an envelope in the ashes.
+
+@vorspann
+Zwei Uhr nachts. Es gibt Linsensuppe. Neunzehn Löffel klappern, und für ein paar Minuten klingt der Keller wieder wie ein Fest.
+= Two o’clock in the morning. There is lentil soup. Nineteen spoons are clattering, and for a few minutes the cellar sounds like a party again.
+Nur Ahmet isst nicht. Er füllt nach, er wischt ab, er lobt die Suppe, die er nicht probiert hat.
+= Only Ahmet is not eating. He refills bowls, he wipes tables, he praises the soup he has not tried.
+Immer wenn jemand Richtung Kamin geht, geht er mit.
+= Whenever anybody walks towards the fireplace, he walks along.
+
+@abspann
+Achtzehn Leute haben für diesen Abend zu viel bezahlt, und der neunzehnte am meisten.
+= Eighteen people paid too much for this evening, and the nineteenth paid the most.
+Du streichst Ahmet von deiner Liste. Dann streichst du Can noch einmal durch, weil es so ein gutes Gefühl war.
+= You cross Ahmet off your list. Then you cross Can off again, because it felt so good.
+Hinter dir wird es laut. Es ist die Sorte laut, bei der niemand mehr zuhört.
+= Behind you it is getting loud. It is the kind of loud where nobody is listening any more.
+
+@personen ahmet=3.5/10.5 meryem=am_kamin leyla=am_rechten_buffet murat=theke_ostende aylin=ost_tafel_west johanna=ost_tafel_ost enes=hinter_theke_mitte schneider=hinter_theke_west serkan=11.5/10.5 tugba=an_der_wandtafel fatma=13.5/14.5 emine=13.5/15.5 can=ost_bank zeynep=24.5/14.5 olli=west_bank_sued kaan=4.5/18.5 tim=am_sicherungskasten baran=unter_notausgang hakan=saalmitte selin=16.5/15.5 dilara=13.5/16.5
+
+// ------------------------------------------------------------- Fakten
+@fakt f_umschlag ding bleibt
+# Ein brauner Umschlag
+= A brown envelope
+Er lag im Ascheneimer, unter drei Händen Asche. In runder Schrift steht darauf: Miete Schlosskeller. Er ist leer. Auf der Rückseite ist nur ein langer Knick. Kein Wachs, kein Fleck.
+= It was in the ash bucket, under three handfuls of ash. In round handwriting it says: Rent, castle cellar. It is empty. On the back there is only one long crease. No wax, no stain.
+@fakt f_geheimzettel schrift
+# Ein Zettel in Geheimschrift
+= A note in secret writing
+Er klebte innen im Umschlag. Buchstabensalat, aber ordentlicher Buchstabensalat. Jemand hat darunter ein kleines Fahrrad gemalt.
+= It was stuck inside the envelope. A jumble of letters, but a tidy jumble. Somebody has drawn a little bicycle underneath.
+@fakt f_kinderschrift aussage
+# Die Geheimschrift der Sieben
+= The secret writing of the seven-year-olds
+Lejla und Ahmet haben sie als Kinder erfunden. Man verschiebt jeden Buchstaben. Um wie viele, das war leicht zu merken: so viele, wie sie damals alt waren.
+= Lejla and Ahmet invented it as children. You shift every letter. By how many was easy to remember: by as many years as they were old at the time.
+@fakt f_rad gedanke bleibt
+# Ahmet hat sein Fahrrad verkauft
+= Ahmet has sold his bicycle
+Der Zettel sagt es: Am Freitag hat er sein Rennrad verkauft, und das Geld reicht genau. Er ist heute mit dem Bus gekommen. Lejla hat sich schon gewundert.
+= The note says so: on Friday he sold his racing bike, and the money is exactly enough. He came by bus today. Lejla had already wondered about that.
+@fakt f_lejla_umschlag aussage bleibt
+# Drei Minuten vor zwölf
+= Three minutes to twelve
+Lejla sah, wie Ahmet mit einem dicken Umschlag hinter die Theke schlüpfte. Servietten waren das nicht. Die lagen vor ihm auf dem Buffet.
+= Lejla saw Ahmet slip behind the counter with a thick envelope. It wasn’t napkins. They were lying in front of him on the buffet table.
+@fakt f_foto ding bleibt
+# Joannas Foto von neun vor zwölf
+= Joanna’s photo from nine minutes to twelve
+Vorn streiten Herr Schneider und Ahmet. Ahmet hält einen dicken Umschlag vor der Brust. Im Hintergrund kommt Fatma aus dem Durchgang. Ihre Tasche hängt schwer, und auf ihrem Mantel glitzert etwas.
+= In the foreground Mr. Schneider and Ahmet are arguing. Ahmet is holding a thick envelope against his chest. In the background Fatma is coming out of the passage. Her bag is hanging heavily, and something is glittering on her coat.
+@fakt f_drohung aussage bleibt
+# „Um zwölf sag ich es allen“
+= “At twelve I’ll tell everyone”
+Herr Schneider hatte erfahren, dass die Gäste Miete gezahlt haben. Er gab Ahmet Zeit bis Mitternacht. Dann wollte er selbst sagen, was der Keller gekostet hat: nichts.
+= Mr. Schneider had found out that the guests had paid rent. He gave Ahmet until midnight. Then he was going to tell them himself what the cellar had cost: nothing.
+@fakt f_liste schrift bleibt
+# Aylins Liste
+= Aylin’s list
+Achtzehn Namen, achtzehn Häkchen, je hundertfünfzig Euro. Hinter einem Namen steht das Häkchen in anderer Schrift.
+= Eighteen names, eighteen ticks, a hundred and fifty euros each. Behind one name the tick is in a different hand.
+- Tugba, Sibel, Lejla, Emine: bezahlt
+= Tugba, Sibel, Lejla, Emine: paid
+- Olli, Wojtek, Can, Zeynep: bezahlt
+= Olli, Wojtek, Can, Zeynep: paid
+- Tim, Baran, Damir, Hana, Pawel: bezahlt
+= Tim, Baran, Damir, Hana, Pawel: paid
+- Joanna, Serkan, Azra, Aylin: bezahlt
+= Joanna, Serkan, Azra, Aylin: paid
+- Fatma: bezahlt, in Ahmets Schrift
+= Fatma: paid, in Ahmet’s handwriting
+@fakt f_fatma_frei aussage bleibt amRand
+# Ahmet zahlte für Fatma
+= Ahmet paid for Fatma
+Fatma hatte das Geld nicht. Ahmet hat gesagt, bei ihr sei das ein Versehen. Dann hat er ihren Anteil selbst dazugelegt und ein Häkchen gemacht.
+= Fatma didn’t have the money. Ahmet told her that in her case it was a mistake. Then he added her share himself and ticked her name.
+@fakt f_rechnung schrift bleibt
+# Mareks Rechnung
+= Marek’s invoice
+Auf dem Klemmbrett, mit Fettfleck. Marek hat an zwei Stellen ein Ausrufezeichen gemacht.
+= On the clipboard, with a grease stain. Marek has put an exclamation mark in two places.
+- Bestellt am Montag, zwei Uhr siebzehn nachts!
+= Ordered on Monday, seventeen minutes past two in the morning!
+- Vierzig Gedecke statt zwanzig: achtzehnhundert Euro mehr
+= Forty covers instead of twenty: eighteen hundred euros extra
+- Torte mit drei Stockwerken statt einem: neunhundert Euro mehr!
+= Cake with three tiers instead of one: nine hundred euros extra!
+- Zahlbar am Montag, in Scheinen
+= Payable on Monday, in banknotes
+@fakt f_summe gedanke bleibt
+# Zweitausendsiebenhundert
+= Two thousand seven hundred
+Achtzehn mal hundertfünfzig Euro sind genau so viel, wie der Tippfehler gekostet hat. Die Miete war nie Miete. Sie war ein Tippfehler.
+= Eighteen times a hundred and fifty euros is exactly what one wrong digit cost. The rent was never rent. It was a typing error.
+@fakt f_namen ding bleibt
+# Achtzehn kleine Umschläge
+= Eighteen little envelopes
+In der Geldkassette liegen achtzehn Briefumschläge mit Namen. In jedem stecken hundertfünfzig Euro und ein Zettel: „Tut mir leid. Erklärung folgt. Vielleicht.“
+= In the cash box there are eighteen envelopes with names on them. In each one there are a hundred and fifty euros and a note: “I’m sorry. Explanation to follow. Maybe.”
+@fakt f_ahmet_alibi aussage bleibt
+# Damirs Arm
+= Damir’s arm
+Beim Knall duckte sich Ahmet neben Damir hinter die Theke. Er hielt Damirs Arm fest, bis das Licht anging. Damir hat noch den Abdruck.
+= When it banged, Ahmet ducked down next to Damir behind the counter. He held on to Damir’s arm until the light came on. Damir still has the mark.
+@fakt f_ahmet_wahr aussage bleibt
+# Ahmets Geständnis
+= Ahmet’s confession
+Er hatte sich vertippt und schämte sich. Darum erfand er eine Miete. Dann verkaufte er sein Fahrrad, um alles zurückzugeben. Er wollte Herrn Schneider nur um einen Tag Aufschub bitten.
+= He had mistyped and was ashamed. So he invented a rent. Then he sold his bicycle in order to pay everything back. He only wanted to ask Mr. Schneider for one more day.
+@fakt f_ahmet_frei gedanke bleibt
+# Ahmet hat nicht zugeschlagen
+= Ahmet did not strike the blow
+Er hockte bei Damir, als es schepperte, und auf seinem Umschlag ist kein Tropfen Wachs. Er hatte einen Grund, aber keine freie Hand.
+= He was crouching beside Damir when it clattered, and there is not one drop of wax on his envelope. He had a reason, but no free hand.
+@fakt f_zwei_nachrichten aussage bleibt amRand
+# Erst die Keule, dann das Pflaster
+= First the club, then the plaster
+Herr Schneider schreibt in der Gruppe zum Adventsmarkt immer zwei Nachrichten hintereinander. Die erste ist schrecklich, die zweite ist nett. Ahmet sagt: „Man muss immer auf die zweite warten.“
+= In the Christmas market group Mr. Schneider always writes two messages in a row. The first is terrible, the second is kind. Ahmet says: “You always have to wait for the second one.”
+@fakt f_block ding amRand
+# Der Quittungsblock
+= The receipt pad
+Auf dem obersten Blatt hat sich eine Zeile durchgedrückt: Vitrine, eine Scheibe, zahle ich selbst. Darunter ist ein Strich, so fest gezogen, dass das Papier fast gerissen ist.
+= A line has pressed through onto the top sheet: display case, one pane, paying for it myself. Below it is a stroke so firm that the paper nearly tore.
+
+// ------------------------------------------------------------- Stellen
+@stelle asche ort=2.5/14.5
+# Der Ascheneimer
+= The ash bucket
+Ein Blecheimer, randvoll. Oben ist die Asche glatt gestrichen, mit fünf Fingern. Ahmet steht plötzlich neben dir und fragt, ob du noch Suppe möchtest.
+= A tin bucket, full to the brim. On top the ash has been smoothed flat with five fingers. Suddenly Ahmet is standing next to you, asking if you would like more soup.
++griff wuehlen gibt=f_umschlag,f_geheimzettel
+# Mit der Kohlenzange hineingreifen
+= Reach in with the coal tongs
+Ahmet sagt sehr leise „Ach“. Du ziehst einen braunen Umschlag heraus und klopfst ihn ab. Danach seht ihr beide aus wie Schornsteinfeger.
+= Ahmet says “Oh” very quietly. You pull out a brown envelope and dust it off. Afterwards you both look like chimney sweeps.
+
+@stelle geheim ort=west_tafel_sued wenn=f_geheimzettel
+# Ein freier Platz an der Tafel
+= A free seat at the table
+Du legst den Zettel neben deinen Suppenteller. Buchstaben gibt es heute auch in der Suppe, aber die hier haben ein System.
+= You put the note next to your soup bowl. There are letters in the soup today as well, but these ones have a system.
++griff entziffern raetsel=r_geheim
+# Den Zettel entziffern
+= Decipher the note
+Sechs Wörter und ein kleines Fahrrad. Du siehst zu Ahmet hinüber. Er trägt Turnschuhe mit abgeschabten Kappen, wie jemand, der viel Rad fährt.
+= A few words and a little bicycle. You look over at Ahmet. He is wearing trainers with scuffed toes, like somebody who cycles a lot.
+
+@stelle kassette ort=hinter_rechtem_buffet
+# Eine Geldkassette unter dem Tisch
+= A cash box under the table
+Sie steht hinter dem Tischtuch, zwischen zwei Suppentöpfen. Grün, verbeult, mit vier Zahlenrädchen. Daran klebt ein Zettel in runder Schrift: „Die Summe, die mich nachts weckt.“
+= It is standing behind the tablecloth, between two soup pots. Green, dented, with four number wheels. Stuck to it is a note in round handwriting: “The sum that wakes me up at night.”
++griff oeffnen raetsel=r_kassette gibt=f_namen
+# Die vier Rädchen einstellen
+= Set the four wheels
+Der Deckel springt auf. Du hast mit Geldbündeln gerechnet. Du findest Briefumschläge mit Blümchen.
+= The lid springs open. You were expecting bundles of cash. You find envelopes with little flowers on them.
+
+@stelle klemmbrett ort=18.5/10.5 gibt=f_rechnung
+# Mareks Klemmbrett
+= Marek’s clipboard
+Es hängt an einem Haken neben der Theke. Marek schreibt alles auf, auch die Uhrzeit, zu der Leute bestellen.
+= It hangs on a hook beside the counter. Marek writes everything down, including what time of day people place their orders.
+
+@stelle torte4 ort=vorrat_mitte
+# Die Mitternachtstorte
+= The midnight cake
+Drei Stockwerke. Jetzt, wo du es weißt, siehst du es: Die unteren zwei sind nur mit Zuckerguss angeklebt, als hätte jemand sehr spät dazu Ja gesagt.
+= Three tiers. Now that you know, you can see it: the lower two are only stuck on with icing, as if somebody had said yes to them very late at night.
++griff zaehlen4
+# Die Stücke im Kopf zählen
+= Count the slices in your head
+Siebzig, vielleicht achtzig Stücke. Für einundzwanzig Leute. Du beschließt, der Sache persönlich nachzugehen, sobald der Fall gelöst ist.
+= Seventy, maybe eighty slices. For twenty-one people. You decide to look into the matter personally as soon as the case is solved.
+
+@stelle quittungsblock ort=12.5/8.5 gibt=f_block
+# Herrn Schneiders Quittungsblock
+= Mr. Schneider’s receipt pad
+Er liegt neben der Spüle, mit einem Bleistiftstummel an einer Schnur. Das oberste Blatt ist leer, aber nicht ganz.
+= It is lying next to the sink, with a stub of pencil on a string. The top sheet is blank, but not entirely.
++griff schraffieren
+# Mit dem Bleistift vorsichtig darüberreiben
+= Rub gently over it with the pencil
+Weiße Buchstaben tauchen auf. Herr Schneider sieht dir zu und sagt nichts. Seine Ohren werden rot.
+= White letters appear. Mr. Schneider watches you and says nothing. His ears go red.
+
+@stelle kerzen4 ort=an_anrichte
+# Der Griff des Kerzenständers
+= The handle of the candlestick
+Du hältst den braunen Umschlag neben das rote Wachs. Wer den Ständer gepackt hat, bekam Tropfen auf alles, was er in der Hand hielt. Der Umschlag ist sauber.
+= You hold the brown envelope next to the red wax. Whoever grabbed the candlestick got drops on everything they were holding. The envelope is clean.
++griff tropfen
+# Selbst einmal ausholen, ganz langsam
+= Swing it yourself, very slowly
+Du hebst den Ständer über die Schulter. Etwas Rotes rieselt dir auf den Ärmel. Es sind Krümel, aber jetzt weißt du, wo es hinfällt: auf den eigenen Arm und auf alles darunter.
+= You raise the candlestick over your shoulder. Something red trickles onto your sleeve. Only crumbs, but now you know where it falls: onto your own arm and everything below it.
+
+@stelle teekocher4 ort=16.5/8.5
+# Hinter der Theke, auf Kniehöhe
+= Behind the counter, at knee height
+Hier haben zwei Leute gehockt. Man sieht es am Staub: ein breiter Abdruck, ein schmaler, ganz dicht nebeneinander.
+= Two people crouched here. You can tell by the dust: one wide print, one narrow one, very close together.
++griff hocken
+# Dich dazuhocken
+= Crouch down there yourself
+Von hier sieht man nur Knie. Aber man hört jeden Schritt vor der Anrichte. Wer hier saß, konnte nicht zugleich dort stehen.
+= From here you can only see knees. But you can hear every step in front of the sideboard. Anyone sitting here could not have been standing over there at the same time.
+
+@stelle bus ort=im_windfang
+# Der Windfang
+= The porch
+Am Haken neben Serkans Liste mit den Fahrzeiten hängt ein Fahrradhelm. Daran klebt ein Zettel: „Zu verschenken.“ Die Schrift ist rund.
+= On the hook beside Serkan’s list of departure times hangs a bicycle helmet. A note is stuck to it: “Free to a good home.” The handwriting is round.
++griff helm gibt=m_radhelm
+# Den Helm ansehen
+= Look at the helmet
+Gut gepflegt, neue Riemen, innen ein Name: Ahmet. Niemand verschenkt so einen Helm, wenn er das Rad noch hat.
+= Well cared for, new straps, a name inside: Ahmet. Nobody gives away a helmet like that while they still have the bike.
+
+@stelle mappe ort=21.5/14.5
+# Aylins Ledermappe
+= Aylin’s leather folder
+Sie liegt offen neben dem Suppenteller. Aylin hat die Belege nach Datum sortiert und nach Traurigkeit.
+= It is lying open next to the soup bowl. Aylin has sorted the receipts by date and by sadness.
+
+@stelle wandtafel4 ort=25.5/10.5
+# Tugbas neuer Plan
+= Tugba’s new schedule
+Punkt eins: Suppe. Punkt zwei: nicht streiten. Punkt drei ist durchgestrichen. Darunter steht: Doch streiten, aber leise.
+= Point one: soup. Point two: no arguing. Point three is crossed out. Below it says: All right, argue, but quietly.
+
+@stelle vitrine4 ort=an_der_vitrine
+# Die Schauvitrine
+= The display case
+Das Samttuch liegt noch immer glatt über der Schatulle. Azra war vorhin hier und hat lange davorgestanden. „Komisch“, hat sie gesagt. „Ich hatte sie höher in Erinnerung.“
+= The velvet is still lying smoothly over the box. Azra was here earlier and stood in front of it for a long time. “Odd,” she said. “I remembered it being taller.”
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_geheim art=scheibe gibt=f_rad
+# Buchstabensalat mit System
+= A jumble with a system
+Jeder Buchstabe ist um gleich viele Plätze verschoben. Um wie viele, das wissen nur zwei Kinder von damals.
+= Every letter has been shifted by the same number of places. Only two former children know by how many.
+$ schluessel: 7
++klartext
+FAHRRAD VERKAUFT ES REICHT GENAU
+= BIKE SOLD IT IS JUST ENOUGH
+? Frag Lejla nach der Geheimschrift. Sie und Ahmet sind zusammen aufgewachsen.
+= Ask Lejla about the secret writing. She and Ahmet grew up together.
+? Sie waren damals sieben Jahre alt.
+= They were seven years old at the time.
+! Du liest es zweimal. Dann drehst du den Zettel um, damit das kleine Fahrrad nicht so nach oben guckt.
+= You read it twice. Then you turn the note over so that the little bicycle will stop looking up at you.
+
+@raetsel r_kassette art=schloss gibt=f_summe
+# Die Summe, die mich nachts weckt
+= The sum that wakes me up at night
+Vier Ziffern. Auf Aylins Liste stehen achtzehn Leute, auf Mareks Rechnung zwei Ausrufezeichen. Vielleicht kommt beides auf dasselbe heraus.
+= Four digits. There are eighteen people on Aylin’s list and two exclamation marks on Marek’s invoice. Perhaps they both come to the same thing.
+$ loesung: "2700"
+? Wie viel Geld hat Ahmet eingesammelt? Aylin hat eine Liste.
+= How much money did Ahmet collect? Aylin has a list.
+? Achtzehn mal hundertfünfzig. Oder: achtzehnhundert und neunhundert.
+= Eighteen times a hundred and fifty. Or: eighteen hundred plus nine hundred.
+? Zwei, sieben, null, null.
+= Two, seven, zero, zero.
+! Beide Rechnungen ergeben dasselbe. Auf den Euro genau. So genau rechnet nur jemand mit schlechtem Gewissen.
+= Both sums come to the same amount. To the last euro. Only somebody with a guilty conscience calculates that precisely.
+
+@raetsel r_foto art=auswahl gibt=m_foto_gelesen
+# Neun Minuten vor zwölf
+= Nine minutes to twelve
+Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin. Welche zwei Dinge auf dem Bild gehören nicht zu einem Streit über Miete?
+= Joanna pressed the button without looking. You look. Which two things in the picture have nothing to do with a quarrel about rent?
+$ loesung: [3, 4]
++optionen
+Ahmets dicker Umschlag
+= Ahmet’s thick envelope
+Herr Schneiders erhobener Zeigefinger
+= Mr. Schneider’s raised forefinger
+Eine schwere Tasche im Hintergrund
+= A heavy bag in the background
+Ein Glitzern auf einem beerenroten Mantel
+= A glitter on a berry-red coat
+? Der Streit ist im Vordergrund. Sieh weiter nach hinten.
+= The quarrel is in the foreground. Look further back.
+? Hinten kommt Fatma aus dem Durchgang. Zwei Dinge an ihr sind seltsam.
+= In the background Fatma is coming out of the passage. Two things about her are odd.
+! „Pailletten?“, fragt Joanna. Du sagst: „Vielleicht.“ Du schreibst es auf, ganz unten auf die Seite, und machst einen Kreis darum.
+= “Sequins?” asks Joanna. You say: “Perhaps.” You write it down, right at the bottom of the page, and draw a circle around it.
+
+@stelle foto ort=ost_tafel_kopf wenn=f_foto
+# Joannas Handy auf der Tafel
+= Joanna’s phone on the table
+Das Bild ist ein wenig schief und sehr lebendig. Man hört Herrn Schneider fast.
+= The picture is a little crooked and very lively. You can almost hear Mr. Schneider.
++griff vergroessern raetsel=r_foto
+# Das Bild vergrößern
+= Enlarge the picture
+Je näher man kommt, desto weniger geht es um Ahmet.
+= The closer you get, the less it is about Ahmet.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech ahmet
+ahmet: Suppe? Nein? Brot? Ein Kissen? Ich kann auch einfach weggehen.
+= Soup? No? Bread? A cushion? I could also just go away.
++thema asche
+# Hast du etwas in den Ascheneimer geworfen?
+= Did you throw something in the ash bucket?
+ahmet: Ich? Asche. In den Eimer gehört ja Asche. Dafür ist er da.
+= Me? Ash. Ash belongs in the bucket, after all. That’s what it’s for.
++thema gruppe gibt=f_zwei_nachrichten
+# Wie ist Herr Schneider sonst so, wenn ihr zusammenarbeitet?
+= What is Mr. Schneider usually like when you work together?
+ahmet: Streng! Aber gut. In unserer Gruppe schreibt er immer zwei Nachrichten. Erst die Keule. Und wenn man gerade kündigen will, kommt das Pflaster.
+= Strict! But good. In our group he always writes two messages. First the club. And just when you’re about to resign, along comes the plaster.
+ahmet: „Das Plakat ist zu bunt.“ Pause. „Lasst es so, die Leute brauchen Farbe.“ Man muss immer auf die zweite warten.
+= “The poster is too colourful.” Pause. “Leave it like that, people need colour.” You always have to wait for the second one.
+Für einen Moment ist er wieder der Ahmet von neun Uhr.
+= For a moment he is the Ahmet of nine o’clock again.
++zeige f_umschlag
+ahmet: Das ist Altpapier. Das ist ganz altes Papier. Können wir das vielleicht im Sitzen besprechen?
+= That’s waste paper. That’s very old paper. Could we perhaps discuss this sitting down?
++zeige f_foto
+ahmet: Sehe ich so aus, wenn ich mich verteidige? Ich sehe aus wie ein Hähnchen.
+= Is that what I look like when I’m defending myself? I look like a chicken.
++nichts
+ahmet: Dazu fällt mir gerade gar nichts ein. Wirklich, mein Kopf ist leer wie, also, sehr leer.
+= I can’t think of anything to say about that. Really, my head is as empty as, well, very empty.
+
+@gespraech meryem
+meryem: Ich habe ihm nichts gesagt. Er lächelt mich trotzdem so an.
+= I didn’t say anything to him. He keeps smiling at me like that anyway.
++nichts
+meryem: Das hat nicht in der Asche gelegen.
+= That wasn’t in the ashes.
+
+@gespraech leyla
+leyla: Iss. Dann frag.
+= Eat. Then ask.
++thema theke gibt=f_lejla_umschlag
+# Hast du kurz vor zwölf etwas gesehen, hier am Buffet?
+= Did you see anything just before twelve, here at the buffet?
+Sie rührt länger, als die Suppe es braucht.
+= She stirs for longer than the soup needs.
+leyla: Ahmet. Er ist hinter die Theke gehuscht, mit einem dicken Umschlag. Ich habe gefragt, was er sucht. Servietten, hat er gesagt. Die Servietten lagen vor ihm.
+= Ahmet. He darted behind the counter with a thick envelope. I asked him what he was looking for. Napkins, he said. The napkins were right in front of him.
+leyla: Er ist mein Cousin. Ich sage dir das nicht, weil ich ihm nicht traue. Ich sage es dir, weil er mir nicht traut.
+= He’s my cousin. I’m not telling you this because I don’t trust him. I’m telling you because he doesn’t trust me.
++thema rad wenn=f_geheimzettel|m_radhelm
+# Wie ist Ahmet heute hergekommen?
+= How did Ahmet get here today?
+leyla: Mit dem Bus! Ahmet fährt bei Schnee Rad. Er ist mit dem Rad zu seiner eigenen Abschlussfeier gefahren. Ich habe gedacht, es ist kaputt.
+= By bus! Ahmet cycles in the snow. He cycled to his own graduation. I thought it was broken.
++zeige f_geheimzettel gibt=f_kinderschrift
+Sie legt den Löffel weg. Dann lacht sie, und dann lacht sie nicht mehr.
+= She puts down the spoon. Then she laughs, and then she stops laughing.
+leyla: Unsere Geheimschrift. Die haben wir erfunden, damit meine Mutter nicht liest, wo die Kekse sind. Man verschiebt die Buchstaben. Um so viele, wie wir alt waren. Wir waren sieben.
+= Our secret writing. We invented it so that my mother couldn’t read where the biscuits were. You shift the letters. By as many as we were old. We were seven.
+leyla: Lies es mir nicht vor. Er soll es mir selbst sagen.
+= Don’t read it to me. He should tell me himself.
++zeige f_rechnung
+leyla: Drei Stockwerke. Ich habe mich schon gefragt, wer hier heiratet.
+= Three tiers. I’d been wondering who was getting married.
++nichts
+leyla: Das kommt mir nicht in die Suppe.
+= That’s not going in my soup.
+
+@gespraech murat
+murat: Die Suppe geht aufs Haus. Alles andere geht auf eine sehr lange Rechnung.
+= The soup’s on the house. Everything else is on a very long bill.
++thema bestellung
+# Wer hat bei dir bestellt?
+= Who placed the order with you?
+murat: Eine Nachricht, nachts um kurz nach zwei. Vierzig Gedecke, drei Stockwerke, danke, Zwinkersmiley. Ich habe noch gefragt: Sicher? Da kam ein Daumen.
+= A message, just after two in the morning. Forty covers, three tiers, thanks, winking smiley. I even asked: Are you sure? Back came a thumbs up.
+murat: Am nächsten Tag hat er angerufen und wollte ändern. Da waren die Linsen schon im Wasser. Linsen kann man nicht zurückrufen.
+= The next day he phoned and wanted to change it. But by then the lentils were already soaking. You can’t call lentils back.
++zeige f_summe
+murat: Das passt genau. Er hat es mir für Montag versprochen, in Scheinen. Ich habe gesagt: Junge, lass dir Zeit. Er hat gesagt: Zeit ist das Einzige, was ich nicht habe.
+= That fits exactly. He promised it to me for Monday, in banknotes. I said: Lad, take your time. He said: Time is the one thing I haven’t got.
++nichts
+murat: Dafür kenne ich kein Rezept.
+= I don’t know a recipe for that.
+
+@gespraech aylin
+Sie hat ihren Löffel genau parallel zum Teller gelegt.
+= She has laid her spoon exactly parallel to the bowl.
+aylin: Ich möchte nicht, dass Sie denken, ich hätte Freude daran.
+= I don’t want you to think I’m enjoying this.
++thema liste gibt=f_liste
+# Sie haben mitgeschrieben, wer Miete gezahlt hat?
+= You kept a record of who paid rent?
+aylin: Achtzehn Personen, je hundertfünfzig Euro. Marek ist Dienstleister, und Ahmet hat kassiert. Ich prüfe Kassen, seit ich vierzehn bin. Beim Schulkiosk fing es an.
+= Eighteen people, a hundred and fifty euros each. Marek is a contractor, and Ahmet collected. I’ve been auditing accounts since I was fourteen. It began with the school tuck shop.
++thema haekchen wenn=f_liste gibt=f_fatma_frei
+# Bei Fatma ist das Häkchen anders.
+= Fatma’s tick looks different.
+aylin: Das ist Ahmets Schrift. Fatma hatte das Geld nicht. Er hat ihr gesagt, bei ihr sei es ein Versehen. Dann hat er ihren Anteil in den Umschlag gelegt, aus seiner eigenen Tasche. Er dachte, ich sehe es nicht.
+= That’s Ahmet’s handwriting. Fatma didn’t have the money. He told her that in her case it was a mistake. Then he put her share in the envelope, out of his own pocket. He thought I didn’t see.
+aylin: So sieht kein Betrüger aus. Das ist es ja. Ich verstehe die Buchung nicht.
+= That’s not what a swindler looks like. That’s just it. I don’t understand the entry.
++zeige f_quittung
+aylin: Null Euro. Ich hätte ihn gern unter vier Augen gefragt. Aber er weicht mir aus, seit halb elf.
+= Zero euros. I’d have liked to ask him in private. But he’s been avoiding me since half past ten.
++zeige f_summe
+aylin: Zweitausendsiebenhundert. Auf den Euro. Dann ist es keine Unterschlagung. Es ist eine sehr schlechte Idee mit sehr sauberer Buchführung.
+= Two thousand seven hundred. To the last euro. Then it isn’t embezzlement. It’s a very bad idea with very clean bookkeeping.
++nichts
+aylin: Dafür habe ich keine Spalte.
+= I don’t have a column for that.
+
+@gespraech johanna
+johanna: Ich habe den ganzen Abend durchgesehen. Vierhundert Bilder. Auf dreihundert davon isst jemand.
+= I’ve gone through the whole evening. Four hundred pictures. In three hundred of them somebody’s eating.
++thema bild gibt=f_foto
+# Ist auf einem davon Herr Schneider?
+= Is Mr. Schneider in any of them?
+johanna: Das letzte, bevor mein Handy in den Korb musste. Neun vor zwölf. Er und Ahmet an der Theke. Ich fand die Hände so gut.
+= The last one, before my phone had to go in the basket. Nine minutes to twelve. Him and Ahmet at the counter. I liked the hands so much.
+Sie legt das Handy auf die Tafel, damit du es in Ruhe ansehen kannst.
+= She puts the phone on the table so that you can look at it in peace.
++thema gehoert4 wenn=f_foto gibt=f_drohung
+# Hast du auch gehört, worum es ging?
+= Did you hear what it was about?
+johanna: Er hat gesagt: Um zwölf sag ich allen, was der Keller gekostet hat. Und Ahmet hat gesagt: Bitte nicht heute. Zweimal.
+= He said: At twelve I’ll tell everyone what the cellar cost. And Ahmet said: Please, not today. Twice.
++nichts
+johanna: Da ist nichts drauf. Ich meine: nichts, was man sieht.
+= There’s nothing in that. I mean: nothing you can see.
+
+@gespraech enes
+enes: Schau mal. Mein Arm. Vier Finger und ein Daumen. Das wird noch blau.
+= Look at this. My arm. Four fingers and a thumb. That’ll go blue.
++thema arm gibt=f_ahmet_alibi
+# Wer hat dich da festgehalten?
+= Who was holding on to you?
+enes: Ahmet! Es knallt, ich ducke mich, er duckt sich, und dann hat er meinen Arm. Und er lässt nicht los. Es schreit, es scheppert, er lässt nicht los. Erst beim Licht. Da hat er gesagt: Entschuldigung, ich dachte, du bist die Theke.
+= Ahmet! There’s a bang, I duck, he ducks, and then he’s got my arm. And he doesn’t let go. There’s shouting, there’s clattering, he doesn’t let go. Not till the light came on. Then he said: Sorry, I thought you were the counter.
++thema andere_hand wenn=thema:enes_arm
+# Und seine andere Hand?
+= And his other hand?
+enes: Da war etwas Raschelndes drin. Papier. Er hat es an sich gedrückt wie ein Baby.
+= There was something rustling in it. Paper. He was clutching it like a baby.
++nichts
+enes: Soll ich dir das in Tee einweichen?
+= Shall I soak that in tea for you?
+
+@gespraech schneider
+schneider: Die Suppe ist gut. Sagen Sie das keinem.
+= The soup is good. Don’t tell anyone.
++thema miete4
+# Was hat der Keller wirklich gekostet?
+= What did the cellar really cost?
+schneider: Nichts! Null! Das habe ich doch aufgeschrieben! Die jungen Leute machen den Adventsmarkt, umsonst, jedes Wochenende. Da nehme ich doch keine Miete!
+= Nothing! Zero! I wrote it down, didn’t I! These young people are doing the Christmas market, for free, every weekend. I’m hardly going to charge them rent!
+schneider: Und dann höre ich, dass sie welche bezahlt haben. An meinem Namen vorbei! Ich habe ihm gesagt: Bis zwölf sagst du es ihnen. Sonst mache ich es.
+= And then I hear that they did pay rent. Behind my back! I told him: You’ve got until twelve to tell them. Otherwise I will.
++thema warum4 wenn=thema:schneider_miete4,f_summe
+# Er hat sich vertippt und sich geschämt.
+= He mistyped, and he was ashamed.
+schneider: Vertippt. Das ist alles? Warum sagt der Junge das nicht?
+= Mistyped. Is that all? Why doesn’t the lad say so?
+ich: Vielleicht hat er auf Ihre zweite Nachricht gewartet.
+= Perhaps he was waiting for your second message.
+Herr Schneider sieht dich lange an. Dann sieht er in seine Suppe.
+= Mr. Schneider looks at you for a long time. Then he looks into his soup.
++zeige f_block
+schneider: Das ist privat. Eine Scheibe kostet nicht die Welt. Die kleine Sibel hat geweint.
+= That’s private. A pane of glass doesn’t cost the earth. Little Sibel was crying.
++nichts
+schneider: Fragen Sie jemanden mit weniger Kopf. Mit weniger Kopfschmerzen, meine ich.
+= Ask somebody with less head. Less headache, I mean.
+
+@gespraech serkan
+serkan: Er hat zwei Teller gegessen. Damit ist er offiziell gesund.
+= He’s eaten two bowls. That makes him officially healthy.
++zeige f_rad
+serkan: Darum hat er mich gefragt, ob ich ihn morgen mitnehme. Ich habe noch gelacht. Mensch.
+= So that’s why he asked me for a lift tomorrow. And I laughed. Oh man.
++nichts
+serkan: Kein Fall für den Rettungswagen.
+= Not a case for the ambulance.
+
+@gespraech fatma
+Vor ihr steht ein voller Teller. Sie hat mit dem Löffel ein Muster in die Suppe gezeichnet.
+= There is a full bowl in front of her. She has drawn a pattern in the soup with her spoon.
++thema geld wenn=f_fatma_frei
+# Ahmet hat deine Miete bezahlt.
+= Ahmet paid your rent.
+fatma: Er hat gesagt, das war ein Versehen. Dass ich nicht zahlen muss.
+= He said it was a mistake. That I didn’t have to pay.
+Sie legt den Löffel hin.
+= She puts down the spoon.
+fatma: Alle sind so nett zu mir. Das macht es viel schlimmer.
+= Everybody is so nice to me. That makes it so much worse.
+ich: Was macht es schlimmer?
+= Makes what worse?
+fatma: Nichts. Dass ich keinen Hunger habe.
+= Nothing. That I’m not hungry.
++zeige f_foto
+Sie sieht das Bild an. Dann streicht sie ihren Mantel glatt, ganz langsam, von oben nach unten.
+= She looks at the picture. Then she smooths her coat, very slowly, from top to bottom.
+fatma: Ich war auf der Toilette. Es ist kalt da oben.
+= I was in the toilet. It’s cold up there.
++nichts
+fatma: Ich weiß nicht. Entschuldigung.
+= I don’t know. Sorry.
+
+@gespraech emine
+emine: Weißt du, was ich meinen Kindern sage? Ein Fehler wird nicht größer, wenn man ihn zeigt. Er wird nur sichtbar.
+= Do you know what I tell my children? A mistake doesn’t get bigger when you show it. It just becomes visible.
+Sie sagt es zu dir. Aber sie sieht dabei Fatma an.
+= She says it to you. But she is looking at Fatma.
++nichts
+emine: Das schaue ich mir morgen an. Mit einem Rotstift.
+= I’ll look at that tomorrow. With a red pen.
+
+@gespraech can
+can: Ich bin frei! Unschuldig! Darf ich das auf ein Plakat drucken?
+= I’m free! Innocent! Can I print that on a poster?
++zeige f_zwei_nachrichten
+Er will lachen. Es kommt keins.
+= He wants to laugh. Nothing comes out.
+can: Die zweite Nachricht. Ja. Stimmt. Die kommt immer. Ich geh mal, äh, Zeynep braucht mich.
+= The second message. Yes. True. It always comes. I’ll just, er, Zeynep needs me.
+Zeynep sitzt einen Meter weiter und schläft fast.
+= Zeynep is sitting a metre away and is almost asleep.
++nichts
+can: Da bin ich raus. Offiziell.
+= I’m out of that one. Officially.
+
+@gespraech zeynep
+zeynep: Halbzeit. Trink was.
+= Half-time. Have a drink of water.
++nichts
+zeynep: Nicht mein Spielfeld.
+= Not my pitch.
+
+@gespraech olli
+olli: Wojtek schläft an meiner Schulter. Ich darf mich nicht bewegen. Frag leise.
+= Wojtek’s asleep on my shoulder. I mustn’t move. Ask quietly.
++zeige f_rad
+olli: Das blaue? Das hat er seit der Schule. Er hat dem einen Namen gegeben.
+= The blue one? He’s had that since school. He gave it a name.
++nichts
+olli: Pssst.
+= Shhh.
+
+@gespraech tim
+tim: Hoffnung hält. Also die Sicherung.
+= Hope is holding. The fuse, I mean.
++nichts
+tim: Das ist analog. Da bin ich raus.
+= That’s analogue. I’m out.
+
+@gespraech baran
+baran: Ich spiele jetzt Suppenmusik. Ganz sanft. Mit viel Karotte.
+= I’m playing soup music now. Very gentle. With lots of carrot.
++nichts
+baran: Klingt nach Problemen in Moll.
+= Sounds like trouble in a minor key.
+
+@gespraech hakan
+hakan: Ich habe Aylin und Ahmet nebeneinandergesetzt. Es war ein Fehler. Sie haben beide sehr höflich geschwiegen.
+= I put Aylin and Ahmet next to each other. It was a mistake. They both kept a very polite silence.
++nichts
+hakan: Das hat zwei Seiten. Vielleicht drei.
+= There are two sides to that. Maybe three.
+
+@gespraech selin
+selin: Ich esse mit dem Rücken zur Wand. Reine Vorsicht.
+= I’m eating with my back to the wall. Just a precaution.
++nichts
+selin: Solange es nicht leuchtet, ist es mir recht.
+= As long as it doesn’t glow, it’s fine by me.
+
+@gespraech dilara
+dilara: Ich war kurz im Turm. Irgendetwas ist anders an der Vitrine. Ich komme noch darauf.
+= I popped into the tower. Something’s different about the display case. It’ll come to me.
++zeige f_samt
+dilara: Das Tuch! Natürlich. Man legt Messing doch nicht unter Samt. Das zieht Feuchtigkeit. Herr Schneider würde das nie tun.
+= The cloth! Of course. You don’t put brass under velvet. It draws moisture. Mr. Schneider would never do that.
++nichts
+dilara: Gebrauchsspuren. Mehr sehe ich nicht.
+= Signs of wear. That’s all I can see.
+
+@gespraech tugba
+tugba: Alle essen, keiner schreit. Das war Punkt eins. Ich mache ein Häkchen. Endlich ein Häkchen.
+= Everybody’s eating, nobody’s shouting. That was point one. I’m ticking it off. At last, a tick.
++nichts
+tugba: Ist das dringend oder nur wichtig?
+= Is that urgent or just important?
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_ahmet person=ahmet wenn=f_umschlag,f_lejla_umschlag,f_namen,f_rad gibt=f_ahmet_wahr geduld=5
+# Ahmet und die Vier
+= Ahmet and the four
++runde
+? Er sagt, er habe Servietten gesucht. Seine Cousine hat etwas anderes gesehen.
+= He says he was looking for napkins. His cousin saw something else.
+ahmet: Ich sage gleich zu Anfang: Ich bin sehr schlecht in so etwas. Ich schwitze auch, wenn ich unschuldig bin.
+= I’ll say it right at the start: I’m very bad at this kind of thing. I sweat even when I’m innocent.
+++satz bricht=f_lejla_umschlag,f_foto
+# Ich habe hinter der Theke nur Servietten gesucht.
+= I was only looking for napkins behind the counter.
+> ahmet: Man kann nie genug Servietten haben. Das ist mein Motto. Seit heute.
+= You can never have too many napkins. That’s my motto. As of today.
+! ich: Du hattest einen dicken Umschlag dabei. Und die Servietten lagen vor dir auf dem Buffet.
+= You had a thick envelope with you. And the napkins were right in front of you on the buffet.
+! ahmet: Lejla. Sie sieht alles. Sie hat auch damals die Kekse gesehen.
+= Lejla. She sees everything. She saw the biscuits back then, too.
+++satz
+# Herr Schneider und ich verstehen uns gut.
+= Mr. Schneider and I get on well.
+> ahmet: Er brüllt, und ich nicke. Das ist eine sehr stabile Beziehung.
+= He roars and I nod. It’s a very stable relationship.
+++satz
+# Im Dunkeln habe ich mich an Damir festgehalten.
+= In the dark I held on to Damir.
+> ahmet: Ich habe Angst im Dunkeln. Schreib das bitte klein.
+= I’m afraid of the dark. Please write that in small letters.
++runde
+? Er sagt, die Miete sei für die Stiftung. Aylin hat einen Zettel dazu, und eine Rechnung gibt es auch.
+= He says the rent was for the foundation. Aylin has a slip of paper about that, and there is an invoice too.
+ahmet: Gut. Es war ein Umschlag. Mit der Miete. Es ist nichts dabei.
+= All right. It was an envelope. With the rent. There’s nothing wrong with that.
+++satz bricht=f_quittung,f_summe
+# Das Geld war die Miete für die Stiftung.
+= The money was the rent for the foundation.
+> ahmet: So ein Schloss ist teuer. Die Heizung. Also, die nicht vorhandene Heizung.
+= A castle like this is expensive. The heating. I mean, the heating it doesn’t have.
+! ich: Der Keller hat null Euro gekostet. Zweitausendsiebenhundert Euro, das ist Mareks Rechnung. Zwanzig Gedecke und zwei Stockwerke Torte zu viel.
+= The cellar cost zero euros. Two thousand seven hundred euros is Marek’s invoice. Twenty covers and two tiers of cake too many.
+! ahmet: Es war zwei Uhr nachts. Ich war so müde. Ich habe eine Vier getippt statt einer Zwei. Und dann war da ein Smiley, und ich dachte, der meint die Torte.
+= It was two in the morning. I was so tired. I typed a four instead of a two. And then there was a smiley, and I thought he meant the cake.
+++satz
+# Ich wollte es allen erklären. Wirklich.
+= I wanted to explain it to everyone. Honestly.
+> ahmet: Am Mittwoch. Dann am Donnerstag. Dann haben alle gesagt: Ahmet, du hast das so toll organisiert. Und dann ging es nicht mehr.
+= On Wednesday. Then on Thursday. Then everyone said: Ahmet, you’ve organised this so brilliantly. And then I couldn’t any more.
+++satz
+# Aylin schaut mich seit Stunden so traurig an.
+= Aylin has been looking at me so sadly for hours.
+> ahmet: Wenn sie wütend wäre, könnte ich mich verteidigen. Aber sie ist enttäuscht. Und sie hat recht, auf zwei Stellen hinter dem Komma.
+= If she were angry, I could defend myself. But she’s disappointed. And she’s right, to two decimal places.
++runde
+? Er hält sich für einen Betrüger. In der Kassette liegt der Gegenbeweis.
+= He thinks he is a swindler. The proof to the contrary is in the cash box.
+ahmet: Jetzt weißt du es. Ich habe meine Freunde bestohlen. Für Suppe.
+= Now you know. I stole from my friends. For soup.
+++satz bricht=f_namen,f_rad
+# Ich bin ein Dieb.
+= I’m a thief.
+> ahmet: Man darf es ruhig aussprechen. Dieb. Es klingt furchtbar. Es ist so kurz.
+= You can say it out loud. Thief. It sounds awful. It’s so short.
+! ich: Diebe schreiben keine achtzehn Umschläge mit Blümchen. Und Diebe verkaufen nicht ihr Fahrrad.
+= Thieves don’t write eighteen envelopes with little flowers. And thieves don’t sell their bicycles.
+! ahmet: Du hast Blitz gefunden? Also, den Zettel? Blitz ist jetzt bei einem Zahnarzt. Er fährt ihn nur sonntags. Ich darf nicht daran denken.
+= You found Lightning? I mean, the note? Lightning belongs to a dentist now. He only rides him on Sundays. I can’t bear to think about it.
+++satz
+# Ich wollte Herrn Schneider nur um einen Tag bitten.
+= I only wanted to ask Mr. Schneider for one day.
+> ahmet: Morgen hätte jeder seinen Umschlag bekommen. Einen Tag! Ich stand schon hinter der Theke. Ich hatte den Satz fertig. Und dann war es dunkel.
+= Tomorrow everyone would have got their envelope. One day! I was already behind the counter. I had the sentence ready. And then it was dark.
+++satz
+# Den Umschlag habe ich versteckt, weil ich dachte, jetzt glaubt mir keiner mehr.
+= I hid the envelope because I thought nobody would believe me now.
+> ahmet: Er liegt da, alle stehen herum, und ich habe zweitausendsiebenhundert Euro in der Hand. Wie sieht das denn aus? Es sieht aus wie ein Film.
+= He’s lying there, everyone’s standing around, and I’ve got two thousand seven hundred euros in my hand. What does that look like? It looks like a film.
++falsch
+ahmet: Das verstehe ich nicht, aber ich fühle mich trotzdem schuldig.
+= I don’t understand that, but I feel guilty anyway.
+ahmet: Nein, das war ausnahmsweise nicht ich.
+= No, for once that wasn’t me.
++abbruch
+Ahmet hat sich verschluckt. Lejla klopft ihm auf den Rücken, etwas fester als nötig. Dann beginnt ihr noch einmal.
+= Ahmet is choking. Lejla pats him on the back, somewhat harder than necessary. Then you begin again.
++ende
+Ahmet atmet aus, als hätte er seit Mittwoch die Luft angehalten.
+= Ahmet breathes out as if he had been holding his breath since Wednesday.
+ahmet: Was mache ich denn jetzt?
+= What do I do now?
+
+// ------------------------------------------------------------- Schlüsse
+@schluss f_ahmet_alibi,f_umschlag gibt=f_ahmet_frei
+Mit der einen Hand hielt er Damirs Arm, mit der anderen den Umschlag. Für einen Kerzenständer bräuchte man eine dritte. Und auf dem Papier ist kein einziger Tropfen Rot.
+= With one hand he was holding Damir’s arm, with the other the envelope. For a candlestick you would need a third. And there is not a single drop of red on the paper.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_asche fertig=f_umschlag,f_rad
+# Finde heraus, was Ahmet verschwinden ließ.
+= Find out what Ahmet got rid of.
+? Der Ascheneimer steht neben dem Kamin, im Kaminsaal.
+= The ash bucket is next to the fireplace, in the fireplace hall.
+? Zeig Lejla den Zettel in Geheimschrift. Sie kennt Ahmet, seit sie sieben waren.
+= Show Lejla the note in secret writing. She has known Ahmet since they were seven.
+? Setz dich an die lange Tafel im Kaminsaal und verschiebe die Buchstaben um sieben.
+= Sit down at the long table in the fireplace hall and shift the letters by seven.
+@ziel z_geld fertig=f_summe,f_namen
+# Wohin ist die Miete verschwunden?
+= Where did the rent go?
+? Frag Aylin nach ihrer Liste, und lies Mareks Klemmbrett.
+= Ask Aylin about her list, and read Marek’s clipboard.
+? Hinter dem rechten Buffettisch steht eine Geldkassette. Rechne aus, wie viel Ahmet eingesammelt hat.
+= Behind the buffet table on the right there is a cash box. Work out how much Ahmet collected.
+@ziel z_wo fertig=f_lejla_umschlag,f_ahmet_alibi,f_foto,m_foto_gelesen
+# Wo war Ahmet um Mitternacht?
+= Where was Ahmet at midnight?
+? Lejla hat ihn kurz vorher gesehen, Joanna hat ihn fotografiert, und Damir hat einen blauen Arm.
+= Lejla saw him shortly before, Joanna photographed him, and Damir has a bruised arm.
+? Sieh dir Joannas Foto auf der Tafel im Ostsaal genau an. Auch den Hintergrund.
+= Take a close look at Joanna’s photo on the table in the east hall. The background too.
+@ziel z_ahmet wenn=f_umschlag,f_lejla_umschlag,f_namen,f_rad fertig=f_ahmet_wahr,f_ahmet_frei
+# Sprich mit Ahmet, und urteile gerecht.
+= Talk to Ahmet, and judge him fairly.
+? Verhöre Ahmet im Kaminsaal.
+= Question Ahmet in the fireplace hall.
+? Verbinde im Notizbuch Damirs Arm mit dem braunen Umschlag.
+= In your notebook, connect Damir’s arm with the brown envelope.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis geben wenn=f_ahmet_wahr
+# Achtzehn Umschläge
+= Eighteen envelopes
+Ahmet steht auf. Er hält die grüne Kassette vor sich wie eine Torte. Im Buffetsaal wird noch gegessen.
+= Ahmet stands up. He is holding the green cash box in front of him like a cake. In the buffet hall people are still eating.
+ahmet: Soll ich es ihnen sagen? Alles? Oder teile ich einfach aus und renne?
+= Should I tell them? Everything? Or do I just hand them out and run?
++wahl
+# Was rätst du ihm?
+= What do you advise him?
+++option alles gibt=g_ahmet_offen
+# „Sag es ihnen. Mit der Vier und dem Smiley.“
+= “Tell them. Including the four and the smiley.”
+Er klettert auf eine Bank. Er redet schnell und viel zu leise. Als er beim Smiley ankommt, fängt Damir an zu lachen. Dann lacht Lejla. Dann lachen alle, sogar Aylin, mit einer Hand vor dem Mund.
+= He climbs onto a bench. He speaks fast and much too quietly. When he gets to the smiley, Damir starts laughing. Then Lejla laughs. Then everybody laughs, even Aylin, with a hand over her mouth.
+leyla: Du Esel. Du hättest nur etwas sagen müssen. Wir hätten eben alle mehr gegessen.
+= You donkey. You only had to say something. We’d all just have eaten more.
+Am Ende legen achtzehn Leute ihre Umschläge auf einen Haufen und beschließen etwas über ein blaues Fahrrad. Ahmet darf nicht zuhören. Er hält sich die Ohren zu und weint ein bisschen.
+= In the end eighteen people put their envelopes in a pile and decide something about a blue bicycle. Ahmet isn’t allowed to listen. He covers his ears and cries a little.
+++option leise gibt=g_ahmet_leise
+# „Fang mit Aylin an. Sie wartet schon lange.“
+= “Start with Aylin. She’s been waiting a long time.”
+Er setzt sich neben sie. Du siehst, wie sie seine Zahlen prüft, Zeile für Zeile. Dann nimmt sie ihren Füller und schreibt etwas darunter.
+= He sits down next to her. You see her checking his figures, line by line. Then she takes her fountain pen and writes something underneath.
+aylin: Geprüft und für richtig befunden. Nur die Überschrift stimmt nicht. Das war keine Miete. Das war Angst.
+= Audited and found correct. Only the heading is wrong. That wasn’t rent. That was fear.
+Danach teilen sie die Umschläge zu zweit aus. Es dauert lange, weil jeder Zweite ihn umarmt.
+= Afterwards they hand out the envelopes together. It takes a long time, because every other person hugs him.
+
+@ereignis handschuh wenn=f_ahmet_frei,ereignis:geben,m_foto_gelesen,f_drohung
+# Der zweite Handschuh
+= The second glove
+Olli will aufstehen, um Ahmet auf die Schulter zu klopfen. Dabei fällt etwas aus seiner Westentasche. Ein Arbeitshandschuh. Der rechte.
+= Olli gets up to pat Ahmet on the shoulder. As he does so, something falls out of his waistcoat pocket. A work glove. The right one.
+Baran hebt ihn auf. Er hört auf zu summen.
+= Baran picks it up. He stops humming.
+baran: Leute. Da ist Wachs dran.
+= Guys. There’s wax on it.
+Es wird so still, dass man die Suppe hört. Alle sehen zur Anrichte, wo der Kerzenständer liegt. Dann sehen alle Olli an.
+= It goes so quiet that you can hear the soup. Everyone looks over at the sideboard, where the candlestick is lying. Then everyone looks at Olli.
+Olli sieht auf seine Hände.
+= Olli looks at his hands.

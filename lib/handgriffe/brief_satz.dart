@@ -13,10 +13,10 @@ class BriefSatz {
   BriefSatz(this.szene, this.blatt) {
     final hand = szene.text('schrift', 'hand');
     _stil = switch (hand) {
-      'maschine' => MPapierSchrift.maschine,
-      'telegramm' => MPapierSchrift.telegramm,
-      'druck' => MPapierSchrift.text,
-      _ => MPapierSchrift.hand,
+      'maschine' => MDruckSchrift.maschine,
+      'telegramm' => MDruckSchrift.telegramm,
+      'druck' => MDruckSchrift.text,
+      _ => MDruckSchrift.hand,
     };
     _zeile = hand == 'hand' ? 1.12 : 1.42;
     tinte = _farbe(szene.text('tinte')) ?? (hand == 'hand' ? const Color(0xFF1E2A55) : const Color(0xFF29241F));
