@@ -824,8 +824,8 @@ Sie sieht dich an, mit angehaltenem Atem. Da ist die Pause. Da gehört das Wort 
 = Nine o’clock
 Im Büro fängt die Standuhr an zu schlagen. Sie geht vor, das weißt du. Aber nicht viel.
 = In the office the grandfather clock begins to strike. It is fast, you know that. But not by much.
-Du siehst Marcy lange an. Sie ist vierundzwanzig. Sie hat die ganze Nacht nicht geschlafen, und ihre Schnürsenkel sind verschieden lang.
-= You look at Marcy for a long time. She is twenty-four. She hasn’t slept all night, and her shoelaces are of different lengths.
+Du siehst Marcy lange an. Sie ist neunundzwanzig. Sie hat die ganze Nacht nicht geschlafen, und ihre Schnürsenkel sind verschieden lang.
+= You look at Marcy for a long time. She is twenty-nine. She hasn’t slept all night, and her shoelaces are of different lengths.
 ich: Passen Sie auf sich auf.
 = Take care of yourself.
 Sie atmet ein. Vor dem letzten Wort, wie man es ihr beigebracht hat. „Danke“, sagt sie. „Das ist ein sehr freundlicher Satz.“
