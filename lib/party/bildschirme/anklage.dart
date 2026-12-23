@@ -5,6 +5,7 @@ import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
+import '../pinnwand.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show NachfrageTafel;
 import 'moment.dart' show EinflussDarstellung;
@@ -18,7 +19,7 @@ final _de = LDe();
 /// Die Verdächtigen hängen als Fahndungskarten mit Fotoabzug am Korkbrett,
 /// alle in derselben Gestalt (K-22): Nichts verrät vor der Wahl, wer es war.
 /// Die markierte Karte trägt einen roten Bleistiftkringel, die angeklagte den
-/// Stempel „Angeklagt“.
+/// Stempel „Angeklagt“. Auf breiten Seiten hängen darunter die Funde ([Pinnwand]).
 class AnklageBildschirm extends StatefulWidget {
   const AnklageBildschirm({super.key, required this.sitzung});
 
@@ -72,9 +73,9 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                 const SizedBox(height: 8),
                 Text(hinweis, style: context.schrift.leise),
                 const SizedBox(height: 10),
-                MKorkbrett(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
-                  child: LayoutBuilder(
+                Pinnwand(
+                  sitzung: s,
+                  oben: (context, anker) => LayoutBuilder(
                     builder: (context, box) {
                       // Zwei Karten nebeneinander, auf breiten Bildschirmen vier; bei
                       // großer Schrift eine je Zeile, damit Namen nicht zerbrechen.
@@ -87,15 +88,18 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                         runSpacing: 18,
                         children: [
                           for (var i = 0; i < personen.length; i++)
-                            SizedBox(
-                              width: breite,
-                              child: _Karte(
-                                sitzung: s,
-                                person: personen[i],
-                                nr: i,
-                                markiert: personen[i] == (angeklagt ?? markiert),
-                                angeklagt: personen[i] == angeklagt,
-                                onTap: angeklagt == null ? () => setState(() => _markiert = personen[i]) : null,
+                            anker(
+                              personen[i],
+                              SizedBox(
+                                width: breite,
+                                child: _Karte(
+                                  sitzung: s,
+                                  person: personen[i],
+                                  nr: i,
+                                  markiert: personen[i] == (angeklagt ?? markiert),
+                                  angeklagt: personen[i] == angeklagt,
+                                  onTap: angeklagt == null ? () => setState(() => _markiert = personen[i]) : null,
+                                ),
                               ),
                             ),
                         ],
