@@ -27,6 +27,7 @@ const Map<String, int> geraeuschNamen = {
   'foto': 1,
   'dia': 3,
   'nadel': 2,
+  'turmglocke': 1,
   'ticken': 2,
   'wecker': 1,
   // Würfelproben (musikalisch, in D)

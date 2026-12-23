@@ -43,6 +43,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'foto': (_foto, -20),
   'dia': (_dia, -21),
   'nadel': (_nadel, -24),
+  'turmglocke': (_turmglocke, -20),
   'ticken': (_ticken, -25),
   'wecker': (_wecker, -18.5),
   'erfolg': (_erfolg, -14.5),
@@ -203,6 +204,23 @@ Bus _glocke(int v) {
     mode(p, 2349.3 * r, a * 0.4, t, ab: _n(0.001));
   }
   return _raum(p, raum: Raum.zimmer, hall: 0.2, nach: 0.4, ziel: 0.55);
+}
+
+/// Ein Schlag der Turmuhr, über den Hof gehört. Die Teiltöne einer
+/// Kirchenglocke: Unterton, Prime, kleine Terz, Quinte, Oktave und darüber.
+Bus _turmglocke(int v) {
+  final z = KlangZufall(1650 + v);
+  final p = Float64List(_n(5.5));
+  _stoss(p, z, 0.002, 0.5, 0.004, [Filter.band(1500, q: 0.7)]);
+  for (final (r, a, t) in const [(0.5, 0.55, 7.0), (1.0, 0.7, 4.6), (1.003, 0.35, 4.2), (1.19, 0.8, 3.6), (1.5, 0.3, 2.4), (2.0, 1.0, 2.6), (2.006, 0.4, 2.3), (2.52, 0.3, 1.3), (3.0, 0.42, 1.2), (4.02, 0.3, 0.8), (5.4, 0.14, 0.5)]) {
+    mode(p, 392 * r, a * 0.3, t, phase: 6.28 * z.naechste(), ab: _n(0.002));
+  }
+  // Die Entfernung nimmt den Glanz.
+  final fern = Filter.tief(2300, q: 0.5);
+  for (var i = 0; i < p.length; i++) {
+    p[i] = fern.schritt(p[i]) * weich((p.length - i) / _n(1.8));
+  }
+  return _raum(p, raum: Raum.saal, hall: 0.55, nach: 0.8, ziel: 0.6);
 }
 
 /// Siegellack bricht, der Umschlag geht auf.
