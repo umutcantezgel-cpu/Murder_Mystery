@@ -48,5 +48,20 @@
   {"de": "Das Schloss springt auf", "en": "The lock springs open", "klang": "szene_klick", "laut": 0.9, "halt": 600},
   {"de": "Es zieht.", "en": "There is a draught.", "klang": "szene_wind", "laut": 0.5, "halt": 1200},
   {"de": "Es klemmt noch", "en": "It is still stuck", "klang": "szene_quietschen", "laut": 0.4, "halt": 700}
+ ],
+ "schlosskeller_04": [
+  {"de": "Neunzehn Löffel klappern", "en": "Nineteen spoons are clattering", "klang": "szene_klimpern", "laut": 0.6, "halt": 1100}
+ ],
+ "schlosskeller_05": [
+  {"de": "Er hebt die lose Scheibe an", "en": "He lifts the loose pane", "klang": "szene_glas", "laut": 0.35, "halt": 700},
+  {"de": "Pawel läutet mit einem Löffel an ein Glas.", "en": "Pawel taps a glass with a spoon.", "klang": "szene_glas", "laut": 0.9, "halt": 1000},
+  {"de": "eine Glasglocke darübergestellt", "en": "put a glass dome over it", "klang": "szene_glas", "laut": 0.4, "halt": 700}
+ ],
+ "schlosskeller_06": [
+  {"de": "Stühle rücken.", "en": "Chairs scrape.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "einen winzigen Ton von sich.", "en": "they make a tiny sound.", "klang": "szene_klimpern", "laut": 0.35, "halt": 800},
+  {"de": "zieht ein kalter Hauch durch den Kaminsaal.", "en": "drifts through the fireplace hall from the tower passage.", "klang": "szene_wind", "laut": 0.6, "halt": 1300},
+  {"de": "Der dritte passt.", "en": "The third one fits.", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Das Tor geht eine Handbreit auf", "en": "The gate opens by a hand’s breadth", "klang": "szene_quietschen", "laut": 0.5, "halt": 900}
  ]
 }
