@@ -116,6 +116,9 @@ class StaticScene {
   /// Fenster, die in einen Innenraum schauen (Licht von draußen).
   final List<FensterLicht> fensterLichter = [];
 
+  /// Wände mit einem Fenster zum Innenraum: Dahinter sieht man das Wetter.
+  final List<StaticDrawable> wetterFenster = [];
+
   /// Bildbögen: Wände, Türen und Möbel einmal gerastert. Gleiche Wandkacheln
   /// teilen sich ein Bild. So kostet reiche Zeichnung im Spiel nichts.
   final List<Image> boegen = [];
@@ -233,6 +236,7 @@ class StaticScene {
             }
           }
           drawables.add(d);
+          if (info.fensterInnen) wetterFenster.add(d);
           if (info.hasWindowFace) {
             // Zum Innenraum fällt Licht von draußen, nach draußen Lampenlicht.
             for (final sued in [if (info.southFloor) true, if (info.eastFloor) false]) {

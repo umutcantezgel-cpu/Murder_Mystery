@@ -1501,7 +1501,7 @@ class WallPainter {
       }
       if (weather == 'rain' || weather == 'neon') {
         final p = Paint()
-          ..color = withAlpha(const Color(0xFFB8C8DC), 0.55)
+          ..color = withAlpha(const Color(0xFFB8C8DC), 0.34)
           ..strokeWidth = 0.9;
         for (var i = 0; i < 4; i++) {
           final u = 0.25 + ((seed * (i + 3)) % 50) / 100;
@@ -1510,7 +1510,7 @@ class WallPainter {
           c.drawLine(at(u, z), at(u + 0.01, z - 0.09), p);
         }
       } else if (weather == 'snow') {
-        final p = Paint()..color = withAlpha(_white, 0.75);
+        final p = Paint()..color = withAlpha(_white, 0.5);
         for (var i = 0; i < 4; i++) {
           final ph = ((t * (0.18 + i * 0.05) + i * 0.29 + seed * 0.01) % 1.0);
           final u = 0.26 + ((seed * (i + 5)) % 48) / 100 + 0.04 * math.sin(t * 1.5 + i);
