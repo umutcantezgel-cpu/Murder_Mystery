@@ -37,7 +37,7 @@ bool erzaehltextOffen(PartySitzung s) => s.istVorleser && (!s.erzaehlerAmPult ||
 /// die Stimme liest ab ihm weiter und meldet jeden Baustein über
 /// [onBaustein], damit Bild und Text zusammen weiterschalten.
 class ErzaehlerFeld extends StatefulWidget {
-  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher});
+  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfUnten = false});
 
   final PartySitzung sitzung;
 
@@ -52,6 +52,10 @@ class ErzaehlerFeld extends StatefulWidget {
   /// der Bildschirm den Text selbst unter das Feld setzt (Resümee) und den
   /// Knopf ([ErzaehlerpultZudecken]) danach stellt.
   final bool zudecken;
+
+  /// Der Schalter für die Stimme steht unter den Tafeln statt darüber (am PC liegt der Text dicht am Bild).
+  final bool kopfUnten;
+
   /// Nur dieser Baustein (Index in [kennungen]) bekommt eine Tafel; vorgelesen
   /// wird ab ihm. `null`: alle.
   final int? nur;
@@ -258,14 +262,14 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _kopf(),
-        const SizedBox(height: 16),
+        if (!widget.kopfUnten) ...[_kopf(), const SizedBox(height: 16)],
         for (var i = 0; i < kennungen.length; i++)
           if (!widget.verborgen.contains(kennungen[i]) && (nur == null || kennungen[i] == einzeln)) ...[
             ?widget.vorher?.call(kennungen[i]),
             _tafel(nur == null ? i : 0, kennungen[i]),
             const SizedBox(height: 12),
           ],
+        if (widget.kopfUnten) _kopf(),
         // Am offenen Pult: nach dem Vorlesen zudecken (die Tafeln des Bildschirms stehen darüber).
         if (s.erzaehlerAmPult && widget.zudecken) ...[
           ErzaehlerpultZudecken(sitzung: s),
@@ -325,7 +329,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
               Text(s.ui('ui.erzaehler.rueckblick').toUpperCase(), style: MPapierSchrift.marke),
               const SizedBox(height: 8),
             ],
-            MGanzeWorte(s.text(k), stil: MPapierSchrift.erzaehler, minimum: 14),
+            MGanzeWorte(s.text(k), stil: widget.kopfUnten ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
           ],
         ),
       ),

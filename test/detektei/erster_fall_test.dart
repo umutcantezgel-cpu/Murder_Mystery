@@ -69,6 +69,7 @@ void main() {
     final s = tester.element(find.byType(AbendSeite)).read<AbendHalter>().sitzung!;
     expect(s.daten.fall, 'schlosskeller');
     expect(s.solo, isTrue);
+    expect(s.stimmeAn, isTrue, reason: 'Die Erzählerstimme ist solo anfangs an');
     expect(s.phase, PartyPhase.rollen, reason: 'Ohne Assistent direkt in den Abend');
     expect(s.detektivName, 'Ada');
     expect(tester.takeException(), isNull);
