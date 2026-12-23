@@ -41,10 +41,11 @@ Help?“ in Steamworks fragen, ob Mordakte zählt. Wegen der Fristen oben müsst
 
 - **Name:** Mordakte · **Entwickler und Publisher:** wie im Vertrag · **Preis:** kostenlos (keine Käufe, keine Werbung)
 - **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
-  In der Beschreibung stehen vier Schleifen aus dem Spiel. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
-  hochladen, dann den Text einfügen. Neu aufnehmen: `node tool/steam/trailer/schleifen.mjs`.
-- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Der Erzähler spricht,
-  die Figuren aber nur im Solo-Spiel und in den Gesprächen auf der Karte. Steam meint damit vollständig vertonte Spiele.
+  In der Beschreibung stehen sechs Schleifen aus dem Spiel, je Sprache eigene. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
+  hochladen (Englisch aus `bilder/beschreibung/en/`), dann den Text einfügen. Neu aufnehmen:
+  `node tool/steam/trailer/schleifen.mjs`, für Englisch mit `SPRACHE=en` davor.
+- **Sprachen:** Deutsch und Englisch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Der Erzähler spricht,
+  die Figuren aber nicht überall. Steam meint damit vollständig vertonte Spiele.
 - **Genres:** Adventure, Gelegenheitsspiel
 - **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
   Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,
@@ -89,9 +90,9 @@ Shopseite öffentlich wird, und einer für den Start. Der zweite nennt acht Akte
 unter Community → Events & Announcements einsetzen.
 
 **Trailer:** Ohne mindestens einen Trailer lässt Steam die Veröffentlichung nicht zu. Verlangt sind 1920 × 1080, 30 oder
-60 Bilder je Sekunde, H.264 mit AAC und mindestens 5.000 Kbit/s. `bauen.mjs` spielt elf Szenen im echten Spiel nach, Bild
+60 Bilder je Sekunde, H.264 mit AAC und mindestens 5.000 Kbit/s. `bauen.mjs` spielt dreizehn Szenen im echten Spiel nach, Bild
 für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten stehen in `tool/steam/trailer/szenen.dart`;
-`node tool/steam/trailer/bauen.mjs anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Der Täter darf nie zu
+`node tool/steam/trailer/bauen.mjs 11_anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Für Englisch steht `SPRACHE=en` davor. Der Täter darf nie zu
 sehen sein.
 
 **Soundtrack (freiwillig):** Ein Album mit 22 Stücken (57 Minuten) liegt fertig bereit. Steam führt es als eigene
@@ -106,21 +107,15 @@ Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album
 | System | Windows 10, 64 Bit | Ubuntu 22.04 oder SteamOS 3 | macOS 12 |
 | Arbeitsspeicher | 4 GB | 4 GB | 4 GB |
 | Grafik | DirectX 11 | OpenGL 3.3 | Metal |
-| Speicherplatz | 300 MB | 300 MB | 300 MB |
+| Speicherplatz | 1 GB | 1 GB | 1 GB |
 
-## Wenn acht Akten und die englische Fassung in `main` sind
+## Wenn sich das Spiel ändert
 
-Vorher nicht umstellen: Die Shopseite darf nur versprechen, was im Build steckt.
-
-1. Texte aus `texte/acht-akten/` über die in `texte/` kopieren und den Ordner löschen. Sie nennen acht Akten, die
-   versiegelten Umschläge, den Fall des Tages und im Englischen nicht mehr „in German only“. Fehlt eins davon im Build,
-   die Zeile streichen.
-2. In Steamworks Englisch ankreuzen (Oberfläche und Untertitel).
-3. Screenshots je Sprache: `flutter build web --release --no-web-resources-cdn`, dann `node tool/steam/screenshots.mjs`.
-   Für Englisch beim Bauen `--dart-define=SPRACHE=en` dazu und `SPRACHE=en node tool/steam/screenshots.mjs`.
-4. Trailer und Schleifen auf Englisch: `SPRACHE=en node tool/steam/trailer/bauen.mjs`, `SPRACHE=en node
-   tool/steam/trailer/schleifen.mjs`. Der englische Erzähler liegt in `tool/steam/trailer/ton/stimme_en.ogg`.
-5. `inhaltsumfrage.md` mit den neuen Akten vergleichen.
+- **Neue Kapitel oder Akten:** Die Zahl steht in `texte/` (Beschreibung, Kurzbeschreibung, Ankündigung zum Start) und im
+  Trailer in der Szene `12_akten`. Danach `inhaltsumfrage.md` vergleichen.
+- **Neues Aussehen:** Screenshots je Sprache aufnehmen: `flutter build web --release --no-web-resources-cdn`, dann
+  `node tool/steam/screenshots.mjs`. Für Englisch beim Bauen `--dart-define=SPRACHE=en` dazu und
+  `SPRACHE=en node tool/steam/screenshots.mjs`. Trailer und Schleifen brauchen keinen Build.
 
 ## Builds hochladen
 

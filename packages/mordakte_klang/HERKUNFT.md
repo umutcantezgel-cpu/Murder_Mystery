@@ -31,7 +31,8 @@ laufen lassen, sonst bleiben die Geräusche dort aus.
 ## Wie sie entstehen
 
 - **Komposition:** Neue Stücke, als Partituren im Quelltext notiert. Kein Stück
-  zitiert oder bearbeitet ein vorhandenes Werk. Gemeinsames Motiv: Grundton,
+  zitiert oder bearbeitet ein vorhandenes Werk; die eine gemeinfreie Melodie in einem
+  Geräusch steht unten beim Fernsehstudio. Gemeinsames Motiv: Grundton,
   kleine Terz, große Septime, Quinte.
 - **Klang:** Instrumente, Räume und Geräusche werden aus Formeln berechnet
   (`instrumente.dart`, `pult.dart`, `geraeusche.dart`). Gleicher Quelltext,
@@ -186,6 +187,28 @@ gerechnet: keine Aufnahme aus einem Film und kein Mensch hat dafür geschrien. E
 gibt ihn genau einmal, weil der Fall darauf beruht. Dazu die Orte `atmo_probe` und
 `atmo_sendepause` und nur auf PC und Web (`stuecke/studio.dart`) `verhoer_hedda` (Vier
 Töne, F-Dur) und `verhoer_voss` (Elf Sekunden, c-Moll), beide mit zweiter Spur.
+Die zweite Hälfte (`szenen_sendung.dart`): drei Druckmaschinen, vierundzwanzig
+Glühbirnen, Spieluhr, Messton, Gong, Kaffeemaschine, Dachlawine und Lastwagen, alles
+gerechnet. In `szene_geburtstag` singen sieben gerechnete Stimmen ohne Worte ein
+Geburtstagslied. Die Melodie stammt von Patty und Mildred Hill („Good Morning to All“,
+1893) und ist gemeinfrei: in den USA seit dem Urteil und Vergleich von 2015/2016, in
+der EU seit dem 1. Januar 2017. Sie ist die einzige fremde Melodie im Spiel. Dazu die
+Orte `atmo_spiegel`, `atmo_dunkelmaske`, `atmo_lautlos`, `atmo_blech` und
+`atmo_tauwetter`, und nur auf PC und Web (`stuecke/sendung.dart`) `verhoer_karl` (Es war
+immer er, c-Moll), `verhoer_poldi` (Das alte Geräusch, G-Dur), `verhoer_vera` (Drei
+Wörter, f-Moll) und `verhoer_falk` (Lauter wahre Sätze, a-Moll), alle mit zweiter Spur.
+Das Motel im Hurrikan (`szenen_motel.dart`): Leuchtschild, Generator, Fax,
+Registrierkasse, Standuhr, Pelikan, Möwe und drei Wagen, alles gerechnet, dazu die Orte
+`atmo_auge`, `atmo_wagen` und `atmo_nachsturm`. Nur auf PC und Web (`stuecke/motel.dart`)
+`verhoer_frank` (Bis zwei, d-Moll), `verhoer_viv` (Lied Nummer elf, C-Dur) und
+`verhoer_dale` (Einmal zur Sicherheit, G-Dur), alle mit zweiter Spur.
+
+Das Lied „Frag mich nicht“ gibt es auch mit Worten, Deutsch und Englisch. Text und
+Melodie sind für das Spiel geschrieben, die Kapelle steht in `stuecke/lied.dart`.
+Gesungen wird es von denselben Stimmen wie oben: `werkstatt/lied.py` lässt sie die
+Zeilen sprechen und legt sie mit `werkstatt/singen.py` auf die Melodie. Dafür dienen
+WORLD (geänderte BSD-Lizenz) und pyworld (MIT) als Werkzeug; beide liegen dem Spiel
+nicht bei und stellen keine Ansprüche an das Ergebnis.
 
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt

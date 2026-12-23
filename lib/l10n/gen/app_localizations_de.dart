@@ -7544,6 +7544,22 @@ class LDe extends L {
   String get ermittlung_plan_geh => 'Hingehen';
 
   @override
+  String get ermittlung_rueck => 'Was bisher geschah';
+
+  @override
+  String get ermittlung_rueck_jetzt => 'Und jetzt';
+
+  @override
+  String get ermittlung_rueck_weiter => 'Weiter ermitteln';
+
+  @override
+  String get ermittlung_rueck_ueberspringen => 'Überspringen';
+
+  @override
+  String get ermittlung_verhoer_hand =>
+      'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override

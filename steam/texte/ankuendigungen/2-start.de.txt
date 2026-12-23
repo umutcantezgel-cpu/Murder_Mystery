@@ -1,13 +1,13 @@
 Titel: Mordakte ist da
-Untertitel: Acht Akten, kostenlos, für einen oder viele Ermittler
-Zusammenfassung: Die Detektei hat geöffnet. Such dir eine Akte aus und finde bis zum Morgen heraus, wer es war.
+Untertitel: Acht Fälle, 78 Kapitel, eine große Geschichte. Kostenlos
+Zusammenfassung: Die Detektei hat geöffnet. Such die andere Hälfte einer zerrissenen Akte, allein, zu viert oder mit der ganzen Runde.
 
-Die Detektei hat geöffnet. Auf dem Schreibtisch liegen acht Akten: ein Schlosskeller, ein Herrenhaus im Gewitter, ein Zug, den niemand verlassen kann, ein Motel vor dem Hurrikan, ein Fernsehstudio, eine Kleingartenanlage, ein Grab in der Wüste und ein Gewölbe.
+Die Detektei hat geöffnet. Im Schrank liegt die Hälfte einer Akte, und die andere Hälfte steckt in acht Fällen: ein Schlosskeller, ein Herrenhaus im Gewitter, ein Zug, den niemand verlassen kann, ein Motel vor dem Hurrikan, ein Fernsehstudio, eine Kleingartenanlage, ein Grab in der Wüste und ein Gewölbe.
 
 [h2]Womit ihr anfangt[/h2]
 [list]
-[*][b]Zum ersten Mal hier?[/b] „Dein erster Fall“ auf der Startseite führt euch in den Schlosskeller und zeigt alles unterwegs.
-[*][b]Lieber gleich mit Freunden?[/b] „Neuer Abend“, Personenzahl wählen, QR-Code zeigen.
+[*][b]Zum ersten Mal hier?[/b] Drück auf „Geschichte beginnen“. Dein erster Tag in der Detektei zeigt dir alles unterwegs.
+[*][b]Lieber gleich mit Freunden?[/b] Eine Akte auswählen, „Eigenen Abend planen“, QR-Code zeigen.
 [*][b]Akte gelöst?[/b] Wer es war, wechselt von Abend zu Abend.
 [/list]
 

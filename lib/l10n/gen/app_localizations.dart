@@ -12703,6 +12703,36 @@ abstract class L {
   /// **'Hingehen'**
   String get ermittlung_plan_geh;
 
+  /// No description provided for @ermittlung_rueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Was bisher geschah'**
+  String get ermittlung_rueck;
+
+  /// No description provided for @ermittlung_rueck_jetzt.
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt'**
+  String get ermittlung_rueck_jetzt;
+
+  /// No description provided for @ermittlung_rueck_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter ermitteln'**
+  String get ermittlung_rueck_weiter;
+
+  /// No description provided for @ermittlung_rueck_ueberspringen.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get ermittlung_rueck_ueberspringen;
+
+  /// No description provided for @ermittlung_verhoer_hand.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.'**
+  String get ermittlung_verhoer_hand;
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:
