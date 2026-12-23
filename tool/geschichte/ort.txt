@@ -1391,3 +1391,310 @@ Wartet im Hof
 = Waiting in the yard
 MER-le HART-wich
 = MAIR-luh HART-vikh
+
+// Paris im Schnee (content/ermittlung/orte/paris)
+@ort paris
+Miss Wren
+= Miss Wren
+Tilly Wren
+= Tilly Wren
+Leitet ein Ausschnittbüro
+= Runs a cuttings bureau
+Hört zu wie niemand sonst. Hat ein kleines Ohr, ein gerades Kinn und eine Narbe in der linken Braue.
+= Listens like nobody else. Has a small ear, a straight chin and a scar in the left eyebrow.
+Schwester Odile
+= Sister Odile
+Hat die Schlüssel
+= Has the keys
+Leitet die Pforte, strickt im Gehen und singt jedes Lied auf Latein.
+= Runs the gatehouse, knits while walking and sings every song in Latin.
+Aljoscha
+= Alyosha
+Alexej Orlow
+= Alexei Orlov
+Kommt aus Riga
+= Comes from Riga
+Dreiundzwanzig, lang und dünn, mit einem Strauß Veilchen, der die Reise nicht gut überstanden hat.
+= Twenty-three, long and thin, with a bunch of violets that hasn’t survived the journey very well.
+Ruby
+= Ruby
+Ruby Lafleur
+= Ruby Lafleur
+RUH-bi La-FLÖR
+= ROO-bee la-FLUR
+Zelle neun
+= Cell nine
+Greta
+= Greta
+Greta Falk
+= Greta Falk
+GRE-ta FALK
+= GRAY-ta FALK
+Tippt mit einem Finger
+= Types with one finger
+Gräfin Orlowa
+= Countess Orlova
+Gräfin Natalja Orlowa
+= Countess Natalya Orlova
+Or-LO-wa
+= or-LOH-va
+Wartet auf einen Zug
+= Waiting for a train
+Brändli
+= Brändli
+Emil Brändli
+= Emil Brändli
+BRÄND-li
+= BREND-lee
+Hat eine Uhr zu öffnen
+= Has a watch to open
+Morel
+= Morel
+Jacques Morel
+= Jacques Morel
+Mo-REL
+= mo-REL
+Zum ersten Mal selbst Gast
+= A guest himself for once
+Huber
+= Huber
+Anton Huber
+= Anton Huber
+HU-ber
+= HOO-ber
+Hat Urlaub
+= On holiday
+Lukas
+= Lukas
+Lukas Hartmann
+= Lukas Hartmann
+LU-kas
+= LOO-kas
+Kommt aus der ersten Reihe
+= Has come from the front row
+Doktor Szabó
+= Doctor Szabó
+Dr. Margit Szabó
+= Dr Margit Szabó
+SA-bo
+= SAH-boh
+Liest wieder von vorn
+= Reading from the beginning again
+Ausschnittbüro
+= Cuttings bureau
+Tresen
+= Counter
+Schränke mit kleinen Schubladen
+= Cabinets of little drawers
+zwei Sessel am Fenster
+= two armchairs by the window
+Ein heller Laden mit sehr vielen kleinen Schubladen. Am Fenster stehen zwei Sessel. Man möchte sofort bleiben.
+= A bright shop with a great many little drawers. There are two armchairs by the window. You want to stay at once.
+Schneidezimmer
+= Cutting room
+fünf Hocker
+= five stools
+Stapel von Zeitungen
+= stacks of newspapers
+Ein langer Tisch, fünf Hocker und Zeitungen aus elf Ländern. Der Boden ist weiß von Papier.
+= A long table, five stools and newspapers from eleven countries. The floor is white with paper.
+Fünf Regale bis unter die Decke. Auf jedem Kasten stehen ein Ort und eine Jahreszahl. Auf manchen steht noch nichts.
+= Five sets of shelves up to the ceiling. Every box is marked with a place and a year. On some there is nothing yet.
+Passage du Miroir
+= Passage du Miroir
+Glasdach
+= Glass roof
+Schaufenster
+= Shop windows
+Spiegel
+= Mirrors
+Eine lange Halle unter einem Dach aus Glas. Oben liegt der Schnee, unten gehen Leute spazieren, die nichts kaufen.
+= A long arcade under a roof of glass. The snow lies on top, and below it people stroll about buying nothing.
+Ein Pult, eine Bank und ein Ofen, der nur aus Höflichkeit warm ist. An der Wand hängt ein Bild vom Meer.
+= A desk, a bench and a stove that is warm only out of politeness. There is a picture of the sea on the wall.
+altes Harmonium
+= old harmonium
+Ein Tisch, zwei Stühle und ein altes Harmonium, das der Kapelle zu traurig war. Der Boden steht still.
+= A table, two chairs and an old harmonium that was too sad for the chapel. The floor keeps still.
+kleines Fenster
+= small window
+Eine Pritsche, eine Schüssel und ein Fenster, durch das man genau einen Schornstein sieht.
+= A bunk, a basin and a window with a view of exactly one chimney.
+Torbogen
+= Archway
+Schild zur Passage
+= sign to the arcade
+Ein schmaler Gang von der Straße in die Passage. Der Wind geht hier immer zuerst.
+= A narrow way from the street into the arcade. The wind always goes first.
+Café zur halben Tasse
+= The Half Cup Café
+Theke
+= Counter
+zwei Tische
+= two tables
+Ein kleines Café mit beschlagenen Scheiben. Der Wirt füllt jede Tasse nur halb, damit man noch einmal bestellt.
+= A small café with misted windows. The owner only half fills each cup, so that people order again.
+Rue de la Lune
+= Rue de la Lune
+Zeitungsstand
+= Newspaper stand
+Eine schmale Straße im Schnee. Auf der einen Seite das Gefängnis, auf der anderen das Café. Dazwischen liegen dreißig Schritte.
+= A narrow street in the snow. The prison on one side, the café on the other. There are thirty paces between them.
+Ladentür mit Glocke
+= Shop door with a bell
+Tür hinter dem Tresen
+= Door behind the counter
+Tür zum Archiv
+= Door to the archive
+Hintertür des Archivs
+= Back door of the archive
+Eingang der Passage
+= Entrance to the arcade
+Torbogen zur Straße
+= Archway to the street
+Tür vom Café zur Passage
+= Door from the café to the arcade
+Tür zum Café
+= Door to the café
+Kleine Tür im Gefängnistor
+= Small door in the prison gate
+Tür von Zelle neun
+= Door of cell nine
+Tresen mit Klingel
+= Counter with a bell
+Schubladen A bis H
+= Drawers A to H
+Schubladen I bis P
+= Drawers I to P
+Schubladen Q bis Z
+= Drawers Q to Z
+Hutablage
+= Hat stand
+Sessel am Fenster
+= Armchair by the window
+Teetischchen
+= Little tea table
+Sessel für Gäste
+= Armchair for visitors
+Schaufenster mit schwarzen Bildern
+= Shop window with black pictures
+Langer Schneidetisch
+= Long cutting table
+Brett mit Scheren
+= Rack of scissors
+Stapel Zeitungen
+= Stack of newspapers
+Korb mit Schnipseln
+= Basket of snippets
+Kästen bis 1899
+= Boxes up to 1899
+Kästen bis 1910
+= Boxes up to 1910
+Kästen bis 1920
+= Boxes up to 1920
+Kästen bis 1931
+= Boxes up to 1931
+Kästen ohne Jahr
+= Boxes without a year
+Schreibtisch mit Reiseschreibmaschine
+= Desk with a portable typewriter
+Überseekoffer ohne Schild
+= Steamer trunk without a label
+Kiste mit leeren Umschlägen
+= Crate of empty envelopes
+Schaufenster mit Puppen
+= Shop window with dolls
+Schaufenster mit Hüten
+= Shop window with hats
+Schaufenster mit Schirmen
+= Shop window with umbrellas
+Uhr der Passage
+= The arcade clock
+Der große Spiegel
+= The big mirror
+Bank unter dem Glasdach
+= Bench under the glass roof
+Zimmerpalme
+= Potted palm
+Gaslaterne
+= Gas lamp
+Kleiner Ofen
+= Small stove
+Altes Harmonium
+= Old harmonium
+Korb mit Strickzeug
+= Basket of knitting
+Theke mit Kuchen
+= Counter with cakes
+Runder Tisch
+= Round table
+Tisch am Fenster
+= Table by the window
+Kohleofen
+= Coal stove
+Straßenlaterne
+= Street lamp
+Bank im Schnee
+= Bench in the snow
+Eingeschneites Taxi
+= Snowed-in taxi
+Verschneite Platane
+= Snowy plane tree
+Verschneiter Busch
+= Snowy bush
+hinter dem Tresen
+= behind the counter
+am Tresen
+= at the counter
+an den Sesseln
+= by the armchairs
+am Schneidetisch
+= at the cutting table
+vor dem Brett mit den Scheren
+= in front of the rack of scissors
+am Korb mit den Schnipseln
+= by the basket of snippets
+am Schreibtisch im Archiv
+= at the desk in the archive
+vor den Kästen
+= in front of the boxes
+am Überseekoffer
+= by the steamer trunk
+vor dem Ausschnittbüro
+= outside the cuttings bureau
+mitten in der Passage
+= in the middle of the arcade
+vor den Puppen
+= in front of the dolls
+vor dem großen Spiegel
+= in front of the big mirror
+am Eingang der Passage
+= at the entrance to the arcade
+am Pult
+= at the desk
+am Harmonium
+= at the harmonium
+neben dem Strickkorb
+= next to the knitting basket
+in Zelle neun
+= in cell nine
+im Torbogen
+= in the archway
+an der Theke
+= at the counter
+am runden Tisch
+= at the round table
+am Tisch am Fenster
+= at the table by the window
+mitten im Café
+= in the middle of the café
+vor dem Gefängnistor
+= outside the prison gate
+mitten auf der Straße
+= in the middle of the street
+am Zeitungsstand
+= at the newspaper stand
+vor dem Café
+= outside the café
+Lampen und Laternen
+= Lamps and lanterns

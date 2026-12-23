@@ -49,6 +49,7 @@
   "nachtexpress_06",
   "nachtexpress_07",
   "nachtexpress_08",
+  "nachtexpress_09",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -598,6 +599,17 @@
     "en": "The case is solved, and Brandt can't sleep. Everyone on the train liked the same nice lady. And Greta answers every question. You only have to ask it."
    },
    "minuten": 50
+  },
+  "nachtexpress_09": {
+   "titel": {
+    "de": "Sie ist frei",
+    "en": "She Is Free"
+   },
+   "untertitel": {
+    "de": "Drei Wörter haben gefehlt. Brandt bringt sie hin, zu Fuß, durch den Schnee. Und in der Passage du Miroir brennt Licht.",
+    "en": "Three words were missing. Brandt delivers them, on foot, through the snow. And there is a light on in the Passage du Miroir."
+   },
+   "minuten": 70
   },
   "abendfrieden_01": {
    "titel": {
@@ -1286,6 +1298,17 @@
   "ne_gute_briefe": "nachtexpress_08",
   "ne_greta": "nachtexpress_08",
   "ne_g_l": "nachtexpress_08",
+  "ne_beide_haelften": "nachtexpress_09",
+  "ne_zweite_strophe": "nachtexpress_09",
+  "riss_nachtexpress": "nachtexpress_09",
+  "ne_wren": "nachtexpress_09",
+  "ne_haken": "nachtexpress_09",
+  "ne_sechs_reste": "nachtexpress_09",
+  "ne_seite_drei": "nachtexpress_09",
+  "ne_streifen": "nachtexpress_09",
+  "ne_tilly_ganz": "nachtexpress_09",
+  "ne_greta_tor": "nachtexpress_09",
+  "buch_brandt_zwei": "nachtexpress_09",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
@@ -1409,6 +1432,7 @@
   "gefaengnis",
   "gefaengnis_heute",
   "gefaengnis_kairo",
-  "museum"
+  "museum",
+  "paris"
  ]
 }
