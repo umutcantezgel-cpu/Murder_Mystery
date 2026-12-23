@@ -5675,4 +5675,161 @@ class LDe extends L {
 
   @override
   String get protokoll_zeigen => 'Protokoll zeigen';
+
+  @override
+  String get kombinieren_titel => 'Wer zieht die Schlüsse?';
+
+  @override
+  String get kombinieren_hilfe => 'Das Resümee hilft';
+
+  @override
+  String get kombinieren_hilfe_hinweis =>
+      'Nach jeder Runde steht im Resümee, wer noch verdächtig ist.';
+
+  @override
+  String kombinieren_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Ich kombiniere selbst',
+      'other': 'Wir kombinieren selbst',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kombinieren_selbst_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllst du selbst aus.',
+      'other': 'Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllt ihr selbst aus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String resuemee_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Wer noch verdächtig ist, sagt dir diesmal niemand. Lies im Notizbuch nach und füll den Ermittlungsbogen aus.',
+      'other': 'Wer noch verdächtig ist, sagt euch diesmal niemand. Lest im Notizbuch nach und füllt den Ermittlungsbogen aus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Die Kreuze kommen aus deinen Funden. Tippe auf einen Namen, um ihn durchzustreichen.',
+      'other': 'Die Kreuze kommen aus euren Funden. Tippt auf einen Namen, um ihn durchzustreichen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_hinweis_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Passt ein Fund zu einer Person, kreuzt du hier das Kästchen an. Tippe auf einen Namen, um ihn durchzustreichen.',
+      'other': 'Passt ein Fund zu einer Person, kreuzt ihr hier das Kästchen an. Tippt auf einen Namen, um ihn durchzustreichen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_feld(String name, String art) {
+    return '$name, $art';
+  }
+
+  @override
+  String bogen_streichen(String name) {
+    return '$name durchstreichen';
+  }
+
+  @override
+  String bogen_gestrichen(String name) {
+    return '$name, durchgestrichen';
+  }
+
+  @override
+  String get gastgeber_titel => 'Ideen für euren Abend';
+
+  @override
+  String get gastgeber_zettel =>
+      'Essen, Deko, Kleidung und Musik passend zu dieser Akte, dazu ein Zeitplan zum Abhaken.';
+
+  @override
+  String get gastgeber_ansehen => 'Ideen ansehen';
+
+  @override
+  String get gastgeber_essen => 'Essen und Trinken';
+
+  @override
+  String get gastgeber_deko => 'Deko';
+
+  @override
+  String get gastgeber_kleidung => 'Kleidung';
+
+  @override
+  String get gastgeber_klang => 'Licht und Klang';
+
+  @override
+  String get gastgeber_einfach => 'Wenn es schnell gehen soll';
+
+  @override
+  String get gastgeber_plan => 'Zeitplan';
+
+  @override
+  String get gastgeber_plan_hinweis =>
+      'Tippt an, was erledigt ist. Dieses Gerät merkt es sich.';
+
+  @override
+  String get gastgeber_plan_wochen => 'Zwei Wochen vorher';
+
+  @override
+  String get gastgeber_plan_tag => 'Am Tag davor';
+
+  @override
+  String get gastgeber_plan_stunde => 'Eine Stunde vorher';
+
+  @override
+  String get gastgeber_plan_start => 'Wenn alle da sind';
+
+  @override
+  String get gastgeber_schritt_einladen =>
+      'Gäste einladen und sagen, wann der Abend beginnt.';
+
+  @override
+  String get gastgeber_schritt_steckbriefe =>
+      'Steckbriefe verschicken, damit alle Zeit für ihr Kostüm haben.';
+
+  @override
+  String get gastgeber_schritt_fragen =>
+      'Nach Allergien und Essenswünschen fragen.';
+
+  @override
+  String get gastgeber_schritt_einkaufen =>
+      'Einkaufen und kochen, was über Nacht stehen darf.';
+
+  @override
+  String get gastgeber_schritt_geraete =>
+      'Handys und Tablets laden. Wer auf Papier spielt, druckt jetzt die Mappe aus.';
+
+  @override
+  String get gastgeber_schritt_tisch =>
+      'Stühle so stellen, dass sich alle sehen.';
+
+  @override
+  String get gastgeber_schritt_licht =>
+      'Licht dimmen, aber zum Lesen hell genug lassen.';
+
+  @override
+  String get gastgeber_schritt_strom =>
+      'Ladekabel, Stifte und Papier auf den Tisch legen.';
+
+  @override
+  String get gastgeber_schritt_essen =>
+      'Erst essen, dann ermitteln. Mit vollen Händen liest niemand seine Rolle.';
+
+  @override
+  String get gastgeber_schritt_pause =>
+      'Sagt gleich am Anfang, dass jeder um eine Pause bitten darf.';
+
+  @override
+  String get gastgeber_drucken => 'Alles als Blatt zum Ausdrucken';
 }

@@ -134,6 +134,7 @@ class GastLeseSitzung extends PartySitzung {
       if (roh == null) return;
       final d = jsonDecode(roh);
       if (d is! Map || d['raum'] != dienst.raumCode || d['spieler'] != dienst.spielerId) return;
+      bogenStandUebernehmen(d['bogen']);
       final geladen = notizenAusAblage(daten.texte, d['notizen']);
       if (geladen.isEmpty) return;
       final jetzt = Map.of(_notizen);
@@ -153,7 +154,7 @@ class GastLeseSitzung extends PartySitzung {
   void _notizenSichern() {
     final d = _dienst;
     if (d == null) return;
-    final stand = jsonEncode({'raum': d.raumCode, 'spieler': d.spielerId, 'notizen': notizenFuerAblage(_notizen.values)});
+    final stand = jsonEncode({'raum': d.raumCode, 'spieler': d.spielerId, 'notizen': notizenFuerAblage(_notizen.values), 'bogen': bogenStand});
     unawaited(() async {
       try {
         await d.ablage.schreiben(AblagePrefs.gastBefragungen, stand);
@@ -161,6 +162,20 @@ class GastLeseSitzung extends PartySitzung {
         debugPrint('GAST notizen schreiben $e');
       }
     }());
+  }
+
+  // Der Ermittlungsbogen: Die Kreuze schickt der Raum (nur dem Detektiv), Einträge von Hand
+  // bleiben auf diesem Gerät, in derselben Ablage wie das Notizbuch.
+
+  @override
+  bool get kombinieren => _ansicht['kombinieren'] == true;
+
+  @override
+  Map<String, Set<String>> get bogenFunde => {for (final e in jMap(_privat['bogen']).entries) e.key: {...jTexte(e.value)}};
+
+  @override
+  void bogenGeaendert() {
+    if (_notizenBereit) _notizenSichern();
   }
 
   @override

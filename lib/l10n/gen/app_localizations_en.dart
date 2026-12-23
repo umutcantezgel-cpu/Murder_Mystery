@@ -5661,4 +5661,153 @@ class LEn extends L {
 
   @override
   String get protokoll_zeigen => 'Show log';
+
+  @override
+  String get kombinieren_titel => 'Who draws the conclusions?';
+
+  @override
+  String get kombinieren_hilfe => 'The summary helps';
+
+  @override
+  String get kombinieren_hilfe_hinweis =>
+      'After each round the summary says who is still under suspicion.';
+
+  @override
+  String kombinieren_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'I\'ll work it out myself',
+      'other': 'We\'ll work it out ourselves',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kombinieren_selbst_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'For people who like a puzzle. The summary names no suspects, and you fill in the investigation sheet yourself.',
+      'other': 'For people who like a puzzle. The summary names no suspects, and you fill in the investigation sheet yourselves.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String resuemee_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'This time nobody tells you who is still under suspicion. Check your notebook and fill in the investigation sheet.',
+      'other': 'This time nobody tells you who is still under suspicion. Check the notebook and fill in the investigation sheet together.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_hinweis(String solo) {
+    return 'The crosses come from what you have found. Tap a name to strike it out.';
+  }
+
+  @override
+  String bogen_hinweis_selbst(String solo) {
+    return 'If a find fits a person, tick the box here. Tap a name to strike it out.';
+  }
+
+  @override
+  String bogen_feld(String name, String art) {
+    return '$name, $art';
+  }
+
+  @override
+  String bogen_streichen(String name) {
+    return 'Strike out $name';
+  }
+
+  @override
+  String bogen_gestrichen(String name) {
+    return '$name, struck out';
+  }
+
+  @override
+  String get gastgeber_titel => 'Ideas for your evening';
+
+  @override
+  String get gastgeber_zettel =>
+      'Food, decorations, clothes and music to go with this case, plus a checklist.';
+
+  @override
+  String get gastgeber_ansehen => 'See the ideas';
+
+  @override
+  String get gastgeber_essen => 'Food and drink';
+
+  @override
+  String get gastgeber_deko => 'Decorations';
+
+  @override
+  String get gastgeber_kleidung => 'What to wear';
+
+  @override
+  String get gastgeber_klang => 'Light and sound';
+
+  @override
+  String get gastgeber_einfach => 'If you are short of time';
+
+  @override
+  String get gastgeber_plan => 'Checklist';
+
+  @override
+  String get gastgeber_plan_hinweis =>
+      'Tap whatever is done. This device remembers it.';
+
+  @override
+  String get gastgeber_plan_wochen => 'Two weeks before';
+
+  @override
+  String get gastgeber_plan_tag => 'The day before';
+
+  @override
+  String get gastgeber_plan_stunde => 'An hour before';
+
+  @override
+  String get gastgeber_plan_start => 'When everyone is there';
+
+  @override
+  String get gastgeber_schritt_einladen =>
+      'Invite your guests and tell them when the evening starts.';
+
+  @override
+  String get gastgeber_schritt_steckbriefe =>
+      'Send out the character sheets so that everyone has time for their costume.';
+
+  @override
+  String get gastgeber_schritt_fragen =>
+      'Ask about allergies and what people like to eat.';
+
+  @override
+  String get gastgeber_schritt_einkaufen =>
+      'Go shopping and cook anything that can wait overnight.';
+
+  @override
+  String get gastgeber_schritt_geraete =>
+      'Charge phones and tablets. If you are playing on paper, print the folder now.';
+
+  @override
+  String get gastgeber_schritt_tisch =>
+      'Arrange the chairs so that everyone can see each other.';
+
+  @override
+  String get gastgeber_schritt_licht =>
+      'Dim the lights, but leave enough to read by.';
+
+  @override
+  String get gastgeber_schritt_strom =>
+      'Put chargers, pens and paper on the table.';
+
+  @override
+  String get gastgeber_schritt_essen =>
+      'Eat first, then investigate. Nobody can read their role with their hands full.';
+
+  @override
+  String get gastgeber_schritt_pause =>
+      'Say right at the start that anyone may ask for a break.';
+
+  @override
+  String get gastgeber_drucken => 'Everything as a sheet to print';
 }

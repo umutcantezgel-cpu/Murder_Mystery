@@ -9714,6 +9714,222 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Protokoll zeigen'**
   String get protokoll_zeigen;
+
+  /// No description provided for @kombinieren_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer zieht die Schlüsse?'**
+  String get kombinieren_titel;
+
+  /// No description provided for @kombinieren_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Resümee hilft'**
+  String get kombinieren_hilfe;
+
+  /// No description provided for @kombinieren_hilfe_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach jeder Runde steht im Resümee, wer noch verdächtig ist.'**
+  String get kombinieren_hilfe_hinweis;
+
+  /// Einrichtung: zweite Wahl unter „Wer zieht die Schlüsse?“
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Ich kombiniere selbst} other{Wir kombinieren selbst}}'**
+  String kombinieren_selbst(String solo);
+
+  /// Unter der Wahl, wenn „kombinieren selbst“ angekreuzt ist
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllst du selbst aus.} other{Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllt ihr selbst aus.}}'**
+  String kombinieren_selbst_hinweis(String solo);
+
+  /// Resümee, wenn der Tisch selbst kombiniert, an der Stelle der Restverdächtigen
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Wer noch verdächtig ist, sagt dir diesmal niemand. Lies im Notizbuch nach und füll den Ermittlungsbogen aus.} other{Wer noch verdächtig ist, sagt euch diesmal niemand. Lest im Notizbuch nach und füllt den Ermittlungsbogen aus.}}'**
+  String resuemee_selbst(String solo);
+
+  /// Ermittlungsbogen, Kreuze setzt die App
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Die Kreuze kommen aus deinen Funden. Tippe auf einen Namen, um ihn durchzustreichen.} other{Die Kreuze kommen aus euren Funden. Tippt auf einen Namen, um ihn durchzustreichen.}}'**
+  String bogen_hinweis(String solo);
+
+  /// Ermittlungsbogen, Kreuze setzt der Tisch
+  ///
+  /// In de, this message translates to:
+  /// **'{solo, select, ja{Passt ein Fund zu einer Person, kreuzt du hier das Kästchen an. Tippe auf einen Namen, um ihn durchzustreichen.} other{Passt ein Fund zu einer Person, kreuzt ihr hier das Kästchen an. Tippt auf einen Namen, um ihn durchzustreichen.}}'**
+  String bogen_hinweis_selbst(String solo);
+
+  /// Bildschirmleser: ein Kästchen des Bogens, etwa „Idris, Alibi“
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {art}'**
+  String bogen_feld(String name, String art);
+
+  /// Bildschirmleser: Kopf einer Spalte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} durchstreichen'**
+  String bogen_streichen(String name);
+
+  /// Bildschirmleser: Kopf einer durchgestrichenen Spalte
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, durchgestrichen'**
+  String bogen_gestrichen(String name);
+
+  /// Seite und Zettel einer Akte: Überschrift der Ideen für Gastgebende
+  ///
+  /// In de, this message translates to:
+  /// **'Ideen für euren Abend'**
+  String get gastgeber_titel;
+
+  /// Zettel auf der Seite der Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Essen, Deko, Kleidung und Musik passend zu dieser Akte, dazu ein Zeitplan zum Abhaken.'**
+  String get gastgeber_zettel;
+
+  /// Knopf auf dem Zettel
+  ///
+  /// In de, this message translates to:
+  /// **'Ideen ansehen'**
+  String get gastgeber_ansehen;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Essen und Trinken'**
+  String get gastgeber_essen;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Deko'**
+  String get gastgeber_deko;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get gastgeber_kleidung;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Licht und Klang'**
+  String get gastgeber_klang;
+
+  /// Abschnitt der Ideen: die einfachste Fassung
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn es schnell gehen soll'**
+  String get gastgeber_einfach;
+
+  /// Abschnitt mit den Schritten vor dem Abend
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitplan'**
+  String get gastgeber_plan;
+
+  /// Hinweis über dem Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt an, was erledigt ist. Dieses Gerät merkt es sich.'**
+  String get gastgeber_plan_hinweis;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Wochen vorher'**
+  String get gastgeber_plan_wochen;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Am Tag davor'**
+  String get gastgeber_plan_tag;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stunde vorher'**
+  String get gastgeber_plan_stunde;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn alle da sind'**
+  String get gastgeber_plan_start;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Gäste einladen und sagen, wann der Abend beginnt.'**
+  String get gastgeber_schritt_einladen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Steckbriefe verschicken, damit alle Zeit für ihr Kostüm haben.'**
+  String get gastgeber_schritt_steckbriefe;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Allergien und Essenswünschen fragen.'**
+  String get gastgeber_schritt_fragen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufen und kochen, was über Nacht stehen darf.'**
+  String get gastgeber_schritt_einkaufen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Handys und Tablets laden. Wer auf Papier spielt, druckt jetzt die Mappe aus.'**
+  String get gastgeber_schritt_geraete;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Stühle so stellen, dass sich alle sehen.'**
+  String get gastgeber_schritt_tisch;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Licht dimmen, aber zum Lesen hell genug lassen.'**
+  String get gastgeber_schritt_licht;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Ladekabel, Stifte und Papier auf den Tisch legen.'**
+  String get gastgeber_schritt_strom;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Erst essen, dann ermitteln. Mit vollen Händen liest niemand seine Rolle.'**
+  String get gastgeber_schritt_essen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt gleich am Anfang, dass jeder um eine Pause bitten darf.'**
+  String get gastgeber_schritt_pause;
+
+  /// Knopf: Ideen und Zeitplan als PDF
+  ///
+  /// In de, this message translates to:
+  /// **'Alles als Blatt zum Ausdrucken'**
+  String get gastgeber_drucken;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -16,6 +16,10 @@ String einflussListenBaustein(String kennung, List<String> figuren) {
   return '$kennung@${figuren.join(',')}';
 }
 
+/// Bleibt [baustein] im Resümee, wenn der Tisch die Schlüsse selbst zieht? Restverdächtige und
+/// Lage der Ermittlung fallen dann weg, alles andere wird wie sonst vorgelesen.
+bool resuemeeOhneHilfe(String baustein) => !baustein.startsWith('resuemee.rest.') && !baustein.startsWith('resuemee.lage.');
+
 /// Bausteinwahl des Erzählers (Master 7.12). Der Spielzustand wählt feste
 /// Kennungen; die Texte stehen in der Textsammlung des Kanons (F3).
 ///

@@ -10,6 +10,7 @@ import '../party_stil.dart';
 import '../pinnwand.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show NachfrageTafel;
+import 'ermittlungsbogen.dart';
 import 'moment.dart' show EinflussDarstellung;
 import 'notizbuch.dart';
 
@@ -76,18 +77,15 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                     ),
                   ),
                 const SizedBox(height: 8),
-                // Mit großer Schrift steht der Knopf unter dem Satz.
-                Flex(
-                  direction: gross ? Axis.vertical : Axis.horizontal,
-                  crossAxisAlignment: gross ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-                  mainAxisSize: gross ? MainAxisSize.min : MainAxisSize.max,
-                  children: [
-                    Flexible(flex: gross ? 0 : 1, fit: gross ? FlexFit.loose : FlexFit.tight, child: Text(hinweis, style: context.schrift.leise)),
-                    // Vor dem Festlegen noch einmal nachlesen, was gefunden und gesagt wurde.
-                    if (angeklagt == null && s.detektivAmGeraet)
+                Text(hinweis, style: context.schrift.leise),
+                // Vor dem Festlegen noch einmal nachlesen, was gefunden und gesagt wurde.
+                if (angeklagt == null && s.detektivAmGeraet)
+                  Wrap(
+                    children: [
                       MKnopf(text: s.ui('ui.karte.notizbuch'), art: MKnopfArt.leise, icon: Icons.menu_book_rounded, onPressed: () => zeigeNotizbuch(context, s)),
-                  ],
-                ),
+                      ErmittlungsbogenKnopf(sitzung: s),
+                    ],
+                  ),
                 const SizedBox(height: 10),
                 Pinnwand(
                   sitzung: s,

@@ -177,6 +177,7 @@ void main() {
     expect(geteilt, hasLength(1));
     final p = geteilt.single;
     expect(p.fileNameOverrides, ['90-aufloesung-versiegelt.pdf']);
+    expect(p.title, '90-aufloesung-versiegelt.pdf', reason: 'Überschrift im Teilen-Fenster des iPhones');
     expect(p.files!.single.mimeType, 'application/pdf');
     final bytes = await t.runAsync(() => p.files!.single.readAsBytes());
     expect(String.fromCharCodes(bytes!.take(5)), '%PDF-');

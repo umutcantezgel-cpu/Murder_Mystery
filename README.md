@@ -62,6 +62,10 @@ danach je Gerät (in jeder Akte gleich):
 Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht**, bei jeder
 Akte.
 
+Der Zettel **Ideen für euren Abend** auf der Akte-Seite nennt passendes Essen, Deko, Kleidung, Licht und Klang, eine
+schnelle Fassung und einen Zeitplan zum Abhaken, auch als PDF. Die Texte stehen je Akte in
+`content/party/zusatz/<akte>/gastgeber.json`.
+
 ### 2. Starten
 
 Die App startet in der **Detektei**: **Neuer Abend**, **Beitreten**, die Kampagne aus acht Akten, die
@@ -82,6 +86,8 @@ Jeder Abend: Rollen lesen, **3 Runden** (Gespräche, drei Ermittlungsentscheidun
 Karte, Würfel mit angezeigten Chancen, Funde, geheime Gruppenwahl, Resümee), Anklage, Finale, Auflösung.
 Das Ende ist **Meister, Teilerfolg, Justizirrtum oder Eskalation**. Dazu gibt es Karten und Erfahrung.
 Optional kannst du **erkunden** (Abstecher): Das kostet Nachtminuten und kann Karten bringen.
+Wer gern knobelt, wählt beim Einrichten **Wir kombinieren selbst**: Dann nennt das Resümee keine Verdächtigen, und der
+Tisch füllt den **Ermittlungsbogen** von Hand aus.
 
 **Neu im Schlosskeller** (beides im Assistenten an, je Abend abschaltbar):
 

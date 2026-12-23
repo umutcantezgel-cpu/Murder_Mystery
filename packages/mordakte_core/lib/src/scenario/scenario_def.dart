@@ -436,6 +436,11 @@ class LookDef {
   /// leitet Schnitt, Hose und Schuhe daraus ab. Nur für die Darstellung.
   final String? clothing;
 
+  /// Optional Erkennungszeichen und Gestalt in Worten (Kanon
+  /// `distinguishingFeature`, `silhouette`, `accessories`): Brille, Bart,
+  /// Umhängetasche, Stift hinter dem Ohr. Nur für die Darstellung.
+  final String? feature;
+
   const LookDef({
     this.coat = '#3a3a44',
     this.skin = '#e0b89a',
@@ -446,6 +451,7 @@ class LookDef {
     this.headColor,
     this.gender,
     this.clothing,
+    this.feature,
   });
 
   static const hats = {'none', 'bowler', 'fedora', 'cap', 'bun', 'top', 'beret', 'cloche', 'kopftuch'};
@@ -464,6 +470,7 @@ class LookDef {
         headColor: j['headColor'] as String?,
         gender: j['gender'] as String?,
         clothing: j['clothing'] as String?,
+        feature: j['feature'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
@@ -476,6 +483,7 @@ class LookDef {
         if (headColor != null) 'headColor': headColor,
         if (gender != null) 'gender': gender,
         if (clothing != null) 'clothing': clothing,
+        if (feature != null) 'feature': feature,
       };
 }
 

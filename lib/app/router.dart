@@ -12,6 +12,7 @@ import '../abend/online/online_halter.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
+import '../detektei/gastgeber_seite.dart';
 import '../detektei/sammlung_seite.dart';
 import '../detektei/steckbrief_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
@@ -61,6 +62,8 @@ abstract final class Routes {
   /// Steckbriefe und Charakterübersicht einer Akte (M5), ohne Einrichtung und Fall-Code.
   static const steckbriefe = '/akte/:id/steckbriefe';
   static String steckbriefeVon(String id) => '/akte/$id/steckbriefe';
+  static const ideen = '/akte/:id/ideen';
+  static String ideenVon(String id) => '/akte/$id/ideen';
 
   /// Assistent für einen neuen Abend; `?akte=<id>` wählt die Akte vor.
   static const abendNeu = '/abend/neu';
@@ -179,6 +182,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), SteckbriefSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.ideen,
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), GastgeberSeite(akteId: id))));
       },
     ),
     GoRoute(

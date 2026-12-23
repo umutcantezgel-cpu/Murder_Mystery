@@ -322,6 +322,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         fassung: g.werte.langfassung ? g.werte.fassung : Abendfassung.kurz,
         einstimmung: g.werte.einstimmungAn,
         einfluss: g.werte.einflussAn,
+        kombinieren: g.werte.kombinieren,
       );
       if (!mounted) {
         await dienst.schliessen();

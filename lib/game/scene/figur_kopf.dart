@@ -62,9 +62,11 @@ extension _Kopf on FigurRig {
     c.save();
     c.translate(k.dx, k.dy);
     c.scale(r / 6.8);
-    if (a.hut != 'kopftuch' && a.hut != 'bun') c.translate(0, a.hut == 'cloche' ? -0.9 : -1.7);
+    if (a.hut != 'kopftuch' && !a.hochgesteckt) c.translate(0, a.hut == 'cloche' ? -0.9 : -1.7);
     _hut(c, p, k);
+    _zierHut(c, p);
     c.restore();
+    _zierKopf(c, p, k, r);
   }
 
   /// Schädel mit Wangen und Kinn; zur Seite gedreht rückt das Kinn nach vorn.
@@ -96,7 +98,7 @@ extension _Kopf on FigurRig {
 
   void _ohren(Canvas c, Offset k, double r, _Pose p) {
     // Zur Seite gedreht liegt das nahe Ohr auf dem Haar (siehe [_ohrSeitlich]).
-    if (p.seiteAbs > 0.3 || p.a.frisur == Frisur.lang && p.a.hut != 'bun') return;
+    if (p.seiteAbs > 0.3 || p.a.frisur == Frisur.lang && !p.a.hochgesteckt) return;
     for (final v in const [-1.0, 1.0]) {
       _ohr(c, Offset(k.dx + v * r * 0.93 - p.seite * r * 0.4, k.dy + r * 0.14), v, p);
     }
@@ -104,7 +106,7 @@ extension _Kopf on FigurRig {
 
   /// Das zum Betrachter gewandte Ohr im Halbprofil und Profil.
   void _ohrSeitlich(Canvas c, Offset k, double r, _Pose p) {
-    if (p.seiteAbs <= 0.3 || p.a.frisur == Frisur.lang && p.a.hut != 'bun' || p.a.frisur == Frisur.locken) return;
+    if (p.seiteAbs <= 0.3 || p.a.frisur == Frisur.lang && !p.a.hochgesteckt || p.a.frisur == Frisur.locken) return;
     if (p.a.frisur == Frisur.seitenscheitel && p.a.weiblich) return;
     _ohr(c, Offset(k.dx - p.seite.sign * r * (1.02 - 0.48 * p.seiteAbs), k.dy + r * 0.16), -p.seite.sign, p);
   }
@@ -325,7 +327,7 @@ extension _Kopf on FigurRig {
         ..close();
       _umriss(c, form, f, 1.5);
       c.drawPath(form, Paint()..color = shade(f, -0.24));
-    } else if (p.seiteAbs > 0.3 && a.hut != 'bun') {
+    } else if (p.seiteAbs > 0.3 && !a.hochgesteckt) {
       // Hinterkopf zur abgewandten Seite.
       final d = -s.sign;
       final form = Path()
@@ -337,7 +339,7 @@ extension _Kopf on FigurRig {
       _umriss(c, form, f, 1.5);
       c.drawPath(form, Paint()..color = shade(f, -0.14));
     }
-    if (a.frisur == Frisur.zopf && a.hut != 'bun') {
+    if (a.frisur == Frisur.zopf && !a.hochgesteckt) {
       // Zopf: seitlich nach hinten, von vorn über eine Schulter.
       final d = p.seiteAbs > 0.3 ? -s.sign : 1.0;
       final start = Offset(k.dx + d * r * (p.seiteAbs > 0.3 ? 1.02 : 0.74), k.dy + r * 0.5);
@@ -386,7 +388,7 @@ extension _Kopf on FigurRig {
       ..cubicTo(k.dx - r * 1.16, hy(-0.6), k.dx - r * 0.86, hy(-hoehe), k.dx - s * r * 0.08, hy(-hoehe))
       ..cubicTo(k.dx + r * 0.86, hy(-hoehe), k.dx + r * 1.16, hy(-0.6), k.dx + r * 0.96, hy(seiten));
 
-    final hutAuf = a.hut != 'none' && a.hut != 'bun';
+    final hutAuf = a.hut != 'none' && !a.hochgesteckt;
     switch (a.frisur) {
       case Frisur.glatze:
         for (final v in const [-1.0, 1.0]) {
@@ -479,7 +481,7 @@ extension _Kopf on FigurRig {
           ..close());
         if (a.weiblich) _bob(c, k, r, p, f, paint);
       case Frisur.kurz:
-        if (a.hut == 'bun') {
+        if (a.hochgesteckt) {
           // Zum Dutt nach oben genommen.
           schopf(aussen(1.2, seiten: 0.0)
             ..lineTo(hx(0.82), hy(-0.26))
@@ -584,7 +586,7 @@ extension _Kopf on FigurRig {
     }
     c.drawArc(Rect.fromCircle(center: k.translate(-0.8, 0.2), radius: r * 0.95), math.pi * 1.12, math.pi * 0.4, false, _linie(withAlpha(shade(f, 0.6), 0.4), 1.2));
     c.restore();
-    if (a.frisur == Frisur.zopf && a.hut != 'bun') {
+    if (a.frisur == Frisur.zopf && !a.hochgesteckt) {
       // Geflochtener Zopf den Rücken hinunter.
       final schwung = -math.sin(p.walk * 2 + 1.1) * 1.6 * p.move;
       for (var i = 0; i < 6; i++) {
@@ -665,6 +667,88 @@ extension _Kopf on FigurRig {
           _linie(withAlpha(shade(f, -0.6), 0.6), 0.8),
         );
         c.restore();
+      case 'strohhut':
+        c.save();
+        c.rotate(s * 0.08);
+        const stroh = Color(0xFFE2C27C);
+        krempe(Rect.fromCenter(center: const Offset(0, -2.6), width: 27, height: 8.4), stroh);
+        for (final d in const [1.6, 3.2]) {
+          c.drawOval(Rect.fromCenter(center: const Offset(0, -2.6), width: 27 - d * 2, height: 8.4 - d * 0.9), _linie(const Color(0x558A6428), 0.45));
+        }
+        final form = Path()
+          ..moveTo(-6.8, -3.0)
+          ..cubicTo(-7.0, -11.8, 7.0, -11.8, 6.8, -3.0)
+          ..quadraticBezierTo(0, -1.0, -6.8, -3.0)
+          ..close();
+        krone(form, stroh);
+        band(form, -5.6, -3.0, _stoff(a.weiblich ? a.mantel : const Color(0xFF6A3A2A)));
+        c.restore();
+      case 'tropenhut':
+        c.save();
+        c.rotate(s * 0.08);
+        const leinen = Color(0xFFE4D6B4);
+        krempe(Rect.fromCenter(center: const Offset(0, -2.8), width: 23.5, height: 7.6), leinen);
+        final form = Path()
+          ..moveTo(-7.2, -3.2)
+          ..cubicTo(-7.6, -14.0, 7.6, -14.0, 7.2, -3.2)
+          ..quadraticBezierTo(0, -1.0, -7.2, -3.2)
+          ..close();
+        krone(form, leinen);
+        band(form, -5.4, -3.2, const Color(0xFFB89A62));
+        c.drawPath(
+          Path()
+            ..moveTo(0, -11.2)
+            ..quadraticBezierTo(-0.6, -7.0, 0, -4.2),
+          _linie(const Color(0x66705A34), 0.6),
+        );
+        c.drawCircle(const Offset(0, -11.4), 1.0, Paint()..color = const Color(0xFFB89A62));
+        c.restore();
+      case 'haube':
+        const weiss = Color(0xFFF3EFE7);
+        final form = Path()
+          ..moveTo(-6.9, -3.6)
+          ..cubicTo(-8.6, -12.4, 8.6, -12.4, 6.9, -3.6)
+          ..quadraticBezierTo(0, vorn ? -6.4 : 0.4, -6.9, -3.6)
+          ..close();
+        krone(form, weiss);
+        // Rüschen am Rand.
+        for (var i = -5; i <= 5; i++) {
+          final t = i / 5;
+          c.drawCircle(Offset(t * 7.0, (vorn ? -5.2 : -1.6) + (vorn ? 1.6 : -2.0) * t * t), 1.25, Paint()..color = i.isEven ? weiss : const Color(0xFFD9D2C6));
+        }
+      case 'haartuch':
+        final f = _stoff(mix(const Color(0xFFE2D3B2), a.mantel, 0.12));
+        final form = Path()
+          ..moveTo(-7.7, -1.6)
+          ..cubicTo(-9.0, -11.0, 9.0, -11.0, 7.7, -1.6)
+          ..quadraticBezierTo(0, vorn ? -5.6 : 3.0, -7.7, -1.6)
+          ..close();
+        krone(form, f);
+        c.drawPath(
+          Path()
+            ..moveTo(-7.0, -3.4)
+            ..quadraticBezierTo(0, -7.4, 7.0, -3.4),
+          _linie(withAlpha(shade(f, -0.5), 0.5), 0.6),
+        );
+        // Knoten: oben auf der Stirn, von hinten im Nacken.
+        final o = vorn ? Offset(s * 3.4, -7.6) : const Offset(0, 0.6);
+        for (final v in const [-1.0, 1.0]) {
+          final zipfel = Path()..addPolygon([o, o.translate(v * 4.2, -2.6), o.translate(v * 3.6, 0.8)], true);
+          _umriss(c, zipfel, f, 0.9);
+          c.drawPath(zipfel, Paint()..color = shade(f, v < 0 ? 0.12 : -0.1));
+        }
+        c.drawCircle(o, 1.3, Paint()..color = shade(f, -0.12));
+      case 'cap' when a.gewand.robe:
+        final f = const Color(0xFFEFE6D2);
+        final form = Path()
+          ..moveTo(-6.7, -3.4)
+          ..quadraticBezierTo(-6.6, -7.4, -5.2, -7.9)
+          ..quadraticBezierTo(0, -9.2, 5.2, -7.9)
+          ..quadraticBezierTo(6.6, -7.4, 6.7, -3.4)
+          ..quadraticBezierTo(0, -1.6, -6.7, -3.4)
+          ..close();
+        krone(form, f);
+        band(form, -4.6, -3.0, _stoff(a.mantel));
       case 'cap':
         final f = mix(col, const Color(0xFF6B5A44), 0.3);
         final verkehrt = a.gewand.kappeVerkehrt;

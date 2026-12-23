@@ -161,7 +161,8 @@ extension _PortraetKleidung on PortraitPainter {
         _kapuzenpulli(c, a, m, u, const Color(0xFFE4DED2), rumpf);
       case Unterteil.hemd:
         final offen = !traegtKrawatte(a) && !g.fliege;
-        _rundhals(c, m, u, rumpf, offen ? 4.5 : -3.0, weit: 1.0);
+        final brust = _rundhals(c, m, u, rumpf, offen ? 4.5 : -3.0, weit: 1.0);
+        if (g.gestreift) _streifen(c, brust);
         if (offen) {
           // Offener Kragen: ein Keil Haut.
           final keil = Path()..addPolygon([Offset(50 - m.hals * 0.7, m.schulterY - 5), Offset(50 + m.hals * 0.7, m.schulterY - 5), Offset(50, m.schulterY + 7)], true);
@@ -175,8 +176,42 @@ extension _PortraetKleidung on PortraitPainter {
         }
         if (traegtKrawatte(a)) _krawatte(c, a, m);
         _hemdkragen(c, m, u, offen: offen);
-        if (g.fliege) _fliege(c, m, luminance(g.farbe) > 0.5 || g.schnitt == Schnitt.gehrock ? const Color(0xFF1E1B22) : const Color(0xFFF1ECE2));
+        if (g.fliege) _fliege(c, m, g.fliegenFarbe);
     }
+  }
+
+  /// Längsstreifen, sie folgen der Wölbung des Rumpfs.
+  void _streifen(Canvas c, Path form) {
+    c.save();
+    c.clipPath(form);
+    for (var i = -12; i <= 12; i++) {
+      final x = 50 + i * 3.7;
+      c.drawPath(
+        Path()
+          ..moveTo(x - i * 0.5, 66)
+          ..quadraticBezierTo(x, 88, x + i * 0.3, 118),
+        _stift(const Color(0xFF3E5E8E).withValues(alpha: 0.6), 1.1),
+      );
+    }
+    c.restore();
+  }
+
+  /// Kleines Muschelmuster in versetzten Reihen.
+  void _muster(Canvas c, Path form, Color f) {
+    c.save();
+    c.clipPath(form);
+    final p = Paint()..color = shade(f, 0.62).withValues(alpha: 0.8);
+    final rippe = _stift(shade(f, -0.2).withValues(alpha: 0.7), 0.4);
+    for (var r = 0; r < 6; r++) {
+      for (var i = -5; i <= 5; i++) {
+        final q = Offset(50 + i * 8.4 + (r.isEven ? 0 : 4.2), 75 + r * 6.4 + i * i * 0.16);
+        c.drawArc(Rect.fromCenter(center: q, width: 4.6, height: 4.8), math.pi * 1.08, math.pi * 0.84, true, p);
+        for (final d in const [-1.1, 0.0, 1.1]) {
+          c.drawLine(q, q.translate(d, -2.0), rippe);
+        }
+      }
+    }
+    c.restore();
   }
 
   void _hemdkragen(Canvas c, _Masse m, Color u, {bool offen = false}) {
@@ -389,6 +424,8 @@ extension _PortraetKleidung on PortraitPainter {
       }
       c.restore();
     }
+    if (a.gewand.gestreift) _streifen(c, p);
+    if (a.gewand.gemustert) _muster(c, p, f);
     _falten2(c, m, p, f);
     // Knopfleiste.
     c.drawLine(Offset(52.4, y + 9), const Offset(52.4, 112), _stift(shade(f, -0.45).withValues(alpha: 0.6), 0.5));
@@ -747,14 +784,19 @@ extension _PortraetKleidung on PortraitPainter {
         ..quadraticBezierTo(50 + h * 0.7, y + 3.4, 50 + h + 3.8, y - 5.6);
       c.drawPath(besatz, _stift(shade(f, -0.5).withValues(alpha: 0.7), 2.2));
       c.drawPath(besatz, _stift(shade(f, 0.22), 1.3));
-      _halskette(c, a, m, y + 0.6);
+      if (a.weiblich && !g.zier.contains(Zier.weisserKragen)) _halskette(c, a, m, y + 0.6);
     } else {
       final p = _rundhals(c, m, f, rumpf, -2.0, weit: 1.4);
       _falten2(c, m, p, f);
       _knopfleiste(c, m, f);
-      if (g.schuerze == null) {
+      if (g.robe) {
+        // Langes Gewand: schmaler Kragen, keine Brosche.
+        c.drawPath(_halsbogen(m, -1.6, weit: 1.8), _stift(shade(f, -0.35), 1.6));
+        c.drawPath(_halsbogen(m, -2.0, weit: 1.8), _stift(shade(f, 0.18), 0.9));
+      } else if (g.schuerze == null) {
         _stehkragen(c, m, shade(f, 0.04));
-        // Brosche am Kragen.
+        // Brosche am Kragen, wenn der Text keinen anderen Schmuck nennt.
+        if (g.zier.any(const {Zier.brosche, Zier.anstecker, Zier.anhaenger, Zier.stempelkette, Zier.weisserKragen}.contains)) return _ueberwurf(c, a, m);
         final q = Offset(50, y + 1.4);
         c.drawOval(Rect.fromCenter(center: q, width: 5.0, height: 5.8), Paint()..color = const Color(0xFFB08A3C));
         c.drawOval(Rect.fromCenter(center: q, width: 3.6, height: 4.4), Paint()..shader = ui.Gradient.radial(q.translate(-0.6, -0.9), 3, [shade(a.akzent, 0.5), a.akzent, shade(a.akzent, -0.4)], const [0, 0.5, 1]));
@@ -774,19 +816,28 @@ extension _PortraetKleidung on PortraitPainter {
         _schuerzenlatz(c, m, _stoff(g.schuerze!));
       }
     }
+    _ueberwurf(c, a, m);
+  }
+
+  /// Offene Strickjacke, Kittel oder Weste über dem Kleid.
+  void _ueberwurf(Canvas c, FigurAussehen a, _Masse m) {
+    final g = a.gewand;
+    final y = m.schulterY, h = m.hals;
     if (g.offeneJacke != null) {
       final jf = _stoff(g.offeneJacke!);
+      // Eine Weste lässt die Ärmel frei, nur eine Strickjacke zeigt Maschen.
+      final aussen = m.schulter * (g.offeneWeste ? 0.76 : 1.0);
       for (final s in const [1.0, -1.0]) {
         double x(double d) => 50 + s * d;
         final seite = Path()
           ..moveTo(x(h + 4.4), y - 6.2)
-          ..cubicTo(x(m.schulter * 0.62), y - 2.4, x(m.schulter - 4.5), y + 1.4, x(m.schulter + 0.6), y + 9)
-          ..cubicTo(x(m.schulter + 3), y + 20, x(m.schulter + 4), 110, x(m.schulter + 4), 118)
+          ..cubicTo(x(m.schulter * 0.62), y - 2.4, x(aussen - 4.5), y + (g.offeneWeste ? 0.2 : 1.4), x(aussen + 0.6), y + (g.offeneWeste ? 3 : 9))
+          ..cubicTo(x(aussen + (g.offeneWeste ? -3 : 3)), y + 20, x(aussen + 4), 110, x(aussen + 4), 118)
           ..lineTo(x(m.schulter * 0.36), 118)
           ..cubicTo(x(m.schulter * 0.42), y + 18, x(h + 8), y + 6, x(h + 4.4), y - 6.2)
           ..close();
         _stueck(c, seite, s < 0 ? jf : shade(jf, -0.14));
-        _maschen(c, seite, jf);
+        if (!g.offeneWeste && g.strick) _maschen(c, seite, jf);
       }
     }
   }
@@ -857,22 +908,42 @@ extension _PortraetKleidung on PortraitPainter {
 
   void _schal(Canvas c, FigurAussehen a, _Masse m, Color f) {
     final h = m.hals, y = m.schulterY, d = m.dreh;
-    // Loses Ende vorn, darüber die Schlinge um den Hals.
-    final ende = Path()
-      ..moveTo(50 - d * 1.0, y - 2)
-      ..cubicTo(50 - d * 3.0, y + 8, 50 - d * 1.8, y + 16, 50 - d * 3.4, 118)
-      ..lineTo(50 - d * 12.6, 118)
-      ..cubicTo(50 - d * 11.6, y + 16, 50 - d * 11, y + 8, 50 - d * 8.6, y - 2)
-      ..close();
-    c.drawPath(ende.shift(const Offset(0.9, 0.9)), Paint()..color = PortraitPainter._schwarz.withValues(alpha: 0.24));
-    _stueck(c, ende, shade(f, -0.08));
-    for (var i = 1; i < 4; i++) {
-      c.drawPath(
-        Path()
-          ..moveTo(50 - d * (1.6 + i * 1.7), y + 3)
-          ..quadraticBezierTo(50 - d * (3.0 + i * 1.9), y + 14, 50 - d * (3.0 + i * 2.2), 116),
-        _stift(shade(f, -0.5).withValues(alpha: 0.35), 0.7),
-      );
+    if (a.gewand.halstuch) {
+      // Halstuch: vorn ein Dreieck, der Knoten sitzt im Nacken.
+      final dreieck = Path()
+        ..moveTo(50 - h - 6, y - 1)
+        ..quadraticBezierTo(50 - h * 0.4, y + 10, 50 + d, y + 16)
+        ..quadraticBezierTo(50 + h * 0.4, y + 10, 50 + h + 6, y - 1)
+        ..close();
+      c.drawPath(dreieck.shift(const Offset(0.6, 1.2)), Paint()..color = PortraitPainter._schwarz.withValues(alpha: 0.24));
+      _stueck(c, dreieck, shade(f, -0.06));
+      for (final s in const [-1.0, 1.0]) {
+        c.drawPath(
+          Path()
+            ..moveTo(50 + s * h * 0.8, y + 2)
+            ..quadraticBezierTo(50 + s * h * 0.3, y + 8, 50 + d, y + 13),
+          _stift(shade(f, -0.5).withValues(alpha: 0.4), 0.8),
+        );
+      }
+    }
+    if (!a.gewand.halstuch) {
+      // Loses Ende vorn, darüber die Schlinge um den Hals.
+      final ende = Path()
+        ..moveTo(50 - d * 1.0, y - 2)
+        ..cubicTo(50 - d * 3.0, y + 8, 50 - d * 1.8, y + 16, 50 - d * 3.4, 118)
+        ..lineTo(50 - d * 12.6, 118)
+        ..cubicTo(50 - d * 11.6, y + 16, 50 - d * 11, y + 8, 50 - d * 8.6, y - 2)
+        ..close();
+      c.drawPath(ende.shift(const Offset(0.9, 0.9)), Paint()..color = PortraitPainter._schwarz.withValues(alpha: 0.24));
+      _stueck(c, ende, shade(f, -0.08));
+      for (var i = 1; i < 4; i++) {
+        c.drawPath(
+          Path()
+            ..moveTo(50 - d * (1.6 + i * 1.7), y + 3)
+            ..quadraticBezierTo(50 - d * (3.0 + i * 1.9), y + 14, 50 - d * (3.0 + i * 2.2), 116),
+          _stift(shade(f, -0.5).withValues(alpha: 0.35), 0.7),
+        );
+      }
     }
     final schlinge = Path()
       ..moveTo(50 - h - 1.6, y - 13.4)

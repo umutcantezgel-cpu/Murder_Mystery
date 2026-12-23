@@ -223,8 +223,13 @@ class PartySitzung extends ChangeNotifier {
     }
   }
 
-  /// Bausteine, die der Erzähler beim letzten Schritt ausgegeben hat.
-  List<String> get erzaehler => spiel.bausteine.sublist(_erzaehlerAb);
+  /// Bausteine, die der Erzähler beim letzten Schritt ausgegeben hat. Kombiniert
+  /// der Tisch selbst, lässt das Resümee Restverdächtige und Lage weg.
+  List<String> get erzaehler {
+    final alle = spiel.bausteine.sublist(_erzaehlerAb);
+    if (!kombinieren || phase != PartyPhase.resuemee) return alle;
+    return [for (final k in alle) if (resuemeeOhneHilfe(k)) k];
+  }
   int _erzaehlerAb = 0;
 
   // ---------------------------------------------------------------------------
@@ -685,7 +690,8 @@ class PartySitzung extends ChangeNotifier {
   /// in Akten mit dem Zusatz `langfassung` und nicht im Druckspiel; das Journal
   /// merkt sie nur bei lang, kurze Abende bleiben bytegleich. [einstimmung]
   /// (Vorgeschichte und Vorstellung, A-063) nur in Akten mit Einstimmung; das
-  /// Journal merkt sie nur, wenn sie an ist.
+  /// Journal merkt sie nur, wenn sie an ist. Mit [kombinieren] zieht der Tisch die
+  /// Schlüsse selbst ([PartySitzung.kombinieren]), nicht im Druckspiel.
   void einrichten({
     required int rollen,
     required String detektiv,
@@ -699,6 +705,7 @@ class PartySitzung extends ChangeNotifier {
     Abendfassung fassung = Abendfassung.kurz,
     bool einstimmung = false,
     bool einfluss = false,
+    bool kombinieren = false,
     @Deprecated('detektivName') String? geburtstagskind,
   }) {
     if (solo && druck) throw ArgumentError('Solo ist kein Druckspiel');
@@ -722,6 +729,9 @@ class PartySitzung extends ChangeNotifier {
     }
     _code = c;
     _solo = solo;
+    _kombinieren = kombinieren && !druck;
+    _handkreuze.clear();
+    _gestrichen.clear();
     // Modell befragung (A-051): Der Detektiv führt eigene Befragungen. Im Druckspiel stehen sie auf
     // seinem Bogen; die App zeigt sie dann nur ([befragungAufPapier]).
     _befragung = befragungsmodell ? BefragungStand(daten.texte, rollen: rollen, mensch: !solo) : null;
@@ -753,6 +763,7 @@ class PartySitzung extends ChangeNotifier {
       if (einstimmung) 'einstimmung': true,
       // „Dein Moment“ nur, wenn er an ist; Stände ohne den Eintrag laufen ohne Schicht.
       if (einfluss) 'einfluss': true,
+      if (_kombinieren) 'kombinieren': true,
     });
     _melde();
     notifyListeners();
@@ -1141,6 +1152,80 @@ class PartySitzung extends ChangeNotifier {
   }
 
   // ---------------------------------------------------------------------------
+  // Ermittlungsbogen: die Tabelle aus der Druckfassung am Bildschirm. Er zählt
+  // für keine Wertung und verrät nie, ob ein Kreuz oder ein Strich stimmt.
+
+  bool _kombinieren = false;
+
+  /// Zieht der Tisch die Schlüsse selbst? Dann nennt das Resümee niemanden, und
+  /// die Kreuze auf dem Bogen setzt der Detektiv von Hand.
+  bool get kombinieren => _kombinieren;
+
+  /// Arten von Funden mit eigener Zeile, in der Reihenfolge des gedruckten Bogens.
+  late final List<String> bogenArten = () {
+    const reihe = ['alibi', 'nebendelikt', 'spaetankunft', 'motiv', 'zusatzindiz', 'fundort', 'schluesselbeweis'];
+    final da = {for (final f in spiel.ermittlung.fakten.values) f.typ};
+    return [for (final t in reihe) if (da.contains(t)) t];
+  }();
+
+  final Set<(String, String)> _handkreuze = {};
+  final Set<String> _gestrichen = {};
+
+  /// Kreuze je Kernperson: aus den sichtbaren Funden, sonst von Hand gesetzt.
+  Map<String, Set<String>> get bogenKreuze => kombinieren
+      ? {for (final p in kernverdaechtige) p: {for (final (wer, art) in _handkreuze) if (wer == p) art}}
+      : bogenFunde;
+
+  /// Die Kreuze, die aus den sichtbaren Funden folgen.
+  @protected
+  Map<String, Set<String>> get bogenFunde => spiel.ermittlung.stand(spiel.sichtbareFakten());
+
+  /// Personen, die der Tisch durchgestrichen hat.
+  Set<String> get bogenGestrichen => Set.unmodifiable(_gestrichen);
+
+  /// Setzt ein Kreuz von Hand oder nimmt es weg (nur mit [kombinieren]).
+  void bogenKreuz(String person, String art) {
+    if (!kombinieren) throw StateError('Die Kreuze kommen aus den Funden');
+    if (!kernverdaechtige.contains(person) || !bogenArten.contains(art)) throw ArgumentError('kein Feld $person, $art');
+    if (!_handkreuze.remove((person, art))) _handkreuze.add((person, art));
+    _merke('kreuz', {'person': person, 'art': art});
+    bogenGeaendert();
+    notifyListeners();
+  }
+
+  /// Streicht eine Person durch oder nimmt sie wieder auf.
+  void bogenStreichen(String person) {
+    if (!kernverdaechtige.contains(person)) throw ArgumentError('$person steht nicht auf dem Bogen');
+    if (!_gestrichen.remove(person)) _gestrichen.add(person);
+    _merke('strich', {'person': person});
+    bogenGeaendert();
+    notifyListeners();
+  }
+
+  /// Für Sitzungen ohne Abendstand (online): nach jedem Eintrag von Hand.
+  @protected
+  void bogenGeaendert() {}
+
+  /// Was von Hand auf dem Bogen steht, für die Ablage eines Online-Geräts.
+  Map<String, Object?> get bogenStand => {
+        'kreuze': [for (final (p, a) in _handkreuze) [p, a]],
+        'striche': [..._gestrichen],
+      };
+
+  /// Liest [bogenStand] zurück; Unbekanntes fällt weg.
+  void bogenStandUebernehmen(Object? stand) {
+    if (stand is! Map) return;
+    final kern = {...kernverdaechtige};
+    for (final k in stand['kreuze'] is List ? stand['kreuze'] as List : const []) {
+      if (k case [final String p, final String a] when kern.contains(p) && bogenArten.contains(a)) _handkreuze.add((p, a));
+    }
+    for (final p in stand['striche'] is List ? stand['striche'] as List : const []) {
+      if (p is String && kern.contains(p)) _gestrichen.add(p);
+    }
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------------------
   // Gruppenwahl (reihum verdeckt; nie eine Stimmenzahl)
 
   final Map<String, bool> _stimmen = {};
@@ -1404,6 +1489,7 @@ class PartySitzung extends ChangeNotifier {
   /// Befehlen `moment` und `nachfrage`; Stände ohne den Eintrag laufen ohne Schicht.
   /// Ebenfalls in Version 3: die Einstimmung (A-063) mit `einrichten {einstimmung:
   /// true}` und dem Befehl `einstimmung`; Stände ohne den Eintrag spielen ohne sie.
+  /// Und der Ermittlungsbogen mit `einrichten {kombinieren: true}`, `kreuz` und `strich`.
   static const abendstandFormat = 'abendstand/3';
 
   /// Formate, die [fortsetzen] noch liest.
@@ -1485,6 +1571,7 @@ class PartySitzung extends ChangeNotifier {
           einstimmung: b['einstimmung'] == true,
           // Stände ohne den Schlüssel (vor abendstand/3 oder ohne Schicht) bleiben ohne „Dein Moment“.
           einfluss: b['einfluss'] == true,
+          kombinieren: b['kombinieren'] == true,
         );
       case 'zeigen':
         zeigeVerdeckt(text('rolle')!);
@@ -1516,6 +1603,10 @@ class PartySitzung extends ChangeNotifier {
         tischruf(Tischruf.values.byName(text('ruf')!), karte: text('karte'));
       case 'fund':
         fundGelesen();
+      case 'kreuz':
+        bogenKreuz(text('person')!, text('art')!);
+      case 'strich':
+        bogenStreichen(text('person')!);
       case 'stimme':
         stimme(text('rolle')!, kooperativ: b['kooperativ'] == true);
       case 'moment':
