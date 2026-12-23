@@ -26,6 +26,10 @@ class Morgensonne {
   late final bool _stadt = scene.map.bauten.isNotEmpty;
   late final bool _truebe = _stadt && const {'fog', 'rain', 'snow'}.contains(scene.scenario.theme.weather);
 
+  /// Liegt Schnee, ist die Karte schon hell: Dann nimmt [_schneelicht] erst zurück, was die Sonne
+  /// danach aufhellt. Die Stadt hat dafür ihr eigenes, trübes Licht.
+  late final bool _schnee = !_stadt && scene.scenario.theme.verschneit;
+
   /// Schattenfläche in Bodenkoordinaten (Kacheln), alles in einem Stück.
   final Path _schatten;
   final Path _innen;
@@ -137,10 +141,8 @@ class Morgensonne {
     // Der Schatten ist ohnehin weich.
     return _alsBild(feld, 0.6, _maleBoden);
   }();
-  late final (Image, Rect, double)? _freiBild = () {
-    final feld = _hausFeld;
-    return _alsBild(feld, 1, (c) => c.drawPath(_frei, Paint()..color = _dodge));
-  }();
+  late final _freiBild = _flaeche(_dodge), _deckelBild = _flaeche(_schneeHell);
+  (Image, Rect, double)? _flaeche(Color farbe) => _alsBild(_hausFeld, 1, (c) => c.drawPath(_frei, Paint()..color = farbe));
 
   void dispose() {
     for (final b in _bilder) {
@@ -150,10 +152,26 @@ class Morgensonne {
 
   /// Schatten auf dem Boden, unter allen Dingen (Welt-Bildkoordinaten).
   void boden(Canvas c) {
+    if (_schnee) _schneelicht(c);
     if (Schonung.an) {
       if (_bodenBild case final b?) return _legen(c, b, BlendMode.multiply);
     }
     _maleBoden(c);
+  }
+
+  /// Schnee am Morgen: kühles Blaugrau, in das die tiefe Sonne breite Streifen von Rosa bis Gold
+  /// legt. Ohne das brennt [belichten] ihn zu einer weißen Fläche aus.
+  void _schneelicht(Canvas c) {
+    const kuehl = Color(0xFFA8B4CC), warm = Color(0xFFD6BBB0);
+    c.save();
+    Iso.applyGround(c);
+    c.drawPath(
+      _innen,
+      Paint()
+        ..blendMode = BlendMode.multiply
+        ..shader = Gradient.linear(Offset.zero, const Offset(5, -7), const [kuehl, warm, kuehl], const [0, 0.5, 1], TileMode.mirror),
+    );
+    c.restore();
   }
 
   void _maleBoden(Canvas c) {
@@ -165,7 +183,11 @@ class Morgensonne {
       Paint()
         ..blendMode = BlendMode.multiply
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.05)
-        ..color = _truebe ? const Color(0xFFBAC0CE) : const Color(0xFF6C7596),
+        ..color = _truebe
+            ? const Color(0xFFBAC0CE)
+            : _schnee
+            ? const Color(0xFF8A96C6)
+            : const Color(0xFF6C7596),
     );
     c.restore();
   }
@@ -181,7 +203,12 @@ class Morgensonne {
       ? const Color(0xFF2E3033)
       : _stadt
       ? const Color(0xFF453C2B)
+      : _schnee
+      ? const Color(0xFF3E352B)
       : const Color(0xFF685D47);
+
+  /// Heller wird im Schnee nichts: So behalten auch verschneite Mauern und Büsche ihre Zeichnung.
+  static const _schneeHell = Color(0xFFECE6EA);
 
   /// Alles außer den Innenräumen samt ihren hinteren Wänden, in Welt-
   /// Bildkoordinaten: Drinnen kommt die Sonne nicht an.
@@ -212,14 +239,19 @@ class Morgensonne {
   /// Belichtung im Freien: hebt die dunklen Farben der Karte an, die Lichter
   /// wärmer.
   void belichten(Canvas c, Rect view) {
+    _imFreien(c, view, BlendMode.colorDodge, _dodge, () => _freiBild);
+    if (_schnee) _imFreien(c, view, BlendMode.darken, _schneeHell, () => _deckelBild);
+  }
+
+  void _imFreien(Canvas c, Rect view, BlendMode art, Color farbe, (Image, Rect, double)? Function() alsBild) {
     if (Schonung.an) {
-      if (_freiBild case final b?) {
+      if (alsBild() case final b?) {
         final innen = Rect.fromLTWH(b.$2.left, b.$2.top, b.$1.width / b.$3, b.$1.height / b.$3);
-        if (innen.overlaps(view)) _legen(c, b, BlendMode.colorDodge);
+        if (innen.overlaps(view)) _legen(c, b, art);
         final p = Paint()
-          ..blendMode = BlendMode.colorDodge
+          ..blendMode = art
           ..isAntiAlias = false
-          ..color = _dodge;
+          ..color = farbe;
         for (final r in [
           Rect.fromLTRB(view.left, view.top, view.right, math.min(view.bottom, innen.top)),
           Rect.fromLTRB(view.left, math.max(view.top, innen.bottom), view.right, view.bottom),
@@ -236,8 +268,8 @@ class Morgensonne {
     c.drawRect(
       view,
       Paint()
-        ..blendMode = BlendMode.colorDodge
-        ..color = _dodge,
+        ..blendMode = art
+        ..color = farbe,
     );
     c.restore();
   }
@@ -256,7 +288,7 @@ class Morgensonne {
       final breit = 46 + h * 70, y0 = i * abstand + h * 120;
       final k = (0.11 + 0.06 * h) * (0.75 + 0.25 * math.sin(t * 0.23 + i * 1.7));
       final a = Offset(view.left, view.left * neigung + y0), b = Offset(view.right, view.right * neigung + y0);
-      const sonne = Color(0xFFFFDFA0);
+      final sonne = _schnee ? const Color(0xFFFFC080) : const Color(0xFFFFDFA0);
       p.shader = Gradient.linear(
         a,
         a + Offset(-neigung, 1) / math.sqrt(1 + neigung * neigung) * breit,
