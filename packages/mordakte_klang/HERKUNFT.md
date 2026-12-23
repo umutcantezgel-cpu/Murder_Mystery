@@ -172,6 +172,12 @@ Die acht Folgen des Nachtradios (`assets/klang/stimme/nachtradio_<nr>/`) sind au
 dem Drehbuch `werkstatt/nachtradio.txt` gemischt (`werkstatt/sendung.py`):
 Musik und Geräusche von hier, Stimmen wie unter „Stimmen“ beschrieben.
 
+Die Fallwand spielt mit (`griffe.dart`, `lib/klang/wandton.dart`): der Faden als
+gerechnete Saite (`taste_faden_*`, `quelle_faden`), dazu `nadelstich`, `zettel`,
+`faden_ab` und `faden_reisst`. Die Töne der Karten ergeben das Motiv des Spiels.
+Der Bergbahnhof (`szenen_bahnhof.dart`): Triebwagen, Seilbahn, Gong, Telefon, eine
+Gans und drei Hühner, alles gerechnet, kein Tier und keine Maschine aufgenommen.
+
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
 `werkstatt/film.py`; Stimme und Lizenz sind dieselben wie beim Erzähler.

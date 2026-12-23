@@ -7,7 +7,7 @@ import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 import 'rubylied.dart';
-import 'szenen.dart' show grammophonSeite;
+import 'szenen.dart' show bahnhofsuhr, gansImKasten, grammophonSeite, seilradSummt;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
@@ -45,6 +45,9 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_kurbel': quelleKurbel,
   'quelle_puls': quellePuls,
   'quelle_faden': quelleFaden,
+  'quelle_seilrad': seilradSummt,
+  'quelle_gans': gansImKasten,
+  'quelle_bahnhofsuhr': bahnhofsuhr,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

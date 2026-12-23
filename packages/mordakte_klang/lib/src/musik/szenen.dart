@@ -8,6 +8,7 @@ import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, cele
 import 'pult.dart';
 import 'rubylied.dart';
 
+part 'szenen_bahnhof.dart';
 part 'szenen_reise.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
@@ -136,6 +137,20 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_strophefern': (_strophefern, -23),
   'szene_strassenchor': (_strassenchor, -20),
   'szene_klatschen': (_klatschen, -21),
+  'szene_triebwagen': (_triebwagen, -22),
+  'szene_triebwagenan': (_triebwagenAn, -21),
+  'szene_bahnhofsgong': (_bahnhofsgong, -22),
+  'szene_lautsprecher': (_lautsprecher, -26),
+  'szene_gloeckchenfort': (_gloeckchenfort, -24),
+  'szene_seilrad': (_seilrad, -21),
+  'szene_seilhalt': (_seilhalt, -20),
+  'szene_dreimal': (_dreimal, -22),
+  'szene_dreimalzurueck': (_dreimalzurueck, -25),
+  'szene_streckentelefon': (_streckentelefon, -22),
+  'szene_gansimkasten': (_gansImKasten, -23),
+  'szene_gans': (_gans, -20),
+  'szene_huehner': (_huehner, -24),
+  'szene_scheit': (_scheit, -26),
 };
 
 int _n(double s) => (s * musikRate).round();
