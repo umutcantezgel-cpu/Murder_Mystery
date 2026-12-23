@@ -7,14 +7,17 @@ import '../klang/geschichte.dart' show Kapitelton;
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
-import '../party/gespraechsbuehne.dart' show Bauchbinde, Gespraechsbuehne;
+import '../party/gespraechsbuehne.dart' show Bauchbinde;
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart';
 import 'bausteine.dart';
 import 'beweishand.dart';
 import 'fenster.dart';
+import 'gemeinsam/runde.dart';
+import 'gemeinsam/teile.dart';
 import 'kapitel.dart';
+import 'lampe.dart';
 import 'stand.dart';
 import 'wand.dart' show Herkunft, herkunftVon;
 
@@ -22,7 +25,7 @@ import 'wand.dart' show Herkunft, herkunftVon;
 /// ins Gesicht: Beim Satz, der nicht stimmt, weicht der Blick kurz aus. Belegen muss man es trotzdem:
 /// Der Beweis kommt aus der Hand direkt auf den Satz.
 class VerhoerFenster extends StatefulWidget {
-  const VerhoerFenster({super.key, required this.stand, required this.verhoer, required this.sprecher, this.leute, this.stimme, required this.onNachhaken, required this.onWidersprechen, this.onBeleg, required this.onZu});
+  const VerhoerFenster({super.key, required this.stand, required this.verhoer, required this.sprecher, this.leute, this.stimme, required this.onNachhaken, required this.onWidersprechen, this.onBeleg, this.mit = const [], this.onHalten, required this.onZu});
   final ErmittlungsStand stand;
   final Verhoer verhoer;
   final Sprecher sprecher;
@@ -34,6 +37,10 @@ class VerhoerFenster extends StatefulWidget {
   /// [onWidersprechen] sucht den Beweis erst noch, [onBeleg] hat ihn schon.
   final void Function(int satz) onNachhaken, onWidersprechen;
   final void Function(int satz, String fakt)? onBeleg;
+
+  /// Wer aus der Runde mit am Tisch sitzt. [onHalten] zeigt ihnen die eigene Karte und den Satz darunter.
+  final List<Mitspieler> mit;
+  final void Function(String? fakt, int? satz)? onHalten;
   final VoidCallback onZu;
 
   @override
@@ -48,7 +55,7 @@ PortraitStimmung verhoerStimmung(ErmittlungsStand stand, Verhoer v) {
   return PortraitStimmung.misstrauisch;
 }
 
-class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStateMixin {
+class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProviderStateMixin {
   int? _satz, _klingt;
   int _zucken = 0;
   final _bemerkt = <int>{};
@@ -84,7 +91,6 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
 
   // --- Die Karte in der Hand ---------------------------------------------------------
 
-  late final _lampe = AnimationController(vsync: this, duration: const Duration(milliseconds: 5600));
   late final _flug = AnimationController(vsync: this)..addListener(_fliege);
   late final Map<String, Herkunft> _herkunft = herkunftVon(widget.stand.kapitel);
   final _blick = ValueNotifier<Offset?>(null);
@@ -101,17 +107,18 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
   Offset _lokal(Offset global) => (context.findRenderObject()! as RenderBox).globalToLocal(global);
 
   void _hebe(String id, Offset finger, Offset mitte) {
-    if (_gibt) return;
+    if (_gibt || !mounted) return;
     _flug.stop();
     _von = _lokal(mitte);
     _griff = _von - _lokal(finger);
     _ort.value = (mitte: _von, neigung: 0, groesse: 1.05);
     Haptics.light();
     setState(() => _gezogen = id);
+    widget.onHalten?.call(id, null);
   }
 
   void _ziehe(Offset finger, Offset delta) {
-    if (_gezogen == null || _gibt) return;
+    if (_gezogen == null || _gibt || !mounted) return;
     final wo = _lokal(finger);
     _ort.value = (mitte: wo + _griff, neigung: (_ort.value.neigung * 0.8 + delta.dx * 0.012).clamp(-0.28, 0.28), groesse: 1.05);
     final d = wo - _gesicht;
@@ -121,6 +128,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
     if (ueber == _ueber) return;
     if (ueber != null) Haptics.selection();
     setState(() => _ueber = ueber);
+    widget.onHalten?.call(_gezogen, ueber);
   }
 
   int? _satzUnter(Offset global) {
@@ -132,10 +140,13 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
   }
 
   void _lassLos(Velocity v) {
-    if (_gezogen == null || _gibt) return;
+    if (_gezogen == null || _gibt || !mounted) return;
     _blick.value = null;
     final i = _ueber;
-    if (i == null) return _fliegeNach(_von, 260);
+    if (i == null) {
+      widget.onHalten?.call(_karte, null);
+      return _fliegeNach(_von, 260);
+    }
     _knalle(i);
   }
 
@@ -175,16 +186,9 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    MBewegung.ruhig(context) ? _lampe.stop() : _lampe.repeat();
-  }
-
-  @override
   void dispose() {
     _regung?.cancel();
     _schluss?.cancel();
-    _lampe.dispose();
     _flug.dispose();
     _blick.dispose();
     _ort.dispose();
@@ -230,7 +234,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
                   child: LebendesPortrait(look: look, size: figur, stimmung: verhoerStimmung(widget.stand, v), spricht: _klingt != null, zucken: _zucken, schaut: _blick, kante: farbe, accent: farbe),
                 ),
               ),
-              IgnorePointer(child: RepaintBoundary(child: CustomPaint(painter: _Lampe(_lampe, x: x, gesicht: _gesicht.dy, weite: figur, breit: breit, oben: rand.top, dunkel: Color.lerp(f.grund, Colors.black, 0.45)!, unruhig: st.geduld * 3 <= v.geduld)))),
+              Verhoerlampe(x: x, gesicht: _gesicht.dy, weite: figur, unruhig: st.geduld * 3 <= v.geduld),
               Positioned(
                 left: breit ? 56 : MMass.s20,
                 top: rand.top + (breit ? MMass.s32 : MMass.s16),
@@ -290,6 +294,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
                                   gewaehlt: satz == i,
                                   getroffen: _ueber == i,
                                   wartet: _gezogen != null,
+                                  andere: [for (final m in widget.mit) if (m.karte?.satz == i) m],
                                   breit: breit,
                                   onTap: () => _hoere(i, b),
                                 ),
@@ -350,16 +355,25 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
                     mass: mass,
                     gewaehlt: _karte,
                     gezogen: _gezogen,
-                    onTippen: (id) {
-                      Klang.instanz.spiele('karte', laut: 0.4);
-                      setState(() => _karte = _karte == id ? null : id);
-                    },
+                    onTippen: _nimm,
                     onHeben: _hebe,
                     onZiehen: _ziehe,
                     onLassen: _lassLos,
                   ),
                 ),
               ),
+              if (widget.mit.isNotEmpty)
+                Positioned(
+                  right: breit ? MMass.s32 : MMass.s12,
+                  top: rand.top + (breit ? 96 : 124),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final m in widget.mit) Beisitzer(m, stand: widget.stand, herkunft: _herkunft, sprecher: widget.leute ?? (_) => null, breit: breit, onNimm: (id) => _karte == id ? null : _nimm(id)),
+                    ],
+                  ),
+                ),
               if (_gezogen case final id? when widget.stand.fakt(id) != null)
                 IgnorePointer(
                   child: ValueListenableBuilder(
@@ -382,6 +396,13 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
         },
       ),
     );
+  }
+
+  /// Holt eine Karte nach vorn oder legt sie zurück.
+  void _nimm(String id) {
+    Klang.instanz.spiele('karte', laut: 0.4);
+    setState(() => _karte = _karte == id ? null : id);
+    widget.onHalten?.call(_karte, null);
   }
 
   /// Karte und Satz sind gewählt: Sie fliegt aus der Hand hinauf.
@@ -464,7 +485,7 @@ extension on String {
 
 /// Ein Satz im Verhör: antippen lässt ihn sprechen, ein Beweis darauf widerspricht ihm.
 class Satzstreifen extends StatelessWidget {
-  const Satzstreifen({super.key, required this.text, this.unter, required this.farbe, required this.klingt, required this.gewaehlt, required this.getroffen, required this.wartet, required this.breit, required this.onTap});
+  const Satzstreifen({super.key, required this.text, this.unter, required this.farbe, required this.klingt, required this.gewaehlt, required this.getroffen, required this.wartet, this.andere = const [], required this.breit, required this.onTap});
   final String text;
   final String? unter;
 
@@ -474,6 +495,9 @@ class Satzstreifen extends StatelessWidget {
 
   /// Eine Karte schwebt darüber; [wartet], solange überhaupt eine unterwegs ist.
   final bool getroffen, wartet;
+
+  /// Wer aus der Runde gerade eine Karte über diesen Satz hält.
+  final List<Mitspieler> andere;
   final bool breit;
   final VoidCallback onTap;
 
@@ -493,7 +517,7 @@ class Satzstreifen extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: ShapeDecoration(
             color: getroffen ? f.signal : Color.lerp(f.flaecheHoch, farbe, gewaehlt ? 0.34 : 0.1)!.withValues(alpha: 0.95),
-            shape: MSchraege(schraege: breit ? 18 : 13, side: BorderSide(color: getroffen ? f.signalAuf : (gewaehlt ? farbe : Colors.white.withValues(alpha: wartet ? 0.5 : 0.16)), width: getroffen || gewaehlt ? 2 : 1)),
+            shape: MSchraege(schraege: breit ? 18 : 13, side: BorderSide(color: getroffen ? f.signalAuf : (andere.isNotEmpty ? rundenFarbe(andere.first.farbe) : gewaehlt ? farbe : Colors.white.withValues(alpha: wartet ? 0.5 : 0.16)), width: getroffen || gewaehlt || andere.isNotEmpty ? 2 : 1)),
             shadows: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: getroffen ? 22 : 10, offset: const Offset(0, 6))],
           ),
           child: Material(
@@ -522,6 +546,7 @@ class Satzstreifen extends StatelessWidget {
                         ),
                       ),
                     ),
+                    for (final m in andere) Padding(padding: EdgeInsets.only(right: breit ? 26 : 18), child: RundenBild(look: m.look, farbe: m.farbe, groesse: breit ? 40 : 32)),
                   ],
                 ),
               ),
@@ -533,67 +558,54 @@ class Satzstreifen extends StatelessWidget {
   }
 }
 
-/// Die Lampe über dem Tisch: Sie pendelt ein wenig, um das Gesicht herum ist es dunkel. Reißt der
-/// Geduldsfaden bald, flackert sie.
-class _Lampe extends CustomPainter {
-  _Lampe(this.t, {required this.x, required this.gesicht, required this.weite, required this.breit, required this.oben, required this.dunkel, required this.unruhig}) : super(repaint: t);
-  final Animation<double> t;
-  final double x, gesicht, weite, oben;
-  final bool breit, unruhig;
-  final Color dunkel;
+/// Jemand aus der Runde sitzt mit im Verhör. Hält die Person einen Beweis hoch, liegt er neben ihr;
+/// antippen nimmt dieselbe Karte in die eigene Hand.
+class Beisitzer extends StatelessWidget {
+  const Beisitzer(this.wer, {super.key, required this.stand, required this.herkunft, required this.sprecher, required this.breit, required this.onNimm});
+  final Mitspieler wer;
+  final ErmittlungsStand stand;
+  final Map<String, Herkunft> herkunft;
+  final Sprecher? Function(String wer) sprecher;
+  final bool breit;
+  final ValueChanged<String> onNimm;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final winkel = math.sin(t.value * 2 * math.pi) * 0.034;
-    final zittern = unruhig && math.sin(t.value * 97) + math.sin(t.value * 251) > 1.25 ? 0.45 : 1.0;
-    const warm = Color(0xFFFFE2A8);
-    final b = breit ? 168.0 : 96.0, hut = b * 0.4, tief = oben + (breit ? 44.0 : 6.0);
-    // Ringsum fällt das Licht ab; der helle Fleck wandert mit der Lampe.
-    final mitte = Offset(x - math.sin(winkel) * gesicht, gesicht);
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = RadialGradient(colors: [dunkel.withValues(alpha: 0.1 + 0.3 * (1 - zittern)), dunkel.withValues(alpha: 0.3), dunkel.withValues(alpha: 0.86)], stops: const [0, 0.5, 1]).createShader(Rect.fromCircle(center: mitte, radius: weite * (breit ? 0.95 : 0.8))),
+  Widget build(BuildContext context) {
+    final fakt = switch (wer.karte) { null => null, final k => stand.fakt(k.fakt) };
+    final l = L.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedSwitcher(
+            duration: MBewegung.normal(context),
+            switchInCurve: Curves.easeOutBack,
+            transitionBuilder: (kind, a) => FadeTransition(opacity: a.drive(CurveTween(curve: const Interval(0, 0.5))), child: SlideTransition(position: a.drive(Tween(begin: const Offset(0.5, 0), end: Offset.zero)), child: kind)),
+            child: fakt == null
+                ? const SizedBox.shrink()
+                : Semantics(
+                    key: ValueKey(fakt.id),
+                    button: true,
+                    label: l.gemeinsam_zeigt(wer.name, fakt.titel),
+                    excludeSemantics: true,
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(
+                        key: ValueKey('nimm-${fakt.id}'),
+                        onTap: () => onNimm(fakt.id),
+                        child: Transform.rotate(angle: -0.07, child: Handkarte(fakt, stand: stand, herkunft: herkunft, sprecher: sprecher, mass: breit ? 0.72 : 0.46, hell: true)),
+                      ),
+                    ),
+                  ),
+          ),
+          const SizedBox(width: MMass.s8),
+          Semantics(label: wer.name, excludeSemantics: true, child: RundenBild(look: wer.look, farbe: wer.farbe, groesse: breit ? 60 : 44, zeichen: fakt == null ? null : Icons.pan_tool_alt_rounded)),
+        ],
+      ),
     );
-    canvas
-      ..save()
-      ..translate(x, 0)
-      ..rotate(winkel);
-    final lang = gesicht + weite * 0.62;
-    for (var i = 0; i < 4; i++) {
-      final fuss = weite * (0.3 + 0.075 * i);
-      canvas.drawPath(
-        Path()
-          ..moveTo(-b * 0.4, tief + hut)
-          ..lineTo(b * 0.4, tief + hut)
-          ..lineTo(fuss, lang)
-          ..lineTo(-fuss, lang)
-          ..close(),
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [warm.withValues(alpha: 0.13 * zittern), warm.withValues(alpha: 0.035 * zittern), warm.withValues(alpha: 0)], stops: const [0, 0.6, 1]).createShader(Rect.fromLTRB(-fuss, tief + hut, fuss, lang)),
-      );
-    }
-    canvas.drawLine(const Offset(0, -60), Offset(0, tief), Paint()..color = const Color(0xFF16110E)..strokeWidth = 3);
-    final birne = Offset(0, tief + hut);
-    canvas
-      ..drawOval(Rect.fromCenter(center: birne, width: b * 1.5, height: b * 0.7), Paint()..shader = RadialGradient(colors: [warm.withValues(alpha: 0.6 * zittern), warm.withValues(alpha: 0)]).createShader(Rect.fromCenter(center: birne, width: b * 1.5, height: b * 0.7)))
-      ..drawOval(Rect.fromCenter(center: birne, width: b * 0.34, height: b * 0.24), Paint()..color = Color.lerp(const Color(0xFF6B5532), Colors.white, zittern)!);
-    final schirm = Path()
-      ..moveTo(-b * 0.12, tief)
-      ..lineTo(b * 0.12, tief)
-      ..quadraticBezierTo(b * 0.2, tief + hut * 0.55, b * 0.5, tief + hut)
-      ..lineTo(-b * 0.5, tief + hut)
-      ..quadraticBezierTo(-b * 0.2, tief + hut * 0.55, -b * 0.12, tief)
-      ..close();
-    canvas
-      ..drawPath(schirm, Paint()..shader = const LinearGradient(colors: [Color(0xFF17231F), Color(0xFF3E5A50), Color(0xFF1B2925)], stops: [0, 0.35, 1]).createShader(Rect.fromLTRB(-b / 2, tief, b / 2, tief + hut)))
-      ..drawLine(Offset(-b * 0.5, tief + hut), Offset(b * 0.5, tief + hut), Paint()..color = warm.withValues(alpha: 0.75 * zittern)..strokeWidth = 2.4)
-      ..restore();
   }
-
-  @override
-  bool shouldRepaint(_Lampe alt) => alt.x != x || alt.gesicht != gesicht || alt.weite != weite || alt.unruhig != unruhig || alt.dunkel != dunkel;
 }
 
 /// Der Augenblick, in dem ein Satz platzt: Er steht groß da, wird durchgestrichen, der Beleg
@@ -710,8 +722,26 @@ class _WiderlegtMomentState extends State<WiderlegtMoment> with SingleTickerProv
           child: Transform.translate(
             offset: Offset(nach, nach * 0.4),
             child: MFilmszene(
+              bild: const Verhoerlampe.dahinter(),
               onTippen: _weiter,
-              figuren: Gespraechsbuehne(sprecher: widget.sprecher.look, farbe: f.signal, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch),
+              figuren: ExcludeSemantics(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    // Wer verhört wird, bleibt sitzen, wo die Lampe hängt.
+                    final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          left: box.maxWidth * (breit ? Verhoerlampe.mitteBreit : 0.5) - gross / 2,
+                          bottom: 0,
+                          child: LebendesPortrait(look: widget.sprecher.look, size: gross, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch, kante: f.signal, accent: f.signal),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
               text: texte,
               aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
             ),
