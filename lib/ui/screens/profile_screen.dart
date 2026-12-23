@@ -15,6 +15,7 @@ import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
 import '../../klang/klang.dart';
+import '../../klang/klangtext.dart';
 import '../../klang/plattenkiste.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
@@ -169,6 +170,7 @@ class _Tonregler extends StatelessWidget {
                 k.spiele('knopf');
               }),
               regler(l.ton_atmosphaere, atmosphaere, (v) => k.setzeLautstaerke(atmosphaere: v), () => k.setzeLautstaerke(speichern: true)),
+              const KlangtextSchalter(),
             ],
           ),
         );

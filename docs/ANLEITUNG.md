@@ -740,6 +740,8 @@ Netz.
   Detektei.
 - **Lautstärke:** Im Profil unter **Ton** stellst du Musik, Erzähler, Geräusche und Atmosphäre einzeln ein. Der
   Schalter daneben macht alles still. Dann läuft auch deine eigene Musik aus einer anderen App weiter.
+- **Geräusche als Text:** Hörst du schlecht oder spielst ohne Ton, schalte unter **Ton** die Zeile **Geräusche als
+  Text zeigen** ein. Dann steht unten im Bild, wenn es klopft oder die Turmuhr schlägt.
 
 ### Klangpult für den Abend auf Papier
 

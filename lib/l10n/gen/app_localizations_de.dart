@@ -3457,6 +3457,37 @@ class LDe extends L {
   String get ton_atmosphaere => 'Atmosphäre';
 
   @override
+  String get ton_als_text => 'Geräusche als Text zeigen';
+
+  @override
+  String klangtext(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'donner': 'Donner grollt',
+      'klopfen': 'Es klopft',
+      'telefon': 'Das Telefon klingelt',
+      'turmglocke': 'Die Turmuhr schlägt',
+      'streichholz': 'Ein Streichholz zischt',
+      'wecker': 'Der Wecker klingelt',
+      'fern_kauz': 'Ein Käuzchen ruft',
+      'fern_hund': 'In der Ferne bellt ein Hund',
+      'fern_knarz': 'Holz knarrt',
+      'fern_schritte': 'Schritte im Stock darüber',
+      'fern_tuer': 'Irgendwo fällt eine Tür ins Schloss',
+      'fern_kette': 'Eine Kette rasselt',
+      'fern_laden': 'Ein Fensterladen klappert',
+      'fern_heizung': 'Die Heizung klopft',
+      'fern_auto': 'Draußen fährt ein Wagen vorbei',
+      'fern_bahn': 'Die Straßenbahn klingelt',
+      'fern_pfiff': 'Die Lokomotive pfeift',
+      'fern_weiche': 'Der Zug poltert über eine Weiche',
+      'fern_windspiel': 'Ein Windspiel klingt',
+      'fern_kamel': 'Ein Kamel beschwert sich',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get erzaehltiefe_titel => 'Gespräche mit Zeugen';
 
   @override

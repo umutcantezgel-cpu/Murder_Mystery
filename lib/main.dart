@@ -9,6 +9,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'app/app.dart';
 import 'app/app_state.dart';
 import 'app/router.dart';
+import 'klang/klangtext.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
@@ -52,7 +53,7 @@ Future<void> main() async {
   final autoplay = _query['autoplay'];
   final speed = double.tryParse(_query['speed'] ?? '') ?? 1;
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
-  runApp(MordakteApp(app: app, initialLocation: initial));
+  runApp(KlangUntertitel(child: MordakteApp(app: app, initialLocation: initial)));
 }
 
 /// Die OFL-Lizenzen der neuen Schriften und die Quelle der Erzählerstimme
