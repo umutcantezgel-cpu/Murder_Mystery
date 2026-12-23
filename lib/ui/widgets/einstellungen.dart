@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../app/protokoll.dart' if (dart.library.js_interop) '../../app/protokoll_web.dart';
 import '../../app/rechner.dart';
 import '../../klang/klang.dart';
 import '../../klang/klangtext.dart';
@@ -109,7 +110,10 @@ class KlareSchriftSchalter extends StatelessWidget {
 
 /// Bildschirm auf Papier: Vollbild (nur am Rechner), weniger Bewegung, Größe der Oberfläche und die Tasten.
 class BildschirmEinstellungen extends StatelessWidget {
-  const BildschirmEinstellungen({super.key});
+  const BildschirmEinstellungen({super.key, this.protokoll = false});
+
+  /// Zeigt am Rechner unten den Weg zum Fehlerprotokoll. Nur im Profil: In der Pause wäre es im Weg.
+  final bool protokoll;
 
   @override
   Widget build(BuildContext context) {
@@ -182,6 +186,20 @@ class BildschirmEinstellungen extends StatelessWidget {
                     ],
                   ),
                 ),
+            ],
+            if (protokoll && Rechner.aktiv) ...[
+              const SizedBox(height: MMass.s12),
+              Text(l.protokoll_text, style: MPapierSchrift.text.copyWith(fontSize: 15, color: MRoh.tinteLeise)),
+              const SizedBox(height: MMass.s8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: MKnopf(
+                  text: l.protokoll_zeigen,
+                  art: MKnopfArt.zweit,
+                  icon: Icons.folder_open_rounded,
+                  onPressed: () => unawaited(Protokoll.zeigen()),
+                ),
+              ),
             ],
           ],
         );

@@ -5628,4 +5628,30 @@ class LEn extends L {
   @override
   String get druck_spielleitungsheft_hinweis =>
       'For the person reading aloud: every text to read out and how the table is run. The solution isn\'t in it.';
+
+  @override
+  String get teilen_rechner_titel => 'Your final report';
+
+  @override
+  String teilen_rechner_bild(String ordner) {
+    return 'The picture is in the folder “$ordner”.';
+  }
+
+  @override
+  String get teilen_rechner_text =>
+      'The text for it has been copied. Just paste it into your group.';
+
+  @override
+  String get teilen_rechner_oeffnen => 'Open picture';
+
+  @override
+  String get fehler_blatt =>
+      'Something went wrong here. Go back or restart the game. An evening in progress stays saved.';
+
+  @override
+  String get protokoll_text =>
+      'Is something not working? The error log helps to find the cause. It stays on this computer until you send it to someone.';
+
+  @override
+  String get protokoll_zeigen => 'Show log';
 }

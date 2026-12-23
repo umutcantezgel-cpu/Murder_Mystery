@@ -1,0 +1,17 @@
+Title: Mordakte is out now
+Subtitle: Eight cases, free, for one detective or many
+Summary: The agency is open. Pick a case and find out who did it before morning.
+
+The agency is open. There are eight cases on the desk: a castle cellar, a manor house in a thunderstorm, a train nobody can leave, a motel ahead of a hurricane, a television studio, an allotment garden, a tomb in the desert and a vault.
+
+[h2]Where to start[/h2]
+[list]
+[*][b]New here?[/b] “Your first case” on the home screen takes you to the castle cellar and shows you everything along the way.
+[*][b]Straight in with friends?[/b] Start a “New evening”, choose how many you are and show the QR code.
+[*][b]Solved a case?[/b] Who did it changes from evening to evening.
+[/list]
+
+[h2]Something not working?[/h2]
+Tell us in the discussions what you were doing. In your profile, under “Display”, there is a button called “Show log”. The file in there helps us find the cause.
+
+Enjoy the investigation.

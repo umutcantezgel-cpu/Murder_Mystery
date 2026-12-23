@@ -5017,5 +5017,19 @@
   "druck_spielleitungsheft_hinweis": "Für die Person, die vorliest: alle Texte zum Vorlesen und der Ablauf am Tisch. Die Lösung steht nicht darin.",
   "@druck_spielleitungsheft_hinweis": {
     "description": "Hinweis über dem Spielleitungsheft eines Abends am Bildschirm, in Akten ohne Befragungen."
-  }
+  },
+  "teilen_rechner_titel": "Euer Abschlussbericht",
+  "teilen_rechner_bild": "Das Bild liegt im Ordner „{ordner}“.",
+  "@teilen_rechner_bild": {
+    "placeholders": {
+      "ordner": {
+        "type": "String"
+      }
+    }
+  },
+  "teilen_rechner_text": "Der Text dazu ist kopiert. Füge ihn einfach in eure Gruppe ein.",
+  "teilen_rechner_oeffnen": "Bild öffnen",
+  "fehler_blatt": "Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.",
+  "protokoll_text": "Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.",
+  "protokoll_zeigen": "Protokoll zeigen"
 }

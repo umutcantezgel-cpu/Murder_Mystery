@@ -9660,6 +9660,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Für die Person, die vorliest: alle Texte zum Vorlesen und der Ablauf am Tisch. Die Lösung steht nicht darin.'**
   String get druck_spielleitungsheft_hinweis;
+
+  /// No description provided for @teilen_rechner_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Euer Abschlussbericht'**
+  String get teilen_rechner_titel;
+
+  /// No description provided for @teilen_rechner_bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild liegt im Ordner „{ordner}“.'**
+  String teilen_rechner_bild(String ordner);
+
+  /// No description provided for @teilen_rechner_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Text dazu ist kopiert. Füge ihn einfach in eure Gruppe ein.'**
+  String get teilen_rechner_text;
+
+  /// No description provided for @teilen_rechner_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild öffnen'**
+  String get teilen_rechner_oeffnen;
+
+  /// No description provided for @fehler_blatt.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.'**
+  String get fehler_blatt;
+
+  /// No description provided for @protokoll_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.'**
+  String get protokoll_text;
+
+  /// No description provided for @protokoll_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Protokoll zeigen'**
+  String get protokoll_zeigen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

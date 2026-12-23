@@ -28,8 +28,9 @@ Directory? _downloads() {
 
 /// Schreibt [bytes] unter [name] nach „Downloads“ und öffnet die Datei. Gibt es
 /// den Namen schon, bekommt die neue eine Nummer; nichts wird überschrieben.
+/// Mit [oeffnen] `false` bleibt das Spiel im Vordergrund (siehe [dateiOeffnen]).
 /// Liefert den Pfad oder `null`, wenn das Schreiben scheitert.
-Future<String?> dateiAblegen(String name, Uint8List bytes) async {
+Future<String?> dateiAblegen(String name, Uint8List bytes, {bool oeffnen = true}) async {
   try {
     final ordner = _downloads();
     if (ordner == null) return null;
@@ -40,7 +41,7 @@ Future<String?> dateiAblegen(String name, Uint8List bytes) async {
       datei = File('${ordner.path}${Platform.pathSeparator}$stamm ($i)$endung');
     }
     await datei.writeAsBytes(bytes, flush: true);
-    await _oeffnen(datei.path);
+    if (oeffnen) await dateiOeffnen(datei.path);
     return datei.path;
   } catch (e) {
     debugPrint('DATEI ablegen fehler $e');
@@ -48,7 +49,8 @@ Future<String?> dateiAblegen(String name, Uint8List bytes) async {
   }
 }
 
-Future<void> _oeffnen(String pfad) async {
+/// Zeigt eine abgelegte Datei im Programm des Systems.
+Future<void> dateiOeffnen(String pfad) async {
   try {
     final (befehl, werte) = Platform.isWindows
         ? ('explorer.exe', [pfad])

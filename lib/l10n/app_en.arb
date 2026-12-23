@@ -1592,5 +1592,12 @@
   "druckspiel_fall_neu": "Draw a new case",
   "abend_druck_papier_hinweis": "You play this evening entirely on paper; the app doesn't accompany it. Set the number of people and the detective in the print folder, where the PDFs are made.",
   "ermittler_er": "{titel} (he)",
-  "ermittler_sie": "{titel} (she)"
+  "ermittler_sie": "{titel} (she)",
+  "teilen_rechner_titel": "Your final report",
+  "teilen_rechner_bild": "The picture is in the folder “{ordner}”.",
+  "teilen_rechner_text": "The text for it has been copied. Just paste it into your group.",
+  "teilen_rechner_oeffnen": "Open picture",
+  "fehler_blatt": "Something went wrong here. Go back or restart the game. An evening in progress stays saved.",
+  "protokoll_text": "Is something not working? The error log helps to find the cause. It stays on this computer until you send it to someone.",
+  "protokoll_zeigen": "Show log"
 }

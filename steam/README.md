@@ -82,6 +82,11 @@ Shop filtern können). Ankreuzen, was wirklich stimmt:
 | Library Hero | `library_hero_3840x1240.png` |
 | Library Logo | `library_logo_1280x720.png` |
 | Community Icon | `community_icon_184.jpg` |
+| Event: Cover Image / Header Image | `ereignis_titelbild_800x450.png` / `ereignis_kopf_1920x622.png` |
+
+**Ankündigungen:** In `texte/ankuendigungen/` liegen zwei Beiträge auf Deutsch und Englisch, einer für den Tag, an dem die
+Shopseite öffentlich wird, und einer für den Start. Der zweite nennt acht Akten. Beide sind Entwürfe: Erst lesen, dann
+unter Community → Events & Announcements einsetzen.
 
 **Trailer:** Ohne mindestens einen Trailer lässt Steam die Veröffentlichung nicht zu. Verlangt sind 1920 × 1080, 30 oder
 60 Bilder je Sekunde, H.264 mit AAC und mindestens 5.000 Kbit/s. `bauen.mjs` spielt elf Szenen im echten Spiel nach, Bild
@@ -153,6 +158,10 @@ Application → Steam Cloud, 1 MB und 10 Dateien je Person, dann Auto-Cloud:
 Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgDataHome`, Pfad ersetzen durch
 `de.codayweb.mordakte`. macOS bleibt draußen: Dort liegt der Spielstand in einem anderen Format.
 
+Daneben legt das Spiel `shared_preferences.sicher.json` ab, die letzte lesbare Fassung. Bricht das Speichern durch
+einen Absturz oder einen leeren Akku ab, holt es sie beim nächsten Start zurück (`lib/app/spielstand_sicherung.dart`).
+Diese Datei gehört nicht in die Cloud.
+
 ## Steam Deck
 
 - Das Spiel erkennt den Controller selbst und zeigt A, B, X und Y statt der Tasten. In Steam Input die Vorlage
@@ -161,6 +170,12 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
   Sie braucht weder Steam noch dessen Bildschirmtastatur. X löscht, Y macht ein Leerzeichen, Start schickt ab.
 - 1280 × 800 ist das Entwurfsmaß des breiten Layouts.
 - Nach dem ersten Upload auf einem Deck prüfen und in Steamworks die Prüfung für „Deck Verified“ anfordern.
+
+## Wenn jemand einen Fehler meldet
+
+Das Spiel schreibt am PC mit, was schiefgeht: `protokoll.txt` vom laufenden Start, `protokoll-vorher.txt` vom Start davor.
+Im Profil öffnet „Protokoll zeigen“ den Ordner. Die erste Zeile nennt Version, Nummer des Baus und Commit. Verschickt wird
+nichts von selbst (`lib/app/protokoll.dart`).
 
 ## Vor der Veröffentlichung
 

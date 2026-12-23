@@ -8,21 +8,28 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import 'app/app.dart';
 import 'app/app_state.dart';
+import 'app/protokoll.dart' if (dart.library.js_interop) 'app/protokoll_web.dart';
 import 'app/rechner.dart';
 import 'app/router.dart';
 import 'app/sprachwahl.dart';
 import 'klang/klangtext.dart';
+import 'app/spielstand_sicherung.dart' if (dart.library.js_interop) 'app/spielstand_sicherung_web.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'ui/haptics.dart';
+import 'ui/widgets/fehlerblatt.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  Protokoll.starten();
+  if (kReleaseMode) ErrorWidget.builder = (_) => const Fehlerblatt();
   Haptics.install();
   _schriftLizenzen();
+  // Vor allem, was den Speicher liest: Ton, Bildschirm, Profil.
+  SpielstandSicherung.starten();
   // Ton: nativ sofort, im Web nach der ersten Berührung; nie in Tests.
   unawaited(Klang.instanz.starten());
   Musikregie.instanz.beginnen();

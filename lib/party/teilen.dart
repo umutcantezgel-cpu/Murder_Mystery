@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -130,6 +131,56 @@ String teilText(PartySitzung s) {
   return s.daten.kanon.festeLoesung ? _de.teilen_text(akte, s.ende.name, punkte) : _de.teilen_text_code(akte, s.ende.name, punkte, s.fallCode.code);
 }
 
+/// Nach dem Teilen am Rechner: die Karte in groß und wo Bild und Text liegen.
+/// So lässt sie sich auch gleich als Screenshot aufnehmen.
+class TeilBlatt extends StatelessWidget {
+  const TeilBlatt({super.key, required this.karte, this.pfad});
+
+  final TeilKarte karte;
+
+  /// Ablageort des Bildes; `null`, wenn es sich nicht speichern ließ.
+  final String? pfad;
+
+  @override
+  Widget build(BuildContext context) {
+    final ort = pfad?.split(RegExp(r'[/\\]'));
+    final breit = MRahmen.doppelseite(context);
+    final bild = Center(
+      child: FittedBox(
+        child: DecoratedBox(
+          decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 14, offset: Offset(0, 6))]),
+          child: karte,
+        ),
+      ),
+    );
+    final hinweise = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (ort != null && ort.length > 1) ...[
+          Text(_de.teilen_rechner_bild(ort[ort.length - 2]), style: MPapierSchrift.text),
+          const SizedBox(height: MMass.s4),
+          Text(ort.last, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
+          const SizedBox(height: MMass.s16),
+        ],
+        Text(_de.teilen_rechner_text, style: MPapierSchrift.text),
+      ],
+    );
+    return MKarteikartenDialog(
+      titel: _de.teilen_rechner_titel,
+      hoechstBreite: breit ? 820 : 460,
+      linien: false,
+      inhalt: breit
+          ? Row(children: [SizedBox(width: 400, height: 500, child: bild), const SizedBox(width: MMass.s32), Expanded(child: hinweise)])
+          : Column(children: [SizedBox(height: 360, child: bild), const SizedBox(height: MMass.s16), hinweise]),
+      aktionen: [
+        if (pfad case final p?) MKnopf(text: _de.teilen_rechner_oeffnen, art: MKnopfArt.zweit, icon: Icons.open_in_new_rounded, onPressed: () => unawaited(dateiOeffnen(p))),
+        MKnopf(text: _de.common_close, onPressed: () => Navigator.of(context).pop()),
+      ],
+    );
+  }
+}
+
 /// Zeichnet [kind] abseits des Bildschirms in der Größe [groesse] und liefert
 /// ein PNG. Thema und Farben kommen aus [context]; Texte bringt [kind] selbst mit.
 Future<Uint8List?> widgetAlsPng(BuildContext context, Widget kind, {required Size groesse, double pixel = 3}) async {
@@ -211,9 +262,11 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
       }
     }
     if (amRechner) {
-      // Am Rechner gibt es kein Teilen-Menü: Das Bild öffnet sich, der Text liegt in der Zwischenablage.
+      // Am Rechner gibt es kein Teilen-Menü: Das Bild liegt in „Downloads“, der Text in der Zwischenablage.
+      // Beides sagt ein Blatt im Spiel; ein fremdes Fenster über dem Vollbild ginge am Fernseher unter.
       await Clipboard.setData(ClipboardData(text: text));
-      if (png != null) await dateiAblegen(name, png);
+      final pfad = png == null ? null : await dateiAblegen(name, png, oeffnen: false);
+      if (context.mounted) await showDialog<void>(context: context, builder: (_) => TeilBlatt(karte: teilKarteFuer(s), pfad: pfad));
       return;
     }
     await teilenUeber(

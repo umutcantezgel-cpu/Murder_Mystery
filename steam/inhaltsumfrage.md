@@ -1,6 +1,6 @@
 # Inhaltsumfrage von Steam
 
-Vorschläge aus dem Inhalt der Akten (Stand 22. Dezember 2026). Bestätigen muss sie die Person, der das Konto gehört.
+Vorschläge aus dem Inhalt aller acht Akten (Stand 23. Dezember 2026). Bestätigen muss sie die Person, der das Konto gehört.
 Kommt eine Akte dazu, zuerst diese Liste prüfen.
 
 ## Inhalte
@@ -9,7 +9,7 @@ Kommt eine Akte dazu, zuerst diese Liste prüfen.
 |---|---|
 | Gewalt | Ein Todesfall oder eine bewusstlose Person ist der Ausgangspunkt jeder Akte. Die Tat wird nur in Texten beschrieben, nie gezeigt. Kein Blut, keine Wunden, Spieler verletzen niemanden. |
 | Waffen | Nur Alltagsgegenstände als Tatwaffe, im Text. Keine Schusswaffen. |
-| Angst und Grusel | Mild: Dunkelheit, Gewitter, Spuk mit natürlicher Erklärung. |
+| Angst und Grusel | Mild: Dunkelheit, Gewitter, ein altes Grab. Spuk und Fluch haben immer eine natürliche Erklärung. |
 | Drogen, Alkohol, Tabak | Ein Schlafmittel als Spur im Blue Palm Motel. Sonst nichts. |
 | Sexualität, Nacktheit, derbe Sprache | Nein |
 | Glücksspiel, Lootboxen, Käufe | Nein. Würfel entscheiden über Spuren, ohne Einsatz. Sammelkarten gibt es als Belohnung, nie gegen Geld. |

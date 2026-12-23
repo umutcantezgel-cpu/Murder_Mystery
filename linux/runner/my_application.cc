@@ -199,6 +199,14 @@ static gboolean pad_search_cb(gpointer user_data) {
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
+  // Ein zweiter Start holt das laufende Spiel nach vorn. Zwei Fenster zugleich
+  // würden sich gegenseitig den Spielstand überschreiben.
+  GtkWindow* running =
+      gtk_application_get_active_window(GTK_APPLICATION(application));
+  if (running != nullptr) {
+    gtk_window_present(running);
+    return;
+  }
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
 
@@ -286,9 +294,15 @@ static gboolean my_application_local_command_line(GApplication* application,
 
   g_autoptr(GError) error = nullptr;
   if (!g_application_register(application, nullptr, &error)) {
+    // Ohne brauchbaren D-Bus lieber ohne die Sperre spielen als gar nicht.
     g_warning("Failed to register: %s", error->message);
-    *exit_status = 1;
-    return TRUE;
+    g_clear_error(&error);
+    g_application_set_flags(application, G_APPLICATION_NON_UNIQUE);
+    if (!g_application_register(application, nullptr, &error)) {
+      g_warning("Failed to register: %s", error->message);
+      *exit_status = 1;
+      return TRUE;
+    }
   }
 
   g_application_activate(application);
@@ -345,6 +359,6 @@ MyApplication* my_application_new() {
   g_set_prgname(APPLICATION_ID);
 
   return MY_APPLICATION(g_object_new(my_application_get_type(),
-                                     "application-id", APPLICATION_ID, "flags",
-                                     G_APPLICATION_NON_UNIQUE, nullptr));
+                                     "application-id", APPLICATION_ID,
+                                     nullptr));
 }

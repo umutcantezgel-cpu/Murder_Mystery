@@ -13,6 +13,21 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     CreateAndAttachConsole();
   }
 
+  // Ein zweiter Start holt das laufende Spiel nach vorn. Zwei Fenster zugleich
+  // würden sich gegenseitig den Spielstand überschreiben. Die Sperre löst
+  // Windows selbst, sobald das Programm endet, auch nach einem Absturz.
+  ::CreateMutexW(nullptr, FALSE, L"Local\\de.codayweb.mordakte");
+  if (::GetLastError() == ERROR_ALREADY_EXISTS) {
+    HWND running = ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Mordakte");
+    if (running != nullptr) {
+      if (::IsIconic(running)) {
+        ::ShowWindow(running, SW_RESTORE);
+      }
+      ::SetForegroundWindow(running);
+      return EXIT_SUCCESS;
+    }
+  }
+
   // Initialize COM, so that it is available for use in the library and/or
   // plugins.
   ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
