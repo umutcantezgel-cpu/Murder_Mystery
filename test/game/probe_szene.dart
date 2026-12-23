@@ -25,6 +25,8 @@ class ProbeSzene extends WeltSzene implements GefuehrteSzene {
 
   SzenenLicht? beleuchtung;
 
+  void versetze(double x, double y) => stelleDetektiv(x, y);
+
   @override
   ({String name, String aktion})? dingAktion(int x, int y) => switch (benutzbar[(x, y)]) { null => null, final a => (name: 'Ding', aktion: a) };
 

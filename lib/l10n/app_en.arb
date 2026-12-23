@@ -1871,5 +1871,16 @@
   "ermittlung_ding_aufraeumen": "Tidy up",
   "ermittlung_ding_licht_aus": "Light out",
   "ermittlung_ding_licht_an": "Light on",
-  "ermittlung_ding_probieren": "Rattle it"
+  "ermittlung_ding_probieren": "Rattle it",
+  "schleichen_lauschen_naeher": "Move closer, but stay out of the yellow lines of sight.",
+  "schleichen_lauschen_weiter": "You can hear every word. Stay where you are.",
+  "schleichen_gleich": "Someone is about to turn round!",
+  "schleichen_gesehen": "Get out of sight, quickly!",
+  "schleichen_folgen_weiter": "Keep following, but not too close.",
+  "schleichen_folgen_naeher": "Hurry, or {name} will be gone.",
+  "schleichen_folgen_kalt": "You are losing {name}. Follow the footprints!",
+  "schleichen_belauscht": "You heard everything.",
+  "schleichen_gefolgt": "Now you know where {name} was going.",
+  "schleichen_entdeckt": "You have been noticed.",
+  "schleichen_verloren": "{name} has vanished."
 }

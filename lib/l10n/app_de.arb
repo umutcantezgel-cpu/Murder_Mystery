@@ -5945,5 +5945,69 @@
       }
     }
   },
-  "ermittlung_luecke": "Lücke"
+  "ermittlung_luecke": "Lücke",
+  "schleichen_lauschen_naeher": "Geh näher heran, aber bleib aus den gelben Blickfeldern.",
+  "@schleichen_lauschen_naeher": {
+    "description": "Belauschen: noch zu weit weg, man versteht nichts"
+  },
+  "schleichen_lauschen_weiter": "Du verstehst jedes Wort. Bleib, wo du bist.",
+  "@schleichen_lauschen_weiter": {
+    "description": "Belauschen: nah genug, bevor das erste Wort fällt"
+  },
+  "schleichen_gleich": "Gleich dreht sich jemand um!",
+  "@schleichen_gleich": {
+    "description": "Belauschen und Folgen: Warnung kurz vor einem Blick"
+  },
+  "schleichen_gesehen": "Weg aus dem Blickfeld, schnell!",
+  "@schleichen_gesehen": {
+    "description": "Belauschen und Folgen: Der Detektiv wird gerade gesehen"
+  },
+  "schleichen_folgen_weiter": "Bleib dran, aber nicht zu dicht.",
+  "@schleichen_folgen_weiter": {
+    "description": "Folgen: alles in Ordnung"
+  },
+  "schleichen_folgen_naeher": "Beeil dich, sonst ist {name} weg.",
+  "@schleichen_folgen_naeher": {
+    "description": "Folgen: Die Person ist weit voraus",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_folgen_kalt": "Du verlierst {name}. Folge den Fußspuren!",
+  "@schleichen_folgen_kalt": {
+    "description": "Folgen: Die Person ist fast außer Reichweite",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_belauscht": "Du hast alles gehört.",
+  "@schleichen_belauscht": {
+    "description": "Belauschen: Ende, gelungen"
+  },
+  "schleichen_gefolgt": "Du weißt jetzt, wohin {name} wollte.",
+  "@schleichen_gefolgt": {
+    "description": "Folgen: Ende, gelungen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_entdeckt": "Man hat dich bemerkt.",
+  "@schleichen_entdeckt": {
+    "description": "Belauschen und Folgen: Ende, entdeckt"
+  },
+  "schleichen_verloren": "{name} ist verschwunden.",
+  "@schleichen_verloren": {
+    "description": "Folgen: Ende, Spur verloren",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

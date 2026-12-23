@@ -11,6 +11,7 @@ import '../party/karten_quelle.dart';
 import '../session/game_session.dart';
 import 'detektiv_look.dart';
 import 'scene/ding_oeffnung.dart';
+import 'schleichen.dart';
 import 'szenen_erweiterung.dart';
 
 /// Gemeinsame Grundlage der Szenen auf der Karte einer Partyakte (M1.5).
@@ -22,7 +23,7 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge, SzenenSchleichen {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
@@ -275,7 +276,17 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     if (_entsorgt) return;
     _t += 100;
     final figuren = figurenAnsicht();
-    final npcs = _nebeneinander(figuren.npcs, gehend: figuren.gehend);
+    // Wer belauscht oder verfolgt wird, steht, wo der Gang ihn hinstellt.
+    final heimlich = {for (final f in _schleichen?.figuren ?? const <SchleichFigur>[]) f.id: f};
+    final npcs = _nebeneinander(
+      heimlich.isEmpty
+          ? figuren.npcs
+          : [
+              for (final n in figuren.npcs)
+                if (heimlich[n.id] case final f?) NpcView(id: n.id, x: f.x, y: f.y, alive: n.alive) else n,
+            ],
+      gehend: {...figuren.gehend, ...heimlich.keys},
+    );
     _world.value = WorldSnapshot(
       t: _t,
       phase: Phase.investigation,
@@ -397,6 +408,23 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
 
   @override
   void benutzeDing(int x, int y) {}
+
+  // ---------------------------------------------------------------------------
+  // SzenenSchleichen: belauschen und folgen
+
+  Schleichen? _schleichen;
+
+  @override
+  Schleichen? get schleichen => _schleichen;
+
+  /// Beginnt einen heimlichen Gang ([Belauschen], [Verfolgen] auf dem
+  /// [raster] der Szene) oder nimmt ihn mit `null` weg. Alle Beteiligten müssen
+  /// in [figurenAnsicht] stehen; danach gelten wieder deren Plätze.
+  void schleiche(Schleichen? gang) {
+    if (_entsorgt) return;
+    _schleichen = gang;
+    zeigeWelt();
+  }
 
   // ---------------------------------------------------------------------------
   // GameSession

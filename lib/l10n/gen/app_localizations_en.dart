@@ -6680,4 +6680,47 @@ class LEn extends L {
 
   @override
   String get ermittlung_luecke => 'Gap';
+
+  @override
+  String get schleichen_lauschen_naeher =>
+      'Move closer, but stay out of the yellow lines of sight.';
+
+  @override
+  String get schleichen_lauschen_weiter =>
+      'You can hear every word. Stay where you are.';
+
+  @override
+  String get schleichen_gleich => 'Someone is about to turn round!';
+
+  @override
+  String get schleichen_gesehen => 'Get out of sight, quickly!';
+
+  @override
+  String get schleichen_folgen_weiter => 'Keep following, but not too close.';
+
+  @override
+  String schleichen_folgen_naeher(String name) {
+    return 'Hurry, or $name will be gone.';
+  }
+
+  @override
+  String schleichen_folgen_kalt(String name) {
+    return 'You are losing $name. Follow the footprints!';
+  }
+
+  @override
+  String get schleichen_belauscht => 'You heard everything.';
+
+  @override
+  String schleichen_gefolgt(String name) {
+    return 'Now you know where $name was going.';
+  }
+
+  @override
+  String get schleichen_entdeckt => 'You have been noticed.';
+
+  @override
+  String schleichen_verloren(String name) {
+    return '$name has vanished.';
+  }
 }
