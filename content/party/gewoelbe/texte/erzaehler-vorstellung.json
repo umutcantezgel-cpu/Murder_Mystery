@@ -1,0 +1,103 @@
+{
+  "settingId": "spuk_im_gewoelbe",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "Wer zusammen feiert, sollte wissen, neben wem er sitzt. Wir machen es wie bei einem Klassentreffen, nur mit besserem Essen. Wer genannt wird, winkt kurz mit der Serviette."
+    },
+    {
+      "id": "vorstellung.adnan",
+      "text": "Wenn etwas kaputtgeht, schauen alle zuerst zu Adnan. Er ist dreiunddreißig, Veranstaltungstechniker, und seine Jacke hat mehr Taschen als ein Billardtisch. In einer davon steckt immer genau das, was gerade fehlt. Fragt man ihn, ob es hält, dann sagt er nur ein Wort: „Locker.“ Manche macht das nervös. Gehalten hat es bisher trotzdem immer, notfalls mit Kabelbinder."
+    },
+    {
+      "id": "vorstellung.rojda",
+      "text": "Bitte kurz leise sein, denn Rojda hört gerade etwas. Sie ist neunundzwanzig und beim Lokalradio, und einen Menschen erkennt sie am Klang seiner Jacke. Auf ihrem Rechner gibt es einen Ordner nur für Gähnen. Setzt sie die Kopfhörer auf, dann ist sie am Meer, im Regenwald oder in einer sehr überzeugenden Waschmaschine. Winken hilft dann nicht. Man muss etwas fallen lassen."
+    },
+    {
+      "id": "vorstellung.merle",
+      "text": "Wusstet ihr, dass die Stufen in alten Türmen mit Absicht verschieden hoch sind? Jetzt wisst ihr es, und zwar von Merle. Sie ist achtundzwanzig, wird Lehrerin für Geschichte und Deutsch und hat immer ein kleines Heft dabei. Alles, was älter ist als sie, begrüßt sie mit einem Strahlen. Nach einem Ausflug mit ihr ist man müde, glücklich und bereit für jede Quizshow."
+    },
+    {
+      "id": "vorstellung.jonas",
+      "text": "Leute, Leute, Leute, Jonas möchte etwas sagen. Er ist vierunddreißig, hat beide Hände in der Luft und mindestens drei Punkte. Ohne ihn gäbe es keine einzige Feier, nur viele Leute mit guten Vorsätzen. Seine Armbanduhr ist groß genug für zwei. Pläne macht er am liebsten in Farbe. Wer grün ist, bringt Salat mit. Wer rot ist, hat den Salat vergessen."
+    },
+    {
+      "id": "vorstellung.paulina",
+      "text": "Paulina glaubt alles, solange man es ihr schriftlich gibt. Sie ist einunddreißig und kennt sich mit Steuern so gut aus, dass sogar Formulare vor ihr strammstehen. Ihre linke Augenbraue hebt sich, bevor man den Satz beendet hat. Für die halbe Familie erledigt sie den Papierkram. Dafür bekommt sie zu Weihnachten sehr viel Marzipan. Die Kassenzettel vom Marzipan hebt sie auf."
+    },
+    {
+      "id": "vorstellung.diyar",
+      "text": "Auf einer Skala von eins bis zehn, wie geht es euch? Das fragt Diyar, und er wartet die Antwort auch ab. Er ist vierunddreißig, Rettungssanitäter und der ruhigste Mensch in drei Landkreisen. In seiner Nähe werden sogar Wespen nachdenklich. Pflaster hat er immer dabei, die meisten mit Dinosauriern. Die kleben besser, sagt er, vor allem bei Erwachsenen."
+    },
+    {
+      "id": "vorstellung.emre",
+      "text": "Achtung, Auftritt Emre. Er ist dreißig, macht am Theater den Ton und redet sogar beim Bäcker, als säße die Kritik im Publikum. An seiner Lederjacke steckt für jedes Stück ein Anstecker. Schmeckt ihm das Essen, dann verlangt er eine Zugabe. Passt ihm etwas nicht, dann summt er. Seine Freunde hören am Lied, wie schlimm es ist. Bei Walzer sollte man sich entschuldigen."
+    },
+    {
+      "id": "vorstellung.lejla",
+      "text": "Das ist nur Adrenalin, das geht vorbei. So tröstet Lejla, und seltsamerweise hilft es sogar. Sie ist siebenundzwanzig, wird Biologielehrerin und trägt zwei Marienkäfer an den Ohren. Für Verliebtheit kennt sie die Formel, für Liebeskummer den passenden Kuchen. Schnecken trägt sie über den Weg. Vorher fragt sie, in welche Richtung sie wollten. Dann wartet sie geduldig auf ein Zeichen."
+    },
+    {
+      "id": "vorstellung.tomasz",
+      "text": "Setzt euch und macht den Mund auf, denn Tomasz braucht eine ehrliche Meinung. Er ist sechsunddreißig, kocht in einer Kantine für vierhundert Leute und backt am Sonntag für die Menschen, die er mag. Seine Kuchen haben Stockwerke, der letzte hatte einen Balkon. Wird er nervös, dann zählt er rückwärts. Bei null holt er tief Luft. Explodiert ist bisher noch nichts."
+    },
+    {
+      "id": "vorstellung.annika",
+      "text": "Annika hat euch längst gezeichnet, ihr habt es nur nicht gemerkt. Sie ist dreißig, Grafikerin, und der Bleistift klemmt an ihrem Ohr wie angeboren. Für sie hat alles eine Farbe, auch der Lärm. Donner ist dunkelblau, Kichern ist gelb mit Punkten. Ihre Plakate hängen in der halben Stadt. Manchmal läuft sie einen Umweg, nur um zu sehen, ob sie noch gerade hängen."
+    },
+    {
+      "id": "vorstellung.berfin",
+      "text": "Wenn ihr Berfin sucht, dann schaut nach oben, denn dort schaut sie auch gerade hin. Sie ist sechsundzwanzig, studiert die Sterne und trägt einen kleinen Saturn auf der Jacke. Den Weg zum Kühlschrank rechnet sie in Lichtjahren aus. Er klingt dann viel kürzer. Wer Kummer hat, bekommt von ihr eine Galaxie erklärt. Danach ist der Kummer noch da, aber deutlich kleiner."
+    },
+    {
+      "id": "vorstellung.dino",
+      "text": "Klopf, klopf. Das war niemand an der Tür, das war Dino an der Wand. Er ist zweiunddreißig, Statiker, und begrüßt immer zuerst das Haus und dann die Gastgeber. Einen Zollstock trägt er auch sonntags. Zu jedem Fest baut er ein kleines Modell aus Holz. Umgefallen ist noch keines, nur einmal der Tisch darunter. Er sagt, das habe er kommen sehen."
+    },
+    {
+      "id": "vorstellung.selin",
+      "text": "Selin kann ein Eis essen und euch dabei vorrechnen, was es in zwanzig Jahren wert gewesen wäre. Sie ist dreiunddreißig, arbeitet bei der Bank und trägt Dunkelblau mit einer roten Brosche. Ihr Humor ist trocken wie Knäckebrot. Trotzdem rufen alle zuerst sie an, wenn es ernst wird. Dann kommt sie, mit einem Plan, einem Kuchen und genau zwei tröstenden Sätzen."
+    },
+    {
+      "id": "vorstellung.kamil",
+      "text": "Na ja, und hier wäre dann Kamil. Er ist fünfunddreißig, Tischlermeister, und rettet alte Möbel, die andere längst aufgegeben haben. In seinem Bart hängt meistens ein Sägespan. Er brummt, wenn er froh ist, und er brummt, wenn er es nicht ist. Den Unterschied hört man nach ungefähr vier Jahren. Wenn er einen Stuhl lobt, dann dürft ihr ihn vererben."
+    },
+    {
+      "id": "vorstellung.derya",
+      "text": "Derya hat an alles gedacht, auch an das, was gar nicht passieren wird. Sie ist neunundzwanzig, verkauft Versicherungen und faltet ihr Einstecktuch zu Dreiecken, Schwänen und einmal zu einem Traktor. Neben ihr wird jeder ruhiger. Sogar das Wetter hält sich in ihrer Nähe zurück. In ihrem Auto liegen immer drei Regenschirme. Verliehen sind zurzeit fünf, und sie weiß genau, an wen."
+    },
+    {
+      "id": "vorstellung.amar",
+      "text": "Treten Sie ein in einen gepflegten Menschen mit viel Charme und bester Anbindung. So würde Amar sich selbst beschreiben, und es stimmt sogar. Er ist siebenunddreißig, vermittelt Wohnungen und trägt winzige Häuser an den Manschetten. Aus einem Abstellplatz macht er mit zwei Sätzen ein Atelier. Nur sein eigenes Wohnzimmer findet er seit Jahren ausbaufähig. Die Lage, sagt er, sei aber traumhaft."
+    },
+    {
+      "id": "vorstellung.henrik",
+      "text": "Im Wald grüßt Henrik jeden Baum, und zwar mit dem lateinischen Namen. Er ist achtunddreißig, Förster hier im Harz, und in seinem Hut steckt eine blaue Feder. Menschen erklärt er am liebsten mit Bienen. Wer tanzt, hat etwas gefunden. Wer summt, ist zufrieden. Und wer auf dem Sofa liegt und auf das Essen wartet, der ist vermutlich eine Drohne."
+    },
+    {
+      "id": "vorstellung.elif",
+      "text": "Einspruch! Verzeihung, das war Elif, sie übt noch. Sie ist fünfundzwanzig, studiert Jura, und ihr Lieblingswort trägt sie als Anstecker am Kragen. Vor jedem Brettspiel liest sie die Anleitung vor, auch das Kleingedruckte. Über eine Partie Mau-Mau wurde einmal drei Stunden verhandelt. Wer mit ihr streitet, verliert meistens. Er fühlt sich danach aber sehr gut vertreten."
+    },
+    {
+      "id": "vorstellung.azad",
+      "text": "Nicht bewegen! Danke, das war schon sehr schön. Azad ist einunddreißig, Fotograf, und er kneift ein Auge zu, sobald das Licht freundlich wird. Auf Hochzeiten weint er mehr als die Brautmutter, aber scharf sind die Bilder trotzdem. Quer über der Brust trägt er einen roten Gurt. Von seinen Freunden hat er tausend Fotos. Auf den meisten kaut gerade jemand."
+    },
+    {
+      "id": "vorstellung.zofia",
+      "text": "Es war eine dunkle Nacht im Harz, und dann kam Zofia und machte eine Führung daraus. Sie ist achtundzwanzig, Rangerin im Nationalpark, mit langem Zopf und Füchsen auf dem Halstuch. Schulklassen folgen ihr freiwillig, sogar bergauf. Jede Gruselgeschichte erklärt sie am Ende mit Physik. Nur das Zwinkern danach, das erklärt sie nie. Fragt lieber nicht, sonst fängt sie von vorn an."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Die anderen holen gerade Nachschlag, suchen Empfang oder streiten um das letzte Stück Fladenbrot. Ihr kennt sie alle. Und wenn nicht, dann lernt ihr sie heute Nacht noch kennen."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Fehlt noch der wichtigste Mensch des Abends. Er feiert heute Geburtstag, im hellen Mantel und mit kariertem Hut. Krimis liebt er seit der dritten Klasse. Damals fand er heraus, wer die Kreide gegessen hatte. Seitdem nennen ihn hier alle den Detektiv, und er tut so, als wäre ihm das peinlich. Beim Nachdenken macht er Seifenblasen. Wünsche hatte er keine, nur langweilig sollte es nicht werden."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Fehlt noch der wichtigste Mensch des Abends. Sie feiert heute Geburtstag, im hellen Mantel und mit kariertem Hut. Krimis liebt sie seit der dritten Klasse. Damals fand sie heraus, wer die Kreide gegessen hatte. Seitdem nennen sie hier alle die Detektivin, und sie tut so, als wäre ihr das peinlich. Beim Nachdenken macht sie Seifenblasen. Wünsche hatte sie keine, nur langweilig sollte es nicht werden."
+    }
+  ]
+}

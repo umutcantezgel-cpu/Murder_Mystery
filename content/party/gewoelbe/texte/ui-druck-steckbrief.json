@@ -1,0 +1,103 @@
+{
+  "settingId": "spuk_im_gewoelbe",
+  "bereich": "ui",
+  "hinweis": "Bausteine für Steckbriefe und Charakterübersicht im Druck (K3, A-059, M5), Wortlaut mit Detektiv. Sie verraten nichts über den Fall.",
+  "eintraege": [
+    {
+      "id": "ui.druck.steckbrief.marke",
+      "text": "Steckbrief"
+    },
+    {
+      "id": "ui.druck.steckbrief.aussprache",
+      "text": "Sprich: {aussprache}"
+    },
+    {
+      "id": "ui.druck.steckbrief.alter",
+      "text": "{alter} Jahre"
+    },
+    {
+      "id": "ui.druck.steckbrief.alltag",
+      "text": "Im Alltag"
+    },
+    {
+      "id": "ui.druck.steckbrief.wer",
+      "text": "Wer du bist"
+    },
+    {
+      "id": "ui.druck.steckbrief.kostuem",
+      "text": "Kostümtipp"
+    },
+    {
+      "id": "ui.druck.steckbrief.auftritt",
+      "text": "So trittst du auf"
+    },
+    {
+      "id": "ui.druck.steckbrief.satz",
+      "text": "Dein Satz am Abend"
+    },
+    {
+      "id": "ui.druck.steckbrief.zitat",
+      "text": "„{satz}“"
+    },
+    {
+      "id": "ui.druck.steckbrief.besetzung",
+      "text": "Hinweis zur Besetzung"
+    },
+    {
+      "id": "ui.druck.steckbrief.ohne_geheimnis",
+      "text": "Dieser Steckbrief verrät nichts über den Fall. Dein Rollenheft mit deinen Geheimnissen bekommst du erst am Abend."
+    },
+    {
+      "id": "ui.druck.steckbrief.detektiv.m",
+      "text": "Der Detektiv"
+    },
+    {
+      "id": "ui.druck.steckbrief.detektiv.w",
+      "text": "Die Detektivin"
+    },
+    {
+      "id": "ui.druck.steckbrief.detektiv_titel",
+      "text": "Geburtstagskind"
+    },
+    {
+      "id": "ui.druck.steckbrief.detektiv_alltag",
+      "text": "Liebt Krimis und hat sich einen spannenden Abend gewünscht."
+    },
+    {
+      "id": "ui.druck.steckbrief.detektiv_besetzung",
+      "text": "Jede Person kann den Detektiv spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "id": "ui.druck.uebersicht.marke",
+      "text": "Charakterübersicht"
+    },
+    {
+      "id": "ui.druck.uebersicht.mit_zahl",
+      "text": "Bei {anzahl} Personen am Tisch sind diese Figuren dabei. Den Detektiv gibt es immer."
+    },
+    {
+      "id": "ui.druck.uebersicht.ohne_zahl",
+      "text": "Welche Figuren dabei sind, hängt davon ab, wie viele ihr seid. Den Detektiv gibt es immer."
+    },
+    {
+      "id": "ui.druck.uebersicht.waehlen",
+      "text": "Sucht euch eine Figur aus. Wer einlädt, trägt eure Wahl ein und schickt euch den Steckbrief."
+    },
+    {
+      "id": "ui.druck.uebersicht.detektiv",
+      "text": "Detektiv oder Detektivin"
+    },
+    {
+      "id": "ui.druck.datei.uebersicht",
+      "text": "Charakterübersicht"
+    },
+    {
+      "id": "ui.druck.datei.steckbriefe",
+      "text": "Übersicht und alle Steckbriefe"
+    },
+    {
+      "id": "ui.druck.datei.alles",
+      "text": "Alles in einer Datei"
+    }
+  ]
+}

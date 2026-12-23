@@ -11,7 +11,7 @@ const spoilerWoerter = [
 ];
 
 /// Gegenstandsnamen, die zu allgemein sind, um sie in Zusatztexten zu sperren.
-const allgemeineWoerter = {'breiter', 'linker', 'rechter', 'braunem', 'schwarze', 'schaden', 'bündel', 'turmgang', 'alte'};
+const allgemeineWoerter = {'breiter', 'linker', 'rechter', 'braunem', 'schwarze', 'schaden', 'bündel', 'turmgang', 'alte', 'hinter', 'zimmer'};
 
 final _buchstaben = RegExp(r'[\p{L}]+', unicode: true);
 

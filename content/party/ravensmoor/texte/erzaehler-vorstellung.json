@@ -1,0 +1,55 @@
+{
+  "settingId": "ravensmoor",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "In diesem Haus wird niemand einfach hereingelassen. Man wird angesagt, mit lauter Stimme und geradem Rücken. Wer seinen Namen hört, betritt den Raum so, als würde er ihm gehören."
+    },
+    {
+      "id": "vorstellung.witwe",
+      "text": "Erst raschelt der Samt, dann steht Lady Constance im Raum. Sie ist neunundzwanzig und die Dame des Hauses, mit blonden Locken unter einem sehr kleinen Hut. Beim Reden malen ihre Hände Bögen in die Luft, als müssten die Worte tanzen. Die halbe Nachbarschaft hält sie für hochmütig. Dabei wartet sie nur höflich, dass endlich jemand etwas Lustiges sagt."
+    },
+    {
+      "id": "vorstellung.neffe",
+      "text": "Der junge Herr, der da auf den Zehen wippt, ist Julian. Siebenundzwanzig Jahre alt, der Schnurrbart wie gemalt, der Zylinder ein wenig schief. Er kennt jedes Rennpferd zwischen hier und London beim Vornamen. Leider kennen die Pferde ihn nicht. Aus der Tasche zieht er Spielkarten, so wie andere Leute Bonbons. Man mag ihn sofort. Man sollte nur nicht mit ihm wetten."
+    },
+    {
+      "id": "vorstellung.butler",
+      "text": "Ihr habt Pell nicht kommen hören? Niemand hört Pell kommen. Er ist vierundvierzig, stammt aus Irland und trägt den Frack, als wäre er darin geboren. Um den Hals hängt ein silbernes Medaillon, und geöffnet hat er es noch vor keinem. Hebt er eine Augenbraue, sitzen zwölf Leute gerade. Hebt er beide, dann hat jemand den Pudding mit der Suppenkelle gegessen."
+    },
+    {
+      "id": "vorstellung.aerztin",
+      "text": "Wer hustet, sollte es gleich zugeben, denn Doktor Marsh merkt es sowieso. Sie ist einundvierzig, kommt aus Schottland und macht keine Umwege, weder beim Gehen noch beim Reden. Kranken Kindern erzählt sie von Seeungeheuern, kranken Erwachsenen die Wahrheit. Bezahlt wird sie manchmal mit Eiern. Einmal war es ein ganzes Huhn. Es heißt Rezept und wohnt jetzt bei ihr."
+    },
+    {
+      "id": "vorstellung.gaertner",
+      "text": "Silas redet am liebsten mit Rosen, denn die fallen ihm nicht ins Wort. Er ist dreiundsechzig, kommt aus Wales, und in seinem weißen Bart hängt immer irgendein Blatt. Wie das Wetter wird, weiß er einen Tag vor dem Himmel. Wer ihn etwas fragt, bekommt zuerst ein Brummen, dann eine Pause und dann ein zweites Brummen. Das zweite ist die Antwort."
+    },
+    {
+      "id": "vorstellung.koechin",
+      "text": "Hände gewaschen? Gut, dann dürft ihr Mrs Hobbs begrüßen. Sie ist vierundfünfzig und führt die Küche wie ein Schiff, nur mit besserem Essen. Im Schürzenband steckt ein Holzlöffel. Damit zeigt sie, wohin, wie viel und wer jetzt lieber geht. Ihr Pudding hat schon zwei Hochzeiten gerettet. Traurige bekommen bei ihr eine Portion extra. Alle anderen auch, aber da schimpft sie dabei."
+    },
+    {
+      "id": "vorstellung.zofe",
+      "text": "Husch, und schon wieder vorbei. Das war Tilly. Sie ist neunzehn, kommt aus Irland und arbeitet als Zofe im Haus. Stufen nimmt sie immer zwei auf einmal, und drei, wenn jemand ruft. Morgens sitzt ihr Häubchen gerade, abends sitzt es irgendwo. Sie kann drei Tabletts tragen und dabei Neuigkeiten erzählen. Fallen lässt sie höchstens ein Tablett, nie die Neuigkeit."
+    },
+    {
+      "id": "vorstellung.anwalt",
+      "text": "Und hier kommt, streng genommen und unter Vorbehalt, Mr Crane. Er ist achtundvierzig, der Anwalt der Familie, und rückt vor jedem Satz den Kneifer zurecht. Vor langen Sätzen tut er es zweimal. Fragt man ihn, ob es regnet, dann spricht nach seiner Ansicht einiges dafür. Nur bei Kindern und Hunden macht er eine Ausnahme. Denen sagt er einfach Ja."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Einige aus dem Haus sitzen heute nicht mit am Tisch. Sie stehen in der Küche, auf der Treppe oder an einer Tür. Meistens ist es die Tür, die ihr gerade zumacht."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Einen Gast habt ihr vielleicht noch nicht bemerkt, und genau so mag er es. Er ist Inspektor, heute aber ganz privat hier, im sandbeigen Reisemantel und mit karierter Mütze. Sein Notizbuch hat er nur aus Gewohnheit dabei. Er freut sich auf den Braten und auf ein trockenes Bett. Zu Hause wartet eine Katze, die seine Fälle schneller löst als er. Sie redet nur nie darüber."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Einen Gast habt ihr vielleicht noch nicht bemerkt, und genau so mag sie es. Sie ist Inspektorin, heute aber ganz privat hier, im sandbeigen Reisemantel und mit karierter Mütze. Ihr Notizbuch hat sie nur aus Gewohnheit dabei. Sie freut sich auf den Braten und auf ein trockenes Bett. Zu Hause wartet eine Katze, die ihre Fälle schneller löst als sie. Sie redet nur nie darüber."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "settingId": "nachtexpress",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.gleis",
+      "text": "Gleis eins"
+    },
+    {
+      "id": "ui.einstimmung.titel.zug",
+      "text": "Suppe in den Kurven"
+    },
+    {
+      "id": "ui.einstimmung.titel.leute",
+      "text": "Lauter fremde Leute"
+    },
+    {
+      "id": "ui.einstimmung.titel.stahl",
+      "text": "Der Mann aus Göteborg"
+    },
+    {
+      "id": "ui.einstimmung.titel.reise",
+      "text": "Ein Pferd länger"
+    },
+    {
+      "id": "ui.einstimmung.titel.berge",
+      "text": "Tunnel ohne Ende"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Waagerechte Flocken"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

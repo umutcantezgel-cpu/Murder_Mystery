@@ -108,8 +108,8 @@ void main() {
       final state = await oeffnen(tester, 'blue_palm', breite: breite, schrift: 2);
       expect(find.text('Blue Palm Motel'), findsOneWidget);
       expect(find.text('Die Lage'), findsOneWidget);
-      // Steckbriefe gibt es nur bei Akten mit dem Zusatz steckbriefe, PDFs nur mit Druckfassung.
-      expect(find.text('Steckbriefe & Übersicht'), findsNothing);
+      // Steckbriefe gibt es bei Akten mit dem Zusatz steckbriefe, PDFs nur mit Druckfassung.
+      expect(find.text('Steckbriefe & Übersicht'), findsOneWidget);
       expect(find.text('PDFs zum Ausdrucken'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());

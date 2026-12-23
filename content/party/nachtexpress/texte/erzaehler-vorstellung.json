@@ -1,0 +1,55 @@
+{
+  "settingId": "nachtexpress",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "Im Zug stellt man sich vor, solange das Licht noch brennt. Wer genannt wird, lüftet kurz den Hut. Wer keinen Hut hat, nickt würdevoll in die nächste Kurve."
+    },
+    {
+      "id": "vorstellung.countess",
+      "text": "Bitte erhebt euch, denn Gräfin Orlowa mag es, wenn man sich erhebt. Sie ist zweiundfünfzig, trägt Beerenrot und die silbernen Haare so hoch, dass jeder Türrahmen Respekt hat. Früher besaß sie neun Zimmer und in jedem einen eigenen Teekocher. Heute besitzt sie einen Koffer und eine hervorragende Haltung. Wer ihr den Stuhl zurechtrückt, bekommt ein Lächeln aus besseren Zeiten."
+    },
+    {
+      "id": "vorstellung.watchmaker",
+      "text": "Falls eure Uhr nachgeht, weiß Brändli das bereits. Er ist siebenundvierzig, kommt aus der Schweiz und trägt einen steifen runden Hut. Beim Zuhören beugt er sich vor, als hättet ihr Zahnräder in der Stirn. Er spricht fünf Sprachen, und in allen fünf sagt er am liebsten „Moment, bitte“. Eine Uhr, die steht, macht ihn traurig wie andere Leute ein Hund im Regen."
+    },
+    {
+      "id": "vorstellung.singer",
+      "text": "Dieses Lied kennt ihr noch nicht, aber in fünf Minuten summt ihr mit. Ruby ist neunundzwanzig, kommt aus Amerika und trägt Smaragdgrün, damit man sie auch im Nebel findet. Aus einem Teelöffel und einem Wasserglas macht sie ein ganzes Orchester. In Paris wartet eine große Bühne auf sie. Bis dahin nimmt sie, was gerade da ist, zum Beispiel diesen Gang."
+    },
+    {
+      "id": "vorstellung.secretary",
+      "text": "Greta ist schon eine Weile hier, ihr habt es nur nicht bemerkt. Sie ist achtunddreißig, kommt aus Schweden und trägt Schiefergrau mit einem Tintenfleck am Finger. Sie tippt schneller, als andere denken. Fragt man sie nach einem Termin, weiß sie auch das Wetter an diesem Tag. Gesprochen wird leise und nur das Nötigste. Dafür stimmt es dann auch."
+    },
+    {
+      "id": "vorstellung.conductor",
+      "text": "Die Fahrkarten, bitte. Das ist Huber, und er sagt es so freundlich, dass man gern gleich zwei hätte. Er ist achtundfünfzig, kommt aus Österreich, und seine Knöpfe glänzen wie kleine Sonnen. Jedes Knarren des Zuges kennt er persönlich. Zu manchen sagt er „Gute Nacht“. Nur Verspätungen nimmt er übel, und zwar nicht dem Zug, sondern den Bergen."
+    },
+    {
+      "id": "vorstellung.student",
+      "text": "Vorsicht, Ellenbogen, denn Lukas erklärt gerade etwas. Er ist einundzwanzig, studiert Physik in Wien, und an seiner dicken Brille wohnt ständig eine Idee. Zu Hause baut er Radios aus Dingen, die kurz zuvor noch etwas anderes waren. Seine Wirtin vermisst einen Wecker. Fragt ihn, warum der Himmel blau ist, und ihr verpasst zwei Haltestellen. Aber ihr steigt klüger aus."
+    },
+    {
+      "id": "vorstellung.doctor",
+      "text": "Wenn Doktor Szabó über den Brillenrand schaut, setzt man sich automatisch gerade hin. Sie ist vierundvierzig, Ärztin in Budapest und durch nichts aus der Ruhe zu bringen. Sie liebt Romane, am liebsten sehr dicke. Die letzte Seite liest sie immer zuerst, aus beruflicher Vorsicht. Wer ihr sein Leid klagt, bekommt einen klugen Satz und ein Pfefferminz. Meistens hilft das Pfefferminz."
+    },
+    {
+      "id": "vorstellung.waiter",
+      "text": "Vier Teller auf dem Arm, eine Kurve und kein Tropfen daneben: Das ist Morel. Er ist fünfundfünfzig, kommt aus Frankreich und arbeitet schon so lange im Zug, dass er auf festem Boden ein wenig schräg geht. Zu jedem Gesicht weiß er das Lieblingsgericht. Was am Nebentisch gesprochen wird, hat er selbstverständlich nicht gehört. Er lächelt nur immer an der richtigen Stelle."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Ein paar Fahrgäste schlafen schon, oder sie tun so. Man erkennt es daran, dass ein Auge offen bleibt. Wir lassen sie vorerst liegen. Weit kommen sie in diesem Zug ja nicht."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dort drüben sitzt noch jemand mit einem Notizbuch. Er ist Inspektor, wollte aber nur nach Paris, und zwar ausgeschlafen. Im Nachtzug, so hatte man ihm versprochen, schlafe man wie in einer Wiege. Das stimmt, wenn die Wiege über Kopfsteine rollt. Sein Hut hat eine schmale Krempe, und an einer Kette hängt eine Lupe aus Messing. Damit liest er bisher nur die Speisekarte."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dort drüben sitzt noch jemand mit einem Notizbuch. Sie ist Inspektorin, wollte aber nur nach Paris, und zwar ausgeschlafen. Im Nachtzug, so hatte man ihr versprochen, schlafe man wie in einer Wiege. Das stimmt, wenn die Wiege über Kopfsteine rollt. Ihr Hut hat eine schmale Krempe, und an einer Kette hängt eine Lupe aus Messing. Damit liest sie bisher nur die Speisekarte."
+    }
+  ]
+}

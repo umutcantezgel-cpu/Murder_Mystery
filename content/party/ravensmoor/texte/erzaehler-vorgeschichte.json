@@ -1,0 +1,35 @@
+{
+  "settingId": "ravensmoor",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.moor",
+      "text": "Macht es euch gemütlich und zieht die Decke ein Stück höher, denn jetzt wird es feucht. Wir reisen nach England, in das Jahr achtzehnhunderteinundneunzig. Hinter dem letzten Dorf hört die Straße auf, so zu tun, als wäre sie eine Straße. Dort beginnt das Moor. Es ist groß, es ist braun, und es gluckst. Die Leute sagen, es habe bisher zwei Hüte, einen Karren und einen sehr beleidigten Esel verschluckt. Den Esel hat es nach einer Stunde zurückgegeben. Mitten in diesem Moor liegt ein Hügel, und auf dem Hügel steht ein Haus. Es heißt Ravensmoor."
+    },
+    {
+      "id": "vorgeschichte.haus",
+      "text": "Ravensmoor ist dreihundert Jahre alt und knarrt in jedem einzelnen davon. Es hat vierzehn Schornsteine, von denen neun etwas taugen, und elf Gästezimmer, von denen zwei warm werden. Nachts redet das Haus. Dann ächzt die Treppe, die Läden klappern, und irgendwo seufzt eine Tür. Neue Gäste sitzen beim ersten Mal senkrecht im Bett. Pell, der Butler, beruhigt sie durch die geschlossene Tür. Das sei nur das Holz, sagt er. Er sagt es so würdevoll, dass danach erst recht niemand schläft. Seit dreißig Jahren sorgt er hier für Ordnung. Das Haus hat ihm in all der Zeit nie widersprochen. Jedenfalls nicht laut."
+    },
+    {
+      "id": "vorgeschichte.lord",
+      "text": "Der Herr des Hauses heißt Lord Edmund. Er ist einundsechzig, breit wie ein Schrank und ungefähr so gesprächig. Morgens liest er die Zeitung von gestern, denn die von heute kommt erst morgen. Das Personal grüßt er mit einem Nicken. Für ein großes Lob nickt er zweimal, das geschah zuletzt vor sieben Jahren. Die Köchin spricht noch heute davon. Doch manchmal, wenn er glaubt, dass niemand hinschaut, bleibt er draußen bei den Rosen stehen und nimmt den Hut ab. Fragt man ihn danach, hat er nur nach dem Wetter gesehen. Das Wetter, sagt er dann, sei in Ordnung. Meistens regnet es dabei."
+    },
+    {
+      "id": "vorgeschichte.tafel",
+      "text": "Allein wohnt er hier natürlich nicht. Da ist Lady Constance, seine junge Frau, seit einem Jahr im Haus. Seitdem stehen Blumen auf der Treppe, und manchmal hört man oben jemanden summen. Da ist Julian, sein Neffe. Er kommt immer nur für ein Wochenende und bleibt dann bis zum übernächsten. Da ist Doktor Marsh, die Hausärztin, die bei jedem Wetter kommt, denn ein anderes gibt es hier nicht. Abends sitzen alle an einem sehr langen Tisch. Zwischen zwei Stühlen könnte man bequem eine Kuh abstellen. Wer das Salz möchte, schreibt am besten einen Brief."
+    },
+    {
+      "id": "vorgeschichte.tage",
+      "text": "Wie vergeht hier draußen die Zeit? Langsam. Um sieben heizt jemand ein, um acht ist es fast warm, und um neun gibt es Haferbrei. Danach geht jeder seinem Vergnügen nach, soweit das Moor eines hergibt. Julian wettet mit sich selbst, welcher Regentropfen zuerst unten an der Scheibe ankommt. Meistens verliert er. Lady Constance schreibt Einladungen, die wegen Hochwasser dann doch keiner annimmt. Pell bügelt die Zeitung, damit sie nicht abfärbt. Und einmal in der Woche kommt Doktor Marsh zum Tee, misst dem Lord den Puls und rät ihm, weniger zu schimpfen. Er schimpft dann über den Rat."
+    },
+    {
+      "id": "vorgeschichte.dorf",
+      "text": "Im Dorf erzählt man sich viel über das Haus auf dem Hügel. Die Bäckerin schwört, nachts gehe dort eine Dame in Weiß um. Das ist die Wäsche. Der Postbote hat einmal ein Heulen gehört und ist bis zur Kirche gerannt. Das war Julian, der versucht hat, Flöte zu lernen. Und die Kinder behaupten, der Butler habe noch nie gelächelt. Darauf angesprochen, sagte Pell, er habe sehr wohl gelächelt, und zwar im Sommer achtzehnhundertvierundsiebzig. Doktor Marsh lacht über solche Geschichten. Trotzdem fährt auch sie lieber bei Tag über die Brücke. Dort unten gluckst es nämlich. Und manchmal gluckst es im Takt."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute Abend ist das Haus so voll wie lange nicht. Der Lord hat zum Dinner geladen, und wenn der Lord einlädt, dann kommt man. In der Küche brodelt es in neun Töpfen. Pell hat jedes Glas zweimal poliert und das dritte Mal nur zum Vergnügen. Lady Constance trägt Samt, Julian trägt seine fröhlichste Fliege, und Doktor Marsh hat sogar die Stiefel geputzt. Zum Nachtisch gibt es einen Pudding, der wackelt wie das Moor. Draußen zieht es sich zu, und weit entfernt grummelt etwas. Das wird schon vorbeiziehen. Seid ihr so weit? Dann klopft dreimal an die große Tür."
+    }
+  ]
+}

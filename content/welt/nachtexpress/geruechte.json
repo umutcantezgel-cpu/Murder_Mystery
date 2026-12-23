@@ -1,0 +1,175 @@
+{
+  "format": "geruechte/1",
+  "akte": "nachtexpress",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde eine Zeile, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "countess",
+      "runde": 1,
+      "zeilen": [
+        "Früher war der Schnee viel weißer."
+      ]
+    },
+    {
+      "figur": "countess",
+      "runde": 2,
+      "zeilen": [
+        "Haltung wärmt besser als jede Decke."
+      ]
+    },
+    {
+      "figur": "countess",
+      "runde": 3,
+      "zeilen": [
+        "Zum Frühstück trage ich grundsätzlich Samt."
+      ]
+    },
+    {
+      "figur": "watchmaker",
+      "runde": 1,
+      "zeilen": [
+        "Der Wind hat kein Gefühl für Takt."
+      ]
+    },
+    {
+      "figur": "watchmaker",
+      "runde": 2,
+      "zeilen": [
+        "Bei uns in Biel backt man jetzt Lebkuchen."
+      ]
+    },
+    {
+      "figur": "watchmaker",
+      "runde": 3,
+      "zeilen": [
+        "Meine Großmutter ging immer fünf Minuten vor."
+      ]
+    },
+    {
+      "figur": "singer",
+      "runde": 1,
+      "zeilen": [
+        "Schnee klingt in jeder Tonart anders."
+      ]
+    },
+    {
+      "figur": "singer",
+      "runde": 2,
+      "zeilen": [
+        "Zum Frühstück wünsche ich mir Pfannkuchen."
+      ]
+    },
+    {
+      "figur": "singer",
+      "runde": 3,
+      "zeilen": [
+        "Paris riecht bestimmt nach warmem Brot."
+      ]
+    },
+    {
+      "figur": "secretary",
+      "runde": 1,
+      "zeilen": [
+        "Ein Komma mehr schadet nie."
+      ]
+    },
+    {
+      "figur": "secretary",
+      "runde": 2,
+      "zeilen": [
+        "In Schweden nennt man das Frühling."
+      ]
+    },
+    {
+      "figur": "secretary",
+      "runde": 3,
+      "zeilen": [
+        "Im Frühling lerne ich Skifahren."
+      ]
+    },
+    {
+      "figur": "conductor",
+      "runde": 1,
+      "zeilen": [
+        "Der Berg hat leider keinen Fahrplan."
+      ]
+    },
+    {
+      "figur": "conductor",
+      "runde": 2,
+      "zeilen": [
+        "Meine Frau strickt immer zu kurze Socken."
+      ]
+    },
+    {
+      "figur": "conductor",
+      "runde": 3,
+      "zeilen": [
+        "Im Frühling blüht hier oben der Enzian."
+      ]
+    },
+    {
+      "figur": "student",
+      "runde": 1,
+      "zeilen": [
+        "Jede Flocke hat genau sechs Ecken."
+      ]
+    },
+    {
+      "figur": "student",
+      "runde": 2,
+      "zeilen": [
+        "Krähen erkennen einen am Gesicht."
+      ]
+    },
+    {
+      "figur": "student",
+      "runde": 3,
+      "zeilen": [
+        "Morgen trinke ich drei Tassen Kakao."
+      ]
+    },
+    {
+      "figur": "doctor",
+      "runde": 1,
+      "zeilen": [
+        "Kalte Füße machen immer schlechte Laune."
+      ]
+    },
+    {
+      "figur": "doctor",
+      "runde": 2,
+      "zeilen": [
+        "Im nächsten Kapitel wird bestimmt geheiratet."
+      ]
+    },
+    {
+      "figur": "doctor",
+      "runde": 3,
+      "zeilen": [
+        "Ein heißes Bad heilt fast jede Laune."
+      ]
+    },
+    {
+      "figur": "waiter",
+      "runde": 1,
+      "zeilen": [
+        "Die Butter ist heute hart wie Stein."
+      ]
+    },
+    {
+      "figur": "waiter",
+      "runde": 2,
+      "zeilen": [
+        "In Marseille isst man jetzt Orangen."
+      ]
+    },
+    {
+      "figur": "waiter",
+      "runde": 3,
+      "zeilen": [
+        "Croissants schmecken nur in Fahrtrichtung."
+      ]
+    }
+  ]
+}

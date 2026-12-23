@@ -1,0 +1,96 @@
+{
+  "settingId": "nachtexpress",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Detektiv ein Kostümtipp, Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "countess",
+      "kostuem": "Beerenrotes Kleid, Schal, hochgesteckte Haare, Brosche",
+      "auftritt": [
+        "Halte das Kinn immer oben",
+        "Lass dir den Stuhl zurechtrücken",
+        "Erzähl von Schlitten und Bällen"
+      ],
+      "satz": "Bei uns hat im Winter niemand gefroren."
+    },
+    {
+      "figur": "watchmaker",
+      "kostuem": "Brauner Anzug, Weste mit Uhrkette, runder Hut",
+      "auftritt": [
+        "Schau sehr oft auf die Uhr",
+        "Beug dich beim Zuhören weit vor",
+        "Sag jedem die genaue Uhrzeit"
+      ],
+      "satz": "Moment, bitte, da tickt etwas falsch."
+    },
+    {
+      "figur": "singer",
+      "kostuem": "Grünes Kleid, Glockenhut, lange Perlenkette",
+      "auftritt": [
+        "Summ und trommle auf allem",
+        "Begrüß Fremde wie alte Freunde",
+        "Lach laut und von Herzen"
+      ],
+      "satz": "Gib mir einen Takt, den Rest mache ich."
+    },
+    {
+      "figur": "secretary",
+      "kostuem": "Graues Kostüm, Baskenmütze, Notizblock, Stift",
+      "auftritt": [
+        "Sprich leise und sehr genau",
+        "Tippe beim Zuhören in der Luft",
+        "Erinnere alle an ihre Termine"
+      ],
+      "satz": "Das steht so nicht in meinen Notizen."
+    },
+    {
+      "figur": "conductor",
+      "kostuem": "Dunkelblaue Jacke mit Goldknöpfen, Schirmmütze, Laterne",
+      "auftritt": [
+        "Verlange von jedem die Fahrkarte",
+        "Zieh seufzend eine Taschenuhr",
+        "Grüß mit zwei Fingern an der Mütze"
+      ],
+      "satz": "Bei mir gibt es keine Verspätung, nur Wetter."
+    },
+    {
+      "figur": "student",
+      "kostuem": "Rostbrauner Mantel, Schiebermütze, dicke Brille",
+      "auftritt": [
+        "Erklär alles mit den Händen",
+        "Reib dir die kalten Finger",
+        "Schreib dauernd etwas auf"
+      ],
+      "satz": "Theoretisch müsste das eigentlich funktionieren."
+    },
+    {
+      "figur": "doctor",
+      "kostuem": "Gelber Mantel, Brille an einer Kette, Arzttasche",
+      "auftritt": [
+        "Schau über den Brillenrand",
+        "Lies in jeder Pause weiter",
+        "Bleib ruhig, auch wenn alle rufen"
+      ],
+      "satz": "Erst einmal tief einatmen, dann sehen wir weiter."
+    },
+    {
+      "figur": "waiter",
+      "kostuem": "Weiße Jacke, schwarze Fliege, Tuch überm Arm, Tablett",
+      "auftritt": [
+        "Frag ständig nach Wünschen",
+        "Balanciere etwas auf einer Hand",
+        "Hör weg, aber sehr auffällig"
+      ],
+      "satz": "Darf es noch etwas Süßes sein?"
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Grauer Mantel, Hut, Lupe, Notizbuch",
+      "auftritt": [
+        "Gähne, du warst fast eingeschlafen",
+        "Halte Dinge unter die Lupe",
+        "Frag ruhig und der Reihe nach"
+      ],
+      "satz": "Eigentlich wollte ich nur bis Paris schlafen."
+    }
+  ]
+}

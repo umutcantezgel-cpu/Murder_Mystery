@@ -125,6 +125,22 @@
     {
       "datei": "wahlen-b5.json",
       "bereich": "wahl"
+    },
+    {
+      "datei": "erzaehler-vorgeschichte.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-vorstellung.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "ui-einstimmung.json",
+      "bereich": "ui"
+    },
+    {
+      "datei": "ui-druck-steckbrief.json",
+      "bereich": "ui"
     }
   ],
   "generiert": "akte_export"

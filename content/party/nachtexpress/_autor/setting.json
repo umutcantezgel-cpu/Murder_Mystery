@@ -43,5 +43,15 @@
       "traegt": "Stimmung: Lukas ist hungrig und ein bisschen zerstreut."
     }
   ],
-  "ton": "Winter-Krimi im Zug: Schneetreiben, flackerndes Licht und höfliche Verdächtige. Spannung statt Gewalt. Lindqvist ist tot, aber die Tat bleibt Schatten und Geräusch."
+  "ton": "Winter-Krimi im Zug: Schneetreiben, flackerndes Licht und höfliche Verdächtige. Spannung statt Gewalt. Lindqvist ist tot, aber die Tat bleibt Schatten und Geräusch.",
+  "vorgeschichte": [
+    "gleis",
+    "zug",
+    "leute",
+    "stahl",
+    "reise",
+    "berge",
+    "heute"
+  ],
+  "vorstellung": true
 }

@@ -1,0 +1,35 @@
+{
+  "settingId": "nachtexpress",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.gleis",
+      "text": "Haltet eure Hüte fest, denn auf diesem Bahnsteig zieht es. Wir sind in Wien, es ist Dezember, und das Jahr heißt neunzehnhunderteinunddreißig. Auf Gleis eins steht ein Zug und schnaubt wie ein Pferd nach dem Bad. Nachtblau ist er, mit goldenen Buchstaben und einem Vorhang vor jeder Scheibe. Kofferträger rufen. Eine Dame sucht ihren Hund, und der Hund sucht etwas zu essen. Dann wird gepfiffen. Es ruckt, die Stadt rutscht langsam nach hinten, und alle winken, auch die, die hier gar niemanden kennen. So ein Zug fährt nämlich nicht einfach los. Er verabschiedet sich."
+    },
+    {
+      "id": "vorgeschichte.zug",
+      "text": "Der Nachtexpress fährt von Wien nach Paris, einmal quer durch Europa und einmal mitten durch die Alpen. Er hat Betten mit gestärkten Laken, Lampen mit kleinen Schirmen und Teppiche, auf denen man geht wie auf Moos. Wer hier einsteigt, redet sofort etwas leiser und sitzt etwas gerader. Nur die Suppe hält sich nicht daran, besonders in den Kurven. Erfahrene Reisende füllen den Teller darum höchstens halb. Alle anderen erkennt man am nächsten Morgen an der Krawatte. Angekommen ist der Zug bisher immer. Pünktlich war er auch schon, sogar zweimal."
+    },
+    {
+      "id": "vorgeschichte.leute",
+      "text": "In so einem Zug sitzen Menschen nebeneinander, die sich sonst nie begegnen würden. Da ist Gräfin Orlowa, die einen Titel hat, aber kein Land mehr dazu. Da ist Brändli, ein Uhrmacher aus der Schweiz, der dreimal am Tag nachsieht, ob die Zeit noch stimmt. Da ist Ruby aus Amerika, die singt, sobald die Schienen einen Takt hergeben. Und da ist Greta, die alles mitschreibt, sogar das Wetter. Am Anfang nickt man sich nur höflich zu. Nach dem ersten Tunnel redet man über die Heizung. Über die Heizung kann man nämlich in jeder Sprache schimpfen."
+    },
+    {
+      "id": "vorgeschichte.stahl",
+      "text": "Der wichtigste Fahrgast heißt Viktor Lindqvist. Das findet jedenfalls Viktor Lindqvist. Er ist einundsechzig, kommt aus Göteborg und ist mit Stahl sehr reich geworden. Man sagt, in jeder dritten Brücke Europas stecke ein Stück von ihm. Er steht um sechs auf, isst genau ein Ei und liest Zahlen, wie andere Leute Gedichte lesen. Greta tippt seine Briefe, manchmal im Stehen. Zu Kellnern ist er freundlicher als zu Königen. Er fragt sie nach ihren Kindern und merkt sich die Namen. Das passt nicht zu dem, was man sonst von ihm hört. Aber Züge machen mit Menschen seltsame Dinge."
+    },
+    {
+      "id": "vorgeschichte.reise",
+      "text": "Reisen heißt vor allem warten, nur mit schönerer Aussicht. Draußen ziehen Dörfer vorbei, in denen genau ein Licht brennt. Drinnen wird gestrickt, geblättert und höflich gegähnt. Ruby bringt einem Kind einen Stepptanz bei. Eine Stunde später können ihn auch vier Erwachsene und ein Pfarrer. Brändli stellt derweil die Uhr des Pfarrers, obwohl sie ganz richtig ging. Gräfin Orlowa erzählt von Schlittenfahrten in Petrograd, mit Glöckchen und Pelzmützen. Bei jedem Erzählen wird der Schlitten ein Pferd länger. Niemand verbessert sie. In einem fahrenden Zug darf jeder ein wenig größer sein als zu Hause."
+    },
+    {
+      "id": "vorgeschichte.berge",
+      "text": "Dann kommen die Berge. Zuerst sind es Hügel mit Kühen, später nur noch Felsen ohne Kühe. Der Zug schnauft und zieht sich Kurve um Kurve nach oben, durch Tunnel, die kein Ende nehmen wollen. In jedem Tunnel wird die Scheibe zum Spiegel, und alle betrachten ihr eigenes Gesicht. Manche rücken dabei heimlich die Haare zurecht. In den Dörfern hier oben liegt der Schnee bis an die Klinken. Die Leute gehen aus dem ersten Stock auf die Straße und finden das ganz normal. Ein Bahnwärter grüßt mit der Laterne. Danach kommt lange nichts mehr."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute Nacht schneit es so dick wie seit Jahren nicht. Im Zug ist es trotzdem gemütlich. Es gibt heiße Schokolade, und die Lampen wackeln im Takt der Schienen. Irgendwo wird gesungen, irgendwo wird geschnarcht, und beides passt erstaunlich gut zusammen. Die Flocken kommen jetzt waagerecht. In Paris warten morgen ein Kongress, eine große Bühne und mehrere Tanten. Bis dahin hat niemand etwas zu tun, außer sitzen, schauen und Kuchen essen. Zieht die Schals fester und rückt näher ans Glas. Hört ihr das? So klingt ein Zug, der noch fährt. Bitte einsteigen, die Türen schließen gleich."
+    }
+  ]
+}

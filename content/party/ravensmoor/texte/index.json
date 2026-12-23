@@ -93,6 +93,22 @@
     {
       "datei": "ui-akte.json",
       "bereich": "ui"
+    },
+    {
+      "datei": "erzaehler-vorgeschichte.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-vorstellung.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "ui-einstimmung.json",
+      "bereich": "ui"
+    },
+    {
+      "datei": "ui-druck-steckbrief.json",
+      "bereich": "ui"
     }
   ]
 }

@@ -78,9 +78,7 @@ Map<String, String> _festeWahl({required bool letzte, String fall = 'schlosskell
 List<({Map<String, Object?> sache, Map<String, Object?> darstellung})> _verlauf(
     KlassenFaehigkeit? f, {required String pfad, required int n, required bool solo, required Map<String, String> wahl, String fall = 'schlosskeller'}) {
   final s = klassenSitzung(fall: fall, n: n, pfad: pfad, solo: solo, mitAbstecher: true);
-  // Akten ohne den Zusatz klassen: die Wirkung trotzdem anlegen, um zu zeigen,
-  // dass sie dort ebenso pfadgleich wäre (freigeschaltet ist sie dort nicht).
-  final k = fall == 'schlosskeller' || f == null ? karteMit(s, f) : PartyKartenSession(s, klasse: KlasseWirkung.amTisch(s, f));
+  final k = karteMit(s, f);
   addTearDown(k.dispose);
   final aufnahmen = <({Map<String, Object?> sache, Map<String, Object?> darstellung})>[];
   for (var r = 1; r <= 3; r++) {
@@ -232,12 +230,12 @@ void main() {
       expect(KlasseWirkung.fuer(s, 'unbekannt'), isNull);
       expect(KlasseWirkung.fuer(s, null), isNull);
       for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
-        final andere = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first);
+        final andere = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first, ohneKlassen: true);
         expect(andere.daten.hat('klassen'), isFalse, reason: akte);
         expect(KlasseWirkung.fuer(andere, 'forensic'), isNull, reason: akte);
         expect(andere.daten.geruechte, isNull, reason: '$akte: keine Gerüchte ohne Klassen');
       }
-      for (final akte in ['sendeschluss', 'abendfrieden', 'siegel']) {
+      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
         final mit = klassenSitzung(fall: akte, n: 4, pfad: klassenDaten(akte).kanon.pfade.first);
         expect(KlasseWirkung.fuer(mit, 'forensic'), isNotNull, reason: akte);
         expect(mit.daten.geruechte?.akte, akte);
