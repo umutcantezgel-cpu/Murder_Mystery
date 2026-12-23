@@ -250,7 +250,6 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
       _meldung = e == null ? l.ermittlung_passt_nicht : null;
     });
     if (e == null) return false;
-    Klang.instanz.spiele('stempel');
     // Erst zittert der Faden aus, dann kommt der Gedanke.
     Future.delayed(MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 720), () {
       if (mounted) widget.onErtrag(e);

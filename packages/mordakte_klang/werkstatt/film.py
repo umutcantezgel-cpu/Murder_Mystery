@@ -16,21 +16,21 @@ LAENGE, RATE = 59.0, 48000
 GRUPPEN = {
     'de': {
         'haus': ('Ein Gewitter. Ein Herrenhaus. Ein Toter.', [0.55, 2.95, 5.6]),
-        'regeln': ('Befrage Verdächtige. Würfele um jede Spur. Sammle Beweise.', [8.5, 14.5, 20.0]),
+        'regeln': ('Finde die Lüge. Such mit eigenen Händen. Zieh die Fäden zusammen.', [8.5, 14.5, 20.0]),
         'orte': ('Ein Nachtzug im Schnee. Ein Motel im Neonlicht. Ein Fernsehstudio, nach Sendeschluss.', [24.35, 28.35, 32.35]),
         'runde': ('Allein, reihum, oder online. Und wer war es?', [36.45, 41.6]),
-        'titel': ('Jede Akte, ein neuer Fall. Mordakte. Der Krimi-Abend, für ein bis zwanzig Leute.', [46.45, 52.0, 53.5]),
+        'titel': ('Acht Akten. Eine große Geschichte. Mordakte. Der Krimi-Abend, für ein bis zwanzig Leute.', [46.45, 48.1, 52.0, 53.5]),
     },
     'en': {
         'haus': ('A thunderstorm. A manor house. A dead man.', [0.55, 2.95, 5.6]),
-        'regeln': ('Question the suspects. Roll for every clue. Gather the evidence.', [8.5, 14.5, 20.0]),
+        'regeln': ('Find the lie. Search with your own hands. Pull the threads together.', [8.5, 14.5, 20.0]),
         'orte': ('A night train in the snow. A motel in neon light. A television studio, after sign-off.', [24.35, 28.35, 32.35]),
         'runde': ('Alone, in turns, or online. So who did it?', [36.45, 41.6]),
-        'titel': ('Every file, a new case. Mordakte. The crime evening, for one to twenty people.', [46.45, 52.0, 53.5]),
+        'titel': ('Eight cases. One long story. Mordakte. The crime evening, for one to twenty people.', [46.45, 48.1, 52.0, 53.5]),
     },
 }
 WAHL = {
-    'de': {'haus': 0, 'regeln': 2, 'orte': 2, 'runde': 1, 'titel': 2},
+    'de': {'haus': 0, 'regeln': 2, 'orte': 2, 'runde': 1, 'titel': 1},
     'en': {'haus': 0, 'regeln': 0, 'orte': 0, 'runde': 0, 'titel': 0},
 }
 SPRACHE = 'en' if '--sprache=en' in sys.argv else 'de'
@@ -86,7 +86,7 @@ def mischen(arbeit, ziel):
         stuecke = list(teile(y, r, len(zeiten)))
         if name == 'titel' and SPRACHE != 'de':
             # Den Namen des Spiels spricht er auch auf Englisch deutsch aus.
-            stuecke[1] = list(teile(sf.read(arbeit / f"titel_{WAHL['de']['titel']}.wav")[0], r, len(zeiten)))[1]
+            stuecke[2] = list(teile(sf.read(arbeit / f"titel_{WAHL['de']['titel']}.wav")[0], r, len(zeiten)))[2]
         for t, stueck in zip(zeiten, stuecke):
             stueck = stueck * 0.12 / np.sqrt((stueck**2).mean())
             spur[int(t * r):int(t * r) + len(stueck)] += stueck

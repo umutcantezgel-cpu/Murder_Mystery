@@ -47,6 +47,10 @@ class FerneLaute {
     'atmo_museum': ['heizung', 'knarz', 'schritte'],
     'atmo_depot': ['heizung', 'knarz'],
     'atmo_zugdunkel': ['knarz'],
+    'atmo_paris': ['hund', 'bahn'],
+    'atmo_parisabend': ['hund'],
+    'atmo_passage': ['tuer', 'schritte'],
+    'atmo_cafe': ['tuer'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.

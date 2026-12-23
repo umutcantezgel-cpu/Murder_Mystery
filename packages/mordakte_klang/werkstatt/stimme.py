@@ -281,7 +281,7 @@ AUSSPRACHE = {
     'Lounge': 'Laundsch', 'Hotellounge': 'Hotellaundsch', 'Jukebox': 'Dschuhkbox',
     # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
     'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
-    'Curie': 'Küri', 'Mademoiselle': 'Madmoasell', 'Claudine': 'Klodine', 'Jazz': 'Dschäss', 'Doc': 'Dock',
+    'Curie': 'Küri', 'Miroir': 'Miroar', 'Monsieur': 'Mössjö', 'Odile': 'Odihl', 'Marseille': 'Marsej', 'Cincinnati': 'Sinsinnati', 'G': 'Geh', 'L': 'Ell', 'T': 'Teh', 'W': 'Weh', 'F': 'Eff', 'Mademoiselle': 'Madmoasell', 'Claudine': 'Klodine', 'Jazz': 'Dschäss', 'Doc': 'Dock',
     'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
 # Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.
