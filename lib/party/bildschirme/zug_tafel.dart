@@ -395,8 +395,16 @@ class TischrufTafel extends StatelessWidget {
           const SizedBox(height: 8),
           // „Dein Moment“ (Finale §3.4): Die Spur verwischt; der Tisch ruft nochmal oder einen Umweg.
           Text(s.ui(s.einfluss && s.zug!.verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: MPapierSchrift.text),
+          const SizedBox(height: 14),
+          MKnopf(text: s.ui('ui.zug.nochmal'), onPressed: () => s.tischruf(Tischruf.nochmal)),
+          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.nochmal'), style: MPapierSchrift.leise)),
+          const SizedBox(height: 8),
+          MKnopf(text: s.ui('ui.zug.umweg_knopf'), art: MKnopfArt.zweit, onPressed: () => s.tischruf(Tischruf.umweg)),
+          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.umweg'), style: MPapierSchrift.leise)),
+          // Die Karten stehen unter den Knöpfen: Auf dem Handy sind so beide Wege
+          // ohne Rollen zu sehen, die angeschnittenen Karten laden zum Rollen ein.
           if (s.hatKarten) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             MKartenablage(
               child: KartenHand(
                 vorrat: s.vorrat,
@@ -411,12 +419,6 @@ class TischrufTafel extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 16),
-          MKnopf(text: s.ui('ui.zug.nochmal'), onPressed: () => s.tischruf(Tischruf.nochmal)),
-          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.nochmal'), style: MPapierSchrift.leise)),
-          const SizedBox(height: 8),
-          MKnopf(text: s.ui('ui.zug.umweg_knopf'), art: MKnopfArt.zweit, onPressed: () => s.tischruf(Tischruf.umweg)),
-          if (s.einfluss) Padding(padding: const EdgeInsets.only(top: 4), child: Text(s.ui('einfluss.tischruf.umweg'), style: MPapierSchrift.leise)),
         ]),
       ),
     ]);

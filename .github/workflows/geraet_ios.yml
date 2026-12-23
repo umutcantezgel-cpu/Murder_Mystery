@@ -34,16 +34,14 @@ defaults:
 jobs:
   ios:
     name: iOS-Simulator auf ${{ matrix.rechner }}
-    # Auf Intel friert der Simulator mit einem großen iPhone beim Zeichnen der Karte ein, darum dort das kleine.
-    # ARM-Rechner sind schneller, aber oft nicht frei; GitHub bricht den Lauf dann nach 15 Minuten ab.
+    # Nur ARM: Auf Intel-Macs antwortet die App im Simulator nicht, und für macos-26 war nie ein Rechner frei.
+    # Ist auch hier keiner frei, bricht GitHub den Lauf nach 15 Minuten ab; dann später neu starten.
     runs-on: ${{ matrix.rechner }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {rechner: macos-15-intel, geraete: klein}
-          - {rechner: macos-26, geraete: iPhone iPad}
           - {rechner: macos-15, geraete: iPhone iPad}
     steps:
       - uses: actions/checkout@v4
