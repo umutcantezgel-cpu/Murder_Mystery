@@ -946,8 +946,8 @@ walter: Setz dich. Es gibt Donnerstagskuchen. Also, ab Mittag. Vorher gibt es nu
 +thema geredet
 # Hast du jemandem vom Schrank erzählt?
 = Did you tell anybody about the cabinet?
-walter: Meiner Hilde, auf dem Friedhof. Die ganze Geschichte, mit allen fünf Siegeln. Zwei Stunden hab ich geredet. Sie hat wieder nichts gesagt. Aber sie hört besser zu als früher.
-= My Hilde, at the cemetery. The whole story, with all five seals. I talked for two hours. She didn’t say a word again. But she listens better than she used to.
+walter: Meiner Frau, auf dem Friedhof. Die ganze Geschichte, mit allen fünf Siegeln. Zwei Stunden hab ich geredet. Sie hat wieder nichts gesagt. Aber sie hört besser zu als früher.
+= My wife, at the cemetery. The whole story, with all five seals. I talked for two hours. She didn’t say a word again. But she listens better than she used to.
 +thema haken wenn=a4_haken
 # Für wen ist der zwanzigste Haken?
 = Who is the twentieth hook for?

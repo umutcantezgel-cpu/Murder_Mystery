@@ -118,6 +118,7 @@ const gestaltHoehen = <String, double>{
   // Kleingarten
   'bienenkasten': 0.96,
   'zwergenregal': 1.5,
+  'zwergensockel': 1.1,
   'topfregal': 1.5,
   'rasenmaeher': 0.86,
   'stuhlstapel': 1.14,
@@ -300,6 +301,7 @@ const _regeln = <_Regel>[
   (muster: 'akazie', gestalt: 'akazie', arten: {'tree'}),
   // Kleingarten
   (muster: 'bienen(kasten|stock|korb)', gestalt: 'bienenkasten', arten: null),
+  (muster: 'kasimir auf', gestalt: 'zwergensockel', arten: {'statue'}),
   (muster: 'gartenzwerg', gestalt: 'zwergenregal', arten: {'bookshelf', 'cabinet'}),
   (muster: 'blumentöpfe', gestalt: 'topfregal', arten: {'bookshelf', 'cabinet'}),
   (muster: 'einmach|konserven', gestalt: 'vorratsregal', arten: {'bookshelf', 'cabinet'}),

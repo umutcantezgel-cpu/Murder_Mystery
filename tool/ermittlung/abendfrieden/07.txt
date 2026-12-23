@@ -1,0 +1,691 @@
+// Mord im Abendfrieden, Kapitel 7: Sonntagmorgen, acht bis zehn. Gießen nicht vergessen.
+@kapitel minuten=65 start=11.5/13.5 zeit=tag trocken tot=halm ende=bericht braucht=af_kasimir_da,af_zwei_rollen,af_liegt_noch,af_swantje_zwei,af_sieben_wahr,af_weg,af_nein,af_vorsitz_jutta,af_saege,af_quittungen,af_brief_hannes,af_birnbaum,af_wohnt,af_rosen,af_ordnung,af_topf,af_anderer_halm,af_vorsitz,af_rueckseite,af_spaten nimmt=af_zweites_blatt,af_jutta_sicher,af_vier_voelker
+# Gießen nicht vergessen
+= Don’t Forget to Water
+* Um neun ist Wahl. Du weißt, wer es war. Jetzt musst du es nur noch verstehen.
+= The election is at nine. You know who did it. Now all you have to do is understand it.
+
+@vorspann
+Sonntag, acht Uhr. Der Himmel ist so blau, als wäre nichts gewesen. In den Pfützen baden Spatzen, ganz ohne Genehmigung. Halm hätte dafür ein Formular gehabt.
+= Sunday, eight o’clock. The sky is so blue that you would think nothing had happened. Sparrows are bathing in the puddles without any kind of permit. Halm would have had a form for that.
+Hannes hat Brötchen gebacken, im Lehmofen, trotz Feuerverbot. Es hat ja geregnet. Neun Leute sitzen an der Festtafel und schieben sich die Butter zu. Der Stuhl am Kopfende ist leer, und jemand hat ein Gedeck davor gestellt.
+= Hannes has baked rolls in the clay oven, in spite of the fire ban. It has rained, after all. Nine people are sitting at the long table, passing each other the butter. The chair at the head is empty, and somebody has laid a place in front of it.
+Jutta sitzt neben Rüdiger. Sie hat nasse Haare und eine frisch gebügelte Bluse. Sie sieht dich nicht an. Sie sieht den kleinen Topf neben deinem Klappstuhl an.
+= Jutta is sitting beside Rüdiger. Her hair is wet and her blouse is freshly ironed. She isn’t looking at you. She is looking at the little pot beside your folding chair.
+Die Tomate lässt alle Blätter hängen.
+= The tomato is drooping in every leaf.
+
+@abspann
+Deine Chefin kommt um zehn nach neun durch das Tor. Sie trägt Gummistiefel. An einem davon hängt noch das Preisschild. „Fragen Sie nicht“, sagt sie.
+= Your boss comes through the gate at ten past nine. She is wearing wellingtons. One of them still has its price tag on. “Don’t ask,” she says.
+Im September wurde doch noch gewählt. Auf dem Zettel stand ein einziger Name. Alle haben ihn angekreuzt, auch du. Jutta hat die Wahl nicht angenommen. Sie hat einen Brief geschickt, mit Datum und Uhrzeit.
+= In September they held the election after all. There was one single name on the ballot. Everyone put a cross next to it, you as well. Jutta didn’t accept. She sent a letter, with date and time.
+„Er hätte es mir nur sagen müssen“, stand darin. „Und ich hätte nur fragen müssen.“
+= “He only had to tell me,” it said. “And I only had to ask.”
+Du hast deinen Bericht abgetippt und unterschrieben. Es war alles richtig. Täterin, Uhrzeit, Hergang, Geständnis. Darunter war noch eine Zeile frei.
+= You typed up your report and signed it. It was all correct. Culprit, time, sequence of events, confession. There was one line left at the bottom.
+Du weißt bis heute nicht, warum du sie geschrieben hast. „Der Fall ist gelöst. Etwas fehlt.“
+= To this day you don’t know why you wrote it. “The case is solved. Something is missing.”
+Marlies klappt die Mappe zu. „Drei Wochen später habe ich Ihnen den Brief geschickt“, sagt sie. „Wegen dieser Zeile.“
+= Marlies closes the folder. “Three weeks later I sent you the letter,” she says. “Because of that line.”
+
+@personen halm=bei_halm jutta=18.5/14.5 ruediger=17.5/14.5 gisela=16.5/14.5 walter=15.5/14.5 swantje=18.5/12.5 hannes=12.5/14.5 hilde=16.5/12.5 tarek=15.5/12.5
+
+// ------------------------------------------------------------- Fakten
+@fakt af_fingerhut ding bleibt
+# Ein roter Fingerhut
+= A red thimble
+Aus Gummi, zum Geldzählen. Er steckte in der Blumenerde, neben der Wurzel meiner Tomate. Halm hat sie um sieben nach zehn umgetopft. Danach hat ihn jemand verloren, der es nicht bemerkt hat.
+= Made of rubber, for counting money. It was in the potting soil, next to the root of my tomato. Halm was repotting it at seven minutes past ten. After that somebody lost it and didn’t notice.
+@fakt af_wortlaut aussage bleibt
+# Was auf Halms Zettel stand
+= What Halm’s note said
+Swantje kann ihn auswendig: „Wahlzettel neu drucken. Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser.“
+= Swantje knows it by heart: “Reprint ballots. Jutta: no, not treasurer again. Jutta: chair. She can do it better.”
+@fakt af_komma gedanke bleibt
+# Ein Komma
+= A comma
+In dem schwarzen Umschlag stand „nein,“ mit einem Komma. Nach einem Komma geht ein Satz weiter. Jutta hat nur bis dahin gelesen. Weiter ging ihr Blatt nicht.
+= In the black envelope it said “no,” with a comma. After a comma a sentence goes on. Jutta only read that far. Her sheet of paper didn’t go any further.
+@fakt af_saege_ab aussage bleibt
+# Die Säge kommt nicht
+= The saw isn’t coming
+„Krone und Stamm“ hat zurückgerufen. Halm hat am Samstag abbestellt. Die Kosten nehme er auf sich, hat er gesagt.
+= “Crown and Trunk” rang back. Halm cancelled on Saturday. He would take the cost on himself, he said.
+@fakt af_gestanden aussage bleibt
+# Juttas Geständnis
+= Jutta’s confession
+Sie hat am Mittag gelesen: „Jutta: nein,“. Sie hat zwölf Jahre gezählt. Um vier nach zehn ist sie aufgestanden, und um neun nach zehn saß sie wieder da.
+= At noon she read: “Jutta: no,”. She counted twelve years. At four minutes past ten she stood up, and at nine minutes past ten she was sitting there again.
+@fakt blatt_abendfrieden_halb schrift bleibt
+# Ein halber Zettel
+= Half a note
+Jutta trug ihn die ganze Nacht in der Brusttasche. Zwei Zeilen in Halms Schrift. Unten ist das Papier so gerade abgeschnitten wie mit dem Lineal.
+= Jutta carried it in her breast pocket all night. Two lines in Halm’s handwriting. At the bottom the paper has been cut off as straight as if with a ruler.
+- „Wahlzettel neu drucken.“
+= “Reprint ballots.”
+- „Jutta: nein,“
+= “Jutta: no,”
+@fakt af_heft schrift bleibt
+# Das grüne Heft
+= The green notebook
+Zweiundzwanzig Jahre Verstöße. Hinter jedem steht: „Erledigt. Selbst bezahlt.“
+= Twenty-two years of offences. After every one it says: “Settled. Paid it myself.”
+- „Dorn: Birnbaum zweimal gemessen. Genau richtig. Paragraf zwölf wird geändert.“
+= “Dorn: measured pear tree twice. Exactly right. Paragraph twelve to be changed.”
+- „Hecht: wohnt in der Laube. Braucht dichte Tür und Adresse. Ab Montag Platzwart.“
+= “Hecht: lives in summerhouse. Needs a proper door and an address. Groundsman from Monday.”
+- „Löffler: Mein Brief kam einen Tag zu spät. Miete bezahlt bis Weihnachten. Er muss nur wieder aufmachen.“
+= “Löffler: my letter came a day too late. Rent paid until Christmas. All he has to do is open again.”
+- „Pfennig: Rindenmulch. Schwimmt gern. Soll sie.“
+= “Pfennig: bark mulch. Likes swimming. Let her.”
+- „Halm: sagt nie etwas. Offen.“
+= “Halm: never says anything. Unsettled.”
+@fakt af_letzte_seite schrift bleibt
+# Die Seite von Samstag
+= Saturday’s page
+„Wahlzettel neu drucken. Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser. Morgen sage ich es allen.“
+= “Reprint ballots. Jutta: no, not treasurer again. Jutta: chair. She can do it better. Tomorrow I shall tell everyone.”
+@fakt af_dreizehn schrift bleibt
+# Die letzte Zeile
+= The last line
+„Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“
+= “Plot thirteen. Welcome. Don’t forget to water.”
+
+// ------------------------------------------------------------- Ziele
+@ziel z_giessen fertig=af_fingerhut
+# Deine Tomate vertrocknet. Seit gestern Abend.
+= Your tomato is drying up. It has been since last night.
+? Der Topf steht neben deinem Klappstuhl auf der Festwiese.
+= The pot is next to your folding chair on the party lawn.
+? Gieß sie. Und sieh hin, was das Wasser macht.
+= Water it. And watch what the water does.
+@ziel z_wortlaut wenn=af_fingerhut fertig=af_wortlaut
+# Du weißt, wer. Du weißt nicht, warum. Was genau stand auf Halms Zettel?
+= You know who. You don’t know why. What exactly did Halm’s note say?
+? Swantje hat die Wahlzettel getippt. Sie merkt sich jeden Satz.
+= Swantje typed the ballot papers. She remembers every sentence.
+@ziel z_rueckruf wenn=af_fingerhut fertig=af_saege_ab
+# Im Vereinsheim klingelt das Telefon.
+= The telephone is ringing in the clubhouse.
+? Es ist an der Wand neben der Kaffeemaschine.
+= It is on the wall next to the coffee machine.
+@ziel z_jutta wenn=af_komma fertig=af_gestanden
+# Sprich mit Jutta. Sie wartet schon.
+= Talk to Jutta. She is already waiting.
+? Sie sitzt an der Festtafel. Sag ihr nur, was du beweisen kannst.
+= She is sitting at the long table. Only tell her what you can prove.
+? Zuerst die Rollen, dann der Fingerhut, dann das Komma.
+= First the rolls, then the thimble, then the comma.
+@ziel z_kasimir wenn=ereignis:e_tisch fertig=raetsel:r_muetze
+# Kasimir weiß alles. Öffne seine Mütze.
+= Kasimir knows everything. Open his cap.
+? Er steht auf der Festtafel vor dem leeren Stuhl.
+= He is standing on the long table in front of the empty chair.
+? An der Laterne steht ein Spruch. Denk an die Gartenordnung: Ruheprobe, Zwerge, Gegenteil.
+= There is a saying on the lantern. Think of the club rules: silence, gnomes, opposite.
+@ziel z_heft wenn=raetsel:r_muetze fertig=ereignis:e_kasse
+# Das grüne Heft. Lies die letzte Seite, und zeig das Heft den anderen.
+= The green notebook. Read the last page, and show the notebook to the others.
+? Die Seite von Samstag klebt zusammen. Lege sie auf der Festtafel aus.
+= Saturday’s page is stuck together. Lay it out on the long table.
+? Danach zeig Gisela, Rüdiger und Hannes, was über sie im Heft steht.
+= Then show Gisela, Rüdiger and Hannes what the notebook says about them.
+@ziel z_bericht wenn=ereignis:e_kasse fertig=bericht
+# Schreib deinen Bericht.
+= Write your report.
+? Alles, was du brauchst, steht in deinem Notizbuch.
+= Everything you need is in your notebook.
+
+// ------------------------------------------------------------- Stellen
+@stelle topf7 ort=klappstuhl_neu
+# Die Tomate für Parzelle dreizehn
+= The tomato for plot thirteen
+Die Erde ist hart wie ein Keks. Das Schild steckt schief. „Tut mir leid“, sagst du. Gestern Abend, heute Nacht, heute früh. Jedes Mal ist etwas dazwischengekommen.
+= The soil is as hard as a biscuit. The sign is crooked. “I’m sorry,” you say. Last night, in the night, early this morning. Every time something got in the way.
++griff giessen7 raetsel=r_topf gibt=af_fingerhut
+# Endlich gießen
+= Water it at last
+Rot. Aus Gummi. Mit kleinen Noppen für die Scheine. „Der taucht auf“, hat sie gesagt. „Der taucht immer auf.“
+= Red. Made of rubber. With little bumps for the banknotes. “It’ll turn up,” she said. “It always turns up.”
+Du hast ihr auf den Daumen gesehen, kurz vor elf, und gelächelt. Und er war nicht da.
+= You looked at her thumb, just before eleven last night, and smiled. And it wasn’t there.
+
+@stelle fon7 ort=kaffeemaschine wenn=af_fingerhut gibt=af_saege_ab
+# Das Telefon klingelt
+= The telephone is ringing
+„Krone und Stamm“, sagt eine Männerstimme, diesmal lebendig. „Sie haben heute Nacht angerufen und nur geatmet. Ist es wegen Herrn Halm? Der hat am Samstag abbestellt.“
+= “Crown and Trunk,” says a man’s voice, live this time. “You rang last night and just breathed. Is it about Mr. Halm? He cancelled on Saturday.”
+„Er hat gesagt, vier Meter und zwei Handbreit seien genau richtig“, sagt die Stimme. „Man habe nur bisher falsch gemessen. Die Anfahrt müssen wir trotzdem berechnen, hab ich gesagt. Und er: Nein, das nehme ich auf mich.“
+= “He said four metres and two hands’ breadths was exactly right,” says the voice. “It had only ever been measured wrongly. We’ll still have to charge for the call-out, I said. And he said: No, I’ll take that on myself.”
+
+@stelle kasimir7 ort=festtafel_2 wenn=ereignis:e_tisch
+# Kasimir auf der Festtafel
+= Kasimir on the long table
+Du hast ihm die Papierfusseln aus dem Bart gezupft. Unter der Mütze läuft ein feiner Ring mit winzigen Zahlen rundherum. Auf der Laterne steht, mit dem Lineal gezogen: „Erst die Stille. Dann die Versammlung. Dann das Gegenteil.“
+= You have picked the paper fluff out of his beard. Under his cap a fine ring with tiny numbers runs all the way around. On the lantern it says, in letters drawn with a ruler: “First the silence. Then the assembly. Then the opposite.”
++griff drehen7 raetsel=r_muetze gibt=af_heft
+# Die Mütze drehen
+= Turn the cap
+Es knirscht, dann löst sie sich. Innen ist es trocken. Zusammengerollt wie ein Fernrohr steckt da ein grünes Heft.
+= It grinds, then it comes off. It is dry inside. Rolled up like a telescope there is a green notebook.
++griff seite7 wenn=raetsel:r_muetze raetsel=r_seite gibt=af_letzte_seite,af_dreizehn
+# Die letzte Seite ablösen
+= Peel off the last page
+Rote Farbe hat die Seite zugeklebt. Sie kommt in Stücken herunter. Es ist sehr still an der Tafel, und es ist keine Ruheprobe.
+= Red paint has stuck the page shut. It comes away in pieces. It is very quiet at the table, and it isn’t the silence.
+
+@stelle halm7 ort=korbsessel_halm wenn=af_komma
+# Halm
+= Halm
+Jemand hat ihm die karierte Decke über die Knie gelegt und Ludwigs reifste Tomate daneben. „Du hättest es ihr am Samstag sagen können“, sagst du. „Um halb vier. Ihr habt nebeneinander gestanden.“
+= Somebody has put the checked blanket over his knees and Ludwig’s ripest tomato next to it. “You could have told her on Saturday,” you say. “At half past three. You were standing next to each other.”
+
+@stelle bank7 ort=20.5/8.5
+# Dein eigener Garten
+= Your own garden
+Die Farbe am Bänkchen ist trocken. Auf der Rückseite des Schildes „Trocknet noch“ steht auch etwas. Inzwischen drehst du alles um. „Zwei Plätze. Man weiß ja nie.“
+= The paint on the little bench is dry. There is something on the back of the “Wet paint” sign as well. By now you turn everything over. “Seats two. You never know.”
+
+@stelle birne7 ort=birnbaum wenn=af_saege_ab
+# Alfreds Birnbaum
+= Alfred’s pear tree
+Am Stamm hängt neben dem alten Zollstock jetzt ein zweiter. Jemand hat ihn heute früh aus dem Gewächshaus geholt und dazugehängt. Du ahnst, wer. Der Knoten ist aus rosa Wolle.
+= Next to the old folding rule a second one is now hanging from the trunk. Somebody fetched it from the greenhouse this morning and hung it there. You can guess who. The knot is made of pink wool.
+
+@stelle tor7 ort=am_vereinstor
+# Das Tor
+= The gate
+Das Netz hängt noch. Die Spinne hat in der Mitte eine Fliege. Von der Unterführung hört man eine Pumpe. Um neun, hat deine Chefin gesagt.
+= The web is still there. The spider has caught a fly in the middle. From the underpass you can hear a pump. At nine, your boss said.
+
+@stelle schrank7 ort=am_pokalschrank wenn=af_gestanden
+# Unter dem Pokalschrank
+= Under the trophy cabinet
+Du legst dich noch einmal auf den Bauch und holst die zwei Cent heraus. Du brauchst dafür ein Lineal. Es hängt eines am Schrank, an einer Schnur.
+= You lie down on your stomach once more and get the two cents out. You need a ruler for it. There is one hanging from the cabinet on a piece of string.
++griff cent7 gibt=m_cent
+# Die Münze einstecken
+= Put the coin in your pocket
+Du weißt schon, wem sie gehört. Der Kasse.
+= You already know whose it is. It belongs to the cash box.
+
+// ------------------------------------------------------------- Kleinkram
+@ding lehmofen
+Warm. Auf der Klappe steht mit Kreide: „Ausnahme genehmigt. Der Verein.“ Neun Leute haben unterschrieben. Die Spinne ist in den Kräutertopf umgezogen.
+= Warm. On the hatch somebody has chalked: “Exception granted. The Club.” Nine people have signed. The spider has moved into the herb pot.
+@ding schaukasten
+Swantje hat eine neue Seite aufgehängt. Sie ist leer. Nur oben steht ein Datum, und darunter: „Heute keine ‚Blattlaus‘.“
+= Swantje has put up a new page. It is blank. There is only the date at the top, and under it: “No ‘Greenfly’ today.”
+@ding rasenmaeher
+Der Waschbär ist aufgewacht. Er wäscht sich die Hände in einer Pfütze, sehr gründlich, und sieht dich dabei an.
+= The raccoon has woken up. He is washing his hands in a puddle, very thoroughly, and watching you as he does so.
+@ding dusche
+Das Handtuch hängt zum Trocknen auf der Stange. Am Haken klebt jetzt ein Namensschild: „R. Hecht“. Mit Lineal, aber etwas schief. Das hat jemand anderes geschrieben.
+= The towel is hanging on the rail to dry. There is now a name tag on the hook: “R. Hecht”. Written with a ruler, but slightly crooked. Somebody else wrote that.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_topf art=handgriff
+# Was das Wasser freispült
+= What the water washes free
+Das Wasser steht erst, dann sinkt es. Sieh genau hin.
+= The water stands for a moment, then it sinks in. Look closely.
+$ handgriff: "nahaufnahme"
+$ grund: "erde"
+$ belag: "erde"
+$ streu: ["kiesel", "zweig"]
+$ menge: 10
++ding was=blatt x=30 y=26 gross=1.2
++ding was=erdklumpen x=60 y=54 gross=1.2 lose=ja ueber=hut
++fund hut was=knopf x=60 y=54 gross=1.0 farbe=C0282D sicht=pinsel
+# Etwas Rotes
+= Something red
+Klein, rund und hohl. Erst denkst du an eine Knospe.
+= Small, round and hollow. At first you think it is a bud.
++fund schild was=zettel x=26 y=70 gross=1.0 sicht=offen
+# Das schiefe Schild
+= The crooked sign
+Auf der Rückseite steht in sehr gerader Schrift: „Mag morgens Sonne und wenn man mit ihr redet.“
+= On the back it says in very straight handwriting: “Likes the morning sun and being talked to.”
++fund wurzel was=faden x=76 y=34 gross=0.9 farbe=E8DFC8 sicht=lupe noetig=nein
+# Eine neue Wurzel
+= A new root
+Weiß und dünn wie ein Haar. Sie ist in dieser Nacht gewachsen, trotz allem.
+= White and as thin as a hair. It grew last night, in spite of everything.
++ende
+Die Blätter heben sich ein kleines Stück. „Gießen nicht vergessen.“ Hättest du es gestern getan, wüsstest du es seit gestern.
+= The leaves lift a tiny bit. Water it. If you had done so yesterday, you would have known since yesterday.
+
+@raetsel r_muetze art=handgriff
+# Kasimirs Mütze
+= Kasimir’s cap
+Stell drei Paragrafen ein: Stille, Versammlung, Gegenteil.
+= Dial three paragraphs: silence, assembly, opposite.
+$ handgriff: "tresor"
+$ folge: [7, 19, 23]
+$ gehoer: false
+$ farbe: "a32c2c"
++notizen
+- Bei der Ruheprobe ist zehn Minuten lang Stille. Paragraf sieben.
+= During the silence nobody speaks for ten minutes. Paragraph seven.
+- Mehr als zwei Zwerge sind eine Versammlung. Paragraf neunzehn.
+= More than two gnomes are an assembly. Paragraph nineteen.
+- Das Gegenteil gilt sinngemäß. Paragraf dreiundzwanzig.
+= The opposite applies accordingly. Paragraph twenty-three.
++inhalt was=notizbuch x=50 y=55 gross=1.2 dreh=8 farbe=3F6B46
++ende
+Er hat aus der langweiligsten Seite des Vereins ein Schloss gemacht. Wer hineinwollte, musste die Gartenordnung gelesen haben. Also war er sicher, dass nie jemand kommt.
+= He turned the dullest page in the club into a lock. Anyone who wanted to get in had to have read the rules. So he was certain nobody ever would.
+
+@raetsel r_seite art=handgriff
+# Die Seite von Samstag
+= Saturday’s page
+Leg die Stücke zusammen. Alle sehen dir dabei zu.
+= Put the pieces together. Everyone is watching you.
+$ handgriff: "brief"
+$ teile: 9
+$ rand: "gerissen"
+$ tinte: "2a3b2e"
++text
+Wahlzettel neu drucken.
+= Reprint ballots.
+Jutta: nein,
+= Jutta: no,
+nicht wieder Kasse.
+= not treasurer again.
+Jutta: Vorsitz.
+= Jutta: chair.
+Sie kann es besser.
+= She can do it better.
+Morgen sage ich es allen.
+= Tomorrow I shall tell everyone.
++stelle weiter
+# So geht der Satz weiter
+= How the sentence goes on
+Drei Wörter. Sie hat zwölf Jahre auf sie gewartet, und sie standen eine Zeile tiefer.
+= Three words. She had waited twelve years for them, and they were one line further down.
+- nicht wieder Kasse.
+= not treasurer again.
++ende
+Jutta greift nach ihrem Daumen. Da ist nichts. Sie hält ihn trotzdem fest.
+= Jutta reaches for her thumb. There is nothing there. She holds on to it all the same.
++frage
+Welche Stelle hat Jutta nie gelesen?
+= Which passage did Jutta never read?
+
+// ------------------------------------------------------------- Gespräche
+@gespraech swantje
+swantje: Es gibt Kaffee. Und Brötchen. Und heute keine einzige gute Überschrift.
+= There’s coffee. And rolls. And not one good headline today.
++thema wort7 wenn=af_fingerhut gibt=af_wortlaut
+# Sag mir den Zettel von Halm. Wort für Wort.
+= Tell me what Halm’s note said. Word for word.
+swantje: „Wahlzettel neu drucken. Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz. Sie kann es besser.“
+= “Reprint ballots. Jutta: no, not treasurer again. Jutta: chair. She can do it better.”
+ich: Wo ist das Blatt jetzt?
+= Where is the sheet now?
+swantje: Beim Radio. Vor drei Wochen hingeschickt. Als Rätsel für sie. Ich habe es dir doch gesagt.
+= With the radio people. I sent it to them three weeks ago. As a puzzle for her. I told you.
+Du schreibst dir das Wort „Radio“ auf. Dann streichst du es wieder durch. Es war nicht dein Fall, dachtest du.
+= You write down the word “radio”. Then you cross it out again. That wasn’t your case, you thought.
++zeige af_heft wenn=ereignis:e_tisch
+swantje: „Halm: sagt nie etwas. Offen.“ Er hat sich selbst aufgeschrieben. Das ist der beste Satz, den ich je gelesen habe. Und ich will ihn nicht haben.
+= “Halm: never says anything. Unsettled.” He wrote himself down. It’s the best sentence I’ve ever read. And I don’t want it.
++nichts
+swantje: Ich schreibe heute nicht mit.
+= I’m not taking notes today.
+
+@gespraech jutta wenn=!af_gestanden
+jutta: Nimm dir ein Brötchen. Du hast die ganze Nacht nichts gegessen. Ich habe es aufgeschrieben.
+= Have a roll. You haven’t eaten all night. I made a note of it.
++thema bereit7 wenn=af_komma
+# Wollen wir uns hinübersetzen?
+= Shall we sit over there?
+jutta: Nein. Hier. Es betrifft ja alle.
+= No. Here. It concerns everyone, after all.
+Sie legt das Messer neben den Teller, genau parallel. „Frag mich richtig“, sagt sie. „Nicht nett. Richtig.“
+= She lays her knife next to her plate, exactly parallel. “Ask me properly,” she says. “Not nicely. Properly.”
++nichts
+jutta: Das kommt später dran.
+= We’ll get to that later.
+
+@gespraech jutta wenn=af_gestanden
+Jutta sitzt sehr gerade. Rüdiger hat ihr seine Weste umgelegt. Er hat nichts dazu gesagt.
+= Jutta is sitting up very straight. Rüdiger has put his waistcoat around her shoulders. He hasn’t said anything.
++thema heft7 wenn=raetsel:r_seite
+# Er wollte es dir heute sagen.
+= He was going to tell you today.
+jutta: Heute um neun.
+= Today at nine.
+Sie sieht auf die Vereinsuhr und zieht elf Minuten ab. „In zwanzig Minuten“, sagt sie.
+= She looks at the club clock and subtracts eleven minutes. “In twenty minutes,” she says.
+jutta: Weißt du, was das Schlimmste ist? Es stand ein Komma da. Ich prüfe jedes Komma. In jeder Abrechnung. Und dieses eine habe ich gesehen und gedacht: Dafür hat er also auch keine Zeit mehr gehabt.
+= Do you know what the worst thing is? There was a comma. I check every comma. In every set of accounts. And I saw this one and thought: so he couldn’t even be bothered to finish.
++thema fragen7 wenn=raetsel:r_seite
+# Warum hast du ihn nicht gefragt?
+= Why didn’t you ask him?
+jutta: Weil ich Angst hatte, dass er es noch einmal sagt.
+= Because I was afraid he’d say it again.
++nichts
+jutta: Es ist alles richtig. Du musst nichts mehr beweisen.
+= It’s all correct. You don’t have to prove anything any more.
+
+@gespraech gisela
+gisela: Sie hat mir gestern ein Handtuch gegeben. Ein ganz weiches.
+= She gave me a towel yesterday. A lovely soft one.
++thema baum7 wenn=af_saege_ab
+# Die Säge kommt nicht, Gisela.
+= The saw isn’t coming, Gisela.
+gisela: Nicht?
+= It isn’t?
+ich: Er hat abbestellt. Vier Meter und zwei Handbreit. Genau richtig, hat er gesagt.
+= He cancelled it. Four metres and two hands’ breadths. Exactly right, he said.
+Sie steht auf, geht zum Birnbaum und legt beide Hände an den Stamm. Beide ohne Handschuh.
+= She gets up, walks over to the pear tree and puts both hands on the trunk. Both without gloves.
++zeige af_heft wenn=ereignis:e_tisch gibt=m_h_gisela
+gisela: „Dorn: Rosen gekauft. Erledigt. Freut sich so.“ Sechs Mal. Sechs Jahre hintereinander steht das da.
+= “Dorn: bought her roses. Settled. She’s so pleased.” Six times. It says that six years in a row.
+gisela: Ich habe mich gar nicht gefreut. Ich hatte solche Angst vor ihm. Ach, Siegfried.
+= I wasn’t pleased at all. I was so afraid of him. Oh, Siegfried.
++nichts
+gisela: Nicht jetzt. Ich halte Haltung.
+= Not now. I’m keeping my composure.
+
+@gespraech walter
+walter: Da ist ein Brief nicht angekommen. Und ich habe ihn selbst zugestellt.
+= A letter didn’t arrive. And I delivered it myself.
++thema brief7 wenn=af_komma
+# Du konntest nicht wissen, dass er halb war.
+= You couldn’t have known it was only half.
+walter: Ich habe ihn in der Hand gewogen. Er war zu leicht. Ich habe es gemerkt und gedacht: Geht mich nichts an.
+= I weighed it in my hand. It was too light. I noticed and I thought: none of my business.
+Er sieht auf seine Hände. „Vierzig Jahre lang ging mich nichts etwas an“, sagt er. „Das höre ich jetzt auf.“
+= He looks at his hands. “For forty years nothing was any of my business,” he says. “I’m stopping that now.”
++zeige af_heft wenn=ereignis:e_tisch
+walter: „Linde: Hecke abgewaschen. Sieht gut aus.“ Der Kerl.
+= “Linde: washed his hedge. Looks good.” What a fellow.
++nichts
+walter: Heute ist Sonntag. Da wird nicht zugestellt.
+= Today is Sunday. No deliveries.
+
+@gespraech hannes
+hannes: Iss. Bitte. Einer von uns muss was essen, sonst weiß ich nicht, wohin mit mir.
+= Eat. Please. One of us has to eat something, or I don’t know what to do with myself.
++thema ofen7
+# Du hast den Ofen angemacht.
+= You’ve lit the oven.
+hannes: Halm hätte es gerügt. Und dann hätte er zwei genommen. Zur Kontrolle.
+= Halm would have told me off. And then he’d have taken two. For inspection purposes.
++zeige af_heft wenn=ereignis:e_tisch gibt=m_h_hannes
+Er liest die Zeile mit dem Imbiss. Er liest sie noch einmal, mit dem gelben Finger unter jedem Wort.
+= He reads the line about the snack stand. He reads it again, with a yellow finger under every word.
+hannes: „Mein Brief kam einen Tag zu spät.“ Er hat geschrieben, dass sie ihn nicht schließen sollen? Er hat für mich … und ich hab ihm … Zitrone …
+= “My letter came a day too late.” He wrote to tell them not to close it? He stood up for me … and I gave him … lemon …
+hannes: Die Miete ist bezahlt. Bis Weihnachten. Das Ding steht einfach da und wartet, und ich bin ein Jahr lang außen herum gegangen, damit ich es nicht sehen muss.
+= The rent’s paid. Until Christmas. The place is just standing there waiting, and for a year I’ve been walking the long way round so that I didn’t have to see it.
++nichts
+hannes: Nimm noch eins.
+= Have another one.
+
+@gespraech hilde
+hilde: Ich habe schon viele Sonntage erlebt, Kindchen. So einen noch nicht.
+= I’ve seen a lot of Sundays, dear. Never one like this.
++thema sehen7 wenn=af_gestanden
+# Hast du es gewusst?
+= Did you know?
+hilde: Gesehen habe ich, dass sie beim Tee gezittert hat. Aber ich sage ja immer, ich sehe schlecht. Und dann glaubt man es irgendwann selbst.
+= I saw that she was trembling when she made the tea. But I always say my eyes are bad. And in the end you believe it yourself.
++zeige af_heft wenn=ereignis:e_tisch
+hilde: „Morgenstern: Katze ist keine. Hat sonst niemanden.“ Das stimmt aber nicht. Ich hatte ihn. Jeden Frühling, mit dem Pinsel.
+= “Morgenstern: cat isn’t one. Has nobody else.” But that isn’t true. I had him. Every spring, with his paintbrush.
++nichts
+hilde: Leg es hierher. Ich passe darauf auf.
+= Put it here. I’ll look after it.
+
+@gespraech ruediger
+ruediger: Sie hat mir einen Hocker hingestellt.
+= She put out a stool for me.
++thema stuhl7
+# Ich weiß, Rüdiger.
+= I know, Rüdiger.
+ruediger: Dann soll sie auch nicht allein sitzen.
+= Then she shouldn’t have to sit alone either.
++zeige af_heft wenn=ereignis:e_tisch gibt=m_h_ruediger
+Er sucht die Zeile mit seinem Namen. Dann sagt er sie laut, und seine Stimme ist rau, weil er sie so selten benutzt.
+= He looks for the line with his name. Then he says it aloud, and his voice is rough because he uses it so rarely.
+ruediger: „Braucht dichte Tür und Adresse. Ab Montag Platzwart.“ Deshalb hat er gemessen.
+= “Needs a proper door and an address. Groundsman from Monday.” That’s why he was measuring.
+ruediger: Montag ist morgen.
+= Monday is tomorrow.
++nichts
+ruediger: Hm.
+= Hm.
+
+@gespraech tarek
+tarek: Die Bienen fliegen schon. Sie wissen es noch nicht. Man muss es ihnen sagen, wenn jemand stirbt. Sonst ziehen sie weg.
+= The bees are flying already. They don’t know yet. You have to tell them when somebody dies. Otherwise they leave.
++thema sagen7
+# Hast du es ihnen gesagt?
+= Have you told them?
+tarek: Ich wollte erst wissen, wie es ausgeht. Man soll ihnen nur ganze Sätze sagen.
+= I wanted to know how it ends first. You should only tell them whole sentences.
++zeige af_heft wenn=ereignis:e_tisch
+tarek: „Haddad: drei Völker. Eins ist Besuch.“ Er hat gewusst, wie man zählt.
+= “Haddad: three colonies. One is visiting.” He knew how to count.
++nichts
+tarek: Leise. Es ist Sonntag.
+= Quietly. It’s Sunday.
+
+// ------------------------------------------------------------- Schluss
+@schluss af_nein,af_wortlaut gibt=af_komma
+„Jutta: nein, nicht wieder Kasse. Jutta: Vorsitz.“ So stand es auf Halms Blatt. Und im schwarzen Umschlag stand: „nein,“ mit einem Komma.
+= “Jutta: no, not treasurer again. Jutta: chair.” That is what it said on Halm’s sheet. And in the black envelope it said: “no,” with a comma.
+Du siehst zu Jutta hinüber. Sie streicht gerade Hilde ein Brötchen. Jemand hat ihr einen halben Satz geschickt, und sie hat die andere Hälfte selbst dazugedacht. Du brauchst eine Weile, bis du aufstehen kannst.
+= You look over at Jutta. She is buttering a roll for Hilde. Somebody sent her half a sentence, and she filled in the other half herself. It takes you a while before you can stand up.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_jutta person=jutta wenn=thema:jutta_bereit7 gibt=af_gestanden geduld=6
+# Frag mich richtig
+= Ask me properly
++runde
+? Sie wartet auf eine Rechnung, die aufgeht. Fang mit den Rollen an.
+= She is waiting for a sum that adds up. Start with the rolls.
+jutta: Ruheprobe. Von zehn bis zehn nach zehn. Bitte.
+= The silence. From ten to ten past ten. Go ahead.
+++satz
+# Swantje saß hinter mir.
+= Swantje was sitting behind me.
+> jutta: Sie hat geschrieben. Man hört ihren Stift. Er kratzt beim R.
+= She was writing. You can hear her pen. It scratches on the letter R.
+++satz bricht=af_zwei_rollen
+# Ich habe zwölf Rollen gemacht. Wie jedes Jahr.
+= I made twelve rolls. The same as every year.
+> jutta: Fünfzig Sekunden für jede.
+= Fifty seconds each.
+! ich: Es sind zwei, Jutta. Ich habe nachgezählt.
+= There are two, Jutta. I counted them.
+! jutta: Zwei. Ja. Zwei stimmt.
+= Two. Yes. Two is correct.
+++satz
+# Mir ist etwas heruntergefallen.
+= I dropped something.
+> jutta: Das weißt du schon. Du hast es mich ja noch einmal fallen lassen.
+= You already know that. You made me drop it all over again.
++runde
+? Sie ist aufgestanden. Wo war sie?
+= She got up. Where did she go?
+jutta: Weiter.
+= Go on.
+++satz bricht=af_fingerhut
+# Im Gewächshaus war ich gestern gar nicht.
+= I wasn’t in the greenhouse at all yesterday.
+> jutta: Den ganzen Abend nicht. Ich hatte zu tun.
+= Not all evening. I was busy.
+! ich: Ich habe heute früh meine Tomate gegossen.
+= I watered my tomato this morning.
+Du legst den Fingerhut auf den Tisch. Er rollt ein Stück und bleibt vor ihrem Teller liegen.
+= You put the thimble on the table. It rolls a little way and comes to rest in front of her plate.
+! jutta: Da ist er ja.
+= There it is.
+++satz
+# Kasimir wusste alles.
+= Kasimir knew everything.
+> jutta: Das hat er selbst gesagt. Vor allen Leuten.
+= He said so himself. In front of everybody.
+++satz
+# Ich habe ihn in Papier gewickelt.
+= I wrapped him in paper.
+> jutta: Damit nichts abplatzt. Er kann ja nichts dafür.
+= So that nothing would chip off. It’s not his fault, after all.
++runde
+? Jetzt das Warum. In dem Umschlag war nicht nur ein Bild.
+= Now for the why. There wasn’t only a picture in that envelope.
+jutta: Das Schwerste kommt immer zuletzt. Wie bei der Steuer.
+= The hardest part always comes last. Just like with taxes.
+++satz
+# Er hat es mir zwölfmal versprochen.
+= He promised it to me twelve times.
+> jutta: „Nächstes Mal, Jutta.“ Ich habe jedes Mal ein Kleid gebügelt.
+= “Next time, Jutta.” I ironed a dress every single time.
+++satz bricht=af_komma
+# Und dann hat er einfach Nein geschrieben.
+= And then he simply wrote no.
+> jutta: „Jutta: nein.“ Mehr war ich ihm nicht wert. Zwei Wörter.
+= “Jutta: no.” That was all I was worth to him. Two words.
+! ich: Mit einem Komma, Jutta. Nicht mit einem Punkt.
+= With a comma, Jutta. Not with a full stop.
+! Sie sieht dich an. Sie rechnet. Man kann zusehen, wie sie rechnet, und man möchte, dass sie aufhört.
+= She looks at you. She is doing the sum. You can watch her doing it, and you want her to stop.
+++satz
+# Ich wollte ihn nur fragen.
+= I only wanted to ask him.
+> jutta: Mit dem Spaten in der Hand. Ich dachte, dann hört er mir einmal zu.
+= With the spade in my hand. I thought: then he’ll listen to me for once.
++falsch
+jutta: Nein. Das ist der falsche Posten.
+= No. That’s the wrong item.
+jutta: Rechne noch einmal nach.
+= Check your sums again.
++abbruch
+„Mach eine Pause“, sagt Jutta und schiebt dir ihren Kaffee hin. „Du bist müde. Dann verrechnet man sich.“ Du trinkst ihn. Dann fängst du noch einmal an.
+= “Take a break,” says Jutta and pushes her coffee over to you. “You’re tired. That’s when you make mistakes.” You drink it. Then you start again.
++ende
+jutta: Er hat mich gar nicht kommen hören. Er hat mit der Tomate geredet. „Morgen“, hat er gesagt. „Morgen wird sie Augen machen.“ Ich dachte, er lacht über mich.
+= He didn’t hear me coming. He was talking to the tomato. “Tomorrow,” he said. “Tomorrow she’ll be amazed.” I thought he was laughing at me.
+jutta: Dann war es passiert. Es ging schneller als eine Rolle.
+= Then it had happened. It was quicker than one roll.
+ich: Er hat nicht über dich gelacht.
+= He wasn’t laughing at you.
+jutta: Was stand hinter dem Komma?
+= What came after the comma?
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis e_tisch wenn=af_gestanden,af_saege_ab gibt=blatt_abendfrieden_halb
+# Zwei Zeilen
+= Two lines
+Sie holt etwas aus der Brusttasche und legt es neben den Fingerhut. Ein kleiner Zettel in Halms Schrift. „Wahlzettel neu drucken. Jutta: nein,“. Unten ist er gerade abgeschnitten.
+= She takes something out of her breast pocket and lays it next to the thimble. A small note in Halm’s handwriting. “Reprint ballots. Jutta: no,”. At the bottom it has been cut off straight.
+Du fährst mit dem Finger die Kante entlang. Sie ist sehr glatt. Sparsam, denkst du. Hier wird eben Papier gespart. Dann denkst du nicht mehr daran, jedenfalls nicht in diesem Sommer.
+= You run your finger along the edge. It is very smooth. Thrifty, you think. They save paper here. Then you think no more about it, at any rate not that summer.
+Swantje steht auf. Sie ist weiß wie ihr Papier. „Das ist der falsche Teil“, sagt sie. „Da fehlt doch … da fehlt doch alles.“ Du gehst in den Schuppen und holst Kasimir.
+= Swantje stands up. She is as white as her paper. “That’s the wrong part,” she says. “There’s something missing … there’s everything missing.” You go to the shed and fetch Kasimir.
+
+@ereignis e_vorlesen wenn=raetsel:r_seite
+# Wer liest es vor?
+= Who reads it out?
+Die Seite liegt da. Neun Leute sehen sie an. Jutta sieht auf ihre Hände. „Ich kann es von hier aus nicht erkennen“, sagt sie. Dabei sieht sie sehr gut.
+= The page is lying there. Nine people are looking at it. Jutta is looking at her hands. “I can’t make it out from here,” she says. Yet there is nothing wrong with her eyes.
++wahl
+# Was machst du?
+= What do you do?
+++option vor gibt=g_af_vorgelesen
+# Ich lese es ihr vor, bis zum letzten Punkt.
+= I read it to her, right to the last full stop.
+Du liest langsam. Bei „Sie kann es besser“ macht sie ein Geräusch, als hätte jemand eine Münze fallen lassen. Danach sagst du nichts mehr, und niemand sagt etwas, und irgendwann läutet Tarek die kleine Glocke.
+= You read slowly. At “She can do it better” she makes a sound as if somebody had dropped a coin. After that you say nothing more, and nobody says anything, and at some point Tarek rings the little bell.
+++option selbst gibt=g_af_selbst_gelesen
+# Ich schiebe ihr das Blatt hin.
+= I push the sheet over to her.
+Sie liest es dreimal. Beim ersten Mal bewegen sich ihre Lippen. Beim zweiten Mal hält sie sich an Rüdigers Ärmel fest. Beim dritten Mal nimmt sie einen Kugelschreiber und setzt neben das Komma einen winzigen Haken. „Geprüft“, sagt sie.
+= She reads it three times. The first time her lips move. The second time she holds on to Rüdiger’s sleeve. The third time she takes a ballpoint and puts a tiny tick next to the comma. “Checked,” she says.
+
+@ereignis e_dreizehn7 wenn=ereignis:e_vorlesen
+# Die letzte Zeile
+= The last line
+Unter der Seite steht noch etwas, kleiner geschrieben und unterstrichen, zweimal. Es ist der letzte Eintrag nach zweiundzwanzig Jahren, und er ist für dich.
+= There is something else at the bottom of the page, written smaller and underlined, twice. It is the last entry after twenty-two years, and it is for you.
+„Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“
+= “Plot thirteen. Welcome. Don’t forget to water.”
+
+@ereignis e_kasse wenn=ereignis:e_dreizehn7,m_h_gisela,m_h_ruediger,m_h_hannes
+# Fünf vor neun
+= Five to nine
+Am Tor hupt jemand, einmal und höflich. Jutta steht auf. „Die Kasse ist nicht fertig“, sagt sie. „Es fehlen zwei Cent und zehn Rollen. So kann ich das nicht übergeben.“
+= Somebody hoots at the gate, once and politely. Jutta stands up. “The cash isn’t finished,” she says. “There are two cents and ten rolls missing. I can’t hand it over like that.”
++wahl
+# Was sagst du?
+= What do you say?
+++option zaehlen gibt=g_mitleid_abendfrieden
+# Zähl zu Ende. Ich warte. Alle warten.
+= Finish counting. I’ll wait. We’ll all wait.
+Sie setzt sich an den Zähltisch und zieht den Fingerhut an. Zehn Rollen, jede fünfzig Sekunden. Niemand spricht. Es ist die zweite Ruheprobe dieses Sommers, und keiner hat sie ausgerufen. Am Ende legst du die zwei Cent dazu. „Jetzt stimmt es“, sagt sie.
+= She sits down at the counting table and puts on her thimble. Ten rolls, fifty seconds each. Nobody speaks. It is the second silence of the summer, and nobody announced it. At the end you add the two cents. “Now it adds up,” she says.
+++option gehen
+# Es ist Zeit, Jutta. Swantje macht das.
+= It’s time, Jutta. Swantje will do it.
+„Natürlich“, sagt sie. Sie gibt Swantje den Fingerhut. „Zwei Cent fehlen“, sagt sie noch in der Tür. „Vergiss die nicht. Sonst findest du keinen Schlaf.“
+= “Of course,” she says. She gives Swantje the thimble. “There are two cents missing,” she says from the doorway. “Don’t forget them. Otherwise you’ll never sleep.”
++personen jutta=am_zaehltisch swantje=7.5/5.5
+
+@bericht wenn=ereignis:e_kasse gibt=g_abendfrieden
+# Dein Bericht
+= Your report
+In der Ruheprobe stand {wer} um {wann} auf und ging mit dem Goldenen Spaten ins Gewächshaus.
+= During the silence {wer} got up at {wann} and went to the greenhouse with the Golden Spade.
+Das Messgerät schrieb danach nichts mehr auf, weil {geraet}.
+= After that the meter stopped recording, because {geraet}.
+Der Beweis lag in der Erde: {beweis}.
+= The proof was in the soil: {beweis}.
+Der Grund war ein Zettel. Darauf stand {grund}.
+= The reason was a note. It said {grund}.
+? Die Münze fiel, als sie aufstand. Der Schlag kam drei Minuten später.
+= The coin fell when she stood up. The blow came three minutes later.
+? Schreib auch auf, was du selbst falsch gemacht hast. Es gehört dazu.
+= Write down your own mistake as well. It is part of it.
++liste leute wer=3
+- Gisela
+= Gisela
+- Swantje
+= Swantje
+- Jutta
+= Jutta
+- Hannes
+= Hannes
++liste zeiten wann=2
+- zehn Uhr
+= ten o’clock
+- vier nach zehn
+= four minutes past ten
+- sieben nach zehn
+= seven minutes past ten
++liste geraete geraet=2
+- jemand das Papier gestohlen hat
+= somebody stole the paper
+- mein Hut auf der Feder lag
+= my hat was lying on the pen
+- alle vollkommen still waren
+= everyone was perfectly quiet
++liste beweise beweis=1
+- ihr roter Fingerhut
+= her red thimble
+- eine bunte Angelfliege
+= a colourful fishing fly
+- ein weißer Handschuh
+= a white glove
++liste gruende grund=3
+- ein klares Nein mit einem Punkt
+= a plain no with a full stop
+- eine Drohung an alle vier
+= a threat to all four
+- ein halber Satz, der gut ausgegangen wäre
+= half a sentence that would have ended well

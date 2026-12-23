@@ -301,7 +301,10 @@ class _RaumAbend {
     void ansichten() {
       for (final id in r.spielerIds) {
         try {
-          aus({'an': id, 'v': r.zustandFuer(id)});
+          // Der Ermittlungsbogen kam nach dem Schnappschuss dazu, ohne etwas anderes zu ändern;
+          // ihn prüft test/abend/gast_ermittlungsbogen_test.dart. Alles Übrige bleibt bitgleich.
+          final v = r.zustandFuer(id);
+          aus({'an': id, 'v': {...v, 'privat': {..._privat(r, id)}..remove('bogen')}});
         } on PartyRaumFehler catch (e) {
           aus({'an': id, 'fehler': e.code});
         }

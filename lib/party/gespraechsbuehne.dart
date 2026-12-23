@@ -10,12 +10,11 @@ import 'sitzung.dart';
 /// Wie jemand aussieht, der [text] sagt. Liest nur, was alle hören; verrät nie mehr als der Satz.
 PortraitStimmung stimmungZu(String text) {
   final t = text.toLowerCase();
-  bool hat(List<String> worte) => worte.any(t.contains);
-  if (hat(const ['angst', 'erschr', 'schrei', 'plötzlich', 'scared', 'afraid', 'scream', 'suddenly'])) return PortraitStimmung.erschrocken;
-  if (hat(const ['leider', 'traurig', 'vermiss', 'schade', 'tut mir leid', 'sadly', 'sorry', 'miss him'])) return PortraitStimmung.traurig;
-  if (t.trimRight().endsWith('!') || hat(const ['unverschämt', 'frechheit', 'wütend', 'streit', 'angry', 'nonsense', 'how dare'])) return PortraitStimmung.aergerlich;
+  if (RegExp('angst|erschr|schrei|plötzlich|scared|afraid|scream|suddenly').hasMatch(t)) return PortraitStimmung.erschrocken;
+  if (RegExp('leider|traurig|vermiss|schade|tut mir leid|sadly|sorry|miss him').hasMatch(t)) return PortraitStimmung.traurig;
+  if (t.trimRight().endsWith('!') || RegExp('unverschämt|frechheit|wütend|streit|angry|nonsense|how dare').hasMatch(t)) return PortraitStimmung.aergerlich;
   if (t.trimRight().endsWith('?')) return PortraitStimmung.misstrauisch;
-  if (hat(const ['gern', 'natürlich', 'lach', 'freu', 'danke', 'of course', 'glad', 'laugh', 'thank'])) return PortraitStimmung.freundlich;
+  if (RegExp('gern|natürlich|lach|freu|danke|of course|glad|laugh|thank').hasMatch(t)) return PortraitStimmung.freundlich;
   return PortraitStimmung.ruhig;
 }
 
