@@ -33,9 +33,15 @@ defaults:
 
 jobs:
   ios:
-    name: iOS-Simulator
-    runs-on: macos-15-intel
+    name: iOS-Simulator auf ${{ matrix.rechner }}
+    # Auf Intel friert der Simulator beim Zeichnen der Karte ein. Von beiden ARM-Rechnern ist mal der eine,
+    # mal der andere frei.
+    runs-on: ${{ matrix.rechner }}
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        rechner: [macos-26, macos-15]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,6 +78,6 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: ios-start
+          name: ios-${{ matrix.rechner }}
           path: build/geraetestart
           retention-days: 14
