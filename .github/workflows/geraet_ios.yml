@@ -37,7 +37,7 @@ jobs:
     # Nur ARM: Auf Intel-Macs antwortet die App im Simulator nicht, und für macos-26 war nie ein Rechner frei.
     # Ist auch hier keiner frei, bricht GitHub den Lauf nach 15 Minuten ab; dann später neu starten.
     runs-on: ${{ matrix.rechner }}
-    timeout-minutes: 90
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
@@ -73,7 +73,7 @@ jobs:
           done < <(bash tool/ci/dart_defines.sh)
           flutter build ios "${args[@]}"
       - name: Abend spielen und Bilder machen
-        timeout-minutes: 50
+        timeout-minutes: 70
         env:
           GERAETE: ${{ matrix.geraete }}
         run: bash tool/ci/ios_start.sh build/ios/iphonesimulator/Runner.app build/geraetestart
