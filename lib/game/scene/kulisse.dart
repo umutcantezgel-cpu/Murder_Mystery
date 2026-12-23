@@ -12,6 +12,7 @@ import 'kulisse_fels.dart';
 import 'kulisse_hoehe.dart';
 import 'kulisse_meer.dart';
 import 'kulisse_moor.dart';
+import 'kulisse_tal.dart';
 import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
@@ -107,7 +108,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -121,16 +122,19 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'motel' || 'moor' || 'gleis' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'motel' || 'moor' || 'gleis' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
 
   /// Fels und Grundmauern um den Burgkeller.
   late final Burgfels? fels = art == 'keller' ? Burgfels(w, h, pal) : null;
+
+  /// Felswände, Grab und Suchschnitt um das Lager in der Wüste.
+  late final Wuestental? tal = art == 'wueste' ? Wuestental(w, h, pal) : null;
 
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
@@ -278,12 +282,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
   /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
-  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche'};
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -339,7 +343,8 @@ class _Plan {
       ..add(GlowLight(fels!.zisterne.$1.dx, fels!.zisterne.$1.dy, 0.2, 3.4, const Color(0xFF6FB6C4), 0.7));
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
-      if (fels!.belegt(t.x + 0.5, t.y + 0.5) || setze('felsblock', t.x, t.y, rng)) continue;
+      final vorn = (t.y >= h && t.x > -4) || (t.x >= w && t.y > -4);
+      if (fels!.belegt(t.x + 0.5, t.y + 0.5) || (!vorn && setze('felsblock', t.x, t.y, rng))) continue;
       if (d >= 2 && rng.chance(0.12)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.9, rand: 1);
     }
   }
@@ -588,21 +593,38 @@ class _Plan {
   /// Wüste: Sand mit Windrippen, Felsbrocken, trockene Büsche, wenige Palmen;
   /// hinter dem Lager ein paar Dünen. Keine Straße, keine Hecke.
   void _wueste(Rng rng) {
+    final t0 = tal!;
+    zeichen.add(t0.male);
+    setze('felsgrab', t0.grabX, t0.grabY, rng);
+    setze('laster', (w * 0.66).round(), h + 4, rng);
+    lichter
+      ..add(GlowLight(t0.grabX - 2.0, t0.grabY + 2.2, 1.2, 5.4, const Color(0xFFFFC27A), 0.85))
+      ..add(GlowLight(t0.schnitt.center.dx, t0.schnitt.center.dy, 0.6, 3.6, const Color(0xFFFFC27A), 0.55));
+    for (final (dx, dy) in const [(-2, 3), (1, 4), (3, 3)]) {
+      setze('saeule', t0.grabX + dx - (dx < 0 ? Wuestental.breit : 0), t0.grabY + dy, rng);
+    }
+    setze('saeule', w + 3, (h * 0.55).round(), rng);
+    setze('saeule', w + 4, (h * 0.55).round() + 3, rng);
+    for (final t in _ringGeordnet) {
+      if (t0.hoehe(t.x, t.y, abstand[t]!) > 0) setze('felswand', t.x, t.y, rng);
+    }
     // Eine kleine Palmengruppe hinten, sonst stehen Palmen einzeln.
-    final oase = Offset(w * 0.3, -5);
+    final oase = Offset(w * 0.12, -3);
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
-      final nah = (Offset(t.x.toDouble(), t.y.toDouble()) - oase).distance < 4.5;
+      final o = Offset(t.x + 0.5, t.y + 0.5);
+      if (belegt.contains(t) || t0.schnitt.inflate(0.9).contains(o) || t0.vorplatz.contains(o)) continue;
+      final nah = (o - oase).distance < 3.6;
       if (d >= 5 && rng.chance(0.05)) {
         if (setze('duene', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.7, rand: 2)) continue;
       }
-      if (d >= 2 && rng.chance(nah ? 0.34 : 0.025)) {
+      if (d >= 2 && rng.chance(nah ? 0.34 : 0.02)) {
         if (setze('palme', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.45, rand: nah ? 0 : 1)) continue;
       }
-      if (d >= 2 && rng.chance(0.08)) {
+      if (d >= 2 && rng.chance(0.07)) {
         if (setze('fels', t.x, t.y, rng, groesse: 0.6 + rng.nextDouble() * rng.nextDouble() * 1.3, rand: 1)) continue;
       }
-      if (d >= 2 && rng.chance(0.07)) setze('dornbusch', t.x, t.y, rng, groesse: 0.75 + rng.nextDouble() * 0.5, rand: 1);
+      if (d >= 2 && rng.chance(0.06)) setze('dornbusch', t.x, t.y, rng, groesse: 0.75 + rng.nextDouble() * 0.5, rand: 1);
     }
   }
 
@@ -1118,6 +1140,14 @@ class _Plan {
         malePalme(pen, pal, rng);
       case 'fels':
         _fels(pen, rng);
+      case 'felswand':
+        tal!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
+      case 'felsgrab':
+        tal!.felsgrab(pen);
+      case 'saeule':
+        tal!.saeule(pen, rng);
+      case 'laster':
+        tal!.laster(pen);
       case 'felsblock':
         fels!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
       case 'dornbusch':
