@@ -7563,7 +7563,7 @@ class LEn extends L {
 
   @override
   String ermittlung_sterne(int n) {
-    return '$n of three stars';
+    return '$n of 3 stars';
   }
 
   @override

@@ -1510,10 +1510,10 @@
     "grundfarbe": "2a2233",
     "funde": [
      {
-      "was": "blatt",
-      "x": 30,
-      "y": 34,
-      "gross": 1.7,
+      "was": "brief",
+      "x": 26,
+      "y": 40,
+      "gross": 0.9,
       "dreh": -4,
       "sicht": "lupe",
       "id": "nord",
@@ -1521,10 +1521,10 @@
       "text": "Ein goldener Kran. Ganz klein darunter: Telefon Göteborg, achtundsiebzig."
      },
      {
-      "was": "blatt",
-      "x": 66,
-      "y": 30,
-      "gross": 1.7,
+      "was": "brief",
+      "x": 72,
+      "y": 38,
+      "gross": 0.9,
       "dreh": 5,
       "sicht": "lupe",
       "id": "sued",
@@ -1532,10 +1532,10 @@
       "text": "Zwei Löwen halten einen Balken. Telefon Göteborg, achtundsiebzig."
      },
      {
-      "was": "blatt",
-      "x": 48,
-      "y": 66,
-      "gross": 1.7,
+      "was": "brief",
+      "x": 49,
+      "y": 58,
+      "gross": 0.9,
       "dreh": -2,
       "sicht": "lupe",
       "id": "donau",

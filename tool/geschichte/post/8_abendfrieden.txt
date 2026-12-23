@@ -1,0 +1,652 @@
+// Zustellungen nach Abendfrieden: die letzten fünf, zwischen Weihnachten und Silvester. Die allerletzte ist Walters eigener Brief.
+
+@post wunschzettel nach=abendfrieden
+# Lieber Weihnachtsmann
+= Dear Father Christmas
+* Neunter Karton, ganz oben, mit einem goldenen Stern
+= Ninth box, right at the top, with a gold star
+Bunte Stifte, jedes Wort in einer anderen Farbe. Hinten steht: „Aufgabe dreiundvierzig. Aus dem Weihnachtspostamt, letztes Jahr. Den Anfang habe ich an den Absender zurückgeschickt.“
+= Coloured pencils, every word in a different colour. On the back it says: “Challenge forty-three. From the Christmas post office, last year. I sent the beginning back to the sender.”
+„Zu spät für Weihnachten“, sagt Tamme. „Zu früh fürs nächste“, sagt Walter und zieht schon die Jacke an.
+= “Too late for Christmas,” says Tamme. “Too early for the next one,” says Walter, already putting on his jacket.
+- für mich. Aber Papa braucht neue Schuhe.
+= for me. But Dad needs new shoes.
+- Größe fünfundvierzig, breit. Er sagt, er braucht keine. Man hört es aber. Juna
+= Size forty-five, wide. He says he doesn’t need any. But you can hear it. Juna
++spur
+# Ein Schuhkarton ohne Schuhe
+= A shoebox without shoes
+* Oben auf einem Küchenschrank
+= On top of a kitchen cupboard
+Voller Münzen und kleiner Scheine. Auf dem Deckel steht: „Für Junas Wunsch. Sobald sie wieder einen hat. Papa.“
+= Full of coins and small notes. The lid says: “For Juna’s wish. As soon as she has one again. Dad.”
++spur
+# Vom Schuster
+= From the cobbler
+* Zettel in einer Papiertüte
+= A note in a paper bag
+„Lieber Herr Novak, ich kann diese Sohle nicht noch einmal kleben. Da ist keine Sohle mehr. Da ist nur noch Kleber.“
+= “Dear Mr. Novak, I can’t glue this sole again. There’s no sole left. There’s only glue.”
++spur
+# Junas Geräuscheheft
+= Juna’s book of noises
+* Zweite Klasse, Umschlag mit Pinguin
+= Year Two, penguin on the cover
+- Der Bus macht pschhh.
+= The bus goes pshhh.
+- Frau Lorenz macht hm, hm, hm.
+= Mrs. Lorenz goes hm, hm, hm.
+- Papas linker Schuh macht pitsch. Papas rechter Schuh macht patsch. Wenn es schneit, machen beide nichts. Dann friert er.
+= Dad’s left shoe goes pitch. Dad’s right shoe goes patch. When it snows they don’t make a noise. That’s when he’s cold.
++spur
+# Ein Brief an die Lehrerin
+= A letter to the teacher
+* Von Junas Vater, letzten Januar
+= From Juna’s father, last January
+„Haben Sie bemerkt, dass Juna traurig ist? Sie hat dem Weihnachtsmann geschrieben, dass sie sich nichts wünscht. Sie ist sieben. Ich arbeite jetzt auch sonntags. Vielleicht fällt ihr dann etwas ein.“
+= “Have you noticed that Juna is sad? She wrote to Father Christmas that she doesn’t wish for anything. She’s seven. I’m working Sundays now, too. Perhaps then she’ll think of something.”
++schritt loesung=2
+# Was glaubt der Vater seit einem Jahr?
+= What has her father believed for a year?
+- Dass Juna nicht mehr an den Weihnachtsmann glaubt
+= That Juna no longer believes in Father Christmas
+- Dass Juna so traurig ist, dass sie keinen Wunsch mehr hat
+= That Juna is so sad she has no wishes left
+- Dass Juna sich heimlich ein Pferd wünscht
+= That Juna is secretly wishing for a horse
+? Was steht auf dem Deckel vom Schuhkarton?
+= What does the lid of the shoebox say?
+! „Lieber Weihnachtsmann, ich wünsche mir nichts“. So kam der Brief zu ihm zurück. Seitdem spart er auf einen Wunsch, den es längst gibt.
+= “Dear Father Christmas, I don’t wish for anything”. That’s how the letter came back to him. Since then he has been saving up for a wish that has been there all along.
++raetsel schneespur art=handgriff
+# Vor der Haustür, heute früh
+= Outside the front door, early this morning
+Er ist zur Frühschicht, sie zum Schlitten. Was erzählt der Schnee?
+= He went to his early shift, she went to her sledge. What does the snow say?
+$ handgriff: "nahaufnahme"
+$ grund: "schnee"
+++fund sohle_links was=schuhabdruck x=30 y=40 gross=1.6 dreh=-8
+# Ein großer Schuh, links
+= A big shoe, left
+Das Profil besteht nur noch aus Klebstoff. In der Mitte ist ein Loch, und in dem Loch sieht man eine Socke.
+= What’s left of the tread is glue. There’s a hole in the middle, and through the hole you can see a sock.
+++fund sohle_klein was=absatzabdruck x=54 y=58 gross=1.1 dreh=12
+# Ein kleiner Stiefel, dicht daneben
+= A small boot, right beside it
+Tiefes Profil, ganz neu. Sie hat gute Stiefel. Er hat dafür gesorgt.
+= Deep tread, brand new. She has good boots. He made sure of that.
+++fund kreidezahl was=zettel x=78 y=34 gross=0.9 sicht=lupe
+# Ein Zettel mit einem Umriss
+= A piece of paper with an outline
+Jemand hat nachts um einen Schuh herumgemalt, ganz genau. Daneben steht: „Fünfundvierzig. Breit!!!“
+= Somebody drew round a shoe at night, very precisely. Next to it: “Forty-five. Wide!!!”
+++fund pfote_schnee was=pfotenabdruck x=72 y=74 gross=1.0
+# Eine Katze
+= A cat
+Sie ist auf der großen Spur gelaufen. Da war es am wenigsten tief.
+= She walked in the big footprints. That was where it was least deep.
+! Sie hat Maß genommen, während er schlief. Mit Buntstift. Das ist ordentliche Ermittlungsarbeit.
+= She took his measurements while he slept. In coloured pencil. That’s proper detective work.
++schritt loesung=3
+# Welches Paar nimmt Walter aus dem Regal?
+= Which pair does Walter take off the shelf?
+- Größe dreiundvierzig, schmal, sehr elegant
+= Size forty-three, narrow, very elegant
+- Größe fünfundvierzig, schmal, im Angebot
+= Size forty-five, narrow, on offer
+- Größe fünfundvierzig, breit, mit dicker Sohle
+= Size forty-five, wide, with a thick sole
+? Zwei Dinge müssen stimmen, nicht nur eins.
+= Two things have to be right, not just one.
+! Der Schuhverkäufer fragt, ob es ein Geschenk ist. „Eine Zustellung“, sagt Walter. „Ein Jahr Verspätung.“
+= The man in the shoe shop asks if they’re a present. “A delivery,” says Walter. “One year late.”
++ganz
+- Lieber Weihnachtsmann, ich wünsche mir nichts
+= Dear Father Christmas, I don’t wish for anything
+- für mich. Aber Papa braucht neue Schuhe.
+= for me. But Dad needs new shoes.
+- Größe fünfundvierzig, breit. Er sagt, er braucht keine. Man hört es aber. Juna
+= Size forty-five, wide. He says he doesn’t need any. But you can hear it. Juna
++antwort
+# Juna, jetzt acht
+= Juna, now eight
+Liebe Detektei, Papa hat den Brief dreimal gelesen. Dann hat er lange aus dem Fenster gesehen und gesagt, er hat was im Auge. In beiden.
+= Dear agency, Dad read the letter three times. Then he looked out of the window for a long time and said he had something in his eye. In both of them.
+Die neuen Schuhe machen gar nichts. Nur knirsch, wenn Schnee liegt. Das ist ein gutes Geräusch, ich habe es ins Heft geschrieben.
+= The new shoes don’t make any noise. Just crunch, when there’s snow. That’s a good noise, I wrote it in my book.
+Sonntags arbeitet er nicht mehr. Von dem Geld im Karton waren wir im Zoo, bei den Pinguinen. Einen Wunsch habe ich jetzt auch. Aber den sage ich nur ihm.
+= He doesn’t work on Sundays any more. With the money in the box we went to the zoo, to see the penguins. I’ve got a wish now, too. But I’m only telling him.
+
+@post bank nach=abendfrieden
+# Hier saß Erwin
+= Erwin used to sit here
+* Neunter Karton, kein Papier, sondern Messing
+= Ninth box, not paper this time, but brass
+Ein halbes Schild, blank geputzt, mit einer sehr geraden Kante. Dazu ein Zettel: „Aufgabe achtundsechzig. Von einer Parkbank. Mit der Eisensäge, daher die Verspätung.“
+= Half a plaque, polished, with a very straight edge. A note is attached: “Challenge sixty-eight. From a park bench. Done with a hacksaw, hence the delay.”
+Herr Kubin fährt mit dem Daumen über die Kante. „Das ist Handwerk“, sagt er böse. „Leider.“
+= Mr. Kubin runs his thumb along the edge. “That’s craftsmanship,” he says angrily. “Unfortunately.”
+- und da sitzt er morgen auch wieder.
+= and he’ll be sitting here again tomorrow.
+- Bitte rutschen Sie ein Stück.
+= Kindly move up a little.
++spur
+# Vom Gartenamt
+= From the parks department
+* Bestellung Nummer neun, im Mai
+= Order number nine, in May
+„Ein Schild aus Messing, für die Bank an der Kastanie. Auf Wunsch von Herrn Erwin Kranz. Er zahlt selbst. Er sagt, sonst ist sein Platz um vier immer besetzt.“
+= “One brass plaque for the bench by the chestnut tree. At the request of Mr. Erwin Kranz. He is paying for it himself. He says that otherwise his seat is always taken at four.”
++spur
+# Was auf der Bank liegt
+= What’s on the bench
+* Gezählt am zweiten Weihnachtstag
+= Counted on Boxing Day
+- Elf Kerzen, neun davon brennen
+= Eleven candles, nine of them burning
+- Blumen, ein Fußball, ein Hundekeks
+= Flowers, a football, a dog biscuit
+- Ein Zettel: „Wir haben erst gemerkt, dass du fehlst, als wir das Schild gelesen haben.“
+= A note: “We only noticed you were missing when we read the plaque.”
++spur
+# Aus Erwins Taschenkalender
+= From Erwin’s pocket diary
+* Eine Zeile pro Tag
+= One line a day
+- Juli: Um vier zur Bank. Da standen Leute und weinten. Wollte nicht stören.
+= July: to the bench at four. There were people standing there crying. Didn’t want to intrude.
+- August: Wieder besetzt. Muss jemand Wichtiges gewesen sein.
+= August: taken again. It must have been somebody important.
+- Dezember: Stehe jetzt immer hinter der Kastanie. Man sieht von dort auch ganz gut.
+= December: always stand behind the chestnut tree now. The view from there is quite good, too.
++spur
+# Vier Leute, vier Sätze
+= Four people, four sentences
+* Aufgeschrieben von Merle, um kurz vor vier
+= Taken down by Merle, just before four
+- Ein Junge: „Er hat ihn mir einmal aus dem Baum geholt. Mit seinem Stock.“
+= A boy: “He once got it out of the tree for me. With his stick.”
+- Eine Läuferin: „Er hat meine Runden gezählt. Laut. Bei zehn hat er geklatscht.“
+= A runner: “He used to count my laps. Out loud. At ten he clapped.”
+- Ein Mann mit Dackel: „Mein Hund hat ihn geliebt. Aus gutem Grund.“
+= A man with a dachshund: “My dog loved him. For good reason.”
+- Frau Bertram: „Wir haben nie ein Wort gesprochen. Aber jeden Tag um vier.“
+= Mrs. Bertram: “We never exchanged a word. But every day at four.”
++raetsel gaben art=zuordnen
+# Wer hat was hingelegt?
+= Who left what?
+Niemand hier kannte seinen Nachnamen. Und jeder hat ihm etwas mitgebracht.
+= Nobody here knew his surname. And every one of them brought him something.
+++links
+Der Junge
+= The boy
+Die Läuferin
+= The runner
+Der Mann mit dem Dackel
+= The man with the dachshund
+Frau Bertram
+= Mrs. Bertram
+++rechts
+Den Fußball
+= The football
+Eine Medaille mit einer Zehn
+= A medal with a ten on it
+Den Hundekeks
+= The dog biscuit
+Jeden Tag um vier eine frische Blume
+= A fresh flower, every day at four
+? Was holt man aus einem Baum?
+= What do you get down from a tree?
+? Bei zehn hat er geklatscht.
+= At ten he clapped.
+! Merle schreibt alles mit. Dann hört sie auf zu schreiben. „Der hatte ja lauter Freunde“, sagt sie. „Hat ihm das mal jemand gesagt?“
+= Merle takes it all down. Then she stops writing. “He had nothing but friends,” she says. “Did anybody ever tell him?”
++raetsel banklehne art=handgriff
+# Die Lehne der Bank
+= The back of the bench
+Räum vorsichtig beiseite, was da liegt. Was ist mit dem Schild passiert?
+= Carefully move aside what’s lying there. What happened to the plaque?
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+++ding was=rose x=70 y=40 gross=1.4 lose=ja ueber=schraube_bank
+Eine rote Rose. Frau Bertram hat sie nicht unter zwei Euro bekommen.
+= A red rose. Mrs. Bertram didn’t get it for less than two euros.
+++ding was=kerze x=20 y=30 gross=1.2
+Sie flackert. Sie meint es gut.
+= It’s flickering. It means well.
+++ding was=kerze x=84 y=74 gross=1.2
+Diese hier riecht nach Vanille.
+= This one smells of vanilla.
+++fund schild_oben was=ladenschild x=42 y=46 gross=1.3 farbe=b8923a
+# Die obere Hälfte
+= The top half
+„Hier sitzt Erwin Kranz jeden Tag um vier“. Jemand hat das Wort „sitzt“ mit den Fingern so blank gerieben, dass man „saß“ liest.
+= “Erwin Kranz sits here every day at four”. So many fingers have rubbed at the word “sits” that you’d take it for “sat”.
+++fund schraube_bank was=schraube x=70 y=44 gross=1.1
+# Eine einzelne Schraube
+= A single screw
+Sie hielt einmal die untere Hälfte. Daneben sind zwei leere Löcher.
+= It used to hold the bottom half. Next to it are two empty holes.
+++fund stockspur was=kratzer x=22 y=72 gross=1.0 sicht=lupe
+# Kerben am linken Rand
+= Notches on the left edge
+Hier lehnte dreißig Jahre lang ein Stock. Immer an derselben Stelle.
+= A walking stick leaned here for thirty years. Always in the same spot.
+! Kein Grabstein. Eine Platzreservierung.
+= Not a gravestone. A seat reservation.
++schritt loesung=1
+# Es ist vier Uhr. Wo ist Erwin?
+= It’s four o’clock. Where is Erwin?
+- Hinter der Kastanie
+= Behind the chestnut tree
+- Auf dem Friedhof
+= In the cemetery
+- Beim Gartenamt
+= At the parks department
+? Lies, was er im Dezember geschrieben hat.
+= Read what he wrote in December.
+! Walter geht um den Baum herum. „Herr Kranz?“, sagt er. „Ich hab hier die zweite Hälfte von Ihnen.“
+= Walter walks round the tree. “Mr. Kranz?” he says. “I’ve got your other half here.”
++ganz
+- Hier sitzt Erwin Kranz jeden Tag um vier,
+= Erwin Kranz sits here every day at four,
+- und da sitzt er morgen auch wieder.
+= and he’ll be sitting here again tomorrow.
+- Bitte rutschen Sie ein Stück.
+= Kindly move up a little.
++antwort
+# Erwin Kranz, sitzend
+= Erwin Kranz, seated
+Verehrte Detektei, ich bin hinter dem Baum hervorgekommen und habe Guten Tag gesagt. Das hätte ich vielleicht anders machen sollen. Zwei Kerzen gingen aus, und der Dackel hat gesungen.
+= Dear agency, I stepped out from behind the tree and said good afternoon. Perhaps I should have done that differently. Two candles went out, and the dachshund sang.
+Dann hat Frau Bertram gesagt: „Na endlich.“ Und ist gerutscht. Sie hat eine sehr schöne Stimme. Das wusste ich nicht, wir saßen ja erst elf Jahre nebeneinander.
+= Then Mrs. Bertram said: “About time.” And moved up. She has a very lovely voice. I had no idea, we’d only been sitting next to each other for eleven years.
+Ich habe jetzt gehört, was man über mich sagt, wenn ich tot bin. Ich kann es nur jedem empfehlen. Man geht danach sehr aufrecht nach Hause.
+= So now I’ve heard what people say about me when I’m dead. I can only recommend it. You walk home very upright afterwards.
+
+@post buergermeister nach=abendfrieden
+# Ein Rücktritt
+= A resignation
+* Neunter Karton, Papier mit Wappen
+= Ninth box, paper with a coat of arms
+Amtliches Papier, aber mit Grasflecken. Hinten steht: „Aufgabe einundsechzig. Hing am Rathaus von Kleinreuth. Ich war nur auf der Durchreise. Politik interessiert mich eigentlich nicht.“
+= Official paper, but with grass stains. On the back it says: “Challenge sixty-one. Was hanging on the town hall in Kleinreuth. I was only passing through. I’m not really interested in politics.”
+„Kleinreuth“, sagt Can. „Da ist doch das Café mit den zwei Herdplatten.“ Damit ist entschieden, wer mitfährt.
+= “Kleinreuth,” says Can. “That’s where the café with the two hotplates is.” Which settles the question of who’s going.
+- auf den Rasen! Samstag um drei, gegen Oberau.
+= onto the pitch! Saturday at three, against Oberau.
+- Ich spiele links außen. Kommt bitte alle. Eure Gesine Voll
+= I’m playing left wing. Please come, all of you. Yours, Gesine Voll
++spur
+# Das Schild an der Rathaustür
+= The sign on the town hall door
+* Kleinreuth, seit April
+= Kleinreuth, since April
+„Rathaus vorübergehend ohne Bürgermeisterin. Bitte regieren Sie sich solange selbst. Danke.“
+= “Town hall temporarily without a mayor. Until further notice, please govern yourselves. Thank you.”
++spur
+# Gemeindebrief, Dezember
+= Village newsletter, December
+* Liegt im Café am Gleis aus
+= Available at the Trackside Café
+„Es läuft erstaunlich gut. Den Winterdienst macht der Bäcker, der ist ja sowieso wach. Den Streit um den Zaun hat die dritte Klasse geschlichtet. Nur reden will abends keiner mehr mit uns.“
+= “It’s going surprisingly well. The baker is clearing the snow, he’s up anyway. Year Three settled the argument about the fence. It’s just that there’s nobody left who wants to talk to us in the evenings.”
++spur
+# Spielbericht
+= Match report
+* Frauenfußball, Kreisliga, im April
+= Women’s football, district league, in April
+- Kleinreuth gegen Oberau, vier zu null. Alle vier Tore: G. Voll, links außen.
+= Kleinreuth versus Oberau, four-nil. All four goals: G. Voll, left wing.
+- Zuschauer: einer. Es war der Platzwart. Er war eingeschlafen.
+= Spectators: one. It was the groundsman. He was asleep.
++spur
+# Ein Umzugskarton
+= A removal box
+* Steht im Flur von Gesine Voll
+= In Gesine Voll’s hallway
+Darauf steht: „Amtskette. Pokal. Kaffeetasse. Falls sie mich doch noch einmal fragen.“ Er ist nicht zugeklebt.
+= The label says: “Chain of office. Trophy. Coffee cup. In case they do ask me again.” It hasn’t been taped up.
++schritt loesung=3
+# Was denkt Gesine Voll?
+= What does Gesine Voll think?
+- Dass Kleinreuth ohne sie untergeht
+= That Kleinreuth is falling apart without her
+- Dass sie zu schlecht gespielt hat
+= That she played too badly
+- Dass sich niemand für sie interessiert
+= That nobody cares about her
+? Vier Tore. Und wer hat geklatscht?
+= Four goals. And who clapped?
+! Sie hat das ganze Dorf eingeladen, und gekommen ist der Platzwart. Das Dorf las derweil: Ich trete zurück. Und war beleidigt.
+= She invited the whole village, and the groundsman came. The village, meanwhile, read: I’m stepping back. And was offended.
++raetsel aemter art=gitter
+# Wer regiert hier eigentlich?
+= So who’s running this place?
+Seit April macht jeder ein bisschen. Finde heraus, wer was übernommen hat.
+= Since April everybody has been doing a bit. Find out who took on what.
+++links
+Der Bäcker
+= The baker
+Die dritte Klasse
+= Year Three
+Tibor vom Café
+= Tibor from the café
+Die Organistin
+= The organist
+++rechts
+Schnee räumen
+= Clearing the snow
+Streit schlichten
+= Settling arguments
+Neue Einwohner begrüßen
+= Welcoming newcomers
+Die Sirene am Samstag
+= The siren on Saturdays
+++hinweise
+Der Schnee wird geräumt, bevor die Schule anfängt und das Café aufmacht.
+= The snow gets cleared before school starts and the café opens.
+Tibor hat keine Zeit für Streit. Er hat eine Köchin.
+= Tibor has no time for arguments. He has a cook.
+Die Sirene bedient jemand, der hohe Töne gewohnt ist und nie zu früh aufsteht.
+= The siren is operated by somebody who is used to high notes and never gets up early.
+? Wer ist um vier Uhr früh schon wach?
+= Who is already awake at four in the morning?
+? Kinder merken sofort, wer angefangen hat.
+= Children know at once who started it.
+! Tibor war vor zwei Wochen selbst noch der neueste Einwohner. Er hat sich also zuerst selbst begrüßt, mit Suppe.
+= Two weeks ago Tibor was the newest arrival himself. So he started by welcoming himself, with soup.
++raetsel amtsstube art=handgriff
+# Die Amtsstube ist zu
+= The mayor’s office is locked
+Den Schlüssel hat sie abgegeben. Nur weiß keiner mehr, bei wem. Herr Kubin hat sein Besteck dabei.
+= She handed in the key. But nobody remembers who to. Mr. Kubin has brought his tools.
+$ handgriff: "dietrich"
+$ stifte: 4
+++ende
+Auf dem Schreibtisch steht ein Strauß Tulpen, seit April vertrocknet. Daran hängt eine Karte vom ganzen Dorf: „Schade. Du warst gut.“ Niemand hat ihr das je gesagt.
+= On the desk there’s a bunch of tulips, dried up since April. There’s a card with it, from the whole village: “What a pity. You were good.” Nobody ever told her that.
+! Sie hat Karten verteilt, die keiner bekam. Und das Dorf hat Blumen gekauft, die sie nie sah. Dazwischen war nur eine Tür.
+= She sent an invitation that nobody received. And the village bought flowers she never saw. There was only a door between them.
++ganz
+- Liebe Leute von Kleinreuth, ich trete
+= Dear people of Kleinreuth, I am stepping
+- auf den Rasen! Samstag um drei, gegen Oberau.
+= onto the pitch! Saturday at three, against Oberau.
+- Ich spiele links außen. Kommt bitte alle. Eure Gesine Voll
+= I’m playing left wing. Please come, all of you. Yours, Gesine Voll
++antwort
+# Gesine Voll, Bürgermeisterin und links außen
+= Gesine Voll, mayor and left wing
+Sehr geehrte Detektei, gestern um drei gab es ein Freundschaftsspiel im Schnee. Zuschauer: vierhundertzwölf. So viele wohnen hier. Der Platzwart war wach.
+= Dear agency, there was a friendly match in the snow at three o’clock yesterday. Spectators: four hundred and twelve. That’s how many people live here. The groundsman was awake.
+Wir haben neun zu zwei verloren, weil ich dauernd winken musste. Danach hat mir die dritte Klasse die Kette umgehängt und gesagt, ich darf wieder.
+= We lost nine-two, because I had to keep waving. Afterwards Year Three put the chain round my neck and said I was allowed back.
+Den Winterdienst behält der Bäcker, er kann das besser. Und abends sitze ich jetzt im Café, falls jemand reden will. Es wollen ziemlich viele.
+= The baker is keeping the snow clearing, he’s better at it. And in the evenings I sit in the café now, in case anybody wants to talk. Quite a lot of them do.
+
+@post lok nach=abendfrieden
+# Die grüne Lok
+= The green engine
+* Neunter Karton, eingewickelt in Fahrplanpapier
+= Ninth box, wrapped in an old timetable
+Ein Streifen Packpapier, Schrift wie mit dem Lineal. Hinten steht: „Aufgabe fünfundvierzig. Klebte auf einem Paket, das ich austragen sollte. Das Paket habe ich ordentlich zugestellt. Den Streifen nur halb.“
+= A strip of wrapping paper, handwriting as straight as a ruler. On the back it says: “Challenge forty-five. Was stuck to a parcel I was meant to deliver. I delivered the parcel properly. The strip only halfway.”
+Herr Kubin holt seine Lupe, dann seine andere Lupe. „Spur null“, sagt er, und seine Stimme ist auf einmal zehn Jahre alt.
+= Mr. Kubin fetches his magnifying glass, and then his other magnifying glass. “O gauge,” he says, and suddenly his voice is ten years old.
+- kaputt. Ich hab sie achtmal fallen lassen, und sie fährt.
+= to break. I’ve dropped it eight times, and it still runs.
+- Samstag ist Strom auf der Anlage. Bring sie mit. Dein großer Bruder
+= The layout is up and running on Saturday. Bring it along. Your big brother
++spur
+# Zwei Brüder
+= Two brothers
+* Aus dem Heft vom Modellbahnverein
+= From the model railway club magazine
+„Ulrich und Jens Brandl, vierundsiebzig und siebzig, bauen seit ihrer Kindheit an derselben Anlage. Sie steht bei Ulrich im Keller. Die grüne Lok gehörte ihrem Vater. Gefahren hat sie immer nur Ulrich.“
+= “Ulrich and Jens Brandl, seventy-four and seventy, have been building the same layout since they were children. It’s in Ulrich’s cellar. The green engine belonged to their father. Only Ulrich ever got to drive it.”
++spur
+# Ein Paket, nie geöffnet
+= A parcel, never opened
+* In einer Garage, ganz hinten
+= In a garage, right at the back
+Absender Ulrich, Empfänger Jens. Es kam letztes Jahr zu Neujahr. Darauf klebt ein halber Streifen: „Lieber Jens, du kriegst die Lok nicht“.
+= From Ulrich, to Jens. It arrived last New Year. Half a strip of paper is stuck to it: “Dear Jens, you won’t get that engine”.
+Darunter hat Jens geschrieben: „Dann behalt doch, was immer da drin ist.“
+= Below it Jens has written: “Then keep whatever’s in here, for all I care.”
++spur
+# Ulrichs Fahrtenbuch
+= Ulrich’s running log
+* Keller, am Trafo
+= Cellar, next to the transformer
+- Jeden Samstag, zwei Stühle. Einer leer.
+= Every Saturday, two chairs. One empty.
+- Die Weiche nach links bleibt frei. Da fährt sonst Jens.
+= The left-hand points stay clear. That’s where Jens usually runs his trains.
+- Kein Anruf. Er hat sie doch bekommen?
+= No call. Surely he got it?
++spur
+# Ein Schulheft von neunzehnhundertvierundsechzig
+= An exercise book from nineteen sixty-four
+* Ulrich, zwölf Jahre
+= Ulrich, aged twelve
+„Heute hat Jens geweint, weil er die Lok nicht halten darf. Papa sagt, er lässt sie fallen. Ich habe nicht gesagt, dass ich sie selbst fallen gelassen habe. Schon dreimal.“
+= “Jens cried today because he isn’t allowed to hold the engine. Dad says he’ll drop it. I didn’t say that I’ve dropped it myself. Three times already.”
++schritt loesung=2
+# Was ist in dem Paket?
+= What’s in the parcel?
+- Eine Rechnung
+= A bill
+- Die grüne Lok
+= The green engine
+- Ein leerer Karton
+= An empty box
+? Bring sie mit, steht auf unserer Hälfte. Mitbringen kann man nur, was man hat.
+= Bring it along, says our half. You can only bring what you’ve got.
+! Seit einem Jahr steht das, was Jens sich mit acht gewünscht hat, in seiner eigenen Garage. Hinter den Winterreifen.
+= The thing Jens wished for when he was eight has been standing in his own garage for a year. Behind the winter tyres.
++raetsel lokpaket art=handgriff
+# Hinter den Winterreifen
+= Behind the winter tyres
+Jens kann nicht hinsehen. Du sollst es aufmachen.
+= Jens can’t look. He wants you to open it.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ rahmen: "kiste"
+++ding was=stroh x=50 y=48 gross=2.2 lose=ja ueber=lokrad
+Holzwolle. Sehr viel. Hier hatte jemand große Angst um etwas.
+= Wood wool. Lots of it. Somebody was very worried about something.
+++ding was=schraube x=84 y=26 gross=0.9
+Eine Ersatzschraube. Sicher ist sicher.
+= A spare screw. Better safe than sorry.
+++fund lokrad was=zahnrad x=50 y=48 gross=1.6 farbe=3f6b48
+# Ein grünes Rad, und dahinter die ganze Lok
+= A green wheel, and behind it the whole engine
+Sie glänzt. Acht kleine Beulen hat sie, und jede ist mit einem Datum beschriftet.
+= It’s gleaming. It has eight small dents, and each of them is labelled with a date.
+++fund fuehrer was=foto x=22 y=30 gross=1.0 dreh=-6
+# Ein Vater und zwei Jungen
+= A father and two boys
+Der Große hält die Lok. Der Kleine sieht nur zu. Hinten steht frisch: „Das war nicht richtig. U.“
+= The big one is holding the engine. The little one is just watching. On the back, freshly written: “That wasn’t right. U.”
+++fund schildchen was=anhaenger x=78 y=74 gross=1.0 sicht=lupe
+# Ein winziges Messingschild
+= A tiny brass plate
+„Lokführer: J. Brandl.“ Die Schrauben sind neu.
+= “Driver: J. Brandl.” The screws are new.
+! Er hat sie ihm nicht verweigert. Er hat sie ihm geschickt.
+= He wasn’t refusing to let him have it. He had sent it to him.
++raetsel stellpult art=schloss
+# Der Kasten am Stellpult
+= The box on the control desk
+Ulrich hat den Strom gesichert. Drei Rädchen. „Erst die Beulen, dann die Stühle, dann die Brüder, die gerade reden.“
+= Ulrich has locked the power supply. Three little wheels. “First the dents, then the chairs, then the brothers who are currently talking.”
+$ loesung: "820"
+? Zähl die Beulen an der Lok.
+= Count the dents on the engine.
+? Zwei Stühle. Und wer redet gerade mit wem? Eben.
+= Two chairs. And who is talking to whom at the moment? Exactly.
+! Acht, zwei, null. Es brummt, und im Keller gehen vierhundert winzige Laternen an. Herr Kubin sagt sehr lange nichts.
+= Eight, two, zero. There’s a hum, and four hundred tiny street lamps light up in the cellar. Mr. Kubin says nothing for a very long time.
++ganz
+- Lieber Jens, du kriegst die Lok nicht
+= Dear Jens, you won’t get that engine
+- kaputt. Ich hab sie achtmal fallen lassen, und sie fährt.
+= to break. I’ve dropped it eight times, and it still runs.
+- Samstag ist Strom auf der Anlage. Bring sie mit. Dein großer Bruder
+= The layout is up and running on Saturday. Bring it along. Your big brother
++antwort
+# Jens Brandl, Lokführer
+= Jens Brandl, engine driver
+Liebe Detektei, ich habe sie getragen wie ein rohes Ei. Vor seiner Kellertür bin ich gestolpert. Neun.
+= Dear agency, I carried it like a raw egg. Outside his cellar door I tripped. Nine.
+Er hat sich gebückt, hat sie aufgehoben, hat das Datum darangeschrieben und gesagt: „Jetzt gehört sie dir.“ Dann mussten wir beide erst einmal den Trafo putzen.
+= He bent down, picked it up, wrote the date next to the dent and said: “Now it’s yours.” After that we both had to clean the transformer for a while.
+Ihr Herr Kubin war übrigens bis Mitternacht da. Er hat eine Weiche repariert, die gar nicht kaputt war. Wir haben jetzt drei Stühle.
+= Your Mr. Kubin stayed until midnight, by the way. He repaired a set of points that wasn’t broken. We’ve got three chairs now.
+
+@post feierabend nach=abendfrieden
+# Ein Brief ohne Nummer
+= A letter without a number
+* Kein Karton. Walters alte Posttasche.
+= No box. Walter’s old postbag.
+Der letzte Karton ist leer. Alle klatschen. Nur Walter nicht. Er steht in der Tür und hält ein Blatt in der Hand.
+= The last box is empty. Everybody claps. Everybody except Walter. He is standing in the doorway with a sheet of paper in his hand.
+Auf der Rückseite steht keine Aufgabe. Es hat auch keinen geraden Rand. Es ist nur gefaltet, sehr sorgfältig, und die obere Hälfte zeigt er nicht.
+= There is no challenge on the back. There is no straight edge, either. It has only been folded, very carefully, and he isn’t showing the top half.
+„Einen hab ich noch“, sagt er. „Vierzig Jahre Dienst, und den einen hab ich nicht zugestellt.“
+= “I’ve got one more,” he says. “Forty years on the job, and this is the one I never delivered.”
+- Ab morgen klingle ich nicht mehr.
+= From tomorrow I won’t be ringing your bell any more.
+- Warte nicht mit dem Essen. Dein Briefträger
+= Don’t wait with dinner. Your postman
++spur
+# Ein Schuhkarton voller Post
+= A shoebox full of post
+* Walters Küche, unter der Bank
+= Walter’s kitchen, under the bench
+Einhundertzwölf Briefe. Alle frankiert, alle gestempelt, alle an dieselbe Adresse: „Elsbeth Linde, Gartenweg neun, das Zimmer mit dem großen Fenster.“
+= One hundred and twelve letters. All of them stamped, all of them postmarked, all of them to the same address: “Elsbeth Linde, nine Garden Lane, the room with the big window.”
+- „Liebe Elsbeth, im Rosenweg hat der Dackel wieder gewonnen.“
+= “Dear Elsbeth, the dachshund in Rose Lane won again.”
+- „Liebe Elsbeth, heute gibt es nichts Neues. Das wollte ich dir gleich sagen.“
+= “Dear Elsbeth, there’s no news today. I wanted you to be the first to know.”
+- „Liebe Elsbeth, die Krokusse sind da. Ich hab ihnen gesagt, du kommst dieses Jahr nicht raus. Sie kommen dann eben bis ans Fenster.“
+= “Dear Elsbeth, the crocuses are out. I told them you can’t get outside this year. They said in that case they’d come up to the window.”
++spur
+# Aus Walters Dienstbuch
+= From Walter’s duty book
+* Letzte Seite, vor neun Jahren
+= Last page, nine years ago
+- Letzter Dienst. Blumen vom Rosenweg. Kuchen von den Kollegen, dreistöckig. Rede gehalten, aus Versehen eine lange.
+= Last day on duty. Flowers from Rose Lane. Cake from my colleagues, three tiers. Made a speech, accidentally a long one.
+- Tasche leer bis auf einen.
+= Bag empty, except for one.
+- Danach steht nichts mehr da. Auch kein Strich.
+= After that there is nothing. Not even a line.
++spur
+# Was die Nachbarin erzählt
+= What the neighbour remembers
+* Gartenweg elf, am Zaun
+= Eleven Garden Lane, over the fence
+„In dem Winter konnte sie nicht mehr aufstehen. Da hat er ihr jeden Morgen einen Brief geschrieben, ihn mitgenommen und ihn mittags gebracht. In Uniform. Mit Klingeln.“
+= “That winter she couldn’t get up any more. So every morning he wrote her a letter, took it with him and brought it to her at midday. In uniform. Ringing the bell.”
+„An seinem letzten Tag saß ich bei ihr. Sie hat auf die Uhr gesehen und gelächelt. ‚Er hat heute Feierabend‘, hat sie gesagt. ‚Da kommt er immer zu spät.‘ Dann ist sie eingeschlafen. Ganz leicht.“
+= “On his last day I was sitting with her. She looked at the clock and smiled. ‘He finishes work today,’ she said. ‘That always makes him late.’ Then she fell asleep. Very gently.”
++spur
+# Notiz von Merle
+= A note by Merle
+* Auf einem Kuchenteller
+= On a cake plate
+„Er bringt Leuten Kuchen. Er bringt Leuten Hälften. Er bringt sogar die Wurfzettel aus unserem Briefkasten zu Leuten, die sie vielleicht lieber hätten.“
+= “He takes people cake. He takes people halves. He even takes the flyers from our letterbox to people who might like them better.”
+„Ich hab ihn mal gefragt, wann er eigentlich in Rente geht. Er hat gesagt: ‚Bin ich doch. Ich bin nur noch nicht dazu gekommen, damit aufzuhören.‘“
+= “I once asked him when he was actually going to retire. He said: ‘I have. I just haven’t got round to stopping yet.’”
++schritt loesung=2
+# „Ab morgen klingle ich nicht mehr.“ Wonach klingt das, wenn man nur die Hälfte kennt?
+= “From tomorrow I won’t be ringing your bell any more.” What does that sound like if you only know half of it?
+- Nach einer kaputten Klingel
+= Like a broken bell
+- Nach einem Abschied
+= Like a goodbye
+- Nach einer Beschwerde
+= Like a complaint
+? Du hast jetzt neununddreißig halbe Blätter gelesen. Du weißt, wie es zuerst immer klingt.
+= You have read thirty-nine half sheets by now. You know what they always sound like at first.
+! Walter nickt. „So hab ich ihn seitdem auch gelesen“, sagt er. „Immer nur unten. Oben hab ich nicht geschafft.“
+= Walter nods. “That’s how I’ve been reading it ever since,” he says. “Only ever the bottom. I never managed the top.”
++raetsel sein_tag art=reihe
+# Ein Brief geht einmal um die Stadt
+= A letter goes once round the town
+Er hätte ihn ihr auch einfach ans Bett legen können. Warum hat er das nicht getan? Leg seinen Tag in die richtige Reihenfolge.
+= He could simply have put it by her bed. Why didn’t he? Put his day in the right order.
+++teile
+Am Küchentisch schreiben, solange sie schläft
+= Write at the kitchen table while she’s asleep
+Eine Marke aufkleben und im Amt stempeln
+= Stick on a stamp and have it postmarked at the office
+Die ganze Runde mit austragen, zwischen den anderen
+= Carry it on the whole round, in among the others
+Vor der eigenen Haustür die Mütze gerade rücken
+= Straighten his cap outside his own front door
+Zweimal klingeln und rufen: „Post für Frau Linde!“
+= Ring twice and call out: “Post for Mrs. Linde!”
+? Gestempelt wird im Amt, und das macht erst nach dem Frühstück auf.
+= Letters are postmarked at the office, and that doesn’t open until after breakfast.
+? Die Mütze kommt vor der Klingel.
+= The cap comes before the bell.
+! „Weil Post etwas ist, worauf man sich freut“, sagt Walter. „Sie hat sich jeden Tag gefreut. Hundertzwölfmal.“
+= “Because post is something to look forward to,” says Walter. “She looked forward to it every day. A hundred and twelve times.”
++raetsel posttasche art=handgriff
+# Die Tasche, die er jeden Tag trägt
+= The bag he carries every day
+„Da ist nichts drin“, sagt er. „Nur das Futter ist lose, seit neun Jahren. Ich hab nie nachgesehen.“ Er dreht sich zum Fenster.
+= “There’s nothing in there,” he says. “It’s just that the lining is loose, it has been for nine years. I never looked.” He turns to the window.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "6b4a30"
+$ rahmen: "koffer"
+++ding was=tuch x=60 y=52 gross=1.5 farbe=8a6a48 lose=ja ueber=umschlag_elsbeth
+Das Futter. An einer Seite hat es jemand aufgetrennt und mit drei Stichen wieder zugenäht. Nicht Walters Stiche.
+= The lining. Somebody has unpicked it along one side and sewn it up again with three stitches. Not Walter’s stitches.
+++ding was=knopf x=20 y=26 gross=0.9 farbe=c9a13b
+Ein Knopf von der Uniform. Er hängt an keinem Faden mehr und ist trotzdem noch da.
+= A button from the uniform. There’s no thread holding it any more, and it’s still here.
+++ding was=kruemel x=84 y=80 gross=1.0
+Kuchen. Von heute und aus vielen anderen Jahren.
+= Cake. From today and from many other years.
+++fund stempel_linde was=stempel x=24 y=68 gross=1.1
+# Sein alter Stempel
+= His old postmark stamp
+Das Datum steht noch auf seinem letzten Tag. Er lässt sich nicht weiterdrehen. Oder es hat nie jemand versucht.
+= The date is still set to his last day. It won’t turn any further. Or nobody has ever tried.
+++fund umschlag_elsbeth was=umschlag x=60 y=52 gross=1.1 dreh=-4
+# Ein Umschlag, der nicht von ihm ist
+= An envelope that isn’t from him
+Runde, ruhige Schrift, ein wenig zittrig. „Für Walter. Nach Feierabend öffnen.“ Er ist zugeklebt. Und er hat eine Marke.
+= Round, calm handwriting, a little shaky. “For Walter. To be opened when you’ve finished work.” It’s sealed. And it has a stamp on it.
+++ende
+Niemand sagt etwas. Merle hat beide Hände vor dem Mund. Walter wiegt den Umschlag in der Hand, wie er es mit jeder Post tut. „Zwei Seiten“, sagt er leise. „Beidseitig beschrieben.“
+= Nobody says a word. Merle has both hands over her mouth. Walter weighs the envelope in his hand, the way he does with all post. “Two pages,” he says softly. “Written on both sides.”
+! Sie hat ihm auch geschrieben. Ein einziges Mal. Er hat es neun Jahre lang durch die ganze Stadt getragen.
+= She wrote to him, too. Just once. He has been carrying it all over town for nine years.
++ganz
+- Liebe Elsbeth, heute komme ich etwas später. Sie haben mir einen Kuchen gebacken.
+= Dear Elsbeth, I’ll be a little late today. They’ve baked me a cake.
+- Ab morgen klingle ich nicht mehr.
+= From tomorrow I won’t be ringing your bell any more.
+- Ab morgen bin ich einfach da.
+= From tomorrow I’ll simply be there.
+- Warte nicht mit dem Essen. Dein Briefträger
+= Don’t wait with dinner. Your postman
++antwort
+# Walter, aus der Küche
+= Walter, from the kitchen
+Liebe Detektei, ich war heute Mittag bei ihr. In Uniform. Die Jacke geht noch zu, wenn man nicht atmet. Ich hab zweimal geklingelt, mit der Fahrradklingel, und gerufen: „Post für Frau Linde!“
+= Dear agency, I went to see her at midday today. In uniform. The jacket still does up, as long as you don’t breathe. I rang twice, with my bicycle bell, and called out: “Post for Mrs. Linde!”
+Dann hab ich ihn vorgelesen. Oben und unten. Ein Gärtner hat die Mütze abgenommen. Jetzt steht in meinem Dienstbuch der letzte Strich. Alles zugestellt.
+= Then I read it to her. The top and the bottom. A gardener took off his cap. Now the last line has been drawn in my duty book. Everything delivered.
+Ihren hab ich nicht aufgemacht. Da steht: nach Feierabend. Und ihr seht ja selbst, was hier noch los ist. Aber an Silvester mach ich Schluss. Um Mitternacht. Versprochen.
+= I haven’t opened hers. It says: when you’ve finished work. And you can see for yourselves how much there still is to do here. But on New Year’s Eve I’m calling it a day. At midnight. I promise.
+Bis dahin steckt er in der Tasche. Er ist übrigens gar nicht schwer. Das hab ich nur neun Jahre lang gedacht.
+= Until then it stays in my bag. It isn’t heavy at all, by the way. I only thought so for nine years.

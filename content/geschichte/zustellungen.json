@@ -4053,6 +4053,3900 @@
      "Auf meinem Platz saß jemand mit Hut, der sehr schnell aufstand. Das Kochbuch habe ich übrigens noch einmal gelesen. Ich habe wieder geweint. Diesmal an der richtigen Stelle, bei den Zwiebeln."
     ]
    }
+  },
+  {
+   "id": "klingeln",
+   "nach": "nachtexpress",
+   "titel": "Komm bitte nicht zum Bahnhof",
+   "untertitel": "Sechster Karton, roch nach Mandarinen",
+   "zeilen": [
+    "Kariertes Papier, zwei Tintenkleckse, einer davon mit Beinen. Hinten steht: „Aufgabe vierunddreißig. Lag unten im Briefkasten. Das Kind schreibt wirklich sehr deutlich.“",
+    "Tamme fährt heute zum ersten Mal mit. Er hat den Wagen gewaschen. Walter hat ihm eine Mütze mitgebracht."
+   ],
+   "halb": [
+    {
+     "text": "sondern bleib oben am Fenster."
+    },
+    {
+     "text": "Mach langsam auf, ich hab was in der Hand. Dein Jonas"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Eine Buchung",
+     "untertitel": "Reisezentrum, Durchschlag",
+     "zeilen": [
+      "„Kind reist allein. Der Schaffner weiß Bescheid. Das Kind auch, es hat uns alles zweimal erklärt.“"
+     ],
+     "liste": [
+      {
+       "text": "Samstag, fünfundzwanzigster Oktober, Wagen fünf, Fensterplatz"
+      },
+      {
+       "text": "Storniert am dreiundzwanzigsten Oktober"
+      }
+     ]
+    },
+    {
+     "titel": "Eine Postkarte mit Dackel",
+     "untertitel": "An der Pinnwand in einem Kinderzimmer, Bild nach hinten",
+     "zeilen": [
+      "„Lieber Jonas, ich habe deinen Brief bekommen. Du bist jetzt groß. Da will man nicht mehr, dass alle sehen, wie einen die Oma abholt.“",
+      "„Ich verstehe das. Dann machen wir es eben ein andermal. Deine Oma Gerlinde.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Mein Plan, streng geheim",
+     "untertitel": "Aus einem Matheheft",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Alle klingeln bei Oma. Der Postbote, Papa, Herr Aydin. Nur ich nie. Ich komme immer schon mit ihr zusammen an."
+      },
+      {
+       "text": "Dritter Stock, oberste Klingel links. Einmal kurz."
+      },
+      {
+       "text": "Dann bis zwanzig zählen. So lange braucht sie vom Sessel."
+      }
+     ]
+    },
+    {
+     "titel": "Zettel im Treppenhaus",
+     "untertitel": "Zwischen zweitem und drittem Stock",
+     "zeilen": [
+      "„Frau Pohl, seit Ende Oktober riecht es samstags nicht mehr nach Streuselkuchen. Sind Sie krank? Brauchen Sie etwas? Ich habe Mehl. Aydin, zweiter Stock.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Wer hat nur die obere Hälfte bekommen?",
+     "punkte": [
+      "Der Schaffner in Wagen fünf",
+      "Gerlinde Pohl, dritter Stock",
+      "Herr Aydin mit dem Mehl",
+      "Jonas’ Vater"
+     ],
+     "loesung": 1,
+     "tipp": "Wer hat geantwortet, obwohl der Brief noch gar nicht zu Ende war?",
+     "erklaerung": "Oben stand nur: Komm bitte nicht. Da hat sie den Kuchen gar nicht erst angefangen."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Seit Oktober gepackt",
+     "zeilen": [
+      "Jonas hat nie ausgepackt. Was hatte er in der Hand?"
+     ],
+     "erklaerung": "Eine Tasse mit Henkel und viel zu großen Buchstaben. Die trägt man nicht über einen Bahnsteig voller Koffer.",
+     "daten": {
+      "id": "rucksack",
+      "art": "handgriff",
+      "titel": "Seit Oktober gepackt",
+      "szene": {
+       "titel": "Seit Oktober gepackt",
+       "auftrag": "Jonas hat nie ausgepackt. Was hatte er in der Hand?",
+       "handgriff": "nahaufnahme",
+       "grund": "leinen",
+       "grundfarbe": "4b6a7a",
+       "rahmen": "koffer",
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 60,
+         "y": 48,
+         "gross": 1.7,
+         "farbe": "c98a3a",
+         "lose": true,
+         "ueber": "oma_tasse",
+         "text": "Ein Pullover mit Rentier. Er ist sehr vorsichtig um etwas herumgewickelt."
+        },
+        {
+         "was": "socken",
+         "x": 22,
+         "y": 28,
+         "gross": 1.2,
+         "farbe": "6f8f5a",
+         "text": "Drei Socken. Falls eine nass wird."
+        },
+        {
+         "was": "stulle",
+         "x": 80,
+         "y": 80,
+         "gross": 1.0,
+         "text": "Ein Brot aus Holz, vom Kaufladen. Das echte hat jemand rechtzeitig gerettet."
+        }
+       ],
+       "funde": [
+        {
+         "was": "tasse",
+         "x": 60,
+         "y": 50,
+         "gross": 1.3,
+         "id": "oma_tasse",
+         "name": "Eine Tasse, selbst getöpfert",
+         "text": "Sie steht ein wenig schief. „OMA“ steht darauf, und das letzte A musste schon auf den Henkel."
+        },
+        {
+         "was": "fahrkarte",
+         "x": 28,
+         "y": 66,
+         "gross": 1.1,
+         "dreh": -14,
+         "id": "fahrkarte_jonas",
+         "name": "Eine Fahrkarte, nie gelocht",
+         "text": "Hinten steht: „Aufheben!!! Gilt bestimmt noch.“"
+        },
+        {
+         "was": "zettel",
+         "x": 76,
+         "y": 26,
+         "gross": 0.8,
+         "sicht": "lupe",
+         "id": "merkzettel",
+         "name": "Ein sehr kleiner Merkzettel",
+         "text": "„Auf der Treppe nicht rennen. Wegen der Tasse.“"
+        }
+       ],
+       "ende": "Tamme sieht in den Rucksack und dann sehr lange aus dem Fenster. „Ich fahr den auch selber hin“, sagt er."
+      }
+     }
+    },
+    {
+     "frage": "Warum sollte sie nicht zum Bahnhof kommen?",
+     "punkte": [
+      "Weil Jonas sich für sie schämt",
+      "Weil der Zug Verspätung haben würde",
+      "Weil er einmal selbst an ihrer Tür klingeln will",
+      "Weil er lieber zu Herrn Aydin wollte"
+     ],
+     "loesung": 2,
+     "tipp": "Lies den ersten Satz in seinem Plan.",
+     "erklaerung": "Wer immer abgeholt wird, darf nie ankommen. Das ist einem Neunjährigen aufgefallen und sonst keinem."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Oma, ich fahre am Samstag ganz allein."
+    },
+    {
+     "text": "Komm bitte nicht zum Bahnhof,"
+    },
+    {
+     "text": "sondern bleib oben am Fenster."
+    },
+    {
+     "text": "Ich will einmal bei dir klingeln."
+    },
+    {
+     "text": "Mach langsam auf, ich hab was in der Hand. Dein Jonas"
+    }
+   ],
+   "antwort": {
+    "wer": "Gerlinde Pohl, dritter Stock",
+    "zeilen": [
+     "Liebe Detektei, am Samstag stand ich ab eins am Fenster. Um zehn nach zwei kam er um die Ecke. Er ist nicht gerannt. Ich habe gesehen, wie schwer ihm das fiel.",
+     "Dann hat es geklingelt. Einmal kurz. Ich habe bis zwanzig gezählt, weil das so in seinem Plan steht. Bei elf habe ich aufgemacht.",
+     "Die Tasse steht jetzt am Fenster. Sie tropft ein bisschen. Ich trinke eben schneller."
+    ]
+   }
+  },
+  {
+   "id": "speisewagen",
+   "nach": "nachtexpress",
+   "titel": "Ich kündige",
+   "untertitel": "Sechster Karton, auf der Rückseite einer Speisekarte",
+   "zeilen": [
+    "Kugelschreiber, eilig, mit einem Suppenfleck als Punkt. Dazu hat jemand geschrieben: „Aufgabe sechsunddreißig. Klemmte an der Kaffeemaschine im Speisewagen. Der obere Teil reicht völlig.“",
+    "„Speisewagen“, sagt Can. „Da kippt immer alles, und trotzdem lächeln sie.“"
+   ],
+   "halb": [
+    {
+     "text": "sobald du es auch tust."
+    },
+    {
+     "text": "Zwei Herdplatten, vier Tische, keine Kurven. R."
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Der Dienstplan",
+     "untertitel": "Speisewagen, die letzten zwölf Monate",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Bis Oktober: Kolb in der Küche, Halasz am Tisch. Jede Fahrt zusammen, seit elf Jahren."
+      },
+      {
+       "text": "Ab November: Halasz fährt nur noch nach Süden, auf eigenen Wunsch."
+      },
+      {
+       "text": "Kolb fährt nach Norden. Sie hat gar nicht gekündigt. Wir haben zweimal nachgefragt."
+      }
+     ]
+    },
+    {
+     "titel": "Bestellzettel",
+     "untertitel": "Aus einer Schublade in der Zugküche, alle aufgehoben",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "„Tisch vier: einmal Suppe. Tisch zwei: noch einmal Suppe. Der Herr hat ihretwegen seinen Bahnhof verpasst.“"
+      },
+      {
+       "text": "„Achtung, Linkskurve. Tibor, halt die Tassen fest!“"
+      },
+      {
+       "text": "„Renate, eines Tages essen wir selbst einmal an einem Tisch. Gleichzeitig. T.“"
+      }
+     ]
+    },
+    {
+     "titel": "Eine Anzeige",
+     "untertitel": "Aushang am Bahnhof Kleinreuth",
+     "zeilen": [
+      "„Café zu vermieten, direkt am Gleis. Vier Tische, zwei Herdplatten. Es bewegt sich nicht.“",
+      "Darunter mit Bleistift: „Dame mit Kochmütze hat es angesehen. Wollte zwei Schlüssel. Liegen für sie im Schließfach.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Der Sitzplan",
+     "untertitel": "Hängt neben der Schwingtür, Wagen zwölf",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Tisch eins bis acht: für Gäste."
+      },
+      {
+       "text": "Tisch neun: wackelt. Dort isst das Personal. Immer nur einer, der andere arbeitet."
+      },
+      {
+       "text": "Mit rotem Stift: „Die Nummer vom Schließfach vergisst du nie. Erst unser Wagen, dann unser Tisch.“"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Wer hat „Ich kündige“ gelesen und ist gegangen?",
+     "punkte": [
+      "Tibor Halasz, der Kellner",
+      "Renate Kolb, die Köchin",
+      "Der Herr mit der Suppe"
+     ],
+     "loesung": 0,
+     "tipp": "Wer fährt seit November auf eigenen Wunsch in die andere Richtung?",
+     "erklaerung": "Elf Jahre lang hat sie ihm Zettel an die Maschine geklemmt. Dieser war nur halb. Er wollte nicht dabei sein, wenn sie geht. Also ist er zuerst gegangen."
+    },
+    {
+     "art": "schloss",
+     "titel": "Das Schließfach am Bahnhof",
+     "zeilen": [
+      "Vier Rädchen. Erst der Wagen, dann der Tisch."
+     ],
+     "erklaerung": "Wagen zwölf, Tisch neun. Es klemmt kurz, dann geht es auf. Drinnen riecht es nach Suppengrün.",
+     "daten": {
+      "id": "schliessfach",
+      "art": "schloss",
+      "titel": "Das Schließfach am Bahnhof",
+      "text": [
+       "Vier Rädchen. Erst der Wagen, dann der Tisch."
+      ],
+      "hilfen": [
+       "An welchem Tisch isst das Personal?",
+       "Der Tisch hat nur eine Ziffer. Davor kommt eine Null."
+      ],
+      "loesung": "1209"
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Seit Oktober im Fach",
+     "zeilen": [
+      "Was hat Renate hier hinterlegt?"
+     ],
+     "erklaerung": "Zwei Schlüssel, eine Karte und ein Tisch, der nicht wackelt. Can will sofort losfahren.",
+     "daten": {
+      "id": "fachinhalt",
+      "art": "handgriff",
+      "titel": "Seit Oktober im Fach",
+      "szene": {
+       "titel": "Seit Oktober im Fach",
+       "auftrag": "Was hat Renate hier hinterlegt?",
+       "handgriff": "nahaufnahme",
+       "grund": "metall",
+       "rahmen": "kiste",
+       "dinge": [
+        {
+         "was": "taschentuch",
+         "x": 52,
+         "y": 44,
+         "gross": 1.7,
+         "lose": true,
+         "ueber": "zwei_schluessel",
+         "text": "Eine Serviette, zum Schwan gefaltet. Er ist ein bisschen müde geworden."
+        },
+        {
+         "was": "loeffel",
+         "x": 20,
+         "y": 74,
+         "gross": 1.1,
+         "dreh": 30,
+         "text": "Ein Suppenlöffel. Zum Probieren."
+        }
+       ],
+       "funde": [
+        {
+         "was": "schluesselbund",
+         "x": 52,
+         "y": 46,
+         "gross": 1.2,
+         "id": "zwei_schluessel",
+         "name": "Zwei gleiche Schlüssel",
+         "text": "An dem einen hängt ein R. An dem anderen hängt ein T."
+        },
+        {
+         "was": "brief",
+         "x": 80,
+         "y": 58,
+         "gross": 0.8,
+         "dreh": 8,
+         "id": "karte_neu",
+         "name": "Eine neue Speisekarte",
+         "text": "„Heute: Suppe. Morgen: auch Suppe. Küche: Renate. Bedienung: Tibor, falls er mag.“"
+        },
+        {
+         "was": "zettel",
+         "x": 30,
+         "y": 32,
+         "gross": 0.9,
+         "sicht": "lupe",
+         "id": "tischschild",
+         "name": "Ein winziges Tischschild",
+         "text": "„Reserviert fürs Personal. Gleichzeitig.“"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "frage": "Was hat Renate wirklich geschrieben?",
+     "punkte": [
+      "Dass sie genug von ihm hat",
+      "Dass sie nur aufhört, wenn er mitkommt",
+      "Dass sie nach Norden zieht"
+     ],
+     "loesung": 1,
+     "tipp": "„Sobald du es auch tust.“",
+     "erklaerung": "Es war gar keine Kündigung. Es war ein Antrag, mit Suppe."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Ich kündige,"
+    },
+    {
+     "text": "sobald du es auch tust."
+    },
+    {
+     "text": "In Kleinreuth steht ein Café leer, direkt am Gleis."
+    },
+    {
+     "text": "Zwei Herdplatten, vier Tische, keine Kurven. R."
+    }
+   ],
+   "antwort": {
+    "wer": "Renate und Tibor, Café am Gleis",
+    "zeilen": [
+     "Liebe Detektei, Ihr Briefträger hat mich auf dem Bahnsteig in Basel gefunden. Ich habe gelesen und bin in den falschen Zug gestiegen. Also in den richtigen.",
+     "Wir haben am Sonntag geöffnet. Bei jedem Zug, der draußen vorbeifährt, halten wir beide die Tassen fest. Es ist noch nie eine gefallen. Wir können es nur nicht lassen.",
+     "Um drei setzen wir uns hin, an Tisch vier. Gleichzeitig. Wir haben festgestellt, dass ich schneller esse. Das wussten wir elf Jahre lang nicht. Tibor"
+    ]
+   }
+  },
+  {
+   "id": "gleis_drei",
+   "nach": "nachtexpress",
+   "titel": "Der Herr, der die Züge ansagt",
+   "untertitel": "Sechster Karton, gefaltet in einem alten Fahrplan",
+   "zeilen": [
+    "Eine schöne, eilige Schrift, geschrieben im Stehen. Hinten steht: „Aufgabe siebenundsechzig. Aus dem Kummerkasten am Bahnhof. Der obere Satz ist doch wunderbar gemein.“"
+   ],
+   "halb": [
+    {
+     "text": "ohne meinen Zug zu verpassen."
+    },
+    {
+     "text": "Sagen Sie doch bitte einmal etwas Langweiliges. Dora Stein, Gleis drei"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Aus der Personalakte",
+     "untertitel": "Bahnhof Neukirch",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Bernhard Loos, Ansager, neunzehn Jahre am Mikrofon. Nie ein Versprecher."
+      },
+      {
+       "text": "Im Juni auf eigenen Wunsch in die Gepäckaufbewahrung versetzt."
+      },
+      {
+       "text": "Begründung: „Man kann mich nicht mehr hören.“"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Notizbuch mit gelbem Einband",
+     "untertitel": "Lag auf einer Bank an Gleis drei",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Montag: Zug um sieben verpasst. Er hat „Vorsicht an der Bahnsteigkante“ gesagt."
+      },
+      {
+       "text": "Mittwoch: Zug um sieben erreicht. Den um halb acht trotzdem noch abgewartet, wegen der Ansage."
+      },
+      {
+       "text": "Seit Juni: jeden Zug erreicht. Furchtbar."
+      }
+     ]
+    },
+    {
+     "titel": "Von der Technik",
+     "untertitel": "An alle Bahnsteige",
+     "zeilen": [
+      "„Die neue Ansage kommt aus dem Computer. Wir haben sie aus alten Aufnahmen von Herrn Loos zusammengeklebt. Man merkt es kaum.“",
+      "„Nur an Gleis drei wünscht sie manchmal mitten im Satz einen schönen Tag.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Aus Doras Büro",
+     "untertitel": "Zettel vom Chef",
+     "zeilen": [
+      "„Frau Stein kommt seit dem Sommer immer pünktlich. Sie sieht dabei sehr unglücklich aus. Früher kam sie zu spät und hat gesungen. Kann man das wieder einstellen?“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Wem fehlt das Ende von diesem Satz?",
+     "punkte": [
+      "Doras Chef",
+      "Den Leuten von der Technik",
+      "Bernhard Loos in der Gepäckaufbewahrung",
+      "Allen Fahrgästen an Gleis drei"
+     ],
+     "loesung": 2,
+     "tipp": "„Man kann mich nicht mehr hören.“ Wo hat er das wohl gelesen?",
+     "erklaerung": "Der Brief war an den Herrn, der die Züge ansagt. Angekommen ist nur: Ich kann Ihre Stimme nicht mehr hören."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die letzte Ansage im Juni",
+     "zeilen": [
+      "Die Bahnhofsleitung hat etwas herausgeschnitten. Finde die Stelle, dann das Stück."
+     ],
+     "erklaerung": "Er hat sie jeden Morgen gesehen. Und er hat den Zug für sie angehalten, neunzehn Jahre ohne Versprecher und eine Minute lang ohne Vorschrift.",
+     "daten": {
+      "id": "ansageband",
+      "art": "handgriff",
+      "titel": "Die letzte Ansage im Juni",
+      "szene": {
+       "titel": "Die letzte Ansage im Juni",
+       "auftrag": "Die Bahnhofsleitung hat etwas herausgeschnitten. Finde die Stelle, dann das Stück.",
+       "handgriff": "tonband",
+       "saetze": [
+        {
+         "name": "Bernhard Loos",
+         "text": "Guten Morgen auf Gleis drei.",
+         "wer": "loos"
+        },
+        {
+         "schnitt": true,
+         "name": "Bernhard Loos",
+         "text": "Der Zug um sieben Uhr steht zur Abfahrt bereit.",
+         "wer": "loos"
+        },
+        {
+         "name": "Bernhard Loos",
+         "text": "Bitte einsteigen und die Türen schließen.",
+         "wer": "loos"
+        },
+        {
+         "knackt": true,
+         "name": "Bernhard Loos",
+         "text": "Vorsicht an der Bahnsteigkante.",
+         "wer": "loos"
+        },
+        {
+         "name": "Bernhard Loos",
+         "text": "Ich wünsche Ihnen einen schönen Tag.",
+         "wer": "loos"
+        }
+       ],
+       "schnipsel": [
+        {
+         "nach": 1,
+         "name": "Ein Stück Band mit gelbem Punkt",
+         "text": "Er wartet noch eine Minute auf die Dame mit dem gelben Schirm.",
+         "wer": "loos"
+        },
+        {
+         "name": "Ein Stück vom Boden",
+         "text": "Der Zug nach Süden fällt heute leider aus.",
+         "wer": "loos",
+         "warum": "Das war im Februar. Da tickt eine ganz andere Uhr."
+        },
+        {
+         "name": "Ein Stück mit Klebeband",
+         "text": "Ein Hund sucht seinen Besitzer. Er wartet am Schalter.",
+         "wer": "loos",
+         "warum": "Schade. Aber hier tickt die Uhr zu schnell."
+        }
+       ],
+       "ende": "Can spielt es dreimal ab. Beim dritten Mal sagt Marlies leise: „So spricht man, wenn man nur einen Menschen meint.“",
+       "id": "ansageband",
+       "kapitel": "post_gleis_drei"
+      }
+     }
+    },
+    {
+     "frage": "Was wollte Dora ihm sagen?",
+     "punkte": [
+      "Dass er sich eine andere Arbeit suchen soll",
+      "Dass sie beim Zuhören das Einsteigen vergisst",
+      "Dass die Züge zu früh fahren"
+     ],
+     "loesung": 1,
+     "tipp": "Lies noch einmal, was sie am Mittwoch geschrieben hat.",
+     "erklaerung": "Es war die schönste Beschwerde, die der Kummerkasten je gesehen hat."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "An den Herrn, der die Züge ansagt:"
+    },
+    {
+     "text": "Ich kann Ihre Stimme nicht mehr hören,"
+    },
+    {
+     "text": "ohne meinen Zug zu verpassen."
+    },
+    {
+     "text": "Sagen Sie doch bitte einmal etwas Langweiliges. Dora Stein, Gleis drei"
+    }
+   ],
+   "antwort": {
+    "wer": "Dora Stein, wieder unpünktlich",
+    "zeilen": [
+     "Sehr geehrte Detektei, am Montag knackte es im Lautsprecher. Dann kam er. Ohne Computer.",
+     "„Auf Gleis drei“, hat er gesagt, „fährt in den nächsten zehn Minuten überhaupt nichts ein. Bitte bleiben Sie stehen. Ich komme herunter.“",
+     "Ohne Mikrofon stottert er übrigens. Ich finde es wunderbar. Mein Chef lässt grüßen. Ich singe wieder."
+    ]
+   }
+  },
+  {
+   "id": "schneemann",
+   "nach": "nachtexpress",
+   "titel": "Euer Schneemann muss weg",
+   "untertitel": "Sechster Karton, gewellt, einmal nass geworden",
+   "zeilen": [
+    "Ein Aushang aus einem Treppenhaus, mit Reißzweckenloch. Hinten steht: „Aufgabe einundfünfzig. Hing bei uns im Flur. Oben ist es viel lustiger.“",
+    "Draußen schneit es gerade. Merle sieht hinaus und sagt: „Wer schreibt denn so etwas an Kinder?“"
+   ],
+   "halb": [
+    {
+     "text": "von der Einfahrt, sonst nimmt ihn morgen früh der Schneepflug mit."
+    },
+    {
+     "text": "Stellt ihn doch vor mein Fenster. Da steht nie jemand."
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Geheime Liste",
+     "untertitel": "Gefunden im Fahrradkeller, letzter Winter",
+     "zeilen": [
+      "„Er muss weg, hat sie gesagt. Wir haben ihn versteckt. In Teilen. Niemand verrät etwas!“ Darunter sind vier Namen und ein Pfotenabdruck."
+     ],
+     "liste": [
+      {
+       "text": "Lina: Mein Versteck ist kalt und hat ein Licht, das angeht."
+      },
+      {
+       "text": "Emil: Mein Versteck fährt von allein auf und ab."
+      },
+      {
+       "text": "Noor: Mein Versteck schläft im Winter und hat zwei Räder."
+      },
+      {
+       "text": "Ben: Ich hab ihn auf dem Kopf. Merkt keiner."
+      }
+     ]
+    },
+    {
+     "titel": "Aus dem Meldebuch der Hausmeisterin",
+     "untertitel": "Haus sieben, letzter Februar",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Im Aufzug liegen zwei Stück Kohle. Sie sehen einen an."
+      },
+      {
+       "text": "Im Kühlschrank der Waschküche eine Karotte mit Zettel: „Bitte nicht essen, ist eine Nase.“"
+      },
+      {
+       "text": "Bens Mutter sucht ihren Topfdeckel."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Brief, nie abgeschickt",
+     "untertitel": "Frau Zander, Erdgeschoss links",
+     "zeilen": [
+      "„Liebe Kinder, ich habe seit dem Aushang jeden Morgen nachgesehen. Vor meinem Fenster steht keiner. Ihr habt sicher einen besseren Platz gefunden. Es war nur eine Idee.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Mitteilung des Winterdienstes",
+     "untertitel": "An alle Hausnummern",
+     "zeilen": [
+      "„Ab morgen räumen wir um fünf Uhr früh. Bitte halten Sie die Einfahrten frei. Letztes Jahr haben wir versehentlich einen Schneemann mitgenommen. Der Fahrer hat sich bis heute nicht davon erholt.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Wer hat den Aushang geschrieben?",
+     "punkte": [
+      "Die Hausmeisterin",
+      "Frau Zander aus dem Erdgeschoss",
+      "Der Fahrer vom Winterdienst"
+     ],
+     "loesung": 1,
+     "tipp": "Wer hat danach jeden Morgen aus dem Fenster gesehen?",
+     "erklaerung": "Sie wollte ihn retten. Die Kinder haben nur gelesen, dass er weg muss. Seitdem grüßt sie im Haus keiner mehr unter zwölf."
+    },
+    {
+     "art": "zuordnen",
+     "titel": "Wo ist er denn?",
+     "zeilen": [
+      "Vier Kinder, vier Verstecke. Wer hat welches Teil?"
+     ],
+     "erklaerung": "Nase, Augen, Schal und Hut. Es fehlt nur noch der Mann. Zum Glück schneit es.",
+     "daten": {
+      "id": "verstecke",
+      "art": "zuordnen",
+      "titel": "Wo ist er denn?",
+      "text": [
+       "Vier Kinder, vier Verstecke. Wer hat welches Teil?"
+      ],
+      "hilfen": [
+       "Welches Versteck hat ein Licht, das angeht?",
+       "Zwei Räder, und im Winter schläft es im Keller."
+      ],
+      "links": [
+       "Lina",
+       "Emil",
+       "Noor",
+       "Ben"
+      ],
+      "rechts": [
+       "Die Nase, im Kühlschrank der Waschküche",
+       "Die Augen, im Aufzug",
+       "Der Schal, im Korb vom Fahrrad",
+       "Der Hut, ein Topfdeckel"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Wo er letztes Jahr stand",
+     "zeilen": [
+      "Unter dem neuen Schnee liegt noch etwas vom alten Schneemann."
+     ],
+     "erklaerung": "Zwei blaue Knöpfe. An Frau Zanders Mantel fehlen genau zwei. Sie sagt, das zieht ein bisschen, aber es war ja für einen guten Mann.",
+     "daten": {
+      "id": "hofstelle",
+      "art": "handgriff",
+      "titel": "Wo er letztes Jahr stand",
+      "szene": {
+       "titel": "Wo er letztes Jahr stand",
+       "auftrag": "Unter dem neuen Schnee liegt noch etwas vom alten Schneemann.",
+       "handgriff": "nahaufnahme",
+       "grund": "pflaster",
+       "belag": "schnee",
+       "dinge": [
+        {
+         "was": "zweig",
+         "x": 20,
+         "y": 70,
+         "gross": 1.4,
+         "dreh": -30,
+         "text": "Ein Arm. Er winkt noch."
+        },
+        {
+         "was": "zweig",
+         "x": 82,
+         "y": 66,
+         "gross": 1.4,
+         "dreh": 35,
+         "text": "Der andere Arm. Der auch."
+        }
+       ],
+       "funde": [
+        {
+         "was": "knopf",
+         "x": 46,
+         "y": 36,
+         "gross": 1.1,
+         "farbe": "2f4a7a",
+         "sicht": "pinsel",
+         "id": "kn_eins",
+         "name": "Ein großer blauer Knopf",
+         "text": "Er gehört an einen Wintermantel, Größe Erdgeschoss links."
+        },
+        {
+         "was": "knopf",
+         "x": 58,
+         "y": 56,
+         "gross": 1.1,
+         "farbe": "2f4a7a",
+         "sicht": "pinsel",
+         "id": "kn_zwei",
+         "name": "Noch einer, genau gleich",
+         "text": "Jemand hat dem Schneemann die eigenen Knöpfe geschenkt. Nachts, als keiner hinsah."
+        },
+        {
+         "was": "handschuh",
+         "x": 32,
+         "y": 52,
+         "gross": 1.0,
+         "farbe": "a5423a",
+         "sicht": "pinsel",
+         "id": "handschuhe",
+         "name": "Ein sehr kleiner Handschuh",
+         "text": "„Noor“ steht innen. Gestrickt ist er wie der Schal von Frau Zander."
+        }
+       ],
+       "ende": "Merle klopft sich den Schnee von den Knien. „Sie hat ihm die Knöpfe von ihrem Mantel gegeben“, sagt sie. „Und dann hat sie das hier geschrieben, damit er nicht überfahren wird.“"
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "An die Kinder von Haus sieben: Euer Schneemann muss weg"
+    },
+    {
+     "text": "von der Einfahrt, sonst nimmt ihn morgen früh der Schneepflug mit."
+    },
+    {
+     "text": "Stellt ihn doch vor mein Fenster. Da steht nie jemand."
+    },
+    {
+     "text": "Ich passe auf ihn auf. Frau Zander"
+    }
+   ],
+   "antwort": {
+    "wer": "Lina, Emil, Noor, Ben und Frau Zander",
+    "zeilen": [
+     "Liebe Detektei, wir haben uns entschuldigt. Zu viert, im Chor. Frau Zander hat sich auch entschuldigt, obwohl sie gar nichts gemacht hat. Dann gab es Waffeln.",
+     "Er steht jetzt vor ihrem Fenster und sieht hinein. Sie sieht hinaus. Sie sagt, sie verstehen sich, er redet auch nicht viel.",
+     "Jeden Tag nach der Schule rücken wir ihm den Deckel gerade. Der Schneepflug hat gestern gehupt. Er hat gewunken. Also der Fahrer."
+    ]
+   }
+  },
+  {
+   "id": "fernschach",
+   "nach": "nachtexpress",
+   "titel": "Partie dreiundvierzig",
+   "untertitel": "Sechster Karton, ein schmaler Zettel mit Ölfleck",
+   "zeilen": [
+    "Zimmermannsbleistift, sehr gerade Zahlen. Hinten steht: „Aufgabe zweiundvierzig. Fiel aus der Lok, als mein Onkel ausstieg. Oben klingt es wie das Ende.“",
+    "Fatma legt den Zettel auf den Tisch und stellt einen Salzstreuer daneben. „Das ist Schach“, sagt sie."
+   ],
+   "halb": [
+    {
+     "text": "e vier einen Bauern her und sonst gar nichts."
+    },
+    {
+     "text": "Du bist am Zug. Ottokar"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Zwei Stellwerke",
+     "untertitel": "Aus der Vereinszeitung der Eisenbahner",
+     "zeilen": [
+      "Alfons Reiter sitzt in Obertal, Ottokar Lamm in Niedertal. Zwischen ihnen liegen vierzig Kilometer Gleis. Seit einunddreißig Jahren spielen sie Schach.",
+      "„Ein Brett haben wir beide. Die Züge schicken wir mit dem Zug“, sagt Herr Lamm. „Getroffen haben wir uns noch nie. Einer muss ja auf die Weichen aufpassen.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Fünf Zettel aus der Lok",
+     "untertitel": "Der Lokführer hebt alles auf, was durchs Fenster kommt",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "„Schöne Eröffnung. Bei uns blüht schon der Flieder. A.“"
+      },
+      {
+       "text": "„Dein Springer steht im Regen. Meiner ist trocken. Sommergewitter. O.“"
+      },
+      {
+       "text": "„Schach! Entschuldige die Schrift, ich habe Kirschen gegessen. A.“"
+      },
+      {
+       "text": "„Ich brauche Bedenkzeit. Die Blätter fallen auf die Weichen. O.“"
+      },
+      {
+       "text": "„Lass dir Zeit. Ich habe schon Handschuhe an. A.“"
+      }
+     ]
+    },
+    {
+     "titel": "Wieder aus der Vereinszeitung",
+     "untertitel": "Spalte „Verschiedenes“",
+     "zeilen": [
+      "„Alfons Reiter hat sein Schachbrett auf den Dachboden getragen. Gewonnen habe er, sagt er, zum ersten Mal seit sechs Jahren. Er sieht nicht so aus.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Zettel am Stellwerk Niedertal",
+     "untertitel": "Hängt dort seit dem ersten Schnee vom letzten Jahr",
+     "zeilen": [
+      "„An den Lokführer: War heute etwas für mich dabei? Nein? Morgen vielleicht. Er überlegt eben gründlich. O. Lamm.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "art": "reihe",
+     "titel": "Ein Jahr in fünf Zetteln",
+     "zeilen": [
+      "Der Lokführer hat sie durcheinandergebracht. Leg sie in die richtige Reihenfolge."
+     ],
+     "erklaerung": "Eine ganze Partie, und nebenbei ein ganzes Jahr. Danach kommt nur noch der Zettel, der zu früh aufhört.",
+     "daten": {
+      "id": "lokzettel",
+      "art": "reihe",
+      "titel": "Ein Jahr in fünf Zetteln",
+      "text": [
+       "Der Lokführer hat sie durcheinandergebracht. Leg sie in die richtige Reihenfolge."
+      ],
+      "hilfen": [
+       "Flieder blüht im Mai, Kirschen sind im Juni reif.",
+       "Die Gewitter kommen im Hochsommer, erst danach fallen die Blätter."
+      ],
+      "teile": [
+       "Der Flieder blüht",
+       "Kirschen",
+       "Ein Sommergewitter",
+       "Blätter auf den Weichen",
+       "Handschuhe"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Auf dem Dachboden in Obertal",
+     "zeilen": [
+      "Alfons hat das Brett so stehen lassen, wie es war. Was siehst du unter dem Staub?"
+     ],
+     "erklaerung": "Er hat gewonnen und seinen Freund verloren. Beides stimmt nicht.",
+     "daten": {
+      "id": "dachboden",
+      "art": "handgriff",
+      "titel": "Auf dem Dachboden in Obertal",
+      "szene": {
+       "titel": "Auf dem Dachboden in Obertal",
+       "auftrag": "Alfons hat das Brett so stehen lassen, wie es war. Was siehst du unter dem Staub?",
+       "handgriff": "nahaufnahme",
+       "grund": "dielen",
+       "belag": "staub",
+       "dinge": [
+        {
+         "was": "spinnwebe",
+         "x": 14,
+         "y": 20,
+         "gross": 1.4,
+         "text": "Hier zieht seit einem Jahr nur noch eine Spinne."
+        }
+       ],
+       "funde": [
+        {
+         "was": "schachfigur",
+         "x": 46,
+         "y": 48,
+         "gross": 1.1,
+         "farbe": "e8dcc0",
+         "sicht": "pinsel",
+         "id": "pferd_weiss",
+         "name": "Ein weißes Pferd",
+         "text": "Es lauert neben einem Bauern mitten auf dem Brett. Unter ihm klebt ein Papierchen: „Falle!“ Das ist Alfons’ Schrift."
+        },
+        {
+         "was": "halbblatt",
+         "x": 74,
+         "y": 36,
+         "gross": 1.2,
+         "dreh": 6,
+         "sicht": "pinsel",
+         "id": "obere_haelfte",
+         "name": "Die obere Hälfte",
+         "text": "„Lieber Alfons, ich gebe auf“. Danach kommt eine sehr gerade Kante."
+        },
+        {
+         "was": "zettel",
+         "x": 24,
+         "y": 66,
+         "gross": 1.4,
+         "dreh": -8,
+         "sicht": "pinsel",
+         "id": "karte_leer",
+         "name": "Eine Glückwunschkarte an sich selbst",
+         "text": "Er hat angefangen: „Sieg in Partie dreiundvierzig.“ Dann hat er den Stift hingelegt."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "frage": "Wer ist seit einem Jahr am Zug?",
+     "punkte": [
+      "Alfons, und er weiß es nicht",
+      "Ottokar, und er traut sich nicht",
+      "Niemand, die Partie ist zu Ende"
+     ],
+     "loesung": 0,
+     "tipp": "„Er überlegt eben gründlich“, schreibt Herr Lamm.",
+     "erklaerung": "Der eine glaubt, dass der andere aufgegeben hat. Der andere glaubt, dass der eine noch nachdenkt. Zwischen ihnen liegen vierzig Kilometer und ein halber Satz."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Alfons, ich gebe auf"
+    },
+    {
+     "text": "e vier einen Bauern her und sonst gar nichts."
+    },
+    {
+     "text": "Die Falle habe ich natürlich gesehen."
+    },
+    {
+     "text": "Du bist am Zug. Ottokar"
+    }
+   ],
+   "antwort": {
+    "wer": "Alfons Reiter, Stellwerk Obertal",
+    "zeilen": [
+     "Liebe Detektei, ich habe das Brett wieder heruntergeholt und drei Stunden nachgedacht. Dann habe ich zum ersten Mal in einunddreißig Jahren meinen Zug selbst gebracht. Mit dem Zug.",
+     "Er stand am Fenster vom Stellwerk und hat auf die Uhr gesehen. „Du bist spät dran“, hat er gesagt. Er ist viel kleiner, als er schreibt.",
+     "Er hat mich in vier Zügen matt gesetzt. Ich habe noch nie so gern verloren. Partie vierundvierzig läuft, der Flieder kommt bestimmt."
+    ]
+   }
+  },
+  {
+   "id": "wetter",
+   "nach": "sendeschluss",
+   "titel": "Der Mann mit dem Wetter",
+   "untertitel": "Siebter Karton, mit Erde in der Falte",
+   "zeilen": [
+    "Dickes Packpapier, grüner Filzstift. Hinten steht: „Aufgabe fünfundsechzig. Lag bei uns in der Poststelle im Fernsehen. Ich habe ihm den freundlicheren Teil gelassen. Glaube ich.“",
+    "Herr Kubin hält das Blatt gegen das Licht. „Den hab ich immer gern gesehen“, sagt er. „Der hat sich für jeden Regen entschuldigt.“"
+   ],
+   "halb": [
+    {
+     "text": "immer „leider“ zu sagen, wenn es regnet!"
+    },
+    {
+     "text": "Ich habe eine Gärtnerei. Bei mir tanzen dann die Gurken. Paula Moos"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Sendeprotokoll",
+     "untertitel": "Regionalfernsehen, Studio zwei",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Bis Mai: Winfried Sonntag sagt das Wetter an. Seit achtzehn Jahren, immer mit Schirm."
+      },
+      {
+       "text": "Seit Juni: eine Landkarte mit Musik. Niemand sagt etwas."
+      },
+      {
+       "text": "Grund: „Auf Wunsch einer Zuschauerin.“"
+      }
+     ]
+    },
+    {
+     "titel": "Eine Strichliste",
+     "untertitel": "Hängt in einem Gewächshaus neben dem kleinen Fernseher",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Mai: elfmal „leider“. Dreimal „bedauerlicherweise“. Einmal hat er geseufzt."
+      },
+      {
+       "text": "Juni: gar nichts. Nur Musik. Habe die Tomaten zweimal gegossen, dann kam der Regen auch noch."
+      },
+      {
+       "text": "Juli: Ich vermisse ihn. Das wollte ich nicht."
+      }
+     ]
+    },
+    {
+     "titel": "Drei Briefe, ungeöffnet",
+     "untertitel": "Aus Herrn Sonntags Fach",
+     "zeilen": [
+      "Er macht keine Post mehr auf. Milo hat sie gegen die Lampe gehalten. Das ist nicht schön, aber es hilft."
+     ],
+     "liste": [
+      {
+       "text": "Drachenverein Luftikus: „Bitte warnen Sie nie wieder vor Wind. Freuen Sie sich mit uns!“"
+      },
+      {
+       "text": "Eislaufplatz am Weiher: „Frost ist kein Unglück. Frost ist unser Geschäft.“"
+      },
+      {
+       "text": "Eine Fotografin: „Wenn Sie Nebel sagen, stelle ich den Wecker auf fünf.“"
+      }
+     ]
+    },
+    {
+     "titel": "Von nebenan",
+     "untertitel": "Zettel einer Nachbarin",
+     "zeilen": [
+      "„Herr Sonntag steht jeden Abend um acht auf dem Balkon und sieht nach oben. Er macht den Mund auf. Dann macht er ihn wieder zu. Gestern hatte er den Schirm dabei.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum sagt er nichts mehr?",
+     "punkte": [
+      "Weil ihm die Musik besser gefällt",
+      "Weil ihn jemand gebeten hat aufzuhören",
+      "Weil sein Schirm kaputt ist"
+     ],
+     "loesung": 1,
+     "tipp": "Was steht im Protokoll unter „Grund“?",
+     "erklaerung": "Bei ihm kam nur an: Bitte hören Sie auf. Also hat er aufgehört. Er war immer ein sehr höflicher Mensch."
+    },
+    {
+     "art": "zuordnen",
+     "titel": "Wer freut sich worüber?",
+     "zeilen": [
+      "Schlechtes Wetter gibt es gar nicht. Es kommt nur manchmal bei den Falschen an."
+     ],
+     "erklaerung": "Fatma sieht aus dem Fenster in den Schneeregen. „Und wer freut sich über das da?“ Walter hebt die Hand. „Gummistiefel“, sagt er. „Ganz neue.“",
+     "daten": {
+      "id": "wer_freut",
+      "art": "zuordnen",
+      "titel": "Wer freut sich worüber?",
+      "text": [
+       "Schlechtes Wetter gibt es gar nicht. Es kommt nur manchmal bei den Falschen an."
+      ],
+      "hilfen": [
+       "Wessen Wecker klingelt um fünf?"
+      ],
+      "links": [
+       "Regen",
+       "Wind",
+       "Frost",
+       "Nebel"
+      ],
+      "rechts": [
+       "Paula Moos und ihre Gurken",
+       "Der Verein mit den Drachen",
+       "Der Eislaufplatz am Weiher",
+       "Eine Frau mit Kamera, um fünf Uhr früh"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die Schublade in Studio zwei",
+     "zeilen": [
+      "Hier liegen Sonne, Wolken und alles, was er zurückgelassen hat."
+     ],
+     "erklaerung": "Er hat eine Sonne für den Tag aufgehoben, an dem ihn jemand vermisst. Laut Strichliste war das der erste Juli.",
+     "daten": {
+      "id": "wetterschublade",
+      "art": "handgriff",
+      "titel": "Die Schublade in Studio zwei",
+      "szene": {
+       "titel": "Die Schublade in Studio zwei",
+       "auftrag": "Hier liegen Sonne, Wolken und alles, was er zurückgelassen hat.",
+       "handgriff": "nahaufnahme",
+       "grund": "kork",
+       "rahmen": "schublade",
+       "dinge": [
+        {
+         "was": "schachtel",
+         "x": 34,
+         "y": 36,
+         "gross": 1.6,
+         "dreh": -8,
+         "lose": true,
+         "ueber": "wolke_sonntag",
+         "text": "Ein Karton mit Blitzen. Es sind noch alle da. Er hat Gewitter nie gern gezeigt."
+        },
+        {
+         "was": "brille",
+         "x": 68,
+         "y": 72,
+         "gross": 1.0,
+         "text": "Seine Lesebrille. Für Nieselregen, der ist immer so klein gedruckt."
+        }
+       ],
+       "funde": [
+        {
+         "was": "zettel",
+         "x": 36,
+         "y": 38,
+         "gross": 1.3,
+         "farbe": "d8e2ea",
+         "id": "wolke_sonntag",
+         "name": "Eine Regenwolke aus Pappe",
+         "text": "Hinten hat er mit Bleistift geübt: „Morgen regnet es. Leider. Bedauerlicherweise. Tut mir leid.“ Alles ist durchgestrichen."
+        },
+        {
+         "was": "halbblatt",
+         "x": 74,
+         "y": 30,
+         "gross": 1.2,
+         "dreh": 6,
+         "id": "brief_moos",
+         "name": "Die obere Hälfte",
+         "text": "„Sehr geehrter Herr Sonntag, bitte hören Sie auf“. Er hat sie glatt gestrichen, sehr oft."
+        },
+        {
+         "was": "knopf",
+         "x": 20,
+         "y": 76,
+         "gross": 0.8,
+         "farbe": "e8b830",
+         "sicht": "lupe",
+         "id": "sonne_klein",
+         "name": "Eine winzige gelbe Sonne",
+         "text": "Auf der Rückseite steht: „Für den Fall, dass mich jemand vermisst.“"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Sehr geehrter Herr Sonntag, bitte hören Sie auf"
+    },
+    {
+     "text": "immer „leider“ zu sagen, wenn es regnet!"
+    },
+    {
+     "text": "Ich habe eine Gärtnerei. Bei mir tanzen dann die Gurken. Paula Moos"
+    }
+   ],
+   "antwort": {
+    "wer": "Winfried Sonntag, Studio zwei",
+    "zeilen": [
+     "Sehr geehrte Detektei, gestern um acht stand ich wieder vor der Karte. „Morgen regnet es“, habe ich gesagt. Dann habe ich tief Luft geholt. „Herzlichen Glückwunsch.“",
+     "Das Telefon klingelte bis Mitternacht. Drei Hochzeiten haben sich beschwert, eine ganze Gärtnerei hat gejubelt. Den Hochzeiten habe ich meinen Ersatzschirm geschickt.",
+     "Frau Moos hat mir eine Gurke gebracht. Sie hat wirklich eine sehr fröhliche Form."
+    ]
+   }
+  },
+  {
+   "id": "pfote",
+   "nach": "sendeschluss",
+   "titel": "Herr Pfote kommt nicht",
+   "untertitel": "Siebter Karton, bunte Pappe mit Sandkörnern",
+   "zeilen": [
+    "Eine Karte in Pfotenform, die Zehen sind abgeschnitten. Hinten steht: „Aufgabe dreiundsechzig. Lag im Fach der Löwenzahngruppe. Kinder glauben ja alles.“",
+    "Milo liest die Rückseite zweimal. „Wer schneidet denn einem Kindergarten die Zehen ab?“, fragt er."
+   ],
+   "halb": [
+    {
+     "text": "allein. Er bringt seine kleine Schwester mit."
+    },
+    {
+     "text": "Sie ist sehr schüchtern. Malt ihr vielleicht jemand ein Bild? Eure Trude"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Aus dem Programm",
+     "untertitel": "Lokalfernsehen, seit elf Jahren",
+     "zeilen": [
+      "„Montags um vier: Eine Viertelstunde mit Herrn Pfote. Ein Hund aus einer grauen Socke erklärt die Welt. Es spielt Trude Lenk, mit der linken Hand.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Gruppenbuch Löwenzahn",
+     "untertitel": "Kindergarten am Bahndamm",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Dienstag: Die Karte ist da. Lea fragt: „Und nächsten Montag?“ Davon steht hier nichts."
+      },
+      {
+       "text": "Yusuf sagt, dann ist er tot. Yusuf kennt sich aus. Er hatte einen Hamster."
+      },
+      {
+       "text": "Seitdem bleibt der Fernseher montags aus. „Aus Respekt“, sagt Yusuf."
+      }
+     ]
+    },
+    {
+     "titel": "Programm für die Feier",
+     "untertitel": "Mit Wachsmalkreide, viel Schwarz, viel Glitzer",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Erst singen wir das Lied von der Welt."
+      },
+      {
+       "text": "Dann gibt es einen Keks."
+      },
+      {
+       "text": "Dann singen wir noch mal, weil der Keks so gut war."
+      },
+      {
+       "text": "Zum Schluss sagt jeder etwas Nettes über ihn."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Brief an den Sender",
+     "untertitel": "Von Trude, vier Wochen später",
+     "zeilen": [
+      "„Es ist kein einziges Bild gekommen. Ich habe Fräulein Pfote wieder in die Kiste gelegt. Sie sagt, das macht ihr nichts. Sie ist eine Socke und lügt trotzdem schlecht.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum kam bei Trude kein Bild an?",
+     "punkte": [
+      "Die Kinder wussten nichts von der Schwester",
+      "Die Kinder mögen keine Socken",
+      "Die Bilder gingen in der Post verloren"
+     ],
+     "loesung": 0,
+     "tipp": "Auf welcher Hälfte steht die Schwester?",
+     "erklaerung": "Die Kinder lasen: Er kommt am Montag nicht. Trude wartete auf Bilder. Und beide Seiten waren sehr tapfer."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Im Sandkasten, hinten links",
+     "zeilen": [
+      "Der Hausmeister gräbt hier nicht. „Da liegt einer“, haben die Kinder gesagt. Sieh ganz behutsam nach."
+     ],
+     "erklaerung": "Eine würdigere Feier hat nie eine Socke bekommen. Jetzt muss nur noch jemand den Fernseher einschalten.",
+     "daten": {
+      "id": "sandkasten",
+      "art": "handgriff",
+      "titel": "Im Sandkasten, hinten links",
+      "szene": {
+       "titel": "Im Sandkasten, hinten links",
+       "auftrag": "Der Hausmeister gräbt hier nicht. „Da liegt einer“, haben die Kinder gesagt. Sieh ganz behutsam nach.",
+       "handgriff": "nahaufnahme",
+       "grund": "sand",
+       "belag": "sand",
+       "dinge": [
+        {
+         "was": "muschel",
+         "x": 16,
+         "y": 28,
+         "gross": 1.0,
+         "text": "Eine Muschel. Sie markiert die Stelle für den Kopf."
+        },
+        {
+         "was": "muschel",
+         "x": 84,
+         "y": 72,
+         "gross": 1.0,
+         "dreh": 120,
+         "text": "Noch eine. Für den Schwanz."
+        }
+       ],
+       "funde": [
+        {
+         "was": "socken",
+         "x": 50,
+         "y": 48,
+         "gross": 1.5,
+         "farbe": "8a8a90",
+         "sicht": "pinsel",
+         "id": "sockenhund",
+         "name": "Eine graue Socke mit Knopfaugen",
+         "text": "Es ist nicht Herr Pfote. Es ist die beste graue Socke von Yusufs Vater. Er sucht sie noch."
+        },
+        {
+         "was": "blechdose",
+         "x": 76,
+         "y": 34,
+         "gross": 1.0,
+         "sicht": "pinsel",
+         "id": "keksdose",
+         "name": "Eine kleine Blechdose",
+         "text": "Drin liegt ein halber Keks. „Für unterwegs“ steht auf dem Deckel. Die andere Hälfte war dann wohl doch zu gut."
+        },
+        {
+         "was": "zettel",
+         "x": 26,
+         "y": 68,
+         "gross": 1.5,
+         "farbe": "cfe3f2",
+         "dreh": -10,
+         "sicht": "pinsel",
+         "id": "bild_pfote",
+         "name": "Ein gemaltes Bild",
+         "text": "Ein Hund auf einer Wolke. Er erklärt der Wolke die Welt. Die Wolke hört zu."
+        }
+       ],
+       "ende": "Merle dreht sich um und sucht sehr lange nach einem Taschentuch. Milo legt alles wieder genau so hin, wie es war."
+      }
+     }
+    },
+    {
+     "frage": "„Wenn Herr Pfote tot ist“, fragt Lea, „wen haben wir dann gestern im Fenster vom Sender gesehen?“",
+     "punkte": [
+      "Einen Geist",
+      "Herrn Pfote. Nur die Karte war nicht ganz da.",
+      "Eine andere Socke, die ihm ähnlich sieht"
+     ],
+     "loesung": 1,
+     "tipp": "Es ist nie falsch, einem Kind die Wahrheit zu sagen.",
+     "erklaerung": "Lea überlegt. „Dann müssen wir ihm sagen, dass er lebt“, sagt sie. „Sonst weiß er es vielleicht nicht.“"
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Löwenzahngruppe, Herr Pfote kommt am Montag nicht"
+    },
+    {
+     "text": "allein. Er bringt seine kleine Schwester mit."
+    },
+    {
+     "text": "Sie ist sehr schüchtern. Malt ihr vielleicht jemand ein Bild? Eure Trude"
+    }
+   ],
+   "antwort": {
+    "wer": "Trude Lenk und zwei Socken",
+    "zeilen": [
+     "Liebe Detektei, am Montag kamen dreiundzwanzig Bilder. Auf neunzehn davon steht „Willkommen zurück im Leben“. Herr Pfote war sehr gerührt. Er wusste gar nicht, dass er weg war.",
+     "Fräulein Pfote hat zum ersten Mal etwas gesagt. Sie hat „Hallo“ gesagt. Der ganze Kindergarten hat zurückgerufen, man hörte es bis in den Sender.",
+     "Die Socke im Sand haben wir besucht. Yusuf hat eine Rede gehalten. Sie sei eine gute Vertretung gewesen."
+    ]
+   }
+  },
+  {
+   "id": "gebaerden",
+   "nach": "sendeschluss",
+   "titel": "Keine Untertitel mehr",
+   "untertitel": "Siebter Karton, zwischen zwei Seiten einer Fernsehzeitung",
+   "zeilen": [
+    "Ein Blatt vom Schreibblock, blaue Kugelschreiberschrift, die sich Mühe gibt. Hinten steht: „Aufgabe achtundfünfzig. Aus dem Briefschlitz gegenüber. Nur der erste Satz bleibt übrig.“",
+    "Can liest leise mit und bewegt dabei die Finger, ohne es zu merken."
+   ],
+   "halb": [
+    {
+     "text": "ich lerne jetzt nämlich Gebärden. Mittwochs, bei Frau Duarte."
+    },
+    {
+     "text": "„Haus“ und „danke“ kann ich schon. Mehr nicht. Bis Dienstag! Bastian"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Bastians Schreibblock",
+     "untertitel": "Alte Krimis, ohne Untertitel. Er schreibt sie für Ilka mit.",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "„Eine Tür quietscht. Sehr lange. Die ölt auch keiner.“"
+      },
+      {
+       "text": "„Geigen. Man soll Angst haben. Ich habe welche.“"
+      },
+      {
+       "text": "„Er sagt: Ich liebe Sie. Sie sagt: Haben Sie den Hund gefüttert?“"
+      }
+     ]
+    },
+    {
+     "titel": "Ilkas Kalender",
+     "untertitel": "In der Küche gegenüber",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Dienstags, seit sechs Jahren: „Krimi bei Bastian. Er schreibt, ich lache.“"
+      },
+      {
+       "text": "Der erste Dienstag im April: „Gebügelt.“"
+      },
+      {
+       "text": "Der zweite: „Wieder gebügelt. Es ist nichts mehr da.“ Danach steht dienstags nichts mehr."
+      }
+     ]
+    },
+    {
+     "titel": "Aus der Abendschule",
+     "untertitel": "Gebärden für Anfänger, Notizen von Frau Duarte",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Herr Keller übt so eifrig, dass er eine Vase umgestoßen hat."
+      },
+      {
+       "text": "Er kommt immer zu früh und geht immer zuletzt."
+      },
+      {
+       "text": "Auf die Frage, für wen er das lernt, wurde er rot und zeigte „Haus“. Er kann noch nicht viel."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Zettel im Treppenhaus",
+     "untertitel": "Mit Tesafilm an Ilkas Tür",
+     "zeilen": [
+      "„Ilka, hast du meinen Brief bekommen? Ich habe geklingelt, dein Licht hat geblinkt, das habe ich unter der Tür gesehen. B.“",
+      "Darunter in anderer Schrift: „Ja. Danke. Ich habe verstanden.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Was hat Ilka verstanden?",
+     "punkte": [
+      "Dass Bastian verreist ist",
+      "Dass Bastian keine Krimis mehr mag",
+      "Dass Bastian die Dienstage zu viel sind"
+     ],
+     "loesung": 2,
+     "tipp": "Sie hat nur den ersten Satz bekommen.",
+     "erklaerung": "„Ich schreibe dir ab heute keine Untertitel mehr.“ Sie hat sich höflich bedankt und das Bügeleisen geholt."
+    },
+    {
+     "art": "zuordnen",
+     "titel": "Vier Karten von Frau Duarte",
+     "zeilen": [
+      "Man muss es gar nicht gelernt haben. Mach es einmal nach, dann weißt du es."
+     ],
+     "erklaerung": "Die ganze Detektei sitzt am Küchentisch und zeigt sich Häuser. Marlies kann „danke“ besonders schön.",
+     "daten": {
+      "id": "vier_zeichen",
+      "art": "zuordnen",
+      "titel": "Vier Karten von Frau Duarte",
+      "text": [
+       "Man muss es gar nicht gelernt haben. Mach es einmal nach, dann weißt du es."
+      ],
+      "hilfen": [
+       "Was klappt auf, wenn man es liest?",
+       "Das letzte ist höflich."
+      ],
+      "links": [
+       "Beide Hände bilden ein spitzes Dach.",
+       "Die Wange legt sich auf die flache Hand.",
+       "Zwei Handflächen klappen auseinander.",
+       "Die flache Hand geht vom Kinn nach vorn."
+      ],
+      "rechts": [
+       "Haus",
+       "Schlafen",
+       "Buch",
+       "Danke"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Aus Bastians Papierkorb",
+     "zeilen": [
+      "Er hat noch einmal geschrieben. Und es dann zerrissen."
+     ],
+     "erklaerung": "Sechs Jahre lang hat er für sie zugehört. Jetzt möchte er endlich mit ihr reden.",
+     "daten": {
+      "id": "zweiter_brief",
+      "art": "handgriff",
+      "titel": "Aus Bastians Papierkorb",
+      "szene": {
+       "titel": "Aus Bastians Papierkorb",
+       "auftrag": "Er hat noch einmal geschrieben. Und es dann zerrissen.",
+       "handgriff": "brief",
+       "teile": 8,
+       "rand": "gerissen",
+       "format": "quer",
+       "text": "Liebe Ilka, am Dienstag habe ich zwei Tassen hingestellt.\nEine war dann übrig.\nIch habe einen ganzen Satz gelernt.\nIch habe ihn jeden Abend vor dem Spiegel geübt.\nDer Spiegel hat ihn jetzt verstanden.",
+       "gruss": "Dein Bastian",
+       "stellen": [
+        {
+         "id": "spiegel_satz",
+         "name": "Ein ganzer Satz",
+         "text": "Er will ihn ihr nicht aufschreiben. Er will ihn ihr sagen.",
+         "worte": "Ich habe einen ganzen Satz gelernt."
+        }
+       ],
+       "frage": "Was hat er vorbereitet? Tippe die Stelle an."
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Ilka, ich schreibe dir ab heute keine Untertitel mehr,"
+    },
+    {
+     "text": "ich lerne jetzt nämlich Gebärden. Mittwochs, bei Frau Duarte."
+    },
+    {
+     "text": "„Haus“ und „danke“ kann ich schon. Mehr nicht. Bis Dienstag! Bastian"
+    }
+   ],
+   "antwort": {
+    "wer": "Ilka, gegenüber",
+    "zeilen": [
+     "Liebe Detektei, ich habe geklingelt. Er hat aufgemacht, die Tasse abgestellt und mit beiden Händen seinen Satz gesagt: „Schön, dass du Haus bist.“",
+     "Ich musste mich auf die Treppe setzen, so habe ich gelacht. Dann habe ich ihm gezeigt, wie „hier“ geht. Er übt es noch. Ich komme dafür jetzt auch donnerstags.",
+     "Den Block hat er doch behalten. Geigen kann man nämlich nicht zeigen, sagt er. Ich habe ihm gezeigt, dass man das sehr wohl kann."
+    ]
+   }
+  },
+  {
+   "id": "funken",
+   "nach": "sendeschluss",
+   "titel": "Ende der Durchsage",
+   "untertitel": "Siebter Karton, steckte in einem Lautsprecher",
+   "zeilen": [
+    "Kariert, mit Druckbuchstaben, alles sehr gerade. Hinten steht: „Aufgabe siebenundvierzig. Das Postschiff hatte Verspätung, da hatte ich Zeit. Funker nehmen es genau. Mal sehen, wie genau.“",
+    "Herr Kubin hat sein altes Funkgerät aus dem Keller geholt. Er sagt, es sei für die Ermittlung. Er hat Kopfhörer für alle dabei."
+   ],
+   "halb": [
+    {
+     "text": "weil ich am Samstag um drei vor deiner Tür stehe."
+    },
+    {
+     "text": "Setz Wasser auf und nimm die Kopfhörer ab. Dreiundsiebzig, Josef"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Aus dem Handbuch für Funker",
+     "untertitel": "Seite zwölf, mit Kaffeefleck",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Wer sprechen will, sagt zuerst, wer er ist. Dann wartet er."
+      },
+      {
+       "text": "„Dreiundsiebzig“ heißt: viele Grüße."
+      },
+      {
+       "text": "Man unterbricht nicht. Man lässt niemanden ohne Antwort."
+      }
+     ]
+    },
+    {
+     "titel": "Arvids Logbuch",
+     "untertitel": "Leuchtturm auf der Vogelinsel",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Seit zweiundzwanzig Jahren jeden Abend um acht: Josef, Berghütte. Empfang gut. Witze mäßig."
+      },
+      {
+       "text": "Donnerstag: Brief von Josef. Er funkt nicht mehr mit mir. Gerät ausgeschaltet."
+      },
+      {
+       "text": "Samstag: Mit dem Boot hinaus. Wollte die Stille nicht im Haus haben."
+      }
+     ]
+    },
+    {
+     "titel": "Fahrkarte und Quittung",
+     "untertitel": "Aus einer Jackentasche, Berghütte",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Fähre zur Vogelinsel, Samstag, hin und zurück"
+      },
+      {
+       "text": "Ein Käsebrot, zwei Stück Kuchen. Beide Stücke wieder mitgenommen."
+      },
+      {
+       "text": "Auf der Rückseite: „Niemand da. Wasser war nicht aufgesetzt.“"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Blatt aus der Wetterstation",
+     "untertitel": "Dort hört nachts jemand alle Wellen ab",
+     "zeilen": [
+      "„Seit Januar tippt um acht jemand auf derselben Welle immer dasselbe Wort. Keiner antwortet. Es ist nicht verboten. Es ist nur schlecht auszuhalten.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "art": "handgriff",
+     "titel": "Punkt acht",
+     "zeilen": [
+      "Herr Kubin hat die Röhren vorgewärmt. Dreh langsam und schreib mit."
+     ],
+     "erklaerung": "Herr Kubin nimmt die Kopfhörer ab und putzt sie sehr gründlich. „Man lässt niemanden ohne Antwort“, sagt er. „Seite zwölf.“",
+     "daten": {
+      "id": "acht_uhr",
+      "art": "handgriff",
+      "titel": "Punkt acht",
+      "hilfen": [
+       "Die Zeichen liegen etwa in der Mitte der Skala."
+      ],
+      "szene": {
+       "titel": "Punkt acht",
+       "auftrag": "Herr Kubin hat die Röhren vorgewärmt. Dreh langsam und schreib mit.",
+       "handgriff": "funk",
+       "sender": [
+        {
+         "bei": 18,
+         "wandert": 1.5,
+         "name": "Postschiff",
+         "text": "Vogelinsel, hier Postschiff. Wir legen morgen um neun an. Der Leuchtturmwärter winkt nicht mehr. Ist er krank?",
+         "wer": "kapitaen"
+        },
+        {
+         "bei": 48,
+         "morse": "ARVID",
+         "name": "Unbekannte Station",
+         "text": "Ein Name, immer wieder, mit sehr geduldiger Hand. Dazwischen lange Pausen, in denen jemand horcht."
+        },
+        {
+         "bei": 80,
+         "wandert": 2,
+         "name": "Wetterstation",
+         "text": "Hier Wetterstation. Wer auch immer da um acht tippt: Ich höre Sie. Ich bin nur leider nicht die Richtige.",
+         "wer": "wetterfrau"
+        }
+       ],
+       "frage": "Wer tippt da jeden Abend?",
+       "antworten": [
+        {
+         "text": "Der Kapitän vom Postschiff",
+         "warum": "Der hat eine Stimme und benutzt sie auch."
+        },
+        {
+         "richtig": true,
+         "text": "Josef in der Berghütte"
+        },
+        {
+         "text": "Arvid im Leuchtturm",
+         "warum": "Sein Gerät ist seit Januar aus. Und niemand ruft sich selbst."
+        }
+       ],
+       "id": "acht_uhr",
+       "kapitel": "post_funken"
+      }
+     }
+    },
+    {
+     "frage": "Was glaubt Josef?",
+     "punkte": [
+      "Dass Arvid keinen Kuchen mag",
+      "Dass Arvid ihn nicht sehen wollte",
+      "Dass Arvid weggezogen ist"
+     ],
+     "loesung": 1,
+     "tipp": "Er stand um drei vor der Tür. Und Arvid?",
+     "erklaerung": "Der eine fuhr über das Meer zu ihm. Der andere fuhr auf das Meer hinaus, um nicht an ihn zu denken. Sie müssen aneinander vorbeigefahren sein."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Arvid, ich funke jetzt nicht mehr mit dir,"
+    },
+    {
+     "text": "weil ich am Samstag um drei vor deiner Tür stehe."
+    },
+    {
+     "text": "Setz Wasser auf und nimm die Kopfhörer ab. Dreiundsiebzig, Josef"
+    }
+   ],
+   "antwort": {
+    "wer": "Arvid, Leuchtturm Vogelinsel",
+    "zeilen": [
+     "Hier Arvid. Ich habe das Gerät um acht eingeschaltet. Es hat getippt. Ich habe zurückgetippt: „Hier.“ Dann war lange nichts. Dann kam: „Wo warst du, du Kamel?“",
+     "Am Samstag kommt er noch einmal. Das Wasser steht seit gestern auf dem Herd, nur zur Sicherheit. Ich habe mich rasiert. Er weiß ja nicht, wie ich aussehe.",
+     "Dreiundsiebzig an alle. Und an den Herrn in Ihrem Keller, der gestern so laut mitgesungen hat: Ihr Mikrofon war an."
+    ]
+   }
+  },
+  {
+   "id": "band",
+   "nach": "sendeschluss",
+   "titel": "Das alte Band",
+   "untertitel": "Siebter Karton, klebte an einer leeren Spule",
+   "zeilen": [
+    "Ein Blatt mit Entchen am Rand, wie man es zur Geburt geschenkt bekommt. Hinten steht: „Aufgabe neunundsechzig. Aus dem Briefkasten meines Nachbarn. Er macht sowieso immer, was sie sagt.“",
+    "Marlies legt die Hand auf das Blatt und sagt eine Weile nichts."
+   ],
+   "halb": [
+    {
+     "text": "mit einem trockenen Tuch ab, aber lösch es bloß nicht!"
+    },
+    {
+     "text": "Auf der Rückseite singt Mama. Ich brauche das Lied für die Kleine. Judith"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Die Hülle vom Band",
+     "untertitel": "Schrank im Wohnzimmer, oberstes Fach",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Seite eins: „Onkel Rolfs Geburtstag. Reden. Sehr viele Reden.“"
+      },
+      {
+       "text": "Seite zwei: Da steht nichts. Nur ein kleiner Haken mit Bleistift."
+      }
+     ]
+    },
+    {
+     "titel": "Hannes’ Küchenkalender",
+     "untertitel": "Jeden Abend ein Eintrag",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Montag: Band eingelegt. Finger auf dem roten Knopf. Nicht gedrückt."
+      },
+      {
+       "text": "Dienstag: Band eingelegt. Nicht gedrückt. Tee gekocht."
+      },
+      {
+       "text": "Mittwoch: Judith wird ihre Gründe haben. Morgen aber wirklich."
+      },
+      {
+       "text": "So geht es seit dem Sommer."
+      }
+     ]
+    },
+    {
+     "titel": "Eine Nachricht an die Hebamme",
+     "untertitel": "Von Judith, nachts um drei",
+     "zeilen": [
+      "„Die Kleine schläft nur, wenn ich summe. Ich kenne aber nur den Anfang. Mama kannte es ganz. Papa hat auf meinen Brief nicht geantwortet. Vielleicht tut es ihm zu weh.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Zettel an der Kellertür",
+     "untertitel": "Von der Nachbarin im Erdgeschoss",
+     "zeilen": [
+      "„Lieber Hannes, du summst wieder im Treppenhaus. Immer sechs Töne, dann hörst du auf. Es macht mich ganz verrückt. Wie geht es denn weiter?“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum drückt er nicht auf den roten Knopf?",
+     "punkte": [
+      "Weil er nicht löschen will, was sie angeblich loswerden möchte",
+      "Weil der Knopf klemmt",
+      "Weil er Onkel Rolfs Reden so mag"
+     ],
+     "loesung": 0,
+     "tipp": "Jeden Abend legt er es ein. Und nimmt es wieder heraus.",
+     "erklaerung": "Bei ihm stand nur: Lieber Papa, wisch bitte das alte Band. Und das Blatt hatte einen sehr geraden Rand. Zum Glück ist er nur beim Teekochen schnell."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die Spieluhr aus dem Kinderzimmer",
+     "zeilen": [
+      "Sie kann das ganze Lied. Hör zu und spiel es nach. Eine Taste bleibt stumm."
+     ],
+     "erklaerung": "Es ist das bekannteste Schlaflied der Welt. Aber für diese beiden gibt es nur eine einzige Aufnahme.",
+     "daten": {
+      "id": "spieluhr_judith",
+      "art": "handgriff",
+      "titel": "Die Spieluhr aus dem Kinderzimmer",
+      "szene": {
+       "titel": "Die Spieluhr aus dem Kinderzimmer",
+       "auftrag": "Sie kann das ganze Lied. Hör zu und spiel es nach. Eine Taste bleibt stumm.",
+       "handgriff": "klavier",
+       "instrument": "spieluhr",
+       "melodie": [
+        "A4",
+        "A4",
+        "C5:2",
+        "A4",
+        "A4",
+        "C5:2",
+        "A4",
+        "C5",
+        "F5:2",
+        "E5",
+        "D5",
+        "D5",
+        "C5:2"
+       ],
+       "teile": [
+        3,
+        6,
+        13
+       ],
+       "tempo": 84,
+       "schwer": "leicht",
+       "stumm": [
+        "G5"
+       ],
+       "versteck": {
+        "was": "foto",
+        "name": "Ein Foto, so klein wie eine Briefmarke",
+        "text": "Hannes, seine Frau und zwischen ihnen Judith, noch ganz klein. Alle drei haben den Mund offen. Nur eine singt.",
+        "id": "foto_mama"
+       },
+       "ende": "Guten Abend, gut Nacht. Nach sechs Tönen hört Hannes immer auf. Jetzt weißt du, was danach kommt.",
+       "id": "spieluhr_judith"
+      }
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Im Deckel der Hülle",
+     "zeilen": [
+      "Der Haken mit Bleistift muss etwas bedeuten. Sieh genau hin."
+     ],
+     "erklaerung": "Sie hat es nicht nur aufgenommen. Sie hat auch dafür gesorgt, dass man es findet.",
+     "daten": {
+      "id": "huelle_innen",
+      "art": "handgriff",
+      "titel": "Im Deckel der Hülle",
+      "szene": {
+       "titel": "Im Deckel der Hülle",
+       "auftrag": "Der Haken mit Bleistift muss etwas bedeuten. Sieh genau hin.",
+       "handgriff": "nahaufnahme",
+       "grund": "papier",
+       "rahmen": "schublade",
+       "dinge": [
+        {
+         "was": "tonband",
+         "x": 34,
+         "y": 46,
+         "gross": 2.0,
+         "text": "Das Band. Hannes hat es jeden Abend abgestaubt. Es ist das sauberste Band der Stadt."
+        },
+        {
+         "was": "tuch",
+         "x": 82,
+         "y": 76,
+         "gross": 0.8,
+         "farbe": "8fa3b5",
+         "text": "Ein weiches Tuch. Trocken. Er hat es schon ganz von allein richtig gemacht."
+        }
+       ],
+       "funde": [
+        {
+         "was": "zettel",
+         "x": 72,
+         "y": 30,
+         "gross": 1.0,
+         "dreh": -5,
+         "sicht": "lupe",
+         "id": "deckel_schrift",
+         "name": "Eine Zeile in winziger Schrift",
+         "text": "„Für später. Falls ich mal heiser bin. M.“"
+        },
+        {
+         "was": "hutschleife",
+         "x": 18,
+         "y": 78,
+         "gross": 0.7,
+         "farbe": "e6b7c0",
+         "sicht": "lupe",
+         "id": "schleife_rosa",
+         "name": "Eine rosa Schleife",
+         "text": "Sie ist von Judiths erster Mütze. Damit hat jemand die Stelle markiert, an der das Lied beginnt."
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Papa, wisch bitte das alte Band"
+    },
+    {
+     "text": "mit einem trockenen Tuch ab, aber lösch es bloß nicht!"
+    },
+    {
+     "text": "Auf der Rückseite singt Mama. Ich brauche das Lied für die Kleine. Judith"
+    }
+   ],
+   "antwort": {
+    "wer": "Hannes, jetzt Opa",
+    "zeilen": [
+     "Liebe Detektei, ich habe den anderen Knopf gedrückt. Erst hat es gerauscht. Dann hat sie gehustet. Dann hat sie gesagt: „Hannes, läuft das?“ Es lief.",
+     "Judith kam noch am selben Abend mit der Kleinen. Die schläft nach der zweiten Zeile ein. Wir nicht. Wir hören bis zum Schluss.",
+     "Ganz am Ende sagt sie nämlich: „So. Und jetzt du.“ Das habe ich nicht gewusst. Ich singe nicht schön. Aber die Kleine hat sich noch nie beschwert."
+    ]
+   }
+  },
+  {
+   "id": "flaschenpost",
+   "nach": "blue_palm",
+   "titel": "Wenn du das findest",
+   "untertitel": "Achter Karton, einmal nass, wieder getrocknet",
+   "zeilen": [
+    "Linierte Seite, zu einer Rolle gewöhnt. Hinten steht: „Aufgabe sechsundsechzig. Aus dem Fluss gefischt, halbiert, den Anfang wieder hineingeworfen. Der Rest gehört euch.“",
+    "Tamme riecht daran. „Fluss“, sagt er. „Oben, wo die Schafe sind.“ Niemand fragt, woher er das weiß."
+   ],
+   "halb": [
+    {
+     "text": "in der dritten Klasse. Schreib trotzdem zurück!"
+    },
+    {
+     "text": "Ich habe eine Zahnlücke und einen Fluss. Nele aus dem Brückenhaus"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Schleusenbuch",
+     "untertitel": "Oskar Ohm, untere Schleuse",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Mai: Flasche im Rechen. Ein Kinderzettel. Er hört mitten im Satz auf."
+      },
+      {
+       "text": "Seitdem jeden Abend mit Lampe und Boot flussaufwärts. Nichts gefunden. Zum Glück nichts gefunden."
+      },
+      {
+       "text": "Dezember: Eis am Rand. Fahre trotzdem."
+      }
+     ]
+    },
+    {
+     "titel": "Der Fluss in fünf Sätzen",
+     "untertitel": "Aus einem Heimatbuch für Kinder",
+     "zeilen": [
+      "„Oben am Brückenhaus ist er noch schmal. Dann trinken die Schafe daraus. Hinter der Schafswiese dreht er das Mühlrad.“",
+      "„Im Stadtpark füttern ihn die Leute mit Brot, weil sie die Enten meinen. An der unteren Schleuse muss er warten, wie alle.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Neles Forschungsheft",
+     "untertitel": "Dritte Klasse, letzte Reihe",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Mai: Flasche geworfen. Sie schwimmt gut."
+      },
+      {
+       "text": "Juni: noch keine Antwort. Vielleicht ist der Fluss langsam."
+      },
+      {
+       "text": "Oktober: Zahn ist da. Jetzt stimmt der Brief nicht mehr."
+      }
+     ]
+    },
+    {
+     "titel": "Aushang an allen Brücken",
+     "untertitel": "Schon vom Regen verwaschen",
+     "zeilen": [
+      "„Kind gesucht. Es kann schreiben und hat grüne Tinte. Bitte melden, egal wann. O. Ohm, untere Schleuse. Ich schlafe sowieso nicht.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "art": "reihe",
+     "titel": "Die Reise der Flasche",
+     "zeilen": [
+      "Von ganz oben bis ganz unten. Wo kam sie überall vorbei?"
+     ],
+     "erklaerung": "Tamme nickt. „Bei den Schafen hat jemand sie herausgeholt. Da geht der Weg bis ans Wasser. Ich hab da schon Kisten geladen.“",
+     "daten": {
+      "id": "flusslauf",
+      "art": "reihe",
+      "titel": "Die Reise der Flasche",
+      "text": [
+       "Von ganz oben bis ganz unten. Wo kam sie überall vorbei?"
+      ],
+      "hilfen": [
+       "Oben ist der Fluss schmal.",
+       "Hinter der Schafswiese dreht sich ein Rad."
+      ],
+      "teile": [
+       "Brückenhaus",
+       "Schafswiese",
+       "Mühle",
+       "Stadtpark",
+       "Untere Schleuse"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Im Rechen der Schleuse",
+     "zeilen": [
+      "Alles, was der Fluss nicht behalten will, bleibt hier hängen."
+     ],
+     "erklaerung": "Herr Ohm hat alles gefunden und nichts davon verstanden. Er hat ja nur nach dem Schlimmsten gesucht.",
+     "daten": {
+      "id": "rechen",
+      "art": "handgriff",
+      "titel": "Im Rechen der Schleuse",
+      "szene": {
+       "titel": "Im Rechen der Schleuse",
+       "auftrag": "Alles, was der Fluss nicht behalten will, bleibt hier hängen.",
+       "handgriff": "nahaufnahme",
+       "grund": "stein",
+       "grundfarbe": "56655c",
+       "dinge": [
+        {
+         "was": "zweig",
+         "x": 18,
+         "y": 26,
+         "gross": 1.5,
+         "dreh": 20,
+         "text": "Ein Ast mit Bissspuren. Der Biber lässt grüßen."
+        },
+        {
+         "was": "laub",
+         "x": 78,
+         "y": 74,
+         "gross": 1.3,
+         "lose": true,
+         "ueber": "stein_klasse",
+         "text": "Nasses Laub vom letzten Herbst."
+        }
+       ],
+       "funde": [
+        {
+         "was": "flaeschchen",
+         "x": 48,
+         "y": 44,
+         "gross": 1.5,
+         "dreh": -24,
+         "farbe": "7aa68a",
+         "id": "flasche_nele",
+         "name": "Eine kleine grüne Flasche",
+         "text": "Um den Hals hängt ein Faden mit einem Schild: „Bitte nicht wegwerfen. Bitte aufmachen.“"
+        },
+        {
+         "was": "kiesel",
+         "x": 78,
+         "y": 74,
+         "gross": 1.1,
+         "farbe": "d9b24a",
+         "id": "stein_klasse",
+         "name": "Ein bemalter Stein",
+         "text": "Gelb, mit einer grünen Drei darauf. Er lag mit in der Flasche, damit sie aufrecht schwimmt."
+        },
+        {
+         "was": "blechdose",
+         "x": 26,
+         "y": 70,
+         "gross": 0.9,
+         "id": "zahn_dose",
+         "name": "Eine winzige Blechdose",
+         "text": "„Zahn. Für den Fluss, zum Tauschen.“ Der Fluss hat bisher nichts geboten."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "frage": "Wo war Nele die ganze Zeit?",
+     "punkte": [
+      "Auf dem Fluss",
+      "Bei den Schafen",
+      "In der Schule"
+     ],
+     "loesung": 2,
+     "tipp": "Lies die untere Hälfte noch einmal.",
+     "erklaerung": "„Wenn du das findest, bin ich schon“. Er hat den Satz jede Nacht anders zu Ende gedacht. Auf die dritte Klasse kam er nicht."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Hallo! Wenn du das findest, bin ich schon"
+    },
+    {
+     "text": "in der dritten Klasse. Schreib trotzdem zurück!"
+    },
+    {
+     "text": "Ich habe eine Zahnlücke und einen Fluss. Nele aus dem Brückenhaus"
+    }
+   ],
+   "antwort": {
+    "wer": "Nele und Herr Ohm",
+    "zeilen": [
+     "Liebe Detektei, Herr Ohm kam mit dem Boot. Er hat mich angesehen und dann ganz lange seine Mütze ausgewrungen, dabei war sie trocken.",
+     "Er hat alle meine Fragen beantwortet. Der Fluss ist nicht langsam. Er muss nur an der Schleuse warten. Das wusste ich nicht, jetzt steht es in meinem Heft.",
+     "Im Frühling darf ich das Tor aufmachen. Er schläft wieder, sagt er. Ich habe ihm den Zahn geschenkt. Er hat ihn nicht getauscht. Er will ihn behalten."
+    ]
+   }
+  },
+  {
+   "id": "pension",
+   "nach": "blue_palm",
+   "titel": "Eintrag im Gästebuch",
+   "untertitel": "Achter Karton, eine halbe Seite mit Goldrand",
+   "zeilen": [
+    "Feste Schrift, zwei Ausrufezeichen, eine gepresste Kamille. Hinten steht: „Aufgabe zweiundachtzig. War mein letzter Urlaubstag. Es hat geregnet, da kommt man auf Ideen.“",
+    "Fatma war schon einmal dort. „Das Frühstück“, sagt sie nur und schließt kurz die Augen."
+   ],
+   "halb": [
+    {
+     "text": "wollen wir woanders schlafen!"
+    },
+    {
+     "text": "Bis Mai! Wieder das Zimmer mit der Amsel. Die Winters"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Schild im Fenster",
+     "untertitel": "Pension Sommer, am See",
+     "zeilen": [
+      "„Zu verkaufen. Vier Zimmer, ein Steg, eine Wirtin, die es nicht mehr kann. Nur das Haus steht zum Verkauf.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Hedwig Sommers Merkheft",
+     "untertitel": "Aus der Küche, neben dem Eierkocher",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Seit September steht es im Gästebuch. „Nie wieder“. Ohne Namen, abgerissen."
+      },
+      {
+       "text": "War es das Bett? Neue Matratzen gekauft."
+      },
+      {
+       "text": "War es das Frühstück? Kann seitdem kein Ei mehr ansehen."
+      },
+      {
+       "text": "War ich es?"
+      }
+     ]
+    },
+    {
+     "titel": "Zimmerliste, letzte Septemberwoche",
+     "untertitel": "Hängt am Schlüsselbrett",
+     "zeilen": [
+      "„Vier Zimmer, vier Parteien, alle zufrieden. Dachte ich.“"
+     ],
+     "liste": [
+      {
+       "text": "Zimmer eins: zum Hof. Zimmer zwei: zur Straße. Zimmer drei: zum See. Zimmer vier: zum Garten, mit Amsel."
+      }
+     ]
+    },
+    {
+     "titel": "Eine Postkarte ohne Antwort",
+     "untertitel": "Kam im Oktober, liegt unter dem Eierkocher",
+     "zeilen": [
+      "„Liebe Frau Sommer, haben Sie unseren Eintrag gesehen? Wir haben die ganze Heimfahrt gelacht. Zu Hause sang keiner vor dem Fenster. Ihre Winters.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "art": "gitter",
+     "titel": "Wer schlief wo?",
+     "zeilen": [
+      "Vier Zimmer, vier Parteien. In welchem Zimmer waren die Winters?"
+     ],
+     "erklaerung": "Zimmer vier. Das Ehepaar Winter hat jeden Morgen um fünf mitgepfiffen. Frau Doktor Pohl hat das im Hof gehört und trotzdem fünf Sterne vergeben.",
+     "daten": {
+      "id": "zimmerliste",
+      "art": "gitter",
+      "titel": "Wer schlief wo?",
+      "text": [
+       "Vier Zimmer, vier Parteien. In welchem Zimmer waren die Winters?"
+      ],
+      "hilfen": [
+       "Angeln geht nur mit Wasser unter dem Fenster.",
+       "Wo wohnt die Amsel?"
+      ],
+      "links": [
+       "Zimmer eins, zum Hof",
+       "Zimmer zwei, zur Straße",
+       "Zimmer drei, zum See",
+       "Zimmer vier, zum Garten"
+      ],
+      "rechts": [
+       "Die Winters",
+       "Frau Doktor Pohl",
+       "Familie Kraut mit drei Kindern",
+       "Herr Taube, Handelsreisender"
+      ],
+      "hinweise": [
+       "Herr Taube will immer sein Auto auf der Straße sehen.",
+       "Familie Kraut hat vom Fenster aus geangelt.",
+       "Frau Doktor Pohl kann Vögel morgens um fünf nicht leiden."
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Zimmer vier, seit September leer",
+     "zeilen": [
+      "Frau Sommer hat sich nicht hineingetraut. Was haben die Gäste dagelassen?"
+     ],
+     "erklaerung": "Wer seine Socken dalässt, kommt wieder. Das weiß jeder. Man muss nur die Schublade aufmachen.",
+     "daten": {
+      "id": "zimmer_vier",
+      "art": "handgriff",
+      "titel": "Zimmer vier, seit September leer",
+      "szene": {
+       "titel": "Zimmer vier, seit September leer",
+       "auftrag": "Frau Sommer hat sich nicht hineingetraut. Was haben die Gäste dagelassen?",
+       "handgriff": "nahaufnahme",
+       "grund": "leinen",
+       "rahmen": "schublade",
+       "dinge": [
+        {
+         "was": "kissen",
+         "x": 62,
+         "y": 46,
+         "gross": 1.8,
+         "lose": true,
+         "ueber": "hausschuhe",
+         "text": "Ein kleines Kissen, von zu Hause mitgebracht. Jemand hat hier lange am Fenster gesessen."
+        },
+        {
+         "was": "feder",
+         "x": 20,
+         "y": 30,
+         "gross": 1.1,
+         "dreh": 40,
+         "text": "Eine schwarze Feder. Die Amsel hat auch etwas dagelassen."
+        }
+       ],
+       "funde": [
+        {
+         "was": "socken",
+         "x": 62,
+         "y": 50,
+         "gross": 1.2,
+         "farbe": "a5423a",
+         "id": "hausschuhe",
+         "name": "Zwei Paar Wollsocken",
+         "text": "Daran hängt ein Zettel: „Lassen wir hier. Lohnt sich nicht, die immer hin und her zu fahren.“"
+        },
+        {
+         "was": "zettel",
+         "x": 24,
+         "y": 70,
+         "gross": 1.4,
+         "dreh": -7,
+         "id": "fruehstueck_zettel",
+         "name": "Eine Bestellung",
+         "text": "„Für den ersten Mai: zwei Eier, weich. Niemand auf der Welt kann das so wie Sie.“"
+        },
+        {
+         "was": "zettel",
+         "x": 84,
+         "y": 22,
+         "gross": 0.8,
+         "sicht": "lupe",
+         "id": "bleistift_amsel",
+         "name": "Drei Takte Noten, winzig",
+         "text": "Jemand hat das Lied der Amsel aufgeschrieben. Darunter steht: „Zweite Stimme: wir.“"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Frau Sommer, nie wieder"
+    },
+    {
+     "text": "wollen wir woanders schlafen!"
+    },
+    {
+     "text": "Bis Mai! Wieder das Zimmer mit der Amsel. Die Winters"
+    }
+   ],
+   "antwort": {
+    "wer": "Hedwig Sommer, Pension am See",
+    "zeilen": [
+     "Liebe Detektei, ich habe das Schild aus dem Fenster genommen und Ihrem Herrn Tamme als Schneeschieber mitgegeben. Er sagt, es liegt gut in der Hand.",
+     "Dann habe ich zwei Eier gekocht. Weich. Nur zur Übung. Sie sind wunderbar geworden, ich habe beide gegessen und geweint. Dafür braucht man fast kein Salz.",
+     "Zimmer vier ist für Mai gebucht. Für die Amsel auch. Sie hat heute früh probiert, mitten im Dezember. Den ersten Ton hat sie schon."
+    ]
+   }
+  },
+  {
+   "id": "eiswagen",
+   "nach": "blue_palm",
+   "titel": "Die Melodie muss aufhören",
+   "untertitel": "Achter Karton, klebte an einem Waffelpapier",
+   "zeilen": [
+    "Himbeerflecken, eine ordentliche Handschrift, ein Kinderfinger in Schokolade. Hinten steht: „Aufgabe zweiundsiebzig. Klemmte am Scheibenwischer vom Eiswagen. Ich mag das Gedudel nämlich wirklich nicht.“",
+    "Can hört auf zu kauen. „Der kam im Sommer immer bei uns vorbei“, sagt er. „Und dann auf einmal nicht mehr.“"
+   ],
+   "halb": [
+    {
+     "text": "und zwar zwischen eins und zwei, da schläft mein Sohn."
+    },
+    {
+     "text": "Danach bitte doppelt so laut. Er wartet den ganzen Tag darauf. S. Haddad"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Fahrtenbuch",
+     "untertitel": "Benno Frost, Eis seit sechsundzwanzig Jahren",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Bis zum zehnten Juli: mit Musik. Jeden Tag ausverkauft."
+      },
+      {
+       "text": "Ab dem elften Juli: ohne Musik. Man will es so."
+      },
+      {
+       "text": "August: Heute fünf Straßen gefahren. Niemand hat mich bemerkt. Zitrone selbst gegessen."
+      }
+     ]
+    },
+    {
+     "titel": "Beobachtungen aus dem dritten Stock",
+     "untertitel": "Frau Haddad an ihre Schwester",
+     "zeilen": [
+      "„Elias steht jeden Tag um zwei am Fenster, mit seinen Münzen. Es kommt keine Musik. Ich glaube, der Eismann ist in den Ferien. Aber wer macht denn im August Ferien vom Eis?“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Polizeiwache, Abteilung Seltsames",
+     "untertitel": "Ein Anruf, notiert",
+     "zeilen": [
+      "„Bürger meldet weißen Wagen, der nachmittags sehr langsam und völlig lautlos durch die Siedlung rollt. Bürger findet das unheimlich. Kollege fuhr hin. Kollege kam mit Erdbeereis zurück.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Kreidetafel im Eiswagen",
+     "untertitel": "Innen an der Tür",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "„Heute: Vanille, Schoko, Himbeer.“"
+      },
+      {
+       "text": "Darunter, sehr klein: „Alle Vögel sind schon da. Nur ich nicht.“"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Warum bemerkt ihn niemand mehr?",
+     "punkte": [
+      "Weil Winter ist",
+      "Weil er seit Juli ohne Musik fährt",
+      "Weil sein Wagen weiß ist"
+     ],
+     "loesung": 1,
+     "tipp": "Was hat sich am elften Juli geändert?",
+     "erklaerung": "Ein Eiswagen ohne Musik ist nur ein sehr langsames Auto."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Das Spielwerk vom Dach",
+     "zeilen": [
+      "Herr Kubin hat es ausgebaut und geölt. Weißt du noch, wie es ging?"
+     ],
+     "erklaerung": "Alle Vögel sind schon da. Man hört es drei Straßen weit. Das ist auch der Sinn der Sache.",
+     "daten": {
+      "id": "eismusik",
+      "art": "handgriff",
+      "titel": "Das Spielwerk vom Dach",
+      "szene": {
+       "titel": "Das Spielwerk vom Dach",
+       "auftrag": "Herr Kubin hat es ausgebaut und geölt. Weißt du noch, wie es ging?",
+       "handgriff": "klavier",
+       "instrument": "spieluhr",
+       "melodie": [
+        "C5",
+        "E5",
+        "G5",
+        "C6",
+        "A5",
+        "C6",
+        "A5",
+        "G5:2",
+        "F5",
+        "G5",
+        "E5",
+        "C5",
+        "D5:2",
+        "C5:2"
+       ],
+       "teile": [
+        4,
+        8,
+        14
+       ],
+       "tempo": 116,
+       "schwer": "leicht",
+       "ende": "Unten auf der Straße geht ein Fenster auf. Dann noch eins. Es sind drei Grad unter null, und jemand ruft: „Eis?“",
+       "id": "eismusik"
+      }
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Der Bordstein vor dem Haus",
+     "zeilen": [
+      "Hier hat den ganzen Sommer jemand gewartet. Woran sieht man das?"
+     ],
+     "erklaerung": "Es war gar kein Nachbar, der sich beschwert. Es war der beste Kunde der ganzen Straße.",
+     "daten": {
+      "id": "bordstein",
+      "art": "handgriff",
+      "titel": "Der Bordstein vor dem Haus",
+      "szene": {
+       "titel": "Der Bordstein vor dem Haus",
+       "auftrag": "Hier hat den ganzen Sommer jemand gewartet. Woran sieht man das?",
+       "handgriff": "nahaufnahme",
+       "grund": "asphalt",
+       "dinge": [
+        {
+         "was": "kiesel",
+         "x": 16,
+         "y": 74,
+         "gross": 0.8,
+         "text": "Ein Kiesel. Er war einmal das Tor."
+        },
+        {
+         "was": "muenze",
+         "x": 38,
+         "y": 42,
+         "gross": 0.8
+        },
+        {
+         "was": "muenze",
+         "x": 50,
+         "y": 38,
+         "gross": 1.25
+        }
+       ],
+       "funde": [
+        {
+         "was": "muenze",
+         "x": 44,
+         "y": 40,
+         "gross": 1.0,
+         "id": "muenzen",
+         "name": "Drei Münzen, der Größe nach",
+         "text": "Sie stecken in einer Ritze. „Für Himbeer“ hat jemand mit Kreide daneben geschrieben."
+        },
+        {
+         "was": "stiftstummel",
+         "x": 68,
+         "y": 60,
+         "gross": 1.4,
+         "farbe": "f0ead8",
+         "id": "kreidewagen",
+         "name": "Ein Stück Kreide",
+         "text": "Daneben ist ein Eiswagen auf den Boden gemalt, mit Noten über dem Dach. Vor der Klappe steht ein sehr kleiner Mensch."
+        },
+        {
+         "was": "loeffel",
+         "x": 26,
+         "y": 26,
+         "gross": 0.8,
+         "dreh": 35,
+         "sicht": "lupe",
+         "id": "stiel",
+         "name": "Ein Eislöffel mit Kerben",
+         "text": "Achtundvierzig Kerben. Eine für jeden Tag ohne Musik."
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Eismann, Ihre Melodie muss aufhören,"
+    },
+    {
+     "text": "und zwar zwischen eins und zwei, da schläft mein Sohn."
+    },
+    {
+     "text": "Danach bitte doppelt so laut. Er wartet den ganzen Tag darauf. S. Haddad"
+    }
+   ],
+   "antwort": {
+    "wer": "Benno Frost, wieder mit Musik",
+    "zeilen": [
+     "Liebe Detektei, ich bin gestern gefahren. Am zwanzigsten Dezember. Mit Schal, Schneeketten und voller Lautstärke, Punkt zwei.",
+     "Er stand schon am Bordstein. Er hat mir drei Münzen gegeben, sie waren festgefroren. Ich habe Himbeer gemacht, mit heißen Kirschen, wegen der Finger.",
+     "Dann kam die ganze Straße in Hausschuhen. Ich bin ausverkauft. Es ist minus drei. So etwas hatte ich in sechsundzwanzig Jahren nicht."
+    ]
+   }
+  },
+  {
+   "id": "witz",
+   "nach": "blue_palm",
+   "titel": "Kommt ein Mann zum Arzt",
+   "untertitel": "Achter Karton, untere Hälfte einer Ansichtskarte",
+   "zeilen": [
+    "Vorne sieht man die Füße einer Palme. Hinten steht: „Aufgabe sechsundsiebzig. War an meinen Zimmernachbarn im Lindenhof. Einen Witz ohne Ende hält keiner lange aus. Mal sehen.“",
+    "Marlies liest den Satz vor. Herr Kubin lächelt mit einem Mundwinkel. Walter überlegt. „Den versteh ich nicht“, sagt er."
+   ],
+   "halb": [
+    {
+     "text": "„Kein Wunder. Sie haben ja schon alles ausgetragen.“"
+    },
+    {
+     "text": "Ruf an, wenn du gelacht hast. Edgar"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Die Regel",
+     "untertitel": "Aus einem Brief von Edgar an seine Tochter",
+     "zeilen": [
+      "„Gustav und ich schicken uns seit der Schulzeit jede Woche einen Witz. Wer lacht, ruft an. Geredet wird dann nicht viel. Man hört nur, dass der andere noch lacht.“",
+      "„Seit August ruft er nicht mehr an. Ich glaube, er findet mich nicht mehr komisch.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Aus dem Heft der Nachtschwester",
+     "untertitel": "Seniorenheim Lindenhof, Zimmer elf, im August",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Montag: Herr Gustav Lahm ist wach. Er sagt, er braucht ein Ende."
+      },
+      {
+       "text": "Dienstag: Herr Lahm weckt das ganze Stockwerk mit einer Pointe. Sie war nicht gut."
+      },
+      {
+       "text": "Mittwoch: Der Heimleiter überlegt jetzt auch mit."
+      }
+     ]
+    },
+    {
+     "titel": "Gustavs Liste",
+     "untertitel": "Die ersten vierzig Versuche, alle durchgestrichen",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Versuch drei: „Dann essen Sie doch etwas.“"
+      },
+      {
+       "text": "Versuch siebzehn: „Der Nächste, bitte.“"
+      },
+      {
+       "text": "Versuch vierzig: „Mir geht es genauso.“ Daneben steht: „Das ist nicht lustig. Das ist wahr.“"
+      }
+     ]
+    },
+    {
+     "titel": "Drei Anfänge ohne Ende",
+     "untertitel": "Aus Gustavs Schublade",
+     "zeilen": [
+      "Auf einer der Karten fehlt die untere Hälfte. Bei den anderen beiden hat Gustav das Ende selbst abgedeckt, zum Üben."
+     ],
+     "liste": [
+      {
+       "text": "„Kommt ein Bäcker zum Arzt: Ich habe solche Ringe unter den Augen. Da sagt der Arzt:“"
+      },
+      {
+       "text": "„Kommt ein Briefträger zum Arzt: Ich fühle mich so leer. Da sagt der Arzt:“"
+      },
+      {
+       "text": "„Kommt ein Uhrmacher zum Arzt: Bei mir tickt es. Da sagt der Arzt:“"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Zu welchem Anfang gehört unser Ende?",
+     "punkte": [
+      "Zum Bäcker",
+      "Zum Briefträger",
+      "Zum Uhrmacher"
+     ],
+     "loesung": 1,
+     "tipp": "Wer trägt den ganzen Tag etwas aus?",
+     "erklaerung": "Alle sehen Walter an. Walter sieht auf die Karte. „Ach so“, sagt er. „Nein. Doch nicht.“"
+    },
+    {
+     "art": "reihe",
+     "titel": "Edgars bester Witz",
+     "zeilen": [
+      "Damit Walter es übt. Ein Witz ist nur komisch, wenn man ihn in der richtigen Reihenfolge erzählt."
+     ],
+     "erklaerung": "Merle lacht so, dass sie ihren Tee abstellen muss. „Zwei“, sagt Walter nachdenklich. „Der Hase hatte wohl keinen Hunger.“",
+     "daten": {
+      "id": "hasenwitz",
+      "art": "reihe",
+      "titel": "Edgars bester Witz",
+      "text": [
+       "Damit Walter es übt. Ein Witz ist nur komisch, wenn man ihn in der richtigen Reihenfolge erzählt."
+      ],
+      "hilfen": [
+       "Das Komische kommt immer zuletzt.",
+       "Erst hat er zu wenige, dann backt er."
+      ],
+      "teile": [
+       "Ein Hase fragt in der Bäckerei nach hundert Brötchen.",
+       "Der Bäcker hat leider nur zwölf.",
+       "Er steht die ganze Nacht in der Backstube.",
+       "Am Morgen ruft er: „Heute habe ich hundert!“",
+       "„Schön“, sagt der Hase. „Dann nehme ich zwei.“"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Gustavs Nachttisch",
+     "zeilen": [
+      "Er hat seit dem Sommer nicht gelacht. Und trotzdem alles vorbereitet."
+     ],
+     "erklaerung": "Er glaubt, er habe das Lachen verlernt. Dabei hat ihm nur jemand den Witz abgeschnitten.",
+     "daten": {
+      "id": "nachttisch",
+      "art": "handgriff",
+      "titel": "Gustavs Nachttisch",
+      "szene": {
+       "titel": "Gustavs Nachttisch",
+       "auftrag": "Er hat seit dem Sommer nicht gelacht. Und trotzdem alles vorbereitet.",
+       "handgriff": "nahaufnahme",
+       "grund": "dielen",
+       "dinge": [
+        {
+         "was": "brille",
+         "x": 24,
+         "y": 30,
+         "gross": 1.1,
+         "text": "Seine Brille. Sie ist beschlagen vom vielen Nachdenken."
+        },
+        {
+         "was": "papiere",
+         "x": 56,
+         "y": 56,
+         "gross": 1.6,
+         "lose": true,
+         "ueber": "muenzen_telefon",
+         "text": "Versuche einundvierzig bis dreihundertneun. Es wird nicht besser."
+        }
+       ],
+       "funde": [
+        {
+         "was": "muenze",
+         "x": 56,
+         "y": 58,
+         "gross": 1.0,
+         "id": "muenzen_telefon",
+         "name": "Ein Türmchen aus Münzen",
+         "text": "Ein Zettel klemmt darunter: „Für das Telefon. Sobald ich lache.“"
+        },
+        {
+         "was": "buendel",
+         "x": 80,
+         "y": 30,
+         "gross": 1.2,
+         "dreh": 8,
+         "id": "karten_stapel",
+         "name": "Ein dickes Bündel Karten",
+         "text": "Jede Woche eine, seit zweiundfünfzig Jahren. Auf jeder steht hinten ein Haken und das Wort „Gelacht“."
+        },
+        {
+         "was": "halbblatt",
+         "x": 30,
+         "y": 72,
+         "gross": 1.1,
+         "sicht": "lupe",
+         "id": "karte_ohne",
+         "name": "Die obere Hälfte",
+         "text": "Kein Haken. Nur ganz klein: „Tut mir leid, Edgar.“"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Kommt ein Briefträger zum Arzt: „Ich fühle mich so leer.“ Da sagt der Arzt:"
+    },
+    {
+     "text": "„Kein Wunder. Sie haben ja schon alles ausgetragen.“"
+    },
+    {
+     "text": "Ruf an, wenn du gelacht hast. Edgar"
+    }
+   ],
+   "antwort": {
+    "wer": "Gustav Lahm, Zimmer elf",
+    "zeilen": [
+     "Liebe Detektei, Ihr Briefträger hat sich neben mein Bett gestellt und mir das Ende vorgelesen, sehr ernst, wie eine Rechnung. Ich habe gelacht, bis die Nachtschwester kam. Dann lachte die auch.",
+     "Er hat sich höflich verabschiedet. Zehn Minuten später hörte ich unten auf dem Parkplatz jemanden losprusten. Es ging gar nicht mehr weg.",
+     "Ich habe Edgar angerufen. Wir haben nichts gesagt. Man hörte ja alles. Morgen kommt er zu Besuch. Er bringt einen Witz mit, einen ganzen."
+    ]
+   }
+  },
+  {
+   "id": "blumen",
+   "nach": "blue_palm",
+   "titel": "Bitte nicht gießen",
+   "untertitel": "Achter Karton, mit einem trockenen Blatt darin",
+   "zeilen": [
+    "Ein Zettel, wie man ihn an eine Tür klebt. Hinten steht: „Aufgabe fünfundsiebzig. Hing im vierten Stock, als alle in Urlaub waren. Pflanzen sagen ja nichts.“",
+    "Marlies sieht zum Fensterbrett, wo ihr einziger Kaktus steht. Dann steht sie auf und holt ein Glas Wasser."
+   ],
+   "halb": [
+    {
+     "text": "mit kaltem Wasser! Sie mögen es lauwarm."
+    },
+    {
+     "text": "Und sagen Sie dem Kaktus bitte Guten Morgen, sonst wird er komisch. Theo Farn"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Aus dem Tagebuch von gegenüber",
+     "untertitel": "Roswitha Kern, vierter Stock rechts",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Erster Tag: Er vertraut mir den Schlüssel an. Aber ich soll nicht gießen. Gut. Er wird es wissen."
+      },
+      {
+       "text": "Fünfter Tag: Die Palme lässt die Arme hängen. Ich habe ihr zugeredet."
+      },
+      {
+       "text": "Achter Tag: Ein Eiswürfel ist kein Wasser. Ich habe nachgesehen. Im Lexikon steht Eis."
+      }
+     ]
+    },
+    {
+     "titel": "Bewohner der Fensterbank",
+     "untertitel": "Schildchen in den Töpfen, Theo Farns Schrift",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Palme Ingrid: möchte jeden Tag gedreht werden, sonst sieht sie nur die Mülltonnen."
+      },
+      {
+       "text": "Farn Junior: möchte Nebel. Einmal pusten genügt nicht."
+      },
+      {
+       "text": "Kaktus Gottfried: möchte gegrüßt werden. Mehr nicht. Er ist sehr bescheiden."
+      },
+      {
+       "text": "Orchidee Frau Doktor: möchte in Ruhe gelassen werden."
+      }
+     ]
+    },
+    {
+     "titel": "Ansichtskarte aus dem Süden",
+     "untertitel": "An Frau Kern, zehnter Urlaubstag",
+     "zeilen": [
+      "„Liebe Frau Kern, ich schlafe wunderbar, weil ich weiß, dass Sie sich kümmern. Ihr Theo Farn.“ Auf dem Rand ist ein Wasserfleck. Es könnte auch etwas anderes sein."
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Zettel im Hausflur",
+     "untertitel": "Vom Nachbarn unter Theo Farn",
+     "zeilen": [
+      "„Bei mir tropft es seit Tagen durch die Decke. Immer nachts um drei, immer nur ein Glas voll. Wer badet da?“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "art": "zuordnen",
+     "titel": "Wer möchte was?",
+     "zeilen": [
+      "Vier Töpfe, vier Wünsche. Theo Farn hat jeden einzeln kennengelernt."
+     ],
+     "erklaerung": "Und alle vier hätten gern lauwarmes Wasser. Das stand nur leider auf der anderen Hälfte.",
+     "daten": {
+      "id": "fensterbank",
+      "art": "zuordnen",
+      "titel": "Wer möchte was?",
+      "text": [
+       "Vier Töpfe, vier Wünsche. Theo Farn hat jeden einzeln kennengelernt."
+      ],
+      "hilfen": [
+       "Wer sieht sonst nur Mülltonnen?"
+      ],
+      "links": [
+       "Palme Ingrid",
+       "Farn Junior",
+       "Kaktus Gottfried",
+       "Orchidee Frau Doktor"
+      ],
+      "rechts": [
+       "Eine bessere Aussicht",
+       "Feinen Nebel",
+       "Einen Guten Morgen",
+       "Ihre Ruhe"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Theo Farns Fensterbank",
+     "zeilen": [
+      "Frau Kern sagt, sie habe nicht gegossen. Kein einziges Mal. Sieh genau hin."
+     ],
+     "erklaerung": "Sie hat sich an jedes Wort gehalten. Und trotzdem ist kein einziges Blatt vertrocknet.",
+     "daten": {
+      "id": "nachts_um_drei",
+      "art": "handgriff",
+      "titel": "Theo Farns Fensterbank",
+      "szene": {
+       "titel": "Theo Farns Fensterbank",
+       "auftrag": "Frau Kern sagt, sie habe nicht gegossen. Kein einziges Mal. Sieh genau hin.",
+       "handgriff": "nahaufnahme",
+       "grund": "dielen",
+       "dinge": [
+        {
+         "was": "blumentopf",
+         "x": 24,
+         "y": 36,
+         "gross": 1.6,
+         "farbe": "b5653a",
+         "text": "Ingrid. Sie sieht zum Park. Jemand hat sie gedreht."
+        },
+        {
+         "was": "blumentopf",
+         "x": 76,
+         "y": 36,
+         "gross": 1.4,
+         "farbe": "8a7a5a",
+         "text": "Gottfried. Er wirkt gegrüßt."
+        }
+       ],
+       "funde": [
+        {
+         "was": "tassenrand",
+         "x": 44,
+         "y": 62,
+         "gross": 1.5,
+         "farbe": "dcebf2",
+         "id": "wasserrand",
+         "name": "Ein nasser Ring",
+         "text": "Hier stand ein Glas. Es ist jede Nacht umgefallen. Ganz von allein, sagt Frau Kern, und zwar immer in Richtung Palme."
+        },
+        {
+         "was": "loeffel",
+         "x": 62,
+         "y": 74,
+         "gross": 1.1,
+         "dreh": -20,
+         "id": "eisloeffel",
+         "name": "Ein Löffel für Eiswürfel",
+         "text": "Eiswürfel sind kein Wasser. Noch nicht."
+        },
+        {
+         "was": "zettel",
+         "x": 88,
+         "y": 70,
+         "gross": 0.8,
+         "sicht": "lupe",
+         "id": "entschuldigung",
+         "name": "Ein Zettel, unter den Topf geschoben",
+         "text": "„Lieber Herr Farn, ich konnte nicht zusehen. Bitte verzeihen Sie mir. R. Kern“"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "frage": "Was muss Frau Kern dringend erfahren?",
+     "punkte": [
+      "Dass sie alles richtig gemacht hat, nur zu kalt",
+      "Dass sie den Schlüssel zurückgeben soll",
+      "Dass die Pflanzen aus Plastik sind"
+     ],
+     "loesung": 0,
+     "tipp": "Worauf kommt es ihm an? Lies unsere Hälfte.",
+     "erklaerung": "Sie glaubt seit dem Sommer, sie habe sein Vertrauen gebrochen. Dabei hat sie es Glas für Glas verdient."
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Frau Kern, gießen Sie meine Blumen bitte nicht"
+    },
+    {
+     "text": "mit kaltem Wasser! Sie mögen es lauwarm."
+    },
+    {
+     "text": "Und sagen Sie dem Kaktus bitte Guten Morgen, sonst wird er komisch. Theo Farn"
+    }
+   ],
+   "antwort": {
+    "wer": "Theo Farn und Roswitha Kern, vierter Stock",
+    "zeilen": [
+     "Liebe Detektei, im August kam ich nach Hause und alles blühte. Nur Frau Kern ging mir seitdem aus dem Weg. Ich dachte, ich hätte etwas Falsches geschrieben.",
+     "Dann kam Ihr Briefträger, und sie hat gestanden. Neunzehn Gläser, vierzig Eiswürfel. Seitdem gießen wir zusammen, lauwarm, um acht. Gottfried hat noch nie so viele Leute auf einmal gesehen.",
+     "Im nächsten Sommer fährt Frau Kern mit in den Süden. Wer dann gießt? Der Herr von unten. Er sagt, er sei das Tropfen jetzt gewohnt."
+    ]
+   }
+  },
+  {
+   "id": "wunschzettel",
+   "nach": "abendfrieden",
+   "titel": "Lieber Weihnachtsmann",
+   "untertitel": "Neunter Karton, ganz oben, mit einem goldenen Stern",
+   "zeilen": [
+    "Bunte Stifte, jedes Wort in einer anderen Farbe. Hinten steht: „Aufgabe dreiundvierzig. Aus dem Weihnachtspostamt, letztes Jahr. Den Anfang habe ich an den Absender zurückgeschickt.“",
+    "„Zu spät für Weihnachten“, sagt Tamme. „Zu früh fürs nächste“, sagt Walter und zieht schon die Jacke an."
+   ],
+   "halb": [
+    {
+     "text": "für mich. Aber Papa braucht neue Schuhe."
+    },
+    {
+     "text": "Größe fünfundvierzig, breit. Er sagt, er braucht keine. Man hört es aber. Juna"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Schuhkarton ohne Schuhe",
+     "untertitel": "Oben auf einem Küchenschrank",
+     "zeilen": [
+      "Voller Münzen und kleiner Scheine. Auf dem Deckel steht: „Für Junas Wunsch. Sobald sie wieder einen hat. Papa.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Vom Schuster",
+     "untertitel": "Zettel in einer Papiertüte",
+     "zeilen": [
+      "„Lieber Herr Novak, ich kann diese Sohle nicht noch einmal kleben. Da ist keine Sohle mehr. Da ist nur noch Kleber.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Junas Geräuscheheft",
+     "untertitel": "Zweite Klasse, Umschlag mit Pinguin",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Der Bus macht pschhh."
+      },
+      {
+       "text": "Frau Lorenz macht hm, hm, hm."
+      },
+      {
+       "text": "Papas linker Schuh macht pitsch. Papas rechter Schuh macht patsch. Wenn es schneit, machen beide nichts. Dann friert er."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Brief an die Lehrerin",
+     "untertitel": "Von Junas Vater, letzten Januar",
+     "zeilen": [
+      "„Haben Sie bemerkt, dass Juna traurig ist? Sie hat dem Weihnachtsmann geschrieben, dass sie sich nichts wünscht. Sie ist sieben. Ich arbeite jetzt auch sonntags. Vielleicht fällt ihr dann etwas ein.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Was glaubt der Vater seit einem Jahr?",
+     "punkte": [
+      "Dass Juna nicht mehr an den Weihnachtsmann glaubt",
+      "Dass Juna so traurig ist, dass sie keinen Wunsch mehr hat",
+      "Dass Juna sich heimlich ein Pferd wünscht"
+     ],
+     "loesung": 1,
+     "tipp": "Was steht auf dem Deckel vom Schuhkarton?",
+     "erklaerung": "„Lieber Weihnachtsmann, ich wünsche mir nichts“. So kam der Brief zu ihm zurück. Seitdem spart er auf einen Wunsch, den es längst gibt."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Vor der Haustür, heute früh",
+     "zeilen": [
+      "Er ist zur Frühschicht, sie zum Schlitten. Was erzählt der Schnee?"
+     ],
+     "erklaerung": "Sie hat Maß genommen, während er schlief. Mit Buntstift. Das ist ordentliche Ermittlungsarbeit.",
+     "daten": {
+      "id": "schneespur",
+      "art": "handgriff",
+      "titel": "Vor der Haustür, heute früh",
+      "szene": {
+       "titel": "Vor der Haustür, heute früh",
+       "auftrag": "Er ist zur Frühschicht, sie zum Schlitten. Was erzählt der Schnee?",
+       "handgriff": "nahaufnahme",
+       "grund": "schnee",
+       "funde": [
+        {
+         "was": "schuhabdruck",
+         "x": 30,
+         "y": 40,
+         "gross": 1.6,
+         "dreh": -8,
+         "id": "sohle_links",
+         "name": "Ein großer Schuh, links",
+         "text": "Das Profil besteht nur noch aus Klebstoff. In der Mitte ist ein Loch, und in dem Loch sieht man eine Socke."
+        },
+        {
+         "was": "absatzabdruck",
+         "x": 54,
+         "y": 58,
+         "gross": 1.1,
+         "dreh": 12,
+         "id": "sohle_klein",
+         "name": "Ein kleiner Stiefel, dicht daneben",
+         "text": "Tiefes Profil, ganz neu. Sie hat gute Stiefel. Er hat dafür gesorgt."
+        },
+        {
+         "was": "zettel",
+         "x": 78,
+         "y": 34,
+         "gross": 0.9,
+         "sicht": "lupe",
+         "id": "kreidezahl",
+         "name": "Ein Zettel mit einem Umriss",
+         "text": "Jemand hat nachts um einen Schuh herumgemalt, ganz genau. Daneben steht: „Fünfundvierzig. Breit!!!“"
+        },
+        {
+         "was": "pfotenabdruck",
+         "x": 72,
+         "y": 74,
+         "gross": 1.0,
+         "id": "pfote_schnee",
+         "name": "Eine Katze",
+         "text": "Sie ist auf der großen Spur gelaufen. Da war es am wenigsten tief."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "frage": "Welches Paar nimmt Walter aus dem Regal?",
+     "punkte": [
+      "Größe dreiundvierzig, schmal, sehr elegant",
+      "Größe fünfundvierzig, schmal, im Angebot",
+      "Größe fünfundvierzig, breit, mit dicker Sohle"
+     ],
+     "loesung": 2,
+     "tipp": "Zwei Dinge müssen stimmen, nicht nur eins.",
+     "erklaerung": "Der Schuhverkäufer fragt, ob es ein Geschenk ist. „Eine Zustellung“, sagt Walter. „Ein Jahr Verspätung.“"
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Weihnachtsmann, ich wünsche mir nichts"
+    },
+    {
+     "text": "für mich. Aber Papa braucht neue Schuhe."
+    },
+    {
+     "text": "Größe fünfundvierzig, breit. Er sagt, er braucht keine. Man hört es aber. Juna"
+    }
+   ],
+   "antwort": {
+    "wer": "Juna, jetzt acht",
+    "zeilen": [
+     "Liebe Detektei, Papa hat den Brief dreimal gelesen. Dann hat er lange aus dem Fenster gesehen und gesagt, er hat was im Auge. In beiden.",
+     "Die neuen Schuhe machen gar nichts. Nur knirsch, wenn Schnee liegt. Das ist ein gutes Geräusch, ich habe es ins Heft geschrieben.",
+     "Sonntags arbeitet er nicht mehr. Von dem Geld im Karton waren wir im Zoo, bei den Pinguinen. Einen Wunsch habe ich jetzt auch. Aber den sage ich nur ihm."
+    ]
+   }
+  },
+  {
+   "id": "bank",
+   "nach": "abendfrieden",
+   "titel": "Hier saß Erwin",
+   "untertitel": "Neunter Karton, kein Papier, sondern Messing",
+   "zeilen": [
+    "Ein halbes Schild, blank geputzt, mit einer sehr geraden Kante. Dazu ein Zettel: „Aufgabe achtundsechzig. Von einer Parkbank. Mit der Eisensäge, daher die Verspätung.“",
+    "Herr Kubin fährt mit dem Daumen über die Kante. „Das ist Handwerk“, sagt er böse. „Leider.“"
+   ],
+   "halb": [
+    {
+     "text": "und da sitzt er morgen auch wieder."
+    },
+    {
+     "text": "Bitte rutschen Sie ein Stück."
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Vom Gartenamt",
+     "untertitel": "Bestellung Nummer neun, im Mai",
+     "zeilen": [
+      "„Ein Schild aus Messing, für die Bank an der Kastanie. Auf Wunsch von Herrn Erwin Kranz. Er zahlt selbst. Er sagt, sonst ist sein Platz um vier immer besetzt.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Was auf der Bank liegt",
+     "untertitel": "Gezählt am zweiten Weihnachtstag",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Elf Kerzen, neun davon brennen"
+      },
+      {
+       "text": "Blumen, ein Fußball, ein Hundekeks"
+      },
+      {
+       "text": "Ein Zettel: „Wir haben erst gemerkt, dass du fehlst, als wir das Schild gelesen haben.“"
+      }
+     ]
+    },
+    {
+     "titel": "Aus Erwins Taschenkalender",
+     "untertitel": "Eine Zeile pro Tag",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Juli: Um vier zur Bank. Da standen Leute und weinten. Wollte nicht stören."
+      },
+      {
+       "text": "August: Wieder besetzt. Muss jemand Wichtiges gewesen sein."
+      },
+      {
+       "text": "Dezember: Stehe jetzt immer hinter der Kastanie. Man sieht von dort auch ganz gut."
+      }
+     ]
+    },
+    {
+     "titel": "Vier Leute, vier Sätze",
+     "untertitel": "Aufgeschrieben von Merle, um kurz vor vier",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Ein Junge: „Er hat ihn mir einmal aus dem Baum geholt. Mit seinem Stock.“"
+      },
+      {
+       "text": "Eine Läuferin: „Er hat meine Runden gezählt. Laut. Bei zehn hat er geklatscht.“"
+      },
+      {
+       "text": "Ein Mann mit Dackel: „Mein Hund hat ihn geliebt. Aus gutem Grund.“"
+      },
+      {
+       "text": "Frau Bertram: „Wir haben nie ein Wort gesprochen. Aber jeden Tag um vier.“"
+      }
+     ]
+    }
+   ],
+   "schritte": [
+    {
+     "art": "zuordnen",
+     "titel": "Wer hat was hingelegt?",
+     "zeilen": [
+      "Niemand hier kannte seinen Nachnamen. Und jeder hat ihm etwas mitgebracht."
+     ],
+     "erklaerung": "Merle schreibt alles mit. Dann hört sie auf zu schreiben. „Der hatte ja lauter Freunde“, sagt sie. „Hat ihm das mal jemand gesagt?“",
+     "daten": {
+      "id": "gaben",
+      "art": "zuordnen",
+      "titel": "Wer hat was hingelegt?",
+      "text": [
+       "Niemand hier kannte seinen Nachnamen. Und jeder hat ihm etwas mitgebracht."
+      ],
+      "hilfen": [
+       "Was holt man aus einem Baum?",
+       "Bei zehn hat er geklatscht."
+      ],
+      "links": [
+       "Der Junge",
+       "Die Läuferin",
+       "Der Mann mit dem Dackel",
+       "Frau Bertram"
+      ],
+      "rechts": [
+       "Den Fußball",
+       "Eine Medaille mit einer Zehn",
+       "Den Hundekeks",
+       "Jeden Tag um vier eine frische Blume"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die Lehne der Bank",
+     "zeilen": [
+      "Räum vorsichtig beiseite, was da liegt. Was ist mit dem Schild passiert?"
+     ],
+     "erklaerung": "Kein Grabstein. Eine Platzreservierung.",
+     "daten": {
+      "id": "banklehne",
+      "art": "handgriff",
+      "titel": "Die Lehne der Bank",
+      "szene": {
+       "titel": "Die Lehne der Bank",
+       "auftrag": "Räum vorsichtig beiseite, was da liegt. Was ist mit dem Schild passiert?",
+       "handgriff": "nahaufnahme",
+       "grund": "dielen",
+       "dinge": [
+        {
+         "was": "rose",
+         "x": 70,
+         "y": 40,
+         "gross": 1.4,
+         "lose": true,
+         "ueber": "schraube_bank",
+         "text": "Eine rote Rose. Frau Bertram hat sie nicht unter zwei Euro bekommen."
+        },
+        {
+         "was": "kerze",
+         "x": 20,
+         "y": 30,
+         "gross": 1.2,
+         "text": "Sie flackert. Sie meint es gut."
+        },
+        {
+         "was": "kerze",
+         "x": 84,
+         "y": 74,
+         "gross": 1.2,
+         "text": "Diese hier riecht nach Vanille."
+        }
+       ],
+       "funde": [
+        {
+         "was": "ladenschild",
+         "x": 42,
+         "y": 46,
+         "gross": 1.3,
+         "farbe": "b8923a",
+         "id": "schild_oben",
+         "name": "Die obere Hälfte",
+         "text": "„Hier sitzt Erwin Kranz jeden Tag um vier“. Jemand hat das Wort „sitzt“ mit den Fingern so blank gerieben, dass man „saß“ liest."
+        },
+        {
+         "was": "schraube",
+         "x": 70,
+         "y": 44,
+         "gross": 1.1,
+         "id": "schraube_bank",
+         "name": "Eine einzelne Schraube",
+         "text": "Sie hielt einmal die untere Hälfte. Daneben sind zwei leere Löcher."
+        },
+        {
+         "was": "kratzer",
+         "x": 22,
+         "y": 72,
+         "gross": 1.0,
+         "sicht": "lupe",
+         "id": "stockspur",
+         "name": "Kerben am linken Rand",
+         "text": "Hier lehnte dreißig Jahre lang ein Stock. Immer an derselben Stelle."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "frage": "Es ist vier Uhr. Wo ist Erwin?",
+     "punkte": [
+      "Hinter der Kastanie",
+      "Auf dem Friedhof",
+      "Beim Gartenamt"
+     ],
+     "loesung": 0,
+     "tipp": "Lies, was er im Dezember geschrieben hat.",
+     "erklaerung": "Walter geht um den Baum herum. „Herr Kranz?“, sagt er. „Ich hab hier die zweite Hälfte von Ihnen.“"
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Hier sitzt Erwin Kranz jeden Tag um vier,"
+    },
+    {
+     "text": "und da sitzt er morgen auch wieder."
+    },
+    {
+     "text": "Bitte rutschen Sie ein Stück."
+    }
+   ],
+   "antwort": {
+    "wer": "Erwin Kranz, sitzend",
+    "zeilen": [
+     "Verehrte Detektei, ich bin hinter dem Baum hervorgekommen und habe Guten Tag gesagt. Das hätte ich vielleicht anders machen sollen. Zwei Kerzen gingen aus, und der Dackel hat gesungen.",
+     "Dann hat Frau Bertram gesagt: „Na endlich.“ Und ist gerutscht. Sie hat eine sehr schöne Stimme. Das wusste ich nicht, wir saßen ja erst elf Jahre nebeneinander.",
+     "Ich habe jetzt gehört, was man über mich sagt, wenn ich tot bin. Ich kann es nur jedem empfehlen. Man geht danach sehr aufrecht nach Hause."
+    ]
+   }
+  },
+  {
+   "id": "buergermeister",
+   "nach": "abendfrieden",
+   "titel": "Ein Rücktritt",
+   "untertitel": "Neunter Karton, Papier mit Wappen",
+   "zeilen": [
+    "Amtliches Papier, aber mit Grasflecken. Hinten steht: „Aufgabe einundsechzig. Hing am Rathaus von Kleinreuth. Ich war nur auf der Durchreise. Politik interessiert mich eigentlich nicht.“",
+    "„Kleinreuth“, sagt Can. „Da ist doch das Café mit den zwei Herdplatten.“ Damit ist entschieden, wer mitfährt."
+   ],
+   "halb": [
+    {
+     "text": "auf den Rasen! Samstag um drei, gegen Oberau."
+    },
+    {
+     "text": "Ich spiele links außen. Kommt bitte alle. Eure Gesine Voll"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Das Schild an der Rathaustür",
+     "untertitel": "Kleinreuth, seit April",
+     "zeilen": [
+      "„Rathaus vorübergehend ohne Bürgermeisterin. Bitte regieren Sie sich solange selbst. Danke.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Gemeindebrief, Dezember",
+     "untertitel": "Liegt im Café am Gleis aus",
+     "zeilen": [
+      "„Es läuft erstaunlich gut. Den Winterdienst macht der Bäcker, der ist ja sowieso wach. Den Streit um den Zaun hat die dritte Klasse geschlichtet. Nur reden will abends keiner mehr mit uns.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Spielbericht",
+     "untertitel": "Frauenfußball, Kreisliga, im April",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Kleinreuth gegen Oberau, vier zu null. Alle vier Tore: G. Voll, links außen."
+      },
+      {
+       "text": "Zuschauer: einer. Es war der Platzwart. Er war eingeschlafen."
+      }
+     ]
+    },
+    {
+     "titel": "Ein Umzugskarton",
+     "untertitel": "Steht im Flur von Gesine Voll",
+     "zeilen": [
+      "Darauf steht: „Amtskette. Pokal. Kaffeetasse. Falls sie mich doch noch einmal fragen.“ Er ist nicht zugeklebt."
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Was denkt Gesine Voll?",
+     "punkte": [
+      "Dass Kleinreuth ohne sie untergeht",
+      "Dass sie zu schlecht gespielt hat",
+      "Dass sich niemand für sie interessiert"
+     ],
+     "loesung": 2,
+     "tipp": "Vier Tore. Und wer hat geklatscht?",
+     "erklaerung": "Sie hat das ganze Dorf eingeladen, und gekommen ist der Platzwart. Das Dorf las derweil: Ich trete zurück. Und war beleidigt."
+    },
+    {
+     "art": "gitter",
+     "titel": "Wer regiert hier eigentlich?",
+     "zeilen": [
+      "Seit April macht jeder ein bisschen. Finde heraus, wer was übernommen hat."
+     ],
+     "erklaerung": "Tibor war vor zwei Wochen selbst noch der neueste Einwohner. Er hat sich also zuerst selbst begrüßt, mit Suppe.",
+     "daten": {
+      "id": "aemter",
+      "art": "gitter",
+      "titel": "Wer regiert hier eigentlich?",
+      "text": [
+       "Seit April macht jeder ein bisschen. Finde heraus, wer was übernommen hat."
+      ],
+      "hilfen": [
+       "Wer ist um vier Uhr früh schon wach?",
+       "Kinder merken sofort, wer angefangen hat."
+      ],
+      "links": [
+       "Der Bäcker",
+       "Die dritte Klasse",
+       "Tibor vom Café",
+       "Die Organistin"
+      ],
+      "rechts": [
+       "Schnee räumen",
+       "Streit schlichten",
+       "Neue Einwohner begrüßen",
+       "Die Sirene am Samstag"
+      ],
+      "hinweise": [
+       "Der Schnee wird geräumt, bevor die Schule anfängt und das Café aufmacht.",
+       "Tibor hat keine Zeit für Streit. Er hat eine Köchin.",
+       "Die Sirene bedient jemand, der hohe Töne gewohnt ist und nie zu früh aufsteht."
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die Amtsstube ist zu",
+     "zeilen": [
+      "Den Schlüssel hat sie abgegeben. Nur weiß keiner mehr, bei wem. Herr Kubin hat sein Besteck dabei."
+     ],
+     "erklaerung": "Sie hat Karten verteilt, die keiner bekam. Und das Dorf hat Blumen gekauft, die sie nie sah. Dazwischen war nur eine Tür.",
+     "daten": {
+      "id": "amtsstube",
+      "art": "handgriff",
+      "titel": "Die Amtsstube ist zu",
+      "szene": {
+       "titel": "Die Amtsstube ist zu",
+       "auftrag": "Den Schlüssel hat sie abgegeben. Nur weiß keiner mehr, bei wem. Herr Kubin hat sein Besteck dabei.",
+       "handgriff": "dietrich",
+       "stifte": 4,
+       "ende": "Auf dem Schreibtisch steht ein Strauß Tulpen, seit April vertrocknet. Daran hängt eine Karte vom ganzen Dorf: „Schade. Du warst gut.“ Niemand hat ihr das je gesagt.",
+       "id": "amtsstube"
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Leute von Kleinreuth, ich trete"
+    },
+    {
+     "text": "auf den Rasen! Samstag um drei, gegen Oberau."
+    },
+    {
+     "text": "Ich spiele links außen. Kommt bitte alle. Eure Gesine Voll"
+    }
+   ],
+   "antwort": {
+    "wer": "Gesine Voll, Bürgermeisterin und links außen",
+    "zeilen": [
+     "Sehr geehrte Detektei, gestern um drei gab es ein Freundschaftsspiel im Schnee. Zuschauer: vierhundertzwölf. So viele wohnen hier. Der Platzwart war wach.",
+     "Wir haben neun zu zwei verloren, weil ich dauernd winken musste. Danach hat mir die dritte Klasse die Kette umgehängt und gesagt, ich darf wieder.",
+     "Den Winterdienst behält der Bäcker, er kann das besser. Und abends sitze ich jetzt im Café, falls jemand reden will. Es wollen ziemlich viele."
+    ]
+   }
+  },
+  {
+   "id": "lok",
+   "nach": "abendfrieden",
+   "titel": "Die grüne Lok",
+   "untertitel": "Neunter Karton, eingewickelt in Fahrplanpapier",
+   "zeilen": [
+    "Ein Streifen Packpapier, Schrift wie mit dem Lineal. Hinten steht: „Aufgabe fünfundvierzig. Klebte auf einem Paket, das ich austragen sollte. Das Paket habe ich ordentlich zugestellt. Den Streifen nur halb.“",
+    "Herr Kubin holt seine Lupe, dann seine andere Lupe. „Spur null“, sagt er, und seine Stimme ist auf einmal zehn Jahre alt."
+   ],
+   "halb": [
+    {
+     "text": "kaputt. Ich hab sie achtmal fallen lassen, und sie fährt."
+    },
+    {
+     "text": "Samstag ist Strom auf der Anlage. Bring sie mit. Dein großer Bruder"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Zwei Brüder",
+     "untertitel": "Aus dem Heft vom Modellbahnverein",
+     "zeilen": [
+      "„Ulrich und Jens Brandl, vierundsiebzig und siebzig, bauen seit ihrer Kindheit an derselben Anlage. Sie steht bei Ulrich im Keller. Die grüne Lok gehörte ihrem Vater. Gefahren hat sie immer nur Ulrich.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Ein Paket, nie geöffnet",
+     "untertitel": "In einer Garage, ganz hinten",
+     "zeilen": [
+      "Absender Ulrich, Empfänger Jens. Es kam letztes Jahr zu Neujahr. Darauf klebt ein halber Streifen: „Lieber Jens, du kriegst die Lok nicht“.",
+      "Darunter hat Jens geschrieben: „Dann behalt doch, was immer da drin ist.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Ulrichs Fahrtenbuch",
+     "untertitel": "Keller, am Trafo",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Jeden Samstag, zwei Stühle. Einer leer."
+      },
+      {
+       "text": "Die Weiche nach links bleibt frei. Da fährt sonst Jens."
+      },
+      {
+       "text": "Kein Anruf. Er hat sie doch bekommen?"
+      }
+     ]
+    },
+    {
+     "titel": "Ein Schulheft von neunzehnhundertvierundsechzig",
+     "untertitel": "Ulrich, zwölf Jahre",
+     "zeilen": [
+      "„Heute hat Jens geweint, weil er die Lok nicht halten darf. Papa sagt, er lässt sie fallen. Ich habe nicht gesagt, dass ich sie selbst fallen gelassen habe. Schon dreimal.“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "Was ist in dem Paket?",
+     "punkte": [
+      "Eine Rechnung",
+      "Die grüne Lok",
+      "Ein leerer Karton"
+     ],
+     "loesung": 1,
+     "tipp": "Bring sie mit, steht auf unserer Hälfte. Mitbringen kann man nur, was man hat.",
+     "erklaerung": "Seit einem Jahr steht das, was Jens sich mit acht gewünscht hat, in seiner eigenen Garage. Hinter den Winterreifen."
+    },
+    {
+     "art": "handgriff",
+     "titel": "Hinter den Winterreifen",
+     "zeilen": [
+      "Jens kann nicht hinsehen. Du sollst es aufmachen."
+     ],
+     "erklaerung": "Er hat sie ihm nicht verweigert. Er hat sie ihm geschickt.",
+     "daten": {
+      "id": "lokpaket",
+      "art": "handgriff",
+      "titel": "Hinter den Winterreifen",
+      "szene": {
+       "titel": "Hinter den Winterreifen",
+       "auftrag": "Jens kann nicht hinsehen. Du sollst es aufmachen.",
+       "handgriff": "nahaufnahme",
+       "grund": "papier",
+       "rahmen": "kiste",
+       "dinge": [
+        {
+         "was": "stroh",
+         "x": 50,
+         "y": 48,
+         "gross": 2.2,
+         "lose": true,
+         "ueber": "lokrad",
+         "text": "Holzwolle. Sehr viel. Hier hatte jemand große Angst um etwas."
+        },
+        {
+         "was": "schraube",
+         "x": 84,
+         "y": 26,
+         "gross": 0.9,
+         "text": "Eine Ersatzschraube. Sicher ist sicher."
+        }
+       ],
+       "funde": [
+        {
+         "was": "zahnrad",
+         "x": 50,
+         "y": 48,
+         "gross": 1.6,
+         "farbe": "3f6b48",
+         "id": "lokrad",
+         "name": "Ein grünes Rad, und dahinter die ganze Lok",
+         "text": "Sie glänzt. Acht kleine Beulen hat sie, und jede ist mit einem Datum beschriftet."
+        },
+        {
+         "was": "foto",
+         "x": 22,
+         "y": 30,
+         "gross": 1.0,
+         "dreh": -6,
+         "id": "fuehrer",
+         "name": "Ein Vater und zwei Jungen",
+         "text": "Der Große hält die Lok. Der Kleine sieht nur zu. Hinten steht frisch: „Das war nicht richtig. U.“"
+        },
+        {
+         "was": "anhaenger",
+         "x": 78,
+         "y": 74,
+         "gross": 1.0,
+         "sicht": "lupe",
+         "id": "schildchen",
+         "name": "Ein winziges Messingschild",
+         "text": "„Lokführer: J. Brandl.“ Die Schrauben sind neu."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "art": "schloss",
+     "titel": "Der Kasten am Stellpult",
+     "zeilen": [
+      "Ulrich hat den Strom gesichert. Drei Rädchen. „Erst die Beulen, dann die Stühle, dann die Brüder, die gerade reden.“"
+     ],
+     "erklaerung": "Acht, zwei, null. Es brummt, und im Keller gehen vierhundert winzige Laternen an. Herr Kubin sagt sehr lange nichts.",
+     "daten": {
+      "id": "stellpult",
+      "art": "schloss",
+      "titel": "Der Kasten am Stellpult",
+      "text": [
+       "Ulrich hat den Strom gesichert. Drei Rädchen. „Erst die Beulen, dann die Stühle, dann die Brüder, die gerade reden.“"
+      ],
+      "hilfen": [
+       "Zähl die Beulen an der Lok.",
+       "Zwei Stühle. Und wer redet gerade mit wem? Eben."
+      ],
+      "loesung": "820"
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Lieber Jens, du kriegst die Lok nicht"
+    },
+    {
+     "text": "kaputt. Ich hab sie achtmal fallen lassen, und sie fährt."
+    },
+    {
+     "text": "Samstag ist Strom auf der Anlage. Bring sie mit. Dein großer Bruder"
+    }
+   ],
+   "antwort": {
+    "wer": "Jens Brandl, Lokführer",
+    "zeilen": [
+     "Liebe Detektei, ich habe sie getragen wie ein rohes Ei. Vor seiner Kellertür bin ich gestolpert. Neun.",
+     "Er hat sich gebückt, hat sie aufgehoben, hat das Datum darangeschrieben und gesagt: „Jetzt gehört sie dir.“ Dann mussten wir beide erst einmal den Trafo putzen.",
+     "Ihr Herr Kubin war übrigens bis Mitternacht da. Er hat eine Weiche repariert, die gar nicht kaputt war. Wir haben jetzt drei Stühle."
+    ]
+   }
+  },
+  {
+   "id": "feierabend",
+   "nach": "abendfrieden",
+   "titel": "Ein Brief ohne Nummer",
+   "untertitel": "Kein Karton. Walters alte Posttasche.",
+   "zeilen": [
+    "Der letzte Karton ist leer. Alle klatschen. Nur Walter nicht. Er steht in der Tür und hält ein Blatt in der Hand.",
+    "Auf der Rückseite steht keine Aufgabe. Es hat auch keinen geraden Rand. Es ist nur gefaltet, sehr sorgfältig, und die obere Hälfte zeigt er nicht.",
+    "„Einen hab ich noch“, sagt er. „Vierzig Jahre Dienst, und den einen hab ich nicht zugestellt.“"
+   ],
+   "halb": [
+    {
+     "text": "Ab morgen klingle ich nicht mehr."
+    },
+    {
+     "text": "Warte nicht mit dem Essen. Dein Briefträger"
+    }
+   ],
+   "spuren": [
+    {
+     "titel": "Ein Schuhkarton voller Post",
+     "untertitel": "Walters Küche, unter der Bank",
+     "zeilen": [
+      "Einhundertzwölf Briefe. Alle frankiert, alle gestempelt, alle an dieselbe Adresse: „Elsbeth Linde, Gartenweg neun, das Zimmer mit dem großen Fenster.“"
+     ],
+     "liste": [
+      {
+       "text": "„Liebe Elsbeth, im Rosenweg hat der Dackel wieder gewonnen.“"
+      },
+      {
+       "text": "„Liebe Elsbeth, heute gibt es nichts Neues. Das wollte ich dir gleich sagen.“"
+      },
+      {
+       "text": "„Liebe Elsbeth, die Krokusse sind da. Ich hab ihnen gesagt, du kommst dieses Jahr nicht raus. Sie kommen dann eben bis ans Fenster.“"
+      }
+     ]
+    },
+    {
+     "titel": "Aus Walters Dienstbuch",
+     "untertitel": "Letzte Seite, vor neun Jahren",
+     "zeilen": [],
+     "liste": [
+      {
+       "text": "Letzter Dienst. Blumen vom Rosenweg. Kuchen von den Kollegen, dreistöckig. Rede gehalten, aus Versehen eine lange."
+      },
+      {
+       "text": "Tasche leer bis auf einen."
+      },
+      {
+       "text": "Danach steht nichts mehr da. Auch kein Strich."
+      }
+     ]
+    },
+    {
+     "titel": "Was die Nachbarin erzählt",
+     "untertitel": "Gartenweg elf, am Zaun",
+     "zeilen": [
+      "„In dem Winter konnte sie nicht mehr aufstehen. Da hat er ihr jeden Morgen einen Brief geschrieben, ihn mitgenommen und ihn mittags gebracht. In Uniform. Mit Klingeln.“",
+      "„An seinem letzten Tag saß ich bei ihr. Sie hat auf die Uhr gesehen und gelächelt. ‚Er hat heute Feierabend‘, hat sie gesagt. ‚Da kommt er immer zu spät.‘ Dann ist sie eingeschlafen. Ganz leicht.“"
+     ],
+     "liste": []
+    },
+    {
+     "titel": "Notiz von Merle",
+     "untertitel": "Auf einem Kuchenteller",
+     "zeilen": [
+      "„Er bringt Leuten Kuchen. Er bringt Leuten Hälften. Er bringt sogar die Wurfzettel aus unserem Briefkasten zu Leuten, die sie vielleicht lieber hätten.“",
+      "„Ich hab ihn mal gefragt, wann er eigentlich in Rente geht. Er hat gesagt: ‚Bin ich doch. Ich bin nur noch nicht dazu gekommen, damit aufzuhören.‘“"
+     ],
+     "liste": []
+    }
+   ],
+   "schritte": [
+    {
+     "frage": "„Ab morgen klingle ich nicht mehr.“ Wonach klingt das, wenn man nur die Hälfte kennt?",
+     "punkte": [
+      "Nach einer kaputten Klingel",
+      "Nach einem Abschied",
+      "Nach einer Beschwerde"
+     ],
+     "loesung": 1,
+     "tipp": "Du hast jetzt neununddreißig halbe Blätter gelesen. Du weißt, wie es zuerst immer klingt.",
+     "erklaerung": "Walter nickt. „So hab ich ihn seitdem auch gelesen“, sagt er. „Immer nur unten. Oben hab ich nicht geschafft.“"
+    },
+    {
+     "art": "reihe",
+     "titel": "Ein Brief geht einmal um die Stadt",
+     "zeilen": [
+      "Er hätte ihn ihr auch einfach ans Bett legen können. Warum hat er das nicht getan? Leg seinen Tag in die richtige Reihenfolge."
+     ],
+     "erklaerung": "„Weil Post etwas ist, worauf man sich freut“, sagt Walter. „Sie hat sich jeden Tag gefreut. Hundertzwölfmal.“",
+     "daten": {
+      "id": "sein_tag",
+      "art": "reihe",
+      "titel": "Ein Brief geht einmal um die Stadt",
+      "text": [
+       "Er hätte ihn ihr auch einfach ans Bett legen können. Warum hat er das nicht getan? Leg seinen Tag in die richtige Reihenfolge."
+      ],
+      "hilfen": [
+       "Gestempelt wird im Amt, und das macht erst nach dem Frühstück auf.",
+       "Die Mütze kommt vor der Klingel."
+      ],
+      "teile": [
+       "Am Küchentisch schreiben, solange sie schläft",
+       "Eine Marke aufkleben und im Amt stempeln",
+       "Die ganze Runde mit austragen, zwischen den anderen",
+       "Vor der eigenen Haustür die Mütze gerade rücken",
+       "Zweimal klingeln und rufen: „Post für Frau Linde!“"
+      ]
+     }
+    },
+    {
+     "art": "handgriff",
+     "titel": "Die Tasche, die er jeden Tag trägt",
+     "zeilen": [
+      "„Da ist nichts drin“, sagt er. „Nur das Futter ist lose, seit neun Jahren. Ich hab nie nachgesehen.“ Er dreht sich zum Fenster."
+     ],
+     "erklaerung": "Sie hat ihm auch geschrieben. Ein einziges Mal. Er hat es neun Jahre lang durch die ganze Stadt getragen.",
+     "daten": {
+      "id": "posttasche",
+      "art": "handgriff",
+      "titel": "Die Tasche, die er jeden Tag trägt",
+      "szene": {
+       "titel": "Die Tasche, die er jeden Tag trägt",
+       "auftrag": "„Da ist nichts drin“, sagt er. „Nur das Futter ist lose, seit neun Jahren. Ich hab nie nachgesehen.“ Er dreht sich zum Fenster.",
+       "handgriff": "nahaufnahme",
+       "grund": "leinen",
+       "grundfarbe": "6b4a30",
+       "rahmen": "koffer",
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 60,
+         "y": 52,
+         "gross": 1.5,
+         "farbe": "8a6a48",
+         "lose": true,
+         "ueber": "umschlag_elsbeth",
+         "text": "Das Futter. An einer Seite hat es jemand aufgetrennt und mit drei Stichen wieder zugenäht. Nicht Walters Stiche."
+        },
+        {
+         "was": "knopf",
+         "x": 20,
+         "y": 26,
+         "gross": 0.9,
+         "farbe": "c9a13b",
+         "text": "Ein Knopf von der Uniform. Er hängt an keinem Faden mehr und ist trotzdem noch da."
+        },
+        {
+         "was": "kruemel",
+         "x": 84,
+         "y": 80,
+         "gross": 1.0,
+         "text": "Kuchen. Von heute und aus vielen anderen Jahren."
+        }
+       ],
+       "funde": [
+        {
+         "was": "stempel",
+         "x": 24,
+         "y": 68,
+         "gross": 1.1,
+         "id": "stempel_linde",
+         "name": "Sein alter Stempel",
+         "text": "Das Datum steht noch auf seinem letzten Tag. Er lässt sich nicht weiterdrehen. Oder es hat nie jemand versucht."
+        },
+        {
+         "was": "umschlag",
+         "x": 60,
+         "y": 52,
+         "gross": 1.1,
+         "dreh": -4,
+         "id": "umschlag_elsbeth",
+         "name": "Ein Umschlag, der nicht von ihm ist",
+         "text": "Runde, ruhige Schrift, ein wenig zittrig. „Für Walter. Nach Feierabend öffnen.“ Er ist zugeklebt. Und er hat eine Marke."
+        }
+       ],
+       "ende": "Niemand sagt etwas. Merle hat beide Hände vor dem Mund. Walter wiegt den Umschlag in der Hand, wie er es mit jeder Post tut. „Zwei Seiten“, sagt er leise. „Beidseitig beschrieben.“"
+      }
+     }
+    }
+   ],
+   "ganz": [
+    {
+     "text": "Liebe Elsbeth, heute komme ich etwas später. Sie haben mir einen Kuchen gebacken."
+    },
+    {
+     "text": "Ab morgen klingle ich nicht mehr."
+    },
+    {
+     "text": "Ab morgen bin ich einfach da."
+    },
+    {
+     "text": "Warte nicht mit dem Essen. Dein Briefträger"
+    }
+   ],
+   "antwort": {
+    "wer": "Walter, aus der Küche",
+    "zeilen": [
+     "Liebe Detektei, ich war heute Mittag bei ihr. In Uniform. Die Jacke geht noch zu, wenn man nicht atmet. Ich hab zweimal geklingelt, mit der Fahrradklingel, und gerufen: „Post für Frau Linde!“",
+     "Dann hab ich ihn vorgelesen. Oben und unten. Ein Gärtner hat die Mütze abgenommen. Jetzt steht in meinem Dienstbuch der letzte Strich. Alles zugestellt.",
+     "Ihren hab ich nicht aufgemacht. Da steht: nach Feierabend. Und ihr seht ja selbst, was hier noch los ist. Aber an Silvester mach ich Schluss. Um Mitternacht. Versprochen.",
+     "Bis dahin steckt er in der Tasche. Er ist übrigens gar nicht schwer. Das hab ich nur neun Jahre lang gedacht."
+    ]
+   }
   }
  ]
 }

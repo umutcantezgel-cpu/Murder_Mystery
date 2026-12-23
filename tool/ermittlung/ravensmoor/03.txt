@@ -215,7 +215,7 @@ Es liegt zwischen den Seiten von „Süße Lerche“. Es riecht noch ein wenig.
 = A pencil note in the margin
 „Takt zwölf. Hier sieht sie immer zur Decke.“ Das ist nicht ihre Schrift. Das ist seine.
 = “Bar twelve. Here she always looks up at the ceiling.” That isn't her handwriting. It is his.
-+ding was=blatt x=84 y=24 dreh=30
++ding was=bleistift x=84 y=24 dreh=30
 +ding was=kratzer x=30 y=44
 Hier hat jemand mit dem Daumennagel den Takt gezählt.
 = Someone has been beating time here with a thumbnail.

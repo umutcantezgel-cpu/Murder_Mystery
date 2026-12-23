@@ -18,14 +18,16 @@ const ziel = path.join(repo, 'steam/bilder/beschreibung', ordner);
 /// Name: Ausschnitte [Szene, ab Sekunde, Länge], hintereinander.
 const schleifen = {
   tatort: [['02_herrenhaus', 0.2, 2.2], ['03_toter', 0.1, 2.2]],
-  gespraech: [['04_verhoer', 0.4, 4.5]],
+  gespraech: [['04_verhoer', 1.5, 4]],
   haende: [['05_spuren', 0.3, 4.2]],
   fallwand: [['06_fallwand', 0.3, 4]],
   akten: [['07_nachtexpress', 0.5, 1.4], ['08_blue_palm', 0.5, 1.4], ['09_sendeschluss', 0.5, 1.4]],
   anklage: [['11_anklage', 1.2, 3]],
 };
 
-const szenen = [...new Set(Object.values(schleifen).flat().map(([s]) => s))];
+// Ohne Namen entstehen alle; mit Namen nur diese, z. B. `node … schleifen.mjs gespraech`.
+const nur = process.argv.slice(2).filter((a) => schleifen[a]);
+const szenen = [...new Set(Object.entries(schleifen).filter(([n]) => !nur.length || nur.includes(n)).flatMap(([, t]) => t).map(([s]) => s))];
 await fs.mkdir(roh, { recursive: true });
 await fs.mkdir(ziel, { recursive: true });
 if (!process.argv.includes('schnitt')) {

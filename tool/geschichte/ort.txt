@@ -2617,6 +2617,9 @@ Brückenstraße
 = Bridge Street
 am Schneidetisch
 = at the cutting table
+// Morsezeichen in den Zustellungen: gleich in beiden Sprachen.
+ARVID
+= ARVID
 
 // Das Haus der Detektei am Heiligabend (content/ermittlung/orte/haus/raeume.json).
 @ort haus

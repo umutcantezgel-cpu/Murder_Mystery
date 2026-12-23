@@ -7593,7 +7593,7 @@ class LDe extends L {
 
   @override
   String ermittlung_sterne(int n) {
-    return '$n von drei Sternen';
+    return '$n von 3 Sternen';
   }
 
   @override

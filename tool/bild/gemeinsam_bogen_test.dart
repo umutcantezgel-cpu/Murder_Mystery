@@ -1,6 +1,7 @@
 // Bildwerkstatt: „Gemeinsam ermitteln“ auf Handy und PC, mit einem echten zweiten
 // Gerät an einem Relais auf diesem Rechner. Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   GERAET=handy SPRACHE=en flutter test tool/bild/gemeinsam_bogen_test.dart  →  build/bild/gemeinsam/
+// Mit VERHOER=1 geht es gleich ins erste Verhör, in dem die anderen Karten hochhalten.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -14,9 +15,11 @@ import 'package:mordakte/ermittlung/gemeinsam/ablage.dart';
 import 'package:mordakte/ermittlung/gemeinsam/lobby.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/ermittlung/gemeinsam/teile.dart';
+import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/l10n/lookup.dart';
 import 'package:mordakte/l10n/sprache.dart' as app;
 import 'package:mordakte/meta/meta_store.dart';
@@ -158,6 +161,58 @@ void main() {
         await warte();
       }
 
+      Future<void> schluss() async {
+        await t.pumpWidget(const SizedBox.shrink());
+        await t.runAsync(() async {
+          for (final r in [ben, m, o]) {
+            await r.verlassen().timeout(const Duration(seconds: 1), onTimeout: () {});
+          }
+          await relais.schliessen().timeout(const Duration(seconds: 1), onTimeout: () {});
+        });
+        await t.pump(const Duration(seconds: 5));
+      }
+
+      if (Platform.environment['VERHOER'] != null) {
+        final v = k.verhoere.first, karte = t.widget<GameView>(find.byType(GameView)).session as ErmittlungsKarte;
+        // Nur was das Verhör braucht, sonst steht gleich eine Entscheidung an.
+        v.wenn.where((w) => !w.startsWith('!')).forEach(sm.merke);
+        for (final r in v.runden) {
+          for (final b in r.behauptungen) {
+            b.bricht.forEach(sm.merke);
+          }
+        }
+        await warte(10);
+        await weg();
+        karte.versetze(karte.stand.personen[v.person]!);
+        karte.onZiel(person: v.person);
+        await warte();
+        await weg();
+        await bild('verhoer_vorher');
+        await t.tap(find.byIcon(Icons.gavel_rounded).first, warnIfMissed: false);
+        await warte();
+        await weg();
+        final satz = v.runden.first.behauptungen.indexWhere((b) => b.bricht.isNotEmpty);
+        final beleg = v.runden.first.behauptungen[satz].bricht.firstWhere(sm.weiss);
+        for (final r in [m, o]) {
+          r
+            ..bewegt(1, 1, 0, karte.raumHier)
+            ..tut('verhoer:${v.id}');
+        }
+        await warte(3);
+        await bild('verhoer_dabei');
+        m.halte(beleg, satz);
+        o.halte(sm.notizbuch.firstWhere((f) => f.id != beleg).id);
+        await warte(4);
+        await bild('verhoer_karten');
+        await t.tap(find.byKey(ValueKey('nimm-$beleg')), warnIfMissed: false);
+        await warte(2);
+        await bild('verhoer_genommen');
+        sm.widersprich(v, satz, beleg);
+        await warte(4);
+        await bild('verhoer_mira');
+        return schluss();
+      }
+
       // Mira steht beim Detektiv und fragt jemanden im Raum.
       final person = k.personen.keys.firstWhere((p) => sm.themen(p).isNotEmpty);
       final graph = g.daten.kanon.graph;
@@ -219,14 +274,7 @@ void main() {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
       await warte(14);
       await bild('entschieden');
-      await t.pumpWidget(const SizedBox.shrink());
-      await t.runAsync(() async {
-        for (final r in [ben, m, o]) {
-          await r.verlassen().timeout(const Duration(seconds: 1), onTimeout: () {});
-        }
-        await relais.schliessen().timeout(const Duration(seconds: 1), onTimeout: () {});
-      });
-      await t.pump(const Duration(seconds: 5));
+      await schluss();
     });
   }
 }

@@ -1128,10 +1128,11 @@
     "menge": 8,
     "funde": [
      {
-      "was": "blatt",
+      "was": "seidenpapier",
       "x": 24,
       "y": 50,
-      "gross": 1.6,
+      "gross": 1.1,
+      "farbe": "f3ead2",
       "sicht": "offen",
       "id": "ganz",
       "name": "Ein leeres Blatt von Quasts Stapel",

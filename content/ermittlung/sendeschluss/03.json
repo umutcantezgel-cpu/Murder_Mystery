@@ -1442,7 +1442,7 @@
     "handgriff": "geraeusche",
     "band": [
      {
-      "klang": "schritt_kies2",
+      "klang": "szene_kiesteller",
       "text": "Schritte im Kies, mit hellem Nachklang"
      },
      {
@@ -1450,7 +1450,7 @@
       "text": "Eine Tür"
      },
      {
-      "klang": "schritt_holz2",
+      "klang": "szene_parkettleise",
       "text": "Leise Schritte auf Holz",
       "echt": true
      },
@@ -1467,7 +1467,7 @@
     "dinge": [
      {
       "was": "kieskiste",
-      "klang": "schritt_kies2",
+      "klang": "szene_kiesteller",
       "id": "kies",
       "name": "Die Kieskiste, mit zwölf Tellern darin"
      },
