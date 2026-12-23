@@ -7772,6 +7772,14 @@ class LEn extends L {
   String get abzeichen_ablage_text => 'File twelve pieces without a mistake.';
 
   @override
+  String get postkarte_teilen => 'Share as a picture';
+
+  @override
+  String postkarte_geloest(int nr) {
+    return 'Chapter $nr solved';
+  }
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

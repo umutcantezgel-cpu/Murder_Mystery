@@ -7804,6 +7804,14 @@ class LDe extends L {
       'Sortiere zwölf Fundstücke ohne Fehler ein.';
 
   @override
+  String get postkarte_teilen => 'Als Bild teilen';
+
+  @override
+  String postkarte_geloest(int nr) {
+    return 'Kapitel $nr gelöst';
+  }
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }

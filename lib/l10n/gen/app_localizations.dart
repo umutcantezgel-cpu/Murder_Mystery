@@ -13147,6 +13147,18 @@ abstract class L {
   /// **'Sortiere zwölf Fundstücke ohne Fehler ein.'**
   String get abzeichen_ablage_text;
 
+  /// Gelöstes Kapitel als Bild verschicken
+  ///
+  /// In de, this message translates to:
+  /// **'Als Bild teilen'**
+  String get postkarte_teilen;
+
+  /// Aufschrift auf dem Bild
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr} gelöst'**
+  String postkarte_geloest(int nr);
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

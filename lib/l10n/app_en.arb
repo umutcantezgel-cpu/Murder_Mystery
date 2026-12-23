@@ -2183,6 +2183,8 @@
   "abzeichen_kammer_text": "Bring three hundred pieces to the evidence room.",
   "abzeichen_ablage": "A Tidy Mind",
   "abzeichen_ablage_text": "File twelve pieces without a mistake.",
+  "postkarte_teilen": "Share as a picture",
+  "postkarte_geloest": "Chapter {nr} solved",
   "abzeichen_zahl": "{n} of {alle} earned",
   "kartei_titel": "Card Index",
   "kartei_leer": "The box is still empty. Everyone you meet gets a card.",

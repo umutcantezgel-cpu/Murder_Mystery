@@ -7253,6 +7253,19 @@
   "@abzeichen_ablage_text": {
     "description": "Abzeichen der langen Geschichte"
   },
+  "postkarte_teilen": "Als Bild teilen",
+  "@postkarte_teilen": {
+    "description": "Gelöstes Kapitel als Bild verschicken"
+  },
+  "postkarte_geloest": "Kapitel {nr} gelöst",
+  "@postkarte_geloest": {
+    "description": "Aufschrift auf dem Bild",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

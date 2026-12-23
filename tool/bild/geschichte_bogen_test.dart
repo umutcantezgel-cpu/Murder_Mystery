@@ -33,6 +33,7 @@ import 'package:mordakte/geschichte/asservate.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
+import 'package:mordakte/geschichte/postkarte.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
@@ -407,6 +408,9 @@ void main() {
       });
       for (final a in [Abzeichen.verhoer, Abzeichen.hilfe, Abzeichen.schleichen]) {
         meta.setzeGeschichte(a.tat);
+      }
+      for (final (i, id) in ['ravensmoor_02', 'geschichte_01', 'schlosskeller_08'].indexed) {
+        await bild('postkarte_$i', (_) => Center(child: FittedBox(child: Kapitelkarte(id: id, nr: int.parse(id.split('_').last), titel: v.titel(id), sterne: 3 - i, siegel: i != 1))));
       }
       // Asservatenkammer: aus den gelösten Kapiteln fehlt hier und da ein Stück.
       Future<void> bis(Finder f) async {

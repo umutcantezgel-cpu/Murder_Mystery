@@ -9,6 +9,7 @@ import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
+import 'postkarte.dart';
 import 'schattenriss.dart' show EulenZeichen;
 
 /// Ein Sofortbild an der Wand: ein Kapitel oder eine Folge des Nachtradios.
@@ -453,6 +454,14 @@ class _InDerHand extends StatelessWidget {
                         art: MKnopfArt.zweit,
                         breit: true,
                         onPressed: () => zeigeRueckblick(Navigator.of(context), bild.id),
+                      ),
+                      const SizedBox(height: MMass.s12),
+                      MKnopf(
+                        text: l.postkarte_teilen,
+                        icon: Icons.ios_share_rounded,
+                        art: MKnopfArt.zweit,
+                        breit: true,
+                        onPressed: () => zeigePostkarte(context, id: bild.id, nr: bild.nr, titel: bild.titel, sterne: bild.sterne!, siegel: bild.siegel),
                       ),
                     ],
                   ],

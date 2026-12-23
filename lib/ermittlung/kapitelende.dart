@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../geschichte/abzeichen.dart';
 import '../geschichte/kapitelwand.dart' show Fotoabzug;
+import '../geschichte/postkarte.dart';
 import '../klang/geschichte.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
@@ -327,6 +328,19 @@ class _EndeFensterState extends State<EndeFenster> with SingleTickerProviderStat
                           )
                         : Column(key: _unten, mainAxisSize: MainAxisSize.min, children: [titel, const SizedBox(height: MMass.s8), sterne, const SizedBox(height: MMass.s8), abspann, const SizedBox(height: MMass.s20),
                             if (h >= 700 && widget.folgt != null && widget.onRadio == null) Row(children: [foto(w * 0.4) ?? const SizedBox.shrink(), const SizedBox(width: MMass.s16), Expanded(child: knoepfe)]) else knoepfe]),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: rand.right + (breit ? MMass.s20 : MMass.s8),
+                top: rand.top + (breit ? MMass.s20 : 62),
+                child: _spaeter(
+                  0.8,
+                  IconButton(
+                    key: const ValueKey('ende-teilen'),
+                    tooltip: l.postkarte_teilen,
+                    icon: Icon(Icons.ios_share_rounded, color: f.papier, shadows: schatten),
+                    onPressed: () => zeigePostkarte(context, id: k.id, nr: k.nr, titel: k.titel, sterne: widget.stand.sterne, siegel: widget.stand.siegelHeil),
                   ),
                 ),
               ),
