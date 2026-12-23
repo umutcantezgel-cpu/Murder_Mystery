@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mordakte/l10n/gen/app_localizations_de.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/main.dart' as app;
 import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/stil/stil.dart';
@@ -32,7 +32,7 @@ Future<void> main() async {
 }
 
 class _Spieler {
-  final _l = LDe();
+  final _l = lookupL(const Locale(String.fromEnvironment('SPRACHE', defaultValue: 'de')));
   final _ui = <String, String>{};
   final _antworten = <String>{};
   final _bericht = <String>[];
