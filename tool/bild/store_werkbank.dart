@@ -3,6 +3,7 @@
 // Nie den Täter zeigen: keine Auflösung, kein Finale, kein letztes Kapitel.
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -45,6 +46,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/ermittlung/kapitel_test.dart' show spiele;
 import '../../test/schriften.dart';
+
+/// Karten fürs erste Verhör in Ravensmoor, die nichts verraten; die Stiefel widerlegen den gelogenen Satz.
+const verhoerHand = ['f_buch', 'f_kopfweh', 'f_glaeser', 'f_ahnen', 'f_tagesplan', 'f_senftoepfe', 'f_soldaten', 'f_stiefel', 'f_uhr_nach'];
 
 class StoreKapitel {
   StoreKapitel(this.geladen);
@@ -162,16 +166,35 @@ class Werkbank {
         ),
       ));
 
-  /// Das erste Verhör eines Kapitels; der gelogene Satz ist angetippt und läuft.
-  Future<Duration> verhoer(String id) async {
+  /// Das erste Verhör eines Kapitels mit diesen Karten in der [hand], die letzte liegt vorn. Zurück kommt, wie lange der gelogene Satz dauert.
+  Future<Duration> verhoer(String id, {List<String> hand = const []}) async {
     final k = await kapitel(id);
-    final v = k.kapitel.verhoere.first;
-    await fenster(k, (_) => VerhoerFenster(stand: k.stand(), leute: k.sprecher, onBeleg: (_, _) {}, verhoer: v, sprecher: k.sprecher(v.person), onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {}));
+    final v = k.kapitel.verhoere.first, stand = k.stand()..uebernimm(hand);
+    for (final f in hand) {
+      stand.gelesen(f);
+    }
+    await fenster(k, (_) => VerhoerFenster(stand: stand, leute: k.sprecher, onBeleg: (_, _) {}, verhoer: v, sprecher: k.sprecher(v.person), onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {}));
     final b = v.runden.first.behauptungen;
     return Kapitelstimme.lesezeit(b.firstWhere((x) => x.bricht.isNotEmpty).text);
   }
 
   Finder get gelogen => find.byKey(const ValueKey('satz-1'));
+
+  TestGesture? _karte;
+  Offset _von = Offset.zero;
+
+  /// Zieht eine Karte aus der Hand auf den gelogenen Satz: bei [weit] 0 greift der Finger zu, bei 1 schwebt sie über ihm.
+  Future<void> zieheBeweis(String fakt, double weit) async {
+    if (_karte == null) {
+      _von = t.getTopLeft(find.byKey(ValueKey('karte-$fakt'))) + const Offset(64, 3);
+      _karte = await t.startGesture(_von);
+    }
+    // Erst nach oben, sonst blättert der Finger die Hand zur Seite.
+    final satz = t.getRect(gelogen), nach = Offset(math.min(satz.right - 92, satz.center.dx + 120), satz.bottom + 5);
+    await _karte!.moveTo(Offset(_von.dx + (nach.dx - _von.dx) * weit * weit, _von.dy + (nach.dy - _von.dy) * weit));
+  }
+
+  Future<void> lasseBeweisLos() async => _karte?.up();
 
   /// Der Augenblick, in dem ein Beweisstück den Satz widerlegt; beginnt, wenn das Ergebnis auf `true` steht.
   Future<ValueNotifier<bool>> widerlegt(String id) async {

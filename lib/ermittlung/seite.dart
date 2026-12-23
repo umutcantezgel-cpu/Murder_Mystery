@@ -602,6 +602,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       (zeilen: m.szene.zeilen, neu: m.neu),
       titel: m.titel,
       von: m.von,
+      lampe: _tut?.startsWith('verhoer:') ?? false,
       danach: gesehen,
       // Wer weghört, findet die Szene später zum Nachlesen.
       weg: () {
@@ -868,6 +869,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     late final VoidCallback fenster;
     String satz(int i) => v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text;
     void belege(int i, String f) {
+      _runde?.halte(null);
       final gesagt = satz(i);
       final e = _stand.widersprich(v, i, f);
       void dann() {
@@ -910,6 +912,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         onNachhaken: (i) => _zeige(_stand.nachhaken(v, i), lampe: true),
         onWidersprechen: (i) => _waehleFakt(satz(i), (f) => belege(i, f), wer: v.person, stimmung: verhoerStimmung(_stand, v)),
         onBeleg: belege,
+        mit: [for (final m in _runde?.imKapitel ?? const <Mitspieler>[]) if (m.tut == 'verhoer:${v.id}') m],
+        onHalten: _runde?.halte,
       ),
     );
     _auftakt(v, fenster);
