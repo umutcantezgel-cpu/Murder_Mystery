@@ -83,10 +83,10 @@ class Personenreihe extends StatelessWidget {
 
   final List<({LookDef look, Color? farbe, bool hell})> leute;
 
-  /// Die Schultern verlieren sich nach unten, statt mit einer Kante zu enden.
+  /// Die Schultern verlieren sich nach unten, statt mit einer Kante zu enden. In der hinteren Reihe tun sie das immer.
   final bool auslaufend;
 
-  Widget _saum(Widget kind) => !auslaufend
+  static Widget _saum(Widget kind, {required bool an}) => !an
       ? kind
       // Ein Haar kürzer: Auf halben Bildpunkten bliebe von der untersten Zeile sonst ein Strich stehen.
       : ClipRect(
@@ -149,7 +149,7 @@ class Personenreihe extends StatelessWidget {
                   tween: Tween(end: leute[i].hell ? 1 : 0),
                   duration: MBewegung.normal(context),
                   builder: (context, t, kind) => ColorFiltered(colorFilter: ColorFilter.mode(Color.lerp(dunkel, Colors.white, t)!, BlendMode.modulate), child: kind),
-                  child: _saum(LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent)),
+                  child: _saum(LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent), an: auslaufend || i < hinten),
                 ),
               ),
           ],
