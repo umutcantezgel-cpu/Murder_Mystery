@@ -1,0 +1,1181 @@
+// Das rote Siegel 1927, Kapitel 2: nach dem Sturm. Zählen, suchen, die Tür.
+@kapitel minuten=60 start=an_der_langen_tafel zeit=nacht trocken tot=morgenroth ende=ereignis:e_vanille braucht=si_masse,si_morgen,si_schuldsatz,si_loeffel_rot nimmt=si_glatt,si_zahltag
+# Zwanzig Minuten Wind
+= Twenty Minutes of Wind
+* Der Sturm ist vorbei. Jetzt zählt man, ob noch alle da sind.
+= The storm is over. Now you count to see if everyone is still there.
+
+@vorspann
+Es hört auf, wie jemand aufhört zu reden, wenn die Tür aufgeht. Mitten im Wort.
+= It stops the way somebody stops talking when the door opens. In the middle of a word.
+Du öffnest ein Auge. Sand. Du öffnest das andere. Auch Sand, aber mit Sternen darüber.
+= You open one eye. Sand. You open the other. Sand again, but with stars above it.
+Das Tischbein hast du noch. Ihr kennt euch jetzt gut. Du lässt es los, einen Finger nach dem anderen.
+= You still have hold of the table leg. The two of you know each other well by now. You let go, one finger at a time.
+Zehn vor zehn. Zwanzig Minuten hat es gedauert. Die Laternen schaukeln noch. Irgendwo beschwert sich ein Kamel, ein großes, und dann ein kleines.
+= Ten to ten. It lasted twenty minutes. The lanterns are still swaying. Somewhere a camel complains, a big one, and then a small one.
+Dann hörst du Idris rufen, ruhig, wie man Kinder zum Essen ruft: „Zählen!“
+= Then you hear Idris call out, as calmly as if he were calling children in to supper: “Count!”
+
+@personen idris=im_magazin_mitte konrad=an_der_ersatzteilkiste clara=an_den_kartenroehren adelheid=an_der_hutschachtel nadia=am_amtstisch pip=an_den_scherben yusuf=am_funkgeraet harriet=an_der_schreibmaschine
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_zaehlen fertig=gruss:idris,gruss:konrad,gruss:clara,gruss:adelheid,gruss:nadia,gruss:pip,gruss:yusuf,gruss:harriet
+# Zähle nach, ob alle den Sturm gut überstanden haben.
+= Count whether everyone has come through the storm safely.
+? Geh von Zelt zu Zelt und sprich jeden einmal an.
+= Go from tent to tent and speak to everyone once.
+? Idris und Konrad tragen Kisten ins Magazin. Alle anderen sind in ihren Zelten.
+= Idris and Konrad are carrying crates into the store. All the others are in their tents.
+? Acht Leute: Idris, Konrad, Clara, Adelheid, Nadia, Pip, Yusuf, Harriet.
+= Eight people: Idris, Konrad, Clara, Adelheid, Nadia, Pip, Yusuf, Harriet.
+@ziel z_stuhl wenn=ereignis:e_fehlt fertig=stelle:klappstuhl_professor,raetsel:r_siegel
+# Suche den Professor in der Vorkammer.
+= Look for the Professor in the antechamber.
+? Sein Klappstuhl steht neben dem Feldtelefon. Sieh ihn dir an.
+= His folding chair is beside the field telephone. Take a look at it.
+? Clara hat recht: Unter der Steintür ist Licht. Untersuche das Siegel, bevor es jemand bricht.
+= Clara is right: there is light under the stone door. Examine the seal before anybody breaks it.
+@ziel z_kammer wenn=ereignis:e_tuer fertig=raetsel:r_kammer,f_dose_weg
+# Sieh dich in der Kammer um. Langsam.
+= Look around the chamber. Slowly.
+? Fang beim Professor an. Dann lies den Boden.
+= Start with the Professor. Then read the floor.
+? Tippe den Professor an und sieh auf die Bank neben ihm. Der Boden vor dem Steinkasten ist voller Staub.
+= Tap the Professor and look at the bench beside him. The floor in front of the stone chest is thick with dust.
+@ziel z_frisch wenn=ereignis:e_tuer fertig=si_siegel_neu
+# Wie kommt jemand hinter ein Siegel, das heil ist?
+= How does anyone get behind a seal that is intact?
+? Sieh in den Eimer. Heute Nachmittag war er voll.
+= Look in the bucket. This afternoon it was full.
+? Verbinde im Notizbuch das weiche Siegel mit dem leeren Rand im Eimer.
+= In your notebook, connect the soft seal with the empty rim of the bucket.
+@ziel z_funk wenn=ereignis:e_kairo fertig=verhoer:v_yusuf
+# Yusuf verschweigt etwas über das Feldtelefon.
+= Yusuf is hiding something about the field telephone.
+? Im Grab hängt der Hörer an der Schnur. Und im Funkbuch steht eine Zeile, die durchgestrichen ist.
+= In the tomb the receiver is hanging by its cord. And there is a line in the radio log that has been crossed out.
+? Sprich Yusuf an und wähle „Zur Rede stellen“.
+= Talk to Yusuf and choose “Confront”.
+@ziel z_wo wenn=ereignis:e_kairo fertig=raetsel:r_lager
+# Finde heraus, wo jeder während des Sturms war.
+= Find out where everyone was during the storm.
+? Alle sitzen an der langen Tafel. Frage jeden nach den zwanzig Minuten.
+= They are all sitting at the long table. Ask each of them about the twenty minutes.
+? Wenn du alle gehört hast, liegt auf der Tafel ein Lagerplan. Trage dort ein, was man dir gesagt hat.
+= Once you have heard them all, there is a plan of the camp on the table. Fill in what you have been told.
+@ziel z_draussen wenn=ereignis:e_kairo fertig=si_draht
+# Kann jemand von draußen gekommen sein?
+= Could somebody have come from outside?
+? Rund um das Lager hängt ein Draht mit hundert Blechdosen.
+= There is a wire with a hundred tin cans all the way round the camp.
+? Sieh dir das Lagertor im Brunnenhof an.
+= Take a look at the camp gate in the well yard.
+@ziel z_bericht wenn=ereignis:e_presse fertig=bericht
+# Schreib den ersten Bericht für Kairo.
+= Write the first report for Cairo.
+? Oben auf dem Bild wartet das Formular. Nadia hat es in zweifacher Ausführung gebracht.
+= The form is waiting at the top of the screen. Nadia has brought it in duplicate.
+? Der Hörer hing seit sechs nach halb zehn. Das Siegel ist von heute. Es fehlen eine Dose und ein Hammer.
+= The receiver had been hanging since nine thirty-six. The seal is from tonight. A tin and a hammer are missing.
+@ziel z_allein wenn=bericht fertig=griff:klappstuhl_professor.hinsetzen
+# Setz dich noch einmal auf den Klappstuhl des Professors.
+= Sit down once more on the Professor's folding chair.
+? Er steht in der Vorkammer. Heute Nacht ist er frei.
+= It is in the antechamber. Tonight it is free.
+
+// ---------------------------------------------------------------- Lager nach dem Sturm
+
+@stelle tafel_2 ort=16.5/14.5
+# Die lange Tafel
+= The long table
+Vor einer halben Stunde standen hier Pfirsiche. Jetzt steht hier eine Düne. Aus ihrer Mitte ragt eine Gabel, wie eine Fahne.
+= Half an hour ago there were peaches here. Now there is a dune. A fork is sticking out of the middle of it, like a flag.
++griff unten
+# Unter den Tisch sehen
+= Look under the table
+Dein Versteck. Man sieht noch, wo du gelegen hast. Daneben ist ein zweiter, sehr kleiner Abdruck. Der Käfer von heute Nachmittag hat sich dazugelegt.
+= Your hiding place. You can still see where you lay. Beside it is a second, very small imprint. This afternoon's beetle came and lay down next to you.
++griff plan raetsel=r_lager wenn=f_wo_idris,f_wo_konrad,f_wo_clara,f_wo_adelheid,f_wo_nadia,f_wo_pip,f_wo_yusuf,f_wo_harriet gibt=si_alibis
+# Den Lagerplan ausfüllen
+= Fill in the plan of the camp
+! Der Plan ist noch leer. Frage erst alle acht, wo sie im Sturm waren.
+= The plan is still blank. First ask all eight where they were during the storm.
+Acht Leute, acht Zelte, zwanzig Minuten. Auf dem Papier ist alles sehr ordentlich. Einer von ihnen hat das Papier nur nicht gelesen.
+= Eight people, eight tents, twenty minutes. On paper it is all very neat. It's just that one of them hasn't read the paper.
+
+@stelle samtkissen ort=am_samtkissen gibt=si_hammer_weg
+# Das Samtkissen
+= The velvet cushion
+Es liegt noch da. Darauf ein kleiner Sandhaufen, wo der Silberhammer sein sollte. Um Viertel nach acht lag er noch hier, das weißt du.
+= It is still there. On it is a little heap of sand where the silver hammer ought to be. At a quarter past eight it was still here, you know that.
++griff abdruck
+# Den Sand vom Kissen wischen
+= Wipe the sand off the cushion
+Im Samt ist noch die Form des Hammers zu sehen. Sie ist voller Sand. Er war also schon weg, als der Sturm kam.
+= You can still see the shape of the hammer in the velvet. It is full of sand. So it was already gone when the storm came.
+@fakt si_hammer_weg ding bleibt
+# Der Silberhammer fehlt
+= The silver hammer is missing
+Er lag nach dem Essen noch auf dem Samtkissen. Als der Sturm kam, war er schon fort. Jeder kam daran vorbei.
+= After dinner it was still lying on the velvet cushion. By the time the storm came it was gone. Everybody walked past it.
+
+@stelle wegweiser ort=am_wegweiser
+# Der Wegweiser
+= The signpost
+„Kairo“, steht darauf. Der Pfeil zeigt jetzt senkrecht nach unten. Man weiß nicht, ob das ein Schaden ist oder eine Meinung.
+= “Cairo”, it says. The arrow now points straight down. It is hard to say whether that is damage or an opinion.
+
+@stelle lagertor ort=am_drahttor gibt=si_draht
+# Das Lagertor
+= The camp gate
+Der Draht ist gespannt, der Haken sitzt. Es ist der Knoten des Professors, drei Schlingen und eine Schleife, wie bei einem Geschenk.
+= The wire is taut and the hook is in place. It is the Professor's knot, three loops and a bow, like on a present.
++griff dosen
+# An den Dosen rütteln
+= Rattle the cans
+Es scheppert hundertfach. Drei Zelte weiter schreit jemand. Hier kommt niemand hindurch, ohne dass es ganz Ägypten erfährt.
+= It rattles a hundredfold. Three tents away somebody screams. Nobody gets through here without the whole of Egypt finding out.
++griff sand
+# Den Sand am Draht ansehen
+= Look at the sand along the wire
+Auf der ganzen Länge liegt er glatt gegen die Dosen geweht, wie ein Laken. Keine Lücke, keine Falte.
+= Along the whole length it has been blown smoothly against the cans, like a sheet. No gap, no crease.
+@fakt si_draht ding bleibt
+# Der Draht ist heil
+= The wire is intact
+Niemand ist im Sturm von draußen gekommen, und niemand ist hinaus. Wer es war, sitzt noch im Lager.
+= Nobody came in from outside during the storm, and nobody went out. Whoever it was is still in the camp.
+@stelle brunnen ort=am_brunnen
+# Die Kamele
+= The camels
+Herr Doktor und Fräulein Schulze haben sich mit dem Rücken zum Wind gestellt. Dazwischen steht das Kleine, trocken, sauber und empört.
+= Herr Doktor and Frau Schulze have stood with their backs to the wind. Between them is the little one, dry, clean and outraged.
++griff kleines
+# Das kleine Kamel begrüßen
+= Say hello to the little camel
+Es sieht dich an, holt tief Luft und niest dir den halben Sturm ins Gesicht. Danach ist ihr Verhältnis zu dir geklärt.
+= It looks at you, takes a deep breath and sneezes half the storm into your face. After that, your relationship is settled.
+
+@ding zeichenlampe aus
+Dunkel. Der Motor steht. Clara hat eine Kerze im Glas angezündet und hält die Hand davor.
+= Dark. The engine has stopped. Clara has lit a candle in a jar and is shielding it with her hand.
+@ding vorratslampe aus
+Kein Strom. Pip sagt im Dunkeln „Entschuldigung“, für alle Fälle.
+= No power. In the dark Pip says “sorry”, just in case.
+@ding spiegel
+Zwei Kleider, ein Berg Zeitungspapier und jetzt auch eine kleine Düne. Im Spiegel siehst du ganz gelb aus. Nur die Nase ist noch rot.
+= Two dresses, a mountain of newspaper and now a small dune as well. In the mirror you look yellow all over. Only your nose is still red.
+@ding listenschrank
+Kein Körnchen Sand. Selbst die Wüste hat vor Nadias Schrank angeklopft und ist dann wieder gegangen.
+= Not a grain of sand. Even the desert knocked at Nadia's cabinet and then went away again.
+
+// ---------------------------------------------------------------- Zählen
+
+@gespraech idris wenn=!ereignis:e_fehlt
+idris: Eins. Und Sie sind zwei. Gut.
+= One. And you are two. Good.
+Er hat eine Kiste auf der Schulter. Der Sand läuft ihm aus dem Schal wie Wasser.
+= He has a crate on his shoulder. Sand is running out of his scarf like water.
++thema regel
+# Was macht man nach einem Sturm?
+= What do you do after a storm?
+idris: Man zählt. Erst die Menschen, dann die Tiere, dann die Töpfe. Manche fangen mit den Töpfen an. Mit denen trinke ich keinen Tee.
+= You count. First the people, then the animals, then the pots. Some start with the pots. I don't drink tea with them.
++thema kisten
+# Was tragen Sie da?
+= What are you carrying?
+idris: Eine Kiste vom Lagerplatz ins Trockene. Konrad trägt auch eine. Er stellt sie hin und sieht sie dann sehr lange an.
+= A crate from the camp square into the dry. Konrad is carrying one too. He puts it down and then looks at it for a very long time.
++nichts
+idris: Erst zählen.
+= Count first.
+@gespraech konrad wenn=!ereignis:e_fehlt
+konrad: Vorhanden. Zwei Arme, zwei Beine, beide Bleistifte.
+= Present. Two arms, two legs, both pencils.
+Er reibt sich die Handgelenke. Sein Hemd ist nass, als wäre er durch den Brunnen gegangen.
+= He is rubbing his wrists. His shirt is wet, as if he had walked through the well.
++thema motor
+# Der Motor ist ausgegangen?
+= Did the engine stop?
+konrad: Fünf Minuten vor dem Wind. Sand in der Leitung. Ich habe gekurbelt. Fragen Sie nicht nach meinen Armen.
+= Five minutes before the wind. Sand in the line. I cranked. Don't ask about my arms.
++nichts
+konrad: Später. Erst die Kisten.
+= Later. Crates first.
+@gespraech clara wenn=!ereignis:e_fehlt
+Sie steht vor ihrem Ständer mit den Kartenröhren und steckt sie um, eine nach der anderen. Die Ärmel ihres Kittels hat sie hochgekrempelt, bis über die Ellenbogen.
+= She is standing at her rack of map tubes, moving them around, one after another. She has rolled up the sleeves of her smock to above her elbows.
+clara: Der Sand kommt überall hinein! Ist bei Ihnen alles heil?
+= The sand gets in everywhere! Is everything all right with you?
++thema platte
+# Ihre Musik habe ich noch gehört, als der Wind anfing.
+= I could still hear your music when the wind started.
+clara: Ja? Schön. Dann war ich nicht ganz allein.
+= Could you? How nice. Then I wasn't quite alone.
+Das Grammophon ist jetzt still. Die Nadel liegt am Rand.
+= The gramophone is silent now. The needle is resting at the edge.
++nichts
+clara: Gleich. Ich muss das erst sortieren. Wenn eine falsch steht, stehen alle falsch.
+= In a moment. I have to sort this out first. If one is wrong, they are all wrong.
+@gespraech adelheid wenn=!ereignis:e_fehlt
+Sie kniet vor einer runden Schachtel mit Rosenmuster und zieht eine Schnur fest. Drei Knoten.
+= She is kneeling in front of a round box with a rose pattern, pulling a string tight. Three knots.
+adelheid: Eine Dame kniet nicht. Sie haben nichts gesehen.
+= A lady does not kneel. You have seen nothing.
++thema schachtel
+# Ist da ein Hut darin?
+= Is there a hat in there?
+adelheid: Es ist eine Hutschachtel.
+= It is a hatbox.
+ich: Das habe ich nicht gefragt.
+= That isn't what I asked.
+adelheid: Nein. Und eine Dame hat das bemerkt.
+= No. And a lady has noticed.
++nichts
+adelheid: Kommen Sie wieder, wenn ich stehe.
+= Come back when I am on my feet.
+@gespraech nadia wenn=!ereignis:e_fehlt
+nadia: Fahmy, anwesend. Kein Schaden an den Akten.
+= Fahmy, present. No damage to the files.
+Um ihr Handgelenk liegt noch eine Schlinge aus Seil. Vor ihr ein Zettel mit lauter Strichen, immer fünf zusammen.
+= There is still a loop of rope round her wrist. In front of her is a slip of paper covered in strokes, in bundles of five.
++thema funde
+# Haben Sie schon gezählt?
+= Have you counted yet?
+nadia: Vierhundertachtundzwanzig Funde heute Abend. Ob es am Morgen noch so viele sind, weiß ich am Morgen.
+= Four hundred and twenty-eight finds this evening. Whether there are as many in the morning, I shall know in the morning.
++nichts
+nadia: Nach der Anwesenheit.
+= After the roll call.
+@gespraech pip wenn=!ereignis:e_fehlt
+pip: Ich bin da! Glaube ich! Ja! Alles dran!
+= I'm here! I think! Yes! All in one piece!
+Er sitzt unter dem Tisch und hält einen Krug in den Armen wie einen Säugling.
+= He is sitting under the table, holding a jug in his arms like a baby.
++thema krug
+# Was machen Sie da unten?
+= What are you doing down there?
+pip: Ich passe auf. Auf den Krug. Er ist ein bisschen empfindlich. Er kommt sofort wieder ins Magazin!
+= I'm looking after it. The jug. It's a bit delicate. It's going straight back to the store!
++nichts
+pip: Mir klingeln noch die Ohren!
+= My ears are still ringing!
+@gespraech yusuf wenn=!ereignis:e_fehlt
+yusuf: Funkzelt an alle: Funkzelt lebt.
+= Radio tent to everyone: radio tent is alive.
+Er hat den Kopfhörer abgesetzt. Das macht er sonst nie. Seine Hand liegt auf dem Funkbuch.
+= He has taken off his headphones. He never does that. His hand is lying on the radio log.
++thema funk
+# Gab es Nachrichten während des Sturms?
+= Were there any messages during the storm?
+yusuf: Nur Rauschen.
+= Only static.
+Er sieht dabei nicht auf das Funkgerät. Er sieht auf das Feldtelefon.
+= He doesn't look at the radio as he says it. He looks at the field telephone.
++nichts
+yusuf: Bitte später noch einmal rufen.
+= Please call again later.
+@gespraech harriet wenn=!ereignis:e_fehlt
+harriet: „Sandhölle im Tal des Mondes. Reporterin trotzt dem Tod, unter einem Feldbett.“ Zu dick?
+= “Sand Hell in the Valley of the Moon. Reporter Defies Death Beneath Camp Bed.” Too much?
+Ihr Papier liegt im ganzen Zelt verstreut. Auf ihrer Stirn steht spiegelverkehrt „Fluch“, von der Schreibmaschine.
+= Her papers are scattered all over the tent. On her forehead, back to front, it says “curse”, from the typewriter.
++thema still
+# Haben Sie etwas gehört?
+= Did you hear anything?
+harriet: Wind. Wind und dieses Lied. Ich werde nie wieder den Mond ansehen können.
+= Wind. Wind and that song. I shall never be able to look at the moon again.
++nichts
+harriet: Moment, ich suche noch meinen Satz.
+= Just a moment, I'm still looking for my sentence.
+
+@ereignis e_fehlt wenn=gruss:idris,gruss:konrad,gruss:clara,gruss:adelheid,gruss:nadia,gruss:pip,gruss:yusuf,gruss:harriet zu=vor_dem_grab
+# Neun
+= Nine
+Alle kommen auf den Lagerweg, mit Lampen in der Hand. Idris geht die Reihe entlang und tippt jedem auf die Schulter. Acht. Mit dir neun.
+= Everyone comes out onto the camp path, carrying lamps. Idris walks along the line and taps each of them on the shoulder. Eight. With you, nine.
+Beim Abendessen waren es zehn.
+= At dinner there were ten.
+pip: Er ist doch im Grab! Er wollte bei seiner Tür sitzen. Im Fels weht es ja nicht.
+= But he's in the tomb! He wanted to sit by his door. There's no wind inside the rock.
+idris: Er wäre herausgekommen. Er kommt nach jedem Sturm heraus und sagt den Sternen Guten Morgen.
+= He would have come out. After every storm he comes out and says good morning to the stars.
+Niemand sagt etwas. Dann gehen alle zugleich los.
+= Nobody says anything. Then they all set off at once.
++personen idris=10.5/5.5 konrad=9.5/6.5 clara=9.5/4.5 adelheid=11.5/5.5 nadia=12.5/5.5 pip=10.5/6.5 yusuf=11.5/6.5 harriet=8.5/4.5
+
+// ---------------------------------------------------------------- Vorkammer
+
+@stelle klappstuhl_professor ort=11.5/4.5 wenn=ereignis:e_fehlt gibt=f_stuhl
+# Der Klappstuhl des Professors
+= The Professor's folding chair
+Leer. Über der Lehne liegt eine Decke. Daneben auf dem Boden ein Glas Tee, noch halb voll, und seine Leselampe fehlt.
+= Empty. A blanket is lying over the back. On the floor beside it is a glass of tea, still half full, and his reading lamp is missing.
++griff tee
+# Das Teeglas berühren
+= Touch the tea glass
+Lauwarm. Er hat sich gesetzt, zwei Schlucke genommen und ist wieder aufgestanden.
+= Lukewarm. He sat down, took two sips and stood up again.
++griff hinsetzen wenn=bericht
+# Dich hinsetzen
+= Sit down
+Der Stuhl knarrt. Von hier sieht man genau auf die Tür. Er hat jeden Abend auf sie gesehen und gewusst, was dahinter ist.
+= The chair creaks. From here you look straight at the door. He looked at it every evening and knew what was behind it.
+Du sagst es ganz leise, damit es niemand hört. „Und weiter, Albrecht?“
+= You say it very softly so that nobody hears. “And then what, Albrecht?”
+Es antwortet niemand. Aber du merkst, dass du auf eine Antwort wartest. Und dass du nicht aufhören wirst.
+= Nobody answers. But you notice that you are waiting for an answer. And that you are not going to stop.
+@fakt f_stuhl ding
+# Ein leerer Klappstuhl
+= An empty folding chair
+Der Tee des Professors ist lauwarm. Er wollte gleich wiederkommen.
+= The Professor's tea is lukewarm. He meant to come straight back.
+
+@stelle feldtelefon_grab ort=am_grabtelefon wenn=ereignis:e_fehlt gibt=si_hoerer
+# Das Feldtelefon im Grab
+= The field telephone in the tomb
+Der Hörer liegt nicht auf der Gabel. Er hängt an seiner Schnur und dreht sich noch ein wenig.
+= The receiver is not on its hook. It is hanging by its cord, still turning slightly.
++griff ohr
+# Den Hörer ans Ohr halten
+= Hold the receiver to your ear
+Du hörst das Funkzelt. Ein Stuhl knarrt, ein Blatt raschelt. Die Leitung ist offen. Sie war es wohl die ganze Zeit.
+= You can hear the radio tent. A chair creaks, a page rustles. The line is open. It has probably been open all this time.
+@fakt si_hoerer ding bleibt
+# Der Hörer hing an der Schnur
+= The receiver was hanging by its cord
+Im Grab hat jemand telefoniert und nicht aufgelegt. Die Leitung zum Funkzelt war offen.
+= Somebody telephoned from the tomb and didn't hang up. The line to the radio tent was open.
+
+@stelle steintuer ort=am_siegel wenn=ereignis:e_fehlt,!ereignis:e_tuer
+# Licht unter der Tür
+= Light under the door
+clara: Da! Unten! Da ist Licht!
+= There! At the bottom! There's light!
+Sie hat recht. Unter der Steintür liegt ein goldener Strich, so dünn wie ein Faden. Und quer über den Spalt klebt das rote Siegel, ganz und heil.
+= She is right. Under the stone door lies a golden line, as thin as a thread. And right across the crack is the red seal, whole and unbroken.
+harriet: Dreitausend Jahre. Und innen brennt Licht.
+= Three thousand years. And there is a light on inside.
+Konrad greift nach dem Stemmeisen. Du hältst seinen Arm fest. Erst sehen, dann brechen. Das ist keine Urlaubsregel, sondern die andere.
+= Konrad reaches for the crowbar. You catch hold of his arm. Look first, then break. That isn't a holiday rule but one of the other kind.
++griff siegel raetsel=r_siegel gibt=f_siegel_weich
+# Das Siegel untersuchen, bevor es bricht
+= Examine the seal before it breaks
+Zwei Minuten, sagst du. Es sind die längsten zwei Minuten, die dieses Lager je hatte.
+= Two minutes, you say. They are the longest two minutes this camp has ever had.
+@raetsel r_siegel art=handgriff
+# Das rote Siegel
+= The red seal
+Wie alt ist dieses Siegel? Leuchte schräg darüber und nimm die Lupe.
+= How old is this seal? Shine the lamp across it at an angle and use the magnifying glass.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ grundfarbe: "8a5a44"
+$ licht: "dunkel"
++fund rand was=wachs x=50 y=48 gross=2.8 farbe=b3261e sicht=lampe
+# Ein Siegel, noch weich
+= A seal that is still soft
+Du drückst ganz leicht mit dem Fingernagel dagegen. Er hinterlässt eine Kerbe. Dreitausend Jahre altes Wachs tut das nicht.
+= You press a fingernail against it very gently. It leaves a notch. Three-thousand-year-old wax doesn't do that.
++fund borste was=haar x=66 y=34 gross=1.1 dreh=30 sicht=lupe
+# Eine Borste im Rot
+= A bristle in the red
+Aus einem Pinsel, einem dicken. Derselbe wie im Korb neben dem Eimer.
+= From a brush, a thick one. The same as in the basket beside the bucket.
++fund strich was=schleifspur x=32 y=64 gross=1.3 sicht=lupe
+# Gleichmäßige Striche
+= Even strokes
+Von links nach rechts, einer neben dem anderen, kein Tropfen daneben. Wer das gestrichen hat, wollte, dass es stimmt.
+= From left to right, one beside the other, not a drop out of place. Whoever painted this wanted it to be right.
++ding was=samen x=82 y=74 gross=0.7
+Sand. Er liegt auf dem Boden, auf dem Stein, in deinem Kragen. Nur nicht auf dem Siegel.
+= Sand. It is on the floor, on the stone, inside your collar. Just not on the seal.
+? Halte die Lampe schräg, dann glänzt, was noch weich ist.
+= Hold the lamp at an angle, and whatever is still soft will shine.
+! Dieses Siegel ist keine dreitausend Jahre alt. Es ist keine drei Stunden alt.
+= This seal isn't three thousand years old. It isn't three hours old.
+@fakt f_siegel_weich ding
+# Ein weiches Siegel
+= A soft seal
+Heil, glatt und mit gleichmäßigen Strichen aufgetragen. Eine Borste steckt darin. Es ist noch weich.
+= Unbroken, smooth, applied in even strokes. There is a bristle in it. It is still soft.
+@ding siegeltuer zu=ereignis:e_tuer
+! Die Steintür ist zu. Von allein geht sie nicht auf, und von allein ist sie auch nicht zugegangen.
+= The stone door is shut. It won't open by itself, and it didn't shut by itself either.
+
+@stelle siegeleimer ort=am_werkzeugkorb wenn=ereignis:e_fehlt gibt=f_eimer
+# Der Eimer mit der Siegelmasse
+= The bucket of sealing paste
+Das nasse Tuch liegt daneben. Heute Nachmittag war der Eimer bis zum Rand voll, du hast ihn selbst gerührt. Jetzt fehlt eine Handbreit.
+= The wet cloth is lying next to it. This afternoon the bucket was full to the brim, you stirred it yourself. Now it is a hand's breadth lower.
++griff pinsel gibt=f_pinsel
+# Den Pinsel im Korb ansehen
+= Look at the brush in the basket
+Er ist nass und rot. Um den Stiel ziehen sich ältere rote Ringe, einer über dem anderen, wie bei einem Baum. Drei Stück.
+= It is wet and red. Older red rings run round the handle, one above the other, like in a tree. Three of them.
+@fakt f_eimer ding
+# Aus dem Eimer fehlt etwas
+= Some of the paste is missing
+Jemand hat heute Abend rote Masse genommen, eine Handbreit. Genug für eine Tür.
+= Somebody took some red paste this evening, a hand's breadth. Enough for one door.
+@fakt f_pinsel ding
+# Drei rote Ringe am Pinsel
+= Three red rings on the brush
+Der Pinsel wurde an mindestens drei verschiedenen Abenden in rote Masse getaucht.
+= The brush has been dipped in red paste on at least three different evenings.
+@schluss f_siegel_weich,f_eimer gibt=si_siegel_neu
+Der Eimer hier, das Siegel dort, dazwischen ein nasser Pinsel. Das Siegel war nie heil geblieben. Es war neu. Jemand ist hinausgegangen, hat die Tür zugeschoben und sie zugestrichen.
+= The bucket here, the seal there, and a wet brush in between. The seal never stayed unbroken. It was new. Somebody walked out, pushed the door shut and painted it closed.
+@fakt si_siegel_neu gedanke bleibt
+# Das Siegel ist von heute Abend
+= The seal was made this evening
+Kein Fluch und kein Wunder. Wer es war, hat die Tür zugeschoben und mit Masse aus dem Eimer neu versiegelt.
+= No curse and no miracle. Whoever it was pushed the door shut and sealed it afresh with paste from the bucket.
+
+@ereignis e_tuer wenn=raetsel:r_siegel,f_stuhl zu=am_siegel
+# Die Tür
+= The door
+Du nickst. Konrad setzt das Eisen an, Idris die Schulter, und dann stemmen alle, sogar Adelheid mit ihren Spitzenhandschuhen.
+= You nod. Konrad sets the bar in place, Idris his shoulder, and then everyone pushes, even Adelheid in her lace gloves.
+Das Siegel reißt nicht. Es dehnt sich, wie warmer Käse, und gibt dann nach. Der Stein geht auf. Er geht leicht auf. Viel zu leicht.
+= The seal doesn't crack. It stretches like warm cheese and then gives. The stone swings open. It opens easily. Far too easily.
+Dahinter sitzt der Professor auf einer Steinbank, neben seiner Lampe. Die Augen sind geschlossen. Jemand hat ihm den Hut aufs Knie gelegt.
+= Behind it the Professor is sitting on a stone bench beside his lamp. His eyes are closed. Somebody has put his hat on his knee.
+pip: Er schläft. Oder? Er schläft doch nur?
+= He's asleep. Isn't he? He's only asleep?
+Du gehst hin und kniest dich in den Staub. Du musst nicht lange knien. Neun Jahre, und es wird nie leichter.
+= You go over and kneel down in the dust. You don't have to kneel for long. Nine years, and it never gets any easier.
+ich: Er ist tot, Pip. Es tut mir leid.
+= He's dead, Pip. I'm sorry.
+Keiner schreit. Idris nimmt den Schal vom Kopf. Clara hält sich beide Hände vor den Mund. Von irgendwoher hörst du Nadia zählen, ganz leise, als könnte die Zahl noch stimmen.
+= Nobody screams. Idris takes the scarf from his head. Clara holds both hands to her mouth. From somewhere you hear Nadia counting, very softly, as if the number might still be right.
+Und dann, viel später, sagt Harriet, was alle sehen und keiner begreift: „Es ist ja leer. Die ganze Kammer. Da ist nichts.“
+= And then, much later, Harriet says what everyone can see and nobody understands: “But it's empty. The whole chamber. There's nothing here.”
++personen morgenroth=bei_morgenroth idris=15.5/14.5 konrad=17.5/12.5 clara=14.5/12.5 adelheid=18.5/15.5 nadia=am_siegel pip=17.5/15.5 yusuf=am_funkgeraet harriet=14.5/15.5
+
+// ---------------------------------------------------------------- Kammer
+
+@stelle steinbank ort=bei_morgenroth wenn=ereignis:e_tuer gibt=f_tat
+# Professor Morgenroth
+= Professor Morgenroth
+Er sitzt da wie jemand, der kurz nachdenkt. Es war ein einziger Schlag, von hinten. Er hat ihn nicht kommen sehen. Das ist das Einzige, was du heute Nacht jemandem zum Trost sagen kannst.
+= He is sitting there like someone thinking for a moment. It was a single blow, from behind. He didn't see it coming. It is the only comfort you can offer anybody tonight.
++griff hut gibt=si_hut_knie
+# Den Hut auf seinem Knie ansehen
+= Look at the hat on his knee
+Er liegt nicht, wie er gefallen ist. Er liegt gerade, die Krempe glatt gestrichen. Jemand hat ihn aufgehoben und ihm hingelegt. Danach.
+= It isn't lying as it fell. It is straight, the brim smoothed flat. Somebody picked it up and laid it there. Afterwards.
++griff bank gibt=f_dose_weg
+# Auf die Bank neben ihm sehen
+= Look at the bench beside him
+Ein Kreis im Staub, so groß wie eine Teedose. Rundherum ist alles grau, nur dieser Fleck ist blank. Die Dose fehlt.
+= A circle in the dust, the size of a tea tin. Everything around it is grey, only this patch is clean. The tin is missing.
++griff weste gibt=f_weste
+# In die Westentasche sehen
+= Look in his waistcoat pocket
+Eine Scherbe mit einem blauen Strich. Er hat sie den ganzen Abend bei sich getragen, wie ein Kind einen Stein.
+= A potsherd with a blue line. He carried it with him all evening, the way a child carries a stone.
+Du hältst sie eine Weile. Dann sagst du ihr Guten Morgen. Einer muss es ja tun.
+= You hold it for a while. Then you wish it good morning. Somebody has to.
++griff lampe gibt=f_lampe
+# Die Lampe prüfen
+= Check the lamp
+Seine Leselampe, frisch gefüllt. Es fehlt nicht einmal ein Fingerbreit Öl. Sie brennt hier seit ungefähr einer Stunde.
+= His reading lamp, freshly filled. Not even a finger's breadth of oil is gone. It has been burning in here for about an hour.
+@fakt f_tat gedanke
+# Ein Schlag von hinten
+= A blow from behind
+Der Professor wurde in der Kammer erschlagen, mit etwas Kleinem und Schwerem. Er saß auf der Bank und hat niemanden gefürchtet.
+= The Professor was struck down in the chamber with something small and heavy. He was sitting on the bench and wasn't afraid of anyone.
+@fakt si_hut_knie ding bleibt
+# Der Hut auf dem Knie
+= The hat on his knee
+Jemand hat ihn aufgehoben, glatt gestrichen und dem Professor hingelegt. So etwas tut niemand, dem alles gleich ist.
+= Somebody picked it up, smoothed it and laid it on the Professor's knee. Nobody does that who doesn't care.
+@fakt f_dose_weg ding
+# Die rote Teedose ist weg
+= The red tea tin is gone
+Neben dem Professor ist ein blanker Kreis im Staub. Darin lag, was er morgen vorlesen wollte.
+= There is a clean circle in the dust beside the Professor. The tin held what he wanted to read out tomorrow.
+@fakt f_weste ding amRand
+# Eine Scherbe in der Westentasche
+= A potsherd in the waistcoat pocket
+Er hat sie mitgenommen, zu seinem letzten Abend.
+= He took it along to his last evening.
+@fakt f_lampe ding amRand
+# Eine Stunde Licht
+= An hour of light
+Die Lampe des Professors brannte seit etwa neun Uhr in der Kammer. Er saß also darin, bevor der Sturm kam. Die Tür stand offen.
+= The Professor's lamp had been burning in the chamber since about nine. So he was sitting in there before the storm came. The door was open.
+@schluss f_dose_weg,f_tat gibt=si_dose_weg
+Ein Hammer, der fehlt. Eine Dose, die fehlt. Der Hammer war das Mittel. Um die Dose ging es. Jemand hatte Angst vor dem, was morgen vorgelesen wird.
+= A hammer that is missing. A tin that is missing. The hammer was the means. The tin was the point. Somebody was afraid of what would be read out tomorrow.
+@fakt si_dose_weg gedanke bleibt
+# Jemand hat die Teedose mitgenommen
+= Somebody took the tea tin
+Darin lag, was der Professor vorlesen wollte. Wer die Dose hat, war in der Kammer.
+= It held what the Professor wanted to read out. Whoever has the tin was in the chamber.
+
+@stelle steinkasten ort=am_steinkasten wenn=ereignis:e_tuer
+# Der Boden der Kammer
+= The floor of the chamber
+Kein Gold, keine Krone, keine Königin. Ein leerer Steinkasten und roter Staub, fein wie Mehl. Staub ist geschwätzig. Man muss ihn nur lassen.
+= No gold, no crown, no queen. An empty stone chest and red dust, as fine as flour. Dust is talkative. You only have to let it.
++griff boden raetsel=r_kammer gibt=f_schritte
+# Den Staub lesen
+= Read the dust
+Du leuchtest, bis dir der Arm wehtut. Dann weißt du mehr, als dir lieb ist.
+= You hold up the lamp until your arm aches. Then you know more than you would like.
++griff kasten
+# In den Steinkasten sehen
+= Look inside the stone chest
+Leer. Ganz hinten in der Ecke liegt ein Dattelkern. Er ist höchstens ein Jahr alt.
+= Empty. Right at the back in the corner lies a date stone. It is a year old at the very most.
+@raetsel r_kammer art=handgriff
+# Roter Staub
+= Red dust
+Wer war hier, und wie oft? Halte die Lampe schräg über den Boden.
+= Who has been here, and how often? Hold the lamp at an angle over the floor.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ grundfarbe: "7a4632"
+$ licht: "dunkel"
++fund schuhe was=schuhabdruck x=28 y=34 gross=1.5 dreh=12 sicht=lampe gibt=si_abende
+# Schuhe, die sich hier auskennen
+= Shoes that know their way around
+Schmal, mit Gamaschen darüber. Der Professor. Hin zur Bank und zurück, viele Male, Spur über Spur. Er war nicht zum ersten Mal hier.
+= Narrow, with gaiters over them. The Professor. To the bench and back, many times, track upon track. It wasn't his first time in here.
++fund fuesse was=tassenrand x=70 y=62 gross=1.4 sicht=lampe gibt=si_vier_kreise noetig=nein
+# Vier kleine Kreise in einem Quadrat
+= Four small circles in a square
+Wie von den Füßen eines niedrigen Tischchens. Sie sind alt und halb zugeweht. Wer stellt ein Tischchen in ein Grab?
+= As if from the feet of a low table. They are old and half filled in. Who puts a table in a tomb?
++fund wischer was=schleifspur x=54 y=22 gross=1.6 dreh=80 sicht=lampe
+# Ein breiter Wischer zur Tür
+= A broad sweep towards the door
+Hier hat jemand die eigenen Schritte verwischt, rückwärts, mit einem Stück Stoff. Sehr gründlich. Es fehlt kein Winkel.
+= Here somebody wiped out their own footsteps, going backwards, with a piece of cloth. Very thoroughly. No corner has been missed.
++ding was=kiesel x=84 y=28
+Ein Stein. Er sieht nicht aus wie eine Nase. Du bringst es heute nicht fertig.
+= A stone. It doesn't look like a nose. You can't manage it tonight.
+? Flach gehaltenes Licht macht aus jedem Abdruck ein kleines Tal.
+= Low light turns every print into a small valley.
+! Er kam jeden Abend her. Er wusste, dass die Kammer leer war. Und heute kam noch jemand.
+= He came here every evening. He knew the chamber was empty. And tonight somebody else came too.
+@fakt f_schritte ding
+# Spuren im roten Staub
+= Tracks in the red dust
+Der Professor war oft hier. Wer nach ihm kam, hat die eigenen Schritte verwischt, rückwärts bis zur Tür.
+= The Professor was often here. Whoever came after him wiped away their own footsteps, backwards, all the way to the door.
+@fakt si_abende gedanke bleibt
+# Der Professor kannte die leere Kammer
+= The Professor knew the chamber was empty
+Er hat die Tür an mehreren Abenden heimlich geöffnet und wieder versiegelt. Darum die frische Masse. Er hat es niemandem gesagt.
+= On several evenings he secretly opened the door and sealed it again. Hence the fresh paste. He told nobody.
+@fakt si_vier_kreise ding amRand bleibt
+# Vier Kreise im Staub der Kammer
+= Four circles in the dust of the chamber
+Älter als die Spuren des Professors. Hier stand einmal ein kleiner Tisch.
+= Older than the Professor's tracks. A small table once stood here.
+
+@stelle fluchwand ort=10.5/3.5 wenn=ereignis:e_tuer
+# Die Wand mit dem Fluch
+= The wall with the curse
+„Wer sie zweimal öffnet, den findet der Sand.“ Auf einmal klingt es nicht mehr nach Zeitung.
+= “Whoever opens it twice, the sand shall find them.” All of a sudden it no longer sounds like a newspaper.
+Dann siehst du auf das Zeichen mit dem Büschel. Es sieht immer noch aus wie eine Zwiebel. Das hilft ein wenig.
+= Then you look at the sign with the tuft. It still looks like an onion. That helps a little.
+
+// ---------------------------------------------------------------- Kairo
+
+@ereignis e_kairo wenn=raetsel:r_kammer,f_dose_weg zu=an_der_langen_tafel
+# Kairo antwortet
+= Cairo answers
+Es ist fünf nach halb elf, als das Funkgerät knistert. Yusuf dreht an drei Knöpfen und winkt dich heran.
+= It is twenty-five to eleven when the radio crackles. Yusuf turns three knobs and waves you over.
+yusuf: Polizei Kairo. Die Piste ist verweht. Vor Sonnenaufgang kommt niemand durch. Sie fragen, ob jemand vom Fach da ist.
+= Cairo police. The track has been buried by the sand. Nobody can get through before sunrise. They are asking if there is a professional here.
+Alle sehen dich an. Du siehst hinter dich. Da ist niemand.
+= Everyone looks at you. You look behind you. There is nobody there.
+ich: Ich habe Urlaub.
+= I'm on holiday.
+yusuf: Das habe ich durchgegeben. Kairo sagt: Dann graben Sie eben den Täter aus.
+= I passed that on. Cairo says: then you'll just have to dig up the culprit.
+Es ist das sechste Mal heute, dass du es gesagt hast. Es ist auch das letzte Mal.
+= It is the sixth time today that you have said it. It is also the last.
+
+@stelle funkgeraet ort=8.5/25.5 wenn=ereignis:e_kairo gibt=f_funkbuch
+# Das Funkbuch
+= The radio log
+Jede Nachricht hat eine Zeile, eine Uhrzeit und ein sauberes Kreuz. Yusuf stellt sich ein wenig davor.
+= Every message has a line, a time and a neat cross. Yusuf stands slightly in front of it.
+@fakt f_funkbuch schrift
+# Das Funkbuch vom Donnerstag
+= The radio log for Thursday
+Yusuf schreibt alles auf. Eine Zeile ist durchgestrichen, aber man kann sie noch lesen.
+= Yusuf writes everything down. One line has been crossed out, but you can still read it.
+- Einundzwanzig Uhr: Professor hängt den Draht ein. Alles ruhig.
+= Nine o'clock: Professor hooks up the wire. All quiet.
+- Zwanzig nach neun: Sturmmeldung von einem Schiff. Alle gewarnt.
+= Twenty past nine: storm warning from a ship. Everyone alerted.
+- Fünf vor halb zehn: Motor aus. Konrad kurbelt.
+= Twenty-five past nine: engine out. Konrad on the crank.
+- Sechs nach halb zehn: Klingel aus dem Grab. Einmal. Niemand am Apparat.
+= Nine thirty-six: bell from the tomb. Once. Nobody on the line.
+- Zehn vor zehn: Sturm vorbei.
+= Ten to ten: storm over.
++pruefung zeilen=4 gibt=f_zeile
+# Welche Zeile hat Yusuf durchgestrichen?
+= Which line has Yusuf crossed out?
+Die mit der Klingel. Er hat dir gesagt, es sei nur Rauschen gewesen.
+= The one with the bell. He told you there was only static.
+@fakt f_zeile gedanke
+# Eine durchgestrichene Zeile
+= A line crossed out
+Um sechs nach halb zehn klingelte das Telefon aus dem Grab. Yusuf wollte nicht, dass man es liest.
+= At nine thirty-six the telephone from the tomb rang. Yusuf didn't want anyone to read it.
+
+@verhoer v_yusuf person=yusuf wenn=ereignis:e_kairo,f_zeile gibt=si_klingel geduld=5
+# Sechs nach halb zehn
+= Nine Thirty-six
++runde
+? Er sagt, es sei nur Rauschen gewesen. Sein eigenes Buch sagt etwas anderes.
+= He says there was only static. His own log says something else.
+yusuf: Ich habe den Kopfhörer auf. Ich höre alles. Es war nichts.
+= I have my headphones on. I hear everything. There was nothing.
+++satz
+# Die Lampe hat die ganze Zeit gebrannt.
+= The lamp was on the whole time.
+> yusuf: Zwanzig Minuten. Konrad hat gekurbelt wie zwei Pferde. Darauf schwöre ich.
+= Twenty minutes. Konrad cranked like two horses. I'll swear to that.
+++satz bricht=f_zeile
+# Im Sturm gab es nur Rauschen.
+= There was only static during the storm.
+> yusuf: Rauschen, Brausen, Zischen. Alles, was mit S endet oder so klingt.
+= Static, roaring, hissing. Everything that ends in an S or sounds like it.
+! Du legst den Finger auf die durchgestrichene Zeile. Er sieht sie an, als hätte jemand anders sie geschrieben.
+= You put your finger on the line that has been crossed out. He looks at it as if somebody else had written it.
+++satz
+# Ich habe das Zelt nicht verlassen.
+= I didn't leave the tent.
+> yusuf: Die Sturmregel. Man geht nicht hinaus. Auch wenn man möchte.
+= The storm rule. You don't go outside. Even if you want to.
++falsch
+yusuf: Bitte wiederholen. Das kam verzerrt an.
+= Please repeat. That came through distorted.
++abbruch
+Er setzt den Kopfhörer auf, beide Seiten. Du fängst noch einmal von vorn an.
+= He puts on his headphones, over both ears. You start again from the beginning.
++ende
+yusuf: Also gut. Es hat geklingelt. Einmal. Es war niemand dran.
+= All right. It rang. Once. There was nobody there.
++runde
+? Er behauptet, danach sei die Leitung tot gewesen. Im Grab hing der Hörer an der Schnur.
+= He claims the line was dead after that. In the tomb the receiver was hanging by its cord.
+yusuf: Er ruft jeden Abend an. Meistens will er nur Gute Nacht sagen. Ich dachte, es ist wieder das.
+= He calls every evening. Mostly he only wants to say goodnight. I thought it was that again.
+++satz
+# Ich habe sofort abgehoben.
+= I picked up at once.
+> yusuf: Sofort. Beim ersten Klingeln. Es gab ja nur eines.
+= At once. On the first ring. There was only the one.
+++satz bricht=si_hoerer
+# Dann hat er aufgelegt, und die Leitung war tot.
+= Then he hung up, and the line was dead.
+> yusuf: Tot. Aus. Ende der Durchsage.
+= Dead. Gone. End of message.
+! yusuf: Er hing an der Schnur? Ja. Natürlich. Er legt ja nie auf.
+= It was hanging by its cord? Yes. Of course. He never hangs up.
+++satz
+# Ich habe es nur vergessen zu sagen.
+= I just forgot to mention it.
+> yusuf: In der Aufregung. Man vergisst manches.
+= In all the excitement. One forgets things.
++falsch
+yusuf: Dazu liegt mir nichts vor.
+= I have nothing on that.
++abbruch
+Er dreht an einem Knopf, bis es pfeift. Du wartest, bis es aufhört.
+= He turns a knob until it whistles. You wait until it stops.
++ende
+Er nimmt den Kopfhörer ab und legt ihn auf den Tisch, ganz vorsichtig.
+= He takes off his headphones and puts them down on the table, very carefully.
+yusuf: Wissen Sie, was ich gesagt habe, als ich abhob? „Hier Funkzelt. Falls es um Datteln geht: Ich bin nicht da.“
+= Do you know what I said when I picked up? “Radio tent here. If this is about dates: I'm not in.”
+yusuf: Das waren die letzten Worte, die jemand zu ihm gesagt hat. Ein Witz über Datteln.
+= Those were the last words anyone ever said to him. A joke about dates.
++runde
+? Er sagt, er habe nichts gehört. Aber die Leitung war offen. Frage nach jedem Satz.
+= He says he heard nothing. But the line was open. Ask about every sentence.
+ich: Die Leitung war offen, Yusuf. Was haben Sie gehört?
+= The line was open, Yusuf. What did you hear?
+++satz
+# Im Grab ist es immer still.
+= It is always quiet in the tomb.
+> yusuf: Man hört seinen Atem und die Uhr in der Weste. Sonst nichts.
+= You can hear him breathing, and the watch in his waistcoat. Nothing else.
+++satz bricht=f_siegel_weich
+# Ich habe nichts gehört. Nur so ein Streichen.
+= I didn't hear anything. Only a kind of brushing.
+> yusuf: Leise. Immer hin und dann noch einmal hin. Wie Katzenpfoten. Ich dachte, es ist der Wind.
+= Soft. Always one way and then the same way again. Like a cat's paws. I thought it was the wind.
+! Im Fels gibt es keinen Wind. Du denkst an das Siegel, an die gleichmäßigen Striche. Du siehst, wie er im selben Augenblick dasselbe denkt.
+= There is no wind inside the rock. You think of the seal, of the even strokes. You see him think the same thing at the same moment.
+++satz
+# Nach einer Minute habe ich aufgelegt.
+= After a minute I hung up.
+> yusuf: Man lauscht nicht in fremde Stille hinein. Hat meine Mutter gesagt.
+= You don't listen in on other people's silence. My mother used to say so.
++falsch
+yusuf: Das hat damit nichts zu tun. Ich wünschte, es hätte.
+= That has nothing to do with it. I wish it had.
++abbruch
+Seine Schuhe sind voller Sand. Er putzt sie nicht. Du gibst ihm einen Augenblick.
+= His shoes are full of sand. He doesn't clean them. You give him a moment.
++ende
+yusuf: Ein Pinsel. Das war ein Pinsel. Jemand hat die Tür zugestrichen, und ich habe zugehört.
+= A brush. It was a brush. Somebody was painting the door shut, and I was listening.
+ich: Sie haben mir gerade die Uhrzeit gegeben. Und den Beweis, dass es kein Fluch war. Flüche pinseln nicht.
+= You have just given me the time. And the proof that it wasn't a curse. Curses don't use a brush.
+Er nickt lange. Dann nimmt er den Bleistift und schreibt die durchgestrichene Zeile noch einmal, sauber, ohne Kreuz.
+= He nods for a long time. Then he takes his pencil and writes the crossed-out line again, neatly, without a cross.
+@fakt si_klingel aussage bleibt
+# Ein Streichen in der Leitung
+= A brushing on the line
+Um sechs nach halb zehn rief der Professor an. Als Yusuf abhob, sprach niemand mehr. Man hörte nur einen Pinsel auf Stein.
+= At nine thirty-six the Professor rang. By the time Yusuf picked up, nobody was talking any more. All you could hear was a brush on stone.
+
+// ---------------------------------------------------------------- An der Tafel: Wo waren Sie?
+
+@gespraech idris wenn=ereignis:e_tuer
+Er gießt Tee ein. Neun Gläser. Dann sieht er auf das zehnte und stellt es umgedreht hin.
+= He pours tea. Nine glasses. Then he looks at the tenth and puts it upside down.
++thema wo gibt=f_wo_idris
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+idris: In meinem Teezelt. Am Schachbrett. Ich habe gegen mich gespielt und verloren.
+= In my tea tent. At the chessboard. I played against myself and lost.
++thema er wenn=thema:idris_wo
+# Sie kannten ihn lange?
+= Had you known him long?
+idris: Elf Jahre. Er zeigte mit dem Stock auf den Boden, und ich sagte: Dort nicht, Professor. Jedes Mal hat er gelacht und mir geglaubt.
+= Eleven years. He would point his stick at the ground, and I would say: Not there, Professor. He laughed and believed me every time.
++thema leer wenn=f_schritte
+# Hat es Sie überrascht, dass die Kammer leer ist?
+= Were you surprised that the chamber is empty?
+idris: Mich überraschen meistens Leute. Kammern selten.
+= People usually surprise me. Chambers seldom do.
++zeige si_vier_kreise
+Er dreht sein Teeglas eine Vierteldrehung.
+= He gives his tea glass a quarter turn.
+idris: Staub hat viel Zeit. Er malt manchmal.
+= Dust has a lot of time. Sometimes it draws.
++zeige si_hammer_weg
+idris: Ich sah ihn, als ich zum Essen kam. Als ich ging, sah ich auf den Himmel.
+= I saw it when I came to dinner. When I left, I was looking at the sky.
++nichts
+idris: Heute Nacht bin ich langsam. Verzeihen Sie.
+= I am slow tonight. Forgive me.
+idris: Trinken Sie. Der Tee weiß auch nichts, aber er ist warm.
+= Drink. The tea doesn't know either, but it's warm.
+@gespraech konrad wenn=ereignis:e_tuer
+Er hat den Motor halb auseinandergenommen und weiß nicht mehr, warum. In jeder Hand hält er ein Zahnrad.
+= He has taken the engine half apart and no longer knows why. He is holding a cog in each hand.
++thema wo gibt=f_wo_konrad
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+konrad: An der Handkurbel. Damit der Funk Strom hat. Zwanzig Minuten, ohne Pause.
+= At the hand crank. So that the radio had power. Twenty minutes, without a break.
++thema tuer wenn=f_siegel_weich
+# Die Steintür ging leicht auf. Wie kann das sein?
+= The stone door opened easily. How can that be?
+konrad: Unten läuft sie auf einer Steinkugel. Gut gebaut. Wer den Dreh kennt, schiebt sie mit einer Hand.
+= It runs on a stone ball at the bottom. Well built. If you know the knack, you can push it with one hand.
+ich: Also hätte es jeder tun können.
+= So anyone could have done it.
+konrad: Auch ein Kind. Auch jemand mit dünnen Armen.
+= Even a child. Even somebody with thin arms.
++zeige si_schuldsatz
+konrad: „Allein bei mir.“ Ja. Jetzt kann ich ihn nicht mehr fragen, was er gemeint hat.
+= “With me alone.” Yes. Now I can't ask him any more what he meant.
++zeige si_hammer_weg
+konrad: Nicht bei meinen. Ich habe nachgezählt. Sieben Hämmer, kein silberner.
+= Not among mine. I've counted. Seven hammers, no silver one.
++nichts
+konrad: Dafür gibt es kein Werkzeug.
+= There is no tool for that.
+konrad: Moment. Ich muss etwas festschrauben.
+= Just a moment. I need to tighten something.
+@gespraech clara wenn=ereignis:e_tuer
+Sie hat Papier vor sich und zeichnet nicht. Es ist das erste leere Blatt, das du bei ihr siehst.
+= She has paper in front of her and isn't drawing. It is the first blank sheet you have seen her with.
++thema wo gibt=f_wo_clara
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+clara: In meinem Zelt. Ich habe Schallplatten gehört. Wer wollte, konnte mitsingen.
+= In my tent. I was listening to records. Anyone who liked could sing along.
+Sie versucht ein Lächeln. Es wird ein wenig schief.
+= She attempts a smile. It turns out a little crooked.
++thema licht wenn=raetsel:r_siegel
+# Sie haben das Licht unter der Tür gesehen.
+= You saw the light under the door.
+clara: Ich sehe so etwas. Eine Linie, wo keine hingehört.
+= I notice things like that. A line where there shouldn't be one.
++thema er wenn=thema:clara_wo
+# Drei Jahre haben Sie mit ihm gearbeitet.
+= You worked with him for three years.
+clara: Drei Jahre. Er hat meine Übersetzungen laut gelesen, jeden Abend, allen, die nicht schnell genug wegliefen.
+= Three years. He read my translations out loud, every evening, to everyone who didn't run away fast enough.
+Sie rückt das leere Blatt gerade.
+= She straightens the blank sheet.
+clara: Er sagte dann immer: Hören Sie, wie schön. Er sagte nie, von wem.
+= He always used to say: Listen, how beautiful. He never said whose it was.
++zeige si_hut_knie
+Sie sieht sehr lange auf ihre Hände.
+= She looks at her hands for a very long time.
+clara: Vielleicht hat es jemandem leidgetan.
+= Perhaps somebody was sorry.
++nichts
+clara: Ich weiß es nicht. Ich sehe es nicht vor mir.
+= I don't know. I can't picture it.
+clara: Heute stimmt keine Linie.
+= Nothing I draw is right today.
+@gespraech adelheid wenn=ereignis:e_tuer
+Der Schleier ist hochgeschlagen, der Fächer liegt auf dem Tisch. Ohne beides sieht sie aus wie jemand, der früh aufsteht und viel arbeitet.
+= Her veil is thrown back, the fan is lying on the table. Without them she looks like someone who gets up early and works hard.
++thema wo gibt=f_wo_adelheid
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+adelheid: Auf meinem Sofa. Frau Fahmy hatte ein Seil gespannt. Einmal in der Minute sollte ich ziehen. Das hieß: Mir geht es gut.
+= On my sofa. Miss Fahmy had put up a rope. I was to pull it once a minute. It meant: I am all right.
+ich: Und Sie haben gezogen?
+= And did you pull?
+adelheid: Jede Minute. Ich habe dabei Pfirsiche gegessen. Mit den Fingern. Schreiben Sie das nicht auf.
+= Every minute. I ate peaches while I did it. With my fingers. Don't write that down.
++thema er wenn=thema:adelheid_wo
+# Was wird jetzt aus der Ausgrabung?
+= What will become of the dig now?
+adelheid: Fragen Sie mich das am Tag. Bei Nacht ist alles, was man bezahlt hat, sehr teuer.
+= Ask me that by daylight. At night everything you have paid for is very expensive.
++nichts
+adelheid: Lassen Sie mich. Ich zähle gerade etwas.
+= Leave me. I am just counting something.
+adelheid: Eine Dame weiß so etwas nicht. Ich leider auch nicht.
+= A lady doesn't know such things. Unfortunately, neither do I.
+@gespraech nadia wenn=ereignis:e_tuer
+Sie steht vor der offenen Kammer, sehr gerade, wie der dritte steinerne Wächter. Niemand kommt an ihr vorbei. Außer dir.
+= She is standing outside the open chamber, very straight, like a third stone guard. Nobody gets past her. Except you.
++thema wo gibt=f_wo_nadia
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+nadia: Im Amtszelt, am anderen Ende des Seils. Ich habe jede Minute einen Strich gemacht.
+= In the office tent, at the other end of the rope. I made a stroke every minute.
++thema amt wenn=thema:nadia_wo
+# Dürfen Sie mich ermitteln lassen?
+= Are you allowed to let me investigate?
+nadia: Nein.
+= No.
+Sie holt den Stempel hervor, haucht ihn an und drückt ihn auf dein Notizbuch.
+= She takes out her stamp, breathes on it and presses it onto your notebook.
+nadia: Jetzt schon.
+= Now I am.
++thema leer wenn=f_schritte
+# Eine leere Kammer. Was heißt das für Sie?
+= An empty chamber. What does that mean for you?
+nadia: Ein Fund weniger. Ein Mensch weniger. Ich habe nur für das eine eine Spalte.
+= One find fewer. One person fewer. I only have a column for the first.
++zeige si_abende
+nadia: Er hat ein Siegel ohne Genehmigung gebrochen. An mehreren Abenden.
+= He broke a seal without permission. On several evenings.
+Sie schweigt eine Weile.
+= She is silent for a while.
+nadia: Ich hätte sie ihm gegeben. Er hätte nur fragen müssen.
+= I would have given it to him. He only had to ask.
++nichts
+nadia: Dafür habe ich heute kein Formular.
+= I have no form for that tonight.
+nadia: Notiert.
+= Noted.
+@gespraech pip wenn=ereignis:e_tuer
+Seine Augen sind rot. Es ist nicht der Sand, und er sagt auch nicht, dass es der Sand ist.
+= His eyes are red. It isn't the sand, and he doesn't say it's the sand either.
++thema wo gibt=f_wo_pip
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+pip: Im Vorratszelt. Unter dem Tisch. Idris war nebenan. Ich konnte ihn sehen, durch die Zeltwand.
+= In the supply tent. Under the table. Idris was next door. I could see him through the tent wall.
++thema er wenn=thema:pip_wo
+# Möchten Sie etwas trinken, Pip?
+= Would you like something to drink, Pip?
+pip: Er hat gesagt, morgen darf ich als Erster hineinsehen. Vor allen anderen. Er hat gesagt, dann sei wenigstens einer nicht enttäuscht.
+= He said I could be the first to look inside tomorrow. Before everyone else. He said then at least one person wouldn't be disappointed.
+Er wischt sich die Nase am Ärmel ab.
+= He wipes his nose on his sleeve.
+pip: Ich dachte, er macht Spaß.
+= I thought he was joking.
++zeige si_loeffel_rot
+pip: Er hat ihn genommen? Dann hat er ihn auch vergraben. Er hat ständig Sachen vergraben. Damit ich etwas finde, glaube ich.
+= He took it? Then he buried it, too. He was always burying things. So that I would find something, I think.
++nichts
+pip: Es tut mir leid. Ich kann gerade nicht gut denken.
+= I'm sorry. I can't think very well at the moment.
+@gespraech yusuf wenn=ereignis:e_tuer
+Er sitzt vor dem Funkgerät und hat es ausgeschaltet. Man hört nur seine Uhr.
+= He is sitting in front of the radio and has switched it off. All you can hear is his watch.
++thema wo gibt=f_wo_yusuf
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+yusuf: Hier. Auf diesem Stuhl. Unter dieser Lampe. Ich habe auf eine Nachricht gewartet.
+= Here. On this chair. Under this lamp. I was waiting for a message.
++thema london wenn=ereignis:e_kairo
+# Können Sie von hier auch London erreichen?
+= Can you reach London from here?
+yusuf: Heute Nacht nicht. Der Mast ist verbogen. Mehr als Kairo schafft er nicht, und auch das nur, wenn ich ihn festhalte.
+= Not tonight. The mast is bent. It can't manage more than Cairo, and even that only if I hold on to it.
++nichts
+yusuf: Kein Empfang.
+= No reception.
+yusuf: Ich höre Sie. Ich verstehe es nur nicht.
+= I can hear you. I just don't understand.
+@gespraech harriet wenn=ereignis:e_tuer
+Sie hat einen neuen Bogen in der Hand. Er ist schon halb voll. Sie sieht aus, als hätte sie dabei geweint und trotzdem weitergeschrieben.
+= She has a fresh sheet in her hand. It is half full already. She looks as if she had been crying while she wrote, and had kept writing.
++thema wo gibt=f_wo_harriet
+# Wo waren Sie in den zwanzig Minuten?
+= Where were you during those twenty minutes?
+harriet: Im Pressezelt. Unter dem Bett. Genau gegenüber von Clara, ich habe die ganze Zeit ihr Grammophon gehört.
+= In the press tent. Under the bed. Right opposite Clara. I heard her gramophone the whole time.
++thema leer wenn=f_schritte
+# Eine leere Kammer. Ist das eine Nachricht?
+= An empty chamber. Is that news?
+harriet: Für London? Nein. In London ist sie seit
+= For London? No. In London it has been
+Sie hört auf. Ihr Bleistift auch.
+= She stops. So does her pencil.
+harriet: Nichts. Ich bin müde.
+= Nothing. I'm tired.
++zeige si_siegel_neu
+harriet: Neu? Von heute? Dann war es ein Mensch.
+= New? From tonight? Then it was a person.
+Sie streicht auf ihrem Bogen ein Wort durch. Es ist das größte.
+= She crosses out a word on her sheet. It is the biggest one.
++nichts
+harriet: Dazu schreibe ich nichts. Heute nicht.
+= I won't write about that. Not tonight.
+harriet: Noch einmal, bitte. Ich habe nicht zugehört. Das passiert mir sonst nie.
+= Say that again, please. I wasn't listening. That never happens to me.
+
+@fakt f_wo_idris aussage
+# Idris: am Schachbrett
+= Idris: at the chessboard
+Er sagt, er habe im Teezelt gegen sich selbst gespielt und verloren.
+= He says he was in the tea tent, playing against himself, and lost.
+@fakt f_wo_konrad aussage
+# Konrad: an der Kurbel
+= Konrad: at the crank
+Er sagt, er habe im Generatorzelt zwanzig Minuten ohne Pause gekurbelt.
+= He says he cranked in the generator tent for twenty minutes without a break.
+@fakt f_wo_clara aussage
+# Clara: am Grammophon
+= Clara: at the gramophone
+Sie sagt, sie habe im Zeichenzelt Schallplatten gehört.
+= She says she was in the drawing tent, listening to records.
+@fakt f_wo_adelheid aussage
+# Adelheid: auf dem Sofa
+= Adelheid: on the sofa
+Sie sagt, sie habe im Salonzelt jede Minute am Seil gezogen und Pfirsiche gegessen.
+= She says she was in the salon tent, pulling the rope every minute and eating peaches.
+@fakt f_wo_nadia aussage
+# Nadia: am anderen Ende des Seils
+= Nadia: at the other end of the rope
+Sie sagt, sie habe im Amtszelt für jeden Zug einen Strich gemacht.
+= She says she was in the office tent, making a stroke for every pull.
+@fakt f_wo_pip aussage
+# Pip: unter dem Tisch
+= Pip: under the table
+Er sagt, er sei im Vorratszelt gewesen, gleich neben Idris.
+= He says he was in the supply tent, right next to Idris.
+@fakt f_wo_yusuf aussage
+# Yusuf: am Funkgerät
+= Yusuf: at the radio
+Er sagt, er habe im Funkzelt gesessen und auf eine Nachricht gewartet.
+= He says he sat in the radio tent, waiting for a message.
+@fakt f_wo_harriet aussage
+# Harriet: unter dem Bett
+= Harriet: under the bed
+Sie sagt, sie sei im Pressezelt gewesen, gegenüber von Clara, und habe das Grammophon gehört.
+= She says she was in the press tent, opposite Clara, and heard the gramophone.
+
+@raetsel r_lager art=zuordnen
+# Der Lagerplan
+= The plan of the camp
+Wer saß im Sturm an welchem Platz?
+= Who was in which place during the storm?
++links
+Zeichenzelt, neben dem Trichter
+= Drawing tent, beside the horn
+Teezelt, auf dem Kissen
+= Tea tent, on the cushion
+Generatorzelt, auf dem Hocker
+= Generator tent, on the stool
+Salonzelt, das eine Ende des Seils
+= Salon tent, one end of the rope
+Amtszelt, das andere Ende des Seils
+= Office tent, the other end of the rope
+Funkzelt, unter der Lampe
+= Radio tent, under the lamp
+Vorratszelt, unter dem Tisch
+= Supply tent, under the table
+Pressezelt, unter dem Feldbett
+= Press tent, under the camp bed
++rechts
+Clara
+= Clara
+Idris
+= Idris
+Konrad
+= Konrad
+Adelheid
+= Adelheid
+Nadia
+= Nadia
+Yusuf
+= Yusuf
+Pip
+= Pip
+Harriet
+= Harriet
+? Zwei hingen am selben Seil. Die eine zog, die andere zählte.
+= Two of them were on the same rope. One pulled, the other counted.
+? Unter dem Tisch saß jemand mit einem Krug. Unter dem Bett jemand mit einer Schlagzeile.
+= Under the table sat somebody with a jug. Under the bed, somebody with a headline.
+! Jeder hat einen Nachbarn, der etwas gehört oder gesehen haben muss. Morgen früh fragst du die Nachbarn.
+= Every one of them has a neighbour who must have heard or seen something. First thing in the morning you will ask the neighbours.
+@fakt si_alibis schrift bleibt
+# Wer im Sturm wo war
+= Who was where in the storm
+Acht Aussagen, eine davon ist falsch.
+= Eight statements, and one of them is false.
+- Idris: Teezelt, am Schachbrett.
+= Idris: tea tent, at the chessboard.
+- Konrad: Generatorzelt, an der Handkurbel.
+= Konrad: generator tent, at the hand crank.
+- Clara: Zeichenzelt, am Grammophon.
+= Clara: drawing tent, at the gramophone.
+- Adelheid und Nadia: Salonzelt und Amtszelt, durch ein Seil verbunden.
+= Adelheid and Nadia: salon tent and office tent, joined by a rope.
+- Pip: Vorratszelt, neben Idris.
+= Pip: supply tent, next to Idris.
+- Yusuf: Funkzelt, neben Konrad.
+= Yusuf: radio tent, next to Konrad.
+- Harriet: Pressezelt, gegenüber von Clara.
+= Harriet: press tent, opposite Clara.
+
+// ---------------------------------------------------------------- Presse, Bericht
+
+@ereignis e_presse wenn=raetsel:r_lager,verhoer:v_yusuf,si_draht,si_siegel_neu
+# Eine Schlagzeile
+= A headline
+Harriet hält dir einen Bogen hin. Oben steht in großen Buchstaben: „Der Fluch hat ihn geholt“.
+= Harriet holds out a sheet to you. At the top, in big letters, it says: “The Curse Has Claimed Him”.
+harriet: Das will mein Verleger. Er hat es praktisch schon bestellt. Morgen früh, wenn der Mast wieder steht, geht es hinaus.
+= That's what my publisher wants. He has practically ordered it already. It goes out tomorrow morning, once the mast is up again.
+harriet: Es ist gelogen, nicht wahr? Sagen Sie es ruhig. Mir sagt es sonst keiner.
+= It's a lie, isn't it? You can say it. Nobody else ever does.
++wahl
+# Was sagst du ihr?
+= What do you tell her?
+++option wahr gibt=g_si_harriet_wahr
+# Schreiben Sie die Wahrheit. Alles, was Sie gesehen haben.
+= Write the truth. Everything you saw.
+Sie reißt den Bogen in der Mitte durch und spannt einen neuen ein. Sie tippt langsamer als sonst, mit zwei Fingern, wie immer.
+= She tears the sheet down the middle and winds in a new one. She types more slowly than usual, with two fingers, as always.
+„Albrecht Morgenroth ist tot“, steht da. „Er sagte zu jeder Scherbe Guten Morgen.“ Dann kommt lange nichts.
+= “Albrecht Morgenroth is dead,” it says. “He said good morning to every potsherd.” Then there is nothing for a long time.
+++option warten gibt=g_si_harriet_wartet
+# Schreiben Sie noch gar nichts. Der Täter liest mit.
+= Don't write anything yet. The culprit is reading over your shoulder.
+Sie sieht sich um. Acht Leute, acht Lampen. Dann faltet sie den Bogen und steckt ihn in den Stiefel.
+= She looks around. Eight people, eight lamps. Then she folds the sheet and puts it in her boot.
+harriet: Ich habe noch nie eine Geschichte gehabt und nicht erzählt. Es fühlt sich an wie Zahnweh.
+= I've never had a story and not told it. It feels like toothache.
+@bericht wenn=ereignis:e_presse
+# Erster Bericht an die Polizei in Kairo
+= First report to the Cairo police
+Professor Morgenroth wurde heute Abend gegen {zeit} in der Kammer erschlagen.
+= Professor Morgenroth was struck down in the chamber this evening at about {zeit}.
+Das Siegel an der Tür ist {alt}. Von draußen kam {wer}.
+= The seal on the door is {alt}. From outside came {wer}.
+Es fehlen {dose} und {hammer}.
+= Missing are {dose} and {hammer}.
+Zum Fluch: Ich habe in neun Jahren noch keinen Fluch getroffen, der {macht}.
+= As to the curse: in nine years I have never met a curse that {macht}.
+? Die Uhrzeit steht im Funkbuch, in der durchgestrichenen Zeile.
+= The time is in the radio log, in the line that was crossed out.
+? Der Draht am Lagertor ist heil. Das Siegel ist es nur, weil es neu ist.
+= The wire at the camp gate is intact. The seal is only intact because it is new.
++liste zeit zeit=2
+- neun Uhr
+= nine o'clock
+- sechs nach halb zehn
+= nine thirty-six
+- zehn vor zehn
+= ten to ten
++liste alt alt=3
+- dreitausend Jahre alt
+= three thousand years old
+- eine Woche alt
+= a week old
+- von heute Abend
+= from this evening
++liste wer wer=1
+- kein einziger Mensch
+= not a single person
+- ein Fremder
+= a stranger
+- der Sand allein
+= the sand alone
++liste sachen dose=2 hammer=4
+- ein Kochlöffel
+= a cooking spoon
+- eine rote Teedose
+= a red tea tin
+- ein Schraubenschlüssel
+= a spanner
+- ein Silberhammer
+= a silver hammer
+- ein Sonnenhut
+= a sun hat
++liste macht macht=1
+- einen Pinsel benutzt
+= uses a paintbrush
+- so gut kocht
+= cooks so well
+- Urlaub nimmt
+= takes a holiday
+
+@ereignis e_ende wenn=bericht
+# Zwei Uhr nachts
+= Two in the Morning
+Nadia stempelt den Bericht zweimal. Dann sagt sie allen, sie sollten schlafen gehen. Alle nicken. Keiner schläft.
+= Nadia stamps the report twice. Then she tells everyone to go to bed. Everyone nods. Nobody sleeps.
+Du hast kein Zelt mehr. Dafür hast du einen Schlüssel zu allen anderen, und eine Vorkammer, in der es windstill ist.
+= You no longer have a tent. What you do have is leave to enter everyone else's, and an antechamber where there is no wind.
++personen idris=am_schachbrett konrad=am_grauen_kasten clara=an_claras_heften adelheid=am_teetisch pip=an_den_scherben harriet=an_der_schreibmaschine nadia=am_amtstisch
+@ereignis e_vanille wenn=griff:klappstuhl_professor.hinsetzen
+# Ein Duft
+= A scent
+Du musst eingenickt sein. Als du aufwachst, ist es noch dunkel, und etwas stimmt nicht.
+= You must have dozed off. When you wake up, it is still dark, and something isn't right.
+Es riecht. Mitten in der Wüste, zwei Tage von der nächsten Küche. Du hebst die sonnenverbrannte Nase.
+= There is a smell. In the middle of the desert, two days from the nearest kitchen. You raise your sunburnt nose.
+Vanille.
+= Vanilla.
+
+@abspann
+Irgendwo hinter den Zelten brummt etwas, sehr leise, wie ein zufriedenes Tier.
+= Somewhere behind the tents something is humming, very softly, like a contented animal.
+Zwei von acht Leuten sind wach und essen etwas Kaltes. Du nimmst dein Notizbuch und stehst auf.
+= Two out of eight people are awake and eating something cold. You take your notebook and get up.

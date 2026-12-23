@@ -30,7 +30,8 @@
   "ravensmoor_07",
   "ravensmoor_08",
   "ravensmoor_09",
-  "siegel_01"
+  "siegel_01",
+  "siegel_02"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -456,7 +457,17 @@
   "si_wren": "siegel_01",
   "si_loeffel_rot": "siegel_01",
   "si_morgen": "siegel_01",
-  "si_dose": "siegel_01"
+  "si_dose": "siegel_01",
+  "si_hammer_weg": "siegel_02",
+  "si_draht": "siegel_02",
+  "si_hoerer": "siegel_02",
+  "si_siegel_neu": "siegel_02",
+  "si_hut_knie": "siegel_02",
+  "si_dose_weg": "siegel_02",
+  "si_abende": "siegel_02",
+  "si_vier_kreise": "siegel_02",
+  "si_klingel": "siegel_02",
+  "si_alibis": "siegel_02"
  },
  "orte": [
   "detektei",
