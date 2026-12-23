@@ -6390,7 +6390,7 @@ class LEn extends L {
 
   @override
   String get ermittlung_zuordnen_anleitung =>
-      'Tap a line, then the card that fits.';
+      'Tap a line, then choose the matching card below it.';
 
   @override
   String get ermittlung_zurueckdrehen => 'Turn back';

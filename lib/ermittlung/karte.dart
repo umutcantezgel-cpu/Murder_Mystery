@@ -93,8 +93,24 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   void versetze(Platz p) {
     final z = platz(p);
     if (z == null) return;
-    stelleDetektiv(z.$1, z.$2);
-    stand.stelle = z;
+    final frei = _daneben(z);
+    stelleDetektiv(frei.$1, frei.$2);
+    stand.stelle = frei;
+  }
+
+  /// Steht dort schon jemand, stellt man sich davor statt darauf.
+  (double, double) _daneben((double, double) z) {
+    final leute = [
+      for (final o in stand.personen.values) ?platz(o),
+    ];
+    bool besetzt(double x, double y) => leute.any((p) => dist(x, y, p.$1, p.$2) < 0.8);
+    if (!besetzt(z.$1, z.$2)) return z;
+    final raum = daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
+    for (final (dx, dy) in const [(0.0, 1.1), (1.1, 0.0), (0.8, 0.8), (-0.8, 0.8), (0.8, -0.8), (-1.1, 0.0), (0.0, -1.1), (-0.8, -0.8), (0.0, 1.8), (1.8, 0.0)]) {
+      final x = z.$1 + dx, y = z.$2 + dy;
+      if (raster.canStand(x, y, Tuning.playerRadius) && !besetzt(x, y) && daten.kanon.graph.raumAn(x, y)?.id == raum) return (x, y);
+    }
+    return z;
   }
 
   // --- Welt --------------------------------------------------------------------

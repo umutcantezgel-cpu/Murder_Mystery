@@ -24,7 +24,14 @@ class _RaetselFensterState extends State<RaetselFenster> {
   Raetsel get r => widget.raetsel;
   Json get d => r.daten;
   String? _meldung;
-  int? _griff;
+
+  /// Durchgestrichene Hinweise eines Gitterrätsels.
+  final _gestrichen = <int>{};
+  late int? _griff = switch (r.art) {
+    // Beim Zuordnen ist die erste freie Zeile schon aufgeklappt.
+    RaetselArt.zuordnen || RaetselArt.gitter when _wert.contains(-1) => _wert.indexOf(-1),
+    _ => null,
+  };
 
   /// Belegung: je nach Art Radstellungen, Reihenfolge oder Zuordnung (-1 frei).
   late List<int> _wert = (widget.stand.raetselStand(r.id) as List?)?.cast<int>() ?? _anfang();
@@ -94,7 +101,7 @@ class _RaetselFensterState extends State<RaetselFenster> {
           RaetselArt.reihe => _reihe(l),
           RaetselArt.zuordnen => _zuordnen(l),
           RaetselArt.gitter => [
-              for (final h in _texte('hinweise')) Padding(padding: const EdgeInsets.only(bottom: MMass.s4), child: Text(h, style: s.erzaehler)),
+              _hinweise(),
               ..._zuordnen(l),
             ],
           RaetselArt.scheibe => _scheibe(l),
@@ -139,7 +146,8 @@ class _RaetselFensterState extends State<RaetselFenster> {
                   border: Border.all(color: f.messing),
                   gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund, f.flaecheHoch, f.grund]),
                 ),
-                child: Text(z[w], style: s.titel.copyWith(color: f.akzentHell)),
+                // Die Schmuckschrift hat Mediävalziffern, eine Null sähe aus wie ein kleines o.
+                child: Text(z[w], style: s.titel.copyWith(color: f.akzentHell, fontFeatures: const [FontFeature.liningFigures(), FontFeature.tabularFigures()])),
               ),
               IconButton(iconSize: 34, icon: const Icon(Icons.keyboard_arrow_down_rounded), tooltip: '${i + 1}: ${z[(w - 1 + z.length) % z.length]}', onPressed: () => _setze(() => _wert[i] = (w - 1 + z.length) % z.length)),
             ]),
@@ -166,32 +174,64 @@ class _RaetselFensterState extends State<RaetselFenster> {
     ];
   }
 
-  /// Zuordnen: links antippen, dann rechts.
+  /// Hinweise eines Gitterrätsels auf einem Zettel; was man verbraucht hat, streicht man durch.
+  Widget _hinweise() => MTafel(
+        papier: true,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (final (i, h) in _texte('hinweise').indexed)
+            Semantics(
+              button: true,
+              checked: _gestrichen.contains(i),
+              child: InkWell(
+                onTap: () => setState(() => _gestrichen.remove(i) || _gestrichen.add(i)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: MMass.s4),
+                  child: Text(
+                    h,
+                    style: MPapierSchrift.maschine.copyWith(
+                      fontSize: 13,
+                      height: 1.3,
+                      decoration: _gestrichen.contains(i) ? TextDecoration.lineThrough : null,
+                      color: _gestrichen.contains(i) ? MPapierSchrift.maschine.color?.withValues(alpha: 0.45) : null,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      );
+
+  /// Zuordnen: eine Zeile antippen, darunter klappen die Kärtchen auf.
   List<Widget> _zuordnen(L l) {
     final links = _texte('links'), rechts = _texte('rechts');
     final f = MFarben.von(context);
     return [
+      const SizedBox(height: MMass.s8),
       Text(l.ermittlung_zuordnen_anleitung, style: MSchrift.von(context).leise),
-      for (final (i, t) in links.indexed)
+      for (final (i, t) in links.indexed) ...[
         WahlZeile(t, unter: _wert[i] < 0 ? '…' : rechts[_wert[i]], gewaehlt: _griff == i, onTap: () => _setze(() => _griff = _griff == i ? null : i)),
-      const SizedBox(height: MMass.s12),
-      Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [
-        for (final g in _gemischt)
-          ActionChip(
-            label: Text(rechts[g]),
-            backgroundColor: _wert.contains(g) ? f.flaeche : null,
-            onPressed: _griff == null
-                ? null
-                : () => _setze(() {
-                      // Gleiche Wörter dürfen mehrfach vorkommen; jedes Kärtchen gibt es einmal.
-                      final alt = _wert.indexOf(g);
-                      if (alt >= 0) _wert[alt] = -1;
-                      _wert[_griff!] = g;
-                      final frei = _wert.indexOf(-1);
-                      _griff = frei < 0 ? null : frei;
-                    }),
+        if (_griff == i)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s8, 0, MMass.s8),
+            child: Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [
+              for (final g in _gemischt)
+                ActionChip(
+                  label: Text(rechts[g]),
+                  // Schon vergeben: tritt zurück, wandert aber beim Antippen hierher.
+                  backgroundColor: _wert[i] == g ? f.akzentSchwach : null,
+                  labelStyle: _wert.contains(g) && _wert[i] != g ? TextStyle(color: f.papierLeise) : null,
+                  onPressed: () => _setze(() {
+                    // Gleiche Wörter dürfen mehrfach vorkommen; jedes Kärtchen gibt es einmal.
+                    final alt = _wert.indexOf(g);
+                    if (alt >= 0) _wert[alt] = -1;
+                    _wert[i] = g;
+                    final frei = _wert.indexOf(-1);
+                    _griff = frei < 0 ? null : frei;
+                  }),
+                ),
+            ]),
           ),
-      ]),
+      ],
     ];
   }
 

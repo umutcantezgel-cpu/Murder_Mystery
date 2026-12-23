@@ -403,7 +403,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _stand.personen.forEach((p, o) {
       final r = _karte.raumVon(o);
       if (r == null) return;
-      (leute[r] ??= []).add(_sprecher(p)?.name ?? p);
+      if (!_k.tot.contains(p)) (leute[r] ??= []).add(_sprecher(p)?.name ?? p);
       if (_stand.hatNeues(p)) offen.add(r);
     });
     // Wer nicht auf die Karte tippen kann, erreicht hier alles; sonst führt ein
@@ -424,7 +424,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
 
     _stand.personen.forEach((p, o) {
-      if (alles || _stand.gegruesst(p)) weg(o, _sprecher(p)?.name ?? p, () => _person(p));
+      if (_k.gespraechMit.containsKey(p) && (alles || _stand.gegruesst(p))) weg(o, _sprecher(p)?.name ?? p, () => _person(p));
     });
     for (final s in _stand.stellen) {
       if (_stand.offen(s)) if (_karte.raumVon(s.platz) case final r?) offen.add(r);
@@ -437,7 +437,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         _zu();
       },
       raeume: [
-        for (final r in _daten.kanon.graph.raeume.values)
+        // Der Raum, in dem man steht, kommt zuerst.
+        for (final r in [..._daten.kanon.graph.raeume.values.where((r) => r.id == hier), ..._daten.kanon.graph.raeume.values.where((r) => r.id != hier)])
           if (_daten.kanon.graph.orte.values.any((o) => o.raum == r.id))
             (id: r.id, name: r.anzeigename, hier: r.id == hier, leute: leute[r.id] ?? const [], wege: wege[r.id] ?? const [], offen: offen.contains(r.id)),
       ],

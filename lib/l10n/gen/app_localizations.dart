@@ -10828,7 +10828,7 @@ abstract class L {
   /// No description provided for @ermittlung_zuordnen_anleitung.
   ///
   /// In de, this message translates to:
-  /// **'Tippe eine Zeile an, dann das passende Kärtchen.'**
+  /// **'Tippe eine Zeile an und wähle darunter das passende Kärtchen.'**
   String get ermittlung_zuordnen_anleitung;
 
   /// No description provided for @ermittlung_zurueckdrehen.

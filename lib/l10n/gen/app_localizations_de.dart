@@ -6415,7 +6415,7 @@ class LDe extends L {
 
   @override
   String get ermittlung_zuordnen_anleitung =>
-      'Tippe eine Zeile an, dann das passende Kärtchen.';
+      'Tippe eine Zeile an und wähle darunter das passende Kärtchen.';
 
   @override
   String get ermittlung_zurueckdrehen => 'Zurückdrehen';
