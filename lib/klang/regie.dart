@@ -161,11 +161,19 @@ const klangDetektei = Klangbild(musik: 'detektei', atmosphaere: 'atmo_buero');
 /// Gastgeräte schweigen: In einem Raum spielt nur das Gerät des Gastgebers.
 const klangGast = Klangbild(musik: null, atmosphaere: null);
 
+/// Wie es am Ort der Akte gerade klingt. Zwei Nächte ändern sich unterwegs: Der
+/// Nachtexpress bleibt im Schnee stecken, und am Blue Palm kommt der Hurrikan an.
+String abendOrt(String? akte, PartyPhase phase, int runde) => switch (akte) {
+  'nachtexpress' when !const {PartyPhase.titel, PartyPhase.einrichtung, PartyPhase.rollen, PartyPhase.intro}.contains(phase) => 'atmo_schneezug',
+  'blue_palm' when runde >= 3 && !const {PartyPhase.aufloesung, PartyPhase.ende}.contains(phase) => 'atmo_hurrikan',
+  _ => akteKlang[akte]?.atmosphaere ?? 'atmo_buero',
+};
+
 /// Das Klangbild einer Lage. Je später der Abend, desto mehr Spannung.
 Klangbild klangbildFuer(AbendLage l) {
   final eigen = akteKlang[l.akte];
-  final atmo = eigen?.atmosphaere ?? 'atmo_buero';
   final r = l.runde.clamp(0, 3);
+  final atmo = abendOrt(l.akte, l.phase, r);
   Klangbild akte(double pegel, double spannung, {bool pausen = false}) => Klangbild(
         // Eine Akte ohne eigene Musik ermittelt zur Titelmusik.
         musik: eigen == null ? 'detektei' : l.akte,

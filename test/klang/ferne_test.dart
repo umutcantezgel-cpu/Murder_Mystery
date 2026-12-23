@@ -4,13 +4,16 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/ferne.dart';
 import 'package:mordakte/klang/geschichte.dart';
+import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte/klang/regie.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show fernNamen;
+import 'package:mordakte_klang/mordakte_klang.dart' show fernNamen, gaesteNamen;
+import 'package:mordakte_klang/src/musik/atmosphaeren.dart' show stereoAtmosphaeren;
 
 void main() {
   test('Jede Atmosphäre hat ferne Laute, jeder Laut eine Datei, keiner kommt zweimal nacheinander', () {
-    final atmosphaeren = {for (final a in akteKlang.values) a.atmosphaere, klangDetektei.atmosphaere, 'atmo_regen', 'atmo_morgen', ...kapitelOrt.values};
-    expect(FerneLaute.passend.keys.toSet(), atmosphaeren);
+    expect(FerneLaute.passend.keys.toSet(), {...stereoAtmosphaeren.keys, ...gaesteNamen});
+    // Was die Regie sich wünscht, gibt es auch.
+    expect(FerneLaute.passend.keys, containsAll({for (final a in akteKlang.values) a.atmosphaere, klangDetektei.atmosphaere, ...kapitelOrt.values, ...Klangquellen.raumklang.values}));
     expect({for (final l in FerneLaute.passend.values) ...l}, fernNamen.keys.toSet());
     final f = FerneLaute(zufall: Random(7));
     for (final a in FerneLaute.passend.keys) {

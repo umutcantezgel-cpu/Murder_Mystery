@@ -6,6 +6,8 @@ import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 
+part 'orte.dart';
+
 /// Atmosphären der Akten: nahtlose Stereo-Schleifen, lang genug, dass sich
 /// kein Muster einprägt (Dateiname ohne Endung → Erzeuger).
 final Map<String, Bus Function()> stereoAtmosphaeren = {
@@ -23,6 +25,14 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_moor': atmoMoor,
   'atmo_schnee': atmoSchnee,
   'atmo_gefaengnis': atmoGefaengnis,
+  'atmo_grabung': atmoGrabung,
+  'atmo_grab': atmoGrab,
+  'atmo_bahnsteig': atmoBahnsteig,
+  'atmo_schneezug': atmoSchneezug,
+  'atmo_regie': atmoRegie,
+  'atmo_pool': atmoPool,
+  'atmo_hurrikan': atmoHurrikan,
+  'atmo_sonntag': atmoSonntag,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

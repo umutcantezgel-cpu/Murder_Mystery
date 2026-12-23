@@ -303,6 +303,7 @@ class Klang {
   String? _atmoName;
   String? _atmoKarte;
   String? _atmoGrund;
+  String? _atmoRaum;
   bool _grundGilt = false;
 
   /// Atmosphäre der Karte (`atmo_regen` …), solange sie zu sehen ist; `null`
@@ -310,10 +311,19 @@ class Klang {
   void atmosphaereSpielen(String? name) {
     _atmoKarte = name;
     if (name == null) {
+      _atmoRaum = null;
       _orte = const {};
       _imHaus = 1;
       _orteStellen(const Duration(milliseconds: 600));
     }
+    _atmoStellen();
+  }
+
+  /// Atmosphäre des Raums, in dem die eigene Figur gerade steht (Grabkammer,
+  /// Regie). Geht allem anderen vor; `null`: Hier klingt es wie überall.
+  void raumAtmosphaere(String? name) {
+    if (name == _atmoRaum) return;
+    _atmoRaum = name;
     _atmoStellen();
   }
 
@@ -327,17 +337,17 @@ class Klang {
 
   /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
   /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
-  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen'};
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_schneezug', 'atmo_hurrikan'};
 
   /// Was von draußen kommt und im Haus leiser wird.
-  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee'};
+  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste', 'atmo_morgen', 'atmo_moor', 'atmo_schnee', 'atmo_grabung', 'atmo_pool', 'atmo_sonntag'};
 
   double _imHaus = 1;
   double get _atmoLaut => atmosphaere * _unterStimme * (_vonDraussen.contains(_atmoName) ? _imHaus : 1);
 
   void _atmoStellen() {
     if (!_bereit) return;
-    final wunsch = !an.value ? null : (_grundGilt || _eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
+    final wunsch = !an.value ? null : _atmoRaum ?? (_grundGilt || _eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
     if (!an.value) _orteStellen(const Duration(milliseconds: 300));
     if (wunsch == _atmoName) return;
     final alt = _atmoGriff;

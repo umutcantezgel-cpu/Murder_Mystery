@@ -25,6 +25,10 @@ void main() {
       }
     }
     expect(kapitelKlang('siegel', Kapitelszene.erkunden).wechsel, contains('siegel_nacht'));
+    // Bei Tag klingt die Grabung anders, und der Nachtexpress steht.
+    expect(kapitelKlang('siegel', Kapitelszene.erkunden, tag: true).atmosphaere, 'atmo_grabung');
+    expect(kapitelKlang('siegel', Kapitelszene.erkunden).atmosphaere, 'atmo_wueste');
+    expect(kapitelKlang('nachtexpress', Kapitelszene.erkunden, kapitel: 'nachtexpress_04').atmosphaere, 'atmo_schneezug');
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     expect(kapitelKlang('siegel', Kapitelszene.erkunden).wechsel, isNot(contains('siegel_nacht')));
     for (final nr in ['', for (var i = 1; i <= 8; i++) '$i']) {
