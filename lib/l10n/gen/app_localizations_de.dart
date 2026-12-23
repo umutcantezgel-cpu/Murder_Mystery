@@ -6762,4 +6762,25 @@ class LDe extends L {
 
   @override
   String get pult_naechster => 'Nächster Schritt';
+
+  @override
+  String get notizbuch_alle => 'Alle';
+
+  @override
+  String get notizbuch_aussagen => 'Aussagen';
+
+  @override
+  String get notizbuch_funde => 'Funde';
+
+  @override
+  String get notizbuch_wuerfe => 'Würfe';
+
+  @override
+  String get notizbuch_filter =>
+      'Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.';
+
+  @override
+  String notizbuch_nichts(String name) {
+    return 'Zu $name steht hier noch nichts.';
+  }
 }

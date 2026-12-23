@@ -34,7 +34,10 @@ import 'package:mordakte/geraet/umzug_bild.dart';
 import 'package:mordakte/geraet/umzug_seite.dart';
 import 'package:mordakte/klang/aufnahmen.dart';
 import 'package:mordakte/klang/klangpult.dart';
+import 'package:mordakte/party/bildschirme/ermittlungsbogen.dart' show zeigeErmittlungsbogen;
+import 'package:mordakte/party/bildschirme/notizbuch.dart';
 import 'package:mordakte/party/kammer_laden.dart' show kammerInhaltLaden;
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
 import 'package:mordakte/recht/recht_seite.dart';
 import 'package:mordakte/ui/screens/profile_screen.dart';
 import 'package:mordakte_netz/io.dart' show PhoenixAttrappe;
@@ -44,7 +47,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/abend/online_hilfe.dart';
-import '../../test/party_widgets/hilfe.dart' show akteDaten;
+import '../../test/party_widgets/hilfe.dart' show akteDaten, neueSitzung, spieleBis;
 import '../../test/schriften.dart';
 
 const _geraete = {'handy': Size(390, 844), 'tablet': Size(820, 1180), 'pc': Size(1600, 900)};
@@ -304,6 +307,30 @@ void main() {
         ),
       )));
 
+      if (will('notizbuch') || will('bogen')) {
+        final s = neueSitzung(rollen: 6, solo: true);
+        spieleBis(s, PartyPhase.anklage);
+        Widget seite(Widget w) => AkteThema(akte: 'schlosskeller', child: w);
+        Future<void> tippe(Finder f) async {
+          await t.ensureVisible(f);
+          await t.pump();
+          await t.tap(f);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 600));
+        }
+
+        await bild('notizbuch', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)));
+        await bild('notizbuch-person', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)), vorher: () => tippe(find.byKey(ValueKey('notiz-person-${s.kernverdaechtige[1]}'))));
+        if (groesse.width < 1100) {
+          await bild('notizbuch-funde', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)), vorher: () => tippe(find.text('Funde')));
+          await bild('notizbuch-wuerfe', (_) => seite(NotizbuchSeite(key: UniqueKey(), sitzung: s)), vorher: () => tippe(find.text('Würfe')));
+        }
+        await bild('bogen', (_) => seite(Builder(builder: (c) => Center(child: MKnopf(text: 'auf', onPressed: () => zeigeErmittlungsbogen(c, s))))), vorher: () async {
+          await tippe(find.text('auf'));
+          if (s.bogenGestrichen.isEmpty) await tippe(find.byKey(ValueKey('bogen-name-${s.kernverdaechtige[2]}')));
+        });
+        await t.pumpWidget(const SizedBox());
+      }
       if (will('klangpult')) {
         final heft = (await t.runAsync(kammerInhaltLaden))!.erzaehlerheft;
         await t.runAsync(Aufnahmen.instanz.laden);

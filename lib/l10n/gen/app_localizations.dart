@@ -11442,6 +11442,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nächster Schritt'**
   String get pult_naechster;
+
+  /// Notizbuch: Filter über alle Personen
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get notizbuch_alle;
+
+  /// Notizbuch: Reiter mit den Antworten und Aussagen
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get notizbuch_aussagen;
+
+  /// Notizbuch: Reiter mit den Funden
+  ///
+  /// In de, this message translates to:
+  /// **'Funde'**
+  String get notizbuch_funde;
+
+  /// Notizbuch: Reiter mit dem Würfelprotokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Würfe'**
+  String get notizbuch_wuerfe;
+
+  /// Notizbuch: Hinweis über den Gesichtern zum Filtern
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.'**
+  String get notizbuch_filter;
+
+  /// Notizbuch: Mit gewählter Person gibt es in diesem Teil keinen Eintrag
+  ///
+  /// In de, this message translates to:
+  /// **'Zu {name} steht hier noch nichts.'**
+  String notizbuch_nichts(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

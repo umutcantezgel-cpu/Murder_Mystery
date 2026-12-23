@@ -6234,5 +6234,34 @@
   "pult_naechster": "Nächster Schritt",
   "@pult_naechster": {
     "description": "Klangpult: Knopf, der zum nächsten Schritt des Abends springt"
+  },
+  "notizbuch_alle": "Alle",
+  "@notizbuch_alle": {
+    "description": "Notizbuch: Filter über alle Personen"
+  },
+  "notizbuch_aussagen": "Aussagen",
+  "@notizbuch_aussagen": {
+    "description": "Notizbuch: Reiter mit den Antworten und Aussagen"
+  },
+  "notizbuch_funde": "Funde",
+  "@notizbuch_funde": {
+    "description": "Notizbuch: Reiter mit den Funden"
+  },
+  "notizbuch_wuerfe": "Würfe",
+  "@notizbuch_wuerfe": {
+    "description": "Notizbuch: Reiter mit dem Würfelprotokoll"
+  },
+  "notizbuch_filter": "Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.",
+  "@notizbuch_filter": {
+    "description": "Notizbuch: Hinweis über den Gesichtern zum Filtern"
+  },
+  "notizbuch_nichts": "Zu {name} steht hier noch nichts.",
+  "@notizbuch_nichts": {
+    "description": "Notizbuch: Mit gewählter Person gibt es in diesem Teil keinen Eintrag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

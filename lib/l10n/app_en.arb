@@ -1898,5 +1898,11 @@
   "karten_blatt_vorige": "Previous card",
   "karten_blatt_naechste": "Next card",
   "pult_reiter_ablauf": "Evening",
-  "pult_naechster": "Next step"
+  "pult_naechster": "Next step",
+  "notizbuch_alle": "All",
+  "notizbuch_aussagen": "Statements",
+  "notizbuch_funde": "Finds",
+  "notizbuch_wuerfe": "Rolls",
+  "notizbuch_filter": "Tap a face to read only what that person says or what concerns them.",
+  "notizbuch_nichts": "Nothing about {name} here yet."
 }

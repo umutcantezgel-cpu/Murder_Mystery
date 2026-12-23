@@ -391,7 +391,9 @@ void main() {
     final s = neueSitzung(rollen: 4, solo: true);
     spieleBis(s, PartyPhase.entscheidungen);
     await zeigen(t, KartenBildschirm(sitzung: s), 390, 1);
-    await tippen(t, s.ui('ui.karte.notizbuch'));
+    await t.tap(find.byIcon(Icons.menu_book_rounded).first);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
     expect(s.befragungsNotizen, isNotEmpty);
     expect(find.byType(BefragungsKarte), findsNWidgets(s.befragungsNotizen.length));
     expect(find.text(s.ui('ui.befragung.notizen')), findsOneWidget);
@@ -446,7 +448,9 @@ void main() {
     final gesprochen = [for (final k in s.spiel.bausteine) if (k.startsWith('npc.')) k];
     expect(gesprochen, containsAll(['npc.emine.1', 'npc.dilara.1', 'npc.enes.1']));
     await zeigen(t, KartenBildschirm(sitzung: s), 390, 1);
-    await tippen(t, s.ui('ui.karte.notizbuch'));
+    await t.tap(find.byIcon(Icons.menu_book_rounded).first);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
     expect(find.text(s.ui('ui.befragung.erzaehler_notizen')), findsOneWidget);
     for (final k in gesprochen) {
       expect(find.text(s.text(k)), findsOneWidget, reason: k);

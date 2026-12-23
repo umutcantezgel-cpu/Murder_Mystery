@@ -6736,4 +6736,25 @@ class LEn extends L {
 
   @override
   String get pult_naechster => 'Next step';
+
+  @override
+  String get notizbuch_alle => 'All';
+
+  @override
+  String get notizbuch_aussagen => 'Statements';
+
+  @override
+  String get notizbuch_funde => 'Finds';
+
+  @override
+  String get notizbuch_wuerfe => 'Rolls';
+
+  @override
+  String get notizbuch_filter =>
+      'Tap a face to read only what that person says or what concerns them.';
+
+  @override
+  String notizbuch_nichts(String name) {
+    return 'Nothing about $name here yet.';
+  }
 }
