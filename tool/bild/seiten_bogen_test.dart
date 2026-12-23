@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/abend/abend_halter.dart';
+import 'package:mordakte/abend/belohnung_seite.dart';
 import 'package:mordakte/abend/online/beitreten_seite.dart';
 import 'package:mordakte/abend/online/gast_seite.dart';
 import 'package:mordakte/abend/online/online_halter.dart';
@@ -228,6 +229,27 @@ void main() {
         await t.pumpWidget(const SizedBox());
       }
       await bild('deck', (_) => const DeckSeite(), vorher: () => warteAuf(karte));
+      for (final (name, auf) in [('zu', false), ('auf', true)]) {
+        abend.beende(AbendAbschluss(
+          abendId: 'bogen-$name',
+          endeName: 'Das Meister-Ende',
+          punkte: 4,
+          ergebnis: AbendErgebnis(akte: 'schlosskeller', salz: 'salz-$name', spielerId: 'gastgeber', rolle: 'fatma', pfad: 'A', anklageRichtig: true, ende: 'meister', tischFiguren: const {'fatma', 'ahmet', 'olli'}),
+        ));
+        await bild('belohnung-$name', (_) => const BelohnungSeite(), rollen: auf ? 260 : 0, vorher: () async {
+          final alle = find.text('Alle umdrehen');
+          await warteAuf(alle);
+          for (var i = 0; i < 8; i++) {
+            await t.pump(const Duration(milliseconds: 400));
+          }
+          if (!auf) return;
+          await t.ensureVisible(alle);
+          await t.tap(alle);
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+          await t.pump(const Duration(seconds: 1));
+        });
+      }
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 2));
     });
