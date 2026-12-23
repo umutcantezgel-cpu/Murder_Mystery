@@ -8036,6 +8036,29 @@ class LEn extends L {
   String get ermittlung_leerer_platz => 'Drop a note here';
 
   @override
+  String get ermittlung_liste => 'List';
+
+  @override
+  String get ermittlung_wand_gedanken => 'What it adds up to';
+
+  @override
+  String get ermittlung_wand_funde => 'Found';
+
+  @override
+  String get ermittlung_wand_frueher => 'From earlier chapters';
+
+  @override
+  String get ermittlung_wand_hilfe =>
+      'Pull a thread from pin to pin when two things together tell you something new.';
+
+  @override
+  String get ermittlung_faden_spannen => 'Pull a thread';
+
+  @override
+  String get ermittlung_faden_wohin =>
+      'Where does the thread lead? Tap the second card.';
+
+  @override
   String get gemeinsam_tut_liest => 'is listening';
 
   @override

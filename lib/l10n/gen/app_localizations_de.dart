@@ -8071,6 +8071,29 @@ class LDe extends L {
   String get ermittlung_leerer_platz => 'Notiz hierher';
 
   @override
+  String get ermittlung_liste => 'Liste';
+
+  @override
+  String get ermittlung_wand_gedanken => 'Was du daraus schließt';
+
+  @override
+  String get ermittlung_wand_funde => 'Gefunden';
+
+  @override
+  String get ermittlung_wand_frueher => 'Aus früheren Kapiteln';
+
+  @override
+  String get ermittlung_wand_hilfe =>
+      'Zieh einen Faden von Nadel zu Nadel, wenn zwei Dinge zusammen etwas Neues ergeben.';
+
+  @override
+  String get ermittlung_faden_spannen => 'Faden spannen';
+
+  @override
+  String get ermittlung_faden_wohin =>
+      'Wohin führt der Faden? Tipp die zweite Karte an.';
+
+  @override
   String get gemeinsam_tut_liest => 'hört gerade zu';
 
   @override

@@ -5,12 +5,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { starteBrowser } from '../e2e/browser.mjs';
+import * as satz from './satz.mjs';
 import * as zeichen from './zeichen.mjs';
 
 const repo = path.resolve(import.meta.dirname, '../..');
 const res = path.join(repo, 'android/app/src/main/res');
 const assets = path.join(repo, 'ios/Runner/Assets.xcassets');
-const schrift = (await fs.readFile(path.join(repo, 'assets/fonts/PlayfairDisplay-Variabel.ttf'))).toString('base64');
+const schriften = await satz.schriften();
 
 const browser = await starteBrowser();
 const seite = await browser.newPage();
@@ -19,20 +20,22 @@ const alsBild = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString(
 async function foto(html, breite, hoehe, datei, { durchsichtig = false } = {}) {
   await seite.setViewportSize({ width: breite, height: hoehe });
   await seite.setContent(`<style>
-    @font-face { font-family: Playfair; src: url(data:font/ttf;base64,${schrift}); font-weight: 400 900; }
+    ${schriften}
     html, body { margin: 0; width: ${breite}px; height: ${hoehe}px; overflow: hidden; }
     img { display: block; }
     </style>${html}`);
-  await seite.evaluate(() => document.fonts.ready);
+  await seite.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.decode()));
+  });
   await fs.mkdir(path.dirname(datei), { recursive: true });
   await seite.screenshot({ path: datei, omitBackground: durchsichtig });
   console.log(path.relative(repo, datei));
 }
 const quadrat = (svg, px, datei, wahl) => foto(`<img src="${alsBild(svg)}" width="${px}" height="${px}">`, px, px, datei, wahl);
 
-/// Der Schriftzug wie auf der Detektei: Playfair, gesperrt, Messing.
-const schriftzug = (px) => `<div style="font: 800 ${px}px Playfair; letter-spacing: ${px * 0.16}px; margin-right: ${-px * 0.16}px; line-height: 1.1;
-  background: linear-gradient(180deg, ${zeichen.farben.messingHell}, ${zeichen.farben.messingMitte}); -webkit-background-clip: text; color: transparent;">MORDAKTE</div>`;
+/// Der Schriftzug wie auf den Filmplakaten der Startseite.
+const schriftzug = (px) => `<div style="font: 850 ${px}px Plakat; line-height: 1; color: ${satz.papier}">MORDAKTE</div>`;
 
 // Android: altes Icon (48 dp) und die drei Ebenen des anpassbaren Icons (108 dp).
 const dichten = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
@@ -46,11 +49,11 @@ for (const [name, faktor] of Object.entries(dichten)) {
   await quadrat(zeichen.ebeneMonochrom(), ebene, path.join(res, `mipmap-${name}/ic_launcher_monochrome.png`), { durchsichtig: true });
 }
 // Startbild: ab Android 12 das Motiv im Kreis (288 dp, davon 192 sichtbar), davor Motiv mit Schriftzug.
-await quadrat(zeichen.ebeneVorn(), 288 * 3, path.join(res, 'drawable-xxhdpi/start_motiv.png'), { durchsichtig: true });
+await foto(`<img src="${alsBild(zeichen.motiv())}" width="${192 * 3}" height="${192 * 3}" style="margin: ${48 * 3}px">`, 288 * 3, 288 * 3, path.join(res, 'drawable-xxhdpi/start_motiv.png'), { durchsichtig: true });
 const start = (faktor) => `<div style="width: ${240 * faktor}px; height: ${250 * faktor}px; display: flex; flex-direction: column; align-items: center">
-  <img src="${alsBild(zeichen.motiv())}" width="${190 * faktor}" height="${190 * faktor}">${schriftzug(30 * faktor)}</div>`;
+  <img src="${alsBild(zeichen.motiv())}" width="${180 * faktor}" height="${180 * faktor}" style="margin-bottom: ${18 * faktor}px">${schriftzug(46 * faktor)}</div>`;
 await foto(start(3), 240 * 3, 250 * 3, path.join(res, 'drawable-xxhdpi/start_bild.png'), { durchsichtig: true });
-await foto(`<div style="display: flex; justify-content: center; align-items: center; height: 100%">${schriftzug(26 * 3)}</div>`, 200 * 3, 80 * 3, path.join(res, 'drawable-xxhdpi/start_schriftzug.png'), { durchsichtig: true });
+await foto(`<div style="display: flex; justify-content: center; align-items: center; height: 100%">${schriftzug(44 * 3)}</div>`, 200 * 3, 80 * 3, path.join(res, 'drawable-xxhdpi/start_schriftzug.png'), { durchsichtig: true });
 
 // iOS: ein Bild je Erscheinung (hell, dunkel, getönt), Xcode rechnet die Größen.
 const icon = path.join(assets, 'AppIcon.appiconset');
