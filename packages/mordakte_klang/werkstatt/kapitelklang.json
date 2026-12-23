@@ -63,5 +63,20 @@
   {"de": "zieht ein kalter Hauch durch den Kaminsaal.", "en": "drifts through the fireplace hall from the tower passage.", "klang": "szene_wind", "laut": 0.6, "halt": 1300},
   {"de": "Der dritte passt.", "en": "The third one fits.", "klang": "szene_klick", "laut": 0.9, "halt": 600},
   {"de": "Das Tor geht eine Handbreit auf", "en": "The gate opens by a hand’s breadth", "klang": "szene_quietschen", "laut": 0.5, "halt": 900}
+ ],
+ "schlosskeller_07": [
+  {"de": "Man hört einen Bleistift.", "en": "You can hear a pencil.", "klang": "feder", "laut": 0.9, "halt": 1000}
+ ],
+ "schlosskeller_08": [
+  {"de": "Draußen knirscht der Streuwagen vorbei.", "en": "Outside, the gritting lorry crunches past.", "klang": "fern_auto", "laut": 1, "halt": 1800},
+  {"de": "Es klopft.", "en": "There is a knock.", "klang": "klopfen", "laut": 0.6, "halt": 1000},
+  {"de": "Das Außentor schwingt auf.", "en": "The outer gate swings open.", "klang": "szene_quietschen", "laut": 0.6, "halt": 1100},
+  {"de": "Es klickt, es knarrt", "en": "It clicks, it creaks", "klang": "szene_klick", "laut": 0.9, "halt": 700},
+  {"de": "Es rauscht nur, hier unten.", "en": "Down here it only hisses.", "klang": "szene_funk", "laut": 0.35, "halt": 1300},
+  {"de": "Neunzehn Handys klingeln, brummen und singen durcheinander.", "en": "Nineteen phones ring, buzz and sing all at once.", "klang": "szene_klingel", "laut": 0.5, "halt": 1500}
+ ],
+ "schlosskeller_09": [
+  {"de": "Dein Handy klingelt.", "en": "Your phone rings.", "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "wie von einer Schere.", "en": "like scissors.", "klang": "szene_schere", "laut": 0.3, "halt": 1000}
  ]
 }
