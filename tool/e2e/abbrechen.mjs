@@ -137,8 +137,8 @@ try {
       }
     };
     const pruefeBildschirm = async titel => {
-      const leiste = button('abend_abbrechen');
-      await warteBis(async () => await leiste.count() === 1 && await leiste.isVisible(), `${titel}: „${text('abend_abbrechen')}“ sichtbar`);
+      const leiste = button('abend_pause');
+      await warteBis(async () => await leiste.count() === 1 && await leiste.isVisible(), `${titel}: „${text('abend_pause')}“ sichtbar`);
       await pruefeTexte(titel);
     };
     // Das Würfelergebnis steht als Rechnung „2W6: …“ auf dem Bildschirm.
@@ -201,12 +201,12 @@ try {
     stage = `${width} px · Browser-Zurück`;
     // Die Karteikarte benennt ihre Route mit dem Titel (Semantik-Label für Bildschirmleser), der
     // Titel steht dann nicht noch einmal als Text im Baum.
-    const titel = page.getByLabel(text('abend_abbrechen_titel'), { exact: true }).or(page.getByText(text('abend_abbrechen_titel'), { exact: true }));
+    const titel = page.getByText(text('abend_pause_text_solo'), { exact: true });
+    const rueckfrage = page.getByText(text('abend_abbrechen_text'), { exact: true });
     const verlauf = () => page.evaluate(() => ({ len: history.length, hash: location.hash }));
     const vorZurueck = await verlauf();
     await page.evaluate(() => history.back());
     await titel.first().waitFor({ state: 'visible', timeout: 30000 });
-    await page.getByText(text('abend_abbrechen_text'), { exact: true }).waitFor({ state: 'visible', timeout: 30000 });
     await page.getByRole('button', { name: text('abend_abbrechen_nein'), exact: true }).waitFor({ state: 'visible', timeout: 30000 });
     await photo('abbrechen-dialog');
 
@@ -224,17 +224,19 @@ try {
     };
     await weiterspielen('Browser-Zurück', vorZurueck);
 
-    // Abbrechen über die Leiste → Weiterspielen: auch dieser Weg darf den Verlauf nicht verlängern.
-    stage = `${width} px · Leiste: Abbrechen`;
+    // Pause über die Leiste → Weiterspielen: auch dieser Weg darf den Verlauf nicht verlängern.
+    stage = `${width} px · Leiste: Pause`;
     const vorLeiste = await verlauf();
-    await click('abend_abbrechen');
+    await click('abend_pause');
     await titel.first().waitFor({ state: 'visible', timeout: 30000 });
     await weiterspielen('Leiste', vorLeiste);
 
-    // Abbrechen → Ja → Detektei.
+    // Pause → Abbrechen → Ja → Detektei.
     stage = `${width} px · Rückfrage bestätigen`;
-    await click('abend_abbrechen');
+    await click('abend_pause');
     await titel.first().waitFor({ state: 'visible', timeout: 30000 });
+    await tippeRueckfrage(text('abend_abbrechen'));
+    await rueckfrage.first().waitFor({ state: 'visible', timeout: 30000 });
     await tippeRueckfrage(text('abend_abbrechen_ja'));
 
     // Ergebnis: Detektei sichtbar, Rückfrage weg.
@@ -242,7 +244,7 @@ try {
     await warteBis(async () => await button('detektei_neuer_abend').count() === 1, 'Detektei mit „Neuer Abend“');
     await button('detektei_neuer_abend').waitFor({ state: 'visible', timeout: 30000 });
     assert.equal(await titel.count(), 0, 'Die Rückfrage ist nach dem Abbruch noch offen');
-    assert.equal(await button('abend_abbrechen').count(), 0, 'Die Abend-Leiste ist nach dem Abbruch noch da');
+    assert.equal(await button('abend_pause').count(), 0, 'Die Abend-Leiste ist nach dem Abbruch noch da');
     assert.equal(errors.filter(e => e.startsWith(`${width} px`)).length, 0, `Konsole oder fremde Anfragen bei ${width} px: ${errors.join(' | ')}`);
     console.log(`ABBRECHEN OK · ${width} px · Leiste in Rollenphase, Würfeltafel und nach Probewurf · Weiterspielen · Browser-Zurück · Ja → Detektei`);
     await page.close();

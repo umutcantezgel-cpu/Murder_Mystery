@@ -2140,6 +2140,20 @@ class LDe extends L {
   String get abend_start => 'Abend beginnen';
 
   @override
+  String get abend_pause => 'Pause';
+
+  @override
+  String get abend_pause_text =>
+      'Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.';
+
+  @override
+  String get abend_pause_text_solo =>
+      'Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.';
+
+  @override
+  String get abend_pause_verlassen => 'Später weiterspielen';
+
+  @override
   String get abend_abbrechen => 'Abend abbrechen';
 
   @override
@@ -5031,6 +5045,9 @@ class LDe extends L {
 
   @override
   String get rechner_taste_zurueck => 'zurück';
+
+  @override
+  String get rechner_taste_pause => 'Pause im Abend';
 
   @override
   String get rechner_taste_laufen => 'laufen';

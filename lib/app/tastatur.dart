@@ -60,6 +60,7 @@ class _TastaturState extends State<Tastatur> {
     SingleActivator(LogicalKeyboardKey.enter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.numpadEnter, includeRepeats: false): _DrueckenIntent(),
     SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false): MZurueckIntent(),
+    SingleActivator(LogicalKeyboardKey.pause, includeRepeats: false): MPauseIntent(),
     SingleActivator(LogicalKeyboardKey.pageUp): _SeiteIntent(-0.8),
     SingleActivator(LogicalKeyboardKey.pageDown): _SeiteIntent(0.8),
   };
@@ -173,6 +174,14 @@ class _TastaturState extends State<Tastatur> {
     MFokus.hauptknopf(jetzt is FocusScopeNode ? jetzt : jetzt.enclosingScope ?? jetzt)?.requestFocus();
   }
 
+  void _zurueck() {
+    if (_imTextfeld && !Eingabe.pad.value) {
+      primaryFocus?.unfocus();
+    } else {
+      unawaited(widget.zurueck());
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Shortcuts(
         shortcuts: _tasten,
@@ -180,16 +189,8 @@ class _TastaturState extends State<Tastatur> {
           actions: {
             _PfeilIntent: _Pfeil(_gehe),
             _DrueckenIntent: _Druecken(_druecke),
-            MZurueckIntent: CallbackAction<MZurueckIntent>(
-              onInvoke: (_) {
-                if (_imTextfeld && !Eingabe.pad.value) {
-                  primaryFocus?.unfocus();
-                } else {
-                  unawaited(widget.zurueck());
-                }
-                return null;
-              },
-            ),
+            MZurueckIntent: CallbackAction<MZurueckIntent>(onInvoke: (_) => _zurueck()),
+            MPauseIntent: CallbackAction<MPauseIntent>(onInvoke: (_) => _zurueck()),
             _SeiteIntent: CallbackAction<_SeiteIntent>(
               onInvoke: (i) {
                 final ort = primaryFocus?.context;

@@ -238,13 +238,30 @@ void main() {
     state.dispose();
   });
 
+  testWidgets('„Später weiterspielen“ behält den Stand, die Detektei setzt ihn fort', (tester) async {
+    final state = await _oeffnen(tester, Routes.abendNeu);
+    await _soloAbend(tester);
+    await tester.tap(find.text('Pause'));
+    await _warten(tester, bis: find.byType(MKarteikartenDialog));
+    await tester.tap(find.text('Später weiterspielen'));
+    await _warten(tester, bis: find.byType(DetekteiSeite));
+    expect(await _ablage(tester), isNotNull);
+    await _tippen(tester, 'Abend fortsetzen', bis: find.byType(AbendSeite));
+    expect(_halter(tester).laeuft, isTrue);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
   testWidgets('Abbrechen löscht den Stand; ein kaputter Stand führt in die Detektei', (tester) async {
     var state = await _oeffnen(tester, Routes.abendNeu);
     await _soloAbend(tester);
     expect(await _ablage(tester), isNotNull);
-    await tester.tap(find.text('Abend abbrechen'));
+    await tester.tap(find.text('Pause'));
     await _warten(tester, bis: find.byType(MKarteikartenDialog));
-    await tester.tap(find.descendant(of: find.byType(MKarteikartenDialog), matching: find.text('Abend abbrechen')));
+    await tester.tap(find.text('Abend abbrechen'));
+    await _warten(tester, bis: find.text('Abend abbrechen?'));
+    await tester.tap(find.text('Abend abbrechen').last);
     await _warten(tester, bis: find.byType(DetekteiSeite));
     expect(await _ablage(tester), isNull, reason: 'Abgebrochen ist abgebrochen');
     expect(find.text('Abend fortsetzen'), findsNothing);

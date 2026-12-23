@@ -3771,6 +3771,30 @@ abstract class L {
   /// **'Abend beginnen'**
   String get abend_start;
 
+  /// Knopf in der Leiste über dem Abend und Titel der Pausenkarte
+  ///
+  /// In de, this message translates to:
+  /// **'Pause'**
+  String get abend_pause;
+
+  /// Pausenkarte, reihum an einem Gerät
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.'**
+  String get abend_pause_text;
+
+  /// Pausenkarte, Solo-Abend
+  ///
+  /// In de, this message translates to:
+  /// **'Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.'**
+  String get abend_pause_text_solo;
+
+  /// Knopf der Pausenkarte: zurück zur Detektei, der Abend bleibt gespeichert
+  ///
+  /// In de, this message translates to:
+  /// **'Später weiterspielen'**
+  String get abend_pause_verlassen;
+
   /// No description provided for @abend_abbrechen.
   ///
   /// In de, this message translates to:
@@ -8690,6 +8714,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'zurück'**
   String get rechner_taste_zurueck;
+
+  /// Wirkung der Pause-Taste und von Start am Controller
+  ///
+  /// In de, this message translates to:
+  /// **'Pause im Abend'**
+  String get rechner_taste_pause;
 
   /// Tastenliste
   ///

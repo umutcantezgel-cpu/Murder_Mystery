@@ -1,6 +1,6 @@
 // Assistent für einen neuen Abend (/abend/neu): „Weiter“ erst nach einer Spielweise,
 // Solo- und Reihum-Abend bis in die Rollenphase, gesperrte Spielweise, /abend ohne Abend,
-// Zurück-Taste im Assistenten, „Abend abbrechen“ mit Rückfrage auf dem Solo-Abend.
+// Zurück-Taste im Assistenten, Pause mit „Weiterspielen“ und „Abend abbrechen“ auf dem Solo-Abend.
 // „Zum Drucken“ (E17) richtet keinen Abend ein: Der Startknopf „Zur Druckmappe“ öffnet
 // die Druckmappe der Akte.
 import 'dart:convert';
@@ -745,7 +745,7 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Solo-Abend: „Abend abbrechen“ fragt nach und führt nach Ja in die Detektei', (tester) async {
+  testWidgets('Solo-Abend: Aus der Pause geht es weiter oder nach „Abend abbrechen“ und Ja in die Detektei', (tester) async {
     final state = await oeffnen(tester);
     await bisZumStart(tester, 'Solo mit Bots');
     await tippen(tester, 'Abend beginnen');
@@ -753,9 +753,9 @@ void main() {
     final halter = tester.element(find.byType(AbendSeite)).read<AbendHalter>();
     expect(halter.laeuft, isTrue);
 
-    await tester.tap(find.text('Abend abbrechen'));
+    await tester.tap(find.text('Pause'));
     await warten(tester, bis: find.byType(MKarteikartenDialog));
-    expect(find.text('Abend abbrechen?'), findsOneWidget, reason: 'Die Rückfrage');
+    expect(find.text('Später weiterspielen'), findsOneWidget, reason: 'Die Pausenkarte');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Vor der Antwort bleibt der Abend stehen');
 
     await tippen(tester, 'Weiterspielen');
@@ -768,9 +768,11 @@ void main() {
       reason: 'Weiterspielen navigiert nicht: die Adresse bleibt die des Abends',
     );
 
-    await tester.tap(find.text('Abend abbrechen'));
+    await tester.tap(find.text('Pause'));
     await warten(tester, bis: find.byType(MKarteikartenDialog));
-    await tester.tap(find.descendant(of: find.byType(MKarteikartenDialog), matching: find.text('Abend abbrechen')));
+    await tester.tap(find.text('Abend abbrechen'));
+    await warten(tester, bis: find.text('Abend abbrechen?'));
+    await tester.tap(find.text('Abend abbrechen').last);
     await warten(tester, bis: find.byType(DetekteiSeite));
     expect(find.byType(DetekteiSeite), findsOneWidget, reason: 'Nach Ja geht es in die Detektei');
     expect(find.byType(AbendSeite), findsNothing);
@@ -802,13 +804,13 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Android-Zurück auf dem Solo-Abend fragt ebenso nach', (tester) async {
+  testWidgets('Android-Zurück auf dem Solo-Abend macht Pause', (tester) async {
     final state = await oeffnen(tester);
     await bisZumStart(tester, 'Solo mit Bots');
     await tippen(tester, 'Abend beginnen');
     await tester.binding.handlePopRoute();
     await warten(tester, bis: find.byType(MKarteikartenDialog));
-    expect(find.text('Abend abbrechen?'), findsOneWidget);
+    expect(find.text('Später weiterspielen'), findsOneWidget);
     await tippen(tester, 'Weiterspielen');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Die App bleibt auf dem Abend');
     expect(
