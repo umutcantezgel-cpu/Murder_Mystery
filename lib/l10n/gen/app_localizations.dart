@@ -8131,6 +8131,18 @@ abstract class L {
   /// **'Zurück'**
   String get wand_zurueck;
 
+  /// No description provided for @runde_an_den_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Tisch'**
+  String get runde_an_den_tisch;
+
+  /// No description provided for @runde_erzaehler_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzähler nochmal'**
+  String get runde_erzaehler_nochmal;
+
   /// Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen
   ///
   /// In de, this message translates to:

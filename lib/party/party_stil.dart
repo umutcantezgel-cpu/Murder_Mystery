@@ -72,22 +72,35 @@ class PartyRahmen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MRahmen(
-      marke: marke,
-      titel: titel,
-      untertitel: untertitel,
-      aktionen: _mitHinweis(context, aktionen),
-      scroll: scroll,
-      linkeSpalte: linkeSpalte,
-      buehne: buehne,
-      weit: weit,
-      child: child,
-    );
+    marke: marke,
+    titel: titel,
+    untertitel: untertitel,
+    aktionen: _mitHinweis(context, aktionen),
+    scroll: scroll,
+    linkeSpalte: linkeSpalte,
+    buehne: buehne,
+    weit: weit,
+    child: child,
+  );
 }
 
 /// Eine Filmszene des Abends ([MFilmszene]): wie [PartyRahmen] mit dem Satz im Fuß, dazu oben der
 /// Verlauf der Nacht. [offen] lässt mehr oder weniger von der Kulisse sehen.
 class PartySzene extends StatelessWidget {
-  const PartySzene({super.key, this.bild, this.figuren, this.marke, this.titel, required this.text, this.aktionen = const [], this.onTippen, this.textBreite = 860, this.kulisse = 1, this.offen = 0.9, this.figurenTippbar = false});
+  const PartySzene({
+    super.key,
+    this.bild,
+    this.figuren,
+    this.marke,
+    this.titel,
+    required this.text,
+    this.aktionen = const [],
+    this.onTippen,
+    this.textBreite = 860,
+    this.kulisse = 1,
+    this.offen = 0.9,
+    this.figurenTippbar = false,
+  });
 
   final Widget? bild;
   final Widget? figuren;
@@ -105,21 +118,47 @@ class PartySzene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MKulisse(
-        bild: kulisse,
-        offen: offen,
-        child: MFilmszene(
-          bild: bild,
-          figuren: figuren,
-          marke: marke,
-          titel: titel,
-          oben: MRahmenBeilage.streifenVon(context),
-          text: text,
-          aktionen: _mitHinweis(context, aktionen),
-          onTippen: onTippen,
-          textBreite: textBreite,
-          figurenTippbar: figurenTippbar,
+    bild: kulisse,
+    offen: offen,
+    child: MFilmszene(
+      bild: bild,
+      figuren: figuren,
+      marke: marke,
+      titel: titel,
+      oben: MRahmenBeilage.streifenVon(context),
+      text: text,
+      aktionen: _mitHinweis(context, aktionen),
+      onTippen: onTippen,
+      textBreite: textBreite,
+      figurenTippbar: figurenTippbar,
+    ),
+  );
+}
+
+/// Überschrift eines Abschnitts mitten auf einer Seite, darunter leise der [hinweis].
+class Abschnittstitel extends StatelessWidget {
+  const Abschnittstitel(this.titel, {super.key, this.hinweis});
+
+  final String titel;
+  final String? hinweis;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: MMass.s16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const MSignalstrich(),
+        const SizedBox(height: MMass.s8),
+        Semantics(
+          header: true,
+          child: MGanzeWorte(titel, stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 34 : 27, height: 1.08)),
         ),
-      );
+        if (hinweis case final h?) ...[const SizedBox(height: MMass.s4), Text(h, style: context.schrift.leise)],
+      ],
+    ),
+  );
 }
 
 /// Eine eigene Zeile vor den Knöpfen: Sie erklärt, warum „Weiter“ hier ruht.
@@ -172,14 +211,8 @@ class PartyKnopf extends StatelessWidget implements RahmenKnopf {
   bool get gesperrt => onPressed == null;
 
   @override
-  Widget build(BuildContext context) => MKnopf(
-        text: text,
-        onPressed: onPressed,
-        art: haupt ? MKnopfArt.haupt : MKnopfArt.zweit,
-        icon: icon,
-        ganzeWorte: ganzeWorte,
-        semantik: semantik,
-      );
+  Widget build(BuildContext context) =>
+      MKnopf(text: text, onPressed: onPressed, art: haupt ? MKnopfArt.haupt : MKnopfArt.zweit, icon: icon, ganzeWorte: ganzeWorte, semantik: semantik);
 }
 
 /// Tafel: Fläche für zusammengehörige Inhalte. Dünner Mantel um [MTafel].
@@ -204,11 +237,15 @@ class FarbPunkt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: groesse,
-        height: groesse,
-        // Heller Rand, damit auch sehr dunkle Farbcodes auf dem dunklen Grund sichtbar sind (B7).
-        decoration: BoxDecoration(color: farbe, shape: BoxShape.circle, border: Border.all(color: Keller.papierGedaempft, width: 1.5)),
-      );
+    width: groesse,
+    height: groesse,
+    // Heller Rand, damit auch sehr dunkle Farbcodes auf dem dunklen Grund sichtbar sind (B7).
+    decoration: BoxDecoration(
+      color: farbe,
+      shape: BoxShape.circle,
+      border: Border.all(color: Keller.papierGedaempft, width: 1.5),
+    ),
+  );
 }
 
 /// Farben und Schriften des Themas: in einer Akte mit deren Akzent (Kerzenorange,

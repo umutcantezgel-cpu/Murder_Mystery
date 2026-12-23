@@ -4771,6 +4771,12 @@ class LDe extends L {
   String get wand_zurueck => 'Zurück';
 
   @override
+  String get runde_an_den_tisch => 'An den Tisch';
+
+  @override
+  String get runde_erzaehler_nochmal => 'Erzähler nochmal';
+
+  @override
   String get pinnwand_hinweis =>
       'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.';
 

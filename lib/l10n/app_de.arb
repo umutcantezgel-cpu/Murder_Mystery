@@ -3686,6 +3686,8 @@
   "anklage_vortreten": "Die Verdächtigen ansehen",
   "aufloesung_alle": "Alle auf einen Blick",
   "wand_zurueck": "Zurück",
+  "runde_an_den_tisch": "An den Tisch",
+  "runde_erzaehler_nochmal": "Erzähler nochmal",
   "pinnwand_hinweis": "Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.",
   "@pinnwand_hinweis": {
     "description": "Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen"

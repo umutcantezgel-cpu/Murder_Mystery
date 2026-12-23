@@ -4755,6 +4755,12 @@ class LEn extends L {
   String get wand_zurueck => 'Back';
 
   @override
+  String get runde_an_den_tisch => 'To the table';
+
+  @override
+  String get runde_erzaehler_nochmal => 'Narrator again';
+
+  @override
   String get pinnwand_hinweis =>
       'A thread leads to everyone named on the note. It is not a verdict.';
 
