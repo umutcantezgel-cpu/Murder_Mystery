@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/game_view.dart';
 import '../game/szenen_erweiterung.dart' show SzenenUmgebung;
+import '../klang/tat_ton.dart';
 import '../stil/mappe/abend2_bausteine.dart';
 import '../stil/stil.dart';
 import 'karte_session.dart';
@@ -27,6 +28,7 @@ class RueckblendeAnsicht extends StatefulWidget {
 class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
   /// Nur bei Akten mit Simulation; sonst erzählt [RueckblendeText] die Rückblende.
   PartyKartenSession? _session;
+  TatTon? _ton;
 
   @override
   void initState() {
@@ -39,6 +41,7 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
     }
     final session = _session = PartyKartenSession(widget.sitzung, rueckblendeModus: true, zeitraffer: widget.sitzung.zeitraffer);
     session.fertig.addListener(_fertig);
+    _ton = TatTon(session.zeit, widget.sitzung.rueckblende.ablauf.matrix.ereignisse);
   }
 
   void _fertig() {
@@ -47,6 +50,7 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
 
   @override
   void dispose() {
+    _ton?.dispose();
     _session?.fertig.removeListener(_fertig);
     _session?.dispose();
     super.dispose();

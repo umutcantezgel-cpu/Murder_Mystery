@@ -1,9 +1,9 @@
 """Kleines Hörspiel aus den fertigen Aufnahmen einer Akte, etwa für Hörprobe und Netzauftritt.
 
-    python hoerspiel.py ravensmoor probe.mp3 donner1 intro.start tuer1 gespraech.gaertner.silas_erstes.a
+    python hoerspiel.py ravensmoor probe.mp3 [--sprache=en] donner1 intro.start tuer1 gespraech.gaertner.silas_erstes.a
 
 Jedes Wort ist ein Geräusch (assets/klang/<name>.ogg) oder ein gesprochener
-Text (assets/klang/stimme/<akte>/<kennung>.ogg). Sie folgen aufeinander, die
+Text (assets/klang/stimme/<akte>/<kennung>.ogg, Englisch unter stimme/en/). Sie folgen aufeinander, die
 Musik der Akte und ihre Atmosphäre laufen darunter und machen der Stimme Platz.
 Eine Zahl ist eine Pause in Sekunden, Musik allein.
 """
@@ -39,7 +39,7 @@ def schleife(x, laenge):
     return np.tile(x, (laenge // len(x) + 1, 1))[:laenge]
 
 
-def mische(akte, ziel, folge, rate='160k'):
+def mische(akte, ziel, folge, rate='160k', sprache='de'):
     """[folge]: Wörter wie in der Befehlszeile oder Pfade zu fertigen Aufnahmen."""
     zeit, stimmen, effekte = AUFTAKT, [], []
     for wort in folge:
@@ -53,7 +53,7 @@ def mische(akte, ziel, folge, rate='160k'):
             effekte.append((zeit, lies(KLANG / f'{wort}.ogg')))
             zeit += 0.7
         else:
-            x = lies(KLANG / f'stimme/{akte}/{wort.replace(".", "-")}.ogg')
+            x = lies(KLANG / f'stimme/{akte if sprache == "de" else f"{sprache}/{akte}"}/{wort.replace(".", "-")}.ogg')
             stimmen.append((zeit, x))
             zeit += len(x) / RATE + 0.45
     laenge = int((zeit + AUSKLANG) * RATE)
@@ -78,4 +78,6 @@ def mische(akte, ziel, folge, rate='160k'):
 
 
 if __name__ == '__main__':
-    mische(sys.argv[1], Path(sys.argv[2]), sys.argv[3:])
+    akte, ziel, *folge = sys.argv[1:]
+    sprache = folge.pop(0).split('=')[1] if folge[0].startswith('--sprache=') else 'de'
+    mische(akte, Path(ziel), folge, sprache=sprache)

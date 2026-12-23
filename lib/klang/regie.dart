@@ -297,7 +297,7 @@ class Musikregie {
     if (zeitansage) {
       final ansage = zeitansageFuer(vorher, sekunde);
       // Am Ende redet er erst nach dem Wecker.
-      if (ansage != null) unawaited(Klang.instanz.ansage('$ansage${1 + _wuerfel.nextInt(2)}', nach: Duration(milliseconds: ansage == 'um' ? 1800 : 0)));
+      if (ansage != null) unawaited(Klang.instanz.ansage('$ansage${1 + _wuerfel.nextInt(2)}', nach: Duration(milliseconds: ansage == 'um' ? 2600 : 0)));
     }
     if (sekunde > 10) return;
     if (sekunde > 0) {

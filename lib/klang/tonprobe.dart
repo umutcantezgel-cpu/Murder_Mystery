@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../l10n/lookup.dart';
+import '../stil/stil.dart';
 import 'aufnahmen.dart';
 import 'klang.dart';
 import 'klang_knopf.dart';
@@ -56,12 +57,15 @@ class _TonprobeKnopfState extends State<TonprobeKnopf> {
           final datei = Aufnahmen.instanz.ansage('tonprobe');
           if (!an || datei == null) return const SizedBox.shrink();
           final l = L.of(context);
-          return Align(
-            alignment: Alignment.centerLeft,
-            child: KlangKnopf(
-              bild: _laeuft ? Icons.stop_rounded : Icons.record_voice_over_outlined,
-              text: _laeuft ? l.aussage_halt : l.tonprobe_hoeren,
-              onPressed: _laeuft ? Klang.instanz.aufnahmeStopp : () => unawaited(_spiele(datei)),
+          return Padding(
+            padding: const EdgeInsets.only(top: MMass.s8),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: KlangKnopf(
+                bild: _laeuft ? Icons.stop_rounded : Icons.record_voice_over_outlined,
+                text: _laeuft ? l.aussage_halt : l.tonprobe_hoeren,
+                onPressed: _laeuft ? Klang.instanz.aufnahmeStopp : () => unawaited(_spiele(datei)),
+              ),
             ),
           );
         },
