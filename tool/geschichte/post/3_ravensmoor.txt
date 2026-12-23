@@ -96,6 +96,34 @@ Darunter steht „Mittwoch?“, auch durchgestrichen. So geht es weiter. Walter 
 = Compare the till book with the tram logbook. Both write about the same gloves.
 ! Frau Nowak tropft auf die Bonbons, und Frau Nowak trägt die roten Handschuhe. Die Kinder waren mit Absicht nass.
 = Mrs. Nowak drips on the sweets, and Mrs. Nowak wears the red gloves. The children were wet on purpose.
++raetsel eistruhe art=handgriff
+# Hinter der Eistruhe
+= Behind the ice-cream freezer
+Jakob Stein nickt. Das heißt: Du darfst nachsehen.
+= Jakob Stein nods. That means: go ahead and look.
+$ handgriff: "nahaufnahme"
+$ grund: "fliesen"
+++ding was=zeitung x=22 y=28 gross=1.4 dreh=8
+Der Stadtanzeiger, jeden Tag einer, nie verkauft. Auf jedem steht oben mit Bleistift: „N.“
+= The local paper, one for every day, never sold. Each has a pencilled “N.” at the top.
+++ding was=tuch x=66 y=56 gross=1.5 farbe=7a8a6a lose=ja ueber=nowak_handschuh
+Ein Handtuch, warm von der Heizung. Es wird jeden Morgen frisch hingelegt.
+= A towel, warm from the radiator. A fresh one is put out every morning.
+++fund nowak_handschuh was=handschuh x=66 y=58 gross=1.2 farbe=b0302a
+# Ein roter Handschuh
+= A red glove
+Trocken, gebügelt und mit einer Wäscheklammer an einem Zettel: „Lag am neunten Oktober vor dem Fenster. Er tropft nicht mehr.“
+= Dry, ironed, and pegged to a note: “Was lying outside the window on the ninth of October. It has stopped dripping.”
+++fund anhaenger was=zettel x=30 y=74 gross=1.0 sicht=lupe
+# Der Anhänger am Schirm
+= The tag on the umbrella
+Unter den fünfzig Tagen steht ganz klein ein Satz: „Ich könnte auch vor acht reden. Wenn es sein muss.“
+= Below the fifty days there is one very small sentence: “I could talk before eight, too. If I had to.”
+++ende
+Du sagst Danke. Es ist sieben Uhr vierzig. Jakob Stein nickt, und dann sagt er: „Bitte.“ Danach muss er sich setzen.
+= You say thank you. It’s twenty to eight. Jakob Stein nods, and then he says: “You’re welcome.” After that he has to sit down.
+! Ein Schirm, ein Handtuch und ein gebügelter Handschuh. So sieht es aus, wenn jemand nichts sagt.
+= An umbrella, a towel, and an ironed glove. That’s what it looks like when somebody doesn’t say anything.
 +schritt loesung=1
 # Was stand auf der Hälfte, die Frau Nowak gelesen hat?
 = What did the half say that Mrs. Nowak read?
@@ -250,6 +278,30 @@ Vier Frauen stehen auf der Liste für die Weihnachtsfeier. Die Leiterin fragt je
 = Put the ticket next to the booking form and compare the times.
 ! Um neun fährt ihr Bus. Um zehn legt die Fähre an. Sie hätten sich um eine Stunde verpasst.
 = Her coach leaves at nine. The ferry docks at ten. They would have missed each other by an hour.
++raetsel eine_stunde art=reihe
+# Eine Stunde zu wenig
+= One hour short
+So würde es laufen, wenn Walter hierbliebe. Leg die Zettel nach der Zeit.
+= This is what would happen if Walter stayed here. Put the notes in order of time.
+++teile
+Am Freitag schließt das Reisebüro
+= On Friday the travel agency closes
+Am dreiundzwanzigsten legt abends die Fähre ab
+= On the evening of the twenty-third the ferry sets off
+Um neun fährt der Bus ins Allgäu
+= At nine the coach leaves for the Alps
+Um zehn legt die Fähre an
+= At ten the ferry docks
+Drei Leute klingeln, und niemand macht auf
+= Three people ring the bell, and nobody opens the door
+Am Abend spielt jemand Blockflöte
+= In the evening somebody plays the recorder
+? Freitag kommt vor allem anderen.
+= Friday comes before everything else.
+? Der Bus ist eine Stunde schneller als die Fähre.
+= The coach is one hour ahead of the ferry.
+! Walter sieht sich die Reihe an. Dann nimmt er den ersten Zettel ab und steckt ihn ein. „Dann eben vorher“, sagt er.
+= Walter looks at the row. Then he takes down the first note and puts it in his pocket. “Before that, then,” he says.
 +schritt loesung=2
 # Bis wann muss Walter bei ihr sein?
 = When does Walter have to reach her by?
@@ -389,6 +441,18 @@ Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise
 = Which dog can do sums and eats only crusts? His family bakes bread.
 ! Braun, klein, gut in Mathe. Seit August wohnt er am Bahnhof und hat die Fahrpläne im Griff.
 = Brown, small, good at maths. He has been living at the station since August and has the timetables under control.
++raetsel hundetor art=schloss
+# Krümel kennt die Nummer
+= Crumb knows the number
+Am Tor vom Stationsvorsteher hängt ein Zahlenschloss. Krümel bellt dir vor: erst drei mal drei, dann zwei und zwei, dann sieben weniger eins.
+= There’s a combination lock on the stationmaster’s gate. Crumb barks it out for you: first three times three, then two plus two, then seven minus one.
+$ loesung: "946"
+? Drei mal drei. Zähl mit, er bellt sehr deutlich.
+= Three times three. Count along, he barks very clearly.
+? Neun, vier und sechs.
+= Nine, four, and six.
+! Das Tor geht auf. Krümel sieht dich an, als hättest du lange gebraucht. Dann riecht er an deiner Tasche, in der Belas Bild steckt, und wird ganz still.
+= The gate opens. Crumb looks at you as if that took you a while. Then he sniffs at your pocket, the one with Bela’s picture in it, and goes very quiet.
 +schritt loesung=1
 # Was wollte K. Roth den Eltern wirklich sagen?
 = What did K. Roth really want to tell the parents?
@@ -515,6 +579,39 @@ Die Lehrerin schreibt hinter jeden Namen, was er schon kann.
 = He cancelled the trip that same day. The card goes on with “without you”.
 ! Nie wieder Italien. Drei Worte. Da bricht einem mehr als der Fuß.
 = Never again Italy. Three words. That breaks more than your foot.
++raetsel vokabeln art=zuordnen
+# Horsts Hausaufgaben
+= Horst’s homework
+Er hat nur gelernt, was er wirklich braucht. Verbinde die Wörter.
+= He only learned the words he really needs. Connect them.
+++links
+il lago
+= il lago
+il cucchiaio
+= il cucchiaio
+il tavolo
+= il tavolo
+ancora
+= ancora
+insieme
+= insieme
+++rechts
+der See
+= the lake
+der Löffel
+= the spoon
+der Tisch
+= the table
+noch einmal
+= once more
+zusammen
+= together
+? Luigi stellt jeden Abend zwei „cucchiai“ hin.
+= Luigi puts out two “cucchiai” every evening.
+? „Insieme“ ist das, was die beiden gerade nicht sind.
+= “Insieme” is what those two aren’t at the moment.
+! Fünf Wörter, und damit kommt man durch ganz Italien. Hinter „insieme“ hat Horst ein kleines Ruderboot gemalt.
+= Five words, and they’ll get you all the way across Italy. After “insieme” Horst has drawn a little rowing boat.
 +schritt loesung=1
 # Warum hat auch Ursel wieder abgesagt?
 = Why did Ursel cancel as well?
@@ -641,6 +738,30 @@ Die Figuren stehen mitten im Spiel. An der Wand hängen vierzig Postkarten in ei
 = The two of them signed a rule for that very thing.
 ! Ehrlich und in einem Satz. Genau so sah es aus. Also hat er die Regel geachtet und nicht nachgefragt.
 = Honestly and in one sentence. That is exactly what it looked like. So he respected the rule and didn’t ask.
++raetsel postkarten art=reihe
+# Vierzehn Jahre in sechs Karten
+= Fourteen years in six cards
+Ein feuchter Fleck hat die Nummern verwischt. Häng die Karten wieder in die richtige Reihenfolge.
+= A damp patch has smudged the numbers. Hang the cards back up in the right order.
+++teile
+Bauer vor. Mir geht es gut.
+= Pawn forward. I’m fine.
+Läufer schräg. Anna sagt, du schummelst.
+= Bishop across. Anna says you’re cheating.
+Springer zurück. Anna ist gestorben.
+= Knight back. Anna has died.
+Ich setze diesmal aus. Du auch? Danke.
+= I’m sitting this one out. You too? Thank you.
+Dame bleibt stehen. Ich koche jetzt selbst. Es wird essbar.
+= Queen stays put. I do my own cooking now. It’s getting edible.
+Turm nach links. Hier ist es zu still.
+= Rook to the left. It’s too quiet here.
+? Wann hat Anna noch etwas gesagt?
+= When was Anna still saying things?
+? Nach dem Aussetzen lernt er kochen.
+= After sitting one out, he learns to cook.
+! Auf jeder Karte steht ein Zug und ein Satz. Das Schachspiel ist auf der linken Hälfte. Die Freundschaft steht rechts daneben.
+= Every card has one move and one sentence. The game of chess is on the left. The friendship is written right beside it.
 +schritt loesung=1
 # Wer hat am Bahnhof fünf Stunden gewartet?
 = Who waited at the station for five hours?

@@ -1,0 +1,1702 @@
+{
+ "format": "ermittlung/1",
+ "id": "nachtexpress_04",
+ "akte": "nachtexpress",
+ "nr": 4,
+ "titel": "Uhren zum Anfassen",
+ "untertitel": "Ein Uhrmacher war nicht an seinem Platz. Ein Schaffner hat nichts gehört. Beides stimmt, und beides ist nicht alles.",
+ "minuten": 65,
+ "start": "im_speisewagen_mitte",
+ "zeit": "nacht",
+ "braucht": [
+  "ne_leerer_tisch",
+  "ne_liste",
+  "ne_dunkel",
+  "ne_schluessel",
+  "ne_schritte",
+  "ne_tee"
+ ],
+ "ende": [
+  "ereignis:e_zoll"
+ ],
+ "tot": [
+  "lindqvist"
+ ],
+ "vorspann": [
+  "Samstag, halb acht am Abend. Die Suppe ist aufgegessen. Morel hat die Teller so sauber gewischt, als müsste er damit morgen noch einmal kochen.",
+  "Draußen fällt neuer Schnee auf den alten. Drinnen tickt es. Seit Lukas das Radio abgestellt hat, hört man es im ganzen Schlafwagen.",
+  "Emil Brändli saß gestern Nacht nicht an seinem Tisch. Er hat dir gesagt, er habe die ganze Nacht an Hubers Uhr gearbeitet. Du siehst dir also die Uhr an."
+ ],
+ "abspann": [
+  "Wieder zwei Namen weniger. Huber saß hinter sechs Kisten. Brändli sprach über Brötchen, als eine Minute vor eins die Kälte kam.",
+  "Hinten im Zug waren drei. Eine Ärztin, die etwas versprochen hat. Eine Sängerin, die gespielt hat, du hast es selbst gehört. Und eine Gräfin, die nicht dort war, wo sie sagt.",
+  "Er lebt, hat Lindqvist gesagt. In Riga. Er wartet auf jemanden. Hinter der Tür von Abteil acht ist es sehr still. Dessert liegt davor und niest im Schlaf."
+ ],
+ "personen": {
+  "conductor": "am_speisetisch",
+  "waiter": "bordkueche",
+  "secretary": "neben_der_schreibmaschine",
+  "watchmaker": "am_wagenende",
+  "student": [
+   24.5,
+   3.5
+  ],
+  "countess": [
+   11.5,
+   11.5
+  ],
+  "singer": "neben_dem_klavier",
+  "doctor": "am_salonende"
+ },
+ "fakten": [
+  {
+   "id": "f_heft",
+   "titel": "Sechsunddreißig leere Minuten",
+   "text": "Brändli schreibt jeden Handgriff auf. Zwischen null Uhr einunddreißig und ein Uhr sieben steht nichts. Und ein kleiner Kasten ist fort.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_gong_test",
+   "titel": "Der Gong",
+   "text": "Du hast hinter Hubers Rücken den Essensgong geschlagen. Der ganze Zug ist aufgesprungen. Huber hat weitergegessen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_klinke",
+   "titel": "Öl auf der Klinke",
+   "text": "Brändli war nach Mitternacht im Postwagen. Um dorthin zu kommen, musste er durch den Gepäckwagen, direkt an Huber vorbei.",
+   "art": "ding"
+  },
+  {
+   "id": "ne_huber",
+   "titel": "Huber hört fast nichts",
+   "text": "Seit vier Jahren. Er spürt Schritte durch den Boden. Um fünf nach halb eins ging Brändli mit etwas Schwerem in den Postwagen, um zehn vor eins kam er ohne zurück. Beim Ruck saß Huber hinter sechs Kisten fest.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_koffer",
+   "titel": "Achtundvierzig Uhren ohne Glas",
+   "text": "Brändli hat sie nachts in einem Postsack versteckt. Die Zeiger liegen offen, und neben den Stunden stehen kleine erhabene Punkte.",
+   "art": "ding"
+  },
+  {
+   "id": "ne_postbuch",
+   "titel": "Nagls Postbuch",
+   "text": "Lindqvist schickte der Witwe Amsler in Biel achttausend Franken für gestohlene Pläne. Dazu ein Telegramm nach Riga. Eins aus Chicago ließ er zweimal schreiben, einmal davon für eine Dame.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "ne_braendli",
+   "titel": "Achtundvierzig Männer in Paris",
+   "text": "Brändli bringt Uhren zum Fühlen an Kriegsblinde und versteckte sie vor dem Zoll. Als Lehrling hatte er Lindqvist die Schublade mit den Plänen gezeigt. Lindqvist hat die Schuld auf sich genommen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_minuten",
+   "titel": "Brändlis Minuten",
+   "text": "Fünf vor eins: der Ruck. Drei vor eins: Brändli stößt im Speisewagen mit Morel zusammen, Greta schimpft an der Schreibmaschine. Eine Minute vor eins wird es kalt. Da stand das Fenster von Abteil sieben schon offen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_bauch",
+   "titel": "Entschuldigung, auf Bauchhöhe",
+   "text": "Morel und Brändli standen drei Minuten vor eins im Speisewagen voreinander und sprachen über Brötchen.",
+   "art": "aussage"
+  },
+  {
+   "id": "ne_drei",
+   "titel": "Drei waren hinten im Zug",
+   "text": "Zwischen fünf vor eins und einer Minute vor eins konnten nur drei Leute Abteil sieben erreichen: Gräfin Orlowa, Ruby und Doktor Szabó.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_huberuhr",
+   "titel": "Hubers Uhr geht wieder",
+   "text": "Brändli hat sie so eingestellt, dass man das Ticken in der Hand spürt.",
+   "art": "ding"
+  },
+  {
+   "id": "m_uhr",
+   "titel": "Viermal ein und aus",
+   "text": "Huber hat seine Uhr wieder. Er spürt sie im Daumen.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "ne_lippen",
+   "titel": "Was die Gräfin nicht hörte",
+   "text": "Huber hat es Lindqvist in Wien von den Lippen abgelesen: „Er lebt. In Riga. Er wartet auf …“ Die Gräfin schrie so laut, dass sie es nicht gehört hat.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_uebergabe",
+   "titel": "Der Schlüssel im Übergang",
+   "text": "Um fünf nach zwölf bat Lindqvist jemanden um den kleinen Schlüssel: „Neun Jahre! Und Sie haben alles aufgehoben.“ Er war nicht wütend. Er war froh.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "klapptisch_brandli",
+   "ort": "klapptisch_brandli",
+   "titel": "Hubers Uhr in Einzelteilen",
+   "text": [
+    "Dreiundvierzig Teile auf einem weißen Tuch, jedes an seinem Platz. Du könntest schwören, dass sie gestern genauso dalagen."
+   ],
+   "wenn": [
+    "!verhoer:v_braendli"
+   ],
+   "handgriffe": [
+    {
+     "id": "heft",
+     "text": "In das Arbeitsheft sehen",
+     "zeilen": [
+      "Brändli tut, als hätte er nichts bemerkt. Dann schiebt er das Heft zwei Fingerbreit nach links, damit es wieder gerade liegt."
+     ],
+     "gibt": [
+      "f_heft"
+     ],
+     "raetsel": "r_heft"
+    }
+   ]
+  },
+  {
+   "id": "counter_28_12",
+   "ort": "counter_28_12",
+   "titel": "Der Essensgong",
+   "text": [
+    "Er hängt an zwei Schnüren und wartet auf seine Stunde. Huber sitzt vier Schritte weiter und dreht dir den Rücken zu."
+   ],
+   "wenn": [
+    "thema:conductor_nacht",
+    "!verhoer:v_huber"
+   ],
+   "handgriffe": [
+    {
+     "id": "schlagen",
+     "text": "Mit aller Kraft dagegenschlagen",
+     "zeilen": [
+      "Der Gong macht seine Arbeit. Greta vertippt sich. Morel lässt drei Teller fallen. Dessert springt aus dem Stand auf den Herd, und im Salonwagen schreit jemand auf Russisch.",
+      "Huber pustet auf seine Suppe."
+     ],
+     "gibt": [
+      "f_gong_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "postwagen_tuer",
+   "ort": "postwagen_tuer",
+   "titel": "Die Tür zum Postwagen",
+   "text": [
+    "Eine schwere Tür mit einer Klinke aus Messing. Nagl hat sie nicht abgeschlossen. Er hatte es eilig, und auf dem Berg stiehlt niemand Briefe."
+   ],
+   "wenn": [
+    "f_heft"
+   ],
+   "handgriffe": [
+    {
+     "id": "pulver",
+     "text": "Die Klinke einstäuben",
+     "zeilen": [
+      "Du pustest den Rest Pulver fort. Leider niest du dabei, und jetzt hat auch die Decke Fingerabdrücke."
+     ],
+     "gibt": [
+      "f_klinke"
+     ],
+     "raetsel": "r_klinke"
+    }
+   ]
+  },
+  {
+   "id": "bei_den_postsaecken",
+   "ort": "bei_den_postsaecken",
+   "titel": "Die Postsäcke",
+   "text": [
+    "Elf graue Säcke. Zehn sind mit Nagls Knoten zugebunden, schnell und schief. Der elfte hat eine Schleife, auf den Millimeter genau in der Mitte."
+   ],
+   "wenn": [
+    "f_heft"
+   ],
+   "handgriffe": [
+    {
+     "id": "sack",
+     "text": "Den elften Sack öffnen",
+     "zeilen": [
+      "Du hebst einen kleinen schwarzen Kasten heraus. Er ist schwerer, als er aussieht, und er tickt. Nicht einmal. Achtundvierzigmal."
+     ],
+     "raetsel": "r_sack"
+    },
+    {
+     "id": "schloss",
+     "text": "Den Kasten öffnen",
+     "zeilen": [
+      "Achtundvierzig Taschenuhren auf grauem Samt. Keine hat ein Glas. Die Zeiger liegen offen da wie kleine Knochen."
+     ],
+     "gibt": [
+      "f_koffer"
+     ],
+     "wenn": [
+      "raetsel:r_sack"
+     ],
+     "raetsel": "r_kasten"
+    }
+   ]
+  },
+  {
+   "id": "uhren",
+   "ort": [
+    4.5,
+    2.5
+   ],
+   "titel": "Eine Uhr in der Hand",
+   "text": [
+    "Du nimmst eine heraus. Sie ist glatt und warm wie ein Kieselstein. Lesen kann man sie schlecht. Vielleicht ist sie dafür gar nicht gemacht."
+   ],
+   "wenn": [
+    "f_koffer"
+   ],
+   "handgriffe": [
+    {
+     "id": "dunkel",
+     "text": "Das Licht löschen und die Augen zumachen",
+     "zeilen": [
+      "Du stehst im Dunkeln und weißt auf die Minute genau, wie spät es ist. Du hast es mit dem Daumen gesehen."
+     ],
+     "raetsel": "r_fuehlen"
+    }
+   ]
+  },
+  {
+   "id": "schreibpult_post",
+   "ort": "schreibpult_post",
+   "titel": "Nagls Postbuch",
+   "text": [
+    "Es liegt offen da. Das Briefgeheimnis gilt für Briefe. Von Büchern hat niemand etwas gesagt."
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Die Einträge vom Freitag lesen",
+     "zeilen": [
+      "Vier Haken auf einem Schreibblock. Vier Zeilen in einem Postbuch. Lindqvist hat wirklich getan, was auf seiner Liste stand."
+     ],
+     "gibt": [
+      "ne_postbuch"
+     ],
+     "raetsel": "r_postbuch"
+    }
+   ]
+  },
+  {
+   "id": "tisch_uhr",
+   "ort": [
+    28.5,
+    3.5
+   ],
+   "titel": "Dreiundvierzig Teile",
+   "text": [
+    "Brändli hat alles auf das weiße Tuch gelegt. „Sie haben ruhige Hände“, sagt er. „Und ich heute nicht.“"
+   ],
+   "wenn": [
+    "verhoer:v_huber",
+    "verhoer:v_braendli"
+   ],
+   "handgriffe": [
+    {
+     "id": "bauen",
+     "text": "Hubers Uhr zusammensetzen",
+     "zeilen": [
+      "Brändli hält sie ans Ohr und nickt. Dann hält er sie an den Tisch. „Damit er sie spürt“, sagt er. „Ich habe die Unruh ein wenig lauter gestellt.“"
+     ],
+     "gibt": [
+      "f_huberuhr"
+     ],
+     "raetsel": "r_uhrwerk"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "watchmaker",
+   "gruss": [
+    "Brändli hat drei Brillen übereinander auf. Er sieht dich an, als wärst du sehr weit weg."
+   ],
+   "themen": [
+    {
+     "id": "watchmaker_nacht",
+     "frage": "Wie kommen Sie mit Hubers Uhr voran?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Sehr gut. Sehr langsam. Das ist bei Uhren dasselbe."
+      }
+     ]
+    },
+    {
+     "id": "watchmaker_kasten",
+     "frage": "Hier stand etwas. Ein kleiner Kasten.",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Das war ein Schatten."
+      },
+      {
+       "wer": "ich",
+       "text": "Ein Schatten mit Uhrenöl?"
+      },
+      {
+       "wer": "watchmaker",
+       "text": "In meinem Beruf kommt das vor."
+      }
+     ],
+     "wenn": [
+      "f_heft"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Nein. Das tickt nicht."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_braendli"
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber sitzt am Tisch und löffelt die letzte Suppe. Er sieht sehr gern beim Essen zum Fenster hinaus, obwohl man nur Weiß sieht."
+   ],
+   "themen": [
+    {
+     "id": "conductor_nacht",
+     "frage": "Ist gestern Nacht jemand an Ihnen vorbeigegangen?",
+     "zeilen": [
+      "Er kaut, sieht hinaus und antwortet nicht. Du fragst noch einmal. Du fragst ein drittes Mal, ziemlich laut.",
+      "Dann dreht er sich um und erschrickt. „Schleichen Sie sich nicht so an“, sagt er freundlich."
+     ]
+    },
+    {
+     "id": "conductor_klingel",
+     "frage": "Funktioniert die Klingelanlage?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Die war schon immer still. Ich habe gern stille Dinge."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Bitte lauter. Es ist der Wind."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_huber"
+   ]
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    "Er hat nur noch eine Brille auf. Er sieht dich damit viel besser."
+   ],
+   "themen": [
+    {
+     "id": "watchmaker_dunkel",
+     "frage": "Sie hatten im Dunkeln eine Uhr in der Tasche. Was haben Sie bemerkt?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Alles, was eine Minute hat. Fünf vor eins der Ruck, da stand ich im Übergang. Ich wollte zu Herrn Morel, wegen meiner Brötchen. Ich habe mich am Geländer entlanggetastet."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "watchmaker",
+       "text": "Drei Minuten vor eins bin ich gegen ihn gestoßen. Er sagte, er hätte sie gegessen. Ich sagte, das könne vorkommen. Neben uns schimpfte die Dame an der Schreibmaschine, auf Schwedisch, sehr leise."
+      },
+      "Er fährt mit dem Daumen über das Zifferblatt.",
+      {
+       "wer": "watchmaker",
+       "text": "Und eine Minute vor eins wurde es kalt. Von hinten, vom Salonwagen her. Uhrenöl wird bei Kälte zäh, ich spüre das in den Fingern. Irgendwo ging ein Fenster auf."
+      }
+     ],
+     "gibt": [
+      "ne_minuten"
+     ]
+    },
+    {
+     "id": "watchmaker_wer",
+     "frage": "Ist im Übergang jemand an Ihnen vorbeigegangen?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Niemand. Der Übergang ist so breit wie ich mit Mantel. Da kommt keiner vorbei, ohne dass man sich vorstellt."
+      }
+     ],
+     "wenn": [
+      "ne_minuten"
+     ]
+    },
+    {
+     "id": "watchmaker_uhr",
+     "frage": "Und Lindqvists Uhr?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Sie bekommt einen eigenen Platz, auf Samt. Ich ziehe sie auf, jeden Abend um dieselbe Zeit. Aufmachen werde ich sie erst, wenn wir ihn heimgebracht haben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Ich denke noch an Biel."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_braendli"
+   ],
+   "id": "watchmaker#2"
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    "Morel trocknet Teller ab. Dessert liegt auf dem Herd wie ein Topflappen."
+   ],
+   "themen": [
+    {
+     "id": "waiter_bauch",
+     "frage": "Hat Sie im Dunkeln jemand angestoßen?",
+     "zeilen": [
+      "Morel wird rot bis unter die Haare.",
+      {
+       "wer": "waiter",
+       "text": "Jemand hat mich um Entschuldigung gebeten. Auf der Höhe von meinem Bauch. Ich habe gestanden, dass ich zwei Brötchen gegessen habe. Es war dunkel, da gesteht es sich leichter."
+      },
+      {
+       "wer": "ich",
+       "text": "Und warum haben Sie mir das nicht erzählt?"
+      },
+      {
+       "wer": "waiter",
+       "text": "Dreißig Jahre im Dienst, und ich esse einem Gast das Brötchen weg. Das ist schlimmer als ein Hund."
+      }
+     ],
+     "gibt": [
+      "f_bauch"
+     ],
+     "wenn": [
+      "ne_minuten"
+     ]
+    },
+    {
+     "id": "waiter_dessert",
+     "frage": "Wie geht es ihm nach dem Gong?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Er hat jetzt Respekt vor dem Abendessen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Sehr interessant. Möchten Sie es warm oder kalt?"
+    }
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber sitzt auf seiner Kiste. Er hat die Laterne so gestellt, dass Licht auf dein Gesicht fällt."
+   ],
+   "themen": [
+    {
+     "id": "conductor_uhr",
+     "frage": "Ich habe etwas für Sie.",
+     "zeilen": [
+      "Er nimmt die Uhr und legt die Finger darum. Dann hört er auf, sich zu bewegen.",
+      {
+       "wer": "conductor",
+       "text": "Sie tickt. Ich merke es. Hier, im Daumen."
+      },
+      "Er steckt sie ein, holt sie wieder heraus und steckt sie noch einmal ein. Das macht er viermal."
+     ],
+     "gibt": [
+      "m_uhr"
+     ],
+     "wenn": [
+      "f_huberuhr"
+     ]
+    },
+    {
+     "id": "conductor_lippen",
+     "frage": "Sie lesen von den Lippen, nicht wahr?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Seit vier Jahren. Es wird viel geredet, wenn die Leute glauben, man hört sie nicht. Auf dem Bahnsteig in Wien zum Beispiel. Die Gräfin schrie, und alle sahen die Gräfin an. Ich sah Herrn Lindqvist an. Er hat nämlich weitergesprochen."
+      },
+      {
+       "wer": "ich",
+       "text": "Was hat er gesagt?"
+      },
+      {
+       "wer": "conductor",
+       "text": "„Er lebt. In Riga. Er wartet auf …“ Dann kam ihr Muff dazwischen."
+      }
+     ],
+     "gibt": [
+      "ne_lippen"
+     ],
+     "wenn": [
+      "m_uhr"
+     ]
+    },
+    {
+     "id": "conductor_uebergabe",
+     "frage": "Und um fünf nach zwölf? Da war er sehr laut.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Er stand im Übergang, unter der Lampe. Sein Gesicht konnte ich sehen. „Neun Jahre!“, sagte er. „Und Sie haben alles aufgehoben. Geben Sie mir den Schlüssel. Bitte.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Er war also nicht wütend?"
+      },
+      {
+       "wer": "conductor",
+       "text": "Wütend? Nein. Er sah aus wie jemand, der etwas gefunden hat. Mit wem er sprach, weiß ich nicht. Die Person stand im Dunkeln. Ich sah nur etwas Kleines blinken."
+      }
+     ],
+     "gibt": [
+      "ne_uebergabe"
+     ],
+     "wenn": [
+      "m_uhr"
+     ]
+    },
+    {
+     "id": "conductor_schritte",
+     "frage": "Und im Dunkeln, nach dem Ruck? Haben Sie da Schritte gespürt?",
+     "zeilen": [
+      "Er legt die Hand an die Wand und nimmt sie wieder weg, als wäre sie heiß.",
+      {
+       "wer": "conductor",
+       "text": "Ja. Ganz hinten. Aber das kann nicht sein. Ich habe mich verspürt. Da ging jemand, der gar nicht gehen konnte."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum nicht?"
+      },
+      {
+       "wer": "conductor",
+       "text": "Weil dieser Jemand gerade etwas anderes tat. Das sagen alle. Lassen Sie mir Zeit. Ich sage nichts, was ich nur mit der Hand weiß."
+      }
+     ],
+     "wenn": [
+      "m_uhr"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Ins Licht, bitte. Ja, so."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_huber"
+   ],
+   "id": "conductor#2"
+  },
+  {
+   "person": "student",
+   "gruss": [
+    "Lukas dreht am Kristall und hört Walzer. Sein Fuß wippt, der Rest von ihm friert."
+   ],
+   "themen": [
+    {
+     "id": "student_handschuhe",
+     "frage": "Hat Brändli seine Handschuhe zurück?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Er will sie nicht. Er sagt, seine Hände arbeiten, und meine warten. Wer wartet, friert mehr. Physikalisch stimmt das sogar."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Theoretisch ja."
+    }
+   ]
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Gretas Schreibmaschine steht unter einer Haube. Sie sitzt trotzdem davor."
+   ],
+   "themen": [
+    {
+     "id": "secretary_schwedisch",
+     "frage": "Was haben Sie im Dunkeln auf Schwedisch gesagt?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Etwas über das Farbband."
+      },
+      {
+       "wer": "ich",
+       "text": "Etwas Freundliches?"
+      },
+      {
+       "wer": "secretary",
+       "text": "Nein."
+      }
+     ],
+     "wenn": [
+      "ne_minuten"
+     ]
+    },
+    {
+     "id": "secretary_schluessel",
+     "frage": "Jemand hat Lindqvist um fünf nach zwölf einen Schlüssel gegeben.",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Ja."
+      },
+      "Du wartest. Sie wartet auch. Sie kann es besser.",
+      {
+       "wer": "secretary",
+       "text": "War das eine Frage?"
+      },
+      "Bevor du eine daraus machen kannst, fällt in der Küche etwas um, und Dessert rennt mit einer Wurst zwischen euch durch. Als du dich umdrehst, ist sie Tee holen gegangen."
+     ],
+     "wenn": [
+      "ne_uebergabe"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ]
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    {
+     "wer": "singer",
+     "text": "Honey, wenn das vorhin Ihr Auftritt war: Der Gong kam zu früh."
+    }
+   ],
+   "themen": [
+    {
+     "id": "singer_ohren",
+     "frage": "Wussten Sie, dass Huber schlecht hört?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Seit Salzburg. Er klatscht immer erst, wenn die anderen klatschen. Aber er legt beim Zuhören die Hand ans Klavier. Das ist das beste Publikum, das ich je hatte."
+      },
+      "Sie sieht auf ihre Schuhe. Dann zieht sie die Füße ein Stück unter den Rock."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Kann man das singen? Dann behalte ich es."
+    }
+   ]
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    {
+     "wer": "doctor",
+     "text": "Ich war auf Seite vierhundertzwölf. Dann kam Ihr Gong. Jetzt bin ich wieder auf Seite eins."
+    }
+   ],
+   "themen": [
+    {
+     "id": "doctor_ohren",
+     "frage": "Kann man etwas für Hubers Ohren tun?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Hinsehen, wenn man mit ihm spricht. Das ist die ganze Medizin. Es ist erstaunlich, wie wenige Leute sie sich leisten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Dafür gibt es keine Tabletten."
+    }
+   ]
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    "Sie hat die Tür nur einen Spalt geöffnet. Du siehst ein halbes Gesicht und sehr viel Schal."
+   ],
+   "themen": [
+    {
+     "id": "countess_gong",
+     "frage": "Verzeihung wegen des Gongs.",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Ich habe eine Revolution überlebt. Sie war leiser."
+      }
+     ]
+    },
+    {
+     "id": "countess_riga",
+     "frage": "Gräfin, es geht um Riga.",
+     "zeilen": [
+      "Der Spalt wird zur Tür, und die Tür wird zur Wand. Du hörst, wie sie den Riegel vorschiebt. Dann hörst du lange nichts."
+     ],
+     "wenn": [
+      "ne_lippen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Nicht um diese Zeit."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_huber",
+   "person": "conductor",
+   "titel": "Es ist der Wind",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Du setzt dich Huber gegenüber, ins Licht, damit er dein Gesicht sieht. Er legt den Löffel hin. Er weiß schon, was kommt."
+     ],
+     "hilfe": "Der ganze Zug ist aufgesprungen. Nur einer nicht.",
+     "behauptungen": [
+      {
+       "text": "Ich höre in diesem Zug jede lose Schraube.",
+       "mehr": [
+        {
+         "wer": "conductor",
+         "text": "Wagen drei, links hinten. Das habe ich Ihnen gesagt, und es stimmte."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ich habe vorhin hinter Ihnen den Gong geschlagen, Herr Huber."
+        }
+       ],
+       "bricht": [
+        "f_gong_test"
+       ]
+      },
+      {
+       "text": "Ich habe um sechs an Abteil sieben geklopft und keine Antwort gehört.",
+       "mehr": [
+        {
+         "wer": "conductor",
+         "text": "Ich stand eine ganze Weile da. Ich dachte: Vielleicht sagt er etwas, und ich merke es wieder nicht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich bin seit fünfundzwanzig Jahren im Dienst.",
+       "mehr": [
+        {
+         "wer": "conductor",
+         "text": "Noch drei bis zur Rente. Drei, das ist nicht viel. Das schafft man doch."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "conductor",
+       "text": "Seit vier Jahren. Erst waren die hohen Töne fort. Dann die Vögel. Dann meine Frau, obwohl sie im selben Zimmer sitzt. Wenn die Bahn das erfährt, sitze ich am Montag zu Hause."
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Schritte? Die Wand?"
+      },
+      {
+       "wer": "conductor",
+       "text": "Das ist kein Kunststück. Wer nicht hört, legt eben die Hand auf."
+      },
+      "Er holt ein Tuch aus der Tasche und putzt damit die Laterne, obwohl sie glänzt."
+     ],
+     "hilfe": "Jemand mit Öl an den Fingern musste an seiner Kiste vorbei. Vielleicht hat Huber es nicht gehört. Aber gespürt hat er es.",
+     "behauptungen": [
+      {
+       "text": "Beim Ruck sind sechs Kisten vor mir umgefallen.",
+       "mehr": [
+        {
+         "wer": "conductor",
+         "text": "Ich saß dahinter wie ein Brief im Kasten. Zehn Minuten habe ich gebraucht, bis ich draußen war."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Vor dem Ruck ist niemand an mir vorbeigekommen.",
+       "mehr": [
+        {
+         "wer": "conductor",
+         "text": "Jedenfalls hat niemand gegrüßt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Im Postwagen war jemand mit Öl an den Fingern. Der Weg führt an Ihrer Kiste vorbei."
+        }
+       ],
+       "bricht": [
+        "f_klinke"
+       ]
+      },
+      {
+       "text": "Um fünf nach eins ging ich mit der Laterne durch alle Wagen.",
+       "mehr": [
+        {
+         "wer": "conductor",
+         "text": "Jeder saß wieder da, wo er hingehört. Das ist mir gleich verdächtig vorgekommen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_gong_test",
+    "f_klinke"
+   ],
+   "gibt": [
+    "ne_huber"
+   ],
+   "falsch": [
+    {
+     "wer": "conductor",
+     "text": "Das zeigen Sie bitte dem Zug."
+    },
+    {
+     "wer": "conductor",
+     "text": "Wie bitte? Nein, ich habe Sie verstanden. Ich weiß nur nicht, was das soll."
+    }
+   ],
+   "abbruch": [
+    "Er steht auf und legt Kohle nach. Ein einziges Stück. Es heißt Leopold. Danach setzt er sich wieder, und du fragst noch einmal."
+   ],
+   "ende": [
+    {
+     "wer": "conductor",
+     "text": "Viele, sehr kleine Schritte. Um fünf nach halb eins nach vorn, mit etwas Schwerem. Um zehn vor eins zurück, ohne. Ich habe so getan, als schliefe ich."
+    },
+    {
+     "wer": "ich",
+     "text": "Warum haben Sie das nicht gesagt?"
+    },
+    {
+     "wer": "conductor",
+     "text": "Weil Sie gefragt hätten, wieso ich ihn nicht gehört habe."
+    }
+   ]
+  },
+  {
+   "id": "v_braendli",
+   "person": "watchmaker",
+   "titel": "Moment, bitte",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Du stellst den schwarzen Kasten auf den Klapptisch, genau auf den Ölfleck. Brändli setzt eine Brille nach der anderen ab. Unter der dritten sind seine Augen ganz klein."
+     ],
+     "hilfe": "Sein eigenes Heft weiß, wann er nicht da war.",
+     "behauptungen": [
+      {
+       "text": "Ich habe die ganze Nacht an diesem Tisch gearbeitet.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Eine Uhr verlässt man nicht. Das ist, als würde man aus einem Gespräch weggehen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ihr Heft schweigt sechsunddreißig Minuten lang."
+        }
+       ],
+       "bricht": [
+        "f_heft"
+       ]
+      },
+      {
+       "text": "Hubers Uhr ist sehr schmutzig.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Ich habe ein halbes Mohnbrötchen darin gefunden. Es war das Einzige, was noch lief."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Als es ruckte, habe ich mich über die Teile geworfen.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Über alle, die ich bei mir hatte."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "watchmaker",
+       "text": "Ich war im Postwagen. In Buchs kommt der Zoll. Die machen jeden Koffer auf. In einem Postsack sieht niemand nach."
+      },
+      "Er legt beide Hände auf den Kasten. Darunter tickt es weiter, achtundvierzigmal, und kein Ticken fällt aus der Reihe."
+     ],
+     "hilfe": "Er nennt sie Muster. Du hast eine davon im Dunkeln gelesen.",
+     "behauptungen": [
+      {
+       "text": "Der Zoll auf Uhren ist höher als die Uhren selbst.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Ich verdiene nichts daran. Ich zahle seit zwei Jahren drauf."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das sind nur Muster ohne Wert.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "So steht es auf dem Formular. Muster ohne Wert."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ich habe das Licht gelöscht und eine davon in die Hand genommen. Halb zehn."
+        }
+       ],
+       "bricht": [
+        "f_koffer"
+       ]
+      },
+      {
+       "text": "Ich habe das meiner Frau nicht erzählt.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Sie denkt, ich fahre nach Paris, um mir Türme anzusehen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "watchmaker",
+       "text": "Es gibt dort ein Heim. Achtundvierzig Männer, alle im Krieg blind geworden. Seit dreizehn Jahren müssen sie fragen, wie spät es ist. Jeden Tag, jede Stunde. Und die Schwester sagt: Gleich gibt es Essen."
+      },
+      "Er rückt den Kasten gerade.",
+      {
+       "wer": "watchmaker",
+       "text": "Das ist doch keine Uhrzeit."
+      },
+      {
+       "wer": "ich",
+       "text": "Noch etwas, Herr Brändli. Es geht um Biel."
+      },
+      "Das Rädchen, das er in der Pinzette hält, fängt an zu zittern."
+     ],
+     "hilfe": "Auf Lindqvists Liste stand Biel. Brändli kommt aus Biel.",
+     "behauptungen": [
+      {
+       "text": "Ich habe bei Meister Amsler gelernt.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Mit vierzehn. Er hatte eine Uhr erfunden, die man nie aufziehen muss. Auf dem Papier. Das Papier lag in einer Schublade."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Mit Herrn Lindqvist hatte ich nie etwas zu tun.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Er saß im Zug. Ich saß im Zug. Mehr war da nicht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Er hat der Witwe Amsler achttausend Franken geschickt. Für die Pläne ihres Mannes."
+        }
+       ],
+       "bricht": [
+        "ne_postbuch"
+       ]
+      },
+      {
+       "text": "Seitdem prüfe ich jede Schublade zweimal.",
+       "mehr": [
+        {
+         "wer": "watchmaker",
+         "text": "Ob sie zu ist. Das ist alles, was ich noch tun kann. Zumachen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "raetsel:r_fuehlen",
+    "ne_postbuch",
+    "f_heft"
+   ],
+   "gibt": [
+    "ne_braendli"
+   ],
+   "falsch": [
+    {
+     "wer": "watchmaker",
+     "text": "Das greift nicht ineinander."
+    },
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Nein."
+    }
+   ],
+   "abbruch": [
+    "Er bittet dich um absolute Ruhe und setzt ein Rädchen ein. Es dauert sechs Minuten. Danach hast du vergessen, wie der Satz anfing."
+   ],
+   "ende": [
+    {
+     "wer": "watchmaker",
+     "text": "Ein Herr mit weißem Schal gab mir vierhundert Franken. Ich sollte ihm die Schublade zeigen, nur zeigen. Meister Amsler hat bis zuletzt geglaubt, er hätte die Pläne verloren. Er hat sie jeden Tag gesucht. Und ich habe ihm suchen geholfen."
+    },
+    "Du liest ihm die Zeile aus dem Postbuch vor. „Es war nicht der Lehrling, es war ich.“ Brändli hört zu. Dann hält er sich die Uhr mit den Punkten ans Ohr, sehr lange."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_heft",
+   "art": "handgriff",
+   "titel": "Jeder Handgriff mit Uhrzeit",
+   "text": [],
+   "hilfen": [
+    "Lies die Uhrzeiten hintereinander. Eine Stelle ist zu lang leer."
+   ],
+   "geloest": [
+    "Von einunddreißig nach zwölf bis sieben nach eins. Sechsunddreißig Minuten ohne ein einziges Wort. Bei Brändli ist das ein halbes Leben."
+   ],
+   "szene": {
+    "titel": "Jeder Handgriff mit Uhrzeit",
+    "auftrag": "Wann hat er gearbeitet, und wann nicht? Die Schrift ist so klein, dass du die Lupe brauchst.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "e8e6dc",
+    "funde": [
+     {
+      "was": "notizbuch",
+      "x": 36,
+      "y": 34,
+      "gross": 1.5,
+      "dreh": -3,
+      "sicht": "lupe",
+      "id": "vor",
+      "name": "Der letzte Eintrag vor dem Ruck",
+      "text": "„Null Uhr einunddreißig. Unruh gereinigt. Sehr schmutzig. Herr Huber isst Brötchen über seiner Uhr.“"
+     },
+     {
+      "was": "zettel",
+      "x": 66,
+      "y": 46,
+      "gross": 1.3,
+      "dreh": 4,
+      "sicht": "lupe",
+      "id": "nach",
+      "name": "Der nächste Eintrag",
+      "text": "„Ein Uhr sieben. Hände kalt. Heute nichts mehr.“ Dazwischen steht nichts. Bei ihm sind sonst nie mehr als vier Minuten leer."
+     },
+     {
+      "was": "fleck",
+      "x": 30,
+      "y": 72,
+      "gross": 1.0,
+      "farbe": "3b3a2a",
+      "sicht": "lampe",
+      "id": "oel",
+      "name": "Ein Fleck auf dem Tuch",
+      "text": "Uhrenöl, der Abdruck von einem kleinen Kasten. Er stand hier und steht hier nicht mehr."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "zahnrad",
+      "x": 80,
+      "y": 26,
+      "gross": 0.7,
+      "text": "Rad Nummer siebzehn. Bitte nicht niesen."
+     },
+     {
+      "was": "schraube",
+      "x": 84,
+      "y": 74,
+      "gross": 0.6,
+      "text": "Die Schraube, die ihm immer fehlt. Du legst sie weiter in die Mitte."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_klinke",
+   "art": "handgriff",
+   "titel": "Eine Klinke aus Messing",
+   "text": [],
+   "hilfen": [
+    "Auf einer Hand ist Tinte, auf einer Schmutz, auf einer Öl."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Klinke aus Messing",
+    "auftrag": "Wer hat sie zuletzt angefasst? Sichere die Abdrücke.",
+    "handgriff": "abdruck",
+    "ding": "tuerklinke",
+    "pulver": "schwarz",
+    "grund": "metall",
+    "abdruecke": [
+     {
+      "x": 30,
+      "y": 48,
+      "person": "nagl",
+      "dreh": 8,
+      "id": "gross",
+      "name": "Ein breiter Daumen",
+      "text": "Fest und fröhlich. So öffnet jemand eine Tür, hinter der seine Skier stehen."
+     },
+     {
+      "x": 66,
+      "y": 44,
+      "person": "watchmaker",
+      "dreh": -10,
+      "id": "klein",
+      "name": "Ein sehr kleiner Zeigefinger",
+      "text": "In jeder Rille sitzt Uhrenöl. Er liegt über dem von Nagl. Also kam er später."
+     }
+    ],
+    "kartei": [
+     {
+      "id": "nagl",
+      "name": "Nagl",
+      "text": "Bahnpost, seit Mitternacht unterwegs"
+     },
+     {
+      "id": "watchmaker",
+      "name": "Brändli",
+      "text": "Uhrmacher, sehr saubere Hände"
+     },
+     {
+      "id": "student",
+      "name": "Lukas",
+      "text": "Baut Radios, sehr schmutzige Hände"
+     },
+     {
+      "id": "secretary",
+      "name": "Greta",
+      "text": "Farbband an den Fingern"
+     }
+    ],
+    "frage": "Wem gehört dieser Finger?",
+    "ende": "Nagl fuhr um Mitternacht ab. Danach war noch jemand hier, mit einem sehr kleinen Finger und sehr feinem Öl."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_sack",
+   "art": "handgriff",
+   "titel": "Der elfte Sack",
+   "text": [],
+   "hilfen": [
+    "Schieb die Briefe zur Seite."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der elfte Sack",
+    "auftrag": "Wühl dich durch die Briefe. Was gehört nicht zur Post?",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "8a8472",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "schatulle",
+      "x": 52,
+      "y": 52,
+      "gross": 1.9,
+      "sicht": "offen",
+      "id": "kasten",
+      "name": "Ein schwarzer Kasten",
+      "text": "Ohne Adresse und ohne Marke. Nagl würde sagen: zu wenig Porto."
+     },
+     {
+      "was": "zettel",
+      "x": 26,
+      "y": 32,
+      "gross": 1.0,
+      "dreh": -12,
+      "sicht": "lupe",
+      "id": "zettel",
+      "name": "Ein Zettel in winziger Schrift",
+      "text": "„Lieber Herr Postbeamter, bitte nicht erschrecken. Ich hole es in Paris wieder ab. Entschuldigung. Porto liegt bei.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "brief",
+      "x": 46,
+      "y": 40,
+      "lose": true,
+      "ueber": "kasten",
+      "gross": 1.3,
+      "dreh": 14,
+      "text": "Ein Liebesbrief nach Dijon. Er ist siebenmal zugeklebt."
+     },
+     {
+      "was": "umschlag",
+      "x": 60,
+      "y": 62,
+      "lose": true,
+      "ueber": "kasten",
+      "gross": 1.3,
+      "dreh": -20,
+      "text": "Eine Rechnung nach Lyon. Sie ist nur einmal zugeklebt, und das schlecht."
+     },
+     {
+      "was": "muenze",
+      "x": 78,
+      "y": 28,
+      "gross": 0.7,
+      "text": "Das Porto. Auf den Rappen genau."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kasten",
+   "art": "handgriff",
+   "titel": "Das kleinste Schloss der Welt",
+   "text": [],
+   "hilfen": [
+    "Nur einer klemmt. Heb ihn langsam und lass los, sobald es klickt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Das kleinste Schloss der Welt",
+    "auftrag": "Es ist so groß wie eine Linse. Hebe jeden Stift, bis es klickt.",
+    "handgriff": "dietrich",
+    "stifte": 5,
+    "schwer": "mittel",
+    "schloss": "silber",
+    "grund": "samt",
+    "ende": "Es klickt fünfmal, jedes Mal ein wenig höher. Er hat das Schloss auf eine Tonleiter gestimmt.",
+    "id": "r_kasten"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fuehlen",
+   "art": "auswahl",
+   "titel": "Wie spät ist es?",
+   "text": [
+    "Du fühlst: Oben sind zwei Punkte, das ist die Zwölf. Rechts, unten und links ist je einer. Der kurze Zeiger liegt zwischen der Neun und der Zehn, genau in der Mitte. Der lange zeigt ganz nach unten."
+   ],
+   "hilfen": [
+    "Der lange Zeiger zeigt nach unten. Dann ist es immer halb.",
+    "Die Neun ist links. Der kurze Zeiger ist schon ein Stück darüber hinaus."
+   ],
+   "geloest": [
+    "Eine Uhr für Leute, die nichts sehen. Man fragt niemanden mehr. Man greift in die Tasche und weiß es selbst."
+   ],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "Viertel vor neun",
+    "Neun Uhr",
+    "Halb zehn",
+    "Halb elf"
+   ]
+  },
+  {
+   "id": "r_postbuch",
+   "art": "handgriff",
+   "titel": "Freitag, elfter Dezember",
+   "text": [],
+   "hilfen": [
+    "Es sind vier Zeilen, für jede Stadt eine."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Freitag, elfter Dezember",
+    "auftrag": "Was hat Lindqvist von hier aus verschickt?",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "efe6cf",
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 30,
+      "y": 26,
+      "gross": 1.2,
+      "dreh": -3,
+      "sicht": "lupe",
+      "id": "biel",
+      "name": "Biel",
+      "text": "„Geldanweisung an die Witwe Amsler, achttausend Franken. Text: Für die Pläne Ihres Mannes. Es war nicht der Lehrling, es war ich. V. L.“"
+     },
+     {
+      "was": "telegramm",
+      "x": 68,
+      "y": 34,
+      "gross": 1.3,
+      "dreh": 4,
+      "sicht": "lupe",
+      "id": "riga",
+      "name": "Riga",
+      "text": "„Telegramm, vierzehn Wörter.“ Den Text hat Nagl nicht eingetragen. Daneben steht: „Schön.“"
+     },
+     {
+      "was": "telegramm",
+      "x": 32,
+      "y": 64,
+      "gross": 1.3,
+      "dreh": -6,
+      "sicht": "lupe",
+      "id": "chicago",
+      "name": "Chicago",
+      "text": "„Telegramm von dort, eingegangen in Wien um drei. Zweites Exemplar verlangt, für eine Dame.“ Der Rest ist ein Tintenklecks."
+     },
+     {
+      "was": "umschlag",
+      "x": 70,
+      "y": 72,
+      "gross": 1.3,
+      "dreh": 5,
+      "sicht": "lupe",
+      "id": "paris",
+      "name": "Paris",
+      "text": "„Einschreiben an die Staatsanwaltschaft. Sehr dick.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_uhrwerk",
+   "art": "reihe",
+   "titel": "Von innen nach außen",
+   "text": [
+    "In welcher Reihenfolge kommt alles wieder hinein?"
+   ],
+   "hilfen": [
+    "Was man am Ende sieht, kommt am Ende. Was die Kraft gibt, kommt am Anfang.",
+    "Zeiger brauchen ein Zifferblatt, und das Herz braucht Räder."
+   ],
+   "geloest": [
+    "Es tickt. Du hast eine Uhr gebaut. Du hast außerdem ein Teil übrig, aber Brändli nimmt es dir sehr freundlich aus der Hand und sagt nichts."
+   ],
+   "teile": [
+    "Die leere Platte ausbürsten, bis kein Mohn mehr darin ist.",
+    "Das Federhaus einsetzen. Ohne Kraft läuft gar nichts.",
+    "Die Räder daraufsetzen, vom großen zum kleinen.",
+    "Die Unruh einhängen. Jetzt schlägt das Herz.",
+    "Das Zifferblatt darüberlegen und festschrauben.",
+    "Die Zeiger aufstecken, erst den kurzen, dann den langen."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_bauch",
+    "ne_minuten"
+   ],
+   "zeilen": [
+    "Morel, Brändli und Greta waren im Speisewagen. Durch den Übergang kam niemand, also blieben Lukas und Huber vorn. Die Kälte kam von hinten. Dort waren nur noch drei: die Gräfin, Ruby und Doktor Szabó."
+   ],
+   "gibt": [
+    "ne_drei"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_heft",
+   "text": "Hat Brändli wirklich die ganze Nacht an Hubers Uhr gearbeitet?",
+   "hilfen": [
+    "Sein Klapptisch steht am Ende vom Schlafwagen.",
+    "Er schreibt jeden Handgriff auf, mit Uhrzeit. Lies die Zeiten."
+   ],
+   "fertig": [
+    "f_heft"
+   ]
+  },
+  {
+   "id": "z_huber",
+   "text": "Wer in den Postwagen will, muss an Huber vorbei. Hat er etwas gehört?",
+   "hilfen": [
+    "Huber isst noch. Sprich ihn an, während er dir den Rücken zudreht.",
+    "In der Bordküche steht der lauteste Gegenstand im ganzen Zug.",
+    "An der Tür zum Postwagen ist eine Klinke aus Messing. Messing merkt sich Finger."
+   ],
+   "wenn": [
+    "f_heft"
+   ],
+   "fertig": [
+    "verhoer:v_huber"
+   ]
+  },
+  {
+   "id": "z_post",
+   "text": "Was wollte jemand nachts im Postwagen?",
+   "hilfen": [
+    "Sieh dir die Postsäcke an. Einer davon ist zu gut zugebunden.",
+    "Auf Nagls Schreibpult liegt das Postbuch offen da."
+   ],
+   "wenn": [
+    "f_heft"
+   ],
+   "fertig": [
+    "f_koffer",
+    "ne_postbuch"
+   ]
+  },
+  {
+   "id": "z_fuehlen",
+   "text": "Wozu braucht jemand Uhren ohne Glas?",
+   "hilfen": [
+    "Mach das Licht aus und nimm eine in die Hand."
+   ],
+   "wenn": [
+    "f_koffer"
+   ],
+   "fertig": [
+    "raetsel:r_fuehlen"
+   ]
+  },
+  {
+   "id": "z_braendli",
+   "text": "Bring Brändli seinen Koffer zurück.",
+   "hilfen": [
+    "Stell ihn zur Rede. Das Arbeitsheft, die Uhren und das Postbuch widersprechen ihm."
+   ],
+   "wenn": [
+    "raetsel:r_fuehlen"
+   ],
+   "fertig": [
+    "verhoer:v_braendli"
+   ]
+  },
+  {
+   "id": "z_dunkel",
+   "text": "Brändli kannte im Dunkeln die Zeit. Was hat er bemerkt?",
+   "hilfen": [
+    "Frag ihn nach den zehn Minuten. Und frag Morel, wer ihn im Dunkeln angestoßen hat.",
+    "Verbinde im Notizbuch Morels dunkle Begegnung mit Brändlis Minuten."
+   ],
+   "wenn": [
+    "verhoer:v_braendli"
+   ],
+   "fertig": [
+    "ne_drei"
+   ]
+  },
+  {
+   "id": "z_uhrwerk",
+   "text": "Huber vermisst seine Uhr. Hilf Brändli, sie wieder zusammenzusetzen.",
+   "hilfen": [
+    "Alles liegt auf dem Klapptisch."
+   ],
+   "wenn": [
+    "verhoer:v_huber",
+    "verhoer:v_braendli"
+   ],
+   "fertig": [
+    "raetsel:r_uhrwerk"
+   ]
+  },
+  {
+   "id": "z_lippen",
+   "text": "Bring Huber die Uhr. Er hat dir noch etwas zu erzählen.",
+   "hilfen": [
+    "Er sitzt wieder auf seiner Kiste im Gepäckwagen."
+   ],
+   "wenn": [
+    "raetsel:r_uhrwerk"
+   ],
+   "fertig": [
+    "ne_lippen",
+    "ne_uebergabe"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "cabinet_28_1",
+   "zeilen": [
+    "Hubers Dienstschrank. Jemand hat unter den Zettel an der Klingel geschrieben: „Klopfen Sie auf den Tisch, das merkt er.“ Es ist Morels Schrift."
+   ]
+  },
+  {
+   "id": "crate_3_4",
+   "zeilen": [
+    "Eine Kiste mit der Aufschrift „Vorsicht, lebende Austern“. Du klopfst. Niemand klopft zurück."
+   ]
+  },
+  {
+   "id": "cabinet_1_1",
+   "zeilen": [
+    "Hier lagert Nagl die Briefe, die niemand lesen kann. Einer ist an „Oma, das blaue Haus“ gerichtet. Er hat drei Städte dazugeschrieben und dreimal ein Fragezeichen."
+   ]
+  },
+  {
+   "id": "seat_22_4",
+   "zeilen": [
+    "Zwischen den Polstern steckt ein kleines Rad. Du bringst es Brändli. Er wird blass und setzt sich."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_huber",
+   "zeilen": [
+    "Huber setzt die Mütze auf und rückt sie gerade. Er wartet. Du merkst erst nach einer Weile, worauf.",
+    "Du legst die flache Hand auf den Tisch und klopfst zweimal, ganz leicht. Er spürt es und sieht auf.",
+    "„Ich habe Sie verstanden“, sagst du, langsam und deutlich. „Und die Bahn hat mich nichts gefragt.“"
+   ],
+   "wenn": [
+    "verhoer:v_huber"
+   ],
+   "titel": "Eine Hand auf dem Tisch",
+   "zu": "im_speisewagen_mitte",
+   "personen": {
+    "conductor": "im_gepaeckwagen"
+   }
+  },
+  {
+   "id": "e_zoll",
+   "zeilen": [
+    "Zehn Uhr. Brändli hat das Zollformular vor dir auf den Klapptisch gelegt. Dazu einen Stift, genau im rechten Winkel.",
+    {
+     "wer": "watchmaker",
+     "text": "Sie sind doch so etwas wie eine Behörde. Ich habe noch nie gelogen, ohne dabei zu schwitzen. Was schreibe ich da hinein?"
+    }
+   ],
+   "wenn": [
+    "ne_drei",
+    "ne_lippen",
+    "ne_uebergabe"
+   ],
+   "titel": "Muster ohne Wert",
+   "zu": "am_wagenende",
+   "wahl": {
+    "frage": "Was soll auf dem Formular stehen?",
+    "optionen": [
+     {
+      "id": "muster",
+      "text": "„Muster ohne Wert.“ Ich habe nur Kieselsteine gefühlt.",
+      "zeilen": [
+       "Er schreibt es hin und schwitzt nur ein bisschen. Dann drückt er dir etwas Glattes, Warmes in die Hand. „Für die Nächte, in denen Sie nicht schlafen“, sagt er."
+      ],
+      "gibt": [
+       "g_ne_uhren_versteckt"
+      ]
+     },
+     {
+      "id": "wahr",
+      "text": "Die Wahrheit. Ich stehe neben Ihnen, wenn der Zoll kommt.",
+      "zeilen": [
+       "Er schreibt sehr klein: „Achtundvierzig Uhren für achtundvierzig Männer. Sehr viel Wert.“ Dann atmet er aus, als hätte er dreizehn Jahre lang die Luft angehalten."
+      ],
+      "gibt": [
+       "g_ne_uhren_gemeldet"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

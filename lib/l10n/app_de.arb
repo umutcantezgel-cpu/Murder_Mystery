@@ -7109,7 +7109,7 @@
   "@geschichte_erst_lesen": {
     "description": "Zustellung: Fragen erscheinen erst nach dem Lesen"
   },
-  "geschichte_schritt": "Frage {nr} von {alle}",
+  "geschichte_schritt": "Schritt {nr} von {alle}",
   "@geschichte_schritt": {
     "description": "Zustellung: Zähler über der Frage",
     "placeholders": {
@@ -7120,6 +7120,10 @@
         "type": "int"
       }
     }
+  },
+  "geschichte_anfassen": "Selbst Hand anlegen",
+  "@geschichte_anfassen": {
+    "description": "Zustellung: Knopf in eine Aufgabe für die Hände"
   },
   "geschichte_zustellen": "Walter losschicken",
   "@geschichte_zustellen": {

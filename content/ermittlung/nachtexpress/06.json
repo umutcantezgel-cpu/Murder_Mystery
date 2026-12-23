@@ -1,0 +1,2114 @@
+{
+ "format": "ermittlung/1",
+ "id": "nachtexpress_06",
+ "akte": "nachtexpress",
+ "nr": 6,
+ "titel": "Zehn Minuten Dunkelheit",
+ "untertitel": "Alle setzen sich dorthin, wo sie gestern waren. Diesmal wirklich. Und Brandt muss einen Zeugen verhören, der sehr schlecht geschlafen hat: Brandt.",
+ "minuten": 65,
+ "start": "im_speisewagen_mitte",
+ "zeit": "nacht",
+ "braucht": [
+  "ne_drei",
+  "ne_ja",
+  "ne_leihe",
+  "ne_minuten",
+  "ne_huber",
+  "ne_schritte",
+  "ne_versprechen",
+  "ne_nacht",
+  "ne_leuchter"
+ ],
+ "ende": [
+  "ereignis:e_warten"
+ ],
+ "tot": [
+  "lindqvist"
+ ],
+ "vorspann": [
+  "Sonntag, zehn nach zwölf. Alle sind wach. Du hast sie in den Speisewagen gebeten, und sie sind gekommen, in Mänteln über den Schlafanzügen.",
+  "„In einer Dreiviertelstunde ist es fünf vor eins“, sagst du. „Ich möchte, dass wir es noch einmal machen. Jeder an seinem Platz. An seinem richtigen.“",
+  "Niemand sagt etwas. Dann hebt Morel die Hand. „Muss ich die Brötchen auch wieder essen?“",
+  "Im Herd gähnt Dessert. Es ist ein gutes, ehrliches Gähnen. Du bist froh, dass wenigstens einer nichts zu verbergen hat."
+ ],
+ "abspann": [
+  "Du setzt dich an deinen Tisch und bist hellwach, zum ersten Mal in diesem Urlaub.",
+  "Es gibt nur noch zwei Fragen. Was hat Ruby gelesen? Und was hat Viktor Lindqvist geglaubt, das sie gelesen hat?",
+  "Im Salonwagen ist es jetzt still. So still, wie es gestern war. Nur dass es diesmal jemand merkt."
+ ],
+ "neue": [
+  {
+   "id": "nagl",
+   "name": "Nagl",
+   "titel": "Der Postbeamte im ersten Wagen",
+   "look": {
+    "coat": "#3E5A46",
+    "skin": "#eac0a0",
+    "hair": "#c9a25a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "countess": [
+   24.5,
+   10.5
+  ],
+  "singer": [
+   22.5,
+   11.5
+  ],
+  "doctor": [
+   25.5,
+   11.5
+  ],
+  "waiter": "bordkueche",
+  "secretary": "neben_der_schreibmaschine",
+  "conductor": "am_speisetisch",
+  "student": [
+   22.5,
+   10.5
+  ],
+  "watchmaker": [
+   26.5,
+   11.5
+  ],
+  "nagl": "im_postwagen"
+ },
+ "fakten": [
+  {
+   "id": "w_countess",
+   "titel": "Gräfin Orlowa, zweite Fassung",
+   "text": "Im Dunkeln auf dem Bett, Abteil acht.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_watchmaker",
+   "titel": "Brändli, zweite Fassung",
+   "text": "Erst im Übergang, dann an Morels Bauch.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_waiter",
+   "titel": "Morel, zweite Fassung",
+   "text": "Im Speisewagen, mit Hund und schlechtem Gewissen.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_conductor",
+   "titel": "Huber, zweite Fassung",
+   "text": "Hinter sechs Kisten im Gepäckwagen. Er hat es vor allen gesagt.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_secretary",
+   "titel": "Greta, zweite Fassung",
+   "text": "An der Schreibmaschine. Vorher zwanzig Minuten an Lindqvists Mappe.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_student",
+   "titel": "Lukas, zweite Fassung",
+   "text": "In Bett vier, wach, laut schnarchend.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_doctor",
+   "titel": "Doktor Szabó, zweite Fassung",
+   "text": "Auf dem Sofa im Salonwagen. Über das Klavier spricht sie erst um eins.",
+   "art": "aussage"
+  },
+  {
+   "id": "w_singer",
+   "titel": "Ruby, zweite Fassung",
+   "text": "Am Klavier. Es ist genau dieselbe Aussage wie gestern.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schalter",
+   "titel": "Der Hebel",
+   "text": "Huber schaltet um fünf vor eins im ganzen Zug das Licht aus und legt die Hand auf den Boden.",
+   "art": "gedanke"
+  },
+  {
+   "id": "m_bitte",
+   "titel": "Genau wie gestern",
+   "text": "Ruby spielt heute im Dunkeln weiter, weil du sie darum gebeten hast.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "m_satz",
+   "titel": "Derselbe Satz noch einmal",
+   "text": "Du hast in Abteil sieben laut gesagt, was Lindqvist gesagt hat, und leise mit Ja geantwortet.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "f_durch_die_wand",
+   "titel": "Durch die Wand",
+   "text": "Spielt das Klavier, hört man in Abteil acht kein Wort von nebenan. In der Tatnacht hat die Gräfin jedes Wort verstanden, sogar ein leises Ja.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_im_boden",
+   "titel": "Der Boden war still",
+   "text": "Huber spürt das Klavier im ganzen Zug. In den zehn Minuten der Tatnacht spürte er nichts davon. Nur Schritte.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_klavier_spaet",
+   "titel": "Erst Laterne, dann Klavier",
+   "text": "Du hast „Klavier“ erst nach fünf nach eins geschrieben, als das Licht wieder an war. Dass es im Dunkeln weiterspielte, hast du dazugeträumt.",
+   "art": "ding"
+  },
+  {
+   "id": "ne_still",
+   "titel": "Das Klavier war still",
+   "text": "Beim Ruck hörte Ruby auf zu spielen und ging mit dem linken Leuchter nach hinten, „nach dem Strom sehen“. Zehn Minuten lang war es still. Doktor Szabó hatte nur versprochen, über den Pass zu schweigen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_takt",
+   "titel": "Eins, zwei und ein leichter",
+   "text": "So gingen die Schritte in der Dunkelheit, vom Salonwagen nach hinten und zurück. Auf dem Rückweg ging niemand mehr im Takt.",
+   "art": "aussage"
+  },
+  {
+   "id": "ne_im_takt",
+   "titel": "Rubys Schritte",
+   "text": "In den zehn Minuten Dunkelheit ging Ruby vom Salonwagen nach hinten und wieder zurück. Huber hat ihren Takt erkannt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "ne_hergang",
+   "titel": "Rubys Weg durch die Dunkelheit",
+   "text": "Sie ging mit dem linken Leuchter in Abteil sieben, öffnete das Fenster einen Spalt und saß um fünf nach eins wieder am Klavier.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "ne_ruby_tuer",
+   "titel": "„Warum haben Sie gelächelt?“",
+   "text": "Ruby war in der Dunkelheit bei Lindqvist. Er hielt ihr etwas hin, und sie weiß bis heute nicht, was es war.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "dienstbuch",
+   "ort": "table_26_9",
+   "titel": "Dein Dienstbuch",
+   "text": [
+    "Eine neue Seite, sehr sauber. Du schreibst „Fünf vor eins“ darüber und unterstreichst es. Dann niest du darauf."
+   ],
+   "wenn": [
+    "ereignis:e_acht"
+   ],
+   "handgriffe": [
+    {
+     "id": "plan",
+     "text": "Den Plan schreiben",
+     "zeilen": [
+      "Du liest den Plan laut vor. Alle gehen los wie bei einem Theaterstück, bei dem man nur eine einzige Probe hat."
+     ],
+     "wenn": [
+      "!raetsel:r_plaetze"
+     ],
+     "raetsel": "r_plaetze"
+    }
+   ]
+  },
+  {
+   "id": "dunkel_sieben",
+   "ort": [
+    6.5,
+    11.5
+   ],
+   "titel": "Abteil sieben, im Dunkeln",
+   "text": [
+    "Du stehst dort, wo gestern jemand gestanden hat. Du siehst nichts. Du streckst die Hand aus und fasst in kalte Luft."
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "handgriffe": [
+    {
+     "id": "sagen",
+     "text": "Mit Lindqvists Stimme sprechen",
+     "zeilen": [
+      "„Sie haben es also gelesen“, sagst du, freundlich, so wie er es gesagt haben muss. Es klingt schrecklich einsam.",
+      "„Ja“, antwortest du dir selbst, ganz leise. Dann horchst du. Aus dem Salonwagen kommt der nächste Akkord."
+     ],
+     "gibt": [
+      "m_satz"
+     ]
+    },
+    {
+     "id": "streichholz",
+     "text": "Ein Streichholz anreißen",
+     "zeilen": [
+      "Es brennt sofort. Eine Sekunde lang siehst du das ganze Abteil. Eine Sekunde. So viel hätte gestern gereicht."
+     ],
+     "wenn": [
+      "m_satz"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table_26_12",
+   "ort": "table_26_12",
+   "titel": "Deine Tischdecke",
+   "text": [
+    "Hier hast du in der Tatnacht gelegen. Die letzten zwei Wörter hast du auf den Stoff geschrieben, im Halbschlaf und bergauf."
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Deine eigene Spur untersuchen",
+     "zeilen": [
+      "Du legst den Bleistift hin. Du hast gelogen, zwei Tage lang, ohne es zu wissen. Du hast einen halben Traum gehabt und die andere Hälfte dazuerfunden."
+     ],
+     "gibt": [
+      "f_klavier_spaet"
+     ],
+     "raetsel": "r_decke"
+    }
+   ]
+  },
+  {
+   "id": "fensterplatz",
+   "ort": [
+    19.5,
+    9.5
+   ],
+   "titel": "Ein Platz am Fenster",
+   "text": [
+    "Du legst vier Dinge auf das Fensterbrett: einen Knopf, eine Perle, eine Münze und ein Pfefferminz. Es sind vier Menschen. Einer davon ist nicht mehr da."
+   ],
+   "wenn": [
+    "verhoer:v_doctor"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen",
+     "text": "Die zehn Minuten auslegen",
+     "zeilen": [
+      "Die Perle liegt wieder am Klavier. Du siehst sie eine Weile an. Dann steckst du sie ein, damit niemand sie dort liegen sieht."
+     ],
+     "gibt": [
+      "ne_hergang"
+     ],
+     "raetsel": "r_hergang"
+    }
+   ]
+  },
+  {
+   "id": "ganglicht",
+   "ort": [
+    12.5,
+    9.5
+   ],
+   "titel": "Ein Licht im Gang",
+   "text": [
+    "Ruby steht vor Abteil sieben. Sie hat eine Kerze in der Hand und die andere Hand an der Tür. Sie redet mit jemandem, der nicht mehr antwortet."
+   ],
+   "wenn": [
+    "ereignis:e_weg",
+    "!ne_ruby_tuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen",
+     "text": "Stehen bleiben",
+     "zeilen": [
+      "Sie bläst die Kerze aus und geht an dir vorbei, so nah, dass ihr Mantel deinen Ärmel streift. Sie sieht dich nicht. Ihre Schritte sind alle gleich schwer."
+     ],
+     "gibt": [
+      "ne_ruby_tuer"
+     ],
+     "raetsel": "l_ruby6"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "countess",
+   "gruss": [
+    "Die Gräfin trägt keinen Schal. Alle sehen es, und niemand sagt etwas."
+   ],
+   "themen": [
+    {
+     "id": "countess_wahr",
+     "frage": "Und diesmal, Gräfin?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "In Abteil acht, auf dem Bett, im Dunkeln. Um halb eins war ich am Ofen und habe meine eigene Post verbrannt. Sie dürfen es ruhig alle hören."
+      }
+     ],
+     "gibt": [
+      "w_countess"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Ich höre zu. Das ist neu für mich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    "Brändli hat einen Zettel dabei, damit er nichts vergisst."
+   ],
+   "themen": [
+    {
+     "id": "watchmaker_wahr",
+     "frage": "Herr Brändli?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Fünf vor eins im Übergang. Drei vor eins an Herrn Morels Bauch. Vier nach eins wieder am Tisch. Vorher im Postwagen, dafür entschuldige ich mich. Auch beim Sack."
+      }
+     ],
+     "gibt": [
+      "w_watchmaker"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Es steht alles auf dem Zettel."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "waiter",
+   "gruss": [],
+   "themen": [
+    {
+     "id": "waiter_wahr",
+     "frage": "Und Sie, Morel?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Im Speisewagen. Mit einem Hund im Herd, zwei Brötchen im Bauch und einem schlechten Gewissen darüber. In dieser Reihenfolge."
+      }
+     ],
+     "gibt": [
+      "w_waiter"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Darf es noch etwas Schnee sein?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber steht unter der Lampe und sieht von einem Mund zum anderen wie beim Tennis."
+   ],
+   "themen": [
+    {
+     "id": "conductor_wahr",
+     "frage": "Herr Huber?",
+     "zeilen": [
+      "Er nimmt die Mütze ab. Er sagt es nicht zu dir. Er sagt es zu allen.",
+      {
+       "wer": "conductor",
+       "text": "Ich saß hinter sechs Kisten. Und ich höre fast nichts mehr. Seit vier Jahren."
+      },
+      "Einen Moment lang ist es still. Dann klopft Lukas zweimal auf den Tisch, ganz leicht. Morel klopft auch. Dann klopfen alle."
+     ],
+     "gibt": [
+      "w_conductor"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Ins Licht, bitte. Ja, so."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Greta sitzt etwas abseits, wie immer. Ihre Haube liegt schon neben der Maschine."
+   ],
+   "themen": [
+    {
+     "id": "secretary_wahr",
+     "frage": "Fräulein Falk?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Um fünf vor eins saß ich hier. Von halb eins bis zehn vor eins stand ich im Salonwagen und las in einer Mappe, die mir nicht gehört. Ich habe zweiundzwanzig Seiten gezählt."
+      },
+      {
+       "wer": "ich",
+       "text": "Ist das jetzt alles?"
+      },
+      {
+       "wer": "secretary",
+       "text": "Es ist alles, wonach Sie gefragt haben."
+      }
+     ],
+     "gibt": [
+      "w_secretary"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "student",
+   "gruss": [],
+   "themen": [
+    {
+     "id": "student_wahr",
+     "frage": "Lukas?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "In Bett vier. Mit offenen Augen. Ich habe geschnarcht, damit es niemand merkt. Soll ich nachher wieder schnarchen? Ich kann es jetzt viel besser."
+      }
+     ],
+     "gibt": [
+      "w_student"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Theoretisch ja."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "doctor",
+   "gruss": [],
+   "themen": [
+    {
+     "id": "doctor_wahr",
+     "frage": "Doktor Szabó?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Auf dem Sofa im Salonwagen. Mit meinem Roman, Seite vierhundertelf. Das war gestern wahr, und es ist heute wahr."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das Klavier?"
+      },
+      {
+       "wer": "doctor",
+       "text": "Um eins, habe ich gesagt."
+      }
+     ],
+     "gibt": [
+      "w_doctor"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Um eins, bitte."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Ruby hat den Mantel bis oben zugeknöpft. Sie lächelt. Es sieht aus wie ein Kleid, das sie schon zu oft getragen hat."
+   ],
+   "themen": [
+    {
+     "id": "singer_wahr",
+     "frage": "Und Sie, Miss Lafleur?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Am Klavier, Honey. Wo denn sonst? Ich bin die Einzige hier, die ein Alibi hat, zu dem man tanzen kann."
+      },
+      "Ein paar lachen. Du auch. Du hast es ja selbst gehört."
+     ],
+     "gibt": [
+      "w_singer"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Kann man das singen? Dann behalte ich es."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_acht"
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber hat die Laterne schon angezündet, für alle Fälle."
+   ],
+   "themen": [
+    {
+     "id": "conductor_licht",
+     "frage": "Können Sie das Licht im ganzen Zug ausschalten?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Ich habe fünfundzwanzig Jahre lang dafür gesorgt, dass es an bleibt. Aber ja. Der Hebel ist hinter meiner Kiste."
+      },
+      "Er denkt nach.",
+      {
+       "wer": "conductor",
+       "text": "Die sechs Kisten kann ich leider nicht noch einmal umwerfen. Zwei könnte ich schieben."
+      }
+     ],
+     "gibt": [
+      "f_schalter"
+     ]
+    },
+    {
+     "id": "conductor_hand",
+     "frage": "Legen Sie die Hand auf den Boden, sobald es dunkel ist.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Das hatte ich vor. Ich will wissen, ob ich mich gestern verspürt habe."
+      }
+     ],
+     "wenn": [
+      "f_schalter"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Ins Licht, bitte. Noch haben wir welches."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "conductor#2"
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    {
+     "wer": "waiter",
+     "text": "Es sind keine Brötchen mehr da. Ich habe zwei Kohlblätter gerollt. Für die Wahrheit."
+    }
+   ],
+   "themen": [
+    {
+     "id": "waiter_decke",
+     "frage": "Haben Sie meine Tischdecke gewechselt?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Nein. Da steht etwas darauf. Ich wechsle keine Decke, die noch gelesen wird."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Pst. Ich übe die Brötchen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "waiter#2"
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    {
+     "wer": "secretary",
+     "text": "Das Farbband klemmt heute nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "secretary_schwedisch",
+     "frage": "Könnten Sie trotzdem wieder auf Schwedisch schimpfen?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Nicht auf Bestellung."
+      },
+      "Sie überlegt kurz und zieht das Farbband mit zwei Fingern schief. „Jetzt“, sagt sie."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Ich warte auf mein Stichwort."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "secretary#2"
+  },
+  {
+   "person": "student",
+   "gruss": [
+    "Lukas liegt schon auf Position und atmet sich ein."
+   ],
+   "themen": [
+    {
+     "id": "student_schnarchen",
+     "frage": "Bereit?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Drei Sekunden ein, zwei Sekunden aus, dann das Pfeifen. Ich habe es berechnet."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Pst. Ich schlafe."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "student#2"
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    {
+     "wer": "watchmaker",
+     "text": "Ich stehe gleich da, wo ich stand. Ich habe mir mit Kreide zwei Füße auf den Boden gemalt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Noch elf Minuten. Bitte drängeln Sie nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "watchmaker#2"
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Ruby sitzt schon am Klavier. Die beiden Leuchter stehen links und rechts, blank geputzt."
+   ],
+   "themen": [
+    {
+     "id": "singer_spielen",
+     "frage": "Bitte spielen Sie genau wie gestern. Auch im Dunkeln.",
+     "zeilen": [
+      "Ihre Hände liegen im Schoß. Es dauert, bis sie sie auf die Tasten legt.",
+      {
+       "wer": "singer",
+       "text": "Genau wie gestern. Klar, Honey. Es ist ja nur ein Lied."
+      }
+     ],
+     "gibt": [
+      "m_bitte"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Ich spiele ja schon."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "singer#2"
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    "Doktor Szabó sitzt auf dem Sofa, das Buch auf Seite vierhundertelf. Sie hält es verkehrt herum."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Um eins, bitte."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "doctor#2"
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    {
+     "wer": "countess",
+     "text": "Ich sitze auf meinem Bett und bin eine Zeugin. Man hat mich schon Schlimmeres genannt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "countess_ohr",
+     "frage": "Hören Sie genau hin, wenn ich nebenan etwas sage.",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Sagen Sie es so, wie er es sagte. Freundlich. Er war kein Mann, der Übung darin hatte."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Pst. Man hört ja nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_acht",
+    "!ereignis:e_ruck"
+   ],
+   "id": "countess#2"
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    "Du klopfst. Im Dunkeln siehst du nur ein helles Telegramm, das jemand festhält."
+   ],
+   "themen": [
+    {
+     "id": "countess_verstanden",
+     "frage": "Was habe ich nebenan gesagt?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Haben Sie denn etwas gesagt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Zwei Sätze. Und dann noch ein „Ja“."
+      },
+      "Sie schweigt sehr lange. Im Salonwagen spielt Ruby die Stelle, an der gestern der Hut flog.",
+      {
+       "wer": "countess",
+       "text": "Ich habe nur Klavier gehört. Es ist ja nicht zu überhören. Aber gestern … gestern habe ich jedes Wort verstanden."
+      }
+     ],
+     "gibt": [
+      "f_durch_die_wand"
+     ],
+     "wenn": [
+      "m_satz"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Fragen Sie nur. Ich sitze ohnehin im Dunkeln."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "countess#3"
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber kniet neben zwei umgeschobenen Kisten. Beide Hände liegen flach auf dem Boden."
+   ],
+   "themen": [
+    {
+     "id": "conductor_boden",
+     "frage": "Was spüren Sie?",
+     "zeilen": [
+      "Er kann dich nicht sehen. Du nimmst seine Hand und legst sie dir ans Kinn, damit er die Frage fühlt.",
+      {
+       "wer": "conductor",
+       "text": "Das Klavier. Es kommt durch den ganzen Zug. Bis in die Knie. So deutlich, als säße ich darauf."
+      },
+      {
+       "wer": "ich",
+       "text": "Und gestern?"
+      },
+      {
+       "wer": "conductor",
+       "text": "Gestern war der Boden still. Ganz still. Darum habe ich mir nicht geglaubt. Da waren nur Schritte."
+      }
+     ],
+     "gibt": [
+      "f_im_boden"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Leise. Ich höre zu."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "conductor#3"
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    {
+     "wer": "waiter",
+     "text": "Entschuldigung. Ich habe Ihre Brötchen gegessen. Ach, Sie sind das. Herr Brändli kommt erst in einer Minute."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Bitte nicht jetzt. Ich habe gleich meinen Einsatz."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "waiter#3"
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Aus der Dunkelheit kommt ein einziges schwedisches Wort. Es klingt, als hätte es Ecken."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Das war es."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "secretary#3"
+  },
+  {
+   "person": "student",
+   "gruss": [
+    "Lukas schnarcht. Es ist wirklich viel besser geworden. In der Mitte ist jetzt eine kleine Melodie."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Pst. Ich schlafe."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "student#3"
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    {
+     "wer": "watchmaker",
+     "text": "Drei vor eins. Entschuldigung, ich muss jetzt gegen Herrn Morel laufen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Ich liege vier Sekunden zurück."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "watchmaker#3"
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    "Du hörst sie atmen. Sie zählt leise mit, auf Ungarisch."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Noch fünf Minuten."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "doctor#3"
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Sie spielt, ohne aufzuhören. Im Dunkeln siehst du nur ihre Hände, zwei helle Flecken ganz weit links."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Ich spiele doch. Hören Sie?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruck",
+    "!ereignis:e_licht"
+   ],
+   "id": "singer#3"
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    "Es ist eins vorbei. Sie hat ihr Buch zugeklappt und in die Tasche gesteckt. Ohne Buch weiß sie nicht, wohin mit den Händen."
+   ],
+   "themen": [
+    {
+     "id": "doctor_danach",
+     "frage": "Was werden Sie jetzt tun?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Neben ihr sitzen, wenn Sie es ihr sagen. Nicht als Zeugin. Als jemand, der Kopfschmerzpulver dabeihat."
+      }
+     ],
+     "wenn": [
+      "verhoer:v_doctor"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Fragen Sie mich richtig. Dann kann ich antworten."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "doctor#4"
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber hat Kreide geholt. Er malt Striche auf den Boden vom Gepäckwagen, kurze und lange."
+   ],
+   "themen": [
+    {
+     "id": "conductor_schritte",
+     "frage": "Sie haben sich gestern nicht verspürt.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Nein. Leider. So sind die Schritte gegangen. Sehen Sie? Eins, zwei, und dann ein leichter. Eins, zwei, und wieder ein leichter. Vom Salonwagen nach hinten, und nach ein paar Minuten zurück."
+      },
+      "Er legt die Kreide hin und wischt sich die Hand am Mantel ab.",
+      {
+       "wer": "conductor",
+       "text": "Auf dem Rückweg war der leichte Schritt nicht mehr da."
+      }
+     ],
+     "gibt": [
+      "f_takt"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Ins Licht, bitte. Ja, so."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "conductor#4"
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Sie steht mit dem Rücken zu dir. Sie hört dich nicht, oder sie tut so."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Gute Nacht, Honey. Es ist spät."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "singer#4"
+  },
+  {
+   "person": "nagl",
+   "gruss": [
+    {
+     "wer": "nagl",
+     "text": "Mich haben Sie nicht gefragt, wo ich gestern um fünf vor eins war. Auf dem Berg! Es war herrlich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nagl_adler",
+     "frage": "Was erzählt man im Tal über das Bankhaus Adler?",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Der Direktor telegrafiert jede Stunde, ob Herr Lindqvist gut angekommen ist. Er klingt nicht besorgt. Er klingt wie einer, der wissen will, wann der Laden zumacht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nagl",
+     "text": "Zu wenig Porto."
+    }
+   ]
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    {
+     "wer": "countess",
+     "text": "Ich habe ihr die Kerzen gegeben. Mit meinen eigenen Händen. Ich sagte noch: Geben Sie auf sich acht, mein Kind."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Lassen Sie mich ein wenig sitzen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "countess#4"
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    {
+     "wer": "waiter",
+     "text": "Es war sehr lebensecht. Herr Brändli hat diesmal zuerst gegrüßt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "waiter_mude",
+     "frage": "Sie sollten schlafen.",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Um sechs setze ich Wasser auf. Für ein Ei. Ich weiß, es ist Unsinn. Aber wenn ich es nicht tue, ist es wirklich wahr."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Pst. Dessert träumt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "waiter#4"
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Greta hat die Haube wieder über die Maschine gezogen."
+   ],
+   "themen": [
+    {
+     "id": "secretary_klavier",
+     "frage": "Sie saßen im Speisewagen. Haben Sie gemerkt, dass das Klavier still war?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Ja."
+      },
+      {
+       "wer": "ich",
+       "text": "Und warum haben Sie das niemandem gesagt?"
+      },
+      {
+       "wer": "secretary",
+       "text": "Sie haben am ersten Morgen zu Miss Lafleur gesagt, Sie hätten sie im Dunkeln spielen hören. Ich dachte, Sie wissen es besser. Sie sind der Zeuge."
+      },
+      "Es stimmt. Genau das hast du gesagt. Du hast ihr das Alibi selbst geschenkt."
+     ],
+     "wenn": [
+      "verhoer:v_doctor"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "secretary#4"
+  },
+  {
+   "person": "student",
+   "gruss": [
+    {
+     "wer": "student",
+     "text": "Ich bin eingeschlafen! Mitten im Schnarchen! Es war ein Versehen!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Theoretisch ja."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "student#4"
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    {
+     "wer": "watchmaker",
+     "text": "Vier Sekunden Abweichung. Gestern war ich pünktlicher."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Ich trage es ein."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "id": "watchmaker#4"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_doctor",
+   "person": "doctor",
+   "titel": "Was genau habe ich versprochen?",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Sie sieht dich über den Brillenrand an. Du setzt dich nicht gerade hin. Diesmal bist du zu müde dafür."
+     ],
+     "hilfe": "Drei Zeugen sagen dasselbe: die Wand, der Boden und eine Tischdecke.",
+     "behauptungen": [
+      {
+       "text": "Ich saß die ganze Zeit auf diesem Sofa.",
+       "mehr": [
+        {
+         "wer": "doctor",
+         "text": "Mit dem Buch auf den Knien. Lesen konnte ich im Dunkeln nicht. Ich habe die letzte Seite auswendig aufgesagt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ruby hat gespielt, bis nach eins.",
+       "mehr": [
+        {
+         "wer": "doctor",
+         "text": "Das ist wahr. Nach eins hat sie gespielt. Sehr viel sogar."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Aber nicht zwischen fünf vor eins und fünf nach eins, Doktor. Da war es still."
+        }
+       ],
+       "bricht": [
+        "f_klavier_spaet",
+        "f_im_boden",
+        "f_durch_die_wand"
+       ]
+      },
+      {
+       "text": "Vor dem Ruck hat sie zwei Kerzen angezündet.",
+       "mehr": [
+        {
+         "wer": "doctor",
+         "text": "Es roch nach Veilchen. Ich dachte noch: wie hübsch."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "doctor",
+       "text": "Sie haben keine Ahnung, wie sehr ich gehofft habe, dass Sie recht behalten. Mit Ihrem Klavier."
+      },
+      {
+       "wer": "doctor",
+       "text": "Ich breche keine Versprechen. Ich habe in vierzig Jahren keines gebrochen."
+      }
+     ],
+     "hilfe": "Im Schlafwagen hat sie zu Ruby gesagt, wozu ihr Versprechen gilt. Und wozu nicht.",
+     "behauptungen": [
+      {
+       "text": "Ich habe versprochen zu schweigen. Über alles.",
+       "mehr": [
+        {
+         "wer": "doctor",
+         "text": "Sie hat meine Hand gehalten. Man verspricht viel, wenn jemand so eine kalte Hand hat."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Über den Pass. Nur über den Pass. Das haben Sie ihr selbst gesagt."
+        }
+       ],
+       "bricht": [
+        "ne_versprechen"
+       ]
+      },
+      {
+       "text": "In ihrem Pass steht ein anderer Name.",
+       "mehr": [
+        {
+         "wer": "doctor",
+         "text": "Mehr sage ich dazu nicht. Das ist der Teil, den ich versprochen habe."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe gestern Nacht nichts gesehen.",
+       "mehr": [
+        {
+         "wer": "doctor",
+         "text": "Es war dunkel. Man sieht nichts im Dunkeln. Man hört nur, wie jemand aufsteht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_klavier_spaet",
+    "f_im_boden",
+    "f_durch_die_wand"
+   ],
+   "gibt": [
+    "ne_still"
+   ],
+   "falsch": [
+    {
+     "wer": "doctor",
+     "text": "Das ist medizinisch nicht von Bedeutung."
+    },
+    {
+     "wer": "doctor",
+     "text": "Falsche Diagnose. Noch einmal."
+    }
+   ],
+   "abbruch": [
+    "Sie misst dir den Puls, ohne dass du darum gebeten hast. „Zu schnell“, sagt sie. „Trinken Sie etwas. Dann fragen Sie noch einmal.“"
+   ],
+   "ende": [
+    "Sie nimmt die Brille ab und lässt sie an der Kette fallen.",
+    {
+     "wer": "doctor",
+     "text": "Es ruckte. Das Klavier hörte auf, mitten im Takt. Sie nahm den linken Leuchter, die Kerze brannte noch. „Ich sehe mal nach dem Strom, Doc“, sagte sie. Dann ging sie nach hinten. Es war zehn Minuten lang still."
+    },
+    {
+     "wer": "ich",
+     "text": "Und dann?"
+    },
+    {
+     "wer": "doctor",
+     "text": "Dann kam sie wieder, ohne Licht, und spielte weiter. An derselben Stelle. Nur viel tiefer. Ich dachte: Sie friert. Am Morgen wusste ich, dass ich das nicht mehr denke."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_plaetze",
+   "art": "zuordnen",
+   "titel": "Jeder an seinen Platz",
+   "text": [
+    "Wer war um fünf vor eins wo?"
+   ],
+   "hilfen": [
+    "Sechs Kisten sind im Gepäckwagen umgefallen.",
+    "Bett vier gehört eigentlich dir."
+   ],
+   "geloest": [],
+   "links": [
+    "Brändli",
+    "Greta",
+    "Huber",
+    "Lukas",
+    "Die Gräfin",
+    "Doktor Szabó"
+   ],
+   "rechts": [
+    "im Übergang, auf dem Weg zu zwei Brötchen",
+    "an der Schreibmaschine, mit klemmendem Farbband",
+    "hinter sechs Kisten",
+    "in Bett vier, laut schnarchend",
+    "auf dem Bett in Abteil acht",
+    "auf dem Sofa, Seite vierhundertelf"
+   ]
+  },
+  {
+   "id": "r_decke",
+   "art": "handgriff",
+   "titel": "Brandt gegen Brandt",
+   "text": [],
+   "hilfen": [
+    "Was oben liegt, kam später.",
+    "Halt die Lampe schräg. Öl glänzt."
+   ],
+   "geloest": [
+    "Erst die Laterne, dann das Klavier. Du hast es gehört, als das Licht schon wieder brannte."
+   ],
+   "szene": {
+    "titel": "Brandt gegen Brandt",
+    "auftrag": "Wann hast du „Klavier“ geschrieben? Sieh nach, was darunter liegt und was darüber.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "ece7da",
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 30,
+      "y": 34,
+      "gross": 1.1,
+      "sicht": "offen",
+      "id": "laterne",
+      "name": "Das vorletzte Wort",
+      "text": "„Laterne“. Das war Huber, um fünf nach eins, mit seinem Rundgang."
+     },
+     {
+      "was": "tassenrand",
+      "x": 58,
+      "y": 48,
+      "gross": 1.7,
+      "farbe": "9a7b3c",
+      "sicht": "lampe",
+      "id": "ring",
+      "name": "Ein Ring aus Lampenöl",
+      "text": "Huber hat die Laterne hier abgestellt, um dich zuzudecken. Der Ring stammt von fünf nach eins, keine Minute früher."
+     },
+     {
+      "was": "kratzer",
+      "x": 62,
+      "y": 52,
+      "gross": 1.2,
+      "dreh": -20,
+      "sicht": "lupe",
+      "id": "klavier",
+      "name": "Das Wort „Klavier“",
+      "text": "Es geht mitten durch den Ring. Der Bleistift ist im Öl ausgerutscht. Das Öl war also zuerst da."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "stiftstummel",
+      "x": 84,
+      "y": 70,
+      "dreh": 30,
+      "text": "Dein Bleistift. Er kann nichts dafür."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_hergang",
+   "art": "handgriff",
+   "titel": "Zehn Minuten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Zehn Minuten",
+    "auftrag": "Stell nach, wer wann wo war. Wände, Böden und Tischdecken sind sich einig.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "singer",
+     "doctor",
+     "countess",
+     "lindqvist"
+    ],
+    "tuer": "am_salonende",
+    "plaetze": [
+     {
+      "ort": "am_klavier",
+      "id": "klavier",
+      "name": "Klavier"
+     },
+     {
+      "ort": "am_sofa",
+      "id": "sofa",
+      "name": "Sofa"
+     },
+     {
+      "x": 11.5,
+      "y": 12.5,
+      "id": "acht",
+      "name": "Abteil acht"
+     },
+     {
+      "x": 9.5,
+      "y": 9.5,
+      "id": "gang",
+      "name": "Gang"
+     },
+     {
+      "x": 6.5,
+      "y": 12.5,
+      "id": "sieben",
+      "name": "Abteil sieben"
+     }
+    ],
+    "aussagen": [
+     "Die Gräfin: „Um Viertel vor eins hat es geklopft. Miss Lafleur wollte zwei Kerzen.“",
+     "Doktor Szabó: „Beim Ruck hörte das Klavier auf. Dann ging sie nach hinten.“",
+     "Die Gräfin: „Nebenan ging die Tür. Er sagte: Sie haben es also gelesen.“",
+     "Brändli: „Eine Minute vor eins wurde es kalt.“",
+     "Die Tischdecke: Als die Laterne kam, spielte das Klavier wieder."
+    ],
+    "momente": [
+     {
+      "zeit": "0:45",
+      "text": "Zwei Kerzen wechseln die Hand.",
+      "loesung": {
+       "singer": "acht",
+       "doctor": "sofa",
+       "countess": "acht",
+       "lindqvist": "sieben"
+      },
+      "einwaende": {
+       "singer": "Da klopfte sie gerade bei der Gräfin.",
+       "doctor": "Sie hat das Sofa die ganze Nacht nicht verlassen.",
+       "countess": "Sie hat die Tür selbst aufgemacht.",
+       "lindqvist": "Er wartete in seinem Abteil, mit zwei Tassen."
+      }
+     },
+     {
+      "zeit": "0:55",
+      "text": "Der Ruck. Überall geht das Licht aus.",
+      "loesung": {
+       "singer": "klavier",
+       "doctor": "sofa",
+       "countess": "acht",
+       "lindqvist": "sieben"
+      },
+      "einwaende": {
+       "singer": "Das Klavier hörte mitten im Takt auf. Bis dahin hat sie gespielt.",
+       "countess": "Sie saß im Dunkeln auf ihrem Bett."
+      }
+     },
+     {
+      "zeit": "0:57",
+      "text": "Drei Tropfen Wachs fallen auf den Läufer.",
+      "loesung": {
+       "singer": "gang",
+       "doctor": "sofa",
+       "countess": "acht",
+       "lindqvist": "sieben"
+      },
+      "einwaende": {
+       "singer": "Das Wachs auf dem Läufer kam von ihrer Kerze.",
+       "doctor": "Sie blieb sitzen und sagte die letzte Seite auf."
+      }
+     },
+     {
+      "zeit": "0:59",
+      "text": "Es wird kalt im Zug.",
+      "loesung": {
+       "singer": "sieben",
+       "doctor": "sofa",
+       "countess": "acht",
+       "lindqvist": "sieben"
+      },
+      "haltung": {
+       "lindqvist": "liegt"
+      },
+      "einwaende": {
+       "singer": "Das Fenster wurde von innen geöffnet. Die Gräfin hörte zwei Stimmen.",
+       "countess": "Sie hörte alles durch die Wand. Nebenan war sie nicht."
+      }
+     },
+     {
+      "zeit": "1:05",
+      "text": "Eine Laterne kommt. Das Klavier spielt.",
+      "loesung": {
+       "singer": "klavier",
+       "doctor": "sofa",
+       "countess": "acht",
+       "lindqvist": "sieben"
+      },
+      "haltung": {
+       "lindqvist": "liegt"
+      },
+      "einwaende": {
+       "singer": "Ein Klavier spielt nicht von allein. Und du hast es gehört."
+      }
+     }
+    ],
+    "ende": "Fünf Augenblicke. Nichts klemmt. Du hättest gern noch einmal geniest und dabei alles umgeworfen.",
+    "id": "r_hergang"
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_ruby6",
+   "titel": "Vor Abteil sieben",
+   "text": [
+    "Ruby spricht mit einer Tür. Bleib im Dunkeln."
+   ],
+   "hilfen": [],
+   "geloest": [
+    "Sie weiß es nicht. Sie hat zugeschlagen, bevor er fertig war, und seit zwei Tagen fragt sie sich, was noch gekommen wäre."
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "vor_abteil_7",
+    "leute": [
+     "singer"
+    ],
+    "schwer": "leicht",
+    "ich": "12.5/9.5",
+    "saetze": [
+     {
+      "wer": "singer",
+      "text": "Sie haben gelächelt. Warum haben Sie gelächelt, Mister?"
+     },
+     {
+      "wer": "singer",
+      "text": "Ich habe Ja gesagt. Ich dachte, dann ist es schneller vorbei."
+     },
+     {
+      "wer": "singer",
+      "text": "Sie hatten etwas in der Hand. Ich sehe es immer wieder. Was hatten Sie da in der Hand?"
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "singer",
+     "text": "Wer ist da? Ach, Sie. Ich wollte nur nachsehen, ob abgeschlossen ist."
+    }
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_takt",
+    "ne_schritte"
+   ],
+   "zeilen": [
+    "Huber hat es dir am ersten Abend beigebracht: Ruby geht im Takt, jeder dritte Schritt ist ein wenig leichter. Es waren ihre Schritte."
+   ],
+   "gibt": [
+    "ne_im_takt"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wahr",
+   "text": "Frag alle acht noch einmal: Wo waren Sie um fünf vor eins?",
+   "hilfen": [
+    "Alle stehen im Speisewagen. Es geht schnell, wenn man die Wahrheit sagt."
+   ],
+   "fertig": [
+    "w_countess",
+    "w_watchmaker",
+    "w_waiter",
+    "w_conductor",
+    "w_secretary",
+    "w_student",
+    "w_doctor",
+    "w_singer"
+   ]
+  },
+  {
+   "id": "z_plan",
+   "text": "Schreib den Plan für fünf vor eins.",
+   "hilfen": [
+    "Auf deinem Tisch liegt dein Dienstbuch. Setz jeden an seinen Platz."
+   ],
+   "wenn": [
+    "ereignis:e_acht"
+   ],
+   "fertig": [
+    "raetsel:r_plaetze"
+   ]
+  },
+  {
+   "id": "z_licht",
+   "text": "Es muss dunkel werden. Sprich mit Huber.",
+   "hilfen": [
+    "Frag ihn nach dem Licht."
+   ],
+   "wenn": [
+    "ereignis:e_acht"
+   ],
+   "fertig": [
+    "f_schalter"
+   ]
+  },
+  {
+   "id": "z_probe",
+   "text": "Zehn Minuten. Finde heraus, was heute anders ist als gestern.",
+   "hilfen": [
+    "Geh in Abteil sieben und sag laut, was Lindqvist gesagt hat. Frag dann die Gräfin, was sie verstanden hat.",
+    "Huber hat die Hand am Boden. Frag ihn, was er spürt."
+   ],
+   "wenn": [
+    "ereignis:e_ruck"
+   ],
+   "fertig": [
+    "f_durch_die_wand",
+    "f_im_boden"
+   ]
+  },
+  {
+   "id": "z_decke",
+   "text": "Du hast das Klavier selbst gehört. Wann genau?",
+   "hilfen": [
+    "Das letzte Wort steht nicht in deinem Buch, sondern auf der Tischdecke."
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "fertig": [
+    "f_klavier_spaet"
+   ]
+  },
+  {
+   "id": "z_szabo",
+   "text": "Es ist eins. Doktor Szabó wollte dir sagen, was sie versprochen hat.",
+   "hilfen": [
+    "Drei Dinge sprechen dafür, dass es still war: die Wand, der Boden und die Tischdecke."
+   ],
+   "wenn": [
+    "ereignis:e_licht"
+   ],
+   "fertig": [
+    "verhoer:v_doctor"
+   ]
+  },
+  {
+   "id": "z_hergang",
+   "text": "Stell nach, wer in den zehn Minuten wo war.",
+   "hilfen": [
+    "Setz dich im Salonwagen ans Fenster und leg alles aus.",
+    "Um eine Minute vor eins war es schon kalt. Da stand das Fenster offen."
+   ],
+   "wenn": [
+    "verhoer:v_doctor"
+   ],
+   "fertig": [
+    "raetsel:r_hergang"
+   ]
+  },
+  {
+   "id": "z_ruby",
+   "text": "Ruby ist nicht mehr im Salonwagen. Wo ist sie?",
+   "hilfen": [
+    "Hinten im Gang brennt eine Kerze."
+   ],
+   "wenn": [
+    "raetsel:r_hergang"
+   ],
+   "fertig": [
+    "ne_ruby_tuer"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib in dein Dienstbuch, was du weißt.",
+   "hilfen": [
+    "Dein Dienstbuch liegt im Speisewagen auf dem Tisch."
+   ],
+   "wenn": [
+    "ne_ruby_tuer"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "kleiderschrank_schlafwagen",
+   "zeilen": [
+    "Zwischen den Bademänteln steht Nagl und zieht sich trockene Socken an. „Besetzt“, sagt er würdevoll."
+   ]
+  },
+  {
+   "id": "cabinet_20_9",
+   "zeilen": [
+    "Auf den Noten liegt ein Bogen mit Rubys Schrift. Eine einzige Zeile, siebenmal angefangen und siebenmal durchgestrichen: „Und nennt mich einer …“"
+   ]
+  },
+  {
+   "id": "spuele_bordkueche",
+   "zeilen": [
+    "Zwei Kohlblätter, sauber angebissen. Morel hat wirklich alles nachgestellt."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_acht",
+   "zeilen": [
+    "Acht Leute. Sieben haben heute etwas anderes gesagt als gestern. Jeder hat etwas dazugetan, das ihm unangenehm war.",
+    "Nur ein Satz ist genau gleich geblieben, Wort für Wort. Bei einem Lied wäre das normal.",
+    "Du legst die flache Hand auf den Tisch und klopfst. „Um fünf vor eins machen wir das Licht aus“, sagst du. Huber nickt als Erster."
+   ],
+   "wenn": [
+    "w_countess",
+    "w_watchmaker",
+    "w_waiter",
+    "w_conductor",
+    "w_secretary",
+    "w_student",
+    "w_doctor",
+    "w_singer"
+   ],
+   "titel": "Sieben neue Sätze",
+   "zu": "im_speisewagen_mitte"
+  },
+  {
+   "id": "e_platz",
+   "zeilen": [
+    "Türen klappen. Jemand sucht seine Hausschuhe. Dessert läuft einmal durch alle Wagen und zählt nach.",
+    "Du gehst in den Gang vor Abteil sieben. Von hier sieht man den ganzen Zug hinunter, eine Lampe nach der anderen."
+   ],
+   "wenn": [
+    "raetsel:r_plaetze"
+   ],
+   "titel": "Auf die Plätze",
+   "zu": "im_gang",
+   "personen": {
+    "countess": [
+     11.5,
+     11.5
+    ],
+    "watchmaker": "im_uebergang",
+    "secretary": "neben_der_schreibmaschine",
+    "conductor": "im_gepaeckwagen",
+    "student": [
+     24.5,
+     3.5
+    ],
+    "doctor": "am_sofa",
+    "singer": "am_klavier",
+    "waiter": "bordkueche"
+   }
+  },
+  {
+   "id": "e_ruck",
+   "zeilen": [
+    "Du hast es gewusst, und trotzdem erschrickst du. Das Licht geht aus, Wagen für Wagen, als würde jemand Kerzen auspusten.",
+    "Im Gepäckwagen fallen zwei Kisten um. Es klingt eher höflich.",
+    "Dann ist es schwarz. Und aus dem Salonwagen kommt das Lied. Langsam, tief und sehr, sehr laut."
+   ],
+   "wenn": [
+    "ereignis:e_platz",
+    "f_schalter",
+    "m_bitte"
+   ],
+   "titel": "Fünf vor eins",
+   "zu": "vor_abteil_7"
+  },
+  {
+   "id": "e_licht",
+   "zeilen": [
+    "Eine Laterne schaukelt vorbei. Dann geht das Licht an, und alle blinzeln. Ruby spielt noch zwei Takte weiter, bevor sie es merkt.",
+    "Du sitzt wieder an deinem Tisch. In dir ist es sehr still geworden, stiller als draußen.",
+    "Zwei Zeugen sagen, dass gestern niemand gespielt hat. Einer sagt das Gegenteil, und dieser Zeuge hat zwei Tage lang alle davon überzeugt. Dieser Zeuge bist du."
+   ],
+   "wenn": [
+    "f_durch_die_wand",
+    "f_im_boden"
+   ],
+   "titel": "Fünf nach eins",
+   "zu": "im_speisewagen_mitte"
+  },
+  {
+   "id": "e_weg",
+   "zeilen": [
+    "Der Hocker am Klavier ist leer. Einer der Leuchter auch. Hinten im Gang bewegt sich ein kleines Licht."
+   ],
+   "wenn": [
+    "raetsel:r_hergang"
+   ],
+   "titel": "Ein leerer Hocker",
+   "zu": "am_salonofen",
+   "personen": {
+    "singer": "vor_abteil_7"
+   }
+  },
+  {
+   "id": "e_warten",
+   "zeilen": [
+    "Ruby sitzt auf dem Sofa, die Knie angezogen. Doktor Szabó sitzt neben ihr und liest ihr vor, die letzte Seite zuerst. Um sieben kommt die Fräse.",
+    "Du könntest es ihr jetzt sagen. Du könntest sie auch noch vier Stunden lang Ruby Lafleur sein lassen."
+   ],
+   "wenn": [
+    "bericht",
+    "ne_im_takt"
+   ],
+   "titel": "Zwei Uhr",
+   "zu": "am_salonende",
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "warten",
+      "text": "Ich lasse sie schlafen. Bis sechs.",
+      "zeilen": [
+       "Du legst ihr deine Decke über die Füße. Sie macht die Augen auf. „Sie wissen es“, sagt sie. Es ist keine Frage. „Um sechs“, sagst du. Sie nickt und macht die Augen wieder zu."
+      ],
+      "gibt": [
+       "g_ne_ruby_zeit"
+      ]
+     },
+     {
+      "id": "sagen",
+      "text": "Ich sage ihr, dass ich es weiß.",
+      "zeilen": [
+       "„Das Klavier war still“, sagst du leise. Sie sieht auf ihre Hände. „Ich hab gehofft, Sie schnarchen lauter“, sagt sie. Dann: „Darf ich bis sechs warten? Ich will es nicht im Dunkeln erzählen.“"
+      ],
+      "gibt": [
+       "g_ne_ruby_sofort"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dienstbuch, Sonntag, zwei Uhr früh",
+  "saetze": [
+   "In der Tatnacht war das Klavier {dauer} lang still. Die beste Zeugin hatte {zeuge}, und ich hatte unrecht.",
+   "Wer ging, ging {gang}. Er hat gelächelt und ihr {ding} hingehalten."
+  ],
+  "hilfen": [
+   "Wer das Klavier am besten hörte, hörte es mit den Händen.",
+   "Lindqvist hielt es noch in der Faust, als ihr ihn gefunden habt."
+  ],
+  "luecken": {
+   "dauer": {
+    "liste": "zeit",
+    "wort": 1
+   },
+   "zeuge": {
+    "liste": "zeugen",
+    "wort": 0
+   },
+   "gang": {
+    "liste": "art",
+    "wort": 2
+   },
+   "ding": {
+    "liste": "sachen",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "zeit": [
+    {
+     "text": "fünf Minuten"
+    },
+    {
+     "text": "zehn Minuten"
+    },
+    {
+     "text": "eine Stunde"
+    }
+   ],
+   "zeugen": [
+    {
+     "text": "die Hand am Boden"
+    },
+    {
+     "text": "das Ohr am Klavier"
+    },
+    {
+     "text": "die Augen offen"
+    }
+   ],
+   "art": [
+    {
+     "text": "sehr klein und sehr schnell"
+    },
+    {
+     "text": "langsam und mit Pausen"
+    },
+    {
+     "text": "im Takt eines Liedes"
+    }
+   ],
+   "sachen": [
+    {
+     "text": "einen Schlüssel"
+    },
+    {
+     "text": "eine Rechnung"
+    },
+    {
+     "text": "ein Ei"
+    }
+   ]
+  },
+  "wenn": [
+   "ne_ruby_tuer"
+  ]
+ }
+}

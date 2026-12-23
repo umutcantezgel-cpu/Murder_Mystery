@@ -43,6 +43,10 @@
   "geschichte_05",
   "nachtexpress_01",
   "nachtexpress_02",
+  "nachtexpress_03",
+  "nachtexpress_04",
+  "nachtexpress_05",
+  "nachtexpress_06",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -526,6 +530,50 @@
     "en": "Half past six, six minutes, one spoon. The guest who is always punctual does not come."
    },
    "minuten": 55
+  },
+  "nachtexpress_03": {
+   "titel": {
+    "de": "Dessert",
+    "en": "Dessert"
+   },
+   "untertitel": {
+    "de": "Die Heizung bellt. Bett vier ist bezahlt, und keiner hat es bestellt. Zwei Leute verstecken etwas, und beide sind sehr schlecht darin.",
+    "en": "The heating is barking. Berth four has been paid for, and nobody ordered it. Two people are hiding something, and both are very bad at it."
+   },
+   "minuten": 55
+  },
+  "nachtexpress_04": {
+   "titel": {
+    "de": "Uhren zum Anfassen",
+    "en": "Watches You Can Touch"
+   },
+   "untertitel": {
+    "de": "Ein Uhrmacher war nicht an seinem Platz. Ein Schaffner hat nichts gehört. Beides stimmt, und beides ist nicht alles.",
+    "en": "A watchmaker wasn't in his seat. An attendant heard nothing. Both are true, and neither is everything."
+   },
+   "minuten": 50
+  },
+  "nachtexpress_05": {
+   "titel": {
+    "de": "Veilchen",
+    "en": "Violets"
+   },
+   "untertitel": {
+    "de": "Das Wachs riecht nach Abteil acht. Die Gräfin hat Briefe geschrieben, ohne Tinte. Und jemand kommt auf Skiern zurück.",
+    "en": "The wax smells of Compartment Eight. The Countess wrote letters without ink. And somebody comes back on skis."
+   },
+   "minuten": 45
+  },
+  "nachtexpress_06": {
+   "titel": {
+    "de": "Zehn Minuten Dunkelheit",
+    "en": "Ten Minutes of Darkness"
+   },
+   "untertitel": {
+    "de": "Alle setzen sich dorthin, wo sie gestern waren. Diesmal wirklich. Und Brandt muss einen Zeugen verhören, der sehr schlecht geschlafen hat: Brandt.",
+    "en": "Everyone sits where they were yesterday. Really, this time. And Brandt has to question a witness who slept very badly: Brandt."
+   },
+   "minuten": 40
   },
   "abendfrieden_01": {
    "titel": {
@@ -1173,6 +1221,31 @@
   "ne_versprechen": "nachtexpress_02",
   "ne_nacht": "nachtexpress_02",
   "ne_seite": "nachtexpress_02",
+  "ne_tee": "nachtexpress_03",
+  "ne_halsband": "nachtexpress_03",
+  "ne_ofen": "nachtexpress_03",
+  "ne_zuschlag": "nachtexpress_03",
+  "ne_adler": "nachtexpress_03",
+  "ne_mozart": "nachtexpress_03",
+  "ne_fraese": "nachtexpress_03",
+  "ne_leerer_tisch": "nachtexpress_03",
+  "ne_nase": "nachtexpress_03",
+  "ne_huber": "nachtexpress_04",
+  "ne_postbuch": "nachtexpress_04",
+  "ne_braendli": "nachtexpress_04",
+  "ne_minuten": "nachtexpress_04",
+  "ne_drei": "nachtexpress_04",
+  "ne_lippen": "nachtexpress_04",
+  "ne_uebergabe": "nachtexpress_04",
+  "ne_briefe": "nachtexpress_05",
+  "ne_angst": "nachtexpress_05",
+  "ne_aljoscha": "nachtexpress_05",
+  "ne_ja": "nachtexpress_05",
+  "ne_leihe": "nachtexpress_05",
+  "ne_still": "nachtexpress_06",
+  "ne_im_takt": "nachtexpress_06",
+  "ne_hergang": "nachtexpress_06",
+  "ne_ruby_tuer": "nachtexpress_06",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",

@@ -1,0 +1,1820 @@
+{
+ "format": "ermittlung/1",
+ "id": "nachtexpress_03",
+ "akte": "nachtexpress",
+ "nr": 3,
+ "titel": "Dessert",
+ "untertitel": "Die Heizung bellt. Bett vier ist bezahlt, und keiner hat es bestellt. Zwei Leute verstecken etwas, und beide sind sehr schlecht darin.",
+ "minuten": 65,
+ "start": "im_speisewagen_mitte",
+ "zeit": "tag",
+ "braucht": [
+  "ne_liste",
+  "ne_pfoten",
+  "ne_wachs",
+  "ne_nacht",
+  "ne_gast",
+  "ne_bonds"
+ ],
+ "ende": [
+  "ereignis:e_abend"
+ ],
+ "tot": [
+  "lindqvist"
+ ],
+ "vorspann": [
+  "Samstag, zwei Uhr nachmittags. Der Schnee reicht jetzt bis an die Fenster. Der Zug sieht von außen vermutlich aus wie ein sehr langes Kissen.",
+  "Huber hat die Vorräte gezählt. Kohle für zwei Tage, Suppe für einen, Zahnstocher für elf Jahre.",
+  "Du hast acht Aussagen in deinem Buch. Eine davon stammt von einem Mann, dessen Heizung seufzt. Mit dem fängst du an.",
+  "Denn der Nachttee war das Letzte, was jemand Viktor Lindqvist gebracht hat. Und du willst wissen, was damit war."
+ ],
+ "abspann": [
+  "Du streichst zwei Namen durch. Morel hat einen Hund gerettet, und Lukas hat in einem Bett geschlafen, das ihm gehörte.",
+  "Und Viktor Lindqvist hat beiden geholfen, ohne ein Wort zu sagen. Beide haben ihn für eine Gefahr gehalten.",
+  "Am Ende vom Schlafwagen tickt es, sehr leise und sehr oft. Brändlis Platz war leer. Wo geht ein Uhrmacher hin, mitten in der Nacht, zehn Minuten bevor das Licht ausfällt?"
+ ],
+ "neue": [
+  {
+   "id": "nagl",
+   "name": "Nagl",
+   "titel": "Der Postbeamte im ersten Wagen",
+   "look": {
+    "coat": "#3E5A46",
+    "skin": "#eac0a0",
+    "hair": "#c9a25a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "waiter": "bordkueche",
+  "secretary": "neben_der_schreibmaschine",
+  "conductor": "im_gepaeckwagen",
+  "countess": "beim_sessel",
+  "singer": "neben_dem_klavier",
+  "doctor": "am_salonende",
+  "watchmaker": "am_wagenende",
+  "student": [
+   24.5,
+   3.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_zucker",
+   "titel": "Die leere Zuckerdose",
+   "text": "Auf dem Tablett vom Nachttee war ein Tier. Morel hat es also doch aus den Augen gelassen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_spaziergang",
+   "titel": "Mach schnell, Dessert",
+   "text": "Morel trägt etwas Lebendiges unter dem Mantel auf die Plattform und spricht mit ihm. Es heißt Dessert.",
+   "art": "aussage"
+  },
+  {
+   "id": "ne_tee",
+   "titel": "Zehn Minuten allein",
+   "text": "Der Nachttee stand von zehn nach bis zwanzig nach zwölf unbewacht neben Gretas Schreibmaschine. Morel lief seinem Hund nach. Der saß vor Lindqvists Tür.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_halsband",
+   "titel": "Der Zettel im Halsband",
+   "text": "Lindqvist wusste von Dessert. Er wollte ihn am Dienstag nach Wien zurückschicken, mit Fahrgeld und einer Bitte für Morel.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_draht",
+   "titel": "Ein Eierschneider",
+   "text": "Zehn dünne Drähte. Morel gibt ihn für das Radio her.",
+   "art": "ding"
+  },
+  {
+   "id": "ne_ofen",
+   "titel": "Heißes Wasser am Ofen",
+   "text": "Um halb eins war die Gräfin am Salonofen. In ihrem Abteil hat sie also nicht die ganze Nacht Briefe geschrieben.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_broetchen",
+   "titel": "Zwei Brötchen, Platz leer",
+   "text": "Um zwanzig vor eins saß Herr Brändli nicht an seinem Tisch. Morel hat die Brötchen selbst gegessen.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_braun",
+   "titel": "Eine braune Fahrkarte",
+   "text": "Dritte Klasse, Wien bis Paris. Auf diese Karte gibt es eine Holzbank, kein Bett.",
+   "art": "schrift"
+  },
+  {
+   "id": "ne_zuschlag",
+   "titel": "Bett vier ist bezahlt",
+   "text": "Lindqvist hat Lukas am Freitag den Schlafwagen bezahlt und wollte nicht genannt werden. Lukas hat Angst, hinausgeworfen zu werden, und weiß von nichts.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_trichter",
+   "titel": "Ein Blechtrichter",
+   "text": "Aus dem Gepäckwagen, geliehen. Er macht aus einem Flüstern eine Stimme.",
+   "art": "ding"
+  },
+  {
+   "id": "f_batterie",
+   "titel": "Eine Klingelbatterie",
+   "text": "Sie gehört zur Klingelanlage. Huber sagt, die Klingel sei immer still gewesen.",
+   "art": "ding"
+  },
+  {
+   "id": "ne_adler",
+   "titel": "Nur noch bis Montag",
+   "text": "Das Bankhaus Adler verkauft Lindqvists Obligationen bis Montag um neun. Es weiß also, dass sie danach nichts mehr wert sind.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_mozart",
+   "titel": "Er hört auf Mozart",
+   "text": "In Wien wird ein kleiner brauner Hund gesucht. Er heißt eigentlich Mozart.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_fraese",
+   "titel": "Frühestens Sonntag",
+   "text": "Nagl ist im Tal angekommen. Die Schneefräse kommt frühestens am Sonntag. So lange kommt niemand heraus, auch der Mörder nicht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_leerer_tisch",
+   "titel": "Brändlis leerer Platz",
+   "text": "Von zwanzig vor eins bis nach dem Ruck saß Brändli nicht an seinem Tisch. Lukas wollte ihn nicht verraten.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Er hat mir seine Handschuhe geliehen."
+   ]
+  },
+  {
+   "id": "f_gesund",
+   "titel": "Der Tee war Tee",
+   "text": "Dessert hat den Rest aus Lindqvists Kanne getrunken und ist gesund. Im Nachttee war nichts als Kamille und Fenchel.",
+   "art": "aussage"
+  },
+  {
+   "id": "ne_nase",
+   "titel": "Dessert erkennt den Geruch",
+   "text": "Das Wachs im Gang riecht nach etwas, das auch in Abteil acht ist. Dessert hat dich hingeführt. Du selbst riechst nichts.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "counter_28_10",
+   "ort": "counter_28_10",
+   "titel": "Das Tablett von gestern Nacht",
+   "text": [
+    "Eine Zuckerdose, ein Milchkännchen und die Kanne, die Huber aus Abteil sieben geholt hat. Die Kanne ist leer. Morel hat sie nicht gespült, aus Respekt."
+   ],
+   "handgriffe": [
+    {
+     "id": "lupe",
+     "text": "Das Tablett mit der Lupe ansehen",
+     "zeilen": [
+      "Jemand hat diese Zuckerdose von innen geputzt. Mit der Zunge."
+     ],
+     "gibt": [
+      "f_zucker"
+     ],
+     "raetsel": "r_tablett"
+    }
+   ]
+  },
+  {
+   "id": "haken",
+   "ort": "counter_28_12",
+   "titel": "Der Haken neben der Bordküche",
+   "text": [
+    "Hier hängt Morels Mantel. Die linke Tasche ist voller Wurstscheiben. Du hörst ihn hinter dir mit einem Teller klappern, sehr unschuldig."
+   ],
+   "wenn": [
+    "f_zucker",
+    "!f_spaziergang"
+   ],
+   "handgriffe": [
+    {
+     "id": "warten",
+     "text": "Warten, bis er losgeht",
+     "zeilen": [
+      "Du stehst hinter der Tür im Kalten und hörst ihn draußen flüstern. „Mach schnell, Dessert. Nein, nicht an die Laterne. Das ist die Laterne von Herrn Huber.“"
+     ],
+     "gibt": [
+      "f_spaziergang"
+     ],
+     "raetsel": "l_morel"
+    }
+   ]
+  },
+  {
+   "id": "herd_bordkueche",
+   "ort": "herd_bordkueche",
+   "titel": "Die Heizung",
+   "text": [
+    "Im kalten Herd liegt ein Kissen aus der ersten Klasse. Darauf sitzt Dessert und tut, als wäre er ein Braten."
+   ],
+   "wenn": [
+    "ereignis:e_dessert"
+   ],
+   "handgriffe": [
+    {
+     "id": "halsband",
+     "text": "Das Halsband ansehen",
+     "zeilen": [
+      "Du liest es zweimal. Dann liest du es Morel vor, und er muss sich an der Spüle festhalten."
+     ],
+     "gibt": [
+      "ne_halsband"
+     ],
+     "raetsel": "r_halsband"
+    },
+    {
+     "id": "kraulen",
+     "text": "Ihn hinter dem Ohr kraulen",
+     "zeilen": [
+      "Er lehnt sich dagegen, bis er umfällt. Danach bleibt er liegen und hält das für die beste Lösung."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nagel",
+   "ort": [
+    27.5,
+    11.5
+   ],
+   "titel": "Ein Nagel voller Zettel",
+   "text": [
+    "Morel schreibt jede Bestellung auf, auch nachts. Vier Zettel sind von gestern nach Mitternacht. Leider schreibt er nie dazu, wer bestellt hat. „Das weiß man doch“, sagt er."
+   ],
+   "wenn": [
+    "verhoer:v_morel"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Die Zettel den Gästen zuordnen",
+     "zeilen": [
+      "Du liest den ersten Zettel noch einmal. Die Gräfin war in ihrem Abteil, die ganze Nacht, sagt sie. Aber das heiße Wasser wollte sie am Salonofen."
+     ],
+     "gibt": [
+      "ne_ofen",
+      "f_broetchen"
+     ],
+     "raetsel": "r_zettel"
+    }
+   ]
+  },
+  {
+   "id": "am_sortierpult",
+   "ort": "am_sortierpult",
+   "titel": "Hubers Bettenbuch",
+   "text": [
+    "Ein dickes Buch mit einem Faden zwischen den Seiten. Wer in welchem Bett liegt und wer dafür bezahlt hat."
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Bett vier nachschlagen",
+     "zeilen": [
+      "Bezahlt seit Freitag. Und der Junge liegt seit zwei Nächten in Schuhen im Bett, damit er schnell weglaufen kann."
+     ],
+     "gibt": [
+      "ne_zuschlag"
+     ],
+     "raetsel": "r_buch"
+    }
+   ]
+  },
+  {
+   "id": "lampenkanne",
+   "ort": [
+    15.5,
+    3.5
+   ],
+   "titel": "Die Tonne mit dem Lampenöl",
+   "text": [
+    "Daran hängt ein Blechtrichter an einer Kette. Die Kette ist nur ein Vorschlag."
+   ],
+   "wenn": [
+    "thema:student_radio"
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen",
+     "text": "Den Trichter ausleihen",
+     "zeilen": [
+      "Er macht „Pling“, als er sich löst. Huber sieht nicht einmal auf."
+     ],
+     "gibt": [
+      "f_trichter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cabinet_28_1",
+   "ort": "cabinet_28_1",
+   "titel": "Der Dienstschrank",
+   "text": [
+    "Mützen, Lappen und die Batterie der Klingelanlage. Daneben hängt ein Zettel in Hubers Schrift: „Klingel abgestellt. War ohnehin immer still.“"
+   ],
+   "wenn": [
+    "thema:student_radio"
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen",
+     "text": "Die Batterie herausnehmen",
+     "zeilen": [
+      "Du liest den Zettel noch einmal. Du hast diese Klingel gestern dreimal gehört."
+     ],
+     "gibt": [
+      "f_batterie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bastelei",
+   "ort": [
+    24.5,
+    2.5
+   ],
+   "titel": "Ein halbes Radio",
+   "text": [
+    "Lukas hat alles vor sich auf der Decke. Seine Hände zittern, aber nur vor Freude."
+   ],
+   "wenn": [
+    "f_draht",
+    "f_trichter",
+    "f_batterie"
+   ],
+   "handgriffe": [
+    {
+     "id": "bauen",
+     "text": "Beim Zusammenbauen helfen",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Nicht atmen. Es hält jetzt gerade."
+      }
+     ],
+     "raetsel": "r_radio"
+    },
+    {
+     "id": "hoeren",
+     "text": "Den Kristall suchen lassen",
+     "zeilen": [
+      "Lukas hat den Kopf im Trichter und Tränen in den Augen. „Halb Europa“, sagt er. „In einem Eierschneider!“"
+     ],
+     "gibt": [
+      "ne_adler",
+      "ne_mozart",
+      "ne_fraese"
+     ],
+     "wenn": [
+      "raetsel:r_radio"
+     ],
+     "raetsel": "r_funk"
+    }
+   ]
+  },
+  {
+   "id": "abteiltuer",
+   "ort": [
+    7.5,
+    9.5
+   ],
+   "titel": "Die Tür von Abteil sieben",
+   "text": [
+    "Huber hat sie abgeschlossen. Dessert ist vorausgelaufen. Er sitzt davor, ganz gerade, und wartet darauf, dass jemand aufmacht."
+   ],
+   "wenn": [
+    "ereignis:e_dessert",
+    "!ne_nase"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen",
+     "text": "Sich einen Augenblick dazusetzen",
+     "zeilen": [
+      "Ihr sitzt beide im Gang und seht die Tür an. Du sagst nichts, und er sagt auch nichts. Dann legt er dir den Kopf auf den Schuh."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tropfen",
+   "ort": [
+    8.5,
+    9.5
+   ],
+   "titel": "Die Wachstropfen im Gang",
+   "text": [
+    "Du beugst dich darüber und atmest tief ein. Nichts. Deine Nase ist seit Freitag nur noch Dekoration."
+   ],
+   "wenn": [
+    "ne_halsband",
+    "f_gesund"
+   ],
+   "handgriffe": [
+    {
+     "id": "riechen",
+     "text": "Dessert daran riechen lassen",
+     "zeilen": [
+      "Dessert schnuppert, einmal, zweimal. Dann hebt er den Kopf und geht los wie jemand, der einen Termin hat."
+     ],
+     "gibt": [
+      "ne_nase"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "waiter",
+   "gruss": [
+    "Morel rührt in einem Topf und stellt sich dabei so vor den Herd, dass man ihn nicht sieht. Den Herd, nicht Morel."
+   ],
+   "themen": [
+    {
+     "id": "waiter_suppe",
+     "frage": "Was kochen Sie?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Suppe für neun Leute aus einem Kohlkopf für vier. Es ist mehr eine Erinnerung an Suppe."
+      }
+     ]
+    },
+    {
+     "id": "waiter_ei",
+     "frage": "Das Ei steht noch da.",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Sein Tisch. Daran ändere ich nichts. Ein Gast bleibt ein Gast, bis er bezahlt hat. Und Herr Lindqvist wollte immer erst in Paris bezahlen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Sehr interessant. Möchten Sie es warm oder kalt?"
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_morel"
+   ]
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    "Morel kocht jetzt mit offener Herdklappe. Er hält sich viel gerader, seit er nichts mehr verstecken muss."
+   ],
+   "themen": [
+    {
+     "id": "waiter_vorlindqvist",
+     "frage": "Der Hund saß vor Lindqvists Tür. Warum gerade dort?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Das frage ich mich auch. Herr Lindqvist machte auf, sah hinunter und sagte: Du schon wieder."
+      },
+      {
+       "wer": "ich",
+       "text": "Schon wieder?"
+      },
+      {
+       "wer": "waiter",
+       "text": "Ich dachte, er meint mich."
+      }
+     ]
+    },
+    {
+     "id": "waiter_stimme",
+     "frage": "Haben Sie die laute Stimme gehört? „Neun Jahre!“",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Vom Übergang her, gleich nach Mitternacht. Seine Stimme. „Neun Jahre!“, und dann etwas von einem Schlüssel. Geantwortet hat ihm jemand. Aber so leise, dass man es für die Schienen halten konnte."
+      }
+     ]
+    },
+    {
+     "id": "waiter_draht",
+     "frage": "Lukas braucht dünnen Draht. Haben Sie welchen?",
+     "zeilen": [
+      "Morel öffnet eine Schublade und nimmt etwas heraus, als wäre es ein Orden. Es ist ein Eierschneider.",
+      {
+       "wer": "waiter",
+       "text": "Zehn Drähte, erste Qualität. Ich brauche ihn nicht mehr. Der einzige Herr, der hier Eier aß, aß sie mit dem Löffel."
+      }
+     ],
+     "gibt": [
+      "f_draht"
+     ],
+     "wenn": [
+      "thema:student_radio"
+     ]
+    },
+    {
+     "id": "waiter_melden",
+     "frage": "Ich muss Huber nichts davon sagen.",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Das ist sehr freundlich. Aber Herr Huber hat gestern an die Wand gefasst und gesagt: Morel, Ihre Heizung hinkt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "ne_halsband"
+     ],
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "„Nicht böse sein.“ Das hat er geschrieben? Er hat den ganzen Freitag kein Wort gesagt. Er hat nur zwei Scheiben Wurst mehr bestellt als sonst."
+      },
+      "Er faltet das Handtuch, bis es nicht mehr kleiner geht.",
+      {
+       "wer": "waiter",
+       "text": "Das Ei bleibt stehen. Basta."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Darf es noch etwas Erinnerung an Suppe sein?"
+    }
+   ],
+   "wenn": [
+    "verhoer:v_morel"
+   ],
+   "id": "waiter#2"
+  },
+  {
+   "person": "student",
+   "gruss": [
+    "Um Lukas herum liegen Spulen, Schrauben und ein halber Wecker. Er sitzt in der Mitte wie ein Vogel, dem das Nest auseinandergefallen ist."
+   ],
+   "themen": [
+    {
+     "id": "student_bett",
+     "frage": "Darf ich Ihre Fahrkarte einmal sehen?",
+     "zeilen": [
+      "Er sucht in elf Taschen. In der elften findet er sie, und da merkt er, dass er in der zehnten hätte aufhören sollen.",
+      {
+       "wer": "student",
+       "text": "Sie ist ein bisschen braun. Vom Alter."
+      }
+     ],
+     "gibt": [
+      "f_braun"
+     ]
+    },
+    {
+     "id": "student_radio",
+     "frage": "Was wird das?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Ein Empfänger. Wir sitzen auf einem Berg! Besser geht es gar nicht. Theoretisch höre ich damit halb Europa. Praktisch fehlen mir Draht, ein Trichter und eine Batterie."
+      },
+      {
+       "wer": "ich",
+       "text": "Und woher nimmt man das in einem Zug?"
+      },
+      {
+       "wer": "student",
+       "text": "Ich habe die Sängerin gefragt. Im Klavier ist sehr guter Draht. Ganz oben, die Töne braucht doch keiner. Sie hat mich angesehen, als hätte ich ihr den Zopf abschneiden wollen."
+      }
+     ]
+    },
+    {
+     "id": "student_lindqvist",
+     "frage": "Kannten Sie Herrn Lindqvist?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Nur vom Weglaufen. Er kam jeden Abend durch den Schlafwagen und sah mein Bett an. Dann hat er genickt. Ich dachte: Morgen lässt er mich hinauswerfen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Darf ich das behalten? Ich meine, wenn Sie es wegwerfen."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_lukas"
+   ]
+  },
+  {
+   "person": "student",
+   "gruss": [
+    {
+     "wer": "student",
+     "text": "Muss ich jetzt aussteigen? Theoretisch geht das nicht. Praktisch auch nicht, da ist überall Schnee."
+    }
+   ],
+   "themen": [
+    {
+     "id": "student_kongress",
+     "frage": "Was machen Sie, wenn Sie den Kongress verpassen?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Er beginnt am Montag um zehn. Madame Curie spricht als Erste. Ich habe ihr geschrieben. Sie hat nicht geantwortet, aber der Brief kam auch nicht zurück. Das ist statistisch sehr gut."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Theoretisch ja."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_lukas"
+   ],
+   "id": "student#2"
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    "Doktor Szabó hat ihr Buch auf dem Schoß. Sie ist seit gestern auf derselben Seite."
+   ],
+   "themen": [
+    {
+     "id": "doctor_gift",
+     "frage": "Könnte im Nachttee etwas gewesen sein?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Er starb an einem Schlag, nicht an Kamille. Aber wenn Sie den Rest der Kanne finden, sage ich Ihnen mehr."
+      }
+     ]
+    },
+    {
+     "id": "doctor_hund",
+     "frage": "Der Rest der Kanne ist hier drin. Können Sie ihn untersuchen?",
+     "zeilen": [
+      "Sie sieht Dessert an. Dessert sieht sie an. Beide setzen sich automatisch gerade hin.",
+      {
+       "wer": "doctor",
+       "text": "Zunge heraus. Danke. Puls wie ein Uhrwerk, Augen klar, Bauch voll. Er hat heute früh getrunken und ist munter. Der Tee war Tee."
+      }
+     ],
+     "gibt": [
+      "f_gesund"
+     ],
+     "wenn": [
+      "ereignis:e_dessert"
+     ]
+    },
+    {
+     "id": "doctor_versprechen",
+     "frage": "Sie haben Ruby etwas versprochen.",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Ja. Und ich lese gerade zum neunten Mal denselben Satz und überlege, was genau."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Das ist kein medizinisches Problem. Leider."
+    }
+   ]
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Greta sortiert Farbbänder nach Länge. Sie sind alle gleich lang."
+   ],
+   "themen": [
+    {
+     "id": "secretary_tee",
+     "frage": "Der Tee stand zehn Minuten neben Ihnen. War jemand daran?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Kein Mensch."
+      },
+      {
+       "wer": "ich",
+       "text": "Kein Mensch. Und sonst?"
+      },
+      {
+       "wer": "secretary",
+       "text": "Etwas Kleines, Braunes saß auf dem Tablett und aß den Zucker. Sie haben gestern nicht danach gefragt."
+      }
+     ],
+     "wenn": [
+      "verhoer:v_morel"
+     ]
+    },
+    {
+     "id": "secretary_stimme",
+     "frage": "Um fünf nach zwölf hat Lindqvist laut gesprochen. Mit wem?",
+     "zeilen": [
+      "Sie legt das letzte Farbband hin und richtet es aus.",
+      {
+       "wer": "secretary",
+       "text": "Er stand im Übergang. Im Übergang ist es laut, da spricht jeder laut."
+      },
+      "Du schreibst es auf. Erst auf dem Weg zur Tür fällt dir auf, dass das keine Antwort war."
+     ],
+     "wenn": [
+      "thema:waiter_stimme"
+     ]
+    },
+    {
+     "id": "secretary_hund",
+     "frage": "Mögen Sie Hunde?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Wir hatten einen. In Göteborg. Man musste ihn verkaufen, zusammen mit dem Haus."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_dessert"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ]
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Ruby spielt etwas Langsames, ganz tief unten auf den Tasten. Es klingt, als ginge jemand im Keller auf und ab."
+   ],
+   "themen": [
+    {
+     "id": "singer_tief",
+     "frage": "Gestern haben Sie höher gespielt.",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Gestern war Freitag, Honey. Bei der Kälte bleibt man besser unten. Da ist es wärmer."
+      }
+     ]
+    },
+    {
+     "id": "singer_draht",
+     "frage": "Lukas hätte gern eine Saite aus dem Klavier.",
+     "zeilen": [
+      "Sie klappt den Deckel zu, bevor du ausgeredet hast. Ihre Hand bleibt darauf liegen.",
+      {
+       "wer": "singer",
+       "text": "Niemand fasst in mein Klavier. Ein Klavier ist wie ein Gebiss. Da nimmt man nicht einfach einen heraus."
+      }
+     ],
+     "wenn": [
+      "thema:student_radio"
+     ]
+    },
+    {
+     "id": "singer_hund",
+     "frage": "Darf ich vorstellen: Dessert.",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Na, du Handtasche! Kannst du singen?"
+      },
+      "Dessert schnuppert an ihren Schuhen, dann am Klavier. Am Klavier bleibt er stehen und wedelt, als käme gleich jemand heraus, den er kennt.",
+      {
+       "wer": "singer",
+       "text": "Er mag Jazz."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_dessert"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Kann man das singen? Dann behalte ich es."
+    }
+   ]
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    "Die Gräfin legt eine Patience. Drei Karten hat sie unter die Untertasse geschoben. Bei Hof hieß das vermutlich Strategie."
+   ],
+   "themen": [
+    {
+     "id": "countess_ofen",
+     "frage": "Sie waren um halb eins hier am Ofen.",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Ich habe mir die Hände gewärmt. Eine Feder schreibt schlecht, wenn die Finger kalt sind."
+      },
+      {
+       "wer": "ich",
+       "text": "Gestern waren Sie die ganze Nacht im Abteil."
+      },
+      {
+       "wer": "countess",
+       "text": "Mein Abteil ist überall, wo ich mich hinsetze."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_zettel"
+     ]
+    },
+    {
+     "id": "countess_hund",
+     "frage": "Das ist Dessert.",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Ein Hund! Endlich jemand mit Haltung in diesem Zug."
+      },
+      "Dessert fällt im selben Moment vom Sessel."
+     ],
+     "wenn": [
+      "ereignis:e_dessert"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Fragen Sie Ihr Personal."
+    }
+   ]
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    {
+     "wer": "watchmaker",
+     "text": "Ich bin gleich so weit. Ich bin seit gestern gleich so weit."
+    }
+   ],
+   "themen": [
+    {
+     "id": "watchmaker_uhr",
+     "frage": "Haben Sie sich Lindqvists Uhr angesehen?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Nur gehört. Sie geht genau vier Minuten nach. Nicht drei, nicht fünf. Und immer vier. Eine kranke Uhr wird jeden Tag schlechter. Diese ist nicht krank. Da sitzt etwas."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Mir fehlt eine Schraube."
+    }
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    {
+     "wer": "conductor",
+     "text": "Kohle für zwei Tage. Ich lege sie einzeln auf. Jede hat jetzt einen Namen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "conductor_zuschlag",
+     "frage": "Wer hat Bett vier bezahlt?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Das sage ich nicht. Aber er hat mich gebeten, laut zu schimpfen, wenn ich vorbeigehe. Damit der Junge nichts merkt. Ich habe in den Schlafwagen geschimpft wie noch nie."
+      }
+     ],
+     "wenn": [
+      "ne_zuschlag"
+     ]
+    },
+    {
+     "id": "conductor_hund",
+     "frage": "Die Heizung ist ein Hund.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Welcher Fund?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ein Hund."
+      },
+      {
+       "wer": "conductor",
+       "text": "Ach, der. Hinten links tritt er leichter auf. Den spüre ich seit Wien. Ich dachte, wenn keiner etwas sagt, dann sage ich auch nichts."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_dessert"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Bitte lauter. Es ist der Wind."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_morel",
+   "person": "waiter",
+   "titel": "Eine sehr alte Heizung",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Morel legt den Löffel hin, trocknet sich die Hände ab und nimmt den Löffel wieder. Mit Löffel fühlt er sich sicherer."
+     ],
+     "hilfe": "Er sagt, der Tee sei nie allein gewesen. Die Zuckerdose sieht das anders.",
+     "behauptungen": [
+      {
+       "text": "Ich habe den Nachttee um kurz nach zwölf aufgebrüht.",
+       "mehr": [
+        {
+         "wer": "waiter",
+         "text": "Vier Minuten Kamille, eine Prise Fenchel. Er schlief schlecht. Seit drei Wochen, sagte er. Vorher habe er sehr gut geschlafen, und das sei das Schlimme daran."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe ihn keine Sekunde aus den Augen gelassen.",
+       "mehr": [
+        {
+         "wer": "waiter",
+         "text": "Ein Nachttee ist Vertrauenssache."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Dann haben Sie zugesehen, wie jemand die Zuckerdose ausgeleckt hat."
+        }
+       ],
+       "bricht": [
+        "f_zucker"
+       ]
+      },
+      {
+       "text": "Um zwanzig nach zwölf stand er bei Herrn Lindqvist auf dem Tisch.",
+       "mehr": [
+        {
+         "wer": "waiter",
+         "text": "Auf die Minute. Er hat sich bedankt. Er hat sich in letzter Zeit so oft bedankt, dass ich dachte, er ist krank."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "waiter",
+       "text": "Zehn Minuten. Zehn Minuten stand er allein auf dem Tisch neben der Schreibmaschine. Ich musste kurz jemandem nachlaufen."
+      },
+      {
+       "wer": "waiter",
+       "text": "Einem Gast. Einem sehr schnellen Gast."
+      }
+     ],
+     "hilfe": "Wem läuft man nachts durch einen Zug nach? Du hast die Antwort im Schnee gesehen und auf der Plattform gehört.",
+     "behauptungen": [
+      {
+       "text": "In meiner Küche wohnt niemand außer mir und der Heizung.",
+       "mehr": [
+        {
+         "wer": "waiter",
+         "text": "Sie ist alt. Sie hat Geräusche."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ihre Heizung hat vier Pfoten. Und sie darf nicht an die Laterne."
+        }
+       ],
+       "bricht": [
+        "ne_pfoten",
+        "f_spaziergang"
+       ]
+      },
+      {
+       "text": "In den Vorschriften steht: keine Tiere im Speisewagen.",
+       "mehr": [
+        {
+         "wer": "waiter",
+         "text": "Seite acht. Wer dagegen verstößt, steigt am nächsten Bahnhof aus. Für immer. Dreißig Jahre, und dann das."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe in dieser Nacht nur einmal die Küche verlassen.",
+       "mehr": [
+        {
+         "wer": "waiter",
+         "text": "Bis zu Abteil sieben und wieder zurück. Dort saß er vor der Tür. Mein Gast, nicht Herr Lindqvist."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_zucker",
+    "f_spaziergang"
+   ],
+   "gibt": [
+    "ne_tee"
+   ],
+   "falsch": [
+    {
+     "wer": "waiter",
+     "text": "Das ist nicht die Heizung. Entschuldigung. Das ist nicht der Punkt."
+    },
+    {
+     "wer": "waiter",
+     "text": "Darf ich Ihnen dazu ein Brötchen anbieten?"
+    }
+   ],
+   "abbruch": [
+    "Er drückt dir einen Teller Suppe in die Hand. Man kann niemanden verhören, während man einen vollen Teller balanciert."
+   ],
+   "ende": [
+    "Im Herd winselt es. Morel lässt die Schultern sinken, dann öffnet er langsam die Klappe.",
+    {
+     "wer": "waiter",
+     "text": "Er heißt Dessert. Weil er nach dem Hauptgang kam."
+    }
+   ]
+  },
+  {
+   "id": "v_lukas",
+   "person": "student",
+   "titel": "Theoretisch im Bett",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Lukas nimmt die Brille ab. Ohne Brille sieht er aus wie fünfzehn und sehr müde."
+     ],
+     "hilfe": "Seine Karte ist braun, und braun ist kein Alter.",
+     "behauptungen": [
+      {
+       "text": "Ich habe eine Karte für den Schlafwagen.",
+       "mehr": [
+        {
+         "wer": "student",
+         "text": "Fast. Es fehlt nur ein Wort. Und ein Stempel. Und achtunddreißig Schilling."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Braun ist dritte Klasse, Lukas. Das ist eine Holzbank."
+        }
+       ],
+       "bricht": [
+        "f_braun"
+       ]
+      },
+      {
+       "text": "Ich habe seit Wien nicht richtig geschlafen.",
+       "mehr": [
+        {
+         "wer": "student",
+         "text": "Man kann nicht gleichzeitig schnarchen und schlafen. Nicht, wenn man selber schnarchen muss."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das Bett war schon vorher kaputt.",
+       "mehr": [
+        {
+         "wer": "student",
+         "text": "Es hatte einen Riss. Ich habe ihn berechnet. Danach war es ein größerer Riss."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "student",
+       "text": "Ich hätte auf der Bank sitzen müssen. Bis Paris. Im dritten Wagen, aber den dritten Wagen haben sie in Linz abgehängt. Dann war da ein leeres Bett."
+      },
+      "Er setzt die Brille wieder auf und sieht zum Ende des Wagens. Brändli beugt sich dort tief über seine Zahnräder."
+     ],
+     "hilfe": "Er schützt jemanden. Morel hat zwei Brötchen gegessen, die nicht für ihn waren.",
+     "behauptungen": [
+      {
+       "text": "Herr Brändli hat mir seine Handschuhe geliehen.",
+       "mehr": [
+        {
+         "wer": "student",
+         "text": "Mir war so kalt, dass ich mit den Zähnen getippt habe. Er hat nichts gefragt. Er hat sie mir einfach angezogen, wie man eine Uhr aufzieht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er saß die ganze Nacht an seinem Tisch.",
+       "mehr": [
+        {
+         "wer": "student",
+         "text": "Ich habe ihn gehört. Also, ich habe seine Uhren gehört."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Um zwanzig vor eins war sein Platz leer. Morel hat es aufgeschrieben."
+        }
+       ],
+       "bricht": [
+        "f_broetchen"
+       ]
+      },
+      {
+       "text": "Beim Ruck war es stockdunkel.",
+       "mehr": [
+        {
+         "wer": "student",
+         "text": "Man konnte die Hand nicht vor Augen sehen. Ich habe es ausprobiert. Mit beiden Händen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "raetsel:r_funk",
+    "raetsel:r_zettel",
+    "f_braun"
+   ],
+   "gibt": [
+    "ne_leerer_tisch"
+   ],
+   "falsch": [
+    {
+     "wer": "student",
+     "text": "Theoretisch widerspricht sich das nicht."
+    },
+    {
+     "wer": "student",
+     "text": "Hat das etwas mit Physik zu tun?"
+    }
+   ],
+   "abbruch": [
+    "Das Radio pfeift, er springt auf, und drei Schrauben rollen unter das Bett. Ihr sucht sie gemeinsam. Danach fängst du noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "student",
+     "text": "Er ist kein schlechter Mensch. Wer einem fremden Dieb die Handschuhe anzieht, erschlägt niemanden."
+    },
+    "Dann sagt er es doch, sehr leise. Der Platz war leer. Vor dem Ruck, beim Ruck und danach. Erst mit Hubers Laterne saß Brändli wieder da."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_tablett",
+   "art": "handgriff",
+   "titel": "Wer war am Zucker?",
+   "text": [],
+   "hilfen": [
+    "Sieh dir den Rand an, wo die Milch stand."
+   ],
+   "geloest": [
+    "Während der Tee auf Lindqvist wartete, war jemand sehr Kleines sehr beschäftigt."
+   ],
+   "szene": {
+    "titel": "Wer war am Zucker?",
+    "auftrag": "Such auf dem Tablett nach allem, was da nicht hingehört.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "8d949c",
+    "funde": [
+     {
+      "was": "haar",
+      "x": 62,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": 30,
+      "farbe": "6b4a2c",
+      "sicht": "lupe",
+      "id": "haar",
+      "name": "Ein kurzes braunes Haar",
+      "text": "Drahtig. Morel hat schwarze Haare, und sie sind frisiert."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 34,
+      "y": 60,
+      "gross": 0.9,
+      "dreh": -12,
+      "sicht": "lupe",
+      "id": "pfote",
+      "name": "Ein Abdruck aus Milch",
+      "text": "Vier Zehen und ein Ballen. So hält kein Kellner ein Tablett."
+     },
+     {
+      "was": "tassenrand",
+      "x": 72,
+      "y": 68,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "dose",
+      "name": "Die Zuckerdose",
+      "text": "Gestern war sie voll. Jetzt glänzt sie wie ein Spiegel."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "loeffel",
+      "x": 18,
+      "y": 28,
+      "dreh": 20,
+      "text": "Ein Zuckerlöffel mit Bissspuren."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_morel",
+   "titel": "Ein Kellner geht spazieren",
+   "text": [
+    "Morel hat den Mantel an. Der Mantel hat einen Bauch, und der Bauch wedelt. Geh ihm nach, aber mit Abstand."
+   ],
+   "hilfen": [
+    "Im Salonwagen ist das Sofa breit genug, um dahinter zu verschwinden."
+   ],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "waiter",
+    "start": "bordkueche",
+    "schwer": "leicht",
+    "ich": "am_speisetisch",
+    "weg": [
+     {
+      "ort": "im_speisewagen_mitte",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_salonende",
+      "pause": 1
+     },
+     {
+      "ort": "vor_abteil_8",
+      "pause": 2,
+      "umdrehen": true
+     },
+     "auf_der_plattform"
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "waiter",
+     "text": "Ich habe zugenommen. Es ist die viele Suppe."
+    },
+    "Der Mantel niest. Morel geht sehr aufrecht zurück in die Küche."
+   ],
+   "verloren": [
+    "Er ist fort, und auf dem Teppich liegt eine Scheibe Wurst. Nach einer Weile steht er wieder in der Küche und zieht noch einmal den Mantel an."
+   ]
+  },
+  {
+   "id": "r_halsband",
+   "art": "handgriff",
+   "titel": "Etwas steckt im Halsband",
+   "text": [],
+   "hilfen": [
+    "Zwei Dinge hat ihm jemand angehängt. Eins davon ist gefaltet."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Etwas steckt im Halsband",
+    "auftrag": "Dessert hält still, solange du Wurst hast. Nimm die Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "6b4a2c",
+    "funde": [
+     {
+      "was": "anhaenger",
+      "x": 36,
+      "y": 36,
+      "gross": 1.3,
+      "sicht": "lupe",
+      "id": "marke",
+      "name": "Eine kleine Marke",
+      "text": "„Wien, Marktgasse vier“ steht darauf. Daneben hat jemand mit Bleistift geschrieben: „Rückgabe am Dienstag“."
+     },
+     {
+      "was": "zettel",
+      "x": 64,
+      "y": 62,
+      "gross": 1.5,
+      "dreh": 6,
+      "sicht": "lupe",
+      "id": "zettel",
+      "name": "Ein gefalteter Zettel",
+      "text": "„Sehr geehrte Dame, bitte dem Kellner nicht böse sein. Er hat Ihren Hund gerettet, nicht gestohlen. Fahrgeld liegt bei. V. L.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "stofffetzen",
+      "x": 78,
+      "y": 26,
+      "text": "Das Halsband ist mit einem Streifen Seide geflickt. Dunkelviolett, wie ein Hausmantel."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zettel",
+   "art": "gitter",
+   "titel": "Wer hat was bestellt?",
+   "text": [
+    "Vier Zettel, vier Gäste. Morel hilft dir, ohne es zu merken."
+   ],
+   "hilfen": [
+    "Wer schreibt Rezepte? Und wer arbeitet mit den Händen?",
+    "Heißes Wasser ohne alles bestellt nur, wer einmal bei Hof war."
+   ],
+   "geloest": [],
+   "links": [
+    "Die Gräfin",
+    "Herr Brändli",
+    "Doktor Szabó",
+    "Greta"
+   ],
+   "rechts": [
+    "„Halb eins. Heißes Wasser, ohne alles, an den Salonofen.“",
+    "„Zwanzig vor eins. Zwei Brötchen. Platz war leer. Habe sie selbst gegessen.“",
+    "„Kamille. Sieben Minuten, nicht sechs, nicht acht.“",
+    "„Nichts. Hat mir aber mein Handtuch gefaltet.“"
+   ],
+   "hinweise": [
+    "Morel sagt: „Wer mit den Händen arbeitet, isst nebenbei und mit der Hand.“",
+    "Morel sagt: „Wasser schmeckt nach nichts. Aber sie besteht darauf, dass es heiß serviert wird, wie am Hof.“",
+    "Morel sagt: „Eine Dame hat mir ein Rezept ausgestellt. Für ihren eigenen Tee.“",
+    "Morel sagt: „Eine bestellt nie etwas. Das ist mir unheimlich.“"
+   ]
+  },
+  {
+   "id": "r_buch",
+   "art": "handgriff",
+   "titel": "Bett vier",
+   "text": [],
+   "hilfen": [
+    "Halt die Lampe schräg über die durchgestrichene Stelle."
+   ],
+   "geloest": [
+    "Huber wusste es also auch. In diesem Zug weiß jeder etwas Nettes und sagt es keinem."
+   ],
+   "szene": {
+    "titel": "Bett vier",
+    "auftrag": "Was steht in der Zeile von Bett vier? Und was steht daneben?",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "e6dcc3",
+    "funde": [
+     {
+      "was": "siegel",
+      "x": 40,
+      "y": 36,
+      "gross": 1.1,
+      "sicht": "offen",
+      "id": "zeile",
+      "name": "Ein Stempel",
+      "text": "„Zuschlag Schlafwagen, Wien bis Paris, vollständig bezahlt.“ Der Name des Zahlers ist durchgestrichen. Darüber steht: „Will nicht genannt werden“."
+     },
+     {
+      "was": "durchdruck",
+      "x": 62,
+      "y": 54,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "druck",
+      "name": "Der durchgestrichene Name",
+      "text": "Im schrägen Licht liest man ihn trotzdem. „Lindqvist.“"
+     },
+     {
+      "was": "zettel",
+      "x": 30,
+      "y": 74,
+      "gross": 1.2,
+      "dreh": -6,
+      "sicht": "lupe",
+      "id": "notiz",
+      "name": "Hubers Bemerkung",
+      "text": "„Der Junge weiß es nicht. Er schnarcht zu laut, um zu schlafen. Weitermachen lassen.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_radio",
+   "art": "zuordnen",
+   "titel": "Was wird woraus?",
+   "text": [
+    "Ein Radio braucht vier Dinge. Ihr habt vier andere. Ordne sie zu."
+   ],
+   "hilfen": [
+    "Was viele lange Drähte hat, fängt am besten auf.",
+    "Ein Trichter macht aus wenig Ton viel Ton."
+   ],
+   "geloest": [
+    "Es knackt. Es pfeift. Dann sagt der Eierschneider sehr deutlich etwas auf Italienisch."
+   ],
+   "links": [
+    "Die Antenne, die alles auffängt",
+    "Der Detektor, der das Richtige heraussucht",
+    "Der Strom, der alles wach hält",
+    "Der Lautsprecher, der es weitersagt"
+   ],
+   "rechts": [
+    "die Drähte vom Eierschneider",
+    "der Kristall aus Lukas' Manteltasche",
+    "die Batterie der Klingelanlage",
+    "der Trichter vom Lampenöl"
+   ]
+  },
+  {
+   "id": "r_funk",
+   "art": "handgriff",
+   "titel": "Halb Europa",
+   "text": [],
+   "hilfen": [
+    "Dreh langsam. Je klarer die Stimme, desto weiter schließt sich das grüne Auge.",
+    "Der Bahnhof im Tal spricht nicht, er morst. Vier Buchstaben."
+   ],
+   "geloest": [
+    "Montag, neun Uhr. Um neun wollte Lindqvist vor der Staatsanwaltschaft stehen und sagen, was diese Papiere wert sind. Um neun hört die Bank auf, sie zu verkaufen."
+   ],
+   "szene": {
+    "titel": "Halb Europa",
+    "auftrag": "Such die Sender. Lukas schreibt mit, sobald eine Stimme klar ist.",
+    "handgriff": "funk",
+    "sender": [
+     {
+      "bei": 14,
+      "name": "Radio Wien, Suchmeldung",
+      "text": "Gesucht wird ein kleiner brauner Hund. Er hört auf den Namen Mozart und auf sonst gar nichts."
+     },
+     {
+      "bei": 36,
+      "pflicht": false,
+      "name": "Tanzkapelle",
+      "text": "Und nun, meine Damen und Herren, noch ein Walzer. Bitte passen Sie auf Ihre Füße auf."
+     },
+     {
+      "bei": 58,
+      "wandert": 2,
+      "name": "Bankhaus Adler",
+      "text": "Göteborger Obligationen, sicher wie Eisen! Nur noch bis Montag, neun Uhr, beim Bankhaus Adler in Wien."
+     },
+     {
+      "bei": 84,
+      "morse": "NAGL",
+      "wandert": 1,
+      "name": "Bahnhof im Tal",
+      "text": "Nagl ist unten angekommen. Schneefräse frühestens Sonntag."
+     }
+    ],
+    "frage": "Was macht dich stutzig?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Das Bankhaus und Lindqvist haben denselben Montag im Kalender."
+     },
+     {
+      "text": "In Wien gibt es zu viele Walzer.",
+      "warum": "Das stimmt zwar. Es hilft dir aber nicht."
+     },
+     {
+      "text": "Der Hund heißt gar nicht Dessert.",
+      "warum": "Das wird Morel stutzig machen. Du suchst etwas anderes."
+     }
+    ],
+    "id": "r_funk",
+    "kapitel": "nachtexpress_03"
+   },
+   "funde": {}
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_tee",
+   "text": "War mit dem Nachttee etwas nicht in Ordnung? Sieh dich in der Bordküche um.",
+   "hilfen": [
+    "Auf der Anrichte neben dem Herd steht noch das Tablett von gestern Nacht.",
+    "Nimm die Lupe. Zucker lügt nicht."
+   ],
+   "fertig": [
+    "f_zucker"
+   ]
+  },
+  {
+   "id": "z_folgen",
+   "text": "Morel zieht um diese Zeit immer den Mantel an. Wohin geht er?",
+   "hilfen": [
+    "Schau an den Haken neben der Bordküche und geh ihm dann nach.",
+    "Er dreht sich um, bevor er in den Salonwagen geht. Bleib hinter den Sitzen."
+   ],
+   "wenn": [
+    "f_zucker"
+   ],
+   "fertig": [
+    "f_spaziergang"
+   ]
+  },
+  {
+   "id": "z_morel",
+   "text": "Stell Morel zur Rede.",
+   "hilfen": [
+    "Er behauptet zwei Dinge, die nicht stimmen. Die Zuckerdose widerlegt das eine, der Schnee das andere."
+   ],
+   "wenn": [
+    "f_spaziergang"
+   ],
+   "fertig": [
+    "verhoer:v_morel"
+   ]
+  },
+  {
+   "id": "z_dessert",
+   "text": "Kümmere dich um die Heizung.",
+   "hilfen": [
+    "Sieh in den Herd. Der Hund trägt ein Halsband.",
+    "Er hat den Rest aus Lindqvists Kanne getrunken. Frag die Ärztin, wie es ihm geht."
+   ],
+   "wenn": [
+    "ereignis:e_dessert"
+   ],
+   "fertig": [
+    "ne_halsband",
+    "f_gesund"
+   ]
+  },
+  {
+   "id": "z_zettel",
+   "text": "Morel schreibt jede Bestellung auf. Wer war nachts wo?",
+   "hilfen": [
+    "Die Zettel stecken auf einem Nagel neben der Spüle."
+   ],
+   "wenn": [
+    "verhoer:v_morel"
+   ],
+   "fertig": [
+    "raetsel:r_zettel"
+   ]
+  },
+  {
+   "id": "z_bett4",
+   "text": "Auf Lindqvists Liste steht der Junge auf Bett vier. Warum?",
+   "hilfen": [
+    "Sprich mit Lukas im Schlafwagen.",
+    "Huber führt im Gepäckwagen ein Buch über alle Betten."
+   ],
+   "fertig": [
+    "f_braun",
+    "ne_zuschlag"
+   ]
+  },
+  {
+   "id": "z_radio",
+   "text": "Hilf Lukas, das Radio zu bauen, und hör die Welt draußen ab.",
+   "hilfen": [
+    "Er braucht Draht, einen Trichter und eine Batterie.",
+    "Morel hat in der Küche etwas mit Drähten. Ein Trichter hängt im Gepäckwagen, die Batterie steckt im Schrank am Ende vom Schlafwagen."
+   ],
+   "wenn": [
+    "thema:student_radio"
+   ],
+   "fertig": [
+    "raetsel:r_funk"
+   ]
+  },
+  {
+   "id": "z_lukas",
+   "text": "Lukas wollte über etwas nachdenken. Jetzt hat er lange genug nachgedacht.",
+   "hilfen": [
+    "Seine Fahrkarte hat die falsche Farbe.",
+    "Auf einem von Morels Zetteln steht, dass ein Platz leer war."
+   ],
+   "wenn": [
+    "raetsel:r_funk",
+    "raetsel:r_zettel"
+   ],
+   "fertig": [
+    "verhoer:v_lukas"
+   ]
+  },
+  {
+   "id": "z_nase",
+   "text": "Du riechst nichts. Dessert schon.",
+   "hilfen": [
+    "Nimm ihn mit in den Gang vor Abteil sieben. Dort liegt noch das Wachs."
+   ],
+   "wenn": [
+    "ne_halsband",
+    "f_gesund"
+   ],
+   "fertig": [
+    "ne_nase"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "spuele_bordkueche",
+   "zeilen": [
+    "Die kleine Schüssel auf dem Boden ist frisch gefüllt. Auf dem Zettel steht jetzt: „Für die Heizung. Bitte nicht streicheln.“"
+   ]
+  },
+  {
+   "id": "kleiderschrank_schlafwagen",
+   "zeilen": [
+    "Darin hängen acht Bademäntel der Bahn. In einem steckt noch jemandes Hausschuh, und im Hausschuh steckt eine Wurstscheibe."
+   ]
+  },
+  {
+   "id": "cabinet_20_9",
+   "zeilen": [
+    "Hinter den Noten liegt jetzt ein Knochen. Jemand hat Vertrauen zu Musikern."
+   ]
+  },
+  {
+   "id": "schrankkoffer_gepaeck",
+   "zeilen": [
+    "Die elf Anzüge hängen noch da. Das Hawaiihemd fehlt. Du beschließt, darüber nicht nachzudenken."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_dessert",
+   "zeilen": [
+    "Aus dem Herd steigt ein kleiner brauner Hund. Er ist ungefähr so lang wie ein Weißbrot und hat Ohren wie zwei Servietten.",
+    "Er sieht dich an. Er sieht den Teller an. Er trifft eine Entscheidung und setzt sich auf deinen Fuß.",
+    {
+     "wer": "waiter",
+     "text": "In Wien stand er auf einmal in der Küche. Draußen rief eine Dame, aber der Zug fuhr schon. Ich wollte ihn in Salzburg melden. Dann hat er mich angesehen."
+    },
+    "Du kennst diesen Blick. Du hast ihn gerade auf dem Fuß."
+   ],
+   "wenn": [
+    "verhoer:v_morel"
+   ],
+   "titel": "Dessert",
+   "zu": [
+    27.5,
+    10.5
+   ]
+  },
+  {
+   "id": "e_nase",
+   "zeilen": [
+    "Er läuft den Gang hinunter und setzt sich vor Abteil acht. Dann niest er dreimal, mit geschlossenen Augen.",
+    "„Gesundheit“, sagst du. Es ist schön, das auch einmal zu jemandem zu sagen.",
+    "Hinter dir raschelt Seide. Die Gräfin steht im Gang und hat alles gesehen.",
+    {
+     "wer": "countess",
+     "text": "Ein Hund ist kein Zeuge. Kommen Sie wieder, wenn er schreiben kann."
+    },
+    "Sie schließt die Tür hinter sich. Dessert niest noch einmal, und du verstehst ihn sehr gut."
+   ],
+   "wenn": [
+    "ne_nase"
+   ],
+   "titel": "Ein Zeuge mit vier Beinen",
+   "zu": [
+    11.5,
+    9.5
+   ],
+   "personen": {
+    "countess": "am_kleiderschrank_8"
+   }
+  },
+  {
+   "id": "e_abend",
+   "zeilen": [
+    "Es ist dunkel geworden. Morel hat neun Teller gedeckt und einen Napf. Huber setzt sich dazu und sieht den Napf lange an. „Die Heizung isst mit“, sagt er. „Ordnung muss sein.“",
+    "Lukas kommt als Letzter. Er setzt sich ganz an den Rand, damit er schnell wieder aufstehen kann.",
+    "In deiner Tasche steckt die Seite aus dem Bettenbuch. „Nicht sagen“, stand auf Lindqvists Liste."
+   ],
+   "wenn": [
+    "verhoer:v_lukas",
+    "ne_zuschlag",
+    "ne_nase",
+    "ne_ofen"
+   ],
+   "titel": "Erinnerung an Suppe",
+   "zeit": "abend",
+   "zu": "im_speisewagen_mitte",
+   "wahl": {
+    "frage": "Sagst du Lukas, wer sein Bett bezahlt hat?",
+    "optionen": [
+     {
+      "id": "sagen",
+      "text": "Ja. Er soll wissen, dass jemand ihn gesehen hat.",
+      "zeilen": [
+       "Lukas liest die Zeile dreimal. „Er hat genickt“, sagt er. „Jeden Abend. Und ich bin jedes Mal weggelaufen.“ Dann zieht er die Schuhe aus, zum ersten Mal seit Wien."
+      ],
+      "gibt": [
+       "g_ne_lukas_gesagt"
+      ]
+     },
+     {
+      "id": "schweigen",
+      "text": "Nein. Es war Lindqvists Geheimnis. Es war ein gutes.",
+      "zeilen": [
+       "„Schlafen Sie heute ohne Schuhe“, sagst du nur. „Niemand wirft Sie hinaus. Das ist eine Dienstauskunft.“ Huber nickt so streng, dass Lukas es glaubt."
+      ],
+      "gibt": [
+       "g_ne_lukas_geschwiegen"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
