@@ -1,0 +1,716 @@
+// Zustellungen nach dem Nachtexpress: fünf halbe Blätter, die mit Zügen, Schnee und Warten zu tun haben. Seit diesem Karton fährt Tamme mit.
+
+@post klingeln nach=nachtexpress
+# Komm bitte nicht zum Bahnhof
+= Please don’t come to the station
+* Sechster Karton, roch nach Mandarinen
+= Sixth box, smelt of tangerines
+Kariertes Papier, zwei Tintenkleckse, einer davon mit Beinen. Hinten steht: „Aufgabe vierunddreißig. Lag unten im Briefkasten. Das Kind schreibt wirklich sehr deutlich.“
+= Squared paper, two ink blots, one of them with legs. On the back it says: “Challenge thirty-four. Was in the letterbox downstairs. The child really does write very clearly.”
+Tamme fährt heute zum ersten Mal mit. Er hat den Wagen gewaschen. Walter hat ihm eine Mütze mitgebracht.
+= Tamme is coming along for the first time today. He has washed the van. Walter has brought him a cap.
+- sondern bleib oben am Fenster.
+= stay upstairs at the window instead.
+- Mach langsam auf, ich hab was in der Hand. Dein Jonas
+= Open the door slowly, I’ll have something in my hand. Yours, Jonas
++spur
+# Eine Buchung
+= A booking
+* Reisezentrum, Durchschlag
+= Ticket office, carbon copy
+„Kind reist allein. Der Schaffner weiß Bescheid. Das Kind auch, es hat uns alles zweimal erklärt.“
+= “Child travelling alone. The guard has been told. So has the child, who explained everything to us twice.”
+- Samstag, fünfundzwanzigster Oktober, Wagen fünf, Fensterplatz
+= Saturday, twenty-fifth of October, coach five, window seat
+- Storniert am dreiundzwanzigsten Oktober
+= Cancelled on the twenty-third of October
++spur
+# Eine Postkarte mit Dackel
+= A postcard with a dachshund
+* An der Pinnwand in einem Kinderzimmer, Bild nach hinten
+= On the pinboard in a child’s room, picture to the wall
+„Lieber Jonas, ich habe deinen Brief bekommen. Du bist jetzt groß. Da will man nicht mehr, dass alle sehen, wie einen die Oma abholt.“
+= “Dear Jonas, I got your letter. You are a big boy now. You don’t want everybody to see your grandma meeting you any more.”
+„Ich verstehe das. Dann machen wir es eben ein andermal. Deine Oma Gerlinde.“
+= “I understand. We’ll do it some other time, then. Love, Grandma Gerlinde.”
++spur
+# Mein Plan, streng geheim
+= My plan, top secret
+* Aus einem Matheheft
+= From a maths book
+- Alle klingeln bei Oma. Der Postbote, Papa, Herr Aydin. Nur ich nie. Ich komme immer schon mit ihr zusammen an.
+= Everybody rings Grandma’s bell. The postman, Dad, Mr. Aydin. Everybody but me. I always arrive together with her.
+- Dritter Stock, oberste Klingel links. Einmal kurz.
+= Third floor, top bell on the left. Once, briefly.
+- Dann bis zwanzig zählen. So lange braucht sie vom Sessel.
+= Then count to twenty. That’s how long she takes from her armchair.
++spur
+# Zettel im Treppenhaus
+= A note on the stairs
+* Zwischen zweitem und drittem Stock
+= Between the second and third floors
+„Frau Pohl, seit Ende Oktober riecht es samstags nicht mehr nach Streuselkuchen. Sind Sie krank? Brauchen Sie etwas? Ich habe Mehl. Aydin, zweiter Stock.“
+= “Mrs. Pohl, since the end of October there has been no smell of crumble cake on Saturdays. Are you ill? Do you need anything? I have flour. Aydin, second floor.”
++schritt loesung=2
+# Wer hat nur die obere Hälfte bekommen?
+= Who only received the top half?
+- Der Schaffner in Wagen fünf
+= The guard in coach five
+- Gerlinde Pohl, dritter Stock
+= Gerlinde Pohl, third floor
+- Herr Aydin mit dem Mehl
+= Mr. Aydin with the flour
+- Jonas’ Vater
+= Jonas’s father
+? Wer hat geantwortet, obwohl der Brief noch gar nicht zu Ende war?
+= Who answered before the letter was finished?
+! Oben stand nur: Komm bitte nicht. Da hat sie den Kuchen gar nicht erst angefangen.
+= The top only said: please don’t come. So she never even started on the cake.
++raetsel rucksack art=handgriff
+# Seit Oktober gepackt
+= Packed since October
+Jonas hat nie ausgepackt. Was hatte er in der Hand?
+= Jonas never unpacked. What was he going to have in his hand?
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "4b6a7a"
+$ rahmen: "koffer"
+++ding was=tuch x=60 y=48 gross=1.7 farbe=c98a3a lose=ja ueber=oma_tasse
+Ein Pullover mit Rentier. Er ist sehr vorsichtig um etwas herumgewickelt.
+= A jumper with a reindeer. It has been wrapped very carefully around something.
+++ding was=socken x=22 y=28 gross=1.2 farbe=6f8f5a
+Drei Socken. Falls eine nass wird.
+= Three socks. In case one gets wet.
+++ding was=stulle x=80 y=80 gross=1.0
+Ein Brot aus Holz, vom Kaufladen. Das echte hat jemand rechtzeitig gerettet.
+= A sandwich made of wood, from a toy shop. Somebody rescued the real one in time.
+++fund oma_tasse was=tasse x=60 y=50 gross=1.3
+# Eine Tasse, selbst getöpfert
+= A cup, home-made
+Sie steht ein wenig schief. „OMA“ steht darauf, und das letzte A musste schon auf den Henkel.
+= It leans a little. It says “GRAN” on it, and the last letter had to go on the handle.
+++fund fahrkarte_jonas was=fahrkarte x=28 y=66 gross=1.1 dreh=-14
+# Eine Fahrkarte, nie gelocht
+= A ticket, never punched
+Hinten steht: „Aufheben!!! Gilt bestimmt noch.“
+= On the back it says: “Keep!!! I’m sure it’s still valid.”
+++fund merkzettel was=zettel x=76 y=26 gross=0.8 sicht=lupe
+# Ein sehr kleiner Merkzettel
+= A very small reminder
+„Auf der Treppe nicht rennen. Wegen der Tasse.“
+= “No running on the stairs. Because of the cup.”
+++ende
+Tamme sieht in den Rucksack und dann sehr lange aus dem Fenster. „Ich fahr den auch selber hin“, sagt er.
+= Tamme looks into the rucksack and then out of the window for a very long time. “I’ll drive him there myself if I have to,” he says.
+! Eine Tasse mit Henkel und viel zu großen Buchstaben. Die trägt man nicht über einen Bahnsteig voller Koffer.
+= A cup with a handle and letters that are far too big. You don’t carry that across a platform full of suitcases.
++schritt loesung=3
+# Warum sollte sie nicht zum Bahnhof kommen?
+= Why wasn’t she supposed to come to the station?
+- Weil Jonas sich für sie schämt
+= Because Jonas is ashamed of her
+- Weil der Zug Verspätung haben würde
+= Because the train was going to be late
+- Weil er einmal selbst an ihrer Tür klingeln will
+= Because for once he wants to ring her bell himself
+- Weil er lieber zu Herrn Aydin wollte
+= Because he would rather have visited Mr. Aydin
+? Lies den ersten Satz in seinem Plan.
+= Read the first sentence of his plan.
+! Wer immer abgeholt wird, darf nie ankommen. Das ist einem Neunjährigen aufgefallen und sonst keinem.
+= If you are always met at the station, you never get to arrive. A nine-year-old noticed that, and nobody else did.
++ganz
+- Liebe Oma, ich fahre am Samstag ganz allein.
+= Dear Grandma, on Saturday I’m travelling all on my own.
+- Komm bitte nicht zum Bahnhof,
+= Please don’t come to the station,
+- sondern bleib oben am Fenster.
+= stay upstairs at the window instead.
+- Ich will einmal bei dir klingeln.
+= For once I want to ring your bell.
+- Mach langsam auf, ich hab was in der Hand. Dein Jonas
+= Open the door slowly, I’ll have something in my hand. Yours, Jonas
++antwort
+# Gerlinde Pohl, dritter Stock
+= Gerlinde Pohl, third floor
+Liebe Detektei, am Samstag stand ich ab eins am Fenster. Um zehn nach zwei kam er um die Ecke. Er ist nicht gerannt. Ich habe gesehen, wie schwer ihm das fiel.
+= Dear agency, on Saturday I stood at the window from one o’clock. At ten past two he came round the corner. He didn’t run. I could see how hard that was for him.
+Dann hat es geklingelt. Einmal kurz. Ich habe bis zwanzig gezählt, weil das so in seinem Plan steht. Bei elf habe ich aufgemacht.
+= Then the bell rang. Once, briefly. I counted to twenty, because that’s what it says in his plan. At eleven I opened the door.
+Die Tasse steht jetzt am Fenster. Sie tropft ein bisschen. Ich trinke eben schneller.
+= The cup is on the windowsill now. It leaks a little. I’ll just have to drink faster.
+
+@post speisewagen nach=nachtexpress
+# Ich kündige
+= I’m handing in my notice
+* Sechster Karton, auf der Rückseite einer Speisekarte
+= Sixth box, on the back of a menu
+Kugelschreiber, eilig, mit einem Suppenfleck als Punkt. Dazu hat jemand geschrieben: „Aufgabe sechsunddreißig. Klemmte an der Kaffeemaschine im Speisewagen. Der obere Teil reicht völlig.“
+= Ballpoint pen, in a hurry, with a drop of soup for a full stop. Somebody has added: “Challenge thirty-six. Was stuck to the coffee machine in the dining car. The top part will do nicely.”
+„Speisewagen“, sagt Can. „Da kippt immer alles, und trotzdem lächeln sie.“
+= “Dining cars,” says Can. “Everything keeps tipping over, and they still smile.”
+- sobald du es auch tust.
+= as soon as you do, too.
+- Zwei Herdplatten, vier Tische, keine Kurven. R.
+= Two hotplates, four tables, no bends. R.
++spur
+# Der Dienstplan
+= The duty roster
+* Speisewagen, die letzten zwölf Monate
+= Dining car, the last twelve months
+- Bis Oktober: Kolb in der Küche, Halasz am Tisch. Jede Fahrt zusammen, seit elf Jahren.
+= Until October: Kolb in the kitchen, Halasz at the tables. Every trip together, for eleven years.
+- Ab November: Halasz fährt nur noch nach Süden, auf eigenen Wunsch.
+= From November: Halasz only travels south, at his own request.
+- Kolb fährt nach Norden. Sie hat gar nicht gekündigt. Wir haben zweimal nachgefragt.
+= Kolb travels north. She hasn’t handed in her notice at all. We asked twice.
++spur
+# Bestellzettel
+= Order slips
+* Aus einer Schublade in der Zugküche, alle aufgehoben
+= From a drawer in the train’s kitchen, all of them kept
+- „Tisch vier: einmal Suppe. Tisch zwei: noch einmal Suppe. Der Herr hat ihretwegen seinen Bahnhof verpasst.“
+= “Table four: one soup. Table two: another soup. It made the gentleman miss his station.”
+- „Achtung, Linkskurve. Tibor, halt die Tassen fest!“
+= “Watch out, left-hand bend. Tibor, hold on to the cups!”
+- „Renate, eines Tages essen wir selbst einmal an einem Tisch. Gleichzeitig. T.“
+= “Renate, one day we’ll sit down at a table and eat, too. At the same time. T.”
++spur
+# Eine Anzeige
+= An advertisement
+* Aushang am Bahnhof Kleinreuth
+= Notice at Kleinreuth station
+„Café zu vermieten, direkt am Gleis. Vier Tische, zwei Herdplatten. Es bewegt sich nicht.“
+= “Café to let, right by the track. Four tables, two hotplates. It does not move.”
+Darunter mit Bleistift: „Dame mit Kochmütze hat es angesehen. Wollte zwei Schlüssel. Liegen für sie im Schließfach.“
+= Below it, in pencil: “Lady in a chef’s hat has viewed it. Wanted two keys. Left for her in the locker.”
++spur
+# Der Sitzplan
+= The seating plan
+* Hängt neben der Schwingtür, Wagen zwölf
+= Hanging next to the swing door, coach twelve
+- Tisch eins bis acht: für Gäste.
+= Tables one to eight: for guests.
+- Tisch neun: wackelt. Dort isst das Personal. Immer nur einer, der andere arbeitet.
+= Table nine: wobbles. That’s where the staff eat. Only ever one at a time, the other one is working.
+- Mit rotem Stift: „Die Nummer vom Schließfach vergisst du nie. Erst unser Wagen, dann unser Tisch.“
+= In red pen: “You’ll never forget the number of the locker. First our coach, then our table.”
++schritt loesung=1
+# Wer hat „Ich kündige“ gelesen und ist gegangen?
+= Who read “I’m handing in my notice” and left?
+- Tibor Halasz, der Kellner
+= Tibor Halasz, the waiter
+- Renate Kolb, die Köchin
+= Renate Kolb, the cook
+- Der Herr mit der Suppe
+= The gentleman with the soup
+? Wer fährt seit November auf eigenen Wunsch in die andere Richtung?
+= Who has been travelling in the other direction since November, at their own request?
+! Elf Jahre lang hat sie ihm Zettel an die Maschine geklemmt. Dieser war nur halb. Er wollte nicht dabei sein, wenn sie geht. Also ist er zuerst gegangen.
+= For eleven years she stuck notes to the machine for him. This one was only half there. He didn’t want to be around when she left. So he left first.
++raetsel schliessfach art=schloss
+# Das Schließfach am Bahnhof
+= The locker at the station
+Vier Rädchen. Erst der Wagen, dann der Tisch.
+= Four little wheels. First the coach, then the table.
+$ loesung: "1209"
+? An welchem Tisch isst das Personal?
+= At which table do the staff eat?
+? Der Tisch hat nur eine Ziffer. Davor kommt eine Null.
+= The table only has one digit. Put a zero in front of it.
+! Wagen zwölf, Tisch neun. Es klemmt kurz, dann geht es auf. Drinnen riecht es nach Suppengrün.
+= Coach twelve, table nine. It sticks for a moment, then it opens. It smells of soup vegetables inside.
++raetsel fachinhalt art=handgriff
+# Seit Oktober im Fach
+= In the locker since October
+Was hat Renate hier hinterlegt?
+= What did Renate leave in here?
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ rahmen: "kiste"
+++ding was=taschentuch x=52 y=44 gross=1.7 lose=ja ueber=zwei_schluessel
+Eine Serviette, zum Schwan gefaltet. Er ist ein bisschen müde geworden.
+= A napkin, folded into a swan. It has got a little tired.
+++ding was=loeffel x=20 y=74 gross=1.1 dreh=30
+Ein Suppenlöffel. Zum Probieren.
+= A soup spoon. For tasting.
+++fund zwei_schluessel was=schluesselbund x=52 y=46 gross=1.2
+# Zwei gleiche Schlüssel
+= Two identical keys
+An dem einen hängt ein R. An dem anderen hängt ein T.
+= One has an R on it. The other has a T.
+++fund karte_neu was=brief x=80 y=58 gross=0.8 dreh=8
+# Eine neue Speisekarte
+= A new menu
+„Heute: Suppe. Morgen: auch Suppe. Küche: Renate. Bedienung: Tibor, falls er mag.“
+= “Today: soup. Tomorrow: soup as well. Kitchen: Renate. Service: Tibor, if he feels like it.”
+++fund tischschild was=zettel x=30 y=32 gross=0.9 sicht=lupe
+# Ein winziges Tischschild
+= A tiny table sign
+„Reserviert fürs Personal. Gleichzeitig.“
+= “Reserved for staff. At the same time.”
+! Zwei Schlüssel, eine Karte und ein Tisch, der nicht wackelt. Can will sofort losfahren.
+= Two keys, one menu and a table that doesn’t wobble. Can wants to set off at once.
++schritt loesung=2
+# Was hat Renate wirklich geschrieben?
+= What did Renate really write?
+- Dass sie genug von ihm hat
+= That she has had enough of him
+- Dass sie nur aufhört, wenn er mitkommt
+= That she’ll only leave if he comes along
+- Dass sie nach Norden zieht
+= That she is moving north
+? „Sobald du es auch tust.“
+= “As soon as you do, too.”
+! Es war gar keine Kündigung. Es war ein Antrag, mit Suppe.
+= It wasn’t a resignation at all. It was a proposal, with soup.
++ganz
+- Ich kündige,
+= I’m handing in my notice
+- sobald du es auch tust.
+= as soon as you do, too.
+- In Kleinreuth steht ein Café leer, direkt am Gleis.
+= There’s an empty café in Kleinreuth, right by the track.
+- Zwei Herdplatten, vier Tische, keine Kurven. R.
+= Two hotplates, four tables, no bends. R.
++antwort
+# Renate und Tibor, Café am Gleis
+= Renate and Tibor, Trackside Café
+Liebe Detektei, Ihr Briefträger hat mich auf dem Bahnsteig in Basel gefunden. Ich habe gelesen und bin in den falschen Zug gestiegen. Also in den richtigen.
+= Dear agency, your postman found me on the platform in Basel. I read it and got on the wrong train. The right one, that is.
+Wir haben am Sonntag geöffnet. Bei jedem Zug, der draußen vorbeifährt, halten wir beide die Tassen fest. Es ist noch nie eine gefallen. Wir können es nur nicht lassen.
+= We opened on Sunday. Every time a train goes past outside we both hold on to the cups. Not one has ever fallen. We just can’t help it.
+Um drei setzen wir uns hin, an Tisch vier. Gleichzeitig. Wir haben festgestellt, dass ich schneller esse. Das wussten wir elf Jahre lang nicht. Tibor
+= At three we sit down, at table four. At the same time. It turns out that I eat faster. For eleven years we had no idea. Tibor
+
+@post gleis_drei nach=nachtexpress
+# Der Herr, der die Züge ansagt
+= The gentleman who announces the trains
+* Sechster Karton, gefaltet in einem alten Fahrplan
+= Sixth box, folded into an old timetable
+Eine schöne, eilige Schrift, geschrieben im Stehen. Hinten steht: „Aufgabe siebenundsechzig. Aus dem Kummerkasten am Bahnhof. Der obere Satz ist doch wunderbar gemein.“
+= A beautiful hurried hand, written standing up. On the back it says: “Challenge sixty-seven. From the complaints box at the station. The top sentence is wonderfully nasty, isn’t it.”
+- ohne meinen Zug zu verpassen.
+= without missing my train.
+- Sagen Sie doch bitte einmal etwas Langweiliges. Dora Stein, Gleis drei
+= Would you please say something boring for once? Dora Stein, platform three
++spur
+# Aus der Personalakte
+= From the staff file
+* Bahnhof Neukirch
+= Neukirch station
+- Bernhard Loos, Ansager, neunzehn Jahre am Mikrofon. Nie ein Versprecher.
+= Bernhard Loos, announcer, nineteen years at the microphone. Never a slip of the tongue.
+- Im Juni auf eigenen Wunsch in die Gepäckaufbewahrung versetzt.
+= Transferred to left luggage in June, at his own request.
+- Begründung: „Man kann mich nicht mehr hören.“
+= Reason: “People can’t bear to hear me any more.”
++spur
+# Ein Notizbuch mit gelbem Einband
+= A notebook with a yellow cover
+* Lag auf einer Bank an Gleis drei
+= Was lying on a bench on platform three
+- Montag: Zug um sieben verpasst. Er hat „Vorsicht an der Bahnsteigkante“ gesagt.
+= Monday: missed the seven o’clock train. He said “Please stand clear of the platform edge”.
+- Mittwoch: Zug um sieben erreicht. Den um halb acht trotzdem noch abgewartet, wegen der Ansage.
+= Wednesday: caught the seven o’clock. Would have liked to wait for the half past seven as well, for the announcement.
+- Seit Juni: jeden Zug erreicht. Furchtbar.
+= Since June: caught every single train. Dreadful.
++spur
+# Von der Technik
+= From the technicians
+* An alle Bahnsteige
+= To all platforms
+„Die neue Ansage kommt aus dem Computer. Wir haben sie aus alten Aufnahmen von Herrn Loos zusammengeklebt. Man merkt es kaum.“
+= “The new announcements come from the computer. We stuck them together from old recordings of Mr. Loos. You can hardly tell.”
+„Nur an Gleis drei wünscht sie manchmal mitten im Satz einen schönen Tag.“
+= “It’s only on platform three that it sometimes wishes people a nice day in the middle of a sentence.”
++spur
+# Aus Doras Büro
+= From Dora’s office
+* Zettel vom Chef
+= A note from her boss
+„Frau Stein kommt seit dem Sommer immer pünktlich. Sie sieht dabei sehr unglücklich aus. Früher kam sie zu spät und hat gesungen. Kann man das wieder einstellen?“
+= “Since the summer Ms. Stein has always been on time. She looks very unhappy about it. She used to be late and sing. Can we have that back?”
++schritt loesung=3
+# Wem fehlt das Ende von diesem Satz?
+= Who is missing the end of this sentence?
+- Doras Chef
+= Dora’s boss
+- Den Leuten von der Technik
+= The technicians
+- Bernhard Loos in der Gepäckaufbewahrung
+= Bernhard Loos in left luggage
+- Allen Fahrgästen an Gleis drei
+= All the passengers on platform three
+? „Man kann mich nicht mehr hören.“ Wo hat er das wohl gelesen?
+= “People can’t bear to hear me any more.” Where might he have read that?
+! Der Brief war an den Herrn, der die Züge ansagt. Angekommen ist nur: Ich kann Ihre Stimme nicht mehr hören.
+= The letter was for the gentleman who announces the trains. All that arrived was: I can no longer listen to your voice.
++raetsel ansageband art=handgriff
+# Die letzte Ansage im Juni
+= The last announcement in June
+Die Bahnhofsleitung hat etwas herausgeschnitten. Finde die Stelle, dann das Stück.
+= The station management cut something out. Find the place, then the piece.
+$ handgriff: "tonband"
+++satz loos
+# Bernhard Loos
+= Bernhard Loos
+Guten Morgen auf Gleis drei.
+= Good morning, platform three.
+++satz loos schnitt=ja
+# Bernhard Loos
+= Bernhard Loos
+Der Zug um sieben Uhr steht zur Abfahrt bereit.
+= The seven o’clock train is ready to leave.
+++satz loos
+# Bernhard Loos
+= Bernhard Loos
+Bitte einsteigen und die Türen schließen.
+= Please board the train and close the doors.
+++satz loos knackt=ja
+# Bernhard Loos
+= Bernhard Loos
+Vorsicht an der Bahnsteigkante.
+= Please stand clear of the platform edge.
+++satz loos
+# Bernhard Loos
+= Bernhard Loos
+Ich wünsche Ihnen einen schönen Tag.
+= I wish you a very nice day.
+++schnipsel loos nach=1
+# Ein Stück Band mit gelbem Punkt
+= A piece of tape with a yellow dot
+Er wartet noch eine Minute auf die Dame mit dem gelben Schirm.
+= It will wait another minute for the lady with the yellow umbrella.
+++schnipsel loos
+# Ein Stück vom Boden
+= A piece from the floor
+Der Zug nach Süden fällt heute leider aus.
+= The southbound train has unfortunately been cancelled today.
+! Das war im Februar. Da tickt eine ganz andere Uhr.
+= That was in February. There’s a completely different clock ticking.
+++schnipsel loos
+# Ein Stück mit Klebeband
+= A piece with sticky tape
+Ein Hund sucht seinen Besitzer. Er wartet am Schalter.
+= A dog is looking for its owner. It is waiting at the counter.
+! Schade. Aber hier tickt die Uhr zu schnell.
+= A pity. But here the clock is ticking too fast.
+++ende
+Can spielt es dreimal ab. Beim dritten Mal sagt Marlies leise: „So spricht man, wenn man nur einen Menschen meint.“
+= Can plays it three times. The third time Marlies says softly: “That is how you speak when you only mean one person.”
+! Er hat sie jeden Morgen gesehen. Und er hat den Zug für sie angehalten, neunzehn Jahre ohne Versprecher und eine Minute lang ohne Vorschrift.
+= He saw her every morning. And he held the train for her: nineteen years without a slip, and one minute without permission.
++schritt loesung=2
+# Was wollte Dora ihm sagen?
+= What did Dora want to tell him?
+- Dass er sich eine andere Arbeit suchen soll
+= That he should look for a different job
+- Dass sie beim Zuhören das Einsteigen vergisst
+= That she forgets to board while she’s listening
+- Dass die Züge zu früh fahren
+= That the trains leave too early
+? Lies noch einmal, was sie am Mittwoch geschrieben hat.
+= Read again what she wrote on Wednesday.
+! Es war die schönste Beschwerde, die der Kummerkasten je gesehen hat.
+= It was the loveliest complaint that box had ever seen.
++ganz
+- An den Herrn, der die Züge ansagt:
+= To the gentleman who announces the trains:
+- Ich kann Ihre Stimme nicht mehr hören,
+= I can no longer listen to your voice
+- ohne meinen Zug zu verpassen.
+= without missing my train.
+- Sagen Sie doch bitte einmal etwas Langweiliges. Dora Stein, Gleis drei
+= Would you please say something boring for once? Dora Stein, platform three
++antwort
+# Dora Stein, wieder unpünktlich
+= Dora Stein, late again
+Sehr geehrte Detektei, am Montag knackte es im Lautsprecher. Dann kam er. Ohne Computer.
+= Dear agency, on Monday there was a crackle in the loudspeaker. Then there he was. Without a computer.
+„Auf Gleis drei“, hat er gesagt, „fährt in den nächsten zehn Minuten überhaupt nichts ein. Bitte bleiben Sie stehen. Ich komme herunter.“
+= “On platform three,” he said, “nothing whatsoever will arrive for the next ten minutes. Please stay where you are. I’m coming down.”
+Ohne Mikrofon stottert er übrigens. Ich finde es wunderbar. Mein Chef lässt grüßen. Ich singe wieder.
+= Without a microphone he stammers, by the way. I think it’s wonderful. My boss sends his regards. I’m singing again.
+
+@post schneemann nach=nachtexpress
+# Euer Schneemann muss weg
+= Your snowman has to go
+* Sechster Karton, gewellt, einmal nass geworden
+= Sixth box, wavy, got wet at some point
+Ein Aushang aus einem Treppenhaus, mit Reißzweckenloch. Hinten steht: „Aufgabe einundfünfzig. Hing bei uns im Flur. Oben ist es viel lustiger.“
+= A notice from a stairwell, with a drawing pin hole. On the back it says: “Challenge fifty-one. Was hanging in our hallway. The top bit is much funnier.”
+Draußen schneit es gerade. Merle sieht hinaus und sagt: „Wer schreibt denn so etwas an Kinder?“
+= It is snowing outside. Merle looks out and says: “Who writes a thing like that to children?”
+- von der Einfahrt, sonst nimmt ihn morgen früh der Schneepflug mit.
+= from the driveway, or the snow plough will take him in the morning.
+- Stellt ihn doch vor mein Fenster. Da steht nie jemand.
+= Why not put him outside my window? Nobody ever stands there.
++spur
+# Geheime Liste
+= Secret list
+* Gefunden im Fahrradkeller, letzter Winter
+= Found in the bicycle cellar, last winter
+„Er muss weg, hat sie gesagt. Wir haben ihn versteckt. In Teilen. Niemand verrät etwas!“ Darunter sind vier Namen und ein Pfotenabdruck.
+= “She says he has to go. We’ve hidden him. In parts. Nobody tells!” Below that are four names and a paw print.
+- Lina: Mein Versteck ist kalt und hat ein Licht, das angeht.
+= Lina: My hiding place is cold and has a light that comes on.
+- Emil: Mein Versteck fährt von allein auf und ab.
+= Emil: My hiding place goes up and down by itself.
+- Noor: Mein Versteck schläft im Winter und hat zwei Räder.
+= Noor: My hiding place sleeps in winter and has two wheels.
+- Ben: Ich hab ihn auf dem Kopf. Merkt keiner.
+= Ben: I’m wearing it on my head. Nobody’s noticed.
++spur
+# Aus dem Meldebuch der Hausmeisterin
+= From the caretaker’s logbook
+* Haus sieben, letzter Februar
+= Number seven, last February
+- Im Aufzug liegen zwei Stück Kohle. Sie sehen einen an.
+= There are two lumps of coal in the lift. They look at you.
+- Im Kühlschrank der Waschküche eine Karotte mit Zettel: „Bitte nicht essen, ist eine Nase.“
+= In the laundry room fridge, a carrot with a note: “Please don’t eat, this is a nose.”
+- Bens Mutter sucht ihren Topfdeckel.
+= Ben’s mother is looking for the lid of her saucepan.
++spur
+# Ein Brief, nie abgeschickt
+= A letter, never posted
+* Frau Zander, Erdgeschoss links
+= Mrs. Zander, ground floor left
+„Liebe Kinder, ich habe seit dem Aushang jeden Morgen nachgesehen. Vor meinem Fenster steht keiner. Ihr habt sicher einen besseren Platz gefunden. Es war nur eine Idee.“
+= “Dear children, since I put up the notice I have looked every morning. There’s nobody outside my window. I’m sure you found a better place. It was only an idea.”
++spur
+# Mitteilung des Winterdienstes
+= Notice from the snow clearance service
+* An alle Hausnummern
+= To all house numbers
+„Ab morgen räumen wir um fünf Uhr früh. Bitte halten Sie die Einfahrten frei. Letztes Jahr haben wir versehentlich einen Schneemann mitgenommen. Der Fahrer hat sich bis heute nicht davon erholt.“
+= “From tomorrow we’ll be clearing at five in the morning. Please keep the driveways free. Last year we took a snowman along by accident. The driver still hasn’t got over it.”
++schritt loesung=2
+# Wer hat den Aushang geschrieben?
+= Who wrote the notice?
+- Die Hausmeisterin
+= The caretaker
+- Frau Zander aus dem Erdgeschoss
+= Mrs. Zander on the ground floor
+- Der Fahrer vom Winterdienst
+= The driver from the snow clearance service
+? Wer hat danach jeden Morgen aus dem Fenster gesehen?
+= Who looked out of the window every morning after that?
+! Sie wollte ihn retten. Die Kinder haben nur gelesen, dass er weg muss. Seitdem grüßt sie im Haus keiner mehr unter zwölf.
+= She was trying to save him. All the children read was that he had to go. Since then nobody under the age of twelve has said hello to her.
++raetsel verstecke art=zuordnen
+# Wo ist er denn?
+= Where is he, then?
+Vier Kinder, vier Verstecke. Wer hat welches Teil?
+= Four children, four hiding places. Who has which part?
+++links
+Lina
+= Lina
+Emil
+= Emil
+Noor
+= Noor
+Ben
+= Ben
+++rechts
+Die Nase, im Kühlschrank der Waschküche
+= The nose, in the laundry room fridge
+Die Augen, im Aufzug
+= The eyes, in the lift
+Der Schal, im Korb vom Fahrrad
+= The scarf, in the bicycle basket
+Der Hut, ein Topfdeckel
+= The hat, a saucepan lid
+? Welches Versteck hat ein Licht, das angeht?
+= Which hiding place has a light that comes on?
+? Zwei Räder, und im Winter schläft es im Keller.
+= Two wheels, and in winter it sleeps in the cellar.
+! Nase, Augen, Schal und Hut. Es fehlt nur noch der Mann. Zum Glück schneit es.
+= Nose, eyes, scarf and hat. All that’s missing is the man. Luckily it’s snowing.
++raetsel hofstelle art=handgriff
+# Wo er letztes Jahr stand
+= Where he stood last year
+Unter dem neuen Schnee liegt noch etwas vom alten Schneemann.
+= Something of the old snowman is still lying under the new snow.
+$ handgriff: "nahaufnahme"
+$ grund: "pflaster"
+$ belag: "schnee"
+++ding was=zweig x=20 y=70 gross=1.4 dreh=-30
+Ein Arm. Er winkt noch.
+= An arm. It’s still waving.
+++ding was=zweig x=82 y=66 gross=1.4 dreh=35
+Der andere Arm. Der auch.
+= The other arm. So is this one.
+++fund kn_eins was=knopf x=46 y=36 gross=1.1 farbe=2f4a7a sicht=pinsel
+# Ein großer blauer Knopf
+= A big blue button
+Er gehört an einen Wintermantel, Größe Erdgeschoss links.
+= It belongs on a winter coat, size ground floor left.
+++fund kn_zwei was=knopf x=58 y=56 gross=1.1 farbe=2f4a7a sicht=pinsel
+# Noch einer, genau gleich
+= Another one, exactly the same
+Jemand hat dem Schneemann die eigenen Knöpfe geschenkt. Nachts, als keiner hinsah.
+= Somebody gave the snowman her own buttons. At night, when nobody was watching.
+++fund handschuhe was=handschuh x=32 y=52 gross=1.0 farbe=a5423a sicht=pinsel
+# Ein sehr kleiner Handschuh
+= A very small glove
+„Noor“ steht innen. Gestrickt ist er wie der Schal von Frau Zander.
+= It says “Noor” inside. It’s knitted just like Mrs. Zander’s scarf.
+++ende
+Merle klopft sich den Schnee von den Knien. „Sie hat ihm die Knöpfe von ihrem Mantel gegeben“, sagt sie. „Und dann hat sie das hier geschrieben, damit er nicht überfahren wird.“
+= Merle knocks the snow off her knees. “She gave him the buttons from her own coat,” she says. “And then she wrote this so that he wouldn’t get run over.”
+! Zwei blaue Knöpfe. An Frau Zanders Mantel fehlen genau zwei. Sie sagt, das zieht ein bisschen, aber es war ja für einen guten Mann.
+= Two blue buttons. Exactly two are missing from Mrs. Zander’s coat. She says it’s a bit draughty, but it was for a good man, after all.
++ganz
+- An die Kinder von Haus sieben: Euer Schneemann muss weg
+= To the children of number seven: Your snowman has to go
+- von der Einfahrt, sonst nimmt ihn morgen früh der Schneepflug mit.
+= from the driveway, or the snow plough will take him in the morning.
+- Stellt ihn doch vor mein Fenster. Da steht nie jemand.
+= Why not put him outside my window? Nobody ever stands there.
+- Ich passe auf ihn auf. Frau Zander
+= I’ll look after him. Mrs. Zander
++antwort
+# Lina, Emil, Noor, Ben und Frau Zander
+= Lina, Emil, Noor, Ben and Mrs. Zander
+Liebe Detektei, wir haben uns entschuldigt. Zu viert, im Chor. Frau Zander hat sich auch entschuldigt, obwohl sie gar nichts gemacht hat. Dann gab es Waffeln.
+= Dear agency, we said sorry. All four of us, in chorus. Mrs. Zander said sorry as well, although she hadn’t done anything. Then there were waffles.
+Er steht jetzt vor ihrem Fenster und sieht hinein. Sie sieht hinaus. Sie sagt, sie verstehen sich, er redet auch nicht viel.
+= Now he stands outside her window, looking in. She looks out. She says they get on well, he doesn’t talk much either.
+Jeden Tag nach der Schule rücken wir ihm den Deckel gerade. Der Schneepflug hat gestern gehupt. Er hat gewunken. Also der Fahrer.
+= Every day after school we straighten his lid. Yesterday the snow plough sounded its horn. He waved. The driver, that is.
+
+@post fernschach nach=nachtexpress
+# Partie dreiundvierzig
+= Game forty-three
+* Sechster Karton, ein schmaler Zettel mit Ölfleck
+= Sixth box, a narrow slip with an oil stain
+Zimmermannsbleistift, sehr gerade Zahlen. Hinten steht: „Aufgabe zweiundvierzig. Fiel aus der Lok, als mein Onkel ausstieg. Oben klingt es wie das Ende.“
+= Carpenter’s pencil, very straight figures. On the back it says: “Challenge forty-two. Fell out of the engine when my uncle climbed down. The top bit sounds like the end.”
+Fatma legt den Zettel auf den Tisch und stellt einen Salzstreuer daneben. „Das ist Schach“, sagt sie.
+= Fatma puts the slip on the table and stands a salt cellar next to it. “That’s chess,” she says.
+- e vier einen Bauern her und sonst gar nichts.
+= one pawn on e four and nothing else.
+- Du bist am Zug. Ottokar
+= It’s your move. Ottokar
++spur
+# Zwei Stellwerke
+= Two signal boxes
+* Aus der Vereinszeitung der Eisenbahner
+= From the railwaymen’s club magazine
+Alfons Reiter sitzt in Obertal, Ottokar Lamm in Niedertal. Zwischen ihnen liegen vierzig Kilometer Gleis. Seit einunddreißig Jahren spielen sie Schach.
+= Alfons Reiter is in Obertal, Ottokar Lamm in Niedertal. Between them lie forty kilometres of track. They have been playing chess for thirty-one years.
+„Ein Brett haben wir beide. Die Züge schicken wir mit dem Zug“, sagt Herr Lamm. „Getroffen haben wir uns noch nie. Einer muss ja auf die Weichen aufpassen.“
+= “We each have a board. We send our moves by train,” says Mr. Lamm. “We’ve never met. Somebody has to mind the points, after all.”
++spur
+# Fünf Zettel aus der Lok
+= Five slips from the engine
+* Der Lokführer hebt alles auf, was durchs Fenster kommt
+= The driver keeps everything that comes in through the window
+- „Schöne Eröffnung. Bei uns blüht schon der Flieder. A.“
+= “Nice opening. The lilac is out already here. A.”
+- „Dein Springer steht im Regen. Meiner ist trocken. Sommergewitter. O.“
+= “Your knight is out in the rain. Mine is dry. Summer storm. O.”
+- „Schach! Entschuldige die Schrift, ich habe Kirschen gegessen. A.“
+= “Check! Sorry about the handwriting, I’ve been eating cherries. A.”
+- „Ich brauche Bedenkzeit. Die Blätter fallen auf die Weichen. O.“
+= “I need time to think. The leaves are falling on the points. O.”
+- „Lass dir Zeit. Ich habe schon Handschuhe an. A.“
+= “Take your time. I’m wearing gloves already. A.”
++spur
+# Wieder aus der Vereinszeitung
+= From the club magazine again
+* Spalte „Verschiedenes“
+= “Miscellaneous” column
+„Alfons Reiter hat sein Schachbrett auf den Dachboden getragen. Gewonnen habe er, sagt er, zum ersten Mal seit sechs Jahren. Er sieht nicht so aus.“
+= “Alfons Reiter has taken his chessboard up to the attic. He says he has won, for the first time in six years. He doesn’t look like it.”
++spur
+# Zettel am Stellwerk Niedertal
+= A note at Niedertal signal box
+* Hängt dort seit dem ersten Schnee vom letzten Jahr
+= Been there since the first snow of last year
+„An den Lokführer: War heute etwas für mich dabei? Nein? Morgen vielleicht. Er überlegt eben gründlich. O. Lamm.“
+= “To the driver: Was there anything for me today? No? Tomorrow, perhaps. He’s a thorough thinker, that’s all. O. Lamm.”
++raetsel lokzettel art=reihe
+# Ein Jahr in fünf Zetteln
+= A year in five slips
+Der Lokführer hat sie durcheinandergebracht. Leg sie in die richtige Reihenfolge.
+= The driver got them mixed up. Put them in the right order.
+++teile
+Der Flieder blüht
+= The lilac is out
+Kirschen
+= Cherries
+Ein Sommergewitter
+= A summer storm
+Blätter auf den Weichen
+= Leaves on the points
+Handschuhe
+= Gloves
+? Flieder blüht im Mai, Kirschen sind im Juni reif.
+= Lilac flowers in May, cherries are ripe in June.
+? Die Gewitter kommen im Hochsommer, erst danach fallen die Blätter.
+= The storms come in high summer, the leaves only fall afterwards.
+! Eine ganze Partie, und nebenbei ein ganzes Jahr. Danach kommt nur noch der Zettel, der zu früh aufhört.
+= A whole game, and a whole year along with it. After that there is only the slip that stops too soon.
++raetsel dachboden art=handgriff
+# Auf dem Dachboden in Obertal
+= In the attic in Obertal
+Alfons hat das Brett so stehen lassen, wie es war. Was siehst du unter dem Staub?
+= Alfons left the board exactly as it was. What can you see under the dust?
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ belag: "staub"
+++ding was=spinnwebe x=14 y=20 gross=1.4
+Hier zieht seit einem Jahr nur noch eine Spinne.
+= For a year nobody has made a move up here but a spider.
+++fund pferd_weiss was=schachfigur x=46 y=48 gross=1.1 farbe=e8dcc0 sicht=pinsel
+# Ein weißes Pferd
+= A white knight
+Es lauert neben einem Bauern mitten auf dem Brett. Unter ihm klebt ein Papierchen: „Falle!“ Das ist Alfons’ Schrift.
+= It is lurking next to a pawn in the middle of the board. There’s a scrap of paper stuck underneath: “Trap!” That’s Alfons’s handwriting.
+++fund obere_haelfte was=halbblatt x=74 y=36 gross=1.2 dreh=6 sicht=pinsel
+# Die obere Hälfte
+= The top half
+„Lieber Alfons, ich gebe auf“. Danach kommt eine sehr gerade Kante.
+= “Dear Alfons, I give up”. After that comes a very straight edge.
+++fund karte_leer was=zettel x=24 y=66 gross=1.4 dreh=-8 sicht=pinsel
+# Eine Glückwunschkarte an sich selbst
+= A card of congratulations to himself
+Er hat angefangen: „Sieg in Partie dreiundvierzig.“ Dann hat er den Stift hingelegt.
+= He started it: “Victory in game forty-three.” Then he put down the pen.
+! Er hat gewonnen und seinen Freund verloren. Beides stimmt nicht.
+= He won the game and lost his friend. Neither of those is true.
++schritt loesung=1
+# Wer ist seit einem Jahr am Zug?
+= Whose move has it been for a year?
+- Alfons, und er weiß es nicht
+= Alfons’s, and he doesn’t know
+- Ottokar, und er traut sich nicht
+= Ottokar’s, and he doesn’t dare
+- Niemand, die Partie ist zu Ende
+= Nobody’s, the game is over
+? „Er überlegt eben gründlich“, schreibt Herr Lamm.
+= “He’s a thorough thinker,” writes Mr. Lamm.
+! Der eine glaubt, dass der andere aufgegeben hat. Der andere glaubt, dass der eine noch nachdenkt. Zwischen ihnen liegen vierzig Kilometer und ein halber Satz.
+= One of them thinks the other has given up. The other thinks the first is still working it out. Between them lie forty kilometres and half a sentence.
++ganz
+- Lieber Alfons, ich gebe auf
+= Dear Alfons, I give up
+- e vier einen Bauern her und sonst gar nichts.
+= one pawn on e four and nothing else.
+- Die Falle habe ich natürlich gesehen.
+= I saw the trap, of course.
+- Du bist am Zug. Ottokar
+= It’s your move. Ottokar
++antwort
+# Alfons Reiter, Stellwerk Obertal
+= Alfons Reiter, Obertal signal box
+Liebe Detektei, ich habe das Brett wieder heruntergeholt und drei Stunden nachgedacht. Dann habe ich zum ersten Mal in einunddreißig Jahren meinen Zug selbst gebracht. Mit dem Zug.
+= Dear agency, I brought the board back down and thought for three hours. Then, for the first time in thirty-one years, I delivered my move in person. By train.
+Er stand am Fenster vom Stellwerk und hat auf die Uhr gesehen. „Du bist spät dran“, hat er gesagt. Er ist viel kleiner, als er schreibt.
+= He was standing at the window of the signal box, looking at the clock. “You’re late,” he said. He is much shorter than his handwriting.
+Er hat mich in vier Zügen matt gesetzt. Ich habe noch nie so gern verloren. Partie vierundvierzig läuft, der Flieder kommt bestimmt.
+= He checkmated me in four moves. I’ve never enjoyed losing so much. Game forty-four is under way, and the lilac is sure to come.

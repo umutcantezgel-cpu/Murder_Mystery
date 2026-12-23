@@ -135,26 +135,6 @@
    ]
   },
   {
-   "id": "lampe9",
-   "ort": "lampe_haft",
-   "titel": "Die sehr helle Lampe",
-   "text": [
-    "Sie summt. Unter ihr sieht jeder aus, als hätte er etwas getan."
-   ],
-   "wenn": [
-    "raetsel:r_ordnung"
-   ],
-   "handgriffe": [
-    {
-     "id": "aus",
-     "text": "Ausmachen",
-     "zeilen": [
-      "Paragraf siebzehn. Es knackt, und dann ist es nur noch grau."
-     ]
-    }
-   ]
-  },
-  {
    "id": "vorhang9",
    "ort": "vorhang_haft",
    "titel": "Der Vorhang",
@@ -311,12 +291,12 @@
    "ort": "tassenbank",
    "titel": "Vier Tassen unter einer Dachrinne",
    "text": [
-    "Jede ist verschieden voll, und jede klingt anders. Es ist das Pausenzeichen. Aber das Tauwetter spielt es rückwärts."
+    "Jede ist verschieden voll, und jede klingt anders. Es ist das Pausenzeichen. Aber das Tauwetter spielt es rückwärts. Das kleine Klavier steht unter einem Regenschirm und wartet."
    ],
    "handgriffe": [
     {
      "id": "stimmen",
-     "text": "Mitspielen",
+     "text": "Auf dem kleinen Klavier mitspielen",
      "zeilen": [
       "Poldi macht die Augen zu. „So klingt es, wenn etwas aufhört, das Ende zu sein“, sagt er."
      ],
@@ -1148,10 +1128,10 @@
   {
    "person": "poldi",
    "gruss": [
-    "Poldi steht im Hinterhof unter einer Dachrinne und hält die Hand hinter das Ohr. Vor ihm stehen vier Tassen auf einer Bank.",
+    "Poldi steht im Hinterhof unter einer Dachrinne und hält die Hand hinter das Ohr. Vor ihm stehen vier Tassen auf einer Bank und ein sehr kleines rotes Klavier.",
     {
      "wer": "poldi",
-     "text": "Pst! Es tropft fast ein Lied. Es fehlt nur ein bisserl Wasser. Helfen Sie mir, danach red ich mit Ihnen über alles."
+     "text": "Pst! Es tropft ein Lied. Ich hab das kleine Klavier aus dem Fundus mitgebracht, aber ich kann nur hören, nicht spielen. Helfen Sie mir, danach red ich mit Ihnen über alles."
     }
    ],
    "themen": [],
@@ -1564,7 +1544,7 @@
       "sicht": "offen",
       "id": "profil",
       "name": "Leopold Quast",
-      "text": "Das runde Kinn, die Brille auf der Stirn. In der einen Hand hält er eine Kuchengabel. Es ist sehr ähnlich. Es ist beinahe liebevoll."
+      "text": "Das runde Kinn, die hohe Stirn. Ganz unten, klein wie ein Fingernagel, ist eine Kuchengabel ausgeschnitten. Es ist sehr ähnlich. Es ist beinahe liebevoll."
      },
      {
       "was": "zettel",
@@ -1590,10 +1570,11 @@
     ],
     "dinge": [
      {
-      "was": "quaste",
-      "x": 48,
-      "y": 44,
-      "gross": 1.7,
+      "was": "pelz",
+      "x": 47,
+      "y": 47,
+      "gross": 0.95,
+      "farbe": "e39aa6",
       "lose": true,
       "ueber": "profil",
       "text": "Rosa, weich und älter als das Fernsehen."
@@ -1631,8 +1612,8 @@
     "handgriff": "nahaufnahme",
     "grund": "stein",
     "streu": [
-     "laub",
-     "erdklumpen"
+     "erdklumpen",
+     "kiesel"
     ],
     "menge": 14,
     "funde": [
@@ -1650,10 +1631,10 @@
     ],
     "dinge": [
      {
-      "was": "tuch",
+      "was": "sack",
       "x": 60,
       "y": 48,
-      "gross": 2.0,
+      "gross": 1.7,
       "lose": true,
       "ueber": "schluessel",
       "text": "Die Matte. „Willkommen“ steht darauf, falsch herum. Man liest es beim Hinausgehen."
@@ -1715,7 +1696,7 @@
    "geloest": [],
    "szene": {
     "titel": "Das Pausenzeichen, rückwärts",
-    "auftrag": "Hör zu und schlag die Tassen im selben Takt an.",
+    "auftrag": "Hör zu und spiel auf dem kleinen Klavier nach, was die Tassen tropfen.",
     "handgriff": "klavier",
     "instrument": "spieluhr",
     "melodie": [
@@ -1756,13 +1737,14 @@
    "id": "z_dunkel",
    "text": "Mach das Besuchszimmer dunkel.",
    "hilfen": [
-    "Die Lampe und der Vorhang. Beides steht in der Ordnung."
+    "Geh im Besuchszimmer zu der hellen Lampe und mach sie aus.",
+    "Dann noch der Vorhang. Beides steht in der Ordnung."
    ],
    "wenn": [
     "raetsel:r_ordnung"
    ],
    "fertig": [
-    "griff:lampe9.aus",
+    "m_lampe9",
     "griff:vorhang9.zu"
    ]
   },
@@ -1773,7 +1755,7 @@
     "Vera sitzt schon am Tisch. Sprich sie an."
    ],
    "wenn": [
-    "griff:lampe9.aus",
+    "m_lampe9",
     "griff:vorhang9.zu"
    ],
    "fertig": [
@@ -1784,6 +1766,7 @@
    "id": "z_bild",
    "text": "In dem Umschlag war noch ein kleines Bild aus schwarzem Papier. Wo ist es?",
    "hilfen": [
+    "Frag Vera danach, solange du noch bei ihr sitzt.",
     "Vera hat es Thea gegeben. Thea steht vor dem Tor."
    ],
    "wenn": [
@@ -1826,7 +1809,7 @@
    "text": "Um halb vier war sie schon unten. Wer legte Vera den Umschlag hin?",
    "hilfen": [
     "Alle anderen sitzen in der Konditorei. Frag in die Runde.",
-    "Poldi steht im Hinterhof und hört einer Dachrinne zu. Hilf ihm mit den Tassen."
+    "Poldi steht im Hinterhof und hört einer Dachrinne zu. Spiel mit."
    ],
    "wenn": [
     "verhoer:v_falk"
@@ -1866,6 +1849,21 @@
   }
  ],
  "dinge": [
+  {
+   "id": "lampe_haft",
+   "zeilen": [
+    "Paragraf siebzehn. Die Lampe hört auf zu summen. Unter ihr sah jeder aus, als hätte er etwas getan."
+   ],
+   "fehlt": [
+    "„Bei uns ist immer an“, ruft Frau Oschmann durch die Wand. „Es sei denn, es steht in der Hausordnung.“"
+   ],
+   "zu": [
+    "raetsel:r_ordnung"
+   ],
+   "gibt": [
+    "m_lampe9"
+   ]
+  },
   {
    "id": "fernseher_tau",
    "zeilen": [
@@ -1910,10 +1908,11 @@
     "Frau Oschmann bringt sie herein und stellt ihr den Stuhl zurecht. „Eine halbe Stunde“, sagt sie. Dann geht sie hinaus und macht die Tür nicht ganz zu."
    ],
    "wenn": [
-    "griff:lampe9.aus",
+    "m_lampe9",
     "griff:vorhang9.zu"
    ],
    "titel": "Es ist angerichtet",
+   "zeit": "nacht",
    "personen": {
     "vera": "veras_platz"
    }
@@ -1989,6 +1988,17 @@
     "ereignis:e_lesen"
    ],
    "titel": "Eins, zwei, drei, vier"
+  },
+  {
+   "id": "e_flur",
+   "zeilen": [
+    "Frau Oschmann klopft an den Türrahmen. „Die halbe Stunde ist um“, sagt sie. „Aber meine Uhr geht nach.“ Hinter ihr ist der Flur so hell, dass du blinzeln musst."
+   ],
+   "wenn": [
+    "thema:vera_bild9"
+   ],
+   "titel": "Eine halbe Stunde",
+   "zeit": "tag"
   },
   {
    "id": "e_frage9",
@@ -2147,7 +2157,7 @@
    "id": "e_schild",
    "zeilen": [
     "Bruno und Karl bringen einen zweiten Schreibtisch über die Straße, dazu ein Fernsehgerät. Voss zählt dabei nicht mit. Enzo hält die Tür und stellt danach die Lampe um. Jetzt fällt das Licht auf den Stuhl für die Gäste, ganz weich.",
-    "Thea hat elf Meter Schal um den Kachelofen gewickelt, wegen der Zugluft. Poldi lässt einen Löffel fallen und nickt zufrieden.",
+    "Thea hat elf Meter Schal um den Ofen gewickelt, wegen der Zugluft. Poldi lässt einen Löffel fallen und nickt zufrieden.",
     "An der Tür stehen zwei Namen auf dem Milchglas, Vale und Brandt. Marlies liest sie laut vor, mit der richtigen Betonung. Dann macht sie eine Pause, genau so lang wie ein Name.",
     {
      "wer": "marlies",
