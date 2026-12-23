@@ -242,6 +242,25 @@ class _AbbrechenLeiste extends StatelessWidget {
           child: LayoutBuilder(builder: (context, box) {
             final l = L.of(context);
             final karte = MKnopf(text: l.detektiv_karte_oeffnen, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: onDetektivKarte);
+            if (MRahmen.doppelseite(context)) {
+              // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
+              return Row(
+                children: [
+                  karte,
+                  MNebensache(
+                    child: MKnopf(
+                      key: const ValueKey('wer-macht-was'),
+                      text: l.rollen_uebersicht_oeffnen,
+                      art: MKnopfArt.leise,
+                      icon: Icons.groups_outlined,
+                      onPressed: onUebersicht,
+                    ),
+                  ),
+                  const Spacer(),
+                  MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed),
+                ],
+              );
+            }
             final uebersicht = MNebensache(
               child: IconButton(
                 key: const ValueKey('wer-macht-was'),
