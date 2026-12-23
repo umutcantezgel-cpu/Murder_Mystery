@@ -160,7 +160,8 @@ Blatt) und `hilfen` (Liste, der Tipp zeigt sie der Reihe nach). Sind die Hilfen
 aufgebraucht, legt der Tipp selbst Hand an. Falsch geprüft und jeder Tipp zählen als
 Patzer: ohne Patzer Güte 3, bis zwei Güte 2, sonst 1. `HandgriffSzene` nimmt hier
 einen Zwischenstand (`stand`) und meldet jeden neuen an `onStand`; er lässt sich
-als JSON speichern. Ansehen: `flutter test tool/bild/wand_bogen_test.dart`, mit
+als JSON speichern. Kommt später ein anderer `stand`, weil jemand mitspielt, stellt
+sich die offene Aufgabe darauf ein, sobald hier niemand zieht. Ansehen: `flutter test tool/bild/wand_bogen_test.dart`, mit
 `DATEI=<kapitel.json>` alle Rätsel eines Kapitels.
 
 | `handgriff` | Was man tut | Felder |

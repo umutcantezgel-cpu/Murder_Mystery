@@ -51,6 +51,8 @@ class _ReiheLegenState extends PinnwandZustand<ReiheLegen> {
   @override
   ValueChanged<Object>? get onStand => widget.onStand;
   @override
+  Object? get vorher => widget.vorher;
+  @override
   Object get stand => [..._folge];
   @override
   String anleitung(L l) => l.handgriff_reihe_hilfe;
@@ -69,6 +71,24 @@ class _ReiheLegenState extends PinnwandZustand<ReiheLegen> {
   void initState() {
     super.initState();
     marke = _folge.isEmpty ? 0 : _folge.first;
+  }
+
+  @override
+  bool get beschaeftigt => _traegt != null || super.beschaeftigt;
+
+  @override
+  void uebernimm() {
+    final neu = _vorher();
+    if (neu == null) return;
+    _folge.setAll(0, neu);
+    // Was ein Tipp festgesteckt hat, bleibt nur fest, solange davor alles stimmt.
+    var bis = 0;
+    while (bis < _folge.length && _folge[bis] == bis) {
+      bis++;
+    }
+    for (var i = bis; i < stuecke.length; i++) {
+      stuecke[i].fest = false;
+    }
   }
 
   int get _feste => stuecke.where((s) => s.fest).length;

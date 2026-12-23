@@ -66,6 +66,8 @@ class _StempelDrueckenState extends PinnwandZustand<StempelDruecken> {
   @override
   ValueChanged<Object>? get onStand => widget.onStand;
   @override
+  Object? get vorher => widget.vorher;
+  @override
   Object get stand => [..._an];
   @override
   String anleitung(L l) => l.handgriff_stempel_hilfe(_loesung.length);
@@ -75,6 +77,25 @@ class _StempelDrueckenState extends PinnwandZustand<StempelDruecken> {
   bool get bereit => _an.isNotEmpty && _an.length == _loesung.length;
   @override
   bool get richtig => _an.length == _loesung.length && _an.every(_loesung.contains);
+  @override
+  bool get beschaeftigt => _gezogen;
+
+  @override
+  void uebernimm() {
+    _an
+      ..clear()
+      ..addAll(_vorher());
+    _auf = null;
+    for (final (i, s) in stuecke.indexed) {
+      _druck[i] = _an.contains(i) ? 1 : 0;
+      if (_an.contains(i) && s.weg) {
+        s
+          ..weg = false
+          ..hochZiel = 0;
+      }
+    }
+  }
+
   @override
   int get goldAnzahl => _an.length;
   @override

@@ -64,12 +64,24 @@ class _GeheimscheibeState extends AufgabeZustand<Geheimscheibe> {
   @override
   ValueChanged<Object>? get onStand => widget.onStand;
   @override
+  Object? get vorher => widget.vorher;
+  @override
   String anleitung(L l) => l.handgriff_scheibe_hilfe;
   int get _um => _ziel.round() % 26;
   @override
   Object get stand => [_um];
   @override
   bool get richtig => _um == _schluessel;
+
+  @override
+  bool get beschaeftigt => _dreht;
+
+  @override
+  void uebernimm() {
+    var um = (_vorher().round() - _um) % 26;
+    if (um > 13) um -= 26;
+    _ziel = _ziel.roundToDouble() + um;
+  }
 
   @override
   void dispose() {
