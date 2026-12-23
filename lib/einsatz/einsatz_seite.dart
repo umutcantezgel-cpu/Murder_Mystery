@@ -359,6 +359,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
                   session: karte,
                   fokus: _fokus,
                   steuerung: _frei,
+                  verdeckt: !_frei,
                   // Ziele und Wegweiser bleiben neben den Knöpfen, nicht darunter.
                   sichtRand: quer
                       ? SzenenRand(oben: rand.top + 64, unten: rand.bottom + 16, links: rand.left + 24, rechts: rand.right + 120)

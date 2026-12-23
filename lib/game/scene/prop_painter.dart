@@ -248,6 +248,8 @@ class PropPainter {
         _bush(pen, custom, rng, rosen: true);
       case 'buchs':
         _party.paint(pen, PropDef(type: 'party_hecke', x: p.x, y: p.y));
+      case 'kahler_baum':
+        _kahlerBaum(pen, rng);
       case 'lieferwagen':
         _car(pen, custom ?? const Color(0xFF8FA39A), _Wagen.lieferwagen);
       case 'klavier_rekorder':
@@ -269,7 +271,8 @@ class PropPainter {
     'steinkasten', 'steinwaechter', 'steintuer', 'bildwand', 'schubkarre', 'schuttwagen', 'schlaflager', 'zeitungen', 'tuchkasten', //
     'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank', //
     'hebelbank', 'rollenbahn', 'frachtwaage', 'basskasten', 'seilrad', 'gondel', //
-    'theatersitze', 'theatervorhang', 'himmelwand', 'pausengong', 'hollebett', 'christbaum', 'skelett',
+    'theatersitze', 'theatervorhang', 'himmelwand', 'pausengong', 'hollebett', 'christbaum', 'skelett', 'werkzeugschrank', 'schliessfaecher', //
+    'rettungsring', 'hafenpoller', 'fischkiste', 'teppichstapel',
   };
 
   // --- Möbel ---------------------------------------------------------------
@@ -1486,6 +1489,51 @@ class PropPainter {
     for (final (u, v, z, r) in blobs) {
       pen.laub(u + (rng.nextDouble() - 0.5) * 0.08, v, z + (rng.nextDouble() - 0.5) * 0.08, r * 0.94, shade(leaf, (rng.nextDouble() - 0.5) * 0.16 + (z - 1.4) * 0.1), rng);
       _snowCap(pen, u, v, z, r);
+    }
+  }
+
+  /// Ein Baum ohne Laub. Bei Schnee liegt auf jedem Ast ein schmaler Streifen.
+  void _kahlerBaum(IsoPen pen, Rng rng) {
+    const rinde = Color(0xFF54402F);
+    final c = pen.c, fuss = pen.p(0.5, 0.5, 0);
+    final aeste = <(Offset, Offset, Offset, double)>[];
+    void wachse(Offset von, double winkel, double lang, double dick, int tiefe) {
+      final bis = von + Offset(math.sin(winkel), -math.cos(winkel)) * lang;
+      final bogen = Offset.lerp(von, bis, 0.5)! + Offset(math.cos(winkel), math.sin(winkel)) * (rng.nextDouble() - 0.5) * lang * 0.3;
+      aeste.add((von, bogen, bis, dick));
+      if (tiefe == 0) return;
+      final n = tiefe > 3 ? 3 : 2;
+      for (var i = 0; i < n; i++) {
+        final seite = (i / (n - 1) - 0.5) * 2;
+        // Nach außen immer flacher, die Spitzen richten sich wieder auf.
+        wachse(Offset.lerp(von, bis, 0.72 + rng.nextDouble() * 0.28)!, winkel * 0.82 + seite * (0.42 + rng.nextDouble() * 0.22), lang * (0.62 + rng.nextDouble() * 0.16), dick * 0.6, tiefe - 1);
+      }
+    }
+
+    final hoehe = fuss.dy - pen.p(0.5, 0.5, 0.78).dy;
+    wachse(fuss.translate(0, -2), (rng.nextDouble() - 0.5) * 0.12, hoehe, 5.4, 5);
+    // Wurzelanlauf
+    c.drawPath(
+      Path()
+        ..moveTo(fuss.dx - 6.6, fuss.dy + 1.6)
+        ..quadraticBezierTo(fuss.dx - 2.8, fuss.dy - 2, fuss.dx - 2.6, fuss.dy - 9)
+        ..lineTo(fuss.dx + 2.6, fuss.dy - 9)
+        ..quadraticBezierTo(fuss.dx + 2.8, fuss.dy - 2, fuss.dx + 6.2, fuss.dy + 1.4)
+        ..quadraticBezierTo(fuss.dx, fuss.dy + 3.8, fuss.dx - 6.6, fuss.dy + 1.6)
+        ..close(),
+      Paint()..shader = Gradient.linear(fuss.translate(-4, 0), fuss.translate(4, 0), [shade(rinde, 0.24), rinde, shade(rinde, -0.5)], const [0, 0.42, 1]),
+    );
+    for (final (von, bogen, bis, dick) in aeste.reversed) {
+      final ast = Path()
+        ..moveTo(von.dx, von.dy)
+        ..quadraticBezierTo(bogen.dx, bogen.dy, bis.dx, bis.dy);
+      c.drawPath(ast.shift(const Offset(0.5, 0.3)), pen.stroke(shade(rinde, -0.45), dick)..strokeCap = StrokeCap.round);
+      c.drawPath(ast, pen.stroke(shade(rinde, dick < 1.2 ? -0.05 : 0.08), dick * 0.82)..strokeCap = StrokeCap.round);
+      if (dick > 1.6) c.drawPath(ast.shift(Offset(-dick * 0.22, 0)), pen.stroke(withAlpha(shade(rinde, 0.4), 0.5), dick * 0.2));
+      // Auf steilen Ästen hält sich kein Schnee.
+      if (schnee && (bis.dx - von.dx).abs() > (bis.dy - von.dy).abs() * 0.45) {
+        c.drawPath(ast.shift(Offset(0, -dick * 0.45)), pen.stroke(const Color(0xF0F2F6FA), math.max(0.8, dick * 0.42))..strokeCap = StrokeCap.round);
+      }
     }
   }
 

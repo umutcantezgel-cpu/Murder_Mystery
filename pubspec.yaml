@@ -42,6 +42,7 @@ flutter:
     - assets/fonts/lizenzen/
     - assets/fonts/Plakat-Druck.ttf
     - assets/kulissen/
+    - assets/kapitel/
     - assets/plakate/
     - assets/klang/
     - assets/klang/musik/
@@ -290,6 +291,7 @@ flutter:
     - content/ermittlung/orte/museum/
     - content/ermittlung/orte/bahnhof/
     - content/ermittlung/orte/hanghaus/
+    - content/ermittlung/orte/silvester/
     - content/ermittlung/orte/haus/
     - content/ermittlung/orte/theater/
     - content/ermittlung/orte/paris/

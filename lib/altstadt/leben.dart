@@ -5,13 +5,17 @@ import 'package:flutter/foundation.dart';
 import '../beschattung/auftrag.dart' show Zeile;
 import '../game/scene/figure_painter.dart' show fnv32;
 import '../klang/stadtklang.dart';
+import 'faelle.dart';
 import 'stadt.dart';
 import 'stand.dart';
 
 /// Ein Gespräch: Zeilen, danach Antworten oder einfach das Ende.
 class Gespraech {
-  Gespraech(this.zeilen, {this.antworten = const [], this.danach});
+  Gespraech(this.zeilen, {this.antworten = const [], this.danach, this.schatten});
   final List<Zeile> zeilen;
+
+  /// Zur letzten Zeile gibt es einen Schattenriss zu sehen: `hut`, `muetze`, …
+  final String? schatten;
   final List<Antwort> antworten;
 
   /// Ohne Antworten: was nach der letzten Zeile geschieht. Gibt es ein weiteres
@@ -32,7 +36,7 @@ class Antwort {
 /// Etwas Schönes, das kurz im Bild stehen soll.
 typedef Neuigkeit = ({NeuigkeitArt art, String titel, String text});
 
-enum NeuigkeitArt { motiv, gefallen, sache, kleid, bekannt }
+enum NeuigkeitArt { motiv, gefallen, sache, kleid, bekannt, klient, fall, ruf }
 
 /// Der Verstand hinter der freien Altstadt: wer wann wo ist, was jemand sagt,
 /// wie ein Gefallen weitergeht. Kennt keine Oberfläche und keine Karte.
@@ -67,6 +71,22 @@ class Stadtleben extends ChangeNotifier {
   void _sichere() {
     sichern?.call(stand);
     notifyListeners();
+  }
+
+  /// Der Spielstand hat sich geändert (für das Fallbuch).
+  void gesichert() => _sichere();
+
+  /// Kleine Fälle, die immer wieder neu entstehen.
+  late final Fallbuch faelle = Fallbuch(this);
+
+  /// Tag mal drei plus Zeit.
+  int get jetzt => stand.tag * 3 + stand.zeit;
+
+  /// Sagt einmal Bescheid, wenn in der Detektei jemand wartet.
+  void _meldeKlient() {
+    if (!faelle.wartetJemand || stand.fallGemeldet == faelle.geloest) return;
+    stand.fallGemeldet = faelle.geloest;
+    neuigkeiten.add((art: NeuigkeitArt.klient, titel: sprueche.fallWartet, text: ''));
   }
 
   // --- Bedingungen -----------------------------------------------------------------
@@ -126,6 +146,7 @@ class Stadtleben extends ChangeNotifier {
         ..zeit = 0;
     }
     _warte();
+    _meldeKlient();
     _sichere();
   }
 
@@ -134,6 +155,7 @@ class Stadtleben extends ChangeNotifier {
       ..tag += 1
       ..zeit = 0;
     _warte();
+    _meldeKlient();
     _sichere();
   }
 
@@ -205,7 +227,8 @@ class Stadtleben extends ChangeNotifier {
       if (g.merker case final m?) stand.merker.add(m);
       if (stand.verfolgt == g.id) stand.verfolgt = null;
       neuigkeiten.add((art: NeuigkeitArt.gefallen, titel: g.titel, text: ''));
-      if (g.lohn case final k? when stand.kleider.add(k)) neuigkeiten.add((art: NeuigkeitArt.kleid, titel: stadt.kleider[k]!.name, text: stadt.kleider[k]!.text));
+      if (g.lohn case final k?) schenkeKleid(k);
+      _meldeKlient();
       final ende = gueltig(g.ende);
       if (ende.isNotEmpty) danach = Gespraech(ende);
     }
@@ -232,7 +255,7 @@ class Stadtleben extends ChangeNotifier {
   (Gefallen, Schritt)? schrittMit(String wer) => laufend.where((x) => x.$2.wer == wer && (x.$2.art == SchrittArt.sprich || x.$2.art == SchrittArt.begleite)).firstOrNull;
 
   /// Hat [wer] etwas Neues zu sagen? Dann steht ein Zeichen über der Person.
-  bool wartet(String wer) => laufend.any((x) => x.$2.art == SchrittArt.sprich && x.$2.wer == wer) || bitteVon(wer) != null;
+  bool wartet(String wer) => laufend.any((x) => x.$2.art == SchrittArt.sprich && x.$2.wer == wer) || bitteVon(wer) != null || faelle.weissEtwas(wer);
 
   /// Der Detektiv spricht [wer] an.
   Gespraech? sprich(String wer) {
@@ -267,9 +290,14 @@ class Stadtleben extends ChangeNotifier {
 
   final Map<String, int> _zaehler = {};
 
+  /// Was man am Ende eines Gesprächs immer sagen kann.
+  List<Antwort> uebliches(String wer) => _uebliches(wer);
+
   List<Antwort> _uebliches(String wer, {bool nurZeigen = false}) => [
-    if (!nurZeigen)
+    if (!nurZeigen) ...[
+      ...faelle.antworten(wer),
       if (bitteVon(wer) case final g?) Antwort(sprueche.helfen, () => _bitte(g)),
+    ],
     if (stand.tasche.any(stadt.fundsachen.containsKey)) Antwort(sprueche.zeigen, () => _zeige(wer), leise: true),
     Antwort(sprueche.gehen, () => null, leise: true),
   ];
@@ -387,6 +415,10 @@ class Stadtleben extends ChangeNotifier {
 
   // --- Garderobe ----------------------------------------------------------------------------
 
+  void schenkeKleid(String id) {
+    if (stand.kleider.add(id)) neuigkeiten.add((art: NeuigkeitArt.kleid, titel: stadt.kleider[id]!.name, text: stadt.kleider[id]!.text));
+  }
+
   void zieheAn(String? id) {
     stand.kleid = id;
     _sichere();
@@ -397,7 +429,16 @@ class Stadtleben extends ChangeNotifier {
 
 /// Die wenigen Sätze der Oberfläche, die in Gesprächen gebraucht werden.
 class Stadtsprueche {
-  const Stadtsprueche({required this.helfen, required this.zeigen, required this.gehen, required this.annehmen, required this.spaeter, required this.gehoertIhnen, required this.keineZeit, required this.abwinken});
+  const Stadtsprueche({
+    required this.fallAnnehmen, required this.fallFangAn, required this.fallGesehen, required this.fallWoWaren, required this.fallSieWaren, required this.fallSicher, required this.fallJa, required this.fallNochNicht,
+    required this.fallSpurAuftrag, required this.fallZuHause, required this.fallWartet, required this.und,
+    required this.helfen, required this.zeigen, required this.gehen, required this.annehmen, required this.spaeter, required this.gehoertIhnen, required this.keineZeit, required this.abwinken});
   final String helfen, zeigen, gehen, annehmen, spaeter, gehoertIhnen, keineZeit;
   final List<String> abwinken;
+
+  /// Für die kleinen Fälle. Kinder werden geduzt (`du`).
+  final String fallAnnehmen, fallNochNicht, fallSpurAuftrag, fallZuHause, fallWartet, und;
+  final String Function(String namen) fallFangAn;
+  final String Function(bool du) fallGesehen, fallWoWaren, fallSieWaren, fallJa;
+  final String Function(bool alleHinweise) fallSicher;
 }

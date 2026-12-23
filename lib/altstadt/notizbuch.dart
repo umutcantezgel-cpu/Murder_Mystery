@@ -9,6 +9,7 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart';
+import 'fallblatt.dart';
 import 'leben.dart';
 import 'stadt.dart';
 
@@ -21,8 +22,9 @@ IconData wetterbild(String wetter, String zeit) => switch (wetter) {
   _ => zeit == 'abend' ? Icons.nightlight_round : (zeit == 'daemmerung' ? Icons.wb_twilight_rounded : Icons.wb_sunny_rounded),
 };
 
-/// Etwa „morgen, Dämmerung“ oder „Mittwoch, Abend“.
+/// Etwa „jetzt unterwegs“, „morgen, Dämmerung“ oder „Mittwoch, Abend“.
 String wannText(L l, Stadtleben b, ({int tage, int zeit}) w) {
+  if (w.tage == 0 && w.zeit == b.stand.zeit) return l.altstadt_jetzt;
   final zeit = zeitname(l, w.zeit);
   return switch (w.tage) { 0 => l.altstadt_heute(zeit), 1 => l.altstadt_morgen(zeit), _ => l.altstadt_am(b.tagIn(w.tage).name, w.tage, zeit) };
 }
@@ -67,6 +69,9 @@ class Notizbuch extends StatefulWidget {
   /// Womit es aufgeht (Bildwerkstatt).
   final int blatt;
 
+  /// Das Blatt mit dem kleinen Fall.
+  static const fallblatt = 4;
+
   @override
   State<Notizbuch> createState() => _NotizbuchState();
 }
@@ -85,6 +90,7 @@ class _NotizbuchState extends State<Notizbuch> {
       (Icons.people_alt_rounded, l.altstadt_leute),
       (Icons.photo_library_rounded, l.altstadt_album),
       (Icons.shopping_bag_rounded, l.altstadt_tasche),
+      (Icons.manage_search_rounded, l.altstadt_fall),
     ];
     return MFokusFang(
       onZurueck: _gross == null ? widget.onZu : () => setState(() => _gross = null),
@@ -127,7 +133,7 @@ class _NotizbuchState extends State<Notizbuch> {
                   builder: (context, m) => SingleChildScrollView(
                     key: ValueKey((_blatt, _gross?.id)),
                     padding: EdgeInsets.symmetric(horizontal: m.maxWidth > 1100 ? (m.maxWidth - 1060) / 2 : MMass.s16, vertical: MMass.s16),
-                    child: switch (_blatt) { 0 => _gefallen(context), 1 => _leute(context), 2 => _album(context), _ => _tasche(context) },
+                    child: switch (_blatt) { 0 => _gefallen(context), 1 => _leute(context), 2 => _album(context), 3 => _tasche(context), _ => ListenableBuilder(listenable: b, builder: (_, _) => Fallblatt(leben: b)) },
                   ),
                 ),
               ),
@@ -203,7 +209,7 @@ class _NotizbuchState extends State<Notizbuch> {
 
   Widget _leute(BuildContext context) {
     final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context);
-    return _Raster(
+    return Notizraster(
       ab: 330,
       kinder: [
         for (final m in b.stadt.leute.values)
@@ -277,7 +283,7 @@ class _NotizbuchState extends State<Notizbuch> {
           const SizedBox(height: MMass.s16),
           Text(name, style: t.zwischentitel),
           const SizedBox(height: MMass.s8),
-          _Raster(
+          Notizraster(
             ab: 170,
             kinder: [
               for (final m in b.stadt.motive)
@@ -319,7 +325,7 @@ class _NotizbuchState extends State<Notizbuch> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (b.stand.tasche.isEmpty) Text(l.altstadt_tasche_leer, style: t.text.copyWith(fontSize: 18, height: 1.45)),
-        _Raster(
+        Notizraster(
           ab: 330,
           kinder: [
             for (final id in b.stand.tasche)
@@ -371,15 +377,33 @@ class _Reiter extends StatelessWidget {
 }
 
 /// Gleich breite Spalten, jede mindestens [ab] breit.
-class _Raster extends StatelessWidget {
-  const _Raster({required this.ab, required this.kinder});
+class Notizraster extends StatelessWidget {
+  const Notizraster({super.key, required this.ab, required this.kinder, this.gleichHoch = false});
   final double ab;
   final List<Widget> kinder;
+
+  /// Karten einer Zeile bekommen dieselbe Höhe.
+  final bool gleichHoch;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, m) {
       final spalten = (m.maxWidth / ab).floor().clamp(ab < 200 ? 2 : 1, 6), breite = (m.maxWidth - MMass.s12 * (spalten - 1)) / spalten;
+      if (gleichHoch) {
+        return Column(
+          spacing: MMass.s12,
+          children: [
+            for (var i = 0; i < kinder.length; i += spalten)
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: MMass.s12,
+                  children: [for (final k in kinder.skip(i).take(spalten)) SizedBox(width: breite, child: k)],
+                ),
+              ),
+          ],
+        );
+      }
       return Wrap(spacing: MMass.s12, runSpacing: MMass.s12, children: [for (final k in kinder) SizedBox(width: breite, child: k)]);
     },
   );

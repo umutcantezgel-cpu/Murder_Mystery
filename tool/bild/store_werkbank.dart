@@ -27,6 +27,7 @@ import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
@@ -284,11 +285,28 @@ class Werkbank {
   }
 
   /// Die Übersicht der langen Geschichte, gelöst bis vor das Kapitel [bis].
-  Future<void> geschichte(String teil, {required String bis}) => seite(Routes.geschichteTeil(teil), vorher: (meta) async {
+  Future<void> geschichte(String teil, {required String bis}) => _mitten(Routes.geschichteTeil(teil), bis);
+
+  /// Die Karteikarte von [person] aus der Akte [reihe], mit den Gesprächen vor dem Kapitel [bis].
+  Future<void> kartei(String reihe, String person, {required String bis}) async {
+    // Vorab geladen: Was die Uhr eines Motivs holt, käme im nächsten nie an.
+    await _mitten('${Routes.geschichteKartei}?reihe=$reihe', bis, dazu: (meta) => Kartei.laden(meta, reihe));
+    final karte = find.byKey(ValueKey('person-$person'));
+    for (var i = 0; i < 20 && karte.evaluate().isEmpty; i++) {
+      await warte(4);
+    }
+    await t.ensureVisible(karte);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(karte);
+    await warte(12);
+  }
+
+  Future<void> _mitten(String ort, String bis, {Future<void> Function(MetaStore meta)? dazu}) => seite(ort, vorher: (meta) async {
     final v = await Ermittlungen.verzeichnis();
     for (final k in v.kapitel.takeWhile((k) => k != bis)) {
       meta.schliesseErmittlung(k, sterne: 1 + k.length % 3, minuten: 48);
     }
+    await dazu?.call(meta);
   });
 
   /// Tippt sich durch laufende Szenen, bis die Karte frei liegt.

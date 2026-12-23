@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import 'becken.dart';
 import 'ding_oeffnung.dart';
@@ -10,6 +11,7 @@ import 'floor_painter.dart';
 import 'haeuser.dart';
 import 'kulisse.dart';
 import 'kulisse_altstadt.dart';
+import 'kulisse_hafen.dart';
 import 'lighting.dart' show FensterLicht, GlowLight, WandLicht;
 import 'palette.dart';
 import 'party_props.dart';
@@ -109,11 +111,30 @@ class BogenBild {
 /// Bodenbild eines Raums.
 class FloorTile {
   final Rect dst;
-  final Image? image;
+  Image? _image;
   final Picture? picture;
   final RoomDef? room;
 
-  FloorTile(this.dst, this.image, this.picture, this.room);
+  /// Rastert den Boden erst, wenn er zum ersten Mal zu sehen ist (im Browser, siehe [Schonung]).
+  Image? Function()? _spaeter;
+
+  Image? get image {
+    if (_spaeter case final backe?) {
+      _spaeter = null;
+      _image = backe();
+    }
+    return _image;
+  }
+
+  FloorTile.spaet(this.dst, this._spaeter, this.picture, this.room);
+
+  void dispose() {
+    _spaeter = null;
+    _image?.dispose();
+    picture?.dispose();
+  }
+
+  FloorTile(this.dst, this._image, this.picture, this.room);
 }
 
 /// Alles Statische eines Szenarios: Böden (als Bild), Wände, Türen, Props (als Picture).
@@ -174,7 +195,8 @@ class StaticScene {
     final pal = ScenePalette.fromTheme(s.theme);
     final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop), PropPainter(pal, weather: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop));
     scene._build(resolution);
-    if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
+    scene._bogenRes = bogenAufloesung;
+    if (bogenAufloesung > 0 && !Schonung.an) scene._backeBoegen(bogenAufloesung);
     return scene;
   }
 
@@ -218,8 +240,8 @@ class StaticScene {
     };
     // Wände. Hohe Wände, die einen Raum zusätzlich nach Süden/Osten begrenzen,
     // bekommen eine niedrige Variante (Cutaway, solange der Spieler dort ist).
-    // Das Geländer der offenen Plattform ist nie hoch.
-    int gelaenderAt(int x, int y) => _zug?.gelaender(x, y) ?? 0;
+    // Das Geländer einer offenen Plattform oder am Kai ist nie hoch.
+    int gelaenderAt(int x, int y) => _zug?.gelaender(x, y) ?? _hafen?.gelaender(x, y) ?? 0;
     bool tallAt(int x, int y) => _isWall(x, y) && gelaenderAt(x, y) == 0 && (_floorLike(x, y + 1) || _floorLike(x + 1, y) || _floorLike(x + 1, y + 1));
     bool cuttable(int x, int y) => tallAt(x, y) && _backRooms(x, y).isNotEmpty;
     for (var y = 0; y < h; y++) {
@@ -293,8 +315,9 @@ class StaticScene {
         } else if (_isDoor(x, y)) {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
-          final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y), zinnen: _zinnen(x, y, tall: tall));
+          final pforte = _hafen?.pforte(x, y, alongX: alongX) ?? false;
+          final tall = !pforte && (alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1)));
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y), zinnen: _zinnen(x, y, tall: tall), pforte: pforte);
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -401,6 +424,7 @@ class StaticScene {
       if (Altstadt.offen(b.samen)) kulisse?.lichter.add(GlowLight(vx, vy, 0.5, 3.4, const Color(0xFFFFC777), 1));
       kulisse?.lichter.add(GlowLight(vx, vy, 1.9, 2.8, const Color(0xFFFFD79A), b.samen.isEven ? 0.6 : 0.4));
       BogenBild? bogen(void Function(Canvas) male) {
+        if (Schonung.an) return null;
         final rec = PictureRecorder();
         final c = Canvas(rec)
           ..scale(res)
@@ -419,13 +443,15 @@ class StaticScene {
       }
 
       final ganz = bogen(h.male), tief = bogen(h.maleGrundriss);
+      // Ohne Bild teilen sich die Streifen eine Aufnahme des ganzen Hauses.
+      final hoch = ganz == null ? _record(h.rahmen, h.male) : null, flach = tief == null ? _record(h.rahmen, h.maleGrundriss) : null;
       for (final s in h.streifen) {
         BogenBild? teil(BogenBild? b) => b == null
             ? null
             : BogenBild(b.bogen, Rect.fromLTRB((s.feld.left - h.rahmen.left) * res, 0, (s.feld.right - h.rahmen.left) * res, h.rahmen.height * res));
-        Picture bild(BogenBild? b, void Function(Canvas) male) => _record(s.feld, (c) {
+        Picture bild(BogenBild? b, Picture? aufnahme) => _record(s.feld, (c) {
               c.clipRect(s.feld);
-              b == null ? male(c) : c.drawImageRect(b.bogen, b.quelle, s.feld, Paint()..filterQuality = FilterQuality.medium);
+              b == null ? c.drawPicture(aufnahme!) : c.drawImageRect(b.bogen, b.quelle, s.feld, Paint()..filterQuality = FilterQuality.medium);
             });
         final g = teil(ganz), t = teil(tief);
         drawables.add(StaticDrawable(
@@ -440,9 +466,11 @@ class StaticScene {
           ..haus = h
           ..bild = g
           ..lowBild = t
-          ..picture = bild(g, h.male)
-          ..lowPicture = bild(t, h.maleGrundriss));
+          ..picture = bild(g, hoch)
+          ..lowPicture = bild(t, flach));
       }
+      hoch?.dispose();
+      flach?.dispose();
     }
   }
 
@@ -675,7 +703,7 @@ class StaticScene {
   }
 
   bool _istHecke(int x, int y) {
-    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof'}.contains(scenario.theme.backdrop)) return false;
+    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof', 'hafen'}.contains(scenario.theme.backdrop)) return false;
     var garten = false;
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {
@@ -777,9 +805,36 @@ class StaticScene {
     };
   }
 
-  /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung).
-  void _backeBoegen(double res) {
-    const seite = 2048;
+  // Im Browser entsteht kein Bogen der ganzen Karte: Das hielt den Rechner beim Betreten eines
+  // Ortes viele Sekunden an und füllte die Grafikkarte. Fertige Stücke ([Standbild.fertig])
+  // malen die Pictures direkt; nur was neben etwas Bewegtem steht, wünscht sich ein Bild.
+  double _bogenRes = 2;
+  final Set<(StaticDrawable, bool)> _wuensche = {};
+  final Map<String, BogenBild> _jeSchluessel = {};
+
+  static String? _bildSchluessel(StaticDrawable d, bool tief) => switch (d.wall) {
+    null => null,
+    final w => tief ? 'tief:${w.niedrig().bildSchluessel}' : w.bildSchluessel,
+  };
+
+  /// [d] wird gerade in jedem Bild neu gemalt und wäre als Bild schneller.
+  void wuensche(StaticDrawable d, {required bool tief}) {
+    if ((d.door?.locked ?? false) || boegen.length >= 12 || d.bounds.longestSide * _bogenRes > 1000) return;
+    if (_jeSchluessel[_bildSchluessel(d, tief)] case final b?) {
+      tief ? d.lowBild = b : d.bild = b;
+      return;
+    }
+    _wuensche.add((d, tief));
+  }
+
+  /// Erfüllt so viele Wünsche, wie auf einen kleinen Bogen passen.
+  void erfuelleWuensche() {
+    if (_wuensche.isNotEmpty) _backeBoegen(_bogenRes, [..._wuensche]);
+  }
+
+  /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung), mit [nur] allein diese auf einen.
+  void _backeBoegen(double res, [List<(StaticDrawable, bool)>? nur]) {
+    final seite = nur == null ? 2048 : 1024;
     const luft = 2;
     final auftraege = <({Picture bild, Rect rahmen, int w, int h, List<void Function(BogenBild)> ziele})>[];
     final jeSchluessel = <String, List<void Function(BogenBild)>>{};
@@ -795,13 +850,20 @@ class StaticScene {
       auftraege.add((bild: p, rahmen: rahmen, w: (rahmen.width * res).ceil(), h: (rahmen.height * res).ceil(), ziele: ziele));
     }
 
-    for (final d in drawables) {
+    for (final (d, tief) in nur ?? const <(StaticDrawable, bool)>[]) {
+      final schluessel = _bildSchluessel(d, tief);
+      vormerken(tief ? d.lowPicture : d.picture, d.bounds, (b) {
+        tief ? d.lowBild = b : d.bild = b;
+        if (schluessel != null) _jeSchluessel[schluessel] = b;
+        _wuensche.remove((d, tief));
+      }, schluessel);
+    }
+    for (final d in nur == null ? drawables : const <StaticDrawable>[]) {
       // Verschlossene Türen zeichnen sich beim Öffnen neu und bleiben Pictures.
       if ((d.door?.locked ?? false) || d.haus != null) continue;
-      final wand = d.wall;
-      vormerken(d.picture, d.bounds, (b) => d.bild = b, wand?.bildSchluessel);
+      vormerken(d.picture, d.bounds, (b) => d.bild = b, _bildSchluessel(d, false));
       // Niedrige Fassung im selben (hohen) Rahmen: eigener Schlüssel.
-      if (d.lowPicture != null) vormerken(d.lowPicture, d.bounds, (b) => d.lowBild = b, wand == null ? null : 'tief:${wand.niedrig().bildSchluessel}');
+      if (d.lowPicture != null) vormerken(d.lowPicture, d.bounds, (b) => d.lowBild = b, _bildSchluessel(d, true));
     }
     auftraege.sort((a, b) => b.h.compareTo(a.h));
 
@@ -834,7 +896,8 @@ class StaticScene {
       }
       final pic = rec.endRecording();
       try {
-        final bogen = pic.toImageSync(seite, math.max(1, hoehe));
+        // Gleiche Maße im Browser: Eine neue Größe legt dort die ganze Zeichenfläche neu an.
+        final bogen = pic.toImageSync(seite, nur == null ? math.max(1, hoehe) : seite);
         boegen.add(bogen);
         for (final (ziele, quelle) in fertig) {
           final b = BogenBild(bogen, quelle);
@@ -847,12 +910,14 @@ class StaticScene {
       } finally {
         pic.dispose();
       }
+      if (nur != null) return;
     }
   }
 
   /// Räume nördlich/westlich (bzw. bei Türen: auf der Rückseite) dieser Kachel.
   /// Aufbau des Zugs (Kulisse `gleis`), sonst `null`.
   late final Zug? _zug = Zug.aus(map, scenario.theme.backdrop);
+  late final Hafen? _hafen = Hafen.aus(map, scenario.theme.backdrop, pal);
 
   Set<String> _backRooms(int x, int y, {bool door = false}) {
     final out = <String>{};
@@ -957,12 +1022,23 @@ class StaticScene {
       c.restore();
       _spiegelungen(c, g, tileSet);
       final pic = rec.endRecording();
-      Image? img;
-      try {
-        img = pic.toImageSync((bounds.width * res).ceil(), (bounds.height * res).ceil());
-      } catch (_) {
-        img = null;
+      Image? backe() {
+        try {
+          return pic.toImageSync((bounds.width * res).ceil(), (bounds.height * res).ceil());
+        } catch (_) {
+          return null;
+        }
       }
+
+      if (Schonung.an) {
+        floors.add(FloorTile.spaet(bounds, () {
+          final bild = backe();
+          pic.dispose();
+          return bild;
+        }, null, g.room));
+        continue;
+      }
+      final img = backe();
       if (img != null) {
         pic.dispose();
         floors.add(FloorTile(bounds, img, null, g.room));
@@ -1048,8 +1124,7 @@ class StaticScene {
   void dispose() {
     kulisse?.dispose();
     for (final f in floors) {
-      f.image?.dispose();
-      f.picture?.dispose();
+      f.dispose();
     }
     for (final b in boegen) {
       b.dispose();

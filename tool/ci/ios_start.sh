@@ -57,7 +57,7 @@ spielen() {
   if [ "$art" != iPad ]; then
     xcrun simctl openurl "$id" "mordakte://app/beitreten?raum=ABC-DEF" || true
     sleep 6
-    xcrun simctl io "$id" screenshot "$ziel/$art/40-einladung.png" || true
+    xcrun simctl io "$id" screenshot "$ziel/$art/90-einladung.png" || true
   fi
   xcrun simctl terminate "$id" "$paket" || true
   xcrun simctl shutdown "$id" || true

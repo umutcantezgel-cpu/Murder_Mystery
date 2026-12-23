@@ -58,6 +58,11 @@ class Erledigen extends Stadttat {
   final Schritt schritt;
 }
 
+/// Am Ort eines kleinen Falls nach einer Spur suchen.
+class Spurensuche extends Stadttat {
+  const Spurensuche();
+}
+
 class Heimgehen extends Stadttat {
   const Heimgehen();
 }
@@ -388,6 +393,10 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
         default:
       }
     }
+    if (leben.faelle.spur != null) {
+      final (x, y) = _stelle(leben.faelle.vorfall.ort)!;
+      aus.add(Kleines('fallspur', 'stelle', x, y, name: leben.faelle.vorfall.titel, aktion: l.altstadt_fall_suchen, funkelt: dist(x, y, detektivX, detektivY) < 7));
+    }
     final (tx, ty) = platz(tuer)!;
     aus.add(Kleines('tuer', 'stelle', tx, ty - 0.35, name: l.altstadt_detektei, aktion: l.altstadt_heim));
     return aus;
@@ -410,8 +419,21 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
 
   // --- Wegzeichen -----------------------------------------------------------------------
 
+  /// Wohin es im kleinen Fall als Nächstes geht, wenn dort jetzt jemand ist.
+  Wegzeichen? get _fallziel {
+    final n = leben.faelle.naechster;
+    if (n == null) return null;
+    if (n.hinweis.von case final wer?) {
+      final l = leute[wer];
+      return l == null || !l.zuSehen ? null : Wegzeichen(wer, l.x, l.y, Handlungsbild.sprechen, laufen: true);
+    }
+    final (x, y) = _stelle(leben.faelle.vorfall.ort)!;
+    return Wegzeichen('fallspur', x, y, Handlungsbild.suchen, laufen: true);
+  }
+
   /// Wohin der verfolgte Gefallen gerade zeigt.
   Wegzeichen? get _ziel {
+    if (leben.faelle.verfolgt) return _fallziel;
     final g = leben.verfolgt, s = g == null ? null : leben.schrittVon(g);
     if (s == null || s.ohneZeichen || !leben.alle(s.wenn)) return null;
     Wegzeichen? person(String? id, Handlungsbild bild) => switch (leute[id]) { final l? when l.zuSehen => Wegzeichen(id!, l.x, l.y, bild, laufen: true), _ => null };
@@ -442,9 +464,16 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
   @override
   List<Wegzeichen> get wegzeichen {
     if (still || entsorgt || sucher) return const [];
-    final ziel = _ziel;
+    final ziel = _ziel, b = leben.faelle;
+    Wegzeichen neben(String id, Object? ort, Handlungsbild bild) {
+      final (x, y) = _stelle(ort)!;
+      return Wegzeichen(id, x, y, bild, wichtig: false, laufen: true);
+    }
+
     return [
       ?ziel,
+      if (b.wartetJemand) neben('tuer', tuer, Handlungsbild.sprechen),
+      if (b.spur != null && ziel?.id != 'fallspur') neben('fallspur', b.vorfall.ort, Handlungsbild.suchen),
       for (final l in leute.values)
         if (l.zuSehen && l.id != ziel?.id && !istPassant(l.id) && leben.wartet(l.id)) Wegzeichen(l.id, l.x, l.y, Handlungsbild.sprechen, wichtig: false, laufen: true),
     ];
@@ -487,6 +516,7 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
     }
     if (_tiere[id] case final t?) return onTat(TierAnsehen(t.def));
     if (id == 'tuer') return onTat(const Heimgehen());
+    if (id == 'fallspur') return onTat(const Spurensuche());
     if (id.startsWith('sache:')) return onTat(Aufheben(id.substring(6)));
     if (id.startsWith('sicht:')) return onTat(Ansehen(leben.stadt.sehenswertes.firstWhere((s) => s.id == id.substring(6))));
     for (final (g, s) in leben.laufend) {
@@ -534,7 +564,7 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
 
   @override
   Offset? get zielImBild {
-    final g = leben.verfolgt, s = g == null ? null : leben.schrittVon(g);
+    final g = leben.faelle.verfolgt ? null : leben.verfolgt, s = g == null ? null : leben.schrittVon(g);
     if (s?.art == SchrittArt.foto) {
       final wer = s!.was.where((w) => w.startsWith('wer:') || w.startsWith('tier:')).firstOrNull;
       final l = wer == null ? null : (leute[wer.replaceFirst('wer:', '')] ?? _tiere[wer]?.l);

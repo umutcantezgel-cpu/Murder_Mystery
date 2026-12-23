@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../ui/pfade.dart';
 import 'schattenriss.dart';
 
 /// Das Bild der großen Geschichte: Brandts Schattenriss, mitten durchgerissen. Links liegt die
@@ -55,14 +56,14 @@ class HaelfteMaler extends CustomPainter {
     final profil = schattenrisse['brandt']!;
     final kopf = SchattenrissMaler.kopf(profil);
     final stuecke = [for (final s in profil.zusatz) _stueck(s)];
-    final alles = stuecke.fold(kopf, (a, b) => Path.combine(PathOperation.union, a, b));
+    final alles = stuecke.fold(kopf, (a, b) => verschneide(PathOperation.union, a, b));
 
     // Was fehlt: der Umriss der rechten Hälfte, nur gestrichelt.
     final riss = _riss(53, -4, 130, 11, 3.4);
     final linkeSeite = _links(riss, -4, 130, -40);
     canvas
       ..save()
-      ..clipPath(Path.combine(PathOperation.difference, Path()..addRect(const Rect.fromLTRB(-60, -20, 180, 140)), linkeSeite));
+      ..clipPath(verschneide(PathOperation.difference, Path()..addRect(const Rect.fromLTRB(-60, -20, 180, 140)), linkeSeite));
     final strich = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.7
@@ -80,8 +81,8 @@ class HaelfteMaler extends CustomPainter {
       ..save()
       ..translate(3, 0)
       ..rotate(-0.035);
-    final blatt = Path.combine(PathOperation.intersect, linkeSeite, Path()..addRect(const Rect.fromLTRB(-2, 0, 80, 130)));
-    final faser = Path.combine(PathOperation.intersect, _links(_riss(55.2, -4, 130, 29, 2.8), -4, 130, -40), Path()..addRect(const Rect.fromLTRB(-2, 0, 80, 130)));
+    final blatt = verschneide(PathOperation.intersect, linkeSeite, Path()..addRect(const Rect.fromLTRB(-2, 0, 80, 130)));
+    final faser = verschneide(PathOperation.intersect, _links(_riss(55.2, -4, 130, 29, 2.8), -4, 130, -40), Path()..addRect(const Rect.fromLTRB(-2, 0, 80, 130)));
     canvas
       ..drawPath(
         faser.shift(const Offset(1.4, 1.8)),

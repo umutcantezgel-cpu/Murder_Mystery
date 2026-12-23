@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
+import '../stil/schonung.dart';
 import '../stil/eingabe.dart';
 import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
@@ -30,6 +31,7 @@ class GameView extends StatefulWidget {
     super.key,
     required this.session,
     this.steuerung = true,
+    this.verdeckt = false,
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
@@ -56,6 +58,9 @@ class GameView extends StatefulWidget {
   /// Joystick, Aktionsknopf und Eingabe; `false` für reine Ansichten
   /// (Rückblende im Partymodus).
   final bool steuerung;
+
+  /// Liegt ein Fenster darüber, bleibt die Welt im Browser stehen ([MordakteGame.verdeckt]).
+  final bool verdeckt;
 
   /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
   final FocusNode? fokus;
@@ -94,6 +99,8 @@ class _GameViewState extends State<GameView> {
 
   MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
     ..focusNode = _focus
+    ..verdeckt = widget.verdeckt
+    ..begleitet = !widget.steuerung
     ..kameraPassend = widget.kameraPassend
     ..sichtRand = widget.sichtRand
     ..umgebung = widget.umgebung;
@@ -102,6 +109,8 @@ class _GameViewState extends State<GameView> {
   void didUpdateWidget(GameView old) {
     super.didUpdateWidget(old);
     _game
+      ..verdeckt = widget.verdeckt
+      ..begleitet = !widget.steuerung
       ..kameraPassend = widget.kameraPassend
       ..sichtRand = widget.sichtRand
       ..umgebung = widget.umgebung;
@@ -282,7 +291,12 @@ class _GameViewState extends State<GameView> {
               Positioned(
                 right: _buttonMargin + pad.right + _buttonSize + 6,
                 bottom: _buttonMargin + pad.bottom + _buttonSize / 2 - 12,
-                child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
+                // Im Browser ist der Knopf ohne Ziel nicht zu sehen, dann nennt auch niemand seine Taste.
+                child: ValueListenableBuilder(
+                  valueListenable: _game.target,
+                  child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
+                  builder: (_, ziel, taste) => Visibility(visible: ziel != null || !Schonung.an, child: taste!),
+                ),
               ),
           ],
         );

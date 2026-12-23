@@ -53,7 +53,7 @@ class Abgleich {
   int get _fremdePatzer => _patzer.entries.where((e) => e.key != ich).fold(0, (a, e) => a + e.value);
 
   /// Vorspann und Einzelheiten am eigenen Gerät gehen die anderen nichts an.
-  static bool teilbar(String merkmal) => !merkmal.startsWith('m_vorspann');
+  static bool teilbar(String merkmal) => !merkmal.startsWith('m_vorspann') && merkmal != ErmittlungsStand.siegelMerkmal;
 
   // --- Eigenes hinaus ------------------------------------------------------------
 

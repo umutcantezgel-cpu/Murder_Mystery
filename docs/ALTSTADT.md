@@ -18,6 +18,8 @@ Allein spielbar, Seite `/altstadt`, Eingang über den Aufträgen auf `/beschattu
 | `lib/altstadt/karte.dart` | die Straße: Wege, Tiere, Suchplätze, Wegzeichen |
 | `lib/altstadt/seite.dart` | Oberfläche: Gespräch, Büro, Handgriffe |
 | `lib/altstadt/notizbuch.dart` | Gefallen, Leute, Fotos, Tasche, Garderobe |
+| `lib/altstadt/faelle.dart` | kleine Fälle: `Fallwerk` setzt sie zusammen, `Fallbuch` führt durch den laufenden |
+| `lib/altstadt/fallblatt.dart` | der laufende Fall im Notizbuch: Hinweise, Verdächtige, Bilanz |
 | `lib/altstadt/stand.dart` | der Spielstand, gespeichert unter `altstadt` im `MetaStore` |
 | `lib/game/scene/kleintiere.dart` | Tiere und kleine Dinge, mit Code gezeichnet |
 
@@ -28,6 +30,7 @@ Quelle ist Python in `tool/altstadt/`, jeder Text als „Deutsch // English“:
 - `leute_1.py` bis `leute_3.py`: Leute mit Wegen und Gesprächen
 - `gefallen_1.py`, `gefallen_2.py`, `fest.py`: Gefallen
 - `welt.py`: Tiere, Motive, Fundsachen, Dinge zum Ansehen
+- `faelle.py`: Vorfälle, Steckbriefe und Aussagen der kleinen Fälle
 
 ```
 python3 tool/altstadt/bauen.py
@@ -63,3 +66,24 @@ Was leicht schiefgeht:
 - Koordinaten dürfen nicht in einem Möbel liegen. `test/altstadt/karte_test.dart` nennt jede falsche Stelle.
 - Tiere mit `benimmt='schwimmt'` brauchen Wasser, alle anderen Pflaster oder Wiese.
 - Niemand ist nur böse, kein offenes Feuer in der Hand, kein Alkohol, nichts, was nach Blut aussieht oder wie eine Spur wirkt.
+
+## Kleine Fälle
+
+Nach zwei Gefallen wartet in der Detektei ab und zu jemand mit einem kleinen Fall: ein verschwundener Kuchen, ein Gedicht ohne Absender, ein Hut auf dem Denkmal. Man hört sich an, was war, fragt Zeugen, sucht am Ort nach einer Spur, lässt sich Alibis geben und streicht im Notizbuch, wer nicht passt. Am Ende sagt man es einer Person ins Gesicht und entscheidet, wie es ausgeht. Danach ist Ruhe, bis sich das Licht ändert. Die Fälle gehen nie aus: `Fallwerk` setzt sie aus 30 Vorfällen, 28 Leuten und fünf Arten von Hinweisen immer neu zusammen.
+
+| Hinweis | Was er sagt | Quellen |
+| --- | --- | --- |
+| `zug` | so sah die Person aus, oder damit hat sie zu tun | Zeuge, Spur am Ort, Schattenriss |
+| `kein` | das hatte sie nicht | Zeuge |
+| `ort` | dort war sie | Zeuge, passt zu Alibis |
+| `entlastet` | diese Leute waren es nicht | Zeuge |
+| `gelogen` | jemand war nicht dort, wo er gewesen sein will | Zeuge, passt zu Alibis |
+
+- Fünf Stufen (`Fallwerk.stufeNach`): mehr Verdächtige, Spuren ab der zweiten, Alibis ab der dritten, falsche Alibis ab der vierten. In der fünften irrt sich eine Aussage, und das steht auch da.
+- Jeder Fall hat genau eine Lösung, und höchstens ein Hinweis bestätigt nur, was man schon weiß. Verdächtig sind Leute, die einander ähnlich sehen. Wer zuletzt dran war, und Vorfälle, die es gerade erst gab, kommen erst später wieder.
+- Der Ausgang hängt nicht vom Zufall ab, sondern von `KleinerFall`: Er steht fest, sobald jemand ihn erzählt, und wird mit dem Stand gespeichert.
+- Drei Sterne, minus einen für jede falsche Anschuldigung und jede Hilfe von Marlies, mindestens einer. Der Ruf (`ruf` in `faelle.py`) steigt mit der Zahl der Fälle, zu manchen Stufen gibt es ein Kleid.
+
+Ein neuer Vorfall kommt in `VORFAELLE`. Täter und Zeugen werden ausgelost, darum muss jeder Grund zu allen passen, die nicht in `nicht` stehen: zu Alten und Kindern, ohne „er“ und „sie“. Platzhalter: `{taeter}`, `{klient}`, `{zeit}`, `{wo}`, `{namen}`, gebeugt `{taeter_n}` und `{klient_n}` („Herrn Wieland“).
+
+Wer in den `STECKBRIEFE` steht, muss auch so aussehen: `test/altstadt/faelle_test.dart` vergleicht jeden Zug mit der gezeichneten Figur, baut 2000 Fälle und lässt eine Spürnase vierzig hintereinander lösen (`ZEIG=1` zeigt die Verteilung). Bilder: `SZENEN="6/0/tuer_nord_2/klient 6/0/tuer_nord_2/fall:9 6/0/tuer_nord_2/schatten:hut 6/0/kai_ost/spur:tasse:kind"`.

@@ -29,7 +29,7 @@ export const texte = {
     aktenTitel: 'Acht Akten, jede lösbar',
     aktenText: 'Sieben der acht Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
     haelfteTitel: 'Die andere Hälfte',
-    haelfteText: 'Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Über 40 Stunden, und es kommen laufend neue Kapitel dazu.',
+    haelfteText: 'Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Mehr als {kapitel} Kapitel, über {stunden} Stunden Ermittlung.',
     haelfte: [
       ['Verhören', 'Hör dir jeden Satz an und sieh der Person ins Gesicht. Einer ist gelogen. Leg das Beweisstück auf den Tisch, das ihn widerlegt.'],
       ['Alles an die Wand hängen', 'Fotos, Funde und Briefe hängen an deiner Fallwand. Zieh einen Faden zwischen zwei Dingen, die zusammengehören, und du weißt mehr als vorher.'],
@@ -37,7 +37,14 @@ export const texte = {
       ['Gemeinsam ermitteln', 'Zu zweit bis zu viert im selben Kapitel, jeder am eigenen Gerät. Was eine Person findet, steht bei allen im Notizbuch.'],
     ],
     haelfteKnopf: 'Geschichte beginnen',
-    haelfteBilder: ['Die Fallwand: Fotos, Funde und Notizen, mit roten Fäden verbunden', 'Verhör: drei Sätze, einer davon ist gelogen'],
+    haelfteBilder: ['Die Fallwand: Fotos, Funde und Notizen, mit roten Fäden verbunden', 'Verhör: drei Sätze, einer davon ist gelogen', 'Die Kapitel als Sofortbilder am roten Faden, das nächste ist markiert', 'Karteikarte einer Köchin mit allem, was sie bisher gesagt hat'],
+    fadenTitel: 'Nichts geht verloren',
+    fadenText: 'Zwischen zwei Kapiteln darf ruhig eine Woche liegen. Das Spiel merkt sich, was du herausgefunden hast.',
+    faden: [
+      ['Ein Foto für jedes Kapitel', 'Die Kapitel hängen als Sofortbilder am roten Faden. Löst du eins, entwickelt sich das nächste.'],
+      ['Eine Karte für jede Person', 'Wer dir begegnet, kommt in die Kartei. Jedes frühere Gespräch kannst du nachlesen und noch einmal anhören.'],
+      ['Was bisher geschah', 'Nach einer Pause läuft ein kurzer Rückblick, dann geht es genau dort weiter, wo du aufgehört hast.'],
+    ],
     ablaufTitel: 'Von der Dämmerung bis zum Morgen',
     ablauf: [
       { zeit: 'Am Abend', bild: 'rollen', titel: 'Rollen verteilen', text: 'Jede Person liest ihre Rolle verdeckt: wer sie ist, was sie weiß und was sie lieber für sich behält.', alt: 'Verdeckte Rollenvergabe: Das Handy geht reihum' },
@@ -81,7 +88,7 @@ export const texte = {
     aktenTitel: 'Eight cases, all of them solvable',
     aktenText: 'Seven of the eight cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
     haelfteTitel: 'The Other Half',
-    haelfteText: 'Behind the eight cases lies one long story that you uncover chapter by chapter. Over 40 hours, with new chapters still arriving.',
+    haelfteText: 'Behind the eight cases lies one long story that you uncover chapter by chapter. More than {kapitel} chapters, over {stunden} hours of detective work.',
     haelfte: [
       ['Question suspects', 'Listen to every line and watch the face. One of them is a lie. Put down the piece of evidence that breaks it.'],
       ['Pin it all to the wall', 'Photos, finds and letters hang on your case wall. Pull a thread between two things that belong together and you know more than before.'],
@@ -89,7 +96,14 @@ export const texte = {
       ['Investigate together', 'Two to four players in the same chapter, each on their own device. What one of you finds goes into everyone’s notebook.'],
     ],
     haelfteKnopf: 'Start the story',
-    haelfteBilder: ['The case wall: photos, finds and notes joined by red threads', 'Questioning: three lines, one of them is a lie'],
+    haelfteBilder: ['The case wall: photos, finds and notes joined by red threads', 'Questioning: three lines, one of them is a lie', 'The chapters as instant photos on a red thread, the next one is marked', 'Index card of a cook with everything she has said so far'],
+    fadenTitel: 'Nothing gets lost',
+    fadenText: 'Leave a week between two chapters if you like. The game remembers what you found out.',
+    faden: [
+      ['A photo for every chapter', 'The chapters hang on a red thread as instant photos. Solve one and the next one develops.'],
+      ['A card for every person', 'Everyone you meet goes into the card index. Read every earlier conversation again, or listen to it.'],
+      ['Previously', 'After a break there is a short recap, then you carry on exactly where you stopped.'],
+    ],
     ablaufTitel: 'From dusk until morning',
     ablauf: [
       { zeit: 'In the evening', bild: 'rollen', titel: 'Hand out the roles', text: 'Everyone reads their role in secret: who they are, what they know and what they would rather keep quiet.', alt: 'Secret roles: the phone goes around the table' },

@@ -22,7 +22,9 @@ import 'stand.dart';
 class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
-    final (x, y) = stand.stelle ?? platz(stand.kapitel.start) ?? (detektivX, detektivY);
+    // Der Stand kann von einer älteren Karte stammen: Wer jetzt in einer Wand stünde, beginnt am Anfang.
+    final alt = switch (stand.stelle) { (final x, final y) when raster.canStand(x, y, Tuning.playerRadius) => (x, y), _ => null };
+    final (x, y) = alt ?? platz(stand.kapitel.start) ?? (detektivX, detektivY);
     stelleDetektiv(x, y);
     stand.addListener(_neu);
     zeigeFall();

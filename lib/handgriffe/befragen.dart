@@ -12,6 +12,7 @@ import '../party/daten.dart';
 import '../party/gespraechsbuehne.dart';
 import '../stil/stil.dart';
 import '../party/party_stil.dart';
+import '../ui/pfade.dart';
 import '../ui/widgets/portrait.dart' show LebendesPortrait, PortraitStimmung;
 import 'befragen_spiel.dart';
 import 'handgriff.dart';
@@ -643,7 +644,7 @@ class _Haltering extends CustomPainter {
       ..addRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: m.translate(0, -4), width: 54, height: 36), const Radius.circular(12)))
       ..addPolygon([m + const Offset(-14, 12), m + const Offset(-16, 25), m + const Offset(0, 12)], true);
     c.drawPath(
-      Path.combine(PathOperation.union, blase, Path()),
+      verschneide(PathOperation.union, blase, Path()),
       Paint()
         ..color = farbe
         ..style = PaintingStyle.stroke

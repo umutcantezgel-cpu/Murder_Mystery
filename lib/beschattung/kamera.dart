@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import '../einsatz/bausteine.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
+import '../stil/schonung.dart';
 import '../stil/stil.dart';
 import 'strassenszene.dart';
 
@@ -75,6 +76,8 @@ mixin MitKamera<T extends StatefulWidget> on State<T> {
     // Ein Bild lang malt die Karte nur, was ein Foto zeigen würde.
     k.nurBild = true;
     try {
+      // Im Browser bestellt die Karte ihre Bilder selbst, durch den Sucher alle 66 ms eines.
+      if (Schonung.an) await Future<void>.delayed(const Duration(milliseconds: 80));
       SchedulerBinding.instance.scheduleFrame();
       await SchedulerBinding.instance.endOfFrame;
       SchedulerBinding.instance.scheduleFrame();
@@ -109,6 +112,18 @@ mixin MitKamera<T extends StatefulWidget> on State<T> {
     Canvas(auf).drawImageRect(ganz, Rect.fromLTRB(rahmen.left * fein, rahmen.top * fein, rahmen.right * fein, rahmen.bottom * fein), ziel, Paint()..filterQuality = FilterQuality.medium);
     final bild = await auf.endRecording().toImage(ziel.width.round(), ziel.height.round());
     ganz.dispose();
+    return Schonung.an ? _entwickle(bild) : bild;
+  }
+
+  /// Im Browser merkt sich ein Bild nur, wie man es malt, und hielte so die
+  /// ganze Stadt im Speicher. Der Abzug bekommt darum eigene Bildpunkte.
+  static Future<ui.Image> _entwickle(ui.Image roh) async {
+    final punkte = await roh.toByteData();
+    if (punkte == null) return roh;
+    final fertig = Completer<ui.Image>();
+    ui.decodeImageFromPixels(punkte.buffer.asUint8List(), roh.width, roh.height, ui.PixelFormat.rgba8888, fertig.complete);
+    final bild = await fertig.future;
+    roh.dispose();
     return bild;
   }
 
@@ -230,24 +245,38 @@ class Sucher extends StatefulWidget {
 }
 
 class _SucherState extends State<Sucher> with SingleTickerProviderStateMixin {
-  late final Ticker _uhr;
+  /// Schiebt den Rahmen, solange eine Richtung gedrückt ist.
+  late final Ticker _uhr = createTicker(_schiebe);
+  late final Timer _blick;
   Duration _alt = Duration.zero;
   int _guete = 0;
 
   @override
   void initState() {
     super.initState();
-    _uhr = createTicker(_takt)..start();
+    _blick = Timer.periodic(const Duration(milliseconds: 60), (_) => _pruefe());
+    HardwareKeyboard.instance.addHandler(_taste);
+    _taste(null);
   }
 
-  void _takt(Duration t) {
-    final dt = (t - _alt).inMicroseconds / 1e6;
-    _alt = t;
-    var d = Offset.zero;
-    for (final k in HardwareKeyboard.instance.logicalKeysPressed) {
-      d += Sucher.richtungen[k] ?? Offset.zero;
+  static Offset get _richtung => HardwareKeyboard.instance.logicalKeysPressed.fold(Offset.zero, (d, k) => d + (Sucher.richtungen[k] ?? Offset.zero));
+
+  bool _taste(KeyEvent? _) {
+    if (_richtung != Offset.zero && !_uhr.isActive) {
+      _alt = Duration.zero;
+      _uhr.start();
     }
-    if (d != Offset.zero) widget.onZieh(d / d.distance * 320 * math.min(dt, 0.05));
+    return false;
+  }
+
+  void _schiebe(Duration t) {
+    final dt = (t - _alt).inMicroseconds / 1e6, d = _richtung;
+    _alt = t;
+    if (d == Offset.zero) return _uhr.stop();
+    widget.onZieh(d / d.distance * 320 * math.min(dt, 0.05));
+  }
+
+  void _pruefe() {
     final g = widget.szene.vorschau(widget.rahmen);
     if (g != _guete) {
       if (g == 3) unawaited(HapticFeedback.selectionClick());
@@ -257,6 +286,8 @@ class _SucherState extends State<Sucher> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_taste);
+    _blick.cancel();
     _uhr.dispose();
     super.dispose();
   }

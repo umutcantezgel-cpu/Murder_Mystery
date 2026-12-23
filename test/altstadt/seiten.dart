@@ -15,6 +15,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'hilfe.dart';
 
+/// Ein Stand, bei dem man alle kennt und schon [faelle] kleine Fälle gelöst hat.
+Stadtstand bekannterStand(Stadt stadt, {required int faelle, int tag = 6, int zeit = 0}) => Stadtstand()
+  ..tag = tag
+  ..zeit = zeit
+  ..erledigt.addAll([for (final g in stadt.gefallen.take(12)) g.id])
+  ..gehoert.addAll([for (final m in stadt.leute.values) for (final p in m.geschichten.take(2)) p.id])
+  ..merker.addAll([for (final w in stadt.leute.keys) 'kennt_$w'])
+  ..geloest.addAll([for (final (i, v) in stadt.vorfaelle.values.take(faelle).indexed) (vorfall: v.id, taeter: stadt.steckbriefe.keys.elementAt(i * 5 % 28), sterne: 3 - i % 3)]);
+
 /// Die Altstadt auf ihrer echten Seite, so weit gespielt wie [stand].
 class Altstadtprobe {
   Altstadtprobe._(this.t, this.meta, this.wege);

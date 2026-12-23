@@ -2,7 +2,9 @@
 // Aufruf: [GERAET=hoch|quer|pc] SZENEN="tag/zeit/ort/was …" flutter test tool/bild/altstadt_bogen_test.dart
 //   →  build/bild/altstadt_<gerät>_<nummer>_<was>.png
 // zeit: 0 Tag, 1 Dämmerung, 2 Abend. ort: Name aus raeume.json oder `x,y`.
-// was: eingang (Karte über den Aufträgen), strasse, blende, sucher, buch0 bis buch4, buero, gehen, sitz, rede:<wer>, antwort:<wer>, geh:<gefallen> (letzter Schritt läuft).
+// was: eingang (Karte über den Aufträgen), strasse, blende, sucher, buch0 bis buch4, buero, gehen, sitz, rede:<wer>, antwort:<wer>, geh:<gefallen> (letzter Schritt läuft),
+// klient, erzaehlt, fall:<gelöste Fälle> (Notizbuch), schatten:<kopf>, spur:<vorfall>:<zug>,
+// kleid:<id>.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -11,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/altstadt/faelle.dart';
 import 'package:mordakte/altstadt/karte.dart';
 import 'package:mordakte/altstadt/seite.dart';
 import 'package:mordakte/altstadt/stand.dart';
@@ -37,7 +40,10 @@ void main() {
       t.view.devicePixelRatio = 2;
       addTearDown(t.view.reset);
       final rahmen = GlobalKey();
-      final stand = Stadtstand()
+      final [art, ...rest] = was.split(':');
+      final kleinerFall = const {'klient', 'erzaehlt', 'fall', 'schatten', 'spur'}.contains(art);
+      final stand = kleinerFall ? bekannterStand(stadt, faelle: int.tryParse(rest.firstOrNull ?? '') ?? 9) : Stadtstand();
+      stand
         ..tag = int.parse(tag)
         ..zeit = int.parse(zeit);
       if (was.startsWith('buch') || was == 'buero') {
@@ -47,6 +53,11 @@ void main() {
           ..gehoert.addAll([for (final m in stadt.leute.values.take(16)) for (final p in m.geschichten.take(3)) p.id])
           ..tasche.addAll(stadt.fundsachen.keys.take(4))
           ..kleider.addAll(stadt.kleider.keys.take(5));
+      }
+      if (art == 'kleid') {
+        stand
+          ..kleider.addAll(stadt.kleider.keys)
+          ..kleid = rest.single;
       }
       if (was.startsWith('geh:')) {
         final g = stadt.gefallen.firstWhere((g) => g.id == was.substring(4));
@@ -77,7 +88,38 @@ void main() {
         for (var i = 0; i < 24; i++) {
           await t.pump(const Duration(milliseconds: 33));
         }
+        final buch = p.seite.leben!.faelle;
+        // Der laufende Fall, aber mit genau diesem Hinweis.
+        void stelle(Hinweis h, {String? vorfall}) => p.seite.leben!.stand.fall = KleinerFall.ausJson({
+          ...buch.fall!.toJson(),
+          'vorfall': ?vorfall,
+          'hinweise': [h.toJson()],
+        });
+        if (const {'fall', 'schatten', 'spur'}.contains(art)) {
+          buch.hoereAn().antworten.first.wahl();
+          for (final (i, _) in [...buch.fehlende]) {
+            if (art == 'fall' && i > 0) buch.fall!.gehoert.add(i);
+          }
+          if (art == 'fall') buch.hilf();
+        }
         switch (was.split(':')) {
+          case ['klient']:
+            p.seite.auf(Auflagenart.buero);
+          case ['erzaehlt']:
+            p.seite.rede(buch.hoereAn());
+          case ['fall', ...]:
+            for (final w in buch.fall!.verdaechtige.take(3)) {
+              buch.fall!.gefragt.add(w);
+            }
+            p.seite.notizbuch();
+          case ['schatten', final kopf]:
+            stelle(Hinweis(quelle: Quelle.schatten, art: 'zug', wert: kopf, von: 'konrad'));
+            p.seite.rede(buch.antworten('konrad').first.wahl());
+            await t.pump();
+            await p.tippe('gespraech-weiter');
+          case ['spur', final id, ...final zug]:
+            stelle(Hinweis(quelle: Quelle.spur, art: 'zug', wert: zug.join(':')), vorfall: id);
+            p.seite.karte!.onTat(const Spurensuche());
           case ['rede', final wer]:
             p.seite.rede(p.seite.leben!.sprich(wer));
           case ['antwort', final wer]:
@@ -105,7 +147,7 @@ void main() {
         final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: g == 'pc' ? 1 : 2);
         final png = await b.toByteData(format: ui.ImageByteFormat.png);
         Directory('build/bild').createSync(recursive: true);
-        File('build/bild/altstadt_${g}_${nr}_${was.replaceAll(':', '_')}.png').writeAsBytesSync(png!.buffer.asUint8List());
+        File('build/bild/altstadt_${g}_${nr}_${was.replaceAll(RegExp('[:/]'), '_')}.png').writeAsBytesSync(png!.buffer.asUint8List());
         b.dispose();
       });
       await p.schliesse();
