@@ -88,6 +88,10 @@ const Map<String, int> geraeuschNamen = {
   'aufhorchen': 2,
   'stock': 3,
   'diele': 2,
+  'glastuer': 2,
+  'gitter': 2,
+  'vorhang': 2,
+  'stufe': 4,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,

@@ -43,6 +43,10 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'aufhorchen': (_aufhorchen, -21),
   'stock': (_stock, -26),
   'diele': (_diele, -24),
+  'glastuer': (_glastuer, -22),
+  'gitter': (_gitter, -21),
+  'vorhang': (_vorhang, -24),
+  'stufe': (_stufe, -22.5),
 };
 
 /// Weiche Haare streichen über Papier oder Holz: ein Hauch, kein Schaben.
@@ -548,4 +552,73 @@ Bus _diele(int v) {
   _koerper(p, z, 0.002, 0.35, const [(104, 1, 0.1), (190, 0.6, 0.07)]);
   _angel(p, z, 0.05, dauer, 0.3, 26, v == 1 ? 74 : 58, [(f, 1, 0.034), (f * 1.71, 0.7, 0.026), (f * 2.9, 0.45, 0.016), (f * 4.6, 0.18, 0.009)]);
   return _raum(p, raum: _gang, hall: 0.12, nach: 0.45, ziel: 0.55);
+}
+
+/// Eine Glastür: Die Klinke klickt, die Scheiben zittern im Rahmen, und noch einmal, wenn sie zufällt.
+Bus _glastuer(int v) {
+  final z = KlangZufall(6340 + v);
+  final p = Float64List(_n(1.5));
+  const scheibe = [(980.0, 1.0, 0.07), (1720.0, 0.8, 0.06), (2890.0, 0.6, 0.045), (4350.0, 0.3, 0.03)];
+  void zittern(double ab, double a, int n) {
+    var t = ab;
+    for (var k = 0; k < n; k++) {
+      _stoss(p, z, t, 0.16 * a, 0.0016, [Filter.band(2600, q: 0.8)]);
+      _koerper(p, z, t, 0.13 * a, scheibe, streu: 0.05);
+      t += 0.026 + 0.014 * z.naechste();
+      a *= 0.8;
+    }
+  }
+
+  _stoss(p, z, 0.004, 0.45, 0.0025, [Filter.band(2100, q: 0.8)]);
+  _koerper(p, z, 0.004, 0.2, const [(1480, 1, 0.03), (2950, 0.6, 0.02)]);
+  zittern(0.06, 0.7, 6);
+  _stoss(p, z, 0.2, 0.1, 0.16, [Filter.band(700, q: 0.6)], an: 0.12, rosa: true);
+  final zu = v == 1 ? 0.78 : 0.9;
+  _stoss(p, z, zu, 0.6, 0.009, [Filter.tief(1100)]);
+  _koerper(p, z, zu, 0.4, const [(136, 1, 0.1), (244, 0.7, 0.07), (430, 0.4, 0.05)]);
+  zittern(zu + 0.004, 1.2, 9);
+  return _raum(p, raum: _gang, hall: 0.13, nach: 0.45, ziel: 0.7);
+}
+
+/// Ein Eisengitter: Es kreischt in der Angel und schlägt gegen den Anschlag.
+Bus _gitter(int v) {
+  final z = KlangZufall(6350 + v);
+  final dauer = v == 1 ? 0.62 : 0.8, f = v == 1 ? 760.0 : 640.0;
+  final p = Float64List(_n(dauer + 1.5));
+  _stoss(p, z, 0.003, 0.35, 0.002, [Filter.band(2400, q: 0.8)]);
+  _angel(p, z, 0.05, dauer, 0.17, 70, v == 1 ? 210 : 170, [(f, 1, 0.03), (f * 2.02, 0.8, 0.024), (f * 3.05, 0.5, 0.018), (f * 5.1, 0.2, 0.01)]);
+  final zu = dauer + 0.14;
+  _stoss(p, z, zu, 0.7, 0.003, [Filter.band(1700, q: 0.5)]);
+  _koerper(p, z, zu, 0.26, const [(312, 1, 0.7), (538, 0.8, 0.55), (871, 0.6, 0.45), (1433, 0.45, 0.3), (2310, 0.3, 0.2), (3720, 0.15, 0.12)], streu: 0.01);
+  _koerper(p, z, zu + 0.09, 0.09, const [(312, 1, 0.5), (871, 0.6, 0.35), (1433, 0.5, 0.25)], streu: 0.01);
+  return _raum(p, raum: _gang, hall: 0.18, nach: 0.8, ziel: 0.7);
+}
+
+/// Ein schwerer Vorhang: Ringe laufen über die Stange, der Stoff fällt zurück.
+Bus _vorhang(int v) {
+  final z = KlangZufall(6360 + v);
+  final p = Float64List(_n(0.95));
+  final dauer = v == 1 ? 0.34 : 0.44;
+  for (var k = 0; k < 11; k++) {
+    final t = 0.01 + dauer * math.pow(k / 11, 0.85).toDouble() + 0.008 * z.naechste();
+    _stoss(p, z, t, 0.12, 0.0012, [Filter.band(3900, q: 0.9)]);
+    _koerper(p, z, t, 0.2 * (0.6 + 0.4 * z.naechste()), const [(2650, 1, 0.03), (4380, 0.7, 0.022), (6900, 0.3, 0.012)], streu: 0.05);
+  }
+  _stoss(p, z, 0.0, 0.75, 0.13, [Filter.band(1100, q: 0.6), Filter.tief(3200)], an: dauer * 0.7, rosa: true);
+  _stoss(p, z, dauer + 0.12, 0.5, 0.07, [Filter.band(600, q: 0.6)], an: 0.05, rosa: true);
+  return _raum(p, raum: _kammer, hall: 0.12, nach: 0.2, ziel: 0.5);
+}
+
+/// Ein Schritt auf einer Holztreppe: hohler als auf dem Boden, jede vierte Stufe knarrt.
+Bus _stufe(int v) {
+  final z = KlangZufall(6370 + v);
+  final p = Float64List(_n(v == 4 ? 0.62 : 0.42));
+  const kasten = [(82.0, 1.0, 0.17), (131.0, 0.9, 0.15), (207.0, 0.6, 0.1), (352.0, 0.4, 0.07), (610.0, 0.2, 0.04)];
+  _stoss(p, z, 0.002, 0.7, 0.005, [Filter.tief(1900), Filter.hoch(60)]);
+  _koerper(p, z, 0.002, 0.75, kasten, streu: 0.06);
+  final ballen = 0.075 + 0.02 * z.naechste();
+  _stoss(p, z, ballen, 0.28, 0.006, [Filter.tief(1500)]);
+  _koerper(p, z, ballen, 0.3, kasten, streu: 0.08);
+  if (v == 4) _angel(p, z, 0.12, 0.36, 0.2, 28, 66, const [(430, 1, 0.045), (742, 0.7, 0.03), (1310, 0.4, 0.018)]);
+  return _raum(p, raum: _gang, hall: 0.16, nach: 0.35, ziel: 0.75);
 }

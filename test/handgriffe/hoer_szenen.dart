@@ -125,3 +125,44 @@ const geraeuscheSzene = <String, Object?>{
     {'text': 'Jemand kam mit der Kutsche.', 'warum': 'Die Kutsche waren zwei Kokosnüsse.'},
   ],
 };
+
+/// Eine Pension bei Nacht: Man liegt im Gastzimmer und hört jemanden gehen.
+const schritteSzene = <String, Object?>{
+  'handgriff': 'schritte',
+  'id': 'nachtweg',
+  'titel': 'Schritte in der Nacht',
+  'auftrag': 'Wohin ging er?',
+  'ende': 'Er war im Keller, und er wusste genau, welche Diele knarrt.',
+  'hoerer': 'zimmer',
+  'raeume': [
+    {'id': 'kueche', 'name': 'Küche', 'boden': 'stein', 'x': 0, 'y': 0, 'b': 5, 'h': 4},
+    {'id': 'flur', 'name': 'Flur', 'boden': 'holz', 'x': 5, 'y': 0, 'b': 3, 'h': 8},
+    {'id': 'salon', 'name': 'Salon', 'boden': 'teppich', 'x': 0, 'y': 4, 'b': 5, 'h': 4},
+    {'id': 'zimmer', 'name': 'Dein Zimmer', 'boden': 'holz', 'x': 8, 'y': 0, 'b': 4, 'h': 4},
+    {'id': 'bad', 'name': 'Bad', 'boden': 'stein', 'x': 8, 'y': 4, 'b': 4, 'h': 4},
+    {'id': 'hof', 'name': 'Hof', 'boden': 'kies', 'x': 0, 'y': 8, 'b': 8, 'h': 3},
+    {'id': 'schuppen', 'name': 'Schuppen', 'boden': 'stein', 'x': 8, 'y': 8, 'b': 4, 'h': 3},
+  ],
+  'tueren': [
+    {'von': 'kueche', 'nach': 'flur', 'art': 'vorhang'},
+    {'von': 'salon', 'nach': 'flur', 'art': 'tuer'},
+    {'von': 'kueche', 'nach': 'salon', 'art': 'offen'},
+    {'von': 'flur', 'nach': 'zimmer', 'art': 'tuer'},
+    {'von': 'flur', 'nach': 'bad', 'art': 'schwelle'},
+    {'von': 'salon', 'nach': 'hof', 'art': 'glas'},
+    {'von': 'flur', 'nach': 'hof', 'art': 'tuer'},
+    {'von': 'hof', 'nach': 'schuppen', 'art': 'gitter'},
+  ],
+  'weg': ['bad', 'flur', 'kueche', 'salon', 'hof', 'schuppen'],
+  'gang': {'takt': 0.6, 'hinkt': true},
+  'unterwegs': [
+    {'bei': 2, 'klang': 'muenze', 'text': 'etwas klimpert'},
+  ],
+  'frage': 'Was weißt du jetzt über ihn?',
+  'antworten': [
+    {'text': 'Er zieht ein Bein nach.', 'richtig': true},
+    {'text': 'Er geht am Stock.', 'warum': 'Einen Stock hätte man gehört.'},
+    {'text': 'Er war zum ersten Mal hier.', 'warum': 'Er ging im Dunkeln, ohne anzustoßen.'},
+  ],
+  'notizen': ['Die Schwelle zum Bad knarrt immer.'],
+};

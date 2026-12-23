@@ -13560,6 +13560,83 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Weiterspielen: {titel}'**
   String gemeinsam_weiter_kapitel(String titel);
+
+  /// Schritte in der Nacht: Hilfe am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Er beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er geht.'**
+  String handgriff_schritte_hilfe(String raum);
+
+  /// Schritte in der Nacht: Knopf, spielt den Gang ab
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get handgriff_schritte_hoeren;
+
+  /// Schritte in der Nacht: Knopf, hält an
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get handgriff_schritte_halt;
+
+  /// Schritte in der Nacht: Knopf, spielt den selbst gezeichneten Weg ab
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Spur'**
+  String get handgriff_schritte_spur;
+
+  /// Schritte in der Nacht: Knopf, zeigt Böden und Türen als Bild und Text
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschrift'**
+  String get handgriff_schritte_mitschrift;
+
+  /// Schritte in der Nacht: Knopf, wenn der Weg vollständig ist
+  ///
+  /// In de, this message translates to:
+  /// **'Das war sein Weg'**
+  String get handgriff_schritte_vergleich;
+
+  /// Schritte in der Nacht: falscher Raum angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Von hier führt keine Tür dorthin.'**
+  String get handgriff_schritte_kein_weg;
+
+  /// Schritte in der Nacht: Der Weg stimmt nur bis zu diesem Raum
+  ///
+  /// In de, this message translates to:
+  /// **'Bis hierher stimmt es: {raum}. Danach klang es anders.'**
+  String handgriff_schritte_falsch(String raum);
+
+  /// Schritte in der Nacht: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Der nächste Raum war: {raum}.'**
+  String handgriff_schritte_tipp(String raum);
+
+  /// Schritte in der Nacht: Name des Bodens
+  ///
+  /// In de, this message translates to:
+  /// **'{boden, select, holz{Holz} stein{Stein} teppich{Teppich} kies{Kies} gras{Gras} schnee{Schnee} other{Sand}}'**
+  String handgriff_schritte_boden(String boden);
+
+  /// Schritte in der Nacht: ein Raum in der Mitschrift, n sind Schritte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Schritt} other{{n} Schritte}} auf {boden}, {seite, select, links{links} rechts{rechts} other{Mitte}}, {nah, select, nah{nah} other{fern}}'**
+  String handgriff_schritte_zeile(
+    int n,
+    String boden,
+    String seite,
+    String nah,
+  );
+
+  /// Schritte in der Nacht: was man beim Weitergehen hört
+  ///
+  /// In de, this message translates to:
+  /// **'{art, select, tuer{Tür} glas{Glastür} gitter{Gitter} vorhang{Vorhang} treppe{{stufen} Stufen} schwelle{Diele knarrt} other{kein Laut}}'**
+  String handgriff_schritte_durch(String art, int stufen);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -59,6 +59,9 @@ enum HandgriffArt {
   /// Herausfinden, womit die Geräusche auf einem Band gemacht sind.
   geraeusche,
 
+  /// Wach liegen, zuhören und nachzeichnen, wo jemand durchs Haus ging.
+  schritte,
+
   /// Zettel an der Wand in die richtige Reihenfolge hängen.
   reihe,
 

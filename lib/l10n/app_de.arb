@@ -7461,5 +7461,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "handgriff_schritte_hilfe": "Er beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er geht.",
+  "@handgriff_schritte_hilfe": {"description": "Schritte in der Nacht: Hilfe am Anfang", "placeholders": {"raum": {"type": "String"}}},
+  "handgriff_schritte_hoeren": "Zuhören",
+  "@handgriff_schritte_hoeren": {"description": "Schritte in der Nacht: Knopf, spielt den Gang ab"},
+  "handgriff_schritte_halt": "Anhalten",
+  "@handgriff_schritte_halt": {"description": "Schritte in der Nacht: Knopf, hält an"},
+  "handgriff_schritte_spur": "Meine Spur",
+  "@handgriff_schritte_spur": {"description": "Schritte in der Nacht: Knopf, spielt den selbst gezeichneten Weg ab"},
+  "handgriff_schritte_mitschrift": "Mitschrift",
+  "@handgriff_schritte_mitschrift": {"description": "Schritte in der Nacht: Knopf, zeigt Böden und Türen als Bild und Text"},
+  "handgriff_schritte_vergleich": "Das war sein Weg",
+  "@handgriff_schritte_vergleich": {"description": "Schritte in der Nacht: Knopf, wenn der Weg vollständig ist"},
+  "handgriff_schritte_kein_weg": "Von hier führt keine Tür dorthin.",
+  "@handgriff_schritte_kein_weg": {"description": "Schritte in der Nacht: falscher Raum angetippt"},
+  "handgriff_schritte_falsch": "Bis hierher stimmt es: {raum}. Danach klang es anders.",
+  "@handgriff_schritte_falsch": {"description": "Schritte in der Nacht: Der Weg stimmt nur bis zu diesem Raum", "placeholders": {"raum": {"type": "String"}}},
+  "handgriff_schritte_tipp": "Der nächste Raum war: {raum}.",
+  "@handgriff_schritte_tipp": {"description": "Schritte in der Nacht: Tipp", "placeholders": {"raum": {"type": "String"}}},
+  "handgriff_schritte_boden": "{boden, select, holz{Holz} stein{Stein} teppich{Teppich} kies{Kies} gras{Gras} schnee{Schnee} other{Sand}}",
+  "@handgriff_schritte_boden": {"description": "Schritte in der Nacht: Name des Bodens", "placeholders": {"boden": {"type": "String"}}},
+  "handgriff_schritte_zeile": "{n, plural, =1{1 Schritt} other{{n} Schritte}} auf {boden}, {seite, select, links{links} rechts{rechts} other{Mitte}}, {nah, select, nah{nah} other{fern}}",
+  "@handgriff_schritte_zeile": {"description": "Schritte in der Nacht: ein Raum in der Mitschrift, n sind Schritte", "placeholders": {"n": {"type": "int"}, "boden": {"type": "String"}, "seite": {"type": "String"}, "nah": {"type": "String"}}},
+  "handgriff_schritte_durch": "{art, select, tuer{Tür} glas{Glastür} gitter{Gitter} vorhang{Vorhang} treppe{{stufen} Stufen} schwelle{Diele knarrt} other{kein Laut}}",
+  "@handgriff_schritte_durch": {"description": "Schritte in der Nacht: was man beim Weitergehen hört", "placeholders": {"art": {"type": "String"}, "stufen": {"type": "int"}}}
 }

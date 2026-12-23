@@ -278,7 +278,29 @@ Eigene Bilder für den Tisch: `kokosnuss` (`szene_hufe`), `donnerblech` (`donner
 `handschuh` (`szene_fluegel`), `staerkebeutel` (`szene_schneeschritte`), `tuerchen` (`tuer1`),
 `kieskiste` (`schritt_kies1`), `lineal` (`knall`), `wasserschuessel` (`szene_tropfen`).
 
-Alle drei gehen auch ohne Ton: Auge und Papierstreifen, das Wort über dem Glas und die beiden
+## `schritte`: nachts hören, wo jemand geht
+
+Man liegt wach. Draußen knarrt eine Diele, dann Stein, dann laufen Ringe über eine Stange. Auf dem
+Grundriss tippt man die Räume an, durch die jemand ging. Jeder Boden klingt anders, jede Tür auch,
+und was links liegt, hört man links. Wer den eigenen Weg antippt, hört, wie er klänge.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen`, `grund`, `farbe` | wie oben |
+| `raeume` | 4 bis 9: `id`, `name` (kurz), `boden` (`holz`, `stein`, `teppich`, `kies`, `gras`, `schnee`, `sand`), Lage in Metern `x`, `y`, `b`, `h`. Räume mit gemeinsamer Wand müssen genau aneinanderstoßen |
+| `tueren` | `von`, `nach`, `art`: `tuer`, `glas`, `gitter`, `vorhang`, `treppe` (mit `stufen`), `schwelle` (die Diele, die immer knarrt), `offen` (nichts zu hören). Sie sitzen von selbst in der Mitte der gemeinsamen Wand, sonst `bei: [x, y]`; bei einer Treppe ist `dort` das andere Ende |
+| `hoerer` | Raum, in dem man liegt |
+| `weg` | 4 bis 8 Räume in der richtigen Reihenfolge, der erste ist vorgegeben |
+| `gang` | `takt` (Sekunden je Schritt, sonst 0.56), `schrittweite` (Meter, sonst 0.75), `stock`, `hinkt`: verrät, wer es ist |
+| `unterwegs` | was in einem Raum geschah: `bei` (Stelle im Weg, ab 0), `klang` (Geräusch), `text` (höchstens drei Wörter, für die Mitschrift) |
+| `frage`, `antworten` | wie bei `funk`, auf Wunsch |
+
+Stockwerke liegen nebeneinander auf demselben Blatt, eine Treppe verbindet sie. Es darf nur ein Weg
+so klingen wie der richtige: `SchritteSpiel(szene).gleiche()` nennt alle, die man verwechseln könnte
+(Beispiel in `test/handgriffe/hoer_test.dart`). Die Mitschrift zeigt Böden, Türen und den Gang als
+Bild und Text; ohne Ton steht sie von Anfang an da.
+
+Auch die anderen drei gehen ohne Ton: Auge und Papierstreifen, das Wort über dem Glas und die beiden
 Wellen auf dem Schirm zeigen, was zu hören ist.
 
 ## „Selbst nachsehen“: Suchen im Krimiabend

@@ -87,6 +87,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_04/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/gewoelbe_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_02/
