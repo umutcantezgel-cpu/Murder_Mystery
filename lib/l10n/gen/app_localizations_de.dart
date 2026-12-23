@@ -4522,6 +4522,10 @@ class LDe extends L {
   String get party_intro_naechstes => 'Nächstes Bild';
 
   @override
+  String get pinnwand_hinweis =>
+      'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.';
+
+  @override
   String party_intro_bild(String nr, String anzahl) {
     return 'Bild $nr von $anzahl';
   }

@@ -115,5 +115,6 @@ Map<String, String> _baueRundenTexte() => {
   'ui.runde.angehalten': _de.party_runde_angehalten,
   'ui.runde.stellt': _de.party_runde_stellt('{name}'),
   'ui.intro.naechstes': _de.party_intro_naechstes,
+  'ui.pinnwand.hinweis': _de.pinnwand_hinweis,
   'ui.intro.bild': _de.party_intro_bild('{nr}', '{anzahl}'),
 };
