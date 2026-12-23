@@ -220,6 +220,9 @@ class MetaStore extends ChangeNotifier {
   final Set<String> _merker = {};
   final Set<String> _mitgenommen = {};
 
+  // Große Geschichte (lib/geschichte/): gehörte Folgen, bemerkte Lücken, zugestellte Hälften.
+  final Set<String> _geschichte = {};
+
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
 
@@ -391,6 +394,17 @@ class MetaStore extends ChangeNotifier {
     if (_druckCodes[akte] == code) return;
     _druckCodes[akte] = code;
     _put('druckcodes', jsonEncode(_druckCodes));
+  }
+
+  /// Was in der großen Geschichte neben den Kapiteln geschafft ist: `folge_3` gehört,
+  /// `luecke_3` bemerkt, `post_ulk` zugestellt.
+  bool geschichteGetan(String was) => _geschichte.contains(was);
+  Set<String> get geschichte => Set.unmodifiable(_geschichte);
+
+  void setzeGeschichte(String was) {
+    if (!_geschichte.add(was)) return;
+    _put('geschichte', jsonEncode(_geschichte.toList()));
+    notifyListeners();
   }
 
   /// Hält fest, wie der Fall [fall] des Tages [tag] ausging. Der erste Versuch zählt.
@@ -765,6 +779,7 @@ class MetaStore extends ChangeNotifier {
     _leseVorbereitung();
     _leseEinladungen();
     _leseTagesfaelle();
+    _leseGeschichte();
     _leseErmittlungen();
     try {
       final n = _get('name');
@@ -935,6 +950,15 @@ class MetaStore extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Meta: Tagesfälle nicht lesbar ($e)');
+    }
+  }
+
+  void _leseGeschichte() {
+    try {
+      final raw = _get('geschichte');
+      if (raw != null && raw.isNotEmpty) _geschichte.addAll((jsonDecode(raw) as List).cast<String>());
+    } catch (e) {
+      debugPrint('Meta: Geschichte nicht lesbar ($e)');
     }
   }
 

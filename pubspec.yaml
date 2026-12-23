@@ -111,6 +111,7 @@ flutter:
     - content/karten/
     - assets/recht/
     - content/tagesfall/
+    - content/geschichte/
     - content/ermittlung/
     - content/ermittlung/geschichte/
     - content/ermittlung/gewoelbe/
