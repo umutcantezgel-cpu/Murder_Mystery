@@ -1,0 +1,1113 @@
+// Ravensmoor 1891, Kapitel 7: Donnerstag, neun Uhr bis Mittag. Eine Stunde für das Geschirr und ein Geständnis.
+@kapitel minuten=60 start=am_treppenaufgang zeit=tag trocken tot=edmund braucht=rm_pell_kueche,rm_an_seinen_platz,rm_zehn_minuten,rm_keine_passt,rm_putzbuch,rm_silas_fenster nimmt=f_wachs_tisch,f_soldat_fehlt,rm_ambrose,rm_lieber_a,f_briefe_verschoben,rm_patienten,rm_neues_paar,f_eier,rm_zwei_tassen
+# Blank poliert
+= Polished Bright
+* Ein Nein ist noch kein Geständnis. Und in diesem Haus überlebt kein Beweisstück den Abwasch.
+= A no is not yet a confession. And in this house no piece of evidence survives the washing-up.
+
+@vorspann
+Eine Stunde. So lange braucht man für das Geschirr von neun Leuten, wenn man jede Tasse zweimal spült.
+= One hour. That is how long the dishes for nine people take if you wash every cup twice.
+Das ganze Haus hört zu. Es plätschert, es klappert, es plätschert. Niemand traut sich, lauter zu sein als ein Löffel.
+= The whole house is listening. A splash, a clink, a splash. Nobody dares to be louder than a spoon.
+Fünf Kerben sind frei. Gegen Mittag kommt der Kahn mit der Polizei.
+= Five notches are clear. The boat with the police will be here around midday.
+Du hast ein Nein von Pell. Mehr nicht. Irgendwo in diesem Haus liegen ein Ring, ein Brieföffner und ein altes Paar Handschuhe.
+= You have a no from Pell. Nothing more. Somewhere in this house there are a ring, a letter opener and an old pair of gloves.
+Auf der untersten Stufe sitzt die Katze und putzt sich. Sie hat einen blauen Bart.
+= On the bottom stair the cat sits washing itself. It has a blue beard.
+
+@neu konstabler coat=#2f3b52 hair=#b07a45 hat=cap build=slim outfit=suit gender=m
+# Konstabler Pim
+= Constable Pim
+* Von der Polizei, erster Einsatz, nasse Socken
+= From the police, first assignment, wet socks
+
+@personen butler=19.5/2.5 koechin=bei_koechin gaertner=bei_gaertner zofe=bei_zofe witwe=treffpunkt_salon anwalt=am_lesesessel aerztin=am_chemiekasten neffe=am_treppenaufgang edmund=bei_edmund
+
+@ereignis e_halb wenn=!g_rm_julian_ganz
+Julian ist in die Küche gegangen. Er trocknet ab. Er pfeift sogar dabei, und du wünschst dir, er würde es lassen.
+= Julian has gone into the kitchen. He is drying the dishes. He is even whistling, and you wish he would stop.
++personen neffe=21.5/2.5
+@ereignis e_ganz wenn=g_rm_julian_ganz
+Julian sitzt neben der Katze auf der Treppe. Er sieht zur Küchentür. Er steht auf. Er setzt sich wieder.
+= Julian is sitting beside the cat on the stairs. He looks at the kitchen door. He gets up. He sits down again.
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_katze fertig=f_blaue_milch
+# Die Katze hat einen blauen Bart. Woher?
+= The cat has a blue beard. Where from?
+? Sieh dir die Katze an der Treppe an. Und den Boden um sie herum.
+= Look at the cat by the stairs. And at the floor around it.
+? Die Pfoten führen durch die Küche in den Vorratskeller, zu den Kisten ganz hinten.
+= The paw prints lead through the kitchen into the storage cellar, to the crates right at the back.
+@ziel z_handschuhe wenn=f_blaue_milch fertig=rm_alte_handschuhe
+# Sieh dir an, was in der Milch liegt.
+= Look at what is lying in the milk.
+? Fisch sie heraus und nimm die Lupe.
+= Fish them out and use the magnifying glass.
+@ziel z_tuch fertig=rm_tuch
+# Das nasse Taschentuch hast du auf den Schreibtisch gelegt. Sieh nach, ob es noch da ist.
+= You left the wet handkerchief on the desk. Check that it is still there.
+? Es ist noch da. Aber es hat sich verändert.
+= It is still there. But it has changed.
+@ziel z_runde wenn=ereignis:e_runde fertig=rm_soldat_zurueck
+# Das Geschirr ist fertig. Folge Pell auf seiner Runde.
+= The dishes are done. Follow Pell on his round.
+? Er geht aus dem Speisesaal in die Halle. Fang an der Flügeltür an.
+= He goes from the dining room into the hall. Start at the double door.
+? Danach sieh dir im Arbeitszimmer den Kaminsims an. Zähle.
+= Then look at the mantelpiece in the study. Count.
+@ziel z_kasten wenn=rm_soldat_zurueck fertig=rm_ring,rm_oeffner
+# „Silber gehört zu Silber.“ Öffne den Silberkasten.
+= “Silver belongs with silver.” Open the silver case.
+? Der flache Kasten steht im Geschirrschrank im Speisesaal.
+= The flat case is in the china cupboard in the dining room.
+? Lies zuerst die Liste im Deckel des Schranks. Dann öffne das Schloss, und dann zähle die Klingen.
+= First read the list inside the cupboard door. Then open the lock, and then count the blades.
+@ziel z_plan wenn=rm_ring,rm_oeffner fertig=rm_wahrer_plan
+# Schreib Pells wahren Tagesplan.
+= Write Pell's true schedule.
+? Der falsche hängt noch an der Garderobe.
+= The false one is still hanging by the coat stand.
+@ziel z_pell wenn=rm_wahrer_plan fertig=verhoer:v_gestaendnis
+# Pell sitzt im Garten auf der Bank. Setz dich zu ihm.
+= Pell is sitting on the bench in the garden. Sit down beside him.
+? Die Bank steht am Ende des Weges, dem Portal gegenüber.
+= The bench is at the end of the path, facing the front door.
+? Er sagt jetzt nur noch halbe Sätze. Leg ihm die andere Hälfte hin: die Handschuhe, das Silber, den Soldaten und die blauen Finger.
+= He is only speaking in half sentences now. Lay down the other half: the gloves, the silver, the soldier and the blue fingers.
+@ziel z_bericht wenn=ereignis:e_kahn fertig=bericht
+# Schreib den Bericht für die Polizei.
+= Write the report for the police.
+? Konstabler Pim wartet. Er hat seinen Bleistift vergessen.
+= Constable Pim is waiting. He has forgotten his pencil.
+
+// ---------------------------------------------------------------- Die Katze
+
+@stelle katze ort=12.5/9.5
+# Die Katze
+= The cat
+Grau, schwer und vollkommen ohne Schuldgefühl. Ihr Bart ist blau bis zu den Ohren. An der rechten Vorderpfote ist auch etwas.
+= Grey, heavy and entirely without remorse. Its beard is blue up to the ears. There is something on its right front paw, too.
++griff streicheln
+# Die Katze streicheln
+= Stroke the cat
+Sie erlaubt es. Danach hast du einen blauen Zeigefinger. Du verstehst jetzt, wie schnell so etwas geht.
+= It permits this. Afterwards you have a blue index finger. Now you understand how quickly that sort of thing happens.
++griff spur raetsel=r_pfoten gibt=f_pfoten
+# Den Boden absuchen
+= Search the floor
+Die Abdrücke werden zur Küche hin dunkler. Die Katze kommt also von dort. Sie sieht dir nach, als hätte sie es dir gleich sagen können.
+= The prints get darker towards the kitchen. So that is where the cat came from. It watches you go as if it could have told you straight away.
+@raetsel r_pfoten art=handgriff
+# Blaue Pfoten
+= Blue paws
+Folge der Spur auf den Fliesen. Finde vier Abdrücke.
+= Follow the trail on the tiles. Find four prints.
+$ handgriff: "nahaufnahme"
+$ grund: "fliesen"
++fund eins was=pfotenabdruck x=14 y=74 gross=1 dreh=60 farbe=3b4a86 sicht=offen
+# Eine Pfote
+= A paw
+Hier hat sie sich hingesetzt und gefallen.
+= This is where it sat down and admired itself.
++fund zwei was=pfotenabdruck x=38 y=56 gross=0.9 dreh=64 farbe=3b4a86 sicht=lupe
+# Noch eine Pfote
+= Another paw
+Ein gemütlicher Schritt. Niemand war hinter ihr her.
+= An unhurried step. Nobody was after it.
++fund drei was=pfotenabdruck x=60 y=42 gross=1 dreh=58 farbe=33407a sicht=lupe
+# Die dritte
+= The third
+Dunkler. Daneben ist ein Tropfen, und er riecht nach Milch.
+= Darker. There is a drop beside it, and it smells of milk.
++fund vier was=pfotenabdruck x=86 y=24 gross=1.1 dreh=62 farbe=2a3570 sicht=lupe
+# Die vierte
+= The fourth
+Sie zeigt von der Küche weg. Da kam die Katze gerade vom Frühstück.
+= It points away from the kitchen. The cat had just come from breakfast.
++ding was=feder x=30 y=26 dreh=20
+Eine Hühnerfeder. Die Katze sagt, das war so.
+= A hen's feather. The cat says it was like that when it got here.
++ding was=knopf x=74 y=76
+Ein Knopf aus dem Glas von Doktor Marsh. Jemand hat ihn verloren, oder jemand will zahlen.
+= A button from Doctor Marsh's jar. Somebody has lost it, or somebody wants to pay.
+? Die Spur geht schräg über die Fliesen, von links unten nach rechts oben.
+= The trail runs diagonally across the tiles, from bottom left to top right.
+@fakt f_pfoten ding
+# Blaue Pfotenabdrücke
+= Blue paw prints
+Sie kommen aus der Küche und riechen nach Milch und Tinte.
+= They come from the kitchen and smell of milk and ink.
+
+@stelle milch ort=crate_28_5 wenn=f_pfoten gibt=f_blaue_milch
+# Hinter den Kisten
+= Behind the crates
+In der dunkelsten Ecke des Kellers steht eine Suppenschüssel voll Milch. Die Milch ist blau. Am Rand sind Abdrücke von kleinen Zähnen.
+= In the darkest corner of the cellar stands a soup bowl full of milk. The milk is blue. There are marks from small teeth on the rim.
+Darin schwimmt etwas, das einmal weiß war.
+= Something that was once white is floating in it.
++griff heraus raetsel=r_handschuhe gibt=rm_alte_handschuhe
+# Es herausfischen und ansehen
+= Fish it out and look at it
+Tinte geht mit Milch heraus. Das weiß jede Köchin und jeder Butler. Nur braucht es Zeit. Eine Nacht war zu wenig.
+= Ink comes out with milk. Every cook knows that, and every butler. Only it takes time. One night wasn't enough.
+@fakt f_blaue_milch ding
+# Eine Schüssel blaue Milch
+= A bowl of blue milk
+Jemand hat im Vorratskeller etwas eingeweicht, damit die Tinte herausgeht.
+= Somebody has left something to soak in the storage cellar, to get the ink out.
+@raetsel r_handschuhe art=handgriff
+# Das alte Paar
+= The old pair
+Was verraten die Handschuhe? Finde vier Spuren.
+= What do the gloves give away? Find four traces.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
++fund links was=handschuh x=28 y=44 gross=1.9 dreh=-10 farbe=e8e6df sicht=offen
+# Der linke Handschuh
+= The left glove
+Daumen und Zeigefinger sind dünn gerieben, viel dünner als beim rechten. Wer ihn trug, arbeitet mit der linken Hand.
+= The thumb and index finger are worn thin, much thinner than on the right. Whoever wore it works with the left hand.
++fund tinte was=fleck x=62 y=26 gross=1 farbe=2f3f85 sicht=offen
+# Tinte
+= Ink
+An drei Fingerspitzen. Die Milch hat sie hellblau gemacht. Weiß hat sie sie nicht gemacht.
+= On three fingertips. The milk has turned them pale blue. It hasn't turned them white.
++fund wachs was=wachs x=66 y=60 gross=0.8 sicht=lupe
+# Bienenwachs
+= Beeswax
+Es sitzt in den Nähten und riecht nach Honig. Mit Wachs macht Pell das Silber haltbar, sagt Mrs Hobbs. Milch hilft dagegen nicht.
+= It is caught in the seams and smells of honey. Pell uses wax to keep the silver bright, says Mrs Hobbs. Milk is no use against that.
++fund tee was=fleck x=40 y=78 gross=1.3 farbe=8a5a2e sicht=lupe
+# Tee
+= Tea
+Schwarzer Tee mit Zucker. Die Naht klebt noch immer.
+= Black tea with sugar. The seam is still sticky.
++ding was=handschuh x=80 y=46 gross=1.8 dreh=14 farbe=e8e6df
+Der rechte Handschuh. Er ist fast sauber. Er hat nur zugesehen.
+= The right glove. It is almost clean. It only looked on.
+? Tinte und der linke Handschuh fallen gleich auf. Für den Rest brauchst du die Lupe.
+= The ink and the left glove are easy to spot. For the rest you need the magnifying glass.
+! Tinte, Tee und Wachs. Die ganze Nacht steckt in einem Paar Handschuhe.
+= Ink, tea and wax. The whole night is in one pair of gloves.
+@fakt rm_alte_handschuhe ding bleibt
+# Pells altes Paar
+= Pell's old pair
+Tinte an drei Fingern, Tee an der Naht, Bienenwachs in den Nähten. Es lag in einer Schüssel Milch im Vorratskeller.
+= Ink on three fingers, tea on the seam, beeswax in the stitching. It was in a bowl of milk in the storage cellar.
+@schluss rm_alte_handschuhe,f_wachs_tisch gibt=rm_honig
+Ein gelber Krümel auf dem Schreibtisch und gelbe Krümel in den Nähten. Beide riechen nach Honig.
+= A yellow crumb on the desk and yellow crumbs in the stitching. Both smell of honey.
+Diese Handschuhe lagen gestern Nacht auf Lord Edmunds Tisch.
+= Last night these gloves were on Lord Edmund's desk.
+@fakt rm_honig gedanke amRand bleibt
+# Zweimal Honig
+= Honey twice over
+Das Wachs vom Schreibtisch stammt von Pells Handschuhen.
+= The wax on the desk came from Pell's gloves.
+
+// ---------------------------------------------------------------- Arbeitszimmer
+
+@stelle schreibtisch ort=desk_12_3 gibt=rm_tuch
+# Der Schreibtisch
+= The desk
+Hier hattest du das Taschentuch hingelegt, nass, zerknüllt und voller Tee. Als Beweisstück.
+= This is where you had put the handkerchief, wet, crumpled and full of tea. As evidence.
+Es ist noch da. Es ist gewaschen, gestärkt, gebügelt und auf Kante gefaltet. Daneben liegt ein Lavendelzweig.
+= It is still there. It has been washed, starched, ironed and folded edge to edge. A sprig of lavender lies beside it.
+Du möchtest schreien. Dann siehst du, was die Stärke sichtbar gemacht hat. In der Ecke sind zwei Buchstaben, weiß auf weiß gestickt.
+= You want to scream. Then you see what the starch has brought out. There are two letters in the corner, embroidered white on white.
+@fakt rm_tuch ding bleibt
+# A. P., weiß auf weiß
+= A. P., white on white
+Das Taschentuch aus Lord Edmunds Hand hat doch ein Monogramm. Es war nur zu bescheiden, um aufzufallen.
+= The handkerchief from Lord Edmund's hand has a monogram after all. It was just too modest to be noticed.
+
+@stelle kaminsims ort=am_arbeitskamin wenn=m_runde gibt=rm_soldat_zurueck
+# Der Kaminsims
+= The mantelpiece
+Du zählst die Zinnsoldaten. Du zählst sie noch einmal, von rechts.
+= You count the tin soldiers. You count them again, from the right.
+Dreiundzwanzig. Gestern Nacht waren es zweiundzwanzig.
+= Twenty-three. Last night there were twenty-two.
++griff heben
+# Den letzten in der Reihe hochheben
+= Lift the last one in the row
+Unter seinem Sockel klebt ein alter Zettel. „Für A.“ Die Ecken sind rund und blank, wie bei einer Karte, die man sehr oft in der Hand hatte.
+= An old label is stuck underneath its base. “For A.” The corners are round and shiny, like those of a card that has been held very often.
+@fakt rm_soldat_zurueck ding bleibt
+# Der Soldat ist wieder da
+= The soldier is back
+Pell hat den Zinnsoldaten mit dem Zettel „Für A.“ zurück auf den Kaminsims gestellt. Er hatte ihn die ganze Nacht bei sich.
+= Pell put the tin soldier with the label “For A.” back on the mantelpiece. He had it with him all night.
+
+@stelle edmund ort=bei_edmund wenn=rm_soldat_zurueck
+# Lord Edmund
+= Lord Edmund
+Der Teller mit dem Ei ist fort. Jemand hat eine Rose dagelassen. Es ist die, die Silas ihm gebracht hat.
+= The plate with the egg has gone. Somebody has left a rose. It is the one Silas brought him.
+
+// ---------------------------------------------------------------- Pells Runde
+
+@ereignis e_runde wenn=rm_alte_handschuhe,rm_tuch
+# Es ist still geworden
+= It has gone quiet
+In der Küche klappert nichts mehr. Neun Tassen hängen an neun Haken. Pell legt das Tuch zusammen, zieht die Weste gerade und geht.
+= Nothing is clinking in the kitchen any more. Nine cups are hanging on nine hooks. Pell folds the cloth, straightens his waistcoat and leaves.
+Er macht seine Runde. Er macht sie jeden Tag um diese Zeit. Heute geht er sie so langsam, als müsste er sie auswendig lernen.
+= He is doing his round. He does it every day at this time. Today he is walking it so slowly, you would think he had to learn it by heart.
++personen butler=an_den_leuchtern
+
+@stelle fluegeltuer ort=tuer_hall_dining wenn=ereignis:e_runde,!m_runde
+# Die Flügeltür
+= The double door
+Pell steht an der Tafel und rückt den letzten Stuhl gerade. Gleich geht er los.
+= Pell is standing by the table, straightening the last chair. In a moment he will set off.
++griff folgen raetsel=l_pell gibt=m_runde
+# Pell auf seiner Runde folgen
+= Follow Pell on his round
+Im Arbeitszimmer bleibt er nur kurz. Du hörst ein leises Klicken, wie von Metall auf Stein. Dann kommt er heraus und sieht dich an.
+= He doesn't stay in the study for long. You hear a faint click, like metal on stone. Then he comes out and looks at you.
+butler: Sie treten auf die dritte Diele. Alle treten auf die dritte Diele.
+= You step on the third board. Everybody steps on the third board.
+Er hat dich also die ganze Zeit gehört. Er hat dich mitgehen lassen.
+= So he heard you all along. He let you come with him.
+@raetsel l_pell art=schleichen
+# Die letzte Runde
+= The last round
+Er hört fast alles. Bleib zurück, wenn er stehen bleibt.
+= He hears almost everything. Hang back whenever he stops.
+$ art: "folgen"
+$ wer: "butler"
+$ start: "an_den_leuchtern"
+$ schwer: "mittel"
+$ ich: [23.5, 13.5]
+$ weg: ["tuer_hall_dining", {"ort": "an_der_garderobe", "pause": 2.5}, {"ort": "an_der_standuhr", "pause": 2, "umdrehen": true}, {"ort": "tuer_study_hall", "pause": 1.5, "umdrehen": true}, {"ort": "am_arbeitskamin", "pause": 1}]
++entdeckt
+butler: Wenn Sie mitgehen möchten, müssten Sie nur fragen.
+= If you would like to come along, you need only ask.
+Er geht zurück in den Speisesaal und rückt den Stuhl noch einmal gerade. Offenbar fängt er für dich von vorn an.
+= He goes back into the dining room and straightens the chair once more. It seems he is starting again for your benefit.
++verloren
+Er ist fort. Man hört ihn nicht, man sieht ihn nicht. So hat er dreißig Jahre lang gearbeitet.
+= He is gone. You can't hear him and you can't see him. That is how he worked for thirty years.
+? Er bleibt an der Garderobe stehen und an der Standuhr. Dort dreht er sich um.
+= He stops at the coat stand and at the longcase clock. That is where he turns round.
+
+@ereignis e_bank wenn=rm_soldat_zurueck
+Pell geht durch das Portal hinaus. Am Ende des Weges steht eine Bank. Er hat sie dreißig Jahre lang abgewischt. Jetzt setzt er sich darauf.
+= Pell goes out through the front door. At the end of the path is a bench. He has been wiping it down for thirty years. Now he sits on it.
+Silas setzt sich daneben. Sie sehen beide geradeaus.
+= Silas sits down beside him. They both look straight ahead.
++personen butler=14.5/19.4 gaertner=15.6/19.4
+
+// ---------------------------------------------------------------- Der Silberkasten
+
+@stelle silberkasten ort=cabinet_19_8 wenn=rm_soldat_zurueck
+# Der Geschirrschrank
+= The china cabinet
+Teller, Teller, Teller. Und davor, genau in der Mitte, der große flache Kasten mit den Messinggriffen. Er ist abgeschlossen.
+= Plates, plates, plates. And in front of them, exactly in the middle, the big flat case with the brass handles. It is locked.
++griff liste gibt=rm_silberliste
+# Die Liste in der Schranktür lesen
+= Read the list inside the cupboard door
+Mit dem Lineal gezogen, jede Zeile ein kleines Versprechen.
+= Ruled in straight lines, every one of them a little promise.
++griff schloss raetsel=r_schloss
+# Das Schloss öffnen
+= Open the lock
+Der Deckel hebt sich ohne einen Laut. Natürlich. Pell ölt auch das.
+= The lid rises without a sound. Of course it does. Pell oils that as well.
++griff samt wenn=griff:silberkasten.schloss,rm_silberliste raetsel=r_samt gibt=rm_oeffner,rm_ring
+# Den Kasten durchsuchen
+= Search the case
+Er hat nichts versteckt, nicht wirklich. Er hat jedem Ding einen Platz gegeben. Er konnte es nicht anders.
+= He didn't hide anything, not really. He gave each thing a place. It was the only way he knew.
+@fakt rm_silberliste schrift bleibt
+# Was in den Silberkasten gehört
+= What belongs in the silver case
+Die Liste hängt in der Tür des Geschirrschranks.
+= The list hangs inside the door of the china cupboard.
+- Zwölf Suppenlöffel.
+= Twelve soup spoons.
+- Zwölf Fischmesser, schmal.
+= Twelve fish knives, narrow.
+- Eine Tortenschaufel. Seine Lordschaft nennt sie Spaten.
+= One cake slice. His Lordship calls it the spade.
+- Kein Staub.
+= No dust.
++pruefung zeilen=2 gibt=f_dreizehn wenn=rm_oeffner
+# Im Kasten liegen dreizehn schmale Klingen. Welche Zeile stimmt nicht mehr?
+= There are thirteen narrow blades in the case. Which line is no longer true?
+Zwölf gehören dorthin. Die dreizehnte hat Pell dazugelegt.
+= Twelve belong there. Pell added the thirteenth.
+@fakt f_dreizehn gedanke amRand
+# Die dreizehnte Klinge
+= The thirteenth blade
+Zwischen zwölf Fischmessern fällt ein Brieföffner nicht auf. Es sei denn, jemand kann zählen.
+= Among twelve fish knives nobody notices a letter opener. Unless somebody can count.
+@raetsel r_schloss art=handgriff
+# Das Schloss am Silberkasten
+= The lock on the silver case
+Vier Stifte, sehr gut geölt. Hebe jeden, bis es klickt.
+= Four pins, very well oiled. Lift each one until it clicks.
+$ handgriff: "dietrich"
+$ stifte: 4
+$ schloss: "silber"
+$ grund: "samt"
+? Nur einer klemmt. Heb ihn langsam und lass los, sobald es klickt.
+= Only one of them is stuck. Lift it slowly and let go as soon as it clicks.
+@raetsel r_samt art=handgriff
+# Silber zu Silber
+= Silver with silver
+Zwei Dinge gehören nicht in diesen Kasten. Und eins war schon wieder fort.
+= Two things don't belong in this case. And one has already gone again.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "4a1f2a"
+$ rahmen: "kiste"
++fund klinge was=brieföffner x=52 y=36 gross=1.7 dreh=84 sicht=offen
+# Der silberne Brieföffner
+= The silver letter opener
+Er liegt zwischen zwölf Fischmessern, als wäre er das dreizehnte. Er glänzt mehr als alle anderen. Es ist das einzige Stück, das Pell gestern Nacht poliert hat.
+= It is lying among twelve fish knives as if it were the thirteenth. It gleams more brightly than all the others. It is the only piece Pell polished last night.
++fund ring was=ring x=80 y=70 gross=1.2 sicht=offen
+# Der Siegelring
+= The signet ring
+Er steckt im Fach für die Salzlöffel, in ein Stück Flanell gewickelt. Der Rabe sieht nach oben.
+= It is in the slot for the salt spoons, wrapped in a piece of flannel. The raven is looking up.
++fund mulde was=staubrand x=22 y=70 gross=1.2 sicht=lampe
+# Ein Abdruck im Samt
+= A hollow in the velvet
+So lang wie ein Finger, mit einem kleinen Helm. Hier lag der Zinnsoldat, bis heute früh.
+= As long as a finger, with a tiny helmet. This is where the tin soldier lay, until this morning.
++ding was=tuch x=80 y=70 gross=1.3 lose=ja ueber=ring farbe=b9a58a
++ding was=loeffel x=14 y=30 dreh=88
++ding was=loeffel x=22 y=30 dreh=88
++ding was=loeffel x=30 y=30 dreh=88
+Suppenlöffel. Sie sind stumpf. Sie waren nicht dran.
+= Soup spoons. They are dull. It wasn't their turn.
++ding was=nadel x=60 y=80 dreh=40
+Eine Nähnadel. Damit stopft er seine Handschuhe.
+= A sewing needle. He darns his gloves with it.
+? Eine Klinge glänzt mehr als die anderen. Und unter dem Tuch ist noch etwas.
+= One blade gleams more than the others. And there is something else beneath the cloth.
+! Blank poliert. Alles in diesem Kasten hat seinen Platz. Nur nicht seine Ruhe.
+= Polished bright. Everything in this case has its place. Just not its peace.
+@fakt rm_oeffner ding bleibt
+# Der Brieföffner
+= The letter opener
+Er lag im Silberkasten, zwischen den Fischmessern. Pell hat ihn poliert, bevor er ihn weglegte.
+= It was in the silver case, among the fish knives. Pell polished it before he put it away.
+@fakt rm_ring ding bleibt
+# Der Siegelring mit dem Raben
+= The signet ring with the raven
+In Flanell gewickelt, im Fach für die Salzlöffel. Pell hat ihn nicht verkauft, nicht vergraben und nicht anprobiert.
+= Wrapped in flannel, in the slot for the salt spoons. Pell didn't sell it, didn't bury it and didn't try it on.
+
+// ---------------------------------------------------------------- Der Tagesplan
+
+@stelle garderobe ort=an_der_garderobe gibt=rm_donnerstag
+# Zwei Tagespläne
+= Two schedules
+Neben dem Plan von gestern hängt ein neuer. Pell hat ihn heute früh geschrieben, bevor irgendjemand mit ihm gesprochen hat.
+= Beside yesterday's schedule hangs a new one. Pell wrote it early this morning, before anyone had spoken to him.
++griff plan wenn=rm_ring,rm_oeffner raetsel=r_tagesplan gibt=rm_wahrer_plan
+# Den Plan von gestern richtigstellen
+= Correct yesterday's schedule
+Du liest ihn von oben bis unten. Es ist der ordentlichste schreckliche Abend, den du je gesehen hast.
+= You read it from top to bottom. It is the tidiest terrible evening you have ever seen.
+@fakt rm_donnerstag schrift amRand bleibt
+# Pells Plan für Donnerstag
+= Pell's schedule for Thursday
+Mit dem Lineal geschrieben, wie immer.
+= Ruled in straight lines, as always.
+- Halb sieben: Frühstück. Zwei Tassen.
+= Half past six: breakfast. Two cups.
+- Neun Uhr: Geschirr. Danach die Runde.
+= Nine o'clock: dishes. Then the round.
+- Elf Uhr: Tilly die Schlüssel geben. Der kleine klemmt.
+= Eleven o'clock: give Tilly the keys. The small one sticks.
+- Zwölf Uhr: Der Kahn. Einen Mantel bereithalten.
+= Twelve o'clock: the boat. Have one coat ready.
+@raetsel r_tagesplan art=reihe
+# Der wahre Mittwoch
+= The true Wednesday
+Was tat Pell wirklich, und wann? Bring die Zeilen in die richtige Reihenfolge.
+= What did Pell really do, and when? Put the lines in the right order.
++teile
+Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.
+= Tea to the study. One lump of sugar, no milk.
+Zwölf Löffel bereitlegen. Nicht polieren.
+= Lay out twelve spoons. Do not polish them.
+Mit dem Schlüsselring durch die Halle. Leise.
+= Through the hall with the key ring. Quietly.
+Zum Donner bei Seiner Lordschaft.
+= With His Lordship at the thunder.
+Alle Lampen anzünden. Eine nicht.
+= Light all the lamps. Except one.
+Silber zu Silber legen.
+= Put silver with silver.
+Ihn vor das Feuer betten. Das Kissen aufschütteln.
+= Lay him down by the fire. Plump up the cushion.
+Anklopfen. Zweimal.
+= Knock. Twice.
+? Den Tee brachte er um zehn. Geklopft hat er um zwanzig vor zwölf.
+= He brought the tea at ten. He knocked at twenty to twelve.
+? Erst die Löffel, dann die Halle, dann der Donner. Danach die Lampen, das Silber, das Kissen.
+= First the spoons, then the hall, then the thunder. After that the lamps, the silver, the cushion.
+! Acht Zeilen. Bei der vierten ist deine Schrift schlechter als bei den anderen.
+= Eight lines. Your handwriting in the fourth is worse than in the others.
+@fakt rm_wahrer_plan schrift bleibt
+# Pells wahrer Mittwoch
+= Pell's true Wednesday
+Zehn Uhr bis zwanzig vor zwölf, richtiggestellt.
+= Ten o'clock to twenty to twelve, corrected.
+- Tee. Löffel. Der Schlüsselring in der Halle.
+= Tea. Spoons. The key ring in the hall.
+- Zum Donner bei Seiner Lordschaft.
+= With His Lordship at the thunder.
+- Lampen. Silber. Ein Kissen. Anklopfen.
+= Lamps. Silver. A cushion. Knock.
+
+// ---------------------------------------------------------------- Küche
+
+@gespraech butler
+butler: Noch vierzehn Tassen. Es sind heute viele. Alle hatten Durst, und niemand hat ausgetrunken.
+= Fourteen more cups. There are a great many today. Everyone was thirsty, and nobody finished.
++thema stunde wenn=!ereignis:e_runde
+# Sie wissen, was danach kommt.
+= You know what comes afterwards.
+butler: Abtrocknen.
+= The drying.
+Er hält eine Tasse gegen das Licht. Sie ist sauber. Er spült sie noch einmal.
+= He holds a cup up to the light. It is clean. He washes it again.
++thema lieblingstasse wenn=!ereignis:e_runde
+# Wessen Tasse ist das?
+= Whose cup is that?
+butler: Die von Seiner Lordschaft. Der Henkel ist vor elf Jahren abgebrochen. Ich habe ihn geklebt. Er hat es nie bemerkt.
+= His Lordship's. The handle broke off eleven years ago. I glued it back on. He never noticed.
+butler: Oder er hat es bemerkt und nichts gesagt. Man wusste es bei ihm nicht.
+= Or he noticed and said nothing. One never knew with him.
++zeige rm_alte_handschuhe
+butler: Sie hätten noch zwei Tage gebraucht.
+= They needed another two days.
++zeige rm_tuch
+butler: Ich habe es gebügelt. Verzeihen Sie. Es lag da so.
+= I ironed it. Forgive me. It was just lying there.
+Er scheint wirklich nicht daran gedacht zu haben, was es war. Oder er hat daran gedacht und es trotzdem gebügelt.
+= It really doesn't seem to have occurred to him what it was. Or it did, and he ironed it all the same.
++zeige rm_donnerstag
+butler: Es soll ja weitergehen. Hier geht es immer weiter.
+= Things must go on, after all. Here they always go on.
++nichts
+butler: Später, wenn Sie erlauben. Meine Hände sind nass.
+= Later, if you will permit me. My hands are wet.
+butler: Ich höre Sie. Ich zähle nur gerade.
+= I can hear you. It is just that I am counting.
+
+@gespraech koechin
+Mrs Hobbs trocknet eine Tasse ab, die längst trocken ist. Sie sagt nichts. Das ist schlimmer als die Glocke gestern Nacht.
+= Mrs Hobbs is drying a cup that has long been dry. She says nothing. It is worse than the bell last night.
+koechin: Sagen Sie mir nicht, was Sie wissen. Ich hab einen Kuchen im Ofen. Der fällt zusammen.
+= Don't tell me what you know. I've got a cake in the oven. It'll collapse.
++thema pell wenn=gruss:koechin
+# Erzählen Sie mir etwas über Pell.
+= Tell me something about Pell.
+koechin: An meinem Geburtstag liegt ein Apfel auf dem Tisch. Jedes Jahr. Blank poliert, dass man sich drin sieht. Kein Zettel.
+= On my birthday there's an apple on the table. Every year. Polished so bright you can see yourself in it. No note.
+koechin: Ich hab nie Danke gesagt. Ich hab gesagt: Wer poliert denn einen Apfel? Und er hat gesagt: Das wüsste ich auch gern, Mrs Hobbs.
+= I never said thank you. I said: Who polishes an apple? And he said: I should like to know that too, Mrs Hobbs.
+Jetzt laufen ihr die Tränen herunter. Sie tut so, als käme es vom Abwasch.
+= Now the tears are running down her face. She pretends it is the washing-up.
++thema wachs wenn=f_blaue_milch
+# Wofür nimmt Pell Bienenwachs?
+= What does Pell use beeswax for?
+koechin: Fürs Silber. Ganz dünn, dann läuft es nicht an. Er sagt, man muss Sachen einpacken, bevor ihnen was passiert.
+= For the silver. Ever so thin, then it doesn't tarnish. He says you have to wrap things up before anything happens to them.
++thema milch wenn=f_blaue_milch
+# Fehlt Ihnen eine Schüssel Milch?
+= Are you missing a bowl of milk?
+koechin: Die ganze Kanne! Ich hab der Katze die Schuld gegeben. Und ihr zur Strafe einen Hering.
+= The whole jug! I blamed the cat. And gave it a herring as a punishment.
++zeige rm_alte_handschuhe
+Sie nimmt sie dir aus der Hand, wringt sie aus und hängt sie an den Herd. Erst dann merkt sie, was sie tut.
+= She takes them from you, wrings them out and hangs them by the stove. Only then does she realise what she is doing.
+koechin: Ich hab ihm hundertmal gesagt, er soll weniger arbeiten.
+= I told him a hundred times he ought to work less.
++zeige rm_tuch
+koechin: Das hab ich noch nie gesehen. Das hat er sich selber gewaschen, immer. Heimlich.
+= I've never seen that before. He always washed it himself. In secret.
++nichts
+koechin: Nicht jetzt. Der Kuchen.
+= Not now. The cake.
+koechin: Ich hör nur noch Tassen.
+= All I can hear is cups.
+
+@gespraech gaertner
+Silas sieht Pell an. Er sieht ihn so an, wie man einen Baum ansieht, den man selbst gepflanzt hat.
+= Silas is looking at Pell. He is looking at him the way you look at a tree you planted yourself.
+gaertner: Hm.
+= Hm.
++thema junge
+# Wie war er, als er ins Haus kam?
+= What was he like when he first came to the house?
+gaertner: Vierzehn. Ein Koffer, zwei Hemden. Hat unterm Portal gestanden und den Raben gegrüßt. Den aus Stein.
+= Fourteen. One suitcase, two shirts. Stood under the porch and said good day to the raven. The stone one.
+gaertner: Edmund ist rausgekommen. Hat ihn angesehen. Ist weiß geworden wie Kalk. Dann hat er gefragt, ob er Silber putzen kann.
+= Edmund came out. Looked at him. Went white as chalk. Then he asked if he could polish silver.
+ich: Und warum wurde er weiß?
+= And why did he go white?
+gaertner: Hab ich ihn gefragt. Ein Jahr später. Er hat gesagt: Zugluft.
+= I asked him that. A year later. He said: a draught.
++thema tee wenn=thema:gaertner_junge
+# Hat Pell je etwas über seine Familie gesagt?
+= Did Pell ever say anything about his family?
+gaertner: Die Mutter war hier in der Küche. Lange vor Hobbs. Ist dann fort, nach Irland. Mehr weiß ich nicht.
+= His mother was in the kitchen here. Long before Hobbs. Then went away, to Ireland. That's all I know.
+Er reibt an einem Fleck auf seinem Knie.
+= He rubs at a mark on his knee.
+gaertner: Doch. Eins weiß ich. Wenn der Alte lacht, hat Pell immer mitgezählt. Achtmal in dreißig Jahren.
+= No. One more thing. Whenever the old man laughed, Pell kept count. Eight times in thirty years.
++zeige rm_tuch
+gaertner: A. P. Kenn ich. Hat er mal verloren, beim Tee. Da war was los.
+= A. P. I know that. He lost it once, over tea. What a to-do that was.
++zeige rm_lieber_a
+gaertner: Hab ich mich auch mal gefragt.
+= I wondered about that once myself.
+Er sagt nicht, was er sich geantwortet hat.
+= He doesn't say how he answered himself.
++zeige rm_soldat_zurueck
+gaertner: Den hat er mir mal gezeigt. Hat gesagt: Was meinst du, Silas, wer ist wohl A.? Ich hab gesagt: Adalbert vielleicht. Ich war ein Esel.
+= He showed me that once. Said: What do you think, Silas, who might A. be? I said: Adalbert, perhaps. I was a donkey.
++nichts
+gaertner: Lass ihn sitzen. Ein bisschen noch.
+= Let him sit. Just a bit longer.
+gaertner: Weiß ich nicht.
+= Don't know.
+
+@gespraech neffe
+neffe: Reden Sie mit mir. Egal was. Nur nicht über Pferde.
+= Talk to me. About anything. Just not horses.
++thema trocknen wenn=!g_rm_julian_ganz,!ereignis:e_runde
+# Sie trocknen ab?
+= You're drying the dishes?
+neffe: Er spült, ich trockne. Ich habe schon drei fallen lassen, und er hat dreimal gesagt: „Sehr wohl, Mr Julian.“ Ich glaube, er mag das.
+= He washes, I dry. I've dropped three already, and three times he said: “Very good, Mr Julian.” I think he likes it.
+Er strahlt dich an. Du siehst in den Ausguss.
+= He beams at you. You look into the sink.
++thema weiss wenn=g_rm_julian_ganz
+# Waren Sie schon bei ihm?
+= Have you been to see him yet?
+neffe: Ich komme bis zur Pendeltür. Dann höre ich die Tassen und kann nicht mehr.
+= I get as far as the swing door. Then I hear the cups and I can't go on.
+neffe: Ich will wütend sein. Ich habe Anlauf genommen. Und dann fällt mir ein, wie er mir das Eis vom Teich ausgeredet hat, indem er selbst eingebrochen ist.
+= I want to be angry. I took a run-up. And then I remember how he talked me out of going on the pond ice, by falling through it himself.
++thema klein wenn=gruss:neffe
+# Wie war es, hier aufzuwachsen?
+= What was it like growing up here?
+neffe: Edmund hat mir Bücher über Anstand geschenkt. Pell hat mir gezeigt, wie man auf dem Treppengeländer rutscht, ohne dass es jemand hört.
+= Edmund gave me books on etiquette. Pell showed me how to slide down the banisters without anyone hearing.
+neffe: Wenn ich krank war, saß Pell am Bett. Wenn ich schlief, hat er mit Edmund gewechselt. Sie dachten, ich merke es nicht. Edmund hat geschnarcht.
+= When I was ill, Pell sat by my bed. When I fell asleep, he changed places with Edmund. They thought I didn't notice. Edmund snored.
++zeige rm_ring
+Er streckt die Hand aus und zieht sie wieder zurück.
+= He holds out his hand and pulls it back again.
+neffe: Legen Sie ihn weg. Bitte. Er sieht mich an.
+= Put it away. Please. It's looking at me.
++zeige rm_oeffner
+Julian sagt lange nichts.
+= Julian says nothing for a long time.
+neffe: Er hat ihn sogar noch poliert.
+= He even polished it.
++zeige rm_soldat_zurueck
+neffe: Mit denen durfte ich nie spielen. „Die sind für jemand anderen“, hat Edmund gesagt. Ich dachte, er meint einen Sammler.
+= I was never allowed to play with those. “They're for somebody else,” Edmund used to say. I thought he meant a collector.
++nichts
+neffe: Ich kann gerade nicht. Fragen Sie die Katze.
+= I can't just now. Ask the cat.
+neffe: Ist das wichtig? Alles ist auf einmal so wichtig.
+= Is that important? Everything is so important all of a sudden.
+
+// ---------------------------------------------------------------- Halle, Salon, Bibliothek
+
+@gespraech zofe
+Tilly übt an der Tür zum Salon. Klinke nach unten, Tür, Klinke nach oben. Es weint kaum noch.
+= Tilly is practising on the drawing room door. Handle down, door, handle up. The baby hardly cries at all.
+zofe: Jemand muss es ja können. Hinterher.
+= Somebody has to be able to do it. Afterwards.
++thema pell
+# Was hat Pell Ihnen noch beigebracht?
+= What else did Pell teach you?
+zofe: Dass man nie zwei Sachen auf einmal trägt, wenn eine davon ein Mensch ist. Da hatte ich Mr Julian auf dem Arm, wegen dem Fuß. Und eine Vase.
+= Never to carry two things at once if one of them is a person. I had Mr Julian on my arm at the time, because of his foot. And a vase.
+zofe: Und dass man zählt, wenn man traurig ist. Stufen, Knöpfe, egal. Er zählt dauernd.
+= And to count when you're sad. Stairs, buttons, anything. He counts all the time.
++thema leinen wenn=rm_tuch
+# Kennen Sie diesen Stoff?
+= Do you know this cloth?
+zofe: Das ist irisches Leinen. Meine Großmutter hat so eins. Weiß auf weiß stickt man bei uns nur für die Familie. Damit nicht jeder sieht, wie lieb man jemanden hat.
+= That's Irish linen. My grandmother has one like it. Where I come from, you only embroider white on white for family. So that not everybody can see how fond you are of someone.
++thema handschuhe wenn=rm_alte_handschuhe
+# Pell hat gestern Nacht die Handschuhe gewechselt. Ist Ihnen das aufgefallen?
+= Pell changed his gloves last night. Did you notice?
+zofe: Ja.
+= Yes.
+ich: Und warum haben Sie nichts gesagt?
+= And why didn't you say anything?
+Sie dreht die Klinke, sehr langsam.
+= She turns the handle, very slowly.
+zofe: Sie haben mich nach dem Donner gefragt. Und nach den Kerzen. Und nach dem Licht. Nach den Handschuhen fragen Sie heute.
+= You asked me about the thunder. And about the candles. And about the light. You're asking about the gloves today.
+Es ist nicht frech. Sie probiert nur etwas aus. Du weißt, von wem sie es hat.
+= It isn't cheeky. She is only trying something out. You know who she got it from.
++zeige rm_donnerstag
+zofe: Die Schlüssel? Mir? Aber ich lasse doch alles fallen.
+= The keys? To me? But I drop everything.
+Sie liest weiter, bis zum Mantel. Sie sagt nichts mehr.
+= She reads on, as far as the coat. She doesn't say anything else.
++nichts
+zofe: Darauf habe ich nicht geachtet. Ich habe auf etwas anderes geachtet.
+= I wasn't watching that. I was watching something else.
+zofe: Weiß ich nicht. Aber ich zähle gerade.
+= I don't know. But I'm counting.
+
+@gespraech witwe
+Lady Constance steht am Klavier und spielt mit einem Finger. Es ist „Süße Lerche“, sehr langsam.
+= Lady Constance is standing at the piano, playing with one finger. It is “Sweet Lark”, very slowly.
+witwe: Ich dachte, das ganze Haus hält die Luft an. Jemand muss ausatmen.
+= I thought the whole house was holding its breath. Somebody has to breathe out.
++thema pell
+# Hat Pell Sie je spielen hören?
+= Did Pell ever hear you play?
+witwe: Jeden Dienstag. Er stand hinter der anderen Tür. Einmal habe ich mich verspielt, und beide Türen haben gezuckt.
+= Every Tuesday. He stood behind the other door. Once I played a wrong note, and both doors twitched.
+witwe: In meiner ersten Woche habe ich geweint, weil niemand mit mir sprach. Am nächsten Morgen lag neben meinem Teller eine Liste. „Worüber Seine Lordschaft gern spricht.“ Es waren zwei Dinge. Eins davon war falsch.
+= In my first week I cried because nobody talked to me. Next morning there was a list beside my plate. “What His Lordship likes to talk about.” There were two things on it. One of them was wrong.
++thema rose wenn=thema:witwe_pell
+# Welches war falsch?
+= Which one was wrong?
+witwe: Fische. Edmund hasste Fische. Pell hat es später zugegeben. Er wusste nur eins und wollte nicht, dass die Liste so kurz aussieht.
+= Fish. Edmund hated fish. Pell admitted it later. He only knew of one thing and didn't want the list to look so short.
++zeige rm_ring
+witwe: Er hat mir einmal damit auf die Hand getippt, wenn ich zu leise sprach. Lauter, hieß das. Ich habe es immer für Ungeduld gehalten.
+= He used to tap my hand with it when I spoke too softly. Louder, it meant. I always took it for impatience.
++zeige rm_tuch
+witwe: Weiß auf weiß. Das ist sehr schön. Und sehr einsam.
+= White on white. That is very beautiful. And very lonely.
++nichts
+witwe: Fragen Sie das nach der nächsten Strophe.
+= Ask me that after the next verse.
+witwe: Ich kann jetzt nur Dur oder Moll.
+= All I can manage just now is major or minor.
+
+@gespraech aerztin
+Doktor Marsh packt ihre Tasche. Das neue Türschild hat sie in ein Handtuch gewickelt wie ein Neugeborenes.
+= Doctor Marsh is packing her bag. She has wrapped the new sign in a towel like a newborn.
+aerztin: Sobald das Wasser weg ist, muss ich ins Dorf. Husten wartet nicht auf Geständnisse.
+= As soon as the water has gone I have to get to the village. Coughs don't wait for confessions.
++thema linkshaender wenn=rm_alte_handschuhe
+# Woran erkennt man, mit welcher Hand jemand arbeitet?
+= How can you tell which hand somebody works with?
+aerztin: Am Daumen. Und daran, wo der Tee steht. Pell gießt links. Lord Edmund nahm die Tasse auch mit links.
+= By the thumb. And by where the tea stands. Pell pours with his left hand. Lord Edmund took his cup with his left, too.
+Sie klappt die Tasche zu. Dann hält sie inne, als hätte sie zu viel gesagt.
+= She snaps the bag shut. Then she pauses, as if she had said too much.
++thema schlaf
+# War Pell je Ihr Patient?
+= Was Pell ever your patient?
+aerztin: Einmal. Er wollte etwas gegen Schlaflosigkeit. Ich fragte, was ihn wach hält. Er sagte: Er warte, ob noch jemand klingelt.
+= Once. He wanted something for sleeplessness. I asked what was keeping him awake. He said he was waiting to see if anyone would ring.
+ich: Nachts?
+= At night?
+aerztin: Seit dreißig Jahren.
+= For thirty years.
++zeige rm_patienten
+aerztin: Ja. Die Ohren. Man sieht es, wenn beide hintereinander durch dieselbe Tür gehen.
+= Yes. The ears. You notice when the two of them walk through the same door, one behind the other.
+aerztin: Ich dachte, sie wissen es. Ich dachte, alle wissen es, und keiner spricht darüber. In diesem Haus ist das doch üblich.
+= I thought they knew. I thought everyone knew and nobody talked about it. That is the custom in this house, after all.
++zeige rm_oeffner
+Sie misst ihn mit zwei Fingern, ganz kurz, und nickt.
+= She measures it with two fingers, very briefly, and nods.
+aerztin: Ja. Das passt. Legen Sie ihn bitte wieder hin.
+= Yes. That fits. Please put it down again.
++nichts
+aerztin: Das steht in keinem Lehrbuch.
+= That isn't in any textbook.
+aerztin: Ich bin Ärztin. Für das hier braucht man jemand anderen.
+= I am a doctor. For this you need somebody else.
+
+@gespraech anwalt
+anwalt: Sie kommen voran. Man sieht es an den Taschen.
+= You are making progress. One can tell by your pockets.
++thema quittungen gibt=rm_quittungen
+# Was halten Sie von Pell?
+= What do you think of Pell?
+anwalt: Ein bemerkenswert ordentlicher Mensch. Er hebt jede Quittung auf. Dreißig Jahre, nach Monaten sortiert. Es gibt dafür einen eigenen Schrank.
+= A remarkably orderly person. He keeps every receipt. Thirty years of them, sorted by month. There is a separate cupboard for it.
+ich: Bei Ihnen klingt das wie eine Krankheit.
+= You make it sound like an illness.
+anwalt: Es ist für andere Leute sehr anstrengend.
+= It is very trying for other people.
++thema grund wenn=gruss:anwalt
+# Warum sollte Pell Lord Edmund etwas antun?
+= Why would Pell harm Lord Edmund?
+anwalt: Das fragen Sie am besten ihn selbst. Und wenn er antwortet, fragen Sie, woher er es weiß.
+= You had best ask him that yourself. And when he answers, ask him how he knows.
+Er schließt sein Buch. Kurz sieht er aus, als hätte er eine Karte zu viel gezeigt.
+= He closes his book. For an instant he looks as if he had shown one card too many.
++thema abreise wenn=gruss:anwalt
+# Sie haben schon gepackt?
+= You have packed already?
+anwalt: Ich reise heute Nachmittag. Eine Kanzlei führt sich nicht von selbst.
+= I am leaving this afternoon. A law office doesn't run itself.
++zeige rm_ring
+anwalt: Damit hätte er um Mitternacht gesiegelt. Schade. Ich hatte das Wachs schon angewärmt.
+= He would have sealed with that at midnight. A pity. I had already warmed the wax.
++zeige rm_silberliste
+anwalt: „Kein Staub.“ Rechtlich schwer durchzusetzen.
+= “No dust.” Difficult to enforce in law.
++nichts
+anwalt: Fragen Sie, oder zeigen Sie nur?
+= Are you asking, or merely showing?
+anwalt: Dazu gibt es zwei Seiten. Welche hätten Sie gern?
+= There are two sides to that. Which would you like?
+@fakt rm_quittungen aussage bleibt
+# Pell hebt jede Quittung auf
+= Pell keeps every receipt
+Dreißig Jahre Quittungen, nach Monaten sortiert. Mr Crane findet das sehr anstrengend.
+= Thirty years of receipts, sorted by month. Mr Crane finds it very trying.
+
+// ---------------------------------------------------------------- Das Geständnis
+
+@verhoer v_gestaendnis person=butler wenn=rm_wahrer_plan gibt=rm_gestaendnis,blatt_ravensmoor_halb geduld=6
+# Auf der Bank
+= On the bench
++runde
+? Er hat nichts fortgeworfen. Er wirft nie etwas fort.
+= He hasn't thrown anything away. He never throws anything away.
+Silas steht auf, als er dich sieht. Er legt Pell eine Hand auf die Schulter, nur kurz, und geht zu seinen Büschen.
+= When he sees you, Silas gets up. He lays a hand on Pell's shoulder, just for a moment, and goes off to his bushes.
+Du setzt dich. Die Bank ist kalt. Pell rückt ein Stück, damit du die trockene Seite hast.
+= You sit down. The bench is cold. Pell moves over a little so that you can have the dry side.
+butler: Ich habe hier noch nie gesessen. Man sieht das ganze Haus.
+= I have never sat here before. One can see the whole house.
+++satz
+# Ich habe mir gestern dreimal die Hände gewaschen.
+= I washed my hands three times yesterday.
+> butler: Einmal mit Seife. Zweimal nur mit Wasser.
+= Once with soap. Twice with water alone.
+++satz bricht=rm_alte_handschuhe,rm_honig
+# Meine alten Handschuhe habe ich fortgeworfen.
+= I threw away my old gloves.
+> butler: Es ist ein altes Paar. Man trennt sich.
+= It was an old pair. One lets go.
+! ich: Sie lagen in einer Schüssel Milch im Keller. Die Katze hat mir den Weg gezeigt.
+= They were in a bowl of milk in the cellar. The cat showed me the way.
+! butler: Dann wissen Sie, dass die Tinte nicht herausgeht.
+= Then you know that the ink does not come out.
+++satz
+# Mit Handschuhen hinterlässt man keine Spuren.
+= With gloves one leaves no marks.
+> butler: Auf den Gläsern, meine ich. Dafür sind sie da.
+= On the glasses, I mean. That is what they are for.
++runde
+? Ein Stück Silber hat er doch poliert.
+= There is one piece of silver he did polish.
+Eine Krähe landet auf dem Portal und sieht auf euch herunter. Pell nickt ihr zu.
+= A crow lands above the front door and looks down at the two of you. Pell nods to it.
+++satz bricht=rm_oeffner,f_dreizehn
+# Gestern Abend habe ich kein Silber poliert. Das wissen Sie ja schon.
+= I polished no silver last night. But you know that already.
+> butler: Es steht im Buch.
+= It is in the book.
+! ich: Doch. Ein Stück. Im Kasten liegen dreizehn schmale Klingen, und eine glänzt mehr als alle anderen.
+= But you did. One piece. There are thirteen narrow blades in the case, and one of them gleams more brightly than all the others.
+! butler: So hätte ich ihn nicht weglegen können.
+= I could not have put it away like that.
+++satz
+# Im Kasten ist jetzt alles an seinem Platz.
+= Everything in the case is in its place now.
+> butler: Für jedes Stück gibt es eine Mulde. Auch für das, was dort nicht hingehört.
+= There is a hollow for every piece. Even for those that do not belong there.
+++satz
+# Den Ring habe ich nie gewollt.
+= I never wanted the ring.
+> butler: Ich habe ihn nicht anprobiert. Ich bitte Sie, das aufzuschreiben.
+= I did not try it on. I would ask you to write that down.
++runde
+? Dreiundzwanzig. Seit heute früh.
+= Twenty-three. Since this morning.
+butler: Er sprach nicht viel. Man musste aus wenig etwas machen.
+= He did not say much. One had to make something out of very little.
+++satz
+# Achtmal habe ich ihn lachen hören.
+= I heard him laugh eight times.
+> butler: Zweimal davon über mich. Ich hatte einen Kürbis fallen lassen. Ich habe später noch einen fallen lassen.
+= Twice at me. I had dropped a pumpkin. Later on I dropped another.
+++satz bricht=rm_soldat_zurueck
+# Auf dem Kaminsims fehlt nichts.
+= Nothing is missing from the mantelpiece.
+> butler: Dreiundzwanzig. Ich staube sie jeden Freitag ab.
+= Twenty-three. I dust them every Friday.
+! ich: Seit heute früh. In der Nacht fehlte einer. Der mit dem Zettel.
+= Since this morning. Last night one was missing. The one with the label.
+! butler: Ich habe ihn jeden Freitag hochgehoben. Dreißig Jahre lang. „Für A.“
+= I lifted it up every Friday. For thirty years. “For A.”
+! butler: Man denkt sich dann etwas. Man weiß, dass man es nicht soll.
+= One begins to think things. One knows that one shouldn't.
+++satz
+# Er hat mir nie gesagt, dass er zufrieden ist.
+= He never told me that he was satisfied.
+> butler: Einmal sagte er: „Pell, es ist alles da.“ Darüber habe ich eine Woche lang nachgedacht.
+= Once he said: “Pell, everything is there.” I thought about that for a week.
++runde
+? Die blauen Finger waren nicht nur auf dem Tintenfass.
+= The blue fingers were not only on the inkwell.
+ich: Pell. Warum?
+= Pell. Why?
+Er antwortet so leise, dass du dich vorbeugen musst.
+= He answers so quietly that you have to lean forward.
+++satz
+# Ich bin nur in das Zimmer gegangen, um etwas zu fragen.
+= I only went into the room to ask something.
+> butler: Eine einzige Frage. Ich hatte sie dreißig Jahre lang geübt.
+= A single question. I had been practising it for thirty years.
+++satz bricht=rm_keine_passt,f_briefe_verschoben,rm_tuch,rm_alte_handschuhe
+# Den Sekretär Seiner Lordschaft habe ich nie angerührt.
+= I never touched His Lordship's bureau.
+> butler: Er war immer abgeschlossen.
+= It was always locked.
+! ich: Auf den Briefen sitzen drei blaue Fingerspitzen. Und die Schleife war ordentlicher als die anderen.
+= There are three blue fingertips on the letters. And the bow was neater than the others.
+! Pell schließt die Augen.
+= Pell closes his eyes.
+! butler: Ich habe sie zweimal gebunden. Beim ersten Mal war sie schief.
+= I tied it twice. The first time it was crooked.
+++satz
+# Es war ein sehr lauter Donner.
+= It was a very loud clap of thunder.
+> butler: Ich höre ihn noch.
+= I can still hear it.
++falsch
+butler: Nein. Aber ich danke Ihnen, dass Sie so geduldig sind.
+= No. But thank you for being so patient.
+butler: Das ist auch wahr. Es ist nur nicht die Stelle, an der es wehtut.
+= That is true as well. It is just not the place where it hurts.
++abbruch
+Ihr sitzt eine Weile nebeneinander und seht das Haus an. Dann räuspert sich Pell, und ihr fangt noch einmal an.
+= You sit side by side for a while and look at the house. Then Pell clears his throat, and the two of you start again.
++ende
+Pell greift an seinen Kragen und zieht an einer dünnen Kette. Daran hängt ein silbernes Medaillon. Er hat es nie vor jemandem geöffnet. Jetzt öffnet er es.
+= Pell reaches into his collar and pulls out a thin chain. A silver locket is hanging from it. He has never opened it in front of anyone. Now he opens it.
+Links ist das Bild einer Frau in einer Küchenschürze. Rechts ist ein sehr junger Mann mit abstehenden Ohren. Dazwischen steckt ein gefaltetes Stück Papier.
+= On the left is a picture of a woman in a kitchen apron. On the right is a very young man with ears that stick out. Between them is a folded piece of paper.
+butler: Meine Mutter hat es mir gesagt, als sie krank wurde. Geh nach Ravensmoor, sagte sie. Er wird dich schon erkennen. Ich war vierzehn.
+= My mother told me when she fell ill. Go to Ravensmoor, she said. He will know you when he sees you. I was fourteen.
+butler: Er hat mich erkannt. Er wurde ganz weiß. Dann fragte er, ob ich Silber putzen kann. Ich dachte, er braucht nur ein wenig Zeit.
+= He knew me. He went quite white. Then he asked if I could polish silver. I thought he only needed a little time.
+Der Wind geht durch die Büsche. Irgendwo tropft noch das Dach.
+= The wind stirs the bushes. Somewhere the roof is still dripping.
+butler: Gestern Abend habe ich die Briefe geordnet. Er hatte sie den ganzen Tag herausgeholt und wieder hineingestopft. Obenauf lag das hier.
+= Last night I tidied the letters. He had been taking them out and stuffing them back in all day. This was lying on top.
+Er gibt dir das Papier. Es ist ein schmaler Streifen. Darauf stehen fünf Wörter in blauschwarzer Tinte.
+= He gives you the paper. It is a narrow strip. There are five words on it in blue-black ink.
+Pell ist nicht mein Sohn.
+= Pell is not my son.
+butler: Ich habe es umgedreht. Ich lese immer beide Seiten. Auf der anderen war nichts.
+= I turned it over. I always read both sides. There was nothing on the other.
+butler: Kurz nach elf bin ich zu ihm gegangen. Ich wollte es nur einmal von ihm hören. Er sah mich über seine Brille hinweg an und sagte: „Nicht jetzt, Pell. Morgen.“
+= Just after eleven I went to him. I only wanted to hear it from him once. He looked at me over his spectacles and said: “Not now, Pell. Tomorrow.”
+butler: Es war immer morgen.
+= It was always tomorrow.
+Dann kam der Donner. Er sagt nicht, was darin geschah. Er sieht auf seine linke Hand, als gehörte sie jemandem, den er nie hätte einstellen dürfen.
+= Then came the thunder. He doesn't say what happened in it. He looks at his left hand as if it belonged to somebody he should never have taken on.
+ich: Und der Ring?
+= And the ring?
+butler: Ohne diesen Ring gilt auf Ravensmoor kein Papier. Ich wollte, dass der Satz nicht gilt.
+= Without that ring no paper is valid at Ravensmoor. I wanted that sentence not to be valid.
+
+@fakt rm_gestaendnis aussage bleibt
+# Pells Geständnis
+= Pell's confession
+Pell ist Lord Edmunds Sohn und wusste es, seit er vierzehn war. Dreißig Jahre wartete er, dass Lord Edmund es ausspricht. Gestern fand er stattdessen fünf Wörter.
+= Pell is Lord Edmund's son and had known it since he was fourteen. For thirty years he waited for Lord Edmund to say it. Last night he found five words instead.
+@fakt blatt_ravensmoor_halb schrift bleibt
+# Ein Streifen Papier
+= A strip of paper
+Er lag am Abend oben auf Lord Edmunds Briefen. Pell trug ihn in seinem Medaillon.
+= It was lying on top of Lord Edmund's letters that evening. Pell carried it in his locket.
+- Pell ist nicht mein Sohn.
+= Pell is not my son.
+
+@ereignis e_wahl wenn=verhoer:v_gestaendnis
+# Eine Bitte
+= A request
+Vom Wasser her ruft jemand. Die sechste Kerbe ist frei, und dahinter schaukelt ein Kahn.
+= Somebody calls out from the water. The sixth notch is clear, and beyond it a boat is rocking.
+Pell steht auf und wischt mit dem Ärmel über die Stelle, an der er gesessen hat.
+= Pell gets up and wipes the place where he was sitting with his sleeve.
+butler: Darf ich Sie um etwas bitten? Sagen Sie den anderen nicht, wofür ich mich gehalten habe. Er wollte es nicht. Es steht ja da.
+= May I ask you something? Do not tell the others what I took myself for. He did not want it. It says so, after all.
++wahl
+# Was antwortest du?
+= What is your answer?
+++option versprechen gibt=g_rm_pell_versprochen
+# Ich sage es niemandem.
+= I won't tell anyone.
+Er atmet aus. Zum ersten Mal sieht er aus wie vierundvierzig und nicht wie hundert.
+= He breathes out. For the first time he looks forty-four and not a hundred.
+butler: Ich danke Ihnen.
+= Thank you.
+Du hast gerade beschlossen, etwas wegzulassen. Es fühlt sich richtig an. Das macht dir mehr Sorgen, als wenn es sich falsch anfühlte.
+= You have just decided to leave something out. It feels right. That worries you more than if it had felt wrong.
+++option offen gibt=g_rm_pell_offen
+# Nein. In diesem Haus wurde genug verschwiegen.
+= No. Enough has been kept quiet in this house.
+Er denkt darüber nach, so gründlich wie über einen Fleck.
+= He thinks it over as thoroughly as he would a stain.
+butler: Dann sagen Sie es bitte höflich.
+= Then please say it politely.
+
+// ---------------------------------------------------------------- Der Kahn
+
+@ereignis e_kahn wenn=wahl:e_wahl=versprechen|wahl:e_wahl=offen zu=am_treppenaufgang
+# Zwölf Uhr
+= Twelve o'clock
+Es klopft am Portal. Pell ist vor allen anderen da. Er öffnet, wie er es immer getan hat.
+= There is a knock at the front door. Pell gets there before anyone else. He opens it as he has always done.
+Draußen steht ein sehr junger Polizist mit sehr nassen Socken. Die Stiefel hält er in der Hand.
+= Outside stands a very young policeman with very wet socks. He is holding his boots in his hand.
+konstabler: Pim. Konstabler Pim. Ich soll hier jemanden abholen. Es ist mein erstes Mal. Sind Sie der Hausherr?
+= Pim. Constable Pim. I'm supposed to collect somebody. It's my first time. Are you the master of the house?
+Es wird sehr still in der Halle.
+= It goes very quiet in the hall.
+butler: Nein. Ich bin der, den Sie abholen. Darf ich Ihnen die Stiefel abnehmen?
+= No. I am the one you are collecting. May I take your boots?
+Er stellt sie ans Feuer. Dann gibt er Tilly die Schlüssel. Er zeigt ihr den kleinen, der klemmt. Sie nickt siebenmal.
+= He puts them by the fire. Then he gives Tilly the keys. He shows her the small one that sticks. She nods seven times.
+Zuletzt zieht er die Handschuhe aus. Er faltet sie, Kante auf Kante, und legt sie auf den Hallentisch.
+= Last of all he takes off his gloves. He folds them, edge to edge, and lays them on the hall table.
+Niemand hat je seine Hände gesehen. Es sind ganz gewöhnliche Hände. Die Finger der linken sind blau.
+= Nobody has ever seen his hands. They are perfectly ordinary hands. The fingers of the left one are blue.
++personen konstabler=vor_dem_portal butler=15.5/12.5 zofe=14.5/11.5 neffe=12.5/11.5 witwe=11.5/10.5 koechin=17.5/12.5 aerztin=an_der_standuhr anwalt=13.5/9.5 gaertner=am_laeufer
+
+@ereignis e_offen wenn=ereignis:e_kahn,wahl:e_wahl=offen
+Du sagst es, und du sagst es höflich. Pell war sein Sohn. Er hat dreißig Jahre darauf gewartet, dass es jemand ausspricht.
+= You say it, and you say it politely. Pell was his son. For thirty years he waited for somebody to say it out loud.
+neffe: Er hat Edmunds Ohren. Das hat doch jeder gesehen. Oder?
+= He's got Edmund's ears. Everybody could see that. Couldn't they?
+Niemand hatte es gesehen. Nur Doktor Marsh, und die sieht auf ihre Schuhe.
+= Nobody had. Only Doctor Marsh, and she is looking at her shoes.
+Julian geht zu Pell. Er weiß nicht, was er mit seinen Armen machen soll. Am Ende bindet er ihm die Schuhe.
+= Julian goes over to Pell. He doesn't know what to do with his arms. In the end he ties Pell's shoelaces for him.
+@ereignis e_still wenn=ereignis:e_kahn,wahl:e_wahl=versprechen
+neffe: Aber warum? Er hat ihm doch nichts getan! Warum?
+= But why? He never did anything to him! Why?
+Alle sehen dich an. Du siehst auf deine Schuhe.
+= Everyone looks at you. You look at your shoes.
+ich: Er hat es mir gesagt. Mehr darf ich nicht sagen.
+= He told me. I am not allowed to say more than that.
+Julian geht zu Pell und bindet ihm die Schuhe. Es ist das Einzige, was ihm einfällt.
+= Julian goes over to Pell and ties his shoelaces. It is the only thing he can think of.
+
+@gespraech konstabler
+konstabler: Ich bräuchte einen Bericht. Und einen Bleistift. Und vielleicht Socken.
+= I'd need a report. And a pencil. And maybe some socks.
++thema fesseln
+# Müssen Sie ihm Handschellen anlegen?
+= Do you have to put handcuffs on him?
+konstabler: Eigentlich ja. Aber er hat gerade meine Stiefel geputzt.
+= Strictly speaking, yes. But he's just polished my boots.
++nichts
+konstabler: Kommt das in den Bericht?
+= Does that go in the report?
+
+@bericht wenn=ereignis:e_kahn gibt=g_rm_pell_ueberfuehrt
+# Bericht an die Polizei
+= Report to the police
+Lord Edmund Ravensmoor starb am Mittwoch um zehn nach elf durch {wer}.
+= Lord Edmund Ravensmoor died on Wednesday at ten past eleven at the hands of {wer}.
+Es geschah mit {womit}. Es lag poliert zwischen {wo}.
+= It was done with {womit}. It was found, polished, among {wo}.
+Tinte, Tee und Wachs klebten an {spur}.
+= There were ink, tea and wax on {spur}.
+Der Ring fehlte, weil ohne ihn {ring}.
+= The ring was missing because without it {ring}.
+Gefragt hat Pell nur einmal. Die Antwort war {antwort}.
+= Pell asked only once. The answer was {antwort}.
+? Der Silberkasten, die blaue Milch und das, was Pell auf der Bank gesagt hat.
+= The silver case, the blue milk and what Pell said on the bench.
+? Lord Edmund sagte immer dasselbe Wort.
+= Lord Edmund always said the same word.
++liste personen wer=2
+- den Butler Silas
+= Silas the butler
+- den Butler Pell
+= Pell the butler
+- die Katze
+= the cat
++liste dinge womit=3 spur=1
+- einem alten Paar Handschuhe
+= an old pair of gloves
+- einer Tortenschaufel
+= a cake slice
+- dem silbernen Brieföffner
+= the silver letter opener
++liste orte wo=2
+- den Gurkengläsern
+= the jars of gherkins
+- den Fischmessern
+= the fish knives
++liste saetze ring=1 antwort=3
+- auf Ravensmoor kein Papier gilt
+= no paper is valid at Ravensmoor
+- die Suppe kalt wird
+= the soup goes cold
+- „morgen“
+= “tomorrow”
+
+@ereignis e_ende wenn=bericht zu=vor_dem_portal
+Alle gehen mit bis zum Wasser. Niemand hat sie darum gebeten. Sie stehen in einer Reihe, wie sonst, wenn Gäste kommen.
+= Everyone walks down to the water. Nobody asked them to. They stand in a row, as they do when guests arrive.
+Pell geht die Reihe entlang. Bei Mrs Hobbs bleibt er stehen.
+= Pell walks along the row. In front of Mrs Hobbs he stops.
+butler: Der dreizehnte März. Ich habe Silas gesagt, wo die Äpfel liegen.
+= The thirteenth of March. I have told Silas where the apples are.
+Mrs Hobbs kann nichts sagen. Es ist das zweite Mal heute.
+= Mrs Hobbs can't say anything. It is the second time today.
++personen butler=- konstabler=- gaertner=- koechin=bei_koechin neffe=am_kartentisch witwe=bei_witwe zofe=bei_zofe aerztin=bei_aerztin anwalt=am_lesesessel
+
+@abspann
+Silas rudert. Er hat darauf bestanden. Pell sitzt sehr gerade im Kahn, mit den bloßen Händen auf den Knien, bis der Nebel sie beide wegnimmt.
+= Silas rows. He insisted. Pell sits very upright in the boat, his bare hands on his knees, until the mist takes them both.
+Du setzt dich an den Hallentisch und schlägst das Dienstbuch auf. Du schreibst: Der Fall ist gelöst.
+= You sit down at the hall table and open the notebook. You write: The case is solved.
+Der Stift bleibt auf dem Papier stehen. Es ist nur ein Gefühl. Du holst den schmalen Streifen heraus und hältst ihn gegen das Fenster.
+= The pen stays on the paper. It is only a feeling. You take out the narrow strip and hold it up to the window.
+Oben ist er vollkommen gerade. Unten auch.
+= The top edge is perfectly straight. So is the bottom.
+Lord Edmund hat in seinem Leben kein einziges Mal etwas gerade abgerissen.
+= Never once in his life did Lord Edmund tear anything straight.
+
+// ---------------------------------------------------------------- Möbel und Lampen
+
+@ding fridge_22_1
+Auf einem Teller liegt ein halber Hering. Daneben steht: „Beweismittel. Nicht füttern.“ Die Katze war schon da.
+= Half a herring lies on a plate. Beside it a note says: “Evidence. Do not feed.” The cat has already been.
+@ding cabinet_9_8
+Tischdecken, der Größe nach. Ganz oben liegt ein Buch: „Gutes Benehmen in dreißig Lektionen.“ Lektion eins fehlt. Pell hat sie abgeschrieben und danebengelegt.
+= Tablecloths, in order of size. On top lies a book: “Good Manners in Thirty Lessons.” Lesson one is missing. Pell has copied it out and put it beside the book.
+@ding stove_18_1
+Im Ofen ist ein Kuchen. Er ist nicht zusammengefallen. Mrs Hobbs wird es ihm übel nehmen.
+= There is a cake in the oven. It has not collapsed. Mrs Hobbs will hold it against it.
+@ding bookshelf_14_1
+Dreißig Kladden, eine für jedes Jahr. Auf den Rücken steht „Wetter“. Drinnen steht jeden Tag nur ein Wort. „Regen.“ Am dritten Mai achtzehnhunderteinundsechzig steht: „Sonne.“
+= Thirty notebooks, one for each year. The spines say “Weather”. Inside there is only one word for each day. “Rain.” On the third of May eighteen sixty-one it says: “Sun.”
+@ding clock_15_8
+Im Uhrenkasten hängt ein kleiner Schraubenschlüssel an einer Schnur. Auf dem Anhänger steht: „Falls ich einmal nicht da bin. P.“
+= Inside the clock case a small spanner hangs on a string. The label says: “In case I should ever be away. P.”

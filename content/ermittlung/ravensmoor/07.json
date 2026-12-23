@@ -1,0 +1,2273 @@
+{
+ "format": "ermittlung/1",
+ "id": "ravensmoor_07",
+ "akte": "ravensmoor",
+ "nr": 7,
+ "titel": "Blank poliert",
+ "untertitel": "Ein Nein ist noch kein Geständnis. Und in diesem Haus überlebt kein Beweisstück den Abwasch.",
+ "minuten": 60,
+ "start": "am_treppenaufgang",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "rm_pell_kueche",
+  "rm_an_seinen_platz",
+  "rm_zehn_minuten",
+  "rm_keine_passt",
+  "rm_putzbuch",
+  "rm_silas_fenster"
+ ],
+ "nimmt": [
+  "f_wachs_tisch",
+  "f_soldat_fehlt",
+  "rm_ambrose",
+  "rm_lieber_a",
+  "f_briefe_verschoben",
+  "rm_patienten",
+  "rm_neues_paar",
+  "f_eier",
+  "rm_zwei_tassen"
+ ],
+ "tot": [
+  "edmund"
+ ],
+ "vorspann": [
+  "Eine Stunde. So lange braucht man für das Geschirr von neun Leuten, wenn man jede Tasse zweimal spült.",
+  "Das ganze Haus hört zu. Es plätschert, es klappert, es plätschert. Niemand traut sich, lauter zu sein als ein Löffel.",
+  "Fünf Kerben sind frei. Gegen Mittag kommt der Kahn mit der Polizei.",
+  "Du hast ein Nein von Pell. Mehr nicht. Irgendwo in diesem Haus liegen ein Ring, ein Brieföffner und ein altes Paar Handschuhe.",
+  "Auf der untersten Stufe sitzt die Katze und putzt sich. Sie hat einen blauen Bart."
+ ],
+ "abspann": [
+  "Silas rudert. Er hat darauf bestanden. Pell sitzt sehr gerade im Kahn, mit den bloßen Händen auf den Knien, bis der Nebel sie beide wegnimmt.",
+  "Du setzt dich an den Hallentisch und schlägst das Dienstbuch auf. Du schreibst: Der Fall ist gelöst.",
+  "Der Stift bleibt auf dem Papier stehen. Es ist nur ein Gefühl. Du holst den schmalen Streifen heraus und hältst ihn gegen das Fenster.",
+  "Oben ist er vollkommen gerade. Unten auch.",
+  "Lord Edmund hat in seinem Leben kein einziges Mal etwas gerade abgerissen."
+ ],
+ "neue": [
+  {
+   "id": "konstabler",
+   "name": "Konstabler Pim",
+   "titel": "Von der Polizei, erster Einsatz, nasse Socken",
+   "look": {
+    "coat": "#2f3b52",
+    "hair": "#b07a45",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "butler": [
+   19.5,
+   2.5
+  ],
+  "koechin": "bei_koechin",
+  "gaertner": "bei_gaertner",
+  "zofe": "bei_zofe",
+  "witwe": "treffpunkt_salon",
+  "anwalt": "am_lesesessel",
+  "aerztin": "am_chemiekasten",
+  "neffe": "am_treppenaufgang",
+  "edmund": "bei_edmund"
+ },
+ "fakten": [
+  {
+   "id": "f_pfoten",
+   "titel": "Blaue Pfotenabdrücke",
+   "text": "Sie kommen aus der Küche und riechen nach Milch und Tinte.",
+   "art": "ding"
+  },
+  {
+   "id": "f_blaue_milch",
+   "titel": "Eine Schüssel blaue Milch",
+   "text": "Jemand hat im Vorratskeller etwas eingeweicht, damit die Tinte herausgeht.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_alte_handschuhe",
+   "titel": "Pells altes Paar",
+   "text": "Tinte an drei Fingern, Tee an der Naht, Bienenwachs in den Nähten. Es lag in einer Schüssel Milch im Vorratskeller.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_honig",
+   "titel": "Zweimal Honig",
+   "text": "Das Wachs vom Schreibtisch stammt von Pells Handschuhen.",
+   "art": "gedanke",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_tuch",
+   "titel": "A. P., weiß auf weiß",
+   "text": "Das Taschentuch aus Lord Edmunds Hand hat doch ein Monogramm. Es war nur zu bescheiden, um aufzufallen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_soldat_zurueck",
+   "titel": "Der Soldat ist wieder da",
+   "text": "Pell hat den Zinnsoldaten mit dem Zettel „Für A.“ zurück auf den Kaminsims gestellt. Er hatte ihn die ganze Nacht bei sich.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_silberliste",
+   "titel": "Was in den Silberkasten gehört",
+   "text": "Die Liste hängt in der Tür des Geschirrschranks.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zwölf Suppenlöffel.",
+    "Zwölf Fischmesser, schmal.",
+    "Eine Tortenschaufel. Seine Lordschaft nennt sie Spaten.",
+    "Kein Staub."
+   ],
+   "pruefung": {
+    "frage": "Im Kasten liegen dreizehn schmale Klingen. Welche Zeile stimmt nicht mehr?",
+    "loesung": [
+     1
+    ],
+    "text": "Zwölf gehören dorthin. Die dreizehnte hat Pell dazugelegt.",
+    "gibt": [
+     "f_dreizehn"
+    ],
+    "wenn": [
+     "rm_oeffner"
+    ]
+   }
+  },
+  {
+   "id": "f_dreizehn",
+   "titel": "Die dreizehnte Klinge",
+   "text": "Zwischen zwölf Fischmessern fällt ein Brieföffner nicht auf. Es sei denn, jemand kann zählen.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "rm_oeffner",
+   "titel": "Der Brieföffner",
+   "text": "Er lag im Silberkasten, zwischen den Fischmessern. Pell hat ihn poliert, bevor er ihn weglegte.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_ring",
+   "titel": "Der Siegelring mit dem Raben",
+   "text": "In Flanell gewickelt, im Fach für die Salzlöffel. Pell hat ihn nicht verkauft, nicht vergraben und nicht anprobiert.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_donnerstag",
+   "titel": "Pells Plan für Donnerstag",
+   "text": "Mit dem Lineal geschrieben, wie immer.",
+   "art": "schrift",
+   "amRand": true,
+   "bleibt": true,
+   "zeilen": [
+    "Halb sieben: Frühstück. Zwei Tassen.",
+    "Neun Uhr: Geschirr. Danach die Runde.",
+    "Elf Uhr: Tilly die Schlüssel geben. Der kleine klemmt.",
+    "Zwölf Uhr: Der Kahn. Einen Mantel bereithalten."
+   ]
+  },
+  {
+   "id": "rm_wahrer_plan",
+   "titel": "Pells wahrer Mittwoch",
+   "text": "Zehn Uhr bis zwanzig vor zwölf, richtiggestellt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Tee. Löffel. Der Schlüsselring in der Halle.",
+    "Zum Donner bei Seiner Lordschaft.",
+    "Lampen. Silber. Ein Kissen. Anklopfen."
+   ]
+  },
+  {
+   "id": "rm_quittungen",
+   "titel": "Pell hebt jede Quittung auf",
+   "text": "Dreißig Jahre Quittungen, nach Monaten sortiert. Mr Crane findet das sehr anstrengend.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_gestaendnis",
+   "titel": "Pells Geständnis",
+   "text": "Pell ist Lord Edmunds Sohn und wusste es, seit er vierzehn war. Dreißig Jahre wartete er, dass Lord Edmund es ausspricht. Gestern fand er stattdessen fünf Wörter.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "blatt_ravensmoor_halb",
+   "titel": "Ein Streifen Papier",
+   "text": "Er lag am Abend oben auf Lord Edmunds Briefen. Pell trug ihn in seinem Medaillon.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Pell ist nicht mein Sohn."
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "katze",
+   "ort": [
+    12.5,
+    9.5
+   ],
+   "titel": "Die Katze",
+   "text": [
+    "Grau, schwer und vollkommen ohne Schuldgefühl. Ihr Bart ist blau bis zu den Ohren. An der rechten Vorderpfote ist auch etwas."
+   ],
+   "handgriffe": [
+    {
+     "id": "streicheln",
+     "text": "Die Katze streicheln",
+     "zeilen": [
+      "Sie erlaubt es. Danach hast du einen blauen Zeigefinger. Du verstehst jetzt, wie schnell so etwas geht."
+     ]
+    },
+    {
+     "id": "spur",
+     "text": "Den Boden absuchen",
+     "zeilen": [
+      "Die Abdrücke werden zur Küche hin dunkler. Die Katze kommt also von dort. Sie sieht dir nach, als hätte sie es dir gleich sagen können."
+     ],
+     "gibt": [
+      "f_pfoten"
+     ],
+     "raetsel": "r_pfoten"
+    }
+   ]
+  },
+  {
+   "id": "milch",
+   "ort": "crate_28_5",
+   "titel": "Hinter den Kisten",
+   "text": [
+    "In der dunkelsten Ecke des Kellers steht eine Suppenschüssel voll Milch. Die Milch ist blau. Am Rand sind Abdrücke von kleinen Zähnen.",
+    "Darin schwimmt etwas, das einmal weiß war."
+   ],
+   "gibt": [
+    "f_blaue_milch"
+   ],
+   "wenn": [
+    "f_pfoten"
+   ],
+   "handgriffe": [
+    {
+     "id": "heraus",
+     "text": "Es herausfischen und ansehen",
+     "zeilen": [
+      "Tinte geht mit Milch heraus. Das weiß jede Köchin und jeder Butler. Nur braucht es Zeit. Eine Nacht war zu wenig."
+     ],
+     "gibt": [
+      "rm_alte_handschuhe"
+     ],
+     "raetsel": "r_handschuhe"
+    }
+   ]
+  },
+  {
+   "id": "schreibtisch",
+   "ort": "desk_12_3",
+   "titel": "Der Schreibtisch",
+   "text": [
+    "Hier hattest du das Taschentuch hingelegt, nass, zerknüllt und voller Tee. Als Beweisstück.",
+    "Es ist noch da. Es ist gewaschen, gestärkt, gebügelt und auf Kante gefaltet. Daneben liegt ein Lavendelzweig.",
+    "Du möchtest schreien. Dann siehst du, was die Stärke sichtbar gemacht hat. In der Ecke sind zwei Buchstaben, weiß auf weiß gestickt."
+   ],
+   "gibt": [
+    "rm_tuch"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kaminsims",
+   "ort": "am_arbeitskamin",
+   "titel": "Der Kaminsims",
+   "text": [
+    "Du zählst die Zinnsoldaten. Du zählst sie noch einmal, von rechts.",
+    "Dreiundzwanzig. Gestern Nacht waren es zweiundzwanzig."
+   ],
+   "gibt": [
+    "rm_soldat_zurueck"
+   ],
+   "wenn": [
+    "m_runde"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Den letzten in der Reihe hochheben",
+     "zeilen": [
+      "Unter seinem Sockel klebt ein alter Zettel. „Für A.“ Die Ecken sind rund und blank, wie bei einer Karte, die man sehr oft in der Hand hatte."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "edmund",
+   "ort": "bei_edmund",
+   "titel": "Lord Edmund",
+   "text": [
+    "Der Teller mit dem Ei ist fort. Jemand hat eine Rose dagelassen. Es ist die, die Silas ihm gebracht hat."
+   ],
+   "wenn": [
+    "rm_soldat_zurueck"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "fluegeltuer",
+   "ort": "tuer_hall_dining",
+   "titel": "Die Flügeltür",
+   "text": [
+    "Pell steht an der Tafel und rückt den letzten Stuhl gerade. Gleich geht er los."
+   ],
+   "wenn": [
+    "ereignis:e_runde",
+    "!m_runde"
+   ],
+   "handgriffe": [
+    {
+     "id": "folgen",
+     "text": "Pell auf seiner Runde folgen",
+     "zeilen": [
+      "Im Arbeitszimmer bleibt er nur kurz. Du hörst ein leises Klicken, wie von Metall auf Stein. Dann kommt er heraus und sieht dich an.",
+      {
+       "wer": "butler",
+       "text": "Sie treten auf die dritte Diele. Alle treten auf die dritte Diele."
+      },
+      "Er hat dich also die ganze Zeit gehört. Er hat dich mitgehen lassen."
+     ],
+     "gibt": [
+      "m_runde"
+     ],
+     "raetsel": "l_pell"
+    }
+   ]
+  },
+  {
+   "id": "silberkasten",
+   "ort": "cabinet_19_8",
+   "titel": "Der Geschirrschrank",
+   "text": [
+    "Teller, Teller, Teller. Und davor, genau in der Mitte, der große flache Kasten mit den Messinggriffen. Er ist abgeschlossen."
+   ],
+   "wenn": [
+    "rm_soldat_zurueck"
+   ],
+   "handgriffe": [
+    {
+     "id": "liste",
+     "text": "Die Liste in der Schranktür lesen",
+     "zeilen": [
+      "Mit dem Lineal gezogen, jede Zeile ein kleines Versprechen."
+     ],
+     "gibt": [
+      "rm_silberliste"
+     ]
+    },
+    {
+     "id": "schloss",
+     "text": "Das Schloss öffnen",
+     "zeilen": [
+      "Der Deckel hebt sich ohne einen Laut. Natürlich. Pell ölt auch das."
+     ],
+     "raetsel": "r_schloss"
+    },
+    {
+     "id": "samt",
+     "text": "Den Kasten durchsuchen",
+     "zeilen": [
+      "Er hat nichts versteckt, nicht wirklich. Er hat jedem Ding einen Platz gegeben. Er konnte es nicht anders."
+     ],
+     "gibt": [
+      "rm_oeffner",
+      "rm_ring"
+     ],
+     "wenn": [
+      "griff:silberkasten.schloss",
+      "rm_silberliste"
+     ],
+     "raetsel": "r_samt"
+    }
+   ]
+  },
+  {
+   "id": "garderobe",
+   "ort": "an_der_garderobe",
+   "titel": "Zwei Tagespläne",
+   "text": [
+    "Neben dem Plan von gestern hängt ein neuer. Pell hat ihn heute früh geschrieben, bevor irgendjemand mit ihm gesprochen hat."
+   ],
+   "gibt": [
+    "rm_donnerstag"
+   ],
+   "handgriffe": [
+    {
+     "id": "plan",
+     "text": "Den Plan von gestern richtigstellen",
+     "zeilen": [
+      "Du liest ihn von oben bis unten. Es ist der ordentlichste schreckliche Abend, den du je gesehen hast."
+     ],
+     "gibt": [
+      "rm_wahrer_plan"
+     ],
+     "wenn": [
+      "rm_ring",
+      "rm_oeffner"
+     ],
+     "raetsel": "r_tagesplan"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "butler",
+   "gruss": [
+    {
+     "wer": "butler",
+     "text": "Noch vierzehn Tassen. Es sind heute viele. Alle hatten Durst, und niemand hat ausgetrunken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "butler_stunde",
+     "frage": "Sie wissen, was danach kommt.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Abtrocknen."
+      },
+      "Er hält eine Tasse gegen das Licht. Sie ist sauber. Er spült sie noch einmal."
+     ],
+     "wenn": [
+      "!ereignis:e_runde"
+     ]
+    },
+    {
+     "id": "butler_lieblingstasse",
+     "frage": "Wessen Tasse ist das?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Die von Seiner Lordschaft. Der Henkel ist vor elf Jahren abgebrochen. Ich habe ihn geklebt. Er hat es nie bemerkt."
+      },
+      {
+       "wer": "butler",
+       "text": "Oder er hat es bemerkt und nichts gesagt. Man wusste es bei ihm nicht."
+      }
+     ],
+     "wenn": [
+      "!ereignis:e_runde"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_alte_handschuhe"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Sie hätten noch zwei Tage gebraucht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_tuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Ich habe es gebügelt. Verzeihen Sie. Es lag da so."
+      },
+      "Er scheint wirklich nicht daran gedacht zu haben, was es war. Oder er hat daran gedacht und es trotzdem gebügelt."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_donnerstag"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Es soll ja weitergehen. Hier geht es immer weiter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "butler",
+     "text": "Später, wenn Sie erlauben. Meine Hände sind nass."
+    },
+    {
+     "wer": "butler",
+     "text": "Ich höre Sie. Ich zähle nur gerade."
+    }
+   ]
+  },
+  {
+   "person": "koechin",
+   "gruss": [
+    "Mrs Hobbs trocknet eine Tasse ab, die längst trocken ist. Sie sagt nichts. Das ist schlimmer als die Glocke gestern Nacht.",
+    {
+     "wer": "koechin",
+     "text": "Sagen Sie mir nicht, was Sie wissen. Ich hab einen Kuchen im Ofen. Der fällt zusammen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "koechin_pell",
+     "frage": "Erzählen Sie mir etwas über Pell.",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "An meinem Geburtstag liegt ein Apfel auf dem Tisch. Jedes Jahr. Blank poliert, dass man sich drin sieht. Kein Zettel."
+      },
+      {
+       "wer": "koechin",
+       "text": "Ich hab nie Danke gesagt. Ich hab gesagt: Wer poliert denn einen Apfel? Und er hat gesagt: Das wüsste ich auch gern, Mrs Hobbs."
+      },
+      "Jetzt laufen ihr die Tränen herunter. Sie tut so, als käme es vom Abwasch."
+     ],
+     "wenn": [
+      "gruss:koechin"
+     ]
+    },
+    {
+     "id": "koechin_wachs",
+     "frage": "Wofür nimmt Pell Bienenwachs?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Fürs Silber. Ganz dünn, dann läuft es nicht an. Er sagt, man muss Sachen einpacken, bevor ihnen was passiert."
+      }
+     ],
+     "wenn": [
+      "f_blaue_milch"
+     ]
+    },
+    {
+     "id": "koechin_milch",
+     "frage": "Fehlt Ihnen eine Schüssel Milch?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Die ganze Kanne! Ich hab der Katze die Schuld gegeben. Und ihr zur Strafe einen Hering."
+      }
+     ],
+     "wenn": [
+      "f_blaue_milch"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_alte_handschuhe"
+     ],
+     "zeilen": [
+      "Sie nimmt sie dir aus der Hand, wringt sie aus und hängt sie an den Herd. Erst dann merkt sie, was sie tut.",
+      {
+       "wer": "koechin",
+       "text": "Ich hab ihm hundertmal gesagt, er soll weniger arbeiten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_tuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Das hab ich noch nie gesehen. Das hat er sich selber gewaschen, immer. Heimlich."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "koechin",
+     "text": "Nicht jetzt. Der Kuchen."
+    },
+    {
+     "wer": "koechin",
+     "text": "Ich hör nur noch Tassen."
+    }
+   ]
+  },
+  {
+   "person": "gaertner",
+   "gruss": [
+    "Silas sieht Pell an. Er sieht ihn so an, wie man einen Baum ansieht, den man selbst gepflanzt hat.",
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gaertner_junge",
+     "frage": "Wie war er, als er ins Haus kam?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Vierzehn. Ein Koffer, zwei Hemden. Hat unterm Portal gestanden und den Raben gegrüßt. Den aus Stein."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Edmund ist rausgekommen. Hat ihn angesehen. Ist weiß geworden wie Kalk. Dann hat er gefragt, ob er Silber putzen kann."
+      },
+      {
+       "wer": "ich",
+       "text": "Und warum wurde er weiß?"
+      },
+      {
+       "wer": "gaertner",
+       "text": "Hab ich ihn gefragt. Ein Jahr später. Er hat gesagt: Zugluft."
+      }
+     ]
+    },
+    {
+     "id": "gaertner_tee",
+     "frage": "Hat Pell je etwas über seine Familie gesagt?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Die Mutter war hier in der Küche. Lange vor Hobbs. Ist dann fort, nach Irland. Mehr weiß ich nicht."
+      },
+      "Er reibt an einem Fleck auf seinem Knie.",
+      {
+       "wer": "gaertner",
+       "text": "Doch. Eins weiß ich. Wenn der Alte lacht, hat Pell immer mitgezählt. Achtmal in dreißig Jahren."
+      }
+     ],
+     "wenn": [
+      "thema:gaertner_junge"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_tuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "A. P. Kenn ich. Hat er mal verloren, beim Tee. Da war was los."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_lieber_a"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Hab ich mich auch mal gefragt."
+      },
+      "Er sagt nicht, was er sich geantwortet hat."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_soldat_zurueck"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Den hat er mir mal gezeigt. Hat gesagt: Was meinst du, Silas, wer ist wohl A.? Ich hab gesagt: Adalbert vielleicht. Ich war ein Esel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gaertner",
+     "text": "Lass ihn sitzen. Ein bisschen noch."
+    },
+    {
+     "wer": "gaertner",
+     "text": "Weiß ich nicht."
+    }
+   ]
+  },
+  {
+   "person": "neffe",
+   "gruss": [
+    {
+     "wer": "neffe",
+     "text": "Reden Sie mit mir. Egal was. Nur nicht über Pferde."
+    }
+   ],
+   "themen": [
+    {
+     "id": "neffe_trocknen",
+     "frage": "Sie trocknen ab?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Er spült, ich trockne. Ich habe schon drei fallen lassen, und er hat dreimal gesagt: „Sehr wohl, Mr Julian.“ Ich glaube, er mag das."
+      },
+      "Er strahlt dich an. Du siehst in den Ausguss."
+     ],
+     "wenn": [
+      "!g_rm_julian_ganz",
+      "!ereignis:e_runde"
+     ]
+    },
+    {
+     "id": "neffe_weiss",
+     "frage": "Waren Sie schon bei ihm?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Ich komme bis zur Pendeltür. Dann höre ich die Tassen und kann nicht mehr."
+      },
+      {
+       "wer": "neffe",
+       "text": "Ich will wütend sein. Ich habe Anlauf genommen. Und dann fällt mir ein, wie er mir das Eis vom Teich ausgeredet hat, indem er selbst eingebrochen ist."
+      }
+     ],
+     "wenn": [
+      "g_rm_julian_ganz"
+     ]
+    },
+    {
+     "id": "neffe_klein",
+     "frage": "Wie war es, hier aufzuwachsen?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Edmund hat mir Bücher über Anstand geschenkt. Pell hat mir gezeigt, wie man auf dem Treppengeländer rutscht, ohne dass es jemand hört."
+      },
+      {
+       "wer": "neffe",
+       "text": "Wenn ich krank war, saß Pell am Bett. Wenn ich schlief, hat er mit Edmund gewechselt. Sie dachten, ich merke es nicht. Edmund hat geschnarcht."
+      }
+     ],
+     "wenn": [
+      "gruss:neffe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_ring"
+     ],
+     "zeilen": [
+      "Er streckt die Hand aus und zieht sie wieder zurück.",
+      {
+       "wer": "neffe",
+       "text": "Legen Sie ihn weg. Bitte. Er sieht mich an."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_oeffner"
+     ],
+     "zeilen": [
+      "Julian sagt lange nichts.",
+      {
+       "wer": "neffe",
+       "text": "Er hat ihn sogar noch poliert."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_soldat_zurueck"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Mit denen durfte ich nie spielen. „Die sind für jemand anderen“, hat Edmund gesagt. Ich dachte, er meint einen Sammler."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Ich kann gerade nicht. Fragen Sie die Katze."
+    },
+    {
+     "wer": "neffe",
+     "text": "Ist das wichtig? Alles ist auf einmal so wichtig."
+    }
+   ]
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Tilly übt an der Tür zum Salon. Klinke nach unten, Tür, Klinke nach oben. Es weint kaum noch.",
+    {
+     "wer": "zofe",
+     "text": "Jemand muss es ja können. Hinterher."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_pell",
+     "frage": "Was hat Pell Ihnen noch beigebracht?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Dass man nie zwei Sachen auf einmal trägt, wenn eine davon ein Mensch ist. Da hatte ich Mr Julian auf dem Arm, wegen dem Fuß. Und eine Vase."
+      },
+      {
+       "wer": "zofe",
+       "text": "Und dass man zählt, wenn man traurig ist. Stufen, Knöpfe, egal. Er zählt dauernd."
+      }
+     ]
+    },
+    {
+     "id": "zofe_leinen",
+     "frage": "Kennen Sie diesen Stoff?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Das ist irisches Leinen. Meine Großmutter hat so eins. Weiß auf weiß stickt man bei uns nur für die Familie. Damit nicht jeder sieht, wie lieb man jemanden hat."
+      }
+     ],
+     "wenn": [
+      "rm_tuch"
+     ]
+    },
+    {
+     "id": "zofe_handschuhe",
+     "frage": "Pell hat gestern Nacht die Handschuhe gewechselt. Ist Ihnen das aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Ja."
+      },
+      {
+       "wer": "ich",
+       "text": "Und warum haben Sie nichts gesagt?"
+      },
+      "Sie dreht die Klinke, sehr langsam.",
+      {
+       "wer": "zofe",
+       "text": "Sie haben mich nach dem Donner gefragt. Und nach den Kerzen. Und nach dem Licht. Nach den Handschuhen fragen Sie heute."
+      },
+      "Es ist nicht frech. Sie probiert nur etwas aus. Du weißt, von wem sie es hat."
+     ],
+     "wenn": [
+      "rm_alte_handschuhe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_donnerstag"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Die Schlüssel? Mir? Aber ich lasse doch alles fallen."
+      },
+      "Sie liest weiter, bis zum Mantel. Sie sagt nichts mehr."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Darauf habe ich nicht geachtet. Ich habe auf etwas anderes geachtet."
+    },
+    {
+     "wer": "zofe",
+     "text": "Weiß ich nicht. Aber ich zähle gerade."
+    }
+   ]
+  },
+  {
+   "person": "witwe",
+   "gruss": [
+    "Lady Constance steht am Klavier und spielt mit einem Finger. Es ist „Süße Lerche“, sehr langsam.",
+    {
+     "wer": "witwe",
+     "text": "Ich dachte, das ganze Haus hält die Luft an. Jemand muss ausatmen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "witwe_pell",
+     "frage": "Hat Pell Sie je spielen hören?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Jeden Dienstag. Er stand hinter der anderen Tür. Einmal habe ich mich verspielt, und beide Türen haben gezuckt."
+      },
+      {
+       "wer": "witwe",
+       "text": "In meiner ersten Woche habe ich geweint, weil niemand mit mir sprach. Am nächsten Morgen lag neben meinem Teller eine Liste. „Worüber Seine Lordschaft gern spricht.“ Es waren zwei Dinge. Eins davon war falsch."
+      }
+     ]
+    },
+    {
+     "id": "witwe_rose",
+     "frage": "Welches war falsch?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Fische. Edmund hasste Fische. Pell hat es später zugegeben. Er wusste nur eins und wollte nicht, dass die Liste so kurz aussieht."
+      }
+     ],
+     "wenn": [
+      "thema:witwe_pell"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_ring"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Er hat mir einmal damit auf die Hand getippt, wenn ich zu leise sprach. Lauter, hieß das. Ich habe es immer für Ungeduld gehalten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_tuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Weiß auf weiß. Das ist sehr schön. Und sehr einsam."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "witwe",
+     "text": "Fragen Sie das nach der nächsten Strophe."
+    },
+    {
+     "wer": "witwe",
+     "text": "Ich kann jetzt nur Dur oder Moll."
+    }
+   ]
+  },
+  {
+   "person": "aerztin",
+   "gruss": [
+    "Doktor Marsh packt ihre Tasche. Das neue Türschild hat sie in ein Handtuch gewickelt wie ein Neugeborenes.",
+    {
+     "wer": "aerztin",
+     "text": "Sobald das Wasser weg ist, muss ich ins Dorf. Husten wartet nicht auf Geständnisse."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aerztin_linkshaender",
+     "frage": "Woran erkennt man, mit welcher Hand jemand arbeitet?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Am Daumen. Und daran, wo der Tee steht. Pell gießt links. Lord Edmund nahm die Tasse auch mit links."
+      },
+      "Sie klappt die Tasche zu. Dann hält sie inne, als hätte sie zu viel gesagt."
+     ],
+     "wenn": [
+      "rm_alte_handschuhe"
+     ]
+    },
+    {
+     "id": "aerztin_schlaf",
+     "frage": "War Pell je Ihr Patient?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Einmal. Er wollte etwas gegen Schlaflosigkeit. Ich fragte, was ihn wach hält. Er sagte: Er warte, ob noch jemand klingelt."
+      },
+      {
+       "wer": "ich",
+       "text": "Nachts?"
+      },
+      {
+       "wer": "aerztin",
+       "text": "Seit dreißig Jahren."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_patienten"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Ja. Die Ohren. Man sieht es, wenn beide hintereinander durch dieselbe Tür gehen."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Ich dachte, sie wissen es. Ich dachte, alle wissen es, und keiner spricht darüber. In diesem Haus ist das doch üblich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_oeffner"
+     ],
+     "zeilen": [
+      "Sie misst ihn mit zwei Fingern, ganz kurz, und nickt.",
+      {
+       "wer": "aerztin",
+       "text": "Ja. Das passt. Legen Sie ihn bitte wieder hin."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aerztin",
+     "text": "Das steht in keinem Lehrbuch."
+    },
+    {
+     "wer": "aerztin",
+     "text": "Ich bin Ärztin. Für das hier braucht man jemand anderen."
+    }
+   ]
+  },
+  {
+   "person": "anwalt",
+   "gruss": [
+    {
+     "wer": "anwalt",
+     "text": "Sie kommen voran. Man sieht es an den Taschen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "anwalt_quittungen",
+     "frage": "Was halten Sie von Pell?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ein bemerkenswert ordentlicher Mensch. Er hebt jede Quittung auf. Dreißig Jahre, nach Monaten sortiert. Es gibt dafür einen eigenen Schrank."
+      },
+      {
+       "wer": "ich",
+       "text": "Bei Ihnen klingt das wie eine Krankheit."
+      },
+      {
+       "wer": "anwalt",
+       "text": "Es ist für andere Leute sehr anstrengend."
+      }
+     ],
+     "gibt": [
+      "rm_quittungen"
+     ]
+    },
+    {
+     "id": "anwalt_grund",
+     "frage": "Warum sollte Pell Lord Edmund etwas antun?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Das fragen Sie am besten ihn selbst. Und wenn er antwortet, fragen Sie, woher er es weiß."
+      },
+      "Er schließt sein Buch. Kurz sieht er aus, als hätte er eine Karte zu viel gezeigt."
+     ],
+     "wenn": [
+      "gruss:anwalt"
+     ]
+    },
+    {
+     "id": "anwalt_abreise",
+     "frage": "Sie haben schon gepackt?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ich reise heute Nachmittag. Eine Kanzlei führt sich nicht von selbst."
+      }
+     ],
+     "wenn": [
+      "gruss:anwalt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_ring"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Damit hätte er um Mitternacht gesiegelt. Schade. Ich hatte das Wachs schon angewärmt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_silberliste"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "„Kein Staub.“ Rechtlich schwer durchzusetzen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "anwalt",
+     "text": "Fragen Sie, oder zeigen Sie nur?"
+    },
+    {
+     "wer": "anwalt",
+     "text": "Dazu gibt es zwei Seiten. Welche hätten Sie gern?"
+    }
+   ]
+  },
+  {
+   "person": "konstabler",
+   "gruss": [
+    {
+     "wer": "konstabler",
+     "text": "Ich bräuchte einen Bericht. Und einen Bleistift. Und vielleicht Socken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstabler_fesseln",
+     "frage": "Müssen Sie ihm Handschellen anlegen?",
+     "zeilen": [
+      {
+       "wer": "konstabler",
+       "text": "Eigentlich ja. Aber er hat gerade meine Stiefel geputzt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstabler",
+     "text": "Kommt das in den Bericht?"
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_gestaendnis",
+   "person": "butler",
+   "titel": "Auf der Bank",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Silas steht auf, als er dich sieht. Er legt Pell eine Hand auf die Schulter, nur kurz, und geht zu seinen Büschen.",
+      "Du setzt dich. Die Bank ist kalt. Pell rückt ein Stück, damit du die trockene Seite hast.",
+      {
+       "wer": "butler",
+       "text": "Ich habe hier noch nie gesessen. Man sieht das ganze Haus."
+      }
+     ],
+     "hilfe": "Er hat nichts fortgeworfen. Er wirft nie etwas fort.",
+     "behauptungen": [
+      {
+       "text": "Ich habe mir gestern dreimal die Hände gewaschen.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Einmal mit Seife. Zweimal nur mit Wasser."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Meine alten Handschuhe habe ich fortgeworfen.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Es ist ein altes Paar. Man trennt sich."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Sie lagen in einer Schüssel Milch im Keller. Die Katze hat mir den Weg gezeigt."
+        },
+        {
+         "wer": "butler",
+         "text": "Dann wissen Sie, dass die Tinte nicht herausgeht."
+        }
+       ],
+       "bricht": [
+        "rm_alte_handschuhe",
+        "rm_honig"
+       ]
+      },
+      {
+       "text": "Mit Handschuhen hinterlässt man keine Spuren.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Auf den Gläsern, meine ich. Dafür sind sie da."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Eine Krähe landet auf dem Portal und sieht auf euch herunter. Pell nickt ihr zu."
+     ],
+     "hilfe": "Ein Stück Silber hat er doch poliert.",
+     "behauptungen": [
+      {
+       "text": "Gestern Abend habe ich kein Silber poliert. Das wissen Sie ja schon.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Es steht im Buch."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Doch. Ein Stück. Im Kasten liegen dreizehn schmale Klingen, und eine glänzt mehr als alle anderen."
+        },
+        {
+         "wer": "butler",
+         "text": "So hätte ich ihn nicht weglegen können."
+        }
+       ],
+       "bricht": [
+        "rm_oeffner",
+        "f_dreizehn"
+       ]
+      },
+      {
+       "text": "Im Kasten ist jetzt alles an seinem Platz.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Für jedes Stück gibt es eine Mulde. Auch für das, was dort nicht hingehört."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Ring habe ich nie gewollt.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Ich habe ihn nicht anprobiert. Ich bitte Sie, das aufzuschreiben."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "butler",
+       "text": "Er sprach nicht viel. Man musste aus wenig etwas machen."
+      }
+     ],
+     "hilfe": "Dreiundzwanzig. Seit heute früh.",
+     "behauptungen": [
+      {
+       "text": "Achtmal habe ich ihn lachen hören.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Zweimal davon über mich. Ich hatte einen Kürbis fallen lassen. Ich habe später noch einen fallen lassen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Auf dem Kaminsims fehlt nichts.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Dreiundzwanzig. Ich staube sie jeden Freitag ab."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Seit heute früh. In der Nacht fehlte einer. Der mit dem Zettel."
+        },
+        {
+         "wer": "butler",
+         "text": "Ich habe ihn jeden Freitag hochgehoben. Dreißig Jahre lang. „Für A.“"
+        },
+        {
+         "wer": "butler",
+         "text": "Man denkt sich dann etwas. Man weiß, dass man es nicht soll."
+        }
+       ],
+       "bricht": [
+        "rm_soldat_zurueck"
+       ]
+      },
+      {
+       "text": "Er hat mir nie gesagt, dass er zufrieden ist.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Einmal sagte er: „Pell, es ist alles da.“ Darüber habe ich eine Woche lang nachgedacht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Pell. Warum?"
+      },
+      "Er antwortet so leise, dass du dich vorbeugen musst."
+     ],
+     "hilfe": "Die blauen Finger waren nicht nur auf dem Tintenfass.",
+     "behauptungen": [
+      {
+       "text": "Ich bin nur in das Zimmer gegangen, um etwas zu fragen.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Eine einzige Frage. Ich hatte sie dreißig Jahre lang geübt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Sekretär Seiner Lordschaft habe ich nie angerührt.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Er war immer abgeschlossen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Auf den Briefen sitzen drei blaue Fingerspitzen. Und die Schleife war ordentlicher als die anderen."
+        },
+        "Pell schließt die Augen.",
+        {
+         "wer": "butler",
+         "text": "Ich habe sie zweimal gebunden. Beim ersten Mal war sie schief."
+        }
+       ],
+       "bricht": [
+        "rm_keine_passt",
+        "f_briefe_verschoben",
+        "rm_tuch",
+        "rm_alte_handschuhe"
+       ]
+      },
+      {
+       "text": "Es war ein sehr lauter Donner.",
+       "mehr": [
+        {
+         "wer": "butler",
+         "text": "Ich höre ihn noch."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "rm_wahrer_plan"
+   ],
+   "gibt": [
+    "rm_gestaendnis",
+    "blatt_ravensmoor_halb"
+   ],
+   "falsch": [
+    {
+     "wer": "butler",
+     "text": "Nein. Aber ich danke Ihnen, dass Sie so geduldig sind."
+    },
+    {
+     "wer": "butler",
+     "text": "Das ist auch wahr. Es ist nur nicht die Stelle, an der es wehtut."
+    }
+   ],
+   "abbruch": [
+    "Ihr sitzt eine Weile nebeneinander und seht das Haus an. Dann räuspert sich Pell, und ihr fangt noch einmal an."
+   ],
+   "ende": [
+    "Pell greift an seinen Kragen und zieht an einer dünnen Kette. Daran hängt ein silbernes Medaillon. Er hat es nie vor jemandem geöffnet. Jetzt öffnet er es.",
+    "Links ist das Bild einer Frau in einer Küchenschürze. Rechts ist ein sehr junger Mann mit abstehenden Ohren. Dazwischen steckt ein gefaltetes Stück Papier.",
+    {
+     "wer": "butler",
+     "text": "Meine Mutter hat es mir gesagt, als sie krank wurde. Geh nach Ravensmoor, sagte sie. Er wird dich schon erkennen. Ich war vierzehn."
+    },
+    {
+     "wer": "butler",
+     "text": "Er hat mich erkannt. Er wurde ganz weiß. Dann fragte er, ob ich Silber putzen kann. Ich dachte, er braucht nur ein wenig Zeit."
+    },
+    "Der Wind geht durch die Büsche. Irgendwo tropft noch das Dach.",
+    {
+     "wer": "butler",
+     "text": "Gestern Abend habe ich die Briefe geordnet. Er hatte sie den ganzen Tag herausgeholt und wieder hineingestopft. Obenauf lag das hier."
+    },
+    "Er gibt dir das Papier. Es ist ein schmaler Streifen. Darauf stehen fünf Wörter in blauschwarzer Tinte.",
+    "Pell ist nicht mein Sohn.",
+    {
+     "wer": "butler",
+     "text": "Ich habe es umgedreht. Ich lese immer beide Seiten. Auf der anderen war nichts."
+    },
+    {
+     "wer": "butler",
+     "text": "Kurz nach elf bin ich zu ihm gegangen. Ich wollte es nur einmal von ihm hören. Er sah mich über seine Brille hinweg an und sagte: „Nicht jetzt, Pell. Morgen.“"
+    },
+    {
+     "wer": "butler",
+     "text": "Es war immer morgen."
+    },
+    "Dann kam der Donner. Er sagt nicht, was darin geschah. Er sieht auf seine linke Hand, als gehörte sie jemandem, den er nie hätte einstellen dürfen.",
+    {
+     "wer": "ich",
+     "text": "Und der Ring?"
+    },
+    {
+     "wer": "butler",
+     "text": "Ohne diesen Ring gilt auf Ravensmoor kein Papier. Ich wollte, dass der Satz nicht gilt."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_pfoten",
+   "art": "handgriff",
+   "titel": "Blaue Pfoten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Blaue Pfoten",
+    "auftrag": "Folge der Spur auf den Fliesen. Finde vier Abdrücke.",
+    "handgriff": "nahaufnahme",
+    "grund": "fliesen",
+    "funde": [
+     {
+      "was": "pfotenabdruck",
+      "x": 14,
+      "y": 74,
+      "gross": 1,
+      "dreh": 60,
+      "farbe": "3b4a86",
+      "sicht": "offen",
+      "id": "eins",
+      "name": "Eine Pfote",
+      "text": "Hier hat sie sich hingesetzt und gefallen."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 38,
+      "y": 56,
+      "gross": 0.9,
+      "dreh": 64,
+      "farbe": "3b4a86",
+      "sicht": "lupe",
+      "id": "zwei",
+      "name": "Noch eine Pfote",
+      "text": "Ein gemütlicher Schritt. Niemand war hinter ihr her."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 60,
+      "y": 42,
+      "gross": 1,
+      "dreh": 58,
+      "farbe": "33407a",
+      "sicht": "lupe",
+      "id": "drei",
+      "name": "Die dritte",
+      "text": "Dunkler. Daneben ist ein Tropfen, und er riecht nach Milch."
+     },
+     {
+      "was": "pfotenabdruck",
+      "x": 86,
+      "y": 24,
+      "gross": 1.1,
+      "dreh": 62,
+      "farbe": "2a3570",
+      "sicht": "lupe",
+      "id": "vier",
+      "name": "Die vierte",
+      "text": "Sie zeigt von der Küche weg. Da kam die Katze gerade vom Frühstück."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "feder",
+      "x": 30,
+      "y": 26,
+      "dreh": 20,
+      "text": "Eine Hühnerfeder. Die Katze sagt, das war so."
+     },
+     {
+      "was": "knopf",
+      "x": 74,
+      "y": 76,
+      "text": "Ein Knopf aus dem Glas von Doktor Marsh. Jemand hat ihn verloren, oder jemand will zahlen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_handschuhe",
+   "art": "handgriff",
+   "titel": "Das alte Paar",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Das alte Paar",
+    "auftrag": "Was verraten die Handschuhe? Finde vier Spuren.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "funde": [
+     {
+      "was": "handschuh",
+      "x": 28,
+      "y": 44,
+      "gross": 1.9,
+      "dreh": -10,
+      "farbe": "e8e6df",
+      "sicht": "offen",
+      "id": "links",
+      "name": "Der linke Handschuh",
+      "text": "Daumen und Zeigefinger sind dünn gerieben, viel dünner als beim rechten. Wer ihn trug, arbeitet mit der linken Hand."
+     },
+     {
+      "was": "fleck",
+      "x": 62,
+      "y": 26,
+      "gross": 1,
+      "farbe": "2f3f85",
+      "sicht": "offen",
+      "id": "tinte",
+      "name": "Tinte",
+      "text": "An drei Fingerspitzen. Die Milch hat sie hellblau gemacht. Weiß hat sie sie nicht gemacht."
+     },
+     {
+      "was": "wachs",
+      "x": 66,
+      "y": 60,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "wachs",
+      "name": "Bienenwachs",
+      "text": "Es sitzt in den Nähten und riecht nach Honig. Mit Wachs macht Pell das Silber haltbar, sagt Mrs Hobbs. Milch hilft dagegen nicht."
+     },
+     {
+      "was": "fleck",
+      "x": 40,
+      "y": 78,
+      "gross": 1.3,
+      "farbe": "8a5a2e",
+      "sicht": "lupe",
+      "id": "tee",
+      "name": "Tee",
+      "text": "Schwarzer Tee mit Zucker. Die Naht klebt noch immer."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "handschuh",
+      "x": 80,
+      "y": 46,
+      "gross": 1.8,
+      "dreh": 14,
+      "farbe": "e8e6df",
+      "text": "Der rechte Handschuh. Er ist fast sauber. Er hat nur zugesehen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_pell",
+   "titel": "Die letzte Runde",
+   "text": [
+    "Er hört fast alles. Bleib zurück, wenn er stehen bleibt."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "butler",
+    "start": "an_den_leuchtern",
+    "schwer": "mittel",
+    "ich": [
+     23.5,
+     13.5
+    ],
+    "weg": [
+     "tuer_hall_dining",
+     {
+      "ort": "an_der_garderobe",
+      "pause": 2.5
+     },
+     {
+      "ort": "an_der_standuhr",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "tuer_study_hall",
+      "pause": 1.5,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_arbeitskamin",
+      "pause": 1
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "butler",
+     "text": "Wenn Sie mitgehen möchten, müssten Sie nur fragen."
+    },
+    "Er geht zurück in den Speisesaal und rückt den Stuhl noch einmal gerade. Offenbar fängt er für dich von vorn an."
+   ],
+   "verloren": [
+    "Er ist fort. Man hört ihn nicht, man sieht ihn nicht. So hat er dreißig Jahre lang gearbeitet."
+   ]
+  },
+  {
+   "id": "r_schloss",
+   "art": "handgriff",
+   "titel": "Das Schloss am Silberkasten",
+   "text": [],
+   "hilfen": [
+    "Nur einer klemmt. Heb ihn langsam und lass los, sobald es klickt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Das Schloss am Silberkasten",
+    "auftrag": "Vier Stifte, sehr gut geölt. Hebe jeden, bis es klickt.",
+    "handgriff": "dietrich",
+    "stifte": 4,
+    "schloss": "silber",
+    "grund": "samt",
+    "id": "r_schloss"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_samt",
+   "art": "handgriff",
+   "titel": "Silber zu Silber",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Silber zu Silber",
+    "auftrag": "Zwei Dinge gehören nicht in diesen Kasten. Und eins war schon wieder fort.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4a1f2a",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "brieföffner",
+      "x": 52,
+      "y": 36,
+      "gross": 1.7,
+      "dreh": 84,
+      "sicht": "offen",
+      "id": "klinge",
+      "name": "Der silberne Brieföffner",
+      "text": "Er liegt zwischen zwölf Fischmessern, als wäre er das dreizehnte. Er glänzt mehr als alle anderen. Es ist das einzige Stück, das Pell gestern Nacht poliert hat."
+     },
+     {
+      "was": "ring",
+      "x": 80,
+      "y": 70,
+      "gross": 1.2,
+      "sicht": "offen",
+      "id": "ring",
+      "name": "Der Siegelring",
+      "text": "Er steckt im Fach für die Salzlöffel, in ein Stück Flanell gewickelt. Der Rabe sieht nach oben."
+     },
+     {
+      "was": "staubrand",
+      "x": 22,
+      "y": 70,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "mulde",
+      "name": "Ein Abdruck im Samt",
+      "text": "So lang wie ein Finger, mit einem kleinen Helm. Hier lag der Zinnsoldat, bis heute früh."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 80,
+      "y": 70,
+      "gross": 1.3,
+      "lose": true,
+      "ueber": "ring",
+      "farbe": "b9a58a"
+     },
+     {
+      "was": "loeffel",
+      "x": 14,
+      "y": 30,
+      "dreh": 88
+     },
+     {
+      "was": "loeffel",
+      "x": 22,
+      "y": 30,
+      "dreh": 88
+     },
+     {
+      "was": "loeffel",
+      "x": 30,
+      "y": 30,
+      "dreh": 88,
+      "text": "Suppenlöffel. Sie sind stumpf. Sie waren nicht dran."
+     },
+     {
+      "was": "nadel",
+      "x": 60,
+      "y": 80,
+      "dreh": 40,
+      "text": "Eine Nähnadel. Damit stopft er seine Handschuhe."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tagesplan",
+   "art": "reihe",
+   "titel": "Der wahre Mittwoch",
+   "text": [
+    "Was tat Pell wirklich, und wann? Bring die Zeilen in die richtige Reihenfolge."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.",
+    "Zwölf Löffel bereitlegen. Nicht polieren.",
+    "Mit dem Schlüsselring durch die Halle. Leise.",
+    "Zum Donner bei Seiner Lordschaft.",
+    "Alle Lampen anzünden. Eine nicht.",
+    "Silber zu Silber legen.",
+    "Ihn vor das Feuer betten. Das Kissen aufschütteln.",
+    "Anklopfen. Zweimal."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "rm_alte_handschuhe",
+    "f_wachs_tisch"
+   ],
+   "zeilen": [
+    "Ein gelber Krümel auf dem Schreibtisch und gelbe Krümel in den Nähten. Beide riechen nach Honig.",
+    "Diese Handschuhe lagen gestern Nacht auf Lord Edmunds Tisch."
+   ],
+   "gibt": [
+    "rm_honig"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_katze",
+   "text": "Die Katze hat einen blauen Bart. Woher?",
+   "hilfen": [
+    "Sieh dir die Katze an der Treppe an. Und den Boden um sie herum.",
+    "Die Pfoten führen durch die Küche in den Vorratskeller, zu den Kisten ganz hinten."
+   ],
+   "fertig": [
+    "f_blaue_milch"
+   ]
+  },
+  {
+   "id": "z_handschuhe",
+   "text": "Sieh dir an, was in der Milch liegt.",
+   "hilfen": [
+    "Fisch sie heraus und nimm die Lupe."
+   ],
+   "wenn": [
+    "f_blaue_milch"
+   ],
+   "fertig": [
+    "rm_alte_handschuhe"
+   ]
+  },
+  {
+   "id": "z_tuch",
+   "text": "Das nasse Taschentuch hast du auf den Schreibtisch gelegt. Sieh nach, ob es noch da ist.",
+   "hilfen": [
+    "Es ist noch da. Aber es hat sich verändert."
+   ],
+   "fertig": [
+    "rm_tuch"
+   ]
+  },
+  {
+   "id": "z_runde",
+   "text": "Das Geschirr ist fertig. Folge Pell auf seiner Runde.",
+   "hilfen": [
+    "Er geht aus dem Speisesaal in die Halle. Fang an der Flügeltür an.",
+    "Danach sieh dir im Arbeitszimmer den Kaminsims an. Zähle."
+   ],
+   "wenn": [
+    "ereignis:e_runde"
+   ],
+   "fertig": [
+    "rm_soldat_zurueck"
+   ]
+  },
+  {
+   "id": "z_kasten",
+   "text": "„Silber gehört zu Silber.“ Öffne den Silberkasten.",
+   "hilfen": [
+    "Der flache Kasten steht im Geschirrschrank im Speisesaal.",
+    "Lies zuerst die Liste im Deckel des Schranks. Dann öffne das Schloss, und dann zähle die Klingen."
+   ],
+   "wenn": [
+    "rm_soldat_zurueck"
+   ],
+   "fertig": [
+    "rm_ring",
+    "rm_oeffner"
+   ]
+  },
+  {
+   "id": "z_plan",
+   "text": "Schreib Pells wahren Tagesplan.",
+   "hilfen": [
+    "Der falsche hängt noch an der Garderobe."
+   ],
+   "wenn": [
+    "rm_ring",
+    "rm_oeffner"
+   ],
+   "fertig": [
+    "rm_wahrer_plan"
+   ]
+  },
+  {
+   "id": "z_pell",
+   "text": "Pell sitzt im Garten auf der Bank. Setz dich zu ihm.",
+   "hilfen": [
+    "Die Bank steht am Ende des Weges, dem Portal gegenüber.",
+    "Er sagt jetzt nur noch halbe Sätze. Leg ihm die andere Hälfte hin: die Handschuhe, das Silber, den Soldaten und die blauen Finger."
+   ],
+   "wenn": [
+    "rm_wahrer_plan"
+   ],
+   "fertig": [
+    "verhoer:v_gestaendnis"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib den Bericht für die Polizei.",
+   "hilfen": [
+    "Konstabler Pim wartet. Er hat seinen Bleistift vergessen."
+   ],
+   "wenn": [
+    "ereignis:e_kahn"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "fridge_22_1",
+   "zeilen": [
+    "Auf einem Teller liegt ein halber Hering. Daneben steht: „Beweismittel. Nicht füttern.“ Die Katze war schon da."
+   ]
+  },
+  {
+   "id": "cabinet_9_8",
+   "zeilen": [
+    "Tischdecken, der Größe nach. Ganz oben liegt ein Buch: „Gutes Benehmen in dreißig Lektionen.“ Lektion eins fehlt. Pell hat sie abgeschrieben und danebengelegt."
+   ]
+  },
+  {
+   "id": "stove_18_1",
+   "zeilen": [
+    "Im Ofen ist ein Kuchen. Er ist nicht zusammengefallen. Mrs Hobbs wird es ihm übel nehmen."
+   ]
+  },
+  {
+   "id": "bookshelf_14_1",
+   "zeilen": [
+    "Dreißig Kladden, eine für jedes Jahr. Auf den Rücken steht „Wetter“. Drinnen steht jeden Tag nur ein Wort. „Regen.“ Am dritten Mai achtzehnhunderteinundsechzig steht: „Sonne.“"
+   ]
+  },
+  {
+   "id": "clock_15_8",
+   "zeilen": [
+    "Im Uhrenkasten hängt ein kleiner Schraubenschlüssel an einer Schnur. Auf dem Anhänger steht: „Falls ich einmal nicht da bin. P.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_halb",
+   "zeilen": [
+    "Julian ist in die Küche gegangen. Er trocknet ab. Er pfeift sogar dabei, und du wünschst dir, er würde es lassen."
+   ],
+   "wenn": [
+    "!g_rm_julian_ganz"
+   ],
+   "personen": {
+    "neffe": [
+     21.5,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "e_ganz",
+   "zeilen": [
+    "Julian sitzt neben der Katze auf der Treppe. Er sieht zur Küchentür. Er steht auf. Er setzt sich wieder."
+   ],
+   "wenn": [
+    "g_rm_julian_ganz"
+   ]
+  },
+  {
+   "id": "e_runde",
+   "zeilen": [
+    "In der Küche klappert nichts mehr. Neun Tassen hängen an neun Haken. Pell legt das Tuch zusammen, zieht die Weste gerade und geht.",
+    "Er macht seine Runde. Er macht sie jeden Tag um diese Zeit. Heute geht er sie so langsam, als müsste er sie auswendig lernen."
+   ],
+   "wenn": [
+    "rm_alte_handschuhe",
+    "rm_tuch"
+   ],
+   "titel": "Es ist still geworden",
+   "personen": {
+    "butler": "an_den_leuchtern"
+   }
+  },
+  {
+   "id": "e_bank",
+   "zeilen": [
+    "Pell geht durch das Portal hinaus. Am Ende des Weges steht eine Bank. Er hat sie dreißig Jahre lang abgewischt. Jetzt setzt er sich darauf.",
+    "Silas setzt sich daneben. Sie sehen beide geradeaus."
+   ],
+   "wenn": [
+    "rm_soldat_zurueck"
+   ],
+   "personen": {
+    "butler": [
+     14.5,
+     19.4
+    ],
+    "gaertner": [
+     15.6,
+     19.4
+    ]
+   }
+  },
+  {
+   "id": "e_wahl",
+   "zeilen": [
+    "Vom Wasser her ruft jemand. Die sechste Kerbe ist frei, und dahinter schaukelt ein Kahn.",
+    "Pell steht auf und wischt mit dem Ärmel über die Stelle, an der er gesessen hat.",
+    {
+     "wer": "butler",
+     "text": "Darf ich Sie um etwas bitten? Sagen Sie den anderen nicht, wofür ich mich gehalten habe. Er wollte es nicht. Es steht ja da."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_gestaendnis"
+   ],
+   "titel": "Eine Bitte",
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "versprechen",
+      "text": "Ich sage es niemandem.",
+      "zeilen": [
+       "Er atmet aus. Zum ersten Mal sieht er aus wie vierundvierzig und nicht wie hundert.",
+       {
+        "wer": "butler",
+        "text": "Ich danke Ihnen."
+       },
+       "Du hast gerade beschlossen, etwas wegzulassen. Es fühlt sich richtig an. Das macht dir mehr Sorgen, als wenn es sich falsch anfühlte."
+      ],
+      "gibt": [
+       "g_rm_pell_versprochen"
+      ]
+     },
+     {
+      "id": "offen",
+      "text": "Nein. In diesem Haus wurde genug verschwiegen.",
+      "zeilen": [
+       "Er denkt darüber nach, so gründlich wie über einen Fleck.",
+       {
+        "wer": "butler",
+        "text": "Dann sagen Sie es bitte höflich."
+       }
+      ],
+      "gibt": [
+       "g_rm_pell_offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_kahn",
+   "zeilen": [
+    "Es klopft am Portal. Pell ist vor allen anderen da. Er öffnet, wie er es immer getan hat.",
+    "Draußen steht ein sehr junger Polizist mit sehr nassen Socken. Die Stiefel hält er in der Hand.",
+    {
+     "wer": "konstabler",
+     "text": "Pim. Konstabler Pim. Ich soll hier jemanden abholen. Es ist mein erstes Mal. Sind Sie der Hausherr?"
+    },
+    "Es wird sehr still in der Halle.",
+    {
+     "wer": "butler",
+     "text": "Nein. Ich bin der, den Sie abholen. Darf ich Ihnen die Stiefel abnehmen?"
+    },
+    "Er stellt sie ans Feuer. Dann gibt er Tilly die Schlüssel. Er zeigt ihr den kleinen, der klemmt. Sie nickt siebenmal.",
+    "Zuletzt zieht er die Handschuhe aus. Er faltet sie, Kante auf Kante, und legt sie auf den Hallentisch.",
+    "Niemand hat je seine Hände gesehen. Es sind ganz gewöhnliche Hände. Die Finger der linken sind blau."
+   ],
+   "wenn": [
+    "wahl:e_wahl=versprechen|wahl:e_wahl=offen"
+   ],
+   "titel": "Zwölf Uhr",
+   "zu": "am_treppenaufgang",
+   "personen": {
+    "konstabler": "vor_dem_portal",
+    "butler": [
+     15.5,
+     12.5
+    ],
+    "zofe": [
+     14.5,
+     11.5
+    ],
+    "neffe": [
+     12.5,
+     11.5
+    ],
+    "witwe": [
+     11.5,
+     10.5
+    ],
+    "koechin": [
+     17.5,
+     12.5
+    ],
+    "aerztin": "an_der_standuhr",
+    "anwalt": [
+     13.5,
+     9.5
+    ],
+    "gaertner": "am_laeufer"
+   }
+  },
+  {
+   "id": "e_offen",
+   "zeilen": [
+    "Du sagst es, und du sagst es höflich. Pell war sein Sohn. Er hat dreißig Jahre darauf gewartet, dass es jemand ausspricht.",
+    {
+     "wer": "neffe",
+     "text": "Er hat Edmunds Ohren. Das hat doch jeder gesehen. Oder?"
+    },
+    "Niemand hatte es gesehen. Nur Doktor Marsh, und die sieht auf ihre Schuhe.",
+    "Julian geht zu Pell. Er weiß nicht, was er mit seinen Armen machen soll. Am Ende bindet er ihm die Schuhe."
+   ],
+   "wenn": [
+    "ereignis:e_kahn",
+    "wahl:e_wahl=offen"
+   ]
+  },
+  {
+   "id": "e_still",
+   "zeilen": [
+    {
+     "wer": "neffe",
+     "text": "Aber warum? Er hat ihm doch nichts getan! Warum?"
+    },
+    "Alle sehen dich an. Du siehst auf deine Schuhe.",
+    {
+     "wer": "ich",
+     "text": "Er hat es mir gesagt. Mehr darf ich nicht sagen."
+    },
+    "Julian geht zu Pell und bindet ihm die Schuhe. Es ist das Einzige, was ihm einfällt."
+   ],
+   "wenn": [
+    "ereignis:e_kahn",
+    "wahl:e_wahl=versprechen"
+   ]
+  },
+  {
+   "id": "e_ende",
+   "zeilen": [
+    "Alle gehen mit bis zum Wasser. Niemand hat sie darum gebeten. Sie stehen in einer Reihe, wie sonst, wenn Gäste kommen.",
+    "Pell geht die Reihe entlang. Bei Mrs Hobbs bleibt er stehen.",
+    {
+     "wer": "butler",
+     "text": "Der dreizehnte März. Ich habe Silas gesagt, wo die Äpfel liegen."
+    },
+    "Mrs Hobbs kann nichts sagen. Es ist das zweite Mal heute."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "zu": "vor_dem_portal",
+   "personen": {
+    "butler": null,
+    "konstabler": null,
+    "gaertner": null,
+    "koechin": "bei_koechin",
+    "neffe": "am_kartentisch",
+    "witwe": "bei_witwe",
+    "zofe": "bei_zofe",
+    "aerztin": "bei_aerztin",
+    "anwalt": "am_lesesessel"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Bericht an die Polizei",
+  "saetze": [
+   "Lord Edmund Ravensmoor starb am Mittwoch um zehn nach elf durch {wer}.",
+   "Es geschah mit {womit}. Es lag poliert zwischen {wo}.",
+   "Tinte, Tee und Wachs klebten an {spur}.",
+   "Der Ring fehlte, weil ohne ihn {ring}.",
+   "Gefragt hat Pell nur einmal. Die Antwort war {antwort}."
+  ],
+  "hilfen": [
+   "Der Silberkasten, die blaue Milch und das, was Pell auf der Bank gesagt hat.",
+   "Lord Edmund sagte immer dasselbe Wort."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "personen",
+    "wort": 1
+   },
+   "womit": {
+    "liste": "dinge",
+    "wort": 2
+   },
+   "spur": {
+    "liste": "dinge",
+    "wort": 0
+   },
+   "wo": {
+    "liste": "orte",
+    "wort": 1
+   },
+   "ring": {
+    "liste": "saetze",
+    "wort": 0
+   },
+   "antwort": {
+    "liste": "saetze",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "personen": [
+    {
+     "text": "den Butler Silas"
+    },
+    {
+     "text": "den Butler Pell"
+    },
+    {
+     "text": "die Katze"
+    }
+   ],
+   "dinge": [
+    {
+     "text": "einem alten Paar Handschuhe"
+    },
+    {
+     "text": "einer Tortenschaufel"
+    },
+    {
+     "text": "dem silbernen Brieföffner"
+    }
+   ],
+   "orte": [
+    {
+     "text": "den Gurkengläsern"
+    },
+    {
+     "text": "den Fischmessern"
+    }
+   ],
+   "saetze": [
+    {
+     "text": "auf Ravensmoor kein Papier gilt"
+    },
+    {
+     "text": "die Suppe kalt wird"
+    },
+    {
+     "text": "„morgen“"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_kahn"
+  ],
+  "gibt": [
+   "g_rm_pell_ueberfuehrt"
+  ]
+ }
+}
