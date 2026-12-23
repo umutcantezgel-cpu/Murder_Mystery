@@ -1429,5 +1429,10 @@
   "platten_leer": "Still sealed",
   "platten_laeuft": "now playing",
   "aussage_hoeren": "Listen to the statement",
-  "aussage_halt": "Stop"
+  "aussage_halt": "Stop",
+  "recht_titel": "Privacy and legal notice",
+  "recht_lizenzen": "Licences",
+  "online_einladung_teilen": "Share invitation",
+  "online_einladung_betreff": "Invitation to a murder mystery evening",
+  "online_einladung_text": "Come to our murder mystery evening! Open the link and you're in. There is nothing to install.\n{link}\nRoom code: {code}"
 }

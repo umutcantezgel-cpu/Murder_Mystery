@@ -1879,6 +1879,12 @@ class LEn extends L {
   String get detektei_beitreten => 'Join';
 
   @override
+  String get recht_titel => 'Privacy and legal notice';
+
+  @override
+  String get recht_lizenzen => 'Licences';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Join an evening with a room code or QR code.';
 
@@ -2677,6 +2683,18 @@ class LEn extends L {
 
   @override
   String get online_link_kopieren => 'Copy link';
+
+  @override
+  String get online_einladung_teilen => 'Share invitation';
+
+  @override
+  String get online_einladung_betreff =>
+      'Invitation to a murder mystery evening';
+
+  @override
+  String online_einladung_text(String link, String code) {
+    return 'Come to our murder mystery evening! Open the link and you\'re in. There is nothing to install.\n$link\nRoom code: $code';
+  }
 
   @override
   String get online_kopiert => 'Copied';
