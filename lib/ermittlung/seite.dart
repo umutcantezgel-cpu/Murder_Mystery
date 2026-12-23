@@ -12,6 +12,7 @@ import '../game/game_view.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
+import '../handgriffe/handgriff_szene.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
@@ -53,9 +54,9 @@ class _ErmittlungSeiteState extends State<ErmittlungSeite> {
         builder: (context, snap) => switch (snap.data) {
           final g? => _Spiel(g),
           null => MRahmen(
-              aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
-              child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
-            ),
+            aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
+            child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
+          ),
         },
       ),
     );
@@ -196,15 +197,24 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
       if (umzug) _schliesse();
-      return _zeige(_stand.geschieht(e), titel: e.titel, danach: () {
-        if (e.zu case final zu?) _karte.versetze(zu);
-      });
+      return _zeige(
+        _stand.geschieht(e),
+        titel: e.titel,
+        danach: () {
+          if (e.zu case final zu?) _karte.versetze(zu);
+        },
+      );
     }
     if (_stand.offeneWahl case final e?) {
-      _oeffne(() => WahlFenster(wahl: e.wahl!, onWahl: (o) {
+      _oeffne(
+        () => WahlFenster(
+          wahl: e.wahl!,
+          onWahl: (o) {
             _schliesse();
             _zeige(_stand.waehle(e, o));
-          }));
+          },
+        ),
+      );
       return;
     }
     if (_stand.zuEnde && !_fertig) {
@@ -284,31 +294,39 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (r == null || !frei || _stand.raetselGeloest(r)) return _zeige(_stand.greife(s, h));
     final raetsel = _k.raetselVon[r]!;
     final zurueck = _fenster;
-    _oeffne(klang: Kapitelszene.raetsel, () => RaetselFenster(
-          key: ValueKey('raetsel-$r'),
-          stand: _stand,
-          raetsel: raetsel,
-          onZu: () => _oeffne(zurueck!),
-          onGeloest: () {
-            final a = _stand.loese(raetsel);
-            final b = _stand.greife(s, h);
-            _oeffne(zurueck!);
-            _zeige((zeilen: [...a.zeilen, ...b.zeilen], neu: [...a.neu, ...b.neu]));
-          },
-        ));
+    void zu() => _oeffne(zurueck!);
+    void geloest([Set<String> gefunden = const {}]) {
+      final a = _stand.loese(raetsel, gefunden: gefunden);
+      final b = _stand.greife(s, h);
+      zu();
+      _zeige((zeilen: [...a.zeilen, ...b.zeilen], neu: [...a.neu, ...b.neu]));
+    }
+
+    _oeffne(
+      klang: Kapitelszene.raetsel,
+      () => raetsel.art == RaetselArt.handgriff
+          ? ColoredBox(
+              key: ValueKey('handgriff-$r'),
+              color: MFarben.von(context).grund,
+              child: HandgriffSzene(
+                szene: raetsel.daten['szene'] as Json,
+                onZurueck: zu,
+                onFertig: (e) {
+                  if (e.guete < 2) _stand.fehler++;
+                  geloest(e.gefunden);
+                },
+              ),
+            )
+          : RaetselFenster(key: ValueKey('raetsel-$r'), stand: _stand, raetsel: raetsel, onZu: zu, onGeloest: geloest),
+    );
   }
 
   void _person(String p) {
     _spricht = p;
-    void fenster() => _oeffne(klang: Kapitelszene.gespraech, () => GespraechsFenster(
-          stand: _stand,
-          person: p,
-          sprecher: _sprecher(p)!,
-          onZu: _zu,
-          onThema: (t) => _zeige(_stand.frage(t)),
-          onZeigen: () => _vorlegen(p),
-          onVerhoer: (v) => _verhoer(v),
-        ));
+    void fenster() => _oeffne(
+      klang: Kapitelszene.gespraech,
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t)), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
+    );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);
   }
@@ -318,17 +336,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final zurueck = _fenster!;
     final (klang, druck) = (_klang, _druck);
     void wieder() => _oeffne(zurueck, klang: klang, druck: druck);
-    _oeffne(klang: klang, druck: druck, () => NotizbuchFenster(
-          key: const ValueKey('vorlegen'),
-          stand: _stand,
-          frage: frage,
-          onErtrag: (_) {},
-          onZu: wieder,
-          onWahl: (f) {
-            wieder();
-            dann(f);
-          },
-        ));
+    _oeffne(
+      klang: klang,
+      druck: druck,
+      () => NotizbuchFenster(
+        key: const ValueKey('vorlegen'),
+        stand: _stand,
+        frage: frage,
+        onErtrag: (_) {},
+        onZu: wieder,
+        onWahl: (f) {
+          wieder();
+          dann(f);
+        },
+      ),
+    );
   }
 
   void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)));
@@ -340,23 +362,30 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       return (0.15 + 0.5 * st.runde / v.runden.length + 0.4 * (1 - st.geduld / v.geduld)).clamp(0, 1);
     }
 
-    void fenster() => _oeffne(klang: Kapitelszene.verhoer, druck: druck(), () => VerhoerFenster(
-          key: ValueKey('verhoer-${v.id}-${_stand.verhoerStand(v).runde}'),
-          stand: _stand,
-          verhoer: v,
-          sprecher: _sprecher(v.person)!,
-          onZu: () => _person(v.person),
-          onNachhaken: (i) => _zeige(_stand.nachhaken(v, i)),
-          onWidersprechen: (i) => _waehleFakt(v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text, (f) {
-            final e = _stand.widersprich(v, i, f);
-            if (e.gebrochen) Kapitelton.treffer();
-            if (!e.fertig) setState(() => _druck = druck());
-            if (e.fertig) _person(v.person);
-            _zeige(e.ertrag, danach: () {
+    void fenster() => _oeffne(
+      klang: Kapitelszene.verhoer,
+      druck: druck(),
+      () => VerhoerFenster(
+        key: ValueKey('verhoer-${v.id}-${_stand.verhoerStand(v).runde}'),
+        stand: _stand,
+        verhoer: v,
+        sprecher: _sprecher(v.person)!,
+        onZu: () => _person(v.person),
+        onNachhaken: (i) => _zeige(_stand.nachhaken(v, i)),
+        onWidersprechen: (i) => _waehleFakt(v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text, (f) {
+          final e = _stand.widersprich(v, i, f);
+          if (e.gebrochen) Kapitelton.treffer();
+          if (!e.fertig) setState(() => _druck = druck());
+          if (e.fertig) _person(v.person);
+          _zeige(
+            e.ertrag,
+            danach: () {
               if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
-            });
-          }),
-        ));
+            },
+          );
+        }),
+      ),
+    );
     _auftakt(v, fenster);
   }
 
@@ -367,30 +396,52 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _bericht() => _oeffne(() => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
-        final hier = _karte.raumHier;
-        final leute = <String, List<String>>{};
-        final offen = <String>{};
-        _stand.personen.forEach((p, o) {
-          final r = _karte.raumVon(o);
-          if (r == null) return;
-          (leute[r] ??= []).add(_sprecher(p)?.name ?? p);
-          if (_stand.hatNeues(p)) offen.add(r);
-        });
-        for (final s in _stand.stellen) {
-          if (_stand.offen(s)) if (_karte.raumVon(s.platz) case final r?) offen.add(r);
-        }
-        return OrteFenster(
-          onZu: _zu,
-          onGeh: (r) {
-            _karte.geheIn(r);
-            _zu();
+    final hier = _karte.raumHier;
+    final leute = <String, List<String>>{};
+    final offen = <String>{};
+    _stand.personen.forEach((p, o) {
+      final r = _karte.raumVon(o);
+      if (r == null) return;
+      (leute[r] ??= []).add(_sprecher(p)?.name ?? p);
+      if (_stand.hatNeues(p)) offen.add(r);
+    });
+    // Wer nicht auf die Karte tippen kann, erreicht hier alles; sonst führt ein
+    // kurzer Weg zu allen, die man schon kennt.
+    final alles = MediaQuery.accessibleNavigationOf(context);
+    final wege = <String, List<({String name, VoidCallback los})>>{};
+    void weg(Platz o, String name, VoidCallback los) {
+      if (_karte.raumVon(o) case final r?) {
+        (wege[r] ??= []).add((
+          name: name,
+          los: () {
+            _schliesse();
+            _karte.versetze(o);
+            los();
           },
-          raeume: [
-            for (final r in _daten.kanon.graph.raeume.values)
-              if (_daten.kanon.graph.orte.values.any((o) => o.raum == r.id)) (id: r.id, name: r.anzeigename, hier: r.id == hier, leute: leute[r.id] ?? const [], offen: offen.contains(r.id)),
-          ],
-        );
-      });
+        ));
+      }
+    }
+
+    _stand.personen.forEach((p, o) {
+      if (alles || _stand.gegruesst(p)) weg(o, _sprecher(p)?.name ?? p, () => _person(p));
+    });
+    for (final s in _stand.stellen) {
+      if (_stand.offen(s)) if (_karte.raumVon(s.platz) case final r?) offen.add(r);
+      if (alles || (_stand.weiss('stelle:${s.id}') && _stand.offen(s))) weg(s.platz, s.titel, () => _stelle(s));
+    }
+    return OrteFenster(
+      onZu: _zu,
+      onGeh: (r) {
+        _karte.geheIn(r);
+        _zu();
+      },
+      raeume: [
+        for (final r in _daten.kanon.graph.raeume.values)
+          if (_daten.kanon.graph.orte.values.any((o) => o.raum == r.id))
+            (id: r.id, name: r.anzeigename, hier: r.id == hier, leute: leute[r.id] ?? const [], wege: wege[r.id] ?? const [], offen: offen.contains(r.id)),
+      ],
+    );
+  });
 
   // --- Personen ----------------------------------------------------------------
 
@@ -421,61 +472,80 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final ziel = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
     return CallbackShortcuts(
       bindings: frei
-          ? {
-              const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch,
-              const SingleActivator(LogicalKeyboardKey.keyO): _orte,
-              const SingleActivator(LogicalKeyboardKey.keyZ): _ziele,
-            }
+          ? {const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch, const SingleActivator(LogicalKeyboardKey.keyO): _orte, const SingleActivator(LogicalKeyboardKey.keyZ): _ziele}
           : const {},
-      child: Stack(children: [
-        Positioned.fill(
-          child: GameView(
-            session: _karte,
-            fokus: _fokus,
-            steuerung: frei,
-            kameraPassend: true,
-            sichtRand: SzenenRand(oben: rand.top + 72, unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)), rechts: breit && _fenster != null && szene == null ? 560 : 0),
-            umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
-          ),
-        ),
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(MMass.s8),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _raus),
-                const SizedBox(width: MMass.s8),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: ziel == null && !_stand.berichtOffen
-                        ? const SizedBox.shrink()
-                        : ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 520),
-                            child: _stand.berichtOffen
-                                ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: frei ? _bericht : null)
-                                : _ZielZettel(ziel!.text, onTap: frei ? _ziele : null),
-                          ),
-                  ),
-                ),
-                const SizedBox(width: MMass.s8),
-                _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, zahl: _stand.ungelesen, onTap: frei ? _notizbuch : null),
-                const SizedBox(width: MMass.s8),
-                _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, onTap: frei ? _orte : null),
-              ]),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: GameView(
+              session: _karte,
+              fokus: _fokus,
+              steuerung: frei,
+              kameraPassend: true,
+              sichtRand: SzenenRand(
+                oben: rand.top + 72,
+                unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
+                rechts: breit && _fenster != null && szene == null ? 560 : 0,
+              ),
+              umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
             ),
           ),
-        ),
-        if (!frei) const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0x55000000)))),
-        if (_fenster case final w? when szene == null) Positioned.fill(child: w()),
-        if (szene != null)
-          Positioned.fill(
-            child: Lesung(key: ValueKey('szene-$_szenenNr'), titel: szene.titel, zeilen: szene.zeilen, neu: szene.neu, stimme: _stimme, kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id), sprecher: _sprecher, ich: _ich, onFertig: _szeneFertig),
-          ),
-      ]),
+          if (_stand.weiss('m_vorspann'))
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(MMass.s8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _raus),
+                      const SizedBox(width: MMass.s8),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.topLeft,
+                          child: ziel == null && !_stand.berichtOffen
+                              ? const SizedBox.shrink()
+                              : ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: 520),
+                                  child: _stand.berichtOffen
+                                      ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: frei ? _bericht : null)
+                                      : _ZielZettel(ziel!.text, onTap: frei ? _ziele : null),
+                                ),
+                        ),
+                      ),
+                      const SizedBox(width: MMass.s8),
+                      _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, zahl: _stand.ungelesen, onTap: frei ? _notizbuch : null),
+                      const SizedBox(width: MMass.s8),
+                      _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, onTap: frei ? _orte : null),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          if (!frei)
+            const Positioned.fill(
+              child: IgnorePointer(child: ColoredBox(color: Color(0x55000000))),
+            ),
+          if (_fenster case final w? when szene == null) Positioned.fill(child: w()),
+          if (szene != null)
+            Positioned.fill(
+              child: Lesung(
+                key: ValueKey('szene-$_szenenNr'),
+                titel: szene.titel,
+                zeilen: szene.zeilen,
+                neu: szene.neu,
+                stimme: _stimme,
+                kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id),
+                sprecher: _sprecher,
+                ich: _ich,
+                onFertig: _szeneFertig,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -523,7 +593,10 @@ class _ZielZettel extends StatelessWidget {
     final f = MFarben.von(context);
     return Material(
       color: f.flaeche.withValues(alpha: 0.92),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(MMass.r10), side: BorderSide(color: f.linieStark)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(MMass.r10),
+        side: BorderSide(color: f.linieStark),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -531,11 +604,16 @@ class _ZielZettel extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.flag_outlined, size: 20, color: f.akzentHell),
-              const SizedBox(width: MMass.s8),
-              Flexible(child: Text(text, style: MSchrift.von(context).text.copyWith(fontSize: 15), maxLines: 3, overflow: TextOverflow.ellipsis)),
-            ]),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.flag_outlined, size: 20, color: f.akzentHell),
+                const SizedBox(width: MMass.s8),
+                Flexible(
+                  child: Text(text, style: MSchrift.von(context).text.copyWith(fontSize: 15), maxLines: 3, overflow: TextOverflow.ellipsis),
+                ),
+              ],
+            ),
           ),
         ),
       ),

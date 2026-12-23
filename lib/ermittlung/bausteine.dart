@@ -317,7 +317,8 @@ class _LesungState extends State<Lesung> {
                       bottom: breit ? MMass.s16 : null,
                       child: AnimatedSwitcher(
                         duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 200),
-                        child: MPortrait(key: ValueKey(jetzt!.wer), look: wer.look, groesse: bild),
+                        // Das Nachtradio ist nur eine Stimme: Es zeigt sein Zeichen.
+                        child: jetzt!.wer == 'nachtradio' ? EulenZeichen(key: const ValueKey('nachtradio'), groesse: bild) : MPortrait(key: ValueKey(jetzt.wer), look: wer.look, groesse: bild),
                       ),
                     ),
                 ],

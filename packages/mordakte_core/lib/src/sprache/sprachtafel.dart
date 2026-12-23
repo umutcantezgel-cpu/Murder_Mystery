@@ -5,6 +5,9 @@
 /// ersetzt. Fehlt eine Zeile, etwa weil sich der deutsche Text geändert hat, bleibt dort Deutsch stehen.
 library;
 
+/// Eigene Schauplätze der Ermittlungen: aufgebaut wie eine Akte.
+const _orte = 'content/ermittlung/orte/';
+
 /// Felder, die Text für Menschen tragen (`content/sprachen/felder.json`).
 class Sprachfelder {
   static const format = 'sprachfelder/1';
@@ -34,7 +37,7 @@ class Sprachfelder {
   /// Die Textfelder der Datei [pfad]; `null`: Jedes Feld kann Text tragen. So ist es im Kammerspiel,
   /// dessen Beschriftungen ihren Schlüssel als Feldnamen haben, und in den Kapiteln der Ermittlungen.
   Set<String>? fuer(String pfad) {
-    if (pfad.startsWith('content/kammerspiel/') || pfad.startsWith('content/ermittlung/')) return null;
+    if (pfad.startsWith('content/kammerspiel/') || pfad.startsWith('content/ermittlung/') && !pfad.startsWith(_orte)) return null;
     final gesperrt = {for (final e in ausnahmen.entries) if (pfad.startsWith(e.key)) ...e.value};
     return gesperrt.isEmpty ? felder : felder.difference(gesperrt);
   }
@@ -53,6 +56,9 @@ class Sprachtafel {
   /// Neben dem übersetzten `name` eines Möbels steht hier sein deutscher Name:
   /// Aus ihm liest die Szene, wie das Möbel aussieht.
   static const urname = 'name@de';
+
+  /// Name der Tafel der großen Geschichte, dazu ihre eigenen Schauplätze.
+  static const geschichte = 'geschichte';
 
   final Map<String, String> texte;
   const Sprachtafel(this.texte);
@@ -103,6 +109,7 @@ class Sprachtafel {
   static String? akteVon(String pfad) {
     if (pfad == 'content/party/akten.json' || pfad.startsWith('content/party/basis-ui/')) return gemeinsam;
     if (pfad.startsWith('content/tagesfall/')) return tagesfall;
+    if (pfad.startsWith(_orte)) return geschichte;
     if (_ermittlung.firstMatch(pfad) case final k?) return 'ermittlung_${k.group(1)!}';
     if (_kammer.firstMatch(pfad) case final k?) return kammer(k.group(1)!);
     final m = _akte.firstMatch(pfad);

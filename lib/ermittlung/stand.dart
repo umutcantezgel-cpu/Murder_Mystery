@@ -197,9 +197,11 @@ class ErmittlungsStand extends ChangeNotifier {
   }
 
   bool raetselGeloest(String id) => weiss('raetsel:$id');
-  Ertrag loese(Raetsel r) {
+
+  /// [r] ist gelöst; [gefunden] nennt, was bei einem Handgriff zutage kam.
+  Ertrag loese(Raetsel r, {Set<String> gefunden = const {}}) {
     _raetsel.remove(r.id);
-    return _gib(r.gibt, r.geloest, dazu: 'raetsel:${r.id}');
+    return _gib([...r.gibt, for (final f in gefunden) ...?r.funde[f]], r.geloest, dazu: 'raetsel:${r.id}');
   }
 
   /// Zwischenstand eines Rätsels, damit nichts verloren geht.

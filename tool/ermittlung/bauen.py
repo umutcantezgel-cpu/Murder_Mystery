@@ -126,6 +126,43 @@ def titel(b):
     return t[0]
 
 
+def wert(v):
+    """Wert aus einer Kopfzeile: Zahl, ja/nein oder Wort."""
+    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if '.' in v else int(v) if re.fullmatch(r'-?\d+', v) else v
+
+
+def handgriff(d, b, felder):
+    """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
+    listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen'}
+    szene = {'titel': titel(b), 'auftrag': ' '.join(b.worte_text('')), **felder}
+    funde = {}
+    if szene['auftrag'] not in d.en:
+        d.en[szene['auftrag']] = ' '.join(d.en[t] for t in b.worte_text(''))
+    for t in b.kinder:
+        zeilen = t.worte_text('')
+        if t.typ not in listen:
+            # Text mit mehreren Zeilen: `+text`, `+kopf`, `+gruss`, `+ende`, `+frage`
+            szene[t.typ] = '\n'.join(zeilen)
+            d.en[szene[t.typ]] = '\n'.join(d.en[z] for z in zeilen)
+            continue
+        e = {k: wert(v) for k, v in t.werte.items() if k != 'gibt'}
+        if t.worte:
+            e['id'] = t.id
+        if n := t.worte_text('#'):
+            e['name'] = n[0]
+        if zeilen:
+            e['text'] = zeilen[0]
+        if w := t.worte_text('-'):
+            e['worte'] = w[0]
+        if 'gibt' in t.werte:
+            funde[t.id] = liste(t.werte['gibt'])
+        szene.setdefault(listen[t.typ], []).append(e)
+    for s in szene.get('stellen', []):
+        if s['worte'] not in szene['text'] or d.en[s['worte']] not in d.en[szene['text']]:
+            raise Fehler(f'Zeile {b.nr}: „{s["worte"]}“ steht nicht wörtlich im Text')
+    return szene, funde
+
+
 def lies(d, id_):
     k = d.eins('kapitel')
     akte, nr = id_.rsplit('_', 1)
@@ -208,6 +245,11 @@ def lies(d, id_):
         for z, wer, t in b.texte:
             if z == '$':
                 r[wer] = json.loads(t)
+        if art == 'handgriff':
+            r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']})
+            r['text'] = []
+            aus['raetsel'].append(r)
+            continue
         for t in b.kinder:
             r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
         if art == 'auswahl':
@@ -310,7 +352,7 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
                     m = f'griff:{s["id"]}.{h["id"]}'
                     if m not in getan and gilt(h.get('wenn'), da) and ('braucht' not in h or h['braucht'] in da):
                         if r := h.get('raetsel'):
-                            gib(f'raetsel:{r}', raetsel[r])
+                            gib(f'raetsel:{r}', {'gibt': [*raetsel[r].get('gibt', []), *(x for l in raetsel[r].get('funde', {}).values() for x in l)]})
                         gib(m, h)
         for g in k.get('gespraeche', []):
             if plaetze.get(g['person']) is None:
@@ -430,10 +472,14 @@ def main():
     nur = sys.argv[1] if len(sys.argv) > 1 else None
     folge = json.loads((QUELLEN / 'reihenfolge.json').read_text(encoding='utf-8'))
     da = {f'{p.parent.name}_{p.stem}': p for p in QUELLEN.glob('*/[0-9][0-9].txt')}
-    for id_ in da:
-        if id_.rsplit('_', 1)[0] not in folge:
-            raise Fehler(f'{id_}: Die Akte fehlt in reihenfolge.json')
-    kapitel = sorted(da, key=lambda i: (folge.index(i.rsplit('_', 1)[0]), i))
+
+    # reihenfolge.json ist die Spielfolge: ganze Akten und dazwischen einzelne Kapitel.
+    def rang(i):
+        for name in (i, i.rsplit('_', 1)[0]):
+            if name in folge:
+                return folge.index(name), i
+        raise Fehler(f'{i}: Die Akte fehlt in reihenfolge.json')
+    kapitel = sorted(da, key=rang)
     bleibende, tafeln, schlecht = {}, {}, 0
     summe = 0
     for id_ in kapitel:
@@ -443,9 +489,11 @@ def main():
         except (Fehler, KeyError, IndexError) as e:
             raise Fehler(f'{id_}: {e!r}')
         akte = k['akte']
-        r = json.loads((WURZEL / f'content/party/{akte}/raeume.json').read_text(encoding='utf-8'))
+        # Eigene Orte der großen Geschichte (die Detektei) liegen neben den Akten.
+        ort = ZIEL / 'orte' / akte if (ZIEL / 'orte' / akte).is_dir() else WURZEL / 'content/party' / akte
+        r = json.loads((ort / 'raeume.json').read_text(encoding='utf-8'))
         orte = {o['id'] for o in r['orte']} | {e['id'] for e in r['einrichtung']}
-        figuren = json.loads((WURZEL / f'content/party/{akte}/figuren.json').read_text(encoding='utf-8'))
+        figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
         f = pruefe(k, orte, kennungen, bleibende, id_ == nur)
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
@@ -472,7 +520,7 @@ def main():
         ziel.write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     for a, t in tafeln.items():
         (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'bleibende': bleibende}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'bleibende': bleibende, 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
     sys.exit(1 if schlecht else 0)
 

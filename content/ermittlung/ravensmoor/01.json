@@ -25,7 +25,7 @@
   "Auf dem Nachttisch liegt ein kleines schwarzes Papier mit deinem Gesicht. Im Licht des nächsten Blitzes sieht es aus, als würde es zuhören."
  ],
  "personen": {
-  "butler": "vor_dem_portal",
+  "butler": "bei_butler",
   "zofe": "am_treppenaufgang",
   "edmund": "am_schreibtisch",
   "witwe": "bei_witwe",
@@ -217,6 +217,18 @@
    "titel": "Die Patience geht nicht auf",
    "text": "Auf Julians Kartentisch liegen einundfünfzig Karten. Bei den Herzen fehlt der Bube.",
    "art": "ding"
+  },
+  {
+   "id": "rm_mahnung",
+   "titel": "Der Brief von Barlow",
+   "text": "Er lag zerrissen neben dem Kamin im Salon. Julian schuldet einem Buchmacher Geld, und die Frist läuft am Freitag ab.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Morgenröte war leider wieder Letzter.",
+    "Vierzig Pfund bis Freitag.",
+    "Sonst trinke ich Tee mit Ihrem Onkel."
+   ]
   },
   {
    "id": "f_julian_kassette",
@@ -651,7 +663,22 @@
    "text": [
     "Hier ist es warm. Drei Sessel stehen im Halbkreis, und jeder zeigt genau an den anderen vorbei."
    ],
-   "handgriffe": []
+   "handgriffe": [
+    {
+     "id": "schnipsel",
+     "text": "Die Papierschnipsel neben dem Rost aufheben",
+     "zeilen": [
+      "Jemand wollte das hier verbrennen und hat danebengeworfen. Es passt zu ihm."
+     ],
+     "gibt": [
+      "rm_mahnung"
+     ],
+     "wenn": [
+      "thema:edmund_gefallen"
+     ],
+     "raetsel": "r_mahnung"
+    }
+   ]
   },
   {
    "id": "lesesessel",
@@ -1680,6 +1707,25 @@
        "text": "Der Stalljunge. Er läuft barfuß. Im Oktober! Das kann man doch nicht mit ansehen."
       }
      ]
+    },
+    {
+     "fakt": [
+      "rm_mahnung"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Ach, der gute Barlow. Er schreibt so warmherzig. Ich habe eine ganze Schublade voll."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was sagen Sie ihm am Freitag?"
+      },
+      {
+       "wer": "neffe",
+       "text": "Dass am Samstag auch ein Rennen ist."
+      }
+     ]
     }
    ],
    "nichts": [
@@ -2123,6 +2169,40 @@
     "Klick. Der Deckel springt auf, so leicht, als hätte er nur auf die richtige Frage gewartet."
    ],
    "loesung": "1861"
+  },
+  {
+   "id": "r_mahnung",
+   "art": "handgriff",
+   "titel": "Der zerrissene Brief",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der zerrissene Brief",
+    "auftrag": "Lege die Schnipsel zusammen und finde heraus, warum es eilt.",
+    "handgriff": "brief",
+    "schrift": "hand",
+    "format": "quer",
+    "teile": 8,
+    "kopf": "Barlow und Söhne, Rennwetten",
+    "text": "Lieber Mr Julian,\nMorgenröte war leider wieder Letzter.\nIch bekomme vierzig Pfund bis Freitag.\nSonst trinke ich Tee mit Ihrem Onkel.",
+    "gruss": "Ihr sehr geduldiger Barlow",
+    "stellen": [
+     {
+      "id": "frist",
+      "name": "Eine Frist",
+      "text": "Heute ist Mittwoch. Wer bis Freitag vierzig Pfund braucht, fährt auch durch den Regen.",
+      "worte": "vierzig Pfund bis Freitag"
+     },
+     {
+      "id": "onkel",
+      "name": "Eine Drohung mit Tee",
+      "text": "Julian fürchtet diese Tasse Tee offenbar mehr als das Gefängnis.",
+      "worte": "Tee mit Ihrem Onkel"
+     }
+    ]
+   },
+   "funde": {}
   },
   {
    "id": "r_tisch",

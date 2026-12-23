@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:mordakte_core/mordakte_core.dart' show Kanon;
 
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
@@ -45,6 +46,42 @@ class Ermittlungen {
       final quelle = _bleibende[f]!;
       mit[f] = (quellen[quelle] ??= await _lies(b, quelle)).faktVon[f]!;
     }
-    return (kapitel: k, daten: await PartyDaten.laden(b, fall: k.akte), mitgebracht: mit, danach: danach(id));
+    return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: danach(id));
   }
+
+  /// Schauplatz und Personen: eine Akte oder ein eigener Ort der Geschichte
+  /// (`content/ermittlung/orte/<ort>/`, etwa die Detektei).
+  static Future<PartyDaten> _ort(AssetBundle roh, String akte) async {
+    final b = inhalte(roh);
+    Future<Json> json(String pfad) async => jsonDecode(await b.loadString(pfad)) as Json;
+    final orte = (jsonDecode(await roh.loadString('content/ermittlung/index.json')) as Map)['orte'] as List? ?? const [];
+    if (!orte.contains(akte)) return PartyDaten.laden(roh, fall: akte);
+    final basis = 'content/ermittlung/orte/$akte';
+    final da = {for (final d in const ['raeume.json', 'figuren.json', 'setting.json']) d: await json('$basis/$d')};
+    // Der Kanon einer Akte kennt immer ein Opfer; hier ist es einfach die erste Person.
+    final figuren = da['figuren.json']!;
+    if (figuren['opfer'] == null) {
+      final alle = figuren['figuren'] as List;
+      da['figuren.json'] = {...figuren, 'opfer': alle.first, 'figuren': alle.sublist(1)};
+    }
+    // Ein Ort ohne Fall: keine Pfade, keine Zeitleiste, keine Beobachtungen.
+    final leer = {
+      ..._leer,
+      'wahrnehmung.json': await json('content/party/ravensmoor/wahrnehmung.json'),
+      'fall.json': {..._leer['fall.json']!, 'settingId': akte},
+    };
+    return PartyDaten.aus((d) => da[d] ?? leer[d] ?? (throw StateError('Datei fehlt: $basis/$d')), await json((da['setting.json']!['darstellung'] as Map)['vorlage'] as String),
+        fall: akte, welt: await json('$basis/welt.json'));
+  }
+
+  static final Map<String, Map<String, Object?>> _leer = {
+    for (final d in Kanon.grunddateien) d: const {},
+    'fall.json': const {'titel': '', 'untertitel': '', 'pfade': <String>[], 'kernverdaechtige': <String>[], 'simulation': false},
+    'besetzung.json': const {'reihenfolge': <String>[], 'minRollen': 0, 'maxRollen': 0},
+    'entscheidungen.json': const {'fakten': <Object?>[], 'entscheidungen': <Object?>[], 'regeln': <Object?>[]},
+    'zeitleiste.json': const {'eintraege': <Object?>[]},
+    'gegenstaende.json': const {'gegenstaende': <Object?>[]},
+    'beobachtungen.json': const {'beobachtungen': <Object?>[]},
+    'texte/index.json': const {'dateien': <Object?>[]},
+  };
 }

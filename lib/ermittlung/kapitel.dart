@@ -229,8 +229,12 @@ class Raetsel {
         text = Zeile.liste(daten['text']),
         geloest = Zeile.liste(daten['geloest']),
         hilfen = _worte(daten['hilfen']),
-        gibt = _worte(daten['gibt']);
+        gibt = _worte(daten['gibt']),
+        funde = {for (final e in ((daten['funde'] as Map?) ?? const {}).entries) e.key as String: _worte(e.value)};
   final String id, titel;
+
+  /// Bei einem Handgriff: Fund → Fakten, die er bringt.
+  final Map<String, List<String>> funde;
   final RaetselArt art;
   final Json daten;
   final List<Zeile> text, geloest;

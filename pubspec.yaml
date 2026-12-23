@@ -71,6 +71,8 @@ flutter:
     - assets/recht/
     - content/tagesfall/
     - content/ermittlung/
+    - content/ermittlung/geschichte/
+    - content/ermittlung/orte/detektei/
     - content/ermittlung/ravensmoor/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/

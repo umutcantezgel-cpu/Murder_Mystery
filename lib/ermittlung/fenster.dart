@@ -319,7 +319,7 @@ class ZieleFenster extends StatelessWidget {
 /// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt.
 class OrteFenster extends StatelessWidget {
   const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu});
-  final List<({String id, String name, bool hier, List<String> leute, bool offen})> raeume;
+  final List<({String id, String name, bool hier, List<String> leute, List<({String name, VoidCallback los})> wege, bool offen})> raeume;
   final void Function(String raum) onGeh;
   final VoidCallback onZu;
 
@@ -327,8 +327,14 @@ class OrteFenster extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, kinder: [
-      for (final r in raeume)
+      for (final r in raeume) ...[
         WahlZeile(r.name, icon: r.hier ? Icons.my_location_rounded : Icons.place_outlined, unter: r.leute.isEmpty ? null : r.leute.join(', '), neu: r.offen, gewaehlt: r.hier, onTap: r.hier ? null : () => onGeh(r.id)),
+        if (r.wege.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(left: MMass.s32, top: MMass.s4),
+            child: Wrap(spacing: MMass.s8, children: [for (final w in r.wege) MKnopf(text: w.name, art: MKnopfArt.leise, onPressed: w.los)]),
+          ),
+      ],
     ]);
   }
 }

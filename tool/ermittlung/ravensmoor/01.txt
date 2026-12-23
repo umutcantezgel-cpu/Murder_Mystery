@@ -21,7 +21,7 @@ Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schorns
 Hinter dir gurgelt der Fluss unter der Brücke. Er klingt, als hätte er heute noch etwas vor.
 = Behind you the river gurgles under the bridge. It sounds as if it still has plans for tonight.
 
-@personen butler=vor_dem_portal zofe=am_treppenaufgang edmund=am_schreibtisch witwe=bei_witwe neffe=am_kartentisch aerztin=am_chemiekasten anwalt=bei_anwalt koechin=bei_koechin gaertner=an_der_statue
+@personen butler=bei_butler zofe=am_treppenaufgang edmund=am_schreibtisch witwe=bei_witwe neffe=am_kartentisch aerztin=am_chemiekasten anwalt=bei_anwalt koechin=bei_koechin gaertner=an_der_statue
 
 // ---------------------------------------------------------------- Ziele
 
@@ -867,6 +867,65 @@ Auf Julians Kartentisch liegen einundfünfzig Karten. Bei den Herzen fehlt der B
 = The fireplace in the drawing room
 Hier ist es warm. Drei Sessel stehen im Halbkreis, und jeder zeigt genau an den anderen vorbei.
 = It is warm here. Three armchairs stand in a semicircle, each facing precisely past the others.
++griff schnipsel wenn=thema:edmund_gefallen raetsel=r_mahnung gibt=rm_mahnung
+# Die Papierschnipsel neben dem Rost aufheben
+= Pick up the scraps of paper beside the grate
+Jemand wollte das hier verbrennen und hat danebengeworfen. Es passt zu ihm.
+= Somebody wanted to burn this and missed. It suits him.
+
+@raetsel r_mahnung art=handgriff
+# Der zerrissene Brief
+= The torn letter
+Lege die Schnipsel zusammen und finde heraus, warum es eilt.
+= Put the scraps together and find out what the hurry is.
+$ handgriff: "brief"
+$ schrift: "hand"
+$ format: "quer"
+$ teile: 8
++kopf
+Barlow und Söhne, Rennwetten
+= Barlow and Sons, Racing
++text
+Lieber Mr Julian,
+= Dear Mr Julian,
+Morgenröte war leider wieder Letzter.
+= Rosy Dawn came last again, I'm afraid.
+Ich bekomme vierzig Pfund bis Freitag.
+= I am owed forty pounds by Friday.
+Sonst trinke ich Tee mit Ihrem Onkel.
+= Otherwise I shall take tea with your uncle.
++gruss
+Ihr sehr geduldiger Barlow
+= Your very patient Barlow
++stelle frist
+# Eine Frist
+= A deadline
+Heute ist Mittwoch. Wer bis Freitag vierzig Pfund braucht, fährt auch durch den Regen.
+= Today is Wednesday. Anyone who needs forty pounds by Friday will drive through the rain.
+- vierzig Pfund bis Freitag
+= forty pounds by Friday
++stelle onkel
+# Eine Drohung mit Tee
+= A threat with tea
+Julian fürchtet diese Tasse Tee offenbar mehr als das Gefängnis.
+= Julian seems to fear that cup of tea more than prison.
+- Tee mit Ihrem Onkel
+= tea with your uncle
+? Fang mit den Ecken an. Ein Tippen dreht ein Stück.
+= Start with the corners. A tap turns a piece.
+! Du streichst das Papier glatt. Vierzig Pfund. Eine goldene Uhr ist mehr wert.
+= You smooth out the paper. Forty pounds. A gold watch is worth more than that.
+@fakt rm_mahnung schrift bleibt
+# Der Brief von Barlow
+= The letter from Barlow
+Er lag zerrissen neben dem Kamin im Salon. Julian schuldet einem Buchmacher Geld, und die Frist läuft am Freitag ab.
+= It lay in pieces beside the drawing-room fireplace. Julian owes a bookmaker money, and the deadline is Friday.
+- Morgenröte war leider wieder Letzter.
+= Rosy Dawn came last again, I'm afraid.
+- Vierzig Pfund bis Freitag.
+= Forty pounds by Friday.
+- Sonst trinke ich Tee mit Ihrem Onkel.
+= Otherwise I shall take tea with your uncle.
 
 @schluss f_herzbube,f_patience gibt=f_julian_kassette
 Julians Patience fehlt der Herzbube. Der Herzbube lag in der Kassette.
@@ -920,6 +979,13 @@ ich: Wer ist der kleine Tom?
 = Who is little Tom?
 neffe: Der Stalljunge. Er läuft barfuß. Im Oktober! Das kann man doch nicht mit ansehen.
 = The stable boy. He goes barefoot. In October! One can't just stand by and watch.
++zeige rm_mahnung
+neffe: Ach, der gute Barlow. Er schreibt so warmherzig. Ich habe eine ganze Schublade voll.
+= Ah, good old Barlow. He writes so warmly. I have a whole drawer full.
+ich: Und was sagen Sie ihm am Freitag?
+= And what will you tell him on Friday?
+neffe: Dass am Samstag auch ein Rennen ist.
+= That there's another race on Saturday.
 +nichts
 neffe: Darauf würde ich nicht setzen. Und ich setze auf alles.
 = I wouldn't bet on that. And I bet on everything.

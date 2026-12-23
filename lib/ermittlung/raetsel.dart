@@ -45,7 +45,8 @@ class _RaetselFensterState extends State<RaetselFenster> {
         RaetselArt.reihe => [..._gemischt],
         RaetselArt.zuordnen || RaetselArt.gitter => List.filled(_texte('links').length, -1),
         RaetselArt.scheibe => [0],
-        RaetselArt.auswahl || RaetselArt.handgriff => [],
+        RaetselArt.auswahl => [],
+        RaetselArt.handgriff => const [],
       };
 
   void _setze(VoidCallback f) {
@@ -104,7 +105,7 @@ class _RaetselFensterState extends State<RaetselFenster> {
                       if (!_wert.remove(i)) _wert.add(i);
                     })),
             ],
-          RaetselArt.handgriff => throw UnimplementedError('Handgriff ${r.id}'),
+          RaetselArt.handgriff => const [],  // spielt in HandgriffSzene
         },
         if (_meldung case final m?) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Semantics(liveRegion: true, child: Text(m, style: s.erzaehler))),
         for (final h in r.hilfen.take(hilfen)) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(h, style: s.leise)),
