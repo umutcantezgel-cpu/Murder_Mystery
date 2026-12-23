@@ -459,6 +459,10 @@ class _Spieler {
       await _liesAus(schliessen: false);
       final satz = r.behauptungen.indexWhere((b) => b.bricht.isNotEmpty), beweis = r.behauptungen[satz].bricht.firstWhere(stand.weiss);
       final hand = find.descendant(of: find.byType(Beweishand), matching: find.byType(Scrollable));
+      // Auf langsamen Geräten kommt die Szene davor erst, wenn das Lesen schon vorbei schien.
+      for (var i = 0; i < 40 && hand.evaluate().isEmpty; i++) {
+        await _liesAus(schliessen: false);
+      }
       await _bis(hand, 'Die Hand im Verhör');
       final blatt = _hand.state<ScrollableState>(hand.first).position;
       final ziel = find.byKey(ValueKey('karte-$beweis'));
