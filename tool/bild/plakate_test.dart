@@ -8,7 +8,7 @@ import 'package:mordakte/ui/widgets/portrait.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 /// Malt die Figuren der Filmplakate, freigestellt: `build/plakate/<akte>.png` (1200 × 800).
-/// Danach `tool/bild/plakate.sh` für `assets/plakate/`. Neu laufen lassen, wenn sich die Büsten ändern.
+/// Mit `AKTE=<id>` nur eines. Danach `tool/bild/plakate.sh` für `assets/plakate/`. Neu laufen lassen, wenn sich die Büsten ändern.
 ///
 /// Auf dem Plakat stehen drei Leute der Besetzung. Die Auswahl sagt nichts über Täter.
 const _besetzung = {
@@ -33,13 +33,25 @@ const _halbdunkel = ColorFilter.matrix([
 void main() {
   test('Plakate', () async {
     Directory('build/plakate').createSync(recursive: true);
-    for (final MapEntry(key: akte, value: leute) in _besetzung.entries) {
-      final j = jsonDecode(File('content/party/$akte/figuren.json').readAsStringSync()) as Map<String, dynamic>;
+    // Die Leute der Beschattungen stehen in ihren Aufträgen, mit fertigem Aussehen.
+    final strasse = <String, LookDef>{};
+    void sammle(Object? o) {
+      if (o is List) o.forEach(sammle);
+      if (o is! Map) return;
+      if (o case {'id': final String id, 'look': final Map<String, dynamic> look}) strasse[id] = LookDef.fromJson(look);
+      o.values.forEach(sammle);
+    }
+
+    sammle(jsonDecode(File('content/beschattung/auftraege.json').readAsStringSync()));
+    final nur = Platform.environment['AKTE'];
+    for (final MapEntry(key: akte, value: leute) in {..._besetzung, 'strasse': const ['loden', 'hedwig', 'rosa']}.entries) {
+      if (nur != null && nur != akte) continue;
+      final j = akte == 'strasse' ? const {'figuren': <Map<String, dynamic>>[]} : jsonDecode(File('content/party/$akte/figuren.json').readAsStringSync()) as Map<String, dynamic>;
       final figuren = {for (final f in (j['figuren'] as List).cast<Map<String, dynamic>>()) f['id']: f};
       final rec = ui.PictureRecorder();
       final c = Canvas(rec);
       void bueste(String id, Rect r, {bool hinten = false}) {
-        final look = LookDef.fromJson(renderLook(figuren[id]!.cast<String, Object?>()));
+        final look = akte == 'strasse' ? strasse[id]! : LookDef.fromJson(renderLook(figuren[id]!.cast<String, Object?>()));
         if (hinten) c.saveLayer(null, Paint()..colorFilter = _halbdunkel);
         c.save();
         c.translate(r.left, r.top);

@@ -24,6 +24,9 @@ class RaumGraph {
   final int breite;
   final int hoehe;
 
+  /// Häuser zwischen den Gassen (nur Karten im Freien).
+  final List<BauDef> bauten;
+
   late final MapDef karte = _baueKarte();
   late final TileGrid raster = TileGrid(karte);
 
@@ -38,6 +41,7 @@ class RaumGraph {
     required this.geschlosseneNachbarn,
     required this.breite,
     required this.hoehe,
+    required this.bauten,
   });
 
   factory RaumGraph.fromJson(Map<String, Object?> j) {
@@ -59,6 +63,7 @@ class RaumGraph {
       geschlosseneNachbarn: paare(g['geschlossen']),
       breite: (raster['breite'] as num).toInt(),
       hoehe: (raster['hoehe'] as num).toInt(),
+      bauten: [for (final b in (j['bauten'] as List? ?? const [])) BauDef.fromJson((b as Map).cast<String, dynamic>())],
     );
   }
 
@@ -185,6 +190,7 @@ class RaumGraph {
       ],
       spawn: const [],
       councilRoom: raeume.keys.first,
+      bauten: bauten,
     );
   }
 }

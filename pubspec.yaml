@@ -265,6 +265,9 @@ flutter:
     - content/sprachen/en/
     - content/einsaetze/
     - content/einsaetze/en/
+    - content/beschattung/
+    - content/beschattung/en/
+    - content/beschattung/altstadt/
     - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/

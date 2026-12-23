@@ -1,0 +1,61 @@
+{
+ "settingId": "altstadt",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "markt",
+  "ermittlungsOrt": "brunnen",
+  "coordinates": {
+   "x": 21.5,
+   "y": 19.8
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "opfer": {
+  "id": "marktfrau",
+  "name": "Marktfrau",
+  "vollerName": "Marktfrau",
+  "age": 60,
+  "geschlecht": "w",
+  "roleTitle": "steht am Markt",
+  "isPotentialKiller": false,
+  "colorCode": "#8a7a5c",
+  "farbname": "Sand",
+  "ermittlungsOrt": "markt_west",
+  "motiveAndConflict": "",
+  "look": {
+   "haut": "#e8c2a4",
+   "haar": "#5a3b1e",
+   "kopf": "kopftuch",
+   "statur": "normal",
+   "schnitt": "dress"
+  }
+ },
+ "figuren": []
+}

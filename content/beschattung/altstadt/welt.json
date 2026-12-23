@@ -1,0 +1,16 @@
+{
+ "format": "welt/1",
+ "akte": "altstadt",
+ "hinweis": "Die Altstadt rund um den Markt.",
+ "aussen": [
+  "faerbergasse",
+  "domgasse",
+  "katzengasse",
+  "markt",
+  "lindenallee",
+  "park",
+  "kai",
+  "buchgasse"
+ ],
+ "kulisse": "altstadt"
+}

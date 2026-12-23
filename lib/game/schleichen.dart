@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'scene/figur_rig.dart' show fnv32;
 import 'scene/prop_painter.dart';
 
+part 'beschattung.dart';
 part 'nachtwache.dart';
 
 /// Wie ein heimlicher Gang endet.
@@ -93,6 +94,12 @@ sealed class Schleichen extends ChangeNotifier {
 
   List<SchleichFigur> get figuren;
 
+  /// Alle, deren Stelle dieser Gang bestimmt.
+  Iterable<SchleichFigur> get gefuehrte => figuren;
+
+  /// Läuft der Gang weiter, auch wenn die Seite die Eingabe sperrt?
+  bool get laeuftWeiter => false;
+
   /// Wie weit der Gang gediehen ist, und wie misstrauisch die anderen sind.
   double fortschritt = 0, argwohn = 0;
 
@@ -150,6 +157,7 @@ sealed class Schleichen extends ChangeNotifier {
   SchleichHinweis get hinweis => switch (this) {
         _ when figuren.any((f) => f.sieht > 0) => SchleichHinweis.gesehen,
         final Verfolgen v when v.kalt > 0.15 => SchleichHinweis.spurKalt,
+        final Beschattung b when b.kalt > 0.15 => SchleichHinweis.spurKalt,
         _ when leise && figuren.any((f) => f.unruhe > 0) => SchleichHinweis.gleich,
         _ when !nahGenug => SchleichHinweis.naeher,
         _ => SchleichHinweis.weiter,
@@ -222,7 +230,7 @@ sealed class Schleichen extends ChangeNotifier {
       final p = Pt((ax + ex * s).floor(), (ay + ey * s).floor());
       if (p == alt) continue;
       alt = p;
-      if (raster.blocksSight(p.x, p.y) || _tuerZu(p)) return s;
+      if (_haeltAuf(p.x, p.y) || _tuerZu(p)) return s;
       if (moebel && p != hier && _deckung.contains(p)) return s;
     }
     return d;
@@ -249,6 +257,9 @@ sealed class Schleichen extends ChangeNotifier {
     }
     return aus;
   }
+
+  /// Mauer, durch die man nicht sieht.
+  bool _haeltAuf(int x, int y) => raster.blocksSight(x, y);
 
   /// Eine geschlossene Tür, durch die gerade niemand geht. Beim Belauschen und
   /// Folgen stehen alle Türen offen.

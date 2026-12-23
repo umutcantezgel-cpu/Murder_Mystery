@@ -947,6 +947,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateHaltungen(frameDt);
     _updateTueren(dt);
     _updateDinge(dt);
+    _strasse?.zumBild = worldToScreen;
     _updateSchleichen(frameDt);
     _updateHinlenken(frameDt);
     _schrittKlang();
@@ -1521,7 +1522,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final rt = _time - 0.12;
     for (final e in _tracks.entries) {
       final isNpc = e.key.startsWith('n:');
-      final heimlich = isNpc ? _heimlich(e.key.substring(2)) : null;
+      final heimlich = isNpc ? _schleichen?.gefuehrte.where((f) => f.id == e.key.substring(2)).firstOrNull : null;
       if (heimlich != null) e.value.setze(_time, heimlich.x, heimlich.y, heimlich.blick);
       final genau = exakt && isNpc || heimlich != null;
       e.value.step(genau ? _time : rt, dt, useReportedFacing: heimlich != null || !isNpc && e.key != 'shadow', teleport: !genau);
@@ -2204,6 +2205,8 @@ class MordakteGame extends Game with KeyboardEvents {
 
     // 4a) Staub im Licht, Funken, Atem, Bodennebel
     if (_fuehrung?.bewegungReduziert != true) _renderBelebung(canvas, scene, cull, t, nacht: umgUnten);
+    final stadtnebel = _strasse != null && scene.scenario.theme.weather == 'fog';
+    if (stadtnebel) _belebung?.bodennebel(canvas, cull, scene.worldBounds, _fuehrung?.bewegungReduziert == true ? 0 : t, 0.85);
 
     // 4b) Nebel des Krieges (Partymodus), nur im Sichtbereich
     _renderNebel(canvas, scene, cull);
@@ -2215,7 +2218,8 @@ class MordakteGame extends Game with KeyboardEvents {
           ruhig: _fuehrung?.bewegungReduziert == true);
     }
 
-    if (_schleichen case final s?) {
+    final nurBild = _strasse?.nurBild ?? false;
+    if (_schleichen case final s? when !nurBild) {
       SchleichZeichen.boden(canvas, s, _time, sicht: _nebelSicht, ruhig: _ruhigeZeichen);
       for (final f in s.figuren) {
         final tr = _tracks['n:${f.id}'];
@@ -2228,7 +2232,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
 
     // 5) Über der Dunkelheit: Augen, Pings, Notsignale
-    _renderPostLight(canvas, scene, w, cv, cull);
+    if (!nurBild) _renderPostLight(canvas, scene, w, cv, cull);
     canvas.restore();
 
     // 5b) Außerhalb der Karte: Palette der Akte statt Schwarz
@@ -2238,9 +2242,10 @@ class MordakteGame extends Game with KeyboardEvents {
 
     // 6) Wetter (Bildschirm)
     _weather?.render(canvas, viewSize, t, draussen: _wetterFlaeche(scene));
+    if (stadtnebel) _renderSchleier(canvas, viewSize);
 
     // 7) Bildschirm-Overlays: Namen, Blasen, Ringe, Ziel
-    _renderOverlays(canvas, scene, w, markers);
+    if (!nurBild) _renderOverlays(canvas, scene, w, markers);
 
     // 8) Vignette + Blitz
     final vr = Rect.fromLTWH(0, 0, size.x, size.y);
@@ -2326,6 +2331,17 @@ class MordakteGame extends Game with KeyboardEvents {
       _freiluftFuer = id;
     }
     return _freiluft!;
+  }
+
+  /// Dichter Nebel in der Stadt: Um den Detektiv sieht man noch etwas, nach
+  /// außen verschwinden Häuser und Leute.
+  void _renderSchleier(Canvas canvas, Size s) {
+    final mitte = Offset(s.width / 2, s.height * _camY), r = math.max(s.width, s.height) * 0.62;
+    final f = (_ext?.licht?.tag ?? false) ? const Color(0xFFB7C1CB) : const Color(0xFF74859A);
+    canvas.drawRect(
+      Offset.zero & s,
+      Paint()..shader = Gradient.radial(mitte, r, [f.withValues(alpha: 0.1), f.withValues(alpha: 0.2), f.withValues(alpha: 0.52), f.withValues(alpha: 0.8)], const [0, 0.34, 0.68, 1]),
+    );
   }
 
   Belebung? _belebung;
@@ -2677,6 +2693,26 @@ class MordakteGame extends Game with KeyboardEvents {
 
   SchleichFigur? _heimlich(String id) => _schleichen?.figuren.where((f) => f.id == id).firstOrNull;
 
+  /// Straßenszene: Leute mit Tätigkeiten, und der Weg von der Karte ins Bild.
+  SzenenStrasse? get _strasse => session is SzenenStrasse ? session as SzenenStrasse : null;
+
+  /// Seit wann (Spielzeit) jemand auf der Straße etwas Bestimmtes tut.
+  final Map<String, (String, double)> _tutSeit = {};
+
+  (Taetigkeit, double, double, double)? _strassenTaetigkeit(String id, String? tut) {
+    final alt = _tutSeit[id];
+    if (tut == null) {
+      if (alt == null) return null;
+      // Noch kurz ausklingen lassen.
+      _tutSeit.remove(id);
+      return null;
+    }
+    if (alt?.$1 != tut) _tutSeit[id] = (tut, _time);
+    final t = _time - _tutSeit[id]!.$2, tat = Taetigkeit.values.asNameMap()[tut] ?? Taetigkeit.keine;
+    final grad = math.min(1.0, t / 0.35);
+    return (tat, grad, t, tat == Taetigkeit.reden ? grad : 0);
+  }
+
   void _updateSchleichen(double dt) {
     final sitzung = session;
     final s = sitzung is SzenenSchleichen ? (sitzung as SzenenSchleichen).schleichen : null;
@@ -2686,7 +2722,7 @@ class MordakteGame extends Game with KeyboardEvents {
       s?.helligkeit = _helligkeitBei;
     }
     _geduckt += ((s?.leise == true ? 1 : 0) - _geduckt) * math.min(1, dt * 7);
-    if (s == null || !_hasPos || _fuehrung?.eingabeGesperrt == true || s.ende != null) return;
+    if (s == null || !_hasPos || _fuehrung?.eingabeGesperrt == true && !s.laeuftWeiter || s.ende != null) return;
     s.schritt(dt, _px, _py);
     final unruhig = s is! Nachtwache && s.figuren.any((f) => f.unruhe > 0);
     if (unruhig && !_unruhig) Klang.instanz.spiele('blatt', laut: 0.35, tonhoehe: 1.3);
@@ -2997,6 +3033,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final (tat, grad, tz) = _fotoPose(id, f, Taetigkeit.hurra);
       return (tat, grad, tz, 0);
     }
+    if (_strasse case final s?) return _strassenTaetigkeit(id, move > 0.3 && s.tutGerade(id) != 'tanz' ? null : s.tutGerade(id)) ?? (Taetigkeit.keine, 0, 0, 0);
     if (move > 0.1) return (Taetigkeit.keine, 0, 0, 0);
     final gespraech = session is SzenenGespraech ? (session as SzenenGespraech).gespraechsGeste : null;
     if (gespraech != null && gespraech.npc == id) return _gespraechsTaetigkeit(id, gespraech.geste);
@@ -3464,15 +3501,28 @@ class MordakteGame extends Game with KeyboardEvents {
     final fade = math.min(1.0, _lastDt * 10);
     final cutK = math.min(1.0, _lastDt * 7);
     final room = _playerRoom;
+    // Häuser geben den Blick frei, wenn jemand Wichtiges dahinter steht.
+    final wichtig = scene.map.bauten.isEmpty
+        ? const <Offset>[]
+        : [
+            if (_hasPos) Offset(_px, _py),
+            if (session case final SzenenHausblick s) ...s.hinterHaeusern,
+          ];
+    final frei = {
+      for (final h in {for (final d in scene.drawables) ?d.haus})
+        if (wichtig.any((p) => h.verdeckt(p.dx, p.dy))) h,
+    };
     for (final d in scene.drawables) {
       if (!d.bounds.overlaps(cull)) continue;
       if (d.lowPicture != null) {
-        final want = room != null && d.backRooms.contains(room) ? 1.0 : 0.0;
+        final want = (d.haus != null ? frei.contains(d.haus) : room != null && d.backRooms.contains(room)) ? 1.0 : 0.0;
         d.cut += (want - d.cut) * cutK;
         if ((d.cut - want).abs() < 0.01) d.cut = want;
       }
       var targetAlpha = 1.0;
       if (d.tall && d.cut < 0.5 && meRect != null && d.depth > meDepth + 0.05 && d.occludes(meRect)) targetAlpha = 0.32;
+      // Auf einem Foto steht nichts halb durchsichtig da.
+      if (_strasse?.nurBild ?? false) d.alpha = targetAlpha = 1;
       d.alpha += (targetAlpha - d.alpha) * fade;
       if ((d.alpha - targetAlpha).abs() < 0.01) d.alpha = targetAlpha;
     }
@@ -3572,8 +3622,11 @@ class MordakteGame extends Game with KeyboardEvents {
       final o = Iso.toScreen(tr.x, tr.y);
       if (!cull.contains(o)) continue;
       if (_nebelSicht(tr.x, tr.y) < 0.02) continue;
+      final deutlich = _strasse?.sichtbarkeit(n.id) ?? 1;
+      if (deutlich < 0.03) continue;
+      final traegt = Last.values.asNameMap()[_strasse?.traegt(n.id)];
       final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
-      final ruhe = _ext?.ruheAnimation == true && tr.move < 0.3 ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
+      final ruhe = _ext?.ruheAnimation == true && (tr.move < 0.3 || _strasse?.tutGerade(n.id) == 'tanz') ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       final liegt = _haltungen[n.id]?.liegt ?? 0;
@@ -3583,8 +3636,12 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: tr.x + tr.y,
         rang: 2,
         feld: liegt > 0 ? feld.inflate(26) : feld,
-        malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) => _fig.standing(c, o, look,
-            hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede))),
+        malen: () {
+          if (deutlich < 1) c.saveLayer(feld.inflate(26), Paint()..color = Color.fromRGBO(0, 0, 0, deutlich));
+          Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) => _fig.standing(c, o, look,
+              hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tat == Taetigkeit.tanz ? math.min(0.28, tr.move) : tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede, traegt: traegt)));
+          if (deutlich < 1) c.restore();
+        },
       ));
     }
     // Detektive
@@ -3594,7 +3651,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (d.hidden && !isMe) continue;
       final tr = _tracks['d:${d.id}'];
       if (!isMe && tr == null) continue;
-      if (isMe && (_ext?.kamera != null || session is SzenenBuehne) && _foto == null) continue;
+      if (isMe && (_ext?.kamera != null || session is SzenenBuehne || (_strasse?.nurBild ?? false)) && _foto == null) continue;
       final x = isMe ? _px : tr!.x, y = isMe ? _py : tr!.y;
       final o = Iso.toScreen(x, y);
       if (!cull.contains(o)) continue;
@@ -3840,6 +3897,12 @@ class MordakteGame extends Game with KeyboardEvents {
       final (tat, grad, tz) = _fotoPose('detektiv', f, Taetigkeit.jubel);
       _fig.standing(c, o, look, facing: Gruppen.kamera, ruhe: _ruhigeZeichen ? 0 : _time * 1.4, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz);
       return;
+    }
+    if (isMe && move < 0.3) {
+      if (_strassenTaetigkeit('detektiv', _strasse?.detektivTut) case (final tat, final grad, final tz, _)) {
+        _fig.standing(c, o, look, facing: facing, walk: walk, moveAmt: move, ruhe: _ruhigeZeichen ? 0 : _time, taetigkeit: tat, taetigkeitsGrad: grad * (1 - move), taetigkeitsZeit: tz);
+        return;
+      }
     }
     var blick = facing;
     if (jubel > 0) {
