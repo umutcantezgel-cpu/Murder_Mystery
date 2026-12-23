@@ -997,7 +997,7 @@ class MordakteGame extends Game with KeyboardEvents {
       'keller' => 'atmo_keller',
       'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
-      'garten' || 'moor' => 'atmo_regen',
+      'garten' || 'moor' || 'kleingarten' || 'tannenhoehe' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
       _ => switch (t.weather) {
@@ -1035,7 +1035,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final wetter = _scene?.scenario.theme.weather;
     final (name, laut) = switch (boden) {
       'snow' => ('schritt_schnee', 0.35),
-      _ when aussen && wetter == 'snow' => ('schritt_schnee', 0.35),
+      _ when aussen && (_scene?.scenario.theme.verschneit ?? false) => ('schritt_schnee', 0.35),
       'grass' => ('schritt_gras', 0.35),
       'gravel' when wetter == 'dust' => ('schritt_sand', 0.35),
       'gravel' || 'asphalt' => ('schritt_kies', 0.3),
@@ -2057,7 +2057,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'moor', 'burg', 'schloss', 'gleis', 'hoehe'};
+  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'burg', 'schloss', 'gleis', 'hoehe'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
@@ -2067,6 +2067,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final faellt = _weather?.faellt ?? false;
     scene.kulisse?.meer?.brandung(c, cull, t);
     scene.kulisse?.moor?.leben(c, cull, t);
+    scene.kulisse?.sender?.leben(c, cull, t);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();
       c.clipPath(_freiluftWelt(scene));
@@ -3065,7 +3066,7 @@ class MordakteGame extends Game with KeyboardEvents {
   /// dem Boden, also unter allen Möbeln.
   void _merkeSchatten(StaticScene scene, String id, double x, double y, FigureLook look, double blick) {
     final hier = scene.map.roomAt(x.floor(), y.floor());
-    if (scene.scenario.theme.weather == 'snow' && (hier?.outdoor ?? false)) {
+    if (scene.scenario.theme.verschneit && (hier?.outdoor ?? false)) {
       _atmende.add((x: x, y: y, blick: blick, takt: fnv32(id)));
     }
     var z = _schattenRaum[id] ?? (raum: hier?.id, grad: 1.0);

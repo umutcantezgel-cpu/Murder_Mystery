@@ -31,7 +31,10 @@ class PropPainter {
   /// sonst ein Sessel.
   final String kulisse;
 
-  PropPainter(this.pal, {this.weather = 'none', this.kulisse = 'gleis'}) : _party = PartyProps(pal), _dinge = DingPainter(pal);
+  PropPainter(this.pal, {this.weather = 'none', this.schnee = false, this.kulisse = 'gleis'}) : _party = PartyProps(pal), _dinge = DingPainter(pal);
+
+  /// Draußen liegt Schnee oder Eis.
+  final bool schnee;
 
   final PartyProps _party;
   final DingPainter _dinge;
@@ -1411,7 +1414,7 @@ class PropPainter {
   }
 
   void _snowCap(IsoPen pen, double u, double v, double z, double r) {
-    if (weather != 'snow') return;
+    if (!schnee) return;
     final o = pen.p(u, v, z);
     final rad = r * IsoPen.rx;
     pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -rad * 0.45), width: rad * 1.5, height: rad * 0.7), pen.fill(withAlpha(const Color(0xFFF2F6FA), 0.9)));

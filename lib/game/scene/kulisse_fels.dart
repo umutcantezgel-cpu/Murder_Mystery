@@ -126,53 +126,66 @@ class Burgfels {
     }
   }
 
-  // --- Anstehender Fels --------------------------------------------------------
+  /// Ein Block des Burgbergs auf der Kachel ([x], [y]), nach hinten höher.
+  void block(Canvas c, int x, int y, int abstand) =>
+      maleFelsblock(c, x, y, 1.1 + 0.26 * (abstand - 1) + 0.5 * felsStreu(x ~/ 2 * 3 + 1, y ~/ 2 * 5 + 2) + 0.35 * felsStreu(x * 3 + 1, y * 5 + 2), fels, moos: true);
+}
 
-  static double _streu(int a, int b) {
-    var n = (a * 374761393 + b * 668265263) & 0x7fffffff;
-    n = ((n ^ (n >> 13)) * 1274126177) & 0x7fffffff;
-    return ((n ^ (n >> 16)) & 0xffff) / 0xffff;
-  }
+/// Fester Zufall je Stelle (0 bis 1).
+double felsStreu(int a, int b) {
+  var n = (a * 374761393 + b * 668265263) & 0x7fffffff;
+  n = ((n ^ (n >> 13)) * 1274126177) & 0x7fffffff;
+  return ((n ^ (n >> 16)) & 0xffff) / 0xffff;
+}
 
-  double _hoch(int x, int y, int abstand) => 1.1 + 0.26 * (abstand - 1) + 0.5 * _streu(x ~/ 2 * 3 + 1, y ~/ 2 * 5 + 2) + 0.35 * _streu(x * 3 + 1, y * 5 + 2);
-
-  /// Ein Block auf der Kachel ([x], [y]). Die Ecken sind verrückt, aber mit den
-  /// Nachbarn geteilt: So steht der Fels ohne Lücken.
-  void block(Canvas c, int x, int y, int abstand) {
-    Offset fuss(int i, int j) => Offset(i + (_streu(i, j) - 0.5) * 0.62, j + (_streu(j + 71, i + 13) - 0.5) * 0.62);
-    final z = _hoch(x, y, abstand);
-    final a = fuss(x, y), b = fuss(x + 1, y), d = fuss(x + 1, y + 1), e = fuss(x, y + 1);
-    double hz(int k) => z + (_streu(x * 7 + k, y * 11 + k) - 0.5) * 0.42;
-    Offset oben(Offset o, double h) => Iso.toScreen(o.dx, o.dy, h);
-    Offset unten(Offset o) => Iso.toScreen(o.dx, o.dy);
-    final ao = oben(a, hz(0)), bo = oben(b, hz(1)), dO = oben(d, hz(2)), eo = oben(e, hz(3));
-    final f = shade(fels, (_streu(x + 5, y + 9) - 0.5) * 0.16);
-    final p = Paint();
-    void flaeche(List<Offset> o, double ton) => c.drawPath(Path()..addPolygon(o, true), p..color = shade(f, ton));
-    // Süd- und Ostseite, je in zwei Flächen gebrochen.
-    final sm = Offset.lerp(eo, dO, 0.35 + 0.3 * _streu(x, y + 3))!.translate(0, 14 + 12 * _streu(x + 2, y));
-    flaeche([eo, dO, unten(d), unten(e)], -0.3);
-    flaeche([eo, dO, sm], -0.08);
-    flaeche([eo, sm, unten(e)], -0.2);
-    final om = Offset.lerp(dO, bo, 0.35 + 0.3 * _streu(x + 8, y))!.translate(0, 12 + 12 * _streu(x, y + 6));
-    flaeche([dO, bo, unten(b), unten(d)], -0.52);
-    flaeche([dO, bo, om], -0.34);
-    flaeche([dO, om, unten(d)], -0.44);
-    // Oberseite in zwei Dreiecken, dem Licht verschieden zugewandt.
-    final k = -0.02 + 0.13 * _streu(x + 31, y + 17);
-    flaeche([ao, bo, dO], k + 0.06);
-    flaeche([ao, dO, eo], k);
-    c.drawPath(
-      Path()..addPolygon([eo, dO, bo], false),
-      Paint()
-        ..color = withAlpha(shade(f, 0.6), 0.5)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.9,
-    );
-    // Moos in den feuchten Fugen.
-    if (_streu(x + 3, y + 40) > 0.7) {
-      final m = Offset.lerp(eo, dO, 0.5)!;
-      c.drawOval(Rect.fromCenter(center: m.translate(-4, -2), width: 16, height: 5), Paint()..color = withAlpha(const Color(0xFF5C7048), 0.45));
+/// Ein Felsblock der Höhe [z] auf der Kachel ([x], [y]). Die Ecken sind
+/// verrückt, aber mit den Nachbarn geteilt: So steht der Fels ohne Lücken.
+/// Mit [schichten] laufen Gesteinsbänder waagerecht durch die ganze Wand.
+void maleFelsblock(Canvas c, int x, int y, double z, Color fels, {bool moos = false, bool schichten = false}) {
+  Offset fuss(int i, int j) => Offset(i + (felsStreu(i, j) - 0.5) * 0.62, j + (felsStreu(j + 71, i + 13) - 0.5) * 0.62);
+  final a = fuss(x, y), b = fuss(x + 1, y), d = fuss(x + 1, y + 1), e = fuss(x, y + 1);
+  double hz(int k) => z + (felsStreu(x * 7 + k, y * 11 + k) - 0.5) * 0.42;
+  Offset oben(Offset o, double h) => Iso.toScreen(o.dx, o.dy, h);
+  Offset unten(Offset o) => Iso.toScreen(o.dx, o.dy);
+  final ao = oben(a, hz(0)), bo = oben(b, hz(1)), dO = oben(d, hz(2)), eo = oben(e, hz(3));
+  final f = shade(fels, (felsStreu(x + 5, y + 9) - 0.5) * 0.16);
+  final p = Paint();
+  void flaeche(List<Offset> o, double ton) => c.drawPath(Path()..addPolygon(o, true), p..color = shade(f, ton));
+  // Süd- und Ostseite, je in zwei Flächen gebrochen.
+  final sm = Offset.lerp(eo, dO, 0.35 + 0.3 * felsStreu(x, y + 3))!.translate(0, 14 + 12 * felsStreu(x + 2, y));
+  flaeche([eo, dO, unten(d), unten(e)], -0.3);
+  flaeche([eo, dO, sm], -0.08);
+  flaeche([eo, sm, unten(e)], -0.2);
+  final om = Offset.lerp(dO, bo, 0.35 + 0.3 * felsStreu(x + 8, y))!.translate(0, 12 + 12 * felsStreu(x, y + 6));
+  flaeche([dO, bo, unten(b), unten(d)], -0.52);
+  flaeche([dO, bo, om], -0.34);
+  flaeche([dO, om, unten(d)], -0.44);
+  if (schichten) {
+    c.save();
+    c.clipPath(Path()..addPolygon([eo, dO, bo, unten(b), unten(d), unten(e)], true));
+    for (var k = 0; k * 0.34 < z + 0.3; k++) {
+      final z0 = k * 0.34 + 0.1 * felsStreu(k, 5), hoch = 0.05 + 0.13 * felsStreu(k, 9);
+      c.drawPath(
+        Path()..addPolygon([oben(e, z0), oben(d, z0), oben(b, z0), oben(b, z0 + hoch), oben(d, z0 + hoch), oben(e, z0 + hoch)], true),
+        p..color = withAlpha(k.isEven ? shade(fels, 0.34) : shade(fels, -0.62), 0.3),
+      );
     }
+    c.restore();
+  }
+  // Oberseite in zwei Dreiecken, dem Licht verschieden zugewandt.
+  final k = -0.02 + 0.13 * felsStreu(x + 31, y + 17);
+  flaeche([ao, bo, dO], k + 0.06);
+  flaeche([ao, dO, eo], k);
+  c.drawPath(
+    Path()..addPolygon([eo, dO, bo], false),
+    Paint()
+      ..color = withAlpha(shade(f, 0.6), 0.5)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.9,
+  );
+  // Moos in den feuchten Fugen.
+  if (moos && felsStreu(x + 3, y + 40) > 0.7) {
+    final m = Offset.lerp(eo, dO, 0.5)!;
+    c.drawOval(Rect.fromCenter(center: m.translate(-4, -2), width: 16, height: 5), Paint()..color = withAlpha(const Color(0xFF5C7048), 0.45));
   }
 }

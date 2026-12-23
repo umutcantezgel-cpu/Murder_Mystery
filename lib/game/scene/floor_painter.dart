@@ -33,7 +33,10 @@ class FloorPainter {
   /// Wetter der Akte (`theme.weather`): Bei Schnee liegt draußen Raureif.
   final String wetter;
 
-  FloorPainter(this.pal, {this.kulisse = '', this.wetter = ''});
+  /// Draußen liegt Schnee oder Eis.
+  final bool schnee;
+
+  FloorPainter(this.pal, {this.kulisse = '', this.wetter = '', this.schnee = false});
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -130,7 +133,7 @@ class FloorPainter {
         if (p.gestalt == 'brunnen_geleucht' && g.tiles.contains(Pt(p.x, p.y))) _pflasterkreis(c, Offset(p.x + 0.5, p.y + 0.5), base, alt, rng);
       }
     }
-    if (wetter == 'snow' && g.outdoor && g.style != 'snow') _raureif(c, g, isWall, rng);
+    if (schnee && g.outdoor && g.style != 'snow') _raureif(c, g, isWall, rng);
     _ambientOcclusion(c, g, isWall, props);
     c.restore();
   }
@@ -172,6 +175,16 @@ class FloorPainter {
       final x = t.x.toDouble(), y = t.y.toDouble();
       Offset ort() => Offset(x + rng.nextDouble(), y + rng.nextDouble());
       if (rng.chance(0.85)) weicherFleck(c, ort(), 0.45 + rng.nextDouble() * 0.75, 0.2 + rng.nextDouble() * 0.3, -0.6 + rng.nextDouble() * 0.5, reif, 0.16 + rng.nextDouble() * 0.26);
+      // Eisregen: glatte, spiegelnde Platten mit hellem Rand.
+      if (wetter == 'rain' && rng.chance(0.6)) {
+        final m = ort(), l = 0.3 + rng.nextDouble() * 0.4, b = 0.16 + rng.nextDouble() * 0.16;
+        weicherFleck(c, m, l * 1.3, b * 1.4, -0.4, const Color(0xFF9CC0DA), 0.5);
+        c.drawOval(Rect.fromCenter(center: m, width: l * 1.5, height: b * 1.6), korn..color = const Color(0x33CFE6F5));
+        c.drawLine(m + Offset(-l * 0.4, -b * 0.2), m + Offset(l * 0.3, -b * 0.5), Paint()
+          ..color = withAlpha(_white, 0.6)
+          ..strokeWidth = 0.025
+          ..strokeCap = StrokeCap.round);
+      }
       for (var i = 0; i < 10; i++) {
         korn.color = withAlpha(_white, 0.2 + rng.nextDouble() * 0.4);
         c.drawCircle(ort(), 0.006 + rng.nextDouble() * 0.009, korn);

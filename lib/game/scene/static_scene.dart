@@ -157,7 +157,7 @@ class StaticScene {
   /// (0 lässt sie als Pictures, etwa für den Druck).
   factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
-    final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather), PropPainter(pal, weather: s.theme.weather, kulisse: s.theme.backdrop));
+    final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather, schnee: s.theme.verschneit), PropPainter(pal, weather: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop));
     scene._build(resolution);
     if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
     return scene;
@@ -526,7 +526,7 @@ class StaticScene {
 
   /// Mauer an einer verschneiten Außenfläche: Auf ihr liegt Schnee.
   bool _amHof(int x, int y) {
-    if (scenario.theme.weather != 'snow') return false;
+    if (!scenario.theme.verschneit) return false;
     for (final (dx, dy) in const [(0, 1), (1, 0), (1, 1)]) {
       if (map.roomAt(x + dx, y + dy)?.outdoor ?? false) return true;
     }
@@ -817,7 +817,7 @@ class StaticScene {
         g.tiles.add(Pt(x, y));
       }
     }
-    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather);
+    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
     teppiche = [for (final f in [...Becken.felder(map.props, 'rug'), ..._stubenteppiche(groups.values)]) (f, null), ..._festteppiche()];
     for (final p in map.props) {
