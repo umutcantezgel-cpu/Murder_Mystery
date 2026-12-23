@@ -661,7 +661,7 @@ class _GeschichteEingangState extends State<GeschichteEingang> {
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(g.untertitel, maxLines: 1, overflow: TextOverflow.ellipsis, style: s.marke),
+                                FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(g.untertitel, style: s.marke)),
                                 MGanzeWorte(g.titel, stil: s.titel.copyWith(fontSize: breit ? 40 : 30, height: 1.02), minimum: 18),
                                 const SizedBox(height: 2),
                                 Text(

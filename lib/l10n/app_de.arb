@@ -7261,5 +7261,9 @@
   "handgriff_tipp_scheibe_da": "So lässt es sich lesen.",
   "@handgriff_tipp_scheibe_da": {
     "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
+  },
+  "geschichte_eingang": "Die lange Geschichte",
+  "@geschichte_eingang": {
+    "description": "Startseite am PC: Knopf zu den langen Kapiteln"
   }
 }

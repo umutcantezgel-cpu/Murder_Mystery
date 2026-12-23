@@ -7719,4 +7719,7 @@ class LDe extends L {
 
   @override
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
+
+  @override
+  String get geschichte_eingang => 'Die lange Geschichte';
 }

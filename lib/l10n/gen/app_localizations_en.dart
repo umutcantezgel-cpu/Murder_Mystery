@@ -7685,4 +7685,7 @@ class LEn extends L {
 
   @override
   String get handgriff_tipp_scheibe_da => 'Now you can read it.';
+
+  @override
+  String get geschichte_eingang => 'The long story';
 }

@@ -13020,6 +13020,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'So lässt es sich lesen.'**
   String get handgriff_tipp_scheibe_da;
+
+  /// Startseite am PC: Knopf zu den langen Kapiteln
+  ///
+  /// In de, this message translates to:
+  /// **'Die lange Geschichte'**
+  String get geschichte_eingang;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

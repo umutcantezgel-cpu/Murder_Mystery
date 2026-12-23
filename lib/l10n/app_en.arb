@@ -2160,5 +2160,6 @@
   "handgriff_scheibe_hilfe": "Turn the inner disc until you can read the text.",
   "handgriff_scheibe": "Cipher disc",
   "handgriff_tipp_scheibe": "The first word begins with {buchstabe}.",
-  "handgriff_tipp_scheibe_da": "Now you can read it."
+  "handgriff_tipp_scheibe_da": "Now you can read it.",
+  "geschichte_eingang": "The long story"
 }
