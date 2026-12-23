@@ -6,11 +6,13 @@ import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
+import '../game/scene/regie_zeichen.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
 import '../l10n/gen/app_localizations_de.dart';
 import 'karten_aktion.dart';
 import 'karten_quelle.dart';
+import 'rueckblende_regie.dart';
 import 'sitzung.dart';
 
 /// Speist den vorhandenen Renderer mit der Party-Karte (F4-ORCH-01, E-030).
@@ -25,12 +27,13 @@ import 'sitzung.dart';
 /// Rückblende.
 final _de = LDe();
 
-class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGespraech {
-  PartyKartenSession(this.sitzung, {this.rueckblendeModus = false, this.zeitraffer = 25, this.zuschauer = false, super.klasse})
+class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGespraech, SzenenRegie {
+  PartyKartenSession(this.sitzung, {this.rueckblendeModus = false, this.zeitraffer = 25, bool mitRegie = false, this.zuschauer = false, super.klasse})
       : super(sitzung.daten, SitzungsKartenQuelle(sitzung)) {
     // Akten ohne Simulation erzählen ihre Rückblende nur (Text); es gibt keine Szene.
     if (rueckblendeModus && sitzung.hatRueckblende) {
-      _rb = sitzung.rueckblende;
+      final rb = _rb = sitzung.rueckblende;
+      if (mitRegie) regie = RueckblendeRegie(rb, zeitraffer: zeitraffer);
       zeit.value = _rb!.schritte.first;
     }
     sitzung.addListener(zeigeFall);
@@ -63,6 +66,15 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   Rueckblende? _rb;
   RueckblendeBild? _bild;
   double _rbSekunden = 0;
+
+  /// Zeitlupe, Kamera und Wendepunkte der Rückblende; `null`: gleichmäßiger Zeitraffer.
+  RueckblendeRegie? regie;
+
+  /// Stand der Vorführung (0 bis 1) für die Zeitleiste.
+  final ValueNotifier<double> fortschritt = ValueNotifier(0);
+
+  /// Echte Sekunden, bei denen die Vorführung nach dem letzten Sprung steht.
+  double _rbAb = 0;
 
   /// Echte Zeit seit dem Start der Rückblende: Unter Last fallen Ticks aus,
   /// der Zeitraffer folgt trotzdem der Uhr.
@@ -222,13 +234,23 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   }
 
   /// Rückblende von vorn.
-  void neuStarten() {
-    _rbSekunden = 0;
-    _uhr
-      ..reset()
-      ..start();
-    fertig.value = false;
+  void neuStarten() => springe(0);
+
+  /// Springt zum Anteil [anteil] (0 bis 1) der Vorführung; mit [halten] bleibt
+  /// das Bild stehen, bis der nächste Sprung ohne [halten] kommt.
+  void springe(double anteil, {bool halten = false}) {
+    final rb = _rb;
+    if (rb == null || entsorgt) return;
+    final gesamt = regie?.gesamt ?? rb.schritte.last.minus(rb.schritte.first) / zeitraffer;
+    _rbAb = anteil.clamp(0.0, 1.0) * gesamt - (testUhr?.call() ?? 0);
+    _uhr.reset();
+    _haelt = halten;
+    halten ? _uhr.stop() : _uhr.start();
+    if (anteil < 1) fertig.value = false;
+    zeigeWelt();
   }
+
+  bool _haelt = false;
 
   // ---------------------------------------------------------------------------
   // WeltSzene: was diese Szene zeigt
@@ -277,9 +299,11 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     final rb = _rb;
     if (rb == null) return super.figurenAnsicht();
     final dauer = rb.schritte.last.minus(rb.schritte.first).toDouble();
-    if (!_uhr.isRunning) _uhr.start();
-    final echt = testUhr?.call() ?? _uhr.elapsedMicroseconds / 1e6;
-    _rbSekunden = math.min(dauer, echt * zeitraffer);
+    if (!_uhr.isRunning && !_haelt) _uhr.start();
+    final echt = _rbAb + (testUhr?.call() ?? _uhr.elapsedMicroseconds / 1e6);
+    final r = regie;
+    _rbSekunden = math.min(dauer, r == null ? echt * zeitraffer : r.zeitZu(echt));
+    fortschritt.value = (echt / (r?.gesamt ?? dauer / zeitraffer)).clamp(0.0, 1.0);
     if (_rbSekunden >= dauer) fertig.value = true;
     // Die Uhr zeigt ganze Sekunden; die Figuren stehen auf dem Bruchteil.
     final ganz = _rbSekunden.floor();
@@ -333,6 +357,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     aktionsFehler.dispose();
     zeit.dispose();
     fertig.dispose();
+    fortschritt.dispose();
     await super.dispose();
   }
 
@@ -396,6 +421,50 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     final b = _bild;
     if (!rueckblendeModus || b == null) return null;
     final p = b.personen[_rb!.pfad];
-    return p == null ? null : Offset(p.x, p.y);
+    if (p == null) return null;
+    final ort = Offset(p.x, p.y);
+    // In der Zeitlupe stehen beide Hauptfiguren im Bild, wenn sie nah beieinander sind.
+    final o = naehe <= 0 ? null : b.personen[_opfer];
+    if (o == null) return ort;
+    final paar = Offset(o.x, o.y), weg = (paar - ort).distance;
+    return Offset.lerp(ort, paar, 0.5 * naehe * (1 - ((weg - 5) / 4).clamp(0.0, 1.0)))!;
+  }
+
+  // ---------------------------------------------------------------------------
+  // SzenenRegie: Haltung, Sprechblasen und Wucht der Rückblende
+
+  late final String? _opfer = _rb?.hervorgehoben.where((p) => p != _rb!.pfad).firstOrNull;
+
+  @override
+  double get naehe => regie?.naehe(_rbSekunden) ?? 0;
+
+  @override
+  Koerperhaltung haltungVon(String npcId) {
+    if (regie == null) return Koerperhaltung.steht;
+    final z = _bild?.personen[sitzung.daten.kanonKennung[npcId]];
+    return switch (z?.haltung) {
+      _ when z?.tempo == 'faellt' => Koerperhaltung.liegt,
+      'liegt' => Koerperhaltung.liegt,
+      'kauert' || 'sitzt' => Koerperhaltung.geduckt,
+      _ => Koerperhaltung.steht,
+    };
+  }
+
+  @override
+  Set<String> get sprechende => {for (final p in regie?.sprechende(_rbSekunden) ?? const <String>{}) ?sitzung.daten.npcKennung[p]};
+
+  @override
+  ({Offset ort, double alter, bool funken})? get wucht {
+    final r = regie, rb = _rb;
+    if (r == null || rb == null) return null;
+    final schlag = r.seit(RueckblendeMoment.schlag, _rbSekunden);
+    if (schlag != null && schlag < RegieZeichen.wuchtDauer) {
+      final p = _bild?.personen[_opfer];
+      return p == null ? null : (ort: Offset(p.x, p.y), alter: schlag, funken: false);
+    }
+    final knall = r.seit(RueckblendeMoment.stromAus, _rbSekunden);
+    final o = rb.kanon.graph.orte['hinter_theke_ost'];
+    if (knall != null && knall < RegieZeichen.wuchtDauer && o != null) return (ort: Offset(o.x, o.y), alter: knall, funken: true);
+    return null;
   }
 }

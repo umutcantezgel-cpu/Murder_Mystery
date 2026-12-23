@@ -104,6 +104,26 @@ abstract interface class SzenenWahl {
 /// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
 typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
 
+/// Haltung einer Figur in einer Vorführung.
+enum Koerperhaltung { steht, geduckt, liegt }
+
+/// Optional: Regie einer Vorführung (Rückblende im Finale). Die Kamera rückt
+/// nach [naehe] heran, Figuren ducken sich oder liegen, wer spricht, trägt
+/// eine Sprechblase, und Knall oder Schlag sind zu sehen. Nur Darstellung.
+abstract interface class SzenenRegie {
+  /// 0 Übersicht, 1 ganz nah.
+  double get naehe;
+
+  Koerperhaltung haltungVon(String npcId);
+
+  /// Figuren (Kennung im Renderer), die gerade etwas sagen.
+  Set<String> get sprechende;
+
+  /// Knall ([funken]) oder Schlag, der gerade zu sehen ist: Kachelkoordinaten
+  /// und Alter in Sekunden.
+  ({Offset ort, double alter, bool funken})? get wucht;
+}
+
 /// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
 /// umsehen oder die Ebene wechseln.
 enum Handlungsbild { sprechen, suchen, umsehen, treppe }

@@ -27,6 +27,7 @@ import 'scene/palette.dart';
 import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
+import 'scene/regie_zeichen.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
@@ -809,6 +810,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (frameDt > 0) _updateTarget();
     _updateEffects(dt);
     _updateWahl(frameDt);
+    _updateHaltungen(frameDt);
     _updateTueren(dt);
     _updateHinlenken(frameDt);
     _schrittKlang();
@@ -1412,6 +1414,11 @@ class MordakteGame extends Game with KeyboardEvents {
       final regieZoom = math.min(base * 1.75, 2.6);
       _zoomBasis += (regieZoom - _zoomBasis) * _regie * (ruhig ? 1 : (1 - math.exp(-dt * 3)));
     }
+    if (_vorfuehrung case final r? when festeKamera != null) {
+      final nah = base * (1 + 0.95 * r.naehe);
+      _zoomBasis = !_camInit || ruhig ? nah : _regieZoom + (nah - _regieZoom) * (1 - math.exp(-dt * 3));
+      _regieZoom = _zoomBasis;
+    }
     _zoom = _zoomBasis * user;
     Offset targetCam;
     if (festeKamera != null) {
@@ -1937,6 +1944,10 @@ class MordakteGame extends Game with KeyboardEvents {
     final phase = _phase;
 
     canvas.save();
+    if (_vorfuehrung?.wucht case final w? when !w.funken && !_ruhigeZeichen) {
+      final b = RegieZeichen.beben(w.alter);
+      canvas.translate(b.dx, b.dy);
+    }
     canvas.translate(size.x / 2, size.y * _camY);
     canvas.scale(_zoom);
     canvas.translate(-_cam.dx, -_cam.dy);
@@ -2367,6 +2378,49 @@ class MordakteGame extends Game with KeyboardEvents {
     return s is SzenenKlasse ? s as SzenenKlasse : null;
   }
 
+  SzenenRegie? get _vorfuehrung {
+    final s = session;
+    return s is SzenenRegie ? s as SzenenRegie : null;
+  }
+
+  /// Zoom der Vorführung aus dem letzten Bild.
+  double _regieZoom = 1;
+
+  /// Haltung je Figur in der Vorführung, weich übergeblendet (0 bis 1).
+  final Map<String, ({double geduckt, double liegt})> _haltungen = {};
+
+  void _updateHaltungen(double dt) {
+    final r = _vorfuehrung;
+    if (r == null) return;
+    double zu(double ist, bool soll, double tempo) => soll ? math.min(1, ist + dt * tempo) : math.max(0, ist - dt * tempo);
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
+      final h = r.haltungVon(n.id), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
+      _haltungen[n.id] = (geduckt: zu(alt.geduckt, h == Koerperhaltung.geduckt, 4), liegt: zu(alt.liegt, h == Koerperhaltung.liegt, 3.2));
+    }
+  }
+
+  /// Zeichnet die Figur [id] bei [o] in ihrer Haltung.
+  void _inHaltung(Canvas c, String id, Offset o, void Function() malen) {
+    final h = _haltungen[id];
+    h == null ? malen() : RegieZeichen.inHaltung(c, o, h.geduckt, h.liegt, malen);
+  }
+
+  /// Knall, Schlag und die Sternchen über Benommenen, über der Dunkelheit.
+  void _zeichneVorfuehrung(Canvas c) {
+    final r = _vorfuehrung;
+    if (r == null) return;
+    for (final n in _world?.npcs ?? const <NpcView>[]) {
+      final liegt = _haltungen[n.id]?.liegt ?? 0;
+      final tr = _tracks['n:${n.id}'];
+      if (tr == null || liegt < 0.6) continue;
+      RegieZeichen.benommen(c, RegieZeichen.kopfLiegend(Iso.toScreen(tr.x, tr.y)), _time, (liegt - 0.6) / 0.4);
+    }
+    final w = r.wucht;
+    if (w == null) return;
+    final o = RegieZeichen.ort(w.ort);
+    w.funken ? RegieZeichen.funken(c, o, w.alter) : RegieZeichen.schlag(c, o, w.alter);
+  }
+
   SzenenWahl? get _wahlSzene {
     final s = session;
     return s is SzenenWahl ? s as SzenenWahl : null;
@@ -2630,8 +2684,8 @@ class MordakteGame extends Game with KeyboardEvents {
         );
         canvas.restore();
       }
-      canvas.saveLayer(Rect.fromCenter(center: o.translate(0, -30), width: 80, height: 90), Paint()..color = Color.fromRGBO(0, 0, 0, h > 0 ? 0.92 : 0.2));
-      _fig.standing(canvas, o, look, facing: tr.facing, walk: tr.walk, moveAmt: tr.move, shadow: false);
+      canvas.saveLayer(Rect.fromCenter(center: o.translate(0, -24), width: 124, height: 104), Paint()..color = Color.fromRGBO(0, 0, 0, h > 0 ? 0.92 : 0.2));
+      _inHaltung(canvas, n.id, o, () => _fig.standing(canvas, o, look, facing: tr.facing, walk: tr.walk, moveAmt: tr.move, shadow: false));
       canvas.restore();
     }
   }
@@ -3222,13 +3276,15 @@ class MordakteGame extends Game with KeyboardEvents {
       final ruhe = _ext?.ruheAnimation == true && tr.move < 0.3 ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
       final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
-      _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
+      final liegt = _haltungen[n.id]?.liegt ?? 0;
+      if (liegt < 0.5) _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
+      final feld = figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0);
       items.add((
         tiefe: tr.x + tr.y,
         rang: 2,
-        feld: figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0),
-        malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _fig.standing(c, o, look,
-            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede)),
+        feld: liegt > 0 ? feld.inflate(26) : feld,
+        malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, () => _fig.standing(c, o, look,
+            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede))),
       ));
     }
     // Detektive
@@ -3526,6 +3582,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_ext?.kleineEffekte == true && _fuehrung?.bewegungReduziert != true) _lichtStaub(c, scene, cull);
     _zeichneLeuchtzeichen(c);
     _zeichneWahl(c, scene, cull);
+    _zeichneVorfuehrung(c);
     if (_teilchen.isNotEmpty) _zeichneKleineEffekte(c);
     // Augen des Schattens
     final sh = w?.shadow;
@@ -3717,6 +3774,10 @@ class MordakteGame extends Game with KeyboardEvents {
       );
     }
     _zeichneWegweiser(c, scene);
+    for (final id in _vorfuehrung?.sprechende ?? const <String>{}) {
+      final tr = _tracks['n:$id'];
+      if (tr != null) m.bubble(c, _toView(Iso.toScreen(tr.x, tr.y)).translate(0, -headPx - 4 * _zoom), 'quick', '...', 0.95, (0.62 * _zoom).clamp(0.6, 1.1));
+    }
     // Zielbeschriftung
     if (tg != null && targetAnchor != null) m.targetLabel(c, targetAnchor, tg.name, 1, bild: _zielBild(tg));
   }
