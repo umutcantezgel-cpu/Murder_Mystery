@@ -512,7 +512,6 @@ class _MeineRolleState extends State<_MeineRolle> {
           child: MOnlineAktendeckel(
             reiter: oberflaeche.common_nummer(c.platzNr),
             farbe: c.figurFarbe(rolle),
-            neigung: _offen ? 0 : -0.004,
             child: Row(
               children: [
                 // Der Abzug ist Zierde: Der Knopf heißt nur „Meine Rolle: …“.
@@ -697,7 +696,6 @@ class DossierAnsicht extends StatelessWidget {
       reiter: oberflaeche.common_nummer(c.platzNr),
       farbe: c.figurFarbe(rolle),
       stempel: l.online_dossier_stempel,
-      blaetter: 3,
       // Oben bleibt Platz für den Stempel, damit er keine Zeile verdeckt.
       padding: const EdgeInsets.fromLTRB(18, 54, 18, 22),
       child: Column(
@@ -853,8 +851,6 @@ class _BotBlase extends StatelessWidget {
     final thema = jText(g['thema']);
     final preis = jMaps(g['preisgaben']);
     return MOnlineProtokoll(
-      samen: 60 + nr,
-      neigung: nr.isEven ? 0.003 : -0.003,
       randFarbe: c.figurFarbe(rolle),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

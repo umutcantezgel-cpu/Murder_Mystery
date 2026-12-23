@@ -13,7 +13,6 @@ import '../meta/meta_store.dart';
 import '../party/datei_knopf.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
-import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'schreibtisch.dart' show GanzeWorte;
 
@@ -230,7 +229,7 @@ class _Plan extends StatelessWidget {
           for (final (i, a) in gastgeberPlan(l).indexed) ...[
             const SizedBox(height: MMass.s16),
             Text(a.wann, style: MPapierSchrift.maschine.copyWith(fontSize: 15, color: MRoh.stempelRot)),
-            for (final (j, (id, text)) in a.schritte.indexed)
+            for (final (id, text) in a.schritte)
               Semantics(
                 checked: fertig.contains(id),
                 label: text,
@@ -246,7 +245,7 @@ class _Plan extends StatelessWidget {
                       constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
                       child: Row(
                         children: [
-                          MKaestchen(gewaehlt: fertig.contains(id), samen: 10 * i + j + 1),
+                          MKaestchen(gewaehlt: fertig.contains(id)),
                           const SizedBox(width: MMass.s12),
                           Expanded(
                             child: Padding(
@@ -308,9 +307,6 @@ class _Deckel extends StatelessWidget {
       builder: (context, aussen) => MAktenmappe(
         reiter: a == null ? l.gastgeber_titel : l.case_file_no(akteNummer(index)),
         farbe: AkteStil.fuer(akteId).akzent,
-        siegel: a == null ? null : akteSigel(a),
-        blaetter: mappenBlaetter(aussen.maxWidth),
-        neigung: 0.003,
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 26),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

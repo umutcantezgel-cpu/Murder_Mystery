@@ -79,7 +79,7 @@ class MFotoabzug extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: MPapierSchrift.hand.copyWith(fontSize: (groesse * 0.2).clamp(15, 22)),
+                      style: MDruckSchrift.hand.copyWith(fontSize: (groesse * 0.2).clamp(15, 22)),
                     ),
                   ),
                 ),
@@ -93,7 +93,7 @@ class MFotoabzug extends StatelessWidget {
       children: [
         abzug,
         if (klammer) const Positioned(top: -16, right: 14, child: MBueroklammer(hoehe: 36)),
-        if (stempel != null) Positioned(left: 0, right: 0, top: groesse * 0.38, child: Center(child: MStempel(text: stempel!, groesse: 14, aufschlagen: true))),
+        if (stempel != null) Positioned(left: 0, right: 0, top: groesse * 0.38, child: Center(child: MStempel(text: stempel!, farbe: MDruck.rot, groesse: 14, aufschlagen: true))),
       ],
     );
     abzug = Semantics(

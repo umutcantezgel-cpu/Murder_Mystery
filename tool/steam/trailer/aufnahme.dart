@@ -29,6 +29,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'einblendung.dart';
 import 'szenen.dart';
+import '../../../test/schriften.dart';
 
 const breite = 1920, hoehe = 1080, rate = 30;
 
@@ -40,22 +41,9 @@ final _flaeche = GlobalKey();
 final _held = FileImage(File('steam/bilder/library_hero_3840x1240.png'));
 
 Future<void> _schriften() async {
-  Future<void> lade(String familie, List<String> dateien) async {
-    final l = FontLoader(familie);
-    for (final d in dateien) {
-      l.addFont(File(d).readAsBytes().then((b) => ByteData.sublistView(b)));
-    }
-    await l.load();
-  }
-
-  const f = 'assets/fonts';
-  await lade('SpecialElite', ['$f/SpecialElite-Regular.ttf']);
-  await lade('Playfair', ['$f/PlayfairDisplay-Variabel.ttf']);
-  await lade('Lora', ['$f/Lora-Variabel.ttf', '$f/Lora-Kursiv-Variabel.ttf']);
-  await lade('CourierPrime', ['$f/CourierPrime-Regular.ttf']);
-  await lade('Caveat', ['$f/Caveat-Variabel.ttf']);
-  await lade('Inter', ['$f/Inter-Regular.ttf', '$f/Inter-SemiBold.ttf', '$f/Inter-Bold.ttf']);
-  await lade('MaterialIcons', ['.werkzeug/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
+  await ladeSchriften();
+  final symbole = File('.werkzeug/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf').readAsBytes();
+  await (FontLoader('MaterialIcons')..addFont(symbole.then(ByteData.sublistView))).load();
 }
 
 /// Das Spiel an der Stelle, die die Szene braucht.

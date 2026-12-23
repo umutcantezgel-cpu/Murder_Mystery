@@ -135,8 +135,6 @@ class ResuemeeBildschirm extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 14),
             child: MOffeneMappe(
               farbe: context.farben.akzent,
-              siegel: AkteStil.fuer(sitzung.daten.fall).sigel,
-              samen: 7 + sitzung.runde,
               padding: EdgeInsets.fromLTRB(rand, 18, rand, 26),
               child: kind,
             ),

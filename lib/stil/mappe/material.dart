@@ -67,8 +67,8 @@ class PapierMaler extends CustomPainter {
   final double kopf;
 
   Color get _grund => switch (art) {
-        PapierArt.akte => MRoh.blatt,
-        PapierArt.karteikarte => MRoh.karteikarte,
+        PapierArt.akte => MDruck.blatt,
+        PapierArt.karteikarte => MDruck.karteikarte,
         PapierArt.notiz => const Color(0xFFF6F1E3),
         PapierArt.telegramm => const Color(0xFFF1E3B8),
         PapierArt.foto => const Color(0xFFF8F6F0),
@@ -88,7 +88,7 @@ class PapierMaler extends CustomPainter {
         ..shader = ui.Gradient.linear(
           rect.topLeft,
           rect.bottomRight,
-          [Color.lerp(g, Colors.white, 0.35)!, g, Color.lerp(g, MRoh.blattSchatten, 0.55)!],
+          [Color.lerp(g, Colors.white, 0.35)!, g, Color.lerp(g, MDruck.blattSchatten, 0.55)!],
           const [0, 0.55, 1],
         ),
     );
@@ -99,7 +99,7 @@ class PapierMaler extends CustomPainter {
     for (var i = 0; i < wolken; i++) {
       final c = Offset(z.naechste() * size.width, z.naechste() * size.height);
       final r = z.zwischen(18, 70);
-      wolke.shader = ui.Gradient.radial(c, r, [MRoh.blattSchatten.withValues(alpha: z.zwischen(0.05, 0.12)), MRoh.blattSchatten.withValues(alpha: 0)]);
+      wolke.shader = ui.Gradient.radial(c, r, [MDruck.blattSchatten.withValues(alpha: z.zwischen(0.05, 0.12)), MDruck.blattSchatten.withValues(alpha: 0)]);
       canvas.drawCircle(c, r, wolke);
     }
 
@@ -112,7 +112,7 @@ class PapierMaler extends CustomPainter {
       final p = Offset(z.naechste() * size.width, z.naechste() * size.height);
       final w = z.zwischen(-0.6, 0.6);
       final l = z.zwischen(2, 7);
-      faser.color = (z.naechste() < 0.5 ? MRoh.tinte : Colors.white).withValues(alpha: z.zwischen(0.03, 0.08));
+      faser.color = (z.naechste() < 0.5 ? MDruck.tinte : Colors.white).withValues(alpha: z.zwischen(0.03, 0.08));
       canvas.drawLine(p, p + Offset(l, l * w), faser);
     }
 
@@ -120,7 +120,7 @@ class PapierMaler extends CustomPainter {
     final punkt = Paint();
     final punkte = (size.width * size.height / 700).clamp(10, 500).toInt();
     for (var i = 0; i < punkte; i++) {
-      punkt.color = MRoh.tinte.withValues(alpha: z.zwischen(0.04, 0.14));
+      punkt.color = MDruck.tinte.withValues(alpha: z.zwischen(0.04, 0.14));
       canvas.drawCircle(Offset(z.naechste() * size.width, z.naechste() * size.height), z.zwischen(0.2, 0.8), punkt);
     }
 
@@ -151,14 +151,14 @@ class PapierMaler extends CustomPainter {
     // Linien.
     if (art == PapierArt.karteikarte || art == PapierArt.notiz) {
       final blau = Paint()
-        ..color = MRoh.linieBlau
+        ..color = MDruck.linieBlau
         ..strokeWidth = 1;
       final start = art == PapierArt.karteikarte ? (kopf > 0 ? kopf : 34.0) : 30.0;
       for (var y = start + zeilenAbstand; y < size.height - 4; y += zeilenAbstand) {
         canvas.drawLine(Offset(0, y), Offset(size.width, y), blau);
       }
       final rot = Paint()
-        ..color = MRoh.linieRot
+        ..color = MDruck.linieRot
         ..strokeWidth = art == PapierArt.karteikarte ? 1.6 : 1.1;
       if (art == PapierArt.karteikarte) {
         canvas.drawLine(Offset(0, start), Offset(size.width, start), rot);
@@ -186,7 +186,7 @@ class PapierMaler extends CustomPainter {
           ..shader = ui.Gradient.linear(
             Offset(0, y - 6),
             Offset(0, y + 6),
-            [Colors.white.withValues(alpha: 0), Colors.white.withValues(alpha: 0.35), MRoh.tinte.withValues(alpha: 0.10), MRoh.tinte.withValues(alpha: 0)],
+            [Colors.white.withValues(alpha: 0), Colors.white.withValues(alpha: 0.35), MDruck.tinte.withValues(alpha: 0.10), MDruck.tinte.withValues(alpha: 0)],
             const [0, 0.45, 0.55, 1],
           ),
       );

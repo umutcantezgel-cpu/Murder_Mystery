@@ -10,7 +10,7 @@ import '../stil/stil.dart';
 import 'tagesfall.dart';
 import 'tagesfall_seite.dart' show tagesfallErgebnis;
 
-/// Zettel auf dem Schreibtisch, der zum Fall des Tages führt. Fehlt die Datei, fehlt der Zettel.
+/// Tafel der Startseite, die zum Fall des Tages führt. Fehlt die Datei, fehlt der Zettel.
 class TagesfallZettel extends StatefulWidget {
   const TagesfallZettel({super.key});
 
@@ -36,11 +36,7 @@ class _TagesfallZettelState extends State<TagesfallZettel> {
             padding: const EdgeInsets.only(top: MMass.s24),
             child: MBlatt(
               key: const ValueKey('tagesfall-zettel'),
-              art: PapierArt.notiz,
-              klebestreifen: true,
-              samen: 71,
-              neigung: 0.006,
-              padding: const EdgeInsets.fromLTRB(18, 26, 18, 16),
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -50,7 +46,7 @@ class _TagesfallZettelState extends State<TagesfallZettel> {
                   MGanzeWorte(fall.titel, stil: MPapierSchrift.ueberschrift, minimum: 14),
                   const SizedBox(height: 2),
                   Text(stand == null ? l.tagesfall_zettel : '${tagesfallErgebnis(l, stand.ergebnis)} ${l.tagesfall_morgen}', style: MPapierSchrift.text),
-                  if (serie > 1) Text(l.tagesfall_serie(serie), style: MPapierSchrift.hand.copyWith(fontSize: 20)),
+                  if (serie > 1) Text(l.tagesfall_serie(serie), style: MPapierSchrift.leise.copyWith(color: MFarben.von(context).akzentHell)),
                   const SizedBox(height: MMass.s12),
                   Align(
                     alignment: Alignment.centerLeft,

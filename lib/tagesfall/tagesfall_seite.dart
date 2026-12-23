@@ -233,7 +233,7 @@ class _TagesfallSeiteState extends State<TagesfallSeite> {
                   ),
                 ),
                 const SizedBox(width: MMass.s8),
-                if (frei) MKaestchen(gewaehlt: gewaehlt, samen: 30 + i),
+                if (frei) MKaestchen(gewaehlt: gewaehlt),
               ],
             ),
           ),

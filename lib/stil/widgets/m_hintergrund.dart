@@ -1,48 +1,49 @@
 import 'package:flutter/material.dart';
 
-import '../mappe/material.dart';
+import '../kino.dart';
 import '../tokens.dart';
 
-/// Hintergrund des Spiels: der Schreibtisch der Detektei bei Nacht.
+/// Hintergrund aller Seiten: ein Raum der Spielwelt in der Farbe der Akte.
 ///
-/// Dunkles Leder mit Körnung im Tinten-Violett der Akte, warmer Schein der
-/// Schreibtischlampe von oben, eine weiche Vignette. Nichts darin bewegt sich.
+/// Welcher Raum und wie hell er steht, sagt [MKulisse]. Links (am Handy unten) wird das Bild
+/// dunkel, damit Schrift ohne Papier darauf steht.
 class MHintergrund extends StatelessWidget {
-  const MHintergrund({super.key, required this.child, this.koernung = true});
+  const MHintergrund({super.key, required this.child});
 
   final Widget child;
-
-  /// Lederkörnung ein; sie wird nur einmal gezeichnet und gecacht.
-  final bool koernung;
 
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
-    final unten = Color.lerp(MRoh.leder, f.grund, 0.55)!;
+    final k = MKulisse.von(context);
+    final offen = (k?.offen ?? 0.35).clamp(0.0, 1.0);
+    final breit = MediaQuery.sizeOf(context).width >= 1100;
+    Color nacht(double dicht) => f.grund.withValues(alpha: (dicht + (1 - dicht) * (1 - offen) * 0.72).clamp(0, 1));
     return Stack(
       fit: StackFit.expand,
       children: [
+        ColoredBox(color: f.grund),
+        RepaintBoundary(child: Kulissenbild(akte: k?.akte ?? f.akte, bild: k?.bild ?? 1)),
+        // Die Farbe des Films liegt über dem ganzen Bild.
+        ColoredBox(color: f.nachtOben.withValues(alpha: 0.34 - 0.2 * offen)),
         DecoratedBox(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color.lerp(f.nachtOben, MRoh.leder, 0.35)!, unten, Color.lerp(unten, MRoh.schwarz, 0.4)!],
-              stops: const [0, 0.55, 1],
-            ),
+            gradient: breit
+                ? LinearGradient(colors: [nacht(0.94), nacht(0.82), nacht(0.42), nacht(0.12)], stops: const [0, 0.3, 0.62, 1])
+                : LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [nacht(0.3), nacht(0.46), nacht(0.88), nacht(0.97)],
+                    stops: const [0, 0.22, 0.55, 1],
+                  ),
           ),
         ),
-        if (koernung) RepaintBoundary(child: CustomPaint(painter: LederMaler(schein: f.schein))),
-        // Weiche Vignette.
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              radius: 1.1,
-              colors: [MRoh.schwarz.withValues(alpha: 0), MRoh.schwarz.withValues(alpha: 0.6)],
-              stops: const [0.55, 1],
+        if (breit)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund.withValues(alpha: 0.1), f.grund.withValues(alpha: 0), nacht(0.5)], stops: const [0, 0.45, 1]),
             ),
           ),
-        ),
         child,
       ],
     );

@@ -47,7 +47,6 @@ class IntroBildschirm extends StatelessWidget {
             child: MOffeneMappe(
               reiter: sitzung.ui('ui.intro.marke'),
               farbe: context.farben.akzent,
-              siegel: AkteStil.fuer(sitzung.daten.fall).sigel,
               padding: EdgeInsets.fromLTRB(rand, 18, rand, 26),
               child: kind,
             ),

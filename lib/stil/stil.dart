@@ -6,6 +6,7 @@
 library;
 
 export 'eingabe.dart';
+export 'kino.dart';
 export 'mappe/aktenmappe.dart';
 export 'mappe/blatt.dart';
 export 'mappe/foto.dart';

@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../tokens.dart';
-import 'material.dart';
 import '../widgets/m_rahmen.dart' show RahmenNebensache;
 import '../widgets/m_tipp.dart';
 
-/// Kippschalter aus Messing (statt eines Material-Schalters): eine kleine Platte
-/// mit Hebel. Für den Bildschirmleser ein Schalter mit Zustand.
+/// Schalter in den Farben der Akte. Für den Bildschirmleser ein Schalter mit Zustand.
 class MSchalter extends StatelessWidget implements RahmenNebensache {
   const MSchalter({super.key, required this.wert, required this.onChanged, this.semantik, this.symbolAn, this.symbolAus});
 
@@ -32,33 +30,24 @@ class MSchalter extends StatelessWidget implements RahmenNebensache {
           width: 64,
           height: MMass.tippflaeche,
           child: Center(
-            child: Container(
-              width: 60,
+            child: AnimatedContainer(
+              duration: dauer,
+              width: 58,
               height: 30,
+              padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: wert ? [Color.lerp(f.akzent, Colors.black, 0.45)!, Color.lerp(f.akzent, Colors.black, 0.2)!] : const [Color(0xFF15111A), Color(0xFF2A2230)],
-                ),
-                border: Border.all(color: MRoh.messingDunkel, width: 1.4),
-                boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 1))],
+                borderRadius: BorderRadius.circular(MMass.r6),
+                color: wert ? f.akzent : f.papier.withValues(alpha: 0.14),
+                border: Border.all(color: wert ? f.akzent : f.linieStark),
               ),
               child: AnimatedAlign(
                 duration: dauer,
-                curve: Curves.easeOutBack,
+                curve: Curves.easeOutCubic,
                 alignment: wert ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
                   width: 26,
-                  height: 26,
-                  margin: const EdgeInsets.all(1),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: messingVerlauf(),
-                    boxShadow: const [BoxShadow(color: Color(0x88000000), blurRadius: 3, offset: Offset(0, 2))],
-                  ),
-                  child: Icon(wert ? (symbolAn ?? Icons.check) : (symbolAus ?? Icons.close), size: 14, color: const Color(0xFF3A2808)),
+                  decoration: BoxDecoration(color: wert ? f.akzentAuf : f.papier, borderRadius: BorderRadius.circular(MMass.r10)),
+                  child: Icon(wert ? (symbolAn ?? Icons.check) : (symbolAus ?? Icons.close), size: 16, color: wert ? f.akzent : f.grund),
                 ),
               ),
             ),
@@ -69,7 +58,7 @@ class MSchalter extends StatelessWidget implements RahmenNebensache {
   }
 }
 
-/// Formularzeile auf Papier: Beschriftung links, Kippschalter rechts. Die ganze Zeile schaltet
+/// Formularzeile: Beschriftung links, Kippschalter rechts. Die ganze Zeile schaltet
 /// und ist ein einziger Halt für die Pfeiltasten.
 class MSchalterZeile extends StatelessWidget implements RahmenNebensache {
   const MSchalterZeile({super.key, required this.text, required this.wert, required this.onChanged, required this.semantik, this.symbolAn, this.symbolAus});
@@ -104,7 +93,7 @@ class MSchalterZeile extends StatelessWidget implements RahmenNebensache {
       );
 }
 
-/// Ankreuzfeld mit Tintenhaken (statt einer Material-Checkbox), mit Beschriftung.
+/// Ankreuzfeld mit gezeichnetem Haken (statt einer Material-Checkbox), mit Beschriftung.
 class MHaken extends StatelessWidget {
   const MHaken({super.key, required this.wert, required this.onChanged, required this.text, this.hinweis});
 
@@ -118,7 +107,7 @@ class MHaken extends StatelessWidget {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final aufPapier = MFlaeche.hellVon(context);
-    final tinte = aufPapier ? MRoh.tinteBlau : f.akzentHell;
+    final tinte = aufPapier ? MDruck.tinteBlau : f.akzentHell;
     return Semantics(
       checked: wert,
       enabled: onChanged != null,

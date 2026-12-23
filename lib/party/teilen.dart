@@ -71,8 +71,6 @@ class TeilKarte extends StatelessWidget {
           MAktenmappe(
             reiter: akte,
             farbe: farbe,
-            siegel: stil.sigel,
-            blaetter: 2,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -169,7 +167,6 @@ class TeilBlatt extends StatelessWidget {
     return MKarteikartenDialog(
       titel: _de.teilen_rechner_titel,
       hoechstBreite: breit ? 820 : 460,
-      linien: false,
       inhalt: breit
           ? Row(children: [SizedBox(width: 400, height: 500, child: bild), const SizedBox(width: MMass.s32), Expanded(child: hinweise)])
           : Column(children: [SizedBox(height: 360, child: bild), const SizedBox(height: MMass.s16), hinweise]),

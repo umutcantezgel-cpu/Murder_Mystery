@@ -17,7 +17,6 @@ Future<void> zeigeNotizbuch(BuildContext context, PartySitzung s) => showDialog<
       builder: (c) => MKarteiFenster(
         art: PapierArt.notiz,
         titel: s.ui('ui.karte.notizbuch'),
-        neigung: 0.003,
         inhalt: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

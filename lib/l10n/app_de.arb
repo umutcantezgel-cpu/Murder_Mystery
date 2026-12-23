@@ -5431,9 +5431,6 @@
   "@titel_taste": {
     "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
   },
-  "titel_wer": "Wer?",
-  "titel_warum": "Warum?",
-  "titel_womit": "Womit?",
   "detektei_akte_stand": "{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}",
   "@detektei_akte_stand": {
     "description": "Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte",
@@ -5469,5 +5466,10 @@
   },
   "karte_hinweis_auf": "Anleitung einblenden",
   "karte_hinweis_zu": "Anleitung ausblenden",
-  "solo_notiert": "Fürs Notizbuch"
+  "solo_notiert": "Fürs Notizbuch",
+  "start_spielen": "Spielen",
+  "start_ansehen": "Akte ansehen",
+  "start_akte_nummer": "Akte {n}",
+  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
+  "start_eigener_abend": "Eigenen Abend planen"
 }

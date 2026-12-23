@@ -26,16 +26,16 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     TextStyle stil(String text) => t.widget<Text>(find.text(text)).style!;
     await t.pumpWidget(const MaterialApp(home: Material(child: _Probe())));
-    expect(stil('Maschine').fontFamily, 'SpecialElite');
-    expect(stil('Hand').fontFamily, 'Caveat');
+    expect(stil('Maschine').fontFamily, 'AlegreyaSans');
+    expect(stil('Hand').fontFamily, 'Alegreya');
     expect(stil('Lesen').fontStyle, FontStyle.italic);
 
     await Rechner.instanz.setzeKlareSchrift(true);
     await t.pump();
     expect(stil('Maschine').fontFamily, 'Inter');
-    expect(stil('Hand').fontFamily, 'KlarHand');
+    expect(stil('Hand').fontFamily, 'Inter');
     expect((stil('Lesen').fontFamily, stil('Lesen').fontStyle), ('Inter', FontStyle.normal));
-    expect(stil('Titel').fontFamily, 'Playfair');
+    expect(stil('Titel').fontFamily, 'Plakat');
 
     MKlareSchrift.setze(false);
     await Rechner.instanz.starten();

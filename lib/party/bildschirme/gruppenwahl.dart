@@ -231,7 +231,6 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
                   final titel = s.ui('ui.gruppenwahl.titel');
                   final titelStil = MPapierSchrift.ueberschrift.copyWith(fontSize: 20);
                   return MUmschlag(
-                    einstecken: 34,
                     rand: schmal ? 7 : 14,
                     child: MBlatt(
                       samen: 31,

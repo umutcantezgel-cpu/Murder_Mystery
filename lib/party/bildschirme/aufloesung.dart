@@ -114,8 +114,6 @@ class AufloesungBildschirm extends StatelessWidget {
     final mappe = MAktenmappe(
       reiter: s.kanon.fall['titel'] as String,
       farbe: farbe,
-      siegel: AkteStil.fuer(s.daten.fall).sigel,
-      blaetter: 3,
       padding: breit ? const EdgeInsets.fromLTRB(30, 28, 30, 28) : const EdgeInsets.fromLTRB(18, 18, 18, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

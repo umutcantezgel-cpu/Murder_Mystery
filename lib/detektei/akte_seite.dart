@@ -203,9 +203,7 @@ class _Deckblatt extends StatelessWidget {
       builder: (context, aussen) => MAktenmappe(
         reiter: l.case_file_no(nr),
         farbe: stil.akzent,
-        siegel: akteSigel(akte),
         // Höchstens zwei Blätter: weitere schöben sich auf breiten Mappen über den Reiter.
-        blaetter: mappenBlaetter(aussen.maxWidth),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
         child: LayoutBuilder(
           builder: (context, box) {
@@ -353,7 +351,7 @@ class _Randnotizen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-        decoration: const BoxDecoration(border: Border(left: BorderSide(color: MRoh.linieRot, width: 1.4))),
+        decoration: const BoxDecoration(border: Border(left: BorderSide(color: MRoh.linieStark, width: 1.4))),
         child: Padding(
           padding: const EdgeInsets.only(left: MMass.s12, top: 2, bottom: 2),
           child: Column(

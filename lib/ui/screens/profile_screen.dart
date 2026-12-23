@@ -10,7 +10,6 @@ import '../../abend/einrichtung/klasse_zeile.dart' show klassenNachRang;
 import '../../app/rechner.dart';
 import '../../app/router.dart';
 import '../../app/theme.dart' show coatColor;
-import '../../detektei/akte_bausteine.dart' show mappenBlaetter;
 import '../../detektei/akten.dart';
 import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
@@ -89,7 +88,6 @@ class ProfileScreen extends StatelessWidget {
               builder: (context, aussen) => MAktenmappe(
                 reiter: l.profile_classes,
                 // Höchstens zwei Blätter: weitere schöben sich auf breiten Mappen über den Reiter.
-                blaetter: mappenBlaetter(aussen.maxWidth),
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

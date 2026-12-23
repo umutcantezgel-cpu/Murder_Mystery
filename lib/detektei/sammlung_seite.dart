@@ -179,15 +179,6 @@ class _SammlungSeiteState extends State<SammlungSeite> {
               ),
           ],
         ),
-        // Die Kante des Karteikastens unter den Reitern.
-        Container(
-          height: 5,
-          decoration: BoxDecoration(
-            color: MRoh.blatt,
-            border: Border(top: BorderSide(color: MFarben.von(context).akzent, width: 2)),
-            boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 4, offset: Offset(0, 2))],
-          ),
-        ),
         const SizedBox(height: MMass.s20),
         NotificationListener<KartenBlickMeldung>(
           onNotification: (m) {
@@ -201,8 +192,7 @@ class _SammlungSeiteState extends State<SammlungSeite> {
   }
 }
 
-/// Ein Reiter des Karteikastens: Akte oder Detektivklassen. Der gewählte steht
-/// hell und höher, mit einer Kante im Akzent der Akte.
+/// Ein Reiter der Sammlung: Akte oder Detektivklassen. Der gewählte leuchtet in der Farbe der Akte.
 class _Reiter extends StatelessWidget {
   const _Reiter({required this.text, required this.gewaehlt, required this.onTap});
 
@@ -225,17 +215,9 @@ class _Reiter extends StatelessWidget {
         child: AnimatedContainer(
           duration: MBewegung.schnell(context),
           constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-          padding: EdgeInsets.fromLTRB(14, gewaehlt ? 14 : 10, 14, 8),
-          decoration: BoxDecoration(
-            color: gewaehlt ? MRoh.blatt : Color.lerp(MRoh.manila, MRoh.manilaDunkel, 0.3),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(7)),
-            border: Border(top: BorderSide(color: gewaehlt ? f.akzent : Colors.transparent, width: 3)),
-            boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 3, offset: Offset(0, -1))],
-          ),
-          child: Text(
-            text,
-            style: MRohSchrift.schreibmaschine.copyWith(fontSize: 14, height: 1.3, color: gewaehlt ? MRoh.tinte : const Color(0xFF4A3A28)),
-          ),
+          padding: const EdgeInsets.fromLTRB(16, 12, 26, 10),
+          decoration: ShapeDecoration(color: gewaehlt ? f.akzent : f.flaeche.withValues(alpha: 0.7), shape: const MSchraege()),
+          child: Text(text, style: MRohSchrift.zwischentitel.copyWith(fontSize: 18, color: gewaehlt ? f.akzentAuf : f.papierLeise)),
         ),
       ),
     );

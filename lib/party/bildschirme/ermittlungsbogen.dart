@@ -19,7 +19,6 @@ Future<void> zeigeErmittlungsbogen(BuildContext context, PartySitzung s) => show
       barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: (c) => MKarteiFenster(
         titel: s.ui('ui.druck.bogen.ermittlung'),
-        neigung: 0.002,
         inhalt: ListenableBuilder(
           listenable: s,
           builder: (context, _) => ErmittlungsbogenTafel(
@@ -246,7 +245,7 @@ class _Feld extends StatelessWidget {
           child: SizedBox(
             height: hoehe,
             child: Center(
-              child: Opacity(opacity: blass ? 0.4 : 1, child: MKaestchen(gewaehlt: kreuz, groesse: 20, samen: samen & 0xffff)),
+              child: Opacity(opacity: blass ? 0.4 : 1, child: MKaestchen(gewaehlt: kreuz, groesse: 20)),
             ),
           ),
         ),

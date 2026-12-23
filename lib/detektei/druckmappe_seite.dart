@@ -13,7 +13,6 @@ import '../party/kammer_laden.dart';
 import '../party/kammer_tafel.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
-import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'druckspiel_mappe.dart';
 import 'schreibtisch.dart' show GanzeWorte;
@@ -414,10 +413,7 @@ class _Deckel extends StatelessWidget {
       builder: (context, aussen) => MAktenmappe(
         reiter: index < 0 ? l.detektei_akte_druckmappe : l.case_file_no(akteNummer(index)),
         farbe: AkteStil.fuer(akteId).akzent,
-        siegel: akte == null ? null : akteSigel(akte),
         // Höchstens zwei Blätter: weitere schöben sich auf breiten Mappen über den Reiter.
-        blaetter: mappenBlaetter(aussen.maxWidth),
-        neigung: -0.003,
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 26),
         child: LayoutBuilder(
           builder: (context, box) {

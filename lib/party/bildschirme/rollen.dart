@@ -184,7 +184,6 @@ class _RollenBildschirmState extends State<RollenBildschirm> {
       child: MAktenmappe(
         reiter: oberflaeche.common_nummer(nr),
         farbe: s.figurFarbe(rolle),
-        blaetter: 3,
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

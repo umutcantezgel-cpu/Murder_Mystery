@@ -6030,4 +6030,18 @@ class LEn extends L {
 
   @override
   String get solo_notiert => 'For the notebook';
+
+  @override
+  String get start_spielen => 'Play';
+
+  @override
+  String get start_ansehen => 'View case';
+
+  @override
+  String start_akte_nummer(String n) {
+    return 'Case $n';
+  }
+
+  @override
+  String get start_eigener_abend => 'Plan your own evening';
 }

@@ -127,7 +127,6 @@ class _OnlineRueckkehrState extends State<OnlineRueckkehr> {
             verwerfen: l.online_verwerfen,
             onZurueck: _laeuft ? null : _gastgeberZurueck,
             onVerwerfen: _laeuft ? null : _gastgeberVerwerfen,
-            neigung: 0.004,
           ),
         const SizedBox(height: MMass.s12),
       ],
@@ -135,40 +134,37 @@ class _OnlineRueckkehrState extends State<OnlineRueckkehr> {
   }
 }
 
-/// Rückkehr als Karteikarte mit Büroklammer: das Messingschild „Zurück …“,
-/// darunter der Hinweis in Tinte und „Vergessen“ als leise Zeile. Auch für
+/// Zurück in einen Abend: Hinweis, der Knopf „Zurück …“ und „Vergessen“ als leise Zeile. Auch für
 /// „Abend fortsetzen“ ([AbendRueckkehr]).
 class RueckkehrBanner extends StatelessWidget {
-  const RueckkehrBanner({super.key, required this.knopf, required this.hinweis, required this.verwerfen, required this.onZurueck, required this.onVerwerfen, this.neigung = -0.004});
+  const RueckkehrBanner({super.key, required this.knopf, required this.hinweis, required this.verwerfen, required this.onZurueck, required this.onVerwerfen});
 
   final String knopf;
   final String hinweis;
   final String verwerfen;
   final VoidCallback? onZurueck;
   final VoidCallback? onVerwerfen;
-  final double neigung;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: MMass.s16, bottom: MMass.s8),
+        padding: const EdgeInsets.only(bottom: MMass.s16),
         child: MBlatt(
-          art: PapierArt.karteikarte,
-          kopfLinie: 7,
-          linien: false,
-          klammer: true,
-          neigung: neigung,
-          samen: knopf.codeUnits.fold(13, (a, b) => (a * 31 + b) & 0xffff),
-          padding: const EdgeInsets.fromLTRB(16, 30, 16, 10),
+          randFarbe: MFarben.von(context).signal,
+          padding: const EdgeInsets.fromLTRB(18, 14, 14, 10),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              MKnopf(text: knopf, icon: Icons.replay_rounded, breit: true, onPressed: onZurueck),
+              Text(hinweis, style: MPapierSchrift.text),
               const SizedBox(height: MMass.s12),
-              Text(hinweis, style: MPapierSchrift.leise.copyWith(fontSize: 13)),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: MKnopf(text: verwerfen, art: MKnopfArt.leise, onPressed: onVerwerfen),
+              Wrap(
+                spacing: MMass.s8,
+                runSpacing: MMass.s4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  MKnopf(text: knopf, icon: Icons.play_arrow_rounded, onPressed: onZurueck),
+                  MKnopf(text: verwerfen, art: MKnopfArt.leise, onPressed: onVerwerfen),
+                ],
               ),
             ],
           ),

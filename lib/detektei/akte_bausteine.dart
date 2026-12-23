@@ -234,9 +234,6 @@ class AkteKarte extends StatelessWidget {
       final mappe = MAktenmappe(
         reiter: reiter,
         farbe: stil.akzent,
-        siegel: akteSigel(akte),
-        blaetter: 2,
-        neigung: schief,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
         onTap: onTap,
         child: _MappenInhalt(akte: akte, schief: schief, stand: gespielt),
@@ -270,8 +267,6 @@ class AkteKarte extends StatelessWidget {
     final mappe = MAktenmappe(
       reiter: reiter,
       farbe: stil.akzent,
-      blaetter: auswahl ? 2 : 1,
-      neigung: auswahl ? 0 : schief,
       padding: const EdgeInsets.fromLTRB(14, 12, 12, 14),
       onTap: onTap,
       child: _AuswahlInhalt(akte: akte, gewaehlt: auswahl),

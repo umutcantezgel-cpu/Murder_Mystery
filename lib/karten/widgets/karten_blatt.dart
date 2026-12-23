@@ -81,7 +81,7 @@ class KartenBlatt extends StatelessWidget {
                   ],
                   Text(titel, textAlign: TextAlign.center, style: MPapierSchrift.ueberschrift),
                   const SizedBox(height: MMass.s8),
-                  Container(height: 1.4, color: MRoh.linieRot),
+                  Container(height: 1.4, color: MRoh.linieStark),
                   const SizedBox(height: MMass.s20),
                   // Die Karte ist mit einem Streifen auf die Karteikarte geklebt.
                   Center(

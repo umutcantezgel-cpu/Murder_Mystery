@@ -628,9 +628,6 @@ class _AkteWahl extends StatelessWidget {
         return MAktenmappe(
           reiter: oberflaeche.common_nummer(nr.toString().padLeft(2, '0')),
           farbe: stil.akzent,
-          blaetter: gewaehlt ? 3 : 1,
-          neigung: nr.isEven ? 0.004 : -0.003,
-          siegel: schmal ? akteSigel(akte) : null,
           padding: schmal ? const EdgeInsets.fromLTRB(10, 12, 10, 30) : const EdgeInsets.fromLTRB(14, 12, 14, 14),
           onTap: onTap,
           child: schmal
@@ -711,7 +708,7 @@ class _WeiseKarte extends StatelessWidget {
           // Kästchen und Aktenzeichen stehen unter dem Sinnbild; der Text bekommt die volle Breite.
           final kennung = Row(
             mainAxisSize: MainAxisSize.min,
-            children: [MKaestchen(gewaehlt: gewaehlt, groesse: 18, samen: nr * 7919), const SizedBox(width: 6), zeichen],
+            children: [MKaestchen(gewaehlt: gewaehlt, groesse: 18), const SizedBox(width: 6), zeichen],
           );
           final inhalt = Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -719,7 +716,7 @@ class _WeiseKarte extends StatelessWidget {
             children: [
               Text(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20, height: 1.25)),
               const SizedBox(height: MMass.s4),
-              Container(height: 1.4, color: MRoh.linieRot),
+              Container(height: 1.4, color: MRoh.linieStark),
               const SizedBox(height: 6),
               Text(text, style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.45)),
             ],
@@ -852,8 +849,6 @@ class _Bereit extends StatelessWidget {
   Widget _mappe(L l, AkteStil stil, bool schmal) => MAktenmappe(
       reiter: oberflaeche.common_nummer(nr.toString().padLeft(2, '0')),
       farbe: stil.akzent,
-      siegel: akteSigel(akte),
-      blaetter: 3,
       padding: schmal ? const EdgeInsets.fromLTRB(10, 14, 10, 34) : const EdgeInsets.fromLTRB(18, 16, 18, 34),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -530,8 +530,6 @@ class OnlineQrKarte extends StatelessWidget {
     final l = L.of(context);
     final adresse = link;
     return MOnlineTicket(
-      neigung: 0.01,
-      samen: 9,
       abschnitt: Row(
         children: [
           MSiegel(kuerzel: sigel, groesse: 34),

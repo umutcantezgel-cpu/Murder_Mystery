@@ -30,6 +30,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../abend/online_hilfe.dart';
 import '../party_widgets/hilfe.dart' show partyDaten;
 
+import '../schriften.dart';
+
 /// Prüft jeden Absatz unter [bereich]: Jedes Wort steht in einer einzigen Zeile.
 void keinWortGeteilt(WidgetTester tester, Finder bereich) {
   final absaetze = tester.renderObjectList<RenderParagraph>(find.descendant(of: bereich, matching: find.byType(RichText), skipOffstage: false));
@@ -71,23 +73,8 @@ Future<void> warteBis(WidgetTester tester, Finder finder, {bool lang = false}) a
 }
 
 void main() {
-  setUpAll(() async {
-    // Die echten Schriften der App, damit Textbreiten wie auf dem Gerät gemessen werden.
-    final elite = FontLoader('SpecialElite')..addFont(rootBundle.load('assets/fonts/SpecialElite-Regular.ttf'));
-    final inter = FontLoader('Inter')
-      ..addFont(rootBundle.load('assets/fonts/Inter-Regular.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Inter-SemiBold.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Inter-Bold.ttf'));
-    final playfair = FontLoader('Playfair')..addFont(rootBundle.load('assets/fonts/PlayfairDisplay-Variabel.ttf'));
-    final lora = FontLoader('Lora')
-      ..addFont(rootBundle.load('assets/fonts/Lora-Variabel.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Lora-Kursiv-Variabel.ttf'));
-    final courier = FontLoader('CourierPrime')..addFont(rootBundle.load('assets/fonts/CourierPrime-Regular.ttf'));
-    final caveat = FontLoader('Caveat')..addFont(rootBundle.load('assets/fonts/Caveat-Variabel.ttf'));
-    for (final l in [elite, inter, playfair, lora, courier, caveat]) {
-      await l.load();
-    }
-  });
+  // Die echten Schriften der App, damit Textbreiten wie auf dem Gerät gemessen werden.
+  setUpAll(ladeSchriften);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   /// Öffnet [ort] auf einem Handy (320 px, doppelte Schrift) und wartet, bis [bereit] da ist.

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/runden.dart' show KartenKatalog;
@@ -10,24 +12,21 @@ import '../app/router.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
-import '../party/kammer_laden.dart' show hatKammerspiel;
 import '../stil/stil.dart';
 import '../tagesfall/tagesfall_zettel.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'dienstausweis.dart';
 import 'erster_fall.dart';
+import 'filmplakat.dart';
 import 'name_dialog.dart';
 import 'schreibtisch.dart';
 
-/// Die Detektei: der Start des Spiels (Route `/`), der Schreibtisch bei Nacht.
-/// Oben die Wortmarke und der Dienstausweis (Name, Rang, Erfahrung), daneben
-/// „Neuer Abend“ als Messingschild und „Beitreten“ als Etikett, darunter die
-/// Akten der Kampagne als Aktenmappen und Sammlung und Profil als Karteikarten.
+/// Der Start des Spiels (Route `/`): Jede Akte ist ein Film. Groß im Bild stehen Raum, Leute und
+/// Schriftzug der gewählten Akte, darunter die Plakate aller Akten.
 ///
-/// Zwei Wege führen zu den PDFs: „PDFs zum Ausdrucken“ gleich unter der
-/// Wortmarke, noch im ersten Bildschirm, in die Druckmappe der ersten Akte mit
-/// Druckfassung, und derselbe Knopf unter jeder Mappe mit Druckfassung in ihre.
+/// Breite Bildschirme zeigen alles auf einem Blick, mit den übrigen Seiten in der Leiste oben. Am
+/// Handy wischt man durch die Filme; Fall des Tages, Sammlung, Profil und PDFs folgen darunter.
 class DetekteiSeite extends StatefulWidget {
   const DetekteiSeite({super.key});
 
@@ -38,19 +37,23 @@ class DetekteiSeite extends StatefulWidget {
 class _DetekteiSeiteState extends State<DetekteiSeite> {
   late Future<List<AkteInfo>> _akten = AktenKatalog.laden();
 
-  /// Katalog der Sammelkarten für den Fortschritt auf dem Eintrag „Sammlung“.
+  /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
   KartenKatalog? _katalog;
+
+  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
+  static String? _zuletzt;
 
   @override
   void initState() {
     super.initState();
-    kartenBereit(context.read<MetaStore>()).then((k) {
-      if (mounted) setState(() => _katalog = k);
-    }).catchError((Object e) {
-      // Ohne Katalog zeigt der Eintrag nur seinen Hinweis.
-      debugPrint('DETEKTEI karten fehler $e');
-    });
-    // Beim ersten Start fragt die Detektei nach dem Namen (wie früher der Hub).
+    kartenBereit(context.read<MetaStore>())
+        .then((k) {
+          if (mounted) setState(() => _katalog = k);
+        })
+        .catchError((Object e) {
+          debugPrint('DETEKTEI karten fehler $e');
+        });
+    // Beim ersten Start fragt das Spiel nach dem Namen.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (!context.read<MetaStore>().hasName) showNameDialog(context, first: true);
@@ -58,255 +61,355 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   }
 
   /// Am Rechner: das Programm schließen, nach einer Rückfrage.
-  Future<void> _beenden(BuildContext context) async {
+  Future<void> _beenden() async {
     final l = L.of(context);
-    final ja = await frageKarteikarte(
-      context,
-      titel: l.rechner_beenden_titel,
-      text: l.rechner_beenden_text,
-      ja: l.rechner_beenden,
-      nein: l.rechner_beenden_nein,
-    );
+    final ja = await frageKarteikarte(context, titel: l.rechner_beenden_titel, text: l.rechner_beenden_text, ja: l.rechner_beenden, nein: l.rechner_beenden_nein);
     if (ja) await Rechner.instanz.beenden();
   }
+
+  List<Filmtitel> _filme(L l, List<AkteInfo> akten, MetaStore meta) => [
+    for (final (i, a) in akten.indexed)
+      Filmtitel(
+        id: a.id,
+        titel: a.titel,
+        zeile: a.untertitel,
+        marke: aktenmarke(l, a, i),
+        spielen: () => context.go(Routes.abendNeuMit(a.id)),
+        ansehen: () => context.go(Routes.akteVon(a.id)),
+        vermerk: switch (meta.akten[a.id]) {
+          final s? when s.gespielt > 0 => l.detektei_akte_stand(s.gespielt, s.bestPunkte),
+          _ => null,
+        },
+        geloest: akteGeloest(meta.akten[a.id]),
+      ),
+  ];
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<List<AkteInfo>>(
+    future: _akten,
+    builder: (context, snap) {
+      final l = L.of(context);
+      final meta = context.watch<MetaStore>();
+      final akten = snap.data ?? const <AkteInfo>[];
+      final filme = _filme(l, akten, meta);
+      final stelle = filme.indexWhere((f) => f.id == _zuletzt);
+      final wahl = stelle < 0 ? 0 : stelle;
+      final film = filme.isEmpty ? null : filme[wahl];
+      final katalog = _katalog;
+      final sicht = _Sicht(
+        filme: filme,
+        wahl: wahl,
+        onWahl: (i) => setState(() => _zuletzt = filme[i].id),
+        druck: switch (akten.where((a) => a.druckbar).firstOrNull) {
+          final a? => () => context.go(Routes.druckmappeVon(a.id, ausDetektei: true)),
+          _ => null,
+        },
+        karten: katalog == null ? null : (katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
+        neueste: katalog == null || meta.neuesteKarte == null ? null : katalog[meta.neuesteKarte!]?.titel,
+        beenden: Rechner.aktiv ? _beenden : null,
+        fehler: snap.hasError ? () => setState(() => _akten = AktenKatalog.laden()) : null,
+      );
+      final g = MediaQuery.sizeOf(context);
+      final breit = g.width >= 900 && g.height >= 560 && g.width > g.height;
+      return AkteThema(
+        akte: film?.id ?? '',
+        child: Builder(
+          builder: (context) => Scaffold(
+            backgroundColor: MFarben.von(context).grund,
+            body: MKulisse(akte: film?.id, offen: 0.92, child: breit ? _Leinwand(sicht) : _Handzettel(sicht)),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// Was beide Fassungen der Startseite zeigen.
+class _Sicht {
+  const _Sicht({required this.filme, required this.wahl, required this.onWahl, this.druck, this.karten, this.neueste, this.beenden, this.fehler});
+
+  final List<Filmtitel> filme;
+  final int wahl;
+  final ValueChanged<int> onWahl;
+
+  /// Öffnet die Druckmappe der ersten Akte mit Druckfassung.
+  final VoidCallback? druck;
+
+  /// Karten im Besitz und Karten insgesamt.
+  final (int, int)? karten;
+  final String? neueste;
+  final VoidCallback? beenden;
+
+  /// Nochmal laden, wenn die Akten nicht zu lesen waren.
+  final VoidCallback? fehler;
+
+  Filmtitel? get film => filme.isEmpty ? null : filme[wahl];
+
+  void blaettern(int um) {
+    if (filme.isEmpty) return;
+    onWahl((wahl + um) % filme.length);
+  }
+}
+
+/// PC, Steam Deck und Tablet quer.
+class _Leinwand extends StatelessWidget {
+  const _Leinwand(this.s);
+
+  final _Sicht s;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final t = MSchrift.von(context);
+    final g = MediaQuery.sizeOf(context);
     final f = MFarben.von(context);
-    final meta = context.watch<MetaStore>();
-    final katalog = _katalog;
-    final neueste = katalog == null || meta.neuesteKarte == null ? null : katalog[meta.neuesteKarte!];
-    final knoepfe = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final rand = (g.width * 0.035).clamp(28.0, 72.0);
+    final zahl = math.max(s.filme.length, 1);
+    final plakat = math.min((g.width - 2 * rand - (zahl - 1) * 14) / zahl, g.height * 0.17).clamp(104.0, 200.0);
+    final streifen = Plakatreihe.hoehe(plakat);
+    final titel = math.min(g.width * 0.082, g.height * (g.height < 860 ? 0.12 : 0.145)).clamp(54.0, 170.0);
+    final film = s.film;
+    final leiste = Row(
       children: [
-        // Ein abgelegter Abend (Solo oder reihum) und ein Platz in einem
-        // Online-Abend, in die man zurückkehren kann.
-        const AbendRueckkehr(),
-        const OnlineRueckkehr(),
-        // Wer noch nie gespielt hat: sofort in den ersten Fall.
-        const ErsterFall(),
-        MKnopf(
-          text: l.detektei_neuer_abend,
-          icon: Icons.nightlight_round,
-          breit: true,
-          gross: true,
-          onPressed: () => context.go(Routes.abendNeu),
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: MordakteWortmarke(groesse: (g.height * 0.038).clamp(28.0, 44.0)),
+          ),
         ),
-        const SizedBox(height: MMass.s12),
-        MKnopf(text: l.detektei_beitreten, art: MKnopfArt.zweit, breit: true, onPressed: () => context.go(Routes.beitreten)),
-        const SizedBox(height: MMass.s8),
-        Text(l.detektei_beitreten_hinweis, style: t.leise.copyWith(fontSize: 13)),
-        const TagesfallZettel(),
+        if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
+        MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
+        MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
+        MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, onPressed: () => context.go(Routes.profile)),
+        MTonSchalter(an: l.ton_an, aus: l.ton_aus),
+        if (s.beenden != null) IconButton(tooltip: l.rechner_beenden, color: f.papier, icon: const Icon(Icons.power_settings_new_rounded), onPressed: s.beenden),
       ],
     );
-    final kopf = <Widget>[
-      // Rechts der Tonschalter, links ein gleich breiter Platz: Die Marke bleibt mittig.
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return MHintergrund(
+      child: Stack(
         children: [
-          const SizedBox(width: MMass.tippflaeche),
-          const Expanded(child: MordakteWortmarke()),
+          Positioned(
+            right: -g.width * 0.02,
+            bottom: streifen * 0.62,
+            width: math.min(g.width * 0.66, g.height * 1.2),
+            height: g.height * 0.8,
+            child: IgnorePointer(
+              child: _Auftritt(film?.id ?? '', child: Plakatfiguren(akte: film?.id ?? '')),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: streifen * 1.7,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.9), f.grund],
+                  stops: const [0, 0.5, 1],
+                ),
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(padding: EdgeInsets.fromLTRB(rand, 14, rand - 12, 0), child: leiste),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      padding: EdgeInsets.only(left: rand),
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight, maxWidth: math.min(g.width * 0.52, 860)),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (s.fehler != null) _Fehler(s.fehler!),
+                            if (film != null) ...[
+                              _Auftritt(film.id, child: _Titelblock(film, groesse: titel)),
+                              const SizedBox(height: MMass.s20),
+                              const _Rueckkehr(),
+                              ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                if (s.filme.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 22),
+                    child: Plakatreihe(titel: s.filme, gewaehlt: s.wahl, onWahl: s.onWahl, breite: plakat, rand: rand),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Handy und Tablet hochkant: das Plakat bildschirmgroß, darunter alles Weitere.
+class _Handzettel extends StatelessWidget {
+  const _Handzettel(this.s);
+
+  final _Sicht s;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final g = MediaQuery.sizeOf(context);
+    final f = MFarben.von(context);
+    final oben = MediaQuery.paddingOf(context).top;
+    final film = s.film;
+    final quer = g.width > g.height;
+    final buehne = quer ? g.height * 0.9 : math.min(g.height * 0.64, g.width * 1.42);
+    final rand = g.width >= 600 ? 36.0 : 20.0;
+    final titel = math.min(g.width * 0.165, buehne * 0.17).clamp(44.0, 120.0);
+    final karten = s.karten;
+    final wort = Padding(
+      padding: EdgeInsets.fromLTRB(rand, oben + 8, rand - 10, 0),
+      child: Row(
+        children: [
+          const Expanded(
+            child: Align(alignment: Alignment.centerLeft, child: MordakteWortmarke(groesse: 27)),
+          ),
+          if (s.druck != null) IconButton(tooltip: l.detektei_druck_pdfs, color: f.papier, icon: const Icon(Icons.print_rounded), constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche), onPressed: s.druck),
           MTonSchalter(an: l.ton_an, aus: l.ton_aus),
         ],
       ),
-      // Der kurze Weg zu den PDFs, vor dem Ausweis und ohne Rollen zu finden: aus
-      // demselben Future wie die Mappen; ohne Akte mit Druckfassung bleibt er weg.
-      // Solange der Katalog lädt, hält ein unsichtbarer Knopf seinen Platz: Ausweis
-      // und „Neuer Abend“ springen nicht, wenn er erscheint.
-      FutureBuilder<List<AkteInfo>>(
-        future: _akten,
-        builder: (context, snap) {
-          final laedt = snap.connectionState != ConnectionState.done;
-          final druck = snap.data?.where((a) => a.druckbar).firstOrNull;
-          if (!laedt && druck == null) return const SizedBox.shrink();
-          final knopf = MKnopf(
-            text: l.detektei_druck_pdfs,
-            art: MKnopfArt.zweit,
-            icon: Icons.print_rounded,
-            ganzeWorte: true,
-            onPressed: druck == null ? null : () => context.go(Routes.druckmappeVon(druck.id, ausDetektei: true)),
-          );
-          return Padding(
-            padding: const EdgeInsets.only(top: MMass.s16),
-            // Unsichtbar nur mit seiner Größe: kein Tipp, nichts für den Bildschirmleser.
-            child: Center(child: laedt ? Visibility(visible: false, maintainSize: true, maintainAnimation: true, maintainState: true, child: knopf) : knopf),
-          );
-        },
-      ),
-    ];
-    final kampagne = <Widget>[
-      SchreibtischKopf(marke: l.detektei_kampagne.toUpperCase(), hinweis: l.detektei_kampagne_hinweis),
-      const SizedBox(height: MMass.s20),
-      FutureBuilder<List<AkteInfo>>(
-        future: _akten,
-        builder: (context, snap) {
-          if (snap.hasError) {
-            return MBlatt(
-              art: PapierArt.notiz,
-              neigung: -0.006,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l.detektei_akten_fehler, style: MPapierSchrift.text),
-                  const SizedBox(height: MMass.s12),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: MKnopf(
-                      text: l.detektei_nochmal,
-                      art: MKnopfArt.zweit,
-                      onPressed: () => setState(() => _akten = AktenKatalog.laden()),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
-          final akten = snap.data;
-          if (akten == null) return Text(l.appLoading, style: t.leise);
-          // Am breiten Bildschirm steht derselbe Knopf schon links oben im Bild.
-          final obenLinks = MRahmen.doppelseite(context) ? akten.where((a) => a.druckbar).firstOrNull : null;
-          final mappen = [
-            for (var i = 0; i < akten.length; i++)
-              AkteKarte(
-                akte: akten[i],
-                nummer: i,
-                stand: meta.akten[akten[i].id],
-                onTap: () => context.go(Routes.akteVon(akten[i].id)),
-                // Der Weg zur Druckmappe bei ihrer Mappe, ohne den Umweg über die Akte.
-                // Nur beim Kammerspiel; die übrigen Akten haben den Knopf auf ihrer eigenen Seite.
-                unten: akten[i].druckbar && hatKammerspiel(akten[i].id) && akten[i] != obenLinks
-                    ? Align(
-                        alignment: Alignment.centerLeft,
-                        child: MKnopf(
-                          text: l.detektei_druck_pdfs,
-                          art: MKnopfArt.zweit,
-                          icon: Icons.print_rounded,
-                          ganzeWorte: true,
-                          onPressed: () => context.go(Routes.druckmappeVon(akten[i].id, ausDetektei: true)),
-                        ),
-                      )
-                    : null,
-              ),
-          ];
-          return LayoutBuilder(
-            builder: (context, box) {
-              // Auf breiten Bildschirmen liegen die Mappen zu zweit oder zu dritt nebeneinander.
-              if (box.maxWidth < 640) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: mappen);
-              const abstand = MMass.s20;
-              final spalten = box.maxWidth >= MRahmen.mehrSpaltenAb ? 3 : 2;
-              final breite = ((box.maxWidth - abstand * (spalten - 1)) / spalten).floorToDouble();
-              return Wrap(spacing: abstand, children: [for (final m in mappen) SizedBox(width: breite, child: m)]);
-            },
-          );
-        },
-      ),
-    ];
-    final karten = LayoutBuilder(
-      builder: (context, box) {
-        // Nebeneinander teilen sich die Karten die Breite (Abstand 16).
-        final breite = box.maxWidth < 440 ? box.maxWidth : (box.maxWidth - MMass.s16) / 2;
-        final sammlung = _Eintrag(
-          icon: Icons.style_outlined,
-          titel: l.detektei_sammlung,
-          hinweis: l.detektei_sammlung_hinweis,
-          breite: breite,
-          neigung: -0.006,
-          samen: 31,
-          zusatz: [
-            if (katalog != null) l.karten_sammlung_fortschritt(katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
-            if (neueste != null) l.karten_detektei_neueste(neueste.titel),
-          ],
-          onTap: () => context.go(Routes.sammlung),
-        );
-        final profil = _Eintrag(
-          icon: Icons.badge_outlined,
-          titel: l.detektei_profil,
-          hinweis: l.detektei_profil_hinweis,
-          breite: breite,
-          neigung: 0.007,
-          samen: 47,
-          onTap: () => context.go(Routes.profile),
-        );
-        // Auf der Doppelseite führt der Ausweis ins Profil, dazu ein Knopf ganz unten.
-        if (MRahmen.doppelseite(context)) return sammlung;
-        if (box.maxWidth < 440) {
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [sammlung, const SizedBox(height: MMass.s16), profil]);
-        }
-        // Gleich hohe Karten ohne unbegrenzte Höhe in der Spalte.
-        return IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [Expanded(child: sammlung), const SizedBox(width: MMass.s16), Expanded(child: profil)],
-          ),
-        );
-      },
     );
-    if (MRahmen.doppelseite(context)) {
-      // PC, Steam Deck, großes Tablet: links der eigene Platz, rechts die Akten.
-      return Scaffold(
-        backgroundColor: f.grund,
-        body: MRahmen(
-          weit: true,
-          linkeSpalte: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ...kopf,
-              const SizedBox(height: MMass.s20),
-              const _Ausweis(),
-              const SizedBox(height: MMass.s20),
-              knoepfe,
-              const SizedBox(height: MMass.s20),
-              karten,
-              const SizedBox(height: MMass.s12),
-              Wrap(
-                alignment: WrapAlignment.spaceEvenly,
-                spacing: MMass.s8,
-                children: [
-                  MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: () => context.go(Routes.profile)),
-                  if (Rechner.aktiv)
-                    MKnopf(text: l.rechner_beenden, art: MKnopfArt.leise, icon: Icons.power_settings_new_rounded, onPressed: () => _beenden(context)),
-                ],
+    final held = SizedBox(
+      height: buehne,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(child: Kulissenbild(akte: film?.id ?? '')),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [f.grund.withValues(alpha: 0.72), f.nachtOben.withValues(alpha: 0.2), f.grund.withValues(alpha: 0.1), f.grund],
+                  stops: const [0, 0.24, 0.5, 1],
+                ),
               ),
-            ],
+            ),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kampagne),
-        ),
-      );
-    }
-    return Scaffold(
-      backgroundColor: f.grund,
-      body: MRahmen(
+          Positioned(
+            left: quer ? g.width * 0.36 : -g.width * 0.14,
+            right: quer ? 0 : -g.width * 0.14,
+            bottom: quer ? 0 : buehne * 0.2,
+            top: oben + 44,
+            child: _Auftritt(film?.id ?? '', child: Plakatfiguren(akte: film?.id ?? '')),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: -1,
+            height: buehne * 0.6,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.8), f.grund],
+                  stops: const [0, 0.55, 0.72],
+                ),
+              ),
+            ),
+          ),
+          if (film != null)
+            Positioned(
+              left: rand,
+              right: rand,
+              bottom: 0,
+              child: _Auftritt(film.id, child: _Titelblock(film, groesse: titel, zeile: false)),
+            ),
+          Positioned(left: 0, right: 0, top: 0, child: wort),
+        ],
+      ),
+    );
+    return ColoredBox(
+      color: f.grund,
+      child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ...kopf,
-            const SizedBox(height: MMass.s24),
-            LayoutBuilder(
-              builder: (context, box) {
-                const ausweis = _Ausweis();
-                if (box.maxWidth >= 600) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            if (film == null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: MMass.s24),
+                child: wort,
+              )
+            else
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: film.ansehen,
+                excludeFromSemantics: true,
+                onHorizontalDragEnd: (d) {
+                  final v = d.primaryVelocity ?? 0;
+                  if (v.abs() > 120) s.blaettern(v < 0 ? 1 : -1);
+                },
+                child: held,
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 760 + 2 * rand),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(rand, MMass.s12, rand, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Expanded(flex: 11, child: ausweis),
-                      const SizedBox(width: MMass.s24),
-                      Expanded(flex: 9, child: Padding(padding: const EdgeInsets.only(top: MMass.s8), child: knoepfe)),
+                      if (s.fehler != null) _Fehler(s.fehler!),
+                      if (film != null) ...[
+                        Text(film.zeile, style: MPapierSchrift.erzaehler),
+                        if (film.vermerk != null) _Vermerk(film),
+                        const SizedBox(height: MMass.s16),
+                        const _Rueckkehr(),
+                        ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film, breit: true)),
+                      ],
                     ],
-                  );
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [ausweis, const SizedBox(height: MMass.s24), knoepfe],
-                );
-              },
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(height: MMass.s32),
-            ...kampagne,
-            const SizedBox(height: MMass.s12),
-            karten,
-            const SizedBox(height: MMass.s12),
+            if (s.filme.isNotEmpty) ...[
+              const SizedBox(height: MMass.s24),
+              Plakatreihe(titel: s.filme, gewaehlt: s.wahl, onWahl: s.onWahl, breite: g.width >= 600 ? 150 : 112, rand: rand),
+            ],
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 760 + 2 * rand),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(rand, 0, rand, 32),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const TagesfallZettel(),
+                      const SizedBox(height: MMass.s16),
+                      _Eintrag(
+                        bild: const Icon(Icons.style_outlined, size: 30),
+                        titel: l.detektei_sammlung,
+                        hinweis: karten == null ? l.detektei_sammlung_hinweis : l.karten_sammlung_fortschritt(karten.$1, karten.$2),
+                        zusatz: s.neueste == null ? null : l.karten_detektei_neueste(s.neueste!),
+                        onTap: () => context.go(Routes.sammlung),
+                      ),
+                      const _ProfilEintrag(),
+                      if (s.druck != null) _Eintrag(bild: const Icon(Icons.print_rounded, size: 30), titel: l.detektei_druck_pdfs, onTap: s.druck!),
+                      if (s.beenden != null) _Eintrag(bild: const Icon(Icons.power_settings_new_rounded, size: 30), titel: l.rechner_beenden, onTap: s.beenden!),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -314,110 +417,239 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   }
 }
 
-/// Der Dienstausweis als Knopf zum Profil; der Bildschirmleser liest Name, Rang
-/// und Erfahrungspunkte in einem Satz.
-class _Ausweis extends StatelessWidget {
-  const _Ausweis();
+/// Blendet beim Wechsel des Films weich über.
+class _Auftritt extends StatelessWidget {
+  const _Auftritt(this.id, {required this.child});
+
+  final String id;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: MBewegung.normal(context),
+    switchInCurve: Curves.easeOutCubic,
+    switchOutCurve: const Interval(0.5, 1, curve: Curves.easeIn),
+    layoutBuilder: (jetzt, frueher) => Stack(
+      alignment: Alignment.bottomLeft,
+      children: [
+        for (final k in frueher)
+          Positioned.fill(
+            child: OverflowBox(
+              alignment: Alignment.bottomLeft,
+              maxHeight: double.infinity,
+              child: ExcludeSemantics(child: k),
+            ),
+          ),
+        ?jetzt,
+      ],
+    ),
+    transitionBuilder: (kind, a) => FadeTransition(
+      opacity: a,
+      child: SlideTransition(
+        position: Tween(begin: const Offset(0.03, 0), end: Offset.zero).animate(a),
+        child: kind,
+      ),
+    ),
+    child: KeyedSubtree(key: ValueKey(id), child: child),
+  );
+}
+
+/// Marke, Schriftzug und der eine Satz.
+class _Titelblock extends StatelessWidget {
+  const _Titelblock(this.film, {required this.groesse, this.zeile = true});
+
+  final Filmtitel film;
+  final double groesse;
+  final bool zeile;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(film.marke, style: MPapierSchrift.marke.copyWith(color: MFarben.von(context).akzentHell)),
+      SizedBox(height: groesse * 0.1),
+      MAktentitel(akte: film.id, titel: film.titel, groesse: groesse),
+      if (zeile) ...[
+        SizedBox(height: groesse * 0.14),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Text(film.zeile, style: MPapierSchrift.erzaehler.copyWith(fontSize: 23)),
+        ),
+        if (film.vermerk != null) _Vermerk(film),
+      ],
+    ],
+  );
+}
+
+/// Bisheriges Ergebnis einer Akte.
+class _Vermerk extends StatelessWidget {
+  const _Vermerk(this.film);
+
+  final Filmtitel film;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final l = L.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: MMass.s8),
+      child: Row(
+        children: [
+          if (film.geloest) ...[Icon(Icons.check_circle_rounded, size: 20, color: f.akzentHell), const SizedBox(width: 7)],
+          Flexible(
+            child: Text([if (film.geloest) l.verdict_stamp_solid, film.vermerk!].join(', '), style: MPapierSchrift.leise.copyWith(color: f.akzentHell, fontSize: 17)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Spielen, Akte ansehen, Beitreten.
+class _Knoepfe extends StatelessWidget {
+  const _Knoepfe(this.film, {this.breit = false});
+
+  final Filmtitel film;
+  final bool breit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final spielen = MKnopf(text: l.start_spielen, icon: Icons.play_arrow_rounded, gross: true, breit: breit, onPressed: film.spielen);
+    final ansehen = MKnopf(text: l.start_ansehen, art: MKnopfArt.zweit, breit: breit, ganzeWorte: true, onPressed: film.ansehen);
+    final beitreten = MKnopf(
+      text: l.detektei_beitreten,
+      art: breit ? MKnopfArt.zweit : MKnopfArt.leise,
+      breit: breit,
+      ganzeWorte: true,
+      semantik: '${l.detektei_beitreten}. ${l.detektei_beitreten_hinweis}',
+      onPressed: () => context.go(Routes.beitreten),
+    );
+    if (!breit) return Wrap(spacing: MMass.s12, runSpacing: MMass.s12, crossAxisAlignment: WrapCrossAlignment.center, children: [spielen, ansehen, beitreten]);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final neben = box.maxWidth > 250 * MediaQuery.textScalerOf(context).scale(1);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            spielen,
+            const SizedBox(height: MMass.s12),
+            if (neben)
+              Row(
+                children: [
+                  Expanded(child: ansehen),
+                  const SizedBox(width: MMass.s12),
+                  Expanded(child: beitreten),
+                ],
+              )
+            else ...[
+              ansehen,
+              const SizedBox(height: MMass.s12),
+              beitreten,
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Ein abgelegter Abend (Solo oder reihum) und ein Platz in einem Online-Abend.
+class _Rueckkehr extends StatelessWidget {
+  const _Rueckkehr();
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 560),
+    child: const Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [AbendRueckkehr(), OnlineRueckkehr()]),
+  );
+}
+
+class _Fehler extends StatelessWidget {
+  const _Fehler(this.nochmal);
+
+  final VoidCallback nochmal;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return MBlatt(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l.detektei_akten_fehler, style: MPapierSchrift.text),
+          const SizedBox(height: MMass.s12),
+          MKnopf(text: l.detektei_nochmal, art: MKnopfArt.zweit, onPressed: nochmal),
+        ],
+      ),
+    );
+  }
+}
+
+/// Zeile unter den Plakaten: Bild, Titel, Hinweis.
+class _Eintrag extends StatelessWidget {
+  const _Eintrag({required this.bild, required this.titel, required this.onTap, this.hinweis, this.zusatz});
+
+  final Widget bild;
+  final String titel;
+  final String? hinweis;
+  final String? zusatz;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: MMass.s12),
+      child: Semantics(
+        button: true,
+        child: MBlatt(
+          onTap: onTap,
+          padding: const EdgeInsets.fromLTRB(16, 13, 12, 13),
+          child: Row(
+            children: [
+              IconTheme.merge(
+                data: IconThemeData(color: f.akzent),
+                child: SizedBox(width: 46, child: Center(child: bild)),
+              ),
+              const SizedBox(width: MMass.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MGanzeWorte(titel, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 23)),
+                    if (hinweis != null) Text(hinweis!, style: MPapierSchrift.leise),
+                    if (zusatz != null) Text(zusatz!, style: MPapierSchrift.leise.copyWith(color: f.akzentHell)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: f.papierLeise),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Das eigene Gesicht mit Rang; führt ins Profil.
+class _ProfilEintrag extends StatelessWidget {
+  const _ProfilEintrag();
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final meta = context.watch<MetaStore>();
     final name = meta.name ?? l.name_default;
-    void zumProfil() => context.go(Routes.profile);
-    return Semantics(
-      button: true,
-      label: l.profil_chip_semantik(name, l.rankName(meta.rank), meta.xp),
-      onTap: zumProfil,
-      excludeSemantics: true,
-      child: Transform.rotate(
-        angle: -0.008,
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: zumProfil,
-            borderRadius: BorderRadius.circular(9),
-            splashFactory: NoSplash.splashFactory,
-            highlightColor: Colors.white.withValues(alpha: 0.05),
-            child: Dienstausweis(meta: meta),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Eintrag „Sammlung“ oder „Profil“ unter der Kampagne: eine Karteikarte mit
-/// Titel über der roten Kopflinie, Hinweis in Tinte und Randnotizen in Füller.
-class _Eintrag extends StatelessWidget {
-  const _Eintrag({
-    required this.icon,
-    required this.titel,
-    required this.hinweis,
-    required this.onTap,
-    required this.breite,
-    this.zusatz = const [],
-    this.neigung = 0,
-    this.samen = 7,
-  });
-
-  final IconData icon;
-  final String titel;
-  final String hinweis;
-  final VoidCallback onTap;
-
-  /// Breite der Karte. Sie steht unter [IntrinsicHeight] und misst sich deshalb
-  /// nicht selbst (kein [LayoutBuilder]).
-  final double breite;
-
-  /// Zusätzliche Zeilen unter dem Hinweis (z. B. Fortschritt der Sammlung).
-  final List<String> zusatz;
-  final double neigung;
-  final int samen;
-
-  static const _rand = EdgeInsets.fromLTRB(16, 12, 16, 18);
-
-  @override
-  Widget build(BuildContext context) {
-    // Platz des Titels zwischen Symbol (22 + 8) und Pfeil (20). Das Wort bleibt ganz
-    // (bei großer Schrift auf schmalem Handy etwas kleiner), und die rote Kopflinie
-    // liegt unter der gemessenen Höhe des Titels.
-    final titelBreite = breite - _rand.horizontal - 50;
-    final titelStil = GanzeWorte.passend(context, titel, MPapierSchrift.ueberschrift.copyWith(fontSize: 20, height: 1.3), titelBreite);
-    final tp = TextPainter(
-      text: TextSpan(text: titel, style: DefaultTextStyle.of(context).style.merge(titelStil)),
-      textDirection: TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout(maxWidth: titelBreite > 0 ? titelBreite : double.infinity);
-    final kopf = _rand.top + tp.height + 8;
-    tp.dispose();
-    return Semantics(
-      button: true,
-      child: MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: kopf,
-        neigung: neigung,
-        samen: samen,
-        onTap: onTap,
-        padding: _rand,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: MRoh.tinte, size: 22),
-                const SizedBox(width: MMass.s8),
-                Expanded(child: Text(titel, style: titelStil)),
-                const Icon(Icons.arrow_forward_rounded, color: MRoh.tinteLeise, size: 20),
-              ],
-            ),
-            const SizedBox(height: 14),
-            // Zeilen im Abstand der Linien auf der Karteikarte (26).
-            Text(hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15, height: 26 / 15)),
-            for (final z in zusatz) Text(z, style: MPapierSchrift.hand.copyWith(fontSize: 20, height: 26 / 20)),
-          ],
-        ),
+    return MergeSemantics(
+      child: _Eintrag(
+        bild: MPortrait(look: detektivAussehen(meta), groesse: 46),
+        titel: l.detektei_profil,
+        hinweis: '$name, ${l.rankName(meta.rank)}',
+        onTap: () => context.go(Routes.profile),
       ),
     );
   }

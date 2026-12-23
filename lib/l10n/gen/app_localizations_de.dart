@@ -6053,4 +6053,18 @@ class LDe extends L {
 
   @override
   String get solo_notiert => 'Fürs Notizbuch';
+
+  @override
+  String get start_spielen => 'Spielen';
+
+  @override
+  String get start_ansehen => 'Akte ansehen';
+
+  @override
+  String start_akte_nummer(String n) {
+    return 'Akte $n';
+  }
+
+  @override
+  String get start_eigener_abend => 'Eigenen Abend planen';
 }

@@ -1686,9 +1686,6 @@
   "tagesfall_anklagen": "Accuse {name}",
   "tagesfall_serie": "Solved {tage, plural, one{1 day} other{{tage} days}} in a row",
   "titel_taste": "Press any key",
-  "titel_wer": "Who?",
-  "titel_warum": "Why?",
-  "titel_womit": "How?",
   "detektei_akte_stand": "{abende, plural, one{{punkte} out of 9} other{best {punkte} out of 9}}",
   "solo_genug_gehoert": "You've heard what matters. Now you decide on the map.",
   "solo_am_rande": "Overheard in passing",
@@ -1696,5 +1693,10 @@
   "solo_am_rande_wer": "{name} with {partner}",
   "karte_hinweis_auf": "Show instructions",
   "karte_hinweis_zu": "Hide instructions",
-  "solo_notiert": "For the notebook"
+  "solo_notiert": "For the notebook",
+  "start_spielen": "Play",
+  "start_ansehen": "View case",
+  "start_akte_nummer": "Case {n}",
+  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
+  "start_eigener_abend": "Plan your own evening"
 }

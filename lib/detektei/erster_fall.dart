@@ -18,12 +18,18 @@ import '../stil/mappe/assistent_formular.dart' show MFormkopf;
 import '../stil/stil.dart';
 
 /// Erster Fall (M8, Einstieg): Wer noch keinen Abend gespielt hat und keinen
-/// abgelegten Abend hat, findet auf dem Schreibtisch die Akte „Dein erster
-/// Fall“. Ein Tipp legt einen Solo-Abend im Schlosskeller an (Bots spielen die
+/// abgelegten Abend hat, findet beim Schlosskeller auf der Startseite „Dein erster
+/// Fall“ statt der gewöhnlichen Knöpfe. Ein Tipp legt einen Solo-Abend im Schlosskeller an (Bots spielen die
 /// Gäste, Deck und Erkundungsorte wie im Assistenten) und öffnet ihn: ohne
 /// Assistent in weniger als einer Minute am Tatort.
 class ErsterFall extends StatefulWidget {
-  const ErsterFall({super.key});
+  const ErsterFall({super.key, required this.gewaehlt, required this.sonst});
+
+  /// Der Film, der gerade groß im Bild steht.
+  final String gewaehlt;
+
+  /// Die gewöhnlichen Knöpfe, wenn es nicht der erste Fall ist.
+  final Widget sonst;
 
   /// Akte des ersten Falls: die erste der Kampagne, mit Gesprächen mit Zeugen.
   static const akte = 'schlosskeller';
@@ -68,40 +74,38 @@ class _ErsterFallState extends State<ErsterFall> {
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool?>(
-        valueListenable: AbendSpeicher.abgelegt,
-        builder: (context, abgelegt, _) => _akte(context, abgelegt),
-      );
+  Widget build(BuildContext context) => ValueListenableBuilder<bool?>(valueListenable: AbendSpeicher.abgelegt, builder: (context, abgelegt, _) => _akte(context, abgelegt));
 
   Widget _akte(BuildContext context, bool? abgelegt) {
     final meta = context.watch<MetaStore>();
     // Unbekannt oder ein abgelegter Abend: erst der, dann der erste Fall.
-    if (abgelegt != false || meta.gebuchteAbende.isNotEmpty) return const SizedBox.shrink();
+    if (widget.gewaehlt != ErsterFall.akte || abgelegt != false || meta.gebuchteAbende.isNotEmpty) return widget.sonst;
     final l = L.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s16),
-      child: MBlatt(
-        key: const ValueKey('erster-fall'),
-        art: PapierArt.akte,
-        klammer: true,
-        neigung: -0.005,
-        samen: 101,
-        randFarbe: AkteStil.fuer(ErsterFall.akte).akzent,
-        padding: const EdgeInsets.fromLTRB(18, 26, 18, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+    return Column(
+      key: const ValueKey('erster-fall'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MFormkopf(l.erster_fall_marke),
+        const SizedBox(height: MMass.s4),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Text(l.erster_fall_text, style: MPapierSchrift.text),
+        ),
+        const SizedBox(height: MMass.s16),
+        Wrap(
+          spacing: MMass.s12,
+          runSpacing: MMass.s12,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            MFormkopf(l.erster_fall_marke),
-            const SizedBox(height: MMass.s8),
-            Text(l.erster_fall_text, style: MPapierSchrift.text),
-            const SizedBox(height: MMass.s16),
-            MKnopf(text: l.erster_fall_los, icon: Icons.search_rounded, breit: true, gross: true, onPressed: _laeuft ? null : _los),
-            const SizedBox(height: MMass.s8),
-            Text(l.erster_fall_hinweis, style: MPapierSchrift.leise.copyWith(fontSize: 13)),
+            MKnopf(text: l.erster_fall_los, icon: Icons.search_rounded, gross: true, onPressed: _laeuft ? null : _los),
+            MKnopf(text: l.start_eigener_abend, art: MKnopfArt.zweit, onPressed: () => context.go(Routes.abendNeu)),
+            MKnopf(text: l.detektei_beitreten, art: MKnopfArt.leise, onPressed: () => context.go(Routes.beitreten)),
           ],
         ),
-      ),
+        const SizedBox(height: MMass.s8),
+        Text(l.erster_fall_hinweis, style: MPapierSchrift.leise),
+      ],
     );
   }
 }

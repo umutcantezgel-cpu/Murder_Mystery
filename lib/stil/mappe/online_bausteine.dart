@@ -4,7 +4,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../kino.dart';
 import '../tokens.dart';
+import 'aktenmappe.dart';
+import 'blatt.dart';
 import 'material.dart';
 import 'zeichen.dart';
 
@@ -82,7 +85,7 @@ class MOnlineSilhouette extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: MPapierSchrift.hand.copyWith(fontSize: (groesse * 0.2).clamp(15, 22)),
+                      style: MDruckSchrift.hand.copyWith(fontSize: (groesse * 0.2).clamp(15, 22)),
                     ),
                   ),
                 ),
@@ -305,14 +308,10 @@ class _BriefmarkenMaler extends CustomPainter {
 }
 
 // ------------------------------------------------------------ Taschenuhr
-
-/// Taschenuhr aus Messing, deren Sekundenzeiger ruhig im Sekundentakt springt:
-/// das Zeichen fürs Warten. Bei „Bewegung reduzieren“ steht sie still. Die
-/// Zeiger zeigen keine echte Uhrzeit; die Uhr ist reine Zierde.
+/// Kleiner Kreis, der zeigt: Es geht weiter, sobald alle so weit sind.
 class MOnlineTaschenuhr extends StatefulWidget {
   const MOnlineTaschenuhr({super.key, this.groesse = 46});
 
-  /// Durchmesser des Gehäuses.
   final double groesse;
 
   @override
@@ -348,208 +347,74 @@ class _MOnlineTaschenuhrState extends State<MOnlineTaschenuhr> {
         child: RepaintBoundary(
           child: SizedBox(
             width: widget.groesse,
-            height: widget.groesse * 1.24,
-            child: CustomPaint(painter: _UhrMaler(_sekunde)),
+            height: widget.groesse,
+            child: CustomPaint(painter: _UhrMaler(_sekunde, MFarben.von(context).akzent, MFarben.von(context).papier)),
           ),
         ),
       );
 }
-
 class _UhrMaler extends CustomPainter {
-  const _UhrMaler(this.sekunde);
+  _UhrMaler(this.sekunde, this.licht, this.leise);
 
   final int sekunde;
+  final Color licht;
+  final Color leise;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final r = w / 2;
-    final m = Offset(r, size.height - r);
-    final gehaeuse = Rect.fromCircle(center: m, radius: r);
-
-    // Bügel und Krone über dem Gehäuse.
-    final kroneMitte = Offset(r, m.dy - r - w * 0.04);
-    canvas.drawCircle(
-      Offset(r, kroneMitte.dy - w * 0.1),
-      w * 0.085,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.045
-        ..color = MRoh.messingMitte,
-    );
-    final krone = Rect.fromCenter(center: kroneMitte, width: w * 0.17, height: w * 0.11);
-    canvas.drawRRect(RRect.fromRectAndRadius(krone, Radius.circular(w * 0.025)), Paint()..shader = messingVerlauf().createShader(krone));
-
-    // Schatten und Gehäuse.
-    canvas.drawCircle(
-      m + const Offset(1.5, 2.5),
-      r * 0.97,
-      Paint()
-        ..color = Colors.black.withValues(alpha: 0.45)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-    );
-    canvas.drawCircle(
-      m,
-      r,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.35, -0.4),
-          colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel],
-          stops: [0, 0.55, 1],
-        ).createShader(gehaeuse),
-    );
-    canvas.drawCircle(m, r * 0.86, Paint()..color = MRoh.messingDunkel);
-
-    // Zifferblatt.
-    final blatt = Rect.fromCircle(center: m, radius: r * 0.81);
-    canvas.drawCircle(
-      m,
-      r * 0.81,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.25, -0.3),
-          colors: [Color(0xFFFCF8EE), Color(0xFFE6DAC0)],
-        ).createShader(blatt),
-    );
-    final strich = Paint()
-      ..color = MRoh.tinte
+    final m = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    final p = Paint()
+      ..strokeWidth = r * 0.16
       ..strokeCap = StrokeCap.round;
-    for (var i = 0; i < 60; i++) {
-      final gross = i % 5 == 0;
-      if (!gross && r < 20) continue;
-      final winkel = i * math.pi / 30 - math.pi / 2;
-      final richtung = Offset(math.cos(winkel), math.sin(winkel));
-      strich.strokeWidth = gross ? math.max(1.2, r * 0.06) : 0.7;
-      canvas.drawLine(m + richtung * (r * (gross ? 0.62 : 0.7)), m + richtung * (r * 0.76), strich);
+    for (var i = 0; i < 12; i++) {
+      final w = i * math.pi / 6 - math.pi / 2;
+      final d = Offset(math.cos(w), math.sin(w));
+      final alter = (sekunde - i) % 12;
+      p.color = alter < 5 ? licht.withValues(alpha: 1 - alter * 0.18) : leise.withValues(alpha: 0.2);
+      canvas.drawLine(m + d * (r * 0.62), m + d * (r * 0.9), p);
     }
-
-    // Stunden- und Minutenzeiger (ruhig, fast still), dann der springende Sekundenzeiger.
-    final minuten = 8 + (sekunde % 3600) / 60;
-    final stunden = 10 + minuten / 60;
-    void zeiger(double anteil, double laenge, double breite, Color farbe, {double rueck = 0.12}) {
-      final winkel = anteil * 2 * math.pi - math.pi / 2;
-      final richtung = Offset(math.cos(winkel), math.sin(winkel));
-      canvas.drawLine(
-        m - richtung * (r * rueck),
-        m + richtung * laenge,
-        Paint()
-          ..color = farbe
-          ..strokeWidth = breite
-          ..strokeCap = StrokeCap.round,
-      );
-    }
-
-    zeiger(stunden / 12, r * 0.42, math.max(1.6, r * 0.09), MRoh.tinte);
-    zeiger(minuten / 60, r * 0.62, math.max(1.2, r * 0.06), MRoh.tinte);
-    zeiger((sekunde % 60) / 60, r * 0.7, math.max(0.8, r * 0.03), MRoh.stempelRot, rueck: 0.2);
-    canvas.drawCircle(m, math.max(1.6, r * 0.07), Paint()..shader = messingVerlauf().createShader(Rect.fromCircle(center: m, radius: r * 0.07)));
-
-    // Glasreflex.
-    canvas.drawArc(
-      Rect.fromCircle(center: m, radius: r * 0.7),
-      -2.7,
-      1.1,
-      false,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r * 0.08
-        ..strokeCap = StrokeCap.round
-        ..color = Colors.white.withValues(alpha: 0.35),
-    );
   }
 
   @override
-  bool shouldRepaint(covariant _UhrMaler alt) => alt.sekunde != sekunde;
+  bool shouldRepaint(covariant _UhrMaler alt) => alt.sekunde != sekunde || alt.licht != licht;
 }
 
 // ------------------------------------------------------------ Platzkarte
-
-/// Platzkarte aus Karton: oben ein Kontrollabschnitt ([abschnitt]), darunter
-/// nach einer Perforation der Hauptteil ([child]). An der Perforation sind
-/// beide Seiten halbrund eingekerbt, wie bei einer Eintrittskarte.
+/// Eintrittskarte: oben der Abschnitt mit dem Code, unter der Perforation die Angaben.
 class MOnlineTicket extends StatelessWidget {
-  const MOnlineTicket({
-    super.key,
-    required this.abschnitt,
-    required this.child,
-    this.neigung = 0,
-    this.samen = 5,
-    this.art = PapierArt.akte,
-  });
+  const MOnlineTicket({super.key, required this.abschnitt, required this.child});
 
   final Widget abschnitt;
   final Widget child;
-  final double neigung;
-  final int samen;
-  final PapierArt art;
 
   @override
-  Widget build(BuildContext context) {
-    Widget ticket = RepaintBoundary(
-      child: Column(
+  Widget build(BuildContext context) => Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Kerbstueck(
-            unten: true,
-            art: art,
-            samen: samen,
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-            child: abschnitt,
-          ),
-          _Kerbstueck(
-            oben: true,
-            perforation: true,
-            art: art,
-            samen: samen + 1,
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-            child: child,
-          ),
+          _Kerbstueck(unten: true, padding: const EdgeInsets.fromLTRB(22, 16, 22, 16), child: abschnitt),
+          _Kerbstueck(oben: true, padding: const EdgeInsets.fromLTRB(22, 20, 22, 22), child: child),
         ],
-      ),
-    );
-    return neigung == 0 ? ticket : Transform.rotate(angle: neigung, child: ticket);
-  }
+      );
 }
-
 class _Kerbstueck extends StatelessWidget {
-  const _Kerbstueck({
-    required this.child,
-    required this.art,
-    required this.samen,
-    required this.padding,
-    this.oben = false,
-    this.unten = false,
-    this.perforation = false,
-  });
+  const _Kerbstueck({required this.child, required this.padding, this.oben = false, this.unten = false});
 
   final Widget child;
-  final PapierArt art;
-  final int samen;
   final EdgeInsets padding;
   final bool oben;
   final bool unten;
-  final bool perforation;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-        painter: _KerbenSchatten(oben: oben, unten: unten),
-        child: ClipPath(
-          clipper: _KerbenClipper(oben: oben, unten: unten),
+  Widget build(BuildContext context) => ClipPath(
+        clipper: _KerbenClipper(oben: oben, unten: unten),
+        child: MTafelGrund(
+          staerke: 1,
+          ton: unten ? MFarben.von(context).akzent : null,
           child: CustomPaint(
-            painter: PapierMaler(art: art, samen: samen, flecken: false),
-            foregroundPainter: perforation ? const _PerforationMaler() : null,
-            child: MFlaeche.papier(
-              child: Builder(
-                builder: (context) => DefaultTextStyle.merge(
-                  style: MSchrift.von(context).text,
-                  child: IconTheme.merge(
-                    data: const IconThemeData(color: MRoh.tinte),
-                    child: Padding(padding: padding, child: child),
-                  ),
-                ),
-              ),
-            ),
+            foregroundPainter: oben ? _PerforationMaler(MFarben.von(context).papier) : null,
+            child: DefaultTextStyle.merge(style: MSchrift.von(context).text, child: Padding(padding: padding, child: child)),
           ),
         ),
       );
@@ -583,33 +448,16 @@ class _KerbenClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(covariant _KerbenClipper alt) => alt.oben != oben || alt.unten != unten;
 }
-
-class _KerbenSchatten extends CustomPainter {
-  const _KerbenSchatten({required this.oben, required this.unten});
-
-  final bool oben;
-  final bool unten;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    final pfad = _kerbenPfad(size, oben: oben, unten: unten);
-    canvas.drawShadow(pfad.shift(const Offset(0, 2)), Colors.black, 5, false);
-  }
-
-  @override
-  bool shouldRepaint(covariant _KerbenSchatten alt) => alt.oben != oben || alt.unten != unten;
-}
-
-/// Gestrichelte Perforation an der Oberkante zwischen den Kerben.
 class _PerforationMaler extends CustomPainter {
-  const _PerforationMaler();
+  const _PerforationMaler(this.farbe);
+
+  final Color farbe;
 
   @override
   void paint(Canvas canvas, Size size) {
     final p = Paint()
-      ..color = MRoh.tinte.withValues(alpha: 0.38)
-      ..strokeWidth = 1.4
+      ..color = farbe.withValues(alpha: 0.45)
+      ..strokeWidth = 1.6
       ..strokeCap = StrokeCap.round;
     for (var x = _kerbe + 6; x < size.width - _kerbe - 6; x += 9) {
       canvas.drawLine(Offset(x, 1.5), Offset(math.min(x + 4, size.width - _kerbe - 6), 1.5), p);
@@ -617,121 +465,22 @@ class _PerforationMaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _PerforationMaler alt) => false;
+  bool shouldRepaint(covariant _PerforationMaler alt) => alt.farbe != farbe;
 }
 
 // ------------------------------------------------------------ Protokollstreifen
-
-/// Protokollstreifen: ein schmaler Streifen Fernschreibpapier mit gerissenen
-/// Kanten oben und unten und einer Lochreihe links, wie ein Abhörprotokoll.
-/// [randFarbe] zieht einen Registerstrich neben der Lochreihe (Farbcode einer Figur).
+/// Eintrag im Verlauf: was gerade gesagt oder gefunden wurde.
 class MOnlineProtokoll extends StatelessWidget {
-  const MOnlineProtokoll({super.key, required this.child, this.samen = 3, this.neigung = 0, this.randFarbe});
+  const MOnlineProtokoll({super.key, required this.child, this.randFarbe});
 
   final Widget child;
-  final int samen;
-  final double neigung;
+
+  /// Farbe der Gruppe oder Person.
   final Color? randFarbe;
 
   @override
-  Widget build(BuildContext context) {
-    Widget streifen = RepaintBoundary(
-      child: CustomPaint(
-        painter: _RissSchatten(samen),
-        child: ClipPath(
-          clipper: _RissClipper(samen),
-          child: CustomPaint(
-            painter: PapierMaler(art: PapierArt.telegramm, samen: samen, flecken: false),
-            foregroundPainter: _LochreiheMaler(randFarbe),
-            child: MFlaeche.papier(
-              child: Builder(
-                builder: (context) => DefaultTextStyle.merge(
-                  style: MSchrift.von(context).text,
-                  child: Padding(padding: const EdgeInsets.fromLTRB(38, 18, 16, 18), child: child),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    return neigung == 0 ? streifen : Transform.rotate(angle: neigung, child: streifen);
-  }
-}
-
-Path _rissPfad(Size s, int samen) {
-  final z = MaterialZufall(samen * 97 + s.width.round());
-  final p = Path()..moveTo(0, z.zwischen(1, 4));
-  for (var x = 6.0; x < s.width; x += 6) {
-    p.lineTo(x, z.zwischen(0.5, 4.5));
-  }
-  p
-    ..lineTo(s.width, z.zwischen(1, 4))
-    ..lineTo(s.width, s.height - z.zwischen(1, 4));
-  for (var x = s.width - 6; x > 0; x -= 6) {
-    p.lineTo(x, s.height - z.zwischen(0.5, 4.5));
-  }
-  return p
-    ..lineTo(0, s.height - z.zwischen(1, 4))
-    ..close();
-}
-
-class _RissClipper extends CustomClipper<Path> {
-  const _RissClipper(this.samen);
-
-  final int samen;
-
-  @override
-  Path getClip(Size size) => _rissPfad(size, samen);
-
-  @override
-  bool shouldReclip(covariant _RissClipper alt) => alt.samen != samen;
-}
-
-class _RissSchatten extends CustomPainter {
-  const _RissSchatten(this.samen);
-
-  final int samen;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    canvas.drawShadow(_rissPfad(size, samen).shift(const Offset(0, 2)), Colors.black, 5, false);
-  }
-
-  @override
-  bool shouldRepaint(covariant _RissSchatten alt) => alt.samen != samen;
-}
-
-class _LochreiheMaler extends CustomPainter {
-  const _LochreiheMaler(this.randFarbe);
-
-  final Color? randFarbe;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final loch = Paint()..color = const Color(0xFF231B1F).withValues(alpha: 0.78);
-    final saum = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8
-      ..color = Colors.white.withValues(alpha: 0.45);
-    for (var y = 14.0; y < size.height - 8; y += 18) {
-      canvas.drawCircle(Offset(12, y), 3.4, loch);
-      canvas.drawCircle(Offset(12.4, y + 0.6), 3.6, saum);
-    }
-    final strich = Paint()
-      ..color = MRoh.tinte.withValues(alpha: 0.28)
-      ..strokeWidth = 1;
-    for (var y = 6.0; y < size.height - 6; y += 7) {
-      canvas.drawLine(Offset(23, y), Offset(23, y + 3.5), strich);
-    }
-    if (randFarbe != null) {
-      canvas.drawRect(Rect.fromLTWH(27, 6, 4, size.height - 12), Paint()..color = randFarbe!.withValues(alpha: 0.85));
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _LochreiheMaler alt) => alt.randFarbe != randFarbe;
+  Widget build(BuildContext context) =>
+      MBlatt(art: PapierArt.notiz, randFarbe: randFarbe, padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: child);
 }
 
 // ------------------------------------------------------------ Stimmkreis
@@ -771,7 +520,7 @@ class _KreuzMaler extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.6
-        ..color = MRoh.tinte.withValues(alpha: 0.75),
+        ..color = MRoh.papier.withValues(alpha: 0.75),
     );
     if (t <= 0) return;
     final stift = Paint()
@@ -799,116 +548,28 @@ class _KreuzMaler extends CustomPainter {
 }
 
 // ------------------------------------------------------------ Aktendeckel
-
-/// Geschlossener Aktendeckel aus Manilakarton mit Reiter: das Gegenstück zur
-/// offenen [MAktenmappe]. Der Inhalt liegt auf dem Karton (Tintenschrift).
+/// Antippbare Tafel mit Lichtstreifen; [reiter] steht als stumme Marke darüber.
 class MOnlineAktendeckel extends StatelessWidget {
-  const MOnlineAktendeckel({super.key, required this.child, this.reiter, this.farbe, this.neigung = 0});
+  const MOnlineAktendeckel({super.key, required this.child, this.reiter, this.farbe});
 
   final Widget child;
-
-  /// Beschriftung des Reiters (Schreibmaschine, Originalschreibung).
   final String? reiter;
-
-  /// Band unter dem Reiter; ohne Angabe der Akzent.
   final Color? farbe;
-  final double neigung;
 
   @override
-  Widget build(BuildContext context) {
-    final band = farbe ?? MFarben.von(context).akzent;
-    const ecken = BorderRadius.only(
-      topRight: Radius.circular(6),
-      bottomLeft: Radius.circular(6),
-      bottomRight: Radius.circular(6),
-    );
-    Widget deckel = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Der Reiter ist ein Aktenzeichen und bleibt für den Bildschirmleser stumm:
-        // Ein Deckel ist meist ein Knopf, dessen Name nur der Inhalt sein soll.
-        if (reiter != null)
-          ExcludeSemantics(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16),
-              child: CustomPaint(
-                painter: _DeckelReiterMaler(Color.lerp(MRoh.manila, Colors.white, 0.08)!),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 7, 22, 5),
-                  child: Text(reiter!, style: MRohSchrift.schreibmaschine.copyWith(fontSize: 13, color: MRoh.tinte, letterSpacing: 1.2)),
-                ),
-              ),
-            ),
-          ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: ecken,
-            boxShadow: [
-              BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 14, offset: const Offset(0, 6)),
-              BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 2, offset: const Offset(0, 1)),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: ecken,
-            child: CustomPaint(
-              painter: const ManilaMaler(samen: 5),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(height: 5, color: band.withValues(alpha: 0.85)),
-                  MFlaeche.papier(
-                    child: Builder(
-                      builder: (context) => DefaultTextStyle.merge(
-                        style: MSchrift.von(context).text,
-                        child: IconTheme.merge(
-                          data: const IconThemeData(color: MRoh.tinte),
-                          child: Padding(padding: const EdgeInsets.fromLTRB(14, 12, 12, 12), child: child),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+  Widget build(BuildContext context) => MAktenmappe(
+        farbe: farbe,
+        padding: const EdgeInsets.fromLTRB(18, 14, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Stumm: Der Name des Knopfs soll nur der Inhalt sein.
+            if (reiter != null) ExcludeSemantics(child: Text(reiter!, style: MSchrift.von(context).marke)),
+            child,
+          ],
         ),
-      ],
-    );
-    deckel = RepaintBoundary(child: deckel);
-    return neigung == 0 ? deckel : Transform.rotate(angle: neigung, child: deckel);
-  }
-}
-
-class _DeckelReiterMaler extends CustomPainter {
-  const _DeckelReiterMaler(this.farbe);
-
-  final Color farbe;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Path()
-      ..moveTo(0, size.height)
-      ..lineTo(8, 2)
-      ..quadraticBezierTo(10, 0, 14, 0)
-      ..lineTo(size.width - 14, 0)
-      ..quadraticBezierTo(size.width - 10, 0, size.width - 8, 2)
-      ..lineTo(size.width, size.height)
-      ..close();
-    canvas.drawShadow(p, Colors.black, 2, false);
-    canvas.drawPath(
-      p,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color.lerp(farbe, Colors.white, 0.2)!, farbe],
-        ).createShader(Offset.zero & size),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _DeckelReiterMaler alt) => alt.farbe != farbe;
+      );
 }
 
 // ------------------------------------------------------------ Bildzeile

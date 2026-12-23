@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_tafel.dart';
 import 'blatt.dart';
@@ -17,7 +18,7 @@ import 'zeichen.dart';
 /// Muster kommen aus [MaterialZufall] und hängen nie vom Spielstand ab.
 
 /// Papier eines Beweisanhängers: heller Karton zwischen Manila und Aktenpapier.
-final Color _anhaengerKarton = Color.lerp(MRoh.manila, MRoh.blatt, 0.55)!;
+const _anhaengerKarton = Color(0xFFE6D2AB);
 
 /// Beweisanhänger: ein Kartonetikett mit abgeschrägten Ecken, Messingöse und
 /// Schnur. Oben steht eine Schreibmaschinenzeile (z. B. „Beweisstück Nr. 03“),
@@ -51,7 +52,7 @@ class MBeweisanhaenger extends StatelessWidget {
                   Text(
                     kopf!,
                     textAlign: TextAlign.center,
-                    style: MPapierSchrift.maschine.copyWith(fontSize: 13, letterSpacing: 1.4, color: MRoh.stempelRot),
+                    style: MDruckSchrift.maschine.copyWith(fontSize: 13, letterSpacing: 1.4, color: MDruck.rot),
                   ),
                   const SizedBox(height: 8),
                   const MPerforation(),
@@ -105,7 +106,7 @@ class _AnhaengerMaler extends CustomPainter {
         ..shader = ui.Gradient.linear(
           flaeche.topLeft,
           flaeche.bottomRight,
-          [Color.lerp(grund, Colors.white, 0.3)!, grund, Color.lerp(grund, MRoh.manilaDunkel, 0.35)!],
+          [Color.lerp(grund, Colors.white, 0.3)!, grund, Color.lerp(grund, const Color(0xFFB08A4A), 0.35)!],
           const [0, 0.55, 1],
         ),
     );
@@ -118,19 +119,19 @@ class _AnhaengerMaler extends CustomPainter {
     for (var i = 0; i < n; i++) {
       final p = Offset(z.naechste() * w, oben + z.naechste() * (h - oben));
       final l = z.zwischen(3, 9);
-      faser.color = (z.naechste() < 0.5 ? MRoh.manilaDunkel : Colors.white).withValues(alpha: z.zwischen(0.05, 0.14));
+      faser.color = (z.naechste() < 0.5 ? const Color(0xFFB08A4A) : Colors.white).withValues(alpha: z.zwischen(0.05, 0.14));
       canvas.drawLine(p, p + Offset(l, l * z.zwischen(-0.12, 0.12)), faser);
     }
     // Verstärkungsring um die Öse.
     final oese = Offset(w / 2, oben + 20);
-    canvas.drawCircle(oese, 14, Paint()..color = Color.lerp(grund, MRoh.manilaDunkel, 0.3)!);
+    canvas.drawCircle(oese, 14, Paint()..color = Color.lerp(grund, const Color(0xFFB08A4A), 0.3)!);
     canvas.drawCircle(
       oese,
       14,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.8
-        ..color = MRoh.tinte.withValues(alpha: 0.2),
+        ..color = MDruck.tinte.withValues(alpha: 0.2),
     );
     // Abgegriffener Rand.
     canvas.drawPath(
@@ -203,7 +204,7 @@ class MPerforation extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
         height: 2,
-        child: CustomPaint(painter: _PerforationMaler(farbe ?? MRoh.tinte.withValues(alpha: 0.35))),
+        child: CustomPaint(painter: _PerforationMaler(farbe ?? MDruck.tinte.withValues(alpha: 0.35))),
       );
 }
 
@@ -308,7 +309,7 @@ class _WuerfelMaler extends CustomPainter {
           ..shader = ui.Gradient.radial(
             m - Offset(r * 0.3, r * 0.3),
             r,
-            eins ? const [Color(0xFFD0404B), MRoh.stempelRot] : const [Color(0xFF4A3D33), MRoh.tinte],
+            eins ? const [Color(0xFFD0404B), MDruck.rot] : const [Color(0xFF4A3D33), MDruck.tinte],
           ),
       );
     }
@@ -329,7 +330,6 @@ class MKarteiFenster extends StatelessWidget {
     this.marke,
     this.aktionen = const [],
     this.art = PapierArt.karteikarte,
-    this.neigung = -0.004,
   });
 
   final String titel;
@@ -341,7 +341,6 @@ class MKarteiFenster extends StatelessWidget {
 
   /// Karteikarte oder Notizblock.
   final PapierArt art;
-  final double neigung;
 
   @override
   Widget build(BuildContext context) {
@@ -359,23 +358,16 @@ class MKarteiFenster extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 560),
           child: MBlatt(
             art: art,
-            kopfLinie: 7,
-            linien: false,
-            neigung: neigung,
-            samen: titel.codeUnits.fold(3, (a, b) => (a * 31 + b) & 0xffff),
-            // Auf schmalen Geräten etwas weniger Rand: mehr Zeilenbreite bei großer Schrift.
-            padding: EdgeInsets.fromLTRB(breite < 400 ? 16 : 20, 18, breite < 400 ? 16 : 20, 16),
+            padding: EdgeInsets.fromLTRB(breite < 400 ? 18 : 26, 22, breite < 400 ? 18 : 26, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (marke != null) ...[
-                  Text(marke!, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
+                  Text(marke!, style: MSchrift.von(context).marke),
                   const SizedBox(height: 4),
                 ],
-                MGanzwortText(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 22)),
-                const SizedBox(height: 8),
-                Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
+                MGanzwortText(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 30)),
                 const SizedBox(height: 12),
                 Flexible(child: SingleChildScrollView(child: inhalt)),
                 if (aktionen.isNotEmpty) ...[
@@ -390,9 +382,7 @@ class MKarteiFenster extends StatelessWidget {
     );
   }
 }
-
-/// Korkbrett mit Holzrahmen; anders als `MKorkwand` bestimmt der Inhalt die
-/// Höhe (für Karten, die mit der Schrift wachsen).
+/// Ermittlungswand: dunkle Fläche mit feinem Raster, auf der Fotos und Zettel hängen.
 class MKorkbrett extends StatelessWidget {
   const MKorkbrett({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(12, 20, 12, 14)});
 
@@ -400,22 +390,37 @@ class MKorkbrett extends StatelessWidget {
   final EdgeInsets padding;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
-          border: Border.all(color: MRoh.korkDunkel, width: 8),
-          boxShadow: const [BoxShadow(color: Color(0x88000000), blurRadius: 16, offset: Offset(0, 8))],
-        ),
-        child: ClipRect(
-          child: Stack(
-            children: [
-              // Der Kork liegt in einer eigenen Ebene: Stempel auf den Karten malen ihn nicht neu.
-              const Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: KorkMaler()))),
-              Padding(padding: padding, child: child),
-            ],
-          ),
+  Widget build(BuildContext context) => MTafelGrund(
+        child: Stack(
+          children: [
+            Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: RasterMaler(MFarben.von(context).papier)))),
+            Padding(padding: padding, child: child),
+          ],
         ),
       );
+}
+
+/// Feines Raster wie auf einer Planungswand.
+class RasterMaler extends CustomPainter {
+  const RasterMaler(this.farbe);
+
+  final Color farbe;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..strokeWidth = 1
+      ..color = farbe.withValues(alpha: 0.05);
+    for (var x = 32.0; x < size.width; x += 32) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), p);
+    }
+    for (var y = 32.0; y < size.height; y += 32) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(RasterMaler alt) => alt.farbe != farbe;
 }
 
 /// Ein Erinnerungsfoto in Sepia: gezackter heller Rand, getöntes Bild mit

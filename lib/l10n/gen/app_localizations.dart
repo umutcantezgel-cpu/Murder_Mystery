@@ -10278,6 +10278,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fürs Notizbuch'**
   String get solo_notiert;
+
+  /// No description provided for @start_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen'**
+  String get start_spielen;
+
+  /// No description provided for @start_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Akte ansehen'**
+  String get start_ansehen;
+
+  /// No description provided for @start_akte_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Akte {n}'**
+  String start_akte_nummer(String n);
+
+  /// No description provided for @start_eigener_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigenen Abend planen'**
+  String get start_eigener_abend;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

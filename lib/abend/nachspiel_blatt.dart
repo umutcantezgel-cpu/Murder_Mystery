@@ -225,7 +225,6 @@ class _WahrheitenBlattState extends State<WahrheitenBlatt> {
           children: [
             MUmschlag(
               rand: 22,
-              einstecken: 26,
               child: Center(child: MFotoabzug(look: figur?.look ?? const LookDef(), groesse: 84, neigung: gewaehlt ? 0 : -0.03, akzent: figur?.farbe)),
             ),
             const SizedBox(height: MMass.s8),

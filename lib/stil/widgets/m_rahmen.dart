@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kino.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
 import 'm_hintergrund.dart';
@@ -99,10 +100,10 @@ class MRahmen extends StatelessWidget {
   static const doppelseiteAb = 1100.0;
 
   /// Breite der linken Spalte der Doppelseite.
-  static const _spalte = 340.0;
+  static const _spalte = 400.0;
 
   /// Größte Breite des Inhalts auf der Doppelseite.
-  static const _inhaltBreit = 820.0;
+  static const _inhaltBreit = 860.0;
   static const _inhaltWeit = 1260.0;
 
   /// Ab dieser Breite des Inhalts lohnt sich auf [weit]en Seiten eine Spalte mehr.
@@ -118,11 +119,12 @@ class MRahmen extends StatelessWidget {
   }
 
   /// Marke, Titel und Untertitel.
-  List<Widget> _kopfzeilen(MSchrift s, {double titelGroesse = 30}) => [
-        if (marke != null) Text(marke!.toUpperCase(), style: s.marke),
-        if (marke != null) const SizedBox(height: 6),
-        if (titel != null) MGanzeWorte(titel!, stil: s.titel.copyWith(fontSize: titelGroesse), minimum: 20),
-        if (untertitel != null) ...[const SizedBox(height: 6), Text(untertitel!, style: s.leise)],
+  List<Widget> _kopfzeilen(MSchrift s, {double titelGroesse = 44}) => [
+        if (titel != null || marke != null) ...[const Align(alignment: Alignment.centerLeft, child: MSignalstrich()), const SizedBox(height: 12)],
+        if (marke != null) Text(marke!, style: s.marke),
+        if (marke != null) const SizedBox(height: 4),
+        if (titel != null) MGanzeWorte(titel!, stil: s.titel.copyWith(fontSize: titelGroesse), minimum: 24),
+        if (untertitel != null) ...[const SizedBox(height: 10), Text(untertitel!, style: s.leise.copyWith(fontSize: titelGroesse > 50 ? 18 : null))],
       ];
 
   Widget _einspaltig(BuildContext context) {
@@ -154,8 +156,11 @@ class MRahmen extends StatelessWidget {
         if (aktionen.isNotEmpty)
           DecoratedBox(
             decoration: BoxDecoration(
-              color: f.grund.withValues(alpha: 0.94),
-              border: Border(top: BorderSide(color: f.linie)),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [f.grund.withValues(alpha: 0.7), f.grund],
+              ),
             ),
             child: Center(
               child: ConstrainedBox(
@@ -173,7 +178,6 @@ class MRahmen extends StatelessWidget {
 
   /// Links stehen Titel, eigene Spalte und Knöpfe fest, rechts rollt der Inhalt.
   Widget _doppelseite(BuildContext context) {
-    final f = MFarben.von(context);
     final s = MSchrift.von(context);
     // Die Hauptaktion steht zuoberst; ein Satz, der die Knöpfe erklärt, bleibt über ihnen.
     final saetze = [for (final a in aktionen) if (a.key != null && a.key == hinweisSchluessel) a];
@@ -191,7 +195,7 @@ class MRahmen extends StatelessWidget {
                 const SliverToBoxAdapter(child: SizedBox(height: MMass.s32)),
                 SliverList.list(
                   children: [
-                    ..._kopfzeilen(s, titelGroesse: 38),
+                    ..._kopfzeilen(s, titelGroesse: 66),
                     if (beilage != null && titel != null) const SizedBox(height: MMass.s24),
                     ?linkeSpalte,
                   ],
@@ -239,47 +243,35 @@ class MRahmen extends StatelessWidget {
             mainAxisSize: scroll ? MainAxisSize.min : MainAxisSize.max,
             children: [kopf!, const SizedBox(height: MMass.s16), if (scroll) child else Expanded(child: child)],
           );
-    if (buehne) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const SizedBox(width: MMass.s32),
-          SizedBox(width: _spalte, child: FocusTraversalGroup(child: links)),
-          const SizedBox(width: MMass.s32),
-          Expanded(child: inhalt),
-        ],
-      );
-    }
-    const polster = EdgeInsets.fromLTRB(MMass.s32, MMass.s32, MMass.s24, MMass.s32);
-    return Center(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: _spalte + (weit ? _inhaltWeit : _inhaltBreit) + 3 * MMass.s32),
-        child: Padding(
-          padding: const EdgeInsets.only(left: MMass.s32),
-          child: Row(
+    // Links verankert: Auf breiten Monitoren bleibt rechts die Welt der Akte zu sehen.
+    return LayoutBuilder(
+      builder: (context, box) {
+        final rand = (box.maxWidth * 0.035).clamp(MMass.s32, 72.0);
+        final spalte = SizedBox(width: _spalte, child: FocusTraversalGroup(child: links));
+        if (buehne) {
+          return Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(width: _spalte, child: FocusTraversalGroup(child: links)),
-              const SizedBox(width: MMass.s32),
-              // Falz zwischen den Seiten.
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: MMass.s32),
-                child: Container(
-                  width: 1,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [f.akzent.withValues(alpha: 0), f.akzent.withValues(alpha: 0.4), f.akzent.withValues(alpha: 0)],
-                    ),
-                  ),
+            children: [SizedBox(width: rand), spalte, const SizedBox(width: MMass.s32), Expanded(child: inhalt)],
+          );
+        }
+        final polster = EdgeInsets.fromLTRB(rand, MMass.s32, MMass.s24, MMass.s32);
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(width: rand),
+            spalte,
+            Expanded(
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: (weit ? _inhaltWeit : _inhaltBreit) + rand),
+                  child: scroll ? RollFlaeche(padding: polster, child: inhalt) : Padding(padding: polster, child: inhalt),
                 ),
               ),
-              Expanded(child: scroll ? RollFlaeche(padding: polster, child: inhalt) : Padding(padding: polster, child: inhalt)),
-            ],
-          ),
-        ),
-      ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

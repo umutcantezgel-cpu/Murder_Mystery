@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../klang/klang.dart';
+import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_ganze_worte.dart';
 import '../widgets/m_knopf.dart';
 import 'blatt.dart';
-import 'material.dart';
 
-/// Rückfrage als Karteikarte auf dem Schreibtisch (statt eines Material-Dialogs).
-///
-/// Titel in Playfair über der roten Kopflinie, Text in Lora, Knöpfe unten rechts.
+/// Rückfrage als Tafel über der abgedunkelten Seite. Knöpfe unten rechts.
 /// Der Bildschirmleser liest Titel und Text als Dialog.
 class MKarteikartenDialog extends StatelessWidget {
-  const MKarteikartenDialog({super.key, required this.titel, this.text, this.inhalt, this.aktionen = const [], this.stempel, this.hoechstBreite = 520, this.linien = true});
+  const MKarteikartenDialog({super.key, required this.titel, this.text, this.inhalt, this.aktionen = const [], this.stempel, this.hoechstBreite = 520});
 
   final String titel;
   final String? text;
@@ -26,9 +24,6 @@ class MKarteikartenDialog extends StatelessWidget {
 
   /// Breiter wird die Karte nicht, auch wenn Platz ist.
   final double hoechstBreite;
-
-  /// Linien der Karteikarte; ohne sie bleiben Regler und Schalter ruhig stehen.
-  final bool linien;
 
   @override
   Widget build(BuildContext context) {
@@ -47,58 +42,40 @@ class MKarteikartenDialog extends StatelessWidget {
         insetPadding: EdgeInsets.symmetric(horizontal: breite < 400 ? 14 : 40, vertical: 24),
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: hoechstBreite),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              // Der Titel wächst mit der Schrift; die rote Kopflinie der
-              // Karteikarte liegt unter seiner gemessenen Höhe.
-              final innen = box.maxWidth - 40;
-              final grund = MPapierSchrift.ueberschrift.copyWith(fontSize: 20);
-              final titelStil = grund.copyWith(fontSize: ganzeWorteGroesse(context, titel, grund, innen, minimum: 15));
-              final tp = TextPainter(
-                text: TextSpan(text: titel, style: titelStil),
-                textDirection: Directionality.of(context),
-                textScaler: MediaQuery.textScalerOf(context),
-              )..layout(maxWidth: innen);
-              final titelHoehe = tp.height;
-              tp.dispose();
-              return MBlatt(
-                art: PapierArt.karteikarte,
-                stempel: stempel,
-                linien: linien,
-                neigung: -0.006,
-                kopfLinie: 10 + titelHoehe + 6,
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
-                child: Builder(
-                  builder: (context) {
-                    final s = MSchrift.von(context);
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(titel, style: titelStil),
-                        const SizedBox(height: 14),
-                        Flexible(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (text != null) Text(text!, style: s.text),
-                                if (inhalt != null) ...[const SizedBox(height: 12), inhalt!],
-                              ],
-                            ),
-                          ),
+          child: MBlatt(
+            stempel: stempel,
+            padding: const EdgeInsets.fromLTRB(26, 24, 26, 22),
+            child: Builder(
+              builder: (context) {
+                final s = MSchrift.von(context);
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
+                    const SizedBox(height: 12),
+                    MGanzeWorte(titel, stil: s.ueberschrift.copyWith(fontSize: 32), minimum: 18),
+                    const SizedBox(height: 12),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (text != null) Text(text!, style: s.text),
+                            if (inhalt != null) ...[const SizedBox(height: 12), inhalt!],
+                          ],
                         ),
-                        if (aktionen.isNotEmpty) ...[
-                          const SizedBox(height: 18),
-                          Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 8, children: aktionen),
-                        ],
-                      ],
-                    );
-                  },
-                ),
-              );
-            },
+                      ),
+                    ),
+                    if (aktionen.isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 8, children: aktionen),
+                    ],
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -119,7 +96,7 @@ Future<bool> frageKarteikarte(
   Klang.instanz.spiele('blatt', laut: 0.7);
   final antwort = await showDialog<bool>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
+    barrierColor: Colors.black.withValues(alpha: 0.74),
     builder: (context) => MKarteikartenDialog(
       titel: titel,
       text: text,
