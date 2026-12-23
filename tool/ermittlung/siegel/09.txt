@@ -1,0 +1,1122 @@
+// Das rote Siegel 1927, Kapitel 9: Montag in Kairo. Ein ganzer Brief, ein Gesicht aus dem Gedächtnis und Post für Brandt.
+@kapitel akte=gefaengnis_kairo minuten=70 start=am_tor zeit=tag trocken ende=ereignis:e_hof braucht=blatt_siegel_halb,si_brief_ganz,si_gestaendnis,si_zacken,si_formular,si_welcher,si_auftrag,si_hut_knie nimmt=si_ravensmoor,si_schade,rm_foto,si_miss_wren
+# „… und zwar meinen“
+= “… Meaning Mine”
+* Ein Kamel, ein Brief und eine Besuchszeit bis elf. Auf der Bank vor dem Tor sitzt heute früh schon jemand.
+= A camel, a letter and visiting hours until eleven. Somebody is already sitting on the bench outside the gate this morning.
+
+@vorspann
+Vom Tal des Mondes nach Kairo braucht der Lastwagen einen halben Tag. Herr Doktor braucht anderthalb. Er hat unterwegs zwei Dörfer besucht und eine Hochzeit.
+= From the Valley of the Moon to Cairo takes the lorry half a day. It takes Herr Doktor a day and a half. On the way he called at two villages and a wedding.
+Montag, kurz nach acht. Vor dir steht eine helle Mauer, und in der Mauer ein Tor. Drinnen singt jemand beim Wischen.
+= Monday, just after eight. In front of you is a pale wall, and in the wall a gate. Inside, somebody is singing while mopping the floor.
+Auf der Bank vor dem Tor sitzen zwei Frauen. Die eine hat ein Kissen auf den Knien. Die andere trägt einen Schleier gegen den Staub. „Haben Sie es eilig?“, fragt sie freundlich. Du nickst.
+= Two women are sitting on the bench outside the gate. One has a pillow on her knees. The other is wearing a veil against the dust. “Are you in a hurry?” she asks kindly. You nod.
+In deiner Brusttasche liegt der Brief. Du hast ihn unterwegs kein einziges Mal gelesen. Du hast ihn nur festgehalten.
+= The letter is in your breast pocket. You didn't read it once on the way. You only held on to it.
+Du kennst die andere Hälfte seit zwei Nächten. Clara kennt sie noch nicht. So schwer war Papier noch nie.
+= You have known the other half for two nights. Clara doesn't know it yet. Paper has never been so heavy.
+
+@personen nadia=15.5/20.5 dame=16.5/20.5 hosni=hinter_dem_pult clara=in_23 colette=in_elf
+@neu clara coat=#D9A441 skin=#f0cbb0 hair=#5a3322 hat=bun build=slim outfit=dress gender=w
+# Clara
+= Clara
+* Zelle dreiundzwanzig
+= Cell twenty-three
+@neu nadia coat=#3F7F6A skin=#c68f66 hair=#1e1715 hat=bun build=small outfit=dress gender=w
+# Nadia
+= Nadia
+* Begleitet einen Vorgang
+= Accompanying a file
+@neu dame coat=#6E6A78 skin=#e9cdb8 hair=#a9a4a0 hat=kopftuch build=small outfit=dress gender=w
+# Dame mit Schleier
+= Lady in a Veil
+* Wartet auch
+= Waiting too
+@neu harriet coat=#4C8DAE skin=#f1cbb4 hair=#a8482a hat=beret build=slim outfit=suit gender=w
+# Harriet
+= Harriet
+* Schreibt jetzt für die Konkurrenz
+= Now writes for the competition
+@neu konrad coat=#5C6B73 skin=#eac0a0 hair=#7a4a2a hat=none build=broad outfit=suit gender=m
+# Konrad
+= Konrad
+* Hat einen Schacht
+= Has a shaft of his own
+@neu adelheid coat=#A3324A skin=#f3d3c0 hair=#b9b2a8 hat=cloche build=broad outfit=dress gender=w
+# Adelheid
+= Adelheid
+* Baronin und Knopfhändlerin
+= Baroness and button seller
+@neu yusuf coat=#6B4FA0 skin=#b07a52 hair=#16110f hat=none build=tall outfit=suit gender=m
+# Yusuf
+= Yusuf
+* Ist da
+= Is in
+@neu pip coat=#C96F3B skin=#f4c7a6 hair=#d9a35c hat=none build=slim outfit=suit gender=m
+# Pip
+= Pip
+* Fragt jetzt alles
+= Asks everything now
+@neu idris coat=#2E5FA3 skin=#9a6a45 hair=#2a221d hat=cap build=tall outfit=suit gender=m
+# Idris
+= Idris
+* Hat abgelehnt. Bisher.
+= Has declined. So far.
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_zettel fertig=raetsel:r_besuch
+# Fülle den Besuchszettel aus. Frau Hosni liest jedes Wort.
+= Fill in the visitor's form. Mrs Hosni reads every word.
+? Sie sitzt hinter dem Pult an der Pforte.
+= She is sitting behind the desk in the gatehouse.
+? Auf den Zettel gehört nur, was ganz stimmt. Du hast Urlaub. Du hast etwas dabei. Und du hast etwas versprochen.
+= Only what is entirely true belongs on the form. You are on holiday. You have brought something. And you made a promise.
+@ziel z_tuer9 wenn=ereignis:e_eingelassen fertig=ereignis:e_offen
+# Clara will niemanden sehen. Finde das richtige Wort.
+= Clara doesn't want to see anyone. Find the right words.
+? Klopf an die Zellentür dreiundzwanzig. Dann hör dich um.
+= Knock at the door of cell twenty-three. Then ask around.
+? Madame Colette in Zelle elf schläft schlecht und hört gut.
+= Madame Colette in cell eleven sleeps badly and hears well.
+? Clara fragt nachts immer dasselbe. Frag sie es zurück.
+= At night Clara always asks the same thing. Ask her the same.
+@ziel z_brief9 wenn=ereignis:e_offen fertig=blatt_siegel_ganz
+# Gib Clara den Brief.
+= Give Clara the letter.
+? Sie sitzt im Besuchszimmer am langen Tisch.
+= She is sitting at the long table in the visiting room.
+? Wenn sie stockt, dann hilf ihr mit den drei Wörtern, die der Professor sich gewünscht hat.
+= If she falters, help her with the question the Professor wished for.
+@ziel z_gesicht wenn=ereignis:e_nach_dem_brief fertig=si_tilly
+# Wie sah Miss Wren aus?
+= What did Miss Wren look like?
+? Alle sagen „nett“. Clara kann es dir zeichnen.
+= Everyone says “nice”. Clara can draw her for you.
+? Nadia hat ein Telegramm aus der Detektei für dich.
+= Nadia has a telegram for you from the agency.
+? Sieh hinter dem Deckel deines Dienstbuchs nach. Es liegt im Besuchszimmer auf dem Tisch.
+= Look behind the cover of your notebook. It is on the table in the visiting room.
+@ziel z_hut wenn=ereignis:e_nach_dem_brief fertig=riss_siegel
+# Clara fragt nach dem Hut des Professors. Hol ihn.
+= Clara is asking about the Professor's hat. Fetch it.
+? Er liegt bei den Beweisen in der Kleiderkammer. Frau Hosni hat den Schlüssel.
+= It is with the evidence in the storeroom. Mrs Hosni has the key.
+? Nadia hat die Kiste mit ihrer Lieblingszahl verschlossen. Es ist die Zahl der Funde.
+= Nadia locked the crate with her favourite number. It is the number of finds.
+? Sieh dir im Hut das Band an.
+= Take a look at the band inside the hat.
+@ziel z_zeigen wenn=si_tilly fertig=ereignis:e_bank
+# Zeig die Zeichnung herum. Vielleicht kennt sie hier jemand.
+= Show the drawing around. Perhaps somebody here knows her.
+? Madame Colette putzt jeden Morgen die Laterne am Tor. Von dort sieht man die Bank.
+= Every morning Madame Colette polishes the lantern at the gate. You can see the bench from there.
+@ziel z_post wenn=ereignis:e_bank fertig=raetsel:r_umschlag
+# Auf der Bank liegt Post für dich.
+= There is post for you on the bench.
+? Lauf zum Tor. Nadia sitzt daneben und hütet den Umschlag.
+= Run to the gate. Nadia is sitting next to it, guarding the envelope.
+? Sieh dir alles an, Vorderseite und Rückseite.
+= Look at everything, front and back.
+@ziel z_bericht wenn=riss_siegel,raetsel:r_umschlag fertig=bericht
+# Schreib die letzte Seite.
+= Write the last page.
+? Oben auf dem Bild wartet dein Dienstbuch.
+= Your notebook is waiting at the top of the screen.
+@ziel z_hof wenn=ereignis:e_besuch fertig=ereignis:e_hof
+# Im Hof wartet Besuch. Und Brot.
+= There are visitors in the courtyard. And bread.
+? Alle sind da. Sprich mit jedem, der etwas mitgebracht hat.
+= Everyone is there. Talk to each of them. They have all brought something.
+? Zum Schluss setzt du dich auf die Bank im Hof.
+= At the end, sit down on the bench in the courtyard.
+
+// ---------------------------------------------------------------- Vor dem Tor
+
+@ding torbusch
+Herr Doktor hat ihn probiert. Er empfiehlt ihn nicht.
+= Herr Doktor has tried it. He doesn't recommend it.
+@ding torlaterne
+Blitzblank. Jemand putzt sie jeden Morgen und lässt sich Zeit dabei.
+= Spotless. Somebody polishes it every morning and takes their time about it.
+@ding hausordnung
+„Erstens: Hier redet man aus. Zweitens: Hier hört man zu. Drittens: Füße abtreten.“ Mehr steht nicht darauf.
+= “One: Here we let people finish. Two: Here we listen. Three: Wipe your feet.” That is all it says.
+@ding vorschriften
+Lauter Liebesromane. Dazwischen steckt ein Band Vorschriften, und auch darin liegt ein Lesezeichen mit Rosen.
+= Nothing but love stories. Among them is a volume of regulations, and even that has a bookmark with roses in it.
+@ding pfortenuhr
+Sie geht zwanzig Minuten nach. Darunter hängt ein Schild: „Sie weiß es.“
+= It is twenty minutes slow. Below it hangs a sign: “It knows.”
+@ding hofbusch
+Um den Stamm hängen vierundzwanzig kleine Zettel. Jede hier hat dem Busch einen Namen gegeben. Er hört auf alle.
+= Twenty-four little labels are hanging round the stem. Each of the women here has given the bush a name. It answers to all of them.
+
+@gespraech nadia wenn=!ereignis:e_offen
+Sie sitzt sehr gerade auf der Bank, das Kissen auf den Knien. Du hast den Verdacht, dass sie seit Sonntag dort sitzt.
+= She is sitting very upright on the bench with the pillow on her knees. You suspect she has been sitting there since Sunday.
+nadia: Sie kommen spät. Ich habe Ihr Kamel schon eine Stunde vor Ihnen gehört.
+= You are late. I heard your camel a good hour before I saw you.
++thema clara
+# Wie geht es ihr?
+= How is she?
+nadia: Sie hat gestanden. Drei Sätze. Alle ganz. Unter „Grund“ hat sie einen Strich gemacht, sehr gerade.
+= She has confessed. Three sentences. All of them whole. Under “Reason” she has drawn a line, very straight.
+nadia: Sie will keinen Anwalt und keinen Besuch. Sie hat mir gedankt. Es war furchtbar.
+= She doesn't want a lawyer and she doesn't want visitors. She thanked me. It was dreadful.
++thema mittag
+# Wie viel Zeit haben wir?
+= How much time do we have?
+nadia: Um zwölf holt der Richter alle Beweise ab. Auch den Brief. Danach darf ihn drei Jahre lang niemand anfassen.
+= At twelve the judge will collect all the evidence. The letter too. After that nobody will be allowed to touch it for three years.
+ich: Und Besuchszeit?
+= And visiting hours?
+nadia: Bis elf. Ich habe die Hausordnung gelesen. Ganz. Es ging schnell.
+= Until eleven. I have read the house rules. All of them. It didn't take long.
++thema stempel
+# Haben Sie einen neuen Stempel?
+= Is that a new stamp?
+Sie holt ihn aus der Tasche. Er ist aus einer Kartoffel geschnitten, von Pip. „Gelesen“ steht darauf. Das zweite G ist verkehrt herum.
+= She takes it out of her pocket. Pip carved it from a potato. “I've read it”, it says. One of the letters is the wrong way round.
+nadia: Er hält noch etwa vier Tage. Dann schneiden wir einen neuen.
+= It will last about four more days. Then we'll cut a new one.
++zeige si_brief_ganz
+Sie streckt die Hand danach aus. Dann zieht sie sie zurück und setzt sich darauf.
+= She stretches out her hand for it. Then she draws it back and sits on it.
+nadia: Nein. Erst sie.
+= No. She comes first.
++nichts
+nadia: Einen Augenblick. Ich lese das erst zu Ende.
+= One moment. I'll finish reading this first.
+
+@gespraech dame
+Sie sitzt sehr gerade, die Hände im Schoß. Der Schleier hält den Staub ab und auch sonst alles.
+= She is sitting very straight, her hands in her lap. The veil keeps out the dust, and everything else as well.
+dame: Guten Morgen. Ein schönes Kamel. Hat es einen Namen?
+= Good morning. A handsome camel. Does it have a name?
+ich: Herr Doktor.
+= Herr Doktor.
+dame: Dann hört er sicher gut zu.
+= Then I'm sure he is a good listener.
++thema warten
+# Warten Sie auch auf die Besuchszeit?
+= Are you waiting for visiting hours too?
+dame: Ich warte schon eine Weile. Man gewöhnt sich daran. Fragen Sie ruhig, wenn Sie etwas wissen möchten.
+= I have been waiting for some time. One gets used to it. Do ask, if there is anything you would like to know.
+ich: Später gern. Drinnen wartet jemand auf mich.
+= Later, gladly. Somebody is waiting for me inside.
+dame: Natürlich. Später.
+= Of course. Later.
++zeige blatt_siegel_halb
+Sie sieht lange hin. Ihre Hände bleiben ganz ruhig.
+= She looks at it for a long time. Her hands stay perfectly calm.
+dame: Ein sehr sauberer Rand. Und das hat jemand bis zu Ende gelesen?
+= A very clean edge. And did somebody read this to the end?
+ich: Eben nicht. Deshalb bin ich hier.
+= No. That's exactly why I'm here.
+dame: Dann will ich Sie nicht aufhalten.
+= Then I won't keep you.
++nichts
+dame: Das müssen Sie nicht mir zeigen.
+= I am not the one you need to show that to.
++nichts
+dame: Gehen Sie nur hinein. Man soll niemanden warten lassen.
+= Do go in. One shouldn't keep people waiting.
+
+// ---------------------------------------------------------------- Pforte
+
+@gespraech hosni wenn=!ereignis:e_nach_dem_brief
+Frau Hosni ist breit, freundlich und nicht zu überhören. Auf ihrer Nase sitzt eine Lesebrille, auf ihrer Stirn eine zweite.
+= Mrs Hosni is broad, friendly and impossible to overhear. There is one pair of reading glasses on her nose and a second on her forehead.
+hosni: Besuch auf einem Kamel! Das hatten wir noch nie. Hat es einen Ausweis?
+= A visitor on a camel! We've never had that before. Does it have any papers?
++thema haus
+# Ist das ein strenges Haus?
+= Is this a strict house?
+hosni: Sehr. Bei mir redet jede aus. Man glaubt nicht, wie viele hier sitzen, weil ihnen einmal keiner zugehört hat.
+= Very. In my house everybody is allowed to finish. You wouldn't believe how many are in here because once, nobody listened to them.
++thema briefe
+# Lesen Sie die Briefe der Gefangenen?
+= Do you read the prisoners' letters?
+hosni: Vor. Ich lese sie vor. Die Hälfte der Frauen kann nicht lesen. Und ich lese alles, auch das Unangenehme. Weglassen ist schlimmer. Dann denken sie es sich.
+= I read them out. Half the women can't read. And I read everything, even the unpleasant parts. Leaving things out is worse. Then they imagine it.
+Du siehst sie an. Du hättest sie gern vor vierzehn Tagen kennengelernt.
+= You look at her. You would have liked to meet her a fortnight ago.
++thema nein wenn=raetsel:r_besuch
+# Clara will also niemanden sehen?
+= So Clara doesn't want to see anyone?
+hosni: Sie isst, sie sagt Danke, und sie redet mit der Wand. Ich zwinge keine. Aber anklopfen ist erlaubt. Und fragen Sie Madame Colette. Die hört Gras wachsen, und hier wächst gar keins.
+= She eats, she says thank you, and she talks to the wall. I don't force anyone. But knocking is allowed. And ask Madame Colette. She can hear the grass grow, and there isn't any here.
++nichts
+hosni: Dazu müsste ich erst zuhören. Wo ist meine dritte Brille?
+= I'd have to listen first. Where is my third pair of glasses?
++nichts
+hosni: Reden Sie ruhig. Ich falte dabei.
+= Do go on. I'll fold while you talk.
+
+@stelle besuchszettel ort=12.5/13.5 wenn=!raetsel:r_besuch
+# Der Besuchszettel
+= The visitor's form
+Er ist kurz. Oben steht: „Bitte nur, was stimmt.“ Jemand hat das „nur“ mit Rotstift unterstrichen.
+= It is short. At the top it says: “Only what is true, please.” Somebody has underlined “only” in red pencil.
++griff ausfuellen raetsel=r_besuch
+# Den Zettel ausfüllen
+= Fill in the form
+Frau Hosni liest. Sie wechselt die Brille und liest noch einmal.
+= Mrs Hosni reads. She changes her glasses and reads it again.
+hosni: „Verhältnis zur Gefangenen: Ich habe ihr etwas versprochen.“ Zweiundzwanzig Jahre mache ich das. Das hat noch keiner hingeschrieben.
+= “Relationship to prisoner: I made her a promise.” I've been doing this for twenty-two years. Nobody has ever written that before.
+@raetsel r_besuch art=auswahl
+# Bitte nur, was stimmt
+= Only what is true, please
+Welche drei Antworten sind ganz und gar wahr?
+= Which three answers are completely and utterly true?
+$ loesung: [0, 2, 5]
++optionen
+Beruf: heute keiner. Ich habe Urlaub.
+= Profession: none today. I'm on holiday.
+Grund: dienstlich.
+= Reason: official business.
+Mitgebracht: einen Brief. Er ist ganz.
+= Brought with you: one letter. It is whole.
+Mitgebracht: nichts.
+= Brought with you: nothing.
+Dauer: höchstens fünf Minuten.
+= Duration: five minutes at the most.
+Verhältnis: Ich habe ihr etwas versprochen.
+= Relationship: I made her a promise.
+? Du bist weder als Polizei hier noch mit leeren Händen.
+= You are here neither as the police nor empty-handed.
+? Fünf Minuten werden für diesen Brief nicht reichen.
+= Five minutes won't be enough for this letter.
+! Drei wahre Sätze auf einem Zettel. Vor zwei Wochen hat das schon einmal jemand geschafft, und keiner hat es gelesen.
+= Three true statements on one form. Two weeks ago somebody else managed that, and nobody read them.
+@ereignis e_eingelassen wenn=raetsel:r_besuch
+# Erster Schlüssel
+= First Key
+Frau Hosni nimmt einen Schlüssel vom Brett. Er ist so lang wie ein Suppenlöffel.
+= Mrs Hosni takes a key off the board. It is as long as a soup spoon.
+hosni: Ich lasse Sie in den Gang. Weiter kommt man hier nur, wenn von innen jemand will.
+= I'll let you into the corridor. Beyond that you only get in here if somebody inside wants you to.
+@ding tuer_gitter zu=raetsel:r_besuch
+Das Gitter schwingt auf und singt dabei einen hohen Ton. Frau Hosni singt ihn mit.
+= The barred gate swings open and sings a high note. Mrs Hosni sings along.
+! Verschlossen. Zuerst will Frau Hosni deinen Besuchszettel.
+= Locked. Mrs Hosni wants your visitor's form first.
+
+// ---------------------------------------------------------------- Zelle elf
+
+@gespraech colette wenn=ereignis:e_eingelassen,!ereignis:e_bank
+Eine kleine alte Dame steht auf einem Hocker und zieht mit Kreide einen Goldrahmen um einen Riss in der Wand.
+= A tiny old lady is standing on a stool, drawing a gold frame in chalk around a crack in the wall.
+colette: „Fluss im Winter“. Anonym. Ich habe nur den Rahmen gemacht. Bitte nicht anfassen, die Farbe lebt noch.
+= “River in Winter”. Anonymous. I only did the frame. Please don't touch, the paint is still alive.
++thema warum
+# Weshalb sind Sie hier?
+= Why are you here?
+colette: Ich habe einem Museum in Paris ein Bild verkauft. Drei Wochen später habe ich ihm dasselbe Bild noch einmal verkauft. Es war ihnen nicht aufgefallen. Das fand ich unhöflich, also habe ich es gesagt.
+= I sold a picture to a museum in Paris. Three weeks later I sold them the same picture again. They hadn't noticed. I thought that was rude, so I told them.
++thema nacht gibt=f_nacht
+# Hören Sie Clara nachts?
+= Do you hear Clara at night?
+colette: Das Kind redet mit einem Professor. Sehr höflich. Erst sagt sie Guten Morgen, mitten in der Nacht. Dann erzählt sie ihm etwas, und dann fragt sie ihn immer dasselbe.
+= The child talks to a professor. Very politely. First she says good morning, in the middle of the night. Then she tells him something, and then she always asks him the same thing.
+ich: Was fragt sie?
+= What does she ask?
+colette: „Und weiter?“ Dann ist es lange still. Ich habe einmal „Bitte?“ gerufen. Da hat sie geweint. Seitdem halte ich den Mund.
+= “And then what?” Then it's quiet for a long time. Once I called out “Pardon?” She cried. Since then I've kept my mouth shut.
++thema platte wenn=g_si_clara_platte
+# Hat sie ihre Schallplatte bekommen?
+= Did she get her record?
+colette: Frau Hosni hat ein Grammophon, von dem niemand weiß. Es bleibt immer an derselben Stelle hängen. Dann steht eine von uns auf und stößt es an. Wir haben einen Plan dafür gemacht. Ich bin mittwochs dran.
+= Mrs Hosni has a gramophone that nobody knows about. It always sticks in the same place. Then one of us gets up and gives it a nudge. We've drawn up a rota. I do Wednesdays.
++thema heft wenn=g_si_clara_heft
+# Zeichnet sie?
+= Does she draw?
+colette: Sie hat ein leeres Heft. Sie schlägt es auf, liest ihren Namen und klappt es wieder zu. Zwanzigmal am Tag. Ich habe ihr einen Rahmen darum angeboten.
+= She has an empty notebook. She opens it, reads her name and closes it again. Twenty times a day. I've offered to draw a frame round it.
++zeige riss_siegel
+colette: Oh, das ist gut. Das ist sehr gut. Eine einzige Linie, ohne abzusetzen. Und hinten? Das ist altes Vertragspapier, Chérie. Dreißig Jahre, eher vierzig. In Wellen geschnitten. Jemand hat einen Bogen zerlegt und bezahlt damit.
+= Oh, that is good. That is very good. One single line, without lifting the blade. And the back? That's old contract paper, chérie. Thirty years, more like forty. Cut in waves. Somebody has taken a sheet apart and is paying with the pieces.
++zeige f_zeichnung gibt=f_gesehen9
+Sie steigt vom Hocker. Sie hält die Zeichnung ans Fenster und kneift ein Auge zu.
+= She climbs down from the stool. She holds the drawing up to the window and closes one eye.
+colette: Die habe ich gesehen. Heute früh, als ich die Laterne geputzt habe. Sie saß auf der Bank vor dem Tor, neben der Kleinen mit dem Kissen. So gerade sitzt sonst kein Mensch.
+= I've seen her. This morning, when I was polishing the lantern. She was sitting on the bench outside the gate, next to the little one with the pillow. Nobody else sits that straight.
++nichts
+colette: Hübsch. Aber es fehlt der Rahmen.
+= Pretty. But it needs a frame.
++nichts
+colette: Kommen Sie herein, wenn Sie einen Schatten mitbringen.
+= Do come in, if you've brought some shade.
+@fakt f_nacht aussage
+# Was Clara nachts fragt
+= What Clara asks at night
+Sie sagt der Wand Guten Morgen. Dann fragt sie: „Und weiter?“ Und dann wartet sie.
+= She says good morning to the wall. Then she asks: “And then what?” And then she waits.
+@fakt f_gesehen9 aussage
+# Heute früh auf der Bank
+= This morning on the bench
+Madame Colette hat die Frau auf der Zeichnung gesehen. Sie saß vor dem Tor, neben Nadia.
+= Madame Colette has seen the woman in the drawing. She was sitting outside the gate, next to Nadia.
+
+// ---------------------------------------------------------------- Zelle dreiundzwanzig
+
+@stelle zellentuer ort=vor_23 wenn=ereignis:e_eingelassen,!ereignis:e_offen
+# Zelle dreiundzwanzig
+= Cell twenty-three
+Eine eiserne Tür mit einer kleinen Klappe. Die Klappe ist offen, aber niemand sieht heraus.
+= An iron door with a little hatch. The hatch is open, but nobody is looking out.
++griff klopfen
+# Anklopfen
+= Knock
+clara: Danke. Ich brauche nichts.
+= Thank you. I don't need anything.
+ich: Clara, ich bin es. Brandt.
+= Clara, it's me. Brandt.
+Es bleibt sehr lange still.
+= It stays quiet for a very long time.
+clara: Bitte gehen Sie. Wenn Sie es nicht gefunden haben, will ich nicht, dass Sie es sagen müssen. Und wenn Sie es gefunden haben, habe ich Angst.
+= Please go away. If you didn't find it, I don't want you to have to say so. And if you did find it, I'm afraid.
++griff fragen braucht=f_nacht gibt=f_gefragt
+# „Und weiter, Clara?“
+= “And then what, Clara?”
+! Dir fehlt das richtige Wort. Vielleicht hat jemand gehört, was sie nachts sagt.
+= You can't find the right words. Perhaps somebody has heard what she says at night.
+Drinnen fällt ein Bleistift auf den Boden. Er rollt bis zur Tür.
+= Inside, a pencil falls to the floor. It rolls as far as the door.
+clara: Das hat noch nie jemand geantwortet.
+= Nobody has ever answered that before.
+Dann hörst du Schritte. Es sind nur vier. Mehr Platz ist da nicht.
+= Then you hear footsteps. There are only four of them. There isn't room for more.
+clara: Ich will es selbst lesen. Darf ich das?
+= I want to read it myself. May I?
+ich: So steht es sogar drauf.
+= That's even what it says on it.
+@fakt f_gefragt aussage
+# Clara kommt heraus
+= Clara comes out
+Man musste sie nur dasselbe fragen, was sie jede Nacht fragt.
+= All it took was to ask her what she asks every night.
+@ereignis e_offen wenn=f_gefragt
+# Das Besuchszimmer
+= The Visiting Room
+Frau Hosni bringt Clara nach nebenan. Sie rückt ihr den Stuhl zurecht und stellt ein Glas Wasser hin. Dann setzt sie sich auf den Hocker der Aufsicht und nimmt beide Brillen ab.
+= Mrs Hosni takes Clara next door. She pulls out the chair for her and puts down a glass of water. Then she sits on the warder's stool and takes off both pairs of glasses.
+hosni: Damit ich nichts sehe. Hören muss ich leider.
+= So that I don't see anything. I'm afraid I can't help hearing.
++personen clara=besuch_innen hosni=an_der_aufsicht nadia=an_der_besuchstuer dame=-
+
+// ---------------------------------------------------------------- Der Brief
+
+@stelle besuchstisch_b ort=23.5/14.5 wenn=ereignis:e_offen,!ereignis:e_nach_dem_brief
+# Der lange Tisch
+= The long table
+Auf ihrer Seite ein Glas Wasser. Auf deiner ein gefalteter Bogen mit einem Teefleck. In der Mitte ist eine Leiste. Frau Hosni sagt, sie sei im Winter für das Feuerholz eingeplant.
+= On her side, a glass of water. On yours, a folded sheet with a tea stain. There is a ridge down the middle. Mrs Hosni says it is earmarked for firewood this winter.
++griff geben gibt=f_gelesen_eins
+# Ihr den Brief über den Tisch schieben
+= Slide the letter across the table to her
+Sie erkennt die Schrift, bevor sie den Bogen aufgefaltet hat. Sie streicht ihn glatt. Sie räuspert sich, wie jemand, der gleich vor vielen Leuten spricht.
+= She recognises the handwriting before she has unfolded the sheet. She smooths it out. She clears her throat like somebody about to speak in front of a great many people.
+clara: „Lieber Lindner, das Buch ist fertig. Es ist wunderbar geworden. Neunhundert Seiten, und kein Fehler darin.“
+= “Dear Lindner, The book is finished. It has turned out wonderfully. Nine hundred pages, and not one mistake in it.”
+Sie liest gut. Sie liest es fast so, wie er gesprochen hat.
+= She reads well. She reads it almost the way he spoke.
+clara: „Nur eins ist noch zu ändern. Titelblatt: Name streichen“
+= “Only one thing still needs changing. Title page: delete name”
+Ihr Finger bleibt stehen.
+= Her finger stops.
+clara: Da ist kein Punkt. Da ist ein Komma.
+= There's no full stop. There's a comma.
+Sie sieht nicht auf. Sie holt Luft und hält sie an.
+= She doesn't look up. She draws breath and holds it.
++griff weiter braucht=f_gelesen_eins gibt=blatt_siegel_ganz
+# „Und weiter, Clara?“
+= “And then what, Clara?”
+! Gib ihr zuerst den Brief.
+= Give her the letter first.
+Du sagst es so leise, dass du nicht weißt, ob sie es gehört hat.
+= You say it so softly that you don't know whether she heard.
+clara: „… und zwar meinen.“
+= “… meaning mine.”
+Im Zimmer bewegt sich nichts. Draußen im Gang tropft ein Eimer, einmal, zweimal.
+= Nothing moves in the room. Out in the corridor a bucket is dripping, once, twice.
+clara: Meinen. Das habe ich auch gedacht. Meinen Namen. Ich habe dasselbe Wort gedacht wie er.
+= Mine. That's what I thought too. My name. I thought the very same word he did.
+Sie liest weiter. Ihre Stimme trägt sie noch ein Stück, dann noch eins.
+= She reads on. Her voice carries her a little further, and then a little further still.
+clara: „Gefunden habe ich das Grab. Das kann jeder, der lange genug im Sand steht. Gesehen hat es sie. Jede Zeichnung ist von ihr und jeder kluge Satz auch.“
+= “I found the tomb. Anyone can do that who stands in the sand for long enough. She was the one who saw it. Every drawing is hers, and so is every clever sentence.”
+clara: „Setzen Sie ihren Namen groß, Lindner. Sie schreibt ihn immer so klein. Es soll eine Überraschung sein. Sie wird staunen. Ihr alter Morgenroth.“
+= “Set her name in large type, Lindner. She always writes it so small. It is to be a surprise. She will be amazed. Yours, old Morgenroth.”
+@fakt f_gelesen_eins schrift
+# Ein Komma
+= A comma
+Hinter „Name streichen“ steht kein Punkt. Auf dem halben Zettel fehlte dem Komma nur der Schwanz.
+= There is no full stop after “delete name”. On the half note, the comma had merely lost its tail.
+@fakt blatt_siegel_ganz schrift bleibt
+# Der ganze Zettel
+= The whole note
+Der Professor wollte seinen eigenen Namen streichen. Das Buch sollte allein Clara gehören. Sie hat es selbst gelesen, laut.
+= The Professor wanted his own name deleted. The book was to belong to Clara alone. She read it herself, out loud.
+- Titelblatt: Name streichen, und zwar meinen.
+= Title page: delete name, meaning mine.
+- Setzen Sie ihren Namen groß. Sie wird staunen.
+= Set her name in large type. She will be amazed.
+
+@ereignis e_drei_woerter wenn=blatt_siegel_ganz
+# Drei Wörter
+= The Second Half
+Clara legt den Brief hin. Sie legt ihn Kante auf Kante mit der Tischkante, sehr genau. Es dauert lange.
+= Clara puts the letter down. She lines it up with the edge of the table, very precisely. It takes a long time.
+clara: Dafür hat er Luft geholt.
+= That's what he was drawing breath for.
+Nadia steht an der Tür und liest die Hausordnung, die gar nicht dort hängt. Frau Hosni sucht mit geschlossenen Augen ein Taschentuch.
+= Nadia is standing by the door, reading house rules that aren't there. Mrs Hosni, her eyes shut, is searching for a handkerchief.
++wahl
+# Was tust du?
+= What do you do?
+++option bleiben gibt=g_mitleid_siegel
+# Sitzen bleiben. Nichts sagen. Da sein.
+= Stay sitting. Say nothing. Be there.
+Du legst die Hand auf die Leiste, die man nicht berühren soll. Frau Hosni sieht es nicht. Sie hat ja keine Brille auf.
+= You put your hand on the ridge that nobody is supposed to touch. Mrs Hosni doesn't see it. She isn't wearing her glasses, after all.
+Nach einer Weile liegt Claras Hand daneben. Sie weint, ohne ein Geräusch zu machen, und irgendwann lacht sie einmal dazwischen.
+= After a while Clara's hand is lying next to it. She is crying without making a sound, and at some point she laughs once in between.
+clara: Drei Jahre lang hat er mir jeden Tag gesagt, dass ich zu klein schreibe. Ich dachte, er sieht schlecht.
+= Every day for three years he told me I wrote too small. I thought his eyes were bad.
+++option suchen gibt=g_si_versprochen
+# Ich finde die Frau, die das geschnitten hat. Das verspreche ich Ihnen.
+= I'll find the woman who cut this. I promise you that.
+clara: Ja. Tun Sie das. Aber Sie dürfen sie nicht nur festhalten.
+= Yes. Do that. But you mustn't just catch her.
+ich: Sondern?
+= Then what?
+clara: Fragen. Fragen Sie sie zuerst. Sonst machen Sie es wie wir alle.
+= Ask. Ask her first. Otherwise you'll be doing what we all did.
+
+@ereignis e_nach_dem_brief wenn=ereignis:e_drei_woerter
+# Ein leeres Glas
+= An Empty Glass
+Clara trinkt das Glas aus. Dann sieht sie dich an, und zum ersten Mal seit drei Tagen wartet sie auf nichts.
+= Clara finishes the glass. Then she looks at you, and for the first time in three days she isn't waiting for anything.
+clara: Den Hammer habe ich gehalten. Schreiben Sie das bitte auch auf. Nicht nur die Schere.
+= I was the one holding the hammer. Please write that down too. Not just the scissors.
+ich: Beides. Ich schreibe beides auf.
+= Both. I'll write down both.
+
+@gespraech clara wenn=ereignis:e_nach_dem_brief,!ereignis:e_besuch
+Sie hat den Brief vor sich liegen und die Hand darauf, wie auf einer Katze, die gerade eingeschlafen ist.
+= She has the letter in front of her with her hand on it, as if it were a cat that has just fallen asleep.
++thema wren
+# Wie sah Miss Wren aus?
+= What did Miss Wren look like?
+clara: Nett.
+= Nice.
+Sie hört das Wort und schüttelt den Kopf.
+= She hears the word and shakes her head.
+clara: Das sagen alle. Nett hat aber kein Gesicht. Geben Sie mir den Bleistift.
+= That's what everyone says. But nice hasn't got a face. Give me the pencil.
++thema zeichnen wenn=thema:clara_wren gibt=f_zeichnung
+# Ihr den Bleistift geben
+= Give her the pencil
+Er ist drei Zentimeter lang. Sie braucht vier Minuten. Erst kommt das Ohr, dann das Kinn, dann eine kleine helle Narbe in der linken Braue.
+= It is barely longer than a thumbnail. She needs four minutes. First comes the ear, then the chin, then a small pale scar in the left eyebrow.
+clara: Sie ist der einzige Mensch, den ich je gezeichnet habe, der wirklich stillhält. Alle wackeln. Sie nicht. Ich fand es angenehm. Jetzt finde ich es traurig. So still hält man nur, wenn man es üben musste.
+= She is the only person I've ever drawn who really keeps still. Everyone wobbles. She doesn't. I found it pleasant. Now I find it sad. You only keep that still if you've had to practise.
++thema hut
+# Kann ich etwas für Sie tun?
+= Is there anything I can do for you?
+clara: Wo ist sein Hut?
+= Where is his hat?
+ich: Bei den Beweisen.
+= With the evidence.
+clara: Er hatte ihn immer schief auf. Ich habe ihn gerade hingelegt. Das hätte ich nicht tun sollen. Würden Sie ihn bitte einmal schief hinlegen? Nur so lange, bis der Richter kommt.
+= He always wore it crooked. I put it down straight. I shouldn't have done that. Would you put it down crooked, just once? Only until the judge comes.
++thema platte9 wenn=g_si_clara_platte
+# Bleibt die Platte noch hängen?
+= Does the record still stick?
+clara: Jeden Abend. Dann höre ich, wie nebenan jemand aufsteht. Ich habe noch nie so gern auf einen Kratzer gewartet.
+= Every evening. Then I hear somebody getting up next door. I've never looked forward to a scratch so much.
++thema heft9 wenn=g_si_clara_heft
+# Haben Sie Heft acht schon angefangen?
+= Have you started notebook eight?
+clara: Noch nicht. Aber jetzt weiß ich, wie die erste Seite geht. Ich schreibe meinen Namen darauf. In groß.
+= Not yet. But now I know how the first page goes. I'll write my name on it. Large.
++zeige si_tilly
+Sie sieht vom Foto zur Zeichnung und zurück. Sie prüft die Linien.
+= She looks from the photograph to the drawing and back. She checks the lines.
+clara: Neunzehn. Sie war einmal neunzehn und hat niemandem etwas getan.
+= Nineteen. She was nineteen once and hadn't done anything to anybody.
++zeige riss_siegel
+clara: Das ist er. Die Nase stimmt. Sie hat ihn gut getroffen. Das ist ja das Schlimme.
+= That's him. The nose is right. She caught him well. That's the awful thing.
++nichts
+clara: Ich weiß es nicht. Aber ich würde es gern wissen. Das ist neu.
+= I don't know. But I'd like to know. That's new.
++nichts
+clara: Fragen Sie. Ich mag das inzwischen.
+= Ask away. I've come to like it.
+@fakt f_zeichnung ding
+# Claras Zeichnung
+= Clara's drawing
+Miss Wren aus dem Gedächtnis: ein kleines Ohr, ein gerades Kinn, eine helle Narbe in der linken Braue. Sie hält vollkommen still.
+= Miss Wren from memory: a small ear, a straight chin, a pale scar in the left eyebrow. She is keeping perfectly still.
+
+@gespraech nadia wenn=ereignis:e_offen,!ereignis:e_bank
+nadia: Ich habe nichts gehört. Ich habe alles gehört. Haben Sie ein Taschentuch?
+= I didn't hear anything. I heard everything. Do you have a handkerchief?
++thema telegramm wenn=ereignis:e_nach_dem_brief gibt=f_deckel
+# Ist Post für mich gekommen?
+= Has any post come for me?
+nadia: Yusuf hat es durchgegeben. Von Ihrer Detektei. „Akte bleibt zu. Siehe Dienstbuch, hinterer Deckel. Gute Erholung.“
+= Yusuf passed it on. From your agency. “File stays shut. See notebook, back cover. Enjoy your rest.”
+Du trägst dieses Dienstbuch seit neun Jahren mit dir herum.
+= You have been carrying that notebook around for nine years.
++thema zahl wenn=ereignis:e_nach_dem_brief
+# Sie haben die Beweise verschlossen?
+= You locked up the evidence?
+nadia: Mit einem Zahlenschloss. Die Zahl kennt jeder, der mir einmal zugehört hat. Sie steht in jeder meiner Listen.
+= With a combination lock. Anyone who has ever listened to me knows the number. It is in every one of my lists.
+ich: Die Funde.
+= The finds.
+nadia: Vierhundertachtundzwanzig. Es sind wieder alle. Der Händler hat sie zurückgegeben. Adelheid war bei ihm. Sie hatte den grünen Hut auf.
+= Four hundred and twenty-eight. They're all there again. The dealer gave them back. Adelheid went to see him. She was wearing the green hat.
++nichts
+nadia: Das lese ich noch nach.
+= I shall read up on that.
+@fakt f_deckel schrift
+# „Siehe Dienstbuch, hinterer Deckel“
+= “See notebook, back cover”
+Antwort der Detektei auf die Frage nach der Zofe von Ravensmoor.
+= The agency's reply to the question about the maid at Ravensmoor.
+
+@gespraech hosni wenn=ereignis:e_nach_dem_brief,!ereignis:e_besuch
+hosni: Ich habe zweiundzwanzig Jahre lang Briefe vorgelesen. Den hätte ich nicht geschafft.
+= I've been reading letters aloud for twenty-two years. I couldn't have managed that one.
++thema kammer gibt=f_kammer9
+# Darf ich in die Kleiderkammer?
+= May I go into the storeroom?
+hosni: Darf nur der Richter. Und wer dort Staub wischt.
+= Only the judge may. And whoever does the dusting.
+Sie drückt dir einen Schlüssel und einen Staubwedel in die Hand.
+= She presses a key and a feather duster into your hand.
++nichts
+hosni: Das klingt nach einer langen Geschichte. Die langen sind mir die liebsten.
+= That sounds like a long story. I like the long ones best.
+@fakt f_kammer9 ding
+# Schlüssel und Staubwedel
+= Key and feather duster
+Für die Kleiderkammer hinter der Amtsstube.
+= For the storeroom behind the office.
+
+// ---------------------------------------------------------------- Hinterer Deckel
+
+@stelle dienstbuch ort=23.5/14.5 wenn=ereignis:e_nach_dem_brief,!ereignis:e_bank
+# Dein Dienstbuch
+= Your notebook
+Sand zwischen den Seiten, Sonnenöl auf dem Rücken. Hinten ist das Futter ein wenig dicker als vorn. Neun Jahre lang hast du gedacht, das sei gute Buchbinderei.
+= Sand between the pages, sun oil on the spine. At the back the lining is a little thicker than at the front. For nine years you thought that was good bookbinding.
++griff deckel braucht=f_deckel gibt=f_abzug
+# Das Futter vorsichtig ablösen
+= Carefully lift the lining
+! Es ist nur ein Deckel. Warum solltest du ihn aufmachen?
+= It is only a cover. Why would you open it?
+Dahinter steckt ein Foto, kleiner als eine Postkarte. Elf Leute vor einem großen Portal. Auf der Rückseite steht mit Bleistift: „Zweiter Abzug. Wer sie trifft: bitte fragen. Ich kam zu spät. Vale.“
+= Behind it is a photograph, smaller than a postcard. Eleven people outside a great front door. On the back it says in pencil: “Second print. Whoever meets her: please ask. I was too late. Vale.”
++griff vergleichen braucht=ereignis:e_beide raetsel=r_gesicht gibt=si_tilly
+# Das Foto neben die Zeichnung legen
+= Put the photograph next to the drawing
+! Du brauchst beides: ein Foto und eine Zeichnung.
+= You need both: a photograph and a drawing.
+Du legst beide Bilder nebeneinander. Zwischen ihnen liegen sechsunddreißig Jahre und kein Zweifel.
+= You lay the two pictures side by side. Between them lie thirty-six years and no doubt at all.
+@ereignis e_beide wenn=f_abzug,f_zeichnung
+# Zwei Bilder
+= Two Pictures
+Ein Foto von achtzehnhunderteinundneunzig und eine Zeichnung, auf der das Graphit noch glänzt.
+= A photograph from eighteen ninety-one and a drawing with the graphite still shiny on it.
+@fakt f_abzug ding
+# Das Foto im Deckel
+= The photograph in the cover
+Die Dienerschaft von Ravensmoor, zweiter Abzug. Vale hat es in das Dienstbuch gesteckt, für alle, die nach ihm kommen.
+= The servants of Ravensmoor, second print. Vale put it in the notebook for everyone who would come after.
+@raetsel r_gesicht art=handgriff
+# Elf Leute vor einem Portal
+= Eleven people outside a front door
+Alle sind ein wenig verwischt, bis auf eine. Suche, was Clara gezeichnet hat.
+= They are all a little blurred, except one. Look for what Clara has drawn.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "4a3a2a"
++fund scharf was=foto x=50 y=44 gross=2.4 dreh=-2 sicht=offen
+# Das Mädchen ganz links
+= The girl on the far left
+Zehn Leute haben gewackelt. Nur sie steht da wie gestochen. Sie hat stillgehalten, wie es kein Mensch von selbst tut.
+= Ten people moved. She alone is perfectly sharp. She kept still in a way that nobody does naturally.
++fund narbe was=kratzer x=34 y=36 gross=0.7 sicht=lupe
+# Die linke Braue
+= The left eyebrow
+Ein heller Strich, dünn wie ein Haar. Auf Claras Zeichnung sitzt er genau dort.
+= A pale line, thin as a hair. In Clara's drawing it is in exactly the same place.
++fund kinn was=durchdruck x=36 y=52 gross=0.8 sicht=lupe
+# Das Kinn
+= The chin
+Gerade wie eine Tischkante. Ohren altern und Haare auch. Dieses Kinn hat sich nur ein wenig müde gemacht.
+= Straight as the edge of a table. Ears age and so does hair. This chin has only grown a little tired.
++fund name was=blatt x=70 y=78 gross=1.2 dreh=4 sicht=lampe
+# Die Namen unter dem Bild
+= The names under the picture
+Winzig, in Vales Schrift. Ganz links: „Tilly Wren, Zofe. Neunzehn. Hat alles gesehen.“
+= Tiny, in Vale's handwriting. On the far left: “Tilly Wren, maid. Nineteen. Saw everything.”
++ding was=bleistift x=16 y=82 dreh=30
+Der letzte Zentimeter. Clara hat ihn dir geschenkt.
+= The last stub of it. Clara gave it to you.
+? Ganz links im Bild. Nimm die Lupe für das Gesicht und die Lampe für die Schrift.
+= On the far left of the picture. Use the magnifying glass for the face and the lamp for the writing.
+@fakt si_tilly gedanke bleibt
+# Miss Wren ist Tilly
+= Miss Wren is Tilly
+Sie war Zofe in Ravensmoor, neunzehn Jahre alt, und hat dort einen Schnitt gesehen. Vale hat sie nicht rechtzeitig gefragt. Heute hält sie selbst die Schere.
+= She was a maid at Ravensmoor, nineteen years old, and saw something being cut there. Vale didn't ask her in time. Today she is the one holding the scissors.
+- Wer sie trifft: bitte fragen. Ich kam zu spät.
+= Whoever meets her: please ask. I was too late.
+
+// ---------------------------------------------------------------- Kleiderkammer
+
+@ding tuer_kammer zu=f_kammer9
+Dahinter riecht es nach Seife und nach fremden Sommern.
+= Inside, it smells of soap and other people's summers.
+! Abgeschlossen. Frau Hosni hat den Schlüssel.
+= Locked. Mrs Hosni has the key.
+@stelle kammertruhe ort=7.5/20.5 wenn=f_kammer9
+# Die Kiste mit den Beweisen
+= The crate of evidence
+Nadia hat sie verschlossen, versiegelt, beschriftet und mit einer Schleife versehen. Am Schloss sind drei Rädchen.
+= Nadia has locked it, sealed it, labelled it and tied a bow round it. There are three little wheels on the lock.
++griff schloss raetsel=r_kiste gibt=f_hut9
+# Die Zahl einstellen
+= Set the number
+Darin liegen der Hammer, die Teedose und ein Hut aus hellem Stroh. Du nimmst den Hut heraus. Er riecht nach Sonne und Pfefferminz.
+= Inside are the hammer, the tea tin and a hat of pale straw. You take out the hat. It smells of sun and peppermint.
+@raetsel r_kiste art=schloss
+# Nadias Lieblingszahl
+= Nadia's favourite number
+Drei Rädchen. Welche Zahl steht in jeder ihrer Listen?
+= Three wheels. Which number is in every one of her lists?
+$ loesung: "428"
+? Es ist die Zahl aller Funde. Nadia sagt sie dir gern noch einmal.
+= It is the number of all the finds. Nadia will gladly tell you again.
+? Vierhundertachtundzwanzig.
+= Four hundred and twenty-eight.
+@fakt f_hut9 ding
+# Der Strohhut des Professors
+= The Professor's straw hat
+Clara möchte, dass er noch einmal schief liegt.
+= Clara would like it to lie crooked once more.
+@stelle kammertisch ort=am_kammertisch wenn=f_hut9
+# Der Hut auf dem Tisch
+= The hat on the table
+Du legst ihn hin, wie Clara es wollte. Schief. Sofort sieht er aus, als käme gleich jemand zurück.
+= You put it down the way Clara wanted. Crooked. At once it looks as if somebody were about to come back for it.
+Innen sitzt ein breites Schweißband aus Leder. An einer Stelle steht es ein wenig ab.
+= Inside there is a broad leather sweatband. In one place it sticks out a little.
++griff band raetsel=r_hut gibt=riss_siegel
+# Unter das Band sehen
+= Look under the band
+„Ihren bekommen Sie später, Herr Professor. Er ist schon fertig.“ Er hatte ihn da längst. Er trug ihn eine Woche lang auf dem Kopf und hat jeden damit gegrüßt.
+= “You'll get yours later, Professor. It's already finished.” He already had it by then. He wore it on his head for a week and raised it to everyone he met.
+@raetsel r_hut art=handgriff
+# Unter dem Schweißband
+= Under the sweatband
+Schieb das Lederband beiseite und sieh nach.
+= Push the leather band aside and have a look.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "d9c48e"
++fund profil was=schattenriss x=48 y=44 gross=2.0 dreh=-5 sicht=offen
+# Der Professor
+= The Professor
+Die Nase, zwei Brillen auf der Stirn, ein Finger in der Luft. Der Mund steht ein wenig offen. Es kommt gleich noch etwas.
+= The nose, two pairs of glasses on the forehead, one finger in the air. The mouth is slightly open. There is more to come.
++fund zacken was=kratzer x=62 y=58 gross=0.6 sicht=lupe
+# Der Zacken
+= The nick
+Er sitzt am Kragen. Du hast nichts anderes erwartet.
+= It is at the collar. You didn't expect anything else.
++fund streifen was=zettel x=78 y=32 gross=1.0 dreh=7 sicht=lampe
+# Auf der Rückseite
+= On the back
+Ein bräunlicher Streifen, in Wellen geschnitten: „one’s fault but theirs“. Jemandes Schuld, nur ihre. Oder: Niemandes Schuld, nur ihre. Es hängt davon ab, was davor steht.
+= A brownish strip, cut in waves: “one's fault but theirs”. Someone's fault, but theirs? Or: no one's fault but theirs? It depends on what comes before.
++ding was=tuch lose=ja ueber=profil farbe=8a5a36 gross=1.6
+Das Lederband. Er hat innen seinen Namen hineingeschrieben und die Adresse vergessen.
+= The leather band. He wrote his name on the inside and forgot the address.
++ding was=haar x=20 y=76
+Weiß und ein bisschen lockig. Du legst es zurück.
+= White and a little curly. You put it back.
+? Das Band lässt sich wegschieben. Die Rückseite scheint durch, wenn die Lampe darauf fällt.
+= The band can be pushed aside. The back shows through when the lamp falls on it.
+@fakt riss_siegel ding bleibt
+# Der Professor in schwarzem Papier
+= The Professor in black paper
+Miss Wren schob das Bild unter das Schweißband, bevor sie abreiste. Er lebte noch sechs Tage. Hinten klebt ein Streifen Papier.
+= Miss Wren slipped the picture under the sweatband before she left. He had six more days to live. A strip of paper is pasted on the back.
+- … one’s fault but theirs …
+= … one's fault but theirs …
+@schluss riss_siegel,si_auftrag gibt=si_quittung
+Vier Blätter waren bestellt, und vier hat Miss Wren geliefert. Dieses hier hat niemand bestellt. Es war fertig, bevor jemand den Hammer in der Hand hatte. Sie wusste, um wen es gehen würde. Clara wusste es nicht.
+= Four sheets were ordered, and Miss Wren delivered four. Nobody ordered this one. It was finished before anyone had the hammer in their hand. She knew who it would be. Clara didn't.
+@fakt si_quittung gedanke bleibt amRand
+# Eine Quittung im Hut
+= A receipt in the hat
+Das Bild des Professors war fertig, bevor etwas geschehen war. Der Streifen dahinter stammt aus einem alten Vertrag.
+= The Professor's picture was finished before anything had happened. The strip behind it comes from an old contract.
+
+// ---------------------------------------------------------------- Die Bank
+
+@ereignis e_bank wenn=f_gesehen9,si_tilly zu=an_der_hausordnung
+# Heute früh
+= This Morning
+Du läufst. In Zelle elf fällt ein Stück Kreide herunter, die Taube fliegt auf, und Frau Hosni ruft dir etwas nach. Sie ruft es bis zu Ende.
+= You run. In cell eleven a piece of chalk drops, the pigeon flies up and Mrs Hosni shouts something after you. She shouts it right to the end.
+Eine Frau, die sehr gerade sitzt. Auf der Bank, an der du vor zwei Stunden vorbeigelaufen bist. „Haben Sie es eilig?“, hat sie gefragt. Und du hast genickt.
+= A woman who sits very straight. On the bench you hurried past two hours ago. “Are you in a hurry?” she asked. And you nodded.
++personen nadia=15.5/20.5
+
+@gespraech nadia wenn=ereignis:e_bank,!ereignis:e_besuch
+Nadia sitzt auf der Bank. Neben ihr liegt das Kissen, und auf dem Kissen liegt ein Umschlag. Sonst ist da niemand.
+= Nadia is sitting on the bench. Next to her lies the pillow, and on the pillow lies an envelope. There is nobody else there.
+nadia: Sie wollen mich etwas fragen. Bitte fragen Sie. Ich darf es sonst nicht sagen.
+= You want to ask me something. Please ask. Otherwise I am not allowed to say it.
++thema dame gibt=f_dame
+# Wer saß heute früh neben Ihnen?
+= Who was sitting next to you this morning?
+nadia: Endlich! Die Dame mit dem Schleier. Sie saß schon da, als Sie ankamen. Sie hat Sie sogar etwas gefragt.
+= At last! The lady in the veil. She was already sitting here when you arrived. She even asked you something.
+Dir wird kalt, bei fünfunddreißig Grad im Schatten.
+= You feel cold, though it is baking even in the shade.
+nadia: Sie hat gefragt, ob ich jetzt alles lese. Ich habe gesagt: Ja, alles. Da hat sie genickt und mir den Umschlag gegeben. „Geben Sie ihn Brandt, sobald Brandt nach mir fragt. Nicht vorher.“
+= She asked whether I read everything now. I said: Yes, everything. Then she nodded and gave me the envelope. “Give it to Brandt as soon as Brandt asks about me. Not before.”
+ich: Und wenn ich nicht gefragt hätte?
+= And if I hadn't asked?
+nadia: Dann sollte ich ihn behalten und es keinem sagen. Ich habe den ganzen Vormittag gehofft.
+= Then I was to keep it and not tell anyone. I have been hoping all morning.
+ich: Hat sie noch etwas gesagt?
+= Did she say anything else?
+nadia: „In London hat Brandt nach mir gefragt. Und in Berlin. Es ist lange her, dass jemand nach mir gefragt hat.“ Dann hat sie auf die Uhr gesehen. Um halb elf ging ihr Zug.
+= “Brandt has been asking about me in London. And in Berlin. It is a long time since anybody asked about me.” Then she looked at her watch. Her train left at half past ten.
+Drinnen schlägt die Standuhr halb elf. Sie geht zwanzig Minuten nach.
+= Inside, the clock strikes half past ten. It is twenty minutes slow.
++nichts
+nadia: Ich habe neben ihr gesessen. Ich habe ihr von meinem Kissen erzählt.
+= I sat next to her. I told her about my pillow.
+@fakt f_dame aussage
+# Die Dame auf der Bank
+= The lady on the bench
+Sie saß heute früh neben Nadia, mit Schleier. „Haben Sie es eilig?“, hat sie gefragt. Um halb elf fuhr ihr Zug.
+= She was sitting next to Nadia this morning, in a veil. “Are you in a hurry?” she asked. Her train left at half past ten.
+
+@stelle torbank ort=16.5/20.5 wenn=ereignis:e_bank
+# Der Umschlag auf dem Kissen
+= The envelope on the pillow
+„Für Brandt“ steht darauf. Eine ruhige, gerade Schrift. Sie zittert an keiner Stelle.
+= “For Brandt”, it says. Calm, straight handwriting. It doesn't tremble anywhere.
++griff oeffnen raetsel=r_umschlag gibt=si_brandt_riss
+# Den Umschlag öffnen
+= Open the envelope
+Du hältst dein eigenes Gesicht in der Hand. Es ist gut getroffen. Es sieht müde aus und hört zu.
+= You are holding your own face in your hand. It is a good likeness. It looks tired, and it is listening.
+Auf der Laterne sitzt etwas Kleines, Schwarzes. Du hältst es für einen Spatz, bis der Wind kommt. Es ist aus Papier.
+= Something small and black is sitting on the lantern. You take it for a sparrow until the wind comes. It is made of paper.
+@raetsel r_umschlag art=handgriff
+# Post von Miss Wren
+= Post from Miss Wren
+Sieh dir alles an, was in dem Umschlag steckt.
+= Look at everything in the envelope.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
++fund bild was=schattenriss x=40 y=42 gross=2.1 dreh=3 sicht=offen
+# Ein Schattenriss
+= A silhouette
+Hut, Kragen, ein müder Mund. An der Nase hat die Schere lauter winzige Fransen gelassen. Das ist dein Sonnenbrand.
+= Hat, collar, a tired mouth. On the nose the scissors have left lots of tiny frayed bits. That is your sunburn.
++fund rueckseite was=zettel x=66 y=30 gross=1.0 dreh=-6 sicht=lampe
+# Der Streifen auf der Rückseite
+= The strip on the back
+Dasselbe braune Papier wie beim Professor. Darauf stehen eine Jahreszahl und ein englisches Wort: „We“. Es sieht aus wie der Anfang von etwas.
+= The same brown paper as the Professor's. It has a year on it and a single word: “We”. It looks like the beginning of something.
++fund zettel was=blatt x=74 y=64 gross=1.5 dreh=5 sicht=offen
+# Ein kleiner Zettel
+= A small note
+„Sie haben gefragt. Das tut sonst niemand. T. W.“
+= “You asked. Nobody else does. T. W.”
++fund rand was=kratzer x=52 y=70 gross=0.6 sicht=lupe
+# Der Rand
+= The edge
+Zuerst suchst du den Zacken und findest ihn. Dann siehst du dir den unteren Rand des Zettels an. Er ist nicht geschnitten. Sie hat alles hineingeschrieben, was sie sagen wollte.
+= First you look for the nick, and you find it. Then you look at the bottom edge of the note. It hasn't been cut. She wrote down everything she wanted to say.
++ding was=splitter x=20 y=80 farbe=17130f
+Ein schwarzer Schnipsel. Sie hebt sonst jeden auf. Diesen muss sie übersehen haben. Oder auch nicht.
+= A black snippet. She usually keeps every one. She must have overlooked this one. Or perhaps not.
+? Bild, Rückseite, Zettel und Rand. Nimm auch die Lampe und die Lupe.
+= Picture, back, note and edge. Use the lamp and the magnifying glass as well.
+@fakt si_brandt_riss ding bleibt
+# Brandt in schwarzem Papier
+= Brandt in black paper
+Ein Schattenriss, mit Sonnenbrand. Miss Wren saß heute früh vor dem Tor und hat dich dabei angesehen.
+= A silhouette, sunburn and all. Miss Wren sat outside the gate this morning, looking at you.
+- Sie haben gefragt. Das tut sonst niemand. T. W.
+= You asked. Nobody else does. T. W.
+- 1891. We
+= 1891. We
+
+@gespraech colette wenn=ereignis:e_bank
+colette: Weg? Schade. Ich hätte sie gern gerahmt.
+= Gone? Pity. I'd have liked to frame her.
++nichts
+colette: Hübsch. Aber es fehlt der Rahmen.
+= Pretty. But it needs a frame.
+
+@bericht wenn=riss_siegel,raetsel:r_umschlag
+# Dienstbuch, letzte Seite
+= Notebook, last page
+Der Professor wollte einen Namen streichen, und zwar {name}. Gelesen hat Clara nur {haelfte}.
+= The Professor wanted to delete a name, and it was {name}. Clara had only read {haelfte}.
+Geschnitten hat es Miss Wren. Früher hieß sie {tilly}. Heute früh saß sie {bank}.
+= It was cut by Miss Wren. She used to be called {tilly}. This morning she was sitting {bank}.
+Den Hammer hielt Clara. Die Schere hielt eine andere. Ins Gesetz passt davon nur {gesetz}.
+= Clara held the hammer. Somebody else held the scissors. The law only has room for {gesetz}.
+? Clara hat es selbst vorgelesen. Was stand hinter dem Komma?
+= Clara read it out herself. What came after the comma?
+? Unter dem alten Foto stehen die Namen.
+= The names are under the old photograph.
+? Du bist heute früh an ihr vorbeigegangen.
+= You walked past her this morning.
++liste name name=1
+- seinen eigenen
+= his own
+- den von Clara
+= Clara's
+- den des Kamels
+= the camel's
++liste haelfte haelfte=2
+- die Rückseite
+= the back
+- die erste Hälfte
+= the first half
+- die Unterschrift
+= the signature
++liste tilly tilly=3
+- Lady Harcastle
+= Lady Harcastle
+- Fräulein Lindner
+= Miss Lindner
+- Tilly aus Ravensmoor
+= Tilly from Ravensmoor
++liste bank bank=2
+- im Zug nach Paris
+= on the train to Paris
+- auf der Bank vor dem Tor
+= on the bench outside the gate
+- in Zelle vierundzwanzig
+= in cell twenty-four
++liste gesetz gesetz=1
+- der Hammer
+= the hammer
+- die Schere
+= the scissors
+- der Sonnenbrand
+= the sunburn
+
+// ---------------------------------------------------------------- Besuch
+
+@ereignis e_besuch wenn=bericht zu=an_der_hofbank
+# Bis elf
+= Until Eleven
+Kurz vor elf hupt es vor dem Tor. Frau Hosni geht an die Standuhr und stellt sie eine Stunde zurück.
+= Just before eleven there is a honk outside the gate. Mrs Hosni goes to the clock and puts it back an hour.
+hosni: Sie geht heute nach. Es steht ja auf dem Schild.
+= It's slow today. It says so on the sign.
+Dann ist der Hof voll. Sechs Leute, ein Korb Zwiebelbrot, ein Eimer Eis und ein Hut, der für alle Schatten macht. Clara steht in der Tür und traut sich nicht hinaus.
+= Then the courtyard is full. Six people, a basket of onion bread, a bucket of ice cream and one hat that gives shade to everybody. Clara is standing in the doorway and doesn't dare go out.
+pip: Clara! Darf ich dich was fragen? Ich frage jetzt immer!
+= Clara! Can I ask you something? I always ask now!
+Da geht sie hinaus.
+= So out she goes.
++personen clara=22.5/20.5 nadia=24.5/18.5 harriet=25.5/19.5 konrad=26.5/20.5 adelheid=24.5/20.5 yusuf=20.5/18.5 pip=23.5/18.5 idris=21.5/20.5 hosni=25.5/17.5
+
+@gespraech idris wenn=ereignis:e_besuch
+idris: Ich habe abgelehnt. Sechsmal. Das Dorf hat trotzdem schon ein Schild gemalt. Mein Name ist falsch geschrieben. Jetzt muss ich hingehen und es verbessern.
+= I have declined. Six times. The village has painted a sign all the same. My name is spelled wrong. Now I have to go there and correct it.
++thema zug gibt=f_h_idris
+# Und Ihre Partie?
+= And your game?
+Er zieht ein Zettelchen unter dem Schal hervor und gibt es Clara. Sie liest es, denkt nach und wird langsam rot.
+= He takes a slip of paper from under his scarf and gives it to Clara. She reads it, thinks and slowly goes red.
+clara: Das ist kein Schachzug. Da steht: Sie fehlen uns.
+= That isn't a chess move. It says: We miss you.
+idris: Es ist ein sehr alter Zug. Man sieht ihn selten.
+= It is a very old move. One rarely sees it.
++nichts
+idris: Fragen Sie den Busch. Er hat vierundzwanzig Meinungen.
+= Ask the bush. It has twenty-four opinions.
+@fakt f_h_idris aussage amRand
+# Ein sehr alter Zug
+= A very old move
+Idris hat Clara eine Nachricht mitgebracht. Es ist keine Schachstellung.
+= Idris has brought Clara a message. It isn't a chess move.
+@gespraech konrad wenn=ereignis:e_besuch
+konrad: Vanille. Vier Stunden Fahrt, und nichts ist geschmolzen. Ich habe einen neuen Kasten gebaut.
+= Vanilla. Four hours on the road, and nothing has melted. I've built a new box.
++thema schacht gibt=f_h_konrad
+# Hat der Schacht schon ein Schild?
+= Does the shaft have a sign yet?
+konrad: „Eisenmann-Schacht, achtzehn Balken.“ Ich gehe jeden Morgen hinein und zähle. Es sind immer achtzehn. Es ist das beste Gefühl, das ich kenne.
+= “Eisenmann Shaft, eighteen beams.” I go in every morning and count. It's always eighteen. It's the best feeling I know.
++nichts
+konrad: Kann ich reparieren. Wahrscheinlich.
+= I can fix that. Probably.
+@fakt f_h_konrad aussage amRand
+# Achtzehn Balken
+= Eighteen beams
+Konrad zählt sie jeden Morgen.
+= Konrad counts them every morning.
+@gespraech adelheid wenn=ereignis:e_besuch
+adelheid: Kindchen! Ich habe Clara einen Anwalt gekauft. Den besten in Kairo. Er wollte nicht. Dann habe ich ihm gezeigt, was ein richtiger Knopf ist.
+= My dear! I've bought Clara a lawyer. The best in Cairo. He didn't want to. Then I showed him what a proper button is.
++thema name gibt=f_h_adelheid
+# Wie soll ich Sie jetzt nennen?
+= What should I call you now?
+adelheid: Baronin Kuntze. Er hat gesagt, eine echtere gibt es nicht. Und er war Professor!
+= Baroness Kuntze. He said there was no truer one. And he was a professor!
++nichts
+adelheid: Halten Sie das mal. Und jetzt essen Sie es.
+= Hold this for me. And now eat it.
+@fakt f_h_adelheid aussage amRand
+# Baronin Kuntze
+= Baroness Kuntze
+Adelheid hat Clara einen Anwalt besorgt und sich einen neuen Namen.
+= Adelheid has found Clara a lawyer and herself a new name.
+@gespraech harriet wenn=ereignis:e_besuch
+Unter ihrem Arm steckt eine Zeitung. Es ist eine andere als sonst.
+= She has a newspaper under her arm. It isn't the usual one.
+harriet: Die Konkurrenz! Sie zahlen schlechter und drucken alles. Lesen Sie die Überschrift.
+= The competition! They pay less and print everything. Read the headline.
++thema artikel gibt=f_h_harriet
+# „Er war freundlich zu Scherben“
+= “He Was Kind to Potsherds”
+harriet: Seite eins. Zweitausend Wörter, und jedes habe ich zweimal nachgeprüft. Unten steht das Rezept für das Brot. Lord Harcastle hat angerufen. Ich habe ihn ausreden lassen. Dann habe ich aufgelegt.
+= Page one. Two thousand words, and I checked every one of them twice. The recipe for the bread is at the bottom. Lord Harcastle telephoned. I let him finish. Then I hung up.
++nichts
+harriet: Darf ich mitschreiben? Nein? Gut. Ich merke es mir auch nicht.
+= May I take notes? No? Fine. I won't even remember it.
+@fakt f_h_harriet schrift amRand
+# Seite eins
+= Page one
+Harriets Artikel über den Professor. Darin kommt kein Fluch vor, dafür ein Rezept.
+= Harriet's article about the Professor. It contains no curse, but it does contain a recipe.
+@gespraech yusuf wenn=ereignis:e_besuch
+yusuf: Ich habe Kairo zum ersten Mal gesehen. Ich dachte immer, es ist kleiner. Es klingt kleiner.
+= I've seen Cairo for the first time. I always thought it was smaller. It sounds smaller.
++thema leipzig gibt=f_h_yusuf
+# Gibt es Nachricht aus Leipzig?
+= Is there any news from Leipzig?
+yusuf: Heute früh. „Setzen Namen groß. Wie groß?“ Und dann: „Wer liest letzte Korrekturen?“
+= This morning. “Setting name in large type. How large?” And then: “Who is reading final proofs?”
+Alle sehen Clara an. Clara sieht auf ihre Hände. Dann hält sie Zeigefinger und Daumen auseinander, so weit es geht.
+= Everyone looks at Clara. Clara looks at her hands. Then she holds her finger and thumb apart, as far as they will go.
+clara: So groß. Und die Korrekturen lese ich.
+= That large. And I'll read the proofs.
++nichts
+yusuf: Ich bin da. Ich wollte es nur einmal hier sagen.
+= I'm in. I just wanted to say it here once.
+@fakt f_h_yusuf aussage amRand
+# So groß
+= That large
+Der Verlag setzt Claras Namen, so groß es geht. Sie liest die Korrekturen selbst.
+= The publisher is setting Clara's name as large as possible. She is reading the proofs herself.
+@gespraech pip wenn=ereignis:e_besuch
+pip: Ich habe heute schon einundvierzig Sachen gefragt! Auf dreißig gab es eine Antwort! Und dreimal Eis!
+= I've already asked forty-one things today! Thirty of them got an answer! And three got ice cream!
++thema frage gibt=f_h_pip
+# Was war die beste Frage?
+= What was the best question?
+pip: Ich habe Idris gefragt, ob er traurig ist. Er hat Ja gesagt. Dann waren wir es zusammen. Das ging viel besser.
+= I asked Idris whether he was sad. He said yes. Then we were sad together. That was much better.
++nichts
+pip: Das weiß ich nicht. Aber ich frage jemanden!
+= I don't know that. But I'll ask somebody!
+@fakt f_h_pip aussage amRand
+# Die beste Frage
+= The best question
+Pip hat Idris gefragt, ob er traurig ist.
+= Pip asked Idris whether he was sad.
+@gespraech nadia wenn=ereignis:e_besuch
+nadia: Ich habe den Richter gebeten, erst um eins zu kommen. Auf dem Formular ist ein Feld für Gründe. Ich habe „Eis“ eingetragen.
+= I have asked the judge not to come until one. There is a box for reasons on the form. I entered “ice cream”.
+@gespraech hosni wenn=ereignis:e_besuch
+hosni: Vierundzwanzig Frauen, ein Busch und so ein Lärm. Ich müsste einschreiten. Reichen Sie mir bitte das Brot.
+= Twenty-four women, one bush and all this noise. I really ought to step in. Pass me the bread, please.
+@gespraech clara wenn=ereignis:e_besuch
+clara: Er hätte jetzt eine Rede gehalten.
+= He would be making a speech now.
+ich: Die erste Hälfte davon.
+= The first half of one.
+clara: Ja. Und dann hätten alle gerufen.
+= Yes. And then everyone would have called out.
+
+@stelle hofbank ort=19.5/21.5 wenn=ereignis:e_besuch
+# Die Bank im Hof
+= The bench in the courtyard
+Jemand hat dir einen Platz im Schatten frei gehalten. Daneben liegt ein Strohhut, ziemlich schief. Der Richter wird ihn hier abholen müssen.
+= Somebody has kept a place for you in the shade. Next to it lies a straw hat, rather crooked. The judge will have to collect it from here.
++griff setzen braucht=ereignis:e_alle gibt=buch_brandt
+# Dich dazusetzen
+= Sit down with them
+! Erst willst du hören, was alle mitgebracht haben.
+= First you want to hear what everyone has brought.
+Du isst Zwiebelbrot und musst weinen. Alle sagen, das sei das Rezept.
+= You eat onion bread and it makes you cry. Everyone says that is the recipe.
+@ereignis e_alle wenn=f_h_idris,f_h_konrad,f_h_adelheid,f_h_harriet,f_h_yusuf,f_h_pip
+# Zwei Täler weiter
+= Two Valleys Further On
+clara: Das nächste Grab liegt zwei Täler weiter. Idris kennt es seit Jahren. Er wollte es keinem sagen.
+= The next tomb is two valleys further on. Idris has known about it for years. He didn't want to tell anyone.
+idris: Sie haben nicht gefragt.
+= You didn't ask.
+Alle rufen gleichzeitig: „Und weiter, Idris?“
+= Everyone calls out at once: “And then what, Idris?”
+@fakt buch_brandt schrift bleibt
+# Brandts Dienstbuch
+= Brandt's notebook
+Die letzte Seite. Sie riecht nach Zwiebeln.
+= The last page. It smells of onions.
+- Jeder hat etwas gewusst. Keiner hat gefragt. Das nächste Mal frage ich früher.
+= Everyone knew something. Nobody asked. Next time I shall ask sooner.
+- Tilly Wren saß heute früh vor dem Tor und hat gewartet. Ich hatte es eilig.
+= Tilly Wren was sitting outside the gate this morning, waiting. I was in a hurry.
+- Der Fall ist gelöst. Etwas fehlt.
+= The case is solved. Something is missing.
+- Brandt, mit Sonnenbrand
+= Brandt, sunburnt
+
+@ereignis e_hof wenn=buch_brandt
+# Mittag
+= Noon
+Um eins kommt der Richter. Er ist jung und sehr korrekt und bekommt eine Schale Vanille in die Hand gedrückt.
+= At one the judge arrives. He is young and very correct, and somebody presses a bowl of vanilla into his hand.
+Clara gibt ihm den Brief selbst. „Bitte lesen Sie ihn ganz“, sagt sie. Er setzt sich neben den Hut und liest ihn ganz.
+= Clara gives him the letter herself. “Please read all of it,” she says. He sits down beside the hat and reads all of it.
+
+@abspann
+Dritter November neunzehnhundertsiebenundzwanzig. In Leipzig erscheint ein Buch mit neunhundert Seiten. Auf dem Titelblatt steht ein einziger Name. Man kann ihn vom anderen Ende des Zimmers lesen.
+= The third of November, nineteen twenty-seven. In Leipzig a book of nine hundred pages is published. There is a single name on the title page. You can read it from the other side of the room.
+Vier Seiten Korrekturen kamen aus einem Gefängnis in Kairo. Alle vier waren richtig. Die Widmung hat Clara selbst gesetzt: „Für Albrecht Morgenroth, der mir alles gesagt hätte, wenn ich gefragt hätte.“
+= Four pages of corrections came from a prison in Cairo. All four were right. Clara wrote the dedication herself: “For Albrecht Morgenroth, who would have told me everything, had I asked.”
+In der Detektei hängt seitdem ein Schattenriss über einem Schreibtisch, mit einer Reißzwecke. „Damit ich weiß, wie ich aussehe, wenn mich jemand beobachtet“, sagst du, wenn einer fragt.
+= Since then a silhouette has been hanging over a desk at the detective agency, with a drawing pin through it. “So that I know what I look like when somebody is watching me,” you say when anyone asks.
+Vierzehn Tage Urlaub hattest du gebucht. Bekommen hast du sechs. Den nächsten planst du mit der Bahn. Im Schnee. Da kann ja nichts passieren.
+= You had booked fourteen days' holiday. You got six. The next one you'll take by train. In the snow. Nothing can go wrong there.

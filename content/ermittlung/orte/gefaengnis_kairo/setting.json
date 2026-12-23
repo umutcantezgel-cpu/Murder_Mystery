@@ -1,0 +1,26 @@
+{
+ "settingId": "gefaengnis_kairo",
+ "schauplatz": "Das Frauengefängnis in Kairo",
+ "datum": "Montag, 18. April 1927",
+ "darstellung": {
+  "palette": {
+   "background": "#120c08",
+   "floor": "#a88f6c",
+   "floorAlt": "#97805f",
+   "wall": "#7d674a",
+   "wallTop": "#c4ab80",
+   "trim": "#e5d09b",
+   "accent": "#d9482f",
+   "light": "#ffe2a6",
+   "danger": "#c9432f",
+   "text": "#f6efe0",
+   "fog": "#2a1d13"
+  },
+  "wetter": "dust",
+  "blitze": false,
+  "tagLicht": 0.72,
+  "nachtLicht": 0.1,
+  "ratsraum": "gefaengnis_besuch",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}
