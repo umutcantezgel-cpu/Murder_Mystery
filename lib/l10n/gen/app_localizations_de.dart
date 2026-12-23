@@ -5998,4 +5998,36 @@ class LDe extends L {
     );
     return '$_temp0 in Folge gelöst';
   }
+
+  @override
+  String get solo_genug_gehoert =>
+      'Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.';
+
+  @override
+  String get solo_am_rande => 'Am Rande gehört';
+
+  @override
+  String solo_am_rande_hinweis(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Gespräche, in denen niemand etwas zur Nacht sagt.',
+      one: 'Ein Gespräch, in dem niemand etwas zur Nacht sagt.',
+    );
+    return '$_temp0 Hör hinein, wenn du die Leute besser kennenlernen möchtest.';
+  }
+
+  @override
+  String solo_am_rande_wer(String name, String partner) {
+    return '$name mit $partner';
+  }
+
+  @override
+  String get karte_hinweis_auf => 'Anleitung einblenden';
+
+  @override
+  String get karte_hinweis_zu => 'Anleitung ausblenden';
+
+  @override
+  String get solo_notiert => 'Fürs Notizbuch';
 }

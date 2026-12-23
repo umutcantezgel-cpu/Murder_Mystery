@@ -46,6 +46,8 @@ void main() {
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
     final p = s.kernverdaechtige.first;
+    await t.ensureVisible(find.text(s.figurName(p)));
+    await t.pump();
     await t.tap(find.text(s.figurName(p)));
     await t.pump();
     await t.tap(find.text(s.ui('ui.anklage.anklagen')));
@@ -59,6 +61,8 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await t.ensureVisible(find.text(s.figurName(s.kernverdaechtige.first)));
+    await t.pump();
     await t.tap(find.text(s.figurName(s.kernverdaechtige.first)));
     await t.pump();
     await t.tap(find.text(s.ui('ui.anklage.anklagen')));
@@ -72,6 +76,8 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await t.ensureVisible(find.text(s.figurName(s.kernverdaechtige.first)));
+    await t.pump();
     await t.tap(find.text(s.figurName(s.kernverdaechtige.first)));
     await t.pump();
     await t.tap(find.text(s.ui('ui.anklage.anklagen')));

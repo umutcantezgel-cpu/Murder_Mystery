@@ -857,9 +857,32 @@ class PartySitzung extends ChangeNotifier {
 
   /// Nur öffentliche Sprechblasen der aktuellen Runde, keine künftigen Texte.
   /// Nur im Modell legacy; im Modell befragung antworten die Bots auf Fragen ([befragungen]).
-  List<BotGespraech> get soloGespraeche => !solo || runde < 1 || befragungsmodell ? const [] : _soloGespraeche.putIfAbsent(
-    runde, () => botGespraeche(daten.texte, rollen: einstellungen.rollen, runde: runde, mitNpc: true),
-  );
+  /// Zuerst die Aussagen zur Nacht ([soloPflicht]), dahinter die Gespräche am Rande ([soloAmRande]).
+  List<BotGespraech> get soloGespraeche => !solo || runde < 1 || befragungsmodell ? const [] : _soloGespraeche.putIfAbsent(runde, () {
+    // Gäste ohne Stimmrolle sagen in einer späteren Runde manchmal dasselbe noch einmal: Das steht schon im Notizbuch.
+    final alle = [
+      for (final g in botGespraeche(daten.texte, rollen: einstellungen.rollen, runde: runde, mitNpc: true))
+        if (!_soloGelesen.contains(g.id)) g,
+    ];
+    final vorn = {for (final g in alle) if (g.preisgaben.isNotEmpty) g.id};
+    // Eine stille Runde beginnt trotzdem mit ein paar Stimmen, jede von einer anderen Person.
+    final still = <String>{};
+    for (final g in alle) {
+      if (vorn.length < _soloMindestens && !vorn.contains(g.id) && still.add(g.rolle)) vorn.add(g.id);
+    }
+    _soloVorn[runde] = vorn.length;
+    return List.unmodifiable([for (final g in alle) if (vorn.contains(g.id)) g, for (final g in alle) if (!vorn.contains(g.id)) g]);
+  });
+
+  static const _soloMindestens = 4;
+  final Map<int, int> _soloVorn = {};
+
+  /// Was vor der Ermittlung gehört sein will. Die Auswahl hängt nicht davon ab, wer es war,
+  /// und Lügen stehen hier genauso wie die Wahrheit.
+  List<BotGespraech> get soloPflicht => switch (soloGespraeche) { [] => const [], final alle => alle.sublist(0, _soloVorn[runde]) };
+
+  /// Gespräche ohne Aussage zur Nacht: freiwillig, bis zur Ermittlung offen.
+  List<BotGespraech> get soloAmRande => soloGespraeche.sublist(soloPflicht.length);
 
   /// Bereits gehörte Aussagen bleiben im Notizbuch erreichbar.
   List<BotGespraech> get soloNotizen => List.unmodifiable({
@@ -969,7 +992,7 @@ class PartySitzung extends ChangeNotifier {
     // Erst die Einstimmung (A-063), dann das Vorspiel, dann die Einleitung (langer Abend, M7b).
     if (einstimmung != null) return false;
     if (rundgang != null) return false;
-    if (solo && phase == PartyPhase.gespraeche && soloGespraeche.any((g) => !_soloGelesen.contains(g.id))) return false;
+    if (solo && phase == PartyPhase.gespraeche && soloPflicht.any((g) => !_soloGelesen.contains(g.id))) return false;
     if (phase == PartyPhase.gespraeche && !befragungenFertig) return false;
     // „Dein Moment“: aus den Gesprächen erst, wenn alle Menschen am Tisch gezogen haben.
     if (phase == PartyPhase.gespraeche && !momentFertig) return false;

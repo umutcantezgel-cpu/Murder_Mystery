@@ -360,7 +360,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               ),
               if (symboleOben) ...symbole,
               if (entscheidung) IconButton(
-                tooltip: s.ui('ui.allgemein.weiter'),
+                tooltip: _hinweisOffen ? oberflaeche.karte_hinweis_zu : oberflaeche.karte_hinweis_auf,
                 onPressed: () => setState(() => _hinweisOffen = !_hinweisOffen),
                 visualDensity: VisualDensity.compact,
                 padding: EdgeInsets.zero,

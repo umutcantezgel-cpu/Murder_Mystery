@@ -5426,5 +5426,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "solo_genug_gehoert": "Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.",
+  "solo_am_rande": "Am Rande gehört",
+  "solo_am_rande_hinweis": "{anzahl, plural, one{Ein Gespräch, in dem niemand etwas zur Nacht sagt.} other{{anzahl} Gespräche, in denen niemand etwas zur Nacht sagt.}} Hör hinein, wenn du die Leute besser kennenlernen möchtest.",
+  "@solo_am_rande_hinweis": {"placeholders": {"anzahl": {"type": "int"}}},
+  "solo_am_rande_wer": "{name} mit {partner}",
+  "@solo_am_rande_wer": {"placeholders": {"name": {"type": "String"}, "partner": {"type": "String"}}},
+  "karte_hinweis_auf": "Anleitung einblenden",
+  "karte_hinweis_zu": "Anleitung ausblenden",
+  "solo_notiert": "Fürs Notizbuch"
 }
