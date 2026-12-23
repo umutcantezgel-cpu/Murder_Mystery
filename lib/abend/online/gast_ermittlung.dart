@@ -10,12 +10,13 @@ import '../../karten/widgets/karten_ansicht.dart' show KartenTexte;
 import '../../meta/meta_store.dart';
 import '../../party/bildschirme/befragung.dart' show BefragungsKarte, BefragungsListe;
 import '../../party/bildschirme/detektiv_karte.dart' show DetektivKarteEintrag;
+import '../../party/ersthinweis.dart' show Ersthinweis;
 import '../../party/klasse_wirkung.dart';
 import '../../party/stand/befragung_stand.dart' show BefragungKarte;
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
-import 'gast_ansicht.dart' show GastKontext, GastWuerfel;
+import 'gast_ansicht.dart' show GastKontext, GastWuerfel, gastHinweis;
 import 'gast_befragung.dart';
 import 'gast_karte_session.dart';
 import 'gast_lese_sitzung.dart';
@@ -50,6 +51,7 @@ Widget gastDetektivGespraeche(GastKontext c) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      gastHinweis(Ersthinweis.gastFragen),
       OnlineRegisterKopf(s.ui('ui.befragung.titel').toUpperCase()),
       Text(s.ui('ui.befragung.hinweis_tisch'), style: MSchrift.von(c.context).leise),
       const SizedBox(height: MMass.s12),
@@ -205,6 +207,7 @@ class _GastErmittlungState extends State<GastErmittlung> {
         const SizedBox(height: MMass.s16),
         // „Dein Moment“: Der Detektiv sieht nur Wirkungen (Leisten, Gerüchte der Runde).
         ?gastEinflussWirkungen(c),
+        if (z == null && e != null) gastHinweis(Ersthinweis.gastKarte),
         if (z != null) ..._zugTeile(z, offen) else if (e != null) ..._frage(e, offen) else ..._fertig(offen),
         _Notizbuch(kontext: c),
       ],
@@ -520,8 +523,12 @@ class _GastAnklageState extends State<GastAnklage> {
         ),
       ],
     ], hervorgehoben: true);
-    if (nachfragen == null) return anklage;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [nachfragen, anklage]);
+    // Vor der Anklage lässt sich nachschlagen, was gefunden und gesagt wurde.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [if (!fertig) gastHinweis(Ersthinweis.anklage), ?nachfragen, anklage, _Notizbuch(kontext: c)],
+    );
   }
 }
 

@@ -394,6 +394,10 @@ hält nichts auf. **Verstanden** räumt ihn weg, sonst verschwindet er mit dem A
 kommen keine Zettel mehr. Spielen neue Leute mit, schaltest du sie beim Einrichten unter **Zum ersten Mal
 dabei?** wieder ein.
 
+Wer am eigenen Handy mitspielt, bekommt eigene Zettel: zur Rolle, zu den Gesprächen, zur Spurensuche, zur Gruppenwahl
+und zur Anklage. Wer ermittelt oder vorliest, findet dort andere als die übrigen Gäste. Vor der Anklage steht auf jedem
+Handy noch einmal, was bisher gefunden wurde.
+
 **Einstimmung.** Sie kommt nach dem Rollenlesen, vor allem anderen.
 
 - **Vorgeschichte:** sieben kurze Teile, zusammen etwa fünf Minuten. Im Schlosskeller erzählen sie vom Schloss, von

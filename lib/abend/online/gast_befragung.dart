@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../party/bildschirme/spickzettel.dart' show spickKarten, spickPunkt;
+import '../../party/ersthinweis.dart' show Ersthinweis;
 import '../../stil/stil.dart';
 import 'ansicht.dart';
-import 'gast_ansicht.dart' show GastKontext;
+import 'gast_ansicht.dart' show GastKontext, gastHinweis;
 import 'online_teile.dart';
 
 /// Gespräche eines Gastes im Modell befragung (A-051): die eigene Karte mit
@@ -35,6 +36,7 @@ class GastBefragung extends StatelessWidget {
           _befragung(befragung),
         ],
         if (c.dossier != null) ...[
+          gastHinweis(Ersthinweis.gastGespraech),
           const SizedBox(height: MMass.s8),
           OnlineRegisterKopf(l.party_befragung_tisch_eigen.toUpperCase()),
           for (var i = 0; i < eigene.length; i++)

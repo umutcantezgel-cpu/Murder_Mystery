@@ -7,7 +7,25 @@ import '../stil/stil.dart';
 
 /// Die Stellen eines Abends, die beim ersten Mal ein Wort dazu brauchen. Der Name ist die Kennung
 /// im gespeicherten Stand ([MetaStore.hinweisOffen]).
-enum Ersthinweis { zuhoeren, fragen, gespraech, karte, wuerfel, wahl, resuemee, anklage }
+enum Ersthinweis {
+  zuhoeren,
+  fragen,
+  gespraech,
+  karte,
+  wuerfel,
+  wahl,
+  resuemee,
+  anklage,
+  // Auf dem eigenen Handy eines Gastes (`lib/abend/online/`).
+  gastRolle,
+  gastVorlesen,
+  gastGespraech,
+  gastFragen,
+  gastErmittlung,
+  gastKarte,
+  gastWahl,
+  gastAnklage,
+}
 
 /// Schaltet die Hinweise für den Abend darunter ein. Ohne diesen Bereich (Entwicklerwege, Filme,
 /// Bilder) bleibt jeder [ErstHinweis] leer.
@@ -75,6 +93,14 @@ class _ErstHinweisState extends State<ErstHinweis> {
         Ersthinweis.wahl => (l.tipp_wahl_titel, l.tipp_wahl(solo)),
         Ersthinweis.resuemee => (l.tipp_resuemee_titel, l.tipp_resuemee(solo)),
         Ersthinweis.anklage => (l.tipp_anklage_titel, l.tipp_anklage(solo)),
+        Ersthinweis.gastRolle => (l.tipp_gast_rolle_titel, l.tipp_gast_rolle),
+        Ersthinweis.gastVorlesen => (l.tipp_gast_vorlesen_titel, l.tipp_gast_vorlesen),
+        Ersthinweis.gastGespraech => (l.tipp_gast_gespraech_titel, l.tipp_gast_gespraech),
+        Ersthinweis.gastFragen => (l.tipp_gast_fragen_titel, l.tipp_gast_fragen),
+        Ersthinweis.gastErmittlung => (l.tipp_gast_ermittlung_titel, l.tipp_gast_ermittlung),
+        Ersthinweis.gastKarte => (l.tipp_gast_karte_titel, l.tipp_gast_karte),
+        Ersthinweis.gastWahl => (l.tipp_gast_wahl_titel, l.tipp_gast_wahl),
+        Ersthinweis.gastAnklage => (l.tipp_gast_anklage_titel, l.tipp_gast_anklage),
       };
 
   @override
