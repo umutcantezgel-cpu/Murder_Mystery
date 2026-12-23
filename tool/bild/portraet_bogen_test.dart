@@ -1,9 +1,11 @@
-// Bildwerkstatt: Porträts (Fotoabzug der Oberfläche) aller Figuren einer Akte
+// Bildwerkstatt: Porträts (Fotoabzug der Oberfläche) aller Figuren aller Akten
 // als PNG. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: flutter test tool/bild/portraet_bogen_test.dart  →  build/bild/portraets.png
-// GROSS=1: vier Porträts in 320 px (build/bild/portraets_gross.png).
+// AKTE=schlosskeller: nur diese Akte. GROESSE=320: Kantenlänge je Bild.
+// Die letzte Reihe zeigt dieselben Bilder als kleine runde Marken (44 px).
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -13,25 +15,41 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 void main() {
   test('Porträtbogen', () async {
-    final figuren = (jsonDecode(File('content/party/schlosskeller/figuren.json').readAsStringSync())['figuren'] as List).cast<Map<String, dynamic>>();
-    final gross = Platform.environment['GROSS'] == '1';
-    final looks = [for (final f in figuren.take(gross ? 4 : 12)) LookDef.fromJson(renderLook(f.cast<String, Object?>()))];
-    final g = gross ? 320.0 : 160.0;
-    const rand = 12.0;
-    final spalten = gross ? 4 : 6;
+    final akte = Platform.environment['AKTE'];
+    final g = double.tryParse(Platform.environment['GROESSE'] ?? '') ?? 176;
+    final looks = <LookDef>[];
+    for (final d in Directory('content/party').listSync().whereType<Directory>().toList()..sort((a, b) => a.path.compareTo(b.path))) {
+      final datei = File('${d.path}/figuren.json');
+      if (!datei.existsSync() || (akte != null && !d.path.endsWith(akte))) continue;
+      final j = jsonDecode(datei.readAsStringSync()) as Map<String, dynamic>;
+      for (final f in (j['figuren'] as List).cast<Map<String, dynamic>>()) {
+        looks.add(LookDef.fromJson(renderLook(f.cast<String, Object?>())));
+      }
+    }
+    const rand = 8.0, klein = 44.0;
+    final spalten = math.max(1, (1960 / (g + rand)).floor());
     final zeilen = (looks.length / spalten).ceil();
+    final breite = spalten * (g + rand) + rand;
+    final proZeile = ((breite - rand) / (klein + rand)).floor();
+    final hoehe = zeilen * (g + rand) + rand + (looks.length / proZeile).ceil() * (klein + rand);
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
-    c.drawRect(Rect.fromLTWH(0, 0, spalten * (g + rand) + rand, zeilen * (g + rand) + rand), Paint()..color = const Color(0xFF2A2630));
-    for (var i = 0; i < looks.length; i++) {
+    c.drawRect(Rect.fromLTWH(0, 0, breite, hoehe), Paint()..color = const Color(0xFF2A2630));
+    void bild(LookDef l, Offset o, double s, {bool rund = false}) {
       c.save();
-      c.translate(rand + (i % spalten) * (g + rand), rand + (i ~/ spalten) * (g + rand));
-      PortraitPainter(look: looks[i]).paint(c, Size.square(g));
+      c.translate(o.dx, o.dy);
+      if (rund) c.clipPath(Path()..addOval(Rect.fromLTWH(0, 0, s, s)));
+      PortraitPainter(look: l).paint(c, Size.square(s));
       c.restore();
     }
-    final bild = await rec.endRecording().toImage((spalten * (g + rand) + rand).round(), (zeilen * (g + rand) + rand).round());
-    final png = await bild.toByteData(format: ui.ImageByteFormat.png);
+
+    for (var i = 0; i < looks.length; i++) {
+      bild(looks[i], Offset(rand + (i % spalten) * (g + rand), rand + (i ~/ spalten) * (g + rand)), g);
+      bild(looks[i], Offset(rand + (i % proZeile) * (klein + rand), zeilen * (g + rand) + rand + (i ~/ proZeile) * (klein + rand)), klein, rund: true);
+    }
+    final fertig = await rec.endRecording().toImage(breite.round(), hoehe.round());
+    final png = await fertig.toByteData(format: ui.ImageByteFormat.png);
     Directory('build/bild').createSync(recursive: true);
-    File(gross ? 'build/bild/portraets_gross.png' : 'build/bild/portraets.png').writeAsBytesSync(png!.buffer.asUint8List());
+    File('build/bild/portraets.png').writeAsBytesSync(png!.buffer.asUint8List());
   });
 }

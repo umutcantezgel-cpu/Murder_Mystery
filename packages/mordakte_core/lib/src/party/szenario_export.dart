@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../scenario/gestalt.dart';
 import '../scenario/scenario_def.dart';
 import 'kanon/kanon.dart';
 import 'karte.dart';
@@ -105,14 +106,30 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
 /// dieselbe Begehbarkeit wie das Kanon-Raster, aber eigene Darstellungen ohne
 /// Flaschen; dazu der Ascheneimer und der umgestoßene Kerzenständer vor der
 /// Vorratstür als begehbares Dekor (Kanon: gegenstaende.json).
+///
+/// Was in seinem Namen mehr sagt als seine Art (Telefonzelle, Jukebox,
+/// Schrankkoffer), bekommt eine `gestalt` ([gestaltNach]).
 List<Map<String, Object?>> partyProps(Kanon kanon) {
   final g = kanon.graph;
   final anStelle = {for (final e in g.einrichtung.values) (e.x, e.y): e};
+  // Aneinandergestellte Tische sind eine gedeckte Tafel; Tische, deren Name
+  // schon sagt, was darauf liegt, bleiben für sich.
+  String? gestalt(String typ, int x, int y) {
+    final e = anStelle[(x, y)];
+    return e == null ? null : gestaltNach(typ: typ, id: e.id, name: e.name);
+  }
+
+  final tische = {
+    for (final p in g.karte.props)
+      if (p.type == 'table' && gestalt('table', p.x, p.y) == null) (p.x, p.y),
+  };
+  bool inReihe(PropDef p) =>
+      tische.contains((p.x, p.y)) && [(1, 0), (-1, 0), (0, 1), (0, -1)].any((r) => tische.contains((p.x + r.$1, p.y + r.$2)));
   String typ(PropDef p) {
     final e = anStelle[(p.x, p.y)];
     final id = e?.id ?? '';
     if (id.startsWith('linkes_buffet') || id.startsWith('rechtes_buffet')) return 'party_buffet';
-    if (p.type == 'table') return 'party_tafel';
+    if (p.type == 'table' && (id.contains('tafel') || inReihe(p))) return 'party_tafel';
     return switch (id) {
       'teekocher' => 'party_teekocher',
       'kaffeemaschine' => 'party_kaffee',
@@ -126,13 +143,28 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
     };
   }
 
+  Map<String, Object?> ding(PropDef p) {
+    final art = typ(p);
+    return {'type': art, 'x': p.x, 'y': p.y, 'gestalt': ?gestalt(art, p.x, p.y)};
+  }
+
+  // Flaches Dekor, das der Raumplan begehbar lässt: Läufer und Pfützen. Viele
+  // Pfützen nebeneinander sind das Schwimmbecken.
+  final flach = [
+    for (final e in g.einrichtung.values)
+      if (!e.blockiert && (e.typ == 'rug' || e.typ == 'puddle')) e,
+  ];
+  final nass = {for (final e in flach) if (e.typ == 'puddle') (e.x, e.y)};
+  bool imBecken(int x, int y) => [(1, 0), (-1, 0), (0, 1), (0, -1)].where((r) => nass.contains((x + r.$1, y + r.$2))).length >= 2;
+
   // Den umgestoßenen Kerzenständer gibt es nur im Schlosskeller.
   final ks = kanon.gegenstaende.where((x) => x['id'] == 'kerzenstaender').firstOrNull;
   final ksOrt = ks == null ? null : (ks['lage'] as Map?)?['ort'] as String?;
   final liegt = ksOrt == null ? null : g.orte[ksOrt];
   final eimer = g.einrichtung['ascheneimer'];
   return [
-    for (final p in g.karte.props) {'type': typ(p), 'x': p.x, 'y': p.y},
+    for (final p in g.karte.props) ding(p),
+    for (final e in flach) {'type': e.typ == 'puddle' && imBecken(e.x, e.y) ? 'becken' : e.typ, 'x': e.x, 'y': e.y},
     if (eimer != null) {'type': 'party_ascheneimer', 'x': eimer.x, 'y': eimer.y},
     if (liegt != null) {'type': 'party_kerzenstaender', 'x': liegt.x.floor(), 'y': liegt.y.floor()},
   ];
@@ -155,6 +187,8 @@ Map<String, String> partyNpcKennungen(Kanon kanon, Map<String, dynamic> vorlage)
 /// Farbcode als Mantelfarbe.
 Map<String, String> renderLook(Map<String, Object?> f) {
   final look = (f['look'] as Map?)?.cast<String, Object?>() ?? const {};
+  final optik = (f['visualSpecs'] as Map?)?.cast<String, Object?>() ?? const {};
+  final kleidung = optik['outfit'] ?? optik['baseOutfit'];
   return {
     'coat': f['colorCode'] as String,
     'skin': look['haut'] as String? ?? '#d9b08c',
@@ -167,5 +201,6 @@ Map<String, String> renderLook(Map<String, Object?> f) {
     'outfit': look['schnitt'] as String? ?? 'suit',
     if (look['kopftuchFarbe'] != null) 'headColor': look['kopftuchFarbe'] as String,
     if (f['geschlecht'] is String) 'gender': f['geschlecht'] as String,
+    if (kleidung is String) 'clothing': kleidung,
   };
 }
