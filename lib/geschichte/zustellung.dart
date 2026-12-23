@@ -173,7 +173,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
             const SizedBox(height: MMass.s16),
             for (final t in z.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(t, style: MSchrift.von(context).text)),
             const SizedBox(height: MMass.s8),
-            HalbesBlatt(zeilen: ganz ? z.ganz : z.halb, oben: z.halb.length, ganz: ganz),
+            HalbesBlatt(halb: z.halb, zeilen: z.ganz, unten: z.halb.last == z.ganz.last, ganz: ganz),
           ],
         ),
       );
@@ -246,44 +246,58 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
 }
 
 /// Ein Blatt, das jemand mit einem geraden Schnitt geteilt hat. [ganz]: Beide Teile liegen wieder
-/// aneinander, der Schnitt bleibt sichtbar. [oben] Zeilen gehören zur bekannten Hälfte, sofern sie
-/// am Anfang oder Ende stehen; sonst zeigt die Farbe, was neu ist.
+/// aneinander, die gefundenen Zeilen stehen in anderer Tinte. [unten]: Bekannt ist das Ende des
+/// Blatts, der Schnitt liegt also oben.
 class HalbesBlatt extends StatelessWidget {
-  const HalbesBlatt({super.key, required this.zeilen, this.oben = 0, this.ganz = false});
+  const HalbesBlatt({super.key, required this.halb, required this.zeilen, this.unten = false, this.ganz = false});
 
+  final List<String> halb;
   final List<String> zeilen;
-  final int oben;
+  final bool unten;
   final bool ganz;
 
   @override
   Widget build(BuildContext context) => ClipPath(
-        clipper: ganz ? null : const _Schnitt(),
+        clipper: ganz ? null : _Schnitt(oben: unten),
         child: Container(
-          padding: EdgeInsets.fromLTRB(20, 22, 20, ganz ? 22 : 34),
+          padding: EdgeInsets.fromLTRB(20, ganz || !unten ? 22 : 34, 20, ganz || unten ? 22 : 34),
           decoration: const BoxDecoration(
             gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF7F0DF), Color(0xFFE9DCC0)]),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final z in zeilen) Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Text(z, style: MPapierSchrift.hand.copyWith(fontSize: 23))),
+              for (final z in ganz ? zeilen : halb)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Text(z, style: MPapierSchrift.hand.copyWith(fontSize: 23, color: ganz && !halb.contains(z) ? MRoh.stempelRot : null)),
+                ),
             ],
           ),
         ),
       );
 }
 
-/// Ein gerader, leicht schräger Schnitt am unteren Rand: Schere, nicht Riss.
+/// Ein gerader, leicht schräger Schnitt am unteren oder oberen Rand: Schere, nicht Riss.
 class _Schnitt extends CustomClipper<Path> {
-  const _Schnitt();
+  const _Schnitt({required this.oben});
+
+  final bool oben;
 
   @override
-  Path getClip(Size s) => Path()
-    ..lineTo(s.width, 0)
-    ..lineTo(s.width, s.height - 16)
-    ..lineTo(0, s.height)
-    ..close();
+  Path getClip(Size s) => oben
+      ? (Path()
+        ..moveTo(0, 16)
+        ..lineTo(s.width, 0)
+        ..lineTo(s.width, s.height)
+        ..lineTo(0, s.height)
+        ..close())
+      : (Path()
+        ..lineTo(s.width, 0)
+        ..lineTo(s.width, s.height - 16)
+        ..lineTo(0, s.height)
+        ..close());
 
   @override
-  bool shouldReclip(covariant CustomClipper<Path> alt) => false;
+  bool shouldReclip(covariant _Schnitt alt) => alt.oben != oben;
 }
