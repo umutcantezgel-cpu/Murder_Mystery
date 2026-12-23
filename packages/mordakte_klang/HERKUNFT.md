@@ -258,3 +258,18 @@ F-Dur) und `verhoer_habicht` (Das Haus arbeitet, C-Dur mit einem verstimmten C, 
 nur auf PC und Web; drei Dinge zum Horchen (`quelle_einzeltoene`, `quelle_marcyszimmer`,
 `quelle_rohrwand`) und achtzehn Geräusche für erzählte Stellen, von `szene_einton` bis
 `szene_zweicent`.
+
+## Silvester auf der Tannenhöhe
+
+Das Finale (`stuecke/gipfel.dart`, `gipfel.dart`, `szenen_gipfel.dart`): `hundert_stuehle` (Hundert
+Stühle, G-Dur), `fuenf_leitungen` (Fünf Leitungen, d-Moll), `nachdenken` (Nachdenken, G-Dur, drei
+Viertel), `danach` (Danach, F-Dur) und `ganz` (Ganz, D-Dur), alle nur auf PC und Web. `ganz` führt
+zusammen, was es im Spiel schon gibt: das Motiv der Titelmusik, die acht Töne des Nachtradios, das
+eigene Lied „Frag mich nicht“ und Rosis Weise, die mit Heddas Pausenzeichen C A F E anfängt. Alle
+vier Melodien sind für dieses Spiel geschrieben.
+
+Sieben Orte (`atmo_tannenhoehe`, `atmo_hundert`, `atmo_rotlicht`, `atmo_mast`, `atmo_neujahr`,
+`atmo_hundertschlafen`, `atmo_neujahrsmorgen`), vier Dinge zum Horchen (`quelle_vermittlung`,
+`quelle_notstrom`, `quelle_schlafradio`, `quelle_rositippt`) und siebzig Geräusche für erzählte
+Stellen, von `szene_seileins` bis `szene_fensteran`. Glocken, Raketen, Klappstühle und schlafende
+Leute sind gerechnet, einzeln und jedes Mal ein wenig anders.

@@ -3905,6 +3905,13 @@ class LEn extends L {
           'Somebody is striking single notes, and one of them is out of tune',
       'quelle_marcyszimmer': 'A radio whispers in an empty room',
       'quelle_rohrwand': 'The whole building is breathing in the tubes',
+      'quelle_vermittlung':
+          'A switchboard hums, and somebody is waiting on every line',
+      'quelle_notstrom': 'A generator coughs and goes on humming',
+      'quelle_schlafradio':
+          'A small radio is broadcasting a hundred people asleep',
+      'quelle_rositippt':
+          'A typewriter: five strokes, a pause, two strokes, a full stop',
       'other': '',
     });
     return '$_temp0';

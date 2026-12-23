@@ -3920,6 +3920,12 @@ class LDe extends L {
           'Jemand schlägt einzelne Töne an, einer ist verstimmt',
       'quelle_marcyszimmer': 'Ein Radio flüstert in einem leeren Zimmer',
       'quelle_rohrwand': 'In den Rohren atmet das ganze Haus',
+      'quelle_vermittlung':
+          'Eine Vermittlung summt, und an jeder Leitung wartet jemand',
+      'quelle_notstrom': 'Ein Aggregat hustet und brummt weiter',
+      'quelle_schlafradio':
+          'Ein kleines Radio sendet, wie hundert Leute schlafen',
+      'quelle_rositippt': 'Eine Schreibmaschine: fünf Anschläge, Pause, zwei Anschläge, ein Punkt',
       'other': '',
     });
     return '$_temp0';
