@@ -46,6 +46,8 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'regung_taste': (_regungTaste, -28),
   'regung_schere': (_regungSchere, -29),
   'regung_gans': (gansRegung, -27),
+  'regung_summen': (heddaRegung, -27),
+  'regung_stoppuhr': (vossRegung, -27),
   'muenze': (_muenzeBoden, -24),
   'aufhorchen': (_aufhorchen, -21),
   'stock': (_stock, -26),

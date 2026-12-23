@@ -180,6 +180,12 @@ Gans und drei Hühner, alles gerechnet, kein Tier und keine Maschine aufgenommen
 Dazu nur auf PC und Web (`stuecke/bahnhof.dart`): `bahnhof` (Zwanzig Uhr vier, F-Dur,
 ein Ländler), `verhoer_enzo` (Nicht fragen, d-Moll) und `verhoer_zirngibl` (Es ist ein
 Kontrabass, g-Moll), beide mit zweiter Spur; neu dafür Zither, Mandoline und Fagott.
+Das Fernsehstudio (`szenen_studio.dart`): Lichthebel, Kieskiste mit Tellern darin,
+Windmaschine, Tonband, Stoppuhr, Spikes und der Schrei „von 1941“. Auch der ist
+gerechnet: keine Aufnahme aus einem Film und kein Mensch hat dafür geschrien. Es
+gibt ihn genau einmal, weil der Fall darauf beruht. Dazu die Orte `atmo_probe` und
+`atmo_sendepause` und nur auf PC und Web (`stuecke/studio.dart`) `verhoer_hedda` (Vier
+Töne, F-Dur) und `verhoer_voss` (Elf Sekunden, c-Moll), beide mit zweiter Spur.
 
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt

@@ -89,6 +89,8 @@ const Map<String, String> kapitelVerhoer = {
   'nachtexpress_09': 'verhoer_wren',
   'geschichte_06/v_enzo': 'verhoer_enzo',
   'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
+  'sendeschluss_03': 'verhoer_hedda',
+  'sendeschluss_04': 'verhoer_voss',
 };
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
@@ -123,6 +125,8 @@ const Map<String, String> kapitelOrt = {
   'abendfrieden_06': 'atmo_gartennacht',
   // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
   'nachtexpress_01': 'atmo_zug',
+  // Am Nachmittag wird noch genagelt und gepfiffen. Der Eisregen kommt um fünf.
+  'sendeschluss_01': 'atmo_probe',
   'nachtexpress_08': 'atmo_zug',
 };
 
@@ -141,6 +145,9 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'nachtexpress_08': [('ereignis:e_paris', 'atmo_bahnsteig')],
   // Um sechs gehen die Laternen an, und es schneit nicht mehr.
   'nachtexpress_09': [('ereignis:e_abend', 'atmo_parisabend')],
+  'sendeschluss_01': [('ereignis:e_umschlag', 'atmo_studio')],
+  // „Bitte warten“: vier Töne aus jedem Lautsprecher, bis ein Tierfilm läuft.
+  'sendeschluss_02': [('ereignis:e_tot', 'atmo_sendepause'), ('ereignis:e_film', null)],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -212,6 +219,18 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     (null, {'seilrad': 'quelle_seilrad', 'basskasten': 'quelle_gans', 'clock': 'quelle_bahnhofsuhr'}),
     ('verhoer:v_zirngibl', {'basskasten': null}),
     ('ereignis:mitternacht6', {'seilrad': null}),
+  ],
+  // In der Eingangshalle tippt eine Dame, bis es halb vier schlägt. Draußen
+  // summt die Seilbahn, bis sie vereist.
+  'sendeschluss_01': [
+    (null, {'eingangshalle': 'quelle_tippen', 'innenhof': 'quelle_seilrad', 'tonkabine': 'quelle_band'}),
+    ('ereignis:e_dame_geht', {'eingangshalle': null}),
+    ('ereignis:e_umschlag', {'innenhof': null}),
+  ],
+  // „Einer der Schwäne ist dicker als die anderen. Außerdem summt er.“
+  'sendeschluss_03': [
+    (null, {'kantine': 'quelle_brummen', 'tonkabine': 'quelle_band'}),
+    ('raetsel:r_schwan', {'kantine': null}),
   ],
 };
 
@@ -351,11 +370,13 @@ const Map<String, String> regungen = {
   'swantje': 'regung_finger', 'walter': 'regung_stuhl', 'hilde': 'regung_stoff', 'ruediger': 'regung_fuss', 'jutta': 'regung_glas',
   // Nachtexpress
   'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
-  // Die Gegenseite
-  'wren': 'regung_schere',
+  // Sendeschluss: Hedda hört auf zu summen, und Voss stoppt eine Zeit, die niemand läuft.
+  'hedda': 'regung_summen', 'voss': 'regung_stoppuhr',
+  // Die Gegenseite. Die Dame im Studio schneidet auch gern Fäden ab.
+  'wren': 'regung_schere', 'falk': 'regung_schere',
 };
 
-// Uhr, Geschirr, Seide, Schreibmaschine, Schere und Gans gehören fest zu ihrer Figur.
+// Uhr, Geschirr, Seide, Schreibmaschine, Schere, Gans, Summen und Stoppuhr gehören fest zu ihrer Figur.
 const _regungen = ['regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas'];
 
 /// Das Geräusch, mit dem sich [person] verrät, immer dasselbe.

@@ -23,6 +23,8 @@ class FerneLaute {
     // Der Hurrikan dreht auf die Küste zu, die Dünung ist schon da.
     'atmo_neon': ['auto', 'hund', 'brandung', 'palme'],
     'atmo_studio': ['heizung', 'schritte', 'tuer', 'seil', 'eis'],
+    'atmo_probe': ['schritte', 'tuer', 'seil'],
+    'atmo_sendepause': ['heizung', 'schritte', 'eis'],
     'atmo_garten': ['windspiel', 'hund', 'gueterzug'],
     'atmo_wueste': ['kamel'],
     'atmo_morgen': ['hund'],

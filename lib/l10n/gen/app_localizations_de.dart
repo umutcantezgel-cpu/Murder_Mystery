@@ -3888,6 +3888,8 @@ class LDe extends L {
       'regung_schere': 'Eine kleine Schere klappt zu',
       'regung_glas': 'Ein Glas wird verschoben',
       'regung_gans': 'Im Kasten schnattert es',
+      'regung_summen': 'Zwei Töne lang wird gesummt',
+      'regung_stoppuhr': 'Eine Stoppuhr klickt',
       'other': '',
     });
     return '$_temp0';

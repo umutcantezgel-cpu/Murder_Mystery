@@ -18,7 +18,7 @@ const klangtexte = {
   'fern_kauz', 'fern_hund', 'fern_knarz', 'fern_schritte', 'fern_tuer', 'fern_kette', 'fern_laden', 'fern_heizung', 'fern_auto', 'fern_bahn', 'fern_pfiff', 'fern_weiche',
   'fern_windspiel', 'fern_kamel', 'fern_gueterzug', 'fern_brandung', 'fern_palme', 'fern_seil', 'fern_eis',
   // Womit sich jemand im Verhör verrät.
-  'regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas', 'regung_uhr', 'regung_geschirr', 'regung_seide', 'regung_taste', 'regung_schere', 'regung_gans',
+  'regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas', 'regung_uhr', 'regung_geschirr', 'regung_seide', 'regung_taste', 'regung_schere', 'regung_gans', 'regung_summen', 'regung_stoppuhr',
 };
 
 /// Liegt über der ganzen App und zeigt die letzte Zeile aus [Klang.zuLesen]
