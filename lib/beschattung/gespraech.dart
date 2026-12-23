@@ -61,10 +61,15 @@ class _SzenengespraechState extends State<Szenengespraech> {
                       alignment: breit ? const Alignment(-0.7, 1) : Alignment.bottomCenter,
                       child: AnimatedSwitcher(
                         duration: MBewegung.normal(context),
-                        child: AnimatedOpacity(
+                        // Wer zuhört, steht im Halbdunkel. Durchsichtig wäre falsch: Die Straße dahinter schiene durchs Gesicht.
+                        child: TweenAnimationBuilder<double>(
                           key: ValueKey(wer),
-                          opacity: spricht ? 1 : 0.62,
+                          tween: Tween(end: spricht ? 1 : 0),
                           duration: MBewegung.normal(context),
+                          builder: (context, k, kind) => ColorFiltered(
+                            colorFilter: ColorFilter.mode(Color.lerp(Color.lerp(f.grund, Colors.white, 0.5), Colors.white, k)!, BlendMode.modulate),
+                            child: kind,
+                          ),
                           child: LebendesPortrait(look: person.look, size: gross, spricht: spricht, kante: f.akzent, accent: f.akzent),
                         ),
                       ),

@@ -122,7 +122,16 @@ class LDe extends L {
 
   @override
   String get party_solo_rollen_start =>
-      'Du bist der Detektiv. Die folgenden Rollen werden vom Spiel übernommen. Ihre Dossiers kannst du nicht öffnen; alle nötigen Aussagen hörst du in den Runden.';
+      'Du ermittelst, die Gäste spielt das Spiel. Ihre Dossiers bleiben zu. Was du wissen musst, hörst du in den Runden.';
+
+  @override
+  String get party_solo_rollen_marke => 'Heute Abend dabei';
+
+  @override
+  String get party_solo_rollen_titel => 'Deine Gäste';
+
+  @override
+  String get party_solo_rollen_weiter => 'Zum Auftakt';
 
   @override
   String get party_solo_gespraeche => 'Gespräche mit den Gästen';

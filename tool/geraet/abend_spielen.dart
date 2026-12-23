@@ -258,7 +258,7 @@ class _Spieler {
       ('detektei', () => _knopf(_l.erster_fall_los), null),
       // Groß im Bild steht anfangs die lange Geschichte. „Sofort ermitteln“ gehört zum Plakat des Schlosskellers.
       ('plakate', () => gewaehlt ? _nichts : find.byKey(const ValueKey('plakat-schlosskeller')), () async => gewaehlt = true),
-      ('rollen', () => _knopf(_text('ui.rollen.weiter')), null),
+      ('rollen', () => _knopf(_l.party_solo_rollen_weiter), null),
       ('vorgeschichte', () => _knopf(_l.einstimmung_ueberspringen_vorgeschichte), null),
       ('vorstellung', () => _knopf(_l.einstimmung_ueberspringen_vorstellung), null),
       ('diashow', () => _knopf(_l.party_intro_naechstes), null),

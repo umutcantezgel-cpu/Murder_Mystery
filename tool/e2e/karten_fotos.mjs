@@ -93,7 +93,7 @@ try {
 
     stage = `${prefix} · Solo-Abend`;
     await click('abend_start');
-    await click('ui.rollen.weiter');
+    await click('ui.solo.rollen_weiter');
     await click('ui.intro.weiter');
     let fotoHand = false;
     let fotoErkundung = false;

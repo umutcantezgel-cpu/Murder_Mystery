@@ -122,7 +122,16 @@ class LEn extends L {
 
   @override
   String get party_solo_rollen_start =>
-      'You are the detective. The game plays the roles below. You can\'t open their dossiers; you will hear everything you need during the rounds.';
+      'You investigate, the game plays the guests. Their dossiers stay closed. You will hear everything you need during the rounds.';
+
+  @override
+  String get party_solo_rollen_marke => 'Here tonight';
+
+  @override
+  String get party_solo_rollen_titel => 'Your guests';
+
+  @override
+  String get party_solo_rollen_weiter => 'To the opening';
 
   @override
   String get party_solo_gespraeche => 'Conversations with the guests';

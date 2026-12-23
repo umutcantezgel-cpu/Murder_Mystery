@@ -292,8 +292,26 @@ abstract class L {
   /// No description provided for @party_solo_rollen_start.
   ///
   /// In de, this message translates to:
-  /// **'Du bist der Detektiv. Die folgenden Rollen werden vom Spiel übernommen. Ihre Dossiers kannst du nicht öffnen; alle nötigen Aussagen hörst du in den Runden.'**
+  /// **'Du ermittelst, die Gäste spielt das Spiel. Ihre Dossiers bleiben zu. Was du wissen musst, hörst du in den Runden.'**
   String get party_solo_rollen_start;
+
+  /// No description provided for @party_solo_rollen_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Abend dabei'**
+  String get party_solo_rollen_marke;
+
+  /// No description provided for @party_solo_rollen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Gäste'**
+  String get party_solo_rollen_titel;
+
+  /// No description provided for @party_solo_rollen_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Auftakt'**
+  String get party_solo_rollen_weiter;
 
   /// No description provided for @party_solo_gespraeche.
   ///
