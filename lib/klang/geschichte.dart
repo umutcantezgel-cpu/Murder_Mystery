@@ -198,13 +198,45 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
 /// Kurze Einsätze der Geschichte. Die Musik weicht zurück und kommt wieder.
 abstract final class Kapitelton {
   /// Ein Kapitel schlägt auf.
-  static void kapitel() => Klang.instanz.stich('stich_kapitel');
+  static void kapitel() {
+    _gefragt = null;
+    Klang.instanz.stich('stich_kapitel');
+  }
 
   /// Eine Spur kommt ins Notizbuch.
   static void fund() => Klang.instanz.stich('stich_fund', laut: 0.7, weichen: 0.55);
 
   /// Im Verhör platzt eine Lüge.
   static void treffer() => Klang.instanz.stich('stich_treffer', laut: 0.9);
+
+  /// Der Beleg passt nicht, oder der Bericht stimmt noch nicht.
+  static void daneben() => Klang.instanz.stich('stich_daneben', laut: 0.8, weichen: 0.35);
+
+  /// Die Geduld ist aufgebraucht, das Verhör bricht ab.
+  static void abbruch() => Klang.instanz.stich('stich_abbruch', laut: 0.9);
+
+  /// Eine Entscheidung steht an. Klingt je [frage] nur einmal, auch wenn das
+  /// Fenster noch einmal aufgeht.
+  static void wahl(String frage) {
+    if (_gefragt == frage) return;
+    _gefragt = frage;
+    Klang.instanz.stich('stich_wahl', laut: 0.85, weichen: 0.3);
+  }
+
+  static String? _gefragt;
+
+  /// Es wird Tag, oder es wird Nacht.
+  static void zeit() => Klang.instanz.stich('stich_zeit', laut: 0.85);
+
+  /// Der Bericht stimmt.
+  static void bericht() => Klang.instanz.stich('stich_bericht');
+
+  /// Die Sterne am Ende, 0 bis 3, im Takt des Bildes.
+  static void sterne(int zahl) => Klang.instanz.stich('stich_sterne${zahl.clamp(0, 3)}');
+
+  /// Womit sich [person] verrät, wenn ein Satz nicht stimmt. Jede Figur hat
+  /// ihr eigenes Geräusch und behält es: Wer hinhört, kennt es bald.
+  static void regung(String person) => Klang.instanz.spiele(regungVon(person), streuung: 0.02);
 
   /// Ein Schattenriss liegt da.
   static void riss() => Klang.instanz.stich('stich_riss');
@@ -216,6 +248,35 @@ abstract final class Kapitelton {
   /// Reihenfolge der Geschichte) fehlt der Ton Nummer [akte], so wie in der
   /// Sendung jedes Mal eine Sache fehlt. Ohne [akte] sind alle acht da.
   static void nachtradio([int? akte]) => Klang.instanz.stich('stich_radio${akte ?? ''}', weichen: 0);
+}
+
+/// Regungen, die zur Figur passen. Wer hier fehlt, bekommt eine zugeteilt.
+const Map<String, String> regungen = {
+  // Geschichte
+  'sommerfeld': 'regung_glas', 'marlies': 'regung_ring',
+  // Schlosskeller
+  'tim': 'regung_finger', 'can': 'regung_fuss', 'kaan': 'regung_stuhl', 'ahmet': 'regung_glas', 'dilara': 'regung_stoff', 'olli': 'regung_finger', 'emine': 'regung_glas', 'fatma': 'regung_ring', 'ebert': 'regung_stoff',
+  // Gewölbe
+  'adnan': 'regung_fuss', 'rojda': 'regung_ring', 'jonas': 'regung_stuhl', 'elif': 'regung_finger', 'merle': 'regung_stoff', 'moser': 'regung_finger',
+  // Ravensmoor
+  'neffe': 'regung_stuhl', 'gaertner': 'regung_fuss', 'witwe': 'regung_glas', 'koechin': 'regung_stoff', 'aerztin': 'regung_glas', 'anwalt': 'regung_finger', 'butler': 'regung_stoff', 'bodkin': 'regung_stuhl',
+  // Das rote Siegel
+  'morgenroth': 'regung_stuhl', 'yusuf': 'regung_fuss', 'konrad': 'regung_finger', 'nadia': 'regung_glas', 'adelheid': 'regung_ring', 'idris': 'regung_glas', 'clara': 'regung_stoff',
+  // Abendfrieden
+  'swantje': 'regung_finger', 'walter': 'regung_stuhl', 'hilde': 'regung_stoff', 'ruediger': 'regung_fuss', 'jutta': 'regung_glas',
+};
+
+const _regungen = ['regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas'];
+
+/// Das Geräusch, mit dem sich [person] verrät, immer dasselbe.
+String regungVon(String person) => regungen[person] ?? _regungen[person.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0xffff) % _regungen.length];
+
+/// Wie laut und wie schnell das eigene Herz im Verhör schlägt; `null` heißt:
+/// Noch ist es nicht eng genug.
+({double laut, double tonhoehe})? pulsBei(double druck) {
+  if (druck < 0.45) return null;
+  final x = ((druck - 0.45) / 0.55).clamp(0.0, 1.0);
+  return (laut: 0.3 + 0.7 * x, tonhoehe: 0.94 + 0.4 * x);
 }
 
 /// Wann die acht Töne des Nachtradios einsetzen, für Lämpchen, die mitleuchten.
@@ -255,7 +316,17 @@ class _KapitelMusikState extends State<KapitelMusik> {
 
   void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
 
-  void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
+  void _stellen() {
+    Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
+    _puls(widget.szene == Kapitelszene.verhoer ? pulsBei(widget.druck) : null);
+  }
+
+  static bool _schlaegt = false;
+  static void _puls(({double laut, double tonhoehe})? wie) {
+    if (wie == null && !_schlaegt) return;
+    _schlaegt = wie != null;
+    Klang.instanz.dauertoene({'quelle_puls': ?wie});
+  }
 
   @override
   void initState() {
@@ -281,6 +352,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
     _offen.remove(this);
     if (_offen.isEmpty) {
       Musikregie.instanz.verlassen(_offen);
+      _puls(null);
       Klangquellen.instanz.geraete = const {};
     } else if (oben) {
       _offen.last._geraeteStellen();

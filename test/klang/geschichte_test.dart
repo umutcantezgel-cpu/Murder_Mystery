@@ -4,8 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/klang/geschichte.dart';
+import 'package:mordakte/klang/klangtext.dart';
 import 'package:mordakte/klang/regie.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show musikDatei;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei;
 
 void main() {
   test('Zu jeder Szene eines Kapitels gibt es Musik und Atmosphäre, in jeder Akte und ohne', () {
@@ -80,5 +81,18 @@ void main() {
     // Ohne Kapitel, etwa im Finale: das Büro der großen Geschichte, aber derselbe Ort.
     final f = kapitelKlang('gefaengnis', Kapitelszene.erkunden, kapitel: 'geschichte_09');
     expect((f.musik, f.atmosphaere), ('detektei', 'atmo_gefaengnis'));
+  });
+
+  test('Jede Figur verrät sich mit ihrem eigenen Geräusch, und das Herz schlägt erst, wenn es eng wird', () {
+    for (final r in {...regungen.values, for (final p in ['jemand', 'noch_jemand', 'wer_auch_immer']) regungVon(p)}) {
+      expect(geraeuschNamen, contains(r));
+      expect(klangtexte, contains(r));
+      for (final d in geraeuschDateien(r)) {
+        expect(File('assets/klang/$d.ogg').existsSync(), isTrue, reason: d);
+      }
+    }
+    expect(regungVon('jemand'), regungVon('jemand'));
+    expect(pulsBei(0.3), isNull);
+    expect(pulsBei(1)!.tonhoehe, greaterThan(pulsBei(0.5)!.tonhoehe));
   });
 }

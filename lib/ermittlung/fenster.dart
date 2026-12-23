@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../geschichte/schattenriss.dart';
+import '../klang/geschichte.dart' show Kapitelton;
 import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Gespraechsbuehne;
 import '../stil/stil.dart';
@@ -718,7 +719,11 @@ class _BerichtFensterState extends State<BerichtFenster> {
               ? null
               : () {
                   final falsch = stand.reicheEin();
-                  if (falsch == 0) return widget.onRichtig();
+                  if (falsch == 0) {
+                    Kapitelton.bericht();
+                    return widget.onRichtig();
+                  }
+                  Kapitelton.daneben();
                   setState(() => _meldung = l.ermittlung_bericht_falsch(falsch));
                 },
         ),

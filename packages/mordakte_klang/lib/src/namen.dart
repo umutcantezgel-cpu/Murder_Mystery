@@ -72,6 +72,13 @@ const Map<String, int> geraeuschNamen = {
   'taste_spieluhr_81': 1,
   'taste_spieluhr_87': 1,
   'taste_stumm': 1,
+  // Regungen im Verhör
+  'regung_stuhl': 2,
+  'regung_stoff': 2,
+  'regung_finger': 2,
+  'regung_ring': 2,
+  'regung_fuss': 2,
+  'regung_glas': 2,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,

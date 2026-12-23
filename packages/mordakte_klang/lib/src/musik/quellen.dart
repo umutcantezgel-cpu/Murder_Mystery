@@ -35,6 +35,7 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_bienen': quelleBienen,
   'quelle_regentonne': quelleRegentonne,
   'quelle_kurbel': quelleKurbel,
+  'quelle_puls': quellePuls,
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -699,4 +700,18 @@ Bus quelleKurbel() {
     if (t < dauer - 0.7) b.mische(Probe.mono(q), _n(t), g: 0.07);
   }
   return b..pegele(-28, decke: 0.8);
+}
+
+/// Das eigene Herz, wenn es im Verhör eng wird. Zwölf Schläge, keiner ganz wie
+/// der andere; schneller wird es über die Abspielgeschwindigkeit.
+Bus quellePuls() {
+  const schlaege = 12, takt = 0.86;
+  final z = KlangZufall(5391), b = Bus(_n(schlaege * takt));
+  for (var k = 0; k < schlaege; k++) {
+    final a = 0.86 + 0.14 * math.sin(zweiPi * k / 4 + 0.7) * (0.6 + 0.4 * z.naechste());
+    b.mische(herzschlag(440, 0.9, a, z), _n(k * takt + 0.012 * z.rauschen().abs()));
+  }
+  return b
+    ..filtere([() => Filter.tief(260)])
+    ..pegele(-27, decke: 0.8);
 }

@@ -3857,6 +3857,12 @@ class LEn extends L {
       'fern_palme': 'A gust rattles the palm trees',
       'fern_seil': 'The guy wires on the mast are singing',
       'fern_eis': 'Ice falls from the mast',
+      'regung_stuhl': 'A chair creaks',
+      'regung_stoff': 'A sleeve is smoothed down',
+      'regung_finger': 'Fingers drum on the table',
+      'regung_ring': 'A ring taps the edge of the table',
+      'regung_fuss': 'A shoe scrapes under the table',
+      'regung_glas': 'A glass is nudged aside',
       'other': '',
     });
     return '$_temp0';

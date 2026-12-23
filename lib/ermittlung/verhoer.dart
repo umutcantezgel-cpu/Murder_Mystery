@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../klang/geschichte.dart' show Kapitelton;
 import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Bauchbinde, Gespraechsbuehne;
@@ -53,6 +54,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> {
     if (b.bricht.isNotEmpty) {
       _regung = Timer(dauer * 0.55, () {
         Haptics.light();
+        Kapitelton.regung(wer);
         setState(() {
           _zucken++;
           _bemerkt.add(i);

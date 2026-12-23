@@ -3876,6 +3876,12 @@ class LDe extends L {
       'fern_palme': 'Eine Bö fährt in die Palmen',
       'fern_seil': 'Die Seile am Sendemast singen',
       'fern_eis': 'Eis fällt vom Sendemast',
+      'regung_stuhl': 'Ein Stuhl knarrt',
+      'regung_stoff': 'Ein Ärmel wird glatt gestrichen',
+      'regung_finger': 'Finger trommeln auf den Tisch',
+      'regung_ring': 'Ein Ring schlägt an die Tischkante',
+      'regung_fuss': 'Ein Schuh scharrt unter dem Tisch',
+      'regung_glas': 'Ein Glas wird verschoben',
       'other': '',
     });
     return '$_temp0';

@@ -338,6 +338,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
       if (umzug) _schliesse();
+      if (e.zeit != null) Kapitelton.zeit();
       return _zeige(
         _stand.geschieht(e),
         titel: e.titel,
@@ -364,6 +365,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final look = _zuletzt == null ? null : _sprecher(_zuletzt!)?.look;
     final r = _runde;
     r?.frage(e);
+    Kapitelton.wahl(e.id);
     _oeffne(tut: 'wahl', () {
       if (r == null) {
         return WahlFenster(
@@ -431,6 +433,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       final danach = widget.geladen.danach;
       final radio = _radio;
       final r = _runde;
+      Kapitelton.sterne(_stand.sterne);
       _oeffne(() => EndeFenster(
             stand: _stand,
             onZurueck: _raus,
@@ -834,7 +837,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               );
             }
 
-            if (!e.gebrochen) return dann();
+            if (!e.gebrochen) {
+              e.abbruch ? Kapitelton.abbruch() : Kapitelton.daneben();
+              return dann();
+            }
             Kapitelton.treffer();
             _oeffne(
               klang: Kapitelszene.verhoer,

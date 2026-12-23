@@ -29,6 +29,12 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
     'taste_spieluhr_$m': ((v) => _taste(spieluhr, m, 1.7), -23),
   },
   'taste_stumm': (_tasteStumm, -23),
+  'regung_stuhl': (_regungStuhl, -24),
+  'regung_stoff': (_regungStoff, -26),
+  'regung_finger': (_regungFinger, -25),
+  'regung_ring': (_regungRing, -28),
+  'regung_fuss': (_regungFuss, -25),
+  'regung_glas': (_regungGlas, -25),
 };
 
 /// Weiche Haare streichen über Papier oder Holz: ein Hauch, kein Schaben.
@@ -320,4 +326,89 @@ Bus _morse(double dauer) {
     p[i] = eng.schritt((math.sin(w) + 0.12 * math.sin(3 * w) + 0.03 * z.rauschen()) * weich(s / 0.006) * weich((dauer - s) / 0.008));
   }
   return _raum(p, raum: _kammer, hall: 0.06, nach: 0.06, ziel: 0.5);
+}
+
+// --- Regungen im Verhör: Womit sich jemand verrät. Leise, aber jede für sich zu erkennen. ---
+
+/// Jemand rutscht auf dem Stuhl: Die Lehne knarrt, ein Bein setzt nach.
+Bus _regungStuhl(int v) {
+  final z = KlangZufall(6200 + v);
+  final dauer = v == 1 ? 0.42 : 0.55;
+  final p = Float64List(_n(dauer + 0.35));
+  final f = v == 1 ? 390.0 : 310.0;
+  _stoss(p, z, 0.0, 0.05, 0.12, [Filter.band(900, q: 0.6)], an: 0.08, rosa: true);
+  _angel(p, z, 0.04, dauer, 0.24, 34, v == 1 ? 120 : 88, [(f, 1, 0.024), (f * 1.93, 0.7, 0.018), (f * 3.1, 0.4, 0.013), (f * 4.9, 0.16, 0.008)]);
+  _stoss(p, z, dauer + 0.07, 0.35, 0.008, [Filter.tief(700)], an: 0.002);
+  _koerper(p, z, dauer + 0.07, 0.3, const [(142, 1, 0.07), (268, 0.6, 0.05), (590, 0.25, 0.03)]);
+  return _raum(p, raum: _kammer, hall: 0.16, nach: 0.2, ziel: 0.5);
+}
+
+/// Der Ärmel wird glatt gestrichen, zweimal.
+Bus _regungStoff(int v) {
+  final z = KlangZufall(6210 + v);
+  final p = Float64List(_n(0.75));
+  for (final (ab, a, tau) in v == 1 ? const [(0.01, 0.8, 0.07), (0.27, 1.0, 0.1)] : const [(0.01, 1.0, 0.11), (0.33, 0.65, 0.06)]) {
+    _stoss(p, z, ab, a * 0.7, tau, [Filter.band(1500 + 500 * z.naechste(), q: 0.7), Filter.tief(4200)], an: 0.07, rosa: true);
+    _stoss(p, z, ab + 0.02, a * 0.2, tau * 0.7, [Filter.band(4300, q: 0.8)], an: 0.05);
+    for (var k = 0; k < 9; k++) {
+      _korn(p, z, ab + 0.03 + 0.14 * z.naechste(), 0.05 * a, 1400, 3800, 0.004);
+    }
+  }
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.12, ziel: 0.4);
+}
+
+/// Vier Finger trommeln einmal auf die Tischplatte, vom kleinen zum Zeigefinger.
+Bus _regungFinger(int v) {
+  final z = KlangZufall(6220 + v);
+  final p = Float64List(_n(0.95));
+  for (var lauf = 0; lauf < v; lauf++) {
+    for (var k = 0; k < 4; k++) {
+      final ab = 0.01 + lauf * 0.4 + k * 0.066 * (0.94 + 0.12 * z.naechste()), a = 0.55 + 0.15 * k;
+      _stoss(p, z, ab, 0.3 * a, 0.0028, [Filter.band(2300, q: 0.8)]);
+      _koerper(p, z, ab, 0.42 * a, const [(168, 1, 0.055), (322, 0.7, 0.04), (640, 0.35, 0.025), (1280, 0.15, 0.014)], streu: 0.06);
+    }
+  }
+  return _raum(p, raum: _kammer, hall: 0.14, nach: 0.15, ziel: 0.55);
+}
+
+/// Ein Ring schlägt an die Tischkante und dreht sich einmal.
+Bus _regungRing(int v) {
+  final z = KlangZufall(6230 + v);
+  final p = Float64List(_n(0.8));
+  const ring = [(3120.0, 1.0, 0.05), (4870.0, 0.7, 0.04), (7350.0, 0.35, 0.025)];
+  for (final (ab, a) in v == 1 ? const [(0.005, 1.0), (0.19, 0.45)] : const [(0.005, 0.8), (0.12, 1.0), (0.24, 0.4)]) {
+    _stoss(p, z, ab, 0.25 * a, 0.0016, [Filter.band(2600, q: 0.7)]);
+    _koerper(p, z, ab, 0.22 * a, ring);
+    _koerper(p, z, ab, 0.3 * a, const [(210, 1, 0.05), (430, 0.6, 0.035)]);
+  }
+  _stoss(p, z, 0.3, 0.08, 0.09, [Filter.band(3600, q: 1.6)], an: 0.09);
+  return _raum(p, raum: _kammer, hall: 0.16, nach: 0.18, ziel: 0.5);
+}
+
+/// Ein Schuh scharrt unter dem Tisch.
+Bus _regungFuss(int v) {
+  final z = KlangZufall(6240 + v);
+  final p = Float64List(_n(0.7));
+  final lang = v == 1 ? 0.09 : 0.14;
+  _stoss(p, z, 0.0, 0.75, lang, [Filter.band(850, q: 0.7), Filter.tief(2600)], an: 0.05, rosa: true);
+  _stoss(p, z, 0.02, 0.16, lang * 0.8, [Filter.band(2400, q: 0.9)], an: 0.05);
+  final ab = 0.12 + 2.1 * lang;
+  _stoss(p, z, ab, 0.4, 0.009, [Filter.tief(500)], an: 0.002);
+  _koerper(p, z, ab, 0.36, const [(96, 1, 0.09), (171, 0.7, 0.06), (330, 0.3, 0.04)]);
+  return _raum(p, raum: _kammer, hall: 0.14, nach: 0.18, ziel: 0.5);
+}
+
+/// Das Wasserglas wird einen Fingerbreit verschoben.
+Bus _regungGlas(int v) {
+  final z = KlangZufall(6250 + v);
+  final p = Float64List(_n(0.85));
+  const glas = [(1780.0, 1.0, 0.2), (2960.0, 0.55, 0.14), (4730.0, 0.3, 0.09)];
+  _stoss(p, z, 0.0, 0.2, 0.08, [Filter.band(1300, q: 1.1)], an: 0.06, rosa: true);
+  final ab = v == 1 ? 0.2 : 0.27;
+  for (final (d, a) in const [(0.0, 1.0), (0.045, 0.5), (0.075, 0.25)]) {
+    _stoss(p, z, ab + d, 0.22 * a, 0.0014, [Filter.band(3000, q: 0.8)]);
+    _koerper(p, z, ab + d, 0.16 * a, glas, streu: 0.004);
+    _koerper(p, z, ab + d, 0.25 * a, const [(190, 1, 0.05), (380, 0.5, 0.03)]);
+  }
+  return _raum(p, raum: _kammer, hall: 0.16, nach: 0.25, ziel: 0.5);
 }
