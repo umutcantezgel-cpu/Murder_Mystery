@@ -114,6 +114,8 @@ Sie ist noch ein bisschen warm. Weit kann sie nicht sein.
 = Read the note
 „Ich bringe etwas in Ordnung.“ Du kennst diesen Satz von ihr. Beim letzten Mal ging es um einen umgefallenen Kuchen.
 = “I’m putting something right.” You know that sentence of hers. Last time it was about a cake that had fallen over.
+Neben dem Zettel liegt etwas Kleines aus Gummi. Der Stollen. Gestern hat sie ihn zu ihren historischen Funden gesteckt. Jetzt hat sie ihn hiergelassen. Du steckst ihn ein.
+= Something small made of rubber is lying next to the note. The stud. Yesterday she put it with her historical finds. Now she has left it here. You put it in your pocket.
 
 @stelle mantel7 ort=10.5/17.5 wenn=g_bund_genommen
 # Dein Mantel
@@ -745,8 +747,8 @@ Sie ist hinausgegangen. Mit allen Schlüsseln der Burg und ohne Schal.
 @ereignis an_der_tuer wenn=gw_band zu=vor_torhaus
 # Eine Tür zwischen euch
 = A door between you
-Du stehst davor. In deiner Tasche liegt der kleine Stollen, den du gestern Nachmittag vom Eis aufgehoben hast. Er wiegt fast nichts.
-= You are standing in front of it. In your pocket is the little stud you picked up from the ice yesterday afternoon. It weighs almost nothing.
+Du stehst davor. In deiner Tasche liegt der kleine Stollen. Gestern Nachmittag hast du ihn vom Eis aufgehoben und ihr gegeben. Er wiegt fast nichts.
+= You are standing in front of it. In your pocket is the little stud. Yesterday afternoon you picked it up from the ice and gave it to her. It weighs almost nothing.
 +wahl
 # Wie sagst du ihr, dass du es weißt?
 = How do you tell her that you know?
@@ -759,10 +761,10 @@ Schritte. Links leiser als rechts. Jemand bückt sich. Jemand probiert etwas an 
 = Footsteps. Softer on the left than on the right. Somebody bends down. Somebody tries something against a heel.
 Der Schlüssel dreht sich zweimal. Merle steht in der Tür, eine Kerze in der einen Hand, den Stollen in der anderen.
 = The key turns twice. Merle is standing in the doorway, a candle in one hand and the stud in the other.
-merle: Du hast ihn die ganze Zeit gehabt.
-= You had it the whole time.
-ich: Ich wusste nicht, dass es ein Beweis ist. Ich dachte, es ist deiner.
-= I didn’t know it was evidence. I just thought it was yours.
+merle: Ich hab ihn dir hingelegt. Damit du mich nicht fragen musst.
+= I left it there for you. So that you wouldn’t have to ask me.
+ich: Ich wollte ihn dir nur zurückbringen.
+= I only wanted to bring it back.
 ++option klopfen gibt=g_merle_gefragt
 # Klopfen und ihren Namen sagen.
 = Knock and say her name.

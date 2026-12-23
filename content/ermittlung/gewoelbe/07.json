@@ -205,7 +205,8 @@
      "id": "ansehen7",
      "text": "Den Zettel lesen",
      "zeilen": [
-      "„Ich bringe etwas in Ordnung.“ Du kennst diesen Satz von ihr. Beim letzten Mal ging es um einen umgefallenen Kuchen."
+      "„Ich bringe etwas in Ordnung.“ Du kennst diesen Satz von ihr. Beim letzten Mal ging es um einen umgefallenen Kuchen.",
+      "Neben dem Zettel liegt etwas Kleines aus Gummi. Der Stollen. Gestern hat sie ihn zu ihren historischen Funden gesteckt. Jetzt hat sie ihn hiergelassen. Du steckst ihn ein."
      ],
      "gibt": [
       "gw_decke"
@@ -1541,7 +1542,7 @@
   {
    "id": "an_der_tuer",
    "zeilen": [
-    "Du stehst davor. In deiner Tasche liegt der kleine Stollen, den du gestern Nachmittag vom Eis aufgehoben hast. Er wiegt fast nichts."
+    "Du stehst davor. In deiner Tasche liegt der kleine Stollen. Gestern Nachmittag hast du ihn vom Eis aufgehoben und ihr gegeben. Er wiegt fast nichts."
    ],
    "wenn": [
     "gw_band"
@@ -1560,11 +1561,11 @@
        "Der Schlüssel dreht sich zweimal. Merle steht in der Tür, eine Kerze in der einen Hand, den Stollen in der anderen.",
        {
         "wer": "merle",
-        "text": "Du hast ihn die ganze Zeit gehabt."
+        "text": "Ich hab ihn dir hingelegt. Damit du mich nicht fragen musst."
        },
        {
         "wer": "ich",
-        "text": "Ich wusste nicht, dass es ein Beweis ist. Ich dachte, es ist deiner."
+        "text": "Ich wollte ihn dir nur zurückbringen."
        }
       ],
       "gibt": [
