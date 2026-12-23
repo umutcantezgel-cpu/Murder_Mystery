@@ -35,7 +35,8 @@
   "siegel_02",
   "siegel_03",
   "siegel_04",
-  "siegel_05"
+  "siegel_05",
+  "siegel_06"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -512,7 +513,13 @@
   "si_fluch_rezept": "siegel_05",
   "si_wusste_alles": "siegel_05",
   "si_seite_eins": "siegel_05",
-  "si_bestellt": "siegel_05"
+  "si_bestellt": "siegel_05",
+  "si_seil_spur": "siegel_06",
+  "si_hilfe": "siegel_06",
+  "si_viertelstunde": "siegel_06",
+  "si_mond": "siegel_06",
+  "si_weg_clara": "siegel_06",
+  "si_guten_morgen": "siegel_06"
  },
  "orte": [
   "detektei",

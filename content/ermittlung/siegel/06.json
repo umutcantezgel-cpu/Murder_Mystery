@@ -1,0 +1,2149 @@
+{
+ "format": "ermittlung/1",
+ "id": "siegel_06",
+ "akte": "siegel",
+ "nr": 6,
+ "titel": "Einmal in der Minute",
+ "untertitel": "Freitagabend. Der Himmel ist wieder gelb. Diesmal sollen alle genau das tun, was sie am Donnerstag getan haben.",
+ "minuten": 60,
+ "start": [
+  14.5,
+  15.5
+ ],
+ "zeit": "abend",
+ "braucht": [
+  "si_alibis",
+  "si_klingel",
+  "si_hoerer",
+  "si_siegel_neu",
+  "si_blasen",
+  "si_idris_frei",
+  "si_wusste_alles"
+ ],
+ "nimmt": [
+  "si_kratzer",
+  "si_schatten",
+  "si_striche",
+  "si_seil_fest",
+  "si_lampe"
+ ],
+ "ende": [
+  "ereignis:e_mond"
+ ],
+ "tot": [
+  "morgenroth"
+ ],
+ "vorspann": [
+  "Freitag, halb sieben. Vor dir auf der langen Tafel liegt ein halber Fladen mit einem rosa Faden. Du siehst ihn an. Er sieht dich an.",
+  "Acht Leute haben Teig geknetet. Eine Person davon hatte rote Siegelmasse am Ärmel. Und diese Person hat ihr Brot nicht gezeichnet.",
+  "Der Wind dreht. Die Laternen am langen Seil fangen an zu nicken, erst eine, dann alle.",
+  "Idris steht am Lagertor und hält die Nase in die Luft. „Um halb zehn“, sagt er. „Genau wie gestern.“"
+ ],
+ "abspann": [
+  "„Der Mond zieht seine Runde, der Mond, der Mond, der Mond.“",
+  "Du wartest darauf, dass jemand die Platte anstößt. Du zählst bis zwanzig, dann bis hundert.",
+  "Es stößt sie niemand an."
+ ],
+ "personen": {
+  "idris": [
+   25.5,
+   4.5
+  ],
+  "nadia": "am_amtstisch",
+  "clara": "am_zeichentisch",
+  "harriet": "an_der_schreibmaschine",
+  "yusuf": "am_funkgeraet",
+  "konrad": "an_der_kurbel",
+  "adelheid": "am_teetisch",
+  "pip": "an_den_scherben"
+ },
+ "fakten": [
+  {
+   "id": "f_rinden",
+   "titel": "Acht Rinden, sieben Zeichen",
+   "text": "Alle haben beim Backen ein Zeichen in ihr Brot gedrückt. Das Brot mit dem rosa Faden hat keins.",
+   "art": "ding"
+  },
+  {
+   "id": "f_ohne_zeichen",
+   "titel": "Claras Brot hat kein Zeichen",
+   "text": "Sie sagt, sie habe einen Bleistift hineingedrückt. Es stimmt nicht. Der Fladen mit dem rosa Faden ist ihrer.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_aermel",
+   "titel": "Claras Ärmel sind oben",
+   "text": "Drei Jahre lang hat sie ihren Kittel nie hochgekrempelt. Seit dem Sturm am Donnerstag trägt sie die Ärmel nur noch so.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_seil_spur",
+   "titel": "Eine Spur am Laternenseil",
+   "text": "Vier Finger, rote Siegelmasse und Graphit. Jemand hielt sich im Sturm am Seil fest und ging vom Grab zurück zum Zeichenzelt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_pausen",
+   "titel": "Gestern gab es keine Pausen",
+   "text": "Wer eine Platte umdreht, macht eine Pause. Am Donnerstag hörte Harriet keine einzige. Sie hörte immer wieder das Wort „Mond“.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_kairo_mond",
+   "titel": "Kairo hat mitgehört",
+   "text": "Die Sprechtaste klemmte. Der Funker in Kairo hörte am Donnerstag eine Viertelstunde lang nur ein Wort: „Mond“.",
+   "art": "aussage",
+   "zeilen": [
+    "Einundzwanzig Uhr zweiunddreißig: Platte hängt.",
+    "Einundzwanzig Uhr sechsundvierzig: Platte läuft weiter."
+   ]
+  },
+  {
+   "id": "f_kurbeln",
+   "titel": "Von allein klingelt es nicht",
+   "text": "Wer im Funkzelt anrufen will, muss am Feldtelefon eine Kurbel drehen. Aus Versehen geht das nicht.",
+   "art": "ding"
+  },
+  {
+   "id": "si_hilfe",
+   "titel": "Jemand wollte Hilfe rufen",
+   "text": "Um sechs nach halb zehn kurbelte jemand am Feldtelefon. Mit Absicht. Es war kein Versehen und kein Spuk. Es war ein Hilferuf, und er brach ab.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "si_viertelstunde",
+   "titel": "Eine Viertelstunde",
+   "text": "So lange dauert alles zusammen: der Weg am Seil, die Kammer, das Telefon, der Pinsel, die Spuren und der Rückweg.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_nadeln",
+   "titel": "Zwei Nadeln statt sechs",
+   "text": "Wer in zwanzig Minuten alle drei Minuten umdreht, braucht sechs oder sieben Nadeln. Am Donnerstag hat Clara zwei gebraucht.",
+   "art": "ding"
+  },
+  {
+   "id": "si_mond",
+   "titel": "Die Platte hing eine Viertelstunde",
+   "text": "Eine einzige Rille ist blank gelaufen, bei dem Wort „Mond“. Am Donnerstag war so lange niemand am Grammophon.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_eingeschlafen",
+   "titel": "„Ich bin eingeschlafen“",
+   "text": "Clara gibt zu, dass sie die Platte nicht umgedreht hat. Sie sagt, sie habe geschlafen. Dabei schläft sie sonst kaum noch.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_weg_clara",
+   "titel": "Claras Weg durch den Sturm",
+   "text": "Sie ließ die Platte laufen, ging am Laternenseil zum Grab und kam nach einer Viertelstunde zurück. Von allen Aussagen ist nur ihre falsch.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "si_guten_morgen",
+   "titel": "Nachts vor der Steintür",
+   "text": "Clara ging allein zum Grab. Sie hat zu der Tür gesprochen, wie der Professor es immer tat.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tafel_1",
+   "ort": [
+    15.5,
+    14.5
+   ],
+   "titel": "Acht Rinden",
+   "text": [
+    "Du hast sie nebeneinandergelegt, wie Pip seine Kiesel. In sieben ist etwas hineingedrückt. Die achte ist glatt, und ein halber Fladen gehört noch dazu."
+   ],
+   "gibt": [
+    "f_rinden"
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Jede Rinde ihrem Menschen zuordnen",
+     "zeilen": [
+      "Du schreibst auf eine Serviette, wer was gesagt hat. Dann siehst du auf die Rinden, und dann noch einmal auf die Serviette."
+     ],
+     "gibt": [
+      "f_ohne_zeichen"
+     ],
+     "braucht": "ereignis:e_fuenf",
+     "raetsel": "r_fladen",
+     "fehlt": "Kiesel ist Pip, Knopf ist Adelheid, Schraube ist Konrad. Bei den anderen fünf musst du erst fragen."
+    }
+   ]
+  },
+  {
+   "id": "wegweiser",
+   "ort": "am_wegweiser",
+   "titel": "Das Laternenseil am Wegweiser",
+   "text": [
+    "Es ist straff wie eine Saite und brummt. Alle paar Schritte schaukelt eine Laterne. Wer sich hier festhält, kommt vom Zeichenzelt bis zum Grab, auch mit geschlossenen Augen."
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "handgriffe": [
+    {
+     "id": "seil",
+     "text": "Das Seil mit der Lampe absuchen",
+     "zeilen": [
+      "Du hältst die Laterne mit den Zähnen und die Lupe mit dem Schal. So hat bestimmt noch kein Mensch ermittelt."
+     ],
+     "gibt": [
+      "si_seil_spur"
+     ],
+     "raetsel": "r_seil"
+    }
+   ]
+  },
+  {
+   "id": "pressebett",
+   "ort": [
+    4.5,
+    25.5
+   ],
+   "titel": "Unter Harriets Feldbett",
+   "text": [
+    "Es ist eng. Harriet rückt ein Stück. Ihr liegt nebeneinander auf dem Bauch wie zwei Kinder, die nicht beim Abwasch helfen wollen.",
+    "Von gegenüber kommt Musik, dünn und tapfer: „Der Mond zieht seine Runde.“"
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen",
+     "text": "Zuhören, bis die Platte zu Ende ist",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Da. Jetzt ist es aus. Und jetzt kratzt es. Und jetzt fängt es wieder an."
+      },
+      "Sie hebt den Kopf und stößt sich am Bettgestell.",
+      {
+       "wer": "harriet",
+       "text": "Aber gestern hat es nie aufgehört!"
+      }
+     ],
+     "gibt": [
+      "f_pausen"
+     ],
+     "raetsel": "r_pausen"
+    }
+   ]
+  },
+  {
+   "id": "feldtelefon_grab",
+   "ort": "am_grabtelefon",
+   "titel": "Das Feldtelefon im Grab",
+   "text": [
+    "Hier drinnen ist es windstill. Du nimmst den Schal vom Gesicht und atmest. Es ist auf einmal so ruhig, dass du deine Uhr hörst."
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "handgriffe": [
+    {
+     "id": "abheben",
+     "text": "Den Hörer abheben",
+     "zeilen": [
+      "Nichts. Kein Klingeln, kein Yusuf. Du drehst den Apparat um. An der Seite sitzt eine kleine Kurbel. Erst als du sie drehst, klingelt es drüben.",
+      {
+       "wer": "yusuf",
+       "text": "Hier Funkzelt! Ich bin da! Ich bin da!"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich bin es nur."
+      },
+      "Es dauert lange, bis er wieder atmet."
+     ],
+     "gibt": [
+      "f_kurbeln"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "siegeleimer",
+   "ort": "am_werkzeugkorb",
+   "titel": "Eimer, Pinsel, Tür",
+   "text": [
+    "Du hast eine Uhr, einen Pinsel und einen Eimer Wasser. Das muss genügen. Du streichst die Steintür von links nach rechts, einen Strich neben den anderen. Dann wischst du deine eigenen Spuren weg, rückwärts."
+   ],
+   "wenn": [
+    "f_kurbeln"
+   ],
+   "handgriffe": [
+    {
+     "id": "zeit",
+     "text": "Die Minuten zusammenzählen",
+     "zeilen": [
+      "Du schreibst die Zahl auf deine Manschette. Es ist genau die Zahl, die du nicht lesen wolltest."
+     ],
+     "gibt": [
+      "si_viertelstunde"
+     ],
+     "raetsel": "r_minuten"
+    }
+   ]
+  },
+  {
+   "id": "grammophon",
+   "ort": "am_grammophon",
+   "titel": "Das Grammophon",
+   "text": [
+    "Der Trichter ist noch warm vom Singen. Neben dem Teller steht ein Schälchen für die gebrauchten Nadeln. Clara sieht vom Zeichentisch herüber und sagt nicht, dass du es lassen sollst."
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "handgriffe": [
+    {
+     "id": "nadeln",
+     "text": "Die Nadeln im Schälchen zählen",
+     "zeilen": [
+      "Jede Seite braucht eine neue Nadel, so steht es auf der Schachtel. Heute hat sie sechs gebraucht, die sind noch blank. Darunter liegen die von gestern. Es sind zwei."
+     ],
+     "gibt": [
+      "f_nadeln"
+     ]
+    },
+    {
+     "id": "licht",
+     "text": "Die Platte unter die Lampe halten",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Sie ist alt. Sie hat viele Kratzer."
+      }
+     ],
+     "gibt": [
+      "si_mond"
+     ],
+     "raetsel": "r_platte"
+    }
+   ]
+  },
+  {
+   "id": "tafel_3",
+   "ort": [
+    17.5,
+    14.5
+   ],
+   "titel": "Der Lagerplan auf der Tafel",
+   "text": [
+    "Ein Bogen Packpapier, neun Kiesel von Pip. Einer davon sieht aus wie Herr Eisenmann. Du nimmst zwei andere."
+   ],
+   "wenn": [
+    "verhoer:v_platte"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen",
+     "text": "Den Donnerstag nachlegen",
+     "zeilen": [
+      "Der letzte Kiesel liegt wieder beim Grammophon. Du schiebst ihn noch ein wenig hin und her. Es ändert nichts."
+     ],
+     "gibt": [
+      "si_weg_clara"
+     ],
+     "raetsel": "r_zwanzig"
+    }
+   ]
+  },
+  {
+   "id": "mast_1",
+   "ort": [
+    10.5,
+    12.5
+   ],
+   "titel": "Der Mast neben dem Zeichenzelt",
+   "text": [
+    "Elf Uhr. Im Zeichenzelt geht das Licht aus. Dann hebt sich die Klappe, und eine kleine Laterne kommt heraus."
+   ],
+   "wenn": [
+    "bericht",
+    "!ereignis:e_guten_morgen"
+   ],
+   "handgriffe": [
+    {
+     "id": "nach",
+     "text": "Clara folgen",
+     "zeilen": [
+      "Du könntest hingehen und sie anhalten. Du tust es nicht. Manche Wege muss jemand allein gehen, und du gehst nur mit."
+     ],
+     "gibt": [
+      "si_guten_morgen"
+     ],
+     "raetsel": "l_clara"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Er kommt zurück. Manche Stürme haben etwas vergessen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "idris_zeichen",
+     "frage": "Was haben Sie in Ihr Brot gedrückt?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Den Rand von meinem Glas. Ich hatte nichts anderes in der Hand. Ich habe selten etwas anderes in der Hand."
+      }
+     ]
+    },
+    {
+     "id": "idris_hinaus",
+     "frage": "Kann ein Mensch bei so einem Sturm hinausgehen?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Hinausgehen kann jeder. Man findet nur nicht zurück. Nach drei Schritten ist überall dieselbe Richtung."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn man sich festhält?"
+      },
+      "Er sieht zum Lagerweg. Dort hängt das lange Seil mit den Laternen, vom Zeichenzelt bis zum Grab.",
+      {
+       "wer": "idris",
+       "text": "Dann kommt es darauf an, wohin das Seil führt."
+      }
+     ]
+    },
+    {
+     "id": "idris_plan",
+     "frage": "Heute Nacht sollen alle tun, was sie gestern getan haben.",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Und Sie?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich gehe hinaus."
+      },
+      "Er schweigt so lange, dass ein Kamel sich hinlegt. Dann nimmt er seinen blauen Schal ab, den mit den Quasten, und wickelt ihn dir um den Kopf, bis nur noch die Nase herausschaut.",
+      {
+       "wer": "idris",
+       "text": "Es sind vierundzwanzig. Ich zähle nach."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_fladen",
+      "thema:idris_hinaus"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_wusste_alles"
+     ],
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Ich habe heute Nachmittag die Partien noch einmal gelesen. Er hat mich dreimal gewinnen lassen. Sehr höflich. Fast unsichtbar."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Der Wind frisst Ihre Worte. Kommen Sie näher."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Die Polizei meldet: Sonntag früh. Mit dem zweiten Sturm: Sonntag, vielleicht. Ich habe das „früh“ gestrichen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_zeichen",
+     "frage": "Was haben Sie in Ihr Brot gedrückt?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Das Datum. Lebensmittel sind zu kennzeichnen."
+      }
+     ]
+    },
+    {
+     "id": "nadia_erlaubnis",
+     "frage": "Ich möchte den Donnerstag wiederholen. Brauche ich dafür ein Formular?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Für die Wiederholung eines Wochentags? Es gibt keins."
+      },
+      "Sie denkt nach. Dann nimmt sie ein leeres Blatt, schreibt „Donnerstag, zweite Ausfertigung“ darüber und stempelt es."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_klingel"
+     ],
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Sechs nach halb zehn. Da hatte ich elf Striche. Nein. Sechs. Ich zähle ab Beginn der Gefahr."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Bitte schriftlich. Oder gar nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Kairo wünscht guten Abend und fragt, ob das Wetter Absicht ist."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_zeichen",
+     "frage": "Was haben Sie in Ihr Brot gedrückt?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Meinen liebsten Buchstaben, in Funkzeichen. Mit der Gabel und mit Gefühl. Zwei Punkte, ein Strich."
+      }
+     ]
+    },
+    {
+     "id": "yusuf_gestern",
+     "frage": "War das Funkgerät am Donnerstag die ganze Zeit an?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Die ganze Zeit. Die Sprechtaste klemmt bei Sand. Kairo hat jedes Wort gehört. Zum Glück habe ich nur einen Witz gemacht."
+      },
+      "Dann fällt ihm wieder ein, welcher Witz es war, und er sieht auf seine Schuhe."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Das kommt gerade nicht durch."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "Zweiter Sturm, gleiche Zeit. Würde ich das schreiben, sagte London: Harriet, übertreib nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_zeichen",
+     "frage": "Was haben Sie in Ihr Brot gedrückt?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Ein Ausrufezeichen! Mit dem Daumennagel. Es ist mein ganzer Beruf in einem Zeichen."
+      }
+     ]
+    },
+    {
+     "id": "harriet_bett",
+     "frage": "Wo genau haben Sie am Donnerstag gelegen?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Unter dem Feldbett. Mit einem Kissen auf dem einen Ohr und dem Boden am anderen. Ich hasse Wind. Schreiben Sie das nicht, ich bin Auslandskorrespondentin."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Fragen Sie mich unter dem Bett noch einmal."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie zeichnet das Brett mit den acht Broten. Sie hat sieben gezeichnet und hört beim achten auf."
+   ],
+   "themen": [
+    {
+     "id": "clara_zeichen",
+     "frage": "Was haben Sie in Ihr Brot gedrückt?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich? Oh. Einen Bleistift, glaube ich. Quer. Ich hatte ja nichts anderes."
+      },
+      "Sie sieht dich nicht an. Das ist neu. Sonst sieht Clara die Leute immer an. Es ist ihr Beruf."
+     ]
+    },
+    {
+     "id": "clara_sturm_wieder",
+     "frage": "Es kommt noch ein Sturm. Um dieselbe Zeit.",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich weiß."
+      },
+      "Der Bleistift rollt vom Tisch. Keiner von euch hebt ihn auf."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_wusste_alles"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Bitte. Zeigen Sie mir das nicht noch einmal."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Mein Kopf ist heute wie ein nasser Bogen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Der Motor läuft. Um halb zehn wird er husten. Er kennt das jetzt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_kurbel",
+     "frage": "Können Sie noch einmal zwanzig Minuten kurbeln?",
+     "zeilen": [
+      "Er zeigt dir seine Hände. Die Blasen von gestern sind aufgegangen und sauber verbunden, mit sehr vielen Schleifen. Das war Adelheid.",
+      {
+       "wer": "konrad",
+       "text": "Für ihn? Vierzig."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Das sitzt noch locker."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Ich nähe Konrads Westentasche neu. Und Pips Kragen. Und morgen Ihren Ärmel, Kindchen, da geht eine Naht auf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adelheid_aermel",
+     "frage": "Fällt Ihnen an jemandes Ärmeln etwas auf?",
+     "zeilen": [
+      "Sie muss nicht nachdenken. Kein Mensch in diesem Lager sieht so genau auf Ärmel wie sie.",
+      {
+       "wer": "adelheid",
+       "text": "Clara krempelt nie. Drei Jahre lang nicht. „Dann knittert das Papier“, sagt sie. Seit gestern sind sie oben und bleiben oben. Sogar heute Nacht, und da war es kalt."
+      },
+      "Sie hört auf zu nähen.",
+      {
+       "wer": "adelheid",
+       "text": "Ich wollte ihr sagen, dass man davon Falten bekommt."
+      }
+     ],
+     "gibt": [
+      "f_aermel"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Vier Löcher, kein Faden. Kommen Sie morgen wieder."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ich gehe wieder unter den Tisch. Diesmal nehme ich ein Kissen mit. Und Krug Nummer vier. Er fürchtet sich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pip_angst",
+     "frage": "Fürchten Sie sich auch, Pip?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Ja. Aber drüben sitzt Idris und verliert. Das beruhigt ungemein."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Kann ich das nach dem Sturm nicht wissen?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_sturm2"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    "Er hat die Lampe vor sich und schreibt mit. Sie flackert kein einziges Mal. Drüben hört man Konrad zählen.",
+    {
+     "wer": "yusuf",
+     "text": "Ja, Kairo, das ist wieder unser Grammophon. Nein. Nein, bitte nicht mitsingen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_kairo",
+     "frage": "Fragen Sie Kairo, was sie am Donnerstag gehört haben.",
+     "zeilen": [
+      "Er drückt den Kopfhörer ans Ohr und schreibt. Dann hört er auf zu schreiben.",
+      {
+       "wer": "yusuf",
+       "text": "Kairo sagt: Am Donnerstag war es viel schlimmer. Eine Viertelstunde lang nur „Mond, Mond, Mond“. Der Kollege hat sich beschwert. Er träumt davon."
+      },
+      {
+       "wer": "ich",
+       "text": "Von wann bis wann?"
+      },
+      {
+       "wer": "yusuf",
+       "text": "Von einundzwanzig Uhr zweiunddreißig bis einundzwanzig Uhr sechsundvierzig. Der Kollege schreibt alles auf. Er hat ja sonst nichts zu tun."
+      }
+     ],
+     "gibt": [
+      "f_kairo_mond"
+     ]
+    },
+    {
+     "id": "yusuf_lampe",
+     "frage": "Hat sie wieder nicht geflackert?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Nicht einmal. Wenn Konrad nur die Hand wechselt, merke ich es. Gestern wie heute."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Später! Ich habe Sturm!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "yusuf#2"
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    "Man sieht nur seine Schuhe. Im Arm hält er Krug Nummer vier.",
+    {
+     "wer": "pip",
+     "text": "Achtzehn! Neunzehn! Er schüttelt den Kopf! Alles ist gut!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "pip_schatten2",
+     "frage": "Sehen Sie ihn genauso wie gestern?",
+     "zeilen": [
+      "Du kriechst neben ihn. An der Zeltwand steht ein großer, ruhiger Schatten. Er hebt eine Figur, setzt sie ab und schüttelt den Kopf. Es ist wie Kino, nur besser."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Nicht jetzt! Er opfert einen Läufer!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "pip#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    "Um ihr Handgelenk liegt die Schlinge. Das Seil zuckt. Sie macht einen Strich.",
+    {
+     "wer": "nadia",
+     "text": "Einmal in der Minute. Es ist erstaunlich, wie lang eine Minute ist, wenn man auf jemanden wartet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_einer",
+     "frage": "Und wer hat gestern auf den Professor gewartet?",
+     "zeilen": [
+      "Das Seil zuckt. Sie macht keinen Strich.",
+      {
+       "wer": "nadia",
+       "text": "Niemand. Er sagte, ein Mann in einem Fels brauche kein Seil."
+      },
+      "Dann holt sie den Strich nach. Er wird sehr dick."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Ich zähle."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "nadia#2"
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    "In der einen Hand das Seil, in der anderen einen Pfirsich. Sie hat dir einen Platz auf dem Sofa freigehalten, falls du doch vernünftig wirst.",
+    {
+     "wer": "adelheid",
+     "text": "Und Zug. Sehen Sie? Man glaubt gar nicht, wie gut das tut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adelheid_ziehen",
+     "frage": "Darf ich auch einmal ziehen?",
+     "zeilen": [
+      "Sie gibt dir das Seil. Du ziehst. Nach einem Augenblick zieht es ganz leicht zurück. Damit hattest du nicht gerechnet.",
+      {
+       "wer": "adelheid",
+       "text": "Das macht sie erst seit heute."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Psst. Gleich ist wieder eine Minute."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "adelheid#2"
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    "Er kurbelt mit beiden Händen. Der Schweiß läuft ihm in den Kragen. Er zählt laut, und es sind keine Umdrehungen. Es sind Männer. Er zählt bis zwölf und beginnt von vorn."
+   ],
+   "themen": [
+    {
+     "id": "konrad_pause",
+     "frage": "Könnten Sie zwei Minuten weggehen?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Dann ist es drüben dunkel. Yusuf ruft nach drei Sekunden. Nach fünf singt er."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Zwölf. Alle da. Eins."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "konrad#2"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    "Er spielt. Der Platz ihm gegenüber ist leer, aber heute liegt dort ein Kissen.",
+    {
+     "wer": "idris",
+     "text": "Heute spiele ich nicht gegen mich. Ich spiele seine Züge, wie er sie gespielt hätte. Es ist viel schwerer."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Er ist am Zug."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "idris#2"
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    "Man sieht nur den Hut. Der Rest ist unter dem Feldbett.",
+    {
+     "wer": "harriet",
+     "text": "Kommen Sie herunter! Hier unten ist das Wetter besser!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Unter dem Bett! Fragen Sie mich unter dem Bett!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "harriet#2"
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie steht neben dem Trichter, eine Hand auf dem Deckel. Die Platte ist gleich zu Ende. Sie sieht ihr zu wie einem Topf mit Milch.",
+    {
+     "wer": "clara",
+     "text": "Ich drehe sie um. Sehen Sie? Jedes Mal."
+    },
+    "Sie dreht sie um. Es dauert. Sie muss kurbeln, die Nadel wechseln und den Arm wieder aufsetzen. Ihre Hände zittern."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Ich darf nicht den Takt verlieren."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sturm2",
+    "!ereignis:e_ruhe"
+   ],
+   "id": "clara#2"
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie hat das Licht heruntergedreht. Vor ihr liegt das angefangene Bild mit den acht Broten.",
+    {
+     "wer": "clara",
+     "text": "Ich bin müde. Morgen. Bitte. Morgen frage ich Sie auch nicht, warum Sie so nett sind."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Morgen."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_platte"
+   ],
+   "id": "clara#3"
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "Ich habe eine Entdeckung gemacht. Unter dem Bett liegen drei Bleistifte und mein guter Ruf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_freundin",
+     "frage": "Seit wann schläft Clara schlecht?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Seit das Buch fast fertig ist. Drei Jahre Arbeit. Neunhundert Seiten. Sie hat mir einmal das Titelblatt gezeigt, ganz stolz. Zwei Namen standen darauf."
+      },
+      "Sie sieht zum Zeichenzelt hinüber. Dort brennt noch Licht.",
+      {
+       "wer": "harriet",
+       "text": "Fragen Sie mich bitte nichts mehr. Sie ist meine Freundin. Ich möchte einmal nicht als Erste etwas wissen."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_platte"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Nein. Heute nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "harriet#3"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Sie sind zurückgekommen. Darauf hätte ich nicht gewettet. Ich wette nie."
+    }
+   ],
+   "themen": [
+    {
+     "id": "idris_wer_noch",
+     "frage": "Gestern ist noch jemand am Seil gegangen.",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Ja. Es war heute Morgen am Wegweiser lockerer als sonst. Ich habe es gespannt und nichts gesagt."
+      },
+      "Er sieht sein Glas an.",
+      {
+       "wer": "idris",
+       "text": "Wir sind alle sehr gut im Nichtssagen. Man sollte uns ausgraben und in ein Museum stellen."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_seil"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Morgen. Bei Licht sieht man die Figuren besser."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "idris#3"
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Sie haben gekurbelt, vorhin. Und ich habe gedacht, er ist es."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_hilfe",
+     "frage": "Yusuf, der Anruf am Donnerstag war kein Versehen.",
+     "zeilen": [
+      "Du sagst nicht mehr. Er ist Funker. Er hört auch das, was nicht gesendet wird.",
+      {
+       "wer": "yusuf",
+       "text": "Jemand hat um Hilfe gerufen. Und ich habe gesagt, ich bin nicht da."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben abgehoben. Beim ersten Klingeln. Mehr kann niemand."
+      }
+     ],
+     "wenn": [
+      "si_hilfe"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Sendepause."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "yusuf#3"
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Zwanzig Minuten. Kein Flackern. Und keine neuen Blasen. Es war kein Platz mehr dafür."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Ich höre erst wieder etwas, wenn der Motor aus ist."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "konrad#3"
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Sie sehen aus wie paniert, Kindchen. Halten Sie still, ich klopfe Sie aus."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Erst ausklopfen. Dann fragen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "adelheid#3"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "„Donnerstag, zweite Ausfertigung.“ Abgeschlossen. Ich hoffe, wir brauchen keine dritte."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Das Amt schließt um zehn. Ich bleibe aber hier sitzen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "nadia#3"
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Er hat gewonnen! Idris! Gegen den Professor! Er sagt, das zählt nicht, aber ich habe es aufgeschrieben!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Ich bin zu aufgeregt zum Antworten!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "id": "pip#3"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_platte",
+   "person": "clara",
+   "titel": "Alle drei Minuten",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      "Sie hat Tee gemacht, für euch beide. Sie stellt dir die Tasse mit dem Sprung hin und merkt es und tauscht."
+     ],
+     "hilfe": "Sie sagt, sie habe die Platte jedes Mal umgedreht. Harriet hat keine Pause gehört.",
+     "behauptungen": [
+      {
+       "text": "Es ist mein Lieblingslied.",
+       "mehr": [
+        {
+         "wer": "clara",
+         "text": "Gewesen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe sie umgedreht. Alle drei Minuten, wie heute.",
+       "mehr": [
+        {
+         "wer": "clara",
+         "text": "Umdrehen, kurbeln, Nadel, aufsetzen. Man kann es im Schlaf."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Heute haben wir jedes Umdrehen gehört. Gestern hat Harriet kein einziges gehört."
+        }
+       ],
+       "bricht": [
+        "f_pausen"
+       ]
+      },
+      {
+       "text": "Harriet lag unter dem Bett. Mit einem Kissen.",
+       "mehr": [
+        {
+         "wer": "clara",
+         "text": "Das weiß jeder. Sie glaubt nur, es wisse keiner."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [],
+     "hilfe": "Einmal nicht aufgepasst, sagt sie. Zähl die Nadeln.",
+     "behauptungen": [
+      {
+       "text": "Einmal, höchstens zweimal habe ich es vergessen.",
+       "mehr": [
+        {
+         "wer": "clara",
+         "text": "Der Wind war so laut. Da vergisst man, dass Musik läuft."
+        }
+       ],
+       "bruch": [
+        "Du stellst das Schälchen auf den Tisch. Zwei Nadeln. Eine davon rund wie ein Löffel. Sie zählt mit den Augen, und es dauert bei zwei Nadeln nicht lange."
+       ],
+       "bricht": [
+        "f_nadeln"
+       ]
+      },
+      {
+       "text": "Neue Nadeln sind teuer.",
+       "mehr": [
+        {
+         "wer": "clara",
+         "text": "Vierzig Stück eine Mark zwanzig. Die Baronin hat sie bezahlt. Sie bezahlt alles."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich mag die Stille danach nicht.",
+       "mehr": [
+        {
+         "wer": "clara",
+         "text": "Deshalb habe ich sie heute früher umgedreht. Haben Sie es gemerkt?"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_pausen",
+    "f_nadeln",
+    "si_mond"
+   ],
+   "gibt": [
+    "f_eingeschlafen"
+   ],
+   "falsch": [
+    {
+     "wer": "clara",
+     "text": "Das ist richtig gezeichnet. Aber es ist die falsche Seite."
+    }
+   ],
+   "abbruch": [
+    "Eine Weile hört man nur Sand, der vom Zeltdach rutscht. Dann fragst du noch einmal, leiser."
+   ],
+   "ende": [
+    {
+     "wer": "clara",
+     "text": "Ich bin eingeschlafen."
+    },
+    "Sie sagt es sehr schnell. Dann sagt sie es noch einmal langsam, als müsste sie es selbst erst lernen.",
+    {
+     "wer": "clara",
+     "text": "Ich bin eingeschlafen. Im Sturm. So etwas gibt es."
+    },
+    {
+     "wer": "ich",
+     "text": "Neben „Mond, Mond, Mond“?"
+    },
+    "Sie gibt keine Antwort. Sie legt die Hände um die Tasse, und die Ärmel rutschen ein kleines Stück herunter. Sofort schiebt sie sie wieder hoch."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_fladen",
+   "art": "gitter",
+   "titel": "Wer hat was in den Teig gedrückt?",
+   "text": [
+    "Fünf Rinden sind übrig. Welche gehört zu wem?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Idris",
+    "Nadia",
+    "Yusuf",
+    "Harriet",
+    "Clara"
+   ],
+   "rechts": [
+    "Ein Kreis, dünn und leer",
+    "Ein Kreis, darin etwas Verwischtes",
+    "Zwei Punkte und ein Strich",
+    "Ein Strich und ein Punkt",
+    "Gar nichts"
+   ],
+   "hinweise": [
+    "Idris: „Ich hatte nur mein Glas in der Hand.“",
+    "Nadia: „Das Datum. Falls jemand fragt, wie alt das Brot ist.“",
+    "Yusuf: „Meinen Buchstaben, in Funkzeichen. Er hat einen Punkt mehr als das, was Harriet gemacht hat.“",
+    "Harriet: „Ein Ausrufezeichen! Was sonst?“",
+    "Clara: „Einen Bleistift, glaube ich. Quer.“"
+   ]
+  },
+  {
+   "id": "r_seil",
+   "art": "handgriff",
+   "titel": "Eine Hand am Seil",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Hand am Seil",
+    "auftrag": "Wer hat sich hier festgehalten? Such das Seil ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "sand",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "seil",
+      "x": 50,
+      "y": 50,
+      "gross": 3.2,
+      "dreh": 6
+     },
+     {
+      "was": "faden",
+      "x": 80,
+      "y": 30,
+      "farbe": "2f4a8a",
+      "text": "Ein blauer Faden. Er ist von dem Schal, den du gerade trägst. Idris wird ihn vermissen."
+     }
+    ],
+    "funde": [
+     {
+      "was": "fleck",
+      "x": 34,
+      "y": 46,
+      "gross": 0.9,
+      "farbe": "b3261e",
+      "sicht": "lampe",
+      "id": "rot",
+      "name": "Rote Masse, vier Finger breit",
+      "text": "Vier kleine Streifen nebeneinander, auf der Seite zum Grab hin. Eine Hand, und keine große. Sie kam vom Grab und ging zurück."
+     },
+     {
+      "was": "pulver",
+      "x": 64,
+      "y": 54,
+      "gross": 1.0,
+      "farbe": "6b6b70",
+      "sicht": "lupe",
+      "id": "grau",
+      "name": "Grauer Glanz",
+      "text": "Kein Schmutz und kein Öl. Graphit. So glänzen Finger, die den ganzen Tag einen Bleistift spitzen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_pausen",
+   "art": "auswahl",
+   "titel": "Gestern und heute",
+   "text": [
+    "Was ist heute anders als am Donnerstag? Zwei Dinge stimmen."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1,
+    3
+   ],
+   "optionen": [
+    "Heute ist die Musik lauter als gestern.",
+    "Heute gibt es alle drei Minuten eine Pause.",
+    "Heute läuft ein anderes Lied.",
+    "Gestern kam immer wieder dasselbe Wort."
+   ]
+  },
+  {
+   "id": "r_minuten",
+   "art": "schloss",
+   "titel": "Wie viele Minuten?",
+   "text": [
+    "Zwei Minuten am Seil entlang zum Grab. Drei Minuten in der Kammer. Eine am Telefon. Fünf mit dem Pinsel. Zwei für die Spuren. Zwei zurück."
+   ],
+   "hilfen": [
+    "Rechne Schritt für Schritt: zwei, fünf, sechs, elf, dreizehn.",
+    "Dreizehn und noch zwei für den Rückweg."
+   ],
+   "geloest": [
+    "Fünfzehn Minuten. Ein Sturm dauert zwanzig. Es bleibt sogar noch Zeit, die Hände abzuwischen."
+   ],
+   "loesung": "15"
+  },
+  {
+   "id": "r_platte",
+   "art": "handgriff",
+   "titel": "„Der Mond zieht seine Runde“",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "„Der Mond zieht seine Runde“",
+    "auftrag": "Was ist mit dieser Platte geschehen? Nimm Lampe und Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "2a2a2e",
+    "funde": [
+     {
+      "was": "kratzer",
+      "x": 58,
+      "y": 34,
+      "gross": 1.8,
+      "dreh": 24,
+      "farbe": "c9c4ba",
+      "sicht": "offen",
+      "id": "kratzer",
+      "name": "Der alte Kratzer",
+      "text": "Er läuft quer über die Rillen. Hier bleibt sie hängen, wenn ihr niemand einen Schubs gibt."
+     },
+     {
+      "was": "tassenrand",
+      "x": 48,
+      "y": 50,
+      "gross": 2.6,
+      "farbe": "e6e2d8",
+      "sicht": "lampe",
+      "id": "rille",
+      "name": "Eine einzige blanke Rille",
+      "text": "Alle Rillen sind matt. Nur eine glänzt wie Silber, rundherum. Die Nadel ist hier nicht einmal gelaufen, sondern tausendmal. Es ist die Rille mit dem Wort „Mond“."
+     },
+     {
+      "was": "nadel",
+      "x": 82,
+      "y": 72,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "nadel",
+      "name": "Eine Nadel, rund wie ein Löffel",
+      "text": "Eine der beiden Nadeln von gestern. Die Spitze ist ganz abgeschliffen. So sieht keine Nadel nach drei Minuten aus."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "staubrand",
+      "x": 20,
+      "y": 76,
+      "text": "Sand. Er ist überall. Er gehört inzwischen zur Familie."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_zwanzig",
+   "art": "handgriff",
+   "titel": "Zwanzig Minuten am Donnerstag",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwanzig Minuten am Donnerstag",
+    "auftrag": "Stell nach, wer wann wo war. Eine Viertelstunde lang hat niemand die Platte angestoßen.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "morgenroth",
+     "clara"
+    ],
+    "tuer": "vor_dem_grab",
+    "plaetze": [
+     {
+      "ort": "am_grammophon",
+      "id": "musik",
+      "name": "Grammophon"
+     },
+     {
+      "x": 12.5,
+      "y": 3.5,
+      "id": "stuhl",
+      "name": "Telefon"
+     },
+     {
+      "ort": "bei_morgenroth",
+      "id": "kammer",
+      "name": "Kammer"
+     },
+     {
+      "x": 9.5,
+      "y": 5.5,
+      "id": "tuer",
+      "name": "Steintür"
+     },
+     {
+      "x": 5.5,
+      "y": 15.5,
+      "id": "roehren",
+      "name": "Kartenröhren"
+     }
+    ],
+    "aussagen": [
+     "Harriet: „Bevor der Wind kam, lief drüben ganz normal Musik.“",
+     "Das Teeglas: Der Professor setzte sich ans Telefon, trank zwei Schlucke und stand wieder auf.",
+     "Kairo: „Ab einundzwanzig Uhr zweiunddreißig hing die Platte. Bis einundzwanzig Uhr sechsundvierzig.“",
+     "Yusuf: „Um sechs nach halb zehn hat es geklingelt. Dann hörte ich einen Pinsel.“",
+     "Das Laternenseil: Eine Hand mit roter Masse und Graphit ging vom Grab zurück zum Zeichenzelt."
+    ],
+    "momente": [
+     {
+      "zeit": "21:29",
+      "text": "Der Wind kommt. Im Zeichenzelt läuft eine Platte.",
+      "loesung": {
+       "morgenroth": "stuhl",
+       "clara": "musik"
+      },
+      "einwaende": {
+       "morgenroth": "Sein Teeglas stand neben dem Stuhl am Telefon.",
+       "clara": "Harriet hörte, wie drüben die Musik begann."
+      }
+     },
+     {
+      "zeit": "21:34",
+      "text": "Die Platte hängt. Die Steintür steht offen.",
+      "loesung": {
+       "morgenroth": "kammer",
+       "clara": "kammer"
+      },
+      "einwaende": {
+       "morgenroth": "Er hatte sein Glas stehen lassen und war hineingegangen.",
+       "clara": "Am Grammophon war niemand mehr. Und in der Kammer waren zwei Paar Füße."
+      }
+     },
+     {
+      "zeit": "21:36",
+      "text": "Im Funkzelt klingelt es ein einziges Mal.",
+      "loesung": {
+       "morgenroth": "kammer",
+       "clara": "stuhl"
+      },
+      "einwaende": {
+       "morgenroth": "Er konnte nicht mehr aufstehen.",
+       "clara": "Jemand hat die Kurbel gedreht. Mit Absicht."
+      }
+     },
+     {
+      "zeit": "21:40",
+      "text": "In der offenen Leitung streicht ein Pinsel.",
+      "loesung": {
+       "morgenroth": "kammer",
+       "clara": "tuer"
+      },
+      "einwaende": {
+       "clara": "Yusuf hörte das Streichen. Es kam von der Tür."
+      }
+     },
+     {
+      "zeit": "21:46",
+      "text": "Die Platte bekommt einen Schubs und läuft weiter.",
+      "loesung": {
+       "morgenroth": "kammer",
+       "clara": "musik"
+      },
+      "einwaende": {
+       "clara": "Von allein springt sie nicht aus der Rille."
+      }
+     }
+    ],
+    "ende": "Fünf Augenblicke, zwei Kiesel. Alles passt. Du hättest viel dafür gegeben, wenn etwas geklemmt hätte.",
+    "id": "r_zwanzig"
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_clara",
+   "titel": "Eine kleine Laterne",
+   "text": [
+    "Sie geht am Laternenseil entlang, eine Hand am Seil, obwohl kein Wind mehr weht. Bleib hinter ihr."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "clara",
+    "start": "am_zeichentisch",
+    "schwer": "leicht",
+    "ich": [
+     10.5,
+     13.5
+    ],
+    "weg": [
+     "zeichen_tuer",
+     {
+      "ort": "vor_dem_grab",
+      "pause": 2,
+      "umdrehen": true
+     },
+     "grab_eingang",
+     {
+      "ort": "am_siegel",
+      "pause": 2
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "clara",
+     "text": "Ich wollte nur nach dem Seil sehen. Es ist ja jetzt wieder straff."
+    },
+    "Sie geht zurück und zündet die Lampe an. Nach einer Weile macht sie sie wieder aus."
+   ],
+   "verloren": [
+    "Die kleine Laterne ist weg. Du wartest am Mast. Es dauert nicht lange, dann kommt sie zurück und geht noch einmal los."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_kurbeln",
+    "si_hoerer"
+   ],
+   "zeilen": [
+    "Das Siegel sollte verbergen, was geschehen war. Aber vorher hat jemand gekurbelt. Man ruft niemanden an, vor dem man sich versteckt. Diese Person wollte Hilfe holen. Und dann hing der Hörer an der Schnur."
+   ],
+   "gibt": [
+    "si_hilfe"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_fladen",
+   "text": "Wessen Brot ist das? Sieh dir die Reste auf der langen Tafel an.",
+   "hilfen": [
+    "Auf jeder Rinde ist ein Zeichen. Auf einer nicht.",
+    "Frage Idris, Nadia, Yusuf, Harriet und Clara, was sie in den Teig gedrückt haben.",
+    "Dann lege die Rinden an der Tafel den Leuten zu."
+   ],
+   "fertig": [
+    "raetsel:r_fladen"
+   ]
+  },
+  {
+   "id": "z_gelb",
+   "text": "Der zweite Sturm kommt. Bitte Idris um Hilfe.",
+   "hilfen": [
+    "Er steht am Lagertor und sieht in den Himmel.",
+    "Frage ihn, ob man im Sturm hinausgehen kann. Dann sag ihm, was du vorhast."
+   ],
+   "wenn": [
+    "raetsel:r_fladen"
+   ],
+   "fertig": [
+    "ereignis:e_sturm2"
+   ]
+  },
+  {
+   "id": "z_seil",
+   "text": "Geh hinaus in den Sand. Folge dem Laternenseil vom Zeichenzelt zum Grab.",
+   "hilfen": [
+    "Das Seil läuft am Lagerweg entlang. Untersuche es beim Wegweiser.",
+    "Lampe und Lupe. Jemand hat sich daran festgehalten."
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "fertig": [
+    "raetsel:r_seil"
+   ]
+  },
+  {
+   "id": "z_hoeren",
+   "text": "Kriech zu Harriet unter das Feldbett und höre zu.",
+   "hilfen": [
+    "Das Pressezelt liegt unten links, gegenüber vom Zeichenzelt.",
+    "Eine Schallplatte hat zwei Seiten. Was geschieht dazwischen?"
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "fertig": [
+    "raetsel:r_pausen"
+   ]
+  },
+  {
+   "id": "z_funk",
+   "text": "Kairo hört mit. Frage Yusuf, was sie am Donnerstag gehört haben.",
+   "hilfen": [
+    "Er sitzt im Funkzelt und sagt schon wieder „Nicht das Lied!“."
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "fertig": [
+    "f_kairo_mond"
+   ]
+  },
+  {
+   "id": "z_grab",
+   "text": "Wie lange braucht man für alles, was im Grab geschah? Probiere es aus.",
+   "hilfen": [
+    "Hebe zuerst den Hörer des Feldtelefons ab. Dann geh zum Eimer.",
+    "Zwei hin, drei drinnen, eine am Telefon, fünf pinseln, zwei wischen, zwei zurück.",
+    "Zusammen sind das fünfzehn. Stelle eins und fünf ein."
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "fertig": [
+    "raetsel:r_minuten"
+   ]
+  },
+  {
+   "id": "z_platte",
+   "text": "Der Sturm ist vorbei. Sieh dir Claras Schallplatte an.",
+   "hilfen": [
+    "Das Grammophon steht im Zeichenzelt.",
+    "Die Lampe zeigt dir, was glänzt. Die Lupe zeigt dir die Nadel."
+   ],
+   "wenn": [
+    "ereignis:e_ruhe"
+   ],
+   "fertig": [
+    "raetsel:r_platte"
+   ]
+  },
+  {
+   "id": "z_clara",
+   "text": "Clara sagt, sie habe die Platte umgedreht. Frage nach.",
+   "hilfen": [
+    "Wähle „Zur Rede stellen“. Gestern gab es keine Pausen."
+   ],
+   "wenn": [
+    "raetsel:r_platte"
+   ],
+   "fertig": [
+    "verhoer:v_platte"
+   ]
+  },
+  {
+   "id": "z_nachstellen",
+   "text": "Stelle auf dem Lagerplan die zwanzig Minuten nach.",
+   "hilfen": [
+    "Der Plan liegt auf der langen Tafel.",
+    "Um sechs nach halb zehn klingelte das Telefon. Wer es kurbelte, stand davor."
+   ],
+   "wenn": [
+    "verhoer:v_platte"
+   ],
+   "fertig": [
+    "raetsel:r_zwanzig"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Trage ein, was der zweite Sturm gebracht hat.",
+   "hilfen": [
+    "Oben auf dem Bild wartet dein Dienstbuch.",
+    "Die Platte hing an einem einzigen Wort. Und wer am Telefon stand, wollte Hilfe."
+   ],
+   "wenn": [
+    "raetsel:r_zwanzig"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_folgen",
+   "text": "Im Zeichenzelt geht das Licht aus. Clara kommt heraus. Folge ihr.",
+   "hilfen": [
+    "Stell dich an den Mast mit der Laterne, neben dem Zeichenzelt.",
+    "Sie dreht sich zweimal um. Bleib hinter etwas Großem."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "raetsel:l_clara"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_fuenf",
+   "zeilen": [
+    "Fünf Leute, fünf Antworten. Alle klingen einleuchtend. Eine davon kann nicht stimmen, denn es liegt keine Rinde dazu auf dem Tisch."
+   ],
+   "wenn": [
+    "thema:idris_zeichen",
+    "thema:nadia_zeichen",
+    "thema:yusuf_zeichen",
+    "thema:harriet_zeichen",
+    "thema:clara_zeichen"
+   ],
+   "titel": "Fünf Antworten"
+  },
+  {
+   "id": "e_sturm2",
+   "zeilen": [
+    "Um neun hängt Yusuf den Draht mit den Blechdosen ein. Das hat sonst der Professor getan. Die Dosen klingen genauso.",
+    "Danach stehen alle um dich herum, die Lampen in der Hand. Sie warten darauf, dass du etwas sagst."
+   ],
+   "wenn": [
+    "thema:idris_plan"
+   ],
+   "titel": "Donnerstag, zweite Ausfertigung",
+   "zeit": "nacht",
+   "zu": [
+    8.5,
+    9.5
+   ],
+   "wahl": {
+    "frage": "Sagst du ihnen, was du im Brot gefunden hast?",
+    "optionen": [
+     {
+      "id": "offen",
+      "text": "Ja. Eine Person hier hatte rote Masse am Ärmel.",
+      "zeilen": [
+       "Alle sehen auf ihre Ärmel. Dann sehen sie auf die Ärmel der anderen. Es sind nur zwei Sekunden, aber danach stehen die acht ein kleines Stück weiter auseinander.",
+       "Clara sieht als Einzige nicht hin. Sie sieht zum Grab."
+      ],
+      "gibt": [
+       "g_si_brot_offen"
+      ]
+     },
+     {
+      "id": "still",
+      "text": "Nein. Ich sage nur: Tun Sie genau dasselbe wie gestern.",
+      "zeilen": [
+       {
+        "wer": "pip",
+        "text": "Auch das mit dem Weinen?"
+       },
+       {
+        "wer": "ich",
+        "text": "Nur, wenn es von allein kommt."
+       },
+       "Sie gehen auseinander, jeder in sein Zelt. Clara bleibt einen Augenblick länger stehen, als wollte sie noch etwas fragen. Dann geht auch sie."
+      ],
+      "gibt": [
+       "g_si_brot_still"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "idris": "am_schachbrett",
+    "pip": "an_den_scherben",
+    "clara": "am_grammophon",
+    "harriet": "an_der_schreibmaschine",
+    "konrad": "an_der_kurbel",
+    "yusuf": "am_funkgeraet",
+    "nadia": "am_amtstisch",
+    "adelheid": [
+     26.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "e_wind",
+   "zeilen": [
+    "Zuerst wird es still. Dann hörst du ihn kommen, wie einen Zug, der keine Schienen braucht.",
+    "Du stehst auf dem Lagerweg, eine Hand am Laternenseil. Die Dosen am Tor fangen an zu schreien. Nach drei Schritten siehst du deine eigenen Stiefel nicht mehr.",
+    "Vor neun Tagen hast du noch in Berlin gesessen und dir Ruhe gewünscht."
+   ],
+   "wenn": [
+    "ereignis:e_sturm2"
+   ],
+   "titel": "Halb zehn"
+  },
+  {
+   "id": "e_ruhe",
+   "zeilen": [
+    "Er hört auf, wie er gestern aufgehört hat, mitten im Satz. Ein letzter Eimer Sand fällt vom Himmel, und zwar auf dich.",
+    "Aus allen Zelten kommen Lampen. Idris geht die Reihe entlang und tippt jedem auf die Schulter. Acht. Mit dir neun.",
+    {
+     "wer": "idris",
+     "text": "Alle da."
+    },
+    "Er wickelt dir den Schal vom Kopf und zählt die Quasten. Dann hält er ihn ans Licht und zieht einen Faden gerade.",
+    {
+     "wer": "nadia",
+     "text": "Einundzwanzig Züge am Seil. Gestern waren es zwanzig."
+    },
+    {
+     "wer": "adelheid",
+     "text": "Der letzte war für ihn."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_seil",
+    "raetsel:r_pausen",
+    "f_kairo_mond",
+    "raetsel:r_minuten"
+   ],
+   "titel": "Zehn vor zehn",
+   "zu": "auf_dem_lagerplatz",
+   "personen": {
+    "idris": "am_schachbrett",
+    "pip": "an_den_scherben",
+    "clara": "am_zeichentisch",
+    "harriet": "an_der_schreibmaschine",
+    "konrad": "an_der_kurbel",
+    "yusuf": "am_funkgeraet",
+    "nadia": "am_amtstisch",
+    "adelheid": "am_teetisch"
+   }
+  },
+  {
+   "id": "e_guten_morgen",
+   "zeilen": [
+    "Die Tür ist zu, seit gestern liegt er dort allein. Sie stellt die Laterne auf den Boden. Dann zupft sie den trockenen Zweig im Glas gerade.",
+    "Sehr lange steht sie nur da. Als sie redet, muss man die Luft anhalten, um es zu hören.",
+    {
+     "wer": "clara",
+     "text": "Guten Morgen, Herr Professor."
+    },
+    "Es ist elf Uhr nachts."
+   ],
+   "wenn": [
+    "raetsel:l_clara"
+   ],
+   "titel": "Vor der Tür",
+   "zu": [
+    10.5,
+    6.5
+   ],
+   "personen": {
+    "clara": "am_siegel"
+   }
+  },
+  {
+   "id": "e_mond",
+   "zeilen": [
+    "Du gehst zurück, bevor sie dich sieht. Du setzt dich unter die lange Tafel, an denselben Platz wie gestern. Hinter dir kommen Schritte, eine Zeltklappe, dann nichts.",
+    "Dann, sehr leise, ein Grammophon."
+   ],
+   "wenn": [
+    "ereignis:e_guten_morgen"
+   ],
+   "titel": "Mond",
+   "personen": {
+    "clara": "am_grammophon"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dienstbuch, Freitag, elf Uhr nachts",
+  "saetze": [
+   "Sieben Alibis halten. Eines nicht. Die Platte im Zeichenzelt hing {dauer} an dem Wort {wort}.",
+   "Wer sie laufen ließ, kam am {seil} zum Grab und wieder zurück.",
+   "Um sechs nach halb zehn hat diese Person telefoniert. Sie wollte {wollte}."
+  ],
+  "hilfen": [
+   "Eine einzige Rille glänzt. Kairo hat die Minuten aufgeschrieben.",
+   "Das Telefon klingelt nur, wenn man kurbelt. Wozu kurbelt jemand, der gleich danach die Tür verschließt?"
+  ],
+  "luecken": {
+   "dauer": {
+    "liste": "dauer",
+    "wort": 1
+   },
+   "wort": {
+    "liste": "wort",
+    "wort": 0
+   },
+   "seil": {
+    "liste": "seil",
+    "wort": 2
+   },
+   "wollte": {
+    "liste": "wollte",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "dauer": [
+    {
+     "text": "drei Minuten lang"
+    },
+    {
+     "text": "eine Viertelstunde lang"
+    },
+    {
+     "text": "die ganze Nacht"
+    }
+   ],
+   "wort": [
+    {
+     "text": "„Mond“"
+    },
+    {
+     "text": "„Runde“"
+    },
+    {
+     "text": "„Zwiebel“"
+    }
+   ],
+   "seil": [
+    {
+     "text": "Draht mit den Dosen"
+    },
+    {
+     "text": "Seil der Baronin"
+    },
+    {
+     "text": "Laternenseil"
+    }
+   ],
+   "wollte": [
+    {
+     "text": "Musik bestellen"
+    },
+    {
+     "text": "Hilfe rufen"
+    },
+    {
+     "text": "Kairo warnen"
+    }
+   ]
+  },
+  "wenn": [
+   "raetsel:r_zwanzig"
+  ]
+ }
+}
