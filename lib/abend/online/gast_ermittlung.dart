@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show KlassenFaehigkeit, LookDef;
+import 'package:mordakte_core/mordakte_core.dart' show KlassenFaehigkeit;
 import 'package:mordakte_core/runden.dart' show KartenArt;
 import 'package:provider/provider.dart';
 
@@ -22,6 +22,7 @@ import 'gast_befragung.dart';
 import 'gast_karte_session.dart';
 import 'gast_lese_sitzung.dart';
 import 'gast_moment.dart';
+import 'gegenueberstellung.dart';
 import 'online_teile.dart';
 
 /// Der Gast auf dem Detektiv-Sitz (Langer Abend M3): ermittelt am eigenen
@@ -486,8 +487,8 @@ class _GastErmittlungState extends State<GastErmittlung> {
   }
 }
 
-/// Die Anklage des Gast-Detektivs: die Kernverdächtigen als gleich gesetzte
-/// Fotoabzüge; einer wird markiert, dann „Das ist endgültig“. Danach steht nur
+/// Die Anklage des Gast-Detektivs: die Kernverdächtigen groß in der [Gegenueberstellung]; einer
+/// wird markiert, dann „Das ist endgültig“. Danach steht nur
 /// noch, wen er angeklagt hat; weiter führt, wer leitet.
 class GastAnklage extends StatefulWidget {
   const GastAnklage({super.key, required this.kontext});
@@ -503,7 +504,24 @@ class _GastAnklageState extends State<GastAnklage> {
   bool _laeuft = false;
   bool _gesendet = false;
 
+  final _knopf = GlobalKey();
+
   GastKontext get c => widget.kontext;
+
+  /// Markiert eine Person und rollt nur so weit, dass der Knopf darunter zu sehen ist.
+  void _markiere(String person) {
+    setState(() => _markiert = person);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final knopf = _knopf.currentContext;
+      if (knopf == null || !knopf.mounted) return;
+      Scrollable.ensureVisible(
+        knopf,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: MBewegung.normal(knopf),
+        curve: Curves.easeInOutCubic,
+      );
+    });
+  }
 
   Future<void> _anklagen(String person) async {
     setState(() => _laeuft = true);
@@ -524,30 +542,37 @@ class _GastAnklageState extends State<GastAnklage> {
     final markiert = _markiert;
     // „Dein Moment“ (Finale §3.5): Nachfragen nach Runde drei, vor der Anklage.
     final nachfragen = gastNachfragen(c, offen: !fertig);
-    final anklage = _blatt(c.l.detektiv_gast_anklage, [
-      Text(s.ui(fertig && markiert != null ? 'ui.anklage.angeklagt' : 'ui.anklage.hinweis', {'name': markiert == null ? '' : c.figurName(markiert)}),
-          style: MPapierSchrift.leise),
-      const SizedBox(height: MMass.s12),
-      for (final v in verdaechtige)
-        _Wahl(
-          key: ValueKey('verdaechtig-$v'),
-          text: c.figurName(v),
-          unter: c.figurTitel(v),
-          look: c.aussehen(v),
-          gewaehlt: markiert == v,
-          onTap: fertig ? null : () => setState(() => _markiert = v),
-        ),
-      if (!fertig && markiert != null) ...[
-        const SizedBox(height: MMass.s8),
-        Text(s.ui('ui.anklage.endgueltig'), style: MPapierSchrift.text),
-        const SizedBox(height: MMass.s8),
-        MKnopf(
-          key: const ValueKey('anklagen'),
-          text: s.ui('ui.anklage.anklagen'),
-          onPressed: c.verbunden && !_laeuft ? () => _anklagen(markiert) : null,
-        ),
-      ],
-    ], hervorgehoben: true);
+    final anklage = Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(c.l.detektiv_gast_anklage, style: MPapierSchrift.ueberschrift),
+          const SizedBox(height: MMass.s4),
+          Text(s.ui(fertig && markiert != null ? 'ui.anklage.angeklagt' : 'ui.anklage.hinweis', {'name': markiert == null ? '' : c.figurName(markiert)}), style: MPapierSchrift.leise),
+          const SizedBox(height: MMass.s12),
+          Gegenueberstellung(
+            personen: [for (final v in verdaechtige) (id: v, name: c.figurName(v), titel: c.figurTitel(v), look: c.aussehen(v), farbe: c.figurFarbe(v) ?? MRoh.signal)],
+            gewaehlt: markiert,
+            onWahl: fertig ? null : _markiere,
+          ),
+          if (!fertig && markiert != null) ...[
+            const SizedBox(height: MMass.s16),
+            Text(s.ui('ui.anklage.endgueltig'), style: MPapierSchrift.text),
+            const SizedBox(height: MMass.s8),
+            KeyedSubtree(
+              key: _knopf,
+              child: MKnopf(
+                key: const ValueKey('anklagen'),
+                text: s.ui('ui.anklage.anklagen'),
+                onPressed: c.verbunden && !_laeuft ? () => _anklagen(markiert) : null,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
     // Vor der Anklage lässt sich nachschlagen, was gefunden und gesagt wurde.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -648,13 +673,11 @@ class _Notizbuch extends StatelessWidget {
   }
 }
 
-/// Eine Möglichkeit zum Antippen: Kreis zum Ankreuzen, optional Abzug, Text.
+/// Eine Möglichkeit zum Antippen: Kreis zum Ankreuzen und Text.
 class _Wahl extends StatelessWidget {
-  const _Wahl({super.key, required this.text, required this.gewaehlt, required this.onTap, this.unter = '', this.look});
+  const _Wahl({super.key, required this.text, required this.gewaehlt, required this.onTap});
 
   final String text;
-  final String unter;
-  final LookDef? look;
   final bool gewaehlt;
   final VoidCallback? onTap;
 
@@ -683,20 +706,7 @@ class _Wahl extends StatelessWidget {
                   children: [
                     MOnlineStimmkreis(angekreuzt: gewaehlt),
                     const SizedBox(width: 12),
-                    if (look case final bild?) ...[
-                      OnlineKopf(look: bild, groesse: 44),
-                      const SizedBox(width: 12),
-                    ],
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 12),
-                          if (unter.isNotEmpty) MGanzeWorte(unter, stil: MPapierSchrift.leise, minimum: 10),
-                        ],
-                      ),
-                    ),
+                    Expanded(child: MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 12)),
                   ],
                 ),
               ),

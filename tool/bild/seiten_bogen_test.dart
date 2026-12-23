@@ -139,6 +139,14 @@ void main() {
         if (phase != 'rollen') spieleBisSitz(d, phase, detektiv: 'g1', leiter: 'gastgeber', ersteEntscheidung: phase == 'entscheidungen');
         await gast('d-$phase', d);
       }
+      await gast('d-anklage-wahl', d, tun: (g) async {
+        final v = find.byKey(const ValueKey('verdaechtig-ahmet'));
+        await t.ensureVisible(v);
+        await t.tap(v);
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+        await t.pump(const Duration(seconds: 1));
+      });
       // Zettel unter dem Tisch und Zwischenrufe.
       final z = sitzRaum(zettel: true);
       spieleBisSitz(z, 'gespraeche', detektiv: 'gastgeber', leiter: 'gastgeber');
