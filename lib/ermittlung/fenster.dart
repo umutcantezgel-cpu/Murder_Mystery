@@ -712,9 +712,12 @@ class _Textmarker extends CustomPainter {
 
 /// Ziele des Kapitels mit Hilfen von vage bis deutlich.
 class ZieleFenster extends StatelessWidget {
-  const ZieleFenster({super.key, required this.stand, required this.onZu});
+  const ZieleFenster({super.key, required this.stand, required this.onZu, this.onRueckblick});
   final ErmittlungsStand stand;
   final VoidCallback onZu;
+
+  /// „Was bisher geschah“ noch einmal ansehen.
+  final VoidCallback? onRueckblick;
 
   @override
   Widget build(BuildContext context) {
@@ -725,7 +728,7 @@ class ZieleFenster extends StatelessWidget {
     final (da, alle) = stand.amRand;
     // Was offen ist, steht oben.
     final ziele = [...stand.ziele.where((z) => !stand.erreicht(z)), ...stand.ziele.where(stand.erreicht)];
-    return ErmittlungsFenster(titel: stand.kapitel.titel, unter: l.ermittlung_ziele, onZu: onZu, breite: 720, kinder: [
+    return ErmittlungsFenster(titel: stand.kapitel.titel, unter: l.ermittlung_ziele, onZu: onZu, breite: 720, knoepfe: [if (onRueckblick case final r?) MKnopf(text: l.ermittlung_rueck, art: MKnopfArt.zweit, icon: Icons.movie_outlined, onPressed: r)], kinder: [
       for (final z in ziele)
         Padding(
           padding: const EdgeInsets.only(top: MMass.s16),

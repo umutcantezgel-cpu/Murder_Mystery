@@ -39,6 +39,7 @@ import 'kapitel.dart';
 import 'kapitelende.dart';
 import 'karte.dart';
 import 'laden.dart';
+import 'rueckblick.dart';
 import 'stand.dart';
 import 'verhoer.dart';
 import 'wand.dart';
@@ -238,7 +239,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _ersteStimme;
-      if (!neu && mounted) _weiter();
+      if (!neu && mounted && !_rueckblick(danach: _zu)) _weiter();
     });
   }
 
@@ -251,7 +252,32 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     await _ersteStimme;
     if (!mounted || !_titelbild) return;
     setState(() => _titelbild = false);
-    _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    final lief = _rueckblick(danach: () {
+      _schliesse();
+      vorspann();
+    });
+    if (!lief) vorspann();
+  }
+
+  /// „Was bisher geschah“. Von selbst nur, wenn man allein spielt und lange weg war; ohne
+  /// genug zu erzählen gar nicht.
+  bool _rueckblick({required VoidCallback danach, bool vonSelbst = true}) {
+    if (vonSelbst) {
+      final zeit = _stand.weiss('m_vorspann') ? (_gespeichert?['zeit'] as num?)?.toInt() : _meta.ermittlungZuletzt?.millisecondsSinceEpoch;
+      if (_runde != null || zeit == null || DateTime.now().millisecondsSinceEpoch - zeit < rueckblickNach.inMilliseconds) return false;
+    }
+    final bilder = rueckblickAus(_stand.notizbuch, kapitel: _k, sprecher: _sprecher);
+    if (bilder.length < 3) return false;
+    _oeffne(() => RueckblickFenster(
+          titel: _k.titel,
+          bilder: bilder,
+          kulisse: _LadenState._kulisse(_k.akte),
+          ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
+          ich: _ich,
+          onFertig: danach,
+        ));
+    return true;
   }
 
   bool _holt = false;
@@ -315,7 +341,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _sichere() {
     if (_fertig) return;
     final r = _runde;
-    if (r == null) return _meta.merkeErmittlung(_platz, _stand.alsJson());
+    if (r == null) return _meta.merkeErmittlung(_platz, {..._stand.alsJson(), 'zeit': DateTime.now().millisecondsSinceEpoch});
     if (r.abgleichStand case final a? when r.verbundenMit(_stand)) _meta.merkeErmittlung(_platz, {..._stand.alsJson(), 'runde': {...a, 'lauf': _lauf!.lauf}});
   }
 
@@ -887,7 +913,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
 
   final _wandMerk = WandMerk();
-  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu));
+  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
