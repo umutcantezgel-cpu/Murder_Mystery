@@ -3742,7 +3742,7 @@ abstract class L {
   /// No description provided for @stimmen_hinweis.
   ///
   /// In de, this message translates to:
-  /// **'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.'**
+  /// **'Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.'**
   String get stimmen_hinweis;
 
   /// Schalter in der Karte „Stimmen der Geschichte“
@@ -3766,7 +3766,7 @@ abstract class L {
   /// No description provided for @stimmen_fehlen.
   ///
   /// In de, this message translates to:
-  /// **'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.'**
+  /// **'Die Stimmen dazu sind noch nicht auf dem Gerät.'**
   String get stimmen_fehlen;
 
   /// No description provided for @stimmen_kein_netz.

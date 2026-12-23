@@ -2113,11 +2113,11 @@ class LEn extends L {
       'This progress comes from a newer version. Update the app on this device.';
 
   @override
-  String get stimmen_titel => 'Story voices';
+  String get stimmen_titel => 'Voices';
 
   @override
   String get stimmen_hinweis =>
-      'When you open a chapter, the app downloads its voices and those of the next one. If one is missing, your device\'s own voice reads instead.';
+      'When you open a case or a chapter, the app downloads its voices. If one is missing, your device\'s own voice reads instead.';
 
   @override
   String get stimmen_von_selbst => 'Download voices automatically';
@@ -2159,8 +2159,7 @@ class LEn extends L {
   }
 
   @override
-  String get stimmen_fehlen =>
-      'The voices for this chapter are not on your device yet.';
+  String get stimmen_fehlen => 'The voices are not on your device yet.';
 
   @override
   String get stimmen_kein_netz =>

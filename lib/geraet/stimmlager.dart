@@ -20,8 +20,8 @@ typedef StimmHolen = Future<Uint8List?> Function(Uri adresse);
 
 /// Stimmen, die Handys und Tablets erst beim Spielen laden.
 ///
-/// Die Kapitel der langen Geschichte haben zu viele Aufnahmen für die App. In
-/// `pubspec.yaml` stehen ihre Ordner deshalb mit
+/// Die englischen Stimmen der Akten und die Kapitel der langen Geschichte sind
+/// zu groß für die App. In `pubspec.yaml` stehen ihre Ordner deshalb mit
 /// `platforms: [web, windows, linux, macos]`: PC und Web bringen sie mit, Handys
 /// holen dieselben Dateien einzeln von der Web-Fassung und behalten sie. Welche
 /// Dateien das sind, mit Größe und Prüfsumme, schreibt `tool/stimmen/liste.py`
@@ -54,6 +54,9 @@ class Stimmlager extends ChangeNotifier {
   final _schlange = <String>[];
   final _unterwegs = <String>{};
   final _gibtEsNicht = <String>{};
+
+  /// Ordner, die eine Nachfrage nach einer fehlenden Aufnahme schon bestellt hat.
+  final _angestossen = <String>{};
   StimmHindernis? _hindernis;
 
   /// Wartet nach einem Netzfehler auf den nächsten Versuch, jedes Mal doppelt so lang.
@@ -123,9 +126,15 @@ class Stimmlager extends ChangeNotifier {
 
   /// Ist die Aufnahme [datei] (Pfad im Bündel) abspielbar? Was nicht nachgeladen
   /// wird, liegt in der App.
+  ///
+  /// Fehlt sie, kommt ihr ganzer Ordner: Wer einen Text hört, hört gleich den nächsten.
   bool da(String datei) {
     final kurz = _kurz(datei);
-    return kurz == null || _da.contains(kurz);
+    if (kurz == null || _da.contains(kurz)) return true;
+    final ordner = kurz.substring(0, kurz.lastIndexOf('/'));
+    // Gefragt wird auch mitten im Aufbau einer Seite, darum erst danach.
+    if (_erlaubt && _angestossen.add(ordner)) scheduleMicrotask(() => _einreihen([ordner], vorn: true));
+    return false;
   }
 
   /// Wo die nachgeladene Aufnahme liegt, `null` für Dateien im Bündel.

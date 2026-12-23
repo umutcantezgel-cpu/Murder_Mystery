@@ -2130,7 +2130,7 @@ class LDe extends L {
 
   @override
   String get stimmen_hinweis =>
-      'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.';
+      'Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.';
 
   @override
   String get stimmen_von_selbst => 'Stimmen von selbst laden';
@@ -2173,7 +2173,7 @@ class LDe extends L {
 
   @override
   String get stimmen_fehlen =>
-      'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.';
+      'Die Stimmen dazu sind noch nicht auf dem Gerät.';
 
   @override
   String get stimmen_kein_netz =>

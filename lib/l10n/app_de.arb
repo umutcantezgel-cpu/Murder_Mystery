@@ -1239,7 +1239,7 @@
   "@stimmen_titel": {
     "description": "Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden"
   },
-  "stimmen_hinweis": "Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.",
+  "stimmen_hinweis": "Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.",
   "stimmen_von_selbst": "Stimmen von selbst laden",
   "@stimmen_von_selbst": {
     "description": "Schalter in der Karte „Stimmen der Geschichte“"
@@ -1284,7 +1284,7 @@
       }
     }
   },
-  "stimmen_fehlen": "Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.",
+  "stimmen_fehlen": "Die Stimmen dazu sind noch nicht auf dem Gerät.",
   "stimmen_kein_netz": "Gerade kein Netz. Die App versucht es gleich wieder.",
   "stimmen_kein_platz": "Auf dem Gerät ist kein Platz mehr für die Stimmen.",
   "stimmen_laden": "Laden",
