@@ -25,6 +25,7 @@ export 'widgets/m_knopf.dart';
 export 'widgets/m_papier.dart';
 export 'widgets/m_portrait.dart';
 export 'widgets/m_rahmen.dart';
+export 'widgets/m_spalten.dart';
 export 'widgets/m_tafel.dart';
 export 'widgets/m_fokus_fang.dart';
 export 'widgets/m_taste.dart';

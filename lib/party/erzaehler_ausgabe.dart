@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart' show OrdinalSortKey;
 
 import '../l10n/gen/app_localizations_de.dart';
 import '../stil/stil.dart';
@@ -275,23 +274,11 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
         if (!widget.kopfUnten) ...[_kopf(), const SizedBox(height: 16)],
         if (inSpalten) ...[
           _mitVorher(0, kennungen.first),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var spalte = 1; spalte <= spalten; spalte++) ...[
-                if (spalte > 1) const SizedBox(width: MMass.s12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Vorgelesen (auch vom Bildschirmleser) wird zeilenweise, nicht spaltenweise.
-                      for (var i = spalte; i < kennungen.length; i += spalten)
-                        Semantics(sortKey: OrdinalSortKey(i.toDouble()), child: _mitVorher(i, kennungen[i])),
-                    ],
-                  ),
-                ),
-              ],
-            ],
+          MSpalten(
+            spalten: spalten,
+            ab: 0,
+            abstand: MMass.s12,
+            kinder: [for (var i = 1; i < kennungen.length; i++) _mitVorher(i, kennungen[i])],
           ),
         ] else
           for (var i = 0; i < kennungen.length; i++)

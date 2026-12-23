@@ -265,7 +265,7 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> {
             ],
             // Am PC und Fernseher bleibt der QR-Code links stehen, während sich rechts der Tisch füllt.
             linkeSpalte: MRahmen.doppelseite(context) && _raumOffen(d)
-                ? OnlineQrKarte(code: d.raumCode, link: beitrittsLink(d.raumCode), sigel: AkteStil.fuer(d.akteId).sigel, groesse: 232)
+                ? OnlineQrKarte(code: d.raumCode, link: beitrittsLink(d.raumCode), sigel: AkteStil.fuer(d.akteId).sigel, groesse: 264)
                 : null,
             child: _inhalt(context, d),
           ),
@@ -419,6 +419,23 @@ class OnlineCodeTafel extends StatelessWidget {
     final l = L.of(context);
     final anzeige = raumCodeAnzeige(code);
     final adresse = link;
+    final raumcode = Semantics(
+      label: l.online_code_semantik(anzeige),
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          anzeige,
+          key: const ValueKey('raumcode'),
+          style: MPapierSchrift.maschine.copyWith(fontSize: mitQr ? 40 : 64, height: 1.15, letterSpacing: 6),
+        ),
+      ),
+    );
+    final knoepfe = [
+      MKnopf(text: l.online_code_kopieren, art: MKnopfArt.zweit, icon: Icons.copy_rounded, onPressed: () => _kopieren(context, anzeige)),
+      if (adresse != null)
+        MKnopf(text: l.online_link_kopieren, art: MKnopfArt.zweit, icon: Icons.link_rounded, onPressed: () => _kopieren(context, adresse)),
+    ];
     final telegramm = Padding(
       padding: const EdgeInsets.only(top: MMass.s12),
       child: MBlatt(
@@ -435,28 +452,27 @@ class OnlineCodeTafel extends StatelessWidget {
             const SizedBox(height: 4),
             Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
             const SizedBox(height: MMass.s16),
-            Semantics(
-              label: l.online_code_semantik(anzeige),
-              excludeSemantics: true,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  anzeige,
-                  key: const ValueKey('raumcode'),
-                  style: MPapierSchrift.maschine.copyWith(fontSize: mitQr ? 40 : 64, height: 1.15, letterSpacing: 6),
-                ),
-              ),
-            ),
-            const SizedBox(height: MMass.s16),
-            Wrap(
-              spacing: MMass.s8,
-              runSpacing: MMass.s8,
-              children: [
-                MKnopf(text: l.online_code_kopieren, art: MKnopfArt.zweit, icon: Icons.copy_rounded, onPressed: () => _kopieren(context, anzeige)),
-                if (adresse != null)
-                  MKnopf(text: l.online_link_kopieren, art: MKnopfArt.zweit, icon: Icons.link_rounded, onPressed: () => _kopieren(context, adresse)),
-              ],
-            ),
+            // Neben dem QR-Code ist hier Platz: Die Knöpfe stehen neben dem Code, darunter passt eine Reihe Gäste mehr.
+            if (!mitQr)
+              Row(
+                children: [
+                  Expanded(child: raumcode),
+                  const SizedBox(width: MMass.s24),
+                  IntrinsicWidth(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s8), k],
+                      ],
+                    ),
+                  ),
+                ],
+              )
+            else ...[
+              raumcode,
+              const SizedBox(height: MMass.s16),
+              Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: knoepfe),
+            ],
           ],
         ),
       ),

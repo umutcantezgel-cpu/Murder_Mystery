@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:mordakte_core/mordakte_core.dart' show TischPaarung;
 
 import '../../stil/mappe/abend1_bausteine.dart';
@@ -136,7 +135,7 @@ class _BefragungsListeState extends State<BefragungsListe> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _inSpalten([for (var i = 0; i < pflicht.length; i++) karte(pflicht[i], i)]),
+        MSpalten(kinder: [for (var i = 0; i < pflicht.length; i++) karte(pflicht[i], i)]),
         // Ohne freie Wahl in dieser Runde gibt es auch keinen Abschnitt dafür.
         if (wahlen > 0) ...[
           const SizedBox(height: 10),
@@ -147,40 +146,17 @@ class _BefragungsListeState extends State<BefragungsListe> {
             style: Keller.text,
           ),
           const SizedBox(height: 12),
-          _inSpalten([for (var i = 0; i < gewaehlt.length; i++) karte(gewaehlt[i], pflicht.length + i)]),
+          MSpalten(kinder: [for (var i = 0; i < gewaehlt.length; i++) karte(gewaehlt[i], pflicht.length + i)]),
           // Die aufgeschlagene Karte liegt über die ganze Breite, die übrigen Zeilen davor und danach.
-          _inSpalten([for (var i = 0; i < (auf < 0 ? zurWahl.length : auf); i++) zeile(i)]),
+          MSpalten(kinder: [for (var i = 0; i < (auf < 0 ? zurWahl.length : auf); i++) zeile(i)]),
           if (auf >= 0) ...[
             karte(zurWahl[auf], pflicht.length + gewaehlt.length + auf),
-            _inSpalten([for (var i = auf + 1; i < zurWahl.length; i++) zeile(i)]),
+            MSpalten(kinder: [for (var i = auf + 1; i < zurWahl.length; i++) zeile(i)]),
           ],
         ],
       ],
     );
   }
-
-  /// Auf dem PC liegen die Karten in zwei Spalten, damit alle Fragen einer Runde ins Bild passen.
-  Widget _inSpalten(List<Widget> karten) => LayoutBuilder(
-        builder: (context, box) {
-          if (karten.length < 2 || box.maxWidth < 760) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: karten);
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final spalte in const [0, 1]) ...[
-                if (spalte == 1) const SizedBox(width: MMass.s16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (var i = spalte; i < karten.length; i += 2) Semantics(sortKey: OrdinalSortKey(i.toDouble()), child: karten[i]),
-                    ],
-                  ),
-                ),
-              ],
-            ],
-          );
-        },
-      );
 }
 
 /// Eine freie Befragung, die noch zur Wahl steht: schmale Karteikarte mit
