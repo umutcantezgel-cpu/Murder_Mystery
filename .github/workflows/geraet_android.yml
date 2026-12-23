@@ -65,8 +65,9 @@ jobs:
           source tool/flutter_env.sh
           flutter pub get
           mkdir -p apk
-          # Der Emulator zeichnet ohne Grafikkarte und stürzt dabei mit Impeller ab. Eine Fassung lässt deshalb die App
-          # selbst auf dem Prozessor zeichnen (nur im Profilbau erlaubt), die andere nimmt Skia über OpenGL.
+          # Der Emulator zeichnet ohne Grafikkarte und stürzt mit Impeller nach wenigen Schritten ab, in den Fassungen
+          # 33 bis 37. Die App selbst läuft weiter. Darum zeichnet hier eine Fassung auf dem Prozessor (nur im
+          # Profilbau erlaubt), die andere mit Skia über OpenGL. Die Fassung für den Store behält Impeller.
           zeichnen() {
             python3 - "$@" <<'PY'
           import re, sys
