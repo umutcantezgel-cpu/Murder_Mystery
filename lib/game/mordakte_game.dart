@@ -525,7 +525,7 @@ class MordakteGame extends Game with KeyboardEvents {
   void _ruettle(Pt ort) {
     _ruettelOrt = ort;
     _ruettelT = 0.45;
-    Klang.instanz.spiele('knopf', laut: 0.6, tonhoehe: 0.6);
+    Klang.instanz.spiele('ruettel', laut: 0.7);
   }
 
   /// Ausschlag des Rüttelns an ([x], [y]), -1 bis 1.
@@ -540,7 +540,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final zu = _dingStand.isEmpty ? const <Pt>{} : mit(DingStand.verschlossen, false);
     if (!setEquals(zu, _tuerenZu)) {
       _tuerenZu = zu;
-      if (!_dingeNeu) Klang.instanz.spiele('knopf', laut: 0.45, tonhoehe: 0.7);
+      if (!_dingeNeu) Klang.instanz.spiele('riegel', laut: 0.6);
       _grid?.setGesperrt(zu);
     }
     if (!setEquals(auf, _tuerenAuf)) {
@@ -573,7 +573,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final offen = soll == DingStand.offen && DingOeffnung.kann(scene.propAt[e.key]!.prop!), aus = soll == DingStand.aus;
       if (!sofort && (offen != g.offen || aus != g.aus) && _hasPos) {
         final weit = dist(_px, _py, e.key.x + 0.5, e.key.y + 0.5);
-        if (weit < 7) aus != g.aus ? Klang.instanz.spiele('knopf', laut: 0.4 * (1 - weit / 8), tonhoehe: 0.8) : Klang.instanz.spiele('tuer', laut: 0.5 * (1 - weit / 8), streuung: 0.12, tonhoehe: offen ? 1.3 : 1.55);
+        if (weit < 7) aus != g.aus ? Klang.instanz.spiele('schalter', laut: 0.5 * (1 - weit / 8)) : Klang.instanz.spiele('schublade', laut: 0.6 * (1 - weit / 8), streuung: 0.08, tonhoehe: offen ? 1 : 1.12);
       }
       if (aus != g.aus) _lampenJeRaum = null;
       g.offen = offen;
@@ -1177,7 +1177,7 @@ class MordakteGame extends Game with KeyboardEvents {
       'keller' => 'atmo_keller',
       'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
-      'garten' || 'moor' || 'kleingarten' || 'tannenhoehe' => 'atmo_regen',
+      'garten' || 'moor' || 'kleingarten' || 'tannenhoehe' || 'altstadt' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
       _ => switch (t.weather) {
@@ -1667,11 +1667,14 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Zoom und Mitte (Welt-Bildpunkt), bei denen der Detektiv und seine Ziele
   /// den freien Bildteil füllen, ohne unter den Grundzoom [base] · 0,85 zu
-  /// fallen. Ziele, die dafür zu weit weg liegen, bleiben außen vor. `null`
-  /// ohne [kameraPassend], ohne [SzenenKamera] oder ohne Position.
+  /// fallen. Ziele, die dafür zu weit weg liegen, bleiben außen vor. Beim
+  /// Belauschen und Verfolgen zählen die beobachteten Personen, dafür darf der
+  /// Ausschnitt weiter werden: Man steht oft im Nebenraum. `null` ohne
+  /// [kameraPassend], ohne [SzenenKamera] oder ohne Position.
   ({double zoom, Offset mitte})? _passendeKamera(double base, double user) {
     final sitzung = session;
-    if (!kameraPassend || sitzung is! SzenenKamera || !_hasPos) return null;
+    final beobachtet = _schleichen?.figuren;
+    if ((!kameraPassend && beobachtet == null) || sitzung is! SzenenKamera || !_hasPos) return null;
     final frei = _freierBereich();
     if (frei.width < 120 || frei.height < 120) return null;
     // Platz für Namen und Sprechblasen über den Köpfen.
@@ -1691,11 +1694,11 @@ class MordakteGame extends Game with KeyboardEvents {
       return math.min(frei.width / b.width, frei.height / b.height);
     }
 
-    final zMin = base * 0.85;
+    final zMin = base * (beobachtet == null ? 0.85 : 0.6);
     final zMax = math.min(base * 1.8, 2.6);
     final ich = punkt(_px, _py);
     final nah = Iso.toScreen(_px, _py);
-    final ziele = [...(sitzung as SzenenKamera).kameraZiele]
+    final ziele = [if (beobachtet == null) ...(sitzung as SzenenKamera).kameraZiele else for (final f in beobachtet) Offset(f.x, f.y)]
       ..sort((a, b) => (Iso.toScreen(a.dx, a.dy) - nah).distanceSquared.compareTo((Iso.toScreen(b.dx, b.dy) - nah).distanceSquared));
     var box = ich;
     for (final z in ziele) {
@@ -1765,7 +1768,8 @@ class MordakteGame extends Game with KeyboardEvents {
     var bestD = double.infinity;
     void consider(ActionTarget t, double d, [double bias = 0]) {
       if (d > range) return;
-      if (t.id == _bevorzugtesZiel) bias -= 0.02;
+      // Wer auf einen Pin getippt hat, meint ihn, auch wenn jemand näher steht.
+      if (t.id == _bevorzugtesZiel) bias -= range;
       if (d + bias < bestD) {
         bestD = d + bias;
         best = t;
@@ -2313,7 +2317,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'burg', 'schloss', 'gleis', 'hoehe'};
+  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'burg', 'schloss', 'gleis', 'hoehe'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {

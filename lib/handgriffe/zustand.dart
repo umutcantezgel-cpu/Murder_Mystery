@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../klang/klang.dart';
 import '../stil/stil.dart';
 import 'rahmen.dart';
 
@@ -109,6 +110,17 @@ abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with 
   }
 
   void ruheTasten() => _tasten.clear();
+
+  final _strichUhr = Stopwatch();
+
+  /// Ein Pinselstrich ist zu hören, beim Hin und Her höchstens alle 180 ms.
+  void streicht() {
+    if (_strichUhr.isRunning && _strichUhr.elapsedMilliseconds < 180) return;
+    _strichUhr
+      ..reset()
+      ..start();
+    Klang.instanz.spiele('pinsel', laut: 0.8);
+  }
 
   void zeigeEffekt(Offset ort, {bool funkeln = false}) {
     effekte.add(HandgriffEffekt(ort, zeit.value, funkeln: funkeln));

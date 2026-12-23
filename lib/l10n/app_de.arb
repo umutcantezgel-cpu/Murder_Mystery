@@ -4592,5 +4592,29 @@
         "type": "String"
       }
     }
+  },
+  "selbst_knopf": "Selbst nachsehen",
+  "@selbst_knopf": {
+    "description": "Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab"
+  },
+  "selbst_folge": "Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.",
+  "@selbst_folge": {
+    "description": "Würfeltafel: unter dem Knopf „Selbst nachsehen“"
+  },
+  "selbst_folge_gruendlich": "Du suchst gründlich: Ein Tipp ist frei.",
+  "@selbst_folge_gruendlich": {
+    "description": "Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird"
+  },
+  "selbst_gefunden": "Selbst gefunden, ganz ohne Hilfe",
+  "@selbst_gefunden": {
+    "description": "Ergebnis nach dem Selbstsuchen: Erfolg"
+  },
+  "selbst_mit_hilfe": "Selbst gefunden, mit etwas Hilfe",
+  "@selbst_mit_hilfe": {
+    "description": "Ergebnis nach dem Selbstsuchen: Teilerfolg"
+  },
+  "selbst_protokoll": "selbst nachgesehen",
+  "@selbst_protokoll": {
+    "description": "Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)"
   }
 }

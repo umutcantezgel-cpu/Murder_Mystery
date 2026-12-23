@@ -48,7 +48,7 @@ Ein Fund: `id`, `was`, `x`, `y`, `gross`, `dreh`, `farbe`, `name`, `text`,
 Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
 in der Leiste ergeben sich daraus.
 
-`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`.
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`.
 
 ## `abdruck`: Fingerabdruck sichern und zuordnen
 
@@ -147,3 +147,32 @@ wird erst nach der letzten Zahl.
 | `notizen` | Sätze zum Nachlesen, etwa Hinweise auf die Folge |
 | `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
 | `farbe`, `innenfarbe` | Tür und Samt im Innern |
+
+## „Selbst nachsehen“: Suchen im Krimiabend
+
+Statt zu würfeln, kann der Tisch eine Suche selbst machen. Die Szenen dafür stehen
+je Akte in `content/handgriffe/<akte>.json`, die Akte steht in `index.json`. Fehlt
+eine Akte oder eine Stelle, bleibt es dort beim Würfeln.
+
+```json
+{"stellen": {"e2_1_ascheneimer": [ {"handgriff": "nahaufnahme", …}, … ]}}
+```
+
+Der Schlüssel ist die Kennung der Wahl (nur Suchen, keine Befragungen). Mehrere
+Szenen laufen nacheinander, zwei reichen. Ohne Tipp gilt es als Erfolg, mit Tipp
+als Teilerfolg; wer gründlich sucht, hat einen Tipp frei. Pech gibt es von Hand nicht.
+
+Was gefunden wird, hängt vom Täter ab. Darum kennen `funde`, `dinge` und ganze
+Szenen zwei Felder mehr:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `fakt` | nur da, wenn dieser Fakt an diesem Abend stimmt |
+| `ohne` | nur da, wenn dieser Fakt (oder keiner aus der Liste) stimmt |
+
+Beide dürfen nur Fakten nennen, die genau diese Wahl aufdeckt: Die Szene zeigt nie
+mehr als die Fundkarte danach. In jedem Pfad braucht jede Szene mindestens einen
+Fund. `test/party_widgets/selbst_suchen_test.dart` prüft das alles. Ansehen:
+`AKTE=<akte> flutter test tool/bild/handarbeit_bogen_test.dart` (mit `NUR=e2_1` nur
+einen Teil, `GERAET=pc` für quer), je Szene einmal mit und einmal ohne das, was
+obenauf liegt.

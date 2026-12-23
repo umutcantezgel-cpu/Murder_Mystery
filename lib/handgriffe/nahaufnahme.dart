@@ -68,7 +68,7 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
       }
     } else if (w == Suchwerkzeug.pinsel) {
       _spiel.druecke(p);
-      Klang.instanz.spiele('blatt', laut: 0.2, tonhoehe: 1.5);
+      streicht();
     }
   }
 
@@ -76,6 +76,7 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
   void bewege(Offset p) {
     if (gedrueckt && _spiel.werkzeug == Suchwerkzeug.pinsel) {
       _spiel.wische(p);
+      streicht();
     } else {
       _spiel.bewege(_versetzt(p));
     }
@@ -126,6 +127,8 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
     Klang.instanz.spiele('stempel', laut: 0.6);
     _spiel.sichere(f);
     zeigeEffekt(f.ort, funkeln: true);
+    // Kurze Szenen enden mit dem letzten Fund, ohne eigene Schlusskarte.
+    if (_spiel.alles && widget.szene.ja('kurz')) return widget.onFertig(_spiel.ergebnis);
     setState(() {
       _fund = null;
       _ende = _spiel.alles;

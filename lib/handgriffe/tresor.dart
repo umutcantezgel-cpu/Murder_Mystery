@@ -103,11 +103,11 @@ class _TresorState extends HandgriffZustand<Tresor> {
     }
     if (laut == 1) {
       Haptics.heavy();
-      Klang.instanz.spiele('knopf', laut: 0.9, tonhoehe: 0.62, streuung: 0);
+      Klang.instanz.spiele('radfall', laut: 0.9, streuung: 0);
     } else if (zeit.value - _letzterTon > 0.045 || laut > 0.45) {
       _letzterTon = zeit.value;
       if (laut > 0.45) Haptics.selection();
-      Klang.instanz.spiele('tippen', varianten: 3, laut: 0.07 + laut * 0.45, tonhoehe: laut > 0.45 ? 0.75 : 1.5);
+      laut > 0.45 ? Klang.instanz.spiele('radfall', laut: 0.35, tonhoehe: 1.35) : Klang.instanz.spiele('rad', laut: 0.15 + laut);
     }
   }
 
@@ -129,7 +129,7 @@ class _TresorState extends HandgriffZustand<Tresor> {
     zeigeEffekt(_bild!.rad - Offset(0, _bild!.r), funkeln: true);
     if (_spiel.offen) {
       Haptics.heavy();
-      Klang.instanz.spiele('tuer', laut: 0.9, tonhoehe: 0.8);
+      Klang.instanz.spiele('tresorauf', laut: 0.9);
       melde(null);
     } else {
       Haptics.medium();
@@ -371,7 +371,7 @@ class _TresorMaler extends CustomPainter {
   @override
   void paint(Canvas c, Size size) {
     final b = z._bild!, u = z.einheit, f = Offset.zero & z.flaeche;
-    final auf = Curves.easeInOutCubic.transform(((z._lauf - 0.38) / 0.62).clamp(0, 1));
+    final auf = Curves.easeInOutCubic.transform(((z._lauf - 0.31) / 0.69).clamp(0, 1));
     c
       ..save()
       ..clipRect(Offset.zero & size)
@@ -419,7 +419,7 @@ class _TresorMaler extends CustomPainter {
   }
 
   void _hebel(Canvas c, _Tresorbild b) {
-    final w = Curves.easeInOutCubic.transform((z._lauf / 0.36).clamp(0, 1)) * 2.1;
+    final w = Curves.easeInOutCubic.transform((z._lauf / 0.29).clamp(0, 1)) * 2.1;
     c
       ..save()
       ..translate(b.hebel.dx, b.hebel.dy)

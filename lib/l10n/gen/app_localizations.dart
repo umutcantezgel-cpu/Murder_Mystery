@@ -8858,6 +8858,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{name} ist verschwunden.'**
   String schleichen_verloren(String name);
+
+  /// Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst nachsehen'**
+  String get selbst_knopf;
+
+  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'**
+  String get selbst_folge;
+
+  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird
+  ///
+  /// In de, this message translates to:
+  /// **'Du suchst gründlich: Ein Tipp ist frei.'**
+  String get selbst_folge_gruendlich;
+
+  /// Ergebnis nach dem Selbstsuchen: Erfolg
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefunden, ganz ohne Hilfe'**
+  String get selbst_gefunden;
+
+  /// Ergebnis nach dem Selbstsuchen: Teilerfolg
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefunden, mit etwas Hilfe'**
+  String get selbst_mit_hilfe;
+
+  /// Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)
+  ///
+  /// In de, this message translates to:
+  /// **'selbst nachgesehen'**
+  String get selbst_protokoll;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

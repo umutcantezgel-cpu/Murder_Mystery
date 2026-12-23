@@ -5148,4 +5148,24 @@ class LDe extends L {
   String schleichen_verloren(String name) {
     return '$name ist verschwunden.';
   }
+
+  @override
+  String get selbst_knopf => 'Selbst nachsehen';
+
+  @override
+  String get selbst_folge =>
+      'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.';
+
+  @override
+  String get selbst_folge_gruendlich =>
+      'Du suchst gründlich: Ein Tipp ist frei.';
+
+  @override
+  String get selbst_gefunden => 'Selbst gefunden, ganz ohne Hilfe';
+
+  @override
+  String get selbst_mit_hilfe => 'Selbst gefunden, mit etwas Hilfe';
+
+  @override
+  String get selbst_protokoll => 'selbst nachgesehen';
 }

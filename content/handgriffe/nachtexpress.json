@@ -1,0 +1,266 @@
+{
+  "stellen": {
+    "e2_1_koffer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Brändlis Musterkoffer",
+        "auftrag": "Der Boden klingt hohl. Heb die Einlage an.",
+        "grund": "samt",
+        "rahmen": "koffer",
+        "grundfarbe": "4A1F2A",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "werke", "was": "zahnrad", "x": 44, "y": 42, "gross": 2.2, "farbe": "C79A3F", "name": "Uhrwerke ohne Plombe", "text": "Sie lagen im doppelten Boden."},
+          {"id": "schein", "was": "halbblatt", "x": 62, "y": 62, "fakt": "f_z_watchmaker", "gross": 0.7, "name": "Ein abgerissener Zinsschein", "text": "Mit Lindqvists Stempel."},
+          {"id": "filz", "was": "stofffetzen", "x": 62, "y": 62, "ohne": "f_z_watchmaker", "gross": 1.1, "farbe": "85868C", "name": "Ein Stück grauer Filz", "text": "Er lag zwischen den Uhrwerken."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "werke", "gross": 1.35, "farbe": "5C2634"},
+          {"was": "tuch", "lose": true, "x": 66, "y": 66, "gross": 1.1, "farbe": "5C2634"},
+          {"was": "zahnrad", "x": 30, "y": 58, "gross": 1.2},
+          {"was": "zahnrad", "x": 58, "y": 34, "gross": 0.9},
+          {"was": "uhr", "x": 18, "y": 20, "text": "Ein Musterstück mit Preisschild."},
+          {"was": "armbanduhr", "x": 84, "y": 22},
+          {"was": "armbanduhr", "x": 18, "y": 80, "dreh": 80}
+        ]
+      }
+    ],
+    "e2_1_ofen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Kanonenofen",
+        "auftrag": "Die Asche ist noch warm. Nimm den Pinsel.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "belag": "asche",
+        "grundfarbe": "34333A",
+        "funde": [
+          {"id": "boegen", "was": "brandrest", "x": 38, "y": 40, "sicht": "pinsel", "gross": 1.7, "name": "Verkohlte Briefbögen", "text": "Mit russischen Buchstaben."},
+          {"id": "seide", "was": "stofffetzen", "x": 68, "y": 66, "fakt": "f_z_countess", "sicht": "pinsel", "gross": 1.1, "farbe": "8A1830", "name": "Dunkelrote Seide", "text": "Nur ein Zipfel, am Rand angesengt."},
+          {"id": "kohle", "was": "kohle", "x": 68, "y": 66, "ohne": "f_z_countess", "sicht": "pinsel", "gross": 1.3, "name": "Ein Stück Kohle", "text": "Halb verbrannt."}
+        ],
+        "dinge": [
+          {"was": "kohle", "x": 20, "y": 74},
+          {"was": "kohle", "x": 80, "y": 24, "gross": 1.2},
+          {"was": "kohle", "x": 56, "y": 86, "gross": 0.8}
+        ]
+      }
+    ],
+    "e2_2_hutschachtel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Rubys Hutschachtel",
+        "auftrag": "Federn, Perlen, ein loses Futter.",
+        "grund": "samt",
+        "grundfarbe": "B58A98",
+        "funde": [
+          {"id": "pass", "was": "notizbuch", "x": 46, "y": 42, "gross": 1.5, "farbe": "2F4A3A", "dreh": -6, "name": "Ein Pass", "text": "Auf den Namen Ruth Kowalski."},
+          {"id": "brief", "was": "halbblatt", "x": 72, "y": 68, "fakt": "f_z_singer", "gross": 1, "name": "Ein zerknitterter Brief", "text": "Er lag im Pass. Lindqvist hat ihn geschrieben."},
+          {"id": "nummer", "was": "zettel", "x": 72, "y": 68, "ohne": "f_z_singer", "gross": 1, "name": "Ein Zettel", "text": "Er lag im Pass. Eine Telefonnummer aus Paris."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "pass", "gross": 1.35, "farbe": "D9B7C2"},
+          {"was": "tuch", "lose": true, "x": 72, "y": 70, "gross": 1, "farbe": "D9B7C2"},
+          {"was": "feder", "x": 20, "y": 22, "farbe": "2B2B33"},
+          {"was": "feder", "x": 24, "y": 82, "dreh": 40},
+          {"was": "perle", "x": 82, "y": 24, "gross": 1.3},
+          {"was": "perle", "x": 86, "y": 30},
+          {"was": "perle", "x": 78, "y": 18},
+          {"was": "ohrring", "x": 52, "y": 86}
+        ]
+      }
+    ],
+    "e2_2_plattform": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Plattform",
+        "auftrag": "Schneetreiben. Leuchte flach, ehe alles verweht.",
+        "grund": "schnee",
+        "licht": "dunkel",
+        "funde": [
+          {"id": "hinaus", "was": "schuhabdruck", "x": 34, "y": 36, "sicht": "lampe", "gross": 1.8, "dreh": 10, "name": "Eine Spur hinaus", "text": "Vom Wind schon halb verweht."},
+          {"id": "herein", "was": "schuhabdruck", "x": 66, "y": 64, "sicht": "lampe", "gross": 1.8, "dreh": 190, "name": "Eine Spur zurück", "text": "Jemand kam wieder herein."}
+        ],
+        "dinge": [
+          {"was": "schraube", "x": 14, "y": 84},
+          {"was": "eis", "x": 86, "y": 16}
+        ]
+      }
+    ],
+    "e2_3_mappe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Lindqvists Mappe",
+        "auftrag": "Sieh dir die Briefe der Reihe nach an.",
+        "grund": "leinen",
+        "rahmen": "koffer",
+        "grundfarbe": "1F2026",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "briefe", "was": "brief", "x": 42, "y": 46, "gross": 1.3, "name": "Durchwühlte Briefe", "text": "Jemand hat sie gelesen und neu sortiert."},
+          {"id": "tuete", "was": "kuvert", "x": 72, "y": 66, "fakt": "f_z_secretary", "gross": 0.6, "farbe": "EFE6D0", "name": "Ein leeres Papiertütchen", "text": "Mit dem Stempel einer Wiener Apotheke."},
+          {"id": "zettel", "was": "zettel", "x": 72, "y": 66, "ohne": "f_z_secretary", "gross": 0.9, "name": "Ein Merkzettel", "text": "Termine in Paris."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "ueber": "briefe", "gross": 1.1},
+          {"was": "papiere", "lose": true, "x": 68, "y": 64, "gross": 0.9, "dreh": -14},
+          {"was": "umschlag", "lose": true, "x": 30, "y": 78, "gross": 0.9},
+          {"was": "fuellfeder", "x": 80, "y": 14, "dreh": 8},
+          {"was": "stempel", "x": 86, "y": 88}
+        ]
+      }
+    ],
+    "e2_3_koffer": [
+      {
+        "handgriff": "dietrich",
+        "id": "nachtexpress_ueberseekoffer",
+        "titel": "Der Überseekoffer",
+        "auftrag": "Kein Namensschild, aber ein altes Schloss.",
+        "stifte": 4,
+        "schwer": "leicht",
+        "schloss": "eisen",
+        "grund": "leinen",
+        "grundfarbe": "4A3B2A"
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Im Überseekoffer",
+        "auftrag": "Eiskalt da drin. Räum die Zeitungen weg.",
+        "grund": "leinen",
+        "rahmen": "koffer",
+        "grundfarbe": "6A5A46",
+        "funde": [
+          {"id": "handschuh", "was": "handschuh", "x": 54, "y": 58, "gross": 1.5, "farbe": "5F6E86", "name": "Ein einzelner Wollhandschuh", "text": "Steif gefroren."}
+        ],
+        "dinge": [
+          {"was": "zeitung", "lose": true, "ueber": "handschuh", "dreh": 12},
+          {"was": "zeitung", "lose": true, "x": 36, "y": 40, "dreh": -9},
+          {"was": "zeitung", "lose": true, "x": 68, "y": 36, "dreh": 22, "gross": 0.9},
+          {"was": "knopf", "x": 18, "y": 86}
+        ]
+      }
+    ],
+    "e3_1_abteil8": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Schrank der Gräfin",
+        "auftrag": "Schwere Pelze. Schieb sie beiseite.",
+        "grund": "dielen",
+        "licht": "dunkel",
+        "rahmen": "schublade",
+        "funde": [
+          {"id": "buendel", "was": "buendel", "x": 52, "y": 58, "fakt": "f_fundort_countess", "gross": 1.4, "dreh": -7, "name": "Ein dickes Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
+          {"id": "pulver", "was": "pulver", "x": 52, "y": 58, "ohne": "f_fundort_countess", "gross": 1.8, "farbe": "E8E6EE", "name": "Mottenpulver", "text": "Sonst nur Pelze."}
+        ],
+        "dinge": [
+          {"was": "pelz", "lose": true, "ueber": "buendel", "gross": 1.15, "fakt": "f_fundort_countess"},
+          {"was": "pelz", "lose": true, "ueber": "pulver", "gross": 1.15, "ohne": "f_fundort_countess"},
+          {"was": "pelz", "lose": true, "x": 32, "y": 36, "farbe": "2E2422"},
+          {"was": "pelz", "lose": true, "x": 70, "y": 34, "farbe": "8A6446"}
+        ]
+      }
+    ],
+    "e3_1_salon": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Im Klavier",
+        "auftrag": "Hinter den Hämmern liegt dicker Staub.",
+        "grund": "dielen",
+        "rahmen": "schublade",
+        "belag": "staub",
+        "grundfarbe": "5A3A22",
+        "funde": [
+          {"id": "buendel", "was": "buendel", "x": 52, "y": 54, "fakt": "f_fundort_singer", "sicht": "pinsel", "gross": 1.4, "dreh": 6, "name": "Ein dickes Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
+          {"id": "gabel", "was": "stimmgabel", "x": 52, "y": 54, "ohne": "f_fundort_singer", "sicht": "pinsel", "gross": 1.5, "dreh": -14, "name": "Eine Stimmgabel", "text": "Sie summt leise, wenn du sie anstößt."}
+        ],
+        "dinge": [
+          {"was": "draht", "x": 24, "y": 20, "gross": 1.4},
+          {"was": "schraube", "x": 80, "y": 20},
+          {"was": "schraube", "x": 86, "y": 28, "dreh": 60},
+          {"was": "knopf", "x": 20, "y": 82, "farbe": "F0EAD8"}
+        ]
+      }
+    ],
+    "e3_1_speisewagen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der kalte Herd",
+        "auftrag": "Sieh in der Asche nach.",
+        "grund": "metall",
+        "rahmen": "kiste",
+        "belag": "asche",
+        "grundfarbe": "34333A",
+        "funde": [
+          {"id": "paket", "was": "papiere", "x": 50, "y": 52, "fakt": "f_fundort_watchmaker", "sicht": "pinsel", "gross": 0.9, "farbe": "CFC8B8", "name": "Etwas in Zeitungspapier", "text": "Ein Bündel Inhaberobligationen mit Lindqvists Stempel."},
+          {"id": "asche", "was": "kohle", "x": 50, "y": 52, "ohne": "f_fundort_watchmaker", "sicht": "pinsel", "gross": 1.5, "name": "Kalte Kohle", "text": "Sonst liegt hier nur Asche."}
+        ],
+        "dinge": [
+          {"was": "kohle", "x": 22, "y": 24},
+          {"was": "kohle", "x": 82, "y": 78, "gross": 1.2}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Reiseschreibmaschine",
+        "auftrag": "Schau unter den Deckel.",
+        "grund": "metall",
+        "grundfarbe": "2F3338",
+        "funde": [
+          {"id": "buendel", "was": "buendel", "x": 50, "y": 54, "fakt": "f_fundort_secretary", "gross": 1.3, "dreh": 0, "name": "Ein flaches Bündel", "text": "Inhaberobligationen. Sie tragen Lindqvists Stempel."},
+          {"id": "band", "was": "farbband", "x": 50, "y": 54, "ohne": "f_fundort_secretary", "gross": 1.2, "name": "Farbbänder", "text": "Daneben liegt nur Löschpapier."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "ueber": "buendel", "farbe": "E8C9C4", "fakt": "f_fundort_secretary"},
+          {"was": "papiere", "lose": true, "ueber": "band", "farbe": "E8C9C4", "ohne": "f_fundort_secretary"},
+          {"was": "schraube", "x": 16, "y": 16},
+          {"was": "schraube", "x": 84, "y": 16},
+          {"was": "bleistift", "x": 50, "y": 90, "dreh": 3}
+        ]
+      }
+    ],
+    "e3_2_riegel": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Fenster von Abteil 7",
+        "auftrag": "Vereist, mit einem Sprung. Such den Rahmen ab.",
+        "grund": "dielen",
+        "grundfarbe": "5E4632",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "riegel", "was": "eis", "x": 34, "y": 34, "gross": 1.8, "name": "Der Riegel ist vereist", "text": "Das Fenster stand in der Nacht einen Spalt offen."},
+          {"id": "faser", "was": "faden", "x": 70, "y": 60, "fakt": "f_k_countess", "sicht": "lupe", "gross": 0.7, "farbe": "8A1830", "name": "Eine Seidenfaser", "text": "Dunkelrot. Daran hängt ein gesticktes Krönchen."},
+          {"id": "oel", "was": "fleck", "x": 70, "y": 60, "fakt": "f_k_watchmaker", "sicht": "lupe", "gross": 0.3, "farbe": "D9B04A", "name": "Ein Tropfen Öl", "text": "Feines Uhrenöl."},
+          {"id": "farbe", "was": "fleck", "x": 70, "y": 60, "fakt": "f_k_secretary", "sicht": "lupe", "gross": 0.5, "farbe": "6A3FA0", "name": "Ein violetter Fleck", "text": "Wie von einem alten Farbband."},
+          {"id": "staub", "was": "pulver", "x": 70, "y": 60, "ohne": ["f_k_countess", "f_k_watchmaker", "f_k_secretary"], "sicht": "lupe", "gross": 0.6, "farbe": "E6ECF2", "name": "Schnee und feiner Staub", "text": "Sie kleben am Rahmen."}
+        ],
+        "dinge": [
+          {"was": "eis", "x": 22, "y": 44, "gross": 1.1},
+          {"was": "eis", "x": 46, "y": 24, "gross": 0.9},
+          {"was": "eis", "x": 80, "y": 18, "gross": 1.2},
+          {"was": "glassplitter", "x": 54, "y": 80, "text": "Die Scheibe hat einen Sprung."},
+          {"was": "fleck", "x": 28, "y": 74, "gross": 1.5, "farbe": "BFD6E4"}
+        ]
+      }
+    ],
+    "e3_2_ruby": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Rubys Perlenhandschuhe",
+        "auftrag": "Dreh sie vorsichtig um. Nimm die Lupe.",
+        "grund": "samt",
+        "grundfarbe": "3A2A4A",
+        "funde": [
+          {"id": "splitter", "was": "glassplitter", "x": 64, "y": 36, "fakt": "f_k_singer", "sicht": "lupe", "gross": 0.35, "name": "Ein Glassplitter", "text": "Er steckt im Futter. Daneben fehlt eine Perle."},
+          {"id": "naht", "was": "faden", "x": 64, "y": 36, "ohne": "f_k_singer", "sicht": "lupe", "gross": 0.5, "farbe": "F4F0E6", "name": "Eine aufgeplatzte Naht", "text": "Sonst sind sie blütenweiß."}
+        ],
+        "dinge": [
+          {"was": "handschuh", "x": 38, "y": 50, "gross": 2, "farbe": "F6F2EA", "dreh": -12},
+          {"was": "handschuh", "x": 64, "y": 52, "gross": 2, "farbe": "F6F2EA", "dreh": 13},
+          {"was": "perle", "x": 22, "y": 22, "gross": 1.2},
+          {"was": "perle", "x": 82, "y": 80, "gross": 1.2},
+          {"was": "perle", "x": 28, "y": 84}
+        ]
+      }
+    ]
+  }
+}
