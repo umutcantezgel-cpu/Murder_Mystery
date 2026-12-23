@@ -51,6 +51,7 @@ class _KostprobeKnopfState extends State<KostprobeKnopf> {
     final nummer = ++_nummer;
     final k = Klang.instanz;
     setState(() => _laeuft = true);
+    k.trotzStumm(this, true);
     if (await k.wirdBereit() && nummer == _nummer) {
       k.atmosphaereSpielen(akteKlang[widget.akte]?.atmosphaere);
       await _warte(0.8);
@@ -82,6 +83,7 @@ class _KostprobeKnopfState extends State<KostprobeKnopf> {
     _nummer++;
     if (still) Klang.instanz.aufnahmeStopp();
     Klang.instanz
+      ..trotzStumm(this, false)
       ..stimmeSpricht(false)
       ..atmosphaereSpielen(null);
     if (mounted) setState(() => _laeuft = false);
@@ -98,6 +100,7 @@ class _KostprobeKnopfState extends State<KostprobeKnopf> {
     if (_laeuft) {
       _nummer++;
       Klang.instanz
+        ..trotzStumm(this, false)
         ..aufnahmeStopp()
         ..stimmeSpricht(false)
         ..atmosphaereSpielen(null);

@@ -359,12 +359,15 @@ class _AbendMusikState extends State<AbendMusik> {
   @override
   void dispose() {
     widget.sitzung.removeListener(_folge);
+    Klang.instanz.trotzStumm(this, false);
     Musikregie.instanz.verlassen(this);
     super.dispose();
   }
 
   void _folge() {
     final s = widget.sitzung;
+    // Am Tisch liest der Erzähler für alle, allein gilt der Stummschalter.
+    Klang.instanz.trotzStumm(this, s.stimmeAn && !s.solo);
     final offen = s.phase.index >= PartyPhase.aufloesung.index;
     Musikregie.instanz.lage(this, AbendLage(akte: s.daten.fall, phase: s.phase, runde: s.runde, ende: offen ? s.spiel.ende.id : null, allein: s.solo));
     final jetzt = Augenblick(

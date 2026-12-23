@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../klang/aufnahmen.dart';
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'stimme.dart';
@@ -31,7 +32,9 @@ class _BlattStimmeState extends State<BlattStimme> {
 
   Future<void> _sprich() async {
     setState(() => _spricht = true);
+    Klang.instanz.trotzStumm(this, true);
     await _stimme.sprichAussage(widget.akte, widget.kennung, widget.text);
+    Klang.instanz.trotzStumm(this, false);
     if (mounted) setState(() => _spricht = false);
   }
 

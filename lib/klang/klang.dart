@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen;
@@ -102,7 +103,12 @@ class Klang {
     return _bereit;
   }
 
-  Future<void> _hochfahren() async {
+  /// Startet die Tonausgabe, aber nur mit eingeschaltetem Ton: Sonst nähme das
+  /// Spiel der Musik einer anderen App still das Gerät weg.
+  Future<void> _hochfahren() async => await (_start ??= an.value ? _tonStarten() : null);
+  Future<void>? _start;
+
+  Future<void> _tonStarten() async {
     try {
       final s = SoLoud.instance;
       if (!s.isInitialized) await s.init(bufferSize: 1024);
@@ -119,6 +125,7 @@ class Klang {
     } catch (e) {
       debugPrint('Ton bleibt aus: $e');
       _bereit = false;
+      _start = null;
     }
   }
 
@@ -135,6 +142,7 @@ class Klang {
   /// Schaltet den Ton an oder aus und merkt sich die Wahl.
   Future<void> schalten(bool wert) async {
     an.value = wert;
+    if (wert && _gestartet) unawaited(_hochfahren());
     _atmoStellen();
     _musikStellen();
     if (!wert) {
@@ -180,6 +188,20 @@ class Klang {
       await p.setDouble(_schluesselMusik, musik);
       await p.setDouble(_schluesselStimme, stimme);
     } catch (_) {}
+  }
+
+  static const _geraet = MethodChannel('mordakte/geraet');
+  final Set<Object> _trotzStumm = {};
+
+  /// Auf dem iPhone schweigen Spiele, wenn der Stummschalter an ist. Wer
+  /// ausdrücklich vorlesen lässt ([wer], etwa der Abend am Tisch oder eine
+  /// Kostprobe), will es trotzdem hören. Alles andere folgt dem Schalter.
+  void trotzStumm(Object wer, bool ja) {
+    final vorher = _trotzStumm.isNotEmpty;
+    ja ? _trotzStumm.add(wer) : _trotzStumm.remove(wer);
+    final jetzt = _trotzStumm.isNotEmpty;
+    if (jetzt == vorher || !_gestartet || kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return;
+    unawaited(_geraet.invokeMethod<void>('laut', jetzt).catchError((Object _) {}));
   }
 
   void _versuche(void Function(SoLoud s) f) {
