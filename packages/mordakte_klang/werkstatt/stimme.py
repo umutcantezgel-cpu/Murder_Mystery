@@ -5,6 +5,8 @@
     python stimme.py sprechen <arbeit> [i/n]       Abschnitte sprechen (n Prozesse teilen sich die Arbeit)
     python stimme.py pruefen  <arbeit> [i/n]       zurückschreiben lassen und mit dem Text vergleichen
     python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme (nur Neues, mit --neu alles)
+    python stimme.py kapitel  <repo> <arbeit> [kennung…]   statt `texte`: die Zeilen der Ermittlungskapitel (content/ermittlung)
+    python stimme.py baender  <repo> <arbeit>      statt `packen`: je Kapitel ein Band nach assets/klang/stimme/kapitel
 
 `sprechen` und `pruefen` wechseln sich ab, bis `pruefen` nichts mehr verwirft:
 Verworfene Abschnitte spricht der nächste Lauf mit neuer Saat. Fertige
@@ -103,6 +105,81 @@ def tatmoment(text):
     return folge
 
 
+# Ermittlungskapitel: Wer spricht, steht in jeder Zeile. Der Detektiv (`ich`) bleibt stumm, das ist, wer spielt.
+def kapitelzeilen(k):
+    """Alles, was in einem Kapitel gesprochen wird, in Spielfolge: (Stelle, Person oder '', Text)."""
+    def zeilen(wo, v, wer=''):
+        for z in [v] if isinstance(v, str) else v or ():
+            yield (wo, wer, z) if isinstance(z, str) else (wo, z.get('wer') or '', z['text'])
+
+    yield from zeilen('vorspann', k.get('vorspann'))
+    for e in k.get('ereignisse', ()):
+        yield from zeilen('ereignis', e.get('zeilen'))
+        for o in (e.get('wahl') or {}).get('optionen', ()):
+            yield from zeilen('wahl', o.get('zeilen'))
+    for g in k.get('gespraeche', ()):
+        yield from zeilen('gruss', g.get('gruss'))
+        for t in g.get('themen', ()):
+            yield from zeilen('thema', t.get('zeilen'))
+        for r in g.get('reaktionen', ()):
+            yield from zeilen('zeige', r.get('zeilen'))
+        yield from zeilen('nichts', g.get('nichts'))
+    for v in k.get('verhoere', ()):
+        for r in v['runden']:
+            yield from zeilen('verhoer', r.get('auftakt'))
+            for b in r['behauptungen']:
+                yield from zeilen('satz', b['text'], v['person'])
+                yield from zeilen('verhoer', b.get('mehr'))
+                yield from zeilen('verhoer', b.get('bruch'))
+        for teil in ('falsch', 'abbruch', 'ende'):
+            yield from zeilen('verhoer', v.get(teil))
+    for x in k.get('stellen', ()):
+        yield from zeilen('stelle', x.get('text'))
+        for h in x.get('handgriffe', ()):
+            yield from zeilen('griff', h.get('zeilen'))
+    for r in k.get('raetsel', ()):
+        yield from zeilen('raetsel', r.get('geloest'))
+    for x in k.get('schluesse', ()):
+        yield from zeilen('schluss', x.get('zeilen'))
+    yield from zeilen('abspann', k.get('abspann'))
+
+
+def besetzt(kapitel, akte, wer):
+    """Stimme einer Person im Kapitel: erst die Reihe des Kapitels, dann die Akte, auf deren Karte es spielt, dann das Team von heute."""
+    reihe = kapitel.rsplit('_', 1)[0]
+    for liste in (BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG['kapitel']['*']):
+        if wer in liste:
+            return liste[wer]
+    return None
+
+
+def kapitel(repo, arbeit, *nur):
+    alle, fehlt = {}, {}
+    for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
+        k = json.loads(f.read_text())
+        if nur and k['id'] not in nur:
+            continue
+        tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
+        t = {}
+        for wo, wer, text in kapitelzeilen(k):
+            if wer == 'ich' or not re.search(r'\w', text):
+                continue
+            rolle = besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
+            if not rolle:
+                fehlt.setdefault(k['id'], set()).add(wer)
+                continue
+            text = tafel.get(text) if tafel else text
+            if text:
+                # Kennung: Stelle, Person, Nummer und die Rolle, damit `teile` sie nicht noch einmal suchen muss.
+                t[f'{wo}|{wer}|{len(t)}|{json.dumps(rolle)}'] = text
+        alle[f"kapitel/{k['id']}"] = t
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    for k, leute in fehlt.items():
+        print('ohne Stimme in', k, *sorted(leute))
+    print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -174,6 +251,9 @@ def teile(akte, kennung, text):
     erzaehler = (STIMME, 0)
     if kennung == 'kammer.tatmoment':
         return tatmoment(text)
+    if akte.startswith('kapitel/'):
+        stimme, *lage = json.loads(kennung.split('|')[3])
+        return [(s, stimme, lage[0] if len(lage) == 1 else tuple(lage)) for s in abschnitte(text)]
     if kennung == 'einladung':
         gast = LAEDT.get(akte)
         brief, schluss = text.split('\n\n')
@@ -432,36 +512,55 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
 
 def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
-    ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage."""
+    ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. `(Halbtöne, 'funk')`
+    kommt aus dem Radio, `(Halbtöne, 'alt')` spricht langsamer und mit einem
+    leichten Zittern."""
     import numpy as np
+
+    halbtoene, art = halbtoene if isinstance(halbtoene, tuple) else (halbtoene, None)
 
     laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
     x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
     x[:240] *= np.linspace(0, 1, 240)
     x[-1200:] *= np.linspace(1, 0, 1200)
-    # Alle Stimmen gleich laut, gemessen nur dort, wo gesprochen wird.
-    huelle = np.sqrt(np.mean(x[:len(x) // 600 * 600].reshape(-1, 600) ** 2, 1))
-    x *= 0.1 / np.sqrt(np.mean(huelle[huelle > 0.1 * huelle.max()] ** 2))
+    gleichlaut(x)
     if halbtoene is None:
         # Trittschall weg, etwas Wärme und Klarheit.
         kette = 'highpass=f=65,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1:g=1.5'
     else:
         # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
         kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
-        if halbtoene:
-            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:formant=shifted,' + kette
+        if art == 'funk':
+            kette = 'highpass=f=260,lowpass=f=3700,equalizer=f=1500:t=q:w=0.8:g=4,acompressor=threshold=-26dB:ratio=5:attack=4:release=90:makeup=3,asoftclip=type=tanh'
+        if halbtoene or art == 'alt':
+            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if art == "alt" else 1}:formant=shifted,' + kette
+        if art == 'alt':
+            # Vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
+            kette = 'vibrato=f=5.2:d=0.05,tremolo=f=5.2:d=0.08,' + kette
     roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
-    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4')
+    return gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
+
+
+def gleichlaut(x):
+    """Bringt alle Stimmen auf dieselbe Lautheit, gemessen nur dort, wo gesprochen wird."""
+    import numpy as np
+
+    huelle = np.sqrt(np.mean(x[:len(x) // 600 * 600].reshape(-1, 600) ** 2, 1))
+    x *= 0.1 / np.sqrt(np.mean(huelle[huelle > 0.1 * huelle.max()] ** 2))
+    return x
 
 
 # Sanft verdichtet, gleiche Lautheit für alle Stimmen.
 FEIN = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,loudnorm=I=-18:TP=-2:LRA=9'
+# Für einzelne Zeilen: loudnorm braucht mehr als drei Sekunden, um sich einzupegeln.
+FEIN_ZEILE = 'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2,volume=2.2dB,alimiter=limit=0.8:level=0'
 
 
-def aufnahme(arbeit, fertig, folge, ziel):
+def aufnahme(arbeit, fertig, folge, ziel, knapp=False):
     """Setzt die Abschnitte eines Textes zu einer Datei zusammen, mit den
     Geräuschen dazwischen, falls es welche gibt. Gibt ihre Dauer in Sekunden
-    zurück, oder None, wenn ein Abschnitt noch fehlt."""
+    zurück, oder None, wenn ein Abschnitt noch fehlt. [knapp] lässt am Ende
+    weniger Stille stehen: In einem Gespräch folgt gleich die nächste Zeile."""
     import numpy as np
     import soundfile as sf
 
@@ -480,12 +579,12 @@ def aufnahme(arbeit, fertig, folge, ziel):
             ton.append(np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
         ton.append(klangbild(x, None if stimme == STIMME else halbtoene))
         zuvor = stimme
-    ton = np.concatenate([*ton, np.zeros(int(0.42 * RATE))])
+    ton = np.concatenate([*ton, np.zeros(int((0.12 if knapp else 0.42) * RATE))])
     if effekte:
         return hoerspiel(ton, effekte, ziel)
     # Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik. 16 kbit/s haben
     # dieselbe Bandbreite wie die 20 der ersten Aufnahmen und halten die App unter 180 MB.
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FEIN,
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FEIN_ZEILE if knapp else FEIN,
                     '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '16k', '-application', 'voip', ziel], input=ton.astype('f4').tobytes(), check=True)
     return len(ton) / RATE
 
@@ -536,9 +635,33 @@ def packen(repo, arbeit):
     verzeichnis.write_text(json.dumps(alle, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
 
 
+def baender(repo, arbeit):
+    """Je Kapitel und Sprache eine Datei `kapitel/<kennung>.band` mit allen Zeilen: vier Byte Länge des Verzeichnisses,
+    das Verzeichnis `{Prüfsumme von "person: text": [Anfang, Länge, ms]}` und dahinter die Aufnahmen."""
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+
+    fertig = stand(arbeit)
+    ordner = repo / 'assets/klang/stimme' / ('' if KURZ == 'de' else KURZ) / 'kapitel'
+    ordner.mkdir(parents=True, exist_ok=True)
+    for platz, t in lade(arbeit).items():
+        zeilen = {pruefsumme(f"{k.split('|')[1]}: {x}"): (k, x) for k, x in t.items()}
+        with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as werkbank:
+            dauern = dict(zip(zeilen, werkbank.map(lambda p: aufnahme(arbeit, fertig, teile(platz, *zeilen[p]), Path(tmp) / f'{p}.ogg', knapp=True), zeilen)))
+            verzeichnis, blob = {}, b''
+            for p, d in dauern.items():
+                if d:
+                    roh = (Path(tmp) / f'{p}.ogg').read_bytes()
+                    verzeichnis[str(p)] = [len(blob), len(roh), round(d * 1000)]
+                    blob += roh
+        kopf = json.dumps(verzeichnis, separators=(',', ':')).encode()
+        (ordner / f"{platz.split('/')[1]}.band").write_bytes(len(kopf).to_bytes(4, 'little') + kopf + blob)
+        print(platz, KURZ, len(verzeichnis), 'von', len(zeilen), 'Zeilen,', round(sum(d or 0 for d in dauern.values()) / 60, 1), 'Minuten,', round(len(blob) / 1e6, 2), 'MB; ohne Aufnahme:', *(repr(zeilen[p][1][:40]) for p, d in dauern.items() if not d))
+
+
 if __name__ == '__main__':
     befehl, *rest = (a for a in sys.argv[1:] if a != '--neu')
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {'texte': texte, 'sprechen': sprechen, 'pruefen': pruefen, 'packen': packen}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, sprechen, pruefen, packen, baender)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

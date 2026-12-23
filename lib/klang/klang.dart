@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart' show MethodChannel;
+import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen;
@@ -546,7 +546,22 @@ class Klang {
 
   /// Spielt die Aufnahme [datei] der Erzählerstimme. `true`, wenn sie bis zum
   /// Ende lief; `false` nach [aufnahmeStopp], ohne Ton und bei Fehlern.
-  Future<bool> sprichAufnahme(String datei) async {
+  Future<bool> sprichAufnahme(String datei) {
+    final ort = Aufnahmen.instanz.ort?.call(datei);
+    return _sprich(datei, (s) => ort == null ? s.loadAsset(datei, mode: LoadMode.disk) : s.loadFile(ort, mode: LoadMode.disk));
+  }
+
+  /// Dasselbe für eine Aufnahme aus dem Speicher (Zeile eines Kapitelbands).
+  /// [name] unterscheidet sie von anderen.
+  Future<bool> sprichDaten(String name, Uint8List daten) => _sprich(name, (s) => s.loadMem(name, daten, mode: LoadMode.disk));
+
+  /// Inhalt einer Datei aus der App oder, wenn sie nachgeladen wurde, vom Gerät.
+  Future<Uint8List> rohdaten(String datei) async {
+    final ort = Aufnahmen.instanz.ort?.call(datei);
+    return ort == null ? Uint8List.sublistView(await rootBundle.load(datei)) : dateiLesen(ort);
+  }
+
+  Future<bool> _sprich(String datei, Future<AudioSource> Function(SoLoud s) laden) async {
     if (!_bereit || !an.value) return false;
     aufnahmeStopp();
     final nummer = _aufnahmeNummer;
@@ -554,8 +569,7 @@ class Klang {
     AudioSource? quelle;
     try {
       final s = SoLoud.instance;
-      final ort = Aufnahmen.instanz.ort?.call(datei);
-      quelle = ort == null ? await s.loadAsset(datei, mode: LoadMode.disk) : await s.loadFile(ort, mode: LoadMode.disk);
+      quelle = await laden(s);
       if (nummer != _aufnahmeNummer) return false;
       final ende = quelle.allInstancesFinished.first;
       final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
