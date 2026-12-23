@@ -97,7 +97,7 @@ class PartyProps {
       case 'party_stufen':
         _stufen(pen);
       case 'party_tor':
-        _tor(pen);
+        _tor(pen, reihe);
       case 'party_zinne':
         _zinne(pen);
       case 'party_laterne':
@@ -694,38 +694,106 @@ class PartyProps {
   }
 
   void _stufen(IsoPen pen) {
-    // Begehbar: drei Kanten aus Sandstein, flach auf dem Boden.
-    for (var i = 0; i < 3; i++) {
-      final v0 = i / 3, v1 = (i + 1) / 3;
-      pen.topRect(0.0, v0, 1.0, v1, 0.01 + i * 0.012, pen.fill(shade(_sandstein, 0.06 - 0.07 * i)));
-      pen.c.drawLine(pen.p(0, v1, 0.012 + i * 0.012), pen.p(1, v1, 0.012 + i * 0.012), pen.stroke(shade(_sandstein, -0.4), 1.0));
+    // Begehbar: drei flache Stufen aus Sandstein, nach vorn hinab.
+    final rng = Rng(pen.ox.toInt() * 37 + pen.oy.toInt() * 11 + 3);
+    const n = 3, hoch = 0.055;
+    for (var i = 0; i < n; i++) {
+      final v0 = i / n, v1 = (i + 1) / n, z = (n - i) * hoch;
+      final f = mix(shade(_sandstein, -0.08 - 0.05 * i), _stein, 0.4);
+      pen.box(0, v0, 1, v1, 0, z, f, edge: const Color(0x00000000));
+      // Ausgetretene Mitte, helle Kante, Fuge und Moos in der Ecke.
+      pen.topRect(0.0, v0, 1.0, v0 + 0.07, z, pen.fill(const Color(0x40000000)));
+      weicherFleck(pen.c, pen.p(0.5, (v0 + v1) / 2 + 0.05, z), 13, 3.4, 0.46, const Color(0xFFFFFFFF), 0.14);
+      pen.c.drawLine(pen.p(0, v1, z), pen.p(1, v1, z), pen.stroke(withAlpha(shade(f, 0.45), 0.8), 1.1));
+      pen.c.drawLine(pen.p(0, v1, 0.006), pen.p(1, v1, 0.006), pen.stroke(const Color(0x73000000), 1.2));
+      final fuge = 0.3 + rng.nextDouble() * 0.4;
+      pen.c.drawLine(pen.p(fuge, v0 + 0.03, z), pen.p(fuge, v1, z), pen.stroke(withAlpha(shade(f, -0.5), 0.55), 0.8));
+      pen.c.drawLine(pen.p(fuge, v1, z), pen.p(fuge, v1, 0.01), pen.stroke(withAlpha(shade(f, -0.5), 0.55), 0.8));
+      for (var k = 0; k < 4; k++) {
+        pen.c.drawCircle(pen.p(rng.nextDouble(), v0 + 0.05 + rng.nextDouble() * 0.05, z), 0.7 + rng.nextDouble() * 0.7, pen.fill(const Color(0x7356683A)));
+      }
     }
   }
 
-  void _tor(IsoPen pen) {
+  /// Schmiedeeisernes Tor. Stehen zwei nebeneinander, tragen nur die äußeren
+  /// Enden einen Pfeiler, und die Flügel treffen sich in der Mitte.
+  void _tor(IsoPen pen, Anschluss reihe) {
     final stein = _stein;
-    pen.box(0.0, 0.36, 0.18, 0.64, 0, 1.8, stein, edge: withAlpha(_white, 0.1));
-    pen.box(-0.02, 0.34, 0.2, 0.66, 1.8, 1.88, shade(stein, 0.15));
-    for (final z in [0.2, 1.35]) {
-      pen.c.drawLine(pen.p(0.18, 0.5, z), pen.p(1.0, 0.5, z), pen.stroke(_eisen, 2.2));
+    final rng = Rng(pen.ox.toInt() * 29 + pen.oy.toInt() * 13 + 7);
+    final links = pen.east ? !reihe.sued : !reihe.west, rechts = pen.east ? !reihe.nord : !reihe.ost;
+    final allein = links && rechts;
+    void pfeiler(double u) {
+      pen.box(u, 0.32, u + 0.26, 0.68, 0, 0.16, shade(stein, -0.1));
+      pen.box(u + 0.03, 0.35, u + 0.23, 0.65, 0.16, 1.72, stein, edge: const Color(0x00000000));
+      pen.quader(u + 0.03, 0.35, u + 0.23, 0.65, 0.16, 1.72, stein, rng, lage: 0.2, stein: 0.22);
+      pen.box(u - 0.01, 0.31, u + 0.27, 0.69, 1.72, 1.8, shade(stein, 0.18), edge: withAlpha(_white, 0.2));
+      pen.sphere(u + 0.13, 0.5, 1.93, 0.1, shade(stein, 0.1));
     }
-    for (var u = 0.26; u < 1.0; u += 0.12) {
-      pen.c.drawLine(pen.p(u, 0.5, 0.04), pen.p(u, 0.5, 1.55), pen.stroke(_eisen, 1.6));
-      pen.sphere(u, 0.5, 1.58, 0.025, _eisen);
+
+    void fluegel(double u0, double u1) {
+      // Obere Kante steigt zur Mitte des Tores an.
+      double oben(double u) {
+        final t = allein ? 1 - (2 * (u - u0) / (u1 - u0) - 1).abs() : (links ? (u - u0) / (u1 - u0) : 1 - (u - u0) / (u1 - u0));
+        return 1.22 + 0.34 * t * t;
+      }
+
+      final glanz = pen.stroke(withAlpha(shade(_eisen, 0.7), 0.7), 0.7);
+      for (final z in const [0.12, 0.62]) {
+        pen.c.drawLine(pen.p(u0, 0.5, z), pen.p(u1, 0.5, z), pen.stroke(_eisen, 2.4));
+        pen.c.drawLine(pen.p(u0, 0.5, z + 0.02), pen.p(u1, 0.5, z + 0.02), glanz);
+      }
+      final bogen = Path();
+      for (var i = 0; i <= 12; i++) {
+        final u = u0 + (u1 - u0) * i / 12, o = pen.p(u, 0.5, oben(u));
+        i == 0 ? bogen.moveTo(o.dx, o.dy) : bogen.lineTo(o.dx, o.dy);
+      }
+      pen.c.drawPath(bogen, pen.stroke(_eisen, 2.6));
+      pen.c.drawPath(bogen.shift(const Offset(0, -0.8)), glanz);
+      final n = ((u1 - u0) / 0.115).round();
+      for (var i = 0; i <= n; i++) {
+        final u = u0 + (u1 - u0) * i / n;
+        final spitze = pen.p(u, 0.5, oben(u) + 0.14);
+        pen.c.drawLine(pen.p(u, 0.5, 0.04), pen.p(u, 0.5, oben(u) + 0.05), pen.stroke(_eisen, i == 0 || i == n ? 2.6 : 1.5));
+        pen.poly([spitze, spitze.translate(1.8, 4.2), spitze.translate(0, 6), spitze.translate(-1.8, 4.2)], pen.fill(i.isEven ? _brass : _eisen));
+      }
+      // Ringe zwischen den Querstäben.
+      for (var i = 0; i < n; i++) {
+        final u = u0 + (u1 - u0) * (i + 0.5) / n;
+        pen.onFront(0.5, () => pen.c.drawCircle(Offset(u, 0.7), 0.045, Paint()
+          ..color = _eisen
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.022));
+      }
+    }
+
+    if (links && !pen.east || rechts && pen.east) pfeiler(links && !pen.east ? 0.0 : 0.74);
+    fluegel(links ? 0.24 : 0.0, rechts ? 0.76 : 1.0);
+    if (rechts && !pen.east || links && pen.east) pfeiler(rechts && !pen.east ? 0.74 : 0.0);
+    // Schloss, wo die Flügel zusammentreffen.
+    if (!allein) {
+      final u = links ? 0.93 : 0.0;
+      pen.box(u, 0.46, u + 0.07, 0.54, 0.56, 0.72, _brass);
     }
   }
 
   /// Brustwehr mit einer Zinne in der Mitte: In Reihe entsteht der Zinnenkranz.
+  /// Zinne auf der Brüstung: steht vorn auf der Kachel, dicht an der Mauer.
   void _zinne(IsoPen pen) {
     final stein = _stein;
     final rng = Rng(pen.ox.toInt() * 31 + pen.oy.toInt() * 17 + 5);
-    pen.box(0, 0.2, 1, 0.8, 0, 0.5, stein, edge: const Color(0x00000000));
-    pen.quader(0, 0.2, 1, 0.8, 0, 0.5, stein, rng, lage: 0.165, stein: 0.34);
-    pen.topRect(0, 0.2, 1, 0.8, 0.501, pen.fill(shade(stein, 0.14)));
-    pen.c.drawLine(pen.p(0, 0.8, 0.5), pen.p(1, 0.8, 0.5), pen.stroke(withAlpha(shade(stein, 0.5), 0.4), 0.8));
-    pen.box(0.2, 0.2, 0.8, 0.8, 0.5, 0.84, stein, edge: const Color(0x00000000));
-    pen.quader(0.2, 0.2, 0.8, 0.8, 0.5, 0.84, stein, rng, lage: 0.17, stein: 0.32);
-    pen.box(0.16, 0.16, 0.84, 0.84, 0.84, 0.9, shade(stein, 0.15), edge: withAlpha(_white, 0.2));
+    const v0 = 0.62;
+    pen.box(0, v0, 1, 1, 0, 1.0, stein, edge: const Color(0x00000000));
+    pen.quader(0, v0, 1, 1, 0, 1.0, stein, rng, lage: 0.2, stein: 0.4);
+    // Schießscharte
+    pen.frontRect(0.46, 0.54, 0.4, 0.8, 1, pen.fill(shade(stein, -0.75)));
+    // Deckplatten, nach vorn leicht geneigt
+    final deck = shade(stein, 0.18);
+    pen.box(-0.04, v0 - 0.05, 1.04, 1.05, 1.0, 1.07, deck, edge: withAlpha(_white, 0.2));
+    pen.c.drawLine(pen.p(0.5, v0 - 0.05, 1.07), pen.p(0.5, 1.05, 1.07), pen.stroke(withAlpha(shade(deck, -0.5), 0.6), 0.9));
+    for (var i = 0; i < 5; i++) {
+      final u = rng.nextDouble(), t = rng.nextDouble();
+      pen.oval(u, 0.66 + 0.3 * t, 1.07, 0.03 + rng.nextDouble() * 0.04, pen.fill(const Color(0x66647048)));
+    }
   }
 
   void _laterne(IsoPen pen) {

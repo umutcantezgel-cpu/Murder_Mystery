@@ -23,6 +23,9 @@ double wurfWeite(double hoehe, double d) => math.min(hoehe * (0.34 + 0.3 * d), 1
 /// Der Mond steht oben links im Bild: Schatten fallen draußen nach rechts.
 Wurf mondWurf(double hoehe) => (dx: 0.96, dy: 0.28, laenge: math.min(hoehe * 0.62, 1.4), kraft: 0.5);
 
+/// Die Morgensonne steht auf derselben Seite, nur tiefer: lange Schatten.
+Wurf sonnenWurf(double hoehe) => (dx: 0.96, dy: 0.28, laenge: hoehe * 1.05, kraft: 0.8);
+
 /// Höchstens zwei Schatten für einen Körper bei ([x], [y]).
 ///
 /// Die dritthellste Lampe wird von beiden abgezogen: So wechseln Lampen beim
@@ -113,7 +116,7 @@ void moebelSchatten(Canvas c, List<Kasten> kaesten, Lampe l, double deckung) {
     final v = Offset(m.dx - l.x, m.dy - l.y);
     final d = v.distance;
     if (d < 0.5 || d > weit) continue;
-    path.addPolygon(_huelle(k.flaeche, v / d * wurfWeite(k.hoehe, d)), true);
+    path.addPolygon(schattenHuelle(k.flaeche, v / d * wurfWeite(k.hoehe, d)), true);
   }
   final mitte = Offset(l.x, l.y);
   c.drawPath(
@@ -133,7 +136,7 @@ void moebelMondSchatten(Canvas c, List<Kasten> kaesten, double deckung) {
   final path = Path();
   for (final k in kaesten) {
     final w = mondWurf(k.hoehe);
-    path.addPolygon(_huelle(k.flaeche, Offset(w.dx, w.dy) * w.laenge), true);
+    path.addPolygon(schattenHuelle(k.flaeche, Offset(w.dx, w.dy) * w.laenge), true);
   }
   c.drawPath(
     path,
@@ -145,7 +148,7 @@ void moebelMondSchatten(Canvas c, List<Kasten> kaesten, double deckung) {
 
 /// Konvexe Hülle aus Grundfläche und der um [v] verschobenen, etwas kleineren
 /// Oberkante.
-List<Offset> _huelle(Rect r, Offset v) {
+List<Offset> schattenHuelle(Rect r, Offset v) {
   final oben = r.deflate(r.shortestSide * 0.06).shift(v);
   final p = [r.topLeft, r.topRight, r.bottomRight, r.bottomLeft, oben.topLeft, oben.topRight, oben.bottomRight, oben.bottomLeft]
     ..sort((a, b) => a.dx != b.dx ? a.dx.compareTo(b.dx) : a.dy.compareTo(b.dy));

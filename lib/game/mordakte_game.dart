@@ -18,6 +18,7 @@ import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
+import 'scene/morgensonne.dart';
 import 'scene/nebel.dart';
 import 'scene/palette.dart';
 import 'scene/prop_painter.dart';
@@ -257,6 +258,9 @@ class MordakteGame extends Game with KeyboardEvents {
   MarkerPainter? _markers;
   LightingRenderer? _lighting;
   Standbild? _standbild;
+
+  /// Sonne am Morgen draußen ([SzenenLicht.tag]), sonst `null`.
+  Morgensonne? _sonne;
 
   /// Ruhige Stellen aus dem [Standbild] statt jedes Mal neu (Tests und
   /// Messungen vergleichen beides).
@@ -980,7 +984,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (t == null) return null;
     return switch (t.backdrop) {
       'keller' => 'atmo_keller',
-      'burg' || 'schloss' => 'atmo_wind',
+      'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
       'garten' => 'atmo_regen',
       'gleis' => 'atmo_zug',
@@ -1863,10 +1867,17 @@ class MordakteGame extends Game with KeyboardEvents {
     final szLicht = _ext?.licht;
     final umgUnten = umg != null && (szLicht != null ? !szLicht.tag : (phase == Phase.night || phase == Phase.council || phase == Phase.accusation));
     if (umgUnten) canvas.drawRect(view, _umgebungsFarbe(umg));
+    final sonnig = szLicht?.tag ?? false;
 
     // 0) bis 3) Kulisse, Böden, Bodendekor und tiefensortierte Objekte
     _blendeObjekte(scene, cull);
     final dinge = _bewegteDinge(canvas, scene, cv, cull);
+    if (!identical(_sonne?.scene, sonnig ? scene : null)) {
+      // Mit der Sonne wechseln die Schatten auf dem Boden.
+      _sonne = sonnig ? Morgensonne(scene) : null;
+      _standbild?.dispose();
+      _standbild = Standbild(scene, _bogenAufloesung);
+    }
     final sb = _standbild;
     if (mitStandbild && sb != null) {
       _gleicheStandbildAb(sb, scene, cv, view.inflate(2), dinge);
@@ -1891,6 +1902,11 @@ class MordakteGame extends Game with KeyboardEvents {
       _renderPhasenLicht(canvas, view, scene, phase, s, cull, t, umgUnten ? aussen : null);
     }
 
+    if (_sonne case final sonne?) {
+      sonne.belichten(canvas, view.inflate(4));
+      sonne.bahnen(canvas, view.inflate(4), _fuehrung?.bewegungReduziert == true ? 0 : t);
+    }
+
     // 4a) Staub im Licht, Funken, Atem, Bodennebel
     if (_fuehrung?.bewegungReduziert != true) _renderBelebung(canvas, scene, cull, t, nacht: umgUnten);
 
@@ -1909,7 +1925,9 @@ class MordakteGame extends Game with KeyboardEvents {
     canvas.restore();
 
     // 5b) Außerhalb der Karte: Palette der Akte statt Schwarz
-    if (umg != null && !umgUnten) _renderUmgebung(canvas, scene, umg, view, cull);
+    if (umg != null && !umgUnten) {
+      _renderUmgebung(canvas, scene, sonnig ? const SzenenUmgebung(mitte: Morgensonne.dunstMitte, rand: Morgensonne.dunstRand) : umg, view, cull);
+    }
 
     // 6) Wetter (Bildschirm)
     _weather?.render(canvas, viewSize, t, draussen: _wetterFlaeche(scene));
@@ -1978,7 +1996,15 @@ class MordakteGame extends Game with KeyboardEvents {
     final id = scene.scenario.id;
     if (_freiluft == null || _freiluftFuer != id) {
       final m = scene.scenario.map;
-      final innen = _umrissAus(m, (x, y) => m.charAt(x, y) != TileChar.void_ && !(m.roomAt(x, y)?.outdoor ?? false));
+      // Auf dem Turm zieht der Nebel nur unten im Tal. Wände, die sich für den
+      // Blick in den Raum absenken, zählen niedrig: davor ist freie Luft.
+      final turm = scene.scenario.theme.backdrop == 'hoehe';
+      final flach = {for (final d in scene.drawables) if (d.kind != StaticKind.prop && (d.lowPicture != null || d.height < 1)) Pt(d.x, d.y)};
+      final innen = _umrissAus(
+        m,
+        (x, y) => m.charAt(x, y) != TileChar.void_ && (turm || !(m.roomAt(x, y)?.outdoor ?? false)),
+        flach: flach,
+      );
       _freiluft = Path.combine(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
       _freiluftFuer = id;
     }
@@ -1991,7 +2017,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'burg', 'schloss', 'gleis'};
+  static const _nebelKulissen = {'garten', 'burg', 'schloss', 'gleis', 'hoehe'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
@@ -2044,10 +2070,10 @@ class MordakteGame extends Game with KeyboardEvents {
     return _umriss = _umrissAus(m, (x, y) => m.charAt(x, y) != TileChar.void_);
   }
 
-  /// Umriss aller Kacheln, für die [gehoert] gilt, samt Wandhöhe.
-  static Path _umrissAus(MapDef m, bool Function(int x, int y) gehoert) {
+  /// Umriss aller Kacheln, für die [gehoert] gilt, samt Wandhöhe. Kacheln aus
+  /// [flach] zählen nur bis zur Höhe einer abgesenkten Wand.
+  static Path _umrissAus(MapDef m, bool Function(int x, int y) gehoert, {Set<Pt> flach = const {}}) {
     final p = Path();
-    const hoehe = 1.6;
     for (var y = 0; y < m.height; y++) {
       var x = 0;
       while (x < m.width) {
@@ -2056,7 +2082,8 @@ class MordakteGame extends Game with KeyboardEvents {
           continue;
         }
         final a = x;
-        while (x < m.width && gehoert(x, y)) {
+        final tief = flach.contains(Pt(x, y));
+        while (x < m.width && gehoert(x, y) && flach.contains(Pt(x, y)) == tief) {
           x++;
         }
         // Lauf [a, x) in Zeile y: Boden samt hochgezogenem Rand als Sechseck.
@@ -2064,7 +2091,7 @@ class MordakteGame extends Game with KeyboardEvents {
         final p2 = Iso.toScreen(x.toDouble(), y.toDouble());
         final p3 = Iso.toScreen(x.toDouble(), y + 1.0);
         final p4 = Iso.toScreen(a.toDouble(), y + 1.0);
-        const hub = Offset(0, -hoehe * Iso.unitZ);
+        final hub = Offset(0, -(tief ? 0.55 : 1.6) * Iso.unitZ);
         p.addPolygon([p1 + hub, p2 + hub, p2, p3, p4, p4 + hub], true);
       }
     }
@@ -2099,10 +2126,10 @@ class MordakteGame extends Game with KeyboardEvents {
       _aussenSzene = scene;
       _aussenBild?.dispose();
       final feld = _aussenFeld = _kartenUmriss(scene).getBounds().expandToInclude(scene.kulisse?.grenzen ?? Rect.zero).inflate(8);
-      _aussenBild = LightingRenderer.rastern(feld, _aussenRes, (b) => _ausserhalb(b, scene, feld, feld, weiss, schaerfe: 3));
+      _aussenBild = LightingRenderer.rastern(feld, _aussenRes, (b) => _lichtUmland(b, scene, feld, feld, weiss));
     }
     final bild = _aussenBild, feld = _aussenFeld;
-    if (bild == null) return _ausserhalb(c, scene, view, cull, weiss, schaerfe: 3);
+    if (bild == null) return _lichtUmland(c, scene, view, cull, weiss);
     final (w, h) = (bild.width / _aussenRes, bild.height / _aussenRes);
     c.drawImageRect(
       bild,
@@ -2120,6 +2147,15 @@ class MordakteGame extends Game with KeyboardEvents {
     ]) {
       if (r.width > 0 && r.height > 0) c.drawRect(r, weiss);
     }
+  }
+
+  /// Weiß jenseits der Kulisse. Unter dem Turm liegt das Tal zu tief für die
+  /// Lampen der Karte: Dort scheint nur gleichmäßig der Mond.
+  void _lichtUmland(Canvas c, StaticScene scene, Rect view, Rect cull, Paint weiss) {
+    if (scene.scenario.theme.backdrop == 'hoehe') {
+      c.drawPath(_freiluftWelt(scene), Paint()..color = const Color(0xFF8C9AC0));
+    }
+    _ausserhalb(c, scene, view, cull, weiss, schaerfe: 3);
   }
 
   /// [_lichtAussen] für die ganze Szene, einmal gerastert.
@@ -2641,6 +2677,7 @@ class MordakteGame extends Game with KeyboardEvents {
         c.drawPicture(f.picture!);
       }
     }
+    _sonne?.boden(c);
   }
 
   /// Meldet dem Standbild alles Bewegte und lässt veraltete Stücke neu malen.
@@ -2941,12 +2978,15 @@ class MordakteGame extends Game with KeyboardEvents {
     final hoehe = 1.3 * hoch;
     final draussen = hier?.outdoor ?? false;
     final tag = _ext?.licht?.tag ?? _phase != Phase.night;
+    final sonne = _ext?.licht?.tag ?? false;
     final wurf = [
-      if (draussen) mondWurf(hoehe),
-      ...wuerfe(x, y, hoehe, _lampenIn(scene, z.raum)),
+      if (draussen && sonne) sonnenWurf(hoehe) else ...[
+        if (draussen) mondWurf(hoehe),
+        ...wuerfe(x, y, hoehe, _lampenIn(scene, z.raum)),
+      ],
     ];
     if (wurf.isEmpty) return;
-    final k = z.grad * (tag ? 0.65 : 1.0);
+    final k = z.grad * (tag && !sonne ? 0.65 : 1.0);
     _schatten.add((
       x: x,
       y: y,
