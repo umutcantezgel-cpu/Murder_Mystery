@@ -272,7 +272,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _oeffne(() => RueckblickFenster(
           titel: _k.titel,
           bilder: bilder,
-          kulisse: _LadenState._kulisse(_k.akte),
+          kulisse: _LadenState._stil(_k),
           ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
           ich: _ich,
           onFertig: danach,
