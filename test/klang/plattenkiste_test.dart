@@ -51,6 +51,7 @@ void main() {
   test('Jede Platte hat ihre Musik', () {
     for (final p in platten) {
       expect(File('assets/klang/musik/musik_${p.musik}.ogg').existsSync(), isTrue, reason: p.musik);
+      expect(File('assets/klang/musik/musik_${p.rueckmusik}.ogg').existsSync(), p.rueckseite != null, reason: p.musik);
     }
     expect(platten.map((p) => p.akte).nonNulls.toSet(), akteKlang.keys.toSet());
   });
@@ -78,7 +79,11 @@ void main() {
             ..writeAsBytesSync(png!.buffer.asUint8List());
         });
       }
+      // Noch ein Tipp dreht sie um, der dritte nimmt sie herunter.
       await t.tap(find.text('Die Standuhr'));
+      await t.pump();
+      expect(Musikregie.instanz.bild.musik, 'ravensmoor_ruhig');
+      await t.tap(find.text('Das Haus schläft'));
       await t.pump();
       expect(Musikregie.instanz.bild, klangDetektei);
       expect(t.takeException(), isNull);

@@ -2195,7 +2195,7 @@
   "@platten_titel": {
     "description": "Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten"
   },
-  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.",
+  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.",
   "@platten_hinweis": {
     "description": "Profil: Hinweis unter der Überschrift Plattenkiste"
   },

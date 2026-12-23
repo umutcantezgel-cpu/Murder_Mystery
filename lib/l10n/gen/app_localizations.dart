@@ -5928,7 +5928,7 @@ abstract class L {
   /// Profil: Hinweis unter der Überschrift Plattenkiste
   ///
   /// In de, this message translates to:
-  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.'**
+  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.'**
   String get platten_hinweis;
 
   /// Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat

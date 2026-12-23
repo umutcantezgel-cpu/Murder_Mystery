@@ -102,9 +102,15 @@ Jede Akte hat eine zweite, gleich lange Spur `…_spannung`. Sie läuft stumm mi
 und wird von der Musikregie (`lib/klang/regie.dart`) umso lauter eingeblendet,
 je später der Abend und je wichtiger die Entscheidung ist.
 
+Zu jeder Akte gehört außerdem eine ruhige Fassung `musik_<akte>_ruhig` für die
+Gesprächsrunden, in der Plattenkiste die B-Seite: Spieluhr im Dunkeln, Am
+erloschenen Kamin, Das Haus schläft, „Barwagen, drei Uhr“, Stromausfall, Leeres
+Studio, Letzte Lampions, Glut. Sie nimmt Harmonien und Melodien aus dem Stück
+der Akte (`stuecke/ruhig.dart`).
+
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
 `werkstatt/film.py`; Stimme und Lizenz sind dieselben wie beim Erzähler.
 
-Das Soundtrack-Album (14 Stücke zum Durchhören als MP3 und FLAC) baut
+Das Soundtrack-Album (22 Stücke zum Durchhören als MP3 und FLAC) baut
 `werkstatt/album.py` aus denselben Dateien; es liegt nicht im Spiel.
