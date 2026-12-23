@@ -190,7 +190,8 @@ def klangstellen(plan, text):
         # `en` ist leer, solange die Übersetzung noch fehlt.
         if g[KURZ] and (a := text.find(g[KURZ])) >= 0:
             ende = re.search(r'[.!?…]+[“”"]?(?=\s|$)', text[a + len(g[KURZ]) - 1:])
-            schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), g))
+            # `klang_en`: Dort klingt es anders, etwa weil ein getippter Satz mehr Anschläge hat.
+            schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), {**g, 'klang': g.get(f'klang_{KURZ}', g['klang'])}))
     von = 0
     for bis, g in sorted(schnitte, key=lambda x: x[0]):
         yield text[von:bis].strip(), g

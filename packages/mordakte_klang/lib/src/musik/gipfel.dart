@@ -364,12 +364,12 @@ Bus quelleRositippt() {
 
   for (final ab in const [1.0, 10.5, 20.0, 29.0]) {
     var t = ab;
-    for (final wort in const [5, 2, 4]) {
+    for (final (wort, pause) in const [(5, 0.8), (2, 0.0)]) {
       for (var k = 0; k < wort; k++) {
         taste(t, 0.8 + 0.2 * z.naechste());
         t += 0.2 + 0.05 * z.naechste();
       }
-      t += 0.3;
+      t += pause;
     }
     taste(t + 0.9, 1);
     // Sie zieht den Wagen zurück und sieht sich an, was da steht.

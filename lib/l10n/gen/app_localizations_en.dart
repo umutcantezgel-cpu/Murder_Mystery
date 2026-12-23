@@ -3911,7 +3911,7 @@ class LEn extends L {
       'quelle_schlafradio':
           'A small radio is broadcasting a hundred people asleep',
       'quelle_rositippt':
-          'A typewriter: five strokes, a pause, two strokes, a full stop',
+          'A typewriter: five strokes, a pause, a few more, a full stop',
       'other': '',
     });
     return '$_temp0';

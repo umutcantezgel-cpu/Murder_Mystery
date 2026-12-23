@@ -158,8 +158,12 @@ Bus _anderthalb(KlangZufall z) {
   return _raum(p, raum: Raum.neu(1.0, vor: 0.012, dumpf: 0.6, samen: 1808), hall: 0.3, nach: 0.7);
 }
 
-/// Fünf Anschläge. Pause. Zwei Anschläge. Ein Punkt.
-Bus _hallodu(KlangZufall z) {
+/// Fünf Anschläge. Pause. Zwei Anschläge. Ein Punkt. Auf Englisch sind es nach
+/// der Pause drei: „Hello you.“
+Bus _hallodu(KlangZufall z) => _tippt(z, 2);
+Bus _helloyou(KlangZufall z) => _tippt(z, 3);
+
+Bus _tippt(KlangZufall z, int danach) {
   final p = Float64List(_n(4.6));
   void taste(double t, double a) {
     _moden(p, z, t, 0.16 * a, [(190 + 14 * z.naechste(), 1, 0.05), (720, 0.7, 0.03), (1870 + 200 * z.naechste(), 0.7, 0.025), (3900, 0.4, 0.015)]);
@@ -170,9 +174,10 @@ Bus _hallodu(KlangZufall z) {
   for (var k = 0; k < 5; k++) {
     taste(0.04 + 0.27 * k + 0.05 * z.naechste(), 0.9 + 0.1 * z.naechste());
   }
-  taste(2.4, 0.95);
-  taste(2.74, 0.9);
-  taste(3.75, 1.1);
+  for (var k = 0; k < danach; k++) {
+    taste(2.4 + 0.3 * k + 0.04 * z.naechste(), 0.95 - 0.05 * k);
+  }
+  taste(3.75 + 0.1 * (danach - 2), 1.1);
   return _raum(p, raum: Raum.neu(0.9, vor: 0.012, dumpf: 0.55, samen: 1809), hall: 0.28, nach: 0.7);
 }
 

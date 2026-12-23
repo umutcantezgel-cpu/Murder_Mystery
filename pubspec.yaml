@@ -98,6 +98,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/abendfrieden_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/blue_palm_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/
