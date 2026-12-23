@@ -69,6 +69,41 @@ class MSchalter extends StatelessWidget implements RahmenNebensache {
   }
 }
 
+/// Formularzeile auf Papier: Beschriftung links, Kippschalter rechts. Die ganze Zeile schaltet
+/// und ist ein einziger Halt für die Pfeiltasten.
+class MSchalterZeile extends StatelessWidget implements RahmenNebensache {
+  const MSchalterZeile({super.key, required this.text, required this.wert, required this.onChanged, required this.semantik, this.symbolAn, this.symbolAus});
+
+  final String text;
+  final bool wert;
+  final ValueChanged<bool> onChanged;
+  final String semantik;
+  final IconData? symbolAn;
+  final IconData? symbolAus;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        toggled: wert,
+        label: semantik,
+        onTap: () => onChanged(!wert),
+        excludeSemantics: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: () => onChanged(!wert),
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: MRoh.tinte.withValues(alpha: 0.06),
+            child: Row(
+              children: [
+                Expanded(child: Text(text, style: MPapierSchrift.text)),
+                ExcludeFocus(child: MSchalter(wert: wert, onChanged: onChanged, symbolAn: symbolAn, symbolAus: symbolAus)),
+              ],
+            ),
+          ),
+        ),
+      );
+}
+
 /// Ankreuzfeld mit Tintenhaken (statt einer Material-Checkbox), mit Beschriftung.
 class MHaken extends StatelessWidget {
   const MHaken({super.key, required this.wert, required this.onChanged, required this.text, this.hinweis});

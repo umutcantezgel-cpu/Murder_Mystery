@@ -1034,7 +1034,7 @@ class HinweisAbschnitt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
+    final l = _texte(context);
     final stand = context.watch<MetaStore?>();
     if (stand == null) return const SizedBox.shrink();
     return EinrichtungsTafel(
@@ -1097,7 +1097,8 @@ class _SchalterZeile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: MMass.s12),
-                MSchalter(wert: wert, onChanged: setze, symbolAn: symbolAn, symbolAus: symbolAus),
+                // Die ganze Zeile ist der Knopf: ein zweiter Halt für die Pfeiltasten verwirrt nur.
+                ExcludeFocus(child: MSchalter(wert: wert, onChanged: setze, symbolAn: symbolAn, symbolAus: symbolAus)),
               ],
             ),
           ),

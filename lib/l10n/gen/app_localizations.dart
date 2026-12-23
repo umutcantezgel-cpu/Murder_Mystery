@@ -8767,6 +8767,24 @@ abstract class L {
   /// **'Vollbild ist aus'**
   String get rechner_vollbild_aus;
 
+  /// Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten
+  ///
+  /// In de, this message translates to:
+  /// **'Weniger Bewegung'**
+  String get rechner_ruhig;
+
+  /// Bildschirmleser, Schalter „Weniger Bewegung“ an
+  ///
+  /// In de, this message translates to:
+  /// **'Weniger Bewegung ist an'**
+  String get rechner_ruhig_an;
+
+  /// Bildschirmleser, Schalter „Weniger Bewegung“ aus
+  ///
+  /// In de, this message translates to:
+  /// **'Weniger Bewegung ist aus'**
+  String get rechner_ruhig_aus;
+
   /// Regler für die Größe der Oberfläche
   ///
   /// In de, this message translates to:
@@ -9168,6 +9186,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Kleine Zettel erklären, was zum ersten Mal vorkommt.'**
   String get tipp_schalter_hinweis;
+
+  /// Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Kostprobe anhören'**
+  String get kostprobe_hoeren;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

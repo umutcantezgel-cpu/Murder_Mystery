@@ -100,8 +100,34 @@ PLATZHALTER = re.compile(r'\{detektiv:|\{[^{}|]*|\}|@\w+')
 EIGENNAMEN = re.compile('|'.join(map(re.escape, FELDER['eigennamen'])))
 
 
+def ohne_feld():
+    """Sätze in Dateien, die das Spiel anzeigt, deren Feld felder.json nicht kennt: Sie blieben still deutsch."""
+    # Nur für Regeln und Werkzeuge: Art und Zustand der Türen, Notizen.
+    kennt = set(FELDER['felder']) | {'hinweis', 'art', 'zustand'}
+    dateien = [*(WURZEL / 'content/welt').glob('*/*.json'), *(WURZEL / 'content/party').glob('*/erzaehlerakte.json'), *(WURZEL / 'content/party/zusatz').glob('*/*.json')]
+    gefunden = {}
+
+    def gehe(knoten, feld, datei):
+        if isinstance(knoten, str):
+            if feld not in kennt and ' ' in knoten and re.search('[a-zäöüß]{3}', knoten):
+                gefunden.setdefault((datei, feld), knoten)
+        elif isinstance(knoten, dict):
+            for k, v in knoten.items():
+                gehe(v, k, datei)
+        elif isinstance(knoten, list):
+            for v in knoten:
+                gehe(v, feld, datei)
+
+    for d in sorted(dateien):
+        gehe(json.loads(d.read_text(encoding='utf-8')), '', d.relative_to(WURZEL).as_posix())
+    return [f'{d}: Feld „{f}“ fehlt in felder.json: {t[:60]}' for (d, f), t in gefunden.items()]
+
+
 def pruefe():
-    befunde = 0
+    fremd = ohne_feld()
+    for m in fremd:
+        print(m)
+    befunde = len(fremd)
     for p in sorted((WURZEL / 'content/sprachen').glob('*/*.json')):
         sprache, akte = p.parent.name, p.stem
         quelle, da = texte(akte), tafel(sprache, akte)

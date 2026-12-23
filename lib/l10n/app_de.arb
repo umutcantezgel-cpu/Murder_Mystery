@@ -4393,6 +4393,18 @@
   "@rechner_vollbild_aus": {
     "description": "Schalter Vollbild, Bildschirmleser"
   },
+  "rechner_ruhig": "Weniger Bewegung",
+  "@rechner_ruhig": {
+    "description": "Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten"
+  },
+  "rechner_ruhig_an": "Weniger Bewegung ist an",
+  "@rechner_ruhig_an": {
+    "description": "Bildschirmleser, Schalter „Weniger Bewegung“ an"
+  },
+  "rechner_ruhig_aus": "Weniger Bewegung ist aus",
+  "@rechner_ruhig_aus": {
+    "description": "Bildschirmleser, Schalter „Weniger Bewegung“ aus"
+  },
   "rechner_groesse": "Größe der Schrift und Karten",
   "@rechner_groesse": {
     "description": "Regler für die Größe der Oberfläche"
@@ -4653,5 +4665,9 @@
   },
   "tipp_schalter_titel": "Zum ersten Mal dabei?",
   "tipp_schalter": "Hinweise für Neulinge",
-  "tipp_schalter_hinweis": "Kleine Zettel erklären, was zum ersten Mal vorkommt."
+  "tipp_schalter_hinweis": "Kleine Zettel erklären, was zum ersten Mal vorkommt.",
+  "kostprobe_hoeren": "Kostprobe anhören",
+  "@kostprobe_hoeren": {
+    "description": "Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends"
+  }
 }

@@ -7,6 +7,7 @@ import 'package:mordakte_core/runden.dart' show BefragungsLage, EinflussFund, fa
 import '../../l10n/gen/app_localizations.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
+import '../aussage_stimme.dart';
 import '../einfluss_sicht.dart';
 import '../erzaehler_ausgabe.dart';
 import '../sitzung.dart';
@@ -246,9 +247,12 @@ class LeistenAnzeige extends StatelessWidget {
   }
 }
 
-/// Reaktionsblasen der Rollen der App zu den Folgen (Solo, §3.11): Fotoabzug und Satz.
+/// Reaktionsblasen der Rollen der App zu den Folgen (Solo, §3.11): Fotoabzug
+/// und Satz. Nach dem Erzähler rufen sie ihn der Reihe nach selbst.
 class BotBlasen extends StatelessWidget {
-  const BotBlasen({super.key, required this.blasen, required this.darstellung});
+  const BotBlasen({super.key, required this.sitzung, required this.blasen, required this.darstellung});
+
+  final PartySitzung sitzung;
 
   /// Text-Schlüssel `einfluss.bot.<figur>.<anlass>`.
   final List<String> blasen;
@@ -264,7 +268,7 @@ class BotBlasen extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         MomentKopf(l.einfluss_blasen_titel),
-        for (final k in blasen)
+        for (final (i, k) in blasen.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: MMass.s8),
             child: Row(
@@ -272,6 +276,7 @@ class BotBlasen extends StatelessWidget {
                 ExcludeSemantics(child: darstellung.bild(k.split('.')[2], 38)),
                 const SizedBox(width: 10),
                 Expanded(child: Text(darstellung.text(k), style: MPapierSchrift.hand.copyWith(fontSize: 22))),
+                AussageStimme(key: ValueKey('hoeren-$k'), sitzung: sitzung, kennung: k, text: darstellung.text(k), vonSelbst: i),
               ],
             ),
           ),
@@ -310,7 +315,7 @@ class FolgenTafel extends StatelessWidget {
           ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
           // Am offenen Erzählerpult: wer in dieser Runde was spielte (nur für den Erzähler).
           if (s.einflussTafel case final t?) ...[const SizedBox(height: MMass.s12), ZugTafelAnsicht(tafel: t, darstellung: d)],
-          if (folgen != null && folgen.blasen.isNotEmpty) ...[const SizedBox(height: MMass.s12), BotBlasen(blasen: folgen.blasen, darstellung: d)],
+          if (folgen != null && folgen.blasen.isNotEmpty) ...[const SizedBox(height: MMass.s12), BotBlasen(sitzung: s, blasen: folgen.blasen, darstellung: d)],
           if (lage != null) ...[const SizedBox(height: MMass.s12), LeistenAnzeige(zusammenhalt: lage.zusammenhalt, spuk: lage.spuk, hoechstens: _hoechstens(s))],
           const SizedBox(height: MMass.s12),
           Align(

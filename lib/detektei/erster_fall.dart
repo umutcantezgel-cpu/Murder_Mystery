@@ -57,6 +57,8 @@ class _ErsterFallState extends State<ErsterFall> {
       final s = PartySitzung(daten);
       s.kartenAnlegen(vorrat: TischVorrat.aus(meta.deck, katalog), abstecher: abstecher);
       s.einrichten(rollen: s.minRollen, detektiv: 'w', solo: true, detektivName: (meta.name ?? '').trim());
+      // Wie bei „Solo mit Bots“ im Assistenten: Die Erzählerstimme ist anfangs an.
+      s.stimmeAn = true;
       halter.uebernehmen(s);
       router.go(Routes.abend);
     } catch (e) {

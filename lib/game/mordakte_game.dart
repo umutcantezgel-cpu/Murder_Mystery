@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../klang/klang.dart';
+import '../klang/quellen.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../session/game_session.dart';
@@ -771,6 +772,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateTueren(dt);
     _updateHinlenken(frameDt);
     _schrittKlang();
+    if (_hasPos) Klangquellen.instanz.hoere(_grid, _px, _py, frameDt);
     if (_donnerIn >= 0) {
       _donnerIn -= frameDt;
       if (_donnerIn < 0) Klang.instanz.spiele('donner', laut: 0.75, streuung: 0.1);

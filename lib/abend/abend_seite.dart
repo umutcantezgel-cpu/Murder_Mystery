@@ -7,7 +7,6 @@ import 'package:mordakte_core/runden.dart' show Sitz;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
-import '../geraet/wach_bleiben.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart' show AbendUmstand;
@@ -43,7 +42,7 @@ class AbendSeite extends StatefulWidget {
   State<AbendSeite> createState() => _AbendSeiteState();
 }
 
-class _AbendSeiteState extends State<AbendSeite> with WachBleiben {
+class _AbendSeiteState extends State<AbendSeite> {
   late final AbendHalter _halter = context.read<AbendHalter>();
   late final PartySitzung? _sitzung = _halter.sitzung;
 
@@ -274,7 +273,7 @@ class _AbendLeiste extends StatelessWidget {
                     ),
                   ),
                   const Spacer(),
-                  MKnopf(text: l.abend_pause, art: MKnopfArt.leise, icon: Icons.pause_rounded, onPressed: onPressed),
+                  MKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, art: MKnopfArt.leise, icon: Icons.pause_rounded, onPressed: onPressed),
                 ],
               );
             }
@@ -288,50 +287,30 @@ class _AbendLeiste extends StatelessWidget {
                 constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
               ),
             );
-            final pause = MKnopf(text: l.abend_pause, art: MKnopfArt.leise, icon: Icons.pause_rounded, onPressed: onPressed);
+            final pause = MKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, art: MKnopfArt.leise, icon: Icons.pause_rounded, onPressed: onPressed);
             // Passen beide Texte ganz neben das Zeichen, steht alles in einer Zeile.
             final texte = [l.detektiv_karte_oeffnen, l.abend_pause];
             final ganz = texte.fold(0.0, (b, t) => b + _breite(context, t) + _knopfRand);
             if (ganz <= box.maxWidth - MMass.tippflaeche) return Row(children: [karte, const Spacer(), uebersicht, pause]);
-            // Am schmalen Handy bleibt die Leiste einzeilig, damit der Abend den Platz bekommt: „Pause“ steht dann nur als Zeichen da.
-            if (_breite(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
-              return Row(
-                children: [
-                  karte,
-                  const Spacer(),
-                  uebersicht,
-                  IconButton(
-                    key: const ValueKey('abend-pause'),
-                    tooltip: l.abend_pause,
-                    onPressed: onPressed,
-                    icon: const Icon(Icons.pause_rounded),
-                    color: MRoh.messingHell,
-                    constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
-                  ),
-                ],
-              );
+            // Sonst steht die Pause nur als Zeichen da: Eine Zeile lässt dem Abend den Platz.
+            final zeichen = IconButton(
+              key: const ValueKey('abend-pause'),
+              tooltip: l.abend_pause,
+              onPressed: onPressed,
+              icon: const Icon(Icons.pause_rounded),
+              color: MRoh.messingHell,
+              constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+            );
+            final links = Align(alignment: Alignment.centerLeft, child: karte);
+            if (_laengstesWort(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
+              return Row(children: [Expanded(child: links), uebersicht, zeichen]);
             }
-            // Schmal und mit großer Schrift bräche ein langes Wort mitten durch:
+            // Sehr schmal und mit großer Schrift bräche ihr langes Wort mitten durch:
             // Dann steht die Detektivkarte allein in der ersten Zeile.
-            final halb = (box.maxWidth - MMass.tippflaeche) / 2;
-            final passt = texte.every((t) => _laengstesWort(context, t) + _knopfRand <= halb);
-            if (!passt) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Align(alignment: Alignment.centerLeft, child: karte),
-                  Row(children: [uebersicht, Expanded(child: Align(alignment: Alignment.centerRight, child: pause))]),
-                ],
-              );
-            }
-            // Je Knopf höchstens die halbe Breite: Mit großer Schrift brechen die Texte um, statt überzulaufen.
-            return Row(
-              children: [
-                Flexible(child: Align(alignment: Alignment.centerLeft, child: karte)),
-                uebersicht,
-                Flexible(child: Align(alignment: Alignment.centerRight, child: pause)),
-              ],
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [links, Row(children: [uebersicht, const Spacer(), zeichen])],
             );
           }),
         ),

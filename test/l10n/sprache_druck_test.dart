@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/party/daten.dart';
+import 'package:mordakte/party/erzaehlerakte_druck.dart';
 import 'package:mordakte/party/kammer_laden.dart';
 import 'package:mordakte_core/mordakte_core.dart' show FallCode;
 import 'package:mordakte_core/party_druck.dart';
@@ -40,6 +41,23 @@ void main() {
         }
       }, timeout: const Timeout(Duration(minutes: 5)));
     }
+
+    test('Erzählerakte und langer Abend auf $kuerzel: kein deutscher Text, und die Akte passt auf ihre Seiten', () async {
+      sprache.value = kuerzel;
+      final d = await PartyDaten.laden(rootBundle, fall: 'schlosskeller');
+      for (final einfluss in [false, true]) {
+        final k = await erzaehlerakteKontext(d, einfluss: einfluss, rollen: d.kanon.besetzungJson['maxRollen'] as int);
+        final datei = await erzaehlerakteDatei(k!);
+        expect(datei.bytes, isNotEmpty);
+        final ziel = Platform.environment['DRUCK_ZIEL'];
+        if (ziel != null) File('$ziel/erzaehlerakte_$einfluss.pdf').writeAsBytesSync(datei.bytes);
+      }
+      for (final datei in ['party/schlosskeller/erzaehlerakte', 'welt/schlosskeller/vorspiel_morgen', 'welt/schlosskeller/erkundung', 'welt/schlosskeller/langfassung']) {
+        final j = jsonDecode(await inhalte(rootBundle).loadString('content/$datei.json')) as Map;
+        final text = jsonEncode({...j}..remove('hinweis')).replaceAll(RegExp('"(art|zustand|hinweis|name@de)":"[^"]*"'), '');
+        expect(RegExp('"[^"]*[äöüßÄÖÜ„][^"]*"').allMatches(text).map((m) => m[0]), isEmpty, reason: datei);
+      }
+    }, timeout: const Timeout(Duration(minutes: 2)));
 
     test('Kammerspiel auf $kuerzel: kein deutscher Text, und jede Personenzahl passt auf ihre Seiten', () async {
       sprache.value = kuerzel;

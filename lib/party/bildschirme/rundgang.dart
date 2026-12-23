@@ -10,6 +10,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../abend_karte.dart';
+import '../blatt_stimme.dart';
 import '../daten.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
@@ -142,7 +143,12 @@ class _RundgangBildschirmState extends State<RundgangBildschirm> {
           zaehler: _de.rundgang_station('${nr + 1}', '$n'),
         ),
         const SizedBox(height: MMass.s12),
-        RundgangVorlesen(key: ValueKey('rundgang-vorlesen-${teil.name}-$nr'), sitzung: s, text: text.vorlesen),
+        RundgangVorlesen(
+          key: ValueKey('rundgang-vorlesen-${teil.name}-$nr'),
+          sitzung: s,
+          text: text.vorlesen,
+          kennung: 'rundgang.${station.texte.firstWhere((t) => identical(t.$2, text)).$1.replaceAll('/', '.')}',
+        ),
       ],
     );
     return PartyFussHinweis(
@@ -268,10 +274,13 @@ class RundgangKarteBlatt extends StatelessWidget {
 /// Erzähler am Tisch, liegt der Text zugedeckt im Pult. Im Solo und ohne
 /// Erzähler steht er offen unter der Karte; ab dem Finale lesen alle.
 class RundgangVorlesen extends StatelessWidget {
-  const RundgangVorlesen({super.key, required this.sitzung, required this.text});
+  const RundgangVorlesen({super.key, required this.sitzung, required this.text, required this.kennung});
 
   final PartySitzung sitzung;
   final String text;
+
+  /// Kennung der Aufnahme dazu.
+  final String kennung;
 
   @override
   Widget build(BuildContext context) {
@@ -302,6 +311,7 @@ class RundgangVorlesen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(22, 30, 22, 20),
           child: MGanzeWorte(text, stil: MPapierSchrift.erzaehler, minimum: 14),
         ),
+        BlattStimme(akte: s.daten.fall, kennung: kennung, text: text, gleich: s.stimmeAn, onSchalten: (an) => s.stimmeAn = an),
         if (s.erzaehlerAmPult && erzaehltextOffen(s)) ...[
           const SizedBox(height: MMass.s12),
           ErzaehlerpultZudecken(sitzung: s),

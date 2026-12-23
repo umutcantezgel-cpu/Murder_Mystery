@@ -1510,5 +1510,9 @@
   "tipp_anklage": "{solo, select, ja{One of these four people did it. Look up what you have found in your notebook. If you get it wrong, you will still learn the whole truth at the end.} other{One of these four people did it. Look up what you have found in your notebook. If you get it wrong, you will still learn the whole truth at the end.}}",
   "tipp_schalter": "Hints for newcomers",
   "tipp_schalter_hinweis": "Small notes explain whatever comes up for the first time.",
-  "tipp_schalter_titel": "First time playing?"
+  "tipp_schalter_titel": "First time playing?",
+  "kostprobe_hoeren": "Listen to a taster",
+  "rechner_ruhig": "Less motion",
+  "rechner_ruhig_an": "Less motion is on",
+  "rechner_ruhig_aus": "Less motion is off"
 }

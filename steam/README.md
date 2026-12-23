@@ -53,6 +53,23 @@ Help?“ in Steamworks fragen, ob Mordakte zählt. Wegen der Fristen oben müsst
   ausschalten: Dort sähen alle die geheimen Rollen.
 - **Controller:** volle Unterstützung (Xbox). Vor dem Ankreuzen einmal mit einem echten Controller durchspielen.
 
+**Barrierefreiheit** ([Merkmale bei Steam](https://partner.steamgames.com/doc/accessibility_features), nach denen Leute im
+Shop filtern können). Ankreuzen, was wirklich stimmt:
+
+| Merkmal | Ankreuzen? | Warum |
+|---|---|---|
+| Save Anytime | ja | Jeder Schritt wird gespeichert, „Pause → Später weiterspielen“ geht überall. Online liegt der Stand beim Gastgeber. |
+| Custom Volume Controls | ja | Musik, Erzähler, Geräusche und Atmosphäre einzeln, im Profil und in der Pause |
+| Adjustable Text Size | ja | „Größe der Schrift und Karten“ von 85 bis 130 Prozent |
+| Camera Comfort | ja | „Weniger Bewegung“ kürzt Blenden und Fahrten und schaltet das Flackern ab. Wackelnde Kamera gibt es nicht. |
+| Keyboard Only, Mouse Only | ja | Beides trägt durch einen ganzen Abend |
+| Touch Only | ja | Dieselbe Bedienung wie am Handy; einmal am Steam Deck nachsehen |
+| Playable without Quick Time Events | ja | Es gibt keine |
+| Playable at Your Own Pace | ja | Die Rundenuhr erinnert nur und lässt sich anhalten |
+| Narrated Game Menus, Playable without Vision | nein | Knöpfe sind für Bildschirmleser beschriftet, mit einem echten hat es am PC aber noch niemand geprüft |
+| Color Alternatives, Contrast Controls, Captions, Subtitle Options | nein | Nicht einstellbar. Alles Gesprochene steht immer auch als Text da. |
+| Adjustable Difficulty, Stereo Sound, Surround Sound, Chat | nein | Gibt es nicht |
+
 | Bild in Steamworks | Datei in `bilder/` |
 |---|---|
 | Header Capsule | `header_920x430.png` |

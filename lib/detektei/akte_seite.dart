@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../abend/nachspiel_blatt.dart';
 import '../app/router.dart';
+import '../klang/kostprobe.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
@@ -190,6 +191,7 @@ class _Deckblatt extends StatelessWidget {
         Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.25)),
         const SizedBox(height: MMass.s16),
         AkteMarken(akte: akte),
+        KostprobeKnopf(akte: akte.id),
       ],
     );
     return LayoutBuilder(

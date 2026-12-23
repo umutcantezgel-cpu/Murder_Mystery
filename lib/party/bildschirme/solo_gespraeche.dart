@@ -79,7 +79,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
               children: [
                 if (_nummer == 0) ...[
                   const ErstHinweis(Ersthinweis.zuhoeren, solo: true, rand: EdgeInsets.only(top: 8, bottom: 20)),
-                  ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
+                  ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler, nebeneinander: true),
                   const SizedBox(height: 20),
                 ],
                 if (offen.isEmpty)
