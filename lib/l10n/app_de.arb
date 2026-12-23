@@ -5001,5 +5001,105 @@
         "type": "String"
       }
     }
+  },
+  "gastgeber_titel": "Ideen für euren Abend",
+  "@gastgeber_titel": {
+    "description": "Seite und Zettel einer Akte: Überschrift der Ideen für Gastgebende"
+  },
+  "gastgeber_zettel": "Essen, Deko, Kleidung und Musik passend zu dieser Akte, dazu ein Zeitplan zum Abhaken.",
+  "@gastgeber_zettel": {
+    "description": "Zettel auf der Seite der Akte"
+  },
+  "gastgeber_ansehen": "Ideen ansehen",
+  "@gastgeber_ansehen": {
+    "description": "Knopf auf dem Zettel"
+  },
+  "gastgeber_essen": "Essen und Trinken",
+  "@gastgeber_essen": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_deko": "Deko",
+  "@gastgeber_deko": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_kleidung": "Kleidung",
+  "@gastgeber_kleidung": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_klang": "Licht und Klang",
+  "@gastgeber_klang": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_einfach": "Wenn es schnell gehen soll",
+  "@gastgeber_einfach": {
+    "description": "Abschnitt der Ideen: die einfachste Fassung"
+  },
+  "gastgeber_plan": "Zeitplan",
+  "@gastgeber_plan": {
+    "description": "Abschnitt mit den Schritten vor dem Abend"
+  },
+  "gastgeber_plan_hinweis": "Tippt an, was erledigt ist. Dieses Gerät merkt es sich.",
+  "@gastgeber_plan_hinweis": {
+    "description": "Hinweis über dem Zeitplan"
+  },
+  "gastgeber_plan_wochen": "Zwei Wochen vorher",
+  "@gastgeber_plan_wochen": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_plan_tag": "Am Tag davor",
+  "@gastgeber_plan_tag": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_plan_stunde": "Eine Stunde vorher",
+  "@gastgeber_plan_stunde": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_plan_start": "Wenn alle da sind",
+  "@gastgeber_plan_start": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_schritt_einladen": "Gäste einladen und sagen, wann der Abend beginnt.",
+  "@gastgeber_schritt_einladen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_steckbriefe": "Steckbriefe verschicken, damit alle Zeit für ihr Kostüm haben.",
+  "@gastgeber_schritt_steckbriefe": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_fragen": "Nach Allergien und Essenswünschen fragen.",
+  "@gastgeber_schritt_fragen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_einkaufen": "Einkaufen und kochen, was über Nacht stehen darf.",
+  "@gastgeber_schritt_einkaufen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_geraete": "Handys und Tablets laden. Wer auf Papier spielt, druckt jetzt die Mappe aus.",
+  "@gastgeber_schritt_geraete": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_tisch": "Stühle so stellen, dass sich alle sehen.",
+  "@gastgeber_schritt_tisch": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_licht": "Licht dimmen, aber zum Lesen hell genug lassen.",
+  "@gastgeber_schritt_licht": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_strom": "Ladekabel, Stifte und Papier auf den Tisch legen.",
+  "@gastgeber_schritt_strom": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_essen": "Erst essen, dann ermitteln. Mit vollen Händen liest niemand seine Rolle.",
+  "@gastgeber_schritt_essen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_pause": "Sagt gleich am Anfang, dass jeder um eine Pause bitten darf.",
+  "@gastgeber_schritt_pause": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_drucken": "Alles als Blatt zum Ausdrucken",
+  "@gastgeber_drucken": {
+    "description": "Knopf: Ideen und Zeitplan als PDF"
   }
 }

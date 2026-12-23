@@ -1,0 +1,73 @@
+{
+ "format": "gastgeber/1",
+ "akte": "schlosskeller",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Ein Fest im Gewölbekeller, mit Leuten, die sich seit Jahren kennen. Es soll warm sein, laut sein und ein bisschen gruseln.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Buffet zum Teilen",
+     "text": "Jeder bringt mit, was es bei der eigenen Familie immer gibt. Börek, Kartoffelsalat, Dips und Brot passen alle auf einen Tisch."
+    },
+    {
+     "name": "Gespensterbrote",
+     "text": "Stecht kleine Gespenster aus Toastbrot aus und legt Käse darauf. Zwei Stückchen Olive sind die Augen."
+    },
+    {
+     "name": "Torte um Mitternacht",
+     "text": "Eine Torte gehört zu diesem Abend. Stellt sie so hin, dass alle sie sehen, und schneidet sie erst nach der Auflösung an."
+    },
+    {
+     "name": "Warmer Apfelsaft",
+     "text": "Mit Zimtstange und Orangenscheiben riecht bald der ganze Raum nach Winter."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Kellerlicht",
+     "text": "Viele kleine elektrische Kerzen ersetzen die Deckenlampe. Zum Lesen braucht trotzdem jeder genug Licht."
+    },
+    {
+     "name": "Spinnweben",
+     "text": "Zupft Watte ganz dünn auseinander und hängt sie in die Ecken. An rauen Wänden hält sie von allein."
+    },
+    {
+     "name": "Ein Ritter im Flur",
+     "text": "Besen, Jacke und ein Topf als Helm ergeben eine Rüstung. Stellt sie dorthin, wo niemand sie erwartet."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Warm und festlich",
+     "text": "Alle tragen, was sie zu einer Feier in einem kalten Keller anziehen würden. Schal und Mütze sind ausdrücklich erlaubt."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Kurz dunkel",
+     "text": "Beim Essen läuft leise Musik. Wenn in der Geschichte das Licht ausgeht, macht ihr eures auch für einen Moment aus."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Brot, Dips, Torte",
+     "text": "Brot, drei Dips und eine gekaufte Torte reichen völlig. Das Gruseln übernimmt die Geschichte."
+    }
+   ]
+  }
+ ]
+}

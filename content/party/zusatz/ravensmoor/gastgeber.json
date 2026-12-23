@@ -1,0 +1,73 @@
+{
+ "format": "gastgeber/1",
+ "akte": "ravensmoor",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Ein Dinner im Herrenhaus, draußen Gewitter und Moor. Heute sitzen alle gerade, auch wenn der Stuhl wackelt.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Kleine Sandwiches",
+     "text": "Gurke, Ei oder Käse, ohne Rinde und in Dreiecke geschnitten. Auf einem Kuchenständer wirken sie doppelt so vornehm."
+    },
+    {
+     "name": "Auflauf wie in England",
+     "text": "Hackfleisch oder Linsen liegen unter Kartoffelbrei, und oben wird alles goldbraun. Der Auflauf lässt sich gut am Vortag machen."
+    },
+    {
+     "name": "Moor im Glas",
+     "text": "Füllt Schokopudding in Gläser und streut zerbröselte dunkle Kekse darüber. Ein Blatt Minze steht darin wie ein einsamer Baum."
+    },
+    {
+     "name": "Tee aus der guten Kanne",
+     "text": "Holt die Kanne heraus, die sonst nur im Schrank steht. Wer nachschenkt, sagt dabei „Sehr wohl“."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Die lange Tafel",
+     "text": "Ein weißes Bettlaken ist ein Tischtuch, solange niemand etwas sagt. Stellt Namenskarten auf, am besten mit erfundenen Titeln."
+    },
+    {
+     "name": "Ahnengalerie",
+     "text": "Macht vorher von jedem Gast ein strenges Foto in Schwarz und Weiß. An der Wand wird daraus eine sehr alte Familie."
+    },
+    {
+     "name": "Raben",
+     "text": "Schneidet Raben aus schwarzer Pappe aus. Einer sitzt auf dem Regal, einer auf dem Spiegel, und einer schaut ins Bad."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Dunkel und feierlich",
+     "text": "Dunkle Kleider, Westen, Handschuhe und Spitze passen in das Haus. Ein Schultertuch macht aus jedem Pullover ein Abendkleid."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Regen und eine Uhr",
+     "text": "Sucht eine Aufnahme mit Regen und fernem Donner. Dazu eine Uhr, die laut tickt, und schon flüstern alle."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Tee und Haltung",
+     "text": "Tee, belegte Brote und gedämpftes Licht genügen. Den Rest macht die gerade Haltung."
+    }
+   ]
+  }
+ ]
+}

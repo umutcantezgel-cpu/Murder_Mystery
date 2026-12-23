@@ -9606,6 +9606,156 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Runde {nr}'**
   String pult_runde(String nr);
+
+  /// Seite und Zettel einer Akte: Überschrift der Ideen für Gastgebende
+  ///
+  /// In de, this message translates to:
+  /// **'Ideen für euren Abend'**
+  String get gastgeber_titel;
+
+  /// Zettel auf der Seite der Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Essen, Deko, Kleidung und Musik passend zu dieser Akte, dazu ein Zeitplan zum Abhaken.'**
+  String get gastgeber_zettel;
+
+  /// Knopf auf dem Zettel
+  ///
+  /// In de, this message translates to:
+  /// **'Ideen ansehen'**
+  String get gastgeber_ansehen;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Essen und Trinken'**
+  String get gastgeber_essen;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Deko'**
+  String get gastgeber_deko;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get gastgeber_kleidung;
+
+  /// Abschnitt der Ideen
+  ///
+  /// In de, this message translates to:
+  /// **'Licht und Klang'**
+  String get gastgeber_klang;
+
+  /// Abschnitt der Ideen: die einfachste Fassung
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn es schnell gehen soll'**
+  String get gastgeber_einfach;
+
+  /// Abschnitt mit den Schritten vor dem Abend
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitplan'**
+  String get gastgeber_plan;
+
+  /// Hinweis über dem Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Tippt an, was erledigt ist. Dieses Gerät merkt es sich.'**
+  String get gastgeber_plan_hinweis;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Wochen vorher'**
+  String get gastgeber_plan_wochen;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Am Tag davor'**
+  String get gastgeber_plan_tag;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stunde vorher'**
+  String get gastgeber_plan_stunde;
+
+  /// Zeitplan
+  ///
+  /// In de, this message translates to:
+  /// **'Wenn alle da sind'**
+  String get gastgeber_plan_start;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Gäste einladen und sagen, wann der Abend beginnt.'**
+  String get gastgeber_schritt_einladen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Steckbriefe verschicken, damit alle Zeit für ihr Kostüm haben.'**
+  String get gastgeber_schritt_steckbriefe;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Allergien und Essenswünschen fragen.'**
+  String get gastgeber_schritt_fragen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufen und kochen, was über Nacht stehen darf.'**
+  String get gastgeber_schritt_einkaufen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Handys und Tablets laden. Wer auf Papier spielt, druckt jetzt die Mappe aus.'**
+  String get gastgeber_schritt_geraete;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Stühle so stellen, dass sich alle sehen.'**
+  String get gastgeber_schritt_tisch;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Licht dimmen, aber zum Lesen hell genug lassen.'**
+  String get gastgeber_schritt_licht;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Ladekabel, Stifte und Papier auf den Tisch legen.'**
+  String get gastgeber_schritt_strom;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Erst essen, dann ermitteln. Mit vollen Händen liest niemand seine Rolle.'**
+  String get gastgeber_schritt_essen;
+
+  /// Zeitplan: Schritt
+  ///
+  /// In de, this message translates to:
+  /// **'Sagt gleich am Anfang, dass jeder um eine Pause bitten darf.'**
+  String get gastgeber_schritt_pause;
+
+  /// Knopf: Ideen und Zeitplan als PDF
+  ///
+  /// In de, this message translates to:
+  /// **'Alles als Blatt zum Ausdrucken'**
+  String get gastgeber_drucken;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -212,6 +212,9 @@ class MetaStore extends ChangeNotifier {
   final Set<String> _hinweise = {};
   final Map<String, String> _druckCodes = {};
 
+  // Zeitplan vor dem Abend je Akte (lib/detektei/gastgeber_seite.dart): erledigte Schritte.
+  final Map<String, Set<String>> _vorbereitet = {};
+
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
 
@@ -272,6 +275,9 @@ class MetaStore extends ChangeNotifier {
 
   /// Fall-Code der Druckmappe von [akte], solange kein neuer Fall gezogen wird.
   String? druckCode(String akte) => _druckCodes[akte];
+
+  /// Erledigte Schritte im Zeitplan der Akte [akte].
+  Set<String> vorbereitet(String akte) => Set.unmodifiable(_vorbereitet[akte] ?? const <String>{});
 
   /// Zeigt der nächste Abend Hinweise für Neulinge? Am Anfang ja, nach dem ersten gebuchten Abend nicht mehr.
   bool get hinweiseAn => _hinweiseAn;
@@ -340,6 +346,14 @@ class MetaStore extends ChangeNotifier {
     if (_druckCodes[akte] == code) return;
     _druckCodes[akte] = code;
     _put('druckcodes', jsonEncode(_druckCodes));
+  }
+
+  /// Hakt einen Schritt im Zeitplan der Akte [akte] ab oder nimmt den Haken weg.
+  void setzeVorbereitet(String akte, String schritt, bool fertig) {
+    final da = _vorbereitet.putIfAbsent(akte, () => {});
+    if (fertig ? !da.add(schritt) : !da.remove(schritt)) return;
+    _put('vorbereitung', jsonEncode({for (final e in _vorbereitet.entries) if (e.value.isNotEmpty) e.key: [...e.value]}));
+    notifyListeners();
   }
 
   /// Legt die Gästeliste der Akte [akte] ab; eine leere Liste löscht sie.
@@ -641,6 +655,7 @@ class MetaStore extends ChangeNotifier {
     _leseGaeste();
     _leseHinweise();
     _leseDruckCodes();
+    _leseVorbereitung();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -781,6 +796,18 @@ class MetaStore extends ChangeNotifier {
       _druckCodes.addAll((jsonDecode(raw) as Map).cast<String, String>());
     } catch (e) {
       debugPrint('Meta: Druckmappen nicht lesbar ($e)');
+    }
+  }
+
+  void _leseVorbereitung() {
+    try {
+      final raw = _get('vorbereitung');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        _vorbereitet[e.key as String] = {...(e.value as List).cast<String>()};
+      }
+    } catch (e) {
+      debugPrint('Meta: Zeitplan nicht lesbar ($e)');
     }
   }
 

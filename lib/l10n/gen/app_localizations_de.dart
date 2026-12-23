@@ -5614,4 +5614,91 @@ class LDe extends L {
   String pult_runde(String nr) {
     return 'Runde $nr';
   }
+
+  @override
+  String get gastgeber_titel => 'Ideen für euren Abend';
+
+  @override
+  String get gastgeber_zettel =>
+      'Essen, Deko, Kleidung und Musik passend zu dieser Akte, dazu ein Zeitplan zum Abhaken.';
+
+  @override
+  String get gastgeber_ansehen => 'Ideen ansehen';
+
+  @override
+  String get gastgeber_essen => 'Essen und Trinken';
+
+  @override
+  String get gastgeber_deko => 'Deko';
+
+  @override
+  String get gastgeber_kleidung => 'Kleidung';
+
+  @override
+  String get gastgeber_klang => 'Licht und Klang';
+
+  @override
+  String get gastgeber_einfach => 'Wenn es schnell gehen soll';
+
+  @override
+  String get gastgeber_plan => 'Zeitplan';
+
+  @override
+  String get gastgeber_plan_hinweis =>
+      'Tippt an, was erledigt ist. Dieses Gerät merkt es sich.';
+
+  @override
+  String get gastgeber_plan_wochen => 'Zwei Wochen vorher';
+
+  @override
+  String get gastgeber_plan_tag => 'Am Tag davor';
+
+  @override
+  String get gastgeber_plan_stunde => 'Eine Stunde vorher';
+
+  @override
+  String get gastgeber_plan_start => 'Wenn alle da sind';
+
+  @override
+  String get gastgeber_schritt_einladen =>
+      'Gäste einladen und sagen, wann der Abend beginnt.';
+
+  @override
+  String get gastgeber_schritt_steckbriefe =>
+      'Steckbriefe verschicken, damit alle Zeit für ihr Kostüm haben.';
+
+  @override
+  String get gastgeber_schritt_fragen =>
+      'Nach Allergien und Essenswünschen fragen.';
+
+  @override
+  String get gastgeber_schritt_einkaufen =>
+      'Einkaufen und kochen, was über Nacht stehen darf.';
+
+  @override
+  String get gastgeber_schritt_geraete =>
+      'Handys und Tablets laden. Wer auf Papier spielt, druckt jetzt die Mappe aus.';
+
+  @override
+  String get gastgeber_schritt_tisch =>
+      'Stühle so stellen, dass sich alle sehen.';
+
+  @override
+  String get gastgeber_schritt_licht =>
+      'Licht dimmen, aber zum Lesen hell genug lassen.';
+
+  @override
+  String get gastgeber_schritt_strom =>
+      'Ladekabel, Stifte und Papier auf den Tisch legen.';
+
+  @override
+  String get gastgeber_schritt_essen =>
+      'Erst essen, dann ermitteln. Mit vollen Händen liest niemand seine Rolle.';
+
+  @override
+  String get gastgeber_schritt_pause =>
+      'Sagt gleich am Anfang, dass jeder um eine Pause bitten darf.';
+
+  @override
+  String get gastgeber_drucken => 'Alles als Blatt zum Ausdrucken';
 }

@@ -1,0 +1,73 @@
+{
+ "format": "gastgeber/1",
+ "akte": "nachtexpress",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Ein Nachtzug von Wien nach Paris, eingeschneit in den Alpen. Wer zur Tür hereinkommt, steigt ein.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Suppe im Speisewagen",
+     "text": "Serviert Gulasch oder Kürbissuppe und füllt die Teller nur halb. Erfahrene Reisende wissen, warum."
+    },
+    {
+     "name": "Halt in den Alpen",
+     "text": "Käse, Brot, Birnen und Essiggurken kommen auf ein großes Brett. Davon kann jeder nehmen, ohne aufzustehen."
+    },
+    {
+     "name": "Strudel aus Wien",
+     "text": "Apfelstrudel gibt es fertig zum Aufbacken. Mit Vanillesoße fährt er erster Klasse."
+    },
+    {
+     "name": "Croissants aus Paris",
+     "text": "Hebt die Croissants bis nach der Auflösung auf. Dann seid ihr angekommen."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Fahrkarten",
+     "text": "Schreibt jedem Gast eine Fahrkarte mit Namen und Platz. An der Tür wird sie gelocht."
+    },
+    {
+     "name": "Das Abteil",
+     "text": "Stellt die Stühle in zwei Reihen, mit dem Tisch dazwischen. Ein Tuch am Fenster wird zum Vorhang."
+    },
+    {
+     "name": "Schneewehe",
+     "text": "Hängt Fäden mit kleinen Wattekugeln vor die Scheibe. So bleibt der Zug zuverlässig stecken."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Reisen mit Stil",
+     "text": "Hut, Weste, lange Kette und Handschuhe bringen euch in die Dreißigerjahre. Ein kleiner Koffer steht jedem."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Swing bis zum Schnee",
+     "text": "Im Speisewagen läuft leise alter Swing. Stellt ihn ab, sobald der Zug stehen bleibt."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Nur die Fahrkarten",
+     "text": "Fahrkarten sind schnell geschrieben und machen den ganzen Unterschied. Dazu Brot und Käse, und der Zug fährt ab."
+    }
+   ]
+  }
+ ]
+}
