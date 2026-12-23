@@ -42,7 +42,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (kulisse == 'wueste' && r.floor != 'stone') return WandStil.zelt;
   // Im Haus mit Garten ist nur der Keller gemauert; eine Halle mit Steinboden
   // ist tapeziert wie die anderen Zimmer.
-  if (kulisse == 'garten' && !_keller.hasMatch(r.id)) return WandStil.tapete;
+  if ((kulisse == 'garten' || kulisse == 'moor') && !_keller.hasMatch(r.id)) return WandStil.tapete;
   if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || kulisse == 'hoehe' || r.floor == 'stone') return WandStil.stein;
   return WandStil.tapete;
 }

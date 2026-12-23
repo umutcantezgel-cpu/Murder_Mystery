@@ -996,7 +996,7 @@ class MordakteGame extends Game with KeyboardEvents {
       'keller' => 'atmo_keller',
       'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
-      'garten' => 'atmo_regen',
+      'garten' || 'moor' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
       _ => switch (t.weather) {
@@ -1035,14 +1035,14 @@ class MordakteGame extends Game with KeyboardEvents {
     final (name, laut) = switch (boden) {
       'snow' => ('schritt_schnee', 0.35),
       _ when aussen && wetter == 'snow' => ('schritt_schnee', 0.35),
-      'grass' => ('schritt_schnee', 0.22),
+      'grass' => ('schritt_gras', 0.35),
       'gravel' when wetter == 'dust' => ('schritt_sand', 0.35),
       'gravel' || 'asphalt' => ('schritt_kies', 0.3),
       'parquet' || 'planks' => ('schritt_holz', 0.32),
-      'carpet' => ('schritt_holz', 0.14),
+      'carpet' => ('schritt_teppich', 0.32),
       _ => ('schritt_stein', 0.3),
     };
-    Klang.instanz.spiele(name, varianten: name == 'schritt_sand' ? 5 : 2, laut: laut, streuung: 0.07);
+    Klang.instanz.spiele(name, varianten: const {'schritt_sand', 'schritt_gras', 'schritt_teppich'}.contains(name) ? 5 : 2, laut: laut, streuung: 0.07);
   }
 
   WorldSnapshot? get _world => session.world.value;
@@ -2046,7 +2046,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'burg', 'schloss', 'gleis', 'hoehe'};
+  static const _nebelKulissen = {'garten', 'moor', 'burg', 'schloss', 'gleis', 'hoehe'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
@@ -2055,6 +2055,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final map = scene.map;
     final faellt = _weather?.faellt ?? false;
     scene.kulisse?.meer?.brandung(c, cull, t);
+    scene.kulisse?.moor?.leben(c, cull, t);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();
       c.clipPath(_freiluftWelt(scene));
