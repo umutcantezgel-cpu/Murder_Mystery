@@ -24,6 +24,8 @@ import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
+import '../einsatz/einsatz_seite.dart';
+import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
 import '../stil/tokens.dart';
 import '../tagesfall/tagesfall_seite.dart';
@@ -76,6 +78,11 @@ abstract final class Routes {
   /// Fall des Tages; mit `?tag=2027-01-31` ein verpasster Tag.
   static const tagesfall = '/tagesfall';
   static String tagesfallVon(String tag) => '/tagesfall?tag=$tag';
+
+  /// Nachteinsätze: Auswahl und ein einzelner Einsatz.
+  static const einsaetze = '/einsaetze';
+  static const einsatz = '/einsatz/:id';
+  static String einsatzVon(String id) => '/einsatz/$id';
 
   /// Einladungskarte zu einer Akte.
   static const einladung = '/akte/:id/einladung';
@@ -187,6 +194,17 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.start, AkteSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.einsaetze,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.detektei, const EinsaetzeSeite())),
+    ),
+    GoRoute(
+      path: Routes.einsatz,
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, EinsatzSeite(key: ValueKey(id), id: id));
       },
     ),
     GoRoute(

@@ -12024,6 +12024,396 @@ abstract class L {
   /// In de, this message translates to:
   /// **'So lässt es sich lesen.'**
   String get handgriff_tipp_scheibe_da;
+
+  /// Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachteinsätze'**
+  String get einsatz_titel;
+
+  /// Zwei Sätze unter dem Titel der Nachteinsätze.
+  ///
+  /// In de, this message translates to:
+  /// **'Manches findet man nur heraus, wenn alle schlafen. Allein hinein, ungesehen wieder hinaus.'**
+  String get einsatz_einleitung;
+
+  /// Der wievielte Einsatz in diesem Haus.
+  ///
+  /// In de, this message translates to:
+  /// **'{nummer}. Nacht'**
+  String einsatz_nacht(int nummer);
+
+  /// Hauptknopf vor einem Nachteinsatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Hineinschleichen'**
+  String get einsatz_beginnen;
+
+  /// Knopf: Einsatz wiederholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get einsatz_nochmal;
+
+  /// Knopf, der eine kurze Meldung im Einsatz schließt.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get einsatz_weiter;
+
+  /// Knopf zum nächsten Einsatz im selben Haus.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Nacht'**
+  String get einsatz_naechste;
+
+  /// Knopf zurück zur Auswahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Einsätze'**
+  String get einsatz_alle;
+
+  /// Knopf: laufenden Einsatz verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get einsatz_abbrechen;
+
+  /// Rückfrage beim Verlassen eines laufenden Einsatzes.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Einsatz abbrechen? Was du bis hierher getan hast, geht verloren.'**
+  String get einsatz_abbruch_frage;
+
+  /// Knopf: doch im Einsatz bleiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterschleichen'**
+  String get einsatz_dableiben;
+
+  /// Name des Ausgangs auf der Karte.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Weg hinaus'**
+  String get einsatz_ausgang;
+
+  /// Handlung am Ausgang, wenn alles erledigt ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinausschleichen'**
+  String get einsatz_hinaus;
+
+  /// Ziel, wenn alle Aufgaben erledigt sind.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles erledigt. Jetzt ungesehen hinaus.'**
+  String get einsatz_jetzt_hinaus;
+
+  /// Knopf: geduckt und leise gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ducken'**
+  String get einsatz_ducken;
+
+  /// Knopf: wieder aufrecht und schnell gehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufrecht'**
+  String get einsatz_aufrecht;
+
+  /// Knopf: eine Münze werfen, um einen Wächter wegzulocken.
+  ///
+  /// In de, this message translates to:
+  /// **'Münze werfen'**
+  String get einsatz_muenze;
+
+  /// Wie viele Münzen man noch hat.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =0{Keine Münzen mehr} =1{Eine Münze} other{{anzahl} Münzen}}'**
+  String einsatz_muenzen(int anzahl);
+
+  /// Hinweis zum Zielen mit der Münze.
+  ///
+  /// In de, this message translates to:
+  /// **'Lange auf den Boden drücken, um genau dorthin zu werfen.'**
+  String get einsatz_muenze_hilfe;
+
+  /// Handlung: Radio als Ablenkung.
+  ///
+  /// In de, this message translates to:
+  /// **'Radio anschalten'**
+  String get einsatz_radio;
+
+  /// Handlung: Fernseher als Ablenkung.
+  ///
+  /// In de, this message translates to:
+  /// **'Fernseher anschalten'**
+  String get einsatz_fernseher;
+
+  /// Handlung am Klavier als Ablenkung.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Taste drücken'**
+  String get einsatz_klavier;
+
+  /// Handlung an der Standuhr: Sie schlägt nach ein paar Sekunden.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Schlag stellen'**
+  String get einsatz_uhr;
+
+  /// Handlung: ein lautes Gerät abstellen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abstellen'**
+  String get einsatz_abstellen;
+
+  /// Handlung: mit dem Schlüssel öffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufschließen'**
+  String get einsatz_aufschliessen;
+
+  /// Handlung: ein Schloss von Hand öffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schloss öffnen'**
+  String get einsatz_schloss;
+
+  /// Handlung an einer verschlossenen Tür ohne Schlüssel.
+  ///
+  /// In de, this message translates to:
+  /// **'Rütteln'**
+  String get einsatz_ruetteln;
+
+  /// Meldung an einer verschlossenen Tür.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschlossen. Dafür braucht es einen Schlüssel.'**
+  String get einsatz_verschlossen;
+
+  /// Handlung an einer Lampe.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht an'**
+  String get einsatz_licht_an;
+
+  /// Handlung an einer Lampe.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get einsatz_licht_aus;
+
+  /// Handlung an einem Möbel.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get einsatz_oeffnen;
+
+  /// Handlung an einem Möbel.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get einsatz_schliessen;
+
+  /// Handlung an einem Möbel ohne Tür.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get einsatz_nachsehen;
+
+  /// Handlung: etwas an sich nehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitnehmen'**
+  String get einsatz_nehmen;
+
+  /// Handlung: etwas ablegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinlegen'**
+  String get einsatz_legen;
+
+  /// Handlung: etwas ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ansehen'**
+  String get einsatz_ansehen;
+
+  /// Aktuelles Ziel und der Raum, in dem es liegt.
+  ///
+  /// In de, this message translates to:
+  /// **'{ziel}  ·  {raum}'**
+  String einsatz_im_raum(String raum, String ziel);
+
+  /// Große Überschrift, wenn man gefasst wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'Erwischt'**
+  String get einsatz_erwischt;
+
+  /// Text nach dem Erwischtwerden.
+  ///
+  /// In de, this message translates to:
+  /// **'Man setzt dich vor die Tür. Was du in den Taschen hast, hat zum Glück niemand gesehen.'**
+  String get einsatz_erwischt_text;
+
+  /// Wie oft man noch hineindarf.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{Noch ein Versuch.} other{Noch {anzahl} Versuche.}}'**
+  String einsatz_versuche(int anzahl);
+
+  /// Große Überschrift, wenn man dreimal gefasst wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'Für heute ist Schluss'**
+  String get einsatz_gescheitert;
+
+  /// Text nach dem dritten Erwischtwerden.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt brennt im ganzen Haus Licht, und an jeder Tür steht jemand. Komm in einer anderen Nacht wieder.'**
+  String get einsatz_gescheitert_text;
+
+  /// Große Überschrift nach einem gelungenen Einsatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft'**
+  String get einsatz_geschafft;
+
+  /// Erster Stern.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand hat dich erkannt'**
+  String get einsatz_stern_ungesehen;
+
+  /// Zweiter Stern: unter der Zielzeit, etwa 4:30.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter {zeit}'**
+  String einsatz_stern_zeit(String zeit);
+
+  /// Dritter Stern.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Kleinigkeiten gefunden'**
+  String get einsatz_stern_funde;
+
+  /// Wie lange man gebraucht hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Zeit: {zeit}'**
+  String einsatz_deine_zeit(String zeit);
+
+  /// Beste eigene Zeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bestzeit {zeit}'**
+  String einsatz_bestzeit(String zeit);
+
+  /// Steht da, wenn man schneller war als je zuvor.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Bestzeit'**
+  String get einsatz_neue_bestzeit;
+
+  /// Über einem kleinen Fund.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleinigkeit {nummer} von {alle}'**
+  String einsatz_kleinigkeit(int alle, int nummer);
+
+  /// Stand der kleinen Funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleinigkeiten {nummer} von {alle}'**
+  String einsatz_kleinigkeiten(int alle, int nummer);
+
+  /// Vor dem Einsatz, wenn man im vorigen erkannt wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'In der letzten Nacht hat dich jemand gesehen. Das Haus passt heute besser auf.'**
+  String get einsatz_gewarnt;
+
+  /// Steht auf einem Einsatz, der noch nicht frei ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst die {nummer}. Nacht'**
+  String einsatz_verschlossen_bis(int nummer);
+
+  /// Gesammelte Sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl} von {alle} Sternen'**
+  String einsatz_sterne(int alle, int anzahl);
+
+  /// Überschrift der kurzen Anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'So bleibst du unsichtbar'**
+  String get einsatz_hilfe_titel;
+
+  /// Anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduckt hört dich niemand. Aufrecht bist du schnell, aber auf Holz und Kies laut.'**
+  String get einsatz_hilfe_ducken;
+
+  /// Anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Dunkeln sehen Wachen nur halb so weit. Lampen lassen sich löschen.'**
+  String get einsatz_hilfe_licht;
+
+  /// Anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Radio, Uhr oder eine geworfene Münze locken eine Wache fort.'**
+  String get einsatz_hilfe_laerm;
+
+  /// Anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Erkannt? Lauf um die Ecke und versteck dich. Erst wer eingeholt wird, ist erwischt.'**
+  String get einsatz_hilfe_flucht;
+
+  /// Während der Einsatz lädt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Haus wird dunkel …'**
+  String get einsatz_laedt;
+
+  /// Wenn das Laden scheitert.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Einsatz lässt sich gerade nicht öffnen.'**
+  String get einsatz_fehler;
+
+  /// Zustand der Wachen, für Bildschirmleser und Anzeige.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand ahnt etwas'**
+  String get einsatz_status_ruhig;
+
+  /// Zustand der Wachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Jemand sieht nach'**
+  String get einsatz_status_sucht;
+
+  /// Zustand der Wachen.
+  ///
+  /// In de, this message translates to:
+  /// **'Man ist dir auf den Fersen'**
+  String get einsatz_status_jagt;
+
+  /// Zustand: in einem Versteck.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Versteck'**
+  String get einsatz_status_versteckt;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -1,0 +1,1032 @@
+{
+ "haus": {
+  "titel": "Der Geist vom Wehrgang",
+  "text": "Jede Nacht um elf heult es auf der Burg. Die Gäste sind begeistert, nur ein kleiner Junge schläft nicht mehr. Drei Nächte auf der Spur eines Geistes, der Batterien braucht."
+ },
+ "einsaetze": [
+  {
+   "titel": "Huuuh",
+   "untertitel": "Finde heraus, womit der Geist heult",
+   "auftrag": [
+    "Leo ist sechs. Seit er mit seiner Familie auf der Burg Ferien macht, schläft er mit Skibrille, wegen des Geistes. Seine Schwester sagt, es gibt keine Geister. Leo sagt: „Dann beweis es.“",
+    "Sie hat dich gefragt. Das Heulen kommt vom Wehrgang, jede Nacht um elf, pünktlich. Geister sind selten pünktlich."
+   ],
+   "start": [
+    2.5,
+    9.5
+   ],
+   "ausgang": [
+    1.5,
+    9.5
+   ],
+   "zeit": 130,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_kastellan",
+     "name": "Der Kastellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      10.5,
+      6.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        6.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        7.5
+       ]
+      },
+      {
+       "ort": [
+        9.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        7.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_student",
+     "name": "Der Nachtwächter auf Probe",
+     "look": {
+      "coat": "#3c4a5a",
+      "skin": "#e8c7a8",
+      "hair": "#7a5a34",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkler Parka, Strickmütze",
+      "feature": "Bart, Kopfhörer um den Hals"
+     },
+     "start": [
+      20.5,
+      9.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "zinne",
+     "titel": "Such den Wehrgang ab",
+     "name": "Die dritte Zinne",
+     "ort": [
+      23.5,
+      1.5
+     ],
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Hinter der Zinne",
+       "auftrag": "Hier hat es geheult. Was liegt da?",
+       "grund": "stein",
+       "funde": [
+        {
+         "id": "kabel",
+         "was": "draht",
+         "x": 60,
+         "y": 60,
+         "name": "Ein schwarzes Kabel",
+         "text": "Es läuft an der Mauer entlang nach unten. Geister haben selten einen Stecker.",
+         "gross": 1.6,
+         "dreh": 20,
+         "farbe": "22242A"
+        },
+        {
+         "id": "schraube",
+         "was": "schraube",
+         "x": 30,
+         "y": 36,
+         "name": "Eine neue Schraube",
+         "text": "Glänzend, höchstens eine Woche alt. Die Mauer ist achthundert Jahre alt.",
+         "sicht": "lampe",
+         "gross": 1.1
+        }
+       ],
+       "dinge": [
+        {
+         "was": "laub",
+         "x": 58,
+         "y": 58,
+         "lose": true,
+         "ueber": "kabel",
+         "gross": 1.7
+        },
+        {
+         "was": "laub",
+         "x": 76,
+         "y": 30,
+         "gross": 1.3
+        },
+        {
+         "was": "feder",
+         "x": 22,
+         "y": 70,
+         "text": "Eine Taube. Sie wohnt hier und beschwert sich nie."
+        },
+        {
+         "was": "kiesel",
+         "x": 84,
+         "y": 76
+        },
+        {
+         "was": "kiesel",
+         "x": 44,
+         "y": 24
+        },
+        {
+         "was": "zweig",
+         "x": 48,
+         "y": 84
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "draht",
+     "farbe": "22242A",
+     "text": "Das Kabel verschwindet in einer Ritze und kommt innen wieder heraus. Es führt hinunter in den Turm. Du folgst ihm mit dem Finger, dann mit den Füßen."
+    },
+    {
+     "id": "kunibert",
+     "titel": "Folg dem Kabel zu Kunibert",
+     "name": "Die Rüstung Kunibert",
+     "ort": "ruestung",
+     "art": "handgriff",
+     "nach": [
+      "zinne"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Kuniberts Innenleben",
+       "auftrag": "Ein Ritter mit Kabelanschluss. Was steckt in ihm?",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "recorder",
+         "was": "tonband",
+         "x": 54,
+         "y": 62,
+         "name": "Ein Tonbandgerät",
+         "text": "Auf dem Band steht „Huuuh, lang“. Es gibt also auch ein kurzes.",
+         "gross": 1.6
+        },
+        {
+         "id": "uhr",
+         "was": "uhr",
+         "x": 26,
+         "y": 32,
+         "name": "Eine Zeitschaltuhr",
+         "text": "Eingestellt auf 23:00. Danach auf Pause bis morgen.",
+         "gross": 1.2
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 52,
+         "y": 60,
+         "lose": true,
+         "ueber": "recorder",
+         "gross": 1.9,
+         "farbe": "7A3A34"
+        },
+        {
+         "was": "spinnwebe",
+         "x": 82,
+         "y": 24,
+         "gross": 1.4
+        },
+        {
+         "was": "schraube",
+         "x": 80,
+         "y": 74
+        },
+        {
+         "was": "handschuh",
+         "x": 24,
+         "y": 76,
+         "gross": 1.2,
+         "text": "Aus Eisen, Größe L."
+        },
+        {
+         "was": "stulle",
+         "x": 82,
+         "y": 48,
+         "text": "Ein Wurstbrot. Kunibert isst nicht. Jemand anders schon."
+        }
+       ],
+       "grundfarbe": "5A6068"
+      }
+     ],
+     "was": "tonband",
+     "text": "Du drückst auf „Abspielen“, ganz kurz. „Hu“, sagt Kunibert. Das reicht als Beweis. Das Band lässt du ihm, sonst merkt es jemand."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "vitrine",
+     "was": "tonscherbe",
+     "name": "Eine Scherbe mit Preisschild",
+     "text": "„12. Jahrhundert“. Auf der Rückseite steht: „Nachbau, 9,90“. Wenigstens ist das Schild echt."
+    },
+    {
+     "id": "f2",
+     "ort": "waeschekorb",
+     "was": "kissen",
+     "name": "Ein Bettlaken mit zwei Löchern",
+     "text": "Für die Augen. Es ist ein Spannbettlaken. Der Geist hat Gummizug.",
+     "farbe": "EDEAE2"
+    },
+    {
+     "id": "f3",
+     "ort": "sicherungskasten",
+     "was": "zettel",
+     "name": "Eine Beschriftung",
+     "text": "„Licht. Küche. Heizung. HUUUH.“ Jemand hat seinem Geist eine eigene Sicherung gegönnt."
+    }
+   ],
+   "verstecke": {
+    "tonne": "Hinter der Tonne",
+    "brunnen": "Hinter dem Brunnen",
+    "bank_am_kamin": "Hinter der Bank",
+    "holztruhe": "In der Holztruhe"
+   },
+   "ende": {
+    "gut": "Leo hört sich alles an, sehr ernst, mit Skibrille. „Also gibt es keinen Geist“, sagt er. Dann denkt er nach. „Aber jemand steht jeden Abend im Dunkeln und stellt ihn an. Ist der nicht einsam?“",
+    "gesehen": "Am Morgen erzählen sich die Gäste von einer zweiten Gestalt im Hof. Leo ist zufrieden: Jetzt hat der Geist wenigstens Besuch. „Und wer stellt ihn an?“, fragt er. „Ist der nicht einsam?“"
+   },
+   "id": "gewoelbe_1",
+   "nr": 1
+  },
+  {
+   "titel": "Wer füttert Kunibert?",
+   "untertitel": "Finde heraus, wer den Geist jeden Abend anstellt",
+   "auftrag": [
+    "Leo hat eine Liste gemacht: der Kastellan, die Burgführerin, der Student. Alle drei haben einen Schlüssel zum Turm. Einer von ihnen isst Wurstbrote und schreibt „Huuuh“ mit drei u.",
+    "Sieh in der Speisekammer nach, wessen Brotdose da steht. Und hol dir einen Fingerabdruck von etwas, das nur der Geist anfasst."
+   ],
+   "start": [
+    2.5,
+    9.5
+   ],
+   "ausgang": [
+    1.5,
+    9.5
+   ],
+   "zeit": 125,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_kastellan",
+     "name": "Der Kastellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      12.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ]
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        18.5,
+        14.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_fuehrerin",
+     "name": "Die Burgführerin",
+     "look": {
+      "coat": "#7a2f3a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Rote Fleecejacke mit Burgwappen, Jeans",
+      "feature": "Lockenkopf, Umhängeschild"
+     },
+     "start": [
+      12.5,
+      7.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        7.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_student",
+     "name": "Der Nachtwächter auf Probe",
+     "look": {
+      "coat": "#3c4a5a",
+      "skin": "#e8c7a8",
+      "hair": "#7a5a34",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Dunkler Parka, Strickmütze",
+      "feature": "Bart, Kopfhörer um den Hals"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "eichentuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "gw2_eiche",
+      "titel": "Die Eichentür",
+      "auftrag": "Achthundert Jahre Eiche, ein Schloss aus dem Baumarkt.",
+      "stifte": 3,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Verschlossen. Dahinter riecht es nach Torte."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "dose",
+     "titel": "Finde die Brotdose",
+     "name": "Das Regal neben der Eisentür",
+     "ort": "regal_rechts",
+     "art": "ansehen",
+     "was": "blechdose",
+     "text": "Eine Blechdose mit Burgwappen. Innen steht auf Klebeband: „Vati, bitte auch mal Gemüse. Deine Kleine.“ Du stellst dir den Kastellan mit einer Möhre vor."
+    },
+    {
+     "id": "abdruck",
+     "titel": "Nimm einen Abdruck vom Sicherungskasten",
+     "name": "Der Sicherungskasten",
+     "ort": "sicherungskasten",
+     "art": "handgriff",
+     "nach": [
+      "dose"
+     ],
+     "szenen": [
+      {
+       "handgriff": "abdruck",
+       "id": "gw2_abdruck",
+       "titel": "Der Schalter „Huuuh“",
+       "auftrag": "Stäub ihn ein und nimm den klaren Abdruck ab.",
+       "frage": "Wer drückt jeden Abend auf „Huuuh“?",
+       "ding": "tuerklinke",
+       "grund": "metall",
+       "abdruecke": [
+        {
+         "id": "daumen",
+         "x": 50,
+         "y": 46,
+         "person": "gw_kastellan",
+         "name": "Daumen auf dem Schalter",
+         "text": "Der Kastellan. Der Mann, der tagsüber sagt, er glaube nicht an Geister."
+        },
+        {
+         "id": "wisch",
+         "x": 24,
+         "y": 60,
+         "verwischt": true,
+         "noetig": false
+        }
+       ],
+       "kartei": [
+        {
+         "id": "gw_kastellan",
+         "name": "Der Kastellan",
+         "text": "Von seiner Kaffeetasse"
+        },
+        {
+         "id": "gw_fuehrerin",
+         "name": "Die Burgführerin",
+         "text": "Von einer Eintrittskarte"
+        },
+        {
+         "id": "gw_student",
+         "name": "Der Student",
+         "text": "Von seinem Kopfhörer"
+        }
+       ]
+      }
+     ],
+     "was": "fingerabdruck",
+     "text": "Der Kastellan also. Er geht jeden Abend um elf allein durch den kalten Turm, drückt auf „Huuuh“ und isst neben Kunibert ein Wurstbrot."
+    },
+    {
+     "id": "brief",
+     "titel": "Find den Grund, unter der Festtafel",
+     "name": "Die Kiste unter der Festtafel",
+     "ort": "tafel_nord_10",
+     "art": "handgriff",
+     "nach": [
+      "abdruck"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "gw2_brief",
+       "titel": "Ein zerknüllter Brief",
+       "auftrag": "Er wollte ihn wegwerfen. Leg ihn zusammen.",
+       "schrift": "maschine",
+       "format": "hoch",
+       "teile": 9,
+       "text": "Sehr geehrter Herr Kastellan,\nim Winter kommen zu wenige Gäste.\nWir schließen die Burg im März.\nEs sei denn, Ihnen fällt\netwas ein, das die Leute lockt.",
+       "stellen": [
+        {
+         "id": "maerz",
+         "worte": "Wir schließen die Burg im März",
+         "name": "Der Grund",
+         "text": "Seit einer Woche heult es. Seit einer Woche ist die Burg ausgebucht."
+        }
+       ],
+       "frage": "Warum braucht die Burg einen Geist? Tippe es an."
+      }
+     ],
+     "was": "brief",
+     "text": "Er hat keinen Streich gespielt. Er hat eine Burg gerettet, mit einem Tonband und einem Spannbettlaken.",
+     "wahl": {
+      "frage": "Was sagst du Leo?",
+      "optionen": [
+       {
+        "id": "gw_wahrheit",
+        "text": "Die Wahrheit. Er kann ein Geheimnis behalten.",
+        "folge": "Leo schweigt sehr lange. Dann nimmt er zum ersten Mal die Skibrille ab. „Darf ich mithelfen? Ich kann ihm Löcher in den Bauch fragen.“"
+       },
+       {
+        "id": "gw_netter",
+        "text": "Dass es ein netter Geist ist",
+        "folge": "Leo nickt. „Das habe ich mir gedacht“, sagt er. „Böse Geister essen keine Wurstbrote.“"
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "regal_links",
+     "was": "torte",
+     "name": "Die Torte, bewacht von einem Zettel",
+     "text": "„Ich bin gezählt worden. Alle zwölf Stücke.“ Es sind elf. Der Zettel stammt vom Täter."
+    },
+    {
+     "id": "f2",
+     "ort": "tiefkuehltruhe",
+     "was": "eis",
+     "name": "Ein Schneeball vom letzten Winter",
+     "text": "In einer Dose, mit Datum. „Für die Kleine, falls es nicht mehr schneit.“"
+    },
+    {
+     "id": "f3",
+     "ort": "kartoffelkisten_1",
+     "was": "wurzel",
+     "name": "Eine Kartoffel mit Gesicht",
+     "text": "Jemand hat ihr einen Hut aus Alufolie gemacht. Sie heißt laut Schild „Kunibert II.“"
+    }
+   ],
+   "verstecke": {
+    "tonne": "Hinter der Tonne",
+    "ruestung": "Hinter Kunibert",
+    "brunnen": "Hinter dem Brunnen",
+    "bank_am_kamin": "Hinter der Bank",
+    "holztruhe": "In der Holztruhe"
+   },
+   "ende": {
+    "gut": "Der Kastellan findet am nächsten Abend neben Kunibert eine geschälte Möhre und einen Zettel in Kinderschrift: „Huuuh schreibt man mit drei u. Das ist richtig so.“ Er liest ihn zweimal und setzt sich erst einmal hin.",
+    "gesehen": "Der Kastellan hat dich gesehen, aber er hat dich nicht verraten. Er konnte schlecht erklären, was er selbst dort wollte. Am nächsten Abend liegt neben Kunibert eine geschälte Möhre. Er isst sie auf."
+   },
+   "id": "gewoelbe_2",
+   "nr": 2
+  },
+  {
+   "titel": "Die große Geisternacht",
+   "untertitel": "Mach den Geist so gut, dass niemand die Burg schließt",
+   "auftrag": [
+    "Morgen kommt die Dame von der Verwaltung. Sie will selbst hören, ob es hier spukt. Und ausgerechnet heute ist Kuniberts Tonband gerissen. Der Kastellan weiß es noch nicht.",
+    "Leo hat einen Plan gezeichnet, mit vier Farben. Neues Band, eine Laterne auf den Wehrgang, das Laken an die Leine. Alles, bevor der Kastellan um elf auf den Knopf drückt."
+   ],
+   "start": [
+    2.5,
+    9.5
+   ],
+   "ausgang": [
+    1.5,
+    9.5
+   ],
+   "zeit": 180,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_kastellan",
+     "name": "Der Kastellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      18.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        18.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ]
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        7.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        13.5,
+        6.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        18.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.1,
+     "wenn": "!gw_wahrheit"
+    },
+    {
+     "id": "w_kastellan2",
+     "name": "Der Kastellan",
+     "look": {
+      "coat": "#4a3a2c",
+      "skin": "#e3bfa2",
+      "hair": "#cfc8bb",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Brauner Lodenmantel mit Hirschhornknöpfen, grüner Schal",
+      "feature": "Weißer Schnauzbart, großer Schlüsselbund"
+     },
+     "start": [
+      12.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 9,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 6,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ],
+       "pause": 2
+      },
+      {
+       "ort": [
+        18.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        13.5
+       ]
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "gw_wahrheit"
+    },
+    {
+     "id": "w_fuehrerin",
+     "name": "Die Burgführerin",
+     "look": {
+      "coat": "#7a2f3a",
+      "skin": "#c98f68",
+      "hair": "#2a1c18",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Rote Fleecejacke mit Burgwappen, Jeans",
+      "feature": "Lockenkopf, Umhängeschild"
+     },
+     "start": [
+      8.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        6.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 1.0
+    },
+    {
+     "id": "w_dame",
+     "name": "Die Dame von der Verwaltung",
+     "look": {
+      "coat": "#5a5666",
+      "skin": "#edd0b4",
+      "hair": "#3a3a42",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Grauer Hosenanzug, Klemmbrett",
+      "feature": "Strenger Kurzhaarschnitt, Brille"
+     },
+     "start": [
+      8.5,
+      13.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        8.5,
+        13.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        13.5,
+        20.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "band",
+     "titel": "Hol ein neues Band aus der Speisekammer",
+     "name": "Das Regal mit der Torte",
+     "ort": "regal_links",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Hinter der Torte",
+       "auftrag": "Nicht naschen. Das Ersatzband ist irgendwo hier.",
+       "grund": "dielen",
+       "funde": [
+        {
+         "id": "band",
+         "was": "tonband",
+         "x": 70,
+         "y": 58,
+         "name": "„Huuuh, extra lang“",
+         "text": "Er hat es sich aufgehoben, für besondere Anlässe.",
+         "gross": 1.4,
+         "dreh": 12
+        }
+       ],
+       "dinge": [
+        {
+         "was": "torte",
+         "x": 68,
+         "y": 56,
+         "lose": true,
+         "ueber": "band",
+         "gross": 2.0
+        },
+        {
+         "was": "loeffel",
+         "x": 28,
+         "y": 70,
+         "dreh": 40
+        },
+        {
+         "was": "teller",
+         "x": 26,
+         "y": 34,
+         "gross": 1.2
+        },
+        {
+         "was": "kruemel",
+         "x": 46,
+         "y": 80
+        },
+        {
+         "was": "kruemel",
+         "x": 40,
+         "y": 60
+        },
+        {
+         "was": "einmachglas",
+         "x": 86,
+         "y": 26
+        }
+       ]
+      }
+     ],
+     "was": "tonband",
+     "text": "Extra lang. Du nimmst dir einen Krümel als Finderlohn. Nur einen."
+    },
+    {
+     "id": "einlegen",
+     "titel": "Leg das Band in Kunibert ein",
+     "name": "Die Rüstung Kunibert",
+     "ort": "ruestung",
+     "art": "handgriff",
+     "nach": [
+      "band"
+     ],
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "gw3_band",
+       "titel": "Kuniberts Anleitung",
+       "auftrag": "Bring die Schritte in die richtige Reihenfolge.",
+       "text": [
+        "Der Kastellan hat sich eine Anleitung geschrieben und dann die Zettel fallen lassen."
+       ],
+       "teile": [
+        "Visier hoch, sonst klemmt der Arm",
+        "Altes Band herausnehmen",
+        "Neues Band einlegen, Glanz nach unten",
+        "Zurückspulen bis zum Anfang",
+        "Visier zu und um Entschuldigung bitten"
+       ],
+       "hilfen": [
+        "Ohne offenes Visier geht gar nichts.",
+        "Die Entschuldigung kommt zuletzt."
+       ]
+      }
+     ],
+     "was": "zahnrad",
+     "text": "Es klickt, es surrt. „Entschuldige“, flüsterst du, denn so steht es in der Anleitung. Kunibert nimmt es hin wie ein Ritter."
+    },
+    {
+     "id": "laterne",
+     "titel": "Stell die Laterne auf den Wehrgang",
+     "name": "Die dritte Zinne",
+     "ort": [
+      23.5,
+      1.5
+     ],
+     "art": "legen",
+     "nach": [
+      "einlegen"
+     ],
+     "was": "lampe",
+     "text": "Du ziehst das Laken über die Laterne und hängst alles an die Leine. Es leuchtet von innen und weht. Du weißt genau, was es ist. Trotzdem gehst du etwas schneller weg."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "vitrine",
+     "was": "karte",
+     "name": "Leos Plan, zweite Fassung",
+     "text": "Vier Farben, ein Pfeil, ein Ritter mit Möhre. In der Ecke: „Streng geheim, bitte nicht vor Mama.“"
+    },
+    {
+     "id": "f2",
+     "ort": "tiefkuehltruhe",
+     "was": "eisbecher",
+     "name": "Eis für den Geist",
+     "text": "Der Kastellan hat ihm eine Portion hingestellt. Vielleicht glaubt er doch ein bisschen daran."
+    },
+    {
+     "id": "f3",
+     "ort": "waeschekorb",
+     "was": "socken",
+     "name": "Eine Kindersocke mit Gespenstern",
+     "text": "Leo trägt seit gestern wieder normale Schlafsachen. Er hat sogar Socken mit Gespenstern verlangt.",
+     "farbe": "6E8FB8"
+    }
+   ],
+   "verstecke": {
+    "tonne": "Hinter der Tonne",
+    "brunnen": "Hinter dem Brunnen",
+    "bank_am_kamin": "Hinter der Bank",
+    "holztruhe": "In der Holztruhe"
+   },
+   "ende": {
+    "gut": "Elf Uhr. Es heult, extra lang. Über dem Wehrgang schwebt etwas Weißes. Die Dame von der Verwaltung lässt ihr Klemmbrett fallen, und neben ihr sagt ein kleiner Junge ohne Skibrille: „Keine Angst. Der ist nett.“ Die Burg bleibt offen.",
+    "gesehen": "Elf Uhr. Es heult, extra lang. Die Dame von der Verwaltung schreibt auf ihr Klemmbrett: „Mindestens zwei Geister, einer davon im Mantel.“ Sie unterstreicht es. Die Burg bleibt offen."
+   },
+   "id": "gewoelbe_3",
+   "nr": 3
+  }
+ ]
+}

@@ -1,0 +1,1092 @@
+{
+ "haus": {
+  "titel": "Eine Tomate namens Kurt",
+  "text": "Mina ist sieben und hat genau eine Tomate. Am Abend vor dem Wettbewerb ist sie weg. Drei Nächte zwischen Hecken, Igeln und Leuten, die heimlich gießen."
+ },
+ "einsaetze": [
+  {
+   "titel": "Kurt ist weg",
+   "untertitel": "Finde einen Blumentopf mit einer einzigen Tomate",
+   "auftrag": [
+    "Morgen ist Tomatenwettbewerb. Mina hat eine Pflanze, und an der Pflanze hängt eine Tomate. Sie heißt Kurt. Kurt ist so groß wie eine Murmel, und seit heute Abend ist er mitsamt dem Topf verschwunden.",
+    "Die Erwachsenen sagen: „Morgen suchen wir ihn.“ Morgen um zehn wird gewogen. Nachts darf niemand in die Anlage, wegen der Igel und wegen Paragraf neun."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "vereinstor",
+   "zeit": 350,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_wart",
+     "name": "Der Nachtwart",
+     "look": {
+      "coat": "#4a5a3a",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Olivgrüne Weste mit vielen Taschen, kariertes Hemd",
+      "feature": "Schnauzbart, Trillerpfeife"
+     },
+     "start": [
+      14.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_igel",
+     "name": "Die Igelzählerin",
+     "look": {
+      "coat": "#6a5a7a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "small",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Strickjacke, Gummistiefel",
+      "feature": "Dutt, Stirnlampe"
+     },
+     "start": [
+      10.5,
+      22.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        9.5,
+        19.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        19.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.9
+    },
+    {
+     "id": "w_jung",
+     "name": "Der Sohn des Nachtwarts",
+     "look": {
+      "coat": "#3a6a7a",
+      "skin": "#e8c7a8",
+      "hair": "#a85a2a",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Blauer Kapuzenpulli, kurze Hose",
+      "feature": "Sommersprossen, Kopfhörer"
+     },
+     "start": [
+      7.5,
+      5.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "ost",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "platz",
+     "titel": "Sieh dir Kurts Platz an",
+     "name": "Kurts Platz am Gartentisch",
+     "ort": "walters_tisch",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Wo Kurt stand",
+       "auftrag": "Ein runder Fleck ohne Tau. Was liegt daneben?",
+       "grund": "gras",
+       "funde": [
+        {
+         "id": "ring",
+         "was": "staubrand",
+         "x": 48,
+         "y": 50,
+         "name": "Der Abdruck vom Topf",
+         "text": "Hier stand er. Der Topf ist gehoben worden, nicht gezogen. Vorsichtig.",
+         "gross": 1.5
+        },
+        {
+         "id": "faden",
+         "was": "faden",
+         "x": 72,
+         "y": 66,
+         "name": "Ein Faden aus Frottee",
+         "text": "Hellbraun, vom Bademantel. Wer klaut im Bademantel?",
+         "sicht": "lupe",
+         "gross": 1.2,
+         "farbe": "B08A54"
+        },
+        {
+         "id": "schuh",
+         "was": "schleifspur",
+         "x": 26,
+         "y": 72,
+         "name": "Eine Pantoffelspur",
+         "text": "Sie führt zum Nebenweg und von dort zum Gewächshaus.",
+         "sicht": "lampe",
+         "gross": 1.3
+        }
+       ],
+       "dinge": [
+        {
+         "was": "blatt",
+         "x": 48,
+         "y": 48,
+         "lose": true,
+         "ueber": "ring",
+         "gross": 1.5
+        },
+        {
+         "was": "blatt",
+         "x": 82,
+         "y": 28
+        },
+        {
+         "was": "kiesel",
+         "x": 20,
+         "y": 30
+        },
+        {
+         "was": "pflanzschild",
+         "x": 58,
+         "y": 24,
+         "text": "„Kurt. Bitte grüßen.“"
+        },
+        {
+         "was": "laub",
+         "x": 84,
+         "y": 82
+        },
+        {
+         "was": "giesskanne",
+         "x": 30,
+         "y": 26,
+         "gross": 0.9
+        }
+       ],
+       "licht": "dunkel"
+      }
+     ],
+     "was": "pflanzschild",
+     "text": "Kein Dieb trägt Pantoffeln. Jedenfalls kein guter. Du folgst der Spur zum Gewächshaus."
+    },
+    {
+     "id": "haus",
+     "titel": "Such Kurt im Gewächshaus",
+     "name": "Der leere Platz im Gewächshaus",
+     "ort": "zwergenplatz",
+     "art": "handgriff",
+     "nach": [
+      "platz"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Zwischen lauter Riesen",
+       "auftrag": "Eine Murmel unter Melonen. Wo ist Kurt?",
+       "grund": "erde",
+       "funde": [
+        {
+         "id": "kurt",
+         "was": "tomate",
+         "x": 60,
+         "y": 58,
+         "name": "Kurt",
+         "text": "Rund, rot, wohlauf. Jemand hat ihm einen Schal aus Vlies umgelegt.",
+         "gross": 0.8
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tuch",
+         "x": 60,
+         "y": 60,
+         "lose": true,
+         "ueber": "kurt",
+         "gross": 1.6,
+         "farbe": "E6E2D4"
+        },
+        {
+         "was": "tomate",
+         "x": 26,
+         "y": 36,
+         "gross": 1.9,
+         "text": "Harald. 640 Gramm. Er weiß es."
+        },
+        {
+         "was": "tomate",
+         "x": 82,
+         "y": 34,
+         "gross": 1.8,
+         "dreh": 20,
+         "text": "Inge. 710 Gramm. Sie sagt nichts."
+        },
+        {
+         "was": "blumentopf",
+         "x": 30,
+         "y": 76,
+         "gross": 1.2
+        },
+        {
+         "was": "pflanzschild",
+         "x": 84,
+         "y": 74
+        },
+        {
+         "was": "blatt",
+         "x": 48,
+         "y": 22
+        }
+       ]
+      }
+     ],
+     "was": "tomate",
+     "farbe": "D23B2A",
+     "text": "An seinem Topf steckt ein Zettel: „Heute Nacht vier Grad. Zu kalt für ihn. Bringe ihn morgen zurück.“ Keine Unterschrift. Kurt ist nicht gestohlen worden. Kurt ist zugedeckt worden."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "zwergenregal",
+     "was": "gartenzwerg",
+     "name": "Ein Gartenzwerg mit Aktenzeichen",
+     "text": "„Beschlagnahmt, 3 cm zu groß.“ Jemand hat ihm eine Decke gegeben. Hier werden viele Dinge zugedeckt."
+    },
+    {
+     "id": "f2",
+     "ort": "vorratsregal",
+     "was": "einmachglas",
+     "name": "Ein Glas mit der Aufschrift „Mut“",
+     "text": "Es sind Gurken. Sehr saure.",
+     "farbe": "6A8A3A"
+    },
+    {
+     "id": "f3",
+     "ort": "spatenstaender",
+     "was": "spaten",
+     "name": "Ein Kinderspaten",
+     "text": "Auf dem Griff kleben Sterne, einer für jede Woche, in der Kurt gewachsen ist. Es sind elf."
+    }
+   ],
+   "verstecke": {
+    "altes_auto": "Hinter dem alten Auto",
+    "heimsofa": "Hinter dem Sofa",
+    "rosenbank": "Hinter der Rosenbank",
+    "wegbusch": "Hinter dem Busch",
+    "pflanztisch": "Unter dem Pflanztisch",
+    "rasenmaeher": "Hinter dem Rasenmäher",
+    "regentonne": "Hinter der Regentonne",
+    "blaue_plane": "Unter der blauen Plane",
+    "birnbaum": "Hinter dem Birnbaum",
+    "hecke_7": "In der Hecke",
+    "dusche": "In der Dusche"
+   },
+   "ende": {
+    "gut": "Mina liest den Zettel zweimal. „Ein Bademantel“, sagt sie. „Und Pantoffeln.“ Sie denkt an alle Leute, die sie kennt, und stellt sie sich im Bademantel vor. Bei einem hört sie auf zu lachen. „Der? Der mag uns doch gar nicht.“",
+    "gesehen": "Im Schaukasten hängt am Morgen: „Paragraf neun gilt für alle, auch für Schatten.“ Mina liest lieber den anderen Zettel. „Ein Bademantel“, sagt sie. „Und Pantoffeln. Wer war das nur?“"
+   },
+   "id": "abendfrieden_1",
+   "nr": 1
+  },
+  {
+   "titel": "Wer nachts gießt",
+   "untertitel": "Finde heraus, wer sich heimlich um alles kümmert",
+   "auftrag": [
+    "Der Wettbewerb ist wegen Regen verschoben, und Mina hat sich umgehört. In jedem Garten ist nachts etwas passiert: Gurken angebunden, Zwerge zugedeckt, Rosen gegossen. Niemand will es gewesen sein. Alle haben sich heimlich gefreut.",
+    "Die Gießkanne im Rosengarten ist voller Fingerabdrücke. Und in den Protokollen steht vielleicht, wer nachts nicht schlafen kann."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "vereinstor",
+   "zeit": 200,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_wart",
+     "name": "Der Nachtwart",
+     "look": {
+      "coat": "#4a5a3a",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Olivgrüne Weste mit vielen Taschen, kariertes Hemd",
+      "feature": "Schnauzbart, Trillerpfeife"
+     },
+     "start": [
+      24.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_igel",
+     "name": "Die Igelzählerin",
+     "look": {
+      "coat": "#6a5a7a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "small",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Strickjacke, Gummistiefel",
+      "feature": "Dutt, Stirnlampe"
+     },
+     "start": [
+      20.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        18.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        18.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_jung",
+     "name": "Der Sohn des Nachtwarts",
+     "look": {
+      "coat": "#3a6a7a",
+      "skin": "#e8c7a8",
+      "hair": "#a85a2a",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Blauer Kapuzenpulli, kurze Hose",
+      "feature": "Sommersprossen, Kopfhörer"
+     },
+     "start": [
+      7.5,
+      13.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "kanne",
+     "titel": "Nimm einen Abdruck von der Gießkanne",
+     "name": "Die Gießkanne bei den Rosen",
+     "ort": "rosenkuebel",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "abdruck",
+       "id": "ab2_kanne",
+       "titel": "Die Gießkanne",
+       "auftrag": "Stäub den Griff ein und nimm den klaren Abdruck ab.",
+       "frage": "Wer hat nachts die Rosen gegossen?",
+       "ding": "giesskanne",
+       "grund": "gras",
+       "abdruecke": [
+        {
+         "id": "griff",
+         "x": 52,
+         "y": 44,
+         "person": "ab_nachbar",
+         "name": "Zeigefinger am Griff",
+         "text": "Der Mann aus dem Eckgarten. Der, der jeden Brief mit „Mit gerade noch freundlichen Grüßen“ unterschreibt."
+        },
+        {
+         "id": "wisch",
+         "x": 30,
+         "y": 66,
+         "verwischt": true,
+         "noetig": false
+        }
+       ],
+       "kartei": [
+        {
+         "id": "ab_wart",
+         "name": "Der Nachtwart",
+         "text": "Von seiner Trillerpfeife"
+        },
+        {
+         "id": "ab_nachbar",
+         "name": "Der Mann aus dem Eckgarten",
+         "text": "Von einem Beschwerdebrief"
+        },
+        {
+         "id": "ab_igel",
+         "name": "Die Igelzählerin",
+         "text": "Von ihrer Zählkarte"
+        }
+       ]
+      }
+     ],
+     "was": "giesskanne",
+     "text": "Ausgerechnet er. Er hat in diesem Jahr vierzehn Beschwerden geschrieben, drei davon über Minas Lachen."
+    },
+    {
+     "id": "protokoll",
+     "titel": "Lies das Protokoll im Vereinsheim",
+     "name": "Das Regal mit Protokollen",
+     "ort": "ordnerregal",
+     "art": "handgriff",
+     "nach": [
+      "kanne"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "ab2_protokoll",
+       "titel": "Eine herausgerissene Seite",
+       "auftrag": "Jemand wollte nicht, dass das im Ordner steht.",
+       "schrift": "maschine",
+       "format": "hoch",
+       "teile": 9,
+       "text": "Antrag Nummer 15.\nIch schlafe schlecht, seit meine\nFrau nicht mehr da ist. Sie hat\nabends immer alles gegossen.\nIch könnte das übernehmen.\nZurückgezogen.",
+       "stellen": [
+        {
+         "id": "uebernehmen",
+         "worte": "Ich könnte das übernehmen",
+         "name": "Der einzige Antrag ohne Beschwerde",
+         "text": "Er hat ihn zurückgezogen, bevor ihn jemand lesen konnte. Und es dann trotzdem getan."
+        }
+       ],
+       "frage": "Was wollte er eigentlich? Tippe es an."
+      }
+     ],
+     "was": "papiere",
+     "text": "Vierzehn Beschwerden und ein Antrag. Du heftest die Seite dorthin zurück, wo sie hingehört, zwischen Zaunhöhe und Mülltonnen.",
+     "wahl": {
+      "frage": "Was machst du damit?",
+      "optionen": [
+       {
+        "id": "ab_danke",
+        "text": "Ihm einen Dankeszettel an die Kanne hängen",
+        "folge": "„Danke. Kurt geht es gut.“ In der nächsten Nacht wird er lange davorstehen und nicht merken, wer hinter ihm vorbeigeht."
+       },
+       {
+        "id": "ab_schweigen",
+        "text": "Nichts. Er will nicht, dass es jemand weiß.",
+        "folge": "Manche Leute sind nur nachts nett. Das ist besser als gar nicht."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "werkzeugschrank",
+     "was": "schere",
+     "name": "Eine Schere mit Gravur",
+     "text": "„Für meine Rosen und meinen Griesgram.“ Sie ist frisch geölt."
+    },
+    {
+     "id": "f2",
+     "ort": "buffettisch",
+     "was": "teller",
+     "name": "Ein Teller mit einem Verbotsschild",
+     "text": "„Kein Zucchinikuchen für Igel.“ Darunter kleine Pfotenspuren und sehr wenige Krümel."
+    },
+    {
+     "id": "f3",
+     "ort": "suppentopf",
+     "was": "loeffel",
+     "name": "Eine Suppe für den, der nachts vorbeikommt",
+     "text": "Sie ist noch warm. Jemand weiß es also auch.",
+     "farbe": "C4C8CC"
+    }
+   ],
+   "verstecke": {
+    "altes_auto": "Hinter dem alten Auto",
+    "heimsofa": "Hinter dem Sofa",
+    "rosenbank": "Hinter der Rosenbank",
+    "wegbusch": "Hinter dem Busch",
+    "pflanztisch": "Unter dem Pflanztisch",
+    "rasenmaeher": "Hinter dem Rasenmäher",
+    "regentonne": "Hinter der Regentonne",
+    "blaue_plane": "Unter der blauen Plane",
+    "birnbaum": "Hinter dem Birnbaum",
+    "hecke_7": "In der Hecke",
+    "dusche": "In der Dusche"
+   },
+   "ende": {
+    "gut": "Mina hört zu, bis zum Ende. Dann holt sie ein Blatt und malt. Es wird ein Mann im Bademantel, sehr groß, und neben ihm eine Tomate, fast genauso groß. „Morgen gewinnt Kurt“, sagt sie. „Dann muss er zur Siegerehrung kommen.“",
+    "gesehen": "Der Nachtwart hat jemanden gemeldet, „vermutlich ohne Bademantel“. Mina hört dir trotzdem zu, bis zum Ende. „Morgen gewinnt Kurt“, sagt sie dann. „Dann muss er zur Siegerehrung kommen.“"
+   },
+   "id": "abendfrieden_2",
+   "nr": 2
+  },
+  {
+   "titel": "19 Gramm",
+   "untertitel": "Verhilf der kleinsten Tomate zu einem Pokal",
+   "auftrag": [
+    "In der Wettbewerbsordnung steht: „Gewertet wird ab 200 Gramm.“ Kurt wiegt neunzehn. Mina hat gerechnet. Er müsste noch zwei Jahre wachsen, und morgen ist um zehn.",
+    "Aber wer Regeln schreibt, liest sie selten noch einmal. Eine Zeile mehr, ein Pokal mehr, und Kurt auf den Ehrenplatz. Um acht schließt der Vorstand die Akten auf."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "vereinstor",
+   "zeit": 440,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_wart",
+     "name": "Der Nachtwart",
+     "look": {
+      "coat": "#4a5a3a",
+      "skin": "#e3bfa2",
+      "hair": "#b9b2a6",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Olivgrüne Weste mit vielen Taschen, kariertes Hemd",
+      "feature": "Schnauzbart, Trillerpfeife"
+     },
+     "start": [
+      14.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        6.5,
+        5.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        14.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      }
+     ],
+     "tempo": 1.15
+    },
+    {
+     "id": "w_giesser",
+     "name": "Der Mann aus dem Eckgarten",
+     "look": {
+      "coat": "#8a6a3a",
+      "skin": "#c98f68",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Bademantel über Schlafanzug, Pantoffeln",
+      "feature": "Gießkanne in der Hand"
+     },
+     "start": [
+      6.5,
+      14.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        24.5,
+        13.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "!ab_danke"
+    },
+    {
+     "id": "w_giesser2",
+     "name": "Der Mann aus dem Eckgarten",
+     "look": {
+      "coat": "#8a6a3a",
+      "skin": "#c98f68",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Bademantel über Schlafanzug, Pantoffeln",
+      "feature": "Gießkanne in der Hand"
+     },
+     "start": [
+      6.5,
+      15.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        6.5,
+        15.5
+       ],
+       "pause": 12,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        12.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.7,
+     "wenn": "ab_danke"
+    },
+    {
+     "id": "w_igel",
+     "name": "Die Igelzählerin",
+     "look": {
+      "coat": "#6a5a7a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "small",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Lila Strickjacke, Gummistiefel",
+      "feature": "Dutt, Stirnlampe"
+     },
+     "start": [
+      18.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        8.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_jung",
+     "name": "Der Sohn des Nachtwarts",
+     "look": {
+      "coat": "#3a6a7a",
+      "skin": "#e8c7a8",
+      "hair": "#a85a2a",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Blauer Kapuzenpulli, kurze Hose",
+      "feature": "Sommersprossen, Kopfhörer"
+     },
+     "start": [
+      20.5,
+      4.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        20.5,
+        4.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        18.5,
+        5.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.8
+    }
+   ],
+   "verschlossen": {
+    "heim_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "ab3_heim",
+      "titel": "Das Vereinsheim",
+      "auftrag": "Ein Schloss mit Vereinswappen. Sehr stolz, etwas verrostet.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Verschlossen. „Sitzung ab acht“, steht daneben. „Pünktlich!“"
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "pokal",
+     "titel": "Hol einen Pokal aus dem Schuppen",
+     "name": "Die Kiste mit der Aufschrift „Belege“",
+     "ort": "belegkiste",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Keine Belege",
+       "auftrag": "Alte Pokale. Such einen, der klein genug ist.",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "pokal",
+         "was": "pokal",
+         "x": 62,
+         "y": 60,
+         "name": "Der kleinste Pokal",
+         "text": "Eigentlich ein Eierbecher mit Henkeln. Genau richtig.",
+         "gross": 0.8,
+         "dreh": -10
+        }
+       ],
+       "dinge": [
+        {
+         "was": "pokal",
+         "x": 26,
+         "y": 44,
+         "gross": 1.7,
+         "text": "„Größter Kohl, 1974.“"
+        },
+        {
+         "was": "pokal",
+         "x": 84,
+         "y": 34,
+         "gross": 1.5,
+         "dreh": 30,
+         "text": "„Leiseste Hecke, 1988.“ Es gab nur einen Teilnehmer."
+        },
+        {
+         "was": "papiere",
+         "x": 60,
+         "y": 62,
+         "lose": true,
+         "ueber": "pokal",
+         "gross": 1.5
+        },
+        {
+         "was": "hutschleife",
+         "x": 40,
+         "y": 80
+        },
+        {
+         "was": "spinnwebe",
+         "x": 88,
+         "y": 86
+        }
+       ],
+       "rahmen": "kiste",
+       "grundfarbe": "5A4A38"
+      }
+     ],
+     "gibt": "pokal",
+     "was": "pokal",
+     "text": "Er passt in deine Hand. Du kratzt mit einer Nadel „19 g“ auf den Sockel. Es sieht amtlicher aus als alles andere in der Kiste."
+    },
+    {
+     "id": "ordnung",
+     "titel": "Ergänze die Wettbewerbsordnung",
+     "name": "Der Schreibtisch am Fenster",
+     "ort": "schreibtisch_swantje",
+     "art": "handgriff",
+     "nach": [
+      "pokal"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "ab3_regel",
+       "titel": "Paragraf 12",
+       "auftrag": "Hier ist noch Platz. Welche Zeile fehlt?",
+       "text": [
+        "„Preise gibt es für: die größte, die schwerste, die lauteste Tomate (gestrichen).“ Darunter ist eine Zeile frei."
+       ],
+       "optionen": [
+        "Die Tomate mit dem besten Namen",
+        "Die am meisten geliebte Tomate",
+        "Tomaten, die es nicht gibt",
+        "Alles unter 20 Gramm ist verboten"
+       ],
+       "loesung": [
+        1
+       ],
+       "hilfen": [
+        "Wofür wurde Kurt zugedeckt?"
+       ]
+      }
+     ],
+     "was": "stempel",
+     "text": "„Die am meisten geliebte Tomate.“ Gestempelt, gelocht, abgeheftet. Dagegen kann im ganzen Vorstand niemand etwas sagen, ohne sich zu schämen."
+    },
+    {
+     "id": "kurt",
+     "titel": "Stell Kurt auf die Festtafel",
+     "name": "Der Ehrenplatz",
+     "ort": "festtafel_2",
+     "art": "legen",
+     "nach": [
+      "ordnung"
+     ],
+     "was": "tomate",
+     "farbe": "D23B2A",
+     "text": "Zwischen Harald, 640 Gramm, und Inge, 710 Gramm. Du stellst den Eierbecher davor und rückst ihn zurecht. Kurt sieht aus, als hätte er nie etwas anderes erwartet."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "waschbank",
+     "was": "socken",
+     "name": "Ein Paar nasse Pantoffelsocken",
+     "text": "Zum Trocknen aufgehängt, mit Wäscheklammern in Tomatenform. Er hat also auch Humor.",
+     "farbe": "B08A54"
+    },
+    {
+     "id": "f2",
+     "ort": "werkzeugschrank",
+     "was": "fliege",
+     "name": "Eine Fliege mit Tomaten",
+     "text": "In Seidenpapier, seit Jahren nicht getragen. Ein Zettel: „Für die Siegerehrung. Zieh sie an, Griesgram.“",
+     "farbe": "C0392B"
+    },
+    {
+     "id": "f3",
+     "ort": "pokalschrank",
+     "was": "foto",
+     "name": "Ein Foto von einer lachenden Frau",
+     "text": "Sie hält eine sehr kleine Tomate in die Kamera. Auf dem Rahmen: „Letzter Platz, 1991. Sie war begeistert.“"
+    }
+   ],
+   "verstecke": {
+    "altes_auto": "Hinter dem alten Auto",
+    "heimsofa": "Hinter dem Sofa",
+    "rosenbank": "Hinter der Rosenbank",
+    "wegbusch": "Hinter dem Busch",
+    "pflanztisch": "Unter dem Pflanztisch",
+    "rasenmaeher": "Hinter dem Rasenmäher",
+    "regentonne": "Hinter der Regentonne",
+    "blaue_plane": "Unter der blauen Plane",
+    "birnbaum": "Hinter dem Birnbaum",
+    "hecke_7": "In der Hecke"
+   },
+   "ende": {
+    "gut": "Der Vorstand liest Paragraf 12 dreimal und räuspert sich. Dann bekommt Kurt seinen Eierbecher. Ganz hinten steht ein Mann mit einer Tomatenfliege und klatscht als Letzter, aber am längsten. „Paragraf neun“, sagt Mina zu ihm, „gilt nicht für nette Leute.“",
+    "gesehen": "Der Nachtwart schwört, dass Paragraf 12 gestern kürzer war. „Dann haben Sie ihn nicht zu Ende gelesen“, sagt ein Mann mit einer Tomatenfliege. Kurt bekommt seinen Eierbecher, und Mina lacht so laut, dass man es im Eckgarten hört. Niemand beschwert sich."
+   },
+   "id": "abendfrieden_3",
+   "nr": 3
+  }
+ ]
+}
