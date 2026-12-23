@@ -34,10 +34,12 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'schritt_schnee': (_schnee, -21.5),
   'schritt_holz': (_holz, -21.5),
   'schritt_sand': (_sand, -23.5),
+  'schritt_gras': (_gras, -23.5),
+  'schritt_teppich': (_teppich, -24.5),
   'tuer': (_tuer, -19),
   'klopfen': (_klopfen, -20),
   'donner': (_donnerschlag, -15.5),
-  'knall': (_knall, -15.5),
+  'knall': (_knall, -18.5),
   'scheppern': (_scheppern, -17),
   'licht': (_licht, -22),
   'wuerfel': (_wuerfel, -21),
@@ -350,6 +352,40 @@ Bus _sand(int v) {
     _korn(p, z, 0.03 + 0.38 * x, 0.05 * math.pow(z.naechste(), 2) * (1 - 0.8 * x), 2400, 7000, 0.004);
   }
   return _raum(p, ziel: 0.5);
+}
+
+/// Nasses Gras: Halme streifen den Schuh, der Boden darunter gibt nach, ein
+/// paar Tropfen springen ab.
+Bus _gras(int v) {
+  final z = KlangZufall(2600 + v);
+  final p = Float64List(_n(0.46));
+  _stoss(p, z, 0.03, 0.34, 0.026, [Filter.tief(210)], an: 0.012);
+  for (final (ab, a, dauer) in [(0.0, 0.42, 0.13), (0.15 + 0.03 * z.naechste(), 0.3, 0.14)]) {
+    _stoss(p, z, ab, a, dauer * 0.4, [Filter.band(2700 + 1200 * z.naechste(), q: 0.6), Filter.hoch(700), Filter.tief(6000)], an: dauer * 0.45);
+    // Einzelne Halme schnellen zurück.
+    for (var k = 0; k < 26; k++) {
+      _korn(p, z, ab + dauer * z.naechste(), 0.12 * math.pow(z.naechste(), 2), 1500, 6000, 0.009);
+    }
+  }
+  for (var k = 0; k < 4; k++) {
+    final t = 0.12 + 0.24 * z.naechste();
+    _koerper(p, z, t, 0.05 * z.naechste(), [(1500 + 1400 * z.naechste(), 1, 0.012)]);
+  }
+  return _raum(p, ziel: 0.5);
+}
+
+/// Teppich: ein dumpfer Tritt, die Sohle schleift kurz über den Flor.
+Bus _teppich(int v) {
+  final z = KlangZufall(2700 + v);
+  final p = Float64List(_n(0.34));
+  const boden = [(78.0, 1.0, 0.07), (131.0, 0.7, 0.05), (212.0, 0.3, 0.03)];
+  _stoss(p, z, 0.004, 0.7, 0.012, [Filter.tief(520)], an: 0.003);
+  _koerper(p, z, 0.004, 0.5, boden, streu: 0.08);
+  _stoss(p, z, 0.04, 0.1, 0.03, [Filter.band(1100 + 500 * z.naechste(), q: 0.7), Filter.tief(2600)], an: 0.03);
+  final ballen = 0.095 + 0.025 * z.naechste();
+  _stoss(p, z, ballen, 0.36, 0.014, [Filter.tief(430)], an: 0.004);
+  _koerper(p, z, ballen, 0.24, boden, streu: 0.1);
+  return _raum(p, raum: _kammer, hall: 0.08, nach: 0.12, ziel: 0.5);
 }
 
 /// Dielen: hohl, mit ein wenig Spiel; manche knarren.

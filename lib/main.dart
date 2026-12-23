@@ -11,6 +11,7 @@ import 'app/app_state.dart';
 import 'app/rechner.dart';
 import 'app/router.dart';
 import 'app/sprachwahl.dart';
+import 'klang/klangtext.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
@@ -57,7 +58,7 @@ Future<void> main() async {
   final speed = double.tryParse(_query['speed'] ?? '') ?? 1;
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
   // iOS vergrößert Schrift auf über 300 %. Dort brächen Wörter mitten durch, deshalb ist bei 200 % Schluss.
-  runApp(MediaQuery.withClampedTextScaling(maxScaleFactor: 2, child: MordakteApp(app: app, initialLocation: initial)));
+  runApp(MediaQuery.withClampedTextScaling(maxScaleFactor: 2, child: KlangUntertitel(child: MordakteApp(app: app, initialLocation: initial))));
 }
 
 /// Die OFL-Lizenzen der neuen Schriften und die Quelle der Erzählerstimme

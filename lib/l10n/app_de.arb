@@ -2311,6 +2311,19 @@
   "@ton_atmosphaere": {
     "description": "Profil: Regler für Regen, Wind und Zug im Hintergrund"
   },
+  "ton_als_text": "Geräusche als Text zeigen",
+  "@ton_als_text": {
+    "description": "Profil: Schalter, der Geräusche wie Donner oder Turmuhr als Zeile einblendet, für alle, die nicht hören oder ohne Ton spielen"
+  },
+  "klangtext": "{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} other{}}",
+  "@klangtext": {
+    "description": "Untertitel für Geräusche, kurz, ohne Punkt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "erzaehltiefe_titel": "Gespräche mit Zeugen",
   "@erzaehltiefe_titel": {
     "description": "Einrichtung: Abschnitt Erzähltiefe"

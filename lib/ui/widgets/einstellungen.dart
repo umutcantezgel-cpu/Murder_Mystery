@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/rechner.dart';
 import '../../klang/klang.dart';
+import '../../klang/klangtext.dart';
 import '../../l10n/lookup.dart';
 import '../../stil/mappe/assistent_formular.dart' show MPapierRegler;
 import '../../stil/stil.dart';
@@ -64,6 +65,7 @@ class TonEinstellungen extends StatelessWidget {
               k.spiele('knopf');
             }),
             regler(l.ton_atmosphaere, atmosphaere, (v) => k.setzeLautstaerke(atmosphaere: v), () => k.setzeLautstaerke(speichern: true)),
+            const KlangtextSchalter(),
           ],
         );
       },

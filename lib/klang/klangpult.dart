@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
 import 'package:mordakte_core/party_druck.dart' show KammerErzaehlerheft;
+import 'package:mordakte_core/runden.dart' show RundenUhr;
 
+import '../abend/online/gast_uhr.dart' show gastUhrTexte;
 import '../l10n/lookup.dart';
+import '../party/runden_uhr.dart';
 import '../party/stimme.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
@@ -57,12 +60,15 @@ typedef Vortrag = ({String knopf, String kennung, String text});
 
 /// Ein Schritt des Abends auf Papier: was dazu läuft und was sich vorlesen lässt.
 class PultSchritt {
-  const PultSchritt(this.titel, this.bild, {this.stich, this.hinweis, this.vortraege = const []});
+  const PultSchritt(this.titel, this.bild, {this.stich, this.hinweis, this.vortraege = const [], this.runde});
 
   final String titel;
   final Klangbild bild;
   final String? stich, hinweis;
   final List<Vortrag> vortraege;
+
+  /// Nummer der Spielrunde, zu der die Rundenuhr gehört.
+  final int? runde;
 }
 
 /// Die Schritte des Kammerspiels, wie sie das Erzählerheft vorgibt. Die Musik
@@ -70,7 +76,11 @@ class PultSchritt {
 List<PultSchritt> pultSchritte(L l, String akte, KammerErzaehlerheft h, String detektiv) {
   Klangbild bild(PartyPhase p, [int runde = 0]) => klangbildFuer(AbendLage(akte: akte, phase: p, runde: runde));
   Vortrag v(String knopf, String kennung, String text) => (knopf: knopf, kennung: 'kammer.$kennung', text: text);
-  final ruhig = Klangbild(musik: bild(PartyPhase.gespraeche).musik, pegel: 0.8, atmosphaere: bild(PartyPhase.gespraeche).atmosphaere);
+  final gespraech = bild(PartyPhase.gespraeche);
+  final ruhig = Klangbild(musik: gespraech.musik, pegel: 0.75, atmosphaere: gespraech.atmosphaere, pausen: true);
+  // Die letzte Runde drängt, aber eine halbe Stunde lang reden alle dabei: leiser und mit Pausen.
+  final akteMusik = bild(PartyPhase.gruppenwahl, 3);
+  final letzte = Klangbild(musik: akteMusik.musik, zweispurig: akteMusik.zweispurig, pegel: 0.55, spannung: 0.6, atmosphaere: akteMusik.atmosphaere, pausen: true);
   final karte = [for (final (i, x) in h.lageplanFuehrung.indexed) if (x.vorlesen) (i, x)];
   return [
     PultSchritt(l.pult_ankommen, ruhig),
@@ -88,7 +98,7 @@ List<PultSchritt> pultSchritte(L l, String akte, KammerErzaehlerheft h, String d
     ]),
     for (final r in h.runden) ...[
       if (r.nr == h.runden.length) PultSchritt(l.pult_pause, ruhig),
-      PultSchritt(l.pult_runde('${r.nr}'), bild(r.nr == h.runden.length ? PartyPhase.gruppenwahl : PartyPhase.gespraeche, r.nr), stich: 'stich_runde', vortraege: [
+      PultSchritt(l.pult_runde('${r.nr}'), r.nr == h.runden.length ? letzte : bild(PartyPhase.gespraeche, r.nr), stich: 'stich_runde', runde: r.nr, vortraege: [
         v(l.pult_lesen_beginn, 'runde.${r.nr}.start', r.start),
         if (r.schluss case final s?) v(l.pult_lesen_schluss, 'runde.${r.nr}.schluss', s),
       ]),
@@ -124,6 +134,12 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
   /// Kennung, die gerade gelesen wird.
   String? _liest;
 
+  /// Die Rundenuhr: eine halbe Stunde je Runde, wie im Erzählerheft.
+  RundenUhr _uhr = RundenUhr.minuten(30);
+  int? _uhrRunde;
+
+  static int _jetzt() => DateTime.now().millisecondsSinceEpoch;
+
   @override
   void initState() {
     super.initState();
@@ -142,7 +158,13 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
   void _waehle(int i, PultSchritt s) {
     if (_liest != null) _stimme.stopp();
     final neu = _schritt != i;
-    setState(() => _schritt = i);
+    setState(() {
+      _schritt = i;
+      if (s.runde != null && s.runde != _uhrRunde) {
+        _uhrRunde = s.runde;
+        _uhr = RundenUhr.minuten(30);
+      }
+    });
     Musikregie.instanz.pult(this, s.bild, stich: neu ? s.stich : null);
   }
 
@@ -198,6 +220,17 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
               ),
             ),
             const SizedBox(height: MMass.s16),
+            // Eine laufende Uhr bleibt stehen, auch wenn schon der nächste Schritt gewählt ist.
+            if (_uhr.laeuft || _schritt != null && schritte[_schritt!].runde != null) ...[
+              RundenUhrAnzeige(
+                uhr: _uhr,
+                jetzt: _jetzt,
+                texte: gastUhrTexte(l),
+                groesse: 220,
+                steuern: (aktion, {minuten}) => setState(() => _uhr = _uhr.aktion(aktion, zeit: _jetzt(), minuten: minuten)),
+              ),
+              const SizedBox(height: MMass.s16),
+            ],
             const _Geraeusche(),
           ],
         ),

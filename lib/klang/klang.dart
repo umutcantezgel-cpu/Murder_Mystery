@@ -13,6 +13,7 @@ import 'aufnahmen.dart';
 import 'fuehlbar.dart';
 import 'ferne.dart';
 import 'klang_umgebung.dart';
+import 'klangtext.dart';
 import 'quellen.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
@@ -34,6 +35,7 @@ class Klang {
   static const _schluesselAtmo = 'mordakte.ton.atmosphaere';
   static const _schluesselMusik = 'mordakte.ton.musik';
   static const _schluesselStimme = 'mordakte.ton.stimme';
+  static const _schluesselText = 'mordakte.ton.text';
 
   /// Meldet Wechsel der Musik und Atmosphäre auf der Konsole (Browserproben).
   static bool protokoll = false;
@@ -53,6 +55,12 @@ class Klang {
 
   /// Lautstärke der Erzählerstimme, für den Regler in der Oberfläche.
   final ValueNotifier<double> stimmeLautstaerke = ValueNotifier(0.9);
+
+  /// Geräusche auch als Text zeigen (gespeichert); siehe `KlangUntertitel`.
+  final ValueNotifier<bool> alsText = ValueNotifier(false);
+
+  /// Das letzte Geräusch aus [klangtexte]; die Nummer trennt Wiederholungen.
+  final ValueNotifier<({String name, int nr})?> zuLesen = ValueNotifier(null);
 
   bool _gestartet = false;
   bool _bereit = false;
@@ -78,6 +86,7 @@ class Klang {
       lautstaerke.value = (effekte, atmosphaere);
       musikLautstaerke.value = musik;
       stimmeLautstaerke.value = stimme;
+      alsText.value = p.getBool(_schluesselText) ?? false;
     } catch (_) {}
     unawaited(Aufnahmen.instanz.laden());
     // Liegt die App im Hintergrund, schweigt sie; danach geht es weiter, wo sie war.
@@ -136,6 +145,8 @@ class Klang {
           return await SoLoud.instance.loadAsset('assets/klang/musik/$name.ogg', mode: LoadMode.disk);
         } catch (e) {
           debugPrint('Klang $name fehlt: $e');
+          // Im Browser war vielleicht nur kurz das Netz weg: Der nächste Wunsch versucht es neu.
+          unawaited(_laedt.remove(name));
           return null;
         }
       }();
@@ -189,6 +200,19 @@ class Klang {
       await p.setDouble(_schluesselMusik, musik);
       await p.setDouble(_schluesselStimme, stimme);
     } catch (_) {}
+  }
+
+  Future<void> setzeAlsText(bool ja) async {
+    alsText.value = ja;
+    if (ja) _schreibe('streichholz');
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(_schluesselText, ja);
+    } catch (_) {}
+  }
+
+  void _schreibe(String name) {
+    if (alsText.value && klangtexte.contains(name)) zuLesen.value = (name: name, nr: (zuLesen.value?.nr ?? 0) + 1);
   }
 
   static const _geraet = MethodChannel('mordakte/geraet');
@@ -245,8 +269,9 @@ class Klang {
       Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe));
       return;
     }
-    // Zu spüren ist der Augenblick auch bei ausgeschaltetem Ton.
+    // Zu spüren und zu lesen ist der Augenblick auch bei ausgeschaltetem Ton.
     fuehle(name);
+    _schreibe(name);
     if (!_bereit || !an.value) return;
     // Wo jemand spricht, tippt niemand mit, und der Rest tritt zurück.
     final spricht = _unterStimme < 1;
@@ -348,14 +373,18 @@ class Klang {
       if (q == null || !an.value || _unterStimme < 1) return;
       final haus = FerneLaute.vonDraussen.contains(f.name) ? _imHaus : 1.0;
       _versuche((s) => s.play(q, volume: (f.laut * atmosphaere * haus).clamp(0.0, 1.0), pan: f.lage));
+      _schreibe('fern_${f.name}');
     }));
   }
 
-  /// Spielt einen fernen Laut [name] sofort und aus der Mitte (Klangpult).
+  /// Spielt einen fernen Laut [name] sofort und aus der Mitte (Klangpult),
+  /// angehoben auf die Lautheit der anderen Geräusche: Hier ist er kein
+  /// Hintergrund, jemand hat ihn gerufen.
   void spieleFern(String name) {
+    _schreibe('fern_$name');
     if (!_bereit || !an.value) return;
     unawaited(_hole(_ferne.fassung(name)).then((q) {
-      if (q != null) _versuche((s) => s.play(q, volume: (1.3 * effekte).clamp(0.0, 1.0)));
+      if (q != null) _versuche((s) => s.play(q, volume: 2.2 * effekte));
     }));
   }
 

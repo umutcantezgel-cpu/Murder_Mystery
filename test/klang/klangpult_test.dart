@@ -76,6 +76,12 @@ void main() {
     expect(stimme.gesagt.last, 'still');
     expect(find.text('Hörspiel starten'), findsOneWidget);
 
+    // Zur Runde gehört eine Uhr mit einer halben Stunde.
+    expect(find.text('30:00'), findsNothing);
+    await t.tap(find.text('Runde 3'));
+    await t.pump();
+    expect(find.text('30:00'), findsOneWidget);
+
     await t.pumpWidget(const SizedBox());
     expect(regie.bild.musik, 'detektei');
   });

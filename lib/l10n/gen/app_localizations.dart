@@ -6247,6 +6247,18 @@ abstract class L {
   /// **'Atmosphäre'**
   String get ton_atmosphaere;
 
+  /// Profil: Schalter, der Geräusche wie Donner oder Turmuhr als Zeile einblendet, für alle, die nicht hören oder ohne Ton spielen
+  ///
+  /// In de, this message translates to:
+  /// **'Geräusche als Text zeigen'**
+  String get ton_als_text;
+
+  /// Untertitel für Geräusche, kurz, ohne Punkt
+  ///
+  /// In de, this message translates to:
+  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} other{}}'**
+  String klangtext(String name);
+
   /// Einrichtung: Abschnitt Erzähltiefe
   ///
   /// In de, this message translates to:
