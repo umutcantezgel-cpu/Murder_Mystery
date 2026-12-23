@@ -18,9 +18,11 @@ import 'schritte.dart';
 import 'stempel.dart';
 import 'stimmprobe.dart';
 import 'tathergang.dart';
+import 'tischordnung.dart';
 import 'tonband.dart';
 import 'tresor.dart';
 import 'wand.dart';
+import 'wenden.dart';
 import 'zahlenschloss.dart';
 
 export 'handgriff.dart';
@@ -30,7 +32,7 @@ export 'handgriff.dart';
 /// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
 /// sich die Seite).
 class HandgriffSzene extends StatelessWidget {
-  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.stand, this.onStand});
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.leute, this.stand, this.onStand});
 
   final Map<String, Object?> szene;
   final ValueChanged<HandgriffErgebnis> onFertig;
@@ -42,9 +44,12 @@ class HandgriffSzene extends StatelessWidget {
   /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
   final Sprecher? wer;
 
+  /// Name und Aussehen aller, die bei der Tischordnung vorkommen.
+  final Sprecher? Function(String id)? leute;
+
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
-  /// das Zahlenschloss und die Scheibe.
+  /// das Zahlenschloss, die Scheibe, die Tischordnung und die Karten.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -72,6 +77,8 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.wand => Wand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.geraeusche => Geraeusche(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.schritte => Schritte(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tischordnung => Tischordnung(szene: szene, onFertig: onFertig, onZurueck: zurueck, leute: leute, vorher: stand, onStand: onStand),
+        HandgriffArt.wenden => KartenWenden(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

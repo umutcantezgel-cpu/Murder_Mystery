@@ -130,7 +130,7 @@ class Merkmale {
           : hat(r'(?<!sonnen|schutz)brille(?! an einer kette)|kneifer')
               ? true
               : null,
-      hat(r'glatt rasiert')
+      hat(r'glatt rasiert|bartlos')
           ? 0
           : hat(r'schnurrbart')
               ? 1

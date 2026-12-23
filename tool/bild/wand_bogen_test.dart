@@ -47,14 +47,14 @@ List<Map<String, Object?>> _szenen() {
   ];
 }
 
-/// Mit wem man beim Befragen spricht: die Person aus der Karte des Kapitels.
-({String name, String rolle, LookDef look})? _wer(Map<String, Object?> szene) {
-  final person = szene['person'];
+/// Eine Person aus der Karte des Kapitels, `du` ist die Detektei selbst.
+({String name, String rolle, LookDef look})? _wer(Object? person) {
   if (person == null) return null;
   final akte = (jsonDecode(File(_umgebung['DATEI']!).readAsStringSync()) as Map)['akte'];
-  final leute = (jsonDecode(File('content/ermittlung/orte/$akte/figuren.json').readAsStringSync()) as Map)['figuren'] as List;
-  final f = leute.cast<Map<String, Object?>>().firstWhere((f) => f['id'] == person);
-  return (name: f['name']! as String, rolle: f['roleTitle']! as String, look: LookDef.fromJson(renderLook(f)));
+  final j = jsonDecode(File('content/ermittlung/orte/$akte/figuren.json').readAsStringSync()) as Map;
+  if (person == 'du') return (name: 'Du', rolle: '', look: LookDef.fromJson(renderLook((j['detektiv'] as Map).cast())));
+  final f = (j['figuren'] as List).cast<Map<String, Object?>>().where((f) => f['id'] == person).firstOrNull;
+  return f == null ? null : (name: f['name']! as String, rolle: f['roleTitle']! as String, look: LookDef.fromJson(renderLook(f)));
 }
 
 void main() {
@@ -81,7 +81,7 @@ void main() {
             data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(double.parse(_umgebung['SCHRIFT'] ?? '1'))),
             child: kind!,
           ),
-          home: Scaffold(body: HandgriffSzene(szene: s, wer: _wer(s), onFertig: (_) {}, onZurueck: () {})),
+          home: Scaffold(body: HandgriffSzene(szene: s, wer: _wer(s['person']), leute: _wer, onFertig: (_) {}, onZurueck: () {})),
         ),
       ));
       await _ruhe(t);
@@ -95,6 +95,27 @@ void main() {
           await g.up();
         }
         await _ruhe(t);
+      }
+
+      if (s['handgriff'] == 'tischordnung') {
+        for (final (n, bild) in const [(4, 2), (12, 3)]) {
+          for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 12);
+          }
+          await _bild(t, '${id}_$bild');
+        }
+      }
+      if (s['handgriff'] == 'wenden') {
+        for (var i = 0; i < (s['karten']! as List).length; i++) {
+          final karte = find.byKey(ValueKey('karte-$i'));
+          await t.timedDrag(karte, const Offset(200, 0), const Duration(milliseconds: 300), warnIfMissed: false);
+          await _ruhe(t, 30);
+          if (i == 0) await _bild(t, '${id}_2');
+          await t.tapAt(const Offset(8, 200));
+          await _ruhe(t, 20);
+        }
+        await _bild(t, '${id}_3');
       }
 
       // Aufgaben zum Anfassen: nur ansehen, gespielt werden sie in ihren eigenen Bögen.

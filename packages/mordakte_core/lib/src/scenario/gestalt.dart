@@ -190,6 +190,9 @@ const gestaltHoehen = <String, double>{
   'kassenhaus': 1.7,
   'hollebett': 1.0,
   'lesepult': 1.44,
+  // Haus am Heiligabend
+  'christbaum': 2.02,
+  'skelett': 1.66,
   // Studio-Requisite
   'kieskiste': 0.24,
   'geraeuschtisch': 1.02,
@@ -202,6 +205,9 @@ const gestaltHoehen = <String, double>{
 typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 
 const _regeln = <_Regel>[
+  // Haus am Heiligabend
+  (muster: 'christbaum', gestalt: 'christbaum', arten: {'tree'}),
+  (muster: 'skelett', gestalt: 'skelett', arten: {'statue'}),
   // Theater
   (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),
   (muster: 'bühnenvorhang', gestalt: 'theatervorhang', arten: null),
