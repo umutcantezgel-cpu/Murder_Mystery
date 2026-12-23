@@ -162,7 +162,7 @@ def titel(b):
 
 def wert(v):
     """Wert aus einer Kopfzeile: Zahl, ja/nein oder Wort."""
-    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if '.' in v else int(v) if re.fullmatch(r'-?\d+', v) else v
+    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if re.fullmatch(r'-?\d*\.\d+', v) else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
 # Szenen zum Hören: `+satz greta schnitt=ja` + `# Name` + Text, `! ` sagt, warum es das nicht ist.
@@ -245,6 +245,8 @@ def handgriff(d, b, felder, kapitel):
         szene.setdefault('id', b.id)
     if szene['handgriff'] in ('tonband', 'stimmprobe', 'funk', 'wand'):
         szene['kapitel'] = kapitel
+    if 'antworten' in szene and sum(x.get('richtig', False) for x in szene['antworten']) != 1:
+        raise Fehler(f'Zeile {b.nr}: genau eine `+antwort` braucht richtig=ja')
     if 'momente' in szene:
         plaetze = {p['id'] for p in szene['plaetze']} | {'-'}
         for m in szene['momente']:

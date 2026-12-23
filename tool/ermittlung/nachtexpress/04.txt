@@ -1,0 +1,867 @@
+// Nachtexpress 1931, Kapitel 4: Samstagabend. Ein leerer Platz, ein Gong, den einer nicht hört, und Uhren, die man anfassen soll.
+@kapitel minuten=65 start=im_speisewagen_mitte zeit=nacht tot=lindqvist ende=ereignis:e_zoll braucht=ne_leerer_tisch,ne_liste,ne_dunkel,ne_schluessel,ne_schritte,ne_tee
+# Uhren zum Anfassen
+= Watches You Can Touch
+* Ein Uhrmacher war nicht an seinem Platz. Ein Schaffner hat nichts gehört. Beides stimmt, und beides ist nicht alles.
+= A watchmaker wasn't in his seat. An attendant heard nothing. Both are true, and neither is everything.
+
+@vorspann
+Samstag, halb acht am Abend. Die Suppe ist aufgegessen. Morel hat die Teller so sauber gewischt, als müsste er damit morgen noch einmal kochen.
+= Saturday, half past seven in the evening. The soup has been eaten. Morel has wiped the plates so clean that he might be planning to cook with them again tomorrow.
+Draußen fällt neuer Schnee auf den alten. Drinnen tickt es. Seit Lukas das Radio abgestellt hat, hört man es im ganzen Schlafwagen.
+= Outside, new snow is falling on the old. Inside, there is ticking. Now that Lukas has switched off the radio, you can hear it all through the sleeping car.
+Emil Brändli saß gestern Nacht nicht an seinem Tisch. Er hat dir gesagt, er habe die ganze Nacht an Hubers Uhr gearbeitet. Du siehst dir also die Uhr an.
+= Emil Brändli wasn't at his table last night. He told you he had been working on Huber's watch all night. So you are going to have a look at the watch.
+
+@personen conductor=am_speisetisch waiter=bordkueche secretary=neben_der_schreibmaschine watchmaker=am_wagenende student=24.5/3.5 countess=11.5/11.5 singer=neben_dem_klavier doctor=am_salonende
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_heft fertig=f_heft
+# Hat Brändli wirklich die ganze Nacht an Hubers Uhr gearbeitet?
+= Did Brändli really work on Huber's watch all night?
+? Sein Klapptisch steht am Ende vom Schlafwagen.
+= His folding table is at the end of the sleeping car.
+? Er schreibt jeden Handgriff auf, mit Uhrzeit. Lies die Zeiten.
+= He writes down every step, with the time. Read the times.
+@ziel z_huber wenn=f_heft fertig=verhoer:v_huber
+# Wer in den Postwagen will, muss an Huber vorbei. Hat er etwas gehört?
+= Anyone going to the mail car has to pass Huber. Did he hear anything?
+? Huber isst noch. Sprich ihn an, während er dir den Rücken zudreht.
+= Huber is still eating. Speak to him while he has his back to you.
+? In der Bordküche steht der lauteste Gegenstand im ganzen Zug.
+= The loudest object on the whole train is in the galley.
+? An der Tür zum Postwagen ist eine Klinke aus Messing. Messing merkt sich Finger.
+= There is a brass handle on the door to the mail car. Brass remembers fingers.
+@ziel z_post wenn=f_heft fertig=f_koffer,ne_postbuch
+# Was wollte jemand nachts im Postwagen?
+= What did somebody want in the mail car at night?
+? Sieh dir die Postsäcke an. Einer davon ist zu gut zugebunden.
+= Look at the mail sacks. One of them is tied up too well.
+? Auf Nagls Schreibpult liegt das Postbuch offen da.
+= The post book is lying open on Nagl's desk.
+@ziel z_fuehlen wenn=f_koffer fertig=raetsel:r_fuehlen
+# Wozu braucht jemand Uhren ohne Glas?
+= Why would anybody need watches without glass?
+? Mach das Licht aus und nimm eine in die Hand.
+= Turn out the light and hold one in your hand.
+@ziel z_braendli wenn=raetsel:r_fuehlen fertig=verhoer:v_braendli
+# Bring Brändli seinen Koffer zurück.
+= Take Brändli's case back to him.
+? Stell ihn zur Rede. Das Arbeitsheft, die Uhren und das Postbuch widersprechen ihm.
+= Confront him. The workbook, the watches and the post book contradict him.
+@ziel z_dunkel wenn=verhoer:v_braendli fertig=ne_drei
+# Brändli kannte im Dunkeln die Zeit. Was hat er bemerkt?
+= Brändli knew the time in the dark. What did he notice?
+? Frag ihn nach den zehn Minuten. Und frag Morel, wer ihn im Dunkeln angestoßen hat.
+= Ask him about the ten minutes. And ask Morel who bumped into him in the dark.
+? Verbinde im Notizbuch Morels dunkle Begegnung mit Brändlis Minuten.
+= In your notebook, connect Morel's encounter in the dark with Brändli's minutes.
+@ziel z_uhrwerk wenn=verhoer:v_huber,verhoer:v_braendli fertig=raetsel:r_uhrwerk
+# Huber vermisst seine Uhr. Hilf Brändli, sie wieder zusammenzusetzen.
+= Huber misses his watch. Help Brändli put it back together.
+? Alles liegt auf dem Klapptisch.
+= Everything is lying on the folding table.
+@ziel z_lippen wenn=raetsel:r_uhrwerk fertig=ne_lippen,ne_uebergabe
+# Bring Huber die Uhr. Er hat dir noch etwas zu erzählen.
+= Take Huber his watch. He has something else to tell you.
+? Er sitzt wieder auf seiner Kiste im Gepäckwagen.
+= He is back on his crate in the luggage car.
+
+// ---------------------------------------------------------------- Brändlis Tisch
+
+@stelle klapptisch_brandli wenn=!verhoer:v_braendli
+# Hubers Uhr in Einzelteilen
+= Huber's watch in pieces
+Dreiundvierzig Teile auf einem weißen Tuch, jedes an seinem Platz. Du könntest schwören, dass sie gestern genauso dalagen.
+= Forty-three parts on a white cloth, each in its place. You could swear they were lying just like that yesterday.
++griff heft raetsel=r_heft gibt=f_heft
+# In das Arbeitsheft sehen
+= Look at the workbook
+Brändli tut, als hätte er nichts bemerkt. Dann schiebt er das Heft zwei Fingerbreit nach links, damit es wieder gerade liegt.
+= Brändli pretends he hasn't noticed. Then he moves the book two fingers' width to the left so that it is straight again.
+@raetsel r_heft art=handgriff
+# Jeder Handgriff mit Uhrzeit
+= Every step with its time
+Wann hat er gearbeitet, und wann nicht? Die Schrift ist so klein, dass du die Lupe brauchst.
+= When was he working, and when wasn't he? The writing is so small that you need the magnifying glass.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "e8e6dc"
++fund vor was=notizbuch x=36 y=34 gross=1.5 dreh=-3 sicht=lupe
+# Der letzte Eintrag vor dem Ruck
+= The last entry before the jolt
+„Null Uhr einunddreißig. Unruh gereinigt. Sehr schmutzig. Herr Huber isst Brötchen über seiner Uhr.“
+= “Twelve thirty-one. Cleaned the balance wheel. Very dirty. Mr Huber eats rolls over his watch.”
++fund nach was=zettel x=66 y=46 gross=1.3 dreh=4 sicht=lupe
+# Der nächste Eintrag
+= The next entry
+„Ein Uhr sieben. Hände kalt. Heute nichts mehr.“ Dazwischen steht nichts. Bei ihm sind sonst nie mehr als vier Minuten leer.
+= “Seven minutes past one. Hands cold. No more today.” There is nothing in between. He never leaves more than four minutes blank.
++fund oel was=fleck x=30 y=72 gross=1.0 farbe=3b3a2a sicht=lampe
+# Ein Fleck auf dem Tuch
+= A stain on the cloth
+Uhrenöl, der Abdruck von einem kleinen Kasten. Er stand hier und steht hier nicht mehr.
+= Watch oil, in the outline of a small case. It used to stand here, and it doesn't any more.
++ding was=zahnrad x=80 y=26 gross=0.7
+Rad Nummer siebzehn. Bitte nicht niesen.
+= Wheel number seventeen. Please don't sneeze.
++ding was=schraube x=84 y=74 gross=0.6
+Die Schraube, die ihm immer fehlt. Du legst sie weiter in die Mitte.
+= The screw he is always missing. You move it closer to the middle.
+? Lies die Uhrzeiten hintereinander. Eine Stelle ist zu lang leer.
+= Read the times one after another. There is a gap that is too long.
+! Von einunddreißig nach zwölf bis sieben nach eins. Sechsunddreißig Minuten ohne ein einziges Wort. Bei Brändli ist das ein halbes Leben.
+= From twelve thirty-one until seven minutes past one. Thirty-six minutes without a single word. For Brändli that is half a lifetime.
+@fakt f_heft schrift
+# Sechsunddreißig leere Minuten
+= Thirty-six empty minutes
+Brändli schreibt jeden Handgriff auf. Zwischen null Uhr einunddreißig und ein Uhr sieben steht nichts. Und ein kleiner Kasten ist fort.
+= Brändli writes down every step. Between twelve thirty-one and seven minutes past one there is nothing. And a small case has gone.
+@gespraech watchmaker wenn=!verhoer:v_braendli
+Brändli hat drei Brillen übereinander auf. Er sieht dich an, als wärst du sehr weit weg.
+= Brändli is wearing three pairs of glasses, one on top of the other. He looks at you as if you were a very long way off.
++thema nacht
+# Wie kommen Sie mit Hubers Uhr voran?
+= How are you getting on with Huber's watch?
+watchmaker: Sehr gut. Sehr langsam. Das ist bei Uhren dasselbe.
+= Very well. Very slowly. With watches that's the same thing.
++thema kasten wenn=f_heft
+# Hier stand etwas. Ein kleiner Kasten.
+= Something was standing here. A small case.
+watchmaker: Das war ein Schatten.
+= That was a shadow.
+ich: Ein Schatten mit Uhrenöl?
+= A shadow made of watch oil?
+watchmaker: In meinem Beruf kommt das vor.
+= In my trade it happens.
++nichts
+watchmaker: Moment, bitte. Nein. Das tickt nicht.
+= One moment, please. No. That doesn't tick.
+
+// ---------------------------------------------------------------- Huber und der Gong
+
+@gespraech conductor wenn=!verhoer:v_huber
+Huber sitzt am Tisch und löffelt die letzte Suppe. Er sieht sehr gern beim Essen zum Fenster hinaus, obwohl man nur Weiß sieht.
+= Huber is sitting at the table, spooning up the last of the soup. He likes looking out of the window while he eats, although there is nothing to see but white.
++thema nacht
+# Ist gestern Nacht jemand an Ihnen vorbeigegangen?
+= Did anybody walk past you last night?
+Er kaut, sieht hinaus und antwortet nicht. Du fragst noch einmal. Du fragst ein drittes Mal, ziemlich laut.
+= He chews, looks out and doesn't answer. You ask again. You ask a third time, rather loudly.
+Dann dreht er sich um und erschrickt. „Schleichen Sie sich nicht so an“, sagt er freundlich.
+= Then he turns round and jumps. “You shouldn't creep up on people like that,” he says kindly.
++thema klingel
+# Funktioniert die Klingelanlage?
+= Do the call bells work?
+conductor: Die war schon immer still. Ich habe gern stille Dinge.
+= They have always been silent. I like silent things.
++nichts
+conductor: Bitte lauter. Es ist der Wind.
+= Louder, please. It's the wind.
+@stelle counter_28_12 wenn=thema:conductor_nacht,!verhoer:v_huber
+# Der Essensgong
+= The dinner gong
+Er hängt an zwei Schnüren und wartet auf seine Stunde. Huber sitzt vier Schritte weiter und dreht dir den Rücken zu.
+= It is hanging from two cords, waiting for its moment. Huber is sitting four steps away with his back to you.
++griff schlagen gibt=f_gong_test
+# Mit aller Kraft dagegenschlagen
+= Strike it as hard as you can
+Der Gong macht seine Arbeit. Greta vertippt sich. Morel lässt drei Teller fallen. Dessert springt aus dem Stand auf den Herd, und im Salonwagen schreit jemand auf Russisch.
+= The gong does its job. Greta makes a typing error. Morel drops three plates. Dessert leaps straight onto the oven, and in the lounge car somebody screams in Russian.
+Huber pustet auf seine Suppe.
+= Huber blows on his soup.
+@fakt f_gong_test aussage
+# Der Gong
+= The gong
+Du hast hinter Hubers Rücken den Essensgong geschlagen. Der ganze Zug ist aufgesprungen. Huber hat weitergegessen.
+= You struck the dinner gong behind Huber's back. The whole train jumped. Huber went on eating.
+@stelle postwagen_tuer wenn=f_heft
+# Die Tür zum Postwagen
+= The door to the mail car
+Eine schwere Tür mit einer Klinke aus Messing. Nagl hat sie nicht abgeschlossen. Er hatte es eilig, und auf dem Berg stiehlt niemand Briefe.
+= A heavy door with a brass handle. Nagl didn't lock it. He was in a hurry, and nobody steals letters on a mountain.
++griff pulver raetsel=r_klinke gibt=f_klinke
+# Die Klinke einstäuben
+= Dust the handle
+Du pustest den Rest Pulver fort. Leider niest du dabei, und jetzt hat auch die Decke Fingerabdrücke.
+= You blow away the rest of the powder. Unfortunately you sneeze while doing so, and now the ceiling has fingerprints as well.
+@raetsel r_klinke art=handgriff
+# Eine Klinke aus Messing
+= A brass handle
+Wer hat sie zuletzt angefasst? Sichere die Abdrücke.
+= Who touched it last? Lift the prints.
+$ handgriff: "abdruck"
+$ ding: "tuerklinke"
+$ pulver: "schwarz"
+$ grund: "metall"
++abdruck gross x=30 y=48 person=nagl dreh=8
+# Ein breiter Daumen
+= A broad thumb
+Fest und fröhlich. So öffnet jemand eine Tür, hinter der seine Skier stehen.
+= Firm and cheerful. That is how you open a door when your skis are waiting behind it.
++abdruck klein x=66 y=44 person=watchmaker dreh=-10
+# Ein sehr kleiner Zeigefinger
+= A very small index finger
+In jeder Rille sitzt Uhrenöl. Er liegt über dem von Nagl. Also kam er später.
+= There is watch oil in every ridge. It lies on top of Nagl's. So it was put there later.
++karte nagl
+# Nagl
+= Nagl
+Bahnpost, seit Mitternacht unterwegs
+= Railway mail, on his way since midnight
++karte watchmaker
+# Brändli
+= Brändli
+Uhrmacher, sehr saubere Hände
+= Watchmaker, very clean hands
++karte student
+# Lukas
+= Lukas
+Baut Radios, sehr schmutzige Hände
+= Builds radios, very dirty hands
++karte secretary
+# Greta
+= Greta
+Farbband an den Fingern
+= Typewriter ink on her fingers
++frage
+Wem gehört dieser Finger?
+= Whose finger is this?
++ende
+Nagl fuhr um Mitternacht ab. Danach war noch jemand hier, mit einem sehr kleinen Finger und sehr feinem Öl.
+= Nagl left at midnight. After that somebody else was here, with a very small finger and very fine oil.
+? Auf einer Hand ist Tinte, auf einer Schmutz, auf einer Öl.
+= One hand has ink on it, one has dirt, and one has oil.
+@fakt f_klinke ding
+# Öl auf der Klinke
+= Oil on the handle
+Brändli war nach Mitternacht im Postwagen. Um dorthin zu kommen, musste er durch den Gepäckwagen, direkt an Huber vorbei.
+= Brändli was in the mail car after midnight. To get there he had to go through the luggage car, right past Huber.
+
+@verhoer v_huber person=conductor wenn=f_gong_test,f_klinke gibt=ne_huber geduld=6
+# Es ist der Wind
+= It is the wind
++runde
+? Der ganze Zug ist aufgesprungen. Nur einer nicht.
+= The whole train jumped. All but one.
+Du setzt dich Huber gegenüber, ins Licht, damit er dein Gesicht sieht. Er legt den Löffel hin. Er weiß schon, was kommt.
+= You sit down opposite Huber, in the light, so that he can see your face. He puts down his spoon. He already knows what is coming.
+++satz bricht=f_gong_test
+# Ich höre in diesem Zug jede lose Schraube.
+= I hear every loose screw on this train.
+> conductor: Wagen drei, links hinten. Das habe ich Ihnen gesagt, und es stimmte.
+= Car three, back left. I told you so, and I was right.
+! ich: Ich habe vorhin hinter Ihnen den Gong geschlagen, Herr Huber.
+= I struck the gong behind you earlier, Mr Huber.
+++satz
+# Ich habe um sechs an Abteil sieben geklopft und keine Antwort gehört.
+= I knocked at Compartment Seven at six and heard no answer.
+> conductor: Ich stand eine ganze Weile da. Ich dachte: Vielleicht sagt er etwas, und ich merke es wieder nicht.
+= I stood there for quite a while. I thought: perhaps he is saying something, and I'm missing it again.
+++satz
+# Ich bin seit fünfundzwanzig Jahren im Dienst.
+= I have been in service for twenty-five years.
+> conductor: Noch drei bis zur Rente. Drei, das ist nicht viel. Das schafft man doch.
+= Three more until my pension. Three, that isn't many. Surely one can manage that.
++falsch
+conductor: Das zeigen Sie bitte dem Zug.
+= Please show that to the train.
++falsch
+conductor: Wie bitte? Nein, ich habe Sie verstanden. Ich weiß nur nicht, was das soll.
+= I beg your pardon? No, I understood you. I just don't see the point.
++abbruch
+Er steht auf und legt Kohle nach. Ein einziges Stück. Es heißt Leopold. Danach setzt er sich wieder, und du fragst noch einmal.
+= He gets up and puts more coal on. A single lump. Its name is Leopold. Then he sits down again, and you ask once more.
++ende
+conductor: Seit vier Jahren. Erst waren die hohen Töne fort. Dann die Vögel. Dann meine Frau, obwohl sie im selben Zimmer sitzt. Wenn die Bahn das erfährt, sitze ich am Montag zu Hause.
+= For four years. First the high notes went. Then the birds. Then my wife, although she sits in the same room. If the railway finds out, I'll be at home by Monday.
+ich: Und die Schritte? Die Wand?
+= And the footsteps? The wall?
+conductor: Das ist kein Kunststück. Wer nicht hört, legt eben die Hand auf.
+= There's no trick to it. If you can't hear, you put your hand on things.
++runde
+? Jemand mit Öl an den Fingern musste an seiner Kiste vorbei. Vielleicht hat Huber es nicht gehört. Aber gespürt hat er es.
+= Somebody with oil on their fingers had to get past his crate. Perhaps Huber didn't hear it. But he felt it.
+Er holt ein Tuch aus der Tasche und putzt damit die Laterne, obwohl sie glänzt.
+= He takes a cloth out of his pocket and polishes the lantern, although it is gleaming.
+++satz
+# Beim Ruck sind sechs Kisten vor mir umgefallen.
+= When the jolt came, six crates fell over in front of me.
+> conductor: Ich saß dahinter wie ein Brief im Kasten. Zehn Minuten habe ich gebraucht, bis ich draußen war.
+= I was sitting behind them like a letter in a letter box. It took me ten minutes to get out.
+++satz bricht=f_klinke
+# Vor dem Ruck ist niemand an mir vorbeigekommen.
+= Before the jolt nobody came past me.
+> conductor: Jedenfalls hat niemand gegrüßt.
+= At any rate, nobody said good evening.
+! ich: Im Postwagen war jemand mit Öl an den Fingern. Der Weg führt an Ihrer Kiste vorbei.
+= Somebody with oil on their fingers was in the mail car. The way there leads past your crate.
+++satz
+# Um fünf nach eins ging ich mit der Laterne durch alle Wagen.
+= At five past one I went through all the cars with my lantern.
+> conductor: Jeder saß wieder da, wo er hingehört. Das ist mir gleich verdächtig vorgekommen.
+= Everybody was sitting where they belonged again. I found that suspicious right away.
++ende
+conductor: Viele, sehr kleine Schritte. Um fünf nach halb eins nach vorn, mit etwas Schwerem. Um zehn vor eins zurück, ohne. Ich habe so getan, als schliefe ich.
+= A lot of very small steps. At twenty-five to one going forward, with something heavy. At ten to one coming back, without it. I pretended to be asleep.
+ich: Warum haben Sie das nicht gesagt?
+= Why didn't you say so?
+conductor: Weil Sie gefragt hätten, wieso ich ihn nicht gehört habe.
+= Because you would have asked why I didn't hear him.
+@fakt ne_huber aussage bleibt
+# Huber hört fast nichts
+= Huber can hardly hear anything
+Seit vier Jahren. Er spürt Schritte durch den Boden. Um fünf nach halb eins ging Brändli mit etwas Schwerem in den Postwagen, um zehn vor eins kam er ohne zurück. Beim Ruck saß Huber hinter sechs Kisten fest.
+= For four years. He feels footsteps through the floor. At twenty-five to one Brändli went to the mail car with something heavy, and at ten to one he came back without it. When the jolt came, Huber was trapped behind six crates.
+@ereignis e_huber wenn=verhoer:v_huber zu=im_speisewagen_mitte
+# Eine Hand auf dem Tisch
+= A Hand on the Table
+Huber setzt die Mütze auf und rückt sie gerade. Er wartet. Du merkst erst nach einer Weile, worauf.
+= Huber puts on his cap and straightens it. He is waiting. It takes you a while to realise what for.
+Du legst die flache Hand auf den Tisch und klopfst zweimal, ganz leicht. Er spürt es und sieht auf.
+= You lay your hand flat on the table and tap twice, very lightly. He feels it and looks up.
+„Ich habe Sie verstanden“, sagst du, langsam und deutlich. „Und die Bahn hat mich nichts gefragt.“
+= “I understood you,” you say, slowly and clearly. “And the railway hasn't asked me anything.”
++personen conductor=im_gepaeckwagen
+
+// ---------------------------------------------------------------- Postwagen
+
+@stelle bei_den_postsaecken wenn=f_heft
+# Die Postsäcke
+= The mail sacks
+Elf graue Säcke. Zehn sind mit Nagls Knoten zugebunden, schnell und schief. Der elfte hat eine Schleife, auf den Millimeter genau in der Mitte.
+= Eleven grey sacks. Ten are tied with Nagl's knot, quick and crooked. The eleventh has a bow that is exactly in the middle, to the millimetre.
++griff sack raetsel=r_sack
+# Den elften Sack öffnen
+= Open the eleventh sack
+Du hebst einen kleinen schwarzen Kasten heraus. Er ist schwerer, als er aussieht, und er tickt. Nicht einmal. Achtundvierzigmal.
+= You lift out a small black case. It is heavier than it looks, and it is ticking. Not once. Forty-eight times.
++griff schloss raetsel=r_kasten wenn=raetsel:r_sack gibt=f_koffer
+# Den Kasten öffnen
+= Open the case
+Achtundvierzig Taschenuhren auf grauem Samt. Keine hat ein Glas. Die Zeiger liegen offen da wie kleine Knochen.
+= Forty-eight pocket watches on grey velvet. Not one of them has a glass. The hands lie open like little bones.
+@raetsel r_sack art=handgriff
+# Der elfte Sack
+= The eleventh sack
+Wühl dich durch die Briefe. Was gehört nicht zur Post?
+= Dig through the letters. What isn't part of the mail?
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "8a8472"
+$ rahmen: "kiste"
++fund kasten was=schatulle x=52 y=52 gross=1.9 sicht=offen
+# Ein schwarzer Kasten
+= A black case
+Ohne Adresse und ohne Marke. Nagl würde sagen: zu wenig Porto.
+= No address and no stamp. Nagl would say: insufficient postage.
++fund zettel was=zettel x=26 y=32 gross=1.0 dreh=-12 sicht=lupe
+# Ein Zettel in winziger Schrift
+= A note in tiny handwriting
+„Lieber Herr Postbeamter, bitte nicht erschrecken. Ich hole es in Paris wieder ab. Entschuldigung. Porto liegt bei.“
+= “Dear Mr Mail Clerk, please don't be alarmed. I will collect it in Paris. I am sorry. Postage enclosed.”
++ding was=brief x=46 y=40 lose=ja ueber=kasten gross=1.3 dreh=14
+Ein Liebesbrief nach Dijon. Er ist siebenmal zugeklebt.
+= A love letter to Dijon. It has been sealed seven times.
++ding was=umschlag x=60 y=62 lose=ja ueber=kasten gross=1.3 dreh=-20
+Eine Rechnung nach Lyon. Sie ist nur einmal zugeklebt, und das schlecht.
+= A bill to Lyon. It has been sealed only once, and badly.
++ding was=muenze x=78 y=28 gross=0.7
+Das Porto. Auf den Rappen genau.
+= The postage. Correct to the last centime.
+? Schieb die Briefe zur Seite.
+= Push the letters aside.
+@raetsel r_kasten art=handgriff
+# Das kleinste Schloss der Welt
+= The smallest lock in the world
+Es ist so groß wie eine Linse. Hebe jeden Stift, bis es klickt.
+= It is the size of a lentil. Lift each pin until it clicks.
+$ handgriff: "dietrich"
+$ stifte: 5
+$ schwer: "mittel"
+$ schloss: "silber"
+$ grund: "samt"
++ende
+Es klickt fünfmal, jedes Mal ein wenig höher. Er hat das Schloss auf eine Tonleiter gestimmt.
+= It clicks five times, a little higher each time. He has tuned the lock to a scale.
+? Nur einer klemmt. Heb ihn langsam und lass los, sobald es klickt.
+= Only one of them is stuck. Lift it slowly and let go as soon as it clicks.
+@fakt f_koffer ding
+# Achtundvierzig Uhren ohne Glas
+= Forty-eight watches without glass
+Brändli hat sie nachts in einem Postsack versteckt. Die Zeiger liegen offen, und neben den Stunden stehen kleine erhabene Punkte.
+= Brändli hid them in a mail sack in the night. The hands are uncovered, and there are small raised dots beside the hours.
+@stelle uhren ort=4.5/2.5 wenn=f_koffer
+# Eine Uhr in der Hand
+= A watch in your hand
+Du nimmst eine heraus. Sie ist glatt und warm wie ein Kieselstein. Lesen kann man sie schlecht. Vielleicht ist sie dafür gar nicht gemacht.
+= You take one out. It is smooth and warm, like a pebble. It isn't easy to read. Perhaps it wasn't made for that.
++griff dunkel raetsel=r_fuehlen
+# Das Licht löschen und die Augen zumachen
+= Put out the light and close your eyes
+Du stehst im Dunkeln und weißt auf die Minute genau, wie spät es ist. Du hast es mit dem Daumen gesehen.
+= You are standing in the dark, and you know what time it is to the minute. You saw it with your thumb.
+@raetsel r_fuehlen art=auswahl
+# Wie spät ist es?
+= What time is it?
+Du fühlst: Oben sind zwei Punkte, das ist die Zwölf. Rechts, unten und links ist je einer. Der kurze Zeiger liegt zwischen der Neun und der Zehn, genau in der Mitte. Der lange zeigt ganz nach unten.
+= You feel: two dots at the top, that is the twelve. There is one each on the right, at the bottom and on the left. The short hand is between the nine and the ten, exactly halfway. The long one points straight down.
+$ loesung: [3]
++optionen
+Viertel vor neun
+= Quarter to nine
+Neun Uhr
+= Nine o'clock
+Halb zehn
+= Half past nine
+Halb elf
+= Half past ten
+? Der lange Zeiger zeigt nach unten. Dann ist es immer halb.
+= The long hand is pointing down. Then it is always half past.
+? Die Neun ist links. Der kurze Zeiger ist schon ein Stück darüber hinaus.
+= The nine is on the left. The short hand has already gone a little way past it.
+! Eine Uhr für Leute, die nichts sehen. Man fragt niemanden mehr. Man greift in die Tasche und weiß es selbst.
+= A watch for people who can't see. You don't have to ask anybody any more. You reach into your pocket and know for yourself.
+@stelle schreibpult_post
+# Nagls Postbuch
+= Nagl's post book
+Es liegt offen da. Das Briefgeheimnis gilt für Briefe. Von Büchern hat niemand etwas gesagt.
+= It is lying open. The privacy of the post applies to letters. Nobody said anything about books.
++griff lesen raetsel=r_postbuch gibt=ne_postbuch
+# Die Einträge vom Freitag lesen
+= Read Friday's entries
+Vier Haken auf einem Schreibblock. Vier Zeilen in einem Postbuch. Lindqvist hat wirklich getan, was auf seiner Liste stand.
+= Four ticks on a writing pad. Four lines in a post book. Lindqvist really did what was on his list.
+@raetsel r_postbuch art=handgriff
+# Freitag, elfter Dezember
+= Friday, the eleventh of December
+Was hat Lindqvist von hier aus verschickt?
+= What did Lindqvist send from here?
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ grundfarbe: "efe6cf"
++fund biel was=zettel x=30 y=26 gross=1.2 dreh=-3 sicht=lupe
+# Biel
+= Biel
+„Geldanweisung an die Witwe Amsler, achttausend Franken. Text: Für die Pläne Ihres Mannes. Es war nicht der Lehrling, es war ich. V. L.“
+= “Money order to the widow Amsler, eight thousand francs. Message: For your husband's plans. It wasn't the apprentice, it was me. V. L.”
++fund riga was=telegramm x=68 y=34 gross=1.3 dreh=4 sicht=lupe
+# Riga
+= Riga
+„Telegramm, vierzehn Wörter.“ Den Text hat Nagl nicht eingetragen. Daneben steht: „Schön.“
+= “Telegram, fourteen words.” Nagl didn't enter the text. Next to it he has written: “Lovely.”
++fund chicago was=telegramm x=32 y=64 gross=1.3 dreh=-6 sicht=lupe
+# Chicago
+= Chicago
+„Telegramm von dort, eingegangen in Wien um drei. Zweites Exemplar verlangt, für eine Dame.“ Der Rest ist ein Tintenklecks.
+= “Telegram from there, received in Vienna at three. Second copy requested, for a lady.” The rest is an ink blot.
++fund paris was=umschlag x=70 y=72 gross=1.3 dreh=5 sicht=lupe
+# Paris
+= Paris
+„Einschreiben an die Staatsanwaltschaft. Sehr dick.“
+= “Registered letter to the public prosecutor. Very thick.”
+? Es sind vier Zeilen, für jede Stadt eine.
+= There are four lines, one for each city.
+@fakt ne_postbuch schrift bleibt
+# Nagls Postbuch
+= Nagl's post book
+Lindqvist schickte der Witwe Amsler in Biel achttausend Franken für gestohlene Pläne. Dazu ein Telegramm nach Riga. Eins aus Chicago ließ er zweimal schreiben, einmal davon für eine Dame.
+= Lindqvist sent the widow Amsler in Biel eight thousand francs for stolen plans. Also a telegram to Riga. He had one from Chicago written out twice, once for a lady.
+
+// ---------------------------------------------------------------- Brändli
+
+@verhoer v_braendli person=watchmaker wenn=raetsel:r_fuehlen,ne_postbuch,f_heft gibt=ne_braendli geduld=6
+# Moment, bitte
+= One moment, please
++runde
+? Sein eigenes Heft weiß, wann er nicht da war.
+= His own workbook knows when he wasn't there.
+Du stellst den schwarzen Kasten auf den Klapptisch, genau auf den Ölfleck. Brändli setzt eine Brille nach der anderen ab. Unter der dritten sind seine Augen ganz klein.
+= You put the black case on the folding table, exactly on top of the oil stain. Brändli takes off one pair of glasses after another. Behind the third his eyes are very small.
+++satz bricht=f_heft
+# Ich habe die ganze Nacht an diesem Tisch gearbeitet.
+= I worked at this table all night.
+> watchmaker: Eine Uhr verlässt man nicht. Das ist, als würde man aus einem Gespräch weggehen.
+= You don't leave a watch. It's like walking away from a conversation.
+! ich: Ihr Heft schweigt sechsunddreißig Minuten lang.
+= Your workbook is silent for thirty-six minutes.
+++satz
+# Hubers Uhr ist sehr schmutzig.
+= Huber's watch is very dirty.
+> watchmaker: Ich habe ein halbes Mohnbrötchen darin gefunden. Es war das Einzige, was noch lief.
+= I found half a poppy seed roll inside it. It was the only part that was still running.
+++satz
+# Als es ruckte, habe ich mich über die Teile geworfen.
+= When the jolt came I threw myself over the parts.
+> watchmaker: Über alle, die ich bei mir hatte.
+= Over all the ones I had with me.
++falsch
+watchmaker: Das greift nicht ineinander.
+= Those two don't mesh.
++falsch
+watchmaker: Moment, bitte. Nein.
+= One moment, please. No.
++abbruch
+Er bittet dich um absolute Ruhe und setzt ein Rädchen ein. Es dauert sechs Minuten. Danach hast du vergessen, wie der Satz anfing.
+= He asks you for absolute silence and puts in a small wheel. It takes six minutes. By then you have forgotten how your sentence began.
++ende
+watchmaker: Ich war im Postwagen. In Buchs kommt der Zoll. Die machen jeden Koffer auf. In einem Postsack sieht niemand nach.
+= I was in the mail car. In Buchs the customs men come aboard. They open every suitcase. Nobody looks inside a mail sack.
++runde
+? Er nennt sie Muster. Du hast eine davon im Dunkeln gelesen.
+= He calls them samples. You have read one of them in the dark.
+Er legt beide Hände auf den Kasten. Darunter tickt es weiter, achtundvierzigmal, und kein Ticken fällt aus der Reihe.
+= He places both hands on the case. Beneath them it goes on ticking, forty-eight times over, and not one tick is out of step.
+++satz
+# Der Zoll auf Uhren ist höher als die Uhren selbst.
+= The duty on watches is higher than the watches themselves.
+> watchmaker: Ich verdiene nichts daran. Ich zahle seit zwei Jahren drauf.
+= I don't make anything on them. For two years I've been paying out of my own pocket.
+++satz bricht=f_koffer
+# Das sind nur Muster ohne Wert.
+= Those are just samples without value.
+> watchmaker: So steht es auf dem Formular. Muster ohne Wert.
+= That's what it says on the form. Samples without value.
+! ich: Ich habe das Licht gelöscht und eine davon in die Hand genommen. Halb zehn.
+= I put out the light and held one of them in my hand. Half past nine.
+++satz
+# Ich habe das meiner Frau nicht erzählt.
+= I haven't told my wife.
+> watchmaker: Sie denkt, ich fahre nach Paris, um mir Türme anzusehen.
+= She thinks I'm going to Paris to look at towers.
++ende
+watchmaker: Es gibt dort ein Heim. Achtundvierzig Männer, alle im Krieg blind geworden. Seit dreizehn Jahren müssen sie fragen, wie spät es ist. Jeden Tag, jede Stunde. Und die Schwester sagt: Gleich gibt es Essen.
+= There is a home there. Forty-eight men, all blinded in the war. For thirteen years they have had to ask what time it is. Every day, every hour. And the nurse says: It'll soon be dinner time.
+Er rückt den Kasten gerade.
+= He straightens the case.
+watchmaker: Das ist doch keine Uhrzeit.
+= That isn't a time of day.
++runde
+? Auf Lindqvists Liste stand Biel. Brändli kommt aus Biel.
+= Biel was on Lindqvist's list. Brändli comes from Biel.
+ich: Noch etwas, Herr Brändli. Es geht um Biel.
+= One more thing, Mr Brändli. It's about Biel.
+Das Rädchen, das er in der Pinzette hält, fängt an zu zittern.
+= The little wheel he is holding in his tweezers begins to tremble.
+++satz
+# Ich habe bei Meister Amsler gelernt.
+= I learned my trade with Master Amsler.
+> watchmaker: Mit vierzehn. Er hatte eine Uhr erfunden, die man nie aufziehen muss. Auf dem Papier. Das Papier lag in einer Schublade.
+= When I was fourteen. He had invented a watch that never needs winding. On paper. The paper was in a drawer.
+++satz bricht=ne_postbuch
+# Mit Herrn Lindqvist hatte ich nie etwas zu tun.
+= I never had anything to do with Mr Lindqvist.
+> watchmaker: Er saß im Zug. Ich saß im Zug. Mehr war da nicht.
+= He was on the train. I was on the train. That was all.
+! ich: Er hat der Witwe Amsler achttausend Franken geschickt. Für die Pläne ihres Mannes.
+= He sent the widow Amsler eight thousand francs. For her husband's plans.
+++satz
+# Seitdem prüfe ich jede Schublade zweimal.
+= Ever since then I check every drawer twice.
+> watchmaker: Ob sie zu ist. Das ist alles, was ich noch tun kann. Zumachen.
+= Whether it's shut. That's all I can still do. Shut it.
++ende
+watchmaker: Ein Herr mit weißem Schal gab mir vierhundert Franken. Ich sollte ihm die Schublade zeigen, nur zeigen. Meister Amsler hat bis zuletzt geglaubt, er hätte die Pläne verloren. Er hat sie jeden Tag gesucht. Und ich habe ihm suchen geholfen.
+= A gentleman with a white scarf gave me four hundred francs. I was to show him the drawer, only show him. Until the very end Master Amsler thought he had lost the plans. He looked for them every day. And I helped him look.
+Du liest ihm die Zeile aus dem Postbuch vor. „Es war nicht der Lehrling, es war ich.“ Brändli hört zu. Dann hält er sich die Uhr mit den Punkten ans Ohr, sehr lange.
+= You read him the line from the post book. “It wasn't the apprentice, it was me.” Brändli listens. Then he holds the watch with the dots to his ear, for a very long time.
+@fakt ne_braendli aussage bleibt
+# Achtundvierzig Männer in Paris
+= Forty-eight men in Paris
+Brändli bringt Uhren zum Fühlen an Kriegsblinde und versteckte sie vor dem Zoll. Als Lehrling hatte er Lindqvist die Schublade mit den Plänen gezeigt. Lindqvist hat die Schuld auf sich genommen.
+= Brändli is taking watches that can be read by touch to men blinded in the war, and hid them from customs. As an apprentice he had shown Lindqvist the drawer with the plans. Lindqvist took the blame himself.
+
+@gespraech watchmaker wenn=verhoer:v_braendli
+Er hat nur noch eine Brille auf. Er sieht dich damit viel besser.
+= He is wearing only one pair of glasses now. He can see you much better with them.
++thema dunkel gibt=ne_minuten
+# Sie hatten im Dunkeln eine Uhr in der Tasche. Was haben Sie bemerkt?
+= You had a watch in your pocket in the dark. What did you notice?
+watchmaker: Alles, was eine Minute hat. Fünf vor eins der Ruck, da stand ich im Übergang. Ich wollte zu Herrn Morel, wegen meiner Brötchen. Ich habe mich am Geländer entlanggetastet.
+= Everything that has a minute to it. Five to one, the jolt, I was standing in the gangway. I was on my way to Mr Morel about my rolls. I felt my way along the rail.
+ich: Und dann?
+= And then?
+watchmaker: Drei Minuten vor eins bin ich gegen ihn gestoßen. Er sagte, er hätte sie gegessen. Ich sagte, das könne vorkommen. Neben uns schimpfte die Dame an der Schreibmaschine, auf Schwedisch, sehr leise.
+= At three minutes to one I bumped into him. He said he had eaten them. I said these things happen. Next to us the lady at the typewriter was swearing in Swedish, very quietly.
+Er fährt mit dem Daumen über das Zifferblatt.
+= He runs his thumb over the dial.
+watchmaker: Und eine Minute vor eins wurde es kalt. Von hinten, vom Salonwagen her. Uhrenöl wird bei Kälte zäh, ich spüre das in den Fingern. Irgendwo ging ein Fenster auf.
+= And at one minute to one it turned cold. From the back, from the lounge car. Watch oil thickens in the cold, I can feel it in my fingers. Somewhere a window had been opened.
++thema wer wenn=ne_minuten
+# Ist im Übergang jemand an Ihnen vorbeigegangen?
+= Did anybody pass you in the gangway?
+watchmaker: Niemand. Der Übergang ist so breit wie ich mit Mantel. Da kommt keiner vorbei, ohne dass man sich vorstellt.
+= Nobody. The gangway is as wide as I am in my coat. No one gets past there without being introduced.
++thema uhr
+# Und Lindqvists Uhr?
+= And Lindqvist's watch?
+watchmaker: Sie bekommt einen eigenen Platz, auf Samt. Ich ziehe sie auf, jeden Abend um dieselbe Zeit. Aufmachen werde ich sie erst, wenn wir ihn heimgebracht haben.
+= It gets a place of its own, on velvet. I wind it every evening at the same time. I won't open it until we have brought him home.
++nichts
+watchmaker: Moment, bitte. Ich denke noch an Biel.
+= One moment, please. I'm still thinking about Biel.
+@fakt ne_minuten aussage bleibt
+# Brändlis Minuten
+= Brändli's minutes
+Fünf vor eins: der Ruck. Drei vor eins: Brändli stößt im Speisewagen mit Morel zusammen, Greta schimpft an der Schreibmaschine. Eine Minute vor eins wird es kalt. Da stand das Fenster von Abteil sieben schon offen.
+= Five to one: the jolt. Three minutes to one: Brändli bumps into Morel in the dining car, Greta is swearing at the typewriter. One minute to one: it turns cold. By then the window of Compartment Seven was open.
+
+@gespraech waiter
+Morel trocknet Teller ab. Dessert liegt auf dem Herd wie ein Topflappen.
+= Morel is drying plates. Dessert is lying on the oven like a pot holder.
++thema bauch wenn=ne_minuten gibt=f_bauch
+# Hat Sie im Dunkeln jemand angestoßen?
+= Did somebody bump into you in the dark?
+Morel wird rot bis unter die Haare.
+= Morel turns red to the roots of his hair.
+waiter: Jemand hat mich um Entschuldigung gebeten. Auf der Höhe von meinem Bauch. Ich habe gestanden, dass ich zwei Brötchen gegessen habe. Es war dunkel, da gesteht es sich leichter.
+= Somebody begged my pardon. At about the height of my stomach. I confessed that I had eaten two rolls. It was dark, and it's easier to confess in the dark.
+ich: Und warum haben Sie mir das nicht erzählt?
+= And why didn't you tell me?
+waiter: Dreißig Jahre im Dienst, und ich esse einem Gast das Brötchen weg. Das ist schlimmer als ein Hund.
+= Thirty years in service, and I eat a guest's roll. That's worse than a dog.
++thema dessert
+# Wie geht es ihm nach dem Gong?
+= How is he after the gong?
+waiter: Er hat jetzt Respekt vor dem Abendessen.
+= He now has respect for dinner.
++nichts
+waiter: Sehr interessant. Möchten Sie es warm oder kalt?
+= Most interesting. Would you like it hot or cold?
+@fakt f_bauch aussage
+# Entschuldigung, auf Bauchhöhe
+= Begging your pardon, at stomach height
+Morel und Brändli standen drei Minuten vor eins im Speisewagen voreinander und sprachen über Brötchen.
+= At three minutes to one Morel and Brändli were standing face to face in the dining car, talking about rolls.
+@schluss f_bauch,ne_minuten gibt=ne_drei
+Morel, Brändli und Greta waren im Speisewagen. Durch den Übergang kam niemand, also blieben Lukas und Huber vorn. Die Kälte kam von hinten. Dort waren nur noch drei: die Gräfin, Ruby und Doktor Szabó.
+= Morel, Brändli and Greta were in the dining car. Nobody came through the gangway, so Lukas and Huber stayed at the front. The cold came from the back. Only three people were there: the Countess, Ruby and Doctor Szabó.
+@fakt ne_drei gedanke bleibt
+# Drei waren hinten im Zug
+= Three were at the back of the train
+Zwischen fünf vor eins und einer Minute vor eins konnten nur drei Leute Abteil sieben erreichen: Gräfin Orlowa, Ruby und Doktor Szabó.
+= Between five to one and one minute to one, only three people could have reached Compartment Seven: Countess Orlova, Ruby and Doctor Szabó.
+
+// ---------------------------------------------------------------- Hubers Uhr
+
+@stelle tisch_uhr ort=28.5/3.5 wenn=verhoer:v_huber,verhoer:v_braendli
+# Dreiundvierzig Teile
+= Forty-three parts
+Brändli hat alles auf das weiße Tuch gelegt. „Sie haben ruhige Hände“, sagt er. „Und ich heute nicht.“
+= Brändli has laid everything out on the white cloth. “You have steady hands,” he says. “Today I haven't.”
++griff bauen raetsel=r_uhrwerk gibt=f_huberuhr
+# Hubers Uhr zusammensetzen
+= Put Huber's watch together
+Brändli hält sie ans Ohr und nickt. Dann hält er sie an den Tisch. „Damit er sie spürt“, sagt er. „Ich habe die Unruh ein wenig lauter gestellt.“
+= Brändli holds it to his ear and nods. Then he holds it against the table. “So that he can feel it,” he says. “I've set the balance wheel a little louder.”
+@raetsel r_uhrwerk art=reihe
+# Von innen nach außen
+= From the inside out
+In welcher Reihenfolge kommt alles wieder hinein?
+= In what order does everything go back in?
++teile
+Die leere Platte ausbürsten, bis kein Mohn mehr darin ist.
+= Brush out the empty plate until there is no poppy seed left in it.
+Das Federhaus einsetzen. Ohne Kraft läuft gar nichts.
+= Put in the mainspring barrel. Without power nothing runs at all.
+Die Räder daraufsetzen, vom großen zum kleinen.
+= Add the wheels, from the largest to the smallest.
+Die Unruh einhängen. Jetzt schlägt das Herz.
+= Hang in the balance wheel. Now the heart is beating.
+Das Zifferblatt darüberlegen und festschrauben.
+= Lay the dial on top and screw it down.
+Die Zeiger aufstecken, erst den kurzen, dann den langen.
+= Put on the hands, first the short one, then the long one.
+? Was man am Ende sieht, kommt am Ende. Was die Kraft gibt, kommt am Anfang.
+= What you see at the end goes in at the end. What supplies the power goes in at the beginning.
+? Zeiger brauchen ein Zifferblatt, und das Herz braucht Räder.
+= Hands need a dial, and the heart needs wheels.
+! Es tickt. Du hast eine Uhr gebaut. Du hast außerdem ein Teil übrig, aber Brändli nimmt es dir sehr freundlich aus der Hand und sagt nichts.
+= It is ticking. You have built a watch. You also have one part left over, but Brändli takes it out of your hand very kindly and says nothing.
+@fakt f_huberuhr ding
+# Hubers Uhr geht wieder
+= Huber's watch is going again
+Brändli hat sie so eingestellt, dass man das Ticken in der Hand spürt.
+= Brändli has set it so that you can feel the ticking in your hand.
+@gespraech conductor wenn=verhoer:v_huber
+Huber sitzt auf seiner Kiste. Er hat die Laterne so gestellt, dass Licht auf dein Gesicht fällt.
+= Huber is sitting on his crate. He has placed the lantern so that the light falls on your face.
++thema uhr wenn=f_huberuhr gibt=m_uhr
+# Ich habe etwas für Sie.
+= I have something for you.
+Er nimmt die Uhr und legt die Finger darum. Dann hört er auf, sich zu bewegen.
+= He takes the watch and closes his fingers round it. Then he stops moving.
+conductor: Sie tickt. Ich merke es. Hier, im Daumen.
+= It's ticking. I can feel it. Here, in my thumb.
+Er steckt sie ein, holt sie wieder heraus und steckt sie noch einmal ein. Das macht er viermal.
+= He puts it away, takes it out again and puts it away once more. He does this four times.
++thema lippen wenn=m_uhr gibt=ne_lippen
+# Sie lesen von den Lippen, nicht wahr?
+= You read lips, don't you?
+conductor: Seit vier Jahren. Es wird viel geredet, wenn die Leute glauben, man hört sie nicht. Auf dem Bahnsteig in Wien zum Beispiel. Die Gräfin schrie, und alle sahen die Gräfin an. Ich sah Herrn Lindqvist an. Er hat nämlich weitergesprochen.
+= For four years. People say a great deal when they think nobody can hear them. On the platform in Vienna, for instance. The Countess was screaming, and everyone was looking at the Countess. I was looking at Mr Lindqvist. Because he went on talking.
+ich: Was hat er gesagt?
+= What did he say?
+conductor: „Er lebt. In Riga. Er wartet auf …“ Dann kam ihr Muff dazwischen.
+= “He is alive. In Riga. He is waiting for …” Then her muff got in the way.
++thema uebergabe wenn=m_uhr gibt=ne_uebergabe
+# Und um fünf nach zwölf? Da war er sehr laut.
+= And at five past twelve? He was very loud then.
+conductor: Er stand im Übergang, unter der Lampe. Sein Gesicht konnte ich sehen. „Neun Jahre!“, sagte er. „Und Sie haben alles aufgehoben. Geben Sie mir den Schlüssel. Bitte.“
+= He was standing in the gangway, under the lamp. I could see his face. “Nine years!” he said. “And you kept everything. Give me the key. Please.”
+ich: Er war also nicht wütend?
+= So he wasn't angry?
+conductor: Wütend? Nein. Er sah aus wie jemand, der etwas gefunden hat. Mit wem er sprach, weiß ich nicht. Die Person stand im Dunkeln. Ich sah nur etwas Kleines blinken.
+= Angry? No. He looked like somebody who had found something. I don't know who he was talking to. The person was standing in the dark. I only saw something small flash.
++thema schritte wenn=m_uhr
+# Und im Dunkeln, nach dem Ruck? Haben Sie da Schritte gespürt?
+= And in the dark, after the jolt? Did you feel any footsteps then?
+Er legt die Hand an die Wand und nimmt sie wieder weg, als wäre sie heiß.
+= He puts his hand on the wall and takes it away again, as if it were hot.
+conductor: Ja. Ganz hinten. Aber das kann nicht sein. Ich habe mich verspürt. Da ging jemand, der gar nicht gehen konnte.
+= Yes. Right at the back. But it can't be. I must have felt wrong. Somebody was walking who couldn't have been walking at all.
+ich: Warum nicht?
+= Why not?
+conductor: Weil dieser Jemand gerade etwas anderes tat. Das sagen alle. Lassen Sie mir Zeit. Ich sage nichts, was ich nur mit der Hand weiß.
+= Because this somebody was busy doing something else. Everybody says so. Give me time. I won't say anything that only my hand knows.
++nichts
+conductor: Ins Licht, bitte. Ja, so.
+= Into the light, please. Yes, like that.
+@fakt m_uhr gedanke amRand
+# Viermal ein und aus
+= In and out four times
+Huber hat seine Uhr wieder. Er spürt sie im Daumen.
+= Huber has his watch back. He can feel it in his thumb.
+@fakt ne_lippen aussage bleibt
+# Was die Gräfin nicht hörte
+= What the Countess didn't hear
+Huber hat es Lindqvist in Wien von den Lippen abgelesen: „Er lebt. In Riga. Er wartet auf …“ Die Gräfin schrie so laut, dass sie es nicht gehört hat.
+= Huber read it from Lindqvist's lips in Vienna: “He is alive. In Riga. He is waiting for …” The Countess was screaming so loudly that she didn't hear it.
+@fakt ne_uebergabe aussage bleibt
+# Der Schlüssel im Übergang
+= The key in the gangway
+Um fünf nach zwölf bat Lindqvist jemanden um den kleinen Schlüssel: „Neun Jahre! Und Sie haben alles aufgehoben.“ Er war nicht wütend. Er war froh.
+= At five past twelve Lindqvist asked somebody for the little key: “Nine years! And you kept everything.” He wasn't angry. He was glad.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech student
+Lukas dreht am Kristall und hört Walzer. Sein Fuß wippt, der Rest von ihm friert.
+= Lukas is adjusting the crystal and listening to waltzes. His foot is tapping, and the rest of him is freezing.
++thema handschuhe
+# Hat Brändli seine Handschuhe zurück?
+= Has Brändli got his gloves back?
+student: Er will sie nicht. Er sagt, seine Hände arbeiten, und meine warten. Wer wartet, friert mehr. Physikalisch stimmt das sogar.
+= He doesn't want them. He says his hands are working and mine are waiting. If you're waiting, you feel the cold more. As a matter of physics, that's actually right.
++nichts
+student: Theoretisch ja.
+= In theory, yes.
+@gespraech secretary
+Gretas Schreibmaschine steht unter einer Haube. Sie sitzt trotzdem davor.
+= Greta's typewriter is under its cover. She is sitting in front of it all the same.
++thema schwedisch wenn=ne_minuten
+# Was haben Sie im Dunkeln auf Schwedisch gesagt?
+= What did you say in Swedish in the dark?
+secretary: Etwas über das Farbband.
+= Something about the ribbon.
+ich: Etwas Freundliches?
+= Something nice?
+secretary: Nein.
+= No.
++thema schluessel wenn=ne_uebergabe
+# Jemand hat Lindqvist um fünf nach zwölf einen Schlüssel gegeben.
+= Somebody gave Lindqvist a key at five past twelve.
+secretary: Ja.
+= Yes.
+Du wartest. Sie wartet auch. Sie kann es besser.
+= You wait. She waits too. She is better at it.
+secretary: War das eine Frage?
+= Was that a question?
+Bevor du eine daraus machen kannst, fällt in der Küche etwas um, und Dessert rennt mit einer Wurst zwischen euch durch. Als du dich umdrehst, ist sie Tee holen gegangen.
+= Before you can turn it into one, something falls over in the kitchen, and Dessert races between you with a sausage. By the time you turn round, she has gone to fetch some tea.
++nichts
+secretary: Soll ich das abtippen?
+= Shall I type that up?
+@gespraech singer
+singer: Honey, wenn das vorhin Ihr Auftritt war: Der Gong kam zu früh.
+= Honey, if that was your big entrance just now: the gong came in too early.
++thema ohren
+# Wussten Sie, dass Huber schlecht hört?
+= Did you know that Huber is hard of hearing?
+singer: Seit Salzburg. Er klatscht immer erst, wenn die anderen klatschen. Aber er legt beim Zuhören die Hand ans Klavier. Das ist das beste Publikum, das ich je hatte.
+= Since Salzburg. He never claps until the others do. But when he listens he puts his hand on the piano. He's the best audience I ever had.
+Sie sieht auf ihre Schuhe. Dann zieht sie die Füße ein Stück unter den Rock.
+= She looks at her shoes. Then she draws her feet a little further under her skirt.
++nichts
+singer: Kann man das singen? Dann behalte ich es.
+= Can you sing it? Then I'll keep it.
+@gespraech doctor
+doctor: Ich war auf Seite vierhundertzwölf. Dann kam Ihr Gong. Jetzt bin ich wieder auf Seite eins.
+= I was on page four hundred and twelve. Then came your gong. Now I'm back on page one.
++thema ohren
+# Kann man etwas für Hubers Ohren tun?
+= Can anything be done for Huber's ears?
+doctor: Hinsehen, wenn man mit ihm spricht. Das ist die ganze Medizin. Es ist erstaunlich, wie wenige Leute sie sich leisten.
+= Look at him when you talk to him. That's all the medicine there is. It's astonishing how few people can afford it.
++nichts
+doctor: Dafür gibt es keine Tabletten.
+= There are no pills for that.
+@gespraech countess
+Sie hat die Tür nur einen Spalt geöffnet. Du siehst ein halbes Gesicht und sehr viel Schal.
+= She has opened the door only a crack. You can see half a face and a great deal of scarf.
++thema gong
+# Verzeihung wegen des Gongs.
+= I apologise for the gong.
+countess: Ich habe eine Revolution überlebt. Sie war leiser.
+= I have lived through a revolution. It was quieter.
++thema riga wenn=ne_lippen
+# Gräfin, es geht um Riga.
+= Countess, it's about Riga.
+Der Spalt wird zur Tür, und die Tür wird zur Wand. Du hörst, wie sie den Riegel vorschiebt. Dann hörst du lange nichts.
+= The crack becomes a door, and the door becomes a wall. You hear her slide the bolt across. Then for a long time you hear nothing.
++nichts
+countess: Nicht um diese Zeit.
+= Not at this hour.
+
+@ding cabinet_28_1
+Hubers Dienstschrank. Jemand hat unter den Zettel an der Klingel geschrieben: „Klopfen Sie auf den Tisch, das merkt er.“ Es ist Morels Schrift.
+= Huber's staff cupboard. Underneath the note about the bell somebody has written: “Tap on the table, he'll notice that.” It is Morel's handwriting.
+@ding crate_3_4
+Eine Kiste mit der Aufschrift „Vorsicht, lebende Austern“. Du klopfst. Niemand klopft zurück.
+= A crate marked “Caution, live oysters”. You knock. Nobody knocks back.
+@ding cabinet_1_1
+Hier lagert Nagl die Briefe, die niemand lesen kann. Einer ist an „Oma, das blaue Haus“ gerichtet. Er hat drei Städte dazugeschrieben und dreimal ein Fragezeichen.
+= This is where Nagl keeps the letters that nobody can read. One is addressed to “Granny, the blue house”. He has added the names of three towns and three question marks.
+@ding seat_22_4
+Zwischen den Polstern steckt ein kleines Rad. Du bringst es Brändli. Er wird blass und setzt sich.
+= A small wheel is stuck between the cushions. You take it to Brändli. He turns pale and has to sit down.
+
+@ereignis e_zoll wenn=ne_drei,ne_lippen,ne_uebergabe zu=am_wagenende
+# Muster ohne Wert
+= Samples Without Value
+Zehn Uhr. Brändli hat das Zollformular vor dir auf den Klapptisch gelegt. Dazu einen Stift, genau im rechten Winkel.
+= Ten o'clock. Brändli has laid the customs form on the folding table in front of you. With it is a pen, at an exact right angle.
+watchmaker: Sie sind doch so etwas wie eine Behörde. Ich habe noch nie gelogen, ohne dabei zu schwitzen. Was schreibe ich da hinein?
+= You are a kind of authority, after all. I have never told a lie without perspiring. What am I to put down?
++wahl
+# Was soll auf dem Formular stehen?
+= What should it say on the form?
+++option muster gibt=g_ne_uhren_versteckt
+# „Muster ohne Wert.“ Ich habe nur Kieselsteine gefühlt.
+= “Samples without value.” All I felt was pebbles.
+Er schreibt es hin und schwitzt nur ein bisschen. Dann drückt er dir etwas Glattes, Warmes in die Hand. „Für die Nächte, in denen Sie nicht schlafen“, sagt er.
+= He writes it down and perspires only a little. Then he presses something smooth and warm into your hand. “For the nights when you can't sleep,” he says.
+++option wahr gibt=g_ne_uhren_gemeldet
+# Die Wahrheit. Ich stehe neben Ihnen, wenn der Zoll kommt.
+= The truth. I'll be standing next to you when customs come.
+Er schreibt sehr klein: „Achtundvierzig Uhren für achtundvierzig Männer. Sehr viel Wert.“ Dann atmet er aus, als hätte er dreizehn Jahre lang die Luft angehalten.
+= He writes in very small letters: “Forty-eight watches for forty-eight men. A great deal of value.” Then he breathes out as if he had been holding his breath for thirteen years.
+
+@abspann
+Wieder zwei Namen weniger. Huber saß hinter sechs Kisten. Brändli sprach über Brötchen, als eine Minute vor eins die Kälte kam.
+= Two names fewer again. Huber was sitting behind six crates. Brändli was talking about rolls when the cold came at one minute to one.
+Hinten im Zug waren drei. Eine Ärztin, die etwas versprochen hat. Eine Sängerin, die gespielt hat, du hast es selbst gehört. Und eine Gräfin, die nicht dort war, wo sie sagt.
+= There were three at the back of the train. A doctor who has made a promise. A singer who was playing, you heard it yourself. And a countess who wasn't where she says she was.
+Er lebt, hat Lindqvist gesagt. In Riga. Er wartet auf jemanden. Hinter der Tür von Abteil acht ist es sehr still. Dessert liegt davor und niest im Schlaf.
+= He is alive, Lindqvist said. In Riga. He is waiting for somebody. Behind the door of Compartment Eight it is very quiet. Dessert is lying in front of it, sneezing in his sleep.
